@@ -287,6 +287,55 @@ public sealed class LibraryGridWindowTests
         Assert.Null(grid.Remove("movie:none"));
     }
 
+    [Theory]
+    [InlineData(3, 5, 3, 5)]
+    [InlineData(3, 5, 5, 3)]
+    [InlineData(5, 3, 3, 5)]
+    [InlineData(3, 4, 4, 3)]
+    [InlineData(3, 4, 3, 4)]
+    public async Task TitlesPutBack_InAnyOrder_TakeTheirOwnPlacesAgain(int firstOut, int secondOut, int firstBack, int secondBack)
+    {
+        var listing = new Listing(30);
+        var grid = Grid(listing);
+        await grid.StartAsync(ScriptedSilo.Base, Query);
+        var removals = new Dictionary<int, GridRemoval>
+        {
+            [firstOut] = grid.Remove($"movie:t{firstOut}")!,
+        };
+        removals[secondOut] = grid.Remove($"movie:t{secondOut}")!;
+
+        grid.Restore(removals[firstBack]);
+        grid.Restore(removals[secondBack]);
+
+        Assert.Equal(Enumerable.Range(0, 30).Select(i => $"T{i:0000}"), grid.Cards.Select(c => c.Title));
+    }
+
+    [Fact]
+    public async Task APageReadWhileAnotherRemovalIsOnItsWay_DoesNotKeepThatTitle()
+    {
+        var listing = new Listing(150);
+        var grid = Grid(listing);
+        await grid.StartAsync(ScriptedSilo.Base, Query);
+        await AuthPipeline.Eventually(() => IsLoaded(grid, 0, 119));
+        var five = grid.Remove("movie:t5")!;
+        var six = grid.Remove("movie:t6")!;
+
+        // T0005's removal went through; T0006's is still on its way, so the server lists it.
+        listing.Remove(5);
+        grid.Settle(five);
+        grid.ShowViewport(new GridViewport(120, 147, 124, IsAtEnd: true));
+        await AuthPipeline.Eventually(() => listing.Queries.Count >= 3 && grid.Cards.Count == 149);
+
+        listing.Remove(6);
+        grid.Settle(six);
+        await AuthPipeline.Eventually(() => grid.Cards.Count == 148 && IsLoaded(grid, 0, 147));
+
+        var titles = grid.Cards.Select(c => c.Title).ToList();
+        Assert.DoesNotContain("T0006", titles);
+        Assert.Equal(148, titles.Distinct().Count());
+        Assert.Equal(148, grid.Total);
+    }
+
     [Fact]
     public async Task ATitlePutBack_IntoAnotherListing_IsDropped()
     {

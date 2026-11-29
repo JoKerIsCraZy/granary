@@ -199,6 +199,74 @@ public sealed class PersonalListWatchlistTests
     }
 
     [Fact]
+    public async Task ATitleBackOnTheWatchlist_StaysWhenItsCardChangesSomethingElse()
+    {
+        _harness.Silo.On(HttpMethod.Delete, AlienPath, ScriptedSilo.NoContent());
+        _harness.Silo.On(HttpMethod.Post, "api/v2/watched/movie-alien", ScriptedSilo.NoContent());
+        var list = await WatchlistAsync();
+        await _actions.ToggleWatchlistAsync(list.Grid.Cards[0]);
+        list.Deactivate();
+
+        // The title's page puts it back; the list is read again with it.
+        _harness.ViewerState.Report();
+        await list.ActivateAsync(CatalogSources.Watchlist);
+        Assert.Equal(["Alien", "Heat"], Titles(list));
+
+        await _actions.ToggleWatchedAsync(list.Grid.Cards[0]);
+
+        Assert.Equal(["Alien", "Heat"], Titles(list));
+    }
+
+    [Fact]
+    public async Task AnotherChangeOfTheTitleAnswered_LeavesTheRemovalToItsOwnAnswer()
+    {
+        var release = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        _harness.Silo.On(HttpMethod.Delete, AlienPath, Held(release, ScriptedSilo.Problem(403, "forbidden")));
+        _harness.Silo.On(HttpMethod.Put, "api/v2/favorites/movie-alien", ScriptedSilo.NoContent());
+        var list = await WatchlistAsync();
+        var alien = list.Grid.Cards[0];
+
+        var removing = _actions.ToggleWatchlistAsync(alien);
+        Assert.True(await _actions.ToggleFavoriteAsync(alien));
+        Assert.Equal(["Heat"], Titles(list));
+        release.SetResult();
+        await removing;
+
+        Assert.Equal(["Alien", "Heat"], Titles(list));
+        Assert.True(list.RemovalFailed);
+    }
+
+    [Fact]
+    public async Task AListReadAgainWhileARemovalIsOnItsWay_LosesTheTitleWhenItGoesThrough()
+    {
+        var release = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        _harness.Silo.On(HttpMethod.Delete, AlienPath, Held(release, ScriptedSilo.NoContent()));
+        var list = await WatchlistAsync();
+
+        var removing = _actions.ToggleWatchlistAsync(list.Grid.Cards[0]);
+        // Another sort reads the list while the server still has the title.
+        await list.SetSortCommand.ExecuteAsync(LibrarySortOption.Title);
+        Assert.Equal(["Alien", "Heat"], Titles(list));
+        release.SetResult();
+        await removing;
+
+        Assert.Equal(["Heat"], Titles(list));
+    }
+
+    [Fact]
+    public async Task AFailureTheServerMayHaveTakenAnyway_ReadsTheListOnTheNextVisit()
+    {
+        _harness.Silo.On(HttpMethod.Delete, AlienPath, ScriptedSilo.NetworkError());
+        var list = await WatchlistAsync();
+
+        await _actions.ToggleWatchlistAsync(list.Grid.Cards[0]);
+        list.Deactivate();
+        await list.ActivateAsync(CatalogSources.Watchlist);
+
+        Assert.Equal(2, _harness.Queries(CatalogPath).Count);
+    }
+
+    [Fact]
     public async Task AnotherChangeMeanwhile_StillReadsTheListAgain()
     {
         _harness.Silo.On(HttpMethod.Delete, AlienPath, ScriptedSilo.NoContent());

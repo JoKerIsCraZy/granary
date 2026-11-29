@@ -10,8 +10,9 @@ namespace Granary.Core.ViewModels;
 // title's page changes the watchlist without a card: the list is read again when it shows after that (ViewerStateChanges).
 public sealed partial class PersonalListViewModel
 {
-    // The titles taken out of the grid whose removal is still on its way.
-    private readonly Dictionary<string, GridRemoval> _takenOff = new(StringComparer.Ordinal);
+    // The titles taken off from a card whose removal is still on its way, with where the grid took them out; none when
+    // the list was read again since.
+    private readonly Dictionary<string, (CardChange Change, GridRemoval? Removal)> _takenOff = new(StringComparer.Ordinal);
     private bool _followsCards;
 
     /// <summary>The watchlist itself (not a collection).</summary>
@@ -28,7 +29,7 @@ public sealed partial class PersonalListViewModel
             return;
         }
         _followsCards = true;
-        _cardActions.Changed += OnCardChanged;
+        _cardActions.ChangeStarted += OnCardChangeStarted;
         _cardActions.ChangeAnswered += OnCardChangeAnswered;
     }
 
@@ -39,7 +40,7 @@ public sealed partial class PersonalListViewModel
             return;
         }
         _followsCards = false;
-        _cardActions!.Changed -= OnCardChanged;
+        _cardActions!.ChangeStarted -= OnCardChangeStarted;
         _cardActions.ChangeAnswered -= OnCardChangeAnswered;
         if (_takenOff.Count > 0)
         {
@@ -49,41 +50,54 @@ public sealed partial class PersonalListViewModel
         }
     }
 
-    private void OnCardChanged(object? sender, string contentId)
+    // Only a removal from the watchlist itself: a card's other changes (a watched mark) leave the title where it is.
+    private void OnCardChangeStarted(object? sender, CardChange change)
     {
-        if (!IsWatchlist || _takenOff.ContainsKey(contentId)
-            || Grid.Cards.FirstOrDefault(c => !c.IsPlaceholder && c.Id == contentId) is not { } card
-            || _cardActions!.StateOf(card).InWatchlist
-            || Grid.Remove(contentId) is not { } removal)
+        if (!IsWatchlist || !change.LeavesWatchlist || _takenOff.ContainsKey(change.ContentId)
+            || Grid.Remove(change.ContentId) is not { } removal)
         {
             return;
         }
-        _takenOff[contentId] = removal;
+        _takenOff[change.ContentId] = (change, removal);
         RemovalNotice = "";
     }
 
+    // Only the removal's own answer: another change of the same title answering meanwhile leaves it waiting.
     private void OnCardChangeAnswered(object? sender, CardChangeAnswer answer)
     {
-        if (!_takenOff.Remove(answer.ContentId, out var removal))
+        var change = answer.Change;
+        if (!_takenOff.TryGetValue(change.ContentId, out var taken) || !ReferenceEquals(taken.Change, change))
         {
             return;
         }
-        bool isOff = !_cardActions!.StateOf(removal.Card).InWatchlist;
-        if (answer.Succeeded && isOff)
+        _takenOff.Remove(change.ContentId);
+        if (answer.Succeeded)
         {
-            Grid.Settle(removal);
+            // A list read again while the removal was on its way may show the title still.
+            if ((taken.Removal ?? Grid.Remove(change.ContentId)) is { } removal)
+            {
+                Grid.Settle(removal);
+            }
             TakeOwnChange();
+            return;
         }
-        else if (!answer.Succeeded && !isOff)
+        if (taken.Removal is { } refused)
         {
-            Grid.Restore(removal);
-            RemovalFailed = true;
-            RemovalNotice = AppText.Get("web.common.toast.watchlist.updateFailed");
+            Grid.Restore(refused);
         }
-        else
+        RemovalFailed = true;
+        RemovalNotice = AppText.Get("web.common.toast.watchlist.updateFailed");
+        // A request that failed on its way back may have gone through: the next visit asks the server.
+        _loadedVersion = -1;
+    }
+
+    // A new listing shows what the server had when it was read: the removals still on its way are taken from it when
+    // they go through, and need nothing put back when they fail.
+    private void ForgetGridRemovals()
+    {
+        foreach (var (contentId, taken) in _takenOff.ToList())
         {
-            // Another change of the same title answered; the removal's own answer is still to come.
-            _takenOff[answer.ContentId] = removal;
+            _takenOff[contentId] = (taken.Change, null);
         }
     }
 

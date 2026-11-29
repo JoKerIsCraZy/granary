@@ -322,8 +322,7 @@ public sealed partial class PersonalListViewModel : ObservableObject
         }
         int start = ++_starts;
         _loadedFor = Key();
-        // A new listing: titles taken out of the last one are the server's to show or not.
-        _takenOff.Clear();
+        ForgetGridRemovals();
         // History's picks are of the titles shown before: another filter, scope or sort could hide some, and Remove would
         // clear watch data the viewer can't see. Selecting goes on, with nothing picked.
         if (Selection.HasPicks)

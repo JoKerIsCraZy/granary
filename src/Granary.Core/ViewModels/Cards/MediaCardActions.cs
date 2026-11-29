@@ -22,9 +22,16 @@ namespace Granary.Core.ViewModels.Cards;
 public sealed record MediaCardState(bool IsWatched, bool IsFavorite, bool InWatchlist, bool IsNotInterested = false, bool IsProgressCleared = false,
     string? StatusBadge = null, string? StatusBadgeOver = null);
 
-/// <summary>How the server answered a change made from a card (a mark, a favourite, the watchlist).</summary>
+/// <summary>A change made from a card (a mark, a favourite, the watchlist): the card's state before and the one asked for.</summary>
+public sealed record CardChange(string ContentId, MediaCardState Before, MediaCardState After)
+{
+    /// <summary>The change takes the title off the watchlist.</summary>
+    public bool LeavesWatchlist => Before.InWatchlist && !After.InWatchlist;
+}
+
+/// <summary>How the server answered a change made from a card.</summary>
 /// <param name="Succeeded">The server took it; false when it was refused and the card went back.</param>
-public sealed record CardChangeAnswer(string ContentId, bool Succeeded);
+public sealed record CardChangeAnswer(CardChange Change, bool Succeeded);
 
 /// <summary>How a card's Request answered, in the web's toast words.</summary>
 /// <param name="State">The request's state in words ("Pending") once it went through; null when it failed or the server named none.</param>
@@ -132,8 +139,15 @@ public sealed class MediaCardActions
     public event EventHandler<string>? Changed;
 
     /// <summary>
-    /// A change from a card was answered, after <see cref="Changed"/> showed it (and after its change went back when it
-    /// failed); not for an earlier profile's. A list that took the card out at once settles it or puts it back.
+    /// A library card's change (a mark, a favourite, the watchlist, Not interested, progress) shows, before the server
+    /// answered: a list can take the card out at once. A TMDB title's watchlist toggle is not one: the list of those titles
+    /// reads itself again after it.
+    /// </summary>
+    public event EventHandler<CardChange>? ChangeStarted;
+
+    /// <summary>
+    /// A change from a card was answered (after its change went back when it failed); not for an earlier profile's. A list
+    /// that took the card out at once settles it or puts it back.
     /// </summary>
     public event EventHandler<CardChangeAnswer>? ChangeAnswered;
 
@@ -414,14 +428,16 @@ public sealed class MediaCardActions
         int profiles = Volatile.Read(ref _profiles);
         var before = StateOf(card);
         var after = change(before);
+        var made = new CardChange(card.Id, before, after);
         Show(card.Id, after);
+        ChangeStarted?.Invoke(this, made);
         try
         {
             await send(server.BaseUri, after);
             if (profiles == Volatile.Read(ref _profiles))
             {
                 _changes?.Report();
-                ChangeAnswered?.Invoke(this, new CardChangeAnswer(card.Id, Succeeded: true));
+                ChangeAnswered?.Invoke(this, new CardChangeAnswer(made, Succeeded: true));
             }
             return true;
         }
@@ -432,7 +448,7 @@ public sealed class MediaCardActions
             if (profiles == Volatile.Read(ref _profiles))
             {
                 Show(card.Id, before);
-                ChangeAnswered?.Invoke(this, new CardChangeAnswer(card.Id, Succeeded: false));
+                ChangeAnswered?.Invoke(this, new CardChangeAnswer(made, Succeeded: false));
             }
             return false;
         }

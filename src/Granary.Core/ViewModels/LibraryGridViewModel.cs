@@ -40,6 +40,10 @@ public sealed partial class LibraryGridViewModel(CatalogApi catalog, ILogger log
     private bool _restartedForCursor;
     private CancellationTokenSource _run = new();
     private (int First, int Last) _inView = (0, DefaultPageSize - 1);
+    // Titles taken out whose removal is still on its way, the first place they moved, and whether a page landed meanwhile.
+    private readonly List<GridRemoval> _pending = [];
+    private int _shiftedFrom = int.MaxValue;
+    private bool _placedWhilePending;
 
     /// <summary>A card or a <see cref="MediaCard.Placeholder"/> for every title; a new listing brings a new list.</summary>
     [ObservableProperty]
@@ -133,13 +137,21 @@ public sealed partial class LibraryGridViewModel(CatalogApi catalog, ILogger log
             }
             var card = Cards[index];
             Cards.RemoveAt(index);
+            // Titles out before it that were after it are a place nearer now.
+            foreach (var other in _pending.Where(r => r.Index > index))
+            {
+                other.Index--;
+            }
+            var removal = new GridRemoval(card, index, _run);
+            _pending.Add(removal);
+            _shiftedFrom = Math.Min(_shiftedFrom, index);
             Total = Math.Max(0, Total - 1);
             if (Cards.Count == 0)
             {
                 State = LibraryLoadState.Empty;
             }
             OnPropertyChanged(nameof(TotalText));
-            return new GridRemoval(card, index, _run);
+            return removal;
         }
     }
 
@@ -149,9 +161,9 @@ public sealed partial class LibraryGridViewModel(CatalogApi catalog, ILogger log
         ArgumentNullException.ThrowIfNull(removal);
         lock (_gate)
         {
-            if (ReferenceEquals(removal.Run, _run))
+            if (ReferenceEquals(removal.Run, _run) && _pending.Remove(removal))
             {
-                ReadAgainFrom(removal.Index);
+                ReadAgainOnceSettled();
             }
         }
     }
@@ -162,17 +174,25 @@ public sealed partial class LibraryGridViewModel(CatalogApi catalog, ILogger log
         ArgumentNullException.ThrowIfNull(removal);
         lock (_gate)
         {
-            if (!ReferenceEquals(removal.Run, _run) || State is not (LibraryLoadState.Ready or LibraryLoadState.Empty)
-                || IndexOf(removal.Card.Id) >= 0)
+            if (!ReferenceEquals(removal.Run, _run) || !_pending.Remove(removal))
             {
                 return;
             }
-            int index = Math.Min(removal.Index, Cards.Count);
-            Cards.Insert(index, removal.Card);
-            Total++;
-            State = LibraryLoadState.Ready;
-            OnPropertyChanged(nameof(TotalText));
-            ReadAgainFrom(index);
+            if (State is LibraryLoadState.Ready or LibraryLoadState.Empty && IndexOf(removal.Card.Id) < 0)
+            {
+                int index = Math.Min(removal.Index, Cards.Count);
+                Cards.Insert(index, removal.Card);
+                // Titles out after it, and those at its place taken out later (they followed it), are a place further now.
+                foreach (var other in _pending.Where(r => r.Index > index || (r.Index == index && r.Order > removal.Order)))
+                {
+                    other.Index++;
+                }
+                _shiftedFrom = Math.Min(_shiftedFrom, index);
+                Total++;
+                State = LibraryLoadState.Ready;
+                OnPropertyChanged(nameof(TotalText));
+            }
+            ReadAgainOnceSettled();
         }
     }
 
@@ -191,20 +211,31 @@ public sealed partial class LibraryGridViewModel(CatalogApi catalog, ILogger log
 
     // Called under the gate. A title taken out or put back moved the ones after it by a place: a page loaded before stays
     // in order, but a page still to load would land a place off, and a page that ended before it would leave a gap. While
-    // titles from there on are still to load, the pages from its own on are read again where they stand now (those in
-    // view at once, the rest when they come into view); a listing wholly loaded is already what the server has.
-    private void ReadAgainFrom(int index)
+    // a removal is on its way the server's places are neither the old nor the new ones, so this waits until every removal
+    // was answered. Then, while titles from the first moved place on are still to load, or a page landed meanwhile (at
+    // places the server counted with a title this grid had taken out), the pages from there on are read again where they
+    // stand now (those in view at once, the rest when they come into view). A listing wholly loaded, with no page landed
+    // meanwhile, is already what the server has.
+    private void ReadAgainOnceSettled()
     {
-        bool stillLoading = false;
-        for (int i = index; i < Cards.Count && !stillLoading; i++)
-        {
-            stillLoading = Cards[i].IsPlaceholder;
-        }
-        if (!stillLoading)
+        if (_pending.Count > 0 || _shiftedFrom == int.MaxValue)
         {
             return;
         }
-        int first = index / _pageSize;
+        int from = _shiftedFrom;
+        bool placedMeanwhile = _placedWhilePending;
+        _shiftedFrom = int.MaxValue;
+        _placedWhilePending = false;
+        bool stillLoading = false;
+        for (int i = from; i < Cards.Count && !stillLoading; i++)
+        {
+            stillLoading = Cards[i].IsPlaceholder;
+        }
+        if (!stillLoading && !placedMeanwhile)
+        {
+            return;
+        }
+        int first = Math.Min(from, Math.Max(0, Cards.Count - 1)) / _pageSize;
         foreach (var (page, load) in _pages.Where(p => p.Key >= first).ToList())
         {
             load.Cancel();
@@ -283,6 +314,9 @@ public sealed partial class LibraryGridViewModel(CatalogApi catalog, ILogger log
             previous = _run;
             _run = fresh;
             _pages.Clear();
+            _pending.Clear();
+            _shiftedFrom = int.MaxValue;
+            _placedWhilePending = false;
             _windowCursor = "";
             _totalExact = true;
             Cards = [];
@@ -451,6 +485,7 @@ public sealed partial class LibraryGridViewModel(CatalogApi catalog, ILogger log
     // an estimate makes room for another one.
     private void Place(int page, PageRead read, Uri server)
     {
+        _placedWhilePending |= _pending.Count > 0;
         var cards = Cards;
         int start = page * _pageSize;
         for (int i = 0; i < read.Items.Count; i++)
