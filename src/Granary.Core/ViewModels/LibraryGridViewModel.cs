@@ -118,6 +118,102 @@ public sealed partial class LibraryGridViewModel(CatalogApi catalog, ILogger log
         }
     }
 
+    /// <summary>
+    /// Takes a title out at once, before the server answered, as the apps' watchlist screens do; null when the grid does not
+    /// show it. The titles after it move up a place. <see cref="Settle"/> or <see cref="Restore"/> follows the answer.
+    /// </summary>
+    public GridRemoval? Remove(string contentId)
+    {
+        lock (_gate)
+        {
+            int index = IndexOf(contentId);
+            if (index < 0)
+            {
+                return null;
+            }
+            var card = Cards[index];
+            Cards.RemoveAt(index);
+            Total = Math.Max(0, Total - 1);
+            if (Cards.Count == 0)
+            {
+                State = LibraryLoadState.Empty;
+            }
+            OnPropertyChanged(nameof(TotalText));
+            return new GridRemoval(card, index, _run);
+        }
+    }
+
+    /// <summary>The server took the removal: the listing's places from it on are its new ones.</summary>
+    public void Settle(GridRemoval removal)
+    {
+        ArgumentNullException.ThrowIfNull(removal);
+        lock (_gate)
+        {
+            if (ReferenceEquals(removal.Run, _run))
+            {
+                ReadAgainFrom(removal.Index);
+            }
+        }
+    }
+
+    /// <summary>The server refused the removal: the title takes its place again, unless another listing shows meanwhile.</summary>
+    public void Restore(GridRemoval removal)
+    {
+        ArgumentNullException.ThrowIfNull(removal);
+        lock (_gate)
+        {
+            if (!ReferenceEquals(removal.Run, _run) || State is not (LibraryLoadState.Ready or LibraryLoadState.Empty)
+                || IndexOf(removal.Card.Id) >= 0)
+            {
+                return;
+            }
+            int index = Math.Min(removal.Index, Cards.Count);
+            Cards.Insert(index, removal.Card);
+            Total++;
+            State = LibraryLoadState.Ready;
+            OnPropertyChanged(nameof(TotalText));
+            ReadAgainFrom(index);
+        }
+    }
+
+    private int IndexOf(string contentId)
+    {
+        var cards = Cards;
+        for (int i = 0; i < cards.Count; i++)
+        {
+            if (!cards[i].IsPlaceholder && cards[i].Id == contentId)
+            {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    // Called under the gate. A title taken out or put back moved the ones after it by a place: a page loaded before stays
+    // in order, but a page still to load would land a place off, and a page that ended before it would leave a gap. While
+    // titles from there on are still to load, the pages from its own on are read again where they stand now (those in
+    // view at once, the rest when they come into view); a listing wholly loaded is already what the server has.
+    private void ReadAgainFrom(int index)
+    {
+        bool stillLoading = false;
+        for (int i = index; i < Cards.Count && !stillLoading; i++)
+        {
+            stillLoading = Cards[i].IsPlaceholder;
+        }
+        if (!stillLoading)
+        {
+            return;
+        }
+        int first = index / _pageSize;
+        foreach (var (page, load) in _pages.Where(p => p.Key >= first).ToList())
+        {
+            load.Cancel();
+            _pages.Remove(page);
+        }
+        HasPageError = _pages.Values.Any(p => p.HasFailed);
+        LoadWindow();
+    }
+
     /// <summary>Loads the first page again after it failed.</summary>
     [RelayCommand]
     private Task RetryAsync() => _server is { } server && _query is { } query ? StartAsync(server, query) : Task.CompletedTask;

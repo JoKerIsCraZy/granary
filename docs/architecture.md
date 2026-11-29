@@ -709,6 +709,13 @@ memory 1.6 to 1.05 GB, and single gen2 pauses that XAML starts (DisconnectUnused
 timer ticks, a minute of fast switches and scrolling, maximized on the ultrawide: UI thread silent over 0.7 s 8 times to
 4, the longest GC pause 2.8 to 1.9 s, GC pauses 20.8 to 13.3 s.
 
+A card's own changes (`MediaCardActions`) show at once and are kept by content id; `ChangeAnswered` tells after the
+server's answer whether one held. The Watchlist follows both while it shows: a title taken off leaves its grid at once
+(`LibraryGridViewModel.Remove`), and the answer settles it or puts it back (`Settle`, `Restore`). The grid loads by
+window at list positions, so a title taken out or put back moves those after it by a place; while titles after it are
+still to load, the pages from its own on are read again where they now stand. Its own change needs no reload on the next
+visit when nothing else changed since the list was read (`ViewerStateChanges.Version` one ahead).
+
 ## The server's branding
 
 `ServerAccent` (Core) reads the active server's branding (docs/api-contract.md, 6.5.1) and offers its accent (`Palette`),

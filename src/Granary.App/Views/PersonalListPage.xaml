@@ -203,6 +203,10 @@
                     </Grid>
                 </Border>
 
+                <!-- A title the watchlist could not lose is back in its place: the web's toast words say so. -->
+                <TextBlock Text="{x:Bind ViewModel.RemovalNotice, Mode=OneWay}" Style="{StaticResource SiloBodyTextStyle}" Foreground="{StaticResource SiloDestructiveBrush}"
+                           TextWrapping="Wrap" Visibility="{x:Bind ViewModel.ShowsWatchlistNotice, Mode=OneWay}" AutomationProperties.LiveSetting="Assertive" />
+
                 <ProgressRing IsActive="{x:Bind ViewModel.Grid.IsLoading, Mode=OneWay}" Visibility="{x:Bind ViewModel.Grid.IsLoading, Mode=OneWay}"
                               Width="32" Height="32" Margin="0,48" HorizontalAlignment="Center" AutomationProperties.Name="{x:Bind t:AppText.Get('granary.lists.loadingTitles')}" />
                 <StackPanel Visibility="{x:Bind ViewModel.Grid.HasError, Mode=OneWay}" Spacing="16" Margin="0,48" HorizontalAlignment="Center">

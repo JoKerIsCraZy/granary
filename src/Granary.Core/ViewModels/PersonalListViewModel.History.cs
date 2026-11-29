@@ -19,9 +19,12 @@ public sealed partial class PersonalListViewModel
     /// <summary>History itself (not a collection): the Watch History panel with Select shows.</summary>
     public bool IsHistory => Source == CatalogSources.History && _collection is null;
 
-    /// <summary>What the last removal said: "Removed watch data for 3 items", or why it failed.</summary>
+    /// <summary>
+    /// What the last removal said: "Removed watch data for 3 items", or why it failed; on the watchlist, that taking a title
+    /// off failed.
+    /// </summary>
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(HasRemovalNotice))]
+    [NotifyPropertyChangedFor(nameof(HasRemovalNotice), nameof(ShowsWatchlistNotice))]
     public partial string RemovalNotice { get; private set; } = "";
 
     [ObservableProperty]
@@ -113,7 +116,10 @@ public sealed partial class PersonalListViewModel
     {
         Selection.Stop();
         RemovalNotice = "";
+        RemovalFailed = false;
         OnPropertyChanged(nameof(IsHistory));
+        OnPropertyChanged(nameof(IsWatchlist));
+        OnPropertyChanged(nameof(ShowsWatchlistNotice));
     }
 
     private List<HistoryRemovalTarget> Targets() => [.. Selection.Cards.Select(card => HistoryRemovalTarget.For(card.Id, card.Type))];

@@ -22,6 +22,10 @@ namespace Granary.Core.ViewModels.Cards;
 public sealed record MediaCardState(bool IsWatched, bool IsFavorite, bool InWatchlist, bool IsNotInterested = false, bool IsProgressCleared = false,
     string? StatusBadge = null, string? StatusBadgeOver = null);
 
+/// <summary>How the server answered a change made from a card (a mark, a favourite, the watchlist).</summary>
+/// <param name="Succeeded">The server took it; false when it was refused and the card went back.</param>
+public sealed record CardChangeAnswer(string ContentId, bool Succeeded);
+
 /// <summary>How a card's Request answered, in the web's toast words.</summary>
 /// <param name="State">The request's state in words ("Pending") once it went through; null when it failed or the server named none.</param>
 public sealed record CardRequestAnswer(string CardId, string Title, bool Succeeded, string? State = null)
@@ -126,6 +130,12 @@ public sealed class MediaCardActions
 
     /// <summary>Raised with the content id whose state changed (and when a change went back).</summary>
     public event EventHandler<string>? Changed;
+
+    /// <summary>
+    /// A change from a card was answered, after <see cref="Changed"/> showed it (and after its change went back when it
+    /// failed); not for an earlier profile's. A list that took the card out at once settles it or puts it back.
+    /// </summary>
+    public event EventHandler<CardChangeAnswer>? ChangeAnswered;
 
     /// <summary>A card's Request answered, for the page to say so as the web's toast does; not for an earlier profile's.</summary>
     public event EventHandler<CardRequestAnswer>? RequestAnswered;
@@ -411,6 +421,7 @@ public sealed class MediaCardActions
             if (profiles == Volatile.Read(ref _profiles))
             {
                 _changes?.Report();
+                ChangeAnswered?.Invoke(this, new CardChangeAnswer(card.Id, Succeeded: true));
             }
             return true;
         }
@@ -421,6 +432,7 @@ public sealed class MediaCardActions
             if (profiles == Volatile.Read(ref _profiles))
             {
                 Show(card.Id, before);
+                ChangeAnswered?.Invoke(this, new CardChangeAnswer(card.Id, Succeeded: false));
             }
             return false;
         }

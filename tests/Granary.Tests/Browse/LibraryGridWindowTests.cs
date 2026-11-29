@@ -233,6 +233,76 @@ public sealed class LibraryGridWindowTests
     }
 
     [Fact]
+    public async Task ATitleTakenOut_LeavesNoGap_WhenTheRestOfTheListingLoads()
+    {
+        var listing = new Listing(150);
+        var grid = Grid(listing);
+        await grid.StartAsync(ScriptedSilo.Base, Query);
+        await AuthPipeline.Eventually(() => IsLoaded(grid, 0, 119));
+
+        var removal = grid.Remove("movie:t5");
+        Assert.NotNull(removal);
+        Assert.Equal(149, grid.Cards.Count);
+        Assert.Equal(149, grid.Total);
+        Assert.Equal("T0006", grid.Cards[5].Title);
+
+        listing.Remove(5);
+        grid.Settle(removal);
+        grid.ShowViewport(new GridViewport(120, 148, 124, IsAtEnd: true));
+        await AuthPipeline.Eventually(() => grid.Cards.Count == 149 && IsLoaded(grid, 0, 148));
+
+        var titles = grid.Cards.Select(c => c.Title).ToList();
+        Assert.Equal(149, titles.Distinct().Count());
+        Assert.DoesNotContain("T0005", titles);
+        Assert.Equal("T0149", titles[^1]);
+    }
+
+    [Fact]
+    public async Task ATitleTakenOut_OfAWhollyLoadedListing_AsksForNothing()
+    {
+        var listing = new Listing(30);
+        var grid = Grid(listing);
+        await grid.StartAsync(ScriptedSilo.Base, Query);
+
+        var removal = grid.Remove("movie:t3");
+        grid.Settle(removal!);
+
+        Assert.Single(listing.Queries);
+        Assert.Equal(29, grid.Cards.Count);
+        Assert.Equal("29 titles", grid.TotalText);
+    }
+
+    [Fact]
+    public async Task ATitlePutBack_TakesItsPlaceAgain()
+    {
+        var listing = new Listing(30);
+        var grid = Grid(listing);
+        await grid.StartAsync(ScriptedSilo.Base, Query);
+
+        var removal = grid.Remove("movie:t3");
+        grid.Restore(removal!);
+
+        Assert.Equal("T0003", grid.Cards[3].Title);
+        Assert.Equal(30, grid.Total);
+        Assert.Null(grid.Remove("movie:none"));
+    }
+
+    [Fact]
+    public async Task ATitlePutBack_IntoAnotherListing_IsDropped()
+    {
+        var listing = new Listing(30);
+        var grid = Grid(listing);
+        await grid.StartAsync(ScriptedSilo.Base, Query);
+        var removal = grid.Remove("movie:t3");
+
+        await grid.StartAsync(ScriptedSilo.Base, Query);
+        grid.Restore(removal!);
+
+        Assert.Equal(30, grid.Cards.Count);
+        Assert.Single(grid.Cards, c => c.Title == "T0003");
+    }
+
+    [Fact]
     public void Placeholder_IsNothingToOpen()
     {
         Assert.True(MediaCard.Placeholder.IsPlaceholder);
@@ -257,6 +327,7 @@ public sealed class LibraryGridWindowTests
         private readonly ConcurrentDictionary<int, TaskCompletionSource> _holds = new();
         private readonly ConcurrentDictionary<int, Func<Task<HttpResponseMessage>>> _failures = new();
         private readonly ConcurrentDictionary<int, int> _short = new();
+        private readonly ConcurrentDictionary<int, bool> _removed = new();
 
         public IReadOnlyList<string> Queries => [.. _queries];
 
@@ -275,6 +346,9 @@ public sealed class LibraryGridWindowTests
 
         /// <summary>The page asked at <paramref name="position"/> comes back with only <paramref name="items"/> titles and more to follow.</summary>
         public void ShortAt(int position, int items) => _short[position] = items;
+
+        /// <summary>Title <paramref name="title"/> leaves the listing: the ones after it move up a place.</summary>
+        public void Remove(int title) => _removed[title] = true;
 
         public async Task<HttpResponseMessage> RespondAsync(HttpRequestMessage request, CancellationToken cancellationToken)
         {
@@ -302,13 +376,14 @@ public sealed class LibraryGridWindowTests
             {
                 return await failure();
             }
-            int end = Math.Min(count, position + (_short.TryGetValue(position, out int shortened) ? shortened : limit));
-            var items = Enumerable.Range(position, Math.Max(0, end - position)).Select(i => string.Create(CultureInfo.InvariantCulture,
+            var titles = Enumerable.Range(0, count).Where(i => !_removed.ContainsKey(i)).ToList();
+            int end = Math.Min(titles.Count, position + (_short.TryGetValue(position, out int shortened) ? shortened : limit));
+            var items = titles.Skip(position).Take(Math.Max(0, end - position)).Select(i => string.Create(CultureInfo.InvariantCulture,
                 $$"""{ "content_id": "movie:t{{i}}", "type": "movie", "title": "T{{i:0000}}", "genres": [], "keywords": [], "status": "matched" }"""));
-            string page = end < count ? $$"""{ "next_cursor": "n{{end}}", "has_more": true }""" : """{ "has_more": false }""";
+            string page = end < titles.Count ? $$"""{ "next_cursor": "n{{end}}", "has_more": true }""" : """{ "has_more": false }""";
             string json = $$"""
                 { "window_cursor": "w", "items": [{{string.Join(", ", items)}}], "page": {{page}},
-                  "total": {{reportedTotal ?? count}}, "total_exact": {{(exact ? "true" : "false")}} }
+                  "total": {{reportedTotal ?? titles.Count}}, "total_exact": {{(exact ? "true" : "false")}} }
                 """;
             return new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent(json, Encoding.UTF8, "application/json") };
         }

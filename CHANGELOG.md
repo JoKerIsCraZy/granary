@@ -6,6 +6,13 @@ release's section is what its update says it changes (docs/release.md).
 
 ## [Unreleased]
 
+### Fixed
+
+- **A title taken off your watchlist leaves it at once.** Removing a movie or series from the watchlist with its card's
+  menu took it off on the server, but the Watchlist kept showing it until you went to another page and back. It now
+  disappears right away, also when you remove it from another row; if the server refuses, it comes back and the page
+  says so.
+
 ## [0.6.1] - 2026-11-26
 
 ### Added
