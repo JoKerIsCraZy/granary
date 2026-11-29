@@ -1461,9 +1461,15 @@ off the mark stands still.
   do ("Opening Living room…"), as long as it answers as the server it was saved as. A saved one without a session, or
   one that cannot confirm it is the same server, goes to sign-in as a new one does; one that answers as another server
   has its saved session forgotten first, without telling it, so the old tokens never reach it.
-- Sign in: the server's name, a refusal, the password form, then "Use your phone instead". As on the web, the QR code
-  shows on "Show QR code" (at once when the server has no password sign-in), framed, with the address and the code
-  below it; the page scrolls to it.
+- Sign in: the server's name, a refusal, a button per sign-in provider, the password form, then "Use your phone
+  instead". As on the web's Login page, each provider is an outline button "Sign in with Authentik" (the default one
+  first), and a line with "or" in its middle parts them from the password form; a server whose providers take no password
+  shows no form. While a provider's sign-in is open in the browser its button says "Waiting for sign-in…" (the apps'
+  words) with Cancel under it, and "Signing in..." once the browser came back; Granary's window comes to the front then.
+  Refusals show in the red box in the web's words (the apps' for a sign-in that did not finish or took too long, and for
+  one that came back from a different server). As on the web, the QR code shows on "Show QR code" (at once when the
+  server offers neither a password nor a provider), framed, with the address and the code below it; the page scrolls to
+  it.
 
 Profile picker (`ProfilePickerPage`): "Who's watching?", a tile per profile, and below them Add profile (a button with the
 add-person icon) while the household has a primary profile and room, as the apps' picker offers it. It asks for the

@@ -36,6 +36,8 @@ public sealed partial class SignInPage : Page, IOwnFocus
 
     protected override void OnNavigatedFrom(NavigationEventArgs e)
     {
+        // A provider sign-in open in the browser is not waited for once the screen is left.
+        ViewModel.CancelBrowserSignIn();
         _deviceSignInStarted = false;
         _formFocused = false;
         DeviceSignIn.SizeChanged -= OnDeviceSignInSizeChanged;
@@ -47,7 +49,8 @@ public sealed partial class SignInPage : Page, IOwnFocus
 
     private void OnViewModelPropertyChanged(object? sender, PropertyChangedEventArgs e)
     {
-        if (e.PropertyName is nameof(SignInViewModel.CanUseCredentials) or nameof(SignInViewModel.IsPasswordSignInAvailable))
+        if (e.PropertyName is nameof(SignInViewModel.CanUseCredentials) or nameof(SignInViewModel.IsPasswordSignInAvailable)
+            or nameof(SignInViewModel.HasProviders))
         {
             StartWhenAllowed();
         }
@@ -58,8 +61,8 @@ public sealed partial class SignInPage : Page, IOwnFocus
         }
     }
 
-    // Both forms wait for the consent to an unencrypted connection. As on Silo's web, the code shows when asked for
-    // ("Show QR code"); a server without password sign-in has only the code, so it shows at once.
+    // Every way waits for the consent to an unencrypted connection. As on Silo's web, the code shows when asked for
+    // ("Show QR code"); a server with neither password sign-in nor a provider has only the code, so it shows at once.
     private void StartWhenAllowed()
     {
         if (!ViewModel.CanUseCredentials)
@@ -68,7 +71,24 @@ public sealed partial class SignInPage : Page, IOwnFocus
         }
         if (!ViewModel.IsPasswordSignInAvailable)
         {
-            StartDeviceSignIn();
+            if (!ViewModel.HasProviders)
+            {
+                StartDeviceSignIn();
+            }
+            else if (!_formFocused)
+            {
+                // No form: the first provider takes the focus the username box would, once the list has made its buttons.
+                _formFocused = true;
+                DispatcherQueue.TryEnqueue(() =>
+                {
+                    if (ProvidersList.ContainerFromIndex(0) is DependencyObject container
+                        && Microsoft.UI.Xaml.Media.VisualTreeHelper.GetChildrenCount(container) > 0
+                        && Microsoft.UI.Xaml.Media.VisualTreeHelper.GetChild(container, 0) is Control first)
+                    {
+                        first.Focus(FocusState.Programmatic);
+                    }
+                });
+            }
         }
         else if (!_formFocused)
         {
@@ -112,6 +132,14 @@ public sealed partial class SignInPage : Page, IOwnFocus
         DeviceSignIn.StartBringIntoView();
     }
 
+    private void OnProviderClick(object sender, RoutedEventArgs e)
+    {
+        if (sender is FrameworkElement { DataContext: ProviderButtonViewModel button })
+        {
+            ViewModel.SignInWithProviderCommand.Execute(button);
+        }
+    }
+
     private void OnPasswordKeyDown(object sender, KeyRoutedEventArgs e)
     {
         if (e.Key == VirtualKey.Enter && ViewModel.SignInCommand.CanExecute(null))
@@ -130,9 +158,17 @@ public sealed partial class SignInPage : Page, IOwnFocus
 
     public string SignInLabel(bool isRunning) => isRunning ? AppText.Get("web.auth.login.signingIn") : AppText.Get("web.auth.signIn");
 
-    // Without password sign-in the code is the only way, so the heading does not offer it "instead".
-    public string DeviceHeading(bool isPasswordSignInAvailable) =>
-        isPasswordSignInAvailable ? AppText.Get("web.auth.login.device.title") : AppText.Get("granary.signIn.deviceOnly");
+    // Without password sign-in or a provider the code is the only way, so the heading does not offer it "instead".
+    public string DeviceHeading(bool isPasswordSignInAvailable, bool hasProviders) =>
+        HasOtherWay(isPasswordSignInAvailable, hasProviders) == Visibility.Visible
+            ? AppText.Get("web.auth.login.device.title")
+            : AppText.Get("granary.signIn.deviceOnly");
+
+    public Visibility HasOtherWay(bool isPasswordSignInAvailable, bool hasProviders) =>
+        isPasswordSignInAvailable || hasProviders ? Visibility.Visible : Visibility.Collapsed;
+
+    public Visibility ShowsProviders(bool canUseCredentials, bool hasProviders) =>
+        canUseCredentials && hasProviders ? Visibility.Visible : Visibility.Collapsed;
 
     public Visibility ShowsPasswordForm(bool canUseCredentials, bool isPasswordSignInAvailable) =>
         canUseCredentials && isPasswordSignInAvailable ? Visibility.Visible : Visibility.Collapsed;

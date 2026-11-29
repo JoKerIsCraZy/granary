@@ -989,6 +989,16 @@
       "value": "لا يوجد هنا ما يمكن تشغيله."
     }
   ],
+  "signIn.withProvider": [
+    {
+      "type": 0,
+      "value": "تسجيل الدخول عبر "
+    },
+    {
+      "type": 1,
+      "value": "provider"
+    }
+  ],
   "subtitleSearch.hearingImpaired": [
     {
       "type": 0,
@@ -8409,6 +8419,46 @@
       "value": "server"
     }
   ],
+  "web.auth.login.or": [
+    {
+      "type": 0,
+      "value": "أو"
+    }
+  ],
+  "web.auth.login.passwordDisabledUseProvider": [
+    {
+      "type": 0,
+      "value": "تسجيل الدخول بكلمة المرور معطّل على هذا الخادم. سجّل الدخول باستخدام "
+    },
+    {
+      "type": 1,
+      "value": "providers"
+    },
+    {
+      "type": 0,
+      "value": " بدلًا من ذلك."
+    }
+  ],
+  "web.auth.login.passwordExpired": [
+    {
+      "type": 0,
+      "value": "انتهت صلاحية كلمة مرور الدليل. غيّرها لدى مؤسستك، ثم سجّل الدخول مرة أخرى."
+    }
+  ],
+  "web.auth.login.providerAlternatives": [
+    {
+      "type": 1,
+      "value": "first"
+    },
+    {
+      "type": 0,
+      "value": " أو "
+    },
+    {
+      "type": 1,
+      "value": "next"
+    }
+  ],
   "web.auth.login.signingIn": [
     {
       "type": 0,
@@ -8425,6 +8475,48 @@
     {
       "type": 0,
       "value": "هذا الحساب معطّل."
+    }
+  ],
+  "web.auth.oauthFailure.accountRequired": [
+    {
+      "type": 0,
+      "value": "ليس لديك حساب على هذا الخادم بعد. اطلب من المسؤول إضافتك."
+    }
+  ],
+  "web.auth.oauthFailure.alreadyLinked": [
+    {
+      "type": 0,
+      "value": "هذا الحساب مرتبط بالفعل بمزود تسجيل الدخول."
+    }
+  ],
+  "web.auth.oauthFailure.emailInUse": [
+    {
+      "type": 0,
+      "value": "يوجد حساب بهذا البريد الإلكتروني بالفعل. اطلب من المسؤول ربطه بمزود تسجيل الدخول."
+    }
+  ],
+  "web.auth.oauthFailure.fallback": [
+    {
+      "type": 0,
+      "value": "فشل تسجيل الدخول عبر المزود. حاول مرة أخرى."
+    }
+  ],
+  "web.auth.oauthFailure.identityLinkedElsewhere": [
+    {
+      "type": 0,
+      "value": "حساب المزود هذا مرتبط بالفعل بحساب آخر."
+    }
+  ],
+  "web.auth.oauthFailure.notPermitted": [
+    {
+      "type": 0,
+      "value": "لا يُسمح لحسابك لدى مزود تسجيل الدخول باستخدام هذا الخادم."
+    }
+  ],
+  "web.auth.oauthFailure.providerUnavailable": [
+    {
+      "type": 0,
+      "value": "يتعذّر الوصول إلى مزود تسجيل الدخول حاليًا. حاول مرة أخرى لاحقًا."
     }
   ],
   "web.auth.password": [

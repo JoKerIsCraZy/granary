@@ -989,6 +989,20 @@
       "value": "这里没有可播放的内容。"
     }
   ],
+  "signIn.withProvider": [
+    {
+      "type": 0,
+      "value": "使用"
+    },
+    {
+      "type": 1,
+      "value": "provider"
+    },
+    {
+      "type": 0,
+      "value": "登录"
+    }
+  ],
   "subtitleSearch.hearingImpaired": [
     {
       "type": 0,
@@ -6497,6 +6511,46 @@
       "value": "server"
     }
   ],
+  "web.auth.login.or": [
+    {
+      "type": 0,
+      "value": "或"
+    }
+  ],
+  "web.auth.login.passwordDisabledUseProvider": [
+    {
+      "type": 0,
+      "value": "此服务器已关闭密码登录。请改用"
+    },
+    {
+      "type": 1,
+      "value": "providers"
+    },
+    {
+      "type": 0,
+      "value": "登录。"
+    }
+  ],
+  "web.auth.login.passwordExpired": [
+    {
+      "type": 0,
+      "value": "你的目录密码已过期。请通过你的组织更改密码，然后重新登录。"
+    }
+  ],
+  "web.auth.login.providerAlternatives": [
+    {
+      "type": 1,
+      "value": "first"
+    },
+    {
+      "type": 0,
+      "value": "或"
+    },
+    {
+      "type": 1,
+      "value": "next"
+    }
+  ],
   "web.auth.login.signingIn": [
     {
       "type": 0,
@@ -6513,6 +6567,48 @@
     {
       "type": 0,
       "value": "此账户已停用。"
+    }
+  ],
+  "web.auth.oauthFailure.accountRequired": [
+    {
+      "type": 0,
+      "value": "你在此服务器上还没有账户。请让管理员添加你。"
+    }
+  ],
+  "web.auth.oauthFailure.alreadyLinked": [
+    {
+      "type": 0,
+      "value": "此账户已连接到登录提供商。"
+    }
+  ],
+  "web.auth.oauthFailure.emailInUse": [
+    {
+      "type": 0,
+      "value": "已存在使用此电子邮件的账户。请让管理员将其连接到登录提供商。"
+    }
+  ],
+  "web.auth.oauthFailure.fallback": [
+    {
+      "type": 0,
+      "value": "通过提供商登录失败。请重试。"
+    }
+  ],
+  "web.auth.oauthFailure.identityLinkedElsewhere": [
+    {
+      "type": 0,
+      "value": "该提供商账户已连接到另一个账户。"
+    }
+  ],
+  "web.auth.oauthFailure.notPermitted": [
+    {
+      "type": 0,
+      "value": "你在登录提供商的账户不允许使用此服务器。"
+    }
+  ],
+  "web.auth.oauthFailure.providerUnavailable": [
+    {
+      "type": 0,
+      "value": "目前无法连接登录提供商。请稍后重试。"
     }
   ],
   "web.auth.password": [

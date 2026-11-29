@@ -23,6 +23,12 @@ public sealed class LogRedactorTests
         "b2e4d22b4c656e0cf43a911f368006f78b16878727f29579361ad502c6aaf475")]
     [InlineData("Failed to open http://127.0.0.1:17518/b2e4d22b4c656e0cf43a911f368006f78b16878727f29579361ad502c6aaf475",
         "b2e4d22b4c656e0cf43a911f368006f78b16878727f29579361ad502c6aaf475")]
+    [InlineData("org.siloserver.silo:/auth/callback?code=oc-1&state=st-1&server=s", "oc-1")]
+    [InlineData("org.siloserver.silo:/auth/callback?code=oc-1&state=st-1&server=s", "st-1")]
+    [InlineData("/native/start?code_challenge=ch-1&code_challenge_method=S256&app_state=as-1", "as-1")]
+    [InlineData("{\"code\":\"oc-2\",\"code_verifier\":\"cv-2\"}", "cv-2")]
+    [InlineData("{\"code\":\"oc-2\",\"code_verifier\":\"cv-2\"}", "oc-2")]
+    [InlineData("link_ticket=lt-1", "lt-1")]
     public void Redact_MasksCredentialValues(string input, string secret)
     {
         string output = LogRedactor.Redact(input);
@@ -37,6 +43,10 @@ public sealed class LogRedactorTests
     [InlineData("expires_in=28800")]
     [InlineData("Selected profile 7 on server 0062ea42a830212a")]
     [InlineData("pinned item 12")]
+    [InlineData("Provider sign-in failed with 401 invalid_token")]
+    [InlineData("status code 404")]
+    [InlineData("mpv exited with code: 1")]
+    [InlineData("state: available")]
     public void Redact_LeavesOrdinaryTextAlone(string input)
     {
         Assert.Equal(input, LogRedactor.Redact(input));

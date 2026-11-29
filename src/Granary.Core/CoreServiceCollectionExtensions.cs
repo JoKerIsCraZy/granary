@@ -21,6 +21,7 @@ using Granary.Core.Api.Theme;
 using Granary.Core.Api.WatchParty;
 using Granary.Core.Artwork;
 using Granary.Core.Auth;
+using Granary.Core.Auth.External;
 using Granary.Core.Controller;
 using Granary.Core.Downloads;
 using Granary.Core.Http;
@@ -215,6 +216,11 @@ public static class CoreServiceCollectionExtensions
         services.AddSingleton<MpvConfigChanges>();
         // Named copies of it, in its presets folder.
         services.AddSingleton<MpvPresets>();
+        // Sign-in with a provider in the browser: the app puts in its browser, which also registers the redirect's scheme;
+        // without it nothing opens. The redirect comes back through a pipe of the flow's own (SignInCallbackPipe).
+        services.TryAddSingleton<ISignInBrowser, NoSignInBrowser>();
+        services.TryAddSingleton<ISignInCallbacks, SignInCallbackPipe>();
+        services.AddTransient<ExternalSignInFlow>();
         services.AddTransient<SignInViewModel>();
         services.AddSingleton<MediaCardActions>();
         // One per page that shows TMDB cards: each says its own cards' failed requests.

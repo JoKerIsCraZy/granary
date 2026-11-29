@@ -241,6 +241,10 @@ settingsManifest.ui.title_art.label
 # More of a library page's words, as above under catalog.sort.added.
 shuffle.nothingToPlay
 
+# A provider's button on the sign-in screen, in the words of the web's Login page: ProviderButtonViewModel in
+# src/Granary.Core/ViewModels.
+signIn.withProvider
+
 # More of the player's words, as above under bufferingQuality.autoLimited.
 subtitleSearch.hearingImpaired
 upNext.endOfPlayback
@@ -985,7 +989,9 @@ web.auth.invalidEmail
 # the web's oauthFailure text, as its sign-in words permission_denied (lib/externalSignIn.ts): Describe in
 # src/Granary.Core/ViewModels/SignInViewModel.cs. The device steps are the web's phone sign-in lines: Describe in
 # src/Granary.Core/ViewModels/DeviceSignInViewModel.cs, and the address line in
-# src/Granary.App/Controls/DeviceSignInPanel.xaml.cs.
+# src/Granary.App/Controls/DeviceSignInPanel.xaml.cs. A provider sign-in's failures are the web's oauthFailure texts
+# (lib/externalSignIn.ts), and its "or" and "Sign in with … instead" the Login page's: ExternalSignInReasons in
+# src/Granary.Core/Auth/External and SignInViewModel.cs.
 web.auth.login.device.continueOnPhone
 web.auth.login.device.denied
 web.auth.login.device.description
@@ -997,9 +1003,20 @@ web.auth.login.device.signedIn
 web.auth.login.device.title
 web.auth.login.device.waiting
 web.auth.login.heading
+web.auth.login.or
+web.auth.login.passwordDisabledUseProvider
+web.auth.login.passwordExpired
+web.auth.login.providerAlternatives
 web.auth.login.signingIn
 web.auth.loginSubtitle.default
 web.auth.oauthFailure.accountDisabled
+web.auth.oauthFailure.accountRequired
+web.auth.oauthFailure.alreadyLinked
+web.auth.oauthFailure.emailInUse
+web.auth.oauthFailure.fallback
+web.auth.oauthFailure.identityLinkedElsewhere
+web.auth.oauthFailure.notPermitted
+web.auth.oauthFailure.providerUnavailable
 web.auth.password
 
 # More of the password change's words, as above under web.auth.choosePassword.description.

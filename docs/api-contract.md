@@ -191,7 +191,8 @@ Documents the MVP reads: `GET /api/v2/playback/capabilities`, `GET /api/v2/home/
 | `GET /api/v2/system/identity` (`getServerIdentity`) | public | `server_id`: UUID, stable per deployment across restarts and URL changes. Self-asserted; authorizes nothing |
 | `GET /api/v2/system/setup` (`getSetupStatus`) | public | `needs_setup`, `wizard_completed` |
 | `GET /api/v2/theme/branding` | public | `server_name` (display name), `accent_color`, `wordmark_url` (the sidebar's picture), `mark_url` (the collapsed sidebar's square picture); only pictures on the server itself are used |
-| `GET /api/v2/auth/providers` (`listAuthProviders`) | public | `password_login` (bool), `items[]` |
+| `GET /api/v2/auth/providers` (`listAuthProviders`) | public | `password_login` (bool; absent on older servers, read as true), `items[]` (`id`, `display_name`, `mode`, `default`, `installation_id`, `native_start_path`) |
+| `GET /api/v2/auth/oauth/capabilities` (`getOAuthHandshakeCapabilities`) | public | `state`, `native` (the apps' browser sign-in is served) |
 | `GET /api/v2/system/connections` (`getServerConnections`) | bearer, account only | `endpoints[]`, optional `local_route { spki_sha256, url? }` |
 
 v2 has no health operation. The retained liveness probe is `GET /api/v1/health`
@@ -284,7 +285,7 @@ it the server routes by account (local password, otherwise the LDAP plugin).
 |---|---|---|
 | `401 invalid_token` | Wrong username or password (there is no dedicated code) | "Wrong username or password" |
 | `403 permission_denied` | Account disabled | Show message |
-| `403 local_login_disabled` | Local password sign-in turned off | Offer device sign-in |
+| `403 local_login_disabled` | Local password sign-in turned off | Hide the form; name the providers ([4.3](#43-provider-sign-in-in-the-browser)), else offer device sign-in |
 | `403 not_permitted` / `password_expired` / `account_required`, `409 email_in_use` / `identity_linked_elsewhere`, `503 provider_unavailable` | Directory (LDAP) outcomes | Show message |
 | `429 rate_limited` + `Retry-After` | 10 failed attempts in 15 min lock the name for 15 min; per-IP bucket 20/min | Show remaining time |
 | `503 dependency_unavailable` (`Retry-After: 1`) | Server busy hashing passwords | Retry after the delay |
@@ -301,8 +302,9 @@ change, refresh the tokens to drop the restriction. Change-password errors
 permission_denied`, `409 conflict` (password sign-in disabled), `429` and `503`. (Android ignores this flag; the Windows client
 should show a change-password screen.)
 
-If `GET /api/v2/auth/providers` reports `password_login: false`, the server is OAuth-only: offer
-device sign-in, which works for any account because the approving device can sign in any way.
+If `GET /api/v2/auth/providers` reports `password_login: false`, no listed provider takes a password: the form is
+hidden. The provider buttons ([4.3](#43-provider-sign-in-in-the-browser)) remain, and device sign-in, which works for
+any account because the approving device can sign in any way.
 
 ### 4.2 Device / QR sign-in
 
@@ -341,10 +343,50 @@ on pending, corrected for clock skew); on `expired`, `consumed`, `canceled` or `
 in place; QR encodes `verification_uri_complete` (error correction M); show `<host>/activate` and the
 spaced code.
 
-### 4.3 Not in the MVP
+### 4.3 Provider sign-in in the browser
 
-External sign-in (OIDC via the system browser: `/auth/oauth/*`), network-identity sign-in, signup,
-invitations, password reset and first-run setup exist in v2 but are out of scope.
+Source: `silo-server/docs/auth-api.md` ("External sign-in", "OAuth sign-in flows"),
+`silo-server/docs/architecture/external-sign-in.md` ("Native apps"); the apps' `ExternalSignIn.swift` (Apple) and
+`NativeSignIn.kt`, `NativeSignInCoordinator.kt` (Android). Granary: `src/Granary.Core/Auth/External`.
+
+What the screen offers: `listAuthProviders` and `getOAuthHandshakeCapabilities`, read together. An `oauth` provider gets a
+button ("Sign in with {name}", the default one first) when the handshake document says `state: available` and
+`native: true` and the provider has a `native_start_path` that ends in `/api/v2/auth/oauth/<id>/native/start` (a scheme, a
+host, `//`, `\` or a fragment refuse it). A 404 on either document is a server that predates it: password only. Other
+modes (`network`) are not offered yet.
+
+1. Confirm the saved server: `GET /api/v2/system/identity` on the saved address. A saved `server_id` it no longer
+   answers, or no id at all, starts nothing.
+2. Make a random `app_state` and a PKCE verifier (32 random bytes, unpadded base64url each); both stay in memory.
+3. The start: the API path of `native_start_path` (anything before it is dropped) under the saved base, keeping its
+   path prefix, with the server's query members and then `code_challenge` (S256), `code_challenge_method=S256` and
+   `app_state`. Its origin must be the saved base's. It opens in the default browser.
+4. The server redirects to `org.siloserver.silo:/auth/callback` with `code`, `state`, `server`, `iss`, or `error`. Windows
+   starts Granary with it; that start hands it to the waiting Granary (docs/architecture.md, "Signing in with a provider")
+   and ends.
+5. A redirect counts only with this flow's `state` (fixed-time compare); any other leaves the flow waiting. Once it fits:
+   `iss` must be the saved base's origin, written as a browser sends `Host` (lower case, punycode, IPv6 in RFC 5952 form
+   and brackets, default port left out), and `server` the confirmed id; otherwise the code is dropped ("This sign-in came
+   back from a different server. Nothing was signed in."). Only then are `error` or `code` read; `link=1` is no sign-in.
+6. `POST /api/v2/auth/oauth/complete` (`completeOAuthLogin`) on the saved address only, public, non-retryable:
+   `{ "code", "code_verifier" }` → the `TokenPair` (plus `next`, ignored). The session is stored as a password sign-in's.
+7. The flow waits 10 minutes at most, as the server's. The saved server never changes because of a sign-in.
+
+| Answer | Text |
+|---|---|
+| `error=` `not_permitted`, `account_required`, `email_in_use`, `identity_linked_elsewhere`, `account_disabled`, `provider_unavailable`, `already_linked`, else | the web's `web.auth.oauthFailure.*` |
+| `error=state_invalid` / `session_expired`, the 10 minutes passed | the apps' (`granary.signIn.provider.stateInvalid` / `.sessionExpired`) |
+| complete `400 invalid_grant` | as `state_invalid` |
+| complete `401 invalid_token` / `session_expired` | as `session_expired` |
+| complete `403 permission_denied` | account disabled |
+| complete `429`, `503 dependency_unavailable` | as a password sign-in's |
+
+Not done yet: `prompt=select_account` after an explicit sign-out (`select_account` in the handshake document), linking an
+identity from Settings, and network identity sign-in (`signInWithNetworkIdentity`).
+
+### 4.3a Not in the MVP
+
+Network-identity sign-in, signup, invitations, password reset and first-run setup exist in v2 but are out of scope.
 
 ### 4.4 Signed-in sessions and devices
 
@@ -3180,8 +3222,8 @@ HDR with libplacebo. An honest, conservative first report:
 ### 13.3 Not in the MVP
 
 Control socket and `plan_invalidated_v1`, `buffering_quality_v1`, the realtime events socket,
-the LAN local route, trickplay, progress bootstrap (`/sync/progress` came with downloads, 14.7), external (OIDC) sign-in,
-signup, invitations, setup wizard, audiobooks, ebooks, watch together, admin.
+the LAN local route, trickplay, progress bootstrap (`/sync/progress` came with downloads, 14.7), external (OIDC) sign-in
+(came in 4.3), signup, invitations, setup wizard, audiobooks, ebooks, watch together, admin.
 
 ### 13.4 Open questions for the Phase 1 spike
 
