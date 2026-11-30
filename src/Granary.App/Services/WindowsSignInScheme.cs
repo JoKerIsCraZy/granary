@@ -23,14 +23,14 @@ internal static class WindowsSignInScheme
     {
         // The registration Windows uses: the user's if there is one, else the machine's (HKEY_CLASSES_ROOT's merged view).
         string? command;
-        bool marked;
+        string? mark;
         using (var effective = Registry.ClassesRoot.OpenSubKey(NativeSignIn.CallbackScheme))
         {
             using var open = effective?.OpenSubKey(CommandPath);
             command = open?.GetValue(null) as string;
-            marked = effective?.GetValue(SignInSchemeRegistration.MarkName) is string { Length: > 0 };
+            mark = effective?.GetValue(SignInSchemeRegistration.MarkName) as string;
         }
-        var action = SignInSchemeRegistration.Decide(command, marked, exePath, File.Exists);
+        var action = SignInSchemeRegistration.Decide(command, mark, exePath, ProgramProbe.System);
         if (action != SignInSchemeAction.Write)
         {
             return action;

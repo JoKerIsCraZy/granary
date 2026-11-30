@@ -1148,9 +1148,12 @@ A provider (OIDC) sign-in runs in the default browser and comes back through Sil
   `shell\open\command` → `"<Granary.exe>" "%1"`), for the current user only (`WindowsSignInScheme`). It is written when a
   provider sign-in starts, never at a plain start, so a second build (a worktree, a debug run) only takes it over when
   someone signs in with it, and a start for tests writes nothing. `SignInSchemeRegistration.Decide` keeps it when it opens
-  this exe, and writes it when there is none, when it carries Granary's mark (`GranaryProgram`, written beside it) for
-  another exe, or when the program it starts is certainly gone (a quoted path, or one without spaces, that does not
-  exist). It judges the registration Windows uses (`HKEY_CLASSES_ROOT`, the user's over the machine's) and writes only the
+  this exe, and writes it when there is none, when Granary's mark beside it (`GranaryProgram`, the exe Granary wrote the
+  command for) names the very program the command starts (another install's), or when that program is certainly gone:
+  after its environment variables are expanded, a fully qualified local path on a ready drive, in a folder that exists and
+  can be read, where the file is not. A bare name found through App Paths or PATH, a share, a drive that is not ready or a
+  folder that cannot be read never counts as gone, and a command another program rewrote under a stale mark is that
+  program's. It judges the registration Windows uses (`HKEY_CLASSES_ROOT`, the user's over the machine's) and writes only the
   user's. Another program's, or one whose program cannot be told for certain (an unquoted path with spaces), is left alone:
   the sign-in then says another app handles these sign-ins. Of several Granary installs or builds, the last one to start a
   sign-in holds it; a sign-in still waiting in another of them then gets no redirect and ends after its 10 minutes (or
