@@ -3,10 +3,12 @@ using CommunityToolkit.Mvvm.Input;
 using Granary.Core.Abstractions;
 using Granary.Core.Api;
 using Granary.Core.Api.Auth;
+using Granary.Core.Api.Theme;
 using Granary.Core.Auth;
 using Granary.Core.Auth.External;
 using Granary.Core.Servers;
 using Granary.Core.Texts;
+using Granary.Core.Theme;
 using Microsoft.Extensions.Logging;
 
 namespace Granary.Core.ViewModels;
@@ -20,6 +22,7 @@ public sealed partial class SignInViewModel(
     ISessionManager session,
     IServerRegistry registry,
     AuthApi auth,
+    BrandingApi branding,
     ExternalSignInFlow browserSignIn,
     INavigationService navigation,
     ILogger<SignInViewModel> logger) : ObservableObject
@@ -88,6 +91,21 @@ public sealed partial class SignInViewModel(
     [ObservableProperty]
     public partial string Status { get; private set; } = "";
 
+    /// <summary>
+    /// The server's own mark beside its name, from its public branding; null shows Silo's mark, as the web's
+    /// <c>components/SiloBrand.tsx</c> falls back to it. The mark last seen shows until the server answers.
+    /// </summary>
+    [ObservableProperty]
+    public partial Uri? ServerMark { get; private set; }
+
+    /// <summary>The server's login background (<c>login_bg_url</c>), behind the screen as on the web; null keeps Granary's own.</summary>
+    [ObservableProperty]
+    public partial Uri? LoginBackground { get; private set; }
+
+    /// <summary>The line under the name: the administrator's login subtitle, else the web's default (<c>hooks/useServerBranding.ts</c>).</summary>
+    [ObservableProperty]
+    public partial string LoginSubtitle { get; private set; } = AppText.Get("web.auth.loginSubtitle.default");
+
     public async Task LoadAsync(string? serverEntryId, CancellationToken cancellationToken = default)
     {
         Server = (serverEntryId is null ? null : registry.Find(serverEntryId)) ?? session.ActiveServer;
@@ -96,6 +114,8 @@ public sealed partial class SignInViewModel(
             Status = AppText.Get("granary.signIn.serverGone");
             return;
         }
+        ServerMark = ServerAssets.Saved(Server.BaseUri, Server.Branding?.Mark);
+        var brandingRead = ReadBrandingAsync(Server, cancellationToken);
         try
         {
             var options = await SignInOptions.LoadAsync(auth, Server.BaseUri, cancellationToken);
@@ -107,6 +127,32 @@ public sealed partial class SignInViewModel(
         {
             // Keep the form: the login answer says what is allowed. A read that timed out counts as one that failed.
             logger.LogWarning(ex, "Could not read the sign-in options of server {ServerEntryId}", Server.Id);
+        }
+        await brandingRead;
+    }
+
+    // silo-server internal/branding DefaultLoginSubtitle: server text, so it stays English.
+    private const string ServerDefaultLoginSubtitle = "Sign in with an existing account.";
+
+    // The branding is public (docs/api-contract.md), so it is read before anyone signs in, as the web's login page reads it.
+    // A read that fails keeps what shows: the mark last seen, and the default subtitle.
+    private async Task ReadBrandingAsync(ServerEntry server, CancellationToken cancellationToken)
+    {
+        try
+        {
+            var answer = await branding.GetAsync(server.BaseUri, cancellationToken);
+            ServerMark = ServerAssets.Resolve(server.BaseUri, answer.MarkUrl);
+            LoginBackground = ServerAssets.Resolve(server.BaseUri, answer.LoginBgUrl);
+            // The server sends its English default when no administrator set one; the web shows its translation then
+            // (contexts/BrandingProvider.tsx, SERVER_DEFAULT_LOGIN_SUBTITLE).
+            LoginSubtitle = string.IsNullOrWhiteSpace(answer.LoginSubtitle) || answer.LoginSubtitle == ServerDefaultLoginSubtitle
+                ? AppText.Get("web.auth.loginSubtitle.default")
+                : answer.LoginSubtitle;
+        }
+        catch (Exception ex) when (ex is HttpRequestException or SiloApiException
+            || (ex is OperationCanceledException && !cancellationToken.IsCancellationRequested))
+        {
+            logger.LogWarning(ex, "Could not read the branding of server {ServerEntryId}", server.Id);
         }
     }
 

@@ -12,6 +12,8 @@ release's section is what its update says it changes (docs/release.md).
   with …" button for each provider your Silo server offers apps. It opens the provider in your browser, and Granary
   comes back to the front signed in. While it waits, Cancel stops it; a server that only signs in through its provider
   no longer shows the password form.
+- **The sign-in screen shows your Silo server's branding:** its own logo beside its name (Silo's logo where it has
+  none), its login subtitle, and its login background, as Silo's web login does.
 
 ### Fixed
 

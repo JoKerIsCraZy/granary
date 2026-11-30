@@ -588,7 +588,10 @@ Signing out keeps the entry but drops its tokens and profile; removing a server 
 over its theme (`web/src/lib/accentColor.ts`): only `#rgb` or `#rrggbb` counts (the admin's setting is free text,
 `branding.accent_color`); it recolours the primary actions, the focus ring and the selection, and labels on it turn
 white when white contrasts more than the dark label `#141417`. Granary reads it for the active server
-(`ServerAccent`) and paints it as the web does (`AccentPalette`, `AccentPainter`).
+(`ServerAccent`) and paints it as the web does (`AccentPalette`, `AccentPainter`). The sign-in screen reads it too, for
+the server it signs in to (`SignInViewModel`): `mark_url` beside the server's name, `login_subtitle` under it (the
+server's English default `Sign in with an existing account.` shows the translated default, as the web does), and
+`login_bg_url` behind the screen. Pictures count only on the server itself (`ServerAssets`).
 
 - **Without an accent** (none set, anything but hex, a server never read, no server at all as on the sign-in pages)
   Granary uses what the web uses then: Cinema Dark's own primary `#e8e8ec` with the dark label `#141417`

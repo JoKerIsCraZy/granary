@@ -7,6 +7,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
+using Microsoft.UI.Xaml.Media.Imaging;
 using Microsoft.UI.Xaml.Navigation;
 using Windows.System;
 
@@ -60,11 +61,64 @@ public sealed partial class SignInPage : Page, IOwnFocus
         {
             StartWhenAllowed();
         }
+        else if (e.PropertyName == nameof(SignInViewModel.ServerMark))
+        {
+            ShowServerMark();
+        }
+        else if (e.PropertyName == nameof(SignInViewModel.LoginBackground))
+        {
+            ShowLoginBackground(ViewModel.LoginBackground);
+        }
         else if (e.PropertyName == nameof(SignInViewModel.Status))
         {
             // The refusal's box appears with it, too late for a live region.
             Announcer.Announce(this, ViewModel.Status, "SignInStatus");
         }
+    }
+
+    // The server's mark in place of Silo's while it opens; Silo's stays where the server has none or its picture fails.
+    private void ShowServerMark()
+    {
+        if (ViewModel.ServerMark is not { } url)
+        {
+            ServerMarkImage.Source = null;
+            ServerMarkImage.Visibility = Visibility.Collapsed;
+            SiloMark.Visibility = Visibility.Visible;
+            return;
+        }
+        if (ServerMarkImage.Source is BitmapImage { UriSource: { } shown } && shown == url)
+        {
+            return;
+        }
+        ServerMarkImage.Source = new BitmapImage { DecodePixelType = DecodePixelType.Logical, DecodePixelHeight = 44, UriSource = url };
+        ServerMarkImage.Visibility = Visibility.Visible;
+        SiloMark.Visibility = Visibility.Collapsed;
+    }
+
+    // The shell's own background gives way to the picture, which shows under the web's scrim; without one it is as before.
+    private void ShowLoginBackground(Uri? url)
+    {
+        if (url is null)
+        {
+            LoginBackgroundImage.Source = null;
+            LoginBackgroundImage.Visibility = Visibility.Collapsed;
+            LoginScrim.Visibility = Visibility.Collapsed;
+            Shell.ClearValue(BackgroundProperty);
+            return;
+        }
+        LoginBackgroundImage.Source = new BitmapImage { UriSource = url };
+        LoginBackgroundImage.Visibility = Visibility.Visible;
+        LoginScrim.Visibility = Visibility.Visible;
+        Shell.Background = new Microsoft.UI.Xaml.Media.SolidColorBrush(Microsoft.UI.Colors.Transparent);
+    }
+
+    private void OnLoginBackgroundFailed(object sender, ExceptionRoutedEventArgs e) => ShowLoginBackground(null);
+
+    private void OnServerMarkFailed(object sender, ExceptionRoutedEventArgs e)
+    {
+        ServerMarkImage.Source = null;
+        ServerMarkImage.Visibility = Visibility.Collapsed;
+        SiloMark.Visibility = Visibility.Visible;
     }
 
     // Every way waits for the consent to an unencrypted connection. As on Silo's web, the code shows when asked for
