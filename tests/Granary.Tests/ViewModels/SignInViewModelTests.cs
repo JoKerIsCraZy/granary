@@ -190,10 +190,11 @@ public sealed class SignInViewModelTests
         {
             SynchronizationContext.SetSynchronizationContext(previous);
         }
-        // The redirect came and was checked; its continuation waits for the UI thread, where Cancel comes first.
+        // The redirect comes and is checked. The view model's continuation is the only thing posted to the UI queue, and only
+        // once the check returned: Cancel comes after that post and before the queue runs anything.
         string state = await _browser.StateAsync();
         _callbacks.Deliver($"org.siloserver.silo:/auth/callback?code=c&state={state}&server=server-1&iss=https%3A%2F%2Fsilo.test");
-        await ui.PumpUntilAsync(() => _browser.Returns > 0);
+        await ui.FirstPost.WaitAsync(TimeSpan.FromSeconds(10), TestContext.Current.CancellationToken);
         viewModel.CancelBrowserSignInCommand.Execute(null);
         await ui.PumpUntilAsync(() => running.IsCompleted);
         await running;
@@ -207,9 +208,18 @@ public sealed class SignInViewModelTests
     private sealed class QueuedContext : SynchronizationContext
     {
         private readonly System.Collections.Concurrent.ConcurrentQueue<(SendOrPostCallback Callback, object? State)> _work = new();
+        private readonly TaskCompletionSource _firstPost = new(TaskCreationOptions.RunContinuationsAsynchronously);
 
-        public override void Post(SendOrPostCallback d, object? state) => _work.Enqueue((d, state));
+        /// <summary>Done once something was posted, before it runs.</summary>
+        public Task FirstPost => _firstPost.Task;
 
+        public override void Post(SendOrPostCallback d, object? state)
+        {
+            _work.Enqueue((d, state));
+            _firstPost.TrySetResult();
+        }
+
+        /// <summary>Runs what was posted, and what that posts, until <paramref name="done"/>.</summary>
         public async Task PumpUntilAsync(Func<bool> done)
         {
             var deadline = DateTime.UtcNow.AddSeconds(10);
@@ -220,8 +230,7 @@ public sealed class SignInViewModelTests
                 SetSynchronizationContext(this);
                 try
                 {
-                    // The condition is asked before each item: one posted while draining must not run past it.
-                    while (!done() && _work.TryDequeue(out var item))
+                    while (_work.TryDequeue(out var item))
                     {
                         item.Callback(item.State);
                     }
