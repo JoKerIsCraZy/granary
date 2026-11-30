@@ -32,7 +32,7 @@ public sealed partial class ProfileSettingsRow : ObservableObject
     public string Name => Profile.Name;
 
     /// <summary>The picture; null shows <see cref="Initial"/>.</summary>
-    public AvatarImage? Avatar => Item.AvatarUrl is { } url ? new AvatarImage(url, Item.AvatarIsServerPreset) : null;
+    public AvatarImage? Avatar => Item.Avatar;
 
     /// <summary>The web's fallback: the name's first letter, upper-case.</summary>
     public string Initial => Name.Length == 0 ? "?" : StringInfo.GetNextTextElement(Name).ToUpperInvariant();

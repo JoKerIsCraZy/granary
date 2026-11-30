@@ -6,8 +6,6 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
-using Microsoft.UI.Xaml.Media;
-using Microsoft.UI.Xaml.Media.Imaging;
 using Microsoft.UI.Xaml.Navigation;
 using Windows.System;
 
@@ -15,9 +13,6 @@ namespace Granary.App.Views;
 
 public sealed partial class ProfilePickerPage : Page, IOwnFocus
 {
-    private const string LockGlyph = "\uE72E";
-    private const int AvatarDecodeSize = 120;
-
     private bool _isPinDialogShown;
     private bool _hasFocusedFirstTile;
     private ProfileItemViewModel? _promptedProfile;
@@ -227,13 +222,6 @@ public sealed partial class ProfilePickerPage : Page, IOwnFocus
     }
 
     // Static because x:Bind function bindings in the item template call them without the page.
-    // The avatar URL is presigned: BitmapImage fetches it without credentials, as the server requires.
-    public static ImageSource? AvatarImage(Uri? avatarUrl) => avatarUrl is null
-        ? null
-        : new BitmapImage(avatarUrl) { DecodePixelWidth = AvatarDecodeSize, DecodePixelType = DecodePixelType.Logical };
-
-    public static string LockBadge(bool hasPin) => hasPin ? LockGlyph : "";
-
     public static bool HasText(string text) => !string.IsNullOrEmpty(text);
 
     public static InfoBarSeverity StatusSeverity(bool hasLoadError) => hasLoadError ? InfoBarSeverity.Error : InfoBarSeverity.Warning;

@@ -57,6 +57,21 @@ public sealed class ProfileItemViewModelTests
         Assert.Equal(mayBeSvg, item.AvatarIsServerPreset);
     }
 
+    // The picker's tile, the sidebar and Settings load the picture from one value, so a preset reaches each of them as one that
+    // may be drawn as SVG.
+    [Fact]
+    public void Avatar_CarriesWhetherThePictureIsAServerPreset()
+    {
+        var preset = new Profile("7", "Elena", true, false, false, "preset:avatar-1", "preset", "/profile-avatars/avatar-1.svg", "en", "en", "auto");
+        var upload = preset with { AvatarSource = "upload", AvatarUrl = "/api/v2/artwork/profile-avatars/1/7/w256.webp?exp=1&sig=a" };
+
+        Assert.Equal(new AvatarImage(new Uri("https://nas.example/silo/profile-avatars/avatar-1.svg"), true),
+            ProfileItemViewModel.From(preset, PrefixedBase).Avatar);
+        Assert.Equal(new AvatarImage(new Uri("https://nas.example/silo/api/v2/artwork/profile-avatars/1/7/w256.webp?exp=1&sig=a"), false),
+            ProfileItemViewModel.From(upload, PrefixedBase).Avatar);
+        Assert.Null(ProfileItemViewModel.From(preset with { AvatarUrl = null }, PrefixedBase).Avatar);
+    }
+
     [Theory]
     [InlineData("Laura Palmer", "LP")]
     [InlineData("tom", "T")]

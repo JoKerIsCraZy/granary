@@ -108,7 +108,7 @@ public sealed partial class SidebarViewModel : ObservableObject, IDisposable
     /// The profile's picture (<c>avatar_url</c>); null without one, and at once while another profile or none acts. Read again
     /// with the profile, so a picture changed elsewhere shows within <see cref="StaleAfter"/>.
     /// </summary>
-    public AvatarImage? Avatar => Profile is { AvatarUrl: { } url } profile ? new AvatarImage(url, profile.AvatarIsServerPreset) : null;
+    public AvatarImage? Avatar => Profile?.Avatar;
 
     /// <summary>The account's name under the profile's in the profile menu, as the web's; empty when it is the same name.</summary>
     public string AccountName => Profile is { } profile && _session.Account?.Username is { Length: > 0 } username && username != profile.Name
