@@ -102,9 +102,10 @@ public sealed partial class SignInViewModel(
             Providers = [.. options.BrowserProviders.Select(p => new ProviderButtonViewModel(p))];
             IsPasswordSignInAvailable = options.AcceptsPasswords;
         }
-        catch (Exception ex) when (ex is HttpRequestException or SiloApiException)
+        catch (Exception ex) when (ex is HttpRequestException or SiloApiException
+            || (ex is OperationCanceledException && !cancellationToken.IsCancellationRequested))
         {
-            // Keep the form: the login answer says what is allowed.
+            // Keep the form: the login answer says what is allowed. A read that timed out counts as one that failed.
             logger.LogWarning(ex, "Could not read the sign-in options of server {ServerEntryId}", Server.Id);
         }
     }

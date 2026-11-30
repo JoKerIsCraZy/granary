@@ -1165,12 +1165,15 @@ A provider (OIDC) sign-in runs in the default browser and comes back through Sil
   all (before Velopack's hooks, any window, log or data), hands it on through the named pipe
   `Granary.SignIn.<first 16 bytes of SHA-256(scheme + ":" + app_state), hex>` and ends. Only the flow that waits for that
   state listens there, and only while it waits; the pipe takes the current user's connections only
-  (`PipeOptions.CurrentUserOnly`) and must be the first instance of its name (`FirstPipeInstance`), so nothing can hold it
-  first. Any web page can open such a redirect, so a start that carries one anywhere on its command line never opens a
-  window (`SignInLaunch`): it waits at most half a second for the flow's pipe, and a redirect for which nothing waits is
-  dropped. The forwarding start lets the waiting process take the foreground (`AllowSetForegroundWindow` for the pipe's server), which
-  then brings its window to the front.
-- **Secrets.** The verifier and the state live only in the flow's memory; the start address carries the challenge.
+  (`PipeOptions.CurrentUserOnly`) and asks to be the first instance of its name (`FirstPipeInstance`): if any process
+  created that name before (it would have to guess the hash of a random state), the listener fails and the sign-in does
+  not start, instead of sharing the name. Any web page can open such a redirect, so a start that carries one anywhere on
+  its command line never opens a window (`SignInLaunch`): it waits at most half a second for the flow's pipe, and a
+  redirect for which nothing waits is dropped. The forwarding start lets the waiting process take the foreground
+  (`AllowSetForegroundWindow` for the pipe's server), which then brings its window to the front.
+- **Secrets.** The verifier and the state are kept only in the flow's memory, never stored or logged. The state travels
+  in the start address (`app_state`) and comes back in the redirect; the start address carries the challenge, not the
+  verifier, which is sent once, in the body of the code's redemption at the saved address.
   `NativeSignInCallback`, `CompleteOAuthLoginRequest` and `BrowserSignIn` print without their secrets, and `LogRedactor`
   masks `code`, `state`, `app_state`, `code_verifier` and `link_ticket` values. A redirect read by the wrong process is worth
   nothing without the verifier.

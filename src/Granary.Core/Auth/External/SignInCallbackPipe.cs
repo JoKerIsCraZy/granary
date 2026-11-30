@@ -22,9 +22,10 @@ public interface ISignInCallbackListener : IDisposable
 /// The app redirect from the browser to the Granary that started the sign-in. The browser starts Granary again with the
 /// redirect as its argument (<c>Program.Main</c>); that start hands it on through a named pipe and ends. Granary runs no
 /// single instance, so the pipe is the flow's own: its name comes from a hash of the flow's <c>app_state</c>, it exists only
-/// while that flow waits, it takes the current user's connections only, and the first instance of the name is required,
-/// so no other program can hold it first. A redirect that reaches no waiting flow is dropped. Even a redirect read by the
-/// wrong process is worth nothing without the PKCE verifier, which never leaves the waiting flow's memory.
+/// while that flow waits, it takes the current user's connections only, and it asks to be the first instance of the name:
+/// if another process created the name before, the listener fails and the sign-in does not start, rather than sharing it. A
+/// redirect that reaches no waiting flow is dropped. Even a redirect read by the wrong process is worth nothing without the
+/// PKCE verifier, which stays in the waiting flow's memory until the code's redemption sends it to the saved address.
 /// </summary>
 public sealed class SignInCallbackPipe : ISignInCallbacks
 {

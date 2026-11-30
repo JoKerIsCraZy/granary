@@ -96,6 +96,22 @@ public sealed class SignInViewModelTests
     }
 
     [Fact]
+    public async Task Load_AReadThatTimesOut_KeepsTheForm()
+    {
+        var server = await _registry.AddOrUpdateAsync(new Uri("https://silo.test"), "Living room", "server-1", TestContext.Current.CancellationToken);
+        var handler = new FakeHttpMessageHandler((_, _) => Task.FromException<HttpResponseMessage>(new TaskCanceledException("timed out")));
+        var http = new SiloHttp(new HttpClient(handler));
+        var flow = new ExternalSignInFlow(new AuthApi(http), new SystemApi(http), _session, _registry, _browser, _callbacks, new ManualTimeProvider(),
+            _logs.For<ExternalSignInFlow>());
+        var viewModel = new SignInViewModel(_session, _registry, new AuthApi(http), flow, _navigation, _logs.For<SignInViewModel>());
+
+        await viewModel.LoadAsync(server.Id, TestContext.Current.CancellationToken);
+
+        Assert.True(viewModel.IsPasswordSignInAvailable);
+        Assert.Empty(viewModel.Providers);
+    }
+
+    [Fact]
     public async Task Load_AServerThatDoesNotSayWhetherPasswordsWork_KeepsTheForm()
     {
         _providers = """{"items":[]}""";
