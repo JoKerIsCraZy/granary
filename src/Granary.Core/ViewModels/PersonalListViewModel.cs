@@ -40,7 +40,7 @@ public sealed record ListMediaScope(string? Type)
 /// those sources (<c>pages/Catalog.tsx</c>). The list's own order comes first ("List Order", History's "Watch History",
 /// a collection's "Collection Order"); the other sorts, a media scope and the Filters narrow it. The grid loads by window. A visit
 /// after the viewer's state changed (<see cref="ViewerStateChanges"/>: a favourite, a watched mark, playback) loads it
-/// again. The watchlist also shows "Not in your library yet" (<see cref="Titles"/>) as a second tab, while the server keeps
+/// again. A title taken off the watchlist from a card leaves the watchlist at once (Watchlist). The watchlist also shows "Not in your library yet" (<see cref="Titles"/>) as a second tab, while the server keeps
 /// titles the library does not have. On History the viewer can pick titles and clear their watch data (Selection).
 /// </summary>
 public sealed partial class PersonalListViewModel : ObservableObject
@@ -73,6 +73,7 @@ public sealed partial class PersonalListViewModel : ObservableObject
     private readonly ViewerStateChanges? _changes;
     private readonly CollectionsApi? _collections;
     private readonly IConfirmation? _confirmation;
+    private readonly MediaCardActions? _cardActions;
     private (string? ServerId, string? ProfileId, string Source, CollectionRouteParameter? Collection)? _loadedFor;
     private CollectionRouteParameter? _collection;
     private long _loadedVersion;
@@ -80,8 +81,9 @@ public sealed partial class PersonalListViewModel : ObservableObject
 
     public PersonalListViewModel(ISessionManager session, CatalogApi catalog, ImageParameterCache images, INavigationService navigation,
         WatchlistTitlesViewModel titles, ILogger<PersonalListViewModel> logger, ViewerStateChanges? changes = null, CollectionsApi? collections = null,
-        IConfirmation? confirmation = null)
+        IConfirmation? confirmation = null, MediaCardActions? cardActions = null)
     {
+        _cardActions = cardActions;
         _collections = collections;
         _confirmation = confirmation;
         _session = session;
@@ -194,6 +196,7 @@ public sealed partial class PersonalListViewModel : ObservableObject
         }
         if (source == CatalogSources.Watchlist)
         {
+            FollowCards();
             return Task.WhenAll(LoadUnlessCurrentAsync(), Titles.ActivateAsync());
         }
         Titles.Deactivate();
@@ -201,7 +204,11 @@ public sealed partial class PersonalListViewModel : ObservableObject
     }
 
     /// <summary>The page left: the watchlist's titles stop following their downloads.</summary>
-    public void Deactivate() => Titles.Deactivate();
+    public void Deactivate()
+    {
+        StopFollowingCards();
+        Titles.Deactivate();
+    }
 
     /// <summary>Shows a collection's titles, as <see cref="ActivateAsync"/> a list's.</summary>
     public Task ShowCollectionAsync(CollectionRouteParameter collection)
@@ -219,6 +226,7 @@ public sealed partial class PersonalListViewModel : ObservableObject
 
     private void Show(string source, string title, string description, CollectionRouteParameter? collection)
     {
+        StopFollowingCards();
         _collection = collection;
         Source = source;
         LeaveHistory();
@@ -314,6 +322,7 @@ public sealed partial class PersonalListViewModel : ObservableObject
         }
         int start = ++_starts;
         _loadedFor = Key();
+        ForgetGridRemovals();
         // History's picks are of the titles shown before: another filter, scope or sort could hide some, and Remove would
         // clear watch data the viewer can't see. Selecting goes on, with nothing picked.
         if (Selection.HasPicks)

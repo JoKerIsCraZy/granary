@@ -709,6 +709,21 @@ memory 1.6 to 1.05 GB, and single gen2 pauses that XAML starts (DisconnectUnused
 timer ticks, a minute of fast switches and scrolling, maximized on the ultrawide: UI thread silent over 0.7 s 8 times to
 4, the longest GC pause 2.8 to 1.9 s, GC pauses 20.8 to 13.3 s.
 
+A card's own changes (`MediaCardActions`) show at once and are kept by content id; `ChangeStarted` tells of each with
+the state before and after, and `ChangeAnswered` whether the server took it. The Watchlist follows both while it shows:
+a title its card takes off the watchlist leaves the grid at once (`LibraryGridViewModel.Remove`), and the answer settles
+it or puts it back (`Settle`, `Restore`); a card's other changes leave it. The grid loads by window at list positions
+(the window cursor fences insertions only, so a seek after a removal counts the new places), so a title taken out or put
+back moves those after it by a place (a title put back goes where it was among the others still out). Once every removal
+was answered, while titles after the first moved place are still to load, or a page landed meanwhile at places the
+server counted otherwise, the pages from there on are read again where they now stand. Each answer is matched to its own
+change (`CardChange`), so another change of the title answering meanwhile settles nothing; a list read again while a
+removal is on its way (another sort, a Retry, a refused cursor) loses the title when the removal goes through, and one
+that lands only after the answer is read again on the next visit. Its own change needs no reload on the next visit when
+it took the title out of the list shown and nothing else changed since the list was read (`ViewerStateChanges.Version` one ahead; the events lane takes the
+server's news of it for its echo); a failed one is read again then, since a request lost on its way back may have gone
+through.
+
 ## The server's branding
 
 `ServerAccent` (Core) reads the active server's branding (docs/api-contract.md, 6.5.1) and offers its accent (`Palette`),

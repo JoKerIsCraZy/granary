@@ -40,6 +40,10 @@ public sealed partial class LibraryGridViewModel(CatalogApi catalog, ILogger log
     private bool _restartedForCursor;
     private CancellationTokenSource _run = new();
     private (int First, int Last) _inView = (0, DefaultPageSize - 1);
+    // Titles taken out whose removal is still on its way, the first place they moved, and whether a page landed meanwhile.
+    private readonly List<GridRemoval> _pending = [];
+    private int _shiftedFrom = int.MaxValue;
+    private bool _placedWhilePending;
 
     /// <summary>A card or a <see cref="MediaCard.Placeholder"/> for every title; a new listing brings a new list.</summary>
     [ObservableProperty]
@@ -118,6 +122,134 @@ public sealed partial class LibraryGridViewModel(CatalogApi catalog, ILogger log
         }
     }
 
+    /// <summary>
+    /// Takes a title out at once, before the server answered, as the apps' watchlist screens do; null when the grid does not
+    /// show it. The titles after it move up a place. <see cref="Settle"/> or <see cref="Restore"/> follows the answer.
+    /// </summary>
+    public GridRemoval? Remove(string contentId)
+    {
+        lock (_gate)
+        {
+            int index = IndexOf(contentId);
+            if (index < 0)
+            {
+                return null;
+            }
+            var card = Cards[index];
+            Cards.RemoveAt(index);
+            // Titles out before it that were after it are a place nearer now.
+            foreach (var other in _pending.Where(r => r.Index > index))
+            {
+                other.Index--;
+            }
+            var removal = new GridRemoval(card, index, _run);
+            _pending.Add(removal);
+            _shiftedFrom = Math.Min(_shiftedFrom, index);
+            Total = Math.Max(0, Total - 1);
+            if (Cards.Count == 0)
+            {
+                State = LibraryLoadState.Empty;
+            }
+            OnPropertyChanged(nameof(TotalText));
+            return removal;
+        }
+    }
+
+    /// <summary>
+    /// The server took the removal: the listing's places from it on are its new ones. False when the grid started another
+    /// listing since (a Retry, a refused cursor), which may still show the title.
+    /// </summary>
+    public bool Settle(GridRemoval removal)
+    {
+        ArgumentNullException.ThrowIfNull(removal);
+        lock (_gate)
+        {
+            if (!ReferenceEquals(removal.Run, _run) || !_pending.Remove(removal))
+            {
+                return false;
+            }
+            ReadAgainOnceSettled();
+            return true;
+        }
+    }
+
+    /// <summary>The server refused the removal: the title takes its place again, unless another listing shows meanwhile.</summary>
+    public void Restore(GridRemoval removal)
+    {
+        ArgumentNullException.ThrowIfNull(removal);
+        lock (_gate)
+        {
+            if (!ReferenceEquals(removal.Run, _run) || !_pending.Remove(removal))
+            {
+                return;
+            }
+            if (State is LibraryLoadState.Ready or LibraryLoadState.Empty && IndexOf(removal.Card.Id) < 0)
+            {
+                int index = Math.Min(removal.Index, Cards.Count);
+                Cards.Insert(index, removal.Card);
+                // Titles out after it, and those at its place taken out later (they followed it), are a place further now.
+                foreach (var other in _pending.Where(r => r.Index > index || (r.Index == index && r.Order > removal.Order)))
+                {
+                    other.Index++;
+                }
+                _shiftedFrom = Math.Min(_shiftedFrom, index);
+                Total++;
+                State = LibraryLoadState.Ready;
+                OnPropertyChanged(nameof(TotalText));
+            }
+            ReadAgainOnceSettled();
+        }
+    }
+
+    private int IndexOf(string contentId)
+    {
+        var cards = Cards;
+        for (int i = 0; i < cards.Count; i++)
+        {
+            if (!cards[i].IsPlaceholder && cards[i].Id == contentId)
+            {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    // Called under the gate. A title taken out or put back moved the ones after it by a place: a page loaded before stays
+    // in order, but a page still to load would land a place off, and a page that ended before it would leave a gap. While
+    // a removal is on its way the server's places are neither the old nor the new ones, so this waits until every removal
+    // was answered. Then, while titles from the first moved place on are still to load, or a page landed meanwhile (at
+    // places the server counted with a title this grid had taken out), the pages from there on are read again where they
+    // stand now (those in view at once, the rest when they come into view). A listing wholly loaded, with no page landed
+    // meanwhile, is already what the server has.
+    private void ReadAgainOnceSettled()
+    {
+        if (_pending.Count > 0 || _shiftedFrom == int.MaxValue)
+        {
+            return;
+        }
+        int from = _shiftedFrom;
+        bool placedMeanwhile = _placedWhilePending;
+        _shiftedFrom = int.MaxValue;
+        _placedWhilePending = false;
+        bool stillLoading = false;
+        for (int i = from; i < Cards.Count && !stillLoading; i++)
+        {
+            stillLoading = Cards[i].IsPlaceholder;
+        }
+        if (!stillLoading && !placedMeanwhile)
+        {
+            return;
+        }
+        int first = Math.Min(from, Math.Max(0, Cards.Count - 1)) / _pageSize;
+        foreach (var (page, load) in _pages.Where(p => p.Key >= first).ToList())
+        {
+            load.Cancel();
+            _pages.Remove(page);
+        }
+        HasPageError = _pages.Values.Any(p => p.HasFailed);
+        LoadWindow();
+    }
+
     /// <summary>Loads the first page again after it failed.</summary>
     [RelayCommand]
     private Task RetryAsync() => _server is { } server && _query is { } query ? StartAsync(server, query) : Task.CompletedTask;
@@ -187,6 +319,9 @@ public sealed partial class LibraryGridViewModel(CatalogApi catalog, ILogger log
             previous = _run;
             _run = fresh;
             _pages.Clear();
+            _pending.Clear();
+            _shiftedFrom = int.MaxValue;
+            _placedWhilePending = false;
             _windowCursor = "";
             _totalExact = true;
             Cards = [];
@@ -355,6 +490,7 @@ public sealed partial class LibraryGridViewModel(CatalogApi catalog, ILogger log
     // an estimate makes room for another one.
     private void Place(int page, PageRead read, Uri server)
     {
+        _placedWhilePending |= _pending.Count > 0;
         var cards = Cards;
         int start = page * _pageSize;
         for (int i = 0; i < read.Items.Count; i++)

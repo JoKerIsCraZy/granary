@@ -265,6 +265,11 @@ View models build `MediaCard`s with the texts already worded; the controls only 
   their options read for the list with `GET /api/v2/catalog/filters?source=…`, and the applied ones as badges under the
   bar as on the library page; another list starts unfiltered, and filters that leave nothing say "No items match your
   current filters." with Clear filters), and the posters by window. A collection's page has the same Filters.
+  A title taken off the watchlist from a card, on the Watchlist or in another row while it shows, leaves the grid at
+  once and the count goes down, as the apps' watchlist screens drop it; titles still to load after it are read again
+  at their new places. One the server refuses comes back in its place, with the web's "Failed to update your watchlist"
+  in red over the posters until the next removal or another list. One taken off on the title's page shows when the
+  watchlist shows again.
   While the server keeps watchlist titles the library does not have (`requests_enabled` and `watchlist_titles_supported`),
   the watchlist has the web's line tabs (`SiloLineTabStyle`, as Requests'): In your library, the list; and Not in your
   library yet (`WatchlistTitlesViewModel`, the web's `WatchlistTitlesTab`) with its count in a pill and an amber dot
