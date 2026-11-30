@@ -115,7 +115,8 @@ public sealed partial class SignInViewModel(
             return;
         }
         ServerMark = ServerAssets.Saved(Server.BaseUri, Server.Branding?.Mark);
-        var brandingRead = ReadBrandingAsync(Server, cancellationToken);
+        // Not waited for: the form, the focus and the code start as soon as the server said how it signs in.
+        BrandingRead = ReadBrandingAsync(Server, cancellationToken);
         try
         {
             var options = await SignInOptions.LoadAsync(auth, Server.BaseUri, cancellationToken);
@@ -128,8 +129,10 @@ public sealed partial class SignInViewModel(
             // Keep the form: the login answer says what is allowed. A read that timed out counts as one that failed.
             logger.LogWarning(ex, "Could not read the sign-in options of server {ServerEntryId}", Server.Id);
         }
-        await brandingRead;
     }
+
+    /// <summary>The read of the server's branding that <see cref="LoadAsync"/> starts and does not wait for; a failed read keeps what shows.</summary>
+    public Task BrandingRead { get; private set; } = Task.CompletedTask;
 
     // silo-server internal/branding DefaultLoginSubtitle: server text, so it stays English.
     private const string ServerDefaultLoginSubtitle = "Sign in with an existing account.";

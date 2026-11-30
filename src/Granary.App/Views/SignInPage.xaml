@@ -20,7 +20,7 @@
     <Grid>
         <!-- The server's login background, as the web's components/auth/AuthBackground.tsx: cover-cropped under a 70 % scrim. -->
         <Image x:Name="LoginBackgroundImage" Stretch="UniformToFill" HorizontalAlignment="Center" VerticalAlignment="Center"
-               Visibility="Collapsed" AutomationProperties.AccessibilityView="Raw" ImageFailed="OnLoginBackgroundFailed" />
+               Visibility="Collapsed" AutomationProperties.AccessibilityView="Raw" />
         <Border x:Name="LoginScrim" Background="{StaticResource SiloBackgroundBrush}" Opacity="0.7" Visibility="Collapsed" IsHitTestVisible="False" />
         <ContentControl x:Name="Shell" Style="{StaticResource SiloAuthShellStyle}" Tag="{x:Bind t:AppText.Get('granary.auth.tagline')}">
             <StackPanel Spacing="24">
@@ -33,7 +33,7 @@
                         </Grid.ColumnDefinitions>
                         <Image x:Name="SiloMark" Style="{StaticResource SiloAuthMarkStyle}" />
                         <Image x:Name="ServerMarkImage" Width="44" Height="44" Stretch="Uniform" VerticalAlignment="Center" Margin="0,0,16,0"
-                               Visibility="Collapsed" AutomationProperties.AccessibilityView="Raw" ImageFailed="OnServerMarkFailed" />
+                               Visibility="Collapsed" AutomationProperties.AccessibilityView="Raw" />
                         <!-- Bound to the server's name, a string that is empty rather than null while no server is known: x:Bind
                              calls no function for a null argument, and both say "Sign in" then. -->
                         <TextBlock Grid.Column="1" Text="{x:Bind Title(ViewModel.ServerName), Mode=OneWay}"

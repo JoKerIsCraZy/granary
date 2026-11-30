@@ -22,6 +22,10 @@ public sealed partial class SignInPage : Page, IOwnFocus
     // Set once the server said how it signs in: what takes the first focus, and whether the code starts at once, wait for it.
     private bool _optionsLoaded;
 
+    // The server's pictures loading or shown now; a failure of any other is stale.
+    private BitmapImage? _serverMark;
+    private BitmapImage? _loginBackground;
+
     public SignInPage()
     {
         ViewModel = App.Services.GetRequiredService<SignInViewModel>();
@@ -81,45 +85,75 @@ public sealed partial class SignInPage : Page, IOwnFocus
     {
         if (ViewModel.ServerMark is not { } url)
         {
-            ServerMarkImage.Source = null;
-            ServerMarkImage.Visibility = Visibility.Collapsed;
-            SiloMark.Visibility = Visibility.Visible;
+            ShowSiloMark();
             return;
         }
-        if (ServerMarkImage.Source is BitmapImage { UriSource: { } shown } && shown == url)
+        if (_serverMark?.UriSource == url)
         {
             return;
         }
-        ServerMarkImage.Source = new BitmapImage { DecodePixelType = DecodePixelType.Logical, DecodePixelHeight = 44, UriSource = url };
+        var image = new BitmapImage { DecodePixelType = DecodePixelType.Logical, DecodePixelHeight = 44 };
+        image.ImageFailed += OnServerMarkFailed;
+        image.UriSource = url;
+        _serverMark = image;
+        ServerMarkImage.Source = image;
         ServerMarkImage.Visibility = Visibility.Visible;
         SiloMark.Visibility = Visibility.Collapsed;
     }
 
+    // Only the picture that shows now: one replaced meanwhile fails unseen.
+    private void OnServerMarkFailed(object sender, ExceptionRoutedEventArgs e)
+    {
+        if (ReferenceEquals(sender, _serverMark))
+        {
+            ShowSiloMark();
+        }
+    }
+
+    private void ShowSiloMark()
+    {
+        _serverMark = null;
+        ServerMarkImage.Source = null;
+        ServerMarkImage.Visibility = Visibility.Collapsed;
+        SiloMark.Visibility = Visibility.Visible;
+    }
+
     // The shell's own background gives way to the picture, which shows under the web's scrim; without one it is as before.
+    // Decoded at most as wide as the server stores it (silo-server internal/branding/assets.go), whatever it sends.
     private void ShowLoginBackground(Uri? url)
     {
         if (url is null)
         {
+            _loginBackground = null;
             LoginBackgroundImage.Source = null;
             LoginBackgroundImage.Visibility = Visibility.Collapsed;
             LoginScrim.Visibility = Visibility.Collapsed;
             Shell.ClearValue(BackgroundProperty);
             return;
         }
-        LoginBackgroundImage.Source = new BitmapImage { UriSource = url };
+        if (_loginBackground?.UriSource == url)
+        {
+            return;
+        }
+        var image = new BitmapImage { DecodePixelType = DecodePixelType.Logical, DecodePixelWidth = MaxLoginBackgroundWidth };
+        image.ImageFailed += OnLoginBackgroundFailed;
+        image.UriSource = url;
+        _loginBackground = image;
+        LoginBackgroundImage.Source = image;
         LoginBackgroundImage.Visibility = Visibility.Visible;
         LoginScrim.Visibility = Visibility.Visible;
         Shell.Background = new Microsoft.UI.Xaml.Media.SolidColorBrush(Microsoft.UI.Colors.Transparent);
     }
 
-    private void OnLoginBackgroundFailed(object sender, ExceptionRoutedEventArgs e) => ShowLoginBackground(null);
-
-    private void OnServerMarkFailed(object sender, ExceptionRoutedEventArgs e)
+    private void OnLoginBackgroundFailed(object sender, ExceptionRoutedEventArgs e)
     {
-        ServerMarkImage.Source = null;
-        ServerMarkImage.Visibility = Visibility.Collapsed;
-        SiloMark.Visibility = Visibility.Visible;
+        if (ReferenceEquals(sender, _loginBackground))
+        {
+            ShowLoginBackground(null);
+        }
     }
+
+    private const int MaxLoginBackgroundWidth = 2560;
 
     // Every way waits for the consent to an unencrypted connection. As on Silo's web, the code shows when asked for
     // ("Show QR code"); a server with neither password sign-in nor a provider has only the code, so it shows at once.
