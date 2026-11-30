@@ -65,9 +65,9 @@ public sealed class ProfileItemViewModelTests
         var preset = new Profile("7", "Elena", true, false, false, "preset:avatar-1", "preset", "/profile-avatars/avatar-1.svg", "en", "en", "auto");
         var upload = preset with { AvatarSource = "upload", AvatarUrl = "/api/v2/artwork/profile-avatars/1/7/w256.webp?exp=1&sig=a" };
 
-        Assert.Equal(new AvatarImage(new Uri("https://nas.example/silo/profile-avatars/avatar-1.svg"), true),
+        Assert.Equal(new AvatarImage(new Uri("https://nas.example/silo/profile-avatars/avatar-1.svg"), true) { Owner = "7" },
             ProfileItemViewModel.From(preset, PrefixedBase).Avatar);
-        Assert.Equal(new AvatarImage(new Uri("https://nas.example/silo/api/v2/artwork/profile-avatars/1/7/w256.webp?exp=1&sig=a"), false),
+        Assert.Equal(new AvatarImage(new Uri("https://nas.example/silo/api/v2/artwork/profile-avatars/1/7/w256.webp?exp=1&sig=a"), false) { Owner = "7" },
             ProfileItemViewModel.From(upload, PrefixedBase).Avatar);
         Assert.Null(ProfileItemViewModel.From(preset with { AvatarUrl = null }, PrefixedBase).Avatar);
     }

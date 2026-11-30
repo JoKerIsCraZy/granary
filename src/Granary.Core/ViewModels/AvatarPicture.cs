@@ -9,6 +9,7 @@ namespace Granary.Core.ViewModels;
 public sealed class AvatarPicture
 {
     private Uri? _url;
+    private string? _owner;
     private int _load;
 
     /// <summary>The picture shows; otherwise the letter does.</summary>
@@ -16,15 +17,21 @@ public sealed class AvatarPicture
 
     /// <summary>
     /// The avatar is now this picture, or none. Returns the number of the load to start, or null when there is nothing to
-    /// load: no picture, which shows the letter at once, or the one already shown or loading.
+    /// load: no picture, which shows the letter at once, or the one already shown or loading. A picture of another
+    /// <paramref name="owner"/> (a picker tile handed to another profile) shows the letter until it opened.
     /// </summary>
-    public int? Show(Uri? url)
+    public int? Show(Uri? url, string? owner = null)
     {
-        if (url == _url)
+        if (url == _url && owner == _owner)
         {
             return null;
         }
+        if (owner != _owner)
+        {
+            ShowsPicture = false;
+        }
         _url = url;
+        _owner = owner;
         _load++;
         if (url is null)
         {

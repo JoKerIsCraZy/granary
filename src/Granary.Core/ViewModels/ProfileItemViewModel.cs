@@ -34,7 +34,7 @@ public sealed record ProfileItemViewModel(string Id, string Name, Uri? AvatarUrl
     public bool AvatarIsServerPreset { get; init; }
 
     /// <summary>The picture as an avatar loads it, with whether it may be drawn as SVG; null shows <see cref="Initials"/>.</summary>
-    public AvatarImage? Avatar => AvatarUrl is { } url ? new AvatarImage(url, AvatarIsServerPreset) : null;
+    public AvatarImage? Avatar => AvatarUrl is { } url ? new AvatarImage(url, AvatarIsServerPreset) { Owner = Id } : null;
 
     public static ProfileItemViewModel From(Profile profile, Uri serverBase)
     {

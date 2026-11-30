@@ -6,4 +6,11 @@ namespace Granary.Core.ViewModels;
 /// reach the view apart.
 /// </summary>
 /// <param name="Url">Absolute and presigned: load it without credentials.</param>
-public sealed record AvatarImage(Uri Url, bool IsServerPreset);
+public sealed record AvatarImage(Uri Url, bool IsServerPreset)
+{
+    /// <summary>
+    /// The profile whose picture it is; null where it is no profile's yet (the editor's preview). Another profile's picture
+    /// never stays while this one loads (<see cref="AvatarPicture.Show"/>).
+    /// </summary>
+    public string? Owner { get; init; }
+}

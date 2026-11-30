@@ -86,7 +86,7 @@ public sealed partial class ProfileAvatar : UserControl
     private void ShowImage()
     {
         var image = Image;
-        int? load = _picture.Show(image?.Url);
+        int? load = _picture.Show(image?.Url, image?.Owner);
         if (load is null && image is not null)
         {
             // That picture shows or is on its way already.

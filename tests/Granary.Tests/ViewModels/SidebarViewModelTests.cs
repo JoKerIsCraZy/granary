@@ -557,7 +557,7 @@ public sealed class SidebarViewModelTests
         Assert.Null(sidebar.Avatar);
 
         await sidebar.RefreshAsync(TestContext.Current.CancellationToken);
-        Assert.Equal(new AvatarImage(new Uri("https://silo.test/api/v2/artwork/a.webp?sig=x"), IsServerPreset: false), sidebar.Avatar);
+        Assert.Equal(new AvatarImage(new Uri("https://silo.test/api/v2/artwork/a.webp?sig=x"), IsServerPreset: false) { Owner = "7" }, sidebar.Avatar);
 
         _profiles = OneProfile("Elena Moreau", null);
         _clock.Advance(SidebarViewModel.StaleAfter);
@@ -576,7 +576,7 @@ public sealed class SidebarViewModelTests
 
         await sidebar.RefreshAsync(TestContext.Current.CancellationToken);
 
-        Assert.Equal(new AvatarImage(new Uri("https://silo.test/profile-avatars/avatar-1.svg"), IsServerPreset: true), sidebar.Avatar);
+        Assert.Equal(new AvatarImage(new Uri("https://silo.test/profile-avatars/avatar-1.svg"), IsServerPreset: true) { Owner = "7" }, sidebar.Avatar);
     }
 
     // The sidebar reads the profile again once it is stale: a picture changed elsewhere, or its address signed anew, shows.
