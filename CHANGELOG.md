@@ -6,24 +6,17 @@ release's section is what its update says it changes (docs/release.md).
 
 ## [Unreleased]
 
+## [0.6.2] - 2026-11-30
+
 ### Added
 
-- **Sign in with your server's sign-in provider** (such as Authentik or Keycloak): the sign-in screen shows a "Sign in
-  with …" button for each provider your Silo server offers apps. It opens the provider in your browser, and Granary
-  comes back to the front signed in. While it waits, Cancel stops it; a server that only signs in through its provider
-  no longer shows the password form.
-- **The sign-in screen shows your Silo server's branding:** its own logo beside its name (Silo's logo where it has
-  none), its login subtitle, and its login background, as Silo's web login does.
+- **Sign in with your server's provider** (such as Authentik or Keycloak) in your browser.
+- **Your server's branding on the sign-in screen:** its logo, subtitle and login background.
 
 ### Fixed
 
-- **The profile picker shows each profile's picture.** A profile with one of the pictures your Silo server offers to
-  pick showed only its initials on "Who's watching?", though the sidebar showed its picture once it was picked. The
-  picker now shows it too, and a profile without a picture shows its first letter as on Silo's web.
-- **A title taken off your watchlist leaves it at once.** Removing a movie or series from the watchlist with its card's
-  menu took it off on the server, but the Watchlist kept showing it until you went to another page and back. It now
-  disappears right away, also when you remove it from another row; if the server refuses, it comes back and the page
-  says so.
+- **Profile pictures** show on "Who's watching?" again.
+- **The Watchlist** drops a removed title at once.
 
 ## [0.6.1] - 2026-11-26
 
