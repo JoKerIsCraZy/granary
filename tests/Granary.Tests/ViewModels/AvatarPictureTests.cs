@@ -44,6 +44,32 @@ public sealed class AvatarPictureTests
         Assert.False(avatar.ShowsPicture);
     }
 
+    // A picker tile the list hands to another profile shows that profile's letter while its picture loads, never the last
+    // profile's picture.
+    [Fact]
+    public void AnotherProfilesPicture_ShowsItsLetterWhileItLoads()
+    {
+        var avatar = new AvatarPicture();
+        Assert.True(avatar.Opened(Assert.NotNull(avatar.Show(Fox, "laura"))));
+
+        int other = Assert.NotNull(avatar.Show(Owl, "dale"));
+        Assert.False(avatar.ShowsPicture);
+
+        Assert.True(avatar.Opened(other));
+        Assert.True(avatar.ShowsPicture);
+    }
+
+    [Fact]
+    public void TheSameProfilesAddressSignedAnew_KeepsThePictureWhileItLoads()
+    {
+        var avatar = new AvatarPicture();
+        Assert.True(avatar.Opened(Assert.NotNull(avatar.Show(Fox, "laura"))));
+
+        Assert.NotNull(avatar.Show(FoxSignedAnew, "laura"));
+
+        Assert.True(avatar.ShowsPicture);
+    }
+
     // The server signs a picture's address anew every quarter of an hour: the picture stays while the new one loads.
     [Fact]
     public void AnAddressSignedAnew_KeepsThePictureWhileItLoads()

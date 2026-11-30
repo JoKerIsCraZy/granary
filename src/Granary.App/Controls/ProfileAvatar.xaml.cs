@@ -22,13 +22,30 @@ public sealed partial class ProfileAvatar : UserControl
         DependencyProperty.Register(nameof(Initial), typeof(string), typeof(ProfileAvatar),
             new PropertyMetadata("", (sender, e) => ((ProfileAvatar)sender).InitialText.Text = e.NewValue as string ?? ""));
 
+    public static readonly DependencyProperty InitialBackgroundProperty =
+        DependencyProperty.Register(nameof(InitialBackground), typeof(Brush), typeof(ProfileAvatar),
+            new PropertyMetadata(null, (sender, e) => ((ProfileAvatar)sender).ShowInitialColors()));
+
+    public static readonly DependencyProperty InitialForegroundProperty =
+        DependencyProperty.Register(nameof(InitialForeground), typeof(Brush), typeof(ProfileAvatar),
+            new PropertyMetadata(null, (sender, e) => ((ProfileAvatar)sender).ShowInitialColors()));
+
     // Decoded as wide as it is drawn; this when the control is given no width.
     private const int DefaultSize = 40;
 
     private readonly AvatarPicture _picture = new();
     private CancellationTokenSource? _loading;
 
-    public ProfileAvatar() => InitializeComponent();
+    public ProfileAvatar()
+    {
+        InitializeComponent();
+        _defaultDisc = FallbackDisc.Fill;
+        _defaultLetter = InitialText.Foreground;
+    }
+
+    // The sidebar's accent disc and letter, kept for a screen that sets no colours of its own.
+    private readonly Brush _defaultDisc;
+    private readonly Brush _defaultLetter;
 
     /// <summary>The picture, and whether it is one of the server's own presets; null shows the letter.</summary>
     public AvatarImage? Image
@@ -44,12 +61,32 @@ public sealed partial class ProfileAvatar : UserControl
         set => SetValue(InitialProperty, value);
     }
 
+    /// <summary>The disc behind the letter; null keeps the accent.</summary>
+    public Brush? InitialBackground
+    {
+        get => (Brush?)GetValue(InitialBackgroundProperty);
+        set => SetValue(InitialBackgroundProperty, value);
+    }
+
+    /// <summary>The letter's colour; null keeps the colour on the accent.</summary>
+    public Brush? InitialForeground
+    {
+        get => (Brush?)GetValue(InitialForegroundProperty);
+        set => SetValue(InitialForegroundProperty, value);
+    }
+
+    private void ShowInitialColors()
+    {
+        FallbackDisc.Fill = InitialBackground ?? _defaultDisc;
+        InitialText.Foreground = InitialForeground ?? _defaultLetter;
+    }
+
     private int DecodeSize => double.IsNaN(Width) ? DefaultSize : (int)Math.Ceiling(Width);
 
     private void ShowImage()
     {
         var image = Image;
-        int? load = _picture.Show(image?.Url);
+        int? load = _picture.Show(image?.Url, image?.Owner);
         if (load is null && image is not null)
         {
             // That picture shows or is on its way already.

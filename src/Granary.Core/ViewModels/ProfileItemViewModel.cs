@@ -17,6 +17,12 @@ public sealed record ProfileItemViewModel(string Id, string Name, Uri? AvatarUrl
     /// <summary>The first letters of the first two words of the name, upper-case.</summary>
     public string Initials => InitialsOf(Name);
 
+    /// <summary>
+    /// The letter shown without a picture, as the web's picker and Settings (lib/text.ts, getInitial): the name's first,
+    /// upper-case, else "?".
+    /// </summary>
+    public string Initial => Name.Trim() is { Length: > 0 } name ? StringInfo.GetNextTextElement(name).ToUpperInvariant() : "?";
+
     /// <summary>What a screen reader announces for the tile: the name, and that it is PIN protected, as the web's picker.</summary>
     public string AccessibleName => HasPin ? AppText.Get("web.profiles.picker.pinProtected", ("name", Name)) : Name;
 
@@ -26,6 +32,9 @@ public sealed record ProfileItemViewModel(string Id, string Name, Uri? AvatarUrl
     /// (<see cref="Granary.Core.Artwork.AvatarSvg"/>).
     /// </summary>
     public bool AvatarIsServerPreset { get; init; }
+
+    /// <summary>The picture as an avatar loads it, with whether it may be drawn as SVG; null shows <see cref="Initials"/>.</summary>
+    public AvatarImage? Avatar => AvatarUrl is { } url ? new AvatarImage(url, AvatarIsServerPreset) { Owner = Id } : null;
 
     public static ProfileItemViewModel From(Profile profile, Uri serverBase)
     {

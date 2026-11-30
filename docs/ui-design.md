@@ -1475,7 +1475,10 @@ Profile picker (`ProfilePickerPage`): "Who's watching?", a tile per profile, and
 add-person icon) while the household has a primary profile and room, as the apps' picker offers it. It asks for the
 primary profile's PIN first when it has one, with the web's line "Adding a profile needs the primary profile's PIN." in
 the PIN dialog, then opens the profile editor (Settings, Profiles); the new profile shows in the list read again, and
-the person still picks who is watching.
+the person still picks who is watching. A tile draws the profile's picture as the sidebar does (`ProfileAvatar`, 120 px,
+through the artwork cache) in the web's 2 px ring (border), so the server's preset pictures, which are SVG, show as on the
+web's picker; without one the web's letter (`getInitial`, 36 px bold in the accent on the surface). A profile with a PIN
+has the web's lock in a 32 px disc (surface, hairline) at the bottom end.
 
 ## Settings
 

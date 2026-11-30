@@ -57,6 +57,21 @@ public sealed class ProfileItemViewModelTests
         Assert.Equal(mayBeSvg, item.AvatarIsServerPreset);
     }
 
+    // The picker's tile, the sidebar and Settings load the picture from one value, so a preset reaches each of them as one that
+    // may be drawn as SVG.
+    [Fact]
+    public void Avatar_CarriesWhetherThePictureIsAServerPreset()
+    {
+        var preset = new Profile("7", "Elena", true, false, false, "preset:avatar-1", "preset", "/profile-avatars/avatar-1.svg", "en", "en", "auto");
+        var upload = preset with { AvatarSource = "upload", AvatarUrl = "/api/v2/artwork/profile-avatars/1/7/w256.webp?exp=1&sig=a" };
+
+        Assert.Equal(new AvatarImage(new Uri("https://nas.example/silo/profile-avatars/avatar-1.svg"), true) { Owner = "7" },
+            ProfileItemViewModel.From(preset, PrefixedBase).Avatar);
+        Assert.Equal(new AvatarImage(new Uri("https://nas.example/silo/api/v2/artwork/profile-avatars/1/7/w256.webp?exp=1&sig=a"), false) { Owner = "7" },
+            ProfileItemViewModel.From(upload, PrefixedBase).Avatar);
+        Assert.Null(ProfileItemViewModel.From(preset with { AvatarUrl = null }, PrefixedBase).Avatar);
+    }
+
     [Theory]
     [InlineData("Laura Palmer", "LP")]
     [InlineData("tom", "T")]
@@ -69,6 +84,17 @@ public sealed class ProfileItemViewModelTests
         var profile = new ProfileItemViewModel("p1", name, null, false, false, false);
 
         Assert.Equal(expected, profile.Initials);
+    }
+
+    // The web's getInitial (lib/text.ts), which its picker and Settings show without a picture.
+    [Theory]
+    [InlineData("laura palmer", "L")]
+    [InlineData("  élodie", "É")]
+    [InlineData("🦊 Fox", "🦊")]
+    [InlineData("", "?")]
+    public void Initial_IsTheNamesFirstLetter(string name, string expected)
+    {
+        Assert.Equal(expected, new ProfileItemViewModel("p1", name, null, false, false, false).Initial);
     }
 
     [Fact]
