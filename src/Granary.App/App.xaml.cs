@@ -220,8 +220,8 @@ public partial class App : Application
     }
 #endif
 
-    // The command line, unless the browser started Granary with a sign-in's redirect that no sign-in waited for: then a web
-    // page chose part of it, and nothing of it is taken (SignInLaunch).
+    // The command line, unless it carries a sign-in's redirect, which a web page chose part of. Program.Main ends such a
+    // start before it gets here (SignInLaunch); this keeps the switches from ever coming from a page all the same.
     private static string[] DeveloperSwitches()
     {
         string[] arguments = Environment.GetCommandLineArgs();

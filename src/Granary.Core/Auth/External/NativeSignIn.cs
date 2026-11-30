@@ -21,8 +21,9 @@ public static partial class NativeSignIn
     /// <summary>A flow's lifetime, as the server's: a redirect for an older one is not waited for (Android's FLOW_LIFETIME_MS).</summary>
     public static readonly TimeSpan Lifetime = TimeSpan.FromMinutes(10);
 
-    // The native start's API path at the end of native_start_path (Apple's ServerAuthPath.nativeStart).
-    [GeneratedRegex(@"/api/v2/auth/oauth/[^/?#]+/native/start/?$", RegexOptions.CultureInvariant)]
+    // The native start's API path at the end of native_start_path (Apple's ServerAuthPath.nativeStart), its installation id
+    // narrowed to unreserved characters, so no dot segment or escape can move the path elsewhere on the server.
+    [GeneratedRegex(@"/api/v2/auth/oauth/(?<id>[A-Za-z0-9._~-]+)/native/start/?$", RegexOptions.CultureInvariant)]
     private static partial Regex NativeStartSuffix();
 
     /// <summary>
@@ -152,7 +153,7 @@ public static partial class NativeSignIn
         string pathPart = queryAt < 0 ? path : path[..queryAt];
         string query = queryAt < 0 ? "" : path[(queryAt + 1)..];
         var match = NativeStartSuffix().Match(pathPart);
-        if (!match.Success)
+        if (!match.Success || match.Groups["id"].Value is "." or "..")
         {
             return null;
         }
@@ -171,10 +172,11 @@ public static partial class NativeSignIn
     }
 
     /// <summary>
-    /// The URL to open: the target with the server's own query members, then the S256 challenge and the state. A server member
-    /// of the same name as one of the client's is dropped, so the client's always counts.
+    /// The URL to open: the target with the server's own query members, each written again in plain escapes, then the S256
+    /// challenge and the state. A server member of the same name as one of the client's is dropped, so the client's always
+    /// counts. Null when no URL can be made of it.
     /// </summary>
-    public static Uri StartUri(NativeStartTarget target, string codeChallenge, string appState)
+    public static Uri? StartUri(NativeStartTarget target, string codeChallenge, string appState)
     {
         ArgumentNullException.ThrowIfNull(target);
         var own = new (string Name, string Value)[]
@@ -190,13 +192,19 @@ public static partial class NativeSignIn
             {
                 continue;
             }
-            query.Append(query.Length == 0 ? "" : "&").Append(raw);
+            int equals = raw.IndexOf('=', StringComparison.Ordinal);
+            string value = equals < 0 ? "" : Decode(raw[(equals + 1)..]);
+            query.Append(query.Length == 0 ? "" : "&").Append(Uri.EscapeDataString(name));
+            if (equals >= 0)
+            {
+                query.Append('=').Append(Uri.EscapeDataString(value));
+            }
         }
         foreach (var (name, value) in own)
         {
             query.Append(query.Length == 0 ? "" : "&").Append(name).Append('=').Append(Uri.EscapeDataString(value));
         }
-        return new Uri(target.Start.AbsoluteUri + "?" + query);
+        return Uri.TryCreate(target.Start.AbsoluteUri + "?" + query, UriKind.Absolute, out var start) && Origin(start) == target.Issuer ? start : null;
     }
 
     /// <summary>The redirect's <c>iss</c> as an origin: an absolute http(s) URL without user info, path, query or fragment. Null otherwise.</summary>
@@ -215,8 +223,10 @@ public static partial class NativeSignIn
     private static IReadOnlyList<(string Name, string Raw)> QueryPairs(string query) =>
     [
         .. query.Split('&', StringSplitOptions.RemoveEmptyEntries)
-            .Select(pair => (Name: Uri.UnescapeDataString(pair.Split('=')[0].Replace('+', ' ')), Raw: pair)),
+            .Select(pair => (Name: Decode(pair.Split('=')[0]), Raw: pair)),
     ];
+
+    private static string Decode(string value) => Uri.UnescapeDataString(value.Replace('+', ' '));
 }
 
 /// <summary>

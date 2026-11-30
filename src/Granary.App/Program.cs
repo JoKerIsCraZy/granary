@@ -7,17 +7,26 @@ using Velopack;
 namespace Granary.App;
 
 /// <summary>
-/// The entry point, as the XAML compiler writes it, with Velopack first: while an install, an update or an uninstall runs
+/// The entry point, as the XAML compiler writes it, with a sign-in's redirect first and Velopack next: while an install, an update or an uninstall runs
 /// Granary's exe with its own arguments, Velopack does its part and exits before any window opens (docs/release.md).
 /// </summary>
 public static class Program
 {
-    // How long a redirect waits for the Granary it belongs to; one that waits is listening already.
-    private static readonly TimeSpan ForwardBudget = TimeSpan.FromSeconds(2);
+    // How long a redirect waits for the Granary it belongs to. A flow that waits listens before the browser opens, so a
+    // connection comes at once; a redirect nothing waits for ends this start quickly.
+    private static readonly TimeSpan ForwardBudget = TimeSpan.FromMilliseconds(500);
 
     [STAThread]
     private static void Main(string[] args)
     {
+        // The browser starts Granary with a provider sign-in's redirect, and any web page can open one. It goes to the Granary
+        // whose sign-in waits for it, or nowhere, and this start ends at once: before Velopack's hooks, any window, log or data
+        // (docs/architecture.md, "Signing in with a provider").
+        if (SignInLaunch.Decide(args, redirect => SignInCallbackPipe.TryForward(redirect, ForwardBudget, Interop.ForegroundRight.GiveToPipeServer))
+            == SignInLaunchAction.Exit)
+        {
+            return;
+        }
         // Velopack would otherwise apply any newer package it finds in its packages folder at start. Only an update the
         // VelopackUpdater verified as signed is applied, as Granary exits. Uninstalling takes Granary's registration for
         // Windows' notifications off the PC (docs/release.md); Velopack ends the process right after the hook.
@@ -33,16 +42,6 @@ public static class Program
                 }
             })
             .Run();
-        // The browser starts Granary with a provider sign-in's redirect: it goes to the Granary whose sign-in waits for it, and
-        // this one ends before any window, log or data is touched. One that no sign-in waits for is dropped: a running Granary
-        // stays as it is, and without one Granary starts, its command line ignored (App.DeveloperSwitches).
-        var launch = SignInLaunch.Decide(args,
-            redirect => SignInCallbackPipe.TryForward(redirect, ForwardBudget, Interop.ForegroundRight.GiveToPipeServer),
-            AnotherGranaryRuns);
-        if (launch == SignInLaunchAction.Exit)
-        {
-            return;
-        }
         WinRT.ComWrappersSupport.InitializeComWrappers();
         Application.Start(start =>
         {
@@ -50,23 +49,5 @@ public static class Program
             SynchronizationContext.SetSynchronizationContext(context);
             new App();
         });
-    }
-
-    // Another Granary of this user, from any folder: the one the person has open, whose window the redirect should not double.
-    private static bool AnotherGranaryRuns()
-    {
-        using var self = System.Diagnostics.Process.GetCurrentProcess();
-        var others = System.Diagnostics.Process.GetProcessesByName(self.ProcessName);
-        try
-        {
-            return others.Any(p => p.Id != self.Id && p.SessionId == self.SessionId);
-        }
-        finally
-        {
-            foreach (var process in others)
-            {
-                process.Dispose();
-            }
-        }
     }
 }

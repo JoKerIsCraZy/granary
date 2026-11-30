@@ -32,18 +32,28 @@ public sealed class ExternalSignInFlowTests
     private readonly FakeSignInCallbacks _callbacks = new();
     private readonly ManualTimeProvider _time = new();
     private readonly LogSink _logs = new();
+    private readonly InMemoryServerRegistry _registry = new();
 
     public ExternalSignInFlowTests()
     {
         _silo.On(HttpMethod.Get, "api/v2/system/identity", ScriptedSilo.Json(HttpStatusCode.OK, $$"""{"server_id":"{{ServerId}}"}"""));
         _silo.On(HttpMethod.Post, "api/v2/auth/oauth/complete", ScriptedSilo.Json(HttpStatusCode.OK, Tokens));
+        _registry.Add(ScriptedSilo.Server);
     }
 
     private static CancellationToken Token => TestContext.Current.CancellationToken;
 
-    private ExternalSignInFlow Flow(SiloHttp? http = null, Core.Auth.ISessionManager? session = null) =>
-        new(new AuthApi(http ?? _silo.Http), new SystemApi(http ?? _silo.Http), session ?? _session, _browser, _callbacks, _time,
-            _logs.For<ExternalSignInFlow>());
+    private ExternalSignInFlow Flow(SiloHttp? http = null, Core.Auth.ISessionManager? session = null, IServerRegistry? registry = null) =>
+        new(new AuthApi(http ?? _silo.Http), new SystemApi(http ?? _silo.Http), session ?? _session, registry ?? _registry, _browser, _callbacks,
+            _time, _logs.For<ExternalSignInFlow>());
+
+    private async Task<(ExternalSignInFlow Flow, BrowserSignIn Arrived)> ArrivedAsync()
+    {
+        var flow = Flow();
+        var waiting = flow.WaitForBrowserAsync(ScriptedSilo.Server, Provider, Token);
+        _callbacks.Deliver(Redirect(await _browser.StateAsync()));
+        return (flow, await waiting);
+    }
 
     private static string Redirect(string state, string? code = "the-code", string server = ServerId, string? iss = Origin, string? error = null,
         bool link = false) =>
@@ -148,7 +158,8 @@ public sealed class ExternalSignInFlowTests
     [Fact]
     public async Task AnIPv6Address_ComparesInTheBrowsersForm()
     {
-        var server = ScriptedSilo.Entry("v6", new Uri("http://[fd00:0:0:0:0:0:0:5]:8096"));
+        var server = ScriptedSilo.Entry("v6", new Uri("http://[fd00:0:0:0:0:0:0:5]:8096")) with { ServerId = "server-v6" };
+        _registry.Add(server);
         _silo.On(HttpMethod.Get, ScriptedSilo.Url("api/v2/system/identity", server.BaseUri),
             ScriptedSilo.Json(HttpStatusCode.OK, """{"server_id":"server-v6"}"""));
         var waiting = Flow().WaitForBrowserAsync(server, Provider, Token);
@@ -189,6 +200,18 @@ public sealed class ExternalSignInFlowTests
 
         Assert.Equal(text, refused.Message);
         Assert.Empty(Completions);
+    }
+
+    [Fact]
+    public async Task AnUnknownError_IsLoggedAsUnknown_NotAsWritten()
+    {
+        var waiting = Flow().WaitForBrowserAsync(ScriptedSilo.Server, Provider, Token);
+        _callbacks.Deliver(Redirect(await _browser.StateAsync(), code: null, error: "forged%0Aline"));
+
+        await Assert.ThrowsAsync<ExternalSignInException>(() => waiting);
+
+        Assert.DoesNotContain("forged", _logs.All, StringComparison.Ordinal);
+        Assert.Contains("failed: unknown", _logs.All, StringComparison.Ordinal);
     }
 
     [Fact]
@@ -294,6 +317,81 @@ public sealed class ExternalSignInFlowTests
         Assert.Empty(_browser.Opened);
     }
 
+    [Fact]
+    public async Task AnIdentityReadThatFails_StartsNothing_EvenWithASavedId()
+    {
+        _silo.On(HttpMethod.Get, "api/v2/system/identity", ScriptedSilo.NetworkError());
+
+        var refused = await Assert.ThrowsAsync<ExternalSignInException>(() => Flow().WaitForBrowserAsync(ScriptedSilo.Server, Provider, Token));
+
+        Assert.Equal(ExternalSignInReasons.ServerIdentityUnavailable, refused.Reason);
+        Assert.Equal("Couldn't confirm which server this is. Check the connection and try again.", refused.Message);
+        Assert.Empty(_browser.Opened);
+        Assert.Empty(_callbacks.Listened);
+    }
+
+    [Fact]
+    public async Task AnAnswerWithoutAnId_StartsNothing_EvenWithASavedId()
+    {
+        _silo.On(HttpMethod.Get, "api/v2/system/identity", ScriptedSilo.Json(HttpStatusCode.OK, """{"server_id":""}"""));
+
+        var refused = await Assert.ThrowsAsync<ExternalSignInException>(() => Flow().WaitForBrowserAsync(ScriptedSilo.Server, Provider, Token));
+
+        Assert.Equal(ExternalSignInReasons.ServerIdentityUnavailable, refused.Reason);
+        Assert.Empty(_browser.Opened);
+    }
+
+    [Fact]
+    public async Task AServerSavedForAnotherServerMeanwhile_GetsNoCodeRedeemedAndNoSession()
+    {
+        var (flow, arrived) = await ArrivedAsync();
+        await _registry.UpdateAsync(ScriptedSilo.Server.Id, e => e with { ServerId = "server-other" }, Token);
+
+        var refused = await Assert.ThrowsAsync<ExternalSignInException>(() => flow.CompleteAsync(arrived, Token));
+
+        Assert.Equal(ExternalSignInReasons.DifferentServer, refused.Reason);
+        Assert.Empty(Completions);
+        Assert.Empty(_session.Calls);
+    }
+
+    [Fact]
+    public async Task AServerRemovedMeanwhile_GetsNoCodeRedeemed()
+    {
+        var (flow, arrived) = await ArrivedAsync();
+        await _registry.RemoveAsync(ScriptedSilo.Server.Id, Token);
+
+        Assert.Equal(ExternalSignInReasons.DifferentServer, (await Assert.ThrowsAsync<ExternalSignInException>(() => flow.CompleteAsync(arrived, Token))).Reason);
+        Assert.Empty(Completions);
+    }
+
+    [Fact]
+    public async Task ASessionThatCannotBeStored_SaysTheSignInFailed_WithoutItsSecrets()
+    {
+        var (flow, arrived) = await ArrivedAsync();
+        _session.FailWith = new IOException("the secret store said access-9");
+
+        var refused = await Assert.ThrowsAsync<ExternalSignInException>(() => flow.CompleteAsync(arrived, Token));
+
+        Assert.Equal(ExternalSignInReasons.LoginFailed, refused.Reason);
+        Assert.Equal("Sign-in with the provider failed. Try again.", refused.Message);
+        Assert.Single(Completions);
+        Assert.Contains("could not be stored (IOException)", _logs.All, StringComparison.Ordinal);
+        Assert.DoesNotContain("access-9", _logs.All, StringComparison.Ordinal);
+        Assert.DoesNotContain("the-code", _logs.All, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task ARejectedIssuer_IsNotLogged()
+    {
+        var waiting = Flow().WaitForBrowserAsync(ScriptedSilo.Server, Provider, Token);
+        _callbacks.Deliver(Redirect(await _browser.StateAsync(), iss: "https://someone:secret@evil.example"));
+
+        await Assert.ThrowsAsync<ExternalSignInException>(() => waiting);
+
+        Assert.DoesNotContain("evil.example", _logs.All, StringComparison.Ordinal);
+        Assert.DoesNotContain("secret", _logs.All, StringComparison.Ordinal);
+    }
+
     [Theory]
     [InlineData(400, "invalid_grant", ExternalSignInReasons.StateInvalid)]
     [InlineData(401, "invalid_token", ExternalSignInReasons.SessionExpired)]
@@ -326,7 +424,7 @@ public sealed class ExternalSignInFlowTests
             _ => null,
         };
         using var session = pipeline.CreateSessionManager();
-        var flow = Flow(pipeline.Http, session);
+        var flow = Flow(pipeline.Http, session, pipeline.Registry);
         var waiting = flow.WaitForBrowserAsync(server, Provider, Token);
         _callbacks.Deliver(Redirect(await _browser.StateAsync(), server: "server-1", iss: "https://silo.test"));
 

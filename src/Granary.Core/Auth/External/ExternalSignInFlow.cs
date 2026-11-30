@@ -11,14 +11,18 @@ namespace Granary.Core.Auth.External;
 /// <summary>A browser sign-in whose redirect came back and was checked: the one-time code and the verifier to redeem it with.</summary>
 public sealed class BrowserSignIn
 {
-    internal BrowserSignIn(ServerEntry server, string code, string verifier)
+    internal BrowserSignIn(ServerEntry server, string serverId, string code, string verifier)
     {
         Server = server;
+        ServerId = serverId;
         Code = code;
         Verifier = verifier;
     }
 
     public ServerEntry Server { get; }
+
+    /// <summary>The id the saved address answered with when the sign-in started, which the redirect named.</summary>
+    internal string ServerId { get; }
 
     internal string Code { get; }
 
@@ -32,7 +36,7 @@ public sealed class BrowserSignIn
 /// <c>docs/architecture/external-sign-in.md</c> ("Native apps") as Silo's apps run it (Apple's <c>ExternalSignInService</c>,
 /// Android's <c>NativeSignInCoordinator</c>):
 /// <list type="number">
-/// <item>The saved server's identity is confirmed and a random <c>app_state</c> and PKCE verifier are made; both stay in memory.</item>
+/// <item>The saved address must answer with its identity now (and with the saved one, if any), or nothing opens; a random <c>app_state</c> and PKCE verifier are made; both stay in memory.</item>
 /// <item>The provider's native start opens on the saved address with the S256 challenge.</item>
 /// <item>A redirect counts only with this flow's state (compared in fixed time); any other leaves the flow waiting.</item>
 /// <item>Once the state fits, the flow is spent: <c>iss</c> must be the saved address's origin and <c>server</c> its id, or the
@@ -46,6 +50,7 @@ public sealed class ExternalSignInFlow(
     AuthApi auth,
     SystemApi system,
     ISessionManager session,
+    IServerRegistry registry,
     ISignInBrowser browser,
     ISignInCallbacks callbacks,
     TimeProvider time,
@@ -64,7 +69,8 @@ public sealed class ExternalSignInFlow(
         string serverId = await VerifiedServerIdAsync(server, cancellationToken).ConfigureAwait(false);
         string state = NativeSignInPkce.RandomToken();
         string verifier = NativeSignInPkce.RandomToken();
-        var start = NativeSignIn.StartUri(target, NativeSignInPkce.Challenge(verifier), state);
+        var start = NativeSignIn.StartUri(target, NativeSignInPkce.Challenge(verifier), state)
+            ?? throw new ExternalSignInException(ExternalSignInReasons.InvalidStartUrl);
 
         using var listener = Listen(state);
         switch (browser.Open(start))
@@ -83,12 +89,20 @@ public sealed class ExternalSignInFlow(
         return Check(callback, server, serverId, target.Issuer, verifier);
     }
 
-    /// <summary>Redeems the code at the saved address and stores the session as a password sign-in does.</summary>
-    /// <exception cref="ExternalSignInException">The server refused the code for a reason the screen words as a sign-in failure.</exception>
+    /// <summary>
+    /// Redeems the code at the saved address and stores the session as a password sign-in does, while the saved entry still
+    /// names the server the sign-in was confirmed with.
+    /// </summary>
+    /// <exception cref="ExternalSignInException">
+    /// The server refused the code for a reason the screen words as a sign-in failure, the saved entry changed meanwhile, or the
+    /// session could not be stored.
+    /// </exception>
     /// <exception cref="SiloApiException">Any other refusal, such as too many attempts.</exception>
     public async Task CompleteAsync(BrowserSignIn signIn, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(signIn);
+        // A server removed, or saved again for another deployment, while the browser was open gets no code redeemed.
+        RequireStillSaved(signIn);
         TokenPair tokens;
         try
         {
@@ -99,7 +113,29 @@ public sealed class ExternalSignInFlow(
             logger.LogInformation("Server {ServerEntryId} refused the provider sign-in's code with {Status} {Code}", signIn.Server.Id, ex.Status, ex.Code);
             throw new ExternalSignInException(reason);
         }
-        await session.SignInWithTokensAsync(signIn.Server, tokens, cancellationToken).ConfigureAwait(false);
+        // Checked again: the redemption took a moment, and tokens of one server must never be stored for another.
+        RequireStillSaved(signIn);
+        try
+        {
+            await session.SignInWithTokensAsync(signIn.Server, tokens, CancellationToken.None).ConfigureAwait(false);
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            // The code is spent, so the person starts again; what failed is named by its kind only, never with the tokens.
+            logger.LogWarning("The provider sign-in to server {ServerEntryId} could not be stored ({Failure})", signIn.Server.Id, ex.GetType().Name);
+            throw new ExternalSignInException(ExternalSignInReasons.LoginFailed);
+        }
+    }
+
+    private void RequireStillSaved(BrowserSignIn signIn)
+    {
+        if (registry.Find(signIn.Server.Id) is not { } saved
+            || (saved.ServerId is { Length: > 0 } id && !string.Equals(id, signIn.ServerId, StringComparison.Ordinal)))
+        {
+            logger.LogWarning("Server {ServerEntryId} was removed or saved for another server during a provider sign-in; nothing was stored",
+                signIn.Server.Id);
+            throw new ExternalSignInException(ExternalSignInReasons.DifferentServer);
+        }
     }
 
     private ISignInCallbackListener Listen(string state)
@@ -145,8 +181,8 @@ public sealed class ExternalSignInFlow(
     {
         if (NativeSignIn.IssuerOrigin(callback.Issuer) is not { } named || !FixedTimeEquals(named, issuer))
         {
-            logger.LogWarning("A provider sign-in for server {ServerEntryId} came back from another origin ({Issuer}); its code was dropped", server.Id,
-                callback.Issuer ?? "none");
+            // The rejected issuer itself is not logged: it is the redirect's, and may carry anything.
+            logger.LogWarning("A provider sign-in for server {ServerEntryId} came back from another origin; its code was dropped", server.Id);
             throw new ExternalSignInException(ExternalSignInReasons.DifferentServer);
         }
         if (!FixedTimeEquals(callback.Server, serverId))
@@ -156,22 +192,24 @@ public sealed class ExternalSignInFlow(
         }
         if (callback.Error is { } error)
         {
-            logger.LogInformation("Provider sign-in to server {ServerEntryId} failed: {Reason}", server.Id, error);
+            // Only a reason Granary knows is logged: the value is the redirect's, and may carry anything.
+            logger.LogInformation("Provider sign-in to server {ServerEntryId} failed: {Reason}", server.Id,
+                ExternalSignInReasons.IsKnown(error) ? error : "unknown");
             throw new ExternalSignInException(error);
         }
         if (callback.Code is not { } code || callback.Link)
         {
             throw new ExternalSignInException(ExternalSignInReasons.LoginFailed);
         }
-        return new BrowserSignIn(server, code, verifier);
+        return new BrowserSignIn(server, serverId, code, verifier);
     }
 
-    // The id the saved address answers with now, as both apps confirm before a flow: the redirect's server must be it. A saved
-    // id the address no longer answers with, or no id at all, stops the sign-in. The entry itself is not changed.
+    // The id the saved address answers with now, as both apps confirm before a flow: the redirect's server must be it. Fails
+    // closed: an address that does not answer with an id, or answers with another than the saved one, opens nothing. A saved
+    // id alone is not enough, since it says nothing about who answers at the address now. The entry itself is not changed.
     private async Task<string> VerifiedServerIdAsync(ServerEntry server, CancellationToken cancellationToken)
     {
-        string? saved = string.IsNullOrEmpty(server.ServerId) ? null : server.ServerId;
-        string? answered = null;
+        string? answered;
         try
         {
             var identity = await system.GetIdentityFromSavedAddressAsync(server.BaseUri, cancellationToken).ConfigureAwait(false);
@@ -181,13 +219,19 @@ public sealed class ExternalSignInFlow(
             || (ex is OperationCanceledException && !cancellationToken.IsCancellationRequested))
         {
             logger.LogInformation("Server {ServerEntryId} did not say who it is before a provider sign-in ({Failure})", server.Id, ex.GetType().Name);
+            throw new ExternalSignInException(ExternalSignInReasons.ServerIdentityUnavailable);
         }
-        if (saved is not null && answered is not null && !string.Equals(saved, answered, StringComparison.Ordinal))
+        if (answered is null)
+        {
+            logger.LogInformation("Server {ServerEntryId} answered without an id before a provider sign-in", server.Id);
+            throw new ExternalSignInException(ExternalSignInReasons.ServerIdentityUnavailable);
+        }
+        if (server.ServerId is { Length: > 0 } saved && !string.Equals(saved, answered, StringComparison.Ordinal))
         {
             logger.LogWarning("Saved server {ServerEntryId} answers as another server; no provider sign-in starts", server.Id);
             throw new ExternalSignInException(ExternalSignInReasons.ServerIdentityUnavailable);
         }
-        return answered ?? saved ?? throw new ExternalSignInException(ExternalSignInReasons.ServerIdentityUnavailable);
+        return answered;
     }
 
     private static bool FixedTimeEquals(string? a, string? b) =>

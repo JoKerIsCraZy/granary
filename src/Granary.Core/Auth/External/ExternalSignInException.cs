@@ -42,6 +42,15 @@ public static class ExternalSignInReasons
     /// <summary>Another program on this PC handles the app redirect, so it would never come back to Granary.</summary>
     public const string SchemeTaken = "scheme_taken";
 
+    private static readonly HashSet<string> Known = new(StringComparer.Ordinal)
+    {
+        NotPermitted, AccountRequired, EmailInUse, IdentityLinkedElsewhere, AccountDisabled, ProviderUnavailable, StateInvalid,
+        SessionExpired, AlreadyLinked, PasswordExpired, LoginFailed,
+    };
+
+    /// <summary>Whether <paramref name="reason"/> is one of the server's documented <c>error=</c> reasons.</summary>
+    public static bool IsKnown(string reason) => Known.Contains(reason);
+
     /// <summary>
     /// The text for <paramref name="reason"/>: the web login page's for the reasons it words (<c>lib/externalSignIn.ts</c>), the
     /// apps' for what only an app meets. An unknown reason gets the web's general line; the code itself is never shown.

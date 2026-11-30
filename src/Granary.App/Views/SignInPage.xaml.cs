@@ -18,6 +18,9 @@ public sealed partial class SignInPage : Page, IOwnFocus
     private bool _deviceSignInStarted;
     private bool _formFocused;
 
+    // Set once the server said how it signs in: what takes the first focus, and whether the code starts at once, wait for it.
+    private bool _optionsLoaded;
+
     public SignInPage()
     {
         ViewModel = App.Services.GetRequiredService<SignInViewModel>();
@@ -30,7 +33,9 @@ public sealed partial class SignInPage : Page, IOwnFocus
     protected override async void OnNavigatedTo(NavigationEventArgs e)
     {
         base.OnNavigatedTo(e);
+        _optionsLoaded = false;
         await ViewModel.LoadAsync(e.Parameter as string);
+        _optionsLoaded = true;
         StartWhenAllowed();
     }
 
@@ -40,6 +45,7 @@ public sealed partial class SignInPage : Page, IOwnFocus
         ViewModel.CancelBrowserSignIn();
         _deviceSignInStarted = false;
         _formFocused = false;
+        _optionsLoaded = false;
         DeviceSignIn.SizeChanged -= OnDeviceSignInSizeChanged;
         DeviceSignIn.Stop();
         DeviceSignIn.Visibility = Visibility.Collapsed;
@@ -65,7 +71,7 @@ public sealed partial class SignInPage : Page, IOwnFocus
     // ("Show QR code"); a server with neither password sign-in nor a provider has only the code, so it shows at once.
     private void StartWhenAllowed()
     {
-        if (!ViewModel.CanUseCredentials)
+        if (!_optionsLoaded || !ViewModel.CanUseCredentials)
         {
             return;
         }

@@ -34,7 +34,7 @@ public sealed class SignInViewModelTests
             _ => _providers.Length == 0 ? FakeSiloServer.Problem(404, "not_found") : FakeSiloServer.Json(200, _providers),
         }));
         var http = new SiloHttp(new HttpClient(handler));
-        var flow = new ExternalSignInFlow(new AuthApi(http), new SystemApi(http), _session, _browser, _callbacks, new ManualTimeProvider(),
+        var flow = new ExternalSignInFlow(new AuthApi(http), new SystemApi(http), _session, _registry, _browser, _callbacks, new ManualTimeProvider(),
             _logs.For<ExternalSignInFlow>());
         return new SignInViewModel(_session, _registry, new AuthApi(http), flow, _navigation, _logs.For<SignInViewModel>());
     }
@@ -51,7 +51,6 @@ public sealed class SignInViewModelTests
     public async Task Load_ShowsTheServerAndWhetherPasswordsWork()
     {
         _providers = """{"items":[{"id":"oidc","display_name":"SSO","mode":"redirect","default":true}],"password_login":false}""";
-        _oauth = "";
 
         var (viewModel, server) = await LoadedAsync();
 
@@ -126,6 +125,97 @@ public sealed class SignInViewModelTests
         Assert.Equal("", viewModel.Status);
         Assert.False(viewModel.IsBrowserSignInRunning);
         Assert.Equal("Sign in with Authentik", button.Label);
+    }
+
+    [Fact]
+    public async Task Load_AServerWithoutTheHandshakeDocument_OffersThePasswordOnly_WhateverTheProvidersSay()
+    {
+        _providers = OidcProviders;
+        _oauth = "";
+
+        var (viewModel, _) = await LoadedAsync();
+
+        Assert.Empty(viewModel.Providers);
+        Assert.True(viewModel.IsPasswordSignInAvailable);
+    }
+
+    [Fact]
+    public async Task ThePasswordForm_CannotSignInWhileAProviderSignInRuns()
+    {
+        _providers = OidcProviders.Replace("\"password_login\":false", "\"password_login\":true", StringComparison.Ordinal);
+        var (viewModel, _) = await LoadedAsync();
+        viewModel.Username = "alex";
+        viewModel.Password = "pw";
+        Assert.True(viewModel.SignInCommand.CanExecute(null));
+
+        var running = viewModel.SignInWithProviderCommand.ExecuteAsync(viewModel.Providers[0]);
+        await _browser.StateAsync();
+
+        Assert.False(viewModel.SignInCommand.CanExecute(null));
+        viewModel.CancelBrowserSignInCommand.Execute(null);
+        await running;
+        Assert.True(viewModel.SignInCommand.CanExecute(null));
+    }
+
+    [Fact]
+    public async Task ACancelBeforeTheSignInFinishes_RedeemsNothing()
+    {
+        _providers = OidcProviders;
+        var (viewModel, _) = await LoadedAsync();
+        var ui = new QueuedContext();
+        var previous = SynchronizationContext.Current;
+        Task running;
+        SynchronizationContext.SetSynchronizationContext(ui);
+        try
+        {
+            running = viewModel.SignInWithProviderCommand.ExecuteAsync(viewModel.Providers[0]);
+        }
+        finally
+        {
+            SynchronizationContext.SetSynchronizationContext(previous);
+        }
+        // The redirect came and was checked; its continuation waits for the UI thread, where Cancel comes first.
+        string state = await _browser.StateAsync();
+        _callbacks.Deliver($"org.siloserver.silo:/auth/callback?code=c&state={state}&server=server-1&iss=https%3A%2F%2Fsilo.test");
+        await ui.PumpUntilAsync(() => _browser.Returns > 0);
+        viewModel.CancelBrowserSignInCommand.Execute(null);
+        await ui.PumpUntilAsync(() => running.IsCompleted);
+        await running;
+
+        Assert.Empty(_session.Calls);
+        Assert.Equal("", viewModel.Status);
+        Assert.False(viewModel.IsBrowserSignInRunning);
+    }
+
+    /// <summary>A UI thread stand-in: continuations wait in a queue until the test runs them.</summary>
+    private sealed class QueuedContext : SynchronizationContext
+    {
+        private readonly System.Collections.Concurrent.ConcurrentQueue<(SendOrPostCallback Callback, object? State)> _work = new();
+
+        public override void Post(SendOrPostCallback d, object? state) => _work.Enqueue((d, state));
+
+        public async Task PumpUntilAsync(Func<bool> done)
+        {
+            var deadline = DateTime.UtcNow.AddSeconds(10);
+            while (!done())
+            {
+                Assert.True(DateTime.UtcNow < deadline, "timed out");
+                var previous = Current;
+                SetSynchronizationContext(this);
+                try
+                {
+                    while (_work.TryDequeue(out var item))
+                    {
+                        item.Callback(item.State);
+                    }
+                }
+                finally
+                {
+                    SetSynchronizationContext(previous);
+                }
+                await Task.Delay(10, TestContext.Current.CancellationToken);
+            }
+        }
     }
 
     [Fact]

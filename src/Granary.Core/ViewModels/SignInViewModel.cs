@@ -62,7 +62,7 @@ public sealed partial class SignInViewModel(
     /// <summary>A provider sign-in is open in the browser or finishing.</summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(CanCancelBrowserSignIn))]
-    [NotifyCanExecuteChangedFor(nameof(CancelBrowserSignInCommand))]
+    [NotifyCanExecuteChangedFor(nameof(CancelBrowserSignInCommand), nameof(SignInCommand))]
     public partial bool IsBrowserSignInRunning { get; private set; }
 
     /// <summary>The browser came back and the sign-in is being finished; it can no longer be cancelled.</summary>
@@ -118,7 +118,8 @@ public sealed partial class SignInViewModel(
     private async Task SignInWithProviderAsync(ProviderButtonViewModel button)
     {
         ArgumentNullException.ThrowIfNull(button);
-        if (Server is not { } server || !CanUseCredentials || IsBrowserSignInRunning)
+        // One sign-in at a time: a password sign-in under way would race this one to store its session.
+        if (Server is not { } server || !CanUseCredentials || IsBrowserSignInRunning || SignInCommand.IsRunning)
         {
             return;
         }
@@ -130,6 +131,8 @@ public sealed partial class SignInViewModel(
         try
         {
             var arrived = await browserSignIn.WaitForBrowserAsync(server, button.Provider, run.Token);
+            // A Cancel that came while the redirect was being checked still counts: nothing is redeemed.
+            run.Token.ThrowIfCancellationRequested();
             IsFinishingBrowserSignIn = true;
             button.State = ProviderButtonState.Finishing;
             // Not cancelled from here on: the server opens the session as the code is redeemed.
@@ -233,7 +236,8 @@ public sealed partial class SignInViewModel(
         return AppText.Get("web.auth.login.passwordDisabledUseProvider", ("providers", names));
     }
 
-    private bool CanSignIn() => CanUseCredentials && !string.IsNullOrWhiteSpace(Username) && Password.Length > 0;
+    // Not while a provider sign-in waits or finishes: both would store a session for this server.
+    private bool CanSignIn() => !IsBrowserSignInRunning && CanUseCredentials && !string.IsNullOrWhiteSpace(Username) && Password.Length > 0;
 
     internal static string Describe(SiloApiException error) => error switch
     {

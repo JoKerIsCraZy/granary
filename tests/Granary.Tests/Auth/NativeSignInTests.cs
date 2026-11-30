@@ -38,7 +38,7 @@ public sealed partial class NativeSignInTests
     {
         var target = NativeSignIn.StartTarget("/api/v2/auth/oauth/5/native/start", new Uri("https://silo.example.test/"))!;
 
-        var start = NativeSignIn.StartUri(target, Rfc7636Challenge, "abc");
+        var start = NativeSignIn.StartUri(target, Rfc7636Challenge, "abc")!;
 
         Assert.Equal("https://silo.example.test/api/v2/auth/oauth/5/native/start"
             + "?code_challenge=" + Rfc7636Challenge + "&code_challenge_method=S256&app_state=abc", start.AbsoluteUri);
@@ -51,7 +51,7 @@ public sealed partial class NativeSignInTests
     {
         var target = NativeSignIn.StartTarget("/elsewhere/api/v2/auth/oauth/5/native/start?x=1&app_state=theirs", new Uri("https://h.example/silo"))!;
 
-        var start = NativeSignIn.StartUri(target, "c", "s");
+        var start = NativeSignIn.StartUri(target, "c", "s")!;
 
         Assert.Equal("https://h.example/silo/api/v2/auth/oauth/5/native/start?x=1&code_challenge=c&code_challenge_method=S256&app_state=s",
             start.AbsoluteUri);
@@ -65,11 +65,27 @@ public sealed partial class NativeSignInTests
     [InlineData("/api/v2/auth/oauth/5/native/start#frag")]
     [InlineData("/api/v2/auth/oauth/5/start")]
     [InlineData("/api/v2/auth/oauth/5/native/start/more")]
+    [InlineData("/api/v2/auth/oauth/../native/start")]
+    [InlineData("/api/v2/auth/oauth/./native/start")]
+    [InlineData("/api/v2/auth/oauth/%2e%2e/native/start")]
+    [InlineData("/api/v2/auth/oauth/a%2Fb/native/start")]
     [InlineData("")]
     [InlineData(null)]
     public void TheStart_NeverLeavesTheSavedBase(string? listed)
     {
         Assert.Null(NativeSignIn.StartTarget(listed, new Uri("https://silo.example.test")));
+    }
+
+    [Fact]
+    public void TheServersQueryMembers_AreWrittenAgainInPlainEscapes()
+    {
+        var target = NativeSignIn.StartTarget("/api/v2/auth/oauth/5/native/start?x=%zz&y=a+b&flag&z=%E2%82%AC", new Uri("https://h.example"))!;
+
+        var start = NativeSignIn.StartUri(target, "c", "s")!;
+
+        Assert.NotNull(start);
+        Assert.Equal("https://h.example/api/v2/auth/oauth/5/native/start?x=%25zz&y=a%20b&flag&z=%E2%82%AC&code_challenge=c&code_challenge_method=S256&app_state=s",
+            start.AbsoluteUri);
     }
 
     [Fact]

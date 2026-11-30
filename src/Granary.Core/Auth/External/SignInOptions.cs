@@ -8,8 +8,8 @@ namespace Granary.Core.Auth.External;
 /// What the sign-in screen offers on one server, from provider discovery and the OAuth handshake document, by the rule of
 /// Silo's Apple app (<c>SignInOptions</c> in <c>APIv2ExternalSignInModels.swift</c>): passwords unless discovery says no listed
 /// provider takes one; a browser provider needs a native start of the expected shape and a server that serves apps
-/// (<c>native</c>). A server that serves neither document (404) offers what servers before external sign-in did: the password
-/// form only.
+/// (<c>native</c>). A server that does not serve either document (404) offers what servers before external sign-in did: the
+/// password form only, whatever its provider list says, so a missing document never hides every way in.
 /// </summary>
 public sealed record SignInOptions(IReadOnlyList<AuthProvider> BrowserProviders, bool AcceptsPasswords)
 {
@@ -27,11 +27,11 @@ public sealed record SignInOptions(IReadOnlyList<AuthProvider> BrowserProviders,
     /// </summary>
     public static SignInOptions From(AuthProviderCollection? providers, OAuthCapabilities? oauth)
     {
-        if (providers is null)
+        if (providers is null || oauth is null)
         {
             return PasswordOnly;
         }
-        IReadOnlyList<AuthProvider> browser = oauth?.SupportsNative == true
+        IReadOnlyList<AuthProvider> browser = oauth.SupportsNative
             ?
             [
                 .. providers.Items

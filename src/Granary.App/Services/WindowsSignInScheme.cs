@@ -7,8 +7,9 @@ namespace Granary.App.Services;
 /// The registration that makes Windows hand Silo's app redirect (<c>org.siloserver.silo:</c>) to Granary, for the current user
 /// only: <c>HKCU\Software\Classes\org.siloserver.silo</c> with <c>URL Protocol</c> and <c>shell\open\command</c>, as unpackaged
 /// apps register a scheme. Written when a provider sign-in starts, by the rule of <see cref="SignInSchemeRegistration"/>, so it
-/// follows the copy of Granary that signs in (an update keeps Velopack's <c>current</c> folder, and with it the path); taken off
-/// at uninstall when it is this install's (Program.Main).
+/// follows the copy of Granary that signs in (an update keeps Velopack's <c>current</c> folder, and with it the path), with
+/// Granary's mark beside it; taken off at uninstall when it is this install's (Program.Main). Only the user's registration is
+/// ever written or removed; the machine's is only read.
 /// </summary>
 internal static class WindowsSignInScheme
 {
@@ -20,12 +21,16 @@ internal static class WindowsSignInScheme
     /// <exception cref="IOException">The user's registry could not be written.</exception>
     public static SignInSchemeAction Ensure(string exePath)
     {
+        // The registration Windows uses: the user's if there is one, else the machine's (HKEY_CLASSES_ROOT's merged view).
         string? command;
-        using (var existing = Registry.CurrentUser.OpenSubKey(KeyPath + @"\" + CommandPath))
+        bool marked;
+        using (var effective = Registry.ClassesRoot.OpenSubKey(NativeSignIn.CallbackScheme))
         {
-            command = existing?.GetValue(null) as string;
+            using var open = effective?.OpenSubKey(CommandPath);
+            command = open?.GetValue(null) as string;
+            marked = effective?.GetValue(SignInSchemeRegistration.MarkName) is string { Length: > 0 };
         }
-        var action = SignInSchemeRegistration.Decide(command, exePath, File.Exists);
+        var action = SignInSchemeRegistration.Decide(command, marked, exePath, File.Exists);
         if (action != SignInSchemeAction.Write)
         {
             return action;
@@ -33,6 +38,7 @@ internal static class WindowsSignInScheme
         using var key = Registry.CurrentUser.CreateSubKey(KeyPath, writable: true);
         key.SetValue(null, "URL:Silo sign-in");
         key.SetValue("URL Protocol", "");
+        key.SetValue(SignInSchemeRegistration.MarkName, exePath);
         using (var icon = key.CreateSubKey("DefaultIcon", writable: true))
         {
             icon.SetValue(null, $"\"{exePath}\",0");

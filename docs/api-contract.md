@@ -351,8 +351,8 @@ Source: `silo-server/docs/auth-api.md` ("External sign-in", "OAuth sign-in flows
 
 What the screen offers: `listAuthProviders` and `getOAuthHandshakeCapabilities`, read together. An `oauth` provider gets a
 button ("Sign in with {name}", the default one first) when the handshake document says `state: available` and
-`native: true` and the provider has a `native_start_path` that ends in `/api/v2/auth/oauth/<id>/native/start` (a scheme, a
-host, `//`, `\` or a fragment refuse it). A 404 on either document is a server that predates it: password only. Other
+`native: true` and the provider has a `native_start_path` that ends in `/api/v2/auth/oauth/<id>/native/start`, the id of
+unreserved characters and not a dot segment (a scheme, a host, `//`, `\` or a fragment refuse it). A 404 on either document is a server that predates it: password only. Other
 modes (`network`) are not offered yet.
 
 1. Confirm the saved server: `GET /api/v2/system/identity` on the saved address. A saved `server_id` it no longer
