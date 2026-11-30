@@ -1,3 +1,4 @@
+using System.Net;
 using Granary.Core.Api.Catalog;
 using Granary.Core.Api.Images;
 using Granary.Core.ViewModels;
@@ -250,6 +251,47 @@ public sealed class PersonalListWatchlistTests
         release.SetResult();
         await removing;
 
+        Assert.Equal(["Heat"], Titles(list));
+    }
+
+    [Fact]
+    public async Task AGridStartedOverWhileARemovalIsOnItsWay_LosesTheTitleWhenItGoesThrough()
+    {
+        var release = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        _harness.Silo.On(HttpMethod.Delete, AlienPath, Held(release, ScriptedSilo.NoContent()));
+        var list = await WatchlistAsync();
+
+        var removing = _actions.ToggleWatchlistAsync(list.Grid.Cards[0]);
+        // The grid reads its listing again by itself (Retry, or a refused cursor), while the server still has the title.
+        await list.Grid.RetryCommand.ExecuteAsync(null);
+        Assert.Equal(["Alien", "Heat"], Titles(list));
+        release.SetResult();
+        await removing;
+
+        Assert.Equal(["Heat"], Titles(list));
+    }
+
+    [Fact]
+    public async Task ARemovalAnsweredBeforeARereadShows_ReadsTheListOnTheNextVisit()
+    {
+        var removed = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var read = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        _harness.Silo.On(HttpMethod.Delete, AlienPath, Held(removed, ScriptedSilo.NoContent()));
+        var list = await WatchlistAsync();
+        // The next read was made before the removal went through and comes back after it.
+        _harness.Answer(CatalogPath, Held(read, ScriptedSilo.Json(HttpStatusCode.OK, Saved)));
+
+        var removing = _actions.ToggleWatchlistAsync(list.Grid.Cards[0]);
+        var sorting = list.SetSortCommand.ExecuteAsync(LibrarySortOption.Title);
+        removed.SetResult();
+        await removing;
+        read.SetResult();
+        await sorting;
+        list.Deactivate();
+        _harness.Answer(CatalogPath, OnlyHeat);
+        await list.ActivateAsync(CatalogSources.Watchlist);
+
+        Assert.Equal(3, _harness.Queries(CatalogPath).Count);
         Assert.Equal(["Heat"], Titles(list));
     }
 

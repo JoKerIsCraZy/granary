@@ -155,16 +155,21 @@ public sealed partial class LibraryGridViewModel(CatalogApi catalog, ILogger log
         }
     }
 
-    /// <summary>The server took the removal: the listing's places from it on are its new ones.</summary>
-    public void Settle(GridRemoval removal)
+    /// <summary>
+    /// The server took the removal: the listing's places from it on are its new ones. False when the grid started another
+    /// listing since (a Retry, a refused cursor), which may still show the title.
+    /// </summary>
+    public bool Settle(GridRemoval removal)
     {
         ArgumentNullException.ThrowIfNull(removal);
         lock (_gate)
         {
-            if (ReferenceEquals(removal.Run, _run) && _pending.Remove(removal))
+            if (!ReferenceEquals(removal.Run, _run) || !_pending.Remove(removal))
             {
-                ReadAgainOnceSettled();
+                return false;
             }
+            ReadAgainOnceSettled();
+            return true;
         }
     }
 

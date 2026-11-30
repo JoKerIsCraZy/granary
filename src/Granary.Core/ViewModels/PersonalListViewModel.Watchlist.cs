@@ -73,12 +73,18 @@ public sealed partial class PersonalListViewModel
         _takenOff.Remove(change.ContentId);
         if (answer.Succeeded)
         {
-            // A list read again while the removal was on its way may show the title still.
-            if ((taken.Removal ?? Grid.Remove(change.ContentId)) is { } removal)
+            // Taken out of the listing shown: one the grid started since (a Retry, a refused cursor, another sort) may still
+            // have the title. A listing still on its way, read before the removal went through, may show it when it lands:
+            // then the next visit reads the list again.
+            bool isOut = taken.Removal is { } removal && Grid.Settle(removal);
+            if (!isOut && Grid.IsReady && Grid.Remove(change.ContentId) is { } current)
             {
-                Grid.Settle(removal);
+                isOut = Grid.Settle(current);
             }
-            TakeOwnChange();
+            if (isOut)
+            {
+                TakeOwnChange();
+            }
             return;
         }
         if (taken.Removal is { } refused)

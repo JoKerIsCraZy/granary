@@ -718,8 +718,9 @@ back moves those after it by a place (a title put back goes where it was among t
 was answered, while titles after the first moved place are still to load, or a page landed meanwhile at places the
 server counted otherwise, the pages from there on are read again where they now stand. Each answer is matched to its own
 change (`CardChange`), so another change of the title answering meanwhile settles nothing; a list read again while a
-removal is on its way loses the title when the removal goes through. Its own change needs no reload on the next visit
-when nothing else changed since the list was read (`ViewerStateChanges.Version` one ahead; the events lane takes the
+removal is on its way (another sort, a Retry, a refused cursor) loses the title when the removal goes through, and one
+that lands only after the answer is read again on the next visit. Its own change needs no reload on the next visit when
+it took the title out of the list shown and nothing else changed since the list was read (`ViewerStateChanges.Version` one ahead; the events lane takes the
 server's news of it for its echo); a failed one is read again then, since a request lost on its way back may have gone
 through.
 
