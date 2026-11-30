@@ -794,7 +794,7 @@
   "granary.signIn.provider.browserUnavailable": "Não foi possível abrir a página de login. Tente novamente.",
   "granary.signIn.provider.differentServer": "Este login voltou de outro servidor. Nenhuma sessão foi iniciada.",
   "granary.signIn.provider.invalidStartUrl": "A página de login deste servidor não pode ser aberta pelo app.",
-  "granary.signIn.provider.schemeTaken": "Outro app neste PC cuida desses logins, então o login não consegue voltar para o Granary.",
+  "granary.signIn.provider.schemeTaken": "Outro app neste PC abre os links de login (org.siloserver.silo), então o login não consegue voltar para o Granary. Remova esse app como responsável por esses links e tente novamente.",
   "granary.signIn.provider.serverIdentityUnavailable": "Não foi possível confirmar qual é este servidor. Verifique a conexão e tente novamente.",
   "granary.signIn.provider.sessionExpired": "O login demorou demais. Tente novamente.",
   "granary.signIn.provider.stateInvalid": "O login não foi concluído no navegador. Tente novamente.",

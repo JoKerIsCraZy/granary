@@ -794,7 +794,7 @@
   "granary.signIn.provider.browserUnavailable": "Die Anmeldeseite konnte nicht geöffnet werden. Versuche es erneut.",
   "granary.signIn.provider.differentServer": "Diese Anmeldung kam von einem anderen Server zurück. Es wurde niemand angemeldet.",
   "granary.signIn.provider.invalidStartUrl": "Die Anmeldeseite dieses Servers kann nicht aus der App geöffnet werden.",
-  "granary.signIn.provider.schemeTaken": "Eine andere App auf diesem PC verarbeitet diese Anmeldungen, daher kann die Anmeldung nicht zu Granary zurückkehren.",
+  "granary.signIn.provider.schemeTaken": "Eine andere App auf diesem PC öffnet Anmeldelinks (org.siloserver.silo), daher kann die Anmeldung nicht zu Granary zurückkehren. Entferne die Zuständigkeit dieser App für diese Links und versuche es dann erneut.",
   "granary.signIn.provider.serverIdentityUnavailable": "Die Identität dieses Servers konnte nicht bestätigt werden. Prüfe die Verbindung und versuche es erneut.",
   "granary.signIn.provider.sessionExpired": "Die Anmeldung hat zu lange gedauert. Versuche es erneut.",
   "granary.signIn.provider.stateInvalid": "Die Anmeldung wurde im Browser nicht abgeschlossen. Versuche es erneut.",

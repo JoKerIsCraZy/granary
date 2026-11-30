@@ -794,7 +794,7 @@
   "granary.signIn.provider.browserUnavailable": "تعذّر فتح صفحة تسجيل الدخول. حاول مرة أخرى.",
   "granary.signIn.provider.differentServer": "عاد تسجيل الدخول هذا من خادم مختلف. لم يتم تسجيل الدخول.",
   "granary.signIn.provider.invalidStartUrl": "لا يمكن فتح صفحة تسجيل الدخول لهذا الخادم من التطبيق.",
-  "granary.signIn.provider.schemeTaken": "يتولى تطبيق آخر على هذا الكمبيوتر عمليات تسجيل الدخول هذه، لذا لا يمكن أن يعود تسجيل الدخول إلى Granary.",
+  "granary.signIn.provider.schemeTaken": "يفتح تطبيق آخر على هذا الكمبيوتر روابط تسجيل الدخول (org.siloserver.silo)، لذا لا يمكن أن يعود تسجيل الدخول إلى Granary. أزِل تولّي ذلك التطبيق لهذه الروابط، ثم حاول مرة أخرى.",
   "granary.signIn.provider.serverIdentityUnavailable": "تعذّر التأكد من هوية هذا الخادم. تحقق من الاتصال وحاول مرة أخرى.",
   "granary.signIn.provider.sessionExpired": "استغرق تسجيل الدخول وقتًا طويلًا. حاول مرة أخرى.",
   "granary.signIn.provider.stateInvalid": "لم يكتمل تسجيل الدخول في المتصفح. حاول مرة أخرى.",

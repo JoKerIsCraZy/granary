@@ -8,118 +8,140 @@ public sealed class SignInSchemeRegistrationTests
     private const string Installed = @"C:\Users\someone\AppData\Local\Granary\current\Granary.exe";
     private const string OldInstall = @"C:\Programs\old\Granary.exe";
 
-    // A PC where C: is ready, D: is not, C:\Programs\* and C:\Gone exist and can be read, C:\Locked cannot, and only the files
-    // listed exist. %LOCALAPPDATA% expands; %UNSET% does not.
-    private static readonly HashSet<string> Files = new(StringComparer.OrdinalIgnoreCase)
+    private static RegistryKeySnapshot Key(IEnumerable<(string Name, object? Value)>? values = null, IEnumerable<(string Name, RegistryKeySnapshot Key)>? subKeys = null) =>
+        RegistryKeySnapshot.Of((values ?? []).Select(v => KeyValuePair.Create(v.Name, v.Value)), (subKeys ?? []).Select(s => KeyValuePair.Create(s.Name, s.Key)));
+
+    // What Granary writes for exePath, with what a test adds to it.
+    private static RegistryKeySnapshot Granarys(string exePath, string? command = null, string? mark = null,
+        (string, object?)[]? moreValues = null, (string, RegistryKeySnapshot)[]? moreSubKeys = null,
+        (string, object?)[]? moreShellValues = null, (string, RegistryKeySnapshot)[]? moreOpenSubKeys = null,
+        (string, object?)[]? moreCommandValues = null)
     {
-        Installed, OldInstall, @"C:\Programs\Other\Other.exe", @"C:\Programs\other\Granary.exe",
-    };
+        var commandKey = Key([("", command ?? SignInSchemeRegistration.CommandFor(exePath)), .. moreCommandValues ?? []]);
+        var open = Key(subKeys: [("command", commandKey), .. moreOpenSubKeys ?? []]);
+        var shell = Key(moreShellValues ?? [], [("open", open)]);
+        return Key(
+            [("", "URL:Silo sign-in"), (SignInSchemeRegistration.UrlProtocolName, ""), (SignInSchemeRegistration.MarkName, mark ?? exePath), .. moreValues ?? []],
+            [("DefaultIcon", Key([("", SignInSchemeRegistration.IconFor(exePath))])), ("shell", shell), .. moreSubKeys ?? []]);
+    }
 
-    private static readonly ProgramProbe Probe = new(
-        path => path.Replace("%LOCALAPPDATA%", @"C:\Users\someone\AppData\Local", StringComparison.OrdinalIgnoreCase),
-        root => root.StartsWith("C:", StringComparison.OrdinalIgnoreCase),
-        directory => directory.StartsWith(@"C:\Programs", StringComparison.OrdinalIgnoreCase)
-            || directory.Equals(@"C:\Gone", StringComparison.OrdinalIgnoreCase)
-            || directory.StartsWith(@"C:\Users\someone\AppData\Local", StringComparison.OrdinalIgnoreCase),
-        Files.Contains);
+    private static RegistryKeySnapshot Others(string command) =>
+        Key([("", "URL:Other"), (SignInSchemeRegistration.UrlProtocolName, "")],
+            [("shell", Key(subKeys: [("open", Key(subKeys: [("command", Key([("", command)]))]))]))]);
 
-    private static string Command(string program) => $"\"{program}\" \"%1\"";
-
-    private static SignInSchemeAction Decide(string? command, string? mark = null) =>
-        SignInSchemeRegistration.Decide(command, mark, Installed, Probe);
+    private static SignInSchemeAction Decide(RegistryKeySnapshot? key, bool readable = true) =>
+        SignInSchemeRegistration.Decide(key, readable, Installed);
 
     [Fact]
     public void NoRegistration_IsWritten()
     {
         Assert.Equal(SignInSchemeAction.Write, Decide(null));
-        Assert.Equal(SignInSchemeAction.Write, Decide("  "));
     }
 
     [Fact]
-    public void ThisGranarysRegistration_IsKept()
+    public void AKeyThatCannotBeRead_IsLeftAlone()
     {
-        Assert.Equal(SignInSchemeAction.Keep, Decide(Command(Installed), Installed));
+        Assert.Equal(SignInSchemeAction.LeaveTaken, Decide(null, readable: false));
+        Assert.Equal(SignInSchemeAction.LeaveTaken, Decide(Granarys(Installed), readable: false));
     }
 
     [Fact]
-    public void ThisGranarysCommand_WithoutItsMark_IsWrittenAgainWithIt()
+    public void ThisGranarysOwnRegistration_IsKept()
     {
-        Assert.Equal(SignInSchemeAction.Write, Decide(Command(Installed)));
-        Assert.Equal(SignInSchemeAction.Write, Decide(Command(Installed), OldInstall));
+        Assert.Equal(SignInSchemeAction.Keep, Decide(Granarys(Installed)));
     }
 
     [Fact]
-    public void AnotherInstallsRegistration_MarkedForTheProgramItStarts_IsTakenOver()
+    public void AnotherInstallsOwnRegistration_IsTakenOver()
     {
-        Assert.Equal(SignInSchemeAction.Write, Decide(Command(OldInstall), OldInstall));
+        Assert.Equal(SignInSchemeAction.Write, Decide(Granarys(OldInstall)));
     }
 
     [Fact]
     public void ACommandAnotherProgramRewroteUnderAStaleMark_IsLeftAlone()
     {
-        // Granary's mark still names its exe, but the command now starts another program.
-        Assert.Equal(SignInSchemeAction.LeaveTaken, Decide(Command(@"C:\Programs\Other\Other.exe"), OldInstall));
+        Assert.Equal(SignInSchemeAction.LeaveTaken, Decide(Granarys(OldInstall, command: "\"C:\\Programs\\Other\\Other.exe\" \"%1\"")));
     }
 
     [Fact]
-    public void AnotherProgramNamedGranary_IsLeftAlone()
+    public void AnotherProgramsRegistration_IsLeftAlone_EvenNamedGranary_OrGone()
     {
-        // The file name proves nothing; only a mark that names the very program does.
-        Assert.Equal(SignInSchemeAction.LeaveTaken, Decide(Command(@"C:\Programs\other\Granary.exe")));
+        Assert.Equal(SignInSchemeAction.LeaveTaken, Decide(Others("\"C:\\Programs\\Other\\Other.exe\" \"%1\"")));
+        Assert.Equal(SignInSchemeAction.LeaveTaken, Decide(Others("\"C:\\Programs\\other\\Granary.exe\" \"%1\"")));
+        Assert.Equal(SignInSchemeAction.LeaveTaken, Decide(Others("\"D:\\gone\\Other.exe\" \"%1\"")));
+        Assert.Equal(SignInSchemeAction.LeaveTaken, Decide(Others("firefox.exe")));
     }
 
     [Fact]
-    public void AnotherProgramsRegistration_IsLeftAlone()
+    public void AnEmptyKey_IsLeftAlone()
     {
-        Assert.Equal(SignInSchemeAction.LeaveTaken, Decide(Command(@"C:\Programs\Other\Other.exe")));
+        Assert.Equal(SignInSchemeAction.LeaveTaken, Decide(Key()));
     }
 
     [Fact]
-    public void AProgramCertainlyGone_IsTakenOver()
+    public void ARegistrationWithOnlyDelegateExecute_IsLeftAlone()
     {
-        Assert.Equal(SignInSchemeAction.Write, Decide(Command(@"C:\Gone\Other.exe")));
-        Assert.Equal(SignInSchemeAction.Write, Decide(@"C:\Gone\Other.exe"));
-        Assert.Equal(SignInSchemeAction.Write, Decide(Command(@"%LOCALAPPDATA%\Gone\Other.exe")));
+        var delegated = Key([(SignInSchemeRegistration.UrlProtocolName, ""), (SignInSchemeRegistration.MarkName, Installed)],
+            [("shell", Key(subKeys: [("open", Key(subKeys: [("command", Key([("DelegateExecute", "{00000000-0000-0000-0000-000000000001}")]))]))]))]);
+
+        Assert.Equal(SignInSchemeAction.LeaveTaken, Decide(delegated));
+        Assert.Equal(SignInSchemeAction.LeaveTaken, Decide(Granarys(Installed, moreCommandValues: [("DelegateExecute", "{x}")])));
+    }
+
+    [Fact]
+    public void GranarysWithDdeExec_IsLeftAlone()
+    {
+        Assert.Equal(SignInSchemeAction.LeaveTaken, Decide(Granarys(Installed, moreOpenSubKeys: [("ddeexec", Key([("", "[open]")]))])));
+    }
+
+    [Fact]
+    public void GranarysWithADefaultVerbOrAnotherVerb_IsLeftAlone()
+    {
+        Assert.Equal(SignInSchemeAction.LeaveTaken, Decide(Granarys(Installed, moreShellValues: [("", "runas")])));
+        var withOtherVerb = Granarys(Installed);
+        var shell = withOtherVerb.SubKeys["shell"];
+        var widened = withOtherVerb with
+        {
+            SubKeys = new Dictionary<string, RegistryKeySnapshot>(withOtherVerb.SubKeys, StringComparer.OrdinalIgnoreCase)
+            {
+                ["shell"] = shell with
+                {
+                    SubKeys = new Dictionary<string, RegistryKeySnapshot>(shell.SubKeys, StringComparer.OrdinalIgnoreCase) { ["runas"] = Key() },
+                },
+            },
+        };
+        Assert.Equal(SignInSchemeAction.LeaveTaken, Decide(widened));
+    }
+
+    [Fact]
+    public void GranarysWithLeftovers_IsLeftAlone()
+    {
+        Assert.Equal(SignInSchemeAction.LeaveTaken, Decide(Granarys(Installed, moreValues: [("EditFlags", 2)])));
+        Assert.Equal(SignInSchemeAction.LeaveTaken, Decide(Granarys(Installed, moreSubKeys: [("Application", Key())])));
     }
 
     [Theory]
-    [InlineData("\"firefox.exe\" -url \"%1\"")]                       // found through App Paths or PATH
-    [InlineData("firefox.exe")]
-    [InlineData("\"%UNSET%\\Other\\Other.exe\" \"%1\"")]              // a variable that does not expand
-    [InlineData("\"\\\\server\\share\\Other.exe\" \"%1\"")]          // a network share
-    [InlineData("\"//server/share/Other.exe\" \"%1\"")]
-    [InlineData("\"D:\\Apps\\Other.exe\" \"%1\"")]                   // a drive that is not ready
-    [InlineData("\"C:\\Locked\\Other.exe\" \"%1\"")]                 // a directory that cannot be read
-    [InlineData("\"C:\\Missing\\Folder\\Other.exe\" \"%1\"")]        // a directory that is not there
-    [InlineData("\"Apps\\Other.exe\" \"%1\"")]                       // a relative path
-    [InlineData("C:\\Program Files\\Other\\Other.exe \"%1\"")]       // unquoted with spaces: Windows tries longer parts
-    public void AProgramNotCertainlyGone_IsLeftAlone(string command)
+    [InlineData("C:\\Programs\\Other.exe\t%1")]
+    [InlineData("\"C:\\Programs\\Oth|er.exe\" \"%1\"")]
+    [InlineData("\"C:\\Programs\\Oth<er.exe\" \"%1\"")]
+    [InlineData("\"C:\\Programs\\Other?.exe\" \"%1\"")]
+    [InlineData("\"C:\\Programs\\Other*.exe\" \"%1\"")]
+    [InlineData("C:\\Program Files\\Other\\Other.exe \"%1\"")]
+    [InlineData("\"\" \"%1\"")]
+    public void ACommandWhoseProgramIsNotCertain_HasNoProgram(string command)
     {
-        Assert.Equal(SignInSchemeAction.LeaveTaken, Decide(command));
+        Assert.Null(SignInSchemeRegistration.ProgramOf(command));
+        // Not even under Granary's mark for that text.
+        Assert.Equal(SignInSchemeAction.LeaveTaken, Decide(Granarys(Installed, command: command)));
     }
 
     [Fact]
-    public void Uninstalling_RemovesOnlyThisInstallsRegistration()
+    public void Uninstalling_RemovesOnlyThisInstallsOwnRegistration()
     {
-        Assert.True(SignInSchemeRegistration.IsFor(Command(Installed), Installed));
-        Assert.False(SignInSchemeRegistration.IsFor(Command(OldInstall), Installed));
-        Assert.False(SignInSchemeRegistration.IsFor(null, Installed));
-    }
-
-    [Fact]
-    public void TheRealProbe_SeesAFileMissingFromAReadableFolder()
-    {
-        string folder = Directory.CreateTempSubdirectory("granary-scheme-").FullName;
-        try
-        {
-            Assert.True(SignInSchemeRegistration.IsCertainlyGone(Path.Combine(folder, "Other.exe"), ProgramProbe.System));
-            File.WriteAllText(Path.Combine(folder, "Here.exe"), "");
-            Assert.False(SignInSchemeRegistration.IsCertainlyGone(Path.Combine(folder, "Here.exe"), ProgramProbe.System));
-            Assert.False(SignInSchemeRegistration.IsCertainlyGone(Path.Combine(folder, "nope", "Other.exe"), ProgramProbe.System));
-        }
-        finally
-        {
-            Directory.Delete(folder, recursive: true);
-        }
+        Assert.True(SignInSchemeRegistration.IsThisInstalls(Granarys(Installed), Installed));
+        Assert.False(SignInSchemeRegistration.IsThisInstalls(Granarys(OldInstall), Installed));
+        Assert.False(SignInSchemeRegistration.IsThisInstalls(Granarys(Installed, moreCommandValues: [("DelegateExecute", "{x}")]), Installed));
+        Assert.False(SignInSchemeRegistration.IsThisInstalls(Others($"\"{Installed}\" \"%1\""), Installed));
+        Assert.False(SignInSchemeRegistration.IsThisInstalls(null, Installed));
     }
 }

@@ -794,7 +794,7 @@
   "granary.signIn.provider.browserUnavailable": "No se pudo abrir la página de inicio de sesión. Vuelve a intentarlo.",
   "granary.signIn.provider.differentServer": "Este inicio de sesión volvió desde otro servidor. No se inició ninguna sesión.",
   "granary.signIn.provider.invalidStartUrl": "La página de inicio de sesión de este servidor no se puede abrir desde la app.",
-  "granary.signIn.provider.schemeTaken": "Otra app de este PC gestiona estos inicios de sesión, así que el inicio de sesión no puede volver a Granary.",
+  "granary.signIn.provider.schemeTaken": "Otra app de este PC abre los enlaces de inicio de sesión (org.siloserver.silo), así que el inicio de sesión no puede volver a Granary. Quita esa app como gestora de estos enlaces y vuelve a intentarlo.",
   "granary.signIn.provider.serverIdentityUnavailable": "No se pudo confirmar qué servidor es este. Comprueba la conexión y vuelve a intentarlo.",
   "granary.signIn.provider.sessionExpired": "El inicio de sesión tardó demasiado. Vuelve a intentarlo.",
   "granary.signIn.provider.stateInvalid": "El inicio de sesión no terminó en el navegador. Vuelve a intentarlo.",

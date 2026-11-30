@@ -794,7 +794,7 @@
   "granary.signIn.provider.browserUnavailable": "サインインページを開けませんでした。もう一度お試しください。",
   "granary.signIn.provider.differentServer": "このサインインは別のサーバーから戻ってきました。サインインは行われていません。",
   "granary.signIn.provider.invalidStartUrl": "このサーバーのサインインページはアプリから開けません。",
-  "granary.signIn.provider.schemeTaken": "このPCでは別のアプリがこのサインインを処理しているため、サインインをGranaryに戻せません。",
+  "granary.signIn.provider.schemeTaken": "このPCでは別のアプリがサインインのリンク（org.siloserver.silo）を開くため、サインインをGranaryに戻せません。そのアプリによるこれらのリンクの処理を解除してから、もう一度お試しください。",
   "granary.signIn.provider.serverIdentityUnavailable": "サーバーを確認できませんでした。接続を確認して、もう一度お試しください。",
   "granary.signIn.provider.sessionExpired": "サインインに時間がかかりすぎました。もう一度お試しください。",
   "granary.signIn.provider.stateInvalid": "ブラウザーでのサインインが完了しませんでした。もう一度お試しください。",

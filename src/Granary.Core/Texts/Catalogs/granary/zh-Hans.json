@@ -794,7 +794,7 @@
   "granary.signIn.provider.browserUnavailable": "无法打开登录页面。请重试。",
   "granary.signIn.provider.differentServer": "此登录返回自另一台服务器。未登录任何账户。",
   "granary.signIn.provider.invalidStartUrl": "无法从应用打开此服务器的登录页面。",
-  "granary.signIn.provider.schemeTaken": "此电脑上的另一个应用会处理此类登录，因此登录无法返回 Granary。",
+  "granary.signIn.provider.schemeTaken": "此电脑上的另一个应用会打开登录链接（org.siloserver.silo），因此登录无法返回 Granary。请取消该应用对这些链接的处理，然后重试。",
   "granary.signIn.provider.serverIdentityUnavailable": "无法确认这是哪台服务器。请检查连接，然后重试。",
   "granary.signIn.provider.sessionExpired": "登录耗时过长。请重试。",
   "granary.signIn.provider.stateInvalid": "未在浏览器中完成登录。请重试。",

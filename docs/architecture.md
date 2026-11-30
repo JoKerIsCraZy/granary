@@ -1145,21 +1145,20 @@ A provider (OIDC) sign-in runs in the default browser and comes back through Sil
 `ISignInBrowser` (`WindowsSignInBrowser`) and `ISignInCallbacks` (`SignInCallbackPipe`).
 
 - **The scheme.** `HKCU\Software\Classes\org.siloserver.silo` (`URL Protocol`, `DefaultIcon`,
-  `shell\open\command` → `"<Granary.exe>" "%1"`), for the current user only (`WindowsSignInScheme`). It is written when a
-  provider sign-in starts, never at a plain start, so a second build (a worktree, a debug run) only takes it over when
-  someone signs in with it, and a start for tests writes nothing. `SignInSchemeRegistration.Decide` keeps it when it opens
-  this exe, and writes it when there is none, when Granary's mark beside it (`GranaryProgram`, the exe Granary wrote the
-  command for) names the very program the command starts (another install's), or when that program is certainly gone:
-  after its environment variables are expanded, a fully qualified local path on a ready drive, in a folder that exists and
-  can be read, where the file is not. A bare name found through App Paths or PATH, a share, a drive that is not ready or a
-  folder that cannot be read never counts as gone, and a command another program rewrote under a stale mark is that
-  program's. It judges the registration Windows uses (`HKEY_CLASSES_ROOT`, the user's over the machine's) and writes only the
-  user's. Another program's, or one whose program cannot be told for certain (an unquoted path with spaces), is left alone:
-  the sign-in then says another app handles these sign-ins. Of several Granary installs or builds, the last one to start a
-  sign-in holds it; a sign-in still waiting in another of them then gets no redirect and ends after its 10 minutes (or
-  Cancel). Each provider sign-in writes it again if the
-  exe moved (an update normally keeps the path, Velopack's `current` folder); uninstalling removes it when it opens this
-  install's exe (`Program.Main`).
+  `shell\open\command` → `"<Granary.exe>" "%1"`, and Granary's mark `GranaryProgram` naming that exe), for the current
+  user only (`WindowsSignInScheme`). It is written when a provider sign-in starts, never at a plain start, so a second build
+  (a worktree, a debug run) only takes it over when someone signs in with it, and a start for tests writes nothing.
+  `SignInSchemeRegistration.Decide` judges the registration Windows uses (`HKEY_CLASSES_ROOT`, the user's over the
+  machine's) and writes in two cases only: there is none at all, or it is Granary's own, which means the key holds exactly
+  what Granary writes and nothing more (no `DelegateExecute`, no `ddeexec`, no other verb, no default verb) and its mark
+  names the very program its command starts. Another install's own counts, so of several Granary installs or builds the
+  last one to start a sign-in holds it; a sign-in still waiting in another of them then gets no redirect and ends after
+  its 10 minutes (or Cancel). Before writing, the user's key goes whole, so nothing of an older one stays beside Granary's
+  values. Everything else, a key that cannot be read included, is another program's: it is left alone, nothing on disk is
+  probed to guess whether that program still exists, no browser opens, and the sign-in says another app opens these links
+  (removing that app's handling and trying again works). An update keeps the path (Velopack's `current` folder), and each
+  provider sign-in writes it again if the exe moved; uninstalling removes the user's key only when it is this install's own
+  (`Program.Main`).
 - **Back to the running Granary.** Granary runs no single instance (test runs and the debugger beside the installed app
   each have their own). The browser starts a new Granary with the redirect as its only argument; `Program.Main`, first of
   all (before Velopack's hooks, any window, log or data), hands it on through the named pipe

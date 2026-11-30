@@ -794,7 +794,7 @@
   "granary.signIn.provider.browserUnavailable": "Impossible d’ouvrir la page de connexion. Réessayez.",
   "granary.signIn.provider.differentServer": "Cette connexion provient d’un autre serveur. Aucune connexion n’a été effectuée.",
   "granary.signIn.provider.invalidStartUrl": "La page de connexion de ce serveur ne peut pas être ouverte depuis l’application.",
-  "granary.signIn.provider.schemeTaken": "Une autre application de ce PC gère ces connexions : la connexion ne peut donc pas revenir à Granary.",
+  "granary.signIn.provider.schemeTaken": "Une autre application de ce PC ouvre les liens de connexion (org.siloserver.silo) : la connexion ne peut donc pas revenir à Granary. Retirez à cette application la gestion de ces liens, puis réessayez.",
   "granary.signIn.provider.serverIdentityUnavailable": "Impossible de confirmer l’identité de ce serveur. Vérifiez la connexion et réessayez.",
   "granary.signIn.provider.sessionExpired": "La connexion a pris trop de temps. Réessayez.",
   "granary.signIn.provider.stateInvalid": "La connexion n’a pas abouti dans le navigateur. Réessayez.",
