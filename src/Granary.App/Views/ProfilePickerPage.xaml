@@ -63,10 +63,14 @@
                     <StackPanel Width="168" Padding="16,20" Spacing="12">
                         <!--
                             The picture as the sidebar draws it (ProfileAvatar), so the server's preset pictures, which are SVG,
-                            show here too; the web's lock in a disc at the bottom end for a PIN (pages/Profiles.tsx).
+                            show here too. Without one the web's picker's letter, in the accent on the surface, and for a PIN its
+                            lock in a disc at the bottom end (pages/Profiles.tsx).
                         -->
                         <Grid Width="120" Height="120" HorizontalAlignment="Center">
-                            <controls:ProfileAvatar Width="120" Height="120" FontSize="44" Image="{x:Bind Avatar}" Initial="{x:Bind Initials}" />
+                            <controls:ProfileAvatar Width="120" Height="120" FontSize="36" Image="{x:Bind Avatar}" Initial="{x:Bind Initial}"
+                                                    InitialBackground="{StaticResource SiloSurfaceBrush}" InitialForeground="{StaticResource SiloPrimaryBrush}" />
+                            <!-- The web's ring-2 ring-border around it. -->
+                            <Ellipse Stroke="{StaticResource SiloBorderBrush}" StrokeThickness="2" IsHitTestVisible="False" />
                             <Border
                                 Width="32"
                                 Height="32"

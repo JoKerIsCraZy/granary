@@ -1,4 +1,3 @@
-using System.Globalization;
 using CommunityToolkit.Mvvm.ComponentModel;
 using Granary.Core.Api.Profiles;
 using Granary.Core.Texts;
@@ -35,7 +34,7 @@ public sealed partial class ProfileSettingsRow : ObservableObject
     public AvatarImage? Avatar => Item.Avatar;
 
     /// <summary>The web's fallback: the name's first letter, upper-case.</summary>
-    public string Initial => Name.Length == 0 ? "?" : StringInfo.GetNextTextElement(Name).ToUpperInvariant();
+    public string Initial => Item.Initial;
 
     /// <summary>The profile that acts now.</summary>
     public bool IsCurrent { get; }

@@ -25,6 +25,7 @@ public sealed class ProfilePickerTemplateTests
         var avatar = Assert.Single(Tile().Descendants(Controls + "ProfileAvatar"));
 
         Assert.Equal("{x:Bind Avatar}", (string?)avatar.Attribute("Image"));
+        Assert.Equal("{x:Bind Initial}", (string?)avatar.Attribute("Initial"));
     }
 
     [Fact]

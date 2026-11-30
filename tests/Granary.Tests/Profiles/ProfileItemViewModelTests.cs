@@ -86,6 +86,17 @@ public sealed class ProfileItemViewModelTests
         Assert.Equal(expected, profile.Initials);
     }
 
+    // The web's getInitial (lib/text.ts), which its picker and Settings show without a picture.
+    [Theory]
+    [InlineData("laura palmer", "L")]
+    [InlineData("  élodie", "É")]
+    [InlineData("🦊 Fox", "🦊")]
+    [InlineData("", "?")]
+    public void Initial_IsTheNamesFirstLetter(string name, string expected)
+    {
+        Assert.Equal(expected, new ProfileItemViewModel("p1", name, null, false, false, false).Initial);
+    }
+
     [Fact]
     public void AccessibleName_MentionsThePin()
     {
