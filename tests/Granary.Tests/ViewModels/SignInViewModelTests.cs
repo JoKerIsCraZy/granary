@@ -2,8 +2,10 @@ using Granary.Core.Abstractions;
 using Granary.Core.Api;
 using Granary.Core.Api.Auth;
 using Granary.Core.Api.Discovery;
+using Granary.Core.Api.Theme;
 using Granary.Core.Auth.External;
 using Granary.Core.Servers;
+using Granary.Core.Texts;
 using Granary.Core.ViewModels;
 using Granary.Tests.Fakes;
 
@@ -19,16 +21,23 @@ public sealed class SignInViewModelTests
     private readonly FakeSignInCallbacks _callbacks = new();
     private string _providers = """{"items":[],"password_login":true}""";
     private string _oauth = """{"state":"available","native":true}""";
+    private string _branding = """{"server_name":"Living room","login_subtitle":""}""";
+    private Task<HttpResponseMessage>? _brandingAnswer;
 
     private const string OidcProviders =
         """{"items":[{"id":"local","display_name":"Silo","mode":"credentials","default":false},{"id":"kc","display_name":"Keycloak","mode":"oauth","default":false,"installation_id":"4","native_start_path":"/api/v2/auth/oauth/4/native/start"},{"id":"ak","display_name":"Authentik","mode":"oauth","default":true,"installation_id":"3","native_start_path":"/api/v2/auth/oauth/3/native/start"},{"id":"web-only","display_name":"Web only","mode":"oauth","default":false,"installation_id":"5"}],"password_login":false}""";
 
     private SignInViewModel Create()
     {
-        var handler = new FakeHttpMessageHandler((request, _) => Task.FromResult(request.RequestUri!.AbsolutePath switch
+        var handler = new FakeHttpMessageHandler((request, _) => request.RequestUri!.AbsolutePath == "/api/v2/theme/branding" && _brandingAnswer is { } late
+            ? late
+            : Task.FromResult(request.RequestUri!.AbsolutePath switch
         {
             "/api/v2/auth/oauth/capabilities" => _oauth.Length == 0 ? FakeSiloServer.Problem(404, "not_found") : FakeSiloServer.Json(200, _oauth),
             "/api/v2/system/identity" => FakeSiloServer.Json(200, """{"server_id":"server-1"}"""),
+            "/api/v2/theme/branding" => _branding.Length == 0 ? FakeSiloServer.Problem(500, "internal")
+                : _branding.StartsWith('<') ? new HttpResponseMessage(System.Net.HttpStatusCode.OK) { Content = new StringContent(_branding) }
+                : FakeSiloServer.Json(200, _branding),
             "/api/v2/auth/oauth/complete" => FakeSiloServer.Json(200,
                 """{"access_token":"a","refresh_token":"r","expires_in":60,"next":"/","user":{"id":"4","username":"sam","email":"","role":"user","permissions":[],"download_allowed":true,"password_change_required":false}}"""),
             _ => _providers.Length == 0 ? FakeSiloServer.Problem(404, "not_found") : FakeSiloServer.Json(200, _providers),
@@ -36,7 +45,7 @@ public sealed class SignInViewModelTests
         var http = new SiloHttp(new HttpClient(handler));
         var flow = new ExternalSignInFlow(new AuthApi(http), new SystemApi(http), _session, _registry, _browser, _callbacks, new ManualTimeProvider(),
             _logs.For<ExternalSignInFlow>());
-        return new SignInViewModel(_session, _registry, new AuthApi(http), flow, _navigation, _logs.For<SignInViewModel>());
+        return new SignInViewModel(_session, _registry, new AuthApi(http), new BrandingApi(http), flow, _navigation, _logs.For<SignInViewModel>());
     }
 
     private async Task<(SignInViewModel ViewModel, ServerEntry Server)> LoadedAsync()
@@ -44,6 +53,7 @@ public sealed class SignInViewModelTests
         var server = await _registry.AddOrUpdateAsync(new Uri("https://silo.test"), "Living room", "server-1", TestContext.Current.CancellationToken);
         var viewModel = Create();
         await viewModel.LoadAsync(server.Id, TestContext.Current.CancellationToken);
+        await viewModel.BrandingRead;
         return (viewModel, server);
     }
 
@@ -57,6 +67,128 @@ public sealed class SignInViewModelTests
         Assert.Equal(server, viewModel.Server);
         Assert.Equal("Living room", viewModel.ServerName);
         Assert.False(viewModel.IsPasswordSignInAvailable);
+    }
+
+    [Fact]
+    public async Task Load_ShowsTheServersOwnMark()
+    {
+        _branding = """{"server_name":"Living room","login_subtitle":"","mark_url":"/api/v2/branding/assets/mark?v=abc"}""";
+
+        var (viewModel, _) = await LoadedAsync();
+
+        Assert.Equal(new Uri("https://silo.test/api/v2/branding/assets/mark?v=abc"), viewModel.ServerMark);
+    }
+
+    [Fact]
+    public async Task Load_AServerWithoutAMark_LeavesSilosMark()
+    {
+        var (viewModel, _) = await LoadedAsync();
+
+        Assert.Null(viewModel.ServerMark);
+    }
+
+    [Fact]
+    public async Task Load_AMarkOnAnotherHost_IsNotShown()
+    {
+        _branding = """{"server_name":"Living room","login_subtitle":"","mark_url":"https://elsewhere.test/mark.webp"}""";
+
+        var (viewModel, _) = await LoadedAsync();
+
+        Assert.Null(viewModel.ServerMark);
+    }
+
+    [Fact]
+    public async Task Load_ABrandingReadThatFails_KeepsTheMarkLastSeen()
+    {
+        _branding = "";
+        var server = await _registry.AddOrUpdateAsync(new Uri("https://silo.test"), "Living room", "server-1", TestContext.Current.CancellationToken);
+        await _registry.UpdateAsync(server.Id, entry => entry with { Branding = new SavedBranding("#ff0000", null, "https://silo.test/api/v2/branding/assets/mark?v=old") },
+            TestContext.Current.CancellationToken);
+        var viewModel = Create();
+
+        await viewModel.LoadAsync(server.Id, TestContext.Current.CancellationToken);
+        await viewModel.BrandingRead;
+
+        Assert.Equal(new Uri("https://silo.test/api/v2/branding/assets/mark?v=old"), viewModel.ServerMark);
+        Assert.True(viewModel.IsPasswordSignInAvailable);
+    }
+
+    [Fact]
+    public async Task Load_ShowsTheServersLoginBackground_OnlyFromTheServer()
+    {
+        _branding = """{"server_name":"Living room","login_subtitle":"","login_bg_url":"/api/v2/branding/assets/login_bg?v=1"}""";
+
+        var (viewModel, _) = await LoadedAsync();
+
+        Assert.Equal(new Uri("https://silo.test/api/v2/branding/assets/login_bg?v=1"), viewModel.LoginBackground);
+    }
+
+    [Fact]
+    public async Task Load_ALoginBackgroundOnAnotherHost_IsNotShown()
+    {
+        _branding = """{"server_name":"Living room","login_subtitle":"","login_bg_url":"https://elsewhere.test/bg.webp"}""";
+
+        var (viewModel, _) = await LoadedAsync();
+
+        Assert.Null(viewModel.LoginBackground);
+    }
+
+    [Fact]
+    public async Task Load_BrandingThatIsNoJson_KeepsTheDefaults()
+    {
+        _branding = "<html>captive portal</html>";
+
+        var (viewModel, _) = await LoadedAsync();
+
+        Assert.Null(viewModel.ServerMark);
+        Assert.Equal(AppText.Get("web.auth.loginSubtitle.default"), viewModel.LoginSubtitle);
+        Assert.True(viewModel.IsPasswordSignInAvailable);
+    }
+
+    [Fact]
+    public async Task Load_DoesNotWaitForTheBranding()
+    {
+        var answer = new TaskCompletionSource<HttpResponseMessage>(TaskCreationOptions.RunContinuationsAsynchronously);
+        _brandingAnswer = answer.Task;
+        var server = await _registry.AddOrUpdateAsync(new Uri("https://silo.test"), "Living room", "server-1", TestContext.Current.CancellationToken);
+        var viewModel = Create();
+
+        await viewModel.LoadAsync(server.Id, TestContext.Current.CancellationToken);
+
+        Assert.False(viewModel.BrandingRead.IsCompleted);
+        answer.SetResult(FakeSiloServer.Json(200, """{"server_name":"Living room","login_subtitle":"Late"}"""));
+        await viewModel.BrandingRead;
+        Assert.Equal("Late", viewModel.LoginSubtitle);
+    }
+
+    [Fact]
+    public async Task Load_TheAdminsSubtitle_ReplacesTheDefault()
+    {
+        _branding = """{"server_name":"Living room","login_subtitle":"Family movies only"}""";
+
+        var (viewModel, _) = await LoadedAsync();
+
+        Assert.Equal("Family movies only", viewModel.LoginSubtitle);
+    }
+
+    [Fact]
+    public async Task Load_TheServersEnglishDefaultSubtitle_ShowsTheTranslatedDefault()
+    {
+        _branding = """{"server_name":"Living room","login_subtitle":"Sign in with an existing account."}""";
+        using var german = AppText.Use(TextLanguage.Load("de"));
+
+        var (viewModel, _) = await LoadedAsync();
+
+        Assert.Equal(AppText.Get("web.auth.loginSubtitle.default"), viewModel.LoginSubtitle);
+        Assert.NotEqual("Sign in with an existing account.", viewModel.LoginSubtitle);
+    }
+
+    [Fact]
+    public async Task Load_NoSubtitleOfTheAdmins_ShowsTheWebsDefault()
+    {
+        var (viewModel, _) = await LoadedAsync();
+
+        Assert.Equal(AppText.Get("web.auth.loginSubtitle.default"), viewModel.LoginSubtitle);
     }
 
     [Fact]
@@ -103,7 +235,7 @@ public sealed class SignInViewModelTests
         var http = new SiloHttp(new HttpClient(handler));
         var flow = new ExternalSignInFlow(new AuthApi(http), new SystemApi(http), _session, _registry, _browser, _callbacks, new ManualTimeProvider(),
             _logs.For<ExternalSignInFlow>());
-        var viewModel = new SignInViewModel(_session, _registry, new AuthApi(http), flow, _navigation, _logs.For<SignInViewModel>());
+        var viewModel = new SignInViewModel(_session, _registry, new AuthApi(http), new BrandingApi(http), flow, _navigation, _logs.For<SignInViewModel>());
 
         await viewModel.LoadAsync(server.Id, TestContext.Current.CancellationToken);
 

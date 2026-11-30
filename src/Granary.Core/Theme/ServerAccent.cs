@@ -1,6 +1,5 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using Granary.Core.Abstractions;
-using Granary.Core.Api.Images;
 using Granary.Core.Api.Theme;
 using Granary.Core.Auth;
 using Granary.Core.Servers;
@@ -145,8 +144,8 @@ public sealed partial class ServerAccent : ObservableObject, IDisposable
         if (server.Branding is { } saved)
         {
             Palette = AccentPalette.From(saved.Accent);
-            Wordmark = Saved(server.BaseUri, saved.Wordmark);
-            Mark = Saved(server.BaseUri, saved.Mark);
+            Wordmark = ServerAssets.Saved(server.BaseUri, saved.Wordmark);
+            Mark = ServerAssets.Saved(server.BaseUri, saved.Mark);
         }
         else
         {
@@ -180,8 +179,8 @@ public sealed partial class ServerAccent : ObservableObject, IDisposable
         {
             var branding = await _branding.GetAsync(server.BaseUri, cancellationToken);
             palette = AccentPalette.From(branding.AccentColor);
-            wordmark = OnTheServer(server.BaseUri, ArtworkUrl.Resolve(server.BaseUri, branding.WordmarkUrl));
-            mark = OnTheServer(server.BaseUri, ArtworkUrl.Resolve(server.BaseUri, branding.MarkUrl));
+            wordmark = ServerAssets.Resolve(server.BaseUri, branding.WordmarkUrl);
+            mark = ServerAssets.Resolve(server.BaseUri, branding.MarkUrl);
             answer = new SavedBranding(AccentPalette.Parse(branding.AccentColor)?.ToString() ?? SavedBranding.NoAccent, wordmark?.AbsoluteUri,
                 mark?.AbsoluteUri);
         }
@@ -270,16 +269,6 @@ public sealed partial class ServerAccent : ObservableObject, IDisposable
         (now == SessionState.Ready && was != SessionState.Ready) || (IsSignedIn(now) && !IsSignedIn(was));
 
     private static bool IsSignedIn(SessionState state) => state is not (SessionState.NoServer or SessionState.SignedOut);
-
-    // A picture's address as saved, if it is still one on the server.
-    private static Uri? Saved(Uri server, string? url) => Uri.TryCreate(url, UriKind.Absolute, out var uri) ? OnTheServer(server, uri) : null;
-
-    // The server names its own asset, always relative to itself (silo-server internal/branding/render.go). A picture from
-    // anywhere else is not its wordmark or mark, and fetching it would tell that host about this PC.
-    private static Uri? OnTheServer(Uri server, Uri? url) =>
-        url is not null && Uri.Compare(url, server, UriComponents.SchemeAndServer, UriFormat.SafeUnescaped, StringComparison.OrdinalIgnoreCase) == 0
-            ? url
-            : null;
 
     // Changed can come from a background thread (a sign-out by the authentication handler).
     private void OnSessionChanged(object? sender, EventArgs e) => _dispatcher.Post(() => Reading = FollowAsync());

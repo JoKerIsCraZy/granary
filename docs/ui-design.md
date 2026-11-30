@@ -1407,8 +1407,14 @@ light one at the top right. Above it Granary's lockup, its mark (`Assets/Logo/gr
 name (44 / Bold, plain tracking, apart from Silo's ExtraBold wordmark), and "A Silo client for Windows": Granary's
 identity leads these screens, as Silo's developers asked (2026-10-26). Silo's mark, the official flat cut from
 siloserver.org/brand (`Assets/Brand`, unmodified, 44 px tall), only refers to the server: beside "Connect to your Silo
-server" and beside the server's name when signing in (`SiloAuthMarkStyle`; see the NOTICE there). Granary's logo and
-app icon must not look like Silo's; Silo's colours and the three-bar motif are free to use in the interface.
+server" and beside the server's name when signing in (`SiloAuthMarkStyle`; see the NOTICE there). When signing in, a
+server with a mark of its own (`mark_url` in its public branding) shows that instead, 44 px, as the web's
+`components/SiloBrand.tsx` falls back to Silo's mark only without one; the mark last seen shows until the server
+answers. The line under the name is the administrator's login subtitle, else the web's translated default (the server's
+English default counts as none, as in the web's `contexts/BrandingProvider.tsx`). A server's login background
+(`login_bg_url`) fills the window behind the screen, cover-cropped under a 70 % scrim of the background, as the web's
+`components/auth/AuthBackground.tsx`. Granary's logo and app icon must not look like Silo's; Silo's colours and the
+three-bar motif are free to use in the interface.
 
 Granary's mark (2026-10-26) is a "G" drawn as a ring from red (#EF4444) to gold (#F59E0B) around a light play
 triangle: no slanted bars, no stack. The app icon (`Assets/Logo/granary-icon.svg`, rendered to `granary.ico` at 16 to

@@ -13,6 +13,9 @@ public sealed record ServerBranding
     public string? WordmarkUrl { get; init; }
 
     public string? MarkUrl { get; init; }
+
+    /// <summary>The picture behind the login page, relative to the server; absent when the administrator set none.</summary>
+    public string? LoginBgUrl { get; init; }
 }
 
 /// <summary>The server's branding (docs/api-contract.md): public, so it is read without a sign-in.</summary>

@@ -17,98 +17,106 @@
         provider), and the apps' Change server.
     -->
     <!-- The shell's lockup takes its line under Granary's name from Tag (SiloAuthShellStyle). -->
-    <ContentControl Style="{StaticResource SiloAuthShellStyle}" Tag="{x:Bind t:AppText.Get('granary.auth.tagline')}">
-        <StackPanel Spacing="24">
-            <StackPanel Spacing="8">
-                <!-- The Silo server's name, with Silo's mark beside it. -->
-                <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="Auto" />
-                        <ColumnDefinition Width="*" />
-                    </Grid.ColumnDefinitions>
-                    <Image Style="{StaticResource SiloAuthMarkStyle}" />
-                    <!-- Bound to the server's name, a string that is empty rather than null while no server is known: x:Bind
-                         calls no function for a null argument, and both say "Sign in" then. -->
-                    <TextBlock Grid.Column="1" Text="{x:Bind Title(ViewModel.ServerName), Mode=OneWay}"
-                               Style="{StaticResource SiloAuthTitleTextStyle}" VerticalAlignment="Center" AutomationProperties.HeadingLevel="Level1"
-                               AutomationProperties.Name="{x:Bind Heading(ViewModel.ServerName), Mode=OneWay}" />
-                </Grid>
-                <TextBlock Text="{x:Bind t:AppText.Get('web.auth.loginSubtitle.default')}" Style="{StaticResource SiloAuthLeadTextStyle}" />
-            </StackPanel>
-
-            <Border Style="{StaticResource SiloAuthWarningStyle}"
-                    Visibility="{x:Bind NeedsConsent(ViewModel.IsUnencrypted, ViewModel.IsUnencryptedAccepted), Mode=OneWay}">
-                <StackPanel Spacing="12">
-                    <StackPanel Spacing="4">
-                        <TextBlock Text="{x:Bind t:AppText.Get('granary.signIn.unencrypted.title')}" Style="{StaticResource SiloAuthHeadingTextStyle}" Foreground="#FFFBBF24"
-                                   AutomationProperties.HeadingLevel="Level2" />
-                        <TextBlock Style="{StaticResource SiloAuthTextStyle}" Text="{x:Bind t:AppText.Get('granary.signIn.unencrypted.body')}" />
-                    </StackPanel>
-                    <Button Content="{x:Bind t:AppText.Get('granary.signIn.unencrypted.accept')}" Style="{StaticResource SiloAuthOutlineButtonStyle}"
-                            Command="{x:Bind ViewModel.AcceptUnencryptedCommand}" />
+    <Grid>
+        <!-- The server's login background, as the web's components/auth/AuthBackground.tsx: cover-cropped under a 70 % scrim. -->
+        <Image x:Name="LoginBackgroundImage" Stretch="UniformToFill" HorizontalAlignment="Center" VerticalAlignment="Center"
+               Visibility="Collapsed" AutomationProperties.AccessibilityView="Raw" />
+        <Border x:Name="LoginScrim" Background="{StaticResource SiloBackgroundBrush}" Opacity="0.7" Visibility="Collapsed" IsHitTestVisible="False" />
+        <ContentControl x:Name="Shell" Style="{StaticResource SiloAuthShellStyle}" Tag="{x:Bind t:AppText.Get('granary.auth.tagline')}">
+            <StackPanel Spacing="24">
+                <StackPanel Spacing="8">
+                    <!-- The Silo server's name, with its own mark beside it, or Silo's where it has none (the web's SiloBrand). -->
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Image x:Name="SiloMark" Style="{StaticResource SiloAuthMarkStyle}" />
+                        <Image x:Name="ServerMarkImage" Width="44" Height="44" Stretch="Uniform" VerticalAlignment="Center" Margin="0,0,16,0"
+                               Visibility="Collapsed" AutomationProperties.AccessibilityView="Raw" />
+                        <!-- Bound to the server's name, a string that is empty rather than null while no server is known: x:Bind
+                             calls no function for a null argument, and both say "Sign in" then. -->
+                        <TextBlock Grid.Column="1" Text="{x:Bind Title(ViewModel.ServerName), Mode=OneWay}"
+                                   Style="{StaticResource SiloAuthTitleTextStyle}" VerticalAlignment="Center" AutomationProperties.HeadingLevel="Level1"
+                                   AutomationProperties.Name="{x:Bind Heading(ViewModel.ServerName), Mode=OneWay}" />
+                    </Grid>
+                    <TextBlock Text="{x:Bind ViewModel.LoginSubtitle, Mode=OneWay}" Style="{StaticResource SiloAuthLeadTextStyle}" />
                 </StackPanel>
-            </Border>
 
-            <Border Style="{StaticResource SiloAuthErrorStyle}" Visibility="{x:Bind HasText(ViewModel.Status), Mode=OneWay}">
-                <TextBlock Text="{x:Bind ViewModel.Status, Mode=OneWay}" Style="{StaticResource SiloAuthTextStyle}" Foreground="{StaticResource SiloDestructiveBrush}" />
-            </Border>
-
-            <!-- The web's provider buttons, and the apps' "Waiting for sign-in…" on the one open in the browser, with Cancel. -->
-            <StackPanel Spacing="8" Visibility="{x:Bind ShowsProviders(ViewModel.CanUseCredentials, ViewModel.HasProviders), Mode=OneWay}">
-                <ItemsControl x:Name="ProvidersList" ItemsSource="{x:Bind ViewModel.Providers, Mode=OneWay}" IsTabStop="False">
-                    <ItemsControl.ItemsPanel>
-                        <ItemsPanelTemplate>
-                            <StackPanel Spacing="8" />
-                        </ItemsPanelTemplate>
-                    </ItemsControl.ItemsPanel>
-                    <ItemsControl.ItemTemplate>
-                        <DataTemplate x:DataType="vm:ProviderButtonViewModel">
-                            <Button Style="{StaticResource SiloAuthOutlineButtonStyle}" Content="{x:Bind Label, Mode=OneWay}" Click="OnProviderClick" />
-                        </DataTemplate>
-                    </ItemsControl.ItemTemplate>
-                </ItemsControl>
-                <Button x:Name="CancelProviderButton" Content="{x:Bind t:AppText.Get('common.cancel')}" HorizontalAlignment="Center"
-                        Style="{StaticResource SiloAuthOutlineButtonStyle}" Command="{x:Bind ViewModel.CancelBrowserSignInCommand}"
-                        Visibility="{x:Bind ViewModel.CanCancelBrowserSignIn, Mode=OneWay}" />
-                <!-- The web's "or" between the providers and the password form. -->
-                <Grid ColumnSpacing="8" Margin="0,8,0,0"
-                      Visibility="{x:Bind ShowsPasswordForm(ViewModel.CanUseCredentials, ViewModel.IsPasswordSignInAvailable), Mode=OneWay}">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="Auto" />
-                        <ColumnDefinition Width="*" />
-                    </Grid.ColumnDefinitions>
-                    <Border Height="1" Background="#FF28282E" VerticalAlignment="Center" />
-                    <TextBlock Grid.Column="1" Text="{x:Bind t:AppText.Get('web.auth.login.or')}" FontSize="12" Foreground="{StaticResource SiloMutedBrush}" />
-                    <Border Grid.Column="2" Height="1" Background="#FF28282E" VerticalAlignment="Center" />
-                </Grid>
-            </StackPanel>
-
-            <StackPanel Spacing="16" Visibility="{x:Bind ShowsPasswordForm(ViewModel.CanUseCredentials, ViewModel.IsPasswordSignInAvailable), Mode=OneWay}">
-                <TextBox x:Name="UsernameBox" Header="{x:Bind t:AppText.Get('web.auth.username')}" Style="{StaticResource SiloAuthTextBoxStyle}"
-                         AutomationProperties.AutomationId="Username" Text="{x:Bind ViewModel.Username, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
-                <PasswordBox Header="{x:Bind t:AppText.Get('web.auth.password')}" Style="{StaticResource SiloAuthPasswordBoxStyle}" AutomationProperties.AutomationId="Password"
-                             KeyDown="OnPasswordKeyDown" Password="{x:Bind ViewModel.Password, Mode=TwoWay}" />
-                <Button Style="{StaticResource SiloAuthButtonStyle}" Command="{x:Bind ViewModel.SignInCommand}"
-                        Content="{x:Bind SignInLabel(ViewModel.SignInCommand.IsRunning), Mode=OneWay}" />
-            </StackPanel>
-
-            <StackPanel Spacing="16" Visibility="{x:Bind ViewModel.CanUseCredentials, Mode=OneWay}">
-                <Border Height="1" Background="#FF28282E" Visibility="{x:Bind HasOtherWay(ViewModel.IsPasswordSignInAvailable, ViewModel.HasProviders), Mode=OneWay}" />
-                <StackPanel Spacing="12">
-                    <StackPanel Spacing="4">
-                        <TextBlock Text="{x:Bind DeviceHeading(ViewModel.IsPasswordSignInAvailable, ViewModel.HasProviders), Mode=OneWay}"
-                                   Style="{StaticResource SiloAuthHeadingTextStyle}" AutomationProperties.HeadingLevel="Level2" />
-                        <TextBlock Text="{x:Bind t:AppText.Get('web.auth.login.device.description')}" Style="{StaticResource SiloAuthTextStyle}" />
+                <Border Style="{StaticResource SiloAuthWarningStyle}"
+                        Visibility="{x:Bind NeedsConsent(ViewModel.IsUnencrypted, ViewModel.IsUnencryptedAccepted), Mode=OneWay}">
+                    <StackPanel Spacing="12">
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="{x:Bind t:AppText.Get('granary.signIn.unencrypted.title')}" Style="{StaticResource SiloAuthHeadingTextStyle}" Foreground="#FFFBBF24"
+                                       AutomationProperties.HeadingLevel="Level2" />
+                            <TextBlock Style="{StaticResource SiloAuthTextStyle}" Text="{x:Bind t:AppText.Get('granary.signIn.unencrypted.body')}" />
+                        </StackPanel>
+                        <Button Content="{x:Bind t:AppText.Get('granary.signIn.unencrypted.accept')}" Style="{StaticResource SiloAuthOutlineButtonStyle}"
+                                Command="{x:Bind ViewModel.AcceptUnencryptedCommand}" />
                     </StackPanel>
-                    <Button x:Name="ShowCodeButton" Content="{x:Bind t:AppText.Get('web.auth.login.device.showQrCode')}" Style="{StaticResource SiloAuthOutlineButtonStyle}" Click="OnShowCodeClick" />
-                    <controls:DeviceSignInPanel x:Name="DeviceSignIn" Visibility="Collapsed" />
-                </StackPanel>
-            </StackPanel>
+                </Border>
 
-            <!-- The apps' Change server, in the catalog Silo's clients share. -->
-            <HyperlinkButton Content="{x:Bind t:AppText.Get('common.changeServer')}" HorizontalAlignment="Center" Padding="4,2" FontSize="14"
-                             Foreground="{StaticResource SiloMutedBrush}" Command="{x:Bind ViewModel.UseAnotherServerCommand}" />
-        </StackPanel>
-    </ContentControl>
+                <Border Style="{StaticResource SiloAuthErrorStyle}" Visibility="{x:Bind HasText(ViewModel.Status), Mode=OneWay}">
+                    <TextBlock Text="{x:Bind ViewModel.Status, Mode=OneWay}" Style="{StaticResource SiloAuthTextStyle}" Foreground="{StaticResource SiloDestructiveBrush}" />
+                </Border>
+
+                <!-- The web's provider buttons, and the apps' "Waiting for sign-in…" on the one open in the browser, with Cancel. -->
+                <StackPanel Spacing="8" Visibility="{x:Bind ShowsProviders(ViewModel.CanUseCredentials, ViewModel.HasProviders), Mode=OneWay}">
+                    <ItemsControl x:Name="ProvidersList" ItemsSource="{x:Bind ViewModel.Providers, Mode=OneWay}" IsTabStop="False">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel Spacing="8" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:ProviderButtonViewModel">
+                                <Button Style="{StaticResource SiloAuthOutlineButtonStyle}" Content="{x:Bind Label, Mode=OneWay}" Click="OnProviderClick" />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <Button x:Name="CancelProviderButton" Content="{x:Bind t:AppText.Get('common.cancel')}" HorizontalAlignment="Center"
+                            Style="{StaticResource SiloAuthOutlineButtonStyle}" Command="{x:Bind ViewModel.CancelBrowserSignInCommand}"
+                            Visibility="{x:Bind ViewModel.CanCancelBrowserSignIn, Mode=OneWay}" />
+                    <!-- The web's "or" between the providers and the password form. -->
+                    <Grid ColumnSpacing="8" Margin="0,8,0,0"
+                          Visibility="{x:Bind ShowsPasswordForm(ViewModel.CanUseCredentials, ViewModel.IsPasswordSignInAvailable), Mode=OneWay}">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Border Height="1" Background="#FF28282E" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="1" Text="{x:Bind t:AppText.Get('web.auth.login.or')}" FontSize="12" Foreground="{StaticResource SiloMutedBrush}" />
+                        <Border Grid.Column="2" Height="1" Background="#FF28282E" VerticalAlignment="Center" />
+                    </Grid>
+                </StackPanel>
+
+                <StackPanel Spacing="16" Visibility="{x:Bind ShowsPasswordForm(ViewModel.CanUseCredentials, ViewModel.IsPasswordSignInAvailable), Mode=OneWay}">
+                    <TextBox x:Name="UsernameBox" Header="{x:Bind t:AppText.Get('web.auth.username')}" Style="{StaticResource SiloAuthTextBoxStyle}"
+                             AutomationProperties.AutomationId="Username" Text="{x:Bind ViewModel.Username, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                    <PasswordBox Header="{x:Bind t:AppText.Get('web.auth.password')}" Style="{StaticResource SiloAuthPasswordBoxStyle}" AutomationProperties.AutomationId="Password"
+                                 KeyDown="OnPasswordKeyDown" Password="{x:Bind ViewModel.Password, Mode=TwoWay}" />
+                    <Button Style="{StaticResource SiloAuthButtonStyle}" Command="{x:Bind ViewModel.SignInCommand}"
+                            Content="{x:Bind SignInLabel(ViewModel.SignInCommand.IsRunning), Mode=OneWay}" />
+                </StackPanel>
+
+                <StackPanel Spacing="16" Visibility="{x:Bind ViewModel.CanUseCredentials, Mode=OneWay}">
+                    <Border Height="1" Background="#FF28282E" Visibility="{x:Bind HasOtherWay(ViewModel.IsPasswordSignInAvailable, ViewModel.HasProviders), Mode=OneWay}" />
+                    <StackPanel Spacing="12">
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="{x:Bind DeviceHeading(ViewModel.IsPasswordSignInAvailable, ViewModel.HasProviders), Mode=OneWay}"
+                                       Style="{StaticResource SiloAuthHeadingTextStyle}" AutomationProperties.HeadingLevel="Level2" />
+                            <TextBlock Text="{x:Bind t:AppText.Get('web.auth.login.device.description')}" Style="{StaticResource SiloAuthTextStyle}" />
+                        </StackPanel>
+                        <Button x:Name="ShowCodeButton" Content="{x:Bind t:AppText.Get('web.auth.login.device.showQrCode')}" Style="{StaticResource SiloAuthOutlineButtonStyle}" Click="OnShowCodeClick" />
+                        <controls:DeviceSignInPanel x:Name="DeviceSignIn" Visibility="Collapsed" />
+                    </StackPanel>
+                </StackPanel>
+
+                <!-- The apps' Change server, in the catalog Silo's clients share. -->
+                <HyperlinkButton Content="{x:Bind t:AppText.Get('common.changeServer')}" HorizontalAlignment="Center" Padding="4,2" FontSize="14"
+                                 Foreground="{StaticResource SiloMutedBrush}" Command="{x:Bind ViewModel.UseAnotherServerCommand}" />
+            </StackPanel>
+        </ContentControl>
+    </Grid>
 </Page>
