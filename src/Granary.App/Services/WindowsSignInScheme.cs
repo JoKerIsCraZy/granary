@@ -32,17 +32,35 @@ internal static class WindowsSignInScheme
         // Absent or Granary's own: the user's key goes whole, so nothing of an older one (another verb, DelegateExecute)
         // stays beside what Granary writes.
         Registry.CurrentUser.DeleteSubKeyTree(KeyPath, throwOnMissingSubKey: false);
-        using var key = Registry.CurrentUser.CreateSubKey(KeyPath, writable: true);
-        key.SetValue(null, "URL:Silo sign-in");
-        key.SetValue(SignInSchemeRegistration.UrlProtocolName, "");
-        key.SetValue(SignInSchemeRegistration.MarkName, exePath);
-        using (var icon = key.CreateSubKey("DefaultIcon", writable: true))
+        try
         {
-            icon.SetValue(null, SignInSchemeRegistration.IconFor(exePath));
+            using var key = Registry.CurrentUser.CreateSubKey(KeyPath, writable: true);
+            // The command first: a key cut off later holds no mark, and is removed below anyway.
+            using (var command = key.CreateSubKey(@"shell\open\command", writable: true))
+            {
+                command.SetValue(null, SignInSchemeRegistration.CommandFor(exePath));
+            }
+            using (var icon = key.CreateSubKey("DefaultIcon", writable: true))
+            {
+                icon.SetValue(null, SignInSchemeRegistration.IconFor(exePath));
+            }
+            key.SetValue(null, "URL:Silo sign-in");
+            key.SetValue(SignInSchemeRegistration.UrlProtocolName, "");
+            key.SetValue(SignInSchemeRegistration.MarkName, exePath);
         }
-        using (var command = key.CreateSubKey(@"shell\open\command", writable: true))
+        catch (Exception ex) when (ex is UnauthorizedAccessException or IOException or System.Security.SecurityException)
         {
-            command.SetValue(null, SignInSchemeRegistration.CommandFor(exePath));
+            // The key was removed just before, so what is there now is only what this write left: it goes, and the next
+            // sign-in finds no registration instead of a half-written one it would have to leave alone.
+            try
+            {
+                Registry.CurrentUser.DeleteSubKeyTree(KeyPath, throwOnMissingSubKey: false);
+            }
+            catch (Exception cleanup) when (cleanup is UnauthorizedAccessException or IOException or System.Security.SecurityException)
+            {
+                // Nothing more to do: the caller reports the first failure.
+            }
+            throw;
         }
         return action;
     }

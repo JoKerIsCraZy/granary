@@ -1152,9 +1152,11 @@ A provider (OIDC) sign-in runs in the default browser and comes back through Sil
   machine's) and writes in two cases only: there is none at all, or it is Granary's own, which means the key holds exactly
   what Granary writes and nothing more (no `DelegateExecute`, no `ddeexec`, no other verb, no default verb) and its mark
   names the very program its command starts. Another install's own counts, so of several Granary installs or builds the
-  last one to start a sign-in holds it; a sign-in still waiting in another of them then gets no redirect and ends after
-  its 10 minutes (or Cancel). Before writing, the user's key goes whole, so nothing of an older one stays beside Granary's
-  values. Everything else, a key that cannot be read included, is another program's: it is left alone, nothing on disk is
+  last one to start a sign-in holds it. A sign-in still waiting in another of them still gets its redirect: the Granary the
+  browser starts hands it on by the flow's pipe, whose name depends only on the scheme and the flow's `app_state`, not on
+  the install. Before writing, the user's key goes whole, so nothing of an older one stays beside Granary's values; if a
+  write fails halfway, what was written is removed again, so the next sign-in finds no registration rather than a broken
+  one. Everything else, a key that cannot be read included, is another program's: it is left alone, nothing on disk is
   probed to guess whether that program still exists, no browser opens, and the sign-in says another app opens these links
   (removing that app's handling and trying again works). An update keeps the path (Velopack's `current` folder), and each
   provider sign-in writes it again if the exe moved; uninstalling removes the user's key only when it is this install's own

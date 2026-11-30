@@ -65,7 +65,9 @@ public static class SignInSchemeRegistration
         {
             return SignInSchemeAction.LeaveTaken;
         }
+        // Exactly this install's, URL Protocol included: without it Windows does not treat the key as a scheme at all.
         bool exactlyThis = string.Equals(program, exePath, StringComparison.OrdinalIgnoreCase)
+            && key.Values.TryGetValue(UrlProtocolName, out object? urlProtocol) && urlProtocol is ""
             && string.Equals(CommandOf(key), CommandFor(exePath), StringComparison.OrdinalIgnoreCase)
             && string.Equals(key.SubKeys.GetValueOrDefault("DefaultIcon")?.Values.GetValueOrDefault("") as string, IconFor(exePath),
                 StringComparison.OrdinalIgnoreCase);

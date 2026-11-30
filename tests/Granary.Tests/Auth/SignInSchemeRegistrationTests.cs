@@ -73,6 +73,27 @@ public sealed class SignInSchemeRegistrationTests
     }
 
     [Fact]
+    public void GranarysWithoutUrlProtocol_IsWrittenAgain()
+    {
+        var withoutUrlProtocol = Granarys(Installed);
+        var values = new Dictionary<string, object?>(withoutUrlProtocol.Values, StringComparer.OrdinalIgnoreCase);
+        values.Remove(SignInSchemeRegistration.UrlProtocolName);
+
+        Assert.Equal(SignInSchemeAction.Write, Decide(withoutUrlProtocol with { Values = values }));
+        values[SignInSchemeRegistration.UrlProtocolName] = "x";
+        Assert.Equal(SignInSchemeAction.Write, Decide(withoutUrlProtocol with { Values = values }));
+    }
+
+    [Fact]
+    public void AHalfWrittenKey_IsLeftAlone_WhichIsWhyAFailedWriteRemovesIt()
+    {
+        // What a write cut off after the command would leave: no mark, so not Granary's own (WindowsSignInScheme removes it).
+        var commandOnly = Key(subKeys: [("shell", Key(subKeys: [("open", Key(subKeys: [("command", Key([("", SignInSchemeRegistration.CommandFor(Installed))]))]))]))]);
+
+        Assert.Equal(SignInSchemeAction.LeaveTaken, Decide(commandOnly));
+    }
+
+    [Fact]
     public void AnEmptyKey_IsLeftAlone()
     {
         Assert.Equal(SignInSchemeAction.LeaveTaken, Decide(Key()));
