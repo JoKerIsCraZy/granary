@@ -1138,6 +1138,47 @@ SiloHttp ─▶ ClientIdentityHandler ─▶ AuthenticationHandler ─▶ Socket
   selection, leaves it only through `SecretClipboard` (off the clipboard's history and roaming) and is forgotten when the
   dialog closes.
 
+### Signing in with a provider
+
+A provider (OIDC) sign-in runs in the default browser and comes back through Silo's app redirect
+`org.siloserver.silo:/auth/callback` (docs/api-contract.md, 4.3). `ExternalSignInFlow` (Core) runs it; the app gives it
+`ISignInBrowser` (`WindowsSignInBrowser`) and `ISignInCallbacks` (`SignInCallbackPipe`).
+
+- **The scheme.** `HKCU\Software\Classes\org.siloserver.silo` (`URL Protocol`, `DefaultIcon`,
+  `shell\open\command` → `"<Granary.exe>" "%1"`, and Granary's mark `GranaryProgram` naming that exe), for the current
+  user only (`WindowsSignInScheme`). It is written when a provider sign-in starts, never at a plain start, so a second build
+  (a worktree, a debug run) only takes it over when someone signs in with it, and a start for tests writes nothing.
+  `SignInSchemeRegistration.Decide` judges the registration Windows uses (`HKEY_CLASSES_ROOT`, the user's over the
+  machine's) and writes in two cases only: there is none at all, or it is Granary's own, which means the key holds exactly
+  what Granary writes and nothing more (no `DelegateExecute`, no `ddeexec`, no other verb, no default verb) and its mark
+  names the very program its command starts. Another install's own counts, so of several Granary installs or builds the
+  last one to start a sign-in holds it. A sign-in still waiting in another of them still gets its redirect: the Granary the
+  browser starts hands it on by the flow's pipe, whose name depends only on the scheme and the flow's `app_state`, not on
+  the install. Before writing, the user's key goes whole, so nothing of an older one stays beside Granary's values; if a
+  write fails halfway, what was written is removed again, so the next sign-in finds no registration rather than a broken
+  one. Everything else, a key that cannot be read included, is another program's: it is left alone, nothing on disk is
+  probed to guess whether that program still exists, no browser opens, and the sign-in says another app opens these links
+  (removing that app's handling and trying again works). An update keeps the path (Velopack's `current` folder), and each
+  provider sign-in writes it again if the exe moved; uninstalling removes the user's key only when it is this install's own
+  (`Program.Main`).
+- **Back to the running Granary.** Granary runs no single instance (test runs and the debugger beside the installed app
+  each have their own). The browser starts a new Granary with the redirect as its only argument; `Program.Main`, first of
+  all (before Velopack's hooks, any window, log or data), hands it on through the named pipe
+  `Granary.SignIn.<first 16 bytes of SHA-256(scheme + ":" + app_state), hex>` and ends. Only the flow that waits for that
+  state listens there, and only while it waits; the pipe takes the current user's connections only
+  (`PipeOptions.CurrentUserOnly`) and asks to be the first instance of its name (`FirstPipeInstance`): if any process
+  created that name before (it would have to guess the hash of a random state), the listener fails and the sign-in does
+  not start, instead of sharing the name. Any web page can open such a redirect, so a start that carries one anywhere on
+  its command line never opens a window (`SignInLaunch`): it waits at most half a second for the flow's pipe, and a
+  redirect for which nothing waits is dropped. The forwarding start lets the waiting process take the foreground
+  (`AllowSetForegroundWindow` for the pipe's server), which then brings its window to the front.
+- **Secrets.** The verifier and the state are kept only in the flow's memory, never stored or logged. The state travels
+  in the start address (`app_state`) and comes back in the redirect; the start address carries the challenge, not the
+  verifier, which is sent once, in the body of the code's redemption at the saved address.
+  `NativeSignInCallback`, `CompleteOAuthLoginRequest` and `BrowserSignIn` print without their secrets, and `LogRedactor`
+  masks `code`, `state`, `app_state`, `code_verifier` and `link_ticket` values. A redirect read by the wrong process is worth
+  nothing without the verifier.
+
 ## Trailers
 
 A title's YouTube trailers play in Granary, in YouTube's own embedded player inside a WebView2 (`TrailerOverlay` in

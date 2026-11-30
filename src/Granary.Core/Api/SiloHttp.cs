@@ -35,6 +35,16 @@ public sealed class SiloHttp(HttpClient http)
         return await SendAsync(request, responseType, cancellationToken).ConfigureAwait(false);
     }
 
+    /// <summary>As <see cref="PostAsync{TRequest, TResponse}"/>, but always through the saved address, never a local route.</summary>
+    public async Task<TResponse> PostToSavedAddressAsync<TRequest, TResponse>(Uri server, string path, SiloAuth auth, TRequest body,
+        JsonTypeInfo<TRequest> requestType, JsonTypeInfo<TResponse> responseType, CancellationToken cancellationToken)
+    {
+        using var request = Create(HttpMethod.Post, server, path, auth);
+        request.Options.Set(SiloRequestOptions.SavedAddressOnly, true);
+        request.Content = JsonContent.Create(body, requestType);
+        return await SendAsync(request, responseType, cancellationToken).ConfigureAwait(false);
+    }
+
     /// <summary>For operations that take a form (<c>multipart/form-data</c>), as file uploads do.</summary>
     public Task<TResponse> PostFormAsync<TResponse>(Uri server, string path, SiloAuth auth, MultipartFormDataContent form,
         JsonTypeInfo<TResponse> responseType, CancellationToken cancellationToken) =>

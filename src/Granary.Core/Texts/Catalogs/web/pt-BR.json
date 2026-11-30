@@ -989,6 +989,16 @@
       "value": "Nada aqui pode ser reproduzido."
     }
   ],
+  "signIn.withProvider": [
+    {
+      "type": 0,
+      "value": "Entrar com "
+    },
+    {
+      "type": 1,
+      "value": "provider"
+    }
+  ],
   "subtitleSearch.hearingImpaired": [
     {
       "type": 0,
@@ -7305,6 +7315,46 @@
       "value": "server"
     }
   ],
+  "web.auth.login.or": [
+    {
+      "type": 0,
+      "value": "ou"
+    }
+  ],
+  "web.auth.login.passwordDisabledUseProvider": [
+    {
+      "type": 0,
+      "value": "O login com senha está desativado neste servidor. Entre com "
+    },
+    {
+      "type": 1,
+      "value": "providers"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "web.auth.login.passwordExpired": [
+    {
+      "type": 0,
+      "value": "Sua senha do diretório expirou. Altere-a com sua organização e entre novamente."
+    }
+  ],
+  "web.auth.login.providerAlternatives": [
+    {
+      "type": 1,
+      "value": "first"
+    },
+    {
+      "type": 0,
+      "value": " ou "
+    },
+    {
+      "type": 1,
+      "value": "next"
+    }
+  ],
   "web.auth.login.signingIn": [
     {
       "type": 0,
@@ -7321,6 +7371,48 @@
     {
       "type": 0,
       "value": "Esta conta está desativada."
+    }
+  ],
+  "web.auth.oauthFailure.accountRequired": [
+    {
+      "type": 0,
+      "value": "Você ainda não tem uma conta neste servidor. Peça a um administrador para adicionar você."
+    }
+  ],
+  "web.auth.oauthFailure.alreadyLinked": [
+    {
+      "type": 0,
+      "value": "Esta conta já está conectada ao provedor de login."
+    }
+  ],
+  "web.auth.oauthFailure.emailInUse": [
+    {
+      "type": 0,
+      "value": "Já existe uma conta com este e-mail. Peça a um administrador para conectá-la ao provedor de login."
+    }
+  ],
+  "web.auth.oauthFailure.fallback": [
+    {
+      "type": 0,
+      "value": "Não foi possível entrar com o provedor. Tente novamente."
+    }
+  ],
+  "web.auth.oauthFailure.identityLinkedElsewhere": [
+    {
+      "type": 0,
+      "value": "Essa conta do provedor já está conectada a outra conta."
+    }
+  ],
+  "web.auth.oauthFailure.notPermitted": [
+    {
+      "type": 0,
+      "value": "Sua conta no provedor de login não tem permissão para usar este servidor."
+    }
+  ],
+  "web.auth.oauthFailure.providerUnavailable": [
+    {
+      "type": 0,
+      "value": "Não é possível acessar o provedor de login agora. Tente novamente mais tarde."
     }
   ],
   "web.auth.password": [

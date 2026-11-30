@@ -18,6 +18,12 @@ public static partial class LogRedactor
     [GeneratedRegex(@"(?i)((?:access_?token|refresh_?token|profile_?token|device_?code|x-profile-token|password|\bpin|\bst|\btoken)""?\s*[:=]\s*""?)[^\s,""&'}]+")]
     private static partial Regex SecretField();
 
+    // A provider sign-in's one-time code, state, verifier and link ticket, in its redirect, start address or body, as they are
+    // written on the wire. The plain words code and state count only as a query member or a quoted JSON name, so an "exit
+    // code: 1" or a record's "Code = invalid_token" still reads.
+    [GeneratedRegex(@"((?:(?<![\w-])(?:code_verifier|app_state|link_ticket)""?\s*[:=]\s*""?)|(?:[?&](?:code|state)=)|(?:""(?:code|state)""\s*:\s*""))[^\s,""&'}]+")]
+    private static partial Regex SignInSecret();
+
     // A JWT anywhere, even without a field name next to it.
     [GeneratedRegex(@"eyJ[A-Za-z0-9_-]{4,}\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]*")]
     private static partial Regex Jwt();
@@ -35,6 +41,7 @@ public static partial class LogRedactor
         }
         string masked = BearerValue().Replace(text, "$1" + Mask);
         masked = SecretField().Replace(masked, "$1" + Mask);
+        masked = SignInSecret().Replace(masked, "$1" + Mask);
         masked = ProxySecret().Replace(masked, "$1" + Mask);
         return Jwt().Replace(masked, Mask);
     }

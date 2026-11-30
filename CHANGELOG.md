@@ -6,6 +6,13 @@ release's section is what its update says it changes (docs/release.md).
 
 ## [Unreleased]
 
+### Added
+
+- **Sign in with your server's sign-in provider** (such as Authentik or Keycloak): the sign-in screen shows a "Sign in
+  with …" button for each provider your Silo server offers apps. It opens the provider in your browser, and Granary
+  comes back to the front signed in. While it waits, Cancel stops it; a server that only signs in through its provider
+  no longer shows the password form.
+
 ### Fixed
 
 - **A title taken off your watchlist leaves it at once.** Removing a movie or series from the watchlist with its card's

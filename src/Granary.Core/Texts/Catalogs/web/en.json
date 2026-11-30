@@ -989,6 +989,16 @@
       "value": "Nothing here can be played."
     }
   ],
+  "signIn.withProvider": [
+    {
+      "type": 0,
+      "value": "Sign in with "
+    },
+    {
+      "type": 1,
+      "value": "provider"
+    }
+  ],
   "subtitleSearch.hearingImpaired": [
     {
       "type": 0,
@@ -6879,6 +6889,46 @@
       "value": "server"
     }
   ],
+  "web.auth.login.or": [
+    {
+      "type": 0,
+      "value": "or"
+    }
+  ],
+  "web.auth.login.passwordDisabledUseProvider": [
+    {
+      "type": 0,
+      "value": "Password sign-in is turned off on this server. Sign in with "
+    },
+    {
+      "type": 1,
+      "value": "providers"
+    },
+    {
+      "type": 0,
+      "value": " instead."
+    }
+  ],
+  "web.auth.login.passwordExpired": [
+    {
+      "type": 0,
+      "value": "Your directory password has expired. Change it with your organization, then sign in again."
+    }
+  ],
+  "web.auth.login.providerAlternatives": [
+    {
+      "type": 1,
+      "value": "first"
+    },
+    {
+      "type": 0,
+      "value": " or "
+    },
+    {
+      "type": 1,
+      "value": "next"
+    }
+  ],
   "web.auth.login.signingIn": [
     {
       "type": 0,
@@ -6895,6 +6945,48 @@
     {
       "type": 0,
       "value": "This account is disabled."
+    }
+  ],
+  "web.auth.oauthFailure.accountRequired": [
+    {
+      "type": 0,
+      "value": "You don't have an account on this server yet. Ask an admin to add you."
+    }
+  ],
+  "web.auth.oauthFailure.alreadyLinked": [
+    {
+      "type": 0,
+      "value": "This account is already connected to the sign-in provider."
+    }
+  ],
+  "web.auth.oauthFailure.emailInUse": [
+    {
+      "type": 0,
+      "value": "An account with this email already exists. Ask an admin to connect it to the sign-in provider."
+    }
+  ],
+  "web.auth.oauthFailure.fallback": [
+    {
+      "type": 0,
+      "value": "Sign-in with the provider failed. Try again."
+    }
+  ],
+  "web.auth.oauthFailure.identityLinkedElsewhere": [
+    {
+      "type": 0,
+      "value": "That provider account is already connected to another account."
+    }
+  ],
+  "web.auth.oauthFailure.notPermitted": [
+    {
+      "type": 0,
+      "value": "Your account at the sign-in provider isn't allowed to use this server."
+    }
+  ],
+  "web.auth.oauthFailure.providerUnavailable": [
+    {
+      "type": 0,
+      "value": "The sign-in provider can't be reached right now. Try again later."
     }
   ],
   "web.auth.password": [

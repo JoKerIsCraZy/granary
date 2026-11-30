@@ -4,6 +4,7 @@ using Granary.Core.Abstractions;
 using Granary.Core.Api;
 using Granary.Core.Api.Auth;
 using Granary.Core.Auth;
+using Granary.Core.Auth.External;
 using Granary.Core.Servers;
 using Granary.Core.Texts;
 using Microsoft.Extensions.Logging;
@@ -11,16 +12,21 @@ using Microsoft.Extensions.Logging;
 namespace Granary.Core.ViewModels;
 
 /// <summary>
-/// Password sign-in for one saved server (docs/api-contract.md, 4.1). Device sign-in runs beside it in
-/// its own view model. On success the session changes and the shell moves on.
+/// Sign-in for one saved server: with a provider in the browser (docs/api-contract.md, 4.3) and with a password (4.1), as
+/// the server offers them. Device sign-in runs beside it in its own view model. On success the session changes and the shell
+/// moves on.
 /// </summary>
 public sealed partial class SignInViewModel(
     ISessionManager session,
     IServerRegistry registry,
     AuthApi auth,
+    ExternalSignInFlow browserSignIn,
     INavigationService navigation,
     ILogger<SignInViewModel> logger) : ObservableObject
 {
+    // The browser sign-in running now; Cancel ends it.
+    private CancellationTokenSource? _browserRun;
+
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(SignInCommand))]
     [NotifyPropertyChangedFor(nameof(IsUnencrypted), nameof(CanUseCredentials), nameof(ServerName))]
@@ -45,6 +51,27 @@ public sealed partial class SignInViewModel(
 
     /// <summary>True when sign-in may send credentials: the connection is encrypted, or the user accepted that it is not.</summary>
     public bool CanUseCredentials => Server is not null && (!IsUnencrypted || IsUnencryptedAccepted);
+
+    /// <summary>One button per provider the server lets an app sign in with in the browser, the default one first.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasProviders))]
+    public partial IReadOnlyList<ProviderButtonViewModel> Providers { get; private set; } = [];
+
+    public bool HasProviders => Providers.Count > 0;
+
+    /// <summary>A provider sign-in is open in the browser or finishing.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(CanCancelBrowserSignIn))]
+    [NotifyCanExecuteChangedFor(nameof(CancelBrowserSignInCommand), nameof(SignInCommand))]
+    public partial bool IsBrowserSignInRunning { get; private set; }
+
+    /// <summary>The browser came back and the sign-in is being finished; it can no longer be cancelled.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(CanCancelBrowserSignIn))]
+    [NotifyCanExecuteChangedFor(nameof(CancelBrowserSignInCommand))]
+    public partial bool IsFinishingBrowserSignIn { get; private set; }
+
+    public bool CanCancelBrowserSignIn => IsBrowserSignInRunning && !IsFinishingBrowserSignIn;
 
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(SignInCommand))]
@@ -71,13 +98,87 @@ public sealed partial class SignInViewModel(
         }
         try
         {
-            var providers = await auth.GetProvidersAsync(Server.BaseUri, cancellationToken);
-            IsPasswordSignInAvailable = providers.PasswordLogin;
+            var options = await SignInOptions.LoadAsync(auth, Server.BaseUri, cancellationToken);
+            Providers = [.. options.BrowserProviders.Select(p => new ProviderButtonViewModel(p))];
+            IsPasswordSignInAvailable = options.AcceptsPasswords;
         }
-        catch (Exception ex) when (ex is HttpRequestException or SiloApiException)
+        catch (Exception ex) when (ex is HttpRequestException or SiloApiException
+            || (ex is OperationCanceledException && !cancellationToken.IsCancellationRequested))
         {
-            // Keep the form: the login answer says what is allowed.
+            // Keep the form: the login answer says what is allowed. A read that timed out counts as one that failed.
             logger.LogWarning(ex, "Could not read the sign-in options of server {ServerEntryId}", Server.Id);
+        }
+    }
+
+    /// <summary>
+    /// Signs in with <paramref name="button"/>'s provider in the browser, as Silo's apps do: the button says it waits, Cancel
+    /// stops waiting, and once the browser came back the sign-in finishes like a password sign-in. Needs the same consent to
+    /// an unencrypted connection as a password: the session's tokens come over it.
+    /// </summary>
+    [RelayCommand]
+    private async Task SignInWithProviderAsync(ProviderButtonViewModel button)
+    {
+        ArgumentNullException.ThrowIfNull(button);
+        // One sign-in at a time: a password sign-in under way would race this one to store its session.
+        if (Server is not { } server || !CanUseCredentials || IsBrowserSignInRunning || SignInCommand.IsRunning)
+        {
+            return;
+        }
+        using var run = new CancellationTokenSource();
+        _browserRun = run;
+        Status = "";
+        IsBrowserSignInRunning = true;
+        button.State = ProviderButtonState.Waiting;
+        try
+        {
+            var arrived = await browserSignIn.WaitForBrowserAsync(server, button.Provider, run.Token);
+            // A Cancel that came while the redirect was being checked still counts: nothing is redeemed.
+            run.Token.ThrowIfCancellationRequested();
+            IsFinishingBrowserSignIn = true;
+            button.State = ProviderButtonState.Finishing;
+            // Not cancelled from here on: the server opens the session as the code is redeemed.
+            await browserSignIn.CompleteAsync(arrived, CancellationToken.None);
+        }
+        catch (OperationCanceledException) when (run.IsCancellationRequested)
+        {
+            logger.LogInformation("Provider sign-in to server {ServerEntryId} was cancelled", server.Id);
+        }
+        catch (ExternalSignInException ex)
+        {
+            Status = ex.Message;
+        }
+        catch (SiloApiException ex)
+        {
+            logger.LogInformation("Provider sign-in to server {ServerEntryId} failed with {Status} {Code}", server.Id, ex.Status, ex.Code);
+            Status = Describe(ex);
+        }
+        catch (HttpRequestException ex)
+        {
+            logger.LogWarning("Provider sign-in to server {ServerEntryId} could not reach the server ({Failure})", server.Id, ex.HttpRequestError);
+            Status = AppText.Get("granary.signIn.unreachable", ("name", server.Name));
+        }
+        catch (OperationCanceledException)
+        {
+            // Not Cancel: a request that timed out.
+            logger.LogWarning("Provider sign-in to server {ServerEntryId} timed out", server.Id);
+            Status = AppText.Get("granary.signIn.unreachable", ("name", server.Name));
+        }
+        finally
+        {
+            button.State = ProviderButtonState.Ready;
+            _browserRun = null;
+            IsFinishingBrowserSignIn = false;
+            IsBrowserSignInRunning = false;
+        }
+    }
+
+    /// <summary>Stops waiting for the browser; the page calls it too when it is left.</summary>
+    [RelayCommand(CanExecute = nameof(CanCancelBrowserSignIn))]
+    public void CancelBrowserSignIn()
+    {
+        if (!IsFinishingBrowserSignIn)
+        {
+            _browserRun?.Cancel();
         }
     }
 
@@ -92,7 +193,7 @@ public sealed partial class SignInViewModel(
         catch (SiloApiException ex)
         {
             logger.LogInformation("Password sign-in to server {ServerEntryId} failed with {Status} {Code}", Server!.Id, ex.Status, ex.Code);
-            Status = Describe(ex);
+            Status = ex.Code == ProblemCodes.LocalLoginDisabled ? PasswordDisabled() : Describe(ex);
             if (ex.Code == ProblemCodes.LocalLoginDisabled)
             {
                 IsPasswordSignInAvailable = false;
@@ -124,7 +225,20 @@ public sealed partial class SignInViewModel(
         IsUnencryptedAccepted = true;
     }
 
-    private bool CanSignIn() => CanUseCredentials && !string.IsNullOrWhiteSpace(Username) && Password.Length > 0;
+    // With providers on the screen, the web's words point at them by name; without, Granary's at the phone below.
+    private string PasswordDisabled()
+    {
+        if (Providers.Count == 0)
+        {
+            return AppText.Get("granary.signIn.passwordDisabled");
+        }
+        string names = Providers.Select(p => p.Name)
+            .Aggregate((first, next) => AppText.Get("web.auth.login.providerAlternatives", ("first", first), ("next", next)));
+        return AppText.Get("web.auth.login.passwordDisabledUseProvider", ("providers", names));
+    }
+
+    // Not while a provider sign-in waits or finishes: both would store a session for this server.
+    private bool CanSignIn() => !IsBrowserSignInRunning && CanUseCredentials && !string.IsNullOrWhiteSpace(Username) && Password.Length > 0;
 
     internal static string Describe(SiloApiException error) => error switch
     {

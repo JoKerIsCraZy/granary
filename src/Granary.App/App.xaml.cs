@@ -101,7 +101,7 @@ public partial class App : Application
         Services.GetRequiredService<WindowModeService>().Show();
 #if DEBUG
         // Developer shortcut: --remote shows a TV remote on screen beside the window (Debugging/RemoteWindow.cs).
-        if (Environment.GetCommandLineArgs().Contains("--remote"))
+        if (DeveloperSwitches().Contains("--remote"))
         {
             new Debugging.RemoteWindow(_window).Show();
         }
@@ -205,7 +205,7 @@ public partial class App : Application
     // Developer shortcut: --language <tag> shows the texts in that shipped language, enabled or not, to check converted texts.
     private string? DeveloperLanguage()
     {
-        string[] arguments = Environment.GetCommandLineArgs();
+        string[] arguments = DeveloperSwitches();
         int index = Array.IndexOf(arguments, "--language");
         if (index < 0 || index + 1 >= arguments.Length)
         {
@@ -220,9 +220,17 @@ public partial class App : Application
     }
 #endif
 
-    private static PlayRequest? DeveloperPlayRequest()
+    // The command line, unless it carries a sign-in's redirect, which a web page chose part of. Program.Main ends such a
+    // start before it gets here (SignInLaunch); this keeps the switches from ever coming from a page all the same.
+    private static string[] DeveloperSwitches()
     {
         string[] arguments = Environment.GetCommandLineArgs();
+        return Granary.Core.Auth.External.SignInLaunch.CarriesRedirect(arguments) ? [] : arguments;
+    }
+
+    private static PlayRequest? DeveloperPlayRequest()
+    {
+        string[] arguments = DeveloperSwitches();
         int file = Array.IndexOf(arguments, "--play");
         if (file >= 0 && file + 1 < arguments.Length)
         {
@@ -311,6 +319,9 @@ public partial class App : Application
         // Whether Windows is locked, from the session's notices for the main window: a phone starts no title then.
         services.AddSingleton<WindowsPcLock>();
         services.AddSingleton<IPcLock>(sp => sp.GetRequiredService<WindowsPcLock>());
+        // A provider sign-in in the default browser, with Silo's sign-in redirect registered for this Granary when one starts.
+        services.AddSingleton<Granary.Core.Auth.External.ISignInBrowser>(sp =>
+            new WindowsSignInBrowser(sp.GetRequiredService<MainWindow>, sp.GetRequiredService<ILogger<WindowsSignInBrowser>>()));
         services.AddGranaryCore();
         // mpv reads the viewer's own mpv.conf from its folder when it starts (Settings → Playback → This PC).
         services.AddGranaryPlayer(new MpvEngineOptions { ConfigDirectory = MpvConfigFolder.DefaultDirectory });

@@ -6,6 +6,10 @@ public sealed class SystemApi(SiloHttp http)
     public Task<ServerIdentity> GetIdentityAsync(Uri server, CancellationToken cancellationToken = default) =>
         http.GetAsync(server, "api/v2/system/identity", SiloAuth.Anonymous, SiloJsonContext.Default.ServerIdentity, cancellationToken);
 
+    /// <summary>As <see cref="GetIdentityAsync"/>, but only through the saved address: who answers there, not on a local route.</summary>
+    public Task<ServerIdentity> GetIdentityFromSavedAddressAsync(Uri server, CancellationToken cancellationToken = default) =>
+        http.GetFromSavedAddressAsync(server, "api/v2/system/identity", SiloAuth.Anonymous, SiloJsonContext.Default.ServerIdentity, cancellationToken);
+
     public Task<SetupStatus> GetSetupStatusAsync(Uri server, CancellationToken cancellationToken = default) =>
         http.GetAsync(server, "api/v2/system/setup", SiloAuth.Anonymous, SiloJsonContext.Default.SetupStatus, cancellationToken);
 

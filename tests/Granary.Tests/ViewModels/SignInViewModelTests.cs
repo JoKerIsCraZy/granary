@@ -1,6 +1,8 @@
 using Granary.Core.Abstractions;
 using Granary.Core.Api;
 using Granary.Core.Api.Auth;
+using Granary.Core.Api.Discovery;
+using Granary.Core.Auth.External;
 using Granary.Core.Servers;
 using Granary.Core.ViewModels;
 using Granary.Tests.Fakes;
@@ -13,17 +15,33 @@ public sealed class SignInViewModelTests
     private readonly InMemoryServerRegistry _registry = new();
     private readonly RecordingNavigation _navigation = new();
     private readonly LogSink _logs = new();
+    private readonly FakeSignInBrowser _browser = new();
+    private readonly FakeSignInCallbacks _callbacks = new();
     private string _providers = """{"items":[],"password_login":true}""";
+    private string _oauth = """{"state":"available","native":true}""";
+
+    private const string OidcProviders =
+        """{"items":[{"id":"local","display_name":"Silo","mode":"credentials","default":false},{"id":"kc","display_name":"Keycloak","mode":"oauth","default":false,"installation_id":"4","native_start_path":"/api/v2/auth/oauth/4/native/start"},{"id":"ak","display_name":"Authentik","mode":"oauth","default":true,"installation_id":"3","native_start_path":"/api/v2/auth/oauth/3/native/start"},{"id":"web-only","display_name":"Web only","mode":"oauth","default":false,"installation_id":"5"}],"password_login":false}""";
 
     private SignInViewModel Create()
     {
-        var handler = new FakeHttpMessageHandler((_, _) => Task.FromResult(FakeSiloServer.Json(200, _providers)));
-        return new SignInViewModel(_session, _registry, new AuthApi(new SiloHttp(new HttpClient(handler))), _navigation, _logs.For<SignInViewModel>());
+        var handler = new FakeHttpMessageHandler((request, _) => Task.FromResult(request.RequestUri!.AbsolutePath switch
+        {
+            "/api/v2/auth/oauth/capabilities" => _oauth.Length == 0 ? FakeSiloServer.Problem(404, "not_found") : FakeSiloServer.Json(200, _oauth),
+            "/api/v2/system/identity" => FakeSiloServer.Json(200, """{"server_id":"server-1"}"""),
+            "/api/v2/auth/oauth/complete" => FakeSiloServer.Json(200,
+                """{"access_token":"a","refresh_token":"r","expires_in":60,"next":"/","user":{"id":"4","username":"sam","email":"","role":"user","permissions":[],"download_allowed":true,"password_change_required":false}}"""),
+            _ => _providers.Length == 0 ? FakeSiloServer.Problem(404, "not_found") : FakeSiloServer.Json(200, _providers),
+        }));
+        var http = new SiloHttp(new HttpClient(handler));
+        var flow = new ExternalSignInFlow(new AuthApi(http), new SystemApi(http), _session, _registry, _browser, _callbacks, new ManualTimeProvider(),
+            _logs.For<ExternalSignInFlow>());
+        return new SignInViewModel(_session, _registry, new AuthApi(http), flow, _navigation, _logs.For<SignInViewModel>());
     }
 
     private async Task<(SignInViewModel ViewModel, ServerEntry Server)> LoadedAsync()
     {
-        var server = await _registry.AddOrUpdateAsync(new Uri("https://silo.test"), "Living room", null, TestContext.Current.CancellationToken);
+        var server = await _registry.AddOrUpdateAsync(new Uri("https://silo.test"), "Living room", "server-1", TestContext.Current.CancellationToken);
         var viewModel = Create();
         await viewModel.LoadAsync(server.Id, TestContext.Current.CancellationToken);
         return (viewModel, server);
@@ -38,6 +56,251 @@ public sealed class SignInViewModelTests
 
         Assert.Equal(server, viewModel.Server);
         Assert.Equal("Living room", viewModel.ServerName);
+        Assert.False(viewModel.IsPasswordSignInAvailable);
+    }
+
+    [Fact]
+    public async Task Load_ShowsAButtonPerProviderAnAppCanUse_DefaultFirst_AndHidesThePasswordForm()
+    {
+        _providers = OidcProviders;
+
+        var (viewModel, _) = await LoadedAsync();
+
+        Assert.Equal(["Authentik", "Keycloak"], viewModel.Providers.Select(p => p.Name));
+        Assert.Equal(["Sign in with Authentik", "Sign in with Keycloak"], viewModel.Providers.Select(p => p.Label));
+        Assert.True(viewModel.HasProviders);
+        Assert.False(viewModel.IsPasswordSignInAvailable);
+    }
+
+    [Fact]
+    public async Task Load_AServerThatServesNoAppSignIn_ShowsNoProviders()
+    {
+        _providers = OidcProviders;
+        _oauth = """{"state":"available","native":false}""";
+
+        var (viewModel, _) = await LoadedAsync();
+
+        Assert.Empty(viewModel.Providers);
+    }
+
+    [Fact]
+    public async Task Load_AServerWithoutTheDocuments_OffersThePasswordOnly()
+    {
+        _providers = "";
+        _oauth = "";
+
+        var (viewModel, _) = await LoadedAsync();
+
+        Assert.Empty(viewModel.Providers);
+        Assert.True(viewModel.IsPasswordSignInAvailable);
+    }
+
+    [Fact]
+    public async Task Load_AReadThatTimesOut_KeepsTheForm()
+    {
+        var server = await _registry.AddOrUpdateAsync(new Uri("https://silo.test"), "Living room", "server-1", TestContext.Current.CancellationToken);
+        var handler = new FakeHttpMessageHandler((_, _) => Task.FromException<HttpResponseMessage>(new TaskCanceledException("timed out")));
+        var http = new SiloHttp(new HttpClient(handler));
+        var flow = new ExternalSignInFlow(new AuthApi(http), new SystemApi(http), _session, _registry, _browser, _callbacks, new ManualTimeProvider(),
+            _logs.For<ExternalSignInFlow>());
+        var viewModel = new SignInViewModel(_session, _registry, new AuthApi(http), flow, _navigation, _logs.For<SignInViewModel>());
+
+        await viewModel.LoadAsync(server.Id, TestContext.Current.CancellationToken);
+
+        Assert.True(viewModel.IsPasswordSignInAvailable);
+        Assert.Empty(viewModel.Providers);
+    }
+
+    [Fact]
+    public async Task Load_AServerThatDoesNotSayWhetherPasswordsWork_KeepsTheForm()
+    {
+        _providers = """{"items":[]}""";
+
+        var (viewModel, _) = await LoadedAsync();
+
+        Assert.True(viewModel.IsPasswordSignInAvailable);
+    }
+
+    [Fact]
+    public async Task AProvider_WaitsForTheBrowser_ThenSignsIn()
+    {
+        _providers = OidcProviders;
+        var (viewModel, server) = await LoadedAsync();
+        var button = viewModel.Providers[0];
+
+        var running = viewModel.SignInWithProviderCommand.ExecuteAsync(button);
+        string state = await _browser.StateAsync();
+
+        Assert.True(viewModel.IsBrowserSignInRunning);
+        Assert.True(viewModel.CancelBrowserSignInCommand.CanExecute(null));
+        Assert.Equal("Waiting for sign-in…", button.Label);
+        _callbacks.Deliver($"org.siloserver.silo:/auth/callback?code=c&state={state}&server=server-1&iss=https%3A%2F%2Fsilo.test");
+        await running;
+
+        Assert.Equal($"tokens:{server.Id}:sam", Assert.Single(_session.Calls));
+        Assert.Equal("", viewModel.Status);
+        Assert.False(viewModel.IsBrowserSignInRunning);
+        Assert.Equal("Sign in with Authentik", button.Label);
+    }
+
+    [Fact]
+    public async Task Load_AServerWithoutTheHandshakeDocument_OffersThePasswordOnly_WhateverTheProvidersSay()
+    {
+        _providers = OidcProviders;
+        _oauth = "";
+
+        var (viewModel, _) = await LoadedAsync();
+
+        Assert.Empty(viewModel.Providers);
+        Assert.True(viewModel.IsPasswordSignInAvailable);
+    }
+
+    [Fact]
+    public async Task ThePasswordForm_CannotSignInWhileAProviderSignInRuns()
+    {
+        _providers = OidcProviders.Replace("\"password_login\":false", "\"password_login\":true", StringComparison.Ordinal);
+        var (viewModel, _) = await LoadedAsync();
+        viewModel.Username = "alex";
+        viewModel.Password = "pw";
+        Assert.True(viewModel.SignInCommand.CanExecute(null));
+
+        var running = viewModel.SignInWithProviderCommand.ExecuteAsync(viewModel.Providers[0]);
+        await _browser.StateAsync();
+
+        Assert.False(viewModel.SignInCommand.CanExecute(null));
+        viewModel.CancelBrowserSignInCommand.Execute(null);
+        await running;
+        Assert.True(viewModel.SignInCommand.CanExecute(null));
+    }
+
+    [Fact]
+    public async Task ACancelBeforeTheSignInFinishes_RedeemsNothing()
+    {
+        _providers = OidcProviders;
+        var (viewModel, _) = await LoadedAsync();
+        var ui = new QueuedContext();
+        var previous = SynchronizationContext.Current;
+        Task running;
+        SynchronizationContext.SetSynchronizationContext(ui);
+        try
+        {
+            running = viewModel.SignInWithProviderCommand.ExecuteAsync(viewModel.Providers[0]);
+        }
+        finally
+        {
+            SynchronizationContext.SetSynchronizationContext(previous);
+        }
+        // The redirect comes and is checked. The view model's continuation is the only thing posted to the UI queue, and only
+        // once the check returned: Cancel comes after that post and before the queue runs anything.
+        string state = await _browser.StateAsync();
+        _callbacks.Deliver($"org.siloserver.silo:/auth/callback?code=c&state={state}&server=server-1&iss=https%3A%2F%2Fsilo.test");
+        await ui.FirstPost.WaitAsync(TimeSpan.FromSeconds(10), TestContext.Current.CancellationToken);
+        viewModel.CancelBrowserSignInCommand.Execute(null);
+        await ui.PumpUntilAsync(() => running.IsCompleted);
+        await running;
+
+        Assert.Empty(_session.Calls);
+        Assert.Equal("", viewModel.Status);
+        Assert.False(viewModel.IsBrowserSignInRunning);
+    }
+
+    /// <summary>A UI thread stand-in: continuations wait in a queue until the test runs them.</summary>
+    private sealed class QueuedContext : SynchronizationContext
+    {
+        private readonly System.Collections.Concurrent.ConcurrentQueue<(SendOrPostCallback Callback, object? State)> _work = new();
+        private readonly TaskCompletionSource _firstPost = new(TaskCreationOptions.RunContinuationsAsynchronously);
+
+        /// <summary>Done once something was posted, before it runs.</summary>
+        public Task FirstPost => _firstPost.Task;
+
+        public override void Post(SendOrPostCallback d, object? state)
+        {
+            _work.Enqueue((d, state));
+            _firstPost.TrySetResult();
+        }
+
+        /// <summary>Runs what was posted, and what that posts, until <paramref name="done"/>.</summary>
+        public async Task PumpUntilAsync(Func<bool> done)
+        {
+            var deadline = DateTime.UtcNow.AddSeconds(10);
+            while (!done())
+            {
+                Assert.True(DateTime.UtcNow < deadline, "timed out");
+                var previous = Current;
+                SetSynchronizationContext(this);
+                try
+                {
+                    while (_work.TryDequeue(out var item))
+                    {
+                        item.Callback(item.State);
+                    }
+                }
+                finally
+                {
+                    SetSynchronizationContext(previous);
+                }
+                await Task.Delay(10, TestContext.Current.CancellationToken);
+            }
+        }
+    }
+
+    [Fact]
+    public async Task AProvider_Cancelled_SignsNothingIn_AndSaysNothing()
+    {
+        _providers = OidcProviders;
+        var (viewModel, _) = await LoadedAsync();
+
+        var running = viewModel.SignInWithProviderCommand.ExecuteAsync(viewModel.Providers[0]);
+        await _browser.StateAsync();
+        viewModel.CancelBrowserSignInCommand.Execute(null);
+        await running;
+
+        Assert.Empty(_session.Calls);
+        Assert.Equal("", viewModel.Status);
+        Assert.False(viewModel.IsBrowserSignInRunning);
+        Assert.True(_callbacks.Disposed);
+    }
+
+    [Fact]
+    public async Task AProvider_Refused_SaysWhy()
+    {
+        _providers = OidcProviders;
+        var (viewModel, _) = await LoadedAsync();
+
+        var running = viewModel.SignInWithProviderCommand.ExecuteAsync(viewModel.Providers[0]);
+        string state = await _browser.StateAsync();
+        _callbacks.Deliver($"org.siloserver.silo:/auth/callback?error=not_permitted&state={state}&server=server-1&iss=https%3A%2F%2Fsilo.test");
+        await running;
+
+        Assert.Equal("Your account at the sign-in provider isn't allowed to use this server.", viewModel.Status);
+        Assert.Empty(_session.Calls);
+    }
+
+    [Fact]
+    public async Task AProvider_OnAnUnencryptedServer_WaitsForConsent()
+    {
+        _providers = OidcProviders;
+        var server = await _registry.AddOrUpdateAsync(new Uri("http://nas.local:8090"), "NAS", "server-1", TestContext.Current.CancellationToken);
+        var viewModel = Create();
+        await viewModel.LoadAsync(server.Id, TestContext.Current.CancellationToken);
+
+        await viewModel.SignInWithProviderCommand.ExecuteAsync(viewModel.Providers[0]);
+
+        Assert.Empty(_browser.Opened);
+    }
+
+    [Fact]
+    public async Task SignIn_LocalLoginDisabled_WithProviders_NamesThem()
+    {
+        _providers = OidcProviders.Replace("\"password_login\":false", "\"password_login\":true", StringComparison.Ordinal);
+        var (viewModel, _) = await LoadedAsync();
+        viewModel.Username = "alex";
+        viewModel.Password = "pw";
+        _session.FailWith = new SiloApiException(403, new ApiProblem(ApiProblem.TypeOrigin + ProblemCodes.LocalLoginDisabled, null, 403, null, null, null));
+
+        await viewModel.SignInCommand.ExecuteAsync(null);
+
+        Assert.Equal("Password sign-in is turned off on this server. Sign in with Authentik or Keycloak instead.", viewModel.Status);
         Assert.False(viewModel.IsPasswordSignInAvailable);
     }
 

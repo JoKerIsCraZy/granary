@@ -39,6 +39,8 @@ namespace Granary.Core.Api;
 [JsonSerializable(typeof(RefreshRequest))]
 [JsonSerializable(typeof(RefreshedTokens))]
 [JsonSerializable(typeof(AuthProviderCollection))]
+[JsonSerializable(typeof(OAuthCapabilities))]
+[JsonSerializable(typeof(CompleteOAuthLoginRequest))]
 [JsonSerializable(typeof(DeviceLoginCapability))]
 [JsonSerializable(typeof(StartDeviceLoginRequest))]
 [JsonSerializable(typeof(DeviceLoginStart))]

@@ -997,6 +997,20 @@
       "value": "Hier kann nichts abgespielt werden."
     }
   ],
+  "signIn.withProvider": [
+    {
+      "type": 0,
+      "value": "Mit "
+    },
+    {
+      "type": 1,
+      "value": "provider"
+    },
+    {
+      "type": 0,
+      "value": " anmelden"
+    }
+  ],
   "subtitleSearch.hearingImpaired": [
     {
       "type": 0,
@@ -6895,6 +6909,46 @@
       "value": " anmelden"
     }
   ],
+  "web.auth.login.or": [
+    {
+      "type": 0,
+      "value": "oder"
+    }
+  ],
+  "web.auth.login.passwordDisabledUseProvider": [
+    {
+      "type": 0,
+      "value": "Die Anmeldung mit Passwort ist auf diesem Server deaktiviert. Melde dich stattdessen mit "
+    },
+    {
+      "type": 1,
+      "value": "providers"
+    },
+    {
+      "type": 0,
+      "value": " an."
+    }
+  ],
+  "web.auth.login.passwordExpired": [
+    {
+      "type": 0,
+      "value": "Dein Verzeichnispasswort ist abgelaufen. Ändere es bei deiner Organisation und melde dich dann erneut an."
+    }
+  ],
+  "web.auth.login.providerAlternatives": [
+    {
+      "type": 1,
+      "value": "first"
+    },
+    {
+      "type": 0,
+      "value": " oder "
+    },
+    {
+      "type": 1,
+      "value": "next"
+    }
+  ],
   "web.auth.login.signingIn": [
     {
       "type": 0,
@@ -6911,6 +6965,48 @@
     {
       "type": 0,
       "value": "Dieses Konto ist deaktiviert."
+    }
+  ],
+  "web.auth.oauthFailure.accountRequired": [
+    {
+      "type": 0,
+      "value": "Du hast noch kein Konto auf diesem Server. Bitte die Administration, dich hinzuzufügen."
+    }
+  ],
+  "web.auth.oauthFailure.alreadyLinked": [
+    {
+      "type": 0,
+      "value": "Dieses Konto ist bereits mit dem Anmelde-Anbieter verbunden."
+    }
+  ],
+  "web.auth.oauthFailure.emailInUse": [
+    {
+      "type": 0,
+      "value": "Es gibt bereits ein Konto mit dieser E-Mail-Adresse. Bitte die Administration, es mit dem Anmelde-Anbieter zu verbinden."
+    }
+  ],
+  "web.auth.oauthFailure.fallback": [
+    {
+      "type": 0,
+      "value": "Die Anmeldung über den Anbieter ist fehlgeschlagen. Versuche es erneut."
+    }
+  ],
+  "web.auth.oauthFailure.identityLinkedElsewhere": [
+    {
+      "type": 0,
+      "value": "Dieses Anbieterkonto ist bereits mit einem anderen Konto verbunden."
+    }
+  ],
+  "web.auth.oauthFailure.notPermitted": [
+    {
+      "type": 0,
+      "value": "Dein Konto beim Anmelde-Anbieter darf diesen Server nicht verwenden."
+    }
+  ],
+  "web.auth.oauthFailure.providerUnavailable": [
+    {
+      "type": 0,
+      "value": "Der Anmelde-Anbieter ist gerade nicht erreichbar. Versuche es später erneut."
     }
   ],
   "web.auth.password": [

@@ -989,6 +989,16 @@
       "value": "Aucun élément lisible ici."
     }
   ],
+  "signIn.withProvider": [
+    {
+      "type": 0,
+      "value": "Se connecter avec "
+    },
+    {
+      "type": 1,
+      "value": "provider"
+    }
+  ],
   "subtitleSearch.hearingImpaired": [
     {
       "type": 0,
@@ -7301,6 +7311,46 @@
       "value": "server"
     }
   ],
+  "web.auth.login.or": [
+    {
+      "type": 0,
+      "value": "ou"
+    }
+  ],
+  "web.auth.login.passwordDisabledUseProvider": [
+    {
+      "type": 0,
+      "value": "La connexion par mot de passe est désactivée sur ce serveur. Connectez-vous plutôt avec "
+    },
+    {
+      "type": 1,
+      "value": "providers"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "web.auth.login.passwordExpired": [
+    {
+      "type": 0,
+      "value": "Le mot de passe de votre annuaire a expiré. Modifiez-le auprès de votre organisation, puis reconnectez-vous."
+    }
+  ],
+  "web.auth.login.providerAlternatives": [
+    {
+      "type": 1,
+      "value": "first"
+    },
+    {
+      "type": 0,
+      "value": " ou "
+    },
+    {
+      "type": 1,
+      "value": "next"
+    }
+  ],
   "web.auth.login.signingIn": [
     {
       "type": 0,
@@ -7317,6 +7367,48 @@
     {
       "type": 0,
       "value": "Ce compte est désactivé."
+    }
+  ],
+  "web.auth.oauthFailure.accountRequired": [
+    {
+      "type": 0,
+      "value": "Vous n’avez pas encore de compte sur ce serveur. Demandez à un administrateur de vous ajouter."
+    }
+  ],
+  "web.auth.oauthFailure.alreadyLinked": [
+    {
+      "type": 0,
+      "value": "Ce compte est déjà associé au fournisseur de connexion."
+    }
+  ],
+  "web.auth.oauthFailure.emailInUse": [
+    {
+      "type": 0,
+      "value": "Un compte avec cette adresse e-mail existe déjà. Demandez à un administrateur de l’associer au fournisseur de connexion."
+    }
+  ],
+  "web.auth.oauthFailure.fallback": [
+    {
+      "type": 0,
+      "value": "Échec de la connexion avec le fournisseur. Réessayez."
+    }
+  ],
+  "web.auth.oauthFailure.identityLinkedElsewhere": [
+    {
+      "type": 0,
+      "value": "Ce compte du fournisseur est déjà associé à un autre compte."
+    }
+  ],
+  "web.auth.oauthFailure.notPermitted": [
+    {
+      "type": 0,
+      "value": "Votre compte chez le fournisseur de connexion n’est pas autorisé à utiliser ce serveur."
+    }
+  ],
+  "web.auth.oauthFailure.providerUnavailable": [
+    {
+      "type": 0,
+      "value": "Impossible de joindre le fournisseur de connexion pour le moment. Réessayez plus tard."
     }
   ],
   "web.auth.password": [

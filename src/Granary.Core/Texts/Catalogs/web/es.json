@@ -989,6 +989,16 @@
       "value": "Aquí no hay nada que se pueda reproducir."
     }
   ],
+  "signIn.withProvider": [
+    {
+      "type": 0,
+      "value": "Iniciar sesión con "
+    },
+    {
+      "type": 1,
+      "value": "provider"
+    }
+  ],
   "subtitleSearch.hearingImpaired": [
     {
       "type": 0,
@@ -7281,6 +7291,46 @@
       "value": "server"
     }
   ],
+  "web.auth.login.or": [
+    {
+      "type": 0,
+      "value": "o"
+    }
+  ],
+  "web.auth.login.passwordDisabledUseProvider": [
+    {
+      "type": 0,
+      "value": "El inicio de sesión con contraseña está desactivado en este servidor. Inicia sesión con "
+    },
+    {
+      "type": 1,
+      "value": "providers"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "web.auth.login.passwordExpired": [
+    {
+      "type": 0,
+      "value": "La contraseña de tu directorio expiró. Cámbiala a través de tu organización y vuelve a iniciar sesión."
+    }
+  ],
+  "web.auth.login.providerAlternatives": [
+    {
+      "type": 1,
+      "value": "first"
+    },
+    {
+      "type": 0,
+      "value": " o "
+    },
+    {
+      "type": 1,
+      "value": "next"
+    }
+  ],
   "web.auth.login.signingIn": [
     {
       "type": 0,
@@ -7297,6 +7347,48 @@
     {
       "type": 0,
       "value": "Esta cuenta está desactivada."
+    }
+  ],
+  "web.auth.oauthFailure.accountRequired": [
+    {
+      "type": 0,
+      "value": "Todavía no tienes una cuenta en este servidor. Pide a un administrador que te añada."
+    }
+  ],
+  "web.auth.oauthFailure.alreadyLinked": [
+    {
+      "type": 0,
+      "value": "Esta cuenta ya está conectada al proveedor de inicio de sesión."
+    }
+  ],
+  "web.auth.oauthFailure.emailInUse": [
+    {
+      "type": 0,
+      "value": "Ya existe una cuenta con este correo electrónico. Pide a un administrador que la conecte al proveedor de inicio de sesión."
+    }
+  ],
+  "web.auth.oauthFailure.fallback": [
+    {
+      "type": 0,
+      "value": "No se pudo iniciar sesión con el proveedor. Vuelve a intentarlo."
+    }
+  ],
+  "web.auth.oauthFailure.identityLinkedElsewhere": [
+    {
+      "type": 0,
+      "value": "Esa cuenta del proveedor ya está conectada a otra cuenta."
+    }
+  ],
+  "web.auth.oauthFailure.notPermitted": [
+    {
+      "type": 0,
+      "value": "Tu cuenta del proveedor de inicio de sesión no tiene permiso para usar este servidor."
+    }
+  ],
+  "web.auth.oauthFailure.providerUnavailable": [
+    {
+      "type": 0,
+      "value": "Ahora mismo no se puede conectar con el proveedor de inicio de sesión. Vuelve a intentarlo más tarde."
     }
   ],
   "web.auth.password": [

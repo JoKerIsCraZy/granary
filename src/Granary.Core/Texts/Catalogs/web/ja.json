@@ -989,6 +989,16 @@
       "value": "再生できる項目がありません。"
     }
   ],
+  "signIn.withProvider": [
+    {
+      "type": 1,
+      "value": "provider"
+    },
+    {
+      "type": 0,
+      "value": "でサインイン"
+    }
+  ],
   "subtitleSearch.hearingImpaired": [
     {
       "type": 0,
@@ -6465,6 +6475,46 @@
       "value": "にサインイン"
     }
   ],
+  "web.auth.login.or": [
+    {
+      "type": 0,
+      "value": "または"
+    }
+  ],
+  "web.auth.login.passwordDisabledUseProvider": [
+    {
+      "type": 0,
+      "value": "このサーバーではパスワードによるサインインがオフになっています。代わりに"
+    },
+    {
+      "type": 1,
+      "value": "providers"
+    },
+    {
+      "type": 0,
+      "value": "でサインインしてください。"
+    }
+  ],
+  "web.auth.login.passwordExpired": [
+    {
+      "type": 0,
+      "value": "ディレクトリのパスワードの有効期限が切れています。組織でパスワードを変更してから、もう一度サインインしてください。"
+    }
+  ],
+  "web.auth.login.providerAlternatives": [
+    {
+      "type": 1,
+      "value": "first"
+    },
+    {
+      "type": 0,
+      "value": "または"
+    },
+    {
+      "type": 1,
+      "value": "next"
+    }
+  ],
   "web.auth.login.signingIn": [
     {
       "type": 0,
@@ -6481,6 +6531,48 @@
     {
       "type": 0,
       "value": "このアカウントは無効になっています。"
+    }
+  ],
+  "web.auth.oauthFailure.accountRequired": [
+    {
+      "type": 0,
+      "value": "このサーバーにはまだアカウントがありません。管理者に追加を依頼してください。"
+    }
+  ],
+  "web.auth.oauthFailure.alreadyLinked": [
+    {
+      "type": 0,
+      "value": "このアカウントはすでにサインインプロバイダーと連携されています。"
+    }
+  ],
+  "web.auth.oauthFailure.emailInUse": [
+    {
+      "type": 0,
+      "value": "このメールアドレスのアカウントはすでに存在します。サインインプロバイダーとの連携を管理者に依頼してください。"
+    }
+  ],
+  "web.auth.oauthFailure.fallback": [
+    {
+      "type": 0,
+      "value": "プロバイダーでのサインインに失敗しました。もう一度お試しください。"
+    }
+  ],
+  "web.auth.oauthFailure.identityLinkedElsewhere": [
+    {
+      "type": 0,
+      "value": "そのプロバイダーのアカウントはすでに別のアカウントと連携されています。"
+    }
+  ],
+  "web.auth.oauthFailure.notPermitted": [
+    {
+      "type": 0,
+      "value": "サインインプロバイダーのアカウントには、このサーバーの使用が許可されていません。"
+    }
+  ],
+  "web.auth.oauthFailure.providerUnavailable": [
+    {
+      "type": 0,
+      "value": "現在サインインプロバイダーに接続できません。後でもう一度お試しください。"
     }
   ],
   "web.auth.password": [
