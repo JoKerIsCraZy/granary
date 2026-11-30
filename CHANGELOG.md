@@ -6,6 +6,8 @@ release's section is what its update says it changes (docs/release.md).
 
 ## [Unreleased]
 
+## [0.6.2] - 2026-11-30
+
 ### Added
 
 - **Sign in with your server's sign-in provider** (such as Authentik or Keycloak): the sign-in screen shows a "Sign in
