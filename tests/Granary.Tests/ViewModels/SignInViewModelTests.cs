@@ -204,7 +204,8 @@ public sealed class SignInViewModelTests
                 SetSynchronizationContext(this);
                 try
                 {
-                    while (_work.TryDequeue(out var item))
+                    // The condition is asked before each item: one posted while draining must not run past it.
+                    while (!done() && _work.TryDequeue(out var item))
                     {
                         item.Callback(item.State);
                     }
