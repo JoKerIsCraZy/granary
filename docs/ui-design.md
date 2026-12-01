@@ -298,7 +298,8 @@ View models build `MediaCard`s with the texts already worded; the controls only 
   left loses its header. A library added since the order was set comes after the ordered ones. The icon-only rail of a detail page shows every entry, as the web's rail does, since
   it has no headers to open them by: the headers become the web's short dividers (20 × 1 px, `#2E2E35`), centred in the
   headers' 40 px, so every entry keeps its height when the rail opens. A mouse resting on the rail for 150 ms opens it
-  over the page, which keeps its width, and leaving it closes it again; the pointer is still on the entry it rested on. The sidebar has
+  over the page, which keeps its width, and leaving it closes it again; the pointer is still on the entry it rested on,
+  as long as the sections above it are open (a folded section's entries show in the rail only, so those below move up). The sidebar has
   no back arrow, as on the web: a page opened from another (a title, a row in full, a collection, the servers) has the
   web's PageBack, a 36 px glass disc with a chevron at its top left; the sidebar's own pages have none, and neither
   has a Watch Party room, whose way out is Leave. Back (Alt+Left, the mouse's back button) still leads from them to
