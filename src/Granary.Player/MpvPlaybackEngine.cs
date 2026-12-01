@@ -28,6 +28,7 @@ public sealed partial class MpvPlaybackEngine : IPlaybackEngine, ICompositionVid
     private readonly MpvEngineOptions _options;
     private readonly IPlaybackDevicePreferences? _device;
     private readonly TrailingThrottle _bufferedReads;
+    private readonly TimeProvider _time;
     private readonly object _gate = new();
     private PlaybackSnapshot _current = PlaybackSnapshot.Idle;
     private TimeSpan? _lastReportedPosition;
@@ -74,7 +75,8 @@ public sealed partial class MpvPlaybackEngine : IPlaybackEngine, ICompositionVid
         _readConfig = readConfig;
         _status = status ?? new MpvConfigStatus();
         _outputSize = options.InitialOutputSize;
-        _bufferedReads = new TrailingThrottle(BufferedThrottle, time ?? TimeProvider.System, ReadBuffered,
+        _time = time ?? TimeProvider.System;
+        _bufferedReads = new TrailingThrottle(BufferedThrottle, _time, ReadBuffered,
             ex => _logger.LogError(ex, "Reporting what mpv's cache holds failed"));
         _core = MpvOwnOptions.Core(options.VideoOutput, _outputSize);
         // A restart without the file (FailClosed) waits until the engine is made.
@@ -540,6 +542,11 @@ public sealed partial class MpvPlaybackEngine : IPlaybackEngine, ICompositionVid
         {
             RefreshSwapChain();
         }
+        if (eventId is LibMpv.EventVideoReconfig or LibMpv.EventPlaybackRestart)
+        {
+            // Its notices name only a change of value: from one HDR title to the next there may be none.
+            FollowHdrTitle();
+        }
         if (PlayingLoad is not { } loadId)
         {
             return;
@@ -675,6 +682,12 @@ public sealed partial class MpvPlaybackEngine : IPlaybackEngine, ICompositionVid
                 break;
             case VideoTrackProperty:
                 FollowVideoTrack();
+                break;
+            case TitleGammaProperty or TitleMatrixProperty:
+                FollowHdrTitle();
+                break;
+            case TargetGammaProperty:
+                FollowHdrTarget(value);
                 break;
         }
     }
@@ -821,6 +834,12 @@ public sealed partial class MpvPlaybackEngine : IPlaybackEngine, ICompositionVid
     {
         // First: a read waiting on its timer must not reach mpv once it is gone.
         _bufferedReads.Dispose();
+        lock (_hdrGate)
+        {
+            _hdrClosed = true;
+            _hdrCheck?.Dispose();
+            _hdrCheck = null;
+        }
         lock (_restartGate)
         {
             _disposed = true;

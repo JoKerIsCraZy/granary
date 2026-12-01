@@ -40,6 +40,10 @@ public sealed partial class MpvPlaybackEngine
         (CacheStateProperty, LibMpv.FormatNone),
         // Only that the tracks or their choice changed: whether a picture plays is read then (FollowVideoTrack).
         (VideoTrackProperty, LibMpv.FormatNone),
+        // The title's colour and what mpv renders into the swap chain, for HDR output; as text, so only a change is told.
+        (TitleGammaProperty, LibMpv.FormatString),
+        (TitleMatrixProperty, LibMpv.FormatString),
+        (TargetGammaProperty, LibMpv.FormatString),
     ];
 
     private readonly IReadOnlyList<KeyValuePair<string, string>> _core;
@@ -102,6 +106,7 @@ public sealed partial class MpvPlaybackEngine
     {
         var all = _core.Concat(MpvOwnOptions.Guarded(_options.VideoOutput)).ToList();
         var names = all.Select(o => o.Key).Append(MpvOwnOptions.OperationMode).Concat(MpvOwnOptions.Refused.Keys).Concat(MpvReadAhead.Names)
+            .Concat(HdrOutput.Names)
             .ToHashSet();
         MpvConfigScan scan;
         try
@@ -157,6 +162,7 @@ public sealed partial class MpvPlaybackEngine
         {
             _logger.LogInformation("mpv.conf sets {Options}; Granary's read-ahead buffer leaves them to it", string.Join(", ", _fileReadAhead.Order()));
         }
+        NoteFileHdr(entries);
         return true;
     }
 
@@ -188,6 +194,7 @@ public sealed partial class MpvPlaybackEngine
         _kept = null;
         _perFile = [];
         _fileReadAhead = NoReadAhead;
+        _fileHdr = NoHdrOptions;
         _setBacks = [];
         _mpv = new MpvClient(_logger);
         _mpv.PropertyChanged += OnPropertyChanged;

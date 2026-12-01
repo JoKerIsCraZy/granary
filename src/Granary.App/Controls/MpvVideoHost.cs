@@ -1,7 +1,10 @@
 using System.Runtime.InteropServices;
 using Granary.App.Interop;
+using Granary.App.Services;
 using Granary.Player;
 using Granary.Player.Interop;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
@@ -14,6 +17,7 @@ namespace Granary.App.Controls;
 /// which is why Granary uses composition mode instead of a child window (spike/README.md).
 /// After a jump in size (the player minimized to its bar or brought back, full screen) the picture hides until mpv has
 /// presented at the new size, so the panel never shows the old picture's corner (<see cref="CompositionResizeGate"/>).
+/// It tells the engine whether the window's monitor is in HDR (<see cref="DisplayColorWatcher"/>), for HDR output.
 /// </summary>
 public sealed partial class MpvVideoHost : UserControl
 {
@@ -25,6 +29,7 @@ public sealed partial class MpvVideoHost : UserControl
     private PixelSize? _pendingResize;
     private int _resizeTurn;
     private bool _isWatchingFrames;
+    private DisplayColorWatcher? _displayColor;
 
     public MpvVideoHost()
     {
@@ -67,10 +72,13 @@ public sealed partial class MpvVideoHost : UserControl
         _output.SwapChainChanged += OnSwapChainChanged;
         ReportSize();
         Attach();
+        WatchDisplayColor();
     }
 
     private void Disconnect()
     {
+        _displayColor?.Dispose();
+        _displayColor = null;
         StopWatchingFrames();
         _resizeGate.Reset();
         _pendingResize = null;
@@ -85,6 +93,21 @@ public sealed partial class MpvVideoHost : UserControl
             SwapChainPanelNative.SetSwapChain(_panel, 0);
             _attached = 0;
         }
+    }
+
+    // The monitor of the window the panel is in; the engine keeps the last one while no player shows.
+    private void WatchDisplayColor()
+    {
+        _displayColor?.Dispose();
+        _displayColor = null;
+        var logger = App.Services.GetRequiredService<ILogger<DisplayColorWatcher>>();
+        if (XamlRoot?.ContentIslandEnvironment is not { } environment)
+        {
+            logger.LogWarning("The player's window is not known yet; its monitor counts as SDR");
+            return;
+        }
+        var output = _output;
+        _displayColor = new DisplayColorWatcher(environment.AppWindowId, display => output?.SetDisplayColor(display), logger);
     }
 
     private void OnSwapChainChanged(object? sender, EventArgs e) => DispatcherQueue.TryEnqueue(Attach);

@@ -152,6 +152,8 @@ public sealed partial class MpvPlaybackEngine
             ? []
             : MpvReadAhead.Options(_device?.ReadAhead ?? ReadAheadBuffer.Default, _fileReadAhead);
         string perFileOptions = string.Join(",", PerFileOptions(source).Concat(MpvOwnOptions.PerFile(readAhead)).Concat(_perFile));
+        // While the file before still counts as such, so none of its notices can make the new title HDR.
+        ForgetHdrTitle();
         lock (_gate)
         {
             if (_activeLoad != loadId)
@@ -298,7 +300,7 @@ public sealed partial class MpvPlaybackEngine
     private bool ReplaceMpv(Action start, string purpose)
     {
         var before = _mpv;
-        var (own, kept, perFile, fileReadAhead) = (_own, _kept, _perFile, _fileReadAhead);
+        var (own, kept, perFile, fileReadAhead, fileHdr) = (_own, _kept, _perFile, _fileReadAhead, _fileHdr);
         MpvConfigState status;
         bool stopped;
         lock (_gate)
@@ -322,7 +324,7 @@ public sealed partial class MpvPlaybackEngine
                 Close(_mpv);
             }
             _mpv = before;
-            (_own, _kept, _perFile, _fileReadAhead) = (own, kept, perFile, fileReadAhead);
+            (_own, _kept, _perFile, _fileReadAhead, _fileHdr) = (own, kept, perFile, fileReadAhead, fileHdr);
             Attach(before);
             // What changed meanwhile went to the new mpv.
             RestoreGlobals();
@@ -337,6 +339,7 @@ public sealed partial class MpvPlaybackEngine
         // it. The new one comes with the next read; should it have the old one's address, it still counts as new.
         _swapChain = 0;
         before.Dispose();
+        RestartHdr();
         return true;
     }
 

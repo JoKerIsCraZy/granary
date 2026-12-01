@@ -6,6 +6,12 @@ release's section is what its update says it changes (docs/release.md).
 
 ## [Unreleased]
 
+### Added
+
+- **HDR output:** with Windows HDR on for your monitor, HDR10, HLG and Dolby Vision titles play in HDR at your monitor's
+  peak brightness instead of being toned down to SDR. SDR titles, and monitors without HDR, look as before. Moving the
+  window to another monitor, or turning HDR on or off while a title plays, switches along.
+
 ### Fixed
 
 - **The sidebar's entries keep their place** when the icon-only sidebar opens under the pointer, so the pointer stays on
