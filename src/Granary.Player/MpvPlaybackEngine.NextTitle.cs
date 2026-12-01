@@ -309,6 +309,7 @@ public sealed partial class MpvPlaybackEngine
             stopped = _stoppedThisRun;
         }
         Detach(before);
+        HoldHdr();
         try
         {
             start();
@@ -328,6 +329,7 @@ public sealed partial class MpvPlaybackEngine
             Attach(before);
             // What changed meanwhile went to the new mpv.
             RestoreGlobals();
+            ReleaseHdr();
             lock (_gate)
             {
                 _stoppedThisRun = stopped;

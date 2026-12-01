@@ -39,6 +39,9 @@ public sealed partial class MpvPlaybackEngine
     // Under _hdrGate: the engine is disposed, and no check starts any more.
     private bool _hdrClosed;
 
+    // Under _hdrGate: a new mpv is starting (HoldHdr).
+    private bool _hdrHeld;
+
     /// <summary>
     /// The monitor the player's window is on now; on the UI thread, at the start and whenever Windows reports a change (HDR
     /// turned on or off, the window on another monitor).
@@ -91,11 +94,37 @@ public sealed partial class MpvPlaybackEngine
         }
     }
 
+    // Under _restartGate, before a new mpv starts: until it runs, or the one before is back, HDR options wait, so none
+    // reaches the new mpv that Granary would then not know it set (a monitor change meanwhile, say).
+    private void HoldHdr()
+    {
+        lock (_hdrGate)
+        {
+            _hdrHeld = true;
+            _hdrCheck?.Change(Timeout.InfiniteTimeSpan, Timeout.InfiniteTimeSpan);
+        }
+    }
+
+    // Under _restartGate: the new mpv did not start, and the one before, with the options Granary set in it, plays on.
+    private void ReleaseHdr()
+    {
+        lock (_hdrGate)
+        {
+            _hdrHeld = false;
+            ApplyHdr();
+            if (_hdrOn && !_hdrConfirmed)
+            {
+                ScheduleHdrCheck();
+            }
+        }
+    }
+
     // Under _restartGate, once a new mpv runs: it has mpv's defaults, and the title of the one before is gone.
     private void RestartHdr()
     {
         lock (_hdrGate)
         {
+            _hdrHeld = false;
             _hdrSet.Clear();
             _hdrTitle = false;
             _hdrRefused = false;
@@ -109,6 +138,10 @@ public sealed partial class MpvPlaybackEngine
     // Under _hdrGate: mpv gets the options for the monitor and title now. An option mpv does not take turns HDR off.
     private void ApplyHdr()
     {
+        if (_hdrHeld)
+        {
+            return;
+        }
         bool on = HdrOutput.IsOn(_display, _hdrTitle, _fileHdr) && !_hdrRefused;
         foreach (var (name, value) in HdrOutput.Options(on, _display, _fileHdr))
         {
@@ -166,7 +199,7 @@ public sealed partial class MpvPlaybackEngine
         }
         lock (_hdrGate)
         {
-            if (_hdrOn && !_hdrConfirmed)
+            if (_hdrOn && !_hdrConfirmed && !_hdrHeld)
             {
                 ConfirmHdr();
             }
@@ -180,12 +213,14 @@ public sealed partial class MpvPlaybackEngine
         {
             lock (_hdrGate)
             {
-                if (!_hdrOn || _hdrConfirmed || _hdrClosed)
+                if (!_hdrOn || _hdrConfirmed || _hdrClosed || _hdrHeld)
                 {
                     return;
                 }
+                // Idle first: a target read after it is at least as new as the state it is judged by.
+                bool idle = _mpv.GetString("core-idle") != "no";
                 string? target = _mpv.GetString(TargetGammaProperty);
-                switch (HdrOutput.Check(target, idle: _mpv.GetString("core-idle") != "no"))
+                switch (HdrOutput.Check(target, idle))
                 {
                     case HdrCheck.Confirmed:
                         ConfirmHdr();

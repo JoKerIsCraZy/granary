@@ -109,7 +109,8 @@ monitor's peak. Everything else plays exactly as before.
   of the app. mpv takes both options while it plays, from the next frame (`update_options`), paused too. Each title starts
   from `auto` before `loadfile`, so an SDR title after an HDR one never draws under the HDR one's peak. An HDR title can
   show its first picture or two in SDR before mpv names its colour. A new mpv (a changed mpv.conf, FailClosed) starts from
-  `auto` too.
+  `auto` too. While it starts, HDR options wait (`HoldHdr`): a monitor change then reaches it only after the start, or the
+  mpv before if the start fails, so no option is left in it that Granary does not know it set.
 - **The peak** is the monitor's `MaxLuminanceInNits`, rounded and capped at mpv's 10000. A peak of 203 nits (libplacebo's
   SDR white) or less, or none, leaves `target-peak` at `auto`: mpv then passes the title's own metadata, and the monitor
   tone-maps.

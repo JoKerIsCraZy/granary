@@ -242,6 +242,25 @@ public sealed class MpvHdrOutputTests : IDisposable
         await Until(() => Hdr(engine) == "yes / 1000", () => Hdr(engine));
     }
 
+    // A monitor change while a new mpv starts must not leave HDR options in it that Granary no longer knows it set.
+    [Fact]
+    public async Task AMonitorChangeWhileANewMpvStarts_LeavesNoHdrOptionsInIt()
+    {
+        using var engine = CreateEngine("deband=yes\n");
+        engine.SetDisplayColor(HdrMonitor);
+        await Plays(engine, HdrTitle, "pq");
+        await Until(() => Hdr(engine) == "yes / 1000", () => Hdr(engine));
+        engine.AfterNewMpvStarted = () => engine.SetDisplayColor(new DisplayColor(IsHdr: true, MaxLuminanceNits: 600));
+
+        File.WriteAllText(Path.Combine(_directory, MpvConfigFolder.ConfigFileName), "deband=no\n");
+        await Loads(engine);
+
+        Assert.True(Logged("mpv.conf changed since mpv read it"), _logs.All);
+        Assert.Equal("auto / auto", Hdr(engine));
+        await Plays(engine, HdrTitle, "pq");
+        await Until(() => Hdr(engine) == "yes / 600", () => Hdr(engine));
+    }
+
     [Fact]
     public async Task AMpvConfThatSetsTheOutputsTransfer_HasHdrOutputLeftToIt()
     {
