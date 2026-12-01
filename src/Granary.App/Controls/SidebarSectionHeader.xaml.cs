@@ -27,9 +27,10 @@ public sealed partial class SidebarSectionHeader : UserControl
     public static readonly DependencyProperty CommandParameterProperty =
         DependencyProperty.Register(nameof(CommandParameter), typeof(object), typeof(SidebarSectionHeader), new PropertyMetadata(null));
 
-    // The open pane's header is as tall as the web's label with its gap; the rail's divider takes less.
+    // The open pane's header is as tall as the web's label with its gap. The rail's divider takes as much, so an entry
+    // stays where it is when the rail opens under a resting pointer: the pointer is still on the entry it was on.
     private const double OpenHeight = 40;
-    private const double CompactHeight = 24;
+    private const double CompactHeight = OpenHeight;
 
     // Segoe Fluent Icons' ChevronDown and ChevronRight.
     private const string OpenGlyph = "";
