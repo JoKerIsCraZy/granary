@@ -37,7 +37,7 @@
             <SolidColorBrush x:Key="NavigationViewDefaultPaneBackground" Color="#FF0E0E10" />
             <SolidColorBrush x:Key="NavigationViewExpandedPaneBackground" Color="#FF0E0E10" />
             <SolidColorBrush x:Key="NavigationViewContentBackground" Color="#FF0E0E10" />
-            <SolidColorBrush x:Key="NavigationViewContentGridBorderBrush" Color="#B3242428" />
+            <SolidColorBrush x:Key="NavigationViewContentGridBorderBrush" Color="#FF1D1D21" />
             <SolidColorBrush x:Key="NavigationViewItemBackgroundSelected" Color="#E61F1F23" />
             <SolidColorBrush x:Key="NavigationViewItemBackgroundSelectedPointerOver" Color="#FF1C1C20" />
             <SolidColorBrush x:Key="NavigationViewItemBackgroundPointerOver" Color="#801F1F23" />
@@ -72,7 +72,7 @@
             <SolidColorBrush x:Key="NavigationViewDefaultPaneBackground" Color="#FF0E0E10" />
             <SolidColorBrush x:Key="NavigationViewExpandedPaneBackground" Color="#FF0E0E10" />
             <SolidColorBrush x:Key="NavigationViewContentBackground" Color="#FF0E0E10" />
-            <SolidColorBrush x:Key="NavigationViewContentGridBorderBrush" Color="#B3242428" />
+            <SolidColorBrush x:Key="NavigationViewContentGridBorderBrush" Color="#FF1D1D21" />
             <SolidColorBrush x:Key="NavigationViewItemBackgroundSelected" Color="#E61F1F23" />
             <SolidColorBrush x:Key="NavigationViewItemBackgroundSelectedPointerOver" Color="#FF1C1C20" />
             <SolidColorBrush x:Key="NavigationViewItemBackgroundPointerOver" Color="#801F1F23" />
@@ -90,10 +90,17 @@
     -->
     <Thickness x:Key="NavigationViewMinimalContentGridBorderThickness">0</Thickness>
     <!--
-        Beside the sidebar the content's edge runs along its top and left with a rounded corner between them, the sidebar
-        filling the space around it; the title bar draws no line of its own then (MainWindow.SetPaneVisible).
+        Beside the sidebar the content's edge runs down its left and rounds off into the top, with no line along the top: a
+        picture at the top of a page (a title's hero) runs up to the title bar unbroken. The edge's colour is opaque (the
+        border brush as it looks over the background), so a picture under it does not tint it. The title bar draws no line
+        of its own then (MainWindow.SetPaneVisible).
     -->
-    <Thickness x:Key="NavigationViewContentGridBorderThickness">1,1,0,0</Thickness>
+    <Thickness x:Key="NavigationViewContentGridBorderThickness">1,0,0,0</Thickness>
+    <!--
+        The rail opened over the page (a title's page) draws WinUI's border round the pane; like the page's edge it keeps
+        only its side towards the page, with the rounded top corner, and no line along the top under the title bar.
+    -->
+    <Thickness x:Key="NavigationViewBorderThickness">0,0,1,0</Thickness>
     <CornerRadius x:Key="NavigationViewContentGridCornerRadius">12,0,0,0</CornerRadius>
 
     <!-- Palette -->

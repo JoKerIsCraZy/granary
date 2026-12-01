@@ -226,8 +226,10 @@ View models build `MediaCard`s with the texts already worded; the controls only 
 
 ## Layout
 
-- Beside the sidebar the page's edge runs along its top and left with a 12 px rounded corner, the sidebar's colour filling
-  around it; the title bar draws its own line across only where no sidebar shows.
+- Beside the sidebar the page's edge runs down its left and rounds off into the top with a 12 px corner, the sidebar's
+  colour filling around it; no line runs along the top, so a title's picture reaches the title bar unbroken. The edge is
+  opaque (#1D1D21, the border colour as it looks on the background), so a picture under it does not tint it. The title
+  bar draws its own line across only where no sidebar shows.
 - Sidebar (260 px): the server's wordmark at 112 x 48 px (`wordmark_url`, as the web's `SiloBrand`), else or with Server logo off its name,
   which opens Home on a click and fades a little under the mouse, as the web's sidebar logo links home (for the mouse only:
   keys, a remote and a controller have Home's entry). The rail (a title's, a person's or a box set's page) shows the
@@ -294,8 +296,10 @@ View models build `MediaCard`s with the texts already worded; the controls only 
   `nav.primary_menu` is shared with the Mac app and knows neither Requests nor the profile's lists). Home, Search,
   Settings and the profile always show; a hidden entry still shows while its page is on screen, and a section with nothing
   left loses its header. A library added since the order was set comes after the ordered ones. The icon-only rail of a detail page shows every entry, as the web's rail does, since
-  it has no headers to open them by: the headers become the web's short dividers (20 × 1 px, `#2E2E35`). A mouse resting
-  on the rail for 150 ms opens it over the page, which keeps its width, and leaving it closes it again. The sidebar has
+  it has no headers to open them by: the headers become the web's short dividers (20 × 1 px, `#2E2E35`), centred in the
+  headers' 40 px, so every entry keeps its height when the rail opens. A mouse resting on the rail for 150 ms opens it
+  over the page, which keeps its width, and leaving it closes it again; the pointer is still on the entry it rested on,
+  as long as the sections above it are open (a folded section's entries show in the rail only, so those below move up). The sidebar has
   no back arrow, as on the web: a page opened from another (a title, a row in full, a collection, the servers) has the
   web's PageBack, a 36 px glass disc with a chevron at its top left; the sidebar's own pages have none, and neither
   has a Watch Party room, whose way out is Leave. Back (Alt+Left, the mouse's back button) still leads from them to
