@@ -76,15 +76,59 @@ after its buffer took that size, or has presented nothing for 100 ms since (paus
 at the latest (`CompositionResizeGate`, which reads the buffer size and the present count from DXGI).
 Small steps, as while the window's edge is dragged, are passed on at once and keep the picture.
 
-Because there is no window, mpv cannot query the monitor: the app must pass HDR target settings and
-the display refresh rate itself (Phase 3). Until it does, the output is SDR, and mpv tone-maps HDR and
-Dolby Vision originals onto it. Where the GPU decodes the codec of the title's HDR files at 10 bits, Granary claims
+Because there is no window, mpv cannot query the monitor: Granary tells it whether the monitor is in HDR (HDR output,
+below). On an SDR monitor, and for SDR titles, the output is SDR, and mpv tone-maps HDR and Dolby Vision originals onto it.
+Where the GPU decodes the codec of the title's HDR files at 10 bits, Granary claims
 that on direct play (`client_managed_dynamic_range_v1`, docs/api-contract.md 13.2), so the server sends HDR files
 as they are instead of tone-mapping them in a transcode. `PlaybackStarter` builds the report for the files a start
 may get, again when the viewer switches files in the player and after the server was reinstalled. Where the server
 takes software decoders (`software_video_decode_v1`), the report attests the decoders at `platform_attested`: the GPU's
 D3D11VA codecs with their probed bit depths and FFmpeg's from the pinned libmpv build (`PlaybackReportBuilder.Decoders`),
 so servers that trust only probed evidence with Matroska still play MKV files directly.
+
+### HDR output
+
+An HDR title (HDR10, HLG, Dolby Vision) on a monitor with Windows HDR ("Use HDR") on is output as HDR: PQ/BT.2020 with the
+monitor's peak. Everything else plays exactly as before.
+
+- **Who switches the swap chain.** mpv makes the composition swap chain itself, and gpu-next hands it to libplacebo
+  (mpv's `video/out/gpu_next/context.c`). Granary never makes or changes it. In composition mode mpv's d3d11 context
+  reports no target colour space (`video/out/d3d11/context.c`, `d3d11_target_color_space`), so `target-colorspace-hint=auto`
+  gives no hint, and libplacebo keeps the swap chain in sRGB. With `target-colorspace-hint=yes`, mpv hints the title's
+  colour space (`video/out/vo_gpu_next.c`, "Assume HDR is supported"). libplacebo then sets the swap chain's colour space
+  with `SetColorSpace1(DXGI_COLOR_SPACE_RGB_FULL_G2084_NONE_P2020)` and `SetHDRMetaData` (libplacebo's
+  `src/d3d11/swapchain.c`). Its buffers are `R10G10B10A2` in SDR already, so the format stays; libplacebo would change it
+  with `ResizeBuffers` at the same size. Turned off again, the hint is sRGB's, and the swap chain goes back. None of this
+  makes a new swap chain or a new video output. mpv's own resizes keep the format (`ResizeBuffers` with
+  `DXGI_FORMAT_UNKNOWN`), and `CompositionResizeGate` reads only the size and the present count.
+- **Per title.** Granary sets `target-colorspace-hint=yes` and `target-peak=<monitor peak>` only while an HDR title plays
+  on a monitor in HDR (`HdrOutput`). Otherwise both stay at mpv's `auto`, today's output. A title is HDR when mpv decodes it
+  as PQ or HLG, or as Dolby Vision (`video-params/gamma`, `video-params/colormatrix`). SDR titles never switch:
+  `target-peak` on one would have libplacebo take the SDR target for a bright display and dim the picture
+  (`pl_color_space_is_hdr`). They stay in the sRGB swap chain, which Windows composes at its SDR white level, like the rest
+  of the app. mpv takes both options while it plays, from the next frame (`update_options`), paused too. Each title starts
+  from `auto` before `loadfile`, so an SDR title after an HDR one never draws under the HDR one's peak. An HDR title can
+  show its first picture or two in SDR before mpv names its colour. A new mpv (a changed mpv.conf, FailClosed) starts from
+  `auto` too. While it starts, HDR options wait (`HoldHdr`): a monitor change then reaches it only after the start, or the
+  mpv before if the start fails, so no option is left in it that Granary does not know it set.
+- **The peak** is the monitor's `MaxLuminanceInNits`, rounded and capped at mpv's 10000. A peak of 203 nits (libplacebo's
+  SDR white) or less, or none, leaves `target-peak` at `auto`: mpv then passes the title's own metadata, and the monitor
+  tone-maps.
+- **The monitor.** `MpvVideoHost` watches the window's monitor (`DisplayColorWatcher`) with the Windows App SDK's
+  `DisplayInformation.CreateForWindowId` and `GetAdvancedColorInfo()` (`CurrentAdvancedColorKind == HighDynamicRange`,
+  `MaxLuminanceInNits`). It reads them again on `AdvancedColorInfoChanged` (HDR turned on or off, another monitor) and when
+  the window moves, and passes them to the engine (`ICompositionVideoOutput.SetDisplayColor`). If Windows cannot say, the
+  monitor counts as SDR. The engine logs the monitor (`The player's monitor: HDR on, peak 1000 nits`).
+- **Read back.** After each switch on, the engine reads what mpv renders (`video-target-params/gamma`). PQ logs
+  `HDR output: on, peak … nits`. A picture drawn while playing that is not PQ means the swap chain did not take HDR (no PQ
+  support on the driver, a failed `ResizeBuffers`). Both options then go back to `auto`, the log says so, and the title
+  plays in SDR, until the monitor or the title changes. Nothing drawn yet, or paused, is looked at again after 3 s.
+- **Subtitles on an HDR title** are drawn at mpv's reference white (203 nits), not at Windows' SDR white level, because
+  mpv cannot read it without a window.
+- **Tests** (`MpvHdrOutputTests`) play libavfilter's test picture tagged PQ/BT.2020 (`av://lavfi:testsrc2,…,setparams=…`)
+  with the real libmpv. One test renders into mpv's real composition swap chain, which is shown nowhere: it becomes
+  `R10G10B10A2` with a PQ target and goes back when the monitor leaves HDR. On an adapter whose swap chain refuses PQ, the
+  test skips itself.
 
 ## Your own mpv.conf
 
@@ -205,6 +249,14 @@ viewer's mpv.conf wins: any of the four it names, at the top, in a profile or in
 left out for the whole run of that mpv, and the log says so once. One that sets `cache` (`cache=no` keeps memory and
 delay low) has all four left to it. A profile counts though it may never apply. A file on this PC (a download, `--play`) gets none of
 them: mpv does not cache a local file by default, and the seek bar shows no cache for one.
+
+**HDR output** (`HdrOutput`; Video, "HDR output"). Not one of Granary's kept options either, and found the same way: at
+the top, in a profile or in an include. A file that names `target-colorspace-hint`, `target-trc`, `target-prim`,
+`d3d11-output-csp` or `d3d11-output-format` has HDR output left to it as a whole: Granary turning the hint on beside the
+file's transfer, say, could make an SDR target with an HDR peak. A file that names only `target-peak` keeps its peak, and
+Granary still turns the hint on and off per title. Tone mapping (`tone-mapping`, `hdr-compute-peak`, `target-contrast`,
+`hdr-reference-white`, `target-colorspace-hint-mode`, …) is the file's in any case. The log says once per start what the
+file takes over (`mpv.conf sets target-trc; Granary leaves HDR output to it`).
 
 **The log** says once per start which file mpv read (`mpv started with …`), names the options of Granary's that the file
 sets (`mpv.conf sets vo; Granary keeps its own`, read from the file and its includes by mpv's rules for option names),

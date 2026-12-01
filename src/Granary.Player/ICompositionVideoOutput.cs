@@ -13,4 +13,7 @@ public interface ICompositionVideoOutput
     event EventHandler? SwapChainChanged;
 
     void Resize(int widthPixels, int heightPixels);
+
+    /// <summary>The monitor the host's window is on, for HDR output; again whenever Windows reports a change.</summary>
+    void SetDisplayColor(DisplayColor display);
 }
