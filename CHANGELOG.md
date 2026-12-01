@@ -10,8 +10,8 @@ release's section is what its update says it changes (docs/release.md).
 
 - **The sidebar's entries keep their place** when the icon-only sidebar opens under the pointer, so the pointer stays on
   the entry it was on.
-- **No line along the top of the page beside the sidebar:** a title's picture runs up to the title bar, and the page's
-  rounded corner no longer takes on the picture's colour.
+- **No line along the top of the page beside the sidebar,** nor along the top of the icon-only sidebar when it opens: a
+  title's picture runs up to the title bar, and the page's rounded corner no longer takes on the picture's colour.
 
 ## [0.6.2] - 2026-11-30
 

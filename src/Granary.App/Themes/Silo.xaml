@@ -96,6 +96,11 @@
         of its own then (MainWindow.SetPaneVisible).
     -->
     <Thickness x:Key="NavigationViewContentGridBorderThickness">1,0,0,0</Thickness>
+    <!--
+        The rail opened over the page (a title's page) draws WinUI's border round the pane; like the page's edge it keeps
+        only its side towards the page, with the rounded top corner, and no line along the top under the title bar.
+    -->
+    <Thickness x:Key="NavigationViewBorderThickness">0,0,1,0</Thickness>
     <CornerRadius x:Key="NavigationViewContentGridCornerRadius">12,0,0,0</CornerRadius>
 
     <!-- Palette -->
