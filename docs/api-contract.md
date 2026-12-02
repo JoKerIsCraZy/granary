@@ -1738,9 +1738,10 @@ reopen, withdraw) and the administrators' queue (`/api/v2/admin/issues…`, trac
   turned off `409 capability_disabled`: both hide the feature. Granary keeps the answer five minutes per server and
   profile, as the web's query does, and reads it again on every opening of the dialog, which cannot send until that
   read is in.
-- `POST /api/v2/issues` as the profile the dialog was opened for → 201 with the report:
+- `POST /api/v2/issues` as the profile the dialog was opened for, with
   `{ "submission_id", "target": { "kind": "movie"|"series"|"season"|"episode", "content_id" }, "category",
-  "description"?, "media_file_id"? }`. `submission_id` is a new UUID per report and stays the same when the same
+  "description"?, "media_file_id"? }` → 201 with the report the server made; Granary reads its `id`, `issue_id`,
+  `status` and `category`. `submission_id` is a new UUID per report and stays the same when the same
   report is sent again after a failure (the server then answers with the report the first try made); a changed report
   gets a new one. `description` is at most 2000 characters, required for `other`, left out when blank.
   `media_file_id` names the version picked for a movie or episode with two or more files; left out for all versions.
