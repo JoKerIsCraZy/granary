@@ -475,6 +475,28 @@ public sealed class ReportProblemTests
     }
 
     [Fact]
+    public async Task ARefusalAnsweredAfterAProfileSwitch_DoesNotTurnReportingOffForTheNewProfile()
+    {
+        // Cancel closes the dialog without stopping the send; the refusal is about the profile it was sent as.
+        var gate = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        _page.Silo.On(HttpMethod.Post, IssuesPath, async () =>
+        {
+            await gate.Task;
+            return await ScriptedSilo.Problem(409, "capability_disabled")();
+        });
+        var dialog = await OpenMovieAsync();
+        Choose(dialog, IssueCategories.Audio);
+        var sending = dialog.SendCommand.ExecuteAsync(null);
+        dialog.FinishCommand.Execute(null);
+        _page.Session.ProfileId = "8";
+
+        gate.SetResult();
+        await sending;
+
+        Assert.Null(_reporting.Status);
+    }
+
+    [Fact]
     public async Task AReportOpenedForAnotherProfile_IsNotSent()
     {
         var dialog = await OpenMovieAsync();

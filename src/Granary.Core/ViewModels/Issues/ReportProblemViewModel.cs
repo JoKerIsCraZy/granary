@@ -290,7 +290,7 @@ public sealed partial class ReportProblemViewModel : ObservableObject
             Finish();
             return;
         }
-        var (_, profileId, server) = _openedFor;
+        var (serverId, profileId, server) = _openedFor;
         var body = Body(request, category);
         if (_submission is not { } submission || submission.Body != body)
         {
@@ -313,7 +313,7 @@ public sealed partial class ReportProblemViewModel : ObservableObject
             _logger.LogWarning("An issue report was not taken: {Error}", ex is SiloApiException api ? $"{api.Status} {api.Code}" : ex.GetType().Name);
             if (ex is SiloApiException { Code: ProblemCodes.CapabilityDisabled })
             {
-                _reporting.TurnedOff();
+                _reporting.TurnedOff(serverId, profileId);
             }
             if (opening == _opening)
             {

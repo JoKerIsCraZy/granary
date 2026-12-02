@@ -92,8 +92,18 @@ public sealed class IssueReporting
         return status;
     }
 
-    /// <summary>A report was refused because reporting is off now: the feature hides until a later read says otherwise.</summary>
-    public void TurnedOff() => Remember(Key(), Off);
+    /// <summary>
+    /// A report was refused because reporting is off now: the feature hides until a later read says otherwise. The refusal
+    /// counts only for the server and profile it was sent as, and only while they are still on.
+    /// </summary>
+    public void TurnedOff(string? serverId, string? profileId)
+    {
+        var key = Key();
+        if (key.ServerId is not null && key == (serverId, profileId))
+        {
+            Remember(key, Off);
+        }
+    }
 
     /// <summary>Reporting is absent (an older server) or turned off.</summary>
     public static bool IsOff(SiloApiException ex) => ex.Status == 404 || ex.Code == ProblemCodes.CapabilityDisabled;
