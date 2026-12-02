@@ -169,6 +169,9 @@ public sealed record FileVersion
     /// <summary>This file's part within its presentation, counted from 0.</summary>
     public int PresentationPartIndex { get; init; }
 
+    /// <summary>How many files the presentation is split into; 0 or 1 for one whole file.</summary>
+    public int PresentationPartTotal { get; init; }
+
     /// <summary>
     /// The episodes a multi-episode file holds, first and last (S01E05-E06: 5 and 6); absent for a file of one episode. Such
     /// a file is linked to its first episode only.

@@ -869,7 +869,7 @@ View models build `MediaCard`s with the texts already worded; the controls only 
     1:02:33" for a movie or episode in the web's words: the saved point, which is also where playback starts unless
     Settings → Playback → This PC → Rewind on resume sets a lead-in), Play from Beginning (a round button),
     "Mark Watched", "Info", the heart, the stars and ⋮ (Watchlist, Add to Collection, Download and Delete download, then
-    Start a Watch Party below a line). Pills 50 high with 17 px labels, round buttons 50, 14 apart. An episode has ⋮ with
+    Start a Watch Party below a line, then Report an issue below another). Pills 50 high with 17 px labels, round buttons 50, 14 apart. An episode has ⋮ with
     Download and Start a Watch Party, a season with Download season and Start a Watch Party, a series with Watchlist, Add
     to Collection, Download series and Start a Watch Party; ⋮ shows while any of its items does. Under a single file's
     buttons "Available version: 1080P · H264 · EAC3 · 6.6 GB" in 14 at 45 % white: a line of Granary's own (the web has
@@ -887,6 +887,25 @@ View models build `MediaCard`s with the texts already worded; the controls only 
     More Episodes, all from one reading: if any of its reads fails, the page keeps all it shows and the next change reads
     again. A change that comes while the page's own Mark Watched is on its way is read once that is done. A page left
     meanwhile reads it all when it opens again.
+  - Report an issue (the web's `ActionBar.tsx` and `components/issues/ReportProblemDialog.tsx`, the flag icon) is last in ⋮
+    on a movie, series, season or episode while the server takes reports from the profile (api-contract 7.20). It opens
+    the web's dialog, 420 wide: "Report an issue", the title it is about ("Masterplan", "Lupin · Season 3", "Lupin ·
+    S03E01 · Chapter 1"), "Let the admins know what's wrong. Other people on this server don't see it." (with "It's
+    also sent, with your name, to the issue tracker the admins use." while a tracker is connected), "What's wrong?" with
+    the server's categories as round chips that wrap (Video, Audio, Subtitles, Details or artwork, Wrong version or
+    edition, Other; the chosen one in the accent, the others raised and outlined), Version for a movie or episode with
+    two or more files (All versions, then each file as the web's report names it, such as "Director's Cut · 2160p ·
+    HEVC", starting on the one picked on the page, else All versions; a single file, a series and a season have none and
+    send no version), "Details (optional)", or "Details" with "Describe the issue to report it under Other." for Other, a
+    note box with the web's example, and Cancel and "Report issue" ("Sending…"). Over 2000 characters it says "Keep it
+    under 2000 characters." and does not send. A refusal stays in the dialog in red: "You can't report more issues right
+    now. Try again later." (the daily limit), "You have too many open issues. You can report more once some are
+    resolved.", "This title isn't available to you anymore.", "Issues are turned off on this server." (the entry then
+    goes), "Couldn't report this issue. Try again.", or the usual words for an unreachable server. Each opening reads
+    again where the report goes; until that read is in, Report issue waits, and a failed read shows with Try again;
+    reporting found off closes the dialog. Sent, it shows the accent check, "Issue reported", "Thanks. You'll be notified
+    when an admin replies or updates it." and Done. The web's View issue is left out: Granary has no page of the viewer's
+    reports yet.
   - Start a Watch Party (the web's `DetailWatchTogether.tsx` and `StartPartySheet.tsx`, the people icon) is on a movie
     with a file, a series, an episode, and a season once its episodes are listed, while the server hosts rooms that
     stage a title and the profile is in no room, as Android's detail page offers hosting; in a room it is not there,
