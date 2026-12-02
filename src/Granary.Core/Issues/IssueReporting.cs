@@ -96,7 +96,7 @@ public sealed class IssueReporting
     public void TurnedOff() => Remember(Key(), Off);
 
     /// <summary>Reporting is absent (an older server) or turned off.</summary>
-    public static bool IsOff(SiloApiException ex) => ex.Status == 404 || ex.Code == "capability_disabled";
+    public static bool IsOff(SiloApiException ex) => ex.Status == 404 || ex.Code == ProblemCodes.CapabilityDisabled;
 
     private void Remember((string? ServerId, string? ProfileId) key, IssueFeatureStatus status)
     {

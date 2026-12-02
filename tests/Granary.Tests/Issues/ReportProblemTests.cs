@@ -326,6 +326,9 @@ public sealed class ReportProblemTests
         Assert.Equal("Version", dialog.VersionLabel);
         Assert.Equal(["All versions", "1080p · H264 · EAC3", "Director's Cut · 2160p · HEVC"], dialog.Versions.Select(v => v.Label));
         Assert.Equal(0, dialog.VersionIndex);
+        // The list clearing its selection while its items change means all versions.
+        dialog.VersionIndex = -1;
+        Assert.Equal(0, dialog.VersionIndex);
 
         dialog.VersionIndex = 2;
         Choose(dialog, IssueCategories.Version);

@@ -2414,7 +2414,7 @@ for the window that the app, the player and a trailer share; `AppWindow`'s full-
   pauses that as it starts; during the Playing Next countdown, the countdown stops and the screen waits. Run out after
   playback failed, the timer just ends: Retry plays as usual. End of episode lets what
   plays run to its end and holds the next episode back: the card shows "UP NEXT" without counting, and at the end the
-  Playing Next screen waits with Play Now, as with auto-play off; the timer is off then, and an episode started from there
+  Playing Next screen waits with Play Next Up, as with auto-play off; the timer is off then, and an episode started from there
   plays on as usual. Another episode started before the end (next, previous) takes End of episode along. A movie's end leaves
   the player as always, which ends a duration still running. Leaving the player ends the timer; the minimized bar and the mini view have no button, and the
   timer runs on there. In a Watch Party, a duration that runs out leaves the room, which plays on for the others, as
@@ -2676,7 +2676,7 @@ for the window that the app, the player and a trailer share; `AppWindow`'s full-
   until playback reaches it, so a pick never skips what is no longer marked (Watch Intro stays, it only goes back).
   The two switches are read as a title starts, as the other skip settings, so a change applies from the next title.
   A pill takes focus when it appears (all but the Skip Intro back with the controls), as the intro pill of Silo's TV
-  app (`TvIntroAutoSkipBanner`), and so does Play Now
+  app (`TvIntroAutoSkipBanner`), and so does Play Next Up
   of the next episode's card: Enter, a remote's OK and a game controller's A press what shows, with its ring after a key
   or the pad. Only from the picture: a control the viewer is on, an open menu, a panel and the marker editor keep focus,
   and so does a seek being made (a drag, a pad's seek); the prompt then gets focus when the controls hide. A control of
@@ -2697,12 +2697,12 @@ for the window that the app, the player and a trailer share; `AppWindow`'s full-
   500 ms, in the mini view and the bar too.
 - **Next episode** (the web's NextEpisodeOverlay and PlayingNextScreen):
   - At the credits a card replaces the skip pill: black at 80 %, radius 8, "UP NEXT IN 34S" (12 px, white 60 %),
-    "S1:E4 — Title" (14 px medium), Play Now (white, black text) and Cancel (outlined), both rounded 4. It counts the
+    "S1:E4 — Title" (14 px medium), Play Next Up (white, black text) and Cancel (outlined), both rounded 4. It counts the
     playback left, as the apps do.
   - 30 s before the end of an episode the "Playing Next" screen takes the page: its still blurred and darkened behind,
     "PLAYING NEXT", or "STILL WATCHING?" where the Still watching prompt holds the countdown back (11 px, wide spacing, white 40 %), the still (16:9, radius 16, up to 38 % of the page high, 400 px at most; asked of the server as wide as it can be drawn, as the web's `upNext` widths), the
     series (18 px bold), "S1:E4 — Title", the air date and runtime, two lines of overview (left out for an episode not
-    started while the profile hides descriptions, and its still blurred while it hides images, as on cards), the Play Now pill in
+    started while the profile hides descriptions, and its still blurred while it hides images, as on cards), the Play Next Up pill in
     the accent, and
     once the episode has ended a 10 s ring in the accent with the seconds; "Auto-play is on" switches the profile's
     `playback.auto_play_next`. On Deck (Continue Watching without this series) runs along the bottom; Close (Esc) top
@@ -2791,7 +2791,7 @@ for the window that the app, the player and a trailer share; `AppWindow`'s full-
   OK on the minimized bar's picture); while a skip pill shows, OK on hidden
   controls does what the pill says instead (Skip Intro, Recap, Credits, Preview, or Watch Intro) and the controls stay
   away, and with the controls shown OK presses the pill too, which has focus since it appeared (see "Skip pill"; before,
-  OK then went to Play/Pause); OK on the next episode's card plays it, Play Now having focus; in the mini view OK lands
+  OK then went to Play/Pause); OK on the next episode's card plays it, Play Next Up having focus; in the mini view OK lands
   on its own Play/Pause. From then until the controls hide, with focus on one of them,
   the arrows move between them (past the volume slider, which Tab still reaches; Down from the seek bar lands on
   Play/Pause); they hide after 5 s without a key, focus or not, as on Silo's TV app, and focus goes back to the picture.

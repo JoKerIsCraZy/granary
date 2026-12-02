@@ -182,6 +182,15 @@ public sealed partial class ReportProblemViewModel : ObservableObject
 
     private bool NeedsNote => Category == IssueCategories.Other && Note.Trim().Length == 0;
 
+    // A list that clears its selection while its items are replaced writes -1 back: that is all versions.
+    partial void OnVersionIndexChanged(int value)
+    {
+        if (value < 0)
+        {
+            VersionIndex = 0;
+        }
+    }
+
     /// <summary>Follows <paramref name="page"/>: the entry shows once its title is read and the server takes reports.</summary>
     public void Attach(ItemDetailViewModel page)
     {
@@ -302,7 +311,7 @@ public sealed partial class ReportProblemViewModel : ObservableObject
         catch (Exception ex) when (LibraryErrors.IsExpected(ex))
         {
             _logger.LogWarning("An issue report was not taken: {Error}", ex is SiloApiException api ? $"{api.Status} {api.Code}" : ex.GetType().Name);
-            if (ex is SiloApiException { Code: "capability_disabled" })
+            if (ex is SiloApiException { Code: ProblemCodes.CapabilityDisabled })
             {
                 _reporting.TurnedOff();
             }
@@ -341,7 +350,7 @@ public sealed partial class ReportProblemViewModel : ObservableObject
     private static string Refusal(Exception ex) => ex switch
     {
         SiloApiException { Status: 404 } => AppText.Get("web.issues.report.error.unavailable"),
-        SiloApiException { Code: "capability_disabled" } => AppText.Get("web.issues.report.error.disabled"),
+        SiloApiException { Code: ProblemCodes.CapabilityDisabled } => AppText.Get("web.issues.report.error.disabled"),
         SiloApiException { Status: 429, RetryAfter: not null } => AppText.Get("web.issues.report.error.later"),
         SiloApiException { Status: 429 } => AppText.Get("web.issues.report.error.quota"),
         SiloApiException { Status: not (401 or 403) } or JsonException => AppText.Get("web.issues.report.error.generic"),
