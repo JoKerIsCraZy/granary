@@ -6,18 +6,15 @@ release's section is what its update says it changes (docs/release.md).
 
 ## [Unreleased]
 
+## [0.6.3] - 2026-12-02
+
 ### Added
 
-- **HDR output:** with Windows HDR on for your monitor, HDR10, HLG and Dolby Vision titles play in HDR at your monitor's
-  peak brightness instead of being toned down to SDR. SDR titles, and monitors without HDR, look as before. Moving the
-  window to another monitor, or turning HDR on or off while a title plays, switches along.
+- **HDR:** HDR10, HLG and Dolby Vision play in real HDR when Windows HDR is on.
 
 ### Fixed
 
-- **The sidebar's entries keep their place** when the icon-only sidebar opens under the pointer, so the pointer stays on
-  the entry it was on (with its sections open; a folded section's entries show only in the icon-only sidebar).
-- **No line along the top of the page beside the sidebar,** nor along the top of the icon-only sidebar when it opens: a
-  title's picture runs up to the title bar, and the page's rounded corner no longer takes on the picture's colour.
+- **Sidebar:** steadier when it opens, and no line along the top of the page.
 
 ## [0.6.2] - 2026-11-30
 
