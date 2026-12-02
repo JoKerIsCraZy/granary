@@ -236,7 +236,7 @@ public sealed class PausedTimeoutTests
         await _fixture.AdvanceAsync(TimeSpan.FromMilliseconds(500));
         await Until(() => playback.Status.Phase == ServerPlaybackPhase.Failed, "the end");
         gate.SetResult();
-        await _fixture.AdvanceAsync(TimeSpan.FromSeconds(1));
+        await playback.Recovery;
 
         AssertLeftPausedTooLong(playback);
         Assert.Equal(2, _fixture.Silo.SentTo(HttpMethod.Post, StartPath).Count);

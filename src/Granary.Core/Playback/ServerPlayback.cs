@@ -696,7 +696,8 @@ public sealed partial class ServerPlayback : IServerPlayback
         }
         int generation = _generation;
         var outcome = await progress.ReportAsync(SourcePosition, _paused);
-        if (Superseded(generation))
+        // An answer about a session already replaced (a new version, say) says nothing about the one playing now.
+        if (Superseded(generation) || !ReferenceEquals(progress, _progress))
         {
             return;
         }
@@ -762,14 +763,19 @@ public sealed partial class ServerPlayback : IServerPlayback
     // After 409 installation_changed: the server was reinstalled, so its installation id is new.
     private async Task<bool> RefreshCapabilitiesAsync(CancellationToken cancellationToken = default)
     {
+        int generation = _generation;
         try
         {
             _context = await _starter.WithFreshCapabilitiesAsync(_context!, cancellationToken);
-            return !_stopping;
+            return !Superseded(generation);
         }
         catch (PlaybackUnavailableException ex)
         {
-            Fail(ex.Message, ex.CanRetry);
+            // Playback that ended meanwhile (paused too long, say) keeps the notice it ended with.
+            if (!Superseded(generation))
+            {
+                Fail(ex.Message, ex.CanRetry);
+            }
             return false;
         }
     }
