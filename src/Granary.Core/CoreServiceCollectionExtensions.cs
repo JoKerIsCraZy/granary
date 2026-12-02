@@ -102,6 +102,7 @@ public static class CoreServiceCollectionExtensions
         services.AddTransient<CollectionsApi>();
         services.AddTransient<BoxSetsApi>();
         services.AddTransient<ItemCollectionsApi>();
+        services.AddTransient<Api.Issues.IssuesApi>();
         // Which libraries have box sets on, kept a few minutes across movie pages.
         services.AddSingleton<ViewModels.Detail.BoxSetLibraries>();
         services.AddTransient<RecommendationsApi>();
@@ -246,6 +247,9 @@ public static class CoreServiceCollectionExtensions
         services.AddTransient<Granary.Core.ViewModels.WatchParty.WatchPartyHubViewModel>();
         services.AddTransient<Granary.Core.ViewModels.WatchParty.WatchPartyRoomViewModel>();
         services.AddTransient<Granary.Core.ViewModels.WatchParty.StartPartyViewModel>();
+        // Whether this profile may report issues with titles, kept five minutes across title pages.
+        services.AddSingleton<Issues.IssueReporting>();
+        services.AddTransient<Granary.Core.ViewModels.Issues.ReportProblemViewModel>();
         services.AddTransient<RequestsViewModel>();
         services.AddTransient<TitleViewModel>();
         services.AddTransient<RequestTitlesViewModel>();

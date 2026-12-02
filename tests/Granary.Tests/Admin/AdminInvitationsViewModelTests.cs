@@ -74,7 +74,7 @@ public sealed class AdminInvitationsViewModelTests
         Assert.True(pending.CanResendLink);
         Assert.True(pending.CanResendEmail);
         Assert.True(pending.CanRevoke);
-        Assert.Equal("Copy a new link without emailing", pending.ResendLinkText);
+        Assert.Equal("Create a new link without emailing", pending.ResendLinkText);
         var accepted = tab.Rows[1];
         Assert.Equal("Joined by link · “For Bo” · Invited by elena", accepted.Details);
         Assert.False(accepted.CanResendLink);
@@ -126,7 +126,7 @@ public sealed class AdminInvitationsViewModelTests
 
         Assert.False(await tab.ResendAsync(tab.Rows[0], InvitationDeliveries.Email));
         Assert.True(tab.IsBlocked);
-        Assert.EndsWith("Reload history before another deliberate resend.", tab.ActionError, StringComparison.Ordinal);
+        Assert.EndsWith("Reload history to check before trying again.", tab.ActionError, StringComparison.Ordinal);
 
         await tab.RestartCommand.ExecuteAsync(null);
         Assert.False(tab.IsBlocked);
@@ -190,7 +190,7 @@ public sealed class AdminInvitationsViewModelTests
         await form.StartAsync(AdminActors.Of(_session), new AdminInvitationCapabilities { State = "available", DefaultProfile = true }, [], viewerIsOwner: false);
 
         Assert.False(await form.SaveAsync(TestContext.Current.CancellationToken));
-        Assert.Equal("Set the Silo public URL to create invitation links.", form.Error);
+        Assert.Equal("Set your server’s public URL in General settings to create invitation links.", form.Error);
         Assert.True(form.NeedsReload);
         Assert.False(form.CanSubmit);
         form.ReloadDone();
@@ -204,7 +204,7 @@ public sealed class AdminInvitationsViewModelTests
 
         Assert.True(tab.PublicUrlMissing);
         Assert.False(tab.CanInvite);
-        Assert.Equal("Set the Silo public URL to create invitation links.", tab.PublicUrlMissingText);
+        Assert.Equal("Set your server’s public URL in General settings to create invitation links.", tab.PublicUrlMissingText);
         Assert.True(tab.Rows[0].CanResendLink);
         Assert.False(tab.Rows[0].ResendEnabled);
         Assert.True(tab.Rows[0].CanRevoke);
@@ -228,7 +228,7 @@ public sealed class AdminInvitationsViewModelTests
         var tab = await OpenedAsync();
 
         Assert.Equal(LibraryLoadState.Error, tab.State);
-        Assert.Equal("Could not load invitation capabilities.", tab.CapabilitiesFailedText);
+        Assert.Equal("Couldn’t check invitation settings.", tab.CapabilitiesFailedText);
         Assert.Empty(_silo.To("api/v2/admin/invitations"));
 
         _silo.Map("api/v2/admin/invitations/capabilities", Capabilities);
@@ -400,7 +400,7 @@ public sealed class AdminInvitationsViewModelTests
         Assert.False(await tab.ResendAsync(tab.Rows[0], InvitationDeliveries.Email));
 
         Assert.False(tab.IsBlocked);
-        Assert.DoesNotContain("Reload history before another deliberate resend.", tab.ActionError, StringComparison.Ordinal);
+        Assert.DoesNotContain("Reload history to check before trying again.", tab.ActionError, StringComparison.Ordinal);
     }
 
     [Fact]

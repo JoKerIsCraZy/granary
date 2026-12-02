@@ -8,11 +8,15 @@ release's section is what its update says it changes (docs/release.md).
 
 ### Added
 
+- **Report an issue** with a movie, series, season or episode from its page's ⋮ menu: what's wrong, the version and
+  a note go to your server's admins. It shows while your Silo server takes reports.
 - **Paused too long:** when your server ends a title that stayed paused too long, the player says so instead of naming an
   administrator.
 
 ### Changed
 
+- **Wording** follows Silo's newer web texts: the Playing Next screen's button reads Play Next Up, and Admin's
+  invitations, invite codes and user limits use the web's plainer words.
 - **Skip Recap and Skip Credits** time out after 10 seconds like Skip Intro, and come back with the controls; every skip
   button now stays 10 seconds, as in Silo's apps.
 

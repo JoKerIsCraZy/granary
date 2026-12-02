@@ -87,6 +87,12 @@ public static class AdminText
     public static string WithoutLink(string key, params ReadOnlySpan<(string Name, object? Value)> values) =>
         string.Concat(AppText.Runs(key, values).Where(run => !run.Tags.Contains("link")).Select(run => run.Text)).Trim();
 
+    /// <summary>
+    /// A web text whose link sits inside the sentence ("… in General settings to …"), with the link's words kept as plain text,
+    /// so the sentence still reads where Granary shows no link.
+    /// </summary>
+    public static string LinkAsText(string key) => string.Concat(AppText.Runs(key).Select(run => run.Text)).Trim();
+
     /// <summary>A web text without the part in <paramref name="tag"/>, which Granary shows on its own (a button).</summary>
     public static string WithoutTag(string key, string tag) =>
         string.Concat(AppText.Runs(key).Where(run => !run.Tags.Contains(tag)).Select(run => run.Text)).Trim();

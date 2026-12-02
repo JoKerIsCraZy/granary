@@ -189,7 +189,7 @@ public sealed class AdminInviteCodesViewModelTests
 
         Assert.False(await tab.TopUpAsync());
 
-        Assert.Equal("The result could not be confirmed.", tab.TopUpDescription);
+        Assert.Equal("Couldn’t confirm whether the uses were added.", tab.TopUpDescription);
     }
 
     [Fact]
@@ -250,7 +250,7 @@ public sealed class AdminInviteCodesViewModelTests
         Assert.False(await tab.TopUpAsync());
 
         Assert.Equal(5, LastBody("api/v2/admin/invite-codes/2/top-up", HttpMethod.Post).GetProperty("additional_uses").GetInt32());
-        Assert.StartsWith("Check the code’s current maximum uses", tab.FormError, StringComparison.Ordinal);
+        Assert.StartsWith("Check the code’s current max uses", tab.FormError, StringComparison.Ordinal);
         Assert.True(_silo.To("api/v2/admin/invite-codes").Count > reads);
     }
 

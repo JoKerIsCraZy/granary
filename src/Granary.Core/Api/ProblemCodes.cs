@@ -21,6 +21,9 @@ public static class ProblemCodes
     public const string DependencyUnavailable = "dependency_unavailable";
     public const string CapabilityNotConfigured = "capability_not_configured";
 
+    /// <summary>409: an administrator turned the feature off, such as issue reporting; hide it.</summary>
+    public const string CapabilityDisabled = "capability_disabled";
+
     /// <summary>409 on a playback mutation: the <c>installation_id</c> is not this server's. Refetch capabilities, start a new attempt.</summary>
     public const string InstallationChanged = "installation_changed";
 
