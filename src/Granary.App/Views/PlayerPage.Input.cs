@@ -92,7 +92,7 @@ public sealed partial class PlayerPage
 
     // Any key shows the controls, not the cursor: only the mouse brings that back. Space is taken here, before a focused
     // button would press itself with it:
-    // on the player Space always plays or pauses, as on the web, but on the Skip Intro back with the controls while it
+    // on the player Space always plays or pauses, as on the web, but on a skip pill back with the controls while it
     // has focus (SpacePressesSkipPrompt). In the bar a focused button keeps it. OK (Enter) with
     // focus on the picture shows the controls with focus on Play/Pause, as Silo's TV app reveals them
     // (requestIdleOverlayFocus); there the controls never show without focus, here a pointer shows them too, and an air
@@ -134,7 +134,7 @@ public sealed partial class PlayerPage
             FocusTransport();
             return;
         }
-        // The Skip Intro back with the controls takes Space while it has focus, as the web's untimed offer; a held Space
+        // A skip pill back with the controls takes Space while it has focus, as the web's untimed offer; a held Space
         // presses it once.
         if (e.Key == VirtualKey.Space && AcceptsShortcut() && ViewModel.SpacePressesSkipPrompt(SkipButton.FocusState != FocusState.Unfocused))
         {
@@ -261,7 +261,7 @@ public sealed partial class PlayerPage
     }
 
     // A back key the controls did not take (HidesControls), and a game controller's B. As on the web player, Esc first
-    // turns an intro pill away; the marker panel closes before the player. A remote's Back (Browser Back) and Backspace
+    // turns a timed skip pill away; the marker panel closes before the player. A remote's Back (Browser Back) and Backspace
     // do as Esc does.
     private void StepBack(VirtualKey key)
     {
@@ -299,7 +299,7 @@ public sealed partial class PlayerPage
 
     // OK while a skip pill shows and the controls are hidden does what the pill says (Skip Intro, Recap, Credits or
     // Preview, or Watch Intro after it skipped itself), and the controls stay away, as on Silo's TV app. With the controls up
-    // the focused button keeps OK: taking it there made every OK skip for as long as the intro ran. The Skip Intro back with
+    // the focused button keeps OK: taking it there made every OK skip for as long as the intro ran. A skip pill back with
     // the controls after its time ran out claims no key from elsewhere, as the web's untimed offer: only focus on it presses it.
     private bool SkipsFromKey()
     {
@@ -438,7 +438,7 @@ public sealed partial class PlayerPage
 
     // The remote's Back (Browser Back, Backspace) with the controls shown hides them, as the TV app's ladder has it; Esc
     // does as on the web player. Not while paused, where hidden controls would only leave a still picture, so Back closes;
-    // a skip pill and the marker editor take Back first (the switch below), but not the Skip Intro back with the controls
+    // a skip pill and the marker editor take Back first (the switch below), but not a skip pill back with the controls
     // after its time ran out, which claims no Back and goes with them. A stream reloading for a subtitle just picked
     // counts as playing. Focus leaves the hidden buttons for the page: kept, it would hold the controls up from then on. The
     // cursor goes with the controls, as when they hide by themselves (SetControlsVisible).

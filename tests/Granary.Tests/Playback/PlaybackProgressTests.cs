@@ -89,6 +89,7 @@ public sealed class PlaybackProgressTests
     [Theory]
     [InlineData(404, "not_found", ProgressOutcome.SessionGone)]
     [InlineData(410, "playback_session_ended", ProgressOutcome.SessionEnded)]
+    [InlineData(410, "playback_session_paused_timeout", ProgressOutcome.SessionPausedTimeout)]
     [InlineData(403, "permission_denied", ProgressOutcome.SessionEnded)]
     [InlineData(409, "installation_changed", ProgressOutcome.InstallationChanged)]
     public async Task Report_TellsWhatTheServerSaysAboutTheSession(int status, string code, ProgressOutcome expected)

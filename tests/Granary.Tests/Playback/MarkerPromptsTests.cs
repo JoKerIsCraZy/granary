@@ -9,6 +9,7 @@ public sealed class MarkerPromptsTests
     private static readonly PlaybackMarker Intro = new(WatchMarkerKinds.Intro, 60, 120);
     private static readonly PlaybackMarker Credits = new(WatchMarkerKinds.Credits, 2500, 2600);
     private static readonly PlaybackMarker Recap = new(WatchMarkerKinds.Recap, 0, 40);
+    private static readonly PlaybackMarker Preview = new(WatchMarkerKinds.Preview, 2600, 2700);
 
     private readonly MarkerPrompts _prompts = new();
     private TimeSpan _now;
@@ -39,14 +40,14 @@ public sealed class MarkerPromptsTests
     }
 
     [Fact]
-    public void Ask_GoesAwayAfterFiveSecondsOfPlaying_AndComesBackWhenTheViewerSeeksIn()
+    public void Ask_GoesAwayAfterTenSecondsOfPlaying_AndComesBackWhenTheViewerSeeksIn()
     {
         With();
         At(61);
         At(63, afterSeconds: 2);
-        Assert.Equal(0.4, _prompts.Prompt!.Progress!.Value, 2);
+        Assert.Equal(0.2, _prompts.Prompt!.Progress!.Value, 2);
 
-        At(66, afterSeconds: 3);
+        At(71, afterSeconds: 8);
         Assert.Null(_prompts.Prompt);
         At(70);
         Assert.Null(_prompts.Prompt);
@@ -64,7 +65,7 @@ public sealed class MarkerPromptsTests
     {
         With();
         At(61);
-        At(66, afterSeconds: 5);
+        At(71, afterSeconds: 10);
     }
 
     [Fact]
@@ -92,7 +93,7 @@ public sealed class MarkerPromptsTests
         At(61);
         Assert.Equal(new SkipPrompt("Skip Intro", null, 0), _prompts.Prompt);
 
-        At(66, afterSeconds: 5);
+        At(71, afterSeconds: 10);
 
         Assert.Equal(OfferWithControls, _prompts.Prompt);
     }
@@ -174,7 +175,7 @@ public sealed class MarkerPromptsTests
         var settings = MarkerSettings.Default with { ShowMarkerSource = true };
         _prompts.Reset([Recap, Intro, Credits], settings, 0);
         At(61);
-        At(66, afterSeconds: 5);
+        At(71, afterSeconds: 10);
         _prompts.FollowControls(shown: true);
 
         _prompts.Reset([Recap, Intro with { Provenance = new MarkerProvenance("manual", null, 1) }, Credits], settings, 66);
@@ -204,9 +205,9 @@ public sealed class MarkerPromptsTests
         At(63, afterSeconds: 2);
 
         _prompts.FollowControls(shown: true);
-        Assert.Equal(new SkipPrompt("Skip Intro", null, 0.4), _prompts.Prompt);
+        Assert.Equal(new SkipPrompt("Skip Intro", null, 0.2), _prompts.Prompt);
         _prompts.FollowControls(shown: false);
-        Assert.Equal(new SkipPrompt("Skip Intro", null, 0.4), _prompts.Prompt);
+        Assert.Equal(new SkipPrompt("Skip Intro", null, 0.2), _prompts.Prompt);
     }
 
     [Fact]
@@ -242,7 +243,7 @@ public sealed class MarkerPromptsTests
     {
         With(MarkerSettings.Default with { IntroSkipMode = MarkerSettings.Always });
         At(60);
-        At(126, afterSeconds: 6);
+        At(131, afterSeconds: 11);
 
         _prompts.FollowControls(shown: true);
         Assert.Null(_prompts.Prompt);
@@ -260,10 +261,10 @@ public sealed class MarkerPromptsTests
 
         At(61.5, afterSeconds: 30);
         Assert.Equal("Skip Intro", _prompts.Prompt?.Label);
-        Assert.Equal(0.1, _prompts.Prompt!.Progress!.Value, 2);
+        Assert.Equal(0.05, _prompts.Prompt!.Progress!.Value, 2);
 
         At(62, afterSeconds: 1);
-        Assert.Equal(0.3, _prompts.Prompt!.Progress!.Value, 2);
+        Assert.Equal(0.15, _prompts.Prompt!.Progress!.Value, 2);
     }
 
     [Fact]
@@ -274,12 +275,12 @@ public sealed class MarkerPromptsTests
 
         At(61, MarkerActivity.Stalled, afterSeconds: 0);
         At(62, afterSeconds: 1);
-        Assert.Equal(0.2, _prompts.Prompt!.Progress!.Value, 2);
+        Assert.Equal(0.1, _prompts.Prompt!.Progress!.Value, 2);
 
         At(62, MarkerActivity.Stalled, afterSeconds: 0);
         At(62, afterSeconds: 20);
         Assert.Equal("Skip Intro", _prompts.Prompt?.Label);
-        Assert.Equal(0.5, _prompts.Prompt!.Progress!.Value, 2);
+        Assert.Equal(0.25, _prompts.Prompt!.Progress!.Value, 2);
     }
 
     [Fact]
@@ -292,7 +293,7 @@ public sealed class MarkerPromptsTests
         Assert.Equal(0, _prompts.Prompt!.Progress!.Value, 2);
 
         At(62, afterSeconds: 1);
-        Assert.Equal(0.2, _prompts.Prompt!.Progress!.Value, 2);
+        Assert.Equal(0.1, _prompts.Prompt!.Progress!.Value, 2);
     }
 
     [Fact]
@@ -305,7 +306,7 @@ public sealed class MarkerPromptsTests
 
         At(62, afterSeconds: 60);
 
-        Assert.Equal(0.2, _prompts.Prompt!.Progress!.Value, 2);
+        Assert.Equal(0.1, _prompts.Prompt!.Progress!.Value, 2);
     }
 
     [Fact]
@@ -316,7 +317,7 @@ public sealed class MarkerPromptsTests
         At(63, afterSeconds: 2);
 
         _prompts.Reset([Recap, Intro with { EndSeconds = 121 }, Credits], MarkerSettings.Default, 63);
-        Assert.Equal(0.4, _prompts.Prompt!.Progress!.Value, 2);
+        Assert.Equal(0.2, _prompts.Prompt!.Progress!.Value, 2);
         Assert.Equal(121, _prompts.Select(63));
 
         _prompts.Reset([Recap, Intro with { StartSeconds = 59 }, Credits], MarkerSettings.Default, 121);
@@ -356,7 +357,7 @@ public sealed class MarkerPromptsTests
 
         Assert.Equal(120, At(60));
         At(120);
-        Assert.Equal(new SkipPrompt("Watch Intro", "Intro skipped", 0.05), _prompts.Prompt);
+        Assert.Equal(new SkipPrompt("Watch Intro", "Intro skipped", 0.025), _prompts.Prompt);
 
         Assert.Equal(60, _prompts.Select(120));
         Assert.Null(At(61));
@@ -368,7 +369,7 @@ public sealed class MarkerPromptsTests
     {
         With(MarkerSettings.Default with { IntroSkipMode = MarkerSettings.Always });
         At(60);
-        At(126, afterSeconds: 6);
+        At(131, afterSeconds: 11);
         Assert.Null(_prompts.Prompt);
 
         Assert.Null(At(61));
@@ -380,19 +381,159 @@ public sealed class MarkerPromptsTests
         Assert.True(With(MarkerSettings.Default with { IntroSkipMode = MarkerSettings.Never }).Update(61, MarkerActivity.Playing, TimeSpan.Zero) is null
             && _prompts.Prompt is null);
 
+    // Recap and credits on the intro's ask rules (the intro skip design's 2026-11-23 amendment), with Silo's apps' 10 s.
+    [Theory]
+    [InlineData(10.0, "Skip Recap")]
+    [InlineData(2510.0, "Skip Credits")]
+    [InlineData(2650.0, "Skip Preview")]
+    public void RecapAndCredits_GetATimedPill_ThatHidesUnresolvedAfterTenSeconds(double inside, string label)
+    {
+        // The amendment gives the web's Skip Preview, which Granary shows, the same table.
+        _prompts.Reset([Recap, Intro, Credits, Preview], MarkerSettings.Default, 0);
+
+        At(inside);
+        Assert.Equal(new SkipPrompt(label, null, 0), _prompts.Prompt);
+        At(inside + 5, afterSeconds: 5);
+        Assert.Equal(0.5, _prompts.Prompt!.Progress!.Value, 2);
+        At(inside + 10, afterSeconds: 5);
+        Assert.Null(_prompts.Prompt);
+
+        // Not resolved: out and back in, it is offered again with its full time.
+        At(inside + 100);
+        At(inside);
+        Assert.Equal(new SkipPrompt(label, null, 0), _prompts.Prompt);
+    }
+
     [Fact]
-    public void CreditsAndRecap_GetAPillThatStays()
+    public void APartPill_SkipsToItsEnd_InOnePress_AndResolvesThePart()
     {
         With();
-
-        At(10);
-        Assert.Equal(new SkipPrompt("Skip Recap", null, null), _prompts.Prompt);
-        At(30, afterSeconds: 20);
-        Assert.Equal("Skip Recap", _prompts.Prompt?.Label);
-
         At(2550);
-        Assert.Equal("Skip Credits", _prompts.Prompt?.Label);
+
         Assert.Equal(2600, _prompts.Select(2550));
+        Assert.Null(_prompts.Prompt);
+        At(2600);
+        At(2550);
+        Assert.Null(_prompts.Prompt);
+    }
+
+    [Fact]
+    public void APartPillWhoseTimeRanOut_ComesBackWithoutATimerWithTheControls_AndSkipsFromThere()
+    {
+        With();
+        At(2510);
+        At(2520, afterSeconds: 10);
+        Assert.Null(_prompts.Prompt);
+
+        _prompts.FollowControls(shown: true);
+        Assert.Equal(new SkipPrompt("Skip Credits", null, null) { WithControls = true }, _prompts.Prompt);
+        Assert.False(_prompts.Dismiss());
+        _prompts.FollowControls(shown: false);
+        Assert.Null(_prompts.Prompt);
+
+        _prompts.FollowControls(shown: true);
+        Assert.Equal(2600, _prompts.Select(2530));
+        At(2530);
+        Assert.Null(_prompts.Prompt);
+    }
+
+    [Fact]
+    public void APartPill_TimingOutWithTheControlsUp_StaysWithoutItsTimer()
+    {
+        With();
+        _prompts.FollowControls(shown: true);
+        At(10);
+
+        At(20, afterSeconds: 10);
+
+        Assert.Equal(new SkipPrompt("Skip Recap", null, null) { WithControls = true }, _prompts.Prompt);
+    }
+
+    [Fact]
+    public void EscOnATimedPartPill_TurnsItAwayForGood()
+    {
+        With();
+        At(10);
+
+        Assert.True(_prompts.Dismiss());
+        Assert.Null(_prompts.Prompt);
+        At(50);
+        At(10);
+        _prompts.FollowControls(shown: true);
+        Assert.Null(_prompts.Prompt);
+    }
+
+    [Fact]
+    public void APause_FreezesAPartPillsTime()
+    {
+        With();
+        At(10);
+        At(12, afterSeconds: 2);
+        At(12, MarkerActivity.Paused, afterSeconds: 0);
+
+        At(12, afterSeconds: 60);
+
+        Assert.Equal(new SkipPrompt("Skip Recap", null, 0.2), _prompts.Prompt);
+    }
+
+    [Fact]
+    public void APausedSeekFromATimedOutPartIntoAnother_OffersThatOneWithItsFullTime()
+    {
+        With();
+        At(10);
+        At(20, afterSeconds: 10);
+        _prompts.FollowControls(shown: true);
+        Assert.Equal("Skip Recap", _prompts.Prompt?.Label);
+        At(20, MarkerActivity.Paused, afterSeconds: 0);
+
+        At(2550, MarkerActivity.Paused);
+
+        Assert.Equal(new SkipPrompt("Skip Credits", null, 0), _prompts.Prompt);
+        Assert.Equal(2600, _prompts.Select(2550));
+    }
+
+    [Fact]
+    public void APartPill_WaitsBehindTheIntros_AndStartsItsFullTimeWhenItShows()
+    {
+        var recap = new PlaybackMarker(WatchMarkerKinds.Recap, 50, 200);
+        _prompts.Reset([recap, Intro, Credits], MarkerSettings.Default, 0);
+        At(61, afterSeconds: 0);
+        Assert.Equal("Skip Intro", _prompts.Prompt?.Label);
+        At(65, afterSeconds: 4);
+
+        Assert.True(_prompts.Dismiss());
+        At(65, afterSeconds: 0);
+
+        Assert.Equal(new SkipPrompt("Skip Recap", null, 0), _prompts.Prompt);
+    }
+
+    [Fact]
+    public void APartPillThatShowed_IsCoveredByTheIntros_AndComesBackWithTheTimeItHad()
+    {
+        var recap = new PlaybackMarker(WatchMarkerKinds.Recap, 50, 200);
+        _prompts.Reset([recap, Intro, Credits], MarkerSettings.Default, 0);
+        At(51, afterSeconds: 0);
+        At(53, afterSeconds: 2);
+        Assert.Equal(new SkipPrompt("Skip Recap", null, 0.2), _prompts.Prompt);
+        At(61, afterSeconds: 0);
+        Assert.Equal("Skip Intro", _prompts.Prompt?.Label);
+
+        At(65, afterSeconds: 4);
+        _prompts.Dismiss();
+        At(65, afterSeconds: 0);
+
+        Assert.Equal(new SkipPrompt("Skip Recap", null, 0.2), _prompts.Prompt);
+    }
+
+    [Fact]
+    public void CreditsTheProfileSkips_HaveNoPill()
+    {
+        With(MarkerSettings.Default with { AutoSkipCredits = true });
+
+        Assert.Equal(2600, At(2510));
+        _prompts.FollowControls(shown: true);
+        At(2520, afterSeconds: 20);
+        Assert.Null(_prompts.Prompt);
     }
 
     [Fact]
@@ -509,7 +650,7 @@ public sealed class MarkerPromptsTests
         At(60);
         At(120);
 
-        Assert.Equal(new SkipPrompt("Watch Intro", "Intro skipped", 0.05) { Provenance = "Edited" }, _prompts.Prompt);
+        Assert.Equal(new SkipPrompt("Watch Intro", "Intro skipped", 0.025) { Provenance = "Edited" }, _prompts.Prompt);
     }
 
     [Fact]
@@ -520,10 +661,10 @@ public sealed class MarkerPromptsTests
             Intro, Credits with { Provenance = new MarkerProvenance("scanner", null, 0.734) }], settings, 0);
 
         At(10);
-        Assert.Equal(new SkipPrompt("Skip Recap", null, null), _prompts.Prompt);
+        Assert.Equal(new SkipPrompt("Skip Recap", null, 0), _prompts.Prompt);
 
         At(2550);
-        Assert.Equal(new SkipPrompt("Skip Credits", null, null) { Provenance = "73%" }, _prompts.Prompt);
+        Assert.Equal(new SkipPrompt("Skip Credits", null, 0) { Provenance = "73%" }, _prompts.Prompt);
     }
 
     [Fact]
@@ -551,7 +692,7 @@ public sealed class MarkerPromptsTests
         _prompts.Reset([Recap, Intro, Credits with { Provenance = new MarkerProvenance("manual", null, 1) }], settings, 2550);
 
         // No blink until the next position: the pill goes on as it was.
-        Assert.Equal(new SkipPrompt("Skip Credits", null, null) { Provenance = "Edited" }, _prompts.Prompt);
+        Assert.Equal(new SkipPrompt("Skip Credits", null, 0) { Provenance = "Edited" }, _prompts.Prompt);
         Assert.Equal(2600, _prompts.Select(2550));
     }
 
@@ -564,7 +705,7 @@ public sealed class MarkerPromptsTests
         At(121, afterSeconds: 2);
 
         _prompts.Reset([Recap, Intro with { Provenance = new MarkerProvenance("scanner", null, 0.9) }, Credits], settings, 121);
-        Assert.Equal(new SkipPrompt("Watch Intro", "Intro skipped", 0.4) { Provenance = "90%" }, _prompts.Prompt);
+        Assert.Equal(new SkipPrompt("Watch Intro", "Intro skipped", 0.2) { Provenance = "90%" }, _prompts.Prompt);
 
         Assert.Equal(60, _prompts.Select(121));
         _prompts.Reset([Recap, Intro with { Provenance = new MarkerProvenance("manual", null, 1) }, Credits], settings, 60);

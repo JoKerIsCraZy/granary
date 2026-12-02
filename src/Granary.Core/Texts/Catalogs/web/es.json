@@ -16776,6 +16776,12 @@
       "value": "Un administrador finalizó esta sesión de reproducción."
     }
   ],
+  "web.player.session.endedPausedTimeout": [
+    {
+      "type": 0,
+      "value": "La reproducción se detuvo porque estuvo en pausa demasiado tiempo."
+    }
+  ],
   "web.player.skip.preview": [
     {
       "type": 0,

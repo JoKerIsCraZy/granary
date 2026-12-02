@@ -2386,6 +2386,7 @@ web.player.serverMessage.shuttingDown
 web.player.serverMessage.shuttingDownTitle
 web.player.serverMessage.title
 web.player.session.endedByAdmin
+web.player.session.endedPausedTimeout
 web.player.skip.preview
 web.player.sleepTimer.countdown
 web.player.sleepTimer.minutes

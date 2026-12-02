@@ -14881,6 +14881,12 @@
       "value": "管理者がこの再生セッションを終了しました。"
     }
   ],
+  "web.player.session.endedPausedTimeout": [
+    {
+      "type": 0,
+      "value": "一時停止の時間が長すぎたため、再生を停止しました。"
+    }
+  ],
   "web.player.skip.preview": [
     {
       "type": 0,

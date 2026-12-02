@@ -1371,7 +1371,7 @@ In the full player:
 
 | Pad | Does |
 |---|---|
-| A | On the picture: plays or pauses, and the bar shows. While Skip Intro (or Recap, Credits, Preview) or the next episode's card shows: that, rather than pausing; the prompt has focus from the moment it appears (Player, "Skip pill"), and A takes it also when it could not get focus. The Skip Intro that comes back with the controls after its 5 s takes no focus and A only while focus is on it. Left and Right still seek then, and Up and Down bring the bar. On a control: presses it. |
+| A | On the picture: plays or pauses, and the bar shows. While Skip Intro (or Recap, Credits, Preview) or the next episode's card shows: that, rather than pausing; the prompt has focus from the moment it appears (Player, "Skip pill"), and A takes it also when it could not get focus. A pill that comes back with the controls after its 10 s takes no focus and A only while focus is on it. Left and Right still seek then, and Up and Down bring the bar. On a control: presses it. |
 | X | Plays or pauses, wherever focus is. |
 | B | An open menu or panel closes, then the shown bar hides, then the player closes, as a remote's Back (so paused, where a hidden bar would leave a still picture, it closes at once). |
 | D-pad left and right, left stick | On the picture: a seek. Each press adds the profile's skip step; held, the steps grow (half a minute after 1.5 s, a minute after 3 s, three after 5 s, five after 8 s). The seek bar shows where it would land, as during a drag, and one seek is sent half a second after the last step. A seek stops at the title's start and at its end: held on, it stays there, and a step the other way counts from there at once, not after all that was pressed beyond it. On a control: move focus; on the seek bar, seek. |
@@ -2335,7 +2335,8 @@ for the window that the app, the player and a trailer share; `AppWindow`'s full-
   after eight seconds, a newer one in its place. The same card says "Starting {title}" and "From {phone}" for four
   seconds when Silo's phone app started the title (see Phone remote). Minimized, the window shows it above the bar at the bar's left edge, 12 px
   up, where the web keeps it until the player opens again (Granary's bar still plays the picture); the mini view keeps it. An administrator's stop or terminate ends playback with their
-  words on the failed screen ("An administrator ended this playback session.").
+  words on the failed screen ("An administrator ended this playback session."). A session the server ended because it
+  stayed paused too long ends playback the same way, with the web's "Playback stopped because it was paused for too long."
 - **Minimized** (the web's Minimize player, a 44 px glass disc with a chevron, top left; Exit is top right): the player becomes the bar
   at the bottom of the page, beside the sidebar, which goes on down to the window's edge; the page ends above the bar
   and the viewer browses on. Settings and Admin keep their own sidebar down to the window's edge too (`IDockSpace`):
@@ -2651,17 +2652,18 @@ for the window that the app, the player and a trailer share; `AppWindow`'s full-
   Left and Right by the skip intervals, Shift for 5 s, Home, End. Screen readers get a slider whose value
   is the position in words.
 - **Skip pill** (the web's `IntroSkipButton`): bottom right, 28 px off the corner and above the bar while the
-  controls show; 44 px high, black at 75 % with a white 20 % edge, 14 px semibold. "Skip Intro" fills from the left
-  in white 15 % over its 5 s; after an automatic skip "Watch Intro" with "Intro skipped" above it (12 px, white
-  75 %, shaded so it reads on a bright picture, and read out). "Skip Recap", "Skip Credits" and "Skip Preview"
-  stay while inside their part. Once its 5 s ran out, "Skip Intro" comes back, without the fill, whenever the controls
-  show while playback is still in that intro, and hides again with them, focus on it or not (it holds them no longer
-  than the web's does), as the web's untimed offer (Silo's design for intro skipping, `ask`); it is gone once playback
-  leaves the intro, and seeking back in offers it with its 5 s again.
+  controls show; 44 px high, black at 75 % with a white 20 % edge, 14 px semibold. Every pill fills from the left
+  in white 15 % over its 10 s (Silo's apps' time; the web still has 5 s); after an automatic skip "Watch Intro" with
+  "Intro skipped" above it (12 px, white 75 %, shaded so it reads on a bright picture, and read out). "Skip Recap",
+  "Skip Credits" and "Skip Preview" are timed as "Skip Intro" is, and wait while it shows. Once its 10 s ran out, a
+  pill comes back, without the fill, whenever the controls show while playback is still in its part, and hides again
+  with them, focus on it or not (it holds them no longer than the web's does), as the web's untimed offer (Silo's design
+  for intro skipping, `ask`); it is gone once playback leaves the part, and seeking back in offers it with its 10 s
+  again. While the next episode's card shows, the pill is hidden and its time stands.
   That offer takes no focus and gives up the focus the timed pill had; Esc, a remote's Back and a pad's B are not its,
   nor are OK, Space and A from elsewhere: only with focus on it (Tab, or the arrows from the controls) do Enter, Space,
   OK and A press it, as on the web; without focus Space plays and pauses, and over every other pill and focused button
-  of the full player it still does. Esc turns a timed intro pill away before it does anything else. A press is judged by where
+  of the full player it still does. Esc turns a timed pill away, for good, before it does anything else. A press is judged by where
   playback is then, a seek on its way included: Skip Intro and a part's pill skip only from inside their part, Watch
   Intro goes back only from the intro's start on; otherwise the pill just goes, so a press right after seeking away
   never skips what is not marked. From before the intro, Watch Intro lets playback reach the intro, which then plays.

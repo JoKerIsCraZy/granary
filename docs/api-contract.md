@@ -158,6 +158,7 @@ Shared codes a client must handle (full catalog in `silo-server/internal/apiv2/p
 | 404 | `not_found` | Missing or hidden resource (also: unknown `X-Profile-Id`) |
 | 409 | `capability_disabled`, `capability_not_configured`, `conflict` | Feature off / state conflict |
 | 410 | `playback_session_ended` | An administrator ended the playback session: leave playback (sections 8.7, 9.5, 10.1) |
+| 410 | `playback_session_paused_timeout` | The server ended the playback session because it stayed paused too long, for a start that listed `paused_timeout_v1`: leave playback with its own notice (sections 8.7, 8.9, 10.1) |
 | 410 | `device_login_expired` | Only when approving another device's expired sign-in request (not in the MVP); a polling device sees `status: expired` instead |
 | 410 | `client_upgrade_required` | Reserved for the retired `/api/v1` tombstone; no v2 handler emits it today |
 | 422 | `validation_failed` | Bug (or a gated parameter sent without its capability) |
@@ -1809,7 +1810,7 @@ Features the server advertises today include `header_authenticated_media_v1`,
 `embedded_subtitles_v1`, `software_video_decode_v1`, `seek_reanchor_v1`, `output_change_v1`,
 `plan_invalidated_v1`, `plan_source_duration_v1`, `subrip_sidecar_v1`,
 `hls_subtitle_renditions_v1`, `buffering_quality_v1`, `playback_plan_summary_v1`,
-`plan_active_quality_v1`, `marker_thumbnails_v1`, `authorized_media_origins_v1`
+`plan_active_quality_v1`, `marker_thumbnails_v1`, `authorized_media_origins_v1`, `paused_timeout_v1`
 (`silo-server/internal/playback/protocol_v3.go:195-227`). The capabilities document alone also lists
 `sequenced_progress_v1`, `fixed_media_file_v1`, `marker_segments_v1`, `trickplay_v1`,
 `bandwidth_probe_v1` and `connection_speed_v1`
@@ -2027,7 +2028,7 @@ Client rules:
   plan, count it against the 8-attempt budget, and stop with an error when the budget is spent.
 - Resend an unanswered replan with the **identical** body and `replan_request_id`.
 - `404 not_found` → session gone: start a new attempt at the current position.
-  `410 playback_session_ended` → leave, do not restart. `409 conflict` → an identical replan is
+  `410 playback_session_ended` or `410 playback_session_paused_timeout` → leave, do not restart. `409 conflict` → an identical replan is
   still in flight, `failed_plan_id` is no longer current, or the same `replan_request_id` was reused
   with a different body; v2 gives all three the same type, so branch on the status only.
   `503` / `500` → retry.
@@ -2039,7 +2040,7 @@ did not survive: `404` (for example after a server restart), any `409` (on v2 a 
 a stale plan and `installation_changed` cannot be told apart reliably), `403`/`422`, or a decision
 without a plan. Then start a new attempt at the saved position with the current tracks (if that
 start answers `409 installation_changed`, drop the cached capabilities first). `410
-playback_session_ended` still means leave. Never report an outage as
+playback_session_ended` and `410 playback_session_paused_timeout` still mean leave. Never report an outage as
 `failure_recovery`. Android instead waits for reachability and reopens the same URL locally,
 recording `local_mutations: ["transport_reopen"]`.
 
@@ -2409,7 +2410,7 @@ v2 media routes collapse error codes to the HTTP status before the first byte (a
 | `403 profile_verification_required` | PIN profile without valid profile token | PIN entry. |
 | `403 permission_denied` | Session of another user/profile | Terminal for this attempt. |
 | `404 not_found` | Session gone or not rebuildable, segment not yet available, file missing | Ambiguous: follow the reconnect rule (§6.2 of the protocol, see [8.7](#87-replan)); Android retries 404 for up to 90 s. |
-| `410 playback_session_ended` | Session stopped, expired (idle reaper) or admin-terminated: media routes do not distinguish | If the viewer is still watching, ask a JSON route: send a progress sample (or replan). `404` there = expired → start a new attempt at the current position; `410` there = admin stop → leave. |
+| `410 playback_session_ended` | Session ended by an administrator or the paused timeout; since silo-server #5512 the API's own media routes answer any other end `404`, a proxy node and an `st`-only request still `410` for every end | If the viewer is still watching, ask a JSON route: send a progress sample (or replan). `404` there = expired → start a new attempt at the current position; `410` there = admin stop or paused timeout → leave. |
 | `409 conflict` | Route unbound | Replan. |
 | `429 rate_limited` + `Retry-After` | Limiter (defaults 120 req/s, 6000/min per IP) | Back off. |
 | `503 dependency_unavailable` | Temporary (session check, viewer-access timeout, transcode not ready) | Retry with bounded backoff. Only the auth and viewer-access gates set `Retry-After` (5 s / 1 s); media-handler 503s ("manifest not ready", "transcode temporarily unavailable") carry none, so fall back to a client delay (Android: 1, 2, 4, 8 s within 90 s). If it persists, replan. |
@@ -2564,7 +2565,8 @@ Sequence rules (compare-and-set on the attempt row, `last_sequence < sequence`):
 | `409 installation_changed` | `installation_id` is not this server's | Refetch capabilities; start a new attempt. |
 | `403 permission_denied` | Session belongs to another account/profile | Leave playback. |
 | `404 not_found` | Session unknown, expired (24 h after start or last replan), stopped, or reaped as idle | Session is over. If the viewer is still watching, start a new attempt at the saved position. |
-| `410 playback_session_ended` | An administrator ended the session | Leave playback; do **not** restart. |
+| `410 playback_session_ended` | An administrator ended the session (or the paused timeout did, for a start without `paused_timeout_v1`) | Leave playback; do **not** restart. |
+| `410 playback_session_paused_timeout` | The server ended the session after it stayed paused longer than `playback.paused_session_timeout_minutes` (default 15, 0 off), and the start listed `paused_timeout_v1` | Leave playback with "Playback stopped because it was paused for too long." (the web's `web.player.session.endedPausedTimeout`); do **not** restart. |
 | `409 progress_conflict` | Same sequence, different payload | Bug. |
 | `503 dependency_unavailable` | Store unavailable | Retry the identical sample. |
 
@@ -2786,8 +2788,11 @@ and `profile_device`, resolved `profile_device → profile → default`
 - The deprecated `playback.auto_skip_intro` (bool) is mirrored for one release; use it only when the
   settings contract revision is below 7.
 
-Behaviour (`silo-server/docs/design/2026-08-16-intro-skip-mode.md:106-197`), with a 5 s wall-clock
-timer:
+Behaviour (`silo-server/docs/design/2026-08-16-intro-skip-mode.md:106-197`), with a 10 s wall-clock
+timer. The design on silo-server's main still says 5 s (`INTRO_PROMPT_SECONDS = 5`, as the web's
+`useIntroSkipPrompt.ts`); its 2026-11-23 amendment (branch `feat/timed-segment-pills`, d0129e269) makes it 10 s for
+every pill, and Silo's apps ship that (silo-apple `IntroSkipPrompt.promptSeconds`, silo-android
+`DEFAULT_COUNTDOWN_SECONDS`, silo-roku `PROMPT_MS`). Granary follows the apps:
 
 - `never`: nothing.
 - `ask`: entering the intro shows "Skip Intro". Selecting it seeks to `end` and resolves the intro;
@@ -2802,10 +2807,19 @@ timer:
   not-playing states shorter than 1500 ms count as rebuffering and are ignored. The timer starts
   only once playback is actually running.
 
+- Recap and credits (the amendment's "Recap and credits pills"; silo-apple 69925d9f, silo-android
+  bf1c795d7, silo-roku 9b1bccc): "Skip Recap" / "Skip Credits" follow the `ask` table whatever
+  `intro_skip_mode` says, in one press: the timer runs out → hidden and **not** resolved, back without a
+  timer with the controls; Select or Back on the timed pill resolves the range, as does an automatic skip.
+  At most one pill: one that falls due under the intro's pill waits and starts its full timer when it
+  shows; one that showed is covered by the intro's pill with its timer frozen. The Next Up screen hides it
+  and freezes it too. Credits that run to the end keep the client's end-of-file path. The amendment
+  applies the same table to the web's Skip Preview, which Granary has, so its preview pill is timed too.
+  `auto_skip_recap` and `auto_skip_credits` stay booleans.
+
 Android (`silo-android/shared/.../domain/player/IntroAutoSkipController.kt`) keys an intro by
-`sessionId:fileId:start:end`, uses only the singular `intro` of the playing version (so a second
-intro segment is never offered), and shows a manual skip pill for recap and credits that seeks to
-the range end.
+`sessionId:fileId:start:end` and uses only the singular `intro` of the playing version (so a second
+intro segment is never offered); a second controller drives the recap and credits pill on the same rules.
 
 ### 11.3 Chapters
 
@@ -2930,7 +2944,8 @@ handshake (v2)"), the web's `player/hooks/usePlaybackRealtime.ts` and `player/re
 - Ticket: `POST /api/v2/playback/sessions/{session_id}/control/ws-ticket` (bearer and profile headers) with
   `{ "installation_id"? }` → `{ "ticket", "expires_in" (≤ 30 s), "max_connection_seconds" (14400), "protocol":
   "silo.playback-control.v2" }`; single use, for the caller's own session only (403 otherwise, 409 for another
-  installation, 404 once the session ended).
+  installation, 404 for an unknown session, 410 `playback_session_ended` for any stopped attempt, an expiry included, and
+  410 `playback_session_paused_timeout` when the paused timeout ended an attempt that listed `paused_timeout_v1`).
 - Connect: `GET /api/v2/playback/sessions/{session_id}/control/ws`, offering `silo.playback-control.v2` then
   `silo.ticket.<ticket>`; the server selects only the protocol. No token in the URL, no bearer header. Frames over
   64 KiB close it (1009).
@@ -2946,7 +2961,9 @@ handshake (v2)"), the web's `player/hooks/usePlaybackRealtime.ts` and `player/re
   and ignores the rest.
 - Granary (`PlaybackControlLane`): a lane per session that plays, a fresh ticket per connection, back after 0.5, 1, 2,
   5, 10, then 30 s; none on a server that answers the ticket with 404, 501 or 503, and none after an administrator's
-  terminate. Stop and terminate answer first and then end playback with the administrator's words ("An administrator
+  terminate. A ticket refused with 410 `playback_session_paused_timeout` ends the lane and the playback with the
+  paused-too-long notice, as Silo's apps and web player do; one refused with 410 `playback_session_ended` is asked for
+  again, as the progress report decides whether that session expired or was ended. Stop and terminate answer first and then end playback with the administrator's words ("An administrator
   stopped / ended this playback session.", or their own message); a message shows as the web's notice for 8 s.
 
 ### 12.2 Watch Party rooms
@@ -3237,6 +3254,10 @@ HDR with libplacebo. An honest, conservative first report:
 - Subtitles: `sidecar_text`, `ass_styling`, `font_attachments`, `embedded_text`, `embedded_bitmap`
   true; `embedded_subtitles_v1` with `native_embedded` entries for mkv and mp4 using
   `track_identity: "ffmpeg_stream_index"` (mpv's `track-list/N/ff-index`), as Apple does.
+- `paused_timeout_v1` on every start, as Silo's apps send it on video starts (silo-apple 80ae9437, silo-android
+  56e23561a): the server then ends a session paused past `playback.paused_session_timeout_minutes` with
+  `410 playback_session_paused_timeout` on progress, replan and the control ticket (protocol v3 §6.3, silo-server
+  dde5ed21c), and Granary leaves with that notice rather than the administrator's. Attempt-sticky; replans repeat it.
 - HDR facts come from the monitor the window is on (the DXGI output with the largest intersection
   with the window, read with `IDXGIOutput6::GetDesc1`; re-probe when `IDXGIFactory1::IsCurrent`
   turns false). `ColorSpace == DXGI_COLOR_SPACE_RGB_FULL_G2084_NONE_P2020` means HDR10/PQ output is

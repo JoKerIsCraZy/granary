@@ -19161,6 +19161,12 @@
       "value": "أنهى أحد المسؤولين جلسة التشغيل هذه."
     }
   ],
+  "web.player.session.endedPausedTimeout": [
+    {
+      "type": 0,
+      "value": "توقف التشغيل لأنه بقي متوقفًا مؤقتًا مدة طويلة جدًا."
+    }
+  ],
   "web.player.skip.preview": [
     {
       "type": 0,

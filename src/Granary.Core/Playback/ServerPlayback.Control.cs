@@ -21,6 +21,12 @@ public sealed partial class ServerPlayback
     /// <summary>Shown when an administrator ends the session, by terminate or with 410; Silo's apps and web say the same.</summary>
     public static string AdminEndedText => AppText.Get("web.player.session.endedByAdmin");
 
+    /// <summary>
+    /// Shown when the server ended the session because it stayed paused too long (410 <c>playback_session_paused_timeout</c>),
+    /// in the web player's words (<c>VideoPlayer.tsx</c>).
+    /// </summary>
+    public static string PausedTimeoutText => AppText.Get("web.player.session.endedPausedTimeout");
+
     /// <summary>Shown when an administrator stops the session.</summary>
     public static string AdminStoppedText => AppText.Get("granary.player.error.adminStopped");
 
@@ -37,8 +43,17 @@ public sealed partial class ServerPlayback
         }
         string sessionId = progress.SessionId;
         _controlLane.Follow(context.Server.BaseUri, sessionId, context.InstallationId, command => OnControlCommandAsync(sessionId, command),
-            controlEvent => OnControlEvent(sessionId, controlEvent));
+            controlEvent => OnControlEvent(sessionId, controlEvent), () => OnPausedTimeout(sessionId));
     }
+
+    // The lane's ticket learned that the server ended the session for staying paused too long: leave, if it still plays.
+    private void OnPausedTimeout(string sessionId) => _dispatcher.Post(() =>
+    {
+        if (!_stopping && _progress?.SessionId == sessionId && Status.Phase != ServerPlaybackPhase.Failed)
+        {
+            EndedByServer(pausedTooLong: true);
+        }
+    });
 
     private void StopControlLane()
     {

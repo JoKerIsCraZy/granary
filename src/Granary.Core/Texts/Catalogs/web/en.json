@@ -15945,6 +15945,12 @@
       "value": "An administrator ended this playback session."
     }
   ],
+  "web.player.session.endedPausedTimeout": [
+    {
+      "type": 0,
+      "value": "Playback stopped because it was paused for too long."
+    }
+  ],
   "web.player.skip.preview": [
     {
       "type": 0,

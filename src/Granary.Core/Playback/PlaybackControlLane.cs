@@ -20,7 +20,9 @@ public sealed record PlaybackControlReply(bool Completed, string? Error = null, 
 /// the socket, <c>hello</c> once it opened, and for each command an <c>ack</c>, the player's work, and a <c>result</c>.
 /// A lost connection comes back after 0.5, 1, 2, 5, 10, then 30 seconds (from the start again once one held 30 seconds);
 /// playback goes on meanwhile. A server that does not serve the handshake (404, 501, 503) or a session that ended has no
-/// lane, and an administrator's terminate ends it for good.
+/// lane, and an administrator's terminate ends it for good. A ticket refused with 410 <c>playback_session_paused_timeout</c>
+/// ends it too and tells the player, as Silo's apps do; one refused with <c>playback_session_ended</c> is asked for again, as
+/// the server answers that for every stopped attempt, an expiry the next progress report renews included.
 /// </summary>
 /// <remarks>The socket runs off the UI thread; <c>onCommand</c> is called there and hands the work to the player itself.</remarks>
 public sealed class PlaybackControlLane : IAsyncDisposable
@@ -56,10 +58,11 @@ public sealed class PlaybackControlLane : IAsyncDisposable
 
     /// <summary>
     /// Keeps the lane of <paramref name="sessionId"/>, ending the one of an earlier session. <paramref name="onEvent"/> gets the
-    /// server's events, on the lane's thread.
+    /// server's events, on the lane's thread; <paramref name="onPausedTimeout"/> is told, there too, when the server ended the
+    /// session for staying paused too long.
     /// </summary>
     public void Follow(Uri server, string sessionId, string installationId, Func<PlaybackControlCommand, Task<PlaybackControlReply>> onCommand,
-        Action<PlaybackControlEvent>? onEvent = null)
+        Action<PlaybackControlEvent>? onEvent = null, Action? onPausedTimeout = null)
     {
         ArgumentNullException.ThrowIfNull(server);
         ArgumentException.ThrowIfNullOrWhiteSpace(sessionId);
@@ -71,7 +74,7 @@ public sealed class PlaybackControlLane : IAsyncDisposable
         Cancel();
         SessionId = sessionId;
         _run = new CancellationTokenSource();
-        Running = RunAsync(server, sessionId, installationId, onCommand, onEvent, _run.Token);
+        Running = RunAsync(server, sessionId, installationId, onCommand, onEvent, onPausedTimeout, _run.Token);
     }
 
     /// <summary>Ends the lane and waits until its connection closed. Never throws: whatever ended the run was logged.</summary>
@@ -104,7 +107,7 @@ public sealed class PlaybackControlLane : IAsyncDisposable
     }
 
     private async Task RunAsync(Uri server, string sessionId, string installationId, Func<PlaybackControlCommand, Task<PlaybackControlReply>> onCommand,
-        Action<PlaybackControlEvent>? onEvent, CancellationToken cancellationToken)
+        Action<PlaybackControlEvent>? onEvent, Action? onPausedTimeout, CancellationToken cancellationToken)
     {
         int attempt = 0;
         while (!cancellationToken.IsCancellationRequested)
@@ -124,6 +127,13 @@ public sealed class PlaybackControlLane : IAsyncDisposable
             {
                 // The server serves no handshake, or the session ended: there is nothing to keep.
                 _logger.LogInformation("The playback session {SessionId} has no control lane ({Status})", sessionId, ex.Status);
+                return;
+            }
+            catch (SiloApiException ex) when (ex is { Status: 410, Code: ProblemCodes.PlaybackSessionPausedTimeout })
+            {
+                // The server ended the session for staying paused too long: there is nothing to come back to.
+                _logger.LogInformation("The playback session {SessionId} ended after a long pause", sessionId);
+                onPausedTimeout?.Invoke();
                 return;
             }
             catch (Exception ex) when (ex is SiloApiException or HttpRequestException or WebSocketException or InvalidDataException

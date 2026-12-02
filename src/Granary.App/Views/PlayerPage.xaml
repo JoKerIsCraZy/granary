@@ -754,8 +754,8 @@
         </Grid>
 
         <!--
-            The skip pill of Silo's web player: bottom right, above the controls while they show (PlaceSkipPrompt). An intro
-            pill fills from the left with its 5 s, and once they ran out comes back without the fill while the controls show;
+            The skip pill of Silo's web player: bottom right, above the controls while they show (PlaceSkipPrompt). Every
+            pill fills from the left with its 10 s, and once they ran out comes back without the fill while the controls show;
             above an automatic skip's pill, "Intro skipped" confirms it.
         -->
         <!--

@@ -27,8 +27,18 @@ public static class ProblemCodes
     /// <summary>409 on a playback mutation: the <c>installation_id</c> is not this server's. Refetch capabilities, start a new attempt.</summary>
     public const string InstallationChanged = "installation_changed";
 
-    /// <summary>410 on progress, replan or media: an administrator ended the session. Leave playback; do not restart.</summary>
+    /// <summary>
+    /// 410 on progress or replan: an administrator ended the session, or the server ended it for staying paused too long
+    /// and the start did not list <c>paused_timeout_v1</c>. Leave playback; do not restart. A control ticket and media get it
+    /// for other ends too.
+    /// </summary>
     public const string PlaybackSessionEnded = "playback_session_ended";
+
+    /// <summary>
+    /// 410 on progress, replan or the control ticket: the server ended the session because it stayed paused longer than the
+    /// administrator allows (<c>paused_timeout_v1</c>, protocol v3 6.3). Leave playback with its own notice; do not restart.
+    /// </summary>
+    public const string PlaybackSessionPausedTimeout = "playback_session_paused_timeout";
 
     /// <summary>409 on progress: the same sequence was sent with a different sample (a client bug).</summary>
     public const string ProgressConflict = "progress_conflict";

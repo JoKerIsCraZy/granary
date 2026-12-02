@@ -68,6 +68,12 @@ public static class PlaybackFeatures
     /// </summary>
     public const string SoftwareVideoDecodeV1 = "software_video_decode_v1";
 
+    /// <summary>
+    /// The client leaves the player with its own notice on <c>410 playback_session_paused_timeout</c>; without it the server
+    /// answers that end <c>playback_session_ended</c>. Sticky for the attempt.
+    /// </summary>
+    public const string PausedTimeoutV1 = "paused_timeout_v1";
+
     // Features with client-side duties the client does not take on; named so code can say what it leaves out.
     public const string PlanInvalidatedV1 = "plan_invalidated_v1";
     public const string BufferingQualityV1 = "buffering_quality_v1";
