@@ -92,8 +92,8 @@ public sealed partial class AdminInvitationsViewModel(ISessionManager session, A
 
     public bool ViewerIsOwner => _viewerIsOwner;
 
-    /// <summary>The web's notice without its link to General settings, a page Granary does not have.</summary>
-    public string PublicUrlMissingText => AdminText.WithoutLink("web.admin.settings.invitations.publicUrlMissing");
+    /// <summary>The web's notice, its link to General settings (a page Granary does not have) as plain words.</summary>
+    public string PublicUrlMissingText => AdminText.LinkAsText("web.admin.settings.invitations.publicUrlMissing");
 
     /// <summary>The web's failure without its button, which the tab shows on its own.</summary>
     public string CapabilitiesFailedText => AdminText.WithoutTag("web.admin.settings.invitations.capabilitiesFailed", "button");

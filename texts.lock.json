@@ -1,17 +1,17 @@
 {
   "web": {
     "repository": "Silo-Server/silo-server",
-    "commit": "c90e406db71ee468bffdfa5733cd97d1d50b4019",
+    "commit": "21cd7069a07aad6b08f89f567055953f009700e1",
     "path": "web/src/locales",
     "sha256": {
-      "ar": "74a493f5166a1b661e579811058fa964bdf6c2a50140bd0682d6b2f437918f3f",
-      "de": "159cb8db46938118e9cfdcd6829001c495d1155010338e4f97df41b9bac8ef7e",
-      "en": "630b5e1e99f66a2f1b12395ce588e4826da86404bfabe90a4108a768efcfb225",
-      "es": "db64c583f60b66dec7a6b0573466e4565ec7ea74752179a8875c8d5b891409b5",
-      "fr": "fb1080c7c31a8eda2302fd55220cbdee2c32aab726c2ba027d6dd2190d4fa66f",
-      "ja": "1dde9ef3f468196d3eeadf8f9f0c52ac47dab180877be05ebba67b1006f8ed49",
-      "pt-BR": "749826b0672283e471db114a2450b35a1d7e7e89c2d9b8d2a30205fefde7f95b",
-      "zh-Hans": "0daffc14b1328e9c51502a2c5600dd76b28ef878c42d9c17b38692158d4bd5a6"
+      "ar": "89a9b469905ff3a651698480920e29752fcaa31cc348bb191f5e4713ec0f0e6d",
+      "de": "787cd3d17728bcc0c386d844501a8c3d2be3b3bbb7dec4bbaa16475e7e09334c",
+      "en": "586e981dea6f7942bd478e613192291380cc88aeb5f37c88a1c107bf09df0194",
+      "es": "08822f200700a93296485f226bb16815e68bd555f8e61c6e88189932c054bc07",
+      "fr": "3f2c253eb72f1ebf04afbc7dc37c5c7aa1a7f45acdab1340ba59f727217c4f16",
+      "ja": "0c50f11397720e87fd618019178095efc17a85775a56627509e8009fd9da8983",
+      "pt-BR": "4b4e3b6a0c479d1d34033e3368a78526c71f48066404c3e87cbe07a400b62c7a",
+      "zh-Hans": "00232a6807860dda82b158150ac494c0d902411a3ccd5705c410363a4feaa195"
     },
     "note": "Silo's web client translations: <path>/<tag>.json of the repository at the commit, one file per language, each pinned by the SHA-256 of the whole file. scripts/sync-web-texts.ps1 checks them and keeps the keys src/Granary.Core/Texts/Catalogs/web-keys.txt lists, in src/Granary.Core/Texts/Catalogs/web/<tag>.json. Move the pin with the script's -Commit, not by hand (docs/release.md, \"Translations\")."
   }

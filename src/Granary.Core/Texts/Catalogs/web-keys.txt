@@ -1970,6 +1970,45 @@ web.home.page.title
 # More of a card's words, as above under web.calendar.event.badge.seasonPremiere; Remove from Continue Watching and
 # Next Up are Home's (src/Granary.Core/ViewModels/HomeRowViewModel.cs).
 web.home.sectionRow.seriesType
+
+# "Report an issue" on a title's page, in the words of the web's report dialog (components/issues/ReportProblemDialog.tsx),
+# its menu entry (pages/ItemDetail/components/ActionBar.tsx), lib/issueText.ts and reportProblemVersions.ts:
+# src/Granary.App/Controls/ReportProblemPanel.xaml(.cs), DetailHero.xaml and src/Granary.Core/ViewModels/Issues.
+web.issues.actions.reportProblem
+web.issues.category.audio
+web.issues.category.metadata
+web.issues.category.otherProblem
+web.issues.category.subtitles
+web.issues.category.version
+web.issues.category.video
+web.issues.report.categoryLabel
+web.issues.report.description
+web.issues.report.descriptionTracker
+web.issues.report.error.disabled
+web.issues.report.error.generic
+web.issues.report.error.later
+web.issues.report.error.quota
+web.issues.report.error.unavailable
+web.issues.report.noteLabel
+web.issues.report.noteLabelRequired
+web.issues.report.notePlaceholder
+web.issues.report.noteRequiredHint
+web.issues.report.noteTooLong
+web.issues.report.send
+web.issues.report.sending
+web.issues.report.sent.description
+web.issues.report.sent.title
+web.issues.report.title
+web.issues.report.versionLabel
+web.issues.target.episodeWithTitle
+web.issues.target.season
+web.issues.target.titleWithDetail
+web.issues.target.untitled
+web.issues.version.all
+web.issues.version.editionQuality
+web.issues.version.part
+
+# More of a card's words, as above under web.calendar.event.badge.seasonPremiere.
 web.item.card.play
 web.item.card.watched
 

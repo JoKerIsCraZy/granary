@@ -2025,14 +2025,14 @@ stream's commands on Activity and what Users does to accounts, invitations and i
     join groups."), the Marker Editing (on) and Metadata Curation (off) cards with their switch on the right, then the
     web's `PolicyAccessFields` (`AdminPolicyFieldsView` on `AdminPolicyForm`): Library Access with "Inherit from group"
     and its switch ("Inherited: 2 libraries" below, or a row a library, each with its switch, Disabled badge and kind),
-    the web's info line where downloads or their conversion are off on the server, Downloads and Download Transcodes side
-    by side, and Media Requests, each a card with a menu ("Inherited: Not allowed", Allowed, Not allowed); a card in half
+    the web's info line where downloads or their conversion are off on the server, Downloads and Download transcodes side
+    by side, and Media requests, each a card with a menu ("Inherited: Not allowed", Allowed, Not allowed); a card in half
     the width has its name and line on top and the menu under them, as the web's row wraps there. Limits: Max
-    Streams and Max Transcodes, then the remote and local bitrate caps, two a row, each with Override and its switch on
+    streams and Max transcodes, then the remote and local bitrate caps, two a row, each with Override and its switch on
     the right and the default in a dashed box ("Inherited: Unlimited") until overridden; a limit's box then starts from
     what it inherits, with the web's help line ("0 = unlimited"); a cap's menu offers Unlimited, 40 to 1 Mbps and Custom,
-    which takes Mbps beside it. Video and Audio Transcoding cards, Max Playback Quality (a full-width menu, the default
-    "Inherited: Any", then Any, Standard, 4K, with the choice's line under it), and Max Profiles. Each default names
+    which takes Mbps beside it. Video and Audio transcoding cards, Max playback quality (a full-width menu, the default
+    "Inherited: Any", then Any, Standard, 4K, with the choice's line under it), and Max profiles. Each default names
     where it comes from and what it is now, following the role and group picked: the group's, "Admin default: …" for an
     admin, "Server default: …" without a group (`GET /api/v2/admin/users/policy-defaults`). Only what is overridden is
     sent. Save with a limit overridden but empty or invalid shows the Limits tab instead. Save says "Saving..." and stays
@@ -2083,16 +2083,16 @@ stream's commands on Activity and what Users does to accounts, invitations and i
     `/admin/users?tab=invitations` and `?tab=invite-codes`), and Back into the area returns to the tab last shown; a pick
     of Users in the sidebar opens the Users tab.
   - **Invitations** (`AdminInvitationsView` on `AdminInvitationsViewModel`, the web's `InvitationsTab.tsx`,
-    `InvitationList.tsx` and `CreateInvitationForm.tsx`): "Loading invitation capabilities...", "Could not load invitation
-    capabilities." with Reload capabilities, or "Invitations are not configured on this server." Then the web's intro and
+    `InvitationList.tsx` and `CreateInvitationForm.tsx`): "Checking invitation settings…", "Couldn’t check invitation settings." with
+    Try again, or "Invitations are not configured on this server." Then the web's intro and
     Invite someone, which waits, as do the new links, while the server has no public URL: the web's amber notice says
-    "Set the Silo public URL to create invitation links." (its link opening General settings in the server's web app); settings that cannot
+    "Set your server’s public URL in General settings to create invitation links." (its link opening General settings in the server's web app); settings that cannot
     be read block nothing. The history, 50 a page with Load more, in the web's bare table: Recipient (the address, or "Link
     invitation", with the web's details: "Joined by link · “note” · Invited by elena"), Role, Status (Pending filled with
     "expires …", Accepted, Expired, Revoked in outline), Delivery (Link created, Email sent, Email not confirmed in amber
     with the web's tooltip, or a dash), Created, and the row's actions: Replace with a new link (a link invitation) or
-    Copy a new link without emailing, Email a new link where email is set up, both while pending or expired and an
-    admin's only for the Owner, and Revoke this link while pending, asked first ("Revoke the invitation for …? Their link
+    Create a new link without emailing, Email a new link where email is set up, both while pending or expired and an
+    admin's only for the Owner, and Revoke invitation while pending, asked first ("Revoke the invitation for …? Their link
     will stop working."). "No invitations yet. Invite someone to get started." when there are none. A resend or revoke
     that fails may still have happened: it says so with Reload history, and the rows' actions wait until the history is
     read again. A history that cannot be read says "Could not load invitation history. …" with Reload history.
@@ -2103,24 +2103,24 @@ stream's commands on Activity and what Users does to accounts, invitations and i
       first, "Family (default)", or "Server default"; off for an admin), Role (Admin only for the Owner, else the web's
       note), Library access (Inherit from access group and its switch, or a row a library with its switch), the note (its label and hint for a
       link or an email), Create their first profile (only off where the server cannot make it, with the web's line) and
-      the feature tour, each with its line and a switch on the right, and the footer: "Link expires in 7 days · single use" muted on the left, Cancel and Create link or Send invite on the right; the button says "Creating..." or
+      the feature tour, each with its line and a switch on the right, and the footer: "Link expires in 7 days · single use" muted on the left, Cancel and Create link or Send invitation on the right; the button says "Creating..." or
       "Sending...". A failure stays on the dialog with the web's "Reload history before another deliberate attempt" and
       Reload history, and Create waits until the history was read.
-    - **The link**, after Invite someone or a new link (Fresh invitation link): what its delivery did, in the web's words
+    - **The link**, after Invite someone or a new link (New invitation link): what its delivery did, in the web's words
       ("Email sent to …", "Invitation link created. …", "New link created for …"), the link in a box, the web's fine
       print, and Copy link ("Copied to clipboard", off the clipboard's history), which is the only way it leaves the
       dialog; the link is forgotten when the dialog closes or the tab is left.
   - **Invite Codes** (`AdminInviteCodesView` on `AdminInviteCodesViewModel`, the web's `InviteCodesTab.tsx` and
-    `InviteCodeList.tsx`): + Create Code on the right; "Codes only work while public signups are on. Public signups
-    setting" (muted, its link opening the server's web app) or, with signups off, the web's amber notice; "Loading invite
+    `InviteCodeList.tsx`): + Create code on the right; "Invite codes only work while public signups are on." (muted, its link on "public
+    signups" opening the server's web app) or, with signups off, the web's amber notice; "Loading invite
     codes..." or "Unable to load invite codes." with Retry; then the web's bare table, 50 codes a page with Load more:
     Code (in a muted fixed-width chip, Copy code beside it, off the clipboard's history), Label (a muted dash for none),
     Usage ("3 / 10", red once used up), Status (its switch and an outline Active or secondary Disabled badge), Created,
     and Add Uses and Delete (asked first, "Delete invite code "…"? This action cannot be undone."). "No invite codes yet.
     Create one to get started." when there are none. What an action did shows in a line above the table, where the web
-    shows a toast ("Invite code created", "Copied to clipboard"). Create Invite Code (a dialog): Code (a fresh 16-character
-    one, upper case), Label and Max uses (10), and a full-width Create; Top Up Invite Code: what the code has, Additional
-    uses (1) and a full-width Add Uses. A top-up that fails may still have counted: the list is read again either way.
+    shows a toast ("Invite code created", "Copied to clipboard"). Create invite code (a dialog): Code (a fresh 16-character
+    one, upper case), Label and Max uses (10), and a full-width Create; Add uses to invite code: what the code has, Additional
+    uses (1) and a full-width Add uses. A top-up that fails may still have counted: the list is read again either way.
 
 ### Activity indicator
 

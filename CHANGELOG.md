@@ -6,6 +6,11 @@ release's section is what its update says it changes (docs/release.md).
 
 ## [Unreleased]
 
+### Changed
+
+- **Wording** follows Silo's newer web texts: the Playing Next screen's button reads Play Next Up, and Admin's
+  invitations, invite codes and user limits use the web's plainer words.
+
 ## [0.6.3] - 2026-12-02
 
 ### Added

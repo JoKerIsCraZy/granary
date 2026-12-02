@@ -1038,7 +1038,7 @@
   "upNext.playNow": [
     {
       "type": 0,
-      "value": "Jetzt abspielen"
+      "value": "Nächste Folge abspielen"
     }
   ],
   "watchParty.button.imReady": [
@@ -1692,7 +1692,7 @@
   "web.admin.common.downloadAccess.conversionOff": [
     {
       "type": 0,
-      "value": "Der Server erstellt keine gerätefreundlichen Kopien, daher ist jeder Download die Originaldatei. Schalte das unter "
+      "value": "Gerätefreundliche Kopien sind ausgeschaltet, daher verwendet jeder Download die Originaldatei. Schalte dies unter "
     },
     {
       "type": 8,
@@ -3940,7 +3940,7 @@
   "web.admin.settings.hooks.inviteCodes.topUpFailed": [
     {
       "type": 0,
-      "value": "Prüfe die aktuelle maximale Nutzungszahl des Codes, bevor du das Aufstocken erneut versuchst. "
+      "value": "Prüfe die aktuelle maximale Nutzungszahl des Codes, bevor du es erneut versuchst. "
     },
     {
       "type": 1,
@@ -3950,13 +3950,13 @@
   "web.admin.settings.hooks.inviteCodes.topUpUnconfirmed": [
     {
       "type": 0,
-      "value": "Das Ergebnis konnte nicht bestätigt werden."
+      "value": "Es konnte nicht bestätigt werden, ob die Nutzungen hinzugefügt wurden."
     }
   ],
   "web.admin.settings.hooks.inviteCodes.toppedUp": [
     {
       "type": 0,
-      "value": "Einladungscode aufgestockt"
+      "value": "Nutzungen zum Einladungscode hinzugefügt"
     }
   ],
   "web.admin.settings.hooks.inviteCodes.updateFailed": [
@@ -3968,7 +3968,7 @@
   "web.admin.settings.invitations.capabilitiesFailed": [
     {
       "type": 0,
-      "value": "Die Einladungsfunktionen konnten nicht geladen werden. "
+      "value": "Die Einladungseinstellungen konnten nicht geprüft werden. "
     },
     {
       "type": 8,
@@ -3976,7 +3976,7 @@
       "children": [
         {
           "type": 0,
-          "value": "Funktionen neu laden"
+          "value": "Erneut versuchen"
         }
       ]
     }
@@ -4030,7 +4030,7 @@
   "web.admin.settings.invitations.create.emailHint": [
     {
       "type": 0,
-      "value": "Diese Adresse ist zugleich Empfängeradresse und Benutzername für die Anmeldung."
+      "value": "Wird zum Senden der Einladung und als Benutzername für die Anmeldung verwendet."
     }
   ],
   "web.admin.settings.invitations.create.emailLabel": [
@@ -4048,7 +4048,7 @@
   "web.admin.settings.invitations.create.emailOptionBody": [
     {
       "type": 0,
-      "value": "Wir senden den Link per E-Mail. Du kannst ihn auch kopieren."
+      "value": "Silo sendet den Link per E-Mail. Du kannst ihn auch kopieren."
     }
   ],
   "web.admin.settings.invitations.create.emailOptionUnavailable": [
@@ -4092,13 +4092,13 @@
   "web.admin.settings.invitations.create.finePrintEmail": [
     {
       "type": 0,
-      "value": "Der Link funktioniert einmal und läuft in 7 Tagen ab. Erneutes Senden erzeugt einen neuen Link und macht diesen ungültig."
+      "value": "Dieser Link funktioniert einmal und läuft in 7 Tagen ab. Späteres erneutes Senden erstellt einen neuen Link und macht diesen ungültig."
     }
   ],
   "web.admin.settings.invitations.create.finePrintLink": [
     {
       "type": 0,
-      "value": "Der Link funktioniert einmal und läuft in 7 Tagen ab. Jeder mit dem Link kann ihn verwenden. Widerrufe ihn im Verlauf, falls er bei der falschen Person landet."
+      "value": "Dieser Link funktioniert einmal und läuft in 7 Tagen ab. Wer diesen Link hat, kann ihn verwenden – widerrufe ihn im Verlauf, falls er an die falsche Person weitergegeben wurde."
     }
   ],
   "web.admin.settings.invitations.create.inheritGroup": [
@@ -4110,7 +4110,7 @@
   "web.admin.settings.invitations.create.libraryHint": [
     {
       "type": 0,
-      "value": "Das bei der Annahme erstellte Konto erhält den Mediathekszugriff der gewählten Gruppe."
+      "value": "Verwendet die Mediatheken, die für die ausgewählte Zugriffsgruppe erlaubt sind."
     }
   ],
   "web.admin.settings.invitations.create.linkOption": [
@@ -4128,7 +4128,7 @@
   "web.admin.settings.invitations.create.noDefaultProfile": [
     {
       "type": 0,
-      "value": "Dieser Server kann kein Standardprofil atomar erstellen. Schalte die Profiloption aus, um eine Einladung ohne Profil zu erstellen."
+      "value": "Dieser Server kann bei einer Einladung kein erstes Profil erstellen. „Erstes Profil erstellen“ muss ausgeschaltet sein, um fortzufahren."
     }
   ],
   "web.admin.settings.invitations.create.noteHintEmail": [
@@ -4188,7 +4188,7 @@
   "web.admin.settings.invitations.create.reloadBeforeRetry": [
     {
       "type": 0,
-      "value": "Lade den Verlauf neu, bevor du es bewusst erneut versuchst; die Einladung existiert möglicherweise bereits."
+      "value": "Die Einladung wurde möglicherweise bereits erstellt. Lade den Verlauf zur Prüfung neu, bevor du es erneut versuchst."
     }
   ],
   "web.admin.settings.invitations.create.reloadFailed": [
@@ -4254,7 +4254,7 @@
   "web.admin.settings.invitations.delivery.failed": [
     {
       "type": 0,
-      "value": "Die Einladung wurde erstellt, aber die E-Mail-Zustellung ist fehlgeschlagen oder ungewiss. Dieser Link bleibt aktiv; stelle ihn selbst zu."
+      "value": "Die Einladung wurde erstellt, aber die E-Mail-Zustellung ist fehlgeschlagen oder konnte nicht bestätigt werden. Der Link funktioniert weiterhin – teile ihn selbst."
     }
   ],
   "web.admin.settings.invitations.delivery.linkCreated": [
@@ -4280,7 +4280,7 @@
   "web.admin.settings.invitations.delivery.notConfigured": [
     {
       "type": 0,
-      "value": "E-Mail ist nicht konfiguriert. Die Einladung wurde erstellt; stelle diesen Link selbst zu."
+      "value": "Auf diesem Server ist keine E-Mail eingerichtet. Die Einladung wurde erstellt – teile diesen Link selbst."
     }
   ],
   "web.admin.settings.invitations.delivery.sent": [
@@ -4294,7 +4294,7 @@
     },
     {
       "type": 0,
-      "value": " gesendet. Die Zustellung ist nicht garantiert. Du kannst den Link unten kopieren."
+      "value": " gesendet. Du kannst auch den Link unten kopieren, falls sie nicht ankommt."
     }
   ],
   "web.admin.settings.invitations.deliveryLabel.emailSent": [
@@ -4312,7 +4312,7 @@
   "web.admin.settings.invitations.deliveryLabel.emailUnconfirmedTitle": [
     {
       "type": 0,
-      "value": "Die E-Mail ist fehlgeschlagen oder ihre Zustellung ist ungewiss. Der Link funktioniert weiterhin."
+      "value": "Die E-Mail-Zustellung ist fehlgeschlagen oder konnte nicht bestätigt werden, aber der Link funktioniert weiterhin."
     }
   ],
   "web.admin.settings.invitations.deliveryLabel.link": [
@@ -4382,7 +4382,7 @@
   "web.admin.settings.invitations.loadingCapabilities": [
     {
       "type": 0,
-      "value": "Einladungsfunktionen werden geladen …"
+      "value": "Einladungseinstellungen werden geprüft…"
     }
   ],
   "web.admin.settings.invitations.notConfigured": [
@@ -4394,7 +4394,7 @@
   "web.admin.settings.invitations.publicUrlMissing": [
     {
       "type": 0,
-      "value": "Lege die öffentliche URL von Silo fest, um Einladungslinks zu erstellen. "
+      "value": "Lege die öffentliche URL deines Servers unter "
     },
     {
       "type": 8,
@@ -4405,6 +4405,10 @@
           "value": "Allgemeine Einstellungen"
         }
       ]
+    },
+    {
+      "type": 0,
+      "value": " fest, um Einladungslinks zu erstellen."
     }
   ],
   "web.admin.settings.invitations.reloadHistory": [
@@ -4416,13 +4420,13 @@
   "web.admin.settings.invitations.resend.creating": [
     {
       "type": 0,
-      "value": "Neue Einladung wird erstellt …"
+      "value": "Neuer Link wird erstellt…"
     }
   ],
   "web.admin.settings.invitations.resend.description": [
     {
       "type": 0,
-      "value": "Ein Ersatz macht den vorherigen Link ungültig."
+      "value": "Das Erstellen eines neuen Links macht den vorherigen ungültig."
     }
   ],
   "web.admin.settings.invitations.resend.finePrint": [
@@ -4440,13 +4444,13 @@
   "web.admin.settings.invitations.resend.uncertain": [
     {
       "type": 0,
-      "value": "Das Ergebnis ist möglicherweise unklar. Lade den Verlauf neu, bevor du die Einladung bewusst erneut sendest."
+      "value": "Ein neuer Link wurde möglicherweise bereits erstellt. Lade den Verlauf zur Prüfung neu, bevor du es erneut versuchst."
     }
   ],
   "web.admin.settings.invitations.resendFailed": [
     {
       "type": 0,
-      "value": "Die Einladung konnte nicht erneut gesendet werden. Lade den Verlauf neu, bevor du fortfährst."
+      "value": "Es konnte kein neuer Einladungslink erstellt werden. Lade den Verlauf neu, bevor du es erneut versuchst."
     }
   ],
   "web.admin.settings.invitations.revoke.confirm": [
@@ -4490,7 +4494,7 @@
   "web.admin.settings.invitations.row.copyNewLink": [
     {
       "type": 0,
-      "value": "Neuen Link kopieren, ohne E-Mail zu senden"
+      "value": "Neuen Link ohne E-Mail erstellen"
     }
   ],
   "web.admin.settings.invitations.row.emailNewLink": [
@@ -4558,7 +4562,7 @@
   "web.admin.settings.invitations.row.revokeLink": [
     {
       "type": 0,
-      "value": "Diesen Link widerrufen"
+      "value": "Einladung widerrufen"
     }
   ],
   "web.admin.settings.invitations.status.accepted": [
@@ -4768,13 +4772,13 @@
       "children": [
         {
           "type": 0,
-          "value": "Öffentliche Registrierungen sind deaktiviert"
+          "value": "Öffentliche Registrierungen sind ausgeschaltet"
         }
       ]
     },
     {
       "type": 0,
-      "value": " – diese Codes funktionieren erst, wenn du sie aktivierst. "
+      "value": " – diese Codes funktionieren erst, wenn du "
     },
     {
       "type": 8,
@@ -4782,15 +4786,19 @@
       "children": [
         {
           "type": 0,
-          "value": "Einstellung „Öffentliche Registrierungen“"
+          "value": "öffentliche Registrierungen"
         }
       ]
+    },
+    {
+      "type": 0,
+      "value": " einschaltest."
     }
   ],
   "web.admin.settings.inviteCodes.signupsOn": [
     {
       "type": 0,
-      "value": "Codes funktionieren nur, solange öffentliche Registrierungen aktiviert sind. "
+      "value": "Einladungscodes funktionieren nur, solange "
     },
     {
       "type": 8,
@@ -4798,9 +4806,13 @@
       "children": [
         {
           "type": 0,
-          "value": "Einstellung „Öffentliche Registrierungen“"
+          "value": "öffentliche Registrierungen"
         }
       ]
+    },
+    {
+      "type": 0,
+      "value": " eingeschaltet sind."
     }
   ],
   "web.admin.settings.inviteCodes.status.active": [
@@ -4884,7 +4896,7 @@
   "web.admin.settings.inviteCodes.topUp.title": [
     {
       "type": 0,
-      "value": "Einladungscode aufstocken"
+      "value": "Nutzungen zum Einladungscode hinzufügen"
     }
   ],
   "web.admin.settings.inviteCodes.topUpForm.adding": [
@@ -4914,7 +4926,7 @@
   "web.admin.settings.inviteCodes.topUpLabel": [
     {
       "type": 0,
-      "value": "Einladungscode "
+      "value": "Nutzungen zum Einladungscode "
     },
     {
       "type": 1,
@@ -4922,7 +4934,7 @@
     },
     {
       "type": 0,
-      "value": " aufstocken"
+      "value": " hinzufügen"
     }
   ],
   "web.admin.settings.inviteCodes.usageCount": [
@@ -13113,6 +13125,248 @@
       "value": "Serie"
     }
   ],
+  "web.issues.actions.reportProblem": [
+    {
+      "type": 0,
+      "value": "Problem melden"
+    }
+  ],
+  "web.issues.category.audio": [
+    {
+      "type": 0,
+      "value": "Audio"
+    }
+  ],
+  "web.issues.category.metadata": [
+    {
+      "type": 0,
+      "value": "Details oder Bilder"
+    }
+  ],
+  "web.issues.category.otherProblem": [
+    {
+      "type": 0,
+      "value": "Sonstiges"
+    }
+  ],
+  "web.issues.category.subtitles": [
+    {
+      "type": 0,
+      "value": "Untertitel"
+    }
+  ],
+  "web.issues.category.version": [
+    {
+      "type": 0,
+      "value": "Falsche Version oder Fassung"
+    }
+  ],
+  "web.issues.category.video": [
+    {
+      "type": 0,
+      "value": "Video"
+    }
+  ],
+  "web.issues.report.categoryLabel": [
+    {
+      "type": 0,
+      "value": "Was stimmt nicht?"
+    }
+  ],
+  "web.issues.report.description": [
+    {
+      "type": 0,
+      "value": "Teile den Admins mit, was nicht stimmt. Andere Personen auf diesem Server sehen es nicht."
+    }
+  ],
+  "web.issues.report.descriptionTracker": [
+    {
+      "type": 0,
+      "value": "Teile den Admins mit, was nicht stimmt. Andere Personen auf diesem Server sehen es nicht. Es wird außerdem mit deinem Namen an den Issue-Tracker gesendet, den die Admins nutzen."
+    }
+  ],
+  "web.issues.report.error.disabled": [
+    {
+      "type": 0,
+      "value": "Probleme sind auf diesem Server deaktiviert."
+    }
+  ],
+  "web.issues.report.error.generic": [
+    {
+      "type": 0,
+      "value": "Dieses Problem konnte nicht gemeldet werden. Versuche es erneut."
+    }
+  ],
+  "web.issues.report.error.later": [
+    {
+      "type": 0,
+      "value": "Du kannst gerade keine weiteren Probleme melden. Versuche es später erneut."
+    }
+  ],
+  "web.issues.report.error.quota": [
+    {
+      "type": 0,
+      "value": "Du hast zu viele offene Probleme. Du kannst weitere melden, sobald einige behoben sind."
+    }
+  ],
+  "web.issues.report.error.unavailable": [
+    {
+      "type": 0,
+      "value": "Dieser Titel ist für dich nicht mehr verfügbar."
+    }
+  ],
+  "web.issues.report.noteLabel": [
+    {
+      "type": 0,
+      "value": "Details (optional)"
+    }
+  ],
+  "web.issues.report.noteLabelRequired": [
+    {
+      "type": 0,
+      "value": "Details"
+    }
+  ],
+  "web.issues.report.notePlaceholder": [
+    {
+      "type": 0,
+      "value": "Zum Beispiel: Der Ton ist nach dem Vorspann nicht synchron"
+    }
+  ],
+  "web.issues.report.noteRequiredHint": [
+    {
+      "type": 0,
+      "value": "Beschreibe das Problem, um es unter „Sonstiges“ zu melden."
+    }
+  ],
+  "web.issues.report.noteTooLong": [
+    {
+      "type": 0,
+      "value": "Bleib unter "
+    },
+    {
+      "type": 1,
+      "value": "max"
+    },
+    {
+      "type": 0,
+      "value": " Zeichen."
+    }
+  ],
+  "web.issues.report.send": [
+    {
+      "type": 0,
+      "value": "Problem melden"
+    }
+  ],
+  "web.issues.report.sending": [
+    {
+      "type": 0,
+      "value": "Wird gesendet…"
+    }
+  ],
+  "web.issues.report.sent.description": [
+    {
+      "type": 0,
+      "value": "Danke. Du wirst benachrichtigt, wenn ein Admin antwortet oder das Problem aktualisiert."
+    }
+  ],
+  "web.issues.report.sent.title": [
+    {
+      "type": 0,
+      "value": "Problem gemeldet"
+    }
+  ],
+  "web.issues.report.title": [
+    {
+      "type": 0,
+      "value": "Problem melden"
+    }
+  ],
+  "web.issues.report.versionLabel": [
+    {
+      "type": 0,
+      "value": "Version"
+    }
+  ],
+  "web.issues.target.episodeWithTitle": [
+    {
+      "type": 1,
+      "value": "code"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
+  "web.issues.target.season": [
+    {
+      "type": 0,
+      "value": "Staffel "
+    },
+    {
+      "type": 1,
+      "value": "season"
+    }
+  ],
+  "web.issues.target.titleWithDetail": [
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 1,
+      "value": "detail"
+    }
+  ],
+  "web.issues.target.untitled": [
+    {
+      "type": 0,
+      "value": "Ohne Titel"
+    }
+  ],
+  "web.issues.version.all": [
+    {
+      "type": 0,
+      "value": "Alle Versionen"
+    }
+  ],
+  "web.issues.version.editionQuality": [
+    {
+      "type": 1,
+      "value": "edition"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 1,
+      "value": "quality"
+    }
+  ],
+  "web.issues.version.part": [
+    {
+      "type": 1,
+      "value": "label"
+    },
+    {
+      "type": 0,
+      "value": " · Teil "
+    },
+    {
+      "type": 1,
+      "value": "part"
+    }
+  ],
   "web.item.card.play": [
     {
       "type": 1,
@@ -16890,7 +17144,7 @@
   "web.profiles.userPolicy.adminQuality": [
     {
       "type": 0,
-      "value": "Verwendet die Standard-Qualitätsgrenze des Admins."
+      "value": "Verwendet die Qualitätsgrenze des Admin-Standards."
     }
   ],
   "web.profiles.userPolicy.adminValue": [
@@ -16918,7 +17172,7 @@
   "web.profiles.userPolicy.audioTranscodingHint": [
     {
       "type": 0,
-      "value": "Audiokonvertierung ohne Videokodierung."
+      "value": "Audiospuren konvertieren, ohne das Video neu zu kodieren."
     }
   ],
   "web.profiles.userPolicy.downloadTranscodes": [
@@ -17070,7 +17324,7 @@
   "web.profiles.userPolicy.serverQuality": [
     {
       "type": 0,
-      "value": "Verwendet die Standard-Qualitätsgrenze des Servers."
+      "value": "Verwendet die Qualitätsgrenze des Server-Standards."
     }
   ],
   "web.profiles.userPolicy.serverValue": [
