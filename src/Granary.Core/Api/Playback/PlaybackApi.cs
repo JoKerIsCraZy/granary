@@ -5,7 +5,8 @@ namespace Granary.Core.Api.Playback;
 /// including the capabilities read. Problems arrive as <see cref="SiloApiException"/>; the ones a session has to
 /// tell apart are <see cref="ProblemCodes.InstallationChanged"/> (409: refetch capabilities, start a new attempt),
 /// <see cref="ProblemCodes.NotFound"/> (404: the session is gone, start a new attempt at the current position) and
-/// <see cref="ProblemCodes.PlaybackSessionEnded"/> (410: an administrator ended it, leave playback).
+/// <see cref="ProblemCodes.PlaybackSessionEnded"/> and <see cref="ProblemCodes.PlaybackSessionPausedTimeout"/> (410: an
+/// administrator ended it, or it stayed paused too long; leave playback).
 /// </summary>
 /// <remarks>
 /// The checks made before sending catch client bugs that the server would answer with 422; they cover the rules

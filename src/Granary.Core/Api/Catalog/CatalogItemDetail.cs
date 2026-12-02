@@ -166,8 +166,11 @@ public sealed record FileVersion
     /// <summary>The edition as the file names it, for example <c>Director's Cut</c>.</summary>
     public string? EditionRaw { get; init; }
 
-    /// <summary>This file's part within its presentation, counted from 0.</summary>
+    /// <summary>This file's part within its presentation, counted from 1.</summary>
     public int PresentationPartIndex { get; init; }
+
+    /// <summary>How many files the presentation is split into; 0 or 1 for one whole file.</summary>
+    public int PresentationPartTotal { get; init; }
 
     /// <summary>
     /// The episodes a multi-episode file holds, first and last (S01E05-E06: 5 and 6); absent for a file of one episode. Such

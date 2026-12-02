@@ -910,14 +910,17 @@ A title plays through one `ServerPlayback` (Granary.Core) per start of the playe
 - **Markers** (11.1, 11.2): the playing file's intro (its single projection, as Android takes it), recaps, credits
   and previews come from the watch detail, then from a second read that names the file once its first frame
   shows (`file_id`, which makes the server fill markers it finds on demand); a failed read changes nothing.
-  `MarkerPrompts` follows the position: with `playback.intro_skip_mode` `ask` the intro offers "Skip Intro" for 5 s
-  of playing time (a pause stops the clock, a stall only after 1.5 s), and after that, until playback leaves the
+  `MarkerPrompts` follows the position: with `playback.intro_skip_mode` `ask` the intro offers "Skip Intro" for 10 s
+  of playing time (Silo's apps' constant; the design on silo-server's main and the web still say 5 s) (a pause stops the clock, a stall only after 1.5 s), and after that, until playback leaves the
   intro, without a timer while the controls show (`FollowControls`, fed by the page through
   `PlayerViewModel.AreControlsShown`; the pill says `WithControls`, so the page gives it no focus and no keys from
   elsewhere), `always` skips it and offers "Watch Intro";
   a picked, turned away (Esc) or settled intro is not offered again in that playback. Recap, credits and preview
-  get a pill that stays, and skip themselves once where `playback.auto_skip_recap` or `auto_skip_credits` say so,
-  as Apple's client does. The settings are read as their own batch; an unknown mode neither prompts nor skips.
+  get a pill on the same `ask` rules whatever the intro mode, as Silo's apps time them: 10 s with their own clock, then
+  back without a timer with the controls; a pick or Esc resolves the part. The part's pill waits behind the intro's with
+  its clock standing, and `PlayerViewModel` stands both clocks while the next episode's card or screen covers them or a
+  room's guest cannot seek. They skip themselves once where `playback.auto_skip_recap` or `auto_skip_credits` say so,
+  as Apple's client does, which resolves them too. The settings are read as their own batch; an unknown mode neither prompts nor skips.
   Each part carries where its kind came from (`MarkerProvenance`, from the watch detail's or a save's singular range,
   and part of the part's equality, so a read that names another source is news); where
   `playback.show_marker_confidence` or `show_marker_source` say so, the pill has a line naming it, as the web's

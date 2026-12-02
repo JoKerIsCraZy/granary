@@ -19,6 +19,9 @@ public enum ProgressOutcome
     /// <summary>410 or 403: the session was ended for this viewer (an administrator's stop). Leave playback.</summary>
     SessionEnded,
 
+    /// <summary>410 <c>playback_session_paused_timeout</c>: the server ended the session for staying paused too long. Leave playback.</summary>
+    SessionPausedTimeout,
+
     /// <summary>409 <c>installation_changed</c>: the server was reinstalled; fetch its capabilities again and start anew.</summary>
     InstallationChanged,
 }
@@ -183,6 +186,7 @@ public sealed class PlaybackProgress(
     private static ProgressOutcome? SessionOutcome(SiloApiException ex) => ex switch
     {
         { Status: 404 } => ProgressOutcome.SessionGone,
+        { Status: 410, Code: ProblemCodes.PlaybackSessionPausedTimeout } => ProgressOutcome.SessionPausedTimeout,
         { Status: 410 or 403 } => ProgressOutcome.SessionEnded,
         { Status: 409, Code: ProblemCodes.InstallationChanged } => ProgressOutcome.InstallationChanged,
         _ => null,

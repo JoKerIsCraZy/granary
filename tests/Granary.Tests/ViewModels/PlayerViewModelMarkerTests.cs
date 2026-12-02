@@ -207,7 +207,7 @@ public sealed class PlayerViewModelMarkerTests
         Assert.True(viewModel.HasSkipPrompt);
         Assert.Equal("Skip Intro", viewModel.SkipLabel);
         At(63, afterSeconds: 2);
-        Assert.Equal(0.4, viewModel.SkipProgress, 2);
+        Assert.Equal(0.2, viewModel.SkipProgress, 2);
 
         viewModel.SkipCommand.Execute(null);
 
@@ -222,7 +222,7 @@ public sealed class PlayerViewModelMarkerTests
     {
         var viewModel = await PlayingAsync();
         At(61);
-        At(66, afterSeconds: 5);
+        At(71, afterSeconds: 10);
         Assert.False(viewModel.HasSkipPrompt);
 
         viewModel.AreControlsShown = true;
@@ -246,7 +246,7 @@ public sealed class PlayerViewModelMarkerTests
         Assert.True(viewModel.HasSkipPrompt);
         Assert.False(viewModel.IsSkipPromptWithControls);
 
-        At(66, afterSeconds: 5);
+        At(71, afterSeconds: 10);
 
         Assert.True(viewModel.HasSkipPrompt);
         Assert.True(viewModel.IsSkipPromptWithControls);
@@ -258,7 +258,7 @@ public sealed class PlayerViewModelMarkerTests
     {
         var viewModel = await PlayingAsync();
         At(61);
-        At(66, afterSeconds: 5);
+        At(71, afterSeconds: 10);
         viewModel.AreControlsShown = true;
 
         Assert.False(viewModel.DismissSkipPrompt());
@@ -280,7 +280,7 @@ public sealed class PlayerViewModelMarkerTests
         At(61);
         Assert.False(viewModel.SpacePressesSkipPrompt(hasFocus: true));
 
-        At(66, afterSeconds: 5);
+        At(71, afterSeconds: 10);
         Assert.True(viewModel.SpacePressesSkipPrompt(hasFocus: true));
         Assert.False(viewModel.SpacePressesSkipPrompt(hasFocus: false));
 
@@ -297,7 +297,7 @@ public sealed class PlayerViewModelMarkerTests
     {
         var viewModel = await PlayingAsync();
         At(61);
-        At(66, afterSeconds: 5);
+        At(71, afterSeconds: 10);
 
         Playback.Raise(new ServerPlaybackStatus(ServerPlaybackPhase.Reconnecting));
         viewModel.AreControlsShown = true;
@@ -318,7 +318,7 @@ public sealed class PlayerViewModelMarkerTests
         var viewModel = await PlayingAsync();
         viewModel.AreControlsShown = true;
         At(61);
-        At(66, afterSeconds: 5);
+        At(71, afterSeconds: 10);
         Assert.True(viewModel.IsSkipPromptWithControls);
 
         Playback.Raise(new ServerPlaybackStatus(ServerPlaybackPhase.Reconnecting));
@@ -341,7 +341,7 @@ public sealed class PlayerViewModelMarkerTests
         Playback.Raise(new ServerPlaybackStatus(ServerPlaybackPhase.Playing));
         Playback.RaiseMarkers([Intro]);
         At(61);
-        At(66, afterSeconds: 5);
+        At(71, afterSeconds: 10);
 
         Assert.True(viewModel.HasSkipPrompt);
         Assert.True(viewModel.IsSkipPromptWithControls);
@@ -460,16 +460,37 @@ public sealed class PlayerViewModelMarkerTests
     }
 
     [Fact]
-    public async Task TheCreditsPill_Stays_AndShowsNoTime()
+    public async Task TheCreditsPill_ShowsItsTime_GoesAfterTenSeconds_AndComesBackWithTheControls()
     {
         var viewModel = await PlayingAsync();
 
         At(2510);
-        At(2540, afterSeconds: 30);
-
+        At(2515, afterSeconds: 5);
         Assert.True(viewModel.HasSkipPrompt);
         Assert.Equal("Skip Credits", viewModel.SkipLabel);
+        Assert.Equal(0.5, viewModel.SkipProgress, 2);
+        Assert.False(viewModel.IsSkipPromptWithControls);
+
+        At(2520, afterSeconds: 5);
+        Assert.False(viewModel.HasSkipPrompt);
+
+        viewModel.AreControlsShown = true;
+        Assert.True(viewModel.HasSkipPrompt);
+        Assert.True(viewModel.IsSkipPromptWithControls);
         Assert.Equal(0, viewModel.SkipProgress);
+    }
+
+    [Fact]
+    public async Task Esc_TurnsATimedCreditsPillAway_ForGood()
+    {
+        var viewModel = await PlayingAsync();
+        At(2510);
+
+        Assert.True(viewModel.DismissSkipPrompt());
+        Assert.False(viewModel.HasSkipPrompt);
+        viewModel.AreControlsShown = true;
+        At(2530, afterSeconds: 20);
+        Assert.False(viewModel.HasSkipPrompt);
     }
 
     [Fact]

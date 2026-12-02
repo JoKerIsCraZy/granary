@@ -307,6 +307,8 @@ public sealed partial class ServerPlayback : IServerPlayback
     // A new attempt: a fresh attempt id and, from the server, a fresh session.
     private async Task StartAttemptAsync(double? startPosition, CancellationToken cancellationToken = default)
     {
+        // A failure while the server answers (the old session ended for the pause, say) moves the generation on.
+        int generation = _generation;
         for (int tries = 0; ; tries++)
         {
             _attemptId = Guid.NewGuid().ToString();
@@ -315,11 +317,16 @@ public sealed partial class ServerPlayback : IServerPlayback
             {
                 decision = await _starter.StartAsync(_context!, _attemptId, startPosition, cancellationToken);
             }
+            catch (Exception) when (Superseded(generation))
+            {
+                // Left, or ended for good, while the server was starting: nothing to retry and nothing to report.
+                return;
+            }
             catch (SiloApiException ex) when (ex is { Status: 409, Code: ProblemCodes.InstallationChanged } && tries == 0)
             {
                 // The server was reinstalled: ask for its new installation once, then start anew.
                 _logger.LogInformation("The server's playback installation changed; starting again");
-                if (await RefreshCapabilitiesAsync(cancellationToken))
+                if (await RefreshCapabilitiesAsync(cancellationToken) && !Superseded(generation))
                 {
                     continue;
                 }
@@ -332,9 +339,9 @@ public sealed partial class ServerPlayback : IServerPlayback
                 Fail(described.Message, described.CanRetry);
                 return;
             }
-            if (_stopping)
+            if (Superseded(generation))
             {
-                // Left while the server was starting: end the session it made for nobody.
+                // Left, or ended for good, while the server was starting: end the session it made for nobody.
                 if (decision.SessionId is { } session)
                 {
                     Retire(NewSession(session), position: 0);
@@ -689,7 +696,8 @@ public sealed partial class ServerPlayback : IServerPlayback
         }
         int generation = _generation;
         var outcome = await progress.ReportAsync(SourcePosition, _paused);
-        if (Superseded(generation))
+        // An answer about a session already replaced (a new version, say) says nothing about the one playing now.
+        if (Superseded(generation) || !ReferenceEquals(progress, _progress))
         {
             return;
         }
@@ -710,6 +718,9 @@ public sealed partial class ServerPlayback : IServerPlayback
                 break;
             case ProgressOutcome.SessionEnded:
                 EndedByServer();
+                break;
+            case ProgressOutcome.SessionPausedTimeout:
+                EndedByServer(pausedTooLong: true);
                 break;
         }
     }
@@ -752,14 +763,19 @@ public sealed partial class ServerPlayback : IServerPlayback
     // After 409 installation_changed: the server was reinstalled, so its installation id is new.
     private async Task<bool> RefreshCapabilitiesAsync(CancellationToken cancellationToken = default)
     {
+        int generation = _generation;
         try
         {
             _context = await _starter.WithFreshCapabilitiesAsync(_context!, cancellationToken);
-            return !_stopping;
+            return !Superseded(generation);
         }
         catch (PlaybackUnavailableException ex)
         {
-            Fail(ex.Message, ex.CanRetry);
+            // Playback that ended meanwhile (paused too long, say) keeps the notice it ended with.
+            if (!Superseded(generation))
+            {
+                Fail(ex.Message, ex.CanRetry);
+            }
             return false;
         }
     }

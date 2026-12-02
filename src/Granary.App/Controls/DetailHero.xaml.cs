@@ -4,6 +4,7 @@ using Granary.Core.Texts;
 using Granary.Core.ViewModels;
 using Granary.Core.ViewModels.Collections;
 using Granary.Core.ViewModels.Detail;
+using Granary.Core.ViewModels.Issues;
 using Granary.Core.ViewModels.WatchParty;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
@@ -29,6 +30,7 @@ public sealed partial class DetailHero : UserControl
     {
         Party = App.Services.GetRequiredService<StartPartyViewModel>();
         Party.CopyText = SecretClipboard.Copy;
+        Report = App.Services.GetRequiredService<ReportProblemViewModel>();
         InitializeComponent();
         // The menu's Watch Party entry follows the page, the server's rooms and this profile's room while the hero shows.
         // Loaded and Unloaded can come out of order (an Unloaded after the next Loaded), so they are counted: only the
@@ -40,6 +42,7 @@ public sealed partial class DetailHero : UserControl
             if (ViewModel is { } page)
             {
                 Party.Attach(page);
+                Report.Attach(page);
             }
         };
         Unloaded += (_, _) =>
@@ -48,6 +51,7 @@ public sealed partial class DetailHero : UserControl
             if (_loads == 0)
             {
                 Party.Detach();
+                Report.Detach();
             }
         };
     }
@@ -64,15 +68,20 @@ public sealed partial class DetailHero : UserControl
         if (e.NewValue is ItemDetailViewModel page)
         {
             hero.Party.Attach(page);
+            hero.Report.Attach(page);
         }
         else
         {
             hero.Party.Detach();
+            hero.Report.Detach();
         }
     }
 
     /// <summary>"Start a Watch Party" in the More menu, and the sheet it opens.</summary>
     public StartPartyViewModel Party { get; }
+
+    /// <summary>"Report an issue" in the More menu, and the dialog it opens.</summary>
+    public ReportProblemViewModel Report { get; }
 
     /// <summary>Play, where keyboard focus starts when the page opens with a remote, as on Silo's TV app.</summary>
     public Control ArrivalFocus => PlayButton;
@@ -93,6 +102,12 @@ public sealed partial class DetailHero : UserControl
     public static Visibility Either(bool first, bool second) => first || second ? Visibility.Visible : Visibility.Collapsed;
 
     public static Visibility Both(bool first, bool second) => first && second ? Visibility.Visible : Visibility.Collapsed;
+
+    // The More button shows for any of its groups: the library's, Watch Party, Report an issue.
+    public static Visibility Any(bool first, bool second, bool third) => first || second || third ? Visibility.Visible : Visibility.Collapsed;
+
+    // The line before Report an issue, when a group comes before it.
+    public static Visibility AfterAny(bool shown, bool first, bool second) => shown && (first || second) ? Visibility.Visible : Visibility.Collapsed;
 
     // The facts' row is there for its text or for the quality badges after it.
     public static Visibility ShowsFacts(string? metaLine, bool hasQualityBadges) =>
@@ -302,6 +317,54 @@ public sealed partial class DetailHero : UserControl
             Party.PropertyChanged -= CloseWhenDone;
             panel?.Detach();
             Party.Close();
+        }
+    }
+
+    // The web's ReportProblemDialog: it closes with Cancel or Done, or once reporting turned off or the profile it was for left.
+    // Focus goes back to the More button, where the menu was.
+    private async void OnReportClick(object sender, RoutedEventArgs e)
+    {
+        if (XamlRoot is not { } root || !Report.Open())
+        {
+            return;
+        }
+        ReportProblemPanel? panel = null;
+        ContentDialog? dialog = null;
+        void CloseWhenDone(object? s, PropertyChangedEventArgs args)
+        {
+            if (args.PropertyName == nameof(ReportProblemViewModel.IsDone) && Report.IsDone)
+            {
+                dialog?.Hide();
+            }
+        }
+        Report.PropertyChanged += CloseWhenDone;
+        try
+        {
+            panel = new ReportProblemPanel(Report);
+            dialog = new ContentDialog
+            {
+                XamlRoot = root,
+                Content = panel,
+                DefaultButton = ContentDialogButton.None,
+            };
+            AutomationProperties.SetName(dialog, Report.Title);
+            await dialog.ShowAsync();
+            if (IsLoaded)
+            {
+                MoreButton.Focus(FocusState.Programmatic);
+            }
+        }
+        catch (Exception ex)
+        {
+            // async void: nothing may escape (another dialog may already be open).
+            App.Services.GetRequiredService<ILogger<DetailHero>>().LogWarning("The report dialog could not be shown: {Error}", ex.GetType().Name);
+        }
+        finally
+        {
+            Report.PropertyChanged -= CloseWhenDone;
+            panel?.Detach();
+            // Esc closes the dialog too: the report is put away either way.
+            Report.FinishCommand.Execute(null);
         }
     }
 

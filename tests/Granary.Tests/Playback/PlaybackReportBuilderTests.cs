@@ -12,7 +12,8 @@ public sealed class PlaybackReportBuilderTests
     public void ClientFeatures_AreOnlyTheOnesTheClientHonours()
     {
         Assert.Equal(
-            [PlaybackFeatures.PlaybackPlanV3, PlaybackFeatures.HeaderAuthenticatedMediaV1, PlaybackFeatures.EmbeddedSubtitlesV1],
+            [PlaybackFeatures.PlaybackPlanV3, PlaybackFeatures.HeaderAuthenticatedMediaV1, PlaybackFeatures.EmbeddedSubtitlesV1,
+                PlaybackFeatures.PausedTimeoutV1],
             Report.ClientFeatures);
         Assert.DoesNotContain(PlaybackFeatures.SoftwareVideoDecodeV1, Report.ClientFeatures);
         Assert.DoesNotContain(PlaybackFeatures.BufferingQualityV1, Report.ClientFeatures);

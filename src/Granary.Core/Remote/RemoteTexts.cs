@@ -97,6 +97,7 @@ public static class RemoteTexts
         "granary.player.error.notOffered",
         "granary.player.error.startedForAnotherProfile",
         "web.player.session.endedByAdmin",
+        "web.player.session.endedPausedTimeout",
         "web.player.error.authenticationRequired.message",
         "web.player.error.noPlayableVersion.title",
         "granary.apiFailure.busy",
