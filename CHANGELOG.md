@@ -8,7 +8,12 @@ release's section is what its update says it changes (docs/release.md).
 
 ## [0.6.3] - 2026-12-02
 
+### Added
+
 - **HDR:** HDR10, HLG and Dolby Vision play in real HDR when Windows HDR is on.
+
+### Fixed
+
 - **Sidebar:** steadier when it opens, and no line along the top of the page.
 
 ## [0.6.2] - 2026-11-30
