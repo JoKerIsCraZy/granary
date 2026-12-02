@@ -307,21 +307,26 @@ public sealed partial class ServerPlayback : IServerPlayback
     // A new attempt: a fresh attempt id and, from the server, a fresh session.
     private async Task StartAttemptAsync(double? startPosition, CancellationToken cancellationToken = default)
     {
+        // A failure while the server answers (the old session ended for the pause, say) moves the generation on.
+        int generation = _generation;
         for (int tries = 0; ; tries++)
         {
             _attemptId = Guid.NewGuid().ToString();
-            // A failure while the server answers (the old session ended for the pause, say) moves the generation on.
-            int generation = _generation;
             PlaybackDecision decision;
             try
             {
                 decision = await _starter.StartAsync(_context!, _attemptId, startPosition, cancellationToken);
             }
+            catch (Exception) when (Superseded(generation))
+            {
+                // Left, or ended for good, while the server was starting: nothing to retry and nothing to report.
+                return;
+            }
             catch (SiloApiException ex) when (ex is { Status: 409, Code: ProblemCodes.InstallationChanged } && tries == 0)
             {
                 // The server was reinstalled: ask for its new installation once, then start anew.
                 _logger.LogInformation("The server's playback installation changed; starting again");
-                if (await RefreshCapabilitiesAsync(cancellationToken))
+                if (await RefreshCapabilitiesAsync(cancellationToken) && !Superseded(generation))
                 {
                     continue;
                 }
