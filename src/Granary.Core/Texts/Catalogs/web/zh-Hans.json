@@ -14743,6 +14743,12 @@
       "value": "管理员已结束此播放会话。"
     }
   ],
+  "web.player.session.endedPausedTimeout": [
+    {
+      "type": 0,
+      "value": "暂停时间过长，播放已停止。"
+    }
+  ],
   "web.player.skip.preview": [
     {
       "type": 0,

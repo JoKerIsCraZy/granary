@@ -2316,7 +2316,8 @@ for the window that the app, the player and a trailer share; `AppWindow`'s full-
   after eight seconds, a newer one in its place. The same card says "Starting {title}" and "From {phone}" for four
   seconds when Silo's phone app started the title (see Phone remote). Minimized, the window shows it above the bar at the bar's left edge, 12 px
   up, where the web keeps it until the player opens again (Granary's bar still plays the picture); the mini view keeps it. An administrator's stop or terminate ends playback with their
-  words on the failed screen ("An administrator ended this playback session.").
+  words on the failed screen ("An administrator ended this playback session."). A session the server ended because it
+  stayed paused too long ends playback the same way, with the web's "Playback stopped because it was paused for too long."
 - **Minimized** (the web's Minimize player, a 44 px glass disc with a chevron, top left; Exit is top right): the player becomes the bar
   at the bottom of the page, beside the sidebar, which goes on down to the window's edge; the page ends above the bar
   and the viewer browses on. Settings and Admin keep their own sidebar down to the window's edge too (`IDockSpace`):

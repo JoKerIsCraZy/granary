@@ -24,6 +24,9 @@ public static class PlaybackReportBuilder
     /// <item><c>embedded_subtitles_v1</c>: mpv selects an embedded subtitle stream of the original file by its FFmpeg
     /// stream index, as <see cref="NativeEmbeddedSubtitles"/> declares, and reports a failed mount as
     /// <c>subtitle_embedded_failed</c>.</item>
+    /// <item><c>paused_timeout_v1</c>: a session the server ended for staying paused too long leaves the player with its own
+    /// notice (<see cref="ProblemCodes.PlaybackSessionPausedTimeout"/>), as Silo's apps send it on every video start. Sticky
+    /// for the attempt.</item>
     /// </list>
     /// The server needs no other client feature for a valid start. <see cref="Build"/> adds
     /// <c>authorized_media_origins_v1</c> where the server offers it: the stream may then come from a proxy node,
@@ -33,7 +36,10 @@ public static class PlaybackReportBuilder
     /// <c>client_video_transformations_v1</c> and <c>device_quirks_v1</c>.
     /// </summary>
     public static IReadOnlyList<string> ClientFeatures { get; } =
-        [PlaybackFeatures.PlaybackPlanV3, PlaybackFeatures.HeaderAuthenticatedMediaV1, PlaybackFeatures.EmbeddedSubtitlesV1];
+        [
+            PlaybackFeatures.PlaybackPlanV3, PlaybackFeatures.HeaderAuthenticatedMediaV1, PlaybackFeatures.EmbeddedSubtitlesV1,
+            PlaybackFeatures.PausedTimeoutV1,
+        ];
 
     /// <summary>
     /// The audio codecs FFmpeg decodes, under the names the server's scanner records (ffprobe's), plus the aliases

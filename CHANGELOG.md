@@ -6,6 +6,11 @@ release's section is what its update says it changes (docs/release.md).
 
 ## [Unreleased]
 
+### Added
+
+- **Paused too long:** when your server ends a title that stayed paused too long, the player says so instead of naming an
+  administrator.
+
 ## [0.6.3] - 2026-12-02
 
 ### Added

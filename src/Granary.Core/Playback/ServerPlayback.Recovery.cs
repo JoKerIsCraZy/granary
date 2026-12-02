@@ -211,9 +211,9 @@ public sealed partial class ServerPlayback
                 {
                     return;
                 }
-                if (ex is SiloApiException { Status: 410 })
+                if (ex is SiloApiException { Status: 410 } gone)
                 {
-                    EndedByServer();
+                    EndedBy(gone);
                     return;
                 }
                 // Any other answer: the session did not survive (404 after a server restart, 409, 403, 422).
@@ -257,9 +257,12 @@ public sealed partial class ServerPlayback
         await RestartAsync(position);
     }
 
-    // An administrator ended the session: leave, do not start again (10.1).
-    // 410 playback_session_ended: an administrator ended the session (docs/api-contract.md, 10).
-    private void EndedByServer() => Fail(AdminEndedText, canRetry: false);
+    // The server ended the session for good: leave, do not start again (10.1). 410 playback_session_ended is an
+    // administrator's end, 410 playback_session_paused_timeout a pause that ran too long (paused_timeout_v1); Silo's apps
+    // leave on both and say which.
+    private void EndedByServer(bool pausedTooLong = false) => Fail(pausedTooLong ? PausedTimeoutText : AdminEndedText, canRetry: false);
+
+    private void EndedBy(SiloApiException gone) => EndedByServer(gone.Code == ProblemCodes.PlaybackSessionPausedTimeout);
 
     // Asks the session for a new plan; null when it cannot give one (and the playback says why or starts anew).
     // The tracks are the ones that play, unless the replan asks for others. A refusal fails playback, or with
@@ -289,8 +292,8 @@ public sealed partial class ServerPlayback
             }
             switch (refusal)
             {
-                case SiloApiException { Status: 410 }:
-                    EndedByServer();
+                case SiloApiException { Status: 410 } gone:
+                    EndedBy(gone);
                     return null;
                 case SiloApiException { Status: 404 } or SiloApiException { Status: 409, Code: ProblemCodes.InstallationChanged }:
                     await RestartAfterAsync(refusal, position);

@@ -15671,6 +15671,12 @@
       "value": "Ein Administrator hat diese Wiedergabesitzung beendet."
     }
   ],
+  "web.player.session.endedPausedTimeout": [
+    {
+      "type": 0,
+      "value": "Die Wiedergabe wurde beendet, weil sie zu lange pausiert war."
+    }
+  ],
   "web.player.skip.preview": [
     {
       "type": 0,

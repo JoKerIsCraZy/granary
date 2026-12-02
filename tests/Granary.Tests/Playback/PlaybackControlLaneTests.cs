@@ -161,6 +161,40 @@ public sealed class PlaybackControlLaneTests
     }
 
     [Fact]
+    public async Task ATicketRefusedForThePausedTimeout_EndsTheLane_AndSaysSo()
+    {
+        _silo.On(HttpMethod.Post, TicketPath, ScriptedSilo.Problem(410, "playback_session_paused_timeout"));
+        int told = 0;
+        await using var lane = Lane();
+
+        lane.Follow(ScriptedSilo.Base, Session, PlaybackPayloads.InstallationId, _ => Task.FromResult(PlaybackControlReply.Done),
+            onPausedTimeout: () => Interlocked.Increment(ref told));
+
+        await lane.Running.WaitAsync(TimeSpan.FromSeconds(5), TestContext.Current.CancellationToken);
+        Assert.Equal(1, told);
+        Assert.Empty(_sockets);
+        Assert.Single(_silo.SentTo(HttpMethod.Post, TicketPath));
+    }
+
+    [Fact]
+    public async Task ATicketRefusedAsEnded_IsTriedAgainLater_WithoutEndingAnything()
+    {
+        // The server refuses a ticket so for every stopped attempt, an expiry the next progress report renews included.
+        _silo.On(HttpMethod.Post, TicketPath, ScriptedSilo.Problem(410, "playback_session_ended"), ScriptedSilo.Json(HttpStatusCode.OK, Ticket));
+        int told = 0;
+        await using var lane = Lane();
+
+        lane.Follow(ScriptedSilo.Base, Session, PlaybackPayloads.InstallationId, _ => Task.FromResult(PlaybackControlReply.Done),
+            onPausedTimeout: () => Interlocked.Increment(ref told));
+        await ServerPlaybackFixture.Until(() => _time.NextDue is not null, "the wait after the refusal");
+        _time.Advance(TimeSpan.FromMilliseconds(500));
+        await ServerPlaybackFixture.Until(() => _sockets.Count == 1 && Socket(0).Sent.Count == 1, "the hello");
+
+        Assert.Equal(0, told);
+        Assert.Equal(2, _silo.SentTo(HttpMethod.Post, TicketPath).Count);
+    }
+
+    [Fact]
     public async Task RefusedTicketOrProtocol_IsTriedAgainLater()
     {
         _silo.On(HttpMethod.Post, TicketPath, ScriptedSilo.Problem(403, "permission_denied"), ScriptedSilo.Json(HttpStatusCode.OK, Ticket));

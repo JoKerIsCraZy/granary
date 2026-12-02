@@ -711,6 +711,9 @@ public sealed partial class ServerPlayback : IServerPlayback
             case ProgressOutcome.SessionEnded:
                 EndedByServer();
                 break;
+            case ProgressOutcome.SessionPausedTimeout:
+                EndedByServer(pausedTooLong: true);
+                break;
         }
     }
 

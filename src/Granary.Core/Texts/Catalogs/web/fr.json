@@ -16608,6 +16608,12 @@
       "value": "Un administrateur a mis fin à cette session de lecture."
     }
   ],
+  "web.player.session.endedPausedTimeout": [
+    {
+      "type": 0,
+      "value": "La lecture s’est arrêtée, car elle est restée en pause trop longtemps."
+    }
+  ],
   "web.player.skip.preview": [
     {
       "type": 0,
