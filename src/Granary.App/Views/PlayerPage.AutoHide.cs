@@ -226,7 +226,7 @@ public sealed partial class PlayerPage
         ShowCornerButton();
         LiftSubtitles();
         PlaceSkipPrompt();
-        // A Skip Intro whose time ran out comes and goes with them (PlayerViewModel.IsSkipPromptWithControls).
+        // A skip pill whose time ran out comes and goes with them (PlayerViewModel.IsSkipPromptWithControls).
         ViewModel.AreControlsShown = visible;
         if (visible)
         {

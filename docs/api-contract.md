@@ -2761,8 +2761,11 @@ and `profile_device`, resolved `profile_device → profile → default`
 - The deprecated `playback.auto_skip_intro` (bool) is mirrored for one release; use it only when the
   settings contract revision is below 7.
 
-Behaviour (`silo-server/docs/design/2026-08-16-intro-skip-mode.md:106-197`), with a 5 s wall-clock
-timer:
+Behaviour (`silo-server/docs/design/2026-08-16-intro-skip-mode.md:106-197`), with a 10 s wall-clock
+timer. The design on silo-server's main still says 5 s (`INTRO_PROMPT_SECONDS = 5`, as the web's
+`useIntroSkipPrompt.ts`); its 2026-11-23 amendment (branch `feat/timed-segment-pills`, d0129e269) makes it 10 s for
+every pill, and Silo's apps ship that (silo-apple `IntroSkipPrompt.promptSeconds`, silo-android
+`DEFAULT_COUNTDOWN_SECONDS`, silo-roku `PROMPT_MS`). Granary follows the apps:
 
 - `never`: nothing.
 - `ask`: entering the intro shows "Skip Intro". Selecting it seeks to `end` and resolves the intro;
@@ -2777,10 +2780,19 @@ timer:
   not-playing states shorter than 1500 ms count as rebuffering and are ignored. The timer starts
   only once playback is actually running.
 
+- Recap and credits (the amendment's "Recap and credits pills"; silo-apple 69925d9f, silo-android
+  bf1c795d7, silo-roku 9b1bccc): "Skip Recap" / "Skip Credits" follow the `ask` table whatever
+  `intro_skip_mode` says, in one press: the timer runs out → hidden and **not** resolved, back without a
+  timer with the controls; Select or Back on the timed pill resolves the range, as does an automatic skip.
+  At most one pill: one that falls due under the intro's pill waits and starts its full timer when it
+  shows; one that showed is covered by the intro's pill with its timer frozen. The Next Up screen hides it
+  and freezes it too. Credits that run to the end keep the client's end-of-file path. The amendment
+  applies the same table to the web's Skip Preview, which Granary has, so its preview pill is timed too.
+  `auto_skip_recap` and `auto_skip_credits` stay booleans.
+
 Android (`silo-android/shared/.../domain/player/IntroAutoSkipController.kt`) keys an intro by
-`sessionId:fileId:start:end`, uses only the singular `intro` of the playing version (so a second
-intro segment is never offered), and shows a manual skip pill for recap and credits that seeks to
-the range end.
+`sessionId:fileId:start:end` and uses only the singular `intro` of the playing version (so a second
+intro segment is never offered); a second controller drives the recap and credits pill on the same rules.
 
 ### 11.3 Chapters
 

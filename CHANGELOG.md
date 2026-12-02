@@ -11,6 +11,11 @@ release's section is what its update says it changes (docs/release.md).
 - **Paused too long:** when your server ends a title that stayed paused too long, the player says so instead of naming an
   administrator.
 
+### Changed
+
+- **Skip Recap and Skip Credits** time out after 10 seconds like Skip Intro, and come back with the controls; every skip
+  button now stays 10 seconds, as in Silo's apps.
+
 ## [0.6.3] - 2026-12-02
 
 ### Added

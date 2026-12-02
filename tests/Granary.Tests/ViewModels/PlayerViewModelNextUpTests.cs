@@ -281,6 +281,22 @@ public sealed class PlayerViewModelNextUpTests
     }
 
     [Fact]
+    public async Task TheCreditsPillsTime_StandsWhileTheCardCoversIt()
+    {
+        var viewModel = await PlayingAsync(Ted);
+        PlayTo(2045);
+        Assert.True(viewModel.IsNextUpCardShown);
+
+        PlayTo(2065);
+        viewModel.CancelNextUpCommand.Execute(null);
+        PlayTo(2066);
+
+        Assert.True(viewModel.HasSkipPrompt);
+        Assert.Equal("Skip Credits", viewModel.SkipLabel);
+        Assert.InRange(viewModel.SkipProgress, 0, 0.2);
+    }
+
+    [Fact]
     public async Task TheSkipPill_GivesWayToTheCard()
     {
         var viewModel = await PlayingAsync(Ted);

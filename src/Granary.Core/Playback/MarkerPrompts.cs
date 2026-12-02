@@ -145,7 +145,7 @@ public sealed record MarkerSettings(string IntroSkipMode, bool AutoSkipCredits, 
 }
 
 /// <summary>The pill the player shows over the picture: its label, a confirmation above it, and how far its time has run.</summary>
-/// <param name="Progress">0 to 1 for an intro prompt, which goes away after 5 s; null for a pill that stays.</param>
+/// <param name="Progress">0 to 1 for a timed pill, which goes away after 10 s; null for one back with the controls.</param>
 public sealed record SkipPrompt(string Label, string? Caption, double? Progress)
 {
     /// <summary>
@@ -155,13 +155,13 @@ public sealed record SkipPrompt(string Label, string? Caption, double? Progress)
     public string? Provenance { get; init; }
 
     /// <summary>
-    /// "Skip Intro" back with the controls after its time ran out: no time of its own, it shows and hides with them,
+    /// A skip pill back with the controls after its time ran out: no time of its own, it shows and hides with them,
     /// takes no focus and answers a key only while it has focus (the design's untimed <c>ask</c> offer).
     /// </summary>
     public bool WithControls { get; init; }
 }
 
-/// <summary>What the player is doing, as the intro prompt's clock sees it.</summary>
+/// <summary>What the player is doing, as the pills' clocks see it.</summary>
 public enum MarkerActivity
 {
     Playing,
@@ -169,33 +169,39 @@ public enum MarkerActivity
     /// <summary>Loading or buffering: shorter than 1.5 s it counts as playing, longer as a pause.</summary>
     Stalled,
 
+    /// <summary>Paused, or the pills are covered (the next episode's card): their clocks stand.</summary>
     Paused,
 }
 
 /// <summary>
 /// What the player offers inside a marked part, as Silo's design for intro skipping lays it down
-/// (docs/api-contract.md, 11.2) and its web player shows it:
+/// (docs/api-contract.md, 11.2; its 2026-11-23 amendment for recap and credits) and Silo's apps run it:
 /// <list type="bullet">
-/// <item><c>ask</c>: entering the intro shows "Skip Intro" for 5 s of playing time; skipping seeks to its end and
+/// <item><c>ask</c>: entering the intro shows "Skip Intro" for 10 s of playing time; skipping seeks to its end and
 /// resolves it, the time running out only hides it, so seeking back in offers it again. Until playback leaves the intro
-/// it comes back without a timer while the controls show (<see cref="FollowControls"/>), as the web's does.</item>
-/// <item><c>always</c>: entering the intro skips it at once and offers "Watch Intro" for 5 s, which seeks back to
+/// it comes back without a timer while the controls show (<see cref="FollowControls"/>).</item>
+/// <item><c>always</c>: entering the intro skips it at once and offers "Watch Intro" for 10 s, which seeks back to
 /// its start (from before it, nowhere); either way it is resolved.</item>
-/// <item>A resolved intro is never offered again. Recap, credits and preview get a pill that stays while inside
-/// them ("Skip Credits"), and skip themselves once where the profile says so, as Apple's player does.</item>
+/// <item>Recap, credits and preview ("Skip Credits") follow the <c>ask</c> rules whatever the intro mode, as Silo's apps
+/// time them (silo-apple 69925d9f, silo-android bf1c795d7, silo-roku 9b1bccc): a 10 s pill that skips in one press, hides
+/// unresolved when its time runs out and comes back without a timer with the controls; Esc on the timed pill resolves the
+/// part. A part pill waits behind the intro's, with its time standing, and starts its full time when it first shows. Parts
+/// the profile skips skip themselves once, as Apple's player does.</item>
+/// <item>A resolved part is never offered again: picked, turned away, timed out as the undo, or skipped by itself.</item>
 /// <item>Where the profile asks, a line above a pill says how confident its marker's source is and where it came from
 /// ("20% · Detected", <see cref="MarkerProvenance"/>).</item>
 /// </list>
-/// The clock starts once playback runs; a pause stops it, a stall only after 1.5 s. A part counts as the one before when
+/// A clock starts once playback runs; a pause stops it, a stall only after 1.5 s. A part counts as the one before when
 /// the server measures it again (a later read of the markers). Positions are the title's own seconds.
 /// </summary>
 public sealed class MarkerPrompts
 {
-    private static readonly TimeSpan PromptTime = TimeSpan.FromSeconds(5);
+    // Silo's apps' current constant for every skip pill (IntroSkipPrompt.promptSeconds, DEFAULT_COUNTDOWN_SECONDS, Roku's
+    // PROMPT_MS): 10 s since the amendment, where the design on silo-server's main and the web still say 5.
+    private static readonly TimeSpan PromptTime = TimeSpan.FromSeconds(10);
     private static readonly TimeSpan StallGrace = TimeSpan.FromSeconds(1.5);
 
     private readonly HashSet<PlaybackMarker> _resolved = [];
-    private readonly HashSet<PlaybackMarker> _skippedByThemselves = [];
     private IReadOnlyList<PlaybackMarker> _markers = [];
     private MarkerSettings _settings = MarkerSettings.Default;
 
@@ -204,6 +210,12 @@ public sealed class MarkerPrompts
     private bool _undo;
     private TimeSpan _shown;
     private bool _clockStarted;
+
+    // The recap's, credits' or preview's timed pill, and its own clock, which stands while the intro's pill covers it.
+    private PlaybackMarker? _part;
+    private TimeSpan _partShown;
+    private bool _partClockStarted;
+
     private TimeSpan? _lastTick;
 
     // What the player did since the last tick: it reports changes, not a pause going on, so the time up to a tick is
@@ -211,10 +223,20 @@ public sealed class MarkerPrompts
     private MarkerActivity _lastActivity = MarkerActivity.Paused;
     private TimeSpan? _stalledSince;
 
-    // An ask prompt whose time ran out: until the viewer leaves the intro it comes back only with the controls.
+    // A pill whose time ran out: until the viewer leaves its part it comes back only with the controls.
     private PlaybackMarker? _timedOut;
+    private PlaybackMarker? _partTimedOut;
     private bool _controlsShown;
-    private PlaybackMarker? _part;
+    private Shown _showing;
+
+    private enum Shown
+    {
+        None,
+        Intro,
+        IntroOffer,
+        Part,
+        PartOffer,
+    }
 
     public SkipPrompt? Prompt { get; private set; }
 
@@ -236,18 +258,22 @@ public sealed class MarkerPrompts
         _intro = _intro is { } intro ? markers.FirstOrDefault(m => intro.IsSamePart(m) && (_undo || m.Contains(position))) : null;
         _timedOut = _timedOut is { } timedOut ? markers.FirstOrDefault(m => timedOut.IsSamePart(m) && m.Contains(position)) : null;
         // A part that now skips itself loses its pill too: the next update settles that.
-        _part = _part is { } part && markers.FirstOrDefault(m => part.IsSamePart(m) && m.Contains(position)) is { } same && !SkipsItself(same)
-            ? same
-            : null;
+        _part = StillHere(_part, position);
+        _partTimedOut = StillHere(_partTimedOut, position);
         ShowPrompt();
     }
 
-    /// <summary>Playback cannot go on for now (a reconnect, a new plan): the prompt's clock stops until the next update.</summary>
+    private PlaybackMarker? StillHere(PlaybackMarker? part, double position) =>
+        part is not null && _markers.FirstOrDefault(m => part.IsSamePart(m) && m.Contains(position)) is { } same && !SkipsItself(same)
+            ? same
+            : null;
+
+    /// <summary>Playback cannot go on for now (a reconnect, a new plan): the prompts' clocks stop until the next update.</summary>
     public void Suspend(TimeSpan now) => Tick(MarkerActivity.Paused, now);
 
     /// <summary>
-    /// The player's controls showed or hid: an ask prompt whose time ran out comes back with them, without a timer, while
-    /// playback is still in its intro, and goes with them (<see cref="SkipPrompt.WithControls"/>).
+    /// The player's controls showed or hid: a pill whose time ran out comes back with them, without a timer, while
+    /// playback is still in its part, and goes with them (<see cref="SkipPrompt.WithControls"/>).
     /// </summary>
     public void FollowControls(bool shown)
     {
@@ -259,7 +285,17 @@ public sealed class MarkerPrompts
     public double? Update(double position, MarkerActivity activity, TimeSpan now)
     {
         Tick(activity, now);
+        double? seek = FollowIntro(position, activity);
+        if (FollowPart(position, activity) is { } skip)
+        {
+            seek = skip;
+        }
+        ShowPrompt();
+        return seek;
+    }
 
+    private double? FollowIntro(double position, MarkerActivity activity)
+    {
         var intro = _settings.IntroSkipMode is MarkerSettings.Ask or MarkerSettings.Always
             ? _markers.FirstOrDefault(m => m.Kind == WatchMarkerKinds.Intro && m.Contains(position))
             : null;
@@ -287,123 +323,170 @@ public sealed class MarkerPrompts
         {
             _timedOut = null;
         }
-
-        double? seek = null;
-        if (_intro is null && intro is not null && !_resolved.Any(intro.IsSamePart) && _timedOut is null)
+        if (_intro is not null || intro is null || _resolved.Any(intro.IsSamePart) || _timedOut is not null)
         {
-            _intro = intro;
-            _undo = _settings.IntroSkipMode == MarkerSettings.Always;
-            _shown = TimeSpan.Zero;
-            // A prompt that comes up while playback runs starts its clock at once; one during loading, once it runs.
-            _clockStarted = activity == MarkerActivity.Playing;
-            if (_undo)
+            return null;
+        }
+        _intro = intro;
+        _undo = _settings.IntroSkipMode == MarkerSettings.Always;
+        _shown = TimeSpan.Zero;
+        // A prompt that comes up while playback runs starts its clock at once; one during loading, once it runs.
+        _clockStarted = activity == MarkerActivity.Playing;
+        return _undo ? intro.EndSeconds : null;
+    }
+
+    // The recap's, credits' or preview's pill, on the intro's ask rules. Any other part, or none, takes the time-out's mark
+    // away, so a seek from one part straight into another offers that one with its full time.
+    private double? FollowPart(double position, MarkerActivity activity)
+    {
+        var part = _markers.FirstOrDefault(m => m.Kind != WatchMarkerKinds.Intro && m.Contains(position));
+        if (_part is { } shown)
+        {
+            if (_partShown >= PromptTime)
             {
-                seek = intro.EndSeconds;
+                _partTimedOut = shown;
+                _part = null;
+            }
+            else if (part != shown)
+            {
+                _part = null;
             }
         }
-
-        _part = null;
-        if (_intro is null && _markers.FirstOrDefault(m => m.Kind != WatchMarkerKinds.Intro && m.Contains(position)) is { } part)
+        if (part is null || part != _partTimedOut)
         {
-            if (_skippedByThemselves.Any(part.IsSamePart))
-            {
-                // Passed once; back in it, the viewer means to watch it.
-            }
-            else if (SkipsItself(part))
-            {
-                _skippedByThemselves.Add(part);
-                seek = part.EndSeconds;
-            }
-            else
-            {
-                _part = part;
-            }
+            _partTimedOut = null;
         }
-        ShowPrompt();
-        return seek;
+        if (_part is not null || part is null || _partTimedOut is not null || _resolved.Any(part.IsSamePart))
+        {
+            return null;
+        }
+        if (SkipsItself(part))
+        {
+            // Not under the intro's pill; once that goes, the next update skips it. Passed once, back in it the viewer
+            // means to watch it.
+            if (_intro is not null)
+            {
+                return null;
+            }
+            _resolved.Add(part);
+            return part.EndSeconds;
+        }
+        _part = part;
+        _partShown = TimeSpan.Zero;
+        _partClockStarted = activity == MarkerActivity.Playing;
+        return null;
     }
 
     /// <summary>
     /// The viewer pressed the pill at <paramref name="position"/>, where playback is now (a seek on its way included):
     /// the pill goes, and the answer is where to seek, or null when nothing shows or the pill no longer fits the
-    /// position. Skip Intro and a part's pill skip only from inside their part, so a seek out of it that no update has
-    /// seen yet never makes them pass over what is not marked; the next update offers them again inside. Watch Intro
-    /// goes back to the intro's start only from there on: from before it, playback reaches the intro, which then plays.
+    /// position. A skip pill skips only from inside its part, so a seek out of it that no update has seen yet never makes it
+    /// pass over what is not marked; the next update offers it again inside. Watch Intro goes back to the intro's start
+    /// only from there on: from before it, playback reaches the intro, which then plays.
     /// </summary>
     public double? Select(double position)
     {
-        if (_intro is { } intro)
+        var showing = _showing;
+        Prompt = null;
+        _showing = Shown.None;
+        switch (showing)
         {
-            _intro = null;
-            Prompt = null;
-            if (_undo)
-            {
-                _resolved.Add(intro);
-                return position >= intro.StartSeconds ? intro.StartSeconds : null;
-            }
-            if (!intro.Contains(position))
-            {
+            case Shown.Intro when _intro is { } intro:
+                _intro = null;
+                if (_undo)
+                {
+                    _resolved.Add(intro);
+                    return position >= intro.StartSeconds ? intro.StartSeconds : null;
+                }
+                return Skip(intro, position);
+            case Shown.IntroOffer when _timedOut is { } expired:
+                _timedOut = null;
+                return Skip(expired, position);
+            case Shown.Part when _part is { } part:
+                _part = null;
+                return Skip(part, position);
+            case Shown.PartOffer when _partTimedOut is { } expired:
+                _partTimedOut = null;
+                return Skip(expired, position);
+            default:
                 return null;
-            }
-            _resolved.Add(intro);
-            return intro.EndSeconds;
         }
-        if (_part is { } part)
-        {
-            _part = null;
-            Prompt = null;
-            return part.Contains(position) ? part.EndSeconds : null;
-        }
-        if (Offer is { } expired)
-        {
-            _timedOut = null;
-            Prompt = null;
-            if (!expired.Contains(position))
-            {
-                return null;
-            }
-            _resolved.Add(expired);
-            return expired.EndSeconds;
-        }
-        return null;
     }
 
-    /// <summary>The viewer turned the intro prompt away (Esc): it goes and is not offered again. False when none shows.</summary>
+    private double? Skip(PlaybackMarker part, double position)
+    {
+        if (!part.Contains(position))
+        {
+            return null;
+        }
+        _resolved.Add(part);
+        return part.EndSeconds;
+    }
+
+    /// <summary>
+    /// The viewer turned the timed pill away (Esc): it goes and its part is not offered again. False when none shows, or
+    /// only a pill back with the controls, which claims no Esc.
+    /// </summary>
     public bool Dismiss()
     {
-        if (_intro is not { } intro)
+        PlaybackMarker? marker;
+        switch (_showing)
         {
-            return false;
+            case Shown.Intro:
+                marker = _intro;
+                _intro = null;
+                break;
+            case Shown.Part:
+                marker = _part;
+                _part = null;
+                break;
+            default:
+                return false;
         }
-        _resolved.Add(intro);
-        _intro = null;
+        _resolved.Add(marker!);
         Prompt = null;
+        _showing = Shown.None;
         return true;
     }
 
-    // The prompt's 5 s are playing time: from the first moment playback runs, through the first 1.5 s of a stall. The
-    // time since the last tick is counted as what the player was doing then.
+    // A pill's 10 s are playing time: from the first moment playback runs, through the first 1.5 s of a stall. The time
+    // since the last tick is counted as what the player was doing then; a part's pill under the intro's counts none of it.
     private void Tick(MarkerActivity activity, TimeSpan now)
     {
         var last = _lastTick ?? now;
         var during = _lastActivity;
         _lastTick = now;
         _lastActivity = activity;
-        if (_intro is not null && now > last)
+        if (now > last)
         {
-            if (during == MarkerActivity.Playing)
+            if (_intro is not null)
             {
-                _clockStarted = true;
-                _shown += now - last;
+                Count(ref _shown, ref _clockStarted, during, last, now);
             }
-            else if (during == MarkerActivity.Stalled && _clockStarted && _stalledSince is { } since && since + StallGrace > last)
+            if (_part is not null && !PartCovered)
             {
-                var graceEnd = since + StallGrace;
-                _shown += (now < graceEnd ? now : graceEnd) - last;
+                Count(ref _partShown, ref _partClockStarted, during, last, now);
             }
         }
         _stalledSince = activity == MarkerActivity.Stalled ? _stalledSince ?? now : null;
     }
+
+    private void Count(ref TimeSpan shown, ref bool started, MarkerActivity during, TimeSpan last, TimeSpan now)
+    {
+        if (during == MarkerActivity.Playing)
+        {
+            started = true;
+            shown += now - last;
+        }
+        else if (during == MarkerActivity.Stalled && started && _stalledSince is { } since && since + StallGrace > last)
+        {
+            var graceEnd = since + StallGrace;
+            shown += (now < graceEnd ? now : graceEnd) - last;
+        }
+    }
+
+    // The intro's pill, timed or back with the controls, covers a part's: one pill at a time, the intro's first.
+    private bool PartCovered => _intro is not null || IntroOffer is not null;
 
     private bool SkipsItself(PlaybackMarker part) => part.Kind switch
     {
@@ -421,23 +504,43 @@ public sealed class MarkerPrompts
             var prompt = _undo
                 ? new SkipPrompt(AppText.Get("introSkip.pill.undo"), AppText.Get("introSkip.pill.undoCaption"), progress)
                 : new SkipPrompt(AppText.Get("introSkip.pill.skip"), null, progress);
-            Prompt = prompt with { Provenance = LineOf(intro) };
+            Show(Shown.Intro, prompt with { Provenance = LineOf(intro) });
+            return;
+        }
+        if (IntroOffer is { } expired)
+        {
+            // The same pill without its fill.
+            Show(Shown.IntroOffer, new SkipPrompt(AppText.Get("introSkip.pill.skip"), null, null) { Provenance = LineOf(expired), WithControls = true });
             return;
         }
         if (_part is { } part && PartLabel(part.Kind) is { } label)
         {
-            Prompt = new SkipPrompt(label, null, null) { Provenance = LineOf(part) };
+            Show(Shown.Part, new SkipPrompt(label, null, Math.Clamp(_partShown / PromptTime, 0, 1)) { Provenance = LineOf(part) });
             return;
         }
-        // The same pill without its fill.
-        Prompt = Offer is { } expired ? new SkipPrompt(AppText.Get("introSkip.pill.skip"), null, null) { Provenance = LineOf(expired), WithControls = true } : null;
+        if (PartOffer is { } expiredPart && PartLabel(expiredPart.Kind) is { } offerLabel)
+        {
+            Show(Shown.PartOffer, new SkipPrompt(offerLabel, null, null) { Provenance = LineOf(expiredPart), WithControls = true });
+            return;
+        }
+        Show(Shown.None, null);
+    }
+
+    private void Show(Shown showing, SkipPrompt? prompt)
+    {
+        _showing = showing;
+        Prompt = prompt;
     }
 
     // The ask prompt whose time ran out, back while the controls show; null when none is.
-    private PlaybackMarker? Offer =>
+    private PlaybackMarker? IntroOffer =>
         _controlsShown && _settings.IntroSkipMode == MarkerSettings.Ask && _timedOut is { } expired && !_resolved.Any(expired.IsSamePart)
             ? expired
             : null;
+
+    // A part's pill whose time ran out, back while the controls show; null when none is.
+    private PlaybackMarker? PartOffer =>
+        _controlsShown && _partTimedOut is { } expired && !_resolved.Any(expired.IsSamePart) && !SkipsItself(expired) ? expired : null;
 
     private static string? PartLabel(string kind) => kind switch
     {
