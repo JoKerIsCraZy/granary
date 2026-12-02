@@ -310,6 +310,8 @@ public sealed partial class ServerPlayback : IServerPlayback
         for (int tries = 0; ; tries++)
         {
             _attemptId = Guid.NewGuid().ToString();
+            // A failure while the server answers (the old session ended for the pause, say) moves the generation on.
+            int generation = _generation;
             PlaybackDecision decision;
             try
             {
@@ -332,9 +334,9 @@ public sealed partial class ServerPlayback : IServerPlayback
                 Fail(described.Message, described.CanRetry);
                 return;
             }
-            if (_stopping)
+            if (Superseded(generation))
             {
-                // Left while the server was starting: end the session it made for nobody.
+                // Left, or ended for good, while the server was starting: end the session it made for nobody.
                 if (decision.SessionId is { } session)
                 {
                     Retire(NewSession(session), position: 0);

@@ -171,12 +171,50 @@ public sealed class PausedTimeoutTests
     }
 
     [Fact]
+    public async Task AReplacementStartAnsweredAfterThePausedTimeout_IsEnded_NotPlayed()
+    {
+        // The session did not survive an outage, so a new one is started; while the server answers that start, the old
+        // session's next ticket says it ended for the pause. The new session is ended at once instead of played.
+        WithLane(ScriptedSilo.Json(HttpStatusCode.OK,
+            """{ "ticket": "t0k3n", "expires_in": 30, "max_connection_seconds": 14400, "protocol": "silo.playback-control.v2" }"""),
+            ScriptedSilo.Problem(410, PausedTimeout));
+        var gate = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        string replacement = PlaybackPayloads.StartOpaqueIds.Replace(Session, OtherSession, StringComparison.Ordinal);
+        _fixture.Silo.On(HttpMethod.Post, StartPath, Created(PlaybackPayloads.StartOpaqueIds), async () =>
+        {
+            await gate.Task;
+            return await Created(replacement)();
+        });
+        _fixture.Silo.On(HttpMethod.Post, ReplanPath, ScriptedSilo.Problem(404, "not_found"));
+        _fixture.Silo.On(HttpMethod.Delete, OtherStopPath, Ok(PlaybackPayloads.StopCompleted));
+        var playback = await _fixture.PlayingAsync();
+        await Until(() => _sockets.Count == 1 && _sockets[0].Sent.Count == 1, "the lane's hello");
+        int loads = _fixture.Engine.Loaded.Count;
+        _fixture.Engine.RaiseState(Frame(700));
+        _fixture.Engine.RaiseEnded(new PlaybackEnded(PlaybackEndReason.Error, "connection reset"));
+        await _fixture.AdvanceAsync(TimeSpan.FromSeconds(1));
+        await Until(() => _fixture.Silo.SentTo(HttpMethod.Post, StartPath).Count == 2, "the replacement start");
+
+        _sockets[0].Close();
+        await Until(() => _fixture.Time.NextDue is { } due && due <= TimeSpan.FromMilliseconds(500), "the wait before coming back");
+        await _fixture.AdvanceAsync(TimeSpan.FromMilliseconds(500));
+        await Until(() => playback.Status.Phase == ServerPlaybackPhase.Failed, "the end");
+        gate.SetResult();
+        await Until(() => _fixture.Silo.SentTo(HttpMethod.Delete, OtherStopPath).Count == 1, "the replacement's stop");
+
+        AssertLeftPausedTooLong(playback);
+        Assert.Equal(loads, _fixture.Engine.Loaded.Count);
+    }
+
+    [Fact]
     public async Task ATicketRefusedAsEnded_DoesNotLeave_AndIsAskedForAgain()
     {
         WithLane(ScriptedSilo.Problem(410, "playback_session_ended"), ScriptedSilo.Json(HttpStatusCode.OK,
             """{ "ticket": "t0k3n", "expires_in": 30, "max_connection_seconds": 14400, "protocol": "silo.playback-control.v2" }"""));
         var playback = await _fixture.PlayingAsync();
-        await Until(() => _fixture.Time.NextDue is not null && _fixture.Silo.SentTo(HttpMethod.Post, TicketPath).Count == 1, "the refusal");
+        // The lane's retry (1 s) is the only timer due this soon; the progress report waits 10 s.
+        await Until(() => _fixture.Silo.SentTo(HttpMethod.Post, TicketPath).Count == 1
+            && _fixture.Time.NextDue is { } due && due <= TimeSpan.FromSeconds(1), "the refusal's retry");
 
         await _fixture.AdvanceAsync(TimeSpan.FromSeconds(1));
         await Until(() => _sockets.Count == 1, "the lane");
