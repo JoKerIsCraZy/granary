@@ -869,7 +869,7 @@ View models build `MediaCard`s with the texts already worded; the controls only 
     1:02:33" for a movie or episode in the web's words: the saved point, which is also where playback starts unless
     Settings → Playback → This PC → Rewind on resume sets a lead-in), Play from Beginning (a round button),
     "Mark Watched", "Info", the heart, the stars and ⋮ (Watchlist, Add to Collection, Download and Delete download, then
-    Start a Watch Party below a line). Pills 50 high with 17 px labels, round buttons 50, 14 apart. An episode has ⋮ with
+    Start a Watch Party below a line, then Report an issue below another). Pills 50 high with 17 px labels, round buttons 50, 14 apart. An episode has ⋮ with
     Download and Start a Watch Party, a season with Download season and Start a Watch Party, a series with Watchlist, Add
     to Collection, Download series and Start a Watch Party; ⋮ shows while any of its items does. Under a single file's
     buttons "Available version: 1080P · H264 · EAC3 · 6.6 GB" in 14 at 45 % white: a line of Granary's own (the web has
@@ -887,6 +887,25 @@ View models build `MediaCard`s with the texts already worded; the controls only 
     More Episodes, all from one reading: if any of its reads fails, the page keeps all it shows and the next change reads
     again. A change that comes while the page's own Mark Watched is on its way is read once that is done. A page left
     meanwhile reads it all when it opens again.
+  - Report an issue (the web's `ActionBar.tsx` and `components/issues/ReportProblemDialog.tsx`, the flag icon) is last in ⋮
+    on a movie, series, season or episode while the server takes reports from the profile (api-contract 7.20). It opens
+    the web's dialog, 420 wide: "Report an issue", the title it is about ("Masterplan", "Lupin · Season 3", "Lupin ·
+    S03E01 · Chapter 1"), "Let the admins know what's wrong. Other people on this server don't see it." (with "It's
+    also sent, with your name, to the issue tracker the admins use." while a tracker is connected), "What's wrong?" with
+    the server's categories as round chips that wrap (Video, Audio, Subtitles, Details or artwork, Wrong version or
+    edition, Other; the chosen one in the accent, the others raised and outlined), Version for a movie or episode with
+    two or more files (All versions, then each file as the web's report names it, such as "Director's Cut · 2160p ·
+    HEVC", starting on the one picked on the page, else All versions; a single file, a series and a season have none and
+    send no version), "Details (optional)", or "Details" with "Describe the issue to report it under Other." for Other, a
+    note box with the web's example, and Cancel and "Report issue" ("Sending…"). Over 2000 characters it says "Keep it
+    under 2000 characters." and does not send. A refusal stays in the dialog in red: "You can't report more issues right
+    now. Try again later." (the daily limit), "You have too many open issues. You can report more once some are
+    resolved.", "This title isn't available to you anymore.", "Issues are turned off on this server." (the entry then
+    goes), "Couldn't report this issue. Try again.", or the usual words for an unreachable server. Each opening reads
+    again where the report goes; until that read is in, Report issue waits, and a failed read shows with Try again;
+    reporting found off closes the dialog. Sent, it shows the accent check, "Issue reported", "Thanks. You'll be notified
+    when an admin replies or updates it." and Done. The web's View issue is left out: Granary has no page of the viewer's
+    reports yet.
   - Start a Watch Party (the web's `DetailWatchTogether.tsx` and `StartPartySheet.tsx`, the people icon) is on a movie
     with a file, a series, an episode, and a season once its episodes are listed, while the server hosts rooms that
     stage a title and the profile is in no room, as Android's detail page offers hosting; in a room it is not there,
@@ -2025,14 +2044,14 @@ stream's commands on Activity and what Users does to accounts, invitations and i
     join groups."), the Marker Editing (on) and Metadata Curation (off) cards with their switch on the right, then the
     web's `PolicyAccessFields` (`AdminPolicyFieldsView` on `AdminPolicyForm`): Library Access with "Inherit from group"
     and its switch ("Inherited: 2 libraries" below, or a row a library, each with its switch, Disabled badge and kind),
-    the web's info line where downloads or their conversion are off on the server, Downloads and Download Transcodes side
-    by side, and Media Requests, each a card with a menu ("Inherited: Not allowed", Allowed, Not allowed); a card in half
+    the web's info line where downloads or their conversion are off on the server, Downloads and Download transcodes side
+    by side, and Media requests, each a card with a menu ("Inherited: Not allowed", Allowed, Not allowed); a card in half
     the width has its name and line on top and the menu under them, as the web's row wraps there. Limits: Max
-    Streams and Max Transcodes, then the remote and local bitrate caps, two a row, each with Override and its switch on
+    streams and Max transcodes, then the remote and local bitrate caps, two a row, each with Override and its switch on
     the right and the default in a dashed box ("Inherited: Unlimited") until overridden; a limit's box then starts from
     what it inherits, with the web's help line ("0 = unlimited"); a cap's menu offers Unlimited, 40 to 1 Mbps and Custom,
-    which takes Mbps beside it. Video and Audio Transcoding cards, Max Playback Quality (a full-width menu, the default
-    "Inherited: Any", then Any, Standard, 4K, with the choice's line under it), and Max Profiles. Each default names
+    which takes Mbps beside it. Video and Audio transcoding cards, Max playback quality (a full-width menu, the default
+    "Inherited: Any", then Any, Standard, 4K, with the choice's line under it), and Max profiles. Each default names
     where it comes from and what it is now, following the role and group picked: the group's, "Admin default: …" for an
     admin, "Server default: …" without a group (`GET /api/v2/admin/users/policy-defaults`). Only what is overridden is
     sent. Save with a limit overridden but empty or invalid shows the Limits tab instead. Save says "Saving..." and stays
@@ -2083,16 +2102,16 @@ stream's commands on Activity and what Users does to accounts, invitations and i
     `/admin/users?tab=invitations` and `?tab=invite-codes`), and Back into the area returns to the tab last shown; a pick
     of Users in the sidebar opens the Users tab.
   - **Invitations** (`AdminInvitationsView` on `AdminInvitationsViewModel`, the web's `InvitationsTab.tsx`,
-    `InvitationList.tsx` and `CreateInvitationForm.tsx`): "Loading invitation capabilities...", "Could not load invitation
-    capabilities." with Reload capabilities, or "Invitations are not configured on this server." Then the web's intro and
+    `InvitationList.tsx` and `CreateInvitationForm.tsx`): "Checking invitation settings…", "Couldn’t check invitation settings." with
+    Try again, or "Invitations are not configured on this server." Then the web's intro and
     Invite someone, which waits, as do the new links, while the server has no public URL: the web's amber notice says
-    "Set the Silo public URL to create invitation links." (its link opening General settings in the server's web app); settings that cannot
+    "Set your server’s public URL in General settings to create invitation links." (its link opening General settings in the server's web app); settings that cannot
     be read block nothing. The history, 50 a page with Load more, in the web's bare table: Recipient (the address, or "Link
     invitation", with the web's details: "Joined by link · “note” · Invited by elena"), Role, Status (Pending filled with
     "expires …", Accepted, Expired, Revoked in outline), Delivery (Link created, Email sent, Email not confirmed in amber
     with the web's tooltip, or a dash), Created, and the row's actions: Replace with a new link (a link invitation) or
-    Copy a new link without emailing, Email a new link where email is set up, both while pending or expired and an
-    admin's only for the Owner, and Revoke this link while pending, asked first ("Revoke the invitation for …? Their link
+    Create a new link without emailing, Email a new link where email is set up, both while pending or expired and an
+    admin's only for the Owner, and Revoke invitation while pending, asked first ("Revoke the invitation for …? Their link
     will stop working."). "No invitations yet. Invite someone to get started." when there are none. A resend or revoke
     that fails may still have happened: it says so with Reload history, and the rows' actions wait until the history is
     read again. A history that cannot be read says "Could not load invitation history. …" with Reload history.
@@ -2103,24 +2122,24 @@ stream's commands on Activity and what Users does to accounts, invitations and i
       first, "Family (default)", or "Server default"; off for an admin), Role (Admin only for the Owner, else the web's
       note), Library access (Inherit from access group and its switch, or a row a library with its switch), the note (its label and hint for a
       link or an email), Create their first profile (only off where the server cannot make it, with the web's line) and
-      the feature tour, each with its line and a switch on the right, and the footer: "Link expires in 7 days · single use" muted on the left, Cancel and Create link or Send invite on the right; the button says "Creating..." or
+      the feature tour, each with its line and a switch on the right, and the footer: "Link expires in 7 days · single use" muted on the left, Cancel and Create link or Send invitation on the right; the button says "Creating..." or
       "Sending...". A failure stays on the dialog with the web's "Reload history before another deliberate attempt" and
       Reload history, and Create waits until the history was read.
-    - **The link**, after Invite someone or a new link (Fresh invitation link): what its delivery did, in the web's words
+    - **The link**, after Invite someone or a new link (New invitation link): what its delivery did, in the web's words
       ("Email sent to …", "Invitation link created. …", "New link created for …"), the link in a box, the web's fine
       print, and Copy link ("Copied to clipboard", off the clipboard's history), which is the only way it leaves the
       dialog; the link is forgotten when the dialog closes or the tab is left.
   - **Invite Codes** (`AdminInviteCodesView` on `AdminInviteCodesViewModel`, the web's `InviteCodesTab.tsx` and
-    `InviteCodeList.tsx`): + Create Code on the right; "Codes only work while public signups are on. Public signups
-    setting" (muted, its link opening the server's web app) or, with signups off, the web's amber notice; "Loading invite
+    `InviteCodeList.tsx`): + Create code on the right; "Invite codes only work while public signups are on." (muted, its link on "public
+    signups" opening the server's web app) or, with signups off, the web's amber notice; "Loading invite
     codes..." or "Unable to load invite codes." with Retry; then the web's bare table, 50 codes a page with Load more:
     Code (in a muted fixed-width chip, Copy code beside it, off the clipboard's history), Label (a muted dash for none),
     Usage ("3 / 10", red once used up), Status (its switch and an outline Active or secondary Disabled badge), Created,
     and Add Uses and Delete (asked first, "Delete invite code "…"? This action cannot be undone."). "No invite codes yet.
     Create one to get started." when there are none. What an action did shows in a line above the table, where the web
-    shows a toast ("Invite code created", "Copied to clipboard"). Create Invite Code (a dialog): Code (a fresh 16-character
-    one, upper case), Label and Max uses (10), and a full-width Create; Top Up Invite Code: what the code has, Additional
-    uses (1) and a full-width Add Uses. A top-up that fails may still have counted: the list is read again either way.
+    shows a toast ("Invite code created", "Copied to clipboard"). Create invite code (a dialog): Code (a fresh 16-character
+    one, upper case), Label and Max uses (10), and a full-width Create; Add uses to invite code: what the code has, Additional
+    uses (1) and a full-width Add uses. A top-up that fails may still have counted: the list is read again either way.
 
 ### Activity indicator
 
@@ -2395,7 +2414,7 @@ for the window that the app, the player and a trailer share; `AppWindow`'s full-
   pauses that as it starts; during the Playing Next countdown, the countdown stops and the screen waits. Run out after
   playback failed, the timer just ends: Retry plays as usual. End of episode lets what
   plays run to its end and holds the next episode back: the card shows "UP NEXT" without counting, and at the end the
-  Playing Next screen waits with Play Now, as with auto-play off; the timer is off then, and an episode started from there
+  Playing Next screen waits with Play Next Up, as with auto-play off; the timer is off then, and an episode started from there
   plays on as usual. Another episode started before the end (next, previous) takes End of episode along. A movie's end leaves
   the player as always, which ends a duration still running. Leaving the player ends the timer; the minimized bar and the mini view have no button, and the
   timer runs on there. In a Watch Party, a duration that runs out leaves the room, which plays on for the others, as
@@ -2657,7 +2676,7 @@ for the window that the app, the player and a trailer share; `AppWindow`'s full-
   until playback reaches it, so a pick never skips what is no longer marked (Watch Intro stays, it only goes back).
   The two switches are read as a title starts, as the other skip settings, so a change applies from the next title.
   A pill takes focus when it appears (all but the Skip Intro back with the controls), as the intro pill of Silo's TV
-  app (`TvIntroAutoSkipBanner`), and so does Play Now
+  app (`TvIntroAutoSkipBanner`), and so does Play Next Up
   of the next episode's card: Enter, a remote's OK and a game controller's A press what shows, with its ring after a key
   or the pad. Only from the picture: a control the viewer is on, an open menu, a panel and the marker editor keep focus,
   and so does a seek being made (a drag, a pad's seek); the prompt then gets focus when the controls hide. A control of
@@ -2678,12 +2697,12 @@ for the window that the app, the player and a trailer share; `AppWindow`'s full-
   500 ms, in the mini view and the bar too.
 - **Next episode** (the web's NextEpisodeOverlay and PlayingNextScreen):
   - At the credits a card replaces the skip pill: black at 80 %, radius 8, "UP NEXT IN 34S" (12 px, white 60 %),
-    "S1:E4 — Title" (14 px medium), Play Now (white, black text) and Cancel (outlined), both rounded 4. It counts the
+    "S1:E4 — Title" (14 px medium), Play Next Up (white, black text) and Cancel (outlined), both rounded 4. It counts the
     playback left, as the apps do.
   - 30 s before the end of an episode the "Playing Next" screen takes the page: its still blurred and darkened behind,
     "PLAYING NEXT", or "STILL WATCHING?" where the Still watching prompt holds the countdown back (11 px, wide spacing, white 40 %), the still (16:9, radius 16, up to 38 % of the page high, 400 px at most; asked of the server as wide as it can be drawn, as the web's `upNext` widths), the
     series (18 px bold), "S1:E4 — Title", the air date and runtime, two lines of overview (left out for an episode not
-    started while the profile hides descriptions, and its still blurred while it hides images, as on cards), the Play Now pill in
+    started while the profile hides descriptions, and its still blurred while it hides images, as on cards), the Play Next Up pill in
     the accent, and
     once the episode has ended a 10 s ring in the accent with the seconds; "Auto-play is on" switches the profile's
     `playback.auto_play_next`. On Deck (Continue Watching without this series) runs along the bottom; Close (Esc) top
@@ -2772,7 +2791,7 @@ for the window that the app, the player and a trailer share; `AppWindow`'s full-
   OK on the minimized bar's picture); while a skip pill shows, OK on hidden
   controls does what the pill says instead (Skip Intro, Recap, Credits, Preview, or Watch Intro) and the controls stay
   away, and with the controls shown OK presses the pill too, which has focus since it appeared (see "Skip pill"; before,
-  OK then went to Play/Pause); OK on the next episode's card plays it, Play Now having focus; in the mini view OK lands
+  OK then went to Play/Pause); OK on the next episode's card plays it, Play Next Up having focus; in the mini view OK lands
   on its own Play/Pause. From then until the controls hide, with focus on one of them,
   the arrows move between them (past the volume slider, which Tab still reaches; Down from the seek bar lands on
   Play/Pause); they hide after 5 s without a key, focus or not, as on Silo's TV app, and focus goes back to the picture.

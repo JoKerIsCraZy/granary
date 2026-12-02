@@ -1724,6 +1724,33 @@ plays its first theme, as the web's `useThemeMusic.ts` and the apps do (docs/arc
   address Granary does not fetch, an answer that is no theme (empty, too large, unreadable), and a grant answered after
   the profile changed. The page keeps such a theme chosen, so showing it again does not ask once more.
 
+### 7.20 Reporting issues with titles
+
+`silo-server/docs/issues-api.md` (`internal/apiv2/issues.go`, Silo ed9919d0b, 4945e050d, 5893cdb67). Granary uses the
+viewer's two first operations; the viewer's own reports (`GET /api/v2/issues`, `/{id}`, comments, "fixed for me",
+reopen, withdraw) and the administrators' queue (`/api/v2/admin/issues…`, trackers) are not used yet.
+
+- `GET /api/v2/issues/status` (profile-scoped) → `{ "state": "available"|"disabled", "allowed", "categories": [...],
+  "comments_supported", "shared_with_tracker" }`. "Report an issue" shows only while `state` is `available` and
+  `allowed`. `categories` come in display order (`video`, `audio`, `subtitles`, `metadata`, `version`, `other`); one
+  Granary does not know reads as `other`. `shared_with_tracker` says new issues also go to an outside tracker with the
+  reporter's words and profile name, which the dialog then says. An older server answers 404 and one with reporting
+  turned off `409 capability_disabled`: both hide the feature. Granary keeps the answer five minutes per server and
+  profile, as the web's query does, and reads it again on every opening of the dialog, which cannot send until that
+  read is in.
+- `POST /api/v2/issues` as the profile the dialog was opened for, with
+  `{ "submission_id", "target": { "kind": "movie"|"series"|"season"|"episode", "content_id" }, "category",
+  "description"?, "media_file_id"? }` → 201 with the report the server made; Granary reads its `id`, `issue_id`,
+  `status` and `category`. `submission_id` is a new UUID per report and stays the same when the same
+  report is sent again after a failure (the server then answers with the report the first try made); a changed report
+  gets a new one. `description` is at most 2000 characters, required for `other`, left out when blank.
+  `media_file_id` names the version picked for a movie or episode with two or more files; left out for all versions.
+  The player's fields (`position_ms`, `playback_session_id`, `client_observations`) are not sent yet.
+  Refusals, as the web words them: 404 the title is no longer the viewer's; `409 capability_disabled` reporting is off
+  (the entry then goes); 429 with `Retry-After` the daily limit of 100 writes or throttling ("try again later"); 429
+  without it the limit of 20 open reports. There is no problem code for the daily limit: `Retry-After` tells them
+  apart. A create is never retried by itself.
+
 ## 8. Playback protocol v3
 
 The server decides **how** a file is delivered; the client reports honestly what it can play and

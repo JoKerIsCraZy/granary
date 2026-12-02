@@ -241,7 +241,7 @@ public sealed partial class AdminNewInvitationViewModel(AdminInvitationsApi invi
             logger.LogWarning(ex, "Could not create an invitation");
             // Links are built on the server's public URL, and a server without one refuses them.
             Error = ex is SiloApiException { Code: ProblemCodes.CapabilityNotConfigured } && !IsEmail
-                ? AdminText.WithoutLink("web.admin.settings.invitations.publicUrlMissing")
+                ? AdminText.LinkAsText("web.admin.settings.invitations.publicUrlMissing")
                 : AdminFailures.Describe(ex, AppText.Get("web.admin.settings.invitations.create.failed"));
             NeedsReload = true;
             return false;
