@@ -64,6 +64,8 @@ public sealed class CompositionRootTests
         // The activity indicator's switch: one for its settings group, the events stream and the indicator.
         using var indicatorSwitch = ActivatorUtilities.CreateInstance<ActivityIndicatorSettingsViewModel>(provider);
         Assert.Same(provider.GetRequiredService<ActivityIndicatorSetting>(), provider.GetRequiredService<ActivityIndicatorSetting>());
+        // A person's page, made anew for each visit.
+        Assert.NotNull(provider.GetRequiredService<PersonViewModel>());
         // The Game controller switch: one for its settings group and the window that reads the pads.
         using var controllerSwitch = ActivatorUtilities.CreateInstance<ControllerSettingsViewModel>(provider);
         Assert.Same(provider.GetRequiredService<ControllerSetting>(), provider.GetRequiredService<ControllerSetting>());
