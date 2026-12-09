@@ -1677,6 +1677,47 @@ names allow is near 300; a longer chosen folder adds its own length. So a path c
 - The names are not made shorter: the layout keeps every id apart and is already on disk, and a long downloads folder
   could pass 260 whatever the names.
 
+### The Readable folder
+
+Readable file names (Settings → Downloads, `IDownloadPreferences.ReadableNames`, off by default) is Granary's own; no Silo
+client has it. The id folders above stay exactly as they are: playback, subtitles, progress and the store's look for
+download folders all depend on them. `ReadableFolder` keeps a second tree beside them instead, in `Readable` in the
+downloads folder each download is in:
+
+```
+<root>\Readable\Movies\Heat (1995).mkv
+<root>\Readable\Series\Breaking Bad\Season 01\S01E02 - Cat's in the Bag.mkv
+```
+
+- **Hard links.** Each name is an NTFS hard link to the download's `media.<container>` (`IHardLinks`, Windows'
+  `CreateHardLinkW` in the app's `WindowsHardLinks`; Core's own `NoHardLinks` makes none), so it takes no space. A link
+  cannot leave its volume, so each downloads folder has its own `Readable`, and a download's link is made there. A drive
+  without hard links (FAT32, exFAT, most shares) gets none: the failure is logged with its code, the download stays as it
+  is, and it is not tried again until the switch is turned on again or Granary starts again.
+- **When.** One run at a time on the thread pool compares the store's downloads with what it made, after each change of
+  the downloads or the settings, once the store has read the disk. A download is linked once it can play
+  (`StoredDownload.CanPlay`). Its link goes when it is deleted (also by a sign-out), when it is downloaded again (it leaves
+  Completed first, and a link would otherwise keep the old file's bytes) or when its media file was deleted by hand. A
+  download on a drive that is away keeps its link. Turning the switch off takes every link away.
+- **Only its own.** `readable-names.json` in the data folder lists every link made, with the media file's identity
+  (volume serial number and file id) then, and every folder made; a link is listed before it is made. A link is deleted
+  only while the file at its name still has that identity, never through a junction or symbolic link (one on its way, or
+  at `Readable` itself, makes nothing there either), and a folder only once it is empty. A file someone else put at a name
+  stays; one a player holds open is tried again with the next change.
+- **Names** (`ReadableNaming`). A colon becomes a dash, as do `/ \ |`; `"` becomes `'`; `? * < >` and control
+  characters go; spaces are collapsed, trailing dots and spaces trimmed, a device name gets a leading `_`, and a title is
+  cut to 100 characters between two characters, `Untitled` when nothing is left. A film is `Title (Year)`, the year from
+  its `manifest.json`; an episode `S01E02 - Title` in `Season 01` of its series' folder (`E05 - Title` without a season).
+  A name that is taken, by another download or a file of someone else, gets ` (2)`, ` (3)` and on; a series keeps the
+  folder its first episode got, and another series of the same title gets ` (2)` (an episode's year is its own, not the
+  series', so it does not tell two series apart).
+- **English folder words.** `Readable`, `Movies`, `Series` and `Season` stay English in every language: names on disk do
+  not move when the language changes, and other players recognise them.
+- **Every profile.** The tree holds every profile's downloads on this PC, as the id folders beside it do; one that
+  followed the active profile would be taken down and made again at each switch. The same title downloaded by two
+  profiles shows twice, the second with ` (2)`.
+- The store's look for download folders passes `Readable` by: it is no name `DownloadPaths.Segment` makes (its capital).
+
 ### The transfer
 
 `DownloadTransfer.RunAsync` brings one media file into `media.part` and answers a `TransferOutcome`: its result, the

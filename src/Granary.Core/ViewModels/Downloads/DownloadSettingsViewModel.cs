@@ -21,7 +21,7 @@ internal sealed record DownloadDrive(string Root, long? FreeBytes);
 /// picker takes none; downloads on metered connections, off by default as both apps have it (Wi-Fi only); the quality the
 /// download dialog starts on, labelled as the apps label presets; Keep watched downloads, off by default as both apps have
 /// it, which only hides the Downloads page's suggestion to free up space; whether Granary says when downloads finish or
-/// fail, on by default; and how many downloads come at once, the Apple app's Simultaneous Downloads (1 to 4, two by
+/// fail, on by default; Readable file names, Granary's own and off by default (<see cref="ReadableFolder"/>); and how many downloads come at once, the Apple app's Simultaneous Downloads (1 to 4, two by
 /// default); the Apple app's Monitoring Defaults, which fill in a new monitor (Delete after watching, and a storage limit in
 /// its stepper's steps of 5 GB up to 1000); and Granary's own storage limit for downloads, a slider saved once it rests (<see cref="SliderRest"/>). A folder is
 /// taken only when Granary can write there. The default quality's line is the Apple app's footer for what the server offers,
@@ -86,6 +86,7 @@ public sealed partial class DownloadSettingsViewModel : ObservableObject
         DownloadsOnMetered = preferences.DownloadsOnMetered;
         KeepWatched = preferences.KeepWatched;
         NotifyWhenFinished = preferences.NotifyWhenFinished;
+        ReadableNames = preferences.ReadableNames;
         StorageLimitGb = preferences.StorageLimitGb;
         DefaultDeleteWatched = preferences.DefaultDeleteWatched;
         DefaultMonitorLimitGb = preferences.DefaultMonitorLimitGb;
@@ -123,6 +124,10 @@ public sealed partial class DownloadSettingsViewModel : ObservableObject
     /// <summary>Granary says when downloads finish or fail: in its window, or as a Windows notification while it is not in front.</summary>
     [ObservableProperty]
     public partial bool NotifyWhenFinished { get; set; }
+
+    /// <summary>Each finished download also shows under its title in the Readable folder, for other players (<see cref="ReadableFolder"/>).</summary>
+    [ObservableProperty]
+    public partial bool ReadableNames { get; set; }
 
     /// <summary>
     /// Granary's storage limit for downloads, in GB, 0 for none: the slider's value, saved once it rests. The download dialog
@@ -352,6 +357,14 @@ public sealed partial class DownloadSettingsViewModel : ObservableObject
         if (value != _preferences.NotifyWhenFinished)
         {
             _ = _preferences.SetNotifyWhenFinishedAsync(value);
+        }
+    }
+
+    partial void OnReadableNamesChanged(bool value)
+    {
+        if (value != _preferences.ReadableNames)
+        {
+            _ = _preferences.SetReadableNamesAsync(value);
         }
     }
 

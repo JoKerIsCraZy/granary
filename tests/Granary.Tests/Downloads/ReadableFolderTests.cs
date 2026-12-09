@@ -1,0 +1,388 @@
+using Granary.Core.Api.Downloads;
+using Granary.Core.Downloads;
+using Granary.Tests.Fakes;
+
+namespace Granary.Tests.Downloads;
+
+/// <summary>
+/// Readable file names (Settings → Downloads): with the switch on, each finished download also shows under its title in
+/// <c>Readable</c> in its downloads folder, as a hard link, and only what Granary made there is ever taken away again.
+/// </summary>
+public sealed class ReadableFolderTests : IDisposable
+{
+    private static readonly DownloadScope Scope7 = new("srv1", "1", "7");
+    private static readonly DownloadScope Scope8 = new("srv1", "1", "8");
+
+    private readonly string _directory = Path.Combine(Path.GetTempPath(), "granary-tests", Guid.NewGuid().ToString("N"));
+    private readonly ManualTimeProvider _time = new();
+    private readonly LogSink _logs = new();
+    private readonly InMemoryDownloadPreferences _preferences;
+    private readonly CopyingHardLinks _links = new();
+    private readonly DownloadStore _store;
+    private ReadableFolder? _folder;
+
+    public ReadableFolderTests()
+    {
+        _preferences = new InMemoryDownloadPreferences(Root);
+        _store = new DownloadStore(Path.Combine(_directory, "data", "downloads.json"), _preferences, _time, _logs.For<DownloadStore>());
+    }
+
+    private string Root => Path.Combine(_directory, "downloads");
+
+    private string Readable => Path.Combine(Root, "Readable");
+
+    private string LedgerPath => Path.Combine(_directory, "data", "readable-names.json");
+
+    private static CancellationToken Token => TestContext.Current.CancellationToken;
+
+    public void Dispose()
+    {
+        _folder?.Dispose();
+        if (Directory.Exists(_directory))
+        {
+            Directory.Delete(_directory, recursive: true);
+        }
+    }
+
+    private ReadableFolder Started()
+    {
+        _folder?.Dispose();
+        _folder = new ReadableFolder(_store, _preferences, _links, LedgerPath, _logs.For<ReadableFolder>());
+        _folder.Start();
+        return _folder;
+    }
+
+    private Task SyncAsync() => _folder!.SyncAsync();
+
+    private static DownloadRecord Movie(string id = "dl_m", string title = "Heat", DownloadScope? scope = null) => new()
+    {
+        DownloadId = id,
+        Scope = scope ?? Scope7,
+        MediaItemId = "mv_" + id,
+        Title = title,
+        Quality = DownloadQualities.Original,
+        Revision = 1,
+        State = DownloadState.Completed,
+        MediaFile = "media.mkv",
+        CreatedAt = ManualTimeProvider.DefaultStart,
+    };
+
+    private static DownloadRecord Episode(string id = "dl_e", string seriesId = "sr_1", string seriesTitle = "Breaking Bad", int season = 1,
+        int episode = 2, string title = "Cat's in the Bag", DownloadScope? scope = null) => new()
+    {
+        DownloadId = id,
+        Scope = scope ?? Scope7,
+        MediaItemId = "ep_" + id,
+        SeriesId = seriesId,
+        SeriesTitle = seriesTitle,
+        SeasonNumber = season,
+        EpisodeNumber = episode,
+        Title = title,
+        Quality = DownloadQualities.Original,
+        Revision = 1,
+        State = DownloadState.Completed,
+        MediaFile = "media.mkv",
+        CreatedAt = ManualTimeProvider.DefaultStart,
+    };
+
+    // The download as the queue leaves it: its record, its media file and the server's manifest beside them.
+    private async Task<StoredDownload> AddAsync(DownloadRecord record, int? year = null, string? content = null)
+    {
+        var added = await _store.AddAsync(record, Token);
+        Directory.CreateDirectory(added.Folder);
+        if (record.MediaFile is not null)
+        {
+            await File.WriteAllTextAsync(Path.Combine(added.Folder, record.MediaFile), content ?? record.DownloadId + "-bytes", Token);
+        }
+        string manifest = year is { } y
+            ? $$"""{"download_id":"{{record.DownloadId}}","content_id":"c","year":{{y}}}"""
+            : $$"""{"download_id":"{{record.DownloadId}}","content_id":"c"}""";
+        // As the server's bytes are kept: UTF-8 without a byte order mark.
+        await File.WriteAllTextAsync(Path.Combine(added.Folder, DownloadPaths.Manifest), manifest, Token);
+        return added;
+    }
+
+    private async Task TurnOnAsync()
+    {
+        await _preferences.SetReadableNamesAsync(true);
+        await SyncAsync();
+    }
+
+    private string[] ReadableFiles() => Directory.Exists(Readable)
+        ? [.. Directory.EnumerateFiles(Readable, "*", SearchOption.AllDirectories).Select(f => Path.GetRelativePath(Readable, f)).Order(StringComparer.Ordinal)]
+        : [];
+
+    private static string[] Sorted(params string[] paths) => [.. paths.Order(StringComparer.Ordinal)];
+
+    [Fact]
+    public async Task Off_TheDefault_MakesNoReadableFolder()
+    {
+        await AddAsync(Movie(), year: 1995);
+        Started();
+
+        await SyncAsync();
+
+        Assert.False(_preferences.ReadableNames);
+        Assert.False(Directory.Exists(Readable));
+        Assert.Equal(0, _links.Creates);
+    }
+
+    [Fact]
+    public async Task On_AMovie_ShowsUnderItsTitleAndYear()
+    {
+        var movie = await AddAsync(Movie(), year: 1995);
+        Started();
+
+        await TurnOnAsync();
+
+        string link = Path.Combine(Readable, "Movies", "Heat (1995).mkv");
+        Assert.Equal([Path.Combine("Movies", "Heat (1995).mkv")], ReadableFiles());
+        Assert.Equal(_links.IdentityOf(movie.MediaPath!), _links.IdentityOf(link));
+        // Granary's own folder is as it was.
+        Assert.True(File.Exists(movie.MediaPath));
+    }
+
+    [Fact]
+    public async Task On_AnEpisode_ShowsUnderItsSeriesAndSeason()
+    {
+        await AddAsync(Episode());
+        Started();
+
+        await TurnOnAsync();
+
+        Assert.Equal([Path.Combine("Series", "Breaking Bad", "Season 01", "S01E02 - Cat's in the Bag.mkv")], ReadableFiles());
+    }
+
+    [Fact]
+    public async Task ADownloadNotFinished_ShowsOnceItIs()
+    {
+        await AddAsync(Movie() with { State = DownloadState.Downloading, MediaFile = null });
+        Started();
+        await TurnOnAsync();
+        Assert.Empty(ReadableFiles());
+
+        // As the queue finishes it: the whole file under its name first, then the record.
+        await File.WriteAllTextAsync(Path.Combine(_store.Find(Scope7, "dl_m")!.Folder, "media.mkv"), "bytes", Token);
+        await _store.UpdateAsync(Scope7, "dl_m", r => r with { State = DownloadState.Completed, MediaFile = "media.mkv" }, Token);
+        await SyncAsync();
+
+        Assert.Equal([Path.Combine("Movies", "Heat.mkv")], ReadableFiles());
+    }
+
+    [Fact]
+    public async Task ADeletedDownload_TakesItsNameAndTheEmptyFoldersWithIt()
+    {
+        await AddAsync(Episode());
+        await AddAsync(Movie(), year: 1995);
+        Started();
+        await TurnOnAsync();
+
+        await _store.RemoveAsync(Scope7, "dl_e", queueServerDelete: false, Token);
+        await SyncAsync();
+
+        Assert.Equal([Path.Combine("Movies", "Heat (1995).mkv")], ReadableFiles());
+        Assert.False(Directory.Exists(Path.Combine(Readable, "Series")));
+    }
+
+    [Fact]
+    public async Task TurningItOff_TakesEverythingItMade_AndOnAgainBringsItBack()
+    {
+        await AddAsync(Episode());
+        await AddAsync(Movie(), year: 1995);
+        Started();
+        await TurnOnAsync();
+
+        await _preferences.SetReadableNamesAsync(false);
+        await SyncAsync();
+
+        Assert.False(Directory.Exists(Readable));
+        Assert.Equal(2, _store.All.Count(d => d.CanPlay && File.Exists(d.MediaPath)));
+
+        await TurnOnAsync();
+
+        Assert.Equal(2, ReadableFiles().Length);
+    }
+
+    [Fact]
+    public async Task AFileSomeoneElsePutAtTheName_IsNeverDeleted()
+    {
+        await AddAsync(Movie(), year: 1995);
+        Started();
+        await TurnOnAsync();
+        string link = Path.Combine(Readable, "Movies", "Heat (1995).mkv");
+        File.Delete(link);
+        await File.WriteAllTextAsync(link, "someone's own file", Token);
+
+        await _preferences.SetReadableNamesAsync(false);
+        await SyncAsync();
+
+        Assert.Equal("someone's own file", await File.ReadAllTextAsync(link, Token));
+    }
+
+    [Fact]
+    public async Task AFolderSomeoneElseMadeThere_IsKept()
+    {
+        await AddAsync(Movie(), year: 1995);
+        Directory.CreateDirectory(Path.Combine(Readable, "Movies", "Mine"));
+        Started();
+        await TurnOnAsync();
+
+        await _preferences.SetReadableNamesAsync(false);
+        await SyncAsync();
+
+        Assert.True(Directory.Exists(Path.Combine(Readable, "Movies", "Mine")));
+        Assert.Empty(ReadableFiles());
+    }
+
+    [Fact]
+    public async Task AJunctionInTheWay_IsNeverFollowed()
+    {
+        string elsewhere = Path.Combine(_directory, "elsewhere");
+        Directory.CreateDirectory(elsewhere);
+        Directory.CreateDirectory(Root);
+        // A junction needs no administrator, unlike a symbolic link to a folder.
+        using (var mklink = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("cmd.exe", ["/c", "mklink", "/J", Readable, elsewhere])
+               {
+                   CreateNoWindow = true,
+                   RedirectStandardOutput = true,
+               })!)
+        {
+            await mklink.WaitForExitAsync(Token);
+            Assert.Equal(0, mklink.ExitCode);
+        }
+        await AddAsync(Movie(), year: 1995);
+        Started();
+
+        try
+        {
+            await TurnOnAsync();
+
+            Assert.Empty(Directory.EnumerateFileSystemEntries(elsewhere));
+            Assert.Equal(0, _links.Creates);
+        }
+        finally
+        {
+            // The junction itself, never what it points at.
+            Directory.Delete(Readable);
+        }
+    }
+
+    [Fact]
+    public async Task ANameThatIsTaken_GetsANumber()
+    {
+        Directory.CreateDirectory(Path.Combine(Readable, "Movies"));
+        await File.WriteAllTextAsync(Path.Combine(Readable, "Movies", "Heat (1995).mkv"), "someone's own file", Token);
+        await AddAsync(Movie(), year: 1995);
+        await AddAsync(Movie("dl_m2", scope: Scope8), year: 1995);
+        Started();
+
+        await TurnOnAsync();
+
+        Assert.Equal(
+            Sorted(Path.Combine("Movies", "Heat (1995) (2).mkv"), Path.Combine("Movies", "Heat (1995) (3).mkv"), Path.Combine("Movies", "Heat (1995).mkv")),
+            ReadableFiles());
+        Assert.Equal("someone's own file", await File.ReadAllTextAsync(Path.Combine(Readable, "Movies", "Heat (1995).mkv"), Token));
+    }
+
+    [Fact]
+    public async Task TwoSeriesOfOneTitle_GetFoldersOfTheirOwn_AndASeriesKeepsItsFolder()
+    {
+        await AddAsync(Episode("dl_a", seriesId: "sr_1", title: "One"));
+        await AddAsync(Episode("dl_b", seriesId: "sr_2", title: "Other"));
+        Started();
+        await TurnOnAsync();
+
+        await AddAsync(Episode("dl_c", seriesId: "sr_2", episode: 3, title: "Third"));
+        await SyncAsync();
+
+        Assert.Equal(
+            Sorted(
+                Path.Combine("Series", "Breaking Bad (2)", "Season 01", "S01E02 - Other.mkv"),
+                Path.Combine("Series", "Breaking Bad (2)", "Season 01", "S01E03 - Third.mkv"),
+                Path.Combine("Series", "Breaking Bad", "Season 01", "S01E02 - One.mkv")),
+            ReadableFiles());
+    }
+
+    [Fact]
+    public async Task ADriveWithoutHardLinks_IsSkippedQuietly_AndNotTriedOnEveryChange()
+    {
+        _links.Refuses = true;
+        var movie = await AddAsync(Movie(), year: 1995);
+        Started();
+        await TurnOnAsync();
+
+        await _store.UpdateAsync(Scope7, "dl_m", r => r with { ResumeMs = 1000 }, Token);
+        await SyncAsync();
+
+        Assert.Equal(1, _links.Creates);
+        Assert.Empty(ReadableFiles());
+        Assert.True(File.Exists(movie.MediaPath));
+        Assert.Contains("could not be linked", _logs.All, StringComparison.Ordinal);
+        Assert.DoesNotContain(_directory, _logs.All, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("Heat", _logs.All, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task TheLinksItMade_AreKnownAtTheNextStart()
+    {
+        await AddAsync(Movie(), year: 1995);
+        Started();
+        await TurnOnAsync();
+
+        Started();
+        await _store.RemoveAsync(Scope7, "dl_m", queueServerDelete: false, Token);
+        await SyncAsync();
+
+        Assert.False(Directory.Exists(Readable));
+        Assert.Equal(1, _links.Creates);
+    }
+
+    [Fact]
+    public async Task ADownloadOfANewVersion_IsLinkedAgain()
+    {
+        var movie = await AddAsync(Movie(), year: 1995, content: "first");
+        Started();
+        await TurnOnAsync();
+
+        await _store.UpdateAsync(Scope7, "dl_m", r => r with { State = DownloadState.Downloading, MediaFile = null }, Token);
+        await SyncAsync();
+        Assert.Empty(ReadableFiles());
+        await File.WriteAllTextAsync(movie.MediaPath!, "second", Token);
+        await _store.UpdateAsync(Scope7, "dl_m", r => r with { State = DownloadState.Completed, MediaFile = "media.mkv" }, Token);
+        await SyncAsync();
+
+        Assert.Equal("second", await File.ReadAllTextAsync(Path.Combine(Readable, "Movies", "Heat (1995).mkv"), Token));
+    }
+
+    [Fact]
+    public async Task AMediaFileDeletedByHand_TakesItsNameWithIt()
+    {
+        var movie = await AddAsync(Movie(), year: 1995);
+        Started();
+        await TurnOnAsync();
+
+        File.Delete(movie.MediaPath!);
+        _store.MarkMediaMissing(_store.Find(Scope7, "dl_m")!);
+        await SyncAsync();
+
+        Assert.Empty(ReadableFiles());
+    }
+
+    [Fact]
+    public async Task TheStoresLookForDownloads_PassesTheReadableFolderBy()
+    {
+        await AddAsync(Movie(), year: 1995);
+        Started();
+        await TurnOnAsync();
+        _folder!.Dispose();
+        File.Delete(Path.Combine(_directory, "data", "downloads.json"));
+
+        var again = new DownloadStore(Path.Combine(_directory, "data", "downloads.json"), _preferences, _time, _logs.For<DownloadStore>());
+        await again.LoadAsync(Token);
+
+        Assert.False(DownloadPaths.IsSegment("Readable"));
+        var found = Assert.Single(again.All);
+        Assert.Equal("dl_m", found.Record.DownloadId);
+        Assert.False(found.IsDamaged);
+    }
+}

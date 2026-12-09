@@ -565,6 +565,8 @@
   "granary.settings.downloads.qualityDescription": "{original} {presets} {scope}",
   "granary.settings.downloads.notify": "Benachrichtigen, wenn Downloads fertig sind",
   "granary.settings.downloads.notifyDescription": "Eine kurze Meldung, wenn ein Download fertig ist oder fehlschlägt: im Fenster von Granary oder als Windows-Benachrichtigung, solange Granary im Hintergrund ist.",
+  "granary.settings.downloads.readableNames": "Lesbare Dateinamen",
+  "granary.settings.downloads.readableNamesDescription": "Jeder fertige Download erscheint zusätzlich unter seinem Titel in einem Ordner namens Readable im Download-Ordner, für andere Player. Belegt keinen zusätzlichen Speicherplatz.",
   "granary.settings.downloads.monitoringDefaults": "Standards für die Überwachung",
   "granary.settings.downloads.monitoringDefaultsDescription": "Womit eine neu überwachte Serie startet. Jede behält ihre eigenen Einstellungen.",
   "granary.settings.downloads.deleteWatched": "Nach dem Ansehen löschen",

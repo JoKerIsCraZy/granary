@@ -126,6 +126,24 @@ public sealed class JsonDownloadPreferencesTests : IDisposable
     }
 
     [Fact]
+    public async Task ReadableNames_IsOffByDefault_AlsoForAFileFromBefore_AndStays()
+    {
+        var preferences = Create();
+        Assert.False(preferences.ReadableNames);
+        int changes = 0;
+        preferences.Changed += (_, _) => changes++;
+
+        await preferences.SetReadableNamesAsync(true);
+
+        Assert.Equal(1, changes);
+        Assert.Contains("\"readable_names\": true", await File.ReadAllTextAsync(FilePath, Token), StringComparison.Ordinal);
+        Assert.True(Create().ReadableNames);
+        // A file from before the setting says nothing of it: the Readable folder stays off.
+        await File.WriteAllTextAsync(FilePath, "{ \"keep_watched\": true }", Token);
+        Assert.False(Create().ReadableNames);
+    }
+
+    [Fact]
     public async Task Changes_StayAtTheNextStart()
     {
         var preferences = Create();

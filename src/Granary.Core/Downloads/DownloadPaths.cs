@@ -131,6 +131,9 @@ public static class DownloadPaths
         && name[MediaPrefix.Length..] is { Length: > 0 and <= MaxExtensionLength } extension
         && extension.All(c => char.IsAsciiLetterLower(c) || char.IsAsciiDigit(c));
 
+    /// <summary><paramref name="name"/> is a name Windows keeps for a device, such as <c>CON</c> or <c>com1.txt</c>, whatever its extension.</summary>
+    internal static bool IsDeviceName(string name) => DeviceNames.Contains(name.Split('.')[0].TrimEnd());
+
     // A plain name that ends as Segment's hashed ones do, "-" and 16 lower-case hex digits: left as it is, it could be another
     // id's folder.
     private static bool LooksHashed(string name) =>

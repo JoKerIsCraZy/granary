@@ -31,6 +31,12 @@ public interface IDownloadPreferences
     bool NotifyWhenFinished { get; }
 
     /// <summary>
+    /// Readable file names: each finished download also shows under its title in a Readable folder in its downloads folder,
+    /// for other players (<see cref="ReadableFolder"/>). Granary's own; off by default.
+    /// </summary>
+    bool ReadableNames { get; }
+
+    /// <summary>
     /// How many downloads come at once, 1 to 4: two by default, as Silo's Apple app has it (its Simultaneous Downloads), which
     /// keeps a connection busy while each file, and a season's first episode, still finishes soon.
     /// </summary>
@@ -66,6 +72,8 @@ public interface IDownloadPreferences
     Task SetKeepWatchedAsync(bool keep);
 
     Task SetNotifyWhenFinishedAsync(bool notify);
+
+    Task SetReadableNamesAsync(bool readable);
 
     /// <exception cref="ArgumentOutOfRangeException"><paramref name="count"/> is outside 1 to 4.</exception>
     Task SetSimultaneousDownloadsAsync(int count);
@@ -105,9 +113,10 @@ public static class DownloadPreferenceLimits
 /// <see cref="IDownloadPreferences"/> in <c>download-settings.json</c> in the data directory
 /// (<c>{ "folder": "D:\\Granary", "downloads_on_metered": true, "default_quality": "10mbps", "keep_watched": true,
 /// "notify_when_finished": false, "simultaneous_downloads": 3, "storage_limit_gb": 500,
-/// "default_delete_watched": true, "default_monitor_limit_gb": 25 }</c>). Without the file, or with one that cannot be read,
-/// downloads go to <see cref="DownloadPaths.DefaultRoot"/>, wait on metered connections, start on Original, are suggested
-/// for deletion once watched, are said when they finish, come two at a time and have no storage limit, and a new monitor keeps
+/// "default_delete_watched": true, "default_monitor_limit_gb": 25, "readable_names": true }</c>). Without the file, or with one that
+/// cannot be read, downloads go to <see cref="DownloadPaths.DefaultRoot"/>, wait on metered connections, start on Original, are
+/// suggested for deletion once watched, are said when they finish, come two at a time, have no storage limit and no Readable
+/// folder, and a new monitor keeps
 /// watched episodes and has no storage limit; a value it does not know, or one a file from
 /// before its setting lacks, is the default, and a number outside its range is held to it. One that cannot be written is logged, and the choice still holds for this run. Files are written off the caller's
 /// thread, which is the UI's.
@@ -125,6 +134,7 @@ public sealed class JsonDownloadPreferences : IDownloadPreferences
     private volatile string _defaultQuality;
     private volatile bool _keepWatched;
     private volatile bool _notifyWhenFinished;
+    private volatile bool _readableNames;
     private volatile int _simultaneousDownloads;
     private volatile int _storageLimitGb;
     private volatile bool _defaultDeleteWatched;
@@ -145,6 +155,7 @@ public sealed class JsonDownloadPreferences : IDownloadPreferences
         _keepWatched = file?.KeepWatched == true;
         // Absent from a file written before the setting: on.
         _notifyWhenFinished = file?.NotifyWhenFinished != false;
+        _readableNames = file?.ReadableNames == true;
         _simultaneousDownloads = Math.Clamp(file?.SimultaneousDownloads ?? DownloadPreferenceLimits.DefaultSimultaneous,
             DownloadPreferenceLimits.MinSimultaneous, DownloadPreferenceLimits.MaxSimultaneous);
         _storageLimitGb = Math.Clamp(file?.StorageLimitGb ?? 0, 0, DownloadPreferenceLimits.MaxStorageLimitGb);
@@ -163,6 +174,8 @@ public sealed class JsonDownloadPreferences : IDownloadPreferences
     public bool KeepWatched => _keepWatched;
 
     public bool NotifyWhenFinished => _notifyWhenFinished;
+
+    public bool ReadableNames => _readableNames;
 
     public int SimultaneousDownloads => _simultaneousDownloads;
 
@@ -244,6 +257,12 @@ public sealed class JsonDownloadPreferences : IDownloadPreferences
     public Task SetNotifyWhenFinishedAsync(bool notify)
     {
         _notifyWhenFinished = notify;
+        return SaveAndRaise();
+    }
+
+    public Task SetReadableNamesAsync(bool readable)
+    {
+        _readableNames = readable;
         return SaveAndRaise();
     }
 
@@ -331,7 +350,7 @@ public sealed class JsonDownloadPreferences : IDownloadPreferences
         {
             Directory.CreateDirectory(Path.GetDirectoryName(_filePath)!);
             var file = new DownloadSettingsFile(_folder, _downloadsOnMetered, _defaultQuality, _keepWatched, _notifyWhenFinished, _simultaneousDownloads,
-                _storageLimitGb, _defaultDeleteWatched, _defaultMonitorLimitGb);
+                _storageLimitGb, _defaultDeleteWatched, _defaultMonitorLimitGb, _readableNames);
             byte[] json = JsonSerializer.SerializeToUtf8Bytes(file, DownloadSettingsJsonContext.Default.DownloadSettingsFile);
             SafeFile.WriteWhole(_filePath, temp => File.WriteAllBytes(temp, json));
         }
@@ -346,7 +365,7 @@ public sealed class JsonDownloadPreferences : IDownloadPreferences
 /// <summary><c>download-settings.json</c>.</summary>
 internal sealed record DownloadSettingsFile(string? Folder, bool? DownloadsOnMetered, string? DefaultQuality, bool? KeepWatched = null,
     bool? NotifyWhenFinished = null, int? SimultaneousDownloads = null, int? StorageLimitGb = null,
-    bool? DefaultDeleteWatched = null, int? DefaultMonitorLimitGb = null);
+    bool? DefaultDeleteWatched = null, int? DefaultMonitorLimitGb = null, bool? ReadableNames = null);
 
 [JsonSourceGenerationOptions(PropertyNamingPolicy = JsonKnownNamingPolicy.SnakeCaseLower, WriteIndented = true)]
 [JsonSerializable(typeof(DownloadSettingsFile))]

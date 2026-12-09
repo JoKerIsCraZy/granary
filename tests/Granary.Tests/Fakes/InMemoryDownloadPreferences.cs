@@ -16,6 +16,8 @@ internal sealed class InMemoryDownloadPreferences(string folder) : IDownloadPref
 
     public bool NotifyWhenFinished { get; private set; } = true;
 
+    public bool ReadableNames { get; private set; }
+
     public int SimultaneousDownloads { get; private set; } = DownloadPreferenceLimits.DefaultSimultaneous;
 
     public int StorageLimitGb { get; private set; }
@@ -86,6 +88,13 @@ internal sealed class InMemoryDownloadPreferences(string folder) : IDownloadPref
     public Task SetNotifyWhenFinishedAsync(bool notify)
     {
         NotifyWhenFinished = notify;
+        Changed?.Invoke(this, EventArgs.Empty);
+        return Task.CompletedTask;
+    }
+
+    public Task SetReadableNamesAsync(bool readable)
+    {
+        ReadableNames = readable;
         Changed?.Invoke(this, EventArgs.Empty);
         return Task.CompletedTask;
     }

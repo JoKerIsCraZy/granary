@@ -1,0 +1,251 @@
+using Granary.Core.Api.Downloads;
+using Microsoft.Extensions.Logging;
+
+namespace Granary.Core.Downloads;
+
+// The files and folders of the Readable folder: where a download's name goes, and what may be taken away.
+public sealed partial class ReadableFolder
+{
+    // A name that is taken gets (2), (3) and so on, up to this.
+    private const int MaxNumber = 99;
+
+    // A download's folder is <root>\<server>\acct-<account>\<profile>\<download>\, its media file in it (DownloadPaths.Folder).
+    private const int FoldersAboveMedia = 5;
+
+    // Its link, in the Readable folder of the downloads folder the download is in, so on the same drive: a movie's in Movies,
+    // an episode's in its series' folder and its season's. Null when it cannot have one.
+    private ReadableLink? PlanFor(StoredDownload download)
+    {
+        string media = download.MediaPath!;
+        if (DownloadsFolderOf(media) is not { } root)
+        {
+            return null;
+        }
+        string readable = Path.Combine(root, ReadableNaming.Folder);
+        var record = download.Record;
+        string name;
+        List<string> folders;
+        if (record.SeriesId is not null)
+        {
+            name = ReadableNaming.Episode(record.SeasonNumber, record.EpisodeNumber, record.Title);
+            folders = [ReadableNaming.Series, SeriesFolder(readable, record)];
+            if (record.SeasonNumber is { } season)
+            {
+                folders.Add(ReadableNaming.Season(season));
+            }
+        }
+        else
+        {
+            name = ReadableNaming.Movie(record.Title, YearOf(download));
+            folders = [ReadableNaming.Movies];
+        }
+        string folder = readable;
+        if (!MakeFolder(folder))
+        {
+            return null;
+        }
+        foreach (string part in folders)
+        {
+            folder = Path.Combine(folder, part);
+            if (!MakeFolder(folder))
+            {
+                return null;
+            }
+        }
+        if (FreeName(folder, name, Path.GetExtension(media)) is not { } path || _links.IdentityOf(media) is not { } identity)
+        {
+            return null;
+        }
+        return new ReadableLink(record.Scope.ServerEntryId, record.Scope.AccountId, record.Scope.ProfileId, record.DownloadId, path, media,
+            identity, record.SeriesId);
+    }
+
+    // The series' folder: the one its episodes already have in this Readable folder, or its title; (2) and on when another
+    // series of the same title has that. An episode's year is the episode's own, so a series' folder is not told apart by it.
+    private string SeriesFolder(string readable, DownloadRecord record)
+    {
+        string series = Path.Combine(readable, ReadableNaming.Series);
+        foreach (var link in _ledger.Links)
+        {
+            if (link.ServerEntryId == record.Scope.ServerEntryId && link.SeriesId == record.SeriesId && FolderUnder(series, link.Path) is { } own)
+            {
+                return own;
+            }
+        }
+        string title = ReadableNaming.Clean(record.SeriesTitle ?? record.Title);
+        for (int number = 1; ; number++)
+        {
+            string candidate = number == 1 ? title : ReadableNaming.Numbered(title, number);
+            bool taken = _ledger.Links.Any(link => (link.ServerEntryId != record.Scope.ServerEntryId || link.SeriesId != record.SeriesId)
+                && string.Equals(FolderUnder(series, link.Path), candidate, StringComparison.OrdinalIgnoreCase));
+            if (!taken || number == MaxNumber)
+            {
+                return candidate;
+            }
+        }
+    }
+
+    // The first name in folder that no link and no file or folder has: the name, then (2), (3) and on.
+    private string? FreeName(string folder, string name, string extension)
+    {
+        for (int number = 1; number <= MaxNumber; number++)
+        {
+            string path = Path.Combine(folder, (number == 1 ? name : ReadableNaming.Numbered(name, number)) + extension);
+            if (!_ledger.Links.Any(link => SamePath(link.Path, path)) && !File.Exists(path) && !Directory.Exists(path))
+            {
+                return path;
+            }
+        }
+        return null;
+    }
+
+    // A folder for links: one that is there and no junction or symbolic link, or one Granary makes, and lists to take away
+    // once it is empty.
+    private bool MakeFolder(string folder)
+    {
+        try
+        {
+            if (Directory.Exists(folder))
+            {
+                return !File.GetAttributes(folder).HasFlag(FileAttributes.ReparsePoint);
+            }
+            if (File.Exists(folder))
+            {
+                return false;
+            }
+            Directory.CreateDirectory(folder);
+            _ledger.Folders.Add(folder);
+            return true;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            _logger.LogWarning("A folder in the Readable folder could not be made ({Failure})", DownloadLog.Failure(ex));
+            return false;
+        }
+    }
+
+    // True once the link is no longer there, or is not Granary's to take away: a file someone else put at its name stays. False
+    // while it cannot be told or deleted yet (its drive is away, a player has it open): the next run tries again.
+    private bool TakeAway(ReadableLink link)
+    {
+        try
+        {
+            string? readable = DownloadsFolderOf(link.Media) is { } root ? Path.Combine(root, ReadableNaming.Folder) : null;
+            if (readable is null || FolderUnder(readable, link.Path) is null)
+            {
+                return true;
+            }
+            if (!Directory.Exists(Path.GetDirectoryName(readable)))
+            {
+                return false;
+            }
+            if (!File.Exists(link.Path) || PassesReparsePoint(readable, link.Path))
+            {
+                return true;
+            }
+            if (_links.IdentityOf(link.Path) is not { } identity)
+            {
+                return false;
+            }
+            if (identity != link.Identity)
+            {
+                return true;
+            }
+            File.Delete(link.Path);
+            return true;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            _logger.LogWarning("A name in the Readable folder could not be taken away yet ({Failure})", DownloadLog.Failure(ex));
+            return false;
+        }
+    }
+
+    // Every empty folder Granary made, deepest first; one that went, or became a junction, is no longer listed. True when the
+    // list changed.
+    private bool CleanFolders()
+    {
+        bool changed = false;
+        foreach (string folder in _ledger.Folders.OrderByDescending(f => f.Length).ToList())
+        {
+            try
+            {
+                if (!Directory.Exists(folder))
+                {
+                    // A drive that is away keeps its folders listed.
+                    if (Path.GetPathRoot(folder) is { Length: > 0 } drive && !Directory.Exists(drive))
+                    {
+                        continue;
+                    }
+                }
+                else if (!File.GetAttributes(folder).HasFlag(FileAttributes.ReparsePoint))
+                {
+                    if (Directory.EnumerateFileSystemEntries(folder).Any())
+                    {
+                        continue;
+                    }
+                    Directory.Delete(folder, recursive: false);
+                }
+                _ledger.Folders.Remove(folder);
+                changed = true;
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                // Something is in it now, or holds it: it stays listed, and goes once it is empty.
+            }
+        }
+        return changed;
+    }
+
+    // The film's year, as its manifest beside the media says it; null when it does not.
+    private int? YearOf(StoredDownload download)
+    {
+        try
+        {
+            return OfflineManifest.Read(File.ReadAllBytes(Path.Combine(download.Folder, DownloadPaths.Manifest))).Year;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or System.Text.Json.JsonException)
+        {
+            _logger.LogInformation("A download's year could not be read ({Failure}); its name has none", DownloadLog.Failure(ex));
+            return null;
+        }
+    }
+
+    // The downloads folder a media file is in, five folders up; null for a path not that deep.
+    private static string? DownloadsFolderOf(string media)
+    {
+        string? folder = media;
+        for (int i = 0; i < FoldersAboveMedia && folder is not null; i++)
+        {
+            folder = Path.GetDirectoryName(folder);
+        }
+        return string.IsNullOrEmpty(folder) ? null : folder;
+    }
+
+    // The first folder below parent on path's way (Movies under Readable, a series under Series); null when path is not under
+    // parent.
+    private static string? FolderUnder(string parent, string path)
+    {
+        string relative = Path.GetRelativePath(parent, path);
+        if (relative == "." || relative.StartsWith("..", StringComparison.Ordinal) || Path.IsPathRooted(relative))
+        {
+            return null;
+        }
+        int separator = relative.IndexOf(Path.DirectorySeparatorChar, StringComparison.Ordinal);
+        return separator < 0 ? null : relative[..separator];
+    }
+
+    // A junction or symbolic link at the path or a folder on its way from the Readable folder: what is behind it is not
+    // Granary's.
+    private static bool PassesReparsePoint(string readable, string path)
+    {
+        for (string? current = path; current is not null && current.Length >= readable.Length; current = Path.GetDirectoryName(current))
+        {
+            if (File.GetAttributes(current).HasFlag(FileAttributes.ReparsePoint))
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+}
