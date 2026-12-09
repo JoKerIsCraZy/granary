@@ -129,6 +129,11 @@ public partial class App : Application
         var monitors = Services.GetRequiredService<SeriesMonitors>();
         monitors.Start();
         _window.Closed += (_, _) => monitors.Dispose();
+        // Finished downloads under their titles in the Readable folder, while Settings → Downloads has it on
+        // (docs/architecture.md, "The Readable folder").
+        var readable = Services.GetRequiredService<ReadableFolder>();
+        readable.Start();
+        _window.Closed += (_, _) => readable.Dispose();
         // The server's accent recolours Granary as it arrives, and with every other server.
         var accent = Services.GetRequiredService<ServerAccent>();
         accent.PropertyChanged += (_, e) =>
@@ -307,6 +312,8 @@ public partial class App : Application
         services.AddSingleton<IThemeAudioOutput, WindowsThemeAudio>();
         // The free space where downloads go, as Windows counts it, network shares included; Core's own count knows only drives.
         services.AddSingleton<IDiskSpace, WindowsDiskSpace>();
+        // Readable file names (Settings → Downloads): Windows' hard links, which take no space.
+        services.AddSingleton<IHardLinks, WindowsHardLinks>();
         // Settings → Downloads' Change: Windows' folder picker over the main window.
         services.AddSingleton<IFolderPicker, WindowsFolderPicker>();
         // A title's Download: the web's download dialog over the main window. Core's own shows nothing.

@@ -42,6 +42,8 @@ public static class DownloadPaths
         "CON", "PRN", "AUX", "NUL",
         "COM1", "COM2", "COM3", "COM4", "COM5", "COM6", "COM7", "COM8", "COM9",
         "LPT1", "LPT2", "LPT3", "LPT4", "LPT5", "LPT6", "LPT7", "LPT8", "LPT9",
+        // Also kept, though only a readable name can have them: Segment keeps no character outside ASCII, and no "$".
+        "CONIN$", "CONOUT$", "COM\u00B9", "COM\u00B2", "COM\u00B3", "LPT\u00B9", "LPT\u00B2", "LPT\u00B3",
     };
 
     // The scanner's names that are not the files' usual extensions.
@@ -130,6 +132,9 @@ public static class DownloadPaths
         name is not null && name.StartsWith(MediaPrefix, StringComparison.Ordinal) && name != MediaPart
         && name[MediaPrefix.Length..] is { Length: > 0 and <= MaxExtensionLength } extension
         && extension.All(c => char.IsAsciiLetterLower(c) || char.IsAsciiDigit(c));
+
+    /// <summary><paramref name="name"/> is a name Windows keeps for a device, such as <c>CON</c> or <c>com1.txt</c>, whatever its extension.</summary>
+    internal static bool IsDeviceName(string name) => DeviceNames.Contains(name.Split('.')[0].TrimEnd());
 
     // A plain name that ends as Segment's hashed ones do, "-" and 16 lower-case hex digits: left as it is, it could be another
     // id's folder.

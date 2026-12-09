@@ -1723,6 +1723,77 @@ names allow is near 300; a longer chosen folder adds its own length. So a path c
 - The names are not made shorter: the layout keeps every id apart and is already on disk, and a long downloads folder
   could pass 260 whatever the names.
 
+### The Readable folder
+
+Readable file names (Settings → Downloads, `IDownloadPreferences.ReadableNames`, off by default) is Granary's own; no Silo
+client has it. The id folders above stay exactly as they are: playback, subtitles, progress and the store's look for
+download folders all depend on them. `ReadableFolder` keeps a second tree beside them instead, in `Readable` in the
+downloads folder each download is in:
+
+```
+<root>\Readable\Movies\Heat (1995).mkv
+<root>\Readable\Series\Breaking Bad\Season 01\S01E02 - Cat's in the Bag.mkv
+```
+
+- **Hard links.** Each name is an NTFS hard link to the download's `media.<container>` (`IHardLinks`, Windows'
+  `CreateHardLinkW` in the app's `WindowsHardLinks`; Core's own `NoHardLinks` makes none), so it takes no space. A link
+  cannot leave its volume, so each downloads folder has its own `Readable`, and a download's link is made there. A drive
+  without hard links (FAT32, exFAT, most shares) gets none: the failure is logged with its code, the download stays as it
+  is, and it is not tried again until the switch is turned on again or Granary starts again. A drive that tells no file
+  apart (FAT32 and exFAT have no file ids) is known for one before any folder is made there. Any other failure (no
+  access, a folder that could not be made) is tried again later.
+- **When.** One run at a time on the thread pool compares the store's downloads with what it made, after each change of
+  the downloads or the settings, once the store has read the disk. A change that leaves every download's state, media
+  file and missing marks as they were (progress, a position) reads no disk. A run that left something to do (a link a
+  program holds, a media file not there yet, a list that could not be read or written) runs again after a minute, then
+  after twice as long each time up to 15 minutes, and not at the changes in between: a download that plays changes the
+  store every few seconds. A download is linked once it can play (`StoredDownload.CanPlay`). Its link goes when it is
+  deleted (also by a sign-out) or downloaded again (it leaves Completed, or comes with a new revision; a link would
+  otherwise keep the old file's bytes). A listed link that is no longer there (deleted by hand, or listed just before
+  Granary closed) is made again at the next change or start. A download on a drive that is away keeps its link. Turning
+  the switch off takes every link away.
+- **Never the only copy.** Two names of one file look like a file kept twice in File Explorer. When the media file of a
+  download that is still there was deleted by hand, its link is the file's last name: it stays, with the switch on or
+  off, and is no longer listed, so it is the user's own file from then on (`IHardLinks.TryRemove` without
+  `evenTheLastName` reads the file's number of names from the handle it deletes through). Only a download that was
+  deleted or downloaded again takes its last name along.
+- **Only its own.** Two things are ever deleted, and nothing else:
+  - *A link.* `readable-names.json` in the data folder lists every link made, with the media file's identity (volume
+    serial number and file id) and the download's revision then; a link is listed before it is made, and only full paths
+    without `..` are taken from the file. A listed link is deleted only at a path in the `Readable` folder of its
+    download's own downloads folder, and only while the file there still has that identity:
+    `IHardLinks.TryRemove` opens the file itself (never what a link there points at), reads its kind and identity from
+    that handle and deletes the name through the same handle (`SetFileInformationByHandle`), so nothing put there in
+    between is ever deleted. A file someone else put at a name stays, as does a folder or a junction there. The delete is
+    Windows' POSIX form where the drive has it: the name goes at once, and a player that has the file open reads on. One a
+    program holds without letting it be deleted is tried again later.
+  - *An empty folder a link left.* When a link is taken away, or was planned and not made, its folder and the folders
+    above it up to `Readable` are looked at, and each goes if it is empty. The delete is never recursive, so a folder with
+    someone's files in it cannot go; a folder no link was in is never looked at. No list of folders is kept: after a
+    start, an empty folder a crash left stays until a link leaves it again, and a series uses an empty folder of its
+    title rather than making a second.
+  - Neither through a junction or symbolic link: one on the way, or at `Readable` itself, makes and deletes nothing there.
+  - A list that cannot be read is read again later rather than started over, as every link it names would be lost; one
+    that is no list is kept aside as `readable-names.json.bad`. A name that already holds the download's own file (its
+    link from before such a list) is taken back rather than made again with ` (2)`.
+- **Names** (`ReadableNaming`). A colon becomes a dash, as do `/ \ |`; `"` becomes `'`; `? * < >` and control
+  characters go; spaces are collapsed, trailing dots and spaces trimmed, a device name gets a leading `_`, and a title is
+  cut to 100 characters between two characters, `Untitled` when nothing is left. A film is `Title (Year)`, the year from
+  its `manifest.json`; an episode `S01E02 - Title` in `Season 01` of its series' folder (`E05 - Title` without a season).
+  A name that is taken, by another download or a file of someone else, gets ` (2)`, ` (3)` and on; a series keeps the
+  folder its first episode got, and another series of the same title gets ` (2)` (an episode's year is its own, not the
+  series', so it does not tell two series apart), as does a series whose title is a file, a junction or a folder with
+  someone's things in it.
+- **What it is not.** A name is the download's own file, not a copy: what another program writes into it is written into
+  the download. A downloads folder copied to another disk arrives with whole files in `Readable`, which are not the
+  download's and so stay as they are. A link is not looked for on the disk between changes: no folder is watched.
+- **English folder words.** `Readable`, `Movies`, `Series` and `Season` stay English in every language: names on disk do
+  not move when the language changes, and other players recognise them.
+- **Every profile.** The tree holds every profile's downloads on this PC, as the id folders beside it do; one that
+  followed the active profile would be taken down and made again at each switch. The same title downloaded by two
+  profiles shows twice, the second with ` (2)`.
+- The store's look for download folders passes `Readable` by: it is no name `DownloadPaths.Segment` makes (its capital).
+
 ### The transfer
 
 `DownloadTransfer.RunAsync` brings one media file into `media.part` and answers a `TransferOutcome`: its result, the

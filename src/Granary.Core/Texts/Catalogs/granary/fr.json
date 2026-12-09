@@ -567,6 +567,8 @@
   "granary.settings.downloads.qualityDescription": "{original} {presets} {scope}",
   "granary.settings.downloads.notify": "M’avertir à la fin des téléchargements",
   "granary.settings.downloads.notifyDescription": "Un court message quand un téléchargement se termine ou échoue : dans la fenêtre de Granary, ou sous forme de notification Windows lorsque Granary est en arrière-plan.",
+  "granary.settings.downloads.readableNames": "Noms de fichiers lisibles",
+  "granary.settings.downloads.readableNamesDescription": "Chaque téléchargement terminé apparaît aussi sous son titre dans un dossier nommé Readable du dossier des téléchargements, pour d'autres lecteurs. N'occupe pas d'espace supplémentaire ; nécessite un lecteur NTFS.",
   "granary.settings.downloads.monitoringDefaults": "Valeurs par défaut du suivi",
   "granary.settings.downloads.monitoringDefaultsDescription": "Les réglages de départ d’une nouvelle série surveillée. Chacune garde les siens.",
   "granary.settings.downloads.deleteWatched": "Supprimer après visionnage",

@@ -16,6 +16,9 @@ release's section is what its update says it changes (docs/release.md).
   best known first, each opening its page to request it. It needs your own TMDB API Read Access Token, entered in
   Settings → Title Pages → Titles from TMDB and kept encrypted on this PC; without one nothing changes and TMDB is never
   asked.
+- **Readable file names** in Settings → Downloads, off by default: each finished download also shows under its title in
+  a Readable folder in the downloads folder (`Movies\Heat (1995).mkv`, `Series\…\Season 01\S01E02 - Title.mkv`), for
+  other players. The names are hard links, so they take no extra space; the downloads folder needs to be on an NTFS drive.
 
 ### Changed
 

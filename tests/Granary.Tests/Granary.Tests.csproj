@@ -30,6 +30,8 @@
     <Compile Include="..\..\src\Granary.App\Interop\CursorShield.cs" Link="Interop\CursorShield.cs" />
     <Compile Include="..\..\src\Granary.App\Controls\PlayerTime.cs" Link="Controls\PlayerTime.cs" />
     <Compile Include="..\..\src\Granary.App\Views\SettingsSearchPress.cs" Link="Settings\SettingsSearchPress.cs" />
+    <Compile Include="..\..\src\Granary.App\Interop\HardLinks.cs" Link="Interop\HardLinks.cs" />
+    <Compile Include="..\..\src\Granary.App\Services\WindowsHardLinks.cs" Link="Interop\WindowsHardLinks.cs" />
   </ItemGroup>
 
   <!-- The phone remote's listener apart from its socket, the rule that picks the PC's LAN address, the PC's lock and the advertisement's answers apart from Windows: no test opens a socket, reads the adapters, asks Windows about the session or registers a service. -->

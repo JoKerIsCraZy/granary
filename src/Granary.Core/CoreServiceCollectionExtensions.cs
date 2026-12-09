@@ -388,6 +388,10 @@ public static class CoreServiceCollectionExtensions
             sp.GetRequiredService<TimeProvider>(), sp.GetRequiredService<ILogger<DownloadStore>>()));
         // The app puts Windows' own count of free space in first, which also measures network shares.
         services.TryAddSingleton<IDiskSpace, DriveInfoDiskSpace>();
+        // Readable file names: hard links to finished downloads under their titles. The app puts in Windows' links; Core has none.
+        services.TryAddSingleton<IHardLinks, NoHardLinks>();
+        services.AddSingleton(sp => new ReadableFolder(sp.GetRequiredService<DownloadStore>(), sp.GetRequiredService<IDownloadPreferences>(),
+            sp.GetRequiredService<IHardLinks>(), ReadableFolder.DefaultLedgerPath, sp.GetRequiredService<ILogger<ReadableFolder>>()));
         services.AddTransient<DownloadTransfer>();
         services.AddTransient<DownloadAssets>();
         // One queue runs the active profile's transfers; the app starts it and stops it when the window closes.
