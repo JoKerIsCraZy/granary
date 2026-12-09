@@ -64,6 +64,12 @@ public sealed class CompositionRootTests
         // The activity indicator's switch: one for its settings group, the events stream and the indicator.
         using var indicatorSwitch = ActivatorUtilities.CreateInstance<ActivityIndicatorSettingsViewModel>(provider);
         Assert.Same(provider.GetRequiredService<ActivityIndicatorSetting>(), provider.GetRequiredService<ActivityIndicatorSetting>());
+        // A person's titles outside the library: TMDB's, behind the port a server's own listing could take; one key for the
+        // installation, which Settings → Title Pages and the source share.
+        Assert.IsType<Granary.Core.Tmdb.TmdbPersonTitles>(provider.GetRequiredService<Granary.Core.People.IPersonTitleSource>());
+        Assert.Same(provider.GetRequiredService<Granary.Core.Tmdb.TmdbKey>(), provider.GetRequiredService<Granary.Core.Tmdb.TmdbKey>());
+        Assert.NotNull(provider.GetRequiredService<PersonViewModel>());
+        Assert.NotNull(ActivatorUtilities.CreateInstance<TmdbKeySettingsViewModel>(provider));
         // The Game controller switch: one for its settings group and the window that reads the pads.
         using var controllerSwitch = ActivatorUtilities.CreateInstance<ControllerSettingsViewModel>(provider);
         Assert.Same(provider.GetRequiredService<ControllerSetting>(), provider.GetRequiredService<ControllerSetting>());

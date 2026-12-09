@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Settings → Title Pages, as on Silo's web (pages/settings/TitlePagesSettings.tsx), in its order of groups. -->
+<!--
+    Settings → Title Pages, as on Silo's web (pages/settings/TitlePagesSettings.tsx), in its order of groups; after them
+    Granary's own Titles from TMDB, this installation's and not the profile's.
+-->
 <UserControl
     x:Class="Granary.App.Views.Settings.TitlePagesSettingsView"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
@@ -105,6 +108,46 @@
                 <ToggleSwitch Style="{StaticResource SiloSettingsSwitchStyle}" IsOn="{x:Bind ViewModel.ShowsAdvisoryAge, Mode=TwoWay}"
                               IsEnabled="{x:Bind ViewModel.CanEditTitlePage, Mode=OneWay}" AutomationProperties.Name="{x:Bind t:AppText.Get('settingsManifest.catalog.show_advisory_age.label')}" />
             </controls:SettingsRow>
+        </controls:SettingsGroup>
+
+        <!--
+            The user's own TMDB token, for a person's "More with …" row. It is this PC's, kept in the secret store: the group
+            shows whatever the profile's settings above could read, and only says whether a token is saved, never the token.
+        -->
+        <controls:SettingsGroup Title="{x:Bind t:AppText.Get('granary.settings.tmdb.title')}" Description="{x:Bind t:AppText.Get('granary.settings.tmdb.description')}"
+                                controls:SearchKeywords.Terms="tmdb, api key, token, cast, crew, actor, person, filmography, request">
+            <StackPanel>
+                <controls:SettingsRow Style="{StaticResource SiloSettingsFirstRowStyle}" Label="{x:Bind t:AppText.Get('granary.settings.tmdb.token')}"
+                                      Description="{x:Bind t:AppText.Get('granary.settings.tmdb.tokenDescription')}">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <PasswordBox x:Name="TmdbTokenBox" Width="260" MaxLength="1024" PasswordChanged="OnTmdbTokenChanged"
+                                     PlaceholderText="{x:Bind t:AppText.Get('granary.settings.tmdb.tokenPlaceholder')}"
+                                     AutomationProperties.Name="{x:Bind t:AppText.Get('granary.settings.tmdb.token')}" />
+                        <Button Content="{x:Bind t:AppText.Get('common.save')}" Style="{StaticResource SiloSettingsOutlineButtonStyle}"
+                                Command="{x:Bind Tmdb.SaveCommand}" AutomationProperties.Name="{x:Bind t:AppText.Get('granary.settings.tmdb.saveName')}" />
+                    </StackPanel>
+                </controls:SettingsRow>
+                <!-- "A token is saved on this PC." with Remove, or "No token saved." -->
+                <StackPanel Margin="0,16,0,0" Orientation="Horizontal" Spacing="12">
+                    <TextBlock Text="{x:Bind Tmdb.Status, Mode=OneWay}" Style="{StaticResource SiloSettingsMutedTextStyle}" FontSize="13" VerticalAlignment="Center" />
+                    <Button Content="{x:Bind t:AppText.Get('web.catalog.rules.remove')}" Style="{StaticResource SiloSettingsOutlineButtonStyle}"
+                            Command="{x:Bind Tmdb.RemoveCommand}" Visibility="{x:Bind Tmdb.HasKey, Mode=OneWay}"
+                            AutomationProperties.Name="{x:Bind t:AppText.Get('granary.settings.tmdb.removeName')}" />
+                </StackPanel>
+                <TextBlock Margin="0,12,0,0" Text="{x:Bind Tmdb.Notice, Mode=OneWay}" FontSize="13" TextWrapping="Wrap"
+                           Foreground="{x:Bind NoticeBrush(Tmdb.IsNoticeError), Mode=OneWay}"
+                           Visibility="{x:Bind controls:SettingsText.Shows(Tmdb.Notice), Mode=OneWay}" AutomationProperties.LiveSetting="Polite" />
+                <!-- TMDB's terms: its logo, smaller than Granary's own mark, and its notice where its data is used. -->
+                <Grid Margin="0,20,0,0" ColumnSpacing="10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Image Height="12" VerticalAlignment="Center" Source="ms-appx:///Assets/Ratings/tmdb-logo.svg" AutomationProperties.AccessibilityView="Raw" />
+                    <TextBlock Grid.Column="1" Text="{x:Bind t:AppText.Get('granary.settings.tmdb.attribution')}" Style="{StaticResource SiloSettingsMutedTextStyle}"
+                               FontSize="12" TextWrapping="Wrap" VerticalAlignment="Center" />
+                </Grid>
+            </StackPanel>
         </controls:SettingsGroup>
     </StackPanel>
 </UserControl>

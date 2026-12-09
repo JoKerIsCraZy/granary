@@ -589,6 +589,10 @@ where Silo's web keeps one by hand (lib/userSettingsNav.ts):
   another key, is dropped and the same request goes to the saved address, which is safe for a write too: no
   connection was made, so it cannot have reached the server; a failure after connecting is not repeated; a dropped or replaced route closes its connections after 5
   minutes, so a stream on its way is not cut. An unreachable saved address keeps a route verified before.
+- **TMDB's API** is asked only with the user's own key (see "A person's titles outside the library"). `TmdbApi` has a
+  client of its own with none of the Silo handlers: no token, profile or
+  device header reaches TMDB, and the key, sent as a bearer token and never in an address, reaches no Silo server. No
+  redirect is followed, no cookie kept, and the client's requests stay out of the log.
 - Proxy-node URLs are checked as they will be sent: written without dot segments or anything encoded
   that would become one, taken in canonical form, and never on this machine or a link-local address.
 - **The one inbound port.** Granary listens on the network only for the phone remote, and only while it is switched on,
@@ -1234,6 +1238,48 @@ A provider (OIDC) sign-in runs in the default browser and comes back through Sil
   masks `code`, `state`, `app_state`, `code_verifier` and `link_ticket` values. A redirect read by the wrong process is worth
   nothing without the verifier.
 
+## A person's titles outside the library
+
+The person page's row "More with …" (docs/ui-design.md) lists the person's movies and series the library does not have.
+Silo Server lists only the library's titles of a person, so the row has a source of its own behind a port.
+
+- **`IPersonTitleSource`** (Core, `People/`) is the port: `IsAvailableAsync`, which asks no one anything, and
+  `ListAsync(Person)`, which gives `PersonTitle`s (media type, TMDB id, title, year, poster file, the part or the job),
+  best known first, and nothing when it fails. `PersonViewModel` knows only the port. When Silo Server gets a call for a
+  person's whole filmography, an implementation over `SiloHttp` takes TMDB's place in
+  `CoreServiceCollectionExtensions.AddPersonTitles` and nothing else changes; nothing is built for that yet.
+- **`TmdbPersonTitles`** is today's implementation: TMDB's `combined_credits` of the person's `tmdb_id`
+  (docs/api-contract.md, 16, with what is sent, the bounds and what is left out), merged to one entry per title. It
+  catches its own failures and logs their status or kind.
+- **`TmdbKey`** (a singleton) holds the user's TMDB read access token for the installation, per PC and not per server:
+  only in `ISecretStore` (`tmdb/read-access-token`, DPAPI) and in memory after the first read, never in a settings file,
+  a log or an exception's text. It takes only a token's form (three runs of letters, digits, `-` and `_` joined by
+  dots, at most 1024 characters), so nothing else can reach a request header. A store that could not be read counts as
+  no token for that call and is read again at the next. `TmdbKeySettingsViewModel` (Settings → Title Pages) saves and
+  removes it and learns only whether one is saved; the view cancels a Save still waiting for TMDB as the page goes, so
+  nothing is stored later, over a token removed since.
+- **`TmdbApi`** is the typed client (`AddHttpClient<TmdbApi>("Tmdb")`): HTTPS to `api.themoviedb.org` only, the token on
+  each request and in no default header, no redirects, no cookies, 15 seconds and 8 MiB for an answer. The answer is
+  read credit by credit (`TmdbCombinedCredits.Read`, each with `TmdbJsonContext`), and what a list names beyond 5000 is
+  passed over unread, so a small answer of very many credits is never held whole. `TmdbApiTests` runs it through the app's own registration with only the network swapped, so a
+  handler added to the client would show there.
+- **The row's read** (`PersonViewModel.MoreTitles.cs`), once per person shown and beside the filmography, in this order:
+  a key is saved; the server takes the profile's requests (`RequestsFeature`, since a card opens the title's request
+  page); the source's titles; then the library's titles of the person, read whole (docs/api-contract.md, 7.6a) to leave
+  them out (a listing that does not end within its 10 pages of 200 leaves the row out, since what was not read cannot be
+  left out). So an installation without a key sends nothing new to anyone, and with requests off TMDB is not asked.
+  Library titles are told by `(type, tmdb_id)`; a library card without a `tmdb_id` (a server before 2026-11-06, or an
+  unmatched item) by its name, compared as letters and digits in lower case against TMDB's title and original title,
+  with a year at most one apart. That fallback misses a title the library names in another language than both, and
+  titles a profile may not see are not the library's to it, so they can show in the row; their page then says what the
+  server allows. All, Movies and Series pick from what was read, without another request. Back keeps the row; a row
+  whose read was cut short by leaving, or that had no key yet, is read on Back, and a row read before goes on Back when
+  the key was removed meanwhile (asked of the source, which asks no one). A refresh that gives the person another
+  `tmdb_id` than they had reads the row for it; any other refresh leaves it. Of a source's titles only those a request
+  page can open are taken (`movie` or `series`, a positive id). A card (`PersonViewModel.MoreTitleCardType`)
+  carries the id `tmdb:movie:949` and opens `AppRoute.Title`; it is not a request card, so it has no watchlist or
+  Request action whose state the page would not know.
+
 ## Trailers
 
 A title's YouTube trailers play in Granary, in YouTube's own embedded player inside a WebView2 (`TrailerOverlay` in
@@ -1563,8 +1609,8 @@ An opt-in status in Discord while a title plays (Settings → Playback → This 
   that load, after the position, length and pause; so from a load on, a title shows once `CanSeek` was off and is on
   again while it plays, whichever of the player's changes comes first. A file played directly
   (`PlaybackMediaKind.Direct`) never shows, and a lookup's answer is taken only while its title still plays.
-- **`TmdbTitleLookup`** (Core, a singleton) finds the poster and the TMDB page through the server, so Granary needs no
-  TMDB key of its own: the catalog item's `tmdb_id` (the movie's, an episode's series'), then the requests detail's
+- **`TmdbTitleLookup`** (Core, a singleton) finds the poster and the TMDB page through the server, so the status needs no
+  TMDB key and asks TMDB nothing: the catalog item's `tmdb_id` (the movie's, an episode's series'), then the requests detail's
   `poster_path` (docs/api-contract.md, 7.6 and 7.15). It runs only while the setting is on, once per title, server and
   profile (the session's, which the requests go out as: a child's profile may be refused what another sees), and keeps
   the answer for the run, none included; an answer read while the session went to another profile or server is dropped,

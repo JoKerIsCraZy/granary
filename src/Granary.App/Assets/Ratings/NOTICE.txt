@@ -11,7 +11,10 @@ would otherwise draw the logo in black.
 
 It is a trademark of TMDB and is NOT licensed under the GNU Affero General Public License that
 covers Granary's source code. Granary shows it only beside a TMDB score, where the score came from,
-as TMDB's terms allow, and keeps it smaller than Granary's own branding. Keep its look unmodified:
-its colours and proportions.
+and in Settings where your own TMDB key is entered, beside TMDB's notice, as TMDB's terms allow, and
+keeps it smaller than Granary's own branding. Keep its look unmodified: its colours and proportions.
 
-Granary uses TMDB's data through your Silo server; it is not endorsed or certified by TMDB.
+Granary uses TMDB's data through your Silo server and, only with a TMDB key of your own, from TMDB's
+API for the titles of a person that your library does not have.
+
+This product uses the TMDB API but is not endorsed or certified by TMDB.
