@@ -149,9 +149,6 @@ translations, as Silo publishes them for its web client. They are not translatio
 `src/Granary.App/Assets/Ratings/tmdb-logo.svg` is TMDB's approved logo from
 <https://www.themoviedb.org/about/logos-attribution>, as Silo's web client ships it, its look unmodified (its gradient
 is set as an attribute rather than through a stylesheet, which Windows' SVG renderer does not read). It is TMDB's trademark and not
-covered by Granary's license. Granary shows it only beside a TMDB score and, in Settings → Title Pages, where your own
-TMDB key is entered, as TMDB's terms allow (`src/Granary.App/Assets/Ratings/NOTICE.txt`). Granary uses TMDB's data
-through your Silo server and, only with a TMDB key of your own, from TMDB's API for the titles of a person that your
-library does not have.
-
-This product uses the TMDB API but is not endorsed or certified by TMDB.
+covered by Granary's license. Granary shows it only beside a TMDB score, as TMDB's terms allow
+(`src/Granary.App/Assets/Ratings/NOTICE.txt`). Granary uses TMDB's data through your Silo server and is not endorsed
+or certified by TMDB.

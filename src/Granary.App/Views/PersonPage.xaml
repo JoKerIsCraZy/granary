@@ -2,8 +2,7 @@
 <!--
     A cast or crew member, as Silo's web shows them (pages/PersonDetail.tsx): the 2:3 photo (initials without one) beside
     the name with Refresh metadata, the facts as badges and the bio; under a hairline the filmography, newest first, with
-    All, Movies and Series. Under it Granary's own row, More with …, of the person's titles the library lacks, while a TMDB
-    key is saved (Settings → Title Pages). The page is cached: Back keeps it where it was.
+    All, Movies and Series. The page is cached: Back keeps it where it was.
 -->
 <Page
     x:Class="Granary.App.Views.PersonPage"
@@ -170,16 +169,6 @@
                         <Button Content="{x:Bind t:AppText.Get('common.tryAgain')}" Style="{StaticResource SiloSecondaryButtonStyle}" HorizontalAlignment="Center"
                                 Command="{x:Bind ViewModel.LoadMoreAgainCommand}" />
                     </StackPanel>
-
-                    <!--
-                        More with Al Pacino   Not in your library
-                        The person's movies and series the library lacks, best known first, for the filter picked; a card
-                        opens the title's own page, where it can be requested.
-                    -->
-                    <controls:MediaRow Margin="0,16,0,0" Title="{x:Bind ViewModel.MoreTitlesHeading, Mode=OneWay}"
-                                       Note="{x:Bind t:AppText.Get('web.search.results.notInLibrary')}"
-                                       ItemsSource="{x:Bind ViewModel.MoreTitles, Mode=OneWay}" CardInvokedCommand="{x:Bind ViewModel.OpenMoreTitleCommand}"
-                                       Visibility="{x:Bind ViewModel.HasMoreTitles, Mode=OneWay}" />
                 </StackPanel>
             </StackPanel>
         </StackPanel>

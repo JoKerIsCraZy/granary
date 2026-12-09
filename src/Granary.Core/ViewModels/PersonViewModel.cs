@@ -6,7 +6,6 @@ using Granary.Core.Api.Admin;
 using Granary.Core.Api.Catalog;
 using Granary.Core.Api.Images;
 using Granary.Core.Auth;
-using Granary.Core.People;
 using Granary.Core.Servers;
 using Granary.Core.Texts;
 using Granary.Core.ViewModels.Cards;
@@ -21,8 +20,7 @@ namespace Granary.Core.ViewModels;
 /// Refresh metadata queues a provider refresh (an administrator's "Refresh now" waits for it). As the apps do, a person
 /// the provider has told little about (no bio, photo or birth date) is refreshed once per visit, and read again every
 /// few seconds until the details come. The reads stop while the page is not shown (<see cref="Pause"/>), and go on when
-/// it is shown again, without another refresh. Under the titles, Granary's own "More with …" row
-/// (<c>PersonViewModel.MoreTitles.cs</c>) shows the person's titles the library does not have, while a TMDB key is saved.
+/// it is shown again, without another refresh.
 /// </summary>
 public sealed partial class PersonViewModel : ObservableObject
 {
@@ -65,8 +63,7 @@ public sealed partial class PersonViewModel : ObservableObject
     private bool _isActive;
 
     public PersonViewModel(ISessionManager session, CatalogApi catalog, AdminApi admin, ImageParameterCache images, AccountPermissions permissions,
-        INavigationService navigation, IUiDispatcher dispatcher, TimeProvider time, ILogger<PersonViewModel> logger,
-        IPersonTitleSource moreSource, RequestsFeature requestsFeature)
+        INavigationService navigation, IUiDispatcher dispatcher, TimeProvider time, ILogger<PersonViewModel> logger)
     {
         _session = session;
         _catalog = catalog;
@@ -77,8 +74,6 @@ public sealed partial class PersonViewModel : ObservableObject
         _dispatcher = dispatcher;
         _time = time;
         _logger = logger;
-        _moreSource = moreSource;
-        _requestsFeature = requestsFeature;
         Filter = All;
     }
 
@@ -105,7 +100,7 @@ public sealed partial class PersonViewModel : ObservableObject
     public partial bool CanRetry { get; private set; }
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(Initials), nameof(MoreTitlesHeading))]
+    [NotifyPropertyChangedFor(nameof(Initials))]
     public partial string Name { get; private set; } = "";
 
     /// <summary>Absolute and presigned; null while there is none (the initials show).</summary>
@@ -227,15 +222,10 @@ public sealed partial class PersonViewModel : ObservableObject
             await LoadAsync(personId, token);
             return;
         }
-        if (_session is not { State: SessionState.Ready, ActiveServer: { } server } || _shown is not { } shown)
-        {
-            return;
-        }
-        if (_refreshedFor == personId && shown.IsIncomplete)
+        if (_session is { State: SessionState.Ready, ActiveServer: { } server } && _refreshedFor == personId && _shown is { IsIncomplete: true })
         {
             Following = FollowRefreshAsync(server.BaseUri, personId, token);
         }
-        LoadingMoreTitles = ReturnToMoreTitlesAsync(server.BaseUri, personId, shown, token);
     }
 
     /// <summary>
@@ -311,9 +301,7 @@ public sealed partial class PersonViewModel : ObservableObject
             if (IsActingAdmin)
             {
                 var person = await _admin.RefreshPersonAsync(server.BaseUri, id, token);
-                var before = _shown;
                 Show(person, server.BaseUri);
-                ReadMoreTitlesForNewId(server.BaseUri, id, before, person, token);
                 RefreshNotice = AppText.Get("web.person.toast.refreshed");
             }
             else
@@ -346,10 +334,6 @@ public sealed partial class PersonViewModel : ObservableObject
 
     partial void OnFilterChanged(SettingChoice value)
     {
-        if (!_resetting)
-        {
-            ShowMoreTitles();
-        }
         if (!_resetting && _personId is { } id && _session is { State: SessionState.Ready, ActiveServer: { } server } && State == LibraryLoadState.Ready)
         {
             Loading = LoadFilmographyAsync(server, id, value);
@@ -399,8 +383,6 @@ public sealed partial class PersonViewModel : ObservableObject
             _refreshedFor = id;
             Following = QueueRefreshAsync(server.BaseUri, id, token);
         }
-        // Beside the filmography, not before it: the row comes when it comes.
-        LoadingMoreTitles = LoadMoreTitlesAsync(server.BaseUri, id, person, token);
         Loading = LoadFilmographyAsync(server, id, Filter);
         await Loading;
     }
@@ -540,9 +522,7 @@ public sealed partial class PersonViewModel : ObservableObject
                 }
                 unchanged = 0;
                 previous = details;
-                var before = _shown;
                 Show(person, server);
-                ReadMoreTitlesForNewId(server, id, before, person, token);
                 if (!person.IsIncomplete)
                 {
                     return;
@@ -657,7 +637,6 @@ public sealed partial class PersonViewModel : ObservableObject
         Facts = [];
         Bio = "";
         Cards = [];
-        ClearMoreTitles();
         FilmographyState = LibraryLoadState.Idle;
         FilmographyError = "";
         LoadMoreError = "";
@@ -696,9 +675,9 @@ public sealed partial class PersonViewModel : ObservableObject
     }
 
     // What a refresh can change; the photo URL is signed anew on every read, so only whether there is one counts.
-    private static (string, string?, string?, string?, string?, bool, string?)? Details(Person? person) => person is null
+    private static (string, string?, string?, string?, string?, bool)? Details(Person? person) => person is null
         ? null
-        : (person.Name, person.Bio, person.BirthDate, person.DeathDate, person.Birthplace, !string.IsNullOrWhiteSpace(person.PhotoUrl), person.TmdbId);
+        : (person.Name, person.Bio, person.BirthDate, person.DeathDate, person.Birthplace, !string.IsNullOrWhiteSpace(person.PhotoUrl));
 
     private (string? ServerId, string? ProfileId, string PersonId) Key(string personId) => (_session.ActiveServer?.Id, _session.ProfileId, personId);
 }

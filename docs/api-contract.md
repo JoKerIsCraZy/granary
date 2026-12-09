@@ -40,7 +40,6 @@ to the root of the named repository.
 13. [Consequences for the Windows client](#13-consequences-for-the-windows-client)
 14. [Downloads and offline sync](#14-downloads-and-offline-sync)
 15. [Control from Silo's phone apps (SiloCast)](#15-control-from-silos-phone-apps-silocast)
-16. [Not Silo's API: TMDB, with the user's own key](#16-not-silos-api-tmdb-with-the-users-own-key)
 - [Appendix: where docs and code disagree](#appendix-where-docs-and-code-disagree)
 
 ## 1. Which API: `/api/v2` only
@@ -930,9 +929,7 @@ series/season card), `poster_is_episode_still`, `backdrop_is_episode_still` ([6.
 `overlay_summary` (resolution, hdr, codecs, audio channels, …), `badges[]` (`new`; on a Continue Watching or Next Up
 episode `season_premiere`: the first episode of a season after the first, aired in the last 14 days,
 `internal/sections/fetcher.go` `recentSeasonPremiereBadges`), `rating_imdb`,
-`rating_tmdb`, `added_at`, and `imdb_id`, `tmdb_id`, `tvdb_id` (strings; on a movie's or series' card in catalog browse,
-collection, favorites and history listings from servers since 2026-11-06, absent on Home and section cards and on
-episodes). There is no subtitle field: compose "S1 · E5" or the year on the client
+`rating_tmdb`, `added_at`. There is no subtitle field: compose "S1 · E5" or the year on the client
 (`silo-server/internal/apiv2/catalog_types.go:19-90`).
 
 ### 7.3 Libraries
@@ -1068,8 +1065,7 @@ sort `-added_at` (phone) / `title` (TV) (`silo-android/shared/.../apiv2/CatalogV
 ### 7.6a A person: `GET /api/v2/catalog/people/{id}`
 
 - → `Person`: `id`, `name`, `photo_url?` (presigned, signed anew on every read), `photo_thumbhash?`, `bio?`,
-  `birth_date?` / `death_date?` (`YYYY-MM-DD`), `birthplace?`, `homepage?`, provider ids (`tmdb_id?`, `imdb_id?`,
-  `tvdb_id?`, strings). `404` once the person is gone.
+  `birth_date?` / `death_date?` (`YYYY-MM-DD`), `birthplace?`, `homepage?`, provider ids. `404` once the person is gone.
   A read counts as a view and may queue a provider refresh (`?prefetch=true` marks a warm-up that must not).
 - Titles: `GET /api/v2/catalog?source=person&person_id=<id>&sort=-year&limit=60[&type=movie|series]`, cursor-paged.
 - `POST /api/v2/catalog/people/{id}/refresh` → `202 { person_id, status: "queued" }`: a provider refresh, coalesced by
@@ -1078,12 +1074,6 @@ sort `-added_at` (phone) / `title` (TV) (`silo-android/shared/.../apiv2/CatalogV
   3 s, for at most 2 minutes, 40 reads, or 5 reads that change nothing (both apps' bound). Every read counts as a view,
   so the reads stop while the page is not shown or the profile changes; Back to it goes on without another refresh.
 - Cast and crew carry `person_id` on a title (7.6); a TMDB title's cast (7.15) has none and opens no page.
-- The server lists only the library's titles of a person. The page's "More with …" row, of the titles the library does
-  not have, is Granary's own and reads them from TMDB with the user's own key ([16](#16-not-silos-api-tmdb-with-the-users-own-key)).
-  For that row the library's titles are read once more, whole and without a `type`:
-  `GET /api/v2/catalog?source=person&person_id=<id>&sort=-year&limit=200`, cursor-paged, at most 10 pages, without image
-  parameters; only each card's `type`, `tmdb_id`, `title` and `year` are used. A listing that has not ended after 10
-  pages leaves the row out.
 
 ### 7.6 Item detail: `GET /api/v2/catalog/items/{id}`
 
@@ -3897,58 +3887,6 @@ Only the Apple app monitors series; the Android app has unused plumbing, the web
   takes every unknown entry; Granary only a monitored series', so an entry from elsewhere never starts downloading.
 - `max_storage_bytes` is the client's to keep (the server only roughly holds registration back): Granary starts no
   episode of the series that would take its downloads past it, and deletes nothing for it.
-
-## 16. Not Silo's API: TMDB, with the user's own key
-
-Everything above is Silo's API. This section is the one exception: two calls Granary makes to **TMDB itself**
-(`https://api.themoviedb.org/3/`), and only for an installation whose user saved their own TMDB key in Settings → Title
-Pages → Titles from TMDB. Without a key, none of it happens.
-
-**Why.** A person's page shows the library's titles of that person (7.6a). Silo Server has no call for a person's whole
-filmography: `GET /api/v2/catalog/people/{id}` gives the person with their `tmdb_id`, and `GET /api/v2/requests/search`
-finds titles, not people. So the row "More with …", the person's movies and series the library does not have, reads the
-filmography from TMDB. Requesting stays on the Silo server: a card opens the title's page (7.15,
-`GET /api/v2/requests/detail/{media_type}/{tmdb_id}`). The source sits behind `IPersonTitleSource`, so a Silo call for
-it can take TMDB's place (docs/architecture.md, "A person's titles outside the library").
-
-**The key.** TMDB's "API Read Access Token" (the v4 token), sent as `Authorization: Bearer <token>`. TMDB's shorter "API
-Key" (v3) is not taken: it would have to go in the address (`?api_key=`), where a log line or an error could carry it.
-
-| Call | When | Answer |
-|---|---|---|
-| `GET /3/person/{person_id}/combined_credits[?language=<tag>]` | A person's page opens, a key is saved, the server takes the profile's requests, and the person has a `tmdb_id` of digits | `200 { cast[], crew[] }` |
-| `GET /3/authentication` | Save in Settings, once, before the token is stored | `200 { success: true }`; `401` for a key TMDB does not take |
-
-- **What is sent:** the token, the person's TMDB id (the server's `tmdb_id`, taken only as a positive number), and
-  `language`: the app's language as TMDB names it (`en-US`, `de`, `pt-BR`, `zh-CN`, …). Nothing else: no Silo token,
-  profile or device header, no cookie, no address or name of the server, nothing about the user. The client is its own
-  (`TmdbApi.HttpClientName`) with none of `SiloHttp`'s handlers, and the token is never part of a request to a Silo
-  server.
-- **Bounds:** HTTPS to `api.themoviedb.org` only; no redirect is followed (any status but `200` is a failure, a `3xx`
-  included, so the key reaches no other host); 15 seconds for a call, body included; at most 8 MiB of answer.
-- **`combined_credits`**, as far as it is read: each entry's `id`, `media_type` (`movie`, or `tv`, which is Silo's
-  `series`), `title` / `name`, `original_title` / `original_name`, `release_date` / `first_air_date` (the year),
-  `poster_path`, `popularity`, `vote_count`, `adult`, `genre_ids`, and `character` (cast) or `job` (crew). Every member is
-  optional to Granary, and the answer is not trusted: an entry without a positive id, a known media type or a title is
-  left out; at most 5000 entries of each list are read (the rest are passed over as the answer is parsed) and 500 titles
-  kept; titles are cut to 200 characters and parts
-  and jobs to 120, and a text with control characters is dropped; `poster_path` is kept only as a TMDB image file's name
-  (`/abc.jpg`), from which `TmdbImages.Poster` makes `https://image.tmdb.org/t/p/w342/abc.jpg`, the one image host.
-- **What becomes the row:** cast and crew entries of one `(media_type, id)` are one title, with the first part played
-  and the first job; ordered by `popularity`, then `vote_count`, then the newer year. Left out: `adult` titles, series of
-  TMDB's TV genres Talk (10767) and News (10763), titles where the person only appears as themselves (`character`
-  beginning with Self, Himself, Herself or Themselves, and no crew entry), and crew entries whose `job` is `Thanks`. By
-  popularity alone, talk shows would stand before the films an actor is known for.
-- **Failures:** `401` (a key TMDB no longer takes), `429` (asked too often; not asked again for that visit), any other
-  status, no connection, a timeout, or an answer that is not the credits: the row does not show, and the page is as it
-  is without a key. The log gets the status or the kind of failure, never the token, the address or the answer's text.
-  In Settings, a `401` on Save says "TMDB didn't accept this token" and nothing is stored; when TMDB cannot be asked,
-  the token is stored and the page says it was not checked.
-- **Terms:** TMDB's API terms ask for its logo and the notice "This product uses the TMDB API but is not endorsed or
-  certified by TMDB.", which stand where the key is entered and in `THIRD_PARTY_NOTICES.md` (opened from About).
-- The shapes are from TMDB's reference (<https://developer.themoviedb.org/reference/person-combined-credits>,
-  <https://developer.themoviedb.org/reference/authentication-validate-key>, read 2026-12-09). Nothing was run against
-  TMDB: no key exists in this repository or its tests, which script every answer.
 
 ## Appendix: where docs and code disagree
 

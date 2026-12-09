@@ -12,10 +12,6 @@ release's section is what its update says it changes (docs/release.md).
   a note go to your server's admins. It shows while your Silo server takes reports.
 - **Paused too long:** when your server ends a title that stayed paused too long, the player says so instead of naming an
   administrator.
-- **More with a person:** a cast or crew member's page can list their movies and series that are not in your library,
-  best known first, each opening its page to request it. It needs your own TMDB API Read Access Token, entered in
-  Settings → Title Pages → Titles from TMDB and kept encrypted on this PC; without one nothing changes and TMDB is never
-  asked.
 
 ### Changed
 
