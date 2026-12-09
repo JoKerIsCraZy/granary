@@ -400,60 +400,24 @@ public sealed partial class InterfaceSettingsView : UserControl, IDisposable
 
 /// <summary>
 /// Settings → Title Pages; it reads the profile's spoiler switches when it is shown, and lets go of them as the page leaves.
-/// Its last group, Titles from TMDB, is this PC's: whether a TMDB token is saved, read apart from the profile's settings.
 /// </summary>
 public sealed partial class TitlePagesSettingsView : UserControl, IDisposable
 {
-    private static readonly Brush FailedBrush = new SolidColorBrush(Windows.UI.Color.FromArgb(0xFF, 0xEF, 0x44, 0x44));
-
     public TitlePagesSettingsView()
     {
         ViewModel = ActivatorUtilities.CreateInstance<TitlePagesSettingsViewModel>(App.Services);
-        Tmdb = ActivatorUtilities.CreateInstance<TmdbKeySettingsViewModel>(App.Services);
         InitializeComponent();
-        Tmdb.PropertyChanged += OnTmdbChanged;
         Loaded += OnFirstLoaded;
     }
 
     public TitlePagesSettingsViewModel ViewModel { get; }
 
-    /// <summary>The Titles from TMDB group.</summary>
-    public TmdbKeySettingsViewModel Tmdb { get; }
-
-    public void Dispose()
-    {
-        Tmdb.PropertyChanged -= OnTmdbChanged;
-        // A token still being checked with TMDB is not stored once the page went: it could come over one removed since.
-        Tmdb.SaveCommand.Cancel();
-        Tmdb.RemoveCommand.Cancel();
-        ViewModel.Dispose();
-    }
-
-    public Brush NoticeBrush(bool isError) => isError ? FailedBrush : (Brush)Application.Current.Resources["SiloMutedBrush"];
+    public void Dispose() => ViewModel.Dispose();
 
     private async void OnFirstLoaded(object sender, RoutedEventArgs e)
     {
         Loaded -= OnFirstLoaded;
-        // Each by itself: the profile's settings failing to load does not hide whether a token is saved.
-        await SettingsViewLoad.RunAsync(_ => Tmdb.LoadAsync());
         await SettingsViewLoad.RunAsync(_ => ViewModel.LoadAsync());
-    }
-
-    // A PasswordBox's text does not bind: what is typed goes to the view model, and a saved token leaves the box.
-    private void OnTmdbTokenChanged(object sender, RoutedEventArgs e)
-    {
-        if (Tmdb.Entry != TmdbTokenBox.Password)
-        {
-            Tmdb.Entry = TmdbTokenBox.Password;
-        }
-    }
-
-    private void OnTmdbChanged(object? sender, PropertyChangedEventArgs e)
-    {
-        if (e.PropertyName == nameof(TmdbKeySettingsViewModel.Entry) && TmdbTokenBox.Password != Tmdb.Entry)
-        {
-            TmdbTokenBox.Password = Tmdb.Entry;
-        }
     }
 }
 

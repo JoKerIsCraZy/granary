@@ -33,8 +33,7 @@ credited unless you ask otherwise.
   projects. Tell us as well if they affect Granary.
 
 Granary keeps sign-in tokens in a file encrypted with Windows DPAPI for the current user, sends media
-credentials only in headers, and keeps tokens out of its logs. A TMDB key you enter is kept the same way, goes only to
-TMDB, and nothing of your server's sign-in goes with it. A weakness in any of these counts as a
+credentials only in headers, and keeps tokens out of its logs. A weakness in any of these counts as a
 vulnerability.
 
 An installed copy applies only updates whose release is signed with Granary's update key (docs/release.md, "Signed
