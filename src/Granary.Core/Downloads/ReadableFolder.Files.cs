@@ -71,8 +71,8 @@ public sealed partial class ReadableFolder
     }
 
     // The series' folder: the one its episodes already have in this Readable folder, or its title; (2) and on when another
-    // series of the same title has that, or a file or folder Granary did not make is there. An episode's year is the
-    // episode's own, so a series' folder is not told apart by it.
+    // series of the same title has that, or something of someone else's is there. An episode's year is the episode's own,
+    // so a series' folder is not told apart by it.
     private string? SeriesFolder(string readable, DownloadRecord record)
     {
         string series = Path.Combine(readable, ReadableNaming.Series);
@@ -90,13 +90,33 @@ public sealed partial class ReadableFolder
             string path = Path.Combine(series, candidate);
             bool taken = _ledger.Links.Any(link => (link.ServerEntryId != record.Scope.ServerEntryId || link.SeriesId != record.SeriesId)
                     && string.Equals(FolderUnder(series, link.Path), candidate, StringComparison.OrdinalIgnoreCase))
-                || (Path.Exists(path) && !_ledger.Folders.Contains(path, StringComparer.OrdinalIgnoreCase));
+                || IsSomeoneElses(path);
             if (!taken)
             {
                 return candidate;
             }
         }
         return null;
+    }
+
+    // Something at a series' folder name that is not this series': a file, a junction or symbolic link, or a folder with
+    // anything in it (no listed link of the series is there, or it would have its folder already). An empty folder is free.
+    private static bool IsSomeoneElses(string path)
+    {
+        try
+        {
+            if (File.Exists(path))
+            {
+                return true;
+            }
+            return Directory.Exists(path)
+                && (File.GetAttributes(path).HasFlag(FileAttributes.ReparsePoint) || Directory.EnumerateFileSystemEntries(path).Any());
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            // Not to be looked at: not Granary's to use.
+            return true;
+        }
     }
 
     // The first name in folder that no listed link and no file or folder has: the name, then (2), (3) and on. A name that
@@ -118,8 +138,7 @@ public sealed partial class ReadableFolder
         return null;
     }
 
-    // A folder for links: one that is there and no junction or symbolic link, or one Granary makes, and lists to take away
-    // once it is empty.
+    // A folder for links: one that is there and no junction or symbolic link, or one Granary makes.
     private bool MakeFolder(string folder)
     {
         try
@@ -131,12 +150,6 @@ public sealed partial class ReadableFolder
             if (File.Exists(folder))
             {
                 return false;
-            }
-            // Listed before it is made, so it is never one Granary made and does not know of.
-            if (!_ledger.Folders.Contains(folder, StringComparer.OrdinalIgnoreCase))
-            {
-                _ledger.Folders.Add(folder);
-                _dirty = true;
             }
             Directory.CreateDirectory(folder);
             return true;
@@ -175,16 +188,8 @@ public sealed partial class ReadableFolder
             {
                 return true;
             }
-            if (_links.IdentityOf(link.Path) is not { } identity)
-            {
-                return false;
-            }
-            if (identity != link.Identity)
-            {
-                return true;
-            }
-            File.Delete(link.Path);
-            return true;
+            // Only the download's own file goes, looked at and deleted through one open file; anything else there stays.
+            return _links.TryRemove(link.Path, link.Identity) != LinkRemoval.NotNow;
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
@@ -193,39 +198,68 @@ public sealed partial class ReadableFolder
         }
     }
 
-    // Every empty folder Granary made, deepest first; one that went, or is reached through a junction, is no longer listed.
-    // One that cannot be looked at or deleted now stays listed, and is tried again later.
+    // A link left this folder (taken away, or never made): it and the folders above it, up to the Readable folder, are looked
+    // at for being empty once the run's links are done.
+    private void LeftFolderOf(ReadableLink link)
+    {
+        if (DownloadsFolderOf(link.Media) is { } root && Path.GetDirectoryName(link.Path) is { Length: > 0 } folder)
+        {
+            string readable = Path.Combine(root, ReadableNaming.Folder);
+            if (FolderUnder(readable, link.Path) is not null)
+            {
+                _left[folder] = readable;
+            }
+        }
+    }
+
+    // The folders links left, and those above them up to their Readable folder: each goes once it is empty. Nothing with
+    // anything in it can go (the delete is never recursive), and nothing at or behind a junction or symbolic link is touched.
+    // One that cannot be looked at or deleted now is tried again later.
     private void CleanFolders()
     {
-        foreach (string folder in _ledger.Folders.OrderByDescending(f => f.Length).ToList())
+        foreach (var (start, readable) in _left.OrderByDescending(f => f.Key.Length).ToList())
         {
+            if (IsAway(start))
+            {
+                // Its drive is away: looked at once it is back.
+                continue;
+            }
+            bool done = true;
             try
             {
-                string? readable = ReadableOf(folder);
-                if (readable is not null && IsAway(folder))
+                if (!PassesReparsePoint(readable, start))
                 {
-                    continue;
-                }
-                if (readable is not null && Directory.Exists(folder) && !PassesReparsePoint(readable, folder))
-                {
-                    if (Directory.EnumerateFileSystemEntries(folder).Any())
+                    for (string? folder = start; folder is not null && IsIn(readable, folder); folder = Path.GetDirectoryName(folder))
                     {
-                        // Granary's links, or someone's own files: it stays.
-                        continue;
+                        if (IsThere(folder) is not { } there)
+                        {
+                            done = false;
+                            break;
+                        }
+                        if (!there)
+                        {
+                            continue;
+                        }
+                        if (!File.GetAttributes(folder).HasFlag(FileAttributes.Directory) || Directory.EnumerateFileSystemEntries(folder).Any())
+                        {
+                            // Granary's links, or someone's own files: it stays, and so do the folders above it.
+                            break;
+                        }
+                        Directory.Delete(folder, recursive: false);
                     }
-                    Directory.Delete(folder, recursive: false);
                 }
-                else if (readable is not null && IsThere(folder) is null)
-                {
-                    _unfinished = true;
-                    continue;
-                }
-                _ledger.Folders.Remove(folder);
-                _dirty = true;
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
-                // Something holds it, or it cannot be looked at now: it stays listed, and is tried again later.
+                // Something holds it, or it cannot be looked at now.
+                done = false;
+            }
+            if (done)
+            {
+                _left.Remove(start);
+            }
+            else
+            {
                 _unfinished = true;
             }
         }
@@ -267,21 +301,6 @@ public sealed partial class ReadableFolder
         }
     }
 
-    // The Readable folder a folder Granary made is, or is in: the outermost folder of that name on its way, so a series
-    // named Readable does not cut the look for junctions short. Null for one outside any, which is never deleted.
-    private static string? ReadableOf(string folder)
-    {
-        string? readable = null;
-        for (string? current = folder; current is not null; current = Path.GetDirectoryName(current))
-        {
-            if (string.Equals(Path.GetFileName(current), ReadableNaming.Folder, StringComparison.OrdinalIgnoreCase))
-            {
-                readable = current;
-            }
-        }
-        return readable;
-    }
-
     // The downloads folder a media file is in, five folders up; null for a path not that deep.
     private static string? DownloadsFolderOf(string media)
     {
@@ -306,15 +325,28 @@ public sealed partial class ReadableFolder
         return separator < 0 ? null : relative[..separator];
     }
 
+    // path is the folder readable or in it.
+    private static bool IsIn(string readable, string path)
+    {
+        string relative = Path.GetRelativePath(readable, path);
+        return relative == "." || (!relative.StartsWith("..", StringComparison.Ordinal) && !Path.IsPathRooted(relative));
+    }
+
     // A junction or symbolic link at the path or a folder on its way from the Readable folder: what is behind it is not
-    // Granary's.
+    // Granary's. A part of the way that is not there is none.
     private static bool PassesReparsePoint(string readable, string path)
     {
-        for (string? current = path; current is not null && current.Length >= readable.Length; current = Path.GetDirectoryName(current))
+        for (string? current = path; current is not null && IsIn(readable, current); current = Path.GetDirectoryName(current))
         {
-            if (File.GetAttributes(current).HasFlag(FileAttributes.ReparsePoint))
+            try
             {
-                return true;
+                if (File.GetAttributes(current).HasFlag(FileAttributes.ReparsePoint))
+                {
+                    return true;
+                }
+            }
+            catch (Exception ex) when (ex is FileNotFoundException or DirectoryNotFoundException)
+            {
             }
         }
         return false;

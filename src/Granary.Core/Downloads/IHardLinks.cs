@@ -17,6 +17,27 @@ public interface IHardLinks
     /// when it cannot be read. A link at a symbolic link or junction is not followed.
     /// </summary>
     string? IdentityOf(string path);
+
+    /// <summary>
+    /// Takes the name <paramref name="path"/> away, but only while the file there is the one <paramref name="identity"/>
+    /// tells (<see cref="IdentityOf"/>): looked at and deleted through one open file, so nothing put there in between is
+    /// ever deleted. A folder, a symbolic link or a junction at the name is never followed and never removed. The file's
+    /// other names stay, and so does what a player that has it open still reads.
+    /// </summary>
+    LinkRemoval TryRemove(string path, string identity);
+}
+
+/// <summary>What <see cref="IHardLinks.TryRemove"/> did.</summary>
+public enum LinkRemoval
+{
+    /// <summary>The name is gone.</summary>
+    Removed,
+
+    /// <summary>Nothing was deleted, and nothing is left to do: nothing is at the name, or something else is, which stays.</summary>
+    Left,
+
+    /// <summary>It cannot be told or deleted now, as while a program holds the file without letting it be deleted: try again later.</summary>
+    NotNow,
 }
 
 /// <summary>Core's own <see cref="IHardLinks"/>: none, so the Readable folder stays empty where the app does not put in Windows'.</summary>
@@ -32,4 +53,6 @@ public sealed class NoHardLinks : IHardLinks
     }
 
     public string? IdentityOf(string path) => null;
+
+    public LinkRemoval TryRemove(string path, string identity) => LinkRemoval.Left;
 }

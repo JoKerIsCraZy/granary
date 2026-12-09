@@ -18,4 +18,11 @@ public sealed class WindowsHardLinks : IHardLinks
         ArgumentException.ThrowIfNullOrWhiteSpace(path);
         return HardLinks.Identity(path);
     }
+
+    public LinkRemoval TryRemove(string path, string identity)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(path);
+        ArgumentException.ThrowIfNullOrWhiteSpace(identity);
+        return HardLinks.RemoveIfSame(path, identity);
+    }
 }

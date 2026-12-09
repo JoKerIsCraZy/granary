@@ -7,8 +7,8 @@ namespace Granary.Core.Downloads;
 
 /// <summary>
 /// A name Granary made in the Readable folder: the download it is for, the link, the media file it names, that file's
-/// identity (<see cref="IHardLinks.IdentityOf"/>) when it was made, and the download's revision then. A link is taken away only while the file there still has
-/// that identity, so a file someone else put at the name stays.
+/// identity (<see cref="IHardLinks.IdentityOf"/>) when it was made, and the download's revision then. A link is taken away
+/// only while the file there still has that identity, so a file someone else put at the name stays.
 /// </summary>
 internal sealed record ReadableLink(string ServerEntryId, string AccountId, string ProfileId, string DownloadId, string Path, string Media,
     string Identity, string? SeriesId, long Revision)
@@ -18,27 +18,23 @@ internal sealed record ReadableLink(string ServerEntryId, string AccountId, stri
 }
 
 /// <summary>
-/// <c>readable-names.json</c> in the data folder: every link Granary made in a Readable folder, and every folder it made
-/// there, so it takes away only those. A file that cannot be read now is read again later; one that is no list is kept aside
+/// <c>readable-names.json</c> in the data folder: every link Granary made in a Readable folder, so it takes away only
+/// those. A file that cannot be read now is read again later; one that is no list is kept aside
 /// as <c>readable-names.json.bad</c>, and the list starts empty.
 /// </summary>
 internal sealed class ReadableLedger(string path, ILogger logger)
 {
     public List<ReadableLink> Links { get; } = [];
 
-    public List<string> Folders { get; } = [];
-
     /// <summary>Reads the list; false when it cannot be read now, and nothing may be made or taken away until it is.</summary>
     public bool Load()
     {
         Links.Clear();
-        Folders.Clear();
         try
         {
             // Read straight away: File.Exists says false also for a file it may not look at, which is not an empty list.
             var file = JsonSerializer.Deserialize(File.ReadAllBytes(path), ReadableLedgerJsonContext.Default.ReadableLedgerFile);
             Links.AddRange(file?.Links?.Where(IsWhole) ?? []);
-            Folders.AddRange(file?.Folders?.Where(IsReadableFolder) ?? []);
             return true;
         }
         catch (Exception ex) when (ex is FileNotFoundException or DirectoryNotFoundException)
@@ -80,7 +76,7 @@ internal sealed class ReadableLedger(string path, ILogger logger)
         try
         {
             Directory.CreateDirectory(System.IO.Path.GetDirectoryName(path)!);
-            byte[] json = JsonSerializer.SerializeToUtf8Bytes(new ReadableLedgerFile(Links, Folders), ReadableLedgerJsonContext.Default.ReadableLedgerFile);
+            byte[] json = JsonSerializer.SerializeToUtf8Bytes(new ReadableLedgerFile(Links), ReadableLedgerJsonContext.Default.ReadableLedgerFile);
             SafeFile.WriteWhole(path, temp => File.WriteAllBytes(temp, json));
             return true;
         }
@@ -91,10 +87,6 @@ internal sealed class ReadableLedger(string path, ILogger logger)
             return false;
         }
     }
-
-    // A folder from the file is used only when it is a full path in a Readable folder: no other folder is ever deleted.
-    private static bool IsReadableFolder(string? folder) =>
-        IsNormal(folder) && folder!.Split(System.IO.Path.DirectorySeparatorChar).Contains(ReadableNaming.Folder, StringComparer.OrdinalIgnoreCase);
 
     // A full path as Granary writes them, with no "..": anything else could name a folder outside the one it seems to.
     private static bool IsNormal(string? path)
@@ -117,7 +109,7 @@ internal sealed class ReadableLedger(string path, ILogger logger)
 }
 
 /// <summary><c>readable-names.json</c>.</summary>
-internal sealed record ReadableLedgerFile(IReadOnlyList<ReadableLink>? Links, IReadOnlyList<string>? Folders);
+internal sealed record ReadableLedgerFile(IReadOnlyList<ReadableLink>? Links);
 
 [JsonSourceGenerationOptions(PropertyNamingPolicy = JsonKnownNamingPolicy.SnakeCaseLower, WriteIndented = true)]
 [JsonSerializable(typeof(ReadableLedgerFile))]

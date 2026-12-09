@@ -406,15 +406,31 @@ public sealed class ReadableFolderTests : IDisposable
     }
 
     [Fact]
-    public async Task ASeriesFolderSomeoneElseMade_IsLeftToThem()
+    public async Task ASeriesFolderWithSomeonesFilesInIt_IsLeftToThem()
     {
+        string theirs = Path.Combine(Readable, "Series", "Breaking Bad");
+        Directory.CreateDirectory(theirs);
+        await File.WriteAllTextAsync(Path.Combine(theirs, "notes.txt"), "someone's own", Token);
+        await AddAsync(Episode());
+        Started();
+
+        await TurnOnAsync();
+
+        Assert.Equal(Sorted(Path.Combine("Series", "Breaking Bad", "notes.txt"),
+            Path.Combine("Series", "Breaking Bad (2)", "Season 01", "S01E02 - Cat's in the Bag.mkv")), ReadableFiles());
+    }
+
+    [Fact]
+    public async Task AnEmptyFolderOfTheSeriesTitle_IsUsed()
+    {
+        // As one Granary made and could not finish with: no second folder beside it.
         Directory.CreateDirectory(Path.Combine(Readable, "Series", "Breaking Bad"));
         await AddAsync(Episode());
         Started();
 
         await TurnOnAsync();
 
-        Assert.Equal([Path.Combine("Series", "Breaking Bad (2)", "Season 01", "S01E02 - Cat's in the Bag.mkv")], ReadableFiles());
+        Assert.Equal([Path.Combine("Series", "Breaking Bad", "Season 01", "S01E02 - Cat's in the Bag.mkv")], ReadableFiles());
     }
 
     [Fact]
@@ -527,34 +543,82 @@ public sealed class ReadableFolderTests : IDisposable
         Assert.True(File.Exists(link));
     }
 
-    [Fact]
-    public async Task AFolderOutsideAReadableFolder_IsNeverDeleted_WhateverTheListSays()
+    // The list as a file, with one link: the download's own file under a second name at path, as the list would say it.
+    private async Task ListAsync(StoredDownload download, string path)
     {
-        string outside = Path.Combine(_directory, "empty");
-        Directory.CreateDirectory(outside);
+        string Json(string text) => System.Text.Json.JsonSerializer.Serialize(text);
         Directory.CreateDirectory(Path.GetDirectoryName(LedgerPath)!);
-        await File.WriteAllTextAsync(LedgerPath, $$"""{ "links": [], "folders": [{{System.Text.Json.JsonSerializer.Serialize(outside)}}] }""", Token);
-        Started();
-
-        await SyncAsync();
-        await TurnOnAsync();
-
-        Assert.True(Directory.Exists(outside));
+        await File.WriteAllTextAsync(LedgerPath, $$"""
+            { "links": [ { "server_entry_id": "srv1", "account_id": "1", "profile_id": "7", "download_id": {{Json(download.Record.DownloadId)}},
+              "path": {{Json(path)}}, "media": {{Json(download.MediaPath!)}}, "identity": {{Json(_links.IdentityOf(download.MediaPath!)!)}},
+              "series_id": null, "revision": 1 } ] }
+            """, Token);
     }
 
     [Fact]
-    public async Task AFolderListedWithDots_IsNeverDeleted()
+    public async Task ALinkOutsideAReadableFolder_IsNeverDeleted_WhateverTheListSays()
     {
-        string outside = Path.Combine(_directory, "empty");
-        Directory.CreateDirectory(outside);
-        Directory.CreateDirectory(Path.GetDirectoryName(LedgerPath)!);
-        string dotted = Path.Combine(_directory, "Readable") + @"\..\empty";
-        await File.WriteAllTextAsync(LedgerPath, $$"""{ "links": [], "folders": [{{System.Text.Json.JsonSerializer.Serialize(dotted)}}] }""", Token);
+        var movie = await AddAsync(Movie(), year: 1995);
+        // The download's own file under a second name, but not in a Readable folder: the switch is off, so every listed
+        // link is to go, and this one is not Granary's to take.
+        string outside = Path.Combine(_directory, "mine", "Heat.mkv");
+        Directory.CreateDirectory(Path.GetDirectoryName(outside)!);
+        Assert.True(_links.TryCreate(outside, movie.MediaPath!, out _));
+        await ListAsync(movie, outside);
         Started();
 
-        await TurnOnAsync();
+        await SyncAsync();
 
-        Assert.True(Directory.Exists(outside));
+        Assert.True(File.Exists(outside));
+        Assert.True(File.Exists(movie.MediaPath));
+    }
+
+    [Fact]
+    public async Task ALinkListedWithDots_IsNeverDeleted()
+    {
+        var movie = await AddAsync(Movie(), year: 1995);
+        string outside = Path.Combine(_directory, "mine", "Heat.mkv");
+        Directory.CreateDirectory(Path.GetDirectoryName(outside)!);
+        Assert.True(_links.TryCreate(outside, movie.MediaPath!, out _));
+        // A path that reads as in the Readable folder and leads out of it.
+        await ListAsync(movie, Path.Combine(Readable, "Movies") + @"\..\..\..\mine\Heat.mkv");
+        Started();
+
+        await SyncAsync();
+
+        Assert.True(File.Exists(outside));
+    }
+
+    [Fact]
+    public async Task AnEmptyFolderSomeoneMadeBesideGranarys_IsKept()
+    {
+        await AddAsync(Movie(), year: 1995);
+        Started();
+        await TurnOnAsync();
+        // Not on the way of any link: nothing ever looks at it.
+        string theirs = Path.Combine(Readable, "Series", "Mine");
+        Directory.CreateDirectory(theirs);
+
+        await _preferences.SetReadableNamesAsync(false);
+        await SyncAsync();
+
+        Assert.True(Directory.Exists(theirs));
+        Assert.False(Directory.Exists(Path.Combine(Readable, "Movies")));
+    }
+
+    [Fact]
+    public async Task AFolderWithSomeonesFileBesideALink_StaysWithIt()
+    {
+        await AddAsync(Episode());
+        Started();
+        await TurnOnAsync();
+        string season = Path.Combine(Readable, "Series", "Breaking Bad", "Season 01");
+        await File.WriteAllTextAsync(Path.Combine(season, "notes.txt"), "someone's own", Token);
+
+        await _preferences.SetReadableNamesAsync(false);
+        await SyncAsync();
+
+        Assert.Equal([Path.Combine("Series", "Breaking Bad", "Season 01", "notes.txt")], ReadableFiles());
     }
 
     [Fact]

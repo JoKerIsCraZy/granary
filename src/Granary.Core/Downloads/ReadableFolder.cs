@@ -12,9 +12,11 @@ namespace Granary.Core.Downloads;
 /// work as ever.
 /// </summary>
 /// <remarks>
-/// Granary's own; no Silo client has it. Every link and folder made is listed in <see cref="ReadableLedger"/>, and only those
-/// are ever deleted: a link only while the file there is still the download's (<see cref="IHardLinks.IdentityOf"/>), a
-/// folder only once it is empty, and never through a junction or symbolic link. Each run compares the downloads with that
+/// Granary's own; no Silo client has it. Only two things are ever deleted. A link listed in <see cref="ReadableLedger"/>,
+/// and only while the file there is still the download's: looked at and deleted through one open file
+/// (<see cref="IHardLinks.TryRemove"/>), so a file someone put at the name stays. And a folder a link left, in the Readable
+/// folder, only when it is empty, which a folder with someone's files in it never is. Neither through a junction or symbolic
+/// link. Each run compares the downloads with that
 /// list on the thread pool, one at a time, after a change of the downloads or the settings that matters to it; one that
 /// left something to do (a link a player holds open, a list that could not be read) is tried again after
 /// <see cref="RetryAfter"/>.
@@ -53,6 +55,10 @@ public sealed partial class ReadableFolder : IDisposable
 
     // The list changed since it was last written.
     private bool _dirty;
+
+    // The folders links left (ReadableFolder.Files.cs, LeftFolderOf), each with its Readable folder: where to look for empty
+    // ones. Not kept across a start: an empty folder then stays until a link leaves it again, and harms nothing.
+    private readonly Dictionary<string, string> _left = new(StringComparer.OrdinalIgnoreCase);
 
     public ReadableFolder(DownloadStore store, IDownloadPreferences preferences, IHardLinks links, string ledgerPath, ILogger<ReadableFolder> logger,
         TimeProvider? time = null)
@@ -175,6 +181,7 @@ public sealed partial class ReadableFolder : IDisposable
             if (!_ledger.Save())
             {
                 made.ForEach(link => _ledger.Links.Remove(link));
+                made.ForEach(LeftFolderOf);
                 made = [];
                 _unfinished = true;
             }
@@ -227,6 +234,7 @@ public sealed partial class ReadableFolder : IDisposable
             {
                 _ledger.Links.Remove(link);
                 _dirty = true;
+                LeftFolderOf(link);
                 removed++;
             }
             else
@@ -297,6 +305,7 @@ public sealed partial class ReadableFolder : IDisposable
         }
         _ledger.Links.Remove(link);
         _dirty = true;
+        LeftFolderOf(link);
         if (NoHardLinksHere(error))
         {
             _failed.Add((link.Scope, link.DownloadId, link.Media));

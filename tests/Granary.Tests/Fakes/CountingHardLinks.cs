@@ -41,4 +41,6 @@ internal sealed class CountingHardLinks : IHardLinks
     }
 
     public string? IdentityOf(string path) => _windows.IdentityOf(path);
+
+    public LinkRemoval TryRemove(string path, string identity) => _windows.TryRemove(path, identity);
 }

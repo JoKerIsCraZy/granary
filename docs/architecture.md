@@ -1706,22 +1706,33 @@ downloads folder each download is in:
   deleted by hand. A listed link that is no longer there (deleted by hand, or listed just before Granary closed) is made
   again. A
   download on a drive that is away keeps its link. Turning the switch off takes every link away.
-- **Only its own.** `readable-names.json` in the data folder lists every link made, with the media file's identity
-  (volume serial number and file id) and the download's revision then, and every folder made; a link or folder is listed
-  before it is made, and only full paths without `..` are taken from the file. A link is deleted
-  only while the file at its name still has that identity, never through a junction or symbolic link (one on its way, or
-  at `Readable` itself, makes nothing there either), and a folder only once it is empty. A file someone else put at a name
-  stays; one a player holds open is tried again later. Only a folder in a `Readable` folder is ever deleted, never one
-  reached through a junction. A list that cannot be read is read again later rather than started over, as every link
-  it names would be lost; one that is no list is kept aside as `readable-names.json.bad`. A name that already holds the
-  download's own file (its link from before such a list) is taken back rather than made again with ` (2)`.
+- **Only its own.** Two things are ever deleted, and nothing else:
+  - *A link.* `readable-names.json` in the data folder lists every link made, with the media file's identity (volume
+    serial number and file id) and the download's revision then; a link is listed before it is made, and only full paths
+    without `..` are taken from the file. A listed link is deleted only at a path in the `Readable` folder of its
+    download's own downloads folder, and only while the file there still has that identity:
+    `IHardLinks.TryRemove` opens the file itself (never what a link there points at), reads its kind and identity from
+    that handle and deletes the name through the same handle (`SetFileInformationByHandle`), so nothing put there in
+    between is ever deleted. A file someone else put at a name stays, as does a folder or a junction there. The delete is
+    Windows' POSIX form where the drive has it: the name goes at once, and a player that has the file open reads on. One a
+    program holds without letting it be deleted is tried again later.
+  - *An empty folder a link left.* When a link is taken away, or was planned and not made, its folder and the folders
+    above it up to `Readable` are looked at, and each goes if it is empty. The delete is never recursive, so a folder with
+    someone's files in it cannot go; a folder no link was in is never looked at. No list of folders is kept: after a
+    start, an empty folder a crash left stays until a link leaves it again, and a series uses an empty folder of its
+    title rather than making a second.
+  - Neither through a junction or symbolic link: one on the way, or at `Readable` itself, makes and deletes nothing there.
+  - A list that cannot be read is read again later rather than started over, as every link it names would be lost; one
+    that is no list is kept aside as `readable-names.json.bad`. A name that already holds the download's own file (its
+    link from before such a list) is taken back rather than made again with ` (2)`.
 - **Names** (`ReadableNaming`). A colon becomes a dash, as do `/ \ |`; `"` becomes `'`; `? * < >` and control
   characters go; spaces are collapsed, trailing dots and spaces trimmed, a device name gets a leading `_`, and a title is
   cut to 100 characters between two characters, `Untitled` when nothing is left. A film is `Title (Year)`, the year from
   its `manifest.json`; an episode `S01E02 - Title` in `Season 01` of its series' folder (`E05 - Title` without a season).
   A name that is taken, by another download or a file of someone else, gets ` (2)`, ` (3)` and on; a series keeps the
   folder its first episode got, and another series of the same title gets ` (2)` (an episode's year is its own, not the
-  series', so it does not tell two series apart).
+  series', so it does not tell two series apart), as does a series whose title is a file, a junction or a folder with
+  someone's things in it.
 - **English folder words.** `Readable`, `Movies`, `Series` and `Season` stay English in every language: names on disk do
   not move when the language changes, and other players recognise them.
 - **Every profile.** The tree holds every profile's downloads on this PC, as the id folders beside it do; one that
