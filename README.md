@@ -56,7 +56,9 @@ screenshots were taken on.</sub>
   and the server's, and the Notifications inbox with which series notify you, Mute per series and the
   preferences.
 - **Requests:** Discover rows, studios, networks and genres, titles from TMDB with their seasons, Request to add
-  from Search, your requests with their progress, and the watchlist's titles not in the library yet.
+  from Search, your requests with their progress, and the watchlist's titles not in the library yet. With your own
+  TMDB key (Settings → Title Pages), a person's page also lists their movies and series that are not in the library,
+  ready to request; only then does Granary ask TMDB itself, with nothing about you or your server.
 - **Player:** Direct Play and the server's streams, audio and subtitle tracks (including adding subtitles and
   their appearance), intro and credits skipping and marker editing, the next episode, chapters, previews on the
   seek bar, playback info, a mini view (picture in picture) and a bar the player minimizes to. An

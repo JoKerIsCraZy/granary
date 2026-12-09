@@ -63,6 +63,9 @@ public sealed record Person
 
     public string? Birthplace { get; init; }
 
+    /// <summary>TMDB's id of the person, digits as a string; absent for someone TMDB does not know.</summary>
+    public string? TmdbId { get; init; }
+
     /// <summary>The provider has not given the bio, photo or birth date yet: a refresh may fill them in.</summary>
     public bool IsIncomplete => string.IsNullOrWhiteSpace(Bio) || string.IsNullOrWhiteSpace(PhotoUrl) || string.IsNullOrWhiteSpace(BirthDate);
 }

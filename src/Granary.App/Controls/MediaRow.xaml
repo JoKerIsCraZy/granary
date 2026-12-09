@@ -35,6 +35,9 @@
                     <TextBlock x:Name="TitleText" Text="{x:Bind Title, Mode=OneWay}" Style="{StaticResource SiloRowTitleTextStyle}"
                                AutomationProperties.HeadingLevel="Level2" />
                 </HyperlinkButton>
+                <!-- A few quiet words after the title (MediaRow.Note): "Not in your library". -->
+                <TextBlock x:Name="NoteText" Text="{x:Bind Note, Mode=OneWay}" Style="{StaticResource SiloCaptionTextStyle}" FontSize="13"
+                           VerticalAlignment="Center" Margin="0,3,0,0" Visibility="Collapsed" />
             </StackPanel>
             <HyperlinkButton x:Name="ExploreAllLink" HorizontalAlignment="Right" VerticalAlignment="Center" Style="{StaticResource SiloLinkButtonStyle}"
                              Content="{x:Bind ExploreAllText}" Command="{x:Bind ExploreAllCommand, Mode=OneWay}" Visibility="Collapsed"

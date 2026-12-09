@@ -26,6 +26,7 @@ using Granary.Core.Controller;
 using Granary.Core.Downloads;
 using Granary.Core.Http;
 using Granary.Core.Overlays;
+using Granary.Core.People;
 using Granary.Core.Playback;
 using Granary.Core.Playback.Themes;
 using Granary.Core.Realtime;
@@ -33,6 +34,7 @@ using Granary.Core.Remote;
 using Granary.Core.Security;
 using Granary.Core.Servers;
 using Granary.Core.Theme;
+using Granary.Core.Tmdb;
 using Granary.Core.Updates;
 using Granary.Core.ViewModels;
 using Granary.Core.ViewModels.Admin;
@@ -238,6 +240,7 @@ public static class CoreServiceCollectionExtensions
         services.AddTransient<CollectionsViewModel>();
         services.AddTransient<ForYouViewModel>();
         services.AddTransient<RecommendationSectionViewModel>();
+        AddPersonTitles(services);
         services.AddTransient<PersonViewModel>();
         services.AddTransient<CalendarViewModel>();
         services.AddSingleton<NotificationBadge>();
@@ -451,6 +454,25 @@ public static class CoreServiceCollectionExtensions
         services.AddTransient<ThemeAudioDownloader>();
         services.TryAddSingleton<IThemeAudioOutput, NoThemeAudioOutput>();
         services.AddSingleton<ThemeMusic>();
+    }
+
+    // A person's titles outside the library come from TMDB itself, with the user's own key, on a client of its own: none
+    // of the Silo handlers, so no token, profile or device header of a server's sign-in reaches TMDB, and the key reaches
+    // no server. No redirect is followed (the key would go along), no cookie is kept, and its requests stay out of the log.
+    private static void AddPersonTitles(IServiceCollection services)
+    {
+        services.AddHttpClient<TmdbApi>(TmdbApi.HttpClientName)
+            .ConfigurePrimaryHttpMessageHandler(() => new SocketsHttpHandler
+            {
+                AllowAutoRedirect = false,
+                UseCookies = false,
+                ConnectTimeout = TimeSpan.FromSeconds(10),
+                PooledConnectionLifetime = TimeSpan.FromMinutes(5),
+            })
+            .RemoveAllLoggers();
+        // The key for this installation, in the secret store; read once, then kept in memory.
+        services.AddSingleton<TmdbKey>();
+        services.AddSingleton<IPersonTitleSource, TmdbPersonTitles>();
     }
 
     // Artwork URLs are presigned and public: no credentials, no identity headers. HTTP/2 lets a page's images
