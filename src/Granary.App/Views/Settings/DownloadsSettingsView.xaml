@@ -90,6 +90,15 @@
                     <ToggleSwitch Style="{StaticResource SiloSettingsSwitchStyle}" IsOn="{x:Bind ViewModel.NotifyWhenFinished, Mode=TwoWay}"
                                   AutomationProperties.Name="{x:Bind t:AppText.Get('granary.settings.downloads.notify')}" />
                 </controls:SettingsRow>
+                <!--
+                    Granary's own: each finished download also under its title in a Readable folder, as hard links that take no
+                    space (ReadableFolder). Off by default.
+                -->
+                <controls:SettingsRow Label="{x:Bind t:AppText.Get('granary.settings.downloads.readableNames')}"
+                                      Description="{x:Bind t:AppText.Get('granary.settings.downloads.readableNamesDescription')}">
+                    <ToggleSwitch Style="{StaticResource SiloSettingsSwitchStyle}" IsOn="{x:Bind ViewModel.ReadableNames, Mode=TwoWay}"
+                                  AutomationProperties.Name="{x:Bind t:AppText.Get('granary.settings.downloads.readableNames')}" />
+                </controls:SettingsRow>
             </StackPanel>
         </controls:SettingsGroup>
 

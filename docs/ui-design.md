@@ -1920,7 +1920,10 @@ entry is chosen, and a controller's bumpers, which go from the chosen entry, do 
   finished."): on, the Downloads page suggests nothing. Notify when downloads finish, a switch, on by default, Granary's
   own ("A short message when a download finishes or fails: in Granary's window, or as a Windows notification while
   Granary is in the background."): off, neither the notice nor the notification comes (Downloads outside their page,
-  Layout above). Then Monitoring defaults, the Apple app's section ("What a new monitored series starts with. Each one
+  Layout above). Readable file names, a switch, off by default, Granary's own ("Each finished download also shows under
+  its title in a folder named Readable in the downloads folder, for other players. Takes no extra space; needs an NTFS drive."): on, each
+  finished download gets a hard link under its title in `Readable` (docs/architecture.md, "The Readable folder"); off,
+  they go again. Then Monitoring defaults, the Apple app's section ("What a new monitored series starts with. Each one
   keeps its own.", Granary's words): Delete after watching, a switch, off by default; and the storage limit, the Apple
   app's stepper as a number box with spin buttons, 0 to 1000 GB in steps of 5 (a number typed in is held to them), its
   row named as the Apple app names it ("Storage limit: 25 GB", "Storage limit: Unlimited" at 0). They only fill in the

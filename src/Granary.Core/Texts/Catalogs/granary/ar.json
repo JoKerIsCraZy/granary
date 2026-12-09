@@ -565,6 +565,8 @@
   "granary.settings.downloads.qualityDescription": "{original} {presets} {scope}",
   "granary.settings.downloads.notify": "الإشعار عند انتهاء التنزيلات",
   "granary.settings.downloads.notifyDescription": "رسالة قصيرة عند انتهاء تنزيل أو فشله: في نافذة Granary، أو كإشعار من Windows أثناء عمل Granary في الخلفية.",
+  "granary.settings.downloads.readableNames": "أسماء ملفات مقروءة",
+  "granary.settings.downloads.readableNamesDescription": "يظهر كل تنزيل مكتمل أيضًا باسم عنوانه في مجلد باسم Readable داخل مجلد التنزيلات، لاستخدامه في مشغلات أخرى. لا يشغل مساحة إضافية، ويتطلب محرك أقراص بنظام NTFS.",
   "granary.settings.downloads.monitoringDefaults": "إعدادات المراقبة الافتراضية",
   "granary.settings.downloads.monitoringDefaultsDescription": "ما يبدأ به المسلسل الذي تتم متابعته حديثًا. ويحتفظ كل مسلسل بإعداداته الخاصة.",
   "granary.settings.downloads.deleteWatched": "الحذف بعد المشاهدة",

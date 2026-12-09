@@ -521,6 +521,18 @@ public sealed class DownloadSettingsViewModelTests : IAsyncDisposable
     }
 
     [Fact]
+    public void ReadableNames_IsOffByDefault_AndSaves()
+    {
+        var settings = Settings();
+        Assert.False(settings.ReadableNames);
+
+        settings.ReadableNames = true;
+
+        Assert.True(_h.Preferences.ReadableNames);
+        Assert.True(Settings().ReadableNames);
+    }
+
+    [Fact]
     public void Metered_IsOffByDefault_AndSaves()
     {
         var settings = Settings();
@@ -614,6 +626,8 @@ public sealed class DownloadSettingsViewModelTests : IAsyncDisposable
 
         public bool NotifyWhenFinished => true;
 
+        public bool ReadableNames => false;
+
         public int SimultaneousDownloads => 2;
 
         public int StorageLimitGb => 0;
@@ -645,6 +659,8 @@ public sealed class DownloadSettingsViewModelTests : IAsyncDisposable
         public Task SetKeepWatchedAsync(bool keep) => Task.CompletedTask;
 
         public Task SetNotifyWhenFinishedAsync(bool notify) => Task.CompletedTask;
+
+        public Task SetReadableNamesAsync(bool readable) => Task.CompletedTask;
 
         public Task SetSimultaneousDownloadsAsync(int count) => Task.CompletedTask;
     }
