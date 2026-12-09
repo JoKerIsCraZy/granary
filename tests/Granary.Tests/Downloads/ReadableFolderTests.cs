@@ -489,6 +489,13 @@ public sealed class ReadableFolderTests : IDisposable
         await SyncAsync();
 
         Assert.Null(_time.NextDue);
+        // A change that does bring a run: the downloads known to have none are not looked at again.
+        int reads = _links.IdentityReads;
+        await AddAsync(Movie(id: "dl_n", title: "Ronin"), year: 1998);
+        await SyncAsync();
+
+        Assert.InRange(_links.IdentityReads - reads, 1, 2);
+        Assert.Null(_time.NextDue);
         Assert.False(Directory.Exists(Readable));
         Assert.Equal(0, _links.Creates);
         Assert.Single(System.Text.RegularExpressions.Regex.Matches(_logs.All, "has no hard links"));
@@ -534,19 +541,169 @@ public sealed class ReadableFolderTests : IDisposable
     }
 
     [Fact]
-    public async Task ALinkListedWithALiteralPathPrefix_IsNeverDeleted()
+    public async Task TheList_TakesNoPathWindowsReadsAsWritten_NoStreamAndOnlyMediaFiles()
     {
         var movie = await AddAsync(Movie(), year: 1995);
-        string outside = Path.Combine(_directory, "mine", "Heat.mkv");
-        Directory.CreateDirectory(Path.GetDirectoryName(outside)!);
-        Assert.True(_links.TryCreate(outside, movie.MediaPath!, out _));
-        // Windows takes such a path as it is written, so its ".." are not taken out by a look at the full path.
-        await ListAsync(movie, @"\\?\" + Path.Combine(Readable, "Movies") + @"\..\..\..\mine\Heat.mkv");
-        Started();
+        string media = movie.MediaPath!;
+        string link = Path.Combine(Readable, "Movies", "Heat (1995).mkv");
+        string Entry(string path, string mediaPath) => $$"""
+            { "server_entry_id": "srv1", "account_id": "1", "profile_id": "7", "download_id": "dl_m",
+              "path": {{System.Text.Json.JsonSerializer.Serialize(path)}}, "media": {{System.Text.Json.JsonSerializer.Serialize(mediaPath)}},
+              "identity": "id", "series_id": null, "revision": 1 }
+            """;
+        Directory.CreateDirectory(Path.GetDirectoryName(LedgerPath)!);
+        await File.WriteAllTextAsync(LedgerPath, $$"""
+            { "links": [
+              {{Entry(link, media)}},
+              {{Entry(@"\\?\" + link, media)}},
+              {{Entry(link, @"\\?\" + media)}},
+              {{Entry(@"\\.\" + link, media)}},
+              {{Entry(link + ":stream", media)}},
+              {{Entry(link, Path.Combine(Path.GetDirectoryName(media)!, "download.json"))}},
+              {{Entry(Path.Combine(Readable, "Movies") + @"\..\Heat.mkv", media)}}
+            ] }
+            """, Token);
+        var ledger = new ReadableLedger(LedgerPath, _logs.For<ReadableFolder>());
 
+        Assert.True(ledger.Load());
+
+        Assert.Equal([link], ledger.Links.Select(l => l.Path));
+    }
+
+    [Fact]
+    public async Task AMediaFileSentToTheRecycleBin_LeavesItsNameToo()
+    {
+        // File Explorer's Delete moves the file into the drive's Recycle Bin: it still has its name there, so the file has
+        // two names yet, and the one in the Readable folder is the only one anyone sees.
+        var movie = await AddAsync(Movie(), year: 1995, content: "the film");
+        Started();
+        await TurnOnAsync();
+        string link = Path.Combine(Readable, "Movies", "Heat (1995).mkv");
+        string bin = Path.Combine(_directory, "bin");
+        Directory.CreateDirectory(bin);
+
+        File.Move(movie.MediaPath!, Path.Combine(bin, "$R1.mkv"));
+        _store.MarkMediaMissing(_store.Find(Scope7, "dl_m")!);
+        await SyncAsync();
+        Assert.Equal("the film", await File.ReadAllTextAsync(link, Token));
+
+        await _preferences.SetReadableNamesAsync(false);
         await SyncAsync();
 
-        Assert.True(File.Exists(outside));
+        Assert.Equal("the film", await File.ReadAllTextAsync(link, Token));
+    }
+
+    [Fact]
+    public async Task TurningItOff_LeavesANameWhoseMediaFileWentToTheRecycleBin_BeforeTheStoreLooked()
+    {
+        var movie = await AddAsync(Movie(), year: 1995, content: "the film");
+        Started();
+        await TurnOnAsync();
+        string bin = Path.Combine(_directory, "bin");
+        Directory.CreateDirectory(bin);
+        File.Move(movie.MediaPath!, Path.Combine(bin, "$R1.mkv"));
+
+        await _preferences.SetReadableNamesAsync(false);
+        await SyncAsync();
+
+        Assert.Equal([Path.Combine("Movies", "Heat (1995).mkv")], ReadableFiles());
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task ADownloadsFolderDeletedByHand_LeavesItsName_AlsoAfterAStart(bool restart)
+    {
+        var movie = await AddAsync(Movie(), year: 1995, content: "the film");
+        Started();
+        await TurnOnAsync();
+        string link = Path.Combine(Readable, "Movies", "Heat (1995).mkv");
+        // The download's own folder, into the Recycle Bin: its media file keeps a name there.
+        string bin = Path.Combine(_directory, "bin");
+        Directory.CreateDirectory(bin);
+        Directory.Move(movie.Folder, Path.Combine(bin, "$R2"));
+        var store = _store;
+        if (restart)
+        {
+            _folder!.Dispose();
+            store = new DownloadStore(Path.Combine(_directory, "data", "downloads.json"), _preferences, _time, _logs.For<DownloadStore>());
+            _folder = new ReadableFolder(store, _preferences, _links, LedgerPath, _logs.For<ReadableFolder>(), _time);
+            _folder.Start();
+        }
+        else
+        {
+            store.RecheckFolders();
+        }
+        await SyncAsync();
+        Assert.Equal("the film", await File.ReadAllTextAsync(link, Token));
+
+        await _preferences.SetReadableNamesAsync(false);
+        await SyncAsync();
+        // The row that says its files are missing can only be deleted: the name is theirs by then.
+        await store.RemoveAsync(Scope7, "dl_m", queueServerDelete: false, Token);
+        await SyncAsync();
+
+        Assert.Equal("the film", await File.ReadAllTextAsync(link, Token));
+    }
+
+    [Fact]
+    public async Task ADownloadDeletedInGranary_TakesItsNameAlong_AlsoWhenItsFileStillHasAnotherName()
+    {
+        var movie = await AddAsync(Movie(), year: 1995);
+        Started();
+        await TurnOnAsync();
+        // A third name of the file, as a copy someone linked elsewhere.
+        Assert.True(_links.TryCreate(Path.Combine(_directory, "elsewhere.mkv"), movie.MediaPath!, out _));
+
+        await _store.RemoveAsync(Scope7, "dl_m", queueServerDelete: false, Token);
+        await SyncAsync();
+
+        Assert.Empty(ReadableFiles());
+    }
+
+    [Fact]
+    public async Task DownloadsDeletedOneAfterAnother_AllTakeTheirNamesAlong()
+    {
+        // As a season deleted at once: the run for the first one began while the second was still there, and by the time
+        // it looks at the second one's name, Granary has deleted that download too. Not a file deleted by hand.
+        await AddAsync(Movie(id: "dl_1", title: "Heat"), year: 1995);
+        await AddAsync(Movie(id: "dl_2", title: "Ronin"), year: 1998);
+        Started();
+        await TurnOnAsync();
+        bool done = false;
+        _links.BeforeRemove = _ =>
+        {
+            if (!done)
+            {
+                done = true;
+                _store.RemoveAsync(Scope7, "dl_2", queueServerDelete: false, Token).GetAwaiter().GetResult();
+            }
+        };
+
+        await _store.RemoveAsync(Scope7, "dl_1", queueServerDelete: false, Token);
+        await SyncAsync();
+        await SyncAsync();
+
+        Assert.True(done);
+        Assert.Empty(ReadableFiles());
+        Assert.False(Directory.Exists(Readable));
+    }
+
+    [Fact]
+    public async Task AFileWhoseIdentityCannotBeReadForAMoment_IsTriedAgain_OnADriveThatHasThem()
+    {
+        await AddAsync(Movie(), year: 1995);
+        _links.NoNextIdentity = true;
+        Started();
+        await TurnOnAsync();
+        Assert.Empty(ReadableFiles());
+        Assert.NotNull(_time.NextDue);
+
+        _time.Advance(ReadableFolder.RetryAfter);
+        await SyncAsync();
+
+        Assert.Equal([Path.Combine("Movies", "Heat (1995).mkv")], ReadableFiles());
+        Assert.DoesNotContain("has no hard links", _logs.All, StringComparison.Ordinal);
     }
 
     [Fact]
