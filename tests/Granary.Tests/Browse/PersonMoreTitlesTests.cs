@@ -61,19 +61,14 @@ public sealed class PersonMoreTitlesTests
         new ImmediateDispatcher(), _time, _silo.Logs.For<PersonViewModel>(), _source,
         new RequestsFeature(_session, new RequestsApi(_silo.Http), _time, _silo.Logs.For<RequestsFeature>()));
 
-    // Lets the page's timers come due, as PersonViewModelTests does.
-    private async Task AdvanceAsync(TimeSpan by)
+    // The page's next read after a refresh: waits until the page stands on its timer, moves the clock past it, and waits
+    // for the reads the refresh set off, the row's among them. No real time passes.
+    private async Task ReadAfterRefreshAsync(PersonViewModel person)
     {
-        var ct = TestContext.Current.CancellationToken;
-        for (int i = 0; i < 50 && _time.NextDue is null; i++)
-        {
-            await Task.Delay(5, ct);
-        }
-        _time.Advance(by);
-        for (int i = 0; i < 20; i++)
-        {
-            await Task.Delay(5, ct);
-        }
+        await _time.WaitForTimerAsync(TestContext.Current.CancellationToken);
+        _time.Advance(PersonViewModel.RefreshPollInterval);
+        await person.Following;
+        await person.LoadingMoreTitles;
     }
 
     private async Task<PersonViewModel> ShownAsync()
@@ -198,8 +193,9 @@ public sealed class PersonMoreTitlesTests
     }
 
     [Fact]
-    public async Task ALibraryThatNeverEnds_IsNotReadForever()
+    public async Task ALibraryThatDoesNotEndWithinTheBound_IsNotReadForever_AndLeavesTheRowOut()
     {
+        // What was not read cannot be left out: rather no row than one that may name titles the library has.
         int page = 0;
         _silo.Map(CatalogPath, request => BrowseFakeSilo.Json(IsLibraryRead(request.RequestUri!)
             ? Page("p" + ++page, LibraryItem("t" + page, "movie", "T" + page, 2000, "9" + page))
@@ -208,7 +204,28 @@ public sealed class PersonMoreTitlesTests
         var person = await ShownAsync();
 
         Assert.Equal(PersonViewModel.MaxLibraryPages, LibraryReads.Count);
-        Assert.True(person.HasMoreTitles);
+        Assert.False(person.HasMoreTitles);
+        Assert.True(person.IsReady);
+
+        // Back does not read those pages again.
+        person.Pause();
+        await person.ShowAsync("7", isReturn: true);
+        await person.LoadingMoreTitles;
+        Assert.Equal(PersonViewModel.MaxLibraryPages, LibraryReads.Count);
+    }
+
+    [Fact]
+    public async Task ALibraryThatEndsOnTheLastPageOfTheBound_StillGivesTheRow()
+    {
+        int page = 0;
+        _silo.Map(CatalogPath, request => BrowseFakeSilo.Json(IsLibraryRead(request.RequestUri!)
+            ? Page(++page < PersonViewModel.MaxLibraryPages ? "p" + page : null, LibraryItem("t" + page, "movie", "T" + page, 2000, "9" + page))
+            : Page(null, Item("heat-1995"))));
+
+        var person = await ShownAsync();
+
+        Assert.Equal(PersonViewModel.MaxLibraryPages, LibraryReads.Count);
+        Assert.Equal(4, person.MoreTitles.Count);
     }
 
     [Fact]
@@ -384,8 +401,7 @@ public sealed class PersonMoreTitlesTests
         Assert.Null(Assert.Single(_source.Asked).TmdbId);
 
         _source.Titles = [Heat];
-        await AdvanceAsync(PersonViewModel.RefreshPollInterval);
-        await person.LoadingMoreTitles;
+        await ReadAfterRefreshAsync(person);
 
         Assert.Equal("An American actor.", person.Bio);
         Assert.Equal(["Heat"], person.MoreTitles.Select(card => card.Title));
@@ -403,8 +419,7 @@ public sealed class PersonMoreTitlesTests
         _source.Titles = [];
         var person = await ShownAsync();
 
-        await AdvanceAsync(PersonViewModel.RefreshPollInterval);
-        await person.LoadingMoreTitles;
+        await ReadAfterRefreshAsync(person);
 
         Assert.Equal("An American actor.", person.Bio);
         Assert.Single(_source.Asked);

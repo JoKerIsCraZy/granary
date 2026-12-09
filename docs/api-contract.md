@@ -1082,7 +1082,8 @@ sort `-added_at` (phone) / `title` (TV) (`silo-android/shared/.../apiv2/CatalogV
   not have, is Granary's own and reads them from TMDB with the user's own key ([16](#16-not-silos-api-tmdb-with-the-users-own-key)).
   For that row the library's titles are read once more, whole and without a `type`:
   `GET /api/v2/catalog?source=person&person_id=<id>&sort=-year&limit=200`, cursor-paged, at most 10 pages, without image
-  parameters; only each card's `type`, `tmdb_id`, `title` and `year` are used.
+  parameters; only each card's `type`, `tmdb_id`, `title` and `year` are used. A listing that has not ended after 10
+  pages leaves the row out.
 
 ### 7.6 Item detail: `GET /api/v2/catalog/items/{id}`
 

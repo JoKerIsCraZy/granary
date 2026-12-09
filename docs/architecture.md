@@ -1266,7 +1266,8 @@ Silo Server lists only the library's titles of a person, so the row has a source
 - **The row's read** (`PersonViewModel.MoreTitles.cs`), once per person shown and beside the filmography, in this order:
   a key is saved; the server takes the profile's requests (`RequestsFeature`, since a card opens the title's request
   page); the source's titles; then the library's titles of the person, read whole (docs/api-contract.md, 7.6a) to leave
-  them out. So an installation without a key sends nothing new to anyone, and with requests off TMDB is not asked.
+  them out (a listing that does not end within its 10 pages of 200 leaves the row out, since what was not read cannot be
+  left out). So an installation without a key sends nothing new to anyone, and with requests off TMDB is not asked.
   Library titles are told by `(type, tmdb_id)`; a library card without a `tmdb_id` (a server before 2026-11-06, or an
   unmatched item) by its name, compared as letters and digits in lower case against TMDB's title and original title,
   with a year at most one apart. That fallback misses a title the library names in another language than both, and

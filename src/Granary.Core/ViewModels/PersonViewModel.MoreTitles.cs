@@ -22,7 +22,10 @@ public sealed partial class PersonViewModel
     /// <summary>The type of the row's cards: a TMDB title that only opens its page, with no actions of its own.</summary>
     public const string MoreTitleCardType = "person_title";
 
-    /// <summary>The pages of the person's library titles read to leave them out of the row, 200 titles each.</summary>
+    /// <summary>
+    /// The pages of the person's library titles read to leave them out of the row, 200 titles each. A listing that does not
+    /// end within them leaves the row out: what was not read cannot be left out.
+    /// </summary>
     internal const int MaxLibraryPages = 10;
 
     private readonly IPersonTitleSource _moreSource;
@@ -88,7 +91,11 @@ public sealed partial class PersonViewModel
             {
                 return;
             }
-            _moreTitles = missing;
+            if (missing is null)
+            {
+                _logger.LogInformation("A person's library titles did not end within {Pages} pages: no row of titles outside the library", MaxLibraryPages);
+            }
+            _moreTitles = missing ?? [];
             _hasReadMoreTitles = true;
             ShowMoreTitles();
         }
@@ -146,8 +153,9 @@ public sealed partial class PersonViewModel
     }
 
     // The titles the library does not have. The library's are read whole, apart from the grid's pages, which hold one
-    // filter's first sixty: by TMDB id where the server names it on a card, else by name and year.
-    private async Task<IReadOnlyList<PersonTitle>> WithoutLibraryTitlesAsync(Uri server, string id, IReadOnlyList<PersonTitle> titles,
+    // filter's first sixty: by TMDB id where the server names it on a card, else by name and year. Null when the
+    // library's listing did not end within MaxLibraryPages: a row made from part of it could name titles the library has.
+    private async Task<IReadOnlyList<PersonTitle>?> WithoutLibraryTitlesAsync(Uri server, string id, IReadOnlyList<PersonTitle> titles,
         CancellationToken token)
     {
         var ids = new HashSet<(string MediaType, long TmdbId)>();
@@ -178,6 +186,10 @@ public sealed partial class PersonViewModel
             {
                 break;
             }
+        }
+        if (cursor is not null)
+        {
+            return null;
         }
         return [.. titles.Where(title => !ids.Contains((title.MediaType, title.TmdbId))
             && !HasName(names, title, title.Title) && !HasName(names, title, title.OriginalTitle))];
