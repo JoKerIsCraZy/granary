@@ -24,6 +24,9 @@ public sealed partial class ReadableFolder : IDisposable
     /// <summary>How long a run that left something to do waits before it tries again, also without a change.</summary>
     public static readonly TimeSpan RetryAfter = TimeSpan.FromMinutes(1);
 
+    /// <summary>The longest wait between tries: each one that still leaves something to do waits twice as long, up to this.</summary>
+    public static readonly TimeSpan MaxRetryAfter = TimeSpan.FromMinutes(15);
+
     private readonly DownloadStore _store;
     private readonly IDownloadPreferences _preferences;
     private readonly IHardLinks _links;
@@ -34,7 +37,9 @@ public sealed partial class ReadableFolder : IDisposable
     private Task _latest = Task.CompletedTask;
     private bool _queued;
     private bool _loaded;
+    private bool _disposed;
     private ITimer? _retry;
+    private TimeSpan _retryAfter = RetryAfter;
 
     // Only the runs use these, one at a time. The downloads that could not be linked are not tried again until the switch is
     // turned on again, or the next start: a drive without hard links would otherwise be tried at each change.
@@ -74,6 +79,10 @@ public sealed partial class ReadableFolder : IDisposable
     {
         lock (_gate)
         {
+            if (_disposed)
+            {
+                return Task.CompletedTask;
+            }
             // A run that has not started yet will see this change too.
             if (_queued)
             {
@@ -91,6 +100,7 @@ public sealed partial class ReadableFolder : IDisposable
         _preferences.Changed -= OnChanged;
         lock (_gate)
         {
+            _disposed = true;
             _retry?.Dispose();
             _retry = null;
         }
@@ -103,6 +113,10 @@ public sealed partial class ReadableFolder : IDisposable
         lock (_gate)
         {
             _queued = false;
+            if (_disposed)
+            {
+                return;
+            }
         }
         try
         {
@@ -122,8 +136,10 @@ public sealed partial class ReadableFolder : IDisposable
         }
         catch (Exception ex)
         {
-            // Never the downloads' to fail: the next change tries again.
+            // Never the downloads' to fail: the next run does it all again, after a change or a while.
             _logger.LogWarning("The Readable folder could not be brought up to date ({Failure})", DownloadLog.Failure(ex));
+            _seen = null;
+            TryAgainLater();
         }
     }
 
@@ -136,7 +152,6 @@ public sealed partial class ReadableFolder : IDisposable
         {
             return;
         }
-        _seen = seen;
         _unfinished = false;
         if (on && !_wasOn)
         {
@@ -152,19 +167,34 @@ public sealed partial class ReadableFolder : IDisposable
         var made = on ? Plan(downloads.Values) : [];
         if (made.Count > 0)
         {
-            // Listed before they are made: a link Granary made is never one it does not know of.
-            _ledger.Save();
+            // Listed before they are made: a link Granary made is never one it does not know of. A list that could not be
+            // written makes none.
+            if (!_ledger.Save())
+            {
+                made.ForEach(link => _ledger.Links.Remove(link));
+                made = [];
+                _unfinished = true;
+            }
             made = [.. made.Where(Make)];
         }
         bool foldersChanged = CleanFolders();
+        if ((removed > 0 || made.Count > 0 || foldersChanged) && !_ledger.Save())
+        {
+            _unfinished = true;
+        }
+        if (removed > 0 || made.Count > 0)
+        {
+            _logger.LogInformation("Readable folder: {Made} names made, {Removed} taken away", made.Count, removed);
+        }
+        // Only a run that did all it could counts as having seen the downloads.
+        _seen = seen;
         if (_unfinished)
         {
             TryAgainLater();
         }
-        if (removed > 0 || made.Count > 0 || foldersChanged)
+        else
         {
-            _ledger.Save();
-            _logger.LogInformation("Readable folder: {Made} names made, {Removed} taken away", made.Count, removed);
+            _retryAfter = RetryAfter;
         }
     }
 
@@ -229,6 +259,11 @@ public sealed partial class ReadableFolder : IDisposable
         int error;
         try
         {
+            // The download's own file there already: a link Granary made before its list was lost, taken back.
+            if (File.Exists(link.Path) && _links.IdentityOf(link.Path) == link.Identity)
+            {
+                return true;
+            }
             if (_links.TryCreate(link.Path, link.Media, out error))
             {
                 return true;
@@ -246,13 +281,18 @@ public sealed partial class ReadableFolder : IDisposable
         return false;
     }
 
-    // One run after RetryAfter, also without a change; a later one replaces an earlier one.
+    // One run after a while, also without a change; a later one replaces an earlier one, and each waits longer.
     private void TryAgainLater()
     {
         lock (_gate)
         {
+            if (_disposed)
+            {
+                return;
+            }
             _retry?.Dispose();
-            _retry = _time.CreateTimer(_ => _ = SyncAsync(), null, RetryAfter, Timeout.InfiniteTimeSpan);
+            _retry = _time.CreateTimer(_ => _ = SyncAsync(), null, _retryAfter, Timeout.InfiniteTimeSpan);
+            _retryAfter = TimeSpan.FromTicks(Math.Min(_retryAfter.Ticks * 2, MaxRetryAfter.Ticks));
         }
     }
 

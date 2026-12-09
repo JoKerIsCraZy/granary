@@ -52,7 +52,7 @@ public sealed partial class ReadableFolder
                 return null;
             }
         }
-        if (FreeName(folder, name, Path.GetExtension(media)) is not { } path || _links.IdentityOf(media) is not { } identity)
+        if (_links.IdentityOf(media) is not { } identity || FreeName(folder, name, Path.GetExtension(media), identity) is not { } path)
         {
             return null;
         }
@@ -85,13 +85,18 @@ public sealed partial class ReadableFolder
         }
     }
 
-    // The first name in folder that no link and no file or folder has: the name, then (2), (3) and on.
-    private string? FreeName(string folder, string name, string extension)
+    // The first name in folder that no listed link and no file or folder has: the name, then (2), (3) and on. A name that
+    // holds the download's own file already (its link, from before a list that was lost) is that one.
+    private string? FreeName(string folder, string name, string extension, string identity)
     {
         for (int number = 1; number <= MaxNumber; number++)
         {
             string path = Path.Combine(folder, (number == 1 ? name : ReadableNaming.Numbered(name, number)) + extension);
-            if (!_ledger.Links.Any(link => SamePath(link.Path, path)) && !File.Exists(path) && !Directory.Exists(path))
+            if (_ledger.Links.Any(link => SamePath(link.Path, path)) || Directory.Exists(path))
+            {
+                continue;
+            }
+            if (!File.Exists(path) || (!File.GetAttributes(path).HasFlag(FileAttributes.ReparsePoint) && _links.IdentityOf(path) == identity))
             {
                 return path;
             }
@@ -218,17 +223,19 @@ public sealed partial class ReadableFolder
         }
     }
 
-    // The Readable folder a folder Granary made is, or is in; null for one outside any, which is never deleted.
+    // The Readable folder a folder Granary made is, or is in: the outermost folder of that name on its way, so a series
+    // named Readable does not cut the look for junctions short. Null for one outside any, which is never deleted.
     private static string? ReadableOf(string folder)
     {
+        string? readable = null;
         for (string? current = folder; current is not null; current = Path.GetDirectoryName(current))
         {
             if (string.Equals(Path.GetFileName(current), ReadableNaming.Folder, StringComparison.OrdinalIgnoreCase))
             {
-                return current;
+                readable = current;
             }
         }
-        return null;
+        return readable;
     }
 
     // The downloads folder a media file is in, five folders up; null for a path not that deep.

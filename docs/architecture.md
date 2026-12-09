@@ -1697,7 +1697,9 @@ downloads folder each download is in:
 - **When.** One run at a time on the thread pool compares the store's downloads with what it made, after each change of
   the downloads or the settings, once the store has read the disk. A change that leaves every download's state, media
   file and missing marks as they were (progress, a position) reads no disk. A run that left something to do (a link a
-  player holds open, a media file not there yet, a list that could not be read) runs again after a minute. A download is linked once it can play
+  player holds open, a media file not there yet, a list that could not be read or written) runs again after a minute,
+  then after twice as long each time up to 15 minutes. Only a run that did all it could counts as having seen the
+  downloads. A download is linked once it can play
   (`StoredDownload.CanPlay`). Its link goes when it is deleted (also by a sign-out), when it is downloaded again (it leaves
   Completed first, and a link would otherwise keep the old file's bytes) or when its media file was deleted by hand. A
   download on a drive that is away keeps its link. Turning the switch off takes every link away.
@@ -1707,7 +1709,8 @@ downloads folder each download is in:
   at `Readable` itself, makes nothing there either), and a folder only once it is empty. A file someone else put at a name
   stays; one a player holds open is tried again later. Only a folder in a `Readable` folder is ever deleted, never one
   reached through a junction. A list that cannot be read is read again later rather than started over, as every link
-  it names would be lost; one that is no list is kept aside as `readable-names.json.bad`.
+  it names would be lost; one that is no list is kept aside as `readable-names.json.bad`. A name that already holds the
+  download's own file (its link from before such a list) is taken back rather than made again with ` (2)`.
 - **Names** (`ReadableNaming`). A colon becomes a dash, as do `/ \ |`; `"` becomes `'`; `? * < >` and control
   characters go; spaces are collapsed, trailing dots and spaces trimmed, a device name gets a leading `_`, and a title is
   cut to 100 characters between two characters, `Untitled` when nothing is left. A film is `Title (Year)`, the year from

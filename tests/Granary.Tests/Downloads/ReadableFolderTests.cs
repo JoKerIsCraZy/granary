@@ -429,6 +429,45 @@ public sealed class ReadableFolderTests : IDisposable
     }
 
     [Fact]
+    public async Task AfterAListKeptAside_ItsOwnLinksAreTakenBackInsteadOfMadeTwice()
+    {
+        await AddAsync(Movie(), year: 1995);
+        Started();
+        await TurnOnAsync();
+        _folder!.Dispose();
+        await File.WriteAllTextAsync(LedgerPath, "{ not json", Token);
+
+        Started();
+        await _store.UpdateAsync(Scope7, "dl_m", r => r with { ResumeMs = 5 }, Token);
+        await SyncAsync();
+
+        Assert.Equal([Path.Combine("Movies", "Heat (1995).mkv")], ReadableFiles());
+        await _preferences.SetReadableNamesAsync(false);
+        await SyncAsync();
+        Assert.Empty(ReadableFiles());
+    }
+
+    [Fact]
+    public async Task OnceDisposed_NoRetryRuns()
+    {
+        await AddAsync(Movie(), year: 1995);
+        Started();
+        await TurnOnAsync();
+        string link = Path.Combine(Readable, "Movies", "Heat (1995).mkv");
+        using (new FileStream(link, FileMode.Open, FileAccess.Read, FileShare.Read))
+        {
+            await _store.RemoveAsync(Scope7, "dl_m", queueServerDelete: false, Token);
+            await SyncAsync();
+            _folder!.Dispose();
+        }
+
+        _time.Advance(ReadableFolder.RetryAfter);
+        await _folder.SyncAsync();
+
+        Assert.True(File.Exists(link));
+    }
+
+    [Fact]
     public async Task AFolderOutsideAReadableFolder_IsNeverDeleted_WhateverTheListSays()
     {
         string outside = Path.Combine(_directory, "empty");

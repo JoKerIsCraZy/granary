@@ -61,7 +61,9 @@ internal sealed class ReadableLedger(string path, ILogger logger)
     {
         try
         {
-            File.Move(path, path + ".bad", overwrite: true);
+            // An earlier one kept aside stays as it is.
+            string aside = File.Exists(path + ".bad") ? $"{path}.{Guid.NewGuid():N}.bad" : path + ".bad";
+            File.Move(path, aside);
             return true;
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
@@ -71,18 +73,21 @@ internal sealed class ReadableLedger(string path, ILogger logger)
         }
     }
 
-    public void Save()
+    /// <summary>Writes the list; false when it could not be.</summary>
+    public bool Save()
     {
         try
         {
             Directory.CreateDirectory(System.IO.Path.GetDirectoryName(path)!);
             byte[] json = JsonSerializer.SerializeToUtf8Bytes(new ReadableLedgerFile(Links, Folders), ReadableLedgerJsonContext.Default.ReadableLedgerFile);
             SafeFile.WriteWhole(path, temp => File.WriteAllBytes(temp, json));
+            return true;
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
             // The list holds for this run, and is written again with the next change.
             logger.LogWarning("The list of names in the Readable folder could not be saved ({Failure})", DownloadLog.Failure(ex));
+            return false;
         }
     }
 
