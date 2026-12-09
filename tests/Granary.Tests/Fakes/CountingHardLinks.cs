@@ -14,6 +14,7 @@ internal sealed class CountingHardLinks : IHardLinks
 
     private readonly WindowsHardLinks _windows = new();
     private int _creates;
+    private int _identityReads;
 
     /// <summary>Every link fails, as on a FAT32 drive.</summary>
     public bool Refuses { get; set; }
@@ -26,6 +27,12 @@ internal sealed class CountingHardLinks : IHardLinks
 
     /// <summary>No file's identity can be read, as on FAT32 and exFAT, which have none.</summary>
     public bool NoIdentities { get; set; }
+
+    /// <summary>The next identity asked for cannot be read, once, as of a file that went that moment.</summary>
+    public bool NoNextIdentity { get; set; }
+
+    /// <summary>How often an identity was asked for.</summary>
+    public int IdentityReads => Volatile.Read(ref _identityReads);
 
     public int Creates => Volatile.Read(ref _creates);
 
@@ -51,7 +58,16 @@ internal sealed class CountingHardLinks : IHardLinks
         return _windows.TryCreate(link, target, out error);
     }
 
-    public string? IdentityOf(string path) => NoIdentities ? null : _windows.IdentityOf(path);
+    public string? IdentityOf(string path)
+    {
+        Interlocked.Increment(ref _identityReads);
+        if (NoNextIdentity)
+        {
+            NoNextIdentity = false;
+            return null;
+        }
+        return NoIdentities ? null : _windows.IdentityOf(path);
+    }
 
     public LinkRemoval TryRemove(string path, string identity, bool evenTheLastName) => _windows.TryRemove(path, identity, evenTheLastName);
 }

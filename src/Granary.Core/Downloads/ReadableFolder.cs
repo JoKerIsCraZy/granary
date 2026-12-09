@@ -203,7 +203,7 @@ public sealed partial class ReadableFolder : IDisposable
         {
             _logger.LogInformation("Readable folder: {Made} names made, {Removed} taken away", made.Count, removed);
         }
-        // Only a run that did all it could counts as having seen the downloads.
+        // What this run saw; what it left to do waits for the retry.
         _seen = seen;
         if (_unfinished)
         {
@@ -215,19 +215,29 @@ public sealed partial class ReadableFolder : IDisposable
         }
     }
 
-    // The links whose download is gone, not finished, downloaded again (a new file or revision) or without its media file;
-    // all of them with the switch off. A link of a download that keeps it but is no longer there (deleted by hand, or listed
-    // just before Granary closed) leaves the list to be made again; a download whose drive is away keeps its link.
+    // The links whose download is gone, not finished or downloaded again (a new file or revision); all of them with the
+    // switch off. A link of a download that keeps it but is no longer there (deleted by hand, or listed just before Granary
+    // closed) leaves the list to be made again; a download whose drive is away keeps its link.
     private int TakeAwayOld(bool on, Dictionary<(DownloadScope, string), StoredDownload> downloads)
     {
         int removed = 0;
         foreach (var link in _ledger.Links.ToList())
         {
             downloads.TryGetValue((link.Scope, link.DownloadId), out var download);
-            // Still the finished download the link was made for. Its media file gone then means deleted by hand, and the
-            // link is the only copy left: that one is never deleted, only no longer listed.
+            // Still the finished download the link was made for, or one whose own folder is missing.
             bool stillIts = download is { Record.State: DownloadState.Completed } && SamePath(download.MediaPath, link.Media)
                 && download.Record.Revision == link.Revision;
+            bool keepsItsCopy = download is not null && (stillIts || download.FilesMissing);
+            // Granary deletes a media file only with its download or to download it again, and neither is so here: it was
+            // deleted by hand, as two names of one file look like a file kept twice. The link is the copy that is left,
+            // also when the file only went into the Recycle Bin and so still has a name there. Never deleted then, only no
+            // longer listed: it is the user's own file from now on.
+            if (keepsItsCopy && !IsAway(link.Media) && IsThere(link.Media) == false && IsThere(link.Path) == true)
+            {
+                _ledger.Links.Remove(link);
+                _dirty = true;
+                continue;
+            }
             if (on && download is not null && (download.FilesMissing || (download.CanPlay && stillIts)))
             {
                 if (IsThere(link.Path) != false || IsAway(link.Path))
@@ -238,7 +248,7 @@ public sealed partial class ReadableFolder : IDisposable
                 _dirty = true;
                 continue;
             }
-            if (TakeAway(link, evenTheLastName: !stillIts))
+            if (TakeAway(link, evenTheLastName: !keepsItsCopy))
             {
                 _ledger.Links.Remove(link);
                 _dirty = true;
@@ -271,9 +281,15 @@ public sealed partial class ReadableFolder : IDisposable
                 _unfinished = true;
                 continue;
             }
-            // Before any folder is made: a drive that tells no file apart (FAT32, exFAT) has no hard links either.
+            // Before any folder is made: a drive that tells no file apart (FAT32, exFAT) has no hard links either. One that
+            // tells its folders apart does: the file went that moment, and is tried again later.
             if (_links.IdentityOf(download.MediaPath!) is not { } identity)
             {
+                if (_links.IdentityOf(download.Folder) is not null)
+                {
+                    _unfinished = true;
+                    continue;
+                }
                 _failed.Add((download.Record.Scope, download.Record.DownloadId, download.MediaPath!));
                 if (!_saidNoLinks)
                 {

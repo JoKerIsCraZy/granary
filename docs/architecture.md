@@ -1752,11 +1752,14 @@ downloads folder each download is in:
   otherwise keep the old file's bytes). A listed link that is no longer there (deleted by hand, or listed just before
   Granary closed) is made again at the next change or start. A download on a drive that is away keeps its link. Turning
   the switch off takes every link away.
-- **Never the only copy.** Two names of one file look like a file kept twice in File Explorer. When the media file of a
-  download that is still there was deleted by hand, its link is the file's last name: it stays, with the switch on or
-  off, and is no longer listed, so it is the user's own file from then on (`IHardLinks.TryRemove` without
-  `evenTheLastName` reads the file's number of names from the handle it deletes through). Only a download that was
-  deleted or downloaded again takes its last name along.
+- **Never the only copy.** Two names of one file look like a file kept twice in File Explorer. Granary deletes a media
+  file only with its download or to download it again; when the media file of a download that is still there is gone
+  otherwise, it was deleted by hand, and its link is the copy that is left. That link is never deleted, with the switch
+  on or off: it is no longer listed, so it is the user's own file from then on, also when the download's row is deleted
+  later. The same holds when the download's whole folder was deleted by hand. It does not hang on the file's number of
+  names: File Explorer's Delete moves a file into the drive's Recycle Bin, where it keeps a name. As a second guard,
+  `IHardLinks.TryRemove` without `evenTheLastName` reads the number of names from the handle it deletes through and leaves
+  a last one. Only a download that was deleted or downloaded again takes its last name along.
 - **Only its own.** Two things are ever deleted, and nothing else:
   - *A link.* `readable-names.json` in the data folder lists every link made, with the media file's identity (volume
     serial number and file id) and the download's revision then; a link is listed before it is made, and only full paths
