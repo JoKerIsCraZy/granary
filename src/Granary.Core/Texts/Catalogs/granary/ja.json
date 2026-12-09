@@ -566,7 +566,7 @@
   "granary.settings.downloads.notify": "ダウンロード完了時に通知",
   "granary.settings.downloads.notifyDescription": "ダウンロードが完了または失敗したときに短いメッセージを表示します。Granaryのウィンドウ内に、またはGranaryがバックグラウンドにあるときはWindowsの通知として表示されます。",
   "granary.settings.downloads.readableNames": "読みやすいファイル名",
-  "granary.settings.downloads.readableNamesDescription": "完了した各ダウンロードを、ダウンロードフォルダー内の「Readable」フォルダーにもタイトル名で表示し、他のプレーヤーで使えるようにします。追加の容量は使いません。",
+  "granary.settings.downloads.readableNamesDescription": "完了した各ダウンロードを、ダウンロードフォルダー内の「Readable」フォルダーにもタイトル名で表示し、他のプレーヤーで使えるようにします。追加の容量は使いません。NTFSドライブが必要です。",
   "granary.settings.downloads.monitoringDefaults": "監視のデフォルト",
   "granary.settings.downloads.monitoringDefaultsDescription": "新しく監視するシリーズの初期設定です。シリーズごとに設定は保持されます。",
   "granary.settings.downloads.deleteWatched": "視聴後に削除",

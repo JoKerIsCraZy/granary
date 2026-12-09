@@ -51,6 +51,9 @@ public sealed partial class ReadableFolder : IDisposable
     private List<Seen>? _seen;
     private bool _unfinished;
 
+    // The list changed since it was last written.
+    private bool _dirty;
+
     public ReadableFolder(DownloadStore store, IDownloadPreferences preferences, IHardLinks links, string ledgerPath, ILogger<ReadableFolder> logger,
         TimeProvider? time = null)
     {
@@ -147,8 +150,8 @@ public sealed partial class ReadableFolder : IDisposable
     {
         bool on = _preferences.ReadableNames;
         var all = _store.All;
-        List<Seen> seen = [new(null, on.ToString(), DownloadState.Completed, null, false, false), .. all.Select(Seen.Of)];
-        if (!_unfinished && _seen is not null && _seen.SequenceEqual(seen))
+        List<Seen> seen = [new(null, on.ToString(), DownloadState.Completed, null, 0, false, false), .. all.Select(Seen.Of)];
+        if (!_unfinished && !_dirty && _seen is not null && _seen.SequenceEqual(seen))
         {
             return;
         }
@@ -177,10 +180,12 @@ public sealed partial class ReadableFolder : IDisposable
             }
             made = [.. made.Where(Make)];
         }
-        bool foldersChanged = CleanFolders();
-        if ((removed > 0 || made.Count > 0 || foldersChanged) && !_ledger.Save())
+        CleanFolders();
+        // A list that could not be written stays to be written: the next run writes it, even when it finds nothing new.
+        if (_dirty)
         {
-            _unfinished = true;
+            _dirty = !_ledger.Save();
+            _unfinished |= _dirty;
         }
         if (removed > 0 || made.Count > 0)
         {
@@ -198,21 +203,30 @@ public sealed partial class ReadableFolder : IDisposable
         }
     }
 
-    // The links whose download is gone, not finished, downloaded again or without its media file; all of them with the switch
-    // off. A download whose drive is away keeps its link.
+    // The links whose download is gone, not finished, downloaded again (a new file or revision) or without its media file;
+    // all of them with the switch off. A link of a download that keeps it but is no longer there (deleted by hand, or listed
+    // just before Granary closed) leaves the list to be made again; a download whose drive is away keeps its link.
     private int TakeAwayOld(bool on, Dictionary<(DownloadScope, string), StoredDownload> downloads)
     {
         int removed = 0;
         foreach (var link in _ledger.Links.ToList())
         {
             if (on && downloads.TryGetValue((link.Scope, link.DownloadId), out var download)
-                && (download.FilesMissing || (download.CanPlay && SamePath(download.MediaPath, link.Media))))
+                && (download.FilesMissing
+                    || (download.CanPlay && SamePath(download.MediaPath, link.Media) && download.Record.Revision == link.Revision)))
             {
+                if (IsThere(link.Path) != false || IsAway(link.Path))
+                {
+                    continue;
+                }
+                _ledger.Links.Remove(link);
+                _dirty = true;
                 continue;
             }
             if (TakeAway(link))
             {
                 _ledger.Links.Remove(link);
+                _dirty = true;
                 removed++;
             }
             else
@@ -235,7 +249,7 @@ public sealed partial class ReadableFolder : IDisposable
             {
                 continue;
             }
-            // A file not there yet, or deleted by hand before the store saw it, is tried again with the next change.
+            // A file not there yet, or deleted by hand before the store saw it, is tried again later.
             if (!File.Exists(download.MediaPath))
             {
                 _unfinished = true;
@@ -244,11 +258,13 @@ public sealed partial class ReadableFolder : IDisposable
             if (PlanFor(download) is { } link)
             {
                 _ledger.Links.Add(link);
+                _dirty = true;
                 planned.Add(link);
             }
             else
             {
-                _failed.Add((download.Record.Scope, download.Record.DownloadId, download.MediaPath!));
+                // A folder that could not be made or a file that could not be read now: tried again later.
+                _unfinished = true;
             }
         }
         return planned;
@@ -266,6 +282,11 @@ public sealed partial class ReadableFolder : IDisposable
             }
             if (_links.TryCreate(link.Path, link.Media, out error))
             {
+                // The file the link names now, in case the media file was replaced in between.
+                if (_links.IdentityOf(link.Path) is { } made && made != link.Identity)
+                {
+                    _ledger.Links[_ledger.Links.IndexOf(link)] = link with { Identity = made };
+                }
                 return true;
             }
         }
@@ -275,11 +296,23 @@ public sealed partial class ReadableFolder : IDisposable
             error = ex.HResult;
         }
         _ledger.Links.Remove(link);
-        _failed.Add((link.Scope, link.DownloadId, link.Media));
-        // Error 1 (ERROR_INVALID_FUNCTION) is a file system without hard links, 17 another drive, 5 no access.
-        _logger.LogWarning("A download could not be linked in the Readable folder (error {Error}); it stays in its own folder", error);
+        _dirty = true;
+        if (NoHardLinksHere(error))
+        {
+            _failed.Add((link.Scope, link.DownloadId, link.Media));
+            _logger.LogWarning("A download could not be linked in the Readable folder (error {Error}); it stays in its own folder", error);
+        }
+        else
+        {
+            _unfinished = true;
+            _logger.LogWarning("A download could not be linked in the Readable folder yet (error {Error}); it is tried again later", error);
+        }
         return false;
     }
+
+    // Errors that say this drive takes no such link, so trying again changes nothing until the switch is turned on again:
+    // ERROR_INVALID_FUNCTION (FAT32, exFAT), ERROR_NOT_SAME_DEVICE, ERROR_NOT_SUPPORTED, ERROR_TOO_MANY_LINKS.
+    private static bool NoHardLinksHere(int error) => error is 1 or 17 or 50 or 1142;
 
     // One run after a while, also without a change; a later one replaces an earlier one, and each waits longer.
     private void TryAgainLater()
@@ -299,9 +332,10 @@ public sealed partial class ReadableFolder : IDisposable
     private static bool SamePath(string? a, string? b) => string.Equals(a, b, StringComparison.OrdinalIgnoreCase);
 
     // A download as far as its name in the Readable folder goes.
-    private sealed record Seen(DownloadScope? Scope, string Id, DownloadState State, string? Media, bool FilesMissing, bool MediaMissing)
+    private sealed record Seen(DownloadScope? Scope, string Id, DownloadState State, string? Media, long Revision, bool FilesMissing,
+        bool MediaMissing)
     {
         public static Seen Of(StoredDownload d) =>
-            new(d.Record.Scope, d.Record.DownloadId, d.Record.State, d.MediaPath, d.FilesMissing, d.MediaMissing);
+            new(d.Record.Scope, d.Record.DownloadId, d.Record.State, d.MediaPath, d.Record.Revision, d.FilesMissing, d.MediaMissing);
     }
 }

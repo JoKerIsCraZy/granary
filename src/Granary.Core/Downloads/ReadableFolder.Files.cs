@@ -6,8 +6,8 @@ namespace Granary.Core.Downloads;
 // The files and folders of the Readable folder: where a download's name goes, and what may be taken away.
 public sealed partial class ReadableFolder
 {
-    // A name that is taken gets (2), (3) and so on, up to this.
-    private const int MaxNumber = 99;
+    // A name that is taken gets (2), (3) and so on; past this many, something is wrong, and the download gets none.
+    private const int MaxNumber = 10_000;
 
     // A download's folder is <root>\<server>\acct-<account>\<profile>\<download>\, its media file in it (DownloadPaths.Folder).
     private const int FoldersAboveMedia = 5;
@@ -28,7 +28,11 @@ public sealed partial class ReadableFolder
         if (record.SeriesId is not null)
         {
             name = ReadableNaming.Episode(record.SeasonNumber, record.EpisodeNumber, record.Title);
-            folders = [ReadableNaming.Series, SeriesFolder(readable, record)];
+            if (SeriesFolder(readable, record) is not { } seriesFolder)
+            {
+                return null;
+            }
+            folders = [ReadableNaming.Series, seriesFolder];
             if (record.SeasonNumber is { } season)
             {
                 folders.Add(ReadableNaming.Season(season));
@@ -52,17 +56,24 @@ public sealed partial class ReadableFolder
                 return null;
             }
         }
-        if (_links.IdentityOf(media) is not { } identity || FreeName(folder, name, Path.GetExtension(media), identity) is not { } path)
+        if (_links.IdentityOf(media) is not { } identity)
         {
+            _logger.LogWarning("A downloaded file's identity could not be read; its name in the Readable folder is tried again later");
+            return null;
+        }
+        if (FreeName(folder, name, Path.GetExtension(media), identity) is not { } path)
+        {
+            _logger.LogWarning("No free name was found for a download in the Readable folder");
             return null;
         }
         return new ReadableLink(record.Scope.ServerEntryId, record.Scope.AccountId, record.Scope.ProfileId, record.DownloadId, path, media,
-            identity, record.SeriesId);
+            identity, record.SeriesId, record.Revision);
     }
 
     // The series' folder: the one its episodes already have in this Readable folder, or its title; (2) and on when another
-    // series of the same title has that. An episode's year is the episode's own, so a series' folder is not told apart by it.
-    private string SeriesFolder(string readable, DownloadRecord record)
+    // series of the same title has that, or a file or folder Granary did not make is there. An episode's year is the
+    // episode's own, so a series' folder is not told apart by it.
+    private string? SeriesFolder(string readable, DownloadRecord record)
     {
         string series = Path.Combine(readable, ReadableNaming.Series);
         foreach (var link in _ledger.Links)
@@ -73,16 +84,19 @@ public sealed partial class ReadableFolder
             }
         }
         string title = ReadableNaming.Clean(record.SeriesTitle ?? record.Title);
-        for (int number = 1; ; number++)
+        for (int number = 1; number <= MaxNumber; number++)
         {
             string candidate = number == 1 ? title : ReadableNaming.Numbered(title, number);
+            string path = Path.Combine(series, candidate);
             bool taken = _ledger.Links.Any(link => (link.ServerEntryId != record.Scope.ServerEntryId || link.SeriesId != record.SeriesId)
-                && string.Equals(FolderUnder(series, link.Path), candidate, StringComparison.OrdinalIgnoreCase));
-            if (!taken || number == MaxNumber)
+                    && string.Equals(FolderUnder(series, link.Path), candidate, StringComparison.OrdinalIgnoreCase))
+                || (Path.Exists(path) && !_ledger.Folders.Contains(path, StringComparer.OrdinalIgnoreCase));
+            if (!taken)
             {
                 return candidate;
             }
         }
+        return null;
     }
 
     // The first name in folder that no listed link and no file or folder has: the name, then (2), (3) and on. A name that
@@ -118,11 +132,13 @@ public sealed partial class ReadableFolder
             {
                 return false;
             }
-            Directory.CreateDirectory(folder);
+            // Listed before it is made, so it is never one Granary made and does not know of.
             if (!_ledger.Folders.Contains(folder, StringComparer.OrdinalIgnoreCase))
             {
                 _ledger.Folders.Add(folder);
+                _dirty = true;
             }
+            Directory.CreateDirectory(folder);
             return true;
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
@@ -145,12 +161,17 @@ public sealed partial class ReadableFolder
                 _logger.LogInformation("A listed name is not in a Readable folder; it is left as it is");
                 return true;
             }
-            if (!Directory.Exists(Path.GetDirectoryName(readable)))
+            if (IsAway(link.Path))
             {
-                // Its drive is away: the link stays listed until it is back. A downloads folder that is gone took it along.
-                return Path.GetPathRoot(readable) is { Length: > 0 } drive && Directory.Exists(drive);
+                // Its drive is away: the link stays listed until it is back.
+                return false;
             }
-            if (!File.Exists(link.Path) || PassesReparsePoint(readable, link.Path))
+            // Gone (a downloads folder that is gone took it along), or not to be told now: then it stays listed.
+            if (IsThere(link.Path) is not { } there)
+            {
+                return false;
+            }
+            if (!there || PassesReparsePoint(readable, link.Path))
             {
                 return true;
             }
@@ -173,41 +194,64 @@ public sealed partial class ReadableFolder
     }
 
     // Every empty folder Granary made, deepest first; one that went, or is reached through a junction, is no longer listed.
-    // True when the list changed.
-    private bool CleanFolders()
+    // One that cannot be looked at or deleted now stays listed, and is tried again later.
+    private void CleanFolders()
     {
-        bool changed = false;
         foreach (string folder in _ledger.Folders.OrderByDescending(f => f.Length).ToList())
         {
             try
             {
                 string? readable = ReadableOf(folder);
-                if (readable is not null && !Directory.Exists(folder))
+                if (readable is not null && IsAway(folder))
                 {
-                    // A drive that is away keeps its folders listed.
-                    if (Path.GetPathRoot(folder) is { Length: > 0 } drive && !Directory.Exists(drive))
-                    {
-                        continue;
-                    }
+                    continue;
                 }
-                else if (readable is not null && !PassesReparsePoint(readable, folder))
+                if (readable is not null && Directory.Exists(folder) && !PassesReparsePoint(readable, folder))
                 {
                     if (Directory.EnumerateFileSystemEntries(folder).Any())
                     {
+                        // Granary's links, or someone's own files: it stays.
                         continue;
                     }
                     Directory.Delete(folder, recursive: false);
                 }
+                else if (readable is not null && IsThere(folder) is null)
+                {
+                    _unfinished = true;
+                    continue;
+                }
                 _ledger.Folders.Remove(folder);
-                changed = true;
+                _dirty = true;
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
-                // Something is in it now, or holds it: it stays listed, and goes once it is empty.
+                // Something holds it, or it cannot be looked at now: it stays listed, and is tried again later.
+                _unfinished = true;
             }
         }
-        return changed;
     }
+
+    // Whether something is at path: true, false when nothing is (Windows says not found), null when it cannot be told, as
+    // when access is denied. File.Exists says false for both.
+    private static bool? IsThere(string path)
+    {
+        try
+        {
+            File.GetAttributes(path);
+            return true;
+        }
+        catch (Exception ex) when (ex is FileNotFoundException or DirectoryNotFoundException)
+        {
+            return false;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            return null;
+        }
+    }
+
+    // The drive of path is not there, as one that is not plugged in.
+    private static bool IsAway(string path) => Path.GetPathRoot(path) is not { Length: > 0 } drive || !Directory.Exists(drive);
 
     // The film's year, as its manifest beside the media says it; null when it does not.
     private int? YearOf(StoredDownload download)

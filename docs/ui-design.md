@@ -1921,7 +1921,7 @@ entry is chosen, and a controller's bumpers, which go from the chosen entry, do 
   own ("A short message when a download finishes or fails: in Granary's window, or as a Windows notification while
   Granary is in the background."): off, neither the notice nor the notification comes (Downloads outside their page,
   Layout above). Readable file names, a switch, off by default, Granary's own ("Each finished download also shows under
-  its title in a folder named Readable in the downloads folder, for other players. Takes no extra space."): on, each
+  its title in a folder named Readable in the downloads folder, for other players. Takes no extra space; needs an NTFS drive."): on, each
   finished download gets a hard link under its title in `Readable` (docs/architecture.md, "The Readable folder"); off,
   they go again. Then Monitoring defaults, the Apple app's section ("What a new monitored series starts with. Each one
   keeps its own.", Granary's words): Delete after watching, a switch, off by default; and the storage limit, the Apple

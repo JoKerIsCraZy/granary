@@ -566,7 +566,7 @@
   "granary.settings.downloads.notify": "下载完成时通知",
   "granary.settings.downloads.notifyDescription": "下载完成或失败时显示一条简短消息：在Granary窗口中显示，或在Granary处于后台时以Windows通知显示。",
   "granary.settings.downloads.readableNames": "易读的文件名",
-  "granary.settings.downloads.readableNamesDescription": "每个已完成的下载还会以其标题显示在下载文件夹中名为 Readable 的文件夹里，供其他播放器使用。不占用额外空间。",
+  "granary.settings.downloads.readableNamesDescription": "每个已完成的下载还会以其标题显示在下载文件夹中名为 Readable 的文件夹里，供其他播放器使用。不占用额外空间；需要 NTFS 驱动器。",
   "granary.settings.downloads.monitoringDefaults": "监控默认设置",
   "granary.settings.downloads.monitoringDefaultsDescription": "新监控剧集的初始设置。每部剧集各自保留自己的设置。",
   "granary.settings.downloads.deleteWatched": "看完后删除",

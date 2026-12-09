@@ -6,12 +6,12 @@ using Microsoft.Extensions.Logging;
 namespace Granary.Core.Downloads;
 
 /// <summary>
-/// A name Granary made in the Readable folder: the download it is for, the link, the media file it names and that file's
-/// identity (<see cref="IHardLinks.IdentityOf"/>) when it was made. A link is taken away only while the file there still has
+/// A name Granary made in the Readable folder: the download it is for, the link, the media file it names, that file's
+/// identity (<see cref="IHardLinks.IdentityOf"/>) when it was made, and the download's revision then. A link is taken away only while the file there still has
 /// that identity, so a file someone else put at the name stays.
 /// </summary>
 internal sealed record ReadableLink(string ServerEntryId, string AccountId, string ProfileId, string DownloadId, string Path, string Media,
-    string Identity, string? SeriesId)
+    string Identity, string? SeriesId, long Revision)
 {
     [JsonIgnore]
     public DownloadScope Scope => new(ServerEntryId, AccountId, ProfileId);
@@ -35,13 +35,14 @@ internal sealed class ReadableLedger(string path, ILogger logger)
         Folders.Clear();
         try
         {
-            if (!File.Exists(path))
-            {
-                return true;
-            }
+            // Read straight away: File.Exists says false also for a file it may not look at, which is not an empty list.
             var file = JsonSerializer.Deserialize(File.ReadAllBytes(path), ReadableLedgerJsonContext.Default.ReadableLedgerFile);
             Links.AddRange(file?.Links?.Where(IsWhole) ?? []);
             Folders.AddRange(file?.Folders?.Where(IsReadableFolder) ?? []);
+            return true;
+        }
+        catch (Exception ex) when (ex is FileNotFoundException or DirectoryNotFoundException)
+        {
             return true;
         }
         catch (JsonException ex)
@@ -93,13 +94,26 @@ internal sealed class ReadableLedger(string path, ILogger logger)
 
     // A folder from the file is used only when it is a full path in a Readable folder: no other folder is ever deleted.
     private static bool IsReadableFolder(string? folder) =>
-        !string.IsNullOrEmpty(folder) && System.IO.Path.IsPathFullyQualified(folder)
-        && folder.Split(System.IO.Path.DirectorySeparatorChar).Contains(ReadableNaming.Folder, StringComparer.OrdinalIgnoreCase);
+        IsNormal(folder) && folder!.Split(System.IO.Path.DirectorySeparatorChar).Contains(ReadableNaming.Folder, StringComparer.OrdinalIgnoreCase);
+
+    // A full path as Granary writes them, with no "..": anything else could name a folder outside the one it seems to.
+    private static bool IsNormal(string? path)
+    {
+        try
+        {
+            return !string.IsNullOrEmpty(path) && System.IO.Path.IsPathFullyQualified(path)
+                && string.Equals(System.IO.Path.GetFullPath(path), path, StringComparison.Ordinal);
+        }
+        catch (Exception ex) when (ex is ArgumentException or NotSupportedException or PathTooLongException)
+        {
+            return false;
+        }
+    }
 
     // A link from the file is used only with all it needs, and full paths: anything else is never touched.
     private static bool IsWhole(ReadableLink? link) =>
         link is { ServerEntryId.Length: > 0, AccountId.Length: > 0, ProfileId.Length: > 0, DownloadId.Length: > 0, Identity.Length: > 0 }
-        && System.IO.Path.IsPathFullyQualified(link.Path) && System.IO.Path.IsPathFullyQualified(link.Media);
+        && IsNormal(link.Path) && IsNormal(link.Media);
 }
 
 /// <summary><c>readable-names.json</c>.</summary>

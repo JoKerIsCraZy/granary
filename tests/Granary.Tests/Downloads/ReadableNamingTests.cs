@@ -34,6 +34,8 @@ public sealed class ReadableNamingTests
     [InlineData("nul", "_nul")]
     [InlineData("Com1.Part", "_Com1.Part")]
     [InlineData("Console", "Console")]
+    [InlineData("COM\u00B9", "_COM\u00B9")]
+    [InlineData("CONIN$", "_CONIN$")]
     public void ADeviceName_IsSetApart(string title, string expected) =>
         Assert.Equal(expected, ReadableNaming.Clean(title));
 

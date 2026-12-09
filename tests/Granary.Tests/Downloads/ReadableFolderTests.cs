@@ -17,7 +17,7 @@ public sealed class ReadableFolderTests : IDisposable
     private readonly ManualTimeProvider _time = new();
     private readonly LogSink _logs = new();
     private readonly InMemoryDownloadPreferences _preferences;
-    private readonly CopyingHardLinks _links = new();
+    private readonly CountingHardLinks _links = new();
     private readonly DownloadStore _store;
     private ReadableFolder? _folder;
 
@@ -350,11 +350,71 @@ public sealed class ReadableFolderTests : IDisposable
         await _store.UpdateAsync(Scope7, "dl_m", r => r with { State = DownloadState.Downloading, MediaFile = null }, Token);
         await SyncAsync();
         Assert.Empty(ReadableFiles());
+        // The queue deletes the old file and moves the new one in: another file under the same name.
+        File.Delete(movie.MediaPath!);
         await File.WriteAllTextAsync(movie.MediaPath!, "second", Token);
         await _store.UpdateAsync(Scope7, "dl_m", r => r with { State = DownloadState.Completed, MediaFile = "media.mkv" }, Token);
         await SyncAsync();
 
         Assert.Equal("second", await File.ReadAllTextAsync(Path.Combine(Readable, "Movies", "Heat (1995).mkv"), Token));
+    }
+
+    [Fact]
+    public async Task ANewRevision_SeenOnlyOnceFinished_IsLinkedAgain()
+    {
+        var movie = await AddAsync(Movie(), year: 1995, content: "first");
+        Started();
+        await TurnOnAsync();
+
+        // Its new file arrived between two runs: the store says Completed both times.
+        File.Delete(movie.MediaPath!);
+        await File.WriteAllTextAsync(movie.MediaPath!, "second", Token);
+        await _store.UpdateAsync(Scope7, "dl_m", r => r with { Revision = 2 }, Token);
+        await SyncAsync();
+
+        Assert.Equal("second", await File.ReadAllTextAsync(Path.Combine(Readable, "Movies", "Heat (1995).mkv"), Token));
+    }
+
+    [Fact]
+    public async Task ALinkThatIsNoLongerThere_IsMadeAgain()
+    {
+        await AddAsync(Movie(), year: 1995);
+        Started();
+        await TurnOnAsync();
+        File.Delete(Path.Combine(Readable, "Movies", "Heat (1995).mkv"));
+
+        _folder!.Dispose();
+        Started();
+        await SyncAsync();
+
+        Assert.Equal([Path.Combine("Movies", "Heat (1995).mkv")], ReadableFiles());
+    }
+
+    [Fact]
+    public async Task ALinkThatFailsForAMoment_IsTriedAgainLater()
+    {
+        await AddAsync(Movie(), year: 1995);
+        _links.FailNext = 5;
+        Started();
+        await TurnOnAsync();
+        Assert.Empty(ReadableFiles());
+
+        _time.Advance(ReadableFolder.RetryAfter);
+        await SyncAsync();
+
+        Assert.Equal([Path.Combine("Movies", "Heat (1995).mkv")], ReadableFiles());
+    }
+
+    [Fact]
+    public async Task ASeriesFolderSomeoneElseMade_IsLeftToThem()
+    {
+        Directory.CreateDirectory(Path.Combine(Readable, "Series", "Breaking Bad"));
+        await AddAsync(Episode());
+        Started();
+
+        await TurnOnAsync();
+
+        Assert.Equal([Path.Combine("Series", "Breaking Bad (2)", "Season 01", "S01E02 - Cat's in the Bag.mkv")], ReadableFiles());
     }
 
     [Fact]
@@ -477,6 +537,21 @@ public sealed class ReadableFolderTests : IDisposable
         Started();
 
         await SyncAsync();
+        await TurnOnAsync();
+
+        Assert.True(Directory.Exists(outside));
+    }
+
+    [Fact]
+    public async Task AFolderListedWithDots_IsNeverDeleted()
+    {
+        string outside = Path.Combine(_directory, "empty");
+        Directory.CreateDirectory(outside);
+        Directory.CreateDirectory(Path.GetDirectoryName(LedgerPath)!);
+        string dotted = Path.Combine(_directory, "Readable") + @"\..\empty";
+        await File.WriteAllTextAsync(LedgerPath, $$"""{ "links": [], "folders": [{{System.Text.Json.JsonSerializer.Serialize(dotted)}}] }""", Token);
+        Started();
+
         await TurnOnAsync();
 
         Assert.True(Directory.Exists(outside));

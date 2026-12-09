@@ -1693,7 +1693,8 @@ downloads folder each download is in:
   `CreateHardLinkW` in the app's `WindowsHardLinks`; Core's own `NoHardLinks` makes none), so it takes no space. A link
   cannot leave its volume, so each downloads folder has its own `Readable`, and a download's link is made there. A drive
   without hard links (FAT32, exFAT, most shares) gets none: the failure is logged with its code, the download stays as it
-  is, and it is not tried again until the switch is turned on again or Granary starts again.
+  is, and it is not tried again until the switch is turned on again or Granary starts again. Any other failure (no
+  access, a folder that could not be made) is tried again later.
 - **When.** One run at a time on the thread pool compares the store's downloads with what it made, after each change of
   the downloads or the settings, once the store has read the disk. A change that leaves every download's state, media
   file and missing marks as they were (progress, a position) reads no disk. A run that left something to do (a link a
@@ -1701,10 +1702,13 @@ downloads folder each download is in:
   then after twice as long each time up to 15 minutes. Only a run that did all it could counts as having seen the
   downloads. A download is linked once it can play
   (`StoredDownload.CanPlay`). Its link goes when it is deleted (also by a sign-out), when it is downloaded again (it leaves
-  Completed first, and a link would otherwise keep the old file's bytes) or when its media file was deleted by hand. A
+  Completed, or comes with a new revision; a link would otherwise keep the old file's bytes) or when its media file was
+  deleted by hand. A listed link that is no longer there (deleted by hand, or listed just before Granary closed) is made
+  again. A
   download on a drive that is away keeps its link. Turning the switch off takes every link away.
 - **Only its own.** `readable-names.json` in the data folder lists every link made, with the media file's identity
-  (volume serial number and file id) then, and every folder made; a link is listed before it is made. A link is deleted
+  (volume serial number and file id) and the download's revision then, and every folder made; a link or folder is listed
+  before it is made, and only full paths without `..` are taken from the file. A link is deleted
   only while the file at its name still has that identity, never through a junction or symbolic link (one on its way, or
   at `Readable` itself, makes nothing there either), and a folder only once it is empty. A file someone else put at a name
   stays; one a player holds open is tried again later. Only a folder in a `Readable` folder is ever deleted, never one
