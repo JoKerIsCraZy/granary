@@ -662,6 +662,34 @@ public sealed class ReadableFolderTests : IDisposable
     }
 
     [Fact]
+    public async Task DownloadsDeletedOneAfterAnother_AllTakeTheirNamesAlong()
+    {
+        // As a season deleted at once: the run for the first one began while the second was still there, and by the time
+        // it looks at the second one's name, Granary has deleted that download too. Not a file deleted by hand.
+        await AddAsync(Movie(id: "dl_1", title: "Heat"), year: 1995);
+        await AddAsync(Movie(id: "dl_2", title: "Ronin"), year: 1998);
+        Started();
+        await TurnOnAsync();
+        bool done = false;
+        _links.BeforeRemove = _ =>
+        {
+            if (!done)
+            {
+                done = true;
+                _store.RemoveAsync(Scope7, "dl_2", queueServerDelete: false, Token).GetAwaiter().GetResult();
+            }
+        };
+
+        await _store.RemoveAsync(Scope7, "dl_1", queueServerDelete: false, Token);
+        await SyncAsync();
+        await SyncAsync();
+
+        Assert.True(done);
+        Assert.Empty(ReadableFiles());
+        Assert.False(Directory.Exists(Readable));
+    }
+
+    [Fact]
     public async Task AFileWhoseIdentityCannotBeReadForAMoment_IsTriedAgain_OnADriveThatHasThem()
     {
         await AddAsync(Movie(), year: 1995);

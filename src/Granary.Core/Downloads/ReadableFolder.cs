@@ -7,9 +7,10 @@ namespace Granary.Core.Downloads;
 /// download on this PC also shows under its title in <c>Readable</c> in its downloads folder, for other players
 /// (docs/architecture.md, "The Readable folder"). Each name is a hard link to the media file in the download's own folder, so
 /// it takes no space, and Granary's folders stay as they are. A download's link is made once it is finished and taken away
-/// when it is deleted, downloaded again or its media file is deleted by hand; turning the switch off takes every link and
-/// every folder Granary made there away. A drive without hard links (FAT32, exFAT, a share) gets none, and its downloads
-/// work as ever.
+/// when it is deleted or downloaded again; turning the switch off takes every link and every folder Granary made there
+/// away. One link is never taken away: that of a download still there whose media file or folder was deleted by hand. It
+/// is the copy that is left, so it stays where it is and is no longer listed. A drive without hard links (FAT32, exFAT, a
+/// share) gets none, and its downloads work as ever.
 /// </summary>
 /// <remarks>
 /// Granary's own; no Silo client has it. Only two things are ever deleted. A link listed in <see cref="ReadableLedger"/>,
@@ -224,6 +225,14 @@ public sealed partial class ReadableFolder : IDisposable
         foreach (var link in _ledger.Links.ToList())
         {
             downloads.TryGetValue((link.Scope, link.DownloadId), out var download);
+            bool mediaGone = !IsAway(link.Media) && IsThere(link.Media) == false;
+            if (mediaGone)
+            {
+                // Asked again, after the look at the disk: the run's downloads are from when it began, and a download
+                // deleted in Granary since (one of a season deleted at once) lost its row before its files. Only a row
+                // still there says the file went by hand.
+                download = _store.Find(link.Scope, link.DownloadId);
+            }
             // Still the finished download the link was made for, or one whose own folder is missing.
             bool stillIts = download is { Record.State: DownloadState.Completed } && SamePath(download.MediaPath, link.Media)
                 && download.Record.Revision == link.Revision;
@@ -232,7 +241,7 @@ public sealed partial class ReadableFolder : IDisposable
             // deleted by hand, as two names of one file look like a file kept twice. The link is the copy that is left,
             // also when the file only went into the Recycle Bin and so still has a name there. Never deleted then, only no
             // longer listed: it is the user's own file from now on.
-            if (keepsItsCopy && !IsAway(link.Media) && IsThere(link.Media) == false && IsThere(link.Path) == true)
+            if (keepsItsCopy && mediaGone && IsThere(link.Path) == true)
             {
                 _ledger.Links.Remove(link);
                 _dirty = true;

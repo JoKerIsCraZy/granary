@@ -69,5 +69,12 @@ internal sealed class CountingHardLinks : IHardLinks
         return NoIdentities ? null : _windows.IdentityOf(path);
     }
 
-    public LinkRemoval TryRemove(string path, string identity, bool evenTheLastName) => _windows.TryRemove(path, identity, evenTheLastName);
+    /// <summary>Called before each name is taken away, with its path: what happens elsewhere while a run is under way.</summary>
+    public Action<string>? BeforeRemove { get; set; }
+
+    public LinkRemoval TryRemove(string path, string identity, bool evenTheLastName)
+    {
+        BeforeRemove?.Invoke(path);
+        return _windows.TryRemove(path, identity, evenTheLastName);
+    }
 }
