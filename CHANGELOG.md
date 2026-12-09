@@ -6,22 +6,19 @@ release's section is what its update says it changes (docs/release.md).
 
 ## [Unreleased]
 
+## [0.6.4] - 2026-12-09
+
 ### Added
 
-- **Report an issue** with a movie, series, season or episode from its page's ⋮ menu: what's wrong, the version and
-  a note go to your server's admins. It shows while your Silo server takes reports.
-- **Paused too long:** when your server ends a title that stayed paused too long, the player says so instead of naming an
-  administrator.
-- **Readable file names** in Settings → Downloads, off by default: each finished download also shows under its title in
-  a Readable folder in the downloads folder (`Movies\Heat (1995).mkv`, `Series\…\Season 01\S01E02 - Title.mkv`), for
-  other players. The names are hard links, so they take no extra space; the downloads folder needs to be on an NTFS drive.
+- **Report an issue** with a title from its ⋮ menu, when your Silo server takes reports.
+- **Readable file names** (Settings → Downloads, off by default): finished downloads also show under their titles in a
+  Readable folder, for other players. Needs an NTFS drive.
+- **Paused too long:** the player says so when your server ends a title for it.
 
 ### Changed
 
-- **Wording** follows Silo's newer web texts: the Playing Next screen's button reads Play Next Up, and Admin's
-  invitations, invite codes and user limits use the web's plainer words.
-- **Skip Recap and Skip Credits** time out after 10 seconds like Skip Intro, and come back with the controls; every skip
-  button now stays 10 seconds, as in Silo's apps.
+- **Skip Recap and Skip Credits** stay 10 seconds, like Skip Intro.
+- **Wording** follows Silo's newer web texts, such as Play Next Up.
 
 ## [0.6.3] - 2026-12-02
 
