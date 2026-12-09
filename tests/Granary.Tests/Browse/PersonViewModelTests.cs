@@ -37,11 +37,9 @@ public sealed class PersonViewModelTests
         _silo.Map(RefreshPath, _ => BrowseFakeSilo.Json("""{ "person_id": "7", "status": "queued" }""", System.Net.HttpStatusCode.Accepted));
     }
 
-    // No source of titles outside the library, as without a TMDB key: the "More with …" row has its own tests (PersonMoreTitlesTests).
     private PersonViewModel Create() => new(_session, _silo.Catalog, new AdminApi(_silo.Http), _silo.Images,
         new AccountPermissions(_session, new ProfilesApi(_silo.Http), _silo.Logs.For<AccountPermissions>()), _navigation,
-        new ImmediateDispatcher(), _time, _silo.Logs.For<PersonViewModel>(), new FakePersonTitleSource(),
-        new RequestsFeature(_session, new Granary.Core.Api.Requests.RequestsApi(_silo.Http), _time, _silo.Logs.For<RequestsFeature>()));
+        new ImmediateDispatcher(), _time, _silo.Logs.For<PersonViewModel>());
 
     private async Task<PersonViewModel> ShownAsync(string id = "7")
     {

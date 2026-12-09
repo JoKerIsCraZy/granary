@@ -84,12 +84,6 @@ public abstract record CatalogItemBase
     /// <summary>Section-specific badges (new, returning, …).</summary>
     public IReadOnlyList<string> Badges { get; init => field = value ?? []; } = [];
 
-    /// <summary>
-    /// The item's TMDB id, digits as a string: on the detail (the Discord status's link and poster) and, from servers that
-    /// send it, on a movie's or series' card in catalog listings (a person's titles); absent for an item TMDB does not know.
-    /// </summary>
-    public string? TmdbId { get; init; }
-
     public double? RatingImdb { get; init; }
 
     public double? RatingTmdb { get; init; }

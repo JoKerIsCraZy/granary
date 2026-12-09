@@ -221,22 +221,6 @@ public sealed partial class SettingsMarkupTests
         Assert.Contains(devices.Entries, entry => entry is { Kind: SettingsEntryKind.Heading, LabelKey: "web.settings.sessions.title" });
     }
 
-    /// <summary>Granary's own group on Title Pages, where the TMDB token is entered: found by its name and by "tmdb" or "api key".</summary>
-    [Fact]
-    public void TheTmdbTokensGroup_IsFound_ByItsKeywordsToo()
-    {
-        var titlePages = SettingsMarkup.ReadPage(File.ReadAllText(AppFile("Views/Settings/TitlePagesSettingsView.xaml")));
-
-        Assert.Contains(titlePages.Entries, entry => entry is
-        {
-            Kind: SettingsEntryKind.Section, LabelKey: "granary.settings.tmdb.title", DescriptionKey: "granary.settings.tmdb.description",
-        } && entry.Keywords.Contains("tmdb") && entry.Keywords.Contains("api key") && entry.Keywords.Contains("filmography"));
-        Assert.Contains(titlePages.Entries, entry => entry is
-        {
-            Kind: SettingsEntryKind.Row, LabelKey: "granary.settings.tmdb.token", DescriptionKey: "granary.settings.tmdb.tokenDescription",
-        });
-    }
-
     /// <summary>
     /// A row or section whose label is not a text key search can read: these few name a state, not a setting. Any other
     /// one would be a setting search cannot find, so it should name its text by key.
