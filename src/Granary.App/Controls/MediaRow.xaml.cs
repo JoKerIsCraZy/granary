@@ -23,6 +23,11 @@ public sealed partial class MediaRow : UserControl
     public static readonly DependencyProperty TitleProperty =
         DependencyProperty.Register(nameof(Title), typeof(string), typeof(MediaRow), new PropertyMetadata(""));
 
+    public static readonly DependencyProperty NoteProperty =
+        DependencyProperty.Register(nameof(Note), typeof(string), typeof(MediaRow),
+            new PropertyMetadata("", (sender, e) => ((MediaRow)sender).NoteText.Visibility =
+                string.IsNullOrEmpty(e.NewValue as string) ? Visibility.Collapsed : Visibility.Visible));
+
     public static readonly DependencyProperty ItemsSourceProperty =
         DependencyProperty.Register(nameof(ItemsSource), typeof(object), typeof(MediaRow),
             new PropertyMetadata(null, (sender, _) => ((MediaRow)sender).OnItemsChanged()));
@@ -82,6 +87,13 @@ public sealed partial class MediaRow : UserControl
     {
         get => (string)GetValue(TitleProperty);
         set => SetValue(TitleProperty, value);
+    }
+
+    /// <summary>A few quiet words after the title, such as "Not in your library"; empty for none.</summary>
+    public string Note
+    {
+        get => (string)GetValue(NoteProperty);
+        set => SetValue(NoteProperty, value);
     }
 
     /// <summary>How far the row reaches past its own edges to the window's: the gutter of the page it is on.</summary>

@@ -212,7 +212,14 @@ skips), `SiloPlayerIconButtonStyle` (bare icon: mute, full screen) and `SiloPlay
   newest first, 60 at a time as the grid scrolls, or "No items found."; titles that fail say why with Retry (only the
   titles are read again), and a later page that fails says so under the grid with Try again (scrolling asks no more
   until then). A read that fails says "Couldn't load this person" with Retry; a person that is gone, "This person isn't
-  available".
+  available". Under the posters, Granary's own row (the web has none): "More with Al Pacino" with a quiet "Not in your
+  library" after it, a `MediaRow` of the person's movies and series the library does not have, best known first, at most
+  60, for the filter picked (All, Movies, Series). A card is a poster from TMDB with the title, "MOVIE · 1995" or
+  "SERIES · 2020" under it as the watchlist's titles outside the library have it, and then "as Lt. Vincent Hanna" or the
+  job ("Director"); it has no actions of its own and opens the title's page (Requests), where it can be requested. The
+  row shows only while a TMDB token is saved (Settings → Title Pages → Titles from TMDB), the server takes the profile's
+  requests and the person has a TMDB id; when anything about it fails it is just not there. With many library titles it
+  sits far down, under a grid that goes on loading as it scrolls.
 - `ItemsRepeater` sets no `DataContext` on elements of `x:Bind` templates: a click handler reads its item
   from the control it shows (`MediaCardView.Card`) or from `DataContext="{x:Bind}"` set on the element.
 - `x:Bind` function bindings skip null arguments, so a recycled element would keep stale values:
@@ -1788,7 +1795,19 @@ entry is chosen, and a controller's bumpers, which go from the chosen entry, do 
   ("Show a suggested minimum viewer age, such as Common Sense Media's, on a title's page. This only shows the age; a
   household manager can limit a profile by it in the profile's access settings."), saved to the profile at once; open title
   pages follow it. The other groups' switches are off until the profile's choice is read, and a group the server does not
-  keep is left out.
+  keep is left out. Last comes Granary's own group, this PC's and not the profile's (`TmdbKeySettingsViewModel`): **Titles
+  from TMDB** ("With your own TMDB key, a person's page also shows their movies and series that aren't in your library,
+  ready to request. Granary then asks TMDB for that person's credits. Nothing about you or your Silo server is sent.").
+  Its row "API Read Access Token" ("From the API settings of your TMDB account. The shorter API Key won't work. The token
+  is kept encrypted on this PC and isn't shown again.") has a password box ("Paste the token") and Save. Under it, muted,
+  "A token is saved on this PC." with Remove, or "No token saved."; the token itself is never shown. Save checks the
+  token with TMDB first and says what came of it in a line under the status: "Saved. TMDB accepted the token.", "Saved,
+  but TMDB couldn't be reached to check it.", or in red "TMDB didn't accept this token. Nothing was saved.", "That's the
+  API Key. Granary needs the longer API Read Access Token.", "That doesn't look like an API Read Access Token." or
+  "Couldn't save the token on this PC."; Remove says "The token was removed.". A saved token empties the box. At the
+  foot stand TMDB's logo (12 px high, smaller than Granary's own mark) and its notice, in English in every language: "This
+  product uses the TMDB API but is not endorsed or certified by TMDB.". Search finds the group by "tmdb", "api key",
+  "token", "cast", "filmography" and "request".
 - **Accessibility** (`AccessibilitySettingsView` on `AccessibilitySettingsViewModel`, the web's page of that name, an
   eye in the sidebar): the web's page holds text size, weight and contrast beside the language and the date and time
   formats; Granary has its Language and Date & time groups, so the page's line is the settings manifest's own ("Language

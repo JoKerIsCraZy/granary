@@ -19,6 +19,9 @@ namespace Granary.Tests.Browse;
 /// </summary>
 internal sealed record BrowseRequest(HttpMethod Method, Uri Uri, string? Body, string? AsAccount = null, string? AsProfile = null)
 {
+    /// <summary>The request's headers as written, one per line, for a test that looks for what must not be among them.</summary>
+    public string Headers { get; init; } = "";
+
     public string? Query(string name) => HttpUtility.ParseQueryString(Uri.Query)[name];
 }
 
@@ -108,7 +111,7 @@ internal sealed class BrowseFakeSilo
         }
         string? body = request.Content is null ? null : await request.Content.ReadAsStringAsync(cancellationToken);
         var uri = request.RequestUri!;
-        Requests.Enqueue(new BrowseRequest(request.Method, uri, body, account, profile));
+        Requests.Enqueue(new BrowseRequest(request.Method, uri, body, account, profile) { Headers = request.Headers.ToString() });
         string path = uri.AbsolutePath[(Base.AbsolutePath.TrimEnd('/').Length + 1)..];
         if (!_routes.TryGetValue(Uri.UnescapeDataString(path), out var respond))
         {
