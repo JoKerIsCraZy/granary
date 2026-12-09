@@ -61,6 +61,21 @@ public sealed class PersonMoreTitlesTests
         new ImmediateDispatcher(), _time, _silo.Logs.For<PersonViewModel>(), _source,
         new RequestsFeature(_session, new RequestsApi(_silo.Http), _time, _silo.Logs.For<RequestsFeature>()));
 
+    // Lets the page's timers come due, as PersonViewModelTests does.
+    private async Task AdvanceAsync(TimeSpan by)
+    {
+        var ct = TestContext.Current.CancellationToken;
+        for (int i = 0; i < 50 && _time.NextDue is null; i++)
+        {
+            await Task.Delay(5, ct);
+        }
+        _time.Advance(by);
+        for (int i = 0; i < 20; i++)
+        {
+            await Task.Delay(5, ct);
+        }
+    }
+
     private async Task<PersonViewModel> ShownAsync()
     {
         var person = Create();
@@ -329,6 +344,82 @@ public sealed class PersonMoreTitlesTests
         await person.LoadingMoreTitles;
 
         Assert.Equal(4, person.MoreTitles.Count);
+    }
+
+    [Fact]
+    public async Task BackAfterTheKeyWasRemoved_TheRowIsGone_AndNothingIsAsked()
+    {
+        var person = await ShownAsync();
+        Assert.True(person.HasMoreTitles);
+
+        // Settings → Title Pages, Remove, and Back.
+        person.Pause();
+        _source.IsAvailable = false;
+        await person.ShowAsync("7", isReturn: true);
+        await person.LoadingMoreTitles;
+
+        Assert.False(person.HasMoreTitles);
+        Assert.Single(_source.Asked);
+        Assert.Single(LibraryReads);
+
+        // And with a key again, the row is read anew.
+        person.Pause();
+        _source.IsAvailable = true;
+        await person.ShowAsync("7", isReturn: true);
+        await person.LoadingMoreTitles;
+        Assert.Equal(4, person.MoreTitles.Count);
+    }
+
+    [Fact]
+    public async Task ATmdbIdThatComesWithARefresh_BringsTheRow()
+    {
+        // The provider has told little of the person yet, not even their TMDB id: the page refreshes them once, as ever,
+        // and the row is read again when the id arrives.
+        int reads = 0;
+        _silo.Map(PersonPath, _ => BrowseFakeSilo.Json(++reads < 2 ? """{ "id": "7", "name": "Al Pacino" }""" : AlPacino));
+        _silo.Map("api/v2/catalog/people/7/refresh", _ => BrowseFakeSilo.Json("""{ "person_id": "7", "status": "queued" }""", System.Net.HttpStatusCode.Accepted));
+        _source.Titles = [];
+        var person = await ShownAsync();
+        Assert.False(person.HasMoreTitles);
+        Assert.Null(Assert.Single(_source.Asked).TmdbId);
+
+        _source.Titles = [Heat];
+        await AdvanceAsync(PersonViewModel.RefreshPollInterval);
+        await person.LoadingMoreTitles;
+
+        Assert.Equal("An American actor.", person.Bio);
+        Assert.Equal(["Heat"], person.MoreTitles.Select(card => card.Title));
+        Assert.Equal("1158", _source.Asked[^1].TmdbId);
+    }
+
+    [Fact]
+    public async Task ARefreshThatBringsNoNewTmdbId_DoesNotAskTheSourceAgain()
+    {
+        int reads = 0;
+        _silo.Map(PersonPath, _ => BrowseFakeSilo.Json(++reads < 2
+            ? """{ "id": "7", "name": "Al Pacino", "tmdb_id": "1158" }"""
+            : AlPacino));
+        _silo.Map("api/v2/catalog/people/7/refresh", _ => BrowseFakeSilo.Json("""{ "person_id": "7", "status": "queued" }""", System.Net.HttpStatusCode.Accepted));
+        _source.Titles = [];
+        var person = await ShownAsync();
+
+        await AdvanceAsync(PersonViewModel.RefreshPollInterval);
+        await person.LoadingMoreTitles;
+
+        Assert.Equal("An American actor.", person.Bio);
+        Assert.Single(_source.Asked);
+    }
+
+    [Fact]
+    public async Task TitlesASourceGivesThatNoRequestPageCouldOpen_AreLeftOut()
+    {
+        // The port's own promise, kept here too: a card must open a movie's or a series' page by a real id.
+        _source.Titles = [new PersonTitle("tv", 5, "TMDB's own word"), new PersonTitle("movie", 0, "No id"), new PersonTitle("movie", -3, "A negative id"),
+            new PersonTitle("person", 9, "No title at all"), Heat];
+
+        var person = await ShownAsync();
+
+        Assert.Equal(["Heat"], person.MoreTitles.Select(card => card.Title));
     }
 
     [Fact]

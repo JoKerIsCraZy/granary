@@ -24,8 +24,7 @@ public sealed class TmdbPersonTitlesTests
         return new TmdbPersonTitles(new TmdbKey(_secrets, _logs.For<TmdbKey>()), new TmdbApi(new HttpClient(network)), _logs.For<TmdbPersonTitles>());
     }
 
-    private static TmdbCombinedCredits Read(string json) =>
-        JsonSerializer.Deserialize<TmdbCombinedCredits>(json, new JsonSerializerOptions { PropertyNamingPolicy = JsonNamingPolicy.SnakeCaseLower })!;
+    private static TmdbCombinedCredits Read(string json) => TmdbCombinedCredits.Read(System.Text.Encoding.UTF8.GetBytes(json));
 
     private static string Cast(params string[] credits) => $$"""{ "cast": [ {{string.Join(", ", credits)}} ] }""";
 
@@ -311,6 +310,29 @@ public sealed class TmdbPersonTitlesTests
 
         Assert.Equal(TmdbPersonTitles.MaxTitles, titles.Count);
         Assert.Equal(1, titles[0].TmdbId);
+    }
+
+    [Fact]
+    public void CreditsBeyondTheBound_AreNotEvenRead()
+    {
+        // A small answer can name very many credits: they are passed over as they come, not kept and then cut.
+        string many = string.Join(", ", Enumerable.Repeat("{}", TmdbPersonTitles.MaxCredits * 3));
+        var credits = Read($$"""{ "id": 1, "cast": [ {{many}} ], "crew": [ {{many}}, { "id": 7, "media_type": "movie", "title": "Last" } ], "more": { "cast": [1] } }""");
+
+        Assert.Equal(TmdbPersonTitles.MaxCredits, credits.Cast!.Count);
+        Assert.Equal(TmdbPersonTitles.MaxCredits, credits.Crew!.Count);
+    }
+
+    [Theory]
+    [InlineData("[]")]
+    [InlineData("7")]
+    [InlineData("""{ "cast": [ {} ], "crew": 5 }""")]
+    [InlineData("""{ "cast": [ 5 ] }""")]
+    [InlineData("""{ "cast": [ {} """)]
+    [InlineData("""{ "cast": [ { "id": 1 } ] } trailing""")]
+    public void WhatIsNotTheCredits_IsNotRead(string json)
+    {
+        Assert.ThrowsAny<JsonException>(() => Read(json));
     }
 
     [Theory]

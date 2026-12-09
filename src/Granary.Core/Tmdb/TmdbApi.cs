@@ -53,9 +53,9 @@ public sealed class TmdbApi
             path += "?language=" + Uri.EscapeDataString(language);
         }
         using var response = await SendAsync(token, path, cancellationToken).ConfigureAwait(false);
-        await using var body = await response.Content.ReadAsStreamAsync(cancellationToken).ConfigureAwait(false);
-        return await JsonSerializer.DeserializeAsync(body, TmdbJsonContext.Default.TmdbCombinedCredits, cancellationToken).ConfigureAwait(false)
-            ?? throw new JsonException("TMDB answered null.");
+        // Already here whole, and no larger than MaxResponseBytes: the client buffers the answer.
+        byte[] body = await response.Content.ReadAsByteArrayAsync(cancellationToken).ConfigureAwait(false);
+        return TmdbCombinedCredits.Read(body);
     }
 
     /// <summary>Asks TMDB whether it takes <paramref name="token"/> (<c>GET /3/authentication</c>); returns when it does.</summary>

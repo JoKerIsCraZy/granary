@@ -179,7 +179,7 @@ public sealed class TmdbApiTests
     {
         using var services = Services(TmdbFixtures.Answering(body));
 
-        await Assert.ThrowsAsync<JsonException>(() => services.GetRequiredService<TmdbApi>()
+        await Assert.ThrowsAnyAsync<JsonException>(() => services.GetRequiredService<TmdbApi>()
             .GetCombinedCreditsAsync(TmdbFixtures.Token, 1158, null, TestContext.Current.CancellationToken));
     }
 

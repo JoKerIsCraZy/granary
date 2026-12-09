@@ -11,7 +11,8 @@ namespace Granary.Core.ViewModels.Settings;
 /// Settings → Title Pages → Titles from TMDB: the user's own TMDB read access token for this installation, which lets a
 /// person's page show their titles the library does not have (<see cref="TmdbPersonTitles"/>). The page only learns
 /// whether a token is saved, never the token: what is typed is checked with TMDB, saved to the secret store and cleared
-/// from the box. A token TMDB refuses is not saved; one TMDB could not be asked about is, and the page says so.
+/// from the box. A token TMDB refuses is not saved; one TMDB could not be asked about is, and the page says so. The view
+/// cancels Save and Remove as it goes (<c>SaveCommand.Cancel()</c>), so a check still on its way stores nothing later.
 /// </summary>
 public sealed partial class TmdbKeySettingsViewModel : ObservableObject
 {
@@ -77,8 +78,14 @@ public sealed partial class TmdbKeySettingsViewModel : ObservableObject
         try
         {
             bool isChecked = await IsAcceptedAsync(token, cancellationToken);
+            // The page went while TMDB was asked: nothing is stored behind the user's back.
+            cancellationToken.ThrowIfCancellationRequested();
             await _key.SetAsync(token, cancellationToken);
-            Entry = "";
+            // What was typed meanwhile stays; only the token just saved leaves the box.
+            if (Entry.Trim() == token)
+            {
+                Entry = "";
+            }
             HasKey = true;
             Say(isChecked ? "granary.settings.tmdb.savedAndAccepted" : "granary.settings.tmdb.savedUnchecked", isError: false);
         }

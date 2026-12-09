@@ -1254,11 +1254,14 @@ Silo Server lists only the library's titles of a person, so the row has a source
 - **`TmdbKey`** (a singleton) holds the user's TMDB read access token for the installation, per PC and not per server:
   only in `ISecretStore` (`tmdb/read-access-token`, DPAPI) and in memory after the first read, never in a settings file,
   a log or an exception's text. It takes only a token's form (three runs of letters, digits, `-` and `_` joined by
-  dots, at most 1024 characters), so nothing else can reach a request header. `TmdbKeySettingsViewModel` (Settings →
-  Title Pages) saves and removes it and learns only whether one is saved.
+  dots, at most 1024 characters), so nothing else can reach a request header. A store that could not be read counts as
+  no token for that call and is read again at the next. `TmdbKeySettingsViewModel` (Settings → Title Pages) saves and
+  removes it and learns only whether one is saved; the view cancels a Save still waiting for TMDB as the page goes, so
+  nothing is stored later, over a token removed since.
 - **`TmdbApi`** is the typed client (`AddHttpClient<TmdbApi>("Tmdb")`): HTTPS to `api.themoviedb.org` only, the token on
-  each request and in no default header, no redirects, no cookies, 15 seconds and 8 MiB for an answer, read with
-  `TmdbJsonContext`. `TmdbApiTests` runs it through the app's own registration with only the network swapped, so a
+  each request and in no default header, no redirects, no cookies, 15 seconds and 8 MiB for an answer. The answer is
+  read credit by credit (`TmdbCombinedCredits.Read`, each with `TmdbJsonContext`), and what a list names beyond 5000 is
+  passed over unread, so a small answer of very many credits is never held whole. `TmdbApiTests` runs it through the app's own registration with only the network swapped, so a
   handler added to the client would show there.
 - **The row's read** (`PersonViewModel.MoreTitles.cs`), once per person shown and beside the filmography, in this order:
   a key is saved; the server takes the profile's requests (`RequestsFeature`, since a card opens the title's request
@@ -1269,7 +1272,10 @@ Silo Server lists only the library's titles of a person, so the row has a source
   with a year at most one apart. That fallback misses a title the library names in another language than both, and
   titles a profile may not see are not the library's to it, so they can show in the row; their page then says what the
   server allows. All, Movies and Series pick from what was read, without another request. Back keeps the row; a row
-  whose read was cut short by leaving, or that had no key yet, is read on Back. A card (`PersonViewModel.MoreTitleCardType`)
+  whose read was cut short by leaving, or that had no key yet, is read on Back, and a row read before goes on Back when
+  the key was removed meanwhile (asked of the source, which asks no one). A refresh that gives the person another
+  `tmdb_id` than they had reads the row for it; any other refresh leaves it. Of a source's titles only those a request
+  page can open are taken (`movie` or `series`, a positive id). A card (`PersonViewModel.MoreTitleCardType`)
   carries the id `tmdb:movie:949` and opens `AppRoute.Title`; it is not a request card, so it has no watchlist or
   Request action whose state the page would not know.
 

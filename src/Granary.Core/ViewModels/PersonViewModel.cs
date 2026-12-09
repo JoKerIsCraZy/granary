@@ -235,11 +235,7 @@ public sealed partial class PersonViewModel : ObservableObject
         {
             Following = FollowRefreshAsync(server.BaseUri, personId, token);
         }
-        // A row whose read the page's leaving cut short, or that had no key yet, is read now.
-        if (!_hasReadMoreTitles)
-        {
-            LoadingMoreTitles = LoadMoreTitlesAsync(server, personId, shown, token);
-        }
+        LoadingMoreTitles = ReturnToMoreTitlesAsync(server.BaseUri, personId, shown, token);
     }
 
     /// <summary>
@@ -315,7 +311,9 @@ public sealed partial class PersonViewModel : ObservableObject
             if (IsActingAdmin)
             {
                 var person = await _admin.RefreshPersonAsync(server.BaseUri, id, token);
+                var before = _shown;
                 Show(person, server.BaseUri);
+                ReadMoreTitlesForNewId(server.BaseUri, id, before, person, token);
                 RefreshNotice = AppText.Get("web.person.toast.refreshed");
             }
             else
@@ -402,7 +400,7 @@ public sealed partial class PersonViewModel : ObservableObject
             Following = QueueRefreshAsync(server.BaseUri, id, token);
         }
         // Beside the filmography, not before it: the row comes when it comes.
-        LoadingMoreTitles = LoadMoreTitlesAsync(server, id, person, token);
+        LoadingMoreTitles = LoadMoreTitlesAsync(server.BaseUri, id, person, token);
         Loading = LoadFilmographyAsync(server, id, Filter);
         await Loading;
     }
@@ -542,7 +540,9 @@ public sealed partial class PersonViewModel : ObservableObject
                 }
                 unchanged = 0;
                 previous = details;
+                var before = _shown;
                 Show(person, server);
+                ReadMoreTitlesForNewId(server, id, before, person, token);
                 if (!person.IsIncomplete)
                 {
                     return;
@@ -696,9 +696,9 @@ public sealed partial class PersonViewModel : ObservableObject
     }
 
     // What a refresh can change; the photo URL is signed anew on every read, so only whether there is one counts.
-    private static (string, string?, string?, string?, string?, bool)? Details(Person? person) => person is null
+    private static (string, string?, string?, string?, string?, bool, string?)? Details(Person? person) => person is null
         ? null
-        : (person.Name, person.Bio, person.BirthDate, person.DeathDate, person.Birthplace, !string.IsNullOrWhiteSpace(person.PhotoUrl));
+        : (person.Name, person.Bio, person.BirthDate, person.DeathDate, person.Birthplace, !string.IsNullOrWhiteSpace(person.PhotoUrl), person.TmdbId);
 
     private (string? ServerId, string? ProfileId, string PersonId) Key(string personId) => (_session.ActiveServer?.Id, _session.ProfileId, personId);
 }

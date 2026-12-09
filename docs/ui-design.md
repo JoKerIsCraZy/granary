@@ -218,7 +218,8 @@ skips), `SiloPlayerIconButtonStyle` (bare icon: mute, full screen) and `SiloPlay
   "SERIES · 2020" under it as the watchlist's titles outside the library have it, and then "as Lt. Vincent Hanna" or the
   job ("Director"); it has no actions of its own and opens the title's page (Requests), where it can be requested. The
   row shows only while a TMDB token is saved (Settings → Title Pages → Titles from TMDB), the server takes the profile's
-  requests and the person has a TMDB id; when anything about it fails it is just not there. With many library titles it
+  requests and the person has a TMDB id; when anything about it fails it is just not there, and Back to a person after
+  the token was removed shows the page without it. With many library titles it
   sits far down, under a grid that goes on loading as it scrolls.
 - `ItemsRepeater` sets no `DataContext` on elements of `x:Bind` templates: a click handler reads its item
   from the control it shows (`MediaCardView.Card`) or from `DataContext="{x:Bind}"` set on the element.

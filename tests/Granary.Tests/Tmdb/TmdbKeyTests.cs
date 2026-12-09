@@ -100,6 +100,20 @@ public sealed class TmdbKeyTests
     }
 
     [Fact]
+    public async Task AStoreThatCouldNotBeRead_IsReadAgainTheNextTime()
+    {
+        // A file held for a moment by another program must not hide a saved token until the app starts again.
+        _secrets.Values[TmdbKey.SecretName] = TmdbFixtures.Token;
+        _secrets.FailReads = new IOException("in use");
+        var key = Create();
+        Assert.Null(await key.GetAsync(TestContext.Current.CancellationToken));
+
+        _secrets.FailReads = null;
+
+        Assert.Equal(TmdbFixtures.Token, await key.GetAsync(TestContext.Current.CancellationToken));
+    }
+
+    [Fact]
     public async Task ARefusedToken_IsNotNamedInTheError()
     {
         string almost = TmdbFixtures.Token + " ";

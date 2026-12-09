@@ -168,6 +168,56 @@ public sealed class TmdbKeySettingsViewModelTests
     }
 
     [Fact]
+    public async Task ASaveCutShortByLeavingThePage_StoresNothing()
+    {
+        // The page cancels the command as it goes: a token still being checked must not be stored behind the user's back,
+        // over one they have removed since.
+        var asked = new TaskCompletionSource();
+        var answer = new TaskCompletionSource<HttpResponseMessage>();
+        _network = new FakeHttpMessageHandler((_, _) =>
+        {
+            asked.SetResult();
+            return answer.Task;
+        });
+        var settings = Create();
+        settings.Entry = TmdbFixtures.Token;
+        var saving = settings.SaveCommand.ExecuteAsync(null);
+        await asked.Task.WaitAsync(TestContext.Current.CancellationToken);
+
+        settings.SaveCommand.Cancel();
+        answer.SetResult(TmdbFixtures.Json(Accepted));
+        await saving;
+
+        Assert.Empty(_secrets.Values);
+        Assert.False(settings.HasKey);
+        Assert.False(settings.IsBusy);
+        Assert.Equal("", settings.Notice);
+    }
+
+    [Fact]
+    public async Task WhatIsTypedWhileAnotherTokenIsChecked_StaysInTheBox()
+    {
+        var asked = new TaskCompletionSource();
+        var answer = new TaskCompletionSource<HttpResponseMessage>();
+        _network = new FakeHttpMessageHandler((_, _) =>
+        {
+            asked.SetResult();
+            return answer.Task;
+        });
+        var settings = Create();
+        settings.Entry = TmdbFixtures.Token;
+        var saving = settings.SaveCommand.ExecuteAsync(null);
+        await asked.Task.WaitAsync(TestContext.Current.CancellationToken);
+
+        settings.Entry = "another.tmdb-token.typed-meanwhile";
+        answer.SetResult(TmdbFixtures.Json(Accepted));
+        await saving;
+
+        Assert.Equal(TmdbFixtures.Token, _secrets.Values[TmdbKey.SecretName]);
+        Assert.Equal("another.tmdb-token.typed-meanwhile", settings.Entry);
+    }
+
+    [Fact]
     public async Task Remove_ForgetsTheToken()
     {
         _secrets.Values[TmdbKey.SecretName] = TmdbFixtures.Token;

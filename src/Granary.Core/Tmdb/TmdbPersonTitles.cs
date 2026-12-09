@@ -19,7 +19,7 @@ namespace Granary.Core.Tmdb;
 public sealed partial class TmdbPersonTitles(TmdbKey key, TmdbApi api, ILogger<TmdbPersonTitles> logger) : IPersonTitleSource
 {
     /// <summary>The credits read of each list (cast, crew); a list longer than this is cut.</summary>
-    internal const int MaxCredits = 5000;
+    internal const int MaxCredits = TmdbCombinedCredits.MaxCredits;
 
     /// <summary>The titles given at most.</summary>
     internal const int MaxTitles = 500;

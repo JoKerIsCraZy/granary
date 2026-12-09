@@ -6,7 +6,6 @@ using Granary.Core.Api;
 using Granary.Core.Api.Catalog;
 using Granary.Core.Api.Requests;
 using Granary.Core.People;
-using Granary.Core.Servers;
 using Granary.Core.Texts;
 using Granary.Core.ViewModels.Cards;
 using Microsoft.Extensions.Logging;
@@ -32,6 +31,8 @@ public sealed partial class PersonViewModel
     private IReadOnlyList<PersonTitle> _moreTitles = [];
     // The row was read for the person shown: Back does not read it again.
     private bool _hasReadMoreTitles;
+    // Counts the row's reads: only the newest one's answer shows, when a refresh set off another beside it.
+    private int _moreTitlesRead;
 
     /// <summary>The row's cards; empty leaves the row out.</summary>
     [ObservableProperty]
@@ -61,8 +62,9 @@ public sealed partial class PersonViewModel
     /// key is saved, the server takes the profile's requests (the cards open a title's request page), the source's titles,
     /// and only then the library's titles of the person, to leave them out. Whatever fails leaves the row out.
     /// </summary>
-    private async Task LoadMoreTitlesAsync(ServerEntry server, string id, Person person, CancellationToken token)
+    private async Task LoadMoreTitlesAsync(Uri server, string id, Person person, CancellationToken token)
     {
+        int read = ++_moreTitlesRead;
         try
         {
             if (!await _moreSource.IsAvailableAsync(token))
@@ -74,13 +76,15 @@ public sealed partial class PersonViewModel
             {
                 return;
             }
-            var titles = await _moreSource.ListAsync(person, token);
+            // Only what a card can open: a movie's or a series' request page, by a real id.
+            IReadOnlyList<PersonTitle> titles = [.. (await _moreSource.ListAsync(person, token))
+                .Where(title => title is { MediaType: "movie" or "series", TmdbId: > 0 })];
             if (token.IsCancellationRequested)
             {
                 return;
             }
             var missing = titles.Count == 0 ? titles : await WithoutLibraryTitlesAsync(server, id, titles, token);
-            if (token.IsCancellationRequested)
+            if (token.IsCancellationRequested || read != _moreTitlesRead)
             {
                 return;
             }
@@ -107,18 +111,53 @@ public sealed partial class PersonViewModel
         }
     }
 
+    // Back to the person shown. A row read before stays, unless the source went since (the key was removed in Settings):
+    // then it goes, and nothing is asked. A row whose read the page's leaving cut short, or that had no source yet, is
+    // read now.
+    private async Task ReturnToMoreTitlesAsync(Uri server, string id, Person person, CancellationToken token)
+    {
+        if (!_hasReadMoreTitles)
+        {
+            await LoadMoreTitlesAsync(server, id, person, token);
+            return;
+        }
+        try
+        {
+            if (!await _moreSource.IsAvailableAsync(token) && !token.IsCancellationRequested)
+            {
+                ClearMoreTitles();
+            }
+        }
+        catch (OperationCanceledException) when (token.IsCancellationRequested)
+        {
+            // The page went again.
+        }
+    }
+
+    // A refresh gave the person a TMDB id they did not have, or another: the row is read for it. Any other change of the
+    // person leaves the row as it is, so a refresh never asks the source twice for the same person.
+    private void ReadMoreTitlesForNewId(Uri server, string id, Person? before, Person person, CancellationToken token)
+    {
+        if (before is not null && before.TmdbId != person.TmdbId && !token.IsCancellationRequested)
+        {
+            ClearMoreTitles();
+            LoadingMoreTitles = LoadMoreTitlesAsync(server, id, person, token);
+        }
+    }
+
     // The titles the library does not have. The library's are read whole, apart from the grid's pages, which hold one
     // filter's first sixty: by TMDB id where the server names it on a card, else by name and year.
-    private async Task<IReadOnlyList<PersonTitle>> WithoutLibraryTitlesAsync(ServerEntry server, string id, IReadOnlyList<PersonTitle> titles,
+    private async Task<IReadOnlyList<PersonTitle>> WithoutLibraryTitlesAsync(Uri server, string id, IReadOnlyList<PersonTitle> titles,
         CancellationToken token)
     {
         var ids = new HashSet<(string MediaType, long TmdbId)>();
-        var names = new List<(string MediaType, string Name, int? Year)>();
+        // The library's titles that name no TMDB id, by kind and name, with their years.
+        var names = new Dictionary<(string MediaType, string Name), List<int?>>();
         var query = CatalogQuery.ForPerson(id) with { Limit = CatalogQuery.MaximumLimit };
         string? cursor = null;
         for (int page = 0; page < MaxLibraryPages; page++)
         {
-            var answer = await _catalog.BrowseAsync(server.BaseUri, query.WithCursor(cursor), token);
+            var answer = await _catalog.BrowseAsync(server, query.WithCursor(cursor), token);
             foreach (var item in answer.Items.Where(item => item.Type is CatalogItemTypes.Movie or CatalogItemTypes.Series))
             {
                 if (long.TryParse(item.TmdbId, NumberStyles.None, CultureInfo.InvariantCulture, out long tmdbId) && tmdbId > 0)
@@ -127,7 +166,11 @@ public sealed partial class PersonViewModel
                 }
                 else if (NameKey(item.Title) is { Length: > 0 } name)
                 {
-                    names.Add((item.Type, name, item.Year));
+                    if (!names.TryGetValue((item.Type, name), out var years))
+                    {
+                        names[(item.Type, name)] = years = [];
+                    }
+                    years.Add(item.Year);
                 }
             }
             cursor = answer.NextCursor;
@@ -136,15 +179,15 @@ public sealed partial class PersonViewModel
                 break;
             }
         }
-        return [.. titles.Where(title => !ids.Contains((title.MediaType, title.TmdbId)) && !names.Any(library => IsSame(library, title)))];
+        return [.. titles.Where(title => !ids.Contains((title.MediaType, title.TmdbId))
+            && !HasName(names, title, title.Title) && !HasName(names, title, title.OriginalTitle))];
     }
 
     // A library title without a TMDB id (an older server, or an unmatched item) is the same by its name, in TMDB's
     // language or the title's own, and a year at most one apart (a festival year against the release's).
-    private static bool IsSame((string MediaType, string Name, int? Year) library, PersonTitle title) =>
-        library.MediaType == title.MediaType
-        && (library.Name == NameKey(title.Title) || library.Name == NameKey(title.OriginalTitle))
-        && (library.Year is not int libraryYear || title.Year is not int year || Math.Abs(libraryYear - year) <= 1);
+    private static bool HasName(Dictionary<(string MediaType, string Name), List<int?>> names, PersonTitle title, string? name) =>
+        names.Count > 0 && NameKey(name) is { Length: > 0 } key && names.TryGetValue((title.MediaType, key), out var years)
+        && years.Any(libraryYear => libraryYear is not int known || title.Year is not int year || Math.Abs(known - year) <= 1);
 
     // A name as it is compared: its letters and digits, lower case.
     private static string NameKey(string? name) =>

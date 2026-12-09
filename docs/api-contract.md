@@ -3929,7 +3929,8 @@ Key" (v3) is not taken: it would have to go in the address (`?api_key=`), where 
   `series`), `title` / `name`, `original_title` / `original_name`, `release_date` / `first_air_date` (the year),
   `poster_path`, `popularity`, `vote_count`, `adult`, `genre_ids`, and `character` (cast) or `job` (crew). Every member is
   optional to Granary, and the answer is not trusted: an entry without a positive id, a known media type or a title is
-  left out; at most 5000 entries of each list are read and 500 titles kept; titles are cut to 200 characters and parts
+  left out; at most 5000 entries of each list are read (the rest are passed over as the answer is parsed) and 500 titles
+  kept; titles are cut to 200 characters and parts
   and jobs to 120, and a text with control characters is dropped; `poster_path` is kept only as a TMDB image file's name
   (`/abc.jpg`), from which `TmdbImages.Poster` makes `https://image.tmdb.org/t/p/w342/abc.jpg`, the one image host.
 - **What becomes the row:** cast and crew entries of one `(media_type, id)` are one title, with the first part played

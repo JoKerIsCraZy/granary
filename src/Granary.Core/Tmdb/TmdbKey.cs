@@ -41,8 +41,9 @@ public sealed partial class TmdbKey
     public static bool IsApiKey(string? value) => value is not null && ApiKeyForm().IsMatch(value);
 
     /// <summary>
-    /// The saved token, or null without one. A store that cannot be read, or holds something that is no token, counts as
-    /// none.
+    /// The saved token, or null without one. A store that holds something that is no token counts as none. So does a store
+    /// that cannot be read, for this call only: the next one reads it again, so a file held for a moment by another program
+    /// does not hide a saved token until the app starts again.
     /// </summary>
     public async ValueTask<string?> GetAsync(CancellationToken cancellationToken = default)
     {
@@ -55,7 +56,7 @@ public sealed partial class TmdbKey
         {
             if (!_isRead)
             {
-                string? stored = null;
+                string? stored;
                 try
                 {
                     stored = await _secrets.GetAsync(SecretName, cancellationToken).ConfigureAwait(false);
@@ -63,6 +64,7 @@ public sealed partial class TmdbKey
                 catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or CryptographicException)
                 {
                     _logger.LogWarning("The TMDB token could not be read from the secret store ({Error})", ex.GetType().Name);
+                    return null;
                 }
                 Volatile.Write(ref _token, IsWellFormed(stored) ? stored : null);
                 Volatile.Write(ref _isRead, true);

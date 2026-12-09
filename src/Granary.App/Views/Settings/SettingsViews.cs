@@ -423,6 +423,9 @@ public sealed partial class TitlePagesSettingsView : UserControl, IDisposable
     public void Dispose()
     {
         Tmdb.PropertyChanged -= OnTmdbChanged;
+        // A token still being checked with TMDB is not stored once the page went: it could come over one removed since.
+        Tmdb.SaveCommand.Cancel();
+        Tmdb.RemoveCommand.Cancel();
         ViewModel.Dispose();
     }
 
