@@ -19,7 +19,8 @@ internal sealed record ReadableLink(string ServerEntryId, string AccountId, stri
 
 /// <summary>
 /// <c>readable-names.json</c> in the data folder: every link Granary made in a Readable folder, and every folder it made
-/// there, so it takes away only those. A file that cannot be read counts as empty: nothing is taken away then.
+/// there, so it takes away only those. A file that cannot be read now is read again later; one that is no list is kept aside
+/// as <c>readable-names.json.bad</c>, and the list starts empty.
 /// </summary>
 internal sealed class ReadableLedger(string path, ILogger logger)
 {
@@ -27,21 +28,46 @@ internal sealed class ReadableLedger(string path, ILogger logger)
 
     public List<string> Folders { get; } = [];
 
-    public void Load()
+    /// <summary>Reads the list; false when it cannot be read now, and nothing may be made or taken away until it is.</summary>
+    public bool Load()
     {
+        Links.Clear();
+        Folders.Clear();
         try
         {
             if (!File.Exists(path))
             {
-                return;
+                return true;
             }
             var file = JsonSerializer.Deserialize(File.ReadAllBytes(path), ReadableLedgerJsonContext.Default.ReadableLedgerFile);
             Links.AddRange(file?.Links?.Where(IsWhole) ?? []);
-            Folders.AddRange(file?.Folders?.Where(f => !string.IsNullOrEmpty(f) && System.IO.Path.IsPathFullyQualified(f)) ?? []);
+            Folders.AddRange(file?.Folders?.Where(IsReadableFolder) ?? []);
+            return true;
         }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException)
+        catch (JsonException ex)
         {
-            logger.LogWarning("The list of names in the Readable folder could not be read ({Failure}); none is taken away", DownloadLog.Failure(ex));
+            logger.LogWarning("The list of names in the Readable folder is no list ({Failure}); it is kept aside", DownloadLog.Failure(ex));
+            return SetAside();
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            logger.LogWarning("The list of names in the Readable folder could not be read ({Failure}); it is read again later", DownloadLog.Failure(ex));
+            return false;
+        }
+    }
+
+    // A list that is no list is kept for whoever wants to look, and does not come in the way of a new one.
+    private bool SetAside()
+    {
+        try
+        {
+            File.Move(path, path + ".bad", overwrite: true);
+            return true;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            logger.LogWarning("The list of names in the Readable folder could not be kept aside ({Failure})", DownloadLog.Failure(ex));
+            return false;
         }
     }
 
@@ -59,6 +85,11 @@ internal sealed class ReadableLedger(string path, ILogger logger)
             logger.LogWarning("The list of names in the Readable folder could not be saved ({Failure})", DownloadLog.Failure(ex));
         }
     }
+
+    // A folder from the file is used only when it is a full path in a Readable folder: no other folder is ever deleted.
+    private static bool IsReadableFolder(string? folder) =>
+        !string.IsNullOrEmpty(folder) && System.IO.Path.IsPathFullyQualified(folder)
+        && folder.Split(System.IO.Path.DirectorySeparatorChar).Contains(ReadableNaming.Folder, StringComparer.OrdinalIgnoreCase);
 
     // A link from the file is used only with all it needs, and full paths: anything else is never touched.
     private static bool IsWhole(ReadableLink? link) =>

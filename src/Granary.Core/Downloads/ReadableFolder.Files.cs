@@ -114,7 +114,10 @@ public sealed partial class ReadableFolder
                 return false;
             }
             Directory.CreateDirectory(folder);
-            _ledger.Folders.Add(folder);
+            if (!_ledger.Folders.Contains(folder, StringComparer.OrdinalIgnoreCase))
+            {
+                _ledger.Folders.Add(folder);
+            }
             return true;
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
@@ -133,11 +136,14 @@ public sealed partial class ReadableFolder
             string? readable = DownloadsFolderOf(link.Media) is { } root ? Path.Combine(root, ReadableNaming.Folder) : null;
             if (readable is null || FolderUnder(readable, link.Path) is null)
             {
+                // Not a name Granary makes: never touched, and no longer listed.
+                _logger.LogInformation("A listed name is not in a Readable folder; it is left as it is");
                 return true;
             }
             if (!Directory.Exists(Path.GetDirectoryName(readable)))
             {
-                return false;
+                // Its drive is away: the link stays listed until it is back. A downloads folder that is gone took it along.
+                return Path.GetPathRoot(readable) is { Length: > 0 } drive && Directory.Exists(drive);
             }
             if (!File.Exists(link.Path) || PassesReparsePoint(readable, link.Path))
             {
@@ -161,8 +167,8 @@ public sealed partial class ReadableFolder
         }
     }
 
-    // Every empty folder Granary made, deepest first; one that went, or became a junction, is no longer listed. True when the
-    // list changed.
+    // Every empty folder Granary made, deepest first; one that went, or is reached through a junction, is no longer listed.
+    // True when the list changed.
     private bool CleanFolders()
     {
         bool changed = false;
@@ -170,7 +176,8 @@ public sealed partial class ReadableFolder
         {
             try
             {
-                if (!Directory.Exists(folder))
+                string? readable = ReadableOf(folder);
+                if (readable is not null && !Directory.Exists(folder))
                 {
                     // A drive that is away keeps its folders listed.
                     if (Path.GetPathRoot(folder) is { Length: > 0 } drive && !Directory.Exists(drive))
@@ -178,7 +185,7 @@ public sealed partial class ReadableFolder
                         continue;
                     }
                 }
-                else if (!File.GetAttributes(folder).HasFlag(FileAttributes.ReparsePoint))
+                else if (readable is not null && !PassesReparsePoint(readable, folder))
                 {
                     if (Directory.EnumerateFileSystemEntries(folder).Any())
                     {
@@ -209,6 +216,19 @@ public sealed partial class ReadableFolder
             _logger.LogInformation("A download's year could not be read ({Failure}); its name has none", DownloadLog.Failure(ex));
             return null;
         }
+    }
+
+    // The Readable folder a folder Granary made is, or is in; null for one outside any, which is never deleted.
+    private static string? ReadableOf(string folder)
+    {
+        for (string? current = folder; current is not null; current = Path.GetDirectoryName(current))
+        {
+            if (string.Equals(Path.GetFileName(current), ReadableNaming.Folder, StringComparison.OrdinalIgnoreCase))
+            {
+                return current;
+            }
+        }
+        return null;
     }
 
     // The downloads folder a media file is in, five folders up; null for a path not that deep.

@@ -15,32 +15,46 @@ namespace Granary.Core.Downloads;
 /// Granary's own; no Silo client has it. Every link and folder made is listed in <see cref="ReadableLedger"/>, and only those
 /// are ever deleted: a link only while the file there is still the download's (<see cref="IHardLinks.IdentityOf"/>), a
 /// folder only once it is empty, and never through a junction or symbolic link. Each run compares the downloads with that
-/// list on the thread pool, one at a time, after a change of the downloads or the settings.
+/// list on the thread pool, one at a time, after a change of the downloads or the settings that matters to it; one that
+/// left something to do (a link a player holds open, a list that could not be read) is tried again after
+/// <see cref="RetryAfter"/>.
 /// </remarks>
 public sealed partial class ReadableFolder : IDisposable
 {
+    /// <summary>How long a run that left something to do waits before it tries again, also without a change.</summary>
+    public static readonly TimeSpan RetryAfter = TimeSpan.FromMinutes(1);
+
     private readonly DownloadStore _store;
     private readonly IDownloadPreferences _preferences;
     private readonly IHardLinks _links;
     private readonly ILogger<ReadableFolder> _logger;
+    private readonly TimeProvider _time;
     private readonly ReadableLedger _ledger;
     private readonly Lock _gate = new();
     private Task _latest = Task.CompletedTask;
     private bool _queued;
     private bool _loaded;
+    private ITimer? _retry;
 
     // Only the runs use these, one at a time. The downloads that could not be linked are not tried again until the switch is
     // turned on again, or the next start: a drive without hard links would otherwise be tried at each change.
     private readonly HashSet<(DownloadScope Scope, string DownloadId, string Media)> _failed = [];
     private bool _wasOn;
 
-    public ReadableFolder(DownloadStore store, IDownloadPreferences preferences, IHardLinks links, string ledgerPath, ILogger<ReadableFolder> logger)
+    // What the last run saw of what matters here, and whether it left something to do: the store changes at every bit of a
+    // download's progress, and a run that would find nothing new reads no disk.
+    private List<Seen>? _seen;
+    private bool _unfinished;
+
+    public ReadableFolder(DownloadStore store, IDownloadPreferences preferences, IHardLinks links, string ledgerPath, ILogger<ReadableFolder> logger,
+        TimeProvider? time = null)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(ledgerPath);
         _store = store;
         _preferences = preferences;
         _links = links;
         _logger = logger;
+        _time = time ?? TimeProvider.System;
         _ledger = new ReadableLedger(Path.GetFullPath(ledgerPath), logger);
     }
 
@@ -75,6 +89,11 @@ public sealed partial class ReadableFolder : IDisposable
     {
         _store.Changed -= OnChanged;
         _preferences.Changed -= OnChanged;
+        lock (_gate)
+        {
+            _retry?.Dispose();
+            _retry = null;
+        }
     }
 
     private void OnChanged(object? sender, EventArgs e) => _ = SyncAsync();
@@ -91,7 +110,12 @@ public sealed partial class ReadableFolder : IDisposable
             await _store.LoadAsync(CancellationToken.None).ConfigureAwait(false);
             if (!_loaded)
             {
-                _ledger.Load();
+                // A list that cannot be read now is read again later: made without it, every link it names would be lost.
+                if (!_ledger.Load())
+                {
+                    TryAgainLater();
+                    return;
+                }
                 _loaded = true;
             }
             Run();
@@ -106,13 +130,21 @@ public sealed partial class ReadableFolder : IDisposable
     private void Run()
     {
         bool on = _preferences.ReadableNames;
+        var all = _store.All;
+        List<Seen> seen = [new(null, on.ToString(), DownloadState.Completed, null, false, false), .. all.Select(Seen.Of)];
+        if (!_unfinished && _seen is not null && _seen.SequenceEqual(seen))
+        {
+            return;
+        }
+        _seen = seen;
+        _unfinished = false;
         if (on && !_wasOn)
         {
             _failed.Clear();
         }
         _wasOn = on;
         var downloads = new Dictionary<(DownloadScope, string), StoredDownload>();
-        foreach (var download in _store.All)
+        foreach (var download in all)
         {
             downloads.TryAdd((download.Record.Scope, download.Record.DownloadId), download);
         }
@@ -125,6 +157,10 @@ public sealed partial class ReadableFolder : IDisposable
             made = [.. made.Where(Make)];
         }
         bool foldersChanged = CleanFolders();
+        if (_unfinished)
+        {
+            TryAgainLater();
+        }
         if (removed > 0 || made.Count > 0 || foldersChanged)
         {
             _ledger.Save();
@@ -149,6 +185,10 @@ public sealed partial class ReadableFolder : IDisposable
                 _ledger.Links.Remove(link);
                 removed++;
             }
+            else
+            {
+                _unfinished = true;
+            }
         }
         return removed;
     }
@@ -168,6 +208,7 @@ public sealed partial class ReadableFolder : IDisposable
             // A file not there yet, or deleted by hand before the store saw it, is tried again with the next change.
             if (!File.Exists(download.MediaPath))
             {
+                _unfinished = true;
                 continue;
             }
             if (PlanFor(download) is { } link)
@@ -185,9 +226,18 @@ public sealed partial class ReadableFolder : IDisposable
 
     private bool Make(ReadableLink link)
     {
-        if (_links.TryCreate(link.Path, link.Media, out int error))
+        int error;
+        try
         {
-            return true;
+            if (_links.TryCreate(link.Path, link.Media, out error))
+            {
+                return true;
+            }
+        }
+        catch (Exception ex)
+        {
+            // Listed, but not made: never left in the list as if it were.
+            error = ex.HResult;
         }
         _ledger.Links.Remove(link);
         _failed.Add((link.Scope, link.DownloadId, link.Media));
@@ -196,5 +246,22 @@ public sealed partial class ReadableFolder : IDisposable
         return false;
     }
 
+    // One run after RetryAfter, also without a change; a later one replaces an earlier one.
+    private void TryAgainLater()
+    {
+        lock (_gate)
+        {
+            _retry?.Dispose();
+            _retry = _time.CreateTimer(_ => _ = SyncAsync(), null, RetryAfter, Timeout.InfiniteTimeSpan);
+        }
+    }
+
     private static bool SamePath(string? a, string? b) => string.Equals(a, b, StringComparison.OrdinalIgnoreCase);
+
+    // A download as far as its name in the Readable folder goes.
+    private sealed record Seen(DownloadScope? Scope, string Id, DownloadState State, string? Media, bool FilesMissing, bool MediaMissing)
+    {
+        public static Seen Of(StoredDownload d) =>
+            new(d.Record.Scope, d.Record.DownloadId, d.Record.State, d.MediaPath, d.FilesMissing, d.MediaMissing);
+    }
 }

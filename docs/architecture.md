@@ -1695,7 +1695,9 @@ downloads folder each download is in:
   without hard links (FAT32, exFAT, most shares) gets none: the failure is logged with its code, the download stays as it
   is, and it is not tried again until the switch is turned on again or Granary starts again.
 - **When.** One run at a time on the thread pool compares the store's downloads with what it made, after each change of
-  the downloads or the settings, once the store has read the disk. A download is linked once it can play
+  the downloads or the settings, once the store has read the disk. A change that leaves every download's state, media
+  file and missing marks as they were (progress, a position) reads no disk. A run that left something to do (a link a
+  player holds open, a media file not there yet, a list that could not be read) runs again after a minute. A download is linked once it can play
   (`StoredDownload.CanPlay`). Its link goes when it is deleted (also by a sign-out), when it is downloaded again (it leaves
   Completed first, and a link would otherwise keep the old file's bytes) or when its media file was deleted by hand. A
   download on a drive that is away keeps its link. Turning the switch off takes every link away.
@@ -1703,7 +1705,9 @@ downloads folder each download is in:
   (volume serial number and file id) then, and every folder made; a link is listed before it is made. A link is deleted
   only while the file at its name still has that identity, never through a junction or symbolic link (one on its way, or
   at `Readable` itself, makes nothing there either), and a folder only once it is empty. A file someone else put at a name
-  stays; one a player holds open is tried again with the next change.
+  stays; one a player holds open is tried again later. Only a folder in a `Readable` folder is ever deleted, never one
+  reached through a junction. A list that cannot be read is read again later rather than started over, as every link
+  it names would be lost; one that is no list is kept aside as `readable-names.json.bad`.
 - **Names** (`ReadableNaming`). A colon becomes a dash, as do `/ \ |`; `"` becomes `'`; `? * < >` and control
   characters go; spaces are collapsed, trailing dots and spaces trimmed, a device name gets a leading `_`, and a title is
   cut to 100 characters between two characters, `Untitled` when nothing is left. A film is `Title (Year)`, the year from

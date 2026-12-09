@@ -53,6 +53,7 @@ internal static partial class HardLinks
     // A path deeper than Windows' usual 260 characters goes in the extended form, as Interop/DiskSpace.cs does.
     private static string Extended(string path)
     {
+        path = Path.GetFullPath(path);
         if (path.Length < MaxPath || path.StartsWith(@"\\?\", StringComparison.Ordinal) || path.StartsWith(@"\\.\", StringComparison.Ordinal))
         {
             return path;

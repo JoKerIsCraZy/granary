@@ -47,7 +47,7 @@ public sealed class ReadableFolderTests : IDisposable
     private ReadableFolder Started()
     {
         _folder?.Dispose();
-        _folder = new ReadableFolder(_store, _preferences, _links, LedgerPath, _logs.For<ReadableFolder>());
+        _folder = new ReadableFolder(_store, _preferences, _links, LedgerPath, _logs.For<ReadableFolder>(), _time);
         _folder.Start();
         return _folder;
     }
@@ -86,10 +86,10 @@ public sealed class ReadableFolderTests : IDisposable
     };
 
     // The download as the queue leaves it: its record, its media file and the server's manifest beside them.
+    // As the queue finishes a download: the record while it arrives, its files, then the record finished.
     private async Task<StoredDownload> AddAsync(DownloadRecord record, int? year = null, string? content = null)
     {
-        var added = await _store.AddAsync(record, Token);
-        Directory.CreateDirectory(added.Folder);
+        var added = await _store.AddAsync(record with { State = DownloadState.Downloading, MediaFile = null }, Token);
         if (record.MediaFile is not null)
         {
             await File.WriteAllTextAsync(Path.Combine(added.Folder, record.MediaFile), content ?? record.DownloadId + "-bytes", Token);
@@ -99,7 +99,19 @@ public sealed class ReadableFolderTests : IDisposable
             : $$"""{"download_id":"{{record.DownloadId}}","content_id":"c"}""";
         // As the server's bytes are kept: UTF-8 without a byte order mark.
         await File.WriteAllTextAsync(Path.Combine(added.Folder, DownloadPaths.Manifest), manifest, Token);
-        return added;
+        return await _store.UpdateAsync(record.Scope, record.DownloadId, _ => record, Token);
+    }
+
+    // A junction needs no administrator, unlike a symbolic link to a folder.
+    private static async Task JunctionAsync(string at, string to)
+    {
+        using var mklink = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("cmd.exe", ["/c", "mklink", "/J", at, to])
+        {
+            CreateNoWindow = true,
+            RedirectStandardOutput = true,
+        })!;
+        await mklink.WaitForExitAsync(Token);
+        Assert.Equal(0, mklink.ExitCode);
     }
 
     private async Task TurnOnAsync()
@@ -240,16 +252,7 @@ public sealed class ReadableFolderTests : IDisposable
         string elsewhere = Path.Combine(_directory, "elsewhere");
         Directory.CreateDirectory(elsewhere);
         Directory.CreateDirectory(Root);
-        // A junction needs no administrator, unlike a symbolic link to a folder.
-        using (var mklink = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("cmd.exe", ["/c", "mklink", "/J", Readable, elsewhere])
-               {
-                   CreateNoWindow = true,
-                   RedirectStandardOutput = true,
-               })!)
-        {
-            await mklink.WaitForExitAsync(Token);
-            Assert.Equal(0, mklink.ExitCode);
-        }
+        await JunctionAsync(Readable, elsewhere);
         await AddAsync(Movie(), year: 1995);
         Started();
 
@@ -366,6 +369,104 @@ public sealed class ReadableFolderTests : IDisposable
         await SyncAsync();
 
         Assert.Empty(ReadableFiles());
+    }
+
+    [Fact]
+    public async Task ALinkAPlayerHoldsOpen_GoesOnceItIsLetGo()
+    {
+        await AddAsync(Movie(), year: 1995);
+        Started();
+        await TurnOnAsync();
+        string link = Path.Combine(Readable, "Movies", "Heat (1995).mkv");
+
+        using (new FileStream(link, FileMode.Open, FileAccess.Read, FileShare.Read))
+        {
+            await _store.RemoveAsync(Scope7, "dl_m", queueServerDelete: false, Token);
+            await SyncAsync();
+            Assert.True(File.Exists(link));
+        }
+        _time.Advance(ReadableFolder.RetryAfter);
+        await SyncAsync();
+
+        Assert.False(Directory.Exists(Readable));
+    }
+
+    [Fact]
+    public async Task AListThatCannotBeReadForAMoment_IsReadAgain_AndNothingIsMadeTwice()
+    {
+        await AddAsync(Movie(), year: 1995);
+        Started();
+        await TurnOnAsync();
+        _folder!.Dispose();
+
+        using (new FileStream(LedgerPath, FileMode.Open, FileAccess.Read, FileShare.None))
+        {
+            Started();
+            await _store.UpdateAsync(Scope7, "dl_m", r => r with { ResumeMs = 5 }, Token);
+            await SyncAsync();
+        }
+        await _store.UpdateAsync(Scope7, "dl_m", r => r with { ResumeMs = 6 }, Token);
+        await SyncAsync();
+
+        Assert.Equal([Path.Combine("Movies", "Heat (1995).mkv")], ReadableFiles());
+        await _preferences.SetReadableNamesAsync(false);
+        await SyncAsync();
+        Assert.False(Directory.Exists(Readable));
+    }
+
+    [Fact]
+    public async Task AListThatIsNoList_IsKeptAside()
+    {
+        Directory.CreateDirectory(Path.GetDirectoryName(LedgerPath)!);
+        await File.WriteAllTextAsync(LedgerPath, "{ not json", Token);
+        await AddAsync(Movie(), year: 1995);
+        Started();
+
+        await TurnOnAsync();
+
+        Assert.Equal("{ not json", await File.ReadAllTextAsync(LedgerPath + ".bad", Token));
+        Assert.Equal([Path.Combine("Movies", "Heat (1995).mkv")], ReadableFiles());
+    }
+
+    [Fact]
+    public async Task AFolderOutsideAReadableFolder_IsNeverDeleted_WhateverTheListSays()
+    {
+        string outside = Path.Combine(_directory, "empty");
+        Directory.CreateDirectory(outside);
+        Directory.CreateDirectory(Path.GetDirectoryName(LedgerPath)!);
+        await File.WriteAllTextAsync(LedgerPath, $$"""{ "links": [], "folders": [{{System.Text.Json.JsonSerializer.Serialize(outside)}}] }""", Token);
+        Started();
+
+        await SyncAsync();
+        await TurnOnAsync();
+
+        Assert.True(Directory.Exists(outside));
+    }
+
+    [Fact]
+    public async Task AFolderBehindAJunction_IsNeverDeleted()
+    {
+        await AddAsync(Movie(), year: 1995);
+        Started();
+        await TurnOnAsync();
+        _folder!.Dispose();
+        // Someone swaps the Readable folder for a junction to a folder of theirs, with an empty Movies in it.
+        Directory.Delete(Readable, recursive: true);
+        string elsewhere = Path.Combine(_directory, "elsewhere");
+        Directory.CreateDirectory(Path.Combine(elsewhere, "Movies"));
+        await JunctionAsync(Readable, elsewhere);
+        try
+        {
+            Started();
+            await _preferences.SetReadableNamesAsync(false);
+            await SyncAsync();
+
+            Assert.True(Directory.Exists(Path.Combine(elsewhere, "Movies")));
+        }
+        finally
+        {
+            Directory.Delete(Readable);
+        }
     }
 
     [Fact]
