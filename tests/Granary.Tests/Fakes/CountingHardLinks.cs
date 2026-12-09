@@ -21,6 +21,12 @@ internal sealed class CountingHardLinks : IHardLinks
     /// <summary>The next link fails with this error code, once; 0 for none.</summary>
     public int FailNext { get; set; }
 
+    /// <summary>Every link fails with this error code, as a folder that takes none for now; 0 for none.</summary>
+    public int FailAll { get; set; }
+
+    /// <summary>No file's identity can be read, as on FAT32 and exFAT, which have none.</summary>
+    public bool NoIdentities { get; set; }
+
     public int Creates => Volatile.Read(ref _creates);
 
     public bool TryCreate(string link, string target, out int error)
@@ -29,6 +35,11 @@ internal sealed class CountingHardLinks : IHardLinks
         if (Refuses)
         {
             error = NoHardLinks;
+            return false;
+        }
+        if (FailAll != 0)
+        {
+            error = FailAll;
             return false;
         }
         if (FailNext != 0)
@@ -40,7 +51,7 @@ internal sealed class CountingHardLinks : IHardLinks
         return _windows.TryCreate(link, target, out error);
     }
 
-    public string? IdentityOf(string path) => _windows.IdentityOf(path);
+    public string? IdentityOf(string path) => NoIdentities ? null : _windows.IdentityOf(path);
 
-    public LinkRemoval TryRemove(string path, string identity) => _windows.TryRemove(path, identity);
+    public LinkRemoval TryRemove(string path, string identity, bool evenTheLastName) => _windows.TryRemove(path, identity, evenTheLastName);
 }

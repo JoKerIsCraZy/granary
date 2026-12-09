@@ -83,7 +83,7 @@ public sealed class WindowsHardLinksTests : IDisposable
         Assert.True(_links.TryCreate(link, media, out int error), $"error {error}");
         string identity = _links.IdentityOf(media)!;
 
-        Assert.Equal(LinkRemoval.Removed, _links.TryRemove(link, identity));
+        Assert.Equal(LinkRemoval.Removed, _links.TryRemove(link, identity, evenTheLastName: true));
 
         Assert.False(File.Exists(link));
         Assert.Equal("bytes", await File.ReadAllTextAsync(media, Token));
@@ -97,7 +97,7 @@ public sealed class WindowsHardLinksTests : IDisposable
         await File.WriteAllTextAsync(media, "bytes", Token);
         await File.WriteAllTextAsync(theirs, "someone's own", Token);
 
-        Assert.Equal(LinkRemoval.Left, _links.TryRemove(theirs, _links.IdentityOf(media)!));
+        Assert.Equal(LinkRemoval.Left, _links.TryRemove(theirs, _links.IdentityOf(media)!, evenTheLastName: true));
 
         Assert.Equal("someone's own", await File.ReadAllTextAsync(theirs, Token));
     }
@@ -111,10 +111,10 @@ public sealed class WindowsHardLinksTests : IDisposable
         Directory.CreateDirectory(folder);
         string identity = _links.IdentityOf(media)!;
 
-        Assert.Equal(LinkRemoval.Left, _links.TryRemove(folder, identity));
-        Assert.Equal(LinkRemoval.Left, _links.TryRemove(Path.Combine(_directory, "missing.mkv"), identity));
+        Assert.Equal(LinkRemoval.Left, _links.TryRemove(folder, identity, evenTheLastName: true));
+        Assert.Equal(LinkRemoval.Left, _links.TryRemove(Path.Combine(_directory, "missing.mkv"), identity, evenTheLastName: true));
         // A folder's own identity never removes it either.
-        Assert.Equal(LinkRemoval.Left, _links.TryRemove(folder, _links.IdentityOf(folder)!));
+        Assert.Equal(LinkRemoval.Left, _links.TryRemove(folder, _links.IdentityOf(folder)!, evenTheLastName: true));
 
         Assert.True(Directory.Exists(folder));
     }
@@ -137,8 +137,8 @@ public sealed class WindowsHardLinksTests : IDisposable
             Assert.Equal(0, mklink.ExitCode);
         }
 
-        Assert.Equal(LinkRemoval.Left, _links.TryRemove(junction, _links.IdentityOf(media)!));
-        Assert.Equal(LinkRemoval.Left, _links.TryRemove(junction, _links.IdentityOf(elsewhere)!));
+        Assert.Equal(LinkRemoval.Left, _links.TryRemove(junction, _links.IdentityOf(media)!, evenTheLastName: true));
+        Assert.Equal(LinkRemoval.Left, _links.TryRemove(junction, _links.IdentityOf(elsewhere)!, evenTheLastName: true));
 
         Assert.True(Directory.Exists(junction));
         Assert.True(Directory.Exists(elsewhere));
@@ -157,11 +157,11 @@ public sealed class WindowsHardLinksTests : IDisposable
 
         using (new FileStream(link, FileMode.Open, FileAccess.Read, FileShare.Read))
         {
-            Assert.Equal(LinkRemoval.NotNow, _links.TryRemove(link, identity));
+            Assert.Equal(LinkRemoval.NotNow, _links.TryRemove(link, identity, evenTheLastName: true));
             Assert.True(File.Exists(link));
         }
 
-        Assert.Equal(LinkRemoval.Removed, _links.TryRemove(link, identity));
+        Assert.Equal(LinkRemoval.Removed, _links.TryRemove(link, identity, evenTheLastName: true));
         Assert.False(File.Exists(link));
     }
 
@@ -174,12 +174,44 @@ public sealed class WindowsHardLinksTests : IDisposable
         Assert.True(_links.TryCreate(link, media, out int error), $"error {error}");
 
         using var player = new FileStream(link, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
-        Assert.Equal(LinkRemoval.Removed, _links.TryRemove(link, _links.IdentityOf(media)!));
+        Assert.Equal(LinkRemoval.Removed, _links.TryRemove(link, _links.IdentityOf(media)!, evenTheLastName: true));
 
         // The name is gone now, not only once the player closes; what it reads is still there.
         Assert.False(File.Exists(link));
         using var reader = new StreamReader(player);
         Assert.Equal("bytes", await reader.ReadToEndAsync(Token));
+        Assert.Equal("bytes", await File.ReadAllTextAsync(media, Token));
+    }
+
+    [Fact]
+    public async Task TheLastNameOfAFile_StaysUnlessItIsToGoToo()
+    {
+        string media = Path.Combine(_directory, "media.mkv");
+        string link = Path.Combine(_directory, "Heat (1995).mkv");
+        await File.WriteAllTextAsync(media, "bytes", Token);
+        Assert.True(_links.TryCreate(link, media, out int error), $"error {error}");
+        string identity = _links.IdentityOf(media)!;
+        // The download's own name went by hand: the link is the only one the file has left.
+        File.Delete(media);
+
+        Assert.Equal(LinkRemoval.Left, _links.TryRemove(link, identity, evenTheLastName: false));
+        Assert.Equal("bytes", await File.ReadAllTextAsync(link, Token));
+
+        Assert.Equal(LinkRemoval.Removed, _links.TryRemove(link, identity, evenTheLastName: true));
+        Assert.False(File.Exists(link));
+    }
+
+    [Fact]
+    public async Task ASecondName_GoesAlsoWhenTheLastOneIsToStay()
+    {
+        string media = Path.Combine(_directory, "media.mkv");
+        string link = Path.Combine(_directory, "Heat (1995).mkv");
+        await File.WriteAllTextAsync(media, "bytes", Token);
+        Assert.True(_links.TryCreate(link, media, out int error), $"error {error}");
+
+        Assert.Equal(LinkRemoval.Removed, _links.TryRemove(link, _links.IdentityOf(media)!, evenTheLastName: false));
+
+        Assert.False(File.Exists(link));
         Assert.Equal("bytes", await File.ReadAllTextAsync(media, Token));
     }
 }

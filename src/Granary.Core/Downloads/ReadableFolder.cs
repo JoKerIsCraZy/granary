@@ -47,11 +47,14 @@ public sealed partial class ReadableFolder : IDisposable
     // turned on again, or the next start: a drive without hard links would otherwise be tried at each change.
     private readonly HashSet<(DownloadScope Scope, string DownloadId, string Media)> _failed = [];
     private bool _wasOn;
+    private bool _saidNoLinks;
 
     // What the last run saw of what matters here, and whether it left something to do: the store changes at every bit of a
-    // download's progress, and a run that would find nothing new reads no disk.
+    // download's progress, and a run that would find nothing new reads no disk. What a run left to do waits for the retry
+    // (_retryDue), not for the next change: a download that plays changes the store every few seconds.
     private List<Seen>? _seen;
     private bool _unfinished;
+    private volatile bool _retryDue;
 
     // The list changed since it was last written.
     private bool _dirty;
@@ -157,14 +160,16 @@ public sealed partial class ReadableFolder : IDisposable
         bool on = _preferences.ReadableNames;
         var all = _store.All;
         List<Seen> seen = [new(null, on.ToString(), DownloadState.Completed, null, 0, false, false), .. all.Select(Seen.Of)];
-        if (!_unfinished && !_dirty && _seen is not null && _seen.SequenceEqual(seen))
+        if (!_retryDue && _seen is not null && _seen.SequenceEqual(seen))
         {
             return;
         }
+        _retryDue = false;
         _unfinished = false;
         if (on && !_wasOn)
         {
             _failed.Clear();
+            _saidNoLinks = false;
         }
         _wasOn = on;
         var downloads = new Dictionary<(DownloadScope, string), StoredDownload>();
@@ -218,9 +223,12 @@ public sealed partial class ReadableFolder : IDisposable
         int removed = 0;
         foreach (var link in _ledger.Links.ToList())
         {
-            if (on && downloads.TryGetValue((link.Scope, link.DownloadId), out var download)
-                && (download.FilesMissing
-                    || (download.CanPlay && SamePath(download.MediaPath, link.Media) && download.Record.Revision == link.Revision)))
+            downloads.TryGetValue((link.Scope, link.DownloadId), out var download);
+            // Still the finished download the link was made for. Its media file gone then means deleted by hand, and the
+            // link is the only copy left: that one is never deleted, only no longer listed.
+            bool stillIts = download is { Record.State: DownloadState.Completed } && SamePath(download.MediaPath, link.Media)
+                && download.Record.Revision == link.Revision;
+            if (on && download is not null && (download.FilesMissing || (download.CanPlay && stillIts)))
             {
                 if (IsThere(link.Path) != false || IsAway(link.Path))
                 {
@@ -230,7 +238,7 @@ public sealed partial class ReadableFolder : IDisposable
                 _dirty = true;
                 continue;
             }
-            if (TakeAway(link))
+            if (TakeAway(link, evenTheLastName: !stillIts))
             {
                 _ledger.Links.Remove(link);
                 _dirty = true;
@@ -263,7 +271,18 @@ public sealed partial class ReadableFolder : IDisposable
                 _unfinished = true;
                 continue;
             }
-            if (PlanFor(download) is { } link)
+            // Before any folder is made: a drive that tells no file apart (FAT32, exFAT) has no hard links either.
+            if (_links.IdentityOf(download.MediaPath!) is not { } identity)
+            {
+                _failed.Add((download.Record.Scope, download.Record.DownloadId, download.MediaPath!));
+                if (!_saidNoLinks)
+                {
+                    _saidNoLinks = true;
+                    _logger.LogWarning("A downloads folder has no hard links; its downloads stay in their own folders");
+                }
+                continue;
+            }
+            if (PlanFor(download, identity) is { } link)
             {
                 _ledger.Links.Add(link);
                 _dirty = true;
@@ -333,7 +352,11 @@ public sealed partial class ReadableFolder : IDisposable
                 return;
             }
             _retry?.Dispose();
-            _retry = _time.CreateTimer(_ => _ = SyncAsync(), null, _retryAfter, Timeout.InfiniteTimeSpan);
+            _retry = _time.CreateTimer(_ =>
+            {
+                _retryDue = true;
+                _ = SyncAsync();
+            }, null, _retryAfter, Timeout.InfiniteTimeSpan);
             _retryAfter = TimeSpan.FromTicks(Math.Min(_retryAfter.Ticks * 2, MaxRetryAfter.Ticks));
         }
     }

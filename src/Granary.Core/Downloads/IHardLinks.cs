@@ -22,9 +22,10 @@ public interface IHardLinks
     /// Takes the name <paramref name="path"/> away, but only while the file there is the one <paramref name="identity"/>
     /// tells (<see cref="IdentityOf"/>): looked at and deleted through one open file, so nothing put there in between is
     /// ever deleted. A folder, a symbolic link or a junction at the name is never followed and never removed. The file's
-    /// other names stay, and so does what a player that has it open still reads.
+    /// other names stay, and so does what a player that has it open still reads. Without
+    /// <paramref name="evenTheLastName"/>, a name that is the only one the file has left stays too: it is then the only copy.
     /// </summary>
-    LinkRemoval TryRemove(string path, string identity);
+    LinkRemoval TryRemove(string path, string identity, bool evenTheLastName);
 }
 
 /// <summary>What <see cref="IHardLinks.TryRemove"/> did.</summary>
@@ -33,7 +34,10 @@ public enum LinkRemoval
     /// <summary>The name is gone.</summary>
     Removed,
 
-    /// <summary>Nothing was deleted, and nothing is left to do: nothing is at the name, or something else is, which stays.</summary>
+    /// <summary>
+    /// Nothing was deleted, and nothing is left to do: nothing is at the name, something else is, which stays, or it is the
+    /// file's last name and that was to stay.
+    /// </summary>
     Left,
 
     /// <summary>It cannot be told or deleted now, as while a program holds the file without letting it be deleted: try again later.</summary>
@@ -54,5 +58,5 @@ public sealed class NoHardLinks : IHardLinks
 
     public string? IdentityOf(string path) => null;
 
-    public LinkRemoval TryRemove(string path, string identity) => LinkRemoval.Left;
+    public LinkRemoval TryRemove(string path, string identity, bool evenTheLastName) => LinkRemoval.Left;
 }

@@ -14,7 +14,7 @@ public sealed partial class ReadableFolder
 
     // Its link, in the Readable folder of the downloads folder the download is in, so on the same drive: a movie's in Movies,
     // an episode's in its series' folder and its season's. Null when it cannot have one.
-    private ReadableLink? PlanFor(StoredDownload download)
+    private ReadableLink? PlanFor(StoredDownload download, string identity)
     {
         string media = download.MediaPath!;
         if (DownloadsFolderOf(media) is not { } root)
@@ -55,11 +55,6 @@ public sealed partial class ReadableFolder
             {
                 return null;
             }
-        }
-        if (_links.IdentityOf(media) is not { } identity)
-        {
-            _logger.LogWarning("A downloaded file's identity could not be read; its name in the Readable folder is tried again later");
-            return null;
         }
         if (FreeName(folder, name, Path.GetExtension(media), identity) is not { } path)
         {
@@ -161,9 +156,10 @@ public sealed partial class ReadableFolder
         }
     }
 
-    // True once the link is no longer there, or is not Granary's to take away: a file someone else put at its name stays. False
-    // while it cannot be told or deleted yet (its drive is away, a player has it open): the next run tries again.
-    private bool TakeAway(ReadableLink link)
+    // True once the link is no longer there, or is not Granary's to take away: a file someone else put at its name stays, and
+    // so does the only name a file has left unless that is to go too. False while it cannot be told or deleted yet (its drive
+    // is away, a program holds it): a later run tries again.
+    private bool TakeAway(ReadableLink link, bool evenTheLastName)
     {
         try
         {
@@ -189,7 +185,7 @@ public sealed partial class ReadableFolder
                 return true;
             }
             // Only the download's own file goes, looked at and deleted through one open file; anything else there stays.
-            return _links.TryRemove(link.Path, link.Identity) != LinkRemoval.NotNow;
+            return _links.TryRemove(link.Path, link.Identity, evenTheLastName) != LinkRemoval.NotNow;
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
@@ -240,9 +236,12 @@ public sealed partial class ReadableFolder
                         {
                             continue;
                         }
-                        if (!File.GetAttributes(folder).HasFlag(FileAttributes.Directory) || Directory.EnumerateFileSystemEntries(folder).Any())
+                        var attributes = File.GetAttributes(folder);
+                        if (!attributes.HasFlag(FileAttributes.Directory) || attributes.HasFlag(FileAttributes.ReparsePoint)
+                            || Directory.EnumerateFileSystemEntries(folder).Any())
                         {
-                            // Granary's links, or someone's own files: it stays, and so do the folders above it.
+                            // Granary's links, someone's own files, or a junction put there meanwhile: it stays, and so do the
+                            // folders above it.
                             break;
                         }
                         Directory.Delete(folder, recursive: false);
@@ -317,7 +316,7 @@ public sealed partial class ReadableFolder
     private static string? FolderUnder(string parent, string path)
     {
         string relative = Path.GetRelativePath(parent, path);
-        if (relative == "." || relative.StartsWith("..", StringComparison.Ordinal) || Path.IsPathRooted(relative))
+        if (relative == "." || LeadsOut(relative))
         {
             return null;
         }
@@ -329,8 +328,13 @@ public sealed partial class ReadableFolder
     private static bool IsIn(string readable, string path)
     {
         string relative = Path.GetRelativePath(readable, path);
-        return relative == "." || (!relative.StartsWith("..", StringComparison.Ordinal) && !Path.IsPathRooted(relative));
+        return relative == "." || !LeadsOut(relative);
     }
+
+    // A relative path that leaves the folder it is from: "..", one that starts with that folder, or none at all (another
+    // drive). A folder whose own name starts with dots does not.
+    private static bool LeadsOut(string relative) =>
+        relative == ".." || relative.StartsWith(".." + Path.DirectorySeparatorChar, StringComparison.Ordinal) || Path.IsPathRooted(relative);
 
     // A junction or symbolic link at the path or a folder on its way from the Readable folder: what is behind it is not
     // Granary's. A part of the way that is not there is none.

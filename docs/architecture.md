@@ -1739,19 +1739,24 @@ downloads folder each download is in:
   `CreateHardLinkW` in the app's `WindowsHardLinks`; Core's own `NoHardLinks` makes none), so it takes no space. A link
   cannot leave its volume, so each downloads folder has its own `Readable`, and a download's link is made there. A drive
   without hard links (FAT32, exFAT, most shares) gets none: the failure is logged with its code, the download stays as it
-  is, and it is not tried again until the switch is turned on again or Granary starts again. Any other failure (no
+  is, and it is not tried again until the switch is turned on again or Granary starts again. A drive that tells no file
+  apart (FAT32 and exFAT have no file ids) is known for one before any folder is made there. Any other failure (no
   access, a folder that could not be made) is tried again later.
 - **When.** One run at a time on the thread pool compares the store's downloads with what it made, after each change of
   the downloads or the settings, once the store has read the disk. A change that leaves every download's state, media
   file and missing marks as they were (progress, a position) reads no disk. A run that left something to do (a link a
-  player holds open, a media file not there yet, a list that could not be read or written) runs again after a minute,
-  then after twice as long each time up to 15 minutes. Only a run that did all it could counts as having seen the
-  downloads. A download is linked once it can play
-  (`StoredDownload.CanPlay`). Its link goes when it is deleted (also by a sign-out), when it is downloaded again (it leaves
-  Completed, or comes with a new revision; a link would otherwise keep the old file's bytes) or when its media file was
-  deleted by hand. A listed link that is no longer there (deleted by hand, or listed just before Granary closed) is made
-  again. A
-  download on a drive that is away keeps its link. Turning the switch off takes every link away.
+  program holds, a media file not there yet, a list that could not be read or written) runs again after a minute, then
+  after twice as long each time up to 15 minutes, and not at the changes in between: a download that plays changes the
+  store every few seconds. A download is linked once it can play (`StoredDownload.CanPlay`). Its link goes when it is
+  deleted (also by a sign-out) or downloaded again (it leaves Completed, or comes with a new revision; a link would
+  otherwise keep the old file's bytes). A listed link that is no longer there (deleted by hand, or listed just before
+  Granary closed) is made again at the next change or start. A download on a drive that is away keeps its link. Turning
+  the switch off takes every link away.
+- **Never the only copy.** Two names of one file look like a file kept twice in File Explorer. When the media file of a
+  download that is still there was deleted by hand, its link is the file's last name: it stays, with the switch on or
+  off, and is no longer listed, so it is the user's own file from then on (`IHardLinks.TryRemove` without
+  `evenTheLastName` reads the file's number of names from the handle it deletes through). Only a download that was
+  deleted or downloaded again takes its last name along.
 - **Only its own.** Two things are ever deleted, and nothing else:
   - *A link.* `readable-names.json` in the data folder lists every link made, with the media file's identity (volume
     serial number and file id) and the download's revision then; a link is listed before it is made, and only full paths
@@ -1779,6 +1784,9 @@ downloads folder each download is in:
   folder its first episode got, and another series of the same title gets ` (2)` (an episode's year is its own, not the
   series', so it does not tell two series apart), as does a series whose title is a file, a junction or a folder with
   someone's things in it.
+- **What it is not.** A name is the download's own file, not a copy: what another program writes into it is written into
+  the download. A downloads folder copied to another disk arrives with whole files in `Readable`, which are not the
+  download's and so stay as they are. A link is not looked for on the disk between changes: no folder is watched.
 - **English folder words.** `Readable`, `Movies`, `Series` and `Season` stay English in every language: names on disk do
   not move when the language changes, and other players recognise them.
 - **Every profile.** The tree holds every profile's downloads on this PC, as the id folders beside it do; one that

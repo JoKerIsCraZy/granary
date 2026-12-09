@@ -19,10 +19,10 @@ public sealed class WindowsHardLinks : IHardLinks
         return HardLinks.Identity(path);
     }
 
-    public LinkRemoval TryRemove(string path, string identity)
+    public LinkRemoval TryRemove(string path, string identity, bool evenTheLastName)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(path);
         ArgumentException.ThrowIfNullOrWhiteSpace(identity);
-        return HardLinks.RemoveIfSame(path, identity);
+        return HardLinks.RemoveIfSame(path, identity, evenTheLastName);
     }
 }

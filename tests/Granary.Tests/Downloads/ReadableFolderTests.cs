@@ -434,17 +434,119 @@ public sealed class ReadableFolderTests : IDisposable
     }
 
     [Fact]
-    public async Task AMediaFileDeletedByHand_TakesItsNameWithIt()
+    public async Task AMediaFileDeletedByHand_LeavesItsNameAsTheOnlyCopy()
     {
-        var movie = await AddAsync(Movie(), year: 1995);
+        // Two names of one file look like a file kept twice: whoever deletes the one in the download's folder keeps the other.
+        var movie = await AddAsync(Movie(), year: 1995, content: "the film");
         Started();
         await TurnOnAsync();
+        string link = Path.Combine(Readable, "Movies", "Heat (1995).mkv");
 
         File.Delete(movie.MediaPath!);
         _store.MarkMediaMissing(_store.Find(Scope7, "dl_m")!);
         await SyncAsync();
+        Assert.Equal("the film", await File.ReadAllTextAsync(link, Token));
 
-        Assert.Empty(ReadableFiles());
+        // Theirs from then on: not with the switch off either, and not when the download is deleted.
+        await _preferences.SetReadableNamesAsync(false);
+        await SyncAsync();
+        await _store.RemoveAsync(Scope7, "dl_m", queueServerDelete: false, Token);
+        await SyncAsync();
+
+        Assert.Equal("the film", await File.ReadAllTextAsync(link, Token));
+    }
+
+    [Fact]
+    public async Task TurningItOff_LeavesTheOnlyCopyOfADownloadStillThere()
+    {
+        var movie = await AddAsync(Movie(), year: 1995, content: "the film");
+        await AddAsync(Episode());
+        Started();
+        await TurnOnAsync();
+        // Deleted by hand, and the store has not looked yet.
+        File.Delete(movie.MediaPath!);
+
+        await _preferences.SetReadableNamesAsync(false);
+        await SyncAsync();
+
+        Assert.Equal([Path.Combine("Movies", "Heat (1995).mkv")], ReadableFiles());
+        Assert.False(Directory.Exists(Path.Combine(Readable, "Series")));
+    }
+
+    [Fact]
+    public async Task ADriveThatTellsNoFileApart_GetsNoFolders_AndIsNotTriedAgain()
+    {
+        // FAT32 and exFAT: no hard links, and no file identity to tell one by.
+        _links.NoIdentities = true;
+        await AddAsync(Movie(), year: 1995);
+        await AddAsync(Episode());
+        Started();
+        await TurnOnAsync();
+
+        // Nothing is left to try: no retry waits.
+        Assert.Null(_time.NextDue);
+        await _store.UpdateAsync(Scope7, "dl_m", r => r with { ResumeMs = 1000 }, Token);
+        await SyncAsync();
+
+        Assert.Null(_time.NextDue);
+        Assert.False(Directory.Exists(Readable));
+        Assert.Equal(0, _links.Creates);
+        Assert.Single(System.Text.RegularExpressions.Regex.Matches(_logs.All, "has no hard links"));
+    }
+
+    [Fact]
+    public async Task ARunThatLeftSomethingToDo_IsNotRepeatedAtEveryChange_OnlyAfterAWhile()
+    {
+        await AddAsync(Movie(), year: 1995);
+        // No access for now: not a drive without hard links, so it is tried again.
+        _links.FailAll = 5;
+        Started();
+        await TurnOnAsync();
+        Assert.Equal(1, _links.Creates);
+
+        // A position, as playing a download saves every few seconds.
+        await _store.UpdateAsync(Scope7, "dl_m", r => r with { ResumeMs = 1000 }, Token);
+        await SyncAsync();
+        await _store.UpdateAsync(Scope7, "dl_m", r => r with { ResumeMs = 2000 }, Token);
+        await SyncAsync();
+        Assert.Equal(1, _links.Creates);
+
+        _links.FailAll = 0;
+        _time.Advance(ReadableFolder.RetryAfter);
+        await SyncAsync();
+
+        Assert.Equal(2, _links.Creates);
+        Assert.Equal([Path.Combine("Movies", "Heat (1995).mkv")], ReadableFiles());
+    }
+
+    [Fact]
+    public async Task ASeriesWhoseTitleStartsWithDots_KeepsOneFolder()
+    {
+        await AddAsync(Episode(id: "dl_1", seriesId: "sr_d", seriesTitle: "...And Mother Makes Five", episode: 1, title: "One"));
+        await AddAsync(Episode(id: "dl_2", seriesId: "sr_d", seriesTitle: "...And Mother Makes Five", episode: 2, title: "Two"));
+        Started();
+        await TurnOnAsync();
+        await AddAsync(Episode(id: "dl_3", seriesId: "sr_d", seriesTitle: "...And Mother Makes Five", episode: 3, title: "Three"));
+        await SyncAsync();
+
+        Assert.Single(Directory.GetDirectories(Path.Combine(Readable, "Series")));
+        Assert.Equal(3, ReadableFiles().Length);
+    }
+
+    [Fact]
+    public async Task ALinkListedWithALiteralPathPrefix_IsNeverDeleted()
+    {
+        var movie = await AddAsync(Movie(), year: 1995);
+        string outside = Path.Combine(_directory, "mine", "Heat.mkv");
+        Directory.CreateDirectory(Path.GetDirectoryName(outside)!);
+        Assert.True(_links.TryCreate(outside, movie.MediaPath!, out _));
+        // Windows takes such a path as it is written, so its ".." are not taken out by a look at the full path.
+        await ListAsync(movie, @"\\?\" + Path.Combine(Readable, "Movies") + @"\..\..\..\mine\Heat.mkv");
+        Started();
+
+        await SyncAsync();
+
+        Assert.True(File.Exists(outside));
     }
 
     [Fact]

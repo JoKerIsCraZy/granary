@@ -88,12 +88,15 @@ internal sealed class ReadableLedger(string path, ILogger logger)
         }
     }
 
-    // A full path as Granary writes them, with no "..": anything else could name a folder outside the one it seems to.
+    // A full path as Granary writes them: no "..", no \\?\ or \\.\ in front (Windows takes such a path as written, ".." and
+    // all) and no ":" but the drive's (a file's stream). Anything else could name something outside the folder it seems in.
     private static bool IsNormal(string? path)
     {
         try
         {
             return !string.IsNullOrEmpty(path) && System.IO.Path.IsPathFullyQualified(path)
+                && !path.StartsWith(@"\\?\", StringComparison.Ordinal) && !path.StartsWith(@"\\.\", StringComparison.Ordinal)
+                && path.IndexOf(':', 2) < 0
                 && string.Equals(System.IO.Path.GetFullPath(path), path, StringComparison.Ordinal);
         }
         catch (Exception ex) when (ex is ArgumentException or NotSupportedException or PathTooLongException)
@@ -102,10 +105,11 @@ internal sealed class ReadableLedger(string path, ILogger logger)
         }
     }
 
-    // A link from the file is used only with all it needs, and full paths: anything else is never touched.
+    // A link from the file is used only with all it needs, full paths, and a media file named as a download's is: anything
+    // else is never touched.
     private static bool IsWhole(ReadableLink? link) =>
         link is { ServerEntryId.Length: > 0, AccountId.Length: > 0, ProfileId.Length: > 0, DownloadId.Length: > 0, Identity.Length: > 0 }
-        && IsNormal(link.Path) && IsNormal(link.Media);
+        && IsNormal(link.Path) && IsNormal(link.Media) && DownloadPaths.IsMediaName(System.IO.Path.GetFileName(link.Media));
 }
 
 /// <summary><c>readable-names.json</c>.</summary>

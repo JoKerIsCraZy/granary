@@ -27,6 +27,7 @@ internal static partial class HardLinks
     private const uint Delete = 0x00010000;
     private const uint FileAttributeDirectory = 0x10;
     private const uint FileAttributeReparsePoint = 0x400;
+    private const int FileStandardInfo = 1;
     private const int FileDispositionInfo = 4;
     private const int FileAttributeTagInfo = 9;
     private const int FileDispositionInfoEx = 21;
@@ -65,15 +66,21 @@ internal static partial class HardLinks
         {
             return null;
         }
+        // A file system without such ids answers zero for every file: that tells none apart.
+        if (info.FileIdLow == 0 && info.FileIdHigh == 0)
+        {
+            return null;
+        }
         return string.Create(CultureInfo.InvariantCulture, $"{info.VolumeSerialNumber:x16}-{info.FileIdHigh:x16}{info.FileIdLow:x16}");
     }
 
     /// <summary>
     /// Takes the name <paramref name="path"/> away while the file there has <paramref name="identity"/>. The file is opened
     /// once, itself and never what a link there points at; its kind and identity are read from that handle and the name is
-    /// deleted through it, so what is deleted is what was looked at.
+    /// deleted through it, so what is deleted is what was looked at. Without <paramref name="evenTheLastName"/>, a file
+    /// with no other name stays.
     /// </summary>
-    public static LinkRemoval RemoveIfSame(string path, string identity)
+    public static LinkRemoval RemoveIfSame(string path, string identity, bool evenTheLastName)
     {
         using SafeFileHandle handle = CreateFileW(Extended(path), Delete | FileReadAttributes, FileShareAll, IntPtr.Zero, OpenExisting,
             FileFlagOpenReparsePoint | FileFlagBackupSemantics, IntPtr.Zero);
@@ -97,6 +104,17 @@ internal static partial class HardLinks
         if (!string.Equals(found, identity, StringComparison.Ordinal))
         {
             return LinkRemoval.Left;
+        }
+        if (!evenTheLastName)
+        {
+            if (!GetFileInformationByHandleEx(handle, FileStandardInfo, out FileStandardInformation standard, (uint)Marshal.SizeOf<FileStandardInformation>()))
+            {
+                return LinkRemoval.NotNow;
+            }
+            if (standard.NumberOfLinks < 2)
+            {
+                return LinkRemoval.Left;
+            }
         }
         uint flags = DispositionDeletePosix;
         if (SetFileInformationByHandle(handle, FileDispositionInfoEx, in flags, sizeof(uint)))
@@ -128,6 +146,16 @@ internal static partial class HardLinks
     }
 
     [StructLayout(LayoutKind.Sequential)]
+    private struct FileStandardInformation
+    {
+        public long AllocationSize;
+        public long EndOfFile;
+        public uint NumberOfLinks;
+        public byte DeletePending;
+        public byte Directory;
+    }
+
+    [StructLayout(LayoutKind.Sequential)]
     private struct FileAttributeTagInformation
     {
         public uint FileAttributes;
@@ -150,6 +178,11 @@ internal static partial class HardLinks
     [LibraryImport("kernel32.dll", SetLastError = true)]
     [return: MarshalAs(UnmanagedType.Bool)]
     private static partial bool GetFileInformationByHandleEx(SafeFileHandle file, int fileInformationClass, out FileAttributeTagInformation information,
+        uint bufferSize);
+
+    [LibraryImport("kernel32.dll", SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static partial bool GetFileInformationByHandleEx(SafeFileHandle file, int fileInformationClass, out FileStandardInformation information,
         uint bufferSize);
 
     [LibraryImport("kernel32.dll", SetLastError = true)]
