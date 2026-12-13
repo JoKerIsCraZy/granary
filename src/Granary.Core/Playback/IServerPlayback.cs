@@ -210,6 +210,12 @@ public interface IServerPlayback : IAsyncDisposable
 
     string? RequestedFileId { get; }
 
+    /// <summary>
+    /// The subtitle language the profile's preferences resolve to for the title (<c>effective_subtitle_language</c>),
+    /// which Add Subtitles starts its search on; null without one.
+    /// </summary>
+    string? PreferredSubtitleLanguage { get; }
+
     /// <summary>Plays file <paramref name="fileId"/> of the title from where the viewer is, in a new session.</summary>
     void SelectVersion(string fileId);
 
