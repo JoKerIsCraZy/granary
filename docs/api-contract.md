@@ -1153,7 +1153,8 @@ it as Silo's apps do, from its start (`PlayRequest.FromStart`), and as it is no 
 - `GET /api/v2/catalog/series/{id}/seasons/{num}/episodes` → `{ "items": Episode[] }`; `Episode`:
   `content_id`, `season_number`, `episode_number`, `title`, `runtime` (min), `overview?`,
   `air_date?`, `still_url?`, `still_is_episode_still?` ([6.6.3](#663-episode-spoilers)), `user_data?`,
-  `files?[{ file_id, resolution?, hdr, file_size }]`.
+  `files?[{ file_id, resolution?, hdr, file_size }]`, and on a row whose video holds several episodes
+  `episode_number_end?` and `spanned_episodes?[{ content_id, episode_number, title, overview? }]` (below).
 - `GET /api/v2/catalog/items/{season_id}/episodes` lists episodes of a season item (a series id is
   `404`).
 - A season's listing holds only the episodes with a file in a library (`episode_libraries`): an episode whose file is
@@ -1164,7 +1165,17 @@ it as Silo's apps do, from its start (`PlayRequest.FromStart`), and as it is no 
   `multi_episode_start` and `multi_episode_end` (item detail and versions, 7.6). The current server gives each later
   episode of the range a membership of its own (`internal/catalog/multi_episode_files.go`), so the listing has E05 and
   E06 as two rows with the same `file_id`. A server from before that, or one whose next scan has not yet restored the
-  ranges a 2026-10-28 migration cleared, lists E05 only. An episode row never carries the range.
+  ranges a 2026-10-28 migration cleared, lists E05 only. Those servers' episode rows never carry the range.
+- A newer server folds such a file into one row (`silo-server/docs/catalog-api.md`, "Multi-episode files";
+  `catalog.FoldSpannedEpisodes`): both episode listings give the file's first episode `episode_number_end` (the last
+  episode the file plays) and `spanned_episodes` (the later episodes, in order), and those later episodes are no rows of
+  their own. Both members are absent on a single episode, so their presence is the feature check; Granary treats an end
+  that is not past the row's own number as none. An episode folds only when it and the first always play the same video
+  for this viewer, so two viewers can see different rows. Marking the first episode watched or unwatched marks the
+  folded ones too, and finishing the file marks them all. A folded episode keeps its own detail page
+  (`GET /api/v2/catalog/items/{id}`), which carries no range: the row that plays it is the one whose `spanned_episodes`
+  has its `content_id`. Granary uses the row for an episode card's name and "2 episodes", for the gaps of a season's
+  grid, for the step back in the player, and on the two episode pages (docs/ui-design.md, "A row of several episodes").
 - Next episode: `play_content_id` on series/season detail and seasons; `/watch` has no
   next-episode field. Android picks the initial season (in progress → partly watched → first
   unplayed → first; specials last) and resolves the next episode from the season lists.

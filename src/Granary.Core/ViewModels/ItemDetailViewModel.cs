@@ -520,6 +520,7 @@ public sealed partial class ItemDetailViewModel : ObservableObject
         Breadcrumbs = [];
         Overview = "";
         IsOverviewHidden = false;
+        ResetEpisodeRange();
         ResetTitlePage();
         BackdropUrl = null;
         BackdropThumbhash = "";
@@ -698,7 +699,8 @@ public sealed partial class ItemDetailViewModel : ObservableObject
         var seasons = await seasonsLoad;
         if (generation == _generation && seasons?.Items.FirstOrDefault(s => s.SeasonNumber == number) is { } season)
         {
-            Breadcrumbs = DetailFacts.Breadcrumbs(item, season);
+            _crumbSeason = season;
+            ShowEpisodeCrumbs(item);
         }
         var episodes = await episodesLoad;
         if (generation == _generation && episodes is not null)

@@ -8,6 +8,8 @@ release's section is what its update says it changes (docs/release.md).
 
 ### Added
 
+- **Multi-episode files:** a file that holds several episodes shows as one episode, such as S01E04–E05, where your Silo
+  server lists it so.
 - **Subtitle brightness** in the player's Subtitle appearance panel, with a Silo server that has the setting: dim
   subtitles for SDR and for HDR pictures separately. PGS and other image subtitles dim in HDR only.
 

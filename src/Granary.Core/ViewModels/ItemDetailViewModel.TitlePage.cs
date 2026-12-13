@@ -145,7 +145,7 @@ public sealed partial class ItemDetailViewModel
         _metaListedEpisodes = listedEpisodes ?? _metaListedEpisodes;
         if (_item is { } item)
         {
-            MetaLine = DetailFacts.MetaLine(item, _metaSeasons, _metaListedEpisodes, TitlePage.ShowsAdvisoryAge);
+            MetaLine = DetailFacts.MetaLine(item, _metaSeasons, _metaListedEpisodes, TitlePage.ShowsAdvisoryAge, _rangeRow);
         }
     }
 }
