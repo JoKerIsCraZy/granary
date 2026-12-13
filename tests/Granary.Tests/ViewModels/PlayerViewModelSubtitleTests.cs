@@ -1,9 +1,13 @@
 using Granary.Core.Api.Playback;
+using Granary.Core.Api.Subtitles;
+using Granary.Core.Auth;
 using Granary.Core.Playback;
 using Granary.Core.Settings;
 using Granary.Core.ViewModels;
+using Granary.Core.ViewModels.Player;
 using Granary.Core.ViewModels.Settings;
 using Granary.Tests.Fakes;
+using Granary.Tests.Profiles;
 using Granary.Tests.Settings;
 
 namespace Granary.Tests.ViewModels;
@@ -114,14 +118,25 @@ public sealed class PlayerViewModelSubtitleTests
     }
 
     [Fact]
-    public async Task AddSubtitles_IsToldTheProfilesSubtitleLanguage()
+    public async Task AddSubtitles_OpensForTheFileThatPlays_OnTheProfilesSubtitleLanguage()
     {
+        var silo = new ScriptedSilo();
+        silo.On(HttpMethod.Get, "api/v2/subtitles/providers/status", ScriptedSilo.Json(System.Net.HttpStatusCode.OK,
+            """{ "allowed": true, "enabled": true, "providers": [], "revision": "1", "schema_version": 1, "state": "available" }"""));
+        var dialog = new AddSubtitlesViewModel(new SubtitlesApi(silo.Http),
+            new FakeSessionManager { State = SessionState.Ready, ActiveServer = ScriptedSilo.Server, ProfileId = "7" },
+            new LogSink().For<AddSubtitlesViewModel>());
         var viewModel = await PlayingAsync();
-        Assert.Null(viewModel.PreferredSubtitleLanguage);
 
+        // Before a plan there is no file to add to.
+        Assert.False(viewModel.OpenAddSubtitles(dialog));
+        Assert.Null(dialog.SearchLanguage);
+
+        Playback.PlayingFileId = "42";
         Playback.PreferredSubtitleLanguage = "de";
 
-        Assert.Equal("de", viewModel.PreferredSubtitleLanguage);
+        Assert.True(viewModel.OpenAddSubtitles(dialog));
+        Assert.Equal("de", dialog.SearchLanguage?.Value);
     }
 
     [Fact]

@@ -64,6 +64,17 @@ public sealed class AddSubtitlesViewModelTests : IDisposable
     }
 
     [Fact]
+    public void WithoutAChoice_ALaterTitleOpensOnItsOwnLanguage()
+    {
+        var dialog = Open("de");
+
+        dialog.Open("43", "fr");
+
+        Assert.Equal("fr", dialog.SearchLanguage?.Value);
+        Assert.Equal("fr", dialog.UploadLanguage?.Value);
+    }
+
+    [Fact]
     public void SerbianBosnianAndMacedonian_CanBeSearchedAndUploaded()
     {
         var dialog = Open();

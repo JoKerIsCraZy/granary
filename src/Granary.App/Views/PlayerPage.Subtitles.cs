@@ -38,7 +38,7 @@ public sealed partial class PlayerPage
     private void OnAddSubtitlesClick(object sender, RoutedEventArgs e)
     {
         SubtitleMenu.Hide();
-        if (ViewModel.SubtitleFileId is not { } fileId)
+        if (ViewModel.SubtitleFileId is null)
         {
             return;
         }
@@ -49,7 +49,7 @@ public sealed partial class PlayerPage
             _addSubtitles.Added += OnSubtitleAdded;
             AddSubtitlesPanel.ViewModel = _addSubtitles;
         }
-        _addSubtitles.Open(fileId, ViewModel.PreferredSubtitleLanguage);
+        ViewModel.OpenAddSubtitles(_addSubtitles);
         AddSubtitlesPanel.Visibility = Visibility.Visible;
         ShowControls();
         AddSubtitlesPanel.FocusFirst();

@@ -21,8 +21,20 @@ public sealed partial class PlayerViewModel
     /// <summary>The file that plays, which Add Subtitles adds to; null before a plan.</summary>
     public string? SubtitleFileId => _playback?.PlayingFileId is { Length: > 0 } id ? id : null;
 
-    /// <summary>The profile's subtitle language for the title, which Add Subtitles starts its search on; null without one.</summary>
-    public string? PreferredSubtitleLanguage => _playback?.PreferredSubtitleLanguage;
+    /// <summary>
+    /// Puts <paramref name="dialog"/> up for the file that plays, its search on the profile's subtitle language for the
+    /// title; false, and nothing opened, before a plan.
+    /// </summary>
+    public bool OpenAddSubtitles(Player.AddSubtitlesViewModel dialog)
+    {
+        ArgumentNullException.ThrowIfNull(dialog);
+        if (SubtitleFileId is not { } fileId)
+        {
+            return false;
+        }
+        dialog.Open(fileId, _playback?.PreferredSubtitleLanguage);
+        return true;
+    }
 
     /// <summary>
     /// The C key: the subtitle that shows goes off, remembered; with none showing, the one remembered comes back. Both

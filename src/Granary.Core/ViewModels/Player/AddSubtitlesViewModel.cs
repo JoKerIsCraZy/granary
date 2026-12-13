@@ -43,6 +43,9 @@ public sealed partial class AddSubtitlesViewModel(SubtitlesApi api, ISessionMana
     private string _mediaFileId = "";
     private byte[]? _file;
     private bool _languageOverride;
+
+    // The viewer picked the search language: it stays for the page's later titles too.
+    private bool _searchChosen;
     private bool _applying;
 
     // Bumped when the dialog opens or closes: an answer for an earlier opening changes nothing.
@@ -132,9 +135,10 @@ public sealed partial class AddSubtitlesViewModel(SubtitlesApi api, ISessionMana
             : "";
 
     /// <summary>
-    /// Puts the dialog up afresh for <paramref name="mediaFileId"/>. The first time, the search starts on
-    /// <paramref name="preferredLanguage"/>, the profile's subtitle language, as the web's and the Android app's; after
-    /// that the languages stay as last chosen.
+    /// Puts the dialog up afresh for <paramref name="mediaFileId"/>. The search starts on
+    /// <paramref name="preferredLanguage"/>, the profile's subtitle language for the title, as the web's and the Android
+    /// app's, until the viewer picks a language: that one stays while the page plays. The upload starts on the search's
+    /// language each time, as the web's form does, and follows the file's detected language from there.
     /// </summary>
     public void Open(string mediaFileId, string? preferredLanguage = null)
     {
@@ -150,7 +154,10 @@ public sealed partial class AddSubtitlesViewModel(SubtitlesApi api, ISessionMana
         _applying = true;
         try
         {
-            SearchLanguage ??= SearchLanguages.First(c => c.Value == OpeningLanguage(preferredLanguage));
+            if (!_searchChosen || SearchLanguage is null)
+            {
+                SearchLanguage = SearchLanguages.First(c => c.Value == OpeningLanguage(preferredLanguage));
+            }
             UploadLanguage = UploadLanguages.FirstOrDefault(c => c.Value == SearchLanguage.Value) ?? UploadLanguages[0];
             DetectionSource = "";
             _languageOverride = false;
@@ -427,6 +434,14 @@ public sealed partial class AddSubtitlesViewModel(SubtitlesApi api, ISessionMana
     }
 
     // A language the viewer chose is kept by the server as it is.
+    partial void OnSearchLanguageChanged(SettingChoice? value)
+    {
+        if (!_applying && value is not null)
+        {
+            _searchChosen = true;
+        }
+    }
+
     partial void OnUploadLanguageChanged(SettingChoice? value)
     {
         if (!_applying && value is not null)
