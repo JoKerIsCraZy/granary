@@ -34,6 +34,7 @@ public sealed class PlaybackPreferencesTests
                     + "&keys=player.playback_speed",
                 "?keys=playback.show_marker_confidence&keys=playback.show_marker_source",
                 "?keys=playback.subtitle_appearance&keys=player.subtitle_sync_ms",
+                "?keys=playback.subtitle_brightness",
                 "?keys=player.audio_sync_ms",
                 "?keys=player.sleep_timer_default_minutes",
             ],
@@ -125,6 +126,34 @@ public sealed class PlaybackPreferencesTests
         _silo.On(HttpMethod.Get, EffectivePath, ScriptedSilo.NetworkError());
 
         Assert.Equal(PlaybackPreferences.Default, await Create().ReadAsync(ScriptedSilo.Base, Token));
+    }
+
+    [Fact]
+    public async Task Read_TakesTheSubtitleBrightness_AndWhetherItIsThisDevices()
+    {
+        _silo.On(HttpMethod.Get, EffectivePath, ScriptedSilo.Json(HttpStatusCode.OK, """
+            { "items": [ { "key": "playback.subtitle_brightness", "source": "profile_device", "value": { "sdr": 90, "hdr": 55 } } ], "revision": 32 }
+            """));
+
+        var preferences = await Create().ReadAsync(ScriptedSilo.Base, Token);
+
+        Assert.Equal(new SubtitleBrightness(90, 55, 100), preferences.SubtitleBrightness);
+        Assert.True(preferences.SubtitleBrightnessOnDevice);
+    }
+
+    [Fact]
+    public async Task Read_AServerWithoutSubtitleBrightness_HasNone()
+    {
+        // An older server refuses the key (422); one that answers without it has none either.
+        _silo.On(HttpMethod.Get, EffectivePath, ScriptedSilo.Problem(422, "validation_failed"));
+        Assert.Null((await Create().ReadAsync(ScriptedSilo.Base, Token)).SubtitleBrightness);
+
+        var silo = new ScriptedSilo();
+        silo.On(HttpMethod.Get, EffectivePath, ScriptedSilo.Json(HttpStatusCode.OK, """{ "items": [], "revision": 31 }"""));
+        var preferences = await new PlaybackPreferencesReader(new SettingsApi(silo.Http), _logs.For<PlaybackPreferencesReader>())
+            .ReadAsync(ScriptedSilo.Base, Token);
+        Assert.Null(preferences.SubtitleBrightness);
+        Assert.False(preferences.SubtitleBrightnessOnDevice);
     }
 
     [Fact]

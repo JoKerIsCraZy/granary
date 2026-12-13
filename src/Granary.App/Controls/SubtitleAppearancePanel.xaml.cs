@@ -21,6 +21,8 @@ public sealed partial class SubtitleAppearancePanel : UserControl
     // The panel's small headings, which the web writes in mixed case and shows in capitals.
     public string CaptionsHeading => AppText.Upper(AppText.Get("web.settings.subtitlePanel.eyebrowDefault"));
 
+    public string BrightnessHeading => AppText.Upper(AppText.Get("web.settings.subtitlePanel.brightness"));
+
     public string TextHeading => AppText.Upper(AppText.Get("web.settings.subtitlePanel.text"));
 
     public string BackgroundHeading => AppText.Upper(AppText.Get("web.settings.subtitlePanel.background"));

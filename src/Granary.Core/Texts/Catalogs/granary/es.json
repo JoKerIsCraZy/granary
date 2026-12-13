@@ -339,6 +339,7 @@
   "granary.player.addSubtitles.fileTooLarge": "El archivo supera los {megabytes} MB.",
   "granary.player.addSubtitles.fileUnreadable": "No se pudo leer el archivo.",
   "granary.player.addSubtitles.resultName": "{hearingImpaired, select, yes {Puntuación {score}, {release}, para personas con discapacidad auditiva, {downloads} descargas, {provider}} other {Puntuación {score}, {release}, {downloads} descargas, {provider}}}",
+  "granary.player.appearance.brightnessNote": "Atenúa los subtítulos de texto. Los subtítulos PGS y otros de imagen solo se atenúan durante la reproducción en HDR, y los subtítulos ASS conservan su propio brillo.",
   "granary.player.appearance.resetFailed": "No se pudo restablecer el aspecto. Vuelve a intentarlo.",
   "granary.player.appearance.saveFailed": "No se pudo guardar. Se volverá a intentar con el próximo cambio.",
   "granary.player.appearance.verticalPosition": "Posición vertical",

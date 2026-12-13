@@ -59,6 +59,8 @@ public sealed partial class MpvPlaybackEngine
             _logger.LogInformation("The player's monitor: HDR {State}, peak {Peak} nits", display.IsHdr ? "on" : "off",
                 HdrOutput.Peak(display.MaxLuminanceNits)?.ToString(System.Globalization.CultureInfo.InvariantCulture) ?? "unknown");
             ApplyHdr();
+            // Dimmed image subtitles are scaled from the monitor's peak.
+            ApplyImageSubtitlePeak();
         }
     }
 
@@ -112,6 +114,8 @@ public sealed partial class MpvPlaybackEngine
         {
             _hdrHeld = false;
             ApplyHdr();
+            // A brightness set meanwhile waited with the HDR options.
+            ApplyImageSubtitlePeak();
             if (_hdrOn && !_hdrConfirmed)
             {
                 ScheduleHdrCheck();
@@ -126,12 +130,17 @@ public sealed partial class MpvPlaybackEngine
         {
             _hdrHeld = false;
             _hdrSet.Clear();
+            // The new mpv has its own level for image subtitles.
+            _imagePeakBefore = null;
+            _imagePeakSet = null;
             _hdrTitle = false;
             _hdrRefused = false;
             _hdrOn = false;
             _hdrConfirmed = false;
             _hdrCheck?.Change(Timeout.InfiniteTimeSpan, Timeout.InfiniteTimeSpan);
             ApplyHdr();
+            // SDR goes out again until the new mpv names its title: the subtitles follow.
+            FollowSubtitleRange();
         }
     }
 
@@ -169,6 +178,7 @@ public sealed partial class MpvPlaybackEngine
         }
         _hdrOn = on;
         _hdrConfirmed = false;
+        FollowSubtitleRange();
         if (on)
         {
             ScheduleHdrCheck();
@@ -261,6 +271,12 @@ public sealed partial class MpvPlaybackEngine
     // Once per start with a mpv.conf: the HDR options it names, and what that leaves to it.
     private void NoteFileHdr(IEnumerable<MpvConfigEntry> entries)
     {
+        // An mpv.conf that sets the level of image subtitles keeps it: Granary's brightness leaves those alone then.
+        _fileImagePeak = entries.Any(e => e.Option == ImagePeakOption);
+        if (_fileImagePeak)
+        {
+            _logger.LogInformation("mpv.conf sets {Option}; Granary leaves the brightness of image subtitles to it", ImagePeakOption);
+        }
         _fileHdr = entries.Select(e => e.Option).Where(HdrOutput.Names.Contains).ToHashSet(StringComparer.Ordinal);
         if (_fileHdr.Count == 0)
         {

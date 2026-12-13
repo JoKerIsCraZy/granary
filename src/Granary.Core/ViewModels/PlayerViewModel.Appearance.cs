@@ -53,6 +53,7 @@ public sealed partial class PlayerViewModel
             // Until the read below says otherwise: a look this device keeps would outrank what is saved here.
             _lookOnDevice = _playback?.Preferences.SubtitlesOnDevice ?? false;
         }
+        OpenBrightness();
         AppearanceStatus = AppearanceSavedText;
         IsAppearanceOpen = true;
         _ = ReadLookAsync(++_lookGeneration);
@@ -72,7 +73,7 @@ public sealed partial class PlayerViewModel
         _lookToSave = null;
         int generation = ++_lookGeneration;
         SubtitleAppearance fallback = SubtitleAppearanceEditor.WebDefault;
-        return LookSaves.RunAsync(async () =>
+        var look = LookSaves.RunAsync(async () =>
         {
             await settings.ResetAsync(SettingKeys.SubtitleAppearance, CancellationToken.None);
             _lookOnDevice = false;
@@ -94,6 +95,9 @@ public sealed partial class PlayerViewModel
                 AppearanceStatus = AppearanceSavedText;
             }
         });
+        // The brightness goes with the look, as on the web, on a server that has it: after it, and on its own, so each
+        // is either cleared or still on screen as unsaved.
+        return HasBrightness ? ResetBrightnessAsync(settings, generation) : look;
     }
 
     private SettingSaves LookSaves => _lookSaves ??= new SettingSaves(_logger);
@@ -139,10 +143,16 @@ public sealed partial class PlayerViewModel
         }
         try
         {
-            var values = await settings.ReadAsync([SettingKeys.SubtitleAppearance], CancellationToken.None);
+            // With the brightness, which a server from before it leaves out: asked every time, so a server whose answer
+            // failed when the title started still shows it.
+            var values = await settings.ReadAsync([SettingKeys.SubtitleAppearance, SettingKeys.SubtitleBrightness], CancellationToken.None);
+            if (generation != _lookGeneration)
+            {
+                return;
+            }
+            TakeBrightness(values);
             // A look still on its way to the server, or one it did not take, is newer than what it answers.
-            if (generation != _lookGeneration || _lookToSave is not null || _lookUnsaved
-                || !values.TryGetValue(SettingKeys.SubtitleAppearance, out var value))
+            if (_lookToSave is not null || _lookUnsaved || !values.TryGetValue(SettingKeys.SubtitleAppearance, out var value))
             {
                 return;
             }
@@ -179,9 +189,11 @@ public sealed partial class PlayerViewModel
         _look = look;
     }
 
-    // A new title shows the profile's look as it reads it.
+    // A new title shows the profile's look as it reads it; a read still on its way is the title's before.
     private void ResetLook()
     {
+        _lookGeneration++;
+        ResetBrightness();
         _look = null;
         _lookOnDevice = false;
         _lookUnsaved = false;

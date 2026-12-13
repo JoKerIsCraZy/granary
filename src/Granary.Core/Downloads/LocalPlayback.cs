@@ -224,6 +224,7 @@ public sealed partial class LocalPlayback : IServerPlayback
         KeepSubtitlePreference(detail);
         Preferences = preferences;
         _engine.SetSubtitleLook(preferences.Subtitles);
+        _engine.SetSubtitleBrightness(preferences.SubtitleBrightness ?? SubtitleBrightness.Default);
         _subtitleDelayMs = preferences.SubtitleDelayMs;
         _engine.SetSubtitleDelay(_subtitleDelayMs / 1000.0);
         _speed = preferences.Speed;

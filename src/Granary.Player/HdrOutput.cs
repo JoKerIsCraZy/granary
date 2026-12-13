@@ -46,6 +46,11 @@ internal static class HdrOutput
     // The top of target-peak's range in mpv (video/out/gpu/video.c).
     private const double MaxPeakNits = 10000;
 
+    // The bottom of image-subs-hdr-peak's range in mpv (video/out/gpu_next/video.c), and the gamma a colour's values are
+    // encoded with.
+    private const double MinSubtitlePeakNits = 10;
+    private const double SubtitleGamma = 2.2;
+
     /// <summary>
     /// Options of the output's colour space: a mpv.conf that names any of them, anywhere, has HDR output left to it as a
     /// whole. Granary turning the hint on beside a file's <c>target-trc</c>, say, could make an SDR target with HDR's peak.
@@ -66,6 +71,20 @@ internal static class HdrOutput
     /// <summary>The monitor's peak as mpv's <c>target-peak</c>, or null when Windows reports none that is plausible.</summary>
     public static int? Peak(double nits) =>
         double.IsFinite(nits) && nits > SdrWhiteNits ? (int)Math.Round(Math.Min(nits, MaxPeakNits)) : null;
+
+    /// <summary>
+    /// mpv's <c>image-subs-hdr-peak</c> for image subtitles dimmed to <paramref name="percent"/>: the level in nits their
+    /// white is drawn at on an HDR title. Their white shows at <paramref name="mpvPeakNits"/> (mpv's own level, 1000), or
+    /// at the monitor's peak when that is lower, since mpv maps anything brighter down to it. The clients dim by scaling
+    /// a colour's encoded values, which for light is the scale to the power of the gamma (2.2): half brightness is about a
+    /// fifth of the light. mpv takes 10 nits at least.
+    /// </summary>
+    public static int ImageSubtitlePeak(int percent, double mpvPeakNits, double monitorPeakNits)
+    {
+        double white = Peak(monitorPeakNits) is { } monitor ? Math.Min(mpvPeakNits, monitor) : mpvPeakNits;
+        double nits = white * Math.Pow(Math.Clamp(percent, 0, 100) / 100.0, SubtitleGamma);
+        return (int)Math.Round(Math.Clamp(nits, MinSubtitlePeakNits, MaxPeakNits));
+    }
 
     /// <summary>Whether Granary outputs this title as HDR.</summary>
     public static bool IsOn(DisplayColor display, bool hdrTitle, IReadOnlySet<string> fileSets) =>

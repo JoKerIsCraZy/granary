@@ -26,6 +26,7 @@ public static class SettingKeys
     public const string SubtitleMode = "playback.subtitle_mode";
     public const string ShowForcedSubtitles = "playback.show_forced_subtitles";
     public const string SubtitleAppearance = "playback.subtitle_appearance";
+    public const string SubtitleBrightness = "playback.subtitle_brightness";
     public const string SubtitleSyncMs = "player.subtitle_sync_ms";
 
     // Keys a device can keep a value of its own for; the others are the profile's alone.
@@ -33,7 +34,7 @@ public static class SettingKeys
     [
         PreferredQuality, MaxBitrateKbps, BufferingQualityMode, IntroSkipMode, ShowMarkerConfidence, ShowMarkerSource, AutoSkipRecap,
         AutoSkipCredits, AutoPlayNextPreview, AutoPlayNext, AudioLanguage, SubtitleLanguage, SubtitleMode, ShowForcedSubtitles,
-        SubtitleAppearance, SubtitleSyncMs,
+        SubtitleAppearance, SubtitleBrightness, SubtitleSyncMs,
     ];
 
     public static bool IsDeviceOverridable(string key) => DeviceOverridable.Contains(key);
@@ -50,6 +51,12 @@ public interface IProfileSettings
     /// <paramref name="clearDevice"/> that one is cleared too, so the setting reads what was saved.
     /// </summary>
     Task SaveAsync(string key, JsonElement value, bool clearDevice, CancellationToken cancellationToken);
+
+    /// <summary>
+    /// Saves <paramref name="value"/> as this device's own, which outranks the profile's as a whole: for a setting whose
+    /// value came from this device, so its other parts stay (the web's subtitle brightness).
+    /// </summary>
+    Task SaveOnDeviceAsync(string key, JsonElement value, CancellationToken cancellationToken);
 
     /// <summary>Removes the profile's value, and this device's when the key has one, so the setting inherits again.</summary>
     Task ResetAsync(string key, CancellationToken cancellationToken);
@@ -98,6 +105,9 @@ public sealed class ProfileSettings(SettingsApi api, ISessionManager session, IL
             await ClearAsync(server, key, SettingScopes.ProfileDevice, cancellationToken).ConfigureAwait(false);
         }
     }
+
+    public Task SaveOnDeviceAsync(string key, JsonElement value, CancellationToken cancellationToken) =>
+        api.SetValueAsync(Server, key, value, SettingScopes.ProfileDevice, cancellationToken);
 
     public async Task ResetAsync(string key, CancellationToken cancellationToken)
     {

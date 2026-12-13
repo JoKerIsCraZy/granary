@@ -21,6 +21,15 @@ public sealed record PlaybackPreferences(string Quality, int? MaxBitrateKbps, do
     /// <summary>The look is this device's own value, which outranks the profile's until it is cleared.</summary>
     public bool SubtitlesOnDevice { get; init; }
 
+    /// <summary>
+    /// How bright subtitles draw for each dynamic range (<c>playback.subtitle_brightness</c>); null when the server has no
+    /// such setting, and then nothing is dimmed and the player offers no brightness.
+    /// </summary>
+    public SubtitleBrightness? SubtitleBrightness { get; init; }
+
+    /// <summary>The brightness is this device's own value: a change is saved there, as the web saves it.</summary>
+    public bool SubtitleBrightnessOnDevice { get; init; }
+
     /// <summary>Subtitles this much later, negative earlier (<c>player.subtitle_sync_ms</c>), within ±10 s.</summary>
     public int SubtitleDelayMs { get; init; }
 
@@ -77,6 +86,9 @@ public sealed class PlaybackPreferencesReader(SettingsApi settings, ILogger<Play
     // quality and skip settings.
     internal static readonly string[] SubtitleKeys = ["playback.subtitle_appearance", "player.subtitle_sync_ms"];
 
+    // The subtitle brightness (settings contract 32) the same way: a server from before it has none, and dims nothing.
+    internal static readonly string[] BrightnessKeys = ["playback.subtitle_brightness"];
+
     // The same for the marker settings (docs/api-contract.md, 11.2); they need the device header, which every call sends.
     internal static readonly string[] MarkerKeys =
     [
@@ -125,6 +137,7 @@ public sealed class PlaybackPreferencesReader(SettingsApi settings, ILogger<Play
     private async Task<PlaybackPreferences> ReadAsync(Uri server, bool orKept, CancellationToken cancellationToken)
     {
         var subtitles = ReadBatchAsync(server, SubtitleKeys, "Subtitle", orKept, cancellationToken);
+        var brightness = ReadBatchAsync(server, BrightnessKeys, "Subtitle brightness", orKept, cancellationToken);
         var markers = ReadBatchAsync(server, MarkerKeys, "Marker", orKept, cancellationToken);
         var preview = ReadBatchAsync(server, PreviewKeys, "Next episode preview", orKept, cancellationToken);
         var provenance = ReadBatchAsync(server, ProvenanceKeys, "Marker provenance", orKept, cancellationToken);
@@ -140,6 +153,15 @@ public sealed class PlaybackPreferencesReader(SettingsApi settings, ILogger<Play
                 SubtitlesOnDevice = subtitleValues.Items.FirstOrDefault(i => i.Key == SubtitleKeys[0])?.Source == "profile_device",
                 SubtitleDelayMs = delay,
                 SubtitleDelayOnDevice = subtitleValues.Items.FirstOrDefault(i => i.Key == SubtitleKeys[1])?.Source == "profile_device",
+            };
+        }
+        if (await brightness.ConfigureAwait(false) is { } brightnessValues
+            && brightnessValues.Items.FirstOrDefault(i => i.Key == BrightnessKeys[0]) is { } stored)
+        {
+            preferences = preferences with
+            {
+                SubtitleBrightness = SubtitleBrightness.From(stored.Value),
+                SubtitleBrightnessOnDevice = stored.Source == "profile_device",
             };
         }
         if (await markers.ConfigureAwait(false) is { } markerValues)

@@ -211,6 +211,10 @@ internal sealed class FakePlaybackEngine : IPlaybackEngine
 
     public void SetSubtitleLift(double fraction) => SubtitleLift = fraction;
 
+    public SubtitleBrightness? SubtitleBrightness { get; private set; }
+
+    public void SetSubtitleBrightness(SubtitleBrightness brightness) => SubtitleBrightness = brightness;
+
     public int Stops { get; private set; }
 
     public void Stop() => Stops++;

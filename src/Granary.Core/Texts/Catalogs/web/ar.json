@@ -26625,6 +26625,40 @@
       "value": "عتامة الخلفية"
     }
   ],
+  "web.settings.subtitlePanel.brightness": [
+    {
+      "type": 0,
+      "value": "السطوع"
+    }
+  ],
+  "web.settings.subtitlePanel.brightnessActiveRange": [
+    {
+      "type": 0,
+      "value": "التشغيل الحالي بتنسيق "
+    },
+    {
+      "type": 1,
+      "value": "range"
+    }
+  ],
+  "web.settings.subtitlePanel.brightnessDolbyVision": [
+    {
+      "type": 0,
+      "value": "Dolby Vision"
+    }
+  ],
+  "web.settings.subtitlePanel.brightnessHdr": [
+    {
+      "type": 0,
+      "value": "HDR"
+    }
+  ],
+  "web.settings.subtitlePanel.brightnessSdr": [
+    {
+      "type": 0,
+      "value": "SDR"
+    }
+  ],
   "web.settings.subtitlePanel.close": [
     {
       "type": 0,

@@ -339,6 +339,7 @@
   "granary.player.addSubtitles.fileTooLarge": "حجم الملف أكبر من {megabytes} MB.",
   "granary.player.addSubtitles.fileUnreadable": "تعذّرت قراءة الملف.",
   "granary.player.addSubtitles.resultName": "{hearingImpaired, select, yes {الدرجة {score}، {release}، لضعاف السمع، عدد التنزيلات {downloads}، {provider}} other {الدرجة {score}، {release}، عدد التنزيلات {downloads}، {provider}}}",
+  "granary.player.appearance.brightnessNote": "يخفّف سطوع الترجمة النصية. ترجمة PGS وغيرها من ترجمات الصور يخفّ سطوعها فقط أثناء التشغيل بتنسيق HDR، وترجمة ASS تحتفظ بسطوعها.",
   "granary.player.appearance.resetFailed": "تعذّرت إعادة تعيين المظهر. حاول مرة أخرى.",
   "granary.player.appearance.saveFailed": "تعذّر الحفظ. ستُعاد المحاولة مع التغيير التالي.",
   "granary.player.appearance.verticalPosition": "الموضع العمودي",

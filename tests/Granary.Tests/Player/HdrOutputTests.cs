@@ -94,4 +94,17 @@ public sealed class HdrOutputTests
     [InlineData("srgb", false, nameof(HdrCheck.Refused))]
     public void WhatMpvTargets_ConfirmsOrRefusesTheSwitch(string? targetGamma, bool idle, string check) =>
         Assert.Equal(check, HdrOutput.Check(targetGamma, idle).ToString());
+
+    // The clients dim a colour's encoded values, which is its light to the power of 2.2: the white of image subtitles
+    // goes from where it shows (mpv's 1000 nits, or the monitor's peak below that) to that share of it.
+    [Theory]
+    [InlineData(100, 1000, 1000, 1000)]
+    [InlineData(50, 1000, 1000, 218)]
+    [InlineData(50, 1000, 600, 131)]
+    [InlineData(90, 1000, 465, 369)]
+    [InlineData(50, 1000, 4000, 218)]
+    [InlineData(50, 1000, 0, 218)]
+    [InlineData(10, 1000, 1000, 10)]
+    public void DimmedImageSubtitles_GetAShareOfTheWhiteTheyShowAt(int percent, double mpvPeak, double monitorPeak, int nits) =>
+        Assert.Equal(nits, HdrOutput.ImageSubtitlePeak(percent, mpvPeak, monitorPeak));
 }

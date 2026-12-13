@@ -18,6 +18,9 @@ public sealed partial class SubtitlePreview : UserControl
     public static readonly DependencyProperty AppearanceProperty = DependencyProperty.Register(nameof(Appearance), typeof(SubtitleAppearance),
         typeof(SubtitlePreview), new PropertyMetadata(SubtitleAppearance.Default, (sender, _) => ((SubtitlePreview)sender).Render()));
 
+    public static readonly DependencyProperty BrightnessProperty = DependencyProperty.Register(nameof(Brightness), typeof(double),
+        typeof(SubtitlePreview), new PropertyMetadata(100.0, (sender, _) => ((SubtitlePreview)sender).Render()));
+
     public static readonly DependencyProperty IsCompactProperty = DependencyProperty.Register(nameof(IsCompact), typeof(bool),
         typeof(SubtitlePreview), new PropertyMetadata(false, (sender, _) => ((SubtitlePreview)sender).ShowFrame()));
 
@@ -104,6 +107,16 @@ public sealed partial class SubtitlePreview : UserControl
         set => SetValue(AppearanceProperty, value);
     }
 
+    /// <summary>
+    /// The subtitle brightness the sample is dimmed to, in percent: its colours darker, no more see-through, as the player
+    /// dims them (the web's brightness filter on its preview).
+    /// </summary>
+    public double Brightness
+    {
+        get => (double)GetValue(BrightnessProperty);
+        set => SetValue(BrightnessProperty, value);
+    }
+
     private void AutomationPropertiesHelper()
     {
         string[] lines = Lines;
@@ -166,10 +179,13 @@ public sealed partial class SubtitlePreview : UserControl
         RenderTransform = x == 0 && y == 0 ? null : new TranslateTransform { X = x, Y = y },
     };
 
-    private static SolidColorBrush Brush(string hex, int opacityPercent)
+    private SolidColorBrush Brush(string hex, int opacityPercent)
     {
         uint rgb = uint.Parse(hex.TrimStart('#'), NumberStyles.HexNumber, CultureInfo.InvariantCulture);
         byte alpha = (byte)Math.Round(Math.Clamp(opacityPercent, 0, 100) * 2.55);
-        return new SolidColorBrush(Color.FromArgb(alpha, (byte)(rgb >> 16), (byte)(rgb >> 8), (byte)rgb));
+        double scale = double.IsFinite(Brightness) ? Math.Clamp(Brightness, 0, 100) / 100 : 1;
+        return new SolidColorBrush(Color.FromArgb(alpha, Dimmed(rgb >> 16), Dimmed(rgb >> 8), Dimmed(rgb)));
+
+        byte Dimmed(uint part) => (byte)Math.Round((byte)part * scale, MidpointRounding.AwayFromZero);
     }
 }

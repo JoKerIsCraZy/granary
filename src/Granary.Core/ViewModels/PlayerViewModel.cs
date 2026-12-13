@@ -632,6 +632,10 @@ public sealed partial class PlayerViewModel : ObservableObject, IDisposable
         }
         _engineState = state;
         ShowEngineState();
+        if (IsAppearanceOpen)
+        {
+            ShowPlayingRange();
+        }
         // A direct source plays as soon as the engine does; a server playback says so itself.
         if (PlaysDirectly && state.HasStarted && Phase == PlayerPhase.Preparing)
         {

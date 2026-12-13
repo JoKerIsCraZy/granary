@@ -22,14 +22,29 @@ internal sealed class FakeProfileSettings : IProfileSettings
 
     public bool Refuses { get; set; }
 
+    /// <summary>Only writes that name this are refused, a key's reset say.</summary>
+    public string? RefusesOnly { get; set; }
+
     public void Set(string key, string json, string source = "profile") =>
         Values[key] = new EffectiveSetting(key, JsonDocument.Parse(json).RootElement.Clone(), source);
 
-    public Task<IReadOnlyDictionary<string, EffectiveSetting>> ReadAsync(IReadOnlyList<string> keys, CancellationToken cancellationToken) =>
-        Task.FromResult<IReadOnlyDictionary<string, EffectiveSetting>>(keys.Where(Values.ContainsKey).ToDictionary(k => k, k => Values[k]));
+    /// <summary>While set, reads wait for it and answer what the values are then: a read on its way.</summary>
+    public TaskCompletionSource? ReadGate { get; set; }
+
+    public async Task<IReadOnlyDictionary<string, EffectiveSetting>> ReadAsync(IReadOnlyList<string> keys, CancellationToken cancellationToken)
+    {
+        if (ReadGate is { } gate)
+        {
+            await gate.Task;
+        }
+        return keys.Where(Values.ContainsKey).ToDictionary(k => k, k => Values[k]);
+    }
 
     public Task SaveAsync(string key, JsonElement value, bool clearDevice, CancellationToken cancellationToken) =>
         Write($"save {key} {value.GetRawText()}{(clearDevice ? " clearing the device" : "")}");
+
+    public Task SaveOnDeviceAsync(string key, JsonElement value, CancellationToken cancellationToken) =>
+        Write($"save {key} {value.GetRawText()} on the device");
 
     public Task ResetAsync(string key, CancellationToken cancellationToken) => Write($"reset {key}");
 
@@ -43,7 +58,7 @@ internal sealed class FakeProfileSettings : IProfileSettings
         {
             await gate.Task;
         }
-        if (Refuses)
+        if (Refuses || (RefusesOnly is { } only && write.Contains(only, StringComparison.Ordinal)))
         {
             throw new SiloApiException(422, new ApiProblem(ApiProblem.TypeOrigin + "validation_failed", "validation_failed", 422, null, null, null));
         }
