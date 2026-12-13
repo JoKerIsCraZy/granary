@@ -501,8 +501,9 @@ before a profile is chosen). Envelope `{ items[], avatar_upload_enabled, ... }`.
 picker needs: `id` (string), `name`, `is_primary`, `has_pin`, `is_child`, `avatar`,
 `avatar_source` (`none` | `preset` | `upload`), `avatar_url?`. A `preset` is one of the server's farm pictures
 (`/profile-avatars/farm-<id>.png`, a 256 px PNG on its origin). A server from before them answers an SVG (`image/svg+xml`), the
-only picture Granary draws as SVG: its own (`/profile-avatars/<id>.svg`, on its origin) or DiceBear's (`dicebear:<style>:<seed>`,
-at `https://api.dicebear.com/9.x/<style>/svg?…`), as that server's web draws them. Artwork requests carry no credentials. Further fields carry preferences
+only picture Granary draws as SVG: its own drawing (`/profile-avatars/<id>.svg`, on its origin). Its generated presets
+(`dicebear:<style>:<seed>`) point at a third-party service; Granary fetches a preset from the server's origin only, so such a
+profile shows its initials, as it does in Silo's apps. Artwork requests carry no credentials. Further fields carry preferences
 (`language`, `subtitle_language`, `subtitle_mode`, `quality_preference`, `max_playback_quality`,
 `auto_skip_intro`, …) and restrictions (`max_content_rating`, `allowed_library_ids[]`, …).
 

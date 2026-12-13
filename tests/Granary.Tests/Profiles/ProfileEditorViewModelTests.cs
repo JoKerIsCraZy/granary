@@ -481,13 +481,19 @@ public sealed class ProfileEditorViewModelTests
     [Fact]
     public void AServerThatDoesNotOfferTheFarmAvatars_ShowsNoPresets_AndTheStoredPictureAsItIs()
     {
-        var editor = Editor(Kid with { Avatar = "preset:dicebear:identicon:cosmic-otter", AvatarUrl = "https://api.dicebear.com/9.x/identicon/svg?seed=cosmic-otter" },
-            Household(flags: false));
+        var editor = Editor(Kid with { Avatar = "preset:avatar-3", AvatarUrl = "/profile-avatars/avatar-3.svg" }, Household(flags: false));
 
         Assert.False(editor.ShowsPresets);
         Assert.Null(editor.SelectedPreset);
-        // That server's generated picture, the one kind drawn as SVG.
-        Assert.Equal((new Uri("https://api.dicebear.com/9.x/identicon/svg?seed=cosmic-otter"), true), (editor.Preview?.Url, editor.Preview?.IsServerPreset));
+        // That server's own drawing, the one kind drawn as SVG.
+        Assert.EndsWith("/profile-avatars/avatar-3.svg", editor.Preview?.Url.AbsolutePath, StringComparison.Ordinal);
+        Assert.True(editor.Preview?.IsServerPreset);
+
+        // A picture that server generated through a third-party service is not fetched: the initial shows.
+        var generated = Editor(Kid with { Avatar = "preset:dicebear:identicon:cosmic-otter", AvatarUrl = "https://api.dicebear.com/9.x/identicon/svg?seed=cosmic-otter" },
+            Household(flags: false));
+        Assert.Null(generated.Preview);
+        Assert.Equal("Initials fallback", generated.PreviewLine);
     }
 
     [Fact]
