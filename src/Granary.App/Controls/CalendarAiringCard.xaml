@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
     An airing in the Calendar's week grid, Granary's own (the user's chosen design): a 16:9 still with rounded corners, which
-    is the middle of the airing's poster over its thumbhash (the calendar carries no still or backdrop), the badge top left
+    is the middle of the airing's poster over its thumbhash (the calendar carries no still or backdrop), or the whole 2:3
+    poster for a day's only card where its column is high enough (WholePoster), the badge top left
     (PREMIERE filled with the accent, FINALE outlined in it, the others outlined plainly), a check top right once watched,
     the air time in a chip bottom left; the title and "S3 · E4" under it. The button around it opens the airing and carries
     its name; the badge, the time and the check stay readable inside it, as the earlier cards' were.
@@ -43,7 +44,7 @@
             </Border>
         </Grid>
 
-        <StackPanel Grid.Row="1" Spacing="2" Padding="2,0">
+        <StackPanel x:Name="Caption" Grid.Row="1" Spacing="2" Padding="2,0">
             <TextBlock x:Name="TitleText" FontSize="13" FontFamily="{StaticResource SiloFontBold}" FontWeight="Bold"
                        Foreground="{StaticResource SiloForegroundBrush}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" />
             <TextBlock x:Name="CodeText" FontSize="12" FontFamily="{StaticResource SiloFontRegular}" Foreground="{StaticResource SiloMutedBrush}"

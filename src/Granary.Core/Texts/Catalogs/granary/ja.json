@@ -48,6 +48,7 @@
   "granary.auth.tagline": "Windows用Siloクライアント",
   "granary.boxSet.loading": "ボックスセットを読み込み中",
   "granary.calendar.dayEmpty": "予定なし",
+  "granary.calendar.episodeRange": "S{season} · E{first} – E{last}",
   "granary.calendar.libraryName": "ライブラリ：{library}",
   "granary.calendar.loadFailed": "カレンダーを読み込めませんでした",
   "granary.calendar.summaryEpisodes": "{count, plural, other {今週#エピソード}}",

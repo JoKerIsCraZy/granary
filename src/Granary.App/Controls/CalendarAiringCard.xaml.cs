@@ -13,12 +13,18 @@ public sealed partial class CalendarAiringCard : UserControl
     public static readonly DependencyProperty AiringProperty =
         DependencyProperty.Register(nameof(Airing), typeof(CalendarAiring), typeof(CalendarAiringCard), new PropertyMetadata(null, OnAiringChanged));
 
+    public static readonly DependencyProperty WholePosterProperty =
+        DependencyProperty.Register(nameof(WholePoster), typeof(bool), typeof(CalendarAiringCard), new PropertyMetadata(false, OnWholePosterChanged));
+
     // A width change of more than this part decodes the poster again (a window resized past a few pixels).
     private const double RedecodeChange = 0.1;
 
     // The badge's room: the still's width less its 6 px margins, and less the 20 px check and a gap while it shows.
     private const double BadgeMargins = 12;
     private const double CheckRoom = 26;
+
+    // The gap between the still and the lines under it, the card's RowSpacing.
+    private const double CaptionGap = 8;
 
     private static readonly Brush Shade = new SolidColorBrush(Windows.UI.Color.FromArgb(0xCC, 0x0E, 0x0E, 0x10));
     private static readonly Brush PlainRing = new SolidColorBrush(Windows.UI.Color.FromArgb(0x66, 0xE8, 0xE8, 0xEC));
@@ -27,6 +33,9 @@ public sealed partial class CalendarAiringCard : UserControl
     // Cancelled when the container is recycled for another airing, so the old poster stays out, and when the card leaves the
     // tree before its poster is in. Null while no poster is loading or in.
     private CancellationTokenSource? _artwork;
+
+    // The scroller of the day's column, watched while the card may show its whole poster: its height says whether that fits.
+    private ScrollViewer? _column;
     private double _width;
     private double _decodedWidth;
     private bool _loadQueued;
@@ -44,8 +53,21 @@ public sealed partial class CalendarAiringCard : UserControl
         set => SetValue(AiringProperty, value);
     }
 
+    /// <summary>
+    /// Whether the still is the whole 2:3 poster where the day's column is high enough for it: the week grid sets it for a
+    /// day's only card, whose column is otherwise empty.
+    /// </summary>
+    public bool WholePoster
+    {
+        get => (bool)GetValue(WholePosterProperty);
+        set => SetValue(WholePosterProperty, value);
+    }
+
     private static void OnAiringChanged(DependencyObject sender, DependencyPropertyChangedEventArgs e) =>
         ((CalendarAiringCard)sender).Show((CalendarAiring?)e.NewValue);
+
+    private static void OnWholePosterChanged(DependencyObject sender, DependencyPropertyChangedEventArgs e) =>
+        ((CalendarAiringCard)sender).InvalidateMeasure();
 
     // Every part is set for every airing, here rather than by x:Bind functions: containers are recycled.
     private void Show(CalendarAiring? airing)
@@ -93,15 +115,71 @@ public sealed partial class CalendarAiringCard : UserControl
     protected override Size MeasureOverride(Size availableSize)
     {
         double width = availableSize.Width;
-        if (double.IsFinite(width) && width > 0 && width != _width)
+        if (!double.IsFinite(width) || width <= 0)
+        {
+            return base.MeasureOverride(availableSize);
+        }
+        if (width != _width)
         {
             _width = width;
-            Still.Height = width * 9 / 16;
             FitBadge();
             QueueArtwork();
         }
+        if (!WholePoster)
+        {
+            WatchColumn(null);
+        }
+        Still.Height = WholePoster && PosterFits(width) ? width * 3 / 2 : width * 9 / 16;
         return base.MeasureOverride(availableSize);
     }
+
+    // A poster higher than its column would be cut again, by the column's scrolling: such a card keeps the 16:9 still. The
+    // height is the column's scroller's, which the cards in it do not change, so the answer settles (a card's own arranged
+    // size would not do: AGENTS.md, "Items of an ItemsRepeater"). Until the column is laid out the poster is taken to fit.
+    private bool PosterFits(double width)
+    {
+        WatchColumn(FindColumn());
+        if (_column is null || _column.ActualHeight <= 0)
+        {
+            return true;
+        }
+        Caption.Measure(new Size(width, double.PositiveInfinity));
+        var around = (_column.Content as FrameworkElement)?.Margin ?? new Thickness(0);
+        double room = _column.ActualHeight - around.Top - around.Bottom;
+        return (width * 3 / 2) + CaptionGap + Caption.DesiredSize.Height <= room;
+    }
+
+    private ScrollViewer? FindColumn()
+    {
+        for (var parent = VisualTreeHelper.GetParent(this); parent is not null; parent = VisualTreeHelper.GetParent(parent))
+        {
+            if (parent is ScrollViewer scroller)
+            {
+                return scroller;
+            }
+        }
+        return null;
+    }
+
+    // Looked up at every measure: a recycled card can come back in another day's column.
+    private void WatchColumn(ScrollViewer? column)
+    {
+        if (ReferenceEquals(column, _column))
+        {
+            return;
+        }
+        if (_column is not null)
+        {
+            _column.SizeChanged -= OnColumnSizeChanged;
+        }
+        _column = column;
+        if (_column is not null)
+        {
+            _column.SizeChanged += OnColumnSizeChanged;
+        }
+    }
+
+    private void OnColumnSizeChanged(object sender, SizeChangedEventArgs e) => InvalidateMeasure();
 
     // A narrow column cuts a long badge ("NEW SEASON") short rather than run it under the check.
     private void FitBadge()
@@ -131,7 +209,7 @@ public sealed partial class CalendarAiringCard : UserControl
         });
     }
 
-    // The poster decoded as wide as the card shows it: its middle fills the 16:9 still.
+    // The poster decoded as wide as the card shows it: its middle fills the 16:9 still, all of it the 2:3 one.
     private void LoadArtwork()
     {
         if (Airing?.ImageUrl is not { } url || _width <= 0 || !IsLoaded)
@@ -164,6 +242,11 @@ public sealed partial class CalendarAiringCard : UserControl
             _decodedWidth = 0;
             QueueArtwork();
         }
+        // The column was let go of on the way out: the next measure finds it again.
+        if (WholePoster)
+        {
+            InvalidateMeasure();
+        }
     }
 
     // A poster on its way when the card leaves the tree (the page left) stops loading; one that is in stays, so Back to the
@@ -175,6 +258,7 @@ public sealed partial class CalendarAiringCard : UserControl
         {
             return;
         }
+        WatchColumn(null);
         if (_artwork is not null && !_opened)
         {
             StopArtwork();

@@ -97,6 +97,8 @@
   "@granary.boxSet.loading": { "description": "A box set's page: what a screen reader says for the spinner while it loads." },
   "granary.calendar.dayEmpty": "Nothing scheduled",
   "@granary.calendar.dayEmpty": { "description": "Calendar: in a faint box under a day of the week that has no airings. Silo apps: calendar.nothingScheduled." },
+  "granary.calendar.episodeRange": "S{season} · E{first} – E{last}",
+  "@granary.calendar.episodeRange": { "description": "Calendar: under a card of the week grid that stands for several episodes of one series airing the same day, one after another. Worded as Silo's web.calendar.event.episode (S2 · E1), with the first and the last episode's numbers. {season}, {first}, {last}: numbers in Latin digits." },
   "granary.calendar.libraryName": "Library: {library}",
   "@granary.calendar.libraryName": { "description": "Calendar: what a screen reader says for the library filter button. {library}: the library chosen, or All Libraries." },
   "granary.calendar.loadFailed": "Failed to load calendar",
