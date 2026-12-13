@@ -13,8 +13,8 @@ public sealed partial class CalendarAiringCard : UserControl
     public static readonly DependencyProperty AiringProperty =
         DependencyProperty.Register(nameof(Airing), typeof(CalendarAiring), typeof(CalendarAiringCard), new PropertyMetadata(null, OnAiringChanged));
 
-    public static readonly DependencyProperty WholePosterProperty =
-        DependencyProperty.Register(nameof(WholePoster), typeof(bool), typeof(CalendarAiringCard), new PropertyMetadata(false, OnWholePosterChanged));
+    public static readonly DependencyProperty CardsInColumnProperty =
+        DependencyProperty.Register(nameof(CardsInColumn), typeof(int), typeof(CalendarAiringCard), new PropertyMetadata(0, OnCardsInColumnChanged));
 
     // A width change of more than this part decodes the poster again (a window resized past a few pixels).
     private const double RedecodeChange = 0.1;
@@ -54,19 +54,19 @@ public sealed partial class CalendarAiringCard : UserControl
     }
 
     /// <summary>
-    /// Whether the still is the whole 2:3 poster where the day's column is high enough for it: the week grid sets it for a
-    /// day's only card, whose column is otherwise empty.
+    /// How many cards the day's column has, which the week grid says: the still is the whole 2:3 poster while that many
+    /// posters fit the column, so a day shows all its covers or none. 0, as the narrow list leaves it, keeps the 16:9 still.
     /// </summary>
-    public bool WholePoster
+    public int CardsInColumn
     {
-        get => (bool)GetValue(WholePosterProperty);
-        set => SetValue(WholePosterProperty, value);
+        get => (int)GetValue(CardsInColumnProperty);
+        set => SetValue(CardsInColumnProperty, value);
     }
 
     private static void OnAiringChanged(DependencyObject sender, DependencyPropertyChangedEventArgs e) =>
         ((CalendarAiringCard)sender).Show((CalendarAiring?)e.NewValue);
 
-    private static void OnWholePosterChanged(DependencyObject sender, DependencyPropertyChangedEventArgs e) =>
+    private static void OnCardsInColumnChanged(DependencyObject sender, DependencyPropertyChangedEventArgs e) =>
         ((CalendarAiringCard)sender).InvalidateMeasure();
 
     // Every part is set for every airing, here rather than by x:Bind functions: containers are recycled.
@@ -125,28 +125,33 @@ public sealed partial class CalendarAiringCard : UserControl
             FitBadge();
             QueueArtwork();
         }
-        if (!WholePoster)
+        int cards = CardsInColumn;
+        if (cards <= 0)
         {
             WatchColumn(null);
         }
-        Still.Height = WholePoster && PosterFits(width) ? width * 3 / 2 : width * 9 / 16;
+        Still.Height = cards > 0 && PostersFit(width, cards) ? width * 3 / 2 : width * 9 / 16;
         return base.MeasureOverride(availableSize);
     }
 
-    // A poster higher than its column would be cut again, by the column's scrolling: such a card keeps the 16:9 still. The
-    // height is the column's scroller's, which the cards in it do not change, so the answer settles (a card's own arranged
-    // size would not do: AGENTS.md, "Items of an ItemsRepeater"). Until the column is laid out the poster is taken to fit.
-    private bool PosterFits(double width)
+    // Posters higher than their column would be cut again, by the column's scrolling: then every card of the day keeps
+    // the 16:9 still. Each card reckons with the same numbers (the cards are as wide and their captions as high as one
+    // another), so a day's cards agree. The height is the column's scroller's, which the cards in it do not change, so the
+    // answer settles (a card's own arranged size would not do: AGENTS.md, "Items of an ItemsRepeater"). Until the column
+    // is laid out a single poster is taken to fit, and several are not.
+    private bool PostersFit(double width, int cards)
     {
         WatchColumn(FindColumn());
         if (_column is null || _column.ActualHeight <= 0)
         {
-            return true;
+            return cards == 1;
         }
         Caption.Measure(new Size(width, double.PositiveInfinity));
         var around = (_column.Content as FrameworkElement)?.Margin ?? new Thickness(0);
         double room = _column.ActualHeight - around.Top - around.Bottom;
-        return (width * 3 / 2) + CaptionGap + Caption.DesiredSize.Height <= room;
+        double card = (width * 3 / 2) + CaptionGap + Caption.DesiredSize.Height;
+        double between = ((_column.Content as ItemsRepeater)?.Layout as StackLayout)?.Spacing ?? 0;
+        return (cards * card) + ((cards - 1) * between) <= room;
     }
 
     private ScrollViewer? FindColumn()
@@ -243,7 +248,7 @@ public sealed partial class CalendarAiringCard : UserControl
             QueueArtwork();
         }
         // The column was let go of on the way out: the next measure finds it again.
-        if (WholePoster)
+        if (CardsInColumn > 0)
         {
             InvalidateMeasure();
         }
