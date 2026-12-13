@@ -107,8 +107,10 @@
                     </Border>
                     <Border x:Name="LeftMark" Height="22" MinWidth="22" CornerRadius="11" Padding="4.4,0" HorizontalAlignment="Right"
                             Background="#A6000000" BorderBrush="#33FFFFFF" BorderThickness="1">
+                        <!-- The margin puts the digits in the pill's middle: centred by their box alone they stood a pixel left and
+                             one and a half low (measured on one digit and on two). -->
                         <TextBlock x:Name="LeftText" FontSize="11" FontFamily="{StaticResource SiloFontBold}" FontWeight="Bold" Foreground="White"
-                                   Typography.NumeralAlignment="Tabular" LineHeight="0" TextLineBounds="Tight"
+                                   LineHeight="0" TextLineBounds="Tight" Margin="2,0,0,2"
                                    HorizontalAlignment="Center" VerticalAlignment="Center" />
                     </Border>
                     <Border x:Name="StatusBadge" Style="{StaticResource SiloBadgeStyle}" HorizontalAlignment="Right">
