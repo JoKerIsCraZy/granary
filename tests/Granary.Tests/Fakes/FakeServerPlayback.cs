@@ -206,6 +206,8 @@ internal sealed class FakeServerPlayback : IServerPlayback
 
     public string? RequestedFileId { get; set; }
 
+    public string? PreferredSubtitleLanguage { get; set; }
+
     /// <summary>Every file the player switched to, in order.</summary>
     public List<string> VersionPicks { get; } = [];
 

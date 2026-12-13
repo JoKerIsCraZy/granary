@@ -2510,7 +2510,10 @@ for the window that the app, the player and a trailer share; `AppWindow`'s full-
   the server says its providers are off): a language and Search ("Searching…"), the server's warnings in yellow,
   "Select a language and press Search." until there are results, and a row per result: the score badge (green from
   70, yellow from 40, else red), the release, HI, "↓12,345" and the provider's badge (OS yellow, SDL blue, SS red,
-  UP violet), a ring while it downloads. The languages chosen stay while the page plays. A stored subtitle closes
+  UP violet), a ring while it downloads. The languages are the web's subtitle list (its common languages and Serbian,
+  Bosnian and Macedonian); the search starts on the profile's subtitle language where it is listed (its base language
+  otherwise, Norwegian for Bokmål and Nynorsk, else English) for each title, until the viewer picks one, which stays
+  while the page plays; the upload starts on the search's language each time, as the web's form. A stored subtitle closes
   the dialog and shows as the viewer's pick once a new plan lists it; the stream reloads where the viewer is.
 - **Subtitle appearance** (`SubtitleAppearancePanel`, the web's `SubtitleAppearancePanelView`): a 640 px glass card
   (`#111114` at 95 %, radius 16, white 10 % edge) on black 70 %; "CAPTIONS" over "Subtitle appearance" and a round

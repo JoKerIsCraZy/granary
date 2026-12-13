@@ -3,6 +3,7 @@ using CommunityToolkit.Mvvm.Input;
 using Granary.Core.Api;
 using Granary.Core.Api.Subtitles;
 using Granary.Core.Auth;
+using Granary.Core.Playback;
 using Granary.Core.Texts;
 using Granary.Core.ViewModels.Settings;
 using Microsoft.Extensions.Logging;
@@ -22,11 +23,12 @@ public sealed partial class AddSubtitlesViewModel(SubtitlesApi api, ISessionMana
 
     private static readonly string[] Extensions = [".srt", ".vtt", ".ass", ".ssa", ".sub"];
 
-    // The web's list for its language selects (player/utils/languageNames.ts), shown by name.
+    // The web's list for its subtitle selects (SUBTITLE_LANGUAGE_CODES in player/utils/languageNames.ts: the common
+    // languages and three more that subtitle providers serve), shown by name.
     private static readonly string[] Languages =
     [
         "en", "es", "fr", "de", "it", "pt", "pt-BR", "pt-PT", "nl", "pl", "ru", "zh", "ja", "ko", "ar", "tr", "sv", "da", "no", "fi", "hu",
-        "cs", "ro", "he", "th", "vi", "el", "bg", "hr", "sk", "sl", "uk", "id", "ms", "hi", "ta", "te", "bn", "fa",
+        "cs", "ro", "he", "th", "vi", "el", "bg", "hr", "sk", "sl", "uk", "id", "ms", "hi", "ta", "te", "bn", "fa", "sr", "bs", "mk",
     ];
 
     // web/src/player/components/SubtitleSearchModal.tsx.
@@ -41,6 +43,9 @@ public sealed partial class AddSubtitlesViewModel(SubtitlesApi api, ISessionMana
     private string _mediaFileId = "";
     private byte[]? _file;
     private bool _languageOverride;
+
+    // The viewer picked the search language: it stays for the page's later titles too.
+    private bool _searchChosen;
     private bool _applying;
 
     // Bumped when the dialog opens or closes: an answer for an earlier opening changes nothing.
@@ -129,8 +134,13 @@ public sealed partial class AddSubtitlesViewModel(SubtitlesApi api, ISessionMana
             ? AppText.Get("web.subtitles.upload.detected", ("language", language.Label), ("source", DetectionSource))
             : "";
 
-    /// <summary>Puts the dialog up afresh for <paramref name="mediaFileId"/>; the languages stay as last chosen.</summary>
-    public void Open(string mediaFileId)
+    /// <summary>
+    /// Puts the dialog up afresh for <paramref name="mediaFileId"/>. The search starts on
+    /// <paramref name="preferredLanguage"/>, the profile's subtitle language for the title, as the web's and the Android
+    /// app's, until the viewer picks a language: that one stays while the page plays. The upload starts on the search's
+    /// language each time, as the web's form does, and follows the file's detected language from there.
+    /// </summary>
+    public void Open(string mediaFileId, string? preferredLanguage = null)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(mediaFileId);
         _generation++;
@@ -144,7 +154,10 @@ public sealed partial class AddSubtitlesViewModel(SubtitlesApi api, ISessionMana
         _applying = true;
         try
         {
-            SearchLanguage ??= SearchLanguages.First(c => c.Value == "en");
+            if (!_searchChosen || SearchLanguage is null)
+            {
+                SearchLanguage = SearchLanguages.First(c => c.Value == OpeningLanguage(preferredLanguage));
+            }
             UploadLanguage = UploadLanguages.FirstOrDefault(c => c.Value == SearchLanguage.Value) ?? UploadLanguages[0];
             DetectionSource = "";
             _languageOverride = false;
@@ -421,6 +434,14 @@ public sealed partial class AddSubtitlesViewModel(SubtitlesApi api, ISessionMana
     }
 
     // A language the viewer chose is kept by the server as it is.
+    partial void OnSearchLanguageChanged(SettingChoice? value)
+    {
+        if (!_applying && value is not null)
+        {
+            _searchChosen = true;
+        }
+    }
+
     partial void OnUploadLanguageChanged(SettingChoice? value)
     {
         if (!_applying && value is not null)
@@ -429,6 +450,20 @@ public sealed partial class AddSubtitlesViewModel(SubtitlesApi api, ISessionMana
             _languageOverride = true;
         }
         OnPropertyChanged(nameof(DetectionText));
+    }
+
+    // The web's preferredSubtitleSearchLanguage: the exact tag where it is listed ("pt-BR"), else its base language, else
+    // English. Bokmål and Nynorsk open on the listed Norwegian; a three-letter code counts as its language ("ger").
+    private static string OpeningLanguage(string? preferred)
+    {
+        string tag = preferred?.Trim().Replace('_', '-') ?? "";
+        if (Languages.FirstOrDefault(code => string.Equals(code, tag, StringComparison.OrdinalIgnoreCase)) is { } exact)
+        {
+            return exact;
+        }
+        string? primary = TrackLanguages.Key(tag);
+        string? listed = primary is "nb" or "nn" ? "no" : primary;
+        return listed is not null && Languages.Contains(listed) ? listed : "en";
     }
 
     private static IReadOnlyList<SettingChoice> LanguageChoices() =>
