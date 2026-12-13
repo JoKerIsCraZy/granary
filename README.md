@@ -117,6 +117,9 @@ For development:
 - `--play <file or URL>` plays a video without a server:
   `dotnet run --project src/Granary.App -- --play C:\Videos\sample.mkv`.
 - `--play-item <content id>` plays a title of the signed-in server.
+- `--no-activate` (debug builds) shows the window behind the others without activating it, for a test run that must
+  not take the keyboard or the screen from whoever is at the PC.
+- `--page <route> [parameter]` (debug builds) starts on that page, such as `--page Calendar`.
 - `--remote` (debug builds) shows a TV remote and a game controller on screen beside the window, to try Granary
   without them; VS Code's "Granary: with TV remote" starts it.
 - `--language <tag>` (debug builds) shows Granary's texts in another of the languages it ships, such as `de`, to check
