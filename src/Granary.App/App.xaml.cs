@@ -97,8 +97,18 @@ public partial class App : Application
         }
         var started = new TaskCompletionSource();
         _window.ShowStartup(started.Task);
+        bool quiet = false;
+#if DEBUG
+        // Developer shortcut: --no-activate shows the window behind the others without activating it, for a test run that
+        // must not take the keyboard or the screen from whoever is at the PC.
+        quiet = DeveloperSwitches().Contains("--no-activate");
+        if (quiet)
+        {
+            _window.StartQuietly();
+        }
+#endif
         // Activated, and maximized at once if it was closed so.
-        Services.GetRequiredService<WindowModeService>().Show();
+        Services.GetRequiredService<WindowModeService>().Show(quiet);
 #if DEBUG
         // Developer shortcut: --remote shows a TV remote on screen beside the window (Debugging/RemoteWindow.cs).
         if (DeveloperSwitches().Contains("--remote"))
@@ -177,8 +187,16 @@ public partial class App : Application
 
         // Developer shortcuts: --play <file or URL> plays it without the server; --play-item <content id> plays a
         // title of the signed-in server.
-        StartShell(_window.Shell, DeveloperPlayRequest() is null ? null : AppRoute.Player, DeveloperPlayRequest(), started,
-            notices.ShellStarted);
+        AppRoute? firstRoute = DeveloperPlayRequest() is null ? null : AppRoute.Player;
+        object? firstParameter = DeveloperPlayRequest();
+#if DEBUG
+        // --page <route> [parameter] opens that page first, such as "--page Calendar" or "--page Item <content id>".
+        if (firstRoute is null && DeveloperPage() is { } page)
+        {
+            (firstRoute, firstParameter) = page;
+        }
+#endif
+        StartShell(_window.Shell, firstRoute, firstParameter, started, notices.ShellStarted);
     }
 
     // The language the profile chose, as kept on this PC when it was last read, else Windows' (docs/architecture.md, "Texts").
@@ -232,6 +250,25 @@ public partial class App : Application
         string[] arguments = Environment.GetCommandLineArgs();
         return Granary.Core.Auth.External.SignInLaunch.CarriesRedirect(arguments) ? [] : arguments;
     }
+
+#if DEBUG
+    // Developer shortcut: the page a test run starts on, by its route's name and, where the route takes one, its text
+    // parameter. A run that must stay in the background cannot click its way there: UI Automation's clicks bring the
+    // window forward.
+    private static (AppRoute Route, object? Parameter)? DeveloperPage()
+    {
+        string[] arguments = DeveloperSwitches();
+        int index = Array.IndexOf(arguments, "--page");
+        if (index < 0 || index + 1 >= arguments.Length || !Enum.TryParse<AppRoute>(arguments[index + 1], ignoreCase: true, out var route))
+        {
+            return null;
+        }
+        string? parameter = index + 2 < arguments.Length && !arguments[index + 2].StartsWith("--", StringComparison.Ordinal)
+            ? arguments[index + 2]
+            : null;
+        return (route, parameter);
+    }
+#endif
 
     private static PlayRequest? DeveloperPlayRequest()
     {

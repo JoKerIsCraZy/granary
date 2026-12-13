@@ -94,9 +94,13 @@ classes in `tests/Granary.Tests/Fakes`.
 - Set `GRANARY_DATA_DIR` to an empty folder for any test run or second instance. Never run against a user's own
   `%LOCALAPPDATA%\Granary`: it holds their servers, sign-ins and device id.
 - `--play <file>` plays a local file without a server. `--play-item <content id>` plays a title of the
-  signed-in server. `--remote` (debug builds) shows a TV remote on screen that sends the keys a PC remote sends
-  (`Debugging/RemoteWindow.cs`). `--language <tag>` (debug builds) shows Granary's texts in a shipped language, such as
-  `de`, enabled or not, to check converted texts.
+  signed-in server. `--no-activate` (debug builds) shows the window behind every other window without activating it: use
+  it for every test run on a PC someone is working at, or the new window takes their keyboard and covers their work
+  (`scripts/capture-window.ps1` still gets its picture). `--page <route> [parameter]` (debug builds) starts on that page,
+  such as `--page Calendar` or `--page Item <content id>` (the names of `AppRoute`): a click made by UI Automation brings
+  the window forward, so a run that must stay in the background goes to its page this way. `--remote` (debug builds) shows a TV remote on screen that sends
+  the keys a PC remote sends (`Debugging/RemoteWindow.cs`). `--language <tag>` (debug builds) shows Granary's texts in a
+  shipped language, such as `de`, enabled or not, to check converted texts.
 - Drive the running app with UI Automation patterns, not simulated global mouse or keyboard input, which lands
   in whatever window is on top.
 - Never take actions on a real server that change someone's data, such as requests, watch state or settings,

@@ -56,9 +56,24 @@ public sealed partial class WindowModeService
     /// a window, so it is done here, right before the activation, and not while the app is still being made; in full
     /// screen it is maximized as it leaves full screen instead.
     /// </summary>
-    public void Show()
+    /// <param name="quiet">
+    /// A developer's test run (<c>--no-activate</c>, debug builds): the window shows behind every other window and is not
+    /// activated, so it takes neither the keyboard nor the screen from whoever is at the PC. It stays a plain window:
+    /// maximizing and full screen both bring a window forward.
+    /// </param>
+    public void Show(bool quiet = false)
     {
         var window = _window ?? throw new InvalidOperationException("MainWindow has not attached itself.");
+        if (quiet)
+        {
+            _maximizeAtShow = false;
+            _fullScreenAtShow = false;
+            // To the bottom before it shows, so it is never drawn over another window, and again once it is there.
+            window.AppWindow.MoveInZOrderAtBottom();
+            window.AppWindow.Show(activateWindow: false);
+            window.AppWindow.MoveInZOrderAtBottom();
+            return;
+        }
         bool maximize = _maximizeAtShow;
         bool fullScreen = _fullScreenAtShow;
         _maximizeAtShow = false;
