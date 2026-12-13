@@ -87,6 +87,12 @@ public sealed record MediaCard(string Id, string Type, string Title)
     /// <summary>Whether the artwork carries a watched mark: Silo's web marks season and episode cards only.</summary>
     public bool ShowsWatchedMark { get; init; }
 
+    /// <summary>
+    /// The episodes a started, unfinished season has left, counted in the watched mark's corner (the web's
+    /// CardWatchStatus); null for a watched one, which has the mark, and for one not begun.
+    /// </summary>
+    public int? EpisodesLeft { get; init; }
+
     public bool IsFavorite { get; init; }
 
     public bool InWatchlist { get; init; }

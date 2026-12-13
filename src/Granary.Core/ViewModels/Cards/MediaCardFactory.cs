@@ -85,11 +85,14 @@ public static class MediaCardFactory
 
     /// <summary>
     /// A season poster: "Staffel 3" with "4 of 8 episodes" and the season's progress; a season without a name of its own is
-    /// "Season 3" in the language on screen, as the web's SeasonCarousel names it (getSeasonDisplayTitle).
+    /// "Season 3" in the language on screen, as the web's SeasonCarousel names it (getSeasonDisplayTitle). Its corner has
+    /// the check once watched, or the episodes left once started (the web's CardWatchStatus, from the season's rollup).
     /// </summary>
     public static MediaCard Season(Season season, Uri serverBase)
     {
         int watched = season.UserData?.WatchedCount ?? 0;
+        int left = season.UserData?.UnplayedCount ?? 0;
+        bool played = season.UserData?.Played == true;
         return new MediaCard(season.ContentId, CatalogItemTypes.Season,
             DetailText.SeasonDisplayTitle(season.SeasonNumber, season.Title, season.IsSpecials == true))
         {
@@ -102,8 +105,10 @@ public static class MediaCardFactory
             ImageThumbhash = season.PosterThumbhash,
             // A season watched to the end keeps a full bar, green, as on the web.
             Progress = season.EpisodeCount > 0 && watched > 0 ? Math.Min(1, (double)watched / season.EpisodeCount) : null,
-            IsWatched = season.UserData?.Played == true,
+            IsWatched = played,
             ShowsWatchedMark = true,
+            // An untouched season shows nothing: its count would be on every new show (remainingEpisodes).
+            EpisodesLeft = !played && watched > 0 && left > 0 ? left : null,
             PlayContentId = season.PlayContentId,
         };
     }
