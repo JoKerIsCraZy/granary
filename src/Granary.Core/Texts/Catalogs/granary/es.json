@@ -48,6 +48,7 @@
   "granary.auth.tagline": "Un cliente de Silo para Windows",
   "granary.boxSet.loading": "Cargando la saga",
   "granary.calendar.dayEmpty": "Nada programado",
+  "granary.calendar.episodeRange": "T{season} · E{first} – E{last}",
   "granary.calendar.libraryName": "Biblioteca: {library}",
   "granary.calendar.loadFailed": "No se pudo cargar el calendario",
   "granary.calendar.summaryEpisodes": "{count, plural, one {# episodio esta semana} many {# de episodios esta semana} other {# episodios esta semana}}",

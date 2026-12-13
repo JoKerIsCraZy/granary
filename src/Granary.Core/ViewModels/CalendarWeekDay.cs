@@ -54,12 +54,13 @@ public sealed record CalendarWeekDay(DateOnly Date, CalendarDayTime When, IReadO
 
 /// <summary>
 /// A card of the week grid: the poster's middle as a 16:9 still with the air time and the badge on it, the series' or
-/// movie's title and "S3 · E4" under it; its day's only card shows the whole poster. It opens the series, or the movie itself.
+/// movie's title and "S3 · E4" under it; its day's only card shows the whole poster. A series' episodes in a row on a day
+/// share one card, "S3 · E4 – E5". It opens the series, or the movie itself.
 /// </summary>
 /// <param name="OpenCommand">Takes the airing.</param>
 public sealed record CalendarAiring(string Id, string Title, ICommand OpenCommand)
 {
-    /// <summary>"S3 · E4", "Season 3" or "Movie".</summary>
+    /// <summary>"S3 · E4", "S3 · E4 – E5", "Season 3" or "Movie".</summary>
     public string Code { get; init; } = "";
 
     /// <summary>"9:00 PM" on the viewer's clock, or null when the server knows no time.</summary>
@@ -72,7 +73,7 @@ public sealed record CalendarAiring(string Id, string Title, ICommand OpenComman
 
     public bool IsWatched { get; init; }
 
-    /// <summary>Its day's only airing: the day's column has the room to show its whole poster.</summary>
+    /// <summary>Its day's only card: the day's column has the room to show its whole poster.</summary>
     public bool IsAlone { get; init; }
 
     /// <summary>The airing's poster: the calendar carries no still or backdrop.</summary>
@@ -81,7 +82,10 @@ public sealed record CalendarAiring(string Id, string Title, ICommand OpenComman
     /// <summary>The poster's blur, shown until it is in.</summary>
     public string? ImageThumbhash { get; init; }
 
-    /// <summary>"S2 · E1 - Hello" for the pointer, where the card shows only the code; null otherwise.</summary>
+    /// <summary>
+    /// "S2 · E1 - Hello" for the pointer, a line for each episode of the card, where the card shows only the code; null
+    /// otherwise.
+    /// </summary>
     public string? ToolTip { get; init; }
 
     /// <summary>"Severance, S2 · E1 - HELLO": the title and the episode in the web's capitals, as the calendar's cards were named.</summary>

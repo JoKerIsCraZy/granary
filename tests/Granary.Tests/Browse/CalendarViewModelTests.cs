@@ -164,6 +164,88 @@ public sealed class CalendarViewModelTests
         Assert.Equal([("A", true), ("B", false), ("C", false)], Aired(page).SelectMany(day => day.Airings).Select(a => (a.Title, a.IsAlone)));
     }
 
+    private static string Episode(string series, int season, int episode, string extra = "") =>
+        $$"""
+        { "content_id": "episode:{{series}}-s{{season}}e{{episode}}", "type": "episode", "title": "{{series}}", "series_id": "series:{{series}}",
+          "season_number": {{season}}, "episode_number": {{episode}}, "episode_title": "Title {{episode}}", "badges": [], "watched": false {{extra}} }
+        """;
+
+    private void AnswerDay(params string[] items) =>
+        _harness.Answer(CalendarPath, $$"""{ "events": [ { "date": "2026-10-02", "items": [ {{string.Join(",", items)}} ] } ] }""");
+
+    [Fact]
+    public async Task ASeriesEpisodesInARow_AreOneCard()
+    {
+        AnswerDay(
+            Episode("Simpsons", 38, 14, """, "air_time": "20:15" """),
+            Episode("Other", 1, 3),
+            Episode("Simpsons", 38, 15, """, "air_time": "20:45", "badges": ["finale"] """));
+
+        var page = await LoadedAsync();
+
+        var cards = Assert.Single(Aired(page)).Airings;
+        Assert.Equal(["Simpsons", "Other"], cards.Select(c => c.Title));
+        var both = cards[0];
+        Assert.Equal("episode:Simpsons-s38e14", both.Id);
+        Assert.Equal("S38 · E14 – E15", both.Code);
+        // The badge of whichever episode has one, the first one's time, each episode's title for the pointer.
+        Assert.Equal("FINALE", both.Badge);
+        Assert.Equal(CalendarBadgeKind.Finale, both.BadgeKind);
+        Assert.Equal(DateText.Time(new DateTime(2026, 1, 1, 20, 15, 0)), both.Time);
+        Assert.Equal("S38 · E14 - Title 14\nS38 · E15 - Title 15", both.ToolTip);
+        Assert.Equal($"Simpsons, S38 · E14 – E15, FINALE, {both.Time}", both.AccessibleName);
+        Assert.False(both.IsAlone);
+        // The week still counts episodes, not cards.
+        Assert.Equal("3 episodes this week · 1 finale", page.Summary);
+
+        page.OpenCommand.Execute(both);
+        Assert.Equal("series:Simpsons", Assert.Single(_harness.Navigation.Navigations).Parameter as string);
+    }
+
+    [Fact]
+    public async Task EpisodesInARow_AreOneCard_WhateverTheirOrder_AndAloneOnTheirDay()
+    {
+        AnswerDay(Episode("A", 2, 3), Episode("A", 2, 1), Episode("A", 2, 2));
+
+        var page = await LoadedAsync();
+
+        var card = Assert.Single(Assert.Single(Aired(page)).Airings);
+        Assert.Equal("S2 · E1 – E3", card.Code);
+        Assert.Equal("episode:A-s2e1", card.Id);
+        Assert.True(card.IsAlone);
+    }
+
+    [Fact]
+    public async Task OnlyEpisodesThatFollowOneAnother_ShareACard()
+    {
+        AnswerDay(
+            Episode("A", 1, 9), Episode("A", 2, 1), Episode("A", 2, 3), Episode("B", 2, 2),
+            """{ "content_id": "movie:m", "type": "movie", "title": "M", "badges": [], "watched": false }""",
+            """{ "content_id": "episode:c", "type": "season_premiere", "title": "C", "series_id": "series:C", "season_number": 4, "badges": [], "watched": false }""",
+            """{ "content_id": "episode:c2", "type": "season_premiere", "title": "C", "series_id": "series:C", "season_number": 4, "badges": [], "watched": false }""");
+
+        var page = await LoadedAsync();
+
+        Assert.Equal(["S1 · E9", "S2 · E1", "S2 · E3", "S2 · E2", "Movie", "Season 4", "Season 4"],
+            Assert.Single(Aired(page)).Airings.Select(c => c.Code));
+    }
+
+    [Fact]
+    public async Task EpisodesOnOneCard_AreWatchedOnceAllOfThemAre()
+    {
+        AnswerDay(Episode("A", 1, 1).Replace("\"watched\": false", "\"watched\": true", StringComparison.Ordinal), Episode("A", 1, 2));
+        var some = await LoadedAsync();
+        Assert.False(Assert.Single(Assert.Single(Aired(some)).Airings).IsWatched);
+
+        AnswerDay(
+            Episode("A", 1, 1).Replace("\"watched\": false", "\"watched\": true", StringComparison.Ordinal),
+            Episode("A", 1, 2).Replace("\"watched\": false", "\"watched\": true", StringComparison.Ordinal));
+        var all = await LoadedAsync();
+        var card = Assert.Single(Assert.Single(Aired(all)).Airings);
+        Assert.True(card.IsWatched);
+        Assert.Equal("A, S1 · E1 – E2, Watched", card.AccessibleName);
+    }
+
     [Fact]
     public async Task TheSummary_CountsTheWeeksEpisodesPremieresAndFinales()
     {

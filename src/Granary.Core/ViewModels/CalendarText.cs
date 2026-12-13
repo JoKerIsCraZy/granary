@@ -90,6 +90,18 @@ internal static class CalendarText
     public static string Code(CalendarEvent airing) =>
         Subtitle(airing with { EpisodeTitle = null });
 
+    /// <summary>
+    /// "S2 · E1 – E3" for a series' episodes in a row that share a card of the week grid (Granary's own: the web lists every
+    /// episode), a single airing's code otherwise.
+    /// </summary>
+    public static string Code(IReadOnlyList<CalendarEvent> run) => run.Count == 1
+        ? Code(run[0])
+        : AppText.Get("granary.calendar.episodeRange", ("season", Number(run[0].SeasonNumber)), ("first", Number(run[0].EpisodeNumber)),
+            ("last", Number(run[^1].EpisodeNumber)));
+
+    // The numbers of a code stay in Latin digits in every language, as the web's codeNumber.
+    private static string Number(int? number) => (number ?? 0).ToString(English);
+
     /// <summary>How the first of <paramref name="badges"/>, the one <see cref="Badge"/> words, is drawn.</summary>
     public static CalendarBadgeKind BadgeKind(IReadOnlyList<string> badges) => badges.FirstOrDefault() switch
     {

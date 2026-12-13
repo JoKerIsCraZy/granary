@@ -48,6 +48,7 @@
   "granary.auth.tagline": "عميل Silo لنظام Windows",
   "granary.boxSet.loading": "جارٍ تحميل سلسلة الأفلام",
   "granary.calendar.dayEmpty": "لا شيء مجدول",
+  "granary.calendar.episodeRange": "م{season} · ح{first} – ح{last}",
   "granary.calendar.libraryName": "المكتبة: {library}",
   "granary.calendar.loadFailed": "تعذّر تحميل التقويم",
   "granary.calendar.summaryEpisodes": "{count, plural, zero {# حلقة هذا الأسبوع} one {حلقة واحدة هذا الأسبوع} two {حلقتان هذا الأسبوع} few {# حلقات هذا الأسبوع} many {# حلقة هذا الأسبوع} other {# حلقة هذا الأسبوع}}",
