@@ -681,6 +681,15 @@ also walks all live XAML that .NET holds (the reference tracker), so its pause g
   recycle pool and the pool to the repeater, so the walk from a Granary control at the root took in the whole repeater.
   Placeholders never come back once their titles arrive, so each grid kept a pool of skeletons, and each of them walked
   the grid's thousands of references: 1.15 of 1.6 million references per collection. Guarded by `TemplateRootTests`.
+- The watch status in a card's top right corner (`MediaCard.ShowsWatchedMark`, `EpisodesLeft`) is two fixed elements every
+  card has, the watched mark and the count's pill, of which `ShowState` shows one or none. They are the corner's first
+  children, so that the status has the corner itself as on the web; the profile's badges for that corner are put in after
+  them (`ShowBadges` fills from `WatchStatusParts` on) and the card's own status ("NEW") stays last. What they show is
+  Core's: the mark by the card's session state (`MediaCardActions.StateOf`), the count by `MediaCardActions.EpisodesLeft`,
+  which leaves out every card of a title the session marked watched or unwatched from a card (kept by content id beside
+  the session's changes, also for a mark that failed, and dropped with them when the session or profile changes). A
+  change that fails goes back to what the session had set before it, or to none: a state kept for it would stand over
+  every later read of the title.
 - More Episodes' Now Viewing mark (`MediaCard.IsCurrent`) costs the other cards nothing: its ring (the artwork's hairline
   in the accent and one more pixel inside it, so the artwork keeps its layout) and its pill are made (`x:Load`) for the
   first marked card only, and its ping is one composition animation that stops while the card is unloaded or parked for

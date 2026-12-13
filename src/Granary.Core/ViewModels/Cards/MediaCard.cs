@@ -93,7 +93,8 @@ public sealed record MediaCard(string Id, string Type, string Title)
 
     /// <summary>
     /// The episodes a started, unfinished series or season has left, counted in the watched mark's corner; null for a
-    /// watched one, which has the mark, and for one not begun. What shows is <see cref="MediaCardActions.EpisodesLeft"/>.
+    /// watched one, which has the mark, and for one not begun. What shows is <see cref="MediaCardActions.EpisodesLeft"/>,
+    /// which leaves it out once the session marked the title from a card.
     /// </summary>
     public int? EpisodesLeft { get; init; }
 

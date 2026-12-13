@@ -69,9 +69,10 @@ skips), `SiloPlayerIconButtonStyle` (bare icon: mute, full screen) and `SiloPlay
   read as "4 episodes left"); one not begun has neither, so a library of new shows is not covered in numbers. It is no
   setting and shows whether or not badges are on; a wide card never has it, an episode's still has the mark alone
   (Granary's own: the web marks an episode in its lines). A badge the profile placed top right stands under it, then the
-  card's own status. A mark set from the card's menu shows at once and takes the count along that it outdated: the server
-  marks every episode with it, so the old count shows again only where the card is read with another (as Silo's apps hide
-  the counts a pending change outdated). In a row or grid
+  card's own status. A mark set from a card's menu shows at once and takes the title's count away on every card of it,
+  whether the server answered or not: the mark changes every episode there, and a stale "N left" must not stand beside
+  the new state (as the Android app zeroes both counts on such a mark). A card does not say when it was read, so the
+  title counts again with the next session or profile, not before. In a row or grid
   the lines under the artwork follow the profile's caption choice ([poster size and caption](api-contract.md#662-poster-size-and-caption)):
   all of them, the title only, or none (then nothing under the artwork, not even its 11 px gap); a card elsewhere (an
   episode on a title's page) keeps them all, as the web's. A Continue Watching or Next Up card for the first episode of a

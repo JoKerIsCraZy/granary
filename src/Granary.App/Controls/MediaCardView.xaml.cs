@@ -288,9 +288,9 @@ public sealed partial class MediaCardView : UserControl
         var state = card is null ? new MediaCardState(false, false, false) : _actions.StateOf(card);
 
         WatchedMark.Visibility = card?.ShowsWatchedMark == true && state.IsWatched ? Visibility.Visible : Visibility.Collapsed;
-        // The count stands in the watched mark's place until the series or season is watched; a mark from the card takes
-        // the count it outdated away (MediaCardActions.EpisodesLeft).
-        int left = card is null ? 0 : MediaCardActions.EpisodesLeft(card, state) ?? 0;
+        // The count stands in the watched mark's place until the series or season is watched; a mark from a card takes
+        // the title's count away for the session (MediaCardActions.EpisodesLeft).
+        int left = card is null ? 0 : _actions.EpisodesLeft(card, state) ?? 0;
         LeftMark.Visibility = left > 0 ? Visibility.Visible : Visibility.Collapsed;
         if (left > 0)
         {
