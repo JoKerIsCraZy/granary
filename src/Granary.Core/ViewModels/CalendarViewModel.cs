@@ -321,9 +321,9 @@ public sealed partial class CalendarViewModel : ObservableObject
             Shown([.. Runs(aired.GetValueOrDefault(day) ?? []).Select(run => AiringOf(run, server, zone))])))];
     }
 
-    // A day's only card has its column to itself.
+    // Each card with how many share its day: the week grid shows whole posters while all of them fit the day's column.
     private static List<CalendarAiring> Shown(List<CalendarAiring> airings) =>
-        airings.Count == 1 ? [airings[0] with { IsAlone = true }] : airings;
+        [.. airings.Select(airing => airing with { CardsOfDay = airings.Count })];
 
     // A day's airings as its cards: a series' episodes that follow one another (S38 E14, E15) share one, which stands where
     // the first of them was listed; every other airing has its own.

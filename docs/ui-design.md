@@ -528,12 +528,13 @@ View models build `MediaCard`s with the texts already worded; the controls only 
   which is tinted with the server's accent in a 1 px ring of it; past days' cards at 62 %. Each column scrolls on its own
   (so the headers stay in place and a busy day does not stretch the others); a day without airings shows "Nothing
   scheduled" in a dashed box. A card: a 16:9 still with 10 px corners, the middle of the airing's poster over its
-  thumbhash (the calendar carries no still or backdrop, docs/api-contract.md 7.13), decoded at the card's width. A day's
-  only card has the column to itself and shows the whole 2:3 poster instead, unless the column is too low for it (a wide,
-  low window), where scrolling would cut it again; the narrow list keeps the 16:9 still. A series' episodes that follow
+  thumbhash (the calendar carries no still or backdrop, docs/api-contract.md 7.13), decoded at the card's width. While
+  all of a day's cards fit its column as whole 2:3 posters, they show those instead (one card nearly always, two on a
+  high window); a day with more than fit keeps the 16:9 stills for all its cards, since scrolling would cut the posters
+  again, and so does the narrow list. A series' episodes that follow
   one another on a day share one card ("S38 · E14 – E15", Granary's own: the web lists each), with the badge of the first
   of them that has one, the first episode's air time, the check once all are watched and every episode's title in the tooltip; such
-  a card counts as one, so alone on its day it shows the whole poster. On the still: the
+  a card counts as one when the posters are fitted. On the still: the
   air time on the viewer's clock in a dark chip bottom left; the badge top left, PREMIERE filled with the accent, FINALE
   outlined in it, NEW SEASON and a movie's release outlined plainly; a check in a dark circle top right once watched;
   under it the title (13 px Bold, cut with an ellipsis) and "S3 · E4" (12 px muted; "Season 3", "Movie"), the episode's

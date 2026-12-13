@@ -85,11 +85,11 @@
             </Button>
         </DataTemplate>
 
-        <!-- The same in the week grid, where a day's only card has the column to itself and shows its whole poster. -->
+        <!-- The same in the week grid, where a day's cards show their whole posters while all of them fit the column. -->
         <DataTemplate x:Key="ColumnAiringTemplate" x:DataType="vm:CalendarAiring">
             <Button Style="{StaticResource CalendarCardButtonStyle}" Command="{x:Bind OpenCommand}" CommandParameter="{x:Bind}"
                     AutomationProperties.Name="{x:Bind AccessibleName}" ToolTipService.ToolTip="{x:Bind ToolTip}">
-                <controls:CalendarAiringCard Airing="{x:Bind}" WholePoster="{x:Bind IsAlone}" />
+                <controls:CalendarAiringCard Airing="{x:Bind}" CardsInColumn="{x:Bind CardsOfDay}" />
             </Button>
         </DataTemplate>
     </Page.Resources>

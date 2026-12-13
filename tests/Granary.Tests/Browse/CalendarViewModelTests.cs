@@ -147,7 +147,7 @@ public sealed class CalendarViewModelTests
     }
 
     [Fact]
-    public async Task OnlyADaysSingleAiring_IsAlone()
+    public async Task EachCard_KnowsHowManyShareItsDay()
     {
         _harness.Answer(CalendarPath, """
             { "events": [
@@ -161,7 +161,7 @@ public sealed class CalendarViewModelTests
 
         var page = await LoadedAsync();
 
-        Assert.Equal([("A", true), ("B", false), ("C", false)], Aired(page).SelectMany(day => day.Airings).Select(a => (a.Title, a.IsAlone)));
+        Assert.Equal([("A", 1), ("B", 2), ("C", 2)], Aired(page).SelectMany(day => day.Airings).Select(a => (a.Title, a.CardsOfDay)));
     }
 
     private static string Episode(string series, int season, int episode, string extra = "") =>
@@ -194,7 +194,7 @@ public sealed class CalendarViewModelTests
         Assert.Equal(DateText.Time(new DateTime(2026, 1, 1, 20, 15, 0)), both.Time);
         Assert.Equal("S38 · E14 - Title 14\nS38 · E15 - Title 15", both.ToolTip);
         Assert.Equal($"Simpsons, S38 · E14 – E15, FINALE, {both.Time}", both.AccessibleName);
-        Assert.False(both.IsAlone);
+        Assert.Equal(2, both.CardsOfDay);
         // The week still counts episodes, not cards.
         Assert.Equal("3 episodes this week · 1 finale", page.Summary);
 
@@ -203,7 +203,7 @@ public sealed class CalendarViewModelTests
     }
 
     [Fact]
-    public async Task EpisodesInARow_AreOneCard_WhateverTheirOrder_AndAloneOnTheirDay()
+    public async Task EpisodesInARow_AreOneCard_WhateverTheirOrder_AndCountAsOne()
     {
         AnswerDay(Episode("A", 2, 3), Episode("A", 2, 1), Episode("A", 2, 2, """, "air_time": "20:45" """));
 
@@ -212,7 +212,8 @@ public sealed class CalendarViewModelTests
         var card = Assert.Single(Assert.Single(Aired(page)).Airings);
         Assert.Equal("S2 · E1 – E3", card.Code);
         Assert.Equal("episode:A-s2e1", card.Id);
-        Assert.True(card.IsAlone);
+        // Three episodes, one card: the count is of cards.
+        Assert.Equal(1, card.CardsOfDay);
         // The time is the first episode's, which has none here: a later one's would be read as when the card starts.
         Assert.Null(card.Time);
     }
