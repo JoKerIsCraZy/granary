@@ -175,9 +175,9 @@ skips), `SiloPlayerIconButtonStyle` (bare icon: mute, full screen) and `SiloPlay
   height after arrange shrinks every row and throws the scroll position off. For the same reason, once an episode's
   poster with its extra line is among the cards, every card keeps that line free at its foot, as the web's grid grows
   its rows to the tallest card.
-- A row in full (`SectionPage`, the web's catalog page for a section): the row's name, the web's line "Refine the
-  archive by type, era, rating, or genre.", its panel "Filters are locked to this source.", and the cards as posters,
-  Continue Watching too. No count: a section's total is only a lower bound.
+- A row in full (`SectionPage`, the web's catalog page for a section): the row's name, with no line under it (the web
+  shows its "Refine the archive by type, era, rating, or genre." on pages that can be filtered, which a row's cannot),
+  its panel "Filters are locked to this source.", and the cards as posters, Continue Watching too. No count: a section's total is only a lower bound.
 - Cards are buttons (`SiloCardButtonStyle`): Tab and Enter work, screen readers read
   `MediaCard.AccessibleName`. Card commands take the `MediaCard` as parameter. The links under a card are for the mouse,
   a pen and a finger only: for the keyboard, a remote and a screen reader the card stays one stop with one name, and
