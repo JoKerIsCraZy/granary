@@ -54,7 +54,7 @@ public sealed record CalendarWeekDay(DateOnly Date, CalendarDayTime When, IReadO
 
 /// <summary>
 /// A card of the week grid: the poster's middle as a 16:9 still with the air time and the badge on it, the series' or
-/// movie's title and "S3 · E4" under it. It opens the series, or the movie itself.
+/// movie's title and "S3 · E4" under it; its day's only card shows the whole poster. It opens the series, or the movie itself.
 /// </summary>
 /// <param name="OpenCommand">Takes the airing.</param>
 public sealed record CalendarAiring(string Id, string Title, ICommand OpenCommand)
@@ -71,6 +71,9 @@ public sealed record CalendarAiring(string Id, string Title, ICommand OpenComman
     public CalendarBadgeKind BadgeKind { get; init; }
 
     public bool IsWatched { get; init; }
+
+    /// <summary>Its day's only airing: the day's column has the room to show its whole poster.</summary>
+    public bool IsAlone { get; init; }
 
     /// <summary>The airing's poster: the calendar carries no still or backdrop.</summary>
     public Uri? ImageUrl { get; init; }

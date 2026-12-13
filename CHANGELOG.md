@@ -6,6 +6,10 @@ release's section is what its update says it changes (docs/release.md).
 
 ## [Unreleased]
 
+### Changed
+
+- **Calendar:** a day with a single title shows its whole poster, where the column is high enough.
+
 ## [0.6.4] - 2026-12-09
 
 ### Added

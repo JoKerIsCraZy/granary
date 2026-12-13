@@ -318,8 +318,12 @@ public sealed partial class CalendarViewModel : ObservableObject
         }
         return [.. Enumerable.Range(0, 7).Select(i => WeekStart.AddDays(i)).Select(day => new CalendarWeekDay(day,
             day < today ? CalendarDayTime.Past : day == today ? CalendarDayTime.Today : CalendarDayTime.Future,
-            aired.GetValueOrDefault(day) ?? []))];
+            Shown(aired.GetValueOrDefault(day) ?? [])))];
     }
+
+    // A day's only airing has its column to itself.
+    private static List<CalendarAiring> Shown(List<CalendarAiring> airings) =>
+        airings.Count == 1 ? [airings[0] with { IsAlone = true }] : airings;
 
     private CalendarAiring AiringOf(CalendarEvent airing, Uri server, TimeZoneInfo zone)
     {

@@ -147,6 +147,24 @@ public sealed class CalendarViewModelTests
     }
 
     [Fact]
+    public async Task OnlyADaysSingleAiring_IsAlone()
+    {
+        _harness.Answer(CalendarPath, """
+            { "events": [
+              { "date": "2026-10-01", "items": [ { "content_id": "movie:a", "type": "movie", "title": "A", "badges": [], "watched": false } ] },
+              { "date": "2026-10-02", "items": [
+                { "content_id": "movie:b", "type": "movie", "title": "B", "badges": [], "watched": false },
+                { "content_id": "movie:c", "type": "movie", "title": "C", "badges": [], "watched": false }
+              ] }
+            ] }
+            """);
+
+        var page = await LoadedAsync();
+
+        Assert.Equal([("A", true), ("B", false), ("C", false)], Aired(page).SelectMany(day => day.Airings).Select(a => (a.Title, a.IsAlone)));
+    }
+
+    [Fact]
     public async Task TheSummary_CountsTheWeeksEpisodesPremieresAndFinales()
     {
         _harness.Answer(CalendarPath, """
