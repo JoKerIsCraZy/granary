@@ -499,9 +499,10 @@ profiles share one account; `is_primary` marks the household parent, which is no
 `GET /api/v2/profiles` (`listProfiles`): bearer required, profile headers optional (the picker runs
 before a profile is chosen). Envelope `{ items[], avatar_upload_enabled, ... }`. Item fields the
 picker needs: `id` (string), `name`, `is_primary`, `has_pin`, `is_child`, `avatar`,
-`avatar_source` (`none` | `preset` | `upload`), `avatar_url?`. A `preset` is an SVG (`image/svg+xml`), the only picture Granary draws
-as SVG: the server's own (`/profile-avatars/<id>.svg`, on its origin) or DiceBear's (`dicebear:<style>:<seed>`, at
-`https://api.dicebear.com/9.x/<style>/svg?…`), as the web and the Apple app draw them. Artwork requests carry no credentials. Further fields carry preferences
+`avatar_source` (`none` | `preset` | `upload`), `avatar_url?`. A `preset` is one of the server's farm pictures
+(`/profile-avatars/farm-<id>.png`, a 256 px PNG on its origin). A server from before them answers an SVG (`image/svg+xml`), the
+only picture Granary draws as SVG: its own (`/profile-avatars/<id>.svg`, on its origin) or DiceBear's (`dicebear:<style>:<seed>`,
+at `https://api.dicebear.com/9.x/<style>/svg?…`), as that server's web draws them. Artwork requests carry no credentials. Further fields carry preferences
 (`language`, `subtitle_language`, `subtitle_mode`, `quality_preference`, `max_playback_quality`,
 `auto_skip_intro`, …) and restrictions (`max_content_rating`, `allowed_library_ids[]`, …).
 
@@ -811,12 +812,13 @@ Settings → Profiles, and Add profile on the picker, create, change and delete 
   stays in memory for that Add only; a refusal of a lent profile never clears the selected one.
 - `POST /api/v2/profiles` (`createProfile`, 201 → `Profile`): `name` (1..64, trimmed) required. Granary sends what the
   web's `buildProfileRequestFromDraft` sends: `name`, `is_child`, `library_restrictions_enabled`, `allowed_library_ids`
-  (strings) always; `avatar` (`preset:<id>`), `pin`, `max_content_rating`, `max_playback_quality` (`1080p` | `2160p`),
+  (strings) always; `avatar` (`preset:farm-<id>`), `pin`, `max_content_rating`, `max_playback_quality` (`1080p` | `2160p`),
   `max_advisory_age` (1..21), `require_advisory_age` and `requests_allowed: false` only when set. No member takes `null`.
 - `PATCH /api/v2/profiles/{id}` (`updateProfile` → `Profile`): omitted is unchanged, `null` clears (`avatar`, `pin`,
   `max_content_rating`, `max_advisory_age`, `max_playback_quality`). Granary sends every member the editor owns, a cleared
-  one as `null`; `pin` only to set (`"1234"`) or remove (`null`), never `""`; `avatar` not while an uploaded picture stays
-  or goes through its own call. The primary profile takes no library limit (`library_restrictions_enabled: true` or a
+  one as `null`; `pin` only to set (`"1234"`) or remove (`null`), never `""`; `avatar` only after a preset was picked or
+  put back (the web's `avatarChanged`), and not while an uploaded picture stays or goes through its own call. The primary
+  profile takes no library limit (`library_restrictions_enabled: true` or a
   non-empty list is `422`).
 - `DELETE /api/v2/profiles/{id}` (`deleteProfile`, 204): the primary profile answers `409`, one already gone `404`.
 - `PUT /api/v2/profiles/{id}/avatar` (`uploadProfileAvatar` → `Profile`): multipart, part `avatar`, JPEG, PNG or WebP, at
@@ -826,8 +828,8 @@ Settings → Profiles, and Add profile on the picker, create, change and delete 
 - The editor's libraries: `GET /api/v2/user/libraries?include_hidden=true` as the manager, so libraries the primary hid
   for itself can still be given to another profile.
 - `listProfiles` reports what a write may carry: `max_advisory_age_supported`, `require_advisory_age_supported`,
-  `requests_allowed_supported` (send those members only when true; an older server rejects unknown members) and
-  `max_profiles` (absent: no known limit). A profile's `requests_allowed` is absent on an older server and means allowed.
+  `requests_allowed_supported` (send those members only when true; an older server rejects unknown members),
+  `farm_avatars_supported` (the preset pictures are offered only when true) and `max_profiles` (absent: no known limit). A profile's `requests_allowed` is absent on an older server and means allowed.
 - **Errors.** `409` is `conflict` for a taken name, a full household and the primary's delete alike (`serviceProblem`
   keeps no finer code), so Granary checks the name (case-insensitive, trimmed) and the limit itself first, as Android's
   `hasProfileNamed` does; a `409` that still comes is the web's "Failed to save profile". `422 validation_failed` names the member in
@@ -836,9 +838,15 @@ Settings → Profiles, and Add profile on the picker, create, change and delete 
 - **The acting profile's own PIN.** Setting, changing or removing a profile's PIN advances its PIN revision and ends its
   tokens. When the acting profile's own PIN changes, Granary checks the new PIN once (`verify-pin`) and selects the same
   profile with the new token, as the web's `onSaveSuccess` does for a newly set one; a removed PIN needs no token.
-- **DiceBear.** The presets the web offers are `dicebear:<style>:<seed>` (styles `identicon`, `initials`,
-  `bottts-neutral`, `fun-emoji`, `pixel-art-neutral`; seeds `[A-Za-z0-9-]`, at most 64), sent as `preset:dicebear:…`; the
-  server also takes its own `avatar-1` … `avatar-8`. Their pictures come from `https://api.dicebear.com/9.x/<style>/svg`.
+- **Preset pictures** (silo-server `docs/images-api.md`, "Profile avatars"). A server that reports
+  `farm_avatars_supported` takes `preset:farm-<id>` and answers the same reference with `avatar_source: preset` and
+  `avatar_url` `/profile-avatars/farm-<id>.png`. The ids, by the web's categories (`lib/profile-avatars.ts`): Animals
+  `cow`, `hen`, `pig`, `sheep`, `horse`, `sheepdog`, `cat`, `duck`, `goat`, `donkey`, `rabbit`, `alpaca`; Farmers `bea`,
+  `otis`, `june`, `kit`, `dev`, `rosa`, `max`, `malik`, `hana`, `samir`, `lou`, `amina`, `tala`, `luis`, `mei`, `arun`;
+  Harvest `corn`, `pumpkin`, `apple`, `carrot`; Buildings `barn`, `silo`, `windmill`, `farmhouse`; Machines `tractor`,
+  `harvester`, `pickup`, `loader`. Such a server maps the presets from before (`dicebear:<style>:<seed>`, `avatar-1` …
+  `avatar-8`) to an animal by profile id, on reads and writes. Without the flag Granary offers no presets, as the web and
+  Silo's apps hide the picker; a profile's stored picture still shows from its `avatar_url`.
 
 ## 7. Catalog
 

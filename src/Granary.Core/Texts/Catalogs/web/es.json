@@ -659,6 +659,276 @@
       "value": "Omitir resumen"
     }
   ],
+  "profiles.farm.alpaca": [
+    {
+      "type": 0,
+      "value": "Alpaca"
+    }
+  ],
+  "profiles.farm.amina": [
+    {
+      "type": 0,
+      "value": "Amina con un hiyab naranja"
+    }
+  ],
+  "profiles.farm.animals": [
+    {
+      "type": 0,
+      "value": "Animales"
+    }
+  ],
+  "profiles.farm.apple": [
+    {
+      "type": 0,
+      "value": "Manzana"
+    }
+  ],
+  "profiles.farm.arun": [
+    {
+      "type": 0,
+      "value": "Arun con una gorra azul"
+    }
+  ],
+  "profiles.farm.barn": [
+    {
+      "type": 0,
+      "value": "Granero"
+    }
+  ],
+  "profiles.farm.bea": [
+    {
+      "type": 0,
+      "value": "Bea con una cinta roja en el pelo"
+    }
+  ],
+  "profiles.farm.buildings": [
+    {
+      "type": 0,
+      "value": "Edificios"
+    }
+  ],
+  "profiles.farm.carrot": [
+    {
+      "type": 0,
+      "value": "Zanahoria"
+    }
+  ],
+  "profiles.farm.cat": [
+    {
+      "type": 0,
+      "value": "Gato de granja"
+    }
+  ],
+  "profiles.farm.corn": [
+    {
+      "type": 0,
+      "value": "Maíz"
+    }
+  ],
+  "profiles.farm.cow": [
+    {
+      "type": 0,
+      "value": "Vaca"
+    }
+  ],
+  "profiles.farm.dev": [
+    {
+      "type": 0,
+      "value": "Dev con un turbante morado"
+    }
+  ],
+  "profiles.farm.donkey": [
+    {
+      "type": 0,
+      "value": "Burro"
+    }
+  ],
+  "profiles.farm.duck": [
+    {
+      "type": 0,
+      "value": "Pato"
+    }
+  ],
+  "profiles.farm.farmers": [
+    {
+      "type": 0,
+      "value": "Agricultores"
+    }
+  ],
+  "profiles.farm.farmhouse": [
+    {
+      "type": 0,
+      "value": "Casa de campo"
+    }
+  ],
+  "profiles.farm.goat": [
+    {
+      "type": 0,
+      "value": "Cabra"
+    }
+  ],
+  "profiles.farm.hana": [
+    {
+      "type": 0,
+      "value": "Hana con una visera amarilla"
+    }
+  ],
+  "profiles.farm.harvest": [
+    {
+      "type": 0,
+      "value": "Cosecha"
+    }
+  ],
+  "profiles.farm.harvester": [
+    {
+      "type": 0,
+      "value": "Cosechadora"
+    }
+  ],
+  "profiles.farm.hen": [
+    {
+      "type": 0,
+      "value": "Gallina"
+    }
+  ],
+  "profiles.farm.horse": [
+    {
+      "type": 0,
+      "value": "Caballo"
+    }
+  ],
+  "profiles.farm.june": [
+    {
+      "type": 0,
+      "value": "June con un sombrero de paja"
+    }
+  ],
+  "profiles.farm.kit": [
+    {
+      "type": 0,
+      "value": "Kit con un gorro verde azulado"
+    }
+  ],
+  "profiles.farm.loader": [
+    {
+      "type": 0,
+      "value": "Minicargadora"
+    }
+  ],
+  "profiles.farm.lou": [
+    {
+      "type": 0,
+      "value": "Lou con gafas verdes"
+    }
+  ],
+  "profiles.farm.luis": [
+    {
+      "type": 0,
+      "value": "Luis con un sombrero vaquero"
+    }
+  ],
+  "profiles.farm.machines": [
+    {
+      "type": 0,
+      "value": "Máquinas"
+    }
+  ],
+  "profiles.farm.malik": [
+    {
+      "type": 0,
+      "value": "Malik con rastas"
+    }
+  ],
+  "profiles.farm.max": [
+    {
+      "type": 0,
+      "value": "Max con rizos pelirrojos"
+    }
+  ],
+  "profiles.farm.mei": [
+    {
+      "type": 0,
+      "value": "Mei con el pelo plateado"
+    }
+  ],
+  "profiles.farm.otis": [
+    {
+      "type": 0,
+      "value": "Otis con bigote blanco"
+    }
+  ],
+  "profiles.farm.pickup": [
+    {
+      "type": 0,
+      "value": "Camioneta"
+    }
+  ],
+  "profiles.farm.pig": [
+    {
+      "type": 0,
+      "value": "Cerdo"
+    }
+  ],
+  "profiles.farm.pumpkin": [
+    {
+      "type": 0,
+      "value": "Calabaza"
+    }
+  ],
+  "profiles.farm.rabbit": [
+    {
+      "type": 0,
+      "value": "Conejo"
+    }
+  ],
+  "profiles.farm.rosa": [
+    {
+      "type": 0,
+      "value": "Rosa con gafas rojas"
+    }
+  ],
+  "profiles.farm.samir": [
+    {
+      "type": 0,
+      "value": "Samir con barba gris"
+    }
+  ],
+  "profiles.farm.sheep": [
+    {
+      "type": 0,
+      "value": "Oveja"
+    }
+  ],
+  "profiles.farm.sheepdog": [
+    {
+      "type": 0,
+      "value": "Perro pastor"
+    }
+  ],
+  "profiles.farm.silo": [
+    {
+      "type": 0,
+      "value": "Silo de grano"
+    }
+  ],
+  "profiles.farm.tala": [
+    {
+      "type": 0,
+      "value": "Tala con una trenza"
+    }
+  ],
+  "profiles.farm.tractor": [
+    {
+      "type": 0,
+      "value": "Tractor"
+    }
+  ],
+  "profiles.farm.windmill": [
+    {
+      "type": 0,
+      "value": "Molino de viento"
+    }
+  ],
   "requests.error.create": [
     {
       "type": 0,
@@ -13922,13 +14192,13 @@
   "web.issues.report.description": [
     {
       "type": 0,
-      "value": "Cuéntales a los administradores qué pasa. Las demás personas de este servidor no lo ven."
+      "value": "Solo tú y los administradores pueden ver tu reporte."
     }
   ],
   "web.issues.report.descriptionTracker": [
     {
       "type": 0,
-      "value": "Cuéntales a los administradores qué pasa. Las demás personas de este servidor no lo ven. También se envía, con tu nombre, al gestor de problemas que usan los administradores."
+      "value": "Solo tú y los administradores pueden ver tu reporte en Silo. También se envía, con tu nombre, al gestor de problemas que usan los administradores."
     }
   ],
   "web.issues.report.error.disabled": [
@@ -17300,12 +17570,6 @@
       "value": "Calidad de reproducción máxima"
     }
   ],
-  "web.profiles.editor.moreOptions": [
-    {
-      "type": 0,
-      "value": "Más opciones"
-    }
-  ],
   "web.profiles.editor.name": [
     {
       "type": 0,
@@ -17363,77 +17627,7 @@
   "web.profiles.editor.presetsHint": [
     {
       "type": 0,
-      "value": "Elige un estilo de DiceBear, genera opciones divertidas de forma aleatoria o déjalo en blanco para mantener las iniciales. Una imagen personalizada reemplaza los avatares predefinidos."
-    }
-  ],
-  "web.profiles.editor.presetsShowing": [
-    {
-      "type": 6,
-      "value": "count",
-      "options": {
-        "one": {
-          "value": [
-            {
-              "type": 1,
-              "value": "summary"
-            },
-            {
-              "type": 0,
-              "value": ". Se muestra "
-            },
-            {
-              "type": 1,
-              "value": "count_text"
-            },
-            {
-              "type": 0,
-              "value": " opción ahora."
-            }
-          ]
-        },
-        "many": {
-          "value": [
-            {
-              "type": 1,
-              "value": "summary"
-            },
-            {
-              "type": 0,
-              "value": ". Se muestran "
-            },
-            {
-              "type": 1,
-              "value": "count_text"
-            },
-            {
-              "type": 0,
-              "value": " de opciones ahora."
-            }
-          ]
-        },
-        "other": {
-          "value": [
-            {
-              "type": 1,
-              "value": "summary"
-            },
-            {
-              "type": 0,
-              "value": ". Se muestran "
-            },
-            {
-              "type": 1,
-              "value": "count_text"
-            },
-            {
-              "type": 0,
-              "value": " opciones ahora."
-            }
-          ]
-        }
-      },
-      "offset": 0,
-      "pluralType": "cardinal"
+      "value": "Selecciona un avatar o déjalo en blanco para mostrar las iniciales."
     }
   ],
   "web.profiles.editor.preview": [
@@ -17680,114 +17874,6 @@
     {
       "type": 0,
       "value": "Sin límite"
-    }
-  ],
-  "web.profiles.helpers.avatar.legacy.cometCat": [
-    {
-      "type": 0,
-      "value": "Gato Cometa"
-    }
-  ],
-  "web.profiles.helpers.avatar.legacy.neonPup": [
-    {
-      "type": 0,
-      "value": "Cachorro Neón"
-    }
-  ],
-  "web.profiles.helpers.avatar.legacy.novaGecko": [
-    {
-      "type": 0,
-      "value": "Geco Nova"
-    }
-  ],
-  "web.profiles.helpers.avatar.legacy.orbitBunny": [
-    {
-      "type": 0,
-      "value": "Conejito Órbita"
-    }
-  ],
-  "web.profiles.helpers.avatar.legacy.pixelPenguin": [
-    {
-      "type": 0,
-      "value": "Pingüino Píxel"
-    }
-  ],
-  "web.profiles.helpers.avatar.legacy.skyFox": [
-    {
-      "type": 0,
-      "value": "Zorro Celeste"
-    }
-  ],
-  "web.profiles.helpers.avatar.legacy.solarOwl": [
-    {
-      "type": 0,
-      "value": "Búho Solar"
-    }
-  ],
-  "web.profiles.helpers.avatar.legacy.starBear": [
-    {
-      "type": 0,
-      "value": "Oso Estelar"
-    }
-  ],
-  "web.profiles.helpers.avatar.style.botttsNeutral.label": [
-    {
-      "type": 0,
-      "value": "Bottts Neutral"
-    }
-  ],
-  "web.profiles.helpers.avatar.style.botttsNeutral.summary": [
-    {
-      "type": 0,
-      "value": "Iconos de robots modulares y adorables"
-    }
-  ],
-  "web.profiles.helpers.avatar.style.funEmoji.label": [
-    {
-      "type": 0,
-      "value": "Fun Emoji"
-    }
-  ],
-  "web.profiles.helpers.avatar.style.funEmoji.summary": [
-    {
-      "type": 0,
-      "value": "Caras grandes, coloridas y fáciles de reconocer"
-    }
-  ],
-  "web.profiles.helpers.avatar.style.identicon.label": [
-    {
-      "type": 0,
-      "value": "Identicon"
-    }
-  ],
-  "web.profiles.helpers.avatar.style.identicon.summary": [
-    {
-      "type": 0,
-      "value": "Patrones geométricos, técnicos y de alto contraste"
-    }
-  ],
-  "web.profiles.helpers.avatar.style.initials.label": [
-    {
-      "type": 0,
-      "value": "Iniciales"
-    }
-  ],
-  "web.profiles.helpers.avatar.style.initials.summary": [
-    {
-      "type": 0,
-      "value": "Avatares limpios con letras sobre fondos llamativos"
-    }
-  ],
-  "web.profiles.helpers.avatar.style.pixelArtNeutral.label": [
-    {
-      "type": 0,
-      "value": "Pixel Art Neutral"
-    }
-  ],
-  "web.profiles.helpers.avatar.style.pixelArtNeutral.summary": [
-    {
-      "type": 0,
-      "value": "Caras retro de píxeles con mucha variedad"
     }
   ],
   "web.profiles.helpers.contentRating.any": [

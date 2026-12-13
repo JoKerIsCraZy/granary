@@ -105,16 +105,15 @@ public sealed partial class ProfileEditorView : UserControl
         return saved;
     }
 
-    // Static because x:Bind function bindings in the item template call them on the type. A preset is the server's drawing or
-    // DiceBear's, the pictures that may be drawn as SVG.
-    public static AvatarImage PresetImage(Uri url) => new(url, true);
+    // Static because x:Bind function bindings in the item template call them on the type. A preset is one of the server's
+    // PNG pictures.
+    public static AvatarImage PresetImage(Uri url) => new(url, false);
 
     private void ShowChoices()
     {
         _syncing = true;
         try
         {
-            StyleBox.SelectedItem = ViewModel.ActiveStyle;
             RatingBox.SelectedItem = ViewModel.SelectedContentRating;
             AgeBox.SelectedItem = ViewModel.SelectedAdvisoryAge;
             QualityBox.SelectedItem = ViewModel.SelectedPlaybackCeiling;
@@ -130,10 +129,10 @@ public sealed partial class ProfileEditorView : UserControl
     {
         switch (e.PropertyName)
         {
-            case nameof(ProfileEditorViewModel.ActiveStyle) or nameof(ProfileEditorViewModel.SelectedContentRating)
+            case nameof(ProfileEditorViewModel.ActiveCategory) or nameof(ProfileEditorViewModel.SelectedContentRating)
                 or nameof(ProfileEditorViewModel.SelectedAdvisoryAge) or nameof(ProfileEditorViewModel.SelectedPlaybackCeiling)
                 or nameof(ProfileEditorViewModel.SelectedPreset):
-                // The Kids preset and More options change them too; and a new batch is shown before its choice is.
+                // The Kids preset changes them too; and another category's pictures are shown before the chosen one is.
                 DispatcherQueue.TryEnqueue(ShowChoices);
                 break;
             case nameof(ProfileEditorViewModel.Pin) when PinBox.Password != ViewModel.Pin:
@@ -153,9 +152,6 @@ public sealed partial class ProfileEditorView : UserControl
         }
         switch (picked)
         {
-            case ProfileAvatarStyle style when ReferenceEquals(box, StyleBox):
-                ViewModel.ActiveStyle = style;
-                break;
             case ProfileChoice<string> rating:
                 ViewModel.SelectedContentRating = rating;
                 break;

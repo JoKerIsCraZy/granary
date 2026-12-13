@@ -13,6 +13,11 @@ public sealed record ProfileCollection(IReadOnlyList<Profile> Items, bool Avatar
     public bool RequestsAllowedSupported { get; init; }
 
     /// <summary>
+    /// Profiles take the farm presets (<c>preset:farm-cow</c>); the picker shows only then, as on the web and in Silo's apps.
+    /// </summary>
+    public bool FarmAvatarsSupported { get; init; }
+
+    /// <summary>
     /// How many profiles the account may have; a create past it answers 409. Null when the server did not say, and a new
     /// profile is still offered (the web's <c>canAddProfile</c>).
     /// </summary>

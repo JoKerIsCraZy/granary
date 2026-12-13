@@ -250,7 +250,7 @@ View models build `MediaCard`s with the texts already worded; the controls only 
   stands still while Windows' animation effects are off; the icon-only rail shows the count on the icon, without the
   dot); Admin (an administrator's only, a shield), Settings and the profile at the bottom. In the icon's place the
   profile's 28 px avatar, as the web's (`components/AppSidebar.tsx`), in the rail too: its picture (`avatar_url`,
-  through the artwork cache; an upload, or a preset the server offers: its own SVG drawings or DiceBear's, as the web shows them; DiceBear's initials
+  through the artwork cache; an upload, or a preset the server offers: Silo's farm pictures, or an older server's own SVG drawings or DiceBear's, as its web shows them; DiceBear's initials
   style shows the letter) in a circle,
   filling it; without one, while it loads and after it failed, the first letter of the profile's name (else of the
   account's, else "?") in bold 12 px on the accent, in the colour labels have on it. The avatar's middle is on the other
@@ -898,8 +898,8 @@ View models build `MediaCard`s with the texts already worded; the controls only 
   - Report an issue (the web's `ActionBar.tsx` and `components/issues/ReportProblemDialog.tsx`, the flag icon) is last in ⋮
     on a movie, series, season or episode while the server takes reports from the profile (api-contract 7.20). It opens
     the web's dialog, 420 wide: "Report an issue", the title it is about ("Masterplan", "Lupin · Season 3", "Lupin ·
-    S03E01 · Chapter 1"), "Let the admins know what's wrong. Other people on this server don't see it." (with "It's
-    also sent, with your name, to the issue tracker the admins use." while a tracker is connected), "What's wrong?" with
+    S03E01 · Chapter 1"), "Only you and the admins can see your report." ("Only you and the admins can see your report
+    in Silo. It's also sent, with your name, to the issue tracker the admins use." while a tracker is connected), "What's wrong?" with
     the server's categories as round chips that wrap (Video, Audio, Subtitles, Details or artwork, Wrong version or
     edition, Other; the chosen one in the accent, the others raised and outlined), Version for a movie or episode with
     two or more files (All versions, then each file as the web's report names it, such as "Director's Cut · 2160p ·
@@ -1513,7 +1513,7 @@ add-person icon) while the household has a primary profile and room, as the apps
 primary profile's PIN first when it has one, with the web's line "Adding a profile needs the primary profile's PIN." in
 the PIN dialog, then opens the profile editor (Settings, Profiles); the new profile shows in the list read again, and
 the person still picks who is watching. A tile draws the profile's picture as the sidebar does (`ProfileAvatar`, 120 px,
-through the artwork cache) in the web's 2 px ring (border), so the server's preset pictures, which are SVG, show as on the
+through the artwork cache) in the web's 2 px ring (border), so an older server's preset pictures, which are SVG, show as on the
 web's picker; without one the web's letter (`getInitial`, 36 px bold in the accent on the surface). A profile with a PIN
 has the web's lock in a 32 px disc (surface, hairline) at the bottom end.
 
@@ -1847,8 +1847,12 @@ entry is chosen, and a controller's bumpers, which go from the chosen entry, do 
   180 px preview card (96 px avatar, the name or "Preview", and "Initials fallback", the preset's name, "Custom upload"
   or "Custom upload selected"), beside it Name (64 characters) and the PIN box ("PIN (optional)", "New PIN" for a
   profile with one, "4 digits"; digits only) with Remove PIN / Keep existing PIN as a link for a profile with a PIN.
-  Preset avatars: a style box (Identicon, Initials, Bottts Neutral, Fun Emoji, Pixel Art Neutral), "Showing 18 options ·
-  …" and More options, then 56 px pictures; a press picks one or puts it back. Where the server keeps uploads, Custom
+  Preset avatars, where the server takes Silo's farm pictures (`farm_avatars_supported`): "Select an avatar or leave it
+  blank to show initials." (gone while an image of its own is the picture), the five categories as pills (Animals,
+  Farmers, Harvest, Buildings, Machines; the web's small buttons), open on the stored picture's category, then that
+  category's 56 px pictures; a press picks one or puts it back. A server that does not take them shows no presets, as
+  the web and Silo's apps. A stored picture that is none of the forty (an older server's, or one added since) shows in
+  the preview as it is, without a line under the name, and stays until another is picked. Where the server keeps uploads, Custom
   upload with Choose image (JPEG, PNG or WebP; a file over 10 MB or of another kind says why and is not kept), Remove
   selected file and Delete image; elsewhere the web's "Custom uploads are unavailable" box. **Access**: Kids profile
   (seeds PG, limited libraries and no requests, leaving what was set by hand; off takes every limit away), Maximum

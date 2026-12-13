@@ -11,8 +11,7 @@ public sealed class ProfilesApiTests
 
     private const string ElenaJson = """
         {"id": "p-elena", "name": "Elena", "is_primary": false, "has_pin": false, "is_child": true,
-         "avatar": "preset:dicebear:identicon:cosmic-otter", "avatar_source": "preset",
-         "avatar_url": "https://api.dicebear.com/9.x/identicon/svg?seed=cosmic-otter",
+         "avatar": "preset:farm-cow", "avatar_source": "preset", "avatar_url": "/profile-avatars/farm-cow.png",
          "language": "", "subtitle_language": "", "subtitle_mode": "", "max_content_rating": "PG", "max_advisory_age": 9,
          "require_advisory_age": true, "requests_allowed": false, "library_restrictions_enabled": true,
          "allowed_library_ids": ["2", "5"], "max_playback_quality": "1080p"}
@@ -28,15 +27,24 @@ public sealed class ProfilesApiTests
     private static CancellationToken Ct => TestContext.Current.CancellationToken;
 
     [Fact]
+    public async Task AnOlderServersList_DoesNotOfferTheFarmAvatars()
+    {
+        _silo.On(HttpMethod.Get, ProfilesPath, ScriptedSilo.Json(HttpStatusCode.OK, $$"""{"items": [{{ElenaJson}}], "avatar_upload_enabled": true}"""));
+
+        Assert.False((await Api.ListAsync(ScriptedSilo.Base, Ct)).FarmAvatarsSupported);
+    }
+
+    [Fact]
     public async Task TheList_CarriesWhatTheServerLetsAProfileHave()
     {
         _silo.On(HttpMethod.Get, ProfilesPath, ScriptedSilo.Json(HttpStatusCode.OK, $$"""
             {"items": [{{ElenaJson}}], "avatar_upload_enabled": true, "max_advisory_age_supported": true,
-             "require_advisory_age_supported": true, "requests_allowed_supported": true, "max_profiles": 5}
+             "require_advisory_age_supported": true, "requests_allowed_supported": true, "farm_avatars_supported": true, "max_profiles": 5}
             """));
 
         var list = await Api.ListAsync(ScriptedSilo.Base, Ct);
 
+        Assert.True(list.FarmAvatarsSupported);
         Assert.True(list.MaxAdvisoryAgeSupported);
         Assert.True(list.RequireAdvisoryAgeSupported);
         Assert.True(list.RequestsAllowedSupported);
@@ -82,7 +90,7 @@ public sealed class ProfilesApiTests
 
         var created = await Api.CreateAsync(ScriptedSilo.Base, new ProfileCreate("Elena")
         {
-            Avatar = "preset:dicebear:identicon:cosmic-otter",
+            Avatar = "preset:farm-cow",
             Pin = "2580",
             IsChild = true,
             MaxContentRating = "PG",
@@ -96,7 +104,7 @@ public sealed class ProfilesApiTests
         Assert.Equal((SiloAuth.Profile, "p-owner", "1"), (sent.Auth, sent.AsProfile, sent.AsAccount));
         Assert.Null(sent.Lent);
         Assert.Equal("""
-            {"name":"Elena","avatar":"preset:dicebear:identicon:cosmic-otter","pin":"2580","is_child":true,"max_content_rating":"PG","requests_allowed":false,"library_restrictions_enabled":true,"allowed_library_ids":["2","5"]}
+            {"name":"Elena","avatar":"preset:farm-cow","pin":"2580","is_child":true,"max_content_rating":"PG","requests_allowed":false,"library_restrictions_enabled":true,"allowed_library_ids":["2","5"]}
             """, sent.Body);
     }
 
