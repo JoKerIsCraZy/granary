@@ -31,6 +31,7 @@ release's section is what its update says it changes (docs/release.md).
 
 - **Settings → Title Pages:** the note under "Apply to all devices" is no longer cut off in a narrow window.
 - **Explore all:** a Home row's page no longer invites you to filter it, which it cannot do.
+- **Posters:** the number of episodes left stands in the middle of its circle.
 
 ## [0.6.4] - 2026-12-09
 
