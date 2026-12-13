@@ -115,9 +115,9 @@
     <Color x:Key="SiloPrimaryPressedColor">#FFBCBCC0</Color>
     <Color x:Key="SiloBadgeBackgroundColor">#B314141E</Color>
     <Color x:Key="SiloBadgeBorderColor">#26FFFFFF</Color>
-    <!-- The IMDb badge's gold, Tailwind's green-500 of a watched mark, emerald-400 of a watched button. -->
+    <!-- The IMDb badge's gold, Tailwind's emerald-500 of a watched mark (the web's CardWatchStatus), emerald-400 of a watched button. -->
     <Color x:Key="SiloRatingBadgeColor">#C24F421C</Color>
-    <Color x:Key="SiloWatchedColor">#E622C55E</Color>
+    <Color x:Key="SiloWatchedColor">#FF10B981</Color>
     <Color x:Key="SiloWatchedButtonColor">#FF34D399</Color>
     <Color x:Key="SiloCompleteColor">#FF4CAF50</Color>
     <!-- Tailwind's amber-300 and amber-400: a watchlist title TMDB lost, in words and as a dot. -->

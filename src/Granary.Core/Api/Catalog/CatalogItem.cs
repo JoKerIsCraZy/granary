@@ -112,7 +112,14 @@ public abstract record CatalogItemBase
 /// <summary>A browsing card: Home and library rows, catalog listings, "More like this".</summary>
 public sealed record CatalogItem : CatalogItemBase;
 
-public sealed record CatalogItemUserState(bool Played, bool IsFavorite, bool InWatchlist, bool NotInterested);
+public sealed record CatalogItemUserState(bool Played, bool IsFavorite, bool InWatchlist, bool NotInterested)
+{
+    /// <summary>Episodes the profile has watched; sent for a series or season it has not finished.</summary>
+    public int? WatchedCount { get; init; }
+
+    /// <summary>Episodes here the profile has not watched; sent for a series or season it has not finished.</summary>
+    public int? UnplayedCount { get; init; }
+}
 
 /// <summary>Display strings for a card's technical badges, for example <c>4K</c>, <c>Dolby Vision</c>, <c>7.1</c>.</summary>
 public sealed record CatalogItemOverlay
@@ -159,6 +166,14 @@ public static class CatalogItemTypes
     public const string Ebook = "ebook";
     public const string Podcast = "podcast";
     public const string PodcastEpisode = "podcast_episode";
+    public const string Manga = "manga";
+}
+
+/// <summary>Known values of <see cref="CatalogItemBase.Status"/>.</summary>
+public static class ItemStatuses
+{
+    /// <summary>The title has its metadata; one still pending, unmatched or ambiguous says so on its card instead.</summary>
+    public const string Matched = "matched";
 }
 
 /// <summary>Values of <see cref="CatalogItemBase.ItemSource"/> on a Continue Watching card.</summary>

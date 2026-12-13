@@ -19,8 +19,12 @@ namespace Granary.Core.ViewModels.Cards;
 /// A TMDB title's request state since this session put it on the watchlist and that requested it; it stands while the
 /// card's own badge is still <paramref name="StatusBadgeOver"/>, the one it replaced.
 /// </param>
+/// <param name="OutdatedEpisodesLeft">
+/// The card's count of episodes left when this session marked it watched or unwatched: the mark changed every episode on
+/// the server, so that count no longer holds. A card read again with another count shows it.
+/// </param>
 public sealed record MediaCardState(bool IsWatched, bool IsFavorite, bool InWatchlist, bool IsNotInterested = false, bool IsProgressCleared = false,
-    string? StatusBadge = null, string? StatusBadgeOver = null);
+    string? StatusBadge = null, string? StatusBadgeOver = null, int? OutdatedEpisodesLeft = null);
 
 /// <summary>A change made from a card (a mark, a favourite, the watchlist): the card's state before and the one asked for.</summary>
 public sealed record CardChange(string ContentId, MediaCardState Before, MediaCardState After)
@@ -162,6 +166,20 @@ public sealed class MediaCardActions
             : new MediaCardState(card.IsWatched, card.IsFavorite, card.InWatchlist, card.IsNotInterested);
     }
 
+    /// <summary>
+    /// The episodes left that a card's corner counts, in the watched mark's place: none on a watched card, none on a card
+    /// without that corner, and none while the card's count is the one a mark from it outdated (as Silo's apps hide the
+    /// counts a pending watched change has outdated, and show the server's later ones).
+    /// </summary>
+    public static int? EpisodesLeft(MediaCard card, MediaCardState state)
+    {
+        ArgumentNullException.ThrowIfNull(card);
+        ArgumentNullException.ThrowIfNull(state);
+        return card.ShowsWatchedMark && !state.IsWatched && card.EpisodesLeft is > 0 and var left && left != state.OutdatedEpisodesLeft
+            ? left
+            : null;
+    }
+
     public static bool CanPlay(MediaCard card) => card.PlayContentId is { Length: > 0 } && !IsOwnFilm(card);
 
     public static bool CanMarkWatched(MediaCard card) => DetailFacts.IsVideo(card.Type) && !IsOwnFilm(card);
@@ -286,7 +304,7 @@ public sealed class MediaCardActions
             (server, state) => _catalog.SetNotInterestedAsync(server, card.Id, state.IsNotInterested));
 
     public Task<bool> ToggleWatchedAsync(MediaCard card) =>
-        ChangeAsync(card, state => state with { IsWatched = !state.IsWatched },
+        ChangeAsync(card, state => state with { IsWatched = !state.IsWatched, OutdatedEpisodesLeft = card.EpisodesLeft },
             (server, state) => _catalog.SetWatchedAsync(server, card.Id, state.IsWatched));
 
     public Task<bool> ToggleFavoriteAsync(MediaCard card) =>

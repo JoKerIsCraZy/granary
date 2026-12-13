@@ -59,10 +59,19 @@ skips), `SiloPlayerIconButtonStyle` (bare icon: mute, full screen) and `SiloPlay
 
 - `MediaCardView` draws one `MediaCard` (`Granary.Core.ViewModels.Cards`): 2:3 poster or 16:9
   landscape artwork with radius 16, the profile's badges in the four corners, the card's own status ("NEW", "APPROVED")
-  and a watched mark top right, a 3 px progress bar in the accent, then title, subtitle and an optional caption. A season's
-  poster that is started but not finished has the episodes left in the mark's place (the web's `CardWatchStatus`, from the
-  season's rollup: a 22 px pill, black 65 % with a white 20 % edge, the number 11 px Bold; read as "4 episodes left");
-  one not begun has neither. In a row or grid
+  top right, a 3 px progress bar in the accent, then title, subtitle and an optional caption. The top right corner itself
+  is the watch status's, as the web's `CardWatchStatus` (silo-server `docs/architecture/card-overlays.md`): on the poster
+  of a matched title (library grids and rows, Home's rows, search, a person's titles, a box set's films, More Like This;
+  not a manga's, whose card has its own counts) and on a season's poster, a watched one has the watched mark, a 22 px
+  emerald circle (`#10B981`, white 35 % edge) with a black check (white on that green is under 3:1), and a series or
+  season that is started but not finished the episodes left in its place (`user_state.watched_count` and
+  `unplayed_count`, a season's from its rollup: a 22 px pill, black 65 % with a white 20 % edge, the number 11 px Bold;
+  read as "4 episodes left"); one not begun has neither, so a library of new shows is not covered in numbers. It is no
+  setting and shows whether or not badges are on; a wide card never has it, an episode's still has the mark alone
+  (Granary's own: the web marks an episode in its lines). A badge the profile placed top right stands under it, then the
+  card's own status. A mark set from the card's menu shows at once and takes the count along that it outdated: the server
+  marks every episode with it, so the old count shows again only where the card is read with another (as Silo's apps hide
+  the counts a pending change outdated). In a row or grid
   the lines under the artwork follow the profile's caption choice ([poster size and caption](api-contract.md#662-poster-size-and-caption)):
   all of them, the title only, or none (then nothing under the artwork, not even its 11 px gap); a card elsewhere (an
   episode on a title's page) keeps them all, as the web's. A Continue Watching or Next Up card for the first episode of a
@@ -361,7 +370,7 @@ View models build `MediaCard`s with the texts already worded; the controls only 
   again when no bytes came for 3 s. The pointer's tip on a card that is not whole says its whole status in one line:
   "Downloading · 42% · 12.3 MB/s · 4 min left". A whole download says instead how much of it was watched, as a
   Continue Watching card does: the bar at how far in and "18 min left" (to the nearest minute, as Continue Watching
-  rounds it), or the watched mark (the green check of season and episode cards) and "Watched", or "Downloaded" before it
+  rounds it), or the watched mark (the check of the library's posters) and "Watched", or "Downloaded" before it
   was started; one whose files are gone or that the server no longer has says that first, and keeps its bar. The
   position is the newest this PC knows: where a play from this PC left it, or the server's progress once read back when
   that is newer, so it shows without the server and moves as a download plays; the length is the manifest's, or the

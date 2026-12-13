@@ -264,6 +264,49 @@ public sealed class MediaCardActionsTests
     }
 
     [Fact]
+    public async Task AMarkFromTheCard_HidesTheCountItOutdated_UntilTheCardHasALaterOne()
+    {
+        _silo.On(HttpMethod.Post, "api/v2/watched/series-tvdb-375921", ScriptedSilo.NoContent());
+        _silo.On(HttpMethod.Delete, "api/v2/watched/series-tvdb-375921", ScriptedSilo.NoContent());
+        var actions = Create();
+        var started = Lupin with { ShowsWatchedMark = true, EpisodesLeft = 8 };
+        Assert.Equal(8, MediaCardActions.EpisodesLeft(started, actions.StateOf(started)));
+
+        // Watched: the check stands, no count beside it.
+        await actions.ToggleWatchedAsync(started);
+        Assert.Null(MediaCardActions.EpisodesLeft(started, actions.StateOf(started)));
+
+        // Unwatched again: the server has reset the series, so the card's 8 is of before that.
+        await actions.ToggleWatchedAsync(started);
+        Assert.False(actions.StateOf(started).IsWatched);
+        Assert.Null(MediaCardActions.EpisodesLeft(started, actions.StateOf(started)));
+
+        // The card read again after two more episodes: the server's count shows.
+        var later = started with { EpisodesLeft = 6 };
+        Assert.Equal(6, MediaCardActions.EpisodesLeft(later, actions.StateOf(later)));
+    }
+
+    [Fact]
+    public async Task AMarkTheServerRefuses_LeavesTheCount()
+    {
+        _silo.On(HttpMethod.Post, "api/v2/watched/series-tvdb-375921", ScriptedSilo.Problem(500, "internal"));
+        var actions = Create();
+        var started = Lupin with { ShowsWatchedMark = true, EpisodesLeft = 8 };
+
+        Assert.False(await actions.ToggleWatchedAsync(started));
+
+        Assert.Equal(8, MediaCardActions.EpisodesLeft(started, actions.StateOf(started)));
+    }
+
+    [Fact]
+    public void ACardWithoutTheCorner_ShowsNoCount()
+    {
+        var wide = Lupin with { EpisodesLeft = 8 };
+
+        Assert.Null(MediaCardActions.EpisodesLeft(wide, Create().StateOf(wide)));
+    }
+
+    [Fact]
     public async Task AChangeTheServerRefuses_GoesBack()
     {
         _silo.On(HttpMethod.Put, "api/v2/favorites/series-tvdb-375921", ScriptedSilo.Problem(500, "internal"));
