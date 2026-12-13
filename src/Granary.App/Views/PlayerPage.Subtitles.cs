@@ -49,7 +49,7 @@ public sealed partial class PlayerPage
             _addSubtitles.Added += OnSubtitleAdded;
             AddSubtitlesPanel.ViewModel = _addSubtitles;
         }
-        _addSubtitles.Open(fileId);
+        _addSubtitles.Open(fileId, ViewModel.PreferredSubtitleLanguage);
         AddSubtitlesPanel.Visibility = Visibility.Visible;
         ShowControls();
         AddSubtitlesPanel.FocusFirst();

@@ -70,6 +70,19 @@ public sealed class ServerPlaybackSubtitleTests
     }
 
     [Fact]
+    public async Task TheProfilesSubtitleLanguage_IsTheTitles_AndNoneWhenThePreferenceIsNone()
+    {
+        var playback = await _fixture.StartAsync();
+        Assert.Equal("eng", playback.PreferredSubtitleLanguage);
+
+        _fixture.Silo.On(HttpMethod.Get, "api/v2/watch/" + MovieId,
+            Ok(WithSubtitleTracks(PlaybackPayloads.WatchStateOk).Replace("\"effective_subtitle_language\": \"eng\",",
+                "\"effective_subtitle_language\": \"\",", StringComparison.Ordinal)));
+        var none = await _fixture.StartAsync();
+        Assert.Null(none.PreferredSubtitleLanguage);
+    }
+
+    [Fact]
     public async Task AudioInThePreferredLanguage_StartsWithItsForcedTrackOnly()
     {
         // English audio, English preferred, auto, forced subtitles on (the default): the signs.

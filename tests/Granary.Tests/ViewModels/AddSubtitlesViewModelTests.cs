@@ -22,15 +22,57 @@ public sealed class AddSubtitlesViewModelTests : IDisposable
 
     public void Dispose() => Directory.Delete(_folder, recursive: true);
 
-    private AddSubtitlesViewModel Open()
+    private AddSubtitlesViewModel Open(string? preferredLanguage = null)
     {
         var dialog = new AddSubtitlesViewModel(new SubtitlesApi(_silo.Http),
             new FakeSessionManager { State = SessionState.Ready, ActiveServer = ScriptedSilo.Server, ProfileId = "7" },
             new LogSink().For<AddSubtitlesViewModel>());
         dialog.Added += (_, stored) => _added.Add(stored);
         dialog.CloseRequested += (_, _) => _closes++;
-        dialog.Open("42");
+        dialog.Open("42", preferredLanguage);
         return dialog;
+    }
+
+    [Theory]
+    [InlineData("de", "de")]
+    [InlineData("pt-br", "pt-BR")]
+    [InlineData("de-CH", "de")]
+    [InlineData("ger", "de")]
+    [InlineData("nb", "no")]
+    [InlineData("nn-NO", "no")]
+    [InlineData("sr", "sr")]
+    [InlineData("zz", "en")]
+    [InlineData("", "en")]
+    [InlineData(null, "en")]
+    public void TheSearch_OpensOnTheProfilesSubtitleLanguage_ElseOnEnglish(string? preferred, string opensOn)
+    {
+        var dialog = Open(preferred);
+
+        Assert.Equal(opensOn, dialog.SearchLanguage?.Value);
+        Assert.Equal(opensOn, dialog.UploadLanguage?.Value);
+    }
+
+    [Fact]
+    public void ALanguageTheViewerChose_StaysWhenTheDialogOpensAgain()
+    {
+        var dialog = Open("de");
+        dialog.SearchLanguage = dialog.SearchLanguages.Single(c => c.Value == "fr");
+
+        dialog.Open("43", "de");
+
+        Assert.Equal("fr", dialog.SearchLanguage?.Value);
+    }
+
+    [Fact]
+    public void SerbianBosnianAndMacedonian_CanBeSearchedAndUploaded()
+    {
+        var dialog = Open();
+
+        foreach (var languages in new[] { dialog.SearchLanguages, dialog.UploadLanguages })
+        {
+            Assert.Equal(["Bosnian", "Macedonian", "Serbian"],
+                languages.Where(c => c.Value is "sr" or "bs" or "mk").Select(c => c.Label).Order(StringComparer.Ordinal));
+        }
     }
 
     private string File(string name, int bytes = 64)

@@ -114,6 +114,17 @@ public sealed class PlayerViewModelSubtitleTests
     }
 
     [Fact]
+    public async Task AddSubtitles_IsToldTheProfilesSubtitleLanguage()
+    {
+        var viewModel = await PlayingAsync();
+        Assert.Null(viewModel.PreferredSubtitleLanguage);
+
+        Playback.PreferredSubtitleLanguage = "de";
+
+        Assert.Equal("de", viewModel.PreferredSubtitleLanguage);
+    }
+
+    [Fact]
     public async Task TheAppearancePanel_OpensOnTheLookThatShows_ThenTheProfiles()
     {
         var viewModel = await PlayingAsync();

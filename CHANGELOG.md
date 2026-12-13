@@ -6,6 +6,10 @@ release's section is what its update says it changes (docs/release.md).
 
 ## [Unreleased]
 
+### Changed
+
+- **Add Subtitles** starts its search on your profile's subtitle language, and offers Serbian, Bosnian and Macedonian.
+
 ## [0.6.4] - 2026-12-09
 
 ### Added

@@ -48,6 +48,9 @@ public sealed partial class ServerPlayback
 
     public string? RequestedFileId => _plan?.RequestedMediaFileId is { Length: > 0 } requested ? requested : _context?.Version.FileId;
 
+    public string? PreferredSubtitleLanguage =>
+        string.IsNullOrWhiteSpace(_context?.Watch.EffectiveSubtitleLanguage) ? null : _context.Watch.EffectiveSubtitleLanguage;
+
     public double Speed => _speed;
 
     public PlaybackStreamInfo? StreamInfo => _loaded is { } loaded && _context is { } context

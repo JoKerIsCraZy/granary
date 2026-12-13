@@ -58,6 +58,9 @@ public sealed partial class LocalPlayback
 
     public string? RequestedFileId => null;
 
+    /// <summary>None: Add Subtitles, which asks for it, is for a file the server plays.</summary>
+    public string? PreferredSubtitleLanguage => null;
+
     public SubtitleSyncTracker? SubtitleSync => null;
 
     public string? SubtitleSyncKey => null;

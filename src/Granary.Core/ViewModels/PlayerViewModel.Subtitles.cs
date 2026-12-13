@@ -21,6 +21,9 @@ public sealed partial class PlayerViewModel
     /// <summary>The file that plays, which Add Subtitles adds to; null before a plan.</summary>
     public string? SubtitleFileId => _playback?.PlayingFileId is { Length: > 0 } id ? id : null;
 
+    /// <summary>The profile's subtitle language for the title, which Add Subtitles starts its search on; null without one.</summary>
+    public string? PreferredSubtitleLanguage => _playback?.PreferredSubtitleLanguage;
+
     /// <summary>
     /// The C key: the subtitle that shows goes off, remembered; with none showing, the one remembered comes back. Both
     /// are the viewer's picks, saved for the series. Nothing while Settings hides the Subtitles button.
