@@ -59,13 +59,18 @@ public sealed partial class WindowModeService
     /// <param name="quiet">
     /// A developer's test run (<c>--no-activate</c>, debug builds): the window shows behind every other window and is not
     /// activated, so it takes neither the keyboard nor the screen from whoever is at the PC. It stays a plain window:
-    /// maximizing and full screen both bring a window forward.
+    /// maximizing and full screen both bring a window forward. Its place is not saved either: a test moves it where
+    /// nobody would want the next ordinary start to open, and the place saved before stays.
     /// </param>
+    // A quiet start (Show): the place the window is moved to is the test's, not one to open at next time.
+    private bool _keepsSavedPlace;
+
     public void Show(bool quiet = false)
     {
         var window = _window ?? throw new InvalidOperationException("MainWindow has not attached itself.");
         if (quiet)
         {
+            _keepsSavedPlace = true;
             _maximizeAtShow = false;
             _fullScreenAtShow = false;
             // To the bottom before it shows, so it is never drawn over another window, and again once it is there.
@@ -254,7 +259,7 @@ public sealed partial class WindowModeService
     // Off the UI thread; a place the file holds already is not written again.
     private void SaveSettledPlace()
     {
-        if (_isClosed)
+        if (_isClosed || _keepsSavedPlace)
         {
             return;
         }
@@ -278,6 +283,10 @@ public sealed partial class WindowModeService
     {
         _isClosed = true;
         _settle?.Stop();
+        if (_keepsSavedPlace)
+        {
+            return;
+        }
         try
         {
             if (_modes.Mode == WindowMode.Window && _window?.AppWindow is { } window)

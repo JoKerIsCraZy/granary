@@ -338,7 +338,8 @@ public sealed partial class MainWindow : Window
     /// <summary>
     /// Readies the window for a start without activation (<c>--no-activate</c>). It binds the x:Bind markup now, which a
     /// window does when it is first activated: one that never is would show its sidebar without its labels. And the start
-    /// leaves the focus alone, since placing it can bring the window forward.
+    /// leaves the focus alone: placed on the first page, it brought the window forward. A page that takes the focus by
+    /// itself as it opens (Add server focuses its first box) still does, and comes forward.
     /// </summary>
     internal void StartQuietly()
     {

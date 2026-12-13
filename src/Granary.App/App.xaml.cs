@@ -253,13 +253,16 @@ public partial class App : Application
 
 #if DEBUG
     // Developer shortcut: the page a test run starts on, by its route's name and, where the route takes one, its text
-    // parameter. A run that must stay in the background cannot click its way there: UI Automation's clicks bring the
-    // window forward.
+    // parameter (a content id, a Settings section). A run that must stay in the background cannot click its way there: UI
+    // Automation's clicks bring the window forward. Not the player, which --play and --play-item start, and a number is
+    // no route's name.
     private static (AppRoute Route, object? Parameter)? DeveloperPage()
     {
         string[] arguments = DeveloperSwitches();
         int index = Array.IndexOf(arguments, "--page");
-        if (index < 0 || index + 1 >= arguments.Length || !Enum.TryParse<AppRoute>(arguments[index + 1], ignoreCase: true, out var route))
+        if (index < 0 || index + 1 >= arguments.Length || char.IsAsciiDigit(arguments[index + 1].FirstOrDefault())
+            || !Enum.TryParse<AppRoute>(arguments[index + 1], ignoreCase: true, out var route) || !Enum.IsDefined(route)
+            || route == AppRoute.Player)
         {
             return null;
         }

@@ -97,8 +97,11 @@ classes in `tests/Granary.Tests/Fakes`.
   signed-in server. `--no-activate` (debug builds) shows the window behind every other window without activating it: use
   it for every test run on a PC someone is working at, or the new window takes their keyboard and covers their work
   (`scripts/capture-window.ps1` still gets its picture). `--page <route> [parameter]` (debug builds) starts on that page,
-  such as `--page Calendar` or `--page Item <content id>` (the names of `AppRoute`): a click made by UI Automation brings
-  the window forward, so a run that must stay in the background goes to its page this way. `--remote` (debug builds) shows a TV remote on screen that sends
+  such as `--page Calendar`, `--page Item <content id>` or `--page Settings title-pages` (the names of `AppRoute`; only
+  routes that take no parameter or a text one, and not the player): a click made by UI Automation brings the window
+  forward, so a run that must stay in the background goes to its page this way. Seen to stay behind on Home and the
+  Calendar; a page that takes the focus by itself as it opens (Add server) comes forward all the same, so watch
+  `GetForegroundWindow` on a page not tried before. `--remote` (debug builds) shows a TV remote on screen that sends
   the keys a PC remote sends (`Debugging/RemoteWindow.cs`). `--language <tag>` (debug builds) shows Granary's texts in a
   shipped language, such as `de`, enabled or not, to check converted texts.
 - Drive the running app with UI Automation patterns, not simulated global mouse or keyboard input, which lands
