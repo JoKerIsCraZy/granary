@@ -286,9 +286,9 @@ public sealed partial class MediaCardView : UserControl
         var state = card is null ? new MediaCardState(false, false, false) : _actions.StateOf(card);
 
         WatchedMark.Visibility = card?.ShowsWatchedMark == true && state.IsWatched ? Visibility.Visible : Visibility.Collapsed;
-        // The count stands in the watched mark's place until the season is watched, and goes with the progress the viewer
-        // reset: the server's count is of before that.
-        int left = card?.ShowsWatchedMark == true && !state.IsWatched && !state.IsProgressCleared ? card.EpisodesLeft ?? 0 : 0;
+        // The count stands in the watched mark's place until the season is watched. It is the card's, as the progress bar
+        // under it: after a mark from the poster both show the server's numbers once the page has read the season again.
+        int left = card?.ShowsWatchedMark == true && !state.IsWatched ? card.EpisodesLeft ?? 0 : 0;
         LeftMark.Visibility = left > 0 ? Visibility.Visible : Visibility.Collapsed;
         if (left > 0)
         {
