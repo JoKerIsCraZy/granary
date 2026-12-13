@@ -15,6 +15,7 @@ release's section is what its update says it changes (docs/release.md).
 - **Profile pictures:** the profile editor offers Silo's farm avatars by category, where your Silo server has them. They
   replace the generated pictures, which a newer server no longer keeps.
 - **Wording** follows Silo's newer web texts: Report an issue says who can see a report.
+- **Explore all:** a Home row's page no longer invites you to filter it, which it cannot do.
 
 ## [0.6.4] - 2026-12-09
 
