@@ -115,14 +115,16 @@ public static class MediaCardFactory
 
     /// <summary>
     /// An episode still: "S03E01 · Chapter 1" with "23 Oct 2026 · 52m" and the overview; an unwatched one's still blurred and
-    /// its overview left out as the profile's <paramref name="spoilers"/> say, as the web's <c>EpisodeCarousel</c>.
+    /// its overview left out as the profile's <paramref name="spoilers"/> say, as the web's <c>EpisodeCarousel</c>. A row
+    /// whose video holds several episodes is "S03E01–E02 · Chapter 1", its first episode's title, with "2 episodes" before
+    /// the date (the web's episodeCardTitleParts and EpisodeRangeBadge).
     /// </summary>
     public static MediaCard Episode(Episode episode, Uri serverBase, EpisodeSpoilers spoilers = default)
     {
         ArgumentNullException.ThrowIfNull(episode);
-        var meta = new[] { FormatDate(episode.AirDate), DetailText.Runtime(episode.Runtime) }.Where(s => s is not null);
+        var meta = new[] { DetailText.EpisodesPlayed(episode), FormatDate(episode.AirDate), DetailText.Runtime(episode.Runtime) }.Where(s => s is not null);
         return new MediaCard(episode.ContentId, CatalogItemTypes.Episode,
-            $"{EpisodeCode(episode.SeasonNumber, episode.EpisodeNumber)} · {episode.Title}")
+            $"{DetailText.EpisodeCode(episode)} · {episode.Title}")
         {
             Shape = MediaCardShape.Landscape,
             Subtitle = string.Join(" · ", meta) is { Length: > 0 } line ? line : null,

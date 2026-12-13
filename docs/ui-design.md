@@ -1111,6 +1111,20 @@ View models build `MediaCard`s with the texts already worded; the controls only 
     nothing opens; Tab and a remote's arrows pass it by, and screen readers hear one line, "Episode 5, missing" or
     "Episode 11, airs November 19". An episode's More Episodes holds the same places (below). Play, Resume, the watched
     toggles and the spoiler blur know only the listed episodes, and specials get no places.
+  - A row of several episodes (a file such as S01E04-E05, which a newer server lists as one row for its first episode,
+    [7.7](api-contract.md#77-series--seasons--episodes)), as the web's `lib/episodeRange.ts`, `EpisodeRangeBadge`,
+    `EpisodeCardCaption`, `EpisodeParts` and `EpisodeContent`. Its card, in a season's grid and in More Episodes, is named
+    by the range and its first episode's title, "S01E04–E05 · Title", and its line of details starts with "2 episodes"
+    (the web shows that as a small outlined badge with a layers mark; here it is text of the line). The episodes it plays
+    are no gap: the grid places no missing episode for them. The first episode's own page says "Episodes 4–5" in its last
+    crumb and "S1 E4–E5 · 2 episodes" at the start of its facts; where the episodes are described differently it has a
+    tab for each over the one description shown ("E04 · Title", "E05 · Title", an episode without a title "Episode 5";
+    the pills of `PillChoices`, read as "In this video"), opening on the first, and where they are described alike, or
+    not at all, the one description as for any episode. The page of a later episode of the row keeps its own crumb and
+    facts and has the web's link under its title, "Part of S01E04–E05 · Title", to the page of the row that plays it;
+    its More Episodes marks that row as Now Viewing. In the player, a step back from such a later episode goes to the row
+    before its own. A server that sends no ranges shows all of this as before. Not taken over: the range in the names
+    of downloads and in the Watch Party sheet, and the spoken "Season 1, Episodes 4 to 5" of the web's cards.
   - "More Episodes" on an episode's page (the web's `EpisodeCarousel`): the episode's whole season in the server's
     order, the episode itself included, and among them the places the season's grid shows (above), from the same
     calendar answers: a place of the row's card size, its dashed box 16:9 as the episode cards' stills, with the grid's

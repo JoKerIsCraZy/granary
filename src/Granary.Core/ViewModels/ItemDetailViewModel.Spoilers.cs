@@ -118,6 +118,7 @@ public sealed partial class ItemDetailViewModel
     private void ShowSiblings(IReadOnlyList<Episode> episodes)
     {
         _siblings = [.. episodes.Where(e => e.ContentId.Length > 0)];
+        ShowEpisodeRange();
         ShowSiblingCards();
     }
 
@@ -129,10 +130,12 @@ public sealed partial class ItemDetailViewModel
             return;
         }
         var spoilers = Spoilers;
-        // Matched by content id, as the apps match the episode they show.
+        // Matched by content id, as the apps match the episode they show; a later episode of a row of several marks the
+        // row whose video plays it.
         IReadOnlyList<MediaCard> cards = [.. _siblings.Select(e => MediaCardFactory.Episode(e, server, spoilers) with
         {
-            CurrentMark = e.ContentId == _contentId ? CurrentMark.NowViewing : CurrentMark.None,
+            CurrentMark = e.ContentId == _contentId || e.SpannedEpisodes.Any(part => part.ContentId == _contentId)
+                ? CurrentMark.NowViewing : CurrentMark.None,
         })];
         if (SeasonGaps.Among<object>(_siblings, cards, _places, place => place).Count <= 1)
         {

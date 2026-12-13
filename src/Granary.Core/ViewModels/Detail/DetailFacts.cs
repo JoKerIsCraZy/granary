@@ -64,9 +64,10 @@ public static class DetailFacts
 
     /// <summary>
     /// Season: series › "Season 3". Episode: series › season › "Episode 1", where the season links once
-    /// <paramref name="season"/> (from the series' season list) is known.
+    /// <paramref name="season"/> (from the series' season list) is known; "Episodes 1–2" for the first episode of a row
+    /// whose video plays up to <paramref name="rangeEnd"/>.
     /// </summary>
-    public static IReadOnlyList<DetailCrumb> Breadcrumbs(CatalogItemDetail item, Season? season = null)
+    public static IReadOnlyList<DetailCrumb> Breadcrumbs(CatalogItemDetail item, Season? season = null, int? rangeEnd = null)
     {
         ArgumentNullException.ThrowIfNull(item);
         if (item.Type is not (CatalogItemTypes.Season or CatalogItemTypes.Episode))
@@ -89,7 +90,9 @@ public static class DetailFacts
         }
         if (item.EpisodeNumber is { } episode)
         {
-            crumbs.Add(new DetailCrumb(AppText.Get("web.detail.episodes.numbered", ("episode", episode)), null, IsFirst: false));
+            crumbs.Add(new DetailCrumb(rangeEnd is { } end && end > episode
+                ? AppText.Get("web.detail.episodes.numberedRange", ("start", episode), ("end", end))
+                : AppText.Get("web.detail.episodes.numbered", ("episode", episode)), null, IsFirst: false));
         }
         return crumbs;
     }
@@ -155,7 +158,7 @@ public static class DetailFacts
     /// rating, as the web's MetadataBadges places it.
     /// </summary>
     public static string MetaLine(CatalogItemDetail item, IReadOnlyList<Season>? seasons = null, int? listedEpisodes = null,
-        bool showsAdvisoryAge = false)
+        bool showsAdvisoryAge = false, Episode? rangeRow = null)
     {
         ArgumentNullException.ThrowIfNull(item);
         string? genres = item.Genres.Count > 0 ? string.Join(", ", item.Genres.Where(g => !string.IsNullOrWhiteSpace(g)).Take(MetaGenres)) : null;
@@ -177,9 +180,14 @@ public static class DetailFacts
             ],
             CatalogItemTypes.Episode =>
             [
+                // "S3 E1–E2" and "2 episodes" for the first episode of a row whose video holds several (the web's
+                // episodeSubtitle and the EpisodeRangeBadge that leads its facts).
                 item.SeasonNumber is { } season && item.EpisodeNumber is { } episode
-                    ? string.Create(CultureInfo.InvariantCulture, $"S{season} E{episode}")
+                    ? rangeRow?.RangeEnd is { } end && end > episode
+                        ? string.Create(CultureInfo.InvariantCulture, $"S{season} E{episode}–E{end}")
+                        : string.Create(CultureInfo.InvariantCulture, $"S{season} E{episode}")
                     : null,
+                rangeRow is null ? null : DetailText.EpisodesPlayed(rangeRow),
                 DetailText.Runtime(RuntimeMinutes(item)),
                 DetailText.Date(item.AirDate ?? item.ReleaseDate),
                 item.ContentRating,

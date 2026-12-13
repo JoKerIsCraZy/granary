@@ -39,12 +39,14 @@ public sealed record NextEpisode(string ContentId, int SeasonNumber, int Episode
 
     /// <summary>
     /// The largest (season, episode) strictly before <paramref name="season"/>/<paramref name="episode"/> that has a
-    /// file the server can read, as the web player steps back over the others; null at the start.
+    /// file the server can read, as the web player steps back over the others; null at the start. A row whose video
+    /// plays <paramref name="episode"/> too (S01E04-E05 for episode 5) is that episode's own, not one before it (the
+    /// web's indexOfEpisodeRow).
     /// </summary>
     public static Episode? Before(IEnumerable<Episode> pool, int season, int episode)
     {
         ArgumentNullException.ThrowIfNull(pool);
-        return pool.Where(e => (e.SeasonNumber < season || (e.SeasonNumber == season && e.EpisodeNumber < episode))
+        return pool.Where(e => (e.SeasonNumber < season || (e.SeasonNumber == season && e.EpisodeNumber < episode && !e.Plays(episode)))
                 && e.Files.Any(f => !f.Unreadable))
             .OrderByDescending(e => e.SeasonNumber).ThenByDescending(e => e.EpisodeNumber)
             .FirstOrDefault();
