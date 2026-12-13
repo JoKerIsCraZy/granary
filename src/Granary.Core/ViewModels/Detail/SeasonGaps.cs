@@ -51,9 +51,11 @@ internal static class SeasonGaps
         for (int i = 1; i < numbered.Count; i++)
         {
             var (before, after) = (numbered[i - 1], numbered[i]);
-            if (after.EpisodeNumber - before.EpisodeNumber > 1)
+            // A row of several episodes (S01E04-E05) reaches to its last one: no gap before the next row.
+            int reached = before.RangeEnd ?? before.EpisodeNumber;
+            if (after.EpisodeNumber - reached > 1)
             {
-                gaps.Add(new Gap(before.EpisodeNumber + 1, after.EpisodeNumber - 1, before, after));
+                gaps.Add(new Gap(reached + 1, after.EpisodeNumber - 1, before, after));
             }
         }
         return gaps;
@@ -133,7 +135,7 @@ internal static class SeasonGaps
                 places.Add(named.TryGetValue(number, out var airing) ? Of(season, number, airing, gap.Before, now, today, zone) : new(Missing(number), gap.Before));
             }
         }
-        int lastListed = last?.EpisodeNumber ?? 0;
+        int lastListed = last is null ? 0 : last.RangeEnd ?? last.EpisodeNumber;
         foreach (var (number, airing) in named.Where(pair => pair.Key > lastListed))
         {
             places.Add(Of(season, number, airing, last, now, today, zone));
@@ -156,8 +158,8 @@ internal static class SeasonGaps
             all.AddRange(entries);
             return all;
         }
-        var numbers = listed.Select(e => e.EpisodeNumber).ToHashSet();
-        var shown = places.Where(p => !numbers.Contains(p.EpisodeNumber)).ToList();
+        // A row holds its own number and those its video plays after it.
+        var shown = places.Where(p => !listed.Any(e => e.Plays(p.EpisodeNumber))).ToList();
         int next = 0;
         for (int i = 0; i < entries.Count; i++)
         {

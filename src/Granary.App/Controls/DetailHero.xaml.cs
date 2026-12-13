@@ -147,6 +147,14 @@ public sealed partial class DetailHero : UserControl
         }
     }
 
+    private void OnPartOfClick(object sender, RoutedEventArgs e)
+    {
+        if (ViewModel is { PartOf: { } row, OpenCrumbCommand: { } command } && command.CanExecute(row))
+        {
+            command.Execute(row);
+        }
+    }
+
     private void OnActionErrorClosed(InfoBar sender, object args) => ViewModel?.DismissActionError();
 
     // The link goes with what it hid: keyboard focus moves on to Play, the next stop, rather than to nowhere.

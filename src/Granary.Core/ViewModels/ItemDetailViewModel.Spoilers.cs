@@ -106,18 +106,23 @@ public sealed partial class ItemDetailViewModel
             IsOverviewHidden = false;
             return;
         }
-        bool hidden = HasOverview && _revealedOverviewId != _contentId
-            && Spoilers.HidesOverview(!IsWatched && EpisodeSpoilers.IsUnwatched(_watch));
-        if (hidden != IsOverviewHidden)
+        // The page's episode decides for every description of its video, a row of several episodes' tabs too, and one
+        // ask shows them all (the web's partsHidden): they are one video, watched and marked as one.
+        bool protects = _revealedOverviewId != _contentId && Spoilers.HidesOverview(!IsWatched && EpisodeSpoilers.IsUnwatched(_watch));
+        IsOverviewHidden = HasOverview && protects;
+        // The Info dialog lists the episode's own description, whichever tab shows, one without a description too.
+        bool infoHidden = !string.IsNullOrWhiteSpace(item.Overview) && protects;
+        if (infoHidden != _infoOverviewHidden)
         {
-            IsOverviewHidden = hidden;
-            InfoSections = DetailFacts.InfoSections(item, withOverview: !hidden);
+            _infoOverviewHidden = infoHidden;
+            InfoSections = DetailFacts.InfoSections(item, withOverview: !infoHidden);
         }
     }
 
     private void ShowSiblings(IReadOnlyList<Episode> episodes)
     {
         _siblings = [.. episodes.Where(e => e.ContentId.Length > 0)];
+        ShowEpisodeRange();
         ShowSiblingCards();
     }
 
@@ -129,10 +134,12 @@ public sealed partial class ItemDetailViewModel
             return;
         }
         var spoilers = Spoilers;
-        // Matched by content id, as the apps match the episode they show.
+        // Matched by content id, as the apps match the episode they show; a later episode of a row of several marks the
+        // row whose video plays it.
         IReadOnlyList<MediaCard> cards = [.. _siblings.Select(e => MediaCardFactory.Episode(e, server, spoilers) with
         {
-            CurrentMark = e.ContentId == _contentId ? CurrentMark.NowViewing : CurrentMark.None,
+            CurrentMark = e.ContentId == _contentId || e.SpannedEpisodes.Any(part => part.ContentId == _contentId)
+                ? CurrentMark.NowViewing : CurrentMark.None,
         })];
         if (SeasonGaps.Among<object>(_siblings, cards, _places, place => place).Count <= 1)
         {

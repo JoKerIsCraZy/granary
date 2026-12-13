@@ -6,6 +6,11 @@ release's section is what its update says it changes (docs/release.md).
 
 ## [Unreleased]
 
+### Added
+
+- **Multi-episode files:** a file that holds several episodes shows as one episode, such as S01E04–E05, where your Silo
+  server lists it so.
+
 ### Changed
 
 - **Calendar:** a day shows the whole posters of its titles while they fit the column, one nearly always, two on a high

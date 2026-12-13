@@ -506,6 +506,37 @@ public sealed class ItemDetailMissingEpisodesTests
     }
 
     [Fact]
+    public async Task ARowThatNoLongerPlaysItsSecondEpisode_WhenThePageReadsItAgain_IsPlacedAgain()
+    {
+        // One file for episodes 1 and 2, which the server lists as one row, then episode 3: no gap.
+        Season($$"""
+            { "items": [
+              { "content_id": "{{EpisodeIdOf(1)}}", "season_number": 3, "episode_number": 1, "title": "Chapter 1", "air_date": "2026-09-01", "runtime": 50,
+                "episode_number_end": 2, "spanned_episodes": [{ "content_id": "{{EpisodeIdOf(2)}}", "episode_number": 2, "title": "Chapter 2" }],
+                "files": [{ "file_id": "931", "resolution": "1080p", "hdr": false, "file_size": 1 }] },
+              {{ListedEpisode(3, "2026-09-15")}} ] }
+            """);
+        _calendar.Airs(2, "Chapter 2", "2026-09-08");
+        _fixture.Guard(1);
+        var detail = _fixture.Create();
+        await detail.LoadCommand.ExecuteAsync(Season3Id);
+        detail.Activate();
+        await detail.Placing;
+        Assert.Empty(detail.EpisodeGrid.OfType<DetailEpisodePlaceholder>());
+        // A file of episode 1 alone took its place: the same rows, numbers and dates, without the range.
+        _fixture.Get(SeasonItemEpisodesPath(Season3Id), Ok(Episodes((1, "2026-09-01"), (3, "2026-09-15"))));
+
+        _fixture.Stops.Track(Task.CompletedTask);
+        _fixture.Clock.Advance(ItemDetailViewModel.RefreshDelay);
+        await detail.Refreshing;
+        await detail.Placing;
+
+        Assert.Equal(["S03E01 · Chapter 1", "S03E02 · Chapter 2", "S03E03 · Chapter 3"], Titles(detail));
+        Assert.Equal([2], detail.EpisodeGrid.OfType<DetailEpisodePlaceholder>().Select(p => p.EpisodeNumber));
+        AssertQuiet();
+    }
+
+    [Fact]
     public async Task AListingWhoseAirDatesChange_WhenThePageReadsItAgain_IsPlacedAgain()
     {
         // The last episode's date was wrong, so the days after it that were asked held nothing.

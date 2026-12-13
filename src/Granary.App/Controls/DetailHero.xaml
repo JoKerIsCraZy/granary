@@ -188,6 +188,13 @@
                        FontWeight="Medium" FontSize="17" Foreground="{StaticResource DetailMetaBrush}"
                        Visibility="{x:Bind controls:DetailHero.Shows(ViewModel.Subtitle), Mode=OneWay}" />
             <!--
+                A later episode of a file that holds several (E05 of S01E04–E05): the web's hero subtitle, "Part of S01E04–E05 ·
+                Title", a link to the page of the row that plays it.
+            -->
+            <HyperlinkButton x:Name="PartOfLink" Margin="-4,0,0,0" Padding="4,2" HorizontalAlignment="Left" FontSize="14"
+                             Foreground="{StaticResource SiloMutedBrush}" Click="OnPartOfClick"
+                             Content="{x:Bind ViewModel.PartOf.Label, Mode=OneWay}" Visibility="{x:Bind ViewModel.HasPartOf, Mode=OneWay}" />
+            <!--
                 The facts and, after them, a movie's or episode's quality badges: the web's QualityBadges after its
                 MetadataBadges (MovieContent.tsx, EpisodeContent.tsx), "1080P", "DV HDR10", "DD+ ATMOS" for the file the
                 Version picker shows. 12 px after the text and 8 apart, as the web's facts; together they go to a line of
@@ -240,6 +247,14 @@
             <TextBlock x:Name="TaglineText" MaxWidth="900" HorizontalAlignment="Left" Text="{x:Bind ViewModel.Tagline, Mode=OneWay}"
                        FontFamily="{StaticResource SiloFontItalic}" FontStyle="Italic" FontSize="17" Foreground="{StaticResource DetailTextBrush}"
                        TextWrapping="Wrap" Visibility="{x:Bind controls:DetailHero.Shows(ViewModel.Tagline), Mode=OneWay}" />
+            <!--
+                The first episode of a file that holds several, described differently: the web's EpisodeParts, a tab for each
+                episode ("E04 · Title") over the one description shown.
+            -->
+            <controls:PillChoices x:Name="OverviewParts" HorizontalAlignment="Left" ItemsSource="{x:Bind ViewModel.OverviewParts, Mode=OneWay}"
+                                  SelectedItem="{x:Bind ViewModel.SelectedOverviewPart, Mode=TwoWay}"
+                                  Visibility="{x:Bind ViewModel.HasOverviewParts, Mode=OneWay}"
+                                  AutomationProperties.Name="{x:Bind t:AppText.Get('web.detail.episodes.partsHeading')}" />
             <TextBlock x:Name="OverviewText" MaxWidth="900" HorizontalAlignment="Left" Text="{x:Bind ViewModel.Overview, Mode=OneWay}"
                        FontSize="16" LineHeight="25" Foreground="{StaticResource DetailTextBrush}" TextWrapping="Wrap" MaxLines="4"
                        TextTrimming="CharacterEllipsis" Visibility="{x:Bind ViewModel.ShowsOverview, Mode=OneWay}" />

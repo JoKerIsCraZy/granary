@@ -128,7 +128,8 @@ public sealed class UpNextSource(CatalogApi catalog, ISessionManager session, Im
 
     private Task<SeasonRead> ReadSeasonAsync(ServerEntry server, PlayingEpisode current, ImageSizes? sizes, CancellationToken cancellationToken)
     {
-        string key = string.Join('|', server.BaseUri.AbsoluteUri, current.SeriesId,
+        // The profile too: which episodes share a row is the profile's (a file it may not play folds nothing).
+        string key = string.Join('|', server.BaseUri.AbsoluteUri, session.ProfileId, current.SeriesId,
             current.SeasonNumber.ToString(System.Globalization.CultureInfo.InvariantCulture), sizes?.ToString());
         TaskCompletionSource<SeasonRead> read;
         lock (_gate)

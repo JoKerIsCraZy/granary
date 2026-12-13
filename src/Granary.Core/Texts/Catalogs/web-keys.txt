@@ -1826,6 +1826,11 @@ web.detail.castCrew.writers
 # More of the box set's and person's pages' words, as above under web.detail.boxSet.loadFailedBody.
 web.detail.episodeCode
 
+# A row of several episodes (a multi-episode file), in the words of the web's lib/episodeRange.ts, EpisodeRangeBadge,
+# EpisodeParts and pages/ItemDetail/EpisodeContent.tsx: the range code of its card, "2 episodes", the crumb, the link
+# from a later episode's page and the tab of each episode's description.
+web.detail.episodeRangeCode
+
 # More of a title's page's words, as above under web.common.toast.subtitles.resetPreferenceFailed.
 web.detail.episodes.heading
 web.detail.episodes.moreEpisodes
@@ -1835,6 +1840,15 @@ web.detail.episodes.nowViewing
 
 # More of a title's page's words, as above under web.common.toast.subtitles.resetPreferenceFailed.
 web.detail.episodes.numbered
+
+# More of a row of several episodes' words, as above under web.detail.episodeRangeCode.
+web.detail.episodes.numberedRange
+web.detail.episodes.partCode
+web.detail.episodes.partOf
+web.detail.episodes.partsHeading
+web.detail.episodes.rangeBadge
+
+# More of a title's page's words, as above under web.common.toast.subtitles.resetPreferenceFailed.
 web.detail.extras.heading
 web.detail.extras.kind.behindTheScenes
 web.detail.extras.kind.bloopers

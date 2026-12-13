@@ -84,6 +84,7 @@ namespace Granary.Core.Api;
 [JsonSerializable(typeof(Season))]
 [JsonSerializable(typeof(EpisodeCollection))]
 [JsonSerializable(typeof(Episode))]
+[JsonSerializable(typeof(SpannedEpisode))]
 [JsonSerializable(typeof(EpisodeFile))]
 [JsonSerializable(typeof(CatalogSearchCapabilities))]
 [JsonSerializable(typeof(PersonCollection))]

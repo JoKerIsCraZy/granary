@@ -68,6 +68,35 @@ public sealed record Episode
     public IReadOnlyList<CatalogRating> Ratings { get; init => field = value ?? []; } = [];
 
     public IReadOnlyList<EpisodeFile> Files { get; init => field = value ?? []; } = [];
+
+    /// <summary>
+    /// The last episode number the row's video plays, when it holds several episodes (a file such as S01E04-E05, listed as
+    /// one row for its first episode); absent on a single episode and on a server that does not fold such files
+    /// (docs/api-contract.md, 7.7).
+    /// </summary>
+    public int? EpisodeNumberEnd { get; init; }
+
+    /// <summary>The later episodes the row's video also plays, in episode order; they are no rows of their own.</summary>
+    public IReadOnlyList<SpannedEpisode> SpannedEpisodes { get; init => field = value ?? []; } = [];
+
+    /// <summary>The last number of a row of several episodes, null for a single episode (the web's episodeRangeEnd).</summary>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public int? RangeEnd => EpisodeNumberEnd is { } end && end > EpisodeNumber ? end : null;
+
+    /// <summary>Whether the row's video plays episode <paramref name="number"/>: its own, or one up to its range's end.</summary>
+    public bool Plays(int number) => number >= EpisodeNumber && number <= (RangeEnd ?? EpisodeNumber);
+}
+
+/// <summary>An episode a row of several episodes plays after its first one.</summary>
+public sealed record SpannedEpisode
+{
+    public string ContentId { get; init => field = value ?? ""; } = "";
+
+    public int EpisodeNumber { get; init; }
+
+    public string Title { get; init => field = value ?? ""; } = "";
+
+    public string? Overview { get; init; }
 }
 
 public sealed record EpisodeFile

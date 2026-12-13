@@ -1,4 +1,5 @@
 using System.Globalization;
+using Granary.Core.Api.Catalog;
 using Granary.Core.Texts;
 
 namespace Granary.Core.ViewModels.Detail;
@@ -55,6 +56,29 @@ public static class DetailText
     /// <summary>"S03E01", in the web's words (<c>web.detail.episodeCode</c>): two digits each, Latin in every language, as the cards write it.</summary>
     public static string EpisodeCode(int season, int episode) => AppText.Get("web.detail.episodeCode",
         ("season", season.ToString("00", CultureInfo.InvariantCulture)), ("episode", episode.ToString("00", CultureInfo.InvariantCulture)));
+
+    /// <summary>
+    /// "S12E15–E16", the code of a row whose video holds several episodes (<c>web.detail.episodeRangeCode</c>, the web's
+    /// formatEpisodeRangeCode); "S12E15" for a single episode.
+    /// </summary>
+    public static string EpisodeCode(Episode episode)
+    {
+        ArgumentNullException.ThrowIfNull(episode);
+        return episode.RangeEnd is { } end
+            ? AppText.Get("web.detail.episodeRangeCode", ("season", TwoDigits(episode.SeasonNumber)), ("start", TwoDigits(episode.EpisodeNumber)),
+                ("end", TwoDigits(end)))
+            : EpisodeCode(episode.SeasonNumber, episode.EpisodeNumber);
+    }
+
+    /// <summary>"2 episodes" for a row whose video holds several (the web's EpisodeRangeBadge); null for a single episode.</summary>
+    public static string? EpisodesPlayed(Episode episode)
+    {
+        ArgumentNullException.ThrowIfNull(episode);
+        int count = 1 + episode.SpannedEpisodes.Count;
+        return count > 1 ? AppText.Get("web.detail.episodes.rangeBadge", ("count", count), ("count_text", AppText.Number(count))) : null;
+    }
+
+    private static string TwoDigits(int number) => number.ToString("00", CultureInfo.InvariantCulture);
 
     /// <summary>"Season 3", or "Specials" for season 0, in the language on screen.</summary>
     public static string SeasonLabel(int seasonNumber) => seasonNumber == 0

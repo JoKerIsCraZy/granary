@@ -24,8 +24,8 @@ public sealed class UpNextSourceTests
 
     private static CancellationToken Token => TestContext.Current.CancellationToken;
 
-    private UpNextSource Create() => new(new CatalogApi(_silo.Http),
-        new FakeSessionManager { State = SessionState.Ready, ActiveServer = ScriptedSilo.Server, ProfileId = "7" },
+    private UpNextSource Create(FakeSessionManager? session = null) => new(new CatalogApi(_silo.Http),
+        session ?? new FakeSessionManager { State = SessionState.Ready, ActiveServer = ScriptedSilo.Server, ProfileId = "7" },
         new ImageParameterCache(new ImagesApi(_silo.Http), _logs.For<ImageParameterCache>()), _logs.For<UpNextSource>());
 
     // One query parameter's value, whole: "still_width=712" is not "still_width=7120".
@@ -75,6 +75,30 @@ public sealed class UpNextSourceTests
         Assert.Equal("ted-1-3", (await next)?.ContentId);
         Assert.Equal("ted-1-1", (await previous)?.ContentId);
         Assert.Single(_silo.Sent);
+    }
+
+    [Fact]
+    public async Task ALookupForAnotherProfile_DoesNotJoinTheFirstProfilesRead()
+    {
+        // A season's rows are the profile's: which episodes share a row depends on the files it may play.
+        var answer = new TaskCompletionSource();
+        _silo.On(HttpMethod.Get, Season1, async () =>
+        {
+            await answer.Task;
+            return await ScriptedSilo.Json(HttpStatusCode.OK, EpisodesWithFiles(1, [1, 2, 3]))();
+        });
+        var session = new FakeSessionManager { State = SessionState.Ready, ActiveServer = ScriptedSilo.Server, ProfileId = "7" };
+        var source = Create(session);
+        var current = LastOfSeason1 with { ContentId = "ted-1-2" };
+
+        var first = source.NextEpisodeAsync(current, null, Token);
+        session.ProfileId = "8";
+        var second = source.NextEpisodeAsync(current, null, Token);
+        answer.SetResult();
+
+        Assert.Equal("ted-1-3", (await first)?.ContentId);
+        Assert.Equal("ted-1-3", (await second)?.ContentId);
+        Assert.Equal(2, _silo.Sent.Count);
     }
 
     [Fact]
