@@ -18,6 +18,10 @@ release's section is what its update says it changes (docs/release.md).
 - **Profile pictures** that an older Silo server generated through a third-party service are no longer fetched: such a
   profile shows its initials.
 
+### Fixed
+
+- **Settings → Title Pages:** the note under "Apply to all devices" is no longer cut off in a narrow window.
+
 ## [0.6.4] - 2026-12-09
 
 ### Added
