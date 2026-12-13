@@ -20,7 +20,7 @@ public sealed partial class PlayerViewModel
 
     // The ranges changed here that the server does not have yet: on their way to it, or refused. While there are any, a
     // read does not take the screen back, and the next change saves them with it.
-    private IReadOnlyDictionary<SubtitleDynamicRange, int>? _brightnessEdits;
+    private Dictionary<SubtitleDynamicRange, int>? _brightnessEdits;
 
     // The boxes are being filled, not edited.
     private bool _showingBrightness;
@@ -149,8 +149,12 @@ public sealed partial class PlayerViewModel
         {
             if (!reset)
             {
-                // Changes it set aside are still on screen, unsaved.
-                _brightnessEdits ??= aside;
+                // Changes it set aside are still on screen, unsaved: they go with a change made meanwhile, whose save is
+                // still to come and whose ranges are the newer ones, or wait for the next change.
+                foreach (var (range, percent) in aside ?? [])
+                {
+                    (_brightnessEdits ??= []).TryAdd(range, percent);
+                }
                 AppearanceStatus = AppText.Get("granary.player.appearance.resetFailed");
                 return;
             }

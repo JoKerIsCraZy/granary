@@ -459,6 +459,28 @@ public sealed class PlayerViewModelSubtitleTests
     }
 
     [Fact]
+    public async Task AChangeMadeWhileAResetFails_IsSavedWithTheOnesTheResetSetAside()
+    {
+        var viewModel = await PlayingWithBrightnessAsync(new SubtitleBrightness(90, 60, 40));
+        viewModel.OpenAppearanceCommand.Execute(null);
+        _settings.Gate = new TaskCompletionSource();
+        viewModel.HdrBrightness = 55;
+        _settings.RefusesOnly = "reset " + BrightnessKey;
+
+        var reset = viewModel.ResetAppearanceCommand.ExecuteAsync(null);
+        // Another range, changed before the reset is back.
+        viewModel.SdrBrightness = 80;
+        _settings.Gate.SetResult();
+        await reset;
+        await Until(() => _settings.Writes[^1].StartsWith("save " + BrightnessKey, StringComparison.Ordinal));
+
+        // Both are still the viewer's: the later change's save carries the earlier one too, and neither box goes back.
+        Assert.Equal("""save playback.subtitle_brightness {"sdr":80,"hdr":55,"dolbyVision":40}""", _settings.Writes[^1]);
+        Assert.Equal((80, 55, 40), (viewModel.SdrBrightness, viewModel.HdrBrightness, viewModel.DolbyVisionBrightness));
+        Assert.Equal(new SubtitleBrightness(80, 55, 40), _engine.SubtitleBrightness);
+    }
+
+    [Fact]
     public async Task ANewTitle_StartsUndimmed_AndShowsItsOwnBrightness()
     {
         var viewModel = await PlayingWithBrightnessAsync(new SubtitleBrightness(90, 60, 40));
