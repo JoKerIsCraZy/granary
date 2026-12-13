@@ -298,7 +298,7 @@ public sealed partial class CalendarViewModel : ObservableObject
     {
         var zone = _time.LocalTimeZone;
         var today = Today;
-        var aired = new Dictionary<DateOnly, List<CalendarAiring>>();
+        var aired = new Dictionary<DateOnly, List<CalendarEvent>>();
         foreach (var (date, airing) in InWeek(week))
         {
             if (!aired.TryGetValue(date, out var airings))
@@ -309,7 +309,7 @@ public sealed partial class CalendarViewModel : ObservableObject
             // A movie opens itself; an airing of a series opens the series.
             if (_opens.TryAdd(airing.ContentId, airing.Type == "movie" ? airing.ContentId : airing.SeriesId ?? airing.ContentId))
             {
-                airings.Add(AiringOf(airing, server, zone));
+                airings.Add(airing);
             }
         }
         if (aired.Values.All(airings => airings.Count == 0))
@@ -318,31 +318,77 @@ public sealed partial class CalendarViewModel : ObservableObject
         }
         return [.. Enumerable.Range(0, 7).Select(i => WeekStart.AddDays(i)).Select(day => new CalendarWeekDay(day,
             day < today ? CalendarDayTime.Past : day == today ? CalendarDayTime.Today : CalendarDayTime.Future,
-            aired.GetValueOrDefault(day) ?? []))];
+            Shown([.. Runs(aired.GetValueOrDefault(day) ?? []).Select(run => AiringOf(run, server, zone))])))];
     }
 
-    private CalendarAiring AiringOf(CalendarEvent airing, Uri server, TimeZoneInfo zone)
+    // A day's only card has its column to itself.
+    private static List<CalendarAiring> Shown(List<CalendarAiring> airings) =>
+        airings.Count == 1 ? [airings[0] with { IsAlone = true }] : airings;
+
+    // A day's airings as its cards: a series' episodes that follow one another (S38 E14, E15) share one, which stands where
+    // the first of them was listed; every other airing has its own.
+    private static List<List<CalendarEvent>> Runs(List<CalendarEvent> day)
     {
-        string subtitle = CalendarText.Subtitle(airing);
-        string code = CalendarText.Code(airing);
-        string? time = CalendarText.AirTime(airing, zone);
-        string? badge = CalendarText.Badge(airing.Badges);
-        return new CalendarAiring(airing.ContentId, airing.Title, OpenCommand)
+        var runOf = new Dictionary<CalendarEvent, List<CalendarEvent>>(ReferenceEqualityComparer.Instance);
+        foreach (var season in day.Where(IsNumbered).GroupBy(a => (a.SeriesId, a.SeasonNumber)))
+        {
+            List<CalendarEvent>? run = null;
+            foreach (var episode in season.OrderBy(a => a.EpisodeNumber))
+            {
+                if (run is null || episode.EpisodeNumber != run[^1].EpisodeNumber + 1)
+                {
+                    run = [];
+                }
+                run.Add(episode);
+                runOf[episode] = run;
+            }
+        }
+        var runs = new List<List<CalendarEvent>>();
+        foreach (var airing in day)
+        {
+            var run = runOf.GetValueOrDefault(airing) ?? [airing];
+            if (!runs.Contains(run))
+            {
+                runs.Add(run);
+            }
+        }
+        return runs;
+    }
+
+    private static bool IsNumbered(CalendarEvent airing) =>
+        airing.Type is "episode" or "season_premiere" && !string.IsNullOrEmpty(airing.SeriesId)
+        && airing.SeasonNumber is not null && airing.EpisodeNumber is not null;
+
+    // One card for the run's airings: the badge of the first of them that has one, the first episode's air time, watched
+    // once all of them are, and each episode's title on a line of its own for the pointer.
+    private CalendarAiring AiringOf(List<CalendarEvent> run, Uri server, TimeZoneInfo zone)
+    {
+        var first = run[0];
+        string subtitle = string.Join("\n", run.Select(CalendarText.Subtitle));
+        string code = CalendarText.Code(run);
+        string? time = CalendarText.AirTime(first, zone);
+        IReadOnlyList<string> badges = [.. run.SelectMany(a => a.Badges)];
+        string? badge = CalendarText.Badge(badges);
+        bool watched = run.All(a => a.Watched);
+        var pictured = run.FirstOrDefault(a => !string.IsNullOrEmpty(a.PosterUrl)) ?? first;
+        // What a screen reader hears of the episode: its title in the web's capitals, or the run's code.
+        string spoken = run.Count == 1 ? subtitle : code;
+        return new CalendarAiring(first.ContentId, first.Title, OpenCommand)
         {
             Code = code,
             Time = time,
             Badge = badge,
-            BadgeKind = CalendarText.BadgeKind(airing.Badges),
-            IsWatched = airing.Watched,
-            ImageUrl = ArtworkUrl.Resolve(server, airing.PosterUrl),
-            ImageThumbhash = airing.PosterThumbhash,
+            BadgeKind = CalendarText.BadgeKind(badges),
+            IsWatched = watched,
+            ImageUrl = ArtworkUrl.Resolve(server, pictured.PosterUrl),
+            ImageThumbhash = pictured.PosterThumbhash,
             ToolTip = subtitle != code ? subtitle : null,
-            // The title, the episode in the web's capitals, then what the card shows over its picture: the badge, the time and
-            // whether it is watched, which its parts do not say themselves.
+            // The title, the episode, then what the card shows over its picture: the badge, the time and whether it is
+            // watched, which its parts do not say themselves.
             AccessibleName = string.Join(", ", new[]
             {
-                airing.Title, subtitle.Length > 0 ? AppText.Upper(subtitle) : "", badge, time,
-                airing.Watched ? AppText.Get("web.item.card.watched") : "",
+                first.Title, spoken.Length > 0 ? AppText.Upper(spoken) : "", badge, time,
+                watched ? AppText.Get("web.item.card.watched") : "",
             }.Where(part => !string.IsNullOrEmpty(part))),
         };
     }

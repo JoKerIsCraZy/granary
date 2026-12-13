@@ -8,6 +8,8 @@ release's section is what its update says it changes (docs/release.md).
 
 ### Changed
 
+- **Calendar:** a day with a single title shows its whole poster, where the column is high enough. Episodes of one series
+  that air the same day share a card, such as S38 · E14 – E15.
 - **Seasons:** a season you have started shows how many episodes are left on its poster.
 
 ## [0.6.4] - 2026-12-09
