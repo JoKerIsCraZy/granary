@@ -48,6 +48,7 @@
   "granary.auth.tagline": "适用于Windows的Silo客户端",
   "granary.boxSet.loading": "正在加载系列电影",
   "granary.calendar.dayEmpty": "暂无安排",
+  "granary.calendar.episodeRange": "第{season}季 · 第{first}–{last}集",
   "granary.calendar.libraryName": "媒体库：{library}",
   "granary.calendar.loadFailed": "无法加载日历",
   "granary.calendar.summaryEpisodes": "{count, plural, other {本周#集}}",

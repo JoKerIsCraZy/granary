@@ -77,11 +77,19 @@
             </Setter>
         </Style>
 
-        <!-- A card, the same in the grid and in the narrow list; the button is the template's root, as in MediaRow. -->
+        <!-- A card of the narrow list; the button is the template's root, as in MediaRow. -->
         <DataTemplate x:Key="AiringTemplate" x:DataType="vm:CalendarAiring">
             <Button Style="{StaticResource CalendarCardButtonStyle}" Command="{x:Bind OpenCommand}" CommandParameter="{x:Bind}"
                     AutomationProperties.Name="{x:Bind AccessibleName}" ToolTipService.ToolTip="{x:Bind ToolTip}">
                 <controls:CalendarAiringCard Airing="{x:Bind}" />
+            </Button>
+        </DataTemplate>
+
+        <!-- The same in the week grid, where a day's only card has the column to itself and shows its whole poster. -->
+        <DataTemplate x:Key="ColumnAiringTemplate" x:DataType="vm:CalendarAiring">
+            <Button Style="{StaticResource CalendarCardButtonStyle}" Command="{x:Bind OpenCommand}" CommandParameter="{x:Bind}"
+                    AutomationProperties.Name="{x:Bind AccessibleName}" ToolTipService.ToolTip="{x:Bind ToolTip}">
+                <controls:CalendarAiringCard Airing="{x:Bind}" WholePoster="{x:Bind IsAlone}" />
             </Button>
         </DataTemplate>
     </Page.Resources>
@@ -216,7 +224,7 @@
                             </Grid>
                             <ScrollViewer Grid.Row="1" Visibility="{x:Bind HasAirings}" HorizontalScrollMode="Disabled"
                                           HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
-                                <ItemsRepeater ItemsSource="{x:Bind Airings}" ItemTemplate="{StaticResource AiringTemplate}" Margin="4"
+                                <ItemsRepeater ItemsSource="{x:Bind Airings}" ItemTemplate="{StaticResource ColumnAiringTemplate}" Margin="4"
                                                Opacity="{x:Bind views:CalendarPage.CardsOpacity(IsPast)}">
                                     <ItemsRepeater.Layout>
                                         <StackLayout Spacing="14" />

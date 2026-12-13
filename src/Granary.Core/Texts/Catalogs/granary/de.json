@@ -48,6 +48,7 @@
   "granary.auth.tagline": "Ein Silo-Client für Windows",
   "granary.boxSet.loading": "Filmreihe wird geladen",
   "granary.calendar.dayEmpty": "Nichts geplant",
+  "granary.calendar.episodeRange": "S{season} · F{first} – F{last}",
   "granary.calendar.libraryName": "Mediathek: {library}",
   "granary.calendar.loadFailed": "Kalender konnte nicht geladen werden",
   "granary.calendar.summaryEpisodes": "{count, plural, one {# Folge diese Woche} other {# Folgen diese Woche}}",
