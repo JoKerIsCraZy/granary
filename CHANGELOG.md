@@ -13,13 +13,22 @@ release's section is what its update says it changes (docs/release.md).
 
 ### Changed
 
-- **Calendar:** a day with a single title shows its whole poster, where the column is high enough. Episodes of one series
-  that air the same day share a card, such as S38 · E14 – E15.
+- **Calendar:** a day shows the whole posters of its titles while they fit the column, one nearly always, two on a high
+  window. Episodes of one series that air the same day share a card, such as S38 · E14 – E15.
 - **Add Subtitles** starts its search on your profile's subtitle language, and offers Serbian, Bosnian and Macedonian.
 - **Seasons:** a season you have started shows how many episodes are left on its poster.
+- **Posters** in your libraries, on Home and in search show a check once watched, and a started series how many episodes
+  are left.
 - **Profile pictures:** the profile editor offers Silo's farm avatars by category, where your Silo server has them. They
   replace the generated pictures, which a newer server no longer keeps.
 - **Wording** follows Silo's newer web texts: Report an issue says who can see a report.
+- **Profile pictures** that an older Silo server generated through a third-party service are no longer fetched: such a
+  profile shows its initials.
+
+### Fixed
+
+- **Settings → Title Pages:** the note under "Apply to all devices" is no longer cut off in a narrow window.
+- **Explore all:** a Home row's page no longer invites you to filter it, which it cannot do.
 
 ## [0.6.4] - 2026-12-09
 

@@ -32,6 +32,23 @@ public sealed class CatalogModelTests
     }
 
     [Fact]
+    public void ACardsUserState_ReadsTheEpisodeCountsOfAStartedSeries()
+    {
+        var series = Read("""
+            { "content_id": "series:a", "type": "series", "title": "A", "status": "matched", "genres": [],
+              "user_state": { "played": false, "is_favorite": false, "in_watchlist": false, "not_interested": false,
+                              "watched_count": 4, "unplayed_count": 6 } }
+            """, SiloJsonContext.Default.CatalogItem);
+        var movie = Read("""
+            { "content_id": "movie:b", "type": "movie", "title": "B", "status": "matched", "genres": [],
+              "user_state": { "played": true, "is_favorite": false, "in_watchlist": false, "not_interested": false } }
+            """, SiloJsonContext.Default.CatalogItem);
+
+        Assert.Equal((4, 6), (series.UserState?.WatchedCount, series.UserState?.UnplayedCount));
+        Assert.Equal((null, null), (movie.UserState?.WatchedCount, movie.UserState?.UnplayedCount));
+    }
+
+    [Fact]
     public void Section_ReadsOptionalCardMembersAndToleratesUnknownOnes()
     {
         var row = Read(CatalogPayloads.RecentlyAddedSection, SiloJsonContext.Default.Section);

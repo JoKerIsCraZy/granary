@@ -654,16 +654,18 @@ minute (its renewed URL is), and the bitmap then tries the URL itself.
   when it cannot be had), never a bitmap still filling: an avatar's address is signed anew every 15 minutes and read
   again every 5, and the picture shown stays until the new one is ready, with only the newest load counting
   (`AvatarPicture`). It shows its letter at once when there is no picture. The presets a server offers today are PNG
-  (`/profile-avatars/farm-<id>.png`) and decode as any picture. An older server's presets are SVG, its
-  own (`/profile-avatars/<id>.svg`) and DiceBear's (`https://api.dicebear.com/9.x/<style>/svg?…`), which the bitmap decoder
-  cannot read. They alone are drawn as SVG, and only when everything holds:
-  - the profile says `avatar_source: preset` and the address is on the active server's origin or https on
-    api.dicebear.com (`ProfileItemViewModel.IsPresetHost`, the one place that names the hosts); any other host is not;
+  (`/profile-avatars/farm-<id>.png`) and decode as any picture. An older server's own presets are SVG
+  (`/profile-avatars/<id>.svg`), which the bitmap decoder cannot read. A preset from any other host is not fetched at
+  all (`ProfileItemViewModel.From`): an older server's generated presets came from a third-party service, and Granary
+  asks only the Silo server, so such a profile shows its initials. The server's own SVG presets alone are drawn as SVG,
+  and only when everything holds:
+  - the profile says `avatar_source: preset` and the address is on the active server's origin
+    (`ProfileItemViewModel.IsPresetHost`);
   - the answer was labelled `image/svg+xml` (`ArtworkBytes.MediaType`, kept by the loader), never guessed from the bytes;
   - `AvatarSvg` lets the markup through: at most 256 KB of UTF-8, `<svg>` as its root after an optional `<?xml?>`
     declaration, no doctype or entity declarations, no script, foreign object or `@import`, and every `href` and `url()`
-    a `#` fragment, so nothing is fetched from elsewhere; and no text, which Direct2D does not draw (DiceBear's initials
-    style shows the avatar's own letter instead).
+    a `#` fragment, so nothing is fetched from elsewhere; and no text, which Direct2D does not draw (such a drawing
+    shows the avatar's own letter instead).
 
   Refused markup leaves the letter, as does markup Direct2D cannot read. The drawing's surface is the avatar's size
   (`RasterizePixelWidth`/`Height`), whatever size the markup declares. Every other picture goes to the bitmap decoder.
@@ -700,6 +702,15 @@ also walks all live XAML that .NET holds (the reference tracker), so its pause g
   recycle pool and the pool to the repeater, so the walk from a Granary control at the root took in the whole repeater.
   Placeholders never come back once their titles arrive, so each grid kept a pool of skeletons, and each of them walked
   the grid's thousands of references: 1.15 of 1.6 million references per collection. Guarded by `TemplateRootTests`.
+- The watch status in a card's top right corner (`MediaCard.ShowsWatchedMark`, `EpisodesLeft`) is two fixed elements every
+  card has, the watched mark and the count's pill, of which `ShowState` shows one or none. They are the corner's first
+  children, so that the status has the corner itself as on the web; the profile's badges for that corner are put in after
+  them (`ShowBadges` fills from `WatchStatusParts` on) and the card's own status ("NEW") stays last. What they show is
+  Core's: the mark by the card's session state (`MediaCardActions.StateOf`), the count by `MediaCardActions.EpisodesLeft`,
+  which leaves out every card of a title the session marked watched or unwatched from a card (kept by content id beside
+  the session's changes, also for a mark that failed, and dropped with them when the session or profile changes). A
+  change that fails goes back to what the session had set before it, or to none: a state kept for it would stand over
+  every later read of the title.
 - More Episodes' Now Viewing mark (`MediaCard.IsCurrent`) costs the other cards nothing: its ring (the artwork's hairline
   in the accent and one more pixel inside it, so the artwork keeps its layout) and its pill are made (`x:Load`) for the
   first marked card only, and its ping is one composition animation that stops while the card is unloaded or parked for

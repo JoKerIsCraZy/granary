@@ -48,6 +48,8 @@ public sealed partial class MediaCardView : UserControl
     private static readonly TimeSpan ZoomDuration = TimeSpan.FromMilliseconds(300);
     // The web's inset of the badges from the artwork's edges, and of an edge's two corners from each other.
     private const double EdgeInset = 8;
+    // The top right corner's first children, WatchedMark and LeftMark: the watch status, which the profile's badges follow.
+    private const int WatchStatusParts = 2;
     // Between the artwork and the title.
     private const double CaptionGap = 11;
 
@@ -286,9 +288,9 @@ public sealed partial class MediaCardView : UserControl
         var state = card is null ? new MediaCardState(false, false, false) : _actions.StateOf(card);
 
         WatchedMark.Visibility = card?.ShowsWatchedMark == true && state.IsWatched ? Visibility.Visible : Visibility.Collapsed;
-        // The count stands in the watched mark's place until the season is watched. It is the card's, as the progress bar
-        // under it: after a mark from the poster both show the server's numbers once the page has read the season again.
-        int left = card?.ShowsWatchedMark == true && !state.IsWatched ? card.EpisodesLeft ?? 0 : 0;
+        // The count stands in the watched mark's place until the series or season is watched; a mark from a card takes
+        // the title's count away for the session (MediaCardActions.EpisodesLeft).
+        int left = card is null ? 0 : _actions.EpisodesLeft(card, state) ?? 0;
         LeftMark.Visibility = left > 0 ? Visibility.Visible : Visibility.Collapsed;
         if (left > 0)
         {
@@ -705,8 +707,8 @@ public sealed partial class MediaCardView : UserControl
         ToolTipService.SetToolTip(button, label);
     }
 
-    // The profile's badges for this card, in its style; none while they load or are off. The card's own status stays first
-    // in the top right corner, the watched mark last.
+    // The profile's badges for this card, in its style; none while they load or are off. Top right they stand under the
+    // watch status, which has the corner as on the web, and over the card's own status.
     private void ShowBadges(MediaCard? card)
     {
         if (ReferenceEquals(card, _badgedCard) && ReferenceEquals(_overlays.Shown, _badgedPrefs) && card is not null)
@@ -720,14 +722,15 @@ public sealed partial class MediaCardView : UserControl
         bool restyled = !ReferenceEquals(preset, _badgedPreset);
         _badgedPreset = preset;
         Fill(TopLeftBadges, _cornerViews[0], OverlayPosition.TopLeft);
-        Fill(TopRightBadges, _cornerViews[1], OverlayPosition.TopRight);
+        Fill(TopRightBadges, _cornerViews[1], OverlayPosition.TopRight, first: WatchStatusParts);
         Fill(BottomLeftBadges, _cornerViews[2], OverlayPosition.BottomLeft);
         Fill(BottomRightBadges, _cornerViews[3], OverlayPosition.BottomRight);
 
-        // Shows the corner's badges before its fixed children (StatusBadge and WatchedMark top right), in the views already
-        // there where they draw the same: a recycled card mostly shows the same kinds of badge, and making them anew for
-        // each card took most of a scrolled card's time. The corner itself is touched only where its badges change.
-        void Fill(StackPanel corner, List<BadgeView> views, OverlayPosition position)
+        // Shows the corner's badges from its child `first` on (top right after WatchedMark and LeftMark, and before
+        // StatusBadge), in the views already there where they draw the same: a recycled card mostly shows the same kinds
+        // of badge, and making them anew for each card took most of a scrolled card's time. The corner itself is touched
+        // only where its badges change.
+        void Fill(StackPanel corner, List<BadgeView> views, OverlayPosition position, int first = 0)
         {
             if (restyled)
             {
@@ -745,19 +748,19 @@ public sealed partial class MediaCardView : UserControl
                 var view = CardBadgeViews.Reuse(shown, badge, preset, alignRight);
                 if (shown is null)
                 {
-                    corner.Children.Insert(at, view.View);
+                    corner.Children.Insert(first + at, view.View);
                     views.Add(view);
                 }
                 else if (!ReferenceEquals(view, shown))
                 {
-                    corner.Children[at] = view.View;
+                    corner.Children[first + at] = view.View;
                     views[at] = view;
                 }
                 at++;
             }
             while (views.Count > at)
             {
-                corner.Children.RemoveAt(at);
+                corner.Children.RemoveAt(first + at);
                 views.RemoveAt(at);
             }
         }

@@ -39,6 +39,7 @@ public static class MediaCardFactory
         ArgumentNullException.ThrowIfNull(item);
         var episode = EpisodeLabels(item);
         string title = episode?.Title ?? (item.Type == CatalogItemTypes.Episode ? item.SeriesTitle ?? item.Title : item.Title);
+        bool hasWatchStatus = item.Status == ItemStatuses.Matched && item.Type != CatalogItemTypes.Manga;
         return Decorate(new MediaCard(item.ContentId, item.Type, title)
         {
             Shape = MediaCardShape.Poster,
@@ -49,8 +50,19 @@ public static class MediaCardFactory
             HeadingId = item.Type == CatalogItemTypes.Episode ? SeriesOf(item) : null,
             ImageUrl = ArtworkUrl.Resolve(serverBase, item.PosterUrl) ?? ArtworkUrl.Resolve(serverBase, item.BackdropUrl),
             ImageThumbhash = ArtworkUrl.Resolve(serverBase, item.PosterUrl) is not null ? item.PosterThumbhash : item.BackdropThumbhash,
+            // The poster's top right corner is the watch status's (the web's CardWatchStatus on ItemCard and SectionItemCard,
+            // silo-server docs/architecture/card-overlays.md): every poster of a matched title has it, a wide card never. A
+            // manga's card has its own counts there.
+            ShowsWatchedMark = hasWatchStatus,
+            EpisodesLeft = hasWatchStatus
+                ? EpisodesLeft(item.UserState?.Played == true, item.UserState?.WatchedCount ?? 0, item.UserState?.UnplayedCount ?? 0)
+                : null,
         }, item);
     }
+
+    // The web's remainingEpisodes: the episodes a started, unfinished series or season has left. An untouched one has
+    // none: its count would be on every new show.
+    private static int? EpisodesLeft(bool played, int watched, int left) => !played && watched > 0 && left > 0 ? left : null;
 
     /// <summary>
     /// "ted" / "Season 1 Episode 1 • Schulanfang" / "18 min left", as on the web's Continue Watching row. The first episode of
@@ -91,7 +103,6 @@ public static class MediaCardFactory
     public static MediaCard Season(Season season, Uri serverBase)
     {
         int watched = season.UserData?.WatchedCount ?? 0;
-        int left = season.UserData?.UnplayedCount ?? 0;
         bool played = season.UserData?.Played == true;
         return new MediaCard(season.ContentId, CatalogItemTypes.Season,
             DetailText.SeasonDisplayTitle(season.SeasonNumber, season.Title, season.IsSpecials == true))
@@ -107,8 +118,7 @@ public static class MediaCardFactory
             Progress = season.EpisodeCount > 0 && watched > 0 ? Math.Min(1, (double)watched / season.EpisodeCount) : null,
             IsWatched = played,
             ShowsWatchedMark = true,
-            // An untouched season shows nothing: its count would be on every new show (remainingEpisodes).
-            EpisodesLeft = !played && watched > 0 && left > 0 ? left : null,
+            EpisodesLeft = EpisodesLeft(played, watched, season.UserData?.UnplayedCount ?? 0),
             PlayContentId = season.PlayContentId,
         };
     }
@@ -223,7 +233,6 @@ public static class MediaCardFactory
         Overlay = OverlayOf(item),
         StatusBadge = item.Badges.Contains(ItemBadges.New) ? AppText.Upper(AppText.Get("granary.card.new")) : null,
         Progress = ProgressOf(item.PositionSeconds, item.DurationSeconds, item.UserState?.Played == true),
-        // Like the web, rows and grids mark no watched titles (season and episode cards do); the state shows on hover.
         IsWatched = item.UserState?.Played == true,
         IsFavorite = item.UserState?.IsFavorite == true,
         InWatchlist = item.UserState?.InWatchlist == true,

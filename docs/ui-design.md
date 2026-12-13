@@ -59,10 +59,20 @@ skips), `SiloPlayerIconButtonStyle` (bare icon: mute, full screen) and `SiloPlay
 
 - `MediaCardView` draws one `MediaCard` (`Granary.Core.ViewModels.Cards`): 2:3 poster or 16:9
   landscape artwork with radius 16, the profile's badges in the four corners, the card's own status ("NEW", "APPROVED")
-  and a watched mark top right, a 3 px progress bar in the accent, then title, subtitle and an optional caption. A season's
-  poster that is started but not finished has the episodes left in the mark's place (the web's `CardWatchStatus`, from the
-  season's rollup: a 22 px pill, black 65 % with a white 20 % edge, the number 11 px Bold; read as "4 episodes left");
-  one not begun has neither. In a row or grid
+  top right, a 3 px progress bar in the accent, then title, subtitle and an optional caption. The top right corner itself
+  is the watch status's, as the web's `CardWatchStatus` (silo-server `docs/architecture/card-overlays.md`): on the poster
+  of a matched title (library grids and rows, Home's rows, search, a person's titles, a box set's films, More Like This;
+  not a manga's, whose card has its own counts) and on a season's poster, a watched one has the watched mark, a 22 px
+  emerald circle (`#10B981`, white 35 % edge) with a black check (white on that green is under 3:1), and a series or
+  season that is started but not finished the episodes left in its place (`user_state.watched_count` and
+  `unplayed_count`, a season's from its rollup: a 22 px pill, black 65 % with a white 20 % edge, the number 11 px Bold;
+  read as "4 episodes left"); one not begun has neither, so a library of new shows is not covered in numbers. It is no
+  setting and shows whether or not badges are on; a wide card never has it, an episode's still has the mark alone
+  (Granary's own: the web marks an episode in its lines). A badge the profile placed top right stands under it, then the
+  card's own status. A mark set from a card's menu shows at once and takes the title's count away on every card of it,
+  whether the server answered or not: the mark changes every episode there, and a stale "N left" must not stand beside
+  the new state (as the Android app zeroes both counts on such a mark). A card does not say when it was read, so the
+  title counts again with the next session or profile, not before. In a row or grid
   the lines under the artwork follow the profile's caption choice ([poster size and caption](api-contract.md#662-poster-size-and-caption)):
   all of them, the title only, or none (then nothing under the artwork, not even its 11 px gap); a card elsewhere (an
   episode on a title's page) keeps them all, as the web's. A Continue Watching or Next Up card for the first episode of a
@@ -175,9 +185,9 @@ skips), `SiloPlayerIconButtonStyle` (bare icon: mute, full screen) and `SiloPlay
   height after arrange shrinks every row and throws the scroll position off. For the same reason, once an episode's
   poster with its extra line is among the cards, every card keeps that line free at its foot, as the web's grid grows
   its rows to the tallest card.
-- A row in full (`SectionPage`, the web's catalog page for a section): the row's name, the web's line "Refine the
-  archive by type, era, rating, or genre.", its panel "Filters are locked to this source.", and the cards as posters,
-  Continue Watching too. No count: a section's total is only a lower bound.
+- A row in full (`SectionPage`, the web's catalog page for a section): the row's name, with no line under it (the web
+  shows its "Refine the archive by type, era, rating, or genre." on pages that can be filtered, which a row's cannot),
+  its panel "Filters are locked to this source.", and the cards as posters, Continue Watching too. No count: a section's total is only a lower bound.
 - Cards are buttons (`SiloCardButtonStyle`): Tab and Enter work, screen readers read
   `MediaCard.AccessibleName`. Card commands take the `MediaCard` as parameter. The links under a card are for the mouse,
   a pen and a finger only: for the keyboard, a remote and a screen reader the card stays one stop with one name, and
@@ -250,8 +260,8 @@ View models build `MediaCard`s with the texts already worded; the controls only 
   stands still while Windows' animation effects are off; the icon-only rail shows the count on the icon, without the
   dot); Admin (an administrator's only, a shield), Settings and the profile at the bottom. In the icon's place the
   profile's 28 px avatar, as the web's (`components/AppSidebar.tsx`), in the rail too: its picture (`avatar_url`,
-  through the artwork cache; an upload, or a preset the server offers: Silo's farm pictures, or an older server's own SVG drawings or DiceBear's, as its web shows them; DiceBear's initials
-  style shows the letter) in a circle,
+  through the artwork cache; an upload, or a preset the server offers: Silo's farm pictures, or an older server's own
+  SVG drawings; a preset from any other host is not fetched and shows the letter) in a circle,
   filling it; without one, while it loads and after it failed, the first letter of the profile's name (else of the
   account's, else "?") in bold 12 px on the accent, in the colour labels have on it. The avatar's middle is on the other
   icons' line and the name on the other labels'. Its menu starts with the web's label: the 40 px avatar (a 14 px
@@ -361,7 +371,7 @@ View models build `MediaCard`s with the texts already worded; the controls only 
   again when no bytes came for 3 s. The pointer's tip on a card that is not whole says its whole status in one line:
   "Downloading · 42% · 12.3 MB/s · 4 min left". A whole download says instead how much of it was watched, as a
   Continue Watching card does: the bar at how far in and "18 min left" (to the nearest minute, as Continue Watching
-  rounds it), or the watched mark (the green check of season and episode cards) and "Watched", or "Downloaded" before it
+  rounds it), or the watched mark (the check of the library's posters) and "Watched", or "Downloaded" before it
   was started; one whose files are gone or that the server no longer has says that first, and keeps its bar. The
   position is the newest this PC knows: where a play from this PC left it, or the server's progress once read back when
   that is newer, so it shows without the server and moves as a download plays; the length is the manifest's, or the
@@ -528,12 +538,13 @@ View models build `MediaCard`s with the texts already worded; the controls only 
   which is tinted with the server's accent in a 1 px ring of it; past days' cards at 62 %. Each column scrolls on its own
   (so the headers stay in place and a busy day does not stretch the others); a day without airings shows "Nothing
   scheduled" in a dashed box. A card: a 16:9 still with 10 px corners, the middle of the airing's poster over its
-  thumbhash (the calendar carries no still or backdrop, docs/api-contract.md 7.13), decoded at the card's width. A day's
-  only card has the column to itself and shows the whole 2:3 poster instead, unless the column is too low for it (a wide,
-  low window), where scrolling would cut it again; the narrow list keeps the 16:9 still. A series' episodes that follow
+  thumbhash (the calendar carries no still or backdrop, docs/api-contract.md 7.13), decoded at the card's width. While
+  all of a day's cards fit its column as whole 2:3 posters, they show those instead (one card nearly always, two on a
+  high window); a day with more than fit keeps the 16:9 stills for all its cards, since scrolling would cut the posters
+  again, and so does the narrow list. A series' episodes that follow
   one another on a day share one card ("S38 · E14 – E15", Granary's own: the web lists each), with the badge of the first
   of them that has one, the first episode's air time, the check once all are watched and every episode's title in the tooltip; such
-  a card counts as one, so alone on its day it shows the whole poster. On the still: the
+  a card counts as one when the posters are fitted. On the still: the
   air time on the viewer's clock in a dark chip bottom left; the badge top left, PREMIERE filled with the accent, FINALE
   outlined in it, NEW SEASON and a movie's release outlined plainly; a check in a dark circle top right once watched;
   under it the title (13 px Bold, cut with an ellipsis) and "S3 · E4" (12 px muted; "Season 3", "Movie"), the episode's

@@ -14,12 +14,10 @@
 
     <ScrollViewer x:Name="Scroller" XYFocusKeyboardNavigation="Enabled">
         <StackPanel Padding="48,32,48,48" Spacing="24">
-            <StackPanel Spacing="6">
-                <TextBlock Text="{x:Bind ViewModel.Title, Mode=OneWay}" Style="{StaticResource SiloDisplayTextStyle}"
-                           AutomationProperties.HeadingLevel="Level1" />
-                <TextBlock Text="{x:Bind t:AppText.Get('web.catalog.page.catalogSubtitle')}" Style="{StaticResource SiloBodyTextStyle}"
-                           Foreground="{StaticResource SiloMutedBrush}" TextWrapping="Wrap" />
-            </StackPanel>
+            <!-- No line under the name: a row's page cannot be filtered, so the web gives it no invitation to
+                 (pages/Catalog.tsx, defaultCatalogSubtitle). -->
+            <TextBlock Text="{x:Bind ViewModel.Title, Mode=OneWay}" Style="{StaticResource SiloDisplayTextStyle}"
+                       AutomationProperties.HeadingLevel="Level1" />
 
             <Border Padding="16" CornerRadius="8" Background="{StaticResource SiloSurfaceBrush}" BorderBrush="{StaticResource SiloBorderBrush}"
                     BorderThickness="1">
