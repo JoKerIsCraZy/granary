@@ -6,6 +6,10 @@ release's section is what its update says it changes (docs/release.md).
 
 ## [Unreleased]
 
+### Changed
+
+- **Seasons:** a season you have started shows how many episodes are left on its poster.
+
 ## [0.6.4] - 2026-12-09
 
 ### Added

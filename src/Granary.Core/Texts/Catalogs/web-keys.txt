@@ -1624,6 +1624,10 @@ web.common.libraryType.movies
 web.common.libraryType.podcasts
 web.common.libraryType.series
 
+# More of a card's words, as above under web.calendar.event.badge.seasonPremiere: the episodes a started season's
+# poster has left (web/src/components/overlays/CardWatchStatus.tsx).
+web.common.overlays.episodesLeft
+
 # More of the Requests words, as above under requests.error.create.
 # More of a TMDB title's page's words, as above under requests.error.create.
 web.common.requests.toast.cancelFailed

@@ -101,6 +101,13 @@
                             Background="{StaticResource SiloWatchedBrush}">
                         <FontIcon Glyph="&#xE73E;" FontSize="12" Foreground="White" />
                     </Border>
+                    <!-- The episodes a started season has left, the web's CardWatchStatus: a 22 px pill, black 65 %, white 20 % edge. -->
+                    <Border x:Name="LeftMark" Height="22" MinWidth="22" CornerRadius="11" Padding="4.4,0" HorizontalAlignment="Right"
+                            Background="#A6000000" BorderBrush="#33FFFFFF" BorderThickness="1">
+                        <TextBlock x:Name="LeftText" FontSize="11" FontFamily="{StaticResource SiloFontBold}" FontWeight="Bold" Foreground="White"
+                                   Typography.NumeralAlignment="Tabular" LineHeight="0" TextLineBounds="Tight"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
                 </StackPanel>
             </controls:BadgeEdge>
 

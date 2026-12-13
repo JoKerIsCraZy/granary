@@ -286,6 +286,16 @@ public sealed partial class MediaCardView : UserControl
         var state = card is null ? new MediaCardState(false, false, false) : _actions.StateOf(card);
 
         WatchedMark.Visibility = card?.ShowsWatchedMark == true && state.IsWatched ? Visibility.Visible : Visibility.Collapsed;
+        // The count stands in the watched mark's place until the season is watched, and goes with the progress the viewer
+        // reset: the server's count is of before that.
+        int left = card?.ShowsWatchedMark == true && !state.IsWatched && !state.IsProgressCleared ? card.EpisodesLeft ?? 0 : 0;
+        LeftMark.Visibility = left > 0 ? Visibility.Visible : Visibility.Collapsed;
+        if (left > 0)
+        {
+            string count = AppText.Number(left);
+            LeftText.Text = count;
+            AutomationProperties.SetName(LeftMark, AppText.Get("web.common.overlays.episodesLeft", ("count", left), ("count_text", count)));
+        }
         bool hasProgress = card?.Progress is > 0 && !state.IsProgressCleared;
         _lifted = hasProgress;
         if (hasProgress && Progress is null)

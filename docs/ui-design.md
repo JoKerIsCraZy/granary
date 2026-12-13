@@ -59,7 +59,10 @@ skips), `SiloPlayerIconButtonStyle` (bare icon: mute, full screen) and `SiloPlay
 
 - `MediaCardView` draws one `MediaCard` (`Granary.Core.ViewModels.Cards`): 2:3 poster or 16:9
   landscape artwork with radius 16, the profile's badges in the four corners, the card's own status ("NEW", "APPROVED")
-  and a watched mark top right, a 3 px progress bar in the accent, then title, subtitle and an optional caption. In a row or grid
+  and a watched mark top right, a 3 px progress bar in the accent, then title, subtitle and an optional caption. A season's
+  poster that is started but not finished has the episodes left in the mark's place (the web's `CardWatchStatus`, from the
+  season's rollup: a 22 px pill, black 65 % with a white 20 % edge, the number 11 px Bold; read as "4 episodes left");
+  one not begun has neither. In a row or grid
   the lines under the artwork follow the profile's caption choice ([poster size and caption](api-contract.md#662-poster-size-and-caption)):
   all of them, the title only, or none (then nothing under the artwork, not even its 11 px gap); a card elsewhere (an
   episode on a title's page) keeps them all, as the web's. A Continue Watching or Next Up card for the first episode of a
