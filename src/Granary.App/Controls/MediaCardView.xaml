@@ -84,9 +84,10 @@
 
             <!--
                 The profile's badges in the four corners, as the web's CardOverlays: each edge a row of two stacks that
-                share its width only when they must (BadgeEdge), a corner at most three badges (CardBadges). Top right also
-                holds the card's own status ("NEW", "APPROVED") and the watched mark. Built in code (CardBadgeViews); a
-                poster lays them out at the web's 185 px and scales them to its width (MediaCardView.PlaceBadges).
+                share its width only when they must (BadgeEdge), a corner at most three badges (CardBadges). The top right
+                corner itself is the watch status's, as the web's CardWatchStatus: the profile's badges there stand under
+                it, then the card's own status ("NEW", "APPROVED"). Built in code (CardBadgeViews); a poster lays them out
+                at the web's 185 px and scales them to its width (MediaCardView.PlaceBadges).
             -->
             <controls:BadgeEdge x:Name="TopBadges" Margin="8" HorizontalAlignment="Left" VerticalAlignment="Top" IsHitTestVisible="False">
                 <controls:BadgeEdge.RenderTransform>
@@ -94,19 +95,24 @@
                 </controls:BadgeEdge.RenderTransform>
                 <StackPanel x:Name="TopLeftBadges" Spacing="4" HorizontalAlignment="Left" />
                 <StackPanel x:Name="TopRightBadges" Spacing="4" HorizontalAlignment="Right">
-                    <Border x:Name="StatusBadge" Style="{StaticResource SiloBadgeStyle}" HorizontalAlignment="Right">
-                        <TextBlock x:Name="StatusText" Style="{StaticResource SiloBadgeTextStyle}" />
-                    </Border>
+                    <!--
+                        The watch status, first so that it has the corner: the check on a watched title, a 22 px emerald
+                        circle with a white 35 % edge and a black check (white on that green is under 3:1), or the
+                        episodes a started series or season has left, a 22 px pill, black 65 % with a white 20 % edge.
+                        The profile's badges are put in after these two (MediaCardView.ShowBadges).
+                    -->
                     <Border x:Name="WatchedMark" Width="22" Height="22" CornerRadius="11" HorizontalAlignment="Right"
-                            Background="{StaticResource SiloWatchedBrush}">
-                        <FontIcon Glyph="&#xE73E;" FontSize="12" Foreground="White" />
+                            Background="{StaticResource SiloWatchedBrush}" BorderBrush="#59FFFFFF" BorderThickness="1">
+                        <FontIcon Glyph="&#xE73E;" FontSize="12" Foreground="Black" />
                     </Border>
-                    <!-- The episodes a started season has left, the web's CardWatchStatus: a 22 px pill, black 65 %, white 20 % edge. -->
                     <Border x:Name="LeftMark" Height="22" MinWidth="22" CornerRadius="11" Padding="4.4,0" HorizontalAlignment="Right"
                             Background="#A6000000" BorderBrush="#33FFFFFF" BorderThickness="1">
                         <TextBlock x:Name="LeftText" FontSize="11" FontFamily="{StaticResource SiloFontBold}" FontWeight="Bold" Foreground="White"
                                    Typography.NumeralAlignment="Tabular" LineHeight="0" TextLineBounds="Tight"
                                    HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <Border x:Name="StatusBadge" Style="{StaticResource SiloBadgeStyle}" HorizontalAlignment="Right">
+                        <TextBlock x:Name="StatusText" Style="{StaticResource SiloBadgeTextStyle}" />
                     </Border>
                 </StackPanel>
             </controls:BadgeEdge>

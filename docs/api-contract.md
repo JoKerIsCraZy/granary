@@ -675,6 +675,13 @@ way, so a profile's badges look alike in both.
   /api/v2/settings/contract/capabilities` → `{ api_version: 1, manifest_revision }`: `advisory_age` came with revision
   13, `request_status` with 15. While the revision is unknown, send only ids the server stored before.
 - A server whose effective-settings read refuses the keys (`422`) predates them: show its defaults, offer no editing.
+- Since settings manifest revision 25 a poster's top right corner is the watch status's and no badge's (silo-server
+  `docs/architecture/card-overlays.md`, the web's `CardWatchStatus`): a check on a watched title, the episodes left on a
+  started series or season (`user_state.watched_count > 0` and `unplayed_count > 0`), nothing otherwise. It is not a
+  setting: every poster draws it whether or not badges are on, a wide card never. Granary draws it so; a badge a stored
+  document places `top-right` stands under it. Of that revision Granary does not read yet: the rails `left-edge` and
+  `right-edge` (such a badge is drawn in its registry corner), the presets `plate` and `band`, `style`, and uploaded
+  badge images.
 - Rotten Tomatoes badges (`rating_rt`, `rating_rt_audience`) are offered only while `GET /api/v2/capabilities/ratings`
   lists their source (`rt_critic`, `rt_audience`); a server without the operation (`404`) shows none.
 
@@ -935,7 +942,9 @@ open string. Useful optional members: `series_id`, `series_title`, `season_numbe
 `logo_thumbhash`), `position_seconds`,
 `duration_seconds`, `progress_updated_at`, `item_source`, `play_content_id` (episode to play for a
 series/season card), `poster_is_episode_still`, `backdrop_is_episode_still` ([6.6.3](#663-episode-spoilers)),
-`user_state { played, is_favorite, in_watchlist, not_interested }`,
+`user_state { played, is_favorite, in_watchlist, not_interested, watched_count?, unplayed_count? }` (the two counts
+only on a series or season the profile has not finished: episodes watched, and available episodes not watched; a poster's
+top right corner counts the latter once the former is above 0, [6.6.1](#661-card-badges)),
 `overlay_summary` (resolution, hdr, codecs, audio channels, …), `badges[]` (`new`; on a Continue Watching or Next Up
 episode `season_premiere`: the first episode of a season after the first, aired in the last 14 days,
 `internal/sections/fetcher.go` `recentSeasonPremiereBadges`), `rating_imdb`,

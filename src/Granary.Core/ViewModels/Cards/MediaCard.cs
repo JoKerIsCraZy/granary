@@ -84,12 +84,17 @@ public sealed record MediaCard(string Id, string Type, string Title)
     /// <summary>The viewer watched it; a series or season all of it.</summary>
     public bool IsWatched { get; init; }
 
-    /// <summary>Whether the artwork carries a watched mark: Silo's web marks season and episode cards only.</summary>
+    /// <summary>
+    /// Whether the artwork's top right corner shows the watch status (the web's CardWatchStatus): the watched mark, or
+    /// <see cref="EpisodesLeft"/>. Every poster of a matched title and a season's has it, a wide card does not; an
+    /// episode's still has the mark, which is Granary's own.
+    /// </summary>
     public bool ShowsWatchedMark { get; init; }
 
     /// <summary>
-    /// The episodes a started, unfinished season has left, counted in the watched mark's corner (the web's
-    /// CardWatchStatus); null for a watched one, which has the mark, and for one not begun.
+    /// The episodes a started, unfinished series or season has left, counted in the watched mark's corner; null for a
+    /// watched one, which has the mark, and for one not begun. What shows is <see cref="MediaCardActions.EpisodesLeft"/>,
+    /// which leaves it out once the session marked the title from a card.
     /// </summary>
     public int? EpisodesLeft { get; init; }
 

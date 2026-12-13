@@ -264,6 +264,100 @@ public sealed class MediaCardActionsTests
     }
 
     [Fact]
+    public async Task AMarkFromACard_TakesTheTitlesCountAway_ForTheSession()
+    {
+        _silo.On(HttpMethod.Post, "api/v2/watched/series-tvdb-375921", ScriptedSilo.NoContent());
+        _silo.On(HttpMethod.Delete, "api/v2/watched/series-tvdb-375921", ScriptedSilo.NoContent());
+        var actions = Create();
+        var started = Lupin with { ShowsWatchedMark = true, EpisodesLeft = 8 };
+        Assert.Equal(8, actions.EpisodesLeft(started, actions.StateOf(started)));
+
+        // Watched: the check stands, no count beside it.
+        await actions.ToggleWatchedAsync(started);
+        Assert.Null(actions.EpisodesLeft(started, actions.StateOf(started)));
+
+        // Unwatched again: the server has reset the series, so the card's 8 is of before that.
+        await actions.ToggleWatchedAsync(started);
+        Assert.False(actions.StateOf(started).IsWatched);
+        Assert.Null(actions.EpisodesLeft(started, actions.StateOf(started)));
+
+        // No card says whether it was read before or after the mark, so none of the title counts for the session, whatever
+        // its number: not the same one again, and not another.
+        Assert.Null(actions.EpisodesLeft(started with { Title = "Lupin (2021)" }, actions.StateOf(started)));
+        var other = started with { EpisodesLeft = 6 };
+        Assert.Null(actions.EpisodesLeft(other, actions.StateOf(other)));
+
+        // Another session or profile reads everything anew.
+        _session.RaiseChanged();
+        Assert.Equal(6, actions.EpisodesLeft(other, actions.StateOf(other)));
+    }
+
+    [Fact]
+    public async Task AMarkFromAWideCard_TakesThePostersCountToo()
+    {
+        _silo.On(HttpMethod.Post, "api/v2/watched/series-tvdb-375921", ScriptedSilo.NoContent());
+        _silo.On(HttpMethod.Delete, "api/v2/watched/series-tvdb-375921", ScriptedSilo.NoContent());
+        var actions = Create();
+        var poster = Lupin with { ShowsWatchedMark = true, EpisodesLeft = 8 };
+
+        // The same title's wide card, which has no count of its own.
+        await actions.ToggleWatchedAsync(Lupin);
+        await actions.ToggleWatchedAsync(Lupin);
+
+        Assert.False(actions.StateOf(poster).IsWatched);
+        Assert.Null(actions.EpisodesLeft(poster, actions.StateOf(poster)));
+    }
+
+    [Fact]
+    public async Task AMarkTheServerDidNotAnswer_TakesTheCountAwayToo()
+    {
+        // The server may have taken a mark whose answer failed or was lost: the count is not trusted either way.
+        _silo.On(HttpMethod.Post, "api/v2/watched/series-tvdb-375921", ScriptedSilo.Problem(500, "internal"));
+        var actions = Create();
+        var started = Lupin with { ShowsWatchedMark = true, EpisodesLeft = 8 };
+
+        Assert.False(await actions.ToggleWatchedAsync(started));
+
+        Assert.False(actions.StateOf(started).IsWatched);
+        Assert.Null(actions.EpisodesLeft(started, actions.StateOf(started)));
+    }
+
+    [Fact]
+    public async Task AChangeThatFailed_LeavesTheNextReadToSayWhereTheTitleStands()
+    {
+        _silo.On(HttpMethod.Post, "api/v2/watched/series-tvdb-375921", ScriptedSilo.Problem(500, "internal"));
+        var actions = Create();
+
+        Assert.False(await actions.ToggleWatchedAsync(Lupin));
+
+        // Nothing of this session stands for the title, so a card read later is believed: the server had taken the mark.
+        Assert.False(actions.StateOf(Lupin).IsWatched);
+        Assert.True(actions.StateOf(Lupin with { IsWatched = true }).IsWatched);
+    }
+
+    [Fact]
+    public async Task AChangeThatFailed_GoesBackToWhatTheSessionHadSet()
+    {
+        _silo.On(HttpMethod.Put, "api/v2/favorites/series-tvdb-375921", ScriptedSilo.NoContent());
+        _silo.On(HttpMethod.Post, "api/v2/watched/series-tvdb-375921", ScriptedSilo.Problem(500, "internal"));
+        var actions = Create();
+        await actions.ToggleFavoriteAsync(Lupin);
+
+        Assert.False(await actions.ToggleWatchedAsync(Lupin));
+
+        Assert.Equal(new MediaCardState(false, true, false), actions.StateOf(Lupin));
+    }
+
+    [Fact]
+    public void ACardWithoutTheCorner_ShowsNoCount()
+    {
+        var wide = Lupin with { EpisodesLeft = 8 };
+        var actions = Create();
+
+        Assert.Null(actions.EpisodesLeft(wide, actions.StateOf(wide)));
+    }
+
+    [Fact]
     public async Task AChangeTheServerRefuses_GoesBack()
     {
         _silo.On(HttpMethod.Put, "api/v2/favorites/series-tvdb-375921", ScriptedSilo.Problem(500, "internal"));

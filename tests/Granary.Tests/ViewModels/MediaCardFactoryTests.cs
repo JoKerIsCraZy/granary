@@ -240,18 +240,76 @@ public sealed class MediaCardFactoryTests
     }
 
     [Fact]
-    public void WatchedTitle_HasNeitherProgressNorAMark_ButKnowsItsState()
+    public void AWatchedTitlesPoster_HasTheMark_AndNoProgress()
     {
-        // The web shows it on hover only (the watched button turns green).
-        var movie = Movie() with { PositionSeconds = 100, DurationSeconds = 200, UserState = new CatalogItemUserState(true, true, true, false) };
+        var movie = Movie() with
+        {
+            Status = "matched", PositionSeconds = 100, DurationSeconds = 200, UserState = new CatalogItemUserState(true, true, true, false),
+        };
 
         var card = MediaCardFactory.Poster(movie, Server);
 
-        Assert.False(card.ShowsWatchedMark);
+        Assert.True(card.ShowsWatchedMark);
+        Assert.Null(card.EpisodesLeft);
         Assert.Null(card.Progress);
         Assert.True(card.IsWatched);
         Assert.True(card.IsFavorite);
         Assert.True(card.InWatchlist);
+    }
+
+    // The web's remainingEpisodes: a count only once the profile has watched an episode and has some left.
+    [Theory]
+    [InlineData(false, 2, 8, 8)]
+    [InlineData(false, 0, 10, null)]
+    [InlineData(false, 3, 0, null)]
+    [InlineData(true, 10, 0, null)]
+    [InlineData(false, null, null, null)]
+    public void AStartedSeriesPoster_CountsTheEpisodesLeft(bool played, int? watched, int? unplayed, int? left)
+    {
+        var series = Movie() with
+        {
+            Type = CatalogItemTypes.Series, Status = "matched",
+            UserState = new CatalogItemUserState(played, false, false, false) { WatchedCount = watched, UnplayedCount = unplayed },
+        };
+
+        var card = MediaCardFactory.Poster(series, Server);
+
+        Assert.True(card.ShowsWatchedMark);
+        Assert.Equal(left, card.EpisodesLeft);
+    }
+
+    // As the web's ItemCard and SectionItemCard: a title still being matched has its own chip, a manga its own counts.
+    [Theory]
+    [InlineData(CatalogItemTypes.Series, "pending")]
+    [InlineData(CatalogItemTypes.Series, "unmatched")]
+    [InlineData(CatalogItemTypes.Series, "")]
+    [InlineData("manga", "matched")]
+    public void ATitleNotMatched_AndAManga_HaveNoWatchStatus(string type, string status)
+    {
+        var item = Movie() with
+        {
+            Type = type, Status = status, UserState = new CatalogItemUserState(false, false, false, false) { WatchedCount = 2, UnplayedCount = 8 },
+        };
+
+        var card = MediaCardFactory.Poster(item, Server);
+
+        Assert.False(card.ShowsWatchedMark);
+        Assert.Null(card.EpisodesLeft);
+    }
+
+    [Fact]
+    public void AWideCard_NeverHasTheWatchStatus()
+    {
+        var series = Movie() with
+        {
+            Type = CatalogItemTypes.Series, Status = "matched",
+            UserState = new CatalogItemUserState(false, false, false, false) { WatchedCount = 2, UnplayedCount = 8 },
+        };
+
+        var card = MediaCardFactory.Landscape(series, Server);
+
+        Assert.False(card.ShowsWatchedMark);
+        Assert.Null(card.EpisodesLeft);
     }
 
     [Fact]

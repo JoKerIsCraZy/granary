@@ -57,6 +57,9 @@ public sealed class MediaCardActions
     private readonly RequestsApi? _requests;
     private readonly RequestsFeature? _requestsFeature;
     private readonly ConcurrentDictionary<string, MediaCardState> _changed = new(StringComparer.Ordinal);
+    // Titles this session marked watched or unwatched from a card, whatever became of the request: the mark changes every
+    // episode on the server, so no card of the title counts episodes left any more (EpisodesLeft).
+    private readonly ConcurrentDictionary<string, bool> _marked = new(StringComparer.Ordinal);
     // TMDB titles whose watchlist change is on its way: an add can request the title, so it is not sent twice.
     private readonly ConcurrentDictionary<string, bool> _sending = new(StringComparer.Ordinal);
     // TMDB titles whose request is on its way, with the owner count it was sent under.
@@ -91,6 +94,7 @@ public sealed class MediaCardActions
         {
             Interlocked.Increment(ref _profiles);
             _changed.Clear();
+            _marked.Clear();
             ForgetRequestsOfAnotherOwner();
         };
     }
@@ -160,6 +164,23 @@ public sealed class MediaCardActions
         return _changed.TryGetValue(card.Id, out var state)
             ? state
             : new MediaCardState(card.IsWatched, card.IsFavorite, card.InWatchlist, card.IsNotInterested);
+    }
+
+    /// <summary>
+    /// The episodes left that a card's corner counts, in the watched mark's place: none on a watched card and none on a
+    /// card without that corner. None either on any card of a title this session marked watched or unwatched from a card:
+    /// a stale "N left" must not show beside the new state, as the Android app's <c>MediaItemUserState.withPlayed</c>
+    /// (silo-android, <c>model/catalog/CatalogModels.kt</c>) sets both counts to zero. That app shows the counts of the
+    /// server's next answer; a card here does not say when it was read, so the title counts again with the next session
+    /// or profile.
+    /// </summary>
+    public int? EpisodesLeft(MediaCard card, MediaCardState state)
+    {
+        ArgumentNullException.ThrowIfNull(card);
+        ArgumentNullException.ThrowIfNull(state);
+        return card.ShowsWatchedMark && !state.IsWatched && card.EpisodesLeft is > 0 and var left && !_marked.ContainsKey(card.Id)
+            ? left
+            : null;
     }
 
     public static bool CanPlay(MediaCard card) => card.PlayContentId is { Length: > 0 } && !IsOwnFilm(card);
@@ -285,9 +306,14 @@ public sealed class MediaCardActions
         ChangeAsync(card, state => state with { IsNotInterested = !state.IsNotInterested },
             (server, state) => _catalog.SetNotInterestedAsync(server, card.Id, state.IsNotInterested));
 
-    public Task<bool> ToggleWatchedAsync(MediaCard card) =>
-        ChangeAsync(card, state => state with { IsWatched = !state.IsWatched },
+    public Task<bool> ToggleWatchedAsync(MediaCard card)
+    {
+        ArgumentNullException.ThrowIfNull(card);
+        // Before the request, and kept when it fails: the server may have taken a mark whose answer was lost.
+        _marked[card.Id] = true;
+        return ChangeAsync(card, state => state with { IsWatched = !state.IsWatched },
             (server, state) => _catalog.SetWatchedAsync(server, card.Id, state.IsWatched));
+    }
 
     public Task<bool> ToggleFavoriteAsync(MediaCard card) =>
         ChangeAsync(card, state => state with { IsFavorite = !state.IsFavorite },
@@ -426,6 +452,7 @@ public sealed class MediaCardActions
             return false;
         }
         int profiles = Volatile.Read(ref _profiles);
+        bool wasChanged = _changed.ContainsKey(card.Id);
         var before = StateOf(card);
         var after = change(before);
         var made = new CardChange(card.Id, before, after);
@@ -447,7 +474,17 @@ public sealed class MediaCardActions
             // Another profile's cards show what the server says of them, not this one's change going back.
             if (profiles == Volatile.Read(ref _profiles))
             {
-                Show(card.Id, before);
+                // Back to what the session had set, or to what the card says: kept as a change of this session, the card's
+                // state of now would stand over every later read, also where the server had taken the change after all.
+                if (wasChanged)
+                {
+                    Show(card.Id, before);
+                }
+                else
+                {
+                    _changed.TryRemove(card.Id, out _);
+                    Changed?.Invoke(this, card.Id);
+                }
                 ChangeAnswered?.Invoke(this, new CardChangeAnswer(made, Succeeded: false));
             }
             return false;
