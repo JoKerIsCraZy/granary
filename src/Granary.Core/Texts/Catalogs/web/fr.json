@@ -13946,13 +13946,13 @@
   "web.issues.report.description": [
     {
       "type": 0,
-      "value": "Indiquez aux administrateurs ce qui ne va pas. Les autres personnes sur ce serveur ne le voient pas."
+      "value": "Votre signalement n’est visible que par vous et les administrateurs."
     }
   ],
   "web.issues.report.descriptionTracker": [
     {
       "type": 0,
-      "value": "Indiquez aux administrateurs ce qui ne va pas. Les autres personnes sur ce serveur ne le voient pas. Il est aussi envoyé, avec votre nom, à l’outil de suivi des problèmes utilisé par les administrateurs."
+      "value": "Dans Silo, votre signalement n’est visible que par vous et les administrateurs. Il est aussi envoyé, avec votre nom, à l’outil de suivi des problèmes utilisé par les administrateurs."
     }
   ],
   "web.issues.report.error.disabled": [
@@ -17391,7 +17391,7 @@
   "web.profiles.editor.presetsHint": [
     {
       "type": 0,
-      "value": "Choisissez un style DiceBear, générez des options amusantes en mode aléatoire ou laissez vide pour garder les initiales. Une image importée remplace les avatars prédéfinis."
+      "value": "Sélectionnez un avatar ou laissez vide pour afficher les initiales."
     }
   ],
   "web.profiles.editor.presetsShowing": [

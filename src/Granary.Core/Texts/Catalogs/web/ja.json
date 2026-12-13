@@ -12311,13 +12311,13 @@
   "web.issues.report.description": [
     {
       "type": 0,
-      "value": "問題の内容を管理者に伝えます。このサーバーの他のユーザーには表示されません。"
+      "value": "報告は本人と管理者のみが閲覧できます。"
     }
   ],
   "web.issues.report.descriptionTracker": [
     {
       "type": 0,
-      "value": "問題の内容を管理者に伝えます。このサーバーの他のユーザーには表示されません。また、管理者が使用している問題管理ツールにも名前付きで送信されます。"
+      "value": "Silo上では、報告は本人と管理者のみが閲覧できます。また、管理者が使用している問題管理ツールにも名前付きで送信されます。"
     }
   ],
   "web.issues.report.error.disabled": [
@@ -15366,7 +15366,7 @@
   "web.profiles.editor.presetsHint": [
     {
       "type": 0,
-      "value": "DiceBearのスタイルを選ぶか、楽しい候補をシャッフルするか、空欄のままにしてイニシャルを表示します。カスタムアップロードはプリセットより優先されます。"
+      "value": "アバターを選択するか、空欄のままにしてイニシャルを表示します。"
     }
   ],
   "web.profiles.editor.presetsShowing": [

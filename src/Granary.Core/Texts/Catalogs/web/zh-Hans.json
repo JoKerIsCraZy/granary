@@ -12395,13 +12395,13 @@
   "web.issues.report.description": [
     {
       "type": 0,
-      "value": "告诉管理员出了什么问题。此服务器上的其他人看不到。"
+      "value": "只有你和管理员能看到你的报告。"
     }
   ],
   "web.issues.report.descriptionTracker": [
     {
       "type": 0,
-      "value": "告诉管理员出了什么问题。此服务器上的其他人看不到。问题还会连同你的名字一起发送到管理员使用的问题跟踪系统。"
+      "value": "在Silo中，只有你和管理员能看到你的报告。报告还会连同你的名字一起发送到管理员使用的问题跟踪系统。"
     }
   ],
   "web.issues.report.error.disabled": [
@@ -15490,7 +15490,7 @@
   "web.profiles.editor.presetsHint": [
     {
       "type": 0,
-      "value": "选择一种DiceBear风格、随机生成有趣的选项，或留空以保留首字母。自定义上传会覆盖预设。"
+      "value": "选择一个头像，或留空以显示首字母。"
     }
   ],
   "web.profiles.editor.presetsShowing": [

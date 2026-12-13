@@ -890,8 +890,8 @@ View models build `MediaCard`s with the texts already worded; the controls only 
   - Report an issue (the web's `ActionBar.tsx` and `components/issues/ReportProblemDialog.tsx`, the flag icon) is last in ⋮
     on a movie, series, season or episode while the server takes reports from the profile (api-contract 7.20). It opens
     the web's dialog, 420 wide: "Report an issue", the title it is about ("Masterplan", "Lupin · Season 3", "Lupin ·
-    S03E01 · Chapter 1"), "Let the admins know what's wrong. Other people on this server don't see it." (with "It's
-    also sent, with your name, to the issue tracker the admins use." while a tracker is connected), "What's wrong?" with
+    S03E01 · Chapter 1"), "Only you and the admins can see your report." ("Only you and the admins can see your report
+    in Silo. It's also sent, with your name, to the issue tracker the admins use." while a tracker is connected), "What's wrong?" with
     the server's categories as round chips that wrap (Video, Audio, Subtitles, Details or artwork, Wrong version or
     edition, Other; the chosen one in the accent, the others raised and outlined), Version for a movie or episode with
     two or more files (All versions, then each file as the web's report names it, such as "Director's Cut · 2160p ·

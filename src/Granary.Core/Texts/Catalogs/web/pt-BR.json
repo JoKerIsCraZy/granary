@@ -13880,13 +13880,13 @@
   "web.issues.report.description": [
     {
       "type": 0,
-      "value": "Conte aos administradores o que está errado. As outras pessoas neste servidor não veem isso."
+      "value": "Só você e os administradores podem ver seu relato."
     }
   ],
   "web.issues.report.descriptionTracker": [
     {
       "type": 0,
-      "value": "Conte aos administradores o que está errado. As outras pessoas neste servidor não veem isso. O problema também é enviado, com o seu nome, ao rastreador de problemas usado pelos administradores."
+      "value": "Só você e os administradores podem ver seu relato no Silo. Ele também é enviado, com o seu nome, ao rastreador de problemas usado pelos administradores."
     }
   ],
   "web.issues.report.error.disabled": [
@@ -17325,7 +17325,7 @@
   "web.profiles.editor.presetsHint": [
     {
       "type": 0,
-      "value": "Escolha um estilo DiceBear, gere opções divertidas aleatórias ou deixe em branco para manter as iniciais. Uma imagem personalizada substitui os predefinidos."
+      "value": "Selecione um avatar ou deixe em branco para mostrar as iniciais."
     }
   ],
   "web.profiles.editor.presetsShowing": [

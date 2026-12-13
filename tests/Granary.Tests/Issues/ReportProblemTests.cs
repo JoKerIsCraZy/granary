@@ -155,7 +155,7 @@ public sealed class ReportProblemTests
 
         Assert.Equal(2, StatusReads);
         Assert.Equal(
-            "Let the admins know what's wrong. Other people on this server don't see it. It's also sent, with your name, to the issue tracker the admins use.",
+            "Only you and the admins can see your report in Silo. It's also sent, with your name, to the issue tracker the admins use.",
             dialog.Intro);
         Assert.Equal(["Video", "Audio"], dialog.Categories.Select(c => c.Label));
     }
@@ -168,7 +168,7 @@ public sealed class ReportProblemTests
 
         Assert.Equal("Masterplan", dialog.Subject);
         Assert.Equal("Report an issue", dialog.Title);
-        Assert.Equal("Let the admins know what's wrong. Other people on this server don't see it.", dialog.Intro);
+        Assert.Equal("Only you and the admins can see your report.", dialog.Intro);
         // One this client doesn't know reads as Other, once.
         Assert.Equal(["Audio", "Video", "Other"], dialog.Categories.Select(c => c.Label));
         Assert.Equal("What's wrong?", dialog.CategoryHeading);
