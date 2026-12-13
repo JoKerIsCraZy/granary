@@ -32,19 +32,25 @@ public sealed partial class MpvPlaybackEngine
     // The mpv.conf mpv runs with sets image-subs-hdr-peak itself.
     private bool _fileImagePeak;
 
-    public SubtitleDynamicRange SubtitleRange
-    {
-        get
-        {
-            lock (_hdrGate)
-            {
-                return Range;
-            }
-        }
-    }
+    // The range every snapshot carries (Number), written under _hdrGate and read without it: the snapshot's own gate is
+    // never taken under _hdrGate, nor the other way round.
+    private volatile bool _hdrGoesOut;
 
     // Under _hdrGate.
     private SubtitleDynamicRange Range => _hdrOn ? SubtitleDynamicRange.Hdr : SubtitleDynamicRange.Sdr;
+
+    // Under _hdrGate: another range goes out. Its brightness applies, and a snapshot says so, raised from another thread
+    // once the gate is open, so the panel follows also while the title is paused.
+    private void FollowSubtitleRange()
+    {
+        ApplySubtitleBrightness();
+        if (_hdrGoesOut == _hdrOn || _hdrClosed)
+        {
+            return;
+        }
+        _hdrGoesOut = _hdrOn;
+        _ = Task.Run(() => Update(s => s, force: true));
+    }
 
     public void SetSubtitleBrightness(SubtitleBrightness brightness)
     {
@@ -89,11 +95,11 @@ public sealed partial class MpvPlaybackEngine
         int percent = _brightness.For(Range);
         if (!_hdrOn || percent >= SubtitleBrightness.Max)
         {
-            if (_imagePeakBefore is { } before && _imagePeakSet is not null)
+            // Still Granary's until mpv took its own back: a restore it refused is tried again with the next change.
+            if (_imagePeakBefore is { } before && _imagePeakSet is not null && Took(before))
             {
-                _mpv.SetProperty(ImagePeakOption, before);
+                _imagePeakSet = null;
             }
-            _imagePeakSet = null;
             return;
         }
         _imagePeakBefore ??= _mpv.GetString(ImagePeakOption);
@@ -107,13 +113,20 @@ public sealed partial class MpvPlaybackEngine
         {
             return;
         }
+        if (Took(peak))
+        {
+            _imagePeakSet = peak;
+        }
+    }
+
+    private bool Took(string peak)
+    {
         int rc = _mpv.SetProperty(ImagePeakOption, peak);
         if (rc < 0)
         {
             _logger.LogWarning("mpv did not take {Option}={Value} ({Error}); image subtitles keep their brightness", ImagePeakOption, peak,
                 Interop.LibMpv.Error(rc));
-            return;
         }
-        _imagePeakSet = peak;
+        return rc >= 0;
     }
 }

@@ -833,7 +833,7 @@ public sealed partial class MpvPlaybackEngine : IPlaybackEngine, ICompositionVid
     // one can overtake it on the way: the number lets a consumer tell.
     private PlaybackSnapshot Number(PlaybackSnapshot next)
     {
-        _current = next with { Sequence = ++_sequence };
+        _current = next with { Sequence = ++_sequence, SubtitleRange = _hdrGoesOut ? SubtitleDynamicRange.Hdr : SubtitleDynamicRange.Sdr };
         _lastReportedPosition = _current.Position;
         return _current;
     }

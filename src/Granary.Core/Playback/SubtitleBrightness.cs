@@ -52,12 +52,13 @@ public sealed record SubtitleBrightness(int Sdr, int Hdr, int DolbyVision)
             : Default;
     }
 
-    public int For(SubtitleDynamicRange range) => range switch
+    /// <summary>The percentage for <paramref name="range"/>, within the limits whatever this value was made with.</summary>
+    public int For(SubtitleDynamicRange range) => Math.Clamp(range switch
     {
         SubtitleDynamicRange.Hdr => Hdr,
         SubtitleDynamicRange.DolbyVision => DolbyVision,
         _ => Sdr,
-    };
+    }, Min, Max);
 
     /// <summary>This brightness with <paramref name="range"/> at <paramref name="percent"/>, kept within the limits.</summary>
     public SubtitleBrightness With(SubtitleDynamicRange range, int percent)
@@ -78,9 +79,9 @@ public sealed record SubtitleBrightness(int Sdr, int Hdr, int DolbyVision)
         using (var writer = new Utf8JsonWriter(buffer))
         {
             writer.WriteStartObject();
-            writer.WriteNumber("sdr", Sdr);
-            writer.WriteNumber("hdr", Hdr);
-            writer.WriteNumber("dolbyVision", DolbyVision);
+            writer.WriteNumber("sdr", For(SubtitleDynamicRange.Sdr));
+            writer.WriteNumber("hdr", For(SubtitleDynamicRange.Hdr));
+            writer.WriteNumber("dolbyVision", For(SubtitleDynamicRange.DolbyVision));
             writer.WriteEndObject();
         }
         using var document = JsonDocument.Parse(buffer.ToArray());

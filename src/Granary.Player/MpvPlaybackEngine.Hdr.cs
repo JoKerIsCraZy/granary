@@ -139,8 +139,8 @@ public sealed partial class MpvPlaybackEngine
             _hdrConfirmed = false;
             _hdrCheck?.Change(Timeout.InfiniteTimeSpan, Timeout.InfiniteTimeSpan);
             ApplyHdr();
-            // SDR goes out again until the new mpv names its title: the subtitle colours follow.
-            ApplySubtitleBrightness();
+            // SDR goes out again until the new mpv names its title: the subtitles follow.
+            FollowSubtitleRange();
         }
     }
 
@@ -178,8 +178,7 @@ public sealed partial class MpvPlaybackEngine
         }
         _hdrOn = on;
         _hdrConfirmed = false;
-        // Another dynamic range goes out: its subtitle brightness applies.
-        ApplySubtitleBrightness();
+        FollowSubtitleRange();
         if (on)
         {
             ScheduleHdrCheck();

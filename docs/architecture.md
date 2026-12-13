@@ -127,9 +127,10 @@ monitor's peak. Everything else plays exactly as before.
   mpv cannot read it without a window. Image subtitles (PGS, VobSub, DVB) are drawn at mpv's `image-subs-hdr-peak`
   instead, 1000 nits unless the viewer's mpv.conf says otherwise.
 - **Subtitle brightness** (`playback.subtitle_brightness`, `SubtitleBrightness`; docs/api-contract.md 6.6): a percentage
-  for SDR, for HDR and for Dolby Vision, and the engine dims by the one of the range that goes out
-  (`IPlaybackEngine.SubtitleRange`): HDR while HDR output is on, SDR otherwise, also for an HDR title tone-mapped onto an
-  SDR monitor. The output is never Dolby Vision: mpv maps such a title to PQ and it goes out as HDR10, so the HDR value
+  for SDR, for HDR and for Dolby Vision, and the engine dims by the one of the range that goes out: HDR while HDR
+  output is on, SDR otherwise, also for an HDR title tone-mapped onto an SDR monitor. The engine owns that range and
+  says it in every snapshot (`PlaybackSnapshot.SubtitleRange`), with one raised for each change, paused too, which is
+  what the player's panel shows. The output is never Dolby Vision: mpv maps such a title to PQ and it goes out as HDR10, so the HDR value
   applies to it, as Silo's Android client picks the range its display shows; the Dolby Vision value is kept for the
   profile's other devices. What is dimmed, and how (`MpvPlaybackEngine.SubtitleBrightness.cs`):
   - **Text subtitles** (those Granary styles): the red, green and blue of the look's colours are scaled and their alpha

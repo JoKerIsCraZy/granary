@@ -8,19 +8,19 @@ namespace Granary.Core.ViewModels;
 
 // The Brightness section of the Subtitle appearance panel (the web's SubtitleAppearancePanelView; Silo's apps have it in
 // their player too): a percentage each for SDR, HDR and Dolby Vision, there while the server has the setting
-// (playback.subtitle_brightness). A change dims at once, for the range that plays, and is saved where the value came
-// from: this device's own row when it has one, so the device's other ranges stay, else the profile's (the web's
-// useSubtitleBrightnessSetting). "Use fallback style" clears it with the look.
+// (playback.subtitle_brightness). A change dims at once, for the range that plays. It is saved as the web saves it
+// (useSubtitleBrightnessSetting): the setting is read again, the changed ranges go over what it holds now, and the
+// whole goes back where it came from, this device's own value when it has one, else the profile's. So a range changed
+// elsewhere meanwhile stays, and so do a device's other ranges. "Use fallback style" clears it with the look.
 public sealed partial class PlayerViewModel
 {
-    // The brightness the viewer set here, or the panel read, until a new title reads the profile's; the latest one
-    // waiting to be saved; whether it is this device's own value, where a change is then saved too.
+    // The brightness that shows here: set by the viewer or read by the panel; null until then, and for a new title, which
+    // shows what its start read.
     private SubtitleBrightness? _brightness;
-    private SubtitleBrightness? _brightnessToSave;
-    private bool _brightnessOnDevice;
 
-    // The brightness on screen is one the server does not have: its save failed. A read does not take it back.
-    private bool _brightnessUnsaved;
+    // The ranges changed here that the server does not have yet: on their way to it, or refused. While there are any, a
+    // read does not take the screen back, and the next change saves them with it.
+    private IReadOnlyDictionary<SubtitleDynamicRange, int>? _brightnessEdits;
 
     // The boxes are being filled, not edited.
     private bool _showingBrightness;
@@ -47,12 +47,6 @@ public sealed partial class PlayerViewModel
     [ObservableProperty]
     public partial double PlayingBrightness { get; private set; } = SubtitleBrightness.Max;
 
-    public static string SdrText => AppText.Get("web.settings.subtitlePanel.brightnessSdr");
-
-    public static string HdrText => AppText.Get("web.settings.subtitlePanel.brightnessHdr");
-
-    public static string DolbyVisionText => AppText.Get("web.settings.subtitlePanel.brightnessDolbyVision");
-
     private SubtitleBrightness? ShownBrightness => _brightness ?? _playback?.Preferences.SubtitleBrightness;
 
     partial void OnSdrBrightnessChanged(double value) => EditBrightness(SubtitleDynamicRange.Sdr, value);
@@ -62,68 +56,120 @@ public sealed partial class PlayerViewModel
     partial void OnDolbyVisionBrightnessChanged(double value) => EditBrightness(SubtitleDynamicRange.DolbyVision, value);
 
     // The panel opens: the brightness that shows, until the read says what the server has now.
-    private void OpenBrightness()
-    {
-        if (_brightness is null)
-        {
-            _brightnessOnDevice = _playback?.Preferences.SubtitleBrightnessOnDevice ?? false;
-        }
-        ShowBrightness(ShownBrightness);
-    }
+    private void OpenBrightness() => ShowBrightness(ShownBrightness);
 
-    // The viewer changed a box: it dims at once; saved after the saves before it, the latest change only.
+    // The viewer changed a box: it dims at once; saved after the saves before it, the latest change with those before it
+    // that are not saved yet.
     private void EditBrightness(SubtitleDynamicRange range, double value)
     {
         if (_showingBrightness || ShownBrightness is not { } current)
         {
             return;
         }
-        // An emptied box holds no number: the value it had comes back, as does one from outside the limits, clamped.
+        // An emptied box holds no number: the value it had comes back, as does one from outside the limits, brought inside.
         var next = double.IsFinite(value) ? current.With(range, (int)Math.Round(value)) : current;
+        _brightness = next;
         ShowBrightness(next);
         if (next == current)
         {
             return;
         }
+        // A read on its way has the server's value from before this.
         _lookGeneration++;
-        _brightness = next;
         _engine.SetSubtitleBrightness(next);
         if (_settings is not { } settings)
         {
             return;
         }
-        _brightnessToSave = next;
-        _ = LookSaves.RunAsync(() =>
+        var edits = new Dictionary<SubtitleDynamicRange, int>(_brightnessEdits ?? new Dictionary<SubtitleDynamicRange, int>()) { [range] = next.For(range) };
+        _brightnessEdits = edits;
+        SubtitleBrightness? stored = null;
+        _ = LookSaves.RunAsync(async () =>
         {
-            if (!ReferenceEquals(_brightnessToSave, next))
+            // A later change saves these with its own; a reset set them aside.
+            if (ReferenceEquals(_brightnessEdits, edits))
             {
-                return Task.CompletedTask;
+                stored = await SaveBrightnessAsync(settings, edits);
             }
-            return _brightnessOnDevice
-                ? settings.SaveOnDeviceAsync(SettingKeys.SubtitleBrightness, next.ToJson(), CancellationToken.None)
-                : settings.SaveAsync(SettingKeys.SubtitleBrightness, next.ToJson(), clearDevice: false, CancellationToken.None);
         }, saved =>
         {
-            if (ReferenceEquals(_brightnessToSave, next))
+            // A later change, a reset or another title took over.
+            if (!ReferenceEquals(_brightnessEdits, edits))
             {
-                _brightnessToSave = null;
-                // Best effort, as the look: it stays on screen, and the next change saves it.
-                _brightnessUnsaved = !saved;
-                AppearanceStatus = saved ? AppearanceSavedText : AppText.Get("granary.player.appearance.saveFailed");
+                return;
+            }
+            // Best effort, as the look: refused, the ranges stay on screen as unsaved, for the next change to save.
+            if (saved && stored is not null)
+            {
+                _brightnessEdits = null;
+                // With the ranges as they were changed elsewhere meanwhile.
+                ApplyBrightness(stored);
+                AppearanceStatus = AppearanceSavedText;
+            }
+            else
+            {
+                AppearanceStatus = AppText.Get("granary.player.appearance.saveFailed");
             }
         });
     }
 
-    // What the server has now, read with the look: a brightness still on its way to the server, or one it did not take,
-    // is newer than what it answers.
+    // The whole value as the server has it now with the changed ranges over it, to the scope it came from; null when the
+    // server no longer has the setting.
+    private static async Task<SubtitleBrightness?> SaveBrightnessAsync(IProfileSettings settings, IReadOnlyDictionary<SubtitleDynamicRange, int> edits)
+    {
+        var values = await settings.ReadAsync([SettingKeys.SubtitleBrightness], CancellationToken.None);
+        if (!values.TryGetValue(SettingKeys.SubtitleBrightness, out var held))
+        {
+            return null;
+        }
+        var next = edits.Aggregate(SubtitleBrightness.From(held.Value), (brightness, edit) => brightness.With(edit.Key, edit.Value));
+        if (held.Source == SettingScopes.ProfileDevice)
+        {
+            await settings.SaveOnDeviceAsync(SettingKeys.SubtitleBrightness, next.ToJson(), CancellationToken.None);
+        }
+        else
+        {
+            await settings.SaveAsync(SettingKeys.SubtitleBrightness, next.ToJson(), clearDevice: false, CancellationToken.None);
+        }
+        return next;
+    }
+
+    // "Use fallback style", after the look's reset: the stored brightness is cleared, and what the server has then shows.
+    private Task ResetBrightnessAsync(IProfileSettings settings, int generation)
+    {
+        var aside = _brightnessEdits;
+        _brightnessEdits = null;
+        var fallback = SubtitleBrightness.Default;
+        return LookSaves.RunAsync(async () =>
+        {
+            await settings.ResetAsync(SettingKeys.SubtitleBrightness, CancellationToken.None);
+            var values = await settings.ReadAsync([SettingKeys.SubtitleBrightness], CancellationToken.None);
+            fallback = values.TryGetValue(SettingKeys.SubtitleBrightness, out var held) ? SubtitleBrightness.From(held.Value) : fallback;
+        }, reset =>
+        {
+            if (!reset)
+            {
+                // Changes it set aside are still on screen, unsaved.
+                _brightnessEdits ??= aside;
+                AppearanceStatus = AppText.Get("granary.player.appearance.resetFailed");
+                return;
+            }
+            // A change made meanwhile stays, and is saved after this.
+            if (generation == _lookGeneration)
+            {
+                ApplyBrightness(fallback);
+            }
+        });
+    }
+
+    // What the server has now, read with the look: ranges still on their way to it, or that it did not take, are newer
+    // than what it answers.
     private void TakeBrightness(IReadOnlyDictionary<string, EffectiveSetting> values)
     {
-        if (_brightnessToSave is not null || _brightnessUnsaved || !values.TryGetValue(SettingKeys.SubtitleBrightness, out var value))
+        if (_brightnessEdits is null && values.TryGetValue(SettingKeys.SubtitleBrightness, out var held))
         {
-            return;
+            ApplyBrightness(SubtitleBrightness.From(held.Value));
         }
-        _brightnessOnDevice = value.Source == SettingScopes.ProfileDevice;
-        ApplyBrightness(SubtitleBrightness.From(value.Value));
     }
 
     private void ApplyBrightness(SubtitleBrightness brightness)
@@ -154,24 +200,26 @@ public sealed partial class PlayerViewModel
         ShowPlayingRange();
     }
 
-    // The range the picture goes out in, which can change while the panel is open (HDR output takes a moment to start).
+    // The range the picture goes out in, as the engine's snapshot has it: it changes while the panel is open (HDR output
+    // takes a moment to start, a monitor leaves HDR), also while the title is paused.
     private void ShowPlayingRange()
     {
-        var range = _engine.SubtitleRange;
-        PlayingRangeText = AppText.Get("web.settings.subtitlePanel.brightnessActiveRange", ("range", range switch
+        var range = _engineState.SubtitleRange;
+        PlayingRangeText = AppText.Get("web.settings.subtitlePanel.brightnessActiveRange", ("range", AppText.Get(range switch
         {
-            SubtitleDynamicRange.Hdr => HdrText,
-            SubtitleDynamicRange.DolbyVision => DolbyVisionText,
-            _ => SdrText,
-        }));
+            SubtitleDynamicRange.Hdr => "web.settings.subtitlePanel.brightnessHdr",
+            SubtitleDynamicRange.DolbyVision => "web.settings.subtitlePanel.brightnessDolbyVision",
+            _ => "web.settings.subtitlePanel.brightnessSdr",
+        })));
         PlayingBrightness = (ShownBrightness ?? SubtitleBrightness.Default).For(range);
     }
 
-    // A new title shows the profile's brightness as it reads it.
+    // A new title shows the profile's brightness as its start reads it; until then, and for a file or address played
+    // without a server, nothing is dimmed.
     private void ResetBrightness()
     {
         _brightness = null;
-        _brightnessOnDevice = false;
-        _brightnessUnsaved = false;
+        _brightnessEdits = null;
+        _engine.SetSubtitleBrightness(SubtitleBrightness.Default);
     }
 }

@@ -240,14 +240,17 @@ public sealed class PlayerViewModelSubtitleTests
 
     private const string BrightnessKey = SettingKeys.SubtitleBrightness;
 
-    // A title of a server that has the setting, the profile's brightness as the start read it.
+    // A title of a server that has the setting: the profile's brightness as the start read it, and as the server has it.
     private async Task<PlayerViewModel> PlayingWithBrightnessAsync(SubtitleBrightness brightness, string source = "profile")
     {
         var viewModel = await PlayingAsync();
-        Playback.Preferences = Playback.Preferences with { SubtitleBrightness = brightness, SubtitleBrightnessOnDevice = source == "profile_device" };
+        Playback.Preferences = Playback.Preferences with { SubtitleBrightness = brightness };
         _settings.Set(BrightnessKey, brightness.ToJson().GetRawText(), source);
         return viewModel;
     }
+
+    private void PicturesGoOutIn(SubtitleDynamicRange range, bool paused = false) =>
+        _engine.RaiseState(_engine.Current with { SubtitleRange = range, IsPaused = paused, Sequence = 0 });
 
     [Fact]
     public async Task AServerWithoutSubtitleBrightness_ShowsNoBrightness_AndSavesNone()
@@ -258,7 +261,8 @@ public sealed class PlayerViewModelSubtitleTests
         viewModel.HdrBrightness = 40;
 
         Assert.False(viewModel.HasBrightness);
-        Assert.Null(_engine.SubtitleBrightness);
+        // What the player itself tells the engine: nothing is dimmed, and a box nobody sees changes nothing.
+        Assert.Equal(SubtitleBrightness.Default, _engine.SubtitleBrightness);
         Assert.Empty(_settings.Writes);
     }
 
@@ -266,7 +270,7 @@ public sealed class PlayerViewModelSubtitleTests
     public async Task TheBrightness_OpensOnTheProfiles_AndSaysWhichRangePlays()
     {
         var viewModel = await PlayingWithBrightnessAsync(new SubtitleBrightness(90, 60, 40));
-        _engine.SubtitleRange = SubtitleDynamicRange.Hdr;
+        PicturesGoOutIn(SubtitleDynamicRange.Hdr);
         // Changed on another device since the title started: the player takes it too.
         _settings.Set(BrightnessKey, """{ "sdr": 90, "hdr": 50 }""");
 
@@ -281,17 +285,60 @@ public sealed class PlayerViewModelSubtitleTests
     }
 
     [Fact]
+    public async Task TheRangeThatPlays_IsFollowedWhileThePanelIsOpen_AlsoWhilePaused()
+    {
+        var viewModel = await PlayingWithBrightnessAsync(new SubtitleBrightness(90, 60, 40));
+        viewModel.OpenAppearanceCommand.Execute(null);
+        Assert.Equal(("Playing in SDR", 90), (viewModel.PlayingRangeText, viewModel.PlayingBrightness));
+
+        // HDR output took a moment to start; then the monitor left HDR while the title was paused.
+        PicturesGoOutIn(SubtitleDynamicRange.Hdr);
+        Assert.Equal(("Playing in HDR", 60), (viewModel.PlayingRangeText, viewModel.PlayingBrightness));
+        PicturesGoOutIn(SubtitleDynamicRange.Sdr, paused: true);
+        Assert.Equal(("Playing in SDR", 90), (viewModel.PlayingRangeText, viewModel.PlayingBrightness));
+    }
+
+    [Fact]
+    public async Task ATitleWhoseStartCouldNotReadTheBrightness_ShowsItOnceThePanelReadsIt()
+    {
+        // The start's request failed, so the title began without a brightness; the server has the setting.
+        var viewModel = await PlayingAsync();
+        _settings.Set(BrightnessKey, """{ "sdr": 80, "hdr": 60, "dolbyVision": 40 }""");
+
+        viewModel.OpenAppearanceCommand.Execute(null);
+
+        Assert.True(viewModel.HasBrightness);
+        Assert.Equal(new SubtitleBrightness(80, 60, 40), _engine.SubtitleBrightness);
+    }
+
+    [Fact]
     public async Task AChangedBrightness_DimsAtOnce_AndIsSavedForTheProfile()
     {
         var viewModel = await PlayingWithBrightnessAsync(new SubtitleBrightness(90, 60, 40));
         viewModel.OpenAppearanceCommand.Execute(null);
 
+        viewModel.SdrBrightness = 55;
+
+        Assert.Equal(new SubtitleBrightness(55, 60, 40), _engine.SubtitleBrightness);
+        // The whole value, to the profile, and this device's row is left alone.
+        Assert.Equal(["""save playback.subtitle_brightness {"sdr":55,"hdr":60,"dolbyVision":40}"""], _settings.Writes);
+        Assert.Equal(PlayerViewModel.AppearanceSavedText, viewModel.AppearanceStatus);
+    }
+
+    [Fact]
+    public async Task ASave_GoesOverWhatTheServerHasThen_SoARangeChangedElsewhereStays()
+    {
+        var viewModel = await PlayingWithBrightnessAsync(new SubtitleBrightness(90, 60, 40));
+        viewModel.OpenAppearanceCommand.Execute(null);
+        // Another device set SDR since the panel read the setting.
+        _settings.Set(BrightnessKey, """{ "sdr": 70, "hdr": 60, "dolbyVision": 40 }""");
+
         viewModel.HdrBrightness = 55;
 
-        Assert.Equal(new SubtitleBrightness(90, 55, 40), _engine.SubtitleBrightness);
-        // The whole value, to the profile, and this device's row is left alone.
-        Assert.Equal(["""save playback.subtitle_brightness {"sdr":90,"hdr":55,"dolbyVision":40}"""], _settings.Writes);
-        Assert.Equal(PlayerViewModel.AppearanceSavedText, viewModel.AppearanceStatus);
+        Assert.Equal(["""save playback.subtitle_brightness {"sdr":70,"hdr":55,"dolbyVision":40}"""], _settings.Writes);
+        // And the panel and the picture take the other device's change too.
+        Assert.Equal((70, 55, 40), (viewModel.SdrBrightness, viewModel.HdrBrightness, viewModel.DolbyVisionBrightness));
+        Assert.Equal(new SubtitleBrightness(70, 55, 40), _engine.SubtitleBrightness);
     }
 
     [Fact]
@@ -303,6 +350,29 @@ public sealed class PlayerViewModelSubtitleTests
         viewModel.SdrBrightness = 80;
 
         Assert.Equal(["""save playback.subtitle_brightness {"sdr":80,"hdr":70,"dolbyVision":100} on the device"""], _settings.Writes);
+    }
+
+    [Fact]
+    public async Task ChangesWhileABrightnessSaveIsOnItsWay_AreSavedTogether()
+    {
+        var viewModel = await PlayingWithBrightnessAsync(new SubtitleBrightness(90, 60, 40));
+        viewModel.OpenAppearanceCommand.Execute(null);
+        _settings.Gate = new TaskCompletionSource();
+
+        viewModel.SdrBrightness = 80;
+        // The preview follows with the change itself, before any save is back.
+        Assert.Equal(80, viewModel.PlayingBrightness);
+        viewModel.HdrBrightness = 50;
+        viewModel.HdrBrightness = 45;
+        _settings.Gate.SetResult();
+        await Until(() => _settings.Writes.Count == 2);
+
+        Assert.Equal(
+            [
+                """save playback.subtitle_brightness {"sdr":80,"hdr":60,"dolbyVision":40}""",
+                """save playback.subtitle_brightness {"sdr":80,"hdr":45,"dolbyVision":40}""",
+            ], _settings.Writes);
+        Assert.Equal(new SubtitleBrightness(80, 45, 40), _engine.SubtitleBrightness);
     }
 
     [Fact]
@@ -320,7 +390,7 @@ public sealed class PlayerViewModelSubtitleTests
     }
 
     [Fact]
-    public async Task ABrightnessTheServerDidNotTake_SaysSo_AndStaysOnScreen()
+    public async Task ABrightnessTheServerDidNotTake_SaysSo_StaysOnScreen_AndGoesWithTheNextChange()
     {
         var viewModel = await PlayingWithBrightnessAsync(new SubtitleBrightness(90, 60, 40));
         viewModel.OpenAppearanceCommand.Execute(null);
@@ -333,6 +403,12 @@ public sealed class PlayerViewModelSubtitleTests
 
         Assert.Equal(30, viewModel.HdrBrightness);
         Assert.Equal(new SubtitleBrightness(90, 30, 40), _engine.SubtitleBrightness);
+
+        _settings.Refuses = false;
+        viewModel.SdrBrightness = 85;
+
+        Assert.Equal("""save playback.subtitle_brightness {"sdr":85,"hdr":30,"dolbyVision":40}""", _settings.Writes[^1]);
+        Assert.Equal(PlayerViewModel.AppearanceSavedText, viewModel.AppearanceStatus);
     }
 
     [Fact]
@@ -348,24 +424,73 @@ public sealed class PlayerViewModelSubtitleTests
         Assert.Equal(["reset " + SettingKeys.SubtitleAppearance, "reset " + BrightnessKey], _settings.Writes.TakeLast(2));
         Assert.Equal((100, 100, 100), (viewModel.SdrBrightness, viewModel.HdrBrightness, viewModel.DolbyVisionBrightness));
         Assert.Equal(SubtitleBrightness.Default, _engine.SubtitleBrightness);
-        // No row of this device's is left, so the next change is the profile's.
+        // No value of this device's is left, so the next change is the profile's.
         viewModel.SdrBrightness = 70;
         Assert.DoesNotContain("on the device", _settings.Writes[^1], StringComparison.Ordinal);
     }
 
     [Fact]
-    public async Task ANewTitle_ShowsItsOwnBrightness()
+    public async Task ABrightnessResetThatFails_LeavesTheLookCleared_AndTheBrightnessOnScreenAsUnsaved()
+    {
+        var viewModel = await PlayingWithBrightnessAsync(new SubtitleBrightness(90, 60, 40));
+        viewModel.OpenAppearanceCommand.Execute(null);
+        // A change still waiting for its save when the reset is pressed, and a reset the server takes for the look only.
+        _settings.Gate = new TaskCompletionSource();
+        viewModel.Look.PickFontColor("#22c55e");
+        viewModel.HdrBrightness = 55;
+        _settings.RefusesOnly = "reset " + BrightnessKey;
+
+        var reset = viewModel.ResetAppearanceCommand.ExecuteAsync(null);
+        _settings.Gate.SetResult();
+        await reset;
+
+        Assert.Equal("Couldn't reset the look. Try again.", viewModel.AppearanceStatus);
+        Assert.Equal(SubtitleAppearanceEditor.WebDefault, viewModel.Look.Appearance);
+        // The change the reset set aside was never saved: it shows, a read does not take it back, and the next change saves it.
+        Assert.DoesNotContain(_settings.Writes, write => write.StartsWith("save " + BrightnessKey, StringComparison.Ordinal));
+        viewModel.CloseAppearanceCommand.Execute(null);
+        viewModel.OpenAppearanceCommand.Execute(null);
+        Assert.Equal(55, viewModel.HdrBrightness);
+        Assert.Equal(new SubtitleBrightness(90, 55, 40), _engine.SubtitleBrightness);
+
+        viewModel.SdrBrightness = 80;
+
+        Assert.Equal("""save playback.subtitle_brightness {"sdr":80,"hdr":55,"dolbyVision":40}""", _settings.Writes[^1]);
+    }
+
+    [Fact]
+    public async Task ANewTitle_StartsUndimmed_AndShowsItsOwnBrightness()
     {
         var viewModel = await PlayingWithBrightnessAsync(new SubtitleBrightness(90, 60, 40));
         viewModel.OpenAppearanceCommand.Execute(null);
         viewModel.HdrBrightness = 55;
         _settings.Values.Remove(BrightnessKey);
 
-        // A title of a server without the setting, say.
+        // A file played without a server, say, or a title of a server without the setting: neither sets a brightness.
         await viewModel.StartAsync(PlayRequest.Resume("movie-2"));
+
+        Assert.Equal(SubtitleBrightness.Default, _engine.SubtitleBrightness);
+        viewModel.OpenAppearanceCommand.Execute(null);
+        Assert.False(viewModel.HasBrightness);
+    }
+
+    [Fact]
+    public async Task AReadStillOnItsWay_WhenANewTitleStarts_IsNotThatTitles()
+    {
+        var viewModel = await PlayingWithBrightnessAsync(new SubtitleBrightness(90, 60, 40));
+        _settings.Set(SettingKeys.SubtitleAppearance, Json(SubtitleAppearance.Default with { FontColor = "#facc15" }));
+        _settings.Set(BrightnessKey, """{ "sdr": 20, "hdr": 20, "dolbyVision": 20 }""");
+        _settings.ReadGate = new TaskCompletionSource();
         viewModel.OpenAppearanceCommand.Execute(null);
 
-        Assert.False(viewModel.HasBrightness);
+        await viewModel.StartAsync(PlayRequest.Resume("movie-2"));
+        var lookAtTheStart = _engine.SubtitleLook;
+        _settings.ReadGate.SetResult();
+        await Task.Yield();
+
+        // The answer was for the title before: the new one keeps what its own start set.
+        Assert.Equal(SubtitleBrightness.Default, _engine.SubtitleBrightness);
+        Assert.Equal(lookAtTheStart, _engine.SubtitleLook);
     }
 
     [Fact]

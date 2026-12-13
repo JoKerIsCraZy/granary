@@ -2532,10 +2532,14 @@ for the window that the app, the player and a trailer share; `AppWindow`'s full-
   "↺ Use fallback style"
   and "CHANGES SAVED AUTOMATICALLY" (or what went wrong). A change shows at once and is saved as the profile's
   `playback.subtitle_appearance`, the latest only while a save is on its way, clearing this device's look as the web
-  does; fallback clears both and shows the server's default. A brightness dims at once too and is saved whole where it
-  came from: this device's own value when it has one, so the device's other ranges stay, else the profile's; fallback
-  clears it with the look. A number outside 10 to 100 is brought inside, and an emptied box gets its number back. The
-  brightness is in the player only; the Language & Subtitles settings page has none yet.
+  does; fallback clears both and shows the server's default. A brightness dims at once too and is saved as the web
+  saves it: the setting is read again, the changed ranges go over what it holds then, and the whole goes back where it
+  came from, this device's own value when it has one, else the profile's. So a range changed elsewhere meanwhile stays
+  (and shows), and so do a device's other ranges. Fallback clears the brightness after the look, each on its own: one
+  the server did not clear stays on screen as unsaved. A number outside 10 to 100 is brought inside, and an emptied box
+  gets its number back. The pill and the preview follow the range that goes out while the panel is open, paused too. A
+  new title starts undimmed until its own start has read the setting, so a file played without a server is never
+  dimmed. The brightness is in the player only; the Language & Subtitles settings page has none yet.
 - **Edit markers** (`MarkerEditPanel`, `MarkerEditorViewModel`, the web's `MarkerEditPanel` and `useMarkerEditor`): a tag
   button left of Playback info for an account with `marker_edit`, or an admin acting on the primary profile (or with
   none selected), white with the amber dot while the panel is open. The panel: 352 px, bottom left above the controls

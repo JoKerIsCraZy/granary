@@ -188,13 +188,14 @@ public sealed class MpvHdrOutputTests : IDisposable
         // SDR goes out: text at 80 %, and mpv has no brightness for image subtitles there.
         await Plays(engine, SdrTitle, "bt.1886");
         await Settle();
-        Assert.Equal(SubtitleDynamicRange.Sdr, engine.SubtitleRange);
+        Assert.Equal(SubtitleDynamicRange.Sdr, engine.Current.SubtitleRange);
         Assert.Equal($"#FFCCCCCC / {mpvPeak}", SubtitleLevels(engine));
 
         // HDR goes out: text at 50 %, image subtitles at half brightness of the monitor's 1000 nits.
         await Plays(engine, HdrTitle, "pq");
         await Until(() => Hdr(engine) == "yes / 1000", () => Hdr(engine));
-        Assert.Equal(SubtitleDynamicRange.Hdr, engine.SubtitleRange);
+        // The snapshot says which range goes out, in one raised for the change.
+        await Until(() => engine.Current.SubtitleRange == SubtitleDynamicRange.Hdr);
         Assert.Equal($"#FF808080 / {HdrOutput.ImageSubtitlePeak(50, 1000, 1000)}", SubtitleLevels(engine));
 
         // A change shows at once, and full brightness gives mpv its own level back.
@@ -203,10 +204,26 @@ public sealed class MpvHdrOutputTests : IDisposable
         engine.SetSubtitleBrightness(new SubtitleBrightness(Sdr: 80, Hdr: 30, DolbyVision: 20));
         Assert.Equal($"#FF4D4D4D / {HdrOutput.ImageSubtitlePeak(30, 1000, 1000)}", SubtitleLevels(engine));
 
-        // The monitor leaves HDR: the SDR value again, and mpv's own level.
+        // The monitor leaves HDR while the title is paused: the SDR value again, mpv's own level, and a snapshot that says so.
+        engine.SetPaused(true);
+        var raised = new List<SubtitleDynamicRange>();
+        engine.StateChanged += (_, state) =>
+        {
+            lock (raised)
+            {
+                raised.Add(state.SubtitleRange);
+            }
+        };
         engine.SetDisplayColor(new DisplayColor(IsHdr: false, MaxLuminanceNits: 1000));
-        Assert.Equal(SubtitleDynamicRange.Sdr, engine.SubtitleRange);
         Assert.Equal($"#FFCCCCCC / {mpvPeak}", SubtitleLevels(engine));
+        await Until(() =>
+        {
+            lock (raised)
+            {
+                return raised.Contains(SubtitleDynamicRange.Sdr);
+            }
+        });
+        Assert.Equal(SubtitleDynamicRange.Sdr, engine.Current.SubtitleRange);
     }
 
     [Fact]

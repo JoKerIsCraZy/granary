@@ -46,4 +46,14 @@ public sealed class SubtitleBrightnessTests
             brightness.For(SubtitleDynamicRange.DolbyVision)));
         Assert.Equal("""{"sdr":100,"hdr":65,"dolbyVision":10}""", brightness.ToJson().GetRawText());
     }
+
+    [Fact]
+    public void AValueMadeOutsideTheLimits_IsReadAndWrittenWithinThem()
+    {
+        var brightness = new SubtitleBrightness(Sdr: 0, Hdr: 250, DolbyVision: -5);
+
+        Assert.Equal((10, 100, 10), (brightness.For(SubtitleDynamicRange.Sdr), brightness.For(SubtitleDynamicRange.Hdr),
+            brightness.For(SubtitleDynamicRange.DolbyVision)));
+        Assert.Equal("""{"sdr":10,"hdr":100,"dolbyVision":10}""", brightness.ToJson().GetRawText());
+    }
 }

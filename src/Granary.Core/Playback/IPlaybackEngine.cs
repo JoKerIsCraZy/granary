@@ -79,6 +79,13 @@ public sealed record PlaybackSnapshot(
     public BufferedRanges Buffered { get; init; } = BufferedRanges.None;
 
     /// <summary>
+    /// The dynamic range the picture goes out in, which picks the subtitle brightness
+    /// (<see cref="IPlaybackEngine.SetSubtitleBrightness"/>): HDR while the engine outputs HDR, SDR otherwise. A change of
+    /// it raises a snapshot of its own, also while the title is paused.
+    /// </summary>
+    public SubtitleDynamicRange SubtitleRange { get; init; }
+
+    /// <summary>
     /// The order the engine made its snapshots in: each one it raises is numbered above every one before it (the
     /// <see cref="Idle"/> template is 0). The engine raises from more than one thread, so a consumer can get one after a
     /// newer one: a snapshot numbered below the newest it has seen is stale. The numbers belong to one engine, so only
@@ -196,16 +203,10 @@ public interface IPlaybackEngine : IDisposable
 
     /// <summary>
     /// Dims subtitles from now on to the percentage <paramref name="brightness"/> has for the dynamic range the picture
-    /// goes out in (<see cref="SubtitleRange"/>), and again whenever that range changes: text subtitles in every range,
-    /// image subtitles while the picture goes out in HDR. Styled ASS keeps its own colours.
+    /// goes out in (<see cref="PlaybackSnapshot.SubtitleRange"/>), and again whenever that range changes: text subtitles
+    /// in every range, image subtitles while the picture goes out in HDR. Styled ASS keeps its own colours.
     /// </summary>
     void SetSubtitleBrightness(SubtitleBrightness brightness);
-
-    /// <summary>
-    /// The dynamic range the picture goes out in now, which picks the subtitle brightness: HDR while the engine outputs
-    /// HDR, SDR otherwise.
-    /// </summary>
-    SubtitleDynamicRange SubtitleRange { get; }
 
     /// <summary>
     /// Raises subtitles at the bottom by <paramref name="fraction"/> of the picture's height, 0 to 0.5, so they clear

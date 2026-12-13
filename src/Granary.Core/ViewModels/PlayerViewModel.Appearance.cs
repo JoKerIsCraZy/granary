@@ -71,28 +71,13 @@ public sealed partial class PlayerViewModel
             return Task.CompletedTask;
         }
         _lookToSave = null;
-        _brightnessToSave = null;
         int generation = ++_lookGeneration;
         SubtitleAppearance fallback = SubtitleAppearanceEditor.WebDefault;
-        // The brightness goes with the look, as on the web, on a server that has it.
-        bool withBrightness = HasBrightness;
-        var brightness = SubtitleBrightness.Default;
-        return LookSaves.RunAsync(async () =>
+        var look = LookSaves.RunAsync(async () =>
         {
             await settings.ResetAsync(SettingKeys.SubtitleAppearance, CancellationToken.None);
             _lookOnDevice = false;
-            if (withBrightness)
-            {
-                await settings.ResetAsync(SettingKeys.SubtitleBrightness, CancellationToken.None);
-                _brightnessOnDevice = false;
-            }
-            var values = await ReadEffectiveAsync(settings);
-            fallback = values is not null && values.TryGetValue(SettingKeys.SubtitleAppearance, out var look)
-                ? SubtitleAppearance.From(look.Value) : SubtitleAppearanceEditor.WebDefault;
-            if (values is not null && values.TryGetValue(SettingKeys.SubtitleBrightness, out var stored))
-            {
-                brightness = SubtitleBrightness.From(stored.Value);
-            }
+            fallback = await ReadEffectiveLookAsync(settings) ?? SubtitleAppearanceEditor.WebDefault;
         }, reset =>
         {
             if (!reset)
@@ -103,18 +88,16 @@ public sealed partial class PlayerViewModel
                 return;
             }
             _lookUnsaved = false;
-            _brightnessUnsaved &= !withBrightness;
             // A change made meanwhile stays, and is saved after this.
             if (generation == _lookGeneration)
             {
                 ShowLook(fallback);
-                if (withBrightness)
-                {
-                    ApplyBrightness(brightness);
-                }
                 AppearanceStatus = AppearanceSavedText;
             }
         });
+        // The brightness goes with the look, as on the web, on a server that has it: after it, and on its own, so each
+        // is either cleared or still on screen as unsaved.
+        return HasBrightness ? ResetBrightnessAsync(settings, generation) : look;
     }
 
     private SettingSaves LookSaves => _lookSaves ??= new SettingSaves(_logger);
@@ -160,7 +143,9 @@ public sealed partial class PlayerViewModel
         }
         try
         {
-            var values = await settings.ReadAsync(LookKeys, CancellationToken.None);
+            // With the brightness, which a server from before it leaves out: asked every time, so a server whose answer
+            // failed when the title started still shows it.
+            var values = await settings.ReadAsync([SettingKeys.SubtitleAppearance, SettingKeys.SubtitleBrightness], CancellationToken.None);
             if (generation != _lookGeneration)
             {
                 return;
@@ -180,15 +165,12 @@ public sealed partial class PlayerViewModel
         }
     }
 
-    // The look, and the brightness on a server that has it: one that does not would refuse the batch over the key, and
-    // the look would then be read a second time on its own.
-    private string[] LookKeys => HasBrightness ? [SettingKeys.SubtitleAppearance, SettingKeys.SubtitleBrightness] : [SettingKeys.SubtitleAppearance];
-
-    private async Task<IReadOnlyDictionary<string, EffectiveSetting>?> ReadEffectiveAsync(IProfileSettings settings)
+    private async Task<SubtitleAppearance?> ReadEffectiveLookAsync(IProfileSettings settings)
     {
         try
         {
-            return await settings.ReadAsync(LookKeys, CancellationToken.None);
+            var values = await settings.ReadAsync([SettingKeys.SubtitleAppearance], CancellationToken.None);
+            return values.TryGetValue(SettingKeys.SubtitleAppearance, out var value) ? SubtitleAppearance.From(value.Value) : null;
         }
         catch (Exception ex) when (ApiFailureText.IsRequestFailure(ex))
         {
@@ -207,13 +189,14 @@ public sealed partial class PlayerViewModel
         _look = look;
     }
 
-    // A new title shows the profile's look as it reads it.
+    // A new title shows the profile's look as it reads it; a read still on its way is the title's before.
     private void ResetLook()
     {
+        _lookGeneration++;
+        ResetBrightness();
         _look = null;
         _lookOnDevice = false;
         _lookUnsaved = false;
-        ResetBrightness();
         IsAppearanceOpen = false;
     }
 }
