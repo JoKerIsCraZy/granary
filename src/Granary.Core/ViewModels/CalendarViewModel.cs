@@ -359,14 +359,14 @@ public sealed partial class CalendarViewModel : ObservableObject
         airing.Type is "episode" or "season_premiere" && !string.IsNullOrEmpty(airing.SeriesId)
         && airing.SeasonNumber is not null && airing.EpisodeNumber is not null;
 
-    // One card for the run's airings: the badge of the first of them that has one, the first air time known, watched once
-    // all of them are, and each episode's title on a line of its own for the pointer.
+    // One card for the run's airings: the badge of the first of them that has one, the first episode's air time, watched
+    // once all of them are, and each episode's title on a line of its own for the pointer.
     private CalendarAiring AiringOf(List<CalendarEvent> run, Uri server, TimeZoneInfo zone)
     {
         var first = run[0];
         string subtitle = string.Join("\n", run.Select(CalendarText.Subtitle));
         string code = CalendarText.Code(run);
-        string? time = run.Select(a => CalendarText.AirTime(a, zone)).FirstOrDefault(t => t is not null);
+        string? time = CalendarText.AirTime(first, zone);
         IReadOnlyList<string> badges = [.. run.SelectMany(a => a.Badges)];
         string? badge = CalendarText.Badge(badges);
         bool watched = run.All(a => a.Watched);

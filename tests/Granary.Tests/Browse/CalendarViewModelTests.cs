@@ -205,7 +205,7 @@ public sealed class CalendarViewModelTests
     [Fact]
     public async Task EpisodesInARow_AreOneCard_WhateverTheirOrder_AndAloneOnTheirDay()
     {
-        AnswerDay(Episode("A", 2, 3), Episode("A", 2, 1), Episode("A", 2, 2));
+        AnswerDay(Episode("A", 2, 3), Episode("A", 2, 1), Episode("A", 2, 2, """, "air_time": "20:45" """));
 
         var page = await LoadedAsync();
 
@@ -213,6 +213,8 @@ public sealed class CalendarViewModelTests
         Assert.Equal("S2 · E1 – E3", card.Code);
         Assert.Equal("episode:A-s2e1", card.Id);
         Assert.True(card.IsAlone);
+        // The time is the first episode's, which has none here: a later one's would be read as when the card starts.
+        Assert.Null(card.Time);
     }
 
     [Fact]

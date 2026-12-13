@@ -529,7 +529,7 @@ View models build `MediaCard`s with the texts already worded; the controls only 
   only card has the column to itself and shows the whole 2:3 poster instead, unless the column is too low for it (a wide,
   low window), where scrolling would cut it again; the narrow list keeps the 16:9 still. A series' episodes that follow
   one another on a day share one card ("S38 · E14 – E15", Granary's own: the web lists each), with the badge of the first
-  of them that has one, the first air time, the check once all are watched and every episode's title in the tooltip; such
+  of them that has one, the first episode's air time, the check once all are watched and every episode's title in the tooltip; such
   a card counts as one, so alone on its day it shows the whole poster. On the still: the
   air time on the viewer's clock in a dark chip bottom left; the badge top left, PREMIERE filled with the accent, FINALE
   outlined in it, NEW SEASON and a movie's release outlined plainly; a check in a dark circle top right once watched;
