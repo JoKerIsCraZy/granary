@@ -4,7 +4,7 @@ namespace Granary.Tests.Profiles;
 
 /// <summary>
 /// The picker's tile draws the profile's picture as the sidebar and Settings do, through ProfileAvatar and the artwork cache,
-/// which draws the server's preset pictures. An older server's are SVG (<c>/profile-avatars/&lt;id&gt;.svg</c>, DiceBear's <c>/svg</c>),
+/// which draws the server's preset pictures. An older server's own are SVG (<c>/profile-avatars/&lt;id&gt;.svg</c>),
 /// and a BitmapImage loaded from the address decodes no SVG: the tile showed the initials instead of the picture the
 /// profile has, as the web's picker shows it (pages/Profiles.tsx).
 /// </summary>
