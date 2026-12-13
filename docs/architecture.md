@@ -634,7 +634,8 @@ minute (its renewed URL is), and the bitmap then tries the URL itself.
 - Avatars: the sidebar's profile avatar (`ProfileAvatar`) takes a picture once it is decoded (`Artwork.PictureAsync`, null
   when it cannot be had), never a bitmap still filling: an avatar's address is signed anew every 15 minutes and read
   again every 5, and the picture shown stays until the new one is ready, with only the newest load counting
-  (`AvatarPicture`). It shows its letter at once when there is no picture. The presets the server offers are SVG, its
+  (`AvatarPicture`). It shows its letter at once when there is no picture. The presets a server offers today are PNG
+  (`/profile-avatars/farm-<id>.png`) and decode as any picture. An older server's presets are SVG, its
   own (`/profile-avatars/<id>.svg`) and DiceBear's (`https://api.dicebear.com/9.x/<style>/svg?…`), which the bitmap decoder
   cannot read. They alone are drawn as SVG, and only when everything holds:
   - the profile says `avatar_source: preset` and the address is on the active server's origin or https on

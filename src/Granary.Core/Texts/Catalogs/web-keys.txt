@@ -160,6 +160,54 @@ introSkip.pill.undoCaption
 marker.skipCredits
 marker.skipRecap
 
+# A profile's preset avatars and their five categories, in the words of the web's lib/profile-avatars.ts:
+# src/Granary.Core/ViewModels/Profiles/ProfileAvatarPresets.cs.
+profiles.farm.alpaca
+profiles.farm.amina
+profiles.farm.animals
+profiles.farm.apple
+profiles.farm.arun
+profiles.farm.barn
+profiles.farm.bea
+profiles.farm.buildings
+profiles.farm.carrot
+profiles.farm.cat
+profiles.farm.corn
+profiles.farm.cow
+profiles.farm.dev
+profiles.farm.donkey
+profiles.farm.duck
+profiles.farm.farmers
+profiles.farm.farmhouse
+profiles.farm.goat
+profiles.farm.hana
+profiles.farm.harvest
+profiles.farm.harvester
+profiles.farm.hen
+profiles.farm.horse
+profiles.farm.june
+profiles.farm.kit
+profiles.farm.loader
+profiles.farm.lou
+profiles.farm.luis
+profiles.farm.machines
+profiles.farm.malik
+profiles.farm.max
+profiles.farm.mei
+profiles.farm.otis
+profiles.farm.pickup
+profiles.farm.pig
+profiles.farm.pumpkin
+profiles.farm.rabbit
+profiles.farm.rosa
+profiles.farm.samir
+profiles.farm.sheep
+profiles.farm.sheepdog
+profiles.farm.silo
+profiles.farm.tala
+profiles.farm.tractor
+profiles.farm.windmill
+
 # Requests, in the words of the web's hub (pages/Requests.tsx), its browse and Discover row pages
 # (pages/RequestBrowse.tsx, RequestDiscoverSection.tsx), the brand rows (components/BrandCarousel.tsx), the request
 # poster card and its toasts (components/RequestPosterCard.tsx, hooks/queries/useRequests.ts), the seasons dialog
@@ -2475,7 +2523,6 @@ web.profiles.editor.librariesRequired
 web.profiles.editor.maxAdvisoryAge
 web.profiles.editor.maxContentRating
 web.profiles.editor.maxPlaybackQuality
-web.profiles.editor.moreOptions
 web.profiles.editor.name
 web.profiles.editor.nameRequired
 web.profiles.editor.newPin
@@ -2486,7 +2533,6 @@ web.profiles.editor.pinRemoved
 web.profiles.editor.pinRemovedOnSave
 web.profiles.editor.presets
 web.profiles.editor.presetsHint
-web.profiles.editor.presetsShowing
 web.profiles.editor.preview
 web.profiles.editor.profileSection
 web.profiles.editor.profileSectionHint
@@ -2510,24 +2556,6 @@ web.profiles.helpers.access.noRequests
 web.profiles.helpers.access.quality
 web.profiles.helpers.advisoryAge.agesAndUnder
 web.profiles.helpers.advisoryAge.noLimit
-web.profiles.helpers.avatar.legacy.cometCat
-web.profiles.helpers.avatar.legacy.neonPup
-web.profiles.helpers.avatar.legacy.novaGecko
-web.profiles.helpers.avatar.legacy.orbitBunny
-web.profiles.helpers.avatar.legacy.pixelPenguin
-web.profiles.helpers.avatar.legacy.skyFox
-web.profiles.helpers.avatar.legacy.solarOwl
-web.profiles.helpers.avatar.legacy.starBear
-web.profiles.helpers.avatar.style.botttsNeutral.label
-web.profiles.helpers.avatar.style.botttsNeutral.summary
-web.profiles.helpers.avatar.style.funEmoji.label
-web.profiles.helpers.avatar.style.funEmoji.summary
-web.profiles.helpers.avatar.style.identicon.label
-web.profiles.helpers.avatar.style.identicon.summary
-web.profiles.helpers.avatar.style.initials.label
-web.profiles.helpers.avatar.style.initials.summary
-web.profiles.helpers.avatar.style.pixelArtNeutral.label
-web.profiles.helpers.avatar.style.pixelArtNeutral.summary
 web.profiles.helpers.contentRating.any
 web.profiles.helpers.contentRating.max
 web.profiles.helpers.quality.any

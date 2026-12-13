@@ -5,6 +5,7 @@ using Granary.Core.Api;
 using Granary.Core.Api.Catalog;
 using Granary.Core.Api.Profiles;
 using Granary.Core.Texts;
+using Granary.Core.ViewModels.Settings;
 using Microsoft.Extensions.Logging;
 
 namespace Granary.Core.ViewModels.Profiles;
@@ -80,7 +81,8 @@ public sealed partial class ProfileEditorViewModel : ObservableObject
         _storedQuality = profile?.MaxPlaybackQuality;
         AdvisoryAges = ProfileAccess.AdvisoryAges();
         PlaybackCeilings = ProfileAccess.PlaybackCeilings();
-        Styles = ProfileAvatarPresets.Styles();
+        _categories = ProfileAvatarPresets.Categories(target.Server);
+        Categories = [.. _categories.Select(category => new SettingChoice(category.Id, category.Label))];
 
         _applyingKids = true;
         Name = profile?.Name ?? "";

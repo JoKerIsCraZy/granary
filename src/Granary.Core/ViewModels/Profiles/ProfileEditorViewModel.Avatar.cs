@@ -1,8 +1,7 @@
-using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
-using CommunityToolkit.Mvvm.Input;
 using Granary.Core.Api.Profiles;
 using Granary.Core.Texts;
+using Granary.Core.ViewModels.Settings;
 
 namespace Granary.Core.ViewModels.Profiles;
 
@@ -21,26 +20,24 @@ public sealed partial class ProfileEditorViewModel
         RemoveUploadedPicture = false;
     }
 
-    public IReadOnlyList<ProfileAvatarStyle> Styles { get; }
+    // A preset was picked or put back: only then does a save send the avatar, as the web's avatarChanged.
+    private bool _presetChanged;
 
-    /// <summary>The style whose pictures show.</summary>
+    private readonly IReadOnlyList<ProfileAvatarCategory> _categories;
+
+    /// <summary>The preset pictures show: the server takes them (<c>farm_avatars_supported</c>).</summary>
+    public bool ShowsPresets => _target.Household.FarmAvatarsSupported;
+
+    /// <summary>Animals, Farmers, Harvest, Buildings, Machines.</summary>
+    public IReadOnlyList<SettingChoice> Categories { get; }
+
+    /// <summary>The category whose pictures show.</summary>
     [ObservableProperty]
-    public partial ProfileAvatarStyle ActiveStyle { get; set; }
+    [NotifyPropertyChangedFor(nameof(Presets))]
+    public partial SettingChoice ActiveCategory { get; set; }
 
-    partial void OnActiveStyleChanged(ProfileAvatarStyle value)
-    {
-        _presetBatch = 0;
-        ShowPresets();
-    }
-
-    private int _presetBatch;
-
-    /// <summary>The batch of pictures on show.</summary>
-    public ObservableCollection<ProfileAvatarPreset> Presets { get; } = [];
-
-    /// <summary>"Showing 18 options · Geometric, technical, high-contrast patterns".</summary>
-    [ObservableProperty]
-    public partial string PresetsShowing { get; private set; } = "";
+    /// <summary>The pictures of <see cref="ActiveCategory"/>.</summary>
+    public IReadOnlyList<ProfileAvatarPreset> Presets => _categories.First(category => category.Id == ActiveCategory.Value).Presets;
 
     /// <summary>The preset chosen; null for none.</summary>
     [ObservableProperty]
@@ -49,12 +46,12 @@ public sealed partial class ProfileEditorViewModel
 
     /// <summary>The profile's uploaded picture is to go (another picture, or Delete image, was chosen).</summary>
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(Preview), nameof(PreviewLine), nameof(HasUploadedPicture))]
+    [NotifyPropertyChangedFor(nameof(Preview), nameof(PreviewLine), nameof(HasUploadedPicture), nameof(ShowsPresetsHint))]
     public partial bool RemoveUploadedPicture { get; private set; }
 
     /// <summary>An image chosen from a file, to upload after the save; null for none.</summary>
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(PreviewLine), nameof(HasNewPicture))]
+    [NotifyPropertyChangedFor(nameof(PreviewLine), nameof(HasNewPicture), nameof(ShowsPresetsHint))]
     public partial byte[]? NewPicture { get; private set; }
 
     public bool HasNewPicture => NewPicture is not null;
@@ -73,10 +70,18 @@ public sealed partial class ProfileEditorViewModel
 
     private Uri? UploadedPicture => Profile is { AvatarSource: "upload", AvatarUrl: { } url } ? ProfileItemViewModel.ResolveAvatarUrl(url, _target.Server) : null;
 
+    /// <summary>"Select an avatar or leave it blank to show initials." shows: no image of its own is the picture.</summary>
+    public bool ShowsPresetsHint => !HasUploadedPicture && !HasNewPicture;
+
+    // A preset that is none of the forty (an older server's generated one, or one a newer server added), while it stays:
+    // drawn as the profile's picture is everywhere else.
+    private AvatarImage? StoredPreset => !_presetChanged && SelectedPreset is null && Profile is { AvatarSource: "preset" } profile
+        ? ProfileItemViewModel.From(profile, _target.Server).Avatar : null;
+
     /// <summary>The preview's picture, a new image aside (the view draws that from <see cref="NewPicture"/>); null shows the initial.</summary>
-    public AvatarImage? Preview => SelectedPreset is { } preset ? new AvatarImage(preset.PreviewUrl, true)
+    public AvatarImage? Preview => SelectedPreset is { } preset ? new AvatarImage(preset.PreviewUrl, false)
         : HasUploadedPicture ? new AvatarImage(UploadedPicture!, false)
-        : null;
+        : StoredPreset;
 
     /// <summary>The preview's name: the typed one, else "Preview".</summary>
     public string PreviewName => Name.Trim().Length > 0 ? Name.Trim() : AppText.Get("web.profiles.editor.preview");
@@ -84,36 +89,22 @@ public sealed partial class ProfileEditorViewModel
     public string PreviewInitial => ProfileItemViewModel.InitialsOf(Name.Trim().Length > 0 ? Name : Profile?.Name ?? "?") is { Length: > 0 } initial
         ? initial[..1] : "?";
 
-    /// <summary>What the preview shows: Custom upload selected, the preset's name, Custom upload, or Initials fallback.</summary>
+    /// <summary>
+    /// What the preview shows: Custom upload selected, the preset's name, Custom upload, or Initials fallback; nothing for
+    /// a stored preset without a name here.
+    /// </summary>
     public string PreviewLine => NewPicture is not null ? AppText.Get("web.profiles.editor.customUploadSelected")
         : SelectedPreset is { } preset ? preset.Label
         : HasUploadedPicture ? AppText.Get("web.profiles.editor.customUpload")
+        : StoredPreset is not null ? ""
         : AppText.Get("web.profiles.editor.initialsFallback");
 
+    // The stored preset with its category on show, else the first category, as the web's editor opens.
     private void InitializeAvatar()
     {
-        SelectedPreset = ProfileAvatarPresets.Resolve(Profile?.Avatar, _target.Server);
-        string style = ProfileAvatarPresets.StyleOf(SelectedPreset?.Id) ?? Styles[0].Id;
-        ActiveStyle = Styles.FirstOrDefault(s => s.Id == style) ?? Styles[0];
-    }
-
-    private void ShowPresets()
-    {
-        Presets.Clear();
-        foreach (var preset in ProfileAvatarPresets.Batch(ActiveStyle.Id, _presetBatch))
-        {
-            Presets.Add(preset);
-        }
-        PresetsShowing = AppText.Get("web.profiles.editor.presetsShowing", ("count", Presets.Count),
-            ("count_text", AppText.Number(Presets.Count)), ("summary", ActiveStyle.Summary));
-    }
-
-    /// <summary>More options: another batch of the style's pictures.</summary>
-    [RelayCommand]
-    private void MorePresets()
-    {
-        _presetBatch++;
-        ShowPresets();
+        SelectedPreset = ProfileAvatarPresets.Resolve(Profile?.Avatar, _categories);
+        var category = SelectedPreset is { } picked ? _categories.First(c => c.Presets.Contains(picked)) : _categories[0];
+        ActiveCategory = Categories.First(choice => choice.Value == category.Id);
     }
 
     /// <summary>Picks a preset, or puts it back when it was picked; either way an uploaded picture goes, as on the web.</summary>
@@ -124,6 +115,7 @@ public sealed partial class ProfileEditorViewModel
             return;
         }
         _pictureSaved = false;
+        _presetChanged = true;
         RemoveUploadedPicture = true;
         SelectedPreset = SelectedPreset?.Id == preset.Id ? null : preset;
     }
@@ -175,11 +167,11 @@ public sealed partial class ProfileEditorViewModel
         RemoveUploadedPicture = true;
     }
 
-    // The update's avatar: left out while the uploaded picture stays or goes through its own call, as the web's handleSubmit.
-    // A new image is left out too: it replaces the picture through its own call, and one that fails leaves the old picture, not
-    // none. So is a picture already saved by a try that failed after it.
+    // The update's avatar: left out while no preset was picked or put back, and while the uploaded picture stays or goes
+    // through its own call, as the web's handleSubmit. A new image is left out too: it replaces the picture through its own
+    // call, and one that fails leaves the old picture, not none. So is a picture already saved by a try that failed after it.
     private Change<string> AvatarChange(bool keepsUpload, bool deletesUpload) =>
-        keepsUpload || deletesUpload || NewPicture is not null || _pictureSaved ? Change<string>.Keep
+        !_presetChanged || keepsUpload || deletesUpload || NewPicture is not null || _pictureSaved ? Change<string>.Keep
         : SelectedPreset is { } preset ? Change<string>.To(ProfileAvatarPresets.Reference(preset.Id))
         : Change<string>.Clear;
 

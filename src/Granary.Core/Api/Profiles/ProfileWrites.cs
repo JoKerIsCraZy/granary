@@ -9,7 +9,7 @@ namespace Granary.Core.Api.Profiles;
 /// </summary>
 public sealed record ProfileCreate(string Name)
 {
-    /// <summary>A preset, as <c>preset:dicebear:identicon:cosmic-otter</c>.</summary>
+    /// <summary>A preset, as <c>preset:farm-cow</c>.</summary>
     public string? Avatar { get; init; }
 
     public string? Pin { get; init; }

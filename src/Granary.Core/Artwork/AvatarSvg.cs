@@ -17,15 +17,15 @@ public enum AvatarSvgCheck
 }
 
 /// <summary>
-/// Whether one of the preset avatars the server offers (its own <c>/profile-avatars/&lt;id&gt;.svg</c>, or DiceBear's) may be
-/// drawn as SVG. Only what the server labels <c>image/svg+xml</c> counts, never bytes that merely look like markup. Such markup
+/// Whether one of the preset avatars an older server offers (its own <c>/profile-avatars/&lt;id&gt;.svg</c>, or DiceBear's) may
+/// be drawn as SVG; today's presets are PNG. Only what the server labels <c>image/svg+xml</c> counts, never bytes that merely look like markup. Such markup
 /// is drawn only when it is small (<see cref="MaxBytes"/>), UTF-8, has <c>&lt;svg&gt;</c> as its root (after an optional
 /// <c>&lt;?xml?&gt;</c> declaration), declares no doctype or entities, and refers to nothing outside itself: every
 /// <c>href</c> and <c>url()</c> points at a <c>#</c> fragment, and there is no script, foreign object or <c>@import</c>.
 /// Text is refused too, as Direct2D does not draw it. Anything else is refused.
 /// </summary>
 /// <remarks>
-/// The server's presets are a few shapes with attribute paint (web/public/profile-avatars); DiceBear's add metadata, a mask
+/// That server's presets are a few shapes with attribute paint (web/public/profile-avatars); DiceBear's add metadata, a mask
 /// and a gradient. Both are well inside this.
 /// </remarks>
 public static partial class AvatarSvg

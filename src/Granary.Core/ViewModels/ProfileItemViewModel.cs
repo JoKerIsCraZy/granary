@@ -47,9 +47,10 @@ public sealed record ProfileItemViewModel(string Id, string Name, Uri? AvatarUrl
     }
 
     /// <summary>
-    /// Where a preset picture may be drawn from: the server's own origin (<c>/profile-avatars/&lt;id&gt;.svg</c>), or DiceBear's
-    /// API over https (<c>https://api.dicebear.com/9.x/&lt;style&gt;/svg?…</c>, the server's <c>dicebear:</c> presets), which
-    /// the web and the Apple app draw as well. Any other host is not drawn as SVG.
+    /// Where a preset picture may be drawn from: the server's own origin (<c>/profile-avatars/farm-&lt;id&gt;.png</c>; an
+    /// older server's <c>/profile-avatars/&lt;id&gt;.svg</c>), or DiceBear's API over https
+    /// (<c>https://api.dicebear.com/9.x/&lt;style&gt;/svg?…</c>, an older server's <c>dicebear:</c> presets, which its web
+    /// draws as well). Any other host is not drawn as SVG.
     /// </summary>
     public static bool IsPresetHost(Uri avatarUrl, Uri serverBase)
     {
@@ -59,7 +60,7 @@ public sealed record ProfileItemViewModel(string Id, string Name, Uri? AvatarUrl
             || Uri.Compare(avatarUrl, DiceBear, UriComponents.SchemeAndServer, UriFormat.Unescaped, StringComparison.OrdinalIgnoreCase) == 0;
     }
 
-    // The host of the server's dicebear: presets (internal/api/handlers/profile_avatars.go, diceBearAvatarURL).
+    // The host of an older server's dicebear: presets (internal/api/handlers/profile_avatars.go, diceBearAvatarURL).
     private static readonly Uri DiceBear = new("https://api.dicebear.com/");
 
     /// <summary>Makes <c>avatar_url</c> absolute like every other image member (<see cref="ArtworkUrl.Resolve"/>).</summary>

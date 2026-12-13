@@ -18,8 +18,7 @@ public sealed class ProfileEditorViewModelTests
 
     private static readonly Profile Owner = new("p-owner", "Elena Moreau", true, true, false, "", "none", null, "", "", "");
 
-    private static readonly Profile Kid = new("p-kid", "Mila", false, false, true, "preset:dicebear:identicon:cosmic-otter", "preset",
-        "https://api.dicebear.com/9.x/identicon/svg?seed=cosmic-otter", "", "", "")
+    private static readonly Profile Kid = new("p-kid", "Mila", false, false, true, "preset:farm-cow", "preset", "/profile-avatars/farm-cow.png", "", "", "")
     {
         MaxContentRating = "PG",
         MaxAdvisoryAge = 9,
@@ -41,6 +40,7 @@ public sealed class ProfileEditorViewModelTests
             MaxAdvisoryAgeSupported = flags,
             RequireAdvisoryAgeSupported = flags,
             RequestsAllowedSupported = flags,
+            FarmAvatarsSupported = flags,
             MaxProfiles = maxProfiles,
         };
 
@@ -127,7 +127,7 @@ public sealed class ProfileEditorViewModelTests
 
         Assert.Equal((false, "", false), (saved?.Created, saved?.NewPin, saved?.PinCleared));
         Assert.Equal("""
-            {"name":"Mila","avatar":"preset:dicebear:identicon:cosmic-otter","is_child":true,"max_content_rating":"PG","max_advisory_age":9,"require_advisory_age":false,"requests_allowed":false,"max_playback_quality":"1080p","library_restrictions_enabled":true,"allowed_library_ids":["2"]}
+            {"name":"Mila","is_child":true,"max_content_rating":"PG","max_advisory_age":9,"require_advisory_age":false,"requests_allowed":false,"max_playback_quality":"1080p","library_restrictions_enabled":true,"allowed_library_ids":["2"]}
             """, Assert.Single(_silo.SentTo(HttpMethod.Patch, ProfilesPath + "/p-kid")).Body);
     }
 
@@ -308,12 +308,12 @@ public sealed class ProfileEditorViewModelTests
         _silo.On(HttpMethod.Patch, ProfilesPath + "/p-owner", ScriptedSilo.Json(HttpStatusCode.OK, """{"id":"p-owner","name":"Elena Moreau","is_primary":true,"has_pin":true,"is_child":false}"""));
         var editor = Editor(Owner with { Avatar = "upload:x", AvatarSource = "upload", AvatarUrl = "/avatars/p-owner.webp" });
 
-        editor.SelectPreset(editor.Presets[0]);
+        editor.SelectPreset(editor.Presets[1]);
         await editor.SaveAsync(Ct);
 
-        Assert.Equal(ProfileAvatarPresets.BatchSize, editor.Presets.Count);
-        Assert.StartsWith("https://api.dicebear.com/9.x/identicon/svg?seed=", editor.Preview?.Url.AbsoluteUri, StringComparison.Ordinal);
-        Assert.Contains($"\"avatar\":\"preset:{editor.Presets[0].Id}\"", Assert.Single(_silo.Sent).Body, StringComparison.Ordinal);
+        Assert.False(editor.HasUploadedPicture);
+        Assert.Equal((new Uri("https://nas.example/silo/profile-avatars/farm-hen.png"), "Hen"), (editor.Preview?.Url, editor.PreviewLine));
+        Assert.Contains("\"avatar\":\"preset:farm-hen\"", Assert.Single(_silo.Sent).Body, StringComparison.Ordinal);
     }
 
     [Fact]
@@ -428,7 +428,7 @@ public sealed class ProfileEditorViewModelTests
             """{"id":"p-owner","name":"Elena Moreau","is_primary":true,"has_pin":true,"is_child":false,"avatar_source":"upload"}"""));
         _silo.On(HttpMethod.Patch, ProfilesPath + "/p-owner", ScriptedSilo.Problem(500, "internal_error"),
             ScriptedSilo.Json(HttpStatusCode.OK, """{"id":"p-owner","name":"Elena Moreau","is_primary":true,"has_pin":true,"is_child":false}"""));
-        var editor = Editor(Owner with { Avatar = "preset:dicebear:identicon:cosmic-otter" });
+        var editor = Editor(Owner with { Avatar = "preset:farm-cow", AvatarSource = "preset", AvatarUrl = "/profile-avatars/farm-cow.png" });
         editor.ChoosePicture(Png, "a.png");
         editor.Pin = "2580";
         await editor.SaveAsync(Ct);
@@ -461,24 +461,106 @@ public sealed class ProfileEditorViewModelTests
     }
 
     [Fact]
-    public void AServersOwnPreset_IsDrawnFromUnderItsBasePath()
+    public void TheFarmAvatars_ShowInTheirFiveCategories_DrawnFromUnderTheServersBasePath()
     {
-        var editor = Editor(Kid with { Avatar = "preset:avatar-3" });
+        var editor = Editor();
 
-        Assert.Equal(new Uri("https://nas.example/silo/profile-avatars/avatar-3.svg"), editor.Preview?.Url);
-        Assert.Equal("Star Bear", editor.PreviewLine);
+        Assert.True(editor.ShowsPresets);
+        Assert.Equal(["Animals", "Farmers", "Harvest", "Buildings", "Machines"], editor.Categories.Select(c => c.Label));
+        Assert.Equal("animals", editor.ActiveCategory.Value);
+        Assert.Equal(12, editor.Presets.Count);
+        Assert.Equal(("farm-cow", "Cow", new Uri("https://nas.example/silo/profile-avatars/farm-cow.png")),
+            (editor.Presets[0].Id, editor.Presets[0].Label, editor.Presets[0].PreviewUrl));
+
+        editor.ActiveCategory = editor.Categories[1];
+
+        Assert.Equal(16, editor.Presets.Count);
+        Assert.Equal("farm-bea", editor.Presets[0].Id);
     }
 
     [Fact]
-    public void AStoredPreset_OpensOnItsStyle_AndMoreOptionsShowsOthers()
+    public void AServerThatDoesNotOfferTheFarmAvatars_ShowsNoPresets_AndTheStoredPictureAsItIs()
     {
-        var editor = Editor(Kid with { Avatar = "preset:dicebear:fun-emoji:mint-panda" });
-        var first = editor.Presets.Select(p => p.Id).ToList();
+        var editor = Editor(Kid with { Avatar = "preset:dicebear:identicon:cosmic-otter", AvatarUrl = "https://api.dicebear.com/9.x/identicon/svg?seed=cosmic-otter" },
+            Household(flags: false));
 
-        editor.MorePresetsCommand.Execute(null);
+        Assert.False(editor.ShowsPresets);
+        Assert.Null(editor.SelectedPreset);
+        // That server's generated picture, the one kind drawn as SVG.
+        Assert.Equal((new Uri("https://api.dicebear.com/9.x/identicon/svg?seed=cosmic-otter"), true), (editor.Preview?.Url, editor.Preview?.IsServerPreset));
+    }
 
-        Assert.Equal(("fun-emoji", "Mint Panda"), (editor.ActiveStyle.Id, editor.SelectedPreset?.Label));
-        Assert.NotEqual(first, editor.Presets.Select(p => p.Id));
-        Assert.All(editor.Presets, p => Assert.StartsWith("dicebear:fun-emoji:", p.Id, StringComparison.Ordinal));
+    [Fact]
+    public void AStoredPreset_OpensOnItsCategory()
+    {
+        var editor = Editor(Kid with { Avatar = "preset:farm-tractor", AvatarUrl = "/profile-avatars/farm-tractor.png" });
+
+        Assert.Equal(("machines", "farm-tractor", "Tractor"), (editor.ActiveCategory.Value, editor.SelectedPreset?.Id, editor.PreviewLine));
+        Assert.Equal(new Uri("https://nas.example/silo/profile-avatars/farm-tractor.png"), editor.Preview?.Url);
+        Assert.Contains(editor.SelectedPreset, editor.Presets);
+    }
+
+    [Fact]
+    public async Task AnotherPreset_IsSent_AndThePickedOnePickedAgain_ClearsThePicture()
+    {
+        const string Saved = """{"id":"p-owner","name":"Elena Moreau","is_primary":true,"has_pin":true,"is_child":false}""";
+        _silo.On(HttpMethod.Patch, ProfilesPath + "/p-owner", ScriptedSilo.Json(HttpStatusCode.OK, Saved), ScriptedSilo.Json(HttpStatusCode.OK, Saved));
+        var editor = Editor(Owner with { Avatar = "preset:farm-cow", AvatarSource = "preset", AvatarUrl = "/profile-avatars/farm-cow.png" });
+
+        editor.SelectPreset(editor.Presets[2]);
+        await editor.SaveAsync(Ct);
+        editor.SelectPreset(editor.Presets[2]);
+        await editor.SaveAsync(Ct);
+
+        Assert.Null(editor.SelectedPreset);
+        Assert.Equal("Initials fallback", editor.PreviewLine);
+        Assert.Contains("\"avatar\":\"preset:farm-pig\"", _silo.Sent[0].Body, StringComparison.Ordinal);
+        Assert.Contains("\"avatar\":null", _silo.Sent[1].Body, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task ANewProfile_IsCreatedWithThePresetPicked()
+    {
+        _silo.On(HttpMethod.Post, ProfilesPath, ScriptedSilo.Json(HttpStatusCode.Created, """{"id":"p-new","name":"Leo","is_primary":false,"has_pin":false,"is_child":false}"""));
+        var editor = Editor();
+        editor.Name = "Leo";
+        editor.ActiveCategory = editor.Categories[4];
+
+        editor.SelectPreset(editor.Presets[0]);
+        await editor.SaveAsync(Ct);
+
+        Assert.Contains("\"avatar\":\"preset:farm-tractor\"", Assert.Single(_silo.Sent).Body, StringComparison.Ordinal);
+    }
+
+    // A picture of an older server (a generated one) or of a newer one (a preset added since) is none of the forty: it
+    // shows as the profile shows it, and an edit of something else leaves it alone, as the web's avatarChanged.
+    [Fact]
+    public async Task APresetTheEditorDoesNotOffer_StaysAsItIs()
+    {
+        _silo.On(HttpMethod.Patch, ProfilesPath + "/p-owner", ScriptedSilo.Json(HttpStatusCode.OK, """{"id":"p-owner","name":"Elena Moreau","is_primary":true,"has_pin":true,"is_child":false}"""));
+        var editor = Editor(Owner with { Avatar = "preset:farm-llama", AvatarSource = "preset", AvatarUrl = "/profile-avatars/farm-llama.png" });
+
+        Assert.Null(editor.SelectedPreset);
+        Assert.Equal((new Uri("https://nas.example/silo/profile-avatars/farm-llama.png"), ""), (editor.Preview?.Url, editor.PreviewLine));
+
+        editor.Name = "Elena M";
+        await editor.SaveAsync(Ct);
+
+        Assert.DoesNotContain("\"avatar\"", Assert.Single(_silo.Sent).Body, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void TheHintUnderThePresets_GoesWhileAnImageOfItsOwnIsThePicture()
+    {
+        var plain = Editor(Kid);
+        var uploaded = Editor(Owner with { Avatar = "upload:x", AvatarSource = "upload", AvatarUrl = "/avatars/p-owner.webp" });
+        Assert.True(plain.ShowsPresetsHint);
+        Assert.False(uploaded.ShowsPresetsHint);
+
+        plain.ChoosePicture(Png, "a.png");
+        uploaded.SelectPreset(uploaded.Presets[0]);
+
+        Assert.False(plain.ShowsPresetsHint);
+        Assert.True(uploaded.ShowsPresetsHint);
     }
 }
