@@ -19,6 +19,9 @@ public sealed partial class ItemDetailViewModel
     // Each tab's description, by the episode's content id.
     private Dictionary<string, string> _partOverviews = [];
 
+    // The Info dialog leaves the episode's own description out (ShowOverview), apart from the tab that shows.
+    private bool _infoOverviewHidden;
+
     /// <summary>"Part of S01E04–E05 · Title" on the page of a later episode of a row, which opens the row's page; null otherwise.</summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HasPartOf))]
@@ -54,6 +57,7 @@ public sealed partial class ItemDetailViewModel
         _crumbSeason = null;
         _rangeRow = null;
         _partOverviews = [];
+        _infoOverviewHidden = false;
         PartOf = null;
         OverviewParts = [];
         SelectedOverviewPart = null;

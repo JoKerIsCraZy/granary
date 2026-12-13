@@ -1,8 +1,10 @@
 using Granary.Core.Api.Catalog;
 using Granary.Core.Playback;
+using Granary.Core.ViewModels;
 using Granary.Core.ViewModels.Cards;
 using Granary.Core.ViewModels.Detail;
 using Granary.Tests.Profiles;
+using Granary.Tests.Settings;
 using static Granary.Tests.Browse.ItemDetailFixture;
 using static Granary.Tests.Browse.ItemDetailPayloads;
 
@@ -145,11 +147,69 @@ public sealed class MultiEpisodeRowTests
         Assert.Equal("Episode 2", detail.Breadcrumbs[^1].Label);
         Assert.Equal("S3 E2 · 52m · Oct 23, 2026", detail.MetaLine);
         Assert.False(detail.HasOverviewParts);
-        // The row whose video plays this episode is the one marked in More Episodes.
-        Assert.Equal([true, false], detail.MoreEpisodes.Select(c => c.IsCurrent));
+        // The row whose video plays this episode is the one marked in More Episodes, and no other.
+        Assert.Equal(EpisodeId, Assert.Single(detail.MoreEpisodes, c => c.IsCurrent).Id);
 
         detail.OpenCrumbCommand.Execute(detail.PartOf);
         Assert.Equal(EpisodeId, _fixture.Navigation.Navigations[^1].Parameter as string);
+    }
+
+    // The page of the row's first episode, not watched, for a profile that hides unwatched episodes' descriptions.
+    private async Task<ItemDetailViewModel> UnwatchedRowPageAsync(string rows)
+    {
+        _fixture.Spoilers = await SpoilerSwitches.StartedAsync(images: true, overviews: true);
+        _fixture.Get(ItemPath(EpisodeId), Ok(ItemDetailPayloads.Episode.Replace("\"played\": true", "\"played\": false", StringComparison.Ordinal)))
+            .Get(SeasonsPath(SeriesId), Ok(SeriesSeasons))
+            .Get(SeriesEpisodesPath(SeriesId, 3), Ok(rows));
+        return await _fixture.LoadAsync(EpisodeId);
+    }
+
+    private static bool InfoHasOverview(ItemDetailViewModel detail) =>
+        detail.InfoSections.SelectMany(s => s.Rows).Any(row => row.Label == "Overview");
+
+    [Fact]
+    public async Task AnUnwatchedRow_HidesEveryTabsDescription_UntilTheViewerAsksOnce()
+    {
+        var detail = await UnwatchedRowPageAsync(RangeRows);
+
+        // The page's episode decides for every description of its video, as the web's partsHidden.
+        Assert.True(detail.IsOverviewHidden);
+        detail.SelectedOverviewPart = detail.OverviewParts[1];
+        Assert.True(detail.IsOverviewHidden);
+        Assert.False(detail.ShowsOverview);
+        Assert.False(InfoHasOverview(detail));
+
+        detail.RevealOverviewCommand.Execute(null);
+
+        Assert.True(detail.ShowsOverview);
+        Assert.Equal("He meets Claire.", detail.Overview);
+        detail.SelectedOverviewPart = detail.OverviewParts[0];
+        Assert.True(detail.ShowsOverview);
+        Assert.Equal("Assane returns to Paris.", detail.Overview);
+        Assert.True(InfoHasOverview(detail));
+    }
+
+    [Fact]
+    public async Task ATabWithoutADescription_KeepsTheFirstEpisodesOutOfTheInfoDialog()
+    {
+        var detail = await UnwatchedRowPageAsync(RangeRows.Replace(", \"overview\": \"He meets Claire.\"", "", StringComparison.Ordinal));
+        Assert.True(detail.HasOverviewParts);
+        Assert.True(detail.IsOverviewHidden);
+        Assert.False(InfoHasOverview(detail));
+
+        // The second episode has nothing to hide; the dialog still lists the first one's description, which stays out.
+        detail.SelectedOverviewPart = detail.OverviewParts[1];
+
+        Assert.Equal("", detail.Overview);
+        Assert.False(detail.IsOverviewHidden);
+        Assert.False(InfoHasOverview(detail));
+
+        detail.SelectedOverviewPart = detail.OverviewParts[0];
+        Assert.True(detail.IsOverviewHidden);
+        Assert.False(InfoHasOverview(detail));
+
+        detail.RevealOverviewCommand.Execute(null);
+        Assert.True(InfoHasOverview(detail));
     }
 
     [Fact]

@@ -1119,7 +1119,9 @@ View models build `MediaCard`s with the texts already worded; the controls only 
     are no gap: the grid places no missing episode for them. The first episode's own page says "Episodes 4–5" in its last
     crumb and "S1 E4–E5 · 2 episodes" at the start of its facts; where the episodes are described differently it has a
     tab for each over the one description shown ("E04 · Title", "E05 · Title", an episode without a title "Episode 5";
-    the pills of `PillChoices`, read as "In this video"), opening on the first, and where they are described alike, or
+    the pills of `PillChoices`, read as "In this video"), opening on the first (a profile that hides unwatched episodes'
+    descriptions hides every tab's until the page's episode is watched or the viewer asks once, as the web's `partsHidden`;
+    the Info dialog keeps the first episode's out with them), and where they are described alike, or
     not at all, the one description as for any episode. The page of a later episode of the row keeps its own crumb and
     facts and has the web's link under its title, "Part of S01E04–E05 · Title", to the page of the row that plays it;
     its More Episodes marks that row as Now Viewing. In the player, a step back from such a later episode goes to the row

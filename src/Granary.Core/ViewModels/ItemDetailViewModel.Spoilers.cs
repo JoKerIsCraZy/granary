@@ -106,12 +106,16 @@ public sealed partial class ItemDetailViewModel
             IsOverviewHidden = false;
             return;
         }
-        bool hidden = HasOverview && _revealedOverviewId != _contentId
-            && Spoilers.HidesOverview(!IsWatched && EpisodeSpoilers.IsUnwatched(_watch));
-        if (hidden != IsOverviewHidden)
+        // The page's episode decides for every description of its video, a row of several episodes' tabs too, and one
+        // ask shows them all (the web's partsHidden): they are one video, watched and marked as one.
+        bool protects = _revealedOverviewId != _contentId && Spoilers.HidesOverview(!IsWatched && EpisodeSpoilers.IsUnwatched(_watch));
+        IsOverviewHidden = HasOverview && protects;
+        // The Info dialog lists the episode's own description, whichever tab shows, one without a description too.
+        bool infoHidden = !string.IsNullOrWhiteSpace(item.Overview) && protects;
+        if (infoHidden != _infoOverviewHidden)
         {
-            IsOverviewHidden = hidden;
-            InfoSections = DetailFacts.InfoSections(item, withOverview: !hidden);
+            _infoOverviewHidden = infoHidden;
+            InfoSections = DetailFacts.InfoSections(item, withOverview: !infoHidden);
         }
     }
 
