@@ -110,14 +110,20 @@ public sealed partial class ProfileEditorViewModel
     /// <summary>Picks a preset, or puts it back when it was picked; either way an uploaded picture goes, as on the web.</summary>
     public void SelectPreset(ProfileAvatarPreset? preset)
     {
-        if (preset is null)
+        // A save on its way has its picture already: a pick made now would show and not be saved.
+        if (preset is null || IsSaving)
         {
             return;
         }
+        // An image chosen from a file gives way to the preset, which is then picked even when it was the stored one (the
+        // web's selectPreset).
+        bool hadNewPicture = NewPicture is not null;
+        NewPicture = null;
+        PictureError = "";
         _pictureSaved = false;
         _presetChanged = true;
         RemoveUploadedPicture = true;
-        SelectedPreset = SelectedPreset?.Id == preset.Id ? null : preset;
+        SelectedPreset = !hadNewPicture && SelectedPreset?.Id == preset.Id ? null : preset;
     }
 
     /// <summary>

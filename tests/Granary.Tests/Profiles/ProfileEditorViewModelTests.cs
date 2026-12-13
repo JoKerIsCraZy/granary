@@ -501,6 +501,25 @@ public sealed class ProfileEditorViewModelTests
     }
 
     [Fact]
+    public async Task APresetPickedAfterAnImageWasChosen_TakesTheImagesPlace()
+    {
+        const string Saved = """{"id":"p-owner","name":"Elena Moreau","is_primary":true,"has_pin":true,"is_child":false}""";
+        _silo.On(HttpMethod.Patch, ProfilesPath + "/p-owner", ScriptedSilo.Json(HttpStatusCode.OK, Saved));
+        var editor = Editor(Owner with { Avatar = "preset:farm-cow", AvatarSource = "preset", AvatarUrl = "/profile-avatars/farm-cow.png" });
+        Assert.True(editor.ChoosePicture(Png, "elena.png"));
+
+        // The stored preset pressed while an image is staged is picked, not put back: the image was the picture.
+        editor.SelectPreset(editor.Presets[0]);
+        await editor.SaveAsync(Ct);
+
+        Assert.False(editor.HasNewPicture);
+        Assert.Equal("farm-cow", editor.SelectedPreset?.Id);
+        var sent = Assert.Single(_silo.Sent);
+        Assert.Equal(HttpMethod.Patch, sent.Method);
+        Assert.Contains("\"avatar\":\"preset:farm-cow\"", sent.Body, StringComparison.Ordinal);
+    }
+
+    [Fact]
     public async Task AnotherPreset_IsSent_AndThePickedOnePickedAgain_ClearsThePicture()
     {
         const string Saved = """{"id":"p-owner","name":"Elena Moreau","is_primary":true,"has_pin":true,"is_child":false}""";
