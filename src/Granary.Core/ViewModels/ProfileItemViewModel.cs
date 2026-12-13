@@ -40,9 +40,9 @@ public sealed record ProfileItemViewModel(string Id, string Name, Uri? AvatarUrl
     {
         var avatarUrl = ResolveAvatarUrl(profile.AvatarUrl, serverBase);
         bool isPreset = string.Equals(profile.AvatarSource, PresetSource, StringComparison.Ordinal);
-        // A preset is the server's own picture. One from anywhere else is not fetched: an older server's generated presets
-        // (dicebear:) came from a third-party service, and Granary asks only the Silo server. Such a profile shows its
-        // initials, as it does in Silo's apps. An upload may lie elsewhere (presigned storage) and still shows.
+        // A preset is the server's own picture. One whose address lies anywhere else is not fetched: an older server's
+        // generated presets (dicebear:) came from a third-party service. Such a profile shows its initials, as it does in
+        // Silo's apps. An upload may lie elsewhere (presigned storage) and still shows.
         if (isPreset && avatarUrl is not null && !IsPresetHost(avatarUrl, serverBase))
         {
             avatarUrl = null;

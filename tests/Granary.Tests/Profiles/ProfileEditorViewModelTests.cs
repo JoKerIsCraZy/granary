@@ -486,8 +486,7 @@ public sealed class ProfileEditorViewModelTests
         Assert.False(editor.ShowsPresets);
         Assert.Null(editor.SelectedPreset);
         // That server's own drawing, the one kind drawn as SVG.
-        Assert.EndsWith("/profile-avatars/avatar-3.svg", editor.Preview?.Url.AbsolutePath, StringComparison.Ordinal);
-        Assert.True(editor.Preview?.IsServerPreset);
+        Assert.Equal((new Uri("https://nas.example/silo/profile-avatars/avatar-3.svg"), true), (editor.Preview?.Url, editor.Preview?.IsServerPreset));
 
         // A picture that server generated through a third-party service is not fetched: the initial shows.
         var generated = Editor(Kid with { Avatar = "preset:dicebear:identicon:cosmic-otter", AvatarUrl = "https://api.dicebear.com/9.x/identicon/svg?seed=cosmic-otter" },

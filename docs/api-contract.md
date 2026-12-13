@@ -847,7 +847,8 @@ Settings → Profiles, and Add profile on the picker, create, change and delete 
   Harvest `corn`, `pumpkin`, `apple`, `carrot`; Buildings `barn`, `silo`, `windmill`, `farmhouse`; Machines `tractor`,
   `harvester`, `pickup`, `loader`. Such a server maps the presets from before (`dicebear:<style>:<seed>`, `avatar-1` …
   `avatar-8`) to an animal by profile id, on reads and writes. Without the flag Granary offers no presets, as the web and
-  Silo's apps hide the picker; a profile's stored picture still shows from its `avatar_url`.
+  Silo's apps hide the picker; a profile's stored picture still shows from its `avatar_url` where that is on the server's
+  origin (its own drawings), and a generated one from elsewhere shows the initials.
 
 ## 7. Catalog
 

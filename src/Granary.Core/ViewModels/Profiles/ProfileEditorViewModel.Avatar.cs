@@ -73,8 +73,8 @@ public sealed partial class ProfileEditorViewModel
     /// <summary>"Select an avatar or leave it blank to show initials." shows: no image of its own is the picture.</summary>
     public bool ShowsPresetsHint => !HasUploadedPicture && !HasNewPicture;
 
-    // A preset that is none of the forty (an older server's generated one, or one a newer server added), while it stays:
-    // drawn as the profile's picture is everywhere else.
+    // A preset that is none of the forty (an older server's own drawing, or one a newer server added), while it stays:
+    // drawn as the profile's picture is everywhere else, so not at all when its address is not on the server's origin.
     private AvatarImage? StoredPreset => !_presetChanged && SelectedPreset is null && Profile is { AvatarSource: "preset" } profile
         ? ProfileItemViewModel.From(profile, _target.Server).Avatar : null;
 
