@@ -6,6 +6,11 @@ release's section is what its update says it changes (docs/release.md).
 
 ## [Unreleased]
 
+### Added
+
+- **Subtitle brightness** in the player's Subtitle appearance panel, with a Silo server that has the setting: dim
+  subtitles for SDR and for HDR pictures separately. PGS and other image subtitles dim in HDR only.
+
 ### Changed
 
 - **Calendar:** a day with a single title shows its whole poster, where the column is high enough. Episodes of one series

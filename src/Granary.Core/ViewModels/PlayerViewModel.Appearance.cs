@@ -53,6 +53,7 @@ public sealed partial class PlayerViewModel
             // Until the read below says otherwise: a look this device keeps would outrank what is saved here.
             _lookOnDevice = _playback?.Preferences.SubtitlesOnDevice ?? false;
         }
+        OpenBrightness();
         AppearanceStatus = AppearanceSavedText;
         IsAppearanceOpen = true;
         _ = ReadLookAsync(++_lookGeneration);
@@ -70,13 +71,28 @@ public sealed partial class PlayerViewModel
             return Task.CompletedTask;
         }
         _lookToSave = null;
+        _brightnessToSave = null;
         int generation = ++_lookGeneration;
         SubtitleAppearance fallback = SubtitleAppearanceEditor.WebDefault;
+        // The brightness goes with the look, as on the web, on a server that has it.
+        bool withBrightness = HasBrightness;
+        var brightness = SubtitleBrightness.Default;
         return LookSaves.RunAsync(async () =>
         {
             await settings.ResetAsync(SettingKeys.SubtitleAppearance, CancellationToken.None);
             _lookOnDevice = false;
-            fallback = await ReadEffectiveLookAsync(settings) ?? SubtitleAppearanceEditor.WebDefault;
+            if (withBrightness)
+            {
+                await settings.ResetAsync(SettingKeys.SubtitleBrightness, CancellationToken.None);
+                _brightnessOnDevice = false;
+            }
+            var values = await ReadEffectiveAsync(settings);
+            fallback = values is not null && values.TryGetValue(SettingKeys.SubtitleAppearance, out var look)
+                ? SubtitleAppearance.From(look.Value) : SubtitleAppearanceEditor.WebDefault;
+            if (values is not null && values.TryGetValue(SettingKeys.SubtitleBrightness, out var stored))
+            {
+                brightness = SubtitleBrightness.From(stored.Value);
+            }
         }, reset =>
         {
             if (!reset)
@@ -87,10 +103,15 @@ public sealed partial class PlayerViewModel
                 return;
             }
             _lookUnsaved = false;
+            _brightnessUnsaved &= !withBrightness;
             // A change made meanwhile stays, and is saved after this.
             if (generation == _lookGeneration)
             {
                 ShowLook(fallback);
+                if (withBrightness)
+                {
+                    ApplyBrightness(brightness);
+                }
                 AppearanceStatus = AppearanceSavedText;
             }
         });
@@ -139,10 +160,14 @@ public sealed partial class PlayerViewModel
         }
         try
         {
-            var values = await settings.ReadAsync([SettingKeys.SubtitleAppearance], CancellationToken.None);
+            var values = await settings.ReadAsync(LookKeys, CancellationToken.None);
+            if (generation != _lookGeneration)
+            {
+                return;
+            }
+            TakeBrightness(values);
             // A look still on its way to the server, or one it did not take, is newer than what it answers.
-            if (generation != _lookGeneration || _lookToSave is not null || _lookUnsaved
-                || !values.TryGetValue(SettingKeys.SubtitleAppearance, out var value))
+            if (_lookToSave is not null || _lookUnsaved || !values.TryGetValue(SettingKeys.SubtitleAppearance, out var value))
             {
                 return;
             }
@@ -155,12 +180,15 @@ public sealed partial class PlayerViewModel
         }
     }
 
-    private async Task<SubtitleAppearance?> ReadEffectiveLookAsync(IProfileSettings settings)
+    // The look, and the brightness on a server that has it: one that does not would refuse the batch over the key, and
+    // the look would then be read a second time on its own.
+    private string[] LookKeys => HasBrightness ? [SettingKeys.SubtitleAppearance, SettingKeys.SubtitleBrightness] : [SettingKeys.SubtitleAppearance];
+
+    private async Task<IReadOnlyDictionary<string, EffectiveSetting>?> ReadEffectiveAsync(IProfileSettings settings)
     {
         try
         {
-            var values = await settings.ReadAsync([SettingKeys.SubtitleAppearance], CancellationToken.None);
-            return values.TryGetValue(SettingKeys.SubtitleAppearance, out var value) ? SubtitleAppearance.From(value.Value) : null;
+            return await settings.ReadAsync(LookKeys, CancellationToken.None);
         }
         catch (Exception ex) when (ApiFailureText.IsRequestFailure(ex))
         {
@@ -185,6 +213,7 @@ public sealed partial class PlayerViewModel
         _look = null;
         _lookOnDevice = false;
         _lookUnsaved = false;
+        ResetBrightness();
         IsAppearanceOpen = false;
     }
 }

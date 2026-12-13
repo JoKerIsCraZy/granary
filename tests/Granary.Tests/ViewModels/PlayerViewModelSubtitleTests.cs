@@ -238,6 +238,136 @@ public sealed class PlayerViewModelSubtitleTests
         Assert.Equal(fallback, _engine.SubtitleLook);
     }
 
+    private const string BrightnessKey = SettingKeys.SubtitleBrightness;
+
+    // A title of a server that has the setting, the profile's brightness as the start read it.
+    private async Task<PlayerViewModel> PlayingWithBrightnessAsync(SubtitleBrightness brightness, string source = "profile")
+    {
+        var viewModel = await PlayingAsync();
+        Playback.Preferences = Playback.Preferences with { SubtitleBrightness = brightness, SubtitleBrightnessOnDevice = source == "profile_device" };
+        _settings.Set(BrightnessKey, brightness.ToJson().GetRawText(), source);
+        return viewModel;
+    }
+
+    [Fact]
+    public async Task AServerWithoutSubtitleBrightness_ShowsNoBrightness_AndSavesNone()
+    {
+        var viewModel = await PlayingAsync();
+
+        viewModel.OpenAppearanceCommand.Execute(null);
+        viewModel.HdrBrightness = 40;
+
+        Assert.False(viewModel.HasBrightness);
+        Assert.Null(_engine.SubtitleBrightness);
+        Assert.Empty(_settings.Writes);
+    }
+
+    [Fact]
+    public async Task TheBrightness_OpensOnTheProfiles_AndSaysWhichRangePlays()
+    {
+        var viewModel = await PlayingWithBrightnessAsync(new SubtitleBrightness(90, 60, 40));
+        _engine.SubtitleRange = SubtitleDynamicRange.Hdr;
+        // Changed on another device since the title started: the player takes it too.
+        _settings.Set(BrightnessKey, """{ "sdr": 90, "hdr": 50 }""");
+
+        viewModel.OpenAppearanceCommand.Execute(null);
+
+        Assert.True(viewModel.HasBrightness);
+        Assert.Equal((90, 50, 100), (viewModel.SdrBrightness, viewModel.HdrBrightness, viewModel.DolbyVisionBrightness));
+        Assert.Equal(new SubtitleBrightness(90, 50, 100), _engine.SubtitleBrightness);
+        Assert.Equal("Playing in HDR", viewModel.PlayingRangeText);
+        Assert.Equal(50, viewModel.PlayingBrightness);
+        Assert.Empty(_settings.Writes);
+    }
+
+    [Fact]
+    public async Task AChangedBrightness_DimsAtOnce_AndIsSavedForTheProfile()
+    {
+        var viewModel = await PlayingWithBrightnessAsync(new SubtitleBrightness(90, 60, 40));
+        viewModel.OpenAppearanceCommand.Execute(null);
+
+        viewModel.HdrBrightness = 55;
+
+        Assert.Equal(new SubtitleBrightness(90, 55, 40), _engine.SubtitleBrightness);
+        // The whole value, to the profile, and this device's row is left alone.
+        Assert.Equal(["""save playback.subtitle_brightness {"sdr":90,"hdr":55,"dolbyVision":40}"""], _settings.Writes);
+        Assert.Equal(PlayerViewModel.AppearanceSavedText, viewModel.AppearanceStatus);
+    }
+
+    [Fact]
+    public async Task ABrightnessThisDeviceKeeps_IsSavedOnTheDevice_SoItsOtherRangesStay()
+    {
+        var viewModel = await PlayingWithBrightnessAsync(new SubtitleBrightness(100, 70, 100), "profile_device");
+        viewModel.OpenAppearanceCommand.Execute(null);
+
+        viewModel.SdrBrightness = 80;
+
+        Assert.Equal(["""save playback.subtitle_brightness {"sdr":80,"hdr":70,"dolbyVision":100} on the device"""], _settings.Writes);
+    }
+
+    [Fact]
+    public async Task ABrightnessOutsideTheLimits_IsBroughtInside_AndAnEmptiedBoxGetsItsValueBack()
+    {
+        var viewModel = await PlayingWithBrightnessAsync(new SubtitleBrightness(90, 60, 40));
+        viewModel.OpenAppearanceCommand.Execute(null);
+
+        viewModel.SdrBrightness = 3;
+        viewModel.DolbyVisionBrightness = double.NaN;
+
+        Assert.Equal((10, 60, 40), (viewModel.SdrBrightness, viewModel.HdrBrightness, viewModel.DolbyVisionBrightness));
+        Assert.Equal(new SubtitleBrightness(10, 60, 40), _engine.SubtitleBrightness);
+        Assert.Single(_settings.Writes);
+    }
+
+    [Fact]
+    public async Task ABrightnessTheServerDidNotTake_SaysSo_AndStaysOnScreen()
+    {
+        var viewModel = await PlayingWithBrightnessAsync(new SubtitleBrightness(90, 60, 40));
+        viewModel.OpenAppearanceCommand.Execute(null);
+        _settings.Refuses = true;
+
+        viewModel.HdrBrightness = 30;
+        await Until(() => viewModel.AppearanceStatus != PlayerViewModel.AppearanceSavedText);
+        viewModel.CloseAppearanceCommand.Execute(null);
+        viewModel.OpenAppearanceCommand.Execute(null);
+
+        Assert.Equal(30, viewModel.HdrBrightness);
+        Assert.Equal(new SubtitleBrightness(90, 30, 40), _engine.SubtitleBrightness);
+    }
+
+    [Fact]
+    public async Task UseFallbackStyle_ClearsTheBrightnessToo_AndShowsWhatTheServerHasThen()
+    {
+        var viewModel = await PlayingWithBrightnessAsync(new SubtitleBrightness(90, 60, 40), "profile_device");
+        viewModel.OpenAppearanceCommand.Execute(null);
+        viewModel.HdrBrightness = 55;
+        _settings.Set(BrightnessKey, """{ "sdr": 100, "hdr": 100, "dolbyVision": 100 }""", "default");
+
+        await viewModel.ResetAppearanceCommand.ExecuteAsync(null);
+
+        Assert.Equal(["reset " + SettingKeys.SubtitleAppearance, "reset " + BrightnessKey], _settings.Writes.TakeLast(2));
+        Assert.Equal((100, 100, 100), (viewModel.SdrBrightness, viewModel.HdrBrightness, viewModel.DolbyVisionBrightness));
+        Assert.Equal(SubtitleBrightness.Default, _engine.SubtitleBrightness);
+        // No row of this device's is left, so the next change is the profile's.
+        viewModel.SdrBrightness = 70;
+        Assert.DoesNotContain("on the device", _settings.Writes[^1], StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task ANewTitle_ShowsItsOwnBrightness()
+    {
+        var viewModel = await PlayingWithBrightnessAsync(new SubtitleBrightness(90, 60, 40));
+        viewModel.OpenAppearanceCommand.Execute(null);
+        viewModel.HdrBrightness = 55;
+        _settings.Values.Remove(BrightnessKey);
+
+        // A title of a server without the setting, say.
+        await viewModel.StartAsync(PlayRequest.Resume("movie-2"));
+        viewModel.OpenAppearanceCommand.Execute(null);
+
+        Assert.False(viewModel.HasBrightness);
+    }
+
     [Fact]
     public async Task ANewTitle_ClosesThePanel()
     {

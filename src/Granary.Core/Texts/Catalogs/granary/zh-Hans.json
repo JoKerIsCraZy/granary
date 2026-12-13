@@ -339,6 +339,7 @@
   "granary.player.addSubtitles.fileTooLarge": "文件超过{megabytes}MB。",
   "granary.player.addSubtitles.fileUnreadable": "无法读取该文件。",
   "granary.player.addSubtitles.resultName": "{hearingImpaired, select, yes {得分{score}，{release}，听障，{downloads}次下载，{provider}} other {得分{score}，{release}，{downloads}次下载，{provider}}}",
+  "granary.player.appearance.brightnessNote": "调暗文本字幕。PGS等图像字幕仅在以HDR播放时调暗，ASS字幕保持自身亮度。",
   "granary.player.appearance.resetFailed": "无法重置外观。请重试。",
   "granary.player.appearance.saveFailed": "无法保存。下次更改时会再次尝试。",
   "granary.player.appearance.verticalPosition": "垂直位置",

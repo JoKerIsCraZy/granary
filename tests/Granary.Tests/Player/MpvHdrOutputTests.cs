@@ -173,6 +173,57 @@ public sealed class MpvHdrOutputTests : IDisposable
         Assert.Equal("yes / 600", Hdr(engine));
     }
 
+    private static string SubtitleLevels(MpvPlaybackEngine engine) => $"{engine.Option("sub-color")} / {engine.Option(MpvPlaybackEngine.ImagePeakOption)}";
+
+    [Fact]
+    public async Task SubtitlesDimToTheBrightnessOfTheRangeThatGoesOut_TextByItsColour_ImagesOnlyInHdr()
+    {
+        using var engine = CreateEngine();
+        string white = engine.Option("sub-color")!;
+        string mpvPeak = engine.Option(MpvPlaybackEngine.ImagePeakOption)!;
+        engine.SetSubtitleLook(SubtitleAppearance.Default);
+        engine.SetSubtitleBrightness(new SubtitleBrightness(Sdr: 80, Hdr: 50, DolbyVision: 20));
+        engine.SetDisplayColor(HdrMonitor);
+
+        // SDR goes out: text at 80 %, and mpv has no brightness for image subtitles there.
+        await Plays(engine, SdrTitle, "bt.1886");
+        await Settle();
+        Assert.Equal(SubtitleDynamicRange.Sdr, engine.SubtitleRange);
+        Assert.Equal($"#FFCCCCCC / {mpvPeak}", SubtitleLevels(engine));
+
+        // HDR goes out: text at 50 %, image subtitles at half brightness of the monitor's 1000 nits.
+        await Plays(engine, HdrTitle, "pq");
+        await Until(() => Hdr(engine) == "yes / 1000", () => Hdr(engine));
+        Assert.Equal(SubtitleDynamicRange.Hdr, engine.SubtitleRange);
+        Assert.Equal($"#FF808080 / {HdrOutput.ImageSubtitlePeak(50, 1000, 1000)}", SubtitleLevels(engine));
+
+        // A change shows at once, and full brightness gives mpv its own level back.
+        engine.SetSubtitleBrightness(new SubtitleBrightness(Sdr: 80, Hdr: 100, DolbyVision: 20));
+        Assert.Equal($"{white} / {mpvPeak}", SubtitleLevels(engine));
+        engine.SetSubtitleBrightness(new SubtitleBrightness(Sdr: 80, Hdr: 30, DolbyVision: 20));
+        Assert.Equal($"#FF4D4D4D / {HdrOutput.ImageSubtitlePeak(30, 1000, 1000)}", SubtitleLevels(engine));
+
+        // The monitor leaves HDR: the SDR value again, and mpv's own level.
+        engine.SetDisplayColor(new DisplayColor(IsHdr: false, MaxLuminanceNits: 1000));
+        Assert.Equal(SubtitleDynamicRange.Sdr, engine.SubtitleRange);
+        Assert.Equal($"#FFCCCCCC / {mpvPeak}", SubtitleLevels(engine));
+    }
+
+    [Fact]
+    public async Task AnMpvConfThatSetsTheLevelOfImageSubtitles_KeepsIt()
+    {
+        using var engine = CreateEngine("image-subs-hdr-peak=400\n");
+        engine.SetSubtitleLook(SubtitleAppearance.Default);
+        engine.SetSubtitleBrightness(new SubtitleBrightness(Sdr: 100, Hdr: 50, DolbyVision: 100));
+        engine.SetDisplayColor(HdrMonitor);
+
+        await Plays(engine, HdrTitle, "pq");
+        await Until(() => Hdr(engine) == "yes / 1000", () => Hdr(engine));
+
+        Assert.Equal("#FF808080 / 400", SubtitleLevels(engine));
+        Assert.True(Logged("Granary leaves the brightness of image subtitles to it"));
+    }
+
     [Fact]
     public async Task AnSdrTitleAfterAnHdrOne_IsBackToTodaysOptions()
     {

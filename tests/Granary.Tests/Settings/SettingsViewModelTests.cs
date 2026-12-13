@@ -31,6 +31,9 @@ internal sealed class FakeProfileSettings : IProfileSettings
     public Task SaveAsync(string key, JsonElement value, bool clearDevice, CancellationToken cancellationToken) =>
         Write($"save {key} {value.GetRawText()}{(clearDevice ? " clearing the device" : "")}");
 
+    public Task SaveOnDeviceAsync(string key, JsonElement value, CancellationToken cancellationToken) =>
+        Write($"save {key} {value.GetRawText()} on the device");
+
     public Task ResetAsync(string key, CancellationToken cancellationToken) => Write($"reset {key}");
 
     /// <summary>While set, writes wait for it: saves on their way.</summary>

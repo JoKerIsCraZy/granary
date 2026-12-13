@@ -3246,6 +3246,11 @@ web.settings.subtitleOptions.position.top
 # More of the player's words, as above under bufferingQuality.autoLimited.
 web.settings.subtitlePanel.background
 web.settings.subtitlePanel.backgroundOpacity
+web.settings.subtitlePanel.brightness
+web.settings.subtitlePanel.brightnessActiveRange
+web.settings.subtitlePanel.brightnessDolbyVision
+web.settings.subtitlePanel.brightnessHdr
+web.settings.subtitlePanel.brightnessSdr
 web.settings.subtitlePanel.close
 web.settings.subtitlePanel.color
 web.settings.subtitlePanel.eyebrowDefault

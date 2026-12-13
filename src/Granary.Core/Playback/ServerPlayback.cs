@@ -295,6 +295,7 @@ public sealed partial class ServerPlayback : IServerPlayback
         (Title, Subtitle) = PlaybackStarter.Titles(_context.Watch);
         MediaInfo = PlaybackMediaInfo.Of(_context.Watch, _context.Server.BaseUri);
         _engine.SetSubtitleLook(_context.Preferences.Subtitles);
+        _engine.SetSubtitleBrightness(_context.Preferences.SubtitleBrightness ?? SubtitleBrightness.Default);
         _subtitleDelayMs = _context.Preferences.SubtitleDelayMs;
         // A Watch Party plays at the room's speed: 1x, with the room's own corrections.
         _speed = request.IsWatchParty ? 1 : _context.Preferences.Speed;

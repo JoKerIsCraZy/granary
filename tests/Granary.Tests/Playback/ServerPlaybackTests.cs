@@ -468,6 +468,22 @@ public sealed class ServerPlaybackTests
     }
 
     [Fact]
+    public async Task Start_DimsSubtitlesToTheProfilesBrightness_AndNotAtAllOnAServerWithoutIt()
+    {
+        await _fixture.StartAsync();
+        // No such setting: full brightness for every range, as before the setting was there.
+        Assert.Equal(SubtitleBrightness.Default, _fixture.Engine.SubtitleBrightness);
+
+        _fixture.Silo.On(HttpMethod.Get, "api/v2/settings/values/effective", Ok("""
+            { "items": [ { "key": "playback.subtitle_brightness", "value": { "hdr": 60, "dolbyVision": 45 }, "source": "profile" } ], "revision": 32 }
+            """));
+        var playback = await _fixture.StartAsync();
+
+        Assert.Equal(new SubtitleBrightness(100, 60, 45), _fixture.Engine.SubtitleBrightness);
+        Assert.Equal(new SubtitleBrightness(100, 60, 45), playback.Preferences.SubtitleBrightness);
+    }
+
+    [Fact]
     public async Task ATerminalDecision_ShowsTheServersMessage()
     {
         _fixture.Silo.On(HttpMethod.Post, StartPath, Created(PlaybackPayloads.TerminalDecision));

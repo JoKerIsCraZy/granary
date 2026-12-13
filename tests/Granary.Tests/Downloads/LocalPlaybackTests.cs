@@ -464,11 +464,13 @@ public sealed class LocalPlaybackTests : IAsyncDisposable
                 { "key": "player.playback_speed", "value": 1.25, "source": "profile_device" },
                 { "key": "player.subtitle_sync_ms", "value": 300, "source": "profile" },
                 { "key": "player.audio_sync_ms", "value": 150, "source": "profile_device" },
-                { "key": "player.video_skip_back_seconds", "value": 15, "source": "profile" } ], "revision": 2 }
+                { "key": "player.video_skip_back_seconds", "value": 15, "source": "profile" },
+                { "key": "playback.subtitle_brightness", "value": { "sdr": 85 }, "source": "profile" } ], "revision": 2 }
             """));
 
         var playback = await _fixture.PlayingAsync();
 
+        Assert.Equal(new SubtitleBrightness(85, 100, 100), _fixture.Engine.SubtitleBrightness);
         Assert.Equal(1.25, playback.Speed);
         Assert.Equal(1.25, _fixture.Engine.Speed);
         Assert.Equal(300, playback.SubtitleDelayMs);

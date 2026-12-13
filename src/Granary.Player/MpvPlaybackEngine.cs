@@ -394,9 +394,15 @@ public sealed partial class MpvPlaybackEngine : IPlaybackEngine, ICompositionVid
     public void SetSubtitleLook(SubtitleAppearance look)
     {
         ArgumentNullException.ThrowIfNull(look);
-        foreach (var (name, value) in SubtitleOptions(look))
+        // With the brightness for the picture on screen, under the lock a change of either holds.
+        lock (_hdrGate)
         {
-            SetGlobal(name, value);
+            _look = look;
+            _colourPercent = _brightness.For(Range);
+            foreach (var (name, value) in SubtitleOptions(look, _colourPercent))
+            {
+                SetGlobal(name, value);
+            }
         }
         lock (_gate)
         {
@@ -416,8 +422,10 @@ public sealed partial class MpvPlaybackEngine : IPlaybackEngine, ICompositionVid
 
     // The clients' look in libass terms (Android's caption style, Apple's render style): sizes are scaled pixels at a
     // window height of 720 where the clients count at 1080 lines; shadow and outline take the outline colour; a box
-    // gets an eighth of the text size as its margin, as Android pads it.
-    internal static IEnumerable<(string Name, string Value)> SubtitleOptions(SubtitleAppearance look)
+    // gets an eighth of the text size as its margin, as Android pads it. Below 100, brightness scales the red, green and
+    // blue of every colour and keeps its alpha, as the clients dim a caption (Android's withSubtitleBrightness, the web's
+    // brightness() filter): darker, never more see-through.
+    internal static IEnumerable<(string Name, string Value)> SubtitleOptions(SubtitleAppearance look, int brightness = SubtitleBrightness.Max)
     {
         const double Scale = 720.0 / 1080;
         const double Outline = 1.65;
@@ -460,8 +468,14 @@ public sealed partial class MpvPlaybackEngine : IPlaybackEngine, ICompositionVid
         static string Number(double value) => value.ToString("0.##", CultureInfo.InvariantCulture);
 
         // #AARRGGBB, the alpha from a percentage.
-        static string Color(string rgb, int opacity) =>
-            "#" + ((int)Math.Round(Math.Clamp(opacity, 0, 100) * 255 / 100.0)).ToString("X2", CultureInfo.InvariantCulture) + rgb.TrimStart('#').ToUpperInvariant();
+        string Color(string rgb, int opacity) =>
+            "#" + ((int)Math.Round(Math.Clamp(opacity, 0, 100) * 255 / 100.0)).ToString("X2", CultureInfo.InvariantCulture) + Dimmed(rgb.TrimStart('#'));
+
+        string Dimmed(string rgb) => brightness < SubtitleBrightness.Max
+            && int.TryParse(rgb, NumberStyles.HexNumber, CultureInfo.InvariantCulture, out int colour) && rgb.Length == 6
+                ? string.Concat(new[] { colour >> 16, colour >> 8, colour }.Select(part =>
+                    ((int)Math.Round((part & 0xFF) * Math.Max(brightness, 0) / 100.0, MidpointRounding.AwayFromZero)).ToString("X2", CultureInfo.InvariantCulture)))
+                : rgb.ToUpperInvariant();
     }
 
     // sub-pos counts in percent of the picture's height from the top, 100 being the usual bottom place. Lower third

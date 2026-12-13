@@ -124,7 +124,25 @@ monitor's peak. Everything else plays exactly as before.
   support on the driver, a failed `ResizeBuffers`). Both options then go back to `auto`, the log says so, and the title
   plays in SDR, until the monitor or the title changes. Nothing drawn yet, or paused, is looked at again after 3 s.
 - **Subtitles on an HDR title** are drawn at mpv's reference white (203 nits), not at Windows' SDR white level, because
-  mpv cannot read it without a window.
+  mpv cannot read it without a window. Image subtitles (PGS, VobSub, DVB) are drawn at mpv's `image-subs-hdr-peak`
+  instead, 1000 nits unless the viewer's mpv.conf says otherwise.
+- **Subtitle brightness** (`playback.subtitle_brightness`, `SubtitleBrightness`; docs/api-contract.md 6.6): a percentage
+  for SDR, for HDR and for Dolby Vision, and the engine dims by the one of the range that goes out
+  (`IPlaybackEngine.SubtitleRange`): HDR while HDR output is on, SDR otherwise, also for an HDR title tone-mapped onto an
+  SDR monitor. The output is never Dolby Vision: mpv maps such a title to PQ and it goes out as HDR10, so the HDR value
+  applies to it, as Silo's Android client picks the range its display shows; the Dolby Vision value is kept for the
+  profile's other devices. What is dimmed, and how (`MpvPlaybackEngine.SubtitleBrightness.cs`):
+  - **Text subtitles** (those Granary styles): the red, green and blue of the look's colours are scaled and their alpha
+    kept (`SubtitleOptions`), as the clients dim a caption, in SDR and HDR alike.
+  - **Image subtitles**, only while HDR goes out: `image-subs-hdr-peak`, the level in nits mpv draws their white at on an
+    HDR title (mpv's `DOCS/man/options.rst`; `video/out/gpu_next/video.c`, `bgra_overlay_color`), is lowered from where
+    that white shows (mpv's level, or the monitor's peak below it) by the percentage to the power of 2.2, which is what
+    scaling a colour's encoded values does to its light (`HdrOutput.ImageSubtitlePeak`): 50 % of 1000 nits is 218 nits.
+    At 100 %, when HDR output ends and for a new mpv, mpv's own level is back. An mpv.conf that sets the option keeps it.
+    On an SDR picture mpv has no brightness for image subtitles, so the SDR value leaves them as they are.
+  - **Styled ASS** keeps its own colours, as it keeps its own look, and subtitles the server burns into the picture
+    cannot be dimmed here at all.
+  A server without the setting leaves everything at 100 %: no option is touched.
 - **Tests** (`MpvHdrOutputTests`) play libavfilter's test picture tagged PQ/BT.2020 (`av://lavfi:testsrc2,…,setparams=…`)
   with the real libmpv. One test renders into mpv's real composition swap chain, which is shown nowhere: it becomes
   `R10G10B10A2` with a PQ target and goes back when the monitor leaves HDR. On an adapter whose swap chain refuses PQ, the

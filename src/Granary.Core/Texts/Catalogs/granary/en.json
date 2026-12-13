@@ -679,6 +679,8 @@
   "@granary.player.addSubtitles.fileUnreadable": { "description": "The player's Add Subtitles dialog: the chosen or dropped file could not be opened." },
   "granary.player.addSubtitles.resultName": "{hearingImpaired, select, yes {Score {score}, {release}, hearing impaired, {downloads} downloads, {provider}} other {Score {score}, {release}, {downloads} downloads, {provider}}}",
   "@granary.player.addSubtitles.resultName": { "description": "The player's Add Subtitles dialog: what a screen reader says for a search result. {score}: its match score, such as 87; {release}: the release's name; {downloads}: how often it was downloaded, as a written number; {provider}: the site it comes from. hearingImpaired is yes for subtitles for the hearing impaired." },
+  "granary.player.appearance.brightnessNote": "Dims text subtitles. PGS and other image subtitles dim only while the picture plays in HDR, and ASS subtitles keep their own brightness.",
+  "@granary.player.appearance.brightnessNote": { "description": "The player's Subtitle appearance panel: under Brightness, which subtitles the three percentages dim. Granary's player cannot dim every kind the web's can, so the web's line (web.settings.subtitlePanel.brightnessDescription) does not fit. PGS, ASS and HDR are names and stay as they are." },
   "granary.player.appearance.resetFailed": "Couldn't reset the look. Try again.",
   "@granary.player.appearance.resetFailed": { "description": "The player's Subtitle appearance panel: Use fallback style could not be saved." },
   "granary.player.appearance.saveFailed": "Couldn't save. The next change tries again.",

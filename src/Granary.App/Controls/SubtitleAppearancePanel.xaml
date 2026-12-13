@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
     The web player's Subtitle appearance panel (SubtitleAppearancePanelView): a 640 px glass card on a dark backdrop with
-    a live preview, then Text, Background and Position; "Use fallback style" and the autosave note at the bottom. A
-    click beside the card, ✕ or Esc closes it; Tab stays inside.
+    a live preview, then Brightness (on a server that has the setting: the range that plays, and a percentage each for
+    SDR, HDR and Dolby Vision), Text, Background and Position; "Use fallback style" and the autosave note at the bottom.
+    A click beside the card, ✕ or Esc closes it; Tab stays inside.
 -->
 <UserControl
     x:Class="Granary.App.Controls.SubtitleAppearancePanel"
@@ -116,11 +117,48 @@
                     </Button>
                 </Grid>
 
-                <controls:SubtitlePreview Grid.Row="1" Margin="20,20,20,0" IsCompact="True" Appearance="{x:Bind ViewModel.Look.Appearance, Mode=OneWay}" />
+                <controls:SubtitlePreview Grid.Row="1" Margin="20,20,20,0" IsCompact="True" Appearance="{x:Bind ViewModel.Look.Appearance, Mode=OneWay}"
+                                          Brightness="{x:Bind ViewModel.PlayingBrightness, Mode=OneWay}" />
 
                 <ScrollViewer x:Name="Body" Grid.Row="2" Padding="20" HorizontalScrollMode="Disabled" HorizontalScrollBarVisibility="Disabled"
                               VerticalScrollBarVisibility="Auto">
                     <StackPanel Spacing="12">
+                        <!-- Brightness, the web's first section: the range that plays in a pill, what is dimmed, a percentage a range. -->
+                        <StackPanel Visibility="{x:Bind ViewModel.HasBrightness, Mode=OneWay}">
+                            <TextBlock Text="{x:Bind BrightnessHeading}" Style="{StaticResource SectionLabelStyle}" AutomationProperties.Name="{x:Bind t:AppText.Get('web.settings.subtitlePanel.brightness')}"
+                                       AutomationProperties.HeadingLevel="Level2" />
+                            <Border HorizontalAlignment="Left" Margin="0,0,0,12" Padding="10,4" CornerRadius="12" Background="#1AFFFFFF">
+                                <TextBlock Text="{x:Bind ViewModel.PlayingRangeText, Mode=OneWay}" FontSize="12" Foreground="White" AutomationProperties.LiveSetting="Polite" />
+                            </Border>
+                            <TextBlock Text="{x:Bind t:AppText.Get('granary.player.appearance.brightnessNote')}" Margin="0,0,0,12" FontSize="13" Foreground="#A6FFFFFF"
+                                       TextWrapping="Wrap" />
+                            <StackPanel Style="{StaticResource RowStyle}">
+                                <TextBlock Text="{x:Bind t:AppText.Get('web.settings.subtitlePanel.brightnessSdr')}" Style="{StaticResource RowLabelStyle}" />
+                                <StackPanel Orientation="Horizontal" Spacing="6">
+                                    <NumberBox Style="{StaticResource PercentBoxStyle}" Loaded="OnPercentBoxLoaded" Minimum="10" Value="{x:Bind ViewModel.SdrBrightness, Mode=TwoWay}"
+                                               AutomationProperties.Name="{x:Bind t:AppText.Get('web.settings.subtitlePanel.brightnessSdr')}" />
+                                    <TextBlock Text="{x:Bind t:AppText.Get('web.settings.subtitleAppearance.percentSign')}" FontSize="13" Foreground="#99FFFFFF" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </StackPanel>
+                            <StackPanel Style="{StaticResource RowStyle}">
+                                <TextBlock Text="{x:Bind t:AppText.Get('web.settings.subtitlePanel.brightnessHdr')}" Style="{StaticResource RowLabelStyle}" />
+                                <StackPanel Orientation="Horizontal" Spacing="6">
+                                    <NumberBox Style="{StaticResource PercentBoxStyle}" Loaded="OnPercentBoxLoaded" Minimum="10" Value="{x:Bind ViewModel.HdrBrightness, Mode=TwoWay}"
+                                               AutomationProperties.Name="{x:Bind t:AppText.Get('web.settings.subtitlePanel.brightnessHdr')}" />
+                                    <TextBlock Text="{x:Bind t:AppText.Get('web.settings.subtitleAppearance.percentSign')}" FontSize="13" Foreground="#99FFFFFF" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </StackPanel>
+                            <StackPanel Style="{StaticResource RowStyle}">
+                                <TextBlock Text="{x:Bind t:AppText.Get('web.settings.subtitlePanel.brightnessDolbyVision')}" Style="{StaticResource RowLabelStyle}" />
+                                <StackPanel Orientation="Horizontal" Spacing="6">
+                                    <NumberBox Style="{StaticResource PercentBoxStyle}" Loaded="OnPercentBoxLoaded" Minimum="10" Value="{x:Bind ViewModel.DolbyVisionBrightness, Mode=TwoWay}"
+                                               AutomationProperties.Name="{x:Bind t:AppText.Get('web.settings.subtitlePanel.brightnessDolbyVision')}" />
+                                    <TextBlock Text="{x:Bind t:AppText.Get('web.settings.subtitleAppearance.percentSign')}" FontSize="13" Foreground="#99FFFFFF" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </StackPanel>
+                            <Border Height="1" Margin="0,12,0,12" Background="#0FFFFFFF" />
+                        </StackPanel>
+
                         <StackPanel>
                             <TextBlock Text="{x:Bind TextHeading}" Style="{StaticResource SectionLabelStyle}" AutomationProperties.Name="{x:Bind t:AppText.Get('web.settings.subtitlePanel.text')}" AutomationProperties.HeadingLevel="Level2" />
                             <StackPanel Style="{StaticResource RowStyle}">

@@ -161,6 +161,26 @@ public sealed class MpvPlaybackEngineTests : IDisposable
     }
 
     [Fact]
+    public void ADimmedLook_HasDarkerColours_AtTheSameOpacity()
+    {
+        var look = SubtitleAppearance.Default with
+        {
+            FontColor = "#ffcc00", TextOpacity = 50, Background = SubtitleBackground.Box, BackgroundColor = "#404040", BackgroundOpacity = 60,
+            TextOutlineColor = "#0a0a0a",
+        };
+
+        var dimmed = MpvPlaybackEngine.SubtitleOptions(look, 50).ToDictionary(o => o.Name, o => o.Value);
+
+        // Red, green and blue at half; the alpha as it was, so the box is no more see-through than before.
+        Assert.Equal(("#80806600", "#99202020", "#FF050505"), (dimmed["sub-color"], dimmed["sub-back-color"], dimmed["sub-outline-color"]));
+        // Nothing but the colours follows the brightness, and full brightness leaves those as they are.
+        var full = MpvPlaybackEngine.SubtitleOptions(look).ToDictionary(o => o.Name, o => o.Value);
+        Assert.Equal(full, MpvPlaybackEngine.SubtitleOptions(look, 100).ToDictionary(o => o.Name, o => o.Value));
+        Assert.Equal(["sub-back-color", "sub-color", "sub-outline-color"], dimmed.Where(o => full[o.Key] != o.Value).Select(o => o.Key).Order());
+        Assert.Equal("#80FFCC00", full["sub-color"]);
+    }
+
+    [Fact]
     public async Task AnAudioSwitch_TakesOnlyAStreamTheFileHas()
     {
         using var engine = CreateEngine();

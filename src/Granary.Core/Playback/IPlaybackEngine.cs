@@ -195,6 +195,19 @@ public interface IPlaybackEngine : IDisposable
     void SetSubtitleLook(SubtitleAppearance look);
 
     /// <summary>
+    /// Dims subtitles from now on to the percentage <paramref name="brightness"/> has for the dynamic range the picture
+    /// goes out in (<see cref="SubtitleRange"/>), and again whenever that range changes: text subtitles in every range,
+    /// image subtitles while the picture goes out in HDR. Styled ASS keeps its own colours.
+    /// </summary>
+    void SetSubtitleBrightness(SubtitleBrightness brightness);
+
+    /// <summary>
+    /// The dynamic range the picture goes out in now, which picks the subtitle brightness: HDR while the engine outputs
+    /// HDR, SDR otherwise.
+    /// </summary>
+    SubtitleDynamicRange SubtitleRange { get; }
+
+    /// <summary>
     /// Raises subtitles at the bottom by <paramref name="fraction"/> of the picture's height, 0 to 0.5, so they clear
     /// controls drawn over it; 0 puts them back.
     /// </summary>

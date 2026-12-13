@@ -106,7 +106,7 @@ public sealed partial class MpvPlaybackEngine
     {
         var all = _core.Concat(MpvOwnOptions.Guarded(_options.VideoOutput)).ToList();
         var names = all.Select(o => o.Key).Append(MpvOwnOptions.OperationMode).Concat(MpvOwnOptions.Refused.Keys).Concat(MpvReadAhead.Names)
-            .Concat(HdrOutput.Names)
+            .Concat(HdrOutput.Names).Append(ImagePeakOption)
             .ToHashSet();
         MpvConfigScan scan;
         try
@@ -195,6 +195,7 @@ public sealed partial class MpvPlaybackEngine
         _perFile = [];
         _fileReadAhead = NoReadAhead;
         _fileHdr = NoHdrOptions;
+        _fileImagePeak = false;
         _setBacks = [];
         _mpv = new MpvClient(_logger);
         _mpv.PropertyChanged += OnPropertyChanged;

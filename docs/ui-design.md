@@ -2521,14 +2521,21 @@ for the window that the app, the player and a trailer share; `AppWindow`'s full-
   the dialog and shows as the viewer's pick once a new plan lists it; the stream reloads where the viewer is.
 - **Subtitle appearance** (`SubtitleAppearancePanel`, the web's `SubtitleAppearancePanelView`): a 640 px glass card
   (`#111114` at 95 %, radius 16, white 10 % edge) on black 70 %; "CAPTIONS" over "Subtitle appearance" and a round
-  ✕; a 112 px preview strip ("The quick brown fox / jumps over the lazy dog." at the web player's cue sizes); TEXT
+  ✕; a 112 px preview strip ("The quick brown fox / jumps over the lazy dog." at the web player's cue sizes); BRIGHTNESS
+  first, on a server that has `playback.subtitle_brightness` (the range that goes out in a pill, "Playing in HDR";
+  Granary's own line on what is dimmed, since its player cannot dim every kind the web's does: "Dims text subtitles. PGS
+  and other image subtitles dim only while the picture plays in HDR, and ASS subtitles keep their own brightness."; then
+  SDR, HDR and Dolby Vision, each a percentage from 10 to 100, and the preview dimmed to the one that plays); TEXT
   (Size, Font as pills, the chosen one white; Color swatches; Opacity in %; Outline), BACKGROUND (Style pills; Opacity
   and Color for a box), POSITION (Vertical), scrolling past 52 % of the window. Each Opacity is the web's PercentField:
   a 56 px number box with its number at the right, on white 6 % with a faint edge, and "%" beside it. At the bottom
   "↺ Use fallback style"
   and "CHANGES SAVED AUTOMATICALLY" (or what went wrong). A change shows at once and is saved as the profile's
   `playback.subtitle_appearance`, the latest only while a save is on its way, clearing this device's look as the web
-  does; fallback clears both and shows the server's default.
+  does; fallback clears both and shows the server's default. A brightness dims at once too and is saved whole where it
+  came from: this device's own value when it has one, so the device's other ranges stay, else the profile's; fallback
+  clears it with the look. A number outside 10 to 100 is brought inside, and an emptied box gets its number back. The
+  brightness is in the player only; the Language & Subtitles settings page has none yet.
 - **Edit markers** (`MarkerEditPanel`, `MarkerEditorViewModel`, the web's `MarkerEditPanel` and `useMarkerEditor`): a tag
   button left of Playback info for an account with `marker_edit`, or an admin acting on the primary profile (or with
   none selected), white with the amber dot while the panel is open. The panel: 352 px, bottom left above the controls
