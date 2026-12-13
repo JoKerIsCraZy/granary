@@ -30,18 +30,30 @@ public sealed class ProfileItemViewModelTests
         Assert.Null(ProfileItemViewModel.ResolveAvatarUrl(avatarUrl, PrefixedBase));
     }
 
-    // Only a preset the server offers may be drawn as SVG, from where Silo's clients draw it: the server's own drawings on its
-    // origin, or DiceBear's over https from api.dicebear.com, as the web and the Apple app show them. Not an upload, and not a
+    // A preset is the server's own picture: one from any other place is not fetched at all, and the profile shows its
+    // initials, as in Silo's apps. An older server's generated presets came from a third-party service; Granary asks only the
+    // Silo server. An upload may lie elsewhere (presigned storage) and still shows.
+    [Theory]
+    [InlineData("https://api.dicebear.com/9.x/thumbs/svg?seed=Elena&size=128")]
+    [InlineData("https://cdn.example/avatar-1.svg")]
+    [InlineData("http://nas.example/silo/profile-avatars/avatar-1.svg")]
+    [InlineData("https://nas.example:8443/profile-avatars/avatar-1.svg")]
+    public void APresetFromAnywhereButTheServer_IsNotFetched(string avatarUrl)
+    {
+        var preset = ProfileItemViewModel.From(new Profile("7", "Elena", true, false, false, "preset:x", "preset", avatarUrl, "en", "en", "auto"), PrefixedBase);
+        var upload = ProfileItemViewModel.From(new Profile("7", "Elena", true, false, false, null!, "upload", avatarUrl, "en", "en", "auto"), PrefixedBase);
+
+        Assert.Null(preset.Avatar);
+        Assert.False(preset.AvatarIsServerPreset);
+        Assert.Equal(new Uri(avatarUrl), upload.Avatar?.Url);
+    }
+
+    // Only a preset the server offers may be drawn as SVG, and only from the server's own origin. Not an upload, and not a
     // preset from any other host.
     [Theory]
     [InlineData("preset", "/profile-avatars/avatar-1.svg", true)]
     [InlineData("preset", "https://nas.example/silo/profile-avatars/avatar-2.svg", true)]
-    [InlineData("preset", "https://api.dicebear.com/9.x/thumbs/svg?seed=Elena&size=128", true)]
-    [InlineData("preset", "https://API.DiceBear.com/9.x/adventurer/svg?seed=elena", true)]
-    [InlineData("preset", "http://api.dicebear.com/9.x/thumbs/svg?seed=Elena", false)]
-    [InlineData("preset", "https://api.dicebear.com:8443/9.x/thumbs/svg?seed=Elena", false)]
-    [InlineData("preset", "https://api.dicebear.com.example/9.x/thumbs/svg?seed=Elena", false)]
-    [InlineData("preset", "https://dicebear.com/9.x/thumbs/svg?seed=Elena", false)]
+    [InlineData("preset", "https://api.dicebear.com/9.x/thumbs/svg?seed=Elena&size=128", false)]
     [InlineData("preset", "https://cdn.example/avatar-1.svg", false)]
     [InlineData("preset", "http://nas.example/silo/profile-avatars/avatar-1.svg", false)]
     [InlineData("preset", "https://nas.example:8443/profile-avatars/avatar-1.svg", false)]

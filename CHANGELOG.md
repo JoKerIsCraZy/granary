@@ -15,6 +15,12 @@ release's section is what its update says it changes (docs/release.md).
 - **Profile pictures:** the profile editor offers Silo's farm avatars by category, where your Silo server has them. They
   replace the generated pictures, which a newer server no longer keeps.
 - **Wording** follows Silo's newer web texts: Report an issue says who can see a report.
+- **Profile pictures** that an older Silo server generated through a third-party service are no longer fetched: such a
+  profile shows its initials.
+
+### Fixed
+
+- **Settings → Title Pages:** the note under "Apply to all devices" is no longer cut off in a narrow window.
 
 ## [0.6.4] - 2026-12-09
 

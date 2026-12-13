@@ -39,29 +39,30 @@ public sealed record ProfileItemViewModel(string Id, string Name, Uri? AvatarUrl
     public static ProfileItemViewModel From(Profile profile, Uri serverBase)
     {
         var avatarUrl = ResolveAvatarUrl(profile.AvatarUrl, serverBase);
+        bool isPreset = string.Equals(profile.AvatarSource, PresetSource, StringComparison.Ordinal);
+        // A preset is the server's own picture. One whose address lies anywhere else is not fetched: an older server's
+        // generated presets (dicebear:) came from a third-party service. Such a profile shows its initials, as it does in
+        // Silo's apps. An upload may lie elsewhere (presigned storage) and still shows.
+        if (isPreset && avatarUrl is not null && !IsPresetHost(avatarUrl, serverBase))
+        {
+            avatarUrl = null;
+        }
         return new(profile.Id, profile.Name, avatarUrl, profile.HasPin, profile.IsPrimary, profile.IsChild)
         {
-            AvatarIsServerPreset = string.Equals(profile.AvatarSource, PresetSource, StringComparison.Ordinal)
-                && avatarUrl is not null && IsPresetHost(avatarUrl, serverBase),
+            AvatarIsServerPreset = isPreset && avatarUrl is not null,
         };
     }
 
     /// <summary>
-    /// Where a preset picture may be drawn from: the server's own origin (<c>/profile-avatars/farm-&lt;id&gt;.png</c>; an
-    /// older server's <c>/profile-avatars/&lt;id&gt;.svg</c>), or DiceBear's API over https
-    /// (<c>https://api.dicebear.com/9.x/&lt;style&gt;/svg?…</c>, an older server's <c>dicebear:</c> presets, which its web
-    /// draws as well). Any other host is not drawn as SVG.
+    /// Where a preset picture comes from: the server's own origin (<c>/profile-avatars/farm-&lt;id&gt;.png</c>; an older
+    /// server's <c>/profile-avatars/&lt;id&gt;.svg</c>). A preset from any other host is not fetched.
     /// </summary>
     public static bool IsPresetHost(Uri avatarUrl, Uri serverBase)
     {
         ArgumentNullException.ThrowIfNull(avatarUrl);
         ArgumentNullException.ThrowIfNull(serverBase);
-        return Uri.Compare(avatarUrl, serverBase, UriComponents.SchemeAndServer, UriFormat.Unescaped, StringComparison.OrdinalIgnoreCase) == 0
-            || Uri.Compare(avatarUrl, DiceBear, UriComponents.SchemeAndServer, UriFormat.Unescaped, StringComparison.OrdinalIgnoreCase) == 0;
+        return Uri.Compare(avatarUrl, serverBase, UriComponents.SchemeAndServer, UriFormat.Unescaped, StringComparison.OrdinalIgnoreCase) == 0;
     }
-
-    // The host of an older server's dicebear: presets (internal/api/handlers/profile_avatars.go, diceBearAvatarURL).
-    private static readonly Uri DiceBear = new("https://api.dicebear.com/");
 
     /// <summary>Makes <c>avatar_url</c> absolute like every other image member (<see cref="ArtworkUrl.Resolve"/>).</summary>
     internal static Uri? ResolveAvatarUrl(string? avatarUrl, Uri serverBase) => ArtworkUrl.Resolve(serverBase, avatarUrl);
