@@ -54,8 +54,9 @@ public sealed record CalendarWeekDay(DateOnly Date, CalendarDayTime When, IReadO
 
 /// <summary>
 /// A card of the week grid: the poster's middle as a 16:9 still with the air time and the badge on it, the series' or
-/// movie's title and "S3 · E4" under it; its day's only card shows the whole poster. A series' episodes in a row on a day
-/// share one card, "S3 · E4 – E5". It opens the series, or the movie itself.
+/// movie's title and "S3 · E4" under it. A day's only card shows the whole poster instead, where its column is high
+/// enough for it (<see cref="IsAlone"/>). A series' episodes in a row on a day share one card, "S3 · E4 – E5". It opens
+/// the series, or the movie itself.
 /// </summary>
 /// <param name="OpenCommand">Takes the airing.</param>
 public sealed record CalendarAiring(string Id, string Title, ICommand OpenCommand)
@@ -73,7 +74,10 @@ public sealed record CalendarAiring(string Id, string Title, ICommand OpenComman
 
     public bool IsWatched { get; init; }
 
-    /// <summary>Its day's only card: the day's column has the room to show its whole poster.</summary>
+    /// <summary>
+    /// Its day's only card. The week grid shows such a card's whole poster where the day's column is high enough for it,
+    /// and the 16:9 still otherwise; the narrow list always shows the still.
+    /// </summary>
     public bool IsAlone { get; init; }
 
     /// <summary>The airing's poster: the calendar carries no still or backdrop.</summary>
