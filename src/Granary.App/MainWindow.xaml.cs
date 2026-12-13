@@ -331,6 +331,23 @@ public sealed partial class MainWindow : Window
         return null;
     }
 
+#if DEBUG
+    // A developer's quiet start (--no-activate): the window is never activated by itself.
+    private bool _startsQuietly;
+
+    /// <summary>
+    /// Readies the window for a start without activation (<c>--no-activate</c>). It binds the x:Bind markup now, which a
+    /// window does when it is first activated: one that never is would show its sidebar without its labels. And the start
+    /// leaves the focus alone: placed on the first page, it brought the window forward. A page that takes the focus by
+    /// itself as it opens (Add server focuses its first box) still does, and comes forward.
+    /// </summary>
+    internal void StartQuietly()
+    {
+        _startsQuietly = true;
+        Bindings.Update();
+    }
+#endif
+
     /// <summary>
     /// Plays the mark's intro over the window until the shell has <paramref name="started"/> and its first page has what it
     /// shows; a longer wait runs the loading loop meanwhile, and <see cref="StartupLimit"/> ends it in any case. Then the
@@ -356,7 +373,12 @@ public sealed partial class MainWindow : Window
             _logger.LogWarning(ex, "The start screen ended early");
         }
         HideSplash();
-        PlaceStartFocus(input);
+#if DEBUG
+        if (!_startsQuietly)
+#endif
+        {
+            PlaceStartFocus(input);
+        }
         // Updates are looked for once the app shows, so the first page's requests go first.
         await Updates.RunAsync(_updatesRun.Token);
     }
