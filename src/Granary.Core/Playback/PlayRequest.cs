@@ -33,7 +33,7 @@ public sealed record PlayRequest
     public bool SuppressesResumeRewind { get; private init; }
 
     /// <summary>
-    /// Where another device left the title, in its own seconds (<see cref="At"/>): the start goes there instead of the
+    /// Where another device left the title or a download broke off, in its own seconds (<see cref="At"/>): the start goes there instead of the
     /// profile's saved point, unrewound. Null for every other way in.
     /// </summary>
     public double? StartSeconds { get; private init; }
@@ -86,8 +86,8 @@ public sealed record PlayRequest
     }
 
     /// <summary>
-    /// Plays <paramref name="contentId"/> from <paramref name="startSeconds"/> of its own time, where another device (Silo's
-    /// phone app) left it: whatever the profile's saved point and this PC's Rewind on resume. A position past the title's
+    /// Plays <paramref name="contentId"/> from <paramref name="startSeconds"/> of its own time, for a phone handoff
+    /// or a download retry: whatever the profile's saved point and this PC's Rewind on resume. A position past the title's
     /// end starts as a resume would.
     /// </summary>
     /// <exception cref="ArgumentOutOfRangeException"><paramref name="startSeconds"/> is not a finite number of at least 0.</exception>

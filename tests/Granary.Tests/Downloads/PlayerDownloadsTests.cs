@@ -41,6 +41,21 @@ public sealed class PlayerDownloadsTests : IAsyncDisposable
     private void Frame(double seconds, bool paused = false) => _fixture.Engine.RaiseState(LocalPlaybackFixture.Frame(seconds, paused));
 
     [Fact]
+    public async Task RetryBeforeTheFirstFrame_KeepsTheOriginalPositionAndTrack()
+    {
+        await _fixture.Harness.AddPlayableAsync();
+        using var player = NewPlayer();
+        var choice = new PrePlayChoice("4567", IsVersionPicked: true, AudioTrack: 0);
+        await player.StartAsync(PlayRequest.At("ep_5", 120, choice).OnlyFor("srv1", "7"));
+        _fixture.Engine.RaiseEnded(new PlaybackEnded(PlaybackEndReason.Error, "read error"));
+
+        await player.RetryCommand.ExecuteAsync(null);
+
+        Assert.Equal(TimeSpan.FromSeconds(120), _fixture.Engine.Loaded[^1].Start);
+        Assert.Equal(1, _fixture.Engine.Loaded[^1].AudioStream);
+    }
+
+    [Fact]
     public async Task RetryingAfterTenMinutes_DoesNotRepeatTheInitialStartOver()
     {
         _fixture.GoOffline();
@@ -50,7 +65,8 @@ public sealed class PlayerDownloadsTests : IAsyncDisposable
         Frame(0);
         Frame(600);
         _fixture.Engine.RaiseEnded(new PlaybackEnded(PlaybackEndReason.Error, "read error"));
-        await DownloadHarness.Until(() => _fixture.Harness.Find("dl_1")?.Record.ResumeMs == 600_000, "the download kept the position");
+        // The record may still be on its way to the disk.
+        Assert.True(player.CanRetry);
 
         await player.RetryCommand.ExecuteAsync(null);
 

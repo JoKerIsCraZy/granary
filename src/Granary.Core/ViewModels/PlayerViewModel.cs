@@ -482,7 +482,18 @@ public sealed partial class PlayerViewModel : ObservableObject, IDisposable
         _seekTarget is { } target && Environment.TickCount64 - _seekTargetAt < SeekTargetMilliseconds ? target : null;
 
     [RelayCommand(CanExecute = nameof(CanRetry))]
-    private Task RetryAsync() => _request is { } request ? StartAsync(request) : Task.CompletedTask;
+    private Task RetryAsync()
+    {
+        if (_request is not { } request)
+        {
+            return Task.CompletedTask;
+        }
+        if (_playback is global::Granary.Core.Downloads.LocalPlayback { RetryPosition: { } position } && request.ContentId is { } id)
+        {
+            request = PlayRequest.At(id, position, request.Choice).BoundAs(request);
+        }
+        return StartAsync(request);
+    }
 
     /// <summary>Stops playback and leaves the player (Exit, Esc outside full screen, the end of a movie), full or minimized.</summary>
     [RelayCommand]

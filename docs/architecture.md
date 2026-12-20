@@ -2692,7 +2692,9 @@ device.
   but `/sync/progress` names no file, so a position in the credits goes to the queue as the title's whole length, which
   the server stores as watched, while the download keeps 0 (silo-apple 82b9bfab, silo-android 137fca310); below the
   credits the real position goes. A file that breaks off in the credits keeps its real position, in the queue too, so
-  Retry goes on from there. Once the file ends or breaks off, a later stop or timer tick records nothing.
+  Retry goes on from there. It carries the position straight from the player, even after Start over, along with the
+  original file and track choices and any phone binding. Before the first frame it repeats the original request.
+  Once the file ends or breaks off, a later stop or timer tick records nothing.
   Whether it is watched (`DownloadRecord.IsWatched`) is another matter, since that mark is what
   gets a download suggested for deletion: it is set only by a play that reached the title's end or its end credits, or
   by the server, whose threshold an admin sets (`playback.watched_threshold`), when its progress is read back:
