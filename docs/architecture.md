@@ -2592,8 +2592,9 @@ while the server answers.
   the watch detail came, else this PC's own (`DownloadRecord.ResumeMs`). This PC's own also holds while it has a position
   of the title the server has not answered for (`OfflineProgressQueue.HasUnsent`): that one is the newer, whatever the
   server still says. If the position was sent during the read, the player asks once more within the same three seconds,
-  as Android does. Without a fresh answer it uses the local position. A saved point within 5 s of the end starts over (the Apple app's `resolvedResumePosition`). This PC's Rewind on resume applies as for a stream (`ResumeRewind`; not to a
-  change of episode), though neither app rewinds a local play: the setting is the viewer's for every resume on this PC.
+  following Android's `tryLocalPlayback`. Without a fresh answer it uses the local position. A saved point within 5 s
+  of the end starts over (the Apple app's `resolvedResumePosition`). This PC's Rewind on resume applies as for a stream
+  (`ResumeRewind`, except on a change of episode), though neither mobile app rewinds a local play.
 - **Audio.** The file holds every track. It starts with the title page's pick where that names a track of this file (the
   same ordinal for the same file, else the first track of that language, for a copy the server prepared with fewer
   tracks), else with the manifest's `selected_audio_track_index`. A pick in the player switches in the file
