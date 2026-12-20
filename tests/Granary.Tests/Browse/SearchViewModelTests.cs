@@ -33,6 +33,62 @@ public sealed class SearchViewModelTests
     private static string? Read(HttpRequestMessage request, string name) => new BrowseRequest(request.Method, request.RequestUri!, null).Query(name);
 
     [Fact]
+    public async Task TypingNewText_DoesNotPageThePreviousResultsDuringTheDelay()
+    {
+        _silo.Map(CatalogPath, request => BrowseFakeSilo.Json(Read(request, "cursor") is null
+            ? Page("c1", Item("for-" + Read(request, "q"))) : Page(null, Item("next"))));
+        var search = Create();
+        await search.ActivateAsync("heat");
+
+        search.Query = "alien";
+        await search.LoadMoreCommand.ExecuteAsync(null);
+
+        Assert.Single(_silo.To(CatalogPath));
+        Assert.Equal("for-heat", Assert.Single(search.Cards).Id);
+        _time.Advance(SearchViewModel.DebounceDelay);
+        await search.Searching;
+        Assert.Equal("for-alien", Assert.Single(search.Cards).Id);
+    }
+
+    [Fact]
+    public async Task AnExpiredCursor_CanRestartWithNoTitles()
+    {
+        int pages = 0;
+        _silo.Map(PeoplePath, People());
+        _silo.Map(CatalogPath, request => Read(request, "cursor") is not null
+            ? BrowseFakeSilo.Problem(400, ProblemCodes.InvalidCursor)
+            : BrowseFakeSilo.Json(++pages == 1 ? Page("c1", Item("old")) : Page(null)));
+        var search = Create();
+        await search.ActivateAsync("heat");
+
+        await search.LoadMoreCommand.ExecuteAsync(null);
+
+        Assert.Empty(search.Cards);
+        Assert.Empty(search.BestCards);
+        Assert.False(search.ShowsAllResults);
+        Assert.True(search.ShowsNothingFound);
+    }
+
+    [Fact]
+    public async Task ANewFirstPageAfterAnExpiredCursor_AlsoReplacesTheOverview()
+    {
+        int pages = 0;
+        _silo.Map(CatalogPath, request => Read(request, "cursor") is not null
+            ? BrowseFakeSilo.Problem(400, ProblemCodes.InvalidCursor)
+            : BrowseFakeSilo.Json(++pages == 1 ? Page("c1", Item("old")) : Page(null, Item("new"))));
+        var search = Create();
+        await search.ActivateAsync("heat");
+        search.ShowLibraryCommand.Execute(null);
+
+        await search.LoadMoreCommand.ExecuteAsync(null);
+        search.ShowViewCommand.Execute(SearchView.Overview);
+
+        Assert.Equal("new", Assert.Single(search.Cards).Id);
+        Assert.Equal("new", Assert.Single(search.BestCards).Id);
+        Assert.False(search.ShowsAllResults);
+    }
+
+    [Fact]
     public async Task Typing_SearchesOncePausedFor300Milliseconds()
     {
         var search = Create();
@@ -241,6 +297,7 @@ public sealed class SearchViewModelTests
         Assert.Equal(2, requests.Count);
         Assert.Equal(requests[0].Query("poster_width"), requests[1].Query("poster_width"));
         Assert.Equal(["m1", "m2"], search.Cards.Select(c => c.Id));
+        Assert.Equal("m1", Assert.Single(search.BestCards).Id);
     }
 
     [Theory]

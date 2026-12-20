@@ -23,6 +23,46 @@ public sealed class LocalPlaybackProgressTests : IAsyncDisposable
     private DownloadRecord Record => _fixture.Harness.Find("dl_1")!.Record;
 
     [Fact]
+    public async Task ClosingAfterAReadErrorInTheCredits_KeepsThePointOfFailure()
+    {
+        _fixture.GoOffline();
+        var playback = await PlayingEpisodeAsync(2_400, ("credits", 2_000, 2_400));
+        Frame(2_050);
+        _fixture.Engine.RaiseEnded(new PlaybackEnded(PlaybackEndReason.Error, "read error"));
+        Assert.Equal(2_050_000L, Entry.PositionMs);
+
+        await playback.StopAsync();
+
+        Assert.Equal((2_050_000L, 2_050_000L, false), (Entry.PositionMs, Record.ResumeMs, Record.IsWatched));
+    }
+
+    [Theory]
+    [InlineData(600d, 600)]
+    [InlineData(450d, 450)]
+    [InlineData(null, 600)]
+    public async Task APositionSentDuringTheWatchRead_IsNotLostToAnOlderAnswer(double? latest, double expected)
+    {
+        var recorded = _fixture.Queue.Record(Scope7, "ep_5", 600_000, 7_200_000);
+        await _fixture.Harness.AddPlayableAsync(change: r => r with { ResumeMs = recorded.PositionMs, ResumeAt = recorded.UpdatedAt });
+        var old = ScriptedSilo.Json(HttpStatusCode.OK, LocalPlaybackFixture.Watch(90));
+        var current = latest is { } seconds
+            ? ScriptedSilo.Json(HttpStatusCode.OK, LocalPlaybackFixture.Watch(seconds))
+            : ScriptedSilo.NetworkError();
+        _fixture.Silo.On(HttpMethod.Get, LocalPlaybackFixture.WatchPath, async () =>
+        {
+            // The server has prepared the old answer. It takes this PC's position before that answer arrives.
+            await _fixture.Sync.FlushAsync(readBack: false, LocalPlaybackFixture.Token);
+            return await old();
+        }, current);
+
+        await _fixture.StartAsync();
+
+        Assert.Empty(_fixture.Queue.Entries(Scope7));
+        Assert.Equal(2, _fixture.Silo.SentTo(HttpMethod.Get, LocalPlaybackFixture.WatchPath).Count);
+        Assert.Equal(TimeSpan.FromSeconds(expected), Assert.Single(_fixture.Engine.Loaded).Start);
+    }
+
+    [Fact]
     public async Task ALocalPlay_RecordsEvery10s_AndAtTheStop()
     {
         // Nothing leaves the queue here: what was recorded stays to be looked at.

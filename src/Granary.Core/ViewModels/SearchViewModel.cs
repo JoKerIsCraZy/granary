@@ -56,6 +56,7 @@ public sealed partial class SearchViewModel : ObservableObject
     private CancellationTokenSource? _searchRun;
     private string? _scheduledText;
     private BrowseCardPager? _titles;
+    private CancellationTokenSource? _titlesRun;
     private (string Text, IReadOnlyList<SearchPerson> People)? _peopleFound;
     private (string Status, bool HasError) _resultsState = ("", false);
     private Task<CatalogSearchCapabilities?>? _capabilities;
@@ -558,6 +559,7 @@ public sealed partial class SearchViewModel : ObservableObject
     private void ShowResults(string text, BrowseCardPager? titles, IReadOnlyList<SearchPerson>? people, Exception? failure)
     {
         _titles = titles;
+        _titlesRun = _searchRun;
         _peopleFound = people is null ? null : (text, people);
         ResultsQuery = text;
         People = people ?? [];
@@ -625,16 +627,23 @@ public sealed partial class SearchViewModel : ObservableObject
     {
         var listing = _titles;
         var run = _searchRun;
-        if (listing is not { HasMore: true } || run is null || IsSearching)
+        // The previous results stay visible during the typing delay. Their cursor belongs to the old search.
+        if (listing is not { HasMore: true } || run is null || run != _titlesRun || IsSearching)
         {
             return;
         }
-        bool IsShown() => listing == _titles;
+        bool IsShown() => listing == _titles && run == _searchRun && !run.IsCancellationRequested;
         try
         {
-            await listing.LoadNextPageAsync(run.Token);
+            bool restarted = await listing.LoadNextPageAsync(run.Token);
             if (IsShown())
             {
+                if (restarted)
+                {
+                    // The overview is a snapshot of page one. Keep the other searches and replace that snapshot.
+                    ShowResults(ResultsQuery, listing, HasPeopleError ? null : People, failure: null);
+                    return;
+                }
                 HasError = false;
                 StatusText = "";
             }
@@ -659,6 +668,7 @@ public sealed partial class SearchViewModel : ObservableObject
     private void ShowNoSearch()
     {
         _titles = null;
+        _titlesRun = null;
         _isSearchingTitles = false;
         _libraryEmpty = false;
         Requests.Clear();

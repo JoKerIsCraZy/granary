@@ -132,7 +132,8 @@ monitor's peak. Everything else plays exactly as before.
   says it in every snapshot (`PlaybackSnapshot.SubtitleRange`), with one raised for each change, paused too, which is
   what the player's panel shows. The output is never Dolby Vision: mpv maps such a title to PQ and it goes out as HDR10, so the HDR value
   applies to it, as Silo's Android client picks the range its display shows; the Dolby Vision value is kept for the
-  profile's other devices. What is dimmed, and how (`MpvPlaybackEngine.SubtitleBrightness.cs`):
+  profile's other devices. Queued changes follow the profile across a title change. A late save cannot change
+  the new title's picture. What is dimmed, and how (`MpvPlaybackEngine.SubtitleBrightness.cs`):
   - **Text subtitles** (those Granary styles): the red, green and blue of the look's colours are scaled and their alpha
     kept (`SubtitleOptions`), as the clients dim a caption, in SDR and HDR alike.
   - **Image subtitles**, only while HDR goes out: `image-subs-hdr-peak`, the level in nits mpv draws their white at on an
@@ -2585,11 +2586,15 @@ while the server answers.
   anew: `Keep` keeps nothing for an account whose clear is under way (`DownloadStore.IsClearPending`, from `MarkCleared`
   to `EndClear`; see "Signing out"). After a sign-out that failed the clear has ended, and the account's next read is
   kept as ever.
-- **Where it starts.** Start over starts at 0. A resume starts where the profile left the title: the server's point when
+- **Where it starts.** Start over starts at 0. A phone's explicit position inside the file wins over a saved
+  position, as in both mobile apps. As for a stream, the player checks the sign-in before and after the reads and
+  honours an explicit position without rewinding, even in the last five seconds. A resume uses the server's point when
   the watch detail came, else this PC's own (`DownloadRecord.ResumeMs`). This PC's own also holds while it has a position
   of the title the server has not answered for (`OfflineProgressQueue.HasUnsent`): that one is the newer, whatever the
-  server still says. A point within 5 s of the end starts over (the Apple app's `resolvedResumePosition`). This PC's Rewind on resume applies as for a stream (`ResumeRewind`; not to a
-  change of episode), though neither app rewinds a local play: the setting is the viewer's for every resume on this PC.
+  server still says. If the position was sent during the read, the player asks once more within the same three seconds,
+  following Android's `tryLocalPlayback`. Without a fresh answer it uses the local position. A saved point within 5 s
+  of the end starts over (the Apple app's `resolvedResumePosition`). This PC's Rewind on resume applies as for a stream
+  (`ResumeRewind`, except on a change of episode), though neither mobile app rewinds a local play.
 - **Audio.** The file holds every track. It starts with the title page's pick where that names a track of this file (the
   same ordinal for the same file, else the first track of that language, for a copy the server prepared with fewer
   tracks), else with the manifest's `selected_audio_track_index`. A pick in the player switches in the file
@@ -2689,7 +2694,10 @@ device.
   but `/sync/progress` names no file, so a position in the credits goes to the queue as the title's whole length, which
   the server stores as watched, while the download keeps 0 (silo-apple 82b9bfab, silo-android 137fca310); below the
   credits the real position goes. A file that breaks off in the credits keeps its real position, in the queue too, so
-  Retry goes on from there. Whether it is watched (`DownloadRecord.IsWatched`) is another matter, since that mark is what
+  Retry goes on from there. It carries the position straight from the player, even after Start over, along with the
+  original file and track choices and any phone binding. Before the first frame it repeats the original request.
+  Once the file ends or breaks off, a later stop or timer tick records nothing.
+  Whether it is watched (`DownloadRecord.IsWatched`) is another matter, since that mark is what
   gets a download suggested for deletion: it is set only by a play that reached the title's end or its end credits, or
   by the server, whose threshold an admin sets (`playback.watched_threshold`), when its progress is read back:
   `completed` with the position at 0. A
