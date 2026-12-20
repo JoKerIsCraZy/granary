@@ -1,6 +1,7 @@
 using Granary.App.Controls;
 using Granary.Core.Texts;
 using Granary.Core.ViewModels.Admin;
+using Microsoft.UI.Text;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
@@ -18,6 +19,14 @@ public sealed partial class AdminInsightsView
         {
             Text = text ?? "",
             FontFamily = (FontFamily)Application.Current.Resources["SiloFont" + font],
+            FontWeight = font switch
+            {
+                "Medium" => FontWeights.Medium,
+                "SemiBold" => FontWeights.SemiBold,
+                "Bold" => FontWeights.Bold,
+                "ExtraBold" => FontWeights.ExtraBold,
+                _ => FontWeights.Normal,
+            },
             FontSize = size,
             Foreground = Brush(color),
             TextWrapping = TextWrapping.Wrap,
