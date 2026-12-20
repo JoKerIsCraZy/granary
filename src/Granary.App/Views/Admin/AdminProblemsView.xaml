@@ -16,6 +16,7 @@
             </ResourceDictionary.MergedDictionaries>
             <Style x:Key="SectionTitle" TargetType="TextBlock">
                 <Setter Property="FontFamily" Value="{StaticResource SiloFontBold}" />
+                <Setter Property="FontWeight" Value="Bold" />
                 <Setter Property="FontSize" Value="15" />
                 <Setter Property="TextWrapping" Value="Wrap" />
             </Style>
@@ -107,7 +108,7 @@
                                         <StackPanel Orientation="Horizontal" Spacing="8">
                                             <Border Background="{x:Bind local:AdminProblemsView.SeriesBrush(Index)}" Width="9" Height="9" CornerRadius="3" />
                                             <TextBlock Text="{x:Bind Label}" Style="{StaticResource AdminCellStyle}" />
-                                            <TextBlock Text="{x:Bind Count}" FontFamily="{StaticResource SiloFontBold}" Style="{StaticResource AdminCellStyle}" />
+                                            <TextBlock Text="{x:Bind Count}" FontFamily="{StaticResource SiloFontBold}" FontWeight="Bold" Style="{StaticResource AdminCellStyle}" />
                                             <TextBlock Text="{x:Bind Share}" Style="{StaticResource AdminMutedCellStyle}" />
                                         </StackPanel>
                                     </Button>
@@ -118,7 +119,7 @@
                     <controls:WrapPanel HorizontalSpacing="14">
                         <StackPanel Orientation="Horizontal" Spacing="6">
                             <TextBlock Text="{x:Bind Unit}" Style="{StaticResource AdminMutedCellStyle}" />
-                            <TextBlock Text="{x:Bind Total}" FontFamily="{StaticResource SiloFontBold}" Style="{StaticResource AdminCellStyle}" />
+                            <TextBlock Text="{x:Bind Total}" FontFamily="{StaticResource SiloFontBold}" FontWeight="Bold" Style="{StaticResource AdminCellStyle}" />
                         </StackPanel>
                         <ComboBox Tag="{x:Bind}" ItemsSource="{x:Bind Choices}" SelectedIndex="{x:Bind SelectedIndex}" MinWidth="144"
                                   Style="{StaticResource SiloSettingsComboBoxStyle}" SelectionChanged="OnKindChanged" AutomationProperties.Name="{x:Bind Filter}" />
@@ -172,8 +173,8 @@
                                 <Button Style="{StaticResource ProblemLink}" Tag="{x:Bind Kind}" Click="OnSummary"
                                         IsHitTestVisible="{x:Bind CanSelect}" IsTabStop="{x:Bind CanSelect}">
                                     <StackPanel Spacing="6">
-                                        <TextBlock Text="{x:Bind Title}" Style="{StaticResource AdminHintTextStyle}" FontFamily="{StaticResource SiloFontSemiBold}" />
-                                        <TextBlock Text="{x:Bind Value}" FontSize="26" FontFamily="{StaticResource SiloFontBold}"
+                                        <TextBlock Text="{x:Bind Title}" Style="{StaticResource AdminHintTextStyle}" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" />
+                                        <TextBlock Text="{x:Bind Value}" FontSize="26" FontFamily="{StaticResource SiloFontBold}" FontWeight="Bold"
                                                    Foreground="{x:Bind local:AdminProblemsView.NumberBrush(Warning)}" />
                                         <TextBlock Text="{x:Bind Subtitle}" Visibility="{x:Bind HasSubtitle}" Style="{StaticResource AdminHintTextStyle}" />
                                     </StackPanel>
@@ -247,7 +248,7 @@
                                                     <ColumnDefinition Width="1.2*" />
                                                     <ColumnDefinition Width="1*" />
                                                 </Grid.ColumnDefinitions>
-                                                <TextBlock Grid.Column="0" Text="{x:Bind Label}" Style="{StaticResource AdminCellStyle}" TextWrapping="Wrap" FontFamily="{StaticResource SiloFontSemiBold}" />
+                                                <TextBlock Grid.Column="0" Text="{x:Bind Label}" Style="{StaticResource AdminCellStyle}" TextWrapping="Wrap" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" />
                                                 <TextBlock Grid.Column="1" Text="{x:Bind Sessions}" Style="{StaticResource AdminCellStyle}" TextWrapping="Wrap" TextAlignment="Right" />
                                                 <TextBlock Grid.Column="2" Text="{x:Bind Pictured}" Style="{StaticResource AdminCellStyle}" TextWrapping="Wrap" TextAlignment="Right" />
                                                 <TextBlock Grid.Column="3" Text="{x:Bind Failed}" Style="{StaticResource AdminCellStyle}" TextWrapping="Wrap" TextAlignment="Right" />
@@ -315,17 +316,17 @@
                                                                Foreground="{x:Bind local:AdminProblemsView.SeriesBrush(Series)}" />
                                                 </Border>
                                                 <StackPanel Grid.Column="2" Spacing="2" VerticalAlignment="Center">
-                                                    <TextBlock Text="{x:Bind Title}" Style="{StaticResource AdminCellStyle}" ToolTipService.ToolTip="{x:Bind Title}" FontFamily="{StaticResource SiloFontSemiBold}" />
+                                                    <TextBlock Text="{x:Bind Title}" Style="{StaticResource AdminCellStyle}" ToolTipService.ToolTip="{x:Bind Title}" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" />
                                                     <TextBlock Text="{x:Bind Subtitle}" Style="{StaticResource AdminMutedCellStyle}" ToolTipService.ToolTip="{x:Bind Subtitle}" FontSize="11"
                                                                Visibility="{x:Bind local:AdminUsersView.Shown(Subtitle)}" />
                                                 </StackPanel>
                                                 <StackPanel Grid.Column="3" Spacing="2" VerticalAlignment="Center">
-                                                    <TextBlock Text="{x:Bind Who}" Style="{StaticResource AdminCellStyle}" ToolTipService.ToolTip="{x:Bind Who}" FontFamily="{StaticResource SiloFontSemiBold}" />
+                                                    <TextBlock Text="{x:Bind Who}" Style="{StaticResource AdminCellStyle}" ToolTipService.ToolTip="{x:Bind Who}" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" />
                                                     <TextBlock Text="{x:Bind Profile}" Style="{StaticResource AdminMutedCellStyle}" ToolTipService.ToolTip="{x:Bind Profile}" FontSize="11"
                                                                Visibility="{x:Bind local:AdminUsersView.Shown(Profile)}" />
                                                 </StackPanel>
                                                 <StackPanel Grid.Column="4" Spacing="2" VerticalAlignment="Center">
-                                                    <TextBlock Text="{x:Bind Client}" Style="{StaticResource AdminCellStyle}" ToolTipService.ToolTip="{x:Bind Client}" FontFamily="{StaticResource SiloFontSemiBold}" />
+                                                    <TextBlock Text="{x:Bind Client}" Style="{StaticResource AdminCellStyle}" ToolTipService.ToolTip="{x:Bind Client}" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" />
                                                     <TextBlock Text="{x:Bind Device}" Style="{StaticResource AdminMutedCellStyle}" ToolTipService.ToolTip="{x:Bind Device}" FontSize="11"
                                                                Visibility="{x:Bind local:AdminUsersView.Shown(Device)}" />
                                                 </StackPanel>
@@ -392,17 +393,17 @@
                                             </Border>
                                             <TextBlock Grid.Column="3" Text="{x:Bind Count}" Style="{StaticResource AdminCellStyle}" TextWrapping="Wrap" TextAlignment="Right" />
                                             <StackPanel Grid.Column="4" Spacing="2" VerticalAlignment="Center">
-                                                <TextBlock Text="{x:Bind Title}" Style="{StaticResource AdminCellStyle}" ToolTipService.ToolTip="{x:Bind Title}" FontFamily="{StaticResource SiloFontSemiBold}" />
+                                                <TextBlock Text="{x:Bind Title}" Style="{StaticResource AdminCellStyle}" ToolTipService.ToolTip="{x:Bind Title}" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" />
                                                 <TextBlock Text="{x:Bind Subtitle}" Style="{StaticResource AdminMutedCellStyle}" ToolTipService.ToolTip="{x:Bind Subtitle}" FontSize="11"
                                                            Visibility="{x:Bind local:AdminUsersView.Shown(Subtitle)}" />
                                             </StackPanel>
                                             <StackPanel Grid.Column="5" Spacing="2" VerticalAlignment="Center">
-                                                <TextBlock Text="{x:Bind Who}" Style="{StaticResource AdminCellStyle}" ToolTipService.ToolTip="{x:Bind Who}" FontFamily="{StaticResource SiloFontSemiBold}" />
+                                                <TextBlock Text="{x:Bind Who}" Style="{StaticResource AdminCellStyle}" ToolTipService.ToolTip="{x:Bind Who}" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" />
                                                 <TextBlock Text="{x:Bind Profile}" Style="{StaticResource AdminMutedCellStyle}" ToolTipService.ToolTip="{x:Bind Profile}" FontSize="11"
                                                            Visibility="{x:Bind local:AdminUsersView.Shown(Profile)}" />
                                             </StackPanel>
                                             <StackPanel Grid.Column="6" Spacing="2" VerticalAlignment="Center">
-                                                <TextBlock Text="{x:Bind Client}" Style="{StaticResource AdminCellStyle}" ToolTipService.ToolTip="{x:Bind Client}" FontFamily="{StaticResource SiloFontSemiBold}" />
+                                                <TextBlock Text="{x:Bind Client}" Style="{StaticResource AdminCellStyle}" ToolTipService.ToolTip="{x:Bind Client}" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" />
                                                 <TextBlock Text="{x:Bind Device}" Style="{StaticResource AdminMutedCellStyle}" ToolTipService.ToolTip="{x:Bind Device}" FontSize="11"
                                                            Visibility="{x:Bind local:AdminUsersView.Shown(Device)}" />
                                             </StackPanel>

@@ -116,7 +116,7 @@
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
-                        <TextBlock Text="{x:Bind t:AppText.Get('granary.admin.subtitleJobs.recent')}" FontFamily="{StaticResource SiloFontSemiBold}"
+                        <TextBlock Text="{x:Bind t:AppText.Get('granary.admin.subtitleJobs.recent')}" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold"
                                    VerticalAlignment="Center" FontSize="14" TextWrapping="Wrap" />
                         <ComboBox x:Name="Period" Grid.Column="1" Style="{StaticResource InsightSelect}"
                                   AutomationProperties.Name="{x:Bind t:AppText.Get('granary.admin.subtitleJobs.period')}" />
