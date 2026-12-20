@@ -144,7 +144,7 @@ public sealed class PlaybackStarter(
 
     // A title a phone started plays only for the sign-in its launch was checked against (PlayRequest.OnlyFor), whatever
     // came since.
-    private static void RequireSignIn(PlayRequest request, string? serverEntryId, string? profileId)
+    internal static void RequireSignIn(PlayRequest request, string? serverEntryId, string? profileId)
     {
         if ((request.OnlyForServer is { } onlyServer && !string.Equals(onlyServer, serverEntryId, StringComparison.Ordinal))
             || (request.OnlyForProfile is { } onlyProfile && !string.Equals(onlyProfile, profileId, StringComparison.Ordinal)))
@@ -334,11 +334,7 @@ public sealed class PlaybackStarter(
     {
         ArgumentNullException.ThrowIfNull(detail);
         ArgumentNullException.ThrowIfNull(request);
-        if (request.FromBeginning)
-        {
-            return 0;
-        }
-        if (request.StartSeconds is { } given && IsWithinTitle(given, fileSeconds > 0 ? fileSeconds : detail.UserData?.DurationSeconds ?? 0))
+        if (ExplicitStart(request, fileSeconds > 0 ? fileSeconds : detail.UserData?.DurationSeconds ?? 0) is { } given)
         {
             return given;
         }
@@ -348,6 +344,16 @@ public sealed class PlaybackStarter(
             return null;
         }
         return request.SuppressesResumeRewind ? position : ResumeRewind.Apply(position, devicePreferences.ResumeRewindSeconds);
+    }
+
+    // A download and a stream honour the same explicit starts, without the rewind of an ordinary resume.
+    internal static double? ExplicitStart(PlayRequest request, double lengthSeconds)
+    {
+        if (request.FromBeginning)
+        {
+            return 0;
+        }
+        return request.StartSeconds is { } given && IsWithinTitle(given, lengthSeconds) ? given : null;
     }
 
     // Before the end of a title of known length; without one, within what the server takes as a start.
