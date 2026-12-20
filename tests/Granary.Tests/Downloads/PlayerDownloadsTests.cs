@@ -41,6 +41,24 @@ public sealed class PlayerDownloadsTests : IAsyncDisposable
     private void Frame(double seconds, bool paused = false) => _fixture.Engine.RaiseState(LocalPlaybackFixture.Frame(seconds, paused));
 
     [Fact]
+    public async Task RetryingAfterTenMinutes_DoesNotRepeatTheInitialStartOver()
+    {
+        _fixture.GoOffline();
+        await _fixture.Harness.AddPlayableAsync();
+        using var player = NewPlayer();
+        await player.StartAsync(PlayRequest.FromStart("ep_5"));
+        Frame(0);
+        Frame(600);
+        _fixture.Engine.RaiseEnded(new PlaybackEnded(PlaybackEndReason.Error, "read error"));
+        await DownloadHarness.Until(() => _fixture.Harness.Find("dl_1")?.Record.ResumeMs == 600_000, "the download kept the position");
+
+        await player.RetryCommand.ExecuteAsync(null);
+
+        Assert.Equal(2, _fixture.Engine.Loaded.Count);
+        Assert.Equal(TimeSpan.FromSeconds(600), _fixture.Engine.Loaded[^1].Start);
+    }
+
+    [Fact]
     public async Task ADownloadedTitle_PlaysFromThisPC_AndAnyOtherStreams()
     {
         await _fixture.Harness.AddPlayableAsync();
