@@ -33,6 +33,24 @@ public sealed class SearchViewModelTests
     private static string? Read(HttpRequestMessage request, string name) => new BrowseRequest(request.Method, request.RequestUri!, null).Query(name);
 
     [Fact]
+    public async Task TypingNewText_DoesNotPageThePreviousResultsDuringTheDelay()
+    {
+        _silo.Map(CatalogPath, request => BrowseFakeSilo.Json(Read(request, "cursor") is null
+            ? Page("c1", Item("for-" + Read(request, "q"))) : Page(null, Item("next"))));
+        var search = Create();
+        await search.ActivateAsync("heat");
+
+        search.Query = "alien";
+        await search.LoadMoreCommand.ExecuteAsync(null);
+
+        Assert.Single(_silo.To(CatalogPath));
+        Assert.Equal("for-heat", Assert.Single(search.Cards).Id);
+        _time.Advance(SearchViewModel.DebounceDelay);
+        await search.Searching;
+        Assert.Equal("for-alien", Assert.Single(search.Cards).Id);
+    }
+
+    [Fact]
     public async Task AnExpiredCursor_CanRestartWithNoTitles()
     {
         int pages = 0;
