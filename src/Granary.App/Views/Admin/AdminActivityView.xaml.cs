@@ -40,6 +40,9 @@ public sealed partial class AdminActivityView : UserControl
 
     public AdminActivityViewModel ViewModel { get; }
 
+    // Insights supplies its own page title and refresh button.
+    internal void UseInsightsHeader() => ActivityHeader.Visibility = Visibility.Collapsed;
+
     /// <summary>The live count beside the title, shared with the admin sidebar.</summary>
     public AdminSidebarViewModel Sidebar { get; }
 

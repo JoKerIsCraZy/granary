@@ -1215,9 +1215,12 @@ SiloHttp ─▶ ClientIdentityHandler ─▶ AuthenticationHandler ─▶ Socket
 - `ShellViewModel` navigates on state changes. Pages change the session; they do not navigate after
   sign-in themselves. A start that cannot reach the server opens the remembered profile's downloads instead of Home
   (Downloads, "Offline start").
-- Admin → Insights reads both lists as one `AdminActor`. Its two cursors belong to the same report. The page discards
-  late answers and clears both lists on a change of range or when closed. A change of account or profile stops the
-  read. No report, title or viewer is logged.
+- Admin → Insights uses the existing Activity view for live streams. `InsightReportsViewModel` owns the page's
+  administrator, available filters and current report. Changing tabs cancels ongoing reads. Each response is checked
+  against the page's account and profile before it reaches the view. `InsightPresentation` turns typed API results
+  into cards, ordered sections, chart series and rows. `AdminInsightsView` lays them out with native WinUI controls.
+  The Problems tab has its own `AdminInsightsViewModel` for the three cursor trails, group filters and session dialog.
+  The playback history and subtitle queue use independent cursors. No report or filter is written to disk.
 - Admin → Users and its Invitations tab act as the account and profile they were opened as (`AdminActor`, taken by
   `AdminActors.Of` when the list, an account's page or the tab opens; their dialogs and the sessions panel are handed the
   page's), as the web captures its admin authority. Every call of `AdminUsersApi` and `AdminInvitationsApi`, and the

@@ -116,7 +116,7 @@ public sealed partial class AdminPage : Page, IDockSpace, IPadSections
                 case AdminPages.Insights:
                     _insights ??= new AdminInsightsView();
                     Show(_insights);
-                    await _insights.ViewModel.ActivateAsync();
+                    await _insights.ActivateAsync();
                     break;
                 case AdminPages.Users:
                     await ShowUsersAsync();
@@ -147,7 +147,7 @@ public sealed partial class AdminPage : Page, IDockSpace, IPadSections
     {
         _dashboard?.Deactivate();
         _activity?.Deactivate();
-        _insights?.ViewModel.Deactivate();
+        _insights?.Deactivate();
         _users?.Deactivate();
         CloseDetail();
     }

@@ -7,8 +7,8 @@ release's section is what its update says it changes (docs/release.md).
 ## [Unreleased]
 ### Added
 
-- **Admin → Insights** shows failed starts, heavy buffering and refused playback attempts by time range on
-  Silo servers that offer the Problems report.
+- **Admin → Insights** opens with live streams and subtitle jobs. Explore playback, problems, titles, libraries,
+  viewers, devices, bandwidth and AI usage by time range, with details for individual viewers, titles and problem sessions.
 
 ## [0.6.5] - 2026-12-13
 

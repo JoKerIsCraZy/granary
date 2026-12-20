@@ -66,7 +66,7 @@ screenshots were taken on.</sub>
 - **Languages:** English, Spanish, German, French, Brazilian Portuguese, Japanese and Simplified Chinese, in the
   translations of Silo's web and apps where they have the text, chosen per profile or from Windows' languages.
 - **Admin** (for a server's administrators): the Dashboard, Activity with the streams playing now,
-  Insights with recent playback problems and refused starts, and Users.
+  Insights with live activity, playback and server usage reports, and Users.
 
 Profiles hide libraries the same way they do on the web. The full description of each screen is in
 [docs/ui-design.md](docs/ui-design.md).
