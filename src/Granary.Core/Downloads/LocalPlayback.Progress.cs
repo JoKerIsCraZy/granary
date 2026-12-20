@@ -70,7 +70,9 @@ public sealed partial class LocalPlayback
     /// </summary>
     private void RecordProgress(bool isFinal, bool playedToTheEnd = false, bool brokeOff = false)
     {
-        if (_progress is not { } queue || _stopping || !_played)
+        // An error or the end already recorded the last position. Neither a posted tick nor the stop that
+        // follows may turn a read error in the credits into a completed title.
+        if (_progress is not { } queue || _stopping || !_started)
         {
             return;
         }
