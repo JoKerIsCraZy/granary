@@ -10,7 +10,8 @@ internal static partial class InsightPresentation
         new("", [.. (history.Items ?? []).Select(s => new InsightRow(Join(s.SeriesTitle, s.MediaTitle),
             [Join(s.Username, s.ProfileName), s.DevicePlatform ?? AdminText.None, AdminPlayMethod.Label(s.PlayMethod == "direct_play" ? "direct" : s.PlayMethod ?? ""),
                 Stamp(s.StartedAt, zone)]))], Headers: [AppText.Get("web.admin.history.column.media"), AppText.Get("web.admin.history.column.user"),
-            AppText.Get("web.admin.history.column.client"), AppText.Get("web.admin.history.column.method"), Text("tabs.activity")], Wide: true),
+            AppText.Get("web.admin.history.column.client"), AppText.Get("web.admin.history.column.method"),
+            AppText.Get("web.admin.history.detail.field.started")], Wide: true),
     ], Title: Text("action.history"));
 
     internal static InsightSection Recent(InsightJobHistory history)

@@ -11,6 +11,8 @@ public sealed class InsightReportsViewModel(ISessionManager session, InsightRepo
 {
     private CancellationTokenSource? _page;
     private CancellationTokenSource? _read;
+    private CancellationTokenSource? _dialog;
+    private CancellationTokenSource? _jobsRead;
     private AdminActor? _actor;
     private InsightRequest? _request;
     private int _offset;
@@ -45,7 +47,6 @@ public sealed class InsightReportsViewModel(ISessionManager session, InsightRepo
         _page?.Dispose();
         _page = null;
         _actor = null;
-        _historyCursor = null;
         Users = [];
         Libraries = [];
         HasProblems = false;
@@ -53,6 +54,8 @@ public sealed class InsightReportsViewModel(ISessionManager session, InsightRepo
 
     public void ClearReport()
     {
+        CloseDialog();
+        CancelJobsRead();
         _read?.Cancel();
         _read?.Dispose();
         _read = null;
@@ -110,6 +113,7 @@ public sealed class InsightReportsViewModel(ISessionManager session, InsightRepo
             Denied();
             return;
         }
+        CloseDialog();
         _read?.Cancel();
         _read?.Dispose();
         _read = CancellationTokenSource.CreateLinkedTokenSource(_page.Token);
@@ -183,13 +187,29 @@ public sealed class InsightReportsViewModel(ISessionManager session, InsightRepo
         ? AppText.Get("web.admin.dashboard.widgets.statTile.unavailable")
         : AdminFailures.Describe(ex, AppText.Get("web.admin.insights.loadError"));
 
+    // A drill-down replaces the contents of the same dialog. Only its latest read may supply them.
+    private CancellationToken StartDialog(CancellationToken parent)
+    {
+        CloseDialog();
+        _dialog = CancellationTokenSource.CreateLinkedTokenSource(parent);
+        return _dialog.Token;
+    }
+
+    public void CloseDialog()
+    {
+        _dialog?.Cancel();
+        _dialog?.Dispose();
+        _dialog = null;
+        _historyCursor = null;
+    }
+
     public async Task<InsightReport> DetailAsync(InsightLink link)
     {
         if (_request is not { } request || _actor is not { } actor || _read is null || !Active)
         {
             return InsightReport.Empty;
         }
-        var token = _read.Token;
+        var token = StartDialog(_read.Token);
         try
         {
             var filters = request.Filters with { UserId = link.UserId ?? request.Filters.UserId };
@@ -203,6 +223,10 @@ public sealed class InsightReportsViewModel(ISessionManager session, InsightRepo
             else if (link.UserId is not null)
             {
                 var activity = await api.PlaybackAsync(actor, filters.Query(false).Add("profile_id", link.ProfileId), token);
+                if (token.IsCancellationRequested || !Active)
+                {
+                    return InsightReport.Empty;
+                }
                 var titles = await api.TitlesAsync(actor, filters.Query(false).Add("profile_id", link.ProfileId).Add("limit", 5), token);
                 var plays = InsightPresentation.Playback(activity, zone);
                 var lists = InsightPresentation.Titles(titles, "plays");
@@ -225,20 +249,22 @@ public sealed class InsightReportsViewModel(ISessionManager session, InsightRepo
 
     public async Task<InsightReport> HistoryAsync(bool more = false)
     {
-        if (_actor is not { } actor || _page is null || !Active)
+        if (_actor is not { } actor || _page is null || !Active || (more && (_dialog is null || !HasMoreHistory)))
         {
             return InsightReport.Empty;
         }
-        var token = _page.Token;
+        var token = more ? _dialog!.Token : StartDialog(_page.Token);
+        string? cursor = _historyCursor;
         try
         {
-            var history = await api.HistoryAsync(actor, more ? _historyCursor : null, token);
-            if (!Active || token.IsCancellationRequested)
+            var history = await api.HistoryAsync(actor, cursor, token);
+            if (!Active || token.IsCancellationRequested || cursor != _historyCursor)
             {
                 return InsightReport.Empty;
             }
-            _historyCursor = Next(history.Page, more ? _historyCursor : null);
-            return InsightPresentation.History(history, time.LocalTimeZone);
+            var report = InsightPresentation.History(history, time.LocalTimeZone);
+            _historyCursor = Next(history.Page, cursor);
+            return report;
         }
         catch (Exception ex)
         {
@@ -246,22 +272,37 @@ public sealed class InsightReportsViewModel(ISessionManager session, InsightRepo
         }
     }
 
+    private void CancelJobsRead()
+    {
+        _jobsRead?.Cancel();
+        _jobsRead?.Dispose();
+        _jobsRead = null;
+    }
+
     public async Task<InsightSection?> JobsAsync(bool more = false)
     {
-        if (_actor is not { } actor || _page is null || !Active)
+        if (_actor is not { } actor || _page is null || !Active || (more && !HasMoreJobs))
         {
             return null;
         }
-        var token = _page.Token;
+        CancelJobsRead();
+        _jobsRead = CancellationTokenSource.CreateLinkedTokenSource(_page.Token);
+        var token = _jobsRead.Token;
+        if (!more)
+        {
+            _jobsCursor = null;
+        }
+        string? cursor = _jobsCursor;
         try
         {
-            var jobs = await api.JobsAsync(actor, more ? _jobsCursor : null, token);
+            var jobs = await api.JobsAsync(actor, cursor, token);
             if (jobs is null || token.IsCancellationRequested || !Active)
             {
                 return null;
             }
-            _jobsCursor = Next(jobs.Page, more ? _jobsCursor : null);
-            return InsightPresentation.Jobs(jobs);
+            var section = InsightPresentation.Jobs(jobs);
+            _jobsCursor = Next(jobs.Page, cursor);
+            return section;
         }
         catch (Exception ex) when (AdminFailures.IsExpected(ex) || token.IsCancellationRequested)
         {

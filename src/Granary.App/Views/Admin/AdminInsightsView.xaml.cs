@@ -24,6 +24,7 @@ public sealed partial class AdminInsightsView : UserControl
     private bool _ascending;
     private string _range = "30d";
     private int _version;
+    private int _dialogVersion;
     private int _visit;
     private int _search;
     private ContentDialog? _detail;
@@ -217,6 +218,7 @@ public sealed partial class AdminInsightsView : UserControl
             if (_tab == InsightTab.Activity)
             {
                 _model.ClearReport();
+                MoreJobs.IsEnabled = false;
                 if (refresh && !_model.HasProblems)
                 {
                     await ReadOptionsAsync(_visit);
@@ -275,21 +277,29 @@ public sealed partial class AdminInsightsView : UserControl
 
     private async Task ShowJobsAsync(int version, bool more = false)
     {
+        JobsError.Visibility = Visibility.Collapsed;
         var jobs = await _model.JobsAsync(more);
         if (version != _version)
         {
             return;
         }
-        Jobs.Visibility = Show(jobs is not null);
         if (!more)
         {
             JobRows.Children.Clear();
+            Jobs.Visibility = Show(jobs is not null);
+        }
+        else if (jobs is null)
+        {
+            // Keep the earlier pages and the same More button for a retry.
+            JobsError.Visibility = Visibility.Visible;
+            return;
         }
         if (jobs is not null)
         {
             Jobs.Header = jobs.Title;
             JobRows.Children.Add(Section(jobs with { Title = "" }));
             MoreJobs.Visibility = Show(_model.HasMoreJobs);
+            MoreJobs.IsEnabled = _model.HasMoreJobs;
             if (!more && Jobs.IsExpanded)
             {
                 await ShowRecentAsync();
@@ -409,18 +419,29 @@ public sealed partial class AdminInsightsView : UserControl
 
     private async void OnMoreJobs(object sender, RoutedEventArgs e)
     {
+        if (!_active || _tab != InsightTab.Activity || !_model.HasMoreJobs || !MoreJobs.IsEnabled)
+        {
+            return;
+        }
+        int version = _version;
         MoreJobs.IsEnabled = false;
         try
         {
-            await ShowJobsAsync(_version, true);
+            await ShowJobsAsync(version, true);
         }
         catch (Exception)
         {
-            Jobs.Visibility = Visibility.Collapsed;
+            if (version == _version)
+            {
+                JobsError.Visibility = Visibility.Visible;
+            }
         }
         finally
         {
-            MoreJobs.IsEnabled = true;
+            if (version == _version)
+            {
+                MoreJobs.IsEnabled = _model.HasMoreJobs;
+            }
         }
     }
 

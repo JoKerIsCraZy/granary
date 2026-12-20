@@ -265,13 +265,21 @@ public sealed partial class AdminInsightsView
 
     private async void OnHistory(object sender, RoutedEventArgs e) => await OpenAsync(Text("action.history"), null);
 
+    private void OnDialogClosing(ContentDialog sender, ContentDialogClosingEventArgs args)
+    {
+        _dialogVersion++;
+        _model.CloseDialog();
+    }
+
     private async Task OpenAsync(string title, InsightLink? link)
     {
         int version = _version;
+        int dialog = ++_dialogVersion;
+        bool Current() => _active && version == _version && dialog == _dialogVersion;
         try
         {
             var result = await (link is null ? _model.HistoryAsync() : _model.DetailAsync(link));
-            if (!_active || version != _version || result == InsightReport.Empty)
+            if (!Current() || result == InsightReport.Empty)
             {
                 return;
             }
@@ -286,10 +294,18 @@ public sealed partial class AdminInsightsView
                 var more = new Button { Content = AppText.Get("web.admin.activity.ipLookup.loadMore"), Style = (Style)Resources["SiloSettingsOutlineButtonStyle"] };
                 more.Click += async (_, _) =>
                 {
+                    if (!Current())
+                    {
+                        return;
+                    }
                     more.IsEnabled = false;
                     try
                     {
                         var page = await _model.HistoryAsync(true);
+                        if (!Current() || page == InsightReport.Empty)
+                        {
+                            return;
+                        }
                         if (page.Notice is { } message)
                         {
                             sections.Children.Add(Label(message));
@@ -302,11 +318,17 @@ public sealed partial class AdminInsightsView
                     }
                     catch (Exception)
                     {
-                        sections.Children.Add(Label(Text("loadError")));
+                        if (Current())
+                        {
+                            sections.Children.Add(Label(Text("loadError")));
+                        }
                     }
                     finally
                     {
-                        more.IsEnabled = true;
+                        if (Current())
+                        {
+                            more.IsEnabled = true;
+                        }
                     }
                 };
                 content.Children.Add(more);
@@ -326,18 +348,20 @@ public sealed partial class AdminInsightsView
                 RequestedTheme = ActualTheme,
             };
             AdminDialogs.Dress(_detail, 960);
+            _detail.Closing += OnDialogClosing;
             try
             {
                 await _detail.ShowAsync();
             }
             finally
             {
+                _detail.Closing -= OnDialogClosing;
                 _detail = null;
             }
         }
         catch (Exception)
         {
-            if (version == _version)
+            if (Current())
             {
                 Error.Text = Text("loadError");
                 Error.Visibility = Visibility.Visible;

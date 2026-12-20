@@ -2058,7 +2058,8 @@ stream's commands on Activity and what Users does to accounts, invitations and i
   paused streams) is not taken yet.
 - **Insights** follows the web's `pages/admin-insights/AdminInsights.tsx`. The title, subtitle, History, Reset and Refresh
   sit above a horizontally scrolling strip of underlined tabs. Activity opens first. It reuses the native stream view
-  under the shared header, with current and recent subtitle jobs on servers that offer them.
+  under the shared header, with current and recent subtitle jobs on servers that offer them. If another page fails,
+  the earlier jobs and recent history stay visible. The same button retries that page.
   - The shared toolbar starts at 30 days and offers seven or 90 days, one year, all time and two inclusive dates.
     Library, account and timezone picks appear where the web offers them. The page keeps the filters between tabs.
   - Playback shows starts, watch time, completions and peak streams above the volume chart, weekday and hour heatmap,
@@ -2070,7 +2071,8 @@ stream's commands on Activity and what Users does to accounts, invitations and i
     without a key cannot be selected. Older servers show truncation notices. Filters last for the current view.
   - Titles ranks movies, shows and libraries by plays, watch time or viewers. Library shows coverage, genres, ratings,
     decades and first plays. People searches and sorts accounts and expands their profiles. Native dialogs show
-    title and person details and the playback history. A library row narrows the current report.
+    title and person details and the playback history. History labels each session by its start time.
+    Closing a dialog discards its pending results. A library row narrows the current report.
   - Devices shows client and codec compatibility, transcoding, resolution, app versions and track use. Bandwidth and
     AI use server-wide daily series with source, provider, model and feature breakdowns.
   - The web's dashboard pin controls and navigation to its diagnostic logs are outside this view.
