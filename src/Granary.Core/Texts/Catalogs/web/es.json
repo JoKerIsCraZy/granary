@@ -944,7 +944,7 @@
   "settingsManifest.catalog.hide_unwatched_episode_images.description": [
     {
       "type": 0,
-      "value": "Difumina la miniatura de un episodio hasta que empieces a verlo."
+      "value": "Difumina la miniatura de un episodio hasta que empieces a verlo, para que la imagen no revele la historia."
     }
   ],
   "settingsManifest.catalog.hide_unwatched_episode_images.label": [
@@ -998,7 +998,7 @@
   "settingsManifest.playback.audio_language.unsetLabel": [
     {
       "type": 0,
-      "value": "Idioma original"
+      "value": "Sin preferencia"
     }
   ],
   "settingsManifest.playback.auto_play_next.label": [
@@ -10482,150 +10482,6 @@
     {
       "type": 0,
       "value": "Navegación de administración"
-    }
-  ],
-  "web.admin.subtitleJobs.auto": [
-    {
-      "type": 0,
-      "value": "Automático"
-    }
-  ],
-  "web.admin.subtitleJobs.both": [
-    {
-      "type": 0,
-      "value": "Transcripción y traducción"
-    }
-  ],
-  "web.admin.subtitleJobs.cancel": [
-    {
-      "type": 0,
-      "value": "Cancelar el trabajo de subtítulos de "
-    },
-    {
-      "type": 1,
-      "value": "title"
-    }
-  ],
-  "web.admin.subtitleJobs.cancelError": [
-    {
-      "type": 0,
-      "value": "No se pudo cancelar el trabajo de subtítulos."
-    }
-  ],
-  "web.admin.subtitleJobs.completed": [
-    {
-      "type": 0,
-      "value": "Completados"
-    }
-  ],
-  "web.admin.subtitleJobs.day": [
-    {
-      "type": 0,
-      "value": "Últimas 24 horas"
-    }
-  ],
-  "web.admin.subtitleJobs.empty": [
-    {
-      "type": 0,
-      "value": "No hay trabajos completados ni fallidos en este periodo."
-    }
-  ],
-  "web.admin.subtitleJobs.failed": [
-    {
-      "type": 0,
-      "value": "Fallidos"
-    }
-  ],
-  "web.admin.subtitleJobs.file": [
-    {
-      "type": 0,
-      "value": "Archivo "
-    },
-    {
-      "type": 1,
-      "value": "id"
-    }
-  ],
-  "web.admin.subtitleJobs.historyError": [
-    {
-      "type": 0,
-      "value": "No se pudo cargar el historial de trabajos de subtítulos."
-    }
-  ],
-  "web.admin.subtitleJobs.languages": [
-    {
-      "type": 0,
-      "value": "Idiomas principales por trabajos completados"
-    }
-  ],
-  "web.admin.subtitleJobs.loadError": [
-    {
-      "type": 0,
-      "value": "No se pudieron cargar los trabajos de subtítulos."
-    }
-  ],
-  "web.admin.subtitleJobs.month": [
-    {
-      "type": 0,
-      "value": "Últimos 30 días"
-    }
-  ],
-  "web.admin.subtitleJobs.more": [
-    {
-      "type": 0,
-      "value": "Mostrar más trabajos"
-    }
-  ],
-  "web.admin.subtitleJobs.period": [
-    {
-      "type": 0,
-      "value": "Periodo"
-    }
-  ],
-  "web.admin.subtitleJobs.recent": [
-    {
-      "type": 0,
-      "value": "Trabajos recientes"
-    }
-  ],
-  "web.admin.subtitleJobs.requester": [
-    {
-      "type": 0,
-      "value": "Solicitado por "
-    },
-    {
-      "type": 1,
-      "value": "name"
-    }
-  ],
-  "web.admin.subtitleJobs.title": [
-    {
-      "type": 0,
-      "value": "Trabajos de subtítulos con IA"
-    }
-  ],
-  "web.admin.subtitleJobs.transcribe": [
-    {
-      "type": 0,
-      "value": "Transcripción"
-    }
-  ],
-  "web.admin.subtitleJobs.translate": [
-    {
-      "type": 0,
-      "value": "Traducción"
-    }
-  ],
-  "web.admin.subtitleJobs.unknownRequester": [
-    {
-      "type": 0,
-      "value": "Solicitante desconocido"
-    }
-  ],
-  "web.admin.subtitleJobs.week": [
-    {
-      "type": 0,
-      "value": "Últimos 7 días"
     }
   ],
   "web.admin.tasks.detail.columns.attempts": [

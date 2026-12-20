@@ -110,16 +110,16 @@
                 <StackPanel Spacing="12">
                     <StackPanel x:Name="JobRows" Spacing="8" />
                     <Button x:Name="MoreJobs" Click="OnMoreJobs" Style="{StaticResource SiloSettingsGhostButtonStyle}"
-                            Content="{x:Bind t:AppText.Get('web.admin.subtitleJobs.more')}" />
+                            Content="{x:Bind t:AppText.Get('granary.admin.subtitleJobs.more')}" />
                     <Grid ColumnSpacing="12">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
-                        <TextBlock Text="{x:Bind t:AppText.Get('web.admin.subtitleJobs.recent')}" FontFamily="{StaticResource SiloFontSemiBold}"
+                        <TextBlock Text="{x:Bind t:AppText.Get('granary.admin.subtitleJobs.recent')}" FontFamily="{StaticResource SiloFontSemiBold}"
                                    VerticalAlignment="Center" FontSize="14" TextWrapping="Wrap" />
                         <ComboBox x:Name="Period" Grid.Column="1" Style="{StaticResource InsightSelect}"
-                                  AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.subtitleJobs.period')}" />
+                                  AutomationProperties.Name="{x:Bind t:AppText.Get('granary.admin.subtitleJobs.period')}" />
                     </Grid>
                     <ContentControl x:Name="RecentJobs" IsTabStop="False" HorizontalContentAlignment="Stretch" />
                 </StackPanel>

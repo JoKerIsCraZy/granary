@@ -944,7 +944,7 @@
   "settingsManifest.catalog.hide_unwatched_episode_images.description": [
     {
       "type": 0,
-      "value": "Desfoca a miniatura de um episódio até você começar a assistir."
+      "value": "Desfoca a miniatura de um episódio até você começar a assistir, para que a imagem não revele a história."
     }
   ],
   "settingsManifest.catalog.hide_unwatched_episode_images.label": [
@@ -998,7 +998,7 @@
   "settingsManifest.playback.audio_language.unsetLabel": [
     {
       "type": 0,
-      "value": "Idioma original"
+      "value": "Sem preferência"
     }
   ],
   "settingsManifest.playback.auto_play_next.label": [
@@ -10490,150 +10490,6 @@
     {
       "type": 0,
       "value": "Navegação do admin"
-    }
-  ],
-  "web.admin.subtitleJobs.auto": [
-    {
-      "type": 0,
-      "value": "Automático"
-    }
-  ],
-  "web.admin.subtitleJobs.both": [
-    {
-      "type": 0,
-      "value": "Transcrição e tradução"
-    }
-  ],
-  "web.admin.subtitleJobs.cancel": [
-    {
-      "type": 0,
-      "value": "Cancelar trabalho de legenda de "
-    },
-    {
-      "type": 1,
-      "value": "title"
-    }
-  ],
-  "web.admin.subtitleJobs.cancelError": [
-    {
-      "type": 0,
-      "value": "Não foi possível cancelar o trabalho de legenda."
-    }
-  ],
-  "web.admin.subtitleJobs.completed": [
-    {
-      "type": 0,
-      "value": "Concluídos"
-    }
-  ],
-  "web.admin.subtitleJobs.day": [
-    {
-      "type": 0,
-      "value": "Últimas 24 horas"
-    }
-  ],
-  "web.admin.subtitleJobs.empty": [
-    {
-      "type": 0,
-      "value": "Nenhum trabalho concluído ou com falha neste período."
-    }
-  ],
-  "web.admin.subtitleJobs.failed": [
-    {
-      "type": 0,
-      "value": "Com falha"
-    }
-  ],
-  "web.admin.subtitleJobs.file": [
-    {
-      "type": 0,
-      "value": "Arquivo "
-    },
-    {
-      "type": 1,
-      "value": "id"
-    }
-  ],
-  "web.admin.subtitleJobs.historyError": [
-    {
-      "type": 0,
-      "value": "Não foi possível carregar o histórico de trabalhos de legenda."
-    }
-  ],
-  "web.admin.subtitleJobs.languages": [
-    {
-      "type": 0,
-      "value": "Principais idiomas por trabalhos concluídos"
-    }
-  ],
-  "web.admin.subtitleJobs.loadError": [
-    {
-      "type": 0,
-      "value": "Não foi possível carregar os trabalhos de legenda."
-    }
-  ],
-  "web.admin.subtitleJobs.month": [
-    {
-      "type": 0,
-      "value": "Últimos 30 dias"
-    }
-  ],
-  "web.admin.subtitleJobs.more": [
-    {
-      "type": 0,
-      "value": "Mostrar mais trabalhos"
-    }
-  ],
-  "web.admin.subtitleJobs.period": [
-    {
-      "type": 0,
-      "value": "Período"
-    }
-  ],
-  "web.admin.subtitleJobs.recent": [
-    {
-      "type": 0,
-      "value": "Trabalhos recentes"
-    }
-  ],
-  "web.admin.subtitleJobs.requester": [
-    {
-      "type": 0,
-      "value": "Solicitado por "
-    },
-    {
-      "type": 1,
-      "value": "name"
-    }
-  ],
-  "web.admin.subtitleJobs.title": [
-    {
-      "type": 0,
-      "value": "Trabalhos de legenda com IA"
-    }
-  ],
-  "web.admin.subtitleJobs.transcribe": [
-    {
-      "type": 0,
-      "value": "Transcrição"
-    }
-  ],
-  "web.admin.subtitleJobs.translate": [
-    {
-      "type": 0,
-      "value": "Tradução"
-    }
-  ],
-  "web.admin.subtitleJobs.unknownRequester": [
-    {
-      "type": 0,
-      "value": "Solicitante desconhecido"
-    }
-  ],
-  "web.admin.subtitleJobs.week": [
-    {
-      "type": 0,
-      "value": "Últimos 7 dias"
     }
   ],
   "web.admin.tasks.detail.columns.attempts": [

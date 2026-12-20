@@ -1242,28 +1242,6 @@ web.admin.shell.sidebar.build.loading
 web.admin.shell.sidebar.liveSessions
 web.admin.shell.sidebar.navigation
 
-web.admin.subtitleJobs.auto
-web.admin.subtitleJobs.both
-web.admin.subtitleJobs.cancel
-web.admin.subtitleJobs.cancelError
-web.admin.subtitleJobs.completed
-web.admin.subtitleJobs.day
-web.admin.subtitleJobs.empty
-web.admin.subtitleJobs.failed
-web.admin.subtitleJobs.file
-web.admin.subtitleJobs.historyError
-web.admin.subtitleJobs.languages
-web.admin.subtitleJobs.loadError
-web.admin.subtitleJobs.month
-web.admin.subtitleJobs.more
-web.admin.subtitleJobs.period
-web.admin.subtitleJobs.recent
-web.admin.subtitleJobs.requester
-web.admin.subtitleJobs.title
-web.admin.subtitleJobs.transcribe
-web.admin.subtitleJobs.translate
-web.admin.subtitleJobs.unknownRequester
-web.admin.subtitleJobs.week
 web.admin.tasks.detail.columns.attempts
 # More of the activity indicator's words: a running task's progress (lib/taskProgress.ts) and the names of Silo's own
 # tasks, as the web's taskText (lib/taskText.ts) shows them by key, as above under

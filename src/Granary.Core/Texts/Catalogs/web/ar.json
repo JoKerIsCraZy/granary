@@ -944,7 +944,7 @@
   "settingsManifest.catalog.hide_unwatched_episode_images.description": [
     {
       "type": 0,
-      "value": "تمويه الصورة المصغّرة للحلقة حتى تبدأ مشاهدتها."
+      "value": "تمويه الصورة المصغّرة للحلقة حتى تبدأ مشاهدتها، كي لا تكشف الصورة أحداث القصة."
     }
   ],
   "settingsManifest.catalog.hide_unwatched_episode_images.label": [
@@ -998,7 +998,7 @@
   "settingsManifest.playback.audio_language.unsetLabel": [
     {
       "type": 0,
-      "value": "اللغة الأصلية"
+      "value": "بلا تفضيل"
     }
   ],
   "settingsManifest.playback.auto_play_next.label": [
@@ -12255,150 +12255,6 @@
     {
       "type": 0,
       "value": "تنقل الإدارة"
-    }
-  ],
-  "web.admin.subtitleJobs.auto": [
-    {
-      "type": 0,
-      "value": "تلقائي"
-    }
-  ],
-  "web.admin.subtitleJobs.both": [
-    {
-      "type": 0,
-      "value": "النسخ والترجمة"
-    }
-  ],
-  "web.admin.subtitleJobs.cancel": [
-    {
-      "type": 0,
-      "value": "إلغاء عملية الترجمة النصية لـ "
-    },
-    {
-      "type": 1,
-      "value": "title"
-    }
-  ],
-  "web.admin.subtitleJobs.cancelError": [
-    {
-      "type": 0,
-      "value": "تعذّر إلغاء عملية الترجمة النصية."
-    }
-  ],
-  "web.admin.subtitleJobs.completed": [
-    {
-      "type": 0,
-      "value": "مكتملة"
-    }
-  ],
-  "web.admin.subtitleJobs.day": [
-    {
-      "type": 0,
-      "value": "آخر 24 ساعة"
-    }
-  ],
-  "web.admin.subtitleJobs.empty": [
-    {
-      "type": 0,
-      "value": "لا توجد عمليات مكتملة أو فاشلة في هذه الفترة."
-    }
-  ],
-  "web.admin.subtitleJobs.failed": [
-    {
-      "type": 0,
-      "value": "فاشلة"
-    }
-  ],
-  "web.admin.subtitleJobs.file": [
-    {
-      "type": 0,
-      "value": "الملف "
-    },
-    {
-      "type": 1,
-      "value": "id"
-    }
-  ],
-  "web.admin.subtitleJobs.historyError": [
-    {
-      "type": 0,
-      "value": "تعذّر تحميل سجل عمليات الترجمة النصية."
-    }
-  ],
-  "web.admin.subtitleJobs.languages": [
-    {
-      "type": 0,
-      "value": "أكثر اللغات حسب العمليات المكتملة"
-    }
-  ],
-  "web.admin.subtitleJobs.loadError": [
-    {
-      "type": 0,
-      "value": "تعذّر تحميل عمليات الترجمة النصية."
-    }
-  ],
-  "web.admin.subtitleJobs.month": [
-    {
-      "type": 0,
-      "value": "آخر 30 يومًا"
-    }
-  ],
-  "web.admin.subtitleJobs.more": [
-    {
-      "type": 0,
-      "value": "عرض المزيد من العمليات"
-    }
-  ],
-  "web.admin.subtitleJobs.period": [
-    {
-      "type": 0,
-      "value": "الفترة الزمنية"
-    }
-  ],
-  "web.admin.subtitleJobs.recent": [
-    {
-      "type": 0,
-      "value": "العمليات الأخيرة"
-    }
-  ],
-  "web.admin.subtitleJobs.requester": [
-    {
-      "type": 0,
-      "value": "طلبها "
-    },
-    {
-      "type": 1,
-      "value": "name"
-    }
-  ],
-  "web.admin.subtitleJobs.title": [
-    {
-      "type": 0,
-      "value": "عمليات الترجمة النصية بالذكاء الاصطناعي"
-    }
-  ],
-  "web.admin.subtitleJobs.transcribe": [
-    {
-      "type": 0,
-      "value": "النسخ"
-    }
-  ],
-  "web.admin.subtitleJobs.translate": [
-    {
-      "type": 0,
-      "value": "الترجمة"
-    }
-  ],
-  "web.admin.subtitleJobs.unknownRequester": [
-    {
-      "type": 0,
-      "value": "صاحب الطلب غير معروف"
-    }
-  ],
-  "web.admin.subtitleJobs.week": [
-    {
-      "type": 0,
-      "value": "آخر 7 أيام"
     }
   ],
   "web.admin.tasks.detail.columns.attempts": [

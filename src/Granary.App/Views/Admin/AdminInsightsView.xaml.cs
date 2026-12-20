@@ -47,7 +47,7 @@ public sealed partial class AdminInsightsView : UserControl
             button.Click += OnPreset;
             Presets.Children.Add(button);
         }
-        Period.ItemsSource = Periods.Select(period => AppText.Get($"web.admin.subtitleJobs.{period}")).ToArray();
+        Period.ItemsSource = Periods.Select(period => AppText.Get($"granary.admin.subtitleJobs.{period}")).ToArray();
         Period.SelectedIndex = 0;
         Period.SelectionChanged += OnPeriod;
         From.DateChanged += OnDates;
@@ -395,14 +395,14 @@ public sealed partial class AdminInsightsView : UserControl
             var recent = await _model.RecentAsync(Periods[period]);
             if (version == _version && period == Period.SelectedIndex)
             {
-                RecentJobs.Content = recent is null ? Label(AppText.Get("web.admin.subtitleJobs.historyError")) : Section(recent);
+                RecentJobs.Content = recent is null ? Label(AppText.Get("granary.admin.subtitleJobs.historyError")) : Section(recent);
             }
         }
         catch (Exception)
         {
             if (version == _version)
             {
-                RecentJobs.Content = Label(AppText.Get("web.admin.subtitleJobs.historyError"));
+                RecentJobs.Content = Label(AppText.Get("granary.admin.subtitleJobs.historyError"));
             }
         }
     }
