@@ -208,7 +208,7 @@ public sealed partial class LocalPlayback : IServerPlayback
         // Only while the download's own server, account and profile are the active ones: another profile's settings are not this
         // download's, and account and profile ids are each server's, so another server's may carry the same.
         _server = IsOwnScope && _session.ActiveServer is { } active ? active.BaseUri : null;
-        var (preferences, detail) = await ReadFromServerAsync();
+        var (preferences, detail, serverPosition) = await ReadFromServerAsync(request);
         if (_stopping)
         {
             return;
@@ -234,7 +234,7 @@ public sealed partial class LocalPlayback : IServerPlayback
         SetStatus(Status);
         TracksChanged?.Invoke(this, EventArgs.Empty);
         ReadTrickplay();
-        double start = StartSeconds(request, detail);
+        double start = StartSeconds(request, serverPosition);
         _position = start;
         _logger.LogInformation("Playing download {DownloadId} from this PC at {Start:F1} s (audio track {Audio})", _download.Record.DownloadId, start,
             AudioTrack?.ToString(CultureInfo.InvariantCulture) ?? "as the file has it");
@@ -250,16 +250,29 @@ public sealed partial class LocalPlayback : IServerPlayback
 
     // The profile's settings and the title as the server has it, each within the budget, or neither: a download plays without,
     // with the settings this PC last read for the profile.
-    private async Task<(PlaybackPreferences Preferences, WatchDetail? Detail)> ReadFromServerAsync()
+    private async Task<(PlaybackPreferences Preferences, WatchDetail? Detail, double? ServerPosition)> ReadFromServerAsync(PlayRequest request)
     {
         if (_server is not { } server)
         {
-            return (PlaybackPreferences.Default, null);
+            return (PlaybackPreferences.Default, null, null);
         }
         using var budget = new CancellationTokenSource(PreferencesBudget, _time);
         var preferences = ReadPreferencesAsync(server, budget.Token);
-        var detail = ReadDetailAsync(server, budget.Token);
-        return (await preferences, await detail);
+        bool pending = HasUnsentProgress;
+        var detail = await ReadDetailAsync(server, budget.Token);
+        var settings = await preferences;
+        // Android's tryLocalPlayback: an answer prepared before a send can arrive after it. Read once more
+        // within the original budget. If that fails, keep the track choices but resume from this PC.
+        if (pending && detail is not null && !HasUnsentProgress && !request.FromBeginning && request.StartSeconds is null)
+        {
+            if (_stopping || !IsOwnScope || budget.IsCancellationRequested || await ReadDetailAsync(server, budget.Token) is not { } fresh)
+            {
+                return (settings, detail, null);
+            }
+            detail = fresh;
+        }
+        double? position = detail is null || HasUnsentProgress ? null : detail.UserData?.PositionSeconds ?? 0;
+        return (settings, detail, position);
     }
 
     private async Task<PlaybackPreferences> ReadPreferencesAsync(Uri server, CancellationToken cancellationToken)
@@ -305,14 +318,14 @@ public sealed partial class LocalPlayback : IServerPlayback
     /// (<see cref="HasUnsentProgress"/>): that one is the newer. One at the title's very end starts over (the Apple app's
     /// <c>resolvedResumePosition</c>).
     /// </summary>
-    private double StartSeconds(PlayRequest request, WatchDetail? detail)
+    private double StartSeconds(PlayRequest request, double? serverPosition)
     {
         if (request.FromBeginning)
         {
             return 0;
         }
-        double local = (_download.Record.ResumeMs ?? 0) / 1000.0;
-        double position = detail is not null && !HasUnsentProgress ? detail.UserData?.PositionSeconds ?? 0 : local;
+        var record = _download.Record;
+        double position = serverPosition ?? (_store?.Find(record.Scope, record.DownloadId)?.Record.ResumeMs ?? record.ResumeMs ?? 0) / 1000.0;
         if (position <= 0 || !double.IsFinite(position) || (DurationSeconds is { } duration && position >= duration - EndMargin))
         {
             return 0;
