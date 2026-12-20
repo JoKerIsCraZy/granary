@@ -119,7 +119,7 @@ public sealed class InsightReportsViewModel(ISessionManager session, InsightRepo
         {
             var tab = request.Tab;
             var query = request.Filters.Query(refresh, account: tab != InsightTab.People, utc: tab is InsightTab.Ai or InsightTab.Bandwidth);
-            var zone = request.Filters.Zone == "UTC" ? TimeZoneInfo.Utc : time.LocalTimeZone;
+            var zone = request.Filters.DisplayZone(time);
             InsightPeople? people = null;
             InsightReport next = tab switch
             {
@@ -193,7 +193,7 @@ public sealed class InsightReportsViewModel(ISessionManager session, InsightRepo
         try
         {
             var filters = request.Filters with { UserId = link.UserId ?? request.Filters.UserId };
-            var zone = filters.Zone == "UTC" ? TimeZoneInfo.Utc : time.LocalTimeZone;
+            var zone = filters.DisplayZone(time);
             InsightReport result;
             if (link.TitleId is { Length: > 0 } id)
             {

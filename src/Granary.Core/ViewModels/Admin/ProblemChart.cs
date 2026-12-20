@@ -48,7 +48,7 @@ public sealed record ProblemChart
         _ => null,
     } : index is >= 1 and <= 3 ? RefusalKinds[index - 1] : null;
 
-    internal static ProblemChart Of(AdminProblemsReport report, ProblemList list, string? selected, TimeZoneInfo fallback)
+    internal static ProblemChart Of(AdminProblemsReport report, ProblemList list, string? selected, TimeZoneInfo zone)
     {
         if (report.Timeline is not { } days)
         {
@@ -71,7 +71,6 @@ public sealed record ProblemChart
         }
 
         // Count calendar days, including empty ones. An exclusive midnight and a daylight saving change must not add a bar.
-        var zone = report.Tz is { } id && TimeZoneInfo.TryFindSystemTimeZoneById(id, out var found) ? found : fallback;
         DateOnly Local(DateTimeOffset value) => DateOnly.FromDateTime(TimeZoneInfo.ConvertTime(value, zone).DateTime);
         DateOnly first = report.From is { } from ? Local(from) : days[0].Date;
         DateOnly last = report.To is { } to && to > DateTimeOffset.MinValue ? Local(to.AddTicks(-1)) : days[^1].Date;

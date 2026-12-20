@@ -1,4 +1,5 @@
 using Granary.Core.Api.Admin;
+using Granary.Core.Texts;
 using Granary.Core.ViewModels;
 using Granary.Core.ViewModels.Admin;
 using Granary.Tests.Browse;
@@ -40,7 +41,7 @@ public sealed class AdminInsightsViewModelTests
         _silo.Map(Page, First);
     }
 
-    private AdminInsightsViewModel Create() => new(_session, new AdminInsightsApi(_silo.Http), new TestClock(AdminPayloads.Now),
+    private AdminInsightsViewModel Create(TimeProvider? clock = null) => new(_session, new AdminInsightsApi(_silo.Http), clock ?? new TestClock(AdminPayloads.Now),
         _silo.Logs.For<AdminInsightsViewModel>());
 
     [Fact]
@@ -54,6 +55,7 @@ public sealed class AdminInsightsViewModelTests
         Assert.Equal("30d", Assert.Single(_silo.To(Page)).Query("range"));
         Assert.All(_silo.Requests, request => Assert.Equal((HttpMethod.Get, "1", "7"), (request.Method, request.AsAccount, request.AsProfile)));
         Assert.Equal("3", vm.Cards[0].Value);
+        Assert.Equal("2", vm.Cards[1].Value);
         Assert.Equal("14", vm.Cards[4].Value);
         Assert.Equal(5, vm.Cards.Count);
         Assert.Equal("20", vm.RefusalChart.Total);
@@ -69,6 +71,99 @@ public sealed class AdminInsightsViewModelTests
         Assert.Equal("Series", row.Title);
         Assert.Equal("S01E03 · Episode", row.Subtitle);
         Assert.Contains("HLS not supported by client", Assert.Single(vm.Refusals).Evidence, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task AThirtyOneDayTimeline_GroupsPairsAndEndsWithASingleDay()
+    {
+        _silo.Map(Page, """
+            {
+              "from": "2026-01-01T00:00:00Z", "to": "2026-02-01T00:00:00Z", "tz": "UTC",
+              "totals": { "failed_starts": 5, "heavy_buffering": 3, "ended_before_picture": 2, "refused_starts": {} },
+              "timeline": [
+                { "date": "2026-01-01", "failed_starts": 2 },
+                { "date": "2026-01-02", "failed_starts": 2, "heavy_buffering": 2 },
+                { "date": "2026-01-03", "ended_before_picture": 1 },
+                { "date": "2026-01-31", "failed_starts": 1, "heavy_buffering": 1, "ended_before_picture": 1 }
+              ]
+            }
+            """);
+        var vm = Create();
+        await vm.LoadAsync(new("custom", "UTC", "2026-01-01", "2026-01-31", null, null), false, false);
+
+        var chart = vm.ProblemChart;
+        Assert.Equal(16, chart.Buckets.Count);
+        Assert.Equal("6", chart.Maximum);
+        Assert.Equal("10", chart.Total);
+        Assert.Equal((80d, 40d, 0d), Heights(chart.Buckets[0]));
+        Assert.Equal((0d, 0d, 20d), Heights(chart.Buckets[1]));
+        Assert.Equal((0d, 0d, 0d), Heights(chart.Buckets[^2]));
+        Assert.Equal((20d, 20d, 20d), Heights(chart.Buckets[^1]));
+        Assert.Equal(["50%", "30%", "20%"], chart.Legend.Select(series => series.Share));
+        Assert.Equal(DateText.MediumDate(new DateTime(2026, 1, 31)), chart.End);
+        Assert.Equal(chart.End, chart.Buckets[^1].Hint.Split('\n')[0]);
+        Assert.Equal($"{chart.Start} – {DateText.MediumDate(new DateTime(2026, 1, 2))}", chart.Buckets[0].Hint.Split('\n')[0]);
+
+        static (double, double, double) Heights(ProblemBucket bar) => (bar.First, bar.Second, bar.Third);
+    }
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(1)]
+    [InlineData(2)]
+    public async Task MissingGroupKeys_CannotApplyAnEmptyFilter(int index)
+    {
+        _silo.Map(Page, """
+            { "totals": { "refused_starts": {} }, "groups": [ { "key": null }, { "key": "" }, { "key": " " } ] }
+            """);
+        var vm = Create();
+        await vm.LoadAsync(Month, false, false);
+        await vm.SelectGroupAsync(index);
+        int reads = _silo.Requests.Count;
+
+        Assert.Equal(3, vm.Groups.Count);
+        foreach (var group in vm.Groups)
+        {
+            Assert.False(group.CanFilter);
+            await vm.ApplyGroupAsync(group);
+        }
+        Assert.Empty(vm.Chips);
+        Assert.Equal(reads, _silo.Requests.Count);
+    }
+
+    [Fact]
+    public async Task UtcFilter_UsesTheReportDayForBothListsChartsCoverageAndSession()
+    {
+        var clock = new ManualTimeProvider { Zone = TimeZoneInfo.CreateCustomTimeZone("West", TimeSpan.FromHours(-8), "West", "West") };
+        _silo.Map(Page, """
+            {
+              "from": "2026-01-02T00:00:00Z", "to": "2026-01-03T00:00:00Z",
+              "coverage": { "sessions": 1, "reports_since": "2026-01-02T00:30:00Z" },
+              "totals": { "failed_starts": 1, "refused_starts": { "fault": 1 } },
+              "timeline": [ { "date": "2026-01-02", "failed_starts": 1, "fault": 1 } ],
+              "problems": [ { "kind": "failed_start", "session_id": "s", "started_at": "2026-01-02T00:30:00Z" } ],
+              "refusals": [ { "kind": "fault", "last_at": "2026-01-02T00:30:00Z" } ]
+            }
+            """);
+        _silo.Map("api/v2/admin/playback-history/s", """{ "session_id": "s", "started_at": "2026-01-02T00:30:00Z" }""");
+        var vm = Create(clock);
+        await vm.LoadAsync(Month, false, false);
+
+        var instant = new DateTime(2026, 1, 2, 0, 30, 0, DateTimeKind.Utc);
+        string day = DateText.MediumDate(instant);
+        string stamp = DateText.DateTime(instant, seconds: false, medium: true);
+        Assert.Equal("UTC", Assert.Single(_silo.To(Page)).Query("tz"));
+        var row = Assert.Single(vm.Problems);
+        Assert.Equal(stamp, row.When);
+        Assert.Equal(stamp, Assert.Single(vm.Refusals).When);
+        Assert.Contains(day, vm.Coverage, StringComparison.Ordinal);
+        Assert.Equal(day, vm.ProblemChart.Start);
+        Assert.Equal(day, vm.RefusalChart.Start);
+        await vm.OpenSessionAsync(row);
+        Assert.Contains(vm.Details, field => field.Value == stamp);
+
+        await vm.LoadAsync(Month with { Zone = clock.Zone.Id }, false, false);
+        Assert.Equal(DateText.DateTime(instant.AddHours(-8), seconds: false, medium: true), Assert.Single(vm.Problems).When);
     }
 
     [Fact]

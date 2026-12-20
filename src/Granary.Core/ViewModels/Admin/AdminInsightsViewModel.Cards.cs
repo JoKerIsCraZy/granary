@@ -21,7 +21,7 @@ public sealed partial class AdminInsightsViewModel
     [ObservableProperty]
     public partial bool ShowRetention { get; private set; }
 
-    private void ShowTotals(AdminProblemsReport report)
+    private void ShowTotals(AdminProblemsReport report, TimeZoneInfo zone)
     {
         if (report.Totals is not { RefusedStarts: { } refused } totals)
         {
@@ -70,7 +70,7 @@ public sealed partial class AdminInsightsViewModel
             ? AppText.Get("web.admin.insights.problems.coverage", ("sessions_amount", ProblemPage.Amount(sessions)),
                 ("pictured", AdminText.Count(coverage.PicturedSessions)), ("sessions", AdminText.Count(sessions)),
                 ("unreported_amount", ProblemPage.Amount(coverage.UnreportedSessions)), ("unreported", AdminText.Count(coverage.UnreportedSessions)),
-                ("date", DateText.MediumDate(TimeZoneInfo.ConvertTime(since, time.LocalTimeZone).DateTime)))
+                ("date", DateText.MediumDate(TimeZoneInfo.ConvertTime(since, zone).DateTime)))
             : "";
         Policy = refused.Policy > 0 ? AppText.Get("web.admin.insights.problems.policyRefusals", ("policy", AdminText.Count(refused.Policy))) : "";
         ShowRetention = report.From < coverage?.RefusalsSince;

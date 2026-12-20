@@ -5,6 +5,9 @@ namespace Granary.Core.ViewModels.Admin;
 /// <summary>The web's shared time window and scope (admin-insights/insightsHelpers.ts).</summary>
 public sealed record InsightFilters(string Range, string? Zone, string? From, string? To, string? LibraryId, string? UserId)
 {
+    internal TimeZoneInfo DisplayZone(TimeProvider time, string? reported = null) =>
+        (Zone ?? reported) is { } id && TimeZoneInfo.TryFindSystemTimeZoneById(id, out var zone) ? zone : time.LocalTimeZone;
+
     internal QueryBuilder Query(bool refresh, bool account = true, bool utc = false) =>
         new QueryBuilder().Add("range", Range).Add("tz", Zone)
             .Add("from_date", Range == "custom" ? From : null).Add("to_date", Range == "custom" ? To : null)

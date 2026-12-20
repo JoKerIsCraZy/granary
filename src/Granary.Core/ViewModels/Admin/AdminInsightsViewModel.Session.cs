@@ -120,8 +120,8 @@ public sealed partial class AdminInsightsViewModel
         Add(AppText.Get("web.admin.history.detail.field.profile"), entry.ProfileName);
         Add(AppText.Get("web.admin.history.detail.field.client"), Join(entry.ClientName, entry.ClientVersion, entry.DevicePlatform));
         Add(AppText.Get("web.admin.history.detail.field.library"), entry.LibraryName);
-        Add(AppText.Get("web.admin.history.detail.field.started"), Timestamp(entry.StartedAt, time.LocalTimeZone));
-        Add(AppText.Get("web.admin.history.detail.field.ended"), Timestamp(entry.EndedAt, time.LocalTimeZone));
+        Add(AppText.Get("web.admin.history.detail.field.started"), Timestamp(entry.StartedAt, _reportZone));
+        Add(AppText.Get("web.admin.history.detail.field.ended"), Timestamp(entry.EndedAt, _reportZone));
         Add(AppText.Get("web.admin.history.detail.field.watched"), Duration(entry.PlayedSeconds));
         Add(AppText.Get("web.admin.history.detail.field.paused"), Duration(entry.PausedSeconds));
         Add(AppText.Get("web.admin.history.detail.field.endPosition"), Duration(entry.EndPositionSeconds));
