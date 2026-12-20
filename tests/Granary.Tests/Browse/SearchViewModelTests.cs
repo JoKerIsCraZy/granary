@@ -33,6 +33,25 @@ public sealed class SearchViewModelTests
     private static string? Read(HttpRequestMessage request, string name) => new BrowseRequest(request.Method, request.RequestUri!, null).Query(name);
 
     [Fact]
+    public async Task ANewFirstPageAfterAnExpiredCursor_AlsoReplacesTheOverview()
+    {
+        int pages = 0;
+        _silo.Map(CatalogPath, request => Read(request, "cursor") is not null
+            ? BrowseFakeSilo.Problem(400, ProblemCodes.InvalidCursor)
+            : BrowseFakeSilo.Json(++pages == 1 ? Page("c1", Item("old")) : Page(null, Item("new"))));
+        var search = Create();
+        await search.ActivateAsync("heat");
+        search.ShowLibraryCommand.Execute(null);
+
+        await search.LoadMoreCommand.ExecuteAsync(null);
+        search.ShowViewCommand.Execute(SearchView.Overview);
+
+        Assert.Equal("new", Assert.Single(search.Cards).Id);
+        Assert.Equal("new", Assert.Single(search.BestCards).Id);
+        Assert.False(search.ShowsAllResults);
+    }
+
+    [Fact]
     public async Task Typing_SearchesOncePausedFor300Milliseconds()
     {
         var search = Create();

@@ -13,6 +13,17 @@ public sealed class LocalPlaybackTests : IAsyncDisposable
     public ValueTask DisposeAsync() => _fixture.DisposeAsync();
 
     [Fact]
+    public async Task AHandedOverPosition_WinsOverTheDownloadsResumePointAndRewind()
+    {
+        _fixture.Device.ResumeRewindSeconds = 7;
+        await _fixture.Harness.AddPlayableAsync();
+
+        await _fixture.StartAsync(PlayRequest.At("ep_5", 120).OnlyFor("srv1", "7"));
+
+        Assert.Equal(TimeSpan.FromSeconds(120), Assert.Single(_fixture.Engine.Loaded).Start);
+    }
+
+    [Fact]
     public async Task ADownloadedTitle_PlaysTheLocalFile_WithoutAServerSession()
     {
         var download = await _fixture.Harness.AddPlayableAsync();
