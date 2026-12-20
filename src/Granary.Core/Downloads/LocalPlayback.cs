@@ -138,6 +138,10 @@ public sealed partial class LocalPlayback : IServerPlayback
 
     public ServerPlaybackStatus Status { get; private set; } = new(ServerPlaybackPhase.Preparing);
 
+    // Before the first frame Retry repeats the original request. After it, the last position is known
+    // even while the disk and the server still hold an older one.
+    internal double? RetryPosition => _played && double.IsFinite(_position) && _position >= 0 ? _position : null;
+
     public string Title { get; }
 
     public string Subtitle { get; }
