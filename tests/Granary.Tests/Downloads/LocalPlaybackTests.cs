@@ -12,15 +12,36 @@ public sealed class LocalPlaybackTests : IAsyncDisposable
 
     public ValueTask DisposeAsync() => _fixture.DisposeAsync();
 
-    [Fact]
-    public async Task AHandedOverPosition_WinsOverTheDownloadsResumePointAndRewind()
+    [Theory]
+    [InlineData(120, 120)]
+    [InlineData(0, 0)]
+    [InlineData(7198, 7198)]
+    [InlineData(7200, 1823.5)]
+    public async Task AHandedOverPosition_WithinTheFileWinsOverResumeAndRewind(double given, double expected)
     {
         _fixture.Device.ResumeRewindSeconds = 7;
         await _fixture.Harness.AddPlayableAsync();
 
-        await _fixture.StartAsync(PlayRequest.At("ep_5", 120).OnlyFor("srv1", "7"));
+        await _fixture.StartAsync(PlayRequest.At("ep_5", given).OnlyFor("srv1", "7"));
 
-        Assert.Equal(TimeSpan.FromSeconds(120), Assert.Single(_fixture.Engine.Loaded).Start);
+        Assert.Equal(TimeSpan.FromSeconds(expected), Assert.Single(_fixture.Engine.Loaded).Start);
+    }
+
+    [Fact]
+    public async Task AHandedOverDownload_StopsIfTheProfileChangedDuringTheRead()
+    {
+        await _fixture.Harness.AddPlayableAsync();
+        _fixture.Silo.On(HttpMethod.Get, LocalPlaybackFixture.WatchPath, () =>
+        {
+            _fixture.Harness.Session.ProfileId = "8";
+            return ScriptedSilo.Json(System.Net.HttpStatusCode.OK, LocalPlaybackFixture.Watch())();
+        });
+
+        var playback = await _fixture.StartAsync(PlayRequest.At("ep_5", 120).OnlyFor("srv1", "7"));
+
+        Assert.Equal(ServerPlaybackPhase.Failed, playback!.Status.Phase);
+        Assert.False(playback.Status.CanRetry);
+        Assert.Empty(_fixture.Engine.Loaded);
     }
 
     [Fact]

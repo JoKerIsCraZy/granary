@@ -193,6 +193,10 @@ public sealed partial class LocalPlayback : IServerPlayback
         {
             await PrepareAndLoadAsync(request);
         }
+        catch (PlaybackUnavailableException ex)
+        {
+            SetStatus(new ServerPlaybackStatus(ServerPlaybackPhase.Failed, ex.Message, ex.CanRetry));
+        }
         catch (Exception ex)
         {
             // Only the kind: a file error's message holds the folder, with the Windows user's name.
@@ -208,11 +212,14 @@ public sealed partial class LocalPlayback : IServerPlayback
         // Only while the download's own server, account and profile are the active ones: another profile's settings are not this
         // download's, and account and profile ids are each server's, so another server's may carry the same.
         _server = IsOwnScope && _session.ActiveServer is { } active ? active.BaseUri : null;
-        var (preferences, detail, serverPosition) = await ReadFromServerAsync(request);
+        PlaybackStarter.RequireSignIn(request, _session.ActiveServer?.Id, _session.ProfileId);
+        var explicitStart = PlaybackStarter.ExplicitStart(request, DurationSeconds ?? 0);
+        var (preferences, detail, serverPosition) = await ReadFromServerAsync(resuming: explicitStart is null);
         if (_stopping)
         {
             return;
         }
+        PlaybackStarter.RequireSignIn(request, _session.ActiveServer?.Id, _session.ProfileId);
         if (!IsOwnScope)
         {
             // Another profile became the active one while they were read: they answered as that one (the title's state did not,
@@ -234,7 +241,7 @@ public sealed partial class LocalPlayback : IServerPlayback
         SetStatus(Status);
         TracksChanged?.Invoke(this, EventArgs.Empty);
         ReadTrickplay();
-        double start = StartSeconds(request, serverPosition);
+        double start = explicitStart ?? ResumeSeconds(request, serverPosition);
         _position = start;
         _logger.LogInformation("Playing download {DownloadId} from this PC at {Start:F1} s (audio track {Audio})", _download.Record.DownloadId, start,
             AudioTrack?.ToString(CultureInfo.InvariantCulture) ?? "as the file has it");
@@ -250,7 +257,7 @@ public sealed partial class LocalPlayback : IServerPlayback
 
     // The profile's settings and the title as the server has it, each within the budget, or neither: a download plays without,
     // with the settings this PC last read for the profile.
-    private async Task<(PlaybackPreferences Preferences, WatchDetail? Detail, double? ServerPosition)> ReadFromServerAsync(PlayRequest request)
+    private async Task<(PlaybackPreferences Preferences, WatchDetail? Detail, double? ServerPosition)> ReadFromServerAsync(bool resuming)
     {
         if (_server is not { } server)
         {
@@ -258,12 +265,12 @@ public sealed partial class LocalPlayback : IServerPlayback
         }
         using var budget = new CancellationTokenSource(PreferencesBudget, _time);
         var preferences = ReadPreferencesAsync(server, budget.Token);
-        bool pending = HasUnsentProgress;
+        bool pending = resuming && HasUnsentProgress;
         var detail = await ReadDetailAsync(server, budget.Token);
         var settings = await preferences;
         // Android's tryLocalPlayback: an answer prepared before a send can arrive after it. Read once more
         // within the original budget. If that fails, keep the track choices but resume from this PC.
-        if (pending && detail is not null && !HasUnsentProgress && !request.FromBeginning && request.StartSeconds is null)
+        if (pending && detail is not null && !HasUnsentProgress)
         {
             if (_stopping || !IsOwnScope || budget.IsCancellationRequested || await ReadDetailAsync(server, budget.Token) is not { } fresh)
             {
@@ -271,7 +278,7 @@ public sealed partial class LocalPlayback : IServerPlayback
             }
             detail = fresh;
         }
-        double? position = detail is null || HasUnsentProgress ? null : detail.UserData?.PositionSeconds ?? 0;
+        double? position = !resuming || detail is null || HasUnsentProgress ? null : detail.UserData?.PositionSeconds ?? 0;
         return (settings, detail, position);
     }
 
@@ -312,18 +319,14 @@ public sealed partial class LocalPlayback : IServerPlayback
     }
 
     /// <summary>
-    /// Where the title starts: 0 to start over; else where the profile left it, rewound by this PC's Rewind on resume
+    /// Where the profile left the title, rewound by this PC's Rewind on resume
     /// (<see cref="ResumeRewind"/>) unless the request suppresses it, as a stream starts. The point is the server's while it
     /// answers; this PC's own when it does not, or when this PC recorded one the server has not answered for yet
     /// (<see cref="HasUnsentProgress"/>): that one is the newer. One at the title's very end starts over (the Apple app's
     /// <c>resolvedResumePosition</c>).
     /// </summary>
-    private double StartSeconds(PlayRequest request, double? serverPosition)
+    private double ResumeSeconds(PlayRequest request, double? serverPosition)
     {
-        if (request.FromBeginning)
-        {
-            return 0;
-        }
         var record = _download.Record;
         double position = serverPosition ?? (_store?.Find(record.Scope, record.DownloadId)?.Record.ResumeMs ?? record.ResumeMs ?? 0) / 1000.0;
         if (position <= 0 || !double.IsFinite(position) || (DurationSeconds is { } duration && position >= duration - EndMargin))

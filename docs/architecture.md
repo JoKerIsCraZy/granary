@@ -2585,11 +2585,13 @@ while the server answers.
   anew: `Keep` keeps nothing for an account whose clear is under way (`DownloadStore.IsClearPending`, from `MarkCleared`
   to `EndClear`; see "Signing out"). After a sign-out that failed the clear has ended, and the account's next read is
   kept as ever.
-- **Where it starts.** Start over starts at 0. A resume starts where the profile left the title: the server's point when
+- **Where it starts.** Start over starts at 0. A phone's explicit position inside the file wins over a saved
+  position, as in both mobile apps. As for a stream, the player checks the sign-in before and after the reads and
+  honours an explicit position without rewinding, even in the last five seconds. A resume uses the server's point when
   the watch detail came, else this PC's own (`DownloadRecord.ResumeMs`). This PC's own also holds while it has a position
   of the title the server has not answered for (`OfflineProgressQueue.HasUnsent`): that one is the newer, whatever the
   server still says. If the position was sent during the read, the player asks once more within the same three seconds,
-  as Android does. Without a fresh answer it uses the local position. A point within 5 s of the end starts over (the Apple app's `resolvedResumePosition`). This PC's Rewind on resume applies as for a stream (`ResumeRewind`; not to a
+  as Android does. Without a fresh answer it uses the local position. A saved point within 5 s of the end starts over (the Apple app's `resolvedResumePosition`). This PC's Rewind on resume applies as for a stream (`ResumeRewind`; not to a
   change of episode), though neither app rewinds a local play: the setting is the viewer's for every resume on this PC.
 - **Audio.** The file holds every track. It starts with the title page's pick where that names a track of this file (the
   same ordinal for the same file, else the first track of that language, for a copy the server prepared with fewer
