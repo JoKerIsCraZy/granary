@@ -62,7 +62,7 @@
 
     <StackPanel Spacing="20">
         <!-- The header: how many streams, Refresh, and how often the page reads itself again. -->
-        <Grid ColumnSpacing="16">
+        <Grid x:Name="ActivityHeader" ColumnSpacing="16">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="Auto" />

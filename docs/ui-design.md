@@ -2056,13 +2056,23 @@ stream's commands on Activity and what Users does to accounts, invitations and i
   the web's. "No active streams" or "No streams match your filters" when nothing shows. The page's subtitle stays
   "2 active streams across 1 node": the web's summary line after it (video transcodes, the bandwidth out, remote and
   paused streams) is not taken yet.
-- **Insights** (`AdminInsightsView` on `AdminInsightsViewModel`) shows playback problems from the web's Problems tab.
-  The time range starts at 30 days. Seven days, 90 days, one year and all time are available. Refresh asks the server
-  for fresh counts. Four tiles show problems, failed starts including server faults, heavy buffering and all refused
-  attempts. The recent sessions give the title, viewer, client, device and evidence, including how much of playback
-  stalled. Refused starts show a reason and a count for each group. On servers with paging the lists have separate
-  Load more buttons. Older reports say when only the newest rows are shown. Without the Problems capability, the
-  page shows Unavailable.
+- **Insights** follows the web's `pages/admin-insights/AdminInsights.tsx`. The title, subtitle, History, Reset and Refresh
+  sit above a horizontally scrolling strip of underlined tabs. Activity opens first. It reuses the native stream view
+  under the shared header, with current and recent subtitle jobs on servers that offer them.
+  - The shared toolbar starts at 30 days and offers seven or 90 days, one year, all time and two inclusive dates.
+    Library, account and timezone picks appear where the web offers them. The page keeps the filters between tabs.
+  - Playback shows starts, watch time, completions and peak streams above the volume chart, weekday and hour heatmap,
+    daily peaks, viewing patterns, active viewers and end reasons. Cards wrap, wide tables scroll horizontally, and
+    hovering a chart bucket shows its counts. The web's chart choices use native selectors.
+  - Problems appears on supporting servers. Its cards, timeline, group breakdown and lists of sessions and refused
+    attempts follow `ProblemsTab.tsx`. The three tables have separate page sizes and cursors. A session opens its
+    playback details. Older servers show truncation notices. Filters last for the current view.
+  - Titles ranks movies, shows and libraries by plays, watch time or viewers. Library shows coverage, genres, ratings,
+    decades and first plays. People searches and sorts accounts and expands their profiles. Native dialogs show
+    title and person details and the playback history. A library row narrows the current report.
+  - Devices shows client and codec compatibility, transcoding, resolution, app versions and track use. Bandwidth and
+    AI use server-wide daily series with source, provider, model and feature breakdowns.
+  - The web's dashboard pin controls and navigation to its diagnostic logs are outside this view.
 - **Users** (`AdminUsersView` on `AdminUsersViewModel`, the web's `pages/AdminUsers.tsx`): "Users", its line, and on
   the right the web's badge "Public signups on →" (emerald outline) or "Public signups off →" (secondary), shown once the
   settings are read, Access Groups (outline, small) and + Add User (small). The badge and Access Groups open those pages

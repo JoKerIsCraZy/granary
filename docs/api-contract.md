@@ -1433,19 +1433,29 @@ tracks ([8.8.1](#881-initial-track-selection-before-start)) → `POST /api/v2/pl
 
 Every call needs an administrator account (`role` `admin`, `Account.IsAdmin`); anyone else gets 403, and so does an
 administrator account on a profile that is not its primary one (the server's "acting administrator"). Granary reads the
-web's Dashboard, Activity and the Problems report in Insights. It sends Activity's commands, reads what the activity
-indicator shows (12.3) and manages accounts, invitations and invite codes in Users (7.16a to 7.16c).
+web's Dashboard, Activity and Insights. It sends Activity's commands, reads what the activity indicator shows
+(12.3) and manages accounts, invitations and invite codes in Users (7.16a to 7.16c).
 
-- Admin → Insights reads `GET /api/v2/admin/insights/capabilities`. It needs `available`, `problems` and no refusal
-  in `allowed`. With `problems_page` it reads `GET /api/v2/admin/insights/problems/page`, otherwise
-  `GET /api/v2/admin/insights/problems`. Both take `range` (7d, 30d, 90d, 1y or all), `tz` (IANA when known)
-  and, on a manual refresh, `refresh=true`. Both return `totals`, `problems` and `refusals`. Only server faults
-  among the refused starts count towards `totals.problems`. Each refusal row groups attempts by viewer, profile,
-  title, reason and client. The older read caps each list at 100 and marks a shorter view of the report with
-  `problems_truncated` or `refusals_truncated`. The paged read takes `problems_limit=20`, `refusals_limit=20` and
-  `groups_limit=1` (groups are unused). To extend one list send only its `problems_cursor` or `refusals_cursor`,
-  from the matching `*_page.next_cursor` when `has_more` is true. Each cursor carries the report cutoff.
-  An `invalid_cursor` restarts both lists (silo-server `internal/apiv2/admin_insights_problems.go`).
+- Insights reads `GET /api/v2/admin/insights/capabilities`. The Problems tab needs `available`, `problems` and no
+  refusal in `allowed`. Filter choices use the existing library and admin user lists. Live streams use Activity's API.
+- Reports use GET under `/api/v2/admin/insights/`. All take `range` (7d, 30d, 90d, 1y, all or custom), `tz` (IANA),
+  inclusive `from_date` and `to_date` for custom windows, and `refresh=true` for manual refresh. Send `library_id`
+  and `user_id` where selected. The web's People tab omits `user_id`. Server-wide `bandwidth` and `ai` omit both.
+  - `activity` gives playback totals, buckets, peaks and a heatmap starting on Monday. `titles` ranks up to ten
+    entries per list by `sort` (plays, watch_time, viewers). `titles/{content_id}` gives the title, viewers and episodes.
+    A person scopes activity, top titles and title details to `user_id` and optionally `profile_id`.
+  - `library` gives coverage, genres, ratings, decades and first plays. `people` accepts `search`, `sort`, `dir`,
+    `offset` and `limit=50`. `devices` takes `min_sessions` (5 or 1) for the codec matrix. `bandwidth` gives daily
+    egress and peaks by source. `ai` gives UTC daily tokens, requests, audio and model and feature use.
+  - With `problems_page` read `problems/page`, otherwise `problems`. Both take `group_by`, optional `client_name`,
+    `device_platform`, `device_model`, `play_method` and `adaptation_reason`. Only server faults among refused starts
+    count towards problems. The older endpoint flags truncated lists. The paged report takes `include_total=true`,
+    optional `problem_kind` and `refusal_kind`, and separate `*_limit` (10/25/50/100) and `*_cursor` for groups,
+    problems and refusals. An expired cursor or a page lost to retention restarts the report.
+- `GET /api/v2/admin/playback-history` uses `limit=50` and the next `cursor`. A problem opens
+  `GET /api/v2/admin/playback-history/{session_id}`. When `GET /api/v2/admin/subtitle-jobs/capabilities` reports
+  available and allowed, read `GET /api/v2/admin/subtitle-jobs` with `limit=10` and optional `cursor`. Expanding
+  the list reads `GET /api/v2/admin/subtitle-jobs/history` by `period` (day, week or month).
 - `GET /api/v2/admin/stats` → `{ "active_streams", "total_movies", "total_movie_files", "total_shows", "total_show_files",
   "total_files", "total_storage_bytes", "total_users", "advisory_titles", "watch_providers" }`.
 - `GET /api/v2/admin/server/status` → `{ "started_at", "restart_required", "health": { "errors_24h", "warnings_24h",
