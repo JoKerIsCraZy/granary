@@ -952,7 +952,7 @@
   "settingsManifest.catalog.hide_unwatched_episode_images.description": [
     {
       "type": 0,
-      "value": "Zeichnet das Vorschaubild einer Folge weich, bis du sie zu schauen beginnst."
+      "value": "Zeichnet das Vorschaubild einer Folge weich, bis du sie zu schauen beginnst, damit das Bild nichts von der Handlung verrät."
     }
   ],
   "settingsManifest.catalog.hide_unwatched_episode_images.label": [
@@ -1006,7 +1006,7 @@
   "settingsManifest.playback.audio_language.unsetLabel": [
     {
       "type": 0,
-      "value": "Originalsprache"
+      "value": "Keine Vorgabe"
     }
   ],
   "settingsManifest.playback.auto_play_next.label": [
@@ -9781,154 +9781,6 @@
     {
       "type": 0,
       "value": "Admin-Navigation"
-    }
-  ],
-  "web.admin.subtitleJobs.auto": [
-    {
-      "type": 0,
-      "value": "Automatisch"
-    }
-  ],
-  "web.admin.subtitleJobs.both": [
-    {
-      "type": 0,
-      "value": "Transkription und Übersetzung"
-    }
-  ],
-  "web.admin.subtitleJobs.cancel": [
-    {
-      "type": 0,
-      "value": "Untertitel-Auftrag für "
-    },
-    {
-      "type": 1,
-      "value": "title"
-    },
-    {
-      "type": 0,
-      "value": " abbrechen"
-    }
-  ],
-  "web.admin.subtitleJobs.cancelError": [
-    {
-      "type": 0,
-      "value": "Der Untertitel-Auftrag konnte nicht abgebrochen werden."
-    }
-  ],
-  "web.admin.subtitleJobs.completed": [
-    {
-      "type": 0,
-      "value": "Abgeschlossen"
-    }
-  ],
-  "web.admin.subtitleJobs.day": [
-    {
-      "type": 0,
-      "value": "Letzte 24 Stunden"
-    }
-  ],
-  "web.admin.subtitleJobs.empty": [
-    {
-      "type": 0,
-      "value": "Keine abgeschlossenen oder fehlgeschlagenen Aufträge in diesem Zeitraum."
-    }
-  ],
-  "web.admin.subtitleJobs.failed": [
-    {
-      "type": 0,
-      "value": "Fehlgeschlagen"
-    }
-  ],
-  "web.admin.subtitleJobs.file": [
-    {
-      "type": 0,
-      "value": "Datei "
-    },
-    {
-      "type": 1,
-      "value": "id"
-    }
-  ],
-  "web.admin.subtitleJobs.historyError": [
-    {
-      "type": 0,
-      "value": "Der Verlauf der Untertitel-Aufträge konnte nicht geladen werden."
-    }
-  ],
-  "web.admin.subtitleJobs.languages": [
-    {
-      "type": 0,
-      "value": "Häufigste Sprachen nach abgeschlossenen Aufträgen"
-    }
-  ],
-  "web.admin.subtitleJobs.loadError": [
-    {
-      "type": 0,
-      "value": "Die Untertitel-Aufträge konnten nicht geladen werden."
-    }
-  ],
-  "web.admin.subtitleJobs.month": [
-    {
-      "type": 0,
-      "value": "Letzte 30 Tage"
-    }
-  ],
-  "web.admin.subtitleJobs.more": [
-    {
-      "type": 0,
-      "value": "Weitere Aufträge anzeigen"
-    }
-  ],
-  "web.admin.subtitleJobs.period": [
-    {
-      "type": 0,
-      "value": "Zeitraum"
-    }
-  ],
-  "web.admin.subtitleJobs.recent": [
-    {
-      "type": 0,
-      "value": "Letzte Aufträge"
-    }
-  ],
-  "web.admin.subtitleJobs.requester": [
-    {
-      "type": 0,
-      "value": "Angefragt von "
-    },
-    {
-      "type": 1,
-      "value": "name"
-    }
-  ],
-  "web.admin.subtitleJobs.title": [
-    {
-      "type": 0,
-      "value": "KI-Untertitel-Aufträge"
-    }
-  ],
-  "web.admin.subtitleJobs.transcribe": [
-    {
-      "type": 0,
-      "value": "Transkription"
-    }
-  ],
-  "web.admin.subtitleJobs.translate": [
-    {
-      "type": 0,
-      "value": "Übersetzung"
-    }
-  ],
-  "web.admin.subtitleJobs.unknownRequester": [
-    {
-      "type": 0,
-      "value": "Unbekannte anfragende Person"
-    }
-  ],
-  "web.admin.subtitleJobs.week": [
-    {
-      "type": 0,
-      "value": "Letzte 7 Tage"
     }
   ],
   "web.admin.tasks.detail.columns.attempts": [

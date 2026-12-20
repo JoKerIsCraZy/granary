@@ -944,7 +944,7 @@
   "settingsManifest.catalog.hide_unwatched_episode_images.description": [
     {
       "type": 0,
-      "value": "Blur an episode's thumbnail until you start watching it."
+      "value": "Blur an episode's thumbnail until you start watching it, so the image does not give away the story."
     }
   ],
   "settingsManifest.catalog.hide_unwatched_episode_images.label": [
@@ -998,7 +998,7 @@
   "settingsManifest.playback.audio_language.unsetLabel": [
     {
       "type": 0,
-      "value": "Original language"
+      "value": "No preference"
     }
   ],
   "settingsManifest.playback.auto_play_next.label": [
@@ -9753,150 +9753,6 @@
     {
       "type": 0,
       "value": "Admin navigation"
-    }
-  ],
-  "web.admin.subtitleJobs.auto": [
-    {
-      "type": 0,
-      "value": "Automatic"
-    }
-  ],
-  "web.admin.subtitleJobs.both": [
-    {
-      "type": 0,
-      "value": "Transcription and translation"
-    }
-  ],
-  "web.admin.subtitleJobs.cancel": [
-    {
-      "type": 0,
-      "value": "Cancel subtitle job for "
-    },
-    {
-      "type": 1,
-      "value": "title"
-    }
-  ],
-  "web.admin.subtitleJobs.cancelError": [
-    {
-      "type": 0,
-      "value": "Couldn’t cancel the subtitle job."
-    }
-  ],
-  "web.admin.subtitleJobs.completed": [
-    {
-      "type": 0,
-      "value": "Completed"
-    }
-  ],
-  "web.admin.subtitleJobs.day": [
-    {
-      "type": 0,
-      "value": "Last 24 hours"
-    }
-  ],
-  "web.admin.subtitleJobs.empty": [
-    {
-      "type": 0,
-      "value": "No completed or failed jobs in this period."
-    }
-  ],
-  "web.admin.subtitleJobs.failed": [
-    {
-      "type": 0,
-      "value": "Failed"
-    }
-  ],
-  "web.admin.subtitleJobs.file": [
-    {
-      "type": 0,
-      "value": "File "
-    },
-    {
-      "type": 1,
-      "value": "id"
-    }
-  ],
-  "web.admin.subtitleJobs.historyError": [
-    {
-      "type": 0,
-      "value": "Couldn’t load subtitle job history."
-    }
-  ],
-  "web.admin.subtitleJobs.languages": [
-    {
-      "type": 0,
-      "value": "Top languages by completed jobs"
-    }
-  ],
-  "web.admin.subtitleJobs.loadError": [
-    {
-      "type": 0,
-      "value": "Couldn’t load subtitle jobs."
-    }
-  ],
-  "web.admin.subtitleJobs.month": [
-    {
-      "type": 0,
-      "value": "Last 30 days"
-    }
-  ],
-  "web.admin.subtitleJobs.more": [
-    {
-      "type": 0,
-      "value": "Show more jobs"
-    }
-  ],
-  "web.admin.subtitleJobs.period": [
-    {
-      "type": 0,
-      "value": "Time period"
-    }
-  ],
-  "web.admin.subtitleJobs.recent": [
-    {
-      "type": 0,
-      "value": "Recent jobs"
-    }
-  ],
-  "web.admin.subtitleJobs.requester": [
-    {
-      "type": 0,
-      "value": "Requested by "
-    },
-    {
-      "type": 1,
-      "value": "name"
-    }
-  ],
-  "web.admin.subtitleJobs.title": [
-    {
-      "type": 0,
-      "value": "AI subtitle jobs"
-    }
-  ],
-  "web.admin.subtitleJobs.transcribe": [
-    {
-      "type": 0,
-      "value": "Transcription"
-    }
-  ],
-  "web.admin.subtitleJobs.translate": [
-    {
-      "type": 0,
-      "value": "Translation"
-    }
-  ],
-  "web.admin.subtitleJobs.unknownRequester": [
-    {
-      "type": 0,
-      "value": "Unknown requester"
-    }
-  ],
-  "web.admin.subtitleJobs.week": [
-    {
-      "type": 0,
-      "value": "Last 7 days"
     }
   ],
   "web.admin.tasks.detail.columns.attempts": [
