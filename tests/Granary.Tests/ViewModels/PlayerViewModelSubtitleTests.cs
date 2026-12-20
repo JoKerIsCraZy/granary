@@ -41,8 +41,10 @@ public sealed class PlayerViewModelSubtitleTests
 
     private static string Json(SubtitleAppearance look) => look.ToJson().GetRawText();
 
-    [Fact]
-    public async Task ATitleChange_DoesNotDiscardAQueuedBrightnessSave()
+    [Theory]
+    [InlineData("7", true)]
+    [InlineData("8", false)]
+    public async Task AQueuedBrightnessSave_FollowsTheProfileAcrossTitles(string profile, bool saves)
     {
         var viewModel = await PlayingWithBrightnessAsync(new SubtitleBrightness(90, 60, 40));
         viewModel.OpenAppearanceCommand.Execute(null);
@@ -50,6 +52,7 @@ public sealed class PlayerViewModelSubtitleTests
         viewModel.SdrBrightness = 80;
         viewModel.HdrBrightness = 45;
 
+        _settings.Owner = ("srv1", "1", profile);
         await viewModel.StartAsync(PlayRequest.Resume("movie-2"));
         _settings.Gate.SetResult();
         // A later look save runs on the same queue, after both brightness changes.
@@ -57,7 +60,8 @@ public sealed class PlayerViewModelSubtitleTests
         viewModel.Look.PickFontColor("#22c55e");
         await Until(() => _settings.Writes.Any(w => w.StartsWith("save " + SettingKeys.SubtitleAppearance, StringComparison.Ordinal)));
 
-        Assert.Contains(_settings.Writes, w => w.Contains("\"hdr\":45", StringComparison.Ordinal));
+        Assert.Equal(saves, _settings.Writes.Exists(w => w.Contains("\"hdr\":45", StringComparison.Ordinal)));
+        Assert.Equal(new SubtitleBrightness(90, 60, 40), _engine.SubtitleBrightness);
     }
 
     [Fact]

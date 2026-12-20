@@ -132,7 +132,8 @@ monitor's peak. Everything else plays exactly as before.
   says it in every snapshot (`PlaybackSnapshot.SubtitleRange`), with one raised for each change, paused too, which is
   what the player's panel shows. The output is never Dolby Vision: mpv maps such a title to PQ and it goes out as HDR10, so the HDR value
   applies to it, as Silo's Android client picks the range its display shows; the Dolby Vision value is kept for the
-  profile's other devices. What is dimmed, and how (`MpvPlaybackEngine.SubtitleBrightness.cs`):
+  profile's other devices. Queued changes follow the profile across a title change. A late save cannot change
+  the new title's picture. What is dimmed, and how (`MpvPlaybackEngine.SubtitleBrightness.cs`):
   - **Text subtitles** (those Granary styles): the red, green and blue of the look's colours are scaled and their alpha
     kept (`SubtitleOptions`), as the clients dim a caption, in SDR and HDR alike.
   - **Image subtitles**, only while HDR goes out: `image-subs-hdr-peak`, the level in nits mpv draws their white at on an
