@@ -33,6 +33,25 @@ public sealed class SearchViewModelTests
     private static string? Read(HttpRequestMessage request, string name) => new BrowseRequest(request.Method, request.RequestUri!, null).Query(name);
 
     [Fact]
+    public async Task AnExpiredCursor_CanRestartWithNoTitles()
+    {
+        int pages = 0;
+        _silo.Map(PeoplePath, People());
+        _silo.Map(CatalogPath, request => Read(request, "cursor") is not null
+            ? BrowseFakeSilo.Problem(400, ProblemCodes.InvalidCursor)
+            : BrowseFakeSilo.Json(++pages == 1 ? Page("c1", Item("old")) : Page(null)));
+        var search = Create();
+        await search.ActivateAsync("heat");
+
+        await search.LoadMoreCommand.ExecuteAsync(null);
+
+        Assert.Empty(search.Cards);
+        Assert.Empty(search.BestCards);
+        Assert.False(search.ShowsAllResults);
+        Assert.True(search.ShowsNothingFound);
+    }
+
+    [Fact]
     public async Task ANewFirstPageAfterAnExpiredCursor_AlsoReplacesTheOverview()
     {
         int pages = 0;
@@ -260,6 +279,7 @@ public sealed class SearchViewModelTests
         Assert.Equal(2, requests.Count);
         Assert.Equal(requests[0].Query("poster_width"), requests[1].Query("poster_width"));
         Assert.Equal(["m1", "m2"], search.Cards.Select(c => c.Id));
+        Assert.Equal("m1", Assert.Single(search.BestCards).Id);
     }
 
     [Theory]
