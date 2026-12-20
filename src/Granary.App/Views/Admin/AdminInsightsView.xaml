@@ -109,6 +109,8 @@
                       Background="{StaticResource SiloSurfaceBrush}" BorderThickness="0" Visibility="Collapsed">
                 <StackPanel Spacing="12">
                     <StackPanel x:Name="JobRows" Spacing="8" />
+                    <TextBlock x:Name="JobsError" Style="{StaticResource AdminErrorTextStyle}" Visibility="Collapsed"
+                               Text="{x:Bind t:AppText.Get('web.admin.insights.loadError')}" />
                     <Button x:Name="MoreJobs" Click="OnMoreJobs" Style="{StaticResource SiloSettingsGhostButtonStyle}"
                             Content="{x:Bind t:AppText.Get('granary.admin.subtitleJobs.more')}" />
                     <Grid ColumnSpacing="12">

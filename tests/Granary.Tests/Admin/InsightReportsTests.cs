@@ -8,6 +8,11 @@ namespace Granary.Tests.Admin;
 public sealed class InsightReportsTests
 {
     private const string Root = "api/v2/admin/insights/";
+    private const string History = "api/v2/admin/playback-history";
+    private const string Jobs = "api/v2/admin/subtitle-jobs";
+    private const string FirstPage = """{"items":[],"page":{"has_more":true,"next_cursor":"first"}}""";
+    private const string NewPage = """{"items":[],"page":{"has_more":true,"next_cursor":"new"}}""";
+    private const string LatePage = """{"items":[],"page":{"has_more":true,"next_cursor":"late"}}""";
     private readonly FakeSessionManager _session = AdminUserPayloads.OwnerSession();
     private readonly BrowseFakeSilo _silo = new();
     private static readonly InsightFilters Filters = new("custom", "Europe/Berlin", "2026-01-01", "2026-01-30", "2", "4");
@@ -121,6 +126,136 @@ public sealed class InsightReportsTests
         var points = vm.Report.Sections[0].Plots![0].Points;
         Assert.Equal(["2026-01-02", "2026-01-03", "2026-01-04"], points.Select(p => p.Label));
         Assert.Equal([0d, 100d, 0d], points.Select(p => p.Values[0]));
+    }
+
+    [Fact]
+    public async Task ANewDrillDown_DisplacesAnOlderDetailRead()
+    {
+        var held = new TaskCompletionSource<HttpResponseMessage>(TaskCreationOptions.RunContinuationsAsynchronously);
+        _silo.Map(Root + "titles", "{}");
+        _silo.Map(Root + "titles/first", (_, _) => held.Task);
+        _silo.Map(Root + "titles/second", """{"title":"Second","summary":{"plays":4}}""");
+        var vm = Create();
+        vm.Activate();
+        await vm.LoadAsync(new(InsightTab.Titles, Filters));
+
+        var old = vm.DetailAsync(new(TitleId: "first"));
+        var current = await vm.DetailAsync(new(TitleId: "second"));
+        held.SetResult(BrowseFakeSilo.Json("""{"title":"First","summary":{"plays":3}}"""));
+
+        Assert.Equal("Second", current.Title);
+        Assert.Same(InsightReport.Empty, await old);
+    }
+
+    [Fact]
+    public async Task ClosingADialog_DropsAnInFlightTitleAndCancelsItsRead()
+    {
+        var held = new TaskCompletionSource<HttpResponseMessage>(TaskCreationOptions.RunContinuationsAsynchronously);
+        CancellationToken read = default;
+        _silo.Map(Root + "titles", "{}");
+        _silo.Map(Root + "titles/film", (_, token) =>
+        {
+            read = token;
+            return held.Task;
+        });
+        var vm = Create();
+        vm.Activate();
+        await vm.LoadAsync(new(InsightTab.Titles, Filters));
+        var loading = vm.DetailAsync(new(TitleId: "film"));
+
+        vm.CloseDialog();
+        held.SetResult(BrowseFakeSilo.Json("""{"title":"Film","summary":{"plays":1}}"""));
+        Assert.Same(InsightReport.Empty, await loading);
+        Assert.True(read.IsCancellationRequested);
+        Assert.NotEmpty(vm.Report.Sections);
+    }
+
+    [Fact]
+    public async Task History_LabelsTheStartTime()
+    {
+        _silo.Map(History, """{"items":[{"media_title":"Film","started_at":"2026-01-02T00:30:00Z"}]}""");
+        var vm = Create();
+        vm.Activate();
+        var section = Assert.Single((await vm.HistoryAsync()).Sections);
+        Assert.Equal("Started", section.Headers![^1]);
+        Assert.NotEmpty(Assert.Single(section.Rows).Cells[^1]);
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task ReopeningHistory_DiscardsThePreviousDialogsContinuation(bool closeFirst)
+    {
+        var held = new TaskCompletionSource<HttpResponseMessage>(TaskCreationOptions.RunContinuationsAsynchronously);
+        _silo.Map(History, FirstPage);
+        var vm = Create();
+        vm.Activate();
+        await vm.HistoryAsync();
+        _silo.Map(History, (_, _) => held.Task);
+        var old = vm.HistoryAsync(true);
+        if (closeFirst)
+        {
+            vm.CloseDialog();
+            Assert.False(vm.HasMoreHistory);
+            Assert.Same(InsightReport.Empty, await vm.HistoryAsync(true));
+        }
+        _silo.Map(History, NewPage);
+        await vm.HistoryAsync();
+        held.SetResult(BrowseFakeSilo.Json(LatePage));
+        var late = await old;
+
+        await vm.HistoryAsync(true);
+        Assert.Equal([null, "first", null, "new"], _silo.To(History).Select(r => r.Query("cursor")));
+        Assert.Same(InsightReport.Empty, late);
+        Assert.False(vm.HasMoreHistory);
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task RefreshingJobs_DiscardsThePreviousContinuation(bool clearFirst)
+    {
+        var held = new TaskCompletionSource<HttpResponseMessage>(TaskCreationOptions.RunContinuationsAsynchronously);
+        _silo.Map(Jobs + "/capabilities", """{"available":true,"allowed":true,"state":"available"}""");
+        _silo.Map(Jobs, FirstPage);
+        var vm = Create();
+        vm.Activate();
+        await vm.JobsAsync();
+        _silo.Map(Jobs, (_, _) => held.Task);
+        var old = vm.JobsAsync(true);
+        if (clearFirst)
+        {
+            vm.ClearReport();
+            Assert.False(vm.HasMoreJobs);
+            Assert.Null(await vm.JobsAsync(true));
+        }
+        _silo.Map(Jobs, NewPage);
+        await vm.JobsAsync();
+        held.SetResult(BrowseFakeSilo.Json(LatePage));
+        var late = await old;
+
+        await vm.JobsAsync(true);
+        Assert.Equal([null, "first", null, "new"], _silo.To(Jobs).Select(r => r.Query("cursor")));
+        Assert.Null(late);
+        Assert.False(vm.HasMoreJobs);
+    }
+
+    [Fact]
+    public async Task FailedJobsContinuation_RetriesTheSamePage()
+    {
+        _silo.Map(Jobs + "/capabilities", """{"available":true,"allowed":true,"state":"available"}""");
+        _silo.Map(Jobs, FirstPage);
+        var vm = Create();
+        vm.Activate();
+        await vm.JobsAsync();
+        _silo.Map(Jobs, _ => BrowseFakeSilo.Problem(500, "internal"));
+        Assert.Null(await vm.JobsAsync(true));
+        Assert.True(vm.HasMoreJobs);
+
+        _silo.Map(Jobs, """{"items":[{"title":"Second page"}]}""");
+        Assert.Equal("Second page", Assert.Single((await vm.JobsAsync(true))!.Rows).Label);
+        Assert.Equal([null, "first", "first"], _silo.To(Jobs).Select(r => r.Query("cursor")));
+        Assert.False(vm.HasMoreJobs);
     }
 
     [Fact]

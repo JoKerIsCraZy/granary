@@ -1220,7 +1220,9 @@ SiloHttp ─▶ ClientIdentityHandler ─▶ AuthenticationHandler ─▶ Socket
   against the page's account and profile before it reaches the view. `InsightPresentation` turns typed API results
   into cards, ordered sections, chart series and rows. `AdminInsightsView` lays them out with native WinUI controls.
   The Problems tab has its own `AdminInsightsViewModel` for the three cursor trails, group filters and session dialog.
-  The playback history and subtitle queue use independent cursors. No report or filter is written to disk.
+  Each history dialog owns its cursor. Closing the dialog or opening another detail cancels the previous read.
+  Refreshing the subtitle queue cancels pending pages. A failed continuation leaves its cursor available for retry.
+  No report or filter is written to disk.
 - Admin → Users and its Invitations tab act as the account and profile they were opened as (`AdminActor`, taken by
   `AdminActors.Of` when the list, an account's page or the tab opens; their dialogs and the sessions panel are handed the
   page's), as the web captures its admin authority. Every call of `AdminUsersApi` and `AdminInvitationsApi`, and the
