@@ -629,12 +629,18 @@ public sealed partial class SearchViewModel : ObservableObject
         {
             return;
         }
-        bool IsShown() => listing == _titles;
+        bool IsShown() => listing == _titles && run == _searchRun && !run.IsCancellationRequested;
         try
         {
-            await listing.LoadNextPageAsync(run.Token);
+            bool restarted = await listing.LoadNextPageAsync(run.Token);
             if (IsShown())
             {
+                if (restarted)
+                {
+                    // The overview is a snapshot of page one. Keep the other searches and replace that snapshot.
+                    ShowResults(ResultsQuery, listing, HasPeopleError ? null : People, failure: null);
+                    return;
+                }
                 HasError = false;
                 StatusText = "";
             }
