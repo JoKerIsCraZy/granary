@@ -274,15 +274,17 @@ public sealed partial class LocalPlayback : IServerPlayback
         var settings = await preferences;
         // Android's tryLocalPlayback: an answer prepared before a send can arrive after it. Read once more
         // within the original budget. If that fails, keep the track choices but resume from this PC.
-        if (pending && detail is not null && !HasUnsentProgress)
+        bool pendingAfter = resuming && HasUnsentProgress;
+        if (pending && detail is not null && !pendingAfter)
         {
             if (_stopping || !IsOwnScope || budget.IsCancellationRequested || await ReadDetailAsync(server, budget.Token) is not { } fresh)
             {
                 return (settings, detail, null);
             }
             detail = fresh;
+            pendingAfter = HasUnsentProgress;
         }
-        double? position = !resuming || detail is null || HasUnsentProgress ? null : detail.UserData?.PositionSeconds ?? 0;
+        double? position = !resuming || detail is null || pendingAfter ? null : detail.UserData?.PositionSeconds ?? 0;
         return (settings, detail, position);
     }
 

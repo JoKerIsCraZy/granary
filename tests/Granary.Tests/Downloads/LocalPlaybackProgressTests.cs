@@ -37,8 +37,8 @@ public sealed class LocalPlaybackProgressTests : IAsyncDisposable
     }
 
     [Theory]
-    [InlineData(600, 600)]
-    [InlineData(450, 450)]
+    [InlineData(600d, 600)]
+    [InlineData(450d, 450)]
     [InlineData(null, 600)]
     public async Task APositionSentDuringTheWatchRead_IsNotLostToAnOlderAnswer(double? latest, double expected)
     {
