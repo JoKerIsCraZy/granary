@@ -5,6 +5,10 @@ writes them. Granary follows [Semantic Versioning](https://semver.org/). The app
 release's section is what its update says it changes (docs/release.md).
 
 ## [Unreleased]
+### Added
+
+- **Admin → Insights** shows failed starts, heavy buffering and refused playback attempts by time range on
+  Silo servers that offer the Problems report.
 
 ## [0.6.5] - 2026-12-13
 

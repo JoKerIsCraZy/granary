@@ -565,6 +565,68 @@ web.admin.downloads.preparation.worker.localServer
 web.admin.downloads.preparation.worker.node
 web.admin.downloads.preparation.worker.nodeWithId
 
+# Admin → Insights (pages/admin-insights/ProblemsTab.tsx and ProblemsLists.tsx), including the refusal reason codes.
+web.admin.insights.filter.rangeLabel
+web.admin.insights.loadError
+web.admin.insights.problems.card.failedStarts
+web.admin.insights.problems.card.inSessionsOnly
+web.admin.insights.problems.card.problems
+web.admin.insights.problems.card.refusedByServer
+web.admin.insights.problems.empty.noProblems
+web.admin.insights.problems.evidence.noPicture
+web.admin.insights.problems.evidence.playerError
+web.admin.insights.problems.evidence.serverEnded
+web.admin.insights.problems.evidence.stalled
+web.admin.insights.problems.group.unknown
+web.admin.insights.problems.kind.endedBeforePicture
+web.admin.insights.problems.kind.failedStart
+web.admin.insights.problems.kind.fault
+web.admin.insights.problems.kind.heavyBuffering
+web.admin.insights.problems.kind.notSupported
+web.admin.insights.problems.kind.policy
+web.admin.insights.problems.reason.adaptation_exhausted
+web.admin.insights.problems.reason.adaptation_unavailable
+web.admin.insights.problems.reason.audio_conversion_unsupported
+web.admin.insights.problems.reason.audio_transcoding_disabled
+web.admin.insights.problems.reason.bitrate_policy_unavailable
+web.admin.insights.problems.reason.capacity_unavailable
+web.admin.insights.problems.reason.client_hls_unsupported
+web.admin.insights.problems.reason.conversion_tool_unavailable
+web.admin.insights.problems.reason.dv_conversion_unsupported
+web.admin.insights.problems.reason.hdr_transcode_unsupported
+web.admin.insights.problems.reason.internal_error
+web.admin.insights.problems.reason.local_transcode_disabled
+web.admin.insights.problems.reason.no_alternate_version
+web.admin.insights.problems.reason.policy_denied
+web.admin.insights.problems.reason.route_capacity_unavailable
+web.admin.insights.problems.reason.routing_policy_unsatisfied
+web.admin.insights.problems.reason.source_metadata_incomplete
+web.admin.insights.problems.reason.source_unavailable
+web.admin.insights.problems.reason.source_unreadable
+web.admin.insights.problems.reason.stream_limit_reached
+web.admin.insights.problems.reason.subtitle_burn_in_source_unsupported
+web.admin.insights.problems.reason.subtitle_codec_unsupported
+web.admin.insights.problems.reason.subtitle_conversion_unsupported
+web.admin.insights.problems.reason.subtitle_track_invalid
+web.admin.insights.problems.reason.subtitle_track_unavailable
+web.admin.insights.problems.reason.subtitle_unavailable_in_version
+web.admin.insights.problems.reason.transcode_limit_reached
+web.admin.insights.problems.reason.transcode_node_unavailable
+web.admin.insights.problems.reason.transcode_start_failed
+web.admin.insights.problems.reason.transcoding_disabled
+web.admin.insights.problems.reason.video_conversion_unsupported
+web.admin.insights.problems.recentProblems
+web.admin.insights.problems.refusalRetention
+web.admin.insights.problems.refusedStarts
+web.admin.insights.problems.truncated.newest
+web.admin.insights.range.1y
+web.admin.insights.range.30d
+web.admin.insights.range.7d
+web.admin.insights.range.90d
+web.admin.insights.range.all
+web.admin.insights.title
+web.admin.insights.titles.unknownTitle
+
 # More of Admin → Activity's words: a stream's commands and their answers, as the web's AdminSessionActions
 # (components/AdminSessionActions.tsx), as above under web.admin.activity.bitrate.limit.
 web.admin.sessions.playback.action.message
@@ -745,6 +807,7 @@ web.admin.settings.inviteCodes.usageCount
 web.admin.shell.mobileHeader.eyebrow
 web.admin.shell.nav.page.activity.label
 web.admin.shell.nav.page.dashboard.label
+web.admin.shell.nav.page.insights.label
 # The admin sidebar's Manage section and its Users page (lib/adminNavigation.ts): src/Granary.App/Views/AdminPage.xaml(.cs).
 web.admin.shell.nav.page.users.label
 web.admin.shell.nav.section.manage
