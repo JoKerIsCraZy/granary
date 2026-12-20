@@ -2066,7 +2066,8 @@ stream's commands on Activity and what Users does to accounts, invitations and i
     hovering a chart bucket shows its counts. The web's chart choices use native selectors.
   - Problems appears on supporting servers. Its cards, timeline, group breakdown and lists of sessions and refused
     attempts follow `ProblemsTab.tsx`. The three tables have separate page sizes and cursors. A session opens its
-    playback details. Older servers show truncation notices. Filters last for the current view.
+    playback details. The selected time zone applies to the charts, coverage, rows and session details. Groups
+    without a key cannot be selected. Older servers show truncation notices. Filters last for the current view.
   - Titles ranks movies, shows and libraries by plays, watch time or viewers. Library shows coverage, genres, ratings,
     decades and first plays. People searches and sorts accounts and expands their profiles. Native dialogs show
     title and person details and the playback history. A library row narrows the current report.

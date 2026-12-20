@@ -14,6 +14,7 @@ public sealed partial class AdminInsightsViewModel(ISessionManager session, Admi
     private CancellationTokenSource? _run;
     private AdminActor? _actor;
     private InsightFilters? _filters;
+    private TimeZoneInfo _reportZone = TimeZoneInfo.Utc;
     private ProblemOptions _options = new();
     private bool _paged;
 
@@ -167,7 +168,7 @@ public sealed partial class AdminInsightsViewModel(ISessionManager session, Admi
                     selected = selected.First();
                     continue;
                 }
-                Show(report, selected);
+                Show(report, selected, filters.DisplayZone(time, report.Tz));
                 return;
             }
         }
@@ -205,7 +206,7 @@ public sealed partial class AdminInsightsViewModel(ISessionManager session, Admi
         }
     }
 
-    private void Show(AdminProblemsReport report, ProblemOptions selected)
+    private void Show(AdminProblemsReport report, ProblemOptions selected, TimeZoneInfo zone)
     {
         var options = selected with
         {
@@ -213,15 +214,16 @@ public sealed partial class AdminInsightsViewModel(ISessionManager session, Admi
             Problems = selected.Problems.Show(_paged, report.ProblemsPage, report.Problems.Count, report.ProblemsBefore, report.ProblemsTotal, report.ProblemsTruncated),
             Refusals = selected.Refusals.Show(_paged, report.RefusalsPage, report.Refusals.Count, report.RefusalsBefore, report.RefusalsTotal, report.RefusalsTruncated),
         };
-        ShowTotals(report);
+        _reportZone = zone;
+        ShowTotals(report, zone);
         _options = options;
         Chips = ActiveChips();
         Groups = [.. report.Groups.Select(GroupOf)];
-        Problems = [.. report.Problems.Select(row => AdminInsightRow.Of(row, time.LocalTimeZone))];
-        Refusals = [.. report.Refusals.Select(row => AdminInsightRow.Of(row, time.LocalTimeZone))];
-        ProblemChart = ProblemChart.Of(report, ProblemList.Problems, options.Problems.Kind, time.LocalTimeZone);
+        Problems = [.. report.Problems.Select(row => AdminInsightRow.Of(row, zone))];
+        Refusals = [.. report.Refusals.Select(row => AdminInsightRow.Of(row, zone))];
+        ProblemChart = ProblemChart.Of(report, ProblemList.Problems, options.Problems.Kind, zone);
         RefusalChart = HasRefusals || options.Refusals.Kind is not null || report.Totals?.RefusedStarts is { Fault: > 0 } or { Policy: > 0 } or { NotSupported: > 0 }
-            ? ProblemChart.Of(report, ProblemList.Refusals, options.Refusals.Kind, time.LocalTimeZone) : new();
+            ? ProblemChart.Of(report, ProblemList.Refusals, options.Refusals.Kind, zone) : new();
         OnPropertyChanged(nameof(HasGroups));
         OnPropertyChanged(nameof(HasProblems));
         OnPropertyChanged(nameof(HasRefusals));

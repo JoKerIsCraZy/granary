@@ -129,7 +129,8 @@ public sealed partial class AdminInsightsViewModel
         {
             buffering += " " + AppText.Get("web.admin.insights.problems.group.unverified", ("count", AdminText.Count(group.UnverifiedWebSessions)));
         }
-        return new(key, label, WithGroup(GroupKeys[GroupIndex], key) != _options, AdminText.Count(group.Sessions),
+        bool canFilter = !string.IsNullOrWhiteSpace(key) && WithGroup(GroupKeys[GroupIndex], key) != _options;
+        return new(key, label, canFilter, AdminText.Count(group.Sessions),
             AdminText.Count(group.PicturedSessions), AdminText.Count(group.FailedStarts), AdminText.Count(group.EndedBeforePicture),
             buffering, AdminText.Count(group.RefusedStarts));
     }
