@@ -21,6 +21,7 @@ public sealed partial class AdminPage : Page, IDockSpace, IPadSections
 {
     private AdminDashboardView? _dashboard;
     private AdminActivityView? _activity;
+    private AdminInsightsView? _insights;
     private AdminUsersView? _users;
     private AdminUserDetailView? _detail;
     // The Users tab to show next: its own, or Invitations or Invite Codes when Open asked for one. A pick in the sidebar opens
@@ -57,6 +58,7 @@ public sealed partial class AdminPage : Page, IDockSpace, IPadSections
         DeactivateAll();
         _dashboard?.Release();
         _activity?.Release();
+        _insights?.Release();
         _users?.Release();
         _detail?.Release();
         Bindings.StopTracking();
@@ -111,6 +113,11 @@ public sealed partial class AdminPage : Page, IDockSpace, IPadSections
                     Show(_activity);
                     await _activity.ActivateAsync();
                     break;
+                case AdminPages.Insights:
+                    _insights ??= new AdminInsightsView();
+                    Show(_insights);
+                    await _insights.ViewModel.ActivateAsync();
+                    break;
                 case AdminPages.Users:
                     await ShowUsersAsync();
                     break;
@@ -140,6 +147,7 @@ public sealed partial class AdminPage : Page, IDockSpace, IPadSections
     {
         _dashboard?.Deactivate();
         _activity?.Deactivate();
+        _insights?.ViewModel.Deactivate();
         _users?.Deactivate();
         CloseDetail();
     }

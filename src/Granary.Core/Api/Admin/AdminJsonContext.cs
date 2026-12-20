@@ -8,6 +8,8 @@ namespace Granary.Core.Api.Admin;
     PropertyNamingPolicy = JsonKnownNamingPolicy.SnakeCaseLower,
     DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull,
     PropertyNameCaseInsensitive = false)]
+[JsonSerializable(typeof(AdminInsightsCapabilities))]
+[JsonSerializable(typeof(AdminProblemsReport))]
 [JsonSerializable(typeof(AdminDashboardStats))]
 [JsonSerializable(typeof(AdminServerStatus))]
 [JsonSerializable(typeof(AdminBuildInfo))]

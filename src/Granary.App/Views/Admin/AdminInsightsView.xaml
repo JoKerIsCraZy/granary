@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl
+    x:Class="Granary.App.Views.Admin.AdminInsightsView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Granary.App.Views.Admin"
+    xmlns:controls="using:Granary.App.Controls"
+    xmlns:admin="using:Granary.Core.ViewModels.Admin"
+    xmlns:t="using:Granary.Core.Texts"
+    AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.insights.title')}">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="ms-appx:///Themes/SiloSettings.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <Style x:Key="InsightCard" TargetType="Border">
+                <Setter Property="Background" Value="{StaticResource SiloSurfaceBrush}" />
+                <Setter Property="BorderBrush" Value="{StaticResource SiloBorderBrush}" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="CornerRadius" Value="16" />
+                <Setter Property="Padding" Value="20,16" />
+            </Style>
+            <DataTemplate x:Key="InsightItem" x:DataType="admin:AdminInsightRow">
+                <Grid Padding="0,12" BorderBrush="{StaticResource SiloBorderBrush}" BorderThickness="0,1,0,0"
+                      ColumnSpacing="16" RowSpacing="4">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2*" />
+                        <ColumnDefinition Width="3*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <TextBlock Text="{x:Bind Title}" FontFamily="{StaticResource SiloFontSemiBold}" FontSize="14"
+                               TextWrapping="Wrap" Foreground="{StaticResource SiloForegroundBrush}" />
+                    <TextBlock Grid.Column="1" Text="{x:Bind Kind}" FontFamily="{StaticResource SiloFontSemiBold}" FontSize="14"
+                               TextWrapping="Wrap" Foreground="{StaticResource SiloForegroundBrush}" />
+                    <TextBlock Grid.Row="1" Text="{x:Bind Detail}" Style="{StaticResource SiloSettingsMutedTextStyle}" TextWrapping="Wrap" />
+                    <TextBlock Grid.Row="1" Grid.Column="1" Text="{x:Bind Evidence}" Style="{StaticResource SiloSettingsMutedTextStyle}" TextWrapping="Wrap" />
+                </Grid>
+            </DataTemplate>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <StackPanel Spacing="20">
+        <Grid ColumnSpacing="12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="{x:Bind t:AppText.Get('web.admin.insights.title')}" Style="{StaticResource SiloSettingsPageTitleStyle}"
+                       AutomationProperties.HeadingLevel="Level1" />
+            <Button Grid.Column="1" Style="{StaticResource SiloSettingsOutlineButtonStyle}" Command="{x:Bind ViewModel.RefreshCommand}"
+                    Content="{x:Bind t:AppText.Get('web.admin.dashboard.page.refresh')}" IsEnabled="{x:Bind ViewModel.CanRead, Mode=OneWay}" />
+        </Grid>
+        <StackPanel Orientation="Horizontal" Spacing="12">
+            <TextBlock Text="{x:Bind t:AppText.Get('web.admin.insights.filter.rangeLabel')}" Style="{StaticResource SiloSettingsMutedTextStyle}"
+                       VerticalAlignment="Center" />
+            <ComboBox x:Name="RangePicker" MinWidth="130" Style="{StaticResource SiloSettingsComboBoxStyle}"
+                      AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.insights.filter.rangeLabel')}" />
+            <ProgressRing Width="24" Height="24" IsActive="{x:Bind ViewModel.IsLoading, Mode=OneWay}" />
+        </StackPanel>
+        <TextBlock Text="{x:Bind ViewModel.ErrorText, Mode=OneWay}" Visibility="{x:Bind ViewModel.HasError, Mode=OneWay}"
+                   Foreground="{StaticResource SiloDestructiveBrush}" TextWrapping="Wrap" />
+        <TextBlock Text="{x:Bind t:AppText.Get('web.admin.dashboard.widgets.statTile.unavailable')}"
+                   Visibility="{x:Bind ViewModel.IsUnavailable, Mode=OneWay}" Style="{StaticResource SiloSettingsMutedTextStyle}" />
+        <StackPanel Spacing="16" Visibility="{x:Bind ViewModel.HasReport, Mode=OneWay}">
+            <controls:ColumnsPanel MinColumnWidth="196" MaxColumns="4" EvenRows="True">
+                <local:AdminStatTileView Tile="{x:Bind ViewModel.Total, Mode=OneWay}" Glyph="&#xE7BA;" />
+                <local:AdminStatTileView Tile="{x:Bind ViewModel.Failed, Mode=OneWay}" Glyph="&#xEA39;" />
+                <local:AdminStatTileView Tile="{x:Bind ViewModel.Buffering, Mode=OneWay}" Glyph="&#xE916;" />
+                <local:AdminStatTileView Tile="{x:Bind ViewModel.Refused, Mode=OneWay}" Glyph="&#xE711;" />
+            </controls:ColumnsPanel>
+            <TextBlock Text="{x:Bind t:AppText.Get('web.admin.insights.problems.empty.noProblems')}" Style="{StaticResource SiloSettingsMutedTextStyle}"
+                       Visibility="{x:Bind ViewModel.IsEmpty, Mode=OneWay}" />
+            <TextBlock Text="{x:Bind ViewModel.TruncatedText}" Style="{StaticResource SiloSettingsMutedTextStyle}"
+                       Visibility="{x:Bind ViewModel.Truncated, Mode=OneWay}" />
+            <Border Style="{StaticResource InsightCard}" Visibility="{x:Bind ViewModel.ShowsProblems, Mode=OneWay}">
+                <StackPanel Spacing="10">
+                    <TextBlock Text="{x:Bind t:AppText.Get('web.admin.insights.problems.recentProblems')}" FontFamily="{StaticResource SiloFontBold}"
+                               FontSize="16" AutomationProperties.HeadingLevel="Level2" />
+                    <ItemsControl ItemsSource="{x:Bind ViewModel.Problems}" ItemTemplate="{StaticResource InsightItem}" IsTabStop="False"
+                                  AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.insights.problems.recentProblems')}" />
+                    <Button Content="{x:Bind t:AppText.Get('web.admin.activity.ipLookup.loadMore')}" Style="{StaticResource SiloSettingsOutlineButtonStyle}"
+                            Command="{x:Bind ViewModel.MoreProblemsCommand}" Visibility="{x:Bind ViewModel.HasMoreProblems, Mode=OneWay}"
+                            IsEnabled="{x:Bind ViewModel.CanRead, Mode=OneWay}" />
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource InsightCard}" Visibility="{x:Bind ViewModel.ShowsRefusals, Mode=OneWay}">
+                <StackPanel Spacing="10">
+                    <TextBlock Text="{x:Bind t:AppText.Get('web.admin.insights.problems.refusedStarts')}" FontFamily="{StaticResource SiloFontBold}"
+                               FontSize="16" AutomationProperties.HeadingLevel="Level2" />
+                    <ItemsControl ItemsSource="{x:Bind ViewModel.Refusals}" ItemTemplate="{StaticResource InsightItem}" IsTabStop="False"
+                                  AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.insights.problems.refusedStarts')}" />
+                    <Button Content="{x:Bind t:AppText.Get('web.admin.activity.ipLookup.loadMore')}" Style="{StaticResource SiloSettingsOutlineButtonStyle}"
+                            Command="{x:Bind ViewModel.MoreRefusalsCommand}" Visibility="{x:Bind ViewModel.HasMoreRefusals, Mode=OneWay}"
+                            IsEnabled="{x:Bind ViewModel.CanRead, Mode=OneWay}" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </StackPanel>
+</UserControl>

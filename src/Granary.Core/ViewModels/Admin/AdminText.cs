@@ -299,7 +299,7 @@ public static class AdminText
     // A season's or episode's number as the web passes it into a message, a string as written: "3".
     private static string Plain(int? number) => number?.ToString(CultureInfo.InvariantCulture) ?? "";
 
-    private static string Duration(long seconds)
+    internal static string Duration(long seconds)
     {
         if (seconds < 60)
         {

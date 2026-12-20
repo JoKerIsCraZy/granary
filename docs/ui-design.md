@@ -1997,10 +1997,10 @@ entry is chosen, and a controller's bumpers, which go from the chosen entry, do 
 ## Admin
 
 For an administrator (`Account.IsAdmin`) the sidebar offers Admin above Settings, as the web's does. As Settings, the app's
-sidebar gives way to the area's own (`AdminPage`, 260 px): "← Back to App", "Admin", MONITOR with Dashboard and
-Activity (the web's "2 live" in red beside it while streams run), MANAGE with Users (the one page of the web's Users
+sidebar gives way to the area's own (`AdminPage`, 260 px): "← Back to App", "Admin", MONITOR with Dashboard,
+Activity (the web's "2 live" in red beside it while streams run) and Insights, MANAGE with Users (the one page of the web's Users
 topic Granary has, with its Users, Invitations and Invite Codes tabs), and BUILD at its foot ("1715 · 13ad7a74", "dev build", "load failed"); as in Settings, the head and
-BUILD stay and the pages between them scroll in a window too short for them. Granary has these three pages only; the
+BUILD stay and the pages between them scroll in a window too short for them. Granary has these four pages only; the
 rest of the web's admin stays on the web. The pages switch inside
 the area, not in the app's history, so Back to App leaves it in one step. Pages scroll in a centred column of at most
 1400 px, padded 40 px; cards are the surface with a hairline and 16 px corners. Nothing here changes the server except a
@@ -2056,6 +2056,13 @@ stream's commands on Activity and what Users does to accounts, invitations and i
   the web's. "No active streams" or "No streams match your filters" when nothing shows. The page's subtitle stays
   "2 active streams across 1 node": the web's summary line after it (video transcodes, the bandwidth out, remote and
   paused streams) is not taken yet.
+- **Insights** (`AdminInsightsView` on `AdminInsightsViewModel`) shows playback problems from the web's Problems tab.
+  The time range starts at 30 days. Seven days, 90 days, one year and all time are available. Refresh asks the server
+  for fresh counts. Four tiles show problems, failed starts including server faults, heavy buffering and all refused
+  attempts. The recent sessions give the title, viewer, client, device and evidence, including how much of playback
+  stalled. Refused starts show a reason and a count for each group. On servers with paging the lists have separate
+  Load more buttons. Older reports say when only the newest rows are shown. Without the Problems capability, the
+  page shows Unavailable.
 - **Users** (`AdminUsersView` on `AdminUsersViewModel`, the web's `pages/AdminUsers.tsx`): "Users", its line, and on
   the right the web's badge "Public signups on →" (emerald outline) or "Public signups off →" (secondary), shown once the
   settings are read, Access Groups (outline, small) and + Add User (small). The badge and Access Groups open those pages

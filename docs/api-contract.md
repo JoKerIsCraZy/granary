@@ -1433,9 +1433,19 @@ tracks ([8.8.1](#881-initial-track-selection-before-start)) → `POST /api/v2/pl
 
 Every call needs an administrator account (`role` `admin`, `Account.IsAdmin`); anyone else gets 403, and so does an
 administrator account on a profile that is not its primary one (the server's "acting administrator"). Granary reads the
-web's Dashboard and Activity, sends Activity's commands and reads what the activity indicator shows (12.3), and manages
-accounts and invitations in Users (7.16a, 7.16b); nothing else of the admin API is used.
+web's Dashboard, Activity and the Problems report in Insights. It sends Activity's commands, reads what the activity
+indicator shows (12.3) and manages accounts, invitations and invite codes in Users (7.16a to 7.16c).
 
+- Admin → Insights reads `GET /api/v2/admin/insights/capabilities`. It needs `available`, `problems` and no refusal
+  in `allowed`. With `problems_page` it reads `GET /api/v2/admin/insights/problems/page`, otherwise
+  `GET /api/v2/admin/insights/problems`. Both take `range` (7d, 30d, 90d, 1y or all), `tz` (IANA when known)
+  and, on a manual refresh, `refresh=true`. Both return `totals`, `problems` and `refusals`. Only server faults
+  among the refused starts count towards `totals.problems`. Each refusal row groups attempts by viewer, profile,
+  title, reason and client. The older read caps each list at 100 and marks a shorter view of the report with
+  `problems_truncated` or `refusals_truncated`. The paged read takes `problems_limit=20`, `refusals_limit=20` and
+  `groups_limit=1` (groups are unused). To extend one list send only its `problems_cursor` or `refusals_cursor`,
+  from the matching `*_page.next_cursor` when `has_more` is true. Each cursor carries the report cutoff.
+  An `invalid_cursor` restarts both lists (silo-server `internal/apiv2/admin_insights_problems.go`).
 - `GET /api/v2/admin/stats` → `{ "active_streams", "total_movies", "total_movie_files", "total_shows", "total_show_files",
   "total_files", "total_storage_bytes", "total_users", "advisory_titles", "watch_providers" }`.
 - `GET /api/v2/admin/server/status` → `{ "started_at", "restart_required", "health": { "errors_24h", "warnings_24h",
