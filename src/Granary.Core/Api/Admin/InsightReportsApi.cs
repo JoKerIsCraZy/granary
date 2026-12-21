@@ -7,9 +7,21 @@ namespace Granary.Core.Api.Admin;
 public sealed class InsightReportsApi(SiloHttp http)
 {
     private const string Root = "api/v2/admin/";
+    private const string LayoutPath = Root + "dashboard/layout";
+
+    internal Task<Versioned<InsightLayout>> ReadLayoutAsync(AdminActor actor, CancellationToken token) =>
+        http.GetVersionedAsAccountProfileAsync(actor.Server, LayoutPath, actor.AccountId, actor.ProfileId,
+            AdminJsonContext.Default.InsightLayout, token);
+
+    internal Task SaveLayoutAsync(AdminActor actor, string version, InsightLayout updated, CancellationToken token) =>
+        http.SendIfMatchAsAccountProfileAsync(HttpMethod.Put, actor.Server, LayoutPath, actor.AccountId, actor.ProfileId,
+            version, updated, AdminJsonContext.Default.InsightLayout, token);
 
     private Task<T> ReadAsync<T>(AdminActor actor, string path, JsonTypeInfo<T> type, CancellationToken token) =>
         http.GetAsAccountProfileAsync(actor.Server, Root + path, actor.AccountId, actor.ProfileId, type, token);
+
+    internal Task<InsightUserProfiles> ProfilesAsync(AdminActor actor, string id, CancellationToken token) =>
+        ReadAsync(actor, "users/" + Uri.EscapeDataString(id) + "/profiles", AdminJsonContext.Default.InsightUserProfiles, token);
 
     internal Task<InsightPlayback> PlaybackAsync(AdminActor actor, QueryBuilder query, CancellationToken token) =>
         ReadAsync(actor, "insights/activity" + query, AdminJsonContext.Default.InsightPlayback, token);
@@ -35,9 +47,15 @@ public sealed class InsightReportsApi(SiloHttp http)
     internal Task<InsightAi> AiAsync(AdminActor actor, QueryBuilder query, CancellationToken token) =>
         ReadAsync(actor, "insights/ai" + query, AdminJsonContext.Default.InsightAi, token);
 
-    internal Task<InsightHistory> HistoryAsync(AdminActor actor, string? cursor, CancellationToken token) =>
-        ReadAsync(actor, "playback-history" + new QueryBuilder().Add("limit", 50).Add("cursor", cursor),
-            AdminJsonContext.Default.InsightHistory, token);
+    internal Task<InsightHistory> HistoryAsync(AdminActor actor, string? cursor, InsightHistoryFilter? filter, CancellationToken token)
+    {
+        var query = new QueryBuilder().Add("limit", 50).Add("cursor", cursor);
+        return ReadAsync(actor, "playback-history" + (filter?.Apply(query) ?? query), AdminJsonContext.Default.InsightHistory, token);
+    }
+
+    internal Task CancelJobAsync(AdminActor actor, string id, CancellationToken token) =>
+        http.SendAsAccountProfileAsync(HttpMethod.Post, actor.Server, Root + "subtitle-jobs/" + Uri.EscapeDataString(id) + "/cancel",
+            actor.AccountId, actor.ProfileId, token);
 
     internal Task<InsightJobHistory> RecentAsync(AdminActor actor, string period, CancellationToken token) =>
         ReadAsync(actor, "subtitle-jobs/history" + new QueryBuilder().Add("period", period), AdminJsonContext.Default.InsightJobHistory, token);

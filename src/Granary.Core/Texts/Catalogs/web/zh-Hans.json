@@ -1431,16 +1431,46 @@
       "value": "客户端"
     }
   ],
+  "web.admin.activity.column.actions": [
+    {
+      "type": 0,
+      "value": "操作"
+    }
+  ],
   "web.admin.activity.column.bitrate": [
     {
       "type": 0,
       "value": "码率"
     }
   ],
+  "web.admin.activity.column.playback": [
+    {
+      "type": 0,
+      "value": "播放"
+    }
+  ],
   "web.admin.activity.column.route": [
     {
       "type": 0,
       "value": "路由"
+    }
+  ],
+  "web.admin.activity.column.stream": [
+    {
+      "type": 0,
+      "value": "串流"
+    }
+  ],
+  "web.admin.activity.column.time": [
+    {
+      "type": 0,
+      "value": "时间"
+    }
+  ],
+  "web.admin.activity.column.user": [
+    {
+      "type": 0,
+      "value": "用户"
     }
   ],
   "web.admin.activity.detail.conversion": [
@@ -1679,6 +1709,60 @@
     {
       "type": 0,
       "value": "活动"
+    }
+  ],
+  "web.admin.activity.panel.loadingFfmpeg": [
+    {
+      "type": 0,
+      "value": "正在加载FFmpeg输出……"
+    }
+  ],
+  "web.admin.activity.panel.noFfmpegRows": [
+    {
+      "type": 0,
+      "value": "此会话还没有FFmpeg输出行。如果该会话是直接播放，或是未使用转码工作节点的Remux，这里不会显示任何内容。"
+    }
+  ],
+  "web.admin.activity.panel.stderr": [
+    {
+      "type": 0,
+      "value": "stderr"
+    }
+  ],
+  "web.admin.activity.panel.streamDetails": [
+    {
+      "type": 0,
+      "value": "串流详情"
+    }
+  ],
+  "web.admin.activity.panel.streamDetailsWithConsole": [
+    {
+      "type": 0,
+      "value": "串流详情和实时转码控制台"
+    }
+  ],
+  "web.admin.activity.realtime.connecting": [
+    {
+      "type": 0,
+      "value": "正在连接"
+    }
+  ],
+  "web.admin.activity.realtime.disconnected": [
+    {
+      "type": 0,
+      "value": "已断开"
+    }
+  ],
+  "web.admin.activity.realtime.heading": [
+    {
+      "type": 0,
+      "value": "实时更新"
+    }
+  ],
+  "web.admin.activity.realtime.live": [
+    {
+      "type": 0,
+      "value": "实时"
     }
   ],
   "web.admin.activity.reason.audioChannelsUnsupported.description": [
@@ -1945,6 +2029,24 @@
       "value": "详情"
     }
   ],
+  "web.admin.activity.row.ffmpeg": [
+    {
+      "type": 0,
+      "value": "FFmpeg"
+    }
+  ],
+  "web.admin.activity.row.ffmpegLogs": [
+    {
+      "type": 0,
+      "value": "FFmpeg日志"
+    }
+  ],
+  "web.admin.activity.row.hideFfmpeg": [
+    {
+      "type": 0,
+      "value": "隐藏FFmpeg"
+    }
+  ],
   "web.admin.activity.row.sessionActive": [
     {
       "type": 0,
@@ -1959,6 +2061,34 @@
     {
       "type": 0,
       "value": "视频"
+    }
+  ],
+  "web.admin.activity.row.viewLogs": [
+    {
+      "type": 0,
+      "value": "查看日志"
+    }
+  ],
+  "web.admin.activity.sort.group": [
+    {
+      "type": 0,
+      "value": "串流排序"
+    }
+  ],
+  "web.admin.activity.sort.heading": [
+    {
+      "type": 0,
+      "value": "排序"
+    }
+  ],
+  "web.admin.activity.summary.bandwidth": [
+    {
+      "type": 0,
+      "value": "输出"
+    },
+    {
+      "type": 1,
+      "value": "rate"
     }
   ],
   "web.admin.activity.summary.byNode": [
@@ -2017,6 +2147,26 @@
       "value": "count"
     }
   ],
+  "web.admin.activity.summary.paused": [
+    {
+      "type": 1,
+      "value": "count_text"
+    },
+    {
+      "type": 0,
+      "value": "个已暂停"
+    }
+  ],
+  "web.admin.activity.summary.remote": [
+    {
+      "type": 1,
+      "value": "count_text"
+    },
+    {
+      "type": 0,
+      "value": "个远程"
+    }
+  ],
   "web.admin.activity.summary.unknownOutputContainer": [
     {
       "type": 0,
@@ -2027,6 +2177,28 @@
     {
       "type": 0,
       "value": "未知来源"
+    }
+  ],
+  "web.admin.activity.summary.videoTranscodes": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "个视频转码"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
     }
   ],
   "web.admin.activity.transcodeMode.audioTranscode": [
@@ -2071,6 +2243,24 @@
     {
       "type": 1,
       "value": "id"
+    }
+  ],
+  "web.admin.activity.view.cards": [
+    {
+      "type": 0,
+      "value": "卡片"
+    }
+  ],
+  "web.admin.activity.view.label": [
+    {
+      "type": 0,
+      "value": "布局"
+    }
+  ],
+  "web.admin.activity.view.table": [
+    {
+      "type": 0,
+      "value": "表格"
     }
   ],
   "web.admin.backups.restore.caveat.restart": [
@@ -2601,6 +2791,30 @@
       "value": "查看全部"
     }
   ],
+  "web.admin.common.taskStatus.completed": [
+    {
+      "type": 0,
+      "value": "已完成"
+    }
+  ],
+  "web.admin.common.taskStatus.failed": [
+    {
+      "type": 0,
+      "value": "失败"
+    }
+  ],
+  "web.admin.common.taskStatus.queued": [
+    {
+      "type": 0,
+      "value": "排队中"
+    }
+  ],
+  "web.admin.common.taskStatus.running": [
+    {
+      "type": 0,
+      "value": "运行中"
+    }
+  ],
   "web.admin.dashboard.chart.columnReading": [
     {
       "type": 1,
@@ -2613,6 +2827,32 @@
     {
       "type": 1,
       "value": "value"
+    }
+  ],
+  "web.admin.dashboard.chart.inspectSamples": [
+    {
+      "type": 1,
+      "value": "chart"
+    },
+    {
+      "type": 0,
+      "value": "——使用方向键查看样本"
+    }
+  ],
+  "web.admin.dashboard.chart.total": [
+    {
+      "type": 0,
+      "value": "总计"
+    }
+  ],
+  "web.admin.dashboard.format.duration.minutes": [
+    {
+      "type": 1,
+      "value": "minutes"
+    },
+    {
+      "type": 0,
+      "value": "分钟"
     }
   ],
   "web.admin.dashboard.format.fileCount": [
@@ -2635,6 +2875,16 @@
       },
       "offset": 0,
       "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.dashboard.format.watchTimeHours": [
+    {
+      "type": 1,
+      "value": "hours"
+    },
+    {
+      "type": 0,
+      "value": "小时"
     }
   ],
   "web.admin.dashboard.page.refresh": [
@@ -2751,6 +3001,18 @@
       "value": "最近活动"
     }
   ],
+  "web.admin.dashboard.widgetCatalog.topProfiles.title": [
+    {
+      "type": 0,
+      "value": "最活跃的个人资料"
+    }
+  ],
+  "web.admin.dashboard.widgetCatalog.topTitles.title": [
+    {
+      "type": 0,
+      "value": "热门作品"
+    }
+  ],
   "web.admin.dashboard.widgets.activeStreams.label": [
     {
       "type": 0,
@@ -2779,6 +3041,48 @@
       "pluralType": "cardinal"
     }
   ],
+  "web.admin.dashboard.widgets.concurrentStreams.seriesLabel": [
+    {
+      "type": 0,
+      "value": "串流"
+    }
+  ],
+  "web.admin.dashboard.widgets.concurrentStreams.viewLines": [
+    {
+      "type": 0,
+      "value": "折线"
+    }
+  ],
+  "web.admin.dashboard.widgets.concurrentStreams.viewLinesLabel": [
+    {
+      "type": 0,
+      "value": "将每种播放方式显示为一条折线"
+    }
+  ],
+  "web.admin.dashboard.widgets.concurrentStreams.viewStacked": [
+    {
+      "type": 0,
+      "value": "堆叠"
+    }
+  ],
+  "web.admin.dashboard.widgets.concurrentStreams.viewStackedLabel": [
+    {
+      "type": 0,
+      "value": "堆叠显示播放方式"
+    }
+  ],
+  "web.admin.dashboard.widgets.concurrentStreams.viewTotal": [
+    {
+      "type": 0,
+      "value": "总计"
+    }
+  ],
+  "web.admin.dashboard.widgets.concurrentStreams.viewTotalLabel": [
+    {
+      "type": 0,
+      "value": "仅显示串流总数"
+    }
+  ],
   "web.admin.dashboard.widgets.egress.chartLabel": [
     {
       "type": 1,
@@ -2787,6 +3091,30 @@
     {
       "type": 0,
       "value": "内的出站流量，单位为兆比特每秒"
+    }
+  ],
+  "web.admin.dashboard.widgets.egress.downloadsSeries": [
+    {
+      "type": 0,
+      "value": "下载"
+    }
+  ],
+  "web.admin.dashboard.widgets.egress.duplicateNodeName": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "（#"
+    },
+    {
+      "type": 1,
+      "value": "id"
+    },
+    {
+      "type": 0,
+      "value": "）"
     }
   ],
   "web.admin.dashboard.widgets.egress.empty": [
@@ -2799,6 +3127,12 @@
     {
       "type": 0,
       "value": "无法加载出站流量历史。"
+    }
+  ],
+  "web.admin.dashboard.widgets.egress.otherBand": [
+    {
+      "type": 0,
+      "value": "其他"
     }
   ],
   "web.admin.dashboard.widgets.egress.peak": [
@@ -3814,6 +4148,12 @@
     {
       "type": 0,
       "value": "观看时长"
+    }
+  ],
+  "web.admin.history.detail.action.openMedia": [
+    {
+      "type": 0,
+      "value": "打开作品"
     }
   ],
   "web.admin.history.detail.column.delivered": [
@@ -14792,6 +15132,26 @@
       "value": " MiB"
     }
   ],
+  "web.common.format.size.pb": [
+    {
+      "type": 1,
+      "value": "size"
+    },
+    {
+      "type": 0,
+      "value": " PB"
+    }
+  ],
+  "web.common.format.size.tb": [
+    {
+      "type": 1,
+      "value": "size"
+    },
+    {
+      "type": 0,
+      "value": " TB"
+    }
+  ],
   "web.common.libraryType.audiobooks": [
     {
       "type": 0,
@@ -19227,6 +19587,18 @@
     {
       "type": 0,
       "value": "视频分辨率"
+    }
+  ],
+  "web.player.jellyfinSession.label": [
+    {
+      "type": 0,
+      "value": "JF"
+    }
+  ],
+  "web.player.jellyfinSession.title": [
+    {
+      "type": 0,
+      "value": "Jellyfin客户端"
     }
   ],
   "web.player.loadingVideo": [

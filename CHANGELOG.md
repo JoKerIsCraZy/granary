@@ -9,8 +9,8 @@ release's section is what its update says it changes (docs/release.md).
 
 - **Admin → Insights** opens with live streams and subtitle jobs. Explore playback, problems, titles, libraries,
   viewers, devices, bandwidth and AI usage by time range, with details for individual viewers, titles and problem sessions.
-  Problem reports and session details follow the selected time zone. Already loaded subtitle jobs stay visible
-  when you retry loading the next page.
+  Switch between stream cards and a sortable table, inspect a chart, follow a title back to its viewers or pin
+  a report to the dashboard. Library coverage uses a 0–100% scale. Problem reports follow the selected time zone.
 
 ## [0.6.5] - 2026-12-13
 

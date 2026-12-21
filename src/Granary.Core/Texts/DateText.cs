@@ -54,6 +54,9 @@ public static class DateText
     /// <summary>"November 2026": <c>{ month: "long", year: "numeric" }</c>.</summary>
     public const string MonthYear = "yMMMM";
 
+    /// <summary>"Nov 2026", a monthly tick on the Insights charts.</summary>
+    public const string ShortMonthYear = "yMMM";
+
     private static readonly AsyncLocal<DateTimePreferences?> InThisFlow = new();
     private static readonly Lazy<FormatLocale> British = new(() => FormatLocale.For("en-GB"));
     private static readonly Lazy<FormatLocale> American = new(() => FormatLocale.For("en-US"));
@@ -199,6 +202,7 @@ public static class DateText
             Month => "MMMM",
             ShortMonth => "MMM",
             MonthYear => "Y",
+            ShortMonthYear => locale.Culture.DateTimeFormat.YearMonthPattern.Replace("MMMM", "MMM", StringComparison.Ordinal),
             _ => "G",
         };
         return locale.Localize(value.ToString(format, locale.Culture));

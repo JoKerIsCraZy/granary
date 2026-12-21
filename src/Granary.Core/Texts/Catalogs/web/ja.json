@@ -1427,16 +1427,46 @@
       "value": "クライアント"
     }
   ],
+  "web.admin.activity.column.actions": [
+    {
+      "type": 0,
+      "value": "操作"
+    }
+  ],
   "web.admin.activity.column.bitrate": [
     {
       "type": 0,
       "value": "ビットレート"
     }
   ],
+  "web.admin.activity.column.playback": [
+    {
+      "type": 0,
+      "value": "再生"
+    }
+  ],
   "web.admin.activity.column.route": [
     {
       "type": 0,
       "value": "経路"
+    }
+  ],
+  "web.admin.activity.column.stream": [
+    {
+      "type": 0,
+      "value": "ストリーム"
+    }
+  ],
+  "web.admin.activity.column.time": [
+    {
+      "type": 0,
+      "value": "時間"
+    }
+  ],
+  "web.admin.activity.column.user": [
+    {
+      "type": 0,
+      "value": "ユーザー"
     }
   ],
   "web.admin.activity.detail.conversion": [
@@ -1667,6 +1697,60 @@
     {
       "type": 0,
       "value": "アクティビティ"
+    }
+  ],
+  "web.admin.activity.panel.loadingFfmpeg": [
+    {
+      "type": 0,
+      "value": "FFmpegの出力を読み込み中…"
+    }
+  ],
+  "web.admin.activity.panel.noFfmpegRows": [
+    {
+      "type": 0,
+      "value": "このセッションのFFmpeg出力はまだありません。ダイレクト再生、またはトランスコードワーカーを使わないRemuxのセッションでは、ここには何も表示されません。"
+    }
+  ],
+  "web.admin.activity.panel.stderr": [
+    {
+      "type": 0,
+      "value": "stderr"
+    }
+  ],
+  "web.admin.activity.panel.streamDetails": [
+    {
+      "type": 0,
+      "value": "ストリームの詳細"
+    }
+  ],
+  "web.admin.activity.panel.streamDetailsWithConsole": [
+    {
+      "type": 0,
+      "value": "ストリームの詳細とライブトランスコードコンソール"
+    }
+  ],
+  "web.admin.activity.realtime.connecting": [
+    {
+      "type": 0,
+      "value": "接続中"
+    }
+  ],
+  "web.admin.activity.realtime.disconnected": [
+    {
+      "type": 0,
+      "value": "切断"
+    }
+  ],
+  "web.admin.activity.realtime.heading": [
+    {
+      "type": 0,
+      "value": "リアルタイム更新"
+    }
+  ],
+  "web.admin.activity.realtime.live": [
+    {
+      "type": 0,
+      "value": "ライブ"
     }
   ],
   "web.admin.activity.reason.audioChannelsUnsupported.description": [
@@ -1933,6 +2017,24 @@
       "value": "詳細"
     }
   ],
+  "web.admin.activity.row.ffmpeg": [
+    {
+      "type": 0,
+      "value": "FFmpeg"
+    }
+  ],
+  "web.admin.activity.row.ffmpegLogs": [
+    {
+      "type": 0,
+      "value": "FFmpegログ"
+    }
+  ],
+  "web.admin.activity.row.hideFfmpeg": [
+    {
+      "type": 0,
+      "value": "FFmpegを非表示"
+    }
+  ],
   "web.admin.activity.row.sessionActive": [
     {
       "type": 0,
@@ -1947,6 +2049,34 @@
     {
       "type": 0,
       "value": "映像"
+    }
+  ],
+  "web.admin.activity.row.viewLogs": [
+    {
+      "type": 0,
+      "value": "ログを表示"
+    }
+  ],
+  "web.admin.activity.sort.group": [
+    {
+      "type": 0,
+      "value": "ストリームを並べ替え"
+    }
+  ],
+  "web.admin.activity.sort.heading": [
+    {
+      "type": 0,
+      "value": "並べ替え"
+    }
+  ],
+  "web.admin.activity.summary.bandwidth": [
+    {
+      "type": 0,
+      "value": "送信"
+    },
+    {
+      "type": 1,
+      "value": "rate"
     }
   ],
   "web.admin.activity.summary.byNode": [
@@ -2005,6 +2135,34 @@
       "value": "count"
     }
   ],
+  "web.admin.activity.summary.paused": [
+    {
+      "type": 0,
+      "value": "一時停止中"
+    },
+    {
+      "type": 1,
+      "value": "count_text"
+    },
+    {
+      "type": 0,
+      "value": "件"
+    }
+  ],
+  "web.admin.activity.summary.remote": [
+    {
+      "type": 0,
+      "value": "リモート"
+    },
+    {
+      "type": 1,
+      "value": "count_text"
+    },
+    {
+      "type": 0,
+      "value": "件"
+    }
+  ],
   "web.admin.activity.summary.unknownOutputContainer": [
     {
       "type": 0,
@@ -2015,6 +2173,32 @@
     {
       "type": 0,
       "value": "不明なソース"
+    }
+  ],
+  "web.admin.activity.summary.videoTranscodes": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "映像トランスコード"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
     }
   ],
   "web.admin.activity.transcodeMode.audioTranscode": [
@@ -2059,6 +2243,24 @@
     {
       "type": 1,
       "value": "id"
+    }
+  ],
+  "web.admin.activity.view.cards": [
+    {
+      "type": 0,
+      "value": "カード"
+    }
+  ],
+  "web.admin.activity.view.label": [
+    {
+      "type": 0,
+      "value": "レイアウト"
+    }
+  ],
+  "web.admin.activity.view.table": [
+    {
+      "type": 0,
+      "value": "テーブル"
     }
   ],
   "web.admin.backups.restore.caveat.restart": [
@@ -2601,6 +2803,30 @@
       "value": "すべて表示"
     }
   ],
+  "web.admin.common.taskStatus.completed": [
+    {
+      "type": 0,
+      "value": "完了"
+    }
+  ],
+  "web.admin.common.taskStatus.failed": [
+    {
+      "type": 0,
+      "value": "失敗"
+    }
+  ],
+  "web.admin.common.taskStatus.queued": [
+    {
+      "type": 0,
+      "value": "キュー待ち"
+    }
+  ],
+  "web.admin.common.taskStatus.running": [
+    {
+      "type": 0,
+      "value": "実行中"
+    }
+  ],
   "web.admin.dashboard.chart.columnReading": [
     {
       "type": 1,
@@ -2613,6 +2839,32 @@
     {
       "type": 1,
       "value": "value"
+    }
+  ],
+  "web.admin.dashboard.chart.inspectSamples": [
+    {
+      "type": 1,
+      "value": "chart"
+    },
+    {
+      "type": 0,
+      "value": " — 矢印キーでサンプルを確認できます"
+    }
+  ],
+  "web.admin.dashboard.chart.total": [
+    {
+      "type": 0,
+      "value": "合計"
+    }
+  ],
+  "web.admin.dashboard.format.duration.minutes": [
+    {
+      "type": 1,
+      "value": "minutes"
+    },
+    {
+      "type": 0,
+      "value": "分"
     }
   ],
   "web.admin.dashboard.format.fileCount": [
@@ -2635,6 +2887,16 @@
       },
       "offset": 0,
       "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.dashboard.format.watchTimeHours": [
+    {
+      "type": 1,
+      "value": "hours"
+    },
+    {
+      "type": 0,
+      "value": "時間"
     }
   ],
   "web.admin.dashboard.page.refresh": [
@@ -2751,6 +3013,18 @@
       "value": "最近のアクティビティ"
     }
   ],
+  "web.admin.dashboard.widgetCatalog.topProfiles.title": [
+    {
+      "type": 0,
+      "value": "最もアクティブなプロフィール"
+    }
+  ],
+  "web.admin.dashboard.widgetCatalog.topTitles.title": [
+    {
+      "type": 0,
+      "value": "人気タイトル"
+    }
+  ],
   "web.admin.dashboard.widgets.activeStreams.label": [
     {
       "type": 0,
@@ -2779,6 +3053,48 @@
       "pluralType": "cardinal"
     }
   ],
+  "web.admin.dashboard.widgets.concurrentStreams.seriesLabel": [
+    {
+      "type": 0,
+      "value": "ストリーム"
+    }
+  ],
+  "web.admin.dashboard.widgets.concurrentStreams.viewLines": [
+    {
+      "type": 0,
+      "value": "折れ線"
+    }
+  ],
+  "web.admin.dashboard.widgets.concurrentStreams.viewLinesLabel": [
+    {
+      "type": 0,
+      "value": "再生方法ごとに折れ線で表示"
+    }
+  ],
+  "web.admin.dashboard.widgets.concurrentStreams.viewStacked": [
+    {
+      "type": 0,
+      "value": "積み上げ"
+    }
+  ],
+  "web.admin.dashboard.widgets.concurrentStreams.viewStackedLabel": [
+    {
+      "type": 0,
+      "value": "再生方法を積み上げて表示"
+    }
+  ],
+  "web.admin.dashboard.widgets.concurrentStreams.viewTotal": [
+    {
+      "type": 0,
+      "value": "合計"
+    }
+  ],
+  "web.admin.dashboard.widgets.concurrentStreams.viewTotalLabel": [
+    {
+      "type": 0,
+      "value": "ストリームの合計のみを表示"
+    }
+  ],
   "web.admin.dashboard.widgets.egress.chartLabel": [
     {
       "type": 1,
@@ -2787,6 +3103,30 @@
     {
       "type": 0,
       "value": "の送信量（メガビット/秒）"
+    }
+  ],
+  "web.admin.dashboard.widgets.egress.downloadsSeries": [
+    {
+      "type": 0,
+      "value": "ダウンロード"
+    }
+  ],
+  "web.admin.dashboard.widgets.egress.duplicateNodeName": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "（#"
+    },
+    {
+      "type": 1,
+      "value": "id"
+    },
+    {
+      "type": 0,
+      "value": "）"
     }
   ],
   "web.admin.dashboard.widgets.egress.empty": [
@@ -2799,6 +3139,12 @@
     {
       "type": 0,
       "value": "送信量の履歴を読み込めませんでした。"
+    }
+  ],
+  "web.admin.dashboard.widgets.egress.otherBand": [
+    {
+      "type": 0,
+      "value": "その他"
     }
   ],
   "web.admin.dashboard.widgets.egress.peak": [
@@ -3818,6 +4164,12 @@
     {
       "type": 0,
       "value": "視聴時間"
+    }
+  ],
+  "web.admin.history.detail.action.openMedia": [
+    {
+      "type": 0,
+      "value": "タイトルを開く"
     }
   ],
   "web.admin.history.detail.column.delivered": [
@@ -14736,6 +15088,26 @@
       "value": " MiB"
     }
   ],
+  "web.common.format.size.pb": [
+    {
+      "type": 1,
+      "value": "size"
+    },
+    {
+      "type": 0,
+      "value": " PB"
+    }
+  ],
+  "web.common.format.size.tb": [
+    {
+      "type": 1,
+      "value": "size"
+    },
+    {
+      "type": 0,
+      "value": " TB"
+    }
+  ],
   "web.common.libraryType.audiobooks": [
     {
       "type": 0,
@@ -19099,6 +19471,18 @@
     {
       "type": 0,
       "value": "ビデオ解像度"
+    }
+  ],
+  "web.player.jellyfinSession.label": [
+    {
+      "type": 0,
+      "value": "JF"
+    }
+  ],
+  "web.player.jellyfinSession.title": [
+    {
+      "type": 0,
+      "value": "Jellyfinクライアント"
     }
   ],
   "web.player.loadingVideo": [

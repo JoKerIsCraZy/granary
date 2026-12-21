@@ -45,6 +45,11 @@ public sealed partial class AdminInsightsViewModel
 
     public IReadOnlyList<string> ReasonLabels => [.. _reasons.Select(r => r.Label)];
 
+    public bool HasPreferences => GroupIndex != 0 || MethodIndex != 0 || ReasonIndex != 0 ||
+        _options.Client is not null || _options.Platform is not null || _options.Device is not null ||
+        ProblemsPage.Kind is not null || RefusalsPage.Kind is not null ||
+        GroupsPage.SizeIndex != 0 || ProblemsPage.SizeIndex != 0 || RefusalsPage.SizeIndex != 0;
+
     public int GroupIndex => _options.Group;
 
     public string GroupHeading => GroupLabels[GroupIndex];
@@ -170,6 +175,7 @@ public sealed partial class AdminInsightsViewModel
 
     private void NotifyChoices()
     {
+        OnPropertyChanged(nameof(HasPreferences));
         OnPropertyChanged(nameof(GroupIndex));
         OnPropertyChanged(nameof(GroupHeading));
         OnPropertyChanged(nameof(MethodIndex));

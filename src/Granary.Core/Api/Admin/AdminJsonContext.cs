@@ -9,6 +9,9 @@ namespace Granary.Core.Api.Admin;
     DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull,
     PropertyNameCaseInsensitive = false)]
 [JsonSerializable(typeof(AdminProblemSession))]
+[JsonSerializable(typeof(InsightLogPage))]
+[JsonSerializable(typeof(InsightLayout))]
+[JsonSerializable(typeof(InsightUserProfiles))]
 [JsonSerializable(typeof(InsightPlayback))]
 [JsonSerializable(typeof(InsightTitles))]
 [JsonSerializable(typeof(InsightTitleDetail))]

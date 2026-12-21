@@ -37,10 +37,19 @@ public sealed partial class AdminProblemsView : UserControl
 
     public static Brush TintBrush(int index) => new SolidColorBrush(SeriesColor(index, 38));
 
+    private void OnDistributionChanged(FrameworkElement sender, DataContextChangedEventArgs args)
+    {
+        if (sender is ContentControl host)
+        {
+            host.Content = args.NewValue is ProblemChart { HasData: true } chart ? AdminInsightsView.ProblemHistogram(chart) : null;
+        }
+    }
+
+    // ProblemDistribution overrides the standard chart palette with destructive-label, warning and indigo-300.
     private static Color SeriesColor(int index, byte alpha) => index switch
     {
-        0 => Color.FromArgb(alpha, 248, 113, 113),
-        1 => Color.FromArgb(alpha, 251, 191, 36),
+        0 => Color.FromArgb(alpha, 243, 115, 115),
+        1 => Color.FromArgb(alpha, 234, 181, 50),
         _ => Color.FromArgb(alpha, 165, 180, 252),
     };
 

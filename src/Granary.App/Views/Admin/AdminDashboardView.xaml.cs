@@ -32,6 +32,10 @@ public sealed partial class AdminDashboardView : UserControl
     private static Color Destructive => ThemeColor("SiloDestructiveColor");
 
     private readonly DispatcherQueueTimer _clock;
+    private readonly InsightReportsViewModel _insights = App.Services.GetRequiredService<InsightReportsViewModel>();
+    private int _visit;
+    private bool _readingPins;
+    private int _pinTicks;
 
     public AdminDashboardView()
     {
@@ -64,10 +68,12 @@ public sealed partial class AdminDashboardView : UserControl
     /// <summary>Shows the dashboard and starts its clock.</summary>
     public async Task ActivateAsync()
     {
+        _visit++;
+        _insights.Activate();
         _clock.Start();
         try
         {
-            await ViewModel.ActivateAsync();
+            await Task.WhenAll(ViewModel.ActivateAsync(), LoadPinsAsync());
         }
         catch (Exception ex)
         {
@@ -82,8 +88,45 @@ public sealed partial class AdminDashboardView : UserControl
     /// <summary>The page left or showed another of its pages: the clock stops, a read still running is dropped.</summary>
     public void Deactivate()
     {
+        _visit++;
+        _readingPins = false;
+        _pinTicks = 0;
+        _insights.Deactivate();
+        PinnedInsights.Children.Clear();
+        PinnedInsights.Visibility = Visibility.Collapsed;
         _clock.Stop();
         ViewModel.Deactivate();
+    }
+
+    private async Task LoadPinsAsync()
+    {
+        if (_readingPins)
+        {
+            return;
+        }
+        _readingPins = true;
+        int visit = _visit;
+        try
+        {
+            var cards = await _insights.DashboardAsync();
+            if (visit != _visit)
+            {
+                return;
+            }
+            PinnedInsights.Children.Clear();
+            foreach (var card in cards)
+            {
+                PinnedInsights.Children.Add(AdminInsightsView.DashboardWidget(card));
+            }
+            PinnedInsights.Visibility = cards.Length == 0 ? Visibility.Collapsed : Visibility.Visible;
+        }
+        finally
+        {
+            if (visit == _visit)
+            {
+                _readingPins = false;
+            }
+        }
     }
 
     // async void: nothing may escape a timer's handler.
@@ -92,6 +135,10 @@ public sealed partial class AdminDashboardView : UserControl
         try
         {
             await ViewModel.TickAsync();
+            if (++_pinTicks % 2 == 0 && _clock.IsRunning)
+            {
+                await LoadPinsAsync();
+            }
         }
         catch (Exception ex)
         {

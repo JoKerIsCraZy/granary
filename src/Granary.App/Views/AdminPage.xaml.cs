@@ -26,6 +26,7 @@ public sealed partial class AdminPage : Page, IDockSpace, IPadSections
     private AdminUserDetailView? _detail;
     // The Users tab to show next: its own, or Invitations or Invite Codes when Open asked for one. A pick in the sidebar opens
     // the Users tab, as the web's link.
+    private string? _requestedAccount;
     private string _usersTabNext = AdminPages.Users;
 
     public AdminPage()
@@ -114,12 +115,28 @@ public sealed partial class AdminPage : Page, IDockSpace, IPadSections
                     await _activity.ActivateAsync();
                     break;
                 case AdminPages.Insights:
-                    _insights ??= new AdminInsightsView();
+                    if (_insights is null)
+                    {
+                        _insights = new AdminInsightsView();
+                        _insights.DashboardRequested += (_, _) => Open(AdminPages.Dashboard);
+                        _insights.UserRequested += (_, id) =>
+                        {
+                            _requestedAccount = id;
+                            Open(AdminPages.Users);
+                        };
+                    }
                     Show(_insights);
                     await _insights.ActivateAsync();
                     break;
                 case AdminPages.Users:
+                    var requested = _requestedAccount;
+                    _requestedAccount = null;
                     await ShowUsersAsync();
+                    if (requested is not null && _users is { } users && ReferenceEquals(PageHost.Content, users)
+                        && users.ViewModel.Actor is not null && users.Tab == AdminPages.Users)
+                    {
+                        OpenUser(users, requested);
+                    }
                     break;
                 default:
                     _dashboard ??= CreateDashboard();

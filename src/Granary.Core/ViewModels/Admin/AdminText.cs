@@ -6,8 +6,8 @@ namespace Granary.Core.ViewModels.Admin;
 
 /// <summary>
 /// How the admin pages word their numbers and sessions, as the web's dashboard does
-/// (<c>components/admin/dashboard/format.ts</c>, <c>pages/adminActivityPresentation.ts</c>): its words in the language on
-/// screen, its numbers and units in English until numbers are converted, as the web's own units are.
+/// (<c>components/admin/dashboard/format.ts</c>, <c>pages/adminActivityPresentation.ts</c>). Transferred data,
+/// network rates and viewing time use the dashboard's localized units.
 /// </summary>
 public static class AdminText
 {
@@ -15,7 +15,7 @@ public static class AdminText
     public const string None = "—";
 
     private static readonly CultureInfo English = CultureInfo.InvariantCulture;
-    private static readonly string[] DataUnits = ["B", "KB", "MB", "GB", "TB", "PB"];
+    private static readonly string[] DataUnits = ["bytes", "kb", "mb", "gb", "tb", "pb"];
 
     // A stored library type in the spellings the server accepts, as the web's libraryTypes.ts reads them.
     private static readonly Dictionary<string, string> LibraryTypeAliases = new(StringComparer.Ordinal)
@@ -106,7 +106,8 @@ public static class AdminText
         AppText.Get("web.admin.common.accounts.role", ("role", isOwner ? "owner" : role));
 
     /// <summary>"0.7 Mbps", "133 Mbps": one place under 10 Mbps, so a trickle does not read as idle.</summary>
-    public static string Mbps(double mbps) => double.IsFinite(mbps) ? $"{MbpsValue(mbps)} Mbps" : None;
+    public static string Mbps(double mbps) => double.IsFinite(mbps)
+        ? AppText.Get("web.common.format.bitrate.mbps", ("rate", MbpsValue(mbps))) : None;
 
     /// <summary>The number of <see cref="Mbps"/> alone, for a chart's axis: "0.7", "133".</summary>
     public static string MbpsValue(double mbps)
@@ -141,7 +142,7 @@ public static class AdminText
                 continue;
             }
             int shown = unit > 0 && rounded < 100 ? 1 : 0;
-            return $"{NumberText.Grouped(rounded, shown, shown)} {DataUnits[unit]}";
+            return AppText.Get($"web.common.format.size.{DataUnits[unit]}", ("size", NumberText.Grouped(rounded, shown, shown)));
         }
     }
 
@@ -156,15 +157,12 @@ public static class AdminText
     /// <summary>Watch time: "52m" under an hour (at least "1m"), "3.1h" from an hour on, "0m" for none.</summary>
     public static string WatchTime(long seconds)
     {
-        if (seconds <= 0)
-        {
-            return "0m";
-        }
         if (seconds < 3600)
         {
-            return $"{Math.Max(1, (long)Round(seconds / 60d, 0))}m";
+            long minutes = seconds <= 0 ? 0 : Math.Max(1, (long)Round(seconds / 60d, 0));
+            return AppText.Get("web.admin.dashboard.format.duration.minutes", ("minutes", minutes));
         }
-        return $"{NumberText.Grouped(seconds / 3600d, 0, 1)}h";
+        return AppText.Get("web.admin.dashboard.format.watchTimeHours", ("hours", NumberText.Grouped(seconds / 3600d, 0, 1)));
     }
 
     /// <summary>"45s", "12m 3s", "3h 5m" under a day; "3d 4h" from a day on.</summary>

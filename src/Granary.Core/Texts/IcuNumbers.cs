@@ -34,11 +34,41 @@ internal static partial class IcuNumbers
         }
     }
 
-    // The number in the locale's default format: the empty skeleton, grouping as CLDR's locale data says (group-auto).
-    private static string? Format(string locale, double value)
+    /// <summary>The web's compact AI token count, with at most one decimal place ("1.2M").</summary>
+    public static string Compact(double value)
+    {
+        var locale = AppText.Language.Formats;
+        if (!_unavailable)
+        {
+            try
+            {
+                if (Format(locale.IcuName, value, "compact-short .# rounding-mode-half-up") is { } compact)
+                {
+                    return compact;
+                }
+            }
+            catch (Exception ex) when (ex is DllNotFoundException or EntryPointNotFoundException or BadImageFormatException)
+            {
+                _unavailable = true;
+            }
+        }
+
+        // Without ICU, keep the locale's numbers and use the English catalog's compact suffixes.
+        string[] units = ["", "K", "M", "B", "T"];
+        int index = 0;
+        while (Math.Abs(value) >= 999.95 && index < units.Length - 1)
+        {
+            value /= 1000;
+            index++;
+        }
+        return NumberText.Grouped(value, 0, 1) + units[index];
+    }
+
+    // The empty skeleton uses the locale's default grouping (group-auto).
+    private static string? Format(string locale, double value, string skeleton = "")
     {
         int status = 0;
-        nint formatter = OpenFormatter("", 0, locale, ref status);
+        nint formatter = OpenFormatter(skeleton, skeleton.Length, locale, ref status);
         if (formatter == 0 || status > 0)
         {
             return null;
