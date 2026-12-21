@@ -24,15 +24,18 @@ public static partial class PlaybackInfo
                 plan.DecisionReason == "hls_packaging_required" && plan.Delivery == PlaybackDeliveries.ServerRemuxHls
                     ? AppText.Get("granary.player.info.reason.hls")
                     : AppText.Get("web.common.activity.method.remux.description")),
-            StreamMethod.Transcode when plan.Delivery == PlaybackDeliveries.ServerTranscodeHls
-                || StreamMethods.EncodesAudio(plan) == true || StreamMethods.EncodesVideo(plan) == true =>
-                new(AppText.Get("granary.player.info.whyTranscoding"), TranscodeReason(plan)),
+            StreamMethod.Transcode => new(AppText.Get("granary.player.info.whyTranscoding"), TranscodeReason(plan)),
             _ => new(AppText.Get("web.common.activity.method.unknown.label"), AppText.Get("web.common.activity.method.unknown.description")),
         };
     }
 
     private static string TranscodeReason(PlaybackPlan plan) => plan.DecisionReason switch
     {
+        // StreamMethods counts an unknown server transformation on a remux as a transcode. The route's reason
+        // alone cannot tell us why it might encode either stream.
+        _ when plan.Delivery != PlaybackDeliveries.ServerTranscodeHls
+            && StreamMethods.EncodesAudio(plan) is null && StreamMethods.EncodesVideo(plan) is null =>
+            AppText.Get("granary.player.info.reason.unknown"),
         "audio_adaptation" or "hls_audio_adaptation" when plan.Delivery is PlaybackDeliveries.ServerRemuxHls or PlaybackDeliveries.ServerRemuxProgressive
             && StreamMethods.EncodesAudio(plan) == true && StreamMethods.EncodesVideo(plan) == false =>
             AppText.Get("web.common.activity.method.directStream.description"),

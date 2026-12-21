@@ -2617,7 +2617,9 @@ for the window that the app, the player and a trailer share; `AppWindow`'s full-
   shows; it stays while the controls fade, until closed.
   Above the rows, Direct Play and Direct Streaming explain what the server sends. A transcode instead asks
   “Why is it transcoding?” and gives the reason the server reported, such as a fixed quality or subtitles it needs to
-  draw into the video. An unknown reason says so. A local file has no server explanation.
+  draw into the video. An unknown reason says so. When an unfamiliar server transformation alone makes a remux
+  count as a transcode, both the panel and the preview say Transcode and leave the reason unknown. A local file
+  has no server explanation.
   **Copy** beside Close opens a preview in the same panel. It holds the measurements still while the viewer reads
   them. Copy below the preview writes exactly that text to the clipboard and shows whether it succeeded. Back
   returns to the live rows. A new stream or title also leaves the preview.

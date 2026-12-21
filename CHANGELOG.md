@@ -8,7 +8,7 @@ release's section is what its update says it changes (docs/release.md).
 
 ### Added
 
-- **Playback Info** explains why your server is transcoding when it reports a known reason. Choose Copy to preview
+- **Playback Info** explains why your server is transcoding when the plan gives a clear reason. Choose Copy to preview
   a technical summary without titles, addresses, file paths or personal identifiers, then Copy to put it on the clipboard.
 
 ## [0.6.5] - 2026-12-13

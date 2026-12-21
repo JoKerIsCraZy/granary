@@ -62,6 +62,25 @@ public sealed class PlaybackInfoReportTests
     }
 
     [Theory]
+    [InlineData(PlaybackDeliveries.ServerRemuxHls, "future_reason")]
+    [InlineData(PlaybackDeliveries.ServerRemuxHls, "quality_fixed_rung")]
+    [InlineData(PlaybackDeliveries.ServerRemuxProgressive, "audio_adaptation")]
+    public void AnUnknownServerTransformation_KeepsTheTranscodeMethodAndLeavesItsReasonOpen(string delivery, string reason)
+    {
+        var plan = Plan(delivery, reason, "server_future_filter");
+
+        var explanation = PlaybackInfo.Explain(plan);
+        string report = PlaybackInfo.Summary(plan, PlaybackStats.None);
+
+        Assert.Equal(StreamMethod.Transcode, StreamMethods.Of(plan));
+        Assert.Equal("Why is it transcoding?", explanation.Heading);
+        Assert.Equal("The reason for transcoding is unknown.", explanation.Detail);
+        Assert.Contains("Play method · Transcode", report, StringComparison.Ordinal);
+        Assert.Contains(explanation.Detail, report, StringComparison.Ordinal);
+        Assert.DoesNotContain("recognized playback method", report, StringComparison.Ordinal);
+    }
+
+    [Theory]
     [InlineData("audio_adaptation")]
     [InlineData("hls_audio_adaptation")]
     public void ARemuxWithConvertedAudio_ExplainsTheAudioTranscode(string reason)
