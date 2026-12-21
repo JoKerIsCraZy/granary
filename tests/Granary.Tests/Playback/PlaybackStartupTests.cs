@@ -49,6 +49,26 @@ public sealed class PlaybackStartupTests
         var playback = await _fixture.StartAsync();
 
         Assert.Equal(ServerPlaybackPhase.Failed, playback.Status.Phase);
+        Assert.Equal("This title is no longer available.", playback.Status.Message);
+        Assert.False(playback.Status.CanRetry);
+        Assert.Empty(_fixture.Silo.SentTo(HttpMethod.Post, StartPath));
+        Assert.Empty(_fixture.Engine.Loaded);
+    }
+
+    [Fact]
+    public async Task ACompletedWatchCannotStartPlaybackWhenCapabilitiesFail()
+    {
+        var capabilities = new TaskCompletionSource<HttpResponseMessage>(TaskCreationOptions.RunContinuationsAsynchronously);
+        _fixture.Silo.On(HttpMethod.Get, WatchPath, Ok(PlaybackPayloads.WatchStateOk));
+        _fixture.Silo.On(HttpMethod.Get, CapabilitiesPath, () => capabilities.Task);
+
+        var starting = _fixture.StartAsync();
+        capabilities.SetResult(await ScriptedSilo.Problem(503, "unavailable")());
+        var playback = await starting;
+
+        Assert.Single(_fixture.Silo.SentTo(HttpMethod.Get, WatchPath));
+        Assert.Equal(ServerPlaybackPhase.Failed, playback.Status.Phase);
+        Assert.True(playback.Status.CanRetry);
         Assert.Empty(_fixture.Silo.SentTo(HttpMethod.Post, StartPath));
         Assert.Empty(_fixture.Engine.Loaded);
     }

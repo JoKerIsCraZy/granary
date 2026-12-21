@@ -161,6 +161,7 @@ public sealed partial class PlayerViewModel
         var activity = state.IsPaused || covered ? MarkerActivity.Paused : IsBuffering ? MarkerActivity.Stalled : MarkerActivity.Playing;
         if (_markerPrompts.Update(SkipOrigin, activity, now) is { } target)
         {
+            CancelStep();
             Seek(target);
         }
         ShowSkipPrompt();
