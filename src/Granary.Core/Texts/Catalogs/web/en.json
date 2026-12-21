@@ -1427,16 +1427,46 @@
       "value": "Client"
     }
   ],
+  "web.admin.activity.column.actions": [
+    {
+      "type": 0,
+      "value": "Actions"
+    }
+  ],
   "web.admin.activity.column.bitrate": [
     {
       "type": 0,
       "value": "Bitrate"
     }
   ],
+  "web.admin.activity.column.playback": [
+    {
+      "type": 0,
+      "value": "Playback"
+    }
+  ],
   "web.admin.activity.column.route": [
     {
       "type": 0,
       "value": "Route"
+    }
+  ],
+  "web.admin.activity.column.stream": [
+    {
+      "type": 0,
+      "value": "Stream"
+    }
+  ],
+  "web.admin.activity.column.time": [
+    {
+      "type": 0,
+      "value": "Time"
+    }
+  ],
+  "web.admin.activity.column.user": [
+    {
+      "type": 0,
+      "value": "User"
     }
   ],
   "web.admin.activity.detail.conversion": [
@@ -1721,6 +1751,60 @@
       "value": "Activity"
     }
   ],
+  "web.admin.activity.panel.loadingFfmpeg": [
+    {
+      "type": 0,
+      "value": "Loading ffmpeg output…"
+    }
+  ],
+  "web.admin.activity.panel.noFfmpegRows": [
+    {
+      "type": 0,
+      "value": "No ffmpeg rows yet for this session. If the session is direct play or remux without a transcode worker, nothing will appear here."
+    }
+  ],
+  "web.admin.activity.panel.stderr": [
+    {
+      "type": 0,
+      "value": "stderr"
+    }
+  ],
+  "web.admin.activity.panel.streamDetails": [
+    {
+      "type": 0,
+      "value": "Stream details"
+    }
+  ],
+  "web.admin.activity.panel.streamDetailsWithConsole": [
+    {
+      "type": 0,
+      "value": "Stream details and live transcode console"
+    }
+  ],
+  "web.admin.activity.realtime.connecting": [
+    {
+      "type": 0,
+      "value": "Connecting"
+    }
+  ],
+  "web.admin.activity.realtime.disconnected": [
+    {
+      "type": 0,
+      "value": "Disconnected"
+    }
+  ],
+  "web.admin.activity.realtime.heading": [
+    {
+      "type": 0,
+      "value": "Realtime Updates"
+    }
+  ],
+  "web.admin.activity.realtime.live": [
+    {
+      "type": 0,
+      "value": "Live"
+    }
+  ],
   "web.admin.activity.reason.audioChannelsUnsupported.description": [
     {
       "type": 0,
@@ -1985,6 +2069,24 @@
       "value": "Details"
     }
   ],
+  "web.admin.activity.row.ffmpeg": [
+    {
+      "type": 0,
+      "value": "FFmpeg"
+    }
+  ],
+  "web.admin.activity.row.ffmpegLogs": [
+    {
+      "type": 0,
+      "value": "FFmpeg Logs"
+    }
+  ],
+  "web.admin.activity.row.hideFfmpeg": [
+    {
+      "type": 0,
+      "value": "Hide FFmpeg"
+    }
+  ],
   "web.admin.activity.row.sessionActive": [
     {
       "type": 0,
@@ -1999,6 +2101,34 @@
     {
       "type": 0,
       "value": "Video"
+    }
+  ],
+  "web.admin.activity.row.viewLogs": [
+    {
+      "type": 0,
+      "value": "View Logs"
+    }
+  ],
+  "web.admin.activity.sort.group": [
+    {
+      "type": 0,
+      "value": "Sort streams"
+    }
+  ],
+  "web.admin.activity.sort.heading": [
+    {
+      "type": 0,
+      "value": "Sort"
+    }
+  ],
+  "web.admin.activity.summary.bandwidth": [
+    {
+      "type": 1,
+      "value": "rate"
+    },
+    {
+      "type": 0,
+      "value": " out"
     }
   ],
   "web.admin.activity.summary.byNode": [
@@ -2057,6 +2187,26 @@
       "value": "count"
     }
   ],
+  "web.admin.activity.summary.paused": [
+    {
+      "type": 1,
+      "value": "count_text"
+    },
+    {
+      "type": 0,
+      "value": " paused"
+    }
+  ],
+  "web.admin.activity.summary.remote": [
+    {
+      "type": 1,
+      "value": "count_text"
+    },
+    {
+      "type": 0,
+      "value": " remote"
+    }
+  ],
   "web.admin.activity.summary.unknownOutputContainer": [
     {
       "type": 0,
@@ -2067,6 +2217,40 @@
     {
       "type": 0,
       "value": "Unknown source"
+    }
+  ],
+  "web.admin.activity.summary.videoTranscodes": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " video transcode"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " video transcodes"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
     }
   ],
   "web.admin.activity.transcodeMode.audioTranscode": [
@@ -2111,6 +2295,24 @@
     {
       "type": 1,
       "value": "id"
+    }
+  ],
+  "web.admin.activity.view.cards": [
+    {
+      "type": 0,
+      "value": "Cards"
+    }
+  ],
+  "web.admin.activity.view.label": [
+    {
+      "type": 0,
+      "value": "Layout"
+    }
+  ],
+  "web.admin.activity.view.table": [
+    {
+      "type": 0,
+      "value": "Table"
     }
   ],
   "web.admin.backups.restore.caveat.restart": [
@@ -2761,6 +2963,30 @@
       "value": "View all"
     }
   ],
+  "web.admin.common.taskStatus.completed": [
+    {
+      "type": 0,
+      "value": "completed"
+    }
+  ],
+  "web.admin.common.taskStatus.failed": [
+    {
+      "type": 0,
+      "value": "failed"
+    }
+  ],
+  "web.admin.common.taskStatus.queued": [
+    {
+      "type": 0,
+      "value": "queued"
+    }
+  ],
+  "web.admin.common.taskStatus.running": [
+    {
+      "type": 0,
+      "value": "running"
+    }
+  ],
   "web.admin.dashboard.chart.columnReading": [
     {
       "type": 1,
@@ -2773,6 +2999,32 @@
     {
       "type": 1,
       "value": "value"
+    }
+  ],
+  "web.admin.dashboard.chart.inspectSamples": [
+    {
+      "type": 1,
+      "value": "chart"
+    },
+    {
+      "type": 0,
+      "value": " — use arrow keys to inspect samples"
+    }
+  ],
+  "web.admin.dashboard.chart.total": [
+    {
+      "type": 0,
+      "value": "Total"
+    }
+  ],
+  "web.admin.dashboard.format.duration.minutes": [
+    {
+      "type": 1,
+      "value": "minutes"
+    },
+    {
+      "type": 0,
+      "value": "m"
     }
   ],
   "web.admin.dashboard.format.fileCount": [
@@ -2807,6 +3059,16 @@
       },
       "offset": 0,
       "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.dashboard.format.watchTimeHours": [
+    {
+      "type": 1,
+      "value": "hours"
+    },
+    {
+      "type": 0,
+      "value": "h"
     }
   ],
   "web.admin.dashboard.page.refresh": [
@@ -2943,6 +3205,18 @@
       "value": "Recent activity"
     }
   ],
+  "web.admin.dashboard.widgetCatalog.topProfiles.title": [
+    {
+      "type": 0,
+      "value": "Most active profiles"
+    }
+  ],
+  "web.admin.dashboard.widgetCatalog.topTitles.title": [
+    {
+      "type": 0,
+      "value": "Top titles"
+    }
+  ],
   "web.admin.dashboard.widgets.activeStreams.label": [
     {
       "type": 0,
@@ -2983,6 +3257,48 @@
       "pluralType": "cardinal"
     }
   ],
+  "web.admin.dashboard.widgets.concurrentStreams.seriesLabel": [
+    {
+      "type": 0,
+      "value": "Streams"
+    }
+  ],
+  "web.admin.dashboard.widgets.concurrentStreams.viewLines": [
+    {
+      "type": 0,
+      "value": "Lines"
+    }
+  ],
+  "web.admin.dashboard.widgets.concurrentStreams.viewLinesLabel": [
+    {
+      "type": 0,
+      "value": "Show each playback method as a line"
+    }
+  ],
+  "web.admin.dashboard.widgets.concurrentStreams.viewStacked": [
+    {
+      "type": 0,
+      "value": "Stacked"
+    }
+  ],
+  "web.admin.dashboard.widgets.concurrentStreams.viewStackedLabel": [
+    {
+      "type": 0,
+      "value": "Show playback methods stacked"
+    }
+  ],
+  "web.admin.dashboard.widgets.concurrentStreams.viewTotal": [
+    {
+      "type": 0,
+      "value": "Total"
+    }
+  ],
+  "web.admin.dashboard.widgets.concurrentStreams.viewTotalLabel": [
+    {
+      "type": 0,
+      "value": "Show total streams only"
+    }
+  ],
   "web.admin.dashboard.widgets.egress.chartLabel": [
     {
       "type": 0,
@@ -2997,6 +3313,30 @@
       "value": ", in megabits per second"
     }
   ],
+  "web.admin.dashboard.widgets.egress.downloadsSeries": [
+    {
+      "type": 0,
+      "value": "Downloads"
+    }
+  ],
+  "web.admin.dashboard.widgets.egress.duplicateNodeName": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " (#"
+    },
+    {
+      "type": 1,
+      "value": "id"
+    },
+    {
+      "type": 0,
+      "value": ")"
+    }
+  ],
   "web.admin.dashboard.widgets.egress.empty": [
     {
       "type": 0,
@@ -3007,6 +3347,12 @@
     {
       "type": 0,
       "value": "Failed to load egress history."
+    }
+  ],
+  "web.admin.dashboard.widgets.egress.otherBand": [
+    {
+      "type": 0,
+      "value": "Other"
     }
   ],
   "web.admin.dashboard.widgets.egress.peak": [
@@ -4181,6 +4527,12 @@
     {
       "type": 0,
       "value": "Watch time"
+    }
+  ],
+  "web.admin.history.detail.action.openMedia": [
+    {
+      "type": 0,
+      "value": "Open title"
     }
   ],
   "web.admin.history.detail.column.delivered": [
@@ -15746,6 +16098,26 @@
       "value": " MiB"
     }
   ],
+  "web.common.format.size.pb": [
+    {
+      "type": 1,
+      "value": "size"
+    },
+    {
+      "type": 0,
+      "value": " PB"
+    }
+  ],
+  "web.common.format.size.tb": [
+    {
+      "type": 1,
+      "value": "size"
+    },
+    {
+      "type": 0,
+      "value": " TB"
+    }
+  ],
   "web.common.libraryType.audiobooks": [
     {
       "type": 0,
@@ -20439,6 +20811,18 @@
     {
       "type": 0,
       "value": "Video resolution"
+    }
+  ],
+  "web.player.jellyfinSession.label": [
+    {
+      "type": 0,
+      "value": "JF"
+    }
+  ],
+  "web.player.jellyfinSession.title": [
+    {
+      "type": 0,
+      "value": "Jellyfin client"
     }
   ],
   "web.player.loadingVideo": [

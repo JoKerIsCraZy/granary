@@ -4,7 +4,7 @@ using Granary.Core.Texts;
 namespace Granary.Core.ViewModels.Admin;
 
 /// <summary>One bar in the web's problemTimeline.ts. The three heights share one scale across this chart.</summary>
-public sealed record ProblemBucket(double First, double Second, double Third, string Hint);
+public sealed record ProblemBucket(double First, double Second, double Third, string Hint, string Label, string Tick, double[] Values);
 
 public sealed record ProblemSeries(ProblemList List, int Index, string Kind, string Label, string Count, string Share, bool Selected);
 
@@ -114,13 +114,15 @@ public sealed record ProblemChart
         {
             string start = Date(first.AddDays(index * stride));
             string end = Date(first.AddDays(Math.Min(span, (index + 1) * stride) - 1));
-            string hint = start == end ? start : $"{start} – {end}";
+            string label = start == end ? start : $"{start} – {end}";
+            string hint = label;
             for (int n = 0; n < 3; n++)
             {
                 hint += $"\n{AdminInsightRow.Label(kinds[n])}  {AdminText.Count(sums[index, n])}";
             }
             double Height(int n) => 120d * sums[index, n] / peak;
-            bars.Add(new(Height(0), Height(1), Height(2), hint));
+            string tick = DateText.Format(first.AddDays(index * stride).ToDateTime(TimeOnly.MinValue), DateText.MonthDay);
+            bars.Add(new(Height(0), Height(1), Height(2), hint, label, tick, [sums[index, 0], sums[index, 1], sums[index, 2]]));
         }
         return chart with
         {

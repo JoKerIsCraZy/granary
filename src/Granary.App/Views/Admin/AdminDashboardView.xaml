@@ -378,6 +378,9 @@
                 </Border>
             </controls:ColumnsPanel>
 
+            <!-- Additional charts pinned in Insights share the server's per-admin layout. -->
+            <controls:ColumnsPanel x:Name="PinnedInsights" MinColumnWidth="420" MaxColumns="2" Spacing="20" Visibility="Collapsed" />
+
             <!-- The server's content and accounts. -->
             <controls:ColumnsPanel MinColumnWidth="420" MaxColumns="2">
                 <Border Style="{StaticResource AdminCardStyle}">

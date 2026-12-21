@@ -98,6 +98,77 @@ public sealed class InsightReportsTests
     }
 
     [Fact]
+    public async Task APersonCombinesMoviesAndShowsAndKeepsTheProfileWhenOpeningATitle()
+    {
+        _silo.Map(Root + "people", """{"accounts":[]}""");
+        _silo.Map(Root + "activity", """
+            {"summary":{"plays":4,"sessions":6,"direct_plays":3,"transcode_plays":1},"buckets":[]}
+            """);
+        _silo.Map(Root + "titles", """
+            {"movies":[{"content_id":"m","title":"Movie","plays":2,"watch_seconds":10}],
+             "shows":[{"content_id":"s","title":"Show","plays":2,"watch_seconds":50}]}
+            """);
+        _silo.Map(Root + "devices", """
+            {"matrix":[{"client_name":"Silo","device_platform":"Windows","total_sessions":2,"direct_rate":0.5}]}
+            """);
+        _silo.Map("api/v2/admin/users/9/profiles", """{"items":[{"id":"other","name":"Other"}],"page":{"has_more":false}}""");
+        _silo.Map(Root + "titles/s", """
+            {"content_id":"s","kind":"series","title":"Show","from":"2026-01-01T00:00:00Z","to":"2026-01-31T00:00:00Z",
+             "summary":{"plays":2,"sessions":3,"direct_plays":1,"completed_plays":1},
+             "viewers":[{"user_id":"9","profile_id":"p","profile_name":"Alex","username":"alex","plays":2,
+                         "last_episode":{"season_number":1,"episode_number":7,"title":"Seven"}}],
+             "episodes":[{"content_id":"e","season_number":1,"episode_number":7,"title":"Seven","plays":2,"viewers":1}],
+             "episodes_truncated":true}
+            """);
+        var vm = Create();
+        vm.Activate();
+        await vm.LoadAsync(new(InsightTab.People, Filters));
+        var person = await vm.DetailAsync(new(UserId: "9", ProfileId: "p"));
+        Assert.Equal(4, person.Cards.Length);
+        Assert.Equal("75%", person.Cards[3].Value);
+        Assert.Equal(["other", "p"], person.Scope!.Profiles.Select(p => p.Id));
+        Assert.Equal(["Show", "Movie"], person.Sections[1].Rows.Select(r => r.Label));
+        Assert.Contains("Windows", Assert.Single(person.Sections[2].Rows).Label, StringComparison.Ordinal);
+        Assert.Equal("8", Assert.Single(_silo.To(Root + "titles")).Query("limit"));
+        Assert.Equal("1", Assert.Single(_silo.To(Root + "devices")).Query("min_sessions"));
+        var title = await vm.DetailAsync(person.Sections[1].Rows[0].Link!);
+        Assert.Equal("s", title.Scope!.History.SeriesId);
+        Assert.Null(title.Scope.History.MediaItemId);
+        Assert.Equal("p", title.Scope.History.ProfileId);
+        Assert.Equal("50%", title.Cards[3].Value);
+        var viewer = Assert.Single(title.Sections[1].Rows);
+        Assert.Contains("Seven", viewer.Detail, StringComparison.Ordinal);
+        Assert.Equal(("9", "p"), (viewer.Link!.UserId, viewer.Link.ProfileId));
+        Assert.NotEmpty(title.Sections[2].Footer!);
+        foreach (var endpoint in new[] { "activity", "titles", "devices", "titles/s" })
+        {
+            var r = Assert.Single(_silo.To(Root + endpoint));
+            Assert.Equal(("9", "p", "2"), (r.Query("user_id"), r.Query("profile_id"), r.Query("library_id")));
+            Assert.Equal(("1", "7"), (r.AsAccount, r.AsProfile));
+        }
+    }
+
+    [Fact]
+    public async Task MovieUsesFurthestPositionAndTheMovieHistoryFilter()
+    {
+        _silo.Map(Root + "titles", "{}");
+        _silo.Map(Root + "titles/movie", """
+            {"title":"Film","kind":"movie","content_id":"movie","duration_seconds":3600,"summary":{"plays":1},
+             "viewers":[{"profile_name":"Alex","plays":1,"furthest_position_seconds":300}],"viewers_truncated":true}
+            """);
+        var vm = Create();
+        vm.Activate();
+        await vm.LoadAsync(new(InsightTab.Titles, Filters));
+        var film = await vm.DetailAsync(new(TitleId: "movie"));
+        Assert.Equal("movie", film.Scope!.History.MediaItemId);
+        Assert.Equal("4", film.Scope.History.UserId);
+        Assert.Null(film.Scope.History.SeriesId);
+        Assert.Equal(2, film.Sections.Length);
+        Assert.NotEmpty(film.Sections[1].Footer!);
+        Assert.Contains(AdminText.Duration(300), Assert.Single(film.Sections[1].Rows).Detail, StringComparison.Ordinal);
+    }
+
+    [Fact]
     public async Task TheWeekStartsOnMondayAsInTheServersHeatmap()
     {
         _silo.Map(Root + "activity", """
@@ -168,6 +239,53 @@ public sealed class InsightReportsTests
         Assert.Same(InsightReport.Empty, await loading);
         Assert.True(read.IsCancellationRequested);
         Assert.NotEmpty(vm.Report.Sections);
+    }
+
+    [Fact]
+    public async Task MatrixDetailsKeepTheirOwnHistoryFiltersAcrossPages()
+    {
+        _silo.Map(Root + "devices", """
+            {
+              "summary":{}, "from":"2026-01-01T00:00:00Z", "to":"2026-02-01T00:00:00Z",
+              "coverage":{"total_sessions":7,"route_facts_sessions":5},
+              "codecs":["hevc","vp9"], "matrix":[{"client_name":"Player","device_platform":"Windows","total_sessions":7,
+                "direct_rate":0.86,"cells":[{"source_video_codec":"hevc","sessions":5,"direct_rate":0.6,"transcode_sessions":2}]}],
+              "adaptation_reasons":[{"reason":"hdr_tone_map","sessions":2,"share_of_adapted":0.25}],
+              "subtitles":{"sessions":5,"subtitled_sessions":2,"languages":[{"key":"en","sessions":1}]},
+              "audio":{"sessions":5,"decisions":[{"key":"direct","sessions":3}]}
+            }
+            """);
+        _silo.Map(History, FirstPage);
+        var vm = Create();
+        vm.Activate();
+        await vm.LoadAsync(new(InsightTab.Devices, Filters));
+        var matrix = Assert.Single(vm.Report.Sections, s => s.Matrix);
+        var row = Assert.Single(matrix.Rows);
+        Assert.Equal("HEVC", matrix.Headers![1]);
+        Assert.Equal(["60%", "—", "86%"], row.Cells);
+        Assert.Equal(["5", "", "7"], row.Counts!);
+        Assert.Null(row.CellHistory![1]);
+        Assert.NotEmpty(vm.Report.Notice!);
+        Assert.Equal("25%", vm.Report.Sections[1].Rows[0].Cells[1]);
+        Assert.Equal("50%", vm.Report.Sections[^2].Groups![0].Rows[0].Cells[1]);
+        Assert.Equal(3, vm.Report.Sections[^1].Groups!.Length);
+        await vm.HistoryAsync(filter: row.CellHistory[0]);
+        await vm.HistoryAsync(true);
+        await vm.HistoryAsync();
+        var reads = _silo.To(History);
+        Assert.Equal(3, reads.Count);
+        Assert.All(reads.Take(2), request =>
+        {
+            Assert.Equal("hevc", request.Query("source_video_codec"));
+            Assert.Equal("Windows", request.Query("device_platform"));
+            Assert.Equal("Player", request.Query("client_name"));
+            Assert.Equal("2", request.Query("library_id"));
+            Assert.Equal("4", request.Query("user_id"));
+            Assert.StartsWith("2026-01-01", request.Query("started_after"), StringComparison.Ordinal);
+            Assert.StartsWith("2026-02-01", request.Query("started_before"), StringComparison.Ordinal);
+        });
+        Assert.Null(reads[2].Query("source_video_codec"));
+        Assert.Null(reads[2].Query("user_id"));
     }
 
     [Fact]
@@ -256,6 +374,59 @@ public sealed class InsightReportsTests
         Assert.Equal("Second page", Assert.Single((await vm.JobsAsync(true))!.Rows).Label);
         Assert.Equal([null, "first", "first"], _silo.To(Jobs).Select(r => r.Query("cursor")));
         Assert.False(vm.HasMoreJobs);
+    }
+
+    [Fact]
+    public async Task JobsBackReadsThePreviousCursorAndDoesNotAdvanceOnError()
+    {
+        _silo.Map(Jobs + "/capabilities", """{"available":true,"allowed":true,"state":"available"}""");
+        _silo.Map(Jobs, FirstPage);
+        var vm = Create();
+        vm.Activate();
+        await vm.JobsAsync();
+        Assert.False(vm.HasPreviousJobs);
+        _silo.Map(Jobs, NewPage);
+        await vm.JobsAsync(true);
+        Assert.True(vm.HasPreviousJobs);
+        _silo.Map(Jobs, _ => BrowseFakeSilo.Problem(500, "internal"));
+        Assert.Null(await vm.JobsAsync(back: true));
+        Assert.True(vm.HasPreviousJobs);
+        _silo.Map(Jobs, FirstPage);
+        Assert.NotNull(await vm.JobsAsync(back: true));
+        Assert.False(vm.HasPreviousJobs);
+        Assert.True(vm.HasMoreJobs);
+        Assert.Equal([null, "first", null, null], _silo.To(Jobs).Select(r => r.Query("cursor")));
+    }
+
+    [Fact]
+    public async Task OnlyCurrentPendingAndRunningSubtitleJobsCanBeCancelled()
+    {
+        const string id = "9007199254740993";
+        const string cancel = Jobs + "/" + id + "/cancel";
+        _silo.Map(Jobs + "/capabilities", """{"available":true,"allowed":true,"state":"available"}""");
+        _silo.Map(Jobs, """
+            {"total":3,"items":[
+                {"id":"9007199254740993","title":"Example","requester":"alex","kind":"translate","status":"running","progress":0.5},
+                {"id":"42","title":"Done","status":"completed","progress":1},
+                {"id":"43","title":"Waiting","status":"pending","progress":0}]}
+            """);
+        _silo.Map(cancel, "{}");
+        var vm = Create();
+        vm.Activate();
+        var rows = (await vm.JobsAsync())!.Rows;
+        Assert.Equal(id, rows[0].JobId);
+        Assert.Equal(0.5, rows[0].Amount);
+        Assert.Contains("Requested by alex", rows[0].Detail, StringComparison.Ordinal);
+        Assert.Null(rows[1].JobId);
+        Assert.Null(rows[1].Amount);
+        Assert.Equal("43", rows[2].JobId);
+        Assert.False(await vm.CancelJobAsync("42"));
+        Assert.True(await vm.CancelJobAsync(id));
+        Assert.False(await vm.CancelJobAsync(id));
+        Assert.Equal(HttpMethod.Post, Assert.Single(_silo.To(cancel)).Method);
+        _session.ProfileId = "8";
+        Assert.False(await vm.CancelJobAsync("43"));
+        Assert.Empty(_silo.To(Jobs + "/43/cancel"));
     }
 
     [Fact]

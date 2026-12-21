@@ -1,6 +1,9 @@
 using Granary.App.Controls;
+using Granary.Core.Abstractions;
+using Granary.Core.Api.Admin;
 using Granary.Core.Texts;
 using Granary.Core.ViewModels.Admin;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.UI.Text;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Automation;
@@ -37,8 +40,10 @@ public sealed partial class AdminInsightsView
     {
         Child = child,
         Padding = new Thickness(padding),
-        Background = Brush("Surface"),
-        CornerRadius = new CornerRadius(16),
+        Background = Brush("SurfaceRaised"),
+        BorderBrush = Brush("Border"),
+        BorderThickness = new Thickness(0, 1, 0, 0),
+        CornerRadius = new CornerRadius(20),
     };
 
     private void Draw(StackPanel metrics, StackPanel body, InsightReport report)
@@ -65,13 +70,15 @@ public sealed partial class AdminInsightsView
             foreach (var card in report.Cards)
             {
                 var content = new StackPanel { Spacing = 4 };
-                content.Children.Add(Label(card.Label, 11, "Medium"));
+                content.Children.Add(Label(card.Label, 12, "Medium"));
                 content.Children.Add(Label(card.Value, 24, "ExtraBold", card.Accent));
                 if (!string.IsNullOrWhiteSpace(card.Hint))
                 {
                     content.Children.Add(Label(card.Hint));
                 }
-                cards.Children.Add(Panel(content));
+                var tile = Panel(content);
+                tile.MinHeight = 104;
+                cards.Children.Add(tile);
             }
             metrics.Children.Add(cards);
         }
@@ -79,7 +86,12 @@ public sealed partial class AdminInsightsView
         for (int i = 0; i < report.Sections.Length; i++)
         {
             var section = report.Sections[i];
-            if (!section.Wide && i + 1 < report.Sections.Length && !report.Sections[i + 1].Wide)
+            if (section.People && section.Headers is { } headers)
+            {
+                AccountsTable.Children.Clear();
+                AccountsTable.Children.Add(section.Rows.Length == 0 ? List(section) : Table(headers, section));
+            }
+            else if (!section.Wide && i + 1 < report.Sections.Length && !report.Sections[i + 1].Wide)
             {
                 var pair = new ColumnsPanel { Spacing = 20, MaxColumns = 2, MinColumnWidth = 360 };
                 pair.Children.Add(Section(section));
@@ -95,10 +107,23 @@ public sealed partial class AdminInsightsView
 
     private Border Section(InsightSection section)
     {
-        var stack = new StackPanel { Spacing = 12 };
+        var stack = new StackPanel { Spacing = 24 };
+        var actions = new WrapPanel { HorizontalSpacing = 8, VerticalSpacing = 4 };
+        if (section.WidgetId is { } widget)
+        {
+            AddPin(actions, widget, section.Title);
+        }
+        if (section.History is { } history)
+        {
+            actions.Children.Add(HistoryLink(history));
+        }
+        if (section.Matrix)
+        {
+            AddSort(actions, section.Title, [Text("devices.matrix.minSessions"), Text("devices.matrix.allSamples")]);
+        }
         if (section.Title.Length > 0)
         {
-            var heading = new StackPanel { Spacing = 4 };
+            var heading = new StackPanel { Spacing = 2 };
             var title = Label(section.Title, 14, "Bold", "Foreground");
             AutomationProperties.SetHeadingLevel(title, Microsoft.UI.Xaml.Automation.Peers.AutomationHeadingLevel.Level2);
             heading.Children.Add(title);
@@ -106,150 +131,151 @@ public sealed partial class AdminInsightsView
             {
                 heading.Children.Add(Label(section.Hint));
             }
-            stack.Children.Add(heading);
+            stack.Children.Add(new InsightPair(heading, actions));
         }
-        if (section.Plots is { Length: > 0 } plots)
+        if (section.Groups is { Length: > 0 } groups)
         {
-            AddChart(stack, plots);
+            var columns = new ColumnsPanel { Spacing = 20, MinColumnWidth = 246, MaxColumns = groups.Length };
+            foreach (var group in groups)
+            {
+                var column = new StackPanel { Spacing = 8 };
+                column.Children.Add(Label(group.Title, 12, "SemiBold"));
+                column.Children.Add(List(group));
+                if (!string.IsNullOrEmpty(group.Footer))
+                {
+                    column.Children.Add(Label(group.Footer));
+                }
+                columns.Children.Add(column);
+            }
+            stack.Children.Add(columns);
         }
-        else if (section.Rows.Length == 0)
+        else if (section.Plots is { Length: > 0 } plots)
         {
-            var empty = Label(section.Empty ?? Text("activity.volume.empty"));
-            empty.Margin = new Thickness(0, 28, 0, 28);
-            empty.HorizontalAlignment = HorizontalAlignment.Center;
-            stack.Children.Add(empty);
+            AddChart(stack, plots, actions);
         }
-        else if (section.Heatmap)
+        else if (section.Heatmap && section.Rows.Length > 0)
         {
             stack.Children.Add(Heatmap(section.Rows));
         }
-        else if (section.Headers is { } headers)
+        else if (section.Headers is { } headers && section.Rows.Length > 0)
         {
-            stack.Children.Add(Table(headers, section.Rows));
+            stack.Children.Add(Table(headers, section));
         }
         else
         {
-            double max = section.Rows.Max(r => r.Amount ?? 0);
-            foreach (var row in section.Rows)
-            {
-                var item = new StackPanel { Spacing = 6 };
-                var line = new Grid { ColumnSpacing = 12 };
-                line.ColumnDefinitions.Add(new ColumnDefinition());
-                line.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-                var name = RowLabel(row);
-                line.Children.Add(name);
-                var value = Label(row.Cells.FirstOrDefault(), 12, "SemiBold", "Foreground");
-                Grid.SetColumn(value, 1);
-                line.Children.Add(value);
-                item.Children.Add(line);
-                if (row.Cells.Length > 1)
-                {
-                    item.Children.Add(Label(string.Join(" · ", row.Cells.Skip(1)), 11));
-                }
-                if (row.Amount is { } amount)
-                {
-                    item.Children.Add(Bar(max > 0 ? amount / max : 0));
-                }
-                stack.Children.Add(item);
-            }
+            stack.Children.Add(List(section));
         }
-        return Panel(stack, 20);
+        if (!string.IsNullOrWhiteSpace(section.Footer))
+        {
+            stack.Children.Add(Label(section.Footer));
+        }
+        return Panel(stack, 24);
     }
 
-    private static Border Bar(double fraction)
+    // BarList uses the entire row as the track. Only a non-zero measurement gets a minimum visible width.
+    private FrameworkElement List(InsightSection section) => RankedRows(section, OnRow);
+
+    private static FrameworkElement RankedRows(InsightSection section, RoutedEventHandler? navigate)
     {
-        var track = new Grid { Height = 6, Background = Brush("SurfaceRaised"), CornerRadius = new CornerRadius(3) };
-        double share = Math.Clamp(fraction, 0, 1);
-        track.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(share, GridUnitType.Star) });
-        track.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1 - share, GridUnitType.Star) });
-        track.Children.Add(new Border { Background = Brush("Primary"), CornerRadius = new CornerRadius(3) });
-        return new Border { Child = track };
+        if (section.Rows.Length == 0)
+        {
+            var empty = Label(section.Empty ?? Text("activity.volume.empty"));
+            empty.Margin = new Thickness(0, 24, 0, 24);
+            empty.HorizontalAlignment = HorizontalAlignment.Center;
+            return empty;
+        }
+        var items = new StackPanel { Spacing = 4 };
+        double maximum = section.Maximum;
+        int rank = 0;
+        foreach (var row in section.Rows)
+        {
+            bool ranked = row.Amount.HasValue;
+            var line = new Grid { MinHeight = 32, CornerRadius = new CornerRadius(8) };
+            var text = new Grid { ColumnSpacing = 8, Padding = ranked ? new Thickness(8, 6, 8, 6) : new Thickness(0, 8, 0, 8) };
+            if (ranked)
+            {
+                double share = InsightSection.Fraction(row, maximum);
+                if (share > 0)
+                {
+                    var track = new Grid { IsHitTestVisible = false };
+                    track.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(share, GridUnitType.Star), MinWidth = 6 });
+                    track.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1 - share, GridUnitType.Star) });
+                    track.Children.Add(new Border { Background = Series(section.Series), Opacity = 0.18, CornerRadius = new CornerRadius(4) });
+                    line.Children.Add(track);
+                }
+                text.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(16) });
+                text.Children.Add(Label(NumberText.Grouped(++rank), 11));
+            }
+            else if (items.Children.Count != 0)
+            {
+                line.BorderThickness = new Thickness(0, 1, 0, 0);
+                line.BorderBrush = Brush("Border");
+            }
+            var values = new WrapPanel { HorizontalSpacing = 8, VerticalSpacing = 2 };
+            values.Children.Add(Label(row.Cells.FirstOrDefault(), ranked ? 13 : 12, ranked ? "SemiBold" : "Regular",
+                ranked ? "Foreground" : "Muted"));
+            if (row.Cells.Length > 1)
+            {
+                values.Children.Add(Label(string.Join(" · ", row.Cells.Skip(1)), 11));
+            }
+            FrameworkElement caption = EntryLabel(row, ranked ? 14 : 12, ranked, navigate);
+            if (!string.IsNullOrEmpty(row.Detail))
+            {
+                var description = new StackPanel { Spacing = 2 };
+                description.Children.Add(caption);
+                description.Children.Add(Label(row.Detail, 11));
+                caption = description;
+            }
+            var pair = new InsightPair(caption, values, 94, true);
+            Grid.SetColumn(pair, text.ColumnDefinitions.Count);
+            text.ColumnDefinitions.Add(new ColumnDefinition());
+            text.Children.Add(pair);
+            line.Children.Add(text);
+            items.Children.Add(line);
+        }
+        return items;
     }
 
-    private FrameworkElement RowLabel(InsightRow row)
+    private FrameworkElement RowLabel(InsightRow row) => EntryLabel(row, 12, false, OnRow);
+
+    private static FrameworkElement EntryLabel(InsightRow row, double size, bool trim, RoutedEventHandler? navigate)
     {
-        var label = Label(row.Label, 13, "Medium", "Foreground");
-        if (row.Link is null)
+        var label = Label(row.Label, size, "Medium", "Foreground");
+        if (trim)
+        {
+            label.TextWrapping = TextWrapping.NoWrap;
+            label.TextTrimming = TextTrimming.CharacterEllipsis;
+            ToolTipService.SetToolTip(label, row.Label);
+        }
+        if (row.Link is null || navigate is null)
         {
             return label;
         }
-        var button = new HyperlinkButton { Content = label, Padding = new Thickness(0), Tag = row, HorizontalAlignment = HorizontalAlignment.Left };
-        AutomationProperties.SetName(button, row.Label);
-        button.Click += OnRow;
-        return button;
-    }
-
-    private ScrollViewer Table(string[] headers, InsightRow[] rows)
-    {
-        var stack = new StackPanel { MinWidth = 180 + Math.Max(0, headers.Length - 1) * 104 };
-        Grid Line(FrameworkElement first, IEnumerable<string> cells, bool heading = false)
+        var button = new HyperlinkButton
         {
-            var grid = new Grid
-            {
-                ColumnSpacing = 12,
-                Padding = new Thickness(4, 10, 4, 10),
-                BorderBrush = Brush("Border"),
-                BorderThickness = new Thickness(0, 0, 0, 1),
-            };
-            grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1.7, GridUnitType.Star) });
-            grid.Children.Add(first);
-            foreach (string cell in cells)
-            {
-                var label = Label(cell, heading ? 11 : 12, heading ? "SemiBold" : "Regular", heading ? "Muted" : "Foreground");
-                label.TextAlignment = TextAlignment.End;
-                Grid.SetColumn(label, grid.ColumnDefinitions.Count);
-                grid.ColumnDefinitions.Add(new ColumnDefinition());
-                grid.Children.Add(label);
-            }
-            return grid;
-        }
-        stack.Children.Add(Line(Label(headers[0], 11, "SemiBold"), headers.Skip(1), true));
-        foreach (var row in rows)
-        {
-            var label = RowLabel(row);
-            if (row.Children is not { Length: > 0 } profiles)
-            {
-                stack.Children.Add(Line(label, row.Cells));
-                continue;
-            }
-            var children = new StackPanel { Visibility = Visibility.Collapsed, Background = Brush("SurfaceRaised") };
-            var name = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 6 };
-            var toggle = new Button { Content = "›", Style = (Style)Resources["SiloSettingsGhostButtonStyle"], Padding = new Thickness(6, 0, 6, 0) };
-            AutomationProperties.SetName(toggle, AppText.Get("web.admin.insights.people.expandProfiles", ("account", row.Label)));
-            toggle.Click += (_, _) =>
-            {
-                bool open = children.Visibility == Visibility.Collapsed;
-                children.Visibility = Show(open);
-                toggle.Content = open ? "⌄" : "›";
-                AutomationProperties.SetName(toggle, AppText.Get(open ? "web.admin.insights.people.collapseProfiles" : "web.admin.insights.people.expandProfiles", ("account", row.Label)));
-            };
-            name.Children.Add(toggle);
-            name.Children.Add(label);
-            stack.Children.Add(Line(name, row.Cells));
-            foreach (var profile in profiles)
-            {
-                var profileName = RowLabel(profile);
-                profileName.Margin = new Thickness(28, 0, 0, 0);
-                children.Children.Add(Line(profileName, profile.Cells));
-            }
-            stack.Children.Add(children);
-        }
-        return new ScrollViewer
-        {
-            Content = stack,
-            HorizontalScrollMode = ScrollMode.Enabled,
-            HorizontalScrollBarVisibility = ScrollBarVisibility.Auto,
-            VerticalScrollMode = ScrollMode.Disabled,
-            VerticalScrollBarVisibility = ScrollBarVisibility.Disabled,
-            HorizontalContentAlignment = HorizontalAlignment.Stretch,
-            IsTabStop = false,
+            Content = label, Padding = new Thickness(0), Tag = row, HorizontalAlignment = HorizontalAlignment.Left,
+            MinHeight = 0, MinWidth = 0, BorderThickness = new Thickness(0),
         };
+        AutomationProperties.SetName(button, row.Label);
+        button.Click += navigate;
+        return button;
     }
 
     private async void OnRow(object sender, RoutedEventArgs e)
     {
-        if (sender is HyperlinkButton { Tag: InsightRow { Link: { } link } row })
+        if (!BusyReading && sender is HyperlinkButton { Tag: InsightRow { Link: { } link } row })
         {
+            if (link.History is { } history)
+            {
+                await OpenAsync(Text("action.history"), null, history);
+                return;
+            }
+            if (link.ItemId is { Length: > 0 } item)
+            {
+                _detail?.Hide();
+                App.Services.GetRequiredService<INavigationService>().NavigateTo(AppRoute.Item, item);
+                return;
+            }
             if (link.LibraryId is { } library)
             {
                 int index = _model.Libraries.ToList().FindIndex(l => l.Id == library);
@@ -271,14 +297,14 @@ public sealed partial class AdminInsightsView
         _model.CloseDialog();
     }
 
-    private async Task OpenAsync(string title, InsightLink? link)
+    private async Task OpenAsync(string title, InsightLink? link, InsightHistoryFilter? history = null)
     {
         int version = _version;
         int dialog = ++_dialogVersion;
         bool Current() => _active && version == _version && dialog == _dialogVersion;
         try
         {
-            var result = await (link is null ? _model.HistoryAsync() : _model.DetailAsync(link));
+            var result = await (link is null ? _model.HistoryAsync(filter: history) : _model.DetailAsync(link));
             if (!Current() || result == InsightReport.Empty)
             {
                 return;
@@ -287,6 +313,16 @@ public sealed partial class AdminInsightsView
             var sections = new StackPanel { Spacing = 16 };
             Draw(metrics, sections, result);
             var content = new StackPanel { Spacing = 16 };
+            if (link is not null && result.Scope is { } scope)
+            {
+                AddDetailActions(content, link, scope, result.Title ?? title);
+            }
+            else if (link is not null)
+            {
+                var retry = ActionLink(AppText.Get("common.retry"));
+                retry.Click += async (_, _) => await OpenAsync(title, link);
+                content.Children.Add(retry);
+            }
             content.Children.Add(metrics);
             content.Children.Add(sections);
             if (link is null && _model.HasMoreHistory)

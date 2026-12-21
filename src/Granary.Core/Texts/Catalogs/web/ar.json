@@ -1427,16 +1427,46 @@
       "value": "العميل"
     }
   ],
+  "web.admin.activity.column.actions": [
+    {
+      "type": 0,
+      "value": "الإجراءات"
+    }
+  ],
   "web.admin.activity.column.bitrate": [
     {
       "type": 0,
       "value": "معدل البت"
     }
   ],
+  "web.admin.activity.column.playback": [
+    {
+      "type": 0,
+      "value": "التشغيل"
+    }
+  ],
   "web.admin.activity.column.route": [
     {
       "type": 0,
       "value": "المسار"
+    }
+  ],
+  "web.admin.activity.column.stream": [
+    {
+      "type": 0,
+      "value": "البث"
+    }
+  ],
+  "web.admin.activity.column.time": [
+    {
+      "type": 0,
+      "value": "الوقت"
+    }
+  ],
+  "web.admin.activity.column.user": [
+    {
+      "type": 0,
+      "value": "المستخدم"
     }
   ],
   "web.admin.activity.detail.conversion": [
@@ -1897,6 +1927,60 @@
       "value": "النشاط"
     }
   ],
+  "web.admin.activity.panel.loadingFfmpeg": [
+    {
+      "type": 0,
+      "value": "جارٍ تحميل مخرجات ffmpeg…"
+    }
+  ],
+  "web.admin.activity.panel.noFfmpegRows": [
+    {
+      "type": 0,
+      "value": "لا توجد أسطر ffmpeg بعد لهذه الجلسة. إذا كانت الجلسة تستخدم التشغيل المباشر أو Remux دون عامل لتحويل الترميز، فلن يظهر شيء هنا."
+    }
+  ],
+  "web.admin.activity.panel.stderr": [
+    {
+      "type": 0,
+      "value": "stderr"
+    }
+  ],
+  "web.admin.activity.panel.streamDetails": [
+    {
+      "type": 0,
+      "value": "تفاصيل البث"
+    }
+  ],
+  "web.admin.activity.panel.streamDetailsWithConsole": [
+    {
+      "type": 0,
+      "value": "تفاصيل البث ووحدة تحكم تحويل الترميز المباشرة"
+    }
+  ],
+  "web.admin.activity.realtime.connecting": [
+    {
+      "type": 0,
+      "value": "جارٍ الاتصال"
+    }
+  ],
+  "web.admin.activity.realtime.disconnected": [
+    {
+      "type": 0,
+      "value": "غير متصل"
+    }
+  ],
+  "web.admin.activity.realtime.heading": [
+    {
+      "type": 0,
+      "value": "التحديثات الفورية"
+    }
+  ],
+  "web.admin.activity.realtime.live": [
+    {
+      "type": 0,
+      "value": "مباشر"
+    }
+  ],
   "web.admin.activity.reason.audioChannelsUnsupported.description": [
     {
       "type": 0,
@@ -2161,6 +2245,24 @@
       "value": "التفاصيل"
     }
   ],
+  "web.admin.activity.row.ffmpeg": [
+    {
+      "type": 0,
+      "value": "FFmpeg"
+    }
+  ],
+  "web.admin.activity.row.ffmpegLogs": [
+    {
+      "type": 0,
+      "value": "سجلات FFmpeg"
+    }
+  ],
+  "web.admin.activity.row.hideFfmpeg": [
+    {
+      "type": 0,
+      "value": "إخفاء FFmpeg"
+    }
+  ],
   "web.admin.activity.row.sessionActive": [
     {
       "type": 0,
@@ -2175,6 +2277,34 @@
     {
       "type": 0,
       "value": "الفيديو"
+    }
+  ],
+  "web.admin.activity.row.viewLogs": [
+    {
+      "type": 0,
+      "value": "عرض السجلات"
+    }
+  ],
+  "web.admin.activity.sort.group": [
+    {
+      "type": 0,
+      "value": "فرز عمليات البث"
+    }
+  ],
+  "web.admin.activity.sort.heading": [
+    {
+      "type": 0,
+      "value": "الفرز"
+    }
+  ],
+  "web.admin.activity.summary.bandwidth": [
+    {
+      "type": 1,
+      "value": "rate"
+    },
+    {
+      "type": 0,
+      "value": " صادر"
     }
   ],
   "web.admin.activity.summary.byNode": [
@@ -2233,6 +2363,26 @@
       "value": "count"
     }
   ],
+  "web.admin.activity.summary.paused": [
+    {
+      "type": 0,
+      "value": "متوقف مؤقتًا: "
+    },
+    {
+      "type": 1,
+      "value": "count_text"
+    }
+  ],
+  "web.admin.activity.summary.remote": [
+    {
+      "type": 0,
+      "value": "عن بُعد: "
+    },
+    {
+      "type": 1,
+      "value": "count_text"
+    }
+  ],
   "web.admin.activity.summary.unknownOutputContainer": [
     {
       "type": 0,
@@ -2243,6 +2393,80 @@
     {
       "type": 0,
       "value": "مصدر غير معروف"
+    }
+  ],
+  "web.admin.activity.summary.videoTranscodes": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "zero": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " عملية تحويل ترميز فيديو"
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "عملية تحويل ترميز فيديو واحدة"
+            }
+          ]
+        },
+        "two": {
+          "value": [
+            {
+              "type": 0,
+              "value": "عمليتا تحويل ترميز فيديو"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " عمليات تحويل ترميز فيديو"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " عملية تحويل ترميز فيديو"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " عملية تحويل ترميز فيديو"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
     }
   ],
   "web.admin.activity.transcodeMode.audioTranscode": [
@@ -2287,6 +2511,24 @@
     {
       "type": 1,
       "value": "id"
+    }
+  ],
+  "web.admin.activity.view.cards": [
+    {
+      "type": 0,
+      "value": "البطاقات"
+    }
+  ],
+  "web.admin.activity.view.label": [
+    {
+      "type": 0,
+      "value": "التخطيط"
+    }
+  ],
+  "web.admin.activity.view.table": [
+    {
+      "type": 0,
+      "value": "الجدول"
     }
   ],
   "web.admin.backups.restore.caveat.restart": [
@@ -3473,6 +3715,30 @@
       "value": "عرض الكل"
     }
   ],
+  "web.admin.common.taskStatus.completed": [
+    {
+      "type": 0,
+      "value": "مكتملة"
+    }
+  ],
+  "web.admin.common.taskStatus.failed": [
+    {
+      "type": 0,
+      "value": "فاشلة"
+    }
+  ],
+  "web.admin.common.taskStatus.queued": [
+    {
+      "type": 0,
+      "value": "في قائمة الانتظار"
+    }
+  ],
+  "web.admin.common.taskStatus.running": [
+    {
+      "type": 0,
+      "value": "قيد التشغيل"
+    }
+  ],
   "web.admin.dashboard.chart.columnReading": [
     {
       "type": 1,
@@ -3485,6 +3751,32 @@
     {
       "type": 1,
       "value": "value"
+    }
+  ],
+  "web.admin.dashboard.chart.inspectSamples": [
+    {
+      "type": 1,
+      "value": "chart"
+    },
+    {
+      "type": 0,
+      "value": " — استخدم مفاتيح الأسهم لفحص العينات"
+    }
+  ],
+  "web.admin.dashboard.chart.total": [
+    {
+      "type": 0,
+      "value": "الإجمالي"
+    }
+  ],
+  "web.admin.dashboard.format.duration.minutes": [
+    {
+      "type": 1,
+      "value": "minutes"
+    },
+    {
+      "type": 0,
+      "value": " د"
     }
   ],
   "web.admin.dashboard.format.fileCount": [
@@ -3563,6 +3855,16 @@
       },
       "offset": 0,
       "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.dashboard.format.watchTimeHours": [
+    {
+      "type": 1,
+      "value": "hours"
+    },
+    {
+      "type": 0,
+      "value": " س"
     }
   ],
   "web.admin.dashboard.page.refresh": [
@@ -3755,6 +4057,18 @@
       "value": "النشاط الأخير"
     }
   ],
+  "web.admin.dashboard.widgetCatalog.topProfiles.title": [
+    {
+      "type": 0,
+      "value": "الملفات الشخصية الأكثر نشاطًا"
+    }
+  ],
+  "web.admin.dashboard.widgetCatalog.topTitles.title": [
+    {
+      "type": 0,
+      "value": "أبرز العناوين"
+    }
+  ],
   "web.admin.dashboard.widgets.activeStreams.label": [
     {
       "type": 0,
@@ -3839,6 +4153,48 @@
       "pluralType": "cardinal"
     }
   ],
+  "web.admin.dashboard.widgets.concurrentStreams.seriesLabel": [
+    {
+      "type": 0,
+      "value": "البث"
+    }
+  ],
+  "web.admin.dashboard.widgets.concurrentStreams.viewLines": [
+    {
+      "type": 0,
+      "value": "خطوط"
+    }
+  ],
+  "web.admin.dashboard.widgets.concurrentStreams.viewLinesLabel": [
+    {
+      "type": 0,
+      "value": "عرض كل طريقة تشغيل كخط منفصل"
+    }
+  ],
+  "web.admin.dashboard.widgets.concurrentStreams.viewStacked": [
+    {
+      "type": 0,
+      "value": "مكدّس"
+    }
+  ],
+  "web.admin.dashboard.widgets.concurrentStreams.viewStackedLabel": [
+    {
+      "type": 0,
+      "value": "عرض طرق التشغيل مكدّسة"
+    }
+  ],
+  "web.admin.dashboard.widgets.concurrentStreams.viewTotal": [
+    {
+      "type": 0,
+      "value": "الإجمالي"
+    }
+  ],
+  "web.admin.dashboard.widgets.concurrentStreams.viewTotalLabel": [
+    {
+      "type": 0,
+      "value": "عرض إجمالي البث فقط"
+    }
+  ],
   "web.admin.dashboard.widgets.egress.chartLabel": [
     {
       "type": 0,
@@ -3853,6 +4209,30 @@
       "value": "، بالميغابت في الثانية"
     }
   ],
+  "web.admin.dashboard.widgets.egress.downloadsSeries": [
+    {
+      "type": 0,
+      "value": "التنزيلات"
+    }
+  ],
+  "web.admin.dashboard.widgets.egress.duplicateNodeName": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " (#"
+    },
+    {
+      "type": 1,
+      "value": "id"
+    },
+    {
+      "type": 0,
+      "value": ")"
+    }
+  ],
   "web.admin.dashboard.widgets.egress.empty": [
     {
       "type": 0,
@@ -3863,6 +4243,12 @@
     {
       "type": 0,
       "value": "تعذّر تحميل سجل البيانات الصادرة."
+    }
+  ],
+  "web.admin.dashboard.widgets.egress.otherBand": [
+    {
+      "type": 0,
+      "value": "أخرى"
     }
   ],
   "web.admin.dashboard.widgets.egress.peak": [
@@ -5617,6 +6003,12 @@
     {
       "type": 0,
       "value": "وقت المشاهدة"
+    }
+  ],
+  "web.admin.history.detail.action.openMedia": [
+    {
+      "type": 0,
+      "value": "فتح العنوان"
     }
   ],
   "web.admin.history.detail.column.delivered": [
@@ -19202,6 +19594,26 @@
       "value": " MiB"
     }
   ],
+  "web.common.format.size.pb": [
+    {
+      "type": 1,
+      "value": "size"
+    },
+    {
+      "type": 0,
+      "value": " PB"
+    }
+  ],
+  "web.common.format.size.tb": [
+    {
+      "type": 1,
+      "value": "size"
+    },
+    {
+      "type": 0,
+      "value": " TB"
+    }
+  ],
   "web.common.libraryType.audiobooks": [
     {
       "type": 0,
@@ -24611,6 +25023,18 @@
     {
       "type": 0,
       "value": "دقة الفيديو"
+    }
+  ],
+  "web.player.jellyfinSession.label": [
+    {
+      "type": 0,
+      "value": "JF"
+    }
+  ],
+  "web.player.jellyfinSession.title": [
+    {
+      "type": 0,
+      "value": "عميل Jellyfin"
     }
   ],
   "web.player.loadingVideo": [

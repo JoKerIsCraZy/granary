@@ -197,7 +197,9 @@ public sealed class AdminInsightsViewModelTests
         var vm = Create();
         var scope = new InsightFilters("custom", "Europe/Berlin", "2026-01-01", "2026-01-03", "5", "9");
         await vm.LoadAsync(scope, false, false);
+        Assert.False(vm.HasPreferences);
         await vm.ResizeAsync(ProblemList.Groups, 1);
+        Assert.True(vm.HasPreferences);
         await vm.ApplyGroupAsync(Assert.Single(vm.Groups));
         await vm.SelectGroupAsync(3);
         await vm.SelectMethodAsync(2);
@@ -216,6 +218,7 @@ public sealed class AdminInsightsViewModelTests
         Assert.Equal("video_codec_unsupported", query.Query("adaptation_reason"));
 
         await vm.LoadAsync(Month, false, true);
+        Assert.False(vm.HasPreferences);
         var reset = _silo.To(Page)[^1];
         Assert.Equal("10", reset.Query("groups_limit"));
         Assert.Equal("client", reset.Query("group_by"));

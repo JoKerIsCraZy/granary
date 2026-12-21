@@ -17,8 +17,14 @@
             <Style x:Key="SectionTitle" TargetType="TextBlock">
                 <Setter Property="FontFamily" Value="{StaticResource SiloFontBold}" />
                 <Setter Property="FontWeight" Value="Bold" />
-                <Setter Property="FontSize" Value="15" />
+                <Setter Property="FontSize" Value="14" />
                 <Setter Property="TextWrapping" Value="Wrap" />
+            </Style>
+            <Style x:Key="ProblemCardStyle" TargetType="Border" BasedOn="{StaticResource AdminFormCardStyle}">
+                <Setter Property="Padding" Value="24" />
+                <Setter Property="CornerRadius" Value="20" />
+                <Setter Property="Background" Value="{StaticResource SiloSurfaceRaisedBrush}" />
+                <Setter Property="BorderThickness" Value="0,1,0,0" />
             </Style>
             <Style x:Key="ProblemLink" TargetType="Button" BasedOn="{StaticResource SiloSettingsGhostButtonStyle}">
                 <Setter Property="HorizontalAlignment" Value="Stretch" />
@@ -69,32 +75,7 @@
             <DataTemplate x:Key="Distribution" x:DataType="admin:ProblemChart">
                 <StackPanel Visibility="{x:Bind Available}" Spacing="12">
                     <StackPanel Visibility="{x:Bind HasData}" Spacing="8">
-                        <TextBlock Text="{x:Bind Maximum}" Style="{StaticResource AdminHintTextStyle}" />
-                        <Grid Height="122" BorderBrush="{StaticResource SiloBorderBrush}" BorderThickness="0,1">
-                            <Border Height="1" VerticalAlignment="Center" Background="{StaticResource SiloBorderBrush}" />
-                            <ItemsControl ItemsSource="{x:Bind Buckets}" IsTabStop="False">
-                                <ItemsControl.ItemsPanel>
-                                    <ItemsPanelTemplate>
-                                        <controls:ColumnsPanel MinColumnWidth="1" MaxColumns="30" Spacing="3" />
-                                    </ItemsPanelTemplate>
-                                </ItemsControl.ItemsPanel>
-                                <ItemsControl.ItemTemplate>
-                                    <DataTemplate x:DataType="admin:ProblemBucket">
-                                        <Grid Height="120" Background="Transparent" ToolTipService.ToolTip="{x:Bind Hint}" AutomationProperties.Name="{x:Bind Hint}">
-                                            <StackPanel VerticalAlignment="Bottom">
-                                                <Border Height="{x:Bind Third}" Background="#FFA5B4FC" />
-                                                <Border Height="{x:Bind Second}" Background="#FFFBBF24" />
-                                                <Border Height="{x:Bind First}" Background="#FFF87171" />
-                                            </StackPanel>
-                                        </Grid>
-                                    </DataTemplate>
-                                </ItemsControl.ItemTemplate>
-                            </ItemsControl>
-                        </Grid>
-                        <Grid>
-                            <TextBlock Text="{x:Bind Start}" Style="{StaticResource AdminHintTextStyle}" />
-                            <TextBlock Text="{x:Bind End}" Style="{StaticResource AdminHintTextStyle}" HorizontalAlignment="Right" />
-                        </Grid>
+                        <ContentControl HorizontalContentAlignment="Stretch" IsTabStop="False" DataContextChanged="OnDistributionChanged" />
                         <ItemsControl ItemsSource="{x:Bind Legend}" IsTabStop="False" HorizontalAlignment="Center">
                             <ItemsControl.ItemsPanel>
                                 <ItemsPanelTemplate>
@@ -116,14 +97,18 @@
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>
                     </StackPanel>
-                    <controls:WrapPanel HorizontalSpacing="14">
-                        <StackPanel Orientation="Horizontal" Spacing="6">
+                    <Grid BorderBrush="{StaticResource SiloBorderBrush}" BorderThickness="0,1,0,0" Padding="0,16,0,0" ColumnSpacing="8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
                             <TextBlock Text="{x:Bind Unit}" Style="{StaticResource AdminMutedCellStyle}" />
                             <TextBlock Text="{x:Bind Total}" FontFamily="{StaticResource SiloFontBold}" FontWeight="Bold" Style="{StaticResource AdminCellStyle}" />
                         </StackPanel>
-                        <ComboBox Tag="{x:Bind}" ItemsSource="{x:Bind Choices}" SelectedIndex="{x:Bind SelectedIndex}" MinWidth="144"
+                        <ComboBox Grid.Column="1" Tag="{x:Bind}" ItemsSource="{x:Bind Choices}" SelectedIndex="{x:Bind SelectedIndex}" MinWidth="144"
                                   Style="{StaticResource SiloSettingsComboBoxStyle}" SelectionChanged="OnKindChanged" AutomationProperties.Name="{x:Bind Filter}" />
-                    </controls:WrapPanel>
+                    </Grid>
                 </StackPanel>
             </DataTemplate>
         </ResourceDictionary>
@@ -134,7 +119,7 @@
         <TextBlock Text="{x:Bind ViewModel.ErrorText, Mode=OneWay}" Visibility="{x:Bind ViewModel.HasError, Mode=OneWay}" Style="{StaticResource AdminErrorTextStyle}" />
         <TextBlock Text="{x:Bind t:AppText.Get('web.admin.dashboard.widgets.statTile.unavailable')}"
                    Visibility="{x:Bind ViewModel.IsUnavailable, Mode=OneWay}" Style="{StaticResource AdminHintTextStyle}" />
-        <StackPanel Spacing="18" Visibility="{x:Bind ViewModel.HasReport, Mode=OneWay}" IsHitTestVisible="{x:Bind ViewModel.CanRead, Mode=OneWay}">
+        <StackPanel Spacing="20" Visibility="{x:Bind ViewModel.HasReport, Mode=OneWay}" IsHitTestVisible="{x:Bind ViewModel.CanRead, Mode=OneWay}">
             <controls:WrapPanel HorizontalSpacing="10">
                 <ComboBox ItemsSource="{x:Bind ViewModel.MethodLabels}" SelectedIndex="{x:Bind ViewModel.MethodIndex, Mode=OneWay}"
                           MinWidth="140" MaxWidth="230" Style="{StaticResource SiloSettingsComboBoxStyle}" SelectionChanged="OnMethodChanged"
@@ -168,7 +153,7 @@
                 </ItemsControl.ItemsPanel>
                 <ItemsControl.ItemTemplate>
                     <DataTemplate x:DataType="admin:ProblemCard">
-                        <Border Style="{StaticResource AdminFormCardStyle}" ToolTipService.ToolTip="{x:Bind Hint}">
+                        <Border Style="{StaticResource ProblemCardStyle}" Padding="16" MinHeight="104" ToolTipService.ToolTip="{x:Bind Hint}">
                             <StackPanel Spacing="4">
                                 <Button Style="{StaticResource ProblemLink}" Tag="{x:Bind Kind}" Click="OnSummary"
                                         IsHitTestVisible="{x:Bind CanSelect}" IsTabStop="{x:Bind CanSelect}">
@@ -203,7 +188,7 @@
                            Visibility="{x:Bind ViewModel.ShowRetention, Mode=OneWay}" />
             </StackPanel>
 
-            <Border Style="{StaticResource AdminFormCardStyle}">
+            <Border Style="{StaticResource ProblemCardStyle}">
                 <StackPanel Spacing="14">
                     <controls:WrapPanel HorizontalSpacing="12">
                         <TextBlock Text="{x:Bind t:AppText.Get('web.admin.insights.problems.groupBy.label')}" Style="{StaticResource AdminMutedCellStyle}" />
@@ -267,7 +252,7 @@
                 </StackPanel>
             </Border>
 
-            <Border x:Name="ProblemsPanel" Style="{StaticResource AdminFormCardStyle}">
+            <Border x:Name="ProblemsPanel" Style="{StaticResource ProblemCardStyle}">
                 <StackPanel Spacing="14">
                     <TextBlock Text="{x:Bind t:AppText.Get('web.admin.insights.problems.recentProblems')}" Style="{StaticResource SectionTitle}" AutomationProperties.HeadingLevel="Level2" />
                     <ContentControl Content="{x:Bind ViewModel.ProblemChart, Mode=OneWay}" ContentTemplate="{StaticResource Distribution}"
@@ -344,7 +329,7 @@
                 </StackPanel>
             </Border>
 
-            <Border x:Name="RefusalsPanel" Visibility="{x:Bind ViewModel.ShowRefusals, Mode=OneWay}" Style="{StaticResource AdminFormCardStyle}">
+            <Border x:Name="RefusalsPanel" Visibility="{x:Bind ViewModel.ShowRefusals, Mode=OneWay}" Style="{StaticResource ProblemCardStyle}">
                 <StackPanel Spacing="14">
                     <TextBlock Text="{x:Bind t:AppText.Get('web.admin.insights.problems.refusedStarts')}" Style="{StaticResource SectionTitle}" AutomationProperties.HeadingLevel="Level2" />
                     <ContentControl Content="{x:Bind ViewModel.RefusalChart, Mode=OneWay}" ContentTemplate="{StaticResource Distribution}"

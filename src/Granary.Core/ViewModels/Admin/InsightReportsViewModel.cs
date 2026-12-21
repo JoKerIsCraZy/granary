@@ -6,7 +6,7 @@ using Granary.Core.Texts;
 namespace Granary.Core.ViewModels.Admin;
 
 /// <summary>The Insights page's report and filter choices. A new tab or scope supersedes all reads on the old tab.</summary>
-public sealed class InsightReportsViewModel(ISessionManager session, InsightReportsApi api, AdminInsightsApi capabilities,
+public sealed partial class InsightReportsViewModel(ISessionManager session, InsightReportsApi api, AdminInsightsApi capabilities,
     AdminApi admin, AdminUsersApi users, TimeProvider time)
 {
     private CancellationTokenSource? _page;
@@ -17,7 +17,12 @@ public sealed class InsightReportsViewModel(ISessionManager session, InsightRepo
     private InsightRequest? _request;
     private int _offset;
     private string? _historyCursor;
+    private InsightHistoryFilter? _historyFilter;
     private string? _jobsCursor;
+    private readonly Stack<string?> _previousJobs = new();
+    private string? _currentJobs;
+    private readonly HashSet<string> _cancellable = new(StringComparer.Ordinal);
+    public bool HasPreviousJobs => _previousJobs.Count > 0;
 
     public DateTimeOffset Today => time.GetLocalNow();
     public string Zone => CalendarText.IanaZone(time.LocalTimeZone, time.GetUtcNow()) ?? "UTC";
@@ -47,6 +52,9 @@ public sealed class InsightReportsViewModel(ISessionManager session, InsightRepo
         _page?.Dispose();
         _page = null;
         _actor = null;
+        _layout = null;
+        _savingLayout = false;
+        _layoutRead++;
         Users = [];
         Libraries = [];
         HasProblems = false;
@@ -60,7 +68,7 @@ public sealed class InsightReportsViewModel(ISessionManager session, InsightRepo
         _read?.Dispose();
         _read = null;
         _request = null;
-        _jobsCursor = null;
+        ResetJobs();
         Report = InsightReport.Empty;
         CanContinue = false;
         Error = "";
@@ -127,14 +135,14 @@ public sealed class InsightReportsViewModel(ISessionManager session, InsightRepo
             InsightPeople? people = null;
             InsightReport next = tab switch
             {
-                InsightTab.Playback => InsightPresentation.Playback(await api.PlaybackAsync(actor, query, token), zone),
+                InsightTab.Playback => InsightPresentation.Playback(await api.PlaybackAsync(actor, query, token), zone, request.Filters),
                 InsightTab.Titles => InsightPresentation.Titles(await api.TitlesAsync(actor,
                     query.Add("sort", request.Sort ?? "plays").Add("limit", 10), token), request.Sort),
                 InsightTab.Library => InsightPresentation.Library(await api.LibraryAsync(actor, query, token), zone),
                 InsightTab.People => InsightPresentation.People(people = await api.PeopleAsync(actor,
                     query.Add("sort", request.Sort ?? "watch_time").Add("dir", request.Ascending ? "asc" : "desc")
-                        .Add("search", request.Search?.Trim()).Add("limit", 50).Add("offset", _offset), token), zone),
-                InsightTab.Devices => InsightPresentation.Devices(await api.DevicesAsync(actor, query.Add("min_sessions", request.MinimumSessions), token), zone),
+                        .Add("search", request.Search?.Trim()).Add("limit", 50).Add("offset", _offset), token), zone, request.Filters, time.GetUtcNow()),
+                InsightTab.Devices => InsightPresentation.Devices(await api.DevicesAsync(actor, query.Add("min_sessions", request.MinimumSessions), token), zone, request.Filters),
                 InsightTab.Bandwidth => InsightPresentation.Bandwidth(await api.BandwidthAsync(actor, query, token), zone),
                 InsightTab.Ai => InsightPresentation.Ai(await api.AiAsync(actor, query, token)),
                 _ => InsightReport.Empty,
@@ -201,6 +209,7 @@ public sealed class InsightReportsViewModel(ISessionManager session, InsightRepo
         _dialog?.Dispose();
         _dialog = null;
         _historyCursor = null;
+        _historyFilter = null;
     }
 
     public async Task<InsightReport> DetailAsync(InsightLink link)
@@ -213,27 +222,25 @@ public sealed class InsightReportsViewModel(ISessionManager session, InsightRepo
         try
         {
             var filters = request.Filters with { UserId = link.UserId ?? request.Filters.UserId };
-            var zone = filters.DisplayZone(time);
+            var user = Users.FirstOrDefault(u => u.Id == link.UserId)?.Username;
             InsightReport result;
-            if (link.TitleId is { Length: > 0 } id)
+            if (link.TitleId is { Length: > 0 } id && id is not ("." or ".."))
             {
                 var title = await api.TitleAsync(actor, filters.Query(false).Add("profile_id", link.ProfileId), id, token);
-                result = InsightPresentation.Title(title, zone);
+                string? person = link.UserId is null ? null : link.Person ?? user ?? link.UserId;
+                result = InsightPresentation.Title(title, filters.DisplayZone(time, title.Tz), filters, link, person);
             }
-            else if (link.UserId is not null)
+            else if (link.UserId is { Length: > 0 } account && account is not ("." or ".."))
             {
-                var activity = await api.PlaybackAsync(actor, filters.Query(false).Add("profile_id", link.ProfileId), token);
-                if (token.IsCancellationRequested || !Active)
-                {
-                    return InsightReport.Empty;
-                }
-                var titles = await api.TitlesAsync(actor, filters.Query(false).Add("profile_id", link.ProfileId).Add("limit", 5), token);
-                var plays = InsightPresentation.Playback(activity, zone);
-                var lists = InsightPresentation.Titles(titles, "plays");
-                result = new(plays.Cards, [plays.Sections[0], .. lists.Sections.Take(2).Select(section => section with
-                {
-                    Rows = [.. section.Rows.Select(row => row with { Link = link with { TitleId = row.Link?.TitleId } })],
-                })]);
+                // All panels use the same actor, window and profile. An optional breakdown can fail independently.
+                var playback = api.PlaybackAsync(actor, filters.Query(false).Add("profile_id", link.ProfileId), token);
+                var titles = Optional(api.TitlesAsync(actor, filters.Query(false).Add("profile_id", link.ProfileId).Add("limit", 8), token));
+                var devices = Optional(api.DevicesAsync(actor, filters.Query(false).Add("profile_id", link.ProfileId).Add("min_sessions", 1), token));
+                var profiles = Optional(api.ProfilesAsync(actor, account, token));
+                await Task.WhenAll(playback, titles, devices, profiles);
+                var activity = await playback;
+                result = InsightPresentation.Person(activity, await titles, await devices, filters, link,
+                    filters.DisplayZone(time, activity.Tz), user, await profiles);
             }
             else
             {
@@ -243,21 +250,39 @@ public sealed class InsightReportsViewModel(ISessionManager session, InsightRepo
         }
         catch (Exception ex)
         {
-            return token.IsCancellationRequested ? InsightReport.Empty : new([], [], Failure(ex));
+            return token.IsCancellationRequested || !Active ? InsightReport.Empty : new([], [],
+                link.TitleId is not null && ex is SiloApiException { Status: 404 }
+                    ? AppText.Get("web.admin.insights.titleDetail.notFound") : Failure(ex));
+        }
+
+        static async Task<T?> Optional<T>(Task<T> call) where T : class
+        {
+            try
+            {
+                return await call;
+            }
+            catch (Exception ex) when (LibraryErrors.IsExpected(ex) && ex is not SiloApiException { Status: 401 or 403 })
+            {
+                return null;
+            }
         }
     }
 
-    public async Task<InsightReport> HistoryAsync(bool more = false)
+    public async Task<InsightReport> HistoryAsync(bool more = false, InsightHistoryFilter? filter = null)
     {
         if (_actor is not { } actor || _page is null || !Active || (more && (_dialog is null || !HasMoreHistory)))
         {
             return InsightReport.Empty;
         }
         var token = more ? _dialog!.Token : StartDialog(_page.Token);
+        if (!more)
+        {
+            _historyFilter = filter;
+        }
         string? cursor = _historyCursor;
         try
         {
-            var history = await api.HistoryAsync(actor, cursor, token);
+            var history = await api.HistoryAsync(actor, cursor, _historyFilter, token);
             if (!Active || token.IsCancellationRequested || cursor != _historyCursor)
             {
                 return InsightReport.Empty;
@@ -279,20 +304,50 @@ public sealed class InsightReportsViewModel(ISessionManager session, InsightRepo
         _jobsRead = null;
     }
 
-    public async Task<InsightSection?> JobsAsync(bool more = false)
+    private void ResetJobs()
     {
-        if (_actor is not { } actor || _page is null || !Active || (more && !HasMoreJobs))
+        _currentJobs = _jobsCursor = null;
+        _previousJobs.Clear();
+        _cancellable.Clear();
+    }
+
+    public async Task<bool> CancelJobAsync(string id)
+    {
+        if (_actor is not { } actor || _page is null || !Active || !_cancellable.Remove(id))
+        {
+            return false;
+        }
+        var token = _page.Token;
+        var read = _jobsRead;
+        try
+        {
+            await api.CancelJobAsync(actor, id, token);
+            return !token.IsCancellationRequested && Active;
+        }
+        catch (Exception ex) when (AdminFailures.IsExpected(ex) || token.IsCancellationRequested)
+        {
+            if (read == _jobsRead && !token.IsCancellationRequested && Active)
+            {
+                _cancellable.Add(id);
+            }
+            return false;
+        }
+    }
+
+    public async Task<InsightSection?> JobsAsync(bool more = false, bool back = false)
+    {
+        if (_actor is not { } actor || _page is null || !Active || (more && (!HasMoreJobs || back)) || (back && !HasPreviousJobs))
         {
             return null;
         }
         CancelJobsRead();
         _jobsRead = CancellationTokenSource.CreateLinkedTokenSource(_page.Token);
         var token = _jobsRead.Token;
-        if (!more)
+        if (!more && !back)
         {
-            _jobsCursor = null;
+            ResetJobs();
         }
-        string? cursor = _jobsCursor;
+        string? cursor = back ? _previousJobs.Peek() : _jobsCursor;
         try
         {
             var jobs = await api.JobsAsync(actor, cursor, token);
@@ -300,7 +355,18 @@ public sealed class InsightReportsViewModel(ISessionManager session, InsightRepo
             {
                 return null;
             }
-            var section = InsightPresentation.Jobs(jobs);
+            var section = InsightPresentation.Jobs(jobs, time.LocalTimeZone);
+            if (back)
+            {
+                _previousJobs.Pop();
+            }
+            else if (more)
+            {
+                _previousJobs.Push(_currentJobs);
+            }
+            _currentJobs = cursor;
+            _cancellable.Clear();
+            _cancellable.UnionWith(section.Rows.Select(r => r.JobId).OfType<string>());
             _jobsCursor = Next(jobs.Page, cursor);
             return section;
         }
@@ -320,7 +386,7 @@ public sealed class InsightReportsViewModel(ISessionManager session, InsightRepo
         try
         {
             var recent = await api.RecentAsync(actor, period, token);
-            return !token.IsCancellationRequested && Active ? InsightPresentation.Recent(recent) : null;
+            return !token.IsCancellationRequested && Active ? InsightPresentation.Recent(recent, time.LocalTimeZone) : null;
         }
         catch (Exception ex) when (AdminFailures.IsExpected(ex) || token.IsCancellationRequested)
         {

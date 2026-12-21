@@ -1443,7 +1443,8 @@ web's Dashboard, Activity and Insights. It sends Activity's commands, reads what
   and `user_id` where selected. The web's People tab omits `user_id`. Server-wide `bandwidth` and `ai` omit both.
   - `activity` gives playback totals, buckets, peaks and a heatmap starting on Monday. `titles` ranks up to ten
     entries per list by `sort` (plays, watch_time, viewers). `titles/{content_id}` gives the title, viewers and episodes.
-    A person scopes activity, top titles and title details to `user_id` and optionally `profile_id`.
+    A person scopes activity, top titles (`limit=8`), clients (`min_sessions=1`) and title details to `user_id`
+    and optionally `profile_id`. The household selector uses `GET /api/v2/admin/users/{id}/profiles`.
   - `library` gives coverage, genres, ratings, decades and first plays. `people` accepts `search`, `sort`, `dir`,
     `offset` and `limit=50`. `devices` takes `min_sessions` (5 or 1) for the codec matrix. `bandwidth` gives daily
     egress and peaks by source. `ai` gives UTC daily tokens, requests, audio and model and feature use.
@@ -1455,7 +1456,16 @@ web's Dashboard, Activity and Insights. It sends Activity's commands, reads what
 - `GET /api/v2/admin/playback-history` uses `limit=50` and the next `cursor`. A problem opens
   `GET /api/v2/admin/playback-history/{session_id}`. When `GET /api/v2/admin/subtitle-jobs/capabilities` reports
   available and allowed, read `GET /api/v2/admin/subtitle-jobs` with `limit=10` and optional `cursor`. Expanding
-  the list reads `GET /api/v2/admin/subtitle-jobs/history` by `period` (day, week or month).
+  the list reads `GET /api/v2/admin/subtitle-jobs/history` by `period` (day, week or month). Cancel uses a bodiless
+  `POST /api/v2/admin/subtitle-jobs/{job_id}/cancel` on a pending or running job. The ID stays a string.
+- Playback history drill-downs carry the report's `started_after` and exclusive `started_before`, library, user and
+  profile. A movie sets `media_item_id` and a show sets `series_id`. Device links may add `client_name`,
+  `device_platform`, `source_video_codec`, `adaptation_reason`, `play_method` and `subtitle_burn_in`.
+- Live Activity consumes the existing sessions channel and periodic reads. Opening the console requests
+  `GET /api/v2/admin/logs/app` with `component=ffmpeg`, `playback_session_id` and `limit=12`.
+- `GET /api/v2/admin/dashboard/layout` returns the layout and its ETag. Adding a report uses
+  `PUT /api/v2/admin/dashboard/layout` with `If-Match`. Preserve the existing entries and unknown fields. Only a
+  null layout expands to Silo's default layout. A fresh GET confirms the change.
 - `GET /api/v2/admin/stats` → `{ "active_streams", "total_movies", "total_movie_files", "total_shows", "total_show_files",
   "total_files", "total_storage_bytes", "total_users", "advisory_titles", "watch_providers" }`.
 - `GET /api/v2/admin/server/status` → `{ "started_at", "restart_required", "health": { "errors_24h", "warnings_24h",

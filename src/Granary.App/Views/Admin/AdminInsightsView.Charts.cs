@@ -1,193 +1,199 @@
 using Granary.App.Controls;
-using Granary.Core.Texts;
 using Granary.Core.ViewModels.Admin;
+using Microsoft.UI.Text;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Controls.Primitives;
 using Microsoft.UI.Xaml.Media;
-using Microsoft.UI.Xaml.Shapes;
-using Windows.Foundation;
 using Windows.UI;
 
 namespace Granary.App.Views.Admin;
 
-// As the web's line chart and stacked columns. Draw at the available width, including after resizing the window.
 public sealed partial class AdminInsightsView
 {
+    // Keep the user's view while the report refreshes. The split reappears when the selected metric supports it.
+    private readonly Dictionary<string, (int Metric, int Split)> _chartChoices = new(StringComparer.Ordinal);
+
     private static SolidColorBrush Series(int index) => new(index switch
     {
+        < 0 => ((SolidColorBrush)Brush("Muted")).Color,
         < 3 => PlaybackChart.SeriesColors[index],
-        3 => Color.FromArgb(255, 173, 101, 207),
-        4 => Color.FromArgb(255, 214, 89, 116),
-        _ => PlaybackChart.SeriesColors[index % 3],
+        3 => Color.FromArgb(255, 0xC2, 0x57, 0x8F),
+        _ => Color.FromArgb(255, 0x3F, 0x97, 0xCF),
     });
 
-    private void AddChart(StackPanel parent, InsightPlot[] plots)
+    private static Brush PlotBrush(InsightPlot plot, int index) => plot.Kind == InsightPlotKind.Histogram
+        ? AdminProblemsView.SeriesBrush(index) : Series(plot.Colors?[index] ?? index);
+
+    // WidgetViewToggle.tsx uses compact, independently focusable segments. Exactly one stays pressed.
+    private static Border ChartToggle(IReadOnlyList<string> labels, int selected, Action<int> change, string[]? names = null)
     {
-        var chart = new Canvas { Height = 192 };
-        var legend = new WrapPanel { HorizontalSpacing = 16 };
-        var axis = new Grid();
-        var first = Label("", 11);
-        var last = Label("", 11);
-        last.HorizontalAlignment = HorizontalAlignment.Right;
-        axis.Children.Add(first);
-        axis.Children.Add(last);
-        var plot = plots[0];
-        void Select(InsightPlot next)
+        selected = Math.Clamp(selected, 0, Math.Max(0, labels.Count - 1));
+        var group = new WrapPanel { HorizontalSpacing = 2, VerticalSpacing = 2 };
+        foreach (string state in new[] { "", "PointerOver", "Pressed" })
         {
-            plot = next;
-            first.Text = plot.Points.FirstOrDefault()?.Label ?? "";
-            last.Text = plot.Points.Length > 1 ? plot.Points[^1].Label : "";
-            legend.Children.Clear();
-            for (int i = 0; i < plot.Legend.Length; i++)
-            {
-                var key = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 6 };
-                key.Children.Add(new Border { Width = 9, Height = 9, CornerRadius = new CornerRadius(3), Background = Series(i) });
-                key.Children.Add(Label(plot.Legend[i], 11));
-                legend.Children.Add(key);
-            }
-            Plot(chart, plot);
+            group.Resources["ToggleButtonBackgroundChecked" + state] = Brush(state == "" ? "PrimaryTint15" : "PrimaryTint20");
+            group.Resources["ToggleButtonBorderBrushChecked" + state] = Brush("PrimaryTint40");
+            group.Resources["ToggleButtonForegroundChecked" + state] = Brush("Foreground");
         }
-        if (plots.Length > 1)
+        for (int i = 0; i < labels.Count; i++)
         {
-            var select = new ComboBox
+            int index = i;
+            var button = new ToggleButton
             {
-                Style = (Style)Resources["SiloSettingsComboBoxStyle"],
-                ItemsSource = plots.Select(p => p.Label).ToArray(),
-                SelectedIndex = 0,
-                HorizontalAlignment = HorizontalAlignment.Right,
-                FontSize = 12,
+                IsChecked = i == selected, Content = labels[i], CornerRadius = new CornerRadius(14),
+                MinHeight = 20, MinWidth = 0, Padding = new Thickness(6, 2, 6, 2), BorderThickness = new Thickness(1),
+                BorderBrush = Brush("HitArea"), Background = Brush("HitArea"), Foreground = Brush("Muted"),
+                FontFamily = (FontFamily)Application.Current.Resources["SiloFontSemiBold"],
+                FontWeight = FontWeights.SemiBold, FontSize = 10,
             };
-            AutomationProperties.SetName(select, plots[0].Label);
-            select.SelectionChanged += (_, _) =>
+            AutomationProperties.SetName(button, names?[index] ?? labels[index]);
+            button.Click += (_, _) =>
             {
-                if (select.SelectedIndex >= 0)
+                button.IsChecked = true;
+                if (selected == index)
                 {
-                    Select(plots[select.SelectedIndex]);
+                    return;
                 }
+                ((ToggleButton)group.Children[selected]).IsChecked = false;
+                selected = index;
+                change(index);
             };
-            parent.Children.Add(select);
+            group.Children.Add(button);
         }
-        chart.SizeChanged += (_, _) => Plot(chart, plot);
-        parent.Children.Add(chart);
-        parent.Children.Add(axis);
-        parent.Children.Add(legend);
-        Select(plot);
+        return new Border
+        {
+            Child = group, Padding = new Thickness(2), Background = Brush("Surface"),
+            CornerRadius = new CornerRadius(16), BorderBrush = Brush("Border"), BorderThickness = new Thickness(1),
+        };
     }
 
-    private static void Plot(Canvas chart, InsightPlot plot)
+    private void AddChart(StackPanel parent, InsightPlot[] plots, Microsoft.UI.Xaml.Controls.Panel actions)
     {
-        chart.Children.Clear();
-        double width = chart.ActualWidth;
-        if (width < 1)
+        var content = new StackPanel { Spacing = 12 };
+        parent.Children.Add(content);
+        if (plots.Length == 1)
         {
+            content.Children.Add(PlotContent(plots[0]));
             return;
         }
-        const double height = 180;
-        var points = plot.Points;
-        if (points.Length == 0)
-        {
-            var empty = Label(Text("activity.volume.empty"));
-            empty.TextAlignment = TextAlignment.Center;
-            empty.Width = width;
-            Canvas.SetTop(empty, height / 2);
-            chart.Children.Add(empty);
-            return;
-        }
-        double maximum = points.Max(p => plot.Lines ? p.Values.Max() : p.Values.Sum());
-        double scale = maximum > 0 ? height / maximum : 0;
-        double slot = width / points.Length;
-        double bar = Math.Max(0.5, Math.Min(28, slot * 0.8));
-        for (int i = 0; i <= 4; i++)
-        {
-            var guide = new Border { Width = width, Height = 1, Background = Brush("Border"), Opacity = 0.65 };
-            Canvas.SetTop(guide, 8 + i * height / 4);
-            chart.Children.Add(guide);
-        }
-        for (int s = 0; s < plot.Legend.Length; s++)
-        {
-            var color = Series(s);
-            var line = new Polyline { Stroke = color, StrokeThickness = 2, IsHitTestVisible = false };
-            for (int i = 0; i < points.Length; i++)
-            {
-                double x = (i + 0.5) * slot;
-                var values = points[i].Values;
-                double h = Math.Max(0, values[s] * scale);
-                if (plot.Lines)
-                {
-                    line.Points.Add(new Point(x, 8 + height - h));
-                    if (points.Length <= 40)
-                    {
-                        var dot = new Ellipse { Width = 6, Height = 6, Fill = color };
-                        Canvas.SetLeft(dot, x - 3);
-                        Canvas.SetTop(dot, 5 + height - h);
-                        chart.Children.Add(dot);
-                    }
-                }
-                else if (h > 0)
-                {
-                    var block = new Border { Width = bar, Height = Math.Max(1, h - 1), Background = color, CornerRadius = new CornerRadius(2) };
-                    Canvas.SetLeft(block, x - bar / 2);
-                    Canvas.SetTop(block, 8 + height - values.Take(s + 1).Sum() * scale);
-                    chart.Children.Add(block);
-                }
-            }
-            if (plot.Lines)
-            {
-                chart.Children.Add(line);
-            }
-        }
-        for (int i = 0; i < points.Length; i++)
-        {
-            var point = points[i];
-            var hit = new Border { Width = slot, Height = chart.Height, Background = Brush("HitArea") };
-            string label = point.Label + "\n" + string.Join("\n", plot.Legend.Select((name, s) => name + "   " + NumberText.Grouped(point.Values[s], 0, 2)));
-            AutomationProperties.SetName(hit, label);
-            ToolTipService.SetToolTip(hit, label);
-            Canvas.SetLeft(hit, slot * i);
-            chart.Children.Add(hit);
-        }
-    }
 
-    private static Grid Heatmap(InsightRow[] rows)
-    {
-        var grid = new Grid { ColumnSpacing = 3, RowSpacing = 3 };
-        grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-        grid.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
-        for (int h = 0; h < 24; h++)
+        string key = plots[0].Name ?? plots[0].Label;
+        var choices = plots.GroupBy(p => p.Label).Select(g => g.ToArray()).ToArray();
+        var (metric, split) = _chartChoices.GetValueOrDefault(key);
+        metric = Math.Clamp(metric, 0, choices.Length - 1);
+        var splits = choices.MaxBy(group => group.Length)!;
+        Border? switchSplit = null;
+        void Select()
         {
-            grid.ColumnDefinitions.Add(new ColumnDefinition());
-            if (h % 3 == 0)
+            var group = choices[metric];
+            if (switchSplit is not null)
             {
-                var tick = Label(NumberText.Digits(h), 11);
-                Grid.SetColumn(tick, h + 1);
-                grid.Children.Add(tick);
+                switchSplit.Visibility = Show(group.Length > 1);
             }
-        }
-        double maximum = Math.Max(1, rows.SelectMany(r => r.Values ?? []).Max());
-        foreach (var row in rows)
-        {
-            int index = grid.RowDefinitions.Count;
-            grid.RowDefinitions.Add(new RowDefinition { Height = new GridLength(24) });
-            var day = Label(row.Label, 11);
-            Grid.SetRow(day, index);
-            grid.Children.Add(day);
-            for (int h = 0; h < row.Cells.Length; h++)
+            _chartChoices[key] = (metric, split);
+            var active = group[Math.Min(group.Length - 1, split)];
+            content.Children.Clear();
+            if (active.Notice is { } notice)
             {
-                var tile = new Border
+                var banner = new Grid
                 {
-                    CornerRadius = new CornerRadius(3),
-                    Background = Series(0),
-                    Opacity = 0.1 + 0.9 * (row.Values?[h] ?? 0) / maximum,
+                    BorderThickness = new Thickness(1), BorderBrush = Brush("Border"), Background = Brush("Surface"),
+                    Padding = new Thickness(14, 10, 14, 10), CornerRadius = new CornerRadius(12), ColumnSpacing = 10,
                 };
-                string hint = $"{row.Label}  {NumberText.Digits(h)}:00  ·  {row.Cells[h]}";
-                ToolTipService.SetToolTip(tile, hint);
-                AutomationProperties.SetName(tile, hint);
-                Grid.SetRow(tile, index);
-                Grid.SetColumn(tile, h + 1);
-                grid.Children.Add(tile);
+                banner.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+                banner.ColumnDefinitions.Add(new ColumnDefinition());
+                banner.Children.Add(new FontIcon { Glyph = "\uE946", FontSize = 14, Foreground = Brush("Muted") });
+                var message = Label(notice);
+                Grid.SetColumn(message, 1);
+                banner.Children.Add(message);
+                content.Children.Add(banner);
             }
+            content.Children.Add(PlotContent(active));
         }
-        return grid;
+        actions.Children.Add(ChartToggle([.. choices.Select(group => group[0].Label)], metric, index =>
+        {
+            metric = index;
+            Select();
+        }, [.. choices.Select(group => group[0].ToggleName ?? group[0].Label)]));
+        if (splits.Length > 1)
+        {
+            switchSplit = ChartToggle([.. splits.Select(p => p.Split ?? "")], split, index =>
+            {
+                split = index;
+                Select();
+            });
+            actions.Children.Add(switchSplit);
+        }
+        Select();
     }
+
+    // ProblemDistribution.tsx supplies its own clickable legend and count below the histogram.
+    public static FrameworkElement ProblemHistogram(ProblemChart chart)
+    {
+        bool selected = chart.Legend.Any(s => s.Selected);
+        return PlotContent(new("", [.. chart.Legend.Select(s => s.Label)],
+            [.. chart.Buckets.Select(b => new InsightPoint(b.Label, b.Values, Tick: b.Tick))], InsightPlotKind.Histogram)
+        {
+            Name = Text(chart.List == ProblemList.Problems ? "problems.recentProblems" : "problems.refusedStarts"),
+            Highlighted = selected ? [.. chart.Legend.Select(s => s.Selected)] : null,
+            Height = 126,
+        });
+    }
+
+    private static FrameworkElement ChartPlaceholder(string? message)
+    {
+        var empty = Label(message ?? Text("activity.volume.empty"), 14);
+        empty.TextAlignment = TextAlignment.Center;
+        return new Border { MinHeight = 160, Child = empty };
+    }
+
+    private static FrameworkElement PlotContent(InsightPlot plot)
+    {
+        if (plot.IsEmpty)
+        {
+            return ChartPlaceholder(plot.Empty);
+        }
+
+        var panel = new StackPanel { Spacing = plot.Lines ? 6 : 10, FlowDirection = FlowDirection.LeftToRight };
+        bool stacked = plot.Kind == InsightPlotKind.Stacked;
+        int first = stacked ? 1 : 0;
+        if (plot.Legend.Length - first > 1 && plot.Kind != InsightPlotKind.Histogram)
+        {
+            var legend = new WrapPanel { HorizontalSpacing = 12, VerticalSpacing = 4, Margin = new Thickness(plot.Lines ? 48 : 0, 0, 0, 0) };
+            for (int i = first; i < plot.Legend.Length; i++)
+            {
+                int index = stacked ? plot.Legend.Length - i : i;
+                var entry = new Grid { ColumnSpacing = 6 };
+                entry.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+                entry.ColumnDefinitions.Add(new ColumnDefinition());
+                entry.Children.Add(KeyMark(PlotBrush(plot, index), plot.Lines));
+                var text = Label(plot.Legend[index], 11);
+                Grid.SetColumn(text, 1);
+                entry.Children.Add(text);
+                legend.Children.Add(entry);
+            }
+            panel.Children.Add(legend);
+        }
+        var canvas = new Canvas { Height = plot.Height + 26 };
+        AutomationProperties.SetName(canvas, plot.Name ?? plot.Label);
+        canvas.SizeChanged += (_, e) =>
+        {
+            if (e.NewSize.Width > 0 && e.NewSize.Width != e.PreviousSize.Width)
+            {
+                double height = plot.Kind == InsightPlotKind.Histogram ? Math.Clamp(e.NewSize.Width * 0.13, 126, 172) : plot.Height;
+                canvas.Height = height + 26;
+                DrawPlot(canvas, plot, e.NewSize.Width, height);
+            }
+        };
+        panel.Children.Add(canvas);
+        return panel;
+    }
+
+    private static Border KeyMark(Brush color, bool line) => new()
+    {
+        Width = line ? 12 : 8, Height = line ? 2 : 8, Background = color,
+        CornerRadius = new CornerRadius(2), VerticalAlignment = VerticalAlignment.Center,
+    };
 }

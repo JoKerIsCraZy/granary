@@ -19,18 +19,22 @@
             </Style>
         </ResourceDictionary>
     </UserControl.Resources>
-    <StackPanel Spacing="20" Padding="0,0,0,24">
-        <Grid ColumnSpacing="16" Margin="0,0,0,4">
+    <StackPanel Spacing="24" Padding="0,0,0,24">
+        <Grid ColumnSpacing="16" Margin="0,0,0,4" SizeChanged="OnHeadingSizeChanged">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
-            <StackPanel Spacing="6">
+            <StackPanel x:Name="HeadingCopy" Spacing="6">
                 <TextBlock Text="{x:Bind t:AppText.Get('web.admin.insights.title')}" Style="{StaticResource SiloSettingsPageTitleStyle}"
                            AutomationProperties.HeadingLevel="Level1" />
                 <TextBlock Text="{x:Bind t:AppText.Get('web.admin.insights.subtitle')}" Style="{StaticResource SiloSettingsMutedTextStyle}" TextWrapping="Wrap" />
             </StackPanel>
-            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Spacing="8">
+            <controls:WrapPanel x:Name="HeadingActions" Grid.Column="1" VerticalAlignment="Center" HorizontalSpacing="8" VerticalSpacing="8">
                 <Button Style="{StaticResource SiloSettingsGhostButtonStyle}" Click="OnHistory">
                     <StackPanel Orientation="Horizontal" Spacing="6">
                         <FontIcon Glyph="&#xE81C;" FontSize="14" />
@@ -50,7 +54,7 @@
                         <TextBlock x:Name="RefreshText" Text="{x:Bind t:AppText.Get('web.admin.insights.filter.refresh')}" FontSize="13" />
                     </StackPanel>
                 </Button>
-            </StackPanel>
+            </controls:WrapPanel>
         </Grid>
         <Border BorderThickness="0,0,0,1" BorderBrush="{StaticResource SiloBorderBrush}" Padding="0,0,0,4">
             <ScrollViewer HorizontalScrollMode="Enabled" VerticalScrollMode="Disabled" VerticalScrollBarVisibility="Disabled"
@@ -86,7 +90,7 @@
                 </StackPanel>
             </ScrollViewer>
         </Border>
-        <Border x:Name="Toolbar" Background="{StaticResource SiloSurfaceBrush}" CornerRadius="16" Padding="12" Visibility="Collapsed">
+        <Border x:Name="Toolbar" Background="{StaticResource SiloSurfaceRaisedBrush}" CornerRadius="20" Padding="12" Visibility="Collapsed">
             <controls:WrapPanel HorizontalSpacing="10" VerticalSpacing="10">
                 <Border CornerRadius="10" Padding="2" BorderThickness="1" BorderBrush="{StaticResource SiloBorderBrush}"
                         Background="{StaticResource SiloBackgroundBrush}">
@@ -103,6 +107,8 @@
                 <ComboBox x:Name="Zones" Style="{StaticResource InsightSelect}" AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.insights.filter.timezone')}" />
             </controls:WrapPanel>
         </Border>
+        <ProgressBar x:Name="RefreshingReport" Visibility="Collapsed" Height="2" Margin="0,-14,0,-12" IsIndeterminate="False" />
+        <InfoBar x:Name="PinFeedback" IsOpen="False" />
         <TextBlock x:Name="Error" Style="{StaticResource AdminErrorTextStyle}" Visibility="Collapsed" />
         <StackPanel x:Name="Live" Spacing="20">
             <Expander x:Name="Jobs" Expanding="OnJobsExpanding" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" CornerRadius="16"
@@ -111,8 +117,12 @@
                     <StackPanel x:Name="JobRows" Spacing="8" />
                     <TextBlock x:Name="JobsError" Style="{StaticResource AdminErrorTextStyle}" Visibility="Collapsed"
                                Text="{x:Bind t:AppText.Get('web.admin.insights.loadError')}" />
-                    <Button x:Name="MoreJobs" Click="OnMoreJobs" Style="{StaticResource SiloSettingsGhostButtonStyle}"
-                            Content="{x:Bind t:AppText.Get('granary.admin.subtitleJobs.more')}" />
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Button x:Name="PreviousJobs" Click="OnMoreJobs" Style="{StaticResource SiloSettingsGhostButtonStyle}"
+                                Content="{x:Bind t:AppText.Get('common.back')}" Visibility="Collapsed" />
+                        <Button x:Name="MoreJobs" Click="OnMoreJobs" Style="{StaticResource SiloSettingsGhostButtonStyle}"
+                                Content="{x:Bind t:AppText.Get('granary.admin.subtitleJobs.more')}" Visibility="Collapsed" />
+                    </StackPanel>
                     <Grid ColumnSpacing="12">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*" />
@@ -131,15 +141,27 @@
         <ContentControl x:Name="ProblemsHost" IsTabStop="False" HorizontalContentAlignment="Stretch" Visibility="Collapsed" />
         <StackPanel x:Name="Report" Spacing="20" Visibility="Collapsed">
             <StackPanel x:Name="Cards" Spacing="20" Visibility="Collapsed" />
-            <controls:WrapPanel x:Name="Options" Visibility="Collapsed">
-                <TextBox x:Name="Search" Width="300" PlaceholderText="{x:Bind t:AppText.Get('web.admin.insights.people.searchPlaceholder')}"
-                         AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.insights.people.searchPlaceholder')}" />
-                <ComboBox x:Name="Sort" Style="{StaticResource InsightSelect}" />
-                <Button x:Name="Direction" Style="{StaticResource SiloSettingsGhostButtonStyle}" Click="OnDirection" />
-            </controls:WrapPanel>
+            <controls:WrapPanel x:Name="TitleOptions" Visibility="Collapsed" HorizontalAlignment="Right"
+                                HorizontalSpacing="8" VerticalSpacing="8" />
+            <Border x:Name="PeoplePanel" CornerRadius="20" Background="{StaticResource SiloSurfaceRaisedBrush}"
+                    Padding="24" Visibility="Collapsed">
+                <StackPanel Spacing="20">
+                    <Grid ColumnSpacing="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBox x:Name="Search" MaxWidth="320" HorizontalAlignment="Stretch" FontSize="12"
+                                 PlaceholderText="{x:Bind t:AppText.Get('web.admin.insights.people.searchPlaceholder')}"
+                                 AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.insights.people.searchPlaceholder')}" />
+                        <controls:WrapPanel x:Name="PeopleOptions" Grid.Column="1" VerticalAlignment="Center" />
+                    </Grid>
+                    <StackPanel x:Name="AccountsTable" />
+                    <Button x:Name="More" Style="{StaticResource SiloSettingsOutlineButtonStyle}" Visibility="Collapsed" Click="OnMore"
+                            HorizontalAlignment="Center" Content="{x:Bind t:AppText.Get('web.admin.insights.people.loadMore')}" />
+                </StackPanel>
+            </Border>
             <StackPanel x:Name="Sections" Spacing="20" />
-            <Button x:Name="More" Style="{StaticResource SiloSettingsOutlineButtonStyle}" Visibility="Collapsed" Click="OnMore"
-                    HorizontalAlignment="Center" Content="{x:Bind t:AppText.Get('web.admin.insights.people.loadMore')}" />
         </StackPanel>
     </StackPanel>
 </UserControl>

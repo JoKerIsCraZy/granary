@@ -163,6 +163,7 @@
     <SolidColorBrush x:Key="SiloHitAreaBrush" Color="Transparent" />
     <SolidColorBrush x:Key="SiloPrimaryBrush" Color="{StaticResource SiloPrimaryColor}" />
     <SolidColorBrush x:Key="SiloDestructiveBrush" Color="{StaticResource SiloDestructiveColor}" />
+    <SolidColorBrush x:Key="SiloInfoBrush" Color="{StaticResource SiloInfoColor}" />
     <SolidColorBrush x:Key="SiloSuccessBrush" Color="{StaticResource SiloSuccessColor}" />
     <SolidColorBrush x:Key="SiloWarningBrush" Color="{StaticResource SiloWarningColor}" />
     <SolidColorBrush x:Key="SiloFavoriteBrush" Color="{StaticResource SiloFavoriteColor}" />

@@ -22,6 +22,19 @@ public sealed partial class AdminInsightsView : UserControl
     private bool _active;
     private bool _changing;
     private bool _ascending;
+    private int _sortIndex;
+    private bool BusyReading => !Refresh.IsEnabled;
+    public event EventHandler? DashboardRequested;
+    public event EventHandler<string>? UserRequested;
+
+    private void RequestUser(string id)
+    {
+        if (_active && !BusyReading)
+        {
+            _detail?.Hide();
+            UserRequested?.Invoke(this, id);
+        }
+    }
     private string _range = "30d";
     private int _version;
     private int _dialogVersion;
@@ -56,7 +69,6 @@ public sealed partial class AdminInsightsView : UserControl
         Libraries.SelectionChanged += OnFilter;
         Accounts.SelectionChanged += OnFilter;
         Zones.SelectionChanged += OnFilter;
-        Sort.SelectionChanged += OnFilter;
         Search.TextChanged += OnSearch;
     }
 
@@ -72,7 +84,7 @@ public sealed partial class AdminInsightsView : UserControl
         _changing = false;
         var options = ReadOptionsAsync(visit);
         var live = LoadAsync();
-        await Task.WhenAll(options, live);
+        await Task.WhenAll(options, live, ReadPinsAsync(visit));
     }
 
     private async Task ReadOptionsAsync(int visit)
@@ -96,11 +108,18 @@ public sealed partial class AdminInsightsView : UserControl
         _version++;
         _search++;
         _detail?.Hide();
+        _pinButtons.Clear();
+        PinFeedback.IsOpen = false;
         _activity.Deactivate();
         _problems?.ViewModel.Deactivate();
         _model.Deactivate();
         Cards.Children.Clear();
         Sections.Children.Clear();
+        AccountsTable.Children.Clear();
+        _expandedUsers.Clear();
+        _chartChoices.Clear();
+        PeopleOptions.Children.Clear();
+        TitleOptions.Children.Clear();
         JobRows.Children.Clear();
         Jobs.IsExpanded = false;
         RecentJobs.Content = Jobs.Header = null;
@@ -121,8 +140,8 @@ public sealed partial class AdminInsightsView : UserControl
         _range = "30d";
         From.Date = _model.Today.AddDays(-29);
         To.Date = _model.Today;
-        Zones.ItemsSource = _model.Zone == "UTC" ? new[] { "UTC" } :
-            [AppText.Get("web.admin.insights.filter.timezoneBrowser", ("tz", _model.Zone)), "UTC"];
+        Zones.ItemsSource = _model.Zone == "UTC" ? new[] { Text("filter.timezoneUtc") } :
+            [AppText.Get("web.admin.insights.filter.timezoneBrowser", ("tz", _model.Zone)), Text("filter.timezoneUtc")];
         Zones.SelectedIndex = 0;
         if (Libraries.Items.Count > 0)
         {
@@ -138,17 +157,41 @@ public sealed partial class AdminInsightsView : UserControl
     private void SetSort()
     {
         _ascending = false;
+        _sortIndex = 0;
         Search.Text = "";
-        Sort.ItemsSource = _tab switch
+        _expandedUsers.Clear();
+        _chartChoices.Clear();
+        SetOptions();
+    }
+
+    private void SetOptions()
+    {
+        TitleOptions.Children.Clear();
+        PeopleOptions.Children.Clear();
+        if (_tab == InsightTab.Titles)
         {
-            InsightTab.Titles => new[] { Text("titles.sort.plays"), Text("titles.sort.watchTime"), Text("titles.sort.viewers") },
-            InsightTab.People => [Text("people.column.watchTime"), Text("people.column.plays"), Text("people.column.directRate"),
-                Text("people.column.completionRate"), Text("people.column.lastSeen")],
-            InsightTab.Devices => [Text("devices.matrix.minSessions"), Text("devices.matrix.allSamples")],
-            _ => Array.Empty<string>(),
-        };
-        Sort.SelectedIndex = Sort.Items.Count > 0 ? 0 : -1;
-        AutomationProperties.SetName(Sort, Text(_tab == InsightTab.Devices ? "devices.matrix.title" : "titles.sortLabel"));
+            AddPin(TitleOptions, "top-titles", AppText.Get("web.admin.dashboard.widgetCatalog.topTitles.title"));
+            AddSort(TitleOptions, Text("titles.sortLabel"),
+                [Text("titles.sort.plays"), Text("titles.sort.watchTime"), Text("titles.sort.viewers")]);
+        }
+        else if (_tab == InsightTab.People)
+        {
+            AddPin(PeopleOptions, "top-profiles", AppText.Get("web.admin.dashboard.widgetCatalog.topProfiles.title"));
+        }
+    }
+
+    private void AddSort(Panel actions, string name, string[] labels)
+    {
+        var toggle = ChartToggle(labels, _sortIndex, async index =>
+        {
+            if (_active && index != _sortIndex)
+            {
+                _sortIndex = index;
+                await LoadAsync();
+            }
+        });
+        AutomationProperties.SetName(toggle, name);
+        actions.Children.Add(toggle);
     }
 
     private static Visibility Show(bool yes) => yes ? Visibility.Visible : Visibility.Collapsed;
@@ -161,7 +204,7 @@ public sealed partial class AdminInsightsView : UserControl
         string? user = Accounts.SelectedIndex > 0 ? _model.Users[Accounts.SelectedIndex - 1].Id : null;
         static string? Date(DateTimeOffset? day) => day?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
         var filters = new InsightFilters(_range, Zones.SelectedIndex == 1 ? "UTC" : _model.Zone, Date(From.Date), Date(To.Date), library, user);
-        int index = Math.Max(0, Sort.SelectedIndex);
+        int index = _sortIndex;
         string? sort = _tab switch
         {
             InsightTab.People => AccountSorts[index],
@@ -169,6 +212,16 @@ public sealed partial class AdminInsightsView : UserControl
             _ => null,
         };
         return new(_tab, filters, sort, Search.Text, _ascending, index == 0 ? 5 : 1);
+    }
+
+    private void OnHeadingSizeChanged(object sender, SizeChangedEventArgs e)
+    {
+        bool wrap = e.NewSize.Width < 790;
+        Grid.SetRow(HeadingActions, wrap ? 1 : 0);
+        Grid.SetColumn(HeadingActions, wrap ? 0 : 1);
+        Grid.SetColumnSpan(HeadingActions, wrap ? 2 : 1);
+        Grid.SetColumnSpan(HeadingCopy, wrap ? 2 : 1);
+        HeadingActions.Margin = new Thickness(0, wrap ? 12 : 0, 0, 0);
     }
 
     private void UpdateHeader()
@@ -183,12 +236,11 @@ public sealed partial class AdminInsightsView : UserControl
         Dates.Visibility = Show(_range == "custom");
         Libraries.Visibility = Zones.Visibility = Show(scoped);
         Accounts.Visibility = Show(scoped && !people);
-        Options.Visibility = Show(people || _tab is InsightTab.Devices or InsightTab.Titles);
-        Search.Visibility = Direction.Visibility = Show(people);
-        Direction.Content = _ascending ? "↑" : "↓";
-        AutomationProperties.SetName(Direction, Sort.SelectedItem?.ToString() + " " + Direction.Content);
+        TitleOptions.Visibility = Show(_tab == InsightTab.Titles);
+        PeoplePanel.Visibility = Show(people);
+        Sections.Visibility = Show(!people);
         Reset.Visibility = Show(!live && (_range != "30d" || Libraries.SelectedIndex > 0 || Accounts.SelectedIndex > 0 ||
-            Zones.SelectedIndex > 0 || _tab == InsightTab.Problems || Sort.SelectedIndex > 0 || Search.Text.Length > 0 || _ascending));
+            Zones.SelectedIndex > 0 || (_tab == InsightTab.Problems && _problems?.ViewModel.HasPreferences == true)));
         foreach (var button in Presets.Children.OfType<Button>())
         {
             bool selected = button.Tag as string == _range;
@@ -201,6 +253,9 @@ public sealed partial class AdminInsightsView : UserControl
     private void Busy(bool busy)
     {
         Refresh.IsEnabled = !busy;
+        bool loading = busy && _tab is not (InsightTab.Activity or InsightTab.Problems);
+        RefreshingReport.IsIndeterminate = loading;
+        RefreshingReport.Visibility = Show(loading);
         RefreshGlyph.Visibility = Show(!busy);
         Refreshing.Visibility = Show(busy);
         Refreshing.IsActive = busy;
@@ -218,7 +273,7 @@ public sealed partial class AdminInsightsView : UserControl
             if (_tab == InsightTab.Activity)
             {
                 _model.ClearReport();
-                MoreJobs.IsEnabled = false;
+                MoreJobs.IsEnabled = PreviousJobs.IsEnabled = JobRows.IsHitTestVisible = false;
                 if (refresh && !_model.HasProblems)
                 {
                     await ReadOptionsAsync(_visit);
@@ -237,22 +292,29 @@ public sealed partial class AdminInsightsView : UserControl
                 if (_problems is null)
                 {
                     _problems = new AdminProblemsView();
+                    _problems.ViewModel.PropertyChanged += (_, change) =>
+                    {
+                        if (_active && _tab == InsightTab.Problems && change.PropertyName == nameof(AdminInsightsViewModel.HasPreferences))
+                        {
+                            UpdateHeader();
+                        }
+                    };
                     ProblemsHost.Content = _problems;
                 }
                 await _problems.ViewModel.LoadAsync(request.Filters, refresh, reset);
                 return;
             }
-            if (!more)
-            {
-                Cards.Children.Clear();
-                Cards.Visibility = Visibility.Collapsed;
-                Sections.Children.Clear();
-            }
+            // Keep the last reading visible while a new sort or filter loads. Links using its old scope
+            // are disabled until both the filter and the result belong to the same request.
             More.Visibility = Visibility.Collapsed;
             await (more ? _model.MoreAsync() : _model.LoadAsync(request, refresh));
             if (version == _version)
             {
                 Draw(Cards, Sections, _model.Report);
+                if (_tab == InsightTab.People && _model.Report.Sections.Length == 0)
+                {
+                    AccountsTable.Children.Clear();
+                }
                 Error.Text = _model.Error;
                 Error.Visibility = Show(Error.Text.Length > 0);
                 More.Visibility = Show(_model.CanContinue);
@@ -275,38 +337,6 @@ public sealed partial class AdminInsightsView : UserControl
         }
     }
 
-    private async Task ShowJobsAsync(int version, bool more = false)
-    {
-        JobsError.Visibility = Visibility.Collapsed;
-        var jobs = await _model.JobsAsync(more);
-        if (version != _version)
-        {
-            return;
-        }
-        if (!more)
-        {
-            JobRows.Children.Clear();
-            Jobs.Visibility = Show(jobs is not null);
-        }
-        else if (jobs is null)
-        {
-            // Keep the earlier pages and the same More button for a retry.
-            JobsError.Visibility = Visibility.Visible;
-            return;
-        }
-        if (jobs is not null)
-        {
-            Jobs.Header = jobs.Title;
-            JobRows.Children.Add(Section(jobs with { Title = "" }));
-            MoreJobs.Visibility = Show(_model.HasMoreJobs);
-            MoreJobs.IsEnabled = _model.HasMoreJobs;
-            if (!more && Jobs.IsExpanded)
-            {
-                await ShowRecentAsync();
-            }
-        }
-    }
-
     private async void OnTabChecked(object sender, RoutedEventArgs e)
     {
         if (!_active || _changing || sender is not RadioButton { Tag: string name } tab ||
@@ -319,6 +349,7 @@ public sealed partial class AdminInsightsView : UserControl
         _problems?.ViewModel.Deactivate();
         Cards.Children.Clear();
         Sections.Children.Clear();
+        AccountsTable.Children.Clear();
         _tab = next;
         tab.StartBringIntoView(new BringIntoViewOptions { AnimationDesired = true });
         _changing = true;
@@ -381,12 +412,6 @@ public sealed partial class AdminInsightsView : UserControl
         await LoadAsync(reset: true);
     }
 
-    private async void OnDirection(object sender, RoutedEventArgs e)
-    {
-        _ascending = !_ascending;
-        await LoadAsync();
-    }
-
     private async void OnJobsExpanding(Expander sender, ExpanderExpandingEventArgs args) => await ShowRecentAsync(expanding: true);
 
     private async void OnPeriod(object sender, SelectionChangedEventArgs args) => await ShowRecentAsync();
@@ -399,53 +424,30 @@ public sealed partial class AdminInsightsView : UserControl
         }
         int version = _version;
         int period = Period.SelectedIndex;
+        int read = ++_recentRead;
         RecentJobs.Content = null;
         try
         {
             var recent = await _model.RecentAsync(Periods[period]);
-            if (version == _version && period == Period.SelectedIndex)
+            if (version == _version && read == _recentRead && period == Period.SelectedIndex)
             {
-                RecentJobs.Content = recent is null ? Label(AppText.Get("granary.admin.subtitleJobs.historyError")) : Section(recent);
+                RecentJobs.Content = recent is null ? Label(AppText.Get("granary.admin.subtitleJobs.historyError")) : JobList(recent, true);
             }
         }
         catch (Exception)
         {
-            if (version == _version)
+            if (version == _version && read == _recentRead)
             {
                 RecentJobs.Content = Label(AppText.Get("granary.admin.subtitleJobs.historyError"));
             }
         }
     }
 
-    private async void OnMoreJobs(object sender, RoutedEventArgs e)
-    {
-        if (!_active || _tab != InsightTab.Activity || !_model.HasMoreJobs || !MoreJobs.IsEnabled)
-        {
-            return;
-        }
-        int version = _version;
-        MoreJobs.IsEnabled = false;
-        try
-        {
-            await ShowJobsAsync(version, true);
-        }
-        catch (Exception)
-        {
-            if (version == _version)
-            {
-                JobsError.Visibility = Visibility.Visible;
-            }
-        }
-        finally
-        {
-            if (version == _version)
-            {
-                MoreJobs.IsEnabled = _model.HasMoreJobs;
-            }
-        }
-    }
-
     private async void OnMore(object sender, RoutedEventArgs e) => await LoadAsync(more: true);
 
-    private async void OnRefresh(object sender, RoutedEventArgs e) => await LoadAsync(refresh: true);
+    private async void OnRefresh(object sender, RoutedEventArgs e)
+    {
+        PinFeedback.IsOpen = false;
+        await Task.WhenAll(LoadAsync(refresh: true), ReadPinsAsync(_visit));
+    }
 }
