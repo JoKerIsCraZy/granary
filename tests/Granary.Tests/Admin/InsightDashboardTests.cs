@@ -121,6 +121,72 @@ public sealed class InsightDashboardTests
         Assert.Null(request.Query("user_id"));
     }
 
+    private const string Pins = """
+        {"layout":{"version":1,"entries":[
+            {"id":"insights-plays","range":"quarter"},
+            {"id":"insights-library-coverage","range":"year"}]}}
+        """;
+    private const string Activity = "api/v2/admin/insights/activity";
+    private const string Library = "api/v2/admin/insights/library";
+
+    [Fact]
+    public async Task AFailedPinRefresh_KeepsOnlyMatchingCardsAndAcceptsAConfirmedRemoval()
+    {
+        _silo.Map(Path, _ => AdminUserPayloads.Versioned(Pins));
+        _silo.Map(Activity, """{"summary":{"plays":4}}""");
+        _silo.Map(Library, """{"summary":{"titles":2}}""");
+        var vm = Create();
+        vm.Activate();
+        var original = await vm.DashboardAsync();
+        Assert.Equal(2, original.Length);
+        Assert.False(vm.DashboardFailed);
+
+        _silo.Map(Library, _ => BrowseFakeSilo.Problem(503, "unavailable"));
+        var partial = await vm.DashboardAsync();
+        Assert.True(vm.DashboardFailed);
+        Assert.NotSame(original[0], partial[0]);
+        Assert.Same(original[1], partial[1]);
+
+        _silo.Map(Activity, _ => BrowseFakeSilo.Problem(503, "unavailable"));
+        var outage = await vm.DashboardAsync();
+        Assert.True(vm.DashboardFailed);
+        Assert.Equal(partial, outage);
+
+        _silo.Map(Path, _ => AdminUserPayloads.Versioned(Pins.Replace("year", "week", StringComparison.Ordinal)));
+        Assert.Same(partial[0], Assert.Single(await vm.DashboardAsync()));
+        Assert.True(vm.DashboardFailed);
+
+        _silo.Map(Path, _ => AdminUserPayloads.Versioned("""{"layout":{"version":1,"entries":[]}}"""));
+        Assert.Empty(await vm.DashboardAsync());
+        Assert.False(vm.DashboardFailed);
+    }
+
+    [Fact]
+    public async Task AFailedLayoutRead_KeepsPinsOnlyDuringTheSameVisit()
+    {
+        _silo.Map(Path, _ => AdminUserPayloads.Versioned(Pins));
+        _silo.Map(Activity, """{"summary":{"plays":4}}""");
+        _silo.Map(Library, """{"summary":{"titles":2}}""");
+        var vm = Create();
+        vm.Activate();
+        var cards = await vm.DashboardAsync();
+        _silo.Map(Path, _ => BrowseFakeSilo.Problem(503, "unavailable"));
+        Assert.Equal(cards, await vm.DashboardAsync());
+        Assert.True(vm.DashboardFailed);
+        Assert.False(vm.CanPin);
+
+        vm.Deactivate();
+        _session.ProfileId = "8";
+        vm.Activate();
+        Assert.Empty(await vm.DashboardAsync());
+        Assert.True(vm.DashboardFailed);
+        _silo.Map(Path, _ => AdminUserPayloads.Versioned(Pins));
+        Assert.Equal(2, (await vm.DashboardAsync()).Length);
+        Assert.False(vm.DashboardFailed);
+        _silo.Map(Path, _ => BrowseFakeSilo.Problem(403, "denied"));
+        Assert.Empty(await vm.DashboardAsync());
+    }
+
     [Fact]
     public async Task ASecondWriteWaitsForAnExplicitReloadAfterAConflict()
     {

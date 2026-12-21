@@ -9,10 +9,26 @@ public sealed partial class InsightReportsViewModel
     private bool _savingLayout;
     private int _layoutRead;
 
+    private Dictionary<(string Id, string Range, string? View), InsightSection> _dashboard = new();
+
+    public bool DashboardFailed { get; private set; }
+
     public bool CanPin => Active && _layout is not null && !_savingLayout;
     public bool Placed(string id) => Active && _layout?.Value.Placed(id) == true;
 
     public async Task ReadLayoutAsync()
+    {
+        try
+        {
+            await LoadLayoutAsync();
+        }
+        catch (Exception ex) when (AdminFailures.IsExpected(ex))
+        {
+            // An older server may provide reports without a versioned dashboard.
+        }
+    }
+
+    private async Task LoadLayoutAsync()
     {
         if (!Active || _actor is not { } actor || _page is null || _savingLayout)
         {
@@ -33,9 +49,9 @@ public sealed partial class InsightReportsViewModel
                 }
             }
         }
-        catch (Exception ex) when (AdminFailures.IsExpected(ex) || token.IsCancellationRequested)
+        catch (Exception) when (token.IsCancellationRequested)
         {
-            // An older server may provide reports without a versioned dashboard.
+            // A newer visit owns the layout now.
         }
     }
 
@@ -74,6 +90,7 @@ public sealed partial class InsightReportsViewModel
             }
         }
     }
+
     // The native dashboard already has its two leaderboards. Read only extra Insights cards. The pinned
     // window applies to the whole server and charts sharing a window also share a single report.
     public async Task<InsightSection[]> DashboardAsync()
@@ -83,15 +100,41 @@ public sealed partial class InsightReportsViewModel
             return [];
         }
         var token = _page.Token;
-        await ReadLayoutAsync();
-        if (token.IsCancellationRequested || !Active || _layout is not { } saved)
+        try
+        {
+            await LoadLayoutAsync();
+        }
+        catch (Exception ex) when (AdminFailures.IsExpected(ex))
+        {
+            if (token.IsCancellationRequested || !Active)
+            {
+                return [];
+            }
+            DashboardFailed = ex is not SiloApiException { Status: 404 };
+            if (!CanReuse(ex))
+            {
+                _dashboard.Clear();
+            }
+            return [.. _dashboard.Values];
+        }
+        if (token.IsCancellationRequested || !Active)
         {
             return [];
         }
-        var sections = new List<InsightSection>();
-        var loaded = new Dictionary<(bool Library, string Range), InsightReport>();
-        foreach (var (id, range, view) in saved.Value.Widgets().DistinctBy(w => w.Id))
+        DashboardFailed = false;
+        if (_layout is not { } saved)
         {
+            _dashboard.Clear();
+            return [];
+        }
+
+        // Reuse a previous card only for the same widget, time window and view. A successful layout
+        // read drops removed cards even during an outage. A page change forgets the entire cache.
+        var cards = new Dictionary<(string Id, string Range, string? View), InsightSection>();
+        var loaded = new Dictionary<(bool Library, string Range), InsightReport?>();
+        foreach (var widget in saved.Value.Widgets().DistinctBy(w => w.Id))
+        {
+            var (id, range, view) = widget;
             if (id is "top-titles" or "top-profiles")
             {
                 continue;
@@ -108,13 +151,26 @@ public sealed partial class InsightReportsViewModel
                 }
                 catch (Exception ex) when (AdminFailures.IsExpected(ex) || token.IsCancellationRequested)
                 {
-                    report = InsightReport.Empty;
+                    if (token.IsCancellationRequested || !Active)
+                    {
+                        return [];
+                    }
+                    DashboardFailed = true;
+                    report = CanReuse(ex) ? null : InsightReport.Empty;
                 }
                 if (token.IsCancellationRequested || !Active)
                 {
                     return [];
                 }
                 loaded.Add((library, range), report);
+            }
+            if (report is null)
+            {
+                if (_dashboard.TryGetValue(widget, out var previous))
+                {
+                    cards.Add(widget, previous);
+                }
+                continue;
             }
             if (report.Sections.FirstOrDefault(section => section.WidgetId == id) is not { } card)
             {
@@ -130,8 +186,12 @@ public sealed partial class InsightReportsViewModel
                 };
                 card = card with { Plots = [selected ?? plots[0]] };
             }
-            sections.Add(card with { Title = card.Title + " · " + Texts.AppText.Get($"web.admin.insights.range.{range}") });
+            cards.Add(widget, card with { Title = card.Title + " · " + Texts.AppText.Get($"web.admin.insights.range.{range}") });
         }
-        return [.. sections];
+        _dashboard = cards;
+        return [.. cards.Values];
     }
+
+    private static bool CanReuse(Exception failure) =>
+        failure is not (SiloApiException { Status: 401 or 403 or 404 } or ProfileChangedException);
 }

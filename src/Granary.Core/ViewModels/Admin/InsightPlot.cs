@@ -193,8 +193,9 @@ public sealed record InsightPlot(string Label, string[] Legend, InsightPoint[] P
 
     public int? Step(int? current, int direction)
     {
-        int by = current is null || direction < 0 ? -1 : 1;
-        for (int i = (current ?? Points.Length) + by; i >= 0 && i < Points.Length; i += by)
+        int by = direction < 0 ? -1 : 1;
+        int start = current ?? (by < 0 ? Points.Length : -1);
+        for (int i = start + by; i >= 0 && i < Points.Length; i += by)
         {
             if (!Points[i].Missing)
             {

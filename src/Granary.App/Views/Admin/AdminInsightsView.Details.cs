@@ -45,10 +45,8 @@ public sealed partial class AdminInsightsView
                     {
                         string? selected = index == 0 ? null : scope.Profiles[index - 1].Id;
                         string fallback = index == 0 ? _model.Users.FirstOrDefault(u => u.Id == user)?.Username ?? user : scope.Profiles[index - 1].Label;
-                        if (selected != link.ProfileId)
-                        {
-                            await OpenAsync(fallback, new(UserId: user, ProfileId: selected));
-                        }
+                        // Even a return to the original profile supersedes an intervening read.
+                        await OpenAsync(fallback, new(UserId: user, ProfileId: selected));
                     }
                 };
                 actions.Children.Add(profile);

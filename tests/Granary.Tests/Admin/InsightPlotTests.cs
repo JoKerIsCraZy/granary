@@ -133,6 +133,13 @@ public sealed class InsightPlotTests
             Assert.Equal(2, plot.Nearest(0.51));
             Assert.Equal(0, plot.Step(2, -1));
             Assert.Equal(2, plot.Step(null, -1));
+            Assert.Equal(0, plot.Step(null, 1));
+            Assert.Equal(2, plot.Step(0, 1));
+            Assert.Equal(2, plot.Step(2, 1));
+            Assert.Equal(0, plot.Step(0, -1));
+            var missingFirst = plot with { Points = plot.Points[1..] };
+            Assert.Equal(1, missingFirst.Step(null, 1));
+            Assert.Null((plot with { Points = [] }).Step(null, 1));
         });
     }
 

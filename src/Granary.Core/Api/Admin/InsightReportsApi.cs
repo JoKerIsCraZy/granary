@@ -62,7 +62,16 @@ public sealed class InsightReportsApi(SiloHttp http)
 
     internal async Task<InsightJobs?> JobsAsync(AdminActor actor, string? cursor, CancellationToken token)
     {
-        var access = await ReadAsync(actor, "subtitle-jobs/capabilities", AdminJsonContext.Default.InsightJobAccess, token);
+        InsightJobAccess access;
+        try
+        {
+            access = await ReadAsync(actor, "subtitle-jobs/capabilities", AdminJsonContext.Default.InsightJobAccess, token);
+        }
+        catch (SiloApiException ex) when (ex.Status == 404)
+        {
+            // An older server may predate the optional queue.
+            return null;
+        }
         if (!access.Allowed || !access.Available || access.State != "available")
         {
             return null;

@@ -53,6 +53,8 @@ public sealed partial class InsightReportsViewModel(ISessionManager session, Ins
         _page = null;
         _actor = null;
         _layout = null;
+        _dashboard.Clear();
+        DashboardFailed = false;
         _savingLayout = false;
         _layoutRead++;
         Users = [];
@@ -351,8 +353,13 @@ public sealed partial class InsightReportsViewModel(ISessionManager session, Ins
         try
         {
             var jobs = await api.JobsAsync(actor, cursor, token);
-            if (jobs is null || token.IsCancellationRequested || !Active)
+            if (token.IsCancellationRequested || !Active)
             {
+                return null;
+            }
+            if (jobs is null)
+            {
+                ResetJobs();
                 return null;
             }
             var section = InsightPresentation.Jobs(jobs, time.LocalTimeZone);
@@ -370,9 +377,15 @@ public sealed partial class InsightReportsViewModel(ISessionManager session, Ins
             _jobsCursor = Next(jobs.Page, cursor);
             return section;
         }
-        catch (Exception ex) when (AdminFailures.IsExpected(ex) || token.IsCancellationRequested)
+        catch (Exception) when (token.IsCancellationRequested || !Active)
         {
+            // A superseded read is silent. An operational failure reaches the view's error message.
             return null;
+        }
+        catch (SiloApiException ex) when (ex.Status is 401 or 403)
+        {
+            ResetJobs();
+            throw;
         }
     }
 

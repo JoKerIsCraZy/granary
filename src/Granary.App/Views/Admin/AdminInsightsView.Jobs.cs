@@ -28,15 +28,7 @@ public sealed partial class AdminInsightsView
             }
             if (jobs is null)
             {
-                if (more || back)
-                {
-                    JobError("loadError");
-                }
-                else
-                {
-                    JobRows.Children.Clear();
-                    Jobs.Visibility = Visibility.Collapsed;
-                }
+                HideJobs();
                 return;
             }
             Jobs.Visibility = Visibility.Visible;
@@ -54,6 +46,10 @@ public sealed partial class AdminInsightsView
         {
             if (version == _version && read == _queueRead)
             {
+                if (!more && !back || !_model.HasMoreJobs && !_model.HasPreviousJobs)
+                {
+                    HideJobs();
+                }
                 JobError("loadError");
             }
         }
@@ -67,6 +63,15 @@ public sealed partial class AdminInsightsView
                 JobRows.IsHitTestVisible = true;
             }
         }
+    }
+
+    private void HideJobs()
+    {
+        _recentRead++;
+        JobRows.Children.Clear();
+        Jobs.IsExpanded = false;
+        RecentJobs.Content = Jobs.Header = null;
+        Jobs.Visibility = Visibility.Collapsed;
     }
 
     private FrameworkElement JobList(InsightSection section, bool recent)

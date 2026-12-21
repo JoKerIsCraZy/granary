@@ -120,10 +120,8 @@ public sealed partial class AdminInsightsView : UserControl
         _chartChoices.Clear();
         PeopleOptions.Children.Clear();
         TitleOptions.Children.Clear();
-        JobRows.Children.Clear();
-        Jobs.IsExpanded = false;
-        RecentJobs.Content = Jobs.Header = null;
-        Jobs.Visibility = ProblemsTab.Visibility = Visibility.Collapsed;
+        HideJobs();
+        JobsError.Visibility = ProblemsTab.Visibility = Visibility.Collapsed;
         Libraries.ItemsSource = Accounts.ItemsSource = null;
         Search.Text = "";
     }

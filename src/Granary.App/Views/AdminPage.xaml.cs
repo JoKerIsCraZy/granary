@@ -24,9 +24,10 @@ public sealed partial class AdminPage : Page, IDockSpace, IPadSections
     private AdminInsightsView? _insights;
     private AdminUsersView? _users;
     private AdminUserDetailView? _detail;
+    private int _navigation;
+    private string? _requestedAccount;
     // The Users tab to show next: its own, or Invitations or Invite Codes when Open asked for one. A pick in the sidebar opens
     // the Users tab, as the web's link.
-    private string? _requestedAccount;
     private string _usersTabNext = AdminPages.Users;
 
     public AdminPage()
@@ -131,8 +132,9 @@ public sealed partial class AdminPage : Page, IDockSpace, IPadSections
                 case AdminPages.Users:
                     var requested = _requestedAccount;
                     _requestedAccount = null;
+                    int visit = _navigation;
                     await ShowUsersAsync();
-                    if (requested is not null && _users is { } users && ReferenceEquals(PageHost.Content, users)
+                    if (visit == _navigation && requested is not null && _users is { } users && ReferenceEquals(PageHost.Content, users)
                         && users.ViewModel.Actor is not null && users.Tab == AdminPages.Users)
                     {
                         OpenUser(users, requested);
@@ -162,6 +164,7 @@ public sealed partial class AdminPage : Page, IDockSpace, IPadSections
 
     private void DeactivateAll()
     {
+        _navigation++;
         _dashboard?.Deactivate();
         _activity?.Deactivate();
         _insights?.Deactivate();
@@ -207,7 +210,14 @@ public sealed partial class AdminPage : Page, IDockSpace, IPadSections
         var users = new AdminUsersView();
         users.UserRequested += (_, id) => OpenUser(users, id);
         // Back into the area returns to the tab last shown.
-        users.TabChanged += (_, page) => Sidebar.LastPage = page;
+        users.TabChanged += (_, page) =>
+        {
+            if (page != AdminPages.Users)
+            {
+                _navigation++;
+            }
+            Sidebar.LastPage = page;
+        };
         return users;
     }
 
@@ -216,6 +226,7 @@ public sealed partial class AdminPage : Page, IDockSpace, IPadSections
     {
         try
         {
+            _navigation++;
             users.Deactivate();
             CloseDetail();
             var detail = _detail = new AdminUserDetailView();
