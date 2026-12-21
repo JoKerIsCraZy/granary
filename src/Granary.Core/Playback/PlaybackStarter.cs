@@ -51,7 +51,7 @@ public sealed record PlaybackContext(
     /// <summary>The id the title was asked for by, which the watch detail may spell differently in its <c>content_id</c>.</summary>
     public string ContentId { get; init; } = "";
 
-    /// <summary>The file was chosen for this playback (a Watch Party's): the server may not fall back to another.</summary>
+    /// <summary>A Watch Party's file or one part of a shuffle pick: the server may not fall back to another.</summary>
     public bool FilePinned { get; init; }
 
     /// <summary>The viewer picked the file on the detail page: the server may not swap in another version either.</summary>
@@ -119,11 +119,16 @@ public sealed class PlaybackStarter(
         }
         var picked = pinnedFileId is null ? Picked(detail, choice) : null;
         var version = (pinnedFileId is not null ? detail.Versions.FirstOrDefault(v => v.FileId == pinnedFileId) : picked?.Version ?? ChooseVersion(detail))
-            ?? throw new PlaybackUnavailableException(pinnedFileId is null
-                ? PlaybackUnavailableException.NoFileText
-                : PlaybackUnavailableException.RoomFileUnavailableText, canRetry: false);
-        var capabilities = await CapabilitiesAsync(server, cancellationToken).ConfigureAwait(false);
+            ?? throw new PlaybackUnavailableException(request.IsWatchParty && pinnedFileId is not null
+                ? PlaybackUnavailableException.RoomFileUnavailableText
+                : PlaybackUnavailableException.NoFileText, canRetry: false);
         bool pinned = pinnedFileId is not null;
+        if (!pinned && request.Shuffle is not null && ShuffleParts.First(detail.Versions, version) is { } first)
+        {
+            version = first;
+            pinned = true;
+        }
+        var capabilities = await CapabilitiesAsync(server, cancellationToken).ConfigureAwait(false);
         bool versionPicked = picked?.IsVersionPicked == true;
         bool software = devicePreferences.DecodesInSoftware;
         var report = Report(OffersMediaOrigins(capabilities), TakesSoftwareDecoders(capabilities), software,
@@ -142,8 +147,7 @@ public sealed class PlaybackStarter(
         };
     }
 
-    // A title a phone started plays only for the sign-in its launch was checked against (PlayRequest.OnlyFor), whatever
-    // came since.
+    // A shuffle and a title a phone started play only for the sign-in their launch was checked against.
     private static void RequireSignIn(PlayRequest request, string? serverEntryId, string? profileId)
     {
         if ((request.OnlyForServer is { } onlyServer && !string.Equals(onlyServer, serverEntryId, StringComparison.Ordinal))
@@ -248,8 +252,7 @@ public sealed class PlaybackStarter(
             FileId = context.Version.FileId,
             ProfileId = context.ProfileId,
             PlaybackAttemptId = attemptId,
-            // A Watch Party plays one file for everyone, and a version the viewer picked is the one they want: no
-            // recovery may pick another.
+            // A room, a picked version and a part of a shuffle pick all need this file, through recovery too.
             AllowAlternateVersions = context.KeepsVersion ? false : null,
             QualityPreference = context.Preferences.Quality,
             StartPosition = startPosition,

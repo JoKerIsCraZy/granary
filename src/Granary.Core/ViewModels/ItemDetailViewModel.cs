@@ -113,7 +113,8 @@ public sealed partial class ItemDetailViewModel : ObservableObject
         DownloadActions? downloads = null,
         DownloadOfferReader? downloadOffers = null,
         ItemCollectionsApi? itemCollections = null,
-        Api.Profiles.ProfilesApi? profiles = null)
+        Api.Profiles.ProfilesApi? profiles = null,
+        LibraryPageApi? shuffles = null)
     {
         _session = session;
         _catalog = catalog;
@@ -138,7 +139,17 @@ public sealed partial class ItemDetailViewModel : ObservableObject
         _downloadOffers = downloadOffers;
         _itemCollections = itemCollections;
         _profiles = profiles;
+        Shuffle = new ShuffleAction(session, shuffles, navigation, logger, message => ActionError = message);
+        Shuffle.PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName == nameof(Shuffle.IsAvailable))
+            {
+                OnPropertyChanged(nameof(ShowsMoreMenu));
+            }
+        };
     }
+
+    public ShuffleAction Shuffle { get; }
 
     /// <summary>The display scale artwork is requested for (1.5 at 150 %); set it before loading.</summary>
     public double DisplayScale { get; set; } = 1;
@@ -430,7 +441,9 @@ public sealed partial class ItemDetailViewModel : ObservableObject
             Show(item, server.BaseUri, profileId, ratingMark);
             State = ItemDetailState.Ready;
             StartNextAiring(server.BaseUri, generation, cancellationToken);
-            await LoadSectionsAsync(item, server.BaseUri, profileId, images, generation, cancellationToken);
+            var shuffle = item.Type is CatalogItemTypes.Series or CatalogItemTypes.Season
+                ? Shuffle.LoadAsync(server, profileId, cancellationToken) : Task.CompletedTask;
+            await Task.WhenAll(shuffle, LoadSectionsAsync(item, server.BaseUri, profileId, images, generation, cancellationToken));
             if (generation == _generation)
             {
                 // A stop or a mark that came while the page loaded may be newer than what it read.
@@ -526,6 +539,7 @@ public sealed partial class ItemDetailViewModel : ObservableObject
         BackdropThumbhash = "";
         AvailableVersionLine = "";
         Ratings = [];
+        Shuffle.Reset();
         ResetPrePlay();
         ResetRating();
         InfoSections = [];
@@ -616,6 +630,11 @@ public sealed partial class ItemDetailViewModel : ObservableObject
             return;
         }
         var seasons = OrderSeasons(collection.Items);
+        // The web's SeriesContent uses the episode count across all seasons.
+        if (seasons.Sum(s => (long)s.EpisodeCount) > 1)
+        {
+            Shuffle.SetScope(new LibraryShuffleScope(CatalogItemTypes.Series, _contentId));
+        }
         ShowMetaLine(seasons);
         InfoSections = DetailFacts.InfoSections(item, seasons);
         if (seasons is [{ ContentId.Length: > 0 }])
@@ -677,6 +696,11 @@ public sealed partial class ItemDetailViewModel : ObservableObject
         if (collection is null || generation != _generation)
         {
             return;
+        }
+        // As in the web's SeasonDetails, a season needs at least two playable episodes.
+        if (collection.Items.Count(e => e.Files.Any(f => !f.Unreadable)) > 1)
+        {
+            Shuffle.SetScope(new LibraryShuffleScope(CatalogItemTypes.Season, _contentId));
         }
         ShowEpisodes(_contentId, collection.Items, item.EpisodeCount);
         ShowMetaLine(listedEpisodes: collection.Items.Count);

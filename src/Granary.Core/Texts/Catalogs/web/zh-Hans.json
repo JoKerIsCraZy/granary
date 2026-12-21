@@ -1297,10 +1297,44 @@
       "value": "进行中"
     }
   ],
+  "upNext.pickAnother": [
+    {
+      "type": 0,
+      "value": "换一个"
+    }
+  ],
+  "upNext.pickAnotherFailed": [
+    {
+      "type": 0,
+      "value": "无法换一个。"
+    }
+  ],
   "upNext.playNow": [
     {
       "type": 0,
       "value": "播放接下来的内容"
+    }
+  ],
+  "upNext.shuffleContinueFailed": [
+    {
+      "type": 0,
+      "value": "无法继续随机播放。"
+    }
+  ],
+  "upNext.shuffling": [
+    {
+      "type": 0,
+      "value": "正在随机播放"
+    },
+    {
+      "type": 1,
+      "value": "scope"
+    }
+  ],
+  "upNext.stopShuffling": [
+    {
+      "type": 0,
+      "value": "停止随机播放"
     }
   ],
   "watchParty.button.imReady": [
@@ -7822,6 +7856,12 @@
       "value": "项"
     }
   ],
+  "web.catalog.page.shuffle": [
+    {
+      "type": 0,
+      "value": "随机"
+    }
+  ],
   "web.catalog.page.titleCount": [
     {
       "type": 6,
@@ -11100,6 +11140,12 @@
       "value": "继续"
     }
   ],
+  "web.detail.actions.shuffle": [
+    {
+      "type": 0,
+      "value": "随机"
+    }
+  ],
   "web.detail.actions.startFromFirstEpisode": [
     {
       "type": 0,
@@ -11922,6 +11968,12 @@
       "type": 1,
       "value": "season"
     },
+    {
+      "type": 0,
+      "value": "季"
+    }
+  ],
+  "web.detail.seasons.seasonFallback": [
     {
       "type": 0,
       "value": "季"
@@ -15411,6 +15463,20 @@
       "value": "暂停时间过长，播放已停止。"
     }
   ],
+  "web.player.shuffle.scopeWithParent": [
+    {
+      "type": 1,
+      "value": "parent"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
   "web.player.skip.preview": [
     {
       "type": 0,
@@ -15530,6 +15596,12 @@
     {
       "type": 1,
       "value": "series"
+    }
+  ],
+  "web.player.upNext.headingShuffle": [
+    {
+      "type": 0,
+      "value": "即将随机播放"
     }
   ],
   "web.player.upNext.noMoreEpisodes": [

@@ -14,6 +14,8 @@ internal sealed class RecordingNavigation : INavigationService
 
     public AppRoute? Current { get; private set; }
 
+    public long PlayerStarts { get; private set; }
+
     public bool CanGoBack => _history.Count > 0;
 
     public int BackCount { get; private set; }
@@ -25,6 +27,10 @@ internal sealed class RecordingNavigation : INavigationService
 
     public void NavigateTo(AppRoute route, object? parameter = null)
     {
+        if (route == AppRoute.Player)
+        {
+            PlayerStarts++;
+        }
         if (Current is { } current)
         {
             _history.Push((current, null));

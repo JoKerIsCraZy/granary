@@ -181,6 +181,40 @@ public sealed class NextUpFlowTests
         Assert.False(_flow.IsCountingDown);
     }
 
+    [Theory]
+    [InlineData("paused")]
+    [InlineData("dismissed")]
+    [InlineData("sleep")]
+    [InlineData("gated")]
+    public void ANewOfferAfterAShuffleFailure_StillRespectsTheViewersHold(string hold)
+    {
+        Episode(gated: hold == "gated");
+        Play(2039, 2045);
+        switch (hold)
+        {
+            case "paused":
+                _flow.Paused(_now);
+                break;
+            case "dismissed":
+                _flow.Dismiss(_now);
+                break;
+            case "sleep":
+                _flow.Hold(true, _now);
+                break;
+        }
+        _flow.End(_now);
+        _flow.WaitForViewer(_now);
+        _flow.TakeNext(Next with { ContentId = "replacement" }, _now);
+
+        Assert.False(_flow.IsCountingDown);
+        Assert.Equal(NextUpStep.None, After(12));
+        if (hold == "sleep")
+        {
+            _flow.Hold(false, _now);
+            Assert.Equal(NextUpStep.PlayNext, After(10));
+        }
+    }
+
     [Fact]
     public void TheSleepTimersHold_ShowsEverythingWithoutCountingDown_AndLetsGoBeforeTheEnd()
     {

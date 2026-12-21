@@ -44,8 +44,7 @@ public sealed partial class PlayerPage
         if (ShowsNextUpScreen)
         {
             SizeNextUpStill();
-            // Enter plays the next episode; Tab goes on from there.
-            DispatcherQueue.TryEnqueue(() => (ViewModel.HasNextEpisode ? (Control)PlayNowButton : FinishedBackButton).Focus(FocusState.Programmatic));
+            FocusNextUpAction();
         }
         else
         {
@@ -53,6 +52,15 @@ public sealed partial class PlayerPage
         }
         FadeMiniPlayer();
     }
+
+    // A shuffle can finish or find a new pick while its prompt is still open. Enter follows the action now shown.
+    private void FocusNextUpAction() => DispatcherQueue.TryEnqueue(() =>
+    {
+        if (IsLoaded && ShowsNextUpScreen)
+        {
+            (ViewModel.HasNextItem ? (Control)PlayNowButton : FinishedBackButton).Focus(FocusState.Programmatic);
+        }
+    });
 
     private void FadeMiniPlayer() =>
         VideoFrame.Opacity = ShowsNextUpScreen && ViewModel.Phase == PlayerPhase.Ended ? 0 : 1;

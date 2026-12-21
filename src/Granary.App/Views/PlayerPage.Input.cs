@@ -182,13 +182,15 @@ public sealed partial class PlayerPage
         }
         if (ShowsNextUpScreen)
         {
-            // The Playing Next screen's keys, as on the web: Esc closes, Enter plays the next episode.
+            // The Playing Next screen's keys, as on the web: Esc closes, Enter plays the offered title.
             if (IsBack(e.Key) && !isRepeat)
             {
                 e.Handled = true;
                 CloseByKey(e.Key);
             }
-            else if (e.Key == VirtualKey.Enter && !isRepeat && ViewModel.HasNextEpisode)
+            // Enter on a button (Pick Another, Stop shuffling, On Deck) belongs to that button.
+            else if (e.Key == VirtualKey.Enter && !isRepeat && ViewModel.HasNextItem
+                && FocusManager.GetFocusedElement(XamlRoot) is not ButtonBase && ViewModel.PlayNextNowCommand.CanExecute(null))
             {
                 e.Handled = true;
                 ViewModel.PlayNextNowCommand.Execute(null);

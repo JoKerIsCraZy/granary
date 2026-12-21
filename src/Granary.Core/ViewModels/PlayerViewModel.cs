@@ -1,6 +1,8 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Granary.Core.Abstractions;
+using Granary.Core.Api.Catalog;
+using Granary.Core.Auth;
 using Granary.Core.Playback;
 using Granary.Core.Settings;
 using Granary.Core.Texts;
@@ -79,7 +81,9 @@ public sealed partial class PlayerViewModel : ObservableObject, IDisposable
         IPlayerButtonsLayout? buttons = null,
         AudioDelay? audioDelay = null,
         IPlaybackDevicePreferences? devicePreferences = null,
-        global::Granary.Core.Downloads.DownloadPlaybacks? downloads = null)
+        global::Granary.Core.Downloads.DownloadPlaybacks? downloads = null,
+        LibraryPageApi? shuffles = null,
+        ISessionManager? session = null)
     {
         _engine = engine;
         _dispatcher = dispatcher;
@@ -107,6 +111,8 @@ public sealed partial class PlayerViewModel : ObservableObject, IDisposable
         FollowButtons();
         _devicePreferences = devicePreferences;
         _downloads = downloads;
+        _shuffles = shuffles;
+        _shuffleSession = session;
         ShowsTimeLeft = devicePreferences?.TimeLeft == true;
         TakeKeptVolume();
         _engine.StateChanged += OnStateChanged;
@@ -268,6 +274,11 @@ public sealed partial class PlayerViewModel : ObservableObject, IDisposable
             StartDirect(direct);
             return;
         }
+        if (request.Shuffle is not null && !AttachShuffle(request))
+        {
+            Fail(PlaybackUnavailableException.StartedForAnotherProfile, canRetry: false);
+            return;
+        }
         if (await CreatePlaybackAsync(request, start) is not { } playback)
         {
             return;
@@ -298,7 +309,7 @@ public sealed partial class PlayerViewModel : ObservableObject, IDisposable
     // cannot be read, streams. Null when the viewer left or started another title while the folder was read.
     private async Task<IServerPlayback?> CreatePlaybackAsync(PlayRequest request, int start)
     {
-        if (_downloads is null)
+        if (_downloads is null || request.PinnedFileId is not null)
         {
             return _serverPlaybacks();
         }
@@ -597,9 +608,17 @@ public sealed partial class PlayerViewModel : ObservableObject, IDisposable
                 PauseIfSleptWhileLoading();
                 break;
             case ServerPlaybackPhase.Failed:
+                if (_shuffle is not null)
+                {
+                    ResetNextUp();
+                }
                 Fail(status.Message, status.CanRetry);
                 break;
             case ServerPlaybackPhase.Ended:
+                if (PlayNextShufflePart(playback))
+                {
+                    return;
+                }
                 Phase = PlayerPhase.Ended;
                 EndSleepAtEnd();
                 EndNextUp();

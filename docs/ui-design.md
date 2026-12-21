@@ -461,6 +461,12 @@ View models build `MediaCard`s with the texts already worded; the controls only 
   left; a letter jumped to is not kept. A file from before holds only the tab, and the library then opens by title; one
   from before several genres were kept holds one genre, which opens picked. A sort the library's type does not offer
   opens by title.
+- Shuffle sits beside the library tabs for movie, TV and mixed libraries. Open a collection on the Collections tab
+  and the button moves to its heading and plays from that collection. A personal, shared or server collection's own
+  page has Shuffle beside its title, ahead of Edit and ⋯ where those show. A series with more than one episode and
+  a season with two or more playable episodes have Shuffle first in ⋮, as in the web's `ActionBar`. Only the scopes
+  the server offers this profile show the action. It plays the first pick immediately. Leaving the player returns
+  to the page underneath.
 - The Library view's bar (`LibraryBrowseViewModel`): the sort, the order and Filters with its count. The sorts are the
   web's (`lib/querySortOptions.ts`) in its words, each starting in its own order: Title (A to Z), Date Added, Release
   Date, Latest Episode Air Date and Latest Episode Added (a series library only), Year, Content Rating (A to Z), Duration,
@@ -2766,7 +2772,14 @@ for the window that the app, the player and a trailer share; `AppWindow`'s full-
     `playback.auto_play_next`. On Deck (Continue Watching without this series) runs along the bottom; Close (Esc) top
     right. The video plays on in a 320 px window top left (radius 16), a click on it returns to it; it fades out at
     the end. Enter plays the next episode.
-  - Without a next episode the screen says "You've finished {series}" with Back. A movie's end goes back.
+  - Without a next episode the screen says "You've finished {series}" with Back. A movie's end goes back outside a shuffle.
+  - During **Shuffle** the same card and screen offer the server's next pick for movies and episodes alike. The
+    web's `ShufflePlayingNext` names the scope in a pill ("Shuffling Lupin · Season 2") above "UP NEXT AT RANDOM".
+    A movie shows its title and backdrop. An episode shows its own series, still and code or air date with the
+    profile's spoiler protection. Pick Another beside Play Next Up exchanges the pick and a new title gets the
+    full countdown. Cancel or a click on the small video turns away the prompt until the end and stops auto-play
+    for this pick. Stop shuffling under the buttons ends the shuffle and exits. With only this title left or
+    nothing playable the screen says Finished and waits. A title chosen from On Deck plays normally.
 - **States**: preparing shows Exit and a spinner, no transport. A picture that stands still puts a spinner on a dark
   disc over it once that has lasted 500 ms, as the web delays its spinner so brief stalls do not flash it: buffering,
   reconnecting, and during a plan change the wait for the new stream (the web's spinner comes from the video's

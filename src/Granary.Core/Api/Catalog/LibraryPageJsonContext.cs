@@ -11,4 +11,6 @@ namespace Granary.Core.Api.Catalog;
 [JsonSerializable(typeof(LibraryShuffleCapability))]
 [JsonSerializable(typeof(LibraryShuffleRequest))]
 [JsonSerializable(typeof(LibraryShuffle))]
+[JsonSerializable(typeof(AdvanceShuffleRequest))]
+[JsonSerializable(typeof(SkipShuffleRequest))]
 internal sealed partial class LibraryPageJsonContext : JsonSerializerContext;

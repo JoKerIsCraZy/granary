@@ -1017,9 +1017,13 @@
                 <Vector3Transition Duration="0:0:0.3" />
             </Border.TranslationTransition>
             <StackPanel Spacing="8">
+                <TextBlock Text="{x:Bind ViewModel.ShuffleLabel, Mode=OneWay}" MaxWidth="320" TextTrimming="CharacterEllipsis"
+                           FontSize="12" Foreground="#CCFFFFFF" Visibility="{x:Bind Shows(ViewModel.ShuffleLabel), Mode=OneWay}" />
                 <TextBlock Text="{x:Bind ViewModel.NextUpCardHeading, Mode=OneWay}" FontSize="12" CharacterSpacing="50" Foreground="#99FFFFFF" />
                 <TextBlock Text="{x:Bind ViewModel.NextUpEpisodeText, Mode=OneWay}" MaxWidth="320" TextWrapping="Wrap" FontFamily="{StaticResource SiloFontMedium}"
                            FontWeight="Medium" FontSize="14" Foreground="{StaticResource SiloPlayerForegroundBrush}" />
+                <TextBlock Text="{x:Bind ViewModel.ShuffleError, Mode=OneWay}" TextWrapping="Wrap" MaxWidth="320" FontSize="13"
+                           Foreground="#E6FFFFFF" Visibility="{x:Bind Shows(ViewModel.ShuffleError), Mode=OneWay}" AutomationProperties.LiveSetting="Polite" />
                 <Grid Margin="0,4,0,0" ColumnSpacing="8">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*" />
@@ -1063,11 +1067,25 @@
 
             <ScrollViewer x:Name="NextUpScroller" VerticalScrollBarVisibility="Auto">
                 <StackPanel x:Name="NextUpColumn" MaxWidth="820" Padding="32,24" VerticalAlignment="Center" HorizontalAlignment="Center">
+                    <!-- The web's ShufflePlayingNext names the scope over the heading. -->
+                    <Border Background="#1AFFFFFF" BorderBrush="#1AFFFFFF" BorderThickness="1" CornerRadius="16" Padding="12,4" Margin="0,0,0,12"
+                            HorizontalAlignment="Center" Visibility="{x:Bind Shows(ViewModel.ShuffleLabel), Mode=OneWay}">
+                        <Grid ColumnSpacing="6">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <FontIcon Glyph="&#xE8B1;" FontSize="14" Foreground="{StaticResource SiloPlayerForegroundBrush}" />
+                            <TextBlock Grid.Column="1" Text="{x:Bind ViewModel.ShuffleLabel, Mode=OneWay}" FontSize="12"
+                                       FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"
+                                       Foreground="{StaticResource SiloPlayerForegroundBrush}" />
+                        </Grid>
+                    </Border>
                     <TextBlock Text="{x:Bind ViewModel.NextUpScreenLabel, Mode=OneWay}" HorizontalAlignment="Center" Margin="0,0,0,12"
                                FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" FontSize="11" CharacterSpacing="250"
                                Foreground="#66FFFFFF" />
 
-                    <StackPanel Visibility="{x:Bind ViewModel.HasNextEpisode, Mode=OneWay}" HorizontalAlignment="Center">
+                    <StackPanel Visibility="{x:Bind ViewModel.HasNextItem, Mode=OneWay}" HorizontalAlignment="Center">
                         <Border x:Name="NextUpStillFrame" CornerRadius="16" BorderThickness="1" BorderBrush="#14FFFFFF" Background="#0DFFFFFF"
                                 Margin="0,0,0,20" HorizontalAlignment="Center">
                             <Image x:Name="NextUpStillImage" Stretch="UniformToFill" AutomationProperties.Name="{x:Bind ViewModel.NextUpTitle, Mode=OneWay}" />
@@ -1075,14 +1093,19 @@
                         <StackPanel Spacing="4" HorizontalAlignment="Center">
                             <TextBlock Text="{x:Bind ViewModel.NextUpSeriesTitle, Mode=OneWay}" HorizontalAlignment="Center" FontFamily="{StaticResource SiloFontBold}"
                                        FontWeight="Bold" FontSize="18" Foreground="{StaticResource SiloPlayerForegroundBrush}"
-                                       AutomationProperties.HeadingLevel="Level1" />
-                            <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center">
+                                       TextWrapping="Wrap" TextAlignment="Center" AutomationProperties.HeadingLevel="Level1" />
+                            <Grid ColumnSpacing="8" HorizontalAlignment="Center" Visibility="{x:Bind Shows(ViewModel.NextUpCode), Mode=OneWay}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
                                 <TextBlock Text="{x:Bind ViewModel.NextUpCode, Mode=OneWay}" VerticalAlignment="Center" FontFamily="{StaticResource SiloFontMedium}"
                                            FontWeight="Medium" FontSize="14" Foreground="#99FFFFFF" />
-                                <TextBlock Text="—" VerticalAlignment="Center" FontSize="14" Foreground="#40FFFFFF" AutomationProperties.AccessibilityView="Raw" />
-                                <TextBlock Text="{x:Bind ViewModel.NextUpTitle, Mode=OneWay}" VerticalAlignment="Center" FontFamily="{StaticResource SiloFontSemiBold}"
-                                           FontWeight="SemiBold" FontSize="16" Foreground="{StaticResource SiloPlayerForegroundBrush}" />
-                            </StackPanel>
+                                <TextBlock Grid.Column="1" Text="—" VerticalAlignment="Center" FontSize="14" Foreground="#40FFFFFF" AutomationProperties.AccessibilityView="Raw" />
+                                <TextBlock Grid.Column="2" Text="{x:Bind ViewModel.NextUpTitle, Mode=OneWay}" VerticalAlignment="Center" FontFamily="{StaticResource SiloFontSemiBold}"
+                                           TextWrapping="Wrap" FontWeight="SemiBold" FontSize="16" Foreground="{StaticResource SiloPlayerForegroundBrush}" />
+                            </Grid>
                             <TextBlock Text="{x:Bind ViewModel.NextUpMeta, Mode=OneWay}" HorizontalAlignment="Center" FontSize="12" Foreground="#66FFFFFF" />
                             <TextBlock Text="{x:Bind ViewModel.NextUpOverview, Mode=OneWay}" MaxWidth="576" Margin="0,4,0,0" HorizontalAlignment="Center"
                                        TextAlignment="Center" TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis" FontSize="14" LineHeight="22"
@@ -1095,6 +1118,14 @@
                                 <StackPanel Orientation="Horizontal" Spacing="8">
                                     <FontIcon Glyph="&#xF5B0;" FontSize="14" />
                                     <TextBlock Text="{x:Bind t:AppText.Get('upNext.playNow')}" />
+                                </StackPanel>
+                            </Button>
+                            <Button Style="{StaticResource SiloPlayerPillButtonStyle}" Height="44" Padding="20,0" Background="#1AFFFFFF"
+                                    Visibility="{x:Bind ViewModel.CanPickAnother, Mode=OneWay}" Command="{x:Bind ViewModel.PickAnotherCommand}"
+                                    AutomationProperties.Name="{x:Bind t:AppText.Get('upNext.pickAnother')}">
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <FontIcon Glyph="&#xE8B1;" FontSize="15" />
+                                    <TextBlock Text="{x:Bind t:AppText.Get('upNext.pickAnother')}" />
                                 </StackPanel>
                             </Button>
                             <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center"
@@ -1114,19 +1145,29 @@
                                            Typography.NumeralAlignment="Tabular" Foreground="#80FFFFFF" AutomationProperties.LiveSetting="Polite" />
                             </StackPanel>
                         </StackPanel>
-                        <Button Content="{x:Bind ViewModel.AutoPlayText, Mode=OneWay}" Style="{StaticResource SiloNextUpTextButtonStyle}" Margin="0,10,0,0"
-                                HorizontalAlignment="Center" Command="{x:Bind ViewModel.ToggleAutoPlayCommand}" />
+                        <TextBlock Text="{x:Bind ViewModel.ShuffleError, Mode=OneWay}" HorizontalAlignment="Center" Margin="0,8,0,0" TextWrapping="Wrap"
+                                   FontSize="13" Foreground="#CCFFFFFF" AutomationProperties.LiveSetting="Polite"
+                                   Visibility="{x:Bind Shows(ViewModel.ShuffleError), Mode=OneWay}" />
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="12" Margin="0,10,0,0">
+                            <Button Content="{x:Bind ViewModel.AutoPlayText, Mode=OneWay}" Style="{StaticResource SiloNextUpTextButtonStyle}"
+                                    Command="{x:Bind ViewModel.ToggleAutoPlayCommand}" />
+                            <Button Content="{x:Bind t:AppText.Get('upNext.stopShuffling')}" Style="{StaticResource SiloNextUpTextButtonStyle}"
+                                    Foreground="#99FFFFFF" Visibility="{x:Bind ViewModel.IsShuffling, Mode=OneWay}" Command="{x:Bind ViewModel.StopShufflingCommand}" />
+                        </StackPanel>
                     </StackPanel>
 
-                    <!-- No episode follows. -->
-                    <StackPanel Spacing="8" HorizontalAlignment="Center" Visibility="{x:Bind Not(ViewModel.HasNextEpisode), Mode=OneWay}">
+                    <!-- Neither another episode nor another shuffle pick follows. -->
+                    <StackPanel Spacing="8" HorizontalAlignment="Center" Visibility="{x:Bind Not(ViewModel.HasNextItem), Mode=OneWay}">
                         <TextBlock Text="{x:Bind ViewModel.NextUpFinishedHeading, Mode=OneWay}" HorizontalAlignment="Center" TextAlignment="Center"
                                    TextWrapping="Wrap" FontFamily="{StaticResource SiloFontBold}" FontWeight="Bold" FontSize="24"
                                    Foreground="{StaticResource SiloPlayerForegroundBrush}" AutomationProperties.HeadingLevel="Level1" />
-                        <TextBlock Text="{x:Bind t:AppText.Get('web.player.upNext.noMoreEpisodes')}" MaxWidth="448"
+                        <TextBlock Text="{x:Bind t:AppText.Get('web.player.upNext.noMoreEpisodes')}" MaxWidth="448" Visibility="{x:Bind Not(ViewModel.IsShuffling), Mode=OneWay}"
                                    HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" FontSize="14" Foreground="#80FFFFFF" />
                         <Button x:Name="FinishedBackButton" Content="{x:Bind t:AppText.Get('common.back')}" Style="{StaticResource SiloPlayerPillButtonStyle}" Height="44" Padding="28,0"
                                 Background="#1AFFFFFF" Margin="0,12,0,0" HorizontalAlignment="Center" Command="{x:Bind ViewModel.CloseCommand}" />
+                        <Button Content="{x:Bind t:AppText.Get('upNext.stopShuffling')}" Style="{StaticResource SiloNextUpTextButtonStyle}"
+                                HorizontalAlignment="Center" Foreground="#99FFFFFF" Visibility="{x:Bind ViewModel.IsShuffling, Mode=OneWay}"
+                                Command="{x:Bind ViewModel.StopShufflingCommand}" />
                     </StackPanel>
                 </StackPanel>
             </ScrollViewer>

@@ -39,6 +39,11 @@ public sealed partial class PlayerViewModel
     [ObservableProperty]
     public partial string NextUpEpisodeText { get; private set; } = "";
 
+    /// <summary>The prompt has a title to play, including a shuffle's pick.</summary>
+    [ObservableProperty]
+    public partial bool HasNextItem { get; private set; }
+
+    /// <summary>The sequential Next button, including on the taskbar and phone remote. Never a shuffle pick.</summary>
     [ObservableProperty]
     public partial bool HasNextEpisode { get; private set; }
 
@@ -111,12 +116,8 @@ public sealed partial class PlayerViewModel
     private TimeSpan Now => _time.GetElapsedTime(_created);
 
     /// <summary>Play Now, on the card and on the screen (Enter on the screen): the viewer's own choice.</summary>
-    [RelayCommand]
-    private void PlayNextNow()
-    {
-        _streak.Reset();
-        PlayNext();
-    }
+    [RelayCommand(CanExecute = nameof(CanPlayNextNow))]
+    private Task PlayNextNowAsync() => PlayNextAsync(automatic: false);
 
     /// <summary>Cancel on the card.</summary>
     [RelayCommand]
@@ -152,7 +153,7 @@ public sealed partial class PlayerViewModel
     [RelayCommand]
     private Task PlayOnDeckAsync(MediaCard? card)
     {
-        if (card is null)
+        if (card is null || (_shuffle is not null && !OwnsShuffle))
         {
             return Task.CompletedTask;
         }
@@ -173,6 +174,7 @@ public sealed partial class PlayerViewModel
         _nextUpLoad?.Cancel();
         _nextUpLoad?.Dispose();
         _nextUpLoad = null;
+        ResetShuffle();
         _nextUp = new NextUpFlow();
         ResetPreviousEpisode();
         _nextUpStarted = false;
@@ -191,13 +193,24 @@ public sealed partial class PlayerViewModel
         }
         _nextUpStarted = true;
         var episode = playback.Episode;
-        _nextUp.Start(episode is not null, playback.Preferences.Markers, _streak.IsGated);
+        if (_shuffle is not null && ShuffleParts.Next(playback) is not null)
+        {
+            // The next file belongs to this pick. Only the last one gets a prompt.
+            return;
+        }
+        _nextUp.Start(episode is not null, playback.Preferences.Markers, _streak.IsGated, isShuffle: _shuffle is not null);
         // The sleep timer's "End of episode" is for whatever plays when it comes.
         if (_sleepAtEnd)
         {
             _nextUp.Hold(true, Now);
         }
         TakeCredits(Markers);
+        if (_shuffle is not null)
+        {
+            _nextUpLoad = new CancellationTokenSource();
+            OfferShuffle();
+            return;
+        }
         if (episode is null || _upNext is null)
         {
             _nextUp.TakeNext(null, Now);
@@ -256,21 +269,38 @@ public sealed partial class PlayerViewModel
     {
         if (_nextUp.Tick(Now) == NextUpStep.PlayNext)
         {
-            // Nobody pressed Play: it counts towards the pass-out gate.
-            _streak.RecordAutomatic();
-            PlayNext();
+            _ = PlayNextAsync(automatic: true);
             return;
         }
         ShowNextUp();
     }
 
-    // The streak is the caller's: Play Now resets it, the countdown counts one up.
-    private void PlayNext()
+    private Task PlayNextAsync(bool automatic)
     {
-        if (_nextUp.Next is { } next)
+        if (_nextUp.Next is not { } next || IsChangingShuffle)
         {
-            StopCountdown();
-            _ = PlayAsync(Following(PlayRequest.FromStart(next.ContentId)));
+            return Task.CompletedTask;
+        }
+        StopCountdown();
+        if (_shuffle is not null)
+        {
+            UpdatingShuffle = ChangeShuffleAsync(ShuffleChange.Advance, automatic);
+            return UpdatingShuffle;
+        }
+        CountStart(automatic);
+        return PlayAsync(Following(PlayRequest.FromStart(next.ContentId)));
+    }
+
+    // Only a start of the countdown's own counts towards the pass-out gate. A failed shuffle advance starts nothing.
+    private void CountStart(bool automatic)
+    {
+        if (automatic)
+        {
+            _streak.RecordAutomatic();
+        }
+        else
+        {
+            _streak.Reset();
         }
     }
 
@@ -278,13 +308,16 @@ public sealed partial class PlayerViewModel
     {
         var view = _nextUp.View;
         var next = _nextUp.Next;
-        HasNextEpisode = next is not null;
+        HasNextItem = next is not null;
+        HasNextEpisode = next is not null && _shuffle is null;
         if (next is not null)
         {
-            string code = AppText.Get("web.player.episode.code", ("season", next.SeasonNumber), ("episode", next.EpisodeNumber));
-            NextUpCode = code;
+            string? date = next.LabelsByDate && DateOnly.TryParseExact(next.AirDate, "yyyy-MM-dd", CultureInfo.InvariantCulture,
+                DateTimeStyles.None, out var day) ? DateText.MediumDate(day.ToDateTime(TimeOnly.MinValue)) : null;
+            NextUpCode = next.IsMovie ? "" : date ?? AppText.Get("web.player.episode.code", ("season", next.SeasonNumber), ("episode", next.EpisodeNumber));
             NextUpTitle = next.Title;
-            NextUpEpisodeText = string.IsNullOrWhiteSpace(next.Title) ? code
+            NextUpEpisodeText = next.IsMovie ? next.Title : string.IsNullOrWhiteSpace(next.Title) ? NextUpCode
+                : date is not null ? $"{date} • {next.Title}"
                 : AppText.Get("web.player.nextEpisode.episodeLine", ("season", next.SeasonNumber), ("episode", next.EpisodeNumber), ("title", next.Title));
             NextUpMeta = string.Join(" • ", new[] { LongDate(next.AirDate), DetailText.Runtime(next.RuntimeMinutes) }.OfType<string>());
             // The profile's switches as they are now: the screen is shown again with every step of the playback.
@@ -293,8 +326,14 @@ public sealed partial class PlayerViewModel
             NextUpBlursStill = spoilers.HidesImage(next.IsUnwatched, next.StillIsEpisodeStill);
             NextUpStill = next.StillUrl;
         }
-        NextUpSeriesTitle = _playback?.Episode?.SeriesTitle ?? "";
-        NextUpFinishedHeading = NextUpSeriesTitle.Length > 0
+        else
+        {
+            NextUpTitle = NextUpCode = NextUpEpisodeText = NextUpMeta = NextUpOverview = "";
+            NextUpStill = null;
+            NextUpBlursStill = false;
+        }
+        NextUpSeriesTitle = _shuffle is null ? _playback?.Episode?.SeriesTitle ?? "" : next?.SeriesTitle ?? next?.Title ?? "";
+        NextUpFinishedHeading = _shuffle is null && NextUpSeriesTitle.Length > 0
             ? AppText.Get("web.player.upNext.finishedSeries", ("series", NextUpSeriesTitle))
             : AppText.Get("upNext.endOfPlayback");
         NextUpCardHeading = _nextUp.Seconds is { } seconds && view == NextUpView.Card
@@ -303,8 +342,9 @@ public sealed partial class PlayerViewModel
         // The web writes these in mixed case and shows them in capitals.
         NextUpScreenLabel = AppText.Upper(next is null ? AppText.Get("upNext.headingFinished")
             : _nextUp.IsAskingStillWatching ? AppText.Get("granary.player.nextUp.stillWatching")
+            : _shuffle is not null ? AppText.Get("web.player.upNext.headingShuffle")
             : AppText.Get("web.player.upNext.playingNext"));
-        IsNextUpCountingDown = view == NextUpView.Screen && _nextUp.IsCountingDown;
+        IsNextUpCountingDown = view == NextUpView.Screen && _nextUp.IsCountingDown && !IsChangingShuffle;
         NextUpSecondsText = _nextUp.Seconds is { } left ? AppText.Get("web.player.upNext.countdownSeconds", ("count", left)) : "";
         NextUpCountdownLeft = _nextUp.CountdownLeft;
         AutoPlayText = _nextUp.AutoPlayNext ? AppText.Get("web.player.upNext.autoplayOn") : AppText.Get("web.player.upNext.autoplayOff");
@@ -314,7 +354,7 @@ public sealed partial class PlayerViewModel
         {
             LoadOnDeck();
         }
-        if (_nextUp.IsCountingDown)
+        if (_nextUp.IsCountingDown && !IsChangingShuffle)
         {
             StartCountdown();
         }
@@ -322,6 +362,7 @@ public sealed partial class PlayerViewModel
         {
             StopCountdown();
         }
+        FollowShufflePrompt(view);
         // The skip pill gives way to the card and the screen, as on the web player.
         ShowSkipPrompt();
     }
@@ -351,7 +392,7 @@ public sealed partial class PlayerViewModel
             }
             _dispatcher.Post(() =>
             {
-                if (!token.IsCancellationRequested)
+                if (!token.IsCancellationRequested && (_shuffle is null || OwnsShuffle))
                 {
                     OnDeck = cards;
                 }

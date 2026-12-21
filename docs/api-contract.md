@@ -980,10 +980,7 @@ episode `season_premiere`: the first episode of a season after the first, aired 
   "collections": LibraryCollectionCard[] }] }`, each library cut to its first few; the rest come from that library's
   `GET /api/v2/library/{id}/collections` (`collections`, same order). A collection in several libraries opens without
   a library id, across all of them.
-- Shuffle: there is no random sort (the OpenAPI text lists `random`, but the server's allowlist in
-  `catalog/query_definition.go` does not, so `sort=random` is `422`). `POST /api/v2/shuffles` with
-  `{ "scope": { "kind": "library", "id": "<id>" } }` returns `current`, a random playable movie or
-  episode; `409` when the library has nothing playable. Check the shuffle capability for the scope first.
+- Shuffle uses the server's shuffle operations (10.8). The catalog rejects `sort=random` with `422`.
 
 ### 7.4 Browse: `GET /api/v2/catalog`
 
@@ -2755,6 +2752,30 @@ same way:
    and a new start with a fresh `playback_attempt_id`, explicit `start_position: 0` and no resume
    rewind. Carry the audio/subtitle choice over by language, forced flag and codec (never by index),
    or rely on the saved preferences that the next episode's watch detail returns in `effective_*`.
+
+### 10.8 Shuffle
+
+Every request uses the profile that started the shuffle. A server without the capability or a failed capability read
+leaves Shuffle hidden. Calls that return picks ask for `?image_size=large`, as the web's `api/v2/shuffles.ts` does.
+
+| Method and path | Request and result |
+|---|---|
+| `GET /api/v2/shuffles/capabilities` | Require `state: "available"`, `allowed: true` and the scope kind in `scope_kinds`. |
+| `POST /api/v2/shuffles` | Send `{"scope":{"kind":"library","id":"1"}}` or another scope below. A `201` starts a shuffle. Never retry a create automatically. |
+| `GET /api/v2/shuffles/{id}` | Recheck the next pick when the prompt opens. The server may replace a title the profile can no longer play. |
+| `POST /api/v2/shuffles/{id}/skip` | Pick Another sends `{"next_content_id":"…"}` to replace the offered pick. |
+| `POST /api/v2/shuffles/{id}/advance` | Send `{"from_content_id":"…"}` with the title that played. Play the returned `current` from zero. |
+| `DELETE /api/v2/shuffles/{id}` | Stop shuffling, `204`. Back leaves the shuffle on the server. |
+
+A `library` scope uses a movie, TV or mixed library's id. `series` and `season` use the catalog content id.
+`library_collection` and `user_collection` use the collection id. Each shuffle response gives its `id`, a `scope`
+with `kind`, `id`, `title` and optional `parent_title`, and the catalog cards `current` and `next` (7.2). The
+picks' watch state controls spoiler protection. Every pick starts at zero even if it has `position_seconds`.
+
+The server acts on a change only while the named item is still in the indicated position, so a retry after a lost
+response cannot skip a title. A `409` means nothing can play. If the next pick is the title on screen there is
+only one playable item and the player shows Finished. Other read failures keep the last pick for the server to
+check again on advance. Access to another profile's shuffle or an inaccessible scope returns `404`.
 
 ## 11. Markers, intro skip, chapters, and trickplay
 

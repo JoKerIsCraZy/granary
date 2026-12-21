@@ -1293,10 +1293,44 @@
       "value": "Em andamento"
     }
   ],
+  "upNext.pickAnother": [
+    {
+      "type": 0,
+      "value": "Escolher outro"
+    }
+  ],
+  "upNext.pickAnotherFailed": [
+    {
+      "type": 0,
+      "value": "Não foi possível escolher outro."
+    }
+  ],
   "upNext.playNow": [
     {
       "type": 0,
       "value": "Ver próximo episódio"
+    }
+  ],
+  "upNext.shuffleContinueFailed": [
+    {
+      "type": 0,
+      "value": "Não foi possível continuar a reprodução aleatória."
+    }
+  ],
+  "upNext.shuffling": [
+    {
+      "type": 0,
+      "value": "Ordem aleatória: "
+    },
+    {
+      "type": 1,
+      "value": "scope"
+    }
+  ],
+  "upNext.stopShuffling": [
+    {
+      "type": 0,
+      "value": "Desativar ordem aleatória"
     }
   ],
   "watchParty.button.imReady": [
@@ -8729,6 +8763,12 @@
       "value": "count"
     }
   ],
+  "web.catalog.page.shuffle": [
+    {
+      "type": 0,
+      "value": "Aleatório"
+    }
+  ],
   "web.catalog.page.titleCount": [
     {
       "type": 6,
@@ -12391,6 +12431,12 @@
       "value": "time"
     }
   ],
+  "web.detail.actions.shuffle": [
+    {
+      "type": 0,
+      "value": "Reproduzir em ordem aleatória"
+    }
+  ],
   "web.detail.actions.startFromFirstEpisode": [
     {
       "type": 0,
@@ -13342,6 +13388,12 @@
     {
       "type": 1,
       "value": "season"
+    }
+  ],
+  "web.detail.seasons.seasonFallback": [
+    {
+      "type": 0,
+      "value": "Temporada"
     }
   ],
   "web.detail.seasons.specials": [
@@ -17242,6 +17294,20 @@
       "value": "A reprodução foi interrompida porque ficou pausada por tempo demais."
     }
   ],
+  "web.player.shuffle.scopeWithParent": [
+    {
+      "type": 1,
+      "value": "parent"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
   "web.player.skip.preview": [
     {
       "type": 0,
@@ -17383,6 +17449,12 @@
     {
       "type": 1,
       "value": "series"
+    }
+  ],
+  "web.player.upNext.headingShuffle": [
+    {
+      "type": 0,
+      "value": "A seguir, em ordem aleatória"
     }
   ],
   "web.player.upNext.noMoreEpisodes": [

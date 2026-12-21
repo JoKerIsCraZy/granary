@@ -977,6 +977,18 @@ A title plays through one `ServerPlayback` (Granary.Core) per start of the playe
   theirs from the resume point, as the web player does for the viewer, and exactly there, never rewound, as Android
   changes episode (`PlayRequest.ResumeWithoutRewind`); the previous one is the largest episode before
   this one in the current season that has a readable file, as the web finds it, none before the season's first.
+- **Shuffle** ([10.8](api-contract.md#108-shuffle)). `ShuffleAction` checks the scope for the page's server and
+  profile. A page left, a different collection opened or another start of the player overlay invalidates a late
+  reply. `PlayRequest.Shuffled` carries the server's shuffle and the sign-in that owns it. `ShufflePlayback` supplies
+  the offer to `NextUpFlow` for movies and episodes alike. No neighbouring episode is resolved, so the transport,
+  taskbar and phone remote have no sequential step. A read when the prompt opens can replace a missing title.
+  Pick Another and Play Next Up supersede that read and exclude each other. A failed change pauses the countdown
+  until the viewer retries. A successful Pick Another releases only that pause, so a sleep timer, the Still watching
+  prompt or the viewer's own choice can still hold the next pick. Cancelling the prompt, leaving the player or
+  choosing On Deck drops any outstanding change. As in Apple's `PlayerShuffleState`, a retry names the
+  item that played, even if a read finds the server already on the next one. Only a successful automatic advance
+  counts toward the Still watching prompt. As in Android's `PlaybackParts.kt`, a multi-part movie or split episode
+  starts at its first part and plays each later part of the same edition before the next pick.
 - **Volume** (`PlayerViewModel.Volume.cs`; the web's `player-volume` and `player-muted` in localStorage): this PC keeps the
   viewer's volume and mute (`IPlaybackDevicePreferences.Volume`, `volume` and `muted` in `playback-device.json`), and
   `PlayAsync` sets both on the engine as each title starts, a Watch Party's and a direct file included, since mpv keeps

@@ -27,7 +27,7 @@ public sealed partial class PersonalListViewModel
     [NotifyCanExecuteChangedFor(nameof(EditCollectionCommand))]
     public partial bool CanEditCollection { get; private set; }
 
-    /// <summary>A delete that failed.</summary>
+    /// <summary>A collection action that failed.</summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HasCollectionNotice))]
     public partial string CollectionNotice { get; private set; } = "";
@@ -79,10 +79,7 @@ public sealed partial class PersonalListViewModel
     // Whose collection it is, and the version a delete sends back: read for a personal collection, once per showing.
     private async Task ReadCollectionAsync(CollectionRouteParameter collection)
     {
-        IsOwnCollection = false;
-        CanEditCollection = false;
         _collectionVersion = null;
-        CollectionNotice = "";
         if (collection.Source != CatalogSources.UserCollection || _collections is null
             || _session is not { State: SessionState.Ready, ActiveServer: { } server })
         {
