@@ -256,6 +256,8 @@ public sealed partial class PlayerViewModel : ObservableObject, IDisposable
         HasLeft = false;
         _stallLogged = false;
         LeavePlayback();
+        ClearPlaybackPreview();
+        ShowPlaybackInfo(PlaybackStats.None);
         ResetFill();
         ResetLook();
         ResetEndsAt();
@@ -586,6 +588,10 @@ public sealed partial class PlayerViewModel : ObservableObject, IDisposable
         SkipForwardSeconds = playback.Preferences.SkipForwardSeconds;
         ShowSettings();
         ShowSleepTimer();
+        if (IsPlaybackInfoShown)
+        {
+            ShowPlaybackInfo(_engine.ReadStats());
+        }
         switch (status.Phase)
         {
             case ServerPlaybackPhase.Preparing:
