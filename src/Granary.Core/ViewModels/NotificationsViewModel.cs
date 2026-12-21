@@ -34,11 +34,11 @@ public sealed partial class NotificationsViewModel : ObservableObject
     private readonly INavigationService _navigation;
     private readonly TimeProvider _time;
     private readonly ILogger<NotificationsViewModel> _logger;
-    private (string? ServerId, string? ProfileId)? _loadedFor;
+    private (string? ServerId, string? AccountId, string? ProfileId)? _loadedFor;
     private string? _nextCursor;
     private string _readCutoff = "";
     private bool _following;
-    private (string? ServerId, string? ProfileId)? _capabilitiesFor;
+    private (string? ServerId, string? AccountId, string? ProfileId)? _capabilitiesFor;
     private bool _seriesAvailable;
     private string _inboxFilter = "all";
     private CancellationTokenSource _run = new();
@@ -282,7 +282,7 @@ public sealed partial class NotificationsViewModel : ObservableObject
     [RelayCommand]
     private void Open(NotificationRowViewModel? row)
     {
-        if (row?.Opens is not { } id)
+        if (row is not { CanOpen: true } || _loadedFor != Key() || !Rows.Contains(row))
         {
             return;
         }
@@ -290,13 +290,13 @@ public sealed partial class NotificationsViewModel : ObservableObject
         {
             MarkRead(row);
         }
-        _navigation.NavigateTo(AppRoute.Item, id);
+        _navigation.NavigateTo(row.OpensIssue ? AppRoute.Issues : AppRoute.Item, row.Opens);
     }
 
     [RelayCommand]
     private void MarkRead(NotificationRowViewModel? row)
     {
-        if (row is { IsUnread: true })
+        if (row is { IsUnread: true } && _loadedFor == Key() && Rows.Contains(row))
         {
             _ = MarkReadAsync(row);
         }
@@ -428,11 +428,13 @@ public sealed partial class NotificationsViewModel : ObservableObject
         var shown = Rows.Select(r => r.Id).ToHashSet(StringComparer.Ordinal);
         foreach (var item in page.Items.Where(i => !string.IsNullOrWhiteSpace(i.Id) && shown.Add(i.Id)))
         {
+            bool issue = NotificationTypes.IsIssue(item.Type);
             Rows.Add(new NotificationRowViewModel(item.Id, NotificationText.Title(item), NotificationText.Description(item),
                 NotificationText.When(TimeZoneInfo.ConvertTime(item.CreatedAt, zone), now), NotificationText.ReasonLabels(item),
                 ArtworkUrl.Resolve(server, item.PosterUrl),
                 // Episodes and fulfilled requests open their title; approved and declined requests have none yet.
-                NonEmpty(item.EpisodeId) ?? NonEmpty(item.SeriesId), item.IsUnread, OpenCommand, MarkReadCommand));
+                issue ? NonEmpty(item.Text("report_id")) : NonEmpty(item.EpisodeId) ?? NonEmpty(item.SeriesId),
+                item.IsUnread, OpenCommand, MarkReadCommand) { OpensIssue = issue });
         }
         // A page that says there is more without saying where would ask for itself again.
         _nextCursor = page.Page is { HasMore: true, NextCursor: { Length: > 0 } next } && next != _nextCursor ? next : null;
@@ -483,5 +485,5 @@ public sealed partial class NotificationsViewModel : ObservableObject
 
     private static string? NonEmpty(string? text) => string.IsNullOrWhiteSpace(text) ? null : text;
 
-    private (string? ServerId, string? ProfileId) Key() => (_session.ActiveServer?.Id, _session.ProfileId);
+    private (string? ServerId, string? AccountId, string? ProfileId) Key() => (_session.ActiveServer?.Id, _session.Account?.Id, _session.ProfileId);
 }

@@ -105,6 +105,39 @@ public sealed class NotificationsViewModelTests
     }
 
     [Fact]
+    public async Task AnIssueNotificationForTheLastProfile_CannotOpenOrMarkItsReportRead()
+    {
+        _harness.Answer(ListPath, """{"items":[{"id":"n1","type":"issue.reply","reason_flags":{"report_id":"r1"}}]}""");
+        var inbox = await LoadedAsync();
+        var notice = Assert.Single(inbox.Rows);
+        _harness.Session.ProfileId = "8";
+        inbox.OpenCommand.Execute(notice);
+        inbox.MarkReadCommand.Execute(notice);
+        Assert.Empty(_harness.Navigation.Navigations);
+        Assert.True(notice.IsUnread);
+    }
+
+    [Fact]
+    public async Task AnIssueNotification_OpensThePrivateReport_NotTheAdministratorsIssue()
+    {
+        _harness.Answer(ListPath, """
+            {"items":[
+                {"id":"n1","type":"issue.reply","reason_flags":{"title":"Moon","season_number":2,"episode_number":3,
+                    "report_id":"r1","issue_id":"i1","note":"Try now."}},
+                {"id":"n2","type":"issue.dismissed","read_at":"2026-09-01T10:00:00Z","reason_flags":{"issue_id":"i2"}},
+                {"id":"n3","type":"issue.resolved","read_at":"2026-09-01T10:00:00Z","reason_flags":{"title":"Moon","season_number":2}}]}
+            """);
+        var inbox = await LoadedAsync();
+        Assert.Equal(["Moon · S02E03", "An issue you reported", "Moon · Season 2"], inbox.Rows.Select(r => r.Title));
+        Assert.Equal(["Admin replied: Try now.", "Your issue was dismissed", "Your issue was resolved"], inbox.Rows.Select(r => r.Description));
+        inbox.OpenCommand.Execute(inbox.Rows[0]);
+        inbox.OpenCommand.Execute(inbox.Rows[1]);
+        Assert.Equal((AppRoute.Issues, (object?)"r1"), _harness.Navigation.Navigations[0]);
+        Assert.Equal((AppRoute.Issues, (object?)null), _harness.Navigation.Navigations[1]);
+        Assert.False(inbox.Rows[0].IsUnread);
+    }
+
+    [Fact]
     public async Task AReadMarkThatFails_ComesBackUnread()
     {
         _harness.Silo.On(HttpMethod.Post, "api/v2/notifications/n1/read", ScriptedSilo.Problem(503, "unavailable"));

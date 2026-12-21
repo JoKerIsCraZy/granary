@@ -21,6 +21,7 @@ public sealed partial class AdminPage : Page, IDockSpace, IPadSections
 {
     private AdminDashboardView? _dashboard;
     private AdminActivityView? _activity;
+    private AdminIssuesView? _issues;
     private AdminUsersView? _users;
     private AdminUserDetailView? _detail;
     // The Users tab to show next: its own, or Invitations or Invite Codes when Open asked for one. A pick in the sidebar opens
@@ -30,8 +31,11 @@ public sealed partial class AdminPage : Page, IDockSpace, IPadSections
     public AdminPage()
     {
         Sidebar = App.Services.GetRequiredService<AdminSidebarViewModel>();
+        Issues = App.Services.GetRequiredService<AdminIssuesViewModel>();
         InitializeComponent();
     }
+
+    public AdminIssuesViewModel Issues { get; }
 
     /// <summary>The build and the live count at the sidebar's foot and beside Activity.</summary>
     public AdminSidebarViewModel Sidebar { get; }
@@ -43,11 +47,23 @@ public sealed partial class AdminPage : Page, IDockSpace, IPadSections
 
     public string BuildHeading => AppText.Upper(AppText.Get("web.admin.shell.sidebar.build.heading"));
 
-    protected override void OnNavigatedTo(NavigationEventArgs e)
+    protected override async void OnNavigatedTo(NavigationEventArgs e)
     {
         base.OnNavigatedTo(e);
         // Back from a title opened on Activity lands on Activity again, not on the page the area first opened with.
-        Open(e.NavigationMode == NavigationMode.Back ? Sidebar.LastPage : e.Parameter as string ?? AdminPages.Dashboard);
+        string page = e.NavigationMode == NavigationMode.Back ? Sidebar.LastPage : e.Parameter as string ?? AdminPages.Dashboard;
+        Open(page);
+        if (page != AdminPages.Issues)
+        {
+            try
+            {
+                await Issues.OpenMenuAsync();
+            }
+            catch (Exception ex)
+            {
+                App.Services.GetRequiredService<ILogger<AdminPage>>().LogError("The issue count could not be shown: {Failure}", ex.GetType().Name);
+            }
+        }
     }
 
     // A page left is not shown again (Back makes a new one): its views stop, and every binding lets go of the shared sidebar.
@@ -55,6 +71,7 @@ public sealed partial class AdminPage : Page, IDockSpace, IPadSections
     {
         base.OnNavigatedFrom(e);
         DeactivateAll();
+        Issues.Close();
         _dashboard?.Release();
         _activity?.Release();
         _users?.Release();
@@ -111,6 +128,11 @@ public sealed partial class AdminPage : Page, IDockSpace, IPadSections
                     Show(_activity);
                     await _activity.ActivateAsync();
                     break;
+                case AdminPages.Issues:
+                    _issues = new AdminIssuesView(Issues, () => PageScroller.ChangeView(null, 0, null, disableAnimation: true));
+                    Show(_issues);
+                    await Issues.EnterQueueAsync();
+                    break;
                 case AdminPages.Users:
                     await ShowUsersAsync();
                     break;
@@ -140,6 +162,8 @@ public sealed partial class AdminPage : Page, IDockSpace, IPadSections
     {
         _dashboard?.Deactivate();
         _activity?.Deactivate();
+        _issues?.Release();
+        _issues = null;
         _users?.Deactivate();
         CloseDetail();
     }

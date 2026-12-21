@@ -1,5 +1,7 @@
+using System.Text.Json;
 using Granary.Core.Api.Notifications;
 using Granary.Core.Texts;
+using Granary.Core.ViewModels.Detail;
 
 namespace Granary.Core.ViewModels;
 
@@ -20,9 +22,31 @@ internal static class NotificationText
         NotificationTypes.EpisodeAvailable => NonEmpty(item.SeriesTitle) ?? AppText.Get("web.notifications.inbox.newEpisode"),
         NotificationTypes.RequestFulfilled => NonEmpty(item.SeriesTitle) ?? AppText.Get("web.notifications.inbox.requestAvailable"),
         NotificationTypes.RequestApproved or NotificationTypes.RequestDeclined => NonEmpty(item.Text("title")) ?? AppText.Get("web.notifications.inbox.mediaRequest"),
+        NotificationTypes.IssueReply or NotificationTypes.IssueResolved or NotificationTypes.IssueDismissed => IssueSubject(item),
         // The set of types is open: one this app does not know still shows.
         _ => AppText.Get("web.notifications.inbox.genericTitle"),
     };
+
+    // As the web's issueNoticeSubject. A notice can be a receipt with no title at all.
+    private static string IssueSubject(NotificationItem item)
+    {
+        if (NonEmpty(item.Text("title")) is not { } title)
+        {
+            return AppText.Get("web.issues.notice.untitled");
+        }
+        bool Number(string key, out int number)
+        {
+            number = 0;
+            return item.ReasonFlags.TryGetProperty(key, out var value) && value.ValueKind == JsonValueKind.Number && value.TryGetInt32(out number);
+        }
+        if (!Number("season_number", out int season))
+        {
+            return title;
+        }
+        return Number("episode_number", out int episode)
+            ? AppText.Get("web.issues.notice.subjectEpisode", ("title", title), ("code", DetailText.EpisodeCode(season, episode)))
+            : AppText.Get("web.issues.notice.subjectSeason", ("title", title), ("season", season));
+    }
 
     public static string Description(NotificationItem item)
     {
@@ -52,6 +76,15 @@ internal static class NotificationText
                     };
             case NotificationTypes.RequestApproved:
                 return AppText.Get("web.notifications.inbox.requestApproved");
+            case NotificationTypes.IssueReply:
+                return NonEmpty(item.Text("note")) is { } reply
+                    ? AppText.Get("web.issues.notice.replyNote", ("note", reply)) : AppText.Get("web.issues.notice.reply");
+            case NotificationTypes.IssueResolved:
+                return NonEmpty(item.Text("note")) is { } resolved
+                    ? AppText.Get("web.issues.notice.resolvedNote", ("note", resolved)) : AppText.Get("web.issues.notice.resolved");
+            case NotificationTypes.IssueDismissed:
+                return NonEmpty(item.Text("note")) is { } dismissed
+                    ? AppText.Get("web.issues.notice.dismissedNote", ("note", dismissed)) : AppText.Get("web.issues.notice.dismissed");
             case NotificationTypes.RequestDeclined:
                 return NonEmpty(item.Text("reason")) is { } reason
                     ? AppText.Get("web.notifications.inbox.requestDeclinedReason", ("reason", reason))
