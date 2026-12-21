@@ -2082,6 +2082,8 @@ stream's commands on Activity and what Users does to accounts, invitations and i
     AI use server-wide daily series with source, provider, model and feature breakdowns.
   - On servers with a versioned dashboard layout, Add to dashboard appends a supported report widget. The link
     for an existing widget goes to the native Dashboard. Granary shows the pinned reports below its regular cards.
+    Refresh reloads both sets of cards and stays busy until both finish. Returning to a fresh dashboard still
+    reads the saved layout so a newly pinned chart appears straight away.
 - **Users** (`AdminUsersView` on `AdminUsersViewModel`, the web's `pages/AdminUsers.tsx`): "Users", its line, and on
   the right the web's badge "Public signups on →" (emerald outline) or "Public signups off →" (secondary), shown once the
   settings are read, Access Groups (outline, small) and + Add User (small). The badge and Access Groups open those pages
