@@ -36,7 +36,18 @@ public sealed partial class SubtitleAiViewModel(SubtitleAiApi api, ISessionManag
     public partial bool IsAvailable { get; private set; }
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsVisible))]
     public partial bool IsOpen { get; private set; }
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsVisible))]
+    public partial bool IsCompact { get; set; }
+
+    // The mini view and the docked bar hide the panel without losing its choices or stopping the job.
+    // Only the visible panel takes the player's keys, focus and controller.
+    public bool IsVisible => IsOpen && !IsCompact;
+
+    partial void OnIsCompactChanged(bool value) => CheckSubmission();
 
     [ObservableProperty]
     public partial string MenuLabel { get; private set; } = "";

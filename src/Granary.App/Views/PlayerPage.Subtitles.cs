@@ -15,12 +15,14 @@ public sealed partial class PlayerPage
     // Made when first opened, then kept: the languages chosen stay while the page plays.
     private AddSubtitlesViewModel? _addSubtitles;
 
-    private bool IsPanelOpen => AddSubtitlesPanel.Visibility == Visibility.Visible || SubtitleAi.IsOpen || ViewModel.IsAppearanceOpen;
+    private bool IsPanelOpen => AddSubtitlesPanel.Visibility == Visibility.Visible || SubtitleAi.IsVisible || ViewModel.IsAppearanceOpen;
 
     private void InitializeSubtitlePanels()
     {
         ViewModel.AttachSubtitleAi(SubtitleAi);
         AiPanel.ViewModel = SubtitleAi;
+        SubtitleAi.IsCompact = IsCompact;
+        RegisterPropertyChangedCallback(IsCompactProperty, (_, _) => SubtitleAi.IsCompact = IsCompact);
         SubtitleAi.PropertyChanged += OnSubtitleAiChanged;
         AppearancePanel.ViewModel = ViewModel;
         MarkerPanel.ViewModel = ViewModel;
@@ -45,16 +47,15 @@ public sealed partial class PlayerPage
         SubtitleMenu.Hide();
         _ = SubtitleAi.OpenAsync();
         ShowControls();
-        AiPanel.FocusFirst();
     }
 
     private void OnSubtitleAiChanged(object? sender, PropertyChangedEventArgs e)
     {
-        if (e.PropertyName == nameof(SubtitleAiViewModel.IsOpen) && !SubtitleAi.IsOpen)
+        if (e.PropertyName == nameof(SubtitleAiViewModel.IsOpen) && !SubtitleAi.IsVisible)
         {
             KeepFocusInPage(SubtitleButton);
         }
-        else if (e.PropertyName == nameof(SubtitleAiViewModel.IsBusy) && SubtitleAi.IsOpen)
+        else if (SubtitleAi.IsVisible && e.PropertyName is nameof(SubtitleAiViewModel.IsVisible) or nameof(SubtitleAiViewModel.IsBusy))
         {
             AiPanel.FocusFirst();
         }

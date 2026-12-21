@@ -2555,6 +2555,8 @@ for the window that the app, the player and a trailer share; `AppWindow`'s full-
   With transcription alone there is no language picker. The transcription allowance shows under the audio
   choices and turns amber when used up. While Silo works, the card and menu row show progress. Tab stays in
   the card. Esc, Back, ✕ or a click beside it closes it and leaves the job running. Cancel asks Silo to stop.
+  The mini view and docked bar hide the card and take back the keys and controller. The card regains focus
+  with its choices intact on returning to the full player, unless the job finished while it was hidden.
   Errors show in red or as a notice when the card is closed. Playback continues until the finished track
   shows as the viewer's pick, with a stream reload at the current position if needed.
 - **Subtitle appearance** (`SubtitleAppearancePanel`, the web's `SubtitleAppearancePanelView`): a 640 px glass card

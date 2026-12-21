@@ -1192,7 +1192,7 @@
 
         <!-- The subtitle dialogs over everything, as on the web (PlayerPage.Subtitles.cs). -->
         <controls:AddSubtitlesPanel x:Name="AddSubtitlesPanel" Canvas.ZIndex="5" Visibility="Collapsed" />
-        <controls:SubtitleAiPanel x:Name="AiPanel" Canvas.ZIndex="5" Visibility="{x:Bind ShowsInWindow(SubtitleAi.IsOpen, IsCompact), Mode=OneWay}" />
+        <controls:SubtitleAiPanel x:Name="AiPanel" Canvas.ZIndex="5" Visibility="{x:Bind SubtitleAi.IsVisible, Mode=OneWay}" />
         <controls:SubtitleAppearancePanel x:Name="AppearancePanel" Canvas.ZIndex="5"
                                           Visibility="{x:Bind ShowsInWindow(ViewModel.IsAppearanceOpen, IsCompact), Mode=OneWay}" />
 

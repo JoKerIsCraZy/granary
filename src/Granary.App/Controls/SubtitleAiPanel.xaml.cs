@@ -24,7 +24,7 @@ public sealed partial class SubtitleAiPanel : UserControl
 
     public void FocusFirst() => DispatcherQueue.TryEnqueue(() =>
     {
-        if (ViewModel is { IsOpen: true } dialog)
+        if (ViewModel is { IsVisible: true } dialog)
         {
             Control target = dialog.IsBusy ? CloseButton : SourcePicker;
             target.Focus(FocusState.Programmatic);
@@ -50,10 +50,10 @@ public sealed partial class SubtitleAiPanel : UserControl
 
     private void OnPanelKeyDown(object sender, KeyRoutedEventArgs e)
     {
-        if (BackKeys.IsBack(e.Key, XamlRoot, e.OriginalSource) && !e.KeyStatus.WasKeyDown)
+        if (ViewModel is { IsVisible: true } dialog && BackKeys.IsBack(e.Key, XamlRoot, e.OriginalSource) && !e.KeyStatus.WasKeyDown)
         {
             e.Handled = true;
-            ViewModel?.CloseCommand.Execute(null);
+            dialog.CloseCommand.Execute(null);
         }
     }
 }

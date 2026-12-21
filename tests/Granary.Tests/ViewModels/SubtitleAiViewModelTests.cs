@@ -138,6 +138,66 @@ public sealed class SubtitleAiViewModelTests : IDisposable
     }
 
     [Fact]
+    public async Task MiniView_ReleasesThePlayersKeys_AndRestoresThePanelWithItsChoices()
+    {
+        await PlayAsync();
+        var visibility = new List<bool>();
+        _dialog.PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName == nameof(SubtitleAiViewModel.IsVisible))
+            {
+                visibility.Add(_dialog.IsVisible);
+            }
+        };
+        await _dialog.OpenAsync();
+        _dialog.FromAudio = true;
+        var source = _dialog.Source;
+        var target = _dialog.Target;
+        var controls = new PlayerControlsIdle { IsPlaying = true, IsPanelOpen = _dialog.IsVisible };
+        Assert.Equal(ControlsHold.Panel, controls.Hold);
+
+        _dialog.IsCompact = true;
+
+        Assert.True(_dialog.IsOpen);
+        Assert.False(_dialog.IsVisible);
+        Assert.False(_dialog.CanSubmit);
+        Assert.Equal(ControlsHold.None, (controls with { IsMiniView = true, IsPanelOpen = _dialog.IsVisible }).Hold);
+        await _dialog.SubmitCommand.ExecuteAsync(null);
+        Assert.Empty(_silo.SentTo(HttpMethod.Post, Translate));
+
+        _dialog.IsCompact = false;
+
+        Assert.True(_dialog.IsVisible);
+        Assert.True(_dialog.CanSubmit);
+        Assert.Equal(source, _dialog.Source);
+        Assert.Equal(target, _dialog.Target);
+        Assert.Equal([true, false, true], visibility);
+        Assert.Single(_silo.SentTo(HttpMethod.Get, Quota));
+    }
+
+    [Fact]
+    public async Task AJobThatFinishesInMiniView_StillShowsTheTrack_AndDoesNotReopenThePanel()
+    {
+        _silo.On(HttpMethod.Post, Translate, Job("running", created: true))
+            .On(HttpMethod.Get, Read, Job("completed"));
+        await PlayAsync();
+        await _dialog.OpenAsync();
+        var job = _dialog.SubmitCommand.ExecuteAsync(null);
+        await _clock.WaitForTimerAsync(Cancellation);
+
+        _dialog.IsCompact = true;
+        Assert.False(_dialog.IsVisible);
+        await _clock.FireNextTimerAsync(Cancellation);
+        await job.WaitAsync(Cancellation);
+        _dialog.IsCompact = false;
+
+        Assert.False(_dialog.IsVisible);
+        Assert.False(_dialog.IsOpen);
+        Assert.Equal(["91"], _playback.AddedSubtitles);
+        Assert.Single(_silo.SentTo(HttpMethod.Post, Translate));
+    }
+
+    [Fact]
     public async Task ATranslation_FollowsItsJobEvenWithTheDialogClosed_AndShowsTheFinishedTrack()
     {
         _silo.On(HttpMethod.Post, Translate, Job("running", created: true))

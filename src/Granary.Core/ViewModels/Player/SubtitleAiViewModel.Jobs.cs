@@ -65,7 +65,7 @@ public sealed partial class SubtitleAiViewModel
 
     private void CheckSubmission()
     {
-        bool ready = IsOpen && !IsBusy && _lifetime is { } lifetime && Current(lifetime.Token);
+        bool ready = IsVisible && !IsBusy && _lifetime is { } lifetime && Current(lifetime.Token);
         var request = ready ? Request() : null;
         bool held = request is not null && api.IsHeld(_viewer!, request);
         if (held || HasHeldRequest)
