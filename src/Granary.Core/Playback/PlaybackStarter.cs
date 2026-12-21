@@ -97,49 +97,65 @@ public sealed class PlaybackStarter(
         var server = session.ActiveServer ?? throw new PlaybackUnavailableException(PlaybackUnavailableException.NoServerText, canRetry: false);
         string profileId = session.ProfileId ?? throw new PlaybackUnavailableException(PlaybackUnavailableException.NoProfileText, canRetry: false);
         RequireSignIn(request, server.Id, profileId);
-        var settings = preferences.ReadAsync(server.BaseUri, cancellationToken);
-        // Read alongside the watch detail; when that fails first, nobody waits for the settings any more.
-        _ = settings.ContinueWith(static read => _ = read.Exception, CancellationToken.None,
-            TaskContinuationOptions.OnlyOnFaulted | TaskContinuationOptions.ExecuteSynchronously, TaskScheduler.Default);
-        WatchDetail detail;
+        // These reads are independent. Watch still waits for the detail page's track choices and takes
+        // precedence if both it and the capability read fail. No attempt starts until all three have completed.
+        using var reads = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+        var settings = preferences.ReadAsync(server.BaseUri, reads.Token);
+        var offer = CapabilitiesAsync(server, reads.Token);
         try
         {
-            // A pick or an Auto made on the detail page a moment ago is in the watch detail's preferences (Apple's
-            // client settles its pending writes before this read too). A Watch Party's start, with its file or before the
-            // room names one, takes none of the page's picks, so it waits for none of their saves.
-            if (trackChoices is not null && !request.IsWatchParty)
+            WatchDetail detail;
+            try
             {
-                await trackChoices.SettleAsync(cancellationToken).ConfigureAwait(false);
+                // A pick or an Auto made on the detail page a moment ago is in the watch detail's preferences (Apple's
+                // client settles its pending writes before this read too). A Watch Party's start, with its file or before the
+                // room names one, takes none of the page's picks, so it waits for none of their saves.
+                if (trackChoices is not null && !request.IsWatchParty)
+                {
+                    await trackChoices.SettleAsync(cancellationToken).ConfigureAwait(false);
+                }
+                detail = await watch.GetWatchAsync(server.BaseUri, contentId, cancellationToken: cancellationToken).ConfigureAwait(false);
             }
-            detail = await watch.GetWatchAsync(server.BaseUri, contentId, cancellationToken: cancellationToken).ConfigureAwait(false);
+            catch (Exception ex) when (ApiFailureText.IsRequestFailure(ex, cancellationToken))
+            {
+                throw Describe(ex);
+            }
+            var picked = pinnedFileId is null ? Picked(detail, choice) : null;
+            var version = (pinnedFileId is not null ? detail.Versions.FirstOrDefault(v => v.FileId == pinnedFileId) : picked?.Version ?? ChooseVersion(detail))
+                ?? throw new PlaybackUnavailableException(pinnedFileId is null
+                    ? PlaybackUnavailableException.NoFileText
+                    : PlaybackUnavailableException.RoomFileUnavailableText, canRetry: false);
+            var capabilities = await offer.ConfigureAwait(false);
+            bool pinned = pinnedFileId is not null;
+            bool versionPicked = picked?.IsVersionPicked == true;
+            bool software = devicePreferences.DecodesInSoftware;
+            var report = Report(OffersMediaOrigins(capabilities), TakesSoftwareDecoders(capabilities), software,
+                HdrFileCodecs(detail, version, keepsVersion: pinned || versionPicked));
+            var read = await settings.ConfigureAwait(false);
+            // Again after the reads: the profile or the server may have changed while they were on their way, and the start
+            // goes out with the profile read before them.
+            RequireSignIn(request, session.ActiveServer?.Id, session.ProfileId);
+            return new PlaybackContext(server, profileId, detail, version, read, capabilities.InstallationId!, report,
+                picked?.SubtitleTrack)
+            {
+                ContentId = contentId,
+                FilePinned = pinned,
+                VersionPicked = versionPicked,
+                DecodesInSoftware = software,
+            };
         }
-        catch (Exception ex) when (ApiFailureText.IsRequestFailure(ex, cancellationToken))
+        catch
         {
-            throw Describe(ex);
+            // The first failing read may leave a sibling in progress. Do not wait on a stalled server to show the failure.
+            reads.Cancel();
+            ObserveFailure(settings);
+            ObserveFailure(offer);
+            throw;
         }
-        var picked = pinnedFileId is null ? Picked(detail, choice) : null;
-        var version = (pinnedFileId is not null ? detail.Versions.FirstOrDefault(v => v.FileId == pinnedFileId) : picked?.Version ?? ChooseVersion(detail))
-            ?? throw new PlaybackUnavailableException(pinnedFileId is null
-                ? PlaybackUnavailableException.NoFileText
-                : PlaybackUnavailableException.RoomFileUnavailableText, canRetry: false);
-        var capabilities = await CapabilitiesAsync(server, cancellationToken).ConfigureAwait(false);
-        bool pinned = pinnedFileId is not null;
-        bool versionPicked = picked?.IsVersionPicked == true;
-        bool software = devicePreferences.DecodesInSoftware;
-        var report = Report(OffersMediaOrigins(capabilities), TakesSoftwareDecoders(capabilities), software,
-            HdrFileCodecs(detail, version, keepsVersion: pinned || versionPicked));
-        var read = await settings.ConfigureAwait(false);
-        // Again after the reads: the profile or the server may have changed while they were on their way, and the start
-        // goes out with the profile read before them.
-        RequireSignIn(request, session.ActiveServer?.Id, session.ProfileId);
-        return new PlaybackContext(server, profileId, detail, version, read, capabilities.InstallationId!, report,
-            picked?.SubtitleTrack)
-        {
-            ContentId = contentId,
-            FilePinned = pinned,
-            VersionPicked = versionPicked,
-            DecodesInSoftware = software,
-        };
+
+        static void ObserveFailure(Task task) =>
+            _ = task.ContinueWith(static read => _ = read.Exception, CancellationToken.None,
+                TaskContinuationOptions.OnlyOnFaulted | TaskContinuationOptions.ExecuteSynchronously, TaskScheduler.Default);
     }
 
     // A title a phone started plays only for the sign-in its launch was checked against (PlayRequest.OnlyFor), whatever

@@ -1586,7 +1586,8 @@ entry is chosen, and a controller's bumpers, which go from the chosen entry, do 
 - **Playback**: Quality (preferred quality, maximum bitrate with "No limit", lower quality when buffering, and this
   connection's learned limit with Reset), This PC ("Kept on this PC, not in your profile.": Direct play without
   hardware decoding, a switch, off by default, counting from the next title, its text saying a fixed Quality can still convert a file; Read-ahead buffer (Granary's own), a
-  select labelled by the size read ahead in the language's numbers, Default (384 MB), 150 MB, 768 MB, 1 GB and 2 GB, with
+  select labelled by the size read ahead in the language's numbers, Default (384 MB), 150 MB, 768 MB, 1 GB, 2 GB and
+  Auto (bitrate and connection). Auto chooses a new limit at each stream load. The description reads
   "How much of a title Granary reads ahead. More helps on a slow or unsteady network or NAS, and takes as much more memory
   while a title plays. Cache settings in your mpv.conf come first. Counts from the next title you play."; search finds it
   by cache, buffer, stutter, network and NAS too (docs/architecture.md, "Read-ahead buffer"); Up and Down in the player, a select with
@@ -2705,8 +2706,11 @@ for the window that the app, the player and a trailer share; `AppWindow`'s full-
   lines sit left under it. A download shows the previews kept with it, also without a connection; one made before
   they were kept gets them at its next refresh while the server answers. The part under the pointer grows to 8 px with a white 80 % ring. It seeks on click and when a drag is released, never while dragging or when the
   position moves on, and keeps the target until playback has caught up, so the bar does not jump back. Keys:
-  Left and Right by the skip intervals, Shift for 5 s, Home, End. Screen readers get a slider whose value
-  is the position in words.
+  Left and Right by the skip intervals, Shift for 5 s, Home, End. On a server stream, a sequence of Left or Right
+  presses moves the preview immediately and seeks once, 200 ms after the last press. The same applies to the
+  gamepad's bumper jumps when chapters are unavailable. A drag replaces a pending preview and seeks on release.
+  Local files, downloads, Watch Parties and explicit positions keep their existing controls. Screen readers get a
+  slider whose value is the position in words.
 - **Skip pill** (the web's `IntroSkipButton`): bottom right, 28 px off the corner and above the bar while the
   controls show; 44 px high, black at 75 % with a white 20 % edge, 14 px semibold. Every pill fills from the left
   in white 15 % over its 10 s (Silo's apps' time; the web still has 5 s); after an automatic skip "Watch Intro" with

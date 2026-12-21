@@ -17,7 +17,8 @@ internal static class MpvReadAhead
         new HashSet<string>(["cache", "demuxer-max-bytes", "demuxer-max-back-bytes", "demuxer-readahead-secs"], StringComparer.Ordinal);
 
     /// <summary>The options for one title with <paramref name="buffer"/>, but those the viewer's mpv.conf names (<paramref name="fileSets"/>).</summary>
-    public static IReadOnlyList<KeyValuePair<string, string>> Options(ReadAheadBuffer buffer, IReadOnlySet<string> fileSets)
+    public static IReadOnlyList<KeyValuePair<string, string>> Options(ReadAheadBuffer buffer, IReadOnlySet<string> fileSets,
+        MediaSource? source = null, NetworkLink? link = null)
     {
         ArgumentNullException.ThrowIfNull(fileSets);
         // A file that sets the cache itself (cache=no keeps memory and delay low) has the whole buffer left to it, sizes too.
@@ -25,7 +26,10 @@ internal static class MpvReadAhead
         {
             return [];
         }
-        var (ahead, behind) = ReadAheadBuffers.Bytes(buffer);
+        var (ahead, behind) = buffer == ReadAheadBuffer.Auto
+            ? ReadAheadBuffers.Automatic(source?.BitrateKbps ?? 0, source?.IsBandwidthLimited == true,
+                link ?? NetworkLink.Unknown, GC.GetGCMemoryInfo().TotalAvailableMemoryBytes)
+            : ReadAheadBuffers.Bytes(buffer);
         // Byte counts, not mpv's own size suffixes.
         KeyValuePair<string, string>[] all =
         [

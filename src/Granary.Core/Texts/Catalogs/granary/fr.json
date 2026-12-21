@@ -702,6 +702,7 @@
   "granary.settings.playback.discordDescription": "Votre statut Discord affiche le titre, l’épisode et le temps restant pendant la lecture dans Granary. Nécessite l’application Discord sur ce PC.",
   "granary.settings.playback.loadFailed": "Impossible de charger les paramètres de lecture. {reason}",
   "granary.settings.playback.readAhead": "Mémoire tampon de lecture anticipée",
+  "granary.settings.playback.readAheadAuto": "Automatique (débit et connexion)",
   "granary.settings.playback.readAheadDefault": "Par défaut ({size} Mo)",
   "granary.settings.playback.readAheadDescription": "La part d’un titre que Granary lit à l’avance. Davantage aide avec un réseau ou un NAS lent ou instable, et occupe d’autant plus de mémoire pendant la lecture d’un titre. Les réglages de cache de votre mpv.conf priment. S’applique à partir du prochain titre lu.",
   "granary.settings.playback.readAheadGigabytes": "{size} Go",

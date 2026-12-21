@@ -269,6 +269,13 @@ left out for the whole run of that mpv, and the log says so once. One that sets 
 delay low) has all four left to it. A profile counts though it may never apply. A file on this PC (a download, `--play`) gets none of
 them: mpv does not cache a local file by default, and the seek bar shows no cache for one.
 
+**Auto read-ahead** (`auto`) uses the delivered recipe's kbit/s. When only the source rate is known, it applies
+to original and remuxed streams. An unknown bitrate starts from the default size. At each stream load the target
+is 45 seconds on Ethernet, 90 on Wi-Fi, 60 for an unknown connection and 120 when Silo has limited the connection
+after buffering. Metered and cellular links take precedence with 20 seconds and at most 96 MiB ahead. The combined
+limits are at most one sixteenth of the runtime's memory budget, capped at 1 GiB ahead and 128 MiB behind. These
+are upper limits on cached data. Playback can start before the buffer fills. No additional network probe runs.
+
 **HDR output** (`HdrOutput`; Video, "HDR output"). Not one of Granary's kept options either, and found the same way: at
 the top, in a profile or in an include. A file that names `target-colorspace-hint`, `target-trc`, `target-prim`,
 `d3d11-output-csp` or `d3d11-output-format` has HDR output left to it as a whole: Granary turning the hint on beside the
@@ -845,6 +852,13 @@ A title plays through one `ServerPlayback` (Granary.Core) per start of the playe
   the title starts and kept through its file switches and new attempts) adds them for direct play and claims HDR tone
   mapping; HLS keeps the list without them. Each start and file switch logs what the report declares, and each plan the
   server's reason (`ServerPlayback.Diagnostics.cs`).
+- **Starting a stream.** Settings, playback capabilities and watch detail can be read concurrently. The watch
+  detail still waits for pending track choices. A failed watch read takes precedence over an unavailable capability.
+  A decision waits for the reads. The local log records time spent preparing, obtaining the decision, setting up
+  the stream, opening it in the player and reaching the first playback event. Only the first successful load of
+  a title emits this line. The final two measurements use mpv's file-loaded and playback-restart notifications.
+  If they arrive together the final interval can be zero. These timings describe playback startup and do not
+  measure display hardware latency. Silo's existing `first_frame_ms` and route events keep their original meaning.
 - **The detail page's pickers** (`PrePlayPickers`, `ItemDetailViewModel.PrePlay`): the Version, Audio and Subs of a
   movie or episode, shown from the catalog item with the same rules the start applies (`ChooseVersion`,
   `SubtitleAutoSelection`). Play passes the viewer's picks on as the `PlayRequest`'s `PrePlayChoice`; the starter takes
@@ -1046,6 +1060,12 @@ A title plays through one `ServerPlayback` (Granary.Core) per start of the playe
   for the blur behind the picture; they make the Chapters menu, the
   seek bar's ticks and the chapter named in its bubble, and Ctrl+Left and Ctrl+Right go to their starts (`ChapterJump`,
   a pure function of the chapters and the position).
+- **Repeated seek steps** (`PlayerViewModel.Seeking`) follow Apple's `queueSkipDebounce` and Android TV's quick
+  skip accumulator. On a stream the arrow keys and large gamepad jumps preview one source-time target. The last
+  step starts a 200 ms timer. A generation and load check on the UI thread discards a callback overtaken by a
+  newer step, drag, chapter selection or title. Returning to the original position cancels the seek. A preview
+  never becomes a progress report. The gamepad's D-pad and triggers already preview and commit once, so their
+  existing timing stays in effect. Watch Parties, downloads and direct files keep their own seek paths.
 - **Seek-bar previews** (11.4): for a file with `trickplay_available`, the manifest is read after its first frame and
   again 5 minutes before its sheets expire (a minute after a transient failure; a 404 means none). `TrickplayReads`
   keeps these reads for one file, for a stream and for a download alike (see "Playing a download"); disposing it ends

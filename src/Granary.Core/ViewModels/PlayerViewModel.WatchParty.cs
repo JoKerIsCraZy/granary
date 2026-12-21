@@ -166,7 +166,7 @@ public sealed partial class PlayerViewModel
             var state = player._engineState;
             var playback = player._playback;
             bool reconnecting = playback?.Status.Phase == ServerPlaybackPhase.Reconnecting;
-            bool seeking = player._seekTarget is not null && Environment.TickCount64 - player._seekTargetAt < SeekTargetMilliseconds;
+            bool seeking = player.PendingSeek is not null;
             bool busy = player.Phase == PlayerPhase.Preparing || !state.IsLoaded || !state.HasStarted || seeking;
             bool buffering = state.IsBuffering || reconnecting;
             return new RoomPlayerObservation(playback?.SessionId, player.PositionSeconds, IntendsToPlay: !state.IsPaused,

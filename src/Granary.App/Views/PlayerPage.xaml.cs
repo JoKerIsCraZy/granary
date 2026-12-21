@@ -203,6 +203,7 @@ public sealed partial class PlayerPage : Page
         ShowWindowMode();
         ViewModel.PropertyChanged += OnViewModelPropertyChanged;
         ViewModel.ViewerSought += OnViewerSought;
+        ViewModel.StepCommitted += OnStepCommitted;
         _taskbarToolbar ??= new PlayerTaskbarToolbar(ViewModel, App.Services.GetRequiredService<ITaskbarToolbar>(),
             App.Services.GetRequiredService<IUiDispatcher>());
         _systemMedia ??= new PlayerSystemMedia(ViewModel, App.Services.GetRequiredService<ISystemMediaControls>(),
@@ -230,6 +231,8 @@ public sealed partial class PlayerPage : Page
     {
         _modes.Changed -= OnWindowModeChanged;
         StopNextUpStillWidth();
+        ViewModel.CancelStep();
+        ViewModel.StepCommitted -= OnStepCommitted;
         ViewModel.PropertyChanged -= OnViewModelPropertyChanged;
         ViewModel.ViewerSought -= OnViewerSought;
         StopInput();
@@ -296,6 +299,17 @@ public sealed partial class PlayerPage : Page
                 break;
             case nameof(PlayerViewModel.IsPaused) when ViewModel.IsPaused:
                 ShowControls();
+                break;
+            case nameof(PlayerViewModel.StepPreviewSeconds):
+                if (ViewModel.StepPreviewSeconds is { } target)
+                {
+                    (IsDocked ? DockSeekBar : SeekBar).ShowTarget(target);
+                }
+                else
+                {
+                    SeekBar.ShowTarget(null);
+                    DockSeekBar.ShowTarget(null);
+                }
                 break;
             case nameof(PlayerViewModel.SkipBackSeconds) or nameof(PlayerViewModel.SkipForwardSeconds):
                 ShowSkipIntervals();
@@ -411,6 +425,27 @@ public sealed partial class PlayerPage : Page
     }
 
     private void OnSeekRequested(SeekBar sender, double seconds) => ViewModel.SeekTo(seconds);
+
+    private void OnSeekDragStarted(object? sender, EventArgs e)
+    {
+        ViewModel.CancelStep();
+        OnViewerSought(sender, e);
+    }
+
+    private void OnStepRequested(SeekBar sender, double seconds)
+    {
+        if (!ViewModel.CombinesSeekSteps)
+        {
+            sender.RequestSeek(seconds);
+        }
+        else
+        {
+            ViewModel.StepTo(seconds);
+        }
+    }
+
+    private void OnStepCommitted(object? sender, double seconds) =>
+        (IsDocked ? DockSeekBar : SeekBar).HoldTarget(seconds);
 
     private void OnMarkerEdgeDragged(SeekBar sender, MarkerEdgeChange change) => ViewModel.MarkerEditor.SetEdge(change.Kind, change.Edge, change.Seconds);
 

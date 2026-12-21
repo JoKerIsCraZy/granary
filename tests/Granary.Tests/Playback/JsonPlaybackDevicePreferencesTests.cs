@@ -405,6 +405,7 @@ public sealed class JsonPlaybackDevicePreferencesTests : IDisposable
     public void AtFirst_TheReadAheadBufferIsTheDefault() => Assert.Equal(ReadAheadBuffer.Default, Create().ReadAhead);
 
     [Theory]
+    [InlineData(ReadAheadBuffer.Auto, "auto")]
     [InlineData(ReadAheadBuffer.Mb150, "150mb")]
     [InlineData(ReadAheadBuffer.Mb768, "768mb")]
     [InlineData(ReadAheadBuffer.Gb1, "1gb")]

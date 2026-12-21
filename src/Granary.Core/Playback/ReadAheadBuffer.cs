@@ -20,6 +20,9 @@ public enum ReadAheadBuffer
 
     /// <summary>2 GiB ahead, 256 MiB behind.</summary>
     Gb2,
+
+    /// <summary>Use the delivered stream's bitrate and this PC's connection, within a memory budget.</summary>
+    Auto,
 }
 
 /// <summary>The sizes of each <see cref="ReadAheadBuffer"/>, and its name in <c>playback-device.json</c>.</summary>
@@ -35,7 +38,7 @@ public static class ReadAheadBuffers
 
     /// <summary>Every choice, in the order Settings lists them.</summary>
     public static IReadOnlyList<ReadAheadBuffer> All { get; } =
-        [ReadAheadBuffer.Default, ReadAheadBuffer.Mb150, ReadAheadBuffer.Mb768, ReadAheadBuffer.Gb1, ReadAheadBuffer.Gb2];
+        [ReadAheadBuffer.Default, ReadAheadBuffer.Mb150, ReadAheadBuffer.Mb768, ReadAheadBuffer.Gb1, ReadAheadBuffer.Gb2, ReadAheadBuffer.Auto];
 
     /// <summary>How many bytes the player reads ahead, and how many it keeps behind.</summary>
     public static (long AheadBytes, long BehindBytes) Bytes(ReadAheadBuffer buffer) => buffer switch
@@ -47,6 +50,29 @@ public static class ReadAheadBuffers
         _ => (384 * MiB, 64 * MiB),
     };
 
+    /// <summary>
+    /// Sizes one stream at load time. Allow a longer cushion on Wi-Fi or when Silo has already detected buffering.
+    /// Keep cellular and metered reads short. Both directions together use at most one sixteenth of the runtime's
+    /// memory limit, up to 1 GiB ahead and 128 MiB behind. These are cache limits, never a prefill requirement.
+    /// </summary>
+    public static (long AheadBytes, long BehindBytes) Automatic(long bitrateKbps, bool limited, NetworkLink link, long memoryBytes)
+    {
+        ArgumentNullException.ThrowIfNull(link);
+        bool costly = link.IsMetered || link.Transport == NetworkTransports.Cellular;
+        int seconds = costly ? 20 : limited ? 120 : link.Transport switch
+        {
+            NetworkTransports.Ethernet => 45,
+            NetworkTransports.Wifi => 90,
+            _ => 60,
+        };
+        // One decimal kbit/s is 125 bytes per second. Round upward to a whole MiB, then cap even bad metadata.
+        double wanted = bitrateKbps > 0 ? Math.Ceiling(bitrateKbps * (125d * seconds / MiB)) : 384;
+        long ahead = (long)Math.Clamp(wanted, costly ? 8 : 32, costly ? 96 : 1024) * MiB;
+        long budget = memoryBytes > 0 ? Math.Min(memoryBytes / 16, 1152 * MiB) : 448 * MiB;
+        long behind = Math.Min(budget / 8, Math.Clamp(ahead / 6, 4 * MiB, 128 * MiB));
+        return (Math.Min(ahead, budget - behind), behind);
+    }
+
     /// <summary>The choice's name in <c>playback-device.json</c>.</summary>
     public static string Name(ReadAheadBuffer buffer) => buffer switch
     {
@@ -54,6 +80,7 @@ public static class ReadAheadBuffers
         ReadAheadBuffer.Mb768 => "768mb",
         ReadAheadBuffer.Gb1 => "1gb",
         ReadAheadBuffer.Gb2 => "2gb",
+        ReadAheadBuffer.Auto => "auto",
         _ => "default",
     };
 
