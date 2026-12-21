@@ -448,7 +448,10 @@ public sealed partial class PlayerViewModel : ObservableObject, IDisposable
     /// A trailer opens over the page while this plays in the bar (<see cref="Detail.TrailerOverlayViewModel"/>): it pauses,
     /// so the two do not play over each other. A Watch Party's playback is the room's and goes on. True when it paused.
     /// </summary>
-    public bool PauseForTrailer()
+    public bool PauseForTrailer() => PauseForOverlay();
+
+    // A trailer or a report can pause this viewer's title, never the room's.
+    private bool PauseForOverlay()
     {
         if (IsWatchParty || !IsPlaying || _engine.Current.IsPaused)
         {
@@ -606,6 +609,7 @@ public sealed partial class PlayerViewModel : ObservableObject, IDisposable
                 break;
         }
         ShowEngineState();
+        OnPropertyChanged(nameof(ReportSource));
     }
 
     private void OnTracksChanged(object? sender, EventArgs e)

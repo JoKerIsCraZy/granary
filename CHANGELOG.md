@@ -6,6 +6,11 @@ release's section is what its update says it changes (docs/release.md).
 
 ## [Unreleased]
 
+### Added
+
+- **Report an issue** from the player's settings while streaming a movie or episode. The report includes the version
+  playing and the time you opened the form, so the admins can find the problem.
+
 ## [0.6.5] - 2026-12-13
 
 ### Added

@@ -12872,6 +12872,12 @@
       "value": "个字符以内。"
     }
   ],
+  "web.issues.report.playbackIncluded": [
+    {
+      "type": 0,
+      "value": "报告会附上播放详情（版本和时间点）。"
+    }
+  ],
   "web.issues.report.send": [
     {
       "type": 0,
@@ -12896,10 +12902,30 @@
       "value": "问题已报告"
     }
   ],
+  "web.issues.report.subjectAtPosition": [
+    {
+      "type": 1,
+      "value": "subject"
+    },
+    {
+      "type": 0,
+      "value": " · 位于"
+    },
+    {
+      "type": 1,
+      "value": "position"
+    }
+  ],
   "web.issues.report.title": [
     {
       "type": 0,
       "value": "报告问题"
+    }
+  ],
+  "web.issues.report.titleIncluded": [
+    {
+      "type": 0,
+      "value": "报告会附上此作品的详细信息。"
     }
   ],
   "web.issues.report.versionLabel": [

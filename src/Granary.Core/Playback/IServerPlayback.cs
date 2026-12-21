@@ -1,6 +1,10 @@
+using Granary.Core.Api.Issues;
 using Granary.Core.Api.Playback;
 
 namespace Granary.Core.Playback;
+
+/// <summary>Whose playback can be reported, and the session and version the viewer is watching.</summary>
+public sealed record PlaybackReportSource(IssueReporter Viewer, string SessionId, string FileId);
 
 public enum ServerPlaybackPhase
 {
@@ -235,6 +239,9 @@ public interface IServerPlayback : IAsyncDisposable
 
     /// <summary>The server's playback session that plays now; null before the first plan and after the stop.</summary>
     string? SessionId { get; }
+
+    /// <summary>A server stream ready for an issue report. A download has no playback session.</summary>
+    PlaybackReportSource? ReportSource => null;
 
     /// <summary>The stream that plays gets to <paramref name="sourceSeconds"/> without the server making a new one.</summary>
     bool CanReachInPlace(double sourceSeconds);

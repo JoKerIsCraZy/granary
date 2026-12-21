@@ -9,11 +9,24 @@ public sealed class IssuesApi(SiloHttp http)
     public const string StatusPath = "api/v2/issues/status";
     public const string IssuesPath = "api/v2/issues";
 
-    public Task<IssueFeatureStatus> GetStatusAsync(Uri server, CancellationToken cancellationToken = default) =>
-        http.GetAsync(server, StatusPath, SiloAuth.Profile, IssuesJsonContext.Default.IssueFeatureStatus, cancellationToken);
+    public Task<IssueFeatureStatus> GetStatusAsync(IssueReporter viewer, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(viewer);
+        var status = IssuesJsonContext.Default.IssueFeatureStatus;
+        return viewer.AccountId is { Length: > 0 } account
+            ? http.GetAsAccountProfileAsync(viewer.Server, StatusPath, account, viewer.ProfileId, status, cancellationToken)
+            : http.GetAsProfileAsync(viewer.Server, StatusPath, viewer.ProfileId, status, cancellationToken);
+    }
 
-    /// <summary>Sends one report as <paramref name="profileId"/>, the profile it was written for. Never retried by itself.</summary>
-    public Task<IssueReport> CreateAsync(Uri server, string profileId, IssueReportCreate body, CancellationToken cancellationToken = default) =>
-        http.SendAsProfileAsync(HttpMethod.Post, server, IssuesPath, profileId, body, IssuesJsonContext.Default.IssueReportCreate,
-            IssuesJsonContext.Default.IssueReport, cancellationToken);
+    /// <summary>Sends one report as the viewer it was written for. Never retried by itself.</summary>
+    public Task<IssueReport> CreateAsync(IssueReporter viewer, IssueReportCreate body, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(viewer);
+        var json = IssuesJsonContext.Default;
+        return viewer.AccountId is { Length: > 0 } account
+            ? http.SendAsAccountProfileAsync(HttpMethod.Post, viewer.Server, IssuesPath, account, viewer.ProfileId, body, json.IssueReportCreate,
+                json.IssueReport, cancellationToken)
+            : http.SendAsProfileAsync(HttpMethod.Post, viewer.Server, IssuesPath, viewer.ProfileId, body, json.IssueReportCreate,
+                json.IssueReport, cancellationToken);
+    }
 }

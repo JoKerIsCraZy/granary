@@ -66,6 +66,7 @@ public sealed partial class PlayerViewModel
         if (sender == _playback && _playback is { } playback)
         {
             PlanChange = playback.PlanChange;
+            OnPropertyChanged(nameof(ReportSource));
         }
     }
 

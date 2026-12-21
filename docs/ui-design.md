@@ -909,14 +909,16 @@ View models build `MediaCard`s with the texts already worded; the controls only 
   - Report an issue (the web's `ActionBar.tsx` and `components/issues/ReportProblemDialog.tsx`, the flag icon) is last in ⋮
     on a movie, series, season or episode while the server takes reports from the profile (api-contract 7.20). It opens
     the web's dialog, 420 wide: "Report an issue", the title it is about ("Masterplan", "Lupin · Season 3", "Lupin ·
-    S03E01 · Chapter 1"), "Only you and the admins can see your report." ("Only you and the admins can see your report
-    in Silo. It's also sent, with your name, to the issue tracker the admins use." while a tracker is connected), "What's wrong?" with
+    S03E01 · Chapter 1"), "What's wrong?" with
     the server's categories as round chips that wrap (Video, Audio, Subtitles, Details or artwork, Wrong version or
     edition, Other; the chosen one in the accent, the others raised and outlined), Version for a movie or episode with
     two or more files (All versions, then each file as the web's report names it, such as "Director's Cut · 2160p ·
     HEVC", starting on the one picked on the page, else All versions; a single file, a series and a season have none and
     send no version), "Details (optional)", or "Details" with "Describe the issue to report it under Other." for Other, a
-    note box with the web's example, and Cancel and "Report issue" ("Sending…"). Over 2000 characters it says "Keep it
+    note box with the web's example, and Cancel and "Report issue" ("Sending…"). Below the box, "Details about this
+    title are included." in muted 12 px text. Once the server answers, it adds "Only you and the admins can see your
+    report." or "Only you and the admins can see your report in Silo. It's also sent, with your name, to the issue
+    tracker the admins use." while a tracker is connected. Over 2000 characters it says "Keep it
     under 2000 characters." and does not send. A refusal stays in the dialog in red: "You can't report more issues right
     now. Try again later." (the daily limit), "You have too many open issues. You can report more once some are
     resolved.", "This title isn't available to you anymore.", "Issues are turned off on this server." (the entry then
@@ -2579,6 +2581,12 @@ for the window that the app, the player and a trailer share; `AppWindow`'s full-
   open one 10 px with a white ring) with a white 6 by 16 px handle at each end of the open kind; dragging one moves that
   end, never past the other (0.5 s apart), with "Intro end 0:50" above it. A new part gets a minute on the other side.
   Esc closes the panel first; another title closes it.
+- **Report an issue** (the web's `WatchIssueReport.tsx` and `ReportProblemDialog.tsx`). The flag is the last row in
+  the gear menu while a movie or episode streams and the server accepts reports from this viewer. It opens the title
+  page's dialog over the picture. Playback pauses and stays paused, except in a Watch Party where the room plays on.
+  The subject includes the time at opening ("Severance · S01E05 · The You You Are · at 12:34"). The playing file is
+  fixed, so the dialog has no Version picker. Below Details it says "Playback details (version and timestamp) are
+  included." followed by who sees the report. Only "Report issue" sends it. Cancel, Esc and Back discard a draft.
 - **Settings menu** (the web's QualityMenu): a gear pill (white 8 %) that names the quality ("Auto", "720p Medium"),
   "…" while the plan changes, and, at a speed other than 1×, a white badge with it ("1.5×"). Below 640 px (the web's
   `sm`) the pill leaves the quality out. Granary's own, as the web shows none: a dot 6.5 px across fills the gear's hole
@@ -2880,8 +2888,8 @@ for the window that the app, the player and a trailer share; `AppWindow`'s full-
   click on the picture and F11, the window's, still switch. Playback info hidden: its panel closes and does not
   open. Fill screen hidden: the whole picture shows again. Edit markers hidden: the marker panel does not open; one that
   is open stays, with its draft, until it is saved or closed. Sleep timer hidden: a running timer ends. Audio, Subtitles
-  and Playback settings hidden: Down never opens their menu. Playback settings hidden: speed, audio delay, version and
-  quality are out of reach, as the viewer chose. Granary has no key for Playback info.
+  and Playback settings hidden: Down never opens their menu. Hiding Playback settings hides speed, audio delay, version,
+  quality and the player's Report an issue. Granary has no key for Playback info.
 
 ### The web player, measured (reference for phase 3d)
 

@@ -12780,6 +12780,12 @@
       "value": "文字以内で入力してください。"
     }
   ],
+  "web.issues.report.playbackIncluded": [
+    {
+      "type": 0,
+      "value": "再生の詳細情報（バージョンと再生位置）が含まれます。"
+    }
+  ],
   "web.issues.report.send": [
     {
       "type": 0,
@@ -12804,10 +12810,30 @@
       "value": "問題を報告しました"
     }
   ],
+  "web.issues.report.subjectAtPosition": [
+    {
+      "type": 1,
+      "value": "subject"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 1,
+      "value": "position"
+    }
+  ],
   "web.issues.report.title": [
     {
       "type": 0,
       "value": "問題を報告"
+    }
+  ],
+  "web.issues.report.titleIncluded": [
+    {
+      "type": 0,
+      "value": "このタイトルの詳細情報が含まれます。"
     }
   ],
   "web.issues.report.versionLabel": [

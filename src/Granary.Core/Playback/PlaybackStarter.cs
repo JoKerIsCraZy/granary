@@ -48,6 +48,9 @@ public sealed record PlaybackContext(
     PlaybackClientReport Report,
     int? SubtitlePick = null)
 {
+    /// <summary>The account that started the playback, so it can only be reported under that sign-in.</summary>
+    public string? AccountId { get; init; }
+
     /// <summary>The id the title was asked for by, which the watch detail may spell differently in its <c>content_id</c>.</summary>
     public string ContentId { get; init; } = "";
 
@@ -96,6 +99,7 @@ public sealed class PlaybackStarter(
         var choice = request.IsWatchParty ? null : request.Choice;
         var server = session.ActiveServer ?? throw new PlaybackUnavailableException(PlaybackUnavailableException.NoServerText, canRetry: false);
         string profileId = session.ProfileId ?? throw new PlaybackUnavailableException(PlaybackUnavailableException.NoProfileText, canRetry: false);
+        string? accountId = session.Account?.Id;
         RequireSignIn(request, server.Id, profileId);
         var settings = preferences.ReadAsync(server.BaseUri, cancellationToken);
         // Read alongside the watch detail; when that fails first, nobody waits for the settings any more.
@@ -135,6 +139,7 @@ public sealed class PlaybackStarter(
         return new PlaybackContext(server, profileId, detail, version, read, capabilities.InstallationId!, report,
             picked?.SubtitleTrack)
         {
+            AccountId = accountId,
             ContentId = contentId,
             FilePinned = pinned,
             VersionPicked = versionPicked,

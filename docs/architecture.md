@@ -903,6 +903,13 @@ A title plays through one `ServerPlayback` (Granary.Core) per start of the playe
   changed to `PUT /api/v2/markers/files/{file_id}` (`MarkersApi`; a cleared kind as null, so a scanned marker is not
   rewritten as manual), through `ServerPlayback.SaveMarkersAsync`, which takes the server's answer as the playing
   file's markers at once: the skip pills and the seek bar follow; a marker read still on its way is dropped.
+- **Issue reports** (api-contract 7.20). The title page and the player share `ReportProblemViewModel` and
+  `ReportProblemPanel`. A server stream offers its `PlaybackReportSource` after the first frame and between plan
+  changes, so a new session or version cannot be paired with the previous stream's time. Opening the form takes the
+  source time and mpv's measurements once. The request keeps those values across retries. The form closes when the
+  viewer leaves or a new title starts. `IssueReporter` ties the playback, capability check and submission to the
+  original server, account and profile. The authentication handler checks the account and profile again on the wire.
+  No stream address, file path, driver text or credentials enter the report.
 - **Subtitle look in the player**: the Appearance panel edits a `SubtitleAppearanceEditor` (shared with Settings);
   each change goes to mpv at once and is saved through `IProfileSettings` as the profile's, one save after another
   and only the latest of those waiting, clearing this device's row once when it has one. "Use fallback style"

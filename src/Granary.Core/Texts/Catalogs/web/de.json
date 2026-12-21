@@ -13669,6 +13669,12 @@
       "value": " Zeichen."
     }
   ],
+  "web.issues.report.playbackIncluded": [
+    {
+      "type": 0,
+      "value": "Wiedergabedetails (Version und Zeitpunkt) werden mitgesendet."
+    }
+  ],
   "web.issues.report.send": [
     {
       "type": 0,
@@ -13693,10 +13699,30 @@
       "value": "Problem gemeldet"
     }
   ],
+  "web.issues.report.subjectAtPosition": [
+    {
+      "type": 1,
+      "value": "subject"
+    },
+    {
+      "type": 0,
+      "value": " · bei "
+    },
+    {
+      "type": 1,
+      "value": "position"
+    }
+  ],
   "web.issues.report.title": [
     {
       "type": 0,
       "value": "Problem melden"
+    }
+  ],
+  "web.issues.report.titleIncluded": [
+    {
+      "type": 0,
+      "value": "Details zu diesem Titel werden mitgesendet."
     }
   ],
   "web.issues.report.versionLabel": [

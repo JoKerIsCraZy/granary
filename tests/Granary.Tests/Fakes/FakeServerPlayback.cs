@@ -70,6 +70,8 @@ internal sealed class FakeServerPlayback : IServerPlayback
 
     public string? SessionId { get; set; } = "sess-1";
 
+    public PlaybackReportSource? ReportSource { get; set; }
+
     /// <summary>Whether a seek stays in the stream; the test sets it.</summary>
     public bool ReachesInPlace { get; set; } = true;
 
