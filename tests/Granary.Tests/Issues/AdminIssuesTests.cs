@@ -73,6 +73,29 @@ public sealed class AdminIssuesTests
         Assert.Empty(_fixture.Silo.SentTo(HttpMethod.Get, Mine));
     }
 
+    [Theory]
+    [InlineData("  new title  ", "new%20title")]
+    [InlineData("", null)]
+    public async Task BackUsesTheLatestTextEvenWhenTheIssueWasOpenedDuringTheSearchDelay(string typed, string? encoded)
+    {
+        var page = _fixture.Admin();
+        await page.OpenAsync();
+        await page.SearchAsync("old", "audio");
+
+        await page.ShowFromQueueAsync("i1", typed);
+        Assert.True(page.HasDetail);
+        Assert.Empty(page.Rows);
+        Assert.Equal(2, _fixture.Silo.SentTo(HttpMethod.Get, Queue).Count);
+
+        await page.BackCommand.ExecuteAsync(null);
+
+        var request = _fixture.Silo.SentTo(HttpMethod.Get, Queue)[^1];
+        string query = encoded is null ? "" : "&q=" + encoded;
+        Assert.Equal("?status=open&category=audio" + query + "&limit=25", request.Uri.Query);
+        Assert.False(page.HasDetail);
+        Assert.Single(page.Rows);
+    }
+
     [Fact]
     public async Task SwitchingOffViewerReporting_StillLetsAnActingAdminAnswerEarlierReports()
     {

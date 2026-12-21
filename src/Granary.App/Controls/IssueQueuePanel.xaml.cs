@@ -81,7 +81,9 @@ public sealed partial class IssueQueuePanel : UserControl
         if (sender is Button { Tag: string id })
         {
             _search?.Cancel();
-            Run(() => ViewModel.ShowAsync(id));
+            Run(() => ViewModel is AdminIssuesViewModel admin
+                ? admin.ShowFromQueueAsync(id, Search.Text)
+                : ViewModel.ShowAsync(id));
         }
     }
 

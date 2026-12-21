@@ -254,11 +254,11 @@ View models build `MediaCard`s with the texts already worded; the controls only 
   larger one off. Then Home, Search (`Ctrl+K`), "LIBRARIES" with the libraries the profile browses (its hidden
   ones left out, in its library order: the web's Settings → Libraries), "DISCOVER" (For
   You, Requests while the server takes them, Calendar, Notifications with the unread count in the accent), "YOUR STUFF" (Favorites, Watchlist, Watch
-  Party while the server offers rooms, Collections, History, Issues while the profile can report, Downloads while the server lets the profile download or the profile
+  Party while the server offers rooms, Collections, History, Downloads while the server lets the profile download or the profile
   has downloads on this PC, with the count of its downloads coming or waiting in the accent as Notifications' count, and
   while one comes a 6 px dot in the accent before the count that slowly fades to a third and back every three seconds, and
   stands still while Windows' animation effects are off; the icon-only rail shows the count on the icon, without the
-  dot); Admin (an administrator's only, a shield), Settings and the profile at the bottom. In the icon's place the
+  dot), Issues while the profile can report. Admin (an administrator's only, a shield), Settings and the profile at the bottom. In the icon's place the
   profile's 28 px avatar, as the web's (`components/AppSidebar.tsx`), in the rail too: its picture (`avatar_url`,
   through the artwork cache; an upload, or a preset the server offers: Silo's farm pictures, or an older server's own
   SVG drawings; a preset from any other host is not fetched and shows the letter) in a circle,

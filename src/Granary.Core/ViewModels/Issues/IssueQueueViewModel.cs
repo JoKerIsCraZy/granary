@@ -289,7 +289,7 @@ public abstract partial class IssueQueueViewModel(ISessionManager session, IUiDi
         await ReadRowsAsync(null, token);
     }
 
-    private void ResetRows()
+    protected void ResetRows()
     {
         _cursor = null;
         _cursors.Clear();

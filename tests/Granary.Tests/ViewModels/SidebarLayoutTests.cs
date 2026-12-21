@@ -227,12 +227,13 @@ public sealed class SidebarLayoutTests : IDisposable
 
         var rows = settings.Groups[2].Rows;
 
-        Assert.Equal(["List:history", "List:favorites", "List:watchlist", "WatchParty", "Collections", "Issues", "Downloads"], rows.Select(row => row.Tag));
+        Assert.Equal(["List:history", "List:favorites", "List:watchlist", "WatchParty", "Collections", "Downloads", "Issues"], rows.Select(row => row.Tag));
         Assert.Equal(SidebarSettingsViewModel.ServerOfferNote, rows[^2].Note);
         Assert.Equal(SidebarSettingsViewModel.ServerOfferNote, rows[^1].Note);
-        rows[^1].MoveUpCommand.Execute(null);
+        rows[^2].MoveUpCommand.Execute(null);
         await layout.Saving;
-        Assert.Equal("Downloads", settings.Groups[2].Rows[^2].Tag);
+        Assert.Equal("Downloads", settings.Groups[2].Rows[^3].Tag);
+        Assert.Equal("Issues", settings.Groups[2].Rows[^1].Tag);
     }
 
     [Fact]

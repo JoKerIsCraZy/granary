@@ -184,6 +184,24 @@ public sealed partial class AdminIssuesViewModel(ISessionManager session, IUiDis
         OnPropertyChanged(nameof(Filters));
     }
 
+    /// <summary>Opening a row cancels the search delay. Keep its latest text for Back and for the list after deletion.</summary>
+    public Task ShowFromQueueAsync(string id, string search)
+    {
+        ArgumentNullException.ThrowIfNull(search);
+        if (!ValidId(id) || MenuOnly || !IsAvailable || HasDetail || search.Length > 200)
+        {
+            return Task.CompletedTask;
+        }
+        string query = search.Trim();
+        if (query != _search)
+        {
+            _search = query;
+            // These rows and their continuation belong to the previous query, even if opening the detail fails.
+            ResetRows();
+        }
+        return ShowAsync(id);
+    }
+
     public Task SearchAsync(string search, int categoryIndex) =>
         SearchAsync(search, categoryIndex > 0 && categoryIndex <= CategoryKeys.Length ? CategoryKeys[categoryIndex - 1] : null);
 
