@@ -19,6 +19,7 @@ namespace Granary.App.Views;
 /// </summary>
 public sealed partial class AdminPage : Page, IDockSpace, IPadSections
 {
+    private AdminRequestsView? _requests;
     private AdminDashboardView? _dashboard;
     private AdminActivityView? _activity;
     private AdminUsersView? _users;
@@ -114,6 +115,11 @@ public sealed partial class AdminPage : Page, IDockSpace, IPadSections
                 case AdminPages.Users:
                     await ShowUsersAsync();
                     break;
+                case AdminPages.Requests:
+                    _requests = new AdminRequestsView();
+                    Show(_requests);
+                    await _requests.ActivateAsync();
+                    break;
                 default:
                     _dashboard ??= CreateDashboard();
                     Show(_dashboard);
@@ -138,6 +144,8 @@ public sealed partial class AdminPage : Page, IDockSpace, IPadSections
 
     private void DeactivateAll()
     {
+        _requests?.Deactivate();
+        _requests = null;
         _dashboard?.Deactivate();
         _activity?.Deactivate();
         _users?.Deactivate();

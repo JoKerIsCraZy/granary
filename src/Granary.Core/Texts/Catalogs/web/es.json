@@ -4286,6 +4286,658 @@
       "value": "id"
     }
   ],
+  "web.admin.errors.requestPageIncomplete": [
+    {
+      "type": 0,
+      "value": "Página de solicitudes incompleta. Vuelve a cargar para intentarlo de nuevo."
+    }
+  ],
+  "web.admin.requests.action.approve": [
+    {
+      "type": 0,
+      "value": "Aprobar"
+    }
+  ],
+  "web.admin.requests.action.ariaLabel": [
+    {
+      "type": 1,
+      "value": "action"
+    },
+    {
+      "type": 0,
+      "value": ": "
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
+  "web.admin.requests.action.cancel": [
+    {
+      "type": 0,
+      "value": "Cancelar solicitud"
+    }
+  ],
+  "web.admin.requests.action.decline": [
+    {
+      "type": 0,
+      "value": "Rechazar"
+    }
+  ],
+  "web.admin.requests.detail.approved": [
+    {
+      "type": 0,
+      "value": "Aprobada"
+    }
+  ],
+  "web.admin.requests.detail.close": [
+    {
+      "type": 0,
+      "value": "Cerrar"
+    }
+  ],
+  "web.admin.requests.detail.column.quality": [
+    {
+      "type": 0,
+      "value": "Calidad"
+    }
+  ],
+  "web.admin.requests.detail.column.route": [
+    {
+      "type": 0,
+      "value": "Ruta"
+    }
+  ],
+  "web.admin.requests.detail.column.server": [
+    {
+      "type": 0,
+      "value": "Servidor"
+    }
+  ],
+  "web.admin.requests.detail.column.status": [
+    {
+      "type": 0,
+      "value": "Estado"
+    }
+  ],
+  "web.admin.requests.detail.requested": [
+    {
+      "type": 0,
+      "value": "Solicitada"
+    }
+  ],
+  "web.admin.requests.detail.requestedBy": [
+    {
+      "type": 0,
+      "value": "Solicitada por"
+    }
+  ],
+  "web.admin.requests.detail.seasons": [
+    {
+      "type": 0,
+      "value": "Temporadas"
+    }
+  ],
+  "web.admin.requests.detail.section.history": [
+    {
+      "type": 0,
+      "value": "Historial"
+    }
+  ],
+  "web.admin.requests.detail.section.servers": [
+    {
+      "type": 0,
+      "value": "Servidores"
+    }
+  ],
+  "web.admin.requests.detail.state": [
+    {
+      "type": 0,
+      "value": "Estado"
+    }
+  ],
+  "web.admin.requests.detail.tmdbId": [
+    {
+      "type": 0,
+      "value": "ID de TMDB"
+    }
+  ],
+  "web.admin.requests.detail.wholeSeries": [
+    {
+      "type": 0,
+      "value": "Serie completa"
+    }
+  ],
+  "web.admin.requests.event.approved": [
+    {
+      "type": 0,
+      "value": "Aprobada"
+    }
+  ],
+  "web.admin.requests.event.cancelled": [
+    {
+      "type": 0,
+      "value": "Cancelada"
+    }
+  ],
+  "web.admin.requests.event.created": [
+    {
+      "type": 0,
+      "value": "Solicitada"
+    }
+  ],
+  "web.admin.requests.event.declined": [
+    {
+      "type": 0,
+      "value": "Rechazada"
+    }
+  ],
+  "web.admin.requests.event.deferred": [
+    {
+      "type": 0,
+      "value": "Aún no se pudo enviar"
+    }
+  ],
+  "web.admin.requests.event.downloaded": [
+    {
+      "type": 0,
+      "value": "Descargada"
+    }
+  ],
+  "web.admin.requests.event.downloading": [
+    {
+      "type": 0,
+      "value": "Descargando"
+    }
+  ],
+  "web.admin.requests.event.failed": [
+    {
+      "type": 0,
+      "value": "Fallida"
+    }
+  ],
+  "web.admin.requests.event.inLibrary": [
+    {
+      "type": 0,
+      "value": "En la biblioteca"
+    }
+  ],
+  "web.admin.requests.event.queued": [
+    {
+      "type": 0,
+      "value": "Enviada al servidor"
+    }
+  ],
+  "web.admin.requests.event.retried": [
+    {
+      "type": 0,
+      "value": "Reintentada"
+    }
+  ],
+  "web.admin.requests.history.byActor": [
+    {
+      "type": 0,
+      "value": "por "
+    },
+    {
+      "type": 1,
+      "value": "actor"
+    }
+  ],
+  "web.admin.requests.history.empty": [
+    {
+      "type": 0,
+      "value": "No hay historial registrado."
+    }
+  ],
+  "web.admin.requests.history.label": [
+    {
+      "type": 0,
+      "value": "Historial de la solicitud"
+    }
+  ],
+  "web.admin.requests.history.loadFailed": [
+    {
+      "type": 0,
+      "value": "No se pudo cargar el historial."
+    }
+  ],
+  "web.admin.requests.history.loading": [
+    {
+      "type": 0,
+      "value": "Cargando historial…"
+    }
+  ],
+  "web.admin.requests.page.settingsLink": [
+    {
+      "type": 0,
+      "value": "Configuración de solicitudes"
+    }
+  ],
+  "web.admin.requests.page.subtitle": [
+    {
+      "type": 0,
+      "value": "Aprueba, rechaza y sigue las solicitudes de contenido."
+    }
+  ],
+  "web.admin.requests.page.title": [
+    {
+      "type": 0,
+      "value": "Solicitudes"
+    }
+  ],
+  "web.admin.requests.page.unavailable.detail": [
+    {
+      "type": 0,
+      "value": "No se pudo habilitar la administración de solicitudes en este servidor."
+    }
+  ],
+  "web.admin.requests.page.unavailable.title": [
+    {
+      "type": 0,
+      "value": "Administración de solicitudes no disponible"
+    }
+  ],
+  "web.admin.requests.queue.allClear": [
+    {
+      "type": 0,
+      "value": "Todo al día"
+    }
+  ],
+  "web.admin.requests.queue.byRoute": [
+    {
+      "type": 0,
+      "value": "por "
+    },
+    {
+      "type": 1,
+      "value": "route"
+    }
+  ],
+  "web.admin.requests.queue.clearUserFilter": [
+    {
+      "type": 0,
+      "value": "Mostrar solicitudes de todas las cuentas"
+    }
+  ],
+  "web.admin.requests.queue.column.actions": [
+    {
+      "type": 0,
+      "value": "Acciones"
+    }
+  ],
+  "web.admin.requests.queue.column.request": [
+    {
+      "type": 0,
+      "value": "Solicitud"
+    }
+  ],
+  "web.admin.requests.queue.column.servers": [
+    {
+      "type": 0,
+      "value": "Servidores"
+    }
+  ],
+  "web.admin.requests.queue.column.state": [
+    {
+      "type": 0,
+      "value": "Estado"
+    }
+  ],
+  "web.admin.requests.queue.details": [
+    {
+      "type": 0,
+      "value": "Detalles: "
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
+  "web.admin.requests.queue.filterByUser": [
+    {
+      "type": 0,
+      "value": "Mostrar solo las solicitudes de esta cuenta"
+    }
+  ],
+  "web.admin.requests.queue.listLabel": [
+    {
+      "type": 0,
+      "value": "Solicitudes"
+    }
+  ],
+  "web.admin.requests.queue.loadFailed.detail": [
+    {
+      "type": 0,
+      "value": "No se pudo cargar la cola."
+    }
+  ],
+  "web.admin.requests.queue.loadFailed.title": [
+    {
+      "type": 0,
+      "value": "No se pudieron cargar las solicitudes"
+    }
+  ],
+  "web.admin.requests.queue.loadMore": [
+    {
+      "type": 0,
+      "value": "Cargar más"
+    }
+  ],
+  "web.admin.requests.queue.loadingMore": [
+    {
+      "type": 0,
+      "value": "Cargando…"
+    }
+  ],
+  "web.admin.requests.queue.media.all": [
+    {
+      "type": 0,
+      "value": "Todas"
+    }
+  ],
+  "web.admin.requests.queue.media.movies": [
+    {
+      "type": 0,
+      "value": "Películas"
+    }
+  ],
+  "web.admin.requests.queue.media.series": [
+    {
+      "type": 0,
+      "value": "Series"
+    }
+  ],
+  "web.admin.requests.queue.mediaTypeLabel": [
+    {
+      "type": 0,
+      "value": "Tipo de contenido"
+    }
+  ],
+  "web.admin.requests.queue.moreFailed": [
+    {
+      "type": 0,
+      "value": "No se pudieron cargar más solicitudes."
+    }
+  ],
+  "web.admin.requests.queue.noMatches.detail": [
+    {
+      "type": 0,
+      "value": "Ninguna solicitud de esta vista coincide con los filtros."
+    }
+  ],
+  "web.admin.requests.queue.noMatches.title": [
+    {
+      "type": 0,
+      "value": "No hay solicitudes que coincidan"
+    }
+  ],
+  "web.admin.requests.queue.notSent": [
+    {
+      "type": 0,
+      "value": "No enviada a ningún servidor"
+    }
+  ],
+  "web.admin.requests.queue.refresh": [
+    {
+      "type": 0,
+      "value": "Actualizar"
+    }
+  ],
+  "web.admin.requests.queue.requestedByFilter": [
+    {
+      "type": 0,
+      "value": "Solicitado por "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    }
+  ],
+  "web.admin.requests.queue.searchLabel": [
+    {
+      "type": 0,
+      "value": "Buscar solicitudes"
+    }
+  ],
+  "web.admin.requests.queue.searchPlaceholder": [
+    {
+      "type": 0,
+      "value": "Buscar por título o ID de TMDB"
+    }
+  ],
+  "web.admin.requests.queue.view.done": [
+    {
+      "type": 0,
+      "value": "Finalizadas"
+    }
+  ],
+  "web.admin.requests.queue.view.doneEmpty": [
+    {
+      "type": 0,
+      "value": "Aún no ha finalizado ninguna solicitud."
+    }
+  ],
+  "web.admin.requests.queue.view.failed": [
+    {
+      "type": 0,
+      "value": "Fallidas"
+    }
+  ],
+  "web.admin.requests.queue.view.failedEmpty": [
+    {
+      "type": 0,
+      "value": "Ninguna solicitud ha fallado."
+    }
+  ],
+  "web.admin.requests.queue.view.inProgress": [
+    {
+      "type": 0,
+      "value": "En curso"
+    }
+  ],
+  "web.admin.requests.queue.view.inProgressEmpty": [
+    {
+      "type": 0,
+      "value": "No hay nada en camino a la biblioteca."
+    }
+  ],
+  "web.admin.requests.queue.view.needsApproval": [
+    {
+      "type": 0,
+      "value": "Pendientes de aprobación"
+    }
+  ],
+  "web.admin.requests.queue.view.needsApprovalEmpty": [
+    {
+      "type": 0,
+      "value": "No hay nada pendiente de aprobación."
+    }
+  ],
+  "web.admin.requests.queue.viewsLabel": [
+    {
+      "type": 0,
+      "value": "Vistas de solicitudes"
+    }
+  ],
+  "web.admin.requests.reason.keep": [
+    {
+      "type": 0,
+      "value": "Conservar solicitud"
+    }
+  ],
+  "web.admin.requests.reason.label": [
+    {
+      "type": 0,
+      "value": "Motivo (opcional)"
+    }
+  ],
+  "web.admin.requests.reason.placeholder": [
+    {
+      "type": 0,
+      "value": "p. ej., duplicado de una solicitud existente"
+    }
+  ],
+  "web.admin.requests.reasonDialog.cancel.confirm": [
+    {
+      "type": 0,
+      "value": "Cancelar solicitud"
+    }
+  ],
+  "web.admin.requests.reasonDialog.cancel.description": [
+    {
+      "type": 0,
+      "value": "“"
+    },
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": "” se retirará antes de que se envíe nada. Puedes añadir una nota opcional."
+    }
+  ],
+  "web.admin.requests.reasonDialog.cancel.title": [
+    {
+      "type": 0,
+      "value": "Cancelar solicitud"
+    }
+  ],
+  "web.admin.requests.reasonDialog.close.confirm": [
+    {
+      "type": 0,
+      "value": "Cerrar solicitud"
+    }
+  ],
+  "web.admin.requests.reasonDialog.close.description": [
+    {
+      "type": 0,
+      "value": "“"
+    },
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": "” falló. Al cerrarla, pasa a Finalizadas y no se enviará nada más. Puedes añadir una nota opcional."
+    }
+  ],
+  "web.admin.requests.reasonDialog.close.title": [
+    {
+      "type": 0,
+      "value": "Cerrar solicitud"
+    }
+  ],
+  "web.admin.requests.reasonDialog.decline.confirm": [
+    {
+      "type": 0,
+      "value": "Rechazar"
+    }
+  ],
+  "web.admin.requests.reasonDialog.decline.description": [
+    {
+      "type": 0,
+      "value": "“"
+    },
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": "” se marcará como rechazada. Puedes añadir una nota opcional para quien la solicitó."
+    }
+  ],
+  "web.admin.requests.reasonDialog.decline.title": [
+    {
+      "type": 0,
+      "value": "Rechazar solicitud"
+    }
+  ],
+  "web.admin.requests.target.failed": [
+    {
+      "type": 0,
+      "value": "Error"
+    }
+  ],
+  "web.admin.requests.target.unknownServer": [
+    {
+      "type": 0,
+      "value": "Servidor desconocido"
+    }
+  ],
+  "web.admin.requests.toast.approveFailed": [
+    {
+      "type": 0,
+      "value": "No se pudo aprobar la solicitud"
+    }
+  ],
+  "web.admin.requests.toast.approved": [
+    {
+      "type": 0,
+      "value": "Solicitud aprobada"
+    }
+  ],
+  "web.admin.requests.toast.cancelFailed": [
+    {
+      "type": 0,
+      "value": "No se pudo cancelar la solicitud"
+    }
+  ],
+  "web.admin.requests.toast.cancelled": [
+    {
+      "type": 0,
+      "value": "Solicitud cancelada"
+    }
+  ],
+  "web.admin.requests.toast.declineFailed": [
+    {
+      "type": 0,
+      "value": "No se pudo rechazar la solicitud"
+    }
+  ],
+  "web.admin.requests.toast.declined": [
+    {
+      "type": 0,
+      "value": "Solicitud rechazada"
+    }
+  ],
+  "web.admin.requests.toast.retried": [
+    {
+      "type": 0,
+      "value": "Solicitud en cola para reintentar"
+    }
+  ],
+  "web.admin.requests.toast.retryFailed": [
+    {
+      "type": 0,
+      "value": "No se pudo reintentar la solicitud"
+    }
+  ],
+  "web.admin.requests.unknownAccount": [
+    {
+      "type": 0,
+      "value": "Cuenta desconocida"
+    }
+  ],
+  "web.admin.requests.userFallback": [
+    {
+      "type": 0,
+      "value": "Usuario "
+    },
+    {
+      "type": 1,
+      "value": "id"
+    }
+  ],
+  "web.admin.requests.viaWatchlist": [
+    {
+      "type": 0,
+      "value": "desde la lista para ver"
+    }
+  ],
   "web.admin.sessions.playback.action.message": [
     {
       "type": 0,
@@ -5592,6 +6244,12 @@
     {
       "type": 0,
       "value": "Panel"
+    }
+  ],
+  "web.admin.shell.nav.page.requests.label": [
+    {
+      "type": 0,
+      "value": "Solicitudes"
     }
   ],
   "web.admin.shell.nav.page.users.label": [

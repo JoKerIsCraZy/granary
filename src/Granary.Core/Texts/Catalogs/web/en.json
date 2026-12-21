@@ -3907,6 +3907,658 @@
       "value": "id"
     }
   ],
+  "web.admin.errors.requestPageIncomplete": [
+    {
+      "type": 0,
+      "value": "Incomplete request page. Reload to try again."
+    }
+  ],
+  "web.admin.requests.action.approve": [
+    {
+      "type": 0,
+      "value": "Approve"
+    }
+  ],
+  "web.admin.requests.action.ariaLabel": [
+    {
+      "type": 1,
+      "value": "action"
+    },
+    {
+      "type": 0,
+      "value": ": "
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
+  "web.admin.requests.action.cancel": [
+    {
+      "type": 0,
+      "value": "Cancel request"
+    }
+  ],
+  "web.admin.requests.action.decline": [
+    {
+      "type": 0,
+      "value": "Decline"
+    }
+  ],
+  "web.admin.requests.detail.approved": [
+    {
+      "type": 0,
+      "value": "Approved"
+    }
+  ],
+  "web.admin.requests.detail.close": [
+    {
+      "type": 0,
+      "value": "Close"
+    }
+  ],
+  "web.admin.requests.detail.column.quality": [
+    {
+      "type": 0,
+      "value": "Quality"
+    }
+  ],
+  "web.admin.requests.detail.column.route": [
+    {
+      "type": 0,
+      "value": "Route"
+    }
+  ],
+  "web.admin.requests.detail.column.server": [
+    {
+      "type": 0,
+      "value": "Server"
+    }
+  ],
+  "web.admin.requests.detail.column.status": [
+    {
+      "type": 0,
+      "value": "Status"
+    }
+  ],
+  "web.admin.requests.detail.requested": [
+    {
+      "type": 0,
+      "value": "Requested"
+    }
+  ],
+  "web.admin.requests.detail.requestedBy": [
+    {
+      "type": 0,
+      "value": "Requested by"
+    }
+  ],
+  "web.admin.requests.detail.seasons": [
+    {
+      "type": 0,
+      "value": "Seasons"
+    }
+  ],
+  "web.admin.requests.detail.section.history": [
+    {
+      "type": 0,
+      "value": "History"
+    }
+  ],
+  "web.admin.requests.detail.section.servers": [
+    {
+      "type": 0,
+      "value": "Servers"
+    }
+  ],
+  "web.admin.requests.detail.state": [
+    {
+      "type": 0,
+      "value": "State"
+    }
+  ],
+  "web.admin.requests.detail.tmdbId": [
+    {
+      "type": 0,
+      "value": "TMDB ID"
+    }
+  ],
+  "web.admin.requests.detail.wholeSeries": [
+    {
+      "type": 0,
+      "value": "Whole series"
+    }
+  ],
+  "web.admin.requests.event.approved": [
+    {
+      "type": 0,
+      "value": "Approved"
+    }
+  ],
+  "web.admin.requests.event.cancelled": [
+    {
+      "type": 0,
+      "value": "Cancelled"
+    }
+  ],
+  "web.admin.requests.event.created": [
+    {
+      "type": 0,
+      "value": "Requested"
+    }
+  ],
+  "web.admin.requests.event.declined": [
+    {
+      "type": 0,
+      "value": "Declined"
+    }
+  ],
+  "web.admin.requests.event.deferred": [
+    {
+      "type": 0,
+      "value": "Couldn't send yet"
+    }
+  ],
+  "web.admin.requests.event.downloaded": [
+    {
+      "type": 0,
+      "value": "Downloaded"
+    }
+  ],
+  "web.admin.requests.event.downloading": [
+    {
+      "type": 0,
+      "value": "Downloading"
+    }
+  ],
+  "web.admin.requests.event.failed": [
+    {
+      "type": 0,
+      "value": "Failed"
+    }
+  ],
+  "web.admin.requests.event.inLibrary": [
+    {
+      "type": 0,
+      "value": "In the library"
+    }
+  ],
+  "web.admin.requests.event.queued": [
+    {
+      "type": 0,
+      "value": "Sent to the server"
+    }
+  ],
+  "web.admin.requests.event.retried": [
+    {
+      "type": 0,
+      "value": "Retried"
+    }
+  ],
+  "web.admin.requests.history.byActor": [
+    {
+      "type": 0,
+      "value": "by "
+    },
+    {
+      "type": 1,
+      "value": "actor"
+    }
+  ],
+  "web.admin.requests.history.empty": [
+    {
+      "type": 0,
+      "value": "No history recorded."
+    }
+  ],
+  "web.admin.requests.history.label": [
+    {
+      "type": 0,
+      "value": "Request history"
+    }
+  ],
+  "web.admin.requests.history.loadFailed": [
+    {
+      "type": 0,
+      "value": "History could not be loaded."
+    }
+  ],
+  "web.admin.requests.history.loading": [
+    {
+      "type": 0,
+      "value": "Loading history…"
+    }
+  ],
+  "web.admin.requests.page.settingsLink": [
+    {
+      "type": 0,
+      "value": "Request settings"
+    }
+  ],
+  "web.admin.requests.page.subtitle": [
+    {
+      "type": 0,
+      "value": "Approve, decline, and follow media requests."
+    }
+  ],
+  "web.admin.requests.page.title": [
+    {
+      "type": 0,
+      "value": "Requests"
+    }
+  ],
+  "web.admin.requests.page.unavailable.detail": [
+    {
+      "type": 0,
+      "value": "Request administration could not be enabled on this server."
+    }
+  ],
+  "web.admin.requests.page.unavailable.title": [
+    {
+      "type": 0,
+      "value": "Request administration unavailable"
+    }
+  ],
+  "web.admin.requests.queue.allClear": [
+    {
+      "type": 0,
+      "value": "All clear"
+    }
+  ],
+  "web.admin.requests.queue.byRoute": [
+    {
+      "type": 0,
+      "value": "by "
+    },
+    {
+      "type": 1,
+      "value": "route"
+    }
+  ],
+  "web.admin.requests.queue.clearUserFilter": [
+    {
+      "type": 0,
+      "value": "Show requests from every account"
+    }
+  ],
+  "web.admin.requests.queue.column.actions": [
+    {
+      "type": 0,
+      "value": "Actions"
+    }
+  ],
+  "web.admin.requests.queue.column.request": [
+    {
+      "type": 0,
+      "value": "Request"
+    }
+  ],
+  "web.admin.requests.queue.column.servers": [
+    {
+      "type": 0,
+      "value": "Servers"
+    }
+  ],
+  "web.admin.requests.queue.column.state": [
+    {
+      "type": 0,
+      "value": "State"
+    }
+  ],
+  "web.admin.requests.queue.details": [
+    {
+      "type": 0,
+      "value": "Details: "
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
+  "web.admin.requests.queue.filterByUser": [
+    {
+      "type": 0,
+      "value": "Show only this account's requests"
+    }
+  ],
+  "web.admin.requests.queue.listLabel": [
+    {
+      "type": 0,
+      "value": "Requests"
+    }
+  ],
+  "web.admin.requests.queue.loadFailed.detail": [
+    {
+      "type": 0,
+      "value": "The queue could not be loaded."
+    }
+  ],
+  "web.admin.requests.queue.loadFailed.title": [
+    {
+      "type": 0,
+      "value": "Requests failed"
+    }
+  ],
+  "web.admin.requests.queue.loadMore": [
+    {
+      "type": 0,
+      "value": "Load more"
+    }
+  ],
+  "web.admin.requests.queue.loadingMore": [
+    {
+      "type": 0,
+      "value": "Loading…"
+    }
+  ],
+  "web.admin.requests.queue.media.all": [
+    {
+      "type": 0,
+      "value": "All"
+    }
+  ],
+  "web.admin.requests.queue.media.movies": [
+    {
+      "type": 0,
+      "value": "Movies"
+    }
+  ],
+  "web.admin.requests.queue.media.series": [
+    {
+      "type": 0,
+      "value": "Series"
+    }
+  ],
+  "web.admin.requests.queue.mediaTypeLabel": [
+    {
+      "type": 0,
+      "value": "Media type"
+    }
+  ],
+  "web.admin.requests.queue.moreFailed": [
+    {
+      "type": 0,
+      "value": "More requests could not be loaded."
+    }
+  ],
+  "web.admin.requests.queue.noMatches.detail": [
+    {
+      "type": 0,
+      "value": "No request in this view matches the filters."
+    }
+  ],
+  "web.admin.requests.queue.noMatches.title": [
+    {
+      "type": 0,
+      "value": "No matching requests"
+    }
+  ],
+  "web.admin.requests.queue.notSent": [
+    {
+      "type": 0,
+      "value": "Not sent to a server"
+    }
+  ],
+  "web.admin.requests.queue.refresh": [
+    {
+      "type": 0,
+      "value": "Refresh"
+    }
+  ],
+  "web.admin.requests.queue.requestedByFilter": [
+    {
+      "type": 0,
+      "value": "Requested by "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    }
+  ],
+  "web.admin.requests.queue.searchLabel": [
+    {
+      "type": 0,
+      "value": "Search requests"
+    }
+  ],
+  "web.admin.requests.queue.searchPlaceholder": [
+    {
+      "type": 0,
+      "value": "Search by title or TMDB ID"
+    }
+  ],
+  "web.admin.requests.queue.view.done": [
+    {
+      "type": 0,
+      "value": "Done"
+    }
+  ],
+  "web.admin.requests.queue.view.doneEmpty": [
+    {
+      "type": 0,
+      "value": "No request has finished yet."
+    }
+  ],
+  "web.admin.requests.queue.view.failed": [
+    {
+      "type": 0,
+      "value": "Failed"
+    }
+  ],
+  "web.admin.requests.queue.view.failedEmpty": [
+    {
+      "type": 0,
+      "value": "No request has failed."
+    }
+  ],
+  "web.admin.requests.queue.view.inProgress": [
+    {
+      "type": 0,
+      "value": "In progress"
+    }
+  ],
+  "web.admin.requests.queue.view.inProgressEmpty": [
+    {
+      "type": 0,
+      "value": "Nothing is on its way to the library."
+    }
+  ],
+  "web.admin.requests.queue.view.needsApproval": [
+    {
+      "type": 0,
+      "value": "Needs approval"
+    }
+  ],
+  "web.admin.requests.queue.view.needsApprovalEmpty": [
+    {
+      "type": 0,
+      "value": "Nothing is waiting for approval."
+    }
+  ],
+  "web.admin.requests.queue.viewsLabel": [
+    {
+      "type": 0,
+      "value": "Request views"
+    }
+  ],
+  "web.admin.requests.reason.keep": [
+    {
+      "type": 0,
+      "value": "Keep request"
+    }
+  ],
+  "web.admin.requests.reason.label": [
+    {
+      "type": 0,
+      "value": "Reason (optional)"
+    }
+  ],
+  "web.admin.requests.reason.placeholder": [
+    {
+      "type": 0,
+      "value": "e.g. duplicate of an existing request"
+    }
+  ],
+  "web.admin.requests.reasonDialog.cancel.confirm": [
+    {
+      "type": 0,
+      "value": "Cancel request"
+    }
+  ],
+  "web.admin.requests.reasonDialog.cancel.description": [
+    {
+      "type": 0,
+      "value": "\""
+    },
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": "\" will be withdrawn before anything is sent for it. Add an optional note."
+    }
+  ],
+  "web.admin.requests.reasonDialog.cancel.title": [
+    {
+      "type": 0,
+      "value": "Cancel request"
+    }
+  ],
+  "web.admin.requests.reasonDialog.close.confirm": [
+    {
+      "type": 0,
+      "value": "Close request"
+    }
+  ],
+  "web.admin.requests.reasonDialog.close.description": [
+    {
+      "type": 0,
+      "value": "\""
+    },
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": "\" failed. Closing it moves it to Done, and nothing more is sent for it. Add an optional note."
+    }
+  ],
+  "web.admin.requests.reasonDialog.close.title": [
+    {
+      "type": 0,
+      "value": "Close request"
+    }
+  ],
+  "web.admin.requests.reasonDialog.decline.confirm": [
+    {
+      "type": 0,
+      "value": "Decline"
+    }
+  ],
+  "web.admin.requests.reasonDialog.decline.description": [
+    {
+      "type": 0,
+      "value": "\""
+    },
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": "\" will be marked declined. Add an optional note for the requester."
+    }
+  ],
+  "web.admin.requests.reasonDialog.decline.title": [
+    {
+      "type": 0,
+      "value": "Decline request"
+    }
+  ],
+  "web.admin.requests.target.failed": [
+    {
+      "type": 0,
+      "value": "Failed"
+    }
+  ],
+  "web.admin.requests.target.unknownServer": [
+    {
+      "type": 0,
+      "value": "Unknown server"
+    }
+  ],
+  "web.admin.requests.toast.approveFailed": [
+    {
+      "type": 0,
+      "value": "Failed to approve request"
+    }
+  ],
+  "web.admin.requests.toast.approved": [
+    {
+      "type": 0,
+      "value": "Request approved"
+    }
+  ],
+  "web.admin.requests.toast.cancelFailed": [
+    {
+      "type": 0,
+      "value": "Failed to cancel request"
+    }
+  ],
+  "web.admin.requests.toast.cancelled": [
+    {
+      "type": 0,
+      "value": "Request cancelled"
+    }
+  ],
+  "web.admin.requests.toast.declineFailed": [
+    {
+      "type": 0,
+      "value": "Failed to decline request"
+    }
+  ],
+  "web.admin.requests.toast.declined": [
+    {
+      "type": 0,
+      "value": "Request declined"
+    }
+  ],
+  "web.admin.requests.toast.retried": [
+    {
+      "type": 0,
+      "value": "Request queued for retry"
+    }
+  ],
+  "web.admin.requests.toast.retryFailed": [
+    {
+      "type": 0,
+      "value": "Failed to retry request"
+    }
+  ],
+  "web.admin.requests.unknownAccount": [
+    {
+      "type": 0,
+      "value": "Unknown account"
+    }
+  ],
+  "web.admin.requests.userFallback": [
+    {
+      "type": 0,
+      "value": "User "
+    },
+    {
+      "type": 1,
+      "value": "id"
+    }
+  ],
+  "web.admin.requests.viaWatchlist": [
+    {
+      "type": 0,
+      "value": "via watchlist"
+    }
+  ],
   "web.admin.sessions.playback.action.message": [
     {
       "type": 0,
@@ -5213,6 +5865,12 @@
     {
       "type": 0,
       "value": "Dashboard"
+    }
+  ],
+  "web.admin.shell.nav.page.requests.label": [
+    {
+      "type": 0,
+      "value": "Requests"
     }
   ],
   "web.admin.shell.nav.page.users.label": [

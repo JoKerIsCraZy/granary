@@ -1998,13 +1998,12 @@ entry is chosen, and a controller's bumpers, which go from the chosen entry, do 
 
 For an administrator (`Account.IsAdmin`) the sidebar offers Admin above Settings, as the web's does. As Settings, the app's
 sidebar gives way to the area's own (`AdminPage`, 260 px): "← Back to App", "Admin", MONITOR with Dashboard and
-Activity (the web's "2 live" in red beside it while streams run), MANAGE with Users (the one page of the web's Users
+Activity (the web's "2 live" in red beside it while streams run), MANAGE with Requests and Users (the one page of the web's Users
 topic Granary has, with its Users, Invitations and Invite Codes tabs), and BUILD at its foot ("1715 · 13ad7a74", "dev build", "load failed"); as in Settings, the head and
-BUILD stay and the pages between them scroll in a window too short for them. Granary has these three pages only; the
-rest of the web's admin stays on the web. The pages switch inside
+BUILD stay and the pages between them scroll in a window too short for them. Request integration settings open in Silo web. The pages switch inside
 the area, not in the app's history, so Back to App leaves it in one step. Pages scroll in a centred column of at most
-1400 px, padded 40 px; cards are the surface with a hairline and 16 px corners. Nothing here changes the server except a
-stream's commands on Activity and what Users does to accounts, invitations and invite codes.
+1400 px, padded 40 px; cards are the surface with a hairline and 16 px corners. Administrators can send
+commands on Activity, decide requests and manage accounts, invitations and invite codes.
 
 - **Words**: the web's admin pages', by their keys, so they come in the language on screen: the area's sidebar, the
   Dashboard's widgets, Activity with its IP lookup and a stream's commands and answers, and the activity indicator
@@ -2056,6 +2055,12 @@ stream's commands on Activity and what Users does to accounts, invitations and i
   the web's. "No active streams" or "No streams match your filters" when nothing shows. The page's subtitle stays
   "2 active streams across 1 node": the web's summary line after it (video transcodes, the bandwidth out, remote and
   paused streams) is not taken yet.
+- **Requests** (`AdminRequestsView`, following Silo's `admin-requests/RequestQueue.tsx`) opens on Needs approval
+  when any requests await a decision. Otherwise it starts on In progress. Failed and Done have their own tabs.
+  Counts cover the whole queue. Search by title, filter by media type or select a requester to see just their requests.
+  Open a row for its history, progress and delivery targets. A pending request offers Approve and Decline. The dialog
+  for declining or cancelling accepts an optional reason. A failed delivery offers Retry or Close. A reload keeps the
+  chosen filters and reflects decisions already made by another administrator. Settings opens Silo web.
 - **Users** (`AdminUsersView` on `AdminUsersViewModel`, the web's `pages/AdminUsers.tsx`): "Users", its line, and on
   the right the web's badge "Public signups on →" (emerald outline) or "Public signups off →" (secondary), shown once the
   settings are read, Access Groups (outline, small) and + Add User (small). The badge and Access Groups open those pages

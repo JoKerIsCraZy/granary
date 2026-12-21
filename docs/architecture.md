@@ -1215,6 +1215,10 @@ SiloHttp ─▶ ClientIdentityHandler ─▶ AuthenticationHandler ─▶ Socket
 - `ShellViewModel` navigates on state changes. Pages change the session; they do not navigate after
   sign-in themselves. A start that cannot reach the server opens the remembered profile's downloads instead of Home
   (Downloads, "Offline start").
+- Admin → Requests uses `AdminRequestsApi` and an `AdminRequestsViewModel` per visit. The administrator, active
+  profile and server are fixed on entry. Each filter change cancels the last read and resets the cursor trail. The
+  queue can still load without counts or user names. A decision targets a row from the current page and disables
+  competing changes until the page is read again. A lost response triggers a read without replaying the POST.
 - Admin → Users and its Invitations tab act as the account and profile they were opened as (`AdminActor`, taken by
   `AdminActors.Of` when the list, an account's page or the tab opens; their dialogs and the sessions panel are handed the
   page's), as the web captures its admin authority. Every call of `AdminUsersApi` and `AdminInvitationsApi`, and the

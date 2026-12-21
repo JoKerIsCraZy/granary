@@ -6,6 +6,11 @@ release's section is what its update says it changes (docs/release.md).
 
 ## [Unreleased]
 
+### Added
+
+- **Admin → Requests** lets you review requests for films and series, approve them, decline with a reason,
+  or retry a failed delivery. Open a request to see its history and delivery targets.
+
 ## [0.6.5] - 2026-12-13
 
 ### Added
