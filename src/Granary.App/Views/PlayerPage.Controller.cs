@@ -185,6 +185,7 @@ public sealed partial class PlayerPage
             return;
         }
         DependencyObject scope = AddSubtitlesPanel.Visibility == Visibility.Visible ? AddSubtitlesPanel
+            : SubtitleAi.IsVisible ? AiPanel
             : ViewModel.IsAppearanceOpen ? AppearancePanel
             : this;
         bool wasTabStop = VolumeSlider.IsTabStop;
@@ -216,6 +217,10 @@ public sealed partial class PlayerPage
         if (AddSubtitlesPanel.Visibility == Visibility.Visible)
         {
             CloseAddSubtitles();
+        }
+        else if (SubtitleAi.IsVisible)
+        {
+            SubtitleAi.CloseCommand.Execute(null);
         }
         else if (ViewModel.IsAppearanceOpen)
         {

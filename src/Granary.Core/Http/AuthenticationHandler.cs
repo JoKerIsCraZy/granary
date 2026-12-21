@@ -12,8 +12,9 @@ namespace Granary.Core.Http;
 /// Puts a saved server's bearer token, and for <see cref="SiloAuth.Profile"/> requests its profile
 /// headers, on requests beneath that server's base URL, and keeps the session alive the way Android's
 /// SiloAuthPlugin does (docs/api-contract.md, 5.2): refresh shortly before expiry, refresh once on a
-/// 401 and replay the request, sign out when the server ends the session, and drop the profile when the
-/// server asks for its PIN again. Every consequence applies only to the login the request was sent with.
+/// 401 and replay the request unless it is <see cref="SiloRequestOptions.SingleAttempt"/>, sign out when the server
+/// ends the session, and drop the profile when the server asks for its PIN again. Every consequence applies only to
+/// the login the request was sent with.
 /// </summary>
 public sealed class AuthenticationHandler(
     IServerRegistry registry,
@@ -66,7 +67,7 @@ public sealed class AuthenticationHandler(
         }
         Authorize(request, session, auth);
         var response = await base.SendAsync(request, cancellationToken).ConfigureAwait(false);
-        if (response.StatusCode != HttpStatusCode.Unauthorized)
+        if (response.StatusCode != HttpStatusCode.Unauthorized || request.IsSingleAttempt())
         {
             return await AfterResponseAsync(response, server, session, auth, cancellationToken).ConfigureAwait(false);
         }

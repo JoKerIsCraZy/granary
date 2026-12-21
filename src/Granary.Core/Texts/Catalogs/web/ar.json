@@ -19723,6 +19723,12 @@
       "value": "×"
     }
   ],
+  "web.player.subtitles.processingFailed": [
+    {
+      "type": 0,
+      "value": "فشلت معالجة الترجمة"
+    }
+  ],
   "web.player.tracks.resetAudioFailed": [
     {
       "type": 0,
@@ -27299,6 +27305,12 @@
       "value": " ms"
     }
   ],
+  "web.subtitles.menu.generateWithAi": [
+    {
+      "type": 0,
+      "value": "إنشاء ترجمة باستخدام الذكاء الاصطناعي…"
+    }
+  ],
   "web.subtitles.menu.noMatch": [
     {
       "type": 0,
@@ -27391,6 +27403,222 @@
     {
       "type": 0,
       "value": "لا يسمح هذا الخادم بتغيير توقيت الترجمة."
+    }
+  ],
+  "web.subtitles.menu.translateWithAi": [
+    {
+      "type": 0,
+      "value": "الترجمة باستخدام الذكاء الاصطناعي…"
+    }
+  ],
+  "web.subtitles.quotaWindow.day": [
+    {
+      "type": 6,
+      "value": "hours",
+      "options": {
+        "zero": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " ساعة"
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "ساعة واحدة"
+            }
+          ]
+        },
+        "two": {
+          "value": [
+            {
+              "type": 0,
+              "value": "ساعتين"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " ساعات"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " ساعة"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " ساعة"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.subtitles.quotaWindow.month": [
+    {
+      "type": 6,
+      "value": "days",
+      "options": {
+        "zero": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " يوم"
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "يوم واحد"
+            }
+          ]
+        },
+        "two": {
+          "value": [
+            {
+              "type": 0,
+              "value": "يومين"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " أيام"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " يومًا"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " يوم"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.subtitles.quotaWindow.week": [
+    {
+      "type": 6,
+      "value": "days",
+      "options": {
+        "zero": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " يوم"
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "يوم واحد"
+            }
+          ]
+        },
+        "two": {
+          "value": [
+            {
+              "type": 0,
+              "value": "يومين"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " أيام"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " يومًا"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " يوم"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
     }
   ],
   "web.subtitles.search.downloadFailed": [
@@ -27733,6 +27961,538 @@
     {
       "type": 1,
       "value": "name"
+    }
+  ],
+  "web.subtitles.translate.alreadyCreated": [
+    {
+      "type": 0,
+      "value": "تم إنشاء هذه الترجمة من قبل، لذا تم اختيار المسار المحفوظ."
+    }
+  ],
+  "web.subtitles.translate.audioDefault": [
+    {
+      "type": 0,
+      "value": "افتراضي"
+    }
+  ],
+  "web.subtitles.translate.audioTrack": [
+    {
+      "type": 0,
+      "value": "المسار الصوتي"
+    }
+  ],
+  "web.subtitles.translate.audioTrackNumber": [
+    {
+      "type": 0,
+      "value": "المسار "
+    },
+    {
+      "type": 1,
+      "value": "number"
+    }
+  ],
+  "web.subtitles.translate.duplicate": [
+    {
+      "type": 1,
+      "value": "label"
+    },
+    {
+      "type": 0,
+      "value": " ("
+    },
+    {
+      "type": 1,
+      "value": "count"
+    },
+    {
+      "type": 0,
+      "value": ")"
+    }
+  ],
+  "web.subtitles.translate.forced": [
+    {
+      "type": 0,
+      "value": "إجبارية"
+    }
+  ],
+  "web.subtitles.translate.fromAudio": [
+    {
+      "type": 0,
+      "value": "من الصوت"
+    }
+  ],
+  "web.subtitles.translate.fromSubtitles": [
+    {
+      "type": 0,
+      "value": "من الترجمة"
+    }
+  ],
+  "web.subtitles.translate.generate": [
+    {
+      "type": 0,
+      "value": "إنشاء"
+    }
+  ],
+  "web.subtitles.translate.generationFailed": [
+    {
+      "type": 0,
+      "value": "تعذّر بدء إنشاء الترجمة."
+    }
+  ],
+  "web.subtitles.translate.invalidJob": [
+    {
+      "type": 0,
+      "value": "أعادت معالجة الترجمة عملية غير صالحة."
+    }
+  ],
+  "web.subtitles.translate.noteAudio": [
+    {
+      "type": 0,
+      "value": "يتم نسخ الصوت على الخادم، وتستغرق الملفات الأطول بعض الوقت. يُحفظ المسار المكتمل للجميع."
+    }
+  ],
+  "web.subtitles.translate.noteAudioTranslate": [
+    {
+      "type": 0,
+      "value": "يتم نسخ الصوت على الخادم (وترجمته إذا اختلفت اللغة)، وتستغرق الملفات الأطول بعض الوقت. يُحفظ المسار المكتمل للجميع."
+    }
+  ],
+  "web.subtitles.translate.quotaExhausted": [
+    {
+      "type": 6,
+      "value": "limit",
+      "options": {
+        "zero": {
+          "value": [
+            {
+              "type": 0,
+              "value": "استخدمت حصتك كاملة البالغة "
+            },
+            {
+              "type": 1,
+              "value": "limit_text"
+            },
+            {
+              "type": 0,
+              "value": " عملية نسخ صوتي خلال آخر "
+            },
+            {
+              "type": 1,
+              "value": "period"
+            },
+            {
+              "type": 0,
+              "value": ". حاول مرة أخرى لاحقًا."
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "استخدمت حصتك كاملة البالغة "
+            },
+            {
+              "type": 1,
+              "value": "limit_text"
+            },
+            {
+              "type": 0,
+              "value": " عملية نسخ صوتي خلال آخر "
+            },
+            {
+              "type": 1,
+              "value": "period"
+            },
+            {
+              "type": 0,
+              "value": ". حاول مرة أخرى لاحقًا."
+            }
+          ]
+        },
+        "two": {
+          "value": [
+            {
+              "type": 0,
+              "value": "استخدمت حصتك كاملة البالغة عمليتي نسخ صوتي خلال آخر "
+            },
+            {
+              "type": 1,
+              "value": "period"
+            },
+            {
+              "type": 0,
+              "value": ". حاول مرة أخرى لاحقًا."
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 0,
+              "value": "استخدمت حصتك كاملة البالغة "
+            },
+            {
+              "type": 1,
+              "value": "limit_text"
+            },
+            {
+              "type": 0,
+              "value": " عمليات نسخ صوتي خلال آخر "
+            },
+            {
+              "type": 1,
+              "value": "period"
+            },
+            {
+              "type": 0,
+              "value": ". حاول مرة أخرى لاحقًا."
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "استخدمت حصتك كاملة البالغة "
+            },
+            {
+              "type": 1,
+              "value": "limit_text"
+            },
+            {
+              "type": 0,
+              "value": " عملية نسخ صوتي خلال آخر "
+            },
+            {
+              "type": 1,
+              "value": "period"
+            },
+            {
+              "type": 0,
+              "value": ". حاول مرة أخرى لاحقًا."
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "استخدمت حصتك كاملة البالغة "
+            },
+            {
+              "type": 1,
+              "value": "limit_text"
+            },
+            {
+              "type": 0,
+              "value": " عملية نسخ صوتي خلال آخر "
+            },
+            {
+              "type": 1,
+              "value": "period"
+            },
+            {
+              "type": 0,
+              "value": ". حاول مرة أخرى لاحقًا."
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.subtitles.translate.quotaRemaining": [
+    {
+      "type": 6,
+      "value": "limit",
+      "options": {
+        "zero": {
+          "value": [
+            {
+              "type": 0,
+              "value": "تبقّى لك "
+            },
+            {
+              "type": 1,
+              "value": "remaining"
+            },
+            {
+              "type": 0,
+              "value": " من أصل "
+            },
+            {
+              "type": 1,
+              "value": "limit_text"
+            },
+            {
+              "type": 0,
+              "value": " عملية نسخ صوتي خلال آخر "
+            },
+            {
+              "type": 1,
+              "value": "period"
+            },
+            {
+              "type": 0,
+              "value": "."
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "تبقّى لك "
+            },
+            {
+              "type": 1,
+              "value": "remaining"
+            },
+            {
+              "type": 0,
+              "value": " من أصل "
+            },
+            {
+              "type": 1,
+              "value": "limit_text"
+            },
+            {
+              "type": 0,
+              "value": " عملية نسخ صوتي خلال آخر "
+            },
+            {
+              "type": 1,
+              "value": "period"
+            },
+            {
+              "type": 0,
+              "value": "."
+            }
+          ]
+        },
+        "two": {
+          "value": [
+            {
+              "type": 0,
+              "value": "تبقّى لك "
+            },
+            {
+              "type": 1,
+              "value": "remaining"
+            },
+            {
+              "type": 0,
+              "value": " من أصل عمليتي نسخ صوتي خلال آخر "
+            },
+            {
+              "type": 1,
+              "value": "period"
+            },
+            {
+              "type": 0,
+              "value": "."
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 0,
+              "value": "تبقّى لك "
+            },
+            {
+              "type": 1,
+              "value": "remaining"
+            },
+            {
+              "type": 0,
+              "value": " من أصل "
+            },
+            {
+              "type": 1,
+              "value": "limit_text"
+            },
+            {
+              "type": 0,
+              "value": " عمليات نسخ صوتي خلال آخر "
+            },
+            {
+              "type": 1,
+              "value": "period"
+            },
+            {
+              "type": 0,
+              "value": "."
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "تبقّى لك "
+            },
+            {
+              "type": 1,
+              "value": "remaining"
+            },
+            {
+              "type": 0,
+              "value": " من أصل "
+            },
+            {
+              "type": 1,
+              "value": "limit_text"
+            },
+            {
+              "type": 0,
+              "value": " عملية نسخ صوتي خلال آخر "
+            },
+            {
+              "type": 1,
+              "value": "period"
+            },
+            {
+              "type": 0,
+              "value": "."
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "تبقّى لك "
+            },
+            {
+              "type": 1,
+              "value": "remaining"
+            },
+            {
+              "type": 0,
+              "value": " من أصل "
+            },
+            {
+              "type": 1,
+              "value": "limit_text"
+            },
+            {
+              "type": 0,
+              "value": " عملية نسخ صوتي خلال آخر "
+            },
+            {
+              "type": 1,
+              "value": "period"
+            },
+            {
+              "type": 0,
+              "value": "."
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.subtitles.translate.sdh": [
+    {
+      "type": 0,
+      "value": "SDH"
+    }
+  ],
+  "web.subtitles.translate.source.downloaded": [
+    {
+      "type": 0,
+      "value": "تم تنزيلها"
+    }
+  ],
+  "web.subtitles.translate.source.embedded": [
+    {
+      "type": 0,
+      "value": "مضمّنة"
+    }
+  ],
+  "web.subtitles.translate.source.external": [
+    {
+      "type": 0,
+      "value": "خارجية"
+    }
+  ],
+  "web.subtitles.translate.spokenLanguageOnly": [
+    {
+      "type": 0,
+      "value": "تُكتب الترجمة بلغة الكلام المنطوق. الترجمة بالذكاء الاصطناعي معطّلة على هذا الخادم."
+    }
+  ],
+  "web.subtitles.translate.starting": [
+    {
+      "type": 0,
+      "value": "جارٍ البدء…"
+    }
+  ],
+  "web.subtitles.translate.subtitleLanguage": [
+    {
+      "type": 0,
+      "value": "لغة الترجمة"
+    }
+  ],
+  "web.subtitles.translate.titleGenerate": [
+    {
+      "type": 0,
+      "value": "إنشاء ترجمة بالذكاء الاصطناعي"
+    }
+  ],
+  "web.subtitles.translate.titleTranslate": [
+    {
+      "type": 0,
+      "value": "ترجمة الترجمات بالذكاء الاصطناعي"
+    }
+  ],
+  "web.subtitles.translate.trackNumbered": [
+    {
+      "type": 1,
+      "value": "label"
+    },
+    {
+      "type": 0,
+      "value": " · المسار "
+    },
+    {
+      "type": 1,
+      "value": "number"
+    }
+  ],
+  "web.subtitles.translate.translate": [
+    {
+      "type": 0,
+      "value": "ترجمة"
+    }
+  ],
+  "web.subtitles.translate.translateFrom": [
+    {
+      "type": 0,
+      "value": "الترجمة من"
+    }
+  ],
+  "web.subtitles.translate.translateTo": [
+    {
+      "type": 0,
+      "value": "الترجمة إلى"
+    }
+  ],
+  "web.subtitles.translate.translationFailed": [
+    {
+      "type": 0,
+      "value": "تعذّر بدء الترجمة."
+    }
+  ],
+  "web.subtitles.translate.underway": [
+    {
+      "type": 0,
+      "value": "عملية الترجمة قيد التنفيذ. سيظهر المسار عندما يصبح جاهزًا."
     }
   ],
   "web.subtitles.upload.detectFailed": [

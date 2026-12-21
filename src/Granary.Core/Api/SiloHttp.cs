@@ -124,6 +124,22 @@ public sealed class SiloHttp(HttpClient http)
         await EnsureSuccessAsync(response, cancellationToken).ConfigureAwait(false);
     }
 
+    /// <summary>Submits a job once as this account and profile. Its receipt must be a 202, and the handlers may not replay it.</summary>
+    internal async Task<TResponse> SubmitOnceAsync<TRequest, TResponse>(Uri server, string path, string accountId, string profileId,
+        TRequest body, JsonTypeInfo<TRequest> requestType, JsonTypeInfo<TResponse> responseType, CancellationToken cancellationToken)
+    {
+        using var request = CreateAsAccountProfile(HttpMethod.Post, server, path, profileId, accountId);
+        request.Options.Set(SiloRequestOptions.SingleAttempt, true);
+        request.Content = JsonContent.Create(body, requestType);
+        using var response = await http.SendAsync(request, cancellationToken).ConfigureAwait(false);
+        await EnsureSuccessAsync(response, cancellationToken).ConfigureAwait(false);
+        if (response.StatusCode != System.Net.HttpStatusCode.Accepted)
+        {
+            throw new HttpRequestException(HttpRequestError.InvalidResponse, "The server did not acknowledge the job.");
+        }
+        return await ReadAsync(response, responseType, cancellationToken).ConfigureAwait(false);
+    }
+
     /// <summary>As the bodiless 204 <c>SendAsProfileAsync</c>, bound to account <paramref name="accountId"/> as well.</summary>
     public async Task SendAsAccountProfileAsync(HttpMethod method, Uri server, string path, string accountId, string profileId,
         CancellationToken cancellationToken)

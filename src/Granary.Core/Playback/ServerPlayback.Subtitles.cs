@@ -30,7 +30,7 @@ public sealed partial class ServerPlayback
     private const string StoredIdParameter = "downloaded_subtitle_id";
 
     // A subtitle the viewer added until a plan lists it, and whether a plan was asked for since.
-    private string? _addedSubtitle;
+    private (string? SessionId, string? FileId, string Id)? _addedSubtitle;
     private bool _addedSubtitleAsked;
     private const string SubtitleDelayKey = "player.subtitle_sync_ms";
 
@@ -127,8 +127,10 @@ public sealed partial class ServerPlayback
         {
             return;
         }
-        _addedSubtitle = storedSubtitleId;
+        _addedSubtitle = (SessionId, PlayingFileId, storedSubtitleId);
         _addedSubtitleAsked = false;
+        // Silo may reuse a translation that is already in this inventory.
+        TakeAddedSubtitle(_plan!);
         AskForAddedSubtitle();
     }
 
@@ -147,7 +149,7 @@ public sealed partial class ServerPlayback
 
     private async Task RefreshSubtitlesAsync()
     {
-        string? asked = _addedSubtitle;
+        var asked = _addedSubtitle;
         ResetPlanChain();
         double position = SourcePosition;
         _logger.LogInformation("Asking for a plan that lists the added subtitle at {Position:F1} s", position);
@@ -177,7 +179,16 @@ public sealed partial class ServerPlayback
     // A plan that lists the added subtitle shows it, as the viewer's pick: Android selects a new download at once.
     private void TakeAddedSubtitle(PlaybackPlan plan)
     {
-        if (_addedSubtitle is not { } id || plan.Subtitle.Inventory.FirstOrDefault(i => IsStored(i, id)) is not { } item)
+        if (_addedSubtitle is not { } added)
+        {
+            return;
+        }
+        if (added.SessionId != SessionId || added.FileId != PlayingFileId)
+        {
+            _addedSubtitle = null;
+            return;
+        }
+        if (plan.Subtitle.Inventory.FirstOrDefault(i => IsStored(i, added.Id)) is not { } item)
         {
             return;
         }
@@ -187,6 +198,10 @@ public sealed partial class ServerPlayback
 
     private static bool IsStored(SubtitleInventoryItem item, string storedId)
     {
+        if (item.StoredSubtitleId is > 0 and { } id)
+        {
+            return id.ToString(CultureInfo.InvariantCulture) == storedId;
+        }
         if (item.SyncKey is { Length: > 0 } key)
         {
             return key == StoredSyncKeyPrefix + storedId;

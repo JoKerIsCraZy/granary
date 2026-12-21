@@ -2339,7 +2339,7 @@ for the window that the app, the player and a trailer share; `AppWindow`'s full-
 `Views/PlayerPage` on `PlayerViewModel`, drawn as the server's web player (`web/src/player`, measured below).
 
 - **Words**: the web player's, by its keys, so they come in the language on screen: the buttons and their menus, the
-  subtitle menu with its timing and sync notices, Add Subtitles, Subtitle appearance, the marker editor, the playback
+  subtitle menu with its timing and sync notices, Add Subtitles, AI subtitles, Subtitle appearance, the marker editor, the playback
   info, the skip pills, the Up Next card and the Playing Next screen, the sleep timer, the Watch Party panel, the
   server's notices and the minimized bar ("Return to player", "Stop playback", as the web's player bar). A heading the
   web writes in mixed case and shows in capitals is put in capitals by the language's rules ("AUDIO", "UP NEXT IN 34S").
@@ -2363,7 +2363,7 @@ for the window that the app, the player and a trailer share; `AppWindow`'s full-
   the server answers), the skip pills, the audio and subtitle menus (the subtitle files
   kept with the download, then the tracks inside the file), the speed, both delays, the sleep timer and the next episode
   are as for a stream. What needs the server's own stream is not there: the settings gear has no Quality and no Version
-  rows, the subtitle menu has no Add Subtitles, there is no Edit markers button and no subtitle sync. The seek bar's
+  rows, the subtitle menu has no Add Subtitles or AI subtitles, there is no Edit markers button and no subtitle sync. The seek bar's
   bubble shows the picture as for a stream while the server answers and the file the download was made from has
   previews; without the server it shows the time and chapter only. The playback info says "Play method: Offline file" (the Apple app's stats' word) and "Protocol:
   file" under Player, has no Playback Stream Info, and shows the file under Current Source File as the download's
@@ -2506,7 +2506,7 @@ for the window that the app, the player and a trailer share; `AppWindow`'s full-
   up to 10 s either way; disabled while no subtitle shows), the value ("+300 ms") and Reset: subtitles move at once,
   and the profile's `player.subtitle_sync_ms` is saved once the nudges settle for 600 ms, as the web's, or at the
   stop; a value this device kept for itself is cleared, so the profile's counts, as the web does. Under a line
-  "Add Subtitles…" and "Appearance…" (palette glyph), white 70 %.
+  "Add Subtitles…", the AI action where available and "Appearance…" (palette glyph), white 70 %.
   Subtitle sync (`SubtitleSyncTracker`, `SubtitleTimingPanel`, the web's `TimingControls`; api-contract 9.8), where the
   server offers it: a stored or external track's row gets its timing as a third line (12 px, white 50 %): "Syncing… 40%",
   "Synced −3.0 s", "Timing adjusted +1.0 s · 25→23.976 fps", "Already in sync", "Doesn't match this video", "Sync
@@ -2546,6 +2546,19 @@ for the window that the app, the player and a trailer share; `AppWindow`'s full-
   otherwise, Norwegian for Bokmål and Nynorsk, else English) for each title, until the viewer picks one, which stays
   while the page plays; the upload starts on the search's language each time, as the web's form. A stored subtitle closes
   the dialog and shows as the viewer's pick once a new plan lists it; the stream reloads where the viewer is.
+- **AI subtitles** (`SubtitleAiPanel`, the web's `SubtitleTranslateModal`, Android's `AiTranslateSheet`,
+  api-contract 9.9). "Translate with AI…" shows for supported text subtitles, "Generate subtitles with AI…"
+  when only audio is available. The card (440 px, neutral 900, radius 8 on black 80 %) offers "From subtitles"
+  and "From audio" when Silo supports both and the file has both. Choose embedded text or an external or
+  downloaded SRT or WebVTT subtitle, or an audio track (the one playing first). The target starts on the
+  profile's subtitle language where listed, else English. Matching the audio's language transcribes it.
+  With transcription alone there is no language picker. The transcription allowance shows under the audio
+  choices and turns amber when used up. While Silo works, the card and menu row show progress. Tab stays in
+  the card. Esc, Back, ✕ or a click beside it closes it and leaves the job running. Cancel asks Silo to stop.
+  The mini view and docked bar hide the card and take back the keys and controller. The card regains focus
+  with its choices intact on returning to the full player, unless the job finished while it was hidden.
+  Errors show in red or as a notice when the card is closed. Playback continues until the finished track
+  shows as the viewer's pick, with a stream reload at the current position if needed.
 - **Subtitle appearance** (`SubtitleAppearancePanel`, the web's `SubtitleAppearancePanelView`): a 640 px glass card
   (`#111114` at 95 %, radius 16, white 10 % edge) on black 70 %; "CAPTIONS" over "Subtitle appearance" and a round
   ✕; a 112 px preview strip ("The quick brown fox / jumps over the lazy dog." at the web player's cue sizes); BRIGHTNESS
@@ -2866,7 +2879,7 @@ for the window that the app, the player and a trailer share; `AppWindow`'s full-
   with the controls, which hides with them) or the marker editor is
   open; focus moves to the page, so the controls hide by themselves again after the next key. Esc keeps the web's
   keys. A held OK does not press the button it lands on. Space wins over a
-  focused button, but for the Skip Intro back with the controls, which it presses (see "Skip pill"); arrows go to a focused slider first, Ctrl+Left and Ctrl+Right do not. Nothing applies while a text field, an open menu or the Add Subtitles or appearance panel has focus
+  focused button, but for the Skip Intro back with the controls, which it presses (see "Skip pill"); arrows go to a focused slider first, Ctrl+Left and Ctrl+Right do not. Nothing applies while a text field, an open menu or a subtitle panel has focus
   (Esc, Backspace and the remote's Back close the panel, focus back on Subtitles), or with Ctrl, Alt, Shift or Windows
   held, but for Ctrl+Left and Ctrl+Right (Ctrl alone). The keys are handled on the page, not as keyboard
   accelerators, so no accelerator tooltip appears; the buttons announce them through
@@ -2904,8 +2917,8 @@ apps decide how the player behaves (track choice, switching, saving picks); the 
   48.000 Hz" (11 px, white 55 %).
 - **Captions** (420 px): "Off" first; a row per subtitle with its language, chips on the right for format and
   source ("SRT", "EMBEDDED" / "EXTERNAL", 10 px, white 50 % on white 10 %), and a second line for SDH or the
-  file name and "Synced +8.7 s". Then a DELAY row (− 0 ms + and Reset, 12 px), "Add Subtitles…" and
-  "Appearance…".
+  file name and "Synced +8.7 s". Then a DELAY row (− 0 ms + and Reset, 12 px), "Add Subtitles…", the AI
+  action where available and "Appearance…".
 - **Settings**: SPEED with a value ("1x") and a slider from 0.5x to 3x with ticks; QUALITY with "Auto" (a filled
   check) and the plan's qualities, the bitrate right-aligned and muted ("1080p Medium 6 Mbps" … "360p 300 kbps").
 

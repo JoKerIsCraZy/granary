@@ -512,11 +512,28 @@
                                                 <TextBlock Text="{x:Bind ViewModel.SubtitleTiming.ErrorText, Mode=OneWay}" FontSize="12" Foreground="#FFFCA5A5" TextWrapping="Wrap"
                                                            Visibility="{x:Bind ViewModel.SubtitleTiming.HasError, Mode=OneWay}" AutomationProperties.LiveSetting="Assertive" />
                                             </StackPanel>
-                                            <!-- The web's footer: add a file or search for one, and the look. -->
+                                            <!-- The web's footer: add subtitles, translate or generate them, and the look. -->
                                             <StackPanel Padding="0,4" BorderBrush="#1AFFFFFF" BorderThickness="0,1,0,0">
                                                 <Button x:Name="AddSubtitlesButton" Style="{StaticResource SiloPlayerMenuItemStyle}" Foreground="#B3FFFFFF"
                                                         Click="OnAddSubtitlesClick" AutomationProperties.Name="{x:Bind t:AppText.Get('web.subtitles.menu.addSubtitles')}">
                                                     <TextBlock Text="{x:Bind t:AppText.Get('web.subtitles.menu.addSubtitles')}" FontSize="14" />
+                                                </Button>
+                                                <Button Style="{StaticResource SiloPlayerMenuItemStyle}" Foreground="#B3FFFFFF" Click="OnSubtitleAiClick"
+                                                        Visibility="{x:Bind SubtitleAi.IsAvailable, Mode=OneWay}"
+                                                        AutomationProperties.Name="{x:Bind SubtitleAi.MenuLabel, Mode=OneWay}"
+                                                        AutomationProperties.ItemStatus="{x:Bind SubtitleAi.StatusText, Mode=OneWay}">
+                                                    <Grid ColumnSpacing="8">
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="Auto" />
+                                                            <ColumnDefinition Width="*" />
+                                                        </Grid.ColumnDefinitions>
+                                                        <FontIcon Glyph="&#xF2B7;" FontSize="13" Foreground="#80FFFFFF" />
+                                                        <StackPanel Grid.Column="1">
+                                                            <TextBlock Text="{x:Bind SubtitleAi.MenuLabel, Mode=OneWay}" FontSize="14" TextWrapping="Wrap" />
+                                                            <TextBlock Text="{x:Bind SubtitleAi.StatusText, Mode=OneWay}" FontSize="12" Foreground="#99FFFFFF"
+                                                                       Visibility="{x:Bind Shows(SubtitleAi.StatusText), Mode=OneWay}" TextTrimming="CharacterEllipsis" />
+                                                        </StackPanel>
+                                                    </Grid>
                                                 </Button>
                                                 <Button x:Name="AppearanceButton" Style="{StaticResource SiloPlayerMenuItemStyle}" Foreground="#B3FFFFFF"
                                                         Click="OnAppearanceClick" AutomationProperties.Name="{x:Bind t:AppText.Get('web.subtitles.menu.appearance')}">
@@ -1173,8 +1190,9 @@
                                      IsWarning="{x:Bind ViewModel.IsNoticeWarning, Mode=OneWay}"
                                      Visibility="{x:Bind ShowsInWindow(ViewModel.HasNotice, IsCompact), Mode=OneWay}" />
 
-        <!-- Add Subtitles and Subtitle appearance: over everything, as the web's dialogs (PlayerPage.Subtitles.cs). -->
+        <!-- The subtitle dialogs over everything, as on the web (PlayerPage.Subtitles.cs). -->
         <controls:AddSubtitlesPanel x:Name="AddSubtitlesPanel" Canvas.ZIndex="5" Visibility="Collapsed" />
+        <controls:SubtitleAiPanel x:Name="AiPanel" Canvas.ZIndex="5" Visibility="{x:Bind SubtitleAi.IsVisible, Mode=OneWay}" />
         <controls:SubtitleAppearancePanel x:Name="AppearancePanel" Canvas.ZIndex="5"
                                           Visibility="{x:Bind ShowsInWindow(ViewModel.IsAppearanceOpen, IsCompact), Mode=OneWay}" />
 

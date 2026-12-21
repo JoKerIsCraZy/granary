@@ -2469,6 +2469,10 @@ web.player.speed.heading
 # src/Granary.Core/ViewModels/Player/PlayerSettingsOptions.cs.
 web.player.speed.rate
 
+# The AI subtitle dialog and its progress, here and under web.subtitles (the web's SubtitleTranslateModal and
+# subtitleTranslateRequest.ts): SubtitleAiPanel, SubtitleAiSource and SubtitleAiViewModel in the player.
+web.player.subtitles.processingFailed
+
 # More of a title's page's words, as above under web.common.toast.subtitles.resetPreferenceFailed.
 web.player.tracks.resetAudioFailed
 web.player.tracks.saveAudioFailed
@@ -3358,6 +3362,7 @@ web.subtitles.menu.delay
 web.subtitles.menu.delayEarlier
 web.subtitles.menu.delayLater
 web.subtitles.menu.delayValue
+web.subtitles.menu.generateWithAi
 web.subtitles.menu.noMatch
 web.subtitles.menu.off
 web.subtitles.menu.resetDelay
@@ -3373,6 +3378,10 @@ web.subtitles.menu.syncedResult
 web.subtitles.menu.syncing
 web.subtitles.menu.timing
 web.subtitles.menu.timingForbidden
+web.subtitles.menu.translateWithAi
+web.subtitles.quotaWindow.day
+web.subtitles.quotaWindow.month
+web.subtitles.quotaWindow.week
 web.subtitles.search.downloadFailed
 web.subtitles.search.downloading
 web.subtitles.search.downloads
@@ -3418,6 +3427,36 @@ web.subtitles.syncNotice.trackFailed
 web.subtitles.syncNotice.trackNoMatch
 web.subtitles.syncNotice.trackSynced
 web.subtitles.syncNotice.trackSyncing
+web.subtitles.translate.alreadyCreated
+web.subtitles.translate.audioDefault
+web.subtitles.translate.audioTrack
+web.subtitles.translate.audioTrackNumber
+web.subtitles.translate.duplicate
+web.subtitles.translate.forced
+web.subtitles.translate.fromAudio
+web.subtitles.translate.fromSubtitles
+web.subtitles.translate.generate
+web.subtitles.translate.generationFailed
+web.subtitles.translate.invalidJob
+web.subtitles.translate.noteAudio
+web.subtitles.translate.noteAudioTranslate
+web.subtitles.translate.quotaExhausted
+web.subtitles.translate.quotaRemaining
+web.subtitles.translate.sdh
+web.subtitles.translate.source.downloaded
+web.subtitles.translate.source.embedded
+web.subtitles.translate.source.external
+web.subtitles.translate.spokenLanguageOnly
+web.subtitles.translate.starting
+web.subtitles.translate.subtitleLanguage
+web.subtitles.translate.titleGenerate
+web.subtitles.translate.titleTranslate
+web.subtitles.translate.trackNumbered
+web.subtitles.translate.translate
+web.subtitles.translate.translateFrom
+web.subtitles.translate.translateTo
+web.subtitles.translate.translationFailed
+web.subtitles.translate.underway
 web.subtitles.upload.detectFailed
 web.subtitles.upload.detected
 web.subtitles.upload.detecting

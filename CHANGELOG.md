@@ -6,6 +6,12 @@ release's section is what its update says it changes (docs/release.md).
 
 ## [Unreleased]
 
+### Added
+
+- **AI subtitles** in the player's subtitle menu, where your Silo server offers them. Translate a subtitle or generate
+  one from audio in the spoken language or another language. Keep watching while Silo works, then the new subtitle
+  shows on the video.
+
 ## [0.6.5] - 2026-12-13
 
 ### Added

@@ -20,6 +20,12 @@ public static class SiloRequestOptions
     /// <summary>The server base URL the request was built under. Handlers send credentials only beneath it.</summary>
     public static readonly HttpRequestOptionsKey<Uri> Server = new("granary.server");
 
+    /// <summary>A request that may incur a charge. Neither a refresh on 401 nor a failed local route may replay it.</summary>
+    public static readonly HttpRequestOptionsKey<bool> SingleAttempt = new("granary.single-attempt");
+
+    internal static bool IsSingleAttempt(this HttpRequestMessage request) =>
+        request.Options.TryGetValue(SingleAttempt, out bool once) && once;
+
     /// <summary>The request must go to the saved address itself, never over a local route (the key it vouches for).</summary>
     public static readonly HttpRequestOptionsKey<bool> SavedAddressOnly = new("granary.saved-address-only");
 

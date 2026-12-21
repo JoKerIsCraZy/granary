@@ -891,13 +891,19 @@ A title plays through one `ServerPlayback` (Granary.Core) per start of the playe
   and it is saved to `/api/v2/subtitle-prefs` (never with `show_forced_subtitles`, which would pin the profile's
   forced setting on the series). A sidecar that arrives after another load or pick is not shown, and a new load
   closes the sidecar routes of the one before.
-- **Added subtitles**: Add Subtitles stores one through `SubtitlesApi` (`/api/v2/subtitles/search`, `download`,
-  `upload` as a form, `detect-language`, `providers/status`, all with the profile's headers). There is no refresh
-  operation, so `ShowAddedSubtitle` replans with `track_change` for the tracks that play, as the web re-reads the
-  inventory; the new plan reloads the stream where the viewer is, and the stored subtitle (its `sync_key`
-  `stored-{id}`, an older server's `downloaded_subtitle_id` in the URL) is picked as the viewer's, as Android selects
-  a download. A replan already on its way may list it; if it does not, one more is asked for after it, then it is
-  given up.
+- **Added subtitles**. Add Subtitles stores one through `SubtitlesApi` (`/api/v2/subtitles/search`, `download`,
+  `upload` as a form, `detect-language`, `providers/status`, all with the profile's headers). For a download,
+  upload or finished AI job, `ShowAddedSubtitle` picks the stored track as Android does. It matches
+  `stored_subtitle_id`, falling back to `sync_key` (`stored-{id}`) or an older server's `downloaded_subtitle_id`
+  in the URL. A reused translation may already be listed. Otherwise it replans with `track_change` to refresh
+  the inventory, reloading the stream where the viewer is. A plan already on its way may list it too. If it
+  does not, one more is asked for after it. Another session or file drops the pick.
+- **AI subtitles**. `SubtitleAiViewModel` follows a server playback while the subtitle menu is available.
+  It reads capabilities once per file and session, and the viewer's quota on opening the dialog. Closing the
+  dialog leaves the job running. As on Android the player follows its saved job, polling every 1.5 s with
+  backoff on read failures. The viewer can retry the read after repeated failures or ask Silo to cancel.
+  Changing the account, profile, server, playback session or file stops the reads and drops late replies.
+  The app's `SubtitleAiApi` guards against repeating a create that might have succeeded (api-contract 9.9).
 - **Marker edits** (`marker_edit`): `AccountPermissions` offers the button as Silo's web does (the permission, or
   an admin acting on the primary profile, read from the profile list once per page). Save sends only the kinds that
   changed to `PUT /api/v2/markers/files/{file_id}` (`MarkersApi`; a cleared kind as null, so a scanned marker is not
@@ -1182,7 +1188,8 @@ SiloHttp ─▶ ClientIdentityHandler ─▶ AuthenticationHandler ─▶ Socket
   `ICredentialStore` in the secret store. It refreshes a minute before expiry, refreshes once on a `401`
   and replays the request, signs out on `session_expired` or a rejected refresh, passes a refresh `503`
   (with `Retry-After`) to the caller instead of the `401`, and clears the profile on
-  `profile_verification_required`.
+  `profile_verification_required`. For a `SingleAttempt` request, such as creating an AI subtitle job,
+  a 401 goes straight back to the caller. A dropped local route also leaves that request for the caller.
 - A household write can go out as a profile that does not act (`ManagingProfile.Lent`, docs/api-contract.md 6.7): the
   picker's Add profile creates as the primary profile without picking it. Such a request is `SiloAuth.Account` with the
   lent profile in its options; the handler sends that profile's id and proof in place of the session's, and a refusal
@@ -2517,7 +2524,7 @@ while the server answers.
   volume, full screen kept for the next title, Windows' media controls, the taskbar's buttons and the Discord status. It
   loads the media file straight into the engine (`MediaSource.Local`, no proxy route, no headers) and opens no playback
   session, online or not, as both apps: the server's Activity page does not list it, and there is no quality, no other
-  version, no subtitle sync, no Add Subtitles and no marker editing (`PlayingFileId` is null, which hides the last two).
+  version, no subtitle sync, no Add Subtitles, no AI subtitles and no marker editing (`PlayingFileId` is null).
   `SessionId` is null. Seek-bar previews come from the set kept with the download, else from the server while it
   answers (see "Seek-bar previews"); pictures taken from the file itself, as the Apple app does, are not done: decoding
   stills costs CPU while the title plays (#169).

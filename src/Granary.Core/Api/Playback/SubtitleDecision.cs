@@ -69,6 +69,10 @@ public sealed record SubtitleInventoryItem
 
     /// <summary>Names an external or downloaded track to the subtitle sync operations.</summary>
     public string? SyncKey { get; init; }
+
+    /// <summary>Stable across reordering. The playback plan uses a number here, the subtitles API a string.</summary>
+    [JsonNumberHandling(JsonNumberHandling.AllowReadingFromString)]
+    public long? StoredSubtitleId { get; init; }
 }
 
 /// <summary>A sidecar subtitle file.</summary>
