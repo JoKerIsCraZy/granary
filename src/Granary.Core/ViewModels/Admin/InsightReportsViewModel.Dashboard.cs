@@ -28,13 +28,13 @@ public sealed partial class InsightReportsViewModel
         }
     }
 
-    private async Task LoadLayoutAsync()
+    private async Task LoadLayoutAsync(CancellationToken cancellationToken = default)
     {
         if (!Active || _actor is not { } actor || _page is null || _savingLayout)
         {
             return;
         }
-        var token = _page.Token;
+        var token = cancellationToken.CanBeCanceled ? cancellationToken : _page.Token;
         int read = ++_layoutRead;
         _layout = null;
         try
@@ -93,16 +93,17 @@ public sealed partial class InsightReportsViewModel
 
     // The native dashboard already has its two leaderboards. Read only extra Insights cards. The pinned
     // window applies to the whole server and charts sharing a window also share a single report.
-    public async Task<InsightSection[]> DashboardAsync()
+    public async Task<InsightSection[]> DashboardAsync(bool refresh = false, CancellationToken cancellationToken = default)
     {
         if (_page is null || !Active || _actor is not { } actor)
         {
             return [];
         }
-        var token = _page.Token;
+        using var read = CancellationTokenSource.CreateLinkedTokenSource(_page.Token, cancellationToken);
+        var token = read.Token;
         try
         {
-            await LoadLayoutAsync();
+            await LoadLayoutAsync(token);
         }
         catch (Exception ex) when (AdminFailures.IsExpected(ex))
         {
@@ -146,8 +147,8 @@ public sealed partial class InsightReportsViewModel
                 try
                 {
                     report = library
-                        ? InsightPresentation.Library(await api.LibraryAsync(actor, filters.Query(false), token), time.LocalTimeZone)
-                        : InsightPresentation.Playback(await api.PlaybackAsync(actor, filters.Query(false), token), time.LocalTimeZone, filters);
+                        ? InsightPresentation.Library(await api.LibraryAsync(actor, filters.Query(refresh), token), time.LocalTimeZone)
+                        : InsightPresentation.Playback(await api.PlaybackAsync(actor, filters.Query(refresh), token), time.LocalTimeZone, filters);
                 }
                 catch (Exception ex) when (AdminFailures.IsExpected(ex) || token.IsCancellationRequested)
                 {

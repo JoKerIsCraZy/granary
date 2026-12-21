@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using Granary.App.Controls;
 using Granary.Core.Texts;
 using Granary.Core.ViewModels;
@@ -32,15 +33,12 @@ public sealed partial class AdminDashboardView : UserControl
     private static Color Destructive => ThemeColor("SiloDestructiveColor");
 
     private readonly DispatcherQueueTimer _clock;
-    private readonly InsightReportsViewModel _insights = App.Services.GetRequiredService<InsightReportsViewModel>();
-    private int _visit;
-    private bool _readingPins;
-    private int _pinTicks;
 
     public AdminDashboardView()
     {
         ViewModel = App.Services.GetRequiredService<AdminDashboardViewModel>();
         InitializeComponent();
+        ViewModel.PropertyChanged += OnDashboardChanged;
         _clock = DispatcherQueue.CreateTimer();
         _clock.Interval = TimeSpan.FromSeconds(30);
         WeakTick.Subscribe(_clock, this, static view => view.OnClockTick());
@@ -68,12 +66,10 @@ public sealed partial class AdminDashboardView : UserControl
     /// <summary>Shows the dashboard and starts its clock.</summary>
     public async Task ActivateAsync()
     {
-        _visit++;
-        _insights.Activate();
         _clock.Start();
         try
         {
-            await Task.WhenAll(ViewModel.ActivateAsync(), LoadPinsAsync());
+            await ViewModel.ActivateAsync();
         }
         catch (Exception ex)
         {
@@ -83,51 +79,31 @@ public sealed partial class AdminDashboardView : UserControl
     }
 
     /// <summary>The page leaves for good: its bindings let go of the view model.</summary>
-    public void Release() => Bindings.StopTracking();
+    public void Release()
+    {
+        ViewModel.PropertyChanged -= OnDashboardChanged;
+        Bindings.StopTracking();
+    }
 
     /// <summary>The page left or showed another of its pages: the clock stops, a read still running is dropped.</summary>
     public void Deactivate()
     {
-        _visit++;
-        _readingPins = false;
-        _pinTicks = 0;
-        _insights.Deactivate();
-        PinnedInsights.Children.Clear();
-        PinnedError.Visibility = PinnedInsights.Visibility = Visibility.Collapsed;
         _clock.Stop();
         ViewModel.Deactivate();
     }
 
-    private async Task LoadPinsAsync()
+    private void OnDashboardChanged(object? sender, PropertyChangedEventArgs e)
     {
-        if (_readingPins)
+        if (e.PropertyName != nameof(AdminDashboardViewModel.PinnedCards))
         {
             return;
         }
-        _readingPins = true;
-        int visit = _visit;
-        try
+        PinnedInsights.Children.Clear();
+        foreach (var card in ViewModel.PinnedCards)
         {
-            var cards = await _insights.DashboardAsync();
-            if (visit != _visit)
-            {
-                return;
-            }
-            PinnedError.Visibility = _insights.DashboardFailed ? Visibility.Visible : Visibility.Collapsed;
-            PinnedInsights.Children.Clear();
-            foreach (var card in cards)
-            {
-                PinnedInsights.Children.Add(AdminInsightsView.DashboardWidget(card));
-            }
-            PinnedInsights.Visibility = cards.Length == 0 ? Visibility.Collapsed : Visibility.Visible;
+            PinnedInsights.Children.Add(AdminInsightsView.DashboardWidget(card));
         }
-        finally
-        {
-            if (visit == _visit)
-            {
-                _readingPins = false;
-            }
-        }
+        PinnedInsights.Visibility = ViewModel.PinnedCards.Length == 0 ? Visibility.Collapsed : Visibility.Visible;
     }
 
     // async void: nothing may escape a timer's handler.
@@ -136,10 +112,6 @@ public sealed partial class AdminDashboardView : UserControl
         try
         {
             await ViewModel.TickAsync();
-            if (++_pinTicks % 2 == 0 && _clock.IsRunning)
-            {
-                await LoadPinsAsync();
-            }
         }
         catch (Exception ex)
         {

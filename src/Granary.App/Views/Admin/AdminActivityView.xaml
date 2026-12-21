@@ -122,7 +122,7 @@
                             </Border>
                             <StackPanel Grid.Column="1" Spacing="4" VerticalAlignment="Center">
                                 <HyperlinkButton Click="OnTitleClick" Tag="{x:Bind ContentId, Mode=OneWay}" IsEnabled="{x:Bind CanOpen, Mode=OneWay}"
-                                        Foreground="{StaticResource SiloForegroundBrush}" FontFamily="{StaticResource SiloFontSemiBold}" FontSize="13"
+                                        Foreground="{StaticResource SiloForegroundBrush}" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" FontSize="13"
                                         Padding="0" MinHeight="18" HorizontalContentAlignment="Left">
                                     <TextBlock Text="{x:Bind Title, Mode=OneWay}" TextTrimming="CharacterEllipsis" />
                                 </HyperlinkButton>
@@ -136,14 +136,14 @@
                                 <ColumnDefinition Width="*" />
                             </Grid.ColumnDefinitions>
                             <StackPanel Spacing="3">
-                                <TextBlock Text="{x:Bind Username, Mode=OneWay}" FontFamily="{StaticResource SiloFontSemiBold}" FontSize="12" TextTrimming="CharacterEllipsis" />
+                                <TextBlock Text="{x:Bind Username, Mode=OneWay}" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" FontSize="12" TextTrimming="CharacterEllipsis" />
                                 <TextBlock Text="{x:Bind Profile, Mode=OneWay}" Style="{StaticResource LiveSecondary}" Visibility="{x:Bind HasProfile, Mode=OneWay}" />
                                 <TextBlock Text="{x:Bind Client, Mode=OneWay}" Style="{StaticResource LiveSecondary}" Visibility="{x:Bind HasClient, Mode=OneWay}" />
                                 <HyperlinkButton Padding="0" FontSize="11" MinHeight="16" Tag="{x:Bind ClientIp, Mode=OneWay}" Click="OnLookupAddressClick"
                                                  Visibility="{x:Bind HasClientIp, Mode=OneWay}" Content="{x:Bind local:AdminActivityView.AddressLine(ClientIp, Location), Mode=OneWay}" />
                             </StackPanel>
                             <StackPanel Grid.Column="1" Spacing="3">
-                                <TextBlock Text="{x:Bind MethodLabel, Mode=OneWay}" FontSize="12" TextTrimming="CharacterEllipsis" FontFamily="{StaticResource SiloFontSemiBold}"
+                                <TextBlock Text="{x:Bind MethodLabel, Mode=OneWay}" FontSize="12" TextTrimming="CharacterEllipsis" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold"
                                            Foreground="{x:Bind local:AdminDashboardView.MethodBrush(Method), Mode=OneWay}" />
                                 <TextBlock Text="{x:Bind VideoLine, Mode=OneWay}" Style="{StaticResource LiveSecondary}" ToolTipService.ToolTip="{x:Bind VideoLine, Mode=OneWay}" />
                                 <TextBlock Text="{x:Bind AudioLine, Mode=OneWay}" Style="{StaticResource LiveSecondary}" ToolTipService.ToolTip="{x:Bind AudioLine, Mode=OneWay}" />
@@ -179,21 +179,21 @@
                         </Grid.ColumnDefinitions>
                     <StackPanel Spacing="4" VerticalAlignment="Center">
                         <HyperlinkButton Click="OnTitleClick" Tag="{x:Bind ContentId, Mode=OneWay}" IsEnabled="{x:Bind CanOpen, Mode=OneWay}"
-                                Foreground="{StaticResource SiloForegroundBrush}" FontFamily="{StaticResource SiloFontSemiBold}" FontSize="13"
+                                Foreground="{StaticResource SiloForegroundBrush}" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" FontSize="13"
                                 Padding="0" MinHeight="18" HorizontalContentAlignment="Left">
                             <TextBlock Text="{x:Bind Title, Mode=OneWay}" TextTrimming="CharacterEllipsis" />
                         </HyperlinkButton>
                         <TextBlock Text="{x:Bind Subtitle, Mode=OneWay}" Style="{StaticResource LiveSecondary}" Visibility="{x:Bind HasSubtitle, Mode=OneWay}" />
                     </StackPanel>
                     <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
-                        <TextBlock Text="{x:Bind Username, Mode=OneWay}" FontFamily="{StaticResource SiloFontSemiBold}" FontSize="12" TextTrimming="CharacterEllipsis" />
+                        <TextBlock Text="{x:Bind Username, Mode=OneWay}" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" FontSize="12" TextTrimming="CharacterEllipsis" />
                         <TextBlock Text="{x:Bind Profile, Mode=OneWay}" Style="{StaticResource LiveSecondary}" Visibility="{x:Bind HasProfile, Mode=OneWay}" />
                         <TextBlock Text="{x:Bind Client, Mode=OneWay}" Style="{StaticResource LiveSecondary}" Visibility="{x:Bind HasClient, Mode=OneWay}" />
                         <HyperlinkButton Padding="0" FontSize="11" MinHeight="16" Tag="{x:Bind ClientIp, Mode=OneWay}" Click="OnLookupAddressClick"
                                          Visibility="{x:Bind HasClientIp, Mode=OneWay}" Content="{x:Bind local:AdminActivityView.AddressLine(ClientIp, Location), Mode=OneWay}" />
                     </StackPanel>
                     <StackPanel Grid.Column="2" Spacing="2" VerticalAlignment="Center">
-                        <TextBlock Text="{x:Bind MethodLabel, Mode=OneWay}" FontSize="12" TextTrimming="CharacterEllipsis" FontFamily="{StaticResource SiloFontSemiBold}"
+                        <TextBlock Text="{x:Bind MethodLabel, Mode=OneWay}" FontSize="12" TextTrimming="CharacterEllipsis" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold"
                                    Foreground="{x:Bind local:AdminDashboardView.MethodBrush(Method), Mode=OneWay}" />
                         <TextBlock Text="{x:Bind VideoLine, Mode=OneWay}" Style="{StaticResource LiveSecondary}" ToolTipService.ToolTip="{x:Bind VideoLine, Mode=OneWay}" />
                         <TextBlock Text="{x:Bind AudioLine, Mode=OneWay}" Style="{StaticResource LiveSecondary}" ToolTipService.ToolTip="{x:Bind AudioLine, Mode=OneWay}" />
@@ -324,7 +324,7 @@
                     <Ellipse x:Name="LiveDot" Height="7" Width="7" />
                     <TextBlock x:Name="LiveStatus" FontSize="11" Foreground="{StaticResource SiloMutedBrush}" />
                 </StackPanel>
-                <TextBlock Text="{x:Bind ViewModel.LiveSummary, Mode=OneWay}" FontSize="12" FontFamily="{StaticResource SiloFontMedium}"
+                <TextBlock Text="{x:Bind ViewModel.LiveSummary, Mode=OneWay}" FontSize="12" FontFamily="{StaticResource SiloFontMedium}" FontWeight="Medium"
                            VerticalAlignment="Center" TextWrapping="Wrap" />
                 <Button Click="OnOpenLookup" Style="{StaticResource ActivityActionStyle}"
                         Content="{x:Bind t:AppText.Get('web.admin.activity.ipLookup.heading')}" />
@@ -417,7 +417,7 @@
                                         AutomationProperties.Name="{x:Bind local:AdminActivityView.ShareName(Label, Count, IsSelected)}">
                                     <StackPanel Orientation="Horizontal" Spacing="6">
                                         <Ellipse Width="8" Height="8" Fill="{x:Bind local:AdminDashboardView.MethodBrush(Method)}" VerticalAlignment="Center" />
-                                        <TextBlock Text="{x:Bind Label}" FontFamily="{StaticResource SiloFontMedium}" FontSize="11" />
+                                        <TextBlock Text="{x:Bind Label}" FontFamily="{StaticResource SiloFontMedium}" FontWeight="Medium" FontSize="11" />
                                         <TextBlock Text="{x:Bind Count}" FontSize="11" Foreground="{StaticResource SiloMutedBrush}" />
                                     </StackPanel>
                                 </Button>
