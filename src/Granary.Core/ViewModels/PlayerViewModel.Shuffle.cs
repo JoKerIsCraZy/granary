@@ -215,10 +215,16 @@ public sealed partial class PlayerViewModel
                 // Auto-play was turned off while advancing. Keep the unplayed current for Play Now.
             }
         }
-        else if (change != ShuffleChange.Refresh)
+        else
         {
-            ShuffleError = change == ShuffleChange.Skip ? AppText.Get("upNext.pickAnotherFailed") : AppText.Get("upNext.shuffleContinueFailed");
-            _nextUp.WaitForViewer(Now);
+            // Keep the offer already on screen. Only a successful answer may restart its countdown.
+            if (change != ShuffleChange.Refresh)
+            {
+                ShuffleError = change == ShuffleChange.Skip ? AppText.Get("upNext.pickAnotherFailed") : AppText.Get("upNext.shuffleContinueFailed");
+                _nextUp.WaitForViewer(Now);
+                ShowNextUp();
+            }
+            return;
         }
         OfferShuffle();
     }

@@ -227,6 +227,75 @@ public sealed class PlayerViewModelShuffleTests
         Assert.Empty(player.ShuffleError);
     }
 
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task RetryingPickAnotherAfterAnError_GivesTheOfferAFullCountdown(bool replaced)
+    {
+        using var player = await StartAsync();
+        End();
+        _harness.Clock.Advance(TimeSpan.FromSeconds(8));
+        _harness.Silo.On(HttpMethod.Post, Skip, ScriptedSilo.NetworkError());
+        await player.PickAnotherCommand.ExecuteAsync(null);
+        Assert.False(player.IsNextUpCountingDown);
+        _harness.Clock.Advance(TimeSpan.FromSeconds(12));
+        Assert.Empty(_harness.Silo.SentTo(HttpMethod.Post, Advance));
+
+        // The server can keep the same offer if it is the only title left in this cycle.
+        var pick = replaced ? Another : Movie;
+        Post(Skip, Shuffle(Episode, pick));
+        Post(Advance, Shuffle(pick, Episode));
+        await player.PickAnotherCommand.ExecuteAsync(null);
+
+        Assert.Empty(player.ShuffleError);
+        Assert.Equal(replaced ? "Alien" : "Heat", player.NextUpTitle);
+        Assert.True(player.IsNextUpCountingDown);
+        Assert.Equal(1, player.NextUpCountdownLeft);
+        _harness.Clock.Advance(TimeSpan.FromSeconds(9));
+        Assert.Single(_playbacks);
+        _harness.Clock.Advance(TimeSpan.FromSeconds(1));
+        Assert.Equal(replaced ? "other" : "film", Playback.Started!.ContentId);
+        Assert.Single(_harness.Silo.SentTo(HttpMethod.Post, Advance));
+    }
+
+    [Theory]
+    [InlineData("off")]
+    [InlineData("stop")]
+    [InlineData("profile")]
+    public async Task ADelayedRetry_CannotOverrideTurningOffAutoPlayOrLeaving(string action)
+    {
+        using var player = await StartAsync();
+        End();
+        _harness.Silo.On(HttpMethod.Post, Skip, ScriptedSilo.NetworkError());
+        await player.PickAnotherCommand.ExecuteAsync(null);
+        var release = new TaskCompletionSource();
+        _harness.Silo.On(HttpMethod.Post, Skip, LibraryHarness.Held(release, Shuffle(Episode, Another)));
+        var retry = player.PickAnotherCommand.ExecuteAsync(null);
+        switch (action)
+        {
+            case "off":
+                player.ToggleAutoPlayCommand.Execute(null);
+                break;
+            case "stop":
+                _harness.Silo.On(HttpMethod.Delete, Path, ScriptedSilo.NoContent());
+                player.StopShufflingCommand.Execute(null);
+                break;
+            case "profile":
+                _harness.Session.ProfileId = "8";
+                _harness.Session.RaiseChanged();
+                break;
+        }
+        release.SetResult();
+        await retry;
+
+        Assert.Equal(action == "off" ? "Alien" : "", player.NextUpTitle);
+        Assert.Equal(action != "off", player.HasLeft);
+        Assert.False(player.IsNextUpCountingDown);
+        _harness.Clock.Advance(TimeSpan.FromSeconds(12));
+        Assert.Empty(_harness.Silo.SentTo(HttpMethod.Post, Advance));
+        Assert.Single(_playbacks);
+    }
+
     [Fact]
     public async Task ARefreshAfterALostAdvance_OffersTheUnplayedCurrentBeforeTheServersNext()
     {
@@ -286,21 +355,24 @@ public sealed class PlayerViewModelShuffleTests
         Assert.Single(_playbacks);
     }
 
-    [Fact]
-    public async Task AReadThatArrivesAfterPickAnother_CannotPutTheOldPickBack()
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task AReadThatArrivesAfterPickAnother_CannotChangeTheOfferOrItsCountdown(bool failed)
     {
         using var player = await StartAsync();
         var release = new TaskCompletionSource();
         _harness.Answer(Path, LibraryHarness.Held(release, Shuffle(Episode, Movie)));
         End();
         var refresh = player.UpdatingShuffle;
-        Post(Skip, Shuffle(Episode, Another));
+        _harness.Silo.On(HttpMethod.Post, Skip, failed ? ScriptedSilo.NetworkError() : ScriptedSilo.Json(HttpStatusCode.OK, Shuffle(Episode, Another)));
         await player.PickAnotherCommand.ExecuteAsync(null);
 
         release.SetResult();
         await refresh;
 
-        Assert.Equal("Alien", player.NextUpTitle);
+        Assert.Equal(failed ? "Heat" : "Alien", player.NextUpTitle);
+        Assert.Equal(!failed, player.IsNextUpCountingDown);
     }
 
     [Theory]

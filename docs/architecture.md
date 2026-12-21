@@ -982,8 +982,10 @@ A title plays through one `ServerPlayback` (Granary.Core) per start of the playe
   reply. `PlayRequest.Shuffled` carries the server's shuffle and the sign-in that owns it. `ShufflePlayback` supplies
   the offer to `NextUpFlow` for movies and episodes alike. No neighbouring episode is resolved, so the transport,
   taskbar and phone remote have no sequential step. A read when the prompt opens can replace a missing title.
-  Pick Another and Play Next Up supersede that read and exclude each other. Cancelling the prompt, leaving the
-  player or choosing On Deck drops any outstanding change. As in Apple's `PlayerShuffleState`, a retry names the
+  Pick Another and Play Next Up supersede that read and exclude each other. A failed change pauses the countdown
+  until the viewer retries. A successful Pick Another releases only that pause, so a sleep timer, the Still watching
+  prompt or the viewer's own choice can still hold the next pick. Cancelling the prompt, leaving the player or
+  choosing On Deck drops any outstanding change. As in Apple's `PlayerShuffleState`, a retry names the
   item that played, even if a read finds the server already on the next one. Only a successful automatic advance
   counts toward the Still watching prompt. As in Android's `PlaybackParts.kt`, a multi-part movie or split episode
   starts at its first part and plays each later part of the same edition before the next pick.

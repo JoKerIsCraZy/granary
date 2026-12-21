@@ -82,7 +82,8 @@ public sealed class NextUpFlow
     private bool _cardArmed;
     private bool _screenArmed;
     private bool _dismissed;
-    private bool _countdownStopped;
+    private bool _pausedOnCard;
+    private bool _shuffleFailed;
     private bool _held;
     private bool _ended;
     private TimeSpan? _countdownEnds;
@@ -111,7 +112,7 @@ public sealed class NextUpFlow
     /// The pass-out gate is what keeps the next episode from starting by itself here, so the screen says so rather than
     /// seem to have stopped. Not when auto-play is off or the viewer turned the prompt away: those are the viewer's own.
     /// </summary>
-    public bool IsAskingStillWatching => _gated && _settings.AutoPlayNext && !_dismissed && !_countdownStopped;
+    public bool IsAskingStillWatching => _gated && _settings.AutoPlayNext && !_dismissed && !_pausedOnCard && !_shuffleFailed;
 
     /// <summary>A new playback: an episode or not, the profile's settings, and whether the pass-out gate holds.</summary>
     public void Start(bool isEpisode, MarkerSettings settings, bool gated, bool isShuffle = false)
@@ -123,7 +124,7 @@ public sealed class NextUpFlow
         _creditsStart = null;
         _lastPosition = null;
         _position = _duration = 0;
-        _cardArmed = _screenArmed = _dismissed = _countdownStopped = _held = _ended = false;
+        _cardArmed = _screenArmed = _dismissed = _pausedOnCard = _shuffleFailed = _held = _ended = false;
         _countdownEnds = null;
         Next = null;
         Show(TimeSpan.Zero);
@@ -135,6 +136,8 @@ public sealed class NextUpFlow
     /// <summary>A different pick gets the full countdown. No pick ends the countdown, even after the title has ended.</summary>
     public void TakeNext(NextEpisode? next, TimeSpan now)
     {
+        // A successful retry releases only the failed change, even if the server kept the last eligible pick.
+        _shuffleFailed = false;
         if (next?.ContentId != Next?.ContentId)
         {
             _countdownEnds = null;
@@ -206,10 +209,10 @@ public sealed class NextUpFlow
         return NextUpStep.None;
     }
 
-    /// <summary>A shuffle advance failed. Keep its offer on screen and leave the retry to the viewer.</summary>
+    /// <summary>Pick Another or an advance failed. Keep the offer on screen and leave the retry to the viewer.</summary>
     internal void WaitForViewer(TimeSpan now)
     {
-        _countdownStopped = true;
+        _shuffleFailed = true;
         _countdownEnds = null;
         Show(now);
     }
@@ -219,7 +222,7 @@ public sealed class NextUpFlow
     {
         if (View == NextUpView.Card)
         {
-            _countdownStopped = true;
+            _pausedOnCard = true;
             Show(now);
         }
     }
@@ -272,7 +275,7 @@ public sealed class NextUpFlow
         }
         else if (_ended)
         {
-            _gated = _dismissed = _countdownStopped = _held = false;
+            _gated = _dismissed = _pausedOnCard = _shuffleFailed = _held = false;
             StartCountdown(now);
         }
         Show(now);
@@ -283,9 +286,11 @@ public sealed class NextUpFlow
             ? _duration - _settings.NextUpPromptSeconds
             : null);
 
+    private bool CanCountDown => _settings.AutoPlayNext && !_gated && !_dismissed && !_pausedOnCard && !_shuffleFailed && !_held;
+
     private void StartCountdown(TimeSpan now)
     {
-        if (Next is not null && _settings.AutoPlayNext && !_gated && !_dismissed && !_countdownStopped && !_held && _countdownEnds is null)
+        if (Next is not null && CanCountDown && _countdownEnds is null)
         {
             _countdownEnds = now + TimeSpan.FromSeconds(CountdownSeconds);
         }
@@ -298,7 +303,7 @@ public sealed class NextUpFlow
             : NextUpView.None;
         Seconds = View switch
         {
-            NextUpView.Card when _settings.AutoPlayNext && !_gated && !_countdownStopped && !_held => (int)Math.Ceiling(Math.Max(0, _duration - _position)),
+            NextUpView.Card when CanCountDown => (int)Math.Ceiling(Math.Max(0, _duration - _position)),
             NextUpView.Screen when _countdownEnds is { } ends => (int)Math.Ceiling(Math.Max(0, (ends - now).TotalSeconds)),
             _ => null,
         };
