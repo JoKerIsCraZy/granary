@@ -1,3 +1,4 @@
+using Granary.Core.Api;
 using Granary.Core.Api.Admin;
 using Granary.Core.ViewModels.Admin;
 using Granary.Tests.Browse;
@@ -219,6 +220,30 @@ public sealed class InsightReportsTests
     }
 
     [Fact]
+    public async Task ReturningToAllProfiles_DiscardsThePendingProfile()
+    {
+        var held = new TaskCompletionSource<HttpResponseMessage>(TaskCreationOptions.RunContinuationsAsynchronously);
+        _silo.Map(Root + "people", """{"accounts":[]}""");
+        _silo.Map(Root + "activity", (_, _) => held.Task);
+        _silo.Map(Root + "titles", "{}");
+        _silo.Map(Root + "devices", "{}");
+        _silo.Map("api/v2/admin/users/9/profiles", """{"items":[{"id":"p","name":"One"},{"id":"q","name":"Two"}]}""");
+        var vm = Create();
+        vm.Activate();
+        await vm.LoadAsync(new(InsightTab.People, Filters));
+
+        var old = vm.DetailAsync(new(UserId: "9", ProfileId: "p"));
+        _silo.Map(Root + "activity", """{"summary":{"plays":4}}""");
+        var all = await vm.DetailAsync(new(UserId: "9"));
+        held.SetResult(BrowseFakeSilo.Json("""{"summary":{"plays":1}}"""));
+
+        Assert.NotNull(all.Scope);
+        Assert.Null(all.Scope.History.ProfileId);
+        Assert.Equal(["p", null], _silo.To(Root + "activity").Select(r => r.Query("profile_id")));
+        Assert.Same(InsightReport.Empty, await old);
+    }
+
+    [Fact]
     public async Task ClosingADialog_DropsAnInFlightTitleAndCancelsItsRead()
     {
         var held = new TaskCompletionSource<HttpResponseMessage>(TaskCreationOptions.RunContinuationsAsynchronously);
@@ -358,6 +383,27 @@ public sealed class InsightReportsTests
         Assert.False(vm.HasMoreJobs);
     }
 
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task InitialJobsFailure_IsDistinctFromAnUnavailableQueueAndCanRecover(bool capabilities)
+    {
+        _silo.Map(Jobs + "/capabilities", """{"available":true,"allowed":true,"state":"available"}""");
+        _silo.Map(capabilities ? Jobs + "/capabilities" : Jobs, _ => BrowseFakeSilo.Problem(503, "unavailable"));
+        var vm = Create();
+        vm.Activate();
+
+        var failure = await Assert.ThrowsAsync<SiloApiException>(() => vm.JobsAsync());
+        Assert.Equal(503, failure.Status);
+        Assert.False(vm.HasMoreJobs);
+        _silo.Map(Jobs + "/capabilities", _ => BrowseFakeSilo.Problem(404, "not_found"));
+        Assert.Null(await vm.JobsAsync());
+        _silo.Map(Jobs + "/capabilities", """{"available":true,"allowed":true,"state":"available"}""");
+        _silo.Map(Jobs, FirstPage);
+        Assert.NotNull(await vm.JobsAsync());
+        Assert.True(vm.HasMoreJobs);
+    }
+
     [Fact]
     public async Task FailedJobsContinuation_RetriesTheSamePage()
     {
@@ -367,7 +413,7 @@ public sealed class InsightReportsTests
         vm.Activate();
         await vm.JobsAsync();
         _silo.Map(Jobs, _ => BrowseFakeSilo.Problem(500, "internal"));
-        Assert.Null(await vm.JobsAsync(true));
+        await Assert.ThrowsAsync<SiloApiException>(() => vm.JobsAsync(true));
         Assert.True(vm.HasMoreJobs);
 
         _silo.Map(Jobs, """{"items":[{"title":"Second page"}]}""");
@@ -389,7 +435,7 @@ public sealed class InsightReportsTests
         await vm.JobsAsync(true);
         Assert.True(vm.HasPreviousJobs);
         _silo.Map(Jobs, _ => BrowseFakeSilo.Problem(500, "internal"));
-        Assert.Null(await vm.JobsAsync(back: true));
+        await Assert.ThrowsAsync<SiloApiException>(() => vm.JobsAsync(back: true));
         Assert.True(vm.HasPreviousJobs);
         _silo.Map(Jobs, FirstPage);
         Assert.NotNull(await vm.JobsAsync(back: true));

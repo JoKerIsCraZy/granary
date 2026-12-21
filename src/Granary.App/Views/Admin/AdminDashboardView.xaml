@@ -379,6 +379,8 @@
             </controls:ColumnsPanel>
 
             <!-- Additional charts pinned in Insights share the server's per-admin layout. -->
+            <TextBlock x:Name="PinnedError" Text="{x:Bind t:AppText.Get('web.admin.insights.loadError')}" Style="{StaticResource AdminErrorStyle}"
+                       Visibility="Collapsed" AutomationProperties.LiveSetting="Polite" />
             <controls:ColumnsPanel x:Name="PinnedInsights" MinColumnWidth="420" MaxColumns="2" Spacing="20" Visibility="Collapsed" />
 
             <!-- The server's content and accounts. -->

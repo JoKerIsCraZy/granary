@@ -93,7 +93,7 @@ public sealed partial class AdminDashboardView : UserControl
         _pinTicks = 0;
         _insights.Deactivate();
         PinnedInsights.Children.Clear();
-        PinnedInsights.Visibility = Visibility.Collapsed;
+        PinnedError.Visibility = PinnedInsights.Visibility = Visibility.Collapsed;
         _clock.Stop();
         ViewModel.Deactivate();
     }
@@ -113,6 +113,7 @@ public sealed partial class AdminDashboardView : UserControl
             {
                 return;
             }
+            PinnedError.Visibility = _insights.DashboardFailed ? Visibility.Visible : Visibility.Collapsed;
             PinnedInsights.Children.Clear();
             foreach (var card in cards)
             {
