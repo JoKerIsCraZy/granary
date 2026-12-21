@@ -770,42 +770,85 @@
                     <RowDefinition Height="Auto" />
                     <RowDefinition Height="*" />
                 </Grid.RowDefinitions>
-                <Grid Padding="16,12,10,4">
-                    <TextBlock Text="{x:Bind t:AppText.Get('web.player.info.title')}" FontFamily="{StaticResource SiloFontMedium}" FontWeight="Medium" FontSize="14" Foreground="#E6FFFFFF"
+                <Grid Padding="16,12,10,4" ColumnSpacing="8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="{x:Bind PlaybackInfoHeading(ViewModel.IsPlaybackPreviewShown), Mode=OneWay}" TextWrapping="Wrap"
+                               FontFamily="{StaticResource SiloFontMedium}" FontWeight="Medium" FontSize="14" Foreground="#E6FFFFFF"
                                VerticalAlignment="Center" AutomationProperties.HeadingLevel="Level1" />
-                    <Button Width="24" Height="24" HorizontalAlignment="Right" Style="{StaticResource SiloPlayerIconButtonStyle}" CornerRadius="4"
+                    <Button Grid.Column="1" Style="{StaticResource SiloPlayerPanelButtonStyle}" Command="{x:Bind ViewModel.TogglePlaybackPreviewCommand}"
+                            AutomationProperties.Name="{x:Bind PlaybackPreviewName(ViewModel.IsPlaybackPreviewShown), Mode=OneWay}"
+                            ToolTipService.ToolTip="{x:Bind PlaybackPreviewName(ViewModel.IsPlaybackPreviewShown), Mode=OneWay}">
+                        <TextBlock Text="{x:Bind PlaybackPreviewAction(ViewModel.IsPlaybackPreviewShown), Mode=OneWay}" FontSize="12" />
+                    </Button>
+                    <Button Grid.Column="2" Width="24" Height="24" Style="{StaticResource SiloPlayerIconButtonStyle}" CornerRadius="4"
                             Command="{x:Bind ViewModel.TogglePlaybackInfoCommand}" AutomationProperties.Name="{x:Bind t:AppText.Get('web.player.info.close')}">
                         <FontIcon Glyph="&#xE711;" FontSize="12" />
                     </Button>
                 </Grid>
-                <ScrollViewer Grid.Row="1" Padding="16,4,16,12" HorizontalScrollMode="Disabled" HorizontalScrollBarVisibility="Disabled">
-                    <ItemsControl ItemsSource="{x:Bind ViewModel.PlaybackInfoSections, Mode=OneWay}" IsTabStop="False">
-                        <ItemsControl.ItemTemplate>
-                            <DataTemplate x:DataType="player:PlaybackInfoSection">
-                                <StackPanel Margin="0,8,0,0">
-                                    <TextBlock Text="{x:Bind controls:PlayerMenus.Upper(Title)}" Margin="0,0,0,4" FontFamily="{StaticResource SiloFontSemiBold}"
-                                               FontWeight="SemiBold" FontSize="12" CharacterSpacing="75" Foreground="#80FFFFFF"
-                                               AutomationProperties.Name="{x:Bind Title}" AutomationProperties.HeadingLevel="Level2" />
-                                    <ItemsControl ItemsSource="{x:Bind Rows}" IsTabStop="False">
-                                        <ItemsControl.ItemTemplate>
-                                            <DataTemplate x:DataType="player:PlaybackInfoRow">
-                                                <Grid Padding="0,2" ColumnSpacing="16">
-                                                    <Grid.ColumnDefinitions>
-                                                        <ColumnDefinition Width="Auto" />
-                                                        <ColumnDefinition Width="*" />
-                                                    </Grid.ColumnDefinitions>
-                                                    <TextBlock Text="{x:Bind Label}" FontSize="14" Foreground="#99FFFFFF" />
-                                                    <TextBlock Grid.Column="1" Text="{x:Bind Value}" FontSize="14" Foreground="#E6FFFFFF" TextAlignment="Right"
-                                                               TextTrimming="CharacterEllipsis" Typography.NumeralAlignment="Tabular" />
-                                                </Grid>
-                                            </DataTemplate>
-                                        </ItemsControl.ItemTemplate>
-                                    </ItemsControl>
-                                </StackPanel>
-                            </DataTemplate>
-                        </ItemsControl.ItemTemplate>
-                    </ItemsControl>
+                <ScrollViewer Grid.Row="1" Padding="16,4,16,12" HorizontalScrollMode="Disabled" HorizontalScrollBarVisibility="Disabled"
+                              Visibility="{x:Bind Not(ViewModel.IsPlaybackPreviewShown), Mode=OneWay}">
+                    <StackPanel>
+                        <StackPanel Margin="0,6,0,4" Spacing="4" Visibility="{x:Bind Shows(ViewModel.PlaybackExplanation.Heading), Mode=OneWay}">
+                            <TextBlock Text="{x:Bind ViewModel.PlaybackExplanation.Heading, Mode=OneWay}" TextWrapping="Wrap"
+                                       FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" FontSize="14" Foreground="#E6FFFFFF"
+                                       AutomationProperties.HeadingLevel="Level2" />
+                            <TextBlock Text="{x:Bind ViewModel.PlaybackExplanation.Detail, Mode=OneWay}" TextWrapping="Wrap" FontSize="13" Foreground="#CCFFFFFF" />
+                        </StackPanel>
+                        <ItemsControl ItemsSource="{x:Bind ViewModel.PlaybackInfoSections, Mode=OneWay}" IsTabStop="False">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="player:PlaybackInfoSection">
+                                    <StackPanel Margin="0,8,0,0">
+                                        <TextBlock Text="{x:Bind controls:PlayerMenus.Upper(Title)}" Margin="0,0,0,4" FontFamily="{StaticResource SiloFontSemiBold}"
+                                                   FontWeight="SemiBold" FontSize="12" CharacterSpacing="75" Foreground="#80FFFFFF"
+                                                   AutomationProperties.Name="{x:Bind Title}" AutomationProperties.HeadingLevel="Level2" />
+                                        <ItemsControl ItemsSource="{x:Bind Rows}" IsTabStop="False">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate x:DataType="player:PlaybackInfoRow">
+                                                    <Grid Padding="0,2" ColumnSpacing="16">
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="Auto" />
+                                                            <ColumnDefinition Width="*" />
+                                                        </Grid.ColumnDefinitions>
+                                                        <TextBlock Text="{x:Bind Label}" FontSize="14" Foreground="#99FFFFFF" />
+                                                        <TextBlock Grid.Column="1" Text="{x:Bind Value}" FontSize="14" Foreground="#E6FFFFFF" TextAlignment="Right"
+                                                                   TextTrimming="CharacterEllipsis" Typography.NumeralAlignment="Tabular" />
+                                                    </Grid>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
                 </ScrollViewer>
+                <Grid Grid.Row="1" Padding="16,8,16,12" RowSpacing="12" Visibility="{x:Bind ViewModel.IsPlaybackPreviewShown, Mode=OneWay}">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <ScrollViewer HorizontalScrollMode="Disabled" HorizontalScrollBarVisibility="Disabled">
+                        <StackPanel Spacing="8">
+                            <TextBlock Text="{x:Bind t:AppText.Get('granary.player.info.copyHint')}" TextWrapping="Wrap" FontSize="13" Foreground="#B3FFFFFF" />
+                            <TextBlock Text="{x:Bind ViewModel.PlaybackPreview, Mode=OneWay}" TextWrapping="Wrap" FontSize="13"
+                                       Foreground="#E6FFFFFF" Typography.NumeralAlignment="Tabular" />
+                        </StackPanel>
+                    </ScrollViewer>
+                    <Grid Grid.Row="1" ColumnSpacing="8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="{x:Bind ViewModel.PlaybackCopyStatus, Mode=OneWay}" TextWrapping="Wrap" FontSize="13" Foreground="#CCFFFFFF"
+                                   VerticalAlignment="Center" AutomationProperties.LiveSetting="Polite" />
+                        <Button Grid.Column="1" Style="{StaticResource SiloPlayerPanelButtonStyle}" Click="OnCopyPlaybackInfoClick"
+                                Content="{x:Bind t:AppText.Get('web.settings.webhooks.detail.copy')}" FontSize="13" Padding="14,6" />
+                    </Grid>
+                </Grid>
             </Grid>
         </Border>
 

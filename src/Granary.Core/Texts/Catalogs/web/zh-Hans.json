@@ -1681,6 +1681,12 @@
       "value": "活动"
     }
   ],
+  "web.admin.activity.reason.buffering.description": [
+    {
+      "type": 0,
+      "value": "此设备和连接在本次或最近一次会话中曾出现缓冲，因此服务器降低了画质。"
+    }
+  ],
   "web.admin.activity.route.localServer": [
     {
       "type": 0,
@@ -10300,16 +10306,34 @@
       "value": "显示位置"
     }
   ],
+  "web.common.activity.method.direct.description": [
+    {
+      "type": 0,
+      "value": "原始文件不经修改直接传送。"
+    }
+  ],
   "web.common.activity.method.direct.label": [
     {
       "type": 0,
       "value": "直接播放"
     }
   ],
+  "web.common.activity.method.directStream.description": [
+    {
+      "type": 0,
+      "value": "视频直接复制而不重新编码；音频经过转码。"
+    }
+  ],
   "web.common.activity.method.directStream.label": [
     {
       "type": 0,
       "value": "直接串流"
+    }
+  ],
+  "web.common.activity.method.remux.description": [
+    {
+      "type": 0,
+      "value": "音频和视频被复制到串流容器中，不重新编码。"
     }
   ],
   "web.common.activity.method.remux.label": [
@@ -10322,6 +10346,12 @@
     {
       "type": 0,
       "value": "转码"
+    }
+  ],
+  "web.common.activity.method.unknown.description": [
+    {
+      "type": 0,
+      "value": "服务器未报告可识别的播放方式。"
     }
   ],
   "web.common.activity.method.unknown.label": [
@@ -20792,6 +20822,12 @@
     {
       "type": 0,
       "value": "复制代码"
+    }
+  ],
+  "web.settings.webhooks.detail.copy": [
+    {
+      "type": 0,
+      "value": "复制"
     }
   ],
   "web.shell.pageBack.goBack": [

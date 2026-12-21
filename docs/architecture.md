@@ -1117,6 +1117,14 @@ A title plays through one `ServerPlayback` (Granary.Core) per start of the playe
   stream's first frame, when a recovery ends with no load on its way (a refusal leaves the old stream playing), on a
   failure and at the stop, so no path leaves it on. A reconnect on its own is no plan change. The player shows it
   (`PlayerViewModel.IsChangingPlan`, `IsWaiting`; docs/ui-design.md, Player).
+- **Playback Info** (`PlayerViewModel.Picture.cs`, `PlaybackInfo.Report.cs`) reads `IServerPlayback.StreamInfo` for the
+  plan mpv loaded. A pending or refused plan cannot replace its explanation. As in the Apple app’s `PlaybackStats`,
+  the explanation comes from the decision reason. A quality, codec or warning alone cannot establish the cause.
+  The copy preview builds a separate text from catalog strings, known stream types, codecs and decoders, dimensions,
+  bitrate and dropped-frame counts. The live rows may contain private track titles. Their text, addresses, IDs,
+  credentials and free-form server messages never enter the preview. The snapshot expires on a plan or title change
+  and when the preview closes. Only an explicit Copy in that preview invokes `SecretClipboard`, with history and
+  roaming disabled.
 - After a refused request mpv runs to the end of what it had read and pauses there before it reports the end.
   The engine keeps the last real position and pause from the refusal until the next load, so the end of that
   data is never taken for the viewer's position.

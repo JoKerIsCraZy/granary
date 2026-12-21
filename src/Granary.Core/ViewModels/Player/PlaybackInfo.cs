@@ -16,7 +16,7 @@ public sealed record PlaybackInfoRow(string Label, string Value);
 /// has no stream of the server's: the overlay says so (the Apple app's "Offline file") and shows the file as its manifest describes it, in
 /// the rows of the web's source file section that the manifest can fill.
 /// </summary>
-public static class PlaybackInfo
+public static partial class PlaybackInfo
 {
     private const string None = "—";
 
@@ -57,8 +57,7 @@ public static class PlaybackInfo
         {
             player.Add(new(AppText.Get("web.player.info.playMethod"), PlayMethod(stream.Plan)));
             player.Add(new(AppText.Get("web.player.info.protocol"), stream.Url.Scheme));
-            player.Add(new(AppText.Get("web.player.info.streamType"),
-                stream.Plan.Stream.Protocol == StreamProtocols.Hls ? "HLS" : AppText.Get("web.player.info.streamTypeProgressive")));
+            player.Add(new(AppText.Get("web.player.info.streamType"), StreamType(stream.Plan.Stream.Protocol)));
             if (stream.Requested is { } requested && stream.Playing is { } playing && requested.FileId != playing.FileId)
             {
                 player.Add(new(AppText.Get("web.player.info.autoSwitchedFrom"), Join(" ", requested.Resolution.Trim(), CodecLabel(requested.CodecVideo, ""), VideoRangeLabel(requested))));
@@ -100,6 +99,13 @@ public static class PlaybackInfo
     /// the audio is a transcode here too.
     /// </summary>
     public static string PlayMethod(PlaybackPlan plan) => StreamMethods.Of(plan) is var method and not StreamMethod.None ? StreamMethods.Label(method) : None;
+
+    private static string StreamType(string protocol) => protocol switch
+    {
+        StreamProtocols.HttpProgressive => AppText.Get("web.player.info.streamTypeProgressive"),
+        StreamProtocols.Hls => "HLS",
+        _ => None,
+    };
 
     public static string CodecLabel(string? codec, string fallback = None) =>
         codec?.Trim() is { Length: > 0 } trimmed ? CodecLabels.GetValueOrDefault(trimmed) ?? trimmed.ToUpperInvariant() : fallback;

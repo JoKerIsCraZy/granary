@@ -2615,6 +2615,12 @@ for the window that the app, the player and a trailer share; `AppWindow`'s full-
   sample rate). It describes the stream the player loaded, as the gear's dot does: during a switch the one
   before, until the new one loads. Labels white 60 %, values white 90 % on the right; read again every second while it
   shows; it stays while the controls fade, until closed.
+  Above the rows, Direct Play and Direct Streaming explain what the server sends. A transcode instead asks
+  “Why is it transcoding?” and gives the reason the server reported, such as a fixed quality or subtitles it needs to
+  draw into the video. An unknown reason says so. A local file has no server explanation.
+  **Copy** beside Close opens a preview in the same panel. It holds the measurements still while the viewer reads
+  them. Copy below the preview writes exactly that text to the clipboard and shows whether it succeeded. Back
+  returns to the live rows. A new stream or title also leaves the preview.
 - **Watch Party panel** (the web's WatchTogetherPanel), while the room plays its title and has not ended or gone to
   another device: 224 px, black at 80 %, a white 10 % border, radius 12, under Exit on the right, fading with the
   controls (faded, it takes no clicks and no keyboard focus). "WATCH PARTY", the connection's dot (emerald connected,
