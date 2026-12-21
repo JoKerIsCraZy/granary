@@ -1293,10 +1293,44 @@
       "value": "قيد المشاهدة"
     }
   ],
+  "upNext.pickAnother": [
+    {
+      "type": 0,
+      "value": "اختيار غيره"
+    }
+  ],
+  "upNext.pickAnotherFailed": [
+    {
+      "type": 0,
+      "value": "تعذّر اختيار عنصر آخر."
+    }
+  ],
   "upNext.playNow": [
     {
       "type": 0,
       "value": "تشغيل الحلقة التالية"
+    }
+  ],
+  "upNext.shuffleContinueFailed": [
+    {
+      "type": 0,
+      "value": "تعذّر متابعة التشغيل العشوائي."
+    }
+  ],
+  "upNext.shuffling": [
+    {
+      "type": 0,
+      "value": "تشغيل عشوائي: "
+    },
+    {
+      "type": 1,
+      "value": "scope"
+    }
+  ],
+  "upNext.stopShuffling": [
+    {
+      "type": 0,
+      "value": "إيقاف التشغيل العشوائي"
     }
   ],
   "watchParty.button.imReady": [
@@ -10020,6 +10054,12 @@
       "value": " محدد"
     }
   ],
+  "web.catalog.page.shuffle": [
+    {
+      "type": 0,
+      "value": "عشوائي"
+    }
+  ],
   "web.catalog.page.titleCount": [
     {
       "type": 6,
@@ -14242,6 +14282,12 @@
       "value": "time"
     }
   ],
+  "web.detail.actions.shuffle": [
+    {
+      "type": 0,
+      "value": "تشغيل عشوائي"
+    }
+  ],
   "web.detail.actions.startFromFirstEpisode": [
     {
       "type": 0,
@@ -15365,6 +15411,12 @@
     {
       "type": 1,
       "value": "season"
+    }
+  ],
+  "web.detail.seasons.seasonFallback": [
+    {
+      "type": 0,
+      "value": "الموسم"
     }
   ],
   "web.detail.seasons.specials": [
@@ -19663,6 +19715,20 @@
       "value": "توقف التشغيل لأنه بقي متوقفًا مؤقتًا مدة طويلة جدًا."
     }
   ],
+  "web.player.shuffle.scopeWithParent": [
+    {
+      "type": 1,
+      "value": "parent"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
   "web.player.skip.preview": [
     {
       "type": 0,
@@ -19837,6 +19903,12 @@
     {
       "type": 1,
       "value": "series"
+    }
+  ],
+  "web.player.upNext.headingShuffle": [
+    {
+      "type": 0,
+      "value": "التالي عشوائيًا"
     }
   ],
   "web.player.upNext.noMoreEpisodes": [

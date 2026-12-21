@@ -81,7 +81,7 @@ public sealed partial class PersonalListViewModel : ObservableObject
 
     public PersonalListViewModel(ISessionManager session, CatalogApi catalog, ImageParameterCache images, INavigationService navigation,
         WatchlistTitlesViewModel titles, ILogger<PersonalListViewModel> logger, ViewerStateChanges? changes = null, CollectionsApi? collections = null,
-        IConfirmation? confirmation = null, MediaCardActions? cardActions = null)
+        IConfirmation? confirmation = null, MediaCardActions? cardActions = null, LibraryPageApi? shuffles = null)
     {
         _cardActions = cardActions;
         _collections = collections;
@@ -92,7 +92,15 @@ public sealed partial class PersonalListViewModel : ObservableObject
         _navigation = navigation;
         _logger = logger;
         _changes = changes;
+        Shuffle = new ShuffleAction(session, shuffles, navigation, logger, message => CollectionNotice = message);
         Grid = new LibraryGridViewModel(catalog, logger);
+        Grid.PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName == nameof(Grid.State))
+            {
+                ShowCollectionShuffle();
+            }
+        };
         Filters = new LibraryFiltersViewModel(StartAsync, logger);
         Filters.PropertyChanged += OnFiltersChanged;
         Titles = titles;
@@ -116,6 +124,8 @@ public sealed partial class PersonalListViewModel : ObservableObject
     }
 
     public LibraryGridViewModel Grid { get; }
+
+    public ShuffleAction Shuffle { get; }
 
     /// <summary>The watchlist's titles the library does not have yet, its second tab.</summary>
     public WatchlistTitlesViewModel Titles { get; }
@@ -206,6 +216,7 @@ public sealed partial class PersonalListViewModel : ObservableObject
     /// <summary>The page left: the watchlist's titles stop following their downloads.</summary>
     public void Deactivate()
     {
+        Shuffle.Reset();
         StopFollowingCards();
         Titles.Deactivate();
     }
@@ -221,13 +232,22 @@ public sealed partial class PersonalListViewModel : ObservableObject
             owner = ReadCollectionAsync(collection);
         }
         Titles.Deactivate();
-        return Task.WhenAll(LoadUnlessCurrentAsync(), owner);
+        var shuffle = Shuffle.LoadAsync(_session.ActiveServer, _session.ProfileId, CancellationToken.None);
+        ShowCollectionShuffle();
+        return Task.WhenAll(LoadUnlessCurrentAsync(), owner, shuffle);
     }
+
+    private void ShowCollectionShuffle() =>
+        Shuffle.SetScope(Grid.IsReady && _collection is { Source: CatalogSources.LibraryCollection or CatalogSources.UserCollection } collection
+            ? new LibraryShuffleScope(collection.Source, collection.CollectionId) : null);
 
     private void Show(string source, string title, string description, CollectionRouteParameter? collection)
     {
         StopFollowingCards();
+        Shuffle.Reset();
         _collection = collection;
+        CollectionNotice = "";
+        IsOwnCollection = CanEditCollection = false;
         Source = source;
         LeaveHistory();
         IsTitlesTab = false;

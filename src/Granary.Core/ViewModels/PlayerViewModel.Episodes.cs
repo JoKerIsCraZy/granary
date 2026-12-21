@@ -28,7 +28,7 @@ public sealed partial class PlayerViewModel
     /// <summary>The episode after, as Previous starts its episode.</summary>
     [RelayCommand]
     private Task PlayNextEpisodeAsync() =>
-        _nextUp.Next is { } next ? StartAsync(Following(PlayRequest.ResumeWithoutRewind(next.ContentId))) : Task.CompletedTask;
+        HasNextEpisode && _nextUp.Next is { } next ? StartAsync(Following(PlayRequest.ResumeWithoutRewind(next.ContentId))) : Task.CompletedTask;
 
     // An episode around the title that plays goes on with it: when a phone started that title, only for its sign-in.
     private PlayRequest Following(PlayRequest episode) => episode.BoundAs(_request);

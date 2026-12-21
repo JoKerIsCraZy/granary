@@ -6,6 +6,11 @@ release's section is what its update says it changes (docs/release.md).
 
 ## [Unreleased]
 
+### Added
+
+- **Shuffle** plays movies and episodes from a library, series, season or collection. Pick Another changes what
+  plays next. Stop shuffling takes you back to the page you started from.
+
 ## [0.6.5] - 2026-12-13
 
 ### Added

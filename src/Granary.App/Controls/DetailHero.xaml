@@ -311,8 +311,8 @@
                 <controls:StarRating x:Name="RatingStars" Height="50" FontSize="20" Visibility="{x:Bind ViewModel.CanRate, Mode=OneWay}"
                                      Value="{x:Bind ViewModel.UserRating, Mode=OneWay}" RateCommand="{x:Bind ViewModel.RateCommand}" />
                 <!--
-                    Movies and series have the watchlist and collections; a film or an episode Download, a season Download season;
-                    and each a Watch Party to start.
+                    Shuffle comes first on a series or season, as in the web's ActionBar. Movies and series have
+                    the watchlist and collections. Download, the Watch Party and reporting follow when available.
                 -->
                 <Button x:Name="MoreButton" Style="{StaticResource HeroIconButtonStyle}"
                         Visibility="{x:Bind controls:DetailHero.Any(ViewModel.ShowsMoreMenu, Party.IsOffered, Report.IsOffered), Mode=OneWay}"
@@ -325,6 +325,12 @@
                     </FontIcon>
                     <Button.Flyout>
                         <MenuFlyout Placement="BottomEdgeAlignedLeft">
+                            <MenuFlyoutItem Text="{x:Bind t:AppText.Get('web.detail.actions.shuffle')}" Command="{x:Bind ViewModel.Shuffle.StartCommand}"
+                                            Visibility="{x:Bind ViewModel.Shuffle.IsAvailable, Mode=OneWay}">
+                                <MenuFlyoutItem.Icon>
+                                    <FontIcon Glyph="&#xE8B1;" />
+                                </MenuFlyoutItem.Icon>
+                            </MenuFlyoutItem>
                             <MenuFlyoutItem Text="{x:Bind ViewModel.WatchlistLabel, Mode=OneWay}" Command="{x:Bind ViewModel.ToggleWatchlistCommand}"
                                             Visibility="{x:Bind ViewModel.CanFavorite, Mode=OneWay}">
                                 <MenuFlyoutItem.Icon>

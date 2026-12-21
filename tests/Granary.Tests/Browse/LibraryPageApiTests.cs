@@ -57,7 +57,7 @@ public sealed class LibraryPageApiTests
     {
         _silo.On(HttpMethod.Get, "api/v2/shuffles/capabilities", ScriptedSilo.Json(HttpStatusCode.OK, LibraryPayloads.ShuffleAvailable));
 
-        var capability = await Api.GetShuffleCapabilityAsync(ScriptedSilo.Base, TestContext.Current.CancellationToken);
+        var capability = await Api.GetShuffleCapabilityAsync(ScriptedSilo.Base, "7", TestContext.Current.CancellationToken);
 
         Assert.True(capability.CanShuffle(LibraryPageApi.LibraryScope));
         Assert.False(capability.CanShuffle("playlist"));
@@ -70,11 +70,14 @@ public sealed class LibraryPageApiTests
     {
         _silo.On(HttpMethod.Post, "api/v2/shuffles", ScriptedSilo.Json(HttpStatusCode.Created, LibraryPayloads.Shuffle));
 
-        var shuffle = await Api.StartLibraryShuffleAsync(ScriptedSilo.Base, "1", TestContext.Current.CancellationToken);
+        var shuffle = await Api.StartShuffleAsync(ScriptedSilo.Base, "7", new LibraryShuffleScope("library", "1"), TestContext.Current.CancellationToken);
 
         Assert.Equal("17", shuffle.Id);
         Assert.Equal("movie:alien-1979", shuffle.Current!.ContentId);
         Assert.Equal("movie", shuffle.Current.Type);
+        Assert.Equal("Filme", shuffle.Scope?.Title);
+        Assert.Equal("movie:heat-1995", shuffle.Next?.ContentId);
+        Assert.Equal("?image_size=large", Assert.Single(_silo.Sent).Uri.Query);
         Assert.Equal("""{"scope":{"kind":"library","id":"1"}}""", Assert.Single(_silo.Sent).Body);
     }
 
@@ -83,9 +86,44 @@ public sealed class LibraryPageApiTests
     {
         _silo.On(HttpMethod.Post, "api/v2/shuffles", ScriptedSilo.Problem(409, ProblemCodes.Conflict));
 
-        var error = await Assert.ThrowsAsync<SiloApiException>(() => Api.StartLibraryShuffleAsync(ScriptedSilo.Base, "1", TestContext.Current.CancellationToken));
+        var error = await Assert.ThrowsAsync<SiloApiException>(() => Api.StartShuffleAsync(ScriptedSilo.Base, "7", new LibraryShuffleScope("library", "1"), TestContext.Current.CancellationToken));
 
         Assert.Equal(409, error.Status);
+    }
+
+    [Fact]
+    public async Task ShuffleOperations_PinTheProfile_AndNameThePickTheyActOn()
+    {
+        const string path = "api/v2/shuffles/a%2Fb";
+        var ok = ScriptedSilo.Json(HttpStatusCode.OK, LibraryPayloads.Shuffle);
+        _silo.On(HttpMethod.Get, path, ok)
+            .On(HttpMethod.Post, path + "/advance", ok)
+            .On(HttpMethod.Post, path + "/skip", ok)
+            .On(HttpMethod.Delete, path, ScriptedSilo.NoContent());
+        var token = TestContext.Current.CancellationToken;
+
+        await Api.GetShuffleAsync(ScriptedSilo.Base, "7", "a/b", token);
+        await Api.AdvanceShuffleAsync(ScriptedSilo.Base, "7", "a/b", "playing", token);
+        await Api.SkipShuffleItemAsync(ScriptedSilo.Base, "7", "a/b", "offered", token);
+        await Api.DeleteShuffleAsync(ScriptedSilo.Base, "7", "a/b", token);
+
+        Assert.All(_silo.Sent, request =>
+        {
+            Assert.Equal(SiloAuth.Profile, request.Auth);
+            Assert.Equal("7", request.AsProfile);
+            Assert.Equal(request.Method == HttpMethod.Delete ? "" : "?image_size=large", request.Uri.Query);
+        });
+        Assert.Equal("""{"from_content_id":"playing"}""", _silo.Sent[1].Body);
+        Assert.Equal("""{"next_content_id":"offered"}""", _silo.Sent[2].Body);
+        Assert.Null(_silo.Sent[3].Body);
+    }
+
+    [Fact]
+    public async Task ShuffleDelete_RefusesADotSegmentBeforeSending()
+    {
+        await Assert.ThrowsAsync<ArgumentException>(() =>
+            Api.DeleteShuffleAsync(ScriptedSilo.Base, "7", "..", TestContext.Current.CancellationToken));
+        Assert.Empty(_silo.Sent);
     }
 
     [Fact]

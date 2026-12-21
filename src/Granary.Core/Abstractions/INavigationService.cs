@@ -127,6 +127,9 @@ public interface INavigationService
 
     bool CanGoBack { get; }
 
+    /// <summary>Starts of the player overlay. A start leaves the page underneath active, including any requests on their way.</summary>
+    long PlayerStarts => 0;
+
     void NavigateTo(AppRoute route, object? parameter = null);
 
     /// <summary>Navigates and forgets the history, for example after sign-in, so Back cannot return to it.</summary>

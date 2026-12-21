@@ -1293,10 +1293,44 @@
       "value": "En curso"
     }
   ],
+  "upNext.pickAnother": [
+    {
+      "type": 0,
+      "value": "Elegir otro"
+    }
+  ],
+  "upNext.pickAnotherFailed": [
+    {
+      "type": 0,
+      "value": "No se pudo elegir otro."
+    }
+  ],
   "upNext.playNow": [
     {
       "type": 0,
       "value": "Reproducir Próximos"
+    }
+  ],
+  "upNext.shuffleContinueFailed": [
+    {
+      "type": 0,
+      "value": "No se pudo continuar la reproducción aleatoria."
+    }
+  ],
+  "upNext.shuffling": [
+    {
+      "type": 0,
+      "value": "Reproducción aleatoria: "
+    },
+    {
+      "type": 1,
+      "value": "scope"
+    }
+  ],
+  "upNext.stopShuffling": [
+    {
+      "type": 0,
+      "value": "Detener reproducción aleatoria"
     }
   ],
   "watchParty.button.imReady": [
@@ -8717,6 +8751,12 @@
       "value": " seleccionados"
     }
   ],
+  "web.catalog.page.shuffle": [
+    {
+      "type": 0,
+      "value": "Aleatorio"
+    }
+  ],
   "web.catalog.page.titleCount": [
     {
       "type": 6,
@@ -12391,6 +12431,12 @@
       "value": "time"
     }
   ],
+  "web.detail.actions.shuffle": [
+    {
+      "type": 0,
+      "value": "Aleatorio"
+    }
+  ],
   "web.detail.actions.startFromFirstEpisode": [
     {
       "type": 0,
@@ -13342,6 +13388,12 @@
     {
       "type": 1,
       "value": "season"
+    }
+  ],
+  "web.detail.seasons.seasonFallback": [
+    {
+      "type": 0,
+      "value": "Temporada"
     }
   ],
   "web.detail.seasons.specials": [
@@ -17234,6 +17286,20 @@
       "value": "La reproducción se detuvo porque estuvo en pausa demasiado tiempo."
     }
   ],
+  "web.player.shuffle.scopeWithParent": [
+    {
+      "type": 1,
+      "value": "parent"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
   "web.player.skip.preview": [
     {
       "type": 0,
@@ -17375,6 +17441,12 @@
     {
       "type": 1,
       "value": "series"
+    }
+  ],
+  "web.player.upNext.headingShuffle": [
+    {
+      "type": 0,
+      "value": "A continuación, al azar"
     }
   ],
   "web.player.upNext.noMoreEpisodes": [

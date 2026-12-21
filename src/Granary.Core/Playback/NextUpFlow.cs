@@ -61,7 +61,7 @@ public sealed class AutoPlayStreak(Func<int> threshold)
 /// <item>Crossing 30 s before the end of an episode shows the screen, as the web player does; the video goes on small.</item>
 /// <item>At the end the screen counts down 10 s and plays the next episode, when auto-play is on, the viewer has not
 /// turned the prompt away (Cancel, Keep watching, a pause or a seek during the card), and neither <see cref="AutoPlayStreak"/>
-/// nor the sleep timer (<see cref="Hold"/>) holds it back. A movie's end leaves the player.</item>
+/// nor the sleep timer (<see cref="Hold"/>) holds it back. A movie's end leaves the player outside a shuffle.</item>
 /// </list>
 /// </summary>
 public sealed class NextUpFlow
@@ -72,7 +72,7 @@ public sealed class NextUpFlow
     // Positions further apart than this come from a seek, not from playing on: a seek past a point does not cross it.
     private const double PlayingStep = 5;
 
-    private bool _isEpisode;
+    private bool _hasPostRoll;
     private MarkerSettings _settings = MarkerSettings.Default;
     private bool _gated;
     private double? _creditsStart;
@@ -114,10 +114,10 @@ public sealed class NextUpFlow
     public bool IsAskingStillWatching => _gated && _settings.AutoPlayNext && !_dismissed && !_countdownStopped;
 
     /// <summary>A new playback: an episode or not, the profile's settings, and whether the pass-out gate holds.</summary>
-    public void Start(bool isEpisode, MarkerSettings settings, bool gated)
+    public void Start(bool isEpisode, MarkerSettings settings, bool gated, bool isShuffle = false)
     {
         ArgumentNullException.ThrowIfNull(settings);
-        _isEpisode = isEpisode;
+        _hasPostRoll = isEpisode || isShuffle;
         _settings = settings;
         _gated = gated;
         _creditsStart = null;
@@ -132,9 +132,13 @@ public sealed class NextUpFlow
     /// <summary>Where the credits start, from the playing file's markers; null without.</summary>
     public void TakeCredits(double? creditsStart) => _creditsStart = creditsStart;
 
-    /// <summary>The next episode as resolved, null when there is none. An end reached before starts its countdown now.</summary>
+    /// <summary>A different pick gets the full countdown. No pick ends the countdown, even after the title has ended.</summary>
     public void TakeNext(NextEpisode? next, TimeSpan now)
     {
+        if (next?.ContentId != Next?.ContentId)
+        {
+            _countdownEnds = null;
+        }
         Next = next;
         if (_ended)
         {
@@ -159,7 +163,7 @@ public sealed class NextUpFlow
                 _cardArmed = true;
             }
             double screenPoint = duration - ScreenSecondsBeforeEnd;
-            if (_isEpisode && screenPoint > 0 && last < screenPoint && position >= screenPoint)
+            if (_hasPostRoll && screenPoint > 0 && last < screenPoint && position >= screenPoint)
             {
                 _screenArmed = true;
             }
@@ -176,7 +180,7 @@ public sealed class NextUpFlow
             return NextUpStep.None;
         }
         _ended = true;
-        if (!_isEpisode)
+        if (!_hasPostRoll)
         {
             return NextUpStep.Leave;
         }
@@ -200,6 +204,14 @@ public sealed class NextUpFlow
         }
         Show(now);
         return NextUpStep.None;
+    }
+
+    /// <summary>A shuffle advance failed. Keep its offer on screen and leave the retry to the viewer.</summary>
+    internal void WaitForViewer(TimeSpan now)
+    {
+        _countdownStopped = true;
+        _countdownEnds = null;
+        Show(now);
     }
 
     /// <summary>The viewer paused: during the card that means staying, so its countdown stops and the end waits.</summary>
@@ -281,7 +293,7 @@ public sealed class NextUpFlow
 
     private void Show(TimeSpan now)
     {
-        View = (_ended || (_screenArmed && !_dismissed)) && _isEpisode ? NextUpView.Screen
+        View = (_ended || (_screenArmed && !_dismissed)) && _hasPostRoll ? NextUpView.Screen
             : _cardArmed && !_ended && !_dismissed && Next is not null ? NextUpView.Card
             : NextUpView.None;
         Seconds = View switch

@@ -1,3 +1,5 @@
+using Granary.Core.Api.Catalog;
+
 namespace Granary.Core.Playback;
 
 /// <summary>
@@ -44,7 +46,10 @@ public sealed record PlayRequest
     /// <summary>The Watch Party plays this title: the room decides play, pause and position.</summary>
     public bool IsWatchParty { get; private init; }
 
-    /// <summary>The one file a Watch Party plays for everyone; kept through every replan. Null lets the client choose.</summary>
+    /// <summary>The server's shuffle at the start of this pick. Its next card is available even if a refresh fails.</summary>
+    public LibraryShuffle? Shuffle { get; private init; }
+
+    /// <summary>The file a Watch Party plays for everyone, or a later part of one shuffle pick. Null lets the client choose.</summary>
     public string? PinnedFileId { get; private init; }
 
     /// <summary>The room's playback epoch this request starts; a new one is a new title for the player.</summary>
@@ -54,8 +59,8 @@ public sealed record PlayRequest
     public PrePlayChoice? Choice { get; private init; }
 
     /// <summary>
-    /// The saved server, by its entry id, the title may play from (<see cref="OnlyFor"/>): a title Silo's phone app started
-    /// was checked against the PC's sign-in, and plays only while that still holds. Null for every other way in.
+    /// The saved server, by its entry id, a shuffle or a title Silo's phone app started may play from (<see cref="OnlyFor"/>).
+    /// Both belong to the sign-in that asked for them. Null for every other way in.
     /// </summary>
     public string? OnlyForServer { get; private init; }
 
@@ -84,6 +89,19 @@ public sealed record PlayRequest
         ArgumentException.ThrowIfNullOrWhiteSpace(contentId);
         return new PlayRequest { ContentId = contentId, FromBeginning = true, Choice = choice };
     }
+
+    /// <summary>Every shuffle pick plays from the beginning, for the profile that started it.</summary>
+    public static PlayRequest Shuffled(LibraryShuffle shuffle, string serverEntryId, string profileId)
+    {
+        ArgumentNullException.ThrowIfNull(shuffle);
+        if (!shuffle.IsPlayable)
+        {
+            throw new ArgumentException("The shuffle needs an id and a playable current pick.", nameof(shuffle));
+        }
+        return FromStart(shuffle.Current!.ContentId).OnlyFor(serverEntryId, profileId) with { Shuffle = shuffle };
+    }
+
+    internal PlayRequest NextShufflePart(string fileId) => this with { PinnedFileId = fileId };
 
     /// <summary>
     /// Plays <paramref name="contentId"/> from <paramref name="startSeconds"/> of its own time, where another device (Silo's

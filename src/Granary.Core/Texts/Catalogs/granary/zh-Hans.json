@@ -251,8 +251,6 @@
   "granary.library.loadingTitles": "正在加载作品",
   "granary.library.orderName": "顺序：{order}",
   "granary.library.recommendedEmpty": "暂无推荐。所有作品都在“媒体库”标签页中。",
-  "granary.library.shuffleName": "随机：打开一部随机作品",
-  "granary.library.shuffleTooltip": "打开一部随机作品",
   "granary.library.sortName": "排序方式：{sort}",
   "granary.library.titleCountAbout": "{count, plural, other {约{count_text}部作品}}",
   "granary.library.unavailableTitle": "此媒体库不可用",

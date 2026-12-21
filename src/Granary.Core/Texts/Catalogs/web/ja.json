@@ -1293,10 +1293,44 @@
       "value": "視聴中"
     }
   ],
+  "upNext.pickAnother": [
+    {
+      "type": 0,
+      "value": "別の作品を選ぶ"
+    }
+  ],
+  "upNext.pickAnotherFailed": [
+    {
+      "type": 0,
+      "value": "別の作品を選べませんでした。"
+    }
+  ],
   "upNext.playNow": [
     {
       "type": 0,
       "value": "次のエピソードを再生"
+    }
+  ],
+  "upNext.shuffleContinueFailed": [
+    {
+      "type": 0,
+      "value": "シャッフルを続行できませんでした。"
+    }
+  ],
+  "upNext.shuffling": [
+    {
+      "type": 1,
+      "value": "scope"
+    },
+    {
+      "type": 0,
+      "value": "をシャッフル中"
+    }
+  ],
+  "upNext.stopShuffling": [
+    {
+      "type": 0,
+      "value": "シャッフルを停止"
     }
   ],
   "watchParty.button.imReady": [
@@ -7786,6 +7820,12 @@
       "value": "件選択中"
     }
   ],
+  "web.catalog.page.shuffle": [
+    {
+      "type": 0,
+      "value": "シャッフル"
+    }
+  ],
   "web.catalog.page.titleCount": [
     {
       "type": 6,
@@ -11032,6 +11072,12 @@
       "value": "から再開"
     }
   ],
+  "web.detail.actions.shuffle": [
+    {
+      "type": 0,
+      "value": "シャッフル"
+    }
+  ],
   "web.detail.actions.startFromFirstEpisode": [
     {
       "type": 0,
@@ -11849,6 +11895,12 @@
     {
       "type": 1,
       "value": "season"
+    }
+  ],
+  "web.detail.seasons.seasonFallback": [
+    {
+      "type": 0,
+      "value": "シーズン"
     }
   ],
   "web.detail.seasons.specials": [
@@ -15283,6 +15335,20 @@
       "value": "一時停止の時間が長すぎたため、再生を停止しました。"
     }
   ],
+  "web.player.shuffle.scopeWithParent": [
+    {
+      "type": 1,
+      "value": "parent"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
   "web.player.skip.preview": [
     {
       "type": 0,
@@ -15402,6 +15468,12 @@
     {
       "type": 0,
       "value": "を見終わりました"
+    }
+  ],
+  "web.player.upNext.headingShuffle": [
+    {
+      "type": 0,
+      "value": "次にランダム再生"
     }
   ],
   "web.player.upNext.noMoreEpisodes": [

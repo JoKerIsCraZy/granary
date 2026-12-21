@@ -1293,10 +1293,44 @@
       "value": "On Deck"
     }
   ],
+  "upNext.pickAnother": [
+    {
+      "type": 0,
+      "value": "Pick Another"
+    }
+  ],
+  "upNext.pickAnotherFailed": [
+    {
+      "type": 0,
+      "value": "Couldn't pick another."
+    }
+  ],
   "upNext.playNow": [
     {
       "type": 0,
       "value": "Play Next Up"
+    }
+  ],
+  "upNext.shuffleContinueFailed": [
+    {
+      "type": 0,
+      "value": "Couldn't continue the shuffle."
+    }
+  ],
+  "upNext.shuffling": [
+    {
+      "type": 0,
+      "value": "Shuffling "
+    },
+    {
+      "type": 1,
+      "value": "scope"
+    }
+  ],
+  "upNext.stopShuffling": [
+    {
+      "type": 0,
+      "value": "Stop shuffling"
     }
   ],
   "watchParty.button.imReady": [
@@ -8314,6 +8348,12 @@
       "value": " selected"
     }
   ],
+  "web.catalog.page.shuffle": [
+    {
+      "type": 0,
+      "value": "Shuffle"
+    }
+  ],
   "web.catalog.page.titleCount": [
     {
       "type": 6,
@@ -11760,6 +11800,12 @@
       "value": "time"
     }
   ],
+  "web.detail.actions.shuffle": [
+    {
+      "type": 0,
+      "value": "Shuffle"
+    }
+  ],
   "web.detail.actions.startFromFirstEpisode": [
     {
       "type": 0,
@@ -12640,6 +12686,12 @@
     {
       "type": 1,
       "value": "season"
+    }
+  ],
+  "web.detail.seasons.seasonFallback": [
+    {
+      "type": 0,
+      "value": "Season"
     }
   ],
   "web.detail.seasons.specials": [
@@ -16367,6 +16419,20 @@
       "value": "Playback stopped because it was paused for too long."
     }
   ],
+  "web.player.shuffle.scopeWithParent": [
+    {
+      "type": 1,
+      "value": "parent"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
   "web.player.skip.preview": [
     {
       "type": 0,
@@ -16497,6 +16563,12 @@
     {
       "type": 1,
       "value": "series"
+    }
+  ],
+  "web.player.upNext.headingShuffle": [
+    {
+      "type": 0,
+      "value": "Up next at random"
     }
   ],
   "web.player.upNext.noMoreEpisodes": [

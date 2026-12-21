@@ -32,7 +32,8 @@ public sealed partial class LibraryCollectionsViewModel : ObservableObject
     private readonly LibraryPageApi _pages;
     private readonly ImageParameterCache _images;
     private readonly ILogger _logger;
-    private readonly Dictionary<string, string> _sources = new(StringComparer.Ordinal);
+    // Personal and library collections can share an id. The shelf card identifies which was opened.
+    private readonly Dictionary<MediaCard, string> _sources = new(ReferenceEqualityComparer.Instance);
     private ServerEntry? _server;
     private Library? _library;
     private ImageSizes _sizes = ImageSizes.Default;
@@ -65,6 +66,9 @@ public sealed partial class LibraryCollectionsViewModel : ObservableObject
     public partial MediaCard? OpenCollection { get; private set; }
 
     public bool IsCollectionOpen => OpenCollection is not null;
+
+    internal LibraryShuffleScope? ShuffleScope => Items.IsReady && OpenCollection is { } card && _sources.TryGetValue(card, out var source)
+        ? new LibraryShuffleScope(source, card.Id) : null;
 
     public bool IsShelvesShown => OpenCollection is null;
 
@@ -152,7 +156,7 @@ public sealed partial class LibraryCollectionsViewModel : ObservableObject
     private async Task OpenAsync(MediaCard? collection)
     {
         if (collection is null || _server is not { } server || _library is not { } library
-            || !_sources.TryGetValue(collection.Id, out string? source))
+            || !_sources.TryGetValue(collection, out string? source))
         {
             return;
         }
@@ -167,7 +171,7 @@ public sealed partial class LibraryCollectionsViewModel : ObservableObject
         {
             images = ImageParameters.None;
         }
-        if (token.IsCancellationRequested || OpenCollection != collection)
+        if (token.IsCancellationRequested || !ReferenceEquals(OpenCollection, collection))
         {
             return;
         }
@@ -220,13 +224,14 @@ public sealed partial class LibraryCollectionsViewModel : ObservableObject
 
     private MediaCard CardOf(LibraryCollectionCard collection, string source, Uri server)
     {
-        _sources[collection.Id] = source;
         string count = AppText.Number(collection.ItemCount);
-        return new MediaCard(collection.Id, CardType, collection.Title)
+        var card = new MediaCard(collection.Id, CardType, collection.Title)
         {
             Shape = MediaCardShape.Poster,
             Subtitle = AppText.Upper(AppText.Get("granary.library.collectionTitles", ("count", collection.ItemCount), ("count_text", count))),
             ImageUrl = ArtworkUrl.Resolve(server, collection.PosterUrl),
         };
+        _sources[card] = source;
+        return card;
     }
 }
