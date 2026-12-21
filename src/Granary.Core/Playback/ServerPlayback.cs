@@ -203,6 +203,23 @@ public sealed partial class ServerPlayback : IServerPlayback
 
     public string? SessionId => _stopping ? null : _progress?.SessionId;
 
+    // Only the stream that reached its first frame. During a change the new session and file can already be known
+    // while the player still shows the previous stream's time.
+    public PlaybackReportSource? ReportSource
+    {
+        get
+        {
+            if (!_started || Status.Phase != ServerPlaybackPhase.Playing || PlanChange != PlanChange.None
+                || _context is not { AccountId: { Length: > 0 } account } context || SessionId is not { Length: > 0 and <= 128 } session
+                || _loaded is not { } loaded || !ReferenceEquals(loaded.Plan, _plan))
+            {
+                return null;
+            }
+            string fileId = loaded.Plan.EffectiveMediaFileId is { Length: > 0 } id ? id : context.Version.FileId;
+            return new PlaybackReportSource(new(context.Server.Id, context.Server.BaseUri, account, context.ProfileId), session, fileId);
+        }
+    }
+
     public bool CanReachInPlace(double sourceSeconds) =>
         _plan is { } plan && _started && !_recovering && (plan.Timeline.CanSeekAnywhere || IsInsideStream(plan.Timeline, sourceSeconds));
 

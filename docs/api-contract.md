@@ -1767,17 +1767,22 @@ reopen, withdraw) and the administrators' queue (`/api/v2/admin/issues…`, trac
   `allowed`. `categories` come in display order (`video`, `audio`, `subtitles`, `metadata`, `version`, `other`); one
   Granary does not know reads as `other`. `shared_with_tracker` says new issues also go to an outside tracker with the
   reporter's words and profile name, which the dialog then says. An older server answers 404 and one with reporting
-  turned off `409 capability_disabled`: both hide the feature. Granary keeps the answer five minutes per server and
-  profile, as the web's query does, and reads it again on every opening of the dialog, which cannot send until that
-  read is in.
+  turned off `409 capability_disabled`. Both hide the feature. Granary keeps the answer five minutes per server,
+  account and profile. Each opening of the dialog reads it again. The audience and the send button wait for that read.
 - `POST /api/v2/issues` as the profile the dialog was opened for, with
   `{ "submission_id", "target": { "kind": "movie"|"series"|"season"|"episode", "content_id" }, "category",
-  "description"?, "media_file_id"? }` → 201 with the report the server made; Granary reads its `id`, `issue_id`,
-  `status` and `category`. `submission_id` is a new UUID per report and stays the same when the same
+  "description"?, "media_file_id"?, "position_ms"?, "playback_session_id"?, "client_observations"? }` → 201 with
+  the report the server made. Granary reads its `id`, `issue_id`, `status` and `category`.
+  `submission_id` is a new UUID per report and stays the same when the same
   report is sent again after a failure (the server then answers with the report the first try made); a changed report
   gets a new one. `description` is at most 2000 characters, required for `other`, left out when blank.
-  `media_file_id` names the version picked for a movie or episode with two or more files; left out for all versions.
-  The player's fields (`position_ms`, `playback_session_id`, `client_observations`) are not sent yet.
+  A title page sends `media_file_id` for one version picked among two or more and leaves it out for all versions.
+  The player sends the playing file's id even for a single version, the title's position in milliseconds (rounded,
+  at least zero) and the playback session id (up to 128 characters). The server uses the session to attach the playback
+  details for administrators. It rejects a session that belongs to another viewer with 422. The player alone also
+  sends `client_observations` with `decode_engine` ("libmpv"), `subtitle_delay_ms` for a nonzero delay within ±600000 ms
+  and `dropped_frames` when mpv gives a count (zero included). All come from the moment the viewer opened the form.
+
   Refusals, as the web words them: 404 the title is no longer the viewer's; `409 capability_disabled` reporting is off
   (the entry then goes); 429 with `Retry-After` the daily limit of 100 writes or throttling ("try again later"); 429
   without it the limit of 20 open reports. There is no problem code for the daily limit: `Retry-After` tells them

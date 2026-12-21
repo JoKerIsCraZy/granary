@@ -14397,6 +14397,12 @@
       "value": " caracteres."
     }
   ],
+  "web.issues.report.playbackIncluded": [
+    {
+      "type": 0,
+      "value": "Os detalhes da reprodução (versão e marcação de tempo) são incluídos."
+    }
+  ],
   "web.issues.report.send": [
     {
       "type": 0,
@@ -14421,10 +14427,30 @@
       "value": "Problema relatado"
     }
   ],
+  "web.issues.report.subjectAtPosition": [
+    {
+      "type": 1,
+      "value": "subject"
+    },
+    {
+      "type": 0,
+      "value": " · em "
+    },
+    {
+      "type": 1,
+      "value": "position"
+    }
+  ],
   "web.issues.report.title": [
     {
       "type": 0,
       "value": "Relatar um problema"
+    }
+  ],
+  "web.issues.report.titleIncluded": [
+    {
+      "type": 0,
+      "value": "Os detalhes deste título são incluídos."
     }
   ],
   "web.issues.report.versionLabel": [

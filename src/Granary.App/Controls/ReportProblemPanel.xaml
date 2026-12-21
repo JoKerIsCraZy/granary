@@ -1,9 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    "Report an issue", as the web's ReportProblemDialog.tsx: the title, the title it is about, who sees the report (and the
-    issue tracker when one is connected), "What's wrong?" with the server's categories as round chips, the Version for a
-    movie or episode with several files, the note, and Cancel and Report issue. Once sent, "Issue reported" with Done.
-    Shown in a ContentDialog (DetailHero.xaml.cs), which Esc closes.
+    "Report an issue", as the web's ReportProblemDialog.tsx: the subject (with the time when playing), a category, the
+    version where the viewer can pick one, the note, what goes with it and who sees it. Once sent, "Issue reported" with Done.
 -->
 <UserControl
     x:Class="Granary.App.Controls.ReportProblemPanel"
@@ -28,7 +26,6 @@
                            AutomationProperties.HeadingLevel="Level1" />
                 <TextBlock Text="{x:Bind ViewModel.Subject, Mode=OneWay}" FontFamily="{StaticResource SiloFontMedium}" FontWeight="Medium" FontSize="14"
                            TextWrapping="Wrap" Visibility="{x:Bind ViewModel.HasSubject, Mode=OneWay}" />
-                <TextBlock Text="{x:Bind ViewModel.Intro, Mode=OneWay}" FontSize="14" Foreground="{StaticResource SiloMutedBrush}" TextWrapping="Wrap" />
             </StackPanel>
 
             <!-- The web's fieldset of chips: the chosen one filled with the accent, the others outlined. -->
@@ -74,6 +71,9 @@
                 <TextBlock Text="{x:Bind ViewModel.NoteHint}" FontSize="12" Foreground="{StaticResource SiloMutedBrush}" TextWrapping="Wrap"
                            Visibility="{x:Bind ViewModel.ShowsNoteHint, Mode=OneWay}" />
             </StackPanel>
+
+            <TextBlock Text="{x:Bind ViewModel.Disclosure, Mode=OneWay}" FontSize="12" Foreground="{StaticResource SiloMutedBrush}"
+                       TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
 
             <TextBlock Text="{x:Bind ViewModel.Error, Mode=OneWay}" FontSize="14" Foreground="{StaticResource SiloDestructiveBrush}" TextWrapping="Wrap"
                        Visibility="{x:Bind ViewModel.HasError, Mode=OneWay}" AutomationProperties.LiveSetting="Assertive" />

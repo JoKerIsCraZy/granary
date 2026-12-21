@@ -328,51 +328,16 @@ public sealed partial class DetailHero : UserControl
         }
     }
 
-    // The web's ReportProblemDialog: it closes with Cancel or Done, or once reporting turned off or the profile it was for left.
     // Focus goes back to the More button, where the menu was.
     private async void OnReportClick(object sender, RoutedEventArgs e)
     {
-        if (XamlRoot is not { } root || !Report.Open())
+        if (XamlRoot is { } root)
         {
-            return;
-        }
-        ReportProblemPanel? panel = null;
-        ContentDialog? dialog = null;
-        void CloseWhenDone(object? s, PropertyChangedEventArgs args)
-        {
-            if (args.PropertyName == nameof(ReportProblemViewModel.IsDone) && Report.IsDone)
-            {
-                dialog?.Hide();
-            }
-        }
-        Report.PropertyChanged += CloseWhenDone;
-        try
-        {
-            panel = new ReportProblemPanel(Report);
-            dialog = new ContentDialog
-            {
-                XamlRoot = root,
-                Content = panel,
-                DefaultButton = ContentDialogButton.None,
-            };
-            AutomationProperties.SetName(dialog, Report.Title);
-            await dialog.ShowAsync();
+            await ReportProblemPanel.ShowAsync(root, Report);
             if (IsLoaded)
             {
                 MoreButton.Focus(FocusState.Programmatic);
             }
-        }
-        catch (Exception ex)
-        {
-            // async void: nothing may escape (another dialog may already be open).
-            App.Services.GetRequiredService<ILogger<DetailHero>>().LogWarning("The report dialog could not be shown: {Error}", ex.GetType().Name);
-        }
-        finally
-        {
-            Report.PropertyChanged -= CloseWhenDone;
-            panel?.Detach();
-            // Esc closes the dialog too: the report is put away either way.
-            Report.FinishCommand.Execute(null);
         }
     }
 

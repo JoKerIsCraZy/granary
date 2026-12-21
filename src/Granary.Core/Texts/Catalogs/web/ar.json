@@ -16488,6 +16488,12 @@
       "value": " حرف."
     }
   ],
+  "web.issues.report.playbackIncluded": [
+    {
+      "type": 0,
+      "value": "تُرفق تفاصيل التشغيل (الإصدار والطابع الزمني)."
+    }
+  ],
   "web.issues.report.send": [
     {
       "type": 0,
@@ -16512,10 +16518,30 @@
       "value": "تم الإبلاغ عن المشكلة"
     }
   ],
+  "web.issues.report.subjectAtPosition": [
+    {
+      "type": 1,
+      "value": "subject"
+    },
+    {
+      "type": 0,
+      "value": " · عند "
+    },
+    {
+      "type": 1,
+      "value": "position"
+    }
+  ],
   "web.issues.report.title": [
     {
       "type": 0,
       "value": "الإبلاغ عن مشكلة"
+    }
+  ],
+  "web.issues.report.titleIncluded": [
+    {
+      "type": 0,
+      "value": "تُرفق تفاصيل هذا العمل."
     }
   ],
   "web.issues.report.versionLabel": [

@@ -2037,9 +2037,9 @@ web.home.page.title
 # Next Up are Home's (src/Granary.Core/ViewModels/HomeRowViewModel.cs).
 web.home.sectionRow.seriesType
 
-# "Report an issue" on a title's page, in the words of the web's report dialog (components/issues/ReportProblemDialog.tsx),
-# its menu entry (pages/ItemDetail/components/ActionBar.tsx), lib/issueText.ts and reportProblemVersions.ts:
-# src/Granary.App/Controls/ReportProblemPanel.xaml(.cs), DetailHero.xaml and src/Granary.Core/ViewModels/Issues.
+# "Report an issue" on a title's page or in the player (pages/ItemDetail/components/ActionBar.tsx, playback/WatchIssueReport.tsx),
+# in the words of the web's components/issues/ReportProblemDialog.tsx, lib/issueText.ts and reportProblemVersions.ts:
+# src/Granary.App/Controls/ReportProblemPanel.xaml(.cs), DetailHero.xaml, PlayerPage.xaml and src/Granary.Core/ViewModels/Issues.
 web.issues.actions.reportProblem
 web.issues.category.audio
 web.issues.category.metadata
@@ -2060,11 +2060,14 @@ web.issues.report.noteLabelRequired
 web.issues.report.notePlaceholder
 web.issues.report.noteRequiredHint
 web.issues.report.noteTooLong
+web.issues.report.playbackIncluded
 web.issues.report.send
 web.issues.report.sending
 web.issues.report.sent.description
 web.issues.report.sent.title
+web.issues.report.subjectAtPosition
 web.issues.report.title
+web.issues.report.titleIncluded
 web.issues.report.versionLabel
 web.issues.target.episodeWithTitle
 web.issues.target.season
