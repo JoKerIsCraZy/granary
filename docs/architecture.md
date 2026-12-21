@@ -619,6 +619,19 @@ where Silo's web keeps one by hand (lib/userSettingsNav.ts):
   Only a phone with the key (the code it scanned) gets further, and every frame after is sealed under that key; a
   phone on another server stays connected but sees and controls nothing.
 
+## Issue reports
+
+`IssueReporting` supplies the profile's reporting capability to the sidebar and the report dialog. The profile's
+`MyIssuesViewModel` reads it again on entry. `AdminIssuesViewModel` checks the account and primary profile instead
+and reads only counts for the admin sidebar. The two clients use separate detail models. The viewer's model has no
+place for other reporters, server paths, diagnostics or tracker errors. A notification addresses a profile's report.
+
+`IssueQueueViewModel` and `IssueQueuePanel` share paging, the status tabs and timeline. Every read belongs to the
+server, account and profile that opened the page. A different filter cancels an older read. A write takes one turn
+at a time and uses the same account and profile checks in `SiloHttp`. Leaving clears drafts and private details. A
+confirmation coming back after a profile change cannot send anything. After a reload, a targeted reply still belongs
+to the report selected by id. If that report disappeared, the draft goes with it.
+
 ## Calendar airings
 
 The detail pages read the calendar (docs/api-contract.md 7.13) through `SeriesAirings`, one for the whole app: a season's

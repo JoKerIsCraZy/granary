@@ -254,7 +254,7 @@ View models build `MediaCard`s with the texts already worded; the controls only 
   larger one off. Then Home, Search (`Ctrl+K`), "LIBRARIES" with the libraries the profile browses (its hidden
   ones left out, in its library order: the web's Settings → Libraries), "DISCOVER" (For
   You, Requests while the server takes them, Calendar, Notifications with the unread count in the accent), "YOUR STUFF" (Favorites, Watchlist, Watch
-  Party while the server offers rooms, Collections, History, Downloads while the server lets the profile download or the profile
+  Party while the server offers rooms, Collections, History, Issues while the profile can report, Downloads while the server lets the profile download or the profile
   has downloads on this PC, with the count of its downloads coming or waiting in the accent as Notifications' count, and
   while one comes a 6 px dot in the accent before the count that slowly fades to a third and back every three seconds, and
   stands still while Windows' animation effects are off; the icon-only rail shows the count on the icon, without the
@@ -560,7 +560,7 @@ View models build `MediaCard`s with the texts already worded; the controls only 
   Favorites, Watchlist, Continue Watching, Next Up, read each time it opens and saved at once), All and "Unread (3)",
   then the entries: poster, a dot in the accent and a lighter background while unread, title, "5m ago", what happened
   ("S4E2 — Blind Rooster"), the reasons as pills, a check button to mark it read; 25 at a time with Load more. An entry
-  opens its episode or series and is read from then. The sidebar hides the entry when the server has no inbox and
+  opens its episode, series or issue report and is read from then. The sidebar hides the entry when the server has no inbox and
   reads the count again on the way through the app, at most every half minute. Where the server lists them, Series
   joins All and Unread (and "See which series notify you" the Preferences and the empty inbox): the web's words with a
   Preferences link, a search box (after a 300 ms pause), "All reasons" and "Title (A–Z)" as outlined menus, then the
@@ -568,6 +568,16 @@ View models build `MediaCard`s with the texts already worded; the controls only 
   ("Muted", "Watchlist notifications are off") and their reasons as pills, struck through when off; both lists load as
   the foot comes into view. Mute and Unmute sit at a row's right; "Muted Dark" with Undo stands above the lists, where
   the web shows a toast, and the lists are read again, dimmed until they come.
+- Issues (`IssuesPage`, the web's `pages/Issues.tsx` and `IssueDetail.tsx`) shows the profile's own reports in a
+  centred column up to 896 px wide. The flag and title sit over All, Open, Resolved and Dismissed. The list shows
+  each title, season or episode, category, date and status. Four blank rows hold its place while it loads. Load more
+  adds another 25. An issue notification goes straight to the report it names.
+  - A report opens in place. All issues leads back to the list. The report shows its title link, status and category
+    badges, dates, version, playback position and whether playback details accompanied it. The viewer sees their
+    description, an administrator's note and the timeline addressed to them.
+  - Where comments are supported, a disclosure beside the editor says when they also go to an outside tracker.
+    Fixed for me can leave the issue open if others reported it too. Closed reports offer Reopen. Withdraw asks
+    first. For a title no longer accessible only a receipt with its category, status, dates and Withdraw remains.
 - Requests (`RequestsPage`, the web's `pages/Requests.tsx`): the title and what the page is for, Discover and "Yours 2"
   as line tabs (the picked one white with a white bar under it). Discover: rows of TMDB posters with their state
   (AVAILABLE, APPROVED, …, or why they cannot be requested); a title in the library opens there. Above Discover, the
@@ -1797,7 +1807,7 @@ entry is chosen, and a controller's bumpers, which go from the chosen entry, do 
   once (Game controller, above). Then Sidebar, with
   Reset beside the title while something is hidden or moved: Server logo ("Shows the logo your Silo server's admin set in
   place of the server's name. A server without one shows its name."), then Libraries, Discover and Your Stuff, each a list between
-  hairlines of the entry's icon and name (Requests, Notifications, Watch Party and Downloads: "Shows while your server offers it."), up and down
+  hairlines of the entry's icon and name (Requests, Notifications, Watch Party, Issues and Downloads: "Shows while your server offers it."), up and down
   as 32 px ghost buttons (off at the ends), and the switch; a hidden entry is dimmed. Changes show in the sidebar at
   once.
 - **Title Pages** (`TitlePagesSettingsView` on `TitlePagesSettingsViewModel`, the web's page of that name and its groups
@@ -1998,13 +2008,11 @@ entry is chosen, and a controller's bumpers, which go from the chosen entry, do 
 
 For an administrator (`Account.IsAdmin`) the sidebar offers Admin above Settings, as the web's does. As Settings, the app's
 sidebar gives way to the area's own (`AdminPage`, 260 px): "← Back to App", "Admin", MONITOR with Dashboard and
-Activity (the web's "2 live" in red beside it while streams run), MANAGE with Users (the one page of the web's Users
+Activity (the web's "2 live" in red beside it while streams run), MANAGE with Issues and Users (the one page of the web's Users
 topic Granary has, with its Users, Invitations and Invite Codes tabs), and BUILD at its foot ("1715 · 13ad7a74", "dev build", "load failed"); as in Settings, the head and
-BUILD stay and the pages between them scroll in a window too short for them. Granary has these three pages only; the
-rest of the web's admin stays on the web. The pages switch inside
+BUILD stay and the pages between them scroll in a window too short for them. The pages switch inside
 the area, not in the app's history, so Back to App leaves it in one step. Pages scroll in a centred column of at most
-1400 px, padded 40 px; cards are the surface with a hairline and 16 px corners. Nothing here changes the server except a
-stream's commands on Activity and what Users does to accounts, invitations and invite codes.
+1400 px, padded 40 px; cards are the surface with a hairline and 16 px corners.
 
 - **Words**: the web's admin pages', by their keys, so they come in the language on screen: the area's sidebar, the
   Dashboard's widgets, Activity with its IP lookup and a stream's commands and answers, and the activity indicator
@@ -2056,6 +2064,16 @@ stream's commands on Activity and what Users does to accounts, invitations and i
   the web's. "No active streams" or "No streams match your filters" when nothing shows. The page's subtitle stays
   "2 active streams across 1 node": the web's summary line after it (video transcodes, the bandwidth out, remote and
   paused streams) is not taken yet.
+- **Issues** (`AdminIssuesView` on `AdminIssuesViewModel`, the web's `pages/admin-issues`) has the open count beside it
+  in MANAGE for an acting administrator. The queue opens on Open, with counts on all three status tabs. Pick a
+  category or search after a 300 ms pause. Each row has the poster, report count, latest description and tracker
+  state. A notice when reporting is turned off links to the server's Issues settings. Existing reports stay available.
+  - An issue opens in place with a card per reporter. Playback details, client observations and server paths expand
+    separately. The tracker section shows the state, last check, error and external issue link where provided.
+    Failed or unsupported submissions can be sent again while the issue is open.
+  - The timeline names who can see each message and shows its relay status. Reply on a card selects just that
+    reporter. The editor can also address everyone. Resolve and Dismiss ask for an optional note to reporters.
+    Closed issues offer Reopen. Delete asks first. If the issue changed meanwhile, the detail reloads for review.
 - **Users** (`AdminUsersView` on `AdminUsersViewModel`, the web's `pages/AdminUsers.tsx`): "Users", its line, and on
   the right the web's badge "Public signups on →" (emerald outline) or "Public signups off →" (secondary), shown once the
   settings are read, Access Groups (outline, small) and + Add User (small). The badge and Access Groups open those pages

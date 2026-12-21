@@ -1350,6 +1350,9 @@ tracks ([8.8.1](#881-initial-track-selection-before-start)) → `POST /api/v2/pl
   `series_id`, `series_title`, `episode_id`, `season_number`, `episode_number`, `episode_title`, `poster_url`,
   `reason_flags` (per type: `favorite`, `watchlist`, `continue_watching`, `next_up`, `follower`; requests carry
   `media_type`, `title`, `reason`, `tmdb_id`; ignore other keys).
+- `issue.reply`, `issue.resolved` and `issue.dismissed` carry the viewer's `report_id` in `reason_flags`, with `title`,
+  `season_number`, `episode_number` and `note` when supplied. A notice opens that profile's report (7.20) or, without its
+  id, the personal list. The administrator's `issue_id` never identifies the viewer's report.
 - `GET /api/v2/notifications/unread-count` → `{ "count" }`. `POST /api/v2/notifications/{id}/read` → `204`;
   `POST /api/v2/notifications/read-all` with `{ "through": read_cutoff }` marks what that listing saw, nothing newer.
 - `GET` and `PUT /api/v2/notifications/preferences`: `enabled` (the master switch), `notify_favorites`,
@@ -1758,9 +1761,8 @@ plays its first theme, as the web's `useThemeMusic.ts` and the apps do (docs/arc
 
 ### 7.20 Reporting issues with titles
 
-`silo-server/docs/issues-api.md` (`internal/apiv2/issues.go`, Silo ed9919d0b, 4945e050d, 5893cdb67). Granary uses the
-viewer's two first operations; the viewer's own reports (`GET /api/v2/issues`, `/{id}`, comments, "fixed for me",
-reopen, withdraw) and the administrators' queue (`/api/v2/admin/issues…`, trackers) are not used yet.
+`silo-server/docs/issues-api.md` and `internal/apiv2/issues.go`, `admin_issues.go` at 117e792b. A profile owns its
+reports. An administrator sees the issue those reports concern, with its own id, permissions and timeline.
 
 - `GET /api/v2/issues/status` (profile-scoped) → `{ "state": "available"|"disabled", "allowed", "categories": [...],
   "comments_supported", "shared_with_tracker" }`. "Report an issue" shows only while `state` is `available` and
@@ -1782,6 +1784,37 @@ reopen, withdraw) and the administrators' queue (`/api/v2/admin/issues…`, trac
   (the entry then goes); 429 with `Retry-After` the daily limit of 100 writes or throttling ("try again later"); 429
   without it the limit of 20 open reports. There is no problem code for the daily limit: `Retry-After` tells them
   apart. A create is never retried by itself.
+
+**The viewer's reports** use the same `available` and `allowed` check. All reads and writes for an open page are
+bound to its server, account and profile. Disabled reporting (including `409 capability_disabled`) hides the inbox.
+
+- `GET /api/v2/issues?limit=25[&status=][&cursor=]` returns `items` and `page` (`has_more`, `next_cursor`). Omitting
+  `status` means all. The other filters are `open`, `resolved` and `dismissed`.
+- `GET /api/v2/issues/{id}` returns this profile's report with its target, category, version, position, description,
+  playback attachment flag, dates, status, resolution note and visible `activity`. A `receipt` for a title no longer
+  accessible shows only the category, dates and status. Withdrawal remains possible.
+- `POST /api/v2/issues/{id}/comments` sends `{ "body", "tracker_disclosure_shown"? }` when `comments_supported`.
+  The flag is true only after showing the disclosure for that report's `comments_shared_with_tracker`. Otherwise it is
+  omitted. The server returns the comment. The page reads the report again.
+- `POST /api/v2/issues/{id}/resolve` and `POST /api/v2/issues/{id}/reopen` return the updated report. A fix for one
+  viewer can leave the issue open for others. A conflicting open issue answers 409 on reopen. A write limit answers
+  429. `DELETE /api/v2/issues/{id}` withdraws this report after confirmation.
+
+**The administrator's queue** requires an acting administrator. The profile's ability to file reports is separate.
+
+- `GET /api/v2/admin/issues/counts` returns `open`, `resolved`, `dismissed` and `enabled`. With reporting switched off
+  administrators can still handle existing issues, as in the web's `IssueQueue.tsx`. A missing or forbidden endpoint
+  leaves the menu entry hidden.
+- `GET /api/v2/admin/issues?status=open|resolved|dismissed[&category=][&q=]&limit=25[&cursor=]` returns a page of
+  issues with their poster, `report_count`, `latest_description` and tracker state. `GET /api/v2/admin/issues/{id}`
+  also returns the reports, playback context and client observations, file or folder paths, activity with its
+  audience and relay state, and tracker details. Only HTTP(S) tracker links without user information can open.
+- `POST /api/v2/admin/issues/{id}/replies` sends `{ "body", "report_id"? }`. Omitting `report_id` addresses every
+  reporter. `POST /api/v2/admin/issues/{id}/forward` retries a failed or unsupported tracker submission on an open issue.
+- `PATCH /api/v2/admin/issues/{id}` sends `{ "status", "note"? }`. The optional note accompanies a resolution or
+  dismissal. Reopening sends `open`. Both this change and a confirmed `DELETE /api/v2/admin/issues/{id}` require
+  `If-Match` with the detail response's `ETag`. A 412 triggers a fresh read and leaves the decision to the administrator.
+  Replies, comments and notes are limited to 2000 characters.
 
 ## 8. Playback protocol v3
 

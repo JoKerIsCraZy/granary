@@ -6,6 +6,11 @@ release's section is what its update says it changes (docs/release.md).
 
 ## [Unreleased]
 
+### Added
+
+- **Issues** lets you follow problems you reported, reply to an administrator, mark a fix or reopen a report.
+  Administrators can search the queue, reply to one reporter or everyone and resolve or dismiss an issue.
+
 ## [0.6.5] - 2026-12-13
 
 ### Added

@@ -219,6 +219,11 @@
                         <FontIcon Glyph="&#xE81C;" />
                     </NavigationViewItem.Icon>
                 </NavigationViewItem>
+                <NavigationViewItem Content="{x:Bind t:AppText.Get('web.issues.sidebar.label')}" Tag="Issues" Visibility="Collapsed">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE7C1;" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
                 <!--
                     Only while the server lets the profile download, or while the profile has downloads on this PC. Beside it, as
                     Notifications' unread count, the count of the downloads coming or waiting (DownloadActivity); while one comes, a

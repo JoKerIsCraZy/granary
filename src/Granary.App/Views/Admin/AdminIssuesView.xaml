@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Admin → Issues, as pages/admin-issues/IssueSheet.tsx. The administrator alone gets the reports, playback details,
+     paths, relay results and choice of who hears a reply. -->
+<UserControl
+    x:Class="Granary.App.Views.Admin.AdminIssuesView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:admin="using:Granary.Core.ViewModels.Admin"
+    xmlns:vm="using:Granary.Core.ViewModels.Issues"
+    xmlns:t="using:Granary.Core.Texts"
+    AutomationProperties.Name="{x:Bind ViewModel.Title}">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="ms-appx:///Themes/AdminForms.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <DataTemplate x:Key="IssueFactTemplate" x:DataType="vm:IssueFact">
+                <StackPanel Spacing="2" Margin="0,0,0,6">
+                    <TextBlock Text="{x:Bind Label}" Style="{StaticResource SiloCaptionTextStyle}" TextWrapping="Wrap" />
+                    <TextBlock Text="{x:Bind Value}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+                </StackPanel>
+            </DataTemplate>
+            <!-- Shown above the timeline, after the common header. -->
+            <DataTemplate x:Key="AdminIssueTemplate" x:DataType="admin:AdminIssuesViewModel">
+                <StackPanel Spacing="16">
+                    <Grid ColumnSpacing="8" Padding="0,8" BorderThickness="0,1" BorderBrush="{StaticResource SiloBorderBrush}">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Button Content="{x:Bind t:AppText.Get('web.admin.issues.sheet.resolve')}" Style="{StaticResource AdminSmallPrimaryButtonStyle}"
+                                Visibility="{x:Bind CanClose, Mode=OneWay}" IsEnabled="{x:Bind IsIdle, Mode=OneWay}" Tag="resolved" Click="OnStatusClick" />
+                        <Button Grid.Column="1" Content="{x:Bind t:AppText.Get('web.admin.issues.sheet.dismiss')}" Style="{StaticResource AdminSmallOutlineButtonStyle}"
+                                Visibility="{x:Bind CanClose, Mode=OneWay}" IsEnabled="{x:Bind IsIdle, Mode=OneWay}" Tag="dismissed" Click="OnStatusClick" />
+                        <Button Content="{x:Bind t:AppText.Get('web.admin.issues.sheet.reopen')}" Style="{StaticResource AdminSmallOutlineButtonStyle}"
+                                Visibility="{x:Bind CanReopen, Mode=OneWay}" IsEnabled="{x:Bind IsIdle, Mode=OneWay}" Tag="open" Click="OnStatusClick" />
+                        <Button Grid.Column="2" HorizontalAlignment="Right" Content="{x:Bind t:AppText.Get('web.admin.issues.sheet.delete')}"
+                                Style="{StaticResource AdminGhostButtonStyle}" Foreground="{StaticResource SiloDestructiveBrush}"
+                                Command="{x:Bind DeleteCommand}" IsEnabled="{x:Bind IsIdle, Mode=OneWay}" />
+                    </Grid>
+
+                    <Expander Header="{x:Bind FilesLabel, Mode=OneWay}" Visibility="{x:Bind HasFiles, Mode=OneWay}"
+                              HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
+                        <ItemsRepeater ItemsSource="{x:Bind Files, Mode=OneWay}" ItemTemplate="{StaticResource IssueFactTemplate}" />
+                    </Expander>
+                    <TextBlock Text="{x:Bind t:AppText.Get('web.admin.issues.sheet.reportsHeading')}" Style="{StaticResource SiloRowTitleTextStyle}"
+                               AutomationProperties.HeadingLevel="Level2" />
+                    <ItemsRepeater ItemsSource="{x:Bind Reports, Mode=OneWay}">
+                        <ItemsRepeater.ItemTemplate>
+                            <DataTemplate x:DataType="admin:AdminReportRow">
+                                <Border Style="{StaticResource AdminFormCardStyle}" Margin="0,0,0,8">
+                                    <StackPanel Spacing="8">
+                                        <Grid ColumnSpacing="10">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel>
+                                                <TextBlock Text="{x:Bind Name}" Style="{StaticResource SiloCardTitleTextStyle}" />
+                                                <TextBlock Text="{x:Bind Byline}" Style="{StaticResource SiloCaptionTextStyle}" TextWrapping="Wrap" />
+                                            </StackPanel>
+                                            <Button Grid.Column="1" Style="{StaticResource AdminSmallOutlineButtonStyle}" Tag="{x:Bind Id}"
+                                                    Content="{x:Bind t:AppText.Get('web.admin.issues.sheet.replyToReport')}" Click="OnReplyClick" />
+                                        </Grid>
+                                        <TextBlock Text="{x:Bind Description}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+                                        <Expander Header="{x:Bind PlaybackHeading}" Visibility="{x:Bind HasPlayback}"
+                                                  HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
+                                            <ItemsRepeater ItemsSource="{x:Bind Playback}" ItemTemplate="{StaticResource IssueFactTemplate}" />
+                                        </Expander>
+                                        <Expander Header="{x:Bind t:AppText.Get('web.admin.issues.sheet.observations')}" Visibility="{x:Bind HasObservations}"
+                                                  HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
+                                            <ItemsRepeater ItemsSource="{x:Bind Observations}" ItemTemplate="{StaticResource IssueFactTemplate}" />
+                                        </Expander>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsRepeater.ItemTemplate>
+                    </ItemsRepeater>
+
+                    <StackPanel Visibility="{x:Bind HasTracker, Mode=OneWay}" Spacing="6">
+                        <TextBlock Text="{x:Bind t:AppText.Get('web.admin.issues.sheet.tracker')}" Style="{StaticResource SiloRowTitleTextStyle}"
+                                   AutomationProperties.HeadingLevel="Level2" />
+                        <ItemsRepeater ItemsSource="{x:Bind Tracker, Mode=OneWay}" ItemTemplate="{StaticResource IssueFactTemplate}" />
+                        <StackPanel Visibility="{x:Bind HasTrackerLink, Mode=OneWay}">
+                            <TextBlock Text="{x:Bind t:AppText.Get('web.admin.issues.sheet.trackerId')}" Style="{StaticResource SiloCaptionTextStyle}" />
+                            <HyperlinkButton Padding="0" NavigateUri="{x:Bind TrackerLink, Mode=OneWay}" ToolTipService.ToolTip="{x:Bind TrackerLink, Mode=OneWay}">
+                                <StackPanel Orientation="Horizontal" Spacing="6">
+                                    <TextBlock Text="{x:Bind TrackerId, Mode=OneWay}" />
+                                    <FontIcon Glyph="&#xE8A7;" FontSize="13" />
+                                </StackPanel>
+                            </HyperlinkButton>
+                        </StackPanel>
+                        <Button Content="{x:Bind t:AppText.Get('web.admin.issues.sheet.forward')}" Command="{x:Bind ForwardCommand}"
+                                Visibility="{x:Bind CanForward, Mode=OneWay}" IsEnabled="{x:Bind IsIdle, Mode=OneWay}"
+                                Style="{StaticResource AdminSmallOutlineButtonStyle}" />
+                    </StackPanel>
+                </StackPanel>
+            </DataTemplate>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <StackPanel Spacing="16">
+        <TextBlock x:Name="ReportingOff" Visibility="{x:Bind ViewModel.ReportingOff, Mode=OneWay}" TextWrapping="Wrap"
+                   Foreground="{StaticResource SiloMutedBrush}" />
+        <ContentControl x:Name="QueueHost" HorizontalContentAlignment="Stretch" IsTabStop="False" />
+        <ContentControl Visibility="{x:Bind ViewModel.HasDetail, Mode=OneWay}" IsEnabled="{x:Bind ViewModel.IsIdle, Mode=OneWay}"
+                        HorizontalContentAlignment="Stretch" IsTabStop="False">
+            <StackPanel Spacing="8" Padding="0,16,0,0" BorderBrush="{StaticResource SiloBorderBrush}" BorderThickness="0,1,0,0">
+                <TextBlock Text="{x:Bind t:AppText.Get('web.admin.issues.reply.label')}" Style="{StaticResource SiloRowTitleTextStyle}"
+                           AutomationProperties.HeadingLevel="Level2" />
+                <ComboBox Header="{x:Bind t:AppText.Get('web.admin.issues.reply.to')}" HorizontalAlignment="Stretch"
+                          ItemsSource="{x:Bind ViewModel.Audiences, Mode=OneWay}" SelectedIndex="{x:Bind ViewModel.AudienceIndex, Mode=TwoWay}" />
+                <TextBox x:Name="ReplyText" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="100" MaxHeight="240"
+                         AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.issues.reply.label')}"
+                         Text="{x:Bind ViewModel.Message, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                         PlaceholderText="{x:Bind t:AppText.Get('web.admin.issues.reply.placeholder')}" />
+                <TextBlock Visibility="{x:Bind ViewModel.TooLong, Mode=OneWay}" Text="{x:Bind ViewModel.TooLongText}" Style="{StaticResource AdminErrorTextStyle}" />
+                <Button Command="{x:Bind ViewModel.ReplyCommand}" Content="{x:Bind t:AppText.Get('web.admin.issues.reply.send')}"
+                        Style="{StaticResource AdminSmallPrimaryButtonStyle}" />
+            </StackPanel>
+        </ContentControl>
+    </StackPanel>
+</UserControl>

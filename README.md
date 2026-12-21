@@ -55,6 +55,8 @@ screenshots were taken on.</sub>
 - **Your lists:** Favorites, Watchlist and History (with Select to remove watch data), your own collections
   and the server's, and the Notifications inbox with which series notify you, Mute per series and the
   preferences.
+- **Issues** lets you follow your reports and reply to administrators. Administrators can search reported problems,
+  reply to one reporter or everyone and resolve, dismiss or reopen issues.
 - **Requests:** Discover rows, studios, networks and genres, titles from TMDB with their seasons, Request to add
   from Search, your requests with their progress, and the watchlist's titles not in the library yet.
 - **Player:** Direct Play and the server's streams, audio and subtitle tracks (including adding subtitles and

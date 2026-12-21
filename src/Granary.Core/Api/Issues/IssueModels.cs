@@ -12,6 +12,9 @@ public sealed record IssueFeatureStatus
     /// <summary>The viewer may report.</summary>
     public bool Allowed { get; init; }
 
+    /// <summary>The viewer may write a comment on a report whose title is still available.</summary>
+    public bool CommentsSupported { get; init; }
+
     /// <summary>The categories in display order; null when the answer named none.</summary>
     public IReadOnlyList<string>? Categories { get; init; }
 

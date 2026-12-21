@@ -67,6 +67,14 @@ public static class NotificationTypes
     public const string RequestApproved = "request.approved";
 
     public const string RequestDeclined = "request.declined";
+
+    public const string IssueReply = "issue.reply";
+
+    public const string IssueResolved = "issue.resolved";
+
+    public const string IssueDismissed = "issue.dismissed";
+
+    public static bool IsIssue(string type) => type is IssueReply or IssueResolved or IssueDismissed;
 }
 
 /// <summary><c>GET /api/v2/notifications/unread-count</c>.</summary>
