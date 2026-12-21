@@ -89,6 +89,7 @@ internal static class AdminWebLinks
     public const string DownloadsSettings = "admin/settings/downloads";
     public const string EmailSettings = "admin/settings/email";
     public const string GeneralSettings = "admin/settings/general";
+    public const string RequestsSettings = "admin/settings/requests";
 
     public static void Open(Uri? server, string path)
     {

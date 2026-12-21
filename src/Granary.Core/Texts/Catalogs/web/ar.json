@@ -5343,6 +5343,658 @@
       "value": "id"
     }
   ],
+  "web.admin.errors.requestPageIncomplete": [
+    {
+      "type": 0,
+      "value": "صفحة الطلبات غير مكتملة. أعد التحميل للمحاولة مرة أخرى."
+    }
+  ],
+  "web.admin.requests.action.approve": [
+    {
+      "type": 0,
+      "value": "موافقة"
+    }
+  ],
+  "web.admin.requests.action.ariaLabel": [
+    {
+      "type": 1,
+      "value": "action"
+    },
+    {
+      "type": 0,
+      "value": ": "
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
+  "web.admin.requests.action.cancel": [
+    {
+      "type": 0,
+      "value": "إلغاء الطلب"
+    }
+  ],
+  "web.admin.requests.action.decline": [
+    {
+      "type": 0,
+      "value": "رفض"
+    }
+  ],
+  "web.admin.requests.detail.approved": [
+    {
+      "type": 0,
+      "value": "تاريخ الموافقة"
+    }
+  ],
+  "web.admin.requests.detail.close": [
+    {
+      "type": 0,
+      "value": "إغلاق"
+    }
+  ],
+  "web.admin.requests.detail.column.quality": [
+    {
+      "type": 0,
+      "value": "الجودة"
+    }
+  ],
+  "web.admin.requests.detail.column.route": [
+    {
+      "type": 0,
+      "value": "المسار"
+    }
+  ],
+  "web.admin.requests.detail.column.server": [
+    {
+      "type": 0,
+      "value": "الخادم"
+    }
+  ],
+  "web.admin.requests.detail.column.status": [
+    {
+      "type": 0,
+      "value": "الحالة"
+    }
+  ],
+  "web.admin.requests.detail.requested": [
+    {
+      "type": 0,
+      "value": "تاريخ الطلب"
+    }
+  ],
+  "web.admin.requests.detail.requestedBy": [
+    {
+      "type": 0,
+      "value": "صاحب الطلب"
+    }
+  ],
+  "web.admin.requests.detail.seasons": [
+    {
+      "type": 0,
+      "value": "المواسم"
+    }
+  ],
+  "web.admin.requests.detail.section.history": [
+    {
+      "type": 0,
+      "value": "السجل"
+    }
+  ],
+  "web.admin.requests.detail.section.servers": [
+    {
+      "type": 0,
+      "value": "الخوادم"
+    }
+  ],
+  "web.admin.requests.detail.state": [
+    {
+      "type": 0,
+      "value": "الحالة"
+    }
+  ],
+  "web.admin.requests.detail.tmdbId": [
+    {
+      "type": 0,
+      "value": "معرّف TMDB"
+    }
+  ],
+  "web.admin.requests.detail.wholeSeries": [
+    {
+      "type": 0,
+      "value": "المسلسل كاملًا"
+    }
+  ],
+  "web.admin.requests.event.approved": [
+    {
+      "type": 0,
+      "value": "تمت الموافقة"
+    }
+  ],
+  "web.admin.requests.event.cancelled": [
+    {
+      "type": 0,
+      "value": "ملغى"
+    }
+  ],
+  "web.admin.requests.event.created": [
+    {
+      "type": 0,
+      "value": "مطلوب"
+    }
+  ],
+  "web.admin.requests.event.declined": [
+    {
+      "type": 0,
+      "value": "مرفوض"
+    }
+  ],
+  "web.admin.requests.event.deferred": [
+    {
+      "type": 0,
+      "value": "تعذّر الإرسال حتى الآن"
+    }
+  ],
+  "web.admin.requests.event.downloaded": [
+    {
+      "type": 0,
+      "value": "تم التنزيل"
+    }
+  ],
+  "web.admin.requests.event.downloading": [
+    {
+      "type": 0,
+      "value": "جارٍ التنزيل"
+    }
+  ],
+  "web.admin.requests.event.failed": [
+    {
+      "type": 0,
+      "value": "فشل"
+    }
+  ],
+  "web.admin.requests.event.inLibrary": [
+    {
+      "type": 0,
+      "value": "في المكتبة"
+    }
+  ],
+  "web.admin.requests.event.queued": [
+    {
+      "type": 0,
+      "value": "أُرسل إلى الخادم"
+    }
+  ],
+  "web.admin.requests.event.retried": [
+    {
+      "type": 0,
+      "value": "أُعيدت المحاولة"
+    }
+  ],
+  "web.admin.requests.history.byActor": [
+    {
+      "type": 0,
+      "value": "بواسطة "
+    },
+    {
+      "type": 1,
+      "value": "actor"
+    }
+  ],
+  "web.admin.requests.history.empty": [
+    {
+      "type": 0,
+      "value": "لا يوجد سجل."
+    }
+  ],
+  "web.admin.requests.history.label": [
+    {
+      "type": 0,
+      "value": "سجل الطلب"
+    }
+  ],
+  "web.admin.requests.history.loadFailed": [
+    {
+      "type": 0,
+      "value": "تعذّر تحميل السجل."
+    }
+  ],
+  "web.admin.requests.history.loading": [
+    {
+      "type": 0,
+      "value": "جارٍ تحميل السجل…"
+    }
+  ],
+  "web.admin.requests.page.settingsLink": [
+    {
+      "type": 0,
+      "value": "إعدادات الطلبات"
+    }
+  ],
+  "web.admin.requests.page.subtitle": [
+    {
+      "type": 0,
+      "value": "الموافقة على طلبات الوسائط ورفضها ومتابعتها."
+    }
+  ],
+  "web.admin.requests.page.title": [
+    {
+      "type": 0,
+      "value": "الطلبات"
+    }
+  ],
+  "web.admin.requests.page.unavailable.detail": [
+    {
+      "type": 0,
+      "value": "تعذّر تفعيل إدارة الطلبات على هذا الخادم."
+    }
+  ],
+  "web.admin.requests.page.unavailable.title": [
+    {
+      "type": 0,
+      "value": "إدارة الطلبات غير متاحة"
+    }
+  ],
+  "web.admin.requests.queue.allClear": [
+    {
+      "type": 0,
+      "value": "لا شيء معلّق"
+    }
+  ],
+  "web.admin.requests.queue.byRoute": [
+    {
+      "type": 0,
+      "value": "عبر "
+    },
+    {
+      "type": 1,
+      "value": "route"
+    }
+  ],
+  "web.admin.requests.queue.clearUserFilter": [
+    {
+      "type": 0,
+      "value": "عرض الطلبات من جميع الحسابات"
+    }
+  ],
+  "web.admin.requests.queue.column.actions": [
+    {
+      "type": 0,
+      "value": "الإجراءات"
+    }
+  ],
+  "web.admin.requests.queue.column.request": [
+    {
+      "type": 0,
+      "value": "الطلب"
+    }
+  ],
+  "web.admin.requests.queue.column.servers": [
+    {
+      "type": 0,
+      "value": "الخوادم"
+    }
+  ],
+  "web.admin.requests.queue.column.state": [
+    {
+      "type": 0,
+      "value": "الحالة"
+    }
+  ],
+  "web.admin.requests.queue.details": [
+    {
+      "type": 0,
+      "value": "التفاصيل: "
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
+  "web.admin.requests.queue.filterByUser": [
+    {
+      "type": 0,
+      "value": "عرض طلبات هذا الحساب فقط"
+    }
+  ],
+  "web.admin.requests.queue.listLabel": [
+    {
+      "type": 0,
+      "value": "الطلبات"
+    }
+  ],
+  "web.admin.requests.queue.loadFailed.detail": [
+    {
+      "type": 0,
+      "value": "تعذّر تحميل قائمة الانتظار."
+    }
+  ],
+  "web.admin.requests.queue.loadFailed.title": [
+    {
+      "type": 0,
+      "value": "تعذّر تحميل الطلبات"
+    }
+  ],
+  "web.admin.requests.queue.loadMore": [
+    {
+      "type": 0,
+      "value": "تحميل المزيد"
+    }
+  ],
+  "web.admin.requests.queue.loadingMore": [
+    {
+      "type": 0,
+      "value": "جارٍ التحميل…"
+    }
+  ],
+  "web.admin.requests.queue.media.all": [
+    {
+      "type": 0,
+      "value": "الكل"
+    }
+  ],
+  "web.admin.requests.queue.media.movies": [
+    {
+      "type": 0,
+      "value": "الأفلام"
+    }
+  ],
+  "web.admin.requests.queue.media.series": [
+    {
+      "type": 0,
+      "value": "المسلسلات"
+    }
+  ],
+  "web.admin.requests.queue.mediaTypeLabel": [
+    {
+      "type": 0,
+      "value": "نوع الوسائط"
+    }
+  ],
+  "web.admin.requests.queue.moreFailed": [
+    {
+      "type": 0,
+      "value": "تعذّر تحميل المزيد من الطلبات."
+    }
+  ],
+  "web.admin.requests.queue.noMatches.detail": [
+    {
+      "type": 0,
+      "value": "لا يوجد طلب في هذا العرض يطابق عوامل التصفية."
+    }
+  ],
+  "web.admin.requests.queue.noMatches.title": [
+    {
+      "type": 0,
+      "value": "لا توجد طلبات مطابقة"
+    }
+  ],
+  "web.admin.requests.queue.notSent": [
+    {
+      "type": 0,
+      "value": "لم يُرسَل إلى أي خادم"
+    }
+  ],
+  "web.admin.requests.queue.refresh": [
+    {
+      "type": 0,
+      "value": "تحديث"
+    }
+  ],
+  "web.admin.requests.queue.requestedByFilter": [
+    {
+      "type": 0,
+      "value": "طلبه "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    }
+  ],
+  "web.admin.requests.queue.searchLabel": [
+    {
+      "type": 0,
+      "value": "البحث في الطلبات"
+    }
+  ],
+  "web.admin.requests.queue.searchPlaceholder": [
+    {
+      "type": 0,
+      "value": "البحث بالعنوان أو معرّف TMDB"
+    }
+  ],
+  "web.admin.requests.queue.view.done": [
+    {
+      "type": 0,
+      "value": "مكتمل"
+    }
+  ],
+  "web.admin.requests.queue.view.doneEmpty": [
+    {
+      "type": 0,
+      "value": "لم يكتمل أي طلب بعد."
+    }
+  ],
+  "web.admin.requests.queue.view.failed": [
+    {
+      "type": 0,
+      "value": "فشل"
+    }
+  ],
+  "web.admin.requests.queue.view.failedEmpty": [
+    {
+      "type": 0,
+      "value": "لم يفشل أي طلب."
+    }
+  ],
+  "web.admin.requests.queue.view.inProgress": [
+    {
+      "type": 0,
+      "value": "قيد التنفيذ"
+    }
+  ],
+  "web.admin.requests.queue.view.inProgressEmpty": [
+    {
+      "type": 0,
+      "value": "لا شيء في طريقه إلى المكتبة."
+    }
+  ],
+  "web.admin.requests.queue.view.needsApproval": [
+    {
+      "type": 0,
+      "value": "بانتظار الموافقة"
+    }
+  ],
+  "web.admin.requests.queue.view.needsApprovalEmpty": [
+    {
+      "type": 0,
+      "value": "لا شيء بانتظار الموافقة."
+    }
+  ],
+  "web.admin.requests.queue.viewsLabel": [
+    {
+      "type": 0,
+      "value": "طرق عرض الطلبات"
+    }
+  ],
+  "web.admin.requests.reason.keep": [
+    {
+      "type": 0,
+      "value": "الإبقاء على الطلب"
+    }
+  ],
+  "web.admin.requests.reason.label": [
+    {
+      "type": 0,
+      "value": "السبب (اختياري)"
+    }
+  ],
+  "web.admin.requests.reason.placeholder": [
+    {
+      "type": 0,
+      "value": "مثلًا: مكرر لطلب موجود"
+    }
+  ],
+  "web.admin.requests.reasonDialog.cancel.confirm": [
+    {
+      "type": 0,
+      "value": "إلغاء الطلب"
+    }
+  ],
+  "web.admin.requests.reasonDialog.cancel.description": [
+    {
+      "type": 0,
+      "value": "سيُسحب «"
+    },
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": "» قبل إرسال أي شيء له. أضف ملاحظة اختيارية."
+    }
+  ],
+  "web.admin.requests.reasonDialog.cancel.title": [
+    {
+      "type": 0,
+      "value": "إلغاء الطلب"
+    }
+  ],
+  "web.admin.requests.reasonDialog.close.confirm": [
+    {
+      "type": 0,
+      "value": "إغلاق الطلب"
+    }
+  ],
+  "web.admin.requests.reasonDialog.close.description": [
+    {
+      "type": 0,
+      "value": "فشل «"
+    },
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": "». إغلاقه ينقله إلى «مكتمل»، ولن يُرسَل له أي شيء آخر. أضف ملاحظة اختيارية."
+    }
+  ],
+  "web.admin.requests.reasonDialog.close.title": [
+    {
+      "type": 0,
+      "value": "إغلاق الطلب"
+    }
+  ],
+  "web.admin.requests.reasonDialog.decline.confirm": [
+    {
+      "type": 0,
+      "value": "رفض"
+    }
+  ],
+  "web.admin.requests.reasonDialog.decline.description": [
+    {
+      "type": 0,
+      "value": "سيُعلَّم «"
+    },
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": "» بأنه مرفوض. أضف ملاحظة اختيارية لصاحب الطلب."
+    }
+  ],
+  "web.admin.requests.reasonDialog.decline.title": [
+    {
+      "type": 0,
+      "value": "رفض الطلب"
+    }
+  ],
+  "web.admin.requests.target.failed": [
+    {
+      "type": 0,
+      "value": "فشل"
+    }
+  ],
+  "web.admin.requests.target.unknownServer": [
+    {
+      "type": 0,
+      "value": "خادم غير معروف"
+    }
+  ],
+  "web.admin.requests.toast.approveFailed": [
+    {
+      "type": 0,
+      "value": "تعذّرت الموافقة على الطلب"
+    }
+  ],
+  "web.admin.requests.toast.approved": [
+    {
+      "type": 0,
+      "value": "تمت الموافقة على الطلب"
+    }
+  ],
+  "web.admin.requests.toast.cancelFailed": [
+    {
+      "type": 0,
+      "value": "تعذّر إلغاء الطلب"
+    }
+  ],
+  "web.admin.requests.toast.cancelled": [
+    {
+      "type": 0,
+      "value": "تم إلغاء الطلب"
+    }
+  ],
+  "web.admin.requests.toast.declineFailed": [
+    {
+      "type": 0,
+      "value": "تعذّر رفض الطلب"
+    }
+  ],
+  "web.admin.requests.toast.declined": [
+    {
+      "type": 0,
+      "value": "تم رفض الطلب"
+    }
+  ],
+  "web.admin.requests.toast.retried": [
+    {
+      "type": 0,
+      "value": "أُضيف الطلب إلى قائمة الانتظار لإعادة المحاولة"
+    }
+  ],
+  "web.admin.requests.toast.retryFailed": [
+    {
+      "type": 0,
+      "value": "تعذّرت إعادة محاولة الطلب"
+    }
+  ],
+  "web.admin.requests.unknownAccount": [
+    {
+      "type": 0,
+      "value": "حساب غير معروف"
+    }
+  ],
+  "web.admin.requests.userFallback": [
+    {
+      "type": 0,
+      "value": "المستخدم "
+    },
+    {
+      "type": 1,
+      "value": "id"
+    }
+  ],
+  "web.admin.requests.viaWatchlist": [
+    {
+      "type": 0,
+      "value": "عبر قائمة المشاهدة"
+    }
+  ],
   "web.admin.sessions.playback.action.message": [
     {
       "type": 0,
@@ -6649,6 +7301,12 @@
     {
       "type": 0,
       "value": "لوحة التحكم"
+    }
+  ],
+  "web.admin.shell.nav.page.requests.label": [
+    {
+      "type": 0,
+      "value": "الطلبات"
     }
   ],
   "web.admin.shell.nav.page.users.label": [

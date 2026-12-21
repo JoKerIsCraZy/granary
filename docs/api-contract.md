@@ -1434,7 +1434,7 @@ tracks ([8.8.1](#881-initial-track-selection-before-start)) → `POST /api/v2/pl
 Every call needs an administrator account (`role` `admin`, `Account.IsAdmin`); anyone else gets 403, and so does an
 administrator account on a profile that is not its primary one (the server's "acting administrator"). Granary reads the
 web's Dashboard and Activity, sends Activity's commands and reads what the activity indicator shows (12.3), and manages
-accounts and invitations in Users (7.16a, 7.16b); nothing else of the admin API is used.
+accounts, invitations and invite codes in Users (7.16a–c) and the request queue (7.16d).
 
 - `GET /api/v2/admin/stats` → `{ "active_streams", "total_movies", "total_movie_files", "total_shows", "total_show_files",
   "total_files", "total_storage_bytes", "total_users", "advisory_titles", "watch_providers" }`.
@@ -1602,6 +1602,22 @@ none is retried.
   fails may still have counted, so the list is read again either way.
 - `DELETE /api/v2/admin/invite-codes/{id}` → 204, asked first.
 - After each write the first page is read again, as the web's list is; failures are worded by their status, as 7.16a's.
+
+### 7.16d Media request queue
+
+Admin → Requests follows Silo web's `api/v2/adminRequests.ts`. All routes below are relative to
+`/api/v2/admin/requests` and use the account and profile that opened the page.
+
+- `GET /capabilities` gates the queue on `available`, `allowed` and state `available`.
+- `GET /counts` supplies the totals for `needs_approval`, `in_progress`, `failed` and `done`. The unfiltered totals
+  determine the initial view. A server without totals starts on Needs approval.
+- `GET` on the queue itself takes `view`, optional `q`, `media_type`, `requested_by_user_id`, `limit=25` and the
+  opaque `cursor`. It returns the viewer request model, including source, download, seasons and delivery targets.
+  A stale cursor restarts the same listing once. `GET /{id}/events` supplies the history shown in the detail dialog.
+- `POST /{id}/approve` and `POST /{id}/retry` send `{}`. `POST /{id}/decline` and `POST /{id}/cancel` send the
+  optional trimmed `reason`. The response is a media request. After a decision or a conflict, read the queue
+  again. Only pending, active requests can be approved or declined. Failed requests can be retried or closed.
+  Approved, active requests can be cancelled if there are no targets or every target failed.
 
 ### 7.17 A profile's own collections, made and changed
 
