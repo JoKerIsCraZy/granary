@@ -230,10 +230,10 @@ public sealed partial class PlayerPage
                 StepBack(e.Key);
                 break;
             case VirtualKey.Left when ViewModel.CanSeek:
-                ViewModel.SkipBackCommand.Execute(null);
+                ViewModel.StepBy(-ViewModel.SkipBackSeconds);
                 break;
             case VirtualKey.Right when ViewModel.CanSeek:
-                ViewModel.SkipForwardCommand.Execute(null);
+                ViewModel.StepBy(ViewModel.SkipForwardSeconds);
                 break;
             // While the title loads or after it failed there are no controls to show or menus to open: the volume, as before.
             case VirtualKey.Up when IsDocked || !UpDownMovesFocus || !HasTransport:

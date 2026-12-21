@@ -25,6 +25,8 @@ internal sealed class FakeServerPlayback : IServerPlayback
 
     public PlaybackMediaInfo MediaInfo { get; set; } = PlaybackMediaInfo.None;
 
+    public PlaybackLocalFile? LocalFile { get; set; }
+
     public double TimelineOffsetSeconds { get; set; }
 
     public double? DurationSeconds { get; set; }

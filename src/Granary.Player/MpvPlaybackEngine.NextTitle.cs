@@ -148,9 +148,11 @@ public sealed partial class MpvPlaybackEngine
         // A stream gets this PC's read-ahead buffer as it is now, but what the viewer's mpv.conf sets of it; a file on this PC
         // plays as mpv has it, without a cache of its own. With a mpv.conf, Granary's own options too, over the file's
         // protocol and extension profiles.
+        var buffer = _device?.ReadAhead ?? ReadAheadBuffer.Default;
         IReadOnlyList<KeyValuePair<string, string>> readAhead = source.Url.IsFile
             ? []
-            : MpvReadAhead.Options(_device?.ReadAhead ?? ReadAheadBuffer.Default, _fileReadAhead);
+            : MpvReadAhead.Options(buffer, _fileReadAhead, source,
+                buffer == ReadAheadBuffer.Auto && !_fileReadAhead.Contains("cache") ? _network?.Current : null);
         string perFileOptions = string.Join(",", PerFileOptions(source).Concat(MpvOwnOptions.PerFile(readAhead)).Concat(_perFile));
         // While the file before still counts as such, so none of its notices can make the new title HDR.
         ForgetHdrTitle();

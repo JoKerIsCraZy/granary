@@ -27,6 +27,7 @@ public sealed partial class MpvPlaybackEngine : IPlaybackEngine, ICompositionVid
     private readonly ILogger<MpvPlaybackEngine> _logger;
     private readonly MpvEngineOptions _options;
     private readonly IPlaybackDevicePreferences? _device;
+    private readonly INetworkLink? _network;
     private readonly TrailingThrottle _bufferedReads;
     private readonly TimeProvider _time;
     private readonly object _gate = new();
@@ -60,9 +61,10 @@ public sealed partial class MpvPlaybackEngine : IPlaybackEngine, ICompositionVid
     /// <param name="status">Where the engine says how the viewer's mpv.conf fared, for Settings.</param>
     /// <param name="device">This PC's playback choices: the read-ahead buffer, read as each title opens. Without them, the default.</param>
     public MpvPlaybackEngine(MpvEngineOptions options, ILogger<MpvPlaybackEngine> logger, TimeProvider? time = null, IMpvConfigStatus? status = null,
-        IPlaybackDevicePreferences? device = null)
+        IPlaybackDevicePreferences? device = null, INetworkLink? network = null)
         : this(options, logger, time, ReadConfigText, status, device)
     {
+        _network = network;
     }
 
     /// <param name="readConfig">Reads a config file Granary checks before mpv does: its text, or null when it is missing.</param>
