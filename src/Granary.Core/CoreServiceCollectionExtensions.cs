@@ -94,6 +94,8 @@ public static class CoreServiceCollectionExtensions
         AddSpeedTest(services);
         services.AddTransient<TrackPreferencesApi>();
         services.AddTransient<SubtitlesApi>();
+        // A lost AI job receipt still holds the request when the player opens again.
+        services.AddSingleton<SubtitleAiApi>();
         services.AddTransient<SubtitleSyncApi>();
         services.AddTransient<MarkersApi>();
         services.AddTransient<AccountPermissions>();
@@ -256,6 +258,7 @@ public static class CoreServiceCollectionExtensions
         services.AddTransient<AddServerViewModel>();
         services.AddTransient<PlayerViewModel>();
         services.AddTransient<Granary.Core.ViewModels.Player.AddSubtitlesViewModel>();
+        services.AddTransient<Granary.Core.ViewModels.Player.SubtitleAiViewModel>();
         services.AddTransient<ItemDetailViewModel>();
         services.AddTransient<BoxSetViewModel>();
         // One writer per title's stars for the whole app, so a title's page opened again joins the writes still on their way.

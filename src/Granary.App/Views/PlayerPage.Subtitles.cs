@@ -7,17 +7,21 @@ using Microsoft.UI.Xaml;
 
 namespace Granary.App.Views;
 
-// The subtitle menu's footer, as on the web: Add Subtitles… opens the dialog for the file that plays, Appearance… the
-// look. While either is open the player's keys and the fading controls wait.
+// The subtitle menu's footer. While a panel is open the player's keys and the fading controls wait.
 public sealed partial class PlayerPage
 {
+    public SubtitleAiViewModel SubtitleAi { get; } = App.Services.GetRequiredService<SubtitleAiViewModel>();
+
     // Made when first opened, then kept: the languages chosen stay while the page plays.
     private AddSubtitlesViewModel? _addSubtitles;
 
-    private bool IsPanelOpen => AddSubtitlesPanel.Visibility == Visibility.Visible || ViewModel.IsAppearanceOpen;
+    private bool IsPanelOpen => AddSubtitlesPanel.Visibility == Visibility.Visible || SubtitleAi.IsOpen || ViewModel.IsAppearanceOpen;
 
     private void InitializeSubtitlePanels()
     {
+        ViewModel.AttachSubtitleAi(SubtitleAi);
+        AiPanel.ViewModel = SubtitleAi;
+        SubtitleAi.PropertyChanged += OnSubtitleAiChanged;
         AppearancePanel.ViewModel = ViewModel;
         MarkerPanel.ViewModel = ViewModel;
         ViewModel.PropertyChanged += OnSubtitlePanelsPropertyChanged;
@@ -26,12 +30,33 @@ public sealed partial class PlayerPage
 
     private void StopSubtitlePanels()
     {
+        SubtitleAi.PropertyChanged -= OnSubtitleAiChanged;
         ViewModel.PropertyChanged -= OnSubtitlePanelsPropertyChanged;
         ViewModel.MarkerEditor.PropertyChanged -= OnMarkerEditorPropertyChanged;
         if (_addSubtitles is { } addSubtitles)
         {
             addSubtitles.CloseRequested -= OnAddSubtitlesCloseRequested;
             addSubtitles.Added -= OnSubtitleAdded;
+        }
+    }
+
+    private void OnSubtitleAiClick(object sender, RoutedEventArgs e)
+    {
+        SubtitleMenu.Hide();
+        _ = SubtitleAi.OpenAsync();
+        ShowControls();
+        AiPanel.FocusFirst();
+    }
+
+    private void OnSubtitleAiChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName == nameof(SubtitleAiViewModel.IsOpen) && !SubtitleAi.IsOpen)
+        {
+            KeepFocusInPage(SubtitleButton);
+        }
+        else if (e.PropertyName == nameof(SubtitleAiViewModel.IsBusy) && SubtitleAi.IsOpen)
+        {
+            AiPanel.FocusFirst();
         }
     }
 

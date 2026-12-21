@@ -9,10 +9,9 @@ namespace Granary.Core.Http;
 /// request, headers and all, to the private address, over TLS that accepts only the pinned key. As Android does, every
 /// request takes it but sign-in, token refresh and sign-out (<c>/api/v2/auth/</c>): the server keys what it knows of a
 /// device's connection (where a start plays from, speed readings, learned limits) by the path a request came over, so
-/// writes must come the way the media goes. A route that does not connect is dropped, and the request goes to the saved
-/// address after all; that is only repeated when no connection was made, so it cannot have reached the server. It sits
-/// after the authentication handler, which decides by the saved address, and in front of the media proxy's way
-/// upstream.
+/// writes must come the way the media goes. A route that does not connect is dropped. Unless the request is
+/// <see cref="SiloRequestOptions.SingleAttempt"/>, it then goes to the saved address. This handler sits after the
+/// authentication handler, which decides by the saved address, and in front of the media proxy's way upstream.
 /// </summary>
 public sealed class LocalRouteHandler(LocalRoutes routes, ILogger<LocalRouteHandler> logger) : DelegatingHandler
 {
@@ -32,9 +31,17 @@ public sealed class LocalRouteHandler(LocalRoutes routes, ILogger<LocalRouteHand
         }
         catch (Exception ex) when (DidNotConnect(ex, cancellationToken))
         {
+            routes.Drop(route);
+            if (request.IsSingleAttempt())
+            {
+                if (ex is ObjectDisposedException)
+                {
+                    throw new HttpRequestException(HttpRequestError.ConnectionError, "The local route was replaced.", ex);
+                }
+                throw;
+            }
             logger.LogInformation("The local route to {Server} did not connect ({Failure}); using the saved address",
                 route.SavedOrigin.Host, ex is HttpRequestException http ? http.HttpRequestError.ToString() : ex.GetType().Name);
-            routes.Drop(route);
         }
         finally
         {

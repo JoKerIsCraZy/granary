@@ -17294,6 +17294,12 @@
       "value": "×"
     }
   ],
+  "web.player.subtitles.processingFailed": [
+    {
+      "type": 0,
+      "value": "No se pudieron procesar los subtítulos"
+    }
+  ],
   "web.player.tracks.resetAudioFailed": [
     {
       "type": 0,
@@ -23753,6 +23759,12 @@
       "value": " ms"
     }
   ],
+  "web.subtitles.menu.generateWithAi": [
+    {
+      "type": 0,
+      "value": "Generar subtítulos con IA…"
+    }
+  ],
   "web.subtitles.menu.noMatch": [
     {
       "type": 0,
@@ -23845,6 +23857,141 @@
     {
       "type": 0,
       "value": "Este servidor no permite cambiar los tiempos de los subtítulos."
+    }
+  ],
+  "web.subtitles.menu.translateWithAi": [
+    {
+      "type": 0,
+      "value": "Traducir con IA…"
+    }
+  ],
+  "web.subtitles.quotaWindow.day": [
+    {
+      "type": 6,
+      "value": "hours",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " hora"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " de horas"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " horas"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.subtitles.quotaWindow.month": [
+    {
+      "type": 6,
+      "value": "days",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " día"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " de días"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " días"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.subtitles.quotaWindow.week": [
+    {
+      "type": 6,
+      "value": "days",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " día"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " de días"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " días"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
     }
   ],
   "web.subtitles.search.downloadFailed": [
@@ -24199,6 +24346,386 @@
     {
       "type": 0,
       "value": ")"
+    }
+  ],
+  "web.subtitles.translate.alreadyCreated": [
+    {
+      "type": 0,
+      "value": "Estos subtítulos ya se habían creado, así que se seleccionó la pista guardada."
+    }
+  ],
+  "web.subtitles.translate.audioDefault": [
+    {
+      "type": 0,
+      "value": "predeterminada"
+    }
+  ],
+  "web.subtitles.translate.audioTrack": [
+    {
+      "type": 0,
+      "value": "Pista de audio"
+    }
+  ],
+  "web.subtitles.translate.audioTrackNumber": [
+    {
+      "type": 0,
+      "value": "Pista "
+    },
+    {
+      "type": 1,
+      "value": "number"
+    }
+  ],
+  "web.subtitles.translate.duplicate": [
+    {
+      "type": 1,
+      "value": "label"
+    },
+    {
+      "type": 0,
+      "value": " ("
+    },
+    {
+      "type": 1,
+      "value": "count"
+    },
+    {
+      "type": 0,
+      "value": ")"
+    }
+  ],
+  "web.subtitles.translate.forced": [
+    {
+      "type": 0,
+      "value": "Forzados"
+    }
+  ],
+  "web.subtitles.translate.fromAudio": [
+    {
+      "type": 0,
+      "value": "Desde el audio"
+    }
+  ],
+  "web.subtitles.translate.fromSubtitles": [
+    {
+      "type": 0,
+      "value": "Desde subtítulos"
+    }
+  ],
+  "web.subtitles.translate.generate": [
+    {
+      "type": 0,
+      "value": "Generar"
+    }
+  ],
+  "web.subtitles.translate.generationFailed": [
+    {
+      "type": 0,
+      "value": "No se pudo iniciar la generación de subtítulos."
+    }
+  ],
+  "web.subtitles.translate.invalidJob": [
+    {
+      "type": 0,
+      "value": "El procesamiento de subtítulos devolvió un trabajo no válido."
+    }
+  ],
+  "web.subtitles.translate.noteAudio": [
+    {
+      "type": 0,
+      "value": "El audio se transcribe en el servidor; los archivos largos tardan un rato. La pista terminada se guarda para todos."
+    }
+  ],
+  "web.subtitles.translate.noteAudioTranslate": [
+    {
+      "type": 0,
+      "value": "El audio se transcribe en el servidor (y se traduce si el idioma es distinto); los archivos largos tardan un rato. La pista terminada se guarda para todos."
+    }
+  ],
+  "web.subtitles.translate.quotaExhausted": [
+    {
+      "type": 6,
+      "value": "limit",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Alcanzaste el límite de "
+            },
+            {
+              "type": 1,
+              "value": "limit_text"
+            },
+            {
+              "type": 0,
+              "value": " transcripción en un periodo de "
+            },
+            {
+              "type": 1,
+              "value": "period"
+            },
+            {
+              "type": 0,
+              "value": ". Vuelve a intentarlo más tarde."
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Alcanzaste el límite de "
+            },
+            {
+              "type": 1,
+              "value": "limit_text"
+            },
+            {
+              "type": 0,
+              "value": " de transcripciones en un periodo de "
+            },
+            {
+              "type": 1,
+              "value": "period"
+            },
+            {
+              "type": 0,
+              "value": ". Vuelve a intentarlo más tarde."
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Alcanzaste el límite de "
+            },
+            {
+              "type": 1,
+              "value": "limit_text"
+            },
+            {
+              "type": 0,
+              "value": " transcripciones en un periodo de "
+            },
+            {
+              "type": 1,
+              "value": "period"
+            },
+            {
+              "type": 0,
+              "value": ". Vuelve a intentarlo más tarde."
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.subtitles.translate.quotaRemaining": [
+    {
+      "type": 6,
+      "value": "limit",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Disponibles: "
+            },
+            {
+              "type": 1,
+              "value": "remaining"
+            },
+            {
+              "type": 0,
+              "value": " de "
+            },
+            {
+              "type": 1,
+              "value": "limit_text"
+            },
+            {
+              "type": 0,
+              "value": " transcripción en un periodo de "
+            },
+            {
+              "type": 1,
+              "value": "period"
+            },
+            {
+              "type": 0,
+              "value": "."
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Disponibles: "
+            },
+            {
+              "type": 1,
+              "value": "remaining"
+            },
+            {
+              "type": 0,
+              "value": " de "
+            },
+            {
+              "type": 1,
+              "value": "limit_text"
+            },
+            {
+              "type": 0,
+              "value": " de transcripciones en un periodo de "
+            },
+            {
+              "type": 1,
+              "value": "period"
+            },
+            {
+              "type": 0,
+              "value": "."
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Disponibles: "
+            },
+            {
+              "type": 1,
+              "value": "remaining"
+            },
+            {
+              "type": 0,
+              "value": " de "
+            },
+            {
+              "type": 1,
+              "value": "limit_text"
+            },
+            {
+              "type": 0,
+              "value": " transcripciones en un periodo de "
+            },
+            {
+              "type": 1,
+              "value": "period"
+            },
+            {
+              "type": 0,
+              "value": "."
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.subtitles.translate.sdh": [
+    {
+      "type": 0,
+      "value": "SDH"
+    }
+  ],
+  "web.subtitles.translate.source.downloaded": [
+    {
+      "type": 0,
+      "value": "descargados"
+    }
+  ],
+  "web.subtitles.translate.source.embedded": [
+    {
+      "type": 0,
+      "value": "incrustados"
+    }
+  ],
+  "web.subtitles.translate.source.external": [
+    {
+      "type": 0,
+      "value": "externos"
+    }
+  ],
+  "web.subtitles.translate.spokenLanguageOnly": [
+    {
+      "type": 0,
+      "value": "Los subtítulos se escriben en el idioma hablado. La traducción con IA está desactivada en este servidor."
+    }
+  ],
+  "web.subtitles.translate.starting": [
+    {
+      "type": 0,
+      "value": "Iniciando…"
+    }
+  ],
+  "web.subtitles.translate.subtitleLanguage": [
+    {
+      "type": 0,
+      "value": "Idioma de los subtítulos"
+    }
+  ],
+  "web.subtitles.translate.titleGenerate": [
+    {
+      "type": 0,
+      "value": "Generar subtítulos con IA"
+    }
+  ],
+  "web.subtitles.translate.titleTranslate": [
+    {
+      "type": 0,
+      "value": "Traducir subtítulos con IA"
+    }
+  ],
+  "web.subtitles.translate.trackNumbered": [
+    {
+      "type": 1,
+      "value": "label"
+    },
+    {
+      "type": 0,
+      "value": " · pista "
+    },
+    {
+      "type": 1,
+      "value": "number"
+    }
+  ],
+  "web.subtitles.translate.translate": [
+    {
+      "type": 0,
+      "value": "Traducir"
+    }
+  ],
+  "web.subtitles.translate.translateFrom": [
+    {
+      "type": 0,
+      "value": "Traducir desde"
+    }
+  ],
+  "web.subtitles.translate.translateTo": [
+    {
+      "type": 0,
+      "value": "Traducir a"
+    }
+  ],
+  "web.subtitles.translate.translationFailed": [
+    {
+      "type": 0,
+      "value": "No se pudo iniciar la traducción."
+    }
+  ],
+  "web.subtitles.translate.underway": [
+    {
+      "type": 0,
+      "value": "Tu trabajo de subtítulos está en curso. La pista aparecerá cuando esté lista."
     }
   ],
   "web.subtitles.upload.detectFailed": [

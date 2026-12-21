@@ -314,6 +314,45 @@ public sealed class ServerPlaybackSubtitleTests
         PlaybackPayloads.StartOpaqueIds.Replace("\"label\": \"Spanish (downloaded)\",", "\"label\": \"Spanish (downloaded)\", " + naming, StringComparison.Ordinal);
 
     [Fact]
+    public async Task AnAlreadyTranslatedTrack_IsPickedByItsStoredId_WithoutReloadingTheStream()
+    {
+        _fixture.Silo.On(HttpMethod.Post, StartPath, Created(ListingStored("\"stored_subtitle_id\": 77,")));
+        var playback = await _fixture.PlayingAsync();
+
+        playback.ShowAddedSubtitle("77");
+
+        Assert.Empty(_fixture.Silo.SentTo(HttpMethod.Post, ReplanPath));
+        Assert.Equal("file:42:subtitle:4", playback.SubtitleTrack);
+        Assert.Single(_fixture.Engine.SubtitleFiles);
+    }
+
+    [Fact]
+    public async Task ASubtitleThatArrivesDuringAFileSwitch_IsNeverPickedInTheNewSession()
+    {
+        var next = new TaskCompletionSource<HttpResponseMessage>(TaskCreationOptions.RunContinuationsAsynchronously);
+        _fixture.Silo.On(HttpMethod.Get, "api/v2/watch/" + MovieId, Ok(ServerPlaybackSettingsTests.TwoFiles));
+        _fixture.Silo.On(HttpMethod.Post, StartPath, Created(PlaybackPayloads.StartOpaqueIds), () => next.Task);
+        var playback = await _fixture.PlayingAsync();
+        playback.SelectVersion("43");
+        playback.ShowAddedSubtitle("77");
+
+        string other = ListingStored("\"sync_key\": \"stored-77\",")
+            .Replace(Session, OtherSession, StringComparison.Ordinal)
+            .Replace("file:42:", "file:43:", StringComparison.Ordinal)
+            .Replace("file_id=42", "file_id=43", StringComparison.Ordinal)
+            .Replace("media_file_id\": \"42\"", "media_file_id\": \"43\"", StringComparison.Ordinal);
+        next.SetResult(await Created(other)());
+        await playback.Recovery;
+        _fixture.Engine.RaiseState(Frame(30));
+
+        Assert.Equal(OtherSession, playback.SessionId);
+        Assert.Equal("43", playback.PlayingFileId);
+        Assert.Null(playback.SubtitleTrack);
+        Assert.Empty(_fixture.Silo.SentTo(HttpMethod.Post, OtherReplanPath));
+        Assert.Empty(_fixture.Silo.SentTo(HttpMethod.Put, SubtitlePrefsPath));
+    }
+
+    [Fact]
     public async Task AnAddedSubtitle_TakesAPlanThatListsIt_AndShowsAsThePick()
     {
         _fixture.Silo.On(HttpMethod.Post, ReplanPath, Ok(ListingStored("\"sync_key\": \"stored-77\",")));

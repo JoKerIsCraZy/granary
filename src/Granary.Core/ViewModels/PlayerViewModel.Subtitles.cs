@@ -8,6 +8,28 @@ public sealed partial class PlayerViewModel
 {
     // The track that showed last, for C to bring back; the title's own, so a new title starts without one.
     private string? _lastSubtitle;
+    private Player.SubtitleAiViewModel? _subtitleAi;
+
+    /// <summary>The page's AI dialog follows the title even when it is closed, until the player leaves.</summary>
+    public void AttachSubtitleAi(Player.SubtitleAiViewModel dialog)
+    {
+        ArgumentNullException.ThrowIfNull(dialog);
+        _subtitleAi?.Stop();
+        _subtitleAi = dialog;
+        OnHasSubtitleMenuChanged(HasSubtitleMenu);
+    }
+
+    partial void OnHasSubtitleMenuChanged(bool value)
+    {
+        if (value && _playback is { } playback)
+        {
+            _subtitleAi?.Follow(playback, () => PositionSeconds, ShowNotice);
+        }
+        else
+        {
+            _subtitleAi?.Stop();
+        }
+    }
 
     /// <summary>A server title plays: the subtitle button and its menu are there.</summary>
     [ObservableProperty]

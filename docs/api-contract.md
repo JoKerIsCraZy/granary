@@ -2458,7 +2458,8 @@ server's next bytes (§9.3).
 downloaded). Each entry: `track_id` (`file:{id}:subtitle:{n}`), `combined_index`, `source`,
 `codec`, `language`, `label`, `forced`, `default`, `hearing_impaired`, `delivery`
 (`sidecar` | `burn_in_only`), `url` (sidecar only), `font_bundle_url` (embedded ASS/SSA),
-`sync_key`. Select by `track_id` or `combined_index`; never count entries. Selection semantics are
+`sync_key`, optional `stored_subtitle_id` (number or decimal string). Select by `track_id` or `combined_index`.
+Selection semantics are
 in [8.8](#88-tracks-audio-and-subtitles).
 
 Sidecar URL: `/api/v2/stream/{sid}/subtitles/{combined_index}{ext}?file_id=F&<identity pin>` (use it
@@ -2512,8 +2513,9 @@ The Windows client follows Apple, Bonjour included: `LocalRouteMonitor` checks `
 only that server's adverts, at most eight in the order they came, and puts the origin in use or last confirmed first,
 so spoofed adverts with the id cannot crowd the genuine one out of the four tried), checks again when such an advert
 comes or moves while there is no route (at most every 30 s), `LocalRouteHandler` moves the API calls but sign-in (`/api/v2/auth/`), writes included as Android moves
-them, repeating one on the saved address only when the route did not connect, and, behind the media proxy (9.4), the
-media; FFmpeg never sees the pinned connection. The server keys connection state (`playback/connection`, learned limits, probe results) by the
+them, repeating one on the saved address only when the route did not connect and the operation permits a retry
+(AI job creation in 9.9 never does). The media proxy (9.4) uses the route too. FFmpeg never sees the pinned
+connection. The server keys connection state (`playback/connection`, learned limits, probe results) by the
 path a request came over (`local` for a private client address, else a keyed hash of it), and it builds absolute
 URLs such as `bandwidth_probe_url` from the address it was reached at.
 
@@ -2554,6 +2556,35 @@ list when the inventory gains or loses a sync key and when the subtitle menu ope
 no lane event came in the last 4 s, for at most 5 minutes; reset reads the ETag and writes `{ 0, 1 }` with `If-Match`.
 A timing change reads the sidecar that shows again from a fresh route and drops the old stream (`sub-remove`); a
 burned-in subtitle keeps its timing until the next plan.
+
+### 9.9 AI subtitles
+
+Silo's `docs/subtitles-api.md`, the web player's `SubtitleTranslateModal`, Android's `SubtitleAiCreateV2Api`
+and `SubtitleAiReadsV2Api` and Apple's `SubtitleAIController`. All calls use the account and profile that started
+playback. File, job and result IDs in these operations are positive decimal strings.
+
+- `GET /api/v2/subtitles/ai/status` gives `enabled` (translation) and `transcribe_enabled` (audio). Each can be
+  on without the other. When the read fails the player leaves AI out of the menu.
+- `GET /api/v2/subtitles/ai/quota` gives the viewer's transcription allowance. When `limited`, show `remaining`
+  of `limit` over `period` (`day`, `week`, `month`). Zero left holds audio requests only. Silo enforces the limit
+  even when the read fails. A 429 can also be the separate hourly translation limit.
+- `POST /api/v2/subtitles/ai/translate` sends `media_file_id` (the file that plays), `kind`, `source_index`,
+  `source_language` (empty for detection), `target_language` and `start_position` (source seconds).
+  For `translate`, send the subtitle's `combined_index`. For `transcribe` (empty target) or `transcribe_translate`,
+  send the audio ordinal. Granary leaves out `session_id` and follows the saved job like Android.
+  A 202 returns `job` and `live_delivery_attached`. It can return an active job or a completed translation
+  with its stored track. Silo can normalize the target language.
+- `GET /api/v2/subtitles/ai/jobs/{job_id}` returns `job` with `id`, `media_file_id`, `kind`, `source_index`,
+  `status` (`pending`, `running`, `completed`, `failed`, `cancelled`), `progress` (0 to 1), `progress_message`,
+  `error_message` and `result_subtitle_id` on completion. The player checks job, file, kind and source before
+  taking a result. The stored ID identifies the new track in the playback inventory (9.6).
+- `POST /api/v2/subtitles/ai/jobs/{job_id}/cancel` takes no body. A 204 acknowledges the request.
+  Completion can win, so the player continues reading the job until its final status.
+
+Creation can use the viewer's allowance even if its answer is lost. Granary sends it once, without
+authentication replay, local-route fallback or a retry queue. If the result is uncertain, it holds the same
+request for the rest of the app run until the viewer explicitly discards it. Moving the playhead does not
+clear that hold. Retrying a job read only asks about the original job ID.
 
 ## 10. Progress, resume, and completion
 
