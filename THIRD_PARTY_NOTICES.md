@@ -144,6 +144,11 @@ translations, as Silo publishes them for its web client. They are not translatio
 | Changes | Trimmed to the keys Granary uses (`src/Granary.Core/Texts/Catalogs/web-keys.txt`); each message is unchanged |
 | Copyright | Copyright (C) 2026 Silo Media L.L.C. and contributors |
 | License | AGPL-3.0-or-later with Silo's platform library exception (`PLATFORM-EXCEPTION.md` of silo-server), as Granary is |
+
+The subtitle job labels under `granary.admin.subtitleJobs` come from
+[`web.admin.subtitleJobs` in Silo Server](https://github.com/Silo-Server/silo-server/tree/117e792bf8784d50f7813f7403e4c92d9a92a422/web/src/locales)
+at `117e792bf8784d50f7813f7403e4c92d9a92a422`, under the same license. They are newer than the pinned catalog above.
+
 ## TMDB logo
 
 `src/Granary.App/Assets/Ratings/tmdb-logo.svg` is TMDB's approved logo from

@@ -1215,6 +1215,17 @@ SiloHttp ─▶ ClientIdentityHandler ─▶ AuthenticationHandler ─▶ Socket
 - `ShellViewModel` navigates on state changes. Pages change the session; they do not navigate after
   sign-in themselves. A start that cannot reach the server opens the remembered profile's downloads instead of Home
   (Downloads, "Offline start").
+- Admin → Insights uses the existing Activity view for live streams. `InsightReportsViewModel` owns the page's
+  administrator, available filters and current report. Changing tabs cancels ongoing reads. Each response is checked
+  against the page's account and profile before it reaches the view. `InsightPresentation` turns typed API results
+  into cards, ordered sections, chart series and rows. `AdminInsightsView` lays them out with native WinUI controls.
+  The Problems tab has its own `AdminInsightsViewModel` for the three cursor trails, group filters and session dialog.
+  Each history dialog owns its cursor. Closing the dialog or opening another detail cancels the previous read.
+  Refreshing the subtitle queue cancels pending pages. A failed continuation leaves its cursor available for retry.
+  Live Activity consumes the existing server activity stream. Newer session events supersede an in-flight poll.
+  Only the table or cards preference is saved to disk. Log excerpts are held in memory while their stream is selected.
+  The dashboard layout is read and updated as the original admin. A pin keeps unknown layout fields and requires
+  a fresh version. Granary reads the result again before showing it as placed.
 - Admin → Users and its Invitations tab act as the account and profile they were opened as (`AdminActor`, taken by
   `AdminActors.Of` when the list, an account's page or the tab opens; their dialogs and the sessions panel are handed the
   page's), as the web captures its admin authority. Every call of `AdminUsersApi` and `AdminInvitationsApi`, and the

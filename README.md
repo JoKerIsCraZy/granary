@@ -65,7 +65,8 @@ screenshots were taken on.</sub>
   language, servers, and About with Check for updates. Granary takes the server's accent colour.
 - **Languages:** English, Spanish, German, French, Brazilian Portuguese, Japanese and Simplified Chinese, in the
   translations of Silo's web and apps where they have the text, chosen per profile or from Windows' languages.
-- **Admin** (for a server's administrators): the Dashboard and Activity with the streams playing now.
+- **Admin** (for a server's administrators): the Dashboard, Activity with the streams playing now,
+  Insights with live stream cards and tables, interactive playback and usage charts, dashboard pins, and Users.
 
 Profiles hide libraries the same way they do on the web. The full description of each screen is in
 [docs/ui-design.md](docs/ui-design.md).

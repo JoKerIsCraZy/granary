@@ -51,6 +51,79 @@ public sealed class AdminActivityViewModelTests
     }
 
     [Fact]
+    public async Task InsightsSortKeepsTheSameRowsAndIncludesEpisodesInTheSeriesFilter()
+    {
+        var activity = Create();
+        activity.UseInsights();
+        await activity.ActivateAsync();
+        var first = activity.Streams[0];
+        Assert.Equal(ActivitySort.Started, activity.Order);
+        Assert.True(activity.Descending);
+        Assert.True(activity.PreferCards);
+        Assert.Contains("1 paused", activity.LiveSummary, StringComparison.Ordinal);
+        Assert.Contains("1 remote", activity.LiveSummary, StringComparison.Ordinal);
+        Assert.Contains("8.0 Mbps", activity.LiveSummary, StringComparison.Ordinal);
+        activity.Sort(ActivitySort.Media);
+        Assert.False(activity.Descending);
+        Assert.Equal(["Dune", "Past and Present"], activity.Streams.Select(s => s.Title));
+        Assert.Same(first, activity.Streams[1]);
+        activity.Sort(ActivitySort.Media);
+        Assert.True(activity.Descending);
+        Assert.Equal("Past and Present", activity.Streams[0].Title);
+        activity.Sort(ActivitySort.Bitrate);
+        Assert.True(activity.Descending);
+        activity.ToggleSeriesCommand.Execute(null);
+        Assert.Same(first, Assert.Single(activity.Streams));
+        activity.ClearFiltersCommand.Execute(null);
+        Assert.Equal(2, activity.Streams.Count);
+    }
+
+    [Fact]
+    public async Task InsightsIgnoresLiveReplacementsOffPageAndResumesEvenWithAFreshSnapshot()
+    {
+        var vm = new AdminActivityViewModel(AdminUserPayloads.OwnerSession(), new AdminApi(_silo.Http),
+            Sidebar, _navigation, _clock, _silo.Logs.For<AdminActivityViewModel>());
+        vm.UseInsights();
+        await vm.ActivateAsync();
+        var first = vm.Streams[0];
+        vm.Deactivate();
+        vm.ShowLive([]);
+        Assert.Equal(2, vm.Streams.Count);
+        await vm.ActivateAsync();
+        vm.ShowLive([first.Session]);
+        Assert.Same(first, Assert.Single(vm.Streams));
+    }
+
+    [Fact]
+    public async Task InsightsShowsOnlyTheSelectedStreamsRecentFfmpegLines()
+    {
+        const string path = "api/v2/admin/logs/app";
+        var session = AdminUserPayloads.OwnerSession();
+        _silo.Map(path, """
+            {"entries":[
+                {"message":"fallback","attrs":{"ffmpeg_line":"first","ffmpeg_event":"fallback"}},
+                {"message":"fallback","attrs":{"ffmpeg_event":"second"}},
+                {"message":"third"}]}
+            """);
+        var vm = new AdminActivityViewModel(session, new AdminApi(_silo.Http), Sidebar, _navigation, _clock,
+            _silo.Logs.For<AdminActivityViewModel>());
+        vm.UseInsights();
+        await vm.ActivateAsync();
+        Assert.Empty(_silo.To(path));
+        var lines = await vm.ConsoleAsync(vm.Streams[0]);
+        Assert.NotNull(lines);
+        Assert.Equal(["first", "second", "third"], lines);
+        var request = Assert.Single(_silo.To(path));
+        Assert.Equal("ffmpeg", request.Query("component"));
+        Assert.Equal("s1", request.Query("playback_session_id"));
+        Assert.Equal("12", request.Query("limit"));
+        Assert.Equal("1", request.AsAccount);
+        session.ProfileId = "8";
+        Assert.Null(await vm.ConsoleAsync(vm.Streams[0]));
+        Assert.Single(_silo.To(path));
+    }
+
+    [Fact]
     public async Task Shares_CountEachMethod_InTheWebsOrder()
     {
         var activity = await ShownAsync();

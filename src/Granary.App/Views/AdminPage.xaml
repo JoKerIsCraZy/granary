@@ -2,7 +2,7 @@
 <!--
     The server's administration, as Silo's web opens it for an administrator: the app's sidebar gives way to the admin area's
     own (260 px) with Back to App, the MONITOR and MANAGE pages and the server's build at its foot; the page on the right scrolls,
-    1400 px at most. Granary offers the Dashboard, Activity and Users; the rest of the web's admin stays on the web.
+    1400 px at most. Granary offers Dashboard, Activity, Insights and Users; the rest of the web's admin stays on the web.
 -->
 <Page
     x:Class="Granary.App.Views.AdminPage"
@@ -71,6 +71,12 @@
                                                    Foreground="#FFEF4444" />
                                     </Border>
                                 </Grid>
+                            </ListViewItem>
+                            <ListViewItem Tag="insights" AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.shell.nav.page.insights.label')}">
+                                <StackPanel Orientation="Horizontal" Spacing="12">
+                                    <FontIcon Glyph="&#xE9D2;" FontSize="14" />
+                                    <TextBlock Text="{x:Bind t:AppText.Get('web.admin.shell.nav.page.insights.label')}" FontSize="14" />
+                                </StackPanel>
                             </ListViewItem>
                         </ListView>
                         <TextBlock Text="{x:Bind ManageHeading}" Margin="8,16,0,6" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" FontSize="11"

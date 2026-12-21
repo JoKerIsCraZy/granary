@@ -1,0 +1,407 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ProblemsTab.tsx inside the shared Insights page. A group filters the whole report, a legend only its own table. -->
+<UserControl
+    x:Class="Granary.App.Views.Admin.AdminProblemsView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Granary.App.Views.Admin"
+    xmlns:controls="using:Granary.App.Controls"
+    xmlns:admin="using:Granary.Core.ViewModels.Admin"
+    xmlns:t="using:Granary.Core.Texts">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="ms-appx:///Themes/AdminForms.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <Style x:Key="SectionTitle" TargetType="TextBlock">
+                <Setter Property="FontFamily" Value="{StaticResource SiloFontBold}" />
+                <Setter Property="FontWeight" Value="Bold" />
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="TextWrapping" Value="Wrap" />
+            </Style>
+            <Style x:Key="ProblemCardStyle" TargetType="Border" BasedOn="{StaticResource AdminFormCardStyle}">
+                <Setter Property="Padding" Value="24" />
+                <Setter Property="CornerRadius" Value="20" />
+                <Setter Property="Background" Value="{StaticResource SiloSurfaceRaisedBrush}" />
+                <Setter Property="BorderThickness" Value="0,1,0,0" />
+            </Style>
+            <Style x:Key="ProblemLink" TargetType="Button" BasedOn="{StaticResource SiloSettingsGhostButtonStyle}">
+                <Setter Property="HorizontalAlignment" Value="Stretch" />
+                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                <Setter Property="Padding" Value="0" />
+                <Setter Property="MinHeight" Value="0" />
+                <Setter Property="BorderThickness" Value="0" />
+            </Style>
+            <Style x:Key="ProblemHeading" TargetType="TextBlock" BasedOn="{StaticResource AdminColumnHeadingStyle}">
+                <Setter Property="TextWrapping" Value="Wrap" />
+            </Style>
+            <Style x:Key="ProblemTable" TargetType="ScrollViewer">
+                <Setter Property="HorizontalScrollMode" Value="Enabled" />
+                <Setter Property="HorizontalScrollBarVisibility" Value="Auto" />
+                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                <Setter Property="VerticalScrollMode" Value="Disabled" />
+                <Setter Property="VerticalScrollBarVisibility" Value="Disabled" />
+                <Setter Property="Padding" Value="0,0,0,8" />
+            </Style>
+            <DataTemplate x:Key="Pagination" x:DataType="admin:ProblemPage">
+                <StackPanel>
+                    <TextBlock Text="{x:Bind TruncatedText}" Style="{StaticResource AdminHintTextStyle}" Visibility="{x:Bind IsTruncated}" />
+                    <controls:WrapPanel HorizontalSpacing="12" Visibility="{x:Bind IsPaged}" AutomationProperties.Name="{x:Bind t:AppText.Get('web.ui.pagination.label')}">
+                        <TextBlock Text="{x:Bind Summary}" Style="{StaticResource AdminHintTextStyle}" />
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <TextBlock Text="{x:Bind t:AppText.Get('web.ui.pagination.rows')}" Style="{StaticResource AdminMutedCellStyle}" />
+                            <ComboBox Tag="{x:Bind}" ItemsSource="{x:Bind Sizes}" SelectedIndex="{x:Bind SizeIndex}"
+                                      Style="{StaticResource SiloSettingsComboBoxStyle}" SelectionChanged="OnPageSizeChanged"
+                                      AutomationProperties.Name="{x:Bind t:AppText.Get('web.ui.pagination.rows')}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <Button Style="{StaticResource AdminRowIconButtonStyle}" Tag="{x:Bind}" Click="OnFirst" IsEnabled="{x:Bind HasPrevious}"
+                                    AutomationProperties.Name="{x:Bind t:AppText.Get('web.ui.pagination.first')}" ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.ui.pagination.first')}">
+                                <FontIcon Glyph="&#xE892;" FontSize="14" />
+                            </Button>
+                            <Button Style="{StaticResource AdminRowIconButtonStyle}" Tag="{x:Bind}" Click="OnPrevious" IsEnabled="{x:Bind HasPrevious}"
+                                    AutomationProperties.Name="{x:Bind t:AppText.Get('web.ui.pagination.previous')}" ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.ui.pagination.previous')}">
+                                <FontIcon Glyph="&#xE76B;" FontSize="14" />
+                            </Button>
+                            <Button Style="{StaticResource AdminRowIconButtonStyle}" Tag="{x:Bind}" Click="OnNext" IsEnabled="{x:Bind HasNext}"
+                                    AutomationProperties.Name="{x:Bind t:AppText.Get('web.ui.pagination.next')}" ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.ui.pagination.next')}">
+                                <FontIcon Glyph="&#xE76C;" FontSize="14" />
+                            </Button>
+                        </StackPanel>
+                    </controls:WrapPanel>
+                </StackPanel>
+            </DataTemplate>
+            <DataTemplate x:Key="Distribution" x:DataType="admin:ProblemChart">
+                <StackPanel Visibility="{x:Bind Available}" Spacing="12">
+                    <StackPanel Visibility="{x:Bind HasData}" Spacing="8">
+                        <ContentControl HorizontalContentAlignment="Stretch" IsTabStop="False" DataContextChanged="OnDistributionChanged" />
+                        <ItemsControl ItemsSource="{x:Bind Legend}" IsTabStop="False" HorizontalAlignment="Center">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <controls:WrapPanel HorizontalSpacing="8" />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="admin:ProblemSeries">
+                                    <Button Tag="{x:Bind}" Click="OnLegend" Style="{StaticResource SiloSettingsGhostButtonStyle}"
+                                            Background="{x:Bind local:AdminProblemsView.SelectionBrush(Selected)}" Padding="8,6">
+                                        <StackPanel Orientation="Horizontal" Spacing="8">
+                                            <Border Background="{x:Bind local:AdminProblemsView.SeriesBrush(Index)}" Width="9" Height="9" CornerRadius="3" />
+                                            <TextBlock Text="{x:Bind Label}" Style="{StaticResource AdminCellStyle}" />
+                                            <TextBlock Text="{x:Bind Count}" FontFamily="{StaticResource SiloFontBold}" FontWeight="Bold" Style="{StaticResource AdminCellStyle}" />
+                                            <TextBlock Text="{x:Bind Share}" Style="{StaticResource AdminMutedCellStyle}" />
+                                        </StackPanel>
+                                    </Button>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                    <Grid BorderBrush="{StaticResource SiloBorderBrush}" BorderThickness="0,1,0,0" Padding="0,16,0,0" ColumnSpacing="8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                            <TextBlock Text="{x:Bind Unit}" Style="{StaticResource AdminMutedCellStyle}" />
+                            <TextBlock Text="{x:Bind Total}" FontFamily="{StaticResource SiloFontBold}" FontWeight="Bold" Style="{StaticResource AdminCellStyle}" />
+                        </StackPanel>
+                        <ComboBox Grid.Column="1" Tag="{x:Bind}" ItemsSource="{x:Bind Choices}" SelectedIndex="{x:Bind SelectedIndex}" MinWidth="144"
+                                  Style="{StaticResource SiloSettingsComboBoxStyle}" SelectionChanged="OnKindChanged" AutomationProperties.Name="{x:Bind Filter}" />
+                    </Grid>
+                </StackPanel>
+            </DataTemplate>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <StackPanel Spacing="14">
+        <ProgressRing Width="24" Height="24" IsActive="{x:Bind ViewModel.IsLoading, Mode=OneWay}" Visibility="{x:Bind ViewModel.IsLoading, Mode=OneWay}" />
+        <TextBlock Text="{x:Bind ViewModel.ErrorText, Mode=OneWay}" Visibility="{x:Bind ViewModel.HasError, Mode=OneWay}" Style="{StaticResource AdminErrorTextStyle}" />
+        <TextBlock Text="{x:Bind t:AppText.Get('web.admin.dashboard.widgets.statTile.unavailable')}"
+                   Visibility="{x:Bind ViewModel.IsUnavailable, Mode=OneWay}" Style="{StaticResource AdminHintTextStyle}" />
+        <StackPanel Spacing="20" Visibility="{x:Bind ViewModel.HasReport, Mode=OneWay}" IsHitTestVisible="{x:Bind ViewModel.CanRead, Mode=OneWay}">
+            <controls:WrapPanel HorizontalSpacing="10">
+                <ComboBox ItemsSource="{x:Bind ViewModel.MethodLabels}" SelectedIndex="{x:Bind ViewModel.MethodIndex, Mode=OneWay}"
+                          MinWidth="140" MaxWidth="230" Style="{StaticResource SiloSettingsComboBoxStyle}" SelectionChanged="OnMethodChanged"
+                          AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.insights.problems.groupBy.playMethod')}" />
+                <ComboBox ItemsSource="{x:Bind ViewModel.ReasonLabels}" SelectedIndex="{x:Bind ViewModel.ReasonIndex, Mode=OneWay}"
+                          MinWidth="140" MaxWidth="270" Style="{StaticResource SiloSettingsComboBoxStyle}" SelectionChanged="OnReasonChanged"
+                          AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.insights.problems.groupBy.adaptationReason')}" />
+                <ItemsControl ItemsSource="{x:Bind ViewModel.Chips, Mode=OneWay}" IsTabStop="False">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <controls:WrapPanel />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="admin:ProblemChip">
+                            <Button Tag="{x:Bind}" Click="OnChip" Style="{StaticResource AdminSmallOutlineButtonStyle}" AutomationProperties.Name="{x:Bind Remove}">
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <TextBlock Text="{x:Bind Label}" MaxWidth="200" Style="{StaticResource AdminCellStyle}" ToolTipService.ToolTip="{x:Bind Label}" />
+                                    <FontIcon Glyph="&#xE711;" FontSize="11" />
+                                </StackPanel>
+                            </Button>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </controls:WrapPanel>
+            <ItemsControl ItemsSource="{x:Bind ViewModel.Cards, Mode=OneWay}" IsTabStop="False">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <controls:ColumnsPanel MinColumnWidth="164" MaxColumns="5" Spacing="12" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="admin:ProblemCard">
+                        <Border Style="{StaticResource ProblemCardStyle}" Padding="16" MinHeight="104" ToolTipService.ToolTip="{x:Bind Hint}">
+                            <StackPanel Spacing="4">
+                                <Button Style="{StaticResource ProblemLink}" Tag="{x:Bind Kind}" Click="OnSummary"
+                                        IsHitTestVisible="{x:Bind CanSelect}" IsTabStop="{x:Bind CanSelect}">
+                                    <StackPanel Spacing="6">
+                                        <TextBlock Text="{x:Bind Title}" Style="{StaticResource AdminHintTextStyle}" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" />
+                                        <TextBlock Text="{x:Bind Value}" FontSize="26" FontFamily="{StaticResource SiloFontBold}" FontWeight="Bold"
+                                                   Foreground="{x:Bind local:AdminProblemsView.NumberBrush(Warning)}" />
+                                        <TextBlock Text="{x:Bind Subtitle}" Visibility="{x:Bind HasSubtitle}" Style="{StaticResource AdminHintTextStyle}" />
+                                    </StackPanel>
+                                </Button>
+                                <ScrollViewer MaxHeight="140" VerticalScrollBarVisibility="Auto" Visibility="{x:Bind HasExtra}">
+                                    <Button Style="{StaticResource ProblemLink}" Tag="{x:Bind ExtraKind}" Click="OnSummary"
+                                            IsHitTestVisible="{x:Bind CanSelectExtra}" IsTabStop="{x:Bind CanSelectExtra}">
+                                        <TextBlock Text="{x:Bind Extra}" Style="{StaticResource AdminHintTextStyle}" TextDecorations="{x:Bind local:AdminProblemsView.Link(CanSelectExtra)}" />
+                                    </Button>
+                                </ScrollViewer>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <StackPanel Spacing="4">
+                <TextBlock Text="{x:Bind ViewModel.Coverage, Mode=OneWay}" Style="{StaticResource AdminHintTextStyle}"
+                           Visibility="{x:Bind local:AdminUsersView.Shown(ViewModel.Coverage), Mode=OneWay}" />
+                <Button Style="{StaticResource ProblemLink}" Tag="policy" Click="OnSummary"
+                        IsHitTestVisible="{x:Bind ViewModel.RefusalChart.Available, Mode=OneWay}" IsTabStop="{x:Bind ViewModel.RefusalChart.Available, Mode=OneWay}"
+                        Visibility="{x:Bind local:AdminUsersView.Shown(ViewModel.Policy), Mode=OneWay}">
+                    <TextBlock Text="{x:Bind ViewModel.Policy, Mode=OneWay}" Style="{StaticResource AdminHintTextStyle}"
+                               TextDecorations="{x:Bind local:AdminProblemsView.Link(ViewModel.RefusalChart.Available), Mode=OneWay}" />
+                </Button>
+                <TextBlock Text="{x:Bind t:AppText.Get('web.admin.insights.problems.refusalRetention')}" Style="{StaticResource AdminHintTextStyle}"
+                           Visibility="{x:Bind ViewModel.ShowRetention, Mode=OneWay}" />
+            </StackPanel>
+
+            <Border Style="{StaticResource ProblemCardStyle}">
+                <StackPanel Spacing="14">
+                    <controls:WrapPanel HorizontalSpacing="12">
+                        <TextBlock Text="{x:Bind t:AppText.Get('web.admin.insights.problems.groupBy.label')}" Style="{StaticResource AdminMutedCellStyle}" />
+                        <ComboBox ItemsSource="{x:Bind ViewModel.GroupLabels}" SelectedIndex="{x:Bind ViewModel.GroupIndex, Mode=OneWay}" SelectionChanged="OnGroupChanged"
+                                  Style="{StaticResource SiloSettingsComboBoxStyle}" MinWidth="150" AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.insights.problems.groupBy.label')}" />
+                        <TextBlock Text="{x:Bind t:AppText.Get('web.admin.insights.problems.groupBy.hint')}" Style="{StaticResource AdminHintTextStyle}" />
+                    </controls:WrapPanel>
+                    <TextBlock Text="{x:Bind ViewModel.EmptyText, Mode=OneWay}" Style="{StaticResource AdminHintTextStyle}" HorizontalAlignment="Center" Margin="0,24"
+                               Visibility="{x:Bind local:AdminUsersView.Hidden(ViewModel.HasGroups), Mode=OneWay}" />
+                    <ScrollViewer Style="{StaticResource ProblemTable}" SizeChanged="OnTableSizeChanged" Visibility="{x:Bind ViewModel.HasGroups, Mode=OneWay}">
+                        <StackPanel MinWidth="730" Width="730">
+                            <Grid ColumnSpacing="10" Padding="4,0,4,10">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="1.7*" />
+                                    <ColumnDefinition Width="0.8*" />
+                                    <ColumnDefinition Width="0.9*" />
+                                    <ColumnDefinition Width="1*" />
+                                    <ColumnDefinition Width="1*" />
+                                    <ColumnDefinition Width="1.2*" />
+                                    <ColumnDefinition Width="1*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="{x:Bind ViewModel.GroupHeading, Mode=OneWay}" Style="{StaticResource ProblemHeading}" />
+                                <TextBlock Grid.Column="1" Text="{x:Bind t:AppText.Get('web.admin.insights.devices.versions.sessionsColumn')}" Style="{StaticResource ProblemHeading}" TextAlignment="Right" />
+                                <TextBlock Grid.Column="2" Text="{x:Bind t:AppText.Get('web.admin.insights.problems.column.withPicture')}" Style="{StaticResource ProblemHeading}" TextAlignment="Right" />
+                                <TextBlock Grid.Column="3" Text="{x:Bind t:AppText.Get('web.admin.insights.problems.card.failedStarts')}" Style="{StaticResource ProblemHeading}" TextAlignment="Right" />
+                                <TextBlock Grid.Column="4" Text="{x:Bind t:AppText.Get('web.admin.insights.problems.kind.endedBeforePicture')}" Style="{StaticResource ProblemHeading}" TextAlignment="Right" />
+                                <TextBlock Grid.Column="5" Text="{x:Bind t:AppText.Get('web.admin.insights.problems.kind.heavyBuffering')}" Style="{StaticResource ProblemHeading}" TextAlignment="Right" />
+                                <TextBlock Grid.Column="6" Text="{x:Bind t:AppText.Get('web.admin.insights.problems.refusedStarts')}" Style="{StaticResource ProblemHeading}" TextAlignment="Right" />
+                            </Grid>
+                            <ItemsControl ItemsSource="{x:Bind ViewModel.Groups, Mode=OneWay}" IsTabStop="False" AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.insights.problems.groupBy.label')}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="admin:ProblemGroupRow">
+                                        <Button Style="{StaticResource ProblemLink}" Tag="{x:Bind}" Click="OnGroup"
+                                                IsHitTestVisible="{x:Bind CanFilter}" IsTabStop="{x:Bind CanFilter}">
+                                            <Grid ColumnSpacing="10" Padding="4,11" BorderThickness="0,1,0,0" BorderBrush="{StaticResource SiloBorderBrush}">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="1.7*" />
+                                                    <ColumnDefinition Width="0.8*" />
+                                                    <ColumnDefinition Width="0.9*" />
+                                                    <ColumnDefinition Width="1*" />
+                                                    <ColumnDefinition Width="1*" />
+                                                    <ColumnDefinition Width="1.2*" />
+                                                    <ColumnDefinition Width="1*" />
+                                                </Grid.ColumnDefinitions>
+                                                <TextBlock Grid.Column="0" Text="{x:Bind Label}" Style="{StaticResource AdminCellStyle}" TextWrapping="Wrap" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" />
+                                                <TextBlock Grid.Column="1" Text="{x:Bind Sessions}" Style="{StaticResource AdminCellStyle}" TextWrapping="Wrap" TextAlignment="Right" />
+                                                <TextBlock Grid.Column="2" Text="{x:Bind Pictured}" Style="{StaticResource AdminCellStyle}" TextWrapping="Wrap" TextAlignment="Right" />
+                                                <TextBlock Grid.Column="3" Text="{x:Bind Failed}" Style="{StaticResource AdminCellStyle}" TextWrapping="Wrap" TextAlignment="Right" />
+                                                <TextBlock Grid.Column="4" Text="{x:Bind Ended}" Style="{StaticResource AdminCellStyle}" TextWrapping="Wrap" TextAlignment="Right" />
+                                                <TextBlock Grid.Column="5" Text="{x:Bind Buffering}" Style="{StaticResource AdminCellStyle}" TextWrapping="Wrap" TextAlignment="Right" />
+                                                <TextBlock Grid.Column="6" Text="{x:Bind Refused}" Style="{StaticResource AdminCellStyle}" TextWrapping="Wrap" TextAlignment="Right" />
+                                            </Grid>
+                                        </Button>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </ScrollViewer>
+                    <ContentControl Content="{x:Bind ViewModel.GroupsPage, Mode=OneWay}" ContentTemplate="{StaticResource Pagination}"
+                                    HorizontalContentAlignment="Stretch" IsTabStop="False" />
+                </StackPanel>
+            </Border>
+
+            <Border x:Name="ProblemsPanel" Style="{StaticResource ProblemCardStyle}">
+                <StackPanel Spacing="14">
+                    <TextBlock Text="{x:Bind t:AppText.Get('web.admin.insights.problems.recentProblems')}" Style="{StaticResource SectionTitle}" AutomationProperties.HeadingLevel="Level2" />
+                    <ContentControl Content="{x:Bind ViewModel.ProblemChart, Mode=OneWay}" ContentTemplate="{StaticResource Distribution}"
+                                    HorizontalContentAlignment="Stretch" IsTabStop="False" />
+                    <TextBlock Text="{x:Bind ViewModel.ProblemEmptyText, Mode=OneWay}" Style="{StaticResource AdminHintTextStyle}" HorizontalAlignment="Center" Margin="0,24"
+                               Visibility="{x:Bind local:AdminUsersView.Hidden(ViewModel.HasProblems), Mode=OneWay}" />
+                    <ScrollViewer Style="{StaticResource ProblemTable}" SizeChanged="OnTableSizeChanged" Visibility="{x:Bind ViewModel.HasProblems, Mode=OneWay}">
+                        <StackPanel MinWidth="920" Width="920">
+                            <Grid ColumnSpacing="10" Padding="4,0,4,10">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="1.1*" />
+                                    <ColumnDefinition Width="1.15*" />
+                                    <ColumnDefinition Width="1.5*" />
+                                    <ColumnDefinition Width="1*" />
+                                    <ColumnDefinition Width="1.3*" />
+                                    <ColumnDefinition Width="0.9*" />
+                                    <ColumnDefinition Width="1.9*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="{x:Bind t:AppText.Get('web.admin.insights.problems.column.when')}" Style="{StaticResource ProblemHeading}" />
+                                <TextBlock Grid.Column="1" Text="{x:Bind t:AppText.Get('web.admin.insights.problems.column.problem')}" Style="{StaticResource ProblemHeading}" />
+                                <TextBlock Grid.Column="2" Text="{x:Bind t:AppText.Get('web.admin.insights.problems.column.title')}" Style="{StaticResource ProblemHeading}" />
+                                <TextBlock Grid.Column="3" Text="{x:Bind t:AppText.Get('web.admin.insights.problems.column.who')}" Style="{StaticResource ProblemHeading}" />
+                                <TextBlock Grid.Column="4" Text="{x:Bind t:AppText.Get('web.admin.insights.problems.column.clientDevice')}" Style="{StaticResource ProblemHeading}" />
+                                <TextBlock Grid.Column="5" Text="{x:Bind t:AppText.Get('web.admin.history.column.method')}" Style="{StaticResource ProblemHeading}" />
+                                <TextBlock Grid.Column="6" Text="{x:Bind t:AppText.Get('web.admin.insights.problems.column.evidence')}" Style="{StaticResource ProblemHeading}" />
+                            </Grid>
+                            <ItemsControl ItemsSource="{x:Bind ViewModel.Problems, Mode=OneWay}" IsTabStop="False" AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.insights.problems.recentProblems')}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="admin:AdminInsightRow">
+                                        <Button Style="{StaticResource ProblemLink}" Tag="{x:Bind}" Click="OnSession"
+                                                IsHitTestVisible="{x:Bind CanOpen}" IsTabStop="{x:Bind CanOpen}">
+                                            <Grid ColumnSpacing="10" Padding="4,11" BorderThickness="0,1,0,0" BorderBrush="{StaticResource SiloBorderBrush}">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="1.1*" />
+                                                    <ColumnDefinition Width="1.15*" />
+                                                    <ColumnDefinition Width="1.5*" />
+                                                    <ColumnDefinition Width="1*" />
+                                                    <ColumnDefinition Width="1.3*" />
+                                                    <ColumnDefinition Width="0.9*" />
+                                                    <ColumnDefinition Width="1.9*" />
+                                                </Grid.ColumnDefinitions>
+                                                <TextBlock Grid.Column="0" Text="{x:Bind When}" Style="{StaticResource AdminCellStyle}" TextWrapping="Wrap" />
+                                                <Border Grid.Column="1" Style="{StaticResource AdminBadgeStyle}" Background="{x:Bind local:AdminProblemsView.TintBrush(Series)}"
+                                                        BorderBrush="{x:Bind local:AdminProblemsView.TintBrush(Series)}">
+                                                    <TextBlock Text="{x:Bind Kind}" Style="{StaticResource AdminBadgeTextStyle}" TextWrapping="Wrap"
+                                                               Foreground="{x:Bind local:AdminProblemsView.SeriesBrush(Series)}" />
+                                                </Border>
+                                                <StackPanel Grid.Column="2" Spacing="2" VerticalAlignment="Center">
+                                                    <TextBlock Text="{x:Bind Title}" Style="{StaticResource AdminCellStyle}" ToolTipService.ToolTip="{x:Bind Title}" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" />
+                                                    <TextBlock Text="{x:Bind Subtitle}" Style="{StaticResource AdminMutedCellStyle}" ToolTipService.ToolTip="{x:Bind Subtitle}" FontSize="11"
+                                                               Visibility="{x:Bind local:AdminUsersView.Shown(Subtitle)}" />
+                                                </StackPanel>
+                                                <StackPanel Grid.Column="3" Spacing="2" VerticalAlignment="Center">
+                                                    <TextBlock Text="{x:Bind Who}" Style="{StaticResource AdminCellStyle}" ToolTipService.ToolTip="{x:Bind Who}" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" />
+                                                    <TextBlock Text="{x:Bind Profile}" Style="{StaticResource AdminMutedCellStyle}" ToolTipService.ToolTip="{x:Bind Profile}" FontSize="11"
+                                                               Visibility="{x:Bind local:AdminUsersView.Shown(Profile)}" />
+                                                </StackPanel>
+                                                <StackPanel Grid.Column="4" Spacing="2" VerticalAlignment="Center">
+                                                    <TextBlock Text="{x:Bind Client}" Style="{StaticResource AdminCellStyle}" ToolTipService.ToolTip="{x:Bind Client}" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" />
+                                                    <TextBlock Text="{x:Bind Device}" Style="{StaticResource AdminMutedCellStyle}" ToolTipService.ToolTip="{x:Bind Device}" FontSize="11"
+                                                               Visibility="{x:Bind local:AdminUsersView.Shown(Device)}" />
+                                                </StackPanel>
+                                                <TextBlock Grid.Column="5" Text="{x:Bind Method}" Style="{StaticResource AdminCellStyle}" TextWrapping="Wrap" />
+                                                <TextBlock Grid.Column="6" Text="{x:Bind Evidence}" Style="{StaticResource AdminCellStyle}" TextWrapping="Wrap" />
+                                            </Grid>
+                                        </Button>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </ScrollViewer>
+                    <ContentControl Content="{x:Bind ViewModel.ProblemsPage, Mode=OneWay}" ContentTemplate="{StaticResource Pagination}"
+                                    HorizontalContentAlignment="Stretch" IsTabStop="False" />
+                </StackPanel>
+            </Border>
+
+            <Border x:Name="RefusalsPanel" Visibility="{x:Bind ViewModel.ShowRefusals, Mode=OneWay}" Style="{StaticResource ProblemCardStyle}">
+                <StackPanel Spacing="14">
+                    <TextBlock Text="{x:Bind t:AppText.Get('web.admin.insights.problems.refusedStarts')}" Style="{StaticResource SectionTitle}" AutomationProperties.HeadingLevel="Level2" />
+                    <ContentControl Content="{x:Bind ViewModel.RefusalChart, Mode=OneWay}" ContentTemplate="{StaticResource Distribution}"
+                                    HorizontalContentAlignment="Stretch" IsTabStop="False" />
+                    <TextBlock Text="{x:Bind t:AppText.Get('web.search.noMatches')}" Style="{StaticResource AdminHintTextStyle}" HorizontalAlignment="Center" Margin="0,24"
+                               Visibility="{x:Bind local:AdminUsersView.Hidden(ViewModel.HasRefusals), Mode=OneWay}" />
+                    <ScrollViewer Style="{StaticResource ProblemTable}" SizeChanged="OnTableSizeChanged" Visibility="{x:Bind ViewModel.HasRefusals, Mode=OneWay}">
+                        <StackPanel MinWidth="850" Width="850">
+                            <Grid ColumnSpacing="10" Padding="4,0,4,10">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="1*" />
+                                    <ColumnDefinition Width="1.7*" />
+                                    <ColumnDefinition Width="1.1*" />
+                                    <ColumnDefinition Width="0.6*" />
+                                    <ColumnDefinition Width="1.4*" />
+                                    <ColumnDefinition Width="1*" />
+                                    <ColumnDefinition Width="1.2*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="{x:Bind t:AppText.Get('web.admin.insights.problems.column.last')}" Style="{StaticResource ProblemHeading}" />
+                                <TextBlock Grid.Column="1" Text="{x:Bind t:AppText.Get('web.admin.insights.problems.column.reason')}" Style="{StaticResource ProblemHeading}" />
+                                <TextBlock Grid.Column="2" Text="{x:Bind t:AppText.Get('web.admin.insights.problems.column.kind')}" Style="{StaticResource ProblemHeading}" />
+                                <TextBlock Grid.Column="3" Text="{x:Bind t:AppText.Get('web.admin.insights.problems.column.times')}" Style="{StaticResource ProblemHeading}" TextAlignment="Right" />
+                                <TextBlock Grid.Column="4" Text="{x:Bind t:AppText.Get('web.admin.insights.problems.column.title')}" Style="{StaticResource ProblemHeading}" />
+                                <TextBlock Grid.Column="5" Text="{x:Bind t:AppText.Get('web.admin.insights.problems.column.who')}" Style="{StaticResource ProblemHeading}" />
+                                <TextBlock Grid.Column="6" Text="{x:Bind t:AppText.Get('web.admin.insights.problems.column.clientDevice')}" Style="{StaticResource ProblemHeading}" />
+                            </Grid>
+                            <ItemsControl ItemsSource="{x:Bind ViewModel.Refusals, Mode=OneWay}" IsTabStop="False" AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.insights.problems.refusedStarts')}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="admin:AdminInsightRow">
+                                        <Grid ColumnSpacing="10" Padding="4,11" BorderThickness="0,1,0,0" BorderBrush="{StaticResource SiloBorderBrush}">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="1*" />
+                                                <ColumnDefinition Width="1.7*" />
+                                                <ColumnDefinition Width="1.1*" />
+                                                <ColumnDefinition Width="0.6*" />
+                                                <ColumnDefinition Width="1.4*" />
+                                                <ColumnDefinition Width="1*" />
+                                                <ColumnDefinition Width="1.2*" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Grid.Column="0" Text="{x:Bind When}" Style="{StaticResource AdminCellStyle}" TextWrapping="Wrap" />
+                                            <TextBlock Grid.Column="1" Text="{x:Bind Evidence}" Style="{StaticResource AdminCellStyle}" TextWrapping="Wrap" />
+                                            <Border Grid.Column="2" Style="{StaticResource AdminBadgeStyle}" Background="{x:Bind local:AdminProblemsView.TintBrush(Series)}"
+                                                    BorderBrush="{x:Bind local:AdminProblemsView.TintBrush(Series)}">
+                                                <TextBlock Text="{x:Bind Kind}" Style="{StaticResource AdminBadgeTextStyle}" TextWrapping="Wrap"
+                                                           Foreground="{x:Bind local:AdminProblemsView.SeriesBrush(Series)}" />
+                                            </Border>
+                                            <TextBlock Grid.Column="3" Text="{x:Bind Count}" Style="{StaticResource AdminCellStyle}" TextWrapping="Wrap" TextAlignment="Right" />
+                                            <StackPanel Grid.Column="4" Spacing="2" VerticalAlignment="Center">
+                                                <TextBlock Text="{x:Bind Title}" Style="{StaticResource AdminCellStyle}" ToolTipService.ToolTip="{x:Bind Title}" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" />
+                                                <TextBlock Text="{x:Bind Subtitle}" Style="{StaticResource AdminMutedCellStyle}" ToolTipService.ToolTip="{x:Bind Subtitle}" FontSize="11"
+                                                           Visibility="{x:Bind local:AdminUsersView.Shown(Subtitle)}" />
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="5" Spacing="2" VerticalAlignment="Center">
+                                                <TextBlock Text="{x:Bind Who}" Style="{StaticResource AdminCellStyle}" ToolTipService.ToolTip="{x:Bind Who}" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" />
+                                                <TextBlock Text="{x:Bind Profile}" Style="{StaticResource AdminMutedCellStyle}" ToolTipService.ToolTip="{x:Bind Profile}" FontSize="11"
+                                                           Visibility="{x:Bind local:AdminUsersView.Shown(Profile)}" />
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="6" Spacing="2" VerticalAlignment="Center">
+                                                <TextBlock Text="{x:Bind Client}" Style="{StaticResource AdminCellStyle}" ToolTipService.ToolTip="{x:Bind Client}" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" />
+                                                <TextBlock Text="{x:Bind Device}" Style="{StaticResource AdminMutedCellStyle}" ToolTipService.ToolTip="{x:Bind Device}" FontSize="11"
+                                                           Visibility="{x:Bind local:AdminUsersView.Shown(Device)}" />
+                                            </StackPanel>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </ScrollViewer>
+                    <ContentControl Content="{x:Bind ViewModel.RefusalsPage, Mode=OneWay}" ContentTemplate="{StaticResource Pagination}"
+                                    HorizontalContentAlignment="Stretch" IsTabStop="False" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </StackPanel>
+</UserControl>

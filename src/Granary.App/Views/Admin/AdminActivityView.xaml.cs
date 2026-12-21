@@ -32,6 +32,7 @@ public sealed partial class AdminActivityView : UserControl
         ViewModel = App.Services.GetRequiredService<AdminActivityViewModel>();
         Sidebar = App.Services.GetRequiredService<AdminSidebarViewModel>();
         InitializeComponent();
+        FullStreams.ItemsSource = ViewModel.Streams;
         _clock = DispatcherQueue.CreateTimer();
         _clock.Interval = TimeSpan.FromSeconds(1);
         WeakTick.Subscribe(_clock, this, static view => view.OnClockTick());
@@ -56,6 +57,7 @@ public sealed partial class AdminActivityView : UserControl
     /// <summary>Shows the streams and starts the clock.</summary>
     public async Task ActivateAsync()
     {
+        StartLive();
         _clock.Start();
         try
         {
@@ -70,6 +72,7 @@ public sealed partial class AdminActivityView : UserControl
     /// <summary>The page left or showed another of its pages.</summary>
     public void Deactivate()
     {
+        StopLive();
         _clock.Stop();
         ViewModel.Deactivate();
     }
@@ -145,7 +148,18 @@ public sealed partial class AdminActivityView : UserControl
 
     private void OnViewModelChanged(object? sender, PropertyChangedEventArgs e)
     {
-        if (e.PropertyName == nameof(AdminActivityViewModel.Methods))
+        if (_events is not null)
+        {
+            if (e.PropertyName == nameof(AdminActivityViewModel.LiveSummary))
+            {
+                UpdateLayoutChoice();
+            }
+            if (e.PropertyName == nameof(AdminActivityViewModel.IsIpLookupOpen))
+            {
+                IpLookupCard.Visibility = ViewModel.IsIpLookupOpen ? Visibility.Visible : Visibility.Collapsed;
+            }
+        }
+        if (e.PropertyName == nameof(AdminActivityViewModel.Methods) && _events is null)
         {
             ShowMethodBar();
         }

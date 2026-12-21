@@ -140,6 +140,11 @@ public sealed partial class AdminActivityViewModel : ObservableObject
     {
         if (Equals(_loadedFor, Key()) && State is LibraryLoadState.Ready or LibraryLoadState.Empty && !IsStale())
         {
+            if (_run.IsCancellationRequested)
+            {
+                _run.Dispose();
+                _run = new CancellationTokenSource();
+            }
             return Task.CompletedTask;
         }
         return LoadAsync(manual: false);
@@ -149,6 +154,9 @@ public sealed partial class AdminActivityViewModel : ObservableObject
     public void Deactivate()
     {
         _run.Cancel();
+        _console?.Cancel();
+        _console?.Dispose();
+        _console = null;
         _loading = false;
         IsRefreshing = false;
     }
@@ -243,8 +251,9 @@ public sealed partial class AdminActivityViewModel : ObservableObject
         _attemptedAt = _time.GetUtcNow();
         try
         {
+            int revision = _liveRevision;
             var sessions = await _admin.ListSessionsAsync(server.BaseUri, token);
-            if (token.IsCancellationRequested)
+            if (token.IsCancellationRequested || revision != _liveRevision || !Equals(key, Key()))
             {
                 return;
             }
@@ -330,17 +339,17 @@ public sealed partial class AdminActivityViewModel : ObservableObject
         }
     }
 
-    // Filtered and newest first, moving the rows already listed rather than listing them anew.
+    // Move existing rows so a sort or filter keeps pending session commands and expanded details.
     private void ShowStreams()
     {
         string query = SearchText.Trim();
-        var shown = _rows.Values
+        var matches = _rows.Values
             .Where(row => query.Length == 0 || row.Matches(query))
             .Where(row => MethodFilter is null || row.Method == MethodFilter)
             .Where(row => NodeFilter is null || AdminSessionText.Route(row.Session).Any(node => node.Key == NodeFilter))
-            .Where(row => TypeFilter is null || row.MediaType == TypeFilter)
-            .OrderByDescending(row => row.Session.StartedAt)
-            .ToList();
+            .Where(row => TypeFilter is null || row.MediaType == TypeFilter ||
+                (_insights && TypeFilter == "series" && row.MediaType == "episode"));
+        var shown = Ordered(matches).ToList();
         for (int i = Streams.Count - 1; i >= 0; i--)
         {
             if (!shown.Contains(Streams[i]))
@@ -371,6 +380,7 @@ public sealed partial class AdminActivityViewModel : ObservableObject
         OnPropertyChanged(nameof(HasNoStreamsShown));
         OnPropertyChanged(nameof(EmptyText));
         OnPropertyChanged(nameof(SubtitleText));
+        OnPropertyChanged(nameof(LiveSummary));
     }
 
     private void Say(string text, bool isError)
@@ -383,5 +393,5 @@ public sealed partial class AdminActivityViewModel : ObservableObject
 
     private bool IsStale() => _updatedAt is not { } at || _time.GetUtcNow() - at >= RefreshEvery;
 
-    private object Key() => (_session.ActiveServer?.Id, _session.ProfileId);
+    private object Key() => (_session.ActiveServer?.Id, _session.Account?.Id, _session.ProfileId);
 }

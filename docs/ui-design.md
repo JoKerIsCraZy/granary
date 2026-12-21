@@ -1997,10 +1997,10 @@ entry is chosen, and a controller's bumpers, which go from the chosen entry, do 
 ## Admin
 
 For an administrator (`Account.IsAdmin`) the sidebar offers Admin above Settings, as the web's does. As Settings, the app's
-sidebar gives way to the area's own (`AdminPage`, 260 px): "← Back to App", "Admin", MONITOR with Dashboard and
-Activity (the web's "2 live" in red beside it while streams run), MANAGE with Users (the one page of the web's Users
+sidebar gives way to the area's own (`AdminPage`, 260 px): "← Back to App", "Admin", MONITOR with Dashboard,
+Activity (the web's "2 live" in red beside it while streams run) and Insights, MANAGE with Users (the one page of the web's Users
 topic Granary has, with its Users, Invitations and Invite Codes tabs), and BUILD at its foot ("1715 · 13ad7a74", "dev build", "load failed"); as in Settings, the head and
-BUILD stay and the pages between them scroll in a window too short for them. Granary has these three pages only; the
+BUILD stay and the pages between them scroll in a window too short for them. Granary has these four pages only; the
 rest of the web's admin stays on the web. The pages switch inside
 the area, not in the app's history, so Back to App leaves it in one step. Pages scroll in a centred column of at most
 1400 px, padded 40 px; cards are the surface with a hairline and 16 px corners. Nothing here changes the server except a
@@ -2056,6 +2056,34 @@ stream's commands on Activity and what Users does to accounts, invitations and i
   the web's. "No active streams" or "No streams match your filters" when nothing shows. The page's subtitle stays
   "2 active streams across 1 node": the web's summary line after it (video transcodes, the bandwidth out, remote and
   paused streams) is not taken yet.
+- **Insights** follows the web's `pages/admin-insights/AdminInsights.tsx`. The title, subtitle, History, Reset and Refresh
+  sit above a horizontally scrolling strip of underlined tabs. Activity opens first. Up to eight streams default to
+  cards, larger groups to a table. An explicit layout choice sticks on this device. Both layouts show the connection
+  state, search and method, type and node filters, a sort order and the controls for each session. Details include
+  an on-demand FFmpeg log excerpt. The subtitle queue can page in either direction and cancel an active job.
+  If a page fails, the current list and recent history stay visible. The same button retries that page.
+  - The shared toolbar starts at 30 days and offers seven or 90 days, one year, all time and two inclusive dates.
+    Library, account and timezone picks appear where the web offers them. The page keeps the filters between tabs.
+  - Playback shows starts, watch time, completions and peak streams above the volume chart, weekday and hour heatmap,
+    daily peaks, viewing patterns, active viewers and end reasons. Cards wrap, wide tables scroll horizontally, and
+    hovering or focusing a chart bucket shows its counts. The web's chart choices use native selectors. A bar row
+    draws its fill behind the rank, label, value and secondary counts, using the section's own colour.
+  - Problems appears on supporting servers. Its cards, timeline, group breakdown and lists of sessions and refused
+    attempts follow `ProblemsTab.tsx`. The three tables have separate page sizes and cursors. A session opens its
+    playback details. The selected time zone applies to the charts, coverage, rows and session details. Groups
+    without a key cannot be selected. Older servers show truncation notices. Filters last for the current view.
+  - Titles ranks movies, shows and libraries by plays, watch time or viewers. Library shows coverage, genres, ratings,
+    a column chart for decades and first-play waits. Coverage uses a fixed 0–100% scale across libraries.
+    People searches and sorts accounts and expands their profiles. A person's detail opens the account, history,
+    titles and clients scoped to a profile or the whole household. A title links back to its viewers, the media
+    page and the history of the movie or series. History labels each session by its start time. Closing a dialog
+    discards pending results. A library row narrows the current report.
+  - Devices shows client and codec compatibility, transcoding, resolution, app versions and track use. Bandwidth and
+    AI use server-wide daily series with source, provider, model and feature breakdowns.
+  - On servers with a versioned dashboard layout, Add to dashboard appends a supported report widget. The link
+    for an existing widget goes to the native Dashboard. Granary shows the pinned reports below its regular cards.
+    Refresh reloads both sets of cards and stays busy until both finish. Returning to a fresh dashboard still
+    reads the saved layout so a newly pinned chart appears straight away.
 - **Users** (`AdminUsersView` on `AdminUsersViewModel`, the web's `pages/AdminUsers.tsx`): "Users", its line, and on
   the right the web's badge "Public signups on →" (emerald outline) or "Public signups off →" (secondary), shown once the
   settings are read, Access Groups (outline, small) and + Add User (small). The badge and Access Groups open those pages
