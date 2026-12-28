@@ -6,6 +6,12 @@ release's section is what its update says it changes (docs/release.md).
 
 ## [Unreleased]
 
+### Fixed
+
+- **Player controls** release focus when they fade after a click or tap. Holding Back keeps them hidden.
+- **Game controller** input held in a playback menu can no longer move the selection, scrub or change the volume
+  when you close it. A pending seek is cancelled when the stream becomes unavailable.
+
 ## [0.6.5] - 2026-12-13
 
 ### Added

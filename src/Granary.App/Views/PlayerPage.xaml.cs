@@ -279,6 +279,12 @@ public sealed partial class PlayerPage : Page
 
     private void OnViewModelPropertyChanged(object? sender, PropertyChangedEventArgs e)
     {
+        // A title can change between two controller readings. Drop the old preview
+        // as soon as playback leaves that stream.
+        if (_padSeekOrigin is not null && !CanSeekByPad)
+        {
+            ReplacePadSeek();
+        }
         switch (e.PropertyName)
         {
             case nameof(PlayerViewModel.Phase):
@@ -343,6 +349,10 @@ public sealed partial class PlayerPage : Page
     // full player comes back to say it.
     private void OnFailed() => DispatcherQueue.TryEnqueue(() =>
     {
+        if (!IsLoaded || !ViewModel.IsFailed)
+        {
+            return;
+        }
         if (IsDocked)
         {
             ExpandRequested?.Invoke(this, EventArgs.Empty);
@@ -372,8 +382,13 @@ public sealed partial class PlayerPage : Page
         Focus(FocusState.Programmatic);
     });
 
-    private static bool IsShown(DependencyObject element)
+    private bool IsShown(DependencyObject element)
     {
+        // A closing menu can return focus to a button after the bar has faded.
+        if (!_areControlsVisible && element is Control control && IsInControls(control))
+        {
+            return false;
+        }
         for (DependencyObject? current = element; current is not null; current = VisualTreeHelper.GetParent(current))
         {
             if (current is UIElement { Visibility: Visibility.Collapsed })
