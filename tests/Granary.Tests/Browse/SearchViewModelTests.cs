@@ -89,6 +89,32 @@ public sealed class SearchViewModelTests
     }
 
     [Fact]
+    public async Task ANewFirstPageThatFails_ShowsTheError_AndRetrySearchesAgain()
+    {
+        int pages = 0;
+        _silo.Map(CatalogPath, request => Read(request, "cursor") is not null
+            ? BrowseFakeSilo.Problem(400, ProblemCodes.InvalidCursor)
+            : ++pages == 2 ? BrowseFakeSilo.Problem(503, "unavailable")
+            : BrowseFakeSilo.Json(pages == 1 ? Page("c1", Item("old")) : Page(null, Item("new"))));
+        var search = Create();
+        await search.ActivateAsync("heat");
+        search.ShowLibraryCommand.Execute(null);
+
+        await search.LoadMoreCommand.ExecuteAsync(null);
+
+        Assert.True(search.HasError);
+        Assert.NotEmpty(search.StatusText);
+        Assert.Empty(search.Cards);
+
+        await search.RetryCommand.ExecuteAsync(null);
+        await search.Searching;
+
+        Assert.False(search.HasError);
+        Assert.Equal("new", Assert.Single(search.Cards).Id);
+        Assert.Equal("new", Assert.Single(search.BestCards).Id);
+    }
+
+    [Fact]
     public async Task Typing_SearchesOncePausedFor300Milliseconds()
     {
         var search = Create();

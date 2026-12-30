@@ -504,6 +504,30 @@ public sealed class PlayerViewModelSubtitleTests
     }
 
     [Fact]
+    public async Task AChangeMadeWhileAResetFails_IsSavedWithTheEarlierOnes_AlsoOnceTheNextTitlePlays()
+    {
+        var viewModel = await PlayingWithBrightnessAsync(new SubtitleBrightness(90, 60, 40));
+        viewModel.OpenAppearanceCommand.Execute(null);
+        _settings.Gate = new TaskCompletionSource();
+        viewModel.HdrBrightness = 55;
+        _settings.RefusesOnly = "reset " + BrightnessKey;
+        var reset = viewModel.ResetAppearanceCommand.ExecuteAsync(null);
+        viewModel.SdrBrightness = 80;
+
+        await viewModel.StartAsync(PlayRequest.Resume("movie-2"));
+        var brightness = _engine.SubtitleBrightness;
+        var status = viewModel.AppearanceStatus;
+        _settings.Gate.SetResult();
+        await reset;
+        await Until(() => _settings.Writes[^1].StartsWith("save " + BrightnessKey, StringComparison.Ordinal));
+
+        Assert.Equal("""save playback.subtitle_brightness {"sdr":80,"hdr":55,"dolbyVision":40}""", _settings.Writes[^1]);
+        // The new title keeps what it started with, and hears nothing of the title before.
+        Assert.Equal(brightness, _engine.SubtitleBrightness);
+        Assert.Equal(status, viewModel.AppearanceStatus);
+    }
+
+    [Fact]
     public async Task ANewTitle_StartsUndimmed_AndShowsItsOwnBrightness()
     {
         var viewModel = await PlayingWithBrightnessAsync(new SubtitleBrightness(90, 60, 40));

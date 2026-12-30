@@ -167,6 +167,21 @@ public sealed class PlayerSeekBurstTests
     }
 
     [Fact]
+    public async Task AStepBackAfterALocalFilesEnd_StillSeeks()
+    {
+        using var player = new PlayerViewModel(_engine, new ImmediateDispatcher(), new RecordingNavigation(), () => _server,
+            new PlaybackStops(), _clock);
+        await player.StartAsync(PlayRequest.Direct(Path.GetFullPath("movie.mkv")));
+        _engine.RaiseState(Frame(1200));
+        _engine.RaiseEnded(new PlaybackEnded(PlaybackEndReason.EndOfFile, null));
+        Assert.True(player.IsEnded);
+
+        player.StepBy(-30);
+
+        Assert.Equal([TimeSpan.FromSeconds(1170)], _engine.Seeks);
+    }
+
+    [Fact]
     public async Task LargeControllerJumpsUseTheSameWindowAndRespectTheEnds()
     {
         using var player = await PlayingAsync();
