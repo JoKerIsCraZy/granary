@@ -251,8 +251,6 @@
   "granary.library.loadingTitles": "جارٍ تحميل العناوين",
   "granary.library.orderName": "الترتيب: {order}",
   "granary.library.recommendedEmpty": "لا توجد مقترحات هنا بعد. جميع العناوين موجودة في علامة تبويب المكتبة.",
-  "granary.library.shuffleName": "عشوائي: فتح عنوان عشوائي",
-  "granary.library.shuffleTooltip": "فتح عنوان عشوائي",
   "granary.library.sortName": "الفرز حسب: {sort}",
   "granary.library.titleCountAbout": "{count, plural, zero {نحو {count_text} عنوان} one {نحو عنوان واحد} two {نحو عنوانين} few {نحو {count_text} عناوين} many {نحو {count_text} عنوانًا} other {نحو {count_text} عنوان}}",
   "granary.library.unavailableTitle": "هذه المكتبة غير متاحة",

@@ -251,8 +251,6 @@
   "granary.library.loadingTitles": "Titel werden geladen",
   "granary.library.orderName": "Reihenfolge: {order}",
   "granary.library.recommendedEmpty": "Hier gibt es noch nichts zu empfehlen. Alle Titel findest du im Tab „Mediathek“.",
-  "granary.library.shuffleName": "Zufallswiedergabe: zufälligen Titel öffnen",
-  "granary.library.shuffleTooltip": "Zufälligen Titel öffnen",
   "granary.library.sortName": "Sortieren nach: {sort}",
   "granary.library.titleCountAbout": "{count, plural, one {Etwa {count_text} Titel} other {Etwa {count_text} Titel}}",
   "granary.library.unavailableTitle": "Diese Mediathek ist nicht verfügbar",

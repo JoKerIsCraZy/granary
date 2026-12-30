@@ -298,7 +298,12 @@ subtitleSearch.hearingImpaired
 upNext.endOfPlayback
 upNext.headingFinished
 upNext.onDeck
+upNext.pickAnother
+upNext.pickAnotherFailed
 upNext.playNow
+upNext.shuffleContinueFailed
+upNext.shuffling
+upNext.stopShuffling
 
 # Watch Together, in the words of the web's hub, room and start sheet (pages/watchtogether, components/watchtogether)
 # and its player's Watch Party panel and notices (player/components/WatchTogetherPanel.tsx, VideoPlayer.tsx):
@@ -1235,6 +1240,7 @@ web.catalog.page.searchTitle
 web.catalog.page.select
 web.catalog.page.selectLoaded
 web.catalog.page.selectedCount
+web.catalog.page.shuffle
 
 # More of a library page's words, as above under catalog.sort.added.
 web.catalog.page.titleCount
@@ -1792,6 +1798,7 @@ web.detail.actions.removeFromFavorites
 web.detail.actions.removeFromWatchlist
 web.detail.actions.resume
 web.detail.actions.resumeAt
+web.detail.actions.shuffle
 web.detail.actions.startFromFirstEpisode
 web.detail.actions.startWatchParty
 web.detail.audio.button
@@ -1948,6 +1955,7 @@ web.detail.seasons.noEpisodes
 
 # More of the box set's and person's pages' words, as above under web.detail.boxSet.loadFailedBody.
 web.detail.seasons.numbered
+web.detail.seasons.seasonFallback
 
 # More of a title's page's words, as above under web.common.toast.subtitles.resetPreferenceFailed.
 web.detail.seasons.specials
@@ -2466,6 +2474,7 @@ web.player.serverMessage.shuttingDownTitle
 web.player.serverMessage.title
 web.player.session.endedByAdmin
 web.player.session.endedPausedTimeout
+web.player.shuffle.scopeWithParent
 web.player.skip.preview
 web.player.sleepTimer.countdown
 web.player.sleepTimer.minutes
@@ -2492,6 +2501,7 @@ web.player.upNext.autoplayOn
 web.player.upNext.closeTitle
 web.player.upNext.countdownSeconds
 web.player.upNext.finishedSeries
+web.player.upNext.headingShuffle
 web.player.upNext.noMoreEpisodes
 web.player.upNext.playingNext
 web.player.volume.mute

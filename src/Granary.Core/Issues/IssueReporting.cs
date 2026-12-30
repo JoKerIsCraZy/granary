@@ -94,11 +94,13 @@ public sealed class IssueReporting
         {
             return Off;
         }
-        // A canceled dialog can still have a read on its way. It cannot replace a newer opening's answer.
-        if (read == _latestRead)
+        // A newer read or a refusal came meanwhile, say while a cancelled dialog's read was on its way. What that one said counts,
+        // also for the reader of this one. While it is still on its way, this answer is the newest.
+        if (read != _latestRead)
         {
-            Remember(key, status);
+            return _known is { } newer && newer.Key == key && newer.Read > read ? newer.Status : status;
         }
+        Remember(key, status, read);
         return status;
     }
 
@@ -110,18 +112,17 @@ public sealed class IssueReporting
     {
         if (viewer == Key())
         {
-            _latestRead++;
-            Remember(viewer, Off);
+            Remember(viewer, Off, ++_latestRead);
         }
     }
 
     /// <summary>Reporting is absent (an older server) or turned off.</summary>
     public static bool IsOff(SiloApiException ex) => ex.Status == 404 || ex.Code == ProblemCodes.CapabilityDisabled;
 
-    private void Remember(IssueReporter key, IssueFeatureStatus status)
+    private void Remember(IssueReporter key, IssueFeatureStatus status, int read)
     {
         bool changed = _known is not { } known || known.Key != key || known.Status != status;
-        _known = new Known(key, status, _time.GetUtcNow());
+        _known = new Known(key, status, _time.GetUtcNow(), read);
         if (changed)
         {
             Changed?.Invoke(this, EventArgs.Empty);
@@ -130,5 +131,5 @@ public sealed class IssueReporting
 
     private IssueReporter? Key() => IssueReporter.Of(_session);
 
-    private sealed record Known(IssueReporter Key, IssueFeatureStatus Status, DateTimeOffset At);
+    private sealed record Known(IssueReporter Key, IssueFeatureStatus Status, DateTimeOffset At, int Read);
 }

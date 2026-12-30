@@ -75,12 +75,15 @@ public sealed class MpvReadAheadTests
     {
         var source = new MediaSource(new Uri("https://example.test/stream"), []) { BitrateKbps = 8000 };
         var file = new HashSet<string> { "demuxer-max-back-bytes" };
-        var options = MpvReadAhead.Options(ReadAheadBuffer.Auto, file, source, new NetworkLink(NetworkTransports.Wifi, true)).ToDictionary();
-        Assert.Equal(Bytes(20), options["demuxer-max-bytes"]);
+        var link = new NetworkLink(NetworkTransports.Wifi, true);
+        var options = MpvReadAhead.Options(ReadAheadBuffer.Auto, file, source, link).ToDictionary();
+        // 20 MiB, or less on a machine with little memory.
+        var (ahead, _) = ReadAheadBuffers.Automatic(8000, limited: false, link, GC.GetGCMemoryInfo().TotalAvailableMemoryBytes);
+        Assert.Equal(ahead.ToString(CultureInfo.InvariantCulture), options["demuxer-max-bytes"]);
         Assert.False(options.ContainsKey("demuxer-max-back-bytes"));
         Assert.Empty(MpvReadAhead.Options(ReadAheadBuffer.Auto, new HashSet<string> { "cache" }, source));
         Assert.Equal(MpvReadAhead.Options(ReadAheadBuffer.Gb1, NoFile),
-            MpvReadAhead.Options(ReadAheadBuffer.Gb1, NoFile, source, new NetworkLink(NetworkTransports.Wifi, true)));
+            MpvReadAhead.Options(ReadAheadBuffer.Gb1, NoFile, source, link));
     }
 
     [Fact]

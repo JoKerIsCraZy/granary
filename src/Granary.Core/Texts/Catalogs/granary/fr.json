@@ -251,8 +251,6 @@
   "granary.library.loadingTitles": "Chargement des titres",
   "granary.library.orderName": "Ordre : {order}",
   "granary.library.recommendedEmpty": "Rien à recommander ici pour l’instant. Tous les titres sont dans l’onglet Bibliothèque.",
-  "granary.library.shuffleName": "Lecture aléatoire : ouvrir un titre au hasard",
-  "granary.library.shuffleTooltip": "Ouvrir un titre au hasard",
   "granary.library.sortName": "Trier par : {sort}",
   "granary.library.titleCountAbout": "{count, plural, one {Environ {count_text} titre} many {Environ {count_text} de titres} other {Environ {count_text} titres}}",
   "granary.library.unavailableTitle": "Cette bibliothèque n’est pas disponible",

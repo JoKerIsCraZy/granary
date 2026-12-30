@@ -251,8 +251,6 @@
   "granary.library.loadingTitles": "タイトルを読み込み中",
   "granary.library.orderName": "並び順：{order}",
   "granary.library.recommendedEmpty": "おすすめはまだありません。すべてのタイトルは「ライブラリ」タブにあります。",
-  "granary.library.shuffleName": "シャッフル：ランダムなタイトルを開く",
-  "granary.library.shuffleTooltip": "ランダムなタイトルを開く",
   "granary.library.sortName": "並べ替え：{sort}",
   "granary.library.titleCountAbout": "{count, plural, other {約{count_text}タイトル}}",
   "granary.library.unavailableTitle": "このライブラリは利用できません",
