@@ -40,6 +40,17 @@ public sealed partial class PadInterpreter
     // In the player, once the buttons and the direction are taken: the triggers scrub, and a seek that is done is sent.
     private void TakeSeek(double leftPressure, double rightPressure, TimeSpan step)
     {
+        if (!_context.CanSeek)
+        {
+            // A preview belongs to the stream it came from. A reload can finish before
+            // the step's delay expires, or while the trigger is still down.
+            if (_hasSeek)
+            {
+                Add(PadActionKind.SeekCancel);
+            }
+            CancelSeek();
+            return;
+        }
         if (_context.Focus == PadFocus.Menu)
         {
             // A menu opened over a seek under way: the seek is sent now, where the bar showed it, rather than held
@@ -57,7 +68,7 @@ public sealed partial class PadInterpreter
     {
         bool back = _live.HasFlag(PadButtons.LeftTrigger);
         bool forward = _live.HasFlag(PadButtons.RightTrigger);
-        if (!_context.CanSeek || !(back || forward))
+        if (!(back || forward))
         {
             if (_isScrubbing)
             {

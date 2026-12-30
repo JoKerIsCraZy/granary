@@ -363,6 +363,23 @@ public sealed class PlayerViewModelMarkerTests
     }
 
     [Fact]
+    public async Task AnAutomaticIntroSkip_ReplacesAPreviewedStepBeforeItSeeks()
+    {
+        using var viewModel = await PlayingAsync(MarkerSettings.Default with { IntroSkipMode = MarkerSettings.Always });
+        At(59.9);
+        viewModel.StepBy(30);
+        Assert.Equal(89.9, viewModel.StepPreviewSeconds);
+
+        At(60, afterSeconds: 0.1);
+        Assert.Equal([120], Playback.Seeks);
+        _time.Advance(TimeSpan.FromMilliseconds(200));
+
+        Assert.Equal([120], Playback.Seeks);
+        Assert.Null(viewModel.StepPreviewSeconds);
+        Assert.Equal("Watch Intro", viewModel.SkipLabel);
+    }
+
+    [Fact]
     public async Task WatchIntro_PressedAfterSeekingBackBeforeTheIntro_DoesNotSeekForward()
     {
         var viewModel = await PlayingAsync(MarkerSettings.Default with { IntroSkipMode = MarkerSettings.Always });
