@@ -943,7 +943,7 @@ public sealed class RemoteReceiverTests : IAsyncDisposable
         for (int beat = 0; beat < 3; beat++)
         {
             Time.Advance(TimeSpan.FromSeconds(3));
-            await phone.NextAsync("ping");
+            await phone.AnswerPingAsync();
         }
         await phone.SendAsync("""{"type":"control","control":{"name":"seek","seconds":1798.292724609375},"v":2}""");
         // Statuses of the ticks before it may still wait; the one after the seek carries the new position.

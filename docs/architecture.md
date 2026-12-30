@@ -358,7 +358,9 @@ mpv closes: where no panel holds it, the new one can get its address, and that s
   `MpvConfigUse.NotApplied`.
 - Between the load and `loadfile` the file before still plays, so what mpv reports then is not the new title's:
   `_fileBefore` keeps its position, end, failure and refusal from reaching the new load's state. It ends just before
-  `loadfile`, as the new file can fail at once. A pause asked for meanwhile (`_pauseWaits`) is sent right after
+  `loadfile`, as the new file can fail at once. An end of the file before that is heard only after that is told by its
+  playlist entry (`_entryBefore`, read just before `loadfile`; mpv numbers entries upwards) and counts as replaced, or it
+  would stop the new title. A pause asked for meanwhile (`_pauseWaits`) is sent right after
   `loadfile`: the players unpause right after a load, and a file held at its end pauses itself again until the next file
   takes over. A `Stop` that overtakes the open sends `stop` again once it is done, as it may have reached mpv first. A
   fail-closed stop of the file before leaves the waiting title alone: it opens in the mpv without the file. So does a stop

@@ -120,6 +120,34 @@ public sealed class MpvConfigNextTitleTests : IDisposable
         Assert.Equal("yes", engine.Option("deband"));
     }
 
+    // The first file's end can reach Granary just as mpv is told to open the next title, as when its sound output fails.
+    [Fact]
+    public async Task AFileThatEndsAsTheNextTitleOpens_DoesNotStopThatTitle()
+    {
+        using var engine = CreateEngine(config: null);
+        await PlaysAWav(engine, 5);
+        var ends = RecordEnds(engine);
+        bool ended = false;
+        engine.BeforeLoadFile = () =>
+        {
+            engine.BeforeLoadFile = null;
+            engine.Command("set", "keep-open", "no");
+            engine.Command("seek", "100", "absolute-percent");
+            ended = SpinWait.SpinUntil(() => engine.Option("idle-active") == "yes", Timeout);
+            // Raised after the events before it: once it shows, Granary has heard of the end.
+            engine.SetVolume(33);
+            ended &= SpinWait.SpinUntil(() => engine.Current.Volume == 33, Timeout);
+        };
+
+        long next = await PlaysAWav(engine, 5);
+
+        Assert.True(ended, _logs.All);
+        lock (ends)
+        {
+            Assert.DoesNotContain(ends, e => e.LoadId == next && e.Reason != PlaybackEndReason.Stopped);
+        }
+    }
+
     [Fact]
     public async Task InGranarysWindow_AnUnchangedFile_KeepsTheSwapChain()
     {
