@@ -144,6 +144,28 @@ public sealed class ArtworkDiskCacheTests : IDisposable
         Assert.False(cache.Contains("a"));
     }
 
+    // The loader forgets an image from the page that could not show it and from the write that just ended, at one moment.
+    [Fact]
+    public async Task Remove_FromTwoPlacesAtOnce_NeverFails()
+    {
+        var cache = Create();
+        using var together = new Barrier(2);
+        for (int round = 0; round < 500; round++)
+        {
+            await cache.WriteAsync("a", Bytes([1]), TestContext.Current.CancellationToken);
+
+            await Task.WhenAll(Task.Run(Remove, TestContext.Current.CancellationToken), Task.Run(Remove, TestContext.Current.CancellationToken));
+
+            Assert.False(cache.Contains("a"));
+        }
+
+        void Remove()
+        {
+            together.SignalAndWait(TimeSpan.FromSeconds(10));
+            cache.Remove("a");
+        }
+    }
+
     [Fact]
     public void PathFor_NamesFilesByAHashOfTheKey()
     {

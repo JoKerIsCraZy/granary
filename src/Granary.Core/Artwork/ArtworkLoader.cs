@@ -247,16 +247,27 @@ public sealed class ArtworkLoader : IArtworkPrefetcher, IDisposable
             _logger.LogWarning("Artwork could not be stored: {Failure}", ex.Message);
         }
         bytes.Release();
-        lock (_gate)
+        try
         {
-            _stores.Remove(key);
-            if (store.IsForgotten)
+            lock (_gate)
             {
-                // Under the lock, so that no load finds the file in between.
-                _disk.Remove(key);
+                _stores.Remove(key);
+                if (store.IsForgotten)
+                {
+                    // Under the lock, so that no load finds the file in between.
+                    _disk.Remove(key);
+                }
             }
         }
-        store.Completion.SetResult();
+        catch (Exception ex)
+        {
+            _logger.LogWarning("Artwork could not be forgotten: {Failure}", ex.Message);
+        }
+        finally
+        {
+            // Whatever failed, a load of the same image and the prefetches wait for this.
+            store.Completion.SetResult();
+        }
     }
 
     // Called under the lock.

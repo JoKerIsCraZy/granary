@@ -122,7 +122,15 @@ public sealed class ArtworkDiskCache
         string path = PathFor(key);
         if (File.Exists(path))
         {
-            long length = new FileInfo(path).Length;
+            long length = 0;
+            try
+            {
+                length = new FileInfo(path).Length;
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                // Deleted in between: a page and the end of a write may forget the same image at one moment.
+            }
             if (TryDelete(path))
             {
                 Account(-length);
