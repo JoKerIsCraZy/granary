@@ -38,8 +38,8 @@ internal sealed class MpvClient : IDisposable
 
     public event Action<string, string, string>? LogMessage;
 
-    /// <summary>End of a file: mpv end reason and error code.</summary>
-    public event Action<int, int>? FileEnded;
+    /// <summary>End of a file: mpv end reason, error code and the file's playlist entry id.</summary>
+    public event Action<int, int, long>? FileEnded;
 
     public event Action<int>? LifecycleEvent;
 
@@ -226,7 +226,7 @@ internal sealed class MpvClient : IDisposable
                 return;
             case LibMpv.EventEndFile:
                 var end = Marshal.PtrToStructure<LibMpv.MpvEventEndFile>(ev.Data);
-                FileEnded?.Invoke(end.Reason, end.Error);
+                FileEnded?.Invoke(end.Reason, end.Error, end.PlaylistEntryId);
                 return;
             default:
                 LifecycleEvent?.Invoke(ev.EventId);

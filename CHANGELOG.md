@@ -6,6 +6,10 @@ release's section is what its update says it changes (docs/release.md).
 
 ## [Unreleased]
 
+### Fixed
+
+- **Next title:** a title no longer stays unopened when the one before ends or fails at the very moment it starts.
+
 ## [0.6.5] - 2026-12-13
 
 ### Added
