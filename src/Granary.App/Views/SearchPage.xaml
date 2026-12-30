@@ -35,7 +35,8 @@
         <!-- The empty page's prominent box (search-paint-surface h-14 rounded-[1.4rem] border ps-12 pe-10 text-base). -->
         <Style x:Key="SearchProminentBoxStyle" TargetType="TextBox" BasedOn="{StaticResource DefaultTextBoxStyle}">
             <Setter Property="MinHeight" Value="56" />
-            <Setter Property="Padding" Value="48,16,40,0" />
+            <Setter Property="Padding" Value="48,16,40,16" />
+            <Setter Property="controls:FieldText.IsCentered" Value="True" />
             <Setter Property="CornerRadius" Value="22.4" />
             <Setter Property="FontSize" Value="16" />
             <Setter Property="Background" Value="{StaticResource SiloSurfaceBrush}" />
@@ -48,6 +49,7 @@
         <!-- The results' hero field: no box, the text 48 px extra bold at -0.04 em, 48 px in after the magnifier (py-3 ps-12 pe-12). -->
         <Style x:Key="SearchHeroBoxStyle" TargetType="TextBox" BasedOn="{StaticResource DefaultTextBoxStyle}">
             <Setter Property="Padding" Value="48,12,48,12" />
+            <Setter Property="controls:FieldText.IsCentered" Value="True" />
             <Setter Property="FontFamily" Value="{StaticResource SiloFontExtraBold}" />
             <Setter Property="FontWeight" Value="ExtraBold" />
             <Setter Property="FontSize" Value="48" />

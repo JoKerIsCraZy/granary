@@ -3018,6 +3018,14 @@ circles and the sides straight. WinUI does not clamp a radius: 999 on a 44 px hi
 `controls:Pill.IsEnabled` sets the radius to half the shorter side whenever the element is sized; every style that
 uses `SiloPillCornerRadius` sets it, and so must any element that uses the radius directly.
 
+### Text in fields
+
+A browser centres the text of a one-line input. WinUI's fields put it at the top, with a padding made for the system font,
+so text in Plus Jakarta Sans sat too high, most of all in a field stretched to the select beside it.
+`controls:FieldText.IsCentered` centres the text and its placeholder. App-wide styles in `Themes/Silo.xaml` set it for text,
+password, search and number boxes; a field style with a key takes their place and sets it itself. Paddings are the same above
+and below. Fields of several lines start at the top (`FieldTextTests`).
+
 ## Accounts and permissions
 
 The web client was inspected with an admin account, which shows more (file paths under "Media

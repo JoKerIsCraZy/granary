@@ -266,7 +266,7 @@
                         <!-- WinUI's template keeps the text at the top of a box taller than 32 px, so the field takes the sign-in fields'
                              padding (SiloAuthTextBoxStyle), which centres the address at Lookup's 36 px. -->
                         <TextBox Text="{x:Bind ViewModel.IpQuery, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                 PlaceholderText="{x:Bind t:AppText.Get('web.admin.activity.ipLookup.placeholder')}" Padding="12,8,8,7" VerticalAlignment="Center"
+                                 PlaceholderText="{x:Bind t:AppText.Get('web.admin.activity.ipLookup.placeholder')}" Padding="12,8,8,8" VerticalAlignment="Center"
                                  AutomationProperties.Name="{x:Bind t:AppText.Get('granary.admin.activity.ipAddress')}" KeyDown="OnIpKeyDown" />
                         <Button Grid.Column="1" Style="{StaticResource SiloSettingsOutlineButtonStyle}" Command="{x:Bind ViewModel.LookupCommand}">
                             <StackPanel Orientation="Horizontal" Spacing="6">

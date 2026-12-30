@@ -70,7 +70,7 @@
                     -->
                     <StackPanel Margin="0,-4,0,12">
                         <Grid>
-                            <controls:SearchField x:Name="SearchBox" Style="{StaticResource DefaultTextBoxStyle}"
+                            <controls:SearchField x:Name="SearchBox" Style="{StaticResource DefaultTextBoxStyle}" controls:FieldText.IsCentered="True"
                                      Text="{x:Bind Search.Query, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                      PlaceholderText="{x:Bind t:AppText.Get('web.settings.search.placeholder')}"
                                      AutomationProperties.Name="{x:Bind t:AppText.Get('web.settings.search.placeholder')}" AutomationProperties.AcceleratorKey="Control+F"

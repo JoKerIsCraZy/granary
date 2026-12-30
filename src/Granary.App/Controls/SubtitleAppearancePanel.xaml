@@ -65,6 +65,7 @@
             <Setter Property="MinHeight" Value="28" />
         </Style>
         <Style x:Key="PercentBoxStyle" TargetType="NumberBox">
+            <Setter Property="controls:FieldText.IsCentered" Value="True" />
             <Setter Property="Width" Value="56" />
             <Setter Property="MinWidth" Value="56" />
             <Setter Property="SpinButtonPlacementMode" Value="Hidden" />
