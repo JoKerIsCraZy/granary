@@ -82,6 +82,19 @@ public sealed class SiloHttp(HttpClient http)
     }
 
     /// <summary>
+    /// As the bodiless <c>SendAsProfileAsync</c>, for a call whose answer is the cookies it sets: the raw <c>Set-Cookie</c>
+    /// values, which are credentials and belong in no log.
+    /// </summary>
+    public async Task<IReadOnlyList<string>> SendForCookiesAsProfileAsync(HttpMethod method, Uri server, string path, string profileId,
+        CancellationToken cancellationToken)
+    {
+        using var request = CreateAsProfile(method, server, path, profileId);
+        using var response = await http.SendAsync(request, cancellationToken).ConfigureAwait(false);
+        await EnsureSuccessAsync(response, cancellationToken).ConfigureAwait(false);
+        return response.Headers.TryGetValues("Set-Cookie", out var cookies) ? [.. cookies] : [];
+    }
+
+    /// <summary>
     /// As <see cref="GetAsync{TResponse}"/>, for a read that belongs to profile <paramref name="profileId"/>, as a download's:
     /// it goes out only while the server still acts as that profile, else it throws <see cref="ProfileChangedException"/> unsent.
     /// </summary>

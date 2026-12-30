@@ -1323,6 +1323,42 @@ breaks YouTube's terms.
   is. The app under the trailer is hidden meanwhile. When the window leaves full screen another way (F11), the page is
   asked to leave its own.
 
+## Plugin apps
+
+A Silo server's plugins can bring pages of their own, which Silo's web lists under "Apps" in its sidebar. Granary lists
+them the same way and opens them in a WebView2 (`PluginAppPage` in the App, `PluginAppViewModel` and
+`Granary.Core.Plugins` in Core; docs/api-contract.md, 7.21). Silo's Android and Apple apps show no plugin pages, and Silo
+means them for browsers (silo-server `docs/architecture/plugin-content.md`): here Granary follows the web alone.
+
+- **The list.** `PluginApps` (a singleton) keeps the pages for viewers. `MainWindow` asks it to refresh on every navigation;
+  it reads at most every 30 s per server and profile, keeps the list shown when a read fails, and tells the sidebar only
+  when the list changed. `PluginAppGroup` puts them in the web's groups.
+- **The launch.** `PluginAppViewModel` launches a page each time it opens: the server lets the profile in and answers with a
+  cookie, which `SiloHttp.SendForCookiesAsProfileAsync` hands on. The request goes out only as the profile the page was
+  opened for, and an answer that comes once another profile acts, or the page was left, opens nothing. The cookie is a
+  credential: `PluginLaunch` and `PluginPageCookie` print without it, and it is in no log.
+- **The browser** is made for each launch and closed with the page. It runs InPrivate in a data folder of its own,
+  `WebView2Apps` under the data directory (WebView2 refuses the trailers' folder to a browser started with other options).
+  The launch cookie is its only credential, limited to the plugins' pages (`…/api/v2/plugin-content`) of the server's one
+  host; Granary's own tokens never go in. What a plugin stores in the browser lasts as long as its page, so nothing of one
+  profile is there for the next. The page is asked for at the server's saved address, never over a local route.
+- **Navigation.** `PluginWebPolicy` decides, as pure functions: the WebView goes only to the plugins' pages of that server, on
+  its scheme, host and port and under its path. A link the viewer clicked that leads elsewhere opens in the browser if it
+  is http or https, also from a new window; what the page tries by itself is dropped. A new window to a plugin's page
+  opens in place. So a plugin that signs in through another site does that in the browser, not here. Frames inside the
+  page load as in any browser.
+- **Settings.** Developer tools, host objects, browser accelerator keys, the status bar, autofill, password saving and
+  WebView2's own error page are off; every permission is refused; external URI schemes and basic authentication are
+  cancelled. Script dialogs, context menus and downloads stay as in a browser: they belong to the plugin.
+- **Failures.** The first page has to be one: no answer or any HTTP error shows the web's "Unable to open the plugin. Please
+  try again." with Retry, which launches anew. Later a plugin's own error page stays, but 401 or 403 (a launch that ran
+  out: five minutes without a page asked for), a server that does not answer and a dead renderer show the same.
+- **Keys.** The keyboard belongs to the browser while the page has it, so `PluginWebPolicy.KeysScript` hands on the window's
+  keys: Alt+Left, the Back key and the mouse's back button go back within the plugin, then out of it; F11 toggles the
+  window's full screen, at most every 500 ms; Esc does what it does on any page, unless the page has a use for it (it
+  handled the key, a dialog of its own is open, a field has the focus, something fills the screen). A page can do no more
+  with these messages than press those keys, and only the plugins' pages of the server are heard.
+
 ## Theme music
 
 A title page plays its local theme music while Settings → Title Pages → Theme music is on (docs/api-contract.md, 6.6.4 and
@@ -3440,7 +3476,7 @@ of the `Microsoft.WindowsAppSDK` metapackage:
 
 | Package | What Granary uses it for |
 |---|---|
-| `Microsoft.WindowsAppSDK.WinUI` | WinUI 3, its XAML compiler, and through it `Microsoft.Web.WebView2` for the trailers |
+| `Microsoft.WindowsAppSDK.WinUI` | WinUI 3, its XAML compiler, and through it `Microsoft.Web.WebView2` for the trailers and plugins' pages |
 | `Microsoft.WindowsAppSDK.InteractiveExperiences` | `Microsoft.UI.Composition`, `.Input`, `.Windowing` and `.Dispatching`, which WinUI is built on |
 | `Microsoft.WindowsAppSDK.Foundation` | MRT Core for the app's resources (`Granary.pri`), the file pickers (`Microsoft.Windows.Storage.Pickers`), and the start-up that lets the app find the parts' classes without a package (undocked reg-free WinRT) |
 | `Microsoft.WindowsAppSDK.Base` | The self-contained build: it copies each referenced part's runtime files and lists their classes in the app manifest. Nothing of it ships |
@@ -3475,6 +3511,7 @@ Licensing is in [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md).
 | Session state derived from registry and credentials | One source of truth; handler-initiated sign-outs and user actions take the same path to the UI. |
 | xUnit v3 with built-in asserts, no mocking library | FluentAssertions 8 is commercially licensed; fakes are small hand-written classes. |
 | Trailers in YouTube's embedded player in WebView2 | YouTube's terms allow its player only; mpv or yt-dlp would break them. The web plays them the same way. |
+| Plugins' pages in WebView2 | They are web pages for a browser that holds the launch cookie; Silo offers native clients no other form of them. |
 | Central package management, warnings as errors | One place for versions; analyzers (including AOT/trim and platform checks) are enforced. |
 | Windows App SDK parts instead of the metapackage | A self-contained app ships every part it references; the AI, ML, DWriteCore, Widgets and Search parts are about 60 MB Granary never calls. |
 

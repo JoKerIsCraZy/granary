@@ -98,6 +98,7 @@ public static class CoreServiceCollectionExtensions
         services.AddTransient<MarkersApi>();
         services.AddTransient<AccountPermissions>();
         services.AddTransient<SettingsApi>();
+        services.AddTransient<Api.Plugins.PluginsApi>();
         services.AddTransient<LibraryPageApi>();
         services.AddTransient<CollectionsApi>();
         services.AddTransient<BoxSetsApi>();
@@ -244,6 +245,9 @@ public static class CoreServiceCollectionExtensions
         services.AddTransient<NotificationsViewModel>();
         services.AddSingleton<RequestsFeature>();
         services.AddSingleton<WatchPartyFeature>();
+        // The sidebar's Apps, kept across pages; each app opened is a page and a launch of its own.
+        services.AddSingleton<Plugins.PluginApps>();
+        services.AddTransient<PluginAppViewModel>();
         services.AddTransient<Granary.Core.ViewModels.WatchParty.WatchPartyHubViewModel>();
         services.AddTransient<Granary.Core.ViewModels.WatchParty.WatchPartyRoomViewModel>();
         services.AddTransient<Granary.Core.ViewModels.WatchParty.StartPartyViewModel>();

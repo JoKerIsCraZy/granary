@@ -11989,6 +11989,12 @@
       "value": "Solicitud enviada"
     }
   ],
+  "web.common.shell.pluginOpenFailed": [
+    {
+      "type": 0,
+      "value": "No se pudo abrir el complemento. Vuelve a intentarlo."
+    }
+  ],
   "web.common.sort.bitrate": [
     {
       "type": 0,
@@ -23523,6 +23529,12 @@
       "value": "Administración"
     }
   ],
+  "web.shell.sidebar.apps": [
+    {
+      "type": 0,
+      "value": "Apps"
+    }
+  ],
   "web.shell.sidebar.calendar": [
     {
       "type": 0,
@@ -23607,6 +23619,12 @@
     {
       "type": 0,
       "value": "Notificaciones"
+    }
+  ],
+  "web.shell.sidebar.otherApps": [
+    {
+      "type": 0,
+      "value": "Otros"
     }
   ],
   "web.shell.sidebar.profileMenu": [

@@ -57,6 +57,7 @@ screenshots were taken on.</sub>
   preferences.
 - **Requests:** Discover rows, studios, networks and genres, titles from TMDB with their seasons, Request to add
   from Search, your requests with their progress, and the watchlist's titles not in the library yet.
+- **Apps:** the pages your server's plugins bring, such as Movie Night, listed in the sidebar and opened in Granary.
 - **Player:** Direct Play and the server's streams, audio and subtitle tracks (including adding subtitles and
   their appearance), intro and credits skipping and marker editing, the next episode, chapters, previews on the
   seek bar, playback info, a mini view (picture in picture) and a bar the player minimizes to. An

@@ -149,7 +149,7 @@
                         </Border>
                     </Grid>
                 </NavigationViewItem>
-                <!-- The three sections fold away by their headers, and stay so across starts (MainWindow.ShowSections). -->
+                <!-- The sections fold away by their headers, and stay so across starts (MainWindow.ShowSections). -->
                 <NavigationViewItemHeader x:Name="LibrariesHeader" Style="{StaticResource SiloNavigationSectionHeaderStyle}">
                     <controls:SidebarSectionHeader x:Name="LibrariesToggle" Label="{x:Bind t:AppText.Get('web.shell.sidebar.libraries')}" IsExpanded="{x:Bind Sections.IsLibrariesExpanded, Mode=OneWay}"
                                                    Command="{x:Bind Sections.ToggleCommand}" CommandParameter="{x:Bind LibrariesSection}" />
@@ -244,6 +244,11 @@
                                    Background="{StaticResource SiloPrimaryBrush}" Foreground="{StaticResource SiloOnPrimaryBadgeBrush}" />
                     </NavigationViewItem.InfoBadge>
                 </NavigationViewItem>
+                <!-- The plugins' pages, last as on the web; ShowApps adds them after this header, so nothing may follow it here. -->
+                <NavigationViewItemHeader x:Name="AppsHeader" Style="{StaticResource SiloNavigationSectionHeaderStyle}">
+                    <controls:SidebarSectionHeader x:Name="AppsToggle" Label="{x:Bind t:AppText.Get('web.shell.sidebar.apps')}" IsExpanded="{x:Bind Sections.IsAppsExpanded, Mode=OneWay}"
+                                                   Command="{x:Bind Sections.ToggleCommand}" CommandParameter="{x:Bind AppsSection}" />
+                </NavigationViewItemHeader>
             </NavigationView.MenuItems>
 
             <NavigationView.FooterMenuItems>

@@ -47,7 +47,7 @@
 
   <!--
     Only the Windows App SDK parts Granary uses, since a self-contained app ships every part it references
-    (docs/architecture.md, "Windows App SDK"). WinUI brings Microsoft.Web.WebView2 for the trailers.
+    (docs/architecture.md, "Windows App SDK"). WinUI brings Microsoft.Web.WebView2 for the trailers and plugins' pages.
   -->
   <ItemGroup>
     <!-- The self-contained build: copies the parts' runtime files and registers their classes in the app manifest. -->

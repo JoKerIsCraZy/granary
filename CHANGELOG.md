@@ -6,6 +6,11 @@ release's section is what its update says it changes (docs/release.md).
 
 ## [Unreleased]
 
+### Added
+
+- **Apps:** when your Silo server has plugins with pages of their own, such as Movie Night, the sidebar lists them under
+  Apps, as Silo's web does. A page opens right in Granary.
+
 ## [0.6.5] - 2026-12-13
 
 ### Added

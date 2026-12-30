@@ -88,6 +88,9 @@ public enum AppRoute
 
     /// <summary>A series' downloads on this PC, by season; the parameter is the series' id.</summary>
     DownloadedSeries,
+
+    /// <summary>A plugin's page from the sidebar's Apps; the parameter is its <c>PluginApp.Key</c>.</summary>
+    PluginApp,
 }
 
 /// <summary>A movie box set, by its TMDB collection id in one library; the title names the page while it loads.</summary>

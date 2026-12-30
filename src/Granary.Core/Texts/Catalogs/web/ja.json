@@ -10642,6 +10642,12 @@
       "value": "リクエストを送信しました"
     }
   ],
+  "web.common.shell.pluginOpenFailed": [
+    {
+      "type": 0,
+      "value": "プラグインを開けませんでした。もう一度お試しください。"
+    }
+  ],
   "web.common.sort.bitrate": [
     {
       "type": 0,
@@ -20610,6 +20616,12 @@
       "value": "管理"
     }
   ],
+  "web.shell.sidebar.apps": [
+    {
+      "type": 0,
+      "value": "アプリ"
+    }
+  ],
   "web.shell.sidebar.calendar": [
     {
       "type": 0,
@@ -20694,6 +20706,12 @@
     {
       "type": 0,
       "value": "通知"
+    }
+  ],
+  "web.shell.sidebar.otherApps": [
+    {
+      "type": 0,
+      "value": "その他"
     }
   ],
   "web.shell.sidebar.profileMenu": [

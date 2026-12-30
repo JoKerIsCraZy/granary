@@ -13840,6 +13840,12 @@
       "value": "تم إرسال الطلب"
     }
   ],
+  "web.common.shell.pluginOpenFailed": [
+    {
+      "type": 0,
+      "value": "تعذّر فتح المكون الإضافي. حاول مرة أخرى."
+    }
+  ],
   "web.common.sort.bitrate": [
     {
       "type": 0,
@@ -27069,6 +27075,12 @@
       "value": "الإدارة"
     }
   ],
+  "web.shell.sidebar.apps": [
+    {
+      "type": 0,
+      "value": "التطبيقات"
+    }
+  ],
   "web.shell.sidebar.calendar": [
     {
       "type": 0,
@@ -27153,6 +27165,12 @@
     {
       "type": 0,
       "value": "الإشعارات"
+    }
+  ],
+  "web.shell.sidebar.otherApps": [
+    {
+      "type": 0,
+      "value": "أخرى"
     }
   ],
   "web.shell.sidebar.profileMenu": [

@@ -2,7 +2,8 @@
 <!--
     A sidebar section's header that folds the section away, as the web's LIBRARIES: a chevron (down while open, right
     while folded) before the small spaced capitals, muted until the pointer is over it. In the icon-only rail it is the
-    web's divider instead: a short line centred over the icons.
+    web's divider instead: a short line centred over the icons. A category's name among the apps looks the same but folds
+    nothing: no chevron, no button.
 -->
 <UserControl
     x:Class="Granary.App.Controls.SidebarSectionHeader"
@@ -58,6 +59,9 @@
                            VerticalAlignment="Center" />
             </StackPanel>
         </Button>
+        <TextBlock x:Name="Caption" Margin="16,0,8,6" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" FontSize="10"
+                   CharacterSpacing="220" Foreground="{StaticResource SiloMutedBrush}" VerticalAlignment="Bottom" TextTrimming="CharacterEllipsis"
+                   Visibility="Collapsed" />
         <!-- The web's sidebar-section-divider. -->
         <Border x:Name="Divider" Width="20" Height="1" CornerRadius="0.5" Background="#FF2E2E35" HorizontalAlignment="Center"
                 VerticalAlignment="Center" Visibility="Collapsed" AutomationProperties.AccessibilityView="Raw" />

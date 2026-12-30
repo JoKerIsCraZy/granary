@@ -15,4 +15,10 @@ public static class AppPaths
 
     /// <summary>The trailer player's browser profile (WebView2's user data folder), apart from everything else.</summary>
     public static string WebView2Directory => Path.Combine(DataDirectory, "WebView2");
+
+    /// <summary>
+    /// The browser profile of plugins' pages (sidebar, Apps). Apart from the trailer's: WebView2 refuses one folder to two
+    /// browsers started with different options.
+    /// </summary>
+    public static string PluginAppsDirectory => Path.Combine(DataDirectory, "WebView2Apps");
 }

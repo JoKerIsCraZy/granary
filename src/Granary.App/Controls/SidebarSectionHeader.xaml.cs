@@ -21,6 +21,9 @@ public sealed partial class SidebarSectionHeader : UserControl
     public static readonly DependencyProperty IsCompactProperty =
         DependencyProperty.Register(nameof(IsCompact), typeof(bool), typeof(SidebarSectionHeader), new PropertyMetadata(false, (sender, _) => ((SidebarSectionHeader)sender).Show()));
 
+    public static readonly DependencyProperty IsFoldableProperty =
+        DependencyProperty.Register(nameof(IsFoldable), typeof(bool), typeof(SidebarSectionHeader), new PropertyMetadata(true, (sender, _) => ((SidebarSectionHeader)sender).Show()));
+
     public static readonly DependencyProperty CommandProperty =
         DependencyProperty.Register(nameof(Command), typeof(ICommand), typeof(SidebarSectionHeader), new PropertyMetadata(null));
 
@@ -62,6 +65,13 @@ public sealed partial class SidebarSectionHeader : UserControl
         set => SetValue(IsCompactProperty, value);
     }
 
+    /// <summary>False for a name alone, as an app category's: nothing to press.</summary>
+    public bool IsFoldable
+    {
+        get => (bool)GetValue(IsFoldableProperty);
+        set => SetValue(IsFoldableProperty, value);
+    }
+
     public ICommand? Command
     {
         get => (ICommand?)GetValue(CommandProperty);
@@ -86,12 +96,14 @@ public sealed partial class SidebarSectionHeader : UserControl
 
     private void Show()
     {
-        Text.Text = AppText.Upper(Label);
+        Text.Text = Caption.Text = AppText.Upper(Label);
+        AutomationProperties.SetName(Caption, Label);
         Chevron.Glyph = IsExpanded ? OpenGlyph : FoldedGlyph;
         AutomationProperties.SetName(Toggle, IsExpanded
             ? AppText.Get("web.shell.sidebar.collapse", ("name", Label))
             : AppText.Get("web.shell.sidebar.expand", ("name", Label)));
-        Toggle.Visibility = IsCompact ? Visibility.Collapsed : Visibility.Visible;
+        Toggle.Visibility = IsCompact || !IsFoldable ? Visibility.Collapsed : Visibility.Visible;
+        Caption.Visibility = IsCompact || IsFoldable ? Visibility.Collapsed : Visibility.Visible;
         Divider.Visibility = IsCompact ? Visibility.Visible : Visibility.Collapsed;
         Height = IsCompact ? CompactHeight : OpenHeight;
     }

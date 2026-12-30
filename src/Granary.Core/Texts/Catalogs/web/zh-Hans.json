@@ -10702,6 +10702,12 @@
       "value": "请求已提交"
     }
   ],
+  "web.common.shell.pluginOpenFailed": [
+    {
+      "type": 0,
+      "value": "无法打开插件。请重试。"
+    }
+  ],
   "web.common.sort.bitrate": [
     {
       "type": 0,
@@ -20806,6 +20812,12 @@
       "value": "管理"
     }
   ],
+  "web.shell.sidebar.apps": [
+    {
+      "type": 0,
+      "value": "应用"
+    }
+  ],
   "web.shell.sidebar.calendar": [
     {
       "type": 0,
@@ -20890,6 +20902,12 @@
     {
       "type": 0,
       "value": "通知"
+    }
+  ],
+  "web.shell.sidebar.otherApps": [
+    {
+      "type": 0,
+      "value": "其他"
     }
   ],
   "web.shell.sidebar.profileMenu": [

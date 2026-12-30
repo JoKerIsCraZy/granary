@@ -301,8 +301,13 @@ View models build `MediaCard`s with the texts already worded; the controls only 
   Select Loaded, Clear, the red Remove Selected and Done; Remove asks first in the web's words ("Remove selected watch
   data?") and, done, says "Removed watch data for N items" and loads the list again. Detail pages shrink
   it to icons; the player hides it.
-  LIBRARIES, DISCOVER and YOUR STUFF fold away by their headers, a chevron before the capitals as on the web's
-  LIBRARIES (down while open, right while folded, brighter under the pointer); unlike the web, all three fold and stay
+  Under them "APPS" lists the pages the server's plugins bring (`PluginApps`; the web's Apps in `components/AppSidebar.tsx`),
+  only while there are any: the page's name with a puzzle piece, the plugin's id as its tooltip, in the server's order.
+  Apps of two or more categories stand in groups under the category's name, by name with Other last; the names look like
+  the section headers without a chevron and fold with APPS. The sidebar's settings do not list the apps: each server has
+  its own.
+  LIBRARIES, DISCOVER, YOUR STUFF and APPS fold away by their headers, a chevron before the capitals as on the web's
+  LIBRARIES (down while open, right while folded, brighter under the pointer); unlike the web, all four fold and stay
   so across starts (`sidebar.json` in the data directory, the app's and not a profile's). A folded section still shows
   the entry of the page on screen. Each profile can hide entries and order each section's own (Settings → Navigation &
   Cards → Sidebar; `SidebarLayout`, `sidebar-layout.json`, kept on this PC by server and profile: the server's
@@ -320,6 +325,10 @@ View models build `MediaCard`s with the texts already worded; the controls only 
   Between a title's page and any other the sidebar changes its width with the page; the old page then goes at once,
   the pane moves over the empty page, and the new page fades in (160 ms) once the pane stands, instead of the old page
   squeezing while the pane moved and the new one sliding in after it.
+- A plugin's page (`PluginAppPage`), from the sidebar's Apps: the page alone, from the sidebar to the window's edges, as the
+  web hands it the whole tab. A 40 px ring in the middle until it shows; one that does not open says "Unable to open the
+  plugin. Please try again." in muted text there, over Retry. Its links to other sites open in the browser. Back (Alt+Left, the
+  mouse's back button) goes back within the plugin first, then Home; Esc leaves it as any page of the sidebar.
 - Downloads (`DownloadsPage`, Granary's own after the list pages, since the web has no such page; the apps' words): the
   active profile's downloads on this PC. The padding of the list pages (48, 32, 48, 48); "Downloads" in the display style
   and under it, muted, the space they use and the space left on the drive of the downloads folder ("12.0 GB used · 200.0 GB

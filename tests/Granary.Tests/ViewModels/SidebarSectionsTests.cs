@@ -29,6 +29,7 @@ public sealed class SidebarSectionsTests : IDisposable
         Assert.True(sections.IsLibrariesExpanded);
         Assert.True(sections.IsDiscoverExpanded);
         Assert.True(sections.IsYourStuffExpanded);
+        Assert.True(sections.IsAppsExpanded);
         Assert.False(File.Exists(FilePath));
     }
 
@@ -51,7 +52,7 @@ public sealed class SidebarSectionsTests : IDisposable
     }
 
     [Fact]
-    public async Task AllThreeFolded_StayFolded_AndSayWhenTheyChange()
+    public async Task AllFolded_StayFolded_AndSayWhenTheyChange()
     {
         var sections = Create();
         var changed = new List<string?>();
@@ -62,8 +63,8 @@ public sealed class SidebarSectionsTests : IDisposable
             await sections.ToggleCommand.ExecuteAsync(section);
         }
 
-        Assert.Equal([nameof(SidebarSections.IsLibrariesExpanded), nameof(SidebarSections.IsDiscoverExpanded), nameof(SidebarSections.IsYourStuffExpanded)],
-            changed);
+        Assert.Equal([nameof(SidebarSections.IsLibrariesExpanded), nameof(SidebarSections.IsDiscoverExpanded), nameof(SidebarSections.IsYourStuffExpanded),
+            nameof(SidebarSections.IsAppsExpanded)], changed);
         var next = Create();
         Assert.All(Enum.GetValues<SidebarSection>(), s => Assert.False(next.IsExpanded(s)));
     }
@@ -116,12 +117,13 @@ public sealed class SidebarSectionsTests : IDisposable
     public void ASectionThisAppDoesNotKnow_IsLeftOut()
     {
         Directory.CreateDirectory(_directory);
-        File.WriteAllText(FilePath, """{ "collapsed": ["apps", "libraries", null] }""");
+        File.WriteAllText(FilePath, """{ "collapsed": ["later", "libraries", null] }""");
 
         var sections = Create();
 
         Assert.False(sections.IsLibrariesExpanded);
         Assert.True(sections.IsDiscoverExpanded);
+        Assert.True(sections.IsAppsExpanded);
     }
 
     [Fact]
