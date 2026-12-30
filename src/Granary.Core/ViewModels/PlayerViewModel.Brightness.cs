@@ -157,18 +157,22 @@ public sealed partial class PlayerViewModel
             fallback = values.TryGetValue(SettingKeys.SubtitleBrightness, out var held) ? SubtitleBrightness.From(held.Value) : fallback;
         }, reset =>
         {
+            if (!reset)
+            {
+                // Changes it set aside go with a change made meanwhile, whose save is still to come and whose ranges are the
+                // newer ones, also once another title plays. Without one they are still on screen, unsaved, and wait for the
+                // next change.
+                foreach (var (range, percent) in aside ?? [])
+                {
+                    (changes.Pending ??= []).TryAdd(range, percent);
+                }
+            }
             if (changes != _brightnessChanges)
             {
                 return;
             }
             if (!reset)
             {
-                // Changes it set aside are still on screen, unsaved: they go with a change made meanwhile, whose save is
-                // still to come and whose ranges are the newer ones, or wait for the next change.
-                foreach (var (range, percent) in aside ?? [])
-                {
-                    (_brightnessChanges.Pending ??= []).TryAdd(range, percent);
-                }
                 AppearanceStatus = AppText.Get("granary.player.appearance.resetFailed");
                 return;
             }
