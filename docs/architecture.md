@@ -559,7 +559,8 @@ differently; a text only Granary has keeps its English under a key of its own. A
 - **At start-up** the app resolves the language from that kept value and Windows' list (`IDeviceLanguages`, read once:
   `GlobalizationPreferences.Languages`) and applies it before its first window (`App.ApplyLanguage`,
   `AppLanguage.ForStart`), with Windows' regional format (`CultureInfo.CurrentCulture`) for dates and numbers; the log says
-  which. The texts load once, so a language read or chosen later shows from the next start. A debug build takes
+  which. The language's catalog and English's are read at the same time (`TextLanguage.Load`), as the window waits for both.
+  The texts load once, so a language read or chosen later shows from the next start. A debug build takes
   `--language <tag>` to show a shipped language, enabled or not, for checking converted texts; it counts as a chosen
   language for the formats. WinUI's own control texts (a text box's menu, for example) still follow Windows' display
   language.
