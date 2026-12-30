@@ -1391,6 +1391,8 @@ means them for browsers (silo-server `docs/architecture/plugin-content.md`): her
 - **Failures.** The first page has to be one: no answer or any HTTP error shows the web's "Unable to open the plugin. Please
   try again." with Retry, which launches anew. Later a plugin's own error page stays, but 401 or 403 (a launch that ran
   out: five minutes without a page asked for), a server that does not answer and a dead renderer show the same.
+  The server renews the launch only for `/api/v2/plugin-content`: behind a reverse proxy that adds a path prefix and does
+  not rewrite cookie paths, it runs out five minutes after the page was opened, and Retry gets a new one.
 - **Keys.** The keyboard belongs to the browser while the page has it, so `PluginWebPolicy.KeysScript` hands on the window's
   keys: Alt+Left, the Back key and the mouse's back button go back within the plugin, then out of it; F11 toggles the
   window's full screen, at most every 500 ms; Esc does what it does on any page, unless the page has a use for it (it

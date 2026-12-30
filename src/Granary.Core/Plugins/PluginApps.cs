@@ -22,6 +22,8 @@ public sealed partial class PluginApps(ISessionManager session, PluginsApi plugi
     private (string ServerId, string? ProfileId)? _asking;
     // The read in flight, which a second caller for the same profile waits for.
     private Task? _reading;
+    // Counts the reads: only the newest one's answer counts.
+    private int _generation;
     private DateTimeOffset _readAt;
     private bool _hasNoCall;
 
@@ -57,12 +59,12 @@ public sealed partial class PluginApps(ISessionManager session, PluginsApi plugi
         }
         _asking = key;
         // The read is everyone's: a caller that gives up stops waiting, it does not end the read for the others.
-        var read = ReadAsync(server, key);
+        var read = ReadAsync(server, key, ++_generation);
         _reading = read;
         await read.WaitAsync(cancellationToken);
     }
 
-    private async Task ReadAsync(ServerEntry server, (string ServerId, string? ProfileId) key)
+    private async Task ReadAsync(ServerEntry server, (string ServerId, string? ProfileId) key, int generation)
     {
         IReadOnlyList<PluginApp>? links = null;
         bool hasNoCall = false;
@@ -82,13 +84,14 @@ public sealed partial class PluginApps(ISessionManager session, PluginsApi plugi
         }
         finally
         {
-            if (_asking == key)
+            if (generation == _generation)
             {
                 _asking = null;
             }
         }
-        // An answer for a profile left since leaves the current one's list alone.
-        if (session.State != SessionState.Ready || (session.ActiveServer?.Id, session.ProfileId) != key)
+        // An answer for a profile left since leaves the current one's list alone, also once the viewer is back and a newer
+        // read of the same profile's took its place.
+        if (generation != _generation || session.State != SessionState.Ready || (session.ActiveServer?.Id, session.ProfileId) != key)
         {
             return;
         }

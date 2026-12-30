@@ -155,6 +155,27 @@ public sealed class PluginAppsTests
     }
 
     [Fact]
+    public async Task AnOlderReadOfTheSameProfile_NeverReplacesANewerList()
+    {
+        var older = new TaskCompletionSource<HttpResponseMessage>();
+        _silo.On(HttpMethod.Get, PluginPayloads.ListPath, () => older.Task, ScriptedSilo.Json(HttpStatusCode.OK, PluginPayloads.None),
+            ScriptedSilo.Json(HttpStatusCode.OK, PluginPayloads.None));
+        var apps = Create();
+        var first = apps.RefreshAsync(Cancel);
+
+        // Off to another profile and back before the first read ended.
+        _session.ProfileId = "8";
+        await apps.RefreshAsync(Cancel);
+        _session.ProfileId = "7";
+        await apps.RefreshAsync(Cancel);
+        older.SetResult(await ScriptedSilo.Json(HttpStatusCode.OK, PluginPayloads.MovieNight)());
+        await first;
+
+        Assert.Equal(3, Reads);
+        Assert.Empty(apps.Links);
+    }
+
+    [Fact]
     public async Task TwoCallersAtOnce_ShareOneRead()
     {
         var held = new TaskCompletionSource<HttpResponseMessage>();
