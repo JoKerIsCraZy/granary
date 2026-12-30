@@ -7,7 +7,7 @@ namespace Granary.Core.Issues;
 
 /// <summary>
 /// Whether the server takes issue reports from this profile, as the web's <c>useIssueStatus</c> keeps it
-/// (<c>hooks/queries/issues.ts</c>): read once per server and profile and again once five minutes old. A server without
+/// (<c>hooks/queries/issues.ts</c>): read per server, account and profile, and again once five minutes old. A server without
 /// reporting (404) or with it turned off (<c>409 capability_disabled</c>) reads as off, which hides the whole feature.
 /// </summary>
 public sealed class IssueReporting
@@ -22,6 +22,7 @@ public sealed class IssueReporting
     private readonly TimeProvider _time;
     private readonly ILogger<IssueReporting> _logger;
     private Known? _known;
+    private int _latestRead;
 
     public IssueReporting(ISessionManager session, IssuesApi api, TimeProvider time, ILogger<IssueReporting> logger)
     {
@@ -31,10 +32,10 @@ public sealed class IssueReporting
         _logger = logger;
     }
 
-    /// <summary>Raised when what is known for a server and profile changes.</summary>
+    /// <summary>Raised when what is known for the viewer changes.</summary>
     public event EventHandler? Changed;
 
-    /// <summary>What is known for the server and profile on now; null when nothing is.</summary>
+    /// <summary>What is known for the current viewer, or null before a successful read.</summary>
     public IssueFeatureStatus? Status => _known is { } known && known.Key == Key() ? known.Status : null;
 
     /// <summary>
@@ -43,8 +44,7 @@ public sealed class IssueReporting
     /// </summary>
     public async Task<IssueFeatureStatus?> GetAsync(CancellationToken cancellationToken = default)
     {
-        var key = Key();
-        if (key.ServerId is null || key.ProfileId is null)
+        if (Key() is not { } key)
         {
             return null;
         }
@@ -70,22 +70,32 @@ public sealed class IssueReporting
     /// <exception cref="SiloApiException">The server refused the read for another reason than reporting being absent or off.</exception>
     public async Task<IssueFeatureStatus> ReadAsync(CancellationToken cancellationToken = default)
     {
-        var key = Key();
-        if (_session.ActiveServer is not { } server || key.ProfileId is null)
+        if (Key() is not { } key)
         {
             return Off;
         }
+        int read = ++_latestRead;
         IssueFeatureStatus status;
         try
         {
-            status = await _api.GetStatusAsync(server.BaseUri, cancellationToken);
+            status = await _api.GetStatusAsync(key, cancellationToken);
+        }
+        catch (ProfileChangedException)
+        {
+            // The handler refused the read. A changed sign-in says nothing about either viewer's permission.
+            return Off;
         }
         catch (SiloApiException ex) when (IsOff(ex))
         {
             status = Off;
         }
         // An answer for a server or profile left meanwhile is not kept.
-        if (Key() == key)
+        if (Key() != key)
+        {
+            return Off;
+        }
+        // A canceled dialog can still have a read on its way. It cannot replace a newer opening's answer.
+        if (read == _latestRead)
         {
             Remember(key, status);
         }
@@ -96,19 +106,19 @@ public sealed class IssueReporting
     /// A report was refused because reporting is off now: the feature hides until a later read says otherwise. The refusal
     /// counts only for the server and profile it was sent as, and only while they are still on.
     /// </summary>
-    public void TurnedOff(string? serverId, string? profileId)
+    public void TurnedOff(IssueReporter viewer)
     {
-        var key = Key();
-        if (key.ServerId is not null && key == (serverId, profileId))
+        if (viewer == Key())
         {
-            Remember(key, Off);
+            _latestRead++;
+            Remember(viewer, Off);
         }
     }
 
     /// <summary>Reporting is absent (an older server) or turned off.</summary>
     public static bool IsOff(SiloApiException ex) => ex.Status == 404 || ex.Code == ProblemCodes.CapabilityDisabled;
 
-    private void Remember((string? ServerId, string? ProfileId) key, IssueFeatureStatus status)
+    private void Remember(IssueReporter key, IssueFeatureStatus status)
     {
         bool changed = _known is not { } known || known.Key != key || known.Status != status;
         _known = new Known(key, status, _time.GetUtcNow());
@@ -118,8 +128,7 @@ public sealed class IssueReporting
         }
     }
 
-    private (string? ServerId, string? ProfileId) Key() =>
-        _session.State == SessionState.Ready ? (_session.ActiveServer?.Id, _session.ProfileId) : (null, null);
+    private IssueReporter? Key() => IssueReporter.Of(_session);
 
-    private sealed record Known((string? ServerId, string? ProfileId) Key, IssueFeatureStatus Status, DateTimeOffset At);
+    private sealed record Known(IssueReporter Key, IssueFeatureStatus Status, DateTimeOffset At);
 }

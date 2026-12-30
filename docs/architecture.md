@@ -280,6 +280,13 @@ left out for the whole run of that mpv, and the log says so once. One that sets 
 delay low) has all four left to it. A profile counts though it may never apply. A file on this PC (a download, `--play`) gets none of
 them: mpv does not cache a local file by default, and the seek bar shows no cache for one.
 
+**Auto read-ahead** (`auto`) uses the delivered recipe's kbit/s. When only the source rate is known, it applies
+to original and remuxed streams. An unknown bitrate starts from the default size. At each stream load the target
+is 45 seconds on Ethernet, 90 on Wi-Fi, 60 for an unknown connection and 120 when Silo has limited the connection
+after buffering. Metered and cellular links take precedence with 20 seconds and at most 96 MiB ahead. The combined
+limits are at most one sixteenth of the runtime's memory budget, capped at 1 GiB ahead and 128 MiB behind. These
+are upper limits on cached data. Playback can start before the buffer fills. No additional network probe runs.
+
 **HDR output** (`HdrOutput`; Video, "HDR output"). Not one of Granary's kept options either, and found the same way: at
 the top, in a profile or in an include. A file that names `target-colorspace-hint`, `target-trc`, `target-prim`,
 `d3d11-output-csp` or `d3d11-output-format` has HDR output left to it as a whole: Granary turning the hint on beside the
@@ -867,6 +874,13 @@ A title plays through one `ServerPlayback` (Granary.Core) per start of the playe
   the title starts and kept through its file switches and new attempts) adds them for direct play and claims HDR tone
   mapping; HLS keeps the list without them. Each start and file switch logs what the report declares, and each plan the
   server's reason (`ServerPlayback.Diagnostics.cs`).
+- **Starting a stream.** Settings, playback capabilities and watch detail can be read concurrently. The watch
+  detail still waits for pending track choices. A failed watch read takes precedence over an unavailable capability.
+  A decision waits for the reads. The local log records time spent preparing, obtaining the decision, setting up
+  the stream, opening it in the player and reaching the first playback event. Only the first successful load of
+  a title emits this line. The final two measurements use mpv's file-loaded and playback-restart notifications.
+  If they arrive together the final interval can be zero. These timings describe playback startup and do not
+  measure display hardware latency. Silo's existing `first_frame_ms` and route events keep their original meaning.
 - **The detail page's pickers** (`PrePlayPickers`, `ItemDetailViewModel.PrePlay`): the Version, Audio and Subs of a
   movie or episode, shown from the catalog item with the same rules the start applies (`ChooseVersion`,
   `SubtitleAutoSelection`). Play passes the viewer's picks on as the `PlayRequest`'s `PrePlayChoice`; the starter takes
@@ -925,6 +939,13 @@ A title plays through one `ServerPlayback` (Granary.Core) per start of the playe
   changed to `PUT /api/v2/markers/files/{file_id}` (`MarkersApi`; a cleared kind as null, so a scanned marker is not
   rewritten as manual), through `ServerPlayback.SaveMarkersAsync`, which takes the server's answer as the playing
   file's markers at once: the skip pills and the seek bar follow; a marker read still on its way is dropped.
+- **Issue reports** (api-contract 7.20). The title page and the player share `ReportProblemViewModel` and
+  `ReportProblemPanel`. A server stream offers its `PlaybackReportSource` after the first frame and between plan
+  changes, so a new session or version cannot be paired with the previous stream's time. Opening the form takes the
+  source time and mpv's measurements once. The request keeps those values across retries. The form closes when the
+  viewer leaves or a new title starts. `IssueReporter` ties the playback, capability check and submission to the
+  original server, account and profile. The authentication handler checks the account and profile again on the wire.
+  No stream address, file path, driver text or credentials enter the report.
 - **Subtitle look in the player**: the Appearance panel edits a `SubtitleAppearanceEditor` (shared with Settings);
   each change goes to mpv at once and is saved through `IProfileSettings` as the profile's, one save after another
   and only the latest of those waiting, clearing this device's row once when it has one. "Use fallback style"
@@ -1068,6 +1089,12 @@ A title plays through one `ServerPlayback` (Granary.Core) per start of the playe
   for the blur behind the picture; they make the Chapters menu, the
   seek bar's ticks and the chapter named in its bubble, and Ctrl+Left and Ctrl+Right go to their starts (`ChapterJump`,
   a pure function of the chapters and the position).
+- **Repeated seek steps** (`PlayerViewModel.Seeking`) follow Apple's `queueSkipDebounce` and Android TV's quick
+  skip accumulator. On a stream the arrow keys and large gamepad jumps preview one source-time target. The last
+  step starts a 200 ms timer. A generation and load check on the UI thread discards a callback overtaken by a
+  newer step, drag, chapter selection or title. Returning to the original position cancels the seek. A preview
+  never becomes a progress report. The gamepad's D-pad and triggers already preview and commit once, so their
+  existing timing stays in effect. Watch Parties, downloads and direct files keep their own seek paths.
 - **Seek-bar previews** (11.4): for a file with `trickplay_available`, the manifest is read after its first frame and
   again 5 minutes before its sheets expire (a minute after a transient failure; a 404 means none). `TrickplayReads`
   keeps these reads for one file, for a stream and for a download alike (see "Playing a download"); disposing it ends
@@ -1139,6 +1166,14 @@ A title plays through one `ServerPlayback` (Granary.Core) per start of the playe
   stream's first frame, when a recovery ends with no load on its way (a refusal leaves the old stream playing), on a
   failure and at the stop, so no path leaves it on. A reconnect on its own is no plan change. The player shows it
   (`PlayerViewModel.IsChangingPlan`, `IsWaiting`; docs/ui-design.md, Player).
+- **Playback Info** (`PlayerViewModel.Picture.cs`, `PlaybackInfo.Report.cs`) reads `IServerPlayback.StreamInfo` for the
+  plan mpv loaded. A pending or refused plan cannot replace its explanation. As in the Apple app’s `PlaybackStats`,
+  the explanation comes from the decision reason. A quality, codec or warning alone cannot establish the cause.
+  The copy preview builds a separate text from catalog strings, known stream types, codecs and decoders, dimensions,
+  bitrate and dropped-frame counts. The live rows may contain private track titles. Their text, addresses, IDs,
+  credentials and free-form server messages never enter the preview. The snapshot expires on a plan or title change
+  and when the preview closes. Only an explicit Copy in that preview invokes `SecretClipboard`, with history and
+  roaming disabled.
 - After a refused request mpv runs to the end of what it had read and pauses there before it reports the end.
   The engine keeps the last real position and pause from the refusal until the next load, so the end of that
   data is never taken for the viewer's position.
@@ -2927,6 +2962,10 @@ What a pad does is in docs/ui-design.md ("Game controller"). How it gets there:
   and the player change places, does nothing until it is pressed again: A on a card opens the player and pauses nothing
   there. What was let go while they changed places is no release for the new one either: on the pages A acts when it is
   let go, and A on the player's Close, let go before the pages are first read, presses nothing behind the player.
+  Entering or leaving a player menu ends the current direction's repeats. The triggers and volume stick used in
+  the menu must return to rest before they can affect playback. A menu opening over a seek commits its preview
+  once. Losing the ability to seek takes precedence and cancels the preview, even if the next stream is ready
+  before the half-second delay ends.
 - **`GamepadReader`** (App) lists the pads and reads them as one (`PadReading.Merge`), so any pad in the room works.
   Windows knows an Xbox pad, and any pad its maker registered with it as one (docs: "Registry data for game
   controllers"), as a `Gamepad`. A DualShock 4 or DualSense is only a `RawGameController` to it, a list of unnamed

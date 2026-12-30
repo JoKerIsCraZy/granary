@@ -13,9 +13,8 @@ namespace Granary.App.Controls;
 
 /// <summary>
 /// The player's seek bar. It follows <see cref="Position"/> and <see cref="Duration"/> (seconds) and raises
-/// <see cref="SeekRequested"/> only for the user: on a click, when a drag is released (not while it moves), and
-/// for keys (Left and Right by the skip steps, with Shift by 5 s, Home, End). Setting <see cref="Position"/>
-/// never raises it. Disabled, it only shows the position.
+/// <see cref="SeekRequested"/> for an explicit position and <see cref="StepRequested"/> for repeated arrow
+/// keys. A drag seeks only on release. Setting <see cref="Position"/> raises neither event.
 /// </summary>
 public sealed partial class SeekBar : UserControl
 {
@@ -62,6 +61,8 @@ public sealed partial class SeekBar : UserControl
             if (!IsEnabled)
             {
                 CancelDrag();
+                _pendingSeconds = null;
+                _pendingTimer.Stop();
                 ShowTarget(null);
             }
             Render();
@@ -70,6 +71,11 @@ public sealed partial class SeekBar : UserControl
 
     /// <summary>Raised with the target in seconds when the user picks a time.</summary>
     public event TypedEventHandler<SeekBar, double>? SeekRequested;
+
+    /// <summary>The player may combine arrow presses before requesting the final position.</summary>
+    public event TypedEventHandler<SeekBar, double>? StepRequested;
+
+    public event EventHandler? DragStarted;
 
     /// <summary>Playback position in seconds.</summary>
     public double Position
@@ -114,14 +120,24 @@ public sealed partial class SeekBar : UserControl
         {
             return;
         }
-        double previous = DisplayedSeconds;
         double target = Math.Clamp(seconds, 0, Duration);
+        HoldTarget(target);
+        SeekRequested?.Invoke(this, target);
+    }
+
+    /// <summary>Show a submitted seek until playback catches up or the normal timeout expires.</summary>
+    internal void HoldTarget(double target)
+    {
+        if (!CanSeek)
+        {
+            return;
+        }
+        double previous = DisplayedSeconds;
         _pendingSeconds = target;
         _pendingSince = Environment.TickCount64;
         _pendingTimer.Stop();
         _pendingTimer.Start();
         Render();
-        SeekRequested?.Invoke(this, target);
         (FrameworkElementAutomationPeer.FromElement(this) as SeekBarAutomationPeer)?.RaiseValueChanged(previous, target);
     }
 
@@ -197,6 +213,7 @@ public sealed partial class SeekBar : UserControl
         }
         e.Handled = true;
         Focus(FocusState.Pointer);
+        DragStarted?.Invoke(this, EventArgs.Empty);
         _dragSeconds = SecondsAt(point.Position.X);
         ShowTip(_dragSeconds.Value, point.Position.X);
         Render();
@@ -261,7 +278,14 @@ public sealed partial class SeekBar : UserControl
             if (target is { } seconds)
             {
                 e.Handled = true;
-                RequestSeek(seconds);
+                if (e.Key is VirtualKey.Left or VirtualKey.Right && StepRequested is { } step)
+                {
+                    step(this, seconds);
+                }
+                else
+                {
+                    RequestSeek(seconds);
+                }
                 return;
             }
         }

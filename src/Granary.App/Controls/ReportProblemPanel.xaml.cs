@@ -1,12 +1,15 @@
 using System.ComponentModel;
 using Granary.Core.ViewModels.Issues;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
 using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
 
 namespace Granary.App.Controls;
 
-/// <summary>The report dialog's content; <see cref="DetailHero"/> shows it in a dialog for <see cref="ViewModel"/>.</summary>
+/// <summary>The report dialog shared by the title page and the player.</summary>
 public sealed partial class ReportProblemPanel : UserControl
 {
     public ReportProblemPanel(ReportProblemViewModel viewModel)
@@ -18,8 +21,56 @@ public sealed partial class ReportProblemPanel : UserControl
 
     public ReportProblemViewModel ViewModel { get; }
 
-    /// <summary>The dialog closed: the panel stops following the view model, which lives with the title's page.</summary>
-    public void Detach() => ViewModel.PropertyChanged -= OnViewModelChanged;
+    /// <summary>Shows one fresh report. Cancel, Done or leaving the page closes the dialog.</summary>
+    internal static async Task ShowAsync(XamlRoot root, ReportProblemViewModel report)
+    {
+        ReportProblemPanel? panel = null;
+        ContentDialog? dialog = null;
+        bool opened = false;
+        void CloseWhenDone(object? sender, PropertyChangedEventArgs args)
+        {
+            if (args.PropertyName == nameof(ReportProblemViewModel.IsDone) && report.IsDone)
+            {
+                dialog?.Hide();
+            }
+        }
+        try
+        {
+            opened = report.Open();
+            if (!opened || report.IsDone)
+            {
+                return;
+            }
+            panel = new ReportProblemPanel(report);
+            dialog = new ContentDialog
+            {
+                XamlRoot = root,
+                Content = panel,
+                DefaultButton = ContentDialogButton.None,
+            };
+            AutomationProperties.SetName(dialog, report.Title);
+            report.PropertyChanged += CloseWhenDone;
+            await dialog.ShowAsync();
+        }
+        catch (Exception ex)
+        {
+            // Another dialog may already be open.
+            App.Services.GetRequiredService<ILogger<ReportProblemPanel>>().LogWarning("The report dialog could not be shown: {Error}", ex.GetType().Name);
+        }
+        finally
+        {
+            report.PropertyChanged -= CloseWhenDone;
+            if (panel is not null)
+            {
+                report.PropertyChanged -= panel.OnViewModelChanged;
+            }
+            if (opened)
+            {
+                // Esc or the remote's Back can close the dialog too.
+                report.FinishCommand.Execute(null);
+            }
+        }
+    }
 
     // Static because x:Bind function bindings in the template call them on the type. The web's chips: the chosen one its
     // default button (the accent, dark text), the others its outline button on a raised surface, so they read as buttons.
