@@ -4,7 +4,7 @@ using Microsoft.Extensions.Logging;
 namespace Granary.Core.Playback;
 
 // Why a title is transcoded on this PC, for the log: what the client told the server it plays, and what the server
-// chose and why. The plan's reason is an open registry (docs/api-contract.md, 8.5); it is logged, never branched on.
+// chose and why. Playback Info explains known reasons (docs/api-contract.md, 8.5). They never control playback.
 public sealed partial class ServerPlayback
 {
     // Only the first successful load of this title. Keep this local to the PC: Silo's first_frame_ms

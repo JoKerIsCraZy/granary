@@ -353,6 +353,11 @@ web.admin.activity.page.refresh
 web.admin.activity.page.refreshing
 web.admin.activity.page.subtitle
 web.admin.activity.page.title
+
+# A limit learned from buffering, for the loaded plan in Playback Info (ViewModels/Player/PlaybackInfo.Report.cs).
+web.admin.activity.reason.buffering.description
+
+# More of Admin → Activity's words, as above under web.admin.activity.bitrate.limit.
 web.admin.activity.route.localServer
 web.admin.activity.route.node
 web.admin.activity.route.proxy
@@ -1615,11 +1620,16 @@ web.collections.types.kindSynced
 web.collections.whereItShows.heading
 
 # More of Admin's words: a play method, and a session's title and kind on Activity, as the web's
-# pages/adminActivityPresentation.ts, as above under web.admin.activity.bitrate.limit.
+# pages/adminActivityPresentation.ts, as above under web.admin.activity.bitrate.limit. Playback Info uses the method
+# descriptions for the playing stream (ViewModels/Player/PlaybackInfo.Report.cs).
+web.common.activity.method.direct.description
 web.common.activity.method.direct.label
+web.common.activity.method.directStream.description
 web.common.activity.method.directStream.label
+web.common.activity.method.remux.description
 web.common.activity.method.remux.label
 web.common.activity.method.transcode.label
+web.common.activity.method.unknown.description
 web.common.activity.method.unknown.label
 web.common.activity.subtitle.movie
 web.common.activity.subtitle.series
@@ -3309,6 +3319,9 @@ web.settings.value.milliseconds
 web.settings.value.noLimit
 # More of Admin → Users' words, as above under web.admin.common.downloadAccess.conversionOff.
 web.settings.watchProviders.auth.copyCode
+
+# Copy in the Playback Info preview (src/Granary.App/Views/PlayerPage.xaml).
+web.settings.webhooks.detail.copy
 
 # The shell, in the words of the web's sidebar (components/AppSidebar.tsx), with its section names upper-cased at
 # display as its CSS does, and its page back button (PageBack): src/Granary.App/MainWindow.xaml(.cs),

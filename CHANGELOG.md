@@ -10,6 +10,8 @@ release's section is what its update says it changes (docs/release.md).
 
 - **Auto read-ahead** in Settings → Playback → This PC sizes the buffer for the stream and your connection.
   The default is still 384 MB. Your mpv.conf takes precedence.
+- **Playback Info** explains why your server is transcoding when the plan gives a clear reason. Choose Copy to preview
+  a technical summary without titles, addresses, file paths or personal identifiers, then Copy to put it on the clipboard.
 
 ### Changed
 

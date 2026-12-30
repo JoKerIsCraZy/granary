@@ -1982,7 +1982,7 @@ Every decision is `201`: `protocol_version`, `server_features[]`, `outcome`
 | `claims` | video/audio/subtitle fidelity facts (HDR kept, passthrough, ASS styling) |
 | `transformations[]`, `applied_quirks[]`, `runtime_corrections[]` | a client that cannot honour a listed client-side item must reject the plan via replan |
 | `available_qualities[]`, `active_quality?` | quality menu ([8.11](#811-quality-and-buffering)) |
-| `decision_reason`, `degradation_warnings[{ code, message }]` | open registries; never branch on unknown values |
+| `decision_reason`, `degradation_warnings[{ code, message }]` | open registries. Playback Info explains known decision reasons from protocol §7.1. Unknown values never change playback. |
 | `requested_media_file_id`, `effective_media_file_id` | strings; differ after an edition fallback (track ids refer to the effective file) |
 | `source` | `media_file_id`, `duration_seconds` (omitted when unknown), container, codecs, profile, level, bit depth, size, fps, bitrate, `dynamic_range` (`sdr`, `hdr10`, `hdr10_plus`, `hlg`, `dolby_vision`, `hdr_unknown`), DV details, audio codec/channels |
 

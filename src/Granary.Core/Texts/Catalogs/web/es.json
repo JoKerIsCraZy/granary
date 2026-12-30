@@ -1769,6 +1769,12 @@
       "value": "Actividad"
     }
   ],
+  "web.admin.activity.reason.buffering.description": [
+    {
+      "type": 0,
+      "value": "La reproducción se almacenó en búfer antes en este dispositivo y esta conexión, en esta sesión o en una reciente, así que el servidor bajó la calidad."
+    }
+  ],
   "web.admin.activity.route.localServer": [
     {
       "type": 0,
@@ -11399,16 +11405,34 @@
       "value": "Dónde aparece"
     }
   ],
+  "web.common.activity.method.direct.description": [
+    {
+      "type": 0,
+      "value": "El archivo original se envía sin modificaciones."
+    }
+  ],
   "web.common.activity.method.direct.label": [
     {
       "type": 0,
       "value": "Reproducción directa"
     }
   ],
+  "web.common.activity.method.directStream.description": [
+    {
+      "type": 0,
+      "value": "El video se copia sin volver a codificarse; el audio se transcodifica."
+    }
+  ],
   "web.common.activity.method.directStream.label": [
     {
       "type": 0,
       "value": "Transmisión directa"
+    }
+  ],
+  "web.common.activity.method.remux.description": [
+    {
+      "type": 0,
+      "value": "El audio y el video se copian en un contenedor de transmisión sin volver a codificarse."
     }
   ],
   "web.common.activity.method.remux.label": [
@@ -11421,6 +11445,12 @@
     {
       "type": 0,
       "value": "Transcodificación"
+    }
+  ],
+  "web.common.activity.method.unknown.description": [
+    {
+      "type": 0,
+      "value": "El servidor no ha indicado un método de reproducción reconocido."
     }
   ],
   "web.common.activity.method.unknown.label": [
@@ -23509,6 +23539,12 @@
     {
       "type": 0,
       "value": "Copiar código"
+    }
+  ],
+  "web.settings.webhooks.detail.copy": [
+    {
+      "type": 0,
+      "value": "Copiar"
     }
   ],
   "web.shell.pageBack.goBack": [

@@ -1669,6 +1669,12 @@
       "value": "アクティビティ"
     }
   ],
+  "web.admin.activity.reason.buffering.description": [
+    {
+      "type": 0,
+      "value": "このデバイスと接続で、今回または最近のセッション中にバッファリングが発生したため、サーバーが画質を下げました。"
+    }
+  ],
   "web.admin.activity.route.localServer": [
     {
       "type": 0,
@@ -10240,16 +10246,34 @@
       "value": "表示場所"
     }
   ],
+  "web.common.activity.method.direct.description": [
+    {
+      "type": 0,
+      "value": "元のファイルがそのまま配信されます。"
+    }
+  ],
   "web.common.activity.method.direct.label": [
     {
       "type": 0,
       "value": "ダイレクト再生"
     }
   ],
+  "web.common.activity.method.directStream.description": [
+    {
+      "type": 0,
+      "value": "映像は再エンコードせずにコピーされ、音声はトランスコードされます。"
+    }
+  ],
   "web.common.activity.method.directStream.label": [
     {
       "type": 0,
       "value": "ダイレクトストリーム"
+    }
+  ],
+  "web.common.activity.method.remux.description": [
+    {
+      "type": 0,
+      "value": "音声と映像は再エンコードせずにストリーミング用コンテナにコピーされます。"
     }
   ],
   "web.common.activity.method.remux.label": [
@@ -10262,6 +10286,12 @@
     {
       "type": 0,
       "value": "トランスコード"
+    }
+  ],
+  "web.common.activity.method.unknown.description": [
+    {
+      "type": 0,
+      "value": "サーバーから認識できる再生方法が報告されていません。"
     }
   ],
   "web.common.activity.method.unknown.label": [
@@ -20596,6 +20626,12 @@
     {
       "type": 0,
       "value": "コードをコピー"
+    }
+  ],
+  "web.settings.webhooks.detail.copy": [
+    {
+      "type": 0,
+      "value": "コピー"
     }
   ],
   "web.shell.pageBack.goBack": [
