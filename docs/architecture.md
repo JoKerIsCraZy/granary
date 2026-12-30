@@ -674,7 +674,11 @@ minute (its renewed URL is), and the bitmap then tries the URL itself.
   (`RasterizePixelWidth`/`Height`), whatever size the markup declares. Every other picture goes to the bitmap decoder.
 - Disk: images the server marks `immutable`, in `cache\artwork` under the data directory, 512 MB, the
   least recently used deleted first, in the background. File names are hashes of the URL without its
-  signature. Temporary files of writes that never finished are swept on the first write of a run.
+  signature. Temporary files of writes that never finished are swept on the first write of a run. A downloaded image is
+  handed out first and written after that, so a slow disk (or a virus scanner that looks at each new file) never holds
+  back a picture. Until its file is written, a request that finds it gone from memory waits for the file instead of
+  downloading again, and an image forgotten meanwhile (`Invalidate`) loses its file as soon as it is there. A prefetch
+  worker does wait for the file before it takes the next image: the disk sets the pace of a long queue.
 - Prefetch: rows and grids queue the artwork of their cards as they arrive (`CardArtworkPrefetch`), and a
   series page queues the episode stills of every season, the season to play first. Four workers fetch
   them beside the downloads for images on screen, so a long queue never delays those.

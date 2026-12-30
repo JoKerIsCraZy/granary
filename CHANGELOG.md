@@ -6,6 +6,11 @@ release's section is what its update says it changes (docs/release.md).
 
 ## [Unreleased]
 
+### Changed
+
+- Posters and backdrops show as soon as they are downloaded, before they are saved for the next start. A slow or busy
+  drive no longer holds them back.
+
 ### Fixed
 
 - **Next title:** a title no longer stays unopened when the one before ends or fails at the very moment it starts.
