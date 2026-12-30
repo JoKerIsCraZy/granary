@@ -116,6 +116,7 @@ public static class CoreServiceCollectionExtensions
         services.AddTransient<AdminUsersApi>();
         services.AddTransient<AdminInvitationsApi>();
         services.AddTransient<AdminInviteCodesApi>();
+        services.AddTransient<AdminRequestsApi>();
         services.AddSingleton<ServerAccent>();
         services.AddSingleton<CardOverlaySettings>();
         services.AddSingleton<CardPresentationSettings>();
@@ -283,6 +284,7 @@ public static class CoreServiceCollectionExtensions
         services.AddTransient<AdminActivityViewModel>();
         services.AddTransient<AdminUsersViewModel>();
         services.AddTransient<AdminNewUserViewModel>();
+        services.AddTransient<AdminRequestsViewModel>();
         services.AddTransient<AdminUserDeleteViewModel>();
         services.AddTransient<AdminUserDetailViewModel>();
         services.AddTransient<AdminPasswordResetViewModel>();

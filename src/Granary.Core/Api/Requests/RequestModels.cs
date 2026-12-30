@@ -61,7 +61,10 @@ public sealed record MediaRequest
 
     public string? LastError { get; init; }
 
-    /// <summary>The account that made the request; only its owner can cancel it.</summary>
+    /// <summary>The origin of the request, such as the account's watchlist.</summary>
+    public string? Source { get; init; }
+
+    /// <summary>The account that made the request.</summary>
     public string? RequestedByUserId { get; init; }
 
     /// <summary>The library title once it arrived.</summary>
@@ -73,7 +76,7 @@ public sealed record MediaRequest
 
     public RequestDownload? Download { get; init; }
 
-    /// <summary>Where the request was sent; empty until it was. Only the count matters here.</summary>
+    /// <summary>Where the request was sent. The admin queue also shows each target's state and routing.</summary>
     public IReadOnlyList<JsonElement> Targets { get; init => field = value ?? []; } = [];
 
     public DateTimeOffset CreatedAt { get; init; }

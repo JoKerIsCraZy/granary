@@ -19,6 +19,8 @@ release's section is what its update says it changes (docs/release.md).
 - **AI subtitles** in the player's subtitle menu, where your Silo server offers them. Translate a subtitle or generate
   one from audio in the spoken language or another language. Keep watching while Silo works, then the new subtitle
   shows on the video.
+- **Admin → Requests** lets you review requests for films and series, approve them, decline with a reason,
+  or retry a failed delivery. Open a request to see its history and delivery targets.
 
 ### Changed
 
