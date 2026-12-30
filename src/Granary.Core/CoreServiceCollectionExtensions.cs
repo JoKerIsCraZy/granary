@@ -300,6 +300,10 @@ public static class CoreServiceCollectionExtensions
         services.AddTransient<PlaybackPreferencesReader>();
         services.AddSingleton<IMediaAuthorization, MediaAuthorization>();
         services.AddTransient<PlaybackStarter>();
+        // The player layer's engine and device probe, ahead of the first Play.
+        services.AddSingleton(sp => new PlaybackWarmUp(
+            [() => _ = sp.GetRequiredService<IPlaybackEngine>(), () => _ = sp.GetRequiredService<IPlaybackDeviceProbe>().Facts],
+            sp.GetRequiredService<TimeProvider>(), sp.GetRequiredService<ILogger<PlaybackWarmUp>>()));
         // The detail page's track picks, which a start waits for (one queue for the whole app, in pick order).
         services.AddSingleton<TrackChoiceWrites>();
         // Each playback keeps its session's control lane: an administrator's pause, stop or message reaches the player.

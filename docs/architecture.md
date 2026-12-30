@@ -86,6 +86,16 @@ takes software decoders (`software_video_decode_v1`), the report attests the dec
 D3D11VA codecs with their probed bit depths and FFmpeg's from the pinned libmpv build (`PlaybackReportBuilder.Decoders`),
 so servers that trust only probed evidence with Matroska still play MKV files directly.
 
+### Ahead of the first Play
+
+Loading libmpv, starting it with its d3d11 output, and asking the graphics card what it decodes (`MpvDeviceProbe`) happen
+once per run, and the first Play used to wait for them, for the first two on the UI thread. `PlaybackWarmUp` (Core) does
+them in the background a second after the first page a title is played from opens (a title, a box set, the downloads, a
+Watch Party room); the window tells it each route. The container makes the engine once, so a Play that comes first makes
+it as before and one that comes meanwhile waits only for the rest. Browsing alone starts no mpv and takes none of its
+memory, and nothing that goes wrong with mpv or a driver can keep Granary from starting. A step that fails is logged and
+left to the Play, which meets the same failure and says so.
+
 ### HDR output
 
 An HDR title (HDR10, HLG, Dolby Vision) on a monitor with Windows HDR ("Use HDR") on is output as HDR: PQ/BT.2020 with the
@@ -320,8 +330,8 @@ fail. One that fails takes the name back and drops a backup it just made; should
 Unload stays true to what is there. Once mpv.conf is back Unload removes the backup and `.active.json`, each whatever becomes of the other: a
 backup left behind is not trusted, so only `.active.json` staying is no success (`NotCleanedUp`), and Unload stays offered to finish.
 
-**When it applies**: the engine is one libmpv instance for the whole run (`AddGranaryPlayer`), made when the player first
-opens, and mpv reads the file only in `mpv_initialize`. Reading it again before a title (`load-config-file`) would add
+**When it applies**: the engine is one libmpv instance for the whole run (`AddGranaryPlayer`), made ahead of the first Play
+(see Video, "Ahead of the first Play") or, without that, when the player first opens, and mpv reads the file only in `mpv_initialize`. Reading it again before a title (`load-config-file`) would add
 changed options but never undo one taken out or the file deleted, so a change applies when a new mpv starts, which the
 next title does by itself.
 
@@ -374,7 +384,7 @@ mpv closes: where no panel holds it, the new one can get its address, and that s
 - `MpvConfigChanges` (Core, on the UI thread) holds what the row says: `IsPending` from a change made in Granary until a
   title has started with it. The engine reports `TitleOpening` before a title reads the files and `TitleOpened` once it
   went to mpv (`IMpvConfigStatus`, any thread), so a save after the read stays pending for the title after. Before the
-  player first opens there is no engine: the first title reads the file anyway, and clears the line the same way
+  engine is made there is nothing to compare: the first title reads the file anyway, and clears the line the same way
   (`MpvConfigChangesTests`, and `MpvConfigNextTitleTests` with libmpv: the new file's options in the next title, the
   settings carried over, no new mpv or swap chain without a change, a title never cut, a stop that starts nothing, a
   changed or new include, a removed file, no second try of a refused, stopped or failed file until it changes, a failed

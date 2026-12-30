@@ -3,7 +3,7 @@ namespace Granary.Core.Playback;
 /// <summary>How the viewer's own mpv.conf fared in this run.</summary>
 public enum MpvConfigUse
 {
-    /// <summary>mpv has not started yet, or started without a file.</summary>
+    /// <summary>mpv has not started yet (it does with the first title, or ahead of it: PlaybackWarmUp), or started without a file.</summary>
     None,
 
     /// <summary>mpv plays with the file.</summary>

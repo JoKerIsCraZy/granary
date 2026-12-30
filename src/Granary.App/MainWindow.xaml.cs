@@ -39,6 +39,7 @@ public sealed partial class MainWindow : Window
     private static readonly TimeSpan RevealFade = TimeSpan.FromMilliseconds(160);
 
     private readonly NavigationService _navigation;
+    private readonly PlaybackWarmUp _warmUp;
     private readonly IUiDispatcher _dispatcher;
     private readonly PlaybackStops _stops;
     private readonly Granary.Core.WatchParty.WatchPartySession _room;
@@ -64,8 +65,10 @@ public sealed partial class MainWindow : Window
         Granary.Core.Theme.ServerAccent brand, Granary.Core.ViewModels.Admin.ServerActivityViewModel activity,
         Granary.Core.Downloads.DownloadsFeature downloads, Granary.Core.ViewModels.Downloads.DownloadActivity downloadActivity,
         Granary.Core.ViewModels.Downloads.DownloadNotices downloadNotices, IUiDispatcher dispatcher,
-        Granary.Core.ViewModels.RemoteIndicatorViewModel remote, Granary.Core.Remote.RemoteReceiver receiver)
+        Granary.Core.ViewModels.RemoteIndicatorViewModel remote, Granary.Core.Remote.RemoteReceiver receiver,
+        PlaybackWarmUp warmUp)
     {
+        _warmUp = warmUp;
         Layout = layout;
         Activity = activity;
         Remote = remote;
@@ -592,6 +595,7 @@ public sealed partial class MainWindow : Window
         ShowDockSpace();
         SelectItem(route, _navigation.CurrentParameter);
         RefreshNotifications();
+        _warmUp.Shown(route);
     }
 
     // The unread count is read again on the way through the app, at most every half minute, as the web's sidebar does;
