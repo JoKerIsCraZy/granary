@@ -1,5 +1,6 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using Granary.Core.Abstractions;
+using Granary.Core.Api.Images;
 using Granary.Core.Auth;
 using Granary.Core.Downloads;
 using Microsoft.Extensions.Logging;
@@ -16,7 +17,8 @@ public sealed partial class ShellViewModel(
     INavigationService navigation,
     IUiDispatcher dispatcher,
     ILogger<ShellViewModel> logger,
-    OfflineStart? offline = null) : ObservableObject
+    OfflineStart? offline = null,
+    ImageParameterCache? images = null) : ObservableObject
 {
     private (SessionState State, string? ServerId, string? ProfileId)? _routed;
 
@@ -42,6 +44,7 @@ public sealed partial class ShellViewModel(
             // Start in the state the session reached; at worst the user adds or signs in to a server again.
             logger.LogError(ex, "Could not restore the session");
         }
+        WarmImages();
         if (initialRoute is { } route)
         {
             _routed = Key();
@@ -54,6 +57,16 @@ public sealed partial class ShellViewModel(
             return;
         }
         Route();
+    }
+
+    // Every page with artwork asks first which sizes the server has: asked now, the answer comes while the start still looks
+    // for its downloads or makes the page.
+    private void WarmImages()
+    {
+        if (session is { State: SessionState.Ready, ActiveServer: { } server })
+        {
+            images?.Warm(server);
+        }
     }
 
     // Without the server, the remembered profile's downloads open, as Silo's Android app opens its downloads. The session
@@ -125,6 +138,7 @@ public sealed partial class ShellViewModel(
                 navigation.ResetTo(AppRoute.ProfilePicker);
                 break;
             case SessionState.Ready:
+                WarmImages();
                 navigation.ResetTo(AppRoute.Home);
                 break;
         }

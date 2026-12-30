@@ -16,7 +16,8 @@ namespace Granary.Core.Artwork;
 /// memory only, under its full URL, which the server renews every 15 minutes.
 /// <para>
 /// Images on screen and prefetched images download side by side, each with their own limit, so a long
-/// prefetch queue never delays what the user is looking at.
+/// prefetch queue never delays what the user is looking at. An image is handed out as soon as it is in, and written to
+/// disk after that.
 /// </para>
 /// </remarks>
 public sealed class ArtworkLoader : IArtworkPrefetcher, IDisposable
@@ -38,6 +39,8 @@ public sealed class ArtworkLoader : IArtworkPrefetcher, IDisposable
     private readonly CancellationTokenSource _lifetime = new();
     private readonly Lock _gate = new();
     private readonly Dictionary<string, Load> _loads = new(StringComparer.Ordinal);
+    // Images handed out whose files are still being written.
+    private readonly Dictionary<string, Store> _stores = new(StringComparer.Ordinal);
     private readonly Dictionary<string, DateTimeOffset> _failedUntil = new(StringComparer.Ordinal);
     private bool _prefetching;
 
@@ -94,6 +97,18 @@ public sealed class ArtworkLoader : IArtworkPrefetcher, IDisposable
     /// <summary>The chunks images are held in, for tests.</summary>
     internal ArtworkChunkPool Pool => _pool;
 
+    /// <summary>Completes when the images handed out so far are on disk, for tests.</summary>
+    internal Task WhenStored
+    {
+        get
+        {
+            lock (_gate)
+            {
+                return Task.WhenAll(_stores.Values.Select(store => store.Completion.Task));
+            }
+        }
+    }
+
     public void Prefetch(IEnumerable<Uri> urls, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(urls);
@@ -112,6 +127,14 @@ public sealed class ArtworkLoader : IArtworkPrefetcher, IDisposable
     {
         ArgumentNullException.ThrowIfNull(url);
         string key = ArtworkCacheKey.From(url);
+        lock (_gate)
+        {
+            // Its file may still be on the way: it goes once it is written (StoreAsync).
+            if (_stores.TryGetValue(key, out var store))
+            {
+                store.IsForgotten = true;
+            }
+        }
         _memory.Remove(key);
         _memory.Remove(url.AbsoluteUri);
         _disk.Remove(key);
@@ -123,7 +146,8 @@ public sealed class ArtworkLoader : IArtworkPrefetcher, IDisposable
         _lifetime.Cancel();
     }
 
-    // A waiting caller gets a hold on the image with it; a prefetch, which only fills the cache, does not.
+    // A waiting caller gets a hold on the image with it; a prefetch, which only fills the cache, does not, and gets the
+    // end of the whole load instead, its file written: the disk sets the pace of a long queue.
     private Task<ArtworkBytes?> StartOrJoin(Uri url, string key, bool waiting)
     {
         Load load;
@@ -132,7 +156,7 @@ public sealed class ArtworkLoader : IArtworkPrefetcher, IDisposable
             if (_loads.TryGetValue(key, out var running))
             {
                 running.Waiters += waiting ? 1 : 0;
-                return running.Completion.Task;
+                return running.For(waiting);
             }
             // A load that finished since the caller looked keeps its image in memory.
             if (_memory.Contains(key) || _memory.Contains(url.AbsoluteUri))
@@ -160,7 +184,7 @@ public sealed class ArtworkLoader : IArtworkPrefetcher, IDisposable
         }
         // Images on screen download beside the prefetches, each with their own limit.
         _ = Task.Run(() => RunAsync(url, key, onScreen: waiting, load));
-        return load.Completion.Task;
+        return load.For(waiting);
     }
 
     // Never throws: every waiter gets the image, with a hold of its own, or null.
@@ -180,11 +204,16 @@ public sealed class ArtworkLoader : IArtworkPrefetcher, IDisposable
             _logger.LogWarning("Artwork {Path} could not be loaded: {Failure}", url.AbsolutePath, ex.Message);
         }
         ArtworkBytes? shared = null;
+        Store? store = null;
         lock (_gate)
         {
             _loads.Remove(key);
             if (result is { } loaded)
             {
+                if (loaded.GoesToDisk && loaded.Bytes.TryHold())
+                {
+                    _stores[key] = store = new Store();
+                }
                 // A hold for every waiter before the cache takes over the load's own, which it may let go of at once.
                 for (int i = 0; i < load.Waiters; i++)
                 {
@@ -199,6 +228,46 @@ public sealed class ArtworkLoader : IArtworkPrefetcher, IDisposable
             }
         }
         load.Completion.SetResult(shared);
+        if (store is not null)
+        {
+            await StoreAsync(key, result!.Bytes, store).ConfigureAwait(false);
+        }
+        load.End.SetResult(null);
+    }
+
+    // Writes an image that was handed out, and lets go of the hold taken for it. Never throws.
+    private async Task StoreAsync(string key, ArtworkBytes bytes, Store store)
+    {
+        try
+        {
+            await _disk.WriteAsync(key, bytes, _lifetime.Token).ConfigureAwait(false);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogWarning("Artwork could not be stored: {Failure}", ex.Message);
+        }
+        bytes.Release();
+        try
+        {
+            lock (_gate)
+            {
+                _stores.Remove(key);
+                if (store.IsForgotten)
+                {
+                    // Under the lock, so that no load finds the file in between.
+                    _disk.Remove(key);
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            _logger.LogWarning("Artwork could not be forgotten: {Failure}", ex.Message);
+        }
+        finally
+        {
+            // Whatever failed, a load of the same image and the prefetches wait for this.
+            store.Completion.SetResult();
+        }
     }
 
     // Called under the lock.
@@ -218,10 +287,20 @@ public sealed class ArtworkLoader : IArtworkPrefetcher, IDisposable
     // The image, held by the load, with the identity it is cached under.
     private async Task<Loaded?> LoadAsync(Uri url, string key, bool onScreen, CancellationToken cancellationToken)
     {
-        // Only immutable images are on disk.
-        if (await _disk.ReadAsync(key, _pool, cancellationToken).ConfigureAwait(false) is { } stored)
+        // Pushed out of memory before its file was written: the file is there in a moment.
+        Task stored = Task.CompletedTask;
+        lock (_gate)
         {
-            return new Loaded(stored, key);
+            if (_stores.TryGetValue(key, out var store))
+            {
+                stored = store.Completion.Task;
+            }
+        }
+        await stored.WaitAsync(cancellationToken).ConfigureAwait(false);
+        // Only immutable images are on disk.
+        if (await _disk.ReadAsync(key, _pool, cancellationToken).ConfigureAwait(false) is { } kept)
+        {
+            return new Loaded(kept, key, GoesToDisk: false);
         }
         Download? download;
         if (onScreen)
@@ -239,24 +318,12 @@ public sealed class ArtworkLoader : IArtworkPrefetcher, IDisposable
                 _downloads.Release();
             }
         }
-        if (download is null)
+        return download switch
         {
-            return null;
-        }
-        if (!download.IsImmutable)
-        {
-            return new Loaded(download.Data, url.AbsoluteUri);
-        }
-        try
-        {
-            await _disk.WriteAsync(key, download.Data, cancellationToken).ConfigureAwait(false);
-        }
-        catch
-        {
-            download.Data.Release();
-            throw;
-        }
-        return new Loaded(download.Data, key);
+            null => null,
+            { IsImmutable: true } => new Loaded(download.Data, key, GoesToDisk: true),
+            _ => new Loaded(download.Data, url.AbsoluteUri, GoesToDisk: false),
+        };
     }
 
     private async Task<Download?> DownloadWithinTimeoutAsync(Uri url, CancellationToken cancellationToken)
@@ -356,13 +423,27 @@ public sealed class ArtworkLoader : IArtworkPrefetcher, IDisposable
 
     private sealed record Download(ArtworkBytes Data, bool IsImmutable);
 
-    private sealed record Loaded(ArtworkBytes Bytes, string Identity);
+    private sealed record Loaded(ArtworkBytes Bytes, string Identity, bool GoesToDisk);
 
     // A load in flight, and how many callers wait for its image (a prefetch does not count).
     private sealed class Load
     {
         public TaskCompletionSource<ArtworkBytes?> Completion { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
 
+        /// <summary>The image is written as well, or was not to be; carries no image.</summary>
+        public TaskCompletionSource<ArtworkBytes?> End { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
+
         public int Waiters { get; set; }
+
+        public Task<ArtworkBytes?> For(bool waiting) => waiting ? Completion.Task : End.Task;
+    }
+
+    // The file of an image that was handed out, on its way to the disk.
+    private sealed class Store
+    {
+        public TaskCompletionSource Completion { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
+
+        /// <summary>The image turned out unusable meanwhile: its file goes once it is written.</summary>
+        public bool IsForgotten { get; set; }
     }
 }

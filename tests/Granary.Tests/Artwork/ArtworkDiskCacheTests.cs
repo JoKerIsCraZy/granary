@@ -144,6 +144,78 @@ public sealed class ArtworkDiskCacheTests : IDisposable
         Assert.False(cache.Contains("a"));
     }
 
+    // The loader forgets an image from the page that could not show it and from the write that just ended, at one moment.
+    [Fact]
+    public async Task Remove_FromTwoPlacesAtOnce_NeverFails()
+    {
+        var cache = Create();
+        using var together = new Barrier(2);
+        for (int round = 0; round < 500; round++)
+        {
+            await cache.WriteAsync("a", Bytes([1]), TestContext.Current.CancellationToken);
+
+            await Task.WhenAll(Task.Run(Remove, TestContext.Current.CancellationToken), Task.Run(Remove, TestContext.Current.CancellationToken));
+
+            Assert.False(cache.Contains("a"));
+        }
+
+        void Remove()
+        {
+            together.SignalAndWait(TimeSpan.FromSeconds(10));
+            cache.Remove("a");
+        }
+    }
+
+    // Counted out twice, the cache would think itself smaller than it is and let the folder outgrow its limit.
+    [Fact]
+    public async Task Remove_FromTwoPlacesAtOnce_CountsTheImageOutOnce()
+    {
+        var cache = Create(capacityBytes: 100);
+        await cache.WriteAsync("oldest", Bytes(new byte[60]), TestContext.Current.CancellationToken);
+        _time.Advance(TimeSpan.FromMinutes(1));
+        using var together = new Barrier(2);
+        for (int round = 0; round < 500; round++)
+        {
+            await cache.WriteAsync("a", Bytes([1]), TestContext.Current.CancellationToken);
+            await Task.WhenAll(Task.Run(Remove, TestContext.Current.CancellationToken), Task.Run(Remove, TestContext.Current.CancellationToken));
+        }
+
+        await cache.WriteAsync("newest", Bytes(new byte[41]), TestContext.Current.CancellationToken);
+        await cache.WhenTrimmed;
+
+        Assert.False(cache.Contains("oldest"));
+        Assert.True(cache.Contains("newest"));
+
+        void Remove()
+        {
+            together.SignalAndWait(TimeSpan.FromSeconds(10));
+            cache.Remove("a");
+        }
+    }
+
+    // An image forgotten as its write ends: the bytes the write has not counted yet are not counted out.
+    [Fact]
+    public async Task Remove_WhileTheWriteEnds_LeavesTheSizeRight()
+    {
+        using var clock = new HeldClock(_time);
+        var cache = new ArtworkDiskCache(_directory, 100, _logs.For<ArtworkDiskCache>(), clock);
+        await cache.WriteAsync("oldest", Bytes(new byte[60]), TestContext.Current.CancellationToken);
+        _time.Advance(TimeSpan.FromMinutes(1));
+        var held = clock.HoldNext();
+        var write = Task.Run(() => cache.WriteAsync("a", Bytes(new byte[20]), TestContext.Current.CancellationToken), TestContext.Current.CancellationToken);
+        await held;
+
+        cache.Remove("a");
+        clock.Release();
+        await write;
+        cache.Remove("a");
+        await cache.WriteAsync("newest", Bytes(new byte[41]), TestContext.Current.CancellationToken);
+        await cache.WhenTrimmed;
+
+        Assert.False(cache.Contains("oldest"));
+        Assert.True(cache.Contains("newest"));
+    }
+
     [Fact]
     public void PathFor_NamesFilesByAHashOfTheKey()
     {
@@ -151,6 +223,30 @@ public sealed class ArtworkDiskCacheTests : IDisposable
 
         Assert.Equal(_directory, Path.GetDirectoryName(path));
         Assert.Matches("^[0-9a-f]{64}$", Path.GetFileName(path));
+    }
+
+    /// <summary>A clock whose next reader waits, which holds a write where it asks for the time.</summary>
+    private sealed class HeldClock(TimeProvider time) : TimeProvider, IDisposable
+    {
+        private readonly ManualResetEventSlim _released = new();
+        private TaskCompletionSource? _reader;
+
+        /// <summary>Holds the next reader; completes once it waits.</summary>
+        public Task HoldNext() => (_reader = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously)).Task;
+
+        public void Release() => _released.Set();
+
+        public override DateTimeOffset GetUtcNow()
+        {
+            if (Interlocked.Exchange(ref _reader, null) is { } reader)
+            {
+                reader.SetResult();
+                _released.Wait(TimeSpan.FromSeconds(10));
+            }
+            return time.GetUtcNow();
+        }
+
+        public void Dispose() => _released.Dispose();
     }
 
     private ArtworkDiskCache Create(long capacityBytes = 1024) =>

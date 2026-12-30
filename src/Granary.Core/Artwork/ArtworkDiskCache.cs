@@ -97,15 +97,19 @@ public sealed class ArtworkDiskCache
         try
         {
             Directory.CreateDirectory(_directory);
-            long replaced = File.Exists(path) ? new FileInfo(path).Length : 0;
             await using (var file = new FileStream(temporary, FileMode.CreateNew, FileAccess.Write, FileShare.None, bufferSize: 1,
                 FileOptions.Asynchronous))
             {
                 await data.WriteToAsync(file, cancellationToken).ConfigureAwait(false);
             }
-            File.Move(temporary, path, overwrite: true);
-            File.SetLastWriteTimeUtc(path, _time.GetUtcNow().UtcDateTime);
-            Account(data.Length - replaced);
+            File.SetLastWriteTimeUtc(temporary, _time.GetUtcNow().UtcDateTime);
+            // In one step with its size: an image can be forgotten while it is written (ArtworkLoader).
+            lock (_gate)
+            {
+                long replaced = LengthOf(path);
+                File.Move(temporary, path, overwrite: true);
+                Account(data.Length - replaced);
+            }
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or OperationCanceledException)
         {
@@ -120,13 +124,30 @@ public sealed class ArtworkDiskCache
     public void Remove(string key)
     {
         string path = PathFor(key);
-        if (File.Exists(path))
+        // As in WriteAsync: two that forget the same image at one moment count it out once.
+        lock (_gate)
         {
-            long length = new FileInfo(path).Length;
-            if (TryDelete(path))
+            if (File.Exists(path))
             {
-                Account(-length);
+                long length = LengthOf(path);
+                if (TryDelete(path))
+                {
+                    Account(-length);
+                }
             }
+        }
+    }
+
+    // 0 for a file that is not there, or that a trim deletes just now.
+    private static long LengthOf(string path)
+    {
+        try
+        {
+            return File.Exists(path) ? new FileInfo(path).Length : 0;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            return 0;
         }
     }
 
