@@ -2902,6 +2902,10 @@ What a pad does is in docs/ui-design.md ("Game controller"). How it gets there:
   and the player change places, does nothing until it is pressed again: A on a card opens the player and pauses nothing
   there. What was let go while they changed places is no release for the new one either: on the pages A acts when it is
   let go, and A on the player's Close, let go before the pages are first read, presses nothing behind the player.
+  Entering or leaving a player menu ends the current direction's repeats. The triggers and volume stick used in
+  the menu must return to rest before they can affect playback. A menu opening over a seek commits its preview
+  once. Losing the ability to seek takes precedence and cancels the preview, even if the next stream is ready
+  before the half-second delay ends.
 - **`GamepadReader`** (App) lists the pads and reads them as one (`PadReading.Merge`), so any pad in the room works.
   Windows knows an Xbox pad, and any pad its maker registered with it as one (docs: "Registry data for game
   controllers"), as a `Gamepad`. A DualShock 4 or DualSense is only a `RawGameController` to it, a list of unnamed
