@@ -41,6 +41,7 @@ public sealed partial class MainWindow : Window
     private static readonly TimeSpan RevealFade = TimeSpan.FromMilliseconds(160);
 
     private readonly NavigationService _navigation;
+    private readonly Granary.Core.Issues.IssueReporting _issues;
     private readonly IUiDispatcher _dispatcher;
     private readonly PlaybackStops _stops;
     private readonly Granary.Core.WatchParty.WatchPartySession _room;
@@ -66,7 +67,8 @@ public sealed partial class MainWindow : Window
         Granary.Core.Theme.ServerAccent brand, Granary.Core.ViewModels.Admin.ServerActivityViewModel activity,
         Granary.Core.Downloads.DownloadsFeature downloads, Granary.Core.ViewModels.Downloads.DownloadActivity downloadActivity,
         Granary.Core.ViewModels.Downloads.DownloadNotices downloadNotices, IUiDispatcher dispatcher,
-        Granary.Core.ViewModels.RemoteIndicatorViewModel remote, Granary.Core.Remote.RemoteReceiver receiver, PluginApps apps)
+        Granary.Core.ViewModels.RemoteIndicatorViewModel remote, Granary.Core.Remote.RemoteReceiver receiver,
+        Granary.Core.Issues.IssueReporting issues, PluginApps apps)
     {
         Layout = layout;
         Activity = activity;
@@ -76,6 +78,7 @@ public sealed partial class MainWindow : Window
         Trailers = trailers;
         Updates = updates;
         _navigation = navigation;
+        _issues = issues;
         _dispatcher = dispatcher;
         _stops = stops;
         _room = room;
@@ -142,6 +145,7 @@ public sealed partial class MainWindow : Window
             }
         };
         Sidebar.Libraries.CollectionChanged += (_, _) => ShowLibraries();
+        _issues.Changed += (_, _) => _dispatcher.Post(ShowSections);
         Sections.PropertyChanged += (_, _) => ShowSections();
         Layout.PropertyChanged += (_, e) =>
         {
@@ -619,6 +623,7 @@ public sealed partial class MainWindow : Window
         nameof(AppRoute.Requests) => Requests.IsEnabled,
         nameof(AppRoute.WatchParty) => WatchParty.IsAvailable,
         nameof(AppRoute.Notifications) => Notifications.IsAvailable,
+        nameof(AppRoute.Issues) => _issues.Status?.CanReport == true,
         nameof(AppRoute.Downloads) => Downloads.IsOffered,
         _ => true,
     };
@@ -659,7 +664,7 @@ public sealed partial class MainWindow : Window
         try
         {
             await Task.WhenAll(Notifications.RefreshAsync(), Requests.RefreshAsync(), WatchParty.RefreshAsync(), Apps.RefreshAsync(),
-                RefreshDownloadsAsync());
+                RefreshDownloadsAsync(), _issues.GetAsync());
         }
         catch (Exception ex)
         {
@@ -702,7 +707,7 @@ public sealed partial class MainWindow : Window
         // is its way out.
         _showsPageBack = _navigation.CanGoBack && route is not (null or AppRoute.Player or AppRoute.Settings or AppRoute.Admin or AppRoute.Home
             or AppRoute.Search or AppRoute.Library or AppRoute.List or AppRoute.Collections or AppRoute.ForYou or AppRoute.Calendar
-            or AppRoute.Notifications or AppRoute.Requests or AppRoute.WatchParty or AppRoute.WatchPartyRoom or AppRoute.Downloads
+            or AppRoute.Notifications or AppRoute.Issues or AppRoute.Requests or AppRoute.WatchParty or AppRoute.WatchPartyRoom or AppRoute.Downloads
             or AppRoute.PluginApp);
         // Clear of the page's heading, which starts 48 px in: just right of the pane, a little further beside the rail, and
         // near the window's edge where there is no sidebar (signing in).
@@ -855,7 +860,7 @@ public sealed partial class MainWindow : Window
                 break;
             case string tag when Enum.TryParse<AppRoute>(tag, out var route)
                 && route is AppRoute.Home or AppRoute.Search or AppRoute.Collections or AppRoute.ForYou or AppRoute.Calendar or AppRoute.Notifications
-                    or AppRoute.Requests or AppRoute.WatchParty or AppRoute.Downloads:
+                    or AppRoute.Issues or AppRoute.Requests or AppRoute.WatchParty or AppRoute.Downloads:
                 _navigation.ShowSection(route);
                 break;
             // Settings and Admin open over the page they were opened from, and go back to it.

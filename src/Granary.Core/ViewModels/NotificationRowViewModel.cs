@@ -42,10 +42,12 @@ public sealed partial class NotificationRowViewModel : ObservableObject
 
     public Uri? PosterUrl { get; }
 
-    /// <summary>The catalog item the entry opens; null when it has none (a request not in a library yet).</summary>
+    /// <summary>The catalog item or the viewer's own report id. A notice without its report id opens the list.</summary>
     public string? Opens { get; }
 
-    public bool CanOpen => Opens is not null;
+    public bool OpensIssue { get; init; }
+
+    public bool CanOpen => Opens is not null || OpensIssue;
 
     /// <summary>Takes this row.</summary>
     public ICommand OpenCommand { get; }

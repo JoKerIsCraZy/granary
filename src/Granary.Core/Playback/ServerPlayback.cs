@@ -205,7 +205,8 @@ public sealed partial class ServerPlayback : IServerPlayback
     public string? SessionId => _stopping ? null : _progress?.SessionId;
 
     // Only the stream that reached its first frame. During a change the new session and file can already be known
-    // while the player still shows the previous stream's time.
+    // while the player still shows the previous stream's time. None while the account is unknown: the report names the
+    // viewer's session, and a profile id alone can belong to another account.
     public PlaybackReportSource? ReportSource
     {
         get

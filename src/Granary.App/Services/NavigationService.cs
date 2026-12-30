@@ -34,6 +34,7 @@ public sealed class NavigationService : INavigationService
         [AppRoute.RecommendationSection] = typeof(RecommendationSectionPage),
         [AppRoute.Calendar] = typeof(CalendarPage),
         [AppRoute.Notifications] = typeof(NotificationsPage),
+        [AppRoute.Issues] = typeof(IssuesPage),
         [AppRoute.Requests] = typeof(RequestsPage),
         [AppRoute.Title] = typeof(TitlePage),
         [AppRoute.RequestTitles] = typeof(RequestTitlesPage),
@@ -57,6 +58,8 @@ public sealed class NavigationService : INavigationService
     private int _sectionDepth;
 
     public AppRoute? Current { get; private set; }
+
+    public long PlayerStarts { get; private set; }
 
     /// <summary>The parameter the current page was opened with.</summary>
     public object? CurrentParameter { get; private set; }
@@ -92,6 +95,7 @@ public sealed class NavigationService : INavigationService
     {
         if (route == AppRoute.Player)
         {
+            PlayerStarts++;
             _player?.Play(parameter);
             return;
         }

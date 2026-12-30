@@ -189,7 +189,7 @@ public sealed class WatchApiTests
         Assert.Equal(40000000000, version.FileSize);
         Assert.Equal((1, "de"), (version.EffectiveAudioTrackIndex, version.EffectiveAudioLanguage));
         Assert.Equal(("extended", "Extended Cut"), (version.EditionKey, version.EditionRaw));
-        Assert.Equal(("multi_part", "g1", 0, 2), (version.PresentationKind, version.PresentationGroupKey, version.PresentationPartIndex, version.PresentationPartTotal));
+        Assert.Equal(("split_episode", "g1", 0, 2), (version.PresentationKind, version.PresentationGroupKey, version.PresentationPartIndex, version.PresentationPartTotal));
         Assert.True(version.IsMultiPart);
         Assert.True(version.TrickplayAvailable);
         Assert.Equal(["recap", "intro", "intro"], version.MarkerSegments.Select(m => m.Kind));

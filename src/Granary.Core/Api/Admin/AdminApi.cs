@@ -6,6 +6,11 @@ namespace Granary.Core.Api.Admin;
 /// </summary>
 public sealed class AdminApi(SiloHttp http)
 {
+    internal Task<InsightLogPage> FfmpegAsync(AdminActor actor, string id, CancellationToken token) =>
+        http.GetAsAccountProfileAsync(actor.Server, "api/v2/admin/logs/app" + new Catalog.QueryBuilder()
+            .Add("playback_session_id", id).Add("component", "ffmpeg").Add("limit", 12), actor.AccountId, actor.ProfileId,
+            AdminJsonContext.Default.InsightLogPage, token);
+
     public Task<AdminDashboardStats> GetStatsAsync(Uri server, CancellationToken cancellationToken = default) =>
         http.GetAsync(server, "api/v2/admin/stats", SiloAuth.Profile, AdminJsonContext.Default.AdminDashboardStats, cancellationToken);
 

@@ -34,11 +34,11 @@ public sealed partial class ItemDetailViewModel
     public partial bool CanDeleteDownload { get; private set; }
 
     /// <summary>
-    /// The page's own items of the ⋯ menu are there: the watchlist and collections, or a Download item. The hero shows ⋯ also
+    /// The page's own items of the ⋯ menu are there: Shuffle, the watchlist, collections or Download. The hero shows ⋯ also
     /// for Start a Watch Party alone (<c>StartPartyViewModel.IsOffered</c>), which depends on the server's rooms and this
     /// profile's room, which only the party's view model follows.
     /// </summary>
-    public bool ShowsMoreMenu => CanFavorite || ShowsDownload;
+    public bool ShowsMoreMenu => CanFavorite || ShowsDownload || Shuffle.IsAvailable;
 
     /// <summary>The page shows: its Download items follow the downloads and what the server offers until <see cref="StopFollowingDownloads"/>.</summary>
     public void FollowDownloads()

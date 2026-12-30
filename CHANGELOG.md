@@ -10,12 +10,25 @@ release's section is what its update says it changes (docs/release.md).
 
 - **Apps:** when your Silo server has plugins with pages of their own, such as Movie Night, the sidebar lists them under
   Apps, as Silo's web does. A page opens right in Granary.
+- **Admin → Insights** opens with live streams and subtitle jobs. Explore playback, problems, titles, libraries,
+  viewers, devices, bandwidth and AI usage by time range, with details for individual viewers, titles and problem sessions.
+  Switch between stream cards and a sortable table, inspect a chart, follow a title back to its viewers or pin
+  a report to the dashboard. Library coverage uses a 0–100% scale. Problem reports follow the selected time zone.
 - **Auto read-ahead** in Settings → Playback → This PC sizes the buffer for the stream and your connection.
   The default is still 384 MB. Your mpv.conf takes precedence.
 - **Playback Info** explains why your server is transcoding when the plan gives a clear reason. Choose Copy to preview
   a technical summary without titles, addresses, file paths or personal identifiers, then Copy to put it on the clipboard.
 - **Report an issue** from the player's settings while streaming a movie or episode. The report includes the version
   playing and the time you opened the form, so the admins can find the problem.
+- **Shuffle** plays movies and episodes from a library, series, season or collection. Pick Another changes what
+  plays next. Stop shuffling takes you back to the page you started from.
+- **AI subtitles** in the player's subtitle menu, where your Silo server offers them. Translate a subtitle or generate
+  one from audio in the spoken language or another language. Keep watching while Silo works, then the new subtitle
+  shows on the video.
+- **Admin → Requests** lets you review requests for films and series, approve them, decline with a reason,
+  or retry a failed delivery. Open a request to see its history and delivery targets.
+- **Issues** lets you follow problems you reported, reply to an administrator, mark a fix or reopen a report.
+  Administrators can search the queue, reply to one reporter or everyone and resolve or dismiss an issue.
 
 ### Changed
 

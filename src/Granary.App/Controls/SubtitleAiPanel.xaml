@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The web's SubtitleTranslateModal, with Android's job progress and Cancel. -->
+<UserControl
+    x:Class="Granary.App.Controls.SubtitleAiPanel"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:t="using:Granary.Core.Texts"
+    xmlns:controls="using:Granary.App.Controls"
+    RequestedTheme="Dark">
+
+    <UserControl.Resources>
+        <SolidColorBrush x:Key="ComboBoxBackground" Color="#FF262626" />
+        <SolidColorBrush x:Key="ComboBoxBackgroundFocused" Color="#FF262626" />
+        <SolidColorBrush x:Key="ComboBoxBackgroundPointerOver" Color="#FF2E2E2E" />
+        <SolidColorBrush x:Key="ComboBoxBorderBrush" Color="Transparent" />
+        <SolidColorBrush x:Key="ComboBoxBorderBrushFocused" Color="#B3FFFFFF" />
+        <SolidColorBrush x:Key="ComboBoxDropDownBackground" Color="#FF1C1C1C" />
+
+        <Style x:Key="ActionStyle" TargetType="Button" BasedOn="{StaticResource SiloPlayerPanelButtonStyle}">
+            <Setter Property="Padding" Value="12,6" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="CornerRadius" Value="4" />
+            <Setter Property="Background" Value="#1AFFFFFF" />
+            <Setter Property="Foreground" Value="White" />
+        </Style>
+        <Style x:Key="LabelStyle" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="{StaticResource SiloFontMedium}" />
+            <Setter Property="FontWeight" Value="Medium" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Foreground" Value="#99FFFFFF" />
+        </Style>
+        <Style x:Key="PickerStyle" TargetType="ComboBox">
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="CornerRadius" Value="4" />
+        </Style>
+
+        <!-- Equal-width segments with one selected, navigable as one radio group. -->
+        <Style x:Key="ModeStyle" TargetType="RadioButton">
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="MinWidth" Value="0" />
+            <Setter Property="MinHeight" Value="28" />
+            <Setter Property="UseSystemFocusVisuals" Value="True" />
+            <Setter Property="FontFamily" Value="{StaticResource SiloFontMedium}" />
+            <Setter Property="FontWeight" Value="Medium" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Grid Background="Transparent" CornerRadius="4">
+                            <VisualStateManager.VisualStateGroups>
+                                <VisualStateGroup x:Name="CommonStates">
+                                    <VisualState x:Name="Normal" />
+                                    <VisualState x:Name="PointerOver">
+                                        <VisualState.Setters>
+                                            <Setter Target="Hover.Opacity" Value="1" />
+                                        </VisualState.Setters>
+                                    </VisualState>
+                                    <VisualState x:Name="Pressed" />
+                                </VisualStateGroup>
+                                <VisualStateGroup x:Name="CheckStates">
+                                    <VisualState x:Name="Unchecked" />
+                                    <VisualState x:Name="Checked">
+                                        <VisualState.Setters>
+                                            <Setter Target="Chosen.Opacity" Value="1" />
+                                            <Setter Target="Label.Foreground" Value="White" />
+                                        </VisualState.Setters>
+                                    </VisualState>
+                                </VisualStateGroup>
+                            </VisualStateManager.VisualStateGroups>
+                            <Border x:Name="Hover" Background="#0DFFFFFF" Opacity="0" />
+                            <Border x:Name="Chosen" Background="#26FFFFFF" Opacity="0" />
+                            <ContentPresenter x:Name="Label" Content="{TemplateBinding Content}" Foreground="#99FFFFFF"
+                                              HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid Background="#CC000000" Tapped="OnBackdropTapped" KeyDown="OnPanelKeyDown">
+        <Border MaxWidth="440" Margin="16" VerticalAlignment="Center" CornerRadius="8" Background="#FF171717"
+                Tapped="OnCardTapped" TabFocusNavigation="Cycle" AutomationProperties.Name="{x:Bind ViewModel.Title, Mode=OneWay}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <Grid Padding="16,10,10,10" BorderBrush="#1AFFFFFF" BorderThickness="0,0,0,1">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="{x:Bind ViewModel.Title, Mode=OneWay}" VerticalAlignment="Center"
+                               FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" FontSize="14"
+                               TextWrapping="Wrap" AutomationProperties.HeadingLevel="Level1" />
+                    <Button Grid.Column="1" x:Name="CloseButton" Width="28" Height="28" Style="{StaticResource SiloPlayerIconButtonStyle}"
+                            CornerRadius="4" controls:Pill.IsEnabled="False" Foreground="#99FFFFFF" Command="{x:Bind ViewModel.CloseCommand, Mode=OneWay}"
+                            AutomationProperties.Name="{x:Bind t:AppText.Get('web.subtitles.closeDialog')}"
+                            ToolTipService.ToolTip="{x:Bind t:AppText.Get('granary.player.closeTooltip')}">
+                        <FontIcon Glyph="&#xE711;" FontSize="12" />
+                    </Button>
+                </Grid>
+                <ScrollViewer Grid.Row="1" IsTabStop="False" VerticalScrollBarVisibility="Auto">
+                    <StackPanel Padding="16" Spacing="12">
+                        <StackPanel Spacing="12" Visibility="{x:Bind Hides(ViewModel.IsBusy), Mode=OneWay}">
+                            <Grid Padding="4" Background="#FF262626" CornerRadius="4" ColumnSpacing="4"
+                                  Visibility="{x:Bind ViewModel.HasModes, Mode=OneWay}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <RadioButton Style="{StaticResource ModeStyle}" GroupName="SubtitleSource" Checked="OnFromSubtitles"
+                                             IsChecked="{x:Bind Not(ViewModel.FromAudio), Mode=OneWay}"
+                                             Content="{x:Bind t:AppText.Get('web.subtitles.translate.fromSubtitles')}" />
+                                <RadioButton Grid.Column="1" Style="{StaticResource ModeStyle}" GroupName="SubtitleSource" Checked="OnFromAudio"
+                                             IsChecked="{x:Bind ViewModel.FromAudio, Mode=OneWay}"
+                                             Content="{x:Bind t:AppText.Get('web.subtitles.translate.fromAudio')}" />
+                            </Grid>
+                            <StackPanel Spacing="4">
+                                <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Bind ViewModel.SourceLabel, Mode=OneWay}" />
+                                <ComboBox x:Name="SourcePicker" Style="{StaticResource PickerStyle}" ItemsSource="{x:Bind ViewModel.Sources, Mode=OneWay}"
+                                          SelectedItem="{x:Bind ViewModel.Source, Mode=TwoWay}" AutomationProperties.Name="{x:Bind ViewModel.SourceLabel, Mode=OneWay}" />
+                            </StackPanel>
+                            <StackPanel Spacing="4" Visibility="{x:Bind ViewModel.ShowsTarget, Mode=OneWay}">
+                                <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Bind ViewModel.TargetLabel, Mode=OneWay}" />
+                                <ComboBox Style="{StaticResource PickerStyle}" ItemsSource="{x:Bind ViewModel.Languages, Mode=OneWay}"
+                                          SelectedItem="{x:Bind ViewModel.Target, Mode=TwoWay}" AutomationProperties.Name="{x:Bind ViewModel.TargetLabel, Mode=OneWay}" />
+                            </StackPanel>
+                            <TextBlock Text="{x:Bind t:AppText.Get('web.subtitles.translate.spokenLanguageOnly')}" FontSize="12" Foreground="#99FFFFFF"
+                                       TextWrapping="Wrap" Visibility="{x:Bind Hides(ViewModel.ShowsTarget), Mode=OneWay}" />
+                            <TextBlock Text="{x:Bind ViewModel.QuotaText, Mode=OneWay}" TextWrapping="Wrap" FontSize="11"
+                                       Foreground="{x:Bind QuotaBrush(ViewModel.QuotaExhausted), Mode=OneWay}" AutomationProperties.LiveSetting="Polite"
+                                       Visibility="{x:Bind Shows(ViewModel.QuotaText), Mode=OneWay}" />
+                        </StackPanel>
+                        <ProgressBar Maximum="100" Value="{x:Bind ViewModel.Progress, Mode=OneWay}" Foreground="White" Background="#26FFFFFF"
+                                     IsIndeterminate="{x:Bind ViewModel.IsStarting, Mode=OneWay}" Visibility="{x:Bind ViewModel.IsBusy, Mode=OneWay}"
+                                     AutomationProperties.Name="{x:Bind ViewModel.Title, Mode=OneWay}" />
+                        <TextBlock Text="{x:Bind ViewModel.StatusText, Mode=OneWay}" FontSize="12" Foreground="#B3FFFFFF" TextWrapping="Wrap"
+                                   Visibility="{x:Bind Shows(ViewModel.StatusText), Mode=OneWay}" AutomationProperties.LiveSetting="Polite" />
+                        <Border Padding="12,8" CornerRadius="4" Background="#667F1D1D" Visibility="{x:Bind Shows(ViewModel.Error), Mode=OneWay}">
+                            <TextBlock Text="{x:Bind ViewModel.Error, Mode=OneWay}" FontSize="12" Foreground="#FFFCA5A5" TextWrapping="Wrap"
+                                       AutomationProperties.LiveSetting="Assertive" />
+                        </Border>
+                        <Button HorizontalAlignment="Right" Style="{StaticResource ActionStyle}" Content="{x:Bind t:AppText.Get('granary.player.aiSubtitles.discard')}"
+                                Command="{x:Bind ViewModel.DiscardHeldCommand, Mode=OneWay}" Visibility="{x:Bind ViewModel.HasHeldRequest, Mode=OneWay}" />
+                        <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right" Visibility="{x:Bind Hides(ViewModel.IsBusy), Mode=OneWay}">
+                            <Button Style="{StaticResource ActionStyle}" Background="Transparent" Foreground="#99FFFFFF" Content="{x:Bind t:AppText.Get('common.cancel')}"
+                                    Command="{x:Bind ViewModel.CloseCommand, Mode=OneWay}" />
+                            <Button Style="{StaticResource ActionStyle}" Content="{x:Bind ViewModel.SubmitLabel, Mode=OneWay}"
+                                    Command="{x:Bind ViewModel.SubmitCommand, Mode=OneWay}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right" Visibility="{x:Bind ViewModel.IsBusy, Mode=OneWay}">
+                            <Button Style="{StaticResource ActionStyle}" Content="{x:Bind t:AppText.Get('common.cancel')}"
+                                    Command="{x:Bind ViewModel.CancelJobCommand, Mode=OneWay}" />
+                            <Button Style="{StaticResource ActionStyle}" Content="{x:Bind t:AppText.Get('common.retry')}"
+                                    Visibility="{x:Bind ViewModel.CanResumePolling, Mode=OneWay}" Command="{x:Bind ViewModel.ResumePollingCommand, Mode=OneWay}" />
+                            <Button Style="{StaticResource ActionStyle}" Content="{x:Bind t:AppText.Get('web.subtitles.closeDialog')}"
+                                    Command="{x:Bind ViewModel.CloseCommand, Mode=OneWay}" />
+                        </StackPanel>
+                        <TextBlock Text="{x:Bind ViewModel.Note, Mode=OneWay}" TextWrapping="Wrap" Foreground="#80FFFFFF" FontSize="11"
+                                   Visibility="{x:Bind Hides(ViewModel.IsBusy), Mode=OneWay}" />
+                    </StackPanel>
+                </ScrollViewer>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

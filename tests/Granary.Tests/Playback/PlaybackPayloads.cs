@@ -147,7 +147,7 @@ internal static class PlaybackPayloads
               "added_at": "2026-02-03T04:05:06.000Z",
               "edition_key": "extended",
               "edition_raw": "Extended Cut",
-              "presentation_kind": "multi_part",
+              "presentation_kind": "split_episode",
               "presentation_group_key": "g1",
               "presentation_part_total": 2,
               "effective_audio_track_index": 1,
@@ -195,7 +195,7 @@ internal static class PlaybackPayloads
             {
               "variant_id": "extended",
               "edition_key": "extended",
-              "presentation_kind": "multi_part",
+              "presentation_kind": "split_episode",
               "part_count": 2,
               "total_duration_seconds": 3000,
               "default_file_id": "7",

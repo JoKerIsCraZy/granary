@@ -252,6 +252,43 @@ public sealed class PlayerReportTests : IDisposable
     }
 
     [Fact]
+    public async Task AnOpenDialog_FollowsARefusalThatIsNewerThanItsOwnRead()
+    {
+        var gate = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        _fixture.Silo.On(HttpMethod.Get, IssuesApi.StatusPath, Ok(Available), After(gate.Task, Ok(WithTracker)));
+        await PlayAsync();
+        Assert.True(_dialog.Open());
+
+        _reporting.TurnedOff(IssueReporter.Of(_fixture.SessionManager)!);
+        gate.SetResult();
+        await _dialog.Opening;
+
+        Assert.False(_reporting.Status!.CanReport);
+        Assert.False(_dialog.IsOffered);
+        Assert.True(_dialog.IsDone);
+        Assert.DoesNotContain("issue tracker", _dialog.Intro, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task AnOpenDialog_ShowsItsOwnAnswer_NotAnOlderOne_WhileANewerReadIsOnItsWay()
+    {
+        var own = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var newer = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        _fixture.Silo.On(HttpMethod.Get, IssuesApi.StatusPath, Ok(Available), After(own.Task, Ok(WithTracker)), After(newer.Task, Ok(WithTracker)));
+        await PlayAsync();
+        Assert.True(_dialog.Open());
+        var later = _reporting.ReadAsync(TestContext.Current.CancellationToken);
+
+        own.SetResult();
+        await _dialog.Opening;
+
+        // Before the dialog opened, reports did not go to a tracker.
+        Assert.Contains("issue tracker", _dialog.Intro, StringComparison.Ordinal);
+        newer.SetResult();
+        Assert.True((await later).SharedWithTracker);
+    }
+
+    [Fact]
     public async Task ADirectSource_AnUnsupportedTitle_AndAStreamStillLoading_DoNotAskForReports()
     {
         await _player.StartAsync(PlayRequest.Direct("https://example.test/movie"));

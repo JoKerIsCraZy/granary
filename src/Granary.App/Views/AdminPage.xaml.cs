@@ -19,10 +19,15 @@ namespace Granary.App.Views;
 /// </summary>
 public sealed partial class AdminPage : Page, IDockSpace, IPadSections
 {
+    private AdminRequestsView? _requests;
     private AdminDashboardView? _dashboard;
     private AdminActivityView? _activity;
+    private AdminInsightsView? _insights;
+    private AdminIssuesView? _issues;
     private AdminUsersView? _users;
     private AdminUserDetailView? _detail;
+    private int _navigation;
+    private string? _requestedAccount;
     // The Users tab to show next: its own, or Invitations or Invite Codes when Open asked for one. A pick in the sidebar opens
     // the Users tab, as the web's link.
     private string _usersTabNext = AdminPages.Users;
@@ -30,8 +35,11 @@ public sealed partial class AdminPage : Page, IDockSpace, IPadSections
     public AdminPage()
     {
         Sidebar = App.Services.GetRequiredService<AdminSidebarViewModel>();
+        Issues = App.Services.GetRequiredService<AdminIssuesViewModel>();
         InitializeComponent();
     }
+
+    public AdminIssuesViewModel Issues { get; }
 
     /// <summary>The build and the live count at the sidebar's foot and beside Activity.</summary>
     public AdminSidebarViewModel Sidebar { get; }
@@ -43,11 +51,23 @@ public sealed partial class AdminPage : Page, IDockSpace, IPadSections
 
     public string BuildHeading => AppText.Upper(AppText.Get("web.admin.shell.sidebar.build.heading"));
 
-    protected override void OnNavigatedTo(NavigationEventArgs e)
+    protected override async void OnNavigatedTo(NavigationEventArgs e)
     {
         base.OnNavigatedTo(e);
         // Back from a title opened on Activity lands on Activity again, not on the page the area first opened with.
-        Open(e.NavigationMode == NavigationMode.Back ? Sidebar.LastPage : e.Parameter as string ?? AdminPages.Dashboard);
+        string page = e.NavigationMode == NavigationMode.Back ? Sidebar.LastPage : e.Parameter as string ?? AdminPages.Dashboard;
+        Open(page);
+        if (page != AdminPages.Issues)
+        {
+            try
+            {
+                await Issues.OpenMenuAsync();
+            }
+            catch (Exception ex)
+            {
+                App.Services.GetRequiredService<ILogger<AdminPage>>().LogError("The issue count could not be shown: {Failure}", ex.GetType().Name);
+            }
+        }
     }
 
     // A page left is not shown again (Back makes a new one): its views stop, and every binding lets go of the shared sidebar.
@@ -55,8 +75,10 @@ public sealed partial class AdminPage : Page, IDockSpace, IPadSections
     {
         base.OnNavigatedFrom(e);
         DeactivateAll();
+        Issues.Close();
         _dashboard?.Release();
         _activity?.Release();
+        _insights?.Release();
         _users?.Release();
         _detail?.Release();
         Bindings.StopTracking();
@@ -111,8 +133,40 @@ public sealed partial class AdminPage : Page, IDockSpace, IPadSections
                     Show(_activity);
                     await _activity.ActivateAsync();
                     break;
+                case AdminPages.Insights:
+                    if (_insights is null)
+                    {
+                        _insights = new AdminInsightsView();
+                        _insights.DashboardRequested += (_, _) => Open(AdminPages.Dashboard);
+                        _insights.UserRequested += (_, id) =>
+                        {
+                            _requestedAccount = id;
+                            Open(AdminPages.Users);
+                        };
+                    }
+                    Show(_insights);
+                    await _insights.ActivateAsync();
+                    break;
+                case AdminPages.Issues:
+                    _issues = new AdminIssuesView(Issues, () => PageScroller.ChangeView(null, 0, null, disableAnimation: true));
+                    Show(_issues);
+                    await Issues.EnterQueueAsync();
+                    break;
                 case AdminPages.Users:
+                    var requested = _requestedAccount;
+                    _requestedAccount = null;
+                    int visit = _navigation;
                     await ShowUsersAsync();
+                    if (visit == _navigation && requested is not null && _users is { } users && ReferenceEquals(PageHost.Content, users)
+                        && users.ViewModel.Actor is not null && users.Tab == AdminPages.Users)
+                    {
+                        OpenUser(users, requested);
+                    }
+                    break;
+                case AdminPages.Requests:
+                    _requests = new AdminRequestsView();
+                    Show(_requests);
+                    await _requests.ActivateAsync();
                     break;
                 default:
                     _dashboard ??= CreateDashboard();
@@ -138,8 +192,14 @@ public sealed partial class AdminPage : Page, IDockSpace, IPadSections
 
     private void DeactivateAll()
     {
+        _navigation++;
+        _requests?.Deactivate();
+        _requests = null;
         _dashboard?.Deactivate();
         _activity?.Deactivate();
+        _insights?.Deactivate();
+        _issues?.Release();
+        _issues = null;
         _users?.Deactivate();
         CloseDetail();
     }
@@ -182,7 +242,14 @@ public sealed partial class AdminPage : Page, IDockSpace, IPadSections
         var users = new AdminUsersView();
         users.UserRequested += (_, id) => OpenUser(users, id);
         // Back into the area returns to the tab last shown.
-        users.TabChanged += (_, page) => Sidebar.LastPage = page;
+        users.TabChanged += (_, page) =>
+        {
+            if (page != AdminPages.Users)
+            {
+                _navigation++;
+            }
+            Sidebar.LastPage = page;
+        };
         return users;
     }
 
@@ -191,6 +258,7 @@ public sealed partial class AdminPage : Page, IDockSpace, IPadSections
     {
         try
         {
+            _navigation++;
             users.Deactivate();
             CloseDetail();
             var detail = _detail = new AdminUserDetailView();
