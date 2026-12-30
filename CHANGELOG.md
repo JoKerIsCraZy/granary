@@ -9,7 +9,7 @@ release's section is what its update says it changes (docs/release.md).
 ### Added
 
 - **Apps:** when your Silo server has plugins with pages of their own, such as Movie Night, the sidebar lists them under
-  Apps, as Silo's web does. A page opens right in Granary.
+  Apps, as Silo's web does. A page opens right in Granary, and a title started from it plays in Granary's player.
 - **Admin → Insights** opens with live streams and subtitle jobs. Explore playback, problems, titles, libraries,
   viewers, devices, bandwidth and AI usage by time range, with details for individual viewers, titles and problem sessions.
   Switch between stream cards and a sortable table, inspect a chart, follow a title back to its viewers or pin

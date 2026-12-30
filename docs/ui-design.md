@@ -327,7 +327,8 @@ View models build `MediaCard`s with the texts already worded; the controls only 
   squeezing while the pane moved and the new one sliding in after it.
 - A plugin's page (`PluginAppPage`), from the sidebar's Apps: the page alone, from the sidebar to the window's edges, as the
   web hands it the whole tab. A 40 px ring in the middle until it shows; one that does not open says "Unable to open the
-  plugin. Please try again." in muted text there, over Retry. Its links to other sites open in the browser. Back (Alt+Left, the
+  plugin. Please try again." in muted text there, over Retry. Its links to other sites open in the browser; its links
+  to Silo's web player, such as Movie Night's Start movie, play in Granary's player over the page. Back (Alt+Left, the
   mouse's back button) goes back within the plugin first, then Home; Esc leaves it as any page of the sidebar.
 - Downloads (`DownloadsPage`, Granary's own after the list pages, since the web has no such page; the apps' words): the
   active profile's downloads on this PC. The padding of the list pages (48, 32, 48, 48); "Downloads" in the display style

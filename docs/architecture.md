@@ -1457,6 +1457,12 @@ means them for browsers (silo-server `docs/architecture/plugin-content.md`): her
   is http or https, also from a new window; what the page tries by itself is dropped. A new window to a plugin's page
   opens in place. So a plugin that signs in through another site does that in the browser, not here. Frames inside the
   page load as in any browser.
+- **Titles.** A link the viewer clicked to the web's player on the same server (`/watch/{id}`, the web's
+  `pages/WatchRoute.tsx`) plays in Granary's player instead (`PluginWebPolicy.PlayOf`, `PluginAppViewModel.Play`), also from
+  a new window or a redirect. As on the web, `t` starts at that second, else `restart=1` from the start, else the title
+  resumes, and `fileId` names the version; `libraryId` and `line` are not read. Links with `room_id` or `shuffle` open in
+  the browser. The page stays open under the player and is there again after it. A title plays only while the page shows
+  and the sign-in it was launched for still acts; what the page starts without a click is dropped.
 - **Settings.** Developer tools, host objects, browser accelerator keys, the status bar, autofill, password saving and
   WebView2's own error page are off; every permission is refused; external URI schemes and basic authentication are
   cancelled. Script dialogs, context menus and downloads stay as in a browser: they belong to the plugin.

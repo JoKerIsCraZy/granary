@@ -2,6 +2,7 @@ using System.Diagnostics;
 using Granary.App.Services;
 using Granary.Core;
 using Granary.Core.Abstractions;
+using Granary.Core.Playback;
 using Granary.Core.Plugins;
 using Granary.Core.ViewModels;
 using Microsoft.Extensions.DependencyInjection;
@@ -144,7 +145,8 @@ public sealed partial class PluginAppPage
     }
 
     // On the plugins' pages the page goes where it likes. A link the viewer clicked that leads elsewhere opens in the
-    // browser, as does the page it redirects to; what the page tries by itself is dropped.
+    // browser, as does the page it redirects to, or plays in Granary's player when it is the web's player it leads to; what
+    // the page tries by itself is dropped.
     private void OnNavigationStarting(CoreWebView2 sender, CoreWebView2NavigationStartingEventArgs args)
     {
         if (_server is not { } server || PluginWebPolicy.AllowsNavigation(server, args.Uri))
@@ -177,7 +179,8 @@ public sealed partial class PluginAppPage
         ViewModel.PageShown();
     }
 
-    // Granary has one window for the plugin: a page of its own opens in place, any other in the browser.
+    // Granary has one window for the plugin: a page of its own opens in place, a title in the player, any other page in the
+    // browser.
     private void OnNewWindowRequested(CoreWebView2 sender, CoreWebView2NewWindowRequestedEventArgs args)
     {
         args.Handled = true;
@@ -231,8 +234,27 @@ public sealed partial class PluginAppPage
 
     private void OnBasicAuthenticationRequested(CoreWebView2 sender, CoreWebView2BasicAuthenticationRequestedEventArgs args) => args.Cancel = true;
 
+    // Once the browser's own event has returned: the player hides the page, and the browser with it. The second click of a
+    // double click asks again, when the title already plays.
+    private void Play(PlayRequest title)
+    {
+        var core = _core;
+        DispatcherQueue.TryEnqueue(() =>
+        {
+            if (core is not null && ReferenceEquals(_core, core) && !App.Services.GetRequiredService<MainWindow>().IsPlayerFull)
+            {
+                ViewModel.Play(title);
+            }
+        });
+    }
+
     private async void LeaveTo(string? url, bool isAsked)
     {
+        if (isAsked && _server is { } server && PluginWebPolicy.PlayOf(server, url) is { } title)
+        {
+            Play(title);
+            return;
+        }
         if (!isAsked || PluginWebPolicy.BrowserTarget(url) is not { } target)
         {
             _logger.LogInformation("A plugin's page was kept from leaving its server");

@@ -1,8 +1,10 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Granary.Core.Abstractions;
 using Granary.Core.Api;
 using Granary.Core.Api.Plugins;
 using Granary.Core.Auth;
+using Granary.Core.Playback;
 using Granary.Core.Plugins;
 using Granary.Core.Texts;
 using Microsoft.Extensions.Logging;
@@ -39,11 +41,13 @@ public sealed record PluginPageCookie(string Name, string Value, string Domain, 
 /// opens; an answer that comes once another profile acts opens nothing. Silo's apps show no plugin pages: here Granary goes
 /// further than they do.
 /// </summary>
-public sealed partial class PluginAppViewModel(ISessionManager session, PluginApps apps, PluginsApi plugins, ILogger<PluginAppViewModel> logger)
-    : ObservableObject
+public sealed partial class PluginAppViewModel(ISessionManager session, PluginApps apps, PluginsApi plugins, INavigationService navigation,
+    ILogger<PluginAppViewModel> logger) : ObservableObject
 {
     private string? _key;
     private int _generation;
+    // The sign-in the page was launched for.
+    private (string ServerId, string ProfileId)? _launchedFor;
 
     /// <summary>The page may open now: the browser gets the cookie, then goes to the address.</summary>
     public event EventHandler<PluginPage>? Opened;
@@ -112,6 +116,22 @@ public sealed partial class PluginAppViewModel(ISessionManager session, PluginAp
         }
     }
 
+    /// <summary>
+    /// Plays a title the page asked the web's player for (<see cref="PluginWebPolicy.PlayOf"/>) in Granary's own, over the
+    /// page, which is there again after it. Only while the page shows and the sign-in it was launched for still acts.
+    /// </summary>
+    public void Play(PlayRequest title)
+    {
+        ArgumentNullException.ThrowIfNull(title);
+        if (State != PluginAppState.Open || session is not { State: SessionState.Ready, ActiveServer: { } server, ProfileId: { } profile }
+            || _launchedFor != (server.Id, profile))
+        {
+            logger.LogInformation("A plugin's title was not played: its page or its profile is gone");
+            return;
+        }
+        navigation.NavigateTo(AppRoute.Player, title);
+    }
+
     /// <summary>The page is left: a launch still on its way opens nothing.</summary>
     public void Close()
     {
@@ -143,6 +163,7 @@ public sealed partial class PluginAppViewModel(ISessionManager session, PluginAp
             logger.LogInformation("A plugin's page was not opened: another profile acts now");
             return null;
         }
+        _launchedFor = (server.Id, profile);
         return new PluginPage(server.BaseUri, address,
             new PluginPageCookie(launch.Name, launch.Value, PluginWebPolicy.CookieDomainOf(server.BaseUri), PluginWebPolicy.ContentPathOf(server.BaseUri),
                 launch.IsSecure));

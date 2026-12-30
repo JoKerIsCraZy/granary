@@ -1,6 +1,8 @@
 using System.Net;
+using Granary.Core.Abstractions;
 using Granary.Core.Api.Plugins;
 using Granary.Core.Auth;
+using Granary.Core.Playback;
 using Granary.Core.Plugins;
 using Granary.Core.ViewModels;
 using Granary.Tests.Fakes;
@@ -17,6 +19,7 @@ public sealed class PluginAppViewModelTests
     private readonly FakeSessionManager _session = new() { State = SessionState.Ready, ActiveServer = ScriptedSilo.Server, ProfileId = "7" };
     private readonly ManualTimeProvider _clock = new();
     private readonly LogSink _logs = new();
+    private readonly RecordingNavigation _navigation = new();
     private readonly PluginApps _apps;
     private readonly PluginAppViewModel _app;
     private readonly List<PluginPage> _opened = [];
@@ -25,7 +28,7 @@ public sealed class PluginAppViewModelTests
     {
         var api = new PluginsApi(_silo.Http);
         _apps = new PluginApps(_session, api, _clock, _logs.For<PluginApps>());
-        _app = new PluginAppViewModel(_session, _apps, api, _logs.For<PluginAppViewModel>());
+        _app = new PluginAppViewModel(_session, _apps, api, _navigation, _logs.For<PluginAppViewModel>());
         _app.Opened += (_, page) => _opened.Add(page);
         _silo.ActingProfile = () => _session.ProfileId;
         _silo.On(HttpMethod.Get, PluginPayloads.ListPath, ScriptedSilo.Json(HttpStatusCode.OK, PluginPayloads.MovieNight));
@@ -137,6 +140,48 @@ public sealed class PluginAppViewModelTests
 
         Assert.Equal(2, _opened.Count);
         Assert.Equal(2, Launches);
+    }
+
+    [Fact]
+    public async Task ATitleThePageStarts_PlaysInGranary_AndThePageStaysOpenUnderIt()
+    {
+        await _app.OpenAsync("3:home");
+        _app.PageShown();
+
+        _app.Play(PlayRequest.FromStart("movie-1"));
+
+        Assert.Equal((AppRoute.Player, PlayRequest.FromStart("movie-1")), Assert.Single(_navigation.Navigations));
+        Assert.Equal(PluginAppState.Open, _app.State);
+    }
+
+    [Fact]
+    public async Task ATitle_PlaysOnlyFromAPageThatShows()
+    {
+        await _app.OpenAsync("3:home");
+        _app.Play(PlayRequest.FromStart("movie-1"));
+        _app.PageShown();
+        _app.Close();
+        _app.Play(PlayRequest.FromStart("movie-1"));
+
+        Assert.Empty(_navigation.Navigations);
+    }
+
+    [Theory]
+    [InlineData("8", "nas")]
+    [InlineData("7", "other")]
+    public async Task ATitleAskedForOnceAnotherSignInActs_DoesNotPlay(string profile, string server)
+    {
+        await _app.OpenAsync("3:home");
+        _app.PageShown();
+
+        _session.ProfileId = profile;
+        if (server != "nas")
+        {
+            _session.ActiveServer = ScriptedSilo.Server with { Id = server };
+        }
+        _app.Play(PlayRequest.FromStart("movie-1"));
+
+        Assert.Empty(_navigation.Navigations);
     }
 
     // As the web: an answer for a profile that no longer acts opens nothing.

@@ -1,3 +1,4 @@
+using Granary.Core.Playback;
 using Granary.Core.Plugins;
 
 namespace Granary.Tests.Plugins;
@@ -57,6 +58,59 @@ public sealed class PluginWebPolicyTests
         Assert.True(PluginWebPolicy.AllowsNavigation(Root, "http://192.168.1.20:8080/api/v2/plugin-content/plugins/3/app"));
         Assert.False(PluginWebPolicy.AllowsNavigation(Root, "http://192.168.1.20/api/v2/plugin-content/plugins/3/app"));
     }
+
+    // As the web's player route (pages/WatchRoute.tsx) reads its address.
+    [Theory]
+    [InlineData("https://nas.example/silo/watch/movie-1", "movie-1")]
+    [InlineData("https://nas.example/silo/watch/movie-1/", "movie-1")]
+    [InlineData("https://NAS.example/silo/watch/movie-1?libraryId=2&line=90#top", "movie-1")]
+    [InlineData("https://nas.example/silo/watch/tmdb%3Amovie%3A1", "tmdb:movie:1")]
+    [InlineData("https://nas.example/silo/watch/movie-1?restart=0", "movie-1")]
+    [InlineData("https://nas.example/silo/watch/movie-1?restart=true&t=-5&fileId=x", "movie-1")]
+    [InlineData("https://nas.example/silo/watch/movie-1?t=1.5e3&t=20", "movie-1")]
+    public void ALinkToTheWebsPlayer_ResumesTheTitle(string url, string contentId) =>
+        Assert.Equal(PlayRequest.Resume(contentId), PluginWebPolicy.PlayOf(Server, url));
+
+    [Fact]
+    public void ALinkToTheWebsPlayer_CarriesItsRestartItsTimeAndItsVersion()
+    {
+        const string Watch = "https://nas.example/silo/watch/movie-1";
+
+        Assert.Equal(PlayRequest.FromStart("movie-1"), PluginWebPolicy.PlayOf(Server, Watch + "?restart=1"));
+        Assert.Equal(PlayRequest.At("movie-1", 90.5), PluginWebPolicy.PlayOf(Server, Watch + "?t=90.5"));
+        // A time says where to start whatever else the link says.
+        Assert.Equal(PlayRequest.At("movie-1", 0), PluginWebPolicy.PlayOf(Server, Watch + "?restart=1&t=0"));
+        Assert.Equal(PlayRequest.FromStart("movie-1", new PrePlayChoice("12", false)), PluginWebPolicy.PlayOf(Server, Watch + "?fileId=12&restart=1"));
+    }
+
+    [Fact]
+    public void AServerOnTheLocalNetwork_PlaysItsOwnLinksAlone()
+    {
+        Assert.Equal(PlayRequest.FromStart("movie-1"), PluginWebPolicy.PlayOf(Root, "http://192.168.1.20:8080/watch/movie-1?restart=1"));
+        Assert.Null(PluginWebPolicy.PlayOf(Root, "http://192.168.1.20/watch/movie-1?restart=1"));
+    }
+
+    [Theory]
+    [InlineData(null)]
+    [InlineData("")]
+    [InlineData("https://evil.example/silo/watch/movie-1")]
+    [InlineData("http://nas.example/silo/watch/movie-1")]
+    [InlineData("https://nas.example:8443/silo/watch/movie-1")]
+    [InlineData("https://user@nas.example/silo/watch/movie-1")]
+    [InlineData("https://nas.example/watch/movie-1")]
+    [InlineData("https://nas.example/silo/watch")]
+    [InlineData("https://nas.example/silo/watch/")]
+    [InlineData("https://nas.example/silo/watch//movie-1")]
+    [InlineData("https://nas.example/silo/watch/movie-1/more")]
+    [InlineData("https://nas.example/silo/watch/movie%201")]
+    [InlineData("https://nas.example/silo/watch/%252e%252e/x")]
+    [InlineData("https://nas.example/silo/watch/movie%0A1")]
+    [InlineData("https://nas.example/silo/item/movie-1")]
+    [InlineData("https://nas.example/silo/watch-party/movie-1")]
+    // A Watch Party's room and a shuffle are more than one title: they stay the web's.
+    [InlineData("https://nas.example/silo/watch/movie-1?room_id=5&room_token=x")]
+    [InlineData("https://nas.example/silo/watch/movie-1?shuffle=9")]
+    public void AnyOtherLink_PlaysNothing(string? url) => Assert.Null(PluginWebPolicy.PlayOf(Server, url));
 
     [Theory]
     [InlineData("https://nas.example:8443/silo", "nas.example")]

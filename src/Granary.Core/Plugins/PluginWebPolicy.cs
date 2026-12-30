@@ -1,5 +1,10 @@
+using System.Globalization;
 using System.Text.Json;
+using System.Text.RegularExpressions;
+using System.Web;
 using Granary.Core.Api;
+using Granary.Core.Playback;
+using Granary.Core.Remote;
 
 namespace Granary.Core.Plugins;
 
@@ -18,9 +23,10 @@ public enum PluginPageKey
 
 /// <summary>
 /// Where the WebView of a plugin's page may go (PluginAppPage asks before every navigation): the plugins' own pages on the
-/// profile's server and nowhere else. A link the viewer clicks that leads elsewhere opens in the browser.
+/// profile's server and nowhere else. A link the viewer clicks that leads elsewhere opens in the browser, but one to the
+/// web's player on that server plays in Granary's own.
 /// </summary>
-public static class PluginWebPolicy
+public static partial class PluginWebPolicy
 {
     /// <summary>Where the server keeps its plugins' pages, and what their launch cookie is for.</summary>
     public const string ContentPath = "api/v2/plugin-content";
@@ -87,7 +93,7 @@ public static class PluginWebPolicy
     {
         ArgumentNullException.ThrowIfNull(server);
         return Parse(url) is { } uri
-            && Uri.Compare(uri, server, UriComponents.SchemeAndServer, UriFormat.UriEscaped, StringComparison.OrdinalIgnoreCase) == 0
+            && IsOn(server, uri)
             // An escaped dot or slash could still climb out once the server unescapes it.
             && !uri.AbsolutePath.Contains("%2e", StringComparison.OrdinalIgnoreCase)
             && !uri.AbsolutePath.Contains("%2f", StringComparison.OrdinalIgnoreCase)
@@ -102,6 +108,41 @@ public static class PluginWebPolicy
     {
         ArgumentNullException.ThrowIfNull(server);
         return server.HostNameType == UriHostNameType.IPv6 ? server.Host : server.IdnHost;
+    }
+
+    /// <summary>
+    /// The title a clicked link to the web's player asks for (<c>/watch/{id}</c> on the same server), read as the web's
+    /// pages/WatchRoute.tsx does: from <c>t</c>, in seconds, else from the start with <c>restart=1</c>, else from the
+    /// profile's saved point; <c>fileId</c> names the version. Null for any other link, and for a Watch Party's room and a
+    /// shuffle, which are more than the one title.
+    /// </summary>
+    public static PlayRequest? PlayOf(Uri server, string? url)
+    {
+        ArgumentNullException.ThrowIfNull(server);
+        string watch = SiloHttp.BuildUri(server, "watch/").AbsolutePath;
+        if (Parse(url) is not { } uri || !IsOn(server, uri) || !uri.AbsolutePath.StartsWith(watch, StringComparison.Ordinal))
+        {
+            return null;
+        }
+        string segment = uri.AbsolutePath[watch.Length..];
+        segment = segment.EndsWith('/') ? segment[..^1] : segment;
+        string contentId = Uri.UnescapeDataString(segment);
+        var query = HttpUtility.ParseQueryString(uri.Query);
+        if (segment.Contains('/', StringComparison.Ordinal) || !RemoteReceiverPolicy.IsContentId(contentId)
+            || First("room_id") is not null || First("shuffle") is not null)
+        {
+            return null;
+        }
+        var choice = First("fileId") is { } file && file.All(char.IsAsciiDigit) ? new PrePlayChoice(file, IsVersionPicked: false) : null;
+        if (First("t") is { } time && SecondsPattern().IsMatch(time)
+            && double.TryParse(time, NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out double seconds) && double.IsFinite(seconds))
+        {
+            return PlayRequest.At(contentId, seconds, choice);
+        }
+        return First("restart") == "1" ? PlayRequest.FromStart(contentId, choice) : PlayRequest.Resume(contentId, choice);
+
+        // The first of a name counts, as URLSearchParams.get; an empty one says nothing.
+        string? First(string name) => query.GetValues(name) is [{ Length: > 0 } value, ..] ? value : null;
     }
 
     /// <summary>What a clicked link that leaves the plugin opens in the browser: a web page; null for anything else, which is dropped.</summary>
@@ -146,6 +187,13 @@ public static class PluginWebPolicy
         > 0 => false,
         _ => !isSuccess && (isFirst || !isAborted),
     };
+
+    // The web's own reading of a start (pages/watchRouteHelpers.ts, parseStartSeconds).
+    [GeneratedRegex(@"^[0-9]+(\.[0-9]+)?\z")]
+    private static partial Regex SecondsPattern();
+
+    private static bool IsOn(Uri server, Uri uri) =>
+        Uri.Compare(uri, server, UriComponents.SchemeAndServer, UriFormat.UriEscaped, StringComparison.OrdinalIgnoreCase) == 0;
 
     private static Uri? Parse(string? url) =>
         url is { Length: > 0 } && Uri.TryCreate(url, UriKind.Absolute, out var uri) && (uri.Scheme == Uri.UriSchemeHttps || uri.Scheme == Uri.UriSchemeHttp)
