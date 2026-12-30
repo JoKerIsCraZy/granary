@@ -2078,7 +2078,7 @@ commands on Activity, decide requests, handle issues and manage accounts, invita
   "2 active streams across 1 node": the web's summary line after it (video transcodes, the bandwidth out, remote and
   paused streams) is not taken yet.
 - **Insights** follows the web's `pages/admin-insights/AdminInsights.tsx`. The title, subtitle, History, Reset and Refresh
-  sit above a horizontally scrolling strip of underlined tabs. Activity opens first. Up to eight streams default to
+  sit above the underlined tabs, which start a second line in a narrow window. Activity opens first. Up to eight streams default to
   cards, larger groups to a table. An explicit layout choice sticks on this device. Both layouts show the connection
   state, search and method, type and node filters, a sort order and the controls for each session. Details include
   an on-demand FFmpeg log excerpt. The subtitle queue can page in either direction and cancel an active job.

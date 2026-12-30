@@ -337,7 +337,7 @@ public sealed partial class AdminInsightsView : UserControl
 
     private async void OnTabChecked(object sender, RoutedEventArgs e)
     {
-        if (!_active || _changing || sender is not RadioButton { Tag: string name } tab ||
+        if (!_active || _changing || sender is not RadioButton { Tag: string name } ||
             !Enum.TryParse<InsightTab>(name, out var next) || next == _tab)
         {
             return;
@@ -349,7 +349,6 @@ public sealed partial class AdminInsightsView : UserControl
         Sections.Children.Clear();
         AccountsTable.Children.Clear();
         _tab = next;
-        tab.StartBringIntoView(new BringIntoViewOptions { AnimationDesired = true });
         _changing = true;
         SetSort();
         _changing = false;

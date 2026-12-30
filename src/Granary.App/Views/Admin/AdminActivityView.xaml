@@ -336,7 +336,7 @@
                 </StackPanel>
             </controls:WrapPanel>
             <controls:WrapPanel HorizontalSpacing="8" VerticalSpacing="6" Visibility="{x:Bind ViewModel.HasStreams, Mode=OneWay}">
-                <AutoSuggestBox Width="250" Text="{x:Bind ViewModel.SearchText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" QueryIcon="Find"
+                <AutoSuggestBox Width="400" Text="{x:Bind ViewModel.SearchText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" QueryIcon="Find"
                                 PlaceholderText="{x:Bind t:AppText.Get('web.admin.activity.filter.placeholder')}"
                                 AutomationProperties.Name="{x:Bind t:AppText.Get('granary.admin.activity.filterStreams')}" />
                 <ToggleButton Content="{x:Bind t:AppText.Get('web.admin.activity.filter.movies')}" Style="{StaticResource ActivityChipStyle}"
