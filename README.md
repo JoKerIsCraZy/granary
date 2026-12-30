@@ -57,10 +57,10 @@ screenshots were taken on.</sub>
   preferences.
 - **Requests:** Discover rows, studios, networks and genres, titles from TMDB with their seasons, Request to add
   from Search, your requests with their progress, and the watchlist's titles not in the library yet.
-- **Player:** Direct Play and the server's streams, audio and subtitle tracks (including adding subtitles and
-  their appearance), intro and credits skipping and marker editing, the next episode, chapters, previews on the
-  seek bar, playback info, a mini view (picture in picture) and a bar the player minimizes to. An
-  administrator's pause, stop and messages reach the player.
+- **Player:** Direct Play and the server's streams, audio and subtitle tracks (including adding subtitles,
+  AI translation and transcription where available, and subtitle appearance), intro and credits skipping and marker
+  editing, the next episode, chapters, previews on the seek bar, playback info, a mini view (picture in picture)
+  and a bar the player minimizes to. An administrator's pause, stop and messages reach the player.
 - **Settings:** playback, language and subtitles, card badges and the sidebar's entries per profile, the app's
   language, servers, and About with Check for updates. Granary takes the server's accent colour.
 - **Languages:** English, Spanish, German, French, Brazilian Portuguese, Japanese and Simplified Chinese, in the
