@@ -1297,10 +1297,44 @@
       "value": "进行中"
     }
   ],
+  "upNext.pickAnother": [
+    {
+      "type": 0,
+      "value": "换一个"
+    }
+  ],
+  "upNext.pickAnotherFailed": [
+    {
+      "type": 0,
+      "value": "无法换一个。"
+    }
+  ],
   "upNext.playNow": [
     {
       "type": 0,
       "value": "播放接下来的内容"
+    }
+  ],
+  "upNext.shuffleContinueFailed": [
+    {
+      "type": 0,
+      "value": "无法继续随机播放。"
+    }
+  ],
+  "upNext.shuffling": [
+    {
+      "type": 0,
+      "value": "正在随机播放"
+    },
+    {
+      "type": 1,
+      "value": "scope"
+    }
+  ],
+  "upNext.stopShuffling": [
+    {
+      "type": 0,
+      "value": "停止随机播放"
     }
   ],
   "watchParty.button.imReady": [
@@ -1679,6 +1713,12 @@
     {
       "type": 0,
       "value": "活动"
+    }
+  ],
+  "web.admin.activity.reason.buffering.description": [
+    {
+      "type": 0,
+      "value": "此设备和连接在本次或最近一次会话中曾出现缓冲，因此服务器降低了画质。"
     }
   ],
   "web.admin.activity.route.localServer": [
@@ -3540,6 +3580,12 @@
       "value": "id"
     }
   ],
+  "web.admin.errors.requestPageIncomplete": [
+    {
+      "type": 0,
+      "value": "请求页面不完整。请重新加载后重试。"
+    }
+  ],
   "web.admin.history.detail.row.subtitles": [
     {
       "type": 0,
@@ -4259,6 +4305,656 @@
     {
       "type": 0,
       "value": "跟踪器不支持"
+    }
+  ],
+  "web.admin.requests.action.approve": [
+    {
+      "type": 0,
+      "value": "批准"
+    }
+  ],
+  "web.admin.requests.action.ariaLabel": [
+    {
+      "type": 1,
+      "value": "action"
+    },
+    {
+      "type": 0,
+      "value": "："
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
+  "web.admin.requests.action.cancel": [
+    {
+      "type": 0,
+      "value": "取消请求"
+    }
+  ],
+  "web.admin.requests.action.decline": [
+    {
+      "type": 0,
+      "value": "拒绝"
+    }
+  ],
+  "web.admin.requests.detail.approved": [
+    {
+      "type": 0,
+      "value": "批准时间"
+    }
+  ],
+  "web.admin.requests.detail.close": [
+    {
+      "type": 0,
+      "value": "关闭"
+    }
+  ],
+  "web.admin.requests.detail.column.quality": [
+    {
+      "type": 0,
+      "value": "画质"
+    }
+  ],
+  "web.admin.requests.detail.column.route": [
+    {
+      "type": 0,
+      "value": "路由"
+    }
+  ],
+  "web.admin.requests.detail.column.server": [
+    {
+      "type": 0,
+      "value": "服务器"
+    }
+  ],
+  "web.admin.requests.detail.column.status": [
+    {
+      "type": 0,
+      "value": "状态"
+    }
+  ],
+  "web.admin.requests.detail.requested": [
+    {
+      "type": 0,
+      "value": "请求时间"
+    }
+  ],
+  "web.admin.requests.detail.requestedBy": [
+    {
+      "type": 0,
+      "value": "请求者"
+    }
+  ],
+  "web.admin.requests.detail.seasons": [
+    {
+      "type": 0,
+      "value": "季"
+    }
+  ],
+  "web.admin.requests.detail.section.history": [
+    {
+      "type": 0,
+      "value": "历史记录"
+    }
+  ],
+  "web.admin.requests.detail.section.servers": [
+    {
+      "type": 0,
+      "value": "服务器"
+    }
+  ],
+  "web.admin.requests.detail.state": [
+    {
+      "type": 0,
+      "value": "状态"
+    }
+  ],
+  "web.admin.requests.detail.tmdbId": [
+    {
+      "type": 0,
+      "value": "TMDB ID"
+    }
+  ],
+  "web.admin.requests.detail.wholeSeries": [
+    {
+      "type": 0,
+      "value": "整部剧集"
+    }
+  ],
+  "web.admin.requests.event.approved": [
+    {
+      "type": 0,
+      "value": "已批准"
+    }
+  ],
+  "web.admin.requests.event.cancelled": [
+    {
+      "type": 0,
+      "value": "已取消"
+    }
+  ],
+  "web.admin.requests.event.created": [
+    {
+      "type": 0,
+      "value": "已请求"
+    }
+  ],
+  "web.admin.requests.event.declined": [
+    {
+      "type": 0,
+      "value": "已拒绝"
+    }
+  ],
+  "web.admin.requests.event.deferred": [
+    {
+      "type": 0,
+      "value": "暂时无法发送"
+    }
+  ],
+  "web.admin.requests.event.downloaded": [
+    {
+      "type": 0,
+      "value": "已下载"
+    }
+  ],
+  "web.admin.requests.event.downloading": [
+    {
+      "type": 0,
+      "value": "正在下载"
+    }
+  ],
+  "web.admin.requests.event.failed": [
+    {
+      "type": 0,
+      "value": "失败"
+    }
+  ],
+  "web.admin.requests.event.inLibrary": [
+    {
+      "type": 0,
+      "value": "已在媒体库中"
+    }
+  ],
+  "web.admin.requests.event.queued": [
+    {
+      "type": 0,
+      "value": "已发送到服务器"
+    }
+  ],
+  "web.admin.requests.event.retried": [
+    {
+      "type": 0,
+      "value": "已重试"
+    }
+  ],
+  "web.admin.requests.history.byActor": [
+    {
+      "type": 0,
+      "value": "由"
+    },
+    {
+      "type": 1,
+      "value": "actor"
+    },
+    {
+      "type": 0,
+      "value": "操作"
+    }
+  ],
+  "web.admin.requests.history.empty": [
+    {
+      "type": 0,
+      "value": "未记录任何历史。"
+    }
+  ],
+  "web.admin.requests.history.label": [
+    {
+      "type": 0,
+      "value": "请求历史"
+    }
+  ],
+  "web.admin.requests.history.loadFailed": [
+    {
+      "type": 0,
+      "value": "无法加载历史记录。"
+    }
+  ],
+  "web.admin.requests.history.loading": [
+    {
+      "type": 0,
+      "value": "正在加载历史记录……"
+    }
+  ],
+  "web.admin.requests.page.settingsLink": [
+    {
+      "type": 0,
+      "value": "请求设置"
+    }
+  ],
+  "web.admin.requests.page.subtitle": [
+    {
+      "type": 0,
+      "value": "批准、拒绝和跟进媒体请求。"
+    }
+  ],
+  "web.admin.requests.page.title": [
+    {
+      "type": 0,
+      "value": "请求"
+    }
+  ],
+  "web.admin.requests.page.unavailable.detail": [
+    {
+      "type": 0,
+      "value": "无法在此服务器上启用请求管理。"
+    }
+  ],
+  "web.admin.requests.page.unavailable.title": [
+    {
+      "type": 0,
+      "value": "请求管理不可用"
+    }
+  ],
+  "web.admin.requests.queue.allClear": [
+    {
+      "type": 0,
+      "value": "全部处理完毕"
+    }
+  ],
+  "web.admin.requests.queue.byRoute": [
+    {
+      "type": 0,
+      "value": "通过"
+    },
+    {
+      "type": 1,
+      "value": "route"
+    }
+  ],
+  "web.admin.requests.queue.clearUserFilter": [
+    {
+      "type": 0,
+      "value": "显示所有账户的请求"
+    }
+  ],
+  "web.admin.requests.queue.column.actions": [
+    {
+      "type": 0,
+      "value": "操作"
+    }
+  ],
+  "web.admin.requests.queue.column.request": [
+    {
+      "type": 0,
+      "value": "请求"
+    }
+  ],
+  "web.admin.requests.queue.column.servers": [
+    {
+      "type": 0,
+      "value": "服务器"
+    }
+  ],
+  "web.admin.requests.queue.column.state": [
+    {
+      "type": 0,
+      "value": "状态"
+    }
+  ],
+  "web.admin.requests.queue.details": [
+    {
+      "type": 0,
+      "value": "详细信息："
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
+  "web.admin.requests.queue.filterByUser": [
+    {
+      "type": 0,
+      "value": "仅显示此账户的请求"
+    }
+  ],
+  "web.admin.requests.queue.listLabel": [
+    {
+      "type": 0,
+      "value": "请求"
+    }
+  ],
+  "web.admin.requests.queue.loadFailed.detail": [
+    {
+      "type": 0,
+      "value": "无法加载队列。"
+    }
+  ],
+  "web.admin.requests.queue.loadFailed.title": [
+    {
+      "type": 0,
+      "value": "请求加载失败"
+    }
+  ],
+  "web.admin.requests.queue.loadMore": [
+    {
+      "type": 0,
+      "value": "加载更多"
+    }
+  ],
+  "web.admin.requests.queue.loadingMore": [
+    {
+      "type": 0,
+      "value": "正在加载……"
+    }
+  ],
+  "web.admin.requests.queue.media.all": [
+    {
+      "type": 0,
+      "value": "全部"
+    }
+  ],
+  "web.admin.requests.queue.media.movies": [
+    {
+      "type": 0,
+      "value": "电影"
+    }
+  ],
+  "web.admin.requests.queue.media.series": [
+    {
+      "type": 0,
+      "value": "剧集"
+    }
+  ],
+  "web.admin.requests.queue.mediaTypeLabel": [
+    {
+      "type": 0,
+      "value": "媒体类型"
+    }
+  ],
+  "web.admin.requests.queue.moreFailed": [
+    {
+      "type": 0,
+      "value": "无法加载更多请求。"
+    }
+  ],
+  "web.admin.requests.queue.noMatches.detail": [
+    {
+      "type": 0,
+      "value": "此视图中没有符合筛选条件的请求。"
+    }
+  ],
+  "web.admin.requests.queue.noMatches.title": [
+    {
+      "type": 0,
+      "value": "没有匹配的请求"
+    }
+  ],
+  "web.admin.requests.queue.notSent": [
+    {
+      "type": 0,
+      "value": "未发送到服务器"
+    }
+  ],
+  "web.admin.requests.queue.refresh": [
+    {
+      "type": 0,
+      "value": "刷新"
+    }
+  ],
+  "web.admin.requests.queue.requestedByFilter": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "的请求"
+    }
+  ],
+  "web.admin.requests.queue.searchLabel": [
+    {
+      "type": 0,
+      "value": "搜索请求"
+    }
+  ],
+  "web.admin.requests.queue.searchPlaceholder": [
+    {
+      "type": 0,
+      "value": "按标题或TMDB ID搜索"
+    }
+  ],
+  "web.admin.requests.queue.view.done": [
+    {
+      "type": 0,
+      "value": "已完成"
+    }
+  ],
+  "web.admin.requests.queue.view.doneEmpty": [
+    {
+      "type": 0,
+      "value": "还没有已完成的请求。"
+    }
+  ],
+  "web.admin.requests.queue.view.failed": [
+    {
+      "type": 0,
+      "value": "失败"
+    }
+  ],
+  "web.admin.requests.queue.view.failedEmpty": [
+    {
+      "type": 0,
+      "value": "没有失败的请求。"
+    }
+  ],
+  "web.admin.requests.queue.view.inProgress": [
+    {
+      "type": 0,
+      "value": "进行中"
+    }
+  ],
+  "web.admin.requests.queue.view.inProgressEmpty": [
+    {
+      "type": 0,
+      "value": "没有正在加入媒体库的内容。"
+    }
+  ],
+  "web.admin.requests.queue.view.needsApproval": [
+    {
+      "type": 0,
+      "value": "待批准"
+    }
+  ],
+  "web.admin.requests.queue.view.needsApprovalEmpty": [
+    {
+      "type": 0,
+      "value": "没有等待批准的内容。"
+    }
+  ],
+  "web.admin.requests.queue.viewsLabel": [
+    {
+      "type": 0,
+      "value": "请求视图"
+    }
+  ],
+  "web.admin.requests.reason.keep": [
+    {
+      "type": 0,
+      "value": "保留请求"
+    }
+  ],
+  "web.admin.requests.reason.label": [
+    {
+      "type": 0,
+      "value": "原因（可选）"
+    }
+  ],
+  "web.admin.requests.reason.placeholder": [
+    {
+      "type": 0,
+      "value": "例如：与现有请求重复"
+    }
+  ],
+  "web.admin.requests.reasonDialog.cancel.confirm": [
+    {
+      "type": 0,
+      "value": "取消请求"
+    }
+  ],
+  "web.admin.requests.reasonDialog.cancel.description": [
+    {
+      "type": 0,
+      "value": "“"
+    },
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": "”将在发送任何内容之前被撤回。你可以添加备注（可选）。"
+    }
+  ],
+  "web.admin.requests.reasonDialog.cancel.title": [
+    {
+      "type": 0,
+      "value": "取消请求"
+    }
+  ],
+  "web.admin.requests.reasonDialog.close.confirm": [
+    {
+      "type": 0,
+      "value": "关闭请求"
+    }
+  ],
+  "web.admin.requests.reasonDialog.close.description": [
+    {
+      "type": 0,
+      "value": "“"
+    },
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": "”失败。关闭后它会移至已完成，且不会再为它发送任何内容。你可以添加备注（可选）。"
+    }
+  ],
+  "web.admin.requests.reasonDialog.close.title": [
+    {
+      "type": 0,
+      "value": "关闭请求"
+    }
+  ],
+  "web.admin.requests.reasonDialog.decline.confirm": [
+    {
+      "type": 0,
+      "value": "拒绝"
+    }
+  ],
+  "web.admin.requests.reasonDialog.decline.description": [
+    {
+      "type": 0,
+      "value": "“"
+    },
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": "”将被标记为已拒绝。你可以为请求者添加备注（可选）。"
+    }
+  ],
+  "web.admin.requests.reasonDialog.decline.title": [
+    {
+      "type": 0,
+      "value": "拒绝请求"
+    }
+  ],
+  "web.admin.requests.target.failed": [
+    {
+      "type": 0,
+      "value": "失败"
+    }
+  ],
+  "web.admin.requests.target.unknownServer": [
+    {
+      "type": 0,
+      "value": "未知服务器"
+    }
+  ],
+  "web.admin.requests.toast.approveFailed": [
+    {
+      "type": 0,
+      "value": "无法批准请求"
+    }
+  ],
+  "web.admin.requests.toast.approved": [
+    {
+      "type": 0,
+      "value": "请求已批准"
+    }
+  ],
+  "web.admin.requests.toast.cancelFailed": [
+    {
+      "type": 0,
+      "value": "无法取消请求"
+    }
+  ],
+  "web.admin.requests.toast.cancelled": [
+    {
+      "type": 0,
+      "value": "请求已取消"
+    }
+  ],
+  "web.admin.requests.toast.declineFailed": [
+    {
+      "type": 0,
+      "value": "无法拒绝请求"
+    }
+  ],
+  "web.admin.requests.toast.declined": [
+    {
+      "type": 0,
+      "value": "请求已拒绝"
+    }
+  ],
+  "web.admin.requests.toast.retried": [
+    {
+      "type": 0,
+      "value": "请求已加入重试队列"
+    }
+  ],
+  "web.admin.requests.toast.retryFailed": [
+    {
+      "type": 0,
+      "value": "无法重试请求"
+    }
+  ],
+  "web.admin.requests.unknownAccount": [
+    {
+      "type": 0,
+      "value": "未知账户"
+    }
+  ],
+  "web.admin.requests.userFallback": [
+    {
+      "type": 0,
+      "value": "用户"
+    },
+    {
+      "type": 1,
+      "value": "id"
+    }
+  ],
+  "web.admin.requests.viaWatchlist": [
+    {
+      "type": 0,
+      "value": "来自待看清单"
     }
   ],
   "web.admin.sessions.playback.action.message": [
@@ -5577,6 +6273,12 @@
     {
       "type": 0,
       "value": "问题"
+    }
+  ],
+  "web.admin.shell.nav.page.requests.label": [
+    {
+      "type": 0,
+      "value": "请求"
     }
   ],
   "web.admin.shell.nav.page.users.label": [
@@ -8549,6 +9251,12 @@
       "value": "项"
     }
   ],
+  "web.catalog.page.shuffle": [
+    {
+      "type": 0,
+      "value": "随机"
+    }
+  ],
   "web.catalog.page.titleCount": [
     {
       "type": 6,
@@ -11027,16 +11735,34 @@
       "value": "显示位置"
     }
   ],
+  "web.common.activity.method.direct.description": [
+    {
+      "type": 0,
+      "value": "原始文件不经修改直接传送。"
+    }
+  ],
   "web.common.activity.method.direct.label": [
     {
       "type": 0,
       "value": "直接播放"
     }
   ],
+  "web.common.activity.method.directStream.description": [
+    {
+      "type": 0,
+      "value": "视频直接复制而不重新编码；音频经过转码。"
+    }
+  ],
   "web.common.activity.method.directStream.label": [
     {
       "type": 0,
       "value": "直接串流"
+    }
+  ],
+  "web.common.activity.method.remux.description": [
+    {
+      "type": 0,
+      "value": "音频和视频被复制到串流容器中，不重新编码。"
     }
   ],
   "web.common.activity.method.remux.label": [
@@ -11049,6 +11775,12 @@
     {
       "type": 0,
       "value": "转码"
+    }
+  ],
+  "web.common.activity.method.unknown.description": [
+    {
+      "type": 0,
+      "value": "服务器未报告可识别的播放方式。"
     }
   ],
   "web.common.activity.method.unknown.label": [
@@ -11825,6 +12557,12 @@
     {
       "type": 0,
       "value": "继续"
+    }
+  ],
+  "web.detail.actions.shuffle": [
+    {
+      "type": 0,
+      "value": "随机"
     }
   ],
   "web.detail.actions.startFromFirstEpisode": [
@@ -12649,6 +13387,12 @@
       "type": 1,
       "value": "season"
     },
+    {
+      "type": 0,
+      "value": "季"
+    }
+  ],
+  "web.detail.seasons.seasonFallback": [
     {
       "type": 0,
       "value": "季"
@@ -14021,6 +14765,12 @@
       "value": "个字符以内。"
     }
   ],
+  "web.issues.report.playbackIncluded": [
+    {
+      "type": 0,
+      "value": "报告会附上播放详情（版本和时间点）。"
+    }
+  ],
   "web.issues.report.send": [
     {
       "type": 0,
@@ -14045,10 +14795,30 @@
       "value": "问题已报告"
     }
   ],
+  "web.issues.report.subjectAtPosition": [
+    {
+      "type": 1,
+      "value": "subject"
+    },
+    {
+      "type": 0,
+      "value": " · 位于"
+    },
+    {
+      "type": 1,
+      "value": "position"
+    }
+  ],
   "web.issues.report.title": [
     {
       "type": 0,
       "value": "报告问题"
+    }
+  ],
+  "web.issues.report.titleIncluded": [
+    {
+      "type": 0,
+      "value": "报告会附上此作品的详细信息。"
     }
   ],
   "web.issues.report.versionLabel": [
@@ -16590,6 +17360,20 @@
       "value": "暂停时间过长，播放已停止。"
     }
   ],
+  "web.player.shuffle.scopeWithParent": [
+    {
+      "type": 1,
+      "value": "parent"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
   "web.player.skip.preview": [
     {
       "type": 0,
@@ -16648,6 +17432,12 @@
     {
       "type": 0,
       "value": "×"
+    }
+  ],
+  "web.player.subtitles.processingFailed": [
+    {
+      "type": 0,
+      "value": "字幕处理失败"
     }
   ],
   "web.player.tracks.resetAudioFailed": [
@@ -16709,6 +17499,12 @@
     {
       "type": 1,
       "value": "series"
+    }
+  ],
+  "web.player.upNext.headingShuffle": [
+    {
+      "type": 0,
+      "value": "即将随机播放"
     }
   ],
   "web.player.upNext.noMoreEpisodes": [
@@ -21973,6 +22769,12 @@
       "value": "复制代码"
     }
   ],
+  "web.settings.webhooks.detail.copy": [
+    {
+      "type": 0,
+      "value": "复制"
+    }
+  ],
   "web.shell.pageBack.goBack": [
     {
       "type": 0,
@@ -22215,6 +23017,12 @@
       "value": "毫秒"
     }
   ],
+  "web.subtitles.menu.generateWithAi": [
+    {
+      "type": 0,
+      "value": "使用AI生成字幕……"
+    }
+  ],
   "web.subtitles.menu.noMatch": [
     {
       "type": 0,
@@ -22307,6 +23115,75 @@
     {
       "type": 0,
       "value": "此服务器不允许更改字幕时间轴。"
+    }
+  ],
+  "web.subtitles.menu.translateWithAi": [
+    {
+      "type": 0,
+      "value": "使用AI翻译……"
+    }
+  ],
+  "web.subtitles.quotaWindow.day": [
+    {
+      "type": 6,
+      "value": "hours",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": "小时"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.subtitles.quotaWindow.month": [
+    {
+      "type": 6,
+      "value": "days",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": "天"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.subtitles.quotaWindow.week": [
+    {
+      "type": 6,
+      "value": "days",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": "天"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
     }
   ],
   "web.subtitles.search.downloadFailed": [
@@ -22657,6 +23534,274 @@
     {
       "type": 0,
       "value": "字幕"
+    }
+  ],
+  "web.subtitles.translate.alreadyCreated": [
+    {
+      "type": 0,
+      "value": "这些字幕之前已创建，因此已选择保存的轨道。"
+    }
+  ],
+  "web.subtitles.translate.audioDefault": [
+    {
+      "type": 0,
+      "value": "默认"
+    }
+  ],
+  "web.subtitles.translate.audioTrack": [
+    {
+      "type": 0,
+      "value": "音轨"
+    }
+  ],
+  "web.subtitles.translate.audioTrackNumber": [
+    {
+      "type": 0,
+      "value": "音轨"
+    },
+    {
+      "type": 1,
+      "value": "number"
+    }
+  ],
+  "web.subtitles.translate.duplicate": [
+    {
+      "type": 1,
+      "value": "label"
+    },
+    {
+      "type": 0,
+      "value": "（"
+    },
+    {
+      "type": 1,
+      "value": "count"
+    },
+    {
+      "type": 0,
+      "value": "）"
+    }
+  ],
+  "web.subtitles.translate.forced": [
+    {
+      "type": 0,
+      "value": "强制"
+    }
+  ],
+  "web.subtitles.translate.fromAudio": [
+    {
+      "type": 0,
+      "value": "从音频"
+    }
+  ],
+  "web.subtitles.translate.fromSubtitles": [
+    {
+      "type": 0,
+      "value": "从字幕"
+    }
+  ],
+  "web.subtitles.translate.generate": [
+    {
+      "type": 0,
+      "value": "生成"
+    }
+  ],
+  "web.subtitles.translate.generationFailed": [
+    {
+      "type": 0,
+      "value": "无法开始生成字幕。"
+    }
+  ],
+  "web.subtitles.translate.invalidJob": [
+    {
+      "type": 0,
+      "value": "字幕处理返回了无效的作业。"
+    }
+  ],
+  "web.subtitles.translate.noteAudio": [
+    {
+      "type": 0,
+      "value": "音频将在服务器上转录，较长的文件需要一段时间。完成的轨道会为所有人保存。"
+    }
+  ],
+  "web.subtitles.translate.noteAudioTranslate": [
+    {
+      "type": 0,
+      "value": "音频将在服务器上转录（如果语言不同还会翻译），较长的文件需要一段时间。完成的轨道会为所有人保存。"
+    }
+  ],
+  "web.subtitles.translate.quotaExhausted": [
+    {
+      "type": 6,
+      "value": "limit",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "你已用完最近"
+            },
+            {
+              "type": 1,
+              "value": "period"
+            },
+            {
+              "type": 0,
+              "value": "内的全部"
+            },
+            {
+              "type": 1,
+              "value": "limit_text"
+            },
+            {
+              "type": 0,
+              "value": "次转录。请稍后重试。"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.subtitles.translate.quotaRemaining": [
+    {
+      "type": 6,
+      "value": "limit",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "最近"
+            },
+            {
+              "type": 1,
+              "value": "period"
+            },
+            {
+              "type": 0,
+              "value": "内的"
+            },
+            {
+              "type": 1,
+              "value": "limit_text"
+            },
+            {
+              "type": 0,
+              "value": "次转录还剩"
+            },
+            {
+              "type": 1,
+              "value": "remaining"
+            },
+            {
+              "type": 0,
+              "value": "次。"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.subtitles.translate.sdh": [
+    {
+      "type": 0,
+      "value": "SDH"
+    }
+  ],
+  "web.subtitles.translate.source.downloaded": [
+    {
+      "type": 0,
+      "value": "已下载"
+    }
+  ],
+  "web.subtitles.translate.source.embedded": [
+    {
+      "type": 0,
+      "value": "内嵌"
+    }
+  ],
+  "web.subtitles.translate.source.external": [
+    {
+      "type": 0,
+      "value": "外部"
+    }
+  ],
+  "web.subtitles.translate.spokenLanguageOnly": [
+    {
+      "type": 0,
+      "value": "字幕将使用语音所用的语言。此服务器已关闭AI翻译。"
+    }
+  ],
+  "web.subtitles.translate.starting": [
+    {
+      "type": 0,
+      "value": "正在开始……"
+    }
+  ],
+  "web.subtitles.translate.subtitleLanguage": [
+    {
+      "type": 0,
+      "value": "字幕语言"
+    }
+  ],
+  "web.subtitles.translate.titleGenerate": [
+    {
+      "type": 0,
+      "value": "使用AI生成字幕"
+    }
+  ],
+  "web.subtitles.translate.titleTranslate": [
+    {
+      "type": 0,
+      "value": "使用AI翻译字幕"
+    }
+  ],
+  "web.subtitles.translate.trackNumbered": [
+    {
+      "type": 1,
+      "value": "label"
+    },
+    {
+      "type": 0,
+      "value": " · 轨道"
+    },
+    {
+      "type": 1,
+      "value": "number"
+    }
+  ],
+  "web.subtitles.translate.translate": [
+    {
+      "type": 0,
+      "value": "翻译"
+    }
+  ],
+  "web.subtitles.translate.translateFrom": [
+    {
+      "type": 0,
+      "value": "翻译来源"
+    }
+  ],
+  "web.subtitles.translate.translateTo": [
+    {
+      "type": 0,
+      "value": "翻译为"
+    }
+  ],
+  "web.subtitles.translate.translationFailed": [
+    {
+      "type": 0,
+      "value": "无法开始翻译。"
+    }
+  ],
+  "web.subtitles.translate.underway": [
+    {
+      "type": 0,
+      "value": "你的字幕作业正在进行。轨道准备好后就会显示。"
     }
   ],
   "web.subtitles.upload.detectFailed": [

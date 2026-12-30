@@ -138,8 +138,7 @@ public sealed partial class PlayerPage
     {
         if (_areControlsVisible && Hold(countsMouseOverMiniView: false) == ControlsHold.None)
         {
-            _hideTimer.Stop();
-            SetControlsVisible(false);
+            HideControls();
         }
         else
         {
@@ -162,9 +161,15 @@ public sealed partial class PlayerPage
             return;
         }
         _loggedHold = ControlsHold.None;
-        // A remote's focus goes back to the picture, as on Silo's TV app: the arrows skip and change the volume again,
-        // and OK brings the controls back with focus on Play/Pause.
-        if (_movesThroughControls && HasFocusInControls())
+        HideControls();
+    }
+
+    // Fading a button does not move WinUI's focus off it. Even after a mouse click,
+    // the next OK should bring back Play/Pause without pressing a hidden button.
+    private void HideControls(bool byBack = false)
+    {
+        _hideTimer.Stop();
+        if (byBack || HasFocusInControls())
         {
             RestFocus();
         }

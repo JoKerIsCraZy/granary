@@ -2,7 +2,7 @@
 <!--
     The server's administration, as Silo's web opens it for an administrator: the app's sidebar gives way to the admin area's
     own (260 px) with Back to App, the MONITOR and MANAGE pages and the server's build at its foot; the page on the right scrolls,
-    1400 px at most. Granary offers the Dashboard, Activity, Issues and Users.
+    1400 px at most. Granary offers the Dashboard, Activity, Requests, Issues and Users.
 -->
 <Page
     x:Class="Granary.App.Views.AdminPage"
@@ -78,6 +78,12 @@
                         <!-- An acting administrator can follow a report here even when reporting is switched off. -->
                         <ListView x:Name="ManagePages" SelectionMode="Single" SelectionChanged="OnPageSelected" IsItemClickEnabled="False"
                                   AutomationProperties.Name="{x:Bind ManageHeading}">
+                            <ListViewItem Tag="requests" AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.shell.nav.page.requests.label')}">
+                                <StackPanel Orientation="Horizontal" Spacing="12">
+                                    <FontIcon Glyph="&#xE724;" FontSize="14" />
+                                    <TextBlock Text="{x:Bind t:AppText.Get('web.admin.shell.nav.page.requests.label')}" FontSize="14" />
+                                </StackPanel>
+                            </ListViewItem>
                             <ListViewItem Tag="issues" Visibility="{x:Bind Issues.IsAvailable, Mode=OneWay}" AutomationProperties.Name="{x:Bind Issues.MenuName, Mode=OneWay}">
                                 <Grid ColumnSpacing="12">
                                     <Grid.ColumnDefinitions>

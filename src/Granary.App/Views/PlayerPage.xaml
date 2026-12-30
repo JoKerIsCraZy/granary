@@ -12,6 +12,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:controls="using:Granary.App.Controls"
     xmlns:player="using:Granary.Core.ViewModels.Player"
+    xmlns:issues="using:Granary.Core.ViewModels.Issues"
     xmlns:wp="using:Granary.Core.ViewModels.WatchParty"
     xmlns:t="using:Granary.Core.Texts"
     IsTabStop="True">
@@ -118,7 +119,7 @@
                                   Chapters="{x:Bind ViewModel.ChapterMarks, Mode=OneWay}"
                                   Trickplay="{x:Bind ViewModel.Trickplay, Mode=OneWay}"
                                   IsEnabled="{x:Bind ViewModel.CanSeek, Mode=OneWay}"
-                                  SeekRequested="OnSeekRequested" />
+                                  DragStarted="OnSeekDragStarted" StepRequested="OnStepRequested" SeekRequested="OnSeekRequested" />
 
                 <Grid Grid.Row="1" ColumnSpacing="24">
                     <Grid.ColumnDefinitions>
@@ -512,11 +513,28 @@
                                                 <TextBlock Text="{x:Bind ViewModel.SubtitleTiming.ErrorText, Mode=OneWay}" FontSize="12" Foreground="#FFFCA5A5" TextWrapping="Wrap"
                                                            Visibility="{x:Bind ViewModel.SubtitleTiming.HasError, Mode=OneWay}" AutomationProperties.LiveSetting="Assertive" />
                                             </StackPanel>
-                                            <!-- The web's footer: add a file or search for one, and the look. -->
+                                            <!-- The web's footer: add subtitles, translate or generate them, and the look. -->
                                             <StackPanel Padding="0,4" BorderBrush="#1AFFFFFF" BorderThickness="0,1,0,0">
                                                 <Button x:Name="AddSubtitlesButton" Style="{StaticResource SiloPlayerMenuItemStyle}" Foreground="#B3FFFFFF"
                                                         Click="OnAddSubtitlesClick" AutomationProperties.Name="{x:Bind t:AppText.Get('web.subtitles.menu.addSubtitles')}">
                                                     <TextBlock Text="{x:Bind t:AppText.Get('web.subtitles.menu.addSubtitles')}" FontSize="14" />
+                                                </Button>
+                                                <Button Style="{StaticResource SiloPlayerMenuItemStyle}" Foreground="#B3FFFFFF" Click="OnSubtitleAiClick"
+                                                        Visibility="{x:Bind SubtitleAi.IsAvailable, Mode=OneWay}"
+                                                        AutomationProperties.Name="{x:Bind SubtitleAi.MenuLabel, Mode=OneWay}"
+                                                        AutomationProperties.ItemStatus="{x:Bind SubtitleAi.StatusText, Mode=OneWay}">
+                                                    <Grid ColumnSpacing="8">
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="Auto" />
+                                                            <ColumnDefinition Width="*" />
+                                                        </Grid.ColumnDefinitions>
+                                                        <FontIcon Glyph="&#xF2B7;" FontSize="13" Foreground="#80FFFFFF" />
+                                                        <StackPanel Grid.Column="1">
+                                                            <TextBlock Text="{x:Bind SubtitleAi.MenuLabel, Mode=OneWay}" FontSize="14" TextWrapping="Wrap" />
+                                                            <TextBlock Text="{x:Bind SubtitleAi.StatusText, Mode=OneWay}" FontSize="12" Foreground="#99FFFFFF"
+                                                                       Visibility="{x:Bind Shows(SubtitleAi.StatusText), Mode=OneWay}" TextTrimming="CharacterEllipsis" />
+                                                        </StackPanel>
+                                                    </Grid>
                                                 </Button>
                                                 <Button x:Name="AppearanceButton" Style="{StaticResource SiloPlayerMenuItemStyle}" Foreground="#B3FFFFFF"
                                                         Click="OnAppearanceClick" AutomationProperties.Name="{x:Bind t:AppText.Get('web.subtitles.menu.appearance')}">
@@ -704,6 +722,18 @@
                                                 </ItemsControl.ItemTemplate>
                                             </ItemsControl>
                                         </StackPanel>
+
+                                        <!-- The flag at the end of the web player's More menu, here in the gear. -->
+                                        <StackPanel Visibility="{x:Bind Report.IsOffered, Mode=OneWay}">
+                                            <Border Height="1" Margin="0,4" Background="#1AFFFFFF" />
+                                            <Button Style="{StaticResource SiloPlayerMenuItemStyle}" Click="OnReportClick"
+                                                    AutomationProperties.Name="{x:Bind issues:ReportProblemViewModel.EntryLabel}">
+                                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                                    <FontIcon Glyph="&#xE7C1;" FontSize="16" AutomationProperties.AccessibilityView="Raw" />
+                                                    <TextBlock Text="{x:Bind issues:ReportProblemViewModel.EntryLabel}" FontSize="14" VerticalAlignment="Center" />
+                                                </StackPanel>
+                                            </Button>
+                                        </StackPanel>
                                     </StackPanel>
                                 </Flyout>
                             </Button.Flyout>
@@ -770,42 +800,85 @@
                     <RowDefinition Height="Auto" />
                     <RowDefinition Height="*" />
                 </Grid.RowDefinitions>
-                <Grid Padding="16,12,10,4">
-                    <TextBlock Text="{x:Bind t:AppText.Get('web.player.info.title')}" FontFamily="{StaticResource SiloFontMedium}" FontWeight="Medium" FontSize="14" Foreground="#E6FFFFFF"
+                <Grid Padding="16,12,10,4" ColumnSpacing="8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="{x:Bind PlaybackInfoHeading(ViewModel.IsPlaybackPreviewShown), Mode=OneWay}" TextWrapping="Wrap"
+                               FontFamily="{StaticResource SiloFontMedium}" FontWeight="Medium" FontSize="14" Foreground="#E6FFFFFF"
                                VerticalAlignment="Center" AutomationProperties.HeadingLevel="Level1" />
-                    <Button Width="24" Height="24" HorizontalAlignment="Right" Style="{StaticResource SiloPlayerIconButtonStyle}" CornerRadius="4"
+                    <Button Grid.Column="1" Style="{StaticResource SiloPlayerPanelButtonStyle}" Command="{x:Bind ViewModel.TogglePlaybackPreviewCommand}"
+                            AutomationProperties.Name="{x:Bind PlaybackPreviewName(ViewModel.IsPlaybackPreviewShown), Mode=OneWay}"
+                            ToolTipService.ToolTip="{x:Bind PlaybackPreviewName(ViewModel.IsPlaybackPreviewShown), Mode=OneWay}">
+                        <TextBlock Text="{x:Bind PlaybackPreviewAction(ViewModel.IsPlaybackPreviewShown), Mode=OneWay}" FontSize="12" />
+                    </Button>
+                    <Button Grid.Column="2" Width="24" Height="24" Style="{StaticResource SiloPlayerIconButtonStyle}" CornerRadius="4"
                             Command="{x:Bind ViewModel.TogglePlaybackInfoCommand}" AutomationProperties.Name="{x:Bind t:AppText.Get('web.player.info.close')}">
                         <FontIcon Glyph="&#xE711;" FontSize="12" />
                     </Button>
                 </Grid>
-                <ScrollViewer Grid.Row="1" Padding="16,4,16,12" HorizontalScrollMode="Disabled" HorizontalScrollBarVisibility="Disabled">
-                    <ItemsControl ItemsSource="{x:Bind ViewModel.PlaybackInfoSections, Mode=OneWay}" IsTabStop="False">
-                        <ItemsControl.ItemTemplate>
-                            <DataTemplate x:DataType="player:PlaybackInfoSection">
-                                <StackPanel Margin="0,8,0,0">
-                                    <TextBlock Text="{x:Bind controls:PlayerMenus.Upper(Title)}" Margin="0,0,0,4" FontFamily="{StaticResource SiloFontSemiBold}"
-                                               FontWeight="SemiBold" FontSize="12" CharacterSpacing="75" Foreground="#80FFFFFF"
-                                               AutomationProperties.Name="{x:Bind Title}" AutomationProperties.HeadingLevel="Level2" />
-                                    <ItemsControl ItemsSource="{x:Bind Rows}" IsTabStop="False">
-                                        <ItemsControl.ItemTemplate>
-                                            <DataTemplate x:DataType="player:PlaybackInfoRow">
-                                                <Grid Padding="0,2" ColumnSpacing="16">
-                                                    <Grid.ColumnDefinitions>
-                                                        <ColumnDefinition Width="Auto" />
-                                                        <ColumnDefinition Width="*" />
-                                                    </Grid.ColumnDefinitions>
-                                                    <TextBlock Text="{x:Bind Label}" FontSize="14" Foreground="#99FFFFFF" />
-                                                    <TextBlock Grid.Column="1" Text="{x:Bind Value}" FontSize="14" Foreground="#E6FFFFFF" TextAlignment="Right"
-                                                               TextTrimming="CharacterEllipsis" Typography.NumeralAlignment="Tabular" />
-                                                </Grid>
-                                            </DataTemplate>
-                                        </ItemsControl.ItemTemplate>
-                                    </ItemsControl>
-                                </StackPanel>
-                            </DataTemplate>
-                        </ItemsControl.ItemTemplate>
-                    </ItemsControl>
+                <ScrollViewer Grid.Row="1" Padding="16,4,16,12" HorizontalScrollMode="Disabled" HorizontalScrollBarVisibility="Disabled"
+                              Visibility="{x:Bind Not(ViewModel.IsPlaybackPreviewShown), Mode=OneWay}">
+                    <StackPanel>
+                        <StackPanel Margin="0,6,0,4" Spacing="4" Visibility="{x:Bind Shows(ViewModel.PlaybackExplanation.Heading), Mode=OneWay}">
+                            <TextBlock Text="{x:Bind ViewModel.PlaybackExplanation.Heading, Mode=OneWay}" TextWrapping="Wrap"
+                                       FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" FontSize="14" Foreground="#E6FFFFFF"
+                                       AutomationProperties.HeadingLevel="Level2" />
+                            <TextBlock Text="{x:Bind ViewModel.PlaybackExplanation.Detail, Mode=OneWay}" TextWrapping="Wrap" FontSize="13" Foreground="#CCFFFFFF" />
+                        </StackPanel>
+                        <ItemsControl ItemsSource="{x:Bind ViewModel.PlaybackInfoSections, Mode=OneWay}" IsTabStop="False">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="player:PlaybackInfoSection">
+                                    <StackPanel Margin="0,8,0,0">
+                                        <TextBlock Text="{x:Bind controls:PlayerMenus.Upper(Title)}" Margin="0,0,0,4" FontFamily="{StaticResource SiloFontSemiBold}"
+                                                   FontWeight="SemiBold" FontSize="12" CharacterSpacing="75" Foreground="#80FFFFFF"
+                                                   AutomationProperties.Name="{x:Bind Title}" AutomationProperties.HeadingLevel="Level2" />
+                                        <ItemsControl ItemsSource="{x:Bind Rows}" IsTabStop="False">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate x:DataType="player:PlaybackInfoRow">
+                                                    <Grid Padding="0,2" ColumnSpacing="16">
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="Auto" />
+                                                            <ColumnDefinition Width="*" />
+                                                        </Grid.ColumnDefinitions>
+                                                        <TextBlock Text="{x:Bind Label}" FontSize="14" Foreground="#99FFFFFF" />
+                                                        <TextBlock Grid.Column="1" Text="{x:Bind Value}" FontSize="14" Foreground="#E6FFFFFF" TextAlignment="Right"
+                                                                   TextTrimming="CharacterEllipsis" Typography.NumeralAlignment="Tabular" />
+                                                    </Grid>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
                 </ScrollViewer>
+                <Grid Grid.Row="1" Padding="16,8,16,12" RowSpacing="12" Visibility="{x:Bind ViewModel.IsPlaybackPreviewShown, Mode=OneWay}">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <ScrollViewer HorizontalScrollMode="Disabled" HorizontalScrollBarVisibility="Disabled">
+                        <StackPanel Spacing="8">
+                            <TextBlock Text="{x:Bind t:AppText.Get('granary.player.info.copyHint')}" TextWrapping="Wrap" FontSize="13" Foreground="#B3FFFFFF" />
+                            <TextBlock Text="{x:Bind ViewModel.PlaybackPreview, Mode=OneWay}" TextWrapping="Wrap" FontSize="13"
+                                       Foreground="#E6FFFFFF" Typography.NumeralAlignment="Tabular" />
+                        </StackPanel>
+                    </ScrollViewer>
+                    <Grid Grid.Row="1" ColumnSpacing="8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="{x:Bind ViewModel.PlaybackCopyStatus, Mode=OneWay}" TextWrapping="Wrap" FontSize="13" Foreground="#CCFFFFFF"
+                                   VerticalAlignment="Center" AutomationProperties.LiveSetting="Polite" />
+                        <Button Grid.Column="1" Style="{StaticResource SiloPlayerPanelButtonStyle}" Click="OnCopyPlaybackInfoClick"
+                                Content="{x:Bind t:AppText.Get('web.settings.webhooks.detail.copy')}" FontSize="13" Padding="14,6" />
+                    </Grid>
+                </Grid>
             </Grid>
         </Border>
 
@@ -1017,9 +1090,13 @@
                 <Vector3Transition Duration="0:0:0.3" />
             </Border.TranslationTransition>
             <StackPanel Spacing="8">
+                <TextBlock Text="{x:Bind ViewModel.ShuffleLabel, Mode=OneWay}" MaxWidth="320" TextTrimming="CharacterEllipsis"
+                           FontSize="12" Foreground="#CCFFFFFF" Visibility="{x:Bind Shows(ViewModel.ShuffleLabel), Mode=OneWay}" />
                 <TextBlock Text="{x:Bind ViewModel.NextUpCardHeading, Mode=OneWay}" FontSize="12" CharacterSpacing="50" Foreground="#99FFFFFF" />
                 <TextBlock Text="{x:Bind ViewModel.NextUpEpisodeText, Mode=OneWay}" MaxWidth="320" TextWrapping="Wrap" FontFamily="{StaticResource SiloFontMedium}"
                            FontWeight="Medium" FontSize="14" Foreground="{StaticResource SiloPlayerForegroundBrush}" />
+                <TextBlock Text="{x:Bind ViewModel.ShuffleError, Mode=OneWay}" TextWrapping="Wrap" MaxWidth="320" FontSize="13"
+                           Foreground="#E6FFFFFF" Visibility="{x:Bind Shows(ViewModel.ShuffleError), Mode=OneWay}" AutomationProperties.LiveSetting="Polite" />
                 <Grid Margin="0,4,0,0" ColumnSpacing="8">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*" />
@@ -1063,11 +1140,25 @@
 
             <ScrollViewer x:Name="NextUpScroller" VerticalScrollBarVisibility="Auto">
                 <StackPanel x:Name="NextUpColumn" MaxWidth="820" Padding="32,24" VerticalAlignment="Center" HorizontalAlignment="Center">
+                    <!-- The web's ShufflePlayingNext names the scope over the heading. -->
+                    <Border Background="#1AFFFFFF" BorderBrush="#1AFFFFFF" BorderThickness="1" CornerRadius="16" Padding="12,4" Margin="0,0,0,12"
+                            HorizontalAlignment="Center" Visibility="{x:Bind Shows(ViewModel.ShuffleLabel), Mode=OneWay}">
+                        <Grid ColumnSpacing="6">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <FontIcon Glyph="&#xE8B1;" FontSize="14" Foreground="{StaticResource SiloPlayerForegroundBrush}" />
+                            <TextBlock Grid.Column="1" Text="{x:Bind ViewModel.ShuffleLabel, Mode=OneWay}" FontSize="12"
+                                       FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"
+                                       Foreground="{StaticResource SiloPlayerForegroundBrush}" />
+                        </Grid>
+                    </Border>
                     <TextBlock Text="{x:Bind ViewModel.NextUpScreenLabel, Mode=OneWay}" HorizontalAlignment="Center" Margin="0,0,0,12"
                                FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" FontSize="11" CharacterSpacing="250"
                                Foreground="#66FFFFFF" />
 
-                    <StackPanel Visibility="{x:Bind ViewModel.HasNextEpisode, Mode=OneWay}" HorizontalAlignment="Center">
+                    <StackPanel Visibility="{x:Bind ViewModel.HasNextItem, Mode=OneWay}" HorizontalAlignment="Center">
                         <Border x:Name="NextUpStillFrame" CornerRadius="16" BorderThickness="1" BorderBrush="#14FFFFFF" Background="#0DFFFFFF"
                                 Margin="0,0,0,20" HorizontalAlignment="Center">
                             <Image x:Name="NextUpStillImage" Stretch="UniformToFill" AutomationProperties.Name="{x:Bind ViewModel.NextUpTitle, Mode=OneWay}" />
@@ -1075,14 +1166,19 @@
                         <StackPanel Spacing="4" HorizontalAlignment="Center">
                             <TextBlock Text="{x:Bind ViewModel.NextUpSeriesTitle, Mode=OneWay}" HorizontalAlignment="Center" FontFamily="{StaticResource SiloFontBold}"
                                        FontWeight="Bold" FontSize="18" Foreground="{StaticResource SiloPlayerForegroundBrush}"
-                                       AutomationProperties.HeadingLevel="Level1" />
-                            <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center">
+                                       TextWrapping="Wrap" TextAlignment="Center" AutomationProperties.HeadingLevel="Level1" />
+                            <Grid ColumnSpacing="8" HorizontalAlignment="Center" Visibility="{x:Bind Shows(ViewModel.NextUpCode), Mode=OneWay}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
                                 <TextBlock Text="{x:Bind ViewModel.NextUpCode, Mode=OneWay}" VerticalAlignment="Center" FontFamily="{StaticResource SiloFontMedium}"
                                            FontWeight="Medium" FontSize="14" Foreground="#99FFFFFF" />
-                                <TextBlock Text="—" VerticalAlignment="Center" FontSize="14" Foreground="#40FFFFFF" AutomationProperties.AccessibilityView="Raw" />
-                                <TextBlock Text="{x:Bind ViewModel.NextUpTitle, Mode=OneWay}" VerticalAlignment="Center" FontFamily="{StaticResource SiloFontSemiBold}"
-                                           FontWeight="SemiBold" FontSize="16" Foreground="{StaticResource SiloPlayerForegroundBrush}" />
-                            </StackPanel>
+                                <TextBlock Grid.Column="1" Text="—" VerticalAlignment="Center" FontSize="14" Foreground="#40FFFFFF" AutomationProperties.AccessibilityView="Raw" />
+                                <TextBlock Grid.Column="2" Text="{x:Bind ViewModel.NextUpTitle, Mode=OneWay}" VerticalAlignment="Center" FontFamily="{StaticResource SiloFontSemiBold}"
+                                           TextWrapping="Wrap" FontWeight="SemiBold" FontSize="16" Foreground="{StaticResource SiloPlayerForegroundBrush}" />
+                            </Grid>
                             <TextBlock Text="{x:Bind ViewModel.NextUpMeta, Mode=OneWay}" HorizontalAlignment="Center" FontSize="12" Foreground="#66FFFFFF" />
                             <TextBlock Text="{x:Bind ViewModel.NextUpOverview, Mode=OneWay}" MaxWidth="576" Margin="0,4,0,0" HorizontalAlignment="Center"
                                        TextAlignment="Center" TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis" FontSize="14" LineHeight="22"
@@ -1095,6 +1191,14 @@
                                 <StackPanel Orientation="Horizontal" Spacing="8">
                                     <FontIcon Glyph="&#xF5B0;" FontSize="14" />
                                     <TextBlock Text="{x:Bind t:AppText.Get('upNext.playNow')}" />
+                                </StackPanel>
+                            </Button>
+                            <Button Style="{StaticResource SiloPlayerPillButtonStyle}" Height="44" Padding="20,0" Background="#1AFFFFFF"
+                                    Visibility="{x:Bind ViewModel.CanPickAnother, Mode=OneWay}" Command="{x:Bind ViewModel.PickAnotherCommand}"
+                                    AutomationProperties.Name="{x:Bind t:AppText.Get('upNext.pickAnother')}">
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <FontIcon Glyph="&#xE8B1;" FontSize="15" />
+                                    <TextBlock Text="{x:Bind t:AppText.Get('upNext.pickAnother')}" />
                                 </StackPanel>
                             </Button>
                             <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center"
@@ -1114,19 +1218,29 @@
                                            Typography.NumeralAlignment="Tabular" Foreground="#80FFFFFF" AutomationProperties.LiveSetting="Polite" />
                             </StackPanel>
                         </StackPanel>
-                        <Button Content="{x:Bind ViewModel.AutoPlayText, Mode=OneWay}" Style="{StaticResource SiloNextUpTextButtonStyle}" Margin="0,10,0,0"
-                                HorizontalAlignment="Center" Command="{x:Bind ViewModel.ToggleAutoPlayCommand}" />
+                        <TextBlock Text="{x:Bind ViewModel.ShuffleError, Mode=OneWay}" HorizontalAlignment="Center" Margin="0,8,0,0" TextWrapping="Wrap"
+                                   FontSize="13" Foreground="#CCFFFFFF" AutomationProperties.LiveSetting="Polite"
+                                   Visibility="{x:Bind Shows(ViewModel.ShuffleError), Mode=OneWay}" />
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="12" Margin="0,10,0,0">
+                            <Button Content="{x:Bind ViewModel.AutoPlayText, Mode=OneWay}" Style="{StaticResource SiloNextUpTextButtonStyle}"
+                                    Command="{x:Bind ViewModel.ToggleAutoPlayCommand}" />
+                            <Button Content="{x:Bind t:AppText.Get('upNext.stopShuffling')}" Style="{StaticResource SiloNextUpTextButtonStyle}"
+                                    Foreground="#99FFFFFF" Visibility="{x:Bind ViewModel.IsShuffling, Mode=OneWay}" Command="{x:Bind ViewModel.StopShufflingCommand}" />
+                        </StackPanel>
                     </StackPanel>
 
-                    <!-- No episode follows. -->
-                    <StackPanel Spacing="8" HorizontalAlignment="Center" Visibility="{x:Bind Not(ViewModel.HasNextEpisode), Mode=OneWay}">
+                    <!-- Neither another episode nor another shuffle pick follows. -->
+                    <StackPanel Spacing="8" HorizontalAlignment="Center" Visibility="{x:Bind Not(ViewModel.HasNextItem), Mode=OneWay}">
                         <TextBlock Text="{x:Bind ViewModel.NextUpFinishedHeading, Mode=OneWay}" HorizontalAlignment="Center" TextAlignment="Center"
                                    TextWrapping="Wrap" FontFamily="{StaticResource SiloFontBold}" FontWeight="Bold" FontSize="24"
                                    Foreground="{StaticResource SiloPlayerForegroundBrush}" AutomationProperties.HeadingLevel="Level1" />
-                        <TextBlock Text="{x:Bind t:AppText.Get('web.player.upNext.noMoreEpisodes')}" MaxWidth="448"
+                        <TextBlock Text="{x:Bind t:AppText.Get('web.player.upNext.noMoreEpisodes')}" MaxWidth="448" Visibility="{x:Bind Not(ViewModel.IsShuffling), Mode=OneWay}"
                                    HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" FontSize="14" Foreground="#80FFFFFF" />
                         <Button x:Name="FinishedBackButton" Content="{x:Bind t:AppText.Get('common.back')}" Style="{StaticResource SiloPlayerPillButtonStyle}" Height="44" Padding="28,0"
                                 Background="#1AFFFFFF" Margin="0,12,0,0" HorizontalAlignment="Center" Command="{x:Bind ViewModel.CloseCommand}" />
+                        <Button Content="{x:Bind t:AppText.Get('upNext.stopShuffling')}" Style="{StaticResource SiloNextUpTextButtonStyle}"
+                                HorizontalAlignment="Center" Foreground="#99FFFFFF" Visibility="{x:Bind ViewModel.IsShuffling, Mode=OneWay}"
+                                Command="{x:Bind ViewModel.StopShufflingCommand}" />
                     </StackPanel>
                 </StackPanel>
             </ScrollViewer>
@@ -1173,8 +1287,9 @@
                                      IsWarning="{x:Bind ViewModel.IsNoticeWarning, Mode=OneWay}"
                                      Visibility="{x:Bind ShowsInWindow(ViewModel.HasNotice, IsCompact), Mode=OneWay}" />
 
-        <!-- Add Subtitles and Subtitle appearance: over everything, as the web's dialogs (PlayerPage.Subtitles.cs). -->
+        <!-- The subtitle dialogs over everything, as on the web (PlayerPage.Subtitles.cs). -->
         <controls:AddSubtitlesPanel x:Name="AddSubtitlesPanel" Canvas.ZIndex="5" Visibility="Collapsed" />
+        <controls:SubtitleAiPanel x:Name="AiPanel" Canvas.ZIndex="5" Visibility="{x:Bind SubtitleAi.IsVisible, Mode=OneWay}" />
         <controls:SubtitleAppearancePanel x:Name="AppearancePanel" Canvas.ZIndex="5"
                                           Visibility="{x:Bind ShowsInWindow(ViewModel.IsAppearanceOpen, IsCompact), Mode=OneWay}" />
 
@@ -1288,7 +1403,7 @@
                           Chapters="{x:Bind ViewModel.ChapterMarks, Mode=OneWay}"
                           Trickplay="{x:Bind ViewModel.Trickplay, Mode=OneWay}"
                           IsEnabled="{x:Bind ViewModel.CanSeek, Mode=OneWay}"
-                          SeekRequested="OnSeekRequested" />
+                          DragStarted="OnSeekDragStarted" StepRequested="OnStepRequested" SeekRequested="OnSeekRequested" />
 
         <!--
             The picture in the bar: a click on it brings the full player back, its only way there. Under the pointer, or with

@@ -461,6 +461,12 @@ View models build `MediaCard`s with the texts already worded; the controls only 
   left; a letter jumped to is not kept. A file from before holds only the tab, and the library then opens by title; one
   from before several genres were kept holds one genre, which opens picked. A sort the library's type does not offer
   opens by title.
+- Shuffle sits beside the library tabs for movie, TV and mixed libraries. Open a collection on the Collections tab
+  and the button moves to its heading and plays from that collection. A personal, shared or server collection's own
+  page has Shuffle beside its title, ahead of Edit and ⋯ where those show. A series with more than one episode and
+  a season with two or more playable episodes have Shuffle first in ⋮, as in the web's `ActionBar`. Only the scopes
+  the server offers this profile show the action. It plays the first pick immediately. Leaving the player returns
+  to the page underneath.
 - The Library view's bar (`LibraryBrowseViewModel`): the sort, the order and Filters with its count. The sorts are the
   web's (`lib/querySortOptions.ts`) in its words, each starting in its own order: Title (A to Z), Date Added, Release
   Date, Latest Episode Air Date and Latest Episode Added (a series library only), Year, Content Rating (A to Z), Duration,
@@ -655,7 +661,8 @@ View models build `MediaCard`s with the texts already worded; the controls only 
   columns. Under another sort the first rows say "In your library" with "Sorted by Year" and an underlined "Back to
   relevance" under it, "Show all results →" moves to that heading, the more rows go on without a heading, and People
   follow them. "In your library" shows "All results in your library" over every title, read on as the grid scrolls; the
-  request view shows Request to add below. With no library titles, or a failed search, Request to add stands in on the
+  request view shows Request to add below. When scrolling has to restart a changed listing, the new first page
+  replaces the overview's titles too. With no library titles, or a failed search, Request to add stands in on the
   overview, and paging it keeps the overview. A request view falls back to the overview once TMDB has nothing for the
   text (one character, no requests). "No items found." shows only when nothing at all was found: no titles, people,
   box sets or titles to request.
@@ -919,14 +926,16 @@ View models build `MediaCard`s with the texts already worded; the controls only 
   - Report an issue (the web's `ActionBar.tsx` and `components/issues/ReportProblemDialog.tsx`, the flag icon) is last in ⋮
     on a movie, series, season or episode while the server takes reports from the profile (api-contract 7.20). It opens
     the web's dialog, 420 wide: "Report an issue", the title it is about ("Masterplan", "Lupin · Season 3", "Lupin ·
-    S03E01 · Chapter 1"), "Only you and the admins can see your report." ("Only you and the admins can see your report
-    in Silo. It's also sent, with your name, to the issue tracker the admins use." while a tracker is connected), "What's wrong?" with
+    S03E01 · Chapter 1"), "What's wrong?" with
     the server's categories as round chips that wrap (Video, Audio, Subtitles, Details or artwork, Wrong version or
     edition, Other; the chosen one in the accent, the others raised and outlined), Version for a movie or episode with
     two or more files (All versions, then each file as the web's report names it, such as "Director's Cut · 2160p ·
     HEVC", starting on the one picked on the page, else All versions; a single file, a series and a season have none and
     send no version), "Details (optional)", or "Details" with "Describe the issue to report it under Other." for Other, a
-    note box with the web's example, and Cancel and "Report issue" ("Sending…"). Over 2000 characters it says "Keep it
+    note box with the web's example, and Cancel and "Report issue" ("Sending…"). Below the box, "Details about this
+    title are included." in muted 12 px text. Once the server answers, it adds "Only you and the admins can see your
+    report." or "Only you and the admins can see your report in Silo. It's also sent, with your name, to the issue
+    tracker the admins use." while a tracker is connected. Over 2000 characters it says "Keep it
     under 2000 characters." and does not send. A refusal stays in the dialog in red: "You can't report more issues right
     now. Try again later." (the daily limit), "You have too many open issues. You can report more once some are
     resolved.", "This title isn't available to you anymore.", "Issues are turned off on this server." (the entry then
@@ -1431,7 +1440,9 @@ In the full player:
 | Right stick's click | Full screen on and off. |
 
 With focus on a control the bar waits as long as for a remote (5 s) and then hides, and focus goes back to the picture.
-In a menu the D-pad moves, A picks and B closes; the bumpers, the triggers and the right stick wait until it is closed.
+In a menu the D-pad moves, A picks and B closes. A held direction stops repeating when the menu opens or closes.
+Release a trigger or centre the volume stick used in the menu before using it again in the player.
+During a reload and on the Playing Next screen, the player drops any pending seek and ignores held triggers.
 A seek being made when a menu opens (a trigger still pulled, or a step still waiting) is sent at once, to where the seek
 bar showed it. A seek made otherwise meanwhile (a key, a click or drag on the seek bar, a skip button, a chapter, the
 D-pad on the focused seek bar) replaces it: the pad's is dropped unsent, and a trigger or a direction still held does nothing more until it is let
@@ -1596,7 +1607,8 @@ entry is chosen, and a controller's bumpers, which go from the chosen entry, do 
 - **Playback**: Quality (preferred quality, maximum bitrate with "No limit", lower quality when buffering, and this
   connection's learned limit with Reset), This PC ("Kept on this PC, not in your profile.": Direct play without
   hardware decoding, a switch, off by default, counting from the next title, its text saying a fixed Quality can still convert a file; Read-ahead buffer (Granary's own), a
-  select labelled by the size read ahead in the language's numbers, Default (384 MB), 150 MB, 768 MB, 1 GB and 2 GB, with
+  select labelled by the size read ahead in the language's numbers, Default (384 MB), 150 MB, 768 MB, 1 GB, 2 GB and
+  Auto (bitrate and connection). Auto chooses a new limit at each stream load. The description reads
   "How much of a title Granary reads ahead. More helps on a slow or unsteady network or NAS, and takes as much more memory
   while a title plays. Cache settings in your mpv.conf come first. Counts from the next title you play."; search finds it
   by cache, buffer, stutter, network and NAS too (docs/architecture.md, "Read-ahead buffer"); Up and Down in the player, a select with
@@ -2008,11 +2020,12 @@ entry is chosen, and a controller's bumpers, which go from the chosen entry, do 
 
 For an administrator (`Account.IsAdmin`) the sidebar offers Admin above Settings, as the web's does. As Settings, the app's
 sidebar gives way to the area's own (`AdminPage`, 260 px): "← Back to App", "Admin", MONITOR with Dashboard and
-Activity (the web's "2 live" in red beside it while streams run), MANAGE with Issues and Users (the one page of the web's Users
+Activity (the web's "2 live" in red beside it while streams run), MANAGE with Requests, Issues and Users (the one page of the web's Users
 topic Granary has, with its Users, Invitations and Invite Codes tabs), and BUILD at its foot ("1715 · 13ad7a74", "dev build", "load failed"); as in Settings, the head and
-BUILD stay and the pages between them scroll in a window too short for them. The pages switch inside
+BUILD stay and the pages between them scroll in a window too short for them. Request integration settings open in Silo web. The pages switch inside
 the area, not in the app's history, so Back to App leaves it in one step. Pages scroll in a centred column of at most
-1400 px, padded 40 px; cards are the surface with a hairline and 16 px corners.
+1400 px, padded 40 px; cards are the surface with a hairline and 16 px corners. Administrators can send
+commands on Activity, decide requests, handle issues and manage accounts, invitations and invite codes.
 
 - **Words**: the web's admin pages', by their keys, so they come in the language on screen: the area's sidebar, the
   Dashboard's widgets, Activity with its IP lookup and a stream's commands and answers, and the activity indicator
@@ -2064,6 +2077,12 @@ the area, not in the app's history, so Back to App leaves it in one step. Pages 
   the web's. "No active streams" or "No streams match your filters" when nothing shows. The page's subtitle stays
   "2 active streams across 1 node": the web's summary line after it (video transcodes, the bandwidth out, remote and
   paused streams) is not taken yet.
+- **Requests** (`AdminRequestsView`, following Silo's `admin-requests/RequestQueue.tsx`) opens on Needs approval
+  when any requests await a decision. Otherwise it starts on In progress. Failed and Done have their own tabs.
+  Counts cover the whole queue. Search by title, filter by media type or select a requester to see just their requests.
+  Open a row for its history, progress and delivery targets. A pending request offers Approve and Decline. The dialog
+  for declining or cancelling accepts an optional reason. A failed delivery offers Retry or Close. A reload keeps the
+  chosen filters and reflects decisions already made by another administrator. Settings opens Silo web.
 - **Issues** (`AdminIssuesView` on `AdminIssuesViewModel`, the web's `pages/admin-issues`) has the open count beside it
   in MANAGE for an acting administrator. The queue opens on Open, with counts on all three status tabs. Pick a
   category or search after a 300 ms pause. Each row has the poster, report count, latest description and tracker
@@ -2357,7 +2376,7 @@ for the window that the app, the player and a trailer share; `AppWindow`'s full-
 `Views/PlayerPage` on `PlayerViewModel`, drawn as the server's web player (`web/src/player`, measured below).
 
 - **Words**: the web player's, by its keys, so they come in the language on screen: the buttons and their menus, the
-  subtitle menu with its timing and sync notices, Add Subtitles, Subtitle appearance, the marker editor, the playback
+  subtitle menu with its timing and sync notices, Add Subtitles, AI subtitles, Subtitle appearance, the marker editor, the playback
   info, the skip pills, the Up Next card and the Playing Next screen, the sleep timer, the Watch Party panel, the
   server's notices and the minimized bar ("Return to player", "Stop playback", as the web's player bar). A heading the
   web writes in mixed case and shows in capitals is put in capitals by the language's rules ("AUDIO", "UP NEXT IN 34S").
@@ -2381,7 +2400,7 @@ for the window that the app, the player and a trailer share; `AppWindow`'s full-
   the server answers), the skip pills, the audio and subtitle menus (the subtitle files
   kept with the download, then the tracks inside the file), the speed, both delays, the sleep timer and the next episode
   are as for a stream. What needs the server's own stream is not there: the settings gear has no Quality and no Version
-  rows, the subtitle menu has no Add Subtitles, there is no Edit markers button and no subtitle sync. The seek bar's
+  rows, the subtitle menu has no Add Subtitles or AI subtitles, there is no Edit markers button and no subtitle sync. The seek bar's
   bubble shows the picture as for a stream while the server answers and the file the download was made from has
   previews; without the server it shows the time and chapter only. The playback info says "Play method: Offline file" (the Apple app's stats' word) and "Protocol:
   file" under Player, has no Playback Stream Info, and shows the file under Current Source File as the download's
@@ -2524,7 +2543,7 @@ for the window that the app, the player and a trailer share; `AppWindow`'s full-
   up to 10 s either way; disabled while no subtitle shows), the value ("+300 ms") and Reset: subtitles move at once,
   and the profile's `player.subtitle_sync_ms` is saved once the nudges settle for 600 ms, as the web's, or at the
   stop; a value this device kept for itself is cleared, so the profile's counts, as the web does. Under a line
-  "Add Subtitles…" and "Appearance…" (palette glyph), white 70 %.
+  "Add Subtitles…", the AI action where available and "Appearance…" (palette glyph), white 70 %.
   Subtitle sync (`SubtitleSyncTracker`, `SubtitleTimingPanel`, the web's `TimingControls`; api-contract 9.8), where the
   server offers it: a stored or external track's row gets its timing as a third line (12 px, white 50 %): "Syncing… 40%",
   "Synced −3.0 s", "Timing adjusted +1.0 s · 25→23.976 fps", "Already in sync", "Doesn't match this video", "Sync
@@ -2564,6 +2583,19 @@ for the window that the app, the player and a trailer share; `AppWindow`'s full-
   otherwise, Norwegian for Bokmål and Nynorsk, else English) for each title, until the viewer picks one, which stays
   while the page plays; the upload starts on the search's language each time, as the web's form. A stored subtitle closes
   the dialog and shows as the viewer's pick once a new plan lists it; the stream reloads where the viewer is.
+- **AI subtitles** (`SubtitleAiPanel`, the web's `SubtitleTranslateModal`, Android's `AiTranslateSheet`,
+  api-contract 9.9). "Translate with AI…" shows for supported text subtitles, "Generate subtitles with AI…"
+  when only audio is available. The card (440 px, neutral 900, radius 8 on black 80 %) offers "From subtitles"
+  and "From audio" when Silo supports both and the file has both. Choose embedded text or an external or
+  downloaded SRT or WebVTT subtitle, or an audio track (the one playing first). The target starts on the
+  profile's subtitle language where listed, else English. Matching the audio's language transcribes it.
+  With transcription alone there is no language picker. The transcription allowance shows under the audio
+  choices and turns amber when used up. While Silo works, the card and menu row show progress. Tab stays in
+  the card. Esc, Back, ✕ or a click beside it closes it and leaves the job running. Cancel asks Silo to stop.
+  The mini view and docked bar hide the card and take back the keys and controller. The card regains focus
+  with its choices intact on returning to the full player, unless the job finished while it was hidden.
+  Errors show in red or as a notice when the card is closed. Playback continues until the finished track
+  shows as the viewer's pick, with a stream reload at the current position if needed.
 - **Subtitle appearance** (`SubtitleAppearancePanel`, the web's `SubtitleAppearancePanelView`): a 640 px glass card
   (`#111114` at 95 %, radius 16, white 10 % edge) on black 70 %; "CAPTIONS" over "Subtitle appearance" and a round
   ✕; a 112 px preview strip ("The quick brown fox / jumps over the lazy dog." at the web player's cue sizes); BRIGHTNESS
@@ -2597,6 +2629,12 @@ for the window that the app, the player and a trailer share; `AppWindow`'s full-
   open one 10 px with a white ring) with a white 6 by 16 px handle at each end of the open kind; dragging one moves that
   end, never past the other (0.5 s apart), with "Intro end 0:50" above it. A new part gets a minute on the other side.
   Esc closes the panel first; another title closes it.
+- **Report an issue** (the web's `WatchIssueReport.tsx` and `ReportProblemDialog.tsx`). The flag is the last row in
+  the gear menu while a movie or episode streams and the server accepts reports from this viewer. It opens the title
+  page's dialog over the picture. Playback pauses and stays paused, except in a Watch Party where the room plays on.
+  The subject includes the time at opening ("Severance · S01E05 · The You You Are · at 12:34"). The playing file is
+  fixed, so the dialog has no Version picker. Below Details it says "Playback details (version and timestamp) are
+  included." followed by who sees the report. Only "Report issue" sends it. Cancel, Esc and Back discard a draft.
 - **Settings menu** (the web's QualityMenu): a gear pill (white 8 %) that names the quality ("Auto", "720p Medium"),
   "…" while the plan changes, and, at a speed other than 1×, a white badge with it ("1.5×"). Below 640 px (the web's
   `sm`) the pill leaves the quality out. Granary's own, as the web shows none: a dot 6.5 px across fills the gear's hole
@@ -2633,6 +2671,14 @@ for the window that the app, the player and a trailer share; `AppWindow`'s full-
   sample rate). It describes the stream the player loaded, as the gear's dot does: during a switch the one
   before, until the new one loads. Labels white 60 %, values white 90 % on the right; read again every second while it
   shows; it stays while the controls fade, until closed.
+  Above the rows, Direct Play and Direct Streaming explain what the server sends. A transcode instead asks
+  “Why is it transcoding?” and gives the reason the server reported, such as a fixed quality or subtitles it needs to
+  draw into the video. An unknown reason says so. When an unfamiliar server transformation alone makes a remux
+  count as a transcode, both the panel and the preview say Transcode and leave the reason unknown. A local file
+  has no server explanation.
+  **Copy** beside Close opens a preview in the same panel. It holds the measurements still while the viewer reads
+  them. Copy below the preview writes exactly that text to the clipboard and shows whether it succeeded. Back
+  returns to the live rows. A new stream or title also leaves the preview.
 - **Watch Party panel** (the web's WatchTogetherPanel), while the room plays its title and has not ended or gone to
   another device: 224 px, black at 80 %, a white 10 % border, radius 12, under Exit on the right, fading with the
   controls (faded, it takes no clicks and no keyboard focus). "WATCH PARTY", the connection's dot (emerald connected,
@@ -2723,8 +2769,11 @@ for the window that the app, the player and a trailer share; `AppWindow`'s full-
   lines sit left under it. A download shows the previews kept with it, also without a connection; one made before
   they were kept gets them at its next refresh while the server answers. The part under the pointer grows to 8 px with a white 80 % ring. It seeks on click and when a drag is released, never while dragging or when the
   position moves on, and keeps the target until playback has caught up, so the bar does not jump back. Keys:
-  Left and Right by the skip intervals, Shift for 5 s, Home, End. Screen readers get a slider whose value
-  is the position in words.
+  Left and Right by the skip intervals, Shift for 5 s, Home, End. On a server stream, a sequence of Left or Right
+  presses moves the preview immediately and seeks once, 200 ms after the last press. The same applies to the
+  gamepad's bumper jumps when chapters are unavailable. A drag replaces a pending preview and seeks on release.
+  Local files, downloads, Watch Parties and explicit positions keep their existing controls. Screen readers get a
+  slider whose value is the position in words.
 - **Skip pill** (the web's `IntroSkipButton`): bottom right, 28 px off the corner and above the bar while the
   controls show; 44 px high, black at 75 % with a white 20 % edge, 14 px semibold. Every pill fills from the left
   in white 15 % over its 10 s (Silo's apps' time; the web still has 5 s); after an automatic skip "Watch Intro" with
@@ -2755,9 +2804,8 @@ for the window that the app, the player and a trailer share; `AppWindow`'s full-
   app (`TvIntroAutoSkipBanner`), and so does Play Next Up
   of the next episode's card: Enter, a remote's OK and a game controller's A press what shows, with its ring after a key
   or the pad. Only from the picture: a control the viewer is on, an open menu, a panel and the marker editor keep focus,
-  and so does a seek being made (a drag, a pad's seek); the prompt then gets focus when the controls hide. A control of
-  the hidden bar is none the viewer is on: one the mouse pressed keeps focus as the bar hides, and the prompt takes it
-  from there, so Enter does not press that control unseen. The other keys
+  and so does a seek being made (a drag, a pad's seek). When the controls hide, focus leaves even a button the
+  mouse pressed. A visible timed prompt takes it, otherwise it returns to the picture. The other keys
   go on as on the picture: Space plays and pauses, Left and Right skip, Up brings the controls. When the prompt goes,
   focus is the picture's again (`PlayerPage.SkipPrompt.cs`).
 - **Plan change** (Granary's own; `PlayerViewModel.PlanChange`): while the stream is planned anew, Granary's mark runs
@@ -2784,7 +2832,14 @@ for the window that the app, the player and a trailer share; `AppWindow`'s full-
     `playback.auto_play_next`. On Deck (Continue Watching without this series) runs along the bottom; Close (Esc) top
     right. The video plays on in a 320 px window top left (radius 16), a click on it returns to it; it fades out at
     the end. Enter plays the next episode.
-  - Without a next episode the screen says "You've finished {series}" with Back. A movie's end goes back.
+  - Without a next episode the screen says "You've finished {series}" with Back. A movie's end goes back outside a shuffle.
+  - During **Shuffle** the same card and screen offer the server's next pick for movies and episodes alike. The
+    web's `ShufflePlayingNext` names the scope in a pill ("Shuffling Lupin · Season 2") above "UP NEXT AT RANDOM".
+    A movie shows its title and backdrop. An episode shows its own series, still and code or air date with the
+    profile's spoiler protection. Pick Another beside Play Next Up exchanges the pick and a new title gets the
+    full countdown. Cancel or a click on the small video turns away the prompt until the end and stops auto-play
+    for this pick. Stop shuffling under the buttons ends the shuffle and exits. With only this title left or
+    nothing playable the screen says Finished and waits. A title chosen from On Deck plays normally.
 - **States**: preparing shows Exit and a spinner, no transport. A picture that stands still puts a spinner on a dark
   disc over it once that has lasted 500 ms, as the web delays its spinner so brief stalls do not flash it: buffering,
   reconnecting, and during a plan change the wait for the new stream (the web's spinner comes from the video's
@@ -2882,9 +2937,9 @@ for the window that the app, the player and a trailer share; `AppWindow`'s full-
   Backspace with the controls shown
   hide them, as the TV app's ladder has it, unless paused, a skip pill shows (Back turns it away; not the Skip Intro back
   with the controls, which hides with them) or the marker editor is
-  open; focus moves to the page, so the controls hide by themselves again after the next key. Esc keeps the web's
+  open. Holding Back keeps the controls hidden until the next press. Esc keeps the web's
   keys. A held OK does not press the button it lands on. Space wins over a
-  focused button, but for the Skip Intro back with the controls, which it presses (see "Skip pill"); arrows go to a focused slider first, Ctrl+Left and Ctrl+Right do not. Nothing applies while a text field, an open menu or the Add Subtitles or appearance panel has focus
+  focused button, but for the Skip Intro back with the controls, which it presses (see "Skip pill"); arrows go to a focused slider first, Ctrl+Left and Ctrl+Right do not. Nothing applies while a text field, an open menu or a subtitle panel has focus
   (Esc, Backspace and the remote's Back close the panel, focus back on Subtitles), or with Ctrl, Alt, Shift or Windows
   held, but for Ctrl+Left and Ctrl+Right (Ctrl alone). The keys are handled on the page, not as keyboard
   accelerators, so no accelerator tooltip appears; the buttons announce them through
@@ -2898,8 +2953,8 @@ for the window that the app, the player and a trailer share; `AppWindow`'s full-
   click on the picture and F11, the window's, still switch. Playback info hidden: its panel closes and does not
   open. Fill screen hidden: the whole picture shows again. Edit markers hidden: the marker panel does not open; one that
   is open stays, with its draft, until it is saved or closed. Sleep timer hidden: a running timer ends. Audio, Subtitles
-  and Playback settings hidden: Down never opens their menu. Playback settings hidden: speed, audio delay, version and
-  quality are out of reach, as the viewer chose. Granary has no key for Playback info.
+  and Playback settings hidden: Down never opens their menu. Hiding Playback settings hides speed, audio delay, version,
+  quality and the player's Report an issue. Granary has no key for Playback info.
 
 ### The web player, measured (reference for phase 3d)
 
@@ -2922,8 +2977,8 @@ apps decide how the player behaves (track choice, switching, saving picks); the 
   48.000 Hz" (11 px, white 55 %).
 - **Captions** (420 px): "Off" first; a row per subtitle with its language, chips on the right for format and
   source ("SRT", "EMBEDDED" / "EXTERNAL", 10 px, white 50 % on white 10 %), and a second line for SDH or the
-  file name and "Synced +8.7 s". Then a DELAY row (− 0 ms + and Reset, 12 px), "Add Subtitles…" and
-  "Appearance…".
+  file name and "Synced +8.7 s". Then a DELAY row (− 0 ms + and Reset, 12 px), "Add Subtitles…", the AI
+  action where available and "Appearance…".
 - **Settings**: SPEED with a value ("1x") and a slider from 0.5x to 3x with ticks; QUALITY with "Auto" (a filled
   check) and the plan's qualities, the bitrate right-aligned and muted ("1080p Medium 6 Mbps" … "360p 300 kbps").
 

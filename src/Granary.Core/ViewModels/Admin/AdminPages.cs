@@ -8,6 +8,9 @@ public static class AdminPages
     /// <summary>The playback sessions running now.</summary>
     public const string Activity = "activity";
 
+    /// <summary>The media request queue and its decisions.</summary>
+    public const string Requests = "requests";
+
     /// <summary>Problems reported by viewers.</summary>
     public const string Issues = "issues";
 

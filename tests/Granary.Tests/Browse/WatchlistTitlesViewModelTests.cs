@@ -52,7 +52,8 @@ public sealed class WatchlistTitlesViewModelTests
         harness.Logs.For<PersonalListViewModel>(),
         changes,
         new CollectionsApi(harness.Silo.Http),
-        confirmation ?? new FakeConfirmation());
+        confirmation ?? new FakeConfirmation(),
+        shuffles: new LibraryPageApi(harness.Silo.Http));
 
     private WatchlistTitlesViewModel Create() => CreateTitles(_harness, _harness.ViewerState);
 

@@ -1,7 +1,6 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Granary.Core.Abstractions;
-using Granary.Core.Api;
 using Granary.Core.Api.Catalog;
 using Granary.Core.Api.Images;
 using Granary.Core.Auth;
@@ -31,11 +30,6 @@ public enum LibraryTab
 /// </summary>
 public sealed partial class LibraryViewModel : ObservableObject
 {
-    /// <summary>The web's words when a shuffle finds nothing to play (hooks/queries/shuffles.ts).</summary>
-    public static string ShuffleNothingPlayable => AppText.Get("shuffle.nothingToPlay");
-
-    public static string ShuffleFailed => AppText.Get("web.shuffle.startFailed");
-
     /// <summary>
     /// How long a visit may show what an earlier one loaded. Artwork URLs are presigned for a few hours
     /// (docs/api-contract.md, 7.10), so a page kept longer reloads instead of showing expired posters.
@@ -51,7 +45,6 @@ public sealed partial class LibraryViewModel : ObservableObject
     private readonly ISessionManager _session;
     private readonly CatalogApi _catalog;
     private readonly VisibleLibraries _libraries;
-    private readonly LibraryPageApi _pages;
     private readonly ImageParameterCache _images;
     private readonly INavigationService _navigation;
     private readonly IUiDispatcher _dispatcher;
@@ -60,7 +53,6 @@ public sealed partial class LibraryViewModel : ObservableObject
     private readonly ViewerStateChanges? _changes;
     private readonly EpisodeSpoilerSettings? _spoilers;
     private readonly LibraryTabs? _tabs;
-    private readonly Dictionary<(string ServerId, string? ProfileId), bool> _serverCanShuffle = [];
     private (string? ServerId, string? ProfileId, string? LibraryId)? _loaded;
     private DateTimeOffset _loadedAt;
     private long _rowsVersion;
@@ -87,7 +79,6 @@ public sealed partial class LibraryViewModel : ObservableObject
         _session = session;
         _catalog = catalog;
         _libraries = libraries;
-        _pages = pages;
         _images = images;
         _navigation = navigation;
         _dispatcher = dispatcher;
@@ -102,7 +93,22 @@ public sealed partial class LibraryViewModel : ObservableObject
         Browse.Remember = state => _tabs is not null && _server is { } shown && _library is { } library
             ? _tabs.RememberBrowseAsync(shown.Id, _session.ProfileId, library.Id, state)
             : Task.CompletedTask;
+        Shuffle = new ShuffleAction(session, pages, navigation, logger, message => ShuffleMessage = message);
         Collections = new LibraryCollectionsViewModel(pages, catalog, images, logger);
+        Collections.PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName == nameof(Collections.OpenCollection))
+            {
+                ShowShuffleScope();
+            }
+        };
+        Collections.Items.PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName == nameof(Collections.Items.State))
+            {
+                ShowShuffleScope();
+            }
+        };
     }
 
     public LibraryRowsViewModel Recommended { get; }
@@ -131,9 +137,7 @@ public sealed partial class LibraryViewModel : ObservableObject
     [NotifyPropertyChangedFor(nameof(IsRecommendedTab), nameof(IsLibraryTab), nameof(IsCollectionsTab))]
     public partial LibraryTab SelectedTab { get; private set; }
 
-    /// <summary>Shuffle shows only for movie, series and mixed libraries on a server that can shuffle them.</summary>
-    [ObservableProperty]
-    public partial bool CanShuffle { get; private set; }
+    public ShuffleAction Shuffle { get; }
 
     /// <summary>Why a shuffle did not start; shown until dismissed.</summary>
     [ObservableProperty]
@@ -207,6 +211,7 @@ public sealed partial class LibraryViewModel : ObservableObject
         if (_isActive)
         {
             _isActive = false;
+            Shuffle.StartCommand.Cancel();
             _session.Changed -= OnSessionChanged;
             _spoilers?.PropertyChanged -= OnSpoilersChanged;
         }
@@ -241,49 +246,6 @@ public sealed partial class LibraryViewModel : ObservableObject
         if (card is { IsPlaceholder: false })
         {
             _navigation.NavigateTo(AppRoute.Item, card.Id);
-        }
-    }
-
-    /// <summary>Opens a random movie or episode of the library (the first pick of a server-side shuffle).</summary>
-    [RelayCommand]
-    private async Task ShuffleAsync()
-    {
-        if (_server is not { } server || _library is not { } library)
-        {
-            return;
-        }
-        ShuffleMessage = "";
-        var token = _run.Token;
-        try
-        {
-            var shuffle = await _pages.StartLibraryShuffleAsync(server.BaseUri, library.Id, token);
-            if (token.IsCancellationRequested || !_isActive)
-            {
-                return;
-            }
-            if (shuffle.Current is { ContentId.Length: > 0 } pick)
-            {
-                _navigation.NavigateTo(AppRoute.Item, pick.ContentId);
-            }
-            else
-            {
-                ShuffleMessage = ShuffleNothingPlayable;
-            }
-        }
-        catch (Exception ex) when (LibraryErrors.IsExpected(ex))
-        {
-            if (token.IsCancellationRequested)
-            {
-                // Another library took over.
-                return;
-            }
-            if (ex is SiloApiException { Status: 409 })
-            {
-                ShuffleMessage = ShuffleNothingPlayable;
-                return;
-            }
-            _logger.LogWarning(ex, "Could not start a shuffle of a library");
-            ShuffleMessage = ShuffleFailed;
         }
     }
 
@@ -349,7 +311,9 @@ public sealed partial class LibraryViewModel : ObservableObject
         }
         Collections.Initialize(server, library, _sizes);
         State = LibraryLoadState.Ready;
-        await Task.WhenAll(StartTabAsync(SelectedTab, cancellationToken), UpdateShuffleAsync(server, library, cancellationToken));
+        ShowShuffleScope();
+        var shuffle = IsVideoLibrary(library) ? Shuffle.LoadAsync(server, _loaded?.ProfileId, cancellationToken) : Task.CompletedTask;
+        await Task.WhenAll(StartTabAsync(SelectedTab, cancellationToken), shuffle);
     }
 
     // A retry or a refresh keeps the tab. Otherwise the library opens on the tab it was last left on for this server and
@@ -409,35 +373,19 @@ public sealed partial class LibraryViewModel : ObservableObject
         }
     }
 
-    private async Task UpdateShuffleAsync(ServerEntry server, Library library, CancellationToken cancellationToken)
+    private static bool IsVideoLibrary(Library library) => ShuffleLibraryTypes.Contains((library.Type ?? "").Trim());
+
+    partial void OnSelectedTabChanged(LibraryTab value) => ShowShuffleScope();
+
+    private void ShowShuffleScope()
     {
-        if (!ShuffleLibraryTypes.Contains((library.Type ?? "").Trim()))
+        if (_library is not { } library || !IsVideoLibrary(library))
         {
             return;
         }
-        var key = (server.Id, _session.ProfileId);
-        if (!_serverCanShuffle.TryGetValue(key, out bool canShuffle))
-        {
-            try
-            {
-                var capability = await _pages.GetShuffleCapabilityAsync(server.BaseUri, cancellationToken);
-                canShuffle = capability.CanShuffle(LibraryPageApi.LibraryScope);
-                _serverCanShuffle[key] = canShuffle;
-            }
-            catch (Exception ex) when (LibraryErrors.IsExpected(ex))
-            {
-                // Shuffle stays hidden; the next visit asks again.
-                if (!cancellationToken.IsCancellationRequested)
-                {
-                    _logger.LogWarning(ex, "Could not read whether the server can shuffle");
-                }
-                return;
-            }
-        }
-        if (!cancellationToken.IsCancellationRequested)
-        {
-            CanShuffle = canShuffle;
-        }
+        Shuffle.SetScope(IsCollectionsTab && Collections.IsCollectionOpen
+            ? Collections.ShuffleScope
+            : new LibraryShuffleScope(LibraryPageApi.LibraryScope, library.Id));
     }
 
     private CancellationToken Restart(LibraryTab tab)
@@ -452,7 +400,7 @@ public sealed partial class LibraryViewModel : ObservableObject
         LibraryName = "";
         ErrorMessage = "";
         ShuffleMessage = "";
-        CanShuffle = false;
+        Shuffle.Reset();
         SelectedTab = tab;
         Recommended.Reset();
         Browse.Clear();

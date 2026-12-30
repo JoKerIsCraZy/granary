@@ -144,6 +144,26 @@ public sealed class LocalRouteTests : IDisposable
         Assert.Single(_saved);
     }
 
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task ASingleAttempt_DoesNotTryTheSavedAddressAfterALocalFailure(bool replaced)
+    {
+        _lan = _ => throw Failure();
+        _routes.Use(Route());
+        using var request = new HttpRequestMessage(HttpMethod.Post, "https://silo.example/api/v2/subtitles/ai/translate");
+        request.Options.Set(SiloRequestOptions.SingleAttempt, true);
+
+        await Assert.ThrowsAsync<HttpRequestException>(() => Send(request));
+
+        Assert.Single(_local);
+        Assert.Empty(_saved);
+        Assert.Null(_routes.Find(Saved));
+
+        Exception Failure() => replaced ? new ObjectDisposedException("route")
+            : new HttpRequestException(HttpRequestError.ConnectionError, "connection lost");
+    }
+
     [Fact]
     public async Task AWriteWhoseRouteDidNotConnect_GoesToTheSavedAddress_WithItsBody()
     {

@@ -12,6 +12,12 @@ public sealed record MediaSource(
     int? AudioStream = null,
     int? SubtitleStream = null)
 {
+    /// <summary>Estimated rate of the delivered stream. Zero when no rate was reported.</summary>
+    public long BitrateKbps { get; init; }
+
+    /// <summary>The server applied a limit after buffering on this connection.</summary>
+    public bool IsBandwidthLimited { get; init; }
+
     public static MediaSource Local(string path, TimeSpan? start = null) => new(new Uri(Path.GetFullPath(path)), [], start);
 }
 

@@ -169,6 +169,7 @@ public sealed class ReportProblemTests
         Assert.Equal("Masterplan", dialog.Subject);
         Assert.Equal("Report an issue", dialog.Title);
         Assert.Equal("Only you and the admins can see your report.", dialog.Intro);
+        Assert.Equal("Details about this title are included. Only you and the admins can see your report.", dialog.Disclosure);
         // One this client doesn't know reads as Other, once.
         Assert.Equal(["Audio", "Video", "Other"], dialog.Categories.Select(c => c.Label));
         Assert.Equal("What's wrong?", dialog.CategoryHeading);
@@ -295,6 +296,9 @@ public sealed class ReportProblemTests
         Assert.Equal("Out of sync after the opening credits.", body.GetProperty("description").GetString());
         // One version: the server records it either way.
         Assert.False(body.TryGetProperty("media_file_id", out _));
+        Assert.False(body.TryGetProperty("position_ms", out _));
+        Assert.False(body.TryGetProperty("playback_session_id", out _));
+        Assert.False(body.TryGetProperty("client_observations", out _));
         Assert.True(dialog.IsSent);
         Assert.Equal("Issue reported", dialog.SentTitle);
         Assert.Equal("Thanks. You'll be notified when an admin replies or updates it.", dialog.SentText);

@@ -8,6 +8,13 @@ public sealed record PlayingEpisode(string ContentId, string SeriesId, string Se
 /// <summary>The episode of a series that plays after the current one (docs/api-contract.md, 10.7).</summary>
 public sealed record NextEpisode(string ContentId, int SeasonNumber, int EpisodeNumber, string Title)
 {
+    /// <summary>A shuffle can cross series and offer movies too.</summary>
+    public string? SeriesTitle { get; init; }
+
+    public bool IsMovie { get; init; }
+
+    public bool LabelsByDate { get; init; }
+
     public string? Overview { get; init; }
 
     /// <summary><c>YYYY-MM-DD</c>.</summary>

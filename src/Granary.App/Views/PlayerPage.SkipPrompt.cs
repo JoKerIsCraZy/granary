@@ -44,10 +44,8 @@ public sealed partial class PlayerPage
     private void FocusPromptSoon() => DispatcherQueue.TryEnqueue(() => FocusPrompt(fromControls: false));
 
     // Only from the picture: a control the viewer is on, an open menu, a panel and the marker editor keep focus, so OK
-    // there never turns into a skip; the prompt gets it when the controls hide (RestFocus). A control of the hidden bar
-    // is none the viewer is on: one the mouse pressed keeps focus as the bar hides, and Enter would press it unseen. Not
-    // while a seek is being made either, as the TV app's mayTakeFocus. Focus shows its ring after a key or a pad, not
-    // after the mouse.
+    // there never turns into a skip. The prompt gets it when the controls hide (RestFocus), unless the viewer is
+    // seeking, as in the TV app's mayTakeFocus. A key or a pad shows the focus ring.
     private bool FocusPrompt(bool fromControls)
     {
         if (!IsLoaded || IsCompact || ShowsNextUpScreen || XamlRoot is not { } root || HasOpenMenu() || IsPanelOpen
@@ -56,7 +54,7 @@ public sealed partial class PlayerPage
             return false;
         }
         if (!fromControls && FocusManager.GetFocusedElement(root) is DependencyObject focused && !ReferenceEquals(focused, this)
-            && IsWithin(focused, this) && IsShown(focused) && !IsInHiddenControls(focused))
+            && IsWithin(focused, this) && IsShown(focused))
         {
             return false;
         }
@@ -75,9 +73,6 @@ public sealed partial class PlayerPage
             Focus(FocusState.Programmatic);
         }
     }
-
-    // The bar hides by its look alone (SetControlsVisible), so what is in it still counts as shown.
-    private bool IsInHiddenControls(DependencyObject element) => !_areControlsVisible && element is Control control && IsInControls(control);
 
     // Focus leaves the controls for where it rests: a prompt that shows, else the picture.
     private void RestFocus()

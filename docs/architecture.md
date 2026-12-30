@@ -132,7 +132,8 @@ monitor's peak. Everything else plays exactly as before.
   says it in every snapshot (`PlaybackSnapshot.SubtitleRange`), with one raised for each change, paused too, which is
   what the player's panel shows. The output is never Dolby Vision: mpv maps such a title to PQ and it goes out as HDR10, so the HDR value
   applies to it, as Silo's Android client picks the range its display shows; the Dolby Vision value is kept for the
-  profile's other devices. What is dimmed, and how (`MpvPlaybackEngine.SubtitleBrightness.cs`):
+  profile's other devices. Queued changes follow the profile across a title change. A late save cannot change
+  the new title's picture. What is dimmed, and how (`MpvPlaybackEngine.SubtitleBrightness.cs`):
   - **Text subtitles** (those Granary styles): the red, green and blue of the look's colours are scaled and their alpha
     kept (`SubtitleOptions`), as the clients dim a caption, in SDR and HDR alike.
   - **Image subtitles**, only while HDR goes out: `image-subs-hdr-peak`, the level in nits mpv draws their white at on an
@@ -269,6 +270,13 @@ left out for the whole run of that mpv, and the log says so once. One that sets 
 delay low) has all four left to it. A profile counts though it may never apply. A file on this PC (a download, `--play`) gets none of
 them: mpv does not cache a local file by default, and the seek bar shows no cache for one.
 
+**Auto read-ahead** (`auto`) uses the delivered recipe's kbit/s. When only the source rate is known, it applies
+to original and remuxed streams. An unknown bitrate starts from the default size. At each stream load the target
+is 45 seconds on Ethernet, 90 on Wi-Fi, 60 for an unknown connection and 120 when Silo has limited the connection
+after buffering. Metered and cellular links take precedence with 20 seconds and at most 96 MiB ahead. The combined
+limits are at most one sixteenth of the runtime's memory budget, capped at 1 GiB ahead and 128 MiB behind. These
+are upper limits on cached data. Playback can start before the buffer fills. No additional network probe runs.
+
 **HDR output** (`HdrOutput`; Video, "HDR output"). Not one of Granary's kept options either, and found the same way: at
 the top, in a profile or in an include. A file that names `target-colorspace-hint`, `target-trc`, `target-prim`,
 `d3d11-output-csp` or `d3d11-output-format` has HDR output left to it as a whole: Granary turning the hint on beside the
@@ -357,7 +365,9 @@ mpv closes: where no panel holds it, the new one can get its address, and that s
   `MpvConfigUse.NotApplied`.
 - Between the load and `loadfile` the file before still plays, so what mpv reports then is not the new title's:
   `_fileBefore` keeps its position, end, failure and refusal from reaching the new load's state. It ends just before
-  `loadfile`, as the new file can fail at once. A pause asked for meanwhile (`_pauseWaits`) is sent right after
+  `loadfile`, as the new file can fail at once. An end of the file before that is heard only after that is told by its
+  playlist entry (`_entryBefore`, read just before `loadfile`; mpv numbers entries upwards) and counts as replaced, or it
+  would stop the new title. A pause asked for meanwhile (`_pauseWaits`) is sent right after
   `loadfile`: the players unpause right after a load, and a file held at its end pauses itself again until the next file
   takes over. A `Stop` that overtakes the open sends `stop` again once it is done, as it may have reached mpv first. A
   fail-closed stop of the file before leaves the waiting title alone: it opens in the mpv without the file. So does a stop
@@ -858,6 +868,13 @@ A title plays through one `ServerPlayback` (Granary.Core) per start of the playe
   the title starts and kept through its file switches and new attempts) adds them for direct play and claims HDR tone
   mapping; HLS keeps the list without them. Each start and file switch logs what the report declares, and each plan the
   server's reason (`ServerPlayback.Diagnostics.cs`).
+- **Starting a stream.** Settings, playback capabilities and watch detail can be read concurrently. The watch
+  detail still waits for pending track choices. A failed watch read takes precedence over an unavailable capability.
+  A decision waits for the reads. The local log records time spent preparing, obtaining the decision, setting up
+  the stream, opening it in the player and reaching the first playback event. Only the first successful load of
+  a title emits this line. The final two measurements use mpv's file-loaded and playback-restart notifications.
+  If they arrive together the final interval can be zero. These timings describe playback startup and do not
+  measure display hardware latency. Silo's existing `first_frame_ms` and route events keep their original meaning.
 - **The detail page's pickers** (`PrePlayPickers`, `ItemDetailViewModel.PrePlay`): the Version, Audio and Subs of a
   movie or episode, shown from the catalog item with the same rules the start applies (`ChooseVersion`,
   `SubtitleAutoSelection`). Play passes the viewer's picks on as the `PlayRequest`'s `PrePlayChoice`; the starter takes
@@ -904,18 +921,31 @@ A title plays through one `ServerPlayback` (Granary.Core) per start of the playe
   and it is saved to `/api/v2/subtitle-prefs` (never with `show_forced_subtitles`, which would pin the profile's
   forced setting on the series). A sidecar that arrives after another load or pick is not shown, and a new load
   closes the sidecar routes of the one before.
-- **Added subtitles**: Add Subtitles stores one through `SubtitlesApi` (`/api/v2/subtitles/search`, `download`,
-  `upload` as a form, `detect-language`, `providers/status`, all with the profile's headers). There is no refresh
-  operation, so `ShowAddedSubtitle` replans with `track_change` for the tracks that play, as the web re-reads the
-  inventory; the new plan reloads the stream where the viewer is, and the stored subtitle (its `sync_key`
-  `stored-{id}`, an older server's `downloaded_subtitle_id` in the URL) is picked as the viewer's, as Android selects
-  a download. A replan already on its way may list it; if it does not, one more is asked for after it, then it is
-  given up.
+- **Added subtitles**. Add Subtitles stores one through `SubtitlesApi` (`/api/v2/subtitles/search`, `download`,
+  `upload` as a form, `detect-language`, `providers/status`, all with the profile's headers). For a download,
+  upload or finished AI job, `ShowAddedSubtitle` picks the stored track as Android does. It matches
+  `stored_subtitle_id`, falling back to `sync_key` (`stored-{id}`) or an older server's `downloaded_subtitle_id`
+  in the URL. A reused translation may already be listed. Otherwise it replans with `track_change` to refresh
+  the inventory, reloading the stream where the viewer is. A plan already on its way may list it too. If it
+  does not, one more is asked for after it. Another session or file drops the pick.
+- **AI subtitles**. `SubtitleAiViewModel` follows a server playback while the subtitle menu is available.
+  It reads capabilities once per file and session, and the viewer's quota on opening the dialog. Closing the
+  dialog leaves the job running. As on Android the player follows its saved job, polling every 1.5 s with
+  backoff on read failures. The viewer can retry the read after repeated failures or ask Silo to cancel.
+  Changing the account, profile, server, playback session or file stops the reads and drops late replies.
+  The app's `SubtitleAiApi` guards against repeating a create that might have succeeded (api-contract 9.9).
 - **Marker edits** (`marker_edit`): `AccountPermissions` offers the button as Silo's web does (the permission, or
   an admin acting on the primary profile, read from the profile list once per page). Save sends only the kinds that
   changed to `PUT /api/v2/markers/files/{file_id}` (`MarkersApi`; a cleared kind as null, so a scanned marker is not
   rewritten as manual), through `ServerPlayback.SaveMarkersAsync`, which takes the server's answer as the playing
   file's markers at once: the skip pills and the seek bar follow; a marker read still on its way is dropped.
+- **Issue reports** (api-contract 7.20). The title page and the player share `ReportProblemViewModel` and
+  `ReportProblemPanel`. A server stream offers its `PlaybackReportSource` after the first frame and between plan
+  changes, so a new session or version cannot be paired with the previous stream's time. Opening the form takes the
+  source time and mpv's measurements once. The request keeps those values across retries. The form closes when the
+  viewer leaves or a new title starts. `IssueReporter` ties the playback, capability check and submission to the
+  original server, account and profile. The authentication handler checks the account and profile again on the wire.
+  No stream address, file path, driver text or credentials enter the report.
 - **Subtitle look in the player**: the Appearance panel edits a `SubtitleAppearanceEditor` (shared with Settings);
   each change goes to mpv at once and is saved through `IProfileSettings` as the profile's, one save after another
   and only the latest of those waiting, clearing this device's row once when it has one. "Use fallback style"
@@ -990,6 +1020,18 @@ A title plays through one `ServerPlayback` (Granary.Core) per start of the playe
   theirs from the resume point, as the web player does for the viewer, and exactly there, never rewound, as Android
   changes episode (`PlayRequest.ResumeWithoutRewind`); the previous one is the largest episode before
   this one in the current season that has a readable file, as the web finds it, none before the season's first.
+- **Shuffle** ([10.8](api-contract.md#108-shuffle)). `ShuffleAction` checks the scope for the page's server and
+  profile. A page left, a different collection opened or another start of the player overlay invalidates a late
+  reply. `PlayRequest.Shuffled` carries the server's shuffle and the sign-in that owns it. `ShufflePlayback` supplies
+  the offer to `NextUpFlow` for movies and episodes alike. No neighbouring episode is resolved, so the transport,
+  taskbar and phone remote have no sequential step. A read when the prompt opens can replace a missing title.
+  Pick Another and Play Next Up supersede that read and exclude each other. A failed change pauses the countdown
+  until the viewer retries. A successful Pick Another releases only that pause, so a sleep timer, the Still watching
+  prompt or the viewer's own choice can still hold the next pick. Cancelling the prompt, leaving the player or
+  choosing On Deck drops any outstanding change. As in Apple's `PlayerShuffleState`, a retry names the
+  item that played, even if a read finds the server already on the next one. Only a successful automatic advance
+  counts toward the Still watching prompt. As in Android's `PlaybackParts.kt`, a multi-part movie or split episode
+  starts at its first part and plays each later part of the same edition before the next pick.
 - **Volume** (`PlayerViewModel.Volume.cs`; the web's `player-volume` and `player-muted` in localStorage): this PC keeps the
   viewer's volume and mute (`IPlaybackDevicePreferences.Volume`, `volume` and `muted` in `playback-device.json`), and
   `PlayAsync` sets both on the engine as each title starts, a Watch Party's and a direct file included, since mpv keeps
@@ -1059,6 +1101,12 @@ A title plays through one `ServerPlayback` (Granary.Core) per start of the playe
   for the blur behind the picture; they make the Chapters menu, the
   seek bar's ticks and the chapter named in its bubble, and Ctrl+Left and Ctrl+Right go to their starts (`ChapterJump`,
   a pure function of the chapters and the position).
+- **Repeated seek steps** (`PlayerViewModel.Seeking`) follow Apple's `queueSkipDebounce` and Android TV's quick
+  skip accumulator. On a stream the arrow keys and large gamepad jumps preview one source-time target. The last
+  step starts a 200 ms timer. A generation and load check on the UI thread discards a callback overtaken by a
+  newer step, drag, chapter selection or title. Returning to the original position cancels the seek. A preview
+  never becomes a progress report. The gamepad's D-pad and triggers already preview and commit once, so their
+  existing timing stays in effect. Watch Parties, downloads and direct files keep their own seek paths.
 - **Seek-bar previews** (11.4): for a file with `trickplay_available`, the manifest is read after its first frame and
   again 5 minutes before its sheets expire (a minute after a transient failure; a 404 means none). `TrickplayReads`
   keeps these reads for one file, for a stream and for a download alike (see "Playing a download"); disposing it ends
@@ -1130,6 +1178,14 @@ A title plays through one `ServerPlayback` (Granary.Core) per start of the playe
   stream's first frame, when a recovery ends with no load on its way (a refusal leaves the old stream playing), on a
   failure and at the stop, so no path leaves it on. A reconnect on its own is no plan change. The player shows it
   (`PlayerViewModel.IsChangingPlan`, `IsWaiting`; docs/ui-design.md, Player).
+- **Playback Info** (`PlayerViewModel.Picture.cs`, `PlaybackInfo.Report.cs`) reads `IServerPlayback.StreamInfo` for the
+  plan mpv loaded. A pending or refused plan cannot replace its explanation. As in the Apple app’s `PlaybackStats`,
+  the explanation comes from the decision reason. A quality, codec or warning alone cannot establish the cause.
+  The copy preview builds a separate text from catalog strings, known stream types, codecs and decoders, dimensions,
+  bitrate and dropped-frame counts. The live rows may contain private track titles. Their text, addresses, IDs,
+  credentials and free-form server messages never enter the preview. The snapshot expires on a plan or title change
+  and when the preview closes. Only an explicit Copy in that preview invokes `SecretClipboard`, with history and
+  roaming disabled.
 - After a refused request mpv runs to the end of what it had read and pauses there before it reports the end.
   The engine keeps the last real position and pause from the refusal until the next load, so the end of that
   data is never taken for the viewer's position.
@@ -1195,7 +1251,8 @@ SiloHttp ─▶ ClientIdentityHandler ─▶ AuthenticationHandler ─▶ Socket
   `ICredentialStore` in the secret store. It refreshes a minute before expiry, refreshes once on a `401`
   and replays the request, signs out on `session_expired` or a rejected refresh, passes a refresh `503`
   (with `Retry-After`) to the caller instead of the `401`, and clears the profile on
-  `profile_verification_required`.
+  `profile_verification_required`. For a `SingleAttempt` request, such as creating an AI subtitle job,
+  a 401 goes straight back to the caller. A dropped local route also leaves that request for the caller.
 - A household write can go out as a profile that does not act (`ManagingProfile.Lent`, docs/api-contract.md 6.7): the
   picker's Add profile creates as the primary profile without picking it. Such a request is `SiloAuth.Account` with the
   lent profile in its options; the handler sends that profile's id and proof in place of the session's, and a refusal
@@ -1228,6 +1285,10 @@ SiloHttp ─▶ ClientIdentityHandler ─▶ AuthenticationHandler ─▶ Socket
 - `ShellViewModel` navigates on state changes. Pages change the session; they do not navigate after
   sign-in themselves. A start that cannot reach the server opens the remembered profile's downloads instead of Home
   (Downloads, "Offline start").
+- Admin → Requests uses `AdminRequestsApi` and an `AdminRequestsViewModel` per visit. The administrator, active
+  profile and server are fixed on entry. Each filter change cancels the last read and resets the cursor trail. The
+  queue can still load without counts or user names. A decision targets a row from the current page and disables
+  competing changes until the page is read again. A lost response triggers a read without replaying the POST.
 - Admin → Users and its Invitations tab act as the account and profile they were opened as (`AdminActor`, taken by
   `AdminActors.Of` when the list, an account's page or the tab opens; their dialogs and the sessions panel are handed the
   page's), as the web captures its admin authority. Every call of `AdminUsersApi` and `AdminInvitationsApi`, and the
@@ -2530,7 +2591,7 @@ while the server answers.
   volume, full screen kept for the next title, Windows' media controls, the taskbar's buttons and the Discord status. It
   loads the media file straight into the engine (`MediaSource.Local`, no proxy route, no headers) and opens no playback
   session, online or not, as both apps: the server's Activity page does not list it, and there is no quality, no other
-  version, no subtitle sync, no Add Subtitles and no marker editing (`PlayingFileId` is null, which hides the last two).
+  version, no subtitle sync, no Add Subtitles, no AI subtitles and no marker editing (`PlayingFileId` is null).
   `SessionId` is null. Seek-bar previews come from the set kept with the download, else from the server while it
   answers (see "Seek-bar previews"); pictures taken from the file itself, as the Apple app does, are not done: decoding
   stills costs CPU while the title plays (#169).
@@ -2598,11 +2659,15 @@ while the server answers.
   anew: `Keep` keeps nothing for an account whose clear is under way (`DownloadStore.IsClearPending`, from `MarkCleared`
   to `EndClear`; see "Signing out"). After a sign-out that failed the clear has ended, and the account's next read is
   kept as ever.
-- **Where it starts.** Start over starts at 0. A resume starts where the profile left the title: the server's point when
+- **Where it starts.** Start over starts at 0. A phone's explicit position inside the file wins over a saved
+  position, as in both mobile apps. As for a stream, the player checks the sign-in before and after the reads and
+  honours an explicit position without rewinding, even in the last five seconds. A resume uses the server's point when
   the watch detail came, else this PC's own (`DownloadRecord.ResumeMs`). This PC's own also holds while it has a position
   of the title the server has not answered for (`OfflineProgressQueue.HasUnsent`): that one is the newer, whatever the
-  server still says. A point within 5 s of the end starts over (the Apple app's `resolvedResumePosition`). This PC's Rewind on resume applies as for a stream (`ResumeRewind`; not to a
-  change of episode), though neither app rewinds a local play: the setting is the viewer's for every resume on this PC.
+  server still says. If the position was sent during the read, the player asks once more within the same three seconds,
+  following Android's `tryLocalPlayback`. Without a fresh answer it uses the local position. A saved point within 5 s
+  of the end starts over (the Apple app's `resolvedResumePosition`). This PC's Rewind on resume applies as for a stream
+  (`ResumeRewind`, except on a change of episode), though neither mobile app rewinds a local play.
 - **Audio.** The file holds every track. It starts with the title page's pick where that names a track of this file (the
   same ordinal for the same file, else the first track of that language, for a copy the server prepared with fewer
   tracks), else with the manifest's `selected_audio_track_index`. A pick in the player switches in the file
@@ -2702,7 +2767,10 @@ device.
   but `/sync/progress` names no file, so a position in the credits goes to the queue as the title's whole length, which
   the server stores as watched, while the download keeps 0 (silo-apple 82b9bfab, silo-android 137fca310); below the
   credits the real position goes. A file that breaks off in the credits keeps its real position, in the queue too, so
-  Retry goes on from there. Whether it is watched (`DownloadRecord.IsWatched`) is another matter, since that mark is what
+  Retry goes on from there. It carries the position straight from the player, even after Start over, along with the
+  original file and track choices and any phone binding. Before the first frame it repeats the original request.
+  Once the file ends or breaks off, a later stop or timer tick records nothing.
+  Whether it is watched (`DownloadRecord.IsWatched`) is another matter, since that mark is what
   gets a download suggested for deletion: it is set only by a play that reached the title's end or its end credits, or
   by the server, whose threshold an admin sets (`playback.watched_threshold`), when its progress is read back:
   `completed` with the position at 0. A
@@ -2905,6 +2973,10 @@ What a pad does is in docs/ui-design.md ("Game controller"). How it gets there:
   and the player change places, does nothing until it is pressed again: A on a card opens the player and pauses nothing
   there. What was let go while they changed places is no release for the new one either: on the pages A acts when it is
   let go, and A on the player's Close, let go before the pages are first read, presses nothing behind the player.
+  Entering or leaving a player menu ends the current direction's repeats. The triggers and volume stick used in
+  the menu must return to rest before they can affect playback. A menu opening over a seek commits its preview
+  once. Losing the ability to seek takes precedence and cancels the preview, even if the next stream is ready
+  before the half-second delay ends.
 - **`GamepadReader`** (App) lists the pads and reads them as one (`PadReading.Merge`), so any pad in the room works.
   Windows knows an Xbox pad, and any pad its maker registered with it as one (docs: "Registry data for game
   controllers"), as a `Gamepad`. A DualShock 4 or DualSense is only a `RawGameController` to it, a list of unnamed

@@ -97,22 +97,40 @@ public sealed record LibraryShuffleCapability
 public sealed record LibraryShuffleRequest(LibraryShuffleScope Scope);
 
 /// <param name="Kind"><c>library</c>, <c>series</c>, <c>season</c>, <c>library_collection</c> or <c>user_collection</c>.</param>
-public sealed record LibraryShuffleScope(string Kind, string Id);
+public sealed record LibraryShuffleScope(string Kind, string Id)
+{
+    // The response also names the scope. A season names its series too.
+    public string? Title { get; init; }
 
-/// <summary>A started shuffle; only what the library page uses is modelled.</summary>
+    public string? ParentTitle { get; init; }
+}
+
+/// <summary>The server owns the order and re-checks what the profile can play on each read and change.</summary>
 public sealed record LibraryShuffle
 {
     public string Id { get; init => field = value ?? ""; } = "";
 
-    /// <summary>The random pick to play now: a movie or an episode.</summary>
+    public LibraryShuffleScope? Scope { get; init; }
+
     public LibraryShufflePick? Current { get; init; }
+
+    /// <summary>The same as Current when only one item can play.</summary>
+    public LibraryShufflePick? Next { get; init; }
+
+    public bool IsPlayable => !string.IsNullOrWhiteSpace(Id) && Id is not ("." or "..") && Current?.CanPlay == true;
 }
 
-public sealed record LibraryShufflePick
+/// <summary>A shuffle plays only movies and episodes. Each card carries its own watch state for spoiler protection.</summary>
+public sealed record LibraryShufflePick : CatalogItemBase
 {
-    public string ContentId { get; init => field = value ?? ""; } = "";
+    public string? AirDate { get; init; }
 
-    public string Type { get; init => field = value ?? ""; } = "";
+    public string? EpisodeLabels { get; init; }
 
-    public string Title { get; init => field = value ?? ""; } = "";
+    public bool CanPlay => Type is CatalogItemTypes.Movie or CatalogItemTypes.Episode && !string.IsNullOrWhiteSpace(ContentId)
+        && ContentId.Trim() is not ("." or "..");
 }
+
+internal sealed record AdvanceShuffleRequest(string FromContentId);
+
+internal sealed record SkipShuffleRequest(string NextContentId);

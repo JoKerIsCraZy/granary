@@ -13,4 +13,8 @@ namespace Granary.Core.Api.Subtitles;
 [JsonSerializable(typeof(SubtitleDownloadBody))]
 [JsonSerializable(typeof(SubtitleDownloadResult))]
 [JsonSerializable(typeof(SubtitleDetection))]
+[JsonSerializable(typeof(SubtitleAiStatus))]
+[JsonSerializable(typeof(SubtitleAiQuota))]
+[JsonSerializable(typeof(SubtitleAiRequest))]
+[JsonSerializable(typeof(SubtitleAiResult))]
 internal sealed partial class SubtitlesJsonContext : JsonSerializerContext;
