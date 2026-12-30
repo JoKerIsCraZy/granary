@@ -45,5 +45,9 @@ jobs:
       - name: Build the app
         run: dotnet build src/Granary.App/Granary.App.csproj -c Release -p:Platform=x64
 
+      # As pack-release.ps1 does: only publishing compiles ahead of time (ReadyToRun), so a build would not show it failing.
+      - name: Publish as a release does
+        run: dotnet publish src/Granary.App/Granary.App.csproj -c Release -p:Platform=x64 -r win-x64 --self-contained -o artifacts/publish
+
       - name: Test
         run: dotnet test tests/Granary.Tests -c Release -p:Platform=x64

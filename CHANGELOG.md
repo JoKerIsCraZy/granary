@@ -13,6 +13,8 @@ release's section is what its update says it changes (docs/release.md).
 - Pages ask your server over one shared HTTP/2 connection where it, or the proxy in front of it, offers one. The
   connection stays open while you read a page, so the next click needs no new one.
 - Home asks your server for its rows sooner after a start or a sign-in.
+- Granary starts faster, and pages open faster the first time: releases now come compiled for your PC instead of being
+  compiled while they run. The download is about 20 MB larger for it.
 - The player gets ready in the background while you look at a title, so the first Play after a start no longer makes the
   window pause.
 

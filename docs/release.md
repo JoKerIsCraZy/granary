@@ -25,6 +25,13 @@ The app is unpackaged (`WindowsPackageType` None) but sets `EnableMsixTooling`: 
 out the app's resources (`Granary.pri`, the compiled XAML), and the published copy fails at its first window with
 "XAML parsing failed".
 
+The assemblies are compiled ahead of time (`PublishReadyToRun`, Release only): each carries machine code beside its IL, so
+a start, and the first visit to a page, do not wait for the JIT to compile Granary's, WinUI's and the packages' code; the
+runtime compiles again what runs often. It costs size: about 64 MB more installed and 20 MB more to download, before
+Granary's own `Granary.dll`, half of it `Microsoft.Windows.SDK.NET.dll`. What a start does in
+Granary.Core alone took 181 ms instead of 246, measured on Linux, where the window itself cannot be. Since only publishing
+compiles so, CI publishes the app as a release does.
+
 ## How an installed copy updates
 
 - `Program.Main` runs `VelopackApp.Build().SetAutoApplyOnStartup(UpdateSafety.ApplyPackagesAtStart).Run()` (false)
