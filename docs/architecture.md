@@ -641,6 +641,10 @@ over HTTP/2 without credentials (artwork URLs are presigned) and are not logged.
 body included. One download serves every request for an image; a failed URL is not asked for again for a
 minute (its renewed URL is), and the bitmap then tries the URL itself.
 
+- Sizes: a page asks for its cards with the picture widths it draws, which it words as the server's image capabilities
+  allow (`ImageParameterCache`, read once per server). Home cannot ask for its rows before that, so `ShellViewModel` starts
+  the read as soon as the session is ready, while the start still looks for downloads or the page is being made; one
+  that fails is forgotten and the page asks itself.
 - Memory: the encoded bytes of the most recently used images, 96 MB, in 16 KB chunks (`ArtworkBytes`). As one array
   each, backdrops and large posters went on the large object heap, whose allocations start full collections; ordinary
   long-lived arrays the collector copies from generation to generation. So the chunks come from `ArtworkChunkPool`,
