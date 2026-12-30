@@ -16,6 +16,8 @@ namespace Granary.Tests.Settings;
 /// <summary>The profile's values as the settings pages read them; writes are recorded, and can be refused.</summary>
 internal sealed class FakeProfileSettings : IProfileSettings
 {
+    public (string? Server, string? Account, string? Profile) Owner { get; set; } = ("srv1", "1", "7");
+
     public Dictionary<string, EffectiveSetting> Values { get; } = [];
 
     public List<string> Writes { get; } = [];

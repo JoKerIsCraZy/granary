@@ -9,6 +9,12 @@ release's section is what its update says it changes (docs/release.md).
 ### Fixed
 
 - **Next title:** a title no longer stays unopened when the one before ends or fails at the very moment it starts.
+- Closing a download after a read error in the credits keeps your place and no longer marks the title watched.
+- If your PC sends progress while a download opens, an older server reply can no longer take you back.
+- Downloads start at the position sent by your phone, without rewinding.
+- Retry continues where a download broke off, even if you originally chose Start over.
+- Switching titles while subtitle brightness changes are saving keeps the last change.
+- When a search expires while you scroll, the overview and the full results now show the same refreshed titles.
 
 ## [0.6.5] - 2026-12-13
 

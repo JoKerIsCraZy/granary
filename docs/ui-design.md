@@ -645,7 +645,8 @@ View models build `MediaCard`s with the texts already worded; the controls only 
   columns. Under another sort the first rows say "In your library" with "Sorted by Year" and an underlined "Back to
   relevance" under it, "Show all results →" moves to that heading, the more rows go on without a heading, and People
   follow them. "In your library" shows "All results in your library" over every title, read on as the grid scrolls; the
-  request view shows Request to add below. With no library titles, or a failed search, Request to add stands in on the
+  request view shows Request to add below. When scrolling has to restart a changed listing, the new first page
+  replaces the overview's titles too. With no library titles, or a failed search, Request to add stands in on the
   overview, and paging it keeps the overview. A request view falls back to the overview once TMDB has nothing for the
   text (one character, no requests). "No items found." shows only when nothing at all was found: no titles, people,
   box sets or titles to request.
