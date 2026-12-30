@@ -164,6 +164,8 @@ public sealed class ArtworkLoaderTests : IAsyncDisposable
 
         disk.Release();
         await AuthPipeline.Eventually(() => _server.Requests == 2);
+        // Through before the test's folder goes.
+        Assert.NotNull(await loader.GetAsync(Still, Token));
     }
 
     [Fact]
