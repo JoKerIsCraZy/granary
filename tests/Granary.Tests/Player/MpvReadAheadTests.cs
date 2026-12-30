@@ -39,6 +39,50 @@ public sealed class MpvReadAheadTests
         Assert.Equal("120", options["demuxer-readahead-secs"]);
     }
 
+    [Theory]
+    [InlineData(NetworkTransports.Ethernet, false, false, 8000, 43)]
+    [InlineData(NetworkTransports.Wifi, false, false, 8000, 86)]
+    [InlineData(NetworkTransports.Other, false, false, 8000, 58)]
+    [InlineData(NetworkTransports.Wifi, false, true, 8000, 115)]
+    [InlineData(NetworkTransports.Cellular, false, false, 8000, 20)]
+    [InlineData(NetworkTransports.Wifi, true, true, 8000, 20)]
+    [InlineData(NetworkTransports.Wifi, true, false, 120000, 96)]
+    [InlineData(NetworkTransports.Wifi, false, false, 0, 384)]
+    [InlineData(NetworkTransports.Wifi, false, false, long.MaxValue, 1024)]
+    public void AutoSizesTheDeliveredStreamForTheLink(string transport, bool metered, bool limited, long bitrate, int aheadMiB)
+    {
+        var (ahead, behind) = ReadAheadBuffers.Automatic(bitrate, limited, new NetworkLink(transport, metered), 32_768 * MiB);
+        Assert.Equal(aheadMiB * MiB, ahead);
+        Assert.InRange(behind, MiB, 128 * MiB);
+    }
+
+    [Theory]
+    [InlineData(64)]
+    [InlineData(1024)]
+    [InlineData(4096)]
+    [InlineData(8192)]
+    [InlineData(32768)]
+    public void AutoLimitsTheCombinedBufferOnSmallMachines(long memoryMiB)
+    {
+        var (ahead, behind) = ReadAheadBuffers.Automatic(500000, true, NetworkLink.Unknown, memoryMiB * MiB);
+        Assert.True(ahead > behind);
+        Assert.InRange(ahead + behind, MiB, memoryMiB * MiB / 16);
+        Assert.True(ahead <= 1024 * MiB);
+    }
+
+    [Fact]
+    public void AutoOnlyFillsOptionsTheViewerLeftOpen()
+    {
+        var source = new MediaSource(new Uri("https://example.test/stream"), []) { BitrateKbps = 8000 };
+        var file = new HashSet<string> { "demuxer-max-back-bytes" };
+        var options = MpvReadAhead.Options(ReadAheadBuffer.Auto, file, source, new NetworkLink(NetworkTransports.Wifi, true)).ToDictionary();
+        Assert.Equal(Bytes(20), options["demuxer-max-bytes"]);
+        Assert.False(options.ContainsKey("demuxer-max-back-bytes"));
+        Assert.Empty(MpvReadAhead.Options(ReadAheadBuffer.Auto, new HashSet<string> { "cache" }, source));
+        Assert.Equal(MpvReadAhead.Options(ReadAheadBuffer.Gb1, NoFile),
+            MpvReadAhead.Options(ReadAheadBuffer.Gb1, NoFile, source, new NetworkLink(NetworkTransports.Wifi, true)));
+    }
+
     [Fact]
     public void WhatTheViewersMpvConfSets_IsLeftToIt()
     {

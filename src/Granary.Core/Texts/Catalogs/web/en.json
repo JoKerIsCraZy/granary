@@ -1721,6 +1721,12 @@
       "value": "Activity"
     }
   ],
+  "web.admin.activity.reason.buffering.description": [
+    {
+      "type": 0,
+      "value": "Playback buffered earlier on this device and connection, in this session or a recent one, so the server lowered the quality."
+    }
+  ],
   "web.admin.activity.route.localServer": [
     {
       "type": 0,
@@ -10888,16 +10894,34 @@
       "value": "Where it shows"
     }
   ],
+  "web.common.activity.method.direct.description": [
+    {
+      "type": 0,
+      "value": "The original file is delivered without modification."
+    }
+  ],
   "web.common.activity.method.direct.label": [
     {
       "type": 0,
       "value": "Direct Play"
     }
   ],
+  "web.common.activity.method.directStream.description": [
+    {
+      "type": 0,
+      "value": "Video is copied without re-encoding; audio is transcoded."
+    }
+  ],
   "web.common.activity.method.directStream.label": [
     {
       "type": 0,
       "value": "Direct Stream"
+    }
+  ],
+  "web.common.activity.method.remux.description": [
+    {
+      "type": 0,
+      "value": "Audio and video are copied into a streaming container without re-encoding."
     }
   ],
   "web.common.activity.method.remux.label": [
@@ -10910,6 +10934,12 @@
     {
       "type": 0,
       "value": "Transcode"
+    }
+  ],
+  "web.common.activity.method.unknown.description": [
+    {
+      "type": 0,
+      "value": "The server has not reported a recognized playback method."
     }
   ],
   "web.common.activity.method.unknown.label": [
@@ -13683,6 +13713,12 @@
       "value": " characters."
     }
   ],
+  "web.issues.report.playbackIncluded": [
+    {
+      "type": 0,
+      "value": "Playback details (version and timestamp) are included."
+    }
+  ],
   "web.issues.report.send": [
     {
       "type": 0,
@@ -13707,10 +13743,30 @@
       "value": "Issue reported"
     }
   ],
+  "web.issues.report.subjectAtPosition": [
+    {
+      "type": 1,
+      "value": "subject"
+    },
+    {
+      "type": 0,
+      "value": " · at "
+    },
+    {
+      "type": 1,
+      "value": "position"
+    }
+  ],
   "web.issues.report.title": [
     {
       "type": 0,
       "value": "Report an issue"
+    }
+  ],
+  "web.issues.report.titleIncluded": [
+    {
+      "type": 0,
+      "value": "Details about this title are included."
     }
   ],
   "web.issues.report.versionLabel": [
@@ -22159,6 +22215,12 @@
     {
       "type": 0,
       "value": "Copy code"
+    }
+  ],
+  "web.settings.webhooks.detail.copy": [
+    {
+      "type": 0,
+      "value": "Copy"
     }
   ],
   "web.shell.pageBack.goBack": [

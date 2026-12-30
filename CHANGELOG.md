@@ -10,6 +10,17 @@ release's section is what its update says it changes (docs/release.md).
 
 - **Apps:** when your Silo server has plugins with pages of their own, such as Movie Night, the sidebar lists them under
   Apps, as Silo's web does. A page opens right in Granary.
+- **Auto read-ahead** in Settings → Playback → This PC sizes the buffer for the stream and your connection.
+  The default is still 384 MB. Your mpv.conf takes precedence.
+- **Playback Info** explains why your server is transcoding when the plan gives a clear reason. Choose Copy to preview
+  a technical summary without titles, addresses, file paths or personal identifiers, then Copy to put it on the clipboard.
+- **Report an issue** from the player's settings while streaming a movie or episode. The report includes the version
+  playing and the time you opened the form, so the admins can find the problem.
+
+### Changed
+
+- The player asks for settings, title details and playback capabilities in parallel when starting a stream.
+- Rapid arrow presses and repeated gamepad bumper jumps without chapters preview the destination and seek once.
 
 ### Fixed
 
@@ -20,6 +31,9 @@ release's section is what its update says it changes (docs/release.md).
 - Retry continues where a download broke off, even if you originally chose Start over.
 - Switching titles while subtitle brightness changes are saving keeps the last change.
 - When a search expires while you scroll, the overview and the full results now show the same refreshed titles.
+- **Player controls** release focus when they fade after a click or tap. Holding Back keeps them hidden.
+- **Game controller** input held in a playback menu can no longer move the selection, scrub or change the volume
+  when you close it. A pending seek is cancelled when the stream becomes unavailable.
 
 ## [0.6.5] - 2026-12-13
 

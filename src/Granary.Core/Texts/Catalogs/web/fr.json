@@ -1769,6 +1769,12 @@
       "value": "Activité"
     }
   ],
+  "web.admin.activity.reason.buffering.description": [
+    {
+      "type": 0,
+      "value": "La lecture a subi une mise en mémoire tampon sur cet appareil et cette connexion, lors de cette session ou d’une session récente, le serveur a donc réduit la qualité."
+    }
+  ],
   "web.admin.activity.route.localServer": [
     {
       "type": 0,
@@ -11485,16 +11491,34 @@
       "value": "Où elle s’affiche"
     }
   ],
+  "web.common.activity.method.direct.description": [
+    {
+      "type": 0,
+      "value": "Le fichier d’origine est envoyé sans modification."
+    }
+  ],
   "web.common.activity.method.direct.label": [
     {
       "type": 0,
       "value": "Lecture directe"
     }
   ],
+  "web.common.activity.method.directStream.description": [
+    {
+      "type": 0,
+      "value": "La vidéo est copiée sans réencodage ; l’audio est transcodé."
+    }
+  ],
   "web.common.activity.method.directStream.label": [
     {
       "type": 0,
       "value": "Streaming direct"
+    }
+  ],
+  "web.common.activity.method.remux.description": [
+    {
+      "type": 0,
+      "value": "L’audio et la vidéo sont copiés dans un conteneur de streaming sans réencodage."
     }
   ],
   "web.common.activity.method.remux.label": [
@@ -11507,6 +11531,12 @@
     {
       "type": 0,
       "value": "Transcodage"
+    }
+  ],
+  "web.common.activity.method.unknown.description": [
+    {
+      "type": 0,
+      "value": "Le serveur n’a pas signalé de méthode de lecture reconnue."
     }
   ],
   "web.common.activity.method.unknown.label": [
@@ -14469,6 +14499,12 @@
       "value": " caractères."
     }
   ],
+  "web.issues.report.playbackIncluded": [
+    {
+      "type": 0,
+      "value": "Les détails de lecture (version et horodatage) sont inclus."
+    }
+  ],
   "web.issues.report.send": [
     {
       "type": 0,
@@ -14493,10 +14529,30 @@
       "value": "Problème signalé"
     }
   ],
+  "web.issues.report.subjectAtPosition": [
+    {
+      "type": 1,
+      "value": "subject"
+    },
+    {
+      "type": 0,
+      "value": " · à "
+    },
+    {
+      "type": 1,
+      "value": "position"
+    }
+  ],
   "web.issues.report.title": [
     {
       "type": 0,
       "value": "Signaler un problème"
+    }
+  ],
+  "web.issues.report.titleIncluded": [
+    {
+      "type": 0,
+      "value": "Les détails sur ce titre sont inclus."
     }
   ],
   "web.issues.report.versionLabel": [
@@ -23585,6 +23641,12 @@
     {
       "type": 0,
       "value": "Copier le code"
+    }
+  ],
+  "web.settings.webhooks.detail.copy": [
+    {
+      "type": 0,
+      "value": "Copier"
     }
   ],
   "web.shell.pageBack.goBack": [

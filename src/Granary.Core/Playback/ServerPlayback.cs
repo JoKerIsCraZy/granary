@@ -196,12 +196,30 @@ public sealed partial class ServerPlayback : IServerPlayback
         {
             throw new ArgumentException("A server playback plays a server title.", nameof(request));
         }
+        _startup = new Startup(_time.GetTimestamp());
         SetStatus(new ServerPlaybackStatus(ServerPlaybackPhase.Preparing));
         _starting = Guarded(() => PrepareAndStartAsync(request, cancellationToken));
         await _starting;
     }
 
     public string? SessionId => _stopping ? null : _progress?.SessionId;
+
+    // Only the stream that reached its first frame. During a change the new session and file can already be known
+    // while the player still shows the previous stream's time.
+    public PlaybackReportSource? ReportSource
+    {
+        get
+        {
+            if (!_started || Status.Phase != ServerPlaybackPhase.Playing || PlanChange != PlanChange.None
+                || _context is not { AccountId: { Length: > 0 } account } context || SessionId is not { Length: > 0 and <= 128 } session
+                || _loaded is not { } loaded || !ReferenceEquals(loaded.Plan, _plan))
+            {
+                return null;
+            }
+            string fileId = loaded.Plan.EffectiveMediaFileId is { Length: > 0 } id ? id : context.Version.FileId;
+            return new PlaybackReportSource(new(context.Server.Id, context.Server.BaseUri, account, context.ProfileId), session, fileId);
+        }
+    }
 
     public bool CanReachInPlace(double sourceSeconds) =>
         _plan is { } plan && _started && !_recovering && (plan.Timeline.CanSeekAnywhere || IsInsideStream(plan.Timeline, sourceSeconds));
@@ -302,6 +320,10 @@ public sealed partial class ServerPlayback : IServerPlayback
         _engine.SetSpeed(_speed);
         StartAudioDelay(_context.Preferences, audioDelayRead);
         SetStatus(Status);
+        if (_startup is { } startup)
+        {
+            startup.Requested = _time.GetTimestamp();
+        }
         await StartAttemptAsync(_starter.StartPosition(_context.Watch, request, _context.Version.DurationSeconds), cancellationToken);
     }
 
@@ -348,6 +370,10 @@ public sealed partial class ServerPlayback : IServerPlayback
                     Retire(NewSession(session), position: 0);
                 }
                 return;
+            }
+            if (_startup is { } startup)
+            {
+                startup.Decided ??= _time.GetTimestamp();
             }
             ResetPlanChain();
             await AdoptAsync(decision, newSession: true, restorePosition: null);
@@ -486,7 +512,16 @@ public sealed partial class ServerPlayback : IServerPlayback
         _route = _proxy.Open(_streamUrl!, _plan.Stream.Protocol == StreamProtocols.Hls ? MediaRouteScope.Directory : MediaRouteScope.File,
             (refused, cancellationToken) => _auth.GetAsync(server, refused, cancellationToken), media);
         // Subtitles are the plan's to choose; left to itself, mpv would show one the file marks as default.
-        _loadId = _engine.Load(new MediaSource(_route.LocalUrl, [], TimeSpan.FromSeconds(_playerPosition), audio, SubtitleStream: 0));
+        if (_startup is { } startup)
+        {
+            startup.Loading = _time.GetTimestamp();
+            startup.Opened = null;
+        }
+        _loadId = _engine.Load(new MediaSource(_route.LocalUrl, [], TimeSpan.FromSeconds(_playerPosition), audio, SubtitleStream: 0)
+        {
+            BitrateKbps = DeliveredBitrate(_plan),
+            IsBandwidthLimited = _plan.BandwidthLimit is not null,
+        });
         // The player took this plan's stream (a load it refuses throws): the playback info and the settings gear's dot
         // describe it from here.
         _loaded = (_plan, _streamUrl!);
@@ -514,6 +549,20 @@ public sealed partial class ServerPlayback : IServerPlayback
         _route?.Dispose();
         _route = null;
         CloseSubtitleRoutes();
+    }
+
+    // Source bitrate is a useful fallback only for a route that keeps the video. A transcode can be far smaller.
+    private long DeliveredBitrate(PlaybackPlan plan)
+    {
+        if (plan.EffectiveRecipe.BitrateKbps is > 0 and { } bitrate)
+        {
+            return bitrate;
+        }
+        if (plan.Delivery is not (PlaybackDeliveries.OriginalHttp or PlaybackDeliveries.ServerRemuxProgressive or PlaybackDeliveries.ServerRemuxHls))
+        {
+            return 0;
+        }
+        return plan.Source.BitrateKbps is > 0 and { } source ? source : Math.Max(0, PlayingVersion?.Bitrate ?? 0);
     }
 
     // A file the watch detail does not list, or lists without tracks, cannot be checked.
@@ -550,6 +599,10 @@ public sealed partial class ServerPlayback : IServerPlayback
             ForgetBuffering();
             return;
         }
+        if (state.IsLoaded && _startup is { } startup)
+        {
+            startup.Opened ??= _time.GetTimestamp();
+        }
         bool playing = state is { IsLoaded: true, HasStarted: true };
         if (playing)
         {
@@ -572,6 +625,7 @@ public sealed partial class ServerPlayback : IServerPlayback
 
     private void OnStreamStarted(PlaybackSnapshot state)
     {
+        LogStartup();
         StopFirstFrameWatch();
         _authReloads = 0;
         _reconnectTries = 0;

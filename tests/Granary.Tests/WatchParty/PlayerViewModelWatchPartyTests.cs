@@ -118,6 +118,21 @@ public sealed class PlayerViewModelWatchPartyTests : IAsyncDisposable
     }
 
     [Fact]
+    public async Task OpeningAPlaybackReport_LeavesTheRoomsPlaybackAlone()
+    {
+        using var player = await PlayingAsync();
+        Playback.MediaInfo = PlaybackMediaInfo.OfTitle("Heat", 1995, true, "movie:heat", null);
+        Playback.ReportSource = new(new(ScriptedSilo.Server.Id, ScriptedSilo.Base, "viewer", "7"), "sess-1", "77");
+        Playback.Raise(new ServerPlaybackStatus(ServerPlaybackPhase.Playing));
+
+        var report = player.ReportRequest();
+
+        Assert.Equal(30000, report!.Playback!.PositionMs);
+        Assert.False(_engine.Current.IsPaused);
+        Assert.DoesNotContain(Socket.Sent, f => f.Contains("\"transport_request\"", StringComparison.Ordinal));
+    }
+
+    [Fact]
     public async Task ATrailer_LeavesTheRoomsPlaybackAlone()
     {
         var viewModel = await PlayingAsync();
