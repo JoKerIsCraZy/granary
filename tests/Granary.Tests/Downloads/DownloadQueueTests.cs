@@ -705,6 +705,8 @@ public sealed class DownloadQueueTests : IAsyncDisposable
         _h.AcceptReports("dl_1", ScriptedSilo.Problem(503, "dependency_unavailable"), ScriptedSilo.Json(HttpStatusCode.OK, DownloadPayloads.Entry("dl_1", "downloading")));
         _h.StartQueue();
         await Until(() => _h.Logs.All.Contains("could not be sent", StringComparison.Ordinal), "the first report failed");
+        // The queue plans the next try only after that line: a clock moved on before then would leave its timer behind.
+        await Until(() => _h.Time.NextDue <= DownloadQueue.RetryDelays[0], "the next try is planned");
 
         _h.Time.Advance(TimeSpan.FromSeconds(1));
 
