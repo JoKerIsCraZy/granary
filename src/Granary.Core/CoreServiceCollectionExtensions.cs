@@ -61,7 +61,7 @@ public static class CoreServiceCollectionExtensions
         services.AddTransient<AuthenticationHandler>();
         services.AddTransient<LocalRouteHandler>();
         services.AddHttpClient<SiloHttp>()
-            .ConfigurePrimaryHttpMessageHandler(CreateSocketsHandler)
+            .ConfigurePrimaryHttpMessageHandler(CreateApiHandler)
             .AddHttpMessageHandler<ClientIdentityHandler>()
             .AddHttpMessageHandler<AuthenticationHandler>()
             .AddHttpMessageHandler<LocalRouteHandler>();
@@ -487,6 +487,18 @@ public static class CoreServiceCollectionExtensions
         AutomaticDecompression = System.Net.DecompressionMethods.None,
         ConnectTimeout = TimeSpan.FromSeconds(15),
         PooledConnectionLifetime = TimeSpan.FromMinutes(5),
+    };
+
+    // The API's connections stay open while the user reads a page (.NET closes them after a minute), so the next click
+    // needs no new handshake. HTTP/2 pings notice one that died silently, as for the artwork. No redirects, as below.
+    internal static SocketsHttpHandler CreateApiHandler() => new()
+    {
+        AllowAutoRedirect = false,
+        PooledConnectionLifetime = TimeSpan.FromMinutes(5),
+        PooledConnectionIdleTimeout = TimeSpan.FromMinutes(4),
+        EnableMultipleHttp2Connections = true,
+        KeepAlivePingDelay = TimeSpan.FromSeconds(20),
+        KeepAlivePingTimeout = TimeSpan.FromSeconds(10),
     };
 
     // Long-lived services keep their typed clients, so connections are recycled to follow DNS changes. No redirect is

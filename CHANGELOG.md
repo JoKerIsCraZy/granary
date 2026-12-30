@@ -10,6 +10,8 @@ release's section is what its update says it changes (docs/release.md).
 
 - Posters and backdrops show as soon as they are downloaded, before they are saved for the next start. A slow or busy
   drive no longer holds them back.
+- Pages ask your server over one shared HTTP/2 connection where it, or the proxy in front of it, offers one. The
+  connection stays open while you read a page, so the next click needs no new one.
 
 ### Fixed
 

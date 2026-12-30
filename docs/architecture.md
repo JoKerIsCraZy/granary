@@ -1179,6 +1179,12 @@ API calls pass through two handlers on the `SiloHttp` client:
 SiloHttp ─▶ ClientIdentityHandler ─▶ AuthenticationHandler ─▶ SocketsHttpHandler (no redirects)
 ```
 
+- API calls ask for HTTP/2 and take HTTP/1.1 where TLS offers no more (a plain HTTP address, the server's own local
+  HTTPS): over HTTP/1.1 each of a page's reads at the same time needs a connection of its own, and every one past those
+  kept open a new handshake. The connection stays open for 4 minutes without a request (.NET's default is 1, and 5 is
+  the longest any connection is kept, to follow DNS changes), and an HTTP/2 ping every 20 seconds finds one that died
+  silently. Files (`OpenAsProfileAsync`, `OpenAsAccountProfileAsync`, `OpenAsync`: downloads and the speed test) ask for
+  HTTP/1.1, so each has a connection of its own and never stands in front of a page's reads. The media proxy does too.
 - `SiloHttp` marks each request with its `SiloAuth` level and the server base URL it was built under.
   Both handlers act only when the request URL lies beneath that base, so neither identity headers nor
   credentials reach another origin.
