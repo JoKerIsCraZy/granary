@@ -438,6 +438,39 @@ public sealed class SubtitleAiViewModelTests : IDisposable
         Assert.Null(_player.Notice);
     }
 
+    // A version change names the other file before the server has started it, and the old one again when it does not.
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task AVersionTheServerDidNotStart_LeavesTheJobFollowed(bool whileSubmitting)
+    {
+        var reply = new TaskCompletionSource<HttpResponseMessage>(TaskCreationOptions.RunContinuationsAsynchronously);
+        _silo.On(HttpMethod.Post, Translate, () => reply.Task).On(HttpMethod.Get, Read, Job("completed"));
+        await PlayAsync();
+        await _dialog.OpenAsync();
+        var job = _dialog.SubmitCommand.ExecuteAsync(null);
+        if (whileSubmitting)
+        {
+            _playback.PlayingFileId = "43";
+        }
+        reply.SetResult(await Job(whileSubmitting ? "completed" : "running", created: true)());
+        await _clock.WaitForTimerAsync(Cancellation);
+        _playback.PlayingFileId = "43";
+
+        await _clock.FireNextTimerAsync(Cancellation);
+        await _clock.WaitForTimerAsync(Cancellation);
+        Assert.Empty(_playback.AddedSubtitles);
+        Assert.True(_dialog.IsBusy);
+
+        _playback.PlayingFileId = "42";
+        _playback.RaiseSubtitles([English], null);
+        await _clock.FireNextTimerAsync(Cancellation);
+        await job.WaitAsync(Cancellation);
+
+        Assert.Equal(["91"], _playback.AddedSubtitles);
+        Assert.False(_dialog.IsBusy);
+    }
+
     [Fact]
     public async Task ACompletedRead_AfterChangingFiles_CannotSelectTheTrack()
     {

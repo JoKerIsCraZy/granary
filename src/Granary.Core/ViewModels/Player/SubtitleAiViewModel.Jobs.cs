@@ -106,13 +106,13 @@ public sealed partial class SubtitleAiViewModel
         }
         catch (Exception ex) when (LibraryErrors.IsExpected(ex) || ex is ProfileChangedException)
         {
-            if (Current(token))
+            if (Follows(token))
             {
                 if (ex is SiloApiException { Status: 429 } && _audio.Count > 0 && IsOpen)
                 {
                     await RefreshQuotaAsync(viewer, token);
                 }
-                if (Current(token))
+                if (Follows(token))
                 {
                     Fail(ex switch
                     {
@@ -126,7 +126,7 @@ public sealed partial class SubtitleAiViewModel
             }
             return;
         }
-        if (!Current(token))
+        if (!Follows(token))
         {
             return;
         }
@@ -136,7 +136,9 @@ public sealed partial class SubtitleAiViewModel
             return;
         }
         IsStarting = false;
-        if (TakeJob(job, reused: true))
+        // During a version change the next read takes it, once its file plays again.
+        _job = job;
+        if (!Current(token) || TakeJob(job, reused: true))
         {
             CanCancelJob = true;
             await PollAsync(viewer, token);
@@ -147,17 +149,21 @@ public sealed partial class SubtitleAiViewModel
     private async Task PollAsync(SubtitleAiViewer viewer, CancellationToken token)
     {
         int failures = 0;
-        while (Current(token) && _job is { } previous)
+        while (Follows(token) && _job is { } previous)
         {
             try
             {
                 await Task.Delay(PollInterval * (1 << failures), time, token);
                 if (!Current(token))
                 {
-                    return;
+                    continue;
                 }
                 var job = await api.GetJobAsync(viewer, previous, token);
-                if (!Current(token) || !TakeJob(job, reused: false))
+                if (!Current(token))
+                {
+                    continue;
+                }
+                if (!TakeJob(job, reused: false))
                 {
                     return;
                 }
@@ -165,7 +171,7 @@ public sealed partial class SubtitleAiViewModel
             }
             catch (Exception ex) when (LibraryErrors.IsExpected(ex) || ex is ProfileChangedException)
             {
-                if (!Current(token))
+                if (!Follows(token))
                 {
                     return;
                 }

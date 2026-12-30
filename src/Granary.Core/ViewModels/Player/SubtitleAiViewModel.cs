@@ -153,9 +153,12 @@ public sealed partial class SubtitleAiViewModel(SubtitleAiApi api, ISessionManag
         && session.ActiveServer is { } server && server.Id == _serverId && server.BaseUri == viewer.Server
         && session.Account?.Id == viewer.AccountId && session.ProfileId == viewer.ProfileId;
 
-    private bool Current(CancellationToken token) => !token.IsCancellationRequested && OwnsPlayback && _playback is { } playback
-        && playback.PlayingFileId == _fileId && playback.SessionId == _sessionId
-        && playback.Status.Phase is not (ServerPlaybackPhase.Failed or ServerPlaybackPhase.Ended);
+    private bool Current(CancellationToken token) => Follows(token) && _playback!.PlayingFileId == _fileId && _playback.SessionId == _sessionId;
+
+    // A job's reads go on while only the file or session differs: a version change names the other file before the server has
+    // started it, and this one again when it does not. A change that takes place cancels the token (TakeFile).
+    private bool Follows(CancellationToken token) => !token.IsCancellationRequested && OwnsPlayback
+        && _playback is { Status.Phase: not (ServerPlaybackPhase.Failed or ServerPlaybackPhase.Ended) };
 
     private void OnViewerChanged(object? sender, EventArgs e)
     {
