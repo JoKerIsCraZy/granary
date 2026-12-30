@@ -23,7 +23,8 @@
     </UserControl.Resources>
 
     <StackPanel Spacing="16">
-        <Grid ColumnSpacing="12">
+        <!-- The buttons stand at the foot of a row this high, clear of the activity indicator over the page's top right corner. -->
+        <Grid ColumnSpacing="12" MinHeight="64">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="Auto" />
@@ -35,14 +36,15 @@
                 </StackPanel>
                 <TextBlock Text="{x:Bind ViewModel.Subtitle}" Style="{StaticResource SiloSettingsMutedTextStyle}" TextWrapping="Wrap" />
             </StackPanel>
-            <Button Visibility="{x:Bind ViewModel.HasDetail, Mode=OneWay}" Style="{StaticResource SiloSecondaryButtonStyle}"
+            <Button Visibility="{x:Bind ViewModel.HasDetail, Mode=OneWay}" Style="{StaticResource SiloSecondaryButtonStyle}" VerticalAlignment="Bottom"
+                    AutomationProperties.Name="{x:Bind t:AppText.Get('web.issues.detail.back')}"
                     Command="{x:Bind ViewModel.BackCommand}" IsEnabled="{x:Bind ViewModel.IsIdle, Mode=OneWay}">
                 <StackPanel Orientation="Horizontal" Spacing="6">
                     <FontIcon Glyph="&#xE72B;" FontSize="14" />
                     <TextBlock Text="{x:Bind t:AppText.Get('web.issues.detail.back')}" />
                 </StackPanel>
             </Button>
-            <Button Grid.Column="1" Style="{StaticResource SiloIconButtonStyle}" VerticalAlignment="Top"
+            <Button Grid.Column="1" Style="{StaticResource SiloIconButtonStyle}" VerticalAlignment="Bottom"
                     AutomationProperties.Name="{x:Bind ViewModel.RefreshLabel}" ToolTipService.ToolTip="{x:Bind ViewModel.RefreshLabel}"
                     Visibility="{x:Bind ViewModel.IsAvailable, Mode=OneWay}" IsEnabled="{x:Bind ViewModel.IsIdle, Mode=OneWay}"
                     Command="{x:Bind ViewModel.RefreshCommand}">
