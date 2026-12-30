@@ -51,22 +51,24 @@ screenshots were taken on.</sub>
   where the server says so.
 - **Browsing:** Home with its rows, each library as rows, a poster grid with an A–Z bar, or collections,
   title pages for movies, series, seasons and episodes, Search including people, For You, and a Calendar of
-  airings.
+  airings. Shuffle plays random picks from a library, series, season or collection.
 - **Your lists:** Favorites, Watchlist and History (with Select to remove watch data), your own collections
   and the server's, and the Notifications inbox with which series notify you, Mute per series and the
   preferences.
+- **Issues** lets you follow your reports and reply to administrators. Administrators can search reported problems,
+  reply to one reporter or everyone and resolve, dismiss or reopen issues.
 - **Requests:** Discover rows, studios, networks and genres, titles from TMDB with their seasons, Request to add
   from Search, your requests with their progress, and the watchlist's titles not in the library yet.
-- **Player:** Direct Play and the server's streams, audio and subtitle tracks (including adding subtitles and
-  their appearance), intro and credits skipping and marker editing, the next episode, chapters, previews on the
-  seek bar, playback info, a mini view (picture in picture) and a bar the player minimizes to. An
-  administrator's pause, stop and messages reach the player.
+- **Player:** Direct Play and the server's streams, audio and subtitle tracks (including adding subtitles,
+  AI translation and transcription where available, and subtitle appearance), intro and credits skipping and marker
+  editing, the next episode, chapters, previews on the seek bar, playback info, a mini view (picture in picture)
+  and a bar the player minimizes to. An administrator's pause, stop and messages reach the player.
 - **Settings:** playback, language and subtitles, card badges and the sidebar's entries per profile, the app's
   language, servers, and About with Check for updates. Granary takes the server's accent colour.
 - **Languages:** English, Spanish, German, French, Brazilian Portuguese, Japanese and Simplified Chinese, in the
   translations of Silo's web and apps where they have the text, chosen per profile or from Windows' languages.
 - **Admin** (for a server's administrators): the Dashboard, Activity with the streams playing now,
-  Insights with live stream cards and tables, interactive playback and usage charts, dashboard pins, and Users.
+  Insights with live stream cards and tables, interactive playback and usage charts, dashboard pins, media requests, reported issues and Users.
 
 Profiles hide libraries the same way they do on the web. The full description of each screen is in
 [docs/ui-design.md](docs/ui-design.md).

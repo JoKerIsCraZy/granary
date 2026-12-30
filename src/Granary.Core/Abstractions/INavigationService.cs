@@ -88,6 +88,9 @@ public enum AppRoute
 
     /// <summary>A series' downloads on this PC, by season; the parameter is the series' id.</summary>
     DownloadedSeries,
+
+    /// <summary>This profile's reports, optionally at a report id from a notification.</summary>
+    Issues,
 }
 
 /// <summary>A movie box set, by its TMDB collection id in one library; the title names the page while it loads.</summary>
@@ -126,6 +129,9 @@ public interface INavigationService
     AppRoute? Current { get; }
 
     bool CanGoBack { get; }
+
+    /// <summary>Starts of the player overlay. A start leaves the page underneath active, including any requests on their way.</summary>
+    long PlayerStarts => 0;
 
     void NavigateTo(AppRoute route, object? parameter = null);
 

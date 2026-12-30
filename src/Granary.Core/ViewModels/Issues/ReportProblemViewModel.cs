@@ -23,10 +23,10 @@ public sealed partial class ReportCategoryChoice(string value, string label) : O
 }
 
 /// <summary>
-/// "Report an issue" in a title page's More menu and the dialog it opens, as the web's (<c>ActionBar.tsx</c> and
-/// <c>components/issues/ReportProblemDialog.tsx</c>): a category, the version for a movie or episode with several, an
-/// optional note (required for Other), then one report sent to the server. Offered only while the server takes reports
-/// from this profile (<see cref="IssueReporting"/>). Each opening reads that again, and the dialog cannot send until the
+/// "Report an issue" on a title page or in the player, as the web's <c>components/issues/ReportProblemDialog.tsx</c>:
+/// a category, the version playing or one picked on the page, an optional note (required for Other), then one report
+/// sent to the server. Offered only while the server takes reports from this profile (<see cref="IssueReporting"/>).
+/// Each opening reads that again, and the dialog cannot send until the
 /// read is in, so what it says about the issue tracker matches where the report goes.
 /// </summary>
 public sealed partial class ReportProblemViewModel : ObservableObject
@@ -36,9 +36,9 @@ public sealed partial class ReportProblemViewModel : ObservableObject
     private readonly ISessionManager _session;
     private readonly ILogger<ReportProblemViewModel> _logger;
     private ItemDetailViewModel? _page;
+    private PlayerViewModel? _player;
     private ReportProblemRequest? _request;
-    // The server and profile the dialog was opened for: the report is theirs only.
-    private (string? ServerId, string? ProfileId, Uri? Server) _openedFor;
+    private IssueReporter? _openedFor;
     // Counts the openings: what an earlier one read is dropped.
     private int _opening;
     // One submission keeps its id across retries, so a retry after a lost answer finds the report the first try made. A
@@ -53,11 +53,12 @@ public sealed partial class ReportProblemViewModel : ObservableObject
         _logger = logger;
     }
 
-    /// <summary>The More menu's entry: "Report an issue".</summary>
+    /// <summary>The title's More menu and the player's settings both offer "Report an issue".</summary>
     public static string EntryLabel => AppText.Get("web.issues.actions.reportProblem");
 
-    /// <summary>The page's More menu offers it: the page has a title reports cover, and the server takes reports from this profile.</summary>
+    /// <summary>The page or player has a title reports cover, and the server takes reports from this viewer.</summary>
     [ObservableProperty]
+    [NotifyCanExecuteChangedFor(nameof(SendCommand))]
     public partial bool IsOffered { get; private set; }
 
     /// <summary>The read of the status the last attach started, for tests.</summary>
@@ -75,9 +76,14 @@ public sealed partial class ReportProblemViewModel : ObservableObject
 
     public bool HasSubject => Subject.Length > 0;
 
-    /// <summary>Who sees the report: the admins, and the issue tracker they use when one is connected.</summary>
+    /// <summary>What goes with the report, followed by who sees it once this opening's status is in.</summary>
+    public string Included => AppText.Get(_request?.Playback is null ? "web.issues.report.titleIncluded" : "web.issues.report.playbackIncluded");
+
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(Disclosure))]
     public partial string Intro { get; private set; } = "";
+
+    public string Disclosure => Intro.Length == 0 ? Included : $"{Included} {Intro}";
 
     public string CategoryHeading => AppText.Get("web.issues.report.categoryLabel");
 
@@ -167,6 +173,7 @@ public sealed partial class ReportProblemViewModel : ObservableObject
     /// <summary>The report went through: the dialog says so, with Done.</summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(IsEditing))]
+    [NotifyCanExecuteChangedFor(nameof(SendCommand))]
     public partial bool IsSent { get; private set; }
 
     /// <summary>The form shows, not the confirmation.</summary>
@@ -178,6 +185,7 @@ public sealed partial class ReportProblemViewModel : ObservableObject
 
     /// <summary>The dialog is to close: Cancel or Done, reporting turned off, or the profile it was for left.</summary>
     [ObservableProperty]
+    [NotifyCanExecuteChangedFor(nameof(SendCommand))]
     public partial bool IsDone { get; private set; } = true;
 
     private bool NeedsNote => Category == IssueCategories.Other && Note.Trim().Length == 0;
@@ -207,30 +215,51 @@ public sealed partial class ReportProblemViewModel : ObservableObject
         Refreshing = RefreshAsync();
     }
 
-    /// <summary>Lets go of the page; an open dialog closes.</summary>
-    public void Detach()
+    /// <summary>Follows each title the player starts. A direct source or download never needs the capability.</summary>
+    public void Attach(PlayerViewModel player)
     {
-        if (_page is not { } page)
+        ArgumentNullException.ThrowIfNull(player);
+        if (ReferenceEquals(_player, player))
         {
             return;
         }
-        _page = null;
-        page.PropertyChanged -= OnPageChanged;
+        Detach();
+        _player = player;
+        player.PropertyChanged += OnPlayerChanged;
+        _reporting.Changed += OnReportingChanged;
+        FollowStream();
+    }
+
+    /// <summary>Lets go of the page or player. An open dialog closes.</summary>
+    public void Detach()
+    {
+        if (_page is { } page)
+        {
+            page.PropertyChanged -= OnPageChanged;
+            _page = null;
+        }
+        if (_player is { } player)
+        {
+            player.PropertyChanged -= OnPlayerChanged;
+            _player = null;
+        }
         _reporting.Changed -= OnReportingChanged;
         IsOffered = false;
         Finish();
     }
 
-    /// <summary>Opens the dialog for the page with a new report: false when the page offers none.</summary>
+    /// <summary>Opens the dialog with a new report for the title on the page or in the player.</summary>
     public bool Open()
     {
-        if (!IsOffered || _page?.ReportRequest() is not { } request || _session.ActiveServer is not { } server)
+        if (!IsDone || !IsOffered || IssueReporter.Of(_session) is not { } viewer || _reporting.Status?.CanReport != true
+            || (_player is not null && _player.ReportSource?.Viewer != viewer)
+            || (_page?.ReportRequest() ?? _player?.ReportRequest()) is not { } request)
         {
             return false;
         }
         int opening = ++_opening;
         _request = request;
-        _openedFor = (server.Id, _session.ProfileId, server.BaseUri);
+        _openedFor = viewer;
         _submission = null;
         Subject = request.Subject;
         Category = null;
@@ -245,7 +274,8 @@ public sealed partial class ReportProblemViewModel : ObservableObject
         Versions = [new ReportVersionChoice(null, AppText.Get("web.issues.version.all")), .. request.Versions];
         int picked = request.PickedFileId is { } fileId ? Versions.ToList().FindIndex(v => v.FileId == fileId) : -1;
         VersionIndex = ShowsVersions && picked > 0 ? picked : 0;
-        Show(_reporting.Status);
+        Intro = "";
+        ShowCategories(_reporting.Status);
         IsDone = false;
         Opening = ReadStatusAsync(opening);
         return true;
@@ -273,10 +303,14 @@ public sealed partial class ReportProblemViewModel : ObservableObject
     private void Finish()
     {
         _opening++;
+        _request = null;
+        _submission = null;
+        _openedFor = null;
         IsDone = true;
     }
 
-    private bool CanSend() => Category is not null && !NeedsNote && !NoteIsTooLong && !IsSending && !IsReadingStatus && !HasStatusError;
+    private bool CanSend() => !IsDone && !IsSent && IsOffered && Category is not null && !NeedsNote && !NoteIsTooLong
+        && !IsSending && !IsReadingStatus && !HasStatusError;
 
     [RelayCommand(CanExecute = nameof(CanSend))]
     private async Task SendAsync()
@@ -285,12 +319,12 @@ public sealed partial class ReportProblemViewModel : ObservableObject
         {
             return;
         }
-        if (!StillTheirs())
+        if (_openedFor is not { } viewer || viewer != IssueReporter.Of(_session))
         {
+            IsOffered = false;
             Finish();
             return;
         }
-        var (serverId, profileId, server) = _openedFor;
         var body = Body(request, category);
         if (_submission is not { } submission || submission.Body != body)
         {
@@ -302,10 +336,19 @@ public sealed partial class ReportProblemViewModel : ObservableObject
         Error = "";
         try
         {
-            await _api.CreateAsync(server!, profileId!, body with { SubmissionId = submission.Id });
+            await _api.CreateAsync(viewer, body with { SubmissionId = submission.Id });
             if (opening == _opening)
             {
                 IsSent = true;
+            }
+        }
+        catch (ProfileChangedException)
+        {
+            // The credentials changed as the write went out. The handler refused to send it.
+            if (opening == _opening)
+            {
+                IsOffered = false;
+                Finish();
             }
         }
         catch (Exception ex) when (LibraryErrors.IsExpected(ex))
@@ -313,7 +356,7 @@ public sealed partial class ReportProblemViewModel : ObservableObject
             _logger.LogWarning("An issue report was not taken: {Error}", ex is SiloApiException api ? $"{api.Status} {api.Code}" : ex.GetType().Name);
             if (ex is SiloApiException { Code: ProblemCodes.CapabilityDisabled })
             {
-                _reporting.TurnedOff(serverId, profileId);
+                _reporting.TurnedOff(viewer);
             }
             if (opening == _opening)
             {
@@ -327,7 +370,7 @@ public sealed partial class ReportProblemViewModel : ObservableObject
     }
 
     // The body without its submission id, which only a changed report renews. A note of spaces and all versions are left out;
-    // a version only where the picker shows.
+    // the player always names the version it was showing when the viewer chose to report.
     private IssueReportCreate Body(ReportProblemRequest request, string category)
     {
         string note = Note.Trim();
@@ -338,7 +381,10 @@ public sealed partial class ReportProblemViewModel : ObservableObject
             Target = new IssueTargetRef(request.Kind, request.ContentId),
             Category = category,
             Description = note.Length > 0 ? note : null,
-            MediaFileId = fileId,
+            MediaFileId = request.Playback?.FileId ?? fileId,
+            PositionMs = request.Playback?.PositionMs,
+            PlaybackSessionId = request.Playback?.SessionId,
+            ClientObservations = request.Playback?.Observations,
         };
     }
 
@@ -370,11 +416,14 @@ public sealed partial class ReportProblemViewModel : ObservableObject
             {
                 return;
             }
-            Show(status);
-            if (!status.CanReport)
+            if (!status.CanReport || _openedFor != IssueReporter.Of(_session))
             {
+                IsOffered = false;
                 Finish();
+                return;
             }
+            ShowCategories(status);
+            Intro = AppText.Get(status.SharedWithTracker ? "web.issues.report.descriptionTracker" : "web.issues.report.description");
         }
         catch (Exception ex) when (LibraryErrors.IsExpected(ex))
         {
@@ -393,10 +442,9 @@ public sealed partial class ReportProblemViewModel : ObservableObject
         }
     }
 
-    // The intro and the categories of a status; a chosen category stays chosen while the server still offers it.
-    private void Show(IssueFeatureStatus? status)
+    // A chosen category stays chosen while the server still offers it.
+    private void ShowCategories(IssueFeatureStatus? status)
     {
-        Intro = AppText.Get(status?.SharedWithTracker == true ? "web.issues.report.descriptionTracker" : "web.issues.report.description");
         var values = (status?.Categories ?? []).Select(IssueCategories.KnownOrOther).Distinct().ToList();
         if (Categories.Select(c => c.Value).SequenceEqual(values))
         {
@@ -408,9 +456,6 @@ public sealed partial class ReportProblemViewModel : ObservableObject
             Category = null;
         }
     }
-
-    private bool StillTheirs() => _session.State == SessionState.Ready
-        && _session.ActiveServer?.Id == _openedFor.ServerId && _session.ProfileId == _openedFor.ProfileId;
 
     private async Task RefreshAsync()
     {
@@ -433,7 +478,33 @@ public sealed partial class ReportProblemViewModel : ObservableObject
         }
     }
 
+    private void OnPlayerChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName == nameof(PlayerViewModel.ReportSource))
+        {
+            FollowStream();
+        }
+        else if ((e.PropertyName is nameof(PlayerViewModel.Phase) or nameof(PlayerViewModel.HasLeft))
+            && _player is not { IsPlaying: true, HasLeft: false })
+        {
+            // The viewer left or a new title is starting. An open draft was for the title before.
+            IsOffered = false;
+            Finish();
+        }
+    }
+
+    private void FollowStream()
+    {
+        ShowOffered();
+        if (CanReportStream)
+        {
+            Refreshing = RefreshAsync();
+        }
+    }
+
+    private bool CanReportStream => _player?.ReportSource is { } source && source.Viewer == IssueReporter.Of(_session);
+
     private void OnReportingChanged(object? sender, EventArgs e) => ShowOffered();
 
-    private void ShowOffered() => IsOffered = _page?.ReportRequest() is not null && _reporting.Status?.CanReport == true;
+    private void ShowOffered() => IsOffered = _reporting.Status?.CanReport == true && (_page?.ReportRequest() is not null || CanReportStream);
 }

@@ -298,7 +298,12 @@ subtitleSearch.hearingImpaired
 upNext.endOfPlayback
 upNext.headingFinished
 upNext.onDeck
+upNext.pickAnother
+upNext.pickAnotherFailed
 upNext.playNow
+upNext.shuffleContinueFailed
+upNext.shuffling
+upNext.stopShuffling
 
 # Watch Together, in the words of the web's hub, room and start sheet (pages/watchtogether, components/watchtogether)
 # and its player's Watch Party panel and notices (player/components/WatchTogetherPanel.tsx, VideoPlayer.tsx):
@@ -648,6 +653,7 @@ web.admin.downloads.preparation.worker.localServer
 web.admin.downloads.preparation.worker.node
 web.admin.downloads.preparation.worker.nodeWithId
 
+web.admin.errors.requestPageIncomplete
 web.admin.history.column.client
 web.admin.history.column.ended
 web.admin.history.column.logs
@@ -678,6 +684,7 @@ web.admin.history.detail.nextSession
 web.admin.history.detail.notFound
 web.admin.history.detail.previousSession
 web.admin.history.detail.row.audio
+web.admin.history.detail.row.subtitles
 web.admin.history.detail.row.video
 web.admin.history.detail.section.reasons
 web.admin.history.detail.title
@@ -1099,6 +1106,204 @@ web.admin.insights.titles.unknownTitle
 web.admin.insights.viewerCount
 # More of Admin → Activity's words: a stream's commands and their answers, as the web's AdminSessionActions
 # (components/AdminSessionActions.tsx), as above under web.admin.activity.bitrate.limit.
+web.admin.issues.activity.reporter
+web.admin.issues.activity.tracker
+web.admin.issues.audience.admins
+web.admin.issues.audience.everyone
+web.admin.issues.audience.oneReporter
+web.admin.issues.errors.reloadFirst
+web.admin.issues.nav.openBadge
+web.admin.issues.observations.decodeEngine
+web.admin.issues.observations.droppedFrames
+web.admin.issues.observations.ms
+web.admin.issues.observations.subtitleDelay
+web.admin.issues.page.subtitle
+web.admin.issues.page.title
+web.admin.issues.playback.adaptation
+web.admin.issues.playback.audioDecision
+web.admin.issues.playback.audioTrack
+web.admin.issues.playback.client
+web.admin.issues.playback.container
+web.admin.issues.playback.endReason
+web.admin.issues.playback.hardwareAccel
+web.admin.issues.playback.kbps
+web.admin.issues.playback.planId
+web.admin.issues.playback.platform
+web.admin.issues.playback.playMethod
+web.admin.issues.playback.protocol
+web.admin.issues.playback.session
+web.admin.issues.playback.targetAudio
+web.admin.issues.playback.targetBitrate
+web.admin.issues.playback.targetResolution
+web.admin.issues.playback.targetVideo
+web.admin.issues.playback.toneMap
+web.admin.issues.playback.videoDecision
+web.admin.issues.queue.allCategories
+web.admin.issues.queue.categoryLabel
+web.admin.issues.queue.disabled
+web.admin.issues.queue.empty.dismissed
+web.admin.issues.queue.empty.open
+web.admin.issues.queue.empty.resolved
+web.admin.issues.queue.loadMore
+web.admin.issues.queue.noMatches
+web.admin.issues.queue.noMatchesDetail
+web.admin.issues.queue.refresh
+web.admin.issues.queue.reportCount
+web.admin.issues.queue.searchLabel
+web.admin.issues.queue.searchPlaceholder
+web.admin.issues.queue.tabsLabel
+web.admin.issues.relay.canceled
+web.admin.issues.relay.failed
+web.admin.issues.relay.pending
+web.admin.issues.relay.sent
+web.admin.issues.reply.everyone
+web.admin.issues.reply.label
+web.admin.issues.reply.onlyReporter
+web.admin.issues.reply.placeholder
+web.admin.issues.reply.send
+web.admin.issues.reply.to
+web.admin.issues.reply.tooLong
+web.admin.issues.sheet.created
+web.admin.issues.sheet.delete
+web.admin.issues.sheet.deleteConfirm.description
+web.admin.issues.sheet.deleteConfirm.title
+web.admin.issues.sheet.dismiss
+web.admin.issues.sheet.fileMissing
+web.admin.issues.sheet.filesHeading
+web.admin.issues.sheet.foldersHeading
+web.admin.issues.sheet.forward
+web.admin.issues.sheet.noActivity
+web.admin.issues.sheet.noDescription
+web.admin.issues.sheet.notFound
+web.admin.issues.sheet.note
+web.admin.issues.sheet.observations
+web.admin.issues.sheet.playback
+web.admin.issues.sheet.playbackEnded
+web.admin.issues.sheet.reopen
+web.admin.issues.sheet.replyToReport
+web.admin.issues.sheet.reportedAtPosition
+web.admin.issues.sheet.reports
+web.admin.issues.sheet.reportsHeading
+web.admin.issues.sheet.resolve
+web.admin.issues.sheet.timeline
+web.admin.issues.sheet.titleWithYear
+web.admin.issues.sheet.tracker
+web.admin.issues.sheet.trackerError
+web.admin.issues.sheet.trackerId
+web.admin.issues.sheet.trackerState
+web.admin.issues.sheet.trackerSynced
+web.admin.issues.sheet.updated
+web.admin.issues.sheet.version
+web.admin.issues.statusDialog.description
+web.admin.issues.statusDialog.dismissTitle
+web.admin.issues.statusDialog.noteLabel
+web.admin.issues.statusDialog.resolveTitle
+web.admin.issues.toast.deleted
+web.admin.issues.toast.failed
+web.admin.issues.tracker.state.detached
+web.admin.issues.tracker.state.failed
+web.admin.issues.tracker.state.pending
+web.admin.issues.tracker.state.sent
+web.admin.issues.tracker.state.unsupported
+web.admin.requests.action.approve
+web.admin.requests.action.ariaLabel
+web.admin.requests.action.cancel
+web.admin.requests.action.decline
+web.admin.requests.detail.approved
+web.admin.requests.detail.close
+web.admin.requests.detail.column.quality
+web.admin.requests.detail.column.route
+web.admin.requests.detail.column.server
+web.admin.requests.detail.column.status
+web.admin.requests.detail.requested
+web.admin.requests.detail.requestedBy
+web.admin.requests.detail.seasons
+web.admin.requests.detail.section.history
+web.admin.requests.detail.section.servers
+web.admin.requests.detail.state
+web.admin.requests.detail.tmdbId
+web.admin.requests.detail.wholeSeries
+web.admin.requests.event.approved
+web.admin.requests.event.cancelled
+web.admin.requests.event.created
+web.admin.requests.event.declined
+web.admin.requests.event.deferred
+web.admin.requests.event.downloaded
+web.admin.requests.event.downloading
+web.admin.requests.event.failed
+web.admin.requests.event.inLibrary
+web.admin.requests.event.queued
+web.admin.requests.event.retried
+web.admin.requests.history.byActor
+web.admin.requests.history.empty
+web.admin.requests.history.label
+web.admin.requests.history.loadFailed
+web.admin.requests.history.loading
+web.admin.requests.page.settingsLink
+web.admin.requests.page.subtitle
+web.admin.requests.page.title
+web.admin.requests.page.unavailable.detail
+web.admin.requests.page.unavailable.title
+web.admin.requests.queue.allClear
+web.admin.requests.queue.byRoute
+web.admin.requests.queue.clearUserFilter
+web.admin.requests.queue.column.actions
+web.admin.requests.queue.column.request
+web.admin.requests.queue.column.servers
+web.admin.requests.queue.column.state
+web.admin.requests.queue.details
+web.admin.requests.queue.filterByUser
+web.admin.requests.queue.listLabel
+web.admin.requests.queue.loadFailed.detail
+web.admin.requests.queue.loadFailed.title
+web.admin.requests.queue.loadMore
+web.admin.requests.queue.loadingMore
+web.admin.requests.queue.media.all
+web.admin.requests.queue.media.movies
+web.admin.requests.queue.media.series
+web.admin.requests.queue.mediaTypeLabel
+web.admin.requests.queue.moreFailed
+web.admin.requests.queue.noMatches.detail
+web.admin.requests.queue.noMatches.title
+web.admin.requests.queue.notSent
+web.admin.requests.queue.refresh
+web.admin.requests.queue.requestedByFilter
+web.admin.requests.queue.searchLabel
+web.admin.requests.queue.searchPlaceholder
+web.admin.requests.queue.view.done
+web.admin.requests.queue.view.doneEmpty
+web.admin.requests.queue.view.failed
+web.admin.requests.queue.view.failedEmpty
+web.admin.requests.queue.view.inProgress
+web.admin.requests.queue.view.inProgressEmpty
+web.admin.requests.queue.view.needsApproval
+web.admin.requests.queue.view.needsApprovalEmpty
+web.admin.requests.queue.viewsLabel
+web.admin.requests.reason.keep
+web.admin.requests.reason.label
+web.admin.requests.reason.placeholder
+web.admin.requests.reasonDialog.cancel.confirm
+web.admin.requests.reasonDialog.cancel.description
+web.admin.requests.reasonDialog.cancel.title
+web.admin.requests.reasonDialog.close.confirm
+web.admin.requests.reasonDialog.close.description
+web.admin.requests.reasonDialog.close.title
+web.admin.requests.reasonDialog.decline.confirm
+web.admin.requests.reasonDialog.decline.description
+web.admin.requests.reasonDialog.decline.title
+web.admin.requests.target.failed
+web.admin.requests.target.unknownServer
+web.admin.requests.toast.approveFailed
+web.admin.requests.toast.approved
+web.admin.requests.toast.cancelFailed
+web.admin.requests.toast.cancelled
+web.admin.requests.toast.declineFailed
+web.admin.requests.toast.declined
+web.admin.requests.toast.retried
+web.admin.requests.toast.retryFailed
+web.admin.requests.unknownAccount
+web.admin.requests.userFallback
+web.admin.requests.viaWatchlist
 web.admin.sessions.playback.action.message
 web.admin.sessions.playback.action.pause
 web.admin.sessions.playback.action.resume
@@ -1279,6 +1484,8 @@ web.admin.shell.nav.page.activity.label
 web.admin.shell.nav.page.dashboard.label
 web.admin.shell.nav.page.insights.label
 # The admin sidebar's Manage section and its Users page (lib/adminNavigation.ts): src/Granary.App/Views/AdminPage.xaml(.cs).
+web.admin.shell.nav.page.issues.label
+web.admin.shell.nav.page.requests.label
 web.admin.shell.nav.page.users.label
 web.admin.shell.nav.section.manage
 web.admin.shell.nav.section.monitor
@@ -1765,6 +1972,7 @@ web.catalog.page.searchTitle
 web.catalog.page.select
 web.catalog.page.selectLoaded
 web.catalog.page.selectedCount
+web.catalog.page.shuffle
 
 # More of a library page's words, as above under catalog.sort.added.
 web.catalog.page.titleCount
@@ -2151,10 +2359,14 @@ web.collections.whereItShows.heading
 
 # More of Admin's words: a play method, and a session's title and kind on Activity, as the web's
 # pages/adminActivityPresentation.ts, as above under web.admin.activity.bitrate.limit.
+web.common.activity.method.direct.description
 web.common.activity.method.direct.label
+web.common.activity.method.directStream.description
 web.common.activity.method.directStream.label
+web.common.activity.method.remux.description
 web.common.activity.method.remux.label
 web.common.activity.method.transcode.label
+web.common.activity.method.unknown.description
 web.common.activity.method.unknown.label
 web.common.activity.subtitle.movie
 web.common.activity.subtitle.series
@@ -2319,6 +2531,7 @@ web.detail.actions.removeFromFavorites
 web.detail.actions.removeFromWatchlist
 web.detail.actions.resume
 web.detail.actions.resumeAt
+web.detail.actions.shuffle
 web.detail.actions.startFromFirstEpisode
 web.detail.actions.startWatchParty
 web.detail.audio.button
@@ -2475,6 +2688,7 @@ web.detail.seasons.noEpisodes
 
 # More of the box set's and person's pages' words, as above under web.detail.boxSet.loadFailedBody.
 web.detail.seasons.numbered
+web.detail.seasons.seasonFallback
 
 # More of a title's page's words, as above under web.common.toast.subtitles.resetPreferenceFailed.
 web.detail.seasons.specials
@@ -2574,16 +2788,75 @@ web.home.page.title
 # Next Up are Home's (src/Granary.Core/ViewModels/HomeRowViewModel.cs).
 web.home.sectionRow.seriesType
 
-# "Report an issue" on a title's page, in the words of the web's report dialog (components/issues/ReportProblemDialog.tsx),
-# its menu entry (pages/ItemDetail/components/ActionBar.tsx), lib/issueText.ts and reportProblemVersions.ts:
-# src/Granary.App/Controls/ReportProblemPanel.xaml(.cs), DetailHero.xaml and src/Granary.Core/ViewModels/Issues.
+# "Report an issue" on a title's page or in the player (pages/ItemDetail/components/ActionBar.tsx, playback/WatchIssueReport.tsx),
+# in the words of the web's components/issues/ReportProblemDialog.tsx, lib/issueText.ts and reportProblemVersions.ts:
+# src/Granary.App/Controls/ReportProblemPanel.xaml(.cs), DetailHero.xaml, PlayerPage.xaml and src/Granary.Core/ViewModels/Issues.
 web.issues.actions.reportProblem
+web.issues.activity.author.admin
+web.issues.activity.author.system
+web.issues.activity.author.you
+web.issues.activity.byline
+web.issues.activity.dismissed
+web.issues.activity.reopened
+web.issues.activity.resolved
+web.issues.activity.statusChanged
+web.issues.activity.updated
 web.issues.category.audio
 web.issues.category.metadata
 web.issues.category.otherProblem
 web.issues.category.subtitles
 web.issues.category.version
 web.issues.category.video
+web.issues.detail.actionFailed
+web.issues.detail.adminNote
+web.issues.detail.back
+web.issues.detail.commentLabel
+web.issues.detail.commentPlaceholder
+web.issues.detail.commentSend
+web.issues.detail.commentSharedWithTracker
+web.issues.detail.dismissedAt
+web.issues.detail.fixedForMe
+web.issues.detail.fixedForMeHint
+web.issues.detail.fixedThanks
+web.issues.detail.notFound
+web.issues.detail.playbackAttached
+web.issues.detail.position
+web.issues.detail.reopen
+web.issues.detail.reopenConflict
+web.issues.detail.reopenHint
+web.issues.detail.reopened
+web.issues.detail.reported
+web.issues.detail.resolvedAt
+web.issues.detail.timeline
+web.issues.detail.updated
+web.issues.detail.version
+web.issues.detail.withdraw
+web.issues.detail.withdrawConfirm.description
+web.issues.detail.withdrawConfirm.title
+web.issues.detail.withdrawHint
+web.issues.detail.withdrawn
+web.issues.detail.yourDescription
+web.issues.list.empty.detail
+web.issues.list.empty.title
+web.issues.list.filter.all
+web.issues.list.filter.label
+web.issues.list.loadMore
+web.issues.list.noMatches
+web.issues.list.rowDetail
+web.issues.list.rowDetailNoTarget
+web.issues.notice.dismissed
+web.issues.notice.dismissedNote
+web.issues.notice.reply
+web.issues.notice.replyNote
+web.issues.notice.resolved
+web.issues.notice.resolvedNote
+web.issues.notice.subjectEpisode
+web.issues.notice.subjectSeason
+web.issues.notice.untitled
+web.issues.page.subtitle
+web.issues.page.title
+web.issues.receipt.detail
+web.issues.receipt.title
 web.issues.report.categoryLabel
 web.issues.report.description
 web.issues.report.descriptionTracker
@@ -2597,12 +2870,19 @@ web.issues.report.noteLabelRequired
 web.issues.report.notePlaceholder
 web.issues.report.noteRequiredHint
 web.issues.report.noteTooLong
+web.issues.report.playbackIncluded
 web.issues.report.send
 web.issues.report.sending
 web.issues.report.sent.description
 web.issues.report.sent.title
+web.issues.report.subjectAtPosition
 web.issues.report.title
+web.issues.report.titleIncluded
 web.issues.report.versionLabel
+web.issues.sidebar.label
+web.issues.status.dismissed
+web.issues.status.open
+web.issues.status.resolved
 web.issues.target.episodeWithTitle
 web.issues.target.season
 web.issues.target.titleWithDetail
@@ -2612,6 +2892,7 @@ web.issues.version.editionQuality
 web.issues.version.part
 
 # More of a card's words, as above under web.calendar.event.badge.seasonPremiere.
+web.issues.version.unnamed
 web.item.card.play
 web.item.card.watched
 
@@ -2992,6 +3273,7 @@ web.player.serverMessage.shuttingDownTitle
 web.player.serverMessage.title
 web.player.session.endedByAdmin
 web.player.session.endedPausedTimeout
+web.player.shuffle.scopeWithParent
 web.player.skip.preview
 web.player.sleepTimer.countdown
 web.player.sleepTimer.minutes
@@ -3008,6 +3290,10 @@ web.player.speed.heading
 # src/Granary.Core/ViewModels/Player/PlayerSettingsOptions.cs.
 web.player.speed.rate
 
+# The AI subtitle dialog and its progress, here and under web.subtitles (the web's SubtitleTranslateModal and
+# subtitleTranslateRequest.ts): SubtitleAiPanel, SubtitleAiSource and SubtitleAiViewModel in the player.
+web.player.subtitles.processingFailed
+
 # More of a title's page's words, as above under web.common.toast.subtitles.resetPreferenceFailed.
 web.player.tracks.resetAudioFailed
 web.player.tracks.saveAudioFailed
@@ -3018,6 +3304,7 @@ web.player.upNext.autoplayOn
 web.player.upNext.closeTitle
 web.player.upNext.countdownSeconds
 web.player.upNext.finishedSeries
+web.player.upNext.headingShuffle
 web.player.upNext.noMoreEpisodes
 web.player.upNext.playingNext
 web.player.volume.mute
@@ -3856,6 +4143,7 @@ web.settings.watchProviders.auth.copyCode
 # display as its CSS does, and its page back button (PageBack): src/Granary.App/MainWindow.xaml(.cs),
 # src/Granary.App/Controls/SidebarSectionHeader.xaml.cs, and the entries' names in
 # src/Granary.Core/ViewModels/SidebarLayout.cs, which Settings' sidebar editor shows too.
+web.settings.webhooks.detail.copy
 web.shell.pageBack.goBack
 web.shell.sidebar.admin
 web.shell.sidebar.calendar
@@ -3900,6 +4188,7 @@ web.subtitles.menu.delay
 web.subtitles.menu.delayEarlier
 web.subtitles.menu.delayLater
 web.subtitles.menu.delayValue
+web.subtitles.menu.generateWithAi
 web.subtitles.menu.noMatch
 web.subtitles.menu.off
 web.subtitles.menu.resetDelay
@@ -3915,6 +4204,10 @@ web.subtitles.menu.syncedResult
 web.subtitles.menu.syncing
 web.subtitles.menu.timing
 web.subtitles.menu.timingForbidden
+web.subtitles.menu.translateWithAi
+web.subtitles.quotaWindow.day
+web.subtitles.quotaWindow.month
+web.subtitles.quotaWindow.week
 web.subtitles.search.downloadFailed
 web.subtitles.search.downloading
 web.subtitles.search.downloads
@@ -3960,6 +4253,36 @@ web.subtitles.syncNotice.trackFailed
 web.subtitles.syncNotice.trackNoMatch
 web.subtitles.syncNotice.trackSynced
 web.subtitles.syncNotice.trackSyncing
+web.subtitles.translate.alreadyCreated
+web.subtitles.translate.audioDefault
+web.subtitles.translate.audioTrack
+web.subtitles.translate.audioTrackNumber
+web.subtitles.translate.duplicate
+web.subtitles.translate.forced
+web.subtitles.translate.fromAudio
+web.subtitles.translate.fromSubtitles
+web.subtitles.translate.generate
+web.subtitles.translate.generationFailed
+web.subtitles.translate.invalidJob
+web.subtitles.translate.noteAudio
+web.subtitles.translate.noteAudioTranslate
+web.subtitles.translate.quotaExhausted
+web.subtitles.translate.quotaRemaining
+web.subtitles.translate.sdh
+web.subtitles.translate.source.downloaded
+web.subtitles.translate.source.embedded
+web.subtitles.translate.source.external
+web.subtitles.translate.spokenLanguageOnly
+web.subtitles.translate.starting
+web.subtitles.translate.subtitleLanguage
+web.subtitles.translate.titleGenerate
+web.subtitles.translate.titleTranslate
+web.subtitles.translate.trackNumbered
+web.subtitles.translate.translate
+web.subtitles.translate.translateFrom
+web.subtitles.translate.translateTo
+web.subtitles.translate.translationFailed
+web.subtitles.translate.underway
 web.subtitles.upload.detectFailed
 web.subtitles.upload.detected
 web.subtitles.upload.detecting

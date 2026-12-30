@@ -980,10 +980,7 @@ episode `season_premiere`: the first episode of a season after the first, aired 
   "collections": LibraryCollectionCard[] }] }`, each library cut to its first few; the rest come from that library's
   `GET /api/v2/library/{id}/collections` (`collections`, same order). A collection in several libraries opens without
   a library id, across all of them.
-- Shuffle: there is no random sort (the OpenAPI text lists `random`, but the server's allowlist in
-  `catalog/query_definition.go` does not, so `sort=random` is `422`). `POST /api/v2/shuffles` with
-  `{ "scope": { "kind": "library", "id": "<id>" } }` returns `current`, a random playable movie or
-  episode; `409` when the library has nothing playable. Check the shuffle capability for the scope first.
+- Shuffle uses the server's shuffle operations (10.8). The catalog rejects `sort=random` with `422`.
 
 ### 7.4 Browse: `GET /api/v2/catalog`
 
@@ -1350,6 +1347,9 @@ tracks ([8.8.1](#881-initial-track-selection-before-start)) → `POST /api/v2/pl
   `series_id`, `series_title`, `episode_id`, `season_number`, `episode_number`, `episode_title`, `poster_url`,
   `reason_flags` (per type: `favorite`, `watchlist`, `continue_watching`, `next_up`, `follower`; requests carry
   `media_type`, `title`, `reason`, `tmdb_id`; ignore other keys).
+- `issue.reply`, `issue.resolved` and `issue.dismissed` carry the viewer's `report_id` in `reason_flags`, with `title`,
+  `season_number`, `episode_number` and `note` when supplied. A notice opens that profile's report (7.20) or, without its
+  id, the personal list. The administrator's `issue_id` never identifies the viewer's report.
 - `GET /api/v2/notifications/unread-count` → `{ "count" }`. `POST /api/v2/notifications/{id}/read` → `204`;
   `POST /api/v2/notifications/read-all` with `{ "through": read_cutoff }` marks what that listing saw, nothing newer.
 - `GET` and `PUT /api/v2/notifications/preferences`: `enabled` (the master switch), `notify_favorites`,
@@ -1434,7 +1434,7 @@ tracks ([8.8.1](#881-initial-track-selection-before-start)) → `POST /api/v2/pl
 Every call needs an administrator account (`role` `admin`, `Account.IsAdmin`); anyone else gets 403, and so does an
 administrator account on a profile that is not its primary one (the server's "acting administrator"). Granary reads the
 web's Dashboard, Activity and Insights. It sends Activity's commands, reads what the activity indicator shows
-(12.3) and manages accounts, invitations and invite codes in Users (7.16a to 7.16c).
+(12.3) and manages accounts, invitations and invite codes in Users (7.16a to 7.16c), the request queue (7.16d) and reported issues.
 
 - Insights reads `GET /api/v2/admin/insights/capabilities`. The Problems tab needs `available`, `problems` and no
   refusal in `allowed`. Filter choices use the existing library and admin user lists. Live streams use Activity's API.
@@ -1633,6 +1633,22 @@ none is retried.
 - `DELETE /api/v2/admin/invite-codes/{id}` → 204, asked first.
 - After each write the first page is read again, as the web's list is; failures are worded by their status, as 7.16a's.
 
+### 7.16d Media request queue
+
+Admin → Requests follows Silo web's `api/v2/adminRequests.ts`. All routes below are relative to
+`/api/v2/admin/requests` and use the account and profile that opened the page.
+
+- `GET /capabilities` gates the queue on `available`, `allowed` and state `available`.
+- `GET /counts` supplies the totals for `needs_approval`, `in_progress`, `failed` and `done`. The unfiltered totals
+  determine the initial view. A server without totals starts on Needs approval.
+- `GET` on the queue itself takes `view`, optional `q`, `media_type`, `requested_by_user_id`, `limit=25` and the
+  opaque `cursor`. It returns the viewer request model, including source, download, seasons and delivery targets.
+  A stale cursor restarts the same listing once. `GET /{id}/events` supplies the history shown in the detail dialog.
+- `POST /{id}/approve` and `POST /{id}/retry` send `{}`. `POST /{id}/decline` and `POST /{id}/cancel` send the
+  optional trimmed `reason`. The response is a media request. After a decision or a conflict, read the queue
+  again. Only pending, active requests can be approved or declined. Failed requests can be retried or closed.
+  Approved, active requests can be cancelled if there are no targets or every target failed.
+
 ### 7.17 A profile's own collections, made and changed
 
 Only the profile that made a collection (`creator_profile_id`) changes it; the others it is shared with read it.
@@ -1788,30 +1804,65 @@ plays its first theme, as the web's `useThemeMusic.ts` and the apps do (docs/arc
 
 ### 7.20 Reporting issues with titles
 
-`silo-server/docs/issues-api.md` (`internal/apiv2/issues.go`, Silo ed9919d0b, 4945e050d, 5893cdb67). Granary uses the
-viewer's two first operations; the viewer's own reports (`GET /api/v2/issues`, `/{id}`, comments, "fixed for me",
-reopen, withdraw) and the administrators' queue (`/api/v2/admin/issues…`, trackers) are not used yet.
+`silo-server/docs/issues-api.md` and `internal/apiv2/issues.go`, `admin_issues.go` at 117e792b. A profile owns its
+reports. An administrator sees the issue those reports concern, with its own id, permissions and timeline.
 
 - `GET /api/v2/issues/status` (profile-scoped) → `{ "state": "available"|"disabled", "allowed", "categories": [...],
   "comments_supported", "shared_with_tracker" }`. "Report an issue" shows only while `state` is `available` and
   `allowed`. `categories` come in display order (`video`, `audio`, `subtitles`, `metadata`, `version`, `other`); one
   Granary does not know reads as `other`. `shared_with_tracker` says new issues also go to an outside tracker with the
   reporter's words and profile name, which the dialog then says. An older server answers 404 and one with reporting
-  turned off `409 capability_disabled`: both hide the feature. Granary keeps the answer five minutes per server and
-  profile, as the web's query does, and reads it again on every opening of the dialog, which cannot send until that
-  read is in.
+  turned off `409 capability_disabled`. Both hide the feature. Granary keeps the answer five minutes per server,
+  account and profile. Each opening of the dialog reads it again. The audience and the send button wait for that read.
 - `POST /api/v2/issues` as the profile the dialog was opened for, with
   `{ "submission_id", "target": { "kind": "movie"|"series"|"season"|"episode", "content_id" }, "category",
-  "description"?, "media_file_id"? }` → 201 with the report the server made; Granary reads its `id`, `issue_id`,
-  `status` and `category`. `submission_id` is a new UUID per report and stays the same when the same
+  "description"?, "media_file_id"?, "position_ms"?, "playback_session_id"?, "client_observations"? }` → 201 with
+  the report the server made. Granary reads its `id`, `issue_id`, `status` and `category`.
+  `submission_id` is a new UUID per report and stays the same when the same
   report is sent again after a failure (the server then answers with the report the first try made); a changed report
   gets a new one. `description` is at most 2000 characters, required for `other`, left out when blank.
-  `media_file_id` names the version picked for a movie or episode with two or more files; left out for all versions.
-  The player's fields (`position_ms`, `playback_session_id`, `client_observations`) are not sent yet.
+  A title page sends `media_file_id` for one version picked among two or more and leaves it out for all versions.
+  The player sends the playing file's id even for a single version, the title's position in milliseconds (rounded,
+  at least zero) and the playback session id (up to 128 characters). The server uses the session to attach the playback
+  details for administrators. It rejects a session that belongs to another viewer with 422. The player alone also
+  sends `client_observations` with `decode_engine` ("libmpv"), `subtitle_delay_ms` for a nonzero delay within ±600000 ms
+  and `dropped_frames` when mpv gives a count (zero included). All come from the moment the viewer opened the form.
+
   Refusals, as the web words them: 404 the title is no longer the viewer's; `409 capability_disabled` reporting is off
   (the entry then goes); 429 with `Retry-After` the daily limit of 100 writes or throttling ("try again later"); 429
   without it the limit of 20 open reports. There is no problem code for the daily limit: `Retry-After` tells them
   apart. A create is never retried by itself.
+
+**The viewer's reports** use the same `available` and `allowed` check. All reads and writes for an open page are
+bound to its server, account and profile. Disabled reporting (including `409 capability_disabled`) hides the inbox.
+
+- `GET /api/v2/issues?limit=25[&status=][&cursor=]` returns `items` and `page` (`has_more`, `next_cursor`). Omitting
+  `status` means all. The other filters are `open`, `resolved` and `dismissed`.
+- `GET /api/v2/issues/{id}` returns this profile's report with its target, category, version, position, description,
+  playback attachment flag, dates, status, resolution note and visible `activity`. A `receipt` for a title no longer
+  accessible shows only the category, dates and status. Withdrawal remains possible.
+- `POST /api/v2/issues/{id}/comments` sends `{ "body", "tracker_disclosure_shown"? }` when `comments_supported`.
+  The flag is true only after showing the disclosure for that report's `comments_shared_with_tracker`. Otherwise it is
+  omitted. The server returns the comment. The page reads the report again.
+- `POST /api/v2/issues/{id}/resolve` and `POST /api/v2/issues/{id}/reopen` return the updated report. A fix for one
+  viewer can leave the issue open for others. A conflicting open issue answers 409 on reopen. A write limit answers
+  429. `DELETE /api/v2/issues/{id}` withdraws this report after confirmation.
+
+**The administrator's queue** requires an acting administrator. The profile's ability to file reports is separate.
+
+- `GET /api/v2/admin/issues/counts` returns `open`, `resolved`, `dismissed` and `enabled`. With reporting switched off
+  administrators can still handle existing issues, as in the web's `IssueQueue.tsx`. A missing or forbidden endpoint
+  leaves the menu entry hidden.
+- `GET /api/v2/admin/issues?status=open|resolved|dismissed[&category=][&q=]&limit=25[&cursor=]` returns a page of
+  issues with their poster, `report_count`, `latest_description` and tracker state. `GET /api/v2/admin/issues/{id}`
+  also returns the reports, playback context and client observations, file or folder paths, activity with its
+  audience and relay state, and tracker details. Only HTTP(S) tracker links without user information can open.
+- `POST /api/v2/admin/issues/{id}/replies` sends `{ "body", "report_id"? }`. Omitting `report_id` addresses every
+  reporter. `POST /api/v2/admin/issues/{id}/forward` retries a failed or unsupported tracker submission on an open issue.
+- `PATCH /api/v2/admin/issues/{id}` sends `{ "status", "note"? }`. The optional note accompanies a resolution or
+  dismissal. Reopening sends `open`. Both this change and a confirmed `DELETE /api/v2/admin/issues/{id}` require
+  `If-Match` with the detail response's `ETag`. A 412 triggers a fresh read and leaves the decision to the administrator.
+  Replies, comments and notes are limited to 2000 characters.
 
 ## 8. Playback protocol v3
 
@@ -2012,7 +2063,7 @@ Every decision is `201`: `protocol_version`, `server_features[]`, `outcome`
 | `claims` | video/audio/subtitle fidelity facts (HDR kept, passthrough, ASS styling) |
 | `transformations[]`, `applied_quirks[]`, `runtime_corrections[]` | a client that cannot honour a listed client-side item must reject the plan via replan |
 | `available_qualities[]`, `active_quality?` | quality menu ([8.11](#811-quality-and-buffering)) |
-| `decision_reason`, `degradation_warnings[{ code, message }]` | open registries; never branch on unknown values |
+| `decision_reason`, `degradation_warnings[{ code, message }]` | open registries. Playback Info explains known decision reasons from protocol §7.1. Unknown values never change playback. |
 | `requested_media_file_id`, `effective_media_file_id` | strings; differ after an edition fallback (track ids refer to the effective file) |
 | `source` | `media_file_id`, `duration_seconds` (omitted when unknown), container, codecs, profile, level, bit depth, size, fps, bitrate, `dynamic_range` (`sdr`, `hdr10`, `hdr10_plus`, `hlg`, `dolby_vision`, `hdr_unknown`), DV details, audio codec/channels |
 
@@ -2488,7 +2539,8 @@ server's next bytes (§9.3).
 downloaded). Each entry: `track_id` (`file:{id}:subtitle:{n}`), `combined_index`, `source`,
 `codec`, `language`, `label`, `forced`, `default`, `hearing_impaired`, `delivery`
 (`sidecar` | `burn_in_only`), `url` (sidecar only), `font_bundle_url` (embedded ASS/SSA),
-`sync_key`. Select by `track_id` or `combined_index`; never count entries. Selection semantics are
+`sync_key`, optional `stored_subtitle_id` (number or decimal string). Select by `track_id` or `combined_index`.
+Selection semantics are
 in [8.8](#88-tracks-audio-and-subtitles).
 
 Sidecar URL: `/api/v2/stream/{sid}/subtitles/{combined_index}{ext}?file_id=F&<identity pin>` (use it
@@ -2542,8 +2594,9 @@ The Windows client follows Apple, Bonjour included: `LocalRouteMonitor` checks `
 only that server's adverts, at most eight in the order they came, and puts the origin in use or last confirmed first,
 so spoofed adverts with the id cannot crowd the genuine one out of the four tried), checks again when such an advert
 comes or moves while there is no route (at most every 30 s), `LocalRouteHandler` moves the API calls but sign-in (`/api/v2/auth/`), writes included as Android moves
-them, repeating one on the saved address only when the route did not connect, and, behind the media proxy (9.4), the
-media; FFmpeg never sees the pinned connection. The server keys connection state (`playback/connection`, learned limits, probe results) by the
+them, repeating one on the saved address only when the route did not connect and the operation permits a retry
+(AI job creation in 9.9 never does). The media proxy (9.4) uses the route too. FFmpeg never sees the pinned
+connection. The server keys connection state (`playback/connection`, learned limits, probe results) by the
 path a request came over (`local` for a private client address, else a keyed hash of it), and it builds absolute
 URLs such as `bandwidth_probe_url` from the address it was reached at.
 
@@ -2584,6 +2637,35 @@ list when the inventory gains or loses a sync key and when the subtitle menu ope
 no lane event came in the last 4 s, for at most 5 minutes; reset reads the ETag and writes `{ 0, 1 }` with `If-Match`.
 A timing change reads the sidecar that shows again from a fresh route and drops the old stream (`sub-remove`); a
 burned-in subtitle keeps its timing until the next plan.
+
+### 9.9 AI subtitles
+
+Silo's `docs/subtitles-api.md`, the web player's `SubtitleTranslateModal`, Android's `SubtitleAiCreateV2Api`
+and `SubtitleAiReadsV2Api` and Apple's `SubtitleAIController`. All calls use the account and profile that started
+playback. File, job and result IDs in these operations are positive decimal strings.
+
+- `GET /api/v2/subtitles/ai/status` gives `enabled` (translation) and `transcribe_enabled` (audio). Each can be
+  on without the other. When the read fails the player leaves AI out of the menu.
+- `GET /api/v2/subtitles/ai/quota` gives the viewer's transcription allowance. When `limited`, show `remaining`
+  of `limit` over `period` (`day`, `week`, `month`). Zero left holds audio requests only. Silo enforces the limit
+  even when the read fails. A 429 can also be the separate hourly translation limit.
+- `POST /api/v2/subtitles/ai/translate` sends `media_file_id` (the file that plays), `kind`, `source_index`,
+  `source_language` (empty for detection), `target_language` and `start_position` (source seconds).
+  For `translate`, send the subtitle's `combined_index`. For `transcribe` (empty target) or `transcribe_translate`,
+  send the audio ordinal. Granary leaves out `session_id` and follows the saved job like Android.
+  A 202 returns `job` and `live_delivery_attached`. It can return an active job or a completed translation
+  with its stored track. Silo can normalize the target language.
+- `GET /api/v2/subtitles/ai/jobs/{job_id}` returns `job` with `id`, `media_file_id`, `kind`, `source_index`,
+  `status` (`pending`, `running`, `completed`, `failed`, `cancelled`), `progress` (0 to 1), `progress_message`,
+  `error_message` and `result_subtitle_id` on completion. The player checks job, file, kind and source before
+  taking a result. The stored ID identifies the new track in the playback inventory (9.6).
+- `POST /api/v2/subtitles/ai/jobs/{job_id}/cancel` takes no body. A 204 acknowledges the request.
+  Completion can win, so the player continues reading the job until its final status.
+
+Creation can use the viewer's allowance even if its answer is lost. Granary sends it once, without
+authentication replay, local-route fallback or a retry queue. If the result is uncertain, it holds the same
+request for the rest of the app run until the viewer explicitly discards it. Moving the playhead does not
+clear that hold. Retrying a job read only asks about the original job ID.
 
 ## 10. Progress, resume, and completion
 
@@ -2785,6 +2867,30 @@ same way:
    and a new start with a fresh `playback_attempt_id`, explicit `start_position: 0` and no resume
    rewind. Carry the audio/subtitle choice over by language, forced flag and codec (never by index),
    or rely on the saved preferences that the next episode's watch detail returns in `effective_*`.
+
+### 10.8 Shuffle
+
+Every request uses the profile that started the shuffle. A server without the capability or a failed capability read
+leaves Shuffle hidden. Calls that return picks ask for `?image_size=large`, as the web's `api/v2/shuffles.ts` does.
+
+| Method and path | Request and result |
+|---|---|
+| `GET /api/v2/shuffles/capabilities` | Require `state: "available"`, `allowed: true` and the scope kind in `scope_kinds`. |
+| `POST /api/v2/shuffles` | Send `{"scope":{"kind":"library","id":"1"}}` or another scope below. A `201` starts a shuffle. Never retry a create automatically. |
+| `GET /api/v2/shuffles/{id}` | Recheck the next pick when the prompt opens. The server may replace a title the profile can no longer play. |
+| `POST /api/v2/shuffles/{id}/skip` | Pick Another sends `{"next_content_id":"…"}` to replace the offered pick. |
+| `POST /api/v2/shuffles/{id}/advance` | Send `{"from_content_id":"…"}` with the title that played. Play the returned `current` from zero. |
+| `DELETE /api/v2/shuffles/{id}` | Stop shuffling, `204`. Back leaves the shuffle on the server. |
+
+A `library` scope uses a movie, TV or mixed library's id. `series` and `season` use the catalog content id.
+`library_collection` and `user_collection` use the collection id. Each shuffle response gives its `id`, a `scope`
+with `kind`, `id`, `title` and optional `parent_title`, and the catalog cards `current` and `next` (7.2). The
+picks' watch state controls spoiler protection. Every pick starts at zero even if it has `position_seconds`.
+
+The server acts on a change only while the named item is still in the indicated position, so a retry after a lost
+response cannot skip a title. A `409` means nothing can play. If the next pick is the title on screen there is
+only one playable item and the player shows Finished. Other read failures keep the last pick for the server to
+check again on advance. Access to another profile's shuffle or an inaccessible scope returns `404`.
 
 ## 11. Markers, intro skip, chapters, and trickplay
 
@@ -3575,6 +3681,9 @@ progress of a download.
   kept for another read. The listing is live, so a row missing from one read is no proof that it was deleted; Granary
   takes nothing from a missing row. It does not use the `status` and `library_id` filters or the progress bootstrap
   snapshots.
+- When a queued position leaves the queue during the watch detail read, a download resuming asks for the detail
+  once more within its original time budget. The first answer may predate the write. Without a fresh answer the
+  player uses the local point (Android's `tryLocalPlayback`).
 - What Granary sends and when is in docs/architecture.md, "Offline progress". How each answer of the send is taken:
 
   | Answer | The entries |
@@ -3875,7 +3984,8 @@ is checked afresh, in this order:
 
 - **What plays.** `contentId` is the title. `startFromBeginning: true` starts over; else a `resumePosition` above 0
   starts there, in the title's own seconds and without this PC's Rewind on resume (`PlayRequest.At`; one past the end
-  of the file resumes instead); else the profile's saved point. A `fileId` is the version (`PrePlayChoice`, pinned with
+  of the file resumes instead). Otherwise the profile's saved point applies. Downloads follow the same order.
+  A `fileId` is the version (`PrePlayChoice`, pinned with
   `pinsVersion: true`) with its picks: `audioTrackIndex` as the audio ordinal (a negative one picks none), and
   `subtitleTrackIndex` as the combined ordinal the start takes, any negative one off; both phones send this receiver
   type that ordinal. Picks without a `fileId` are dropped, and `libraryId` is not read. The server decides, under the

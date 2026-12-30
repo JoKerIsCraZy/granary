@@ -152,7 +152,7 @@ public sealed partial class PadInterpreter
         _stick = PadSticks.Direction(leftX, leftY, _stick);
 
         var down = ButtonsDown(reading.Buttons, leftTrigger, rightTrigger);
-        Spend(down, isRightStickAtRest: rightX == 0 && rightY == 0, context.Mode);
+        Spend(down, isRightStickAtRest: rightX == 0 && rightY == 0, context);
         _down = down;
         _context = context;
 
@@ -197,9 +197,9 @@ public sealed partial class PadInterpreter
             | (_isRightTriggerDown ? PadButtons.RightTrigger : PadButtons.None);
     }
 
-    // Marks what is held through a reset or a change of mode, and takes the mark off what is no longer held. Asked
+    // Marks what is held through a reset, a change of mode or a menu, and unmarks what was let go. Asked
     // before this reading becomes the one before: _down and _context are still the last one's.
-    private void Spend(PadButtons down, bool isRightStickAtRest, PadMode mode)
+    private void Spend(PadButtons down, bool isRightStickAtRest, PadContext context)
     {
         if (_spendsAll)
         {
@@ -210,7 +210,7 @@ public sealed partial class PadInterpreter
             _isLeftStickSpent = _stick != PadDirection.None;
             _isRightStickSpent = !isRightStickAtRest;
         }
-        else if (mode != _context.Mode)
+        else if (context.Mode != _context.Mode)
         {
             // The pages and the player changed places: what was held belongs to the one that went, and so does what
             // was let go meanwhile. A on the player's Close, let go before the pages are first read, is no A let go on
@@ -220,6 +220,21 @@ public sealed partial class PadInterpreter
             _directionUse = DirectionUse.Spent;
             _isRightStickSpent = !isRightStickAtRest;
             DropSeek();
+        }
+        else if (context.Mode == PadMode.Player && context.Focus != _context.Focus
+            && (context.Focus == PadFocus.Menu || _context.Focus == PadFocus.Menu))
+        {
+            // A held arrow would keep moving between buttons on the other side of the menu.
+            // A fresh direction still acts on the first reading there.
+            _directionUse = DirectionUse.Spent;
+        }
+        if (context is { Mode: PadMode.Player, Focus: PadFocus.Menu })
+        {
+            // Closing a menu must not start a scrub or turn up the volume. A seek already
+            // on the bar still goes out once when the menu opens (TakeSeek).
+            _spent |= down & Triggers;
+            _isRightStickSpent = !isRightStickAtRest;
+            _volume = PadDirection.None;
         }
         _spent &= down;
         _live &= ~_spent;
