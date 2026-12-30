@@ -27,6 +27,7 @@ public sealed partial class MpvPlaybackEngine : IPlaybackEngine, ICompositionVid
     private readonly ILogger<MpvPlaybackEngine> _logger;
     private readonly MpvEngineOptions _options;
     private readonly IPlaybackDevicePreferences? _device;
+    private readonly INetworkLink? _network;
     private readonly TrailingThrottle _bufferedReads;
     private readonly TimeProvider _time;
     private readonly object _gate = new();
@@ -60,9 +61,10 @@ public sealed partial class MpvPlaybackEngine : IPlaybackEngine, ICompositionVid
     /// <param name="status">Where the engine says how the viewer's mpv.conf fared, for Settings.</param>
     /// <param name="device">This PC's playback choices: the read-ahead buffer, read as each title opens. Without them, the default.</param>
     public MpvPlaybackEngine(MpvEngineOptions options, ILogger<MpvPlaybackEngine> logger, TimeProvider? time = null, IMpvConfigStatus? status = null,
-        IPlaybackDevicePreferences? device = null)
+        IPlaybackDevicePreferences? device = null, INetworkLink? network = null)
         : this(options, logger, time, ReadConfigText, status, device)
     {
+        _network = network;
     }
 
     /// <param name="readConfig">Reads a config file Granary checks before mpv does: its text, or null when it is missing.</param>
@@ -742,13 +744,18 @@ public sealed partial class MpvPlaybackEngine : IPlaybackEngine, ICompositionVid
         }
     }
 
-    private void OnFileEnded(int reason, int error)
+    private void OnFileEnded(int reason, int error, long entry)
     {
         if (Volatile.Read(ref _failingClosed) != 0 || FileBeforePlays)
         {
             // Granary stopped the file itself (FailClosed), which says how it ended once mpv runs again; or it is the file
             // before, while a new title waits for its turn: that title goes on.
             return;
+        }
+        if (IsOfFileBefore(entry))
+        {
+            // However it ended, the new load replaces it.
+            reason = LibMpv.EndFileStop;
         }
         if (reason is LibMpv.EndFileError or LibMpv.EndFileEof)
         {

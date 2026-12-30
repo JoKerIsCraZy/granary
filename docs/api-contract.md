@@ -1987,7 +1987,7 @@ Every decision is `201`: `protocol_version`, `server_features[]`, `outcome`
 | `claims` | video/audio/subtitle fidelity facts (HDR kept, passthrough, ASS styling) |
 | `transformations[]`, `applied_quirks[]`, `runtime_corrections[]` | a client that cannot honour a listed client-side item must reject the plan via replan |
 | `available_qualities[]`, `active_quality?` | quality menu ([8.11](#811-quality-and-buffering)) |
-| `decision_reason`, `degradation_warnings[{ code, message }]` | open registries; never branch on unknown values |
+| `decision_reason`, `degradation_warnings[{ code, message }]` | open registries. Playback Info explains known decision reasons from protocol §7.1. Unknown values never change playback. |
 | `requested_media_file_id`, `effective_media_file_id` | strings; differ after an edition fallback (track ids refer to the effective file) |
 | `source` | `media_file_id`, `duration_seconds` (omitted when unknown), container, codecs, profile, level, bit depth, size, fps, bitrate, `dynamic_range` (`sdr`, `hdr10`, `hdr10_plus`, `hlg`, `dolby_vision`, `hdr_unknown`), DV details, audio codec/channels |
 
@@ -3550,6 +3550,9 @@ progress of a download.
   kept for another read. The listing is live, so a row missing from one read is no proof that it was deleted; Granary
   takes nothing from a missing row. It does not use the `status` and `library_id` filters or the progress bootstrap
   snapshots.
+- When a queued position leaves the queue during the watch detail read, a download resuming asks for the detail
+  once more within its original time budget. The first answer may predate the write. Without a fresh answer the
+  player uses the local point (Android's `tryLocalPlayback`).
 - What Granary sends and when is in docs/architecture.md, "Offline progress". How each answer of the send is taken:
 
   | Answer | The entries |
@@ -3850,7 +3853,8 @@ is checked afresh, in this order:
 
 - **What plays.** `contentId` is the title. `startFromBeginning: true` starts over; else a `resumePosition` above 0
   starts there, in the title's own seconds and without this PC's Rewind on resume (`PlayRequest.At`; one past the end
-  of the file resumes instead); else the profile's saved point. A `fileId` is the version (`PrePlayChoice`, pinned with
+  of the file resumes instead). Otherwise the profile's saved point applies. Downloads follow the same order.
+  A `fileId` is the version (`PrePlayChoice`, pinned with
   `pinsVersion: true`) with its picks: `audioTrackIndex` as the audio ordinal (a negative one picks none), and
   `subtitleTrackIndex` as the combined ordinal the start takes, any negative one off; both phones send this receiver
   type that ordinal. Picks without a `fileId` are dropped, and `libraryId` is not read. The server decides, under the

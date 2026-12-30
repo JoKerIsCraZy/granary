@@ -235,6 +235,17 @@ internal sealed class FakePhone : IAsyncDisposable
         }
     }
 
+    /// <summary>
+    /// The receiver's next ping, and the receiver has read this phone's pong to it: it reads in order, and answers a ping
+    /// sent after that pong. Without that a clock moved on at once can count pongs still on their way as missed.
+    /// </summary>
+    public async Task AnswerPingAsync()
+    {
+        await NextAsync("ping");
+        await SendAsync("""{"type":"ping","v":2}""");
+        await NextAsync("pong");
+    }
+
     /// <summary>The type of a message's text.</summary>
     public static string? TypeOf(string message)
     {
