@@ -1293,10 +1293,44 @@
       "value": "En curso"
     }
   ],
+  "upNext.pickAnother": [
+    {
+      "type": 0,
+      "value": "Elegir otro"
+    }
+  ],
+  "upNext.pickAnotherFailed": [
+    {
+      "type": 0,
+      "value": "No se pudo elegir otro."
+    }
+  ],
   "upNext.playNow": [
     {
       "type": 0,
       "value": "Reproducir Próximos"
+    }
+  ],
+  "upNext.shuffleContinueFailed": [
+    {
+      "type": 0,
+      "value": "No se pudo continuar la reproducción aleatoria."
+    }
+  ],
+  "upNext.shuffling": [
+    {
+      "type": 0,
+      "value": "Reproducción aleatoria: "
+    },
+    {
+      "type": 1,
+      "value": "scope"
+    }
+  ],
+  "upNext.stopShuffling": [
+    {
+      "type": 0,
+      "value": "Detener reproducción aleatoria"
     }
   ],
   "watchParty.button.imReady": [
@@ -1767,6 +1801,12 @@
     {
       "type": 0,
       "value": "Actividad"
+    }
+  ],
+  "web.admin.activity.reason.buffering.description": [
+    {
+      "type": 0,
+      "value": "La reproducción se almacenó en búfer antes en este dispositivo y esta conexión, en esta sesión o en una reciente, así que el servidor bajó la calidad."
     }
   ],
   "web.admin.activity.route.localServer": [
@@ -8717,6 +8757,12 @@
       "value": " seleccionados"
     }
   ],
+  "web.catalog.page.shuffle": [
+    {
+      "type": 0,
+      "value": "Aleatorio"
+    }
+  ],
   "web.catalog.page.titleCount": [
     {
       "type": 6,
@@ -11399,16 +11445,34 @@
       "value": "Dónde aparece"
     }
   ],
+  "web.common.activity.method.direct.description": [
+    {
+      "type": 0,
+      "value": "El archivo original se envía sin modificaciones."
+    }
+  ],
   "web.common.activity.method.direct.label": [
     {
       "type": 0,
       "value": "Reproducción directa"
     }
   ],
+  "web.common.activity.method.directStream.description": [
+    {
+      "type": 0,
+      "value": "El video se copia sin volver a codificarse; el audio se transcodifica."
+    }
+  ],
   "web.common.activity.method.directStream.label": [
     {
       "type": 0,
       "value": "Transmisión directa"
+    }
+  ],
+  "web.common.activity.method.remux.description": [
+    {
+      "type": 0,
+      "value": "El audio y el video se copian en un contenedor de transmisión sin volver a codificarse."
     }
   ],
   "web.common.activity.method.remux.label": [
@@ -11421,6 +11485,12 @@
     {
       "type": 0,
       "value": "Transcodificación"
+    }
+  ],
+  "web.common.activity.method.unknown.description": [
+    {
+      "type": 0,
+      "value": "El servidor no ha indicado un método de reproducción reconocido."
     }
   ],
   "web.common.activity.method.unknown.label": [
@@ -12391,6 +12461,12 @@
       "value": "time"
     }
   ],
+  "web.detail.actions.shuffle": [
+    {
+      "type": 0,
+      "value": "Aleatorio"
+    }
+  ],
   "web.detail.actions.startFromFirstEpisode": [
     {
       "type": 0,
@@ -13342,6 +13418,12 @@
     {
       "type": 1,
       "value": "season"
+    }
+  ],
+  "web.detail.seasons.seasonFallback": [
+    {
+      "type": 0,
+      "value": "Temporada"
     }
   ],
   "web.detail.seasons.specials": [
@@ -14393,6 +14475,12 @@
       "value": " caracteres."
     }
   ],
+  "web.issues.report.playbackIncluded": [
+    {
+      "type": 0,
+      "value": "Se incluyen los detalles de reproducción (versión y marca de tiempo)."
+    }
+  ],
   "web.issues.report.send": [
     {
       "type": 0,
@@ -14417,10 +14505,30 @@
       "value": "Problema reportado"
     }
   ],
+  "web.issues.report.subjectAtPosition": [
+    {
+      "type": 1,
+      "value": "subject"
+    },
+    {
+      "type": 0,
+      "value": " · en "
+    },
+    {
+      "type": 1,
+      "value": "position"
+    }
+  ],
   "web.issues.report.title": [
     {
       "type": 0,
       "value": "Reportar un problema"
+    }
+  ],
+  "web.issues.report.titleIncluded": [
+    {
+      "type": 0,
+      "value": "Se incluyen detalles sobre este título."
     }
   ],
   "web.issues.report.versionLabel": [
@@ -17234,6 +17342,20 @@
       "value": "La reproducción se detuvo porque estuvo en pausa demasiado tiempo."
     }
   ],
+  "web.player.shuffle.scopeWithParent": [
+    {
+      "type": 1,
+      "value": "parent"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
   "web.player.skip.preview": [
     {
       "type": 0,
@@ -17381,6 +17503,12 @@
     {
       "type": 1,
       "value": "series"
+    }
+  ],
+  "web.player.upNext.headingShuffle": [
+    {
+      "type": 0,
+      "value": "A continuación, al azar"
     }
   ],
   "web.player.upNext.noMoreEpisodes": [
@@ -23515,6 +23643,12 @@
     {
       "type": 0,
       "value": "Copiar código"
+    }
+  ],
+  "web.settings.webhooks.detail.copy": [
+    {
+      "type": 0,
+      "value": "Copiar"
     }
   ],
   "web.shell.pageBack.goBack": [

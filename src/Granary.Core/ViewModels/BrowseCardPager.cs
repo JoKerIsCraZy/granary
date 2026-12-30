@@ -56,22 +56,25 @@ public sealed partial class BrowseCardPager(CatalogApi catalog, Uri server, Cata
     }
 
     /// <summary>Appends the next page; does nothing on the last page or while a page is on its way.</summary>
-    public async Task LoadNextPageAsync(CancellationToken cancellationToken)
+    /// <returns>True when the cursor expired and a new first page replaced the listing.</returns>
+    public async Task<bool> LoadNextPageAsync(CancellationToken cancellationToken)
     {
         if (IsLoading || !IsLoaded || _cursor is null)
         {
-            return;
+            return false;
         }
         IsLoading = true;
         try
         {
             await LoadAsync(cancellationToken);
+            return false;
         }
         catch (SiloApiException ex) when (ex.Code == ProblemCodes.InvalidCursor)
         {
             // An expired ranking session or changed data: the listing starts over.
             Restart();
             await LoadAsync(cancellationToken);
+            return true;
         }
         finally
         {

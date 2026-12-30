@@ -1297,10 +1297,44 @@
       "value": "进行中"
     }
   ],
+  "upNext.pickAnother": [
+    {
+      "type": 0,
+      "value": "换一个"
+    }
+  ],
+  "upNext.pickAnotherFailed": [
+    {
+      "type": 0,
+      "value": "无法换一个。"
+    }
+  ],
   "upNext.playNow": [
     {
       "type": 0,
       "value": "播放接下来的内容"
+    }
+  ],
+  "upNext.shuffleContinueFailed": [
+    {
+      "type": 0,
+      "value": "无法继续随机播放。"
+    }
+  ],
+  "upNext.shuffling": [
+    {
+      "type": 0,
+      "value": "正在随机播放"
+    },
+    {
+      "type": 1,
+      "value": "scope"
+    }
+  ],
+  "upNext.stopShuffling": [
+    {
+      "type": 0,
+      "value": "停止随机播放"
     }
   ],
   "watchParty.button.imReady": [
@@ -1679,6 +1713,12 @@
     {
       "type": 0,
       "value": "活动"
+    }
+  ],
+  "web.admin.activity.reason.buffering.description": [
+    {
+      "type": 0,
+      "value": "此设备和连接在本次或最近一次会话中曾出现缓冲，因此服务器降低了画质。"
     }
   ],
   "web.admin.activity.route.localServer": [
@@ -7822,6 +7862,12 @@
       "value": "项"
     }
   ],
+  "web.catalog.page.shuffle": [
+    {
+      "type": 0,
+      "value": "随机"
+    }
+  ],
   "web.catalog.page.titleCount": [
     {
       "type": 6,
@@ -10300,16 +10346,34 @@
       "value": "显示位置"
     }
   ],
+  "web.common.activity.method.direct.description": [
+    {
+      "type": 0,
+      "value": "原始文件不经修改直接传送。"
+    }
+  ],
   "web.common.activity.method.direct.label": [
     {
       "type": 0,
       "value": "直接播放"
     }
   ],
+  "web.common.activity.method.directStream.description": [
+    {
+      "type": 0,
+      "value": "视频直接复制而不重新编码；音频经过转码。"
+    }
+  ],
   "web.common.activity.method.directStream.label": [
     {
       "type": 0,
       "value": "直接串流"
+    }
+  ],
+  "web.common.activity.method.remux.description": [
+    {
+      "type": 0,
+      "value": "音频和视频被复制到串流容器中，不重新编码。"
     }
   ],
   "web.common.activity.method.remux.label": [
@@ -10322,6 +10386,12 @@
     {
       "type": 0,
       "value": "转码"
+    }
+  ],
+  "web.common.activity.method.unknown.description": [
+    {
+      "type": 0,
+      "value": "服务器未报告可识别的播放方式。"
     }
   ],
   "web.common.activity.method.unknown.label": [
@@ -11098,6 +11168,12 @@
     {
       "type": 0,
       "value": "继续"
+    }
+  ],
+  "web.detail.actions.shuffle": [
+    {
+      "type": 0,
+      "value": "随机"
     }
   ],
   "web.detail.actions.startFromFirstEpisode": [
@@ -11922,6 +11998,12 @@
       "type": 1,
       "value": "season"
     },
+    {
+      "type": 0,
+      "value": "季"
+    }
+  ],
+  "web.detail.seasons.seasonFallback": [
     {
       "type": 0,
       "value": "季"
@@ -12872,6 +12954,12 @@
       "value": "个字符以内。"
     }
   ],
+  "web.issues.report.playbackIncluded": [
+    {
+      "type": 0,
+      "value": "报告会附上播放详情（版本和时间点）。"
+    }
+  ],
   "web.issues.report.send": [
     {
       "type": 0,
@@ -12896,10 +12984,30 @@
       "value": "问题已报告"
     }
   ],
+  "web.issues.report.subjectAtPosition": [
+    {
+      "type": 1,
+      "value": "subject"
+    },
+    {
+      "type": 0,
+      "value": " · 位于"
+    },
+    {
+      "type": 1,
+      "value": "position"
+    }
+  ],
   "web.issues.report.title": [
     {
       "type": 0,
       "value": "报告问题"
+    }
+  ],
+  "web.issues.report.titleIncluded": [
+    {
+      "type": 0,
+      "value": "报告会附上此作品的详细信息。"
     }
   ],
   "web.issues.report.versionLabel": [
@@ -15411,6 +15519,20 @@
       "value": "暂停时间过长，播放已停止。"
     }
   ],
+  "web.player.shuffle.scopeWithParent": [
+    {
+      "type": 1,
+      "value": "parent"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
   "web.player.skip.preview": [
     {
       "type": 0,
@@ -15536,6 +15658,12 @@
     {
       "type": 1,
       "value": "series"
+    }
+  ],
+  "web.player.upNext.headingShuffle": [
+    {
+      "type": 0,
+      "value": "即将随机播放"
     }
   ],
   "web.player.upNext.noMoreEpisodes": [
@@ -20798,6 +20926,12 @@
     {
       "type": 0,
       "value": "复制代码"
+    }
+  ],
+  "web.settings.webhooks.detail.copy": [
+    {
+      "type": 0,
+      "value": "复制"
     }
   ],
   "web.shell.pageBack.goBack": [

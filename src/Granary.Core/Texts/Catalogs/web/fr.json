@@ -1293,10 +1293,44 @@
       "value": "En cours"
     }
   ],
+  "upNext.pickAnother": [
+    {
+      "type": 0,
+      "value": "Choisir un autre titre"
+    }
+  ],
+  "upNext.pickAnotherFailed": [
+    {
+      "type": 0,
+      "value": "Impossible de choisir un autre titre."
+    }
+  ],
   "upNext.playNow": [
     {
       "type": 0,
       "value": "Lire l’épisode suivant"
+    }
+  ],
+  "upNext.shuffleContinueFailed": [
+    {
+      "type": 0,
+      "value": "Impossible de poursuivre la lecture aléatoire."
+    }
+  ],
+  "upNext.shuffling": [
+    {
+      "type": 0,
+      "value": "Lecture aléatoire : "
+    },
+    {
+      "type": 1,
+      "value": "scope"
+    }
+  ],
+  "upNext.stopShuffling": [
+    {
+      "type": 0,
+      "value": "Arrêter la lecture aléatoire"
     }
   ],
   "watchParty.button.imReady": [
@@ -1767,6 +1801,12 @@
     {
       "type": 0,
       "value": "Activité"
+    }
+  ],
+  "web.admin.activity.reason.buffering.description": [
+    {
+      "type": 0,
+      "value": "La lecture a subi une mise en mémoire tampon sur cet appareil et cette connexion, lors de cette session ou d’une session récente, le serveur a donc réduit la qualité."
     }
   ],
   "web.admin.activity.route.localServer": [
@@ -8803,6 +8843,12 @@
       "value": "count"
     }
   ],
+  "web.catalog.page.shuffle": [
+    {
+      "type": 0,
+      "value": "Lecture aléatoire"
+    }
+  ],
   "web.catalog.page.titleCount": [
     {
       "type": 6,
@@ -11485,16 +11531,34 @@
       "value": "Où elle s’affiche"
     }
   ],
+  "web.common.activity.method.direct.description": [
+    {
+      "type": 0,
+      "value": "Le fichier d’origine est envoyé sans modification."
+    }
+  ],
   "web.common.activity.method.direct.label": [
     {
       "type": 0,
       "value": "Lecture directe"
     }
   ],
+  "web.common.activity.method.directStream.description": [
+    {
+      "type": 0,
+      "value": "La vidéo est copiée sans réencodage ; l’audio est transcodé."
+    }
+  ],
   "web.common.activity.method.directStream.label": [
     {
       "type": 0,
       "value": "Streaming direct"
+    }
+  ],
+  "web.common.activity.method.remux.description": [
+    {
+      "type": 0,
+      "value": "L’audio et la vidéo sont copiés dans un conteneur de streaming sans réencodage."
     }
   ],
   "web.common.activity.method.remux.label": [
@@ -11507,6 +11571,12 @@
     {
       "type": 0,
       "value": "Transcodage"
+    }
+  ],
+  "web.common.activity.method.unknown.description": [
+    {
+      "type": 0,
+      "value": "Le serveur n’a pas signalé de méthode de lecture reconnue."
     }
   ],
   "web.common.activity.method.unknown.label": [
@@ -12465,6 +12535,12 @@
       "value": "time"
     }
   ],
+  "web.detail.actions.shuffle": [
+    {
+      "type": 0,
+      "value": "Lecture aléatoire"
+    }
+  ],
   "web.detail.actions.startFromFirstEpisode": [
     {
       "type": 0,
@@ -13416,6 +13492,12 @@
     {
       "type": 1,
       "value": "season"
+    }
+  ],
+  "web.detail.seasons.seasonFallback": [
+    {
+      "type": 0,
+      "value": "Saison"
     }
   ],
   "web.detail.seasons.specials": [
@@ -14463,6 +14545,12 @@
       "value": " caractères."
     }
   ],
+  "web.issues.report.playbackIncluded": [
+    {
+      "type": 0,
+      "value": "Les détails de lecture (version et horodatage) sont inclus."
+    }
+  ],
   "web.issues.report.send": [
     {
       "type": 0,
@@ -14487,10 +14575,30 @@
       "value": "Problème signalé"
     }
   ],
+  "web.issues.report.subjectAtPosition": [
+    {
+      "type": 1,
+      "value": "subject"
+    },
+    {
+      "type": 0,
+      "value": " · à "
+    },
+    {
+      "type": 1,
+      "value": "position"
+    }
+  ],
   "web.issues.report.title": [
     {
       "type": 0,
       "value": "Signaler un problème"
+    }
+  ],
+  "web.issues.report.titleIncluded": [
+    {
+      "type": 0,
+      "value": "Les détails sur ce titre sont inclus."
     }
   ],
   "web.issues.report.versionLabel": [
@@ -17308,6 +17416,20 @@
       "value": "La lecture s’est arrêtée, car elle est restée en pause trop longtemps."
     }
   ],
+  "web.player.shuffle.scopeWithParent": [
+    {
+      "type": 1,
+      "value": "parent"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
   "web.player.skip.preview": [
     {
       "type": 0,
@@ -17455,6 +17577,12 @@
     {
       "type": 1,
       "value": "series"
+    }
+  ],
+  "web.player.upNext.headingShuffle": [
+    {
+      "type": 0,
+      "value": "À suivre au hasard"
     }
   ],
   "web.player.upNext.noMoreEpisodes": [
@@ -23585,6 +23713,12 @@
     {
       "type": 0,
       "value": "Copier le code"
+    }
+  ],
+  "web.settings.webhooks.detail.copy": [
+    {
+      "type": 0,
+      "value": "Copier"
     }
   ],
   "web.shell.pageBack.goBack": [

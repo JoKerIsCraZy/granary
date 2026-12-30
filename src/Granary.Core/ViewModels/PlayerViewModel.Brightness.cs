@@ -20,7 +20,13 @@ public sealed partial class PlayerViewModel
 
     // The ranges changed here that the server does not have yet: on their way to it, or refused. While there are any, a
     // read does not take the screen back, and the next change saves them with it.
-    private Dictionary<SubtitleDynamicRange, int>? _brightnessEdits;
+    private sealed class BrightnessChanges
+    {
+        public Dictionary<SubtitleDynamicRange, int>? Pending { get; set; }
+    }
+
+    // A queued write keeps its title's changes. Only the current title can update the screen.
+    private BrightnessChanges _brightnessChanges = new();
 
     // The boxes are being filled, not edited.
     private bool _showingBrightness;
@@ -81,27 +87,29 @@ public sealed partial class PlayerViewModel
         {
             return;
         }
-        var edits = new Dictionary<SubtitleDynamicRange, int>(_brightnessEdits ?? new Dictionary<SubtitleDynamicRange, int>()) { [range] = next.For(range) };
-        _brightnessEdits = edits;
+        var owner = settings.Owner;
+        var changes = _brightnessChanges;
+        var edits = new Dictionary<SubtitleDynamicRange, int>(changes.Pending ?? []) { [range] = next.For(range) };
+        changes.Pending = edits;
         SubtitleBrightness? stored = null;
         _ = LookSaves.RunAsync(async () =>
         {
             // A later change saves these with its own; a reset set them aside.
-            if (ReferenceEquals(_brightnessEdits, edits))
+            if (ReferenceEquals(changes.Pending, edits) && settings.Owner == owner)
             {
                 stored = await SaveBrightnessAsync(settings, edits);
             }
         }, saved =>
         {
             // A later change, a reset or another title took over.
-            if (!ReferenceEquals(_brightnessEdits, edits))
+            if (changes != _brightnessChanges || !ReferenceEquals(changes.Pending, edits))
             {
                 return;
             }
             // Best effort, as the look: refused, the ranges stay on screen as unsaved, for the next change to save.
             if (saved && stored is not null)
             {
-                _brightnessEdits = null;
+                _brightnessChanges.Pending = null;
                 // With the ranges as they were changed elsewhere meanwhile.
                 ApplyBrightness(stored);
                 AppearanceStatus = AppearanceSavedText;
@@ -117,8 +125,9 @@ public sealed partial class PlayerViewModel
     // server no longer has the setting.
     private static async Task<SubtitleBrightness?> SaveBrightnessAsync(IProfileSettings settings, IReadOnlyDictionary<SubtitleDynamicRange, int> edits)
     {
+        var owner = settings.Owner;
         var values = await settings.ReadAsync([SettingKeys.SubtitleBrightness], CancellationToken.None);
-        if (!values.TryGetValue(SettingKeys.SubtitleBrightness, out var held))
+        if (settings.Owner != owner || !values.TryGetValue(SettingKeys.SubtitleBrightness, out var held))
         {
             return null;
         }
@@ -137,8 +146,9 @@ public sealed partial class PlayerViewModel
     // "Use fallback style", after the look's reset: the stored brightness is cleared, and what the server has then shows.
     private Task ResetBrightnessAsync(IProfileSettings settings, int generation)
     {
-        var aside = _brightnessEdits;
-        _brightnessEdits = null;
+        var changes = _brightnessChanges;
+        var aside = changes.Pending;
+        changes.Pending = null;
         var fallback = SubtitleBrightness.Default;
         return LookSaves.RunAsync(async () =>
         {
@@ -147,13 +157,17 @@ public sealed partial class PlayerViewModel
             fallback = values.TryGetValue(SettingKeys.SubtitleBrightness, out var held) ? SubtitleBrightness.From(held.Value) : fallback;
         }, reset =>
         {
+            if (changes != _brightnessChanges)
+            {
+                return;
+            }
             if (!reset)
             {
                 // Changes it set aside are still on screen, unsaved: they go with a change made meanwhile, whose save is
                 // still to come and whose ranges are the newer ones, or wait for the next change.
                 foreach (var (range, percent) in aside ?? [])
                 {
-                    (_brightnessEdits ??= []).TryAdd(range, percent);
+                    (_brightnessChanges.Pending ??= []).TryAdd(range, percent);
                 }
                 AppearanceStatus = AppText.Get("granary.player.appearance.resetFailed");
                 return;
@@ -170,7 +184,7 @@ public sealed partial class PlayerViewModel
     // than what it answers.
     private void TakeBrightness(IReadOnlyDictionary<string, EffectiveSetting> values)
     {
-        if (_brightnessEdits is null && values.TryGetValue(SettingKeys.SubtitleBrightness, out var held))
+        if (_brightnessChanges.Pending is null && values.TryGetValue(SettingKeys.SubtitleBrightness, out var held))
         {
             ApplyBrightness(SubtitleBrightness.From(held.Value));
         }
@@ -223,7 +237,7 @@ public sealed partial class PlayerViewModel
     private void ResetBrightness()
     {
         _brightness = null;
-        _brightnessEdits = null;
+        _brightnessChanges = new();
         _engine.SetSubtitleBrightness(SubtitleBrightness.Default);
     }
 }

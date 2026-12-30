@@ -980,10 +980,7 @@ episode `season_premiere`: the first episode of a season after the first, aired 
   "collections": LibraryCollectionCard[] }] }`, each library cut to its first few; the rest come from that library's
   `GET /api/v2/library/{id}/collections` (`collections`, same order). A collection in several libraries opens without
   a library id, across all of them.
-- Shuffle: there is no random sort (the OpenAPI text lists `random`, but the server's allowlist in
-  `catalog/query_definition.go` does not, so `sort=random` is `422`). `POST /api/v2/shuffles` with
-  `{ "scope": { "kind": "library", "id": "<id>" } }` returns `current`, a random playable movie or
-  episode; `409` when the library has nothing playable. Check the shuffle capability for the scope first.
+- Shuffle uses the server's shuffle operations (10.8). The catalog rejects `sort=random` with `422`.
 
 ### 7.4 Browse: `GET /api/v2/catalog`
 
@@ -1767,17 +1764,22 @@ reopen, withdraw) and the administrators' queue (`/api/v2/admin/issues…`, trac
   `allowed`. `categories` come in display order (`video`, `audio`, `subtitles`, `metadata`, `version`, `other`); one
   Granary does not know reads as `other`. `shared_with_tracker` says new issues also go to an outside tracker with the
   reporter's words and profile name, which the dialog then says. An older server answers 404 and one with reporting
-  turned off `409 capability_disabled`: both hide the feature. Granary keeps the answer five minutes per server and
-  profile, as the web's query does, and reads it again on every opening of the dialog, which cannot send until that
-  read is in.
+  turned off `409 capability_disabled`. Both hide the feature. Granary keeps the answer five minutes per server,
+  account and profile. Each opening of the dialog reads it again. The audience and the send button wait for that read.
 - `POST /api/v2/issues` as the profile the dialog was opened for, with
   `{ "submission_id", "target": { "kind": "movie"|"series"|"season"|"episode", "content_id" }, "category",
-  "description"?, "media_file_id"? }` → 201 with the report the server made; Granary reads its `id`, `issue_id`,
-  `status` and `category`. `submission_id` is a new UUID per report and stays the same when the same
+  "description"?, "media_file_id"?, "position_ms"?, "playback_session_id"?, "client_observations"? }` → 201 with
+  the report the server made. Granary reads its `id`, `issue_id`, `status` and `category`.
+  `submission_id` is a new UUID per report and stays the same when the same
   report is sent again after a failure (the server then answers with the report the first try made); a changed report
   gets a new one. `description` is at most 2000 characters, required for `other`, left out when blank.
-  `media_file_id` names the version picked for a movie or episode with two or more files; left out for all versions.
-  The player's fields (`position_ms`, `playback_session_id`, `client_observations`) are not sent yet.
+  A title page sends `media_file_id` for one version picked among two or more and leaves it out for all versions.
+  The player sends the playing file's id even for a single version, the title's position in milliseconds (rounded,
+  at least zero) and the playback session id (up to 128 characters). The server uses the session to attach the playback
+  details for administrators. It rejects a session that belongs to another viewer with 422. The player alone also
+  sends `client_observations` with `decode_engine` ("libmpv"), `subtitle_delay_ms` for a nonzero delay within ±600000 ms
+  and `dropped_frames` when mpv gives a count (zero included). All come from the moment the viewer opened the form.
+
   Refusals, as the web words them: 404 the title is no longer the viewer's; `409 capability_disabled` reporting is off
   (the entry then goes); 429 with `Retry-After` the daily limit of 100 writes or throttling ("try again later"); 429
   without it the limit of 20 open reports. There is no problem code for the daily limit: `Retry-After` tells them
@@ -1982,7 +1984,7 @@ Every decision is `201`: `protocol_version`, `server_features[]`, `outcome`
 | `claims` | video/audio/subtitle fidelity facts (HDR kept, passthrough, ASS styling) |
 | `transformations[]`, `applied_quirks[]`, `runtime_corrections[]` | a client that cannot honour a listed client-side item must reject the plan via replan |
 | `available_qualities[]`, `active_quality?` | quality menu ([8.11](#811-quality-and-buffering)) |
-| `decision_reason`, `degradation_warnings[{ code, message }]` | open registries; never branch on unknown values |
+| `decision_reason`, `degradation_warnings[{ code, message }]` | open registries. Playback Info explains known decision reasons from protocol §7.1. Unknown values never change playback. |
 | `requested_media_file_id`, `effective_media_file_id` | strings; differ after an edition fallback (track ids refer to the effective file) |
 | `source` | `media_file_id`, `duration_seconds` (omitted when unknown), container, codecs, profile, level, bit depth, size, fps, bitrate, `dynamic_range` (`sdr`, `hdr10`, `hdr10_plus`, `hlg`, `dolby_vision`, `hdr_unknown`), DV details, audio codec/channels |
 
@@ -2787,6 +2789,30 @@ same way:
    rewind. Carry the audio/subtitle choice over by language, forced flag and codec (never by index),
    or rely on the saved preferences that the next episode's watch detail returns in `effective_*`.
 
+### 10.8 Shuffle
+
+Every request uses the profile that started the shuffle. A server without the capability or a failed capability read
+leaves Shuffle hidden. Calls that return picks ask for `?image_size=large`, as the web's `api/v2/shuffles.ts` does.
+
+| Method and path | Request and result |
+|---|---|
+| `GET /api/v2/shuffles/capabilities` | Require `state: "available"`, `allowed: true` and the scope kind in `scope_kinds`. |
+| `POST /api/v2/shuffles` | Send `{"scope":{"kind":"library","id":"1"}}` or another scope below. A `201` starts a shuffle. Never retry a create automatically. |
+| `GET /api/v2/shuffles/{id}` | Recheck the next pick when the prompt opens. The server may replace a title the profile can no longer play. |
+| `POST /api/v2/shuffles/{id}/skip` | Pick Another sends `{"next_content_id":"…"}` to replace the offered pick. |
+| `POST /api/v2/shuffles/{id}/advance` | Send `{"from_content_id":"…"}` with the title that played. Play the returned `current` from zero. |
+| `DELETE /api/v2/shuffles/{id}` | Stop shuffling, `204`. Back leaves the shuffle on the server. |
+
+A `library` scope uses a movie, TV or mixed library's id. `series` and `season` use the catalog content id.
+`library_collection` and `user_collection` use the collection id. Each shuffle response gives its `id`, a `scope`
+with `kind`, `id`, `title` and optional `parent_title`, and the catalog cards `current` and `next` (7.2). The
+picks' watch state controls spoiler protection. Every pick starts at zero even if it has `position_seconds`.
+
+The server acts on a change only while the named item is still in the indicated position, so a retry after a lost
+response cannot skip a title. A `409` means nothing can play. If the next pick is the title on screen there is
+only one playable item and the player shows Finished. Other read failures keep the last pick for the server to
+check again on advance. Access to another profile's shuffle or an inaccessible scope returns `404`.
+
 ## 11. Markers, intro skip, chapters, and trickplay
 
 ### 11.1 Where markers come from
@@ -3576,6 +3602,9 @@ progress of a download.
   kept for another read. The listing is live, so a row missing from one read is no proof that it was deleted; Granary
   takes nothing from a missing row. It does not use the `status` and `library_id` filters or the progress bootstrap
   snapshots.
+- When a queued position leaves the queue during the watch detail read, a download resuming asks for the detail
+  once more within its original time budget. The first answer may predate the write. Without a fresh answer the
+  player uses the local point (Android's `tryLocalPlayback`).
 - What Granary sends and when is in docs/architecture.md, "Offline progress". How each answer of the send is taken:
 
   | Answer | The entries |
@@ -3876,7 +3905,8 @@ is checked afresh, in this order:
 
 - **What plays.** `contentId` is the title. `startFromBeginning: true` starts over; else a `resumePosition` above 0
   starts there, in the title's own seconds and without this PC's Rewind on resume (`PlayRequest.At`; one past the end
-  of the file resumes instead); else the profile's saved point. A `fileId` is the version (`PrePlayChoice`, pinned with
+  of the file resumes instead). Otherwise the profile's saved point applies. Downloads follow the same order.
+  A `fileId` is the version (`PrePlayChoice`, pinned with
   `pinsVersion: true`) with its picks: `audioTrackIndex` as the audio ordinal (a negative one picks none), and
   `subtitleTrackIndex` as the combined ordinal the start takes, any negative one off; both phones send this receiver
   type that ordinal. Picks without a `fileId` are dropped, and `libraryId` is not read. The server decides, under the

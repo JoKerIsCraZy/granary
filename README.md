@@ -51,7 +51,7 @@ screenshots were taken on.</sub>
   where the server says so.
 - **Browsing:** Home with its rows, each library as rows, a poster grid with an A–Z bar, or collections,
   title pages for movies, series, seasons and episodes, Search including people, For You, and a Calendar of
-  airings.
+  airings. Shuffle plays random picks from a library, series, season or collection.
 - **Your lists:** Favorites, Watchlist and History (with Select to remove watch data), your own collections
   and the server's, and the Notifications inbox with which series notify you, Mute per series and the
   preferences.

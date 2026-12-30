@@ -1293,10 +1293,44 @@
       "value": "On Deck"
     }
   ],
+  "upNext.pickAnother": [
+    {
+      "type": 0,
+      "value": "Pick Another"
+    }
+  ],
+  "upNext.pickAnotherFailed": [
+    {
+      "type": 0,
+      "value": "Couldn't pick another."
+    }
+  ],
   "upNext.playNow": [
     {
       "type": 0,
       "value": "Play Next Up"
+    }
+  ],
+  "upNext.shuffleContinueFailed": [
+    {
+      "type": 0,
+      "value": "Couldn't continue the shuffle."
+    }
+  ],
+  "upNext.shuffling": [
+    {
+      "type": 0,
+      "value": "Shuffling "
+    },
+    {
+      "type": 1,
+      "value": "scope"
+    }
+  ],
+  "upNext.stopShuffling": [
+    {
+      "type": 0,
+      "value": "Stop shuffling"
     }
   ],
   "watchParty.button.imReady": [
@@ -1719,6 +1753,12 @@
     {
       "type": 0,
       "value": "Activity"
+    }
+  ],
+  "web.admin.activity.reason.buffering.description": [
+    {
+      "type": 0,
+      "value": "Playback buffered earlier on this device and connection, in this session or a recent one, so the server lowered the quality."
     }
   ],
   "web.admin.activity.route.localServer": [
@@ -8314,6 +8354,12 @@
       "value": " selected"
     }
   ],
+  "web.catalog.page.shuffle": [
+    {
+      "type": 0,
+      "value": "Shuffle"
+    }
+  ],
   "web.catalog.page.titleCount": [
     {
       "type": 6,
@@ -10888,16 +10934,34 @@
       "value": "Where it shows"
     }
   ],
+  "web.common.activity.method.direct.description": [
+    {
+      "type": 0,
+      "value": "The original file is delivered without modification."
+    }
+  ],
   "web.common.activity.method.direct.label": [
     {
       "type": 0,
       "value": "Direct Play"
     }
   ],
+  "web.common.activity.method.directStream.description": [
+    {
+      "type": 0,
+      "value": "Video is copied without re-encoding; audio is transcoded."
+    }
+  ],
   "web.common.activity.method.directStream.label": [
     {
       "type": 0,
       "value": "Direct Stream"
+    }
+  ],
+  "web.common.activity.method.remux.description": [
+    {
+      "type": 0,
+      "value": "Audio and video are copied into a streaming container without re-encoding."
     }
   ],
   "web.common.activity.method.remux.label": [
@@ -10910,6 +10974,12 @@
     {
       "type": 0,
       "value": "Transcode"
+    }
+  ],
+  "web.common.activity.method.unknown.description": [
+    {
+      "type": 0,
+      "value": "The server has not reported a recognized playback method."
     }
   ],
   "web.common.activity.method.unknown.label": [
@@ -11758,6 +11828,12 @@
     {
       "type": 1,
       "value": "time"
+    }
+  ],
+  "web.detail.actions.shuffle": [
+    {
+      "type": 0,
+      "value": "Shuffle"
     }
   ],
   "web.detail.actions.startFromFirstEpisode": [
@@ -12640,6 +12716,12 @@
     {
       "type": 1,
       "value": "season"
+    }
+  ],
+  "web.detail.seasons.seasonFallback": [
+    {
+      "type": 0,
+      "value": "Season"
     }
   ],
   "web.detail.seasons.specials": [
@@ -13677,6 +13759,12 @@
       "value": " characters."
     }
   ],
+  "web.issues.report.playbackIncluded": [
+    {
+      "type": 0,
+      "value": "Playback details (version and timestamp) are included."
+    }
+  ],
   "web.issues.report.send": [
     {
       "type": 0,
@@ -13701,10 +13789,30 @@
       "value": "Issue reported"
     }
   ],
+  "web.issues.report.subjectAtPosition": [
+    {
+      "type": 1,
+      "value": "subject"
+    },
+    {
+      "type": 0,
+      "value": " · at "
+    },
+    {
+      "type": 1,
+      "value": "position"
+    }
+  ],
   "web.issues.report.title": [
     {
       "type": 0,
       "value": "Report an issue"
+    }
+  ],
+  "web.issues.report.titleIncluded": [
+    {
+      "type": 0,
+      "value": "Details about this title are included."
     }
   ],
   "web.issues.report.versionLabel": [
@@ -16367,6 +16475,20 @@
       "value": "Playback stopped because it was paused for too long."
     }
   ],
+  "web.player.shuffle.scopeWithParent": [
+    {
+      "type": 1,
+      "value": "parent"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
   "web.player.skip.preview": [
     {
       "type": 0,
@@ -16503,6 +16625,12 @@
     {
       "type": 1,
       "value": "series"
+    }
+  ],
+  "web.player.upNext.headingShuffle": [
+    {
+      "type": 0,
+      "value": "Up next at random"
     }
   ],
   "web.player.upNext.noMoreEpisodes": [
@@ -22159,6 +22287,12 @@
     {
       "type": 0,
       "value": "Copy code"
+    }
+  ],
+  "web.settings.webhooks.detail.copy": [
+    {
+      "type": 0,
+      "value": "Copy"
     }
   ],
   "web.shell.pageBack.goBack": [

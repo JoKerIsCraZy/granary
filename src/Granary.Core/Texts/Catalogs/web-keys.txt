@@ -298,7 +298,12 @@ subtitleSearch.hearingImpaired
 upNext.endOfPlayback
 upNext.headingFinished
 upNext.onDeck
+upNext.pickAnother
+upNext.pickAnotherFailed
 upNext.playNow
+upNext.shuffleContinueFailed
+upNext.shuffling
+upNext.stopShuffling
 
 # Watch Together, in the words of the web's hub, room and start sheet (pages/watchtogether, components/watchtogether)
 # and its player's Watch Party panel and notices (player/components/WatchTogetherPanel.tsx, VideoPlayer.tsx):
@@ -353,6 +358,11 @@ web.admin.activity.page.refresh
 web.admin.activity.page.refreshing
 web.admin.activity.page.subtitle
 web.admin.activity.page.title
+
+# A limit learned from buffering, for the loaded plan in Playback Info (ViewModels/Player/PlaybackInfo.Report.cs).
+web.admin.activity.reason.buffering.description
+
+# More of Admin → Activity's words, as above under web.admin.activity.bitrate.limit.
 web.admin.activity.route.localServer
 web.admin.activity.route.node
 web.admin.activity.route.proxy
@@ -1230,6 +1240,7 @@ web.catalog.page.searchTitle
 web.catalog.page.select
 web.catalog.page.selectLoaded
 web.catalog.page.selectedCount
+web.catalog.page.shuffle
 
 # More of a library page's words, as above under catalog.sort.added.
 web.catalog.page.titleCount
@@ -1615,11 +1626,16 @@ web.collections.types.kindSynced
 web.collections.whereItShows.heading
 
 # More of Admin's words: a play method, and a session's title and kind on Activity, as the web's
-# pages/adminActivityPresentation.ts, as above under web.admin.activity.bitrate.limit.
+# pages/adminActivityPresentation.ts, as above under web.admin.activity.bitrate.limit. Playback Info uses the method
+# descriptions for the playing stream (ViewModels/Player/PlaybackInfo.Report.cs).
+web.common.activity.method.direct.description
 web.common.activity.method.direct.label
+web.common.activity.method.directStream.description
 web.common.activity.method.directStream.label
+web.common.activity.method.remux.description
 web.common.activity.method.remux.label
 web.common.activity.method.transcode.label
+web.common.activity.method.unknown.description
 web.common.activity.method.unknown.label
 web.common.activity.subtitle.movie
 web.common.activity.subtitle.series
@@ -1782,6 +1798,7 @@ web.detail.actions.removeFromFavorites
 web.detail.actions.removeFromWatchlist
 web.detail.actions.resume
 web.detail.actions.resumeAt
+web.detail.actions.shuffle
 web.detail.actions.startFromFirstEpisode
 web.detail.actions.startWatchParty
 web.detail.audio.button
@@ -1938,6 +1955,7 @@ web.detail.seasons.noEpisodes
 
 # More of the box set's and person's pages' words, as above under web.detail.boxSet.loadFailedBody.
 web.detail.seasons.numbered
+web.detail.seasons.seasonFallback
 
 # More of a title's page's words, as above under web.common.toast.subtitles.resetPreferenceFailed.
 web.detail.seasons.specials
@@ -2037,9 +2055,9 @@ web.home.page.title
 # Next Up are Home's (src/Granary.Core/ViewModels/HomeRowViewModel.cs).
 web.home.sectionRow.seriesType
 
-# "Report an issue" on a title's page, in the words of the web's report dialog (components/issues/ReportProblemDialog.tsx),
-# its menu entry (pages/ItemDetail/components/ActionBar.tsx), lib/issueText.ts and reportProblemVersions.ts:
-# src/Granary.App/Controls/ReportProblemPanel.xaml(.cs), DetailHero.xaml and src/Granary.Core/ViewModels/Issues.
+# "Report an issue" on a title's page or in the player (pages/ItemDetail/components/ActionBar.tsx, playback/WatchIssueReport.tsx),
+# in the words of the web's components/issues/ReportProblemDialog.tsx, lib/issueText.ts and reportProblemVersions.ts:
+# src/Granary.App/Controls/ReportProblemPanel.xaml(.cs), DetailHero.xaml, PlayerPage.xaml and src/Granary.Core/ViewModels/Issues.
 web.issues.actions.reportProblem
 web.issues.category.audio
 web.issues.category.metadata
@@ -2060,11 +2078,14 @@ web.issues.report.noteLabelRequired
 web.issues.report.notePlaceholder
 web.issues.report.noteRequiredHint
 web.issues.report.noteTooLong
+web.issues.report.playbackIncluded
 web.issues.report.send
 web.issues.report.sending
 web.issues.report.sent.description
 web.issues.report.sent.title
+web.issues.report.subjectAtPosition
 web.issues.report.title
+web.issues.report.titleIncluded
 web.issues.report.versionLabel
 web.issues.target.episodeWithTitle
 web.issues.target.season
@@ -2453,6 +2474,7 @@ web.player.serverMessage.shuttingDownTitle
 web.player.serverMessage.title
 web.player.session.endedByAdmin
 web.player.session.endedPausedTimeout
+web.player.shuffle.scopeWithParent
 web.player.skip.preview
 web.player.sleepTimer.countdown
 web.player.sleepTimer.minutes
@@ -2483,6 +2505,7 @@ web.player.upNext.autoplayOn
 web.player.upNext.closeTitle
 web.player.upNext.countdownSeconds
 web.player.upNext.finishedSeries
+web.player.upNext.headingShuffle
 web.player.upNext.noMoreEpisodes
 web.player.upNext.playingNext
 web.player.volume.mute
@@ -3313,6 +3336,9 @@ web.settings.value.milliseconds
 web.settings.value.noLimit
 # More of Admin → Users' words, as above under web.admin.common.downloadAccess.conversionOff.
 web.settings.watchProviders.auth.copyCode
+
+# Copy in the Playback Info preview (src/Granary.App/Views/PlayerPage.xaml).
+web.settings.webhooks.detail.copy
 
 # The shell, in the words of the web's sidebar (components/AppSidebar.tsx), with its section names upper-cased at
 # display as its CSS does, and its page back button (PageBack): src/Granary.App/MainWindow.xaml(.cs),

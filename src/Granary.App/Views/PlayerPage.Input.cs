@@ -107,7 +107,9 @@ public sealed partial class PlayerPage
             // Only Esc, Esc is the way out that keeps full screen for the next title (PlayerFullScreen).
             _fullScreen.ForgetEscape();
         }
-        if (e.Key == VirtualKey.Enter && e.KeyStatus.WasKeyDown)
+        // Holding Back after hiding the controls must not show them again. Text fields
+        // keep Backspace, and the docked bar leaves Back to the page.
+        if (e.KeyStatus.WasKeyDown && (e.Key == VirtualKey.Enter || (IsBack(e.Key) && !IsDocked && AcceptsShortcut())))
         {
             e.Handled = true;
             return;
@@ -182,13 +184,15 @@ public sealed partial class PlayerPage
         }
         if (ShowsNextUpScreen)
         {
-            // The Playing Next screen's keys, as on the web: Esc closes, Enter plays the next episode.
+            // The Playing Next screen's keys, as on the web: Esc closes, Enter plays the offered title.
             if (IsBack(e.Key) && !isRepeat)
             {
                 e.Handled = true;
                 CloseByKey(e.Key);
             }
-            else if (e.Key == VirtualKey.Enter && !isRepeat && ViewModel.HasNextEpisode)
+            // Enter on a button (Pick Another, Stop shuffling, On Deck) belongs to that button.
+            else if (e.Key == VirtualKey.Enter && !isRepeat && ViewModel.HasNextItem
+                && FocusManager.GetFocusedElement(XamlRoot) is not ButtonBase && ViewModel.PlayNextNowCommand.CanExecute(null))
             {
                 e.Handled = true;
                 ViewModel.PlayNextNowCommand.Execute(null);
@@ -230,10 +234,10 @@ public sealed partial class PlayerPage
                 StepBack(e.Key);
                 break;
             case VirtualKey.Left when ViewModel.CanSeek:
-                ViewModel.SkipBackCommand.Execute(null);
+                ViewModel.StepBy(-ViewModel.SkipBackSeconds);
                 break;
             case VirtualKey.Right when ViewModel.CanSeek:
-                ViewModel.SkipForwardCommand.Execute(null);
+                ViewModel.StepBy(ViewModel.SkipForwardSeconds);
                 break;
             // While the title loads or after it failed there are no controls to show or menus to open: the volume, as before.
             case VirtualKey.Up when IsDocked || !UpDownMovesFocus || !HasTransport:
@@ -449,9 +453,7 @@ public sealed partial class PlayerPage
         {
             return false;
         }
-        _hideTimer.Stop();
-        RestFocus();
-        SetControlsVisible(false);
+        HideControls(byBack: true);
         return true;
     }
 

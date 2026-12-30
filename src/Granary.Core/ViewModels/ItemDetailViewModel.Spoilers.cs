@@ -62,6 +62,7 @@ public sealed partial class ItemDetailViewModel
     /// </summary>
     public void Deactivate()
     {
+        Shuffle.Reset();
         StopPlacing();
         StopNextAiring();
         if (!_isActive)
