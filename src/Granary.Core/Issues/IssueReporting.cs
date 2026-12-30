@@ -94,11 +94,13 @@ public sealed class IssueReporting
         {
             return Off;
         }
-        // A canceled dialog can still have a read on its way. It cannot replace a newer opening's answer.
-        if (read == _latestRead)
+        // A newer read or a refusal came meanwhile, say while a cancelled dialog's read was on its way. What that one said counts,
+        // also for the reader of this one.
+        if (read != _latestRead)
         {
-            Remember(key, status);
+            return Status ?? status;
         }
+        Remember(key, status);
         return status;
     }
 

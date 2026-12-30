@@ -95,6 +95,75 @@ public sealed class SubtitleAiViewModelTests : IDisposable
     }
 
     [Fact]
+    public async Task AServerBusyAtTheStart_IsAskedAgain_SoTheActionStillComes()
+    {
+        _silo.On(HttpMethod.Get, Status, ScriptedSilo.Problem(503, "unavailable"), ScriptedSilo.NetworkError(),
+            Ok("""{"enabled":true,"transcribe_enabled":true}"""));
+        await PlayAsync();
+        Assert.False(_dialog.IsAvailable);
+
+        await _clock.FireNextTimerAsync(Cancellation);
+        Assert.False(_dialog.IsAvailable);
+        await _clock.FireNextTimerAsync(Cancellation);
+        await _clock.WaitUntilAsync(() => _dialog.IsAvailable, Cancellation);
+
+        Assert.Equal(3, _silo.SentTo(HttpMethod.Get, Status).Count);
+        Assert.Null(_clock.NextDue);
+    }
+
+    [Fact]
+    public async Task AServerThatStaysAway_IsNotAskedForever_NorOnceTheTitleIsLeft()
+    {
+        _silo.On(HttpMethod.Get, Status, ScriptedSilo.NetworkError());
+        await PlayAsync();
+        foreach (double seconds in new[] { 3, 6, 12 })
+        {
+            Assert.Equal(TimeSpan.FromSeconds(seconds), await _clock.FireNextTimerAsync(Cancellation));
+        }
+        await _clock.WaitUntilAsync(() => _silo.SentTo(HttpMethod.Get, Status).Count == 4, Cancellation);
+        Assert.Null(_clock.NextDue);
+        Assert.False(_dialog.IsAvailable);
+
+        _playback.PlayingFileId = "43";
+        _playback.RaiseSubtitles([English], null);
+        await _clock.WaitForTimerAsync(Cancellation);
+        _playback.Raise(new ServerPlaybackStatus(ServerPlaybackPhase.Ended));
+
+        Assert.Null(_clock.NextDue);
+        Assert.Equal(5, _silo.SentTo(HttpMethod.Get, Status).Count);
+    }
+
+    [Theory]
+    [InlineData("failed", false)]
+    [InlineData("cancelled", false)]
+    [InlineData("failed", true)]
+    public async Task ATrackListChangedDuringAJob_NeverLeavesTheOldSourcesOnOffer(string outcome, bool reopened)
+    {
+        _silo.On(HttpMethod.Post, Translate, Job("running", created: true))
+            .On(HttpMethod.Get, Read, Job(outcome));
+        await PlayAsync();
+        await _dialog.OpenAsync();
+        var job = _dialog.SubmitCommand.ExecuteAsync(null);
+        _playback.RaiseSubtitles([English with { TrackId = "file:42:subtitle:3", CombinedIndex = 3 }], null);
+        Assert.True(_dialog.IsBusy);
+        Assert.True(_dialog.IsOpen);
+        if (reopened)
+        {
+            _dialog.CloseCommand.Execute(null);
+            await _dialog.OpenAsync();
+        }
+
+        await _clock.FireNextTimerAsync(Cancellation);
+        await job.WaitAsync(Cancellation);
+
+        Assert.False(_dialog.IsOpen);
+        Assert.Equal(outcome == "failed" ? "The provider is unavailable." : "", _player.NoticeMessage);
+        await _dialog.OpenAsync();
+        Assert.Equal(3, Assert.Single(_dialog.Sources).Index);
+        Assert.True(_dialog.CanSubmit);
+    }
+
+    [Fact]
     public async Task ATranslationOnlyServer_HidesTheActionForAnImageOnlyFile()
     {
         _silo.On(HttpMethod.Get, Status, Ok("""{"enabled":true,"transcribe_enabled":false}"""));

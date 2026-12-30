@@ -223,20 +223,33 @@ public sealed partial class SubtitleAiViewModel(SubtitleAiApi api, ISessionManag
         ResetJob();
     }
 
+    // A server that is busy or away for a moment is asked again a few times. An older server or a refusal leaves the menu as
+    // it was.
     private async Task ReadStatusAsync(SubtitleAiViewer viewer, CancellationToken token)
     {
-        try
+        for (int failures = 0; Current(token);)
         {
-            var status = await api.GetStatusAsync(viewer, token);
-            if (Current(token))
+            try
             {
-                _status = status;
-                TakeSources(_playback!, status);
+                if (failures > 0)
+                {
+                    await Task.Delay(PollInterval * (1 << failures), time, token);
+                }
+                var status = await api.GetStatusAsync(viewer, token);
+                if (Current(token))
+                {
+                    _status = status;
+                    TakeSources(_playback!, status);
+                }
+                return;
             }
-        }
-        catch (Exception ex) when (LibraryErrors.IsExpected(ex) || ex is ProfileChangedException)
-        {
-            // An older server, or unavailable: leave the menu as it was.
+            catch (Exception ex) when (LibraryErrors.IsExpected(ex) || ex is ProfileChangedException)
+            {
+                if (!PlaybackProgress.IsTransient(ex) || ++failures > MaxFailures)
+                {
+                    return;
+                }
+            }
         }
     }
 
@@ -247,9 +260,14 @@ public sealed partial class SubtitleAiViewModel(SubtitleAiApi api, ISessionManag
         HasModes = _subtitles.Count > 0 && _audio.Count > 0;
         IsAvailable = _subtitles.Count > 0 || _audio.Count > 0 || IsBusy;
         MenuLabel = _subtitles.Count > 0 ? AppText.Get("web.subtitles.menu.translateWithAi") : AppText.Get("web.subtitles.menu.generateWithAi");
+        CloseOnOldSources();
+    }
+
+    // The chosen ordinal may now name another track. Reopen on the new list. A running job keeps the panel; its end asks again.
+    private void CloseOnOldSources()
+    {
         if (IsOpen && !IsBusy && !Sources.SequenceEqual(FromAudio ? _audio : _subtitles))
         {
-            // The chosen ordinal may now name another track. Reopen on the new list.
             Close();
         }
     }

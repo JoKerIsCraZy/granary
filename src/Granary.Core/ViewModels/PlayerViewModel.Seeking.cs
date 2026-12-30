@@ -24,14 +24,19 @@ public sealed partial class PlayerViewModel
 
     public void StepTo(double seconds)
     {
-        if (!CanSeek || HasLeft || !IsPlaying || !double.IsFinite(seconds))
+        if (!CanSeek || HasLeft || !double.IsFinite(seconds))
         {
             return;
         }
-        // The room owns its pending seek. A file on this PC and a title without known bounds keep their direct controls.
+        // The room owns its pending seek. A file on this PC and a title without known bounds keep their direct controls,
+        // a file at its end too: a step back plays it again from there.
         if (!CombinesSeekSteps)
         {
             SeekTo(seconds);
+            return;
+        }
+        if (!IsPlaying)
+        {
             return;
         }
 
