@@ -2801,7 +2801,8 @@ for the window that the app, the player and a trailer share; `AppWindow`'s full-
     profile's spoiler protection. Pick Another beside Play Next Up exchanges the pick and a new title gets the
     full countdown. Cancel or a click on the small video turns away the prompt until the end and stops auto-play
     for this pick. Stop shuffling under the buttons ends the shuffle and exits. With only this title left or
-    nothing playable the screen says Finished and waits. A title chosen from On Deck plays normally.
+    nothing playable the screen says Finished and waits. A title chosen from On Deck plays normally. A pick streams
+    even when this PC has its download: a download is one file and does not know the pick's other parts.
 - **States**: preparing shows Exit and a spinner, no transport. A picture that stands still puts a spinner on a dark
   disc over it once that has lasted 500 ms, as the web delays its spinner so brief stalls do not flash it: buffering,
   reconnecting, and during a plan change the wait for the new stream (the web's spinner comes from the video's

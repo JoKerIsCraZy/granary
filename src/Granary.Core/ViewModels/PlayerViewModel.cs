@@ -308,10 +308,11 @@ public sealed partial class PlayerViewModel : ObservableObject, IDisposable
     }
 
     // A title whose download is on this PC plays from it (DownloadPlaybacks); every other one, and a download whose folder
-    // cannot be read, streams. Null when the viewer left or started another title while the folder was read.
+    // cannot be read, streams. So does a shuffle's pick: a download is one file and does not know the pick's other parts.
+    // Null when the viewer left or started another title while the folder was read.
     private async Task<IServerPlayback?> CreatePlaybackAsync(PlayRequest request, int start)
     {
-        if (_downloads is null || request.PinnedFileId is not null)
+        if (_downloads is null || request.PinnedFileId is not null || request.Shuffle is not null)
         {
             return _serverPlaybacks();
         }
