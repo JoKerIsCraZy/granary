@@ -118,7 +118,7 @@
                                   Chapters="{x:Bind ViewModel.ChapterMarks, Mode=OneWay}"
                                   Trickplay="{x:Bind ViewModel.Trickplay, Mode=OneWay}"
                                   IsEnabled="{x:Bind ViewModel.CanSeek, Mode=OneWay}"
-                                  SeekRequested="OnSeekRequested" />
+                                  DragStarted="OnSeekDragStarted" StepRequested="OnStepRequested" SeekRequested="OnSeekRequested" />
 
                 <Grid Grid.Row="1" ColumnSpacing="24">
                     <Grid.ColumnDefinitions>
@@ -1288,7 +1288,7 @@
                           Chapters="{x:Bind ViewModel.ChapterMarks, Mode=OneWay}"
                           Trickplay="{x:Bind ViewModel.Trickplay, Mode=OneWay}"
                           IsEnabled="{x:Bind ViewModel.CanSeek, Mode=OneWay}"
-                          SeekRequested="OnSeekRequested" />
+                          DragStarted="OnSeekDragStarted" StepRequested="OnStepRequested" SeekRequested="OnSeekRequested" />
 
         <!--
             The picture in the bar: a click on it brings the full player back, its only way there. Under the pointer, or with

@@ -6,6 +6,16 @@ release's section is what its update says it changes (docs/release.md).
 
 ## [Unreleased]
 
+### Added
+
+- **Auto read-ahead** in Settings → Playback → This PC sizes the buffer for the stream and your connection.
+  The default is still 384 MB. Your mpv.conf takes precedence.
+
+### Changed
+
+- The player asks for settings, title details and playback capabilities in parallel when starting a stream.
+- Rapid arrow presses and repeated gamepad bumper jumps without chapters preview the destination and seek once.
+
 ### Fixed
 
 - **Next title:** a title no longer stays unopened when the one before ends or fails at the very moment it starts.

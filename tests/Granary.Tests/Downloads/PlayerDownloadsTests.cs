@@ -51,6 +51,7 @@ public sealed class PlayerDownloadsTests : IAsyncDisposable
 
         await player.RetryCommand.ExecuteAsync(null);
 
+        Assert.Equal(2, _fixture.Engine.Loaded.Count);
         Assert.Equal(TimeSpan.FromSeconds(120), _fixture.Engine.Loaded[^1].Start);
         Assert.Equal(1, _fixture.Engine.Loaded[^1].AudioStream);
     }

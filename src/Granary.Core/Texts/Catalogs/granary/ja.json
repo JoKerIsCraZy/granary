@@ -702,6 +702,7 @@
   "granary.settings.playback.discordDescription": "Granaryで再生中、Discordのステータスにタイトル、エピソード、残り時間が表示されます。このPCにDiscordアプリが必要です。",
   "granary.settings.playback.loadFailed": "再生の設定を読み込めませんでした。{reason}",
   "granary.settings.playback.readAhead": "先読みバッファ",
+  "granary.settings.playback.readAheadAuto": "自動（ビットレートと接続に応じて）",
   "granary.settings.playback.readAheadDefault": "デフォルト（{size}MB）",
   "granary.settings.playback.readAheadDescription": "Granaryがタイトルを先読みする量です。多くすると低速または不安定なネットワークやNASで役立ちますが、再生中はその分メモリを多く使います。mpv.confのキャッシュ設定が優先されます。次に再生するタイトルから適用されます。",
   "granary.settings.playback.readAheadGigabytes": "{size}GB",

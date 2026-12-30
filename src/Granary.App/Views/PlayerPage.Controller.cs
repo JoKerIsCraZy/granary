@@ -131,8 +131,11 @@ public sealed partial class PlayerPage
     /// <summary>The seek a pad was making is dropped and nothing seeks: the pad went away, or the window lost the foreground.</summary>
     internal void CancelPadSeek()
     {
-        _padSeekOrigin = null;
-        SeekBar.ShowTarget(null);
+        if (_padSeekOrigin is not null)
+        {
+            _padSeekOrigin = null;
+            SeekBar.ShowTarget(null);
+        }
     }
 
     // Any seek of the viewer's but the pad's own: a seek the pad was making gives way to it. A key's target on the seek bar
@@ -250,6 +253,7 @@ public sealed partial class PlayerPage
             return;
         }
         _padSeekOrigin ??= SeekBar.DisplayedSeconds;
+        ViewModel.CancelStep();
         KeepControlsUp();
         SeekBar.ShowTarget(_padSeekOrigin.Value + offset);
     }
@@ -292,7 +296,7 @@ public sealed partial class PlayerPage
         }
         else
         {
-            SeekBar.RequestSeek(SeekBar.DisplayedSeconds + (forward ? BigStepSeconds : -BigStepSeconds));
+            OnStepRequested(SeekBar, SeekBar.DisplayedSeconds + (forward ? BigStepSeconds : -BigStepSeconds));
         }
     }
 
