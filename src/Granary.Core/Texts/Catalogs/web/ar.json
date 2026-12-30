@@ -1931,6 +1931,12 @@
       "value": "النشاط"
     }
   ],
+  "web.admin.activity.reason.buffering.description": [
+    {
+      "type": 0,
+      "value": "حدث تخزين مؤقت سابقًا أثناء التشغيل على هذا الجهاز وهذا الاتصال، في هذه الجلسة أو في جلسة حديثة، لذا خفّض الخادم الجودة."
+    }
+  ],
   "web.admin.activity.route.localServer": [
     {
       "type": 0,
@@ -13058,16 +13064,34 @@
       "value": "أماكن الظهور"
     }
   ],
+  "web.common.activity.method.direct.description": [
+    {
+      "type": 0,
+      "value": "يُرسَل الملف الأصلي دون تعديل."
+    }
+  ],
   "web.common.activity.method.direct.label": [
     {
       "type": 0,
       "value": "التشغيل المباشر"
     }
   ],
+  "web.common.activity.method.directStream.description": [
+    {
+      "type": 0,
+      "value": "يُنسخ الفيديو دون إعادة ترميز، ويخضع الصوت لتحويل الترميز."
+    }
+  ],
   "web.common.activity.method.directStream.label": [
     {
       "type": 0,
       "value": "التدفق المباشر"
+    }
+  ],
+  "web.common.activity.method.remux.description": [
+    {
+      "type": 0,
+      "value": "يُنسخ الصوت والفيديو إلى حاوية بث دون إعادة ترميز."
     }
   ],
   "web.common.activity.method.remux.label": [
@@ -13080,6 +13104,12 @@
     {
       "type": 0,
       "value": "تحويل الترميز"
+    }
+  ],
+  "web.common.activity.method.unknown.description": [
+    {
+      "type": 0,
+      "value": "لم يُبلغ الخادم عن طريقة تشغيل معروفة."
     }
   ],
   "web.common.activity.method.unknown.label": [
@@ -16540,6 +16570,12 @@
       "value": " حرف."
     }
   ],
+  "web.issues.report.playbackIncluded": [
+    {
+      "type": 0,
+      "value": "تُرفق تفاصيل التشغيل (الإصدار والطابع الزمني)."
+    }
+  ],
   "web.issues.report.send": [
     {
       "type": 0,
@@ -16564,10 +16600,30 @@
       "value": "تم الإبلاغ عن المشكلة"
     }
   ],
+  "web.issues.report.subjectAtPosition": [
+    {
+      "type": 1,
+      "value": "subject"
+    },
+    {
+      "type": 0,
+      "value": " · عند "
+    },
+    {
+      "type": 1,
+      "value": "position"
+    }
+  ],
   "web.issues.report.title": [
     {
       "type": 0,
       "value": "الإبلاغ عن مشكلة"
+    }
+  ],
+  "web.issues.report.titleIncluded": [
+    {
+      "type": 0,
+      "value": "تُرفق تفاصيل هذا العمل."
     }
   ],
   "web.issues.report.versionLabel": [
@@ -27127,6 +27183,12 @@
     {
       "type": 0,
       "value": "نسخ الرمز"
+    }
+  ],
+  "web.settings.webhooks.detail.copy": [
+    {
+      "type": 0,
+      "value": "نسخ"
     }
   ],
   "web.shell.pageBack.goBack": [

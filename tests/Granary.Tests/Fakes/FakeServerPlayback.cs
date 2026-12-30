@@ -25,6 +25,8 @@ internal sealed class FakeServerPlayback : IServerPlayback
 
     public PlaybackMediaInfo MediaInfo { get; set; } = PlaybackMediaInfo.None;
 
+    public PlaybackLocalFile? LocalFile { get; set; }
+
     public double TimelineOffsetSeconds { get; set; }
 
     public double? DurationSeconds { get; set; }
@@ -69,6 +71,8 @@ internal sealed class FakeServerPlayback : IServerPlayback
     public void Seek(double sourceSeconds) => Seeks.Add(sourceSeconds);
 
     public string? SessionId { get; set; } = "sess-1";
+
+    public PlaybackReportSource? ReportSource { get; set; }
 
     /// <summary>Whether a seek stays in the stream; the test sets it.</summary>
     public bool ReachesInPlace { get; set; } = true;

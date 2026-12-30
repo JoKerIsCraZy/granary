@@ -41,6 +41,10 @@ public sealed partial class PlaybackSettingsViewModel
 
     private static SettingChoice ReadAheadChoice(ReadAheadBuffer buffer)
     {
+        if (buffer == ReadAheadBuffer.Auto)
+        {
+            return new SettingChoice(ReadAheadBuffers.Name(buffer), AppText.Get("granary.settings.playback.readAheadAuto"));
+        }
         long megabytes = ReadAheadBuffers.Bytes(buffer).AheadBytes / (1024 * 1024);
         string label = buffer == ReadAheadBuffer.Default
             ? AppText.Get("granary.settings.playback.readAheadDefault", ("size", AppText.Number(megabytes)))

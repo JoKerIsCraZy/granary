@@ -262,6 +262,8 @@ public sealed partial class PlayerViewModel : ObservableObject, IDisposable
         HasLeft = false;
         _stallLogged = false;
         LeavePlayback();
+        ClearPlaybackPreview();
+        ShowPlaybackInfo(PlaybackStats.None);
         ResetFill();
         ResetLook();
         ResetEndsAt();
@@ -375,11 +377,17 @@ public sealed partial class PlayerViewModel : ObservableObject, IDisposable
     /// <summary>The viewer moves to <paramref name="seconds"/> of the title (the seek bar, the skips), within its length.</summary>
     public void SeekTo(double seconds)
     {
+        CancelStep();
+        BeginViewerSeek();
+        Seek(seconds);
+    }
+
+    private void BeginViewerSeek()
+    {
         ViewerSought?.Invoke(this, EventArgs.Empty);
         _streak.Reset();
         _nextUp.Sought(Now);
         ShowNextUp();
-        Seek(seconds);
     }
 
     // A seek of the player's own, as when a marked part skips itself. In a Watch Party it is asked of the room.
@@ -401,7 +409,7 @@ public sealed partial class PlayerViewModel : ObservableObject, IDisposable
             target = Math.Min(target, DurationSeconds);
         }
         _seekTarget = target;
-        _seekTargetAt = Environment.TickCount64;
+        _seekTargetAt = _time.GetTimestamp();
         if (_playback is { } playback)
         {
             playback.Seek(target);
@@ -459,7 +467,10 @@ public sealed partial class PlayerViewModel : ObservableObject, IDisposable
     /// A trailer opens over the page while this plays in the bar (<see cref="Detail.TrailerOverlayViewModel"/>): it pauses,
     /// so the two do not play over each other. A Watch Party's playback is the room's and goes on. True when it paused.
     /// </summary>
-    public bool PauseForTrailer()
+    public bool PauseForTrailer() => PauseForOverlay();
+
+    // A trailer or a report can pause this viewer's title, never the room's.
+    private bool PauseForOverlay()
     {
         if (IsWatchParty || !IsPlaying || _engine.Current.IsPaused)
         {
@@ -480,20 +491,31 @@ public sealed partial class PlayerViewModel : ObservableObject, IDisposable
     }
 
     [RelayCommand]
-    private void SkipBack() => SeekTo(SkipOrigin - SkipBackSeconds);
+    private void SkipBack() => SeekTo((StepPreviewSeconds ?? SkipOrigin) - SkipBackSeconds);
 
     [RelayCommand]
-    private void SkipForward() => SeekTo(SkipOrigin + SkipForwardSeconds);
+    private void SkipForward() => SeekTo((StepPreviewSeconds ?? SkipOrigin) + SkipForwardSeconds);
 
     // Where a skip goes from: a seek on its way, else the position.
     private double SkipOrigin => _party?.PendingSeekSeconds ?? PendingSeek ?? PositionSeconds;
 
     // The target of a seek of the player's own while it is on its way: until the engine reports it, for a few seconds.
     private double? PendingSeek =>
-        _seekTarget is { } target && Environment.TickCount64 - _seekTargetAt < SeekTargetMilliseconds ? target : null;
+        _seekTarget is { } target && _time.GetElapsedTime(_seekTargetAt).TotalMilliseconds < SeekTargetMilliseconds ? target : null;
 
     [RelayCommand(CanExecute = nameof(CanRetry))]
-    private Task RetryAsync() => _request is { } request ? StartAsync(request) : Task.CompletedTask;
+    private Task RetryAsync()
+    {
+        if (_request is not { } request)
+        {
+            return Task.CompletedTask;
+        }
+        if (_playback is global::Granary.Core.Downloads.LocalPlayback { RetryPosition: { } position } && request.ContentId is { } id)
+        {
+            request = PlayRequest.At(id, position, request.Choice).BoundAs(request);
+        }
+        return StartAsync(request);
+    }
 
     /// <summary>Stops playback and leaves the player (Exit, Esc outside full screen, the end of a movie), full or minimized.</summary>
     [RelayCommand]
@@ -507,6 +529,7 @@ public sealed partial class PlayerViewModel : ObservableObject, IDisposable
     // waits for it (PlaybackStops), leaving the page does not.
     private void LeavePlayback()
     {
+        CancelStep();
         ResetNextUp();
         // A file played directly too: what it held is not the next title's.
         ResetBuffered();
@@ -597,6 +620,10 @@ public sealed partial class PlayerViewModel : ObservableObject, IDisposable
         SkipForwardSeconds = playback.Preferences.SkipForwardSeconds;
         ShowSettings();
         ShowSleepTimer();
+        if (IsPlaybackInfoShown)
+        {
+            ShowPlaybackInfo(_engine.ReadStats());
+        }
         switch (status.Phase)
         {
             case ServerPlaybackPhase.Preparing:
@@ -625,6 +652,7 @@ public sealed partial class PlayerViewModel : ObservableObject, IDisposable
                 break;
         }
         ShowEngineState();
+        OnPropertyChanged(nameof(ReportSource));
     }
 
     private void OnTracksChanged(object? sender, EventArgs e)
@@ -648,6 +676,10 @@ public sealed partial class PlayerViewModel : ObservableObject, IDisposable
         if (state.Sequence < _engineState.Sequence)
         {
             return;
+        }
+        if (state.LoadId != _engineState.LoadId)
+        {
+            CancelStep();
         }
         _engineState = state;
         ShowEngineState();
