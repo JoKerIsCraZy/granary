@@ -8,6 +8,10 @@ release's section is what its update says it changes (docs/release.md).
 
 ### Added
 
+- **Admin → Insights** opens with live streams and subtitle jobs. Explore playback, problems, titles, libraries,
+  viewers, devices, bandwidth and AI usage by time range, with details for individual viewers, titles and problem sessions.
+  Switch between stream cards and a sortable table, inspect a chart, follow a title back to its viewers or pin
+  a report to the dashboard. Library coverage uses a 0–100% scale. Problem reports follow the selected time zone.
 - **Auto read-ahead** in Settings → Playback → This PC sizes the buffer for the stream and your connection.
   The default is still 384 MB. Your mpv.conf takes precedence.
 - **Playback Info** explains why your server is transcoding when the plan gives a clear reason. Choose Copy to preview

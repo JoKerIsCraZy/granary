@@ -328,6 +328,121 @@ public sealed class AdminDashboardViewModelTests
         Assert.Equal(2, _silo.To("api/v2/admin/stats").Count);
     }
 
+    private const string PinLayout = "api/v2/admin/dashboard/layout";
+    private const string Activity = "api/v2/admin/insights/activity";
+    private const string Library = "api/v2/admin/insights/library";
+    private const string Pins = """
+        {"layout":{"version":1,"entries":[
+            {"id":"insights-plays","range":"quarter"},
+            {"id":"insights-library-coverage","range":"year"}]}}
+        """;
+
+    private AdminDashboardViewModel WithPinnedReports()
+    {
+        _session.Account = AdminUserPayloads.OwnerSession().Account;
+        _silo.Map(PinLayout, _ => AdminUserPayloads.Versioned(Pins));
+        _silo.Map(Activity, """{"summary":{"plays":4}}""");
+        _silo.Map(Library, """{"summary":{"titles":2}}""");
+        var api = new AdminApi(_silo.Http);
+        var reports = new InsightReportsViewModel(_session, new InsightReportsApi(_silo.Http), new AdminInsightsApi(_silo.Http),
+            api, new AdminUsersApi(_silo.Http), _clock);
+        return new AdminDashboardViewModel(_session, api, Sidebar, _navigation, _clock, _silo.Logs.For<AdminDashboardViewModel>(), reports);
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task ManualRefresh_RereadsAllPinsAndWaitsForBothReaders(bool slowPin)
+    {
+        const string stats = "api/v2/admin/stats";
+        var dashboard = WithPinnedReports();
+        await dashboard.ActivateAsync();
+        Assert.Equal(2, dashboard.PinnedCards.Length);
+        Assert.Null(Assert.Single(_silo.To(Activity)).Query("refresh"));
+        Assert.Null(Assert.Single(_silo.To(Library)).Query("refresh"));
+
+        var release = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        _silo.Map(slowPin ? Library : stats, async (_, token) =>
+        {
+            await release.Task.WaitAsync(token);
+            return BrowseFakeSilo.Json(slowPin ? """{"summary":{"titles":5}}""" : AdminPayloads.Stats);
+        });
+
+        var refresh = dashboard.RefreshCommand.ExecuteAsync(null);
+        try
+        {
+            Assert.True(dashboard.IsRefreshing);
+            Assert.False(dashboard.RefreshCommand.CanExecute(null));
+            Assert.False(refresh.IsCompleted);
+            Assert.Equal(2, _silo.To(stats).Count);
+            Assert.Equal(2, _silo.To(PinLayout).Count);
+            Assert.Equal("true", _silo.To(Activity).Last().Query("refresh"));
+            Assert.Equal("true", _silo.To(Library).Last().Query("refresh"));
+            _clock.Now = AdminPayloads.Now.AddMinutes(2);
+            await dashboard.TickAsync();
+            Assert.Equal(2, _silo.To(PinLayout).Count);
+        }
+        finally
+        {
+            release.SetResult();
+            await refresh;
+        }
+        Assert.False(dashboard.IsRefreshing);
+        Assert.True(dashboard.RefreshCommand.CanExecute(null));
+        Assert.False(dashboard.PinsFailed);
+        Assert.Equal(2, dashboard.PinnedCards.Length);
+    }
+
+    [Fact]
+    public async Task ManualRefresh_SupersedesAnOlderPinRead_AndFreshVisitsReloadTheLayout()
+    {
+        var dashboard = WithPinnedReports();
+        await dashboard.ActivateAsync();
+        var delayed = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        _clock.Now = AdminPayloads.Now.AddMinutes(1);
+        _silo.Map(Activity, async (_, _) =>
+        {
+            await delayed.Task;
+            return BrowseFakeSilo.Json("""{"summary":{"plays":7}}""");
+        });
+        var tick = dashboard.TickAsync();
+        Assert.False(tick.IsCompleted);
+        Assert.Null(_silo.To(Activity).Last().Query("refresh"));
+        _silo.Map(PinLayout, _ => AdminUserPayloads.Versioned("""{"layout":{"version":1,"entries":[]}}"""));
+        await dashboard.RefreshCommand.ExecuteAsync(null);
+        delayed.SetResult();
+        await tick;
+        Assert.Empty(dashboard.PinnedCards);
+        Assert.False(dashboard.PinsFailed);
+
+        dashboard.Deactivate();
+        _silo.Map(PinLayout, _ => AdminUserPayloads.Versioned(Pins));
+        await dashboard.ActivateAsync();
+        Assert.Equal(2, dashboard.PinnedCards.Length);
+        Assert.Equal(3, _silo.To("api/v2/admin/stats").Count);
+        Assert.Equal(4, _silo.To(PinLayout).Count);
+    }
+
+    [Fact]
+    public async Task LeavingTheDashboard_CancelsPinRefreshAndClearsPreviousCards()
+    {
+        var dashboard = WithPinnedReports();
+        await dashboard.ActivateAsync();
+        _silo.Map(Activity, async (_, token) =>
+        {
+            await Task.Delay(Timeout.Infinite, token);
+            return BrowseFakeSilo.NoContent();
+        });
+
+        var refresh = dashboard.RefreshCommand.ExecuteAsync(null);
+        Assert.True(dashboard.IsRefreshing);
+        dashboard.Deactivate();
+        await refresh;
+        Assert.False(dashboard.IsRefreshing);
+        Assert.Empty(dashboard.PinnedCards);
+        Assert.False(dashboard.PinsFailed);
+    }
+
     [Fact]
     public async Task Refresh_ReadsAtOnce_AndSaysSoMeanwhile()
     {

@@ -115,6 +115,8 @@ public static class CoreServiceCollectionExtensions
         services.AddTransient<RequestsApi>();
         services.AddTransient<BrandingApi>();
         services.AddTransient<AdminApi>();
+        services.AddTransient<AdminInsightsApi>();
+        services.AddTransient<InsightReportsApi>();
         services.AddTransient<AdminUsersApi>();
         services.AddTransient<AdminInvitationsApi>();
         services.AddTransient<AdminInviteCodesApi>();
@@ -286,6 +288,8 @@ public static class CoreServiceCollectionExtensions
         services.AddSingleton<ServerActivityViewModel>();
         services.AddTransient<AdminDashboardViewModel>();
         services.AddTransient<AdminActivityViewModel>();
+        services.AddTransient<AdminInsightsViewModel>();
+        services.AddTransient<InsightReportsViewModel>();
         services.AddTransient<AdminUsersViewModel>();
         services.AddTransient<AdminNewUserViewModel>();
         services.AddTransient<AdminRequestsViewModel>();

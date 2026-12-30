@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ContentDialog
+    x:Class="Granary.App.Views.Admin.AdminProblemSessionDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:admin="using:Granary.Core.ViewModels.Admin"
+    xmlns:t="using:Granary.Core.Texts">
+    <ContentDialog.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="ms-appx:///Themes/AdminForms.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </ContentDialog.Resources>
+
+    <Grid x:Name="DetailRoot" Width="478" RowSpacing="16" Padding="0,0,16,0">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <Grid ColumnSpacing="8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <StackPanel Spacing="6">
+                <TextBlock Style="{StaticResource AdminDialogTitleStyle}" Text="{x:Bind t:AppText.Get('web.admin.history.detail.title')}" AutomationProperties.HeadingLevel="Level2" />
+                <TextBlock Style="{StaticResource AdminDialogDescriptionStyle}" Text="{x:Bind ViewModel.SessionTitle, Mode=OneWay}" />
+            </StackPanel>
+            <Button Grid.Column="1" Click="OnClose" Style="{StaticResource AdminDialogCloseButtonStyle}" AutomationProperties.Name="{x:Bind t:AppText.Get('web.ui.close')}">
+                <FontIcon Glyph="&#xE711;" FontSize="14" />
+            </Button>
+        </Grid>
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Margin="0,0,-16,0" Padding="0,0,16,0">
+            <StackPanel Spacing="6">
+                <ProgressRing Width="26" Height="26" IsActive="{x:Bind ViewModel.IsSessionLoading, Mode=OneWay}"
+                              Visibility="{x:Bind ViewModel.IsSessionLoading, Mode=OneWay}" AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.history.detail.loading')}" />
+                <TextBlock Style="{StaticResource AdminErrorTextStyle}" Text="{x:Bind ViewModel.SessionError, Mode=OneWay}" Visibility="{x:Bind ViewModel.HasSessionError, Mode=OneWay}" />
+                <Button Style="{StaticResource AdminSmallOutlineButtonStyle}" Command="{x:Bind ViewModel.RetrySessionCommand}"
+                        Content="{x:Bind t:AppText.Get('common.retry')}" Visibility="{x:Bind ViewModel.HasSessionError, Mode=OneWay}" />
+                <ItemsControl ItemsSource="{x:Bind ViewModel.Details, Mode=OneWay}" IsTabStop="False">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="admin:ProblemDetail">
+                            <Grid ColumnSpacing="14" BorderBrush="{StaticResource SiloBorderBrush}" BorderThickness="0,1,0,0" Padding="0,8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="2*" />
+                                    <ColumnDefinition Width="3*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="{x:Bind Label}" Style="{StaticResource AdminHintTextStyle}" />
+                                <TextBlock Grid.Column="1" Text="{x:Bind Value}" Style="{StaticResource AdminCellStyle}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+                            </Grid>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </ScrollViewer>
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
+            <Button Command="{x:Bind ViewModel.PreviousSessionCommand}" IsEnabled="{x:Bind ViewModel.HasPreviousSession, Mode=OneWay}"
+                    Style="{StaticResource AdminSmallOutlineButtonStyle}" Content="{x:Bind t:AppText.Get('web.admin.history.detail.previousSession')}" />
+            <Button Command="{x:Bind ViewModel.NextSessionCommand}" IsEnabled="{x:Bind ViewModel.HasNextSession, Mode=OneWay}"
+                    Style="{StaticResource AdminSmallOutlineButtonStyle}" Content="{x:Bind t:AppText.Get('web.admin.history.detail.nextSession')}" />
+        </StackPanel>
+    </Grid>
+</ContentDialog>

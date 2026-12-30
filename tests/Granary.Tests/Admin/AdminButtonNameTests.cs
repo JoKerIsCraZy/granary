@@ -12,6 +12,7 @@ public sealed class AdminButtonNameTests
 
     [Theory]
     [InlineData("src/Granary.App/Controls/IssueQueuePanel.xaml")]
+    [InlineData("src/Granary.App/Views/Admin/AdminInsightsView.xaml")]
     [InlineData("src/Granary.App/Views/Admin/AdminRequestsView.xaml")]
     public void AButtonThatHoldsAPanel_HasANameForScreenReaders(string path)
     {
