@@ -12,6 +12,8 @@ release's section is what its update says it changes (docs/release.md).
   The default is still 384 MB. Your mpv.conf takes precedence.
 - **Playback Info** explains why your server is transcoding when the plan gives a clear reason. Choose Copy to preview
   a technical summary without titles, addresses, file paths or personal identifiers, then Copy to put it on the clipboard.
+- **Report an issue** from the player's settings while streaming a movie or episode. The report includes the version
+  playing and the time you opened the form, so the admins can find the problem.
 
 ### Changed
 

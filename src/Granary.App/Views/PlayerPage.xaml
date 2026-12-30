@@ -12,6 +12,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:controls="using:Granary.App.Controls"
     xmlns:player="using:Granary.Core.ViewModels.Player"
+    xmlns:issues="using:Granary.Core.ViewModels.Issues"
     xmlns:wp="using:Granary.Core.ViewModels.WatchParty"
     xmlns:t="using:Granary.Core.Texts"
     IsTabStop="True">
@@ -703,6 +704,18 @@
                                                     </DataTemplate>
                                                 </ItemsControl.ItemTemplate>
                                             </ItemsControl>
+                                        </StackPanel>
+
+                                        <!-- The flag at the end of the web player's More menu, here in the gear. -->
+                                        <StackPanel Visibility="{x:Bind Report.IsOffered, Mode=OneWay}">
+                                            <Border Height="1" Margin="0,4" Background="#1AFFFFFF" />
+                                            <Button Style="{StaticResource SiloPlayerMenuItemStyle}" Click="OnReportClick"
+                                                    AutomationProperties.Name="{x:Bind issues:ReportProblemViewModel.EntryLabel}">
+                                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                                    <FontIcon Glyph="&#xE7C1;" FontSize="16" AutomationProperties.AccessibilityView="Raw" />
+                                                    <TextBlock Text="{x:Bind issues:ReportProblemViewModel.EntryLabel}" FontSize="14" VerticalAlignment="Center" />
+                                                </StackPanel>
+                                            </Button>
                                         </StackPanel>
                                     </StackPanel>
                                 </Flyout>

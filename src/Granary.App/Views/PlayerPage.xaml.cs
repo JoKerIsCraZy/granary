@@ -8,6 +8,7 @@ using Granary.Core.Playback;
 using Granary.Core.Remote;
 using Granary.Core.Texts;
 using Granary.Core.ViewModels;
+using Granary.Core.ViewModels.Issues;
 using Granary.Core.ViewModels.Player;
 using Granary.Player;
 using Microsoft.Extensions.DependencyInjection;
@@ -67,6 +68,7 @@ public sealed partial class PlayerPage : Page
         ViewModel = ActivatorUtilities.CreateInstance<PlayerViewModel>(App.Services);
         // The page's own, disposed with it: the window's lives as long as the app.
         Remote = ActivatorUtilities.CreateInstance<RemoteIndicatorViewModel>(App.Services);
+        Report = App.Services.GetRequiredService<ReportProblemViewModel>();
         _modes = App.Services.GetRequiredService<WindowModeService>();
         _fullScreen = App.Services.GetRequiredService<PlayerFullScreen>();
         _devicePreferences = App.Services.GetRequiredService<IPlaybackDevicePreferences>();
@@ -94,6 +96,8 @@ public sealed partial class PlayerPage : Page
     }
 
     public PlayerViewModel ViewModel { get; }
+
+    public ReportProblemViewModel Report { get; }
 
     /// <summary>Whether Silo's phone app controls this PC, for the bar's icon and its Disconnect Remote.</summary>
     public RemoteIndicatorViewModel Remote { get; }
@@ -203,6 +207,7 @@ public sealed partial class PlayerPage : Page
         ShowWindowMode();
         ViewModel.PropertyChanged += OnViewModelPropertyChanged;
         ViewModel.ViewerSought += OnViewerSought;
+        Report.Attach(ViewModel);
         ViewModel.StepCommitted += OnStepCommitted;
         _taskbarToolbar ??= new PlayerTaskbarToolbar(ViewModel, App.Services.GetRequiredService<ITaskbarToolbar>(),
             App.Services.GetRequiredService<IUiDispatcher>());
@@ -235,6 +240,7 @@ public sealed partial class PlayerPage : Page
         ViewModel.StepCommitted -= OnStepCommitted;
         ViewModel.PropertyChanged -= OnViewModelPropertyChanged;
         ViewModel.ViewerSought -= OnViewerSought;
+        Report.Detach();
         StopInput();
         StopAutoHide();
         StopNextUpStill();
@@ -581,6 +587,16 @@ public sealed partial class PlayerPage : Page
         {
             SettingsMenu.Hide();
             ViewModel.SelectVersion(fileId);
+        }
+    }
+
+    private async void OnReportClick(object sender, RoutedEventArgs e)
+    {
+        SettingsMenu.Hide();
+        if (XamlRoot is { } root && ViewModel.Bar.Settings)
+        {
+            await ReportProblemPanel.ShowAsync(root, Report);
+            KeepFocusInPage(SettingsButton);
         }
     }
 
