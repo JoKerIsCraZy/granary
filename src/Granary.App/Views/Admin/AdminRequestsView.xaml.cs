@@ -29,6 +29,10 @@ public sealed partial class AdminRequestsView : UserControl
 
     public static string Count(int count) => AdminText.Count(count);
 
+    /// <summary>"Needs approval 3" for a screen reader, which reads neither text of a tab that holds its label and its count.</summary>
+    public static string TabName(string label, int count, bool hasCounts) =>
+        hasCounts ? $"{AppText.Get(label)} {AdminText.Count(count)}" : AppText.Get(label);
+
     public static InfoBarSeverity Severity(bool failed) => failed ? InfoBarSeverity.Error : InfoBarSeverity.Success;
 
     public static string ActionName(string action, string title) =>

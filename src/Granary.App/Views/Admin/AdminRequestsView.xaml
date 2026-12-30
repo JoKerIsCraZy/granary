@@ -33,13 +33,15 @@
                 <TextBlock Text="{x:Bind t:AppText.Get('web.admin.requests.page.subtitle')}" Style="{StaticResource SiloSettingsMutedTextStyle}" TextWrapping="Wrap" />
             </StackPanel>
             <controls:WrapPanel x:Name="Tools" Grid.Column="1" VerticalAlignment="Center">
-                <Button Click="OnSettings" Style="{StaticResource AdminOutlineButtonStyle}" Visibility="{x:Bind ViewModel.IsAvailable, Mode=OneWay}">
+                <Button Click="OnSettings" Style="{StaticResource AdminOutlineButtonStyle}" Visibility="{x:Bind ViewModel.IsAvailable, Mode=OneWay}"
+                        AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.requests.page.settingsLink')}">
                     <StackPanel Orientation="Horizontal" Spacing="8">
                         <FontIcon Glyph="&#xE713;" FontSize="14" />
                         <TextBlock Text="{x:Bind t:AppText.Get('web.admin.requests.page.settingsLink')}" />
                     </StackPanel>
                 </Button>
-                <Button Click="OnRefresh" Style="{StaticResource AdminOutlineButtonStyle}" IsEnabled="{x:Bind ViewModel.CanRefresh, Mode=OneWay}">
+                <Button Click="OnRefresh" Style="{StaticResource AdminOutlineButtonStyle}" IsEnabled="{x:Bind ViewModel.CanRefresh, Mode=OneWay}"
+                        AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.requests.queue.refresh')}">
                     <StackPanel Orientation="Horizontal" Spacing="8">
                         <FontIcon Glyph="&#xE72C;" FontSize="14" />
                         <TextBlock Text="{x:Bind t:AppText.Get('web.admin.requests.queue.refresh')}" />
@@ -58,7 +60,8 @@
                 <controls:WrapPanel HorizontalSpacing="10" VerticalSpacing="4"
                                     AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.requests.queue.viewsLabel')}">
                     <RadioButton x:Name="PendingTab" GroupName="QueueViews" IsEnabled="{x:Bind ViewModel.CanFilter, Mode=OneWay}" Style="{StaticResource AdminLineTabStyle}"
-                                 Tag="Pending" Checked="OnTab">
+                                 Tag="Pending" Checked="OnTab"
+                                 AutomationProperties.Name="{x:Bind local:AdminRequestsView.TabName('web.admin.requests.queue.view.needsApproval', ViewModel.Pending, ViewModel.HasCounts), Mode=OneWay}">
                         <StackPanel Orientation="Horizontal" Spacing="6">
                             <TextBlock Text="{x:Bind t:AppText.Get('web.admin.requests.queue.view.needsApproval')}" />
                             <Border Style="{StaticResource AdminBadgeStyle}" Visibility="{x:Bind ViewModel.HasCounts, Mode=OneWay}">
@@ -67,7 +70,8 @@
                         </StackPanel>
                     </RadioButton>
                     <RadioButton x:Name="InProgressTab" GroupName="QueueViews" IsEnabled="{x:Bind ViewModel.CanFilter, Mode=OneWay}" Style="{StaticResource AdminLineTabStyle}"
-                                 Tag="InProgress" Checked="OnTab">
+                                 Tag="InProgress" Checked="OnTab"
+                                 AutomationProperties.Name="{x:Bind local:AdminRequestsView.TabName('web.admin.requests.queue.view.inProgress', ViewModel.InProgress, ViewModel.HasCounts), Mode=OneWay}">
                         <StackPanel Orientation="Horizontal" Spacing="6">
                             <TextBlock Text="{x:Bind t:AppText.Get('web.admin.requests.queue.view.inProgress')}" />
                             <Border Style="{StaticResource AdminBadgeStyle}" Visibility="{x:Bind ViewModel.HasCounts, Mode=OneWay}">
@@ -76,7 +80,8 @@
                         </StackPanel>
                     </RadioButton>
                     <RadioButton x:Name="FailedTab" GroupName="QueueViews" IsEnabled="{x:Bind ViewModel.CanFilter, Mode=OneWay}" Style="{StaticResource AdminLineTabStyle}"
-                                 Tag="Failed" Checked="OnTab">
+                                 Tag="Failed" Checked="OnTab"
+                                 AutomationProperties.Name="{x:Bind local:AdminRequestsView.TabName('web.admin.requests.queue.view.failed', ViewModel.Failed, ViewModel.HasCounts), Mode=OneWay}">
                         <StackPanel Orientation="Horizontal" Spacing="6">
                             <TextBlock Text="{x:Bind t:AppText.Get('web.admin.requests.queue.view.failed')}" />
                             <Border Style="{StaticResource AdminBadgeStyle}" Visibility="{x:Bind ViewModel.HasCounts, Mode=OneWay}">
@@ -85,7 +90,8 @@
                         </StackPanel>
                     </RadioButton>
                     <RadioButton x:Name="DoneTab" GroupName="QueueViews" IsEnabled="{x:Bind ViewModel.CanFilter, Mode=OneWay}" Style="{StaticResource AdminLineTabStyle}"
-                                 Tag="Done" Checked="OnTab">
+                                 Tag="Done" Checked="OnTab"
+                                 AutomationProperties.Name="{x:Bind local:AdminRequestsView.TabName('web.admin.requests.queue.view.done', ViewModel.Done, ViewModel.HasCounts), Mode=OneWay}">
                         <StackPanel Orientation="Horizontal" Spacing="6">
                             <TextBlock Text="{x:Bind t:AppText.Get('web.admin.requests.queue.view.done')}" />
                             <Border Style="{StaticResource AdminBadgeStyle}" Visibility="{x:Bind ViewModel.HasCounts, Mode=OneWay}">
