@@ -404,7 +404,7 @@ public sealed class RemoteLaunchTests : IAsyncDisposable
         for (var waited = TimeSpan.Zero; waited < RemoteReceiver.LaunchWait; waited += TimeSpan.FromSeconds(3))
         {
             _harness.Time.Advance(TimeSpan.FromSeconds(3));
-            await phone.NextAsync("ping");
+            await phone.AnswerPingAsync();
         }
         await _harness.SettleUiAsync();
         await phone.SendAsync(Launch("""{"contentId":"movie-2","startFromBeginning":true}"""));
@@ -666,7 +666,7 @@ public sealed class RemoteLaunchTests : IAsyncDisposable
         for (int beat = 0; beat < 3; beat++)
         {
             _harness.Time.Advance(TimeSpan.FromSeconds(3));
-            await phone.NextAsync("ping");
+            await phone.AnswerPingAsync();
         }
         await phone.SendAsync("""{"type":"control","control":{"name":"seek","seconds":1798.292724609375},"v":2}""");
         while (!(await phone.NextAsync("state")).Contains("\"currentTime\":1798.292724609375", StringComparison.Ordinal))

@@ -26,6 +26,9 @@ public sealed partial class MpvPlaybackEngine
     private bool _pauseWaits;
     private bool? _pauseOnOpen;
 
+    // Under _gate: mpv's playlist entry of the file before, as mpv is told to open the next title. mpv numbers entries upwards.
+    private long _entryBefore;
+
     // What mpv would read, as it was when mpv last started with it, failed to, or refused it. Under _restartGate. It is not
     // tried again until it changes: later titles play as they are, and none of them pays for another start.
     private string _triedConfig = "";
@@ -44,6 +47,16 @@ public sealed partial class MpvPlaybackEngine
             {
                 return _fileBefore;
             }
+        }
+    }
+
+    // The file before can end by itself (its end, a sound output that fails) as mpv is told to open the next title, and that
+    // is heard only after _fileBefore. It is no end of the new title's, which would be stopped for it.
+    private bool IsOfFileBefore(long entry)
+    {
+        lock (_gate)
+        {
+            return entry <= _entryBefore;
         }
     }
 
@@ -154,6 +167,8 @@ public sealed partial class MpvPlaybackEngine
         string perFileOptions = string.Join(",", PerFileOptions(source).Concat(MpvOwnOptions.PerFile(readAhead)).Concat(_perFile));
         // While the file before still counts as such, so none of its notices can make the new title HDR.
         ForgetHdrTitle();
+        // Each load leaves one entry, which stays once its file ended; none before the first and after a stop.
+        long entryBefore = _mpv.GetInt64("playlist/0/id") ?? 0;
         lock (_gate)
         {
             if (_activeLoad != loadId)
@@ -166,6 +181,7 @@ public sealed partial class MpvPlaybackEngine
             }
             // Right before the file reaches mpv: it can fail at once, and that end is this title's.
             _fileBefore = false;
+            _entryBefore = entryBefore;
         }
         BeforeLoadFile?.Invoke();
         _mpv.Command("loadfile", target, "replace", "-1", perFileOptions);
