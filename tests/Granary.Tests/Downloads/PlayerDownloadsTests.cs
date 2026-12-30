@@ -28,7 +28,7 @@ public sealed class PlayerDownloadsTests : IAsyncDisposable
 
     private readonly LogSink _logs = new();
 
-    private PlayerViewModel NewPlayer(IUpNextSource? upNext = null) =>
+    private PlayerViewModel NewPlayer(IUpNextSource? upNext = null, LibraryPageApi? shuffles = null) =>
         new(_fixture.Engine, new ImmediateDispatcher(), _navigation, () =>
         {
             var stream = new FakeServerPlayback();
@@ -36,7 +36,7 @@ public sealed class PlayerDownloadsTests : IAsyncDisposable
             _whileAStreamIsMade?.Invoke();
             return stream;
         }, _fixture.Stops, _fixture.Harness.Time, upNext, logger: _logs.For<PlayerViewModel>(), audioDelay: _fixture.AudioDelay,
-            devicePreferences: _fixture.Device, downloads: _fixture.Playbacks);
+            devicePreferences: _fixture.Device, downloads: _fixture.Playbacks, shuffles: shuffles, session: _fixture.Harness.Session);
 
     private void Frame(double seconds, bool paused = false) => _fixture.Engine.RaiseState(LocalPlaybackFixture.Frame(seconds, paused));
 
@@ -102,6 +102,32 @@ public sealed class PlayerDownloadsTests : IAsyncDisposable
 
         Assert.Single(_streams);
         Assert.Equal(PlayRequest.Resume("mv_streamed"), _streams[0].Started);
+    }
+
+    // A download is one file: it cannot say that the pick has further parts, or which one it holds.
+    [Fact]
+    public async Task AShufflesPick_StreamsAlsoWithADownload_AndRetryKeepsTheShuffle()
+    {
+        await _fixture.Harness.AddPlayableAsync();
+        using var player = NewPlayer(shuffles: new LibraryPageApi(_fixture.Harness.Silo.Http));
+        var request = PlayRequest.Shuffled(new LibraryShuffle
+        {
+            Id = "17",
+            Current = new LibraryShufflePick { ContentId = "ep_5", Type = "episode" },
+        }, "srv1", "7");
+
+        await player.StartAsync(request);
+
+        Assert.Empty(_fixture.Engine.Loaded);
+        Assert.Equal(request, Assert.Single(_streams).Started);
+        Assert.True(player.IsShuffling);
+
+        _streams[0].Raise(new ServerPlaybackStatus(ServerPlaybackPhase.Failed, "The server is busy.", CanRetry: true));
+        await player.RetryCommand.ExecuteAsync(null);
+
+        Assert.Equal(2, _streams.Count);
+        Assert.Equal(request, _streams[1].Started);
+        Assert.True(player.IsShuffling);
     }
 
     [Fact]

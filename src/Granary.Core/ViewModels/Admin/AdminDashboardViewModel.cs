@@ -32,6 +32,7 @@ public sealed partial class AdminDashboardViewModel : ObservableObject
     private readonly INavigationService _navigation;
     private readonly TimeProvider _time;
     private readonly ILogger<AdminDashboardViewModel> _logger;
+    private readonly InsightReportsViewModel? _insights;
     private CancellationTokenSource _run = new();
     private object? _loadedFor;
     private DateTimeOffset? _updatedAt;
@@ -39,7 +40,7 @@ public sealed partial class AdminDashboardViewModel : ObservableObject
     private bool _loading;
 
     public AdminDashboardViewModel(ISessionManager session, AdminApi admin, AdminSidebarViewModel sidebar, INavigationService navigation,
-        TimeProvider time, ILogger<AdminDashboardViewModel> logger)
+        TimeProvider time, ILogger<AdminDashboardViewModel> logger, InsightReportsViewModel? insights = null)
     {
         _session = session;
         _admin = admin;
@@ -47,6 +48,7 @@ public sealed partial class AdminDashboardViewModel : ObservableObject
         _navigation = navigation;
         _time = time;
         _logger = logger;
+        _insights = insights;
     }
 
     /// <summary>
@@ -69,6 +71,13 @@ public sealed partial class AdminDashboardViewModel : ObservableObject
     [NotifyCanExecuteChangedFor(nameof(RefreshCommand))]
     public partial bool IsRefreshing { get; private set; }
 
+    /// <summary>Insights cards from the acting administrator's saved dashboard.</summary>
+    [ObservableProperty]
+    public partial InsightSection[] PinnedCards { get; private set; } = [];
+
+    [ObservableProperty]
+    public partial bool PinsFailed { get; private set; }
+
     /// <summary>"Updated less than 1 minute ago"; empty before the first read.</summary>
     [ObservableProperty]
     public partial string UpdatedText { get; private set; } = "";
@@ -90,7 +99,8 @@ public sealed partial class AdminDashboardViewModel : ObservableObject
         if (Equals(_loadedFor, Key()) && State == LibraryLoadState.Ready && !IsStale())
         {
             ShowUpdated();
-            return Task.CompletedTask;
+            // The administrator may have just pinned a report in Insights.
+            return LoadAsync(manual: false, pinsOnly: true);
         }
         return LoadAsync(manual: false);
     }
@@ -99,6 +109,9 @@ public sealed partial class AdminDashboardViewModel : ObservableObject
     public void Deactivate()
     {
         _run.Cancel();
+        _insights?.Deactivate();
+        PinnedCards = [];
+        PinsFailed = false;
         _loading = false;
         IsRefreshing = false;
     }
@@ -132,8 +145,9 @@ public sealed partial class AdminDashboardViewModel : ObservableObject
         }
     }
 
-    private async Task LoadAsync(bool manual)
+    private async Task LoadAsync(bool manual, bool pinsOnly = false)
     {
+        bool returning = _run.IsCancellationRequested;
         var previous = _run;
         _run = new CancellationTokenSource();
         previous.Cancel();
@@ -141,11 +155,18 @@ public sealed partial class AdminDashboardViewModel : ObservableObject
         var token = _run.Token;
         if (_session is not { State: SessionState.Ready, ActiveServer: { } server })
         {
+            Deactivate();
             _loadedFor = null;
             State = LibraryLoadState.Idle;
             return;
         }
         var key = Key();
+        if (returning || !Equals(_loadedFor, key))
+        {
+            _insights?.Activate();
+            PinnedCards = [];
+            PinsFailed = false;
+        }
         if (!Equals(_loadedFor, key))
         {
             // Another server's or profile's numbers never show under this one's.
@@ -156,26 +177,11 @@ public sealed partial class AdminDashboardViewModel : ObservableObject
         }
         IsRefreshing = manual;
         _loading = true;
-        _attemptedAt = _time.GetUtcNow();
         try
         {
-            var read = await ReadAsync(server.BaseUri, token);
-            if (token.IsCancellationRequested)
-            {
-                return;
-            }
-            if (read.Stats.Error is SiloApiException { Status: 401 or 403 })
-            {
-                ErrorText = AppText.Get("granary.admin.dashboard.forbidden");
-                State = LibraryLoadState.Error;
-                return;
-            }
-            Show(read, server.BaseUri, _time.GetUtcNow());
-            // The admin sidebar's build and live count need no reads of their own.
-            _sidebar.Show(read.Build.Value, read.Sessions.Value?.Items.Count);
-            _updatedAt = _time.GetUtcNow();
-            ShowUpdated();
-            State = LibraryLoadState.Ready;
+            // Each reader can show its result as it arrives. Refresh stays busy until both have finished.
+            var standard = pinsOnly ? Task.CompletedTask : LoadStandardAsync(server.BaseUri, token);
+            await Task.WhenAll(standard, LoadPinsAsync(manual, token));
         }
         catch (Exception) when (token.IsCancellationRequested)
         {
@@ -188,6 +194,42 @@ public sealed partial class AdminDashboardViewModel : ObservableObject
                 _loading = false;
                 IsRefreshing = false;
             }
+        }
+    }
+
+    private async Task LoadStandardAsync(Uri server, CancellationToken token)
+    {
+        _attemptedAt = _time.GetUtcNow();
+        var read = await ReadAsync(server, token);
+        if (token.IsCancellationRequested || !Equals(_loadedFor, Key()))
+        {
+            return;
+        }
+        if (read.Stats.Error is SiloApiException { Status: 401 or 403 })
+        {
+            ErrorText = AppText.Get("granary.admin.dashboard.forbidden");
+            State = LibraryLoadState.Error;
+            return;
+        }
+        Show(read, server, _time.GetUtcNow());
+        // The admin sidebar's build and live count need no reads of their own.
+        _sidebar.Show(read.Build.Value, read.Sessions.Value?.Items.Count);
+        _updatedAt = _time.GetUtcNow();
+        ShowUpdated();
+        State = LibraryLoadState.Ready;
+    }
+
+    private async Task LoadPinsAsync(bool manual, CancellationToken token)
+    {
+        if (_insights is null)
+        {
+            return;
+        }
+        var cards = await _insights.DashboardAsync(manual, token);
+        if (!token.IsCancellationRequested && Equals(_loadedFor, Key()))
+        {
+            PinsFailed = _insights.DashboardFailed;
+            PinnedCards = cards;
         }
     }
 
@@ -229,7 +271,7 @@ public sealed partial class AdminDashboardViewModel : ObservableObject
 
     private void ShowUpdated() => UpdatedText = _updatedAt is { } at ? AdminText.Updated(at, _time.GetUtcNow()) : "";
 
-    private object Key() => (_session.ActiveServer?.Id, _session.ProfileId);
+    private object Key() => (_session.ActiveServer?.Id, _session.Account?.Id, _session.ProfileId);
 
     /// <summary>A source's answer, or why there is none.</summary>
     private readonly record struct Fetched<T>(T? Value, Exception? Error)

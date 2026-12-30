@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using Granary.App.Controls;
 using Granary.Core.Texts;
 using Granary.Core.ViewModels;
@@ -37,6 +38,7 @@ public sealed partial class AdminDashboardView : UserControl
     {
         ViewModel = App.Services.GetRequiredService<AdminDashboardViewModel>();
         InitializeComponent();
+        ViewModel.PropertyChanged += OnDashboardChanged;
         _clock = DispatcherQueue.CreateTimer();
         _clock.Interval = TimeSpan.FromSeconds(30);
         WeakTick.Subscribe(_clock, this, static view => view.OnClockTick());
@@ -77,13 +79,31 @@ public sealed partial class AdminDashboardView : UserControl
     }
 
     /// <summary>The page leaves for good: its bindings let go of the view model.</summary>
-    public void Release() => Bindings.StopTracking();
+    public void Release()
+    {
+        ViewModel.PropertyChanged -= OnDashboardChanged;
+        Bindings.StopTracking();
+    }
 
     /// <summary>The page left or showed another of its pages: the clock stops, a read still running is dropped.</summary>
     public void Deactivate()
     {
         _clock.Stop();
         ViewModel.Deactivate();
+    }
+
+    private void OnDashboardChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName != nameof(AdminDashboardViewModel.PinnedCards))
+        {
+            return;
+        }
+        PinnedInsights.Children.Clear();
+        foreach (var card in ViewModel.PinnedCards)
+        {
+            PinnedInsights.Children.Add(AdminInsightsView.DashboardWidget(card));
+        }
+        PinnedInsights.Visibility = ViewModel.PinnedCards.Length == 0 ? Visibility.Collapsed : Visibility.Visible;
     }
 
     // async void: nothing may escape a timer's handler.

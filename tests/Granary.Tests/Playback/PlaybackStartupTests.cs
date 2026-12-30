@@ -13,7 +13,8 @@ public sealed class PlaybackStartupTests
     [Fact]
     public async Task WatchAndCapabilitiesOverlapButStartingWaitsForBoth()
     {
-        var watch = new TaskCompletionSource<HttpResponseMessage>(TaskCreationOptions.RunContinuationsAsynchronously);
+        // Without RunContinuationsAsynchronously: SetResult returns once the start has taken the answer and waits again.
+        var watch = new TaskCompletionSource<HttpResponseMessage>();
         var capabilities = new TaskCompletionSource<HttpResponseMessage>(TaskCreationOptions.RunContinuationsAsynchronously);
         _fixture.Silo.On(HttpMethod.Get, WatchPath, () => watch.Task);
         _fixture.Silo.On(HttpMethod.Get, CapabilitiesPath, () => capabilities.Task);

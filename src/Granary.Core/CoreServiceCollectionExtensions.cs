@@ -94,6 +94,8 @@ public static class CoreServiceCollectionExtensions
         AddSpeedTest(services);
         services.AddTransient<TrackPreferencesApi>();
         services.AddTransient<SubtitlesApi>();
+        // A lost AI job receipt still holds the request when the player opens again.
+        services.AddSingleton<SubtitleAiApi>();
         services.AddTransient<SubtitleSyncApi>();
         services.AddTransient<MarkersApi>();
         services.AddTransient<AccountPermissions>();
@@ -103,6 +105,8 @@ public static class CoreServiceCollectionExtensions
         services.AddTransient<BoxSetsApi>();
         services.AddTransient<ItemCollectionsApi>();
         services.AddTransient<Api.Issues.IssuesApi>();
+        services.AddTransient<Api.Issues.IssueInboxApi>();
+        services.AddTransient<AdminIssuesApi>();
         // Which libraries have box sets on, kept a few minutes across movie pages.
         services.AddSingleton<ViewModels.Detail.BoxSetLibraries>();
         services.AddTransient<RecommendationsApi>();
@@ -111,9 +115,12 @@ public static class CoreServiceCollectionExtensions
         services.AddTransient<RequestsApi>();
         services.AddTransient<BrandingApi>();
         services.AddTransient<AdminApi>();
+        services.AddTransient<AdminInsightsApi>();
+        services.AddTransient<InsightReportsApi>();
         services.AddTransient<AdminUsersApi>();
         services.AddTransient<AdminInvitationsApi>();
         services.AddTransient<AdminInviteCodesApi>();
+        services.AddTransient<AdminRequestsApi>();
         services.AddSingleton<ServerAccent>();
         services.AddSingleton<CardOverlaySettings>();
         services.AddSingleton<CardPresentationSettings>();
@@ -250,12 +257,15 @@ public static class CoreServiceCollectionExtensions
         // Whether this profile may report issues with titles, kept five minutes across title pages.
         services.AddSingleton<Issues.IssueReporting>();
         services.AddTransient<Granary.Core.ViewModels.Issues.ReportProblemViewModel>();
+        services.AddTransient<Granary.Core.ViewModels.Issues.MyIssuesViewModel>();
+        services.AddTransient<AdminIssuesViewModel>();
         services.AddTransient<RequestsViewModel>();
         services.AddTransient<TitleViewModel>();
         services.AddTransient<RequestTitlesViewModel>();
         services.AddTransient<AddServerViewModel>();
         services.AddTransient<PlayerViewModel>();
         services.AddTransient<Granary.Core.ViewModels.Player.AddSubtitlesViewModel>();
+        services.AddTransient<Granary.Core.ViewModels.Player.SubtitleAiViewModel>();
         services.AddTransient<ItemDetailViewModel>();
         services.AddTransient<BoxSetViewModel>();
         // One writer per title's stars for the whole app, so a title's page opened again joins the writes still on their way.
@@ -278,8 +288,11 @@ public static class CoreServiceCollectionExtensions
         services.AddSingleton<ServerActivityViewModel>();
         services.AddTransient<AdminDashboardViewModel>();
         services.AddTransient<AdminActivityViewModel>();
+        services.AddTransient<AdminInsightsViewModel>();
+        services.AddTransient<InsightReportsViewModel>();
         services.AddTransient<AdminUsersViewModel>();
         services.AddTransient<AdminNewUserViewModel>();
+        services.AddTransient<AdminRequestsViewModel>();
         services.AddTransient<AdminUserDeleteViewModel>();
         services.AddTransient<AdminUserDetailViewModel>();
         services.AddTransient<AdminPasswordResetViewModel>();

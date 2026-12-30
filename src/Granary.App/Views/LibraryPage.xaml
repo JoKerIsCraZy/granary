@@ -117,9 +117,9 @@
                        AutomationProperties.Name="{x:Bind HeadingName(ViewModel.LibraryName), Mode=OneWay}" />
             <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center"
                         Visibility="{x:Bind ViewModel.IsReady, Mode=OneWay}">
-                <Button Style="{StaticResource LibraryPillButtonStyle}" Command="{x:Bind ViewModel.ShuffleCommand}"
-                        Visibility="{x:Bind ViewModel.CanShuffle, Mode=OneWay}"
-                        AutomationProperties.Name="{x:Bind t:AppText.Get('granary.library.shuffleName')}" ToolTipService.ToolTip="{x:Bind t:AppText.Get('granary.library.shuffleTooltip')}">
+                <Button Style="{StaticResource LibraryPillButtonStyle}" Command="{x:Bind ViewModel.Shuffle.StartCommand}"
+                        Visibility="{x:Bind ShowFirstOnly(ViewModel.Shuffle.IsAvailable, ViewModel.Shuffle.IsCollection), Mode=OneWay}"
+                        AutomationProperties.Name="{x:Bind t:AppText.Get('web.library.header.shuffle')}" ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.library.header.shuffle')}">
                     <StackPanel Orientation="Horizontal" Spacing="8">
                         <FontIcon Glyph="&#xE8B1;" FontSize="14" />
                         <TextBlock Text="{x:Bind t:AppText.Get('web.library.header.shuffle')}" />
@@ -304,16 +304,30 @@
                     </StackPanel>
 
                     <StackPanel Visibility="{x:Bind ViewModel.Collections.IsCollectionOpen, Mode=OneWay}" Spacing="24">
-                        <StackPanel Orientation="Horizontal" Spacing="16">
+                        <Grid ColumnSpacing="16">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
                             <Button x:Name="BackToCollectionsButton" Style="{StaticResource SiloIconButtonStyle}" Command="{x:Bind ViewModel.Collections.CloseCommand}"
                                     AutomationProperties.Name="{x:Bind t:AppText.Get('granary.library.backToCollections')}" ToolTipService.ToolTip="{x:Bind t:AppText.Get('granary.library.backToCollections')}">
                                 <FontIcon Glyph="&#xE72B;" FontSize="14" />
                             </Button>
-                            <TextBlock Text="{x:Bind ViewModel.Collections.OpenCollectionTitle, Mode=OneWay}" Style="{StaticResource SiloPageTitleTextStyle}"
+                            <TextBlock Grid.Column="1" Text="{x:Bind ViewModel.Collections.OpenCollectionTitle, Mode=OneWay}" Style="{StaticResource SiloPageTitleTextStyle}"
                                        VerticalAlignment="Center" AutomationProperties.HeadingLevel="Level2" />
-                            <TextBlock Text="{x:Bind ViewModel.Collections.Items.TotalText, Mode=OneWay}" Style="{StaticResource SiloCaptionTextStyle}"
+                            <TextBlock Grid.Column="2" Text="{x:Bind ViewModel.Collections.Items.TotalText, Mode=OneWay}" Style="{StaticResource SiloCaptionTextStyle}"
                                        VerticalAlignment="Center" />
-                        </StackPanel>
+                            <Button Grid.Column="3" Style="{StaticResource LibraryPillButtonStyle}" Command="{x:Bind ViewModel.Shuffle.StartCommand}"
+                                    Visibility="{x:Bind ShowBoth(ViewModel.Shuffle.IsAvailable, ViewModel.Shuffle.IsCollection), Mode=OneWay}"
+                                    AutomationProperties.Name="{x:Bind t:AppText.Get('web.catalog.page.shuffle')}">
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <FontIcon Glyph="&#xE8B1;" FontSize="14" />
+                                    <TextBlock Text="{x:Bind t:AppText.Get('web.catalog.page.shuffle')}" />
+                                </StackPanel>
+                            </Button>
+                        </Grid>
                         <ProgressRing IsActive="{x:Bind ViewModel.Collections.Items.IsLoading, Mode=OneWay}" Visibility="{x:Bind ViewModel.Collections.Items.IsLoading, Mode=OneWay}"
                                       Width="32" Height="32" Margin="0,48" HorizontalAlignment="Center" AutomationProperties.Name="{x:Bind t:AppText.Get('granary.library.loadingTitles')}" />
                         <StackPanel Visibility="{x:Bind ViewModel.Collections.Items.HasError, Mode=OneWay}" Spacing="16" Margin="0,48" HorizontalAlignment="Center">

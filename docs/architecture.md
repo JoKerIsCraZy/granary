@@ -640,6 +640,19 @@ where Silo's web keeps one by hand (lib/userSettingsNav.ts):
   Only a phone with the key (the code it scanned) gets further, and every frame after is sealed under that key; a
   phone on another server stays connected but sees and controls nothing.
 
+## Issue reports
+
+`IssueReporting` supplies the profile's reporting capability to the sidebar and the report dialog. The profile's
+`MyIssuesViewModel` reads it again on entry. `AdminIssuesViewModel` checks the account and primary profile instead
+and reads only counts for the admin sidebar. The two clients use separate detail models. The viewer's model has no
+place for other reporters, server paths, diagnostics or tracker errors. A notification addresses a profile's report.
+
+`IssueQueueViewModel` and `IssueQueuePanel` share paging, the status tabs and timeline. Every read belongs to the
+server, account and profile that opened the page. A different filter cancels an older read. A write takes one turn
+at a time and uses the same account and profile checks in `SiloHttp`. Leaving clears drafts and private details. A
+confirmation coming back after a profile change cannot send anything. After a reload, a targeted reply still belongs
+to the report selected by id. If that report disappeared, the draft goes with it.
+
 ## Calendar airings
 
 The detail pages read the calendar (docs/api-contract.md 7.13) through `SeriesAirings`, one for the whole app: a season's
@@ -927,13 +940,19 @@ A title plays through one `ServerPlayback` (Granary.Core) per start of the playe
   and it is saved to `/api/v2/subtitle-prefs` (never with `show_forced_subtitles`, which would pin the profile's
   forced setting on the series). A sidecar that arrives after another load or pick is not shown, and a new load
   closes the sidecar routes of the one before.
-- **Added subtitles**: Add Subtitles stores one through `SubtitlesApi` (`/api/v2/subtitles/search`, `download`,
-  `upload` as a form, `detect-language`, `providers/status`, all with the profile's headers). There is no refresh
-  operation, so `ShowAddedSubtitle` replans with `track_change` for the tracks that play, as the web re-reads the
-  inventory; the new plan reloads the stream where the viewer is, and the stored subtitle (its `sync_key`
-  `stored-{id}`, an older server's `downloaded_subtitle_id` in the URL) is picked as the viewer's, as Android selects
-  a download. A replan already on its way may list it; if it does not, one more is asked for after it, then it is
-  given up.
+- **Added subtitles**. Add Subtitles stores one through `SubtitlesApi` (`/api/v2/subtitles/search`, `download`,
+  `upload` as a form, `detect-language`, `providers/status`, all with the profile's headers). For a download,
+  upload or finished AI job, `ShowAddedSubtitle` picks the stored track as Android does. It matches
+  `stored_subtitle_id`, falling back to `sync_key` (`stored-{id}`) or an older server's `downloaded_subtitle_id`
+  in the URL. A reused translation may already be listed. Otherwise it replans with `track_change` to refresh
+  the inventory, reloading the stream where the viewer is. A plan already on its way may list it too. If it
+  does not, one more is asked for after it. Another session or file drops the pick.
+- **AI subtitles**. `SubtitleAiViewModel` follows a server playback while the subtitle menu is available.
+  It reads capabilities once per file and session, and the viewer's quota on opening the dialog. Closing the
+  dialog leaves the job running. As on Android the player follows its saved job, polling every 1.5 s with
+  backoff on read failures. The viewer can retry the read after repeated failures or ask Silo to cancel.
+  Changing the account, profile, server, playback session or file stops the reads and drops late replies.
+  The app's `SubtitleAiApi` guards against repeating a create that might have succeeded (api-contract 9.9).
 - **Marker edits** (`marker_edit`): `AccountPermissions` offers the button as Silo's web does (the permission, or
   an admin acting on the primary profile, read from the profile list once per page). Save sends only the kinds that
   changed to `PUT /api/v2/markers/files/{file_id}` (`MarkersApi`; a cleared kind as null, so a scanned marker is not
@@ -1020,6 +1039,18 @@ A title plays through one `ServerPlayback` (Granary.Core) per start of the playe
   theirs from the resume point, as the web player does for the viewer, and exactly there, never rewound, as Android
   changes episode (`PlayRequest.ResumeWithoutRewind`); the previous one is the largest episode before
   this one in the current season that has a readable file, as the web finds it, none before the season's first.
+- **Shuffle** ([10.8](api-contract.md#108-shuffle)). `ShuffleAction` checks the scope for the page's server and
+  profile. A page left, a different collection opened or another start of the player overlay invalidates a late
+  reply. `PlayRequest.Shuffled` carries the server's shuffle and the sign-in that owns it. `ShufflePlayback` supplies
+  the offer to `NextUpFlow` for movies and episodes alike. No neighbouring episode is resolved, so the transport,
+  taskbar and phone remote have no sequential step. A read when the prompt opens can replace a missing title.
+  Pick Another and Play Next Up supersede that read and exclude each other. A failed change pauses the countdown
+  until the viewer retries. A successful Pick Another releases only that pause, so a sleep timer, the Still watching
+  prompt or the viewer's own choice can still hold the next pick. Cancelling the prompt, leaving the player or
+  choosing On Deck drops any outstanding change. As in Apple's `PlayerShuffleState`, a retry names the
+  item that played, even if a read finds the server already on the next one. Only a successful automatic advance
+  counts toward the Still watching prompt. As in Android's `PlaybackParts.kt`, a multi-part movie or split episode
+  starts at its first part and plays each later part of the same edition before the next pick.
 - **Volume** (`PlayerViewModel.Volume.cs`; the web's `player-volume` and `player-muted` in localStorage): this PC keeps the
   viewer's volume and mute (`IPlaybackDevicePreferences.Volume`, `volume` and `muted` in `playback-device.json`), and
   `PlayAsync` sets both on the engine as each title starts, a Watch Party's and a direct file included, since mpv keeps
@@ -1245,7 +1276,8 @@ SiloHttp ─▶ ClientIdentityHandler ─▶ AuthenticationHandler ─▶ Socket
   `ICredentialStore` in the secret store. It refreshes a minute before expiry, refreshes once on a `401`
   and replays the request, signs out on `session_expired` or a rejected refresh, passes a refresh `503`
   (with `Retry-After`) to the caller instead of the `401`, and clears the profile on
-  `profile_verification_required`.
+  `profile_verification_required`. For a `SingleAttempt` request, such as creating an AI subtitle job,
+  a 401 goes straight back to the caller. A dropped local route also leaves that request for the caller.
 - A household write can go out as a profile that does not act (`ManagingProfile.Lent`, docs/api-contract.md 6.7): the
   picker's Add profile creates as the primary profile without picking it. Such a request is `SiloAuth.Account` with the
   lent profile in its options; the handler sends that profile's id and proof in place of the session's, and a refusal
@@ -1278,6 +1310,21 @@ SiloHttp ─▶ ClientIdentityHandler ─▶ AuthenticationHandler ─▶ Socket
 - `ShellViewModel` navigates on state changes. Pages change the session; they do not navigate after
   sign-in themselves. A start that cannot reach the server opens the remembered profile's downloads instead of Home
   (Downloads, "Offline start").
+- Admin → Insights uses the existing Activity view for live streams. `InsightReportsViewModel` owns the page's
+  administrator, available filters and current report. Changing tabs cancels ongoing reads. Each response is checked
+  against the page's account and profile before it reaches the view. `InsightPresentation` turns typed API results
+  into cards, ordered sections, chart series and rows. `AdminInsightsView` lays them out with native WinUI controls.
+  The Problems tab has its own `AdminInsightsViewModel` for the three cursor trails, group filters and session dialog.
+  Each history dialog owns its cursor. Closing the dialog or opening another detail cancels the previous read.
+  Refreshing the subtitle queue cancels pending pages. A failed continuation leaves its cursor available for retry.
+  Live Activity consumes the existing server activity stream. Newer session events supersede an in-flight poll.
+  Only the table or cards preference is saved to disk. Log excerpts are held in memory while their stream is selected.
+  The dashboard layout is read and updated as the original admin. A pin keeps unknown layout fields and requires
+  a fresh version. Granary reads the result again before showing it as placed.
+- Admin → Requests uses `AdminRequestsApi` and an `AdminRequestsViewModel` per visit. The administrator, active
+  profile and server are fixed on entry. Each filter change cancels the last read and resets the cursor trail. The
+  queue can still load without counts or user names. A decision targets a row from the current page and disables
+  competing changes until the page is read again. A lost response triggers a read without replaying the POST.
 - Admin → Users and its Invitations tab act as the account and profile they were opened as (`AdminActor`, taken by
   `AdminActors.Of` when the list, an account's page or the tab opens; their dialogs and the sessions panel are handed the
   page's), as the web captures its admin authority. Every call of `AdminUsersApi` and `AdminInvitationsApi`, and the
@@ -2580,7 +2627,7 @@ while the server answers.
   volume, full screen kept for the next title, Windows' media controls, the taskbar's buttons and the Discord status. It
   loads the media file straight into the engine (`MediaSource.Local`, no proxy route, no headers) and opens no playback
   session, online or not, as both apps: the server's Activity page does not list it, and there is no quality, no other
-  version, no subtitle sync, no Add Subtitles and no marker editing (`PlayingFileId` is null, which hides the last two).
+  version, no subtitle sync, no Add Subtitles, no AI subtitles and no marker editing (`PlayingFileId` is null).
   `SessionId` is null. Seek-bar previews come from the set kept with the download, else from the server while it
   answers (see "Seek-bar previews"); pictures taken from the file itself, as the Apple app does, are not done: decoding
   stills costs CPU while the title plays (#169).
