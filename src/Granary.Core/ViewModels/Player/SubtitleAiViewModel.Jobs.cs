@@ -12,6 +12,7 @@ namespace Granary.Core.ViewModels.Player;
 // or viewer stops it, including a request in flight. None of those actions cancels a server job.
 public sealed partial class SubtitleAiViewModel
 {
+    private const int MaxFailures = 3;
     private static readonly TimeSpan PollInterval = TimeSpan.FromSeconds(1.5);
     private SubtitleAiJob? _job;
 
@@ -179,7 +180,7 @@ public sealed partial class SubtitleAiViewModel
                     Fail(LibraryErrors.Describe(ex));
                     return;
                 }
-                if (++failures > 3)
+                if (++failures > MaxFailures)
                 {
                     CanResumePolling = true;
                     ShowError(LibraryErrors.Describe(ex));
@@ -214,6 +215,7 @@ public sealed partial class SubtitleAiViewModel
                 return false;
             case "cancelled":
                 ResetJob();
+                CloseOnOldSources();
                 CheckSubmission();
                 StatusText = AppText.Get("web.requests.status.cancelled");
                 RefreshAudioQuota();
@@ -271,6 +273,7 @@ public sealed partial class SubtitleAiViewModel
     private void Fail(string message)
     {
         ResetJob();
+        CloseOnOldSources();
         CheckSubmission();
         ShowError(HasHeldRequest ? AppText.Get("granary.player.aiSubtitles.held") : message);
     }
