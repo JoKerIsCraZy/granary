@@ -125,7 +125,7 @@
                 </StackPanel>
             </Button>
             <StackPanel Visibility="{x:Bind ViewModel.IsEmpty, Mode=OneWay}" HorizontalAlignment="Center" Spacing="6" Padding="8,42">
-                <TextBlock Text="{x:Bind ViewModel.EmptyTitle, Mode=OneWay}" FontFamily="{StaticResource SiloFontSemiBold}" FontSize="16"
+                <TextBlock Text="{x:Bind ViewModel.EmptyTitle, Mode=OneWay}" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" FontSize="16"
                            TextAlignment="Center" TextWrapping="Wrap" />
                 <TextBlock Text="{x:Bind ViewModel.EmptyMessage, Mode=OneWay}" Style="{StaticResource AdminHintTextStyle}" TextAlignment="Center" />
             </StackPanel>
@@ -146,7 +146,7 @@
                                     <controls:WrapPanel HorizontalSpacing="10" VerticalSpacing="4">
                                         <HyperlinkButton Click="OnDetails" Tag="{x:Bind}" Padding="0" MinHeight="20"
                                                          AutomationProperties.Name="{x:Bind DetailLabel}" Foreground="{StaticResource SiloForegroundBrush}">
-                                            <TextBlock Text="{x:Bind Title}" TextWrapping="Wrap" FontSize="15" FontFamily="{StaticResource SiloFontSemiBold}" />
+                                            <TextBlock Text="{x:Bind Title}" TextWrapping="Wrap" FontSize="15" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" />
                                         </HyperlinkButton>
                                         <Border Style="{StaticResource AdminBadgeStyle}" Background="{x:Bind pages:RequestsPage.BadgeBackground(Look)}"
                                                 BorderBrush="{x:Bind pages:RequestsPage.BadgeBorder(Look)}">
