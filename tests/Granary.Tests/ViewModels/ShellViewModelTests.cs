@@ -87,15 +87,21 @@ public sealed class ShellViewModelTests
     [Fact]
     public async Task ASignIn_ReadsTheImageSizes_WithTheWayHome()
     {
+        var ct = TestContext.Current.CancellationToken;
         var silo = new BrowseFakeSilo();
         var shell = new ShellViewModel(_session, _navigation, new ImmediateDispatcher(), _logs.For<ShellViewModel>(), images: silo.Images);
-        await shell.StartAsync(cancellationToken: TestContext.Current.CancellationToken);
+        await shell.StartAsync(cancellationToken: ct);
         Assert.Empty(silo.Requests);
 
-        Become(SessionState.Ready, "7");
+        _session.State = SessionState.Ready;
+        _session.ActiveServer = BrowseFakeSilo.Server;
+        _session.ProfileId = "7";
+        _session.RaiseChanged();
 
         Assert.Single(silo.Requests);
         Assert.Equal(AppRoute.Home, _navigation.Navigations[^1].Route);
+        Assert.NotEqual(ImageParameters.None, await silo.Images.GetAsync(BrowseFakeSilo.Server, ImageSizes.Default, ct));
+        Assert.Single(silo.Requests);
     }
 
     // The server came up a moment later: the page is not left with the server's own sizes for the read that failed.

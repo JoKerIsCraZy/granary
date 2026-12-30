@@ -152,10 +152,14 @@ public sealed class ArtworkLoaderTests : IAsyncDisposable
     {
         using var disk = new HeldDisk();
         var loader = Create(new ArtworkLoaderOptions { PrefetchWorkers = 1 }, disk);
+        var answers = _server.Hold();
 
         loader.Prefetch([Poster, Still], Token);
+        await AuthPipeline.Eventually(() => _server.Requests == 1);
         // Joins the prefetch, which hands the image out while its file waits.
-        await loader.GetAsync(Poster, Token);
+        var shown = loader.GetAsync(Poster, Token);
+        answers.SetResult();
+        Assert.NotNull(await shown);
         Assert.Equal(1, _server.Requests);
 
         disk.Release();
