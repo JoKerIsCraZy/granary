@@ -11,6 +11,7 @@ public sealed class AdminButtonNameTests
     private static readonly string[] ButtonTypes = ["Button", "HyperlinkButton", "RadioButton", "ToggleButton"];
 
     [Theory]
+    [InlineData("src/Granary.App/Controls/IssueQueuePanel.xaml")]
     [InlineData("src/Granary.App/Views/Admin/AdminRequestsView.xaml")]
     public void AButtonThatHoldsAPanel_HasANameForScreenReaders(string path)
     {

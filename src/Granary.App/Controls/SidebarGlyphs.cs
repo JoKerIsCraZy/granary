@@ -15,6 +15,7 @@ public static class SidebarGlyphs
         "WatchParty" => "\uE716",
         "Collections" => "\uE838",
         "List:history" => "\uE81C",
+        "Issues" => "\uE7C1",
         "Downloads" => "\uE896",
         _ => Library(kind),
     };

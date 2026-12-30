@@ -63,6 +63,16 @@ public sealed class IssueReporting
         }
     }
 
+    /// <summary>A refusal while reading or answering a report hides a stale offer until the sidebar checks again.</summary>
+    internal void InvalidateOffer()
+    {
+        if (Status?.CanReport == true)
+        {
+            _known = null;
+            Changed?.Invoke(this, EventArgs.Empty);
+        }
+    }
+
     /// <summary>
     /// Reads the status now, as the report dialog does on every opening (the web's <c>refetchOnMount: "always"</c>).
     /// </summary>
