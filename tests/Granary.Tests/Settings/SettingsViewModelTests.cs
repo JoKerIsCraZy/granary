@@ -16,6 +16,8 @@ namespace Granary.Tests.Settings;
 /// <summary>The profile's values as the settings pages read them; writes are recorded, and can be refused.</summary>
 internal sealed class FakeProfileSettings : IProfileSettings
 {
+    public (string? Server, string? Account, string? Profile) Owner { get; set; } = ("srv1", "1", "7");
+
     public Dictionary<string, EffectiveSetting> Values { get; } = [];
 
     public List<string> Writes { get; } = [];
@@ -577,7 +579,7 @@ public sealed class SettingsViewModelTests : IDisposable
     public void TheReadAheadBuffer_IsThisPcsChoice_ByTheSizeAhead_TheDefaultFirst()
     {
         var page = Playback();
-        Assert.Equal(["Default (384 MB)", "150 MB", "768 MB", "1 GB", "2 GB"], page.ReadAheadChoices.Select(c => c.Label));
+        Assert.Equal(["Default (384 MB)", "150 MB", "768 MB", "1 GB", "2 GB", "Auto (bitrate and connection)"], page.ReadAheadChoices.Select(c => c.Label));
         Assert.Equal("default", page.SelectedReadAhead?.Value);
         Assert.Empty(_device.SavedReadAhead);
 

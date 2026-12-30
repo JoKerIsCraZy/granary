@@ -8,6 +8,7 @@ using Granary.Core.Playback;
 using Granary.Core.Remote;
 using Granary.Core.Texts;
 using Granary.Core.ViewModels;
+using Granary.Core.ViewModels.Issues;
 using Granary.Core.ViewModels.Player;
 using Granary.Player;
 using Microsoft.Extensions.DependencyInjection;
@@ -67,6 +68,7 @@ public sealed partial class PlayerPage : Page
         ViewModel = ActivatorUtilities.CreateInstance<PlayerViewModel>(App.Services);
         // The page's own, disposed with it: the window's lives as long as the app.
         Remote = ActivatorUtilities.CreateInstance<RemoteIndicatorViewModel>(App.Services);
+        Report = App.Services.GetRequiredService<ReportProblemViewModel>();
         _modes = App.Services.GetRequiredService<WindowModeService>();
         _fullScreen = App.Services.GetRequiredService<PlayerFullScreen>();
         _devicePreferences = App.Services.GetRequiredService<IPlaybackDevicePreferences>();
@@ -94,6 +96,8 @@ public sealed partial class PlayerPage : Page
     }
 
     public PlayerViewModel ViewModel { get; }
+
+    public ReportProblemViewModel Report { get; }
 
     /// <summary>Whether Silo's phone app controls this PC, for the bar's icon and its Disconnect Remote.</summary>
     public RemoteIndicatorViewModel Remote { get; }
@@ -203,6 +207,8 @@ public sealed partial class PlayerPage : Page
         ShowWindowMode();
         ViewModel.PropertyChanged += OnViewModelPropertyChanged;
         ViewModel.ViewerSought += OnViewerSought;
+        Report.Attach(ViewModel);
+        ViewModel.StepCommitted += OnStepCommitted;
         _taskbarToolbar ??= new PlayerTaskbarToolbar(ViewModel, App.Services.GetRequiredService<ITaskbarToolbar>(),
             App.Services.GetRequiredService<IUiDispatcher>());
         _systemMedia ??= new PlayerSystemMedia(ViewModel, App.Services.GetRequiredService<ISystemMediaControls>(),
@@ -230,8 +236,11 @@ public sealed partial class PlayerPage : Page
     {
         _modes.Changed -= OnWindowModeChanged;
         StopNextUpStillWidth();
+        ViewModel.CancelStep();
+        ViewModel.StepCommitted -= OnStepCommitted;
         ViewModel.PropertyChanged -= OnViewModelPropertyChanged;
         ViewModel.ViewerSought -= OnViewerSought;
+        Report.Detach();
         StopInput();
         StopAutoHide();
         StopNextUpStill();
@@ -279,6 +288,12 @@ public sealed partial class PlayerPage : Page
 
     private void OnViewModelPropertyChanged(object? sender, PropertyChangedEventArgs e)
     {
+        // A title can change between two controller readings. Drop the old preview
+        // as soon as playback leaves that stream.
+        if (_padSeekOrigin is not null && !CanSeekByPad)
+        {
+            ReplacePadSeek();
+        }
         switch (e.PropertyName)
         {
             case nameof(PlayerViewModel.Phase):
@@ -297,11 +312,25 @@ public sealed partial class PlayerPage : Page
             case nameof(PlayerViewModel.IsPaused) when ViewModel.IsPaused:
                 ShowControls();
                 break;
+            case nameof(PlayerViewModel.StepPreviewSeconds):
+                if (ViewModel.StepPreviewSeconds is { } target)
+                {
+                    (IsDocked ? DockSeekBar : SeekBar).ShowTarget(target);
+                }
+                else
+                {
+                    SeekBar.ShowTarget(null);
+                    DockSeekBar.ShowTarget(null);
+                }
+                break;
             case nameof(PlayerViewModel.SkipBackSeconds) or nameof(PlayerViewModel.SkipForwardSeconds):
                 ShowSkipIntervals();
                 break;
             case nameof(PlayerViewModel.IsNextUpScreenShown):
                 ShowNextUpScreen();
+                break;
+            case nameof(PlayerViewModel.HasNextItem) when ShowsNextUpScreen:
+                FocusNextUpAction();
                 break;
             case nameof(PlayerViewModel.NextUpStill) or nameof(PlayerViewModel.NextUpBlursStill):
                 QueueNextUpStill();
@@ -343,6 +372,10 @@ public sealed partial class PlayerPage : Page
     // full player comes back to say it.
     private void OnFailed() => DispatcherQueue.TryEnqueue(() =>
     {
+        if (!IsLoaded || !ViewModel.IsFailed)
+        {
+            return;
+        }
         if (IsDocked)
         {
             ExpandRequested?.Invoke(this, EventArgs.Empty);
@@ -372,8 +405,13 @@ public sealed partial class PlayerPage : Page
         Focus(FocusState.Programmatic);
     });
 
-    private static bool IsShown(DependencyObject element)
+    private bool IsShown(DependencyObject element)
     {
+        // A closing menu can return focus to a button after the bar has faded.
+        if (!_areControlsVisible && element is Control control && IsInControls(control))
+        {
+            return false;
+        }
         for (DependencyObject? current = element; current is not null; current = VisualTreeHelper.GetParent(current))
         {
             if (current is UIElement { Visibility: Visibility.Collapsed })
@@ -411,6 +449,27 @@ public sealed partial class PlayerPage : Page
     }
 
     private void OnSeekRequested(SeekBar sender, double seconds) => ViewModel.SeekTo(seconds);
+
+    private void OnSeekDragStarted(object? sender, EventArgs e)
+    {
+        ViewModel.CancelStep();
+        OnViewerSought(sender, e);
+    }
+
+    private void OnStepRequested(SeekBar sender, double seconds)
+    {
+        if (!ViewModel.CombinesSeekSteps)
+        {
+            sender.RequestSeek(seconds);
+        }
+        else
+        {
+            ViewModel.StepTo(seconds);
+        }
+    }
+
+    private void OnStepCommitted(object? sender, double seconds) =>
+        (IsDocked ? DockSeekBar : SeekBar).HoldTarget(seconds);
 
     private void OnMarkerEdgeDragged(SeekBar sender, MarkerEdgeChange change) => ViewModel.MarkerEditor.SetEdge(change.Kind, change.Edge, change.Seconds);
 
@@ -531,6 +590,16 @@ public sealed partial class PlayerPage : Page
         {
             SettingsMenu.Hide();
             ViewModel.SelectVersion(fileId);
+        }
+    }
+
+    private async void OnReportClick(object sender, RoutedEventArgs e)
+    {
+        SettingsMenu.Hide();
+        if (XamlRoot is { } root && ViewModel.Bar.Settings)
+        {
+            await ReportProblemPanel.ShowAsync(root, Report);
+            KeepFocusInPage(SettingsButton);
         }
     }
 

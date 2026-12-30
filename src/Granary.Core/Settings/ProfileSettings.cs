@@ -43,6 +43,9 @@ public static class SettingKeys
 /// <summary>The acting profile's settings as the settings pages read and write them.</summary>
 public interface IProfileSettings
 {
+    /// <summary>The current sign-in, so a queued edit can be dropped when its owner changes.</summary>
+    (string? Server, string? Account, string? Profile) Owner { get; }
+
     /// <summary>The effective values of <paramref name="keys"/>, with where each comes from; a key the server does not know is left out.</summary>
     Task<IReadOnlyDictionary<string, EffectiveSetting>> ReadAsync(IReadOnlyList<string> keys, CancellationToken cancellationToken);
 
@@ -68,6 +71,8 @@ public interface IProfileSettings
 /// </summary>
 public sealed class ProfileSettings(SettingsApi api, ISessionManager session, ILogger<ProfileSettings> logger) : IProfileSettings
 {
+    public (string? Server, string? Account, string? Profile) Owner => (session.ActiveServer?.Id, session.Account?.Id, session.ProfileId);
+
     public async Task<IReadOnlyDictionary<string, EffectiveSetting>> ReadAsync(IReadOnlyList<string> keys, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(keys);

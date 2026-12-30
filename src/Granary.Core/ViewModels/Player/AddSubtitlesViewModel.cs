@@ -25,11 +25,13 @@ public sealed partial class AddSubtitlesViewModel(SubtitlesApi api, ISessionMana
 
     // The web's list for its subtitle selects (SUBTITLE_LANGUAGE_CODES in player/utils/languageNames.ts: the common
     // languages and three more that subtitle providers serve), shown by name.
-    private static readonly string[] Languages =
+    internal static readonly string[] CommonLanguages =
     [
         "en", "es", "fr", "de", "it", "pt", "pt-BR", "pt-PT", "nl", "pl", "ru", "zh", "ja", "ko", "ar", "tr", "sv", "da", "no", "fi", "hu",
-        "cs", "ro", "he", "th", "vi", "el", "bg", "hr", "sk", "sl", "uk", "id", "ms", "hi", "ta", "te", "bn", "fa", "sr", "bs", "mk",
+        "cs", "ro", "he", "th", "vi", "el", "bg", "hr", "sk", "sl", "uk", "id", "ms", "hi", "ta", "te", "bn", "fa",
     ];
+
+    private static readonly string[] Languages = [.. CommonLanguages, "sr", "bs", "mk"];
 
     // web/src/player/components/SubtitleSearchModal.tsx.
     private static readonly Dictionary<string, (string Abbreviation, string Color)> ProviderLooks = new(StringComparer.OrdinalIgnoreCase)

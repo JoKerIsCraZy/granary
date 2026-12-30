@@ -1,5 +1,6 @@
 using Granary.Core.Api.Catalog;
 using Granary.Core.Api.Issues;
+using Granary.Core.Playback;
 using Granary.Core.Texts;
 using Granary.Core.ViewModels.Detail;
 
@@ -26,9 +27,22 @@ public static class ReportProblemText
     public static string Subject(CatalogItemDetail item)
     {
         ArgumentNullException.ThrowIfNull(item);
-        bool inSeries = item.Type is CatalogItemTypes.Season or CatalogItemTypes.Episode && !string.IsNullOrWhiteSpace(item.SeriesTitle);
-        string title = (inSeries ? item.SeriesTitle : item.Title) is { Length: > 0 } name ? name : AppText.Get("web.issues.target.untitled");
-        string? detail = inSeries ? Detail(item) : null;
+        return Subject(item.Type, item.Title, item.SeriesTitle, item.SeasonNumber, item.EpisodeNumber);
+    }
+
+    // The same subject, followed by the time shown in the player (web: formatIssuePosition).
+    internal static string PlaybackSubject(string kind, PlaybackMediaInfo media, long positionMs)
+    {
+        string? title = media.SeriesTitle is null ? media.Title : media.EpisodeTitle;
+        string subject = Subject(kind, title, media.SeriesTitle, media.SeasonNumber, media.EpisodeNumber);
+        return AppText.Get("web.issues.report.subjectAtPosition", ("subject", subject), ("position", DetailFacts.Clock(positionMs / 1000.0)));
+    }
+
+    private static string Subject(string kind, string? name, string? series, int? season, int? episode)
+    {
+        bool inSeries = kind is CatalogItemTypes.Season or CatalogItemTypes.Episode && !string.IsNullOrWhiteSpace(series);
+        string title = (inSeries ? series : name) is { Length: > 0 } text ? text : AppText.Get("web.issues.target.untitled");
+        string? detail = inSeries ? Detail(kind, name, season, episode) : null;
         return detail is null ? title : AppText.Get("web.issues.target.titleWithDetail", ("title", title), ("detail", detail));
     }
 
@@ -51,14 +65,14 @@ public static class ReportProblemText
             : label;
     }
 
-    private static string? Detail(CatalogItemDetail item)
+    private static string? Detail(string kind, string? title, int? season, int? episode)
     {
-        if (item.Type == CatalogItemTypes.Season)
+        if (kind == CatalogItemTypes.Season)
         {
-            return item.SeasonNumber is { } season ? AppText.Get("web.issues.target.season", ("season", season)) : null;
+            return season is { } number ? AppText.Get("web.issues.target.season", ("season", number)) : null;
         }
-        string? code = item.SeasonNumber is { } s && item.EpisodeNumber is { } e ? DetailText.EpisodeCode(s, e) : null;
-        string? episodeTitle = string.IsNullOrWhiteSpace(item.Title) ? null : item.Title;
+        string? code = season is { } s && episode is { } e ? DetailText.EpisodeCode(s, e) : null;
+        string? episodeTitle = string.IsNullOrWhiteSpace(title) ? null : title;
         return code is not null && episodeTitle is not null
             ? AppText.Get("web.issues.target.episodeWithTitle", ("code", code), ("title", episodeTitle))
             : code ?? episodeTitle;

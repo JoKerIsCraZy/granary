@@ -1293,10 +1293,44 @@
       "value": "視聴中"
     }
   ],
+  "upNext.pickAnother": [
+    {
+      "type": 0,
+      "value": "別の作品を選ぶ"
+    }
+  ],
+  "upNext.pickAnotherFailed": [
+    {
+      "type": 0,
+      "value": "別の作品を選べませんでした。"
+    }
+  ],
   "upNext.playNow": [
     {
       "type": 0,
       "value": "次のエピソードを再生"
+    }
+  ],
+  "upNext.shuffleContinueFailed": [
+    {
+      "type": 0,
+      "value": "シャッフルを続行できませんでした。"
+    }
+  ],
+  "upNext.shuffling": [
+    {
+      "type": 1,
+      "value": "scope"
+    },
+    {
+      "type": 0,
+      "value": "をシャッフル中"
+    }
+  ],
+  "upNext.stopShuffling": [
+    {
+      "type": 0,
+      "value": "シャッフルを停止"
     }
   ],
   "watchParty.button.imReady": [
@@ -1667,6 +1701,12 @@
     {
       "type": 0,
       "value": "アクティビティ"
+    }
+  ],
+  "web.admin.activity.reason.buffering.description": [
+    {
+      "type": 0,
+      "value": "このデバイスと接続で、今回または最近のセッション中にバッファリングが発生したため、サーバーが画質を下げました。"
     }
   ],
   "web.admin.activity.route.localServer": [
@@ -8444,6 +8484,12 @@
       "value": "件選択中"
     }
   ],
+  "web.catalog.page.shuffle": [
+    {
+      "type": 0,
+      "value": "シャッフル"
+    }
+  ],
   "web.catalog.page.titleCount": [
     {
       "type": 6,
@@ -10898,16 +10944,34 @@
       "value": "表示場所"
     }
   ],
+  "web.common.activity.method.direct.description": [
+    {
+      "type": 0,
+      "value": "元のファイルがそのまま配信されます。"
+    }
+  ],
   "web.common.activity.method.direct.label": [
     {
       "type": 0,
       "value": "ダイレクト再生"
     }
   ],
+  "web.common.activity.method.directStream.description": [
+    {
+      "type": 0,
+      "value": "映像は再エンコードせずにコピーされ、音声はトランスコードされます。"
+    }
+  ],
   "web.common.activity.method.directStream.label": [
     {
       "type": 0,
       "value": "ダイレクトストリーム"
+    }
+  ],
+  "web.common.activity.method.remux.description": [
+    {
+      "type": 0,
+      "value": "音声と映像は再エンコードせずにストリーミング用コンテナにコピーされます。"
     }
   ],
   "web.common.activity.method.remux.label": [
@@ -10920,6 +10984,12 @@
     {
       "type": 0,
       "value": "トランスコード"
+    }
+  ],
+  "web.common.activity.method.unknown.description": [
+    {
+      "type": 0,
+      "value": "サーバーから認識できる再生方法が報告されていません。"
     }
   ],
   "web.common.activity.method.unknown.label": [
@@ -11688,6 +11758,12 @@
     {
       "type": 0,
       "value": "から再開"
+    }
+  ],
+  "web.detail.actions.shuffle": [
+    {
+      "type": 0,
+      "value": "シャッフル"
     }
   ],
   "web.detail.actions.startFromFirstEpisode": [
@@ -12507,6 +12583,12 @@
     {
       "type": 1,
       "value": "season"
+    }
+  ],
+  "web.detail.seasons.seasonFallback": [
+    {
+      "type": 0,
+      "value": "シーズン"
     }
   ],
   "web.detail.seasons.specials": [
@@ -13438,6 +13520,12 @@
       "value": "文字以内で入力してください。"
     }
   ],
+  "web.issues.report.playbackIncluded": [
+    {
+      "type": 0,
+      "value": "再生の詳細情報（バージョンと再生位置）が含まれます。"
+    }
+  ],
   "web.issues.report.send": [
     {
       "type": 0,
@@ -13462,10 +13550,30 @@
       "value": "問題を報告しました"
     }
   ],
+  "web.issues.report.subjectAtPosition": [
+    {
+      "type": 1,
+      "value": "subject"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 1,
+      "value": "position"
+    }
+  ],
   "web.issues.report.title": [
     {
       "type": 0,
       "value": "問題を報告"
+    }
+  ],
+  "web.issues.report.titleIncluded": [
+    {
+      "type": 0,
+      "value": "このタイトルの詳細情報が含まれます。"
     }
   ],
   "web.issues.report.versionLabel": [
@@ -15941,6 +16049,20 @@
       "value": "一時停止の時間が長すぎたため、再生を停止しました。"
     }
   ],
+  "web.player.shuffle.scopeWithParent": [
+    {
+      "type": 1,
+      "value": "parent"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
   "web.player.skip.preview": [
     {
       "type": 0,
@@ -15999,6 +16121,12 @@
     {
       "type": 0,
       "value": "×"
+    }
+  ],
+  "web.player.subtitles.processingFailed": [
+    {
+      "type": 0,
+      "value": "字幕の処理に失敗しました"
     }
   ],
   "web.player.tracks.resetAudioFailed": [
@@ -16060,6 +16188,12 @@
     {
       "type": 0,
       "value": "を見終わりました"
+    }
+  ],
+  "web.player.upNext.headingShuffle": [
+    {
+      "type": 0,
+      "value": "次にランダム再生"
     }
   ],
   "web.player.upNext.noMoreEpisodes": [
@@ -21256,6 +21390,12 @@
       "value": "コードをコピー"
     }
   ],
+  "web.settings.webhooks.detail.copy": [
+    {
+      "type": 0,
+      "value": "コピー"
+    }
+  ],
   "web.shell.pageBack.goBack": [
     {
       "type": 0,
@@ -21498,6 +21638,12 @@
       "value": "ミリ秒"
     }
   ],
+  "web.subtitles.menu.generateWithAi": [
+    {
+      "type": 0,
+      "value": "AIで字幕を生成…"
+    }
+  ],
   "web.subtitles.menu.noMatch": [
     {
       "type": 0,
@@ -21590,6 +21736,75 @@
     {
       "type": 0,
       "value": "このサーバーでは字幕のタイミングを変更できません。"
+    }
+  ],
+  "web.subtitles.menu.translateWithAi": [
+    {
+      "type": 0,
+      "value": "AIで翻訳…"
+    }
+  ],
+  "web.subtitles.quotaWindow.day": [
+    {
+      "type": 6,
+      "value": "hours",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": "時間"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.subtitles.quotaWindow.month": [
+    {
+      "type": 6,
+      "value": "days",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": "日"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.subtitles.quotaWindow.week": [
+    {
+      "type": 6,
+      "value": "days",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": "日"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
     }
   ],
   "web.subtitles.search.downloadFailed": [
@@ -21924,6 +22139,274 @@
     {
       "type": 0,
       "value": "の字幕を同期中"
+    }
+  ],
+  "web.subtitles.translate.alreadyCreated": [
+    {
+      "type": 0,
+      "value": "この字幕はすでに作成済みのため、保存済みのトラックを選択しました。"
+    }
+  ],
+  "web.subtitles.translate.audioDefault": [
+    {
+      "type": 0,
+      "value": "デフォルト"
+    }
+  ],
+  "web.subtitles.translate.audioTrack": [
+    {
+      "type": 0,
+      "value": "音声トラック"
+    }
+  ],
+  "web.subtitles.translate.audioTrackNumber": [
+    {
+      "type": 0,
+      "value": "トラック"
+    },
+    {
+      "type": 1,
+      "value": "number"
+    }
+  ],
+  "web.subtitles.translate.duplicate": [
+    {
+      "type": 1,
+      "value": "label"
+    },
+    {
+      "type": 0,
+      "value": "（"
+    },
+    {
+      "type": 1,
+      "value": "count"
+    },
+    {
+      "type": 0,
+      "value": "）"
+    }
+  ],
+  "web.subtitles.translate.forced": [
+    {
+      "type": 0,
+      "value": "強制"
+    }
+  ],
+  "web.subtitles.translate.fromAudio": [
+    {
+      "type": 0,
+      "value": "音声から"
+    }
+  ],
+  "web.subtitles.translate.fromSubtitles": [
+    {
+      "type": 0,
+      "value": "字幕から"
+    }
+  ],
+  "web.subtitles.translate.generate": [
+    {
+      "type": 0,
+      "value": "生成"
+    }
+  ],
+  "web.subtitles.translate.generationFailed": [
+    {
+      "type": 0,
+      "value": "字幕の生成を開始できませんでした。"
+    }
+  ],
+  "web.subtitles.translate.invalidJob": [
+    {
+      "type": 0,
+      "value": "字幕処理から無効なジョブが返されました。"
+    }
+  ],
+  "web.subtitles.translate.noteAudio": [
+    {
+      "type": 0,
+      "value": "音声はサーバーで文字起こしされます。長いファイルは時間がかかります。完成したトラックは全員向けに保存されます。"
+    }
+  ],
+  "web.subtitles.translate.noteAudioTranslate": [
+    {
+      "type": 0,
+      "value": "音声はサーバーで文字起こしされ、言語が異なる場合は翻訳されます。長いファイルは時間がかかります。完成したトラックは全員向けに保存されます。"
+    }
+  ],
+  "web.subtitles.translate.quotaExhausted": [
+    {
+      "type": 6,
+      "value": "limit",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "過去"
+            },
+            {
+              "type": 1,
+              "value": "period"
+            },
+            {
+              "type": 0,
+              "value": "の文字起こし"
+            },
+            {
+              "type": 1,
+              "value": "limit_text"
+            },
+            {
+              "type": 0,
+              "value": "回をすべて使用しました。しばらくしてからもう一度お試しください。"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.subtitles.translate.quotaRemaining": [
+    {
+      "type": 6,
+      "value": "limit",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "過去"
+            },
+            {
+              "type": 1,
+              "value": "period"
+            },
+            {
+              "type": 0,
+              "value": "の文字起こしは残り"
+            },
+            {
+              "type": 1,
+              "value": "remaining"
+            },
+            {
+              "type": 0,
+              "value": "/"
+            },
+            {
+              "type": 1,
+              "value": "limit_text"
+            },
+            {
+              "type": 0,
+              "value": "回です。"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.subtitles.translate.sdh": [
+    {
+      "type": 0,
+      "value": "SDH"
+    }
+  ],
+  "web.subtitles.translate.source.downloaded": [
+    {
+      "type": 0,
+      "value": "ダウンロード済み"
+    }
+  ],
+  "web.subtitles.translate.source.embedded": [
+    {
+      "type": 0,
+      "value": "埋め込み"
+    }
+  ],
+  "web.subtitles.translate.source.external": [
+    {
+      "type": 0,
+      "value": "外部"
+    }
+  ],
+  "web.subtitles.translate.spokenLanguageOnly": [
+    {
+      "type": 0,
+      "value": "字幕は音声と同じ言語で作成されます。このサーバーではAI翻訳がオフになっています。"
+    }
+  ],
+  "web.subtitles.translate.starting": [
+    {
+      "type": 0,
+      "value": "開始中…"
+    }
+  ],
+  "web.subtitles.translate.subtitleLanguage": [
+    {
+      "type": 0,
+      "value": "字幕の言語"
+    }
+  ],
+  "web.subtitles.translate.titleGenerate": [
+    {
+      "type": 0,
+      "value": "AIで字幕を生成"
+    }
+  ],
+  "web.subtitles.translate.titleTranslate": [
+    {
+      "type": 0,
+      "value": "AIで字幕を翻訳"
+    }
+  ],
+  "web.subtitles.translate.trackNumbered": [
+    {
+      "type": 1,
+      "value": "label"
+    },
+    {
+      "type": 0,
+      "value": " · トラック"
+    },
+    {
+      "type": 1,
+      "value": "number"
+    }
+  ],
+  "web.subtitles.translate.translate": [
+    {
+      "type": 0,
+      "value": "翻訳"
+    }
+  ],
+  "web.subtitles.translate.translateFrom": [
+    {
+      "type": 0,
+      "value": "翻訳元"
+    }
+  ],
+  "web.subtitles.translate.translateTo": [
+    {
+      "type": 0,
+      "value": "翻訳先"
+    }
+  ],
+  "web.subtitles.translate.translationFailed": [
+    {
+      "type": 0,
+      "value": "翻訳を開始できませんでした。"
+    }
+  ],
+  "web.subtitles.translate.underway": [
+    {
+      "type": 0,
+      "value": "字幕のジョブを実行中です。準備ができるとトラックが表示されます。"
     }
   ],
   "web.subtitles.upload.detectFailed": [
