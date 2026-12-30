@@ -28,6 +28,8 @@ public sealed partial class PlayerPage
     /// </summary>
     internal event EventHandler? PadSeekReplaced;
 
+    private bool CanSeekByPad => HasTransport && !ShowsNextUpScreen && ViewModel.CanSeek;
+
     /// <summary>What a pad's reading means here right now.</summary>
     internal PadContext PadContext => new(
         PadMode.Player,
@@ -36,7 +38,7 @@ public sealed partial class PlayerPage
                 ? PadFocus.Controls
             : PadFocus.Picture,
         HasPrompt: HasPadPrompt,
-        CanSeek: HasTransport && ViewModel.CanSeek,
+        CanSeek: CanSeekByPad,
         ViewModel.SkipBackSeconds,
         ViewModel.SkipForwardSeconds,
         PositionSeconds: _padSeekOrigin ?? SeekBar.DisplayedSeconds,
@@ -145,6 +147,11 @@ public sealed partial class PlayerPage
         {
             return;
         }
+        ReplacePadSeek();
+    }
+
+    private void ReplacePadSeek()
+    {
         CancelPadSeek();
         PadSeekReplaced?.Invoke(this, EventArgs.Empty);
     }
@@ -241,7 +248,7 @@ public sealed partial class PlayerPage
     // A seek being made shows on the seek bar, as a drag does, from where the first step found the title.
     private void ShowPadSeek(double offset)
     {
-        if (!SeekBar.CanSeek)
+        if (!CanSeekByPad || !SeekBar.CanSeek)
         {
             return;
         }
@@ -254,9 +261,12 @@ public sealed partial class PlayerPage
     // The one seek, through the seek bar as its own keys seek.
     private void SendPadSeek(double offset)
     {
-        double origin = _padSeekOrigin ?? SeekBar.DisplayedSeconds;
+        if (_padSeekOrigin is not { } origin)
+        {
+            return;
+        }
         CancelPadSeek();
-        if (SeekBar.CanSeek)
+        if (CanSeekByPad && SeekBar.CanSeek)
         {
             KeepControlsUp();
             _isSendingPadSeek = true;
@@ -275,7 +285,7 @@ public sealed partial class PlayerPage
     // (or with the Chapters button hidden in Settings) a big step.
     private void JumpByPad(bool forward)
     {
-        if (!HasTransport || ShowsNextUpScreen || !SeekBar.CanSeek)
+        if (!CanSeekByPad || !SeekBar.CanSeek)
         {
             return;
         }

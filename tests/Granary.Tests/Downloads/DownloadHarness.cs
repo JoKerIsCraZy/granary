@@ -19,6 +19,10 @@ internal sealed class DownloadHarness : IAsyncDisposable
     public static readonly DownloadScope Scope7 = new("srv1", "1", "7");
     public static readonly DownloadScope Scope8 = new("srv1", "1", "8");
 
+    // The queue works on its own threads and flushes to the disk: beside the other tests a pass has taken over 5 seconds on
+    // CI. A wait ends as soon as what it waits for is there, so this limit only keeps a broken run from hanging.
+    private static readonly TimeSpan HangLimit = TimeSpan.FromSeconds(30);
+
     private readonly List<DownloadQueue> _queues = [];
 
     public DownloadHarness()
@@ -284,7 +288,7 @@ internal sealed class DownloadHarness : IAsyncDisposable
         long passes = queue.Passes;
         queue.Wake();
         await Until(() => queue.Passes > passes, "the queue looked again");
-        await queue.Parked.WaitAsync(TimeSpan.FromSeconds(5), Token);
+        await queue.Parked.WaitAsync(HangLimit, Token);
     }
 
     /// <summary>
@@ -296,13 +300,13 @@ internal sealed class DownloadHarness : IAsyncDisposable
         long passes = queue.Passes;
         queue.Wake();
         await Until(() => queue.Passes > passes, "the queue looked again");
-        await queue.Idle.WaitAsync(TimeSpan.FromSeconds(5), Token);
+        await queue.Idle.WaitAsync(HangLimit, Token);
     }
 
     /// <summary>Waits until <paramref name="condition"/> holds: the queue's work runs on its own threads.</summary>
     public static async Task Until(Func<bool> condition, string what)
     {
-        var deadline = DateTime.UtcNow + TimeSpan.FromSeconds(5);
+        var deadline = DateTime.UtcNow + HangLimit;
         while (!condition())
         {
             if (DateTime.UtcNow > deadline)

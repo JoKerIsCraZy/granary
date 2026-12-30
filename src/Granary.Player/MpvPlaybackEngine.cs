@@ -744,13 +744,18 @@ public sealed partial class MpvPlaybackEngine : IPlaybackEngine, ICompositionVid
         }
     }
 
-    private void OnFileEnded(int reason, int error)
+    private void OnFileEnded(int reason, int error, long entry)
     {
         if (Volatile.Read(ref _failingClosed) != 0 || FileBeforePlays)
         {
             // Granary stopped the file itself (FailClosed), which says how it ended once mpv runs again; or it is the file
             // before, while a new title waits for its turn: that title goes on.
             return;
+        }
+        if (IsOfFileBefore(entry))
+        {
+            // However it ended, the new load replaces it.
+            reason = LibMpv.EndFileStop;
         }
         if (reason is LibMpv.EndFileError or LibMpv.EndFileEof)
         {
