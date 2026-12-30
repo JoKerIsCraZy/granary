@@ -89,9 +89,11 @@ public sealed class TextLanguage
     /// </summary>
     public static TextLanguage Load(string tag, ILogger? logger = null, FormatLocale? formats = null)
     {
-        var english = TextCatalog.Embedded(AppLanguage.English);
         string language = AppLanguage.Match(tag) ?? AppLanguage.English;
-        var own = language == AppLanguage.English ? english : TextCatalog.Embedded(language);
+        // The first window waits for this: both catalogs are read at once, English beside the language's own.
+        var fallback = language == AppLanguage.English ? null : Task.Run(() => TextCatalog.Embedded(AppLanguage.English));
+        var own = TextCatalog.Embedded(language);
+        var english = fallback?.GetAwaiter().GetResult() ?? own;
         var loaded = new TextLanguage(own, english, logger, formats: formats);
         foreach (string problem in own.Problems.Concat(ReferenceEquals(own, english) ? [] : english.Problems))
         {

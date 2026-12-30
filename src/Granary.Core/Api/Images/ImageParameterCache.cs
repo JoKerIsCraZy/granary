@@ -24,6 +24,25 @@ public sealed class ImageParameterCache(ImagesApi images, ILogger<ImageParameter
         return sizes.For(capabilities);
     }
 
+    /// <summary>
+    /// Starts the read before a page asks: while the first page is still being made, the answer is already on its way. One
+    /// that fails is forgotten, so the page's own read tries again.
+    /// </summary>
+    public void Warm(ServerEntry server)
+    {
+        ArgumentNullException.ThrowIfNull(server);
+        _ = WarmAsync(server);
+    }
+
+    private async Task WarmAsync(ServerEntry server)
+    {
+        var read = _capabilities.GetOrAdd(server.Id, _ => ReadAsync(server));
+        if (await read.ConfigureAwait(false) is null)
+        {
+            _capabilities.TryRemove(new KeyValuePair<string, Task<ImageCapabilities?>>(server.Id, read));
+        }
+    }
+
     // Never faults, so a cached task is either a result or null (which is not kept).
     private async Task<ImageCapabilities?> ReadAsync(ServerEntry server)
     {

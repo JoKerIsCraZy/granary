@@ -540,6 +540,7 @@ public sealed class AuthenticationHandlerTests
 
         Assert.Equal(["/api/v2/profiles/9"], _pipeline.Server.Requests.Select(r => r.Path));
         Assert.False(Core.CoreServiceCollectionExtensions.CreateSocketsHandler().AllowAutoRedirect);
+        Assert.False(Core.CoreServiceCollectionExtensions.CreateApiHandler().AllowAutoRedirect);
     }
 
     [Fact]

@@ -15,6 +15,11 @@
     <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
     <!-- Unpackaged too: the MSIX tooling puts the app's resources (Granary.pri, the compiled .xbf) in a published copy. -->
     <EnableMsixTooling>true</EnableMsixTooling>
+    <!--
+      A published release carries machine code beside its IL (ReadyToRun), so a start does not wait for the JIT to compile
+      it (docs/release.md, "What a release contains"). Only publishing does it; a build stays as quick as it was.
+    -->
+    <PublishReadyToRun Condition="'$(Configuration)' == 'Release'">true</PublishReadyToRun>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <!-- Granary's own icon (Assets/Logo): the window and the taskbar take it too (MainWindow). -->

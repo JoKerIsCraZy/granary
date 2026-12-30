@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Net;
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Text.Json;
@@ -207,6 +208,8 @@ public sealed class SiloHttp(HttpClient http)
         string? ifNoneMatch, CancellationToken cancellationToken)
     {
         using var request = CreateAsProfile(HttpMethod.Get, server, path, profileId, accountId);
+        // A file can take hours: it gets a connection of its own, never the one the app's reads share.
+        request.Version = HttpVersion.Version11;
         request.Headers.Accept.Clear();
         request.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("*/*"));
         request.Headers.CacheControl = new CacheControlHeaderValue { NoStore = true };
@@ -447,9 +450,15 @@ public sealed class SiloHttp(HttpClient http)
 
     public static Uri BuildUri(Uri server, string path) => new(server.AbsoluteUri.TrimEnd('/') + "/" + path.TrimStart('/'));
 
+    // Over HTTP/2 where the server (or the proxy in front of it) speaks it, so that the many small reads of a page share one
+    // connection instead of each waiting for a new one; HTTP/1.1 otherwise.
     private static HttpRequestMessage Create(HttpMethod method, Uri server, string path, SiloAuth auth)
     {
-        var request = new HttpRequestMessage(method, BuildUri(server, path));
+        var request = new HttpRequestMessage(method, BuildUri(server, path))
+        {
+            Version = HttpVersion.Version20,
+            VersionPolicy = HttpVersionPolicy.RequestVersionOrLower,
+        };
         request.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
         request.SetAuth(auth);
         request.SetServer(server);

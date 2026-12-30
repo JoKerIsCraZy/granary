@@ -34,6 +34,15 @@ release's section is what its update says it changes (docs/release.md).
 
 - The player asks for settings, title details and playback capabilities in parallel when starting a stream.
 - Rapid arrow presses and repeated gamepad bumper jumps without chapters preview the destination and seek once.
+- Posters and backdrops show as soon as they are downloaded, before they are saved for the next start. A slow or busy
+  drive no longer holds them back.
+- Pages ask your server over one shared HTTP/2 connection where it, or the proxy in front of it, offers one. The
+  connection stays open while you read a page, so the next click needs no new one.
+- Home asks your server for its rows sooner after a start or a sign-in.
+- Granary starts faster, and pages open faster the first time: releases now come compiled for your PC instead of being
+  compiled while they run. The download is about 20 MB larger for it.
+- The player gets ready in the background once you have looked at a title for a second, so the first Play after a start
+  rarely makes the window pause.
 
 ### Fixed
 

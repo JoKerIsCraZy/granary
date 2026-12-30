@@ -6,7 +6,7 @@ using Granary.Tests.Fakes;
 
 namespace Granary.Tests.Artwork;
 
-public sealed class ArtworkLoaderTests : IDisposable
+public sealed class ArtworkLoaderTests : IAsyncDisposable
 {
     private static readonly Uri Poster = new("https://nas.example/api/v2/artwork/movies/949/poster/w342.ab12.webp?exp=1&sig=a");
     private static readonly Uri RenewedPoster = new("https://nas.example/api/v2/artwork/movies/949/poster/w342.ab12.webp?exp=2&sig=b");
@@ -21,11 +21,13 @@ public sealed class ArtworkLoaderTests : IDisposable
 
     private static CancellationToken Token => TestContext.Current.CancellationToken;
 
-    public void Dispose()
+    public async ValueTask DisposeAsync()
     {
         foreach (var loader in _loaders)
         {
             loader.Dispose();
+            // An image is written after it was handed out: none may still be on its way as the directory goes.
+            await loader.WhenStored;
         }
         if (Directory.Exists(_directory))
         {
@@ -86,12 +88,84 @@ public sealed class ArtworkLoaderTests : IDisposable
     [Fact]
     public async Task ImmutableImages_AreKeptOnDiskForTheNextStart()
     {
-        await Create().GetAsync(Poster, Token);
+        var loader = Create();
+        await loader.GetAsync(Poster, Token);
+        await loader.WhenStored;
 
         var again = await Create().GetAsync(RenewedPoster, Token);
 
         Assert.Equal(PosterBytes, Read(again));
         Assert.Equal(1, _server.Requests);
+    }
+
+    // A slow or busy disk (a hard disk, a virus scanner looking at each new file) must not hold back the picture.
+    [Fact]
+    public async Task AnImage_IsHandedOut_BeforeItIsOnDisk()
+    {
+        using var disk = new HeldDisk();
+        var loader = Create(diskTime: disk);
+
+        var shown = await loader.GetAsync(Poster, Token).WaitAsync(TimeSpan.FromSeconds(5), Token);
+
+        Assert.Equal(PosterBytes, Read(shown));
+        Assert.False(loader.WhenStored.IsCompleted);
+        disk.Release();
+        await loader.WhenStored;
+        Assert.Equal(PosterBytes, Read(await Create().GetAsync(Poster, Token)));
+        Assert.Equal(1, _server.Requests);
+    }
+
+    [Fact]
+    public async Task AnImageLeavingMemory_BeforeItIsOnDisk_IsReadFromThereInsteadOfDownloadedAgain()
+    {
+        using var disk = new HeldDisk();
+        // Room for one image at a time.
+        var loader = Create(new ArtworkLoaderOptions { MemoryCapacityBytes = ArtworkChunkPool.ChunkSize }, disk);
+        await loader.GetAsync(Poster, Token);
+        await loader.GetAsync(Still, Token);
+
+        var again = loader.GetAsync(Poster, Token);
+        disk.Release();
+
+        Assert.Equal(PosterBytes, Read(await again));
+        Assert.Equal(2, _server.Requests);
+    }
+
+    // An image that would not decode is forgotten while its file is still being written: the file must not bring it back.
+    [Fact]
+    public async Task Invalidate_ForgetsAnImageStillOnItsWayToTheDisk()
+    {
+        using var disk = new HeldDisk();
+        var loader = Create(diskTime: disk);
+        await loader.GetAsync(Poster, Token);
+
+        loader.Invalidate(Poster);
+        var again = loader.GetAsync(Poster, Token);
+        disk.Release();
+
+        Assert.NotNull(await again);
+        Assert.Equal(2, _server.Requests);
+    }
+
+    [Fact]
+    public async Task Prefetch_WaitsForTheDisk_BeforeItFetchesMore()
+    {
+        using var disk = new HeldDisk();
+        var loader = Create(new ArtworkLoaderOptions { PrefetchWorkers = 1 }, disk);
+        var answers = _server.Hold();
+
+        loader.Prefetch([Poster, Still], Token);
+        await AuthPipeline.Eventually(() => _server.Requests == 1);
+        // Joins the prefetch, which hands the image out while its file waits.
+        var shown = loader.GetAsync(Poster, Token);
+        answers.SetResult();
+        Assert.NotNull(await shown);
+        Assert.Equal(1, _server.Requests);
+
+        disk.Release();
+        await AuthPipeline.Eventually(() => _server.Requests == 2);
+        // Through before the test's folder goes.
+        Assert.NotNull(await loader.GetAsync(Still, Token));
     }
 
     [Fact]
@@ -274,7 +348,6 @@ public sealed class ArtworkLoaderTests : IDisposable
         loader.Prefetch([Poster], stale.Token);
         loader.Prefetch([Still], Token);
         await AuthPipeline.Eventually(() => _server.Requests == 1);
-        // Joins the prefetch, so it is stored before the test removes the cache directory.
         await loader.GetAsync(Still, Token);
 
         Assert.Equal(Still.AbsolutePath, Assert.Single(_server.Sent).RequestUri!.AbsolutePath);
@@ -283,7 +356,9 @@ public sealed class ArtworkLoaderTests : IDisposable
     [Fact]
     public async Task Prefetch_DoesNotDownloadImagesThatAreAlreadyStored()
     {
-        await Create().GetAsync(Poster, Token);
+        var before = Create();
+        await before.GetAsync(Poster, Token);
+        await before.WhenStored;
         var loader = Create(new ArtworkLoaderOptions { PrefetchWorkers = 1 });
 
         loader.Prefetch([Poster, Still], Token);
@@ -318,6 +393,7 @@ public sealed class ArtworkLoaderTests : IDisposable
 
         Assert.Equal(PosterBytes, Read(poster));
         Assert.NotSame(chunk, OnlyChunk(still));
+        await loader.WhenStored;
         poster!.Dispose();
         still!.Dispose();
         _server.Body = [9, 8, 7];
@@ -357,6 +433,7 @@ public sealed class ArtworkLoaderTests : IDisposable
         gate.SetResult();
         var one = await first;
         var two = await second;
+        await loader.WhenStored;
 
         loader.Invalidate(Poster);
         one!.Dispose();
@@ -377,6 +454,7 @@ public sealed class ArtworkLoaderTests : IDisposable
         {
             Assert.Equal(PosterBytes, Read(shown));
         }
+        await loader.WhenStored;
 
         loader.Invalidate(Poster);
 
@@ -390,11 +468,11 @@ public sealed class ArtworkLoaderTests : IDisposable
         return segment.Array!;
     }
 
-    private ArtworkLoader Create(ArtworkLoaderOptions? options = null)
+    private ArtworkLoader Create(ArtworkLoaderOptions? options = null, TimeProvider? diskTime = null)
     {
         var loader = new ArtworkLoader(
             new SingleClientFactory(_server),
-            new ArtworkDiskCache(_directory, 1024 * 1024, _logs.For<ArtworkDiskCache>(), _time),
+            new ArtworkDiskCache(_directory, 1024 * 1024, _logs.For<ArtworkDiskCache>(), diskTime ?? _time),
             _logs.For<ArtworkLoader>(),
             options,
             _time);
@@ -409,6 +487,26 @@ public sealed class ArtworkLoaderTests : IDisposable
         using var copy = new MemoryStream();
         stream.CopyTo(copy);
         return copy.ToArray();
+    }
+
+    /// <summary>A disk whose first write ends only once the test lets it: the cache dates a file by this clock, after writing it.</summary>
+    private sealed class HeldDisk : TimeProvider, IDisposable
+    {
+        private readonly ManualResetEventSlim _released = new();
+        private int _asked;
+
+        public void Release() => _released.Set();
+
+        public override DateTimeOffset GetUtcNow()
+        {
+            if (Interlocked.Increment(ref _asked) == 1)
+            {
+                _released.Wait(TimeSpan.FromSeconds(10));
+            }
+            return DateTimeOffset.UnixEpoch;
+        }
+
+        public void Dispose() => _released.Set();
     }
 
     private sealed class SingleClientFactory(HttpMessageHandler handler) : IHttpClientFactory
