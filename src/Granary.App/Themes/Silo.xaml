@@ -220,6 +220,22 @@
     <FontFamily x:Key="ContentControlThemeFontFamily">ms-appx:///Assets/Fonts/PlusJakartaSans-Regular.ttf#Plus Jakarta Sans</FontFamily>
     <FontFamily x:Key="XamlAutoFontFamily">ms-appx:///Assets/Fonts/PlusJakartaSans-Regular.ttf#Plus Jakarta Sans</FontFamily>
 
+    <!-- A field's text stands in the middle (controls:FieldText); WinUI's own padding is uneven. A style with a key says it again. -->
+    <Thickness x:Key="TextControlThemePadding">10,5,6,5</Thickness>
+    <Style TargetType="TextBox" BasedOn="{StaticResource DefaultTextBoxStyle}">
+        <Setter Property="controls:FieldText.IsCentered" Value="True" />
+    </Style>
+    <Style TargetType="PasswordBox" BasedOn="{StaticResource DefaultPasswordBoxStyle}">
+        <Setter Property="controls:FieldText.IsCentered" Value="True" />
+    </Style>
+    <Style TargetType="AutoSuggestBox" BasedOn="{StaticResource DefaultAutoSuggestBoxStyle}">
+        <Setter Property="controls:FieldText.IsCentered" Value="True" />
+    </Style>
+    <!-- WinUI has no key for its number box's style; what is not set here still comes from it. -->
+    <Style TargetType="NumberBox">
+        <Setter Property="controls:FieldText.IsCentered" Value="True" />
+    </Style>
+
     <CornerRadius x:Key="ControlCornerRadius">10</CornerRadius>
     <CornerRadius x:Key="OverlayCornerRadius">16</CornerRadius>
     <CornerRadius x:Key="SiloCardCornerRadius">16</CornerRadius>
@@ -799,13 +815,15 @@
     </DataTemplate>
     <Style x:Key="SiloAuthTextBoxStyle" TargetType="TextBox" BasedOn="{StaticResource DefaultTextBoxStyle}">
         <Setter Property="FontSize" Value="14" />
-        <Setter Property="Padding" Value="12,8,8,7" />
+        <Setter Property="Padding" Value="12,8,8,8" />
+        <Setter Property="controls:FieldText.IsCentered" Value="True" />
         <Setter Property="IsSpellCheckEnabled" Value="False" />
         <Setter Property="HeaderTemplate" Value="{StaticResource SiloAuthFieldHeaderTemplate}" />
     </Style>
     <Style x:Key="SiloAuthPasswordBoxStyle" TargetType="PasswordBox" BasedOn="{StaticResource DefaultPasswordBoxStyle}">
         <Setter Property="FontSize" Value="14" />
-        <Setter Property="Padding" Value="12,8,8,7" />
+        <Setter Property="Padding" Value="12,8,8,8" />
+        <Setter Property="controls:FieldText.IsCentered" Value="True" />
         <Setter Property="HeaderTemplate" Value="{StaticResource SiloAuthFieldHeaderTemplate}" />
     </Style>
     <!-- The web's form buttons: the width of the card, 36 px high, rounded 10 rather than pills. -->

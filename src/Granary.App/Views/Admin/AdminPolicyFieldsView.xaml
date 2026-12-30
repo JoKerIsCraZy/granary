@@ -124,7 +124,7 @@
                                       SelectedIndex="{x:Bind SelectedIndex, Mode=TwoWay}"
                                       PlaceholderText="{x:Bind t:AppText.Get('web.player.bitrateLimit.choosePlaceholder')}" AutomationProperties.Name="{x:Bind Label}" />
                             <Grid Grid.Column="1" Visibility="{x:Bind IsCustom, Mode=OneWay}">
-                                <TextBox Style="{StaticResource AdminTextBoxStyle}" Padding="12,7,56,6"
+                                <TextBox Style="{StaticResource AdminTextBoxStyle}" Padding="12,7,56,7"
                                          Text="{x:Bind CustomDraft, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" InputScope="Number"
                                          PlaceholderText="{x:Bind t:AppText.Get('web.player.bitrateLimit.customPlaceholder')}" AutomationProperties.Name="{x:Bind CustomName}" />
                                 <TextBlock Text="{x:Bind t:AppText.Get('web.player.bitrateLimit.unit')}" FontSize="14" Foreground="{StaticResource SiloMutedBrush}"

@@ -44,7 +44,7 @@ public sealed partial class SettingsPage
     public SettingsSearchViewModel Search { get; }
 
     /// <summary>The box's room on the right: for the clear button while it shows, else for a longer hint, as on the web.</summary>
-    public Thickness SearchPadding(bool hasQuery) => new(36, 11, hasQuery ? 44 : 12, 0);
+    public Thickness SearchPadding(bool hasQuery) => new(36, 11, hasQuery ? 44 : 12, 11);
 
     private void SetUpSearch()
     {
