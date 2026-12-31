@@ -2343,6 +2343,12 @@
       }
     }
   ],
+  "web.admin.common.diagnosticsSection.countNotLoaded": [
+    {
+      "type": 0,
+      "value": "件数は未読み込み"
+    }
+  ],
   "web.admin.common.downloadAccess.conversionOff": [
     {
       "type": 0,
@@ -8801,6 +8807,686 @@
       "value": "トラッカー非対応"
     }
   ],
+  "web.admin.logs.app.empty": [
+    {
+      "type": 0,
+      "value": "現在のフィルターに一致するアプリケーションログはありません。"
+    }
+  ],
+  "web.admin.logs.app.loadError": [
+    {
+      "type": 0,
+      "value": "アプリケーションログを読み込めませんでした。"
+    }
+  ],
+  "web.admin.logs.audit.actor": [
+    {
+      "type": 0,
+      "value": "#"
+    },
+    {
+      "type": 1,
+      "value": "user"
+    }
+  ],
+  "web.admin.logs.audit.change": [
+    {
+      "type": 8,
+      "value": "name",
+      "children": [
+        {
+          "type": 1,
+          "value": "field"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": "："
+    },
+    {
+      "type": 1,
+      "value": "summary"
+    }
+  ],
+  "web.admin.logs.audit.empty": [
+    {
+      "type": 0,
+      "value": "現在のフィルターに一致する監査ログはありません。"
+    }
+  ],
+  "web.admin.logs.audit.httpRequest": [
+    {
+      "type": 0,
+      "value": "HTTPリクエスト"
+    }
+  ],
+  "web.admin.logs.audit.impersonatedActor": [
+    {
+      "type": 0,
+      "value": "#"
+    },
+    {
+      "type": 1,
+      "value": "impersonator"
+    },
+    {
+      "type": 0,
+      "value": "（#"
+    },
+    {
+      "type": 1,
+      "value": "user"
+    },
+    {
+      "type": 0,
+      "value": "として）"
+    }
+  ],
+  "web.admin.logs.audit.loadError": [
+    {
+      "type": 0,
+      "value": "監査ログを読み込めませんでした。"
+    }
+  ],
+  "web.admin.logs.audit.target": [
+    {
+      "type": 1,
+      "value": "type"
+    },
+    {
+      "type": 0,
+      "value": " #"
+    },
+    {
+      "type": 1,
+      "value": "id"
+    }
+  ],
+  "web.admin.logs.audit.targetApiKey": [
+    {
+      "type": 0,
+      "value": "APIキー"
+    }
+  ],
+  "web.admin.logs.auditValue.absent": [
+    {
+      "type": 0,
+      "value": "なし"
+    }
+  ],
+  "web.admin.logs.auditValue.allAssignable": [
+    {
+      "type": 0,
+      "value": "割り当て可能なすべて"
+    }
+  ],
+  "web.admin.logs.auditValue.allLibraries": [
+    {
+      "type": 0,
+      "value": "すべてのライブラリ"
+    }
+  ],
+  "web.admin.logs.auditValue.changed": [
+    {
+      "type": 0,
+      "value": "変更済み"
+    }
+  ],
+  "web.admin.logs.auditValue.fullAccess": [
+    {
+      "type": 0,
+      "value": "フルアクセス"
+    }
+  ],
+  "web.admin.logs.auditValue.inherit": [
+    {
+      "type": 0,
+      "value": "継承"
+    }
+  ],
+  "web.admin.logs.auditValue.none": [
+    {
+      "type": 0,
+      "value": "空"
+    }
+  ],
+  "web.admin.logs.auditValue.pinCleared": [
+    {
+      "type": 0,
+      "value": "クリア済み"
+    }
+  ],
+  "web.admin.logs.auditValue.pinNotSet": [
+    {
+      "type": 0,
+      "value": "未設定"
+    }
+  ],
+  "web.admin.logs.auditValue.pinSet": [
+    {
+      "type": 0,
+      "value": "設定済み"
+    }
+  ],
+  "web.admin.logs.auditValue.transition": [
+    {
+      "type": 1,
+      "value": "before"
+    },
+    {
+      "type": 0,
+      "value": " → "
+    },
+    {
+      "type": 1,
+      "value": "after"
+    }
+  ],
+  "web.admin.logs.auditValue.unset": [
+    {
+      "type": 0,
+      "value": "値なし"
+    }
+  ],
+  "web.admin.logs.columns.actionChanges": [
+    {
+      "type": 0,
+      "value": "操作／変更"
+    }
+  ],
+  "web.admin.logs.columns.actor": [
+    {
+      "type": 0,
+      "value": "実行者"
+    }
+  ],
+  "web.admin.logs.columns.client": [
+    {
+      "type": 0,
+      "value": "クライアント"
+    }
+  ],
+  "web.admin.logs.columns.component": [
+    {
+      "type": 0,
+      "value": "コンポーネント"
+    }
+  ],
+  "web.admin.logs.columns.duration": [
+    {
+      "type": 0,
+      "value": "所要時間"
+    }
+  ],
+  "web.admin.logs.columns.level": [
+    {
+      "type": 0,
+      "value": "レベル"
+    }
+  ],
+  "web.admin.logs.columns.message": [
+    {
+      "type": 0,
+      "value": "メッセージ"
+    }
+  ],
+  "web.admin.logs.columns.method": [
+    {
+      "type": 0,
+      "value": "メソッド"
+    }
+  ],
+  "web.admin.logs.columns.path": [
+    {
+      "type": 0,
+      "value": "パス"
+    }
+  ],
+  "web.admin.logs.columns.playback": [
+    {
+      "type": 0,
+      "value": "再生"
+    }
+  ],
+  "web.admin.logs.columns.request": [
+    {
+      "type": 0,
+      "value": "リクエスト"
+    }
+  ],
+  "web.admin.logs.columns.session": [
+    {
+      "type": 0,
+      "value": "セッション"
+    }
+  ],
+  "web.admin.logs.columns.status": [
+    {
+      "type": 0,
+      "value": "ステータス"
+    }
+  ],
+  "web.admin.logs.columns.target": [
+    {
+      "type": 0,
+      "value": "対象"
+    }
+  ],
+  "web.admin.logs.columns.time": [
+    {
+      "type": 0,
+      "value": "時刻"
+    }
+  ],
+  "web.admin.logs.connection.connecting": [
+    {
+      "type": 0,
+      "value": "接続中…"
+    }
+  ],
+  "web.admin.logs.connection.disconnected": [
+    {
+      "type": 0,
+      "value": "切断"
+    }
+  ],
+  "web.admin.logs.connection.live": [
+    {
+      "type": 0,
+      "value": "ライブ"
+    }
+  ],
+  "web.admin.logs.detail.attributes": [
+    {
+      "type": 0,
+      "value": "属性"
+    }
+  ],
+  "web.admin.logs.detail.clientIp": [
+    {
+      "type": 0,
+      "value": "クライアントIP"
+    }
+  ],
+  "web.admin.logs.detail.duration": [
+    {
+      "type": 0,
+      "value": "所要時間"
+    }
+  ],
+  "web.admin.logs.detail.method": [
+    {
+      "type": 0,
+      "value": "メソッド"
+    }
+  ],
+  "web.admin.logs.detail.node": [
+    {
+      "type": 0,
+      "value": "ノード"
+    }
+  ],
+  "web.admin.logs.detail.path": [
+    {
+      "type": 0,
+      "value": "パス"
+    }
+  ],
+  "web.admin.logs.detail.playbackSession": [
+    {
+      "type": 0,
+      "value": "再生セッション"
+    }
+  ],
+  "web.admin.logs.detail.requestId": [
+    {
+      "type": 0,
+      "value": "リクエストID"
+    }
+  ],
+  "web.admin.logs.detail.sessionId": [
+    {
+      "type": 0,
+      "value": "セッションID"
+    }
+  ],
+  "web.admin.logs.detail.status": [
+    {
+      "type": 0,
+      "value": "ステータス"
+    }
+  ],
+  "web.admin.logs.detail.userId": [
+    {
+      "type": 0,
+      "value": "ユーザーID"
+    }
+  ],
+  "web.admin.logs.detail.viewPlaybackSessionLogs": [
+    {
+      "type": 0,
+      "value": "関連する再生セッションのログを表示"
+    }
+  ],
+  "web.admin.logs.durationMs": [
+    {
+      "type": 1,
+      "value": "value"
+    },
+    {
+      "type": 0,
+      "value": "ミリ秒"
+    }
+  ],
+  "web.admin.logs.ffmpeg.filter": [
+    {
+      "type": 0,
+      "value": "FFmpegで絞り込む"
+    }
+  ],
+  "web.admin.logs.ffmpeg.open": [
+    {
+      "type": 0,
+      "value": "FFmpegのログを開く"
+    }
+  ],
+  "web.admin.logs.ffmpeg.showingOnly": [
+    {
+      "type": 0,
+      "value": "FFmpegのみ表示中"
+    }
+  ],
+  "web.admin.logs.filters.allComponents": [
+    {
+      "type": 0,
+      "value": "すべてのコンポーネント"
+    }
+  ],
+  "web.admin.logs.filters.allLevels": [
+    {
+      "type": 0,
+      "value": "すべてのレベル"
+    }
+  ],
+  "web.admin.logs.filters.auditAction": [
+    {
+      "type": 0,
+      "value": "監査の操作"
+    }
+  ],
+  "web.admin.logs.filters.auditActionPlaceholder": [
+    {
+      "type": 0,
+      "value": "操作（例：user.updated）"
+    }
+  ],
+  "web.admin.logs.filters.auditActor": [
+    {
+      "type": 0,
+      "value": "監査の実行者アカウント"
+    }
+  ],
+  "web.admin.logs.filters.auditActorPlaceholder": [
+    {
+      "type": 0,
+      "value": "実行者のアカウントID"
+    }
+  ],
+  "web.admin.logs.filters.auditTargetId": [
+    {
+      "type": 0,
+      "value": "監査の対象ID"
+    }
+  ],
+  "web.admin.logs.filters.auditTargetIdPlaceholder": [
+    {
+      "type": 0,
+      "value": "対象ID"
+    }
+  ],
+  "web.admin.logs.filters.auditTargetType": [
+    {
+      "type": 0,
+      "value": "監査の対象タイプ"
+    }
+  ],
+  "web.admin.logs.filters.auditTargetTypePlaceholder": [
+    {
+      "type": 0,
+      "value": "対象タイプ（例：user）"
+    }
+  ],
+  "web.admin.logs.filters.clientIp": [
+    {
+      "type": 0,
+      "value": "クライアントIP"
+    }
+  ],
+  "web.admin.logs.filters.component": [
+    {
+      "type": 0,
+      "value": "コンポーネント"
+    }
+  ],
+  "web.admin.logs.filters.level": [
+    {
+      "type": 0,
+      "value": "レベル"
+    }
+  ],
+  "web.admin.logs.filters.messageContains": [
+    {
+      "type": 0,
+      "value": "メッセージに含む…"
+    }
+  ],
+  "web.admin.logs.filters.method": [
+    {
+      "type": 0,
+      "value": "メソッド"
+    }
+  ],
+  "web.admin.logs.filters.playbackSessionChip": [
+    {
+      "type": 0,
+      "value": "再生セッション"
+    },
+    {
+      "type": 1,
+      "value": "id"
+    }
+  ],
+  "web.admin.logs.filters.playbackSessionId": [
+    {
+      "type": 0,
+      "value": "再生セッションID"
+    }
+  ],
+  "web.admin.logs.filters.requestId": [
+    {
+      "type": 0,
+      "value": "リクエストID"
+    }
+  ],
+  "web.admin.logs.history.browse": [
+    {
+      "type": 0,
+      "value": "ログ履歴を参照"
+    }
+  ],
+  "web.admin.logs.history.loadError": [
+    {
+      "type": 0,
+      "value": "ログ履歴を読み込めませんでした。"
+    }
+  ],
+  "web.admin.logs.history.newer": [
+    {
+      "type": 0,
+      "value": "新しい順へ"
+    }
+  ],
+  "web.admin.logs.history.older": [
+    {
+      "type": 0,
+      "value": "古い順へ"
+    }
+  ],
+  "web.admin.logs.history.page": [
+    {
+      "type": 1,
+      "value": "page"
+    },
+    {
+      "type": 0,
+      "value": "ページ"
+    }
+  ],
+  "web.admin.logs.history.retry": [
+    {
+      "type": 0,
+      "value": "ログ履歴を再試行"
+    }
+  ],
+  "web.admin.logs.history.returnToLive": [
+    {
+      "type": 0,
+      "value": "ライブログに戻る"
+    }
+  ],
+  "web.admin.logs.level.debug": [
+    {
+      "type": 0,
+      "value": "debug"
+    }
+  ],
+  "web.admin.logs.level.error": [
+    {
+      "type": 0,
+      "value": "error"
+    }
+  ],
+  "web.admin.logs.level.info": [
+    {
+      "type": 0,
+      "value": "info"
+    }
+  ],
+  "web.admin.logs.level.warn": [
+    {
+      "type": 0,
+      "value": "warn"
+    }
+  ],
+  "web.admin.logs.loading": [
+    {
+      "type": 0,
+      "value": "ログを読み込み中…"
+    }
+  ],
+  "web.admin.logs.page.historicalResults": [
+    {
+      "type": 0,
+      "value": "過去の結果"
+    }
+  ],
+  "web.admin.logs.page.reconnect": [
+    {
+      "type": 0,
+      "value": "再接続"
+    }
+  ],
+  "web.admin.logs.page.streamLabel": [
+    {
+      "type": 0,
+      "value": "ストリーム"
+    }
+  ],
+  "web.admin.logs.page.subtitle": [
+    {
+      "type": 0,
+      "value": "管理画面から離れずに、アプリケーションログとリクエストの監査証跡を検索できます。"
+    }
+  ],
+  "web.admin.logs.page.title": [
+    {
+      "type": 0,
+      "value": "ログ"
+    }
+  ],
+  "web.admin.logs.stream.disconnected": [
+    {
+      "type": 0,
+      "value": "ログストリームが切断されました。"
+    }
+  ],
+  "web.admin.logs.stream.openFailed": [
+    {
+      "type": 0,
+      "value": "ログストリームを開けませんでした。"
+    }
+  ],
+  "web.admin.logs.stream.selectProfile": [
+    {
+      "type": 0,
+      "value": "ログをストリーミングするには、管理者プロフィールを選択してください。"
+    }
+  ],
+  "web.admin.logs.summary.applicationLogs": [
+    {
+      "type": 0,
+      "value": "アプリケーションログ"
+    }
+  ],
+  "web.admin.logs.summary.auditLogs": [
+    {
+      "type": 0,
+      "value": "監査ログ"
+    }
+  ],
+  "web.admin.logs.summary.ffmpegLogs": [
+    {
+      "type": 0,
+      "value": "FFmpegログ"
+    }
+  ],
+  "web.admin.logs.summary.firstSeen": [
+    {
+      "type": 0,
+      "value": "初回記録"
+    }
+  ],
+  "web.admin.logs.summary.lastSeen": [
+    {
+      "type": 0,
+      "value": "最終記録"
+    }
+  ],
+  "web.admin.logs.summary.nodesSeen": [
+    {
+      "type": 0,
+      "value": "記録したノード"
+    }
+  ],
+  "web.admin.logs.summary.playbackSession": [
+    {
+      "type": 0,
+      "value": "再生セッション"
+    }
+  ],
+  "web.admin.logs.tabs.application": [
+    {
+      "type": 0,
+      "value": "アプリケーション"
+    }
+  ],
+  "web.admin.logs.tabs.audit": [
+    {
+      "type": 0,
+      "value": "監査"
+    }
+  ],
   "web.admin.requests.action.approve": [
     {
       "type": 0,
@@ -10761,6 +11447,12 @@
     {
       "type": 0,
       "value": "問題報告"
+    }
+  ],
+  "web.admin.shell.nav.page.logs.label": [
+    {
+      "type": 0,
+      "value": "ログ"
     }
   ],
   "web.admin.shell.nav.page.requests.label": [

@@ -289,6 +289,8 @@ public static class CoreServiceCollectionExtensions
         services.AddTransient<AdminDashboardViewModel>();
         services.AddTransient<AdminActivityViewModel>();
         services.AddTransient<AdminInsightsViewModel>();
+        services.AddTransient<AdminLogsApi>();
+        services.AddTransient<AdminLogsViewModel>();
         services.AddTransient<InsightReportsViewModel>();
         services.AddTransient<AdminUsersViewModel>();
         services.AddTransient<AdminNewUserViewModel>();

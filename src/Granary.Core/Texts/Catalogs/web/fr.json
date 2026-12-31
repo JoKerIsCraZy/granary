@@ -2455,6 +2455,12 @@
       }
     }
   ],
+  "web.admin.common.diagnosticsSection.countNotLoaded": [
+    {
+      "type": 0,
+      "value": "Nombre non chargé"
+    }
+  ],
   "web.admin.common.downloadAccess.conversionOff": [
     {
       "type": 0,
@@ -10273,6 +10279,686 @@
       "value": "Non pris en charge par l’outil de suivi"
     }
   ],
+  "web.admin.logs.app.empty": [
+    {
+      "type": 0,
+      "value": "Aucun journal d’application ne correspond aux filtres actuels."
+    }
+  ],
+  "web.admin.logs.app.loadError": [
+    {
+      "type": 0,
+      "value": "Impossible de charger les journaux d’application."
+    }
+  ],
+  "web.admin.logs.audit.actor": [
+    {
+      "type": 0,
+      "value": "#"
+    },
+    {
+      "type": 1,
+      "value": "user"
+    }
+  ],
+  "web.admin.logs.audit.change": [
+    {
+      "type": 8,
+      "value": "name",
+      "children": [
+        {
+          "type": 1,
+          "value": "field"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": " : "
+    },
+    {
+      "type": 1,
+      "value": "summary"
+    }
+  ],
+  "web.admin.logs.audit.empty": [
+    {
+      "type": 0,
+      "value": "Aucun journal d’audit ne correspond aux filtres actuels."
+    }
+  ],
+  "web.admin.logs.audit.httpRequest": [
+    {
+      "type": 0,
+      "value": "Demande HTTP"
+    }
+  ],
+  "web.admin.logs.audit.impersonatedActor": [
+    {
+      "type": 0,
+      "value": "#"
+    },
+    {
+      "type": 1,
+      "value": "impersonator"
+    },
+    {
+      "type": 0,
+      "value": " (en tant que #"
+    },
+    {
+      "type": 1,
+      "value": "user"
+    },
+    {
+      "type": 0,
+      "value": ")"
+    }
+  ],
+  "web.admin.logs.audit.loadError": [
+    {
+      "type": 0,
+      "value": "Impossible de charger les journaux d’audit."
+    }
+  ],
+  "web.admin.logs.audit.target": [
+    {
+      "type": 1,
+      "value": "type"
+    },
+    {
+      "type": 0,
+      "value": " #"
+    },
+    {
+      "type": 1,
+      "value": "id"
+    }
+  ],
+  "web.admin.logs.audit.targetApiKey": [
+    {
+      "type": 0,
+      "value": "Clé d’API"
+    }
+  ],
+  "web.admin.logs.auditValue.absent": [
+    {
+      "type": 0,
+      "value": "absent"
+    }
+  ],
+  "web.admin.logs.auditValue.allAssignable": [
+    {
+      "type": 0,
+      "value": "toutes les autorisations attribuables"
+    }
+  ],
+  "web.admin.logs.auditValue.allLibraries": [
+    {
+      "type": 0,
+      "value": "toutes les bibliothèques"
+    }
+  ],
+  "web.admin.logs.auditValue.changed": [
+    {
+      "type": 0,
+      "value": "modifié"
+    }
+  ],
+  "web.admin.logs.auditValue.fullAccess": [
+    {
+      "type": 0,
+      "value": "accès complet"
+    }
+  ],
+  "web.admin.logs.auditValue.inherit": [
+    {
+      "type": 0,
+      "value": "hériter"
+    }
+  ],
+  "web.admin.logs.auditValue.none": [
+    {
+      "type": 0,
+      "value": "aucun"
+    }
+  ],
+  "web.admin.logs.auditValue.pinCleared": [
+    {
+      "type": 0,
+      "value": "effacé"
+    }
+  ],
+  "web.admin.logs.auditValue.pinNotSet": [
+    {
+      "type": 0,
+      "value": "non défini"
+    }
+  ],
+  "web.admin.logs.auditValue.pinSet": [
+    {
+      "type": 0,
+      "value": "défini"
+    }
+  ],
+  "web.admin.logs.auditValue.transition": [
+    {
+      "type": 1,
+      "value": "before"
+    },
+    {
+      "type": 0,
+      "value": " → "
+    },
+    {
+      "type": 1,
+      "value": "after"
+    }
+  ],
+  "web.admin.logs.auditValue.unset": [
+    {
+      "type": 0,
+      "value": "non défini"
+    }
+  ],
+  "web.admin.logs.columns.actionChanges": [
+    {
+      "type": 0,
+      "value": "Action / modifications"
+    }
+  ],
+  "web.admin.logs.columns.actor": [
+    {
+      "type": 0,
+      "value": "Auteur"
+    }
+  ],
+  "web.admin.logs.columns.client": [
+    {
+      "type": 0,
+      "value": "Client"
+    }
+  ],
+  "web.admin.logs.columns.component": [
+    {
+      "type": 0,
+      "value": "Composant"
+    }
+  ],
+  "web.admin.logs.columns.duration": [
+    {
+      "type": 0,
+      "value": "Durée"
+    }
+  ],
+  "web.admin.logs.columns.level": [
+    {
+      "type": 0,
+      "value": "Niveau"
+    }
+  ],
+  "web.admin.logs.columns.message": [
+    {
+      "type": 0,
+      "value": "Message"
+    }
+  ],
+  "web.admin.logs.columns.method": [
+    {
+      "type": 0,
+      "value": "Méthode"
+    }
+  ],
+  "web.admin.logs.columns.path": [
+    {
+      "type": 0,
+      "value": "Chemin"
+    }
+  ],
+  "web.admin.logs.columns.playback": [
+    {
+      "type": 0,
+      "value": "Lecture"
+    }
+  ],
+  "web.admin.logs.columns.request": [
+    {
+      "type": 0,
+      "value": "Demande"
+    }
+  ],
+  "web.admin.logs.columns.session": [
+    {
+      "type": 0,
+      "value": "Session"
+    }
+  ],
+  "web.admin.logs.columns.status": [
+    {
+      "type": 0,
+      "value": "Statut"
+    }
+  ],
+  "web.admin.logs.columns.target": [
+    {
+      "type": 0,
+      "value": "Cible"
+    }
+  ],
+  "web.admin.logs.columns.time": [
+    {
+      "type": 0,
+      "value": "Heure"
+    }
+  ],
+  "web.admin.logs.connection.connecting": [
+    {
+      "type": 0,
+      "value": "Connexion…"
+    }
+  ],
+  "web.admin.logs.connection.disconnected": [
+    {
+      "type": 0,
+      "value": "Déconnecté"
+    }
+  ],
+  "web.admin.logs.connection.live": [
+    {
+      "type": 0,
+      "value": "En direct"
+    }
+  ],
+  "web.admin.logs.detail.attributes": [
+    {
+      "type": 0,
+      "value": "Attributs"
+    }
+  ],
+  "web.admin.logs.detail.clientIp": [
+    {
+      "type": 0,
+      "value": "IP du client"
+    }
+  ],
+  "web.admin.logs.detail.duration": [
+    {
+      "type": 0,
+      "value": "Durée"
+    }
+  ],
+  "web.admin.logs.detail.method": [
+    {
+      "type": 0,
+      "value": "Méthode"
+    }
+  ],
+  "web.admin.logs.detail.node": [
+    {
+      "type": 0,
+      "value": "Nœud"
+    }
+  ],
+  "web.admin.logs.detail.path": [
+    {
+      "type": 0,
+      "value": "Chemin"
+    }
+  ],
+  "web.admin.logs.detail.playbackSession": [
+    {
+      "type": 0,
+      "value": "Session de lecture"
+    }
+  ],
+  "web.admin.logs.detail.requestId": [
+    {
+      "type": 0,
+      "value": "ID de la demande"
+    }
+  ],
+  "web.admin.logs.detail.sessionId": [
+    {
+      "type": 0,
+      "value": "ID de session"
+    }
+  ],
+  "web.admin.logs.detail.status": [
+    {
+      "type": 0,
+      "value": "Statut"
+    }
+  ],
+  "web.admin.logs.detail.userId": [
+    {
+      "type": 0,
+      "value": "ID d’utilisateur"
+    }
+  ],
+  "web.admin.logs.detail.viewPlaybackSessionLogs": [
+    {
+      "type": 0,
+      "value": "Afficher les journaux de la session de lecture associée"
+    }
+  ],
+  "web.admin.logs.durationMs": [
+    {
+      "type": 1,
+      "value": "value"
+    },
+    {
+      "type": 0,
+      "value": " ms"
+    }
+  ],
+  "web.admin.logs.ffmpeg.filter": [
+    {
+      "type": 0,
+      "value": "Filtrer FFmpeg"
+    }
+  ],
+  "web.admin.logs.ffmpeg.open": [
+    {
+      "type": 0,
+      "value": "Ouvrir les journaux FFmpeg"
+    }
+  ],
+  "web.admin.logs.ffmpeg.showingOnly": [
+    {
+      "type": 0,
+      "value": "FFmpeg uniquement"
+    }
+  ],
+  "web.admin.logs.filters.allComponents": [
+    {
+      "type": 0,
+      "value": "Tous les composants"
+    }
+  ],
+  "web.admin.logs.filters.allLevels": [
+    {
+      "type": 0,
+      "value": "Tous les niveaux"
+    }
+  ],
+  "web.admin.logs.filters.auditAction": [
+    {
+      "type": 0,
+      "value": "Action d’audit"
+    }
+  ],
+  "web.admin.logs.filters.auditActionPlaceholder": [
+    {
+      "type": 0,
+      "value": "Action, p. ex. user.updated"
+    }
+  ],
+  "web.admin.logs.filters.auditActor": [
+    {
+      "type": 0,
+      "value": "Compte auteur de l’audit"
+    }
+  ],
+  "web.admin.logs.filters.auditActorPlaceholder": [
+    {
+      "type": 0,
+      "value": "ID du compte auteur"
+    }
+  ],
+  "web.admin.logs.filters.auditTargetId": [
+    {
+      "type": 0,
+      "value": "ID de la cible d’audit"
+    }
+  ],
+  "web.admin.logs.filters.auditTargetIdPlaceholder": [
+    {
+      "type": 0,
+      "value": "ID de la cible"
+    }
+  ],
+  "web.admin.logs.filters.auditTargetType": [
+    {
+      "type": 0,
+      "value": "Type de cible d’audit"
+    }
+  ],
+  "web.admin.logs.filters.auditTargetTypePlaceholder": [
+    {
+      "type": 0,
+      "value": "Type de cible, p. ex. user"
+    }
+  ],
+  "web.admin.logs.filters.clientIp": [
+    {
+      "type": 0,
+      "value": "IP du client"
+    }
+  ],
+  "web.admin.logs.filters.component": [
+    {
+      "type": 0,
+      "value": "Composant"
+    }
+  ],
+  "web.admin.logs.filters.level": [
+    {
+      "type": 0,
+      "value": "Niveau"
+    }
+  ],
+  "web.admin.logs.filters.messageContains": [
+    {
+      "type": 0,
+      "value": "Le message contient…"
+    }
+  ],
+  "web.admin.logs.filters.method": [
+    {
+      "type": 0,
+      "value": "Méthode"
+    }
+  ],
+  "web.admin.logs.filters.playbackSessionChip": [
+    {
+      "type": 0,
+      "value": "Session de lecture "
+    },
+    {
+      "type": 1,
+      "value": "id"
+    }
+  ],
+  "web.admin.logs.filters.playbackSessionId": [
+    {
+      "type": 0,
+      "value": "ID de session de lecture"
+    }
+  ],
+  "web.admin.logs.filters.requestId": [
+    {
+      "type": 0,
+      "value": "ID de la demande"
+    }
+  ],
+  "web.admin.logs.history.browse": [
+    {
+      "type": 0,
+      "value": "Parcourir l’historique des journaux"
+    }
+  ],
+  "web.admin.logs.history.loadError": [
+    {
+      "type": 0,
+      "value": "Impossible de charger l’historique des journaux."
+    }
+  ],
+  "web.admin.logs.history.newer": [
+    {
+      "type": 0,
+      "value": "Plus récents"
+    }
+  ],
+  "web.admin.logs.history.older": [
+    {
+      "type": 0,
+      "value": "Plus anciens"
+    }
+  ],
+  "web.admin.logs.history.page": [
+    {
+      "type": 0,
+      "value": "Page "
+    },
+    {
+      "type": 1,
+      "value": "page"
+    }
+  ],
+  "web.admin.logs.history.retry": [
+    {
+      "type": 0,
+      "value": "Recharger l’historique des journaux"
+    }
+  ],
+  "web.admin.logs.history.returnToLive": [
+    {
+      "type": 0,
+      "value": "Revenir aux journaux en direct"
+    }
+  ],
+  "web.admin.logs.level.debug": [
+    {
+      "type": 0,
+      "value": "débogage"
+    }
+  ],
+  "web.admin.logs.level.error": [
+    {
+      "type": 0,
+      "value": "erreur"
+    }
+  ],
+  "web.admin.logs.level.info": [
+    {
+      "type": 0,
+      "value": "info"
+    }
+  ],
+  "web.admin.logs.level.warn": [
+    {
+      "type": 0,
+      "value": "avertissement"
+    }
+  ],
+  "web.admin.logs.loading": [
+    {
+      "type": 0,
+      "value": "Chargement des journaux…"
+    }
+  ],
+  "web.admin.logs.page.historicalResults": [
+    {
+      "type": 0,
+      "value": "Résultats historiques"
+    }
+  ],
+  "web.admin.logs.page.reconnect": [
+    {
+      "type": 0,
+      "value": "Se reconnecter"
+    }
+  ],
+  "web.admin.logs.page.streamLabel": [
+    {
+      "type": 0,
+      "value": "Flux"
+    }
+  ],
+  "web.admin.logs.page.subtitle": [
+    {
+      "type": 0,
+      "value": "Recherchez dans les journaux d’application et les pistes d’audit des demandes sans quitter l’interface d’administration."
+    }
+  ],
+  "web.admin.logs.page.title": [
+    {
+      "type": 0,
+      "value": "Journaux"
+    }
+  ],
+  "web.admin.logs.stream.disconnected": [
+    {
+      "type": 0,
+      "value": "Flux des journaux déconnecté."
+    }
+  ],
+  "web.admin.logs.stream.openFailed": [
+    {
+      "type": 0,
+      "value": "Impossible d’ouvrir le flux des journaux."
+    }
+  ],
+  "web.admin.logs.stream.selectProfile": [
+    {
+      "type": 0,
+      "value": "Sélectionnez un profil administrateur pour suivre les journaux en direct."
+    }
+  ],
+  "web.admin.logs.summary.applicationLogs": [
+    {
+      "type": 0,
+      "value": "Journaux d’application"
+    }
+  ],
+  "web.admin.logs.summary.auditLogs": [
+    {
+      "type": 0,
+      "value": "Journaux d’audit"
+    }
+  ],
+  "web.admin.logs.summary.ffmpegLogs": [
+    {
+      "type": 0,
+      "value": "Journaux FFmpeg"
+    }
+  ],
+  "web.admin.logs.summary.firstSeen": [
+    {
+      "type": 0,
+      "value": "Première occurrence"
+    }
+  ],
+  "web.admin.logs.summary.lastSeen": [
+    {
+      "type": 0,
+      "value": "Dernière occurrence"
+    }
+  ],
+  "web.admin.logs.summary.nodesSeen": [
+    {
+      "type": 0,
+      "value": "Nœuds observés"
+    }
+  ],
+  "web.admin.logs.summary.playbackSession": [
+    {
+      "type": 0,
+      "value": "Session de lecture"
+    }
+  ],
+  "web.admin.logs.tabs.application": [
+    {
+      "type": 0,
+      "value": "Application"
+    }
+  ],
+  "web.admin.logs.tabs.audit": [
+    {
+      "type": 0,
+      "value": "Audit"
+    }
+  ],
   "web.admin.requests.action.approve": [
     {
       "type": 0,
@@ -12237,6 +12923,12 @@
     {
       "type": 0,
       "value": "Signalements"
+    }
+  ],
+  "web.admin.shell.nav.page.logs.label": [
+    {
+      "type": 0,
+      "value": "Journaux"
     }
   ],
   "web.admin.shell.nav.page.requests.label": [

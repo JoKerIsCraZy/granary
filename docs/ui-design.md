@@ -2077,6 +2077,10 @@ commands on Activity, decide requests, handle issues and manage accounts, invita
   the web's. "No active streams" or "No streams match your filters" when nothing shows. The page's subtitle stays
   "2 active streams across 1 node": the web's summary line after it (video transcodes, the bandwidth out, remote and
   paused streams) is not taken yet.
+- **Logs** follows Silo's `AdminLogs.tsx`. The stream indicator sits beside the title, above a shared playback
+  filter, a session summary and the Application and Audit tabs. Each has its own filters and table. As the window
+  narrows, some columns move into the end sheet where all fields and the full message remain selectable.
+  Browse history pauses the stream. A filter or tab change returns to live results.
 - **Insights** follows the web's `pages/admin-insights/AdminInsights.tsx`. The title, subtitle, History, Reset and Refresh
   sit above the underlined tabs, which start a second line in a narrow window. Activity opens first. Up to eight streams default to
   cards, larger groups to a table. An explicit layout choice sticks on this device. Both layouts show the connection

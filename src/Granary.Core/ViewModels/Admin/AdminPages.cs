@@ -10,6 +10,8 @@ public static class AdminPages
 
     public const string Insights = "insights";
 
+    public const string Logs = "logs";
+
     /// <summary>The media request queue and its decisions.</summary>
     public const string Requests = "requests";
 
