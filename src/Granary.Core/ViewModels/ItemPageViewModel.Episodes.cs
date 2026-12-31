@@ -169,9 +169,14 @@ public sealed partial class ItemPageViewModel
 
     /// <summary>The target's button and "Next up": the episode to play, in view under a series, in the hero under an episode.</summary>
     [RelayCommand]
-    private void ShowTarget()
+    private void ShowTarget() => ShowTarget(TargetId);
+
+    /// <summary>Whether an episode is in the hero, or on its way there: the episode to play then takes its place.</summary>
+    internal bool TargetTakesHero => SelectedId is not null;
+
+    internal void ShowTarget(string? id)
     {
-        if (TargetId is not { } id || SeriesNavigation.RowOf(Rows, id) is not { } row)
+        if (id is null || SeriesNavigation.RowOf(Rows, id) is not { } row)
         {
             return;
         }
@@ -234,7 +239,7 @@ public sealed partial class ItemPageViewModel
     }
 
     /// <summary>The picker for a long season: its ranges, and a search in its episodes.</summary>
-    public EpisodePickerViewModel CreatePicker() => new(this, Rows, Entries, Range, HasTarget ? TargetCode : null);
+    public EpisodePickerViewModel CreatePicker() => new(this, Rows, Entries, Range, HasTarget ? TargetId : null, TargetCode);
 
     /// <summary>The episode in the hero, in the place of the one shown; the hero keeps the last title until it is read.</summary>
     internal void OpenEpisode(string id)

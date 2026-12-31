@@ -450,6 +450,17 @@ public sealed partial class StartPartyTests : IAsyncDisposable
     }
 
     [Fact]
+    public async Task ASeasonWithoutANumber_IsNotTheSpecials()
+    {
+        _page.Season().Get(ItemDetailFixture.ItemPath(ItemDetailPayloads.Season3Id), ItemDetailFixture.Ok(
+            ItemDetailPayloads.Season.Replace("\"season_number\": 3", "\"season_number\": null", StringComparison.Ordinal)));
+
+        var sheet = await OpenAsync(ItemDetailPayloads.Season3Id);
+
+        Assert.Equal("Staffel 3", sheet.Caption);
+    }
+
+    [Fact]
     public async Task ChoosingAnotherEpisode_ListsThoseWithAFile_AndPutsUpThePick()
     {
         _page.Series().Get(ItemDetailFixture.ItemPath(ItemDetailPayloads.EpisodeId), ItemDetailFixture.Ok(ItemDetailPayloads.Episode))

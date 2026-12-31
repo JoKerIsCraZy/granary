@@ -257,7 +257,7 @@ public sealed partial class EpisodesSection : UserControl
         opener.Focus(byKeyboard ? FocusState.Keyboard : FocusState.Programmatic);
         if (picked.OpensEpisode)
         {
-            Pick(byKeyboard, picked.Run);
+            Pick(picked.ByKeyboard, picked.Run);
         }
         else
         {
