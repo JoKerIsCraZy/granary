@@ -37803,12 +37803,6 @@
       "value": "Qualité"
     }
   ],
-  "web.player.quality.version": [
-    {
-      "type": 0,
-      "value": "Version"
-    }
-  ],
   "web.player.quality.versionPlaying": [
     {
       "type": 0,

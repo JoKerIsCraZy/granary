@@ -33,7 +33,6 @@ release's section is what its update says it changes (docs/release.md).
   reorder or hide them, change the hero and choose how Next Up works. Export a layout or preview one before importing it.
 - **Issues** lets you follow problems you reported, reply to an administrator, mark a fix or reopen a report.
   Administrators can search the queue, reply to one reporter or everyone and resolve or dismiss an issue.
-- **Show Next Up** in Settings → Playback can be turned off. An episode then plays to its end and the player closes.
 - **Live** in the sidebar shows what the channels of your Silo server's Live TV have on now, as cards, as shelves by collection
   or as a list. Search by channel or program, filter by program type, collection or group, mark favorites and hide
   collections you don't need. Details tells you about the program and what comes next. Times can follow your PC or a
@@ -41,6 +40,8 @@ release's section is what its update says it changes (docs/release.md).
 - **Watch a channel** by clicking it, whether it is a live stream or made of your library's titles. Pause live TV or go back
   in it as far as your server keeps it, and return with **LIVE**. Page Up and Page Down, or your remote's channel keys, change
   the channel. The Live page offers the channel you watched last. Channels leave your history and Continue Watching alone.
+- **Show Next Up** in Settings → Playback can be turned off. An episode then plays to its end, and the player closes
+  unless a shuffle goes on.
 
 ### Changed
 
@@ -62,6 +63,9 @@ release's section is what its update says it changes (docs/release.md).
   compiled while they run. The download is about 20 MB larger for it.
 - The player gets ready in the background once you have looked at a title for a second, so the first Play after a start
   rarely makes the window pause.
+- **Playing Next** opens when Show Next Up says: 10 seconds to 2 minutes before an episode's end, or only at the end. The
+  small Up Next card at the credits is gone, as on Silo's web app. So is the setting "start next at preview", which no Silo
+  app follows any more.
 - **The player's controls** look like Silo's new web player: larger buttons in groups, the title and times on the left, and
   labels beside Audio, Subtitles, Chapters and quality in a wide window. Exit sits beside Minimize, top left. Fill screen,
   Playback info, Edit markers, Mini view and Report an issue moved into a **More** menu. In a narrow window the volume,
@@ -70,9 +74,6 @@ release's section is what its update says it changes (docs/release.md).
   Intro, recap, credits and preview have Silo's new colours.
 - **The player's menus** are wider and easier to read. Playback speed is a row of buttons, and subtitle and audio delay sit
   on one line. The mouse wheel over the volume changes it.
-- **Playing Next** opens when Show Next Up says: 10 seconds to 2 minutes before an episode's end, or only at the end. The
-  small Up Next card at the credits is gone, as on Silo's web app. So is the setting "start next at preview", which no Silo
-  app follows any more.
 
 ### Fixed
 

@@ -44950,12 +44950,6 @@
       "value": "الجودة"
     }
   ],
-  "web.player.quality.version": [
-    {
-      "type": 0,
-      "value": "الإصدار"
-    }
-  ],
   "web.player.quality.versionPlaying": [
     {
       "type": 0,

@@ -37789,12 +37789,6 @@
       "value": "Calidad"
     }
   ],
-  "web.player.quality.version": [
-    {
-      "type": 0,
-      "value": "Versión"
-    }
-  ],
   "web.player.quality.versionPlaying": [
     {
       "type": 0,

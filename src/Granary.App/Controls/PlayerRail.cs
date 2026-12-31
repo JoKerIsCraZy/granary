@@ -8,9 +8,10 @@ namespace Granary.App.Controls;
 /// <summary>
 /// The buttons at the right of the player's bar, as the web's rail: side by side, with a hairline where one group ends and
 /// the next begins (<see cref="SectionProperty"/>: the volume; the tracks; the settings), whatever order the profile gave
-/// them. Buttons that do not show take no room and make no group.
+/// them. Buttons that do not show take no room and make no group. Public: markup can set an attached property of a public type
+/// only.
 /// </summary>
-internal sealed partial class PlayerRail : Panel
+public sealed partial class PlayerRail : Panel
 {
     /// <summary>The group a button belongs to.</summary>
     public static readonly DependencyProperty SectionProperty =

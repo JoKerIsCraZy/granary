@@ -21,20 +21,20 @@
                     Visibility="{x:Bind ShowsStar(IsCovered, Watch.HasFavorite), Mode=OneWay}"
                     AutomationProperties.Name="{x:Bind Watch.FavoriteLabel, Mode=OneWay}" ToolTipService.ToolTip="{x:Bind Watch.FavoriteLabel, Mode=OneWay}">
                 <Grid>
-                    <PathIcon Width="22" Height="22" Data="{x:Bind controls:HudIcons.Draw('Star', 22)}" Visibility="{x:Bind Not(Watch.IsFavorite), Mode=OneWay}" />
-                    <PathIcon Width="22" Height="22" Data="{x:Bind controls:HudIcons.Draw('StarFilled', 22)}" Foreground="{StaticResource SiloWarningBrush}"
+                    <controls:HudIcon Shape="Star" Size="22" Visibility="{x:Bind Not(Watch.IsFavorite), Mode=OneWay}" />
+                    <controls:HudIcon Shape="StarFilled" Size="22" Foreground="{StaticResource SiloWarningBrush}"
                               Visibility="{x:Bind Watch.IsFavorite, Mode=OneWay}" />
                 </Grid>
             </Button>
             <Button x:Name="DownButton" Style="{StaticResource SiloHudIconButtonStyle}" Click="OnDownClick"
                     AutomationProperties.Name="{x:Bind t:AppText.Get('web.tv.player.channelDown')}" AutomationProperties.AcceleratorKey="PageDown"
                     ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.tv.player.channelDown')}">
-                <PathIcon Width="22" Height="22" Data="{x:Bind controls:HudIcons.Draw('ChevronDown', 22)}" Opacity="{x:Bind Dimmed(Watch.CanGoDown), Mode=OneWay}" />
+                <controls:HudIcon Shape="ChevronDown" Size="22" Opacity="{x:Bind Dimmed(Watch.CanGoDown), Mode=OneWay}" />
             </Button>
             <Button x:Name="UpButton" Style="{StaticResource SiloHudIconButtonStyle}" Click="OnUpClick"
                     AutomationProperties.Name="{x:Bind t:AppText.Get('web.tv.player.channelUp')}" AutomationProperties.AcceleratorKey="PageUp"
                     ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.tv.player.channelUp')}">
-                <PathIcon Width="22" Height="22" Data="{x:Bind controls:HudIcons.Draw('ChevronUp', 22)}" Opacity="{x:Bind Dimmed(Watch.CanGoUp), Mode=OneWay}" />
+                <controls:HudIcon Shape="ChevronUp" Size="22" Opacity="{x:Bind Dimmed(Watch.CanGoUp), Mode=OneWay}" />
             </Button>
         </StackPanel>
     </Border>

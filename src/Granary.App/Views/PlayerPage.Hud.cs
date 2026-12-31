@@ -4,7 +4,6 @@ using Granary.Core.Texts;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Controls.Primitives;
-using Microsoft.UI.Xaml.Media;
 using Windows.Foundation;
 
 namespace Granary.App.Views;
@@ -228,14 +227,14 @@ public sealed partial class PlayerPage
 
     public double PlayPauseSize(bool isLive) => isLive ? 22 : 26;
 
-    public Geometry PlayPauseIcon(bool isPaused, bool isLive) => HudIcons.Draw(isPaused ? "Play" : "Pause", PlayPauseSize(isLive));
+    public string PlayPauseIcon(bool isPaused) => isPaused ? "Play" : "Pause";
 
     // The play triangle's weight sits left of its box; one pixel to the right it looks centred in the disc.
     public Thickness PlayPauseIconMargin(bool isPaused, bool isLive) => isPaused && !isLive ? new(2, 0, 0, 0) : new(0);
 
-    public Geometry SubtitleIcon(bool isOn) => HudIcons.Draw(isOn ? "Captions" : "CaptionsOff", 22);
+    public string SubtitleIcon(bool isOn) => isOn ? "Captions" : "CaptionsOff";
 
-    public Geometry FullScreenIcon(bool isFullScreen) => HudIcons.Draw(isFullScreen ? "ExitFullScreen" : "FullScreen", 22);
+    public string FullScreenIcon(bool isFullScreen) => isFullScreen ? "ExitFullScreen" : "FullScreen";
 
     // The times beside the seek bar in the compact layout.
     public string ElapsedText(double position, double duration) => PlayerTime.Format(position, duration);

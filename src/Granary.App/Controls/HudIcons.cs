@@ -5,8 +5,8 @@ namespace Granary.App.Controls;
 
 /// <summary>
 /// The icons of Silo's web player: Lucide's (THIRD_PARTY_NOTICES.md), each stroke turned into its filled outline on Lucide's
-/// 24 by 24 box, at the weight the web draws it. A <c>PathIcon</c> takes one with <see cref="Draw"/> and colours it with its
-/// foreground.
+/// 24 by 24 box, at the weight the web draws it. Markup takes one as a <see cref="HudIcon"/>, code with <see cref="Draw"/> for
+/// a <c>PathIcon</c>, which colours it with its foreground.
 /// </summary>
 internal static class HudIcons
 {
