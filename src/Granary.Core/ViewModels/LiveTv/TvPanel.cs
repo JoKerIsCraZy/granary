@@ -36,7 +36,7 @@ public sealed record TvPanel(TvChannel Channel, TvSlot? Slot, DateTimeOffset Sta
     {
         var next = cell.Kind == GuideCellKind.Unlisted ? [] : row.Cells.Where(after => after.Start >= cell.End && after.Kind is GuideCellKind.Program or GuideCellKind.Block)
             .Take(MostUpNext).Select(after => new TvPanelNext(after.Start, SlotOf(after), after.Block?.ProgramCount)).ToList();
-        return new TvPanel(row.Channel, SlotOf(cell), cell.Times.From, cell.Times.To, cell.Holds(now), next, cell.Block?.ProgramCount, IsUnlisted: cell.Kind == GuideCellKind.Unlisted);
+        return new TvPanel(row.Channel, SlotOf(cell), cell.Times.From, cell.Times.To, cell.Times.Holds(now), next, cell.Block?.ProgramCount, IsUnlisted: cell.Kind == GuideCellKind.Unlisted);
     }
 
     /// <summary>

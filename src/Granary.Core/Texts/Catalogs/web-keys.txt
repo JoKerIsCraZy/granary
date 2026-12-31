@@ -4856,6 +4856,7 @@ web.home.rows.kinds.similarUsersLiked
 web.home.rows.kinds.tasteMatch
 web.home.rows.kinds.trendingDiscover
 web.home.rows.kinds.trendingOnServer
+web.home.rows.kinds.tvOnNow
 web.home.rows.kinds.unknown
 web.home.rows.kinds.watchlist
 web.home.rows.line.heroBanner

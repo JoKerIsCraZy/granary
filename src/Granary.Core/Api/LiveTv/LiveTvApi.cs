@@ -35,6 +35,10 @@ public sealed class LiveTvApi(SiloHttp http)
     public Task<TvCapabilities> GetCapabilitiesAsync(Uri server, CancellationToken cancellationToken = default) =>
         http.GetAsync(server, "api/v2/tv/capabilities", SiloAuth.Profile, LiveTvJsonContext.Default.TvCapabilities, cancellationToken);
 
+    /// <summary>The profile's On Now rows on Home, in their order; only where the capabilities name <c>home_rows</c>.</summary>
+    public Task<TvHomeRowList> ListHomeRowsAsync(Uri server, CancellationToken cancellationToken = default) =>
+        http.GetAsync(server, "api/v2/tv/home-rows", SiloAuth.Profile, LiveTvJsonContext.Default.TvHomeRowList, cancellationToken);
+
     /// <summary>What the channels of <paramref name="filter"/> show now, from the <paramref name="offset"/>th on.</summary>
     /// <param name="images">The widths the pictures are drawn at.</param>
     public Task<TvOnNowPage> ListOnNowAsync(Uri server, TvFilter filter, int offset, int limit, ImageParameters images,
@@ -60,6 +64,7 @@ public sealed class LiveTvApi(SiloHttp http)
         ArgumentOutOfRangeException.ThrowIfNegative(place.Offset);
         CheckLimit(limit, MaxOnNowPage);
         string query = Filtered(filter)
+            .AddFlag("uncollected", filter.Uncollected)
             .Add("around", place.Around)
             .Add("from_number", place.FromNumber)
             .Add("offset", place.Offset > 0 ? place.Offset : null)

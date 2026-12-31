@@ -370,7 +370,8 @@ public sealed partial class LiveChannelPlayback : IServerPlayback
     {
         _edge.Reset();
         _goingTo = null;
-        _following = true;
+        // A paused picture stays paused, and so does not follow live.
+        _following = !_paused;
         Load(0);
     }
 

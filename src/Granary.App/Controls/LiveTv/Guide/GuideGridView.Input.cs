@@ -29,17 +29,28 @@ public sealed partial class GuideGridView
     private GuideRowHead? _named;
 
     /// <summary>An arrow key or a game controller's stick, while the focus is in the grid; false when it has nowhere to go there.</summary>
-    internal bool MoveFocus(FocusNavigationDirection way) => IsOnPart() && Rows is { } grid && way switch
+    internal bool MoveFocus(FocusNavigationDirection way) => IsOnPart() && way switch
     {
-        FocusNavigationDirection.Left => grid.Press(GuideKey.Left),
-        FocusNavigationDirection.Right => grid.Press(GuideKey.Right),
-        FocusNavigationDirection.Up => grid.Press(GuideKey.Up),
-        FocusNavigationDirection.Down => grid.Press(GuideKey.Down),
+        FocusNavigationDirection.Left => Press(GuideKey.Left),
+        FocusNavigationDirection.Right => Press(GuideKey.Right),
+        FocusNavigationDirection.Up => Press(GuideKey.Up),
+        FocusNavigationDirection.Down => Press(GuideKey.Down),
         _ => false,
     };
 
     /// <summary>A screenful of channels up or down, for a game controller's triggers.</summary>
-    internal bool Page(bool isDown) => IsOnPart() && Rows?.Press(isDown ? GuideKey.PageDown : GuideKey.PageUp) == true;
+    internal void Page(bool isDown)
+    {
+        if (IsOnPart())
+        {
+            Press(isDown ? GuideKey.PageDown : GuideKey.PageUp);
+        }
+        else if (Rows is { } grid)
+        {
+            // On the handle of the channels' column, which is in no row: only the guide moves.
+            ScrollBy(0, isDown ? grid.RowsHeight : -grid.RowsHeight);
+        }
+    }
 
     /// <summary>Moves the guide by this much, for a game controller's stick.</summary>
     internal void ScrollBy(double x, double y)
@@ -60,11 +71,18 @@ public sealed partial class GuideGridView
 
     private bool IsOnPart() => _focused is not null;
 
+    // What is left of a turn of the wheel would take the view away from where the key goes.
+    private bool Press(GuideKey key)
+    {
+        StopMotion();
+        return Rows?.Press(key) == true;
+    }
+
     // The arrows come through the window (MainWindow.Remote.cs), which sees them first.
     private void OnPreviewKeyDown(object sender, KeyRoutedEventArgs e)
     {
         Guide?.Hover.Pressed();
-        if (!IsOnPart() || HasModifier() || Rows is not { } grid)
+        if (!IsOnPart() || HasModifier())
         {
             return;
         }
@@ -88,7 +106,7 @@ public sealed partial class GuideGridView
         {
             // A key held down moves on; it does not watch or turn a star over and over.
             bool isRepeat = pressed is GuideKey.Enter or GuideKey.Space && e.KeyStatus.WasKeyDown;
-            e.Handled = isRepeat || grid.Press(pressed);
+            e.Handled = isRepeat || Press(pressed);
         }
     }
 
@@ -218,7 +236,7 @@ public sealed partial class GuideGridView
     {
         Guide?.Hover.Pressed();
         var point = e.GetCurrentPoint(this);
-        if (_press is not null || !point.Properties.IsLeftButtonPressed || point.Position.X < 0 || IsOnHandle(e.OriginalSource))
+        if (_pull is { IsPulling: true } || !point.Properties.IsLeftButtonPressed || point.Position.X < 0 || IsOnHandle(e.OriginalSource))
         {
             return;
         }
@@ -236,6 +254,12 @@ public sealed partial class GuideGridView
         }
         var point = e.GetCurrentPoint(this);
         bool wasPulling = pull.IsPulling;
+        if (!wasPulling && !point.Properties.IsLeftButtonPressed)
+        {
+            // Let go outside the guide, which does not hear of it.
+            (_press, _pull) = (null, null);
+            return;
+        }
         var way = pull.Move(new GuidePoint(point.Position.X, point.Position.Y), TimeOf(point));
         if (!pull.IsPulling)
         {

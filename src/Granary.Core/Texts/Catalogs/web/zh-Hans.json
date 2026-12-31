@@ -37070,6 +37070,12 @@
       "value": "此服务器上的热门"
     }
   ],
+  "web.home.rows.kinds.tvOnNow": [
+    {
+      "type": 0,
+      "value": "正在播出"
+    }
+  ],
   "web.home.rows.kinds.unknown": [
     {
       "type": 0,

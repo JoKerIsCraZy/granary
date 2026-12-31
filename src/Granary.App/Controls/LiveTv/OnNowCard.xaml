@@ -88,7 +88,7 @@
             </Grid>
             <Button x:Name="DetailsButton" Grid.Column="2" Style="{StaticResource SiloTvButtonStyle}" MinHeight="32" Padding="10,0" FontSize="12"
                     Background="#FF232328" IsTabStop="False" VerticalAlignment="Center" Command="{x:Bind Card.ShowDetailsCommand, Mode=OneWay}"
-                    Visibility="{x:Bind Card.Text.HasProgram, Mode=OneWay}" AutomationProperties.Name="{x:Bind Card.DetailsLabel, Mode=OneWay}">
+                    Visibility="{x:Bind Card.OffersDetails, Mode=OneWay}" AutomationProperties.Name="{x:Bind Card.DetailsLabel, Mode=OneWay}">
                 <Grid ColumnSpacing="6">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto" />

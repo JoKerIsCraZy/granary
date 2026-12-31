@@ -58,6 +58,8 @@ public sealed class GuideViewModelTests : IDisposable, IOnNowHost
         return Task.CompletedTask;
     }
 
+    bool IOnNowHost.HasDetails => true;
+
     void IOnNowHost.ShowDetails(OnNowCardViewModel card) => throw new NotSupportedException();
 
     void IOnNowHost.ShowInGuide(string channelId, DateTimeOffset at)
@@ -503,6 +505,31 @@ public sealed class GuideViewModelTests : IDisposable, IOnNowHost
         Guide.Hover.Pressed();
         Guide.Hover.Over(cell);
         _harness.Clock.Advance(GuideHoverViewModel.SettleAfter);
+        Assert.Null(Guide.Hover.Card);
+    }
+
+    [Fact]
+    public async Task AProgramThatLeavesTheSchedule_TakesItsCardAlong()
+    {
+        await OpenAsync();
+        await RestAsync();
+        // What is around the view is read too, before the schedule changes.
+        _harness.Clock.Advance(GuideSheet.Idle);
+        await SettleAsync();
+        Guide.Hover.Over(new GuideSelection("c1", Guide.Grid.RowAt(1)!.CellAt(Now)!.Key));
+        _harness.Clock.Advance(GuideHoverViewModel.OpenAfter);
+        Assert.NotNull(Guide.Hover.Card);
+        _source.Instead.Enqueue(() =>
+        {
+            var page = _source.Page(new GuideSpan(Hour(17), Hour(23)), 0, 50);
+            return page with { Items = [.. page.Items.Select(row => row.Channel.Id == "c1" ? row with { Cells = [FakeGuide.Program("c1", page.Start, page.End, "evening")] } : row)] };
+        });
+
+        Guide.Invalidate();
+        _harness.Clock.Advance(GuideSheet.StaleGap);
+        await SettleAsync();
+        Guide.Tick();
+
         Assert.Null(Guide.Hover.Card);
     }
 

@@ -101,6 +101,26 @@ public sealed class LiveChannelPlaybackTests
     }
 
     [Fact]
+    public async Task APausedPictureWhosePlaylistCannotBeRead_GoesOnWhereItStands()
+    {
+        var live = await StartAsync(windowStart: Tv.Start.AddMinutes(-20));
+        PlayFor(10);
+        live.Pause();
+        _playlist = null;
+        live.GoBehind(200);
+        Assert.Equal((2, 0), (Engine.Loaded.Count, Engine.Loaded[1].LiveSegmentsFromEnd));
+        Play(at: 0.2, loaded: 6);
+        Pass(120, loadedAhead: 126);
+
+        live.Resume();
+        PlayFor(5, loadedAhead: 126);
+
+        Assert.False(live.Timeline.IsAtLive);
+        Assert.InRange(live.Timeline.Behind, 110, 125);
+        Assert.Equal((2, 0, 1.0), (Engine.Loaded.Count, Engine.Seeks.Count, Engine.Speed));
+    }
+
+    [Fact]
     public async Task AChannelWithoutRewind_GoesOnAtLiveAfterAPause_AndSaysSo()
     {
         var live = await StartAsync(window: 0);

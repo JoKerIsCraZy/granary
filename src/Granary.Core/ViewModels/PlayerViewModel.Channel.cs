@@ -107,10 +107,14 @@ public sealed partial class PlayerViewModel
     // The window and Windows' media controls name the channel and what is on it, as the web's tab does.
     private void NameChannel()
     {
-        if (Channel is { } channel && _playback is { } playback)
+        if (Channel is not { } channel)
         {
-            Title = channel.PlayerTitle;
-            Subtitle = "";
+            return;
+        }
+        Title = channel.PlayerTitle;
+        Subtitle = "";
+        if (_playback is { } playback)
+        {
             MediaInfo = new PlaybackMediaInfo(channel.Hud.HasProgram ? channel.Hud.Heading : Title, channel.Look?.Label ?? "", playback.MediaInfo.Artwork);
         }
     }

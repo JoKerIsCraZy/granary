@@ -2086,6 +2086,11 @@ Live TV answers 404.
   "hidden" }], "lineup_revision", "uncollected_count" }`. `GET /api/v2/tv/groups?limit=1000[&cursor=]` → `{ "items":
   [{ "name", "channel_count" }], "page", … }`: a source's own names for sets of its channels, which can be thousands.
 - `GET /api/v2/tv/programs/{id}` → the program with `description` and `credits [{ "role", "name" }]`, which no list carries.
+- `GET /api/v2/tv/home-rows` → `{ "items": [{ "id", "title"?, "source", "collection_id"?, "group"?, "item_limit", "after"?,
+  … }] }`: the profile's On Now rows on Home, asked for only where the capability has `home_rows`. `source` is `favorites`,
+  `collection` or `group`; the row's cards are `on-now` with that filter and the row's limit. `after` is the `id` of the Home section (7.1) the
+  row follows; without one, or with one that is no row on Home, the row stands at the top. Rows with the same place keep their
+  order. Read with Home, and when the lineup changes. Editing them is 7.1.1.
 - `PUT` / `DELETE /api/v2/tv/favorites/{channel_id}` and `/api/v2/tv/hidden-collections/{collection_id}` → `204`. Hiding is
   the profile's own mark on its lists; what it may watch stays the same.
 - `logo_url` of a live channel (`/api/v2/tv/channel-logos/…`) and a program's `image_url` (`/api/v2/tv/program-images/…`)

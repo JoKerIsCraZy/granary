@@ -167,6 +167,28 @@ public sealed class GuideSheetTests : IDisposable
     }
 
     [Fact]
+    public async Task APartThatFailed_IsWell_OnceItWasReadAhead()
+    {
+        await OpenAsync();
+        await WaitAsync(GuideSheet.Quiet);
+        _guide.Failures.Enqueue(new HttpRequestException("down"));
+        Sheet.See(View(), 60, 70);
+        await SettleAsync();
+        Assert.Single(Sheet.Failures());
+
+        await WaitAsync(GuideSheet.Quiet);
+        Sheet.See(View(), 0, 10);
+        await WaitAsync(GuideSheet.Idle);
+        await SettleAsync();
+        await WaitAsync(GuideSheet.Quiet);
+        Sheet.See(View(), 60, 70);
+        await SettleAsync();
+
+        Assert.NotNull(Sheet.RowAt(60));
+        Assert.Empty(Sheet.Failures());
+    }
+
+    [Fact]
     public async Task AChangedLineup_KeepsTheViewerOnTheirChannel()
     {
         await OpenAsync();
@@ -228,6 +250,54 @@ public sealed class GuideSheetTests : IDisposable
         await WaitAsync(GuideSheet.SearchRefresh);
         await SettleAsync();
         Assert.Contains("17:00+6h 0/50", _guide.Asked);
+    }
+
+    [Fact]
+    public async Task WhatCameOntoTheScreen_IsReadBeforeWhatLeftIt()
+    {
+        await OpenAsync();
+        await WaitAsync(GuideSheet.Quiet);
+        _guide.Gate = new TaskCompletionSource();
+        Sheet.See(View(4.5), 60, 110);
+        await WaitAsync(GuideSheet.Quiet);
+        _guide.Asked.Clear();
+
+        // Four reads are on their way, as many as there may be; two of them are for rows further up now.
+        Sheet.See(View(4.5), 110, 160);
+
+        Assert.Equal(["17:00+6h 150/50", "23:00+6h 150/50"], _guide.Asked);
+        _guide.Gate.SetResult();
+        await SettleAsync();
+        Assert.NotNull(Sheet.RowAt(160));
+    }
+
+    [Fact]
+    public async Task WhereASearchHasTwoOrdersSideBySide_TheRowsAreThoseOfTheTimeLookedAt()
+    {
+        _guide.Count = 3;
+        _guide.SearchRevision = "a";
+        await OpenAsync(new TvFilter(Search: "news"));
+        await WaitAsync(GuideSheet.Quiet);
+        _guide.Instead.Enqueue(() =>
+        {
+            var page = _guide.Page(_frame.SpanOf(1), 0, 50);
+            return page with { SearchRevision = "b", Items = [page.Items[2]] };
+        });
+        _guide.Instead.Enqueue(() =>
+        {
+            // The hours before are read again for it, and have yet another order: the later ones are the old ones now.
+            _guide.Gate = new TaskCompletionSource();
+            return _guide.Page(_frame.SpanOf(0), 0, 50) with { SearchRevision = "c" };
+        });
+        Sheet.See(View(4.5), 0, 2);
+        await WaitAsync(TimeSpan.Zero);
+        Assert.Empty(_guide.Instead);
+        Assert.Equal(("c0", "c1"), (Sheet.RowAt(0)?.Channel.Id, Sheet.RowAt(1)?.Channel.Id));
+
+        await WaitAsync(GuideSheet.Quiet);
+        Sheet.See(View(6.25), 0, 2);
+
+        Assert.Equal(("c2", null), (Sheet.RowAt(0)?.Channel.Id, Sheet.RowAt(1)?.Channel.Id));
     }
 
     [Fact]

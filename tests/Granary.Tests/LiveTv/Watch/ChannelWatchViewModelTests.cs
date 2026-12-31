@@ -167,6 +167,22 @@ public sealed class ChannelWatchViewModelTests : IDisposable
     }
 
     [Fact]
+    public void ARefusedProgram_WaitsItsTime_AlsoWhenTheChannelWasOffAirMeanwhile()
+    {
+        _tv.Scheduled.Add("c3");
+        Open("c3");
+        _tv.Tunes["c3"] = ScriptedSilo.Json(System.Net.HttpStatusCode.OK,
+            """{"status": "unavailable", "server_time": "2026-10-01T12:00:00Z", "reason": "no_program", "retry_after_seconds": 1}""");
+        _tv.Parts.Program.Raise(new ServerPlaybackStatus(ServerPlaybackPhase.Failed, "The file is missing", CanRetry: false));
+        _tv.Tunes.Remove("c3");
+
+        _tv.Clock.Advance(TimeSpan.FromSeconds(4));
+        Assert.Equal((3, 1), (_tv.Tuned.Count, _tv.Parts.Programs.Count));
+        _tv.Clock.Advance(TimeSpan.FromSeconds(1));
+        Assert.Equal(2, _tv.Parts.Programs.Count);
+    }
+
+    [Fact]
     public void ABrokenStream_StartsTheProgramAgain_WhileAFinishedFileWaitsForTheNext()
     {
         _tv.Scheduled.Add("c3");
@@ -299,6 +315,25 @@ public sealed class ChannelWatchViewModelTests : IDisposable
         Assert.Equal(("c3", true, false), (Watch.ChannelId, Watch.Cover?.IsCard, Watch.Cover?.IsBusy));
         Assert.Equal(LiveText.ChannelGone.Title, Watch.Cover?.Title);
         Assert.Equal(0, _tv.Player.Closed);
+    }
+
+    [Fact]
+    public void WhatFollows_IsAskedForAgain_WhenItCouldNotBeRead()
+    {
+        // As the channel opens, and once it is known what is on.
+        _tv.Tv.Instead.Enqueue(ScriptedSilo.NetworkError());
+        _tv.Tv.Instead.Enqueue(ScriptedSilo.NetworkError());
+        _tv.Scheduled.Add("c3");
+        Open("c3");
+        Assert.Empty(_tv.Tv.Instead);
+        Assert.Equal(2, Reads());
+
+        _tv.Clock.Advance(TimeSpan.FromMinutes(1));
+        Assert.Equal(2, Reads());
+        _tv.Clock.Advance(TimeSpan.FromMinutes(2));
+        Assert.Equal(3, Reads());
+
+        int Reads() => _tv.Tv.Asked().Count(query => query.StartsWith("channel_id=c3", StringComparison.Ordinal));
     }
 
     [Fact]

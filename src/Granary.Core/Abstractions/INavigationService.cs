@@ -53,7 +53,8 @@ public enum AppRoute
     /// <summary>A week of airings.</summary>
     Calendar,
 
-    /// <summary>Live TV: the guide, or what every channel shows now; the parameter is an optional <see cref="LiveTvGuideRouteParameter"/>.</summary>
+    /// <summary>Live TV: the guide, or what every channel shows now; the parameter is an optional
+    /// <see cref="LiveTvGuideRouteParameter"/> or <see cref="LiveTvOnNowRouteParameter"/>.</summary>
     LiveTv,
 
     /// <summary>The profile's notification inbox.</summary>
@@ -111,6 +112,17 @@ public sealed class LiveTvGuideRouteParameter(string? ChannelId = null, DateTime
     public string? ChannelId { get; } = ChannelId;
 
     public DateTimeOffset At { get; } = At;
+}
+
+/// <summary>What Live TV's channels show now, narrowed to those of a row on Home: the favorites, a collection or a group.</summary>
+/// <remarks>As <see cref="LiveTvGuideRouteParameter"/>, each is a way of its own to the page.</remarks>
+public sealed class LiveTvOnNowRouteParameter(bool FavoritesOnly, string? CollectionId, string? Group)
+{
+    public bool FavoritesOnly { get; } = FavoritesOnly;
+
+    public string? CollectionId { get; } = CollectionId;
+
+    public string? Group { get; } = Group;
 }
 
 /// <summary>Which row an "Explore all" grid lists: a Home row, or a library row when <see cref="LibraryId"/> is set.</summary>

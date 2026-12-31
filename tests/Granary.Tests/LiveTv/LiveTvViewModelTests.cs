@@ -1,7 +1,9 @@
 using System.Net;
+using Granary.Core.Abstractions;
 using Granary.Core.LiveTv;
 using Granary.Core.ViewModels;
 using Granary.Core.ViewModels.LiveTv;
+using Granary.Core.ViewModels.LiveTv.Guide;
 using Granary.Tests.Profiles;
 
 namespace Granary.Tests.LiveTv;
@@ -434,6 +436,32 @@ public sealed class LiveTvViewModelTests : IDisposable
         await LiveTvHarness.SettleAsync(page);
         Assert.Equal(2, _harness.Asked().Count);
         Assert.Equal(cards, page.List.Cards);
+    }
+
+    [Theory]
+    [InlineData(LiveTvView.OnNow)]
+    [InlineData(LiveTvView.FullGuide)]
+    public async Task ARowOfHome_OpensOnAPageVisitedBefore_WithoutWaitingForTheCounts(LiveTvView left)
+    {
+        _harness.Fill(3);
+        _harness.Channels[1] = new("c2", _harness.On(2, favorite: true));
+        var page = await _harness.OpenAsync();
+        page.SetViewCommand.Execute(left);
+        page.Guide?.Grid.Resize(GuideGridViewModel.UsualColumn + 600, 5 * 76);
+        await LiveTvHarness.SettleAsync(page);
+        page.Deactivate();
+        var counts = new TaskCompletionSource<HttpResponseMessage>();
+        _harness.Library.Silo.OnUrl(HttpMethod.Get, LiveTvHarness.Collections, (_, _) => counts.Task);
+
+        page.OpenOnNow(new LiveTvOnNowRouteParameter(FavoritesOnly: true, CollectionId: null, Group: null));
+        var opening = page.ActivateAsync();
+        await page.List!.Reading;
+
+        Assert.Equal((LiveTvView.OnNow, true, LibraryLoadState.Ready), (page.View, page.FavoritesOnly, page.State));
+        Assert.Equal(["c2"], page.List.Cards.Select(card => card.Channel.Id));
+        counts.SetResult(await ScriptedSilo.Json(HttpStatusCode.OK, TvPayloads.Collections(0))());
+        await opening;
+        Assert.Equal(["c2"], page.List.Cards.Select(card => card.Channel.Id));
     }
 
     [Fact]

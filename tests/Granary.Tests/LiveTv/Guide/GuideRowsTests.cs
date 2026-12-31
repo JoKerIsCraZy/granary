@@ -1,6 +1,7 @@
 using Granary.Core.Api.Catalog;
 using Granary.Core.Api.LiveTv;
 using Granary.Core.LiveTv.Guide;
+using Granary.Core.ViewModels.LiveTv;
 using Granary.Tests.Fakes;
 
 namespace Granary.Tests.LiveTv.Guide;
@@ -26,6 +27,17 @@ public sealed class GuideRowsTests
 
         Assert.Equal(whole.Key, cut.Key);
         Assert.Equal(new GuideSpan(Six, Six.AddHours(2)), cut.Times);
+    }
+
+    [Fact]
+    public void AProgramIsOnAir_ByItsOwnTimes_AlsoWhereItsCellIsCut()
+    {
+        var program = new TvProgram("p", "c", Six, Six.AddHours(4), "Film");
+        var cut = GuideCell.Of("c", new TvGuideCell(Six, Six.AddHours(1), "program", program), null);
+        var row = new GuideRow(FakeGuide.Channel("c"), [cut], new GuideSpan(Six, Six.AddHours(1)));
+
+        Assert.True(TvPanel.Of(row, cut, Six.AddHours(2)).IsOnAir);
+        Assert.False(TvPanel.Of(row, cut, Six.AddHours(4)).IsOnAir);
     }
 
     [Theory]

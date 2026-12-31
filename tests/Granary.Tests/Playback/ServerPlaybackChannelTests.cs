@@ -73,6 +73,39 @@ public sealed class ServerPlaybackChannelTests
         Assert.Equal(TimeSpan.FromSeconds(620), _fixture.Engine.Loaded[^1].Start);
     }
 
+    [Fact]
+    public async Task ASeekMadeMeanwhile_GoesToTheSameMomentInTheOtherVersion()
+    {
+        var playback = await PlayingAsync(10260);
+        _fixture.Engine.RaiseState(Frame(620));
+        var answer = new TaskCompletionSource<HttpResponseMessage>();
+        _fixture.Silo.On(HttpMethod.Post, ReplanPath, () => answer.Task);
+        playback.SelectQuality("720p-medium");
+        playback.Seek(300);
+        answer.SetResult(await Ok(Plan("43", 680))());
+        await playback.Recovery;
+
+        _fixture.Engine.RaiseState(Frame(680));
+
+        Assert.Equal(TimeSpan.FromSeconds(360), _fixture.Engine.Seeks[^1]);
+    }
+
+    [Fact]
+    public async Task ANewAttempt_GoesOnWithTheChannel_WhereTheVersionsLengthIsNotKnown()
+    {
+        var playback = await PlayingAsync(0);
+        _fixture.Engine.RaiseState(Frame(620));
+        _fixture.Silo.On(HttpMethod.Post, ReplanPath, Ok(Plan("43", 680)), ScriptedSilo.Problem(404, "not_found"));
+        playback.SelectQuality("720p-medium");
+        await playback.Recovery;
+        _fixture.Engine.RaiseState(Frame(690));
+
+        playback.SelectQuality("1080p-high");
+        await playback.Recovery;
+
+        Assert.Equal(600, _fixture.Body(HttpMethod.Post, StartPath, 1).GetProperty("start_position").GetDouble());
+    }
+
     [Theory]
     [InlineData(10260, 680, 630)]
     [InlineData(10140, 560, 630)]

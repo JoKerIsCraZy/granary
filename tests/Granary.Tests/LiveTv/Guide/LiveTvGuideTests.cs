@@ -134,6 +134,23 @@ public sealed class LiveTvGuideTests : IDisposable
     }
 
     [Fact]
+    public async Task BehindOnNow_AFailedGuide_DoesNotTakeItsRetry()
+    {
+        _harness.Fill(3);
+        _harness.InsteadOfGuide.Enqueue(ScriptedSilo.NetworkError());
+        var page = await OpenAsync();
+        _harness.Instead.Enqueue(ScriptedSilo.NetworkError());
+        page.SetViewCommand.Execute(LiveTvView.OnNow);
+        await LiveTvHarness.SettleAsync(page);
+        Assert.Equal(LibraryLoadState.Error, page.State);
+
+        await page.RetryCommand.ExecuteAsync(null);
+        await LiveTvHarness.SettleAsync(page);
+
+        Assert.Equal((LibraryLoadState.Ready, 3), (page.State, page.List!.Cards.Count));
+    }
+
+    [Fact]
     public async Task AProgramFoundBySearching_OpensInTheGuide_WithoutTheSearch()
     {
         _harness.OpenOnNow();

@@ -36746,6 +36746,12 @@
       "value": "このサーバーのトレンド"
     }
   ],
+  "web.home.rows.kinds.tvOnNow": [
+    {
+      "type": 0,
+      "value": "放送中"
+    }
+  ],
   "web.home.rows.kinds.unknown": [
     {
       "type": 0,

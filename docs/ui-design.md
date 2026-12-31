@@ -664,7 +664,8 @@ View models build `MediaCard`s with the texts already worded; the controls only 
       cell with their number. Time without listings is hatched and says so. A program type picked in the filter dims the others.
     - A click picks a program: the panel at the right (348 px, `ProgramPanel`) shows its details, and below 1200 px a bar under the
       grid shows its name with Watch and Details, which open the sheet On Now has. A double click watches the channel. The mouse on
-      a cell's info mark opens a card (480 px) with the same details beside it, which stays while the mouse is on it.
+      a cell's info mark opens a card (480 px) with the same details beside it, which stays while the mouse is on it. Any
+      key or button of a controller puts it away, and it goes with its program.
     - A search keeps the channels it found, and lists what it found later in the schedule over the grid, at most twelve. A press
       goes to that program.
     - The wheel goes through the channels, with Shift or sideways through time; a drag goes both ways and glides on. The grid has no
@@ -978,6 +979,19 @@ View models build `MediaCard`s with the texts already worded; the controls only 
     featured row as an ordinary row and has no hero to follow). Up from the first row reaches the banner's buttons and
     scrolls the rows back to the top; Left and Right move along the buttons, Down returns to the rows, OK presses, and the
     remote's Play key on any of them plays the slide. Keyboard focus on them holds the slide.
+- On Now rows among Home's own (`HomeOnNowRow`, the web's `components/tv/HomeOnNowRow.tsx`), where the server's layout or the
+  profile's (Settings → Home Screen) puts them: right after the row they name, also when that one has no cards, else at the top.
+  - The title is "On Now" or the row's own name, 20 px semibold. "See all 34" at the right end, 14 px muted, opens the Live page
+    on the same channels as On Now, which does not change how the profile left that page. 12 px under it stand the Live page's
+    cards, 296 px wide and 20 px apart, as many as the row's limit (50 at most), without the Details button and its menu entry. A
+    click watches the channel. The arrows for the mouse are those of Home's other rows.
+  - A row's channels are read when it comes within half a screen of the view, and again as programs on it end while it is there.
+  - Where cards stood the last time, four empty cards hold the place until the channels are read, so what follows does not
+    move. A row that had none takes no room until it has cards. One without channels, or for a collection the profile does not
+    see, is not drawn, and neither is any while the profile has no Live TV.
+  - Channels that could not be read leave the title with "Couldn’t load what’s on." and Retry under it. A star that could not
+    be saved turns back, and Home says so above its rows.
+  - Home counts as empty only without rows of either kind. Pointing at one of these cards leaves the hero as it is.
 - What happens on another device shows without a visit (`RealtimeEvents`, docs/api-contract.md 12): a title watched,
   favourited, put on the watchlist or taken off Home there, or a title the server added or changed, reloads Home in
   place once the changes have been quiet for 2 s (rows keep where they were scrolled to; other pages reload on their
@@ -1756,8 +1770,8 @@ way to either end. Selection supports up to 100 rows. Removing a row and resetti
 Add row opens a searchable picker grouped by the kinds offered by the server. An editor shows the fields for that
 kind, title count and hero choice. The list can preview a saved row. Next Up, new episodes first and Hide watched
 items apply to the profile. The More menu contains export and import. Review the affected pages, skipped rows and
-new server defaults before confirming import. Editing an On Now slot configures the server layout only. Live TV
-playback is outside this page.
+new server defaults before confirming import. Editing an On Now slot changes where Home shows
+that row and which channels are in it (On Now rows, above).
 
 **Search** (`SettingsSearchViewModel`, `SettingsPage.Search.cs`), as the web's settings sidebar (SettingsSearchInput.tsx,
 settingsSearch.ts): a 44 px box rounded 12 px, a 16 px muted magnifier at its start and "Search settings" as its hint and

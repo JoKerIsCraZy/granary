@@ -212,6 +212,7 @@ public sealed partial class ChannelTray : UserControl
         {
             case nameof(ChannelListWindow.First) or nameof(ChannelListWindow.Total):
                 _layout.Place(ViewModel.List.First, ViewModel.List.Total);
+                TellTotal();
                 break;
             // The rows are about to be replaced: the list itself holds the focus, and takes the keys, until the next ones are there.
             case nameof(ChannelListWindow.State) when ViewModel.List.State is LibraryLoadState.Loading && _isInList:
@@ -293,6 +294,18 @@ public sealed partial class ChannelTray : UserControl
         {
             _focusPlace = null;
             Scroller.IsTabStop = false;
+        }
+    }
+
+    // Rows that stay as the list is read again say the new length too.
+    private void TellTotal()
+    {
+        for (int i = 0; i < ViewModel.List.Rows.Count; i++)
+        {
+            if (Rows.TryGetElement(i) is { } row)
+            {
+                AutomationProperties.SetSizeOfSet(row, ViewModel.List.Total);
+            }
         }
     }
 

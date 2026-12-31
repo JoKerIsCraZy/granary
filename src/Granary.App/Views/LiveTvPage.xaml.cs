@@ -83,6 +83,10 @@ public sealed partial class LiveTvPage : Page, IPageOverlay, IWantsRoom
             {
                 ViewModel.OpenGuide(guide);
             }
+            else if (e.Parameter is LiveTvOnNowRouteParameter channels)
+            {
+                ViewModel.OpenOnNow(channels);
+            }
         }
         try
         {

@@ -363,13 +363,14 @@ internal sealed class GuideSheet : IDisposable
             }
         }
         var parts = Enumerable.Range(from, to - from + 1).Select(stretch => _held[new Part(block, stretch)].Block).ToList();
+        var head = _held[new Part(block, middle)].Block;
         var before = _joined.GetValueOrDefault(block);
-        if (before is not null && before.Parts.SequenceEqual(parts, ReferenceEqualityComparer.Instance))
+        // Two orders of a search can stand beside each other: the rows are those of the time looked at.
+        if (before is not null && ReferenceEquals(before.Head, head) && before.Parts.SequenceEqual(parts, ReferenceEqualityComparer.Instance))
         {
             return before;
         }
-        var head = _held[new Part(block, middle)].Block;
-        return _joined[block] = new Joined(parts, head.Offset, GuideBlocks.Join(parts, head, before?.Rows));
+        return _joined[block] = new Joined(parts, head, GuideBlocks.Join(parts, head, before?.Rows));
     }
 
     // A block of another order of a search stays while it is on screen, until it is read again.
@@ -488,11 +489,9 @@ internal sealed class GuideSheet : IDisposable
         var ahead = Ahead().ToList();
         foreach (var (part, read) in _reads.ToList())
         {
-            if (shown.Contains(part))
-            {
-                read.IsAhead = false;
-            }
-            else if (!ahead.Contains(part))
+            // One that left the screen gives way to what came onto it.
+            read.IsAhead = !shown.Contains(part);
+            if (read.IsAhead && !ahead.Contains(part))
             {
                 Stop(part, read);
             }
@@ -605,6 +604,8 @@ internal sealed class GuideSheet : IDisposable
             }
             _notBefore.Remove(part);
             _unread.Remove(part);
+            // Read ahead after it failed on screen: it is there now.
+            _failed.Remove(part);
             // The viewer's channel is looked for from where it stood before this answer.
             CheckLineup();
             _held[part] = new Held(block, askedAt, ++_uses) { IsStale = read.IsOutdated };
@@ -645,6 +646,10 @@ internal sealed class GuideSheet : IDisposable
                 _failed[part] = ex;
             }
         }
+        finally
+        {
+            read.End();
+        }
         _reads.Remove(part);
         _idleSince = _time.GetUtcNow();
         Pump();
@@ -665,6 +670,10 @@ internal sealed class GuideSheet : IDisposable
         catch (Exception ex) when (LibraryErrors.IsExpected(ex))
         {
             _logger.LogWarning(ex, "Could not find the viewer's channel in the changed lineup");
+        }
+        finally
+        {
+            read.End();
         }
         if (read.IsCancelled)
         {
@@ -727,7 +736,10 @@ internal sealed class GuideSheet : IDisposable
         public bool IsSameAs(Reach other) => this with { From = other.From } == other;
     }
 
-    private sealed record Joined(IReadOnlyList<GuideBlock> Parts, int Offset, IReadOnlyList<GuideRow> Rows);
+    private sealed record Joined(IReadOnlyList<GuideBlock> Parts, GuideBlock Head, IReadOnlyList<GuideRow> Rows)
+    {
+        public int Offset => Head.Offset;
+    }
 
     private sealed class Held(GuideBlock block, DateTimeOffset askedAt, long answer)
     {
@@ -749,6 +761,7 @@ internal sealed class GuideSheet : IDisposable
     private sealed class Read(bool isAhead, CancellationToken closed)
     {
         private readonly CancellationTokenSource _stop = CancellationTokenSource.CreateLinkedTokenSource(closed);
+        private bool _hasEnded;
 
         public bool IsAhead { get; set; } = isAhead;
 
@@ -761,6 +774,19 @@ internal sealed class GuideSheet : IDisposable
 
         public Task Work { get; set; } = Task.CompletedTask;
 
-        public void Cancel() => _stop.Cancel();
+        public void Cancel()
+        {
+            if (!_hasEnded)
+            {
+                _stop.Cancel();
+            }
+        }
+
+        /// <summary>It is over: the sheet's own token lets go of it.</summary>
+        public void End()
+        {
+            _hasEnded = true;
+            _stop.Dispose();
+        }
     }
 }

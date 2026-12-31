@@ -40385,6 +40385,12 @@
       "value": "Im Trend auf diesem Server"
     }
   ],
+  "web.home.rows.kinds.tvOnNow": [
+    {
+      "type": 0,
+      "value": "Läuft jetzt"
+    }
+  ],
   "web.home.rows.kinds.unknown": [
     {
       "type": 0,

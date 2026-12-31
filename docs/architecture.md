@@ -724,7 +724,7 @@ once between them. The page's load waits for neither.
 - `LiveTvClock` keeps how far the server's clock is off this PC's. Everything that says what is on, how long it has left
   or what follows asks it, so a PC whose clock is wrong shows the right program.
 - `LiveTvTimeZone` is the profile's zone (`tv.timezone`), this PC's until it picks one. `TvZone` writes times in it.
-- `LiveTvChanges` carries the news of the events stream (docs/api-contract.md, 12) to the page. It counts them, and the viewer's
+- `LiveTvChanges` carries the news of the events stream (docs/api-contract.md, 12) to the page and to Home. It counts them, and the viewer's
   own stars and hidden collections: a page that was off screen heard of none, and reads what it shows again when the count moved.
 - `LiveTvChoices` keeps how each profile left the page: the view, the layout, favorites, the collection or group, and the guide's
   colors, row height, panel and column width, in `live-tv.json` in the data directory, by "server id/profile id". The program type
@@ -768,6 +768,14 @@ page hears from `LastTvChannel.Changed` that another channel was watched.
 - `LiveTvGuideRouteParameter` opens the page on the guide at a channel and a time: from the player's Full guide button, and from a
   later program that the player's channel list found. The player becomes the bar first (`PlayerViewModel.MinimizeAsked`). A channel
   watched from the guide while another plays in the bar goes to that player (`ChannelWatchViewModel.Pick`), not to a new one.
+
+**On Home** (`HomeOnNowViewModel`, `HomeViewModel.OnNow.cs`) each On Now row is an `OnNowList` of one page:
+
+- `HomeViewModel.Places` is what the page lists: Home's own rows and these. Home's rows never wait for Live TV. The On Now rows
+  come and go in the list one by one, so what is on screen stays where it is.
+- The page's repeater tells a row that it is near the screen (`SetNear`), and only then are its channels read and kept up to date.
+- `LiveTvChoices` keeps where rows with cards stood, and `HomeOnNowViewModel` holds those places until it knows the rows.
+- `LiveTvOnNowRouteParameter` opens the Live page on a row's channels.
 
 In the App, `OnNowChannels` and `OnNowShelf` tell their list which cards are on screen (`OnNowList.SetShown`) and have the next
 page read as the end comes near. A channel without a color of its own takes one from its logo (`LogoPalette` in Core counts the

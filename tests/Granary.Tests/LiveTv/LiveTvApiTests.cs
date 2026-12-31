@@ -60,10 +60,11 @@ public sealed class LiveTvApiTests
         {
             await Api.OpenOnNowAsync(ScriptedSilo.Base, new TvFilter(FavoritesOnly: true), place, 80, ImageParameters.None, Token);
         }
+        await Api.OpenOnNowAsync(ScriptedSilo.Base, new TvFilter(Uncollected: true), new TvListPlace(Around: "ch-000"), 80, ImageParameters.None, Token);
 
         Assert.Equal(
             ["?favorites_only=true&around=ch-000&limit=80", "?favorites_only=true&from_number=5.1&limit=80", "?favorites_only=true&offset=80&limit=80",
-                "?favorites_only=true&limit=80"],
+                "?favorites_only=true&limit=80", "?uncollected=true&around=ch-000&limit=80"],
             _silo.Sent.Select(sent => sent.Uri.Query));
     }
 

@@ -40,11 +40,16 @@ public enum GuideColorBy
 /// <param name="ListsByGroup">The player's channel list was last browsed by group: it opens on the playing channel's.</param>
 /// <param name="CompactRows">The guide's rows are low, with one line of text.</param>
 /// <param name="HidesDetails">The details beside the guide were closed: they are open until then.</param>
+/// <param name="HomePlaces">Where On Now rows with cards stood on Home the last time, held there until they are read again.</param>
 public sealed record LiveTvChoice(OnNowLayout? Layout = null, string? CollectionId = null, bool FavoritesOnly = false, string? Group = null,
-    bool ListsByGroup = false, LiveTvView? View = null, bool CompactRows = false, bool HidesDetails = false, GuideColorBy? ColorBy = null)
+    bool ListsByGroup = false, LiveTvView? View = null, bool CompactRows = false, bool HidesDetails = false, GuideColorBy? ColorBy = null,
+    IReadOnlyList<HomeOnNowPlace>? HomePlaces = null)
 {
     public static LiveTvChoice None { get; } = new();
 }
+
+/// <summary>Where an On Now row stands on Home: right after a section, or at the top.</summary>
+public sealed record HomeOnNowPlace(string Id, string? After);
 
 /// <summary>
 /// How each profile left Live TV on this PC, so the page opens that way again: <c>live-tv.json</c>, as the web keeps it in the

@@ -34,7 +34,7 @@ public sealed partial class OnNowCardViewModel : ObservableObject
     public partial TvArtworkLook Artwork { get; private set; }
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(DetailsLabel), nameof(Label), nameof(Position), nameof(WatchHint), nameof(IsWaiting), nameof(ShowsPlay))]
+    [NotifyPropertyChangedFor(nameof(DetailsLabel), nameof(OffersDetails), nameof(Label), nameof(Position), nameof(WatchHint), nameof(IsWaiting), nameof(ShowsPlay))]
     public partial OnNowText Text { get; private set; }
 
     [ObservableProperty]
@@ -83,6 +83,9 @@ public sealed partial class OnNowCardViewModel : ObservableObject
         Tick();
     }
 
+    /// <summary>What is on has details to open; Home's cards leave them to Live TV's page.</summary>
+    public bool OffersDetails => Text.HasProgram && _host.HasDetails;
+
     /// <summary>Counts on: the time left and the bar as of now.</summary>
     internal void Tick() => Text = OnNowText.Of(Item, _host.Now, _host.Zone);
 
@@ -97,7 +100,7 @@ public sealed partial class OnNowCardViewModel : ObservableObject
     [RelayCommand]
     private void ShowDetails()
     {
-        if (Text.HasProgram)
+        if (OffersDetails)
         {
             _host.ShowDetails(this);
         }
@@ -142,6 +145,9 @@ internal interface IOnNowHost
     bool IsSavingFavorite(string channelId);
 
     Task SetFavoriteAsync(string channelId, bool favorite);
+
+    /// <summary>The page shows a program's details.</summary>
+    bool HasDetails { get; }
 
     void ShowDetails(OnNowCardViewModel card);
 

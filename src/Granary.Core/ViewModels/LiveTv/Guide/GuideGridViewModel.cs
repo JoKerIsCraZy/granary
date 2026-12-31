@@ -186,6 +186,7 @@ public sealed partial class GuideGridViewModel : ObservableObject
         _opening = null;
         _movingTo = null;
         _revealing = null;
+        DropSteps();
         Scroll(left, top);
     }
 

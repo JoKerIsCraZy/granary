@@ -106,14 +106,20 @@ public sealed partial class GuideHoverViewModel : ObservableObject
 
     public void Close() => Show(null);
 
-    /// <summary>Counts on, and shows the program as the guide has it now.</summary>
+    /// <summary>Counts on, and shows the program as the guide has it now; one that is gone from it takes its card along.</summary>
     internal void Tick()
     {
-        if (Card is { } card && Of is { } cell && _guide.Find(cell) is { } found)
+        if (Card is not { } card || Of is not { } cell)
         {
-            card.Show(found.Row, found.Cell);
+            return;
         }
-        Card?.Tick();
+        if (_guide.Find(cell) is not { } found)
+        {
+            Close();
+            return;
+        }
+        card.Show(found.Row, found.Cell);
+        card.Tick();
     }
 
     private void Later(TimeSpan delay) => _timer.Set(delay, () => Show(_over));

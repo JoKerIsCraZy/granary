@@ -10,6 +10,7 @@ using Granary.Core.Playback;
 using Granary.Core.Settings;
 using Granary.Core.Texts;
 using Granary.Core.ViewModels.Cards;
+using Granary.Core.ViewModels.LiveTv;
 using Microsoft.Extensions.Logging;
 
 namespace Granary.Core.ViewModels;
@@ -26,7 +27,8 @@ namespace Granary.Core.ViewModels;
 /// and Next Up rows, the banner and the hero follow the profile's spoiler switches (<see cref="EpisodeSpoilerSettings"/>) in
 /// place, without a reload: the banner keeps its slide and countdown, the hero its title. Until the profile's switches are
 /// read, the banner and the hero blur every unwatched episode's still. With the title preview off (<see cref="BrowseHeroSetting"/>)
-/// Home has no hero, and starts with its rows unless a row is the banner.
+/// Home has no hero, and starts with its rows unless a row is the banner. Rows of what Live TV has on now stand among Home's own
+/// (<see cref="Places"/>, HomeViewModel.OnNow.cs).
 /// </summary>
 /// <remarks>
 /// The commands take no cancellation token on purpose: a cancellable toolkit command cancels its running
@@ -73,7 +75,8 @@ public sealed partial class HomeViewModel : ObservableObject
         ViewerStateChanges? changes = null,
         IArtworkPrefetcher? artwork = null,
         EpisodeSpoilerSettings? spoilers = null,
-        BrowseHeroSetting? browseHero = null)
+        BrowseHeroSetting? browseHero = null,
+        HomeOnNowViewModel? onNow = null)
     {
         _session = session;
         _catalog = catalog;
@@ -88,6 +91,8 @@ public sealed partial class HomeViewModel : ObservableObject
         Banner = new FeaturedBannerViewModel(dispatcher, time, navigation, artwork);
         Hero.PropertyChanged += OnHeroChanged;
         Banner.PropertyChanged += OnBannerChanged;
+        OnNow = onNow;
+        OnNow?.PropertyChanged += OnOnNowChanged;
     }
 
     [ObservableProperty]
@@ -138,6 +143,7 @@ public sealed partial class HomeViewModel : ObservableObject
             _changes?.Changed += OnViewerStateChanged;
             _spoilers?.PropertyChanged += OnSpoilersChanged;
             Banner.SetActive(true);
+            OnNow?.Activate();
         }
         ShowSpoilers();
         Hero.TakeSize();
@@ -159,6 +165,7 @@ public sealed partial class HomeViewModel : ObservableObject
             _changes?.Changed -= OnViewerStateChanged;
             _spoilers?.PropertyChanged -= OnSpoilersChanged;
             Banner.SetActive(false);
+            OnNow?.Deactivate();
         }
     }
 
@@ -205,7 +212,11 @@ public sealed partial class HomeViewModel : ObservableObject
             TopSpoilers);
     }
 
-    partial void OnRowsChanged(IReadOnlyList<HomeRowViewModel> value) => FollowRowsWithHero();
+    partial void OnRowsChanged(IReadOnlyList<HomeRowViewModel> value)
+    {
+        ArrangePlaces();
+        FollowRowsWithHero();
+    }
 
     /// <summary>
     /// Removes the card's title from Continue Watching and Next Up. The server drops the whole show from
@@ -300,7 +311,13 @@ public sealed partial class HomeViewModel : ObservableObject
         bool isStale = _loadedAt is not { } loadedAt || _time.GetUtcNow() - loadedAt >= StaleAfter
             || _loadedVersion != (_changes?.Version ?? 0)
             || BrowseHeroLayout.DecodesAgain(_loadedBackdrop, BrowseArtwork.BackdropAsked(DisplayScale, Hero.BackdropWidth));
-        return isStale ? Loading = LoadAsync(quietly: !HasError && HasContent) : Task.CompletedTask;
+        if (isStale)
+        {
+            return Loading = LoadAsync(quietly: !HasError && HasContent);
+        }
+        // A load of Home's own rows brings the On Now ones along; without one they are looked at by themselves.
+        OnNow?.ReloadIfStale();
+        return Task.CompletedTask;
     }
 
     /// <param name="quietly">Keeps the shown rows until the new ones are there, and keeps them if the refresh fails.</param>
@@ -314,19 +331,21 @@ public sealed partial class HomeViewModel : ObservableObject
         // Read before asking: a change while the answer is on its way leaves these rows stale.
         long version = _changes?.Version ?? 0;
         Notice = "";
+        // Beside Home's own, which wait for none of them.
+        OnNow?.Reload();
         if (!quietly)
         {
             // Another server or profile, or the first load: the hero and the banner start afresh with the new rows.
             Hero.Forget();
             Banner.Show([]);
-            Rows = [];
+            ShowNoRows();
             _loadedAt = null;
         }
         if (_session is not { State: SessionState.Ready, ActiveServer: { } server })
         {
             // Signed out or between profiles: nothing to show and nothing to ask.
             Banner.Show([]);
-            Rows = [];
+            ShowNoRows();
             IsLoading = false;
             ShowState(hasError: false, isEmpty: false, "");
             return;
@@ -351,6 +370,7 @@ public sealed partial class HomeViewModel : ObservableObject
             // The banner first: the rows' hero follows them only without it.
             int featuredAt = FeaturedAt(collection.Sections);
             ShowBanner(featuredAt < 0 ? null : fetched[featuredAt], server.BaseUri, TopSpoilers);
+            _sections = [.. collection.Sections.Where((_, i) => i != featuredAt).Select(section => section.Id)];
             ShowRows(BuildRows([.. fetched.Where((_, i) => i != featuredAt).OfType<Section>()], server.BaseUri, _madeWith));
             // A row that could not be fetched is tried again on the next visit.
             bool isComplete = fetched.All(section => section is not null);
@@ -461,6 +481,7 @@ public sealed partial class HomeViewModel : ObservableObject
         {
             row.Take(next);
         }
+        ArrangePlaces();
         FollowRowsWithHero();
     }
 
@@ -519,7 +540,8 @@ public sealed partial class HomeViewModel : ObservableObject
 
     private void ShowLoaded()
     {
-        bool isEmpty = !HasContent;
+        // Not before it is known whether On Now rows stand here.
+        bool isEmpty = !HasContent && OnNow is not ({ IsPending: true } or { Rows.Count: > 0 });
         ShowState(hasError: false, isEmpty, isEmpty ? AppText.Get("granary.home.empty") : "");
     }
 

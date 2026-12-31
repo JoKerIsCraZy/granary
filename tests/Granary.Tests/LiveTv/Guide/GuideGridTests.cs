@@ -225,6 +225,25 @@ public sealed class GuideGridTests : IDisposable, IGuideGridHost
     }
 
     [Fact]
+    public async Task ScrollingByHand_DropsAStepThatStillWaits()
+    {
+        await ShowAsync(30);
+        FocusCell(49, Now);
+        _guide.Gate = new TaskCompletionSource();
+        _grid.Press(GuideKey.Down);
+
+        double top = _grid.Top + 10;
+        _grid.ScrollTo(_grid.Left, top);
+        _guide.Gate.SetResult();
+        await WaitAsync(GuideSheet.Rest);
+        await SettleAsync();
+
+        Assert.NotNull(_grid.RowAt(50));
+        Assert.Empty(_picked);
+        Assert.Equal(top, _grid.Top);
+    }
+
+    [Fact]
     public async Task AClick_DropsAStepThatStillWaits()
     {
         await ShowAsync(30);
@@ -332,7 +351,24 @@ public sealed class GuideGridTests : IDisposable, IGuideGridHost
         await WaitAsync(GuideSheet.Rest);
         _guide.Gate.SetResult();
         await SettleAsync();
-        Assert.All(_grid.Bands(48, 52), band => Assert.True(band.HasFailed));
+        Assert.Equal([new GuideBand(_grid.X(view.From), 48 * 76, 600, 5 * 76, true)], _grid.Bands(48, 52));
+    }
+
+    [Fact]
+    public async Task WhereOneBlockOfRowsFailed_TheOtherIsStillOnItsWay()
+    {
+        await ShowAsync(48);
+        _guide.Instead.Enqueue(() =>
+        {
+            // The next block's read waits.
+            _guide.Gate = new TaskCompletionSource();
+            throw new HttpRequestException("no route");
+        });
+
+        _grid.ScrollTo(_grid.X(_frame.Span.From), 48 * 76);
+        await WaitAsync(GuideSheet.Rest);
+
+        Assert.Equal([(48.0 * 76, 2.0 * 76, true), (50.0 * 76, 3.0 * 76, false)], _grid.Bands(48, 52).Select(band => (band.Top, band.Height, band.HasFailed)));
     }
 
     private void FocusCell(int row, DateTimeOffset at) =>

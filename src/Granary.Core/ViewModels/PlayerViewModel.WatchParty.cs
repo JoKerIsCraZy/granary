@@ -20,6 +20,7 @@ public sealed partial class PlayerViewModel
 
     /// <summary>The room plays this title: the speed and version menus are the room's, not the viewer's.</summary>
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(CanSetSpeed))]
     public partial bool IsWatchParty { get; private set; }
 
     /// <summary>The viewer of a Watch Party may seek (the host).</summary>

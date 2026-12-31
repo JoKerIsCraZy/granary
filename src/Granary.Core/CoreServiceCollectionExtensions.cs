@@ -398,6 +398,7 @@ public static class CoreServiceCollectionExtensions
         services.AddSingleton(sp => new LiveTvChoices(LiveTvChoices.DefaultPath, sp.GetRequiredService<ISessionManager>(),
             sp.GetRequiredService<ILogger<LiveTvChoices>>()));
         services.AddTransient<ViewModels.LiveTv.LiveTvViewModel>();
+        services.AddTransient<ViewModels.LiveTv.HomeOnNowViewModel>();
         // Watching a channel. The address of a live stream is the right to it: its requests are not logged.
         services.AddSingleton<LastTvChannel>();
         services.AddSingleton<ChannelOpener>();
