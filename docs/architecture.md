@@ -1321,6 +1321,7 @@ SiloHttp ─▶ ClientIdentityHandler ─▶ AuthenticationHandler ─▶ Socket
   Only the table or cards preference is saved to disk. Log excerpts are held in memory while their stream is selected.
   The dashboard layout is read and updated as the original admin. A pin keeps unknown layout fields and requires
   a fresh version. Granary reads the result again before showing it as placed.
+- Admin → Downloads has one `AdminDownloadsViewModel` per visit. It binds the five server views to the acting administrator and uses separate cursors for devices and their nested copies. A filter or command invalidates the associated selection. Reference checks reject confirmations from a previous result or visit. The running queue follows `ServerActivity` readings for the same attempt, with a periodic full read while open. The queue badge uses the server counts even beyond the first 200 jobs. A disconnected command may have applied in part, so the view reloads authoritative data before offering another selection. Local downloads are separate.
 - Admin → Requests uses `AdminRequestsApi` and an `AdminRequestsViewModel` per visit. The administrator, active
   profile and server are fixed on entry. Each filter change cancels the last read and resets the cursor trail. The
   queue can still load without counts or user names. A decision targets a row from the current page and disables

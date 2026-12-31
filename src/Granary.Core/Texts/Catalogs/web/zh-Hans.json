@@ -3935,6 +3935,1853 @@
       "value": "所有类型"
     }
   ],
+  "web.admin.downloads.controls.countOverflow": [
+    {
+      "type": 0,
+      "value": "99+"
+    }
+  ],
+  "web.admin.downloads.controls.loadMore": [
+    {
+      "type": 0,
+      "value": "加载更多"
+    }
+  ],
+  "web.admin.downloads.controls.loadingMore": [
+    {
+      "type": 0,
+      "value": "正在加载……"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.column.copies": [
+    {
+      "type": 0,
+      "value": "副本"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.column.device": [
+    {
+      "type": 0,
+      "value": "设备"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.column.lastSeen": [
+    {
+      "type": 0,
+      "value": "上次在线"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.column.onDevice": [
+    {
+      "type": 0,
+      "value": "设备占用"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.column.person": [
+    {
+      "type": 0,
+      "value": "用户"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.copiesSummary": [
+    {
+      "type": 1,
+      "value": "copies"
+    },
+    {
+      "type": 0,
+      "value": " "
+    },
+    {
+      "type": 8,
+      "value": "muted",
+      "children": [
+        {
+          "type": 0,
+          "value": "· "
+        },
+        {
+          "type": 1,
+          "value": "summary"
+        }
+      ]
+    }
+  ],
+  "web.admin.downloads.deviceCopies.empty": [
+    {
+      "type": 0,
+      "value": "没有设备存有下载。"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.emptyStale": [
+    {
+      "type": 0,
+      "value": "没有存有下载的长期未在线设备。"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.episodeTitle": [
+    {
+      "type": 1,
+      "value": "series"
+    },
+    {
+      "type": 0,
+      "value": " · 第"
+    },
+    {
+      "type": 1,
+      "value": "season"
+    },
+    {
+      "type": 0,
+      "value": "季第"
+    },
+    {
+      "type": 1,
+      "value": "episode"
+    },
+    {
+      "type": 0,
+      "value": "集"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.failed": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "项失败"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.finished": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "项已完成"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.hideEntries": [
+    {
+      "type": 0,
+      "value": "隐藏"
+    },
+    {
+      "type": 1,
+      "value": "device"
+    },
+    {
+      "type": 0,
+      "value": "上的下载"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.loadError": [
+    {
+      "type": 0,
+      "value": "无法读取设备。"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.loadingMore": [
+    {
+      "type": 0,
+      "value": "正在加载……"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.monitors": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "正在监控"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "部剧集"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.neverSeen": [
+    {
+      "type": 0,
+      "value": "从未"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.noneActive": [
+    {
+      "type": 0,
+      "value": "无活动项"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.preparedOn": [
+    {
+      "type": 0,
+      "value": "在"
+    },
+    {
+      "type": 1,
+      "value": "location"
+    },
+    {
+      "type": 0,
+      "value": "上准备"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.qualityBitrate": [
+    {
+      "type": 1,
+      "value": "mbps"
+    },
+    {
+      "type": 0,
+      "value": " Mbps"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.qualityOriginal": [
+    {
+      "type": 0,
+      "value": "原始"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revoke": [
+    {
+      "type": 0,
+      "value": "撤销"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeAll": [
+    {
+      "type": 0,
+      "value": "全部撤销……"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeAllLabel": [
+    {
+      "type": 0,
+      "value": "撤销"
+    },
+    {
+      "type": 1,
+      "value": "device"
+    },
+    {
+      "type": 0,
+      "value": "上的所有下载"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeDialog.alreadyRevoked": [
+    {
+      "type": 0,
+      "value": "这些下载已被撤销"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeDialog.cacheHours": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "服务器上仅为这些下载准备的文件将转为缓存，并在"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "小时后过期。其他内容不需要的准备任务将被取消。"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeDialog.cacheUnknown": [
+    {
+      "type": 0,
+      "value": "服务器上仅为这些下载准备的文件将转为缓存，并在缓存期结束后过期。其他内容不需要的准备任务将被取消。"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeDialog.confirm": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "撤销"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "项下载"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeDialog.description": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "device"
+            },
+            {
+              "type": 0,
+              "value": "上的Silo应用会在下次连接时将其删除。"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeDialog.descriptionProfile": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "profile"
+            },
+            {
+              "type": 0,
+              "value": "的"
+            },
+            {
+              "type": 1,
+              "value": "device"
+            },
+            {
+              "type": 0,
+              "value": "上的Silo应用会在下次连接时将其删除。"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeDialog.deviceFallback": [
+    {
+      "type": 0,
+      "value": "设备"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeDialog.failed": [
+    {
+      "type": 0,
+      "value": "无法撤销这些下载。"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeDialog.frees": [
+    {
+      "type": 0,
+      "value": "将释放设备上的"
+    },
+    {
+      "type": 1,
+      "value": "size"
+    },
+    {
+      "type": 0,
+      "value": "空间。"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeDialog.oldApps": [
+    {
+      "type": 0,
+      "value": "在支持撤销功能之前发布的应用会保留已下载的文件。"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeDialog.pauseHint": [
+    {
+      "type": 0,
+      "value": "否则新的集仍会再次下载。"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeDialog.pauseMonitors": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "同时暂停此设备上的"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "个剧集监控"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeDialog.reason": [
+    {
+      "type": 0,
+      "value": "原因"
+    },
+    {
+      "type": 8,
+      "value": "hint",
+      "children": [
+        {
+          "type": 0,
+          "value": "（可选，保留在历史记录中）"
+        }
+      ]
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeDialog.reasonPlaceholder": [
+    {
+      "type": 0,
+      "value": "例如：设备丢失"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeDialog.revoked": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "已撤销"
+            },
+            {
+              "type": 1,
+              "value": "device"
+            },
+            {
+              "type": 0,
+              "value": "上的"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "项下载"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeDialog.revoking": [
+    {
+      "type": 0,
+      "value": "正在撤销……"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeDialog.staleSeen": [
+    {
+      "type": 0,
+      "value": "该设备上次在线时间为"
+    },
+    {
+      "type": 1,
+      "value": "when"
+    },
+    {
+      "type": 0,
+      "value": "，因此可能需要一段时间。"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeDialog.staleUnknown": [
+    {
+      "type": 0,
+      "value": "该设备已很久未在线，因此可能需要一段时间。"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeDialog.thisDevice": [
+    {
+      "type": 0,
+      "value": "此设备"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeDialog.titleCount": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "撤销"
+            },
+            {
+              "type": 1,
+              "value": "device"
+            },
+            {
+              "type": 0,
+              "value": "上的"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "项下载？"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeDialog.titleEntry": [
+    {
+      "type": 0,
+      "value": "撤销"
+    },
+    {
+      "type": 1,
+      "value": "device"
+    },
+    {
+      "type": 0,
+      "value": "上的“"
+    },
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": "”？"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeDialog.toastDevice": [
+    {
+      "type": 0,
+      "value": "该设备"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeDialog.withStale": [
+    {
+      "type": 1,
+      "value": "description"
+    },
+    {
+      "type": 1,
+      "value": "stale"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeEntry": [
+    {
+      "type": 0,
+      "value": "撤销"
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeSelected": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "撤销"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "项……"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokedPending": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "项已撤销，等待设备处理"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.search": [
+    {
+      "type": 0,
+      "value": "搜索用户或设备"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.selectEntry": [
+    {
+      "type": 0,
+      "value": "选择"
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.selected": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "已选择"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "项"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.sent": [
+    {
+      "type": 0,
+      "value": "已发送"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.showEntries": [
+    {
+      "type": 0,
+      "value": "显示"
+    },
+    {
+      "type": 1,
+      "value": "device"
+    },
+    {
+      "type": 0,
+      "value": "上的下载"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.showMore": [
+    {
+      "type": 0,
+      "value": "显示更多"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.sort": [
+    {
+      "type": 0,
+      "value": "排序"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.sortLastSeen": [
+    {
+      "type": 0,
+      "value": "最久未在线优先"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.sortSize": [
+    {
+      "type": 0,
+      "value": "设备占用最多优先"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.staleFilter": [
+    {
+      "type": 6,
+      "value": "days",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "days_text"
+            },
+            {
+              "type": 0,
+              "value": "天以上未在线"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.status.cancelled": [
+    {
+      "type": 0,
+      "value": "已取消"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.status.downloading": [
+    {
+      "type": 0,
+      "value": "正在下载"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.status.failed": [
+    {
+      "type": 0,
+      "value": "失败"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.status.finished": [
+    {
+      "type": 0,
+      "value": "已完成"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.status.revoked": [
+    {
+      "type": 0,
+      "value": "已撤销"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.status.waiting": [
+    {
+      "type": 0,
+      "value": "等待中"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.unknownPlatform": [
+    {
+      "type": 0,
+      "value": "未知平台"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.unknownSeries": [
+    {
+      "type": 0,
+      "value": "未知剧集"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.unknownTitle": [
+    {
+      "type": 0,
+      "value": "未知标题"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.waiting": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "项等待中"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.history.allKept": [
+    {
+      "type": 0,
+      "value": "所有保留的历史记录"
+    }
+  ],
+  "web.admin.downloads.history.allLocations": [
+    {
+      "type": 0,
+      "value": "所有位置"
+    }
+  ],
+  "web.admin.downloads.history.automatic": [
+    {
+      "type": 0,
+      "value": "自动"
+    }
+  ],
+  "web.admin.downloads.history.cacheDetail": [
+    {
+      "type": 0,
+      "value": "自上次使用后起算"
+    }
+  ],
+  "web.admin.downloads.history.cacheFor": [
+    {
+      "type": 0,
+      "value": "缓存文件保留时长"
+    }
+  ],
+  "web.admin.downloads.history.cacheHours": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "小时"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.history.column.by": [
+    {
+      "type": 0,
+      "value": "操作者"
+    }
+  ],
+  "web.admin.downloads.history.column.item": [
+    {
+      "type": 0,
+      "value": "项目"
+    }
+  ],
+  "web.admin.downloads.history.column.location": [
+    {
+      "type": 0,
+      "value": "位置"
+    }
+  ],
+  "web.admin.downloads.history.column.size": [
+    {
+      "type": 0,
+      "value": "大小"
+    }
+  ],
+  "web.admin.downloads.history.column.whatHappened": [
+    {
+      "type": 0,
+      "value": "事件"
+    }
+  ],
+  "web.admin.downloads.history.column.when": [
+    {
+      "type": 0,
+      "value": "时间"
+    }
+  ],
+  "web.admin.downloads.history.deviceConfirmed": [
+    {
+      "type": 0,
+      "value": "设备已确认"
+    }
+  ],
+  "web.admin.downloads.history.devices": [
+    {
+      "type": 0,
+      "value": "设备"
+    }
+  ],
+  "web.admin.downloads.history.diskCeiling": [
+    {
+      "type": 0,
+      "value": "磁盘上限"
+    }
+  ],
+  "web.admin.downloads.history.diskCeilingDetail": [
+    {
+      "type": 0,
+      "value": "超出后提前清除缓存文件"
+    }
+  ],
+  "web.admin.downloads.history.diskCeilingValue": [
+    {
+      "type": 1,
+      "value": "percent"
+    },
+    {
+      "type": 0,
+      "value": "%"
+    }
+  ],
+  "web.admin.downloads.history.empty": [
+    {
+      "type": 0,
+      "value": "此期间没有清理或撤销任何内容。"
+    }
+  ],
+  "web.admin.downloads.history.everyReason": [
+    {
+      "type": 0,
+      "value": "所有原因"
+    }
+  ],
+  "web.admin.downloads.history.freed": [
+    {
+      "type": 0,
+      "value": "已释放（30天）"
+    }
+  ],
+  "web.admin.downloads.history.freedDetail": [
+    {
+      "type": 0,
+      "value": "服务器和节点"
+    }
+  ],
+  "web.admin.downloads.history.kept": [
+    {
+      "type": 0,
+      "value": "历史记录保留"
+    }
+  ],
+  "web.admin.downloads.history.keptDetail": [
+    {
+      "type": 0,
+      "value": "每次清理或操作记录一行"
+    }
+  ],
+  "web.admin.downloads.history.keptValue": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": "天"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.history.lastDays": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "最近"
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": "天"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.history.loadFailed": [
+    {
+      "type": 0,
+      "value": "无法读取历史记录。"
+    }
+  ],
+  "web.admin.downloads.history.locationLabel": [
+    {
+      "type": 0,
+      "value": "位置"
+    }
+  ],
+  "web.admin.downloads.history.reasonLabel": [
+    {
+      "type": 0,
+      "value": "原因"
+    }
+  ],
+  "web.admin.downloads.history.waitingForDevice": [
+    {
+      "type": 0,
+      "value": "等待设备确认"
+    }
+  ],
+  "web.admin.downloads.history.whenLabel": [
+    {
+      "type": 0,
+      "value": "时间"
+    }
+  ],
+  "web.admin.downloads.location.budget": [
+    {
+      "type": 0,
+      "value": "存储配额"
+    }
+  ],
+  "web.admin.downloads.location.budgetCustom": [
+    {
+      "type": 0,
+      "value": "自定义"
+    }
+  ],
+  "web.admin.downloads.location.budgetDefault": [
+    {
+      "type": 0,
+      "value": "默认"
+    }
+  ],
+  "web.admin.downloads.location.budgetHelp": [
+    {
+      "type": 0,
+      "value": "当前已存储"
+    },
+    {
+      "type": 1,
+      "value": "size"
+    },
+    {
+      "type": 0,
+      "value": "。超出配额时，Silo会提前删除缓存文件，最久未使用的优先删除。设备仍在等待的文件会保留。"
+    }
+  ],
+  "web.admin.downloads.location.budgetInput": [
+    {
+      "type": 0,
+      "value": "配额（GB）"
+    }
+  ],
+  "web.admin.downloads.location.budgetNone": [
+    {
+      "type": 0,
+      "value": "无"
+    }
+  ],
+  "web.admin.downloads.location.budgetNoneHint": [
+    {
+      "type": 0,
+      "value": "仅受磁盘上限限制"
+    }
+  ],
+  "web.admin.downloads.location.ceilingNote": [
+    {
+      "type": 0,
+      "value": "磁盘上限："
+    },
+    {
+      "type": 1,
+      "value": "percent"
+    },
+    {
+      "type": 0,
+      "value": "%，在"
+    },
+    {
+      "type": 8,
+      "value": "link",
+      "children": [
+        {
+          "type": 0,
+          "value": "设置→下载"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": "中为所有位置统一设置。"
+    }
+  ],
+  "web.admin.downloads.location.close": [
+    {
+      "type": 0,
+      "value": "关闭"
+    }
+  ],
+  "web.admin.downloads.location.defaultBudget": [
+    {
+      "type": 0,
+      "value": "未单独设置配额的位置所用的存储配额"
+    }
+  ],
+  "web.admin.downloads.location.dirChangeNoDir": [
+    {
+      "type": 0,
+      "value": "更改目录不会移动文件。在此处已存储的"
+    },
+    {
+      "type": 1,
+      "value": "stored"
+    },
+    {
+      "type": 0,
+      "value": "中，"
+    },
+    {
+      "type": 8,
+      "value": "b",
+      "children": [
+        {
+          "type": 1,
+          "value": "in_use"
+        },
+        {
+          "type": 0,
+          "value": "正在使用"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": "的文件会在新目录中重新准备，"
+    },
+    {
+      "type": 8,
+      "value": "b",
+      "children": [
+        {
+          "type": 1,
+          "value": "cached"
+        },
+        {
+          "type": 0,
+          "value": "已缓存"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": "的文件会被丢弃。旧文件会保留在旧目录中，直到你删除它们。"
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "重启后会应用此更改。"
+    }
+  ],
+  "web.admin.downloads.location.dirChangeWithDir": [
+    {
+      "type": 0,
+      "value": "更改目录不会移动文件。在此处已存储的"
+    },
+    {
+      "type": 1,
+      "value": "stored"
+    },
+    {
+      "type": 0,
+      "value": "中，"
+    },
+    {
+      "type": 8,
+      "value": "b",
+      "children": [
+        {
+          "type": 1,
+          "value": "in_use"
+        },
+        {
+          "type": 0,
+          "value": "正在使用"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": "的文件会在新目录中重新准备，"
+    },
+    {
+      "type": 8,
+      "value": "b",
+      "children": [
+        {
+          "type": 1,
+          "value": "cached"
+        },
+        {
+          "type": 0,
+          "value": "已缓存"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": "的文件会被丢弃。旧文件会保留在"
+    },
+    {
+      "type": 8,
+      "value": "code",
+      "children": [
+        {
+          "type": 1,
+          "value": "dir"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": "中，直到你删除它们。"
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "重启后会应用此更改。"
+    }
+  ],
+  "web.admin.downloads.location.dirError": [
+    {
+      "type": 0,
+      "value": "请使用绝对路径。"
+    }
+  ],
+  "web.admin.downloads.location.dirHelpCluster": [
+    {
+      "type": 0,
+      "value": "留空则使用"
+    },
+    {
+      "type": 8,
+      "value": "code",
+      "children": [
+        {
+          "type": 1,
+          "value": "dir"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": "，即设置→下载中的目录；该目录必须在此节点上存在。使用单独的磁盘可避免下载与实时转码争抢资源。"
+    }
+  ],
+  "web.admin.downloads.location.dirHelpDefault": [
+    {
+      "type": 0,
+      "value": "留空则使用此节点转码目录中的"
+    },
+    {
+      "type": 8,
+      "value": "code",
+      "children": [
+        {
+          "type": 0,
+          "value": "download-artifacts"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": "。使用单独的磁盘可避免下载与实时转码争抢资源。"
+    }
+  ],
+  "web.admin.downloads.location.dirPlaceholder": [
+    {
+      "type": 0,
+      "value": "转码目录中的download-artifacts"
+    }
+  ],
+  "web.admin.downloads.location.directory": [
+    {
+      "type": 0,
+      "value": "已准备文件目录"
+    }
+  ],
+  "web.admin.downloads.location.diskCeiling": [
+    {
+      "type": 0,
+      "value": "磁盘上限"
+    }
+  ],
+  "web.admin.downloads.location.gb": [
+    {
+      "type": 0,
+      "value": "GB"
+    }
+  ],
+  "web.admin.downloads.location.gbError": [
+    {
+      "type": 0,
+      "value": "请输入以GB为单位的配额。"
+    }
+  ],
+  "web.admin.downloads.location.keepCached": [
+    {
+      "type": 0,
+      "value": "缓存文件保留时长"
+    }
+  ],
+  "web.admin.downloads.location.keepCachedValue": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "最后一次使用后"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "小时"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.location.loadingNode": [
+    {
+      "type": 0,
+      "value": "正在加载节点……"
+    }
+  ],
+  "web.admin.downloads.location.noBudget": [
+    {
+      "type": 0,
+      "value": "无配额"
+    }
+  ],
+  "web.admin.downloads.location.nodeDescription": [
+    {
+      "type": 0,
+      "value": "此节点存放已准备下载文件的位置，以及可存放的容量。"
+    }
+  ],
+  "web.admin.downloads.location.nodeError": [
+    {
+      "type": 0,
+      "value": "无法读取此节点。请重新加载后重试。"
+    }
+  ],
+  "web.admin.downloads.location.nodeTitle": [
+    {
+      "type": 0,
+      "value": "编辑位置 · "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    }
+  ],
+  "web.admin.downloads.location.openSettings": [
+    {
+      "type": 0,
+      "value": "打开下载设置"
+    }
+  ],
+  "web.admin.downloads.location.percent": [
+    {
+      "type": 1,
+      "value": "percent"
+    },
+    {
+      "type": 0,
+      "value": "%"
+    }
+  ],
+  "web.admin.downloads.location.saving": [
+    {
+      "type": 0,
+      "value": "正在保存……"
+    }
+  ],
+  "web.admin.downloads.location.serverDescription": [
+    {
+      "type": 0,
+      "value": "服务器的已准备文件目录和默认配额属于服务器设置。"
+    }
+  ],
+  "web.admin.downloads.location.serverTitle": [
+    {
+      "type": 0,
+      "value": "编辑位置 · 服务器"
+    }
+  ],
+  "web.admin.downloads.location.sharesScratch": [
+    {
+      "type": 0,
+      "value": "当前目录与转码临时文件位于同一磁盘。"
+    }
+  ],
+  "web.admin.downloads.page.subtitle": [
+    {
+      "type": 0,
+      "value": "准备中的下载、服务器和节点上的已准备文件，以及用户设备上的副本。"
+    }
+  ],
+  "web.admin.downloads.page.title": [
+    {
+      "type": 0,
+      "value": "下载"
+    }
+  ],
+  "web.admin.downloads.preparation.actionFailed.cancel": [
+    {
+      "type": 0,
+      "value": "无法取消。请先查看列表再重试。"
+    }
+  ],
+  "web.admin.downloads.preparation.actionFailed.pause": [
+    {
+      "type": 0,
+      "value": "无法暂停。请先查看列表再重试。"
+    }
+  ],
+  "web.admin.downloads.preparation.actionFailed.resume": [
+    {
+      "type": 0,
+      "value": "无法继续。请先查看列表再重试。"
+    }
+  ],
+  "web.admin.downloads.preparation.ago.hours": [
+    {
+      "type": 6,
+      "value": "hours",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "hours_text"
+            },
+            {
+              "type": 0,
+              "value": "小时前"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.ago.justNow": [
+    {
+      "type": 0,
+      "value": "刚刚"
+    }
+  ],
+  "web.admin.downloads.preparation.ago.minutes": [
+    {
+      "type": 6,
+      "value": "minutes",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": "分钟前"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.audioOutput.allTracksConverted": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "=0": {
+          "value": [
+            {
+              "type": 0,
+              "value": "所有音轨→"
+            },
+            {
+              "type": 1,
+              "value": "codec"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "全部"
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": "条音轨→"
+            },
+            {
+              "type": 1,
+              "value": "codec"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.audioOutput.allTracksCopied": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "=0": {
+          "value": [
+            {
+              "type": 0,
+              "value": "已复制所有音轨"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "已复制全部"
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": "条音轨"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.audioOutput.copied": [
+    {
+      "type": 0,
+      "value": "已复制"
+    }
+  ],
+  "web.admin.downloads.preparation.audioOutput.stereoAac": [
+    {
+      "type": 0,
+      "value": "立体声AAC"
+    }
+  ],
+  "web.admin.downloads.preparation.bitrate": [
+    {
+      "type": 1,
+      "value": "value"
+    },
+    {
+      "type": 0,
+      "value": " Mbps"
+    }
+  ],
+  "web.admin.downloads.preparation.byWorker": [
+    {
+      "type": 0,
+      "value": "按工作节点"
+    }
+  ],
+  "web.admin.downloads.preparation.cancelDialog.keep": [
+    {
+      "type": 0,
+      "value": "保留"
+    }
+  ],
+  "web.admin.downloads.preparation.cancelPrompt.cancelOneConfirm": [
+    {
+      "type": 0,
+      "value": "取消作业"
+    }
+  ],
+  "web.admin.downloads.preparation.cancelPrompt.cancelOneTitle": [
+    {
+      "type": 0,
+      "value": "要取消准备"
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "吗？"
+    }
+  ],
+  "web.admin.downloads.preparation.cancelPrompt.confirmMany": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "取消"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "个作业"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.cancelPrompt.encodingLost": [
+    {
+      "type": 0,
+      "value": "编码将停止，进度会丢失。"
+    }
+  ],
+  "web.admin.downloads.preparation.cancelPrompt.noneWaiting": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "没有下载在等待所选作业。"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.cancelPrompt.removeConfirm": [
+    {
+      "type": 0,
+      "value": "移除"
+    }
+  ],
+  "web.admin.downloads.preparation.cancelPrompt.removeFailedTitle": [
+    {
+      "type": 0,
+      "value": "要移除"
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "的失败作业吗？"
+    }
+  ],
+  "web.admin.downloads.preparation.cancelPrompt.titleMany": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "要取消"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "个作业吗？"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.cancelPrompt.waitingFail": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "个等待中的下载将失败，并显示“已被管理员取消”。用户之后可以重新下载，这会启动新的作业。"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.column.output": [
+    {
+      "type": 0,
+      "value": "输出"
+    }
+  ],
+  "web.admin.downloads.preparation.column.progress": [
+    {
+      "type": 0,
+      "value": "进度"
+    }
+  ],
+  "web.admin.downloads.preparation.column.requestedBy": [
+    {
+      "type": 0,
+      "value": "请求者"
+    }
+  ],
+  "web.admin.downloads.preparation.column.title": [
+    {
+      "type": 0,
+      "value": "标题"
+    }
+  ],
+  "web.admin.downloads.preparation.column.worker": [
+    {
+      "type": 0,
+      "value": "工作节点"
+    }
+  ],
   "web.admin.downloads.preparation.compactEpisodeTitle": [
     {
       "type": 1,
@@ -3947,6 +5794,248 @@
     {
       "type": 1,
       "value": "code"
+    }
+  ],
+  "web.admin.downloads.preparation.details.audio": [
+    {
+      "type": 0,
+      "value": "音频"
+    }
+  ],
+  "web.admin.downloads.preparation.details.chip": [
+    {
+      "type": 0,
+      "value": "准备"
+    }
+  ],
+  "web.admin.downloads.preparation.details.container": [
+    {
+      "type": 0,
+      "value": "容器"
+    }
+  ],
+  "web.admin.downloads.preparation.details.encoded": [
+    {
+      "type": 0,
+      "value": "已编码"
+    }
+  ],
+  "web.admin.downloads.preparation.details.encodedOf": [
+    {
+      "type": 1,
+      "value": "encoded"
+    },
+    {
+      "type": 0,
+      "value": "/"
+    },
+    {
+      "type": 1,
+      "value": "duration"
+    }
+  ],
+  "web.admin.downloads.preparation.details.encodedOfPercent": [
+    {
+      "type": 1,
+      "value": "encoded"
+    },
+    {
+      "type": 0,
+      "value": "/"
+    },
+    {
+      "type": 1,
+      "value": "duration"
+    },
+    {
+      "type": 0,
+      "value": "（"
+    },
+    {
+      "type": 1,
+      "value": "percent"
+    },
+    {
+      "type": 0,
+      "value": "%）"
+    }
+  ],
+  "web.admin.downloads.preparation.details.error": [
+    {
+      "type": 0,
+      "value": "错误"
+    }
+  ],
+  "web.admin.downloads.preparation.details.heading": [
+    {
+      "type": 0,
+      "value": "作业详情"
+    }
+  ],
+  "web.admin.downloads.preparation.details.headingWithFfmpeg": [
+    {
+      "type": 0,
+      "value": "作业详情和FFmpeg输出"
+    }
+  ],
+  "web.admin.downloads.preparation.details.hideFfmpeg": [
+    {
+      "type": 0,
+      "value": "隐藏FFmpeg"
+    }
+  ],
+  "web.admin.downloads.preparation.details.job": [
+    {
+      "type": 0,
+      "value": "作业"
+    }
+  ],
+  "web.admin.downloads.preparation.details.lastTry": [
+    {
+      "type": 0,
+      "value": "上次尝试"
+    }
+  ],
+  "web.admin.downloads.preparation.details.noWaiting": [
+    {
+      "type": 0,
+      "value": "没有等待中的下载"
+    }
+  ],
+  "web.admin.downloads.preparation.details.notAssignedYet": [
+    {
+      "type": 0,
+      "value": "尚未分配"
+    }
+  ],
+  "web.admin.downloads.preparation.details.output": [
+    {
+      "type": 0,
+      "value": "输出"
+    }
+  ],
+  "web.admin.downloads.preparation.details.requestedBy": [
+    {
+      "type": 0,
+      "value": "请求者"
+    }
+  ],
+  "web.admin.downloads.preparation.details.requesterProfile": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 1,
+      "value": "profile"
+    }
+  ],
+  "web.admin.downloads.preparation.details.requesterWaiting": [
+    {
+      "type": 0,
+      "value": "等待中"
+    }
+  ],
+  "web.admin.downloads.preparation.details.size": [
+    {
+      "type": 0,
+      "value": "大小"
+    }
+  ],
+  "web.admin.downloads.preparation.details.source": [
+    {
+      "type": 0,
+      "value": "来源"
+    }
+  ],
+  "web.admin.downloads.preparation.details.speed": [
+    {
+      "type": 0,
+      "value": "速度"
+    }
+  ],
+  "web.admin.downloads.preparation.details.speedRealtime": [
+    {
+      "type": 1,
+      "value": "speed"
+    },
+    {
+      "type": 0,
+      "value": "实时速度"
+    }
+  ],
+  "web.admin.downloads.preparation.details.started": [
+    {
+      "type": 0,
+      "value": "开始时间"
+    }
+  ],
+  "web.admin.downloads.preparation.details.startedAgo": [
+    {
+      "type": 1,
+      "value": "time"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 1,
+      "value": "elapsed"
+    },
+    {
+      "type": 0,
+      "value": "前"
+    }
+  ],
+  "web.admin.downloads.preparation.details.status": [
+    {
+      "type": 0,
+      "value": "状态"
+    }
+  ],
+  "web.admin.downloads.preparation.details.toneMap": [
+    {
+      "type": 0,
+      "value": "色调映射"
+    }
+  ],
+  "web.admin.downloads.preparation.details.video": [
+    {
+      "type": 0,
+      "value": "视频"
+    }
+  ],
+  "web.admin.downloads.preparation.details.viewLogs": [
+    {
+      "type": 0,
+      "value": "查看日志"
+    }
+  ],
+  "web.admin.downloads.preparation.details.worker": [
+    {
+      "type": 0,
+      "value": "工作节点"
+    }
+  ],
+  "web.admin.downloads.preparation.details.workerValue": [
+    {
+      "type": 1,
+      "value": "kind"
+    },
+    {
+      "type": 1,
+      "value": "name"
+    }
+  ],
+  "web.admin.downloads.preparation.empty": [
+    {
+      "type": 0,
+      "value": "没有正在准备的下载"
     }
   ],
   "web.admin.downloads.preparation.episodeCode": [
@@ -3967,6 +6056,30 @@
       "value": "episode"
     }
   ],
+  "web.admin.downloads.preparation.ffmpeg.empty": [
+    {
+      "type": 0,
+      "value": "此作业暂无FFmpeg输出。尝试开始后才会显示输出；运行旧版本的工作节点不会发送输出。"
+    }
+  ],
+  "web.admin.downloads.preparation.ffmpeg.event": [
+    {
+      "type": 0,
+      "value": "事件"
+    }
+  ],
+  "web.admin.downloads.preparation.ffmpeg.loading": [
+    {
+      "type": 0,
+      "value": "正在加载FFmpeg输出……"
+    }
+  ],
+  "web.admin.downloads.preparation.ffmpeg.refreshing": [
+    {
+      "type": 0,
+      "value": "正在刷新……"
+    }
+  ],
   "web.admin.downloads.preparation.fileFallback": [
     {
       "type": 0,
@@ -3975,6 +6088,30 @@
     {
       "type": 1,
       "value": "id"
+    }
+  ],
+  "web.admin.downloads.preparation.filter.clear": [
+    {
+      "type": 0,
+      "value": "清除筛选"
+    }
+  ],
+  "web.admin.downloads.preparation.filter.clearAll": [
+    {
+      "type": 0,
+      "value": "清除所有筛选"
+    }
+  ],
+  "web.admin.downloads.preparation.filter.label": [
+    {
+      "type": 0,
+      "value": "筛选下载准备"
+    }
+  ],
+  "web.admin.downloads.preparation.filter.placeholder": [
+    {
+      "type": 0,
+      "value": "按标题、用户、设备或工作节点筛选……"
     }
   ],
   "web.admin.downloads.preparation.kind.remux": [
@@ -3997,6 +6134,227 @@
     {
       "type": 1,
       "value": "target"
+    }
+  ],
+  "web.admin.downloads.preparation.listingFirst": [
+    {
+      "type": 6,
+      "value": "total",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "仅列出"
+            },
+            {
+              "type": 1,
+              "value": "total_text"
+            },
+            {
+              "type": 0,
+              "value": "个作业中的前"
+            },
+            {
+              "type": 1,
+              "value": "shown"
+            },
+            {
+              "type": 0,
+              "value": "个。运行中的作业始终排在最前。"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.loading": [
+    {
+      "type": 0,
+      "value": "正在加载下载准备……"
+    }
+  ],
+  "web.admin.downloads.preparation.noMatches": [
+    {
+      "type": 0,
+      "value": "没有符合筛选条件的作业"
+    }
+  ],
+  "web.admin.downloads.preparation.notAssigned": [
+    {
+      "type": 0,
+      "value": "未分配"
+    }
+  ],
+  "web.admin.downloads.preparation.output.hdrToSdr": [
+    {
+      "type": 0,
+      "value": "HDR → SDR"
+    }
+  ],
+  "web.admin.downloads.preparation.output.remux": [
+    {
+      "type": 1,
+      "value": "container"
+    },
+    {
+      "type": 0,
+      "value": " · 直接复制流"
+    }
+  ],
+  "web.admin.downloads.preparation.output.videoCopied": [
+    {
+      "type": 0,
+      "value": "视频直接复制"
+    }
+  ],
+  "web.admin.downloads.preparation.progress.afterAttempts": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "尝试"
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": "次后"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.progress.attempt": [
+    {
+      "type": 0,
+      "value": "第"
+    },
+    {
+      "type": 1,
+      "value": "attempt"
+    },
+    {
+      "type": 0,
+      "value": "次尝试（共"
+    },
+    {
+      "type": 1,
+      "value": "max"
+    },
+    {
+      "type": 0,
+      "value": "次）"
+    },
+    {
+      "type": 1,
+      "value": "retry_in"
+    }
+  ],
+  "web.admin.downloads.preparation.progress.failed": [
+    {
+      "type": 0,
+      "value": "失败"
+    }
+  ],
+  "web.admin.downloads.preparation.progress.label": [
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": "进度"
+    }
+  ],
+  "web.admin.downloads.preparation.progress.noReports": [
+    {
+      "type": 0,
+      "value": "此工作节点不报告进度"
+    }
+  ],
+  "web.admin.downloads.preparation.progress.paused": [
+    {
+      "type": 0,
+      "value": "已暂停"
+    }
+  ],
+  "web.admin.downloads.preparation.progress.percent": [
+    {
+      "type": 1,
+      "value": "percent"
+    },
+    {
+      "type": 0,
+      "value": "%"
+    }
+  ],
+  "web.admin.downloads.preparation.progress.queuedNext": [
+    {
+      "type": 0,
+      "value": "已排队 · 下一个"
+    }
+  ],
+  "web.admin.downloads.preparation.progress.queuedPosition": [
+    {
+      "type": 0,
+      "value": "已排队 · 第"
+    },
+    {
+      "type": 1,
+      "value": "position"
+    },
+    {
+      "type": 0,
+      "value": "位"
+    }
+  ],
+  "web.admin.downloads.preparation.progress.queuedWaiting": [
+    {
+      "type": 0,
+      "value": "已排队 · 等待中"
+    }
+  ],
+  "web.admin.downloads.preparation.progress.runningElapsed": [
+    {
+      "type": 1,
+      "value": "label"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 1,
+      "value": "elapsed"
+    }
+  ],
+  "web.admin.downloads.preparation.progress.waitingFirstReport": [
+    {
+      "type": 0,
+      "value": "正在等待首次进度报告"
+    }
+  ],
+  "web.admin.downloads.preparation.progress.waitingToRetry": [
+    {
+      "type": 0,
+      "value": "等待重试"
+    }
+  ],
+  "web.admin.downloads.preparation.progress.wontStart": [
+    {
+      "type": 0,
+      "value": "恢复前不会开始"
     }
   ],
   "web.admin.downloads.preparation.remaining.hours": [
@@ -4090,6 +6448,215 @@
       "value": "剩余不到1分钟"
     }
   ],
+  "web.admin.downloads.preparation.requester.unnamedDevice": [
+    {
+      "type": 0,
+      "value": "未命名设备"
+    }
+  ],
+  "web.admin.downloads.preparation.requester.userFallback": [
+    {
+      "type": 0,
+      "value": "用户#"
+    },
+    {
+      "type": 1,
+      "value": "id"
+    }
+  ],
+  "web.admin.downloads.preparation.requester.webDownload": [
+    {
+      "type": 0,
+      "value": "网页下载"
+    }
+  ],
+  "web.admin.downloads.preparation.requesters.deviceMore": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "device"
+            },
+            {
+              "type": 0,
+              "value": " · 另有"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "个"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.requesters.none": [
+    {
+      "type": 0,
+      "value": "没有等待中的下载"
+    }
+  ],
+  "web.admin.downloads.preparation.retryIn.minutes": [
+    {
+      "type": 6,
+      "value": "minutes",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "minutes_text"
+            },
+            {
+              "type": 0,
+              "value": "分钟后"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.retryIn.now": [
+    {
+      "type": 0,
+      "value": "立即"
+    }
+  ],
+  "web.admin.downloads.preparation.retryIn.seconds": [
+    {
+      "type": 6,
+      "value": "seconds",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": "秒后"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.row.cancelLabel": [
+    {
+      "type": 0,
+      "value": "取消"
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
+  "web.admin.downloads.preparation.row.cancelTitle": [
+    {
+      "type": 0,
+      "value": "取消"
+    }
+  ],
+  "web.admin.downloads.preparation.row.details": [
+    {
+      "type": 0,
+      "value": "详情"
+    }
+  ],
+  "web.admin.downloads.preparation.row.detailsLabel": [
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": "的详情"
+    }
+  ],
+  "web.admin.downloads.preparation.row.pauseLabel": [
+    {
+      "type": 0,
+      "value": "暂停"
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
+  "web.admin.downloads.preparation.row.pauseRunningTitle": [
+    {
+      "type": 0,
+      "value": "暂停：停止编码，恢复后将从头开始"
+    }
+  ],
+  "web.admin.downloads.preparation.row.pauseWaitingTitle": [
+    {
+      "type": 0,
+      "value": "暂停：保留在队列中的位置，但不会开始"
+    }
+  ],
+  "web.admin.downloads.preparation.row.removeLabel": [
+    {
+      "type": 0,
+      "value": "移除"
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
+  "web.admin.downloads.preparation.row.removeTitle": [
+    {
+      "type": 0,
+      "value": "移除此失败的作业"
+    }
+  ],
+  "web.admin.downloads.preparation.row.resumeLabel": [
+    {
+      "type": 0,
+      "value": "恢复"
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
+  "web.admin.downloads.preparation.row.resumeTitle": [
+    {
+      "type": 0,
+      "value": "恢复"
+    }
+  ],
+  "web.admin.downloads.preparation.row.select": [
+    {
+      "type": 0,
+      "value": "选择"
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
+  "web.admin.downloads.preparation.row.working": [
+    {
+      "type": 0,
+      "value": "正在处理"
+    }
+  ],
   "web.admin.downloads.preparation.running.encoding": [
     {
       "type": 0,
@@ -4100,6 +6667,587 @@
     {
       "type": 0,
       "value": "正在Remux"
+    }
+  ],
+  "web.admin.downloads.preparation.selection.cancelCount": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "取消"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "项"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.selection.clear": [
+    {
+      "type": 0,
+      "value": "清除选择"
+    }
+  ],
+  "web.admin.downloads.preparation.selection.count": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "已选择"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "项"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.selection.pause": [
+    {
+      "type": 0,
+      "value": "暂停"
+    }
+  ],
+  "web.admin.downloads.preparation.selection.pauseCount": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "暂停"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "项"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.selection.resume": [
+    {
+      "type": 0,
+      "value": "恢复"
+    }
+  ],
+  "web.admin.downloads.preparation.selection.resumeCount": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "恢复"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "项"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.selection.toolbarLabel": [
+    {
+      "type": 0,
+      "value": "已选择的准备作业"
+    }
+  ],
+  "web.admin.downloads.preparation.showing": [
+    {
+      "type": 6,
+      "value": "total",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "显示"
+            },
+            {
+              "type": 1,
+              "value": "total_text"
+            },
+            {
+              "type": 0,
+              "value": "个作业中的"
+            },
+            {
+              "type": 1,
+              "value": "shown"
+            },
+            {
+              "type": 0,
+              "value": "个"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.sourceAudio.tracks": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": "条音轨 · "
+            },
+            {
+              "type": 1,
+              "value": "codecs"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.state.failed": [
+    {
+      "type": 0,
+      "value": "失败（24小时）"
+    }
+  ],
+  "web.admin.downloads.preparation.state.paused": [
+    {
+      "type": 0,
+      "value": "已暂停"
+    }
+  ],
+  "web.admin.downloads.preparation.state.queued": [
+    {
+      "type": 0,
+      "value": "已排队"
+    }
+  ],
+  "web.admin.downloads.preparation.state.retrying": [
+    {
+      "type": 0,
+      "value": "正在重试"
+    }
+  ],
+  "web.admin.downloads.preparation.state.running": [
+    {
+      "type": 0,
+      "value": "正在编码"
+    }
+  ],
+  "web.admin.downloads.preparation.stateBarLabel": [
+    {
+      "type": 0,
+      "value": "下载准备状态"
+    }
+  ],
+  "web.admin.downloads.preparation.stateHeading": [
+    {
+      "type": 0,
+      "value": "状态"
+    }
+  ],
+  "web.admin.downloads.preparation.status.failed": [
+    {
+      "type": 0,
+      "value": "失败"
+    }
+  ],
+  "web.admin.downloads.preparation.status.failedAgo": [
+    {
+      "type": 1,
+      "value": "ago"
+    },
+    {
+      "type": 0,
+      "value": "失败"
+    }
+  ],
+  "web.admin.downloads.preparation.status.paused": [
+    {
+      "type": 0,
+      "value": "已暂停"
+    }
+  ],
+  "web.admin.downloads.preparation.status.pausedAgo": [
+    {
+      "type": 1,
+      "value": "ago"
+    },
+    {
+      "type": 0,
+      "value": "暂停"
+    }
+  ],
+  "web.admin.downloads.preparation.status.queued": [
+    {
+      "type": 0,
+      "value": "已排队"
+    }
+  ],
+  "web.admin.downloads.preparation.status.queuedPosition": [
+    {
+      "type": 0,
+      "value": "已排队 · 第"
+    },
+    {
+      "type": 1,
+      "value": "position"
+    },
+    {
+      "type": 0,
+      "value": "位"
+    }
+  ],
+  "web.admin.downloads.preparation.status.retrying": [
+    {
+      "type": 1,
+      "value": "retry_in"
+    },
+    {
+      "type": 0,
+      "value": "重试 · 第"
+    },
+    {
+      "type": 1,
+      "value": "attempt"
+    },
+    {
+      "type": 0,
+      "value": "次尝试（共"
+    },
+    {
+      "type": 1,
+      "value": "max"
+    },
+    {
+      "type": 0,
+      "value": "次）"
+    }
+  ],
+  "web.admin.downloads.preparation.status.running": [
+    {
+      "type": 1,
+      "value": "label"
+    },
+    {
+      "type": 0,
+      "value": " · 第"
+    },
+    {
+      "type": 1,
+      "value": "attempt"
+    },
+    {
+      "type": 0,
+      "value": "次尝试（共"
+    },
+    {
+      "type": 1,
+      "value": "max"
+    },
+    {
+      "type": 0,
+      "value": "次）"
+    }
+  ],
+  "web.admin.downloads.preparation.subtitle.episode": [
+    {
+      "type": 1,
+      "value": "code"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 1,
+      "value": "series"
+    }
+  ],
+  "web.admin.downloads.preparation.subtitle.movie": [
+    {
+      "type": 0,
+      "value": "电影"
+    }
+  ],
+  "web.admin.downloads.preparation.summary.alreadyFinished": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "个作业已完成或已被取消。"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.summary.alreadyPaused": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "个作业已处于暂停状态。"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.summary.canceled": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "已取消"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "个作业。"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.summary.notPaused": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "个作业未处于暂停状态。"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.summary.nothingChanged": [
+    {
+      "type": 0,
+      "value": "没有任何更改。"
+    }
+  ],
+  "web.admin.downloads.preparation.summary.paused": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "已暂停"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "个作业。"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.summary.resumed": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "已恢复"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "个作业。"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.summary.skippedFailed": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "已跳过"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "个失败的作业。"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.table.clearSelection": [
+    {
+      "type": 0,
+      "value": "清除选择"
+    }
+  ],
+  "web.admin.downloads.preparation.table.selectAll": [
+    {
+      "type": 0,
+      "value": "选择所有显示的作业"
+    }
+  ],
+  "web.admin.downloads.preparation.toneMap.hardware": [
+    {
+      "type": 0,
+      "value": "HDR → SDR（硬件）"
+    }
+  ],
+  "web.admin.downloads.preparation.toneMap.software": [
+    {
+      "type": 0,
+      "value": "HDR → SDR（软件）"
+    }
+  ],
+  "web.admin.downloads.preparation.toneMap.unnamed": [
+    {
+      "type": 0,
+      "value": "HDR → SDR"
+    }
+  ],
+  "web.admin.downloads.preparation.unavailable": [
+    {
+      "type": 0,
+      "value": "此服务器不支持下载准备。"
+    }
+  ],
+  "web.admin.downloads.preparation.videoOutput.copied": [
+    {
+      "type": 0,
+      "value": "直接复制"
+    }
+  ],
+  "web.admin.downloads.preparation.videoOutput.upTo": [
+    {
+      "type": 0,
+      "value": "最高"
+    },
+    {
+      "type": 1,
+      "value": "bitrate"
     }
   ],
   "web.admin.downloads.preparation.worker.localServer": [
@@ -4122,6 +7270,2138 @@
     {
       "type": 1,
       "value": "id"
+    }
+  ],
+  "web.admin.downloads.preparation.worker.server": [
+    {
+      "type": 0,
+      "value": "服务器"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.aDevice": [
+    {
+      "type": 0,
+      "value": "某台设备"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.allFormats": [
+    {
+      "type": 0,
+      "value": "所有格式"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.allLocations": [
+    {
+      "type": 0,
+      "value": "所有位置"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.clear": [
+    {
+      "type": 0,
+      "value": "清除"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.column.lastUsed": [
+    {
+      "type": 0,
+      "value": "上次使用"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.column.location": [
+    {
+      "type": 0,
+      "value": "位置"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.column.onDisk": [
+    {
+      "type": 0,
+      "value": "磁盘占用"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.column.preparedAs": [
+    {
+      "type": 0,
+      "value": "准备方式"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.column.state": [
+    {
+      "type": 0,
+      "value": "状态"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.column.title": [
+    {
+      "type": 0,
+      "value": "标题"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.column.usedBy": [
+    {
+      "type": 0,
+      "value": "使用者"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.delete": [
+    {
+      "type": 0,
+      "value": "删除……"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.deleteDeletedPart": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "已删除"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "个"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.deleteError": [
+    {
+      "type": 0,
+      "value": "无法删除这些文件。"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.deleteFailed": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "个文件无法删除。请查看服务器日志。"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.deleteFailedPart": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "个文件无法删除"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.deleteFailedSome": [
+    {
+      "type": 1,
+      "value": "failed"
+    },
+    {
+      "type": 0,
+      "value": "；"
+    },
+    {
+      "type": 1,
+      "value": "deleted"
+    },
+    {
+      "type": 0,
+      "value": "。请查看服务器日志。"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.deleted": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "已删除"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "个已准备文件（"
+            },
+            {
+              "type": 1,
+              "value": "size"
+            },
+            {
+              "type": 0,
+              "value": "）"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.deletedSkipped": [
+    {
+      "type": 1,
+      "value": "deleted"
+    },
+    {
+      "type": 0,
+      "value": "；"
+    },
+    {
+      "type": 1,
+      "value": "skipped"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.dialog.cachedList": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 8,
+              "value": "b",
+              "children": [
+                {
+                  "type": 1,
+                  "value": "count_text"
+                },
+                {
+                  "type": 0,
+                  "value": "个已缓存"
+                }
+              ]
+            },
+            {
+              "type": 0,
+              "value": " · "
+            },
+            {
+              "type": 1,
+              "value": "names"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.dialog.cachedNote": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "没有设备在等待所选文件。文件将立即删除，而不是等到过期时。"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.dialog.deleteCached": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "删除"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "个已缓存文件"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.dialog.deleteFiles": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "删除"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "个文件"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.dialog.deleting": [
+    {
+      "type": 0,
+      "value": "正在删除……"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.dialog.description": [
+    {
+      "type": 0,
+      "value": "最多释放"
+    },
+    {
+      "type": 1,
+      "value": "size"
+    },
+    {
+      "type": 0,
+      "value": "。已完成下载的设备会保留其副本。"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.dialog.inUseList": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 8,
+              "value": "b",
+              "children": [
+                {
+                  "type": 1,
+                  "value": "count_text"
+                },
+                {
+                  "type": 0,
+                  "value": "个使用中"
+                }
+              ]
+            },
+            {
+              "type": 0,
+              "value": " · "
+            },
+            {
+              "type": 1,
+              "value": "names"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.dialog.inUseNote": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "仍有设备在等待所选文件。如果删除，Silo会为这些设备重新准备。要永久释放空间，请改为在设备副本标签页中撤销下载。"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.dialog.includeInUse": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "同时删除"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "个使用中的文件"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.dialog.title": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "删除"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "个已准备文件？"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.empty": [
+    {
+      "type": 0,
+      "value": "没有匹配的已准备文件。"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.expires": [
+    {
+      "type": 1,
+      "value": "when"
+    },
+    {
+      "type": 0,
+      "value": "过期"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.formatFilter": [
+    {
+      "type": 0,
+      "value": "格式"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.formatRemux": [
+    {
+      "type": 0,
+      "value": "Remux"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.formatTranscode": [
+    {
+      "type": 0,
+      "value": "转码"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.loadError": [
+    {
+      "type": 0,
+      "value": "无法读取已准备文件。"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.locationFilter": [
+    {
+      "type": 0,
+      "value": "位置"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.namesMore": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "names"
+            },
+            {
+              "type": 0,
+              "value": "及其他"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "个"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.nothingDeleted": [
+    {
+      "type": 0,
+      "value": "未删除任何文件：这些文件正在使用中或已不存在。"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.search": [
+    {
+      "type": 0,
+      "value": "搜索标题"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.selectAll": [
+    {
+      "type": 0,
+      "value": "选择所有列出的文件"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.selectFile": [
+    {
+      "type": 0,
+      "value": "选择"
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.selectedCount": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "已选择"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "个"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.selectedInUse": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "个使用中"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.selectionToolbar": [
+    {
+      "type": 0,
+      "value": "所选的已准备文件"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.skippedPart": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "已跳过"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "个"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.sort.created": [
+    {
+      "type": 0,
+      "value": "最新优先"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.sort.lastUsed": [
+    {
+      "type": 0,
+      "value": "最久未使用优先"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.sort.size": [
+    {
+      "type": 0,
+      "value": "最大优先"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.sortFilter": [
+    {
+      "type": 0,
+      "value": "排序"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.staleNever": [
+    {
+      "type": 1,
+      "value": "device"
+    },
+    {
+      "type": 0,
+      "value": " · 从未连接"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.staleSeen": [
+    {
+      "type": 1,
+      "value": "device"
+    },
+    {
+      "type": 0,
+      "value": " · 上次在线"
+    },
+    {
+      "type": 1,
+      "value": "when"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.state.all": [
+    {
+      "type": 0,
+      "value": "使用中和已缓存"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.state.cached": [
+    {
+      "type": 0,
+      "value": "已缓存"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.state.expired": [
+    {
+      "type": 0,
+      "value": "已过期"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.state.inUse": [
+    {
+      "type": 0,
+      "value": "使用中"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.stateFilter": [
+    {
+      "type": 0,
+      "value": "状态"
+    }
+  ],
+  "web.admin.downloads.presentation.budget.amount": [
+    {
+      "type": 0,
+      "value": "预算"
+    },
+    {
+      "type": 1,
+      "value": "size"
+    }
+  ],
+  "web.admin.downloads.presentation.budget.none": [
+    {
+      "type": 0,
+      "value": "无预算"
+    }
+  ],
+  "web.admin.downloads.presentation.budget.sourceCustom": [
+    {
+      "type": 0,
+      "value": "自定义"
+    }
+  ],
+  "web.admin.downloads.presentation.budget.sourceDefault": [
+    {
+      "type": 0,
+      "value": "默认"
+    }
+  ],
+  "web.admin.downloads.presentation.directoryDefault": [
+    {
+      "type": 0,
+      "value": "其转码目录中的download-artifacts"
+    }
+  ],
+  "web.admin.downloads.presentation.event.downloads": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "个下载 · "
+            },
+            {
+              "type": 1,
+              "value": "device"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.presentation.event.downloadsWithOwner": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "个下载 · "
+            },
+            {
+              "type": 1,
+              "value": "device"
+            },
+            {
+              "type": 0,
+              "value": " · "
+            },
+            {
+              "type": 1,
+              "value": "owner"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.presentation.event.files": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "个文件"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.presentation.event.locationDevice": [
+    {
+      "type": 0,
+      "value": "设备"
+    }
+  ],
+  "web.admin.downloads.presentation.event.locationServer": [
+    {
+      "type": 0,
+      "value": "服务器"
+    }
+  ],
+  "web.admin.downloads.presentation.event.unknownDevice": [
+    {
+      "type": 0,
+      "value": "某台设备"
+    }
+  ],
+  "web.admin.downloads.presentation.expires.days": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "天后"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.presentation.expires.hours": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "小时后"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.presentation.expires.minutes": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "分钟后"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.presentation.expires.now": [
+    {
+      "type": 0,
+      "value": "立即"
+    }
+  ],
+  "web.admin.downloads.presentation.file.episode": [
+    {
+      "type": 0,
+      "value": "第"
+    },
+    {
+      "type": 1,
+      "value": "season"
+    },
+    {
+      "type": 0,
+      "value": "季 · 第"
+    },
+    {
+      "type": 1,
+      "value": "episode"
+    },
+    {
+      "type": 0,
+      "value": "集"
+    }
+  ],
+  "web.admin.downloads.presentation.file.episodeWithTitle": [
+    {
+      "type": 0,
+      "value": "第"
+    },
+    {
+      "type": 1,
+      "value": "season"
+    },
+    {
+      "type": 0,
+      "value": "季 · 第"
+    },
+    {
+      "type": 1,
+      "value": "episode"
+    },
+    {
+      "type": 0,
+      "value": "集 "
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
+  "web.admin.downloads.presentation.file.unknownTitle": [
+    {
+      "type": 0,
+      "value": "未知标题"
+    }
+  ],
+  "web.admin.downloads.presentation.reason.adminDelete": [
+    {
+      "type": 0,
+      "value": "由管理员删除"
+    }
+  ],
+  "web.admin.downloads.presentation.reason.budget": [
+    {
+      "type": 0,
+      "value": "超出预算"
+    }
+  ],
+  "web.admin.downloads.presentation.reason.cacheExpired": [
+    {
+      "type": 0,
+      "value": "缓存已过期"
+    }
+  ],
+  "web.admin.downloads.presentation.reason.deviceRemoved": [
+    {
+      "type": 0,
+      "value": "已从设备移除"
+    }
+  ],
+  "web.admin.downloads.presentation.reason.diskCeiling": [
+    {
+      "type": 0,
+      "value": "已达到磁盘上限"
+    }
+  ],
+  "web.admin.downloads.presentation.reason.missing": [
+    {
+      "type": 0,
+      "value": "发现文件丢失"
+    }
+  ],
+  "web.admin.downloads.presentation.reason.revoked": [
+    {
+      "type": 0,
+      "value": "已撤销下载"
+    }
+  ],
+  "web.admin.downloads.presentation.reason.untracked": [
+    {
+      "type": 0,
+      "value": "已删除未跟踪的文件"
+    }
+  ],
+  "web.admin.downloads.presentation.recipe.bitrate": [
+    {
+      "type": 1,
+      "value": "mbps"
+    },
+    {
+      "type": 0,
+      "value": " Mbps"
+    }
+  ],
+  "web.admin.downloads.presentation.recipe.originalQuality": [
+    {
+      "type": 0,
+      "value": "原始画质"
+    }
+  ],
+  "web.admin.downloads.presentation.recipe.remux": [
+    {
+      "type": 0,
+      "value": "Remux为MP4"
+    }
+  ],
+  "web.admin.downloads.presentation.recipe.transcode": [
+    {
+      "type": 0,
+      "value": "转码"
+    }
+  ],
+  "web.admin.downloads.presentation.segment.cached": [
+    {
+      "type": 0,
+      "value": "已缓存"
+    }
+  ],
+  "web.admin.downloads.presentation.segment.free": [
+    {
+      "type": 0,
+      "value": "可用"
+    }
+  ],
+  "web.admin.downloads.presentation.segment.inUse": [
+    {
+      "type": 0,
+      "value": "使用中"
+    }
+  ],
+  "web.admin.downloads.presentation.segment.otherData": [
+    {
+      "type": 0,
+      "value": "其他数据"
+    }
+  ],
+  "web.admin.downloads.presentation.segment.untracked": [
+    {
+      "type": 0,
+      "value": "未跟踪"
+    }
+  ],
+  "web.admin.downloads.presentation.usage.downloading": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "个正在下载"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.presentation.usage.finished": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "个已完成"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.presentation.usage.none": [
+    {
+      "type": 0,
+      "value": "无下载"
+    }
+  ],
+  "web.admin.downloads.presentation.usage.waiting": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "个等待中"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.presentation.warning.ephemeral.body": [
+    {
+      "type": 0,
+      "value": "此文件系统在重启或重新创建容器后不会保留，因此之后所有已准备文件都需要重新准备。请将该目录指向已挂载的卷。"
+    }
+  ],
+  "web.admin.downloads.presentation.warning.ephemeral.bodyWithType": [
+    {
+      "type": 1,
+      "value": "fs_type"
+    },
+    {
+      "type": 0,
+      "value": "在重启或重新创建容器后不会保留，因此之后所有已准备的文件都需要重新准备。请将该目录指向已挂载的卷。"
+    }
+  ],
+  "web.admin.downloads.presentation.warning.ephemeral.title": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "将已准备的文件保存在临时存储上。"
+    }
+  ],
+  "web.admin.downloads.presentation.warning.fill.body": [
+    {
+      "type": 0,
+      "value": "磁盘使用率达到"
+    },
+    {
+      "type": 1,
+      "value": "ceiling"
+    },
+    {
+      "type": 0,
+      "value": "%时，清理会提前删除缓存文件。"
+    }
+  ],
+  "web.admin.downloads.presentation.warning.fill.bodyScratch": [
+    {
+      "type": 0,
+      "value": "磁盘使用率达到"
+    },
+    {
+      "type": 1,
+      "value": "ceiling"
+    },
+    {
+      "type": 0,
+      "value": "%时，清理会提前删除缓存文件。已准备的文件与转码临时文件共用此磁盘，达到"
+    },
+    {
+      "type": 1,
+      "value": "scratch"
+    },
+    {
+      "type": 0,
+      "value": "%时该节点将停止接受播放会话。"
+    }
+  ],
+  "web.admin.downloads.presentation.warning.fill.title": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "的磁盘使用率已达"
+    },
+    {
+      "type": 1,
+      "value": "percent"
+    },
+    {
+      "type": 0,
+      "value": "。"
+    }
+  ],
+  "web.admin.downloads.presentation.warning.offline.body": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "无法访问其上"
+            },
+            {
+              "type": 1,
+              "value": "size"
+            },
+            {
+              "type": 0,
+              "value": "的已准备文件；有"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "项下载正在等待这些文件。"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.presentation.warning.offline.title": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "已离线。"
+    }
+  ],
+  "web.admin.downloads.presentation.warning.replicas.body": [
+    {
+      "type": 0,
+      "value": "所有API服务器应共用同一个已准备文件卷；一台服务器准备的文件可能在另一台上缺失。"
+    }
+  ],
+  "web.admin.downloads.presentation.warning.replicas.title": [
+    {
+      "type": 0,
+      "value": "各API服务器报告的下载目录不一致。"
+    }
+  ],
+  "web.admin.downloads.presentation.warning.stale.body": [
+    {
+      "type": 0,
+      "value": "撤销这些下载可让这些文件过期。"
+    }
+  ],
+  "web.admin.downloads.presentation.warning.stale.title": [
+    {
+      "type": 6,
+      "value": "days",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "有"
+            },
+            {
+              "type": 1,
+              "value": "size"
+            },
+            {
+              "type": 0,
+              "value": "正在等待"
+            },
+            {
+              "type": 1,
+              "value": "days_text"
+            },
+            {
+              "type": 0,
+              "value": "天以上未在线的设备。"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.presentation.warning.untracked.body": [
+    {
+      "type": 0,
+      "value": "Silo没有这些文件的记录，因此清理永远不会移除它们。"
+    }
+  ],
+  "web.admin.downloads.presentation.warning.untracked.title": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "上有"
+    },
+    {
+      "type": 1,
+      "value": "size"
+    },
+    {
+      "type": 0,
+      "value": "未跟踪的文件。"
+    }
+  ],
+  "web.admin.downloads.storage.card.asOf": [
+    {
+      "type": 0,
+      "value": "截至"
+    },
+    {
+      "type": 1,
+      "value": "when"
+    }
+  ],
+  "web.admin.downloads.storage.card.asOfEarlier": [
+    {
+      "type": 0,
+      "value": "截至较早的一次检查"
+    }
+  ],
+  "web.admin.downloads.storage.card.browse": [
+    {
+      "type": 0,
+      "value": "浏览文件"
+    }
+  ],
+  "web.admin.downloads.storage.card.cleanUp": [
+    {
+      "type": 0,
+      "value": "立即清理"
+    }
+  ],
+  "web.admin.downloads.storage.card.diskUsed": [
+    {
+      "type": 0,
+      "value": "已使用"
+    },
+    {
+      "type": 8,
+      "value": "b",
+      "children": [
+        {
+          "type": 1,
+          "value": "used"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": "，共"
+    },
+    {
+      "type": 1,
+      "value": "total"
+    },
+    {
+      "type": 0,
+      "value": "（"
+    },
+    {
+      "type": 1,
+      "value": "percent"
+    },
+    {
+      "type": 0,
+      "value": "）"
+    }
+  ],
+  "web.admin.downloads.storage.card.fullNode": [
+    {
+      "type": 0,
+      "value": "已超出预算且没有可释放的空间；新的准备任务将转到其他位置。"
+    }
+  ],
+  "web.admin.downloads.storage.card.fullServer": [
+    {
+      "type": 0,
+      "value": "已超出预算且没有可释放的空间；本应在此运行的准备任务将等待空间。"
+    }
+  ],
+  "web.admin.downloads.storage.card.notMeasuredOffline": [
+    {
+      "type": 0,
+      "value": "未测量：节点已离线。"
+    }
+  ],
+  "web.admin.downloads.storage.card.ownDisk": [
+    {
+      "type": 0,
+      "value": "独立磁盘"
+    }
+  ],
+  "web.admin.downloads.storage.card.ownDiskWithType": [
+    {
+      "type": 0,
+      "value": "独立磁盘 · "
+    },
+    {
+      "type": 1,
+      "value": "fs_type"
+    }
+  ],
+  "web.admin.downloads.storage.card.pendingDir": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "重启后将移至"
+    },
+    {
+      "type": 8,
+      "value": "code",
+      "children": [
+        {
+          "type": 1,
+          "value": "dir"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": "。"
+    }
+  ],
+  "web.admin.downloads.storage.card.prepared": [
+    {
+      "type": 0,
+      "value": "已准备的文件"
+    },
+    {
+      "type": 8,
+      "value": "b",
+      "children": [
+        {
+          "type": 1,
+          "value": "size"
+        }
+      ]
+    }
+  ],
+  "web.admin.downloads.storage.card.preparedWithBudget": [
+    {
+      "type": 0,
+      "value": "已准备的文件"
+    },
+    {
+      "type": 8,
+      "value": "b",
+      "children": [
+        {
+          "type": 1,
+          "value": "size"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": "，预算"
+    },
+    {
+      "type": 1,
+      "value": "budget"
+    }
+  ],
+  "web.admin.downloads.storage.card.queued": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "项排队等待删除"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.storage.card.recordsDrift": [
+    {
+      "type": 0,
+      "value": "Silo记录显示为"
+    },
+    {
+      "type": 1,
+      "value": "indexed"
+    },
+    {
+      "type": 0,
+      "value": "；目录实际占用"
+    },
+    {
+      "type": 1,
+      "value": "bytes"
+    },
+    {
+      "type": 0,
+      "value": "。"
+    }
+  ],
+  "web.admin.downloads.storage.card.recordsMatch": [
+    {
+      "type": 0,
+      "value": "磁盘占用与Silo记录一致"
+    }
+  ],
+  "web.admin.downloads.storage.card.recordsMatchMeasured": [
+    {
+      "type": 0,
+      "value": "磁盘占用与Silo记录一致 · 测量于"
+    },
+    {
+      "type": 1,
+      "value": "when"
+    }
+  ],
+  "web.admin.downloads.storage.card.recordsUntracked": [
+    {
+      "type": 0,
+      "value": "Silo记录显示为"
+    },
+    {
+      "type": 1,
+      "value": "indexed"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 1,
+      "value": "untracked"
+    },
+    {
+      "type": 0,
+      "value": "未跟踪 · "
+    },
+    {
+      "type": 8,
+      "value": "review",
+      "children": [
+        {
+          "type": 0,
+          "value": "检查"
+        }
+      ]
+    }
+  ],
+  "web.admin.downloads.storage.card.sharesScratch": [
+    {
+      "type": 0,
+      "value": "与转码临时文件共用磁盘"
+    }
+  ],
+  "web.admin.downloads.storage.card.temporary": [
+    {
+      "type": 0,
+      "value": "临时存储"
+    }
+  ],
+  "web.admin.downloads.storage.card.waiting": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "项等待中"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.storage.card.waitingMeasurement": [
+    {
+      "type": 0,
+      "value": "正在等待对此目录的首次测量。"
+    }
+  ],
+  "web.admin.downloads.storage.cleanUp.failed": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "上的清理失败"
+    }
+  ],
+  "web.admin.downloads.storage.cleanUp.freed": [
+    {
+      "type": 0,
+      "value": "已释放"
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "上的"
+    },
+    {
+      "type": 1,
+      "value": "size"
+    }
+  ],
+  "web.admin.downloads.storage.cleanUp.nothing": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "上没有可清理的内容"
+    }
+  ],
+  "web.admin.downloads.storage.editLocation": [
+    {
+      "type": 0,
+      "value": "编辑位置"
+    }
+  ],
+  "web.admin.downloads.storage.fileCount": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "个文件"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.storage.loadError": [
+    {
+      "type": 0,
+      "value": "无法读取下载存储。"
+    }
+  ],
+  "web.admin.downloads.storage.loading": [
+    {
+      "type": 0,
+      "value": "正在加载存储"
+    }
+  ],
+  "web.admin.downloads.storage.meter.ceiling": [
+    {
+      "type": 0,
+      "value": "清理上限（"
+    },
+    {
+      "type": 1,
+      "value": "ceiling"
+    },
+    {
+      "type": 0,
+      "value": "%）"
+    }
+  ],
+  "web.admin.downloads.storage.meter.label": [
+    {
+      "type": 0,
+      "value": "磁盘使用："
+    },
+    {
+      "type": 1,
+      "value": "segments"
+    }
+  ],
+  "web.admin.downloads.storage.meter.scratch": [
+    {
+      "type": 0,
+      "value": "节点停止接受播放（"
+    },
+    {
+      "type": 1,
+      "value": "percent"
+    },
+    {
+      "type": 0,
+      "value": "%，仅限临时磁盘）"
+    }
+  ],
+  "web.admin.downloads.storage.meter.segment": [
+    {
+      "type": 1,
+      "value": "label"
+    },
+    {
+      "type": 1,
+      "value": "size"
+    }
+  ],
+  "web.admin.downloads.storage.review": [
+    {
+      "type": 0,
+      "value": "检查"
+    }
+  ],
+  "web.admin.downloads.storage.stats.cached": [
+    {
+      "type": 0,
+      "value": "已缓存"
+    }
+  ],
+  "web.admin.downloads.storage.stats.cachedDetail": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "上次使用"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "小时后过期"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.storage.stats.freed": [
+    {
+      "type": 0,
+      "value": "已释放（30天）"
+    }
+  ],
+  "web.admin.downloads.storage.stats.inUse": [
+    {
+      "type": 0,
+      "value": "使用中"
+    }
+  ],
+  "web.admin.downloads.storage.stats.inUseDetail": [
+    {
+      "type": 0,
+      "value": "设备仍需要这些文件"
+    }
+  ],
+  "web.admin.downloads.storage.stats.locationCount": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "个位置"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.storage.stats.nothingPreparing": [
+    {
+      "type": 0,
+      "value": "无准备任务"
+    }
+  ],
+  "web.admin.downloads.storage.stats.onDisk": [
+    {
+      "type": 0,
+      "value": "磁盘占用"
+    }
+  ],
+  "web.admin.downloads.storage.stats.onDiskDetail": [
+    {
+      "type": 1,
+      "value": "locations"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 1,
+      "value": "files"
+    }
+  ],
+  "web.admin.downloads.storage.stats.preparingNow": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "项正在准备"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.storage.stats.untracked": [
+    {
+      "type": 0,
+      "value": "未跟踪"
+    }
+  ],
+  "web.admin.downloads.storage.stats.untrackedDetail": [
+    {
+      "type": 0,
+      "value": "不在Silo记录中"
+    }
+  ],
+  "web.admin.downloads.storage.status.disabled": [
+    {
+      "type": 0,
+      "value": "已停用"
+    }
+  ],
+  "web.admin.downloads.storage.status.offline": [
+    {
+      "type": 0,
+      "value": "离线"
+    }
+  ],
+  "web.admin.downloads.storage.status.online": [
+    {
+      "type": 0,
+      "value": "在线"
+    }
+  ],
+  "web.admin.downloads.storage.untracked.confirm": [
+    {
+      "type": 0,
+      "value": "删除未跟踪的文件"
+    }
+  ],
+  "web.admin.downloads.storage.untracked.confirmDescription": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "上次检查时共"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "个文件，"
+            },
+            {
+              "type": 1,
+              "value": "size"
+            },
+            {
+              "type": 0,
+              "value": "。Silo会先重新列出目录，只删除没有任何已准备文件记录对应、且一小时内未被写入的文件。"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.storage.untracked.confirmTitle": [
+    {
+      "type": 0,
+      "value": "删除"
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "上未跟踪的文件？"
+    }
+  ],
+  "web.admin.downloads.storage.untracked.deleteFailed": [
+    {
+      "type": 0,
+      "value": "无法删除未跟踪的文件。请重试。"
+    }
+  ],
+  "web.admin.downloads.storage.untracked.deleted": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "已删除"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "个未跟踪的文件（"
+            },
+            {
+              "type": 1,
+              "value": "size"
+            },
+            {
+              "type": 0,
+              "value": "）"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.storage.untracked.failed": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "无法删除"
+            },
+            {
+              "type": 1,
+              "value": "name"
+            },
+            {
+              "type": 0,
+              "value": "上的"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "个未跟踪的文件。请检查该目录的权限。"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.storage.untracked.failedAndDeleted": [
+    {
+      "type": 1,
+      "value": "failed"
+    },
+    {
+      "type": 1,
+      "value": "deleted"
+    },
+    {
+      "type": 0,
+      "value": "。"
+    }
+  ],
+  "web.admin.downloads.storage.untracked.listFailed": [
+    {
+      "type": 0,
+      "value": "无法列出"
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "的目录。请稍后重试。"
+    }
+  ],
+  "web.admin.downloads.storage.untracked.noneLeft": [
+    {
+      "type": 0,
+      "value": "没有剩余的未跟踪文件可删除"
+    }
+  ],
+  "web.admin.downloads.storage.warningAction.reviewDevices": [
+    {
+      "type": 0,
+      "value": "检查设备"
+    }
+  ],
+  "web.admin.downloads.storage.warningAction.viewFiles": [
+    {
+      "type": 0,
+      "value": "查看文件"
+    }
+  ],
+  "web.admin.downloads.tabs.devices": [
+    {
+      "type": 0,
+      "value": "设备副本"
+    }
+  ],
+  "web.admin.downloads.tabs.files": [
+    {
+      "type": 0,
+      "value": "已准备的文件"
+    }
+  ],
+  "web.admin.downloads.tabs.history": [
+    {
+      "type": 0,
+      "value": "历史记录"
+    }
+  ],
+  "web.admin.downloads.tabs.preparation": [
+    {
+      "type": 0,
+      "value": "准备"
+    }
+  ],
+  "web.admin.downloads.tabs.storage": [
+    {
+      "type": 0,
+      "value": "存储"
     }
   ],
   "web.admin.errors.requestPageIncomplete": [
@@ -10743,6 +16023,12 @@
       "value": "仪表板"
     }
   ],
+  "web.admin.shell.nav.page.downloads.label": [
+    {
+      "type": 0,
+      "value": "下载"
+    }
+  ],
   "web.admin.shell.nav.page.insights.label": [
     {
       "type": 0,
@@ -16603,6 +21889,16 @@
     {
       "type": 0,
       "value": " TB"
+    }
+  ],
+  "web.common.format.size.tib": [
+    {
+      "type": 1,
+      "value": "size"
+    },
+    {
+      "type": 0,
+      "value": " TiB"
     }
   ],
   "web.common.libraryType.audiobooks": [

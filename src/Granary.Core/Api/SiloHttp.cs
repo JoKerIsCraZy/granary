@@ -125,6 +125,21 @@ public sealed class SiloHttp(HttpClient http)
         await EnsureSuccessAsync(response, cancellationToken).ConfigureAwait(false);
     }
 
+    /// <summary>A command with a JSON reply whose outcome after a disconnect must be checked before another attempt.</summary>
+    internal async Task<TResponse> SendOnceAsAccountProfileAsync<TResponse>(HttpMethod method, Uri server, string path, string accountId,
+        string profileId, JsonTypeInfo<TResponse> responseType, CancellationToken cancellationToken, HttpContent? content = null,
+        string? version = null)
+    {
+        using var request = CreateAsAccountProfile(method, server, path, profileId, accountId);
+        request.Options.Set(SiloRequestOptions.SingleAttempt, true);
+        request.Content = content;
+        if (version is not null)
+        {
+            IfMatch(request, version);
+        }
+        return await SendAsync(request, responseType, cancellationToken).ConfigureAwait(false);
+    }
+
     /// <summary>Submits a job once as this account and profile. Its receipt must be a 202, and the handlers may not replay it.</summary>
     internal async Task<TResponse> SubmitOnceAsync<TRequest, TResponse>(Uri server, string path, string accountId, string profileId,
         TRequest body, JsonTypeInfo<TRequest> requestType, JsonTypeInfo<TResponse> responseType, CancellationToken cancellationToken)
@@ -375,6 +390,18 @@ public sealed class SiloHttp(HttpClient http)
         IfMatch(request, version);
         using var response = await http.SendAsync(request, cancellationToken).ConfigureAwait(false);
         await EnsureSuccessAsync(response, cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <summary>A single guarded write that must acknowledge the stored version.</summary>
+    internal async Task<Versioned<TResponse>> SendOnceVersionedAsAccountProfileAsync<TResponse>(HttpMethod method, Uri server, string path,
+        string accountId, string profileId, string version, HttpContent content, JsonTypeInfo<TResponse> responseType,
+        CancellationToken cancellationToken)
+    {
+        using var request = CreateAsAccountProfile(method, server, path, profileId, accountId);
+        request.Options.Set(SiloRequestOptions.SingleAttempt, true);
+        request.Content = content;
+        IfMatch(request, version);
+        return await SendVersionedAsync(request, responseType, requireVersion: true, cancellationToken).ConfigureAwait(false);
     }
 
     /// <summary>As the <c>SendIfMatchAsProfileAsync</c> that answers JSON, bound to account <paramref name="accountId"/> as well.</summary>
