@@ -25,6 +25,8 @@ release's section is what its update says it changes (docs/release.md).
   shows on the video.
 - **Admin → Requests** lets you review requests for films and series, approve them, decline with a reason,
   or retry a failed delivery. Open a request to see its history and delivery targets.
+- **Settings → Home Screen** lets each profile choose the rows on Home and its library pages. Add rows,
+  reorder or hide them, change the hero and choose how Next Up works. Export a layout or preview one before importing it.
 - **Issues** lets you follow problems you reported, reply to an administrator, mark a fix or reopen a report.
   Administrators can search the queue, reply to one reporter or everyone and resolve or dismiss an issue.
 

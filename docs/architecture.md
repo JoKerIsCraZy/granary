@@ -574,6 +574,20 @@ differently; a text only Granary has keeps its English under a key of its own. A
 - **`Accept-Language`**: `ClientIdentityHandler` puts the language on screen on every request to a Silo server
   (docs/api-contract.md, 6.4).
 
+## Home Screen settings
+
+`HomeScreenViewModel` binds a visit to one server, account and profile. Leaving Settings or changing the profile
+discards its rows, candidates, previews and import plan. The view uses the editor's typed row models and the shared
+`SmartRuleEditor` for custom filters. `HomeRecipe` keeps unrecognised fields while changing the selected parameters.
+A normal write uses `HomeOverrides` to compare the complete settings list with the changed rows. It preserves
+override IDs and untouched server defaults. Home and library listeners receive a viewer-state change even if a
+write's reply was lost. The editor re-reads current values before allowing another edit.
+
+`HomeLayoutTransfer` parses bounded files, matches libraries, separates portable personal rows from server-specific
+overrides, and prepares a confirmation for the current visit. Files contain user-facing row names and filters.
+A file from a different server cannot patch that server's defaults by reusing an ID. The native file picker opens
+or saves local JSON only. The app never follows links in imported rows.
+
 ## Settings search
 
 The search box of the settings' sidebar (docs/ui-design.md, Settings) finds what the pages show without a list of its own,

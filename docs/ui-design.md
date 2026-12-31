@@ -1569,7 +1569,7 @@ has the web's lock in a 32 px disc (surface, hairline) at the bottom end.
 
 Opened from the sidebar's Settings; as on Silo's web the app's sidebar gives way to the settings' own (260 px, a shade
 darker, a hairline at its edge): "← Back to App", "Settings", the current profile (its initial in a 32 px disc), the
-search box (below), then the pages by group: PLAYBACK (the profile's), APPEARANCE (Navigation & Cards, Title Pages, Accessibility), ACCOUNT (Profiles, for the household's primary profile only; Devices) and APP (Servers, Downloads, About). The page open is white 6 % with text and a
+search box (below), then the pages by group: PLAYBACK (the profile's), APPEARANCE (Navigation & Cards, Home Screen, Title Pages, Accessibility), ACCOUNT (Profiles, for the household's primary profile only; Devices) and APP (Servers, Downloads, About). The page open is white 6 % with text and a
 mark in the accent. As on the web, the head stays and the groups scroll below it in a window too short for them all, so
 Downloads and About stay reachable; an arrow key or a controller's D-pad or bumper moves the focus from page to page
 across the groups and scrolls the one it reaches into view. Pages scroll on the right in a centred column of at most 1120 px, padded 50 px (a column, not MaxWidth on the
@@ -1579,6 +1579,17 @@ description 13 px muted, the control on the right, hairlines between rows). Sele
 page background with a faint outline, in the accent when focused; switches are only their 40 px track, in the accent when on
 (Themes/SiloSettings.xaml). Every value is the profile's and saves at once; a refused save puts the control back and
 says why above the sections.
+
+**Home Screen** under Appearance follows Silo's HomeRowsPage. A page switcher and shown count sit above the row
+card. Each line has a drag handle, icon, title, origin, hero badge where applicable, visibility switch and menu.
+Focus the handle, press Space, use Up or Down and press Space again. The menu also moves one position or all the
+way to either end. Selection supports up to 100 rows. Removing a row and resetting a page require confirmation.
+
+Add row opens a searchable picker grouped by the kinds offered by the server. An editor shows the fields for that
+kind, title count and hero choice. The list can preview a saved row. Next Up, new episodes first and Hide watched
+items apply to the profile. The More menu contains export and import. Review the affected pages, skipped rows and
+new server defaults before confirming import. Editing an On Now slot configures the server layout only. Live TV
+playback is outside this page.
 
 **Search** (`SettingsSearchViewModel`, `SettingsPage.Search.cs`), as the web's settings sidebar (SettingsSearchInput.tsx,
 settingsSearch.ts): a 44 px box rounded 12 px, a 16 px muted magnifier at its start and "Search settings" as its hint and

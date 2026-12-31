@@ -1217,6 +1217,30 @@
       "value": "Identique à l’appareil"
     }
   ],
+  "settingsManifest.ui.next_up_mode.description": [
+    {
+      "type": 0,
+      "value": "Indique si les prochains épisodes restent dans Reprendre la lecture ou ont leur propre rangée."
+    }
+  ],
+  "settingsManifest.ui.next_up_mode.label": [
+    {
+      "type": 0,
+      "value": "Prochains épisodes"
+    }
+  ],
+  "settingsManifest.ui.next_up_mode.option.combined": [
+    {
+      "type": 0,
+      "value": "Avec Reprendre la lecture"
+    }
+  ],
+  "settingsManifest.ui.next_up_mode.option.separate": [
+    {
+      "type": 0,
+      "value": "Rangée séparée"
+    }
+  ],
   "settingsManifest.ui.theme_music_enabled.description": [
     {
       "type": 0,
@@ -18854,6 +18878,18 @@
       "value": "Collection supprimée"
     }
   ],
+  "web.common.toast.homeRows.reset": [
+    {
+      "type": 0,
+      "value": "Rangées du serveur rétablies."
+    }
+  ],
+  "web.common.toast.homeRows.resetFailed": [
+    {
+      "type": 0,
+      "value": "Impossible de réinitialiser vos rangées"
+    }
+  ],
   "web.common.toast.profiles.avatarRemoveFailed": [
     {
       "type": 0,
@@ -20377,16 +20413,1577 @@
       "value": "title"
     }
   ],
+  "web.home.addRow.addFailed": [
+    {
+      "type": 0,
+      "value": "Impossible d’ajouter cette rangée"
+    }
+  ],
+  "web.home.addRow.addRow": [
+    {
+      "type": 0,
+      "value": "Ajouter la rangée"
+    }
+  ],
+  "web.home.addRow.addTitle": [
+    {
+      "type": 0,
+      "value": "Ajouter une rangée à "
+    },
+    {
+      "type": 1,
+      "value": "page"
+    }
+  ],
+  "web.home.addRow.addToPages": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Ajouter à "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " page"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Ajouter à "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " de pages"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Ajouter à "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " pages"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.home.addRow.allRows": [
+    {
+      "type": 0,
+      "value": "Toutes les rangées"
+    }
+  ],
+  "web.home.addRow.catalogFailed": [
+    {
+      "type": 0,
+      "value": "Les types de rangées n’ont pas pu être chargés. Fermez cette fenêtre et réessayez."
+    }
+  ],
+  "web.home.addRow.catalogLoading": [
+    {
+      "type": 0,
+      "value": "Chargement des types de rangées…"
+    }
+  ],
+  "web.home.addRow.changeDescription": [
+    {
+      "type": 0,
+      "value": "Choisissez un autre type de rangée. Ses paramètres sont réinitialisés ; le nom et Plus d’options sont conservés."
+    }
+  ],
+  "web.home.addRow.changeTitle": [
+    {
+      "type": 0,
+      "value": "Modifier le contenu de cette rangée"
+    }
+  ],
+  "web.home.addRow.changedElsewhere": [
+    {
+      "type": 0,
+      "value": "Modifié ailleurs : "
+    },
+    {
+      "type": 1,
+      "value": "fields"
+    }
+  ],
+  "web.home.addRow.collection.failed": [
+    {
+      "type": 0,
+      "value": "Les collections n’ont pas pu être chargées. Fermez cette fenêtre et réessayez."
+    }
+  ],
+  "web.home.addRow.collection.filterAll": [
+    {
+      "type": 0,
+      "value": "Toutes"
+    }
+  ],
+  "web.home.addRow.collection.filterManual": [
+    {
+      "type": 0,
+      "value": "Manuelle"
+    }
+  ],
+  "web.home.addRow.collection.filterSmart": [
+    {
+      "type": 0,
+      "value": "Intelligente"
+    }
+  ],
+  "web.home.addRow.collection.filterSynced": [
+    {
+      "type": 0,
+      "value": "Liste synchronisée"
+    }
+  ],
+  "web.home.addRow.collection.label": [
+    {
+      "type": 0,
+      "value": "Collection"
+    }
+  ],
+  "web.home.addRow.collection.library": [
+    {
+      "type": 0,
+      "value": "Bibliothèque"
+    }
+  ],
+  "web.home.addRow.collection.loading": [
+    {
+      "type": 0,
+      "value": "Chargement des collections…"
+    }
+  ],
+  "web.home.addRow.collection.metaOnPage": [
+    {
+      "type": 1,
+      "value": "meta"
+    },
+    {
+      "type": 0,
+      "value": " · Sur "
+    },
+    {
+      "type": 1,
+      "value": "page"
+    }
+  ],
+  "web.home.addRow.collection.missing": [
+    {
+      "type": 0,
+      "value": "La collection de cette rangée ne figure pas dans cette liste. La rangée la conserve jusqu’à ce que vous en choisissiez une autre."
+    }
+  ],
+  "web.home.addRow.collection.noMatch": [
+    {
+      "type": 0,
+      "value": "Aucune collection ne correspond à « "
+    },
+    {
+      "type": 1,
+      "value": "query"
+    },
+    {
+      "type": 0,
+      "value": " »."
+    }
+  ],
+  "web.home.addRow.collection.none": [
+    {
+      "type": 0,
+      "value": "Aucune collection pour l’instant. Créez-en d’abord une dans Collections."
+    }
+  ],
+  "web.home.addRow.collection.noneInLibrary": [
+    {
+      "type": 0,
+      "value": "Aucune collection de ce type dans cette bibliothèque."
+    }
+  ],
+  "web.home.addRow.collection.noneOfType": [
+    {
+      "type": 0,
+      "value": "Aucune collection de ce type."
+    }
+  ],
+  "web.home.addRow.collection.search": [
+    {
+      "type": 0,
+      "value": "Rechercher des collections"
+    }
+  ],
+  "web.home.addRow.collection.searchPlaceholder": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Rechercher dans "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " collection"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Rechercher dans "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " de collections"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Rechercher dans "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " collections"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.home.addRow.collection.type": [
+    {
+      "type": 0,
+      "value": "Type de collection"
+    }
+  ],
+  "web.home.addRow.collectionDescription": [
+    {
+      "type": 0,
+      "value": "Affichez l’une de vos collections sous forme de rangée. Créez ou modifiez des collections dans "
+    },
+    {
+      "type": 8,
+      "value": "link",
+      "children": [
+        {
+          "type": 0,
+          "value": "Collections"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "web.home.addRow.collections.add": [
+    {
+      "type": 0,
+      "value": "Ajouter"
+    }
+  ],
+  "web.home.addRow.collections.addLabel": [
+    {
+      "type": 0,
+      "value": "Ajouter des collections"
+    }
+  ],
+  "web.home.addRow.collections.added": [
+    {
+      "type": 0,
+      "value": "Ajoutée"
+    }
+  ],
+  "web.home.addRow.collections.chosenLabel": [
+    {
+      "type": 0,
+      "value": "Collections de cette rangée"
+    }
+  ],
+  "web.home.addRow.collections.count": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " collection, affichée dans cet ordre"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " de collections, affichées dans cet ordre"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " collections, affichées dans cet ordre"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.home.addRow.collections.drag.canceled": [
+    {
+      "type": 0,
+      "value": "Déplacement de "
+    },
+    {
+      "type": 1,
+      "value": "collection"
+    },
+    {
+      "type": 0,
+      "value": " annulé."
+    }
+  ],
+  "web.home.addRow.collections.drag.dropped": [
+    {
+      "type": 1,
+      "value": "collection"
+    },
+    {
+      "type": 0,
+      "value": " déposée."
+    }
+  ],
+  "web.home.addRow.collections.drag.droppedAt": [
+    {
+      "type": 1,
+      "value": "collection"
+    },
+    {
+      "type": 0,
+      "value": " déposée en position "
+    },
+    {
+      "type": 1,
+      "value": "position"
+    },
+    {
+      "type": 0,
+      "value": " sur "
+    },
+    {
+      "type": 1,
+      "value": "total"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "web.home.addRow.collections.drag.instructions": [
+    {
+      "type": 0,
+      "value": "Pour déplacer une collection, placez le focus sur sa poignée et appuyez sur Space ou Enter. Utilisez les flèches haut et bas pour la déplacer, Space ou Enter pour la déposer, ou Escape pour annuler."
+    }
+  ],
+  "web.home.addRow.collections.drag.over": [
+    {
+      "type": 1,
+      "value": "collection"
+    },
+    {
+      "type": 0,
+      "value": " est maintenant en position "
+    },
+    {
+      "type": 1,
+      "value": "position"
+    },
+    {
+      "type": 0,
+      "value": " sur "
+    },
+    {
+      "type": 1,
+      "value": "total"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "web.home.addRow.collections.drag.pickedUp": [
+    {
+      "type": 1,
+      "value": "collection"
+    },
+    {
+      "type": 0,
+      "value": " saisie, position "
+    },
+    {
+      "type": 1,
+      "value": "position"
+    },
+    {
+      "type": 0,
+      "value": " sur "
+    },
+    {
+      "type": 1,
+      "value": "total"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "web.home.addRow.collections.dragHandle": [
+    {
+      "type": 0,
+      "value": "Réorganiser "
+    },
+    {
+      "type": 1,
+      "value": "collection"
+    }
+  ],
+  "web.home.addRow.collections.empty": [
+    {
+      "type": 0,
+      "value": "Ajoutez au moins une collection ci-dessous."
+    }
+  ],
+  "web.home.addRow.collections.limit": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Une rangée peut contenir jusqu’à "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " collection."
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Une rangée peut contenir jusqu’à "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " de collections."
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Une rangée peut contenir jusqu’à "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " collections."
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.home.addRow.collections.moveDown": [
+    {
+      "type": 0,
+      "value": "Descendre "
+    },
+    {
+      "type": 1,
+      "value": "collection"
+    }
+  ],
+  "web.home.addRow.collections.moveUp": [
+    {
+      "type": 0,
+      "value": "Monter "
+    },
+    {
+      "type": 1,
+      "value": "collection"
+    }
+  ],
+  "web.home.addRow.collections.remove": [
+    {
+      "type": 0,
+      "value": "Retirer "
+    },
+    {
+      "type": 1,
+      "value": "collection"
+    }
+  ],
+  "web.home.addRow.collections.unavailable": [
+    {
+      "type": 0,
+      "value": "Plus disponible"
+    }
+  ],
+  "web.home.addRow.collections.yours": [
+    {
+      "type": 0,
+      "value": "La vôtre"
+    }
+  ],
+  "web.home.addRow.conflict": [
+    {
+      "type": 0,
+      "value": "Cette rangée a été modifiée depuis que vous l’avez ouverte. Vos modifications sont conservées. Rechargez la rangée pour voir ce qui a changé, puis enregistrez à nouveau."
+    }
+  ],
+  "web.home.addRow.curated.add": [
+    {
+      "type": 0,
+      "value": "Ajouter"
+    }
+  ],
+  "web.home.addRow.curated.addTitle": [
+    {
+      "type": 0,
+      "value": "Ajouter "
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
+  "web.home.addRow.curated.added": [
+    {
+      "type": 0,
+      "value": "Ajouté"
+    }
+  ],
+  "web.home.addRow.curated.empty": [
+    {
+      "type": 0,
+      "value": "Recherchez ci-dessus et ajoutez au moins un titre."
+    }
+  ],
+  "web.home.addRow.curated.inOrder": [
+    {
+      "type": 1,
+      "value": "titles"
+    },
+    {
+      "type": 0,
+      "value": ", dans l’ordre d’affichage"
+    }
+  ],
+  "web.home.addRow.curated.isAdded": [
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": " déjà ajouté"
+    }
+  ],
+  "web.home.addRow.curated.moveDown": [
+    {
+      "type": 0,
+      "value": "Descendre "
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
+  "web.home.addRow.curated.moveUp": [
+    {
+      "type": 0,
+      "value": "Monter "
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
+  "web.home.addRow.curated.noMatch": [
+    {
+      "type": 0,
+      "value": "Aucun titre ne correspond."
+    }
+  ],
+  "web.home.addRow.curated.remove": [
+    {
+      "type": 0,
+      "value": "Retirer "
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
+  "web.home.addRow.curated.resultMeta": [
+    {
+      "type": 1,
+      "value": "year"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 1,
+      "value": "type"
+    }
+  ],
+  "web.home.addRow.curated.results": [
+    {
+      "type": 0,
+      "value": "Résultats de recherche"
+    }
+  ],
+  "web.home.addRow.curated.search": [
+    {
+      "type": 0,
+      "value": "Rechercher des titres à ajouter"
+    }
+  ],
+  "web.home.addRow.curated.searchFailed": [
+    {
+      "type": 0,
+      "value": "La recherche a échoué. Réessayez."
+    }
+  ],
+  "web.home.addRow.curated.searchPlaceholder": [
+    {
+      "type": 0,
+      "value": "Rechercher dans vos bibliothèques"
+    }
+  ],
+  "web.home.addRow.curated.searching": [
+    {
+      "type": 0,
+      "value": "Recherche…"
+    }
+  ],
+  "web.home.addRow.curated.title": [
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": " ("
+    },
+    {
+      "type": 1,
+      "value": "year"
+    },
+    {
+      "type": 0,
+      "value": ")"
+    }
+  ],
+  "web.home.addRow.curated.titles": [
+    {
+      "type": 0,
+      "value": "Titres"
+    }
+  ],
+  "web.home.addRow.customFilterDescription": [
+    {
+      "type": 0,
+      "value": "Décrivez les titres souhaités. Les nouveaux titres correspondants apparaissent automatiquement."
+    }
+  ],
+  "web.home.addRow.deleteRow": [
+    {
+      "type": 0,
+      "value": "Supprimer la rangée…"
+    }
+  ],
+  "web.home.addRow.editDescription": [
+    {
+      "type": 0,
+      "value": "Les modifications s’appliquent à tout le monde sur "
+    },
+    {
+      "type": 1,
+      "value": "page"
+    },
+    {
+      "type": 0,
+      "value": ". Un profil qui a modifié cette rangée conserve ses propres modifications."
+    }
+  ],
+  "web.home.addRow.editDescriptionProfile": [
+    {
+      "type": 0,
+      "value": "Les modifications s’appliquent uniquement à ce profil."
+    }
+  ],
+  "web.home.addRow.editRow": [
+    {
+      "type": 0,
+      "value": "Modifier la rangée"
+    }
+  ],
+  "web.home.addRow.footerFormStep": [
+    {
+      "type": 0,
+      "value": "Ajoutée en bas de "
+    },
+    {
+      "type": 1,
+      "value": "page"
+    }
+  ],
+  "web.home.addRow.footerFormStepCopies": [
+    {
+      "type": 0,
+      "value": "Ajoutée en bas de chaque page"
+    }
+  ],
+  "web.home.addRow.footerPickStep": [
+    {
+      "type": 0,
+      "value": "Les nouvelles rangées sont ajoutées en bas de "
+    },
+    {
+      "type": 1,
+      "value": "page"
+    }
+  ],
+  "web.home.addRow.form.nameFollows": [
+    {
+      "type": 0,
+      "value": "Suit "
+    },
+    {
+      "type": 1,
+      "value": "variant"
+    },
+    {
+      "type": 0,
+      "value": " tant que vous ne saisissez pas votre propre nom."
+    }
+  ],
+  "web.home.addRow.form.nameFromCollection": [
+    {
+      "type": 0,
+      "value": "Reprend d’abord le nom de la collection."
+    }
+  ],
+  "web.home.addRow.form.rowName": [
+    {
+      "type": 0,
+      "value": "Nom de la rangée"
+    }
+  ],
   "web.home.addRow.libraries": [
     {
       "type": 0,
       "value": "Bibliothèques"
     }
   ],
+  "web.home.addRow.livePreview": [
+    {
+      "type": 0,
+      "value": "Aperçu en direct"
+    }
+  ],
+  "web.home.addRow.livePreviewAdd": [
+    {
+      "type": 0,
+      "value": "Aperçu en direct de vos bibliothèques"
+    }
+  ],
+  "web.home.addRow.more.appsHint": [
+    {
+      "type": 0,
+      "value": "Les applications affichent aussi cette rangée."
+    }
+  ],
+  "web.home.addRow.more.hero": [
+    {
+      "type": 0,
+      "value": "la bannière principale"
+    }
+  ],
+  "web.home.addRow.more.heroBanner": [
+    {
+      "type": 0,
+      "value": "Bannière principale"
+    }
+  ],
+  "web.home.addRow.more.heroHint": [
+    {
+      "type": 0,
+      "value": "Le web affiche cette rangée sous forme de bannière. Les applications l’affichent comme une rangée normale."
+    }
+  ],
+  "web.home.addRow.more.heroHintWeb": [
+    {
+      "type": 0,
+      "value": "Le web affiche cette rangée sous forme de bannière."
+    }
+  ],
+  "web.home.addRow.more.heroWebOnly": [
+    {
+      "type": 0,
+      "value": "la bannière principale sur le web uniquement"
+    }
+  ],
+  "web.home.addRow.more.itemLimit": [
+    {
+      "type": 0,
+      "value": "Nombre de titres"
+    }
+  ],
+  "web.home.addRow.more.itemLimitHint": [
+    {
+      "type": 0,
+      "value": "Nombre maximal de titres affichés dans la rangée."
+    }
+  ],
+  "web.home.addRow.more.notHero": [
+    {
+      "type": 0,
+      "value": "pas la bannière principale"
+    }
+  ],
+  "web.home.addRow.more.showInApps": [
+    {
+      "type": 0,
+      "value": "Afficher dans les applications"
+    }
+  ],
+  "web.home.addRow.more.summary": [
+    {
+      "type": 5,
+      "value": "has_summary",
+      "options": {
+        "yes": {
+          "value": [
+            {
+              "type": 1,
+              "value": "summary"
+            },
+            {
+              "type": 8,
+              "value": "dot",
+              "children": [
+                {
+                  "type": 0,
+                  "value": "·"
+                }
+              ]
+            }
+          ]
+        },
+        "other": {
+          "value": []
+        }
+      }
+    },
+    {
+      "type": 1,
+      "value": "titles"
+    },
+    {
+      "type": 5,
+      "value": "has_hero",
+      "options": {
+        "yes": {
+          "value": [
+            {
+              "type": 8,
+              "value": "dot",
+              "children": [
+                {
+                  "type": 0,
+                  "value": "·"
+                }
+              ]
+            },
+            {
+              "type": 1,
+              "value": "hero"
+            }
+          ]
+        },
+        "other": {
+          "value": []
+        }
+      }
+    }
+  ],
+  "web.home.addRow.more.title": [
+    {
+      "type": 0,
+      "value": "Plus d’options"
+    }
+  ],
+  "web.home.addRow.more.webOnlyHint": [
+    {
+      "type": 0,
+      "value": "Seul le web affiche cette rangée. Les applications ne la reçoivent pas."
+    }
+  ],
+  "web.home.addRow.onPage": [
+    {
+      "type": 0,
+      "value": "Sur "
+    },
+    {
+      "type": 1,
+      "value": "page"
+    }
+  ],
+  "web.home.addRow.order": [
+    {
+      "type": 0,
+      "value": "Ordre"
+    }
+  ],
+  "web.home.addRow.params.allLibraries": [
+    {
+      "type": 0,
+      "value": "Toutes les bibliothèques"
+    }
+  ],
+  "web.home.addRow.params.autoRotate": [
+    {
+      "type": 0,
+      "value": "Choisir automatiquement un nouveau sujet"
+    }
+  ],
+  "web.home.addRow.params.everyDay": [
+    {
+      "type": 0,
+      "value": "Tous les jours"
+    }
+  ],
+  "web.home.addRow.params.everyMonth": [
+    {
+      "type": 0,
+      "value": "Tous les mois"
+    }
+  ],
+  "web.home.addRow.params.everyWeek": [
+    {
+      "type": 0,
+      "value": "Toutes les semaines"
+    }
+  ],
+  "web.home.addRow.params.from": [
+    {
+      "type": 0,
+      "value": "Source"
+    }
+  ],
+  "web.home.addRow.params.fromHint": [
+    {
+      "type": 0,
+      "value": "Bibliothèques d’où la rangée tire ses titres."
+    }
+  ],
+  "web.home.addRow.params.genre": [
+    {
+      "type": 0,
+      "value": "Genre (facultatif)"
+    }
+  ],
+  "web.home.addRow.params.genreHint": [
+    {
+      "type": 0,
+      "value": "Laissez vide pour suivre le genre favori de chaque personne qui regarde."
+    }
+  ],
+  "web.home.addRow.params.howOften": [
+    {
+      "type": 0,
+      "value": "Fréquence"
+    }
+  ],
+  "web.home.addRow.params.lookBack": [
+    {
+      "type": 0,
+      "value": "Période de recherche (jours)"
+    }
+  ],
+  "web.home.addRow.params.lookBackHint": [
+    {
+      "type": 0,
+      "value": "Délai maximal depuis l’arrivée d’une nouvelle saison."
+    }
+  ],
+  "web.home.addRow.params.maxMinutes": [
+    {
+      "type": 0,
+      "value": "Durée maximale (minutes)"
+    }
+  ],
+  "web.home.addRow.params.maxMinutesHint": [
+    {
+      "type": 0,
+      "value": "Les films d’une durée inférieure ou égale sont retenus."
+    }
+  ],
+  "web.home.addRow.params.mediaAudiobooks": [
+    {
+      "type": 0,
+      "value": "Livres audio"
+    }
+  ],
+  "web.home.addRow.params.mediaEverything": [
+    {
+      "type": 0,
+      "value": "Tout"
+    }
+  ],
+  "web.home.addRow.params.mediaMovies": [
+    {
+      "type": 0,
+      "value": "Films"
+    }
+  ],
+  "web.home.addRow.params.mediaShows": [
+    {
+      "type": 0,
+      "value": "Séries"
+    }
+  ],
   "web.home.addRow.params.mediaType": [
     {
       "type": 0,
       "value": "Type de média"
+    }
+  ],
+  "web.home.addRow.params.milestone": [
+    {
+      "type": 0,
+      "value": "Palier (années)"
+    }
+  ],
+  "web.home.addRow.params.milestoneHint": [
+    {
+      "type": 0,
+      "value": "Uniquement les anniversaires multiples de cette valeur. 1 affiche tous les anniversaires."
+    }
+  ],
+  "web.home.addRow.params.orderAddedAsc": [
+    {
+      "type": 0,
+      "value": "Ajout le plus ancien d’abord"
+    }
+  ],
+  "web.home.addRow.params.orderAddedDesc": [
+    {
+      "type": 0,
+      "value": "Ajout le plus récent d’abord"
+    }
+  ],
+  "web.home.addRow.params.orderImdbDesc": [
+    {
+      "type": 0,
+      "value": "Meilleure note IMDb d’abord"
+    }
+  ],
+  "web.home.addRow.params.orderList": [
+    {
+      "type": 0,
+      "value": "Ordre de la liste"
+    }
+  ],
+  "web.home.addRow.params.orderReleaseAsc": [
+    {
+      "type": 0,
+      "value": "Sortie la plus ancienne d’abord"
+    }
+  ],
+  "web.home.addRow.params.orderReleaseDesc": [
+    {
+      "type": 0,
+      "value": "Sortie la plus récente d’abord"
+    }
+  ],
+  "web.home.addRow.params.orderTitleAsc": [
+    {
+      "type": 0,
+      "value": "De A à Z"
+    }
+  ],
+  "web.home.addRow.params.orderTitleDesc": [
+    {
+      "type": 0,
+      "value": "De Z à A"
+    }
+  ],
+  "web.home.addRow.params.subject": [
+    {
+      "type": 0,
+      "value": "Sujet"
+    }
+  ],
+  "web.home.addRow.params.subjectEra": [
+    {
+      "type": 0,
+      "value": "p. ex. années 1990"
+    }
+  ],
+  "web.home.addRow.params.subjectPerson": [
+    {
+      "type": 0,
+      "value": "p. ex. Christopher Nolan"
+    }
+  ],
+  "web.home.addRow.params.trendingShow": [
+    {
+      "type": 0,
+      "value": "Afficher"
+    }
+  ],
+  "web.home.addRow.personalSentence": [
+    {
+      "type": 1,
+      "value": "sentence"
+    },
+    {
+      "type": 0,
+      "value": " Varie selon la personne qui regarde."
+    }
+  ],
+  "web.home.addRow.pickDescription": [
+    {
+      "type": 0,
+      "value": "Choisissez ce que la rangée affiche. Vous verrez ensuite un aperçu et pourrez la nommer."
+    }
+  ],
+  "web.home.addRow.pickDescriptionPhone": [
+    {
+      "type": 0,
+      "value": "Choisissez ce qu’elle affiche. Elle sera placée en bas de "
+    },
+    {
+      "type": 1,
+      "value": "page"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "web.home.addRow.picker.alreadyOn": [
+    {
+      "type": 0,
+      "value": "Déjà sur "
+    },
+    {
+      "type": 1,
+      "value": "page"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "web.home.addRow.picker.clearSearch": [
+    {
+      "type": 0,
+      "value": "Effacer la recherche"
+    }
+  ],
+  "web.home.addRow.picker.groupCount": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 8,
+              "value": "hidden",
+              "children": [
+                {
+                  "type": 0,
+                  "value": " type"
+                }
+              ]
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 8,
+              "value": "hidden",
+              "children": [
+                {
+                  "type": 0,
+                  "value": " de types"
+                }
+              ]
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 8,
+              "value": "hidden",
+              "children": [
+                {
+                  "type": 0,
+                  "value": " types"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.home.addRow.picker.kinds": [
+    {
+      "type": 0,
+      "value": "Types de rangées"
+    }
+  ],
+  "web.home.addRow.picker.noMatch": [
+    {
+      "type": 0,
+      "value": "Aucune rangée ne correspond à « "
+    },
+    {
+      "type": 1,
+      "value": "query"
+    },
+    {
+      "type": 0,
+      "value": " »."
+    }
+  ],
+  "web.home.addRow.picker.onPageNote": [
+    {
+      "type": 0,
+      "value": "Les rangées marquées "
+    },
+    {
+      "type": 8,
+      "value": "b",
+      "children": [
+        {
+          "type": 0,
+          "value": "Sur "
+        },
+        {
+          "type": 1,
+          "value": "page"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": " y figurent déjà. Vous pouvez les ajouter de nouveau avec d’autres paramètres."
+    }
+  ],
+  "web.home.addRow.preview.count": [
+    {
+      "type": 5,
+      "value": "refreshing",
+      "options": {
+        "yes": {
+          "value": [
+            {
+              "type": 8,
+              "value": "hidden",
+              "children": [
+                {
+                  "type": 0,
+                  "value": "Mise à jour : "
+                }
+              ]
+            }
+          ]
+        },
+        "other": {
+          "value": []
+        }
+      }
+    },
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 8,
+              "value": "b",
+              "children": [
+                {
+                  "type": 1,
+                  "value": "total"
+                }
+              ]
+            },
+            {
+              "type": 0,
+              "value": " titre correspond"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 8,
+              "value": "b",
+              "children": [
+                {
+                  "type": 1,
+                  "value": "total"
+                }
+              ]
+            },
+            {
+              "type": 0,
+              "value": " de titres correspondent"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 8,
+              "value": "b",
+              "children": [
+                {
+                  "type": 1,
+                  "value": "total"
+                }
+              ]
+            },
+            {
+              "type": 0,
+              "value": " titres correspondent"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    },
+    {
+      "type": 8,
+      "value": "dot",
+      "children": [
+        {
+          "type": 0,
+          "value": "·"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": "affichés : "
+    },
+    {
+      "type": 1,
+      "value": "shown"
+    }
+  ],
+  "web.home.addRow.preview.empty": [
+    {
+      "type": 0,
+      "value": "Aucun titre ne correspond pour l’instant. La rangée reste vide jusqu’à ce que des titres correspondent."
+    }
+  ],
+  "web.home.addRow.preview.failed": [
+    {
+      "type": 0,
+      "value": "Impossible de charger l’aperçu. La rangée peut quand même être enregistrée."
+    }
+  ],
+  "web.home.addRow.preview.label": [
+    {
+      "type": 0,
+      "value": "Aperçu de "
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
+  "web.home.addRow.preview.labelUntitled": [
+    {
+      "type": 0,
+      "value": "Aperçu de cette rangée"
+    }
+  ],
+  "web.home.addRow.preview.looksFor": [
+    {
+      "type": 0,
+      "value": "Recherche : "
+    },
+    {
+      "type": 1,
+      "value": "rule"
+    }
+  ],
+  "web.home.addRow.preview.rejected": [
+    {
+      "type": 0,
+      "value": "L’aperçu ne peut pas afficher cette rangée : "
+    },
+    {
+      "type": 1,
+      "value": "reason"
+    }
+  ],
+  "web.home.addRow.preview.untitled": [
+    {
+      "type": 0,
+      "value": "Rangée sans titre"
+    }
+  ],
+  "web.home.addRow.previewAfterAdd": [
+    {
+      "type": 0,
+      "value": "Vous la verrez sur "
+    },
+    {
+      "type": 1,
+      "value": "page"
+    },
+    {
+      "type": 0,
+      "value": " après l’avoir ajoutée."
+    }
+  ],
+  "web.home.addRow.previewAfterSave": [
+    {
+      "type": 0,
+      "value": "Vous verrez vos modifications sur "
+    },
+    {
+      "type": 1,
+      "value": "page"
+    },
+    {
+      "type": 0,
+      "value": " après l’enregistrement."
+    }
+  ],
+  "web.home.addRow.previewUnavailable": [
+    {
+      "type": 0,
+      "value": "Les aperçus ne sont pas disponibles sur ce serveur."
+    }
+  ],
+  "web.home.addRow.reloadFailed": [
+    {
+      "type": 0,
+      "value": "Impossible de recharger cette rangée"
+    }
+  ],
+  "web.home.addRow.reloadRow": [
+    {
+      "type": 0,
+      "value": "Recharger la rangée"
     }
   ],
   "web.home.addRow.rules.addAndGroup": [
@@ -20405,6 +22002,22 @@
     {
       "type": 0,
       "value": "Ajouter une règle"
+    }
+  ],
+  "web.home.addRow.rules.allLibraries": [
+    {
+      "type": 0,
+      "value": "toutes les bibliothèques"
+    }
+  ],
+  "web.home.addRow.rules.group": [
+    {
+      "type": 0,
+      "value": "Groupe "
+    },
+    {
+      "type": 1,
+      "value": "number"
     }
   ],
   "web.home.addRow.rules.groupMatchLabel": [
@@ -20509,10 +22122,32 @@
       "value": "Aucune règle pour l’instant. Ajoutez-en une pour choisir les titres qu’elle contient."
     }
   ],
+  "web.home.addRow.rules.noRulesRow": [
+    {
+      "type": 0,
+      "value": "Aucune règle pour l’instant : la rangée affiche donc tous les titres de ces bibliothèques."
+    }
+  ],
+  "web.home.addRow.rules.orderHint": [
+    {
+      "type": 0,
+      "value": "Les titres correspondants qui apparaissent en premier."
+    }
+  ],
   "web.home.addRow.rules.removeGroup": [
     {
       "type": 0,
       "value": "Retirer le groupe "
+    },
+    {
+      "type": 1,
+      "value": "number"
+    }
+  ],
+  "web.home.addRow.rules.rule": [
+    {
+      "type": 0,
+      "value": "Règle "
     },
     {
       "type": 1,
@@ -20880,6 +22515,368 @@
       }
     }
   ],
+  "web.home.addRow.rules.whatCollectionShows": [
+    {
+      "type": 0,
+      "value": "Contenu de la collection"
+    }
+  ],
+  "web.home.addRow.rules.whatRowShows": [
+    {
+      "type": 0,
+      "value": "Contenu de la rangée"
+    }
+  ],
+  "web.home.addRow.save": [
+    {
+      "type": 0,
+      "value": "Enregistrer"
+    }
+  ],
+  "web.home.addRow.saveFailed": [
+    {
+      "type": 0,
+      "value": "Impossible d’enregistrer cette rangée"
+    }
+  ],
+  "web.home.addRow.searchRows": [
+    {
+      "type": 0,
+      "value": "Rechercher des rangées"
+    }
+  ],
+  "web.home.addRow.searchRowsPlaceholder": [
+    {
+      "type": 0,
+      "value": "Rechercher, p. ex. tendances, 4K, Ghibli, Noël"
+    }
+  ],
+  "web.home.addRow.seasonal.addHoliday": [
+    {
+      "type": 0,
+      "value": "Ajouter une fête"
+    }
+  ],
+  "web.home.addRow.seasonal.datePlaceholder": [
+    {
+      "type": 0,
+      "value": "MM-JJ"
+    }
+  ],
+  "web.home.addRow.seasonal.dateRange": [
+    {
+      "type": 8,
+      "value": "w",
+      "children": [
+        {
+          "type": 0,
+          "value": "Du"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": " "
+    },
+    {
+      "type": 8,
+      "value": "start",
+      "children": []
+    },
+    {
+      "type": 0,
+      "value": " "
+    },
+    {
+      "type": 8,
+      "value": "w",
+      "children": [
+        {
+          "type": 0,
+          "value": "au"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": " "
+    },
+    {
+      "type": 8,
+      "value": "end",
+      "children": []
+    }
+  ],
+  "web.home.addRow.seasonal.ends": [
+    {
+      "type": 0,
+      "value": "Fin de "
+    },
+    {
+      "type": 1,
+      "value": "holiday"
+    },
+    {
+      "type": 0,
+      "value": " (MM-JJ)"
+    }
+  ],
+  "web.home.addRow.seasonal.everyYear": [
+    {
+      "type": 0,
+      "value": "Chaque année à ces dates."
+    }
+  ],
+  "web.home.addRow.seasonal.failed": [
+    {
+      "type": 0,
+      "value": "Impossible de charger les fêtes. Fermez et réessayez."
+    }
+  ],
+  "web.home.addRow.seasonal.holidayName": [
+    {
+      "type": 0,
+      "value": "Nom de la fête "
+    },
+    {
+      "type": 1,
+      "value": "number"
+    }
+  ],
+  "web.home.addRow.seasonal.holidayNamePlaceholder": [
+    {
+      "type": 0,
+      "value": "Nom, p. ex. 14 Juillet"
+    }
+  ],
+  "web.home.addRow.seasonal.holidayNumber": [
+    {
+      "type": 0,
+      "value": "Fête "
+    },
+    {
+      "type": 1,
+      "value": "number"
+    }
+  ],
+  "web.home.addRow.seasonal.holidays": [
+    {
+      "type": 0,
+      "value": "Fêtes"
+    }
+  ],
+  "web.home.addRow.seasonal.inSeason": [
+    {
+      "type": 8,
+      "value": "w",
+      "children": [
+        {
+          "type": 0,
+          "value": "Période :"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": " "
+    },
+    {
+      "type": 8,
+      "value": "dates",
+      "children": [
+        {
+          "type": 8,
+          "value": "w",
+          "children": [
+            {
+              "type": 0,
+              "value": "du"
+            }
+          ]
+        },
+        {
+          "type": 0,
+          "value": " "
+        },
+        {
+          "type": 8,
+          "value": "start",
+          "children": []
+        },
+        {
+          "type": 0,
+          "value": " "
+        },
+        {
+          "type": 8,
+          "value": "w",
+          "children": [
+            {
+              "type": 0,
+              "value": "au"
+            }
+          ]
+        },
+        {
+          "type": 0,
+          "value": " "
+        },
+        {
+          "type": 8,
+          "value": "end",
+          "children": []
+        }
+      ]
+    }
+  ],
+  "web.home.addRow.seasonal.inSeasonNote": [
+    {
+      "type": 0,
+      "value": "La rangée affiche la fête de la période en cours et se masque quand il n’y en a aucune."
+    }
+  ],
+  "web.home.addRow.seasonal.listLabel": [
+    {
+      "type": 0,
+      "value": "Liste MDBList de "
+    },
+    {
+      "type": 1,
+      "value": "holiday"
+    }
+  ],
+  "web.home.addRow.seasonal.loading": [
+    {
+      "type": 0,
+      "value": "Chargement des fêtes…"
+    }
+  ],
+  "web.home.addRow.seasonal.nameInSeason": [
+    {
+      "type": 0,
+      "value": "Nom pendant la période (par défaut « "
+    },
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": " »)"
+    }
+  ],
+  "web.home.addRow.seasonal.pickOne": [
+    {
+      "type": 0,
+      "value": "Choisissez au moins une fête ou ajoutez la vôtre."
+    }
+  ],
+  "web.home.addRow.seasonal.picksFrom": [
+    {
+      "type": 0,
+      "value": "Source des titres"
+    }
+  ],
+  "web.home.addRow.seasonal.removeHoliday": [
+    {
+      "type": 0,
+      "value": "Supprimer "
+    },
+    {
+      "type": 1,
+      "value": "holiday"
+    }
+  ],
+  "web.home.addRow.seasonal.rowNameDuring": [
+    {
+      "type": 0,
+      "value": "Nom de la rangée pendant "
+    },
+    {
+      "type": 1,
+      "value": "holiday"
+    }
+  ],
+  "web.home.addRow.seasonal.sourceLists": [
+    {
+      "type": 0,
+      "value": "Les listes uniquement"
+    }
+  ],
+  "web.home.addRow.seasonal.sourceListsHint": [
+    {
+      "type": 0,
+      "value": "Uniquement les titres de la liste que vous possédez, les plus populaires d’abord."
+    }
+  ],
+  "web.home.addRow.seasonal.sourceRecommendations": [
+    {
+      "type": 0,
+      "value": "Recommandations Silo"
+    }
+  ],
+  "web.home.addRow.seasonal.sourceRecommendationsHint": [
+    {
+      "type": 0,
+      "value": "Les titres de la liste que vous possédez, les plus populaires d’abord, puis des titres similaires de votre bibliothèque."
+    }
+  ],
+  "web.home.addRow.seasonal.starts": [
+    {
+      "type": 0,
+      "value": "Début de "
+    },
+    {
+      "type": 1,
+      "value": "holiday"
+    },
+    {
+      "type": 0,
+      "value": " (MM-JJ)"
+    }
+  ],
+  "web.home.addRow.seasonal.usualDates": [
+    {
+      "type": 0,
+      "value": "Laissez vide pour utiliser les dates habituelles ("
+    },
+    {
+      "type": 1,
+      "value": "when"
+    },
+    {
+      "type": 0,
+      "value": ")."
+    }
+  ],
+  "web.home.addRow.seasonal.vibe": [
+    {
+      "type": 0,
+      "value": "Ambiance"
+    }
+  ],
+  "web.home.addRow.seasonal.vibeFor": [
+    {
+      "type": 0,
+      "value": "Ambiance pour "
+    },
+    {
+      "type": 1,
+      "value": "holiday"
+    }
+  ],
+  "web.home.addRow.seasonal.yourHolidays": [
+    {
+      "type": 0,
+      "value": "Vos fêtes"
+    }
+  ],
+  "web.home.addRow.seasonal.yourHolidaysIntro": [
+    {
+      "type": 0,
+      "value": "Ajoutez votre propre fête avec n’importe quelle liste MDBList publique. Elle s’affiche avant les fêtes intégrées pendant sa saison."
+    }
+  ],
   "web.home.continueWatching.episodeLabelWithTitle": [
     {
       "type": 0,
@@ -21036,6 +23033,455 @@
       "value": "number"
     }
   ],
+  "web.home.layout.addedRowsHeading": [
+    {
+      "type": 0,
+      "value": "Masquer les rangées du serveur ajoutées depuis cet export :"
+    }
+  ],
+  "web.home.layout.addsFromOtherServer": [
+    {
+      "type": 0,
+      "value": "Cette disposition provient d’un autre serveur. Ses propres sections sont ajoutées à : "
+    },
+    {
+      "type": 8,
+      "value": "strong",
+      "children": [
+        {
+          "type": 1,
+          "value": "pages"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": ", en remplaçant les sections que vous aviez ajoutées ici. Vos modifications des sections de ce serveur sont conservées."
+    }
+  ],
+  "web.home.layout.baselineUnmatched": [
+    {
+      "type": 0,
+      "value": "Les rangées de ce serveur ont changé depuis l’export de ce fichier. Choisissez ci-dessous les rangées à masquer."
+    }
+  ],
+  "web.home.layout.checking": [
+    {
+      "type": 0,
+      "value": "Vérification de la disposition sur ce serveur…"
+    }
+  ],
+  "web.home.layout.chooseFile": [
+    {
+      "type": 0,
+      "value": "Choisir un fichier…"
+    }
+  ],
+  "web.home.layout.description": [
+    {
+      "type": 0,
+      "value": "Chargez une disposition exportée depuis un autre profil ou un autre serveur Silo. Vous verrez les changements avant tout enregistrement."
+    }
+  ],
+  "web.home.layout.fileLabel": [
+    {
+      "type": 0,
+      "value": "Fichier de disposition"
+    }
+  ],
+  "web.home.layout.hideWatchedFailed": [
+    {
+      "type": 0,
+      "value": "Masquer les éléments vus ("
+    },
+    {
+      "type": 1,
+      "value": "error"
+    },
+    {
+      "type": 0,
+      "value": ")"
+    }
+  ],
+  "web.home.layout.hideWatchedOff": [
+    {
+      "type": 0,
+      "value": "Désactive Masquer les éléments vus."
+    }
+  ],
+  "web.home.layout.hideWatchedOn": [
+    {
+      "type": 0,
+      "value": "Active Masquer les éléments vus."
+    }
+  ],
+  "web.home.layout.hidesOnlyOn": [
+    {
+      "type": 0,
+      "value": "Masque les rangées sélectionnées sur : "
+    },
+    {
+      "type": 8,
+      "value": "strong",
+      "children": [
+        {
+          "type": 1,
+          "value": "pages"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": " sans modifier vos autres rangées sur ces pages."
+    }
+  ],
+  "web.home.layout.import": [
+    {
+      "type": 0,
+      "value": "Importer"
+    }
+  ],
+  "web.home.layout.imported": [
+    {
+      "type": 0,
+      "value": "Disposition de l’Accueil importée"
+    }
+  ],
+  "web.home.layout.importing": [
+    {
+      "type": 0,
+      "value": "Importation…"
+    }
+  ],
+  "web.home.layout.noLibraryMatches": [
+    {
+      "type": 0,
+      "value": "Aucune bibliothèque ici ne correspond à : "
+    },
+    {
+      "type": 1,
+      "value": "libraries"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "web.home.layout.nothingApplies": [
+    {
+      "type": 0,
+      "value": "Rien dans ce fichier ne s’applique à ce profil sur ce serveur."
+    }
+  ],
+  "web.home.layout.pageFailed": [
+    {
+      "type": 1,
+      "value": "page"
+    },
+    {
+      "type": 0,
+      "value": " ("
+    },
+    {
+      "type": 1,
+      "value": "error"
+    },
+    {
+      "type": 0,
+      "value": ")"
+    }
+  ],
+  "web.home.layout.partlyFailed": [
+    {
+      "type": 0,
+      "value": "Certaines parties n’ont pas été importées : "
+    },
+    {
+      "type": 1,
+      "value": "failures"
+    }
+  ],
+  "web.home.layout.pastePlaceholder": [
+    {
+      "type": 0,
+      "value": "Ou collez le JSON exporté ici"
+    }
+  ],
+  "web.home.layout.profileChanged": [
+    {
+      "type": 0,
+      "value": "Le profil actif a changé. Fermez cette boîte de dialogue et importez à nouveau."
+    }
+  ],
+  "web.home.layout.readFailed": [
+    {
+      "type": 0,
+      "value": "Impossible de lire ce fichier"
+    }
+  ],
+  "web.home.layout.replacesOn": [
+    {
+      "type": 0,
+      "value": "Remplace la disposition de ce profil sur : "
+    },
+    {
+      "type": 8,
+      "value": "strong",
+      "children": [
+        {
+          "type": 1,
+          "value": "pages"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "web.home.layout.rowWithPage": [
+    {
+      "type": 1,
+      "value": "section"
+    },
+    {
+      "type": 0,
+      "value": " ("
+    },
+    {
+      "type": 1,
+      "value": "page"
+    },
+    {
+      "type": 0,
+      "value": ")"
+    }
+  ],
+  "web.home.layout.serverDetailsFailed": [
+    {
+      "type": 0,
+      "value": "Impossible de charger les informations de ce serveur. Fermez la boîte de dialogue et réessayez."
+    }
+  ],
+  "web.home.layout.skippedHeading": [
+    {
+      "type": 0,
+      "value": "Ces sections sont ignorées :"
+    }
+  ],
+  "web.home.layout.skippedSection": [
+    {
+      "type": 1,
+      "value": "section"
+    },
+    {
+      "type": 0,
+      "value": " ("
+    },
+    {
+      "type": 1,
+      "value": "page"
+    },
+    {
+      "type": 0,
+      "value": ") : "
+    },
+    {
+      "type": 1,
+      "value": "reason"
+    }
+  ],
+  "web.home.layout.skippedServerChanges": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " modification d’une section définie par l’admin de l’autre serveur ne s’applique pas ici."
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " de modifications de sections définies par l’admin de l’autre serveur ne s’appliquent pas ici."
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " modifications de sections définies par l’admin de l’autre serveur ne s’appliquent pas ici."
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.home.layout.title": [
+    {
+      "type": 0,
+      "value": "Importer une disposition de l’Accueil"
+    }
+  ],
+  "web.home.layout.tooLarge": [
+    {
+      "type": 0,
+      "value": "Ce fichier est trop volumineux pour être un export de disposition de l’Accueil."
+    }
+  ],
+  "web.home.layout.transfer.damaged": [
+    {
+      "type": 0,
+      "value": "Cet export de disposition de l’Accueil est incomplet ou endommagé."
+    }
+  ],
+  "web.home.layout.transfer.exportFailed": [
+    {
+      "type": 0,
+      "value": "Impossible d’exporter la disposition de l’Accueil : "
+    },
+    {
+      "type": 1,
+      "value": "reason"
+    }
+  ],
+  "web.home.layout.transfer.exported": [
+    {
+      "type": 0,
+      "value": "Disposition de l’Accueil exportée"
+    }
+  ],
+  "web.home.layout.transfer.invalidJson": [
+    {
+      "type": 0,
+      "value": "Ce JSON n’est pas valide."
+    }
+  ],
+  "web.home.layout.transfer.librariesFailed": [
+    {
+      "type": 0,
+      "value": "Impossible de savoir quelles bibliothèques ce profil affiche, l’export échouerait donc. Rechargez la page et réessayez."
+    }
+  ],
+  "web.home.layout.transfer.libraryFallback": [
+    {
+      "type": 0,
+      "value": "Bibliothèque "
+    },
+    {
+      "type": 1,
+      "value": "id"
+    }
+  ],
+  "web.home.layout.transfer.newerVersion": [
+    {
+      "type": 0,
+      "value": "Cet export provient d’une version plus récente de Silo."
+    }
+  ],
+  "web.home.layout.transfer.noProfile": [
+    {
+      "type": 0,
+      "value": "Choisissez un profil avant d’exporter sa disposition de l’Accueil."
+    }
+  ],
+  "web.home.layout.transfer.notExport": [
+    {
+      "type": 0,
+      "value": "Ce n’est pas un export de disposition de l’Accueil Silo."
+    }
+  ],
+  "web.home.layout.transfer.pageTooLarge": [
+    {
+      "type": 0,
+      "value": "cette page aurait plus de "
+    },
+    {
+      "type": 1,
+      "value": "max"
+    },
+    {
+      "type": 0,
+      "value": " modifications de section enregistrées"
+    }
+  ],
+  "web.home.layout.transfer.preferencesFailed": [
+    {
+      "type": 0,
+      "value": "Impossible de lire les préférences d’Accueil de ce profil, l’export serait donc incomplet. Rechargez la page et réessayez."
+    }
+  ],
+  "web.home.layout.transfer.requestFailed": [
+    {
+      "type": 0,
+      "value": "échec de la demande"
+    }
+  ],
+  "web.home.layout.transfer.skip.collection": [
+    {
+      "type": 0,
+      "value": "Utilise une collection que ce profil ne peut pas voir ici"
+    }
+  ],
+  "web.home.layout.transfer.skip.customDisabled": [
+    {
+      "type": 0,
+      "value": "Seul un admin peut ajouter ce type de rangée"
+    }
+  ],
+  "web.home.layout.transfer.skip.library": [
+    {
+      "type": 0,
+      "value": "Utilise une bibliothèque que ce profil n’a pas ici"
+    }
+  ],
+  "web.home.layout.transfer.skip.profile": [
+    {
+      "type": 0,
+      "value": "Suit un profil extérieur à ce compte"
+    }
+  ],
+  "web.home.layout.transfer.skip.unknownRecipe": [
+    {
+      "type": 0,
+      "value": "Ce serveur ne propose pas ce type de section"
+    }
+  ],
+  "web.home.layout.transfer.tooLargeToExport": [
+    {
+      "type": 0,
+      "value": "Cette disposition de l’Accueil est trop volumineuse pour être exportée. Supprimez des sections personnalisées et réessayez."
+    }
+  ],
+  "web.home.layout.transfer.untitledSection": [
+    {
+      "type": 0,
+      "value": "Section sans titre"
+    }
+  ],
+  "web.home.layout.unlistedRowsHeading": [
+    {
+      "type": 0,
+      "value": "Masquer les rangées du serveur absentes de ce fichier :"
+    }
+  ],
   "web.home.page.loadFailedBody": [
     {
       "type": 0,
@@ -21052,6 +23498,1610 @@
     {
       "type": 0,
       "value": "Accueil"
+    }
+  ],
+  "web.home.preferences.adminHeading": [
+    {
+      "type": 0,
+      "value": "Valeurs par défaut des Prochains épisodes pour tous les profils"
+    }
+  ],
+  "web.home.preferences.adminHelp": [
+    {
+      "type": 0,
+      "value": "S’applique sur chaque page aux profils qui n’ont pas fait leur propre choix dans Paramètres > Écran d’accueil. Le choix d’un profil prévaut toujours."
+    }
+  ],
+  "web.home.preferences.adminSaved": [
+    {
+      "type": 0,
+      "value": "Valeur par défaut des profils enregistrée"
+    }
+  ],
+  "web.home.preferences.hideWatchedHelp": [
+    {
+      "type": 0,
+      "value": "Retire les titres que vous avez terminés des rangées ordinaires. Les bannières principales et les rangées d’historique de visionnage les conservent."
+    }
+  ],
+  "web.home.preferences.hideWatchedLabel": [
+    {
+      "type": 0,
+      "value": "Masquer les éléments vus"
+    }
+  ],
+  "web.home.preferences.inherited": [
+    {
+      "type": 0,
+      "value": "Valeur par défaut du serveur utilisée ("
+    },
+    {
+      "type": 1,
+      "value": "value"
+    },
+    {
+      "type": 0,
+      "value": ")."
+    }
+  ],
+  "web.home.preferences.newReleasesFirstHelp": [
+    {
+      "type": 0,
+      "value": "Place une série dont vous êtes à jour en tête de Reprendre la lecture et de Prochains épisodes quand un nouvel épisode ou une nouvelle saison arrive."
+    }
+  ],
+  "web.home.preferences.newReleasesFirstLabel": [
+    {
+      "type": 0,
+      "value": "Afficher d’abord les nouveaux épisodes"
+    }
+  ],
+  "web.home.preferences.nextUpHelp": [
+    {
+      "type": 0,
+      "value": "Garde l’épisode suivant d’une série en cours dans Reprendre la lecture, ou regroupe ces épisodes dans leur propre rangée."
+    }
+  ],
+  "web.home.preferences.nextUpLabel": [
+    {
+      "type": 0,
+      "value": "Prochains épisodes"
+    }
+  ],
+  "web.home.preferences.useServerDefault": [
+    {
+      "type": 0,
+      "value": "Utiliser la valeur par défaut du serveur"
+    }
+  ],
+  "web.home.preferences.valueOff": [
+    {
+      "type": 0,
+      "value": "désactivé"
+    }
+  ],
+  "web.home.preferences.valueOn": [
+    {
+      "type": 0,
+      "value": "activé"
+    }
+  ],
+  "web.home.rows.deleteMany.confirm": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Supprimer "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " rangée"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Supprimer "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " de rangées"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Supprimer "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " rangées"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.home.rows.deleteMany.description": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "La rangée disparaît de "
+            },
+            {
+              "type": 1,
+              "value": "page"
+            },
+            {
+              "type": 0,
+              "value": " pour tout le monde. Si Silo a créé une collection uniquement pour elle, il supprime aussi cette collection lorsque rien d’autre ne l’utilise."
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Les rangées disparaissent de "
+            },
+            {
+              "type": 1,
+              "value": "page"
+            },
+            {
+              "type": 0,
+              "value": " pour tout le monde. Si Silo a créé une collection uniquement pour l’une d’elles, il supprime aussi cette collection lorsque rien d’autre ne l’utilise."
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Les rangées disparaissent de "
+            },
+            {
+              "type": 1,
+              "value": "page"
+            },
+            {
+              "type": 0,
+              "value": " pour tout le monde. Si Silo a créé une collection uniquement pour l’une d’elles, il supprime aussi cette collection lorsque rien d’autre ne l’utilise."
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.home.rows.deleteMany.title": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Supprimer "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " rangée ?"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Supprimer "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " de rangées ?"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Supprimer "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " rangées ?"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.home.rows.describe.pageNameLibrary": [
+    {
+      "type": 0,
+      "value": "page "
+    },
+    {
+      "type": 1,
+      "value": "label"
+    }
+  ],
+  "web.home.rows.describe.renamedFrom": [
+    {
+      "type": 0,
+      "value": "Ancien nom : "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    }
+  ],
+  "web.home.rows.describe.switchProfile": [
+    {
+      "type": 0,
+      "value": "Afficher "
+    },
+    {
+      "type": 1,
+      "value": "row"
+    },
+    {
+      "type": 0,
+      "value": " sur "
+    },
+    {
+      "type": 5,
+      "value": "page_kind",
+      "options": {
+        "home": {
+          "value": [
+            {
+              "type": 0,
+              "value": "mon Accueil"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "ma page "
+            },
+            {
+              "type": 1,
+              "value": "page"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "web.home.rows.draft.addCollection": [
+    {
+      "type": 0,
+      "value": "Ajoutez une collection pour voir la rangée."
+    }
+  ],
+  "web.home.rows.draft.addTitles": [
+    {
+      "type": 0,
+      "value": "Ajoutez des titres pour les voir ici."
+    }
+  ],
+  "web.home.rows.draft.pickCollection": [
+    {
+      "type": 0,
+      "value": "Choisissez une collection pour voir ses titres ici."
+    }
+  ],
+  "web.home.rows.draft.rowChanged": [
+    {
+      "type": 0,
+      "value": "Cette rangée a changé depuis que vous l’avez ouverte."
+    }
+  ],
+  "web.home.rows.draft.saveFailed": [
+    {
+      "type": 0,
+      "value": "Impossible d’enregistrer vos rangées"
+    }
+  ],
+  "web.home.rows.draft.saveFailedDetail": [
+    {
+      "type": 0,
+      "value": "Impossible d’enregistrer vos rangées : "
+    },
+    {
+      "type": 1,
+      "value": "detail"
+    }
+  ],
+  "web.home.rows.draft.whatItShows": [
+    {
+      "type": 0,
+      "value": "Contenu affiché"
+    }
+  ],
+  "web.home.rows.groups.collections": [
+    {
+      "type": 0,
+      "value": "Collections et rangées intelligentes"
+    }
+  ],
+  "web.home.rows.groups.collectionsBlurb": [
+    {
+      "type": 0,
+      "value": "Vos collections, ou des rangées intelligentes créées à partir de règles"
+    }
+  ],
+  "web.home.rows.groups.keep": [
+    {
+      "type": 0,
+      "value": "Poursuivre le visionnage"
+    }
+  ],
+  "web.home.rows.groups.keepBlurb": [
+    {
+      "type": 0,
+      "value": "Reprise là où chaque personne s’est arrêtée"
+    }
+  ],
+  "web.home.rows.groups.moods": [
+    {
+      "type": 0,
+      "value": "Ambiances et thèmes"
+    }
+  ],
+  "web.home.rows.groups.moodsBlurb": [
+    {
+      "type": 0,
+      "value": "Des sélections thématiques toutes prêtes"
+    }
+  ],
+  "web.home.rows.groups.new": [
+    {
+      "type": 0,
+      "value": "Nouveautés"
+    }
+  ],
+  "web.home.rows.groups.newBlurb": [
+    {
+      "type": 0,
+      "value": "Les ajouts récents à vos bibliothèques"
+    }
+  ],
+  "web.home.rows.groups.picked": [
+    {
+      "type": 0,
+      "value": "Sélection pour vous"
+    }
+  ],
+  "web.home.rows.groups.pickedBlurb": [
+    {
+      "type": 0,
+      "value": "Propre à chaque personne"
+    }
+  ],
+  "web.home.rows.groups.popular": [
+    {
+      "type": 0,
+      "value": "Populaires"
+    }
+  ],
+  "web.home.rows.groups.popularBlurb": [
+    {
+      "type": 0,
+      "value": "Ce que les gens regardent, ici et ailleurs"
+    }
+  ],
+  "web.home.rows.kindSentences.adminCuratedList": [
+    {
+      "type": 0,
+      "value": "Des titres sélectionnés à la main."
+    }
+  ],
+  "web.home.rows.kindSentences.anniversaries": [
+    {
+      "type": 0,
+      "value": "Des titres qui fêtent un anniversaire de sortie ce mois-ci."
+    }
+  ],
+  "web.home.rows.kindSentences.awardWinners": [
+    {
+      "type": 0,
+      "value": "Des titres primés."
+    }
+  ],
+  "web.home.rows.kindSentences.becauseYouWatched": [
+    {
+      "type": 0,
+      "value": "Des titres proches du dernier que chaque personne a terminé."
+    }
+  ],
+  "web.home.rows.kindSentences.collection": [
+    {
+      "type": 0,
+      "value": "Affiche l’une de vos collections."
+    }
+  ],
+  "web.home.rows.kindSentences.collectionPosters": [
+    {
+      "type": 0,
+      "value": "Afficher plusieurs collections sous forme d’affiches. Chacune ouvre sa collection."
+    }
+  ],
+  "web.home.rows.kindSentences.continueWatching": [
+    {
+      "type": 0,
+      "value": "Reprise là où chaque personne s’est arrêtée."
+    }
+  ],
+  "web.home.rows.kindSentences.criticallyAcclaimed": [
+    {
+      "type": 0,
+      "value": "Titres notés au moins 8,0 sur TMDB avec au moins 500 votes. Nouvelle sélection chaque jour."
+    }
+  ],
+  "web.home.rows.kindSentences.customFilter": [
+    {
+      "type": 0,
+      "value": "Comme une collection intelligente, mais seulement sous forme de rangée. Choisissez les titres selon des règles comme le genre ou la décennie."
+    }
+  ],
+  "web.home.rows.kindSentences.editorialSpotlight": [
+    {
+      "type": 0,
+      "value": "Un réalisateur, un acteur, un studio ou une décennie à la fois."
+    }
+  ],
+  "web.home.rows.kindSentences.favorites": [
+    {
+      "type": 0,
+      "value": "Les favoris de chaque personne."
+    }
+  ],
+  "web.home.rows.kindSentences.forgottenFavorites": [
+    {
+      "type": 0,
+      "value": "Titres notés au moins 7,0 sur TMDB avec au moins 100 votes, et pas regardés depuis un an. Nouvelle sélection chaque jour."
+    }
+  ],
+  "web.home.rows.kindSentences.formatShowcase": [
+    {
+      "type": 0,
+      "value": "Vos titres à la meilleure qualité d’image."
+    }
+  ],
+  "web.home.rows.kindSentences.genre": [
+    {
+      "type": 0,
+      "value": "Des titres des genres choisis."
+    }
+  ],
+  "web.home.rows.kindSentences.genreRoulette": [
+    {
+      "type": 0,
+      "value": "Un genre différent chaque semaine, avec des titres notés au moins 6,0 sur TMDB et au moins 100 votes."
+    }
+  ],
+  "web.home.rows.kindSentences.hiddenGems": [
+    {
+      "type": 0,
+      "value": "Titres notés au moins 7,5 sur TMDB avec au moins 100 votes, et regardés deux fois ou moins. Nouvelle sélection chaque jour."
+    }
+  ],
+  "web.home.rows.kindSentences.moodCollection": [
+    {
+      "type": 0,
+      "value": "Des genres adaptés à une humeur, bien notés sur TMDB. Nouvelle sélection chaque jour."
+    }
+  ],
+  "web.home.rows.kindSentences.mostWatched": [
+    {
+      "type": 0,
+      "value": "Les titres les plus souvent terminés sur ce serveur."
+    }
+  ],
+  "web.home.rows.kindSentences.newToLibrary": [
+    {
+      "type": 0,
+      "value": "Tout ce qui a été ajouté ces 30 derniers jours."
+    }
+  ],
+  "web.home.rows.kindSentences.nextInSeries": [
+    {
+      "type": 0,
+      "value": "Livres audio (bêta) : le tome suivant de chaque série dont une personne a terminé un livre."
+    }
+  ],
+  "web.home.rows.kindSentences.nextUp": [
+    {
+      "type": 0,
+      "value": "L’épisode suivant de chaque série suivie par une personne."
+    }
+  ],
+  "web.home.rows.kindSentences.profileActivityFeed": [
+    {
+      "type": 0,
+      "value": "Les dernières lectures des autres profils du foyer."
+    }
+  ],
+  "web.home.rows.kindSentences.random": [
+    {
+      "type": 0,
+      "value": "Un mélange aléatoire de vos bibliothèques."
+    }
+  ],
+  "web.home.rows.kindSentences.recentlyAdded": [
+    {
+      "type": 0,
+      "value": "Les derniers ajouts à vos bibliothèques."
+    }
+  ],
+  "web.home.rows.kindSentences.recentlyReleased": [
+    {
+      "type": 0,
+      "value": "Les titres par date de sortie, du plus récent au plus ancien."
+    }
+  ],
+  "web.home.rows.kindSentences.recentlyRequested": [
+    {
+      "type": 0,
+      "value": "Les demandes de tout le monde, désormais dans la bibliothèque."
+    }
+  ],
+  "web.home.rows.kindSentences.recommendedForYou": [
+    {
+      "type": 0,
+      "value": "Choisis selon l’historique de visionnage de chaque personne."
+    }
+  ],
+  "web.home.rows.kindSentences.requestedByYou": [
+    {
+      "type": 0,
+      "value": "Les demandes propres à chaque personne, désormais dans la bibliothèque."
+    }
+  ],
+  "web.home.rows.kindSentences.returningShows": [
+    {
+      "type": 0,
+      "value": "Les séries déjà regardées par chaque personne qui ont une nouvelle saison."
+    }
+  ],
+  "web.home.rows.kindSentences.seasonalThemed": [
+    {
+      "type": 0,
+      "value": "Des classiques des fêtes qui apparaissent à la bonne saison."
+    }
+  ],
+  "web.home.rows.kindSentences.shortWatches": [
+    {
+      "type": 0,
+      "value": "Films de 95 minutes ou moins, notés au moins 6,0 sur TMDB avec au moins 100 votes. Nouvelle sélection chaque jour."
+    }
+  ],
+  "web.home.rows.kindSentences.similarUsersLiked": [
+    {
+      "type": 0,
+      "value": "Ce qu’ont adoré les personnes aux goûts similaires."
+    }
+  ],
+  "web.home.rows.kindSentences.tasteMatch": [
+    {
+      "type": 0,
+      "value": "Une nouvelle sélection chaque jour pour chaque personne."
+    }
+  ],
+  "web.home.rows.kindSentences.trendingDiscover": [
+    {
+      "type": 0,
+      "value": "Les titres populaires sur TMDB, parmi ceux que vous avez."
+    }
+  ],
+  "web.home.rows.kindSentences.trendingOnServer": [
+    {
+      "type": 0,
+      "value": "Les titres les plus lus ici récemment."
+    }
+  ],
+  "web.home.rows.kindSentences.unknown": [
+    {
+      "type": 0,
+      "value": "Une rangée de titres."
+    }
+  ],
+  "web.home.rows.kindSentences.watchlist": [
+    {
+      "type": 0,
+      "value": "La liste à voir de chaque personne."
+    }
+  ],
+  "web.home.rows.kinds.adminCuratedList": [
+    {
+      "type": 0,
+      "value": "Sélection de l’équipe"
+    }
+  ],
+  "web.home.rows.kinds.anniversaries": [
+    {
+      "type": 0,
+      "value": "Anniversaires"
+    }
+  ],
+  "web.home.rows.kinds.awardWinners": [
+    {
+      "type": 0,
+      "value": "Titres primés (n’est plus proposé)"
+    }
+  ],
+  "web.home.rows.kinds.becauseYouWatched": [
+    {
+      "type": 0,
+      "value": "Parce que vous avez regardé"
+    }
+  ],
+  "web.home.rows.kinds.collection": [
+    {
+      "type": 0,
+      "value": "Une collection"
+    }
+  ],
+  "web.home.rows.kinds.collectionPosters": [
+    {
+      "type": 0,
+      "value": "Une rangée de collections"
+    }
+  ],
+  "web.home.rows.kinds.continueWatching": [
+    {
+      "type": 0,
+      "value": "Reprendre la lecture"
+    }
+  ],
+  "web.home.rows.kinds.criticallyAcclaimed": [
+    {
+      "type": 0,
+      "value": "Acclamés par la critique"
+    }
+  ],
+  "web.home.rows.kinds.customFilter": [
+    {
+      "type": 0,
+      "value": "Rangée intelligente"
+    }
+  ],
+  "web.home.rows.kinds.editorialSpotlight": [
+    {
+      "type": 0,
+      "value": "À la une"
+    }
+  ],
+  "web.home.rows.kinds.favorites": [
+    {
+      "type": 0,
+      "value": "Favoris"
+    }
+  ],
+  "web.home.rows.kinds.forgottenFavorites": [
+    {
+      "type": 0,
+      "value": "Favoris oubliés"
+    }
+  ],
+  "web.home.rows.kinds.formatShowcase": [
+    {
+      "type": 0,
+      "value": "Vitrine 4K et HDR"
+    }
+  ],
+  "web.home.rows.kinds.genre": [
+    {
+      "type": 0,
+      "value": "Genre (n’est plus proposé)"
+    }
+  ],
+  "web.home.rows.kinds.genreRoulette": [
+    {
+      "type": 0,
+      "value": "Roulette des genres"
+    }
+  ],
+  "web.home.rows.kinds.hiddenGems": [
+    {
+      "type": 0,
+      "value": "Pépites cachées"
+    }
+  ],
+  "web.home.rows.kinds.moodCollection": [
+    {
+      "type": 0,
+      "value": "Selon l’humeur"
+    }
+  ],
+  "web.home.rows.kinds.mostWatched": [
+    {
+      "type": 0,
+      "value": "Les plus regardés"
+    }
+  ],
+  "web.home.rows.kinds.newToLibrary": [
+    {
+      "type": 0,
+      "value": "Nouveautés du mois"
+    }
+  ],
+  "web.home.rows.kinds.nextInSeries": [
+    {
+      "type": 0,
+      "value": "Suite de la série"
+    }
+  ],
+  "web.home.rows.kinds.nextUp": [
+    {
+      "type": 0,
+      "value": "Prochains épisodes"
+    }
+  ],
+  "web.home.rows.kinds.profileActivityFeed": [
+    {
+      "type": 0,
+      "value": "Ce que les autres viennent de regarder"
+    }
+  ],
+  "web.home.rows.kinds.random": [
+    {
+      "type": 0,
+      "value": "Surprenez-moi"
+    }
+  ],
+  "web.home.rows.kinds.recentlyAdded": [
+    {
+      "type": 0,
+      "value": "Ajouts récents"
+    }
+  ],
+  "web.home.rows.kinds.recentlyReleased": [
+    {
+      "type": 0,
+      "value": "Nouvelles sorties"
+    }
+  ],
+  "web.home.rows.kinds.recentlyRequested": [
+    {
+      "type": 0,
+      "value": "Demandés récemment"
+    }
+  ],
+  "web.home.rows.kinds.recommendedForYou": [
+    {
+      "type": 0,
+      "value": "Recommandés pour vous"
+    }
+  ],
+  "web.home.rows.kinds.requestedByYou": [
+    {
+      "type": 0,
+      "value": "Vos demandes"
+    }
+  ],
+  "web.home.rows.kinds.retiredAward": [
+    {
+      "type": 5,
+      "value": "award",
+      "options": {
+        "oscar": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Lauréats des Oscars (n’est plus proposé)"
+            }
+          ]
+        },
+        "emmy": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Lauréats des Emmy (n’est plus proposé)"
+            }
+          ]
+        },
+        "cannes": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Sélections de Cannes (n’est plus proposé)"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Titres primés (n’est plus proposé)"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "web.home.rows.kinds.returningShows": [
+    {
+      "type": 0,
+      "value": "Séries de retour"
+    }
+  ],
+  "web.home.rows.kinds.seasonalThemed": [
+    {
+      "type": 0,
+      "value": "Sélections de saison"
+    }
+  ],
+  "web.home.rows.kinds.shortWatches": [
+    {
+      "type": 0,
+      "value": "Court et efficace"
+    }
+  ],
+  "web.home.rows.kinds.similarUsersLiked": [
+    {
+      "type": 0,
+      "value": "Appréciés par des profils comme vous"
+    }
+  ],
+  "web.home.rows.kinds.tasteMatch": [
+    {
+      "type": 0,
+      "value": "Meilleurs choix du jour"
+    }
+  ],
+  "web.home.rows.kinds.trendingDiscover": [
+    {
+      "type": 0,
+      "value": "Tendances mondiales"
+    }
+  ],
+  "web.home.rows.kinds.trendingOnServer": [
+    {
+      "type": 0,
+      "value": "Tendances sur ce serveur"
+    }
+  ],
+  "web.home.rows.kinds.unknown": [
+    {
+      "type": 0,
+      "value": "Rangée"
+    }
+  ],
+  "web.home.rows.kinds.watchlist": [
+    {
+      "type": 0,
+      "value": "Liste à voir"
+    }
+  ],
+  "web.home.rows.line.heroBanner": [
+    {
+      "type": 0,
+      "value": "Bannière principale"
+    }
+  ],
+  "web.home.rows.line.heroBannerWebOnly": [
+    {
+      "type": 0,
+      "value": "Bannière principale · Web uniquement"
+    }
+  ],
+  "web.home.rows.line.server": [
+    {
+      "type": 0,
+      "value": "Serveur"
+    }
+  ],
+  "web.home.rows.line.webOnlyHero": [
+    {
+      "type": 0,
+      "value": "Bannière Web uniquement"
+    }
+  ],
+  "web.home.rows.line.yours": [
+    {
+      "type": 0,
+      "value": "La vôtre"
+    }
+  ],
+  "web.home.rows.notes.libraryPage": [
+    {
+      "type": 0,
+      "value": "Ces rangées s’affichent au-dessus de la grille complète de "
+    },
+    {
+      "type": 1,
+      "value": "library"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "web.home.rows.page.actionsRegion": [
+    {
+      "type": 0,
+      "value": "Actions de la page"
+    }
+  ],
+  "web.home.rows.page.addRow": [
+    {
+      "type": 0,
+      "value": "Ajouter une rangée"
+    }
+  ],
+  "web.home.rows.page.empty": [
+    {
+      "type": 0,
+      "value": "Aucune rangée sur "
+    },
+    {
+      "type": 1,
+      "value": "page"
+    },
+    {
+      "type": 0,
+      "value": " pour l’instant."
+    }
+  ],
+  "web.home.rows.page.listLabel": [
+    {
+      "type": 0,
+      "value": "Rangées de "
+    },
+    {
+      "type": 1,
+      "value": "page"
+    }
+  ],
+  "web.home.rows.page.loadFailed": [
+    {
+      "type": 0,
+      "value": "Impossible de charger ces rangées."
+    }
+  ],
+  "web.home.rows.page.loading": [
+    {
+      "type": 0,
+      "value": "Chargement des rangées…"
+    }
+  ],
+  "web.home.rows.page.moveToBottom": [
+    {
+      "type": 0,
+      "value": "Déplacer en bas"
+    }
+  ],
+  "web.home.rows.page.moveToTop": [
+    {
+      "type": 0,
+      "value": "Déplacer en haut"
+    }
+  ],
+  "web.home.rows.page.pageSwitcher": [
+    {
+      "type": 0,
+      "value": "Page"
+    }
+  ],
+  "web.home.rows.page.rowMenu": [
+    {
+      "type": 0,
+      "value": "Plus d’options pour "
+    },
+    {
+      "type": 1,
+      "value": "row"
+    }
+  ],
+  "web.home.rows.page.summaryAdmin": [
+    {
+      "type": 6,
+      "value": "row_count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " rangée"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " de rangées"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " rangées"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    },
+    {
+      "type": 0,
+      "value": " · activées : "
+    },
+    {
+      "type": 1,
+      "value": "shown_count"
+    }
+  ],
+  "web.home.rows.page.summaryProfile": [
+    {
+      "type": 6,
+      "value": "row_count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " rangée"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " de rangées"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " rangées"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    },
+    {
+      "type": 0,
+      "value": " · affichées : "
+    },
+    {
+      "type": 1,
+      "value": "shown_count"
+    }
+  ],
+  "web.home.rows.pages.home": [
+    {
+      "type": 0,
+      "value": "Accueil"
+    }
+  ],
+  "web.home.rows.profilePage.removeDescription": [
+    {
+      "type": 0,
+      "value": "Vous ne verrez plus cette rangée sur votre "
+    },
+    {
+      "type": 5,
+      "value": "page_kind",
+      "options": {
+        "home": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Accueil"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "page "
+            },
+            {
+              "type": 1,
+              "value": "page"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": 0,
+      "value": ". Pour la conserver tout en la masquant pour l’instant, désactivez plutôt son interrupteur. L’option Réinitialiser du menu Plus la rétablit."
+    }
+  ],
+  "web.home.rows.profilePage.removeDescriptionOwn": [
+    {
+      "type": 0,
+      "value": "La rangée que vous avez ajoutée disparaît de votre "
+    },
+    {
+      "type": 5,
+      "value": "page_kind",
+      "options": {
+        "home": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Accueil"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "page "
+            },
+            {
+              "type": 1,
+              "value": "page"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "web.home.rows.profilePage.removeTitle": [
+    {
+      "type": 0,
+      "value": "Retirer "
+    },
+    {
+      "type": 1,
+      "value": "row"
+    },
+    {
+      "type": 0,
+      "value": " de votre "
+    },
+    {
+      "type": 5,
+      "value": "page_kind",
+      "options": {
+        "home": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Accueil"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "page "
+            },
+            {
+              "type": 1,
+              "value": "page"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": 0,
+      "value": " ?"
+    }
+  ],
+  "web.home.rows.profilePage.resetDescription": [
+    {
+      "type": 0,
+      "value": "Votre "
+    },
+    {
+      "type": 5,
+      "value": "page_kind",
+      "options": {
+        "home": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Accueil"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "page "
+            },
+            {
+              "type": 1,
+              "value": "page"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": 0,
+      "value": " revient aux rangées que le serveur affiche pour tout le monde."
+    }
+  ],
+  "web.home.rows.profilePage.resetTitle": [
+    {
+      "type": 0,
+      "value": "Réinitialiser votre "
+    },
+    {
+      "type": 5,
+      "value": "page_kind",
+      "options": {
+        "home": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Accueil"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "page "
+            },
+            {
+              "type": 1,
+              "value": "page"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": 0,
+      "value": " avec les rangées du serveur ?"
+    }
+  ],
+  "web.home.rows.remove.confirm": [
+    {
+      "type": 0,
+      "value": "Retirer la rangée"
+    }
+  ],
+  "web.home.rows.remove.onlyThisProfile": [
+    {
+      "type": 0,
+      "value": "Seul ce profil est modifié."
+    }
+  ],
+  "web.home.rows.reset.added": [
+    {
+      "type": 0,
+      "value": "Les rangées que vous avez ajoutées ("
+    },
+    {
+      "type": 1,
+      "value": "rows"
+    },
+    {
+      "type": 0,
+      "value": ") sont supprimées."
+    }
+  ],
+  "web.home.rows.reset.changed": [
+    {
+      "type": 0,
+      "value": "Les rangées que vous avez renommées ou modifiées reprennent leur configuration du serveur."
+    }
+  ],
+  "web.home.rows.reset.confirm": [
+    {
+      "type": 0,
+      "value": "Réinitialiser"
+    }
+  ],
+  "web.home.rows.reset.hidden": [
+    {
+      "type": 0,
+      "value": "Les rangées que vous avez masquées ou retirées reviennent, dans l’ordre du serveur."
+    }
+  ],
+  "web.home.rows.reset.otherPages": [
+    {
+      "type": 0,
+      "value": "Vos autres pages et les autres profils ne changent pas."
+    }
+  ],
+  "web.home.rows.sections.audiobooks": [
+    {
+      "type": 0,
+      "value": "Livres audio"
+    }
+  ],
+  "web.home.rows.sections.delete": [
+    {
+      "type": 0,
+      "value": "Supprimer "
+    },
+    {
+      "type": 1,
+      "value": "section"
+    }
+  ],
+  "web.home.rows.sections.drag": [
+    {
+      "type": 0,
+      "value": "Faire glisser "
+    },
+    {
+      "type": 1,
+      "value": "section"
+    }
+  ],
+  "web.home.rows.sections.ebooks": [
+    {
+      "type": 0,
+      "value": "Livres numériques"
+    }
+  ],
+  "web.home.rows.sections.edit": [
+    {
+      "type": 0,
+      "value": "Modifier "
+    },
+    {
+      "type": 1,
+      "value": "section"
+    }
+  ],
+  "web.home.rows.sections.empty": [
+    {
+      "type": 0,
+      "value": "Aucune section configurée."
+    }
+  ],
+  "web.home.rows.sections.episodes": [
+    {
+      "type": 0,
+      "value": "Épisodes"
+    }
+  ],
+  "web.home.rows.sections.featured": [
+    {
+      "type": 0,
+      "value": "À la une"
+    }
+  ],
+  "web.home.rows.sections.hidden": [
+    {
+      "type": 0,
+      "value": "Masquée"
+    }
+  ],
+  "web.home.rows.sections.hide": [
+    {
+      "type": 0,
+      "value": "Masquer "
+    },
+    {
+      "type": 1,
+      "value": "section"
+    }
+  ],
+  "web.home.rows.sections.kindAndLimit": [
+    {
+      "type": 6,
+      "value": "item_count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "kind"
+            },
+            {
+              "type": 0,
+              "value": " . "
+            },
+            {
+              "type": 1,
+              "value": "items"
+            },
+            {
+              "type": 0,
+              "value": " élément"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 1,
+              "value": "kind"
+            },
+            {
+              "type": 0,
+              "value": " . "
+            },
+            {
+              "type": 1,
+              "value": "items"
+            },
+            {
+              "type": 0,
+              "value": " d’éléments"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "kind"
+            },
+            {
+              "type": 0,
+              "value": " . "
+            },
+            {
+              "type": 1,
+              "value": "items"
+            },
+            {
+              "type": 0,
+              "value": " éléments"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.home.rows.sections.listening": [
+    {
+      "type": 0,
+      "value": "Écoute"
+    }
+  ],
+  "web.home.rows.sections.movies": [
+    {
+      "type": 0,
+      "value": "Films"
+    }
+  ],
+  "web.home.rows.sections.off": [
+    {
+      "type": 0,
+      "value": "Désactivé"
+    }
+  ],
+  "web.home.rows.sections.on": [
+    {
+      "type": 0,
+      "value": "Activé"
+    }
+  ],
+  "web.home.rows.sections.reading": [
+    {
+      "type": 0,
+      "value": "Lecture"
+    }
+  ],
+  "web.home.rows.sections.series": [
+    {
+      "type": 0,
+      "value": "Séries"
+    }
+  ],
+  "web.home.rows.sections.show": [
+    {
+      "type": 0,
+      "value": "Afficher "
+    },
+    {
+      "type": 1,
+      "value": "section"
+    }
+  ],
+  "web.home.rows.sections.visible": [
+    {
+      "type": 0,
+      "value": "Visible"
+    }
+  ],
+  "web.home.rows.sections.watching": [
+    {
+      "type": 0,
+      "value": "Visionnage"
+    }
+  ],
+  "web.home.rows.select.delete": [
+    {
+      "type": 0,
+      "value": "Supprimer…"
+    }
+  ],
+  "web.home.rows.select.turnOff": [
+    {
+      "type": 0,
+      "value": "Désactiver"
+    }
+  ],
+  "web.home.rows.select.turnOn": [
+    {
+      "type": 0,
+      "value": "Activer"
     }
   ],
   "web.home.sectionRow.seriesType": [
@@ -27985,6 +32035,154 @@
     {
       "type": 0,
       "value": "Hier"
+    }
+  ],
+  "web.settings.homeScreen.deleteRow": [
+    {
+      "type": 0,
+      "value": "Supprimer la rangée…"
+    }
+  ],
+  "web.settings.homeScreen.editRow": [
+    {
+      "type": 0,
+      "value": "Modifier la rangée…"
+    }
+  ],
+  "web.settings.homeScreen.export": [
+    {
+      "type": 0,
+      "value": "Exporter la disposition"
+    }
+  ],
+  "web.settings.homeScreen.exportHelp": [
+    {
+      "type": 0,
+      "value": "Enregistrez vos rangées de chaque page dans un fichier."
+    }
+  ],
+  "web.settings.homeScreen.exporting": [
+    {
+      "type": 0,
+      "value": "Exportation de la disposition…"
+    }
+  ],
+  "web.settings.homeScreen.import": [
+    {
+      "type": 0,
+      "value": "Importer une disposition…"
+    }
+  ],
+  "web.settings.homeScreen.importHelp": [
+    {
+      "type": 0,
+      "value": "Chargez une disposition enregistrée ici ou sur un autre serveur."
+    }
+  ],
+  "web.settings.homeScreen.openRowFailed": [
+    {
+      "type": 0,
+      "value": "Impossible d’ouvrir cette rangée"
+    }
+  ],
+  "web.settings.homeScreen.overridesFailed": [
+    {
+      "type": 0,
+      "value": "Vos modifications enregistrées n’ont pas pu être chargées, cette page ne peut donc pas être modifiée pour l’instant."
+    }
+  ],
+  "web.settings.homeScreen.overridesLoading": [
+    {
+      "type": 0,
+      "value": "Chargement de vos modifications enregistrées…"
+    }
+  ],
+  "web.settings.homeScreen.reloadRows": [
+    {
+      "type": 0,
+      "value": "Recharger les rangées"
+    }
+  ],
+  "web.settings.homeScreen.removeFromPage": [
+    {
+      "type": 0,
+      "value": "Retirer de mon espace « "
+    },
+    {
+      "type": 1,
+      "value": "page"
+    },
+    {
+      "type": 0,
+      "value": " »…"
+    }
+  ],
+  "web.settings.homeScreen.resetHelp": [
+    {
+      "type": 0,
+      "value": "Rétablit les rangées masquées et les noms d’origine, et supprime les rangées que vous avez ajoutées."
+    }
+  ],
+  "web.settings.homeScreen.resetHome": [
+    {
+      "type": 0,
+      "value": "Réinitialiser Accueil avec les rangées du serveur…"
+    }
+  ],
+  "web.settings.homeScreen.resetLibrary": [
+    {
+      "type": 0,
+      "value": "Réinitialiser la page "
+    },
+    {
+      "type": 1,
+      "value": "page"
+    },
+    {
+      "type": 0,
+      "value": " avec les rangées du serveur…"
+    }
+  ],
+  "web.settings.homeScreen.resetPreferenceFailed": [
+    {
+      "type": 0,
+      "value": "Impossible de réinitialiser la préférence d’Accueil"
+    }
+  ],
+  "web.settings.homeScreen.saveFailed": [
+    {
+      "type": 0,
+      "value": "Impossible d’enregistrer la préférence d’Accueil"
+    }
+  ],
+  "web.settings.homeScreen.stopHero": [
+    {
+      "type": 0,
+      "value": "Ne plus utiliser comme bannière principale"
+    }
+  ],
+  "web.settings.homeScreen.subtitle": [
+    {
+      "type": 0,
+      "value": "Choisissez les rangées affichées et leur ordre. Seul ce profil est modifié, et l’enregistrement est automatique."
+    }
+  ],
+  "web.settings.homeScreen.title": [
+    {
+      "type": 0,
+      "value": "Écran d’accueil"
+    }
+  ],
+  "web.settings.homeScreen.useHero": [
+    {
+      "type": 0,
+      "value": "Utiliser comme bannière principale"
+    }
+  ],
+  "web.settings.homeScreen.useOriginalName": [
+    {
+      "type": 0,
+      "value": "Utiliser le nom d’origine"
     }
   ],
   "web.settings.interface.loadFailedDescription": [
