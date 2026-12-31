@@ -76,7 +76,7 @@
                                   IsEnabled="{x:Bind DateTime.CanChoose, Mode=OneWay}" AutomationProperties.Name="{x:Bind t:AppText.Get('web.settings.accessibility.dateFormat')}">
                         <ItemsControl.ItemsPanel>
                             <ItemsPanelTemplate>
-                                <StackPanel Orientation="Horizontal" Spacing="8" />
+                                <controls:WrapPanel HorizontalSpacing="8" VerticalSpacing="8" />
                             </ItemsPanelTemplate>
                         </ItemsControl.ItemsPanel>
                     </ItemsControl>
@@ -88,7 +88,7 @@
                                   IsEnabled="{x:Bind DateTime.CanChoose, Mode=OneWay}" AutomationProperties.Name="{x:Bind t:AppText.Get('web.settings.accessibility.timeFormat')}">
                         <ItemsControl.ItemsPanel>
                             <ItemsPanelTemplate>
-                                <StackPanel Orientation="Horizontal" Spacing="8" />
+                                <controls:WrapPanel HorizontalSpacing="8" VerticalSpacing="8" />
                             </ItemsPanelTemplate>
                         </ItemsControl.ItemsPanel>
                     </ItemsControl>

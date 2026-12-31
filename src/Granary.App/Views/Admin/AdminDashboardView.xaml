@@ -237,6 +237,7 @@
                                                     <TextBlock Text="{x:Bind MethodLabel}" FontFamily="{StaticResource SiloFontSemiBold}" FontSize="10"
                                                                Foreground="{x:Bind local:AdminDashboardView.MethodBrush(Method)}" />
                                                 </Border>
+                                                <local:SiloDirectBadge Visibility="{x:Bind IsSiloDirect}" />
                                                 <Border Style="{StaticResource AdminPillStyle}" Visibility="{x:Bind HasClient}" MaxWidth="150">
                                                     <TextBlock Text="{x:Bind Client}" FontFamily="{StaticResource SiloFontSemiBold}" FontSize="10"
                                                                Foreground="{StaticResource SiloMutedBrush}" TextTrimming="CharacterEllipsis" />

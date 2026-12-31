@@ -975,6 +975,47 @@
       "value": "通知を更新できませんでした"
     }
   ],
+  "settings.liveBuffer.automatic": [
+    {
+      "type": 0,
+      "value": "自動"
+    }
+  ],
+  "settings.liveBuffer.extra": [
+    {
+      "type": 6,
+      "value": "seconds",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": "秒追加"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "settings.liveBuffer.serverDefault": [
+    {
+      "type": 0,
+      "value": "サーバーのデフォルト（"
+    },
+    {
+      "type": 1,
+      "value": "value"
+    },
+    {
+      "type": 0,
+      "value": "）"
+    }
+  ],
   "settings.nextUp.atEnd": [
     {
       "type": 0,
@@ -1673,6 +1714,30 @@
       "value": "引き伸ばし"
     }
   ],
+  "settingsManifest.tv.live_buffer_seconds.description": [
+    {
+      "type": 0,
+      "value": "バッファを追加して、不安定なチャンネルで再生が止まりにくくします。チャンネルを開くまでの時間が長くなり、ライブからの遅れも大きくなります。"
+    }
+  ],
+  "settingsManifest.tv.live_buffer_seconds.label": [
+    {
+      "type": 0,
+      "value": "ライブTVのバッファ"
+    }
+  ],
+  "settingsManifest.tv.on_screen_logos.description": [
+    {
+      "type": 0,
+      "value": "映像の隅にチャンネルのロゴを表示します。画面の焼き付きが気になる場合はオフにしてください。"
+    }
+  ],
+  "settingsManifest.tv.on_screen_logos.label": [
+    {
+      "type": 0,
+      "value": "画面上のチャンネルロゴ"
+    }
+  ],
   "settingsManifest.ui.app_language.description": [
     {
       "type": 0,
@@ -1897,6 +1962,12 @@
     {
       "type": 0,
       "value": "HI"
+    }
+  ],
+  "tv.detail.noListingsBody": [
+    {
+      "type": 0,
+      "value": "この時間、このチャンネルの番組情報はありません。"
     }
   ],
   "tv.guide.noListings": [
@@ -14478,6 +14549,12 @@
       "value": "秒"
     }
   ],
+  "web.admin.history.duration.none": [
+    {
+      "type": 0,
+      "value": "0分"
+    }
+  ],
   "web.admin.history.duration.seconds": [
     {
       "type": 1,
@@ -16235,6 +16312,202 @@
       "value": "バージョン"
     }
   ],
+  "web.admin.insights.downloads.active": [
+    {
+      "type": 0,
+      "value": "進行中"
+    }
+  ],
+  "web.admin.insights.downloads.atPlaybackSpeed": [
+    {
+      "type": 0,
+      "value": "再生速度相当"
+    }
+  ],
+  "web.admin.insights.downloads.column.account": [
+    {
+      "type": 0,
+      "value": "アカウント"
+    }
+  ],
+  "web.admin.insights.downloads.column.app": [
+    {
+      "type": 0,
+      "value": "アプリ"
+    }
+  ],
+  "web.admin.insights.downloads.column.file": [
+    {
+      "type": 0,
+      "value": "ファイル"
+    }
+  ],
+  "web.admin.insights.downloads.column.sent": [
+    {
+      "type": 0,
+      "value": "送信量"
+    }
+  ],
+  "web.admin.insights.downloads.column.speed": [
+    {
+      "type": 0,
+      "value": "速度"
+    }
+  ],
+  "web.admin.insights.downloads.column.started": [
+    {
+      "type": 0,
+      "value": "開始日時"
+    }
+  ],
+  "web.admin.insights.downloads.empty": [
+    {
+      "type": 0,
+      "value": "この期間のダウンロードはありません"
+    }
+  ],
+  "web.admin.insights.downloads.emptyFiltered": [
+    {
+      "type": 0,
+      "value": "この期間に一致するダウンロードはありません"
+    }
+  ],
+  "web.admin.insights.downloads.kind.direct_download": [
+    {
+      "type": 0,
+      "value": "直接ダウンロード"
+    }
+  ],
+  "web.admin.insights.downloads.kind.jellyfin_download": [
+    {
+      "type": 0,
+      "value": "Jellyfinのダウンロード"
+    }
+  ],
+  "web.admin.insights.downloads.kind.managed_download": [
+    {
+      "type": 0,
+      "value": "Siloアプリのダウンロード"
+    }
+  ],
+  "web.admin.insights.downloads.kind.otherRequest": [
+    {
+      "type": 0,
+      "value": "その他のファイルリクエスト"
+    }
+  ],
+  "web.admin.insights.downloads.kind.proxy_download": [
+    {
+      "type": 0,
+      "value": "プロキシ経由で配信"
+    }
+  ],
+  "web.admin.insights.downloads.pace": [
+    {
+      "type": 0,
+      "value": "再生速度の"
+    },
+    {
+      "type": 1,
+      "value": "pace"
+    },
+    {
+      "type": 0,
+      "value": "倍"
+    }
+  ],
+  "web.admin.insights.downloads.playbackSpeedNote": [
+    {
+      "type": 0,
+      "value": "再生速度の0.5～2倍で5分以上続いた転送です。ストリーミングはこのようになりますが、ファイルのビットレートに近い速度の接続でダウンロードした場合も同様です。あくまで目安であり、証拠ではありません。"
+    }
+  ],
+  "web.admin.insights.downloads.requests": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "リクエスト"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.insights.downloads.sentOfSize": [
+    {
+      "type": 1,
+      "value": "sent"
+    },
+    {
+      "type": 0,
+      "value": "（ファイルサイズ"
+    },
+    {
+      "type": 1,
+      "value": "size"
+    },
+    {
+      "type": 0,
+      "value": "）"
+    }
+  ],
+  "web.admin.insights.downloads.subtitle": [
+    {
+      "type": 0,
+      "value": "再生セッション以外で送信されたメディアファイルです。サーバーが各転送を計測し、履歴を最大90日間保持します。"
+    }
+  ],
+  "web.admin.insights.downloads.title": [
+    {
+      "type": 0,
+      "value": "ダウンロード"
+    }
+  ],
+  "web.admin.insights.downloads.unknownApp": [
+    {
+      "type": 0,
+      "value": "不明なアプリ"
+    }
+  ],
+  "web.admin.insights.downloads.view.active": [
+    {
+      "type": 0,
+      "value": "進行中"
+    }
+  ],
+  "web.admin.insights.downloads.view.all": [
+    {
+      "type": 0,
+      "value": "すべて"
+    }
+  ],
+  "web.admin.insights.downloads.view.label": [
+    {
+      "type": 0,
+      "value": "ダウンロードを絞り込む"
+    }
+  ],
+  "web.admin.insights.downloads.view.playbackSpeed": [
+    {
+      "type": 0,
+      "value": "再生速度"
+    }
+  ],
   "web.admin.insights.episodeCount": [
     {
       "type": 6,
@@ -17912,6 +18185,12 @@
     {
       "type": 0,
       "value": "デバイスと品質"
+    }
+  ],
+  "web.admin.insights.tabs.downloads": [
+    {
+      "type": 0,
+      "value": "ダウンロード"
     }
   ],
   "web.admin.insights.tabs.library": [
@@ -40315,6 +40594,18 @@
       "value": "リモート"
     }
   ],
+  "web.player.routeBadge.siloDirect": [
+    {
+      "type": 0,
+      "value": "Silo Direct"
+    }
+  ],
+  "web.player.routeBadge.siloDirectTitle": [
+    {
+      "type": 0,
+      "value": "メディアはデバイスとこのサーバー間の直接接続で送信されています。"
+    }
+  ],
   "web.player.seekBar.dragMarkerEnd": [
     {
       "type": 0,
@@ -48439,6 +48730,59 @@
       "value": "アップロード中…"
     }
   ],
+  "web.tv.block.about": [
+    {
+      "type": 0,
+      "value": "この時間帯の短い番組は、番組表では1つの項目として表示されます。放送中の内容はチャンネルを視聴して確認してください。"
+    }
+  ],
+  "web.tv.block.aboutNamed": [
+    {
+      "type": 0,
+      "value": "この時間帯の短い番組は、番組表では1つの項目として表示されます。"
+    }
+  ],
+  "web.tv.block.average": [
+    {
+      "type": 0,
+      "value": "1本あたり約"
+    },
+    {
+      "type": 1,
+      "value": "time"
+    }
+  ],
+  "web.tv.block.count": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "短い番組"
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": "件"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.tv.block.playingNow": [
+    {
+      "type": 0,
+      "value": "放送中"
+    }
+  ],
   "web.tv.block.seconds": [
     {
       "type": 6,
@@ -48461,6 +48805,50 @@
       "pluralType": "cardinal"
     }
   ],
+  "web.tv.cell.label": [
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": "、"
+    },
+    {
+      "type": 1,
+      "value": "start"
+    },
+    {
+      "type": 0,
+      "value": "〜"
+    },
+    {
+      "type": 1,
+      "value": "end"
+    }
+  ],
+  "web.tv.cell.labelNow": [
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": "、放送中、"
+    },
+    {
+      "type": 1,
+      "value": "start"
+    },
+    {
+      "type": 0,
+      "value": "〜"
+    },
+    {
+      "type": 1,
+      "value": "end"
+    }
+  ],
   "web.tv.cell.timeRange": [
     {
       "type": 1,
@@ -48479,6 +48867,24 @@
     {
       "type": 0,
       "value": "番組なし"
+    }
+  ],
+  "web.tv.cell.unavailableLabel": [
+    {
+      "type": 0,
+      "value": "番組なし、"
+    },
+    {
+      "type": 1,
+      "value": "start"
+    },
+    {
+      "type": 0,
+      "value": "〜"
+    },
+    {
+      "type": 1,
+      "value": "end"
     }
   ],
   "web.tv.channel.addFavorite": [
@@ -48691,6 +49097,12 @@
       "value": "もっと見る"
     }
   ],
+  "web.tv.detail.nothingScheduled": [
+    {
+      "type": 0,
+      "value": "この時間帯、このチャンネルには番組がありません。"
+    }
+  ],
   "web.tv.detail.onNow": [
     {
       "type": 0,
@@ -48739,6 +49151,12 @@
     {
       "type": 0,
       "value": "視聴"
+    }
+  ],
+  "web.tv.detail.watchChannel": [
+    {
+      "type": 0,
+      "value": "チャンネルを視聴"
     }
   ],
   "web.tv.detail.watchNow": [
@@ -48823,6 +49241,12 @@
       "value": "すべて"
     }
   ],
+  "web.tv.guide.channelColumn": [
+    {
+      "type": 0,
+      "value": "チャンネル"
+    }
+  ],
   "web.tv.guide.channelCount": [
     {
       "type": 6,
@@ -48842,6 +49266,54 @@
       },
       "offset": 0,
       "pluralType": "cardinal"
+    }
+  ],
+  "web.tv.guide.closeDetails": [
+    {
+      "type": 0,
+      "value": "詳細を閉じる"
+    }
+  ],
+  "web.tv.guide.colorBy.channel": [
+    {
+      "type": 0,
+      "value": "チャンネル"
+    }
+  ],
+  "web.tv.guide.colorBy.label": [
+    {
+      "type": 0,
+      "value": "色分け"
+    }
+  ],
+  "web.tv.guide.colorBy.none": [
+    {
+      "type": 0,
+      "value": "なし"
+    }
+  ],
+  "web.tv.guide.colorBy.type": [
+    {
+      "type": 0,
+      "value": "種類"
+    }
+  ],
+  "web.tv.guide.compactRows": [
+    {
+      "type": 0,
+      "value": "行をコンパクトに表示"
+    }
+  ],
+  "web.tv.guide.detailsPanel": [
+    {
+      "type": 0,
+      "value": "詳細パネル"
+    }
+  ],
+  "web.tv.guide.earlier": [
+    {
+      "type": 0,
+      "value": "前へ"
     }
   ],
   "web.tv.guide.empty.body": [
@@ -48892,10 +49364,128 @@
       "value": "表示するチャンネル"
     }
   ],
+  "web.tv.guide.gridLabel": [
+    {
+      "type": 1,
+      "value": "day"
+    },
+    {
+      "type": 0,
+      "value": "の番組表"
+    }
+  ],
   "web.tv.guide.hideCollection": [
     {
       "type": 0,
       "value": "コレクションを非表示"
+    }
+  ],
+  "web.tv.guide.jumpLabel": [
+    {
+      "type": 0,
+      "value": "時間を移動"
+    }
+  ],
+  "web.tv.guide.keyboardHint": [
+    {
+      "type": 0,
+      "value": "矢印キーで番組表を移動します。Enterでチャンネルを視聴し、Spaceで詳細を表示します。"
+    }
+  ],
+  "web.tv.guide.later": [
+    {
+      "type": 0,
+      "value": "次へ"
+    }
+  ],
+  "web.tv.guide.loadFailed": [
+    {
+      "type": 0,
+      "value": "番組表を読み込めませんでした。"
+    }
+  ],
+  "web.tv.guide.loading": [
+    {
+      "type": 0,
+      "value": "番組表を読み込んでいます…"
+    }
+  ],
+  "web.tv.guide.loadingMore": [
+    {
+      "type": 0,
+      "value": "さらに読み込んでいます…"
+    }
+  ],
+  "web.tv.guide.now": [
+    {
+      "type": 0,
+      "value": "現在"
+    }
+  ],
+  "web.tv.guide.nowLine": [
+    {
+      "type": 0,
+      "value": "現在 "
+    },
+    {
+      "type": 1,
+      "value": "time"
+    }
+  ],
+  "web.tv.guide.resizeChannels": [
+    {
+      "type": 0,
+      "value": "チャンネル列のサイズを変更"
+    }
+  ],
+  "web.tv.guide.resizeChannelsHint": [
+    {
+      "type": 0,
+      "value": "ドラッグするか左右の矢印キーで、チャンネル列のサイズを変更できます。ダブルクリックするかEnterを押すと元に戻ります。"
+    }
+  ],
+  "web.tv.guide.scheduleEnd": [
+    {
+      "type": 0,
+      "value": "スケジュールの終わり"
+    }
+  ],
+  "web.tv.guide.scheduleStart": [
+    {
+      "type": 0,
+      "value": "スケジュールの始まり"
+    }
+  ],
+  "web.tv.guide.selected": [
+    {
+      "type": 0,
+      "value": "選択中の番組"
+    }
+  ],
+  "web.tv.guide.timeColumn": [
+    {
+      "type": 1,
+      "value": "day"
+    },
+    {
+      "type": 0,
+      "value": " "
+    },
+    {
+      "type": 1,
+      "value": "start"
+    },
+    {
+      "type": 0,
+      "value": "～"
+    },
+    {
+      "type": 1,
+      "value": "end"
+    },
+    {
+      "type": 0,
+      "value": "の番組"
     }
   ],
   "web.tv.guide.tomorrow": [
@@ -49655,6 +50245,12 @@
       "value": "検索をクリア"
     }
   ],
+  "web.tv.search.clipsLabel": [
+    {
+      "type": 0,
+      "value": "放送中またはまもなく放送"
+    }
+  ],
   "web.tv.search.empty.body": [
     {
       "type": 0,
@@ -49689,6 +50285,28 @@
     {
       "type": 0,
       "value": "Siloではこの内容を検索できません"
+    }
+  ],
+  "web.tv.search.showInGuide": [
+    {
+      "type": 0,
+      "value": "番組表で"
+    },
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": "を表示（"
+    },
+    {
+      "type": 1,
+      "value": "time"
+    },
+    {
+      "type": 0,
+      "value": "）"
     }
   ],
   "web.tv.timeZone.button": [
@@ -49815,6 +50433,24 @@
     {
       "type": 0,
       "value": "は利用できません"
+    }
+  ],
+  "web.tv.view.fullGuide": [
+    {
+      "type": 0,
+      "value": "番組表"
+    }
+  ],
+  "web.tv.view.label": [
+    {
+      "type": 0,
+      "value": "表示"
+    }
+  ],
+  "web.tv.view.onNow": [
+    {
+      "type": 0,
+      "value": "放送中"
     }
   ],
   "web.ui.close": [

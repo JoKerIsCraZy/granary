@@ -78,6 +78,19 @@ public sealed partial class TvChannelBadge : Grid
         }
     }
 
+    /// <summary>A disc instead of a tile, as in a pill.</summary>
+    public bool IsRound
+    {
+        get => _size > 0 && CornerRadius.TopLeft == _size / 2;
+        set
+        {
+            if (value)
+            {
+                CornerRadius = _edge.CornerRadius = new CornerRadius(_size / 2);
+            }
+        }
+    }
+
     /// <summary>The color the logo is mostly, as <c>#RRGGBB</c>; null until it is known, and for a channel with a color of its own.</summary>
     internal string? LogoColor { get; private set; }
 

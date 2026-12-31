@@ -10,6 +10,7 @@ public sealed class InsightReportsTests
 {
     private const string Root = "api/v2/admin/insights/";
     private const string History = "api/v2/admin/playback-history";
+    private const string Downloads = "api/v2/admin/media-transfers";
     private const string Jobs = "api/v2/admin/subtitle-jobs";
     private const string FirstPage = """{"items":[],"page":{"has_more":true,"next_cursor":"first"}}""";
     private const string NewPage = """{"items":[],"page":{"has_more":true,"next_cursor":"new"}}""";
@@ -311,6 +312,181 @@ public sealed class InsightReportsTests
         });
         Assert.Null(reads[2].Query("source_video_codec"));
         Assert.Null(reads[2].Query("user_id"));
+    }
+
+    [Fact]
+    public async Task History_ShowsTheAppsBuildAndSiloDirect_AndCanAskForThatAlone()
+    {
+        _silo.Map(History, """
+            {"items":[
+              {"media_title":"Film","username":"alex","play_method":"direct_play","device_platform":"iOS","client_name":"Silo for iOS",
+               "client_version":"1.3.0","client_build":"31","media_transport":"direct","started_at":"2026-01-02T00:30:00Z"},
+              {"media_title":"Show","username":"kim","play_method":"transcode","device_platform":"Web","started_at":"2026-01-02T00:30:00Z"}]}
+            """);
+        var vm = Create();
+        vm.Activate();
+
+        var rows = Assert.Single((await vm.HistoryAsync(filter: new(null, null, null, "4", SiloDirect: true))).Sections).Rows;
+
+        var client = rows[0].Stacked![1]!;
+        Assert.Equal("Silo for iOS", client.Main);
+        Assert.Equal(["iOS · 1.3.0 (31)"], client.Details);
+        Assert.Equal("Silo Direct", rows[0].Stacked![2]!.Badge);
+        Assert.Equal(rows[0].Cells[2], rows[0].Stacked![2]!.Main);
+        Assert.Equal((AdminText.None, "Web"), (rows[1].Stacked![1]!.Main, Assert.Single(rows[1].Stacked![1]!.Details)));
+        Assert.Null(rows[1].Stacked![2]);
+        var read = Assert.Single(_silo.To(History));
+        Assert.Equal(("direct", "4"), (read.Query("media_transport"), read.Query("user_id")));
+        await vm.HistoryAsync();
+        Assert.Null(_silo.To(History)[1].Query("media_transport"));
+    }
+
+    [Fact]
+    public async Task DevicesListsAnAppsBuildWithItsVersion()
+    {
+        _silo.Map(Root + "devices", """
+            {"summary":{},"client_versions":[{"client_name":"Silo for iOS","device_platform":"iOS","client_version":"1.3.0","client_build":"31","sessions":4}]}
+            """);
+        var vm = Create();
+        vm.Activate();
+        await vm.LoadAsync(new(InsightTab.Devices, Filters));
+
+        Assert.Contains(vm.Report.Sections, section => section.Rows.Any(row => row.Cells.FirstOrDefault() == "1.3.0 (31)"));
+    }
+
+    [Theory]
+    [InlineData("""{"available":true,"allowed":true,"problems":true,"downloads":true}""", true)]
+    [InlineData("""{"available":true,"allowed":false,"problems":true,"downloads":true}""", false)]
+    [InlineData("""{"available":true,"allowed":true,"problems":true}""", false)]
+    public async Task TheDownloadsTab_NeedsAServerThatRecordsThem(string capabilities, bool shows)
+    {
+        _silo.Map(Root + "capabilities", capabilities);
+        _silo.Map("api/v2/libraries", """{"items":[]}""");
+        _silo.Map("api/v2/admin/users", """{"items":[]}""");
+        var vm = Create();
+        vm.Activate();
+        await vm.OptionsAsync();
+
+        Assert.Equal(shows, vm.HasDownloads);
+        vm.Deactivate();
+        Assert.False(vm.HasDownloads);
+    }
+
+    [Fact]
+    public async Task Downloads_TellWhatWasSent_ToWhom_AndHowFast()
+    {
+        _silo.Map(Downloads, """
+            {"items":[
+              {"id":"1","kind":"managed_download","active":false,"at_playback_speed":true,"bytes_sent":4200000000,"client_ip":"10.0.0.7",
+               "client_name":"Silo for iOS","client_version":"1.3.0","user_agent":"Silo/31","file_size":8400000000,"media_file_id":"77",
+               "media_title":"Secrets","series_title":"Dark","playback_pace":0.94,"request_count":12,"started_at":"2026-01-02T12:00:00Z",
+               "last_byte_at":"2026-01-02T12:41:05Z","ended_at":"2026-01-02T12:41:05Z","user_id":"4","username":"alex","open_requests":0},
+              {"id":"2","kind":"torrent","active":true,"at_playback_speed":false,"bytes_sent":512,"client_ip":"","client_name":"",
+               "client_version":"9","user_agent":"curl/8","file_size":null,"media_file_id":"78","media_title":"","series_title":"",
+               "playback_pace":null,"request_count":1,"started_at":"2026-01-02T12:00:00Z","last_byte_at":null,"ended_at":null,
+               "user_id":"5","username":"","open_requests":1},
+              {"id":"3","kind":"direct_download","active":false,"at_playback_speed":false,"bytes_sent":0,"file_size":100,"media_file_id":"79",
+               "media_title":"Film","playback_pace":23.6,"request_count":2,"started_at":"2026-01-02T12:00:00Z","last_byte_at":null,
+               "user_id":"5","username":"kim"}],
+             "page":{"has_more":false}}
+            """);
+        var vm = Create();
+        vm.Activate();
+        await vm.LoadAsync(new(InsightTab.Downloads, Filters), refresh: true);
+
+        var section = Assert.Single(vm.Report.Sections);
+        Assert.True(section.Downloads);
+        Assert.Equal(["Started", "File", "Account", "App", "Sent", "Speed"], section.Headers!);
+        var first = section.Rows[0].Stacked!;
+        // Noon in UTC is one o'clock in the filter's zone, Berlin.
+        Assert.Contains("1:00:00", first[0]!.Main, StringComparison.Ordinal);
+        Assert.Equal(["41m 5s"], first[0]!.Details);
+        Assert.Null(first[0]!.Badge);
+        Assert.Equal("Dark", first[1]!.Main);
+        Assert.Equal(["Secrets", "Silo app download"], first[1]!.Details);
+        Assert.Equal(("alex", "10.0.0.7"), (first[2]!.Main, Assert.Single(first[2]!.Details)));
+        Assert.Equal("Silo for iOS", first[3]!.Main);
+        Assert.Equal(["1.3.0", "Silo/31"], first[3]!.Details);
+        Assert.Equal(("4.2 GB (8.4 GB file)", "12 requests"), (first[4]!.Main, Assert.Single(first[4]!.Details)));
+        Assert.Equal(("0.9× playback speed", "At playback speed"), (first[5]!.Main, first[5]!.Badge));
+
+        var second = section.Rows[1].Stacked!;
+        Assert.Equal("Active", second[0]!.Badge);
+        Assert.Empty(second[0]!.Details);
+        Assert.Equal(("File #78", "Other file request"), (second[1]!.Main, Assert.Single(second[1]!.Details)));
+        Assert.Equal(AdminText.None, second[2]!.Main);
+        Assert.Empty(second[2]!.Details);
+        Assert.Equal("curl/8", second[3]!.Main);
+        Assert.Empty(second[3]!.Details);
+        Assert.Equal(("512 B", "1 request"), (second[4]!.Main, Assert.Single(second[4]!.Details)));
+        Assert.Equal((AdminText.None, null), (second[5]!.Main, second[5]!.Badge));
+
+        var third = section.Rows[2].Stacked!;
+        Assert.Equal(["0m"], third[0]!.Details);
+        Assert.Equal("Film", third[1]!.Main);
+        Assert.Equal("Unknown app", third[3]!.Main);
+        Assert.Equal("24× playback speed", third[5]!.Main);
+
+        // The account and the days count, a library does not, and the server caches nothing to refresh.
+        var read = Assert.Single(_silo.To(Downloads));
+        Assert.Equal(("1", "7"), (read.AsAccount, read.AsProfile));
+        Assert.Equal(("custom", "Europe/Berlin", "2026-01-01", "2026-01-30"),
+            (read.Query("range"), read.Query("tz"), read.Query("from_date"), read.Query("to_date")));
+        Assert.Equal(("4", "50"), (read.Query("user_id"), read.Query("limit")));
+        foreach (string name in new[] { "library_id", "refresh", "active", "at_playback_speed", "cursor" })
+        {
+            Assert.Null(read.Query(name));
+        }
+        Assert.False(vm.CanContinue);
+    }
+
+    [Theory]
+    [InlineData(InsightDownloadsView.All, null, null, "No downloads in this period")]
+    [InlineData(InsightDownloadsView.Active, "true", null, "No matching downloads in this period")]
+    [InlineData(InsightDownloadsView.PlaybackSpeed, null, "true", "No matching downloads in this period")]
+    public async Task ADownloadsView_AsksForItsOwn_AndAnEmptyOneSaysSo(InsightDownloadsView view, string? active, string? speed, string empty)
+    {
+        _silo.Map(Downloads, """{"items":[]}""");
+        var vm = Create();
+        vm.Activate();
+        await vm.LoadAsync(new(InsightTab.Downloads, Filters with { UserId = null }, Downloads: view));
+
+        var read = Assert.Single(_silo.To(Downloads));
+        Assert.Equal((active, speed), (read.Query("active"), read.Query("at_playback_speed")));
+        Assert.Equal(empty, Assert.Single(vm.Report.Sections).Empty);
+        await vm.LoadAsync(new(InsightTab.Downloads, Filters, Downloads: view));
+        Assert.Equal("No matching downloads in this period", Assert.Single(vm.Report.Sections).Empty);
+    }
+
+    [Fact]
+    public async Task MoreDownloads_FollowTheOnesShown_AndAFailedPageCanBeTriedAgain()
+    {
+        static string Of(string title, string page) =>
+            $$"""{"items":[{"id":"{{title}}","media_title":"{{title}}","started_at":"2026-01-02T12:00:00Z"}],"page":{{page}}}""";
+        _silo.Map(Downloads, Of("One", """{"has_more":true,"next_cursor":"a+b"}"""));
+        var vm = Create();
+        vm.Activate();
+        await vm.LoadAsync(new(InsightTab.Downloads, Filters, Downloads: InsightDownloadsView.Active));
+        Assert.True(vm.CanContinue);
+
+        _silo.Map(Downloads, _ => BrowseFakeSilo.Problem(503, "unavailable"));
+        await vm.MoreAsync();
+        Assert.NotEmpty(vm.Error);
+        Assert.Equal(["One"], vm.Report.Sections[0].Rows.Select(row => row.Label));
+        Assert.True(vm.CanContinue);
+
+        _silo.Map(Downloads, Of("Two", """{"has_more":false}"""));
+        await vm.MoreAsync();
+        Assert.Empty(vm.Error);
+        Assert.Equal(["One", "Two"], vm.Report.Sections[0].Rows.Select(row => row.Label));
+        Assert.False(vm.CanContinue);
+        Assert.Equal([null, "a+b", "a+b"], _silo.To(Downloads).Select(read => read.Query("cursor")));
+        Assert.All(_silo.To(Downloads), read => Assert.Equal("true", read.Query("active")));
+
+        // Another view starts from its own first page.
+        await vm.LoadAsync(new(InsightTab.Downloads, Filters));
+        Assert.Null(_silo.To(Downloads)[^1].Query("cursor"));
+        Assert.Equal(["Two"], vm.Report.Sections[0].Rows.Select(row => row.Label));
     }
 
     [Fact]

@@ -14,12 +14,34 @@ public enum OnNowLayout
     List,
 }
 
+/// <summary>The two ways Live TV shows what is on.</summary>
+public enum LiveTvView
+{
+    /// <summary>Every channel's schedule on a time grid.</summary>
+    FullGuide,
+
+    OnNow,
+}
+
+/// <summary>What the guide's programs are tinted by.</summary>
+public enum GuideColorBy
+{
+    /// <summary>What a program is: sports, news, a movie.</summary>
+    Type,
+
+    /// <summary>The color its channel was given.</summary>
+    Channel,
+    None,
+}
+
 /// <summary>How a profile left Live TV; each part is null until the viewer chose it.</summary>
 /// <param name="CollectionId">The collection the page was narrowed to. A collection and a group are one pick.</param>
 /// <param name="Group">The group it was narrowed to, by its name; it goes with the favorites.</param>
 /// <param name="ListsByGroup">The player's channel list was last browsed by group: it opens on the playing channel's.</param>
+/// <param name="CompactRows">The guide's rows are low, with one line of text.</param>
+/// <param name="HidesDetails">The details beside the guide were closed: they are open until then.</param>
 public sealed record LiveTvChoice(OnNowLayout? Layout = null, string? CollectionId = null, bool FavoritesOnly = false, string? Group = null,
-    bool ListsByGroup = false)
+    bool ListsByGroup = false, LiveTvView? View = null, bool CompactRows = false, bool HidesDetails = false, GuideColorBy? ColorBy = null)
 {
     public static LiveTvChoice None { get; } = new();
 }
@@ -38,6 +60,7 @@ public sealed class LiveTvChoices
     private readonly SemaphoreSlim _gate = new(1, 1);
     private readonly Lock _lock = new();
     private readonly Dictionary<string, LiveTvChoice> _profiles;
+    private int? _guideColumn;
 
     public LiveTvChoices(string filePath, ISessionManager session, ILogger<LiveTvChoices> logger)
     {
@@ -45,7 +68,7 @@ public sealed class LiveTvChoices
         _filePath = Path.GetFullPath(filePath);
         _session = session;
         _logger = logger;
-        _profiles = Load();
+        (_profiles, _guideColumn) = Load();
     }
 
     public static string DefaultPath => Path.Combine(AppPaths.DataDirectory, "live-tv.json");
@@ -61,6 +84,29 @@ public sealed class LiveTvChoices
             lock (_lock)
             {
                 return Key() is { } key ? _profiles.GetValueOrDefault(key) ?? LiveTvChoice.None : LiveTvChoice.None;
+            }
+        }
+    }
+
+    /// <summary>How wide the viewer made the guide's column of channels on this PC, whichever profile it was; null for the usual width.</summary>
+    public int? GuideColumn
+    {
+        get
+        {
+            lock (_lock)
+            {
+                return _guideColumn;
+            }
+        }
+        set
+        {
+            lock (_lock)
+            {
+                if (_guideColumn != value)
+                {
+                    _guideColumn = value;
+                    Saving = SaveAsync();
+                }
             }
         }
     }
@@ -95,14 +141,15 @@ public sealed class LiveTvChoices
 
     private string? Key() => _session is { ActiveServer: { } server, ProfileId: { } profile } ? $"{server.Id}/{profile}" : null;
 
-    private Dictionary<string, LiveTvChoice> Load()
+    private (Dictionary<string, LiveTvChoice> Profiles, int? GuideColumn) Load()
     {
         try
         {
             if (File.Exists(_filePath)
-                && JsonSerializer.Deserialize(File.ReadAllText(_filePath), LiveTvChoicesJsonContext.Default.LiveTvChoicesFile) is { Profiles: { } profiles })
+                && JsonSerializer.Deserialize(File.ReadAllText(_filePath), LiveTvChoicesJsonContext.Default.LiveTvChoicesFile) is { } file)
             {
-                return profiles.Where(pair => pair.Value is not null).ToDictionary(pair => pair.Key, pair => pair.Value, StringComparer.Ordinal);
+                return ((file.Profiles ?? new Dictionary<string, LiveTvChoice>()).Where(pair => pair.Value is not null)
+                    .ToDictionary(pair => pair.Key, pair => pair.Value, StringComparer.Ordinal), file.GuideColumn);
             }
         }
         catch (Exception ex)
@@ -110,7 +157,7 @@ public sealed class LiveTvChoices
             // Whatever the file or the disk does, the app starts: the page opens as it comes.
             _logger.LogWarning(ex, "How Live TV was left could not be read; it opens as it comes");
         }
-        return new Dictionary<string, LiveTvChoice>(StringComparer.Ordinal);
+        return (new Dictionary<string, LiveTvChoice>(StringComparer.Ordinal), null);
     }
 
     private async Task SaveAsync()
@@ -121,7 +168,7 @@ public sealed class LiveTvChoices
             LiveTvChoicesFile file;
             lock (_lock)
             {
-                file = new LiveTvChoicesFile(new Dictionary<string, LiveTvChoice>(_profiles, StringComparer.Ordinal));
+                file = new LiveTvChoicesFile(new Dictionary<string, LiveTvChoice>(_profiles, StringComparer.Ordinal), _guideColumn);
             }
             Directory.CreateDirectory(Path.GetDirectoryName(_filePath)!);
             byte[] json = JsonSerializer.SerializeToUtf8Bytes(file, LiveTvChoicesJsonContext.Default.LiveTvChoicesFile);
@@ -139,8 +186,8 @@ public sealed class LiveTvChoices
     }
 }
 
-/// <summary><c>live-tv.json</c>: each profile's choices, by "server id/profile id".</summary>
-internal sealed record LiveTvChoicesFile(IReadOnlyDictionary<string, LiveTvChoice>? Profiles);
+/// <summary><c>live-tv.json</c>: each profile's choices, by "server id/profile id", and this PC's own.</summary>
+internal sealed record LiveTvChoicesFile(IReadOnlyDictionary<string, LiveTvChoice>? Profiles, int? GuideColumn = null);
 
 [JsonSourceGenerationOptions(PropertyNamingPolicy = JsonKnownNamingPolicy.SnakeCaseLower, WriteIndented = true, UseStringEnumConverter = true,
     DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingDefault)]

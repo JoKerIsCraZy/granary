@@ -46,6 +46,11 @@ public sealed record OnNowText
     /// <summary>"The Late Show, Tomorrow 1:00 AM": the later program a search found the channel by; empty otherwise.</summary>
     public string Match { get; private init; } = "";
 
+    /// <summary>What picking it does: "Show The Glass Horizon, Fri 8:00 PM, in the guide".</summary>
+    public string MatchLabel { get; private init; } = "";
+
+    public DateTimeOffset? MatchStart { get; private init; }
+
     /// <summary>The channel shows something, listed or not.</summary>
     public bool Plays => HasProgram || IsUnlisted;
 
@@ -78,8 +83,8 @@ public sealed record OnNowText
             IsUnlisted = unlisted,
             NextTime = next is null ? "" : zone.Time(next.Program.StartAt),
             NextHeading = next is null ? "" : TvText.Heading(next),
-            Match = MatchOf(item.Channel, now, zone),
         };
+        text = WithMatch(text, item.Channel, now, zone);
         if (slot is null)
         {
             return text with { Heading = AppText.Get(unlisted ? "tv.guide.noListings" : "web.tv.onNow.reason.noProgram") };
@@ -108,8 +113,18 @@ public sealed record OnNowText
     }
 
     // Only a program that has not begun: what is on now does not say why the search lists the channel.
-    private static string MatchOf(TvChannel channel, DateTimeOffset now, TvZone zone) =>
-        channel.Matched is { By: "upcoming", ProgramTitle: { Length: > 0 } title, ProgramStartAt: { } start } && start > now
-            ? AppText.Get("tv.search.upcoming", ("title", title), ("time", TvText.UpcomingTime(start, now, zone)))
-            : "";
+    private static OnNowText WithMatch(OnNowText text, TvChannel channel, DateTimeOffset now, TvZone zone)
+    {
+        if (channel.Matched is not { By: "upcoming", ProgramTitle: { Length: > 0 } title, ProgramStartAt: { } start } || start <= now)
+        {
+            return text;
+        }
+        string time = TvText.UpcomingTime(start, now, zone);
+        return text with
+        {
+            Match = AppText.Get("tv.search.upcoming", ("title", title), ("time", time)),
+            MatchLabel = AppText.Get("web.tv.search.showInGuide", ("title", title), ("time", time)),
+            MatchStart = start,
+        };
+    }
 }

@@ -19,10 +19,23 @@ public sealed class LiveTvChanges(IUiDispatcher dispatcher)
 {
     public event EventHandler<LiveTvChange>? Changed;
 
+    /// <summary>How many changes there were: a page that was away, and heard of none, knows by it whether it missed one.</summary>
+    public int Count { get; private set; }
+
     /// <summary>The server ended a live session (<c>tv.session_ended</c>); raised on the UI thread.</summary>
     public event EventHandler<LiveSessionEnd>? SessionEnded;
 
-    public void Report(LiveTvChange change) => dispatcher.Post(() => Changed?.Invoke(this, change));
+    public void Report(LiveTvChange change) => dispatcher.Post(() =>
+    {
+        Count++;
+        Changed?.Invoke(this, change);
+    });
+
+    /// <summary>
+    /// The viewer turned a star, or hid a collection, on a page that has shown it already: news for the others, also before the
+    /// server tells of it. Called on the UI thread.
+    /// </summary>
+    public void NoteOwn() => Count++;
 
     public void ReportEnd(LiveSessionEnd end) => dispatcher.Post(() => SessionEnded?.Invoke(this, end));
 }

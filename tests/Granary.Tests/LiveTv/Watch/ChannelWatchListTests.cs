@@ -63,6 +63,32 @@ public sealed class ChannelWatchListTests : IDisposable
     }
 
     [Fact]
+    public void TheGuide_ClosesTheList_AndTheChannelPlaysOn()
+    {
+        _watch.OpenListCommand.Execute(null);
+
+        _watch.OpenGuideCommand.Execute(null);
+
+        Assert.False(_watch.IsListOpen);
+        Assert.Null(Assert.Single(_tv.Player.Guides).ChannelId);
+        Assert.Equal((0, "c3"), (_tv.Player.Closed, _watch.ChannelId));
+    }
+
+    // The minimized player has room for one line about the channel.
+    [Fact]
+    public void AChannelPickedInTheGuide_PlaysInThePlayerThatIsThere()
+    {
+        Assert.Equal("Program 3", _watch.Doing);
+
+        _watch.Pick("c7");
+
+        Assert.Equal(("c7", _watch.Cover!.Status), (_watch.ChannelId, _watch.Doing));
+        Assert.NotEqual("", _watch.Doing);
+        _tv.ShowLivePicture();
+        Assert.Equal("Program 7", _watch.Doing);
+    }
+
+    [Fact]
     public void AnotherChannel_ClosesTheList()
     {
         _watch.OpenListCommand.Execute(null);

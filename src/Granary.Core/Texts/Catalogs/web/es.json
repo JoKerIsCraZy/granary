@@ -975,6 +975,69 @@
       "value": "No se pudo actualizar la notificación"
     }
   ],
+  "settings.liveBuffer.automatic": [
+    {
+      "type": 0,
+      "value": "Automático"
+    }
+  ],
+  "settings.liveBuffer.extra": [
+    {
+      "type": 6,
+      "value": "seconds",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " segundo extra"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " de segundos extra"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " segundos extra"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "settings.liveBuffer.serverDefault": [
+    {
+      "type": 0,
+      "value": "Valor del servidor ("
+    },
+    {
+      "type": 1,
+      "value": "value"
+    },
+    {
+      "type": 0,
+      "value": ")"
+    }
+  ],
   "settings.nextUp.atEnd": [
     {
       "type": 0,
@@ -1709,6 +1772,30 @@
       "value": "Estirar"
     }
   ],
+  "settingsManifest.tv.live_buffer_seconds.description": [
+    {
+      "type": 0,
+      "value": "Añade búfer adicional para que la reproducción se detenga menos en canales inestables. Los canales tardan más en abrirse y se reproducen con más retraso respecto al directo."
+    }
+  ],
+  "settingsManifest.tv.live_buffer_seconds.label": [
+    {
+      "type": 0,
+      "value": "Búfer de TV en directo"
+    }
+  ],
+  "settingsManifest.tv.on_screen_logos.description": [
+    {
+      "type": 0,
+      "value": "Muestra el logotipo del canal en una esquina de la imagen. Desactívalo si te preocupa que la imagen quede marcada en la pantalla."
+    }
+  ],
+  "settingsManifest.tv.on_screen_logos.label": [
+    {
+      "type": 0,
+      "value": "Logotipos de canal en pantalla"
+    }
+  ],
   "settingsManifest.ui.app_language.description": [
     {
       "type": 0,
@@ -1933,6 +2020,12 @@
     {
       "type": 0,
       "value": "SDH"
+    }
+  ],
+  "tv.detail.noListingsBody": [
+    {
+      "type": 0,
+      "value": "No hay información de programación para este canal a esta hora."
     }
   ],
   "tv.guide.noListings": [
@@ -18965,6 +19058,12 @@
       "value": " s"
     }
   ],
+  "web.admin.history.duration.none": [
+    {
+      "type": 0,
+      "value": "0 min"
+    }
+  ],
   "web.admin.history.duration.seconds": [
     {
       "type": 1,
@@ -21152,6 +21251,218 @@
       "value": "Versión"
     }
   ],
+  "web.admin.insights.downloads.active": [
+    {
+      "type": 0,
+      "value": "Activa"
+    }
+  ],
+  "web.admin.insights.downloads.atPlaybackSpeed": [
+    {
+      "type": 0,
+      "value": "A velocidad de reproducción"
+    }
+  ],
+  "web.admin.insights.downloads.column.account": [
+    {
+      "type": 0,
+      "value": "Cuenta"
+    }
+  ],
+  "web.admin.insights.downloads.column.app": [
+    {
+      "type": 0,
+      "value": "Aplicación"
+    }
+  ],
+  "web.admin.insights.downloads.column.file": [
+    {
+      "type": 0,
+      "value": "Archivo"
+    }
+  ],
+  "web.admin.insights.downloads.column.sent": [
+    {
+      "type": 0,
+      "value": "Enviado"
+    }
+  ],
+  "web.admin.insights.downloads.column.speed": [
+    {
+      "type": 0,
+      "value": "Velocidad"
+    }
+  ],
+  "web.admin.insights.downloads.column.started": [
+    {
+      "type": 0,
+      "value": "Inicio"
+    }
+  ],
+  "web.admin.insights.downloads.empty": [
+    {
+      "type": 0,
+      "value": "No hay descargas en este período"
+    }
+  ],
+  "web.admin.insights.downloads.emptyFiltered": [
+    {
+      "type": 0,
+      "value": "No hay descargas que coincidan en este período"
+    }
+  ],
+  "web.admin.insights.downloads.kind.direct_download": [
+    {
+      "type": 0,
+      "value": "Descarga directa"
+    }
+  ],
+  "web.admin.insights.downloads.kind.jellyfin_download": [
+    {
+      "type": 0,
+      "value": "Descarga de Jellyfin"
+    }
+  ],
+  "web.admin.insights.downloads.kind.managed_download": [
+    {
+      "type": 0,
+      "value": "Descarga de la aplicación Silo"
+    }
+  ],
+  "web.admin.insights.downloads.kind.otherRequest": [
+    {
+      "type": 0,
+      "value": "Otra solicitud de archivo"
+    }
+  ],
+  "web.admin.insights.downloads.kind.proxy_download": [
+    {
+      "type": 0,
+      "value": "Enviada por proxy"
+    }
+  ],
+  "web.admin.insights.downloads.pace": [
+    {
+      "type": 1,
+      "value": "pace"
+    },
+    {
+      "type": 0,
+      "value": "× la velocidad de reproducción"
+    }
+  ],
+  "web.admin.insights.downloads.playbackSpeedNote": [
+    {
+      "type": 0,
+      "value": "Transferencias que duraron al menos 5 minutos a entre 0,5× y 2× la velocidad de reproducción. Así se ve una transmisión, y también una descarga por una conexión cercana a la tasa de bits del archivo. Es un indicio, no una prueba."
+    }
+  ],
+  "web.admin.insights.downloads.requests": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " solicitud"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " de solicitudes"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " solicitudes"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.insights.downloads.sentOfSize": [
+    {
+      "type": 1,
+      "value": "sent"
+    },
+    {
+      "type": 0,
+      "value": " (archivo de "
+    },
+    {
+      "type": 1,
+      "value": "size"
+    },
+    {
+      "type": 0,
+      "value": ")"
+    }
+  ],
+  "web.admin.insights.downloads.subtitle": [
+    {
+      "type": 0,
+      "value": "Archivos multimedia enviados fuera de una sesión de reproducción. El servidor mide cada transferencia y conserva el historial hasta 90 días."
+    }
+  ],
+  "web.admin.insights.downloads.title": [
+    {
+      "type": 0,
+      "value": "Descargas"
+    }
+  ],
+  "web.admin.insights.downloads.unknownApp": [
+    {
+      "type": 0,
+      "value": "Aplicación desconocida"
+    }
+  ],
+  "web.admin.insights.downloads.view.active": [
+    {
+      "type": 0,
+      "value": "Activas"
+    }
+  ],
+  "web.admin.insights.downloads.view.all": [
+    {
+      "type": 0,
+      "value": "Todas"
+    }
+  ],
+  "web.admin.insights.downloads.view.label": [
+    {
+      "type": 0,
+      "value": "Filtrar descargas"
+    }
+  ],
+  "web.admin.insights.downloads.view.playbackSpeed": [
+    {
+      "type": 0,
+      "value": "Velocidad de reproducción"
+    }
+  ],
   "web.admin.insights.episodeCount": [
     {
       "type": 6,
@@ -23019,6 +23330,12 @@
     {
       "type": 0,
       "value": "Dispositivos y calidad"
+    }
+  ],
+  "web.admin.insights.tabs.downloads": [
+    {
+      "type": 0,
+      "value": "Descargas"
     }
   ],
   "web.admin.insights.tabs.library": [
@@ -47973,6 +48290,18 @@
       "value": "Remota"
     }
   ],
+  "web.player.routeBadge.siloDirect": [
+    {
+      "type": 0,
+      "value": "Silo Direct"
+    }
+  ],
+  "web.player.routeBadge.siloDirectTitle": [
+    {
+      "type": 0,
+      "value": "El contenido viaja por una conexión directa entre el dispositivo y este servidor."
+    }
+  ],
   "web.player.seekBar.dragMarkerEnd": [
     {
       "type": 0,
@@ -57394,6 +57723,81 @@
       "value": "Subiendo…"
     }
   ],
+  "web.tv.block.about": [
+    {
+      "type": 0,
+      "value": "Los programas cortos de este intervalo aparecen como una sola entrada en la guía. Mira el canal para ver qué se está emitiendo."
+    }
+  ],
+  "web.tv.block.aboutNamed": [
+    {
+      "type": 0,
+      "value": "Los programas cortos de este intervalo aparecen como una sola entrada en la guía."
+    }
+  ],
+  "web.tv.block.average": [
+    {
+      "type": 0,
+      "value": "Unos "
+    },
+    {
+      "type": 1,
+      "value": "time"
+    },
+    {
+      "type": 0,
+      "value": " cada uno"
+    }
+  ],
+  "web.tv.block.count": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " programa corto"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " de programas cortos"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " programas cortos"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.tv.block.playingNow": [
+    {
+      "type": 0,
+      "value": "Emitiéndose ahora"
+    }
+  ],
   "web.tv.block.seconds": [
     {
       "type": 6,
@@ -57440,6 +57844,50 @@
       "pluralType": "cardinal"
     }
   ],
+  "web.tv.cell.label": [
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": ", de "
+    },
+    {
+      "type": 1,
+      "value": "start"
+    },
+    {
+      "type": 0,
+      "value": " a "
+    },
+    {
+      "type": 1,
+      "value": "end"
+    }
+  ],
+  "web.tv.cell.labelNow": [
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": ", en emisión, de "
+    },
+    {
+      "type": 1,
+      "value": "start"
+    },
+    {
+      "type": 0,
+      "value": " a "
+    },
+    {
+      "type": 1,
+      "value": "end"
+    }
+  ],
   "web.tv.cell.timeRange": [
     {
       "type": 1,
@@ -57458,6 +57906,24 @@
     {
       "type": 0,
       "value": "Nada programado"
+    }
+  ],
+  "web.tv.cell.unavailableLabel": [
+    {
+      "type": 0,
+      "value": "Nada programado, de "
+    },
+    {
+      "type": 1,
+      "value": "start"
+    },
+    {
+      "type": 0,
+      "value": " a "
+    },
+    {
+      "type": 1,
+      "value": "end"
     }
   ],
   "web.tv.channel.addFavorite": [
@@ -57682,6 +58148,12 @@
       "value": "Más"
     }
   ],
+  "web.tv.detail.nothingScheduled": [
+    {
+      "type": 0,
+      "value": "No hay nada programado en este canal a esta hora."
+    }
+  ],
   "web.tv.detail.onNow": [
     {
       "type": 0,
@@ -57730,6 +58202,12 @@
     {
       "type": 0,
       "value": "Ver"
+    }
+  ],
+  "web.tv.detail.watchChannel": [
+    {
+      "type": 0,
+      "value": "Ver canal"
     }
   ],
   "web.tv.detail.watchNow": [
@@ -57814,6 +58292,12 @@
       "value": "Todos"
     }
   ],
+  "web.tv.guide.channelColumn": [
+    {
+      "type": 0,
+      "value": "Canal"
+    }
+  ],
   "web.tv.guide.channelCount": [
     {
       "type": 6,
@@ -57855,6 +58339,54 @@
       },
       "offset": 0,
       "pluralType": "cardinal"
+    }
+  ],
+  "web.tv.guide.closeDetails": [
+    {
+      "type": 0,
+      "value": "Cerrar detalles"
+    }
+  ],
+  "web.tv.guide.colorBy.channel": [
+    {
+      "type": 0,
+      "value": "Canal"
+    }
+  ],
+  "web.tv.guide.colorBy.label": [
+    {
+      "type": 0,
+      "value": "Colorear por"
+    }
+  ],
+  "web.tv.guide.colorBy.none": [
+    {
+      "type": 0,
+      "value": "Ninguno"
+    }
+  ],
+  "web.tv.guide.colorBy.type": [
+    {
+      "type": 0,
+      "value": "Tipo"
+    }
+  ],
+  "web.tv.guide.compactRows": [
+    {
+      "type": 0,
+      "value": "Filas compactas"
+    }
+  ],
+  "web.tv.guide.detailsPanel": [
+    {
+      "type": 0,
+      "value": "Panel de detalles"
+    }
+  ],
+  "web.tv.guide.earlier": [
+    {
+      "type": 0,
+      "value": "Antes"
     }
   ],
   "web.tv.guide.empty.body": [
@@ -57905,10 +58437,128 @@
       "value": "Canales mostrados"
     }
   ],
+  "web.tv.guide.gridLabel": [
+    {
+      "type": 0,
+      "value": "Guía de programación del "
+    },
+    {
+      "type": 1,
+      "value": "day"
+    }
+  ],
   "web.tv.guide.hideCollection": [
     {
       "type": 0,
       "value": "Ocultar colección"
+    }
+  ],
+  "web.tv.guide.jumpLabel": [
+    {
+      "type": 0,
+      "value": "Ir a una hora"
+    }
+  ],
+  "web.tv.guide.keyboardHint": [
+    {
+      "type": 0,
+      "value": "Usa las teclas de flecha para moverte por la guía. Presiona Enter para ver el canal. Presiona Space para mostrar los detalles."
+    }
+  ],
+  "web.tv.guide.later": [
+    {
+      "type": 0,
+      "value": "Después"
+    }
+  ],
+  "web.tv.guide.loadFailed": [
+    {
+      "type": 0,
+      "value": "No se pudo cargar la guía."
+    }
+  ],
+  "web.tv.guide.loading": [
+    {
+      "type": 0,
+      "value": "Cargando la guía…"
+    }
+  ],
+  "web.tv.guide.loadingMore": [
+    {
+      "type": 0,
+      "value": "Cargando más…"
+    }
+  ],
+  "web.tv.guide.now": [
+    {
+      "type": 0,
+      "value": "Ahora"
+    }
+  ],
+  "web.tv.guide.nowLine": [
+    {
+      "type": 0,
+      "value": "Ahora "
+    },
+    {
+      "type": 1,
+      "value": "time"
+    }
+  ],
+  "web.tv.guide.resizeChannels": [
+    {
+      "type": 0,
+      "value": "Cambiar el ancho de la columna de canales"
+    }
+  ],
+  "web.tv.guide.resizeChannelsHint": [
+    {
+      "type": 0,
+      "value": "Arrastra para cambiar el ancho de la columna de canales o usa las teclas de flecha izquierda y derecha. Haz doble clic o presiona Enter para restablecerlo."
+    }
+  ],
+  "web.tv.guide.scheduleEnd": [
+    {
+      "type": 0,
+      "value": "Fin de la programación"
+    }
+  ],
+  "web.tv.guide.scheduleStart": [
+    {
+      "type": 0,
+      "value": "Inicio de la programación"
+    }
+  ],
+  "web.tv.guide.selected": [
+    {
+      "type": 0,
+      "value": "Programa seleccionado"
+    }
+  ],
+  "web.tv.guide.timeColumn": [
+    {
+      "type": 0,
+      "value": "Programas del "
+    },
+    {
+      "type": 1,
+      "value": "day"
+    },
+    {
+      "type": 0,
+      "value": " de "
+    },
+    {
+      "type": 1,
+      "value": "start"
+    },
+    {
+      "type": 0,
+      "value": " a "
+    },
+    {
+      "type": 1,
+      "value": "end"
     }
   ],
   "web.tv.guide.tomorrow": [
@@ -58778,6 +59428,12 @@
       "value": "Borrar búsqueda"
     }
   ],
+  "web.tv.search.clipsLabel": [
+    {
+      "type": 0,
+      "value": "En emisión o a punto de empezar"
+    }
+  ],
   "web.tv.search.empty.body": [
     {
       "type": 0,
@@ -58812,6 +59468,24 @@
     {
       "type": 0,
       "value": "Silo no puede buscar eso"
+    }
+  ],
+  "web.tv.search.showInGuide": [
+    {
+      "type": 0,
+      "value": "Mostrar "
+    },
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": " en la guía, "
+    },
+    {
+      "type": 1,
+      "value": "time"
     }
   ],
   "web.tv.timeZone.button": [
@@ -58938,6 +59612,24 @@
     {
       "type": 0,
       "value": " no está disponible"
+    }
+  ],
+  "web.tv.view.fullGuide": [
+    {
+      "type": 0,
+      "value": "Guía completa"
+    }
+  ],
+  "web.tv.view.label": [
+    {
+      "type": 0,
+      "value": "Vista"
+    }
+  ],
+  "web.tv.view.onNow": [
+    {
+      "type": 0,
+      "value": "En emisión"
     }
   ],
   "web.ui.close": [

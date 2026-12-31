@@ -33,6 +33,7 @@ public sealed partial class ChannelTrayViewModel : ObservableObject, IDisposable
 
     private readonly ChannelTrayParts _parts;
     private readonly Action<string?> _done;
+    private readonly Action<LiveTvGuideRouteParameter> _showInGuide;
     private readonly WatchTimer _tick;
     private readonly WatchTimer _typing;
     private readonly WatchTimer _numberTyping;
@@ -44,10 +45,13 @@ public sealed partial class ChannelTrayViewModel : ObservableObject, IDisposable
     /// <param name="current">The channel that plays, as far as it is known.</param>
     /// <param name="digit">A digit typed while watching: the list opens in number entry.</param>
     /// <param name="done">The viewer picked a channel, or closed the list (null).</param>
-    internal ChannelTrayViewModel(ChannelTrayParts parts, string currentId, TvChannel? current, string digit, Action<string?> done)
+    /// <param name="showInGuide">The viewer picked a channel that a search found by a later program: that is in the guide, not on now.</param>
+    internal ChannelTrayViewModel(ChannelTrayParts parts, string currentId, TvChannel? current, string digit, Action<string?> done,
+        Action<LiveTvGuideRouteParameter> showInGuide)
     {
         _parts = parts;
         _done = done;
+        _showInGuide = showInGuide;
         CurrentId = currentId;
         _tick = new WatchTimer(parts.Time, parts.Dispatcher);
         _typing = new WatchTimer(parts.Time, parts.Dispatcher);
@@ -123,7 +127,17 @@ public sealed partial class ChannelTrayViewModel : ObservableObject, IDisposable
     [RelayCommand]
     private void Close() => _done(null);
 
-    internal void Pick(ChannelRowViewModel row) => _done(row.Id);
+    internal void Pick(ChannelRowViewModel row)
+    {
+        if (row.Text.LaterStart is { } start)
+        {
+            _showInGuide(new LiveTvGuideRouteParameter(row.Id, start));
+        }
+        else
+        {
+            _done(row.Id);
+        }
+    }
 
     /// <summary>The best match of what was typed, once the search has answered.</summary>
     public void PickFirst()

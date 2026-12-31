@@ -10,6 +10,9 @@ public sealed partial class TvZone
 {
     private static readonly string[] AbbreviationLocales = ["en-US", "en-GB", "en-AU", "en-IN"];
 
+    // Zones are whole quarter hours apart, so their hours and days begin on one.
+    private static readonly TimeSpan Quarter = TimeSpan.FromMinutes(15);
+
     private readonly TimeZoneInfo _zone;
 
     private TvZone(string id, TimeZoneInfo zone)
@@ -42,6 +45,34 @@ public sealed partial class TvZone
     /// <summary>"Thursday, December 3", or "Thu, Dec 3" when <paramref name="isShort"/>.</summary>
     public string Day(DateTimeOffset at, bool isShort = false) =>
         DateText.Format(At(at), isShort ? DateText.WeekdayMonthDay : DateText.LongWeekdayMonthDay);
+
+    /// <summary>The first instant after <paramref name="at"/> that is on the hour in the zone, whose offset need not be whole hours.</summary>
+    public DateTimeOffset NextHour(DateTimeOffset at)
+    {
+        var next = QuarterAfter(at);
+        for (int step = 0; step < 8 && At(next).Minute != 0; step++)
+        {
+            next += Quarter;
+        }
+        return next;
+    }
+
+    /// <summary>
+    /// The first instant after <paramref name="at"/>, and before <paramref name="end"/>, that another day begins at in the zone; null
+    /// when none does. Where the clocks change at midnight a day begins at another hour.
+    /// </summary>
+    public DateTimeOffset? NextDay(DateTimeOffset at, DateTimeOffset end)
+    {
+        var next = QuarterAfter(at);
+        for (var day = At(next - Quarter).Date; next < end; next += Quarter)
+        {
+            if (At(next).Date != day)
+            {
+                return next;
+            }
+        }
+        return null;
+    }
 
     /// <summary>
     /// The zone as people call it: "Central European Time". Where the language has no name for it, the one in force at
@@ -83,6 +114,8 @@ public sealed partial class TvZone
         string city = City(Id);
         return name.StartsWith(city, StringComparison.Ordinal) ? name : city + TvText.Separator + name;
     }
+
+    private static DateTimeOffset QuarterAfter(DateTimeOffset at) => new(at.UtcTicks - (at.UtcTicks % Quarter.Ticks) + Quarter.Ticks, TimeSpan.Zero);
 
     private static string City(string id) => id[(id.LastIndexOf('/') + 1)..].Replace('_', ' ');
 

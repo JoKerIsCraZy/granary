@@ -34,7 +34,7 @@ public sealed record TvFact(string Text, TvFactStyle Style, string Label, TvChan
     }
 }
 
-/// <summary>A program that follows: when, and what.</summary>
+/// <summary>What follows: when, and what.</summary>
 public sealed record TvUpNext(string Time, string Heading);
 
 /// <summary>Everyone who did one thing for a program: "Cast", and their names in one line.</summary>
@@ -45,14 +45,19 @@ public sealed record TvCreditLine(string Role, string Names);
 /// </summary>
 public sealed record ProgramDetailsText
 {
-    private const int MostUpNext = 3;
     private const int MostGenres = 3;
 
     /// <summary>It runs now. A program that ended while the next read is on its way is not said to be on.</summary>
     public bool IsOn { get; private init; }
 
-    /// <summary>"8:00 PM – 9:30 PM", with its day before it when it is not on now.</summary>
+    /// <summary>There is something in this time: a program, or a run of short ones.</summary>
+    public bool IsScheduled { get; private init; }
+
+    /// <summary>"8:00 PM – 9:30 PM", with its day before it when it is not on now; empty with nothing scheduled.</summary>
     public string When { get; private init; } = "";
+
+    /// <summary>The same without the day.</summary>
+    public string Times { get; private init; } = "";
 
     public string Heading { get; private init; } = "";
 
@@ -66,27 +71,60 @@ public sealed record ProgramDetailsText
     /// <summary>"Up next on 12 Daily News", or "After this on …" for a program that is not on now.</summary>
     public string UpNextTitle { get; private init; } = "";
 
+    /// <summary>How long a run of short programs is, and "About 3m each"; empty for anything else.</summary>
+    public string RunLength { get; private init; } = "";
+
+    public string RunAverage { get; private init; } = "";
+
+    /// <summary>What plays in the run right now, and "2m left" of it; empty while the page does not know.</summary>
+    public string PlayingHeading { get; private init; } = "";
+
+    public string PlayingLeft { get; private init; } = "";
+
+    /// <summary>What stands where a program would say what it is about; empty for a program.</summary>
+    public string Note { get; private init; } = "";
+
     public bool HasEpisodeLine => EpisodeLine.Length > 0;
 
-    public static ProgramDetailsText Of(TvChannel channel, TvSlot slot, DateTimeOffset now, TvZone zone)
+    public bool IsRun => RunLength.Length > 0;
+
+    public bool IsPlayingKnown => PlayingHeading.Length > 0;
+
+    public static ProgramDetailsText Of(TvPanel panel, DateTimeOffset now, TvZone zone)
     {
-        ArgumentNullException.ThrowIfNull(channel);
-        ArgumentNullException.ThrowIfNull(slot);
+        ArgumentNullException.ThrowIfNull(panel);
         ArgumentNullException.ThrowIfNull(zone);
-        var (start, end) = (slot.Program.StartAt, slot.Program.EndAt);
-        bool isOn = start <= now && now < end;
+        var (start, end) = (panel.Start, panel.End);
+        bool isOn = panel.IsOnAir && panel.IsScheduled && start <= now && now < end;
         string range = TvText.TimeRange(start, end, zone);
+        var playing = isOn && panel.ShortPrograms is not null && panel.Playing is { } plays && now < plays.Program.EndAt ? plays : null;
         return new ProgramDetailsText
         {
             IsOn = isOn,
-            When = isOn ? range : zone.Day(start, isShort: true) + TvText.Separator + range,
-            Heading = TvText.Heading(slot),
-            EpisodeLine = TvText.EpisodeLine(slot),
+            IsScheduled = panel.IsScheduled,
+            Times = panel.IsScheduled ? range : "",
+            When = !panel.IsScheduled ? "" : isOn ? range : zone.Day(start, isShort: true) + TvText.Separator + range,
+            Heading = panel.Slot is { } slot ? TvText.Heading(slot)
+                : panel.ShortPrograms is { } run ? TvText.ShortPrograms(run)
+                : AppText.Get(panel.IsUnlisted ? "tv.guide.noListings" : "web.tv.cell.unavailable"),
+            EpisodeLine = panel.Slot is { } episode ? TvText.EpisodeLine(episode) : "",
             Percent = isOn ? (int)Math.Round(TvProgramTimes.Progress(start, end, now) * 100, MidpointRounding.AwayFromZero) : 0,
             TimeLeft = isOn ? TvText.LeftLabel(TvText.TimeLeftExact(end, now)) : "",
-            UpNextTitle = AppText.Get(isOn ? "web.tv.detail.upNext" : "web.tv.detail.afterThis", ("channel", TvText.ChannelName(channel))),
+            RunLength = panel.ShortPrograms is null ? "" : TvText.SlotLength(start, end),
+            RunAverage = panel.ShortPrograms is { } count ? AppText.Get("web.tv.block.average", ("time", TvText.AverageLength(end - start, count))) : "",
+            PlayingHeading = playing is null ? "" : TvText.Heading(playing),
+            PlayingLeft = playing is null ? "" : TvText.LeftLabel(TvText.TimeLeftExact(playing.Program.EndAt, now)),
+            Note = panel.Slot is null ? NoteOf(panel, playing is not null) : "",
+            UpNextTitle = AppText.Get(panel.IsScheduled && !isOn ? "web.tv.detail.afterThis" : "web.tv.detail.upNext", ("channel", TvText.ChannelName(panel.Channel))),
         };
     }
+
+    // Watching is how to see what plays, unless the details name it.
+    private static string NoteOf(TvPanel panel, bool isNamed) => AppText.Get(
+        panel.IsUnlisted ? "tv.detail.noListingsBody"
+        : panel.ShortPrograms is not null ? isNamed ? "web.tv.block.aboutNamed" : "web.tv.block.about"
+        : panel.IsOnAir && !panel.Channel.IsLive ? "web.tv.player.nothingPlaying.body"
+        : "web.tv.detail.nothingScheduled");
 
     /// <summary>
     /// Its kind, rating, length, that it is live, up to three genres (the guide's categories for one the library does not
@@ -129,21 +167,20 @@ public sealed record ProgramDetailsText
     }
 
     /// <summary>
-    /// The next programs, to the minute, or all to the second when two of them start inside one minute, or with the zone when the
+    /// What follows, to the minute, or all to the second when two of them start inside one minute, or with the zone when the
     /// clocks go back between them: no time is said twice.
     /// </summary>
-    public static IReadOnlyList<TvUpNext> UpNextOf(IReadOnlyList<TvSlot> upcoming, TvZone zone)
+    public static IReadOnlyList<TvUpNext> UpNextOf(IReadOnlyList<TvPanelNext> next, TvZone zone)
     {
-        ArgumentNullException.ThrowIfNull(upcoming);
+        ArgumentNullException.ThrowIfNull(next);
         ArgumentNullException.ThrowIfNull(zone);
-        var next = upcoming.Where(slot => !slot.Program.IsUnlisted).Take(MostUpNext).ToList();
         Func<DateTimeOffset, string>[] ways =
         [
             at => zone.Time(at), at => zone.Time(at, seconds: true), at => $"{zone.Time(at)} {zone.Abbreviation(at)}",
             at => $"{zone.Time(at, seconds: true)} {zone.Abbreviation(at)}",
         ];
-        var time = ways.FirstOrDefault(way => next.Select(slot => way(slot.Program.StartAt)).Distinct(StringComparer.Ordinal).Count() == next.Count, ways[^1]);
-        return [.. next.Select(slot => new TvUpNext(time(slot.Program.StartAt), TvText.Heading(slot)))];
+        var time = ways.FirstOrDefault(way => next.Select(entry => way(entry.Start)).Distinct(StringComparer.Ordinal).Count() == next.Count, ways[^1]);
+        return [.. next.Select(entry => new TvUpNext(time(entry.Start), entry.Slot is { } slot ? TvText.Heading(slot) : TvText.ShortPrograms(entry.ShortPrograms ?? 0)))];
     }
 
     /// <summary>Each role once, in the order the guide first names it, with its names in the guide's order.</summary>

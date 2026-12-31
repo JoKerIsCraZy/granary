@@ -2,6 +2,7 @@ using System.Runtime.CompilerServices;
 using Granary.App.Controls;
 using Granary.App.Controls.LiveTv;
 using Granary.App.Interop;
+using Granary.App.Controls.LiveTv.Guide;
 using Granary.App.Views;
 using Granary.Core.Abstractions;
 using Granary.Core.Navigation;
@@ -100,8 +101,8 @@ public sealed partial class MainWindow
     }
 
     // A remote's Play sent as a command, not as a key: on the focused card or title, as the Play key, while nothing plays;
-    // while something plays Windows hands it to the media session. Its channel keys only come as commands: they are the full
-    // player's, while a channel plays.
+    // while something plays Windows hands it to the media session. Its channel keys only come as commands: they are the
+    // player's, full or as the bar, while a channel plays.
     private bool TakeAppCommand(int command)
     {
         try
@@ -110,7 +111,7 @@ public sealed partial class MainWindow
             {
                 WindowMessageHook.MediaPlay => PlayFocused(),
                 WindowMessageHook.MediaChannelUp or WindowMessageHook.MediaChannelDown =>
-                    _player is { IsDocked: false } player && player.StepChannel(command == WindowMessageHook.MediaChannelUp),
+                    _player is { } player && player.StepChannel(command == WindowMessageHook.MediaChannelUp),
                 _ => false,
             };
         }
@@ -152,7 +153,7 @@ public sealed partial class MainWindow
 
     // What an arrow does before XAML moves focus with it. A game controller's D-pad goes the same way
     // (MainWindow.Controller.Pages.cs).
-    private bool TakesArrowFirst(FocusNavigationDirection arrow, bool repeat) => arrow switch
+    private bool TakesArrowFirst(FocusNavigationDirection arrow, bool repeat) => GuideAround(FocusedElement())?.MoveFocus(arrow) == true || arrow switch
     {
         FocusNavigationDirection.Right => MovesAlongDock(arrow) || StopsAtRowEnd() || LeavesRadioGroup(arrow, repeat),
         FocusNavigationDirection.Left => MovesAlongDock(arrow) || LeavesRadioGroup(arrow, repeat),
@@ -160,6 +161,9 @@ public sealed partial class MainWindow
         FocusNavigationDirection.Up => MovesAlongDock(arrow) || LeavesRadioGroup(arrow, repeat),
         _ => false,
     };
+
+    // The grid of Live TV's guide the focus is in: only what is on screen of it is there to move to, so it moves by itself.
+    private static GuideGridView? GuideAround(DependencyObject? focused) => FindAncestorOrSelf<GuideGridView>(focused);
 
     // What an arrow does that no page or control took: at the page's edges, into and out of the sidebar and the activity
     // indicator.

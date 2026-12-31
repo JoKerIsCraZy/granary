@@ -216,6 +216,9 @@ public sealed partial class ChannelWatchViewModel : ObservableObject, IDisposabl
         Returned,
     }
 
+    /// <summary>Goes to a channel picked outside the player: in the guide, while this one plays as the bar.</summary>
+    public void Pick(string channelId) => GoTo(channelId, Arrival.Picked);
+
     private void GoTo(string channelId, Arrival by)
     {
         if (_isClosed || channelId == ChannelId)

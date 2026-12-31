@@ -123,7 +123,8 @@ public sealed partial class PlayerPage
     // Over the picture and nothing else of the player: the channel knows when, the view where.
     private void ShowScreenLogo()
     {
-        var channel = ViewModel.Channel;
+        // The bar's picture is too small for it.
+        var channel = IsDocked ? null : ViewModel.Channel;
         ScreenLogo.Show(channel?.ScreenLogo, channel is { IsScreenLogoUp: true }, channel?.ScreenLogoStep ?? default, ViewModel.PictureAspect,
             ViewModel.IsFillingScreen);
     }
@@ -200,7 +201,7 @@ public sealed partial class PlayerPage
         }
     }
 
-    /// <summary>The Channel up or Channel down key of a remote; false when no channel plays.</summary>
+    /// <summary>The Channel up or Channel down key of a remote, in the bar too; false when no channel plays.</summary>
     public bool StepChannel(bool isUp)
     {
         if (ViewModel.Channel is not { } channel || IsPanelOpen || HasOpenMenu())

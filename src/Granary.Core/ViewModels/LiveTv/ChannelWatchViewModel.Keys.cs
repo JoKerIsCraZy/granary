@@ -160,6 +160,7 @@ public sealed partial class ChannelWatchViewModel
         try
         {
             await _api.SetFavoriteAsync(_server, channel.Id, favorite, _profileId, CancellationToken.None);
+            _changes.NoteOwn();
         }
         catch (Exception ex) when (LibraryErrors.IsExpected(ex) || ex is Api.ProfileChangedException)
         {

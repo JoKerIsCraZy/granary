@@ -192,6 +192,7 @@ public sealed partial class LiveTvViewModel
         _restoring = true;
         try
         {
+            View = choice.View ?? LiveTvView.FullGuide;
             _pickedLayout = choice.Layout;
             Layout = choice.Layout;
             FavoritesOnly = choice.FavoritesOnly;
@@ -200,6 +201,7 @@ public sealed partial class LiveTvViewModel
             Kind = null;
             Search = "";
             _searched = "";
+            TakeAskedFor();
         }
         finally
         {

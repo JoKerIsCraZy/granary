@@ -49,7 +49,8 @@ internal sealed record InsightDeviceTotals(long TotalSessions, long DirectSessio
 internal sealed record InsightClient(string ClientName, string DevicePlatform, long TotalSessions, double DirectRate, InsightCodec[]? Cells, long TranscodeSessions, bool IsJellyfinClient);
 internal sealed record InsightCodec(string SourceVideoCodec, long Sessions, double DirectRate, long TranscodeSessions);
 internal sealed record InsightAdaptation(string Reason, long Sessions, double ShareOfAdapted);
-internal sealed record InsightVersion(string ClientName, string DevicePlatform, string ClientVersion, long Sessions, DateTimeOffset? LastSeenAt, bool IsJellyfinClient);
+internal sealed record InsightVersion(string ClientName, string DevicePlatform, string ClientVersion, long Sessions, DateTimeOffset? LastSeenAt, bool IsJellyfinClient,
+    string? ClientBuild = null);
 internal sealed record InsightChange(string From, string To, long Sessions);
 internal sealed record InsightTrackUse(long Sessions, long SubtitledSessions, long ForcedSessions, long HearingImpairedSessions,
     InsightTally[]? Languages, InsightTally[]? Deliveries, InsightTally[]? Decisions, InsightTally[]? DeliveredChannels);
@@ -79,7 +80,15 @@ internal sealed record InsightLogPage(InsightLogEntry[]? Entries);
 internal sealed record InsightLogEntry(DateTimeOffset? Timestamp, string? Message, System.Text.Json.Nodes.JsonObject? Attrs);
 internal sealed record InsightHistory(InsightSession[]? Items, AdminPageInfo? Page);
 internal sealed record InsightSession(string MediaTitle, string? SeriesTitle, string Username, string? ProfileName, string? PlayMethod,
-    string? DevicePlatform, DateTimeOffset? StartedAt);
+    string? DevicePlatform, DateTimeOffset? StartedAt, string? ClientName = null, string? ClientVersion = null, string? ClientBuild = null,
+    string? MediaTransport = null);
+/// <summary>The files sent outside a playback session, newest first (<c>GET /admin/media-transfers</c>).</summary>
+internal sealed record InsightDownloads(InsightDownload[]? Items, AdminPageInfo? Page);
+/// <param name="FileSize">Null when unknown, or when a converted copy was sent.</param>
+/// <param name="PlaybackPace">The rate it was sent at, in multiples of the rate the file plays at.</param>
+internal sealed record InsightDownload(string? Kind, bool Active, bool AtPlaybackSpeed, long BytesSent, string? ClientIp, string? ClientName,
+    string? ClientVersion, string? UserAgent, long? FileSize, DateTimeOffset? LastByteAt, string? MediaFileId, string? MediaTitle,
+    string? SeriesTitle, double? PlaybackPace, long RequestCount, DateTimeOffset StartedAt, string? Username);
 internal sealed record InsightJobAccess(string State, bool Available, bool Allowed);
 internal sealed record InsightJob(string? Id, string? MediaFileId, string? Title, string? Requester, string? Kind, string? Language,
     double? Progress, string? Status, int? Season, int? Episode, DateTimeOffset? UpdatedAt);

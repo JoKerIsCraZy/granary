@@ -119,5 +119,20 @@ internal static class TvPayloads
          "lineup_revision": "3f6c1d0a9b8e4c57a1d2e3f405162738", "uncollected_count": {{uncollected}}}
         """;
 
-    private static string Iso(DateTimeOffset at) => at.UtcDateTime.ToString("yyyy-MM-dd'T'HH:mm:ss.fff'Z'", CultureInfo.InvariantCulture);
+    /// <summary>A program every hour on the hour, "18:00 on c1", as cells cut to the time asked for.</summary>
+    public static string HourlyCells(string channelId, DateTimeOffset start, DateTimeOffset end)
+    {
+        var cells = new List<string>();
+        for (var hour = new DateTimeOffset(start.UtcDateTime.Date.AddHours(start.UtcDateTime.Hour), TimeSpan.Zero); hour < end; hour = hour.AddHours(1))
+        {
+            var (from, to) = (hour < start ? start : hour, hour.AddHours(1) > end ? end : hour.AddHours(1));
+            cells.Add($$"""
+                {"start_at": "{{Iso(from)}}", "end_at": "{{Iso(to)}}", "status": "program", "program": {"id": "{{channelId}}-{{hour:ddHH}}", "channel_id": "{{channelId}}",
+                 "start_at": "{{Iso(hour)}}", "end_at": "{{Iso(hour.AddHours(1))}}", "title": "{{hour:HH:mm}} on {{channelId}}", "is_live": false, "is_new": false} }
+                """);
+        }
+        return string.Join(", ", cells);
+    }
+
+    internal static string Iso(DateTimeOffset at) => at.UtcDateTime.ToString("yyyy-MM-dd'T'HH:mm:ss.fff'Z'", CultureInfo.InvariantCulture);
 }

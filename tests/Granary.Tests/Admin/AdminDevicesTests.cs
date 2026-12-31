@@ -27,7 +27,18 @@ public sealed class AdminDevicesTests
          "connections":[{"id":"wifi","connection":"local","learned_limit":{"kbps":6000,"expires_at":"2030-01-01T10:00:00Z"}}],
          "settings":[{"profile_id":"p1","device_id":"shared","key":"player.hdr_enabled","value":"false"}]}
         """;
-    private const string DevicePage = $$$"""{"items":[{{{Device}}}],"page":{"has_more":false}}""";
+    // The lists leave out what only a single device's answer has: its connections, and in an account's list whose they are.
+    private const string DevicePage = """
+        {"items":[{"user_id":"4","username":"Alex","email":"","device_id":"shared","device_name":"Shield","device_platform":"Android TV",
+         "last_updated":null,"profile_count":2,"override_count":1,
+         "profiles":[{"profile_id":"p1","profile_name":"Ana","override_count":1},{"profile_id":"p2","profile_name":"Sam","override_count":0}]}],
+         "page":{"has_more":false}}
+        """;
+    private const string UserDevicePage = """
+        {"items":[{"device_id":"shared","device_name":"Shield","device_platform":"Android TV","last_seen_at":null,"last_updated":null,"override_count":1,
+         "profiles":[{"profile_id":"p1","profile_name":"Ana","override_count":1},{"profile_id":"p2","profile_name":"Sam","override_count":0}]}],
+         "page":{"has_more":false}}
+        """;
     private const string Stored = """
         {"revision":19,"page":{"has_more":false},"items":[
          {"key":"player.hdr_enabled","scope":"profile_device","profile_id":"p1","device_id":"shared","value":true},
@@ -41,7 +52,7 @@ public sealed class AdminDevicesTests
     public AdminDevicesTests()
     {
         _server.Map(Accounts, AccountPage);
-        _server.Map(User + "/devices", DevicePage);
+        _server.Map(User + "/devices", UserDevicePage);
         _server.Map(Root, DevicePage);
         _server.Map(Detail, Device);
         _server.Map(Settings, Stored);
@@ -78,6 +89,25 @@ public sealed class AdminDevicesTests
         Assert.Empty(vm.Groups);
         Assert.Equal(1, vm.Totals.Devices);
         Assert.Single(_server.To(Root));
+    }
+
+    [Theory]
+    [InlineData("user")]
+    [InlineData("platform")]
+    [InlineData("activity")]
+    public async Task ListsWithoutConnectionsShowTheirDevicesInEveryGrouping(string groupBy)
+    {
+        var vm = Create();
+        await vm.ActivateAsync();
+        await vm.FilterAsync(new DeviceFilter(GroupBy: groupBy));
+
+        var row = Assert.Single(vm.Groups.SelectMany(g => g.Devices));
+        Assert.Equal(("shared", "4"), (row.Device.DeviceId, row.Device.UserId));
+        Assert.Empty(row.Device.Connections);
+        Assert.False(vm.IsError);
+
+        await vm.SelectAsync(row);
+        Assert.Equal("wifi", Assert.Single(vm.Selected!.Connections).Id);
     }
 
     [Fact]

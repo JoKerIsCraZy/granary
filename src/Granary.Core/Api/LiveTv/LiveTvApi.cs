@@ -1,3 +1,4 @@
+using System.Globalization;
 using Granary.Core.Api.Catalog;
 using Granary.Core.Api.Images;
 
@@ -15,6 +16,12 @@ public sealed class LiveTvApi(SiloHttp http)
 
     /// <summary>The largest page of channels without their programs.</summary>
     public const int MaxChannelPage = 500;
+
+    /// <summary>The largest page of channels with their programs over a stretch of time.</summary>
+    public const int MaxGuidePage = 50;
+
+    /// <summary>The longest stretch one read of the guide spans.</summary>
+    public static readonly TimeSpan MaxGuideSpan = TimeSpan.FromHours(6);
 
     /// <summary>The largest page of groups.</summary>
     public const int MaxGroupPage = 1000;
@@ -87,6 +94,38 @@ public sealed class LiveTvApi(SiloHttp http)
         ArgumentException.ThrowIfNullOrWhiteSpace(channelId);
         CheckLimit(limit, MaxChannelPage);
         return ReadChannelsAsync(server, new QueryBuilder().Add("around", channelId).Add("limit", limit), cancellationToken);
+    }
+
+    /// <summary>As <see cref="ListChannelsAroundAsync(Uri, string, int, CancellationToken)"/>, in the list <paramref name="filter"/> makes: 404 when that has not got the channel.</summary>
+    public Task<TvChannelPage> ListChannelsAroundAsync(Uri server, TvFilter filter, string channelId, int limit, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(filter);
+        ArgumentException.ThrowIfNullOrWhiteSpace(channelId);
+        CheckLimit(limit, MaxChannelPage);
+        return ReadChannelsAsync(server, Filtered(filter).Add("around", channelId).Add("limit", limit), cancellationToken);
+    }
+
+    /// <summary>
+    /// What the channels of <paramref name="filter"/> show from <paramref name="start"/> to <paramref name="end"/>, at most
+    /// <see cref="MaxGuideSpan"/> apart, from the <paramref name="offset"/>th channel on or where <paramref name="cursor"/> goes
+    /// on. A large answer comes short: fewer channels, with a cursor for the rest, or less time (<see cref="TvGuidePage.End"/>).
+    /// </summary>
+    public Task<TvGuidePage> ListGuideAsync(Uri server, TvFilter filter, DateTimeOffset start, DateTimeOffset end, int offset, string? cursor, int limit,
+        ImageParameters images, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(filter);
+        ArgumentOutOfRangeException.ThrowIfNegative(offset);
+        CheckLimit(limit, MaxGuidePage);
+        string query = Filtered(filter)
+            .Add("start", Instant(start))
+            .Add("end", Instant(end))
+            .Add("cursor", cursor)
+            .Add("offset", cursor is null && offset > 0 ? offset : null)
+            .Add("limit", limit)
+            .Add("include", "summary")
+            .Add(images)
+            .ToString();
+        return http.GetAsync(server, "api/v2/tv/guide" + query, SiloAuth.Profile, LiveTvJsonContext.Default.TvGuidePage, cancellationToken);
     }
 
     /// <summary>A page of the whole lineup from its <paramref name="offset"/>th channel on.</summary>
@@ -165,6 +204,8 @@ public sealed class LiveTvApi(SiloHttp http)
 
     private Task<TvChannelPage> ReadChannelsAsync(Uri server, QueryBuilder query, CancellationToken cancellationToken) =>
         http.GetAsync(server, "api/v2/tv/channels" + query, SiloAuth.Profile, LiveTvJsonContext.Default.TvChannelPage, cancellationToken);
+
+    private static string Instant(DateTimeOffset at) => at.UtcDateTime.ToString("yyyy-MM-dd'T'HH:mm:ss.fff'Z'", CultureInfo.InvariantCulture);
 
     private static QueryBuilder Filtered(TvFilter filter)
     {

@@ -237,6 +237,9 @@ profiles.farm.windmill
 # src/Granary.Core/ViewModels.
 requests.error.create
 requests.error.follow
+settings.liveBuffer.automatic
+settings.liveBuffer.extra
+settings.liveBuffer.serverDefault
 settings.nextUp.atEnd
 settings.nextUp.minutesBeforeEnd
 settings.nextUp.secondsBeforeEnd
@@ -358,6 +361,10 @@ settingsManifest.player.video_gravity.label
 settingsManifest.player.video_gravity.option.fill
 settingsManifest.player.video_gravity.option.fit
 settingsManifest.player.video_gravity.option.stretch
+settingsManifest.tv.live_buffer_seconds.description
+settingsManifest.tv.live_buffer_seconds.label
+settingsManifest.tv.on_screen_logos.description
+settingsManifest.tv.on_screen_logos.label
 settingsManifest.ui.app_language.description
 settingsManifest.ui.app_language.label
 settingsManifest.ui.app_language.unsetLabel
@@ -403,6 +410,7 @@ signIn.withProvider
 # More of the player's words, as above under bufferingQuality.autoLimited.
 subtitleSearch.hearingImpaired
 # Live TV's words that every Silo client shares: src/Granary.Core/ViewModels/LiveTv.
+tv.detail.noListingsBody
 tv.guide.noListings
 tv.live.refused.limit.conversion_limit
 tv.live.refused.limit.conversion_off
@@ -1750,6 +1758,7 @@ web.admin.history.detail.section.reasons
 web.admin.history.detail.title
 web.admin.history.duration.hoursMinutes
 web.admin.history.duration.minutesSeconds
+web.admin.history.duration.none
 web.admin.history.duration.seconds
 web.admin.history.endReason.aborted
 web.admin.history.endReason.expired
@@ -1957,6 +1966,32 @@ web.admin.insights.devices.versions.sessionsColumn
 web.admin.insights.devices.versions.subtitle
 web.admin.insights.devices.versions.title
 web.admin.insights.devices.versions.versionColumn
+web.admin.insights.downloads.active
+web.admin.insights.downloads.atPlaybackSpeed
+web.admin.insights.downloads.column.account
+web.admin.insights.downloads.column.app
+web.admin.insights.downloads.column.file
+web.admin.insights.downloads.column.sent
+web.admin.insights.downloads.column.speed
+web.admin.insights.downloads.column.started
+web.admin.insights.downloads.empty
+web.admin.insights.downloads.emptyFiltered
+web.admin.insights.downloads.kind.direct_download
+web.admin.insights.downloads.kind.jellyfin_download
+web.admin.insights.downloads.kind.managed_download
+web.admin.insights.downloads.kind.otherRequest
+web.admin.insights.downloads.kind.proxy_download
+web.admin.insights.downloads.pace
+web.admin.insights.downloads.playbackSpeedNote
+web.admin.insights.downloads.requests
+web.admin.insights.downloads.sentOfSize
+web.admin.insights.downloads.subtitle
+web.admin.insights.downloads.title
+web.admin.insights.downloads.unknownApp
+web.admin.insights.downloads.view.active
+web.admin.insights.downloads.view.all
+web.admin.insights.downloads.view.label
+web.admin.insights.downloads.view.playbackSpeed
 web.admin.insights.episodeCount
 web.admin.insights.filter.allAccounts
 web.admin.insights.filter.allLibraries
@@ -2129,6 +2164,7 @@ web.admin.insights.tabs.activity
 web.admin.insights.tabs.ai
 web.admin.insights.tabs.bandwidth
 web.admin.insights.tabs.devices
+web.admin.insights.tabs.downloads
 web.admin.insights.tabs.library
 web.admin.insights.tabs.people
 web.admin.insights.tabs.problems
@@ -5387,6 +5423,8 @@ web.player.room.reconnecting
 # as above under web.admin.activity.bitrate.limit.
 web.player.routeBadge.local
 web.player.routeBadge.remote
+web.player.routeBadge.siloDirect
+web.player.routeBadge.siloDirectTitle
 
 # More of the player's words, as above under bufferingQuality.autoLimited.
 web.player.seekBar.dragMarkerEnd
@@ -6650,9 +6688,17 @@ web.subtitles.upload.uploadFailed
 web.subtitles.upload.uploading
 
 # Live TV, in the words of the web's pages/tv and components/tv: src/Granary.Core/LiveTv and ViewModels/LiveTv, LiveTvPage.
+web.tv.block.about
+web.tv.block.aboutNamed
+web.tv.block.average
+web.tv.block.count
+web.tv.block.playingNow
 web.tv.block.seconds
+web.tv.cell.label
+web.tv.cell.labelNow
 web.tv.cell.timeRange
 web.tv.cell.unavailable
+web.tv.cell.unavailableLabel
 web.tv.channel.addFavorite
 web.tv.channel.removeFavorite
 web.tv.channel.watch
@@ -6684,6 +6730,7 @@ web.tv.detail.credits
 web.tv.detail.less
 web.tv.detail.live
 web.tv.detail.more
+web.tv.detail.nothingScheduled
 web.tv.detail.onNow
 web.tv.detail.openInLibrary
 web.tv.detail.premiere
@@ -6691,6 +6738,7 @@ web.tv.detail.starRating
 web.tv.detail.title
 web.tv.detail.upNext
 web.tv.detail.watch
+web.tv.detail.watchChannel
 web.tv.detail.watchNow
 web.tv.favorite.saveFailed
 web.tv.groups.all
@@ -6704,7 +6752,16 @@ web.tv.groups.none
 web.tv.groups.remove
 web.tv.groups.title
 web.tv.guide.all
+web.tv.guide.channelColumn
 web.tv.guide.channelCount
+web.tv.guide.closeDetails
+web.tv.guide.colorBy.channel
+web.tv.guide.colorBy.label
+web.tv.guide.colorBy.none
+web.tv.guide.colorBy.type
+web.tv.guide.compactRows
+web.tv.guide.detailsPanel
+web.tv.guide.earlier
 web.tv.guide.empty.body
 web.tv.guide.empty.title
 web.tv.guide.emptyCollection.body
@@ -6713,7 +6770,22 @@ web.tv.guide.emptyFavorites.body
 web.tv.guide.emptyFavorites.title
 web.tv.guide.favorites
 web.tv.guide.filterLabel
+web.tv.guide.gridLabel
 web.tv.guide.hideCollection
+web.tv.guide.jumpLabel
+web.tv.guide.keyboardHint
+web.tv.guide.later
+web.tv.guide.loadFailed
+web.tv.guide.loading
+web.tv.guide.loadingMore
+web.tv.guide.now
+web.tv.guide.nowLine
+web.tv.guide.resizeChannels
+web.tv.guide.resizeChannelsHint
+web.tv.guide.scheduleEnd
+web.tv.guide.scheduleStart
+web.tv.guide.selected
+web.tv.guide.timeColumn
 web.tv.guide.tomorrow
 web.tv.kind.documentary
 web.tv.kind.kids
@@ -6819,12 +6891,14 @@ web.tv.program.titleYear
 web.tv.progress.timeLeft
 web.tv.search.checkingPrograms
 web.tv.search.clear
+web.tv.search.clipsLabel
 web.tv.search.empty.body
 web.tv.search.empty.title
 web.tv.search.label
 web.tv.search.placeholder
 web.tv.search.refused.body
 web.tv.search.refused.title
+web.tv.search.showInGuide
 web.tv.timeZone.button
 web.tv.timeZone.description
 web.tv.timeZone.device
@@ -6840,6 +6914,9 @@ web.tv.typeFilter.label
 web.tv.typeFilter.named
 web.tv.unavailable.body
 web.tv.unavailable.title
+web.tv.view.fullGuide
+web.tv.view.label
+web.tv.view.onNow
 # More of a title's page's words, as above under web.common.toast.subtitles.resetPreferenceFailed.
 web.ui.close
 web.ui.loading

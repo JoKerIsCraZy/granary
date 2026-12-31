@@ -136,15 +136,26 @@ public sealed class AdminTextTests
     }
 
     [Fact]
-    public void Client_PrefersItsLabel_ThenNameAndVersion()
+    public void Client_NamesItselfWithItsBuild_ElseByTheServersLabel()
     {
-        var session = new AdminPlaybackSession { ClientName = "Granary", ClientVersion = "0.3.0" };
+        var session = new AdminPlaybackSession { ClientName = "Granary", ClientVersion = "0.3.0", ClientLabel = "Granary 0.3" };
 
         Assert.Equal("Granary 0.3.0", AdminText.Client(session));
+        Assert.Equal("Granary 0.3.0 (31)", AdminText.Client(session with { ClientBuild = "31" }));
         Assert.Equal("Granary", AdminText.Client(session with { ClientVersion = " " }));
-        Assert.Equal("Silo for Android", AdminText.Client(session with { ClientLabel = " Silo for Android " }));
+        // One that sends no name is known by what the server read from its user agent.
+        Assert.Equal("Silo for Android", AdminText.Client(session with { ClientName = " ", ClientLabel = " Silo for Android " }));
         Assert.Equal("", AdminText.Client(new AdminPlaybackSession()));
     }
+
+    [Theory]
+    [InlineData("1.3.0", "31", "1.3.0 (31)")]
+    [InlineData(" 1.3.0 ", " 1.3.0 ", "1.3.0")]
+    [InlineData("1.3.0", null, "1.3.0")]
+    [InlineData("", "31", "(31)")]
+    [InlineData(null, null, "")]
+    public void AppVersion_ShowsTheBuildOnlyWhenItSaysMore(string? version, string? build, string expected) =>
+        Assert.Equal(expected, AdminText.AppVersion(version, build));
 
     [Fact]
     public void Initial_IsTheFirstLetterUpperCased()

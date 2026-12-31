@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
     At the player's top right while a channel is on (the web's ChannelOverlay.tsx and ChannelBar.tsx): the star, the channel
-    before and after, and the list of channels. It stays while a channel is tuned, so the buttons keep their place and the focus; the star waits for the
-    picture.
+    before and after, the guide and the list of channels. It stays while a channel is tuned, so the buttons keep their place and the
+    focus; the star waits for the picture.
 -->
 <UserControl
     x:Class="Granary.App.Controls.LiveTv.ChannelBar"
@@ -36,7 +36,17 @@
                     ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.tv.player.channelUp')}">
                 <controls:HudIcon Shape="ChevronUp" Size="22" Opacity="{x:Bind Dimmed(Watch.CanGoUp), Mode=OneWay}" />
             </Button>
-            <!-- The word goes on a narrow player, and is cut short in a long language. -->
+            <!-- The words go on a narrow player, and are cut short in a long language. -->
+            <Button x:Name="GuideButton" Style="{StaticResource SiloHudIconButtonStyle}" Padding="{x:Bind WordPadding(IsNarrow), Mode=OneWay}"
+                    Command="{x:Bind Watch.OpenGuideCommand, Mode=OneWay}" Visibility="{x:Bind Watch.HasChannels, Mode=OneWay}"
+                    AutomationProperties.Name="{x:Bind t:AppText.Get('web.tv.view.fullGuide')}" ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.tv.view.fullGuide')}">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <controls:HudIcon Shape="Rows3" Size="22" />
+                    <TextBlock Text="{x:Bind t:AppText.Get('web.tv.view.fullGuide')}" FontSize="14" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold"
+                               VerticalAlignment="Center" TextTrimming="CharacterEllipsis" MaxWidth="{x:Bind WidestWord, Mode=OneWay}"
+                               Visibility="{x:Bind Not(IsNarrow), Mode=OneWay}" />
+                </StackPanel>
+            </Button>
             <Button x:Name="ChannelsButton" Style="{StaticResource SiloHudIconButtonStyle}" Padding="{x:Bind WordPadding(IsNarrow), Mode=OneWay}"
                     Command="{x:Bind Watch.OpenListCommand, Mode=OneWay}" Visibility="{x:Bind Watch.HasChannels, Mode=OneWay}"
                     AutomationProperties.Name="{x:Bind t:AppText.Get('web.tv.player.channels')}" ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.tv.player.channels')}">

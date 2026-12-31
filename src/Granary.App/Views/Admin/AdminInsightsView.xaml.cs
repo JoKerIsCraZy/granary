@@ -15,6 +15,8 @@ public sealed partial class AdminInsightsView : UserControl
     private static readonly string[] Ranges = ["7d", "30d", "90d", "1y", "all", "custom"];
     private static readonly string[] TitleSorts = ["plays", "watch_time", "viewers"];
     private static readonly string[] AccountSorts = ["watch_time", "plays", "direct_pct", "completion_pct", "last_seen"];
+    private static readonly InsightDownloadsView[] DownloadViews =
+        [InsightDownloadsView.All, InsightDownloadsView.Active, InsightDownloadsView.PlaybackSpeed];
     private readonly InsightReportsViewModel _model = App.Services.GetRequiredService<InsightReportsViewModel>();
     private readonly AdminActivityView _activity = new();
     private AdminProblemsView? _problems;
@@ -70,6 +72,7 @@ public sealed partial class AdminInsightsView : UserControl
         Accounts.SelectionChanged += OnFilter;
         Zones.SelectionChanged += OnFilter;
         Search.TextChanged += OnSearch;
+        DownloadsNote.Content = Banner(Text("downloads.playbackSpeedNote"));
     }
 
     public async Task ActivateAsync()
@@ -94,6 +97,7 @@ public sealed partial class AdminInsightsView : UserControl
         {
             _changing = true;
             ProblemsTab.Visibility = Show(_model.HasProblems);
+            DownloadsTab.Visibility = Show(_model.HasDownloads);
             Libraries.ItemsSource = new[] { AppText.Get("web.admin.insights.filter.allLibraries") }.Concat(_model.Libraries.Select(l => l.Name)).ToArray();
             Accounts.ItemsSource = new[] { AppText.Get("web.admin.insights.filter.allAccounts") }.Concat(_model.Users.Select(u => u.Username)).ToArray();
             Libraries.SelectedIndex = Accounts.SelectedIndex = 0;
@@ -116,12 +120,14 @@ public sealed partial class AdminInsightsView : UserControl
         Cards.Children.Clear();
         Sections.Children.Clear();
         AccountsTable.Children.Clear();
+        DownloadsTable.Children.Clear();
         _expandedUsers.Clear();
         _chartChoices.Clear();
         PeopleOptions.Children.Clear();
         TitleOptions.Children.Clear();
+        DownloadsOptions.Children.Clear();
         HideJobs();
-        JobsError.Visibility = ProblemsTab.Visibility = Visibility.Collapsed;
+        JobsError.Visibility = ProblemsTab.Visibility = DownloadsTab.Visibility = Visibility.Collapsed;
         Libraries.ItemsSource = Accounts.ItemsSource = null;
         Search.Text = "";
     }
@@ -166,6 +172,7 @@ public sealed partial class AdminInsightsView : UserControl
     {
         TitleOptions.Children.Clear();
         PeopleOptions.Children.Clear();
+        DownloadsOptions.Children.Clear();
         if (_tab == InsightTab.Titles)
         {
             AddPin(TitleOptions, "top-titles", AppText.Get("web.admin.dashboard.widgetCatalog.topTitles.title"));
@@ -175,6 +182,11 @@ public sealed partial class AdminInsightsView : UserControl
         else if (_tab == InsightTab.People)
         {
             AddPin(PeopleOptions, "top-profiles", AppText.Get("web.admin.dashboard.widgetCatalog.topProfiles.title"));
+        }
+        else if (_tab == InsightTab.Downloads)
+        {
+            AddSort(DownloadsOptions, Text("downloads.view.label"),
+                [Text("downloads.view.all"), Text("downloads.view.active"), Text("downloads.view.playbackSpeed")]);
         }
     }
 
@@ -209,24 +221,29 @@ public sealed partial class AdminInsightsView : UserControl
             InsightTab.Titles => TitleSorts[index],
             _ => null,
         };
-        return new(_tab, filters, sort, Search.Text, _ascending, index == 0 ? 5 : 1);
+        var downloads = _tab == InsightTab.Downloads ? DownloadViews[index] : InsightDownloadsView.All;
+        return new(_tab, filters, sort, Search.Text, _ascending, index == 0 ? 5 : 1, downloads);
     }
 
     private void UpdateHeader()
     {
         bool live = _tab == InsightTab.Activity;
         bool people = _tab == InsightTab.People;
+        bool downloads = _tab == InsightTab.Downloads;
         bool scoped = _tab is not (InsightTab.Ai or InsightTab.Bandwidth);
         Toolbar.Visibility = Show(!live);
         Live.Visibility = Show(live);
         ProblemsHost.Visibility = Show(_tab == InsightTab.Problems);
         Report.Visibility = Show(!live && _tab != InsightTab.Problems);
         Dates.Visibility = Show(_range == "custom");
-        Libraries.Visibility = Zones.Visibility = Show(scoped);
+        Libraries.Visibility = Show(scoped && !downloads);
+        Zones.Visibility = Show(scoped);
         Accounts.Visibility = Show(scoped && !people);
         TitleOptions.Visibility = Show(_tab == InsightTab.Titles);
         PeoplePanel.Visibility = Show(people);
-        Sections.Visibility = Show(!people);
+        DownloadsPanel.Visibility = Show(downloads);
+        DownloadsNote.Visibility = Show(downloads && DownloadViews[_sortIndex] == InsightDownloadsView.PlaybackSpeed);
+        Sections.Visibility = Show(!people && !downloads);
         Reset.Visibility = Show(!live && (_range != "30d" || Libraries.SelectedIndex > 0 || Accounts.SelectedIndex > 0 ||
             Zones.SelectedIndex > 0 || (_tab == InsightTab.Problems && _problems?.ViewModel.HasPreferences == true)));
         foreach (var button in Presets.Children.OfType<Button>())
@@ -295,6 +312,7 @@ public sealed partial class AdminInsightsView : UserControl
             // Keep the last reading visible while a new sort or filter loads. Links using its old scope
             // are disabled until both the filter and the result belong to the same request.
             More.Visibility = Visibility.Collapsed;
+            MoreDownloads.Content = AppText.Get(more ? "web.admin.downloads.controls.loadingMore" : "web.admin.downloads.controls.loadMore");
             await (more ? _model.MoreAsync() : _model.LoadAsync(request, refresh));
             if (version == _version)
             {
@@ -302,6 +320,11 @@ public sealed partial class AdminInsightsView : UserControl
                 if (_tab == InsightTab.People && _model.Report.Sections.Length == 0)
                 {
                     AccountsTable.Children.Clear();
+                }
+                if (_tab == InsightTab.Downloads)
+                {
+                    ShowDownloads(_model.Report);
+                    MoreDownloads.Visibility = Show(_model.CanContinue);
                 }
                 Error.Text = _model.Error;
                 Error.Visibility = Show(Error.Text.Length > 0);
@@ -320,6 +343,7 @@ public sealed partial class AdminInsightsView : UserControl
         {
             if (version == _version)
             {
+                MoreDownloads.Content = AppText.Get("web.admin.downloads.controls.loadMore");
                 Busy(false);
             }
         }
@@ -338,6 +362,8 @@ public sealed partial class AdminInsightsView : UserControl
         Cards.Children.Clear();
         Sections.Children.Clear();
         AccountsTable.Children.Clear();
+        DownloadsTable.Children.Clear();
+        MoreDownloads.Visibility = Visibility.Collapsed;
         _tab = next;
         _changing = true;
         SetSort();
@@ -430,7 +456,14 @@ public sealed partial class AdminInsightsView : UserControl
         }
     }
 
-    private async void OnMore(object sender, RoutedEventArgs e) => await LoadAsync(more: true);
+    private async void OnMore(object sender, RoutedEventArgs e)
+    {
+        // Load more of the downloads stays while it loads, so the focus stays on it.
+        if (!BusyReading)
+        {
+            await LoadAsync(more: true);
+        }
+    }
 
     private async void OnRefresh(object sender, RoutedEventArgs e)
     {
