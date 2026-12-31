@@ -1129,6 +1129,7 @@ public sealed partial class MediaCardView : UserControl
         _actions.Changed += OnStateChanged;
         _overlays.PropertyChanged += OnOverlaysChanged;
         _unstarted.PropertyChanged += OnUnstartedCountsChanged;
+        TextSettings.TextScaleFactorChanged += OnTextScaleChanged;
         ShowBadges(Card);
         ForgetHost();
         _host = HostButton();
@@ -1155,6 +1156,7 @@ public sealed partial class MediaCardView : UserControl
         _actions.Changed -= OnStateChanged;
         _overlays.PropertyChanged -= OnOverlaysChanged;
         _unstarted.PropertyChanged -= OnUnstartedCountsChanged;
+        TextSettings.TextScaleFactorChanged -= OnTextScaleChanged;
         ForgetHost();
         _loaded = false;
         UpdatePing();

@@ -1,6 +1,8 @@
 using System.Windows.Input;
 using Granary.Core.Api.Catalog;
 using Granary.Core.Texts;
+using Granary.Core.ViewModels.Detail;
+using Microsoft.UI.Input;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Automation.Peers;
@@ -12,9 +14,11 @@ using Windows.System;
 namespace Granary.App.Controls;
 
 /// <summary>
-/// The web's StarRating: <see cref="Value"/> of five stars filled, 0 for none. A click on a star, or OK on it, runs
-/// <see cref="RateCommand"/> with the star's number, which sets that rating or, on the current star, clears it. To screen
-/// readers it is the group "Rating" of radio buttons "1 star" to "5 stars", the rating's one selected, as on the web.
+/// The web's StarRating: <see cref="Value"/>, 1 to 10, as five stars with half stars, 0 for none. Runs
+/// <see cref="RateCommand"/> with the new rating: a click fills the star or, on the star that is set, clears the rating; a
+/// sideways drag sets half stars; OK takes the whole star, then its half, then no rating (<see cref="RatingScore"/>). To
+/// screen readers it is the group "Rating" of radio buttons "1 star" to "5 stars", with the rating's one selected and named
+/// for the rating, such as "3.5 stars".
 /// </summary>
 /// <remarks>
 /// The arrows move between the stars without rating, unlike the web's, where each arrow sets the rating: a remote crosses
@@ -24,35 +28,33 @@ public sealed partial class StarRating : UserControl
 {
     public static readonly DependencyProperty ValueProperty =
         DependencyProperty.Register(nameof(Value), typeof(int), typeof(StarRating),
-            new PropertyMetadata(0, (sender, _) => ((StarRating)sender).EndPreview()));
+            new PropertyMetadata(0, (sender, _) => ((StarRating)sender).OnValueChanged()));
 
     public static readonly DependencyProperty RateCommandProperty =
         DependencyProperty.Register(nameof(RateCommand), typeof(ICommand), typeof(StarRating), new PropertyMetadata(null));
 
-    // Segoe Fluent Icons: FavoriteStar, FavoriteStarFill.
-    private const string EmptyGlyph = "";
-    private const string FilledGlyph = "";
+    // How far a press moves sideways before it sets half stars rather than filling its star: the web's DRAG_THRESHOLD_PX.
+    private const double DragThreshold = 6;
 
     private readonly List<RatingStar> _stars = [];
-    private readonly Brush _filledBrush;
-    private readonly Brush _emptyBrush;
 
-    // The star under the pointer and the star the keyboard moved to, 0 for none: each previews its value.
+    // The star under the pointer and the star the keyboard moved to, 0 for none: each previews what it would set.
     private int _hovered;
     private int _focused;
+
+    // The star just clicked: it shows the rating it made, not a preview, until the pointer leaves it.
+    private int _held;
+
+    private Press? _press;
 
     public StarRating()
     {
         InitializeComponent();
         AutomationProperties.SetName(this, AppText.Get("web.item.rating.label"));
-        _filledBrush = (Brush)Resources["StarFilledBrush"];
-        _emptyBrush = (Brush)Resources["StarEmptyBrush"];
-        var style = (Style)Resources["StarButtonStyle"];
-        for (int number = RatingSet.Min; number <= RatingSet.Max; number++)
+        for (int number = 1; number <= RatingScore.StarCount; number++)
         {
-            AddStar(number, style);
+            AddStar(number);
         }
-        RegisterPropertyChangedCallback(FontSizeProperty, (_, _) => SizeStars());
         // Hidden, the stars see no pointer leave: a preview must not outlast them.
         RegisterPropertyChangedCallback(VisibilityProperty, (_, _) =>
         {
@@ -61,77 +63,165 @@ public sealed partial class StarRating : UserControl
                 EndPreview();
             }
         });
+        RegisterPropertyChangedCallback(FontSizeProperty, (_, _) => SizeStars());
         SizeStars();
         ShowStars();
     }
 
-    /// <summary>The rating's stars, 1 to 5; 0 when there is none.</summary>
+    /// <summary>The rating, 1 to 10 (7 is 3.5 stars); 0 when there is none.</summary>
     public int Value
     {
         get => (int)GetValue(ValueProperty);
         set => SetValue(ValueProperty, value);
     }
 
-    /// <summary>Runs with the number of the star clicked.</summary>
+    /// <summary>Runs with the new rating, 1 to 10, or 0 to clear it.</summary>
     public ICommand? RateCommand
     {
         get => (ICommand?)GetValue(RateCommandProperty);
         set => SetValue(RateCommandProperty, value);
     }
 
+    private int Rating => Math.Clamp(Value, 0, RatingSet.Max);
+
     protected override AutomationPeer OnCreateAutomationPeer() => new StarRatingAutomationPeer(this);
 
-    private void AddStar(int number, Style style)
+    private void AddStar(int number)
     {
-        var star = new RatingStar(number) { Style = style, Content = new FontIcon { Glyph = EmptyGlyph } };
-        AutomationProperties.SetName(star, AppText.Get("web.item.rating.stars", ("count", number)));
+        var star = new RatingStar(number, (Brush)Resources["StarEmptyBrush"], (Brush)Resources["StarFilledBrush"])
+        {
+            Style = (Style)Resources["StarButtonStyle"],
+        };
         // "3 of 5".
         AutomationProperties.SetPositionInSet(star, number);
-        AutomationProperties.SetSizeOfSet(star, RatingSet.Max);
-        star.Click += OnStarClick;
-        // Also when the button marked them handled itself.
-        star.AddHandler(PointerEnteredEvent, new PointerEventHandler((_, _) => Hover(number)), handledEventsToo: true);
-        star.AddHandler(PointerExitedEvent, new PointerEventHandler((_, _) => Unhover(number)), handledEventsToo: true);
-        star.AddHandler(PointerCanceledEvent, new PointerEventHandler((_, _) => Unhover(number)), handledEventsToo: true);
+        AutomationProperties.SetSizeOfSet(star, RatingScore.StarCount);
+        star.Click += OnStarPressed;
         star.GotFocus += (_, _) => Focused(star);
         star.LostFocus += (_, _) => Unfocused(number);
         Stars.Children.Add(star);
         _stars.Add(star);
     }
 
-    private void OnStarClick(object sender, RoutedEventArgs e)
+    // OK, Space or a screen reader: the pointer never clicks a star (RatingStar.OnPointerPressed).
+    private void OnStarPressed(object sender, RoutedEventArgs e)
     {
-        if (sender is not RatingStar star)
+        if (sender is RatingStar star)
         {
-            return;
+            Rate(RatingScore.Pressed(star.Number, Rating));
         }
-        // The rating the click made shows, not a preview: until the pointer or the keyboard moves to another star.
-        if (RateCommand is { } command && command.CanExecute(star.Number))
-        {
-            command.Execute(star.Number);
-        }
-        EndPreview();
     }
 
-    // A new rating, or stars hidden: no preview survives it.
-    private void EndPreview()
+    // The new rating shows, not a preview, until the pointer or the keyboard moves to another star.
+    private void Rate(int score)
     {
+        if (RateCommand is { } command && command.CanExecute(score))
+        {
+            command.Execute(score);
+        }
+        _focused = 0;
+        _hovered = 0;
+        ShowStars();
+    }
+
+    private void OnValueChanged()
+    {
+        // A new rating ends the preview, but not a drag that goes on.
         _hovered = 0;
         _focused = 0;
         ShowStars();
     }
 
-    private void Hover(int number)
+    private void EndPreview()
     {
-        _hovered = number;
+        _press = null;
+        _held = 0;
+        _hovered = 0;
+        _focused = 0;
         ShowStars();
     }
 
-    private void Unhover(int number)
+    private void OnBarPointerPressed(object sender, PointerRoutedEventArgs e)
     {
-        if (_hovered == number)
+        var point = e.GetCurrentPoint(Stars);
+        if (_press is not null || !point.Properties.IsLeftButtonPressed || !Bar.CapturePointer(e.Pointer))
         {
-            _hovered = 0;
+            return;
+        }
+        double x = point.Position.X;
+        int star = RatingScore.StarOf(ScoreAt(x));
+        _stars[star - 1].Focus(FocusState.Pointer);
+        _press = new Press(e.Pointer.PointerId, x, star, RatingScore.OfStar(star));
+        e.Handled = true;
+        ShowStars();
+    }
+
+    private void OnBarPointerMoved(object sender, PointerRoutedEventArgs e)
+    {
+        double x = e.GetCurrentPoint(Stars).Position.X;
+        if (_press is not { } press)
+        {
+            // A finger has nothing to hover with.
+            if (e.Pointer.PointerDeviceType != PointerDeviceType.Touch)
+            {
+                Hover(StarUnder(x));
+            }
+            return;
+        }
+        if (press.PointerId != e.Pointer.PointerId)
+        {
+            return;
+        }
+        if (press.IsDrag || Math.Abs(x - press.StartX) >= DragThreshold)
+        {
+            _press = press with { IsDrag = true, Score = ScoreAt(x) };
+            ShowStars();
+        }
+        e.Handled = true;
+    }
+
+    private void OnBarPointerReleased(object sender, PointerRoutedEventArgs e)
+    {
+        if (_press is not { } press || press.PointerId != e.Pointer.PointerId)
+        {
+            return;
+        }
+        double x = e.GetCurrentPoint(Stars).Position.X;
+        // Cleared first: releasing the capture raises PointerCaptureLost, which drops a press.
+        _press = null;
+        Bar.ReleasePointerCapture(e.Pointer);
+        e.Handled = true;
+        _held = StarUnder(x);
+        Rate(press.IsDrag ? ScoreAt(x) : RatingScore.Clicked(press.Star, Rating));
+    }
+
+    private void OnBarPointerLost(object sender, PointerRoutedEventArgs e)
+    {
+        if (_press?.PointerId == e.Pointer.PointerId)
+        {
+            _press = null;
+            ShowStars();
+        }
+    }
+
+    private void OnBarPointerExited(object sender, PointerRoutedEventArgs e)
+    {
+        if (_press is null)
+        {
+            _held = 0;
+            Hover(0);
+        }
+    }
+
+    private void Hover(int star)
+    {
+        if (star != _held)
+        {
+            _held = 0;
+        }
+        int hovered = star == _held ? 0 : star;
+        if (_hovered != hovered)
+        {
+            _hovered = hovered;
             ShowStars();
         }
     }
@@ -160,14 +250,14 @@ public sealed partial class StarRating : UserControl
         {
             return;
         }
-        var target = _stars[Math.Clamp(Value, RatingSet.Min, RatingSet.Max) - 1];
+        var target = _stars[Math.Max(RatingScore.StarOf(Rating), 1) - 1];
         if (!ReferenceEquals(target, args.NewFocusedElement))
         {
             args.TrySetNewFocusedElement(target);
         }
     }
 
-    // A held OK (Enter, Space, a gamepad's A) rates once: its repeats would set and clear the rating in turn.
+    // A held OK (Enter, Space, a gamepad's A) rates once: its repeats would run through whole, half and no star.
     private void OnStarsPreviewKeyDown(object sender, KeyRoutedEventArgs e)
     {
         if (e.Key is (VirtualKey.Enter or VirtualKey.Space or VirtualKey.GamepadA) && e.KeyStatus.WasKeyDown)
@@ -176,32 +266,50 @@ public sealed partial class StarRating : UserControl
         }
     }
 
+    // The stars sit side by side without gaps, each its icon and an even margin around it.
+    private double StarWidth => Stars.ActualWidth / RatingScore.StarCount;
+
+    private int ScoreAt(double x) => StarWidth > 0 ? RatingScore.Dragged(x / StarWidth) : RatingSet.Min;
+
+    // The star at x, 0 beside them.
+    private int StarUnder(double x) => x >= 0 && x < Stars.ActualWidth ? RatingScore.StarOf(ScoreAt(x)) : 0;
+
     private void SizeStars()
     {
         foreach (var star in _stars)
         {
-            if (star.Content is FontIcon icon)
-            {
-                icon.FontSize = FontSize;
-            }
+            star.SetSize(FontSize);
         }
     }
 
     private void ShowStars()
     {
-        int rating = Math.Clamp(Value, 0, RatingSet.Max);
-        int shown = _hovered > 0 ? _hovered : _focused > 0 ? _focused : rating;
+        int rating = Rating;
+        // A press shows what its release sets. A star the keyboard is on previews its whole star, the rating's own star the
+        // rating.
+        int shown = _press is { } press ? press.Score
+            : _hovered > 0 ? RatingScore.OfStar(_hovered)
+            : _focused > 0 && _focused != RatingScore.StarOf(rating) ? RatingScore.OfStar(_focused)
+            : rating;
+        // The pointer on the star that is set: a click clears the rating.
+        bool isRemoving = _press is null && _hovered > 0 && RatingScore.Clicked(_hovered, rating) == 0;
         foreach (var star in _stars)
         {
-            bool filled = star.Number <= shown;
-            if (star.Content is FontIcon icon)
+            star.Show(RatingScore.Fill(star.Number, shown), isRemoving);
+            bool isRating = star.Number == RatingScore.StarOf(rating);
+            star.SetName(AppText.Get("web.item.rating.stars", "count", RatingScore.Stars(isRating ? rating : RatingScore.OfStar(star.Number))));
+            star.SetSelected(isRating);
+            // The web's title on the star that is set.
+            string? tip = RatingScore.OfStar(star.Number) == rating ? AppText.Get("web.item.rating.remove") : null;
+            if (!Equals(ToolTipService.GetToolTip(star), tip))
             {
-                icon.Glyph = filled ? FilledGlyph : EmptyGlyph;
-                icon.Foreground = filled ? _filledBrush : _emptyBrush;
+                ToolTipService.SetToolTip(star, tip);
             }
-            star.SetSelected(star.Number == rating);
         }
     }
+
+    // A press on its way: the pointer, where it began and on which star, and the rating its release sets.
+    private sealed record Press(uint PointerId, double StartX, int Star, int Score, bool IsDrag = false);
 
     private sealed partial class StarRatingAutomationPeer(StarRating owner) : FrameworkElementAutomationPeer(owner)
     {
