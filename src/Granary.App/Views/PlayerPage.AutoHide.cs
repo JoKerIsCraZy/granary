@@ -30,10 +30,8 @@ public sealed partial class PlayerPage
     // one is laid where the picture is by then (KeepShield).
     private static readonly TimeSpan CursorLookInterval = TimeSpan.FromMilliseconds(250);
 
-    private const float ChromeSlide = 8;
-
-    // Between the skip pill and the seek bar's row, while the controls show.
-    private const double SkipPromptGap = 12;
+    // Between the skip pill and the dock, while the controls show.
+    private const double SkipPromptGap = 8;
 
     private DispatcherQueueTimer _hideTimer = null!;
     private DispatcherQueueTimer _cursorTimer = null!;
@@ -67,7 +65,7 @@ public sealed partial class PlayerPage
         SizeChanged += (_, _) =>
         {
             LiftSubtitles();
-            SizeNextUpStill();
+            ArrangeNextUp();
             KeepShield();
         };
         _hideTimer = DispatcherQueue.CreateTimer();
@@ -226,8 +224,6 @@ public sealed partial class PlayerPage
         TopChrome.Opacity = BottomChrome.Opacity = MiniChrome.Opacity = visible ? 1 : 0;
         TopChrome.IsHitTestVisible = BottomChrome.IsHitTestVisible = MiniChrome.IsHitTestVisible = visible;
         ShowPartyPanel(visible);
-        TopChrome.Translation = visible ? Vector3.Zero : new Vector3(0, -ChromeSlide, 0);
-        BottomChrome.Translation = visible ? Vector3.Zero : new Vector3(0, ChromeSlide, 0);
         ShowCornerButton();
         LiftSubtitles();
         PlaceSkipPrompt();
@@ -262,7 +258,7 @@ public sealed partial class PlayerPage
         CornerFullScreenButton.IsHitTestVisible = shown;
     }
 
-    // The skip pill sits 28 px off the corner, and above the bar while it shows; the plan change's mark with it.
+    // The skip pill sits in the corner, and above the bar while it shows; the plan change's mark with it.
     private void PlaceSkipPrompt()
     {
         double above = _areControlsVisible && BottomBar.ActualHeight > 0 ? BottomBar.ActualHeight + SkipPromptGap - SkipPrompt.Margin.Bottom : 0;

@@ -59,6 +59,7 @@ public sealed partial class MediaCardView : UserControl
     private readonly MediaCardActions _actions = App.Services.GetRequiredService<MediaCardActions>();
     private readonly CardDownloads _downloads = App.Services.GetRequiredService<CardDownloads>();
     private readonly CardOverlaySettings _overlays = App.Services.GetRequiredService<CardOverlaySettings>();
+    private readonly UnstartedCountSetting _unstarted = App.Services.GetRequiredService<UnstartedCountSetting>();
 
     // Cancelled when the container is recycled for another card, so the old card's artwork stays out.
     private CancellationTokenSource? _artwork;
@@ -1088,6 +1089,7 @@ public sealed partial class MediaCardView : UserControl
     {
         _actions.Changed += OnStateChanged;
         _overlays.PropertyChanged += OnOverlaysChanged;
+        _unstarted.PropertyChanged += OnUnstartedCountsChanged;
         TextSettings.TextScaleFactorChanged += OnTextScaleChanged;
         ShowBadges(Card);
         ForgetHost();
@@ -1114,6 +1116,7 @@ public sealed partial class MediaCardView : UserControl
         SetHovered(false);
         _actions.Changed -= OnStateChanged;
         _overlays.PropertyChanged -= OnOverlaysChanged;
+        _unstarted.PropertyChanged -= OnUnstartedCountsChanged;
         TextSettings.TextScaleFactorChanged -= OnTextScaleChanged;
         ForgetHost();
         _loaded = false;

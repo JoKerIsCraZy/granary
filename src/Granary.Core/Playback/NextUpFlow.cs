@@ -83,6 +83,9 @@ public sealed class NextUpFlow
     /// <summary>What the countdown at the end has left; null for none.</summary>
     public int? Seconds { get; private set; }
 
+    /// <summary>The screen shows before the end, and the next episode will start by itself after it.</summary>
+    public bool WillCountDown => IsShown && !_ended && Next is not null && CanCountDown;
+
     /// <summary>The countdown at the end runs.</summary>
     public bool IsCountingDown => _countdownEnds is not null;
 

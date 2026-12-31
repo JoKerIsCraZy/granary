@@ -67,8 +67,10 @@ skips), `SiloPlayerIconButtonStyle` (bare icon: mute, full screen) and `SiloPlay
   emerald circle (`#10B981`, white 35 % edge) with a black check (white on that green is under 3:1), and a series or
   season that is started but not finished the episodes left in its place (`user_state.watched_count` and
   `unplayed_count`, a season's from its rollup: a pill, black 65 % with a white 20 % edge, the number Bold;
-  read as "4 episodes left"); one not begun has neither, so a library of new shows is not covered in numbers. It is no
-  setting and shows whether or not badges are on; a wide card (Continue Watching, Next Up) and an episode's still have
+  read as "4 episodes left"); one not begun has neither, so a library of new shows is not covered in numbers, unless the
+  profile turned on "Episode counts on unstarted shows" (Settings → Navigation & Cards → Badges;
+  `ui.card_unstarted_episode_counts`), which shows all its episodes in the same pill. The status shows whether or not
+  badges are on; a wide card (Continue Watching, Next Up) and an episode's still have
   the mark alone, never a count. Its sizes follow the artwork within bounds (`WatchStatusLook`), whatever the badges'
   scale: the mark 16–20 px on a poster (11 % of its width) and 18–24 px on a wide card (12.5 % of its height), the check
   70 % of it; the pill 20–24 px high (14 % of the width) with 11–13 px digits (8.5 %); 5–9 px from the edges (4.5 % of the
@@ -84,8 +86,7 @@ skips), `SiloPlayerIconButtonStyle` (bare icon: mute, full screen) and `SiloPlay
   as the web's `ContinueWatchingCard`: a pill 6 px after the text, 10 px semibold capitals in the accent on the accent at
   20 %, edged with it at 40 % (`MediaCard.CaptionBadge`). On a Next Up card it takes the place of "Next Episode" (the web's text). It is
   one of the caption's details, so the title-only and no-caption choices hide it with the time left. Poster cards never
-  show it, as the web's `SectionItemCard` and catalog pages; the player's On Deck shows Continue Watching's own cards, so
-  it says it there too. The badges are
+  show it, as the web's `SectionItemCard` and catalog pages, nor does the player's On Deck, which has cards of its own. The badges are
   the web's CardOverlays (`Granary.Core.Overlays`): which ones, their place, colour, icon, images and style come from the
   profile's `ui.card_overlays` (or the server's defaults), at most three a corner and four a side (`CardBadges`), laid out by
   `CardBadgeLayer` and drawn by `CardBadgeViews` in the seven styles (Minimal, Classic, Vibrant, Pill, Square, Plate, Edge
@@ -480,7 +481,7 @@ View models build `MediaCard`s with the texts already worded; the controls only 
   Notify when downloads finish turns both off.
 - Sideways rows (`MediaRow`, `BrandRow`, the detail pages' `DetailShelf`) reach the window's right edge as the web's
   carousels do: the track takes the page's 48 px right gutter and keeps it inside, so the next card shows in the gutter
-  rather than stopping at an invisible wall (`RowBleed`; the player's On Deck row has a 32 px gutter). On the left a row
+  rather than stopping at an invisible wall (`RowBleed`; the player's On Deck stays within its column). On the left a row
   ends at the page's gutter, no cut-off card beside the sidebar, and the arrows page by as many whole cards as show, so a
   card starts right on the gutter after each click.
 - A library (`LibraryPage`) opens on the view it was last left on, Recommended, Library or Collections, as the web's
@@ -1745,12 +1746,12 @@ entry is chosen, and a controller's bumpers, which go from the chosen entry, do 
   its name and, in 12 px muted, a note (Volume "Mute and the volume slider.", Sleep timer "Hiding it ends a timer that's
   running.", Audio tracks "Shows when a title has audio tracks.", Subtitles "Shows for titles from your Silo server.",
   Chapters "Shows when a title has chapters.", Playback settings "Speed, audio delay, version and quality.", Edit markers
-  "Shows when your account may edit markers.", Full screen "F11 still switches full screen."; Playback info, Mini view
-  and Fill screen have none), Move up
+  "In the player's More menu. Shows when your account may edit markers.", Fill screen, Playback info and Mini view "In the
+  player's More menu.", Full screen "F11 still switches full screen."), Move up
   and Move down as 32 px ghost buttons (off at the ends, where they still take the keyboard, so a remote's Up and Down go
   along each column), and the switch. Today's bar, the default: Volume, Sleep timer,
-  Audio tracks, Subtitles, Chapters, Playback settings, Edit markers, Playback info, Mini view, Fill screen, Full screen,
-  all shown. A move shows at once, while it is saved, so a held key or a remote's quick presses all count; it keeps the
+  Audio tracks, Subtitles, Chapters, Playback settings, Fill screen, Playback info, Edit markers, Mini view, Full screen,
+  all shown. The bar's order and More's are both this one; More stands where the first of its own buttons does. A move shows at once, while it is saved, so a held key or a remote's quick presses all count; it keeps the
   keyboard on its row, on the button pressed or, once the row is at the end, on the other one, so a remote can go on;
   after Reset it goes to the first row's switch. Without a profile acting a switch goes back.
   An open player, the minimized one too, follows each change at once, and a hidden button is off, keys included (see
@@ -1891,8 +1892,11 @@ entry is chosen, and a controller's bumpers, which go from the chosen entry, do 
   server shows the web's panel instead of the buttons ("Couldn't load your poster settings", "Your server needs an
   update"), and a value of this PC's own its notice with "Use synced desktop settings". Then Badges,
   with Reset beside the title while the profile has its own (asks first: "Reset badges?"). "Show badges on posters";
-  while on, Style as 112 px tiles, in more rows where one is too narrow, each with its "4K" on a dark slate (the chosen
-  one outlined and tinted in the accent; Plate and Edge band only on a server that takes them), then the categories as a flat accordion (Media Info, Ratings & Certifications, Content Metadata, Status &
+  under it "Episode counts on unstarted shows", which stays while badges are off: without its switch until the profile's
+  choice is read, "Couldn't load this setting. Refresh the page to try again." when it cannot be, and no row on a server
+  from before the setting; while badges are on, Style as 112 px tiles, in more rows where one is too narrow, each with its "4K" on
+  a dark slate (the chosen one outlined and tinted in the accent; Plate and Edge band only on a server that takes them), then
+  the categories as a flat accordion (Media Info, Ratings & Certifications, Content Metadata, Status &
   Awards), each header saying "None on" or "2 of 5 on" with a chevron, its rows flush with it between hairlines: name,
   description, a muted italic hint (hidden by a combined badge, or, for Show Status, data still to
   come), Adjust while on, and the switch. Adjust opens a popover (`SiloSettingsPopoverStyle`): Position, the place on an
@@ -2514,7 +2518,7 @@ for the window that the app, the player and a trailer share; `AppWindow`'s full-
   Back) keeps it too. Over the full player the title bar's buttons are away; in full screen the corner shows Exit full
   screen alone, fading with the player's controls and staying on the Playing Next screen, and the window's Close is left
   out: the player's own ✕ Exit sits right under it, and two crosses, one quitting Granary and one only leaving the
-  player, would be mistaken for each other. The player's top bar, and the Playing Next screen's Close and small video,
+  player, would be mistaken for each other. The player's top bar, and the Playing Next screen's Close and, in a narrow window, its video,
   keep the place below the 32 px strip in full screen too. The mini view (P) from full screen goes back to full screen, from a window back to that window.
 - **The next title** (Granary's own; Silo's web ends full screen with its player): a title that opens the player (Play,
   Resume, a card's play, Continue Watching, a Watch Party, `--play` and `--play-item`) opens it in full screen when the
@@ -2559,9 +2563,9 @@ the previous page. An unsupported, encrypted or damaged file offers a retry and 
 
 - **Words**: the web player's, by its keys, so they come in the language on screen: the buttons and their menus, the
   subtitle menu with its timing and sync notices, Add Subtitles, AI subtitles, Subtitle appearance, the marker editor, the playback
-  info, the skip pills, the Up Next card and the Playing Next screen, the sleep timer, the Watch Party panel, the
+  info, the skip pills, the Playing Next screen, the sleep timer, the Watch Party panel, the
   server's notices and the minimized bar ("Return to player", "Stop playback", as the web's player bar). A heading the
-  web writes in mixed case and shows in capitals is put in capitals by the language's rules ("AUDIO", "UP NEXT IN 34S").
+  web writes in mixed case and shows in capitals is put in capitals by the language's rules ("SOURCE FILE", "WATCH PARTY").
   Granary's own, under keys of its own in all its languages: what only Granary has (Mini view, the audio delay, End of
   episode and End of movie, the still watching prompt, "Ends 22:41", mpv's decoding in the playback info, a time spoken
   with hours), every tooltip that names a key ("Exit (Esc)", "Subtitles (C)", "Back 10 seconds (Left arrow)"), Full
@@ -2590,15 +2594,15 @@ the previous page. An unsupported, encrypted or damaged file offers a retry and 
   audio track that plays. A file that will not play shows the failed screen with Granary's own "This download can't be played. Try
   again, or delete it and download it again." and Retry: the words name what the button beside them does.
 - **Notices** (the web's PlaybackNoticeOverlay): a message from the server or an administrator (the control lane,
-  api-contract 12.1) shows below the top bar, centred, at most 576 px wide: 16 px corners over dark glass, sky blue
-  (`#0EA5E9` at 15 %, its edge `#38BDF8` at 50 %) or amber while the server restarts or shuts down, the title 14 px
-  semibold and the message 14 px white at 85 %, over black where the web blurs the picture (`PlaybackNoticeView`). It goes
+  api-contract 12.1) shows below the top bar, centred, at most 576 px wide: a card like the player's panels (radius 16, a
+  hairline) with a 4 px rule along its leading edge, sky blue or amber while the server restarts or shuts down, the title
+  14 px semibold and the message 14 px grey (`PlaybackNoticeView`). It goes
   after eight seconds, a newer one in its place. The same card says "Starting {title}" and "From {phone}" for four
   seconds when Silo's phone app started the title (see Phone remote). Minimized, the window shows it above the bar at the bar's left edge, 12 px
   up, where the web keeps it until the player opens again (Granary's bar still plays the picture); the mini view keeps it. An administrator's stop or terminate ends playback with their
   words on the failed screen ("An administrator ended this playback session."). A session the server ended because it
   stayed paused too long ends playback the same way, with the web's "Playback stopped because it was paused for too long."
-- **Minimized** (the web's Minimize player, a 44 px glass disc with a chevron, top left; Exit is top right): the player becomes the bar
+- **Minimized** (the web's Minimize player, a 44 px glass disc with a chevron, top left beside Exit): the player becomes the bar
   at the bottom of the page, beside the sidebar, which goes on down to the window's edge; the page ends above the bar
   and the viewer browses on. Settings and Admin keep their own sidebar down to the window's edge too (`IDockSpace`):
   only their page ends above the bar. Unlike the web's bar, the picture plays on in it: a 160 by 90 box at its left, a click on
@@ -2606,48 +2610,75 @@ the previous page. An unsupported, encrypted or damaged file offers a retry and 
   and shows a chevron up). Then the title, the episode line and the times, with the full player's end clock after them
   ("0:23:07 / 2:29:27 · Ends 22:41", 12 px, muted, not upper case: a bar too narrow for both leaves the end clock out
   rather than cut the times, and brings it back only with 12 px to spare, so it does not blink as the times gain a
-  digit, `FittingRow` and `RowFit`; screen readers hear both from the times, "…, ends at 22:41"); previous episode, skip back, play/pause, skip forward and next episode; on the right mute and Stop playback (✕, as the web bar's). Along its top edge, right of the picture, the full player's seek bar (`DockSeekBar`): thin, thicker under
-  the pointer with its thumb and the bubble with the picture, time and chapter above the bar; a click or drag seeks. The bar keeps its controls and the pointer, and leaves the keyboard to the page.
+  digit, `FittingRow` and `RowFit`; screen readers hear both from the times, "…, ends at 22:41"); previous episode, skip back, play/pause, skip forward and next episode; on the right mute and Stop playback (✕, as the web bar's). Along its top edge, right of the picture, the full player's seek bar (`DockSeekBar`): thicker under
+  the pointer, with the bubble with the picture, time and chapter above the bar; a click or drag seeks. The bar keeps its controls and the pointer, and leaves the keyboard to the page.
   Minimizing keeps full screen, ends the mini view and closes the menus; a failure brings the full player back to
   say it. The rail of a title's page opens over the page: the bar's left edge moves aside with it (250 ms, easing
   out), so the pane is reached and the picture plays on beside it, and comes back as the rail closes. A new title replaces the one in the bar; Back and other pages work on the page under it; where the full player
   would leave at a title's end, the bar closes (`INavigationService.LeavePlayer`).
-- **Layout**: black, the video filling the page. Over a soft scrim at the top the Minimize disc on the left and the
-  "✕ Exit" pill on the right. Bottom bar
-  over a stronger scrim: the `SeekBar` across the width; below it on the left the title and the upper-case
-  line "S1 · E1 — EPISODE · 31:55 / 48:41" (a movie shows its year), whose end time a click turns into the
-  time left ("31:55 / -16:46") and back; the minimized bar shows the same choice but is not clicked to change it.
-  Granary's own: the web forgets the choice, this PC
-  keeps it for the next player and after a restart (`time_left` in `playback-device.json`; the click is its only
-  setting). After the times "· ENDS 22:41", in the line's muted upper case, also Granary's own as none of Silo's
-  clients has it: the clock time the title ends at the speed it plays, rounded to the minute, as the format locale
-  writes a time (12 or 24 hours as Windows writes it, unless a language of another was chosen). It moves later while paused or waiting, and with a seek or another speed;
-  it is not there without a known length (a stream without one included), for an end a day or more away, as it would
-  not say which day, or once nothing is left to play: at the end, also while the player holds at the end of the file
-  before the title is over, as it would only say the time it is now. Screen readers hear "Ends at 22:41". With more
-  than one chapter, the chapter that plays sits between the episode and the times ("S1 · E1 — EPISODE · THE MARKET ·
-  31:55 / 48:41 · ENDS 22:41"), as the web's `TitleBlock` puts `chapterTitle` after the episode with its times line
-  after that: the one whose start to end holds the position (`findActiveChapterIndex`), so nothing before the first, in
-  a gap or for an untitled one; it changes as playback or a seek crosses into another chapter. At most 260 px, cut with an
-  ellipsis; a narrow line cuts the chapter first, leaves it out below 48 px, and only then cuts the episode, never the
-  times or the end clock (`PlayerMetaRow` on Core's `MetaLineFit`); screen readers hear its title as written, and hovering the line shows
-  episode, chapter and end clock whole, dot separated, as the web's tooltip. In the middle skip back, the white play/pause disc and skip forward (glass discs showing the
-  profile's intervals), for an episode with a previous or next one flanked by previous and next episode discs (both
-  slots kept while one has an episode, so Play stays in the middle; a movie has none); on the right mute, the volume
-  slider, the sleep timer, audio, subtitles, chapters, settings, edit markers, playback info, mini view, fill screen and
-  full screen, as Settings → Playback → Player buttons shows and orders them (a hidden one is gone, and the buttons after
-  it close up). While Silo's phone app controls this PC, a phone icon leads them, "Remote control active", with a menu
-  of one item, Disconnect remote (see Phone remote); it is none of the buttons Settings orders. By default audio and subtitles stand side by side, where the web puts chapters between them, as the two
-  track choices belong together, and a profile can reorder them there; audio
-  shows the web's icon, lucide's AudioLines, drawn as a PathIcon. A utility
-  button that is on (sleep timer, playback info, fill screen, subtitles) turns white with the web's amber dot under it. As the
-  web's `1fr auto 1fr` row, the right column is never narrower than its buttons: in a narrow window the transport
-  moves left rather than the buttons being cut off. Previous and next start that episode from where the
+- **Layout** (the web's `PlayerControls`; `PlayerHudLayout`, `Themes/SiloHud.xaml`): black, the video filling the page.
+  Top left the Minimize disc and "✕ Exit" beside it, glass (near-black at 62 %), 44 px high, 40 px down, below the title bar's
+  strip (the web has no such strip and starts 24 px down). At the bottom the dock, 32 px from the sides and the bottom: the
+  `SeekBar` across the width, and under it one row with the title on the left, the transport in the middle and the buttons
+  on the right. Behind both a scrim: the top 18 % of the player and at least 128 px, the bottom 46 % and at least 272 px.
+  Scrims take no clicks: the picture above the dock plays and pauses.
+  - The colours are the web's: warm white (`SiloHudPaperBrush`) for text and icons, grey (`SiloHudAshBrush`) for what is
+    secondary, near-black panels (93 %) with a 1 px hairline (white 12 %). The accent (`SiloHudLampBrush`, the server's
+    accent made light enough to read on them, `AccentPalette`) marks what has played, what is chosen and the focus. The web blurs
+    the picture behind glass and panels; here the picture is a surface of its own, which the page cannot blur.
+  - The icons are lucide's, as on the web (`HudIcons`), 22 px in the row, 26 px for Play and the episodes, 28 px for the skips.
+  - The title (18 px semibold), under it "S1 · E1 — Episode · The market" (13 px, grey, as written; a movie shows its year),
+    and under that "31:55 / 48:41 · Ends 22:41". A click turns the end time into the time left ("31:55 / -16:46") and
+    back; the minimized bar shows the same choice but is not clicked to change it. Granary's own: the web forgets the choice,
+    this PC keeps it for the next player and after a restart (`time_left` in `playback-device.json`; the click is its only
+    setting).
+  - "Ends 22:41" is Granary's own, as none of Silo's clients has it: the clock time the title ends at the speed it plays,
+    rounded to the minute, as the format locale writes a time (12 or 24 hours as Windows writes it, unless a language of
+    another was chosen). It moves later while paused or waiting, and with a seek or another speed; it is not there without a
+    known length (a stream without one included), for an end a day or more away, as it would not say which day, or once
+    nothing is left to play: at the end, also while the player holds at the end of the file before the title is over, as it
+    would only say the time it is now. Screen readers hear "Ends at 22:41".
+  - With more than one chapter, the chapter that plays follows the episode, as in the web's `TitleBlock`: the one whose
+    start to end holds the position (`findActiveChapterIndex`), so nothing before the first, in a gap or for an untitled
+    one; it changes as playback or a seek crosses into another chapter. At most 260 px, cut with an ellipsis; a narrow line
+    cuts the chapter first, leaves it out below 48 px, and only then cuts the episode, never the end clock behind it
+    (`PlayerMetaRow` on Core's `MetaLineFit`); screen readers hear its title as written, and hovering the line shows
+    episode, chapter and end clock whole, dot separated, as the web's tooltip.
+  - The transport: skip back and skip forward (48 px glass discs, the profile's seconds inside a curved arrow) either side of
+    Play/Pause (a 60 px white disc, its icon dark), for an episode with a previous or next one flanked by previous and next
+    episode discs (both slots kept while one has an episode, so Play stays in the middle; a movie has none).
+  - The buttons at the right (`PlayerRail`): bare 44 px icons, a white 10 % disc under the pointer and while their menu is
+    open, in three groups with a hairline between them: the volume; the sleep timer, audio, subtitles and chapters; the
+    settings, More and full screen. While Silo's phone app controls this PC, a phone icon leads them, "Remote control active",
+    with a menu of one item, Disconnect remote (see Phone remote). Settings → Playback → Player buttons shows and orders
+    them (a hidden one is gone, and those after it close up). An order can part a group: a hairline then stands wherever one
+    group ends and another begins. By default audio and subtitles stand side by side, where the web puts chapters between
+    them, as the two track choices belong together.
+  - The row (`PlayerDockRow`) keeps the transport in the middle while there is room. The buttons never lose any: in a
+    narrower player the title gives way first, then the transport moves left.
+  - Its shape follows the player's width, in the web's steps (`PlayerHudLayout`). From 1536 px audio, subtitles and chapters
+    say what is on beside their icon ("English 5.1", "Off", "Chapters"); from 1280 px the volume has its slider beside Mute
+    (72 px, 96 px from 1600 px) and the gear names the quality. Below 1024 px is the compact layout: the times stand beside
+    the seek bar ("31:55" and "-16:46", 13 px semibold), the title is 20 px with the end clock behind the episode, and
+    the volume, the sleep timer, audio and chapters are entries of More. Below 768 px the transport stands in the middle of the
+    picture. Below 640 px the sides are 16 px, and the seek bar is not cut at chapters.
+  - **More** (the web's `MoreMenu`): Fill screen, Playback info and Edit markers with a switch each, Mini view (the web's
+    Picture in Picture), in the order of Player buttons, and last Report an issue. Fill screen leaves the menu open, so
+    the viewer sees what it does; the others close it. In the compact layout the volume (with Mute and a slider), the sleep
+    timer, audio and chapters come first; the last three open their menu in More's place. Up and Down move past the
+    slider. Without an entry to show, the button is not there.
+  - Every menu is a panel 12 px above its button (radius 16, a 15 px semibold heading, rows of 15 px with 10 px corners that
+    lighten under the pointer), 432 px wide for audio, 384 px for subtitles, 352 px for chapters and settings, and 352 px for
+    all in the compact layout. The chosen row has a check in the accent and heavier text, and the focus when the menu opens.
+    A change of the layout's step closes an open menu.
+  Previous and next start that episode from where the
   profile left it, as the web player does for the viewer; previous stays within the season and steps over episodes
   without a readable file.
-- **Volume**: mute and the slider (0 to 100), M, Up and Down where they set the volume, and the minimized bar's Mute and
-  volume keys. Muted, the slider keeps its level and dims, and Unmute goes back to it; a volume of 0 is not a mute, and
-  a change of the volume ends a mute. As the web player keeps both for its browser, this PC keeps them (`volume` and
+- **Volume** (the web's `VolumeControl`; `PlayerPage.Volume.cs`): Mute and the slider (0 to 100), the mouse wheel over
+  them (5 a notch), M, Up and Down where they set the volume, and the minimized bar's Mute and volume keys. Without room for
+  the slider beside Mute it rises above it, on a pill of its own, under the pointer or with the focus. Muted, the slider
+  shows none and the level is kept for Unmute, and the speaker is struck through, as at a volume of 0, which is not a mute;
+  a change of the volume ends a mute, also one back to the kept level. As the web player keeps both for its browser, this PC keeps them (`volume` and
   `muted` in `playback-device.json`): every title starts with the viewer's last, the next episode, the player after a
   restart and a file played with `--play` alike. A change is kept once it settles, or at once when the player closes.
   Only the viewer's own changes are kept: a volume an administrator sends plays for that title only. A Watch Party's
@@ -2657,14 +2688,12 @@ the previous page. An unsupported, encrypted or damaged file offers a retry and 
   the rest of the title). The slider and Mute show a change at once, also before mpv has taken it, so quick Mute presses
   take turns.
 - **Sleep timer** (`SleepTimerOption`, the look and words of the web's `SleepTimerMenu`, which only its audiobook player
-  has): by default right of the volume slider, as the web's audiobook bar puts it after the volume (Player buttons can
-  move it), a 40 px pill without a background,
-  8 px each side: the moon (14 px) and "Sleep" (12 px), "Sleep 29:59" while a duration counts down (tabular figures); white
-  with the amber dot while the timer is on. Screen readers hear "Sleep timer" and, while it is on, the choice ("30 min",
-  "End of episode"), not the seconds. Its menu opens above it (black 90 %, radius 8, at least 160 px, no label): "Turn off" while the timer is on,
+  has): by default the first after the volume, as in the web's audiobook bar (Player buttons can move it): the moon,
+  and beside it "Sleep 29:59" while a duration counts down (tabular figures); in the compact layout an entry of More.
+  Screen readers hear "Sleep timer" and, while it is on, the choice ("30 min",
+  "End of episode"), not the seconds. Its menu: "Turn off" while the timer is on,
   "5 min", "15 min", "30 min", "45 min", "60 min", then "End of episode" ("End of movie" for a movie; not in a Watch Party,
-  whose room decides what plays next, nor once the title has ended); rows of 14 px, white 85 %, 16 by 8 px padded, white
-  10 % under the pointer. A pick closes the menu and replaces the one before. The menu takes its rows as it opens and keeps
+  whose room decides what plays next, nor once the title has ended). A pick closes the menu and replaces the one before. The menu takes its rows as it opens and keeps
   them while it is open, as the title page's pickers do, so a timer that runs out or a title that ends meanwhile does not
   take the focus out of it; Turn off then finds the timer off, and the end of a title that has ended does nothing. While the timer is off the menu opens with the focus on this device's
   duration (`player.sleep_timer_default_minutes`, 30 by default; one that is none of the durations, such as 90, gets a row
@@ -2683,24 +2712,24 @@ the previous page. An unsupported, encrypted or damaged file offers a retry and 
   Apple's player does; a room that takes over ends a timer set before. Tab reaches the button, and so do the arrows of a
   remote moving through the controls (Right from Mute passes the slider); OK or Enter opens the menu, Up and Down move
   through it, OK picks, Esc or the remote's Back closes it.
-  Hidden in Settings → Playback → Player buttons (Granary's own; Silo's clients always have it), the button and its dot
-  go and the buttons after it close up; the arrows go from Mute straight to the next button shown, and Tab from the
+  Hidden in Settings → Playback → Player buttons (Granary's own; Silo's clients always have it), the button
+  goes and the buttons after it close up; the arrows go from Mute straight to the next button shown, and Tab from the
   slider. A timer that runs then ends, as Turn off ends it, and a Playing Next screen it left waiting (End of episode, or
   a duration that ran out at the end) counts down again, so the next episode starts by itself as usual; the duration
   this device starts on stays. The player follows at once, also as the minimized bar, and a player opened later starts
   without the button. This PC's Sleep timer switch from before the editor (`sleep_timer_button: false` in
   `playback-device.json`) is taken over once: every profile on this PC starts with the Sleep timer hidden.
 - **Audio menu** (`AudioTrackOption`, wording in `TrackText` after the web's `AudioTrackMenu`): the button shows
-  once the file has a track and opens with two or more. Above it, 280 to 360 px wide: "AUDIO", then a row per
+  once the file has a track and opens with two or more ("Only one audio track" as its tooltip until then). A row per
   track with its name (its title, else the embedded title, else language, codec and channels, else "Track 2" by its
-  place, as the web), chips for the
-  codec family ("DD+ ATMOS", "TRUEHD", "EAC3") and channels, an outlined DEFAULT, and the language and details
-  under it. The playing row is blue with a check and has the focus when the menu opens; a pick closes it.
+  place, as the web), under it the language, codec and details on one line (12 px, grey), and DEFAULT on the file's own.
+  A pick closes it. Beside the icon, where labels show, the playing track's language and channels.
 - **Chapters menu** (`ChapterOption`, after the web's `ChaptersMenu`): shown when the playing file has chapters;
-  280 px and up, scrolling past 560 px. "CHAPTERS", then a row per chapter: its picture (80 by 48, radius 4, over the
+  seven rows of 64 px, then it scrolls. A row per chapter: its picture (88 by 50, radius 6, over the
   picture's blur, and the placeholder without either; a download's chapters show the blur, and the picture while the
-  server answers and lists the same chapter), the title (14 px; "Chapter 2" when it has none) and its start (12 px, white 45 %). The
-  chapter that plays has a faint light behind it and white text, the others are white 70 %; it has the focus when the
+  server answers and lists the same chapter), or its number where no chapter of the title has a picture; the title (14 px;
+  "Chapter 2" when it has none) and its start (12 px, grey). The chapter that plays has a 2 px edge in the accent around its
+  picture and "Now playing" after its start; it has the focus when the
   menu opens. A row seeks to the chapter's start and closes the menu.
   Ctrl+Right and Ctrl+Left jump between chapters through the same seek, as ⌘→ and ⌘← on Silo's macOS app (`ChapterJump`,
   after Apple's `seekToAdjacentChapter`; the web has no chapter keys): Right to the start of the first chapter more than a
@@ -2715,30 +2744,29 @@ the previous page. An unsupported, encrypted or damaged file offers a retry and 
   arrows for the volume while it has the focus from Tab or a click; while a remote's arrows move between the controls,
   they move on from it too.
 - **Subtitle menu** (`SubtitleTrackOption`, after the web's `SubtitleMenu`): the button is there for every server
-  title, tracks or not, since the menu also adds subtitles. Captions glyph, struck through while none shows; white
-  with the amber dot while one does. C turns the subtitle off and back on to the track that showed last (both are
-  picks, saved for the series). 220 to 420 px wide, scrolling past 560 px. "Off" first, then the tracks embedded, external, downloaded: the
-  language's name (14 px), chips on the right for the format (SRT, ASS, VTT, PGS, DVD, DVB) and the source
-  (EMBEDDED, EXTERNAL, DOWNLOADED; 10 px, white 50 % on white 10 %), and the track's own label under it (12 px,
-  white 40 %) unless it only repeats the language or the format. The chosen row has a faint light behind it,
-  white text and a check; the others are white 70 %. Under a line, DELAY with earlier and later (100 ms steps,
+  title, tracks or not, since the menu also adds subtitles. The captions icon, struck through while none shows; where labels
+  show, the language beside it, or "Off". C turns the subtitle off and back on to the track that showed last (both are
+  picks, saved for the series). "Off" first, then the tracks embedded, external, downloaded: the
+  language's name, on the right the format and the source ("SRT · Embedded", 12 px, grey), and the track's own label
+  under it unless it only repeats the language or the format. The tracks scroll by themselves past 248 px, so what is
+  below them stays in sight. Under a line, Delay with earlier and later (100 ms steps,
   up to 10 s either way; disabled while no subtitle shows), the value ("+300 ms") and Reset: subtitles move at once,
   and the profile's `player.subtitle_sync_ms` is saved once the nudges settle for 600 ms, as the web's, or at the
   stop; a value this device kept for itself is cleared, so the profile's counts, as the web does. Under a line
-  "Add Subtitles…", the AI action where available and "Appearance…" (palette glyph), white 70 %.
+  "Add Subtitles…", the AI action where available and "Appearance…", each with its icon.
   Subtitle sync (`SubtitleSyncTracker`, `SubtitleTimingPanel`, the web's `TimingControls`; api-contract 9.8), where the
-  server offers it: a stored or external track's row gets its timing as a third line (12 px, white 50 %): "Syncing… 40%",
+  server offers it: a stored or external track's row gets its timing as a third line (12 px, grey): "Syncing… 40%",
   "Synced −3.0 s", "Timing adjusted +1.0 s · 25→23.976 fps", "Already in sync", "Doesn't match this video", "Sync
-  failed". Under DELAY, for the subtitle that shows, a TIMING row with "Sync to audio" ("Syncing…" while it runs) and
-  "Reset timing" once its timing was changed (12 px, white 70 %, held while a request or a job runs); under it a running
-  job's 4 px bar (white 80 % on white 15 %) with its phase ("Listening to the audio…") and percentage, else the last
+  failed". Under Delay, for the subtitle that shows, a Timing row with "Sync to audio" ("Syncing…" while it runs) and
+  "Reset timing" once its timing was changed (held while a request or a job runs); under it a running
+  job's 4 px bar in the accent with its phase ("Listening to the audio…") and percentage, else the last
   result ("Synced to the audio: −3.0 s"; a mismatch or failure in amber), else what Sync does ("Matches the timing to
   the audio for everyone watching.", for a file next to the media "… The file itself isn't changed."). A refusal says
   "This server doesn't allow changing subtitle timing."; an error shows in red. Opening the menu reads the subtitles'
   sync again.
-- **Subtitle sync indicator** (the web's `SubtitleSyncIndicator`, `SubtitleSyncFeedback`): a 288 px card under Exit on
-  the right (radius 12, black 80 %, 1 px edge: white 15 % while running, emerald for a success, sky for a note, amber for
-  a warning), whether the controls show or not. It and the Watch Party panel stack under Exit, the card first, 8 px
+- **Subtitle sync indicator** (the web's `SubtitleSyncIndicator`, `SubtitleSyncFeedback`): a 288 px card at the
+  top right (radius 12, black 80 %, 1 px edge: white 15 % while running, emerald for a success, sky for a note, amber for
+  a warning), whether the controls show or not. It and the Watch Party panel stack there, the card first, 8 px
   apart, so neither covers the other; like the panel it is hidden in the mini view and when the player is docked as the
   bar. Screen readers hear its title, detail and percentage as one; when it goes while it had the keyboard, the player
   takes the focus back. A spinner or the tone's icon, the
@@ -2799,50 +2827,50 @@ the previous page. An unsupported, encrypted or damaged file offers a retry and 
   gets its number back. The pill and the preview follow the range that goes out while the panel is open, paused too. A
   new title starts undimmed until its own start has read the setting, so a file played without a server is never
   dimmed. The brightness is in the player only; the Language & Subtitles settings page has none yet.
-- **Edit markers** (`MarkerEditPanel`, `MarkerEditorViewModel`, the web's `MarkerEditPanel` and `useMarkerEditor`): a tag
-  button left of Playback info for an account with `marker_edit`, or an admin acting on the primary profile (or with
-  none selected), white with the amber dot while the panel is open. The panel: 352 px, bottom left above the controls
+- **Edit markers** (`MarkerEditPanel`, `MarkerEditorViewModel`, the web's `MarkerEditPanel` and `useMarkerEditor`): an
+  entry of More with a switch, for an account with `marker_edit`, or an admin acting on the primary profile (or with
+  none selected). The panel: 352 px, bottom left above the controls
   (neutral 900 at 95 %, radius 16), moved by its header and kept inside the player; "Edit markers" and "Drag the
   timeline handles, or set points to the playhead."; a row per kind (Intro, Recap, Credits / Outro, Preview) with its
-  dot (sky, violet, amber, emerald), name and range in mono ("0:03 – 0:12", "Not set"). The open row (white 6 %, a white
+  dot (blue, orange, purple, cyan, as on the seek bar), name and range in mono ("0:03 – 0:12", "Not set"). The open row (white 6 %, a white
   10 % ring; the first kind that has a range at the start) has Set start and Set end at the playhead, Reset to saved
   and Clear. At the bottom the playhead's time, Reset all (while something changed), Cancel and Save (white, a ring
-  while it saves). While it is open the controls stay, the seek bar shows the draft (every kind, brighter, 8 px, the
-  open one 10 px with a white ring) with a white 6 by 16 px handle at each end of the open kind; dragging one moves that
+  while it saves). While it is open the controls stay, the seek bar shows the draft (every kind, brighter, 10 px, the
+  open one 12 px with a white ring, the track uncut) with a white 6 by 16 px handle at each end of the open kind; dragging one moves that
   end, never past the other (0.5 s apart), with "Intro end 0:50" above it. A new part gets a minute on the other side.
   Esc closes the panel first; another title closes it.
-- **Report an issue** (the web's `WatchIssueReport.tsx` and `ReportProblemDialog.tsx`). The flag is the last row in
-  the gear menu while a movie or episode streams and the server accepts reports from this viewer. It opens the title
+- **Report an issue** (the web's `WatchIssueReport.tsx` and `ReportProblemDialog.tsx`). The flag is the last row of
+  More while a movie or episode streams and the server accepts reports from this viewer. It opens the title
   page's dialog over the picture. Playback pauses and stays paused, except in a Watch Party where the room plays on.
   The subject includes the time at opening ("Severance · S01E05 · The You You Are · at 12:34"). The playing file is
   fixed, so the dialog has no Version picker. Below Details it says "Playback details (version and timestamp) are
   included." followed by who sees the report. Only "Report issue" sends it. Cancel, Esc and Back discard a draft.
-- **Settings menu** (the web's QualityMenu): a gear pill (white 8 %) that names the quality ("Auto", "720p Medium"),
-  "…" while the plan changes, and, at a speed other than 1×, a white badge with it ("1.5×"). Below 640 px (the web's
-  `sm`) the pill leaves the quality out. Granary's own, as the web shows none: a dot 6.5 px across fills the gear's hole
-  (its inner circle, clear of the teeth) and says how the server's stream plays: green (`SiloStreamDirectBrush`,
+- **Settings menu** (the web's QualityMenu): a gear that names the quality beside it ("Auto", "720p Medium"; from 1280 px,
+  and between 960 and 1024 px, where the compact layout has the room), "…" while the plan changes, and, at a speed other than
+  1×, a badge in the accent with it ("1.5×"). Granary's own, as the web shows none: a dot 7 px across fills the gear's inner
+  circle and says how the server's stream plays: green (`SiloStreamDirectBrush`,
   Tailwind green-400) for the original video and audio, as direct play or direct stream (a new container, both
   copied), amber (`SiloStreamTranscodeBrush`, amber-400) while the server re-encodes either, also with the video copied:
   any transformation of the server's own but a Dolby Vision strip, tone mapping and ones Granary does not know included.
   It follows the stream the player loads: after a quality, version or audio switch or a restart it changes once the new
   stream plays, and a plan the player turns down before its stream loads never shows. A file played directly, and a
   title still loading (a retry too), failed or ended, show the plain gear. The button's name and tooltip add the method in the playback
-  info's words: "Playback settings, Direct Play", "…, Direct Streaming", "…, Transcode"; the name has the speed after
-  it ("Playback settings, Transcode, 1.5×"). SPEED: the value at the right, the speeds 0.5× to 3×
-  (0.25 apart up to 2×, then 2.5× and 3×) as stops on a track drawn like the seek bar, the fill from 1× to the
-  chosen speed, 0.5×, 1×, 2× and 3× named under it (`SpeedTrack`); it applies at once and is saved as this device's
-  `player.playback_speed`. AUDIO DELAY under a line (Silo's Android player has it on its Sync page), drawn as the
-  subtitle menu's DELAY: earlier and later in 50 ms steps up to 5 s either way, the value ("+150 ms", "−200 ms") and
+  info's words: "Playback settings, Direct Play", "…, Direct Streaming", "…, Transcode"; the name has the quality before
+  it and the speed after it ("Playback settings, 1080p, Transcode, 1.5×"). Speed: the value at the right, and under it a row
+  of nine equal parts from 0.5 to 3 (0.25 apart up to 2, then 2.5 and 3), the chosen one white (`SpeedTrack`; Left, Right,
+  Home and End step through it); it applies at once and is saved as this device's
+  `player.playback_speed`. Audio delay (Silo's Android player has it on its Sync page), drawn as the
+  subtitle menu's Delay: earlier and later in 50 ms steps up to 5 s either way, the value ("+150 ms", "−200 ms") and
   Reset; a server title follows it at once and it is saved as this device's `player.audio_sync_ms` (Settings → Playback
   → Sound shows the same value, and a change there shows here); a server that does not know the setting has no row, and
   its title plays with no delay, not another server's; a local file starts with the delay as far as this run knows it
   (none on a cold `--play`, which reads nothing from the server) and follows a change made in Settings, also in the
-  docked or minimized player, and a step there is only the player's. VERSION with more than one file ("2160p HEVC HDR",
-  "Playing" / "Requested" chips): a pick plays that file from where the viewer is. QUALITY when the plan offers rungs:
-  Auto ("Auto · limited after buffering" under a learned limit), then the rungs with their bitrate muted at the right
-  ("12 Mbps") and a white check on the one the plan delivers; a pick asks for a new plan. A pick of a file or quality
+  docked or minimized player, and a step there is only the player's. SOURCE FILE with more than one ("2160p HEVC HDR",
+  "Playing" / "Requested" chips): a pick plays that file from where the viewer is. STREAMING QUALITY when the plan offers rungs:
+  Auto ("Auto · limited after buffering" under a learned limit), then the rungs with their bitrate grey at the right
+  ("12 Mbps") and a check on the one the plan delivers; a pick asks for a new plan. A pick of a file or quality
   closes the menu.
-- **Playback info** (the web's PlaybackInfoOverlay): 320 px, black at 85 %, radius 8, under Exit; "Playback Info" with a
+- **Playback info** (the web's PlaybackInfoPanel): a 320 px panel, top left under Minimize and Exit; "Playback Info" with a
   close button, then PLAYER (mpv, the play method: Direct Play, Direct Streaming or Transcode, as the settings gear's dot
   has it, so a remux that converts the audio is a Transcode; the stream's protocol and type, and the file asked for when
   the server fell back to another), VIDEO INFO (the picture's area and the video in pixels, hardware or software
@@ -2851,7 +2879,7 @@ the previous page. An unsupported, encrypted or damaged file offers a retry and 
   Granary does not know may have touched a stream, its line names the codec alone) and CURRENT SOURCE FILE (container,
   size in GiB, bitrates, codec and profile, range type, colour range, the playing audio track's codec, channels and
   sample rate). It describes the stream the player loaded, as the gear's dot does: during a switch the one
-  before, until the new one loads. Labels white 60 %, values white 90 % on the right; read again every second while it
+  before, until the new one loads. Section heads 11 px bold, rows 13 px, labels grey, values white on the right; read again every second while it
   shows; it stays while the controls fade, until closed.
   Above the rows, Direct Play and Direct Streaming explain what the server sends. A transcode instead asks
   “Why is it transcoding?” and gives the reason the server reported, such as a fixed quality or subtitles it needs to
@@ -2862,7 +2890,7 @@ the previous page. An unsupported, encrypted or damaged file offers a retry and 
   them. Copy below the preview writes exactly that text to the clipboard and shows whether it succeeded. Back
   returns to the live rows. A new stream or title also leaves the preview.
 - **Watch Party panel** (the web's WatchTogetherPanel), while the room plays its title and has not ended or gone to
-  another device: 224 px, black at 80 %, a white 10 % border, radius 12, under Exit on the right, fading with the
+  another device: 256 px, black at 80 %, a white 10 % border, radius 12, at the top right, fading with the
   controls (faded, it takes no clicks and no keyboard focus). "WATCH PARTY", the connection's dot (emerald connected,
   amber connecting, red disconnected) and its word; the room code in a monospace font with "2 viewers"; who controls
   playback ("Only you control playback" or "Guests can pause & resume" for the host, "Host controls playback" or "You
@@ -2935,31 +2963,34 @@ the previous page. An unsupported, encrypted or damaged file offers a retry and 
   clients draw it (size at 1080 lines, font, colour and opacity, box, shadow or outline in the outline colour,
   bottom, lower third or top), mapped to mpv's `sub-*` options; styled ASS and image subtitles keep their own.
   While the controls show, subtitles at the bottom move up by the bar's height (`sub-pos`) and back when they fade.
-- **Seek bar**: 3 px track, the played part white as on the web, over the marked parts tinted sky (intro), violet
-  (recap), amber (credits) and emerald (preview), and a 10 px tick (white 55 %) where each chapter after the first
-  starts. Under the marked parts, what the player holds of the stream is lighter (white 30 %, rounded), one stretch
+- **Seek bar** (the web's `SeekBar`): a 6 px track (white 26 %), the played part in the accent, the marked parts tinted at
+  45 % over it: blue (intro), orange (recap), purple (credits) and cyan (preview). The track is cut with a 2 px gap where
+  each chapter starts (`SeekBarSegments`; none in the first and last half percent), but not below 640 px, nor while markers
+  are edited. The thumb always shows, 16 px and white with a dark ring, so a paused picture says where it is. What the
+  player holds of the stream is lighter (white 42 %), one stretch
   for each range mpv's cache keeps, as the web draws a video's buffered ranges: ahead of the position as the stream
   reads, and after a seek ahead the part read before too, while mpv keeps it. mpv counts a stretch once it holds a
   whole keyframe interval, so the ranges grow in those steps and a stretch left before that is dropped. They are in
   the title's time like the position, within its length, follow at most four times a second, and show only while
   the stream can be sought (none while one loads, is replaced or reconnects, nor without a known length); a local
   file has no cache and shows none. The minimized bar's seek bar shows them too.
-  Under the pointer the track grows, a thumb appears and a bubble shows the time there, above it the part it
-  lies in ("● Intro 0:03-0:12") and under it the chapter (11 px, white 50 %). With a picture the bubble is the web's
-  176 px card (neutral 95 %, white 8 % edge, a caret under it): the trickplay thumbnail of that time, or while its
+  Under the pointer the track grows to 9 px and the thumb by a tenth, a hairline marks the place, and a bubble 12 px above
+  the track shows the time there (14 px semibold), above it the part it
+  lies in ("● Intro 0:03-0:12") and under it the chapter (12 px, grey). With a picture the bubble is the web's
+  192 px card (radius 12, a caret under it): the trickplay thumbnail of that time, or while its
   sheet loads and without previews the part's or the chapter's picture, or a faint film frame on a gradient; the
   lines sit left under it. A download shows the previews kept with it, also without a connection; one made before
-  they were kept gets them at its next refresh while the server answers. The part under the pointer grows to 8 px with a white 80 % ring. It seeks on click and when a drag is released, never while dragging or when the
+  they were kept gets them at its next refresh while the server answers. The part under the pointer gets a white 80 % ring. It seeks on click and when a drag is released, never while dragging or when the
   position moves on, and keeps the target until playback has caught up, so the bar does not jump back. Keys:
   Left and Right by the skip intervals, Shift for 5 s, Home, End. On a server stream, a sequence of Left or Right
   presses moves the preview immediately and seeks once, 200 ms after the last press. The same applies to the
   gamepad's bumper jumps when chapters are unavailable. A drag replaces a pending preview and seeks on release.
   Local files, downloads, Watch Parties and explicit positions keep their existing controls. Screen readers get a
   slider whose value is the position in words.
-- **Skip pill** (the web's `IntroSkipButton`): bottom right, 28 px off the corner and above the bar while the
-  controls show; 44 px high, black at 75 % with a white 20 % edge, 14 px semibold. Every pill fills from the left
-  in white 15 % over its 10 s (Silo's apps' time; the web still has 5 s); after an automatic skip "Watch Intro" with
-  "Intro skipped" above it (12 px, white 75 %, shaded so it reads on a bright picture, and read out). "Skip Recap",
+- **Skip pill** (the web's `IntroSkipButton`): bottom right, 32 px from the side and 24 px from the bottom, and 8 px above
+  the dock while the controls show; glass, 15 px semibold with lucide's skip icon after the words. Every pill fills from the
+  left in white 20 % over its 10 s (Silo's apps' time; the web still has 5 s); after an automatic skip "Watch Intro" with
+  "Intro skipped" above it (12 px on a small round card, so it reads on any picture, and read out). "Skip Recap",
   "Skip Credits" and "Skip Preview" are timed as "Skip Intro" is, and wait while it shows. Once its 10 s ran out, a
   pill comes back, without the fill, whenever the controls show while playback is still in its part, and hides again
   with them, focus on it or not (it holds them no longer than the web's does), as the web's untimed offer (Silo's design
@@ -2973,7 +3004,7 @@ the previous page. An unsupported, encrypted or damaged file offers a retry and 
   Intro goes back only from the intro's start on; otherwise the pill just goes, so a press right after seeking away
   never skips what is not marked. From before the intro, Watch Intro lets playback reach the intro, which then plays.
   Where the profile turned on Show marker confidence or Show marker source (Settings → Playback), every pill (Watch Intro
-  too) has a line above it, and above "Intro skipped", 6 px apart, in the same 12 px white 75 %, shaded: the confidence
+  too) has a card like that above it, and above "Intro skipped", 6 px apart: the confidence
   as a whole percentage, where the marker came from, or both, "20% · Detected" (the web's `lib/markerProvenance.ts`).
   The source reads "Detected" for Silo's own detection, "Edited" for a person, and a provider by the name the web gives
   it (a plugin's by its capability, not its installation), else its own id; "Online" for an online source that names
@@ -2990,7 +3021,7 @@ the previous page. An unsupported, encrypted or damaged file offers a retry and 
   go on as on the picture: Space plays and pauses, Left and Right skip, Up brings the controls. When the prompt goes,
   focus is the picture's again (`PlayerPage.SkipPrompt.cs`).
 - **Plan change** (Granary's own; `PlayerViewModel.PlanChange`): while the stream is planned anew, Granary's mark runs
-  its loading loop in the skip pill's corner: 32 px on a 44 px disc (black 45 %), 28 px off the corner, above the bar
+  its loading loop in the skip pill's corner: 32 px on a 44 px disc (black 45 %), above the bar
   while the controls show and above the skip pill, 12 px apart, when it shows; hidden in the
   mini view and the bar. It counts what the web counts as `replanning || replacing`: a quality, another file, an audio
   or subtitle track the stream cannot switch to itself (leaving a burn-in, a subtitle the viewer added), a seek outside
@@ -3002,32 +3033,45 @@ the previous page. An unsupported, encrypted or damaged file offers a retry and 
   500 ms, in the mini view and the bar too.
 - **Next episode** (the web's PlayingNextScreen):
   - As long before the end of an episode as Show Next Up says (30 s by default; "At end" only there), whatever its credits,
-    the "Playing Next" screen takes the page: its still blurred and darkened behind,
-    "PLAYING NEXT", or "STILL WATCHING?" where the Still watching prompt holds the countdown back (11 px, wide spacing, white 40 %), the still (16:9, radius 16, up to 38 % of the page high, 400 px at most; asked of the server as wide as it can be drawn, as the web's `upNext` widths), the
-    series (18 px bold), "S1:E4 — Title", the air date and runtime, two lines of overview (left out for an episode not
-    started while the profile hides descriptions, and its still blurred while it hides images, as on cards), the Play Next Up pill in
-    the accent, and
-    once the episode has ended a 10 s ring in the accent with the seconds; "Auto-play is on" switches the profile's
-    `playback.auto_play_next`. On Deck (Continue Watching without this series) runs along the bottom; Close (Esc) top
-    right. The video plays on in a 320 px window top left (radius 16), a click on it returns to it; it fades out at
-    the end. Enter plays the next episode. With Show Next Up off there is no screen: the episode plays to its end and the
-    player goes back, as after a movie.
+    the Playing Next screen takes the page, its still blurred at 15 % behind black 60 %. `PlayingNextLayout` places it:
+    - From 1024 px on, the finishing episode stays large on the left: 48 px in, in the middle of the height, 44 % of the width
+      and 832 px at most, 16:9, radius 16, a white 10 % edge. What comes next stands to its right, 48 px after it, up to 544 px
+      wide, its texts at the left. The web's handle to size the video is not here.
+    - Below that the episode plays in a 320 px window top left, and the column, up to 820 px wide, stands in the middle with
+      its texts centred.
+    - The video says "Still playing · click to return" at its foot; a click on it returns to it. It fades out at the end.
+  - The column, top to bottom: "UP NEXT", or "STILL WATCHING?" where the Still watching prompt holds the countdown back
+    (12 px semibold, wide spacing, the lamp); the still, as wide as the column and up to 30 % of the page high, 300 px at most, cut
+    above and below beyond that ("No preview available" without one; asked of the server as wide as it can be drawn, as the
+    web's `upNext` widths); the series (24 px semibold); "S1:E4 · Title", the title left out while it is only the "Episode 4" the server
+    gives an untitled one; the air date and runtime; two lines of overview (left out for an episode not started while the profile
+    hides descriptions, and its still blurred while it hides images, as on cards).
+  - Then Play Next Up, a paper pill 56 px high with the focus on it, and beside it what happens without a click: "Starts on its
+    own when the credits end" while it will, and once the episode has ended a 40 px ring in the lamp with "Starts in 8s"
+    (10 s; screen readers hear it once, as it starts). The Auto-play switch under it is the profile's
+    `playback.auto_play_next`.
+  - On Deck (Continue Watching without this series) closes the column (`OnDeckRow`): three 16:9 cards beside each other, two
+    in a narrow window, with a 3 px bar of what was watched, the title, "S2:E6 · Title" and "30 min left"; a mouse darkens the
+    picture and shows Play on it. The arrows across from the heading page by as many cards as show and are there only when more
+    do not fit.
+  - Close (Esc), a glass disc, top right. Enter plays the next episode. With Show Next Up off there is no screen: the episode
+    plays to its end and the player goes back, as after a movie.
   - Without a next episode the screen says "You've finished {series}" with Back. A movie's end goes back outside a shuffle.
   - During **Shuffle** the same screen offers the server's next pick for movies and episodes alike, also with Show Next
     Up off. The
-    web's `ShufflePlayingNext` names the scope in a pill ("Shuffling Lupin · Season 2") above "UP NEXT AT RANDOM".
+    web's `ShufflePlayingNext` names the scope in a chip ("Shuffling Lupin · Season 2") above "UP NEXT AT RANDOM".
     A movie shows its title and backdrop. An episode shows its own series, still and code or air date with the
     profile's spoiler protection. Pick Another beside Play Next Up exchanges the pick and a new title gets the
-    full countdown. A click on the small video turns away the prompt until the end and stops auto-play
+    full countdown. A click on the video turns away the prompt until the end and stops auto-play
     for this pick. Stop shuffling under the buttons ends the shuffle and exits. With only this title left or
     nothing playable the screen says Finished and waits. A title chosen from On Deck plays normally. A pick streams
     even when this PC has its download: a download is one file and does not know the pick's other parts.
-- **States**: preparing shows Exit and a spinner, no transport. A picture that stands still puts a spinner on a dark
-  disc over it once that has lasted 500 ms, as the web delays its spinner so brief stalls do not flash it: buffering,
+- **States**: preparing shows Minimize, Exit and the web's spinner (`HudRing`: a quarter ring that turns in 0.9 s, 36 px), no
+  transport. A picture that stands still puts a larger one (56 px) on a dark disc over it once that has lasted 500 ms, as the web delays its spinner so brief stalls do not flash it: buffering,
   reconnecting, and during a plan change the wait for the new stream (the web's spinner comes from the video's
-  `waiting` event, so a picture that still moves has none). It goes as soon as the picture moves. Failed shows the
-  message, Retry when it can help and Back; keyboard focus moves to them. Ended keeps the controls up.
-- **Auto-hide**: during playback the controls fade (and slide a few pixels) after 3 s without pointer
+  `waiting` event, so a picture that still moves has none). It goes as soon as the picture moves. Failed shows a
+  panel over the darkened player with the message, Retry when it can help and Back; keyboard focus moves to them. Ended keeps the controls up.
+- **Auto-hide**: during playback the controls fade after 3 s without pointer
   movement or a key, wherever the pointer rests in the full player, on them or at the edge of the screen, as on the
   web; the cursor goes with them while it is over the picture, however they hide (the wait, a remote's Back, a tap).
   They stay while paused, preparing, buffering, failed or ended, during a seek drag, while a flyout or a subtitle
@@ -3044,8 +3088,8 @@ the previous page. An unsupported, encrypted or damaged file offers a retry and 
   pointer as they hid (a notification, the volume flyout) goes once it is over the picture again: on a pointer event
   that is no move (looked at no more than every 250 ms), when the window is activated or changes, and on a look every
   250 ms while it waits.
-  A player button shows its grey highlight only while the pointer is on it; the highlight fades in and out over 0.1 s
-  with the button's own state (`SiloPlayerButtonTemplate`), also when the controls hide in between.
+  A player button shows its highlight only while the pointer is on it or its menu is open; the highlight fades in and out
+  over 0.1 s with the button's own state (`Themes/SiloHud.xaml`), also when the controls hide in between.
   Hidden controls take no clicks. The cursor goes as the page's `ProtectedCursor`, a blank one made at run time (`BlankCursor`):
   `ShowCursor` does not reach WinUI content, whose cursor WinUI's input stack sets per element.
   Moves count from where the pointer is as the cursor hides, not from where the page saw the mouse last: it does not see
@@ -3135,34 +3179,29 @@ the previous page. An unsupported, encrypted or damaged file offers a retry and 
   click on the picture and F11, the window's, still switch. Playback info hidden: its panel closes and does not
   open. Fill screen hidden: the whole picture shows again. Edit markers hidden: the marker panel does not open; one that
   is open stays, with its draft, until it is saved or closed. Sleep timer hidden: a running timer ends. Audio, Subtitles
-  and Playback settings hidden: Down never opens their menu. Hiding Playback settings hides speed, audio delay, version,
-  quality and the player's Report an issue. Granary has no key for Playback info.
+  and Playback settings hidden: Down never opens their menu. Hiding Playback settings hides speed, audio delay, version
+  and quality; Report an issue stays in More. Granary has no key for Playback info.
 
-### The web player, measured (reference for phase 3d)
+### The web player, measured
 
-Read from the server's web player (`/watch/{id}`, computed styles at 1920x889, 2026-10-25). The Apple and Android
-apps decide how the player behaves (track choice, switching, saving picks); the web decides how it looks.
+Read from the web's sources (`web/src/styles/player-hud.css` and `web/src/player/components`, silo-server `df1ec5d0`), 16 px
+to the rem. The Apple and Android apps decide how the player behaves (track choice, switching, saving picks); the web decides
+how it looks.
 
-- **Layout**: top left a 44 px "Minimize" disc and an "Exit" pill (`✕ Exit`, 84x36), both black at 60 %. The seek
-  bar spans the width above the controls, with marker ticks and the credits as a gold stretch at the end. Bottom
-  left the title (16 px semibold, white) and under it "S1 · E1 — SCHULANFANG · 31:55 / 48:41" (10 px, upper case,
-  2.2 px tracking, white 55 %). In the middle back 10, play, forward 30 and next episode: 44 px glass discs
-  (white 6 %, 1 px white 10 % edge, white 92 % icons of 28 px, 18 px for next) around a 56 px white disc with a
-  dark 24 px icon. On the right bare 40 px icons (white 78 %, 18 px): mute and a volume slider, audio tracks,
-  chapters, captions, a settings pill with the quality ("⚙ Auto", white 8 %), markers, info, fill screen,
-  full screen.
-- **Menus** open above their button: black at 90 % with an 8 px blur behind, 12 px corners, white text. A section
-  label is 12 px medium, upper case, 0.3 px tracking, white 50 %. Rows are 8x12 px padded, 14 px medium, white
-  85 %; the chosen row is blue-400 (`#60A5FA`) with a leading ✓ (in the captions menu: a white 5 % row instead).
-- **Audio** (280 px): a row per track: its name, chips for codec and layout (9.5 px semibold, white 75 % on white
-  10 %, 4 px corners) and an outlined DEFAULT chip (1 px white 25 %); under it "German · 5.1(side) · 640 kbps ·
-  48.000 Hz" (11 px, white 55 %).
-- **Captions** (420 px): "Off" first; a row per subtitle with its language, chips on the right for format and
-  source ("SRT", "EMBEDDED" / "EXTERNAL", 10 px, white 50 % on white 10 %), and a second line for SDH or the
-  file name and "Synced +8.7 s". Then a DELAY row (− 0 ms + and Reset, 12 px), "Add Subtitles…", the AI
-  action where available and "Appearance…".
-- **Settings**: SPEED with a value ("1x") and a slider from 0.5x to 3x with ticks; QUALITY with "Auto" (a filled
-  check) and the plan's qualities, the bitrate right-aligned and muted ("1080p Medium 6 Mbps" … "360p 300 kbps").
+- **Colours**: paper `#F5F3EF`, ash `#BDBAB3`, ink `#0E0E11`, panel `rgb(16 16 19 / 0.93)`, glass `rgb(20 20 24 / 0.62)`,
+  hairline white 12 %, hover white 10 %; the lamp is the theme's accent, lightened until it reads on the panel. Everything
+  eases with `cubic-bezier(.22, 1, .36, 1)`; the controls fade in 300 ms and do not slide.
+- **Focus**: a 2 px ring in the lamp, 2 px off, with a dark halo. A disabled icon is paper at 42 %, a disabled row at 45 %.
+- **Buttons**: bare round icons of 44 px with a 22 px icon; glass discs of 48 px beside a 60 px paper disc with an ink icon;
+  labels 13 px semibold, 6 px from the icon, 14 px of padding at the sides.
+- **Panels**: 16 px corners, a hairline, 12 px above the button; a 15 px semibold heading; rows at least 40 px high with 10 px
+  corners, 15 px text, what is secondary 12 px in ash, a check in the lamp.
+- **Timeline**: a 6 px track, 9 px under the pointer or with the focus, 2 px gaps at chapters, a 16 px thumb that always shows,
+  a 192 px preview card with a 12 by 6 px caret.
+- **Differences**: Granary has no blur behind glass and panels, starts its top buttons below the title bar's strip, keeps
+  a compact layout's menus above their button (the web pins them to the corner), and loads on black without the title's
+  backdrop. The web's touch sheets, its upright-phone layout, the Watch Companion and the buffering pill have no
+  counterpart here.
 
 ### Pills
 

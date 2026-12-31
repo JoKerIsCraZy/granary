@@ -24,7 +24,7 @@ release's section is what its update says it changes (docs/release.md).
   a technical summary without titles, addresses, file paths or personal identifiers, then Copy to put it on the clipboard.
 - **Admin → Diagnostics** lists client reports, including reports retained while uploads are disabled. Filter the
   list, inspect a manifest, follow a playback session, save a bundle or confirm deletion.
-- **Report an issue** from the player's settings while streaming a movie or episode. The report includes the version
+- **Report an issue** from the player's More menu while streaming a movie or episode. The report includes the version
   playing and the time you opened the form, so the admins can find the problem.
 - **Admin → Downloads** shows prepared storage across the server and its nodes, the preparation queue, cached files, device copies and clean-up history. You can edit node storage, manage jobs, release disk space or revoke downloads for a specific device and profile.
 - **Shuffle** plays movies and episodes from a library, series, season or collection. Pick Another changes what
@@ -48,6 +48,8 @@ release's section is what its update says it changes (docs/release.md).
   time zone you pick. Watching a channel and the full guide follow later.
 - **Show Next Up** in Settings → Playback can be turned off. An episode then plays to its end, and the player closes
   unless a shuffle goes on.
+- **Episode counts on unstarted shows:** a new switch under Settings → Navigation & Cards → Badges shows how many episodes
+  a series or season has on its poster before you start it. It is off by default.
 - **Card badges** go on the sides of a poster too, and come in Silo's two new styles, Plate and Edge band. Your own size,
   colours and images, set in Silo's web app, now show in Granary. New badges: resolution, HDR and audio in one, and how much
   of a series or season your library has.
@@ -77,6 +79,17 @@ release's section is what its update says it changes (docs/release.md).
 - **Playing Next** opens when Show Next Up says: 10 seconds to 2 minutes before an episode's end, or only at the end. The
   small Up Next card at the credits is gone, as on Silo's web app. So is the setting "start next at preview", which no Silo
   app follows any more.
+- **The player's controls** look like Silo's new web player: larger buttons in groups, the title and times on the left, and
+  labels beside Audio, Subtitles, Chapters and quality in a wide window. Exit sits beside Minimize, top left. Fill screen,
+  Playback info, Edit markers, Mini view and Report an issue moved into a **More** menu. In a narrow window the volume,
+  the sleep timer, Audio and Chapters go there too. The buttons still follow Settings → Playback → Player buttons.
+- **The seek bar** is cut where chapters start, shows what has played in your accent colour and always shows where you are.
+  Intro, recap, credits and preview have Silo's new colours.
+- **The player's menus** are wider and easier to read. Playback speed is a row of buttons, and subtitle and audio delay sit
+  on one line. The mouse wheel over the volume changes it.
+- **Playing Next** looks like Silo's new screen. In a wide window the episode that ends keeps playing large on the left, and
+  the next one stands beside it with its still, its description and an Auto-play switch. It says whether the next episode
+  starts on its own, and On Deck shows each title's episode and the time left.
 - **Card badges:** the top right corner of a poster belongs to the watched check. A badge you had there is now on the right
   side. Long badges beside the check stay readable instead of ending in "…".
 - **Profile pictures:** the profile editor offers every picture your Silo server has, 72 today instead of 40, and pictures

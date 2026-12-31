@@ -1,5 +1,6 @@
 using System.Numerics;
 using Granary.App.Controls;
+using Granary.Core.Playback;
 using Granary.Core.ViewModels;
 using Granary.Core.ViewModels.Cards;
 using Microsoft.UI.Xaml;
@@ -9,19 +10,15 @@ using Windows.UI;
 
 namespace Granary.App.Views;
 
-// The Playing Next screen (docs/ui-design.md, Player): the video moves into a 320 px window in the top left corner,
-// above the screen, and fades out once the episode has ended; the still sizes itself to the page as the web's does.
+// The Playing Next screen (docs/ui-design.md, Player): the video moves to the left of what comes next, or into the top left
+// corner of a narrow player, above the screen, and fades out once the episode has ended (PlayingNextLayout).
 public sealed partial class PlayerPage
 {
-    private const double MiniPlayerWidth = 320;
+    public static readonly DependencyProperty NextUpLayoutProperty = DependencyProperty.Register(nameof(NextUpLayout), typeof(PlayingNextLayout),
+        typeof(PlayerPage), new PropertyMetadata(PlayingNextLayout.For(0, 0)));
 
-    // The still: at most 38 % of the page high and 400 px, 16:9, within the column.
-    private const double StillHeightShare = 0.38;
-    private const double StillMaxHeight = 400;
-    private const double ColumnWidth = 820 - 64;
-
-    // The widest the still is drawn (SizeNextUpStill): StillMaxHeight in 16:9, within the column.
-    private const double WidestStill = StillMaxHeight * 16 / 9 < ColumnWidth ? StillMaxHeight * 16 / 9 : ColumnWidth;
+    // The large video's distance from the left edge.
+    private const double MiniPlayerStart = 48;
 
     private static readonly SolidColorBrush MiniPlayerEdge = new(Color.FromArgb(0x1A, 0xFF, 0xFF, 0xFF));
 
@@ -34,16 +31,23 @@ public sealed partial class PlayerPage
     private bool _stillQueued;
     private (Uri? Url, bool Hidden) _stillShown;
 
+    /// <summary>Where things stand on the Playing Next screen at the player's size.</summary>
+    public PlayingNextLayout NextUpLayout
+    {
+        get => (PlayingNextLayout)GetValue(NextUpLayoutProperty);
+        private set => SetValue(NextUpLayoutProperty, value);
+    }
+
     // The screen is not for the mini view nor the bar: there the picture stays as it is, and the countdown runs on behind it.
     private bool ShowsNextUpScreen => ViewModel.IsNextUpScreenShown && !IsCompact;
 
     private void ShowNextUpScreen()
     {
+        MeasureNextUp();
         PlaceVideoFrame();
         ShowCornerButton();
         if (ShowsNextUpScreen)
         {
-            SizeNextUpStill();
             FocusNextUpAction();
         }
         else
@@ -69,7 +73,7 @@ public sealed partial class PlayerPage
     private XamlRoot? _stillRoot;
 
     // The server sends the next episode's still as wide as the screen can draw it, in device pixels at the window's scale.
-    private void TellNextUpStillWidth(XamlRoot? root) => ViewModel.NextUpStillWidth = WidestStill * (root?.RasterizationScale ?? 1);
+    private void TellNextUpStillWidth(XamlRoot? root) => ViewModel.NextUpStillWidth = PlayingNextLayout.WidestColumn * (root?.RasterizationScale ?? 1);
 
     // The page shows: the still's width follows the window, also onto a display of another scale (for the next title's read).
     private void FollowNextUpStillWidth()
@@ -93,17 +97,44 @@ public sealed partial class PlayerPage
 
     private void OnXamlRootChangedForStill(XamlRoot sender, XamlRootChangedEventArgs e) => TellNextUpStillWidth(sender);
 
-    private void SizeNextUpStill()
+    // The player's size changed: the screen, if it shows, and the video on it follow.
+    private void ArrangeNextUp()
     {
-        if (!ShowsNextUpScreen || ActualWidth <= 0)
+        if (ShowsNextUpScreen)
         {
-            return;
+            MeasureNextUp();
+            PlaceVideoFrame();
         }
-        double width = Math.Min(Math.Min(ActualHeight * StillHeightShare, StillMaxHeight) * 16 / 9, Math.Min(ColumnWidth, ActualWidth * 0.92));
-        NextUpStillFrame.Width = width;
-        NextUpStillFrame.Height = width * 9 / 16;
-        NextUpStillImage.CenterPoint = new Vector3((float)(width / 2), (float)(width * 9 / 32), 0);
     }
+
+    private void MeasureNextUp()
+    {
+        if (ShowsNextUpScreen && ActualWidth > 0)
+        {
+            NextUpLayout = PlayingNextLayout.For(ActualWidth, ActualHeight);
+        }
+    }
+
+    // The video, and over it the button that returns to it.
+    private void PlaceMiniPlayer()
+    {
+        var layout = NextUpLayout;
+        foreach (var element in new FrameworkElement[] { VideoFrame, MiniPlayerButton })
+        {
+            element.Width = layout.VideoWidth;
+            element.Height = layout.VideoWidth * 9 / 16;
+            element.HorizontalAlignment = HorizontalAlignment.Left;
+            element.VerticalAlignment = layout.IsBeside ? VerticalAlignment.Center : VerticalAlignment.Top;
+            element.Margin = layout.IsBeside ? new Thickness(MiniPlayerStart, 0, 0, 0) : CornerInset(24);
+        }
+    }
+
+    // A hidden still grows about its middle.
+    private void OnNextUpStillSizeChanged(object sender, SizeChangedEventArgs e) =>
+        NextUpStillImage.CenterPoint = new Vector3((float)(e.NewSize.Width / 2), (float)(e.NewSize.Height / 2), 0);
+
+    // Said once as the countdown starts: a reader has no use for every second of it.
+    private void AnnounceNextUpCountdown() => Announcer.Announce(this, ViewModel.NextUpCountdownText, "NextUpCountdown");
 
     // The background is the web's: the still blurred and darkened, also for an episode not started. The still itself is blurred
     // for such an episode while the profile hides them (PlayerViewModel.NextUpBlursStill), never shown sharp first.
@@ -131,6 +162,7 @@ public sealed partial class PlayerPage
 
     private void ShowNextUpStill()
     {
+        NextUpNoPreview.Visibility = ViewModel.NextUpStill is null ? Visibility.Visible : Visibility.Collapsed;
         bool hidden = ViewModel.NextUpBlursStill && ViewModel.NextUpStill is not null;
         if ((ViewModel.NextUpStill, hidden) == _stillShown)
         {
@@ -149,12 +181,16 @@ public sealed partial class PlayerPage
             _ = ShowHiddenStillAsync(ViewModel.NextUpStill!, _hiddenStill.Token);
             return;
         }
-        NextUpStillImage.Source = Artwork.Load(ViewModel.NextUpStill, (int)ColumnWidth);
+        // At the widest the column gets, so it stays sharp in a window made larger.
+        NextUpStillImage.Source = Artwork.Load(ViewModel.NextUpStill, (int)PlayingNextLayout.WidestColumn);
     }
+
+    // As wide as the column at this size; the widest there is until the page has one.
+    private int StillWidth => NextUpLayout.ColumnWidth > 0 ? (int)Math.Ceiling(NextUpLayout.ColumnWidth) : (int)PlayingNextLayout.WidestColumn;
 
     private async Task ShowHiddenStillAsync(Uri url, CancellationToken cancellationToken)
     {
-        var picture = await SpoilerArtwork.LoadAsync(url, NextUpStillFrame.Width > 0 ? NextUpStillFrame.Width : ColumnWidth, cancellationToken);
+        var picture = await SpoilerArtwork.LoadAsync(url, StillWidth, cancellationToken);
         if (!cancellationToken.IsCancellationRequested && picture is not null)
         {
             NextUpStillImage.Source = picture;
@@ -164,6 +200,17 @@ public sealed partial class PlayerPage
     // Instance methods because x:Bind function bindings call them on the page.
     // The ring's dash is its circumference (2π·20 px) in stroke widths of 3 px; the offset hides what has run out.
     public double RingOffset(double left) => (1 - left) * 41.89;
+
+    public Thickness NextUpColumnMargin(PlayingNextLayout layout) => new(layout.ColumnStart, 0, layout.ColumnEnd, 0);
+
+    // Beside the video the column reads from its left edge, in the middle of the player from its middle.
+    public HorizontalAlignment NextUpSide(bool isBeside) => isBeside ? HorizontalAlignment.Left : HorizontalAlignment.Center;
+
+    public TextAlignment NextUpTextSide(bool isBeside) => isBeside ? TextAlignment.Left : TextAlignment.Center;
+
+    public bool NextUpCentres(bool isBeside) => !isBeside;
+
+    public Visibility ShowsBoth(string first, string second) => first.Length > 0 && second.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
 
     public Visibility HasCards(IReadOnlyList<MediaCard> cards) => cards.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
 

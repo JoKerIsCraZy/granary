@@ -235,10 +235,44 @@ public sealed class PlayerViewModelNextUpTests
         Assert.True(viewModel.IsNextUpScreenShown);
         Assert.Equal("ted", viewModel.NextUpSeriesTitle);
         Assert.Equal("S1:E4", viewModel.NextUpCode);
-        Assert.Equal("January 11, 2024 • 37m", viewModel.NextUpMeta);
+        Assert.Equal("UP NEXT", viewModel.NextUpScreenLabel);
+        Assert.Equal("January 11, 2024", viewModel.NextUpAirDate);
+        Assert.Equal("37m", viewModel.NextUpRuntime);
         Assert.Equal("series-ted", _source.OnDeckExcept);
         Assert.Equal("Alles Routine", Assert.Single(viewModel.OnDeck).Title);
         Assert.False(viewModel.IsNextUpCountingDown);
+        Assert.True(viewModel.StartsAfterCredits);
+        Assert.True(viewModel.IsAutoPlayOn);
+    }
+
+    [Fact]
+    public async Task AnEpisodeWithoutATitleOfItsOwn_ShowsOnlyItsCode()
+    {
+        _source.NextOne = Next with { Title = "Episode 4" };
+        var viewModel = await PlayingAsync(Ted);
+
+        PlayTo(2071);
+
+        Assert.Equal("S1:E4", viewModel.NextUpCode);
+        Assert.Empty(viewModel.NextUpTitle);
+        Assert.Equal("Episode 4", viewModel.NextUpName);
+    }
+
+    [Fact]
+    public async Task TheScreen_SaysNothingOfAStart_WhenTheNextEpisodeWaitsForTheViewer()
+    {
+        var viewModel = await PlayingAsync(Ted, MarkerSettings.Default with { AutoPlayNext = false });
+
+        PlayTo(2071);
+
+        Assert.True(viewModel.IsNextUpScreenShown);
+        Assert.False(viewModel.StartsAfterCredits);
+        Assert.False(viewModel.IsAutoPlayOn);
+
+        viewModel.ToggleAutoPlayCommand.Execute(null);
+
+        Assert.True(viewModel.StartsAfterCredits);
+        Assert.True(viewModel.IsAutoPlayOn);
     }
 
     [Fact]
@@ -249,7 +283,8 @@ public sealed class PlayerViewModelNextUpTests
 
         Playback.Raise(new ServerPlaybackStatus(ServerPlaybackPhase.Ended));
         Assert.True(viewModel.IsNextUpCountingDown);
-        Assert.Equal("10s", viewModel.NextUpSecondsText);
+        Assert.False(viewModel.StartsAfterCredits);
+        Assert.Equal("Starts in 10s", viewModel.NextUpCountdownText);
         var ended = Playback;
 
         _time.Advance(TimeSpan.FromSeconds(10.1));
@@ -346,7 +381,7 @@ public sealed class PlayerViewModelNextUpTests
         _streak.RecordAutomatic();
         PlayTo(2099);
         Playback.Raise(new ServerPlaybackStatus(ServerPlaybackPhase.Ended));
-        Assert.Equal("PLAYING NEXT", viewModel.NextUpScreenLabel);
+        Assert.Equal("UP NEXT", viewModel.NextUpScreenLabel);
         _time.Advance(TimeSpan.FromSeconds(10.1));
         var waiting = Playback;
 

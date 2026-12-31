@@ -50,14 +50,34 @@ public sealed class TrackTextTests
     {
         Assert.Equal("Commentary", TrackText.AudioTitle(new WatchAudioTrack { Title = "Commentary", EmbeddedTitle = "Embedded" }, 1));
         Assert.Equal("Embedded", TrackText.AudioTitle(new WatchAudioTrack { Title = " ", EmbeddedTitle = "Embedded" }, 1));
-        Assert.Equal("ger eac3 5.1", TrackText.AudioTitle(new WatchAudioTrack { Language = "ger", Codec = "eac3", Channels = 6 }, 1));
+        Assert.Equal("German", TrackText.AudioTitle(new WatchAudioTrack { Language = "ger", Codec = "eac3", Channels = 6 }, 1));
+    }
+
+    [Theory]
+    [InlineData("ATSC A/52B (AC-3, E-AC-3)", true)]
+    [InlineData("AAC (Advanced Audio Coding)", true)]
+    [InlineData("DTS-HD MA 5.1", true)]
+    [InlineData("MPEG audio layer 3", true)]
+    [InlineData("PCM signed 16-bit little-endian", true)]
+    [InlineData("Commentary 5.1", false)]
+    [InlineData("1", false)]
+    [InlineData("", false)]
+    [InlineData(null, false)]
+    public void ATitleOfFormatWordsAlone_OnlyNamesTheFormat(string? title, bool namesFormat) =>
+        Assert.Equal(namesFormat, TrackText.OnlyNamesAudioFormat(title));
+
+    [Fact]
+    public void ATitleThatOnlyNamesTheFormat_GivesWayToTheLanguage_WhenThereIsOne()
+    {
+        Assert.Equal("English", TrackText.AudioTitle(new WatchAudioTrack { Title = "ATSC A/52B (AC-3, E-AC-3)", Language = "eng" }, 1));
+        Assert.Equal("ATSC A/52B (AC-3, E-AC-3)", TrackText.AudioTitle(new WatchAudioTrack { Title = "ATSC A/52B (AC-3, E-AC-3)" }, 1));
     }
 
     [Fact]
     public void ATrackTheFileSaysNothingOf_IsNamedByItsPlace_AsOnTheWeb()
     {
         Assert.Equal("Track 3", TrackText.AudioTitle(new WatchAudioTrack(), 3));
-        Assert.Equal(["ger eac3 5.1", "Track 2"],
+        Assert.Equal(["German", "Track 2"],
             AudioTrackOption.For([new() { Language = "ger", Codec = "eac3", Channels = 6 }, new()], selected: null).Select(row => row.Title));
 
         using var german = AppText.Use(TextLanguage.Load("de"));
@@ -65,12 +85,13 @@ public sealed class TrackTextTests
     }
 
     [Fact]
-    public void TheDetailLine_NamesTheLanguage_UnlessTheTitleDoes()
+    public void TheDetailLine_SaysCodecAndLayout_AndTheLanguageUnlessTheTitleDoes()
     {
-        var track = new WatchAudioTrack { Language = "de", Layout = "5.1(side)", Bitrate = 640, SampleRate = 48000, BitDepth = 24 };
+        var track = new WatchAudioTrack { Language = "de", Codec = "ac3", Channels = 6, Layout = "5.1(side)", Bitrate = 640, SampleRate = 48000 };
 
-        Assert.Equal("German · 5.1(side) · 640 kbps · 48,000 Hz · 24-bit", TrackText.AudioMeta(track, "Deutsch"));
-        Assert.Equal("5.1(side) · 640 kbps · 48,000 Hz · 24-bit", TrackText.AudioMeta(track, "german"));
+        Assert.Equal("AC3 · 5.1 · German", TrackText.AudioMeta(track, "Deutsch"));
+        Assert.Equal("AC3 · 5.1", TrackText.AudioMeta(track, "german"));
+        Assert.Equal("5.1(side) · 640 kbps · 48,000 Hz", TrackText.CompactAudioMeta(track));
     }
 
     [Fact]
@@ -86,11 +107,20 @@ public sealed class TrackTextTests
 
         Assert.Equal(
             [
-                new AudioTrackOption(0, "eng eac3 5.1", "English", "EAC3", "5.1", IsDefault: true, IsSelected: false),
-                new AudioTrackOption(1, "Deutsch", "German", "TrueHD Atmos", "7.1", IsDefault: false, IsSelected: true),
+                new AudioTrackOption(0, "English", "EAC3 · 5.1", IsDefault: true, IsSelected: false),
+                new AudioTrackOption(1, "Deutsch", "TrueHD Atmos · 7.1 · German", IsDefault: false, IsSelected: true),
             ],
             rows);
-        Assert.Equal("eng eac3 5.1, EAC3 5.1, Default, English", rows[0].AccessibleName);
+        Assert.Equal("English, EAC3 · 5.1, Default", rows[0].AccessibleName);
+    }
+
+    [Fact]
+    public void TheAudioButton_SaysTheLanguageAndLayoutOfTheTrackThatPlays()
+    {
+        IReadOnlyList<WatchAudioTrack> tracks = [new() { Language = "eng", Channels = 6 }, new() { Channels = 2 }, new()];
+
+        Assert.Equal(["English 5.1", "stereo", "", "", ""],
+            new int?[] { 0, 1, 2, null, 3 }.Select(selected => AudioTrackOption.ButtonLabel(tracks, selected)));
     }
 
     [Fact]

@@ -43,16 +43,25 @@ public sealed partial class PlayerViewModel
     [ObservableProperty]
     public partial string NextUpCode { get; private set; } = "";
 
+    /// <summary>The episode's own title; empty while it only has the "Episode 4" the server gives an untitled one.</summary>
     [ObservableProperty]
     public partial string NextUpTitle { get; private set; } = "";
 
+    /// <summary>What screen readers call the still: the title, or "Episode 4".</summary>
+    [ObservableProperty]
+    public partial string NextUpName { get; private set; } = "";
+
     /// <summary>The screen's small heading: what comes, nothing more to come, or that it waits for the viewer.</summary>
     [ObservableProperty]
-    public partial string NextUpScreenLabel { get; private set; } = AppText.Upper(AppText.Get("web.player.upNext.playingNext"));
+    public partial string NextUpScreenLabel { get; private set; } = AppText.Upper(AppText.Get("web.player.upNext.heading"));
 
-    /// <summary>"11 January 2024 • 37m".</summary>
+    /// <summary>"January 11, 2024"; empty when the server does not say.</summary>
     [ObservableProperty]
-    public partial string NextUpMeta { get; private set; } = "";
+    public partial string NextUpAirDate { get; private set; } = "";
+
+    /// <summary>"37m".</summary>
+    [ObservableProperty]
+    public partial string NextUpRuntime { get; private set; } = "";
 
     /// <summary>Empty for an unwatched episode while the profile hides their descriptions.</summary>
     [ObservableProperty]
@@ -86,15 +95,23 @@ public sealed partial class PlayerViewModel
     [ObservableProperty]
     public partial bool IsNextUpCountingDown { get; private set; }
 
-    /// <summary>"8s".</summary>
+    /// <summary>The next episode starts by itself once this one has ended; the countdown then says when.</summary>
     [ObservableProperty]
-    public partial string NextUpSecondsText { get; private set; } = "";
+    public partial bool StartsAfterCredits { get; private set; }
+
+    /// <summary>"Starts in 8s".</summary>
+    [ObservableProperty]
+    public partial string NextUpCountdownText { get; private set; } = "";
 
     /// <summary>1 to 0 while the countdown runs, for the ring.</summary>
     [ObservableProperty]
     public partial double NextUpCountdownLeft { get; private set; }
 
-    /// <summary>"Auto-play is on".</summary>
+    /// <summary>The screen's Auto-play switch, the profile's setting.</summary>
+    [ObservableProperty]
+    public partial bool IsAutoPlayOn { get; private set; }
+
+    /// <summary>"Auto-play is on", the switch's name for screen readers.</summary>
     [ObservableProperty]
     public partial string AutoPlayText { get; private set; } = "";
 
@@ -292,8 +309,10 @@ public sealed partial class PlayerViewModel
             string? date = next.LabelsByDate && DateOnly.TryParseExact(next.AirDate, "yyyy-MM-dd", CultureInfo.InvariantCulture,
                 DateTimeStyles.None, out var day) ? DateText.MediumDate(day.ToDateTime(TimeOnly.MinValue)) : null;
             NextUpCode = next.IsMovie ? "" : date ?? AppText.Get("web.player.episode.code", ("season", next.SeasonNumber), ("episode", next.EpisodeNumber));
-            NextUpTitle = next.Title;
-            NextUpMeta = string.Join(" • ", new[] { LongDate(next.AirDate), DetailText.Runtime(next.RuntimeMinutes) }.OfType<string>());
+            NextUpTitle = next.IsMovie ? next.Title : DetailText.OwnEpisodeTitle(next.EpisodeNumber, next.Title) ?? "";
+            NextUpName = NextUpTitle.Length > 0 ? NextUpTitle : AppText.Get("web.detail.episodes.numbered", ("episode", next.EpisodeNumber));
+            NextUpAirDate = LongDate(next.AirDate) ?? "";
+            NextUpRuntime = DetailText.Runtime(next.RuntimeMinutes) ?? "";
             // The profile's switches as they are now: the screen is shown again with every step of the playback.
             var spoilers = _spoilers?.Shown ?? EpisodeSpoilers.Off;
             NextUpOverview = spoilers.HidesOverview(next.IsUnwatched) ? "" : next.Overview ?? "";
@@ -302,7 +321,7 @@ public sealed partial class PlayerViewModel
         }
         else
         {
-            NextUpTitle = NextUpCode = NextUpMeta = NextUpOverview = "";
+            NextUpTitle = NextUpName = NextUpCode = NextUpAirDate = NextUpRuntime = NextUpOverview = "";
             NextUpStill = null;
             NextUpBlursStill = false;
         }
@@ -314,10 +333,12 @@ public sealed partial class PlayerViewModel
         NextUpScreenLabel = AppText.Upper(next is null ? AppText.Get("upNext.headingFinished")
             : _nextUp.IsAskingStillWatching ? AppText.Get("granary.player.nextUp.stillWatching")
             : _shuffle is not null ? AppText.Get("web.player.upNext.headingShuffle")
-            : AppText.Get("web.player.upNext.playingNext"));
+            : AppText.Get("web.player.upNext.heading"));
+        StartsAfterCredits = _nextUp.WillCountDown && !IsChangingShuffle;
+        NextUpCountdownText = _nextUp.Seconds is { } left ? AppText.Get("web.player.upNext.startsIn", ("count", left)) : "";
         IsNextUpCountingDown = isShown && _nextUp.IsCountingDown && !IsChangingShuffle;
-        NextUpSecondsText = _nextUp.Seconds is { } left ? AppText.Get("web.player.upNext.countdownSeconds", ("count", left)) : "";
         NextUpCountdownLeft = _nextUp.CountdownLeft;
+        IsAutoPlayOn = _nextUp.AutoPlayNext;
         AutoPlayText = _nextUp.AutoPlayNext ? AppText.Get("web.player.upNext.autoplayOn") : AppText.Get("web.player.upNext.autoplayOff");
         IsNextUpScreenShown = isShown;
         if (isShown)

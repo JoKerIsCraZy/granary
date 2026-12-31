@@ -665,6 +665,16 @@
       "value": "跳过前情回顾"
     }
   ],
+  "player.scrubber.endsAt": [
+    {
+      "type": 1,
+      "value": "time"
+    },
+    {
+      "type": 0,
+      "value": "结束"
+    }
+  ],
   "profiles.farm.alpaca": [
     {
       "type": 0,
@@ -1673,6 +1683,18 @@
     {
       "type": 0,
       "value": "媒体卡片"
+    }
+  ],
+  "settingsManifest.ui.card_unstarted_episode_counts.description": [
+    {
+      "type": 0,
+      "value": "在你开始观看前，在剧集或季的海报上显示其集数。"
+    }
+  ],
+  "settingsManifest.ui.card_unstarted_episode_counts.label": [
+    {
+      "type": 0,
+      "value": "未开始剧集的集数"
     }
   ],
   "settingsManifest.ui.date_format.option.auto": [
@@ -39321,6 +39343,12 @@
       "value": "音频"
     }
   ],
+  "web.player.audioMenu.onlyOneTrack": [
+    {
+      "type": 0,
+      "value": "仅有一条音轨"
+    }
+  ],
   "web.player.audioMenu.trackFallback": [
     {
       "type": 0,
@@ -39335,6 +39363,16 @@
     {
       "type": 0,
       "value": "音轨"
+    }
+  ],
+  "web.player.audioMenu.triggerWithTrack": [
+    {
+      "type": 0,
+      "value": "音轨，"
+    },
+    {
+      "type": 1,
+      "value": "track"
     }
   ],
   "web.player.bar.pause": [
@@ -39526,6 +39564,26 @@
       "value": "章节"
     }
   ],
+  "web.player.chaptersMenu.nowPlaying": [
+    {
+      "type": 1,
+      "value": "time"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 8,
+      "value": "now",
+      "children": [
+        {
+          "type": 0,
+          "value": "正在播放"
+        }
+      ]
+    }
+  ],
   "web.player.chaptersMenu.trigger": [
     {
       "type": 0,
@@ -39542,6 +39600,18 @@
     {
       "type": 0,
       "value": "填满屏幕"
+    }
+  ],
+  "web.player.controls.more": [
+    {
+      "type": 0,
+      "value": "更多"
+    }
+  ],
+  "web.player.controls.moreOptions": [
+    {
+      "type": 0,
+      "value": "更多播放器选项"
     }
   ],
   "web.player.controls.nextEpisode": [
@@ -39572,6 +39642,26 @@
     {
       "type": 0,
       "value": "上一集"
+    }
+  ],
+  "web.player.controls.remainingTime": [
+    {
+      "type": 0,
+      "value": "−"
+    },
+    {
+      "type": 1,
+      "value": "time"
+    }
+  ],
+  "web.player.controls.remainingTimeLabel": [
+    {
+      "type": 0,
+      "value": "剩余"
+    },
+    {
+      "type": 1,
+      "value": "time"
     }
   ],
   "web.player.controls.skipBack": [
@@ -39646,6 +39736,32 @@
     {
       "type": 1,
       "value": "episode"
+    }
+  ],
+  "web.player.episode.codeWithTitle": [
+    {
+      "type": 0,
+      "value": "S"
+    },
+    {
+      "type": 1,
+      "value": "season"
+    },
+    {
+      "type": 0,
+      "value": ":E"
+    },
+    {
+      "type": 1,
+      "value": "episode"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 1,
+      "value": "title"
     }
   ],
   "web.player.error.authenticationRequired.message": [
@@ -39966,6 +40082,12 @@
       "value": "最小化播放器"
     }
   ],
+  "web.player.postRoll.stillPlaying": [
+    {
+      "type": 0,
+      "value": "仍在播放 · 点击返回"
+    }
+  ],
   "web.player.quality.auto": [
     {
       "type": 0,
@@ -40004,16 +40126,22 @@
       "value": "已选择"
     }
   ],
+  "web.player.quality.sourceFile": [
+    {
+      "type": 0,
+      "value": "来源文件"
+    }
+  ],
+  "web.player.quality.streamingQuality": [
+    {
+      "type": 0,
+      "value": "串流画质"
+    }
+  ],
   "web.player.quality.title": [
     {
       "type": 0,
       "value": "画质"
-    }
-  ],
-  "web.player.quality.version": [
-    {
-      "type": 0,
-      "value": "版本"
     }
   ],
   "web.player.quality.versionPlaying": [
@@ -40156,6 +40284,20 @@
           ]
         }
       }
+    }
+  ],
+  "web.player.seekBar.markerRange": [
+    {
+      "type": 1,
+      "value": "start"
+    },
+    {
+      "type": 0,
+      "value": "-"
+    },
+    {
+      "type": 1,
+      "value": "end"
     }
   ],
   "web.player.seekBar.positionMinutes": [
@@ -40351,6 +40493,12 @@
       "value": "无法保存音频偏好"
     }
   ],
+  "web.player.upNext.autoplay": [
+    {
+      "type": 0,
+      "value": "自动播放"
+    }
+  ],
   "web.player.upNext.autoplayOff": [
     {
       "type": 0,
@@ -40369,7 +40517,91 @@
       "value": "关闭（Esc）"
     }
   ],
-  "web.player.upNext.countdownSeconds": [
+  "web.player.upNext.finishedSeries": [
+    {
+      "type": 0,
+      "value": "你已看完"
+    },
+    {
+      "type": 1,
+      "value": "series"
+    }
+  ],
+  "web.player.upNext.heading": [
+    {
+      "type": 0,
+      "value": "即将播放"
+    }
+  ],
+  "web.player.upNext.headingShuffle": [
+    {
+      "type": 0,
+      "value": "即将随机播放"
+    }
+  ],
+  "web.player.upNext.minutesLeft": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "剩余"
+            },
+            {
+              "type": 1,
+              "value": "minutes"
+            },
+            {
+              "type": 0,
+              "value": "分钟"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.player.upNext.noImage": [
+    {
+      "type": 0,
+      "value": "无图片"
+    }
+  ],
+  "web.player.upNext.noMoreEpisodes": [
+    {
+      "type": 0,
+      "value": "没有更多可播放的集了。请从下方的进行中选择其他内容。"
+    }
+  ],
+  "web.player.upNext.noPreview": [
+    {
+      "type": 0,
+      "value": "无预览"
+    }
+  ],
+  "web.player.upNext.onDeckScrollBack": [
+    {
+      "type": 0,
+      "value": "将进行中向回滚动"
+    }
+  ],
+  "web.player.upNext.onDeckScrollForward": [
+    {
+      "type": 0,
+      "value": "将进行中向前滚动"
+    }
+  ],
+  "web.player.upNext.startsAfterCredits": [
+    {
+      "type": 0,
+      "value": "片尾结束后将自动开始"
+    }
+  ],
+  "web.player.upNext.startsIn": [
     {
       "type": 6,
       "value": "count",
@@ -40381,41 +40613,13 @@
             },
             {
               "type": 0,
-              "value": "秒"
+              "value": "秒后开始"
             }
           ]
         }
       },
       "offset": 0,
       "pluralType": "cardinal"
-    }
-  ],
-  "web.player.upNext.finishedSeries": [
-    {
-      "type": 0,
-      "value": "你已看完"
-    },
-    {
-      "type": 1,
-      "value": "series"
-    }
-  ],
-  "web.player.upNext.headingShuffle": [
-    {
-      "type": 0,
-      "value": "即将随机播放"
-    }
-  ],
-  "web.player.upNext.noMoreEpisodes": [
-    {
-      "type": 0,
-      "value": "没有更多可播放的集了。请从下方的进行中选择其他内容。"
-    }
-  ],
-  "web.player.upNext.playingNext": [
-    {
-      "type": 0,
-      "value": "即将播放"
     }
   ],
   "web.player.volume.mute": [
@@ -43586,6 +43790,12 @@
       "value": "要重置徽章吗？"
     }
   ],
+  "web.settings.cardOverlay.saveFailed": [
+    {
+      "type": 0,
+      "value": "无法保存此设置项"
+    }
+  ],
   "web.settings.cardOverlay.showBadges": [
     {
       "type": 0,
@@ -43634,6 +43844,12 @@
     {
       "type": 0,
       "value": "徽章时隐藏。"
+    }
+  ],
+  "web.settings.cardOverlay.unstartedCountsLoadFailed": [
+    {
+      "type": 0,
+      "value": "无法加载此设置项。请刷新页面重试。"
     }
   ],
   "web.settings.currentProfileLink.caption": [
@@ -46903,6 +47119,12 @@
       "value": "使用AI生成字幕……"
     }
   ],
+  "web.subtitles.menu.heading": [
+    {
+      "type": 0,
+      "value": "字幕"
+    }
+  ],
   "web.subtitles.menu.noMatch": [
     {
       "type": 0,
@@ -47001,6 +47223,16 @@
     {
       "type": 0,
       "value": "使用AI翻译……"
+    }
+  ],
+  "web.subtitles.menu.triggerWithValue": [
+    {
+      "type": 0,
+      "value": "字幕，"
+    },
+    {
+      "type": 1,
+      "value": "value"
     }
   ],
   "web.subtitles.quotaWindow.day": [
