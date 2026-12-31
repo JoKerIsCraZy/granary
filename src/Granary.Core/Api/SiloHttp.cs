@@ -93,6 +93,17 @@ public sealed class SiloHttp(HttpClient http)
         return await SendAsync(request, responseType, cancellationToken).ConfigureAwait(false);
     }
 
+    /// <summary>A single-attempt command whose successful reply has no body.</summary>
+    internal async Task SendOnceEmptyAsAccountProfileAsync(HttpMethod method, Uri server, string path, string accountId, string profileId,
+        CancellationToken cancellationToken, HttpContent? body = null)
+    {
+        using var request = CreateAsAccountProfile(method, server, path, profileId, accountId);
+        request.Options.Set(SiloRequestOptions.SingleAttempt, true);
+        request.Content = body;
+        using var response = await http.SendAsync(request, cancellationToken).ConfigureAwait(false);
+        await EnsureSuccessAsync(response, cancellationToken).ConfigureAwait(false);
+    }
+
     /// <summary>As the 204 <c>SendAsProfileAsync</c> with a body, for a write that answers JSON.</summary>
     public async Task<TResponse> SendAsProfileAsync<TRequest, TResponse>(HttpMethod method, Uri server, string path, string profileId, TRequest body,
         JsonTypeInfo<TRequest> requestType, JsonTypeInfo<TResponse> responseType, CancellationToken cancellationToken)
@@ -154,6 +165,20 @@ public sealed class SiloHttp(HttpClient http)
             throw new HttpRequestException(HttpRequestError.InvalidResponse, "The server did not acknowledge the job.");
         }
         return await ReadAsync(response, responseType, cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <summary>A confirmed deletion must not be sent again after a lost reply.</summary>
+    internal async Task DeleteOnceAsAccountProfileAsync(Uri server, string path, string accountId, string profileId,
+        CancellationToken cancellationToken, string? version = null)
+    {
+        using var request = CreateAsAccountProfile(HttpMethod.Delete, server, path, profileId, accountId);
+        request.Options.Set(SiloRequestOptions.SingleAttempt, true);
+        if (version is not null)
+        {
+            IfMatch(request, version);
+        }
+        using var response = await http.SendAsync(request, cancellationToken).ConfigureAwait(false);
+        await EnsureSuccessAsync(response, cancellationToken).ConfigureAwait(false);
     }
 
     /// <summary>As the bodiless 204 <c>SendAsProfileAsync</c>, bound to account <paramref name="accountId"/> as well.</summary>

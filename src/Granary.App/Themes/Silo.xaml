@@ -153,6 +153,8 @@
     <SolidColorBrush x:Key="SiloSurfaceBrush" Color="{StaticResource SiloSurfaceColor}" />
     <SolidColorBrush x:Key="SiloSurfaceRaisedBrush" Color="{StaticResource SiloSurfaceRaisedColor}" />
     <SolidColorBrush x:Key="SiloBorderBrush" Color="{StaticResource SiloBorderColor}" />
+    <!-- Between sections and rows of settings and admin pages, fainter than a border. -->
+    <SolidColorBrush x:Key="SiloSettingsHairlineBrush" Color="#14FFFFFF" />
     <SolidColorBrush x:Key="SiloForegroundBrush" Color="{StaticResource SiloForegroundColor}" />
     <SolidColorBrush x:Key="SiloMutedBrush" Color="{StaticResource SiloMutedColor}" />
     <!-- A rating's mark in a line of muted text: the web's opacity-75 (RatingEntry). -->

@@ -944,7 +944,7 @@
   "settingsManifest.catalog.hide_unwatched_episode_images.description": [
     {
       "type": 0,
-      "value": "在你开始观看前模糊显示该集的缩略图，以免图片剧透。"
+      "value": "在你开始观看前模糊该集的缩略图。"
     }
   ],
   "settingsManifest.catalog.hide_unwatched_episode_images.label": [
@@ -995,16 +995,58 @@
       "value": "保留已观看的下载"
     }
   ],
+  "settingsManifest.nav.primary_menu.description": [
+    {
+      "type": 0,
+      "value": "同类客户端共享的可见目标页面及其顺序。"
+    }
+  ],
+  "settingsManifest.nav.primary_menu.label": [
+    {
+      "type": 0,
+      "value": "主菜单"
+    }
+  ],
+  "settingsManifest.playback.audio_language.description": [
+    {
+      "type": 0,
+      "value": "选择Silo优先播放的语音语言。选择“原始语言”时，每部作品都使用其制作时的语言。"
+    }
+  ],
+  "settingsManifest.playback.audio_language.label": [
+    {
+      "type": 0,
+      "value": "首选音频语言"
+    }
+  ],
   "settingsManifest.playback.audio_language.unsetLabel": [
     {
       "type": 0,
-      "value": "无偏好"
+      "value": "原始语言"
+    }
+  ],
+  "settingsManifest.playback.auto_play_next.description": [
+    {
+      "type": 0,
+      "value": "自动继续播放下一集。"
     }
   ],
   "settingsManifest.playback.auto_play_next.label": [
     {
       "type": 0,
       "value": "自动播放下一集"
+    }
+  ],
+  "settingsManifest.playback.auto_play_next_preview.description": [
+    {
+      "type": 0,
+      "value": "在播放片尾字幕时显示下一集的预览。"
+    }
+  ],
+  "settingsManifest.playback.auto_play_next_preview.label": [
+    {
+      "type": 0,
+      "value": "预览下一集"
     }
   ],
   "settingsManifest.playback.auto_skip_credits.description": [
@@ -1017,6 +1059,24 @@
     {
       "type": 0,
       "value": "自动跳过片尾"
+    }
+  ],
+  "settingsManifest.playback.auto_skip_intro.description": [
+    {
+      "type": 0,
+      "value": "Silo检测到片头时自动跳过。"
+    }
+  ],
+  "settingsManifest.playback.auto_skip_intro.label": [
+    {
+      "type": 0,
+      "value": "自动跳过片头"
+    }
+  ],
+  "settingsManifest.playback.auto_skip_recap.description": [
+    {
+      "type": 0,
+      "value": "Silo检测到“前情提要”时自动跳过。"
     }
   ],
   "settingsManifest.playback.auto_skip_recap.label": [
@@ -1055,6 +1115,66 @@
       "value": "从不"
     }
   ],
+  "settingsManifest.playback.cellular_max_bitrate_kbps.description": [
+    {
+      "type": 0,
+      "value": "限制在移动数据或其他按流量计费的连接上播放时可使用的数据量。"
+    }
+  ],
+  "settingsManifest.playback.cellular_max_bitrate_kbps.label": [
+    {
+      "type": 0,
+      "value": "移动数据最大码率"
+    }
+  ],
+  "settingsManifest.playback.cellular_preferred_quality.description": [
+    {
+      "type": 0,
+      "value": "在移动数据或其他按流量计费的连接上播放时使用的分辨率。"
+    }
+  ],
+  "settingsManifest.playback.cellular_preferred_quality.label": [
+    {
+      "type": 0,
+      "value": "移动数据画质"
+    }
+  ],
+  "settingsManifest.playback.cellular_preferred_quality.option.1080p": [
+    {
+      "type": 0,
+      "value": "1080p"
+    }
+  ],
+  "settingsManifest.playback.cellular_preferred_quality.option.2160p": [
+    {
+      "type": 0,
+      "value": "2160p / 4K"
+    }
+  ],
+  "settingsManifest.playback.cellular_preferred_quality.option.480p": [
+    {
+      "type": 0,
+      "value": "480p"
+    }
+  ],
+  "settingsManifest.playback.cellular_preferred_quality.option.720p": [
+    {
+      "type": 0,
+      "value": "720p"
+    }
+  ],
+  "settingsManifest.playback.cellular_preferred_quality.option.auto": [
+    {
+      "type": 0,
+      "value": "自动"
+    }
+  ],
+  "settingsManifest.playback.intro_skip_mode.description": [
+    {
+      "type": 0,
+      "value": "片头开始时Silo的处理方式：不做处理、显示“跳过片头”按钮，或直接跳过并提供撤销选项。"
+    }
+  ],
   "settingsManifest.playback.intro_skip_mode.label": [
     {
       "type": 0,
@@ -1079,10 +1199,46 @@
       "value": "从不"
     }
   ],
+  "settingsManifest.playback.max_bitrate_kbps.description": [
+    {
+      "type": 0,
+      "value": "限制播放可使用的带宽。不设上限时，Silo会根据所选分辨率自动选择。"
+    }
+  ],
   "settingsManifest.playback.max_bitrate_kbps.label": [
     {
       "type": 0,
       "value": "最大码率"
+    }
+  ],
+  "settingsManifest.playback.next_up_enabled.description": [
+    {
+      "type": 0,
+      "value": "在一集即将结束时显示接下来卡片。"
+    }
+  ],
+  "settingsManifest.playback.next_up_enabled.label": [
+    {
+      "type": 0,
+      "value": "显示接下来"
+    }
+  ],
+  "settingsManifest.playback.next_up_prompt_seconds.description": [
+    {
+      "type": 0,
+      "value": "在一集结束前多久显示接下来提示。"
+    }
+  ],
+  "settingsManifest.playback.next_up_prompt_seconds.label": [
+    {
+      "type": 0,
+      "value": "接下来提示"
+    }
+  ],
+  "settingsManifest.playback.preferred_quality.description": [
+    {
+      "type": 0,
+      "value": "选择Silo优先使用的画质。"
     }
   ],
   "settingsManifest.playback.preferred_quality.label": [
@@ -1121,6 +1277,18 @@
       "value": "自动"
     }
   ],
+  "settingsManifest.playback.preferred_quality.option.original": [
+    {
+      "type": 0,
+      "value": "原始画质"
+    }
+  ],
+  "settingsManifest.playback.show_forced_subtitles.description": [
+    {
+      "type": 0,
+      "value": "即使字幕已关闭，也为外语对白显示字幕。"
+    }
+  ],
   "settingsManifest.playback.show_forced_subtitles.label": [
     {
       "type": 0,
@@ -1151,10 +1319,58 @@
       "value": "显示标记来源"
     }
   ],
+  "settingsManifest.playback.subtitle_appearance.description": [
+    {
+      "type": 0,
+      "value": "播放时字幕的显示样式。"
+    }
+  ],
+  "settingsManifest.playback.subtitle_appearance.label": [
+    {
+      "type": 0,
+      "value": "字幕外观"
+    }
+  ],
+  "settingsManifest.playback.subtitle_brightness.description": [
+    {
+      "type": 0,
+      "value": "为SDR、HDR和Dolby Vision播放分别设置字幕亮度。"
+    }
+  ],
+  "settingsManifest.playback.subtitle_brightness.label": [
+    {
+      "type": 0,
+      "value": "字幕亮度"
+    }
+  ],
+  "settingsManifest.playback.subtitle_language.description": [
+    {
+      "type": 0,
+      "value": "选择Silo优先使用的字幕语言。"
+    }
+  ],
+  "settingsManifest.playback.subtitle_language.label": [
+    {
+      "type": 0,
+      "value": "首选字幕语言"
+    }
+  ],
   "settingsManifest.playback.subtitle_language.unsetLabel": [
     {
       "type": 0,
       "value": "无"
+    }
+  ],
+  "settingsManifest.playback.subtitle_mode.description": [
+    {
+      "type": 0,
+      "value": "Silo何时开启字幕。"
+    }
+  ],
+  "settingsManifest.playback.subtitle_mode.label": [
+    {
+      "type": 0,
+      "value": "字幕"
     }
   ],
   "settingsManifest.playback.subtitle_mode.option.always": [
@@ -1187,10 +1403,94 @@
       "value": "音频同步偏移"
     }
   ],
+  "settingsManifest.player.dolby_vision_enabled.description": [
+    {
+      "type": 0,
+      "value": "允许在此设备上输出Dolby Vision。"
+    }
+  ],
+  "settingsManifest.player.dolby_vision_enabled.label": [
+    {
+      "type": 0,
+      "value": "Dolby Vision"
+    }
+  ],
+  "settingsManifest.player.dv_profile7_hdr10_fallback.description": [
+    {
+      "type": 0,
+      "value": "当此设备无法原生解码Profile 7来源时，以HDR10播放。"
+    }
+  ],
+  "settingsManifest.player.dv_profile7_hdr10_fallback.label": [
+    {
+      "type": 0,
+      "value": "Dolby Vision Profile 7回退"
+    }
+  ],
+  "settingsManifest.player.hdr_enabled.description": [
+    {
+      "type": 0,
+      "value": "允许在此设备上输出HDR。"
+    }
+  ],
+  "settingsManifest.player.hdr_enabled.label": [
+    {
+      "type": 0,
+      "value": "HDR"
+    }
+  ],
+  "settingsManifest.player.match_frame_rate.description": [
+    {
+      "type": 0,
+      "value": "切换显示刷新率以匹配正在播放的内容。"
+    }
+  ],
+  "settingsManifest.player.match_frame_rate.label": [
+    {
+      "type": 0,
+      "value": "匹配内容帧率"
+    }
+  ],
+  "settingsManifest.player.orientation_mode.description": [
+    {
+      "type": 0,
+      "value": "播放器是否随设备旋转。"
+    }
+  ],
+  "settingsManifest.player.orientation_mode.label": [
+    {
+      "type": 0,
+      "value": "屏幕方向"
+    }
+  ],
+  "settingsManifest.player.orientation_mode.option.landscapeLocked": [
+    {
+      "type": 0,
+      "value": "横屏"
+    }
+  ],
+  "settingsManifest.player.orientation_mode.option.rotateFreely": [
+    {
+      "type": 0,
+      "value": "自由旋转"
+    }
+  ],
   "settingsManifest.player.passout_threshold.label": [
     {
       "type": 0,
       "value": "仍在观看提示"
+    }
+  ],
+  "settingsManifest.player.playback_speed.description": [
+    {
+      "type": 0,
+      "value": "此设备上的默认播放速度。"
+    }
+  ],
+  "settingsManifest.player.playback_speed.label": [
+    {
+      "type": 0,
+      "value": "播放速度"
     }
   ],
   "settingsManifest.player.resume_rewind_seconds.description": [
@@ -1205,16 +1505,220 @@
       "value": "继续播放时后退"
     }
   ],
+  "settingsManifest.player.seek_cache_enabled.description": [
+    {
+      "type": 0,
+      "value": "缓存最近播放的片段，以便更快地跳转。"
+    }
+  ],
+  "settingsManifest.player.seek_cache_enabled.label": [
+    {
+      "type": 0,
+      "value": "跳转缓存"
+    }
+  ],
+  "settingsManifest.player.sleep_timer_default_minutes.description": [
+    {
+      "type": 0,
+      "value": "开启睡眠定时器时的初始时长。设为0则保持关闭。"
+    }
+  ],
+  "settingsManifest.player.sleep_timer_default_minutes.label": [
+    {
+      "type": 0,
+      "value": "默认睡眠定时器"
+    }
+  ],
+  "settingsManifest.player.subtitle_sync_ms.description": [
+    {
+      "type": 0,
+      "value": "为此个人资料将字幕提前或延后。设备可以保留自己的偏移量。"
+    }
+  ],
+  "settingsManifest.player.subtitle_sync_ms.label": [
+    {
+      "type": 0,
+      "value": "字幕同步偏移"
+    }
+  ],
+  "settingsManifest.player.video_gravity.description": [
+    {
+      "type": 0,
+      "value": "视频在此设备上填充屏幕的方式。"
+    }
+  ],
+  "settingsManifest.player.video_gravity.label": [
+    {
+      "type": 0,
+      "value": "视频尺寸"
+    }
+  ],
+  "settingsManifest.player.video_gravity.option.fill": [
+    {
+      "type": 0,
+      "value": "填充"
+    }
+  ],
+  "settingsManifest.player.video_gravity.option.fit": [
+    {
+      "type": 0,
+      "value": "适应"
+    }
+  ],
+  "settingsManifest.player.video_gravity.option.stretch": [
+    {
+      "type": 0,
+      "value": "拉伸"
+    }
+  ],
   "settingsManifest.ui.app_language.description": [
     {
       "type": 0,
       "value": "应用菜单、按钮和消息使用的语言。与音频、字幕和元数据语言分开设置。"
     }
   ],
+  "settingsManifest.ui.app_language.label": [
+    {
+      "type": 0,
+      "value": "应用语言"
+    }
+  ],
+  "settingsManifest.ui.app_language.unsetLabel": [
+    {
+      "type": 0,
+      "value": "跟随设备"
+    }
+  ],
+  "settingsManifest.ui.card_presentation.description": [
+    {
+      "type": 0,
+      "value": "媒体卡片使用的海报尺寸。"
+    }
+  ],
+  "settingsManifest.ui.card_presentation.label": [
+    {
+      "type": 0,
+      "value": "媒体卡片"
+    }
+  ],
   "settingsManifest.ui.date_format.option.auto": [
     {
       "type": 0,
       "value": "跟随设备"
+    }
+  ],
+  "settingsManifest.ui.high_contrast.description": [
+    {
+      "type": 0,
+      "value": "提高整个界面的对比度。"
+    }
+  ],
+  "settingsManifest.ui.high_contrast.label": [
+    {
+      "type": 0,
+      "value": "高对比度"
+    }
+  ],
+  "settingsManifest.ui.library_page_state.description": [
+    {
+      "type": 0,
+      "value": "每个媒体库保存的浏览状态。"
+    }
+  ],
+  "settingsManifest.ui.library_page_state.label": [
+    {
+      "type": 0,
+      "value": "记住的媒体库视图"
+    }
+  ],
+  "settingsManifest.ui.next_up_mode.description": [
+    {
+      "type": 0,
+      "value": "即将播放的集是与继续观看放在一起，还是单独显示为一行。"
+    }
+  ],
+  "settingsManifest.ui.next_up_mode.label": [
+    {
+      "type": 0,
+      "value": "接下来的集"
+    }
+  ],
+  "settingsManifest.ui.next_up_mode.option.combined": [
+    {
+      "type": 0,
+      "value": "与继续观看合并"
+    }
+  ],
+  "settingsManifest.ui.next_up_mode.option.separate": [
+    {
+      "type": 0,
+      "value": "单独一行"
+    }
+  ],
+  "settingsManifest.ui.remember_library_page_state.description": [
+    {
+      "type": 0,
+      "value": "重新打开媒体库时回到你上次离开的位置。"
+    }
+  ],
+  "settingsManifest.ui.remember_library_page_state.label": [
+    {
+      "type": 0,
+      "value": "记住媒体库视图"
+    }
+  ],
+  "settingsManifest.ui.text_scale.description": [
+    {
+      "type": 0,
+      "value": "界面文字的整体大小。"
+    }
+  ],
+  "settingsManifest.ui.text_scale.label": [
+    {
+      "type": 0,
+      "value": "文字大小"
+    }
+  ],
+  "settingsManifest.ui.text_scale.option.default": [
+    {
+      "type": 0,
+      "value": "默认"
+    }
+  ],
+  "settingsManifest.ui.text_scale.option.large": [
+    {
+      "type": 0,
+      "value": "大"
+    }
+  ],
+  "settingsManifest.ui.text_scale.option.x_large": [
+    {
+      "type": 0,
+      "value": "特大"
+    }
+  ],
+  "settingsManifest.ui.text_weight.description": [
+    {
+      "type": 0,
+      "value": "使用更粗的界面文字，便于阅读。"
+    }
+  ],
+  "settingsManifest.ui.text_weight.label": [
+    {
+      "type": 0,
+      "value": "文字粗细"
+    }
+  ],
+  "settingsManifest.ui.text_weight.option.default": [
+    {
+      "type": 0,
+      "value": "默认"
+    }
+  ],
+  "settingsManifest.ui.text_weight.option.strong": [
+    {
+      "type": 0,
+      "value": "加粗"
     }
   ],
   "settingsManifest.ui.theme_music_enabled.description": [
@@ -1245,6 +1749,12 @@
     {
       "type": 0,
       "value": "与设备一致"
+    }
+  ],
+  "settingsManifest.ui.title_art.description": [
+    {
+      "type": 0,
+      "value": "如有标志图，在详情页上用它代替标题名称。关闭后，名称始终以文字显示。"
     }
   ],
   "settingsManifest.ui.title_art.label": [
@@ -2343,6 +2853,636 @@
       }
     }
   ],
+  "web.admin.common.deviceConnections.bufferingAction.accepted": [
+    {
+      "type": 0,
+      "value": "询问后已降低"
+    }
+  ],
+  "web.admin.common.deviceConnections.bufferingAction.cantLower": [
+    {
+      "type": 0,
+      "value": "无法降低"
+    }
+  ],
+  "web.admin.common.deviceConnections.bufferingAction.ignored": [
+    {
+      "type": 0,
+      "value": "检测到缓冲，自动降低已关闭"
+    }
+  ],
+  "web.admin.common.deviceConnections.bufferingAction.kept": [
+    {
+      "type": 0,
+      "value": "询问后保持画质"
+    }
+  ],
+  "web.admin.common.deviceConnections.bufferingAction.lowered": [
+    {
+      "type": 0,
+      "value": "已自动降低"
+    }
+  ],
+  "web.admin.common.deviceConnections.bufferingAction.none": [
+    {
+      "type": 0,
+      "value": "无缓冲操作"
+    }
+  ],
+  "web.admin.common.deviceConnections.bufferingAction.restored": [
+    {
+      "type": 0,
+      "value": "画质已恢复"
+    }
+  ],
+  "web.admin.common.deviceConnections.bufferingAction.timedOut": [
+    {
+      "type": 0,
+      "value": "提示未获回应"
+    }
+  ],
+  "web.admin.common.deviceConnections.bufferingSeconds": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "缓冲"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "秒"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.deviceConnections.clearLimit": [
+    {
+      "type": 0,
+      "value": "清除限制"
+    }
+  ],
+  "web.admin.common.deviceConnections.direct": [
+    {
+      "type": 0,
+      "value": "直连"
+    }
+  ],
+  "web.admin.common.deviceConnections.latestPlayback": [
+    {
+      "type": 0,
+      "value": "最近一次播放："
+    },
+    {
+      "type": 1,
+      "value": "summary"
+    }
+  ],
+  "web.admin.common.deviceConnections.learnedLimit": [
+    {
+      "type": 0,
+      "value": "缓冲后限制为"
+    },
+    {
+      "type": 1,
+      "value": "rate"
+    },
+    {
+      "type": 0,
+      "value": " · 至"
+    },
+    {
+      "type": 1,
+      "value": "until"
+    }
+  ],
+  "web.admin.common.deviceConnections.local": [
+    {
+      "type": 0,
+      "value": "本地网络"
+    }
+  ],
+  "web.admin.common.deviceConnections.playbackSample": [
+    {
+      "type": 0,
+      "value": "快于"
+    },
+    {
+      "type": 1,
+      "value": "rate"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 1,
+      "value": "seen"
+    },
+    {
+      "type": 0,
+      "value": "在播放期间测得"
+    }
+  ],
+  "web.admin.common.deviceConnections.probe": [
+    {
+      "type": 5,
+      "value": "lower_bound",
+      "options": {
+        "yes": {
+          "value": [
+            {
+              "type": 0,
+              "value": "通过"
+            },
+            {
+              "type": 1,
+              "value": "transport"
+            },
+            {
+              "type": 0,
+              "value": "快于"
+            },
+            {
+              "type": 1,
+              "value": "rate"
+            },
+            {
+              "type": 0,
+              "value": " · "
+            },
+            {
+              "type": 1,
+              "value": "measured"
+            },
+            {
+              "type": 0,
+              "value": "测得"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "通过"
+            },
+            {
+              "type": 1,
+              "value": "transport"
+            },
+            {
+              "type": 0,
+              "value": "为"
+            },
+            {
+              "type": 1,
+              "value": "rate"
+            },
+            {
+              "type": 0,
+              "value": " · "
+            },
+            {
+              "type": 1,
+              "value": "measured"
+            },
+            {
+              "type": 0,
+              "value": "测得"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "web.admin.common.deviceConnections.provider": [
+    {
+      "type": 0,
+      "value": "网络访问："
+    },
+    {
+      "type": 1,
+      "value": "provider"
+    }
+  ],
+  "web.admin.common.deviceConnections.remote": [
+    {
+      "type": 0,
+      "value": "远程连接"
+    }
+  ],
+  "web.admin.common.deviceConnections.stalls": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "次卡顿"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.deviceConnections.title": [
+    {
+      "type": 0,
+      "value": "连接"
+    }
+  ],
+  "web.admin.common.deviceConnections.transport.cellular": [
+    {
+      "type": 0,
+      "value": "蜂窝网络"
+    }
+  ],
+  "web.admin.common.deviceConnections.transport.ethernet": [
+    {
+      "type": 0,
+      "value": "以太网"
+    }
+  ],
+  "web.admin.common.deviceConnections.transport.otherNetwork": [
+    {
+      "type": 0,
+      "value": "其他网络"
+    }
+  ],
+  "web.admin.common.deviceConnections.transport.wifi": [
+    {
+      "type": 0,
+      "value": "Wi-Fi"
+    }
+  ],
+  "web.admin.common.deviceOverrides.anomaly.extreme": [
+    {
+      "type": 0,
+      "value": "与默认值相差很大（"
+    },
+    {
+      "type": 1,
+      "value": "value"
+    },
+    {
+      "type": 0,
+      "value": "，默认为"
+    },
+    {
+      "type": 1,
+      "value": "default_value"
+    },
+    {
+      "type": 0,
+      "value": "）——可能是未撤销的临时解决办法。"
+    }
+  ],
+  "web.admin.common.deviceOverrides.anomaly.stale": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "设备已"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "天未出现——此覆盖设置可能已过时。"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.deviceOverrides.badge.conflict": [
+    {
+      "type": 0,
+      "value": "冲突"
+    }
+  ],
+  "web.admin.common.deviceOverrides.badge.default": [
+    {
+      "type": 0,
+      "value": "默认"
+    }
+  ],
+  "web.admin.common.deviceOverrides.badge.extreme": [
+    {
+      "type": 0,
+      "value": "极端"
+    }
+  ],
+  "web.admin.common.deviceOverrides.badge.profile": [
+    {
+      "type": 0,
+      "value": "个人资料"
+    }
+  ],
+  "web.admin.common.deviceOverrides.badge.stale": [
+    {
+      "type": 0,
+      "value": "过时"
+    }
+  ],
+  "web.admin.common.deviceOverrides.changeToOverride": [
+    {
+      "type": 0,
+      "value": "更改即可添加覆盖"
+    }
+  ],
+  "web.admin.common.deviceOverrides.conflict.dvFallbackWithoutHdr": [
+    {
+      "type": 0,
+      "value": "与已关闭的HDR冲突——此回退仅在HDR开启时生效。"
+    }
+  ],
+  "web.admin.common.deviceOverrides.conflict.hdrWithDvFallback": [
+    {
+      "type": 0,
+      "value": "与上方的杜比视界配置文件7的HDR10回退覆盖设置冲突。"
+    }
+  ],
+  "web.admin.common.deviceOverrides.conflict.skipCreditsWithoutAutoPlay": [
+    {
+      "type": 0,
+      "value": "在关闭自动播放下一集时跳过片尾字幕，播放器会停在空白屏幕上。"
+    }
+  ],
+  "web.admin.common.deviceOverrides.edit.customize": [
+    {
+      "type": 0,
+      "value": "自定义"
+    }
+  ],
+  "web.admin.common.deviceOverrides.edit.json": [
+    {
+      "type": 0,
+      "value": "编辑JSON"
+    }
+  ],
+  "web.admin.common.deviceOverrides.override.notSetTitle": [
+    {
+      "type": 0,
+      "value": "此设备上未覆盖（"
+    },
+    {
+      "type": 1,
+      "value": "source"
+    },
+    {
+      "type": 0,
+      "value": "）"
+    }
+  ],
+  "web.admin.common.deviceOverrides.override.setLabel": [
+    {
+      "type": 0,
+      "value": "已覆盖"
+    }
+  ],
+  "web.admin.common.deviceOverrides.override.setTitle": [
+    {
+      "type": 0,
+      "value": "此设备上已设置覆盖"
+    }
+  ],
+  "web.admin.common.deviceOverrides.reset": [
+    {
+      "type": 0,
+      "value": "重置"
+    }
+  ],
+  "web.admin.common.deviceOverrides.source.appDefault": [
+    {
+      "type": 0,
+      "value": "应用默认值"
+    }
+  ],
+  "web.admin.common.deviceOverrides.source.orVaries": [
+    {
+      "type": 5,
+      "value": "scope",
+      "options": {
+        "app_family": {
+          "value": [
+            {
+              "type": 1,
+              "value": "source"
+            },
+            {
+              "type": 0,
+              "value": "，或适用时的应用系列设置"
+            }
+          ]
+        },
+        "device": {
+          "value": [
+            {
+              "type": 1,
+              "value": "source"
+            },
+            {
+              "type": 0,
+              "value": "，或适用时的设备设置"
+            }
+          ]
+        },
+        "library": {
+          "value": [
+            {
+              "type": 1,
+              "value": "source"
+            },
+            {
+              "type": 0,
+              "value": "，或适用时的媒体库设置"
+            }
+          ]
+        },
+        "series": {
+          "value": [
+            {
+              "type": 1,
+              "value": "source"
+            },
+            {
+              "type": 0,
+              "value": "，或适用时的剧集设置"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "source"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "web.admin.common.deviceOverrides.source.profile": [
+    {
+      "type": 0,
+      "value": "来自"
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "的个人资料"
+    }
+  ],
+  "web.admin.common.deviceOverrides.summary.inherited": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "项继承"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.deviceOverrides.summary.overrides": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 8,
+              "value": "b",
+              "children": [
+                {
+                  "type": 1,
+                  "value": "count_text"
+                }
+              ]
+            },
+            {
+              "type": 0,
+              "value": "项覆盖"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.deviceOverrides.summary.resetAll": [
+    {
+      "type": 0,
+      "value": "重置所有覆盖"
+    }
+  ],
+  "web.admin.common.deviceOverrides.summary.suspect": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "项可疑"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.deviceOverrides.summary.suspectTitle": [
+    {
+      "type": 0,
+      "value": "此个人资料中有一项或多项覆盖设置看起来可疑——请查看下方突出显示的行。"
+    }
+  ],
+  "web.admin.common.deviceOverrides.tabs.label": [
+    {
+      "type": 0,
+      "value": "此设备上的个人资料"
+    }
+  ],
+  "web.admin.common.deviceOverrides.tabs.unnamed": [
+    {
+      "type": 0,
+      "value": "未命名"
+    }
+  ],
+  "web.admin.common.deviceOverrides.value.default": [
+    {
+      "type": 0,
+      "value": "默认"
+    },
+    {
+      "type": 1,
+      "value": "value"
+    }
+  ],
+  "web.admin.common.diagnosticsSection.countError": [
+    {
+      "type": 0,
+      "value": "加载计数出错"
+    }
+  ],
+  "web.admin.common.diagnosticsSection.countNotLoaded": [
+    {
+      "type": 0,
+      "value": "计数未加载"
+    }
+  ],
   "web.admin.common.downloadAccess.conversionOff": [
     {
       "type": 0,
@@ -2825,16 +3965,34 @@
       "value": "查看全部"
     }
   ],
+  "web.admin.common.taskStatus.cancelled": [
+    {
+      "type": 0,
+      "value": "已取消"
+    }
+  ],
   "web.admin.common.taskStatus.completed": [
     {
       "type": 0,
       "value": "已完成"
     }
   ],
+  "web.admin.common.taskStatus.completedWithErrors": [
+    {
+      "type": 0,
+      "value": "已完成，但有错误"
+    }
+  ],
   "web.admin.common.taskStatus.failed": [
     {
       "type": 0,
       "value": "失败"
+    }
+  ],
+  "web.admin.common.taskStatus.failedDetails": [
+    {
+      "type": 0,
+      "value": "任务失败。请查看管理员诊断信息了解详情。"
     }
   ],
   "web.admin.common.taskStatus.queued": [
@@ -2847,6 +4005,186 @@
     {
       "type": 0,
       "value": "运行中"
+    }
+  ],
+  "web.admin.common.trickplay.badge.awaitingSidecarCount": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "个等待附属文件"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.trickplay.badge.detail": [
+    {
+      "type": 0,
+      "value": "拖动预览："
+    },
+    {
+      "type": 1,
+      "value": "details"
+    }
+  ],
+  "web.admin.common.trickplay.badge.failedCount": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "项失败"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.trickplay.badge.percent": [
+    {
+      "type": 0,
+      "value": "预览"
+    },
+    {
+      "type": 1,
+      "value": "percent"
+    },
+    {
+      "type": 0,
+      "value": "%"
+    }
+  ],
+  "web.admin.common.trickplay.badge.ready": [
+    {
+      "type": 0,
+      "value": "预览已就绪"
+    }
+  ],
+  "web.admin.common.trickplay.badge.readyCount": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "项就绪"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.trickplay.badge.runningCount": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "项进行中"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.trickplay.badge.sidecarsOnly": [
+    {
+      "type": 0,
+      "value": "仅附属文件"
+    }
+  ],
+  "web.admin.common.trickplay.badge.srDetail": [
+    {
+      "type": 0,
+      "value": "。"
+    },
+    {
+      "type": 1,
+      "value": "detail"
+    }
+  ],
+  "web.admin.common.trickplay.badge.waitingCount": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "项等待中"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.users.deviceOverrideReset": [
+    {
+      "type": 0,
+      "value": "已重置设备覆盖"
+    }
+  ],
+  "web.admin.common.users.deviceOverrideResetFailed": [
+    {
+      "type": 0,
+      "value": "无法重置覆盖"
+    }
+  ],
+  "web.admin.common.users.deviceOverrideSaveFailed": [
+    {
+      "type": 0,
+      "value": "无法保存设备覆盖"
+    }
+  ],
+  "web.admin.common.users.deviceOverrideUpdated": [
+    {
+      "type": 0,
+      "value": "已更新设备覆盖"
     }
   ],
   "web.admin.dashboard.chart.columnReading": [
@@ -3923,10 +5261,1172 @@
       "value": "用户"
     }
   ],
+  "web.admin.devices.anomaly.detailJoin": [
+    {
+      "type": 1,
+      "value": "first"
+    },
+    {
+      "type": 1,
+      "value": "second"
+    }
+  ],
+  "web.admin.devices.anomaly.detailMedian": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "有"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "项覆盖——是"
+            },
+            {
+              "type": 1,
+              "value": "platform"
+            },
+            {
+              "type": 0,
+              "value": "中位数（"
+            },
+            {
+              "type": 1,
+              "value": "median"
+            },
+            {
+              "type": 0,
+              "value": "）的"
+            },
+            {
+              "type": 1,
+              "value": "ratio"
+            },
+            {
+              "type": 0,
+              "value": "倍。"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.devices.anomaly.detailStale": [
+    {
+      "type": 6,
+      "value": "days",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "上次活动在"
+            },
+            {
+              "type": 1,
+              "value": "days_text"
+            },
+            {
+              "type": 0,
+              "value": "天前——覆盖项可能已无法反映该设备的使用方式。"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.devices.anomaly.detailTypical": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "有"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "项覆盖——远高于典型的"
+            },
+            {
+              "type": 1,
+              "value": "platform"
+            },
+            {
+              "type": 0,
+              "value": "设备。"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.devices.anomaly.summaryCount": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "项覆盖"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.devices.anomaly.summaryRatio": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "项覆盖 · "
+            },
+            {
+              "type": 1,
+              "value": "platform"
+            },
+            {
+              "type": 0,
+              "value": "中位数的"
+            },
+            {
+              "type": 1,
+              "value": "ratio"
+            },
+            {
+              "type": 0,
+              "value": "倍"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.devices.anomaly.summarySeparator": [
+    {
+      "type": 1,
+      "value": "first"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 1,
+      "value": "second"
+    }
+  ],
+  "web.admin.devices.anomaly.summaryStale": [
+    {
+      "type": 0,
+      "value": "闲置"
+    },
+    {
+      "type": 1,
+      "value": "days"
+    },
+    {
+      "type": 0,
+      "value": "天"
+    }
+  ],
+  "web.admin.devices.detail.anomalyBadge": [
+    {
+      "type": 0,
+      "value": "异常"
+    }
+  ],
+  "web.admin.devices.detail.emptyBody": [
+    {
+      "type": 0,
+      "value": "从列表中选择一个设备，查看其各个人资料的覆盖项、调整控件或重置单个键。"
+    }
+  ],
+  "web.admin.devices.detail.emptyTitle": [
+    {
+      "type": 0,
+      "value": "选择设备"
+    }
+  ],
+  "web.admin.devices.detail.loadErrorBody": [
+    {
+      "type": 0,
+      "value": "请重新加载页面后重试。"
+    }
+  ],
+  "web.admin.devices.detail.loadErrorTitle": [
+    {
+      "type": 0,
+      "value": "无法加载此设备的设置"
+    }
+  ],
+  "web.admin.devices.detail.noProfilesBody": [
+    {
+      "type": 0,
+      "value": "该设备存在，但没有足够的个人资料信息来创建覆盖项。"
+    }
+  ],
+  "web.admin.devices.detail.noProfilesTitle": [
+    {
+      "type": 0,
+      "value": "没有已注册的个人资料"
+    }
+  ],
+  "web.admin.devices.detail.notFoundBody": [
+    {
+      "type": 0,
+      "value": "该设备可能已被移除，或其覆盖项已被清除。"
+    }
+  ],
+  "web.admin.devices.detail.notFoundTitle": [
+    {
+      "type": 0,
+      "value": "未找到设备"
+    }
+  ],
+  "web.admin.devices.detail.openUser": [
+    {
+      "type": 0,
+      "value": "打开用户"
+    }
+  ],
+  "web.admin.devices.detail.updated": [
+    {
+      "type": 0,
+      "value": "更新于"
+    },
+    {
+      "type": 1,
+      "value": "time"
+    }
+  ],
+  "web.admin.devices.empty.clearFilters": [
+    {
+      "type": 0,
+      "value": "清除筛选条件"
+    }
+  ],
+  "web.admin.devices.empty.noDevicesBody": [
+    {
+      "type": 0,
+      "value": "客户端使用稳定的设备ID连接后，设备会显示在这里。"
+    }
+  ],
+  "web.admin.devices.empty.noDevicesTitle": [
+    {
+      "type": 0,
+      "value": "尚未发现任何设备"
+    }
+  ],
+  "web.admin.devices.empty.noMatchBody": [
+    {
+      "type": 0,
+      "value": "请尝试其他搜索词，或清除部分筛选条件。"
+    }
+  ],
+  "web.admin.devices.empty.noMatchTitle": [
+    {
+      "type": 0,
+      "value": "没有符合筛选条件的设备"
+    }
+  ],
+  "web.admin.devices.filters.anomalies": [
+    {
+      "type": 0,
+      "value": "异常"
+    }
+  ],
+  "web.admin.devices.filters.clear": [
+    {
+      "type": 0,
+      "value": "清除"
+    }
+  ],
+  "web.admin.devices.filters.dormant": [
+    {
+      "type": 0,
+      "value": "闲置30天"
+    }
+  ],
+  "web.admin.devices.filters.hdr": [
+    {
+      "type": 0,
+      "value": "支持HDR"
+    }
+  ],
+  "web.admin.devices.filters.heavyCustomizers": [
+    {
+      "type": 0,
+      "value": "重度自定义"
+    }
+  ],
+  "web.admin.devices.filters.lastSeen": [
+    {
+      "type": 0,
+      "value": "上次活动"
+    }
+  ],
+  "web.admin.devices.filters.overrideCount": [
+    {
+      "type": 0,
+      "value": "覆盖项数量"
+    }
+  ],
+  "web.admin.devices.filters.overrideNone": [
+    {
+      "type": 0,
+      "value": "无"
+    }
+  ],
+  "web.admin.devices.filters.platform": [
+    {
+      "type": 0,
+      "value": "平台"
+    }
+  ],
+  "web.admin.devices.filters.recency24h": [
+    {
+      "type": 0,
+      "value": "<24小时"
+    }
+  ],
+  "web.admin.devices.filters.recency30d": [
+    {
+      "type": 0,
+      "value": "<30天"
+    }
+  ],
+  "web.admin.devices.filters.recency7d": [
+    {
+      "type": 0,
+      "value": "<7天"
+    }
+  ],
+  "web.admin.devices.filters.recencyOlder": [
+    {
+      "type": 0,
+      "value": ">30天"
+    }
+  ],
+  "web.admin.devices.filters.recent": [
+    {
+      "type": 0,
+      "value": "7天内更新"
+    }
+  ],
+  "web.admin.devices.filters.savedViews": [
+    {
+      "type": 0,
+      "value": "已保存的视图"
+    }
+  ],
+  "web.admin.devices.group.last24h": [
+    {
+      "type": 0,
+      "value": "最近24小时"
+    }
+  ],
+  "web.admin.devices.group.meta": [
+    {
+      "type": 1,
+      "value": "devices"
+    },
+    {
+      "type": 0,
+      "value": "台设备 · "
+    },
+    {
+      "type": 1,
+      "value": "profiles"
+    },
+    {
+      "type": 0,
+      "value": "个资料 · "
+    },
+    {
+      "type": 1,
+      "value": "overrides"
+    },
+    {
+      "type": 0,
+      "value": "个键"
+    }
+  ],
+  "web.admin.devices.group.older": [
+    {
+      "type": 0,
+      "value": "超过30天"
+    }
+  ],
+  "web.admin.devices.group.open": [
+    {
+      "type": 0,
+      "value": "打开"
+    },
+    {
+      "type": 1,
+      "value": "name"
+    }
+  ],
+  "web.admin.devices.group.thisMonth": [
+    {
+      "type": 0,
+      "value": "本月"
+    }
+  ],
+  "web.admin.devices.group.thisWeek": [
+    {
+      "type": 0,
+      "value": "本周"
+    }
+  ],
+  "web.admin.devices.group.userFallback": [
+    {
+      "type": 0,
+      "value": "用户"
+    },
+    {
+      "type": 1,
+      "value": "id"
+    }
+  ],
+  "web.admin.devices.groupBy.activity": [
+    {
+      "type": 0,
+      "value": "活动"
+    }
+  ],
+  "web.admin.devices.groupBy.label": [
+    {
+      "type": 0,
+      "value": "分组方式"
+    }
+  ],
   "web.admin.devices.groupBy.platform": [
     {
       "type": 0,
       "value": "平台"
+    }
+  ],
+  "web.admin.devices.groupBy.user": [
+    {
+      "type": 0,
+      "value": "用户"
+    }
+  ],
+  "web.admin.devices.jsonEditor.help": [
+    {
+      "type": 0,
+      "value": "编辑原始值。无效的JSON会按原样保存，可能导致客户端回退到默认值。"
+    }
+  ],
+  "web.admin.devices.jsonEditor.save": [
+    {
+      "type": 0,
+      "value": "保存覆盖项"
+    }
+  ],
+  "web.admin.devices.jsonEditor.titleFallback": [
+    {
+      "type": 0,
+      "value": "JSON"
+    }
+  ],
+  "web.admin.devices.list.clearAll": [
+    {
+      "type": 0,
+      "value": "全部清除"
+    }
+  ],
+  "web.admin.devices.list.count": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "台设备"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.devices.list.countOfTotal": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 8,
+              "value": "muted",
+              "children": [
+                {
+                  "type": 0,
+                  "value": "/"
+                },
+                {
+                  "type": 1,
+                  "value": "total"
+                }
+              ]
+            },
+            {
+              "type": 0,
+              "value": "台设备"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.devices.readout.acrossProfiles": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "涉及"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "个个人资料"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.devices.readout.aligned": [
+    {
+      "type": 0,
+      "value": "与"
+    },
+    {
+      "type": 1,
+      "value": "platform"
+    },
+    {
+      "type": 0,
+      "value": "设备群一致"
+    }
+  ],
+  "web.admin.devices.readout.lastUpdate": [
+    {
+      "type": 0,
+      "value": "上次更新"
+    }
+  ],
+  "web.admin.devices.readout.moreProfiles": [
+    {
+      "type": 0,
+      "value": "另外"
+    },
+    {
+      "type": 1,
+      "value": "count"
+    },
+    {
+      "type": 0,
+      "value": "个"
+    }
+  ],
+  "web.admin.devices.readout.overrides": [
+    {
+      "type": 0,
+      "value": "覆盖项"
+    }
+  ],
+  "web.admin.devices.readout.profilesTouched": [
+    {
+      "type": 0,
+      "value": "涉及的个人资料"
+    }
+  ],
+  "web.admin.devices.readout.status": [
+    {
+      "type": 0,
+      "value": "状态"
+    }
+  ],
+  "web.admin.devices.readout.statusAnomaly": [
+    {
+      "type": 0,
+      "value": "异常"
+    }
+  ],
+  "web.admin.devices.readout.statusNormal": [
+    {
+      "type": 0,
+      "value": "正常"
+    }
+  ],
+  "web.admin.devices.resetProfile.confirm": [
+    {
+      "type": 0,
+      "value": "全部重置"
+    }
+  ],
+  "web.admin.devices.resetProfile.description": [
+    {
+      "type": 0,
+      "value": "此设备上该个人资料的所有覆盖项都将被清除。"
+    }
+  ],
+  "web.admin.devices.resetProfile.title": [
+    {
+      "type": 0,
+      "value": "要重置"
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "的覆盖项吗？"
+    }
+  ],
+  "web.admin.devices.resetProfile.titleFallback": [
+    {
+      "type": 0,
+      "value": "重置个人资料"
+    }
+  ],
+  "web.admin.devices.resetSetting.confirm": [
+    {
+      "type": 0,
+      "value": "重置覆盖项"
+    }
+  ],
+  "web.admin.devices.resetSetting.description": [
+    {
+      "type": 0,
+      "value": "该覆盖项将被移除，设备将回退到个人资料的默认值。"
+    }
+  ],
+  "web.admin.devices.resetSetting.title": [
+    {
+      "type": 0,
+      "value": "要重置此覆盖项吗？"
+    }
+  ],
+  "web.admin.devices.row.anomalyAriaLabel": [
+    {
+      "type": 0,
+      "value": "异常"
+    }
+  ],
+  "web.admin.devices.row.anomalyTitle": [
+    {
+      "type": 0,
+      "value": "异常：覆盖模式与同平台设备不同，或设备已闲置"
+    }
+  ],
+  "web.admin.devices.scope.allDevices": [
+    {
+      "type": 0,
+      "value": "所有设备"
+    }
+  ],
+  "web.admin.devices.scope.withOverrides": [
+    {
+      "type": 0,
+      "value": "有覆盖项的设备"
+    }
+  ],
+  "web.admin.devices.search.clear": [
+    {
+      "type": 0,
+      "value": "清除搜索"
+    }
+  ],
+  "web.admin.devices.search.placeholder": [
+    {
+      "type": 0,
+      "value": "搜索设备、用户、ID、个人资料……"
+    }
+  ],
+  "web.admin.devices.separator": [
+    {
+      "type": 0,
+      "value": "·"
+    }
+  ],
+  "web.admin.devices.settingsScope.allSettings": [
+    {
+      "type": 0,
+      "value": "所有设置"
+    }
+  ],
+  "web.admin.devices.settingsScope.noOverrides": [
+    {
+      "type": 0,
+      "value": "此设备还没有覆盖项，因此显示所有设备设置"
+    }
+  ],
+  "web.admin.devices.settingsScope.noProfile": [
+    {
+      "type": 0,
+      "value": "此设备还没有已注册的个人资料"
+    }
+  ],
+  "web.admin.devices.settingsScope.overrides": [
+    {
+      "type": 0,
+      "value": "覆盖项"
+    }
+  ],
+  "web.admin.devices.stats.anomalies": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "异常"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.devices.stats.density": [
+    {
+      "type": 0,
+      "value": "密度"
+    }
+  ],
+  "web.admin.devices.stats.devices": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "设备"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.devices.stats.overrides": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "覆盖项"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.devices.stats.profiles": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "个人资料"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.devices.stats.users": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "用户"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.devices.subtitle": [
+    {
+      "type": 0,
+      "value": "检查、调整和重置整个设备群中各个人资料的播放覆盖项。可按用户、平台或覆盖模式筛选。按"
+    },
+    {
+      "type": 8,
+      "value": "kbd",
+      "children": [
+        {
+          "type": 1,
+          "value": "shortcut"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": "跳转到其他管理页面。"
+    }
+  ],
+  "web.admin.devices.subtitleBrightnessTitle": [
+    {
+      "type": 0,
+      "value": "字幕亮度"
+    }
+  ],
+  "web.admin.devices.title": [
+    {
+      "type": 0,
+      "value": "设备"
+    }
+  ],
+  "web.admin.devices.unnamedDevice": [
+    {
+      "type": 0,
+      "value": "未命名设备"
+    }
+  ],
+  "web.admin.diagnostics.banner.disabled": [
+    {
+      "type": 0,
+      "value": "客户端诊断上传当前已关闭。使用上方的客户端上传开关即可开启。功能开启期间提交的报告可能仍显示在下方。"
+    }
+  ],
+  "web.admin.diagnostics.banner.storageUnavailable": [
+    {
+      "type": 0,
+      "value": "客户端诊断存储当前不可用。现有报告的元数据可能仍显示在下方。"
+    }
+  ],
+  "web.admin.diagnostics.columns.bundle": [
+    {
+      "type": 0,
+      "value": "数据包"
+    }
+  ],
+  "web.admin.diagnostics.columns.platform": [
+    {
+      "type": 0,
+      "value": "平台"
+    }
+  ],
+  "web.admin.diagnostics.columns.received": [
+    {
+      "type": 0,
+      "value": "接收时间"
+    }
+  ],
+  "web.admin.diagnostics.columns.shortId": [
+    {
+      "type": 0,
+      "value": "短ID"
+    }
+  ],
+  "web.admin.diagnostics.columns.state": [
+    {
+      "type": 0,
+      "value": "状态"
+    }
+  ],
+  "web.admin.diagnostics.columns.summary": [
+    {
+      "type": 0,
+      "value": "摘要"
+    }
+  ],
+  "web.admin.diagnostics.columns.type": [
+    {
+      "type": 0,
+      "value": "类型"
+    }
+  ],
+  "web.admin.diagnostics.columns.user": [
+    {
+      "type": 0,
+      "value": "用户"
+    }
+  ],
+  "web.admin.diagnostics.delete.confirm": [
+    {
+      "type": 0,
+      "value": "删除报告"
+    }
+  ],
+  "web.admin.diagnostics.delete.description": [
+    {
+      "type": 0,
+      "value": "这将永久删除报告"
+    },
+    {
+      "type": 1,
+      "value": "id"
+    },
+    {
+      "type": 0,
+      "value": "及其上传的数据包。"
+    }
+  ],
+  "web.admin.diagnostics.delete.title": [
+    {
+      "type": 0,
+      "value": "要删除诊断报告吗？"
+    }
+  ],
+  "web.admin.diagnostics.detail.app": [
+    {
+      "type": 0,
+      "value": "应用"
+    }
+  ],
+  "web.admin.diagnostics.detail.appVersionWithBuild": [
+    {
+      "type": 1,
+      "value": "version"
+    },
+    {
+      "type": 0,
+      "value": "（"
+    },
+    {
+      "type": 1,
+      "value": "build"
+    },
+    {
+      "type": 0,
+      "value": "）"
+    }
+  ],
+  "web.admin.diagnostics.detail.captured": [
+    {
+      "type": 0,
+      "value": "捕获时间"
+    }
+  ],
+  "web.admin.diagnostics.detail.compressed": [
+    {
+      "type": 0,
+      "value": "压缩后"
+    }
+  ],
+  "web.admin.diagnostics.detail.crashSummary": [
+    {
+      "type": 0,
+      "value": "崩溃摘要"
+    }
+  ],
+  "web.admin.diagnostics.detail.delete": [
+    {
+      "type": 0,
+      "value": "删除"
+    }
+  ],
+  "web.admin.diagnostics.detail.device": [
+    {
+      "type": 0,
+      "value": "设备"
+    }
+  ],
+  "web.admin.diagnostics.detail.download": [
+    {
+      "type": 0,
+      "value": "下载数据包"
+    }
+  ],
+  "web.admin.diagnostics.detail.downloadFailed": [
+    {
+      "type": 0,
+      "value": "无法下载诊断报告"
+    }
+  ],
+  "web.admin.diagnostics.detail.formFactor": [
+    {
+      "type": 0,
+      "value": "设备类型"
+    }
+  ],
+  "web.admin.diagnostics.detail.manifestJson": [
+    {
+      "type": 0,
+      "value": "完整清单JSON"
+    }
+  ],
+  "web.admin.diagnostics.detail.noPlaybackSessions": [
+    {
+      "type": 0,
+      "value": "未附带播放会话。"
+    }
+  ],
+  "web.admin.diagnostics.detail.onlyReadyDownloadable": [
+    {
+      "type": 0,
+      "value": "只能下载已就绪的报告。"
+    }
+  ],
+  "web.admin.diagnostics.detail.os": [
+    {
+      "type": 0,
+      "value": "操作系统"
+    }
+  ],
+  "web.admin.diagnostics.detail.playbackSessions": [
+    {
+      "type": 0,
+      "value": "播放会话"
+    }
+  ],
+  "web.admin.diagnostics.detail.preparing": [
+    {
+      "type": 0,
+      "value": "正在准备……"
+    }
+  ],
+  "web.admin.diagnostics.detail.profile": [
+    {
+      "type": 0,
+      "value": "个人资料"
+    }
+  ],
+  "web.admin.diagnostics.detail.received": [
+    {
+      "type": 0,
+      "value": "接收时间"
+    }
+  ],
+  "web.admin.diagnostics.detail.reportId": [
+    {
+      "type": 0,
+      "value": "报告ID"
+    }
+  ],
+  "web.admin.diagnostics.detail.state": [
+    {
+      "type": 0,
+      "value": "状态"
+    }
+  ],
+  "web.admin.diagnostics.detail.uncompressed": [
+    {
+      "type": 0,
+      "value": "未压缩"
+    }
+  ],
+  "web.admin.diagnostics.detail.user": [
+    {
+      "type": 0,
+      "value": "用户"
+    }
+  ],
+  "web.admin.diagnostics.empty.filtered": [
+    {
+      "type": 0,
+      "value": "没有符合这些筛选条件的报告。客户端可通过其诊断设置项创建报告。"
+    }
+  ],
+  "web.admin.diagnostics.empty.title": [
+    {
+      "type": 0,
+      "value": "没有诊断报告"
+    }
+  ],
+  "web.admin.diagnostics.empty.unfiltered": [
+    {
+      "type": 0,
+      "value": "用户可以在客户端设置中开启诊断，然后发送崩溃报告或手动报告。"
+    }
+  ],
+  "web.admin.diagnostics.filters.allPlatforms": [
+    {
+      "type": 0,
+      "value": "所有平台"
     }
   ],
   "web.admin.diagnostics.filters.allTypes": [
@@ -9814,6 +12314,12 @@
       "value": "请求页面不完整。请重新加载后重试。"
     }
   ],
+  "web.admin.errors.settingsPageInvalid": [
+    {
+      "type": 0,
+      "value": "设置页面无效。请重新加载设置。"
+    }
+  ],
   "web.admin.history.column.client": [
     {
       "type": 0,
@@ -15431,6 +17937,12 @@
       "value": "更新邀请码失败"
     }
   ],
+  "web.admin.settings.hooks.settings.conflict.title": [
+    {
+      "type": 0,
+      "value": "设置已在别处更改"
+    }
+  ],
   "web.admin.settings.invitations.capabilitiesFailed": [
     {
       "type": 0,
@@ -16463,10 +18975,22 @@
       "value": "请求"
     }
   ],
+  "web.admin.shell.nav.page.scheduledTasks.label": [
+    {
+      "type": 0,
+      "value": "计划任务"
+    }
+  ],
   "web.admin.shell.nav.page.users.label": [
     {
       "type": 0,
       "value": "用户"
+    }
+  ],
+  "web.admin.shell.nav.section.configure": [
+    {
+      "type": 0,
+      "value": "配置"
     }
   ],
   "web.admin.shell.nav.section.manage": [
@@ -16539,10 +19063,574 @@
       "value": "管理导航"
     }
   ],
+  "web.admin.tasks.actions.runNow": [
+    {
+      "type": 0,
+      "value": "立即运行"
+    }
+  ],
+  "web.admin.tasks.category.library": [
+    {
+      "type": 0,
+      "value": "媒体库"
+    }
+  ],
+  "web.admin.tasks.category.metadata": [
+    {
+      "type": 0,
+      "value": "元数据"
+    }
+  ],
+  "web.admin.tasks.category.system": [
+    {
+      "type": 0,
+      "value": "系统"
+    }
+  ],
+  "web.admin.tasks.detail.addTrigger": [
+    {
+      "type": 0,
+      "value": "添加触发器"
+    }
+  ],
+  "web.admin.tasks.detail.allTasks": [
+    {
+      "type": 0,
+      "value": "所有任务"
+    }
+  ],
+  "web.admin.tasks.detail.attemptBucket": [
+    {
+      "type": 0,
+      "value": "尝试"
+    },
+    {
+      "type": 1,
+      "value": "range"
+    },
+    {
+      "type": 0,
+      "value": "次"
+    }
+  ],
+  "web.admin.tasks.detail.backupSchedule": [
+    {
+      "type": 0,
+      "value": "此计划来自备份设置。请在"
+    },
+    {
+      "type": 8,
+      "value": "link",
+      "children": [
+        {
+          "type": 0,
+          "value": "服务器 › 备份"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": "中更改。"
+    }
+  ],
+  "web.admin.tasks.detail.breadcrumb.admin": [
+    {
+      "type": 0,
+      "value": "管理"
+    }
+  ],
+  "web.admin.tasks.detail.breadcrumb.label": [
+    {
+      "type": 0,
+      "value": "导航路径"
+    }
+  ],
+  "web.admin.tasks.detail.breadcrumb.tasks": [
+    {
+      "type": 0,
+      "value": "计划任务"
+    }
+  ],
+  "web.admin.tasks.detail.cancelRun": [
+    {
+      "type": 0,
+      "value": "取消"
+    }
+  ],
   "web.admin.tasks.detail.columns.attempts": [
     {
       "type": 0,
       "value": "尝试次数"
+    }
+  ],
+  "web.admin.tasks.detail.columns.item": [
+    {
+      "type": 0,
+      "value": "项目"
+    }
+  ],
+  "web.admin.tasks.detail.columns.lastAttempt": [
+    {
+      "type": 0,
+      "value": "上次尝试"
+    }
+  ],
+  "web.admin.tasks.detail.columns.nextRefresh": [
+    {
+      "type": 0,
+      "value": "下次刷新"
+    }
+  ],
+  "web.admin.tasks.detail.currentSavedSchedule": [
+    {
+      "type": 0,
+      "value": "当前已保存的计划："
+    }
+  ],
+  "web.admin.tasks.detail.dueSamples": [
+    {
+      "type": 0,
+      "value": "待刷新示例"
+    }
+  ],
+  "web.admin.tasks.detail.editSchedule": [
+    {
+      "type": 0,
+      "value": "编辑计划"
+    }
+  ],
+  "web.admin.tasks.detail.executionHistory": [
+    {
+      "type": 0,
+      "value": "运行历史"
+    }
+  ],
+  "web.admin.tasks.detail.history.columns.duration": [
+    {
+      "type": 0,
+      "value": "耗时"
+    }
+  ],
+  "web.admin.tasks.detail.history.columns.error": [
+    {
+      "type": 0,
+      "value": "错误"
+    }
+  ],
+  "web.admin.tasks.detail.history.columns.started": [
+    {
+      "type": 0,
+      "value": "开始时间"
+    }
+  ],
+  "web.admin.tasks.detail.history.columns.status": [
+    {
+      "type": 0,
+      "value": "状态"
+    }
+  ],
+  "web.admin.tasks.detail.history.empty": [
+    {
+      "type": 0,
+      "value": "没有运行历史。"
+    }
+  ],
+  "web.admin.tasks.detail.history.failedSteps": [
+    {
+      "type": 0,
+      "value": "失败的步骤："
+    },
+    {
+      "type": 1,
+      "value": "steps"
+    }
+  ],
+  "web.admin.tasks.detail.history.loadError": [
+    {
+      "type": 0,
+      "value": "无法加载历史。"
+    },
+    {
+      "type": 8,
+      "value": "restart",
+      "children": [
+        {
+          "type": 0,
+          "value": "重新加载历史"
+        }
+      ]
+    }
+  ],
+  "web.admin.tasks.detail.history.loadOlder": [
+    {
+      "type": 0,
+      "value": "加载更早的运行记录"
+    }
+  ],
+  "web.admin.tasks.detail.intervalUnit.hours": [
+    {
+      "type": 0,
+      "value": "小时"
+    }
+  ],
+  "web.admin.tasks.detail.intervalUnit.minutes": [
+    {
+      "type": 0,
+      "value": "分钟"
+    }
+  ],
+  "web.admin.tasks.detail.intervalUnit.seconds": [
+    {
+      "type": 0,
+      "value": "秒"
+    }
+  ],
+  "web.admin.tasks.detail.itemFallback": [
+    {
+      "type": 0,
+      "value": "项目"
+    }
+  ],
+  "web.admin.tasks.detail.loadErrorDescription": [
+    {
+      "type": 0,
+      "value": "加载时出错了。请稍后重试。"
+    }
+  ],
+  "web.admin.tasks.detail.loadErrorTitle": [
+    {
+      "type": 0,
+      "value": "无法加载此任务"
+    }
+  ],
+  "web.admin.tasks.detail.loading": [
+    {
+      "type": 0,
+      "value": "正在加载……"
+    }
+  ],
+  "web.admin.tasks.detail.manualOnly": [
+    {
+      "type": 0,
+      "value": "仅手动运行。选择立即运行以启动此任务。"
+    }
+  ],
+  "web.admin.tasks.detail.maxRuntime": [
+    {
+      "type": 0,
+      "value": "最长运行时间（不强制执行）："
+    }
+  ],
+  "web.admin.tasks.detail.maxRuntimeLabel": [
+    {
+      "type": 0,
+      "value": "最长运行时间："
+    }
+  ],
+  "web.admin.tasks.detail.maxRuntimeNone": [
+    {
+      "type": 0,
+      "value": "无"
+    }
+  ],
+  "web.admin.tasks.detail.maxRuntimeUnit": [
+    {
+      "type": 0,
+      "value": "分钟"
+    }
+  ],
+  "web.admin.tasks.detail.noDueItems": [
+    {
+      "type": 0,
+      "value": "目前没有待刷新的项目。"
+    }
+  ],
+  "web.admin.tasks.detail.noQueuedDebt": [
+    {
+      "type": 0,
+      "value": "队列中没有积压。"
+    }
+  ],
+  "web.admin.tasks.detail.noRecentErrors": [
+    {
+      "type": 0,
+      "value": "最近没有队列错误。"
+    }
+  ],
+  "web.admin.tasks.detail.noTriggers": [
+    {
+      "type": 0,
+      "value": "未配置触发器。"
+    }
+  ],
+  "web.admin.tasks.detail.notFoundDescription": [
+    {
+      "type": 0,
+      "value": "没有计划任务使用此键。它可能已被移除，或链接有误。"
+    }
+  ],
+  "web.admin.tasks.detail.notFoundTitle": [
+    {
+      "type": 0,
+      "value": "找不到任务"
+    }
+  ],
+  "web.admin.tasks.detail.queueHealth": [
+    {
+      "type": 0,
+      "value": "队列状况"
+    }
+  ],
+  "web.admin.tasks.detail.reasonBreakdown": [
+    {
+      "type": 0,
+      "value": "按原因细分"
+    }
+  ],
+  "web.admin.tasks.detail.recentErrorAttempts": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "type"
+            },
+            {
+              "type": 0,
+              "value": " · 尝试"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "次"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.tasks.detail.recentErrors": [
+    {
+      "type": 0,
+      "value": "最近的错误"
+    }
+  ],
+  "web.admin.tasks.detail.refreshFailed": [
+    {
+      "type": 0,
+      "value": "刷新失败。请查看管理员诊断信息了解详情。"
+    }
+  ],
+  "web.admin.tasks.detail.reviewSchedule": [
+    {
+      "type": 0,
+      "value": "查看当前计划"
+    }
+  ],
+  "web.admin.tasks.detail.sampleEpisode": [
+    {
+      "type": 1,
+      "value": "code"
+    },
+    {
+      "type": 0,
+      "value": " "
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
+  "web.admin.tasks.detail.sampleSeriesEpisode": [
+    {
+      "type": 1,
+      "value": "series"
+    },
+    {
+      "type": 0,
+      "value": " - "
+    },
+    {
+      "type": 1,
+      "value": "code"
+    },
+    {
+      "type": 0,
+      "value": " "
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
+  "web.admin.tasks.detail.sampleTitle": [
+    {
+      "type": 1,
+      "value": "series"
+    },
+    {
+      "type": 0,
+      "value": " - "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    }
+  ],
+  "web.admin.tasks.detail.scanLibrariesNote": [
+    {
+      "type": 0,
+      "value": "此任务历史记录的是将各媒体库扫描加入队列所用的时间。实际扫描工作在后台继续进行，可在"
+    },
+    {
+      "type": 8,
+      "value": "link",
+      "children": [
+        {
+          "type": 0,
+          "value": "管理媒体库"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": "和服务器活动中跟踪。"
+    }
+  ],
+  "web.admin.tasks.detail.schedule": [
+    {
+      "type": 0,
+      "value": "计划"
+    }
+  ],
+  "web.admin.tasks.detail.triggerType.daily": [
+    {
+      "type": 0,
+      "value": "每天"
+    }
+  ],
+  "web.admin.tasks.detail.triggerType.interval": [
+    {
+      "type": 0,
+      "value": "间隔"
+    }
+  ],
+  "web.admin.tasks.detail.triggerType.startup": [
+    {
+      "type": 0,
+      "value": "启动时"
+    }
+  ],
+  "web.admin.tasks.detail.triggerType.weekly": [
+    {
+      "type": 0,
+      "value": "每周"
+    }
+  ],
+  "web.admin.tasks.detail.useRevision": [
+    {
+      "type": 0,
+      "value": "使用此版本并保留我的草稿"
+    }
+  ],
+  "web.admin.tasks.duration.hoursMinutes": [
+    {
+      "type": 1,
+      "value": "hours"
+    },
+    {
+      "type": 0,
+      "value": "小时"
+    },
+    {
+      "type": 1,
+      "value": "minutes"
+    },
+    {
+      "type": 0,
+      "value": "分钟"
+    }
+  ],
+  "web.admin.tasks.duration.milliseconds": [
+    {
+      "type": 1,
+      "value": "ms"
+    },
+    {
+      "type": 0,
+      "value": "毫秒"
+    }
+  ],
+  "web.admin.tasks.duration.minutesSeconds": [
+    {
+      "type": 1,
+      "value": "minutes"
+    },
+    {
+      "type": 0,
+      "value": "分钟"
+    },
+    {
+      "type": 1,
+      "value": "seconds"
+    },
+    {
+      "type": 0,
+      "value": "秒"
+    }
+  ],
+  "web.admin.tasks.duration.seconds": [
+    {
+      "type": 1,
+      "value": "seconds"
+    },
+    {
+      "type": 0,
+      "value": "秒"
+    }
+  ],
+  "web.admin.tasks.duration.underOneMs": [
+    {
+      "type": 0,
+      "value": "<1毫秒"
+    }
+  ],
+  "web.admin.tasks.hooks.tasks.cancelRequested": [
+    {
+      "type": 0,
+      "value": "已在此服务器上请求取消"
+    }
+  ],
+  "web.admin.tasks.hooks.tasks.outcomeUnknown": [
+    {
+      "type": 0,
+      "value": "结果未知。请先检查任务当前状态，再重试。"
+    }
+  ],
+  "web.admin.tasks.hooks.tasks.scheduleChanged": [
+    {
+      "type": 0,
+      "value": "计划已更改。你的草稿已保留。请先查看当前计划，再提交新的修改。"
+    }
+  ],
+  "web.admin.tasks.hooks.tasks.scheduleSaved": [
+    {
+      "type": 0,
+      "value": "计划已保存并在此服务器上生效。其他服务器会在重启时加载。"
+    }
+  ],
+  "web.admin.tasks.hooks.tasks.started": [
+    {
+      "type": 0,
+      "value": "任务已在此服务器上启动"
     }
   ],
   "web.admin.tasks.lib.taskProgress.percent": [
@@ -16555,10 +19643,272 @@
       "value": "%"
     }
   ],
+  "web.admin.tasks.nextRun.inDays": [
+    {
+      "type": 1,
+      "value": "days"
+    },
+    {
+      "type": 0,
+      "value": "天后"
+    }
+  ],
+  "web.admin.tasks.nextRun.inHours": [
+    {
+      "type": 1,
+      "value": "hours"
+    },
+    {
+      "type": 0,
+      "value": "小时后"
+    }
+  ],
+  "web.admin.tasks.nextRun.inMinutes": [
+    {
+      "type": 1,
+      "value": "minutes"
+    },
+    {
+      "type": 0,
+      "value": "分钟后"
+    }
+  ],
+  "web.admin.tasks.nextRun.overdue": [
+    {
+      "type": 0,
+      "value": "已逾期"
+    }
+  ],
+  "web.admin.tasks.onDemand.description": [
+    {
+      "type": 0,
+      "value": "这些任务从不按计划运行。可用于修复和一次性维护。"
+    }
+  ],
+  "web.admin.tasks.onDemand.label": [
+    {
+      "type": 0,
+      "value": "按需运行"
+    }
+  ],
+  "web.admin.tasks.page.loading": [
+    {
+      "type": 0,
+      "value": "正在加载任务……"
+    }
+  ],
+  "web.admin.tasks.page.subtitle": [
+    {
+      "type": 0,
+      "value": "查看和管理后台任务。你可以手动触发任务或调整其计划，包括任务是否在服务器启动时运行。无需关注的内部工作节点会自动运行，不在此列出。"
+    }
+  ],
+  "web.admin.tasks.page.title": [
+    {
+      "type": 0,
+      "value": "计划任务"
+    }
+  ],
+  "web.admin.tasks.progress.cancelling": [
+    {
+      "type": 0,
+      "value": "正在取消……"
+    }
+  ],
+  "web.admin.tasks.progress.running": [
+    {
+      "type": 0,
+      "value": "正在运行"
+    }
+  ],
+  "web.admin.tasks.refreshMetrics.backlog": [
+    {
+      "type": 0,
+      "value": "刷新积压"
+    }
+  ],
+  "web.admin.tasks.refreshMetrics.due": [
+    {
+      "type": 0,
+      "value": "待刷新"
+    }
+  ],
+  "web.admin.tasks.refreshMetrics.nextClaimTimeout": [
+    {
+      "type": 0,
+      "value": "下次认领超时"
+    }
+  ],
+  "web.admin.tasks.refreshMetrics.processing": [
+    {
+      "type": 0,
+      "value": "正在处理"
+    }
+  ],
+  "web.admin.tasks.refreshMetrics.reasonCount": [
+    {
+      "type": 1,
+      "value": "reason"
+    },
+    {
+      "type": 0,
+      "value": "："
+    },
+    {
+      "type": 1,
+      "value": "count"
+    }
+  ],
+  "web.admin.tasks.refreshMetrics.waitingSince": [
+    {
+      "type": 0,
+      "value": "等待起始时间"
+    }
+  ],
+  "web.admin.tasks.refreshReason.coreMetadataIncomplete": [
+    {
+      "type": 0,
+      "value": "核心元数据不完整"
+    }
+  ],
+  "web.admin.tasks.refreshReason.episodeIncomplete": [
+    {
+      "type": 0,
+      "value": "集信息不完整"
+    }
+  ],
+  "web.admin.tasks.refreshReason.providerArtwork": [
+    {
+      "type": 0,
+      "value": "提供商图片"
+    }
+  ],
+  "web.admin.tasks.refreshReason.providerIdIncomplete": [
+    {
+      "type": 0,
+      "value": "提供商ID不完整"
+    }
+  ],
+  "web.admin.tasks.refreshReason.refreshFailure": [
+    {
+      "type": 0,
+      "value": "刷新失败"
+    }
+  ],
+  "web.admin.tasks.refreshReason.staleProviderId": [
+    {
+      "type": 0,
+      "value": "提供商ID已过期"
+    }
+  ],
+  "web.admin.tasks.refreshReason.trailersRequested": [
+    {
+      "type": 0,
+      "value": "已请求预告片"
+    }
+  ],
+  "web.admin.tasks.row.lastRun": [
+    {
+      "type": 0,
+      "value": "· 上次运行："
+    },
+    {
+      "type": 1,
+      "value": "time"
+    }
+  ],
+  "web.admin.tasks.row.lastRunWithDuration": [
+    {
+      "type": 0,
+      "value": "· 上次运行："
+    },
+    {
+      "type": 1,
+      "value": "time"
+    },
+    {
+      "type": 0,
+      "value": " · 耗时："
+    },
+    {
+      "type": 1,
+      "value": "duration"
+    }
+  ],
+  "web.admin.tasks.row.manualOnly": [
+    {
+      "type": 0,
+      "value": "仅手动运行"
+    }
+  ],
+  "web.admin.tasks.row.neverRun": [
+    {
+      "type": 0,
+      "value": "· 从未运行"
+    }
+  ],
+  "web.admin.tasks.row.next": [
+    {
+      "type": 0,
+      "value": "· 下次："
+    },
+    {
+      "type": 1,
+      "value": "next"
+    }
+  ],
+  "web.admin.tasks.row.noSchedule": [
+    {
+      "type": 0,
+      "value": "无计划"
+    }
+  ],
+  "web.admin.tasks.row.overdue": [
+    {
+      "type": 0,
+      "value": "已逾期"
+    }
+  ],
+  "web.admin.tasks.row.starting": [
+    {
+      "type": 0,
+      "value": "正在启动……"
+    }
+  ],
+  "web.admin.tasks.row.stop": [
+    {
+      "type": 0,
+      "value": "停止"
+    }
+  ],
+  "web.admin.tasks.row.stopTitle": [
+    {
+      "type": 0,
+      "value": "停止此次任务运行"
+    }
+  ],
+  "web.admin.tasks.row.stopping": [
+    {
+      "type": 0,
+      "value": "正在停止……"
+    }
+  ],
+  "web.admin.tasks.task.autoscan_poll.description": [
+    {
+      "type": 0,
+      "value": "轮询已安装的扫描来源提供商以检测更改，并将重新扫描加入队列"
+    }
+  ],
   "web.admin.tasks.task.autoscan_poll.name": [
     {
       "type": 0,
       "value": "Autoscan轮询"
+    }
+  ],
+  "web.admin.tasks.task.autoscan_webhook_retry.description": [
+    {
+      "type": 0,
+      "value": "重试已持久接收的Autoscan webhook投递"
     }
   ],
   "web.admin.tasks.task.autoscan_webhook_retry.name": [
@@ -16567,10 +19917,34 @@
       "value": "Autoscan webhook重试"
     }
   ],
+  "web.admin.tasks.task.backfill_attachment_bitrate.description": [
+    {
+      "type": 0,
+      "value": "对于在Silo将内嵌字体排除在比特率计算之外之前扫描的含ASS字幕的MKV文件，重新读取其文件头，使这些文件不会因实际不会串流的比特率而被转码。"
+    }
+  ],
+  "web.admin.tasks.task.backfill_attachment_bitrate.name": [
+    {
+      "type": 0,
+      "value": "修正含内嵌字体文件的比特率"
+    }
+  ],
+  "web.admin.tasks.task.backfill_ebook_metadata.description": [
+    {
+      "type": 0,
+      "value": "补全旧版电子书积压数据，且不与计划的元数据同步争用资源"
+    }
+  ],
   "web.admin.tasks.task.backfill_ebook_metadata.name": [
     {
       "type": 0,
       "value": "回填电子书元数据"
+    }
+  ],
+  "web.admin.tasks.task.backfill_hdr10_plus.description": [
+    {
+      "type": 0,
+      "value": "对于在Silo支持检测HDR10+之前扫描的HDR视频，每个文件读取一次首帧，使HDR10+文件被标记为HDR10+而非HDR10。"
     }
   ],
   "web.admin.tasks.task.backfill_hdr10_plus.name": [
@@ -16579,10 +19953,22 @@
       "value": "检测HDR10+视频"
     }
   ],
+  "web.admin.tasks.task.backfill_matroska_track_numbers.description": [
+    {
+      "type": 0,
+      "value": "对于在Silo记录字幕轨道编号之前扫描的含文本字幕的MKV文件，每个文件读取一次轨道列表，使应用无需服务器提取即可显示内嵌字幕。"
+    }
+  ],
   "web.admin.tasks.task.backfill_matroska_track_numbers.name": [
     {
       "type": 0,
       "value": "记录Matroska字幕轨道编号"
+    }
+  ],
+  "web.admin.tasks.task.backfill_media_item_aliases.description": [
+    {
+      "type": 0,
+      "value": "以可续传的批次，根据现有的原始和本地化媒体标题生成可搜索的别名。"
     }
   ],
   "web.admin.tasks.task.backfill_media_item_aliases.name": [
@@ -16591,10 +19977,22 @@
       "value": "回填媒体项目别名"
     }
   ],
+  "web.admin.tasks.task.backfill_metadata_images.description": [
+    {
+      "type": 0,
+      "value": "手动在整个目录中查找并缓存缺失的提供商图片"
+    }
+  ],
   "web.admin.tasks.task.backfill_metadata_images.name": [
     {
       "type": 0,
       "value": "回填元数据图片"
+    }
+  ],
+  "web.admin.tasks.task.backup.description": [
+    {
+      "type": 0,
+      "value": "将数据库和上传的文件备份到备份目标位置，然后删除超出配置数量的备份"
     }
   ],
   "web.admin.tasks.task.backup.name": [
@@ -16603,10 +20001,22 @@
       "value": "备份服务器"
     }
   ],
+  "web.admin.tasks.task.bulk_metadata_enrichment.description": [
+    {
+      "type": 0,
+      "value": "使用支持批量请求的扩充提供商（如MDBList），一次查询多部电影和剧集"
+    }
+  ],
   "web.admin.tasks.task.bulk_metadata_enrichment.name": [
     {
       "type": 0,
       "value": "批量元数据扩充"
+    }
+  ],
+  "web.admin.tasks.task.cache_metadata_images.description": [
+    {
+      "type": 0,
+      "value": "仅处理已由扫描、刷新和元数据更改加入队列的图片"
     }
   ],
   "web.admin.tasks.task.cache_metadata_images.name": [
@@ -16615,10 +20025,22 @@
       "value": "缓存元数据图片"
     }
   ],
+  "web.admin.tasks.task.chapter_thumbnail_backfill.description": [
+    {
+      "type": 0,
+      "value": "为已启用此功能的媒体库生成缺失的章节缩略图"
+    }
+  ],
   "web.admin.tasks.task.chapter_thumbnail_backfill.name": [
     {
       "type": 0,
       "value": "回填章节缩略图"
+    }
+  ],
+  "web.admin.tasks.task.check_plugin_updates.description": [
+    {
+      "type": 0,
+      "value": "获取插件仓库，并应用或记录可用的插件更新"
     }
   ],
   "web.admin.tasks.task.check_plugin_updates.name": [
@@ -16627,10 +20049,22 @@
       "value": "检查插件更新"
     }
   ],
+  "web.admin.tasks.task.cleanup_activity_log.description": [
+    {
+      "type": 0,
+      "value": "清理已过期的活动日志行和分区"
+    }
+  ],
   "web.admin.tasks.task.cleanup_activity_log.name": [
     {
       "type": 0,
       "value": "清理活动日志"
+    }
+  ],
+  "web.admin.tasks.task.cleanup_artwork_revisions.description": [
+    {
+      "type": 0,
+      "value": "在宽限期后，删除没有任何目录记录引用的未发布或已被替换的不可变图片版本。"
     }
   ],
   "web.admin.tasks.task.cleanup_artwork_revisions.name": [
@@ -16639,10 +20073,22 @@
       "value": "清理图片版本"
     }
   ],
+  "web.admin.tasks.task.cleanup_auth_sessions.description": [
+    {
+      "type": 0,
+      "value": "删除已过期的登录会话，无论是否已撤销"
+    }
+  ],
   "web.admin.tasks.task.cleanup_auth_sessions.name": [
     {
       "type": 0,
       "value": "清理已过期的登录会话"
+    }
+  ],
+  "web.admin.tasks.task.cleanup_autoscan_events.description": [
+    {
+      "type": 0,
+      "value": "从活动历史中清理旧的Autoscan轮询和webhook事件"
     }
   ],
   "web.admin.tasks.task.cleanup_autoscan_events.name": [
@@ -16651,10 +20097,22 @@
       "value": "清理Autoscan事件"
     }
   ],
+  "web.admin.tasks.task.cleanup_catalog_search_index_events.description": [
+    {
+      "type": 0,
+      "value": "在恢复窗口期后，清理已确认的目录搜索发件箱事件。"
+    }
+  ],
   "web.admin.tasks.task.cleanup_catalog_search_index_events.name": [
     {
       "type": 0,
       "value": "清理目录搜索索引事件"
+    }
+  ],
+  "web.admin.tasks.task.cleanup_chapter_thumbnail_originals.description": [
+    {
+      "type": 0,
+      "value": "删除早期版本存储的全尺寸章节缩略图。客户端只加载300px缩略图；存储中不再有此类图片时，此任务会停止。"
     }
   ],
   "web.admin.tasks.task.cleanup_chapter_thumbnail_originals.name": [
@@ -16663,10 +20121,22 @@
       "value": "清理全尺寸章节缩略图"
     }
   ],
+  "web.admin.tasks.task.cleanup_client_diagnostics.description": [
+    {
+      "type": 0,
+      "value": "清理已过期的客户端诊断报告和孤立的数据包"
+    }
+  ],
   "web.admin.tasks.task.cleanup_client_diagnostics.name": [
     {
       "type": 0,
       "value": "清理客户端诊断"
+    }
+  ],
+  "web.admin.tasks.task.cleanup_device_logins.description": [
+    {
+      "type": 0,
+      "value": "删除早已过期的设备登录请求"
     }
   ],
   "web.admin.tasks.task.cleanup_device_logins.name": [
@@ -16675,10 +20145,22 @@
       "value": "清理已过期的设备登录请求"
     }
   ],
+  "web.admin.tasks.task.cleanup_oauth_flows.description": [
+    {
+      "type": 0,
+      "value": "删除早已过期的OAuth登录流程"
+    }
+  ],
   "web.admin.tasks.task.cleanup_oauth_flows.name": [
     {
       "type": 0,
       "value": "清理已过期的OAuth登录流程"
+    }
+  ],
+  "web.admin.tasks.task.cleanup_operational_log.description": [
+    {
+      "type": 0,
+      "value": "清理已过期的运行日志行和分区"
     }
   ],
   "web.admin.tasks.task.cleanup_operational_log.name": [
@@ -16687,10 +20169,22 @@
       "value": "清理运行日志"
     }
   ],
+  "web.admin.tasks.task.cleanup_orphaned_media_items.description": [
+    {
+      "type": 0,
+      "value": "删除没有文件、媒体库归属或持久用户/同步引用的已分离临时媒体项目。"
+    }
+  ],
   "web.admin.tasks.task.cleanup_orphaned_media_items.name": [
     {
       "type": 0,
       "value": "清理孤立的媒体项目"
+    }
+  ],
+  "web.admin.tasks.task.cleanup_policy_decision_log.description": [
+    {
+      "type": 0,
+      "value": "清理已过期的策略决策日志行和分区"
     }
   ],
   "web.admin.tasks.task.cleanup_policy_decision_log.name": [
@@ -16699,10 +20193,22 @@
       "value": "清理策略决策日志"
     }
   ],
+  "web.admin.tasks.task.cleanup_removed_media_images.description": [
+    {
+      "type": 0,
+      "value": "在宽限期后，删除已从目录中移除的媒体文件的章节缩略图和拖动预览，以及已被替换的拖动预览。"
+    }
+  ],
   "web.admin.tasks.task.cleanup_removed_media_images.name": [
     {
       "type": 0,
       "value": "清理已移除媒体的图片"
+    }
+  ],
+  "web.admin.tasks.task.cleanup_task_history.description": [
+    {
+      "type": 0,
+      "value": "清理旧的后台任务运行历史"
     }
   ],
   "web.admin.tasks.task.cleanup_task_history.name": [
@@ -16711,10 +20217,22 @@
       "value": "清理任务历史"
     }
   ],
+  "web.admin.tasks.task.contribute_markers.description": [
+    {
+      "type": 0,
+      "value": "将此服务器检测到的符合条件的片头和片尾发送给已开启自动共享的提供商，并重新发送保存时未能送达的手动标记。"
+    }
+  ],
   "web.admin.tasks.task.contribute_markers.name": [
     {
       "type": 0,
       "value": "共享检测到的标记"
+    }
+  ],
+  "web.admin.tasks.task.database_maintenance.description": [
+    {
+      "type": 0,
+      "value": "清理已过期的活动和策略日志、任务历史、Autoscan事件、扫描运行记录、登录会话、设备登录请求、OAuth登录流程、搜索索引事件和通知，并准备即将使用的日志分区"
     }
   ],
   "web.admin.tasks.task.database_maintenance.name": [
@@ -16723,10 +20241,22 @@
       "value": "数据库维护"
     }
   ],
+  "web.admin.tasks.task.detect_intro_markers.description": [
+    {
+      "type": 0,
+      "value": "在已启用标记检测的媒体库中分析文件的片头和片尾。"
+    }
+  ],
   "web.admin.tasks.task.detect_intro_markers.name": [
     {
       "type": 0,
       "value": "在此服务器上检测标记"
+    }
+  ],
+  "web.admin.tasks.task.encode_download_artifacts.description": [
+    {
+      "type": 0,
+      "value": "编码队列中的Remux/转码下载文件，恢复滞留的作业，并清除旧文件"
     }
   ],
   "web.admin.tasks.task.encode_download_artifacts.name": [
@@ -16735,10 +20265,34 @@
       "value": "准备下载文件"
     }
   ],
+  "web.admin.tasks.task.generate_extra_stills.description": [
+    {
+      "type": 0,
+      "value": "为旁边没有图片文件的每个本地花絮截取一帧"
+    }
+  ],
   "web.admin.tasks.task.generate_extra_stills.name": [
     {
       "type": 0,
       "value": "生成花絮缩略图"
+    }
+  ],
+  "web.admin.tasks.task.issue_work.description": [
+    {
+      "type": 0,
+      "value": "向报告者通知问题的更新，并与问题跟踪器同步状态"
+    }
+  ],
+  "web.admin.tasks.task.issue_work.name": [
+    {
+      "type": 0,
+      "value": "处理问题"
+    }
+  ],
+  "web.admin.tasks.task.match_media.description": [
+    {
+      "type": 0,
+      "value": "将未匹配的媒体文件与提供商的元数据进行匹配"
     }
   ],
   "web.admin.tasks.task.match_media.name": [
@@ -16747,10 +20301,22 @@
       "value": "匹配媒体文件"
     }
   ],
+  "web.admin.tasks.task.notifications_retention.description": [
+    {
+      "type": 0,
+      "value": "根据保留设置清理旧通知和已处理的发布事件。"
+    }
+  ],
   "web.admin.tasks.task.notifications_retention.name": [
     {
       "type": 0,
       "value": "清理通知"
+    }
+  ],
+  "web.admin.tasks.task.queue_seek_previews.description": [
+    {
+      "type": 0,
+      "value": "为已开启拖动预览的媒体库中的视频文件将预览加入队列，并将与文件或设置不再匹配的预览重新加入队列。"
     }
   ],
   "web.admin.tasks.task.queue_seek_previews.name": [
@@ -16759,10 +20325,22 @@
       "value": "将拖动预览加入队列"
     }
   ],
+  "web.admin.tasks.task.rebuild_catalog_search_index.description": [
+    {
+      "type": 0,
+      "value": "从PostgreSQL重建已配置的Meilisearch目录索引。"
+    }
+  ],
   "web.admin.tasks.task.rebuild_catalog_search_index.name": [
     {
       "type": 0,
       "value": "重建目录搜索索引"
+    }
+  ],
+  "web.admin.tasks.task.rebuild_release_interest.description": [
+    {
+      "type": 0,
+      "value": "重新计算各个人资料关注哪些剧集（收藏、待看清单、观看进度），用于新集通知。"
     }
   ],
   "web.admin.tasks.task.rebuild_release_interest.name": [
@@ -16771,10 +20349,22 @@
       "value": "重建通知关注"
     }
   ],
+  "web.admin.tasks.task.recheck_external_identities.description": [
+    {
+      "type": 0,
+      "value": "向外部登录提供商查询持有API密钥或空闲会话的账户，并撤销提供商不再允许的账户的访问权限"
+    }
+  ],
   "web.admin.tasks.task.recheck_external_identities.name": [
     {
       "type": 0,
       "value": "重新检查外部登录账户"
+    }
+  ],
+  "web.admin.tasks.task.reconcile_artwork_cache.description": [
+    {
+      "type": 0,
+      "value": "手动对照对象存储验证已缓存的图片；缺失的记录可能会在整个媒体库中被重置，需要明确运行回填元数据图片任务"
     }
   ],
   "web.admin.tasks.task.reconcile_artwork_cache.name": [
@@ -16783,10 +20373,22 @@
       "value": "核对图片缓存"
     }
   ],
+  "web.admin.tasks.task.reconcile_requests.description": [
+    {
+      "type": 0,
+      "value": "对照请求插件和Silo目录检查已批准和进行中的媒体请求"
+    }
+  ],
   "web.admin.tasks.task.reconcile_requests.name": [
     {
       "type": 0,
       "value": "核对请求"
+    }
+  ],
+  "web.admin.tasks.task.reconcile_watch_history.description": [
+    {
+      "type": 0,
+      "value": "使用存储的稳定标识，对照当前媒体目录重新解析孤立的观看历史记录。"
     }
   ],
   "web.admin.tasks.task.reconcile_watch_history.name": [
@@ -16795,10 +20397,22 @@
       "value": "核对观看历史"
     }
   ],
+  "web.admin.tasks.task.refresh_all_library_metadata.description": [
+    {
+      "type": 0,
+      "value": "为所有已启用媒体库中的每个项目重新获取提供商元数据。仅在手动启动时运行；大型媒体库可能需要数小时，并会发出大量提供商请求"
+    }
+  ],
   "web.admin.tasks.task.refresh_all_library_metadata.name": [
     {
       "type": 0,
       "value": "刷新所有媒体库元数据"
+    }
+  ],
+  "web.admin.tasks.task.refresh_anime_ids.description": [
+    {
+      "type": 0,
+      "value": "下载基于AniDB的动画列表，请求路由使用该列表识别TMDB未标记的动画"
     }
   ],
   "web.admin.tasks.task.refresh_anime_ids.name": [
@@ -16807,10 +20421,22 @@
       "value": "刷新动画列表"
     }
   ],
+  "web.admin.tasks.task.refresh_metadata.description": [
+    {
+      "type": 0,
+      "value": "从提供商刷新现有媒体项目的过期元数据"
+    }
+  ],
   "web.admin.tasks.task.refresh_metadata.name": [
     {
       "type": 0,
       "value": "刷新元数据"
+    }
+  ],
+  "web.admin.tasks.task.refresh_request_discover_lists.description": [
+    {
+      "type": 0,
+      "value": "下载请求发现页面中列表行所使用的TMDB和MDBList列表"
     }
   ],
   "web.admin.tasks.task.refresh_request_discover_lists.name": [
@@ -16819,10 +20445,22 @@
       "value": "刷新请求发现列表"
     }
   ],
+  "web.admin.tasks.task.refresh_request_downloads.description": [
+    {
+      "type": 0,
+      "value": "刷新请求插件正在下载的媒体请求的下载进度"
+    }
+  ],
   "web.admin.tasks.task.refresh_request_downloads.name": [
     {
       "type": 0,
       "value": "刷新请求下载"
+    }
+  ],
+  "web.admin.tasks.task.refresh_seasonal_lists.description": [
+    {
+      "type": 0,
+      "value": "在每个节日前下载首页季节精选行所使用的精选MDBList列表"
     }
   ],
   "web.admin.tasks.task.refresh_seasonal_lists.name": [
@@ -16831,10 +20469,34 @@
       "value": "刷新季节列表"
     }
   ],
+  "web.admin.tasks.task.refresh_series_air_dates.description": [
+    {
+      "type": 0,
+      "value": "对于下一集已播出的剧集，更新其最新播出集的日期。"
+    }
+  ],
   "web.admin.tasks.task.refresh_series_air_dates.name": [
     {
       "type": 0,
       "value": "刷新剧集播出日期"
+    }
+  ],
+  "web.admin.tasks.task.refresh_taste_seed_engagement.description": [
+    {
+      "type": 0,
+      "value": "统计过去180天内观看过每部作品的个人资料数量，据此对“选择你喜爱的内容”中提供的作品进行排序"
+    }
+  ],
+  "web.admin.tasks.task.refresh_taste_seed_engagement.name": [
+    {
+      "type": 0,
+      "value": "刷新喜好选择器排名"
+    }
+  ],
+  "web.admin.tasks.task.refresh_trending_discover.description": [
+    {
+      "type": 0,
+      "value": "刷新为热门发现首页版块和日历热门视图保存的外部热门列表（TMDB）"
     }
   ],
   "web.admin.tasks.task.refresh_trending_discover.name": [
@@ -16843,10 +20505,22 @@
       "value": "刷新热门发现"
     }
   ],
+  "web.admin.tasks.task.release_stored_artwork.description": [
+    {
+      "type": 0,
+      "value": "在提供商图片未保存到存储期间，将已存储的图片重新指向其提供商，并为只能由提供商替换的图片将刷新加入队列"
+    }
+  ],
   "web.admin.tasks.task.release_stored_artwork.name": [
     {
       "type": 0,
       "value": "释放已存储的图片"
+    }
+  ],
+  "web.admin.tasks.task.repair_provider_id_integrity.description": [
+    {
+      "type": 0,
+      "value": "修复media_items表中提供商ID列与规范化提供商ID行之间的不一致。"
     }
   ],
   "web.admin.tasks.task.repair_provider_id_integrity.name": [
@@ -16855,10 +20529,22 @@
       "value": "修复提供商ID完整性"
     }
   ],
+  "web.admin.tasks.task.scan_libraries.description": [
+    {
+      "type": 0,
+      "value": "为所有已启用的媒体库将持久的完整媒体库扫描加入队列；实际扫描进度可在管理媒体库和服务器活动中查看"
+    }
+  ],
   "web.admin.tasks.task.scan_libraries.name": [
     {
       "type": 0,
       "value": "将媒体库扫描加入队列"
+    }
+  ],
+  "web.admin.tasks.task.seed_content_availability.description": [
+    {
+      "type": 0,
+      "value": "将现有的集和电影存档内容记录为已发布，使新内容通知只针对之后加入的项目发送。"
     }
   ],
   "web.admin.tasks.task.seed_content_availability.name": [
@@ -16867,10 +20553,22 @@
       "value": "初始化内容可用性"
     }
   ],
+  "web.admin.tasks.task.setting_mutations_retention.description": [
+    {
+      "type": 0,
+      "value": "从每个用户的存储中删除已过期的设置更改幂等回执。"
+    }
+  ],
   "web.admin.tasks.task.setting_mutations_retention.name": [
     {
       "type": 0,
       "value": "清理设置更改回执"
+    }
+  ],
+  "web.admin.tasks.task.summarize_api_usage.description": [
+    {
+      "type": 0,
+      "value": "按登录会话统计API请求数，用于仪表板的API客户端卡片"
     }
   ],
   "web.admin.tasks.task.summarize_api_usage.name": [
@@ -16879,10 +20577,22 @@
       "value": "汇总API使用情况"
     }
   ],
+  "web.admin.tasks.task.sweep_artwork_storage.description": [
+    {
+      "type": 0,
+      "value": "删除没有任何目录记录引用的已缓存图片对象，回收图片垃圾回收器未处理到的版本"
+    }
+  ],
   "web.admin.tasks.task.sweep_artwork_storage.name": [
     {
       "type": 0,
       "value": "清理图片存储"
+    }
+  ],
+  "web.admin.tasks.task.sweep_orphaned_media_images.description": [
+    {
+      "type": 0,
+      "value": "查找已不再被引用的章节缩略图和跳转预览图，并安排删除。"
     }
   ],
   "web.admin.tasks.task.sweep_orphaned_media_images.name": [
@@ -16891,10 +20601,22 @@
       "value": "清理孤立的媒体图片"
     }
   ],
+  "web.admin.tasks.task.sync_audiobook_metadata.description": [
+    {
+      "type": 0,
+      "value": "为尚未补充信息的有声书获取元数据（封面、简介、朗读者）"
+    }
+  ],
   "web.admin.tasks.task.sync_audiobook_metadata.name": [
     {
       "type": 0,
       "value": "同步有声书元数据"
+    }
+  ],
+  "web.admin.tasks.task.sync_catalog_search_index.description": [
+    {
+      "type": 0,
+      "value": "在需要时构建或升级Meilisearch目录索引，然后同步待处理的目录更改。"
     }
   ],
   "web.admin.tasks.task.sync_catalog_search_index.name": [
@@ -16903,10 +20625,22 @@
       "value": "同步目录搜索索引"
     }
   ],
+  "web.admin.tasks.task.sync_collections.description": [
+    {
+      "type": 0,
+      "value": "同步设置了自动同步计划的合集"
+    }
+  ],
   "web.admin.tasks.task.sync_collections.name": [
     {
       "type": 0,
       "value": "同步合集"
+    }
+  ],
+  "web.admin.tasks.task.sync_ebook_metadata.description": [
+    {
+      "type": 0,
+      "value": "为新电子书和需要定期刷新的电子书获取元数据"
     }
   ],
   "web.admin.tasks.task.sync_ebook_metadata.name": [
@@ -16915,10 +20649,22 @@
       "value": "同步电子书元数据"
     }
   ],
+  "web.admin.tasks.task.sync_manga_metadata.description": [
+    {
+      "type": 0,
+      "value": "为尚未补充信息的漫画获取元数据（封面、简介、作者）"
+    }
+  ],
   "web.admin.tasks.task.sync_manga_metadata.name": [
     {
       "type": 0,
       "value": "同步漫画元数据"
+    }
+  ],
+  "web.admin.tasks.task.sync_markers.description": [
+    {
+      "type": 0,
+      "value": "从已启用的在线提供商获取缺失的标记，并刷新已保存的标记。需要开启保存到媒体库。"
     }
   ],
   "web.admin.tasks.task.sync_markers.name": [
@@ -16927,10 +20673,22 @@
       "value": "同步在线标记"
     }
   ],
+  "web.admin.tasks.task.sync_movie_box_sets.description": [
+    {
+      "type": 0,
+      "value": "在开启了系列电影的媒体库中，查找每部电影所属的TMDB系列电影，并刷新这些系列电影的名称、图片和顺序。"
+    }
+  ],
   "web.admin.tasks.task.sync_movie_box_sets.name": [
     {
       "type": 0,
       "value": "同步系列电影"
+    }
+  ],
+  "web.admin.tasks.task.sync_podcast_feeds.description": [
+    {
+      "type": 0,
+      "value": "刷新到期需要轮询的RSS播客订阅源，并更新或插入新的单集"
     }
   ],
   "web.admin.tasks.task.sync_podcast_feeds.name": [
@@ -16939,16 +20697,482 @@
       "value": "同步播客订阅源"
     }
   ],
+  "web.admin.tasks.task.sync_user_collections.description": [
+    {
+      "type": 0,
+      "value": "按计划刷新个人资料拥有的导入合集（TMDB、MDBList）"
+    }
+  ],
   "web.admin.tasks.task.sync_user_collections.name": [
     {
       "type": 0,
       "value": "同步用户合集"
     }
   ],
+  "web.admin.tasks.task.sync_watch_providers.description": [
+    {
+      "type": 0,
+      "value": "检查已关联的观看提供商是否有到期的自动同步工作"
+    }
+  ],
   "web.admin.tasks.task.sync_watch_providers.name": [
     {
       "type": 0,
       "value": "同步观看提供商"
+    }
+  ],
+  "web.admin.tasks.triggerText.daily": [
+    {
+      "type": 0,
+      "value": "每天"
+    },
+    {
+      "type": 1,
+      "value": "time"
+    }
+  ],
+  "web.admin.tasks.triggerText.everyDays": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "每"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "天"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.tasks.triggerText.everyDaysShort": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "每"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "天"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.tasks.triggerText.everyHours": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "每"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "小时"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.tasks.triggerText.everyHoursShort": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "每"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "小时"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.tasks.triggerText.everyMilliseconds": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "每"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "毫秒"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.tasks.triggerText.everyMillisecondsShort": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "每"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "毫秒"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.tasks.triggerText.everyMinutes": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "每"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "分钟"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.tasks.triggerText.everyMinutesShort": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "每"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "分钟"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.tasks.triggerText.everySeconds": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "每"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "秒"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.tasks.triggerText.everySecondsShort": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "每"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "秒"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.tasks.triggerText.startup": [
+    {
+      "type": 0,
+      "value": "服务器启动时"
+    }
+  ],
+  "web.admin.tasks.triggerText.startupShort": [
+    {
+      "type": 0,
+      "value": "启动时"
+    }
+  ],
+  "web.admin.tasks.triggerText.weekly": [
+    {
+      "type": 0,
+      "value": "每"
+    },
+    {
+      "type": 5,
+      "value": "day",
+      "options": {
+        "0": {
+          "value": [
+            {
+              "type": 0,
+              "value": "星期日"
+            }
+          ]
+        },
+        "1": {
+          "value": [
+            {
+              "type": 0,
+              "value": "星期一"
+            }
+          ]
+        },
+        "2": {
+          "value": [
+            {
+              "type": 0,
+              "value": "星期二"
+            }
+          ]
+        },
+        "3": {
+          "value": [
+            {
+              "type": 0,
+              "value": "星期三"
+            }
+          ]
+        },
+        "4": {
+          "value": [
+            {
+              "type": 0,
+              "value": "星期四"
+            }
+          ]
+        },
+        "5": {
+          "value": [
+            {
+              "type": 0,
+              "value": "星期五"
+            }
+          ]
+        },
+        "6": {
+          "value": [
+            {
+              "type": 0,
+              "value": "星期六"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "周第"
+            },
+            {
+              "type": 1,
+              "value": "day"
+            },
+            {
+              "type": 0,
+              "value": "天"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": 1,
+      "value": "time"
+    }
+  ],
+  "web.admin.tasks.triggerText.weeklyShort": [
+    {
+      "type": 5,
+      "value": "day",
+      "options": {
+        "0": {
+          "value": [
+            {
+              "type": 0,
+              "value": "周日"
+            }
+          ]
+        },
+        "1": {
+          "value": [
+            {
+              "type": 0,
+              "value": "周一"
+            }
+          ]
+        },
+        "2": {
+          "value": [
+            {
+              "type": 0,
+              "value": "周二"
+            }
+          ]
+        },
+        "3": {
+          "value": [
+            {
+              "type": 0,
+              "value": "周三"
+            }
+          ]
+        },
+        "4": {
+          "value": [
+            {
+              "type": 0,
+              "value": "周四"
+            }
+          ]
+        },
+        "5": {
+          "value": [
+            {
+              "type": 0,
+              "value": "周五"
+            }
+          ]
+        },
+        "6": {
+          "value": [
+            {
+              "type": 0,
+              "value": "周六"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "第"
+            },
+            {
+              "type": 1,
+              "value": "day"
+            },
+            {
+              "type": 0,
+              "value": "天"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": 1,
+      "value": "time"
     }
   ],
   "web.admin.users.deleteDialog.confirm": [
@@ -22119,6 +26343,12 @@
       "value": "其他"
     }
   ],
+  "web.common.devicePlatform.unknown": [
+    {
+      "type": 0,
+      "value": "未知平台"
+    }
+  ],
   "web.common.format.bitrate.kbps": [
     {
       "type": 1,
@@ -22473,6 +26703,18 @@
     {
       "type": 0,
       "value": "合集已删除"
+    }
+  ],
+  "web.common.toast.homeRows.reset": [
+    {
+      "type": 0,
+      "value": "已重置为服务器的行。"
+    }
+  ],
+  "web.common.toast.homeRows.resetFailed": [
+    {
+      "type": 0,
+      "value": "无法重置你的行"
     }
   ],
   "web.common.toast.profiles.avatarRemoveFailed": [
@@ -23836,16 +28078,1429 @@
       "value": "title"
     }
   ],
+  "web.home.addRow.addFailed": [
+    {
+      "type": 0,
+      "value": "无法添加此行"
+    }
+  ],
+  "web.home.addRow.addRow": [
+    {
+      "type": 0,
+      "value": "添加行"
+    }
+  ],
+  "web.home.addRow.addTitle": [
+    {
+      "type": 0,
+      "value": "向"
+    },
+    {
+      "type": 1,
+      "value": "page"
+    },
+    {
+      "type": 0,
+      "value": "添加行"
+    }
+  ],
+  "web.home.addRow.addToPages": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "添加到"
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": "个页面"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.home.addRow.allRows": [
+    {
+      "type": 0,
+      "value": "所有行"
+    }
+  ],
+  "web.home.addRow.catalogFailed": [
+    {
+      "type": 0,
+      "value": "行类型未能加载。请关闭后重试。"
+    }
+  ],
+  "web.home.addRow.catalogLoading": [
+    {
+      "type": 0,
+      "value": "正在加载行类型……"
+    }
+  ],
+  "web.home.addRow.changeDescription": [
+    {
+      "type": 0,
+      "value": "选择另一种行类型。其设置将重新开始；名称和更多选项保持不变。"
+    }
+  ],
+  "web.home.addRow.changeTitle": [
+    {
+      "type": 0,
+      "value": "更改此行显示的内容"
+    }
+  ],
+  "web.home.addRow.changedElsewhere": [
+    {
+      "type": 0,
+      "value": "已在别处更改："
+    },
+    {
+      "type": 1,
+      "value": "fields"
+    }
+  ],
+  "web.home.addRow.collection.failed": [
+    {
+      "type": 0,
+      "value": "合集未能加载。请关闭后重试。"
+    }
+  ],
+  "web.home.addRow.collection.filterAll": [
+    {
+      "type": 0,
+      "value": "全部"
+    }
+  ],
+  "web.home.addRow.collection.filterManual": [
+    {
+      "type": 0,
+      "value": "手动"
+    }
+  ],
+  "web.home.addRow.collection.filterSmart": [
+    {
+      "type": 0,
+      "value": "智能"
+    }
+  ],
+  "web.home.addRow.collection.filterSynced": [
+    {
+      "type": 0,
+      "value": "同步列表"
+    }
+  ],
+  "web.home.addRow.collection.label": [
+    {
+      "type": 0,
+      "value": "合集"
+    }
+  ],
+  "web.home.addRow.collection.library": [
+    {
+      "type": 0,
+      "value": "媒体库"
+    }
+  ],
+  "web.home.addRow.collection.loading": [
+    {
+      "type": 0,
+      "value": "正在加载合集……"
+    }
+  ],
+  "web.home.addRow.collection.metaOnPage": [
+    {
+      "type": 1,
+      "value": "meta"
+    },
+    {
+      "type": 0,
+      "value": " · 已在"
+    },
+    {
+      "type": 1,
+      "value": "page"
+    },
+    {
+      "type": 0,
+      "value": "上"
+    }
+  ],
+  "web.home.addRow.collection.missing": [
+    {
+      "type": 0,
+      "value": "此行的合集不在此列表中。在你选择其他合集之前，此行会保留它。"
+    }
+  ],
+  "web.home.addRow.collection.noMatch": [
+    {
+      "type": 0,
+      "value": "没有与“"
+    },
+    {
+      "type": 1,
+      "value": "query"
+    },
+    {
+      "type": 0,
+      "value": "”匹配的合集。"
+    }
+  ],
+  "web.home.addRow.collection.none": [
+    {
+      "type": 0,
+      "value": "还没有合集。请先在合集中创建一个。"
+    }
+  ],
+  "web.home.addRow.collection.noneInLibrary": [
+    {
+      "type": 0,
+      "value": "此媒体库中没有此类型的合集。"
+    }
+  ],
+  "web.home.addRow.collection.noneOfType": [
+    {
+      "type": 0,
+      "value": "没有此类型的合集。"
+    }
+  ],
+  "web.home.addRow.collection.search": [
+    {
+      "type": 0,
+      "value": "搜索合集"
+    }
+  ],
+  "web.home.addRow.collection.searchPlaceholder": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "搜索"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "个合集"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.home.addRow.collection.type": [
+    {
+      "type": 0,
+      "value": "合集类型"
+    }
+  ],
+  "web.home.addRow.collectionDescription": [
+    {
+      "type": 0,
+      "value": "将你的某个合集显示为一行。在"
+    },
+    {
+      "type": 8,
+      "value": "link",
+      "children": [
+        {
+          "type": 0,
+          "value": "合集"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": "中创建或更改合集。"
+    }
+  ],
+  "web.home.addRow.collections.add": [
+    {
+      "type": 0,
+      "value": "添加"
+    }
+  ],
+  "web.home.addRow.collections.addLabel": [
+    {
+      "type": 0,
+      "value": "添加合集"
+    }
+  ],
+  "web.home.addRow.collections.added": [
+    {
+      "type": 0,
+      "value": "已添加"
+    }
+  ],
+  "web.home.addRow.collections.chosenLabel": [
+    {
+      "type": 0,
+      "value": "此行中的合集"
+    }
+  ],
+  "web.home.addRow.collections.count": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "个合集，按此顺序显示"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.home.addRow.collections.drag.canceled": [
+    {
+      "type": 0,
+      "value": "已取消移动"
+    },
+    {
+      "type": 1,
+      "value": "collection"
+    },
+    {
+      "type": 0,
+      "value": "。"
+    }
+  ],
+  "web.home.addRow.collections.drag.dropped": [
+    {
+      "type": 0,
+      "value": "已放下"
+    },
+    {
+      "type": 1,
+      "value": "collection"
+    },
+    {
+      "type": 0,
+      "value": "。"
+    }
+  ],
+  "web.home.addRow.collections.drag.droppedAt": [
+    {
+      "type": 1,
+      "value": "collection"
+    },
+    {
+      "type": 0,
+      "value": "已放到第"
+    },
+    {
+      "type": 1,
+      "value": "position"
+    },
+    {
+      "type": 0,
+      "value": "个位置，共"
+    },
+    {
+      "type": 1,
+      "value": "total"
+    },
+    {
+      "type": 0,
+      "value": "个。"
+    }
+  ],
+  "web.home.addRow.collections.drag.instructions": [
+    {
+      "type": 0,
+      "value": "要移动合集，请聚焦其手柄并按Space或Enter。使用上下方向键移动，按Space或Enter放下，或按Escape取消。"
+    }
+  ],
+  "web.home.addRow.collections.drag.over": [
+    {
+      "type": 1,
+      "value": "collection"
+    },
+    {
+      "type": 0,
+      "value": "现在位于第"
+    },
+    {
+      "type": 1,
+      "value": "position"
+    },
+    {
+      "type": 0,
+      "value": "个位置，共"
+    },
+    {
+      "type": 1,
+      "value": "total"
+    },
+    {
+      "type": 0,
+      "value": "个。"
+    }
+  ],
+  "web.home.addRow.collections.drag.pickedUp": [
+    {
+      "type": 0,
+      "value": "已拿起"
+    },
+    {
+      "type": 1,
+      "value": "collection"
+    },
+    {
+      "type": 0,
+      "value": "，位于第"
+    },
+    {
+      "type": 1,
+      "value": "position"
+    },
+    {
+      "type": 0,
+      "value": "个位置，共"
+    },
+    {
+      "type": 1,
+      "value": "total"
+    },
+    {
+      "type": 0,
+      "value": "个。"
+    }
+  ],
+  "web.home.addRow.collections.dragHandle": [
+    {
+      "type": 0,
+      "value": "调整"
+    },
+    {
+      "type": 1,
+      "value": "collection"
+    },
+    {
+      "type": 0,
+      "value": "的顺序"
+    }
+  ],
+  "web.home.addRow.collections.empty": [
+    {
+      "type": 0,
+      "value": "请在下方至少添加一个合集。"
+    }
+  ],
+  "web.home.addRow.collections.limit": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "一行最多可包含"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "个合集。"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.home.addRow.collections.moveDown": [
+    {
+      "type": 0,
+      "value": "下移"
+    },
+    {
+      "type": 1,
+      "value": "collection"
+    }
+  ],
+  "web.home.addRow.collections.moveUp": [
+    {
+      "type": 0,
+      "value": "上移"
+    },
+    {
+      "type": 1,
+      "value": "collection"
+    }
+  ],
+  "web.home.addRow.collections.remove": [
+    {
+      "type": 0,
+      "value": "移除"
+    },
+    {
+      "type": 1,
+      "value": "collection"
+    }
+  ],
+  "web.home.addRow.collections.unavailable": [
+    {
+      "type": 0,
+      "value": "已不可用"
+    }
+  ],
+  "web.home.addRow.collections.yours": [
+    {
+      "type": 0,
+      "value": "你创建的"
+    }
+  ],
+  "web.home.addRow.conflict": [
+    {
+      "type": 0,
+      "value": "自你打开此行后，它已被更改。你的更改已保留。请重新加载此行查看更改内容，然后再次保存。"
+    }
+  ],
+  "web.home.addRow.curated.add": [
+    {
+      "type": 0,
+      "value": "添加"
+    }
+  ],
+  "web.home.addRow.curated.addTitle": [
+    {
+      "type": 0,
+      "value": "添加"
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
+  "web.home.addRow.curated.added": [
+    {
+      "type": 0,
+      "value": "已添加"
+    }
+  ],
+  "web.home.addRow.curated.empty": [
+    {
+      "type": 0,
+      "value": "在上方搜索并至少添加一个作品。"
+    }
+  ],
+  "web.home.addRow.curated.inOrder": [
+    {
+      "type": 1,
+      "value": "titles"
+    },
+    {
+      "type": 0,
+      "value": "，按此顺序显示"
+    }
+  ],
+  "web.home.addRow.curated.isAdded": [
+    {
+      "type": 0,
+      "value": "已添加"
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
+  "web.home.addRow.curated.moveDown": [
+    {
+      "type": 0,
+      "value": "下移"
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
+  "web.home.addRow.curated.moveUp": [
+    {
+      "type": 0,
+      "value": "上移"
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
+  "web.home.addRow.curated.noMatch": [
+    {
+      "type": 0,
+      "value": "没有匹配的作品。"
+    }
+  ],
+  "web.home.addRow.curated.remove": [
+    {
+      "type": 0,
+      "value": "移除"
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
+  "web.home.addRow.curated.resultMeta": [
+    {
+      "type": 1,
+      "value": "year"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 1,
+      "value": "type"
+    }
+  ],
+  "web.home.addRow.curated.results": [
+    {
+      "type": 0,
+      "value": "搜索结果"
+    }
+  ],
+  "web.home.addRow.curated.search": [
+    {
+      "type": 0,
+      "value": "搜索要添加的作品"
+    }
+  ],
+  "web.home.addRow.curated.searchFailed": [
+    {
+      "type": 0,
+      "value": "搜索失败。请重试。"
+    }
+  ],
+  "web.home.addRow.curated.searchPlaceholder": [
+    {
+      "type": 0,
+      "value": "搜索你的媒体库"
+    }
+  ],
+  "web.home.addRow.curated.searching": [
+    {
+      "type": 0,
+      "value": "正在搜索……"
+    }
+  ],
+  "web.home.addRow.curated.title": [
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": "（"
+    },
+    {
+      "type": 1,
+      "value": "year"
+    },
+    {
+      "type": 0,
+      "value": "）"
+    }
+  ],
+  "web.home.addRow.curated.titles": [
+    {
+      "type": 0,
+      "value": "作品"
+    }
+  ],
+  "web.home.addRow.customFilterDescription": [
+    {
+      "type": 0,
+      "value": "描述你想要的作品。新的匹配项会自动出现。"
+    }
+  ],
+  "web.home.addRow.deleteRow": [
+    {
+      "type": 0,
+      "value": "删除行……"
+    }
+  ],
+  "web.home.addRow.editDescription": [
+    {
+      "type": 0,
+      "value": "更改将应用于"
+    },
+    {
+      "type": 1,
+      "value": "page"
+    },
+    {
+      "type": 0,
+      "value": "上的所有人。更改过此行的个人资料会保留自己的更改。"
+    }
+  ],
+  "web.home.addRow.editDescriptionProfile": [
+    {
+      "type": 0,
+      "value": "更改仅应用于此个人资料。"
+    }
+  ],
+  "web.home.addRow.editRow": [
+    {
+      "type": 0,
+      "value": "编辑行"
+    }
+  ],
+  "web.home.addRow.footerFormStep": [
+    {
+      "type": 0,
+      "value": "添加到"
+    },
+    {
+      "type": 1,
+      "value": "page"
+    },
+    {
+      "type": 0,
+      "value": "底部"
+    }
+  ],
+  "web.home.addRow.footerFormStepCopies": [
+    {
+      "type": 0,
+      "value": "添加到每个页面底部"
+    }
+  ],
+  "web.home.addRow.footerPickStep": [
+    {
+      "type": 0,
+      "value": "新行会添加到"
+    },
+    {
+      "type": 1,
+      "value": "page"
+    },
+    {
+      "type": 0,
+      "value": "底部"
+    }
+  ],
+  "web.home.addRow.form.nameFollows": [
+    {
+      "type": 0,
+      "value": "在你输入自己的名称之前，名称跟随"
+    },
+    {
+      "type": 1,
+      "value": "variant"
+    },
+    {
+      "type": 0,
+      "value": "。"
+    }
+  ],
+  "web.home.addRow.form.nameFromCollection": [
+    {
+      "type": 0,
+      "value": "初始为合集的名称。"
+    }
+  ],
+  "web.home.addRow.form.rowName": [
+    {
+      "type": 0,
+      "value": "行名称"
+    }
+  ],
   "web.home.addRow.libraries": [
     {
       "type": 0,
       "value": "媒体库"
     }
   ],
+  "web.home.addRow.livePreview": [
+    {
+      "type": 0,
+      "value": "实时预览"
+    }
+  ],
+  "web.home.addRow.livePreviewAdd": [
+    {
+      "type": 0,
+      "value": "来自你媒体库的实时预览"
+    }
+  ],
+  "web.home.addRow.more.appsHint": [
+    {
+      "type": 0,
+      "value": "应用中也会显示此行。"
+    }
+  ],
+  "web.home.addRow.more.hero": [
+    {
+      "type": 0,
+      "value": "主横幅"
+    }
+  ],
+  "web.home.addRow.more.heroBanner": [
+    {
+      "type": 0,
+      "value": "主横幅"
+    }
+  ],
+  "web.home.addRow.more.heroHint": [
+    {
+      "type": 0,
+      "value": "网页版将此行显示为横幅。应用中将其显示为普通行。"
+    }
+  ],
+  "web.home.addRow.more.heroHintWeb": [
+    {
+      "type": 0,
+      "value": "网页版将此行显示为横幅。"
+    }
+  ],
+  "web.home.addRow.more.heroWebOnly": [
+    {
+      "type": 0,
+      "value": "主横幅（仅网页版）"
+    }
+  ],
+  "web.home.addRow.more.itemLimit": [
+    {
+      "type": 0,
+      "value": "作品数量"
+    }
+  ],
+  "web.home.addRow.more.itemLimitHint": [
+    {
+      "type": 0,
+      "value": "此行最多显示的作品数。"
+    }
+  ],
+  "web.home.addRow.more.notHero": [
+    {
+      "type": 0,
+      "value": "非主横幅"
+    }
+  ],
+  "web.home.addRow.more.showInApps": [
+    {
+      "type": 0,
+      "value": "在应用中显示"
+    }
+  ],
+  "web.home.addRow.more.summary": [
+    {
+      "type": 5,
+      "value": "has_summary",
+      "options": {
+        "yes": {
+          "value": [
+            {
+              "type": 1,
+              "value": "summary"
+            },
+            {
+              "type": 8,
+              "value": "dot",
+              "children": [
+                {
+                  "type": 0,
+                  "value": "·"
+                }
+              ]
+            }
+          ]
+        },
+        "other": {
+          "value": []
+        }
+      }
+    },
+    {
+      "type": 1,
+      "value": "titles"
+    },
+    {
+      "type": 5,
+      "value": "has_hero",
+      "options": {
+        "yes": {
+          "value": [
+            {
+              "type": 8,
+              "value": "dot",
+              "children": [
+                {
+                  "type": 0,
+                  "value": "·"
+                }
+              ]
+            },
+            {
+              "type": 1,
+              "value": "hero"
+            }
+          ]
+        },
+        "other": {
+          "value": []
+        }
+      }
+    }
+  ],
+  "web.home.addRow.more.title": [
+    {
+      "type": 0,
+      "value": "更多选项"
+    }
+  ],
+  "web.home.addRow.more.webOnlyHint": [
+    {
+      "type": 0,
+      "value": "仅网页版显示此行。应用中不会显示。"
+    }
+  ],
+  "web.home.addRow.onPage": [
+    {
+      "type": 0,
+      "value": "已在"
+    },
+    {
+      "type": 1,
+      "value": "page"
+    },
+    {
+      "type": 0,
+      "value": "上"
+    }
+  ],
+  "web.home.addRow.order": [
+    {
+      "type": 0,
+      "value": "排序"
+    }
+  ],
+  "web.home.addRow.params.allLibraries": [
+    {
+      "type": 0,
+      "value": "所有媒体库"
+    }
+  ],
+  "web.home.addRow.params.autoRotate": [
+    {
+      "type": 0,
+      "value": "自动选择新主题"
+    }
+  ],
+  "web.home.addRow.params.everyDay": [
+    {
+      "type": 0,
+      "value": "每天"
+    }
+  ],
+  "web.home.addRow.params.everyMonth": [
+    {
+      "type": 0,
+      "value": "每月"
+    }
+  ],
+  "web.home.addRow.params.everyWeek": [
+    {
+      "type": 0,
+      "value": "每周"
+    }
+  ],
+  "web.home.addRow.params.from": [
+    {
+      "type": 0,
+      "value": "来源"
+    }
+  ],
+  "web.home.addRow.params.fromHint": [
+    {
+      "type": 0,
+      "value": "此行从哪些媒体库获取作品。"
+    }
+  ],
+  "web.home.addRow.params.genre": [
+    {
+      "type": 0,
+      "value": "类型（可选）"
+    }
+  ],
+  "web.home.addRow.params.genreHint": [
+    {
+      "type": 0,
+      "value": "留空则跟随每位观看者最喜爱的类型。"
+    }
+  ],
+  "web.home.addRow.params.howOften": [
+    {
+      "type": 0,
+      "value": "频率"
+    }
+  ],
+  "web.home.addRow.params.lookBack": [
+    {
+      "type": 0,
+      "value": "回溯（天）"
+    }
+  ],
+  "web.home.addRow.params.lookBackHint": [
+    {
+      "type": 0,
+      "value": "新季需在多久之内上线。"
+    }
+  ],
+  "web.home.addRow.params.maxMinutes": [
+    {
+      "type": 0,
+      "value": "最长时长（分钟）"
+    }
+  ],
+  "web.home.addRow.params.maxMinutesHint": [
+    {
+      "type": 0,
+      "value": "时长不超过此值的电影符合条件。"
+    }
+  ],
+  "web.home.addRow.params.mediaAudiobooks": [
+    {
+      "type": 0,
+      "value": "有声书"
+    }
+  ],
+  "web.home.addRow.params.mediaEverything": [
+    {
+      "type": 0,
+      "value": "全部"
+    }
+  ],
+  "web.home.addRow.params.mediaMovies": [
+    {
+      "type": 0,
+      "value": "电影"
+    }
+  ],
+  "web.home.addRow.params.mediaShows": [
+    {
+      "type": 0,
+      "value": "剧集"
+    }
+  ],
   "web.home.addRow.params.mediaType": [
     {
       "type": 0,
       "value": "媒体类型"
+    }
+  ],
+  "web.home.addRow.params.milestone": [
+    {
+      "type": 0,
+      "value": "周年间隔（年）"
+    }
+  ],
+  "web.home.addRow.params.milestoneHint": [
+    {
+      "type": 0,
+      "value": "仅显示该数值整数倍的周年。设为1则显示每个周年。"
+    }
+  ],
+  "web.home.addRow.params.orderAddedAsc": [
+    {
+      "type": 0,
+      "value": "最早添加的在前"
+    }
+  ],
+  "web.home.addRow.params.orderAddedDesc": [
+    {
+      "type": 0,
+      "value": "最新添加的在前"
+    }
+  ],
+  "web.home.addRow.params.orderImdbDesc": [
+    {
+      "type": 0,
+      "value": "IMDb评分最高的在前"
+    }
+  ],
+  "web.home.addRow.params.orderList": [
+    {
+      "type": 0,
+      "value": "列表顺序"
+    }
+  ],
+  "web.home.addRow.params.orderReleaseAsc": [
+    {
+      "type": 0,
+      "value": "最早上映的在前"
+    }
+  ],
+  "web.home.addRow.params.orderReleaseDesc": [
+    {
+      "type": 0,
+      "value": "最新上映的在前"
+    }
+  ],
+  "web.home.addRow.params.orderTitleAsc": [
+    {
+      "type": 0,
+      "value": "A到Z"
+    }
+  ],
+  "web.home.addRow.params.orderTitleDesc": [
+    {
+      "type": 0,
+      "value": "Z到A"
+    }
+  ],
+  "web.home.addRow.params.subject": [
+    {
+      "type": 0,
+      "value": "主题"
+    }
+  ],
+  "web.home.addRow.params.subjectEra": [
+    {
+      "type": 0,
+      "value": "例如：1990s"
+    }
+  ],
+  "web.home.addRow.params.subjectPerson": [
+    {
+      "type": 0,
+      "value": "例如：Christopher Nolan"
+    }
+  ],
+  "web.home.addRow.params.trendingShow": [
+    {
+      "type": 0,
+      "value": "显示"
+    }
+  ],
+  "web.home.addRow.personalSentence": [
+    {
+      "type": 1,
+      "value": "sentence"
+    },
+    {
+      "type": 0,
+      "value": "每位观看者看到的内容各不相同。"
+    }
+  ],
+  "web.home.addRow.pickDescription": [
+    {
+      "type": 0,
+      "value": "选择这一行显示的内容。接下来你可以预览并为它命名。"
+    }
+  ],
+  "web.home.addRow.pickDescriptionPhone": [
+    {
+      "type": 0,
+      "value": "选择它显示的内容。它会添加到"
+    },
+    {
+      "type": 1,
+      "value": "page"
+    },
+    {
+      "type": 0,
+      "value": "的底部。"
+    }
+  ],
+  "web.home.addRow.picker.alreadyOn": [
+    {
+      "type": 0,
+      "value": "已在"
+    },
+    {
+      "type": 1,
+      "value": "page"
+    },
+    {
+      "type": 0,
+      "value": "上。"
+    }
+  ],
+  "web.home.addRow.picker.clearSearch": [
+    {
+      "type": 0,
+      "value": "清除搜索"
+    }
+  ],
+  "web.home.addRow.picker.groupCount": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 8,
+              "value": "hidden",
+              "children": [
+                {
+                  "type": 0,
+                  "value": "种"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.home.addRow.picker.kinds": [
+    {
+      "type": 0,
+      "value": "行的类型"
+    }
+  ],
+  "web.home.addRow.picker.noMatch": [
+    {
+      "type": 0,
+      "value": "没有与“"
+    },
+    {
+      "type": 1,
+      "value": "query"
+    },
+    {
+      "type": 0,
+      "value": "”匹配的行。"
+    }
+  ],
+  "web.home.addRow.picker.onPageNote": [
+    {
+      "type": 0,
+      "value": "标有"
+    },
+    {
+      "type": 8,
+      "value": "b",
+      "children": [
+        {
+          "type": 0,
+          "value": "已在"
+        },
+        {
+          "type": 1,
+          "value": "page"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": "的行已在此页面上。你可以使用其他设置再次添加。"
+    }
+  ],
+  "web.home.addRow.preview.count": [
+    {
+      "type": 5,
+      "value": "refreshing",
+      "options": {
+        "yes": {
+          "value": [
+            {
+              "type": 8,
+              "value": "hidden",
+              "children": [
+                {
+                  "type": 0,
+                  "value": "正在更新："
+                }
+              ]
+            }
+          ]
+        },
+        "other": {
+          "value": []
+        }
+      }
+    },
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "匹配"
+            },
+            {
+              "type": 8,
+              "value": "b",
+              "children": [
+                {
+                  "type": 1,
+                  "value": "total"
+                }
+              ]
+            },
+            {
+              "type": 0,
+              "value": "个作品"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    },
+    {
+      "type": 8,
+      "value": "dot",
+      "children": [
+        {
+          "type": 0,
+          "value": "·"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": "显示"
+    },
+    {
+      "type": 1,
+      "value": "shown"
+    },
+    {
+      "type": 0,
+      "value": "个"
+    }
+  ],
+  "web.home.addRow.preview.empty": [
+    {
+      "type": 0,
+      "value": "目前没有匹配的作品。在有作品匹配之前，这一行将保持为空。"
+    }
+  ],
+  "web.home.addRow.preview.failed": [
+    {
+      "type": 0,
+      "value": "预览未能加载。这一行仍会保存。"
+    }
+  ],
+  "web.home.addRow.preview.label": [
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": "的预览"
+    }
+  ],
+  "web.home.addRow.preview.labelUntitled": [
+    {
+      "type": 0,
+      "value": "此行的预览"
+    }
+  ],
+  "web.home.addRow.preview.looksFor": [
+    {
+      "type": 0,
+      "value": "查找条件："
+    },
+    {
+      "type": 1,
+      "value": "rule"
+    }
+  ],
+  "web.home.addRow.preview.rejected": [
+    {
+      "type": 0,
+      "value": "预览无法显示此行："
+    },
+    {
+      "type": 1,
+      "value": "reason"
+    }
+  ],
+  "web.home.addRow.preview.untitled": [
+    {
+      "type": 0,
+      "value": "未命名的行"
+    }
+  ],
+  "web.home.addRow.previewAfterAdd": [
+    {
+      "type": 0,
+      "value": "添加后，你会在"
+    },
+    {
+      "type": 1,
+      "value": "page"
+    },
+    {
+      "type": 0,
+      "value": "上看到它。"
+    }
+  ],
+  "web.home.addRow.previewAfterSave": [
+    {
+      "type": 0,
+      "value": "保存后，你会在"
+    },
+    {
+      "type": 1,
+      "value": "page"
+    },
+    {
+      "type": 0,
+      "value": "上看到你的更改。"
+    }
+  ],
+  "web.home.addRow.previewUnavailable": [
+    {
+      "type": 0,
+      "value": "此服务器不支持预览。"
+    }
+  ],
+  "web.home.addRow.reloadFailed": [
+    {
+      "type": 0,
+      "value": "无法重新加载此行"
+    }
+  ],
+  "web.home.addRow.reloadRow": [
+    {
+      "type": 0,
+      "value": "重新加载行"
     }
   ],
   "web.home.addRow.rules.addAndGroup": [
@@ -23864,6 +29519,26 @@
     {
       "type": 0,
       "value": "添加规则"
+    }
+  ],
+  "web.home.addRow.rules.allLibraries": [
+    {
+      "type": 0,
+      "value": "全部媒体库"
+    }
+  ],
+  "web.home.addRow.rules.group": [
+    {
+      "type": 0,
+      "value": "第"
+    },
+    {
+      "type": 1,
+      "value": "number"
+    },
+    {
+      "type": 0,
+      "value": "组"
     }
   ],
   "web.home.addRow.rules.groupMatchLabel": [
@@ -23960,6 +29635,18 @@
       "value": "还没有规则。添加一条规则来选择它包含哪些作品。"
     }
   ],
+  "web.home.addRow.rules.noRulesRow": [
+    {
+      "type": 0,
+      "value": "尚无规则，因此这一行显示这些媒体库中的所有作品。"
+    }
+  ],
+  "web.home.addRow.rules.orderHint": [
+    {
+      "type": 0,
+      "value": "匹配的作品中哪些排在前面。"
+    }
+  ],
   "web.home.addRow.rules.removeGroup": [
     {
       "type": 0,
@@ -23972,6 +29659,16 @@
     {
       "type": 0,
       "value": "组"
+    }
+  ],
+  "web.home.addRow.rules.rule": [
+    {
+      "type": 0,
+      "value": "规则"
+    },
+    {
+      "type": 1,
+      "value": "number"
     }
   ],
   "web.home.addRow.rules.scopeAll": [
@@ -24259,6 +29956,316 @@
       }
     }
   ],
+  "web.home.addRow.rules.whatCollectionShows": [
+    {
+      "type": 0,
+      "value": "合集显示的内容"
+    }
+  ],
+  "web.home.addRow.rules.whatRowShows": [
+    {
+      "type": 0,
+      "value": "这一行显示的内容"
+    }
+  ],
+  "web.home.addRow.save": [
+    {
+      "type": 0,
+      "value": "保存"
+    }
+  ],
+  "web.home.addRow.saveFailed": [
+    {
+      "type": 0,
+      "value": "无法保存此行"
+    }
+  ],
+  "web.home.addRow.searchRows": [
+    {
+      "type": 0,
+      "value": "搜索行"
+    }
+  ],
+  "web.home.addRow.searchRowsPlaceholder": [
+    {
+      "type": 0,
+      "value": "搜索，例如：热门、4K、吉卜力、圣诞节"
+    }
+  ],
+  "web.home.addRow.seasonal.addHoliday": [
+    {
+      "type": 0,
+      "value": "添加节日"
+    }
+  ],
+  "web.home.addRow.seasonal.datePlaceholder": [
+    {
+      "type": 0,
+      "value": "MM-DD"
+    }
+  ],
+  "web.home.addRow.seasonal.dateRange": [
+    {
+      "type": 8,
+      "value": "start",
+      "children": []
+    },
+    {
+      "type": 8,
+      "value": "w",
+      "children": [
+        {
+          "type": 0,
+          "value": "至"
+        }
+      ]
+    },
+    {
+      "type": 8,
+      "value": "end",
+      "children": []
+    }
+  ],
+  "web.home.addRow.seasonal.ends": [
+    {
+      "type": 1,
+      "value": "holiday"
+    },
+    {
+      "type": 0,
+      "value": "结束日期（MM-DD）"
+    }
+  ],
+  "web.home.addRow.seasonal.everyYear": [
+    {
+      "type": 0,
+      "value": "每年的这些日期。"
+    }
+  ],
+  "web.home.addRow.seasonal.failed": [
+    {
+      "type": 0,
+      "value": "无法加载节日。请关闭后重试。"
+    }
+  ],
+  "web.home.addRow.seasonal.holidayName": [
+    {
+      "type": 0,
+      "value": "节日"
+    },
+    {
+      "type": 1,
+      "value": "number"
+    },
+    {
+      "type": 0,
+      "value": "的名称"
+    }
+  ],
+  "web.home.addRow.seasonal.holidayNamePlaceholder": [
+    {
+      "type": 0,
+      "value": "名称，例如：国庆节"
+    }
+  ],
+  "web.home.addRow.seasonal.holidayNumber": [
+    {
+      "type": 0,
+      "value": "节日"
+    },
+    {
+      "type": 1,
+      "value": "number"
+    }
+  ],
+  "web.home.addRow.seasonal.holidays": [
+    {
+      "type": 0,
+      "value": "节日"
+    }
+  ],
+  "web.home.addRow.seasonal.inSeason": [
+    {
+      "type": 8,
+      "value": "w",
+      "children": [
+        {
+          "type": 0,
+          "value": "节日期间"
+        }
+      ]
+    },
+    {
+      "type": 8,
+      "value": "dates",
+      "children": [
+        {
+          "type": 8,
+          "value": "start",
+          "children": []
+        },
+        {
+          "type": 8,
+          "value": "w",
+          "children": [
+            {
+              "type": 0,
+              "value": "至"
+            }
+          ]
+        },
+        {
+          "type": 8,
+          "value": "end",
+          "children": []
+        }
+      ]
+    }
+  ],
+  "web.home.addRow.seasonal.inSeasonNote": [
+    {
+      "type": 0,
+      "value": "这一行会显示当前正值的节日，没有节日时自动隐藏。"
+    }
+  ],
+  "web.home.addRow.seasonal.listLabel": [
+    {
+      "type": 1,
+      "value": "holiday"
+    },
+    {
+      "type": 0,
+      "value": "的MDBList列表"
+    }
+  ],
+  "web.home.addRow.seasonal.loading": [
+    {
+      "type": 0,
+      "value": "正在加载节日……"
+    }
+  ],
+  "web.home.addRow.seasonal.nameInSeason": [
+    {
+      "type": 0,
+      "value": "节日期间的名称（默认为“"
+    },
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": "”）"
+    }
+  ],
+  "web.home.addRow.seasonal.pickOne": [
+    {
+      "type": 0,
+      "value": "请至少选择一个节日，或添加你自己的节日。"
+    }
+  ],
+  "web.home.addRow.seasonal.picksFrom": [
+    {
+      "type": 0,
+      "value": "选片来源"
+    }
+  ],
+  "web.home.addRow.seasonal.removeHoliday": [
+    {
+      "type": 0,
+      "value": "移除"
+    },
+    {
+      "type": 1,
+      "value": "holiday"
+    }
+  ],
+  "web.home.addRow.seasonal.rowNameDuring": [
+    {
+      "type": 1,
+      "value": "holiday"
+    },
+    {
+      "type": 0,
+      "value": "期间的行名称"
+    }
+  ],
+  "web.home.addRow.seasonal.sourceLists": [
+    {
+      "type": 0,
+      "value": "仅限列表"
+    }
+  ],
+  "web.home.addRow.seasonal.sourceListsHint": [
+    {
+      "type": 0,
+      "value": "仅显示你拥有的列表作品，最热门的在前。"
+    }
+  ],
+  "web.home.addRow.seasonal.sourceRecommendations": [
+    {
+      "type": 0,
+      "value": "Silo推荐"
+    }
+  ],
+  "web.home.addRow.seasonal.sourceRecommendationsHint": [
+    {
+      "type": 0,
+      "value": "先显示你拥有的列表作品（最热门的在前），然后是你媒体库中的类似作品。"
+    }
+  ],
+  "web.home.addRow.seasonal.starts": [
+    {
+      "type": 1,
+      "value": "holiday"
+    },
+    {
+      "type": 0,
+      "value": "开始日期（MM-DD）"
+    }
+  ],
+  "web.home.addRow.seasonal.usualDates": [
+    {
+      "type": 0,
+      "value": "留空则使用常规日期（"
+    },
+    {
+      "type": 1,
+      "value": "when"
+    },
+    {
+      "type": 0,
+      "value": "）。"
+    }
+  ],
+  "web.home.addRow.seasonal.vibe": [
+    {
+      "type": 0,
+      "value": "氛围"
+    }
+  ],
+  "web.home.addRow.seasonal.vibeFor": [
+    {
+      "type": 1,
+      "value": "holiday"
+    },
+    {
+      "type": 0,
+      "value": "的氛围"
+    }
+  ],
+  "web.home.addRow.seasonal.yourHolidays": [
+    {
+      "type": 0,
+      "value": "你的节日"
+    }
+  ],
+  "web.home.addRow.seasonal.yourHolidaysIntro": [
+    {
+      "type": 0,
+      "value": "使用任意公开的MDBList列表添加你自己的节日。在节日期间，它会显示在内置节日之前。"
+    }
+  ],
   "web.home.continueWatching.episodeLabelWithTitle": [
     {
       "type": 0,
@@ -24427,6 +30434,437 @@
       "value": "个"
     }
   ],
+  "web.home.layout.addedRowsHeading": [
+    {
+      "type": 0,
+      "value": "隐藏此导出后新增的服务器行："
+    }
+  ],
+  "web.home.layout.addsFromOtherServer": [
+    {
+      "type": 0,
+      "value": "此布局来自另一台服务器。其自有版块将添加到："
+    },
+    {
+      "type": 8,
+      "value": "strong",
+      "children": [
+        {
+          "type": 1,
+          "value": "pages"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": "，并替换你之前在此添加的版块。你对此服务器版块所做的更改会保留。"
+    }
+  ],
+  "web.home.layout.baselineUnmatched": [
+    {
+      "type": 0,
+      "value": "自导出此文件以来，此服务器的行已更改，请在下方选择要隐藏的行。"
+    }
+  ],
+  "web.home.layout.checking": [
+    {
+      "type": 0,
+      "value": "正在根据此服务器检查布局……"
+    }
+  ],
+  "web.home.layout.chooseFile": [
+    {
+      "type": 0,
+      "value": "选择文件……"
+    }
+  ],
+  "web.home.layout.description": [
+    {
+      "type": 0,
+      "value": "载入从其他个人资料或其他Silo服务器导出的布局。保存前你会看到将发生哪些更改。"
+    }
+  ],
+  "web.home.layout.fileLabel": [
+    {
+      "type": 0,
+      "value": "布局文件"
+    }
+  ],
+  "web.home.layout.hideWatchedFailed": [
+    {
+      "type": 0,
+      "value": "隐藏已观看项目（"
+    },
+    {
+      "type": 1,
+      "value": "error"
+    },
+    {
+      "type": 0,
+      "value": "）"
+    }
+  ],
+  "web.home.layout.hideWatchedOff": [
+    {
+      "type": 0,
+      "value": "关闭隐藏已观看项目。"
+    }
+  ],
+  "web.home.layout.hideWatchedOn": [
+    {
+      "type": 0,
+      "value": "开启隐藏已观看项目。"
+    }
+  ],
+  "web.home.layout.hidesOnlyOn": [
+    {
+      "type": 0,
+      "value": "在以下页面隐藏所选行："
+    },
+    {
+      "type": 8,
+      "value": "strong",
+      "children": [
+        {
+          "type": 1,
+          "value": "pages"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": "，不更改你在那里的其他行。"
+    }
+  ],
+  "web.home.layout.import": [
+    {
+      "type": 0,
+      "value": "导入"
+    }
+  ],
+  "web.home.layout.imported": [
+    {
+      "type": 0,
+      "value": "已导入首页布局"
+    }
+  ],
+  "web.home.layout.importing": [
+    {
+      "type": 0,
+      "value": "正在导入……"
+    }
+  ],
+  "web.home.layout.noLibraryMatches": [
+    {
+      "type": 0,
+      "value": "此处没有匹配的媒体库："
+    },
+    {
+      "type": 1,
+      "value": "libraries"
+    },
+    {
+      "type": 0,
+      "value": "。"
+    }
+  ],
+  "web.home.layout.nothingApplies": [
+    {
+      "type": 0,
+      "value": "此文件中没有适用于此服务器上该个人资料的内容。"
+    }
+  ],
+  "web.home.layout.pageFailed": [
+    {
+      "type": 1,
+      "value": "page"
+    },
+    {
+      "type": 0,
+      "value": "（"
+    },
+    {
+      "type": 1,
+      "value": "error"
+    },
+    {
+      "type": 0,
+      "value": "）"
+    }
+  ],
+  "web.home.layout.partlyFailed": [
+    {
+      "type": 0,
+      "value": "部分内容未导入："
+    },
+    {
+      "type": 1,
+      "value": "failures"
+    }
+  ],
+  "web.home.layout.pastePlaceholder": [
+    {
+      "type": 0,
+      "value": "或在此粘贴导出的JSON"
+    }
+  ],
+  "web.home.layout.profileChanged": [
+    {
+      "type": 0,
+      "value": "当前个人资料已更改。请关闭此对话框并重新导入。"
+    }
+  ],
+  "web.home.layout.readFailed": [
+    {
+      "type": 0,
+      "value": "无法读取该文件"
+    }
+  ],
+  "web.home.layout.replacesOn": [
+    {
+      "type": 0,
+      "value": "替换此个人资料在以下页面的布局："
+    },
+    {
+      "type": 8,
+      "value": "strong",
+      "children": [
+        {
+          "type": 1,
+          "value": "pages"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": "。"
+    }
+  ],
+  "web.home.layout.rowWithPage": [
+    {
+      "type": 1,
+      "value": "section"
+    },
+    {
+      "type": 0,
+      "value": "（"
+    },
+    {
+      "type": 1,
+      "value": "page"
+    },
+    {
+      "type": 0,
+      "value": "）"
+    }
+  ],
+  "web.home.layout.serverDetailsFailed": [
+    {
+      "type": 0,
+      "value": "无法载入此服务器的详细信息。请关闭对话框后重试。"
+    }
+  ],
+  "web.home.layout.skippedHeading": [
+    {
+      "type": 0,
+      "value": "将跳过以下版块："
+    }
+  ],
+  "web.home.layout.skippedSection": [
+    {
+      "type": 1,
+      "value": "section"
+    },
+    {
+      "type": 0,
+      "value": "（"
+    },
+    {
+      "type": 1,
+      "value": "page"
+    },
+    {
+      "type": 0,
+      "value": "）："
+    },
+    {
+      "type": 1,
+      "value": "reason"
+    }
+  ],
+  "web.home.layout.skippedServerChanges": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "对另一服务器管理员定义的版块所做的"
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": "项更改不适用于此处。"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.home.layout.title": [
+    {
+      "type": 0,
+      "value": "导入首页布局"
+    }
+  ],
+  "web.home.layout.tooLarge": [
+    {
+      "type": 0,
+      "value": "此文件过大，不是首页布局导出文件。"
+    }
+  ],
+  "web.home.layout.transfer.damaged": [
+    {
+      "type": 0,
+      "value": "此首页布局导出文件不完整或已损坏。"
+    }
+  ],
+  "web.home.layout.transfer.exportFailed": [
+    {
+      "type": 0,
+      "value": "无法导出首页布局："
+    },
+    {
+      "type": 1,
+      "value": "reason"
+    }
+  ],
+  "web.home.layout.transfer.exported": [
+    {
+      "type": 0,
+      "value": "已导出首页布局"
+    }
+  ],
+  "web.home.layout.transfer.invalidJson": [
+    {
+      "type": 0,
+      "value": "这不是有效的JSON。"
+    }
+  ],
+  "web.home.layout.transfer.librariesFailed": [
+    {
+      "type": 0,
+      "value": "无法读取此个人资料显示的媒体库，导出将会失败。请重新载入页面后重试。"
+    }
+  ],
+  "web.home.layout.transfer.libraryFallback": [
+    {
+      "type": 0,
+      "value": "媒体库"
+    },
+    {
+      "type": 1,
+      "value": "id"
+    }
+  ],
+  "web.home.layout.transfer.newerVersion": [
+    {
+      "type": 0,
+      "value": "此导出文件来自更新版本的Silo。"
+    }
+  ],
+  "web.home.layout.transfer.noProfile": [
+    {
+      "type": 0,
+      "value": "请先选择个人资料，再导出其首页布局。"
+    }
+  ],
+  "web.home.layout.transfer.notExport": [
+    {
+      "type": 0,
+      "value": "这不是Silo首页布局导出文件。"
+    }
+  ],
+  "web.home.layout.transfer.pageTooLarge": [
+    {
+      "type": 0,
+      "value": "此页面保存的版块更改将超过"
+    },
+    {
+      "type": 1,
+      "value": "max"
+    },
+    {
+      "type": 0,
+      "value": "项"
+    }
+  ],
+  "web.home.layout.transfer.preferencesFailed": [
+    {
+      "type": 0,
+      "value": "无法读取此个人资料的首页偏好，导出将不完整。请重新载入页面后重试。"
+    }
+  ],
+  "web.home.layout.transfer.requestFailed": [
+    {
+      "type": 0,
+      "value": "请求失败"
+    }
+  ],
+  "web.home.layout.transfer.skip.collection": [
+    {
+      "type": 0,
+      "value": "使用了此个人资料在此处无法查看的合集"
+    }
+  ],
+  "web.home.layout.transfer.skip.customDisabled": [
+    {
+      "type": 0,
+      "value": "只有管理员可以添加此类行"
+    }
+  ],
+  "web.home.layout.transfer.skip.library": [
+    {
+      "type": 0,
+      "value": "使用了此个人资料在此处没有的媒体库"
+    }
+  ],
+  "web.home.layout.transfer.skip.profile": [
+    {
+      "type": 0,
+      "value": "关注了此账户以外的个人资料"
+    }
+  ],
+  "web.home.layout.transfer.skip.unknownRecipe": [
+    {
+      "type": 0,
+      "value": "此服务器不提供此版块类型"
+    }
+  ],
+  "web.home.layout.transfer.tooLargeToExport": [
+    {
+      "type": 0,
+      "value": "此首页布局过大，无法导出。请移除部分自定义版块后重试。"
+    }
+  ],
+  "web.home.layout.transfer.untitledSection": [
+    {
+      "type": 0,
+      "value": "未命名版块"
+    }
+  ],
+  "web.home.layout.unlistedRowsHeading": [
+    {
+      "type": 0,
+      "value": "隐藏此文件中没有的服务器行："
+    }
+  ],
   "web.home.page.loadFailedBody": [
     {
       "type": 0,
@@ -24443,6 +30881,1438 @@
     {
       "type": 0,
       "value": "首页"
+    }
+  ],
+  "web.home.preferences.adminHeading": [
+    {
+      "type": 0,
+      "value": "所有个人资料的接下来默认设置"
+    }
+  ],
+  "web.home.preferences.adminHelp": [
+    {
+      "type": 0,
+      "value": "适用于所有页面上尚未在“设置 > 首页”中自行选择的个人资料。个人资料自己的选择始终优先。"
+    }
+  ],
+  "web.home.preferences.adminSaved": [
+    {
+      "type": 0,
+      "value": "已保存个人资料的默认设置"
+    }
+  ],
+  "web.home.preferences.hideWatchedHelp": [
+    {
+      "type": 0,
+      "value": "从普通行中移除你已看完的作品。主打横幅和观看历史行仍会保留它们。"
+    }
+  ],
+  "web.home.preferences.hideWatchedLabel": [
+    {
+      "type": 0,
+      "value": "隐藏已观看的项目"
+    }
+  ],
+  "web.home.preferences.inherited": [
+    {
+      "type": 0,
+      "value": "正在使用服务器默认设置（"
+    },
+    {
+      "type": 1,
+      "value": "value"
+    },
+    {
+      "type": 0,
+      "value": "）。"
+    }
+  ],
+  "web.home.preferences.newReleasesFirstHelp": [
+    {
+      "type": 0,
+      "value": "当你已看到最新的剧集有新的一集或一季推出时，将其移到继续观看和接下来的最前面。"
+    }
+  ],
+  "web.home.preferences.newReleasesFirstLabel": [
+    {
+      "type": 0,
+      "value": "新集优先显示"
+    }
+  ],
+  "web.home.preferences.nextUpHelp": [
+    {
+      "type": 0,
+      "value": "将你正在观看的剧集的下一集保留在继续观看中，或为它们单独设一行。"
+    }
+  ],
+  "web.home.preferences.nextUpLabel": [
+    {
+      "type": 0,
+      "value": "接下来要看的集"
+    }
+  ],
+  "web.home.preferences.useServerDefault": [
+    {
+      "type": 0,
+      "value": "使用服务器默认设置"
+    }
+  ],
+  "web.home.preferences.valueOff": [
+    {
+      "type": 0,
+      "value": "关闭"
+    }
+  ],
+  "web.home.preferences.valueOn": [
+    {
+      "type": 0,
+      "value": "开启"
+    }
+  ],
+  "web.home.rows.deleteMany.confirm": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "删除"
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": "行"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.home.rows.deleteMany.description": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "所选的行将从所有人的"
+            },
+            {
+              "type": 1,
+              "value": "page"
+            },
+            {
+              "type": 0,
+              "value": "中移除。如果Silo专门为其中某一行创建了合集，且该合集未在其他地方使用，也会一并移除。"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.home.rows.deleteMany.title": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "删除"
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": "行？"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.home.rows.describe.pageNameLibrary": [
+    {
+      "type": 1,
+      "value": "label"
+    },
+    {
+      "type": 0,
+      "value": "页面"
+    }
+  ],
+  "web.home.rows.describe.renamedFrom": [
+    {
+      "type": 0,
+      "value": "原名为"
+    },
+    {
+      "type": 1,
+      "value": "name"
+    }
+  ],
+  "web.home.rows.describe.switchProfile": [
+    {
+      "type": 0,
+      "value": "在我的"
+    },
+    {
+      "type": 5,
+      "value": "page_kind",
+      "options": {
+        "home": {
+          "value": [
+            {
+              "type": 0,
+              "value": "首页"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "page"
+            },
+            {
+              "type": 0,
+              "value": "页面"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": 0,
+      "value": "上显示"
+    },
+    {
+      "type": 1,
+      "value": "row"
+    }
+  ],
+  "web.home.rows.draft.addCollection": [
+    {
+      "type": 0,
+      "value": "添加合集即可查看此行。"
+    }
+  ],
+  "web.home.rows.draft.addTitles": [
+    {
+      "type": 0,
+      "value": "添加作品后会在此处显示。"
+    }
+  ],
+  "web.home.rows.draft.pickCollection": [
+    {
+      "type": 0,
+      "value": "选择一个合集，即可在此处查看其作品。"
+    }
+  ],
+  "web.home.rows.draft.rowChanged": [
+    {
+      "type": 0,
+      "value": "自你打开此行后，它已被更改。"
+    }
+  ],
+  "web.home.rows.draft.saveFailed": [
+    {
+      "type": 0,
+      "value": "无法保存你的行"
+    }
+  ],
+  "web.home.rows.draft.saveFailedDetail": [
+    {
+      "type": 0,
+      "value": "无法保存你的行："
+    },
+    {
+      "type": 1,
+      "value": "detail"
+    }
+  ],
+  "web.home.rows.draft.whatItShows": [
+    {
+      "type": 0,
+      "value": "显示内容"
+    }
+  ],
+  "web.home.rows.groups.collections": [
+    {
+      "type": 0,
+      "value": "合集与智能行"
+    }
+  ],
+  "web.home.rows.groups.collectionsBlurb": [
+    {
+      "type": 0,
+      "value": "你的合集，或按规则生成的智能行"
+    }
+  ],
+  "web.home.rows.groups.keep": [
+    {
+      "type": 0,
+      "value": "继续观看"
+    }
+  ],
+  "web.home.rows.groups.keepBlurb": [
+    {
+      "type": 0,
+      "value": "从每位观看者上次停下的地方继续"
+    }
+  ],
+  "web.home.rows.groups.moods": [
+    {
+      "type": 0,
+      "value": "心情与主题"
+    }
+  ],
+  "web.home.rows.groups.moodsBlurb": [
+    {
+      "type": 0,
+      "value": "现成的主题精选"
+    }
+  ],
+  "web.home.rows.groups.new": [
+    {
+      "type": 0,
+      "value": "最新内容"
+    }
+  ],
+  "web.home.rows.groups.newBlurb": [
+    {
+      "type": 0,
+      "value": "媒体库中的新鲜内容"
+    }
+  ],
+  "web.home.rows.groups.picked": [
+    {
+      "type": 0,
+      "value": "为你精选"
+    }
+  ],
+  "web.home.rows.groups.pickedBlurb": [
+    {
+      "type": 0,
+      "value": "每位观看者各不相同"
+    }
+  ],
+  "web.home.rows.groups.popular": [
+    {
+      "type": 0,
+      "value": "热门"
+    }
+  ],
+  "web.home.rows.groups.popularBlurb": [
+    {
+      "type": 0,
+      "value": "这里和其他地方的人都在看什么"
+    }
+  ],
+  "web.home.rows.kindSentences.adminCuratedList": [
+    {
+      "type": 0,
+      "value": "精心挑选的作品。"
+    }
+  ],
+  "web.home.rows.kindSentences.anniversaries": [
+    {
+      "type": 0,
+      "value": "本月迎来发行纪念日的作品。"
+    }
+  ],
+  "web.home.rows.kindSentences.awardWinners": [
+    {
+      "type": 0,
+      "value": "获奖作品。"
+    }
+  ],
+  "web.home.rows.kindSentences.becauseYouWatched": [
+    {
+      "type": 0,
+      "value": "与每位观看者最近看完的内容相似的作品。"
+    }
+  ],
+  "web.home.rows.kindSentences.collection": [
+    {
+      "type": 0,
+      "value": "显示你的一个合集。"
+    }
+  ],
+  "web.home.rows.kindSentences.collectionPosters": [
+    {
+      "type": 0,
+      "value": "以海报形式显示多个合集，每张海报都会打开对应的合集。"
+    }
+  ],
+  "web.home.rows.kindSentences.continueWatching": [
+    {
+      "type": 0,
+      "value": "从每位观看者上次停下的地方继续。"
+    }
+  ],
+  "web.home.rows.kindSentences.criticallyAcclaimed": [
+    {
+      "type": 0,
+      "value": "TMDB评分8.0+且投票数500+。每天更新精选。"
+    }
+  ],
+  "web.home.rows.kindSentences.customFilter": [
+    {
+      "type": 0,
+      "value": "类似智能合集，但只是一行。按类型、年代等规则挑选作品。"
+    }
+  ],
+  "web.home.rows.kindSentences.editorialSpotlight": [
+    {
+      "type": 0,
+      "value": "每次聚焦一位导演、演员、制片公司或一个年代。"
+    }
+  ],
+  "web.home.rows.kindSentences.favorites": [
+    {
+      "type": 0,
+      "value": "每位观看者的收藏。"
+    }
+  ],
+  "web.home.rows.kindSentences.forgottenFavorites": [
+    {
+      "type": 0,
+      "value": "TMDB评分7.0+且投票数100+，且过去一年内未观看。每天更新精选。"
+    }
+  ],
+  "web.home.rows.kindSentences.formatShowcase": [
+    {
+      "type": 0,
+      "value": "你画质最好的作品。"
+    }
+  ],
+  "web.home.rows.kindSentences.genre": [
+    {
+      "type": 0,
+      "value": "所选类型的作品。"
+    }
+  ],
+  "web.home.rows.kindSentences.genreRoulette": [
+    {
+      "type": 0,
+      "value": "每周换一种类型，TMDB评分6.0+且投票数100+。"
+    }
+  ],
+  "web.home.rows.kindSentences.hiddenGems": [
+    {
+      "type": 0,
+      "value": "TMDB评分7.5+且投票数100+，且观看不超过两次。每天更新精选。"
+    }
+  ],
+  "web.home.rows.kindSentences.moodCollection": [
+    {
+      "type": 0,
+      "value": "契合某种心情的类型，TMDB评分较高。每天更新精选。"
+    }
+  ],
+  "web.home.rows.kindSentences.mostWatched": [
+    {
+      "type": 0,
+      "value": "在此服务器上被看完次数最多的作品。"
+    }
+  ],
+  "web.home.rows.kindSentences.newToLibrary": [
+    {
+      "type": 0,
+      "value": "过去30天内添加的所有内容。"
+    }
+  ],
+  "web.home.rows.kindSentences.nextInSeries": [
+    {
+      "type": 0,
+      "value": "图书（测试版）：观众已读完的每个系列的下一本书。"
+    }
+  ],
+  "web.home.rows.kindSentences.nextUp": [
+    {
+      "type": 0,
+      "value": "观看者追看的每部剧集的下一集。"
+    }
+  ],
+  "web.home.rows.kindSentences.profileActivityFeed": [
+    {
+      "type": 0,
+      "value": "家中其他个人资料最近的播放。"
+    }
+  ],
+  "web.home.rows.kindSentences.random": [
+    {
+      "type": 0,
+      "value": "从你的媒体库中随机混合。"
+    }
+  ],
+  "web.home.rows.kindSentences.recentlyAdded": [
+    {
+      "type": 0,
+      "value": "你的媒体库中最新添加的内容。"
+    }
+  ],
+  "web.home.rows.kindSentences.recentlyReleased": [
+    {
+      "type": 0,
+      "value": "按发行日期排序的作品，最新的在前。"
+    }
+  ],
+  "web.home.rows.kindSentences.recentlyRequested": [
+    {
+      "type": 0,
+      "value": "所有人请求且现已入库的内容。"
+    }
+  ],
+  "web.home.rows.kindSentences.recommendedForYou": [
+    {
+      "type": 0,
+      "value": "根据每位观看者自己的观看历史挑选。"
+    }
+  ],
+  "web.home.rows.kindSentences.requestedByYou": [
+    {
+      "type": 0,
+      "value": "每位观看者各自请求且现已入库的内容。"
+    }
+  ],
+  "web.home.rows.kindSentences.returningShows": [
+    {
+      "type": 0,
+      "value": "每位观看者看过且有新一季的剧集。"
+    }
+  ],
+  "web.home.rows.kindSentences.seasonalThemed": [
+    {
+      "type": 0,
+      "value": "应季出现的节日热门作品。"
+    }
+  ],
+  "web.home.rows.kindSentences.shortWatches": [
+    {
+      "type": 0,
+      "value": "时长95分钟或以下的电影，TMDB评分6.0+且投票数100+。每天更新精选。"
+    }
+  ],
+  "web.home.rows.kindSentences.similarUsersLiked": [
+    {
+      "type": 0,
+      "value": "口味相似的观看者喜爱的作品。"
+    }
+  ],
+  "web.home.rows.kindSentences.tasteMatch": [
+    {
+      "type": 0,
+      "value": "每天为每位观看者更新的一组精选。"
+    }
+  ],
+  "web.home.rows.kindSentences.trendingDiscover": [
+    {
+      "type": 0,
+      "value": "TMDB上的热门作品，来自你已有的作品。"
+    }
+  ],
+  "web.home.rows.kindSentences.trendingOnServer": [
+    {
+      "type": 0,
+      "value": "最近在这里播放最多的内容。"
+    }
+  ],
+  "web.home.rows.kindSentences.unknown": [
+    {
+      "type": 0,
+      "value": "一行作品。"
+    }
+  ],
+  "web.home.rows.kindSentences.watchlist": [
+    {
+      "type": 0,
+      "value": "每位观看者保存待看的内容。"
+    }
+  ],
+  "web.home.rows.kinds.adminCuratedList": [
+    {
+      "type": 0,
+      "value": "编辑精选"
+    }
+  ],
+  "web.home.rows.kinds.anniversaries": [
+    {
+      "type": 0,
+      "value": "周年纪念"
+    }
+  ],
+  "web.home.rows.kinds.awardWinners": [
+    {
+      "type": 0,
+      "value": "获奖作品（已停止提供）"
+    }
+  ],
+  "web.home.rows.kinds.becauseYouWatched": [
+    {
+      "type": 0,
+      "value": "因为你看过"
+    }
+  ],
+  "web.home.rows.kinds.collection": [
+    {
+      "type": 0,
+      "value": "合集"
+    }
+  ],
+  "web.home.rows.kinds.collectionPosters": [
+    {
+      "type": 0,
+      "value": "一行合集"
+    }
+  ],
+  "web.home.rows.kinds.continueWatching": [
+    {
+      "type": 0,
+      "value": "继续观看"
+    }
+  ],
+  "web.home.rows.kinds.criticallyAcclaimed": [
+    {
+      "type": 0,
+      "value": "广受好评"
+    }
+  ],
+  "web.home.rows.kinds.customFilter": [
+    {
+      "type": 0,
+      "value": "智能行"
+    }
+  ],
+  "web.home.rows.kinds.editorialSpotlight": [
+    {
+      "type": 0,
+      "value": "焦点"
+    }
+  ],
+  "web.home.rows.kinds.favorites": [
+    {
+      "type": 0,
+      "value": "收藏"
+    }
+  ],
+  "web.home.rows.kinds.forgottenFavorites": [
+    {
+      "type": 0,
+      "value": "被遗忘的佳作"
+    }
+  ],
+  "web.home.rows.kinds.formatShowcase": [
+    {
+      "type": 0,
+      "value": "4K与HDR展示"
+    }
+  ],
+  "web.home.rows.kinds.genre": [
+    {
+      "type": 0,
+      "value": "类型（已停止提供）"
+    }
+  ],
+  "web.home.rows.kinds.genreRoulette": [
+    {
+      "type": 0,
+      "value": "类型轮盘"
+    }
+  ],
+  "web.home.rows.kinds.hiddenGems": [
+    {
+      "type": 0,
+      "value": "隐藏佳作"
+    }
+  ],
+  "web.home.rows.kinds.moodCollection": [
+    {
+      "type": 0,
+      "value": "心情精选"
+    }
+  ],
+  "web.home.rows.kinds.mostWatched": [
+    {
+      "type": 0,
+      "value": "最多观看"
+    }
+  ],
+  "web.home.rows.kinds.newToLibrary": [
+    {
+      "type": 0,
+      "value": "本月新增"
+    }
+  ],
+  "web.home.rows.kinds.nextInSeries": [
+    {
+      "type": 0,
+      "value": "系列下一部"
+    }
+  ],
+  "web.home.rows.kinds.nextUp": [
+    {
+      "type": 0,
+      "value": "接下来"
+    }
+  ],
+  "web.home.rows.kinds.profileActivityFeed": [
+    {
+      "type": 0,
+      "value": "其他人刚刚看过"
+    }
+  ],
+  "web.home.rows.kinds.random": [
+    {
+      "type": 0,
+      "value": "给我惊喜"
+    }
+  ],
+  "web.home.rows.kinds.recentlyAdded": [
+    {
+      "type": 0,
+      "value": "最近添加"
+    }
+  ],
+  "web.home.rows.kinds.recentlyReleased": [
+    {
+      "type": 0,
+      "value": "新发行"
+    }
+  ],
+  "web.home.rows.kinds.recentlyRequested": [
+    {
+      "type": 0,
+      "value": "最近请求"
+    }
+  ],
+  "web.home.rows.kinds.recommendedForYou": [
+    {
+      "type": 0,
+      "value": "为你推荐"
+    }
+  ],
+  "web.home.rows.kinds.requestedByYou": [
+    {
+      "type": 0,
+      "value": "你的请求"
+    }
+  ],
+  "web.home.rows.kinds.retiredAward": [
+    {
+      "type": 5,
+      "value": "award",
+      "options": {
+        "oscar": {
+          "value": [
+            {
+              "type": 0,
+              "value": "奥斯卡获奖作品（已停止提供）"
+            }
+          ]
+        },
+        "emmy": {
+          "value": [
+            {
+              "type": 0,
+              "value": "艾美奖获奖作品（已停止提供）"
+            }
+          ]
+        },
+        "cannes": {
+          "value": [
+            {
+              "type": 0,
+              "value": "戛纳入选作品（已停止提供）"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "获奖作品（已停止提供）"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "web.home.rows.kinds.returningShows": [
+    {
+      "type": 0,
+      "value": "回归剧集"
+    }
+  ],
+  "web.home.rows.kinds.seasonalThemed": [
+    {
+      "type": 0,
+      "value": "应季精选"
+    }
+  ],
+  "web.home.rows.kinds.shortWatches": [
+    {
+      "type": 0,
+      "value": "短小精悍"
+    }
+  ],
+  "web.home.rows.kinds.similarUsersLiked": [
+    {
+      "type": 0,
+      "value": "相似个人资料喜爱的作品"
+    }
+  ],
+  "web.home.rows.kinds.tasteMatch": [
+    {
+      "type": 0,
+      "value": "今日精选"
+    }
+  ],
+  "web.home.rows.kinds.trendingDiscover": [
+    {
+      "type": 0,
+      "value": "全球热门"
+    }
+  ],
+  "web.home.rows.kinds.trendingOnServer": [
+    {
+      "type": 0,
+      "value": "此服务器上的热门"
+    }
+  ],
+  "web.home.rows.kinds.unknown": [
+    {
+      "type": 0,
+      "value": "行"
+    }
+  ],
+  "web.home.rows.kinds.watchlist": [
+    {
+      "type": 0,
+      "value": "待看清单"
+    }
+  ],
+  "web.home.rows.line.heroBanner": [
+    {
+      "type": 0,
+      "value": "主横幅"
+    }
+  ],
+  "web.home.rows.line.heroBannerWebOnly": [
+    {
+      "type": 0,
+      "value": "主横幅 · 仅网页版"
+    }
+  ],
+  "web.home.rows.line.server": [
+    {
+      "type": 0,
+      "value": "服务器"
+    }
+  ],
+  "web.home.rows.line.webOnlyHero": [
+    {
+      "type": 0,
+      "value": "仅网页版主横幅"
+    }
+  ],
+  "web.home.rows.line.yours": [
+    {
+      "type": 0,
+      "value": "你的"
+    }
+  ],
+  "web.home.rows.notes.libraryPage": [
+    {
+      "type": 0,
+      "value": "这些行显示在完整的"
+    },
+    {
+      "type": 1,
+      "value": "library"
+    },
+    {
+      "type": 0,
+      "value": "网格上方。"
+    }
+  ],
+  "web.home.rows.page.actionsRegion": [
+    {
+      "type": 0,
+      "value": "页面操作"
+    }
+  ],
+  "web.home.rows.page.addRow": [
+    {
+      "type": 0,
+      "value": "添加行"
+    }
+  ],
+  "web.home.rows.page.empty": [
+    {
+      "type": 1,
+      "value": "page"
+    },
+    {
+      "type": 0,
+      "value": "上还没有行。"
+    }
+  ],
+  "web.home.rows.page.listLabel": [
+    {
+      "type": 1,
+      "value": "page"
+    },
+    {
+      "type": 0,
+      "value": "上的行"
+    }
+  ],
+  "web.home.rows.page.loadFailed": [
+    {
+      "type": 0,
+      "value": "无法加载这些行。"
+    }
+  ],
+  "web.home.rows.page.loading": [
+    {
+      "type": 0,
+      "value": "正在加载行……"
+    }
+  ],
+  "web.home.rows.page.moveToBottom": [
+    {
+      "type": 0,
+      "value": "移到底部"
+    }
+  ],
+  "web.home.rows.page.moveToTop": [
+    {
+      "type": 0,
+      "value": "移到顶部"
+    }
+  ],
+  "web.home.rows.page.pageSwitcher": [
+    {
+      "type": 0,
+      "value": "页面"
+    }
+  ],
+  "web.home.rows.page.rowMenu": [
+    {
+      "type": 1,
+      "value": "row"
+    },
+    {
+      "type": 0,
+      "value": "的更多选项"
+    }
+  ],
+  "web.home.rows.page.summaryAdmin": [
+    {
+      "type": 6,
+      "value": "row_count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": "行"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 1,
+      "value": "shown_count"
+    },
+    {
+      "type": 0,
+      "value": "行已开启"
+    }
+  ],
+  "web.home.rows.page.summaryProfile": [
+    {
+      "type": 6,
+      "value": "row_count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": "行"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 1,
+      "value": "shown_count"
+    },
+    {
+      "type": 0,
+      "value": "行已显示"
+    }
+  ],
+  "web.home.rows.pages.home": [
+    {
+      "type": 0,
+      "value": "首页"
+    }
+  ],
+  "web.home.rows.profilePage.removeDescription": [
+    {
+      "type": 0,
+      "value": "你将不会在你的"
+    },
+    {
+      "type": 5,
+      "value": "page_kind",
+      "options": {
+        "home": {
+          "value": [
+            {
+              "type": 0,
+              "value": "首页"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "page"
+            },
+            {
+              "type": 0,
+              "value": "页面"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": 0,
+      "value": "上看到此行。若想保留但暂时隐藏，请改为关闭它的开关。在“更多”中重置可将其恢复。"
+    }
+  ],
+  "web.home.rows.profilePage.removeDescriptionOwn": [
+    {
+      "type": 0,
+      "value": "你添加的这一行将从你的"
+    },
+    {
+      "type": 5,
+      "value": "page_kind",
+      "options": {
+        "home": {
+          "value": [
+            {
+              "type": 0,
+              "value": "首页"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "page"
+            },
+            {
+              "type": 0,
+              "value": "页面"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": 0,
+      "value": "上移除。"
+    }
+  ],
+  "web.home.rows.profilePage.removeTitle": [
+    {
+      "type": 0,
+      "value": "要从你的"
+    },
+    {
+      "type": 5,
+      "value": "page_kind",
+      "options": {
+        "home": {
+          "value": [
+            {
+              "type": 0,
+              "value": "首页"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "page"
+            },
+            {
+              "type": 0,
+              "value": "页面"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": 0,
+      "value": "移除"
+    },
+    {
+      "type": 1,
+      "value": "row"
+    },
+    {
+      "type": 0,
+      "value": "吗？"
+    }
+  ],
+  "web.home.rows.profilePage.resetDescription": [
+    {
+      "type": 0,
+      "value": "你的"
+    },
+    {
+      "type": 5,
+      "value": "page_kind",
+      "options": {
+        "home": {
+          "value": [
+            {
+              "type": 0,
+              "value": "首页"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "page"
+            },
+            {
+              "type": 0,
+              "value": "页面"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": 0,
+      "value": "将恢复为服务器向所有人显示的行。"
+    }
+  ],
+  "web.home.rows.profilePage.resetTitle": [
+    {
+      "type": 0,
+      "value": "要将你的"
+    },
+    {
+      "type": 5,
+      "value": "page_kind",
+      "options": {
+        "home": {
+          "value": [
+            {
+              "type": 0,
+              "value": "首页"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "page"
+            },
+            {
+              "type": 0,
+              "value": "页面"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": 0,
+      "value": "重置为服务器的行吗？"
+    }
+  ],
+  "web.home.rows.remove.confirm": [
+    {
+      "type": 0,
+      "value": "移除行"
+    }
+  ],
+  "web.home.rows.remove.onlyThisProfile": [
+    {
+      "type": 0,
+      "value": "仅更改此个人资料。"
+    }
+  ],
+  "web.home.rows.reset.added": [
+    {
+      "type": 0,
+      "value": "你添加的行（"
+    },
+    {
+      "type": 1,
+      "value": "rows"
+    },
+    {
+      "type": 0,
+      "value": "）将被删除。"
+    }
+  ],
+  "web.home.rows.reset.changed": [
+    {
+      "type": 0,
+      "value": "你重命名或更改过的行将恢复为服务器上的样子。"
+    }
+  ],
+  "web.home.rows.reset.confirm": [
+    {
+      "type": 0,
+      "value": "重置"
+    }
+  ],
+  "web.home.rows.reset.hidden": [
+    {
+      "type": 0,
+      "value": "你隐藏或移除的行将按服务器的顺序恢复。"
+    }
+  ],
+  "web.home.rows.reset.otherPages": [
+    {
+      "type": 0,
+      "value": "你的其他页面和其他个人资料不受影响。"
+    }
+  ],
+  "web.home.rows.sections.audiobooks": [
+    {
+      "type": 0,
+      "value": "有声书"
+    }
+  ],
+  "web.home.rows.sections.delete": [
+    {
+      "type": 0,
+      "value": "删除"
+    },
+    {
+      "type": 1,
+      "value": "section"
+    }
+  ],
+  "web.home.rows.sections.drag": [
+    {
+      "type": 0,
+      "value": "拖动"
+    },
+    {
+      "type": 1,
+      "value": "section"
+    }
+  ],
+  "web.home.rows.sections.ebooks": [
+    {
+      "type": 0,
+      "value": "电子书"
+    }
+  ],
+  "web.home.rows.sections.edit": [
+    {
+      "type": 0,
+      "value": "编辑"
+    },
+    {
+      "type": 1,
+      "value": "section"
+    }
+  ],
+  "web.home.rows.sections.empty": [
+    {
+      "type": 0,
+      "value": "尚未配置版块。"
+    }
+  ],
+  "web.home.rows.sections.episodes": [
+    {
+      "type": 0,
+      "value": "单集"
+    }
+  ],
+  "web.home.rows.sections.featured": [
+    {
+      "type": 0,
+      "value": "精选"
+    }
+  ],
+  "web.home.rows.sections.hidden": [
+    {
+      "type": 0,
+      "value": "已隐藏"
+    }
+  ],
+  "web.home.rows.sections.hide": [
+    {
+      "type": 0,
+      "value": "隐藏"
+    },
+    {
+      "type": 1,
+      "value": "section"
+    }
+  ],
+  "web.home.rows.sections.kindAndLimit": [
+    {
+      "type": 6,
+      "value": "item_count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "kind"
+            },
+            {
+              "type": 0,
+              "value": " · "
+            },
+            {
+              "type": 1,
+              "value": "items"
+            },
+            {
+              "type": 0,
+              "value": "项"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.home.rows.sections.listening": [
+    {
+      "type": 0,
+      "value": "收听"
+    }
+  ],
+  "web.home.rows.sections.movies": [
+    {
+      "type": 0,
+      "value": "电影"
+    }
+  ],
+  "web.home.rows.sections.off": [
+    {
+      "type": 0,
+      "value": "关闭"
+    }
+  ],
+  "web.home.rows.sections.on": [
+    {
+      "type": 0,
+      "value": "开启"
+    }
+  ],
+  "web.home.rows.sections.reading": [
+    {
+      "type": 0,
+      "value": "阅读"
+    }
+  ],
+  "web.home.rows.sections.series": [
+    {
+      "type": 0,
+      "value": "剧集"
+    }
+  ],
+  "web.home.rows.sections.show": [
+    {
+      "type": 0,
+      "value": "显示"
+    },
+    {
+      "type": 1,
+      "value": "section"
+    }
+  ],
+  "web.home.rows.sections.visible": [
+    {
+      "type": 0,
+      "value": "已显示"
+    }
+  ],
+  "web.home.rows.sections.watching": [
+    {
+      "type": 0,
+      "value": "观看"
+    }
+  ],
+  "web.home.rows.select.delete": [
+    {
+      "type": 0,
+      "value": "删除……"
+    }
+  ],
+  "web.home.rows.select.turnOff": [
+    {
+      "type": 0,
+      "value": "关闭"
+    }
+  ],
+  "web.home.rows.select.turnOn": [
+    {
+      "type": 0,
+      "value": "开启"
     }
   ],
   "web.home.sectionRow.seriesType": [
@@ -25361,6 +33231,12 @@
     {
       "type": 0,
       "value": "评分"
+    }
+  ],
+  "web.item.rating.remove": [
+    {
+      "type": 0,
+      "value": "移除评分"
     }
   ],
   "web.item.rating.stars": [
@@ -29976,6 +37852,54 @@
       "value": "正在搜索……"
     }
   ],
+  "web.search.typeAudiobook": [
+    {
+      "type": 0,
+      "value": "有声书"
+    }
+  ],
+  "web.search.typeEbook": [
+    {
+      "type": 0,
+      "value": "电子书"
+    }
+  ],
+  "web.search.typeEpisode": [
+    {
+      "type": 0,
+      "value": "集"
+    }
+  ],
+  "web.search.typeManga": [
+    {
+      "type": 0,
+      "value": "漫画"
+    }
+  ],
+  "web.search.typeMovie": [
+    {
+      "type": 0,
+      "value": "电影"
+    }
+  ],
+  "web.search.typePodcast": [
+    {
+      "type": 0,
+      "value": "播客"
+    }
+  ],
+  "web.search.typeSeason": [
+    {
+      "type": 0,
+      "value": "季"
+    }
+  ],
+  "web.search.typeSeries": [
+    {
+      "type": 0,
+      "value": "剧集"
+    }
+  ],
   "web.settings.accessibility.appLanguage": [
     {
       "type": 0,
@@ -30542,6 +38466,154 @@
     {
       "type": 0,
       "value": "昨天"
+    }
+  ],
+  "web.settings.homeScreen.deleteRow": [
+    {
+      "type": 0,
+      "value": "删除行……"
+    }
+  ],
+  "web.settings.homeScreen.editRow": [
+    {
+      "type": 0,
+      "value": "编辑行……"
+    }
+  ],
+  "web.settings.homeScreen.export": [
+    {
+      "type": 0,
+      "value": "导出布局"
+    }
+  ],
+  "web.settings.homeScreen.exportHelp": [
+    {
+      "type": 0,
+      "value": "将你在每个页面的行保存到文件。"
+    }
+  ],
+  "web.settings.homeScreen.exporting": [
+    {
+      "type": 0,
+      "value": "正在导出布局……"
+    }
+  ],
+  "web.settings.homeScreen.import": [
+    {
+      "type": 0,
+      "value": "导入布局……"
+    }
+  ],
+  "web.settings.homeScreen.importHelp": [
+    {
+      "type": 0,
+      "value": "载入在此处或其他服务器上保存的布局。"
+    }
+  ],
+  "web.settings.homeScreen.openRowFailed": [
+    {
+      "type": 0,
+      "value": "无法打开此行"
+    }
+  ],
+  "web.settings.homeScreen.overridesFailed": [
+    {
+      "type": 0,
+      "value": "你保存的更改未能载入，因此此页面暂时无法更改。"
+    }
+  ],
+  "web.settings.homeScreen.overridesLoading": [
+    {
+      "type": 0,
+      "value": "正在载入你保存的更改……"
+    }
+  ],
+  "web.settings.homeScreen.reloadRows": [
+    {
+      "type": 0,
+      "value": "重新载入行"
+    }
+  ],
+  "web.settings.homeScreen.removeFromPage": [
+    {
+      "type": 0,
+      "value": "从我的"
+    },
+    {
+      "type": 1,
+      "value": "page"
+    },
+    {
+      "type": 0,
+      "value": "中移除……"
+    }
+  ],
+  "web.settings.homeScreen.resetHelp": [
+    {
+      "type": 0,
+      "value": "恢复隐藏的行和原始名称，并移除你添加的行。"
+    }
+  ],
+  "web.settings.homeScreen.resetHome": [
+    {
+      "type": 0,
+      "value": "将首页重置为服务器的行……"
+    }
+  ],
+  "web.settings.homeScreen.resetLibrary": [
+    {
+      "type": 0,
+      "value": "将"
+    },
+    {
+      "type": 1,
+      "value": "page"
+    },
+    {
+      "type": 0,
+      "value": "页面重置为服务器的行……"
+    }
+  ],
+  "web.settings.homeScreen.resetPreferenceFailed": [
+    {
+      "type": 0,
+      "value": "无法重置首页偏好"
+    }
+  ],
+  "web.settings.homeScreen.saveFailed": [
+    {
+      "type": 0,
+      "value": "无法保存首页偏好"
+    }
+  ],
+  "web.settings.homeScreen.stopHero": [
+    {
+      "type": 0,
+      "value": "不再用作主横幅"
+    }
+  ],
+  "web.settings.homeScreen.subtitle": [
+    {
+      "type": 0,
+      "value": "选择你看到的行及其顺序。只会更改此个人资料，更改会随时保存。"
+    }
+  ],
+  "web.settings.homeScreen.title": [
+    {
+      "type": 0,
+      "value": "首页"
+    }
+  ],
+  "web.settings.homeScreen.useHero": [
+    {
+      "type": 0,
+      "value": "用作主横幅"
+    }
+  ],
+  "web.settings.homeScreen.useOriginalName": [
+    {
+      "type": 0,
+      "value": "使用原始名称"
     }
   ],
   "web.settings.interface.loadFailedDescription": [

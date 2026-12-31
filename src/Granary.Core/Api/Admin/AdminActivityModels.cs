@@ -1,6 +1,6 @@
 namespace Granary.Core.Api.Admin;
 
-/// <summary>A scheduled task of <c>GET /api/v2/admin/tasks</c>, as far as the activity indicator shows it.</summary>
+/// <summary>A scheduled task of <c>GET /api/v2/admin/tasks</c>.</summary>
 public sealed record AdminTask
 {
     /// <summary>The task's stable id, such as <c>refresh_metadata</c>.</summary>
@@ -16,6 +16,13 @@ public sealed record AdminTask
     public double Progress { get; init; }
 
     public bool IsRunning => State == "running";
+
+    public string? Category { get; init; }
+    public string? Description { get; init; }
+    public bool ManualOnly { get; init; }
+    public TaskExecution? LastExecution { get; init; }
+    public DateTimeOffset? NextRunAt { get; init; }
+    public IReadOnlyList<TaskTrigger> Triggers { get; init => field = value ?? []; } = [];
 }
 
 public sealed record AdminTaskCollection

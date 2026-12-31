@@ -87,7 +87,7 @@ public sealed class InsightUsageChartTests
         Assert.Equal(InsightPlotKind.Stacked, plots[0].Kind);
         Assert.Equal(["Total", "A"], plots[0].Legend);
         Assert.Equal([1650000d, 1650000], plots[0].Points[1].Values);
-        Assert.Equal(["Total", "Subtitle translation"], plots[1].Legend);
+        Assert.Equal(["Total", "Subtitle Translation"], plots[1].Legend);
         Assert.Equal([1400000d], plots[2].Points[1].Values);
         Assert.Equal([250000d], plots[3].Points[1].Values);
         Assert.Equal("1.4M tokens", plots[2].Format(1400000));
