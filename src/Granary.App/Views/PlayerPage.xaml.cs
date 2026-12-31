@@ -366,6 +366,9 @@ public sealed partial class PlayerPage : Page
             case nameof(PlayerViewModel.IsCaptionSwitch):
                 ShowCaptionSwitch();
                 break;
+            case nameof(PlayerViewModel.PictureAspect) or nameof(PlayerViewModel.IsFillingScreen):
+                ShowScreenLogo();
+                break;
             case nameof(PlayerViewModel.HasSkipPrompt):
             case nameof(PlayerViewModel.HasSyncNotice) when !ViewModel.HasSyncNotice:
                 // A pill or the sync card that had the keyboard is gone. A pill that goes with focus still on it gives it to the

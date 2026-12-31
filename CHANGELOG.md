@@ -17,6 +17,8 @@ release's section is what its update says it changes (docs/release.md).
   the channel. The Live page offers the channel you watched last. Channels leave your history and Continue Watching alone.
 - **Channels** in the player lists what every channel has on now while yours plays on beside it. Browse by favorites,
   collection or group, search by channel or program, or type a channel's number.
+- Channels made of your library's titles show their **logo over the picture** when your Silo server has one set up for them, in the
+  corner and at the times chosen there.
 - **Admin → Insights** opens with live streams and subtitle jobs. Explore playback, problems, titles, libraries,
   viewers, devices, bandwidth and AI usage by time range, with details for individual viewers, titles and problem sessions.
   Switch between stream cards and a sortable table, inspect a chart, follow a title back to its viewers or pin

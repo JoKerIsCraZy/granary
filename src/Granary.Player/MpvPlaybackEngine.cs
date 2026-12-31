@@ -22,6 +22,9 @@ public sealed partial class MpvPlaybackEngine : IPlaybackEngine, ICompositionVid
     // The video track that plays; mpv says it may have changed whenever the tracks or their choice change.
     private const string VideoTrackProperty = "current-tracks/video";
 
+    // The shape the picture is shown in, after its pixels' own and any filter; not available without a picture.
+    private const string PictureAspectProperty = "video-out-params/aspect";
+
     private const string AudioDelayOption = "audio-delay";
 
     private readonly ILogger<MpvPlaybackEngine> _logger;
@@ -700,6 +703,9 @@ public sealed partial class MpvPlaybackEngine : IPlaybackEngine, ICompositionVid
                 break;
             case CacheStateProperty:
                 _bufferedReads.Signal();
+                break;
+            case PictureAspectProperty:
+                Update(s => s with { PictureAspect = value as double? ?? 0 }, force: true);
                 break;
             case VideoTrackProperty:
                 FollowVideoTrack();

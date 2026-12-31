@@ -727,6 +727,11 @@ ends and let go of at the far one. A row knows its place in the whole list, so `
 pages read before the first row held move nothing on screen, and the scroll bar is true. WinUI's own scroll anchoring is off for
 it; the list says itself where the view goes (`Moved`, `Shifted`).
 
+The logo over a scheduled channel's picture is worked out in Core: `ScreenLogos` knows from the position in the program whether it
+is up, and where it stands in a player of any size. `ChannelWatchViewModel` adds the visit to the channel, the controls and the
+profile's setting (`LiveTvScreenLogos`), and `ChannelScreenLogoView` only draws. The picture's shape comes from mpv with the
+engine's snapshots (`PlaybackSnapshot.PictureAspect`).
+
 `ChannelWatchViewModel.Cover` says why there is no picture, and null once there is one. `ILiveSessionServer` stands between the
 controller and the API, so its waits and retries are tested with a clock and no server.
 

@@ -137,6 +137,7 @@ public sealed partial class ChannelWatchViewModel
         var following = playing.Upcoming.Count > 0 && playing.Upcoming[0] is { Program.IsUnlisted: false } first
             ? new TvUpNext(TvText.UpcomingTime(first.Program.StartAt, now, zone), TvText.Heading(first)) : null;
         Cover = CoverNow(following);
+        FollowLogo();
     }
 
     private ChannelCover? CoverNow(TvUpNext? following)

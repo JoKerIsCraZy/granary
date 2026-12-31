@@ -182,6 +182,7 @@ public sealed partial class ChannelWatchViewModel
         }
         (play.Position, play.Length, play.IsPlaying) = (position, length, isPlaying);
         FollowClock();
+        FollowLogo();
     }
 
     // The player reports only as its own position moves; the channel moves on while it is paused too.
@@ -226,6 +227,8 @@ public sealed partial class ChannelWatchViewModel
         public bool HasPicture { get; set; }
 
         public double Position { get; set; } = double.MaxValue;
+
+        public bool HasPosition => Position < double.MaxValue;
 
         public double Length { get; set; }
 

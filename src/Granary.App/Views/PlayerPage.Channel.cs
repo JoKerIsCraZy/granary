@@ -45,6 +45,7 @@ public sealed partial class PlayerPage
         ShowCaptionSwitch();
         ShowLiveSkips();
         ShowCovered();
+        ShowScreenLogo();
     }
 
     private void StopChannel()
@@ -71,6 +72,9 @@ public sealed partial class PlayerPage
                 break;
             case nameof(ChannelWatchViewModel.List):
                 ShowChannelList();
+                break;
+            case nameof(ChannelWatchViewModel.ScreenLogo) or nameof(ChannelWatchViewModel.IsScreenLogoUp) or nameof(ChannelWatchViewModel.ScreenLogoStep):
+                ShowScreenLogo();
                 break;
         }
     }
@@ -114,6 +118,14 @@ public sealed partial class PlayerPage
             _saidOfChannel = text;
             Announcer.Announce(this, text, "channel");
         }
+    }
+
+    // Over the picture and nothing else of the player: the channel knows when, the view where.
+    private void ShowScreenLogo()
+    {
+        var channel = ViewModel.Channel;
+        ScreenLogo.Show(channel?.ScreenLogo, channel is { IsScreenLogoUp: true }, channel?.ScreenLogoStep ?? default, ViewModel.PictureAspect,
+            ViewModel.IsFillingScreen);
     }
 
     private void ShowLiveSkips()

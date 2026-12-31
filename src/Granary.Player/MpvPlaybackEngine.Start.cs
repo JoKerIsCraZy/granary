@@ -40,6 +40,7 @@ public sealed partial class MpvPlaybackEngine
         (CacheStateProperty, LibMpv.FormatNone),
         // Only that the tracks or their choice changed: whether a picture plays is read then (FollowVideoTrack).
         (VideoTrackProperty, LibMpv.FormatNone),
+        (PictureAspectProperty, LibMpv.FormatDouble),
         // The title's colour and what mpv renders into the swap chain, for HDR output; as text, so only a change is told.
         (TitleGammaProperty, LibMpv.FormatString),
         (TitleMatrixProperty, LibMpv.FormatString),

@@ -62,6 +62,7 @@ public sealed partial class PlayerViewModel
         var channel = _channels();
         Channel = channel;
         channel.PropertyChanged += OnChannelChanged;
+        channel.ControlsShown(AreControlsShown);
         channel.Open(request.ChannelId, new ChannelPlayer(this, channel));
     }
 
