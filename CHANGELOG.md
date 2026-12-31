@@ -8,6 +8,8 @@ release's section is what its update says it changes (docs/release.md).
 
 ### Added
 
+- **Admin → Scheduled Tasks** shows the next run, progress and history of each task. Start or stop a run, inspect
+  the metadata refresh queue and edit a schedule without overwriting another administrator's changes.
 - **Admin → Insights** opens with live streams and subtitle jobs. Explore playback, problems, titles, libraries,
   viewers, devices, bandwidth and AI usage by time range, with details for individual viewers, titles and problem sessions.
   Switch between stream cards and a sortable table, inspect a chart, follow a title back to its viewers or pin
@@ -16,6 +18,8 @@ release's section is what its update says it changes (docs/release.md).
   The default is still 384 MB. Your mpv.conf takes precedence.
 - **Playback Info** explains why your server is transcoding when the plan gives a clear reason. Choose Copy to preview
   a technical summary without titles, addresses, file paths or personal identifiers, then Copy to put it on the clipboard.
+- **Admin → Diagnostics** lists client reports, including reports retained while uploads are disabled. Filter the
+  list, inspect a manifest, follow a playback session, save a bundle or confirm deletion.
 - **Report an issue** from the player's settings while streaming a movie or episode. The report includes the version
   playing and the time you opened the form, so the admins can find the problem.
 - **Shuffle** plays movies and episodes from a library, series, season or collection. Pick Another changes what
@@ -25,9 +29,10 @@ release's section is what its update says it changes (docs/release.md).
   shows on the video.
 - **Admin → Requests** lets you review requests for films and series, approve them, decline with a reason,
   or retry a failed delivery. Open a request to see its history and delivery targets.
+- **Settings → Home Screen** lets each profile choose the rows on Home and its library pages. Add rows,
+  reorder or hide them, change the hero and choose how Next Up works. Export a layout or preview one before importing it.
 - **Issues** lets you follow problems you reported, reply to an administrator, mark a fix or reopen a report.
   Administrators can search the queue, reply to one reporter or everyone and resolve or dismiss an issue.
-
 - **Card badges** go on the sides of a poster too, and come in Silo's two new styles, Plate and Edge band. Settings →
   Navigation & Cards has Silo's new choices: size, shape, letters, shadow, colours and border for all badges, and the images
   your server's admin uploaded in place of a badge or its icon. A sample poster beside them shows each change. New badges: resolution,
@@ -37,8 +42,9 @@ release's section is what its update says it changes (docs/release.md).
 
 ### Changed
 
-- **Card badges:** the top right corner of a poster belongs to the watched check. A badge you had there is now on the right
-  side. Long badges beside the check stay readable instead of ending in "…".
+- **Half stars:** drag sideways across a title's stars to rate in half stars, as on Silo's web app. With a keyboard or a
+  remote, press OK on a star again for its half and once more to remove the rating.
+- **A–Z bar:** the letters beside a library stand straight on the page, without a panel behind them, as on Silo's web app.
 - **Watched check on cards:** its size follows the picture, as on Silo's web app, so it no longer covers a small poster or
   gets lost on a large one, and so does the number of episodes left. A watched title in Continue Watching shows the check too.
 - **Settings → Language & Subtitles** names the spoken language you have not chosen "Original language", as Silo does now:
@@ -54,9 +60,14 @@ release's section is what its update says it changes (docs/release.md).
   compiled while they run. The download is about 20 MB larger for it.
 - The player gets ready in the background once you have looked at a title for a second, so the first Play after a start
   rarely makes the window pause.
+- **Card badges:** the top right corner of a poster belongs to the watched check. A badge you had there is now on the right
+  side. Long badges beside the check stay readable instead of ending in "…".
 
 ### Fixed
 
+- **Star ratings** are right again on a Silo server since mid-November 2026, whose ratings go from 1 to 10. Five stars
+  were saved as two and a half, and a rating of three stars or more showed as none. If you rated titles in Granary
+  since your server's update, check them: they were saved at half their stars.
 - **Card badges:** changing a badge in Granary no longer removes what you set for badges in Silo's web app: your own look,
   uploaded images and badges newer than Granary.
 - **Search and other text fields:** the text stands in the middle of its box, no longer too high.
