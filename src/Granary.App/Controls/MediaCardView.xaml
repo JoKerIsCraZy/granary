@@ -85,8 +85,8 @@
             <!--
                 The profile's badges in the four corners, as the web's CardOverlays: each edge a row of two stacks that
                 share its width only when they must (BadgeEdge), a corner at most three badges (CardBadges). The top right
-                corner itself is the watch status's, as the web's CardWatchStatus: the profile's badges there stand under
-                it, then the card's own status ("NEW", "APPROVED"). Built in code (CardBadgeViews); a poster lays them out
+                corner itself is the watch status's (below): the profile's badges there stand under it, then the card's own
+                status ("NEW", "APPROVED"). Built in code (CardBadgeViews); a poster lays them out
                 at the web's 185 px and scales them to its width (MediaCardView.PlaceBadges).
             -->
             <controls:BadgeEdge x:Name="TopBadges" Margin="8" HorizontalAlignment="Left" VerticalAlignment="Top" IsHitTestVisible="False">
@@ -95,29 +95,34 @@
                 </controls:BadgeEdge.RenderTransform>
                 <StackPanel x:Name="TopLeftBadges" Spacing="4" HorizontalAlignment="Left" />
                 <StackPanel x:Name="TopRightBadges" Spacing="4" HorizontalAlignment="Right">
-                    <!--
-                        The watch status, first so that it has the corner: the check on a watched title, a 22 px emerald
-                        circle with a white 35 % edge and a black check (white on that green is under 3:1), or the
-                        episodes a started series or season has left, a 22 px pill, black 65 % with a white 20 % edge.
-                        The profile's badges are put in after these two (MediaCardView.ShowBadges).
-                    -->
-                    <Border x:Name="WatchedMark" Width="22" Height="22" CornerRadius="11" HorizontalAlignment="Right"
-                            Background="{StaticResource SiloWatchedBrush}" BorderBrush="#59FFFFFF" BorderThickness="1">
-                        <FontIcon Glyph="&#xE73E;" FontSize="12" Foreground="Black" />
-                    </Border>
-                    <Border x:Name="LeftMark" Height="22" MinWidth="22" CornerRadius="11" Padding="4.4,0" HorizontalAlignment="Right"
-                            Background="#A6000000" BorderBrush="#33FFFFFF" BorderThickness="1">
-                        <!-- The margin puts the digits in the pill's middle: centred by their box alone they stood a pixel left and
-                             one and a half low (measured on one digit and on two). -->
-                        <TextBlock x:Name="LeftText" FontSize="11" FontFamily="{StaticResource SiloFontBold}" FontWeight="Bold" Foreground="White"
-                                   LineHeight="0" TextLineBounds="Tight" Margin="2,0,0,2"
-                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
-                    </Border>
                     <Border x:Name="StatusBadge" Style="{StaticResource SiloBadgeStyle}" HorizontalAlignment="Right">
                         <TextBlock x:Name="StatusText" Style="{StaticResource SiloBadgeTextStyle}" />
                     </Border>
                 </StackPanel>
             </controls:BadgeEdge>
+
+            <!--
+                The watch status in the top right corner, as the web's WatchStatusBadge: the check on a watched title, an emerald
+                circle with a white 35 % edge and a black check (white on that green is under 3:1), or the episodes a started
+                series or season has left, a pill, black 65 % with a white 20 % edge. Each is made for the first card that shows
+                it. Their sizes follow the artwork within bounds of their own (WatchStatusLook), not the badges' scale.
+            -->
+            <Border x:Name="WatchedMark" x:Load="False" HorizontalAlignment="Right" VerticalAlignment="Top" IsHitTestVisible="False"
+                    Background="{StaticResource SiloWatchedBrush}" BorderBrush="#59FFFFFF" BorderThickness="1">
+                <Viewbox x:Name="WatchedCheck">
+                    <!-- The web's own check (lucide's), as heavy as it draws it here. -->
+                    <Polyline Width="24" Height="24" Points="20,6 9,17 4,12" Stroke="Black" StrokeThickness="3.25" StrokeLineJoin="Round"
+                              StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+                </Viewbox>
+            </Border>
+            <Border x:Name="LeftMark" x:Load="False" HorizontalAlignment="Right" VerticalAlignment="Top" IsHitTestVisible="False"
+                    Background="#A6000000" BorderBrush="#33FFFFFF" BorderThickness="1">
+                <!-- The margin puts the digits in the pill's middle: centred by their box alone they stood a pixel left and
+                     one and a half low (measured on one digit and on two). -->
+                <TextBlock x:Name="LeftText" FontFamily="{StaticResource SiloFontBold}" FontWeight="Bold" Foreground="White"
+                           IsTextScaleFactorEnabled="False" LineHeight="0" TextLineBounds="Tight" Margin="2,0,0,2"
+                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Border>
 
             <controls:BadgeEdge x:Name="BottomBadges" Margin="8" HorizontalAlignment="Left" VerticalAlignment="Bottom" IsHitTestVisible="False"
                                 RenderTransformOrigin="0,1">

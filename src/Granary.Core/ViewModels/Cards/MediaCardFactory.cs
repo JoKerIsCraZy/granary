@@ -50,9 +50,9 @@ public static class MediaCardFactory
             HeadingId = item.Type == CatalogItemTypes.Episode ? SeriesOf(item) : null,
             ImageUrl = ArtworkUrl.Resolve(serverBase, item.PosterUrl) ?? ArtworkUrl.Resolve(serverBase, item.BackdropUrl),
             ImageThumbhash = ArtworkUrl.Resolve(serverBase, item.PosterUrl) is not null ? item.PosterThumbhash : item.BackdropThumbhash,
-            // The poster's top right corner is the watch status's (the web's CardWatchStatus on ItemCard and SectionItemCard,
-            // silo-server docs/architecture/card-overlays.md): every poster of a matched title has it, a wide card never. A
-            // manga's card has its own counts there.
+            // The poster's top right corner is the watch status's (the web's CardOverlays on ItemCard and SectionItemCard,
+            // silo-server docs/architecture/card-overlays.md): every poster of a matched title has it. A manga's card has its
+            // own counts there.
             ShowsWatchedMark = hasWatchStatus,
             EpisodesLeft = hasWatchStatus
                 ? EpisodesLeft(item.UserState?.Played == true, item.UserState?.WatchedCount ?? 0, item.UserState?.UnplayedCount ?? 0)
@@ -92,13 +92,15 @@ public static class MediaCardFactory
             ImageUrl = ArtworkUrl.Resolve(serverBase, item.BackdropUrl) ?? ArtworkUrl.Resolve(serverBase, item.PosterUrl),
             ImageThumbhash = showsBackdrop ? item.BackdropThumbhash : item.PosterThumbhash,
             BlursImage = spoilers.HidesImage(item, showsBackdrop),
+            // The check alone, for a title begun again: a wide card never counts episodes.
+            ShowsWatchedMark = true,
         }, item);
     }
 
     /// <summary>
     /// A season poster: "Staffel 3" with "4 of 8 episodes" and the season's progress; a season without a name of its own is
     /// "Season 3" in the language on screen, as the web's SeasonCarousel names it (getSeasonDisplayTitle). Its corner has
-    /// the check once watched, or the episodes left once started (the web's CardWatchStatus, from the season's rollup).
+    /// the check once watched, or the episodes left once started (the web's WatchStatusBadge, from the season's rollup).
     /// </summary>
     public static MediaCard Season(Season season, Uri serverBase)
     {
