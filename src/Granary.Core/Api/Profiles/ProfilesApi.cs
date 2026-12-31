@@ -68,5 +68,13 @@ public sealed class ProfilesApi(SiloHttp http)
         http.GetAsManagerAsync(server, "api/v2/user/libraries" + new QueryBuilder().Add("include_hidden", "true").ToString(), manager,
             SiloJsonContext.Default.LibraryCollection, cancellationToken);
 
+    /// <summary>
+    /// The pictures a profile can pick, named in <paramref name="language"/> (a BCP 47 tag). 404 from a server that takes
+    /// Silo's farm pictures but is from before this list.
+    /// </summary>
+    public Task<AvatarCatalog> GetAvatarCatalogAsync(Uri server, string language, ManagingProfile manager, CancellationToken cancellationToken = default) =>
+        http.GetAsManagerAsync(server, ProfilesPath + "/avatar-catalog" + new QueryBuilder().Add("locale", language).ToString(), manager,
+            ProfilesJsonContext.Default.AvatarCatalog, cancellationToken);
+
     private static string PathOf(string profileId) => $"{ProfilesPath}/{SiloHttp.PathSegment(profileId, nameof(profileId))}";
 }

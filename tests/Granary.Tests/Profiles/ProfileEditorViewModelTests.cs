@@ -12,6 +12,18 @@ public sealed class ProfileEditorViewModelTests
 {
     private const string ProfilesPath = "api/v2/profiles";
 
+    private const string CatalogPath = "api/v2/profiles/avatar-catalog";
+
+    private const string CatalogJson = """
+        {"categories": [
+          {"id": "animals", "label": "Tiere", "presets": [
+            {"id": "farm-cow", "label": "Kuh", "url": "/profile-avatars/farm-cow.png", "image_url": "/api/v2/profile-avatars/farm-cow.5d41402abc4b2a76b9719d911017c592.png?exp=1&sig=a"},
+            {"id": "farm-llama", "label": "Lama", "url": "/profile-avatars/farm-llama.png"}]},
+          {"id": "weather", "label": "Wetter", "presets": [
+            {"id": "farm-rain-cloud", "label": "Regenwolke", "url": "/profile-avatars/farm-rain-cloud.png", "image_url": "https://elsewhere.example/cloud.png"}]}
+        ]}
+        """;
+
     private const string LibrariesJson = """
         {"items": [{"id": "5", "name": "Shows", "type": "series", "sort_order": 2}, {"id": "2", "name": "Movies", "type": "movies", "sort_order": 1}], "page": null}
         """;
@@ -47,6 +59,18 @@ public sealed class ProfileEditorViewModelTests
     private ProfileEditorViewModel Editor(Profile? profile = null, ProfileCollection? household = null) =>
         new(new ProfilesApi(_silo.Http), new ProfileEditorTarget(ScriptedSilo.Base, ManagingProfile.Acting("1", "p-owner"), household ?? Household()),
             profile, new RecordingLogger<ProfileEditorViewModel>());
+
+    // The editor as it is once its dialog is open: with the preset pictures, by default the forty of a server from before the
+    // catalog.
+    private async Task<ProfileEditorViewModel> OpenEditorAsync(Profile? profile = null, ProfileCollection? household = null, string? catalog = null)
+    {
+        _silo.On(HttpMethod.Get, CatalogPath, catalog is null ? ScriptedSilo.Problem(404, "not_found") : ScriptedSilo.Json(HttpStatusCode.OK, catalog));
+        var editor = Editor(profile, household);
+        await editor.LoadPresetsAsync(Ct);
+        return editor;
+    }
+
+    private IReadOnlyList<SentRequest> Writes => [.. _silo.Sent.Where(r => r.Method != HttpMethod.Get)];
 
     private void ScriptLibraries() => _silo.On(HttpMethod.Get, "api/v2/user/libraries", ScriptedSilo.Json(HttpStatusCode.OK, LibrariesJson));
 
@@ -306,14 +330,14 @@ public sealed class ProfileEditorViewModelTests
     public async Task APreset_ReplacesAnUploadedPicture()
     {
         _silo.On(HttpMethod.Patch, ProfilesPath + "/p-owner", ScriptedSilo.Json(HttpStatusCode.OK, """{"id":"p-owner","name":"Elena Moreau","is_primary":true,"has_pin":true,"is_child":false}"""));
-        var editor = Editor(Owner with { Avatar = "upload:x", AvatarSource = "upload", AvatarUrl = "/avatars/p-owner.webp" });
+        var editor = await OpenEditorAsync(Owner with { Avatar = "upload:x", AvatarSource = "upload", AvatarUrl = "/avatars/p-owner.webp" });
 
         editor.SelectPreset(editor.Presets[1]);
         await editor.SaveAsync(Ct);
 
         Assert.False(editor.HasUploadedPicture);
         Assert.Equal((new Uri("https://nas.example/silo/profile-avatars/farm-hen.png"), "Hen"), (editor.Preview?.Url, editor.PreviewLine));
-        Assert.Contains("\"avatar\":\"preset:farm-hen\"", Assert.Single(_silo.Sent).Body, StringComparison.Ordinal);
+        Assert.Contains("\"avatar\":\"preset:farm-hen\"", Assert.Single(Writes).Body, StringComparison.Ordinal);
     }
 
     [Fact]
@@ -322,15 +346,15 @@ public sealed class ProfileEditorViewModelTests
         _silo.On(HttpMethod.Put, ProfilesPath + "/p-owner/avatar", ScriptedSilo.Json(HttpStatusCode.OK,
             """{"id":"p-owner","name":"Elena Moreau","is_primary":true,"has_pin":true,"is_child":false,"avatar_source":"upload"}"""));
         _silo.On(HttpMethod.Patch, ProfilesPath + "/p-owner", ScriptedSilo.Json(HttpStatusCode.OK, """{"id":"p-owner","name":"Elena Moreau","is_primary":true,"has_pin":true,"is_child":false}"""));
-        var editor = Editor(Owner);
+        var editor = await OpenEditorAsync(Owner);
         editor.SelectPreset(editor.Presets[0]);
         editor.ChoosePicture(Png, "elena.png");
         editor.Pin = "2580";
 
         var saved = await editor.SaveAsync(Ct);
 
-        Assert.Equal([HttpMethod.Put, HttpMethod.Patch], _silo.Sent.Select(r => r.Method));
-        Assert.DoesNotContain("\"avatar\"", _silo.Sent[1].Body, StringComparison.Ordinal);
+        Assert.Equal([HttpMethod.Put, HttpMethod.Patch], Writes.Select(r => r.Method));
+        Assert.DoesNotContain("\"avatar\"", Writes[1].Body, StringComparison.Ordinal);
         Assert.Equal("2580", saved?.NewPin);
         Assert.DoesNotContain("2580", saved!.ToString(), StringComparison.Ordinal);
     }
@@ -461,13 +485,13 @@ public sealed class ProfileEditorViewModelTests
     }
 
     [Fact]
-    public void TheFarmAvatars_ShowInTheirFiveCategories_DrawnFromUnderTheServersBasePath()
+    public async Task AServerFromBeforeTheCatalog_OffersTheFirstForty_DrawnFromUnderItsBasePath()
     {
-        var editor = Editor();
+        var editor = await OpenEditorAsync();
 
         Assert.True(editor.ShowsPresets);
         Assert.Equal(["Animals", "Farmers", "Harvest", "Buildings", "Machines"], editor.Categories.Select(c => c.Label));
-        Assert.Equal("animals", editor.ActiveCategory.Value);
+        Assert.Equal("animals", editor.ActiveCategory?.Value);
         Assert.Equal(12, editor.Presets.Count);
         Assert.Equal(("farm-cow", "Cow", new Uri("https://nas.example/silo/profile-avatars/farm-cow.png")),
             (editor.Presets[0].Id, editor.Presets[0].Label, editor.Presets[0].PreviewUrl));
@@ -479,30 +503,94 @@ public sealed class ProfileEditorViewModelTests
     }
 
     [Fact]
-    public void AServerThatDoesNotOfferTheFarmAvatars_ShowsNoPresets_AndTheStoredPictureAsItIs()
+    public async Task AServerThatDoesNotOfferTheFarmAvatars_ShowsNoPresets_AndTheStoredPictureAsItIs()
     {
-        var editor = Editor(Kid with { Avatar = "preset:avatar-3", AvatarUrl = "/profile-avatars/avatar-3.svg" }, Household(flags: false));
+        var editor = await OpenEditorAsync(Kid with { Avatar = "preset:avatar-3", AvatarUrl = "/profile-avatars/avatar-3.svg" }, Household(flags: false));
 
         Assert.False(editor.ShowsPresets);
+        Assert.Empty(_silo.Sent);
         Assert.Null(editor.SelectedPreset);
         // That server's own drawing, the one kind drawn as SVG.
         Assert.Equal((new Uri("https://nas.example/silo/profile-avatars/avatar-3.svg"), true), (editor.Preview?.Url, editor.Preview?.IsServerPreset));
 
         // A picture that server generated through a third-party service is not fetched: the initial shows.
-        var generated = Editor(Kid with { Avatar = "preset:dicebear:identicon:cosmic-otter", AvatarUrl = "https://api.dicebear.com/9.x/identicon/svg?seed=cosmic-otter" },
+        var generated = await OpenEditorAsync(Kid with { Avatar = "preset:dicebear:identicon:cosmic-otter", AvatarUrl = "https://api.dicebear.com/9.x/identicon/svg?seed=cosmic-otter" },
             Household(flags: false));
         Assert.Null(generated.Preview);
         Assert.Equal("Initials fallback", generated.PreviewLine);
     }
 
     [Fact]
-    public void AStoredPreset_OpensOnItsCategory()
+    public async Task AStoredPreset_OpensOnItsCategory()
     {
-        var editor = Editor(Kid with { Avatar = "preset:farm-tractor", AvatarUrl = "/profile-avatars/farm-tractor.png" });
+        var editor = await OpenEditorAsync(Kid with { Avatar = "preset:farm-tractor", AvatarUrl = "/profile-avatars/farm-tractor.png" });
 
-        Assert.Equal(("machines", "farm-tractor", "Tractor"), (editor.ActiveCategory.Value, editor.SelectedPreset?.Id, editor.PreviewLine));
+        Assert.Equal(("machines", "farm-tractor", "Tractor"), (editor.ActiveCategory?.Value, editor.SelectedPreset?.Id, editor.PreviewLine));
         Assert.Equal(new Uri("https://nas.example/silo/profile-avatars/farm-tractor.png"), editor.Preview?.Url);
         Assert.Contains(editor.SelectedPreset, editor.Presets);
+    }
+
+    [Fact]
+    public async Task TheServersCatalog_IsShownInItsOrderAndWords()
+    {
+        var editor = Editor();
+        // Nothing before the answer, as on the web: the first forty would only be replaced.
+        Assert.False(editor.ShowsPresets);
+
+        editor = await OpenEditorAsync(catalog: CatalogJson);
+
+        Assert.True(editor.ShowsPresets);
+        Assert.Equal(["Tiere", "Wetter"], editor.Categories.Select(c => c.Label));
+        Assert.Equal("Tiere", editor.CategoryLabel);
+        Assert.Equal(["Kuh", "Lama"], editor.Presets.Select(p => p.Label));
+        // The signed link, else the public path; an address of another origin is not followed.
+        Assert.Equal(new Uri("https://nas.example/silo/api/v2/profile-avatars/farm-cow.5d41402abc4b2a76b9719d911017c592.png?exp=1&sig=a"), editor.Presets[0].PreviewUrl);
+        Assert.Equal(new Uri("https://nas.example/silo/profile-avatars/farm-llama.png"), editor.Presets[1].PreviewUrl);
+        editor.ActiveCategory = editor.Categories[1];
+        Assert.Equal(new Uri("https://nas.example/silo/profile-avatars/farm-rain-cloud.png"), Assert.Single(editor.Presets).PreviewUrl);
+
+        var read = Assert.Single(_silo.Sent);
+        Assert.Equal("?locale=en", read.Uri.Query);
+        // Read as the household's primary profile, which the editor writes as.
+        Assert.Equal(("p-owner", "1"), (read.AsProfile, read.AsAccount));
+    }
+
+    [Fact]
+    public async Task AStoredPreset_IsNamedOnceTheCatalogListsIt()
+    {
+        var stored = Kid with { Avatar = "preset:farm-rain-cloud", AvatarUrl = "/api/v2/profile-avatars/farm-rain-cloud.0cc175b9c0f1b6a831c399e269772661.png?exp=1&sig=b" };
+        var before = Editor(stored);
+        Assert.Equal((stored.AvatarUrl, "Profile avatar"), (before.Preview?.Url.PathAndQuery.Replace("/silo", "", StringComparison.Ordinal), before.PreviewLine));
+
+        var editor = await OpenEditorAsync(stored, catalog: CatalogJson);
+
+        Assert.Equal(("weather", "farm-rain-cloud", "Regenwolke"), (editor.ActiveCategory?.Value, editor.SelectedPreset?.Id, editor.PreviewLine));
+    }
+
+    [Theory]
+    [InlineData("""{"categories": []}""")]
+    [InlineData("""{}""")]
+    [InlineData("""{"categories": [{"id": "animals", "label": "Animals", "presets": []}]}""")]
+    [InlineData("""{"categories": [{"id": "animals", "label": " ", "presets": [{"id": "farm-cow", "label": "Cow", "url": "/profile-avatars/farm-cow.png"}]}]}""")]
+    [InlineData("""{"categories": [{"id": "animals", "label": "Animals", "presets": [{"id": "farm-cow", "label": "Cow", "url": "https://elsewhere.example/cow.png"}]}]}""")]
+    [InlineData("""{"categories": [{"id": "animals", "label": "Animals", "presets": [{"id": "../cow", "label": "Cow", "url": "/profile-avatars/../cow.png"}]}]}""")]
+    [InlineData("""{"categories": [{"id": "animals", "label": "Animals", "presets": [{"id": "farm-cow", "label": "Cow", "url": "/profile-avatars/farm-cow.png"}, {"id": "farm-cow", "label": "Cow", "url": "/profile-avatars/farm-cow.png"}]}]}""")]
+    public async Task ACatalogThatDoesNotHold_IsNotShownInParts(string catalog)
+    {
+        var editor = await OpenEditorAsync(catalog: catalog);
+
+        Assert.Equal(["Animals", "Farmers", "Harvest", "Buildings", "Machines"], editor.Categories.Select(c => c.Label));
+    }
+
+    [Fact]
+    public async Task ACatalogThatCannotBeRead_LeavesTheFirstForty()
+    {
+        _silo.On(HttpMethod.Get, CatalogPath, ScriptedSilo.NetworkError());
+        var editor = Editor();
+
+        await editor.LoadPresetsAsync(Ct);
+
+        Assert.Equal(12, editor.Presets.Count);
     }
 
     [Fact]
@@ -510,7 +598,7 @@ public sealed class ProfileEditorViewModelTests
     {
         const string Saved = """{"id":"p-owner","name":"Elena Moreau","is_primary":true,"has_pin":true,"is_child":false}""";
         _silo.On(HttpMethod.Patch, ProfilesPath + "/p-owner", ScriptedSilo.Json(HttpStatusCode.OK, Saved));
-        var editor = Editor(Owner with { Avatar = "preset:farm-cow", AvatarSource = "preset", AvatarUrl = "/profile-avatars/farm-cow.png" });
+        var editor = await OpenEditorAsync(Owner with { Avatar = "preset:farm-cow", AvatarSource = "preset", AvatarUrl = "/profile-avatars/farm-cow.png" });
         Assert.True(editor.ChoosePicture(Png, "elena.png"));
 
         // The stored preset pressed while an image is staged is picked, not put back: the image was the picture.
@@ -519,7 +607,7 @@ public sealed class ProfileEditorViewModelTests
 
         Assert.False(editor.HasNewPicture);
         Assert.Equal("farm-cow", editor.SelectedPreset?.Id);
-        var sent = Assert.Single(_silo.Sent);
+        var sent = Assert.Single(Writes);
         Assert.Equal(HttpMethod.Patch, sent.Method);
         Assert.Contains("\"avatar\":\"preset:farm-cow\"", sent.Body, StringComparison.Ordinal);
     }
@@ -529,7 +617,7 @@ public sealed class ProfileEditorViewModelTests
     {
         const string Saved = """{"id":"p-owner","name":"Elena Moreau","is_primary":true,"has_pin":true,"is_child":false}""";
         _silo.On(HttpMethod.Patch, ProfilesPath + "/p-owner", ScriptedSilo.Json(HttpStatusCode.OK, Saved), ScriptedSilo.Json(HttpStatusCode.OK, Saved));
-        var editor = Editor(Owner with { Avatar = "preset:farm-cow", AvatarSource = "preset", AvatarUrl = "/profile-avatars/farm-cow.png" });
+        var editor = await OpenEditorAsync(Owner with { Avatar = "preset:farm-cow", AvatarSource = "preset", AvatarUrl = "/profile-avatars/farm-cow.png" });
 
         editor.SelectPreset(editor.Presets[2]);
         await editor.SaveAsync(Ct);
@@ -538,46 +626,45 @@ public sealed class ProfileEditorViewModelTests
 
         Assert.Null(editor.SelectedPreset);
         Assert.Equal("Initials fallback", editor.PreviewLine);
-        Assert.Contains("\"avatar\":\"preset:farm-pig\"", _silo.Sent[0].Body, StringComparison.Ordinal);
-        Assert.Contains("\"avatar\":null", _silo.Sent[1].Body, StringComparison.Ordinal);
+        Assert.Contains("\"avatar\":\"preset:farm-pig\"", Writes[0].Body, StringComparison.Ordinal);
+        Assert.Contains("\"avatar\":null", Writes[1].Body, StringComparison.Ordinal);
     }
 
     [Fact]
     public async Task ANewProfile_IsCreatedWithThePresetPicked()
     {
         _silo.On(HttpMethod.Post, ProfilesPath, ScriptedSilo.Json(HttpStatusCode.Created, """{"id":"p-new","name":"Leo","is_primary":false,"has_pin":false,"is_child":false}"""));
-        var editor = Editor();
+        var editor = await OpenEditorAsync();
         editor.Name = "Leo";
         editor.ActiveCategory = editor.Categories[4];
 
         editor.SelectPreset(editor.Presets[0]);
         await editor.SaveAsync(Ct);
 
-        Assert.Contains("\"avatar\":\"preset:farm-tractor\"", Assert.Single(_silo.Sent).Body, StringComparison.Ordinal);
+        Assert.Contains("\"avatar\":\"preset:farm-tractor\"", Assert.Single(Writes).Body, StringComparison.Ordinal);
     }
 
-    // A picture of an older server (a generated one) or of a newer one (a preset added since) is none of the forty: it
-    // shows as the profile shows it, and an edit of something else leaves it alone, as the web's avatarChanged.
+    // A picture none of those offered (a generated one of an older server) shows as the profile shows it, and an edit of something else leaves it alone, as the web's avatarChanged.
     [Fact]
     public async Task APresetTheEditorDoesNotOffer_StaysAsItIs()
     {
         _silo.On(HttpMethod.Patch, ProfilesPath + "/p-owner", ScriptedSilo.Json(HttpStatusCode.OK, """{"id":"p-owner","name":"Elena Moreau","is_primary":true,"has_pin":true,"is_child":false}"""));
-        var editor = Editor(Owner with { Avatar = "preset:farm-llama", AvatarSource = "preset", AvatarUrl = "/profile-avatars/farm-llama.png" });
+        var editor = await OpenEditorAsync(Owner with { Avatar = "preset:farm-llama", AvatarSource = "preset", AvatarUrl = "/profile-avatars/farm-llama.png" });
 
         Assert.Null(editor.SelectedPreset);
-        Assert.Equal((new Uri("https://nas.example/silo/profile-avatars/farm-llama.png"), ""), (editor.Preview?.Url, editor.PreviewLine));
+        Assert.Equal((new Uri("https://nas.example/silo/profile-avatars/farm-llama.png"), "Profile avatar"), (editor.Preview?.Url, editor.PreviewLine));
 
         editor.Name = "Elena M";
         await editor.SaveAsync(Ct);
 
-        Assert.DoesNotContain("\"avatar\"", Assert.Single(_silo.Sent).Body, StringComparison.Ordinal);
+        Assert.DoesNotContain("\"avatar\"", Assert.Single(Writes).Body, StringComparison.Ordinal);
     }
 
     [Fact]
-    public void TheHintUnderThePresets_GoesWhileAnImageOfItsOwnIsThePicture()
+    public async Task TheHintUnderThePresets_GoesWhileAnImageOfItsOwnIsThePicture()
     {
-        var plain = Editor(Kid);
-        var uploaded = Editor(Owner with { Avatar = "upload:x", AvatarSource = "upload", AvatarUrl = "/avatars/p-owner.webp" });
+        var plain = await OpenEditorAsync(Kid);
+        var uploaded = await OpenEditorAsync(Owner with { Avatar = "upload:x", AvatarSource = "upload", AvatarUrl = "/avatars/p-owner.webp" });
         Assert.True(plain.ShowsPresetsHint);
         Assert.False(uploaded.ShowsPresetsHint);
 

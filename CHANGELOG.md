@@ -30,6 +30,8 @@ release's section is what its update says it changes (docs/release.md).
 
 ### Changed
 
+- **Profile pictures:** the profile editor offers every picture your Silo server has, 72 today instead of 40, and pictures
+  it adds later show without an update. The one you picked has a ring and a check, as on Silo's web app.
 - The player asks for settings, title details and playback capabilities in parallel when starting a stream.
 - Rapid arrow presses and repeated gamepad bumper jumps without chapters preview the destination and seek once.
 - Posters and backdrops show as soon as they are downloaded, before they are saved for the next start. A slow or busy

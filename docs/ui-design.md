@@ -1897,11 +1897,14 @@ entry is chosen, and a controller's bumpers, which go from the chosen entry, do 
   or "Custom upload selected"), beside it Name (64 characters) and the PIN box ("PIN (optional)", "New PIN" for a
   profile with one, "4 digits"; digits only) with Remove PIN / Keep existing PIN as a link for a profile with a PIN.
   Preset avatars, where the server takes Silo's farm pictures (`farm_avatars_supported`): "Select an avatar or leave it
-  blank to show initials." (gone while an image of its own is the picture), the five categories as pills (Animals,
-  Farmers, Harvest, Buildings, Machines; the web's small buttons), open on the stored picture's category, then that
-  category's 56 px pictures; a press picks one or puts it back. A server that does not take them shows no presets, as
-  the web and Silo's apps. A stored picture that is none of the forty (an older server's, or one added since) shows in
-  the preview as it is, without a line under the name, and stays until another is picked. Where the server keeps uploads, Custom
+  blank to show initials." (gone while an image of its own is the picture), the server's categories as pills (the web's
+  small buttons) in its order and words, open on the stored picture's category, then that category's 72 px pictures, eight
+  to a row, each with its name as the tooltip; a press picks one or puts it back. The one picked has a 2 px ring in the
+  accent, 2 px off the picture, and a check in a 20 px disc at its bottom end; the pointer shows the ring at half. The
+  section shows once the server listed the pictures, as on the web; a server from before the list offers the first forty
+  (Animals, Farmers, Harvest, Buildings, Machines). A server that does not take them shows no presets, as
+  the web and Silo's apps. A stored picture that is none of those listed (an older server's) shows in
+  the preview as it is, over "Profile avatar", and stays until another is picked. Where the server keeps uploads, Custom
   upload with Choose image (JPEG, PNG or WebP; a file over 10 MB or of another kind says why and is not kept), Remove
   selected file and Delete image; elsewhere the web's "Custom uploads are unavailable" box. **Access**: Kids profile
   (seeds PG, limited libraries and no requests, leaving what was set by hand; off takes every limit away), Maximum

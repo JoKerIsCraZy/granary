@@ -692,7 +692,8 @@ minute (its renewed URL is), and the bitmap then tries the URL itself.
   when it cannot be had), never a bitmap still filling: an avatar's address is signed anew every 15 minutes and read
   again every 5, and the picture shown stays until the new one is ready, with only the newest load counting
   (`AvatarPicture`). It shows its letter at once when there is no picture. The presets a server offers today are PNG
-  (`/profile-avatars/farm-<id>.png`) and decode as any picture. An older server's own presets are SVG
+  (`/api/v2/profile-avatars/farm-<id>.<revision>.png` with a signature, before that `/profile-avatars/farm-<id>.png`) and
+  decode as any picture. An older server's own presets are SVG
   (`/profile-avatars/<id>.svg`), which the bitmap decoder cannot read. A preset from any other host is not fetched at
   all (`ProfileItemViewModel.From`): an older server's generated presets came from a third-party service, and Granary
   asks only the Silo server, so such a profile shows its initials. The server's own SVG presets alone are drawn as SVG,
