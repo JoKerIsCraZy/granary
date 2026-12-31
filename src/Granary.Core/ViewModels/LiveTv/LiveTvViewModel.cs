@@ -306,8 +306,8 @@ public sealed partial class LiveTvViewModel : ObservableObject, IOnNowHost
         }
         else
         {
-            // The server says it outright: it is taken as it comes.
-            NoteRevision(change.LineupRevision, _lineupStamp);
+            // The server says it outright: it is taken as it comes, also while the first answers of a visit are still on their way.
+            NoteRevision(change.LineupRevision, _lineupStamp, isChange: true);
         }
     }
 

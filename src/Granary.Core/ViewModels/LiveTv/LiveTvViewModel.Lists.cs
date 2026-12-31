@@ -265,8 +265,8 @@ public sealed partial class LiveTvViewModel
     }
 
     // Another revision means the profile's channels changed: what the header counts is read again, and the lists read their
-    // pages on screen again by themselves (OnNowList). The first one of a visit is only noted.
-    private void NoteRevision(string? revision, int asked)
+    // pages on screen again by themselves (OnNowList). The first one an answer of a visit names is only noted.
+    private void NoteRevision(string? revision, int asked, bool isChange = false)
     {
         if (string.IsNullOrEmpty(revision) || revision == _revision || asked != _lineupStamp)
         {
@@ -275,7 +275,7 @@ public sealed partial class LiveTvViewModel
         bool isFirst = _revision is null;
         _revision = revision;
         _lineupStamp++;
-        if (!isFirst)
+        if (!isFirst || isChange)
         {
             foreach (var list in Lists())
             {
