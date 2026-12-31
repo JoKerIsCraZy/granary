@@ -41023,6 +41023,12 @@
       "value": "title"
     }
   ],
+  "web.item.card.rtAudience": [
+    {
+      "type": 0,
+      "value": "RT Audience"
+    }
+  ],
   "web.item.card.watched": [
     {
       "type": 0,
@@ -47305,6 +47311,12 @@
       "value": "Position"
     }
   ],
+  "web.settings.cardOverlay.positionHint": [
+    {
+      "type": 0,
+      "value": "Pick a corner or a side. Badges in the same place stack. The top-right corner shows whether you watched it."
+    }
+  ],
   "web.settings.cardOverlay.resetBadges": [
     {
       "type": 0,
@@ -48077,6 +48089,38 @@
       "value": "Audio Channels"
     }
   ],
+  "web.settings.overlays.badge.availability.description": [
+    {
+      "type": 0,
+      "value": "Complete seasons on a series, or episodes in the library on a season"
+    }
+  ],
+  "web.settings.overlays.badge.availability.label": [
+    {
+      "type": 0,
+      "value": "Availability"
+    }
+  ],
+  "web.settings.overlays.badge.availability.value.complete": [
+    {
+      "type": 0,
+      "value": "Complete"
+    }
+  ],
+  "web.settings.overlays.badge.availability.value.fraction": [
+    {
+      "type": 1,
+      "value": "have"
+    },
+    {
+      "type": 0,
+      "value": "/"
+    },
+    {
+      "type": 1,
+      "value": "total"
+    }
+  ],
   "web.settings.overlays.badge.container.description": [
     {
       "type": 0,
@@ -48137,6 +48181,12 @@
       "value": "Multi-Audio"
     }
   ],
+  "web.settings.overlays.badge.multiAudio.value": [
+    {
+      "type": 0,
+      "value": "Multi-Audio"
+    }
+  ],
   "web.settings.overlays.badge.multiSub.description": [
     {
       "type": 0,
@@ -48147,6 +48197,12 @@
     {
       "type": 0,
       "value": "Subtitles Available"
+    }
+  ],
+  "web.settings.overlays.badge.multiSub.value": [
+    {
+      "type": 0,
+      "value": "CC"
     }
   ],
   "web.settings.overlays.badge.network.description": [
@@ -48269,6 +48325,24 @@
       "value": "Resolution + HDR"
     }
   ],
+  "web.settings.overlays.badge.resolutionHdrAudio.description": [
+    {
+      "type": 0,
+      "value": "Single badge combining resolution, dynamic range and audio codec (e.g. \"4K DV Atmos\", \"1080p TrueHD\")"
+    }
+  ],
+  "web.settings.overlays.badge.resolutionHdrAudio.label": [
+    {
+      "type": 0,
+      "value": "Resolution + HDR + Audio (combined)"
+    }
+  ],
+  "web.settings.overlays.badge.resolutionHdrAudio.shortLabel": [
+    {
+      "type": 0,
+      "value": "Resolution + HDR + Audio"
+    }
+  ],
   "web.settings.overlays.badge.runtime.description": [
     {
       "type": 0,
@@ -48297,6 +48371,30 @@
     {
       "type": 0,
       "value": "Show Status"
+    }
+  ],
+  "web.settings.overlays.badge.showStatus.value.cancelled": [
+    {
+      "type": 0,
+      "value": "Cancelled"
+    }
+  ],
+  "web.settings.overlays.badge.showStatus.value.ended": [
+    {
+      "type": 0,
+      "value": "Ended"
+    }
+  ],
+  "web.settings.overlays.badge.showStatus.value.returning": [
+    {
+      "type": 0,
+      "value": "Returning"
+    }
+  ],
+  "web.settings.overlays.badge.showStatus.value.upcoming": [
+    {
+      "type": 0,
+      "value": "Upcoming"
     }
   ],
   "web.settings.overlays.badge.studio.description": [
@@ -48401,10 +48499,34 @@
       "value": "Bottom Right"
     }
   ],
+  "web.settings.overlays.position.leftEdge": [
+    {
+      "type": 0,
+      "value": "Left Edge"
+    }
+  ],
+  "web.settings.overlays.position.rightEdge": [
+    {
+      "type": 0,
+      "value": "Right Edge"
+    }
+  ],
   "web.settings.overlays.position.topLeft": [
     {
       "type": 0,
       "value": "Top Left"
+    }
+  ],
+  "web.settings.overlays.preset.band.description": [
+    {
+      "type": 0,
+      "value": "Each edge's badges in one strip of marks over a soft scrim."
+    }
+  ],
+  "web.settings.overlays.preset.band.label": [
+    {
+      "type": 0,
+      "value": "Edge band"
     }
   ],
   "web.settings.overlays.preset.classic.description": [
@@ -48441,6 +48563,18 @@
     {
       "type": 0,
       "value": "Pill"
+    }
+  ],
+  "web.settings.overlays.preset.plate.description": [
+    {
+      "type": 0,
+      "value": "Large dark plates with heavy type. Ratings lead with a coloured source chip."
+    }
+  ],
+  "web.settings.overlays.preset.plate.label": [
+    {
+      "type": 0,
+      "value": "Plate"
     }
   ],
   "web.settings.overlays.preset.square.label": [

@@ -44560,6 +44560,12 @@
       "value": "title"
     }
   ],
+  "web.item.card.rtAudience": [
+    {
+      "type": 0,
+      "value": "Público RT"
+    }
+  ],
   "web.item.card.watched": [
     {
       "type": 0,
@@ -51198,6 +51204,12 @@
       "value": "Posición"
     }
   ],
+  "web.settings.cardOverlay.positionHint": [
+    {
+      "type": 0,
+      "value": "Elige una esquina o un lado. Las etiquetas en el mismo lugar se apilan. La esquina superior derecha muestra si ya lo viste."
+    }
+  ],
   "web.settings.cardOverlay.resetBadges": [
     {
       "type": 0,
@@ -52070,6 +52082,38 @@
       "value": "Canales de audio"
     }
   ],
+  "web.settings.overlays.badge.availability.description": [
+    {
+      "type": 0,
+      "value": "Temporadas completas de una serie, o episodios de una temporada que están en la biblioteca"
+    }
+  ],
+  "web.settings.overlays.badge.availability.label": [
+    {
+      "type": 0,
+      "value": "Disponibilidad"
+    }
+  ],
+  "web.settings.overlays.badge.availability.value.complete": [
+    {
+      "type": 0,
+      "value": "Completa"
+    }
+  ],
+  "web.settings.overlays.badge.availability.value.fraction": [
+    {
+      "type": 1,
+      "value": "have"
+    },
+    {
+      "type": 0,
+      "value": "/"
+    },
+    {
+      "type": 1,
+      "value": "total"
+    }
+  ],
   "web.settings.overlays.badge.container.description": [
     {
       "type": 0,
@@ -52130,6 +52174,12 @@
       "value": "Multiaudio"
     }
   ],
+  "web.settings.overlays.badge.multiAudio.value": [
+    {
+      "type": 0,
+      "value": "Multiaudio"
+    }
+  ],
   "web.settings.overlays.badge.multiSub.description": [
     {
       "type": 0,
@@ -52140,6 +52190,12 @@
     {
       "type": 0,
       "value": "Subtítulos disponibles"
+    }
+  ],
+  "web.settings.overlays.badge.multiSub.value": [
+    {
+      "type": 0,
+      "value": "CC"
     }
   ],
   "web.settings.overlays.badge.network.description": [
@@ -52262,6 +52318,24 @@
       "value": "Resolución + HDR"
     }
   ],
+  "web.settings.overlays.badge.resolutionHdrAudio.description": [
+    {
+      "type": 0,
+      "value": "Una sola insignia que combina resolución, rango dinámico y códec de audio (p. ej., “4K DV Atmos”, “1080p TrueHD”)"
+    }
+  ],
+  "web.settings.overlays.badge.resolutionHdrAudio.label": [
+    {
+      "type": 0,
+      "value": "Resolución + HDR + Audio (combinada)"
+    }
+  ],
+  "web.settings.overlays.badge.resolutionHdrAudio.shortLabel": [
+    {
+      "type": 0,
+      "value": "Resolución + HDR + Audio"
+    }
+  ],
   "web.settings.overlays.badge.runtime.description": [
     {
       "type": 0,
@@ -52290,6 +52364,30 @@
     {
       "type": 0,
       "value": "Estado de la serie"
+    }
+  ],
+  "web.settings.overlays.badge.showStatus.value.cancelled": [
+    {
+      "type": 0,
+      "value": "Cancelada"
+    }
+  ],
+  "web.settings.overlays.badge.showStatus.value.ended": [
+    {
+      "type": 0,
+      "value": "Finalizada"
+    }
+  ],
+  "web.settings.overlays.badge.showStatus.value.returning": [
+    {
+      "type": 0,
+      "value": "En emisión"
+    }
+  ],
+  "web.settings.overlays.badge.showStatus.value.upcoming": [
+    {
+      "type": 0,
+      "value": "Próximamente"
     }
   ],
   "web.settings.overlays.badge.studio.description": [
@@ -52394,10 +52492,34 @@
       "value": "Abajo a la derecha"
     }
   ],
+  "web.settings.overlays.position.leftEdge": [
+    {
+      "type": 0,
+      "value": "Borde izquierdo"
+    }
+  ],
+  "web.settings.overlays.position.rightEdge": [
+    {
+      "type": 0,
+      "value": "Borde derecho"
+    }
+  ],
   "web.settings.overlays.position.topLeft": [
     {
       "type": 0,
       "value": "Arriba a la izquierda"
+    }
+  ],
+  "web.settings.overlays.preset.band.description": [
+    {
+      "type": 0,
+      "value": "Las insignias de cada borde, en una sola franja de marcas sobre un fondo difuminado suave."
+    }
+  ],
+  "web.settings.overlays.preset.band.label": [
+    {
+      "type": 0,
+      "value": "Franja de borde"
     }
   ],
   "web.settings.overlays.preset.classic.description": [
@@ -52434,6 +52556,18 @@
     {
       "type": 0,
       "value": "Píldora"
+    }
+  ],
+  "web.settings.overlays.preset.plate.description": [
+    {
+      "type": 0,
+      "value": "Placas oscuras grandes con letra gruesa. Las calificaciones empiezan con una etiqueta de color de la fuente."
+    }
+  ],
+  "web.settings.overlays.preset.plate.label": [
+    {
+      "type": 0,
+      "value": "Placa"
     }
   ],
   "web.settings.overlays.preset.square.label": [

@@ -42,6 +42,9 @@ release's section is what its update says it changes (docs/release.md).
   reorder or hide them, change the hero and choose how Next Up works. Export a layout or preview one before importing it.
 - **Issues** lets you follow problems you reported, reply to an administrator, mark a fix or reopen a report.
   Administrators can search the queue, reply to one reporter or everyone and resolve or dismiss an issue.
+- **Card badges** go on the sides of a poster too, and come in Silo's two new styles, Plate and Edge band. Your own size,
+  colours and images, set in Silo's web app, now show in Granary. New badges: resolution, HDR and audio in one, and how much
+  of a series or season your library has.
 - **Change server** in the profile menu, under Switch Profile, opens Settings → Servers. It shows once more than one
   server is saved.
 
@@ -65,6 +68,8 @@ release's section is what its update says it changes (docs/release.md).
   compiled while they run. The download is about 20 MB larger for it.
 - The player gets ready in the background once you have looked at a title for a second, so the first Play after a start
   rarely makes the window pause.
+- **Card badges:** the top right corner of a poster belongs to the watched check. A badge you had there is now on the right
+  side. Long badges beside the check stay readable instead of ending in "…".
 - **Profile pictures:** the profile editor offers every picture your Silo server has, 72 today instead of 40, and pictures
   it adds later show without an update. The one you picked has a ring and a check, as on Silo's web app.
 - Every page now opens with the same heading, as on Silo's web: the title at one size and height, one line under it and the
@@ -80,8 +85,8 @@ release's section is what its update says it changes (docs/release.md).
 - **Star ratings** are right again on a Silo server since mid-November 2026, whose ratings go from 1 to 10. Five stars
   were saved as two and a half, and a rating of three stars or more showed as none. If you rated titles in Granary
   since your server's update, check them: they were saved at half their stars.
-- **Card badges:** changing a badge in Granary no longer removes what you set for badges in Silo's web app and Granary
-  does not have yet: places at the side edges, the Plate and Band styles, your own look, uploaded images and newer badges.
+- **Card badges:** changing a badge in Granary no longer removes what you set for badges in Silo's web app: your own look,
+  uploaded images and badges newer than Granary.
 - **Search and other text fields:** the text stands in the middle of its box, no longer too high.
 - **Sidebars:** the scroll bar shows only while the mouse is over the sidebar, as on Silo's web. It used to stay for
   seconds after the mouse had left.

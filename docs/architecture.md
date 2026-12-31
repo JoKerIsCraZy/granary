@@ -770,13 +770,20 @@ also walks all live XAML that .NET holds (the reference tracker), so its pause g
   the grid's thousands of references: 1.15 of 1.6 million references per collection. Guarded by `TemplateRootTests`.
 - The watch status in a card's top right corner (`MediaCard.ShowsWatchedMark`, `EpisodesLeft`) is the watched mark or the
   count's pill, each made when a card first needs it (`x:Load`) and sized by Core's `WatchStatusLook` with the artwork
-  (`MediaCardView.WatchStatus.cs`). They stand outside the badges' scaled layer, so that the status has the corner itself as
-  on the web; the profile's badges for that corner start under it, and the card's own status ("NEW") stays last. What they show is
+  (`MediaCardView.WatchStatus.cs`). They stand outside the badges' scaled layers, so that the status has the corner itself as
+  on the web; the card's own status ("NEW") stands under it. What they show is
   Core's: the mark by the card's session state (`MediaCardActions.StateOf`), the count by `MediaCardActions.EpisodesLeft`,
   which leaves out every card of a title the session marked watched or unwatched from a card (kept by content id beside
   the session's changes, also for a mark that failed, and dropped with them when the session or profile changes). A
   change that fails goes back to what the session had set before it, or to none: a state kept for it would stand over
   every later read of the title.
+- A card's badges are two `CardBadgeLayer` panels, one for the foot, which fades under the pointer. Core decides everything
+  that needs no text measured: which badges show and what they say (`CardBadges`), a style's sizes and colours with the
+  profile's own changes in it (`OverlayPreset`), how a badge fits beside the watch status (`TopBadgeFit`) and where the
+  foot's rows and a band's marks go (`BadgeLayout`). The layer makes its views (`CardBadgeViews`) in its own measure, once
+  per layout however often a recycled card's badges, status and size changed before it, and keeps a view whose badge draws
+  the same but for its word. Shadows are plain borders and copies of the word, not compositor blurs: a grid shows them by
+  the hundred while it scrolls.
 - More Episodes' Now Viewing mark (`MediaCard.IsCurrent`) costs the other cards nothing: its ring (the artwork's hairline
   in the accent and one more pixel inside it, so the artwork keeps its layout) and its pill are made (`x:Load`) for the
   first marked card only, and its ping is one composition animation that stops while the card is unloaded or parked for

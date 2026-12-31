@@ -44522,6 +44522,12 @@
       "value": "title"
     }
   ],
+  "web.item.card.rtAudience": [
+    {
+      "type": 0,
+      "value": "RT Public"
+    }
+  ],
   "web.item.card.watched": [
     {
       "type": 0,
@@ -51167,6 +51173,12 @@
       "value": "Position"
     }
   ],
+  "web.settings.cardOverlay.positionHint": [
+    {
+      "type": 0,
+      "value": "Choisissez un coin ou un côté. Les badges placés au même endroit s’empilent. Le coin supérieur droit indique si vous l’avez regardé."
+    }
+  ],
   "web.settings.cardOverlay.resetBadges": [
     {
       "type": 0,
@@ -52039,6 +52051,38 @@
       "value": "Canaux audio"
     }
   ],
+  "web.settings.overlays.badge.availability.description": [
+    {
+      "type": 0,
+      "value": "Saisons complètes d’une série, ou épisodes présents dans la bibliothèque pour une saison"
+    }
+  ],
+  "web.settings.overlays.badge.availability.label": [
+    {
+      "type": 0,
+      "value": "Disponibilité"
+    }
+  ],
+  "web.settings.overlays.badge.availability.value.complete": [
+    {
+      "type": 0,
+      "value": "Complète"
+    }
+  ],
+  "web.settings.overlays.badge.availability.value.fraction": [
+    {
+      "type": 1,
+      "value": "have"
+    },
+    {
+      "type": 0,
+      "value": "/"
+    },
+    {
+      "type": 1,
+      "value": "total"
+    }
+  ],
   "web.settings.overlays.badge.container.description": [
     {
       "type": 0,
@@ -52099,6 +52143,12 @@
       "value": "Multi-audio"
     }
   ],
+  "web.settings.overlays.badge.multiAudio.value": [
+    {
+      "type": 0,
+      "value": "Multi-audio"
+    }
+  ],
   "web.settings.overlays.badge.multiSub.description": [
     {
       "type": 0,
@@ -52109,6 +52159,12 @@
     {
       "type": 0,
       "value": "Sous-titres disponibles"
+    }
+  ],
+  "web.settings.overlays.badge.multiSub.value": [
+    {
+      "type": 0,
+      "value": "ST"
     }
   ],
   "web.settings.overlays.badge.network.description": [
@@ -52231,6 +52287,24 @@
       "value": "Résolution + HDR"
     }
   ],
+  "web.settings.overlays.badge.resolutionHdrAudio.description": [
+    {
+      "type": 0,
+      "value": "Badge unique combinant résolution, plage dynamique et codec audio (par ex. « 4K DV Atmos », « 1080p TrueHD »)"
+    }
+  ],
+  "web.settings.overlays.badge.resolutionHdrAudio.label": [
+    {
+      "type": 0,
+      "value": "Résolution + HDR + audio (combiné)"
+    }
+  ],
+  "web.settings.overlays.badge.resolutionHdrAudio.shortLabel": [
+    {
+      "type": 0,
+      "value": "Résolution + HDR + audio"
+    }
+  ],
   "web.settings.overlays.badge.runtime.description": [
     {
       "type": 0,
@@ -52259,6 +52333,30 @@
     {
       "type": 0,
       "value": "Statut de la série"
+    }
+  ],
+  "web.settings.overlays.badge.showStatus.value.cancelled": [
+    {
+      "type": 0,
+      "value": "Annulée"
+    }
+  ],
+  "web.settings.overlays.badge.showStatus.value.ended": [
+    {
+      "type": 0,
+      "value": "Terminée"
+    }
+  ],
+  "web.settings.overlays.badge.showStatus.value.returning": [
+    {
+      "type": 0,
+      "value": "En cours"
+    }
+  ],
+  "web.settings.overlays.badge.showStatus.value.upcoming": [
+    {
+      "type": 0,
+      "value": "À venir"
     }
   ],
   "web.settings.overlays.badge.studio.description": [
@@ -52363,10 +52461,34 @@
       "value": "En bas à droite"
     }
   ],
+  "web.settings.overlays.position.leftEdge": [
+    {
+      "type": 0,
+      "value": "Bord gauche"
+    }
+  ],
+  "web.settings.overlays.position.rightEdge": [
+    {
+      "type": 0,
+      "value": "Bord droit"
+    }
+  ],
   "web.settings.overlays.position.topLeft": [
     {
       "type": 0,
       "value": "En haut à gauche"
+    }
+  ],
+  "web.settings.overlays.preset.band.description": [
+    {
+      "type": 0,
+      "value": "Les badges de chaque bord réunis en une seule bande de marques sur un voile léger."
+    }
+  ],
+  "web.settings.overlays.preset.band.label": [
+    {
+      "type": 0,
+      "value": "Bande de bord"
     }
   ],
   "web.settings.overlays.preset.classic.description": [
@@ -52403,6 +52525,18 @@
     {
       "type": 0,
       "value": "Pilule"
+    }
+  ],
+  "web.settings.overlays.preset.plate.description": [
+    {
+      "type": 0,
+      "value": "Grandes plaques sombres au texte épais. Les notes commencent par une pastille colorée indiquant la source."
+    }
+  ],
+  "web.settings.overlays.preset.plate.label": [
+    {
+      "type": 0,
+      "value": "Plaque"
     }
   ],
   "web.settings.overlays.preset.square.label": [

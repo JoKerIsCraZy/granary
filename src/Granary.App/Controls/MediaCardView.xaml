@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    One catalog card in the Silo look (docs/ui-design.md), drawn as Silo's web draws it: badges in the corners over a
+    One catalog card in the Silo look (docs/ui-design.md), drawn as Silo's web draws it: badges in the corners and on the sides over a
     darkened foot, and under the pointer the artwork grows while the play disc and the card's own buttons appear.
     Opening the card belongs to the button around it.
     The code-behind fills every part when the card changes: x:Bind function bindings skip null arguments,
@@ -83,23 +83,16 @@
             </Rectangle>
 
             <!--
-                The profile's badges in the four corners, as the web's CardOverlays: each edge a row of two stacks that
-                share its width only when they must (BadgeEdge), a corner at most three badges (CardBadges). The top right
-                corner itself is the watch status's (below): the profile's badges there stand under it, then the card's own
-                status ("NEW", "APPROVED"). Built in code (CardBadgeViews); a poster lays them out
-                at the web's 185 px and scales them to its width (MediaCardView.PlaceBadges).
+                The profile's badges, as the web's CardOverlays: at most three in the top left corner and in each bottom one, four
+                on each side (CardBadges). The top right corner is the watch status's (below), and under it the card's own status
+                ("NEW", "APPROVED"). Laid out at the web's 185 px and scaled to the poster's width (CardBadgeLayer,
+                CardBadgeViews).
             -->
-            <controls:BadgeEdge x:Name="TopBadges" Margin="8" HorizontalAlignment="Left" VerticalAlignment="Top" IsHitTestVisible="False">
-                <controls:BadgeEdge.RenderTransform>
-                    <ScaleTransform x:Name="TopScale" />
-                </controls:BadgeEdge.RenderTransform>
-                <StackPanel x:Name="TopLeftBadges" Spacing="4" HorizontalAlignment="Left" />
-                <StackPanel x:Name="TopRightBadges" Spacing="4" HorizontalAlignment="Right">
-                    <Border x:Name="StatusBadge" Style="{StaticResource SiloBadgeStyle}" HorizontalAlignment="Right">
-                        <TextBlock x:Name="StatusText" Style="{StaticResource SiloBadgeTextStyle}" />
-                    </Border>
-                </StackPanel>
-            </controls:BadgeEdge>
+            <controls:CardBadgeLayer x:Name="UpperBadges">
+                <Border x:Name="StatusBadge" Style="{StaticResource SiloBadgeStyle}">
+                    <TextBlock x:Name="StatusText" Style="{StaticResource SiloBadgeTextStyle}" />
+                </Border>
+            </controls:CardBadgeLayer>
 
             <!--
                 The watch status in the top right corner, as the web's WatchStatusBadge: the check on a watched title, an emerald
@@ -124,14 +117,8 @@
                            HorizontalAlignment="Center" VerticalAlignment="Center" />
             </Border>
 
-            <controls:BadgeEdge x:Name="BottomBadges" Margin="8" HorizontalAlignment="Left" VerticalAlignment="Bottom" IsHitTestVisible="False"
-                                RenderTransformOrigin="0,1">
-                <controls:BadgeEdge.RenderTransform>
-                    <ScaleTransform x:Name="BottomScale" />
-                </controls:BadgeEdge.RenderTransform>
-                <StackPanel x:Name="BottomLeftBadges" Spacing="4" HorizontalAlignment="Left" VerticalAlignment="Bottom" />
-                <StackPanel x:Name="BottomRightBadges" Spacing="4" HorizontalAlignment="Right" VerticalAlignment="Bottom" />
-            </controls:BadgeEdge>
+            <!-- The badges at the foot, on their own: under the pointer the card's buttons take their place. -->
+            <controls:CardBadgeLayer x:Name="LowerBadges" />
 
             <!--
                 The page's own title among its siblings, as the web's EpisodeCarousel.tsx marks it, made for the first marked card

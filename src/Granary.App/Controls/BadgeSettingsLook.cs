@@ -7,7 +7,7 @@ using Windows.UI;
 namespace Granary.App.Controls;
 
 /// <summary>
-/// The Navigation &amp; Cards settings' tiles, corners and choices (badges, posters), for x:Bind in their templates: the chosen
+/// The Navigation &amp; Cards settings' tiles, places and choices (badges, posters), for x:Bind in their templates: the chosen
 /// one in the server's accent.
 /// </summary>
 public static class BadgeSettingsLook
@@ -20,7 +20,10 @@ public static class BadgeSettingsLook
     public static Brush ChoiceText(bool isSelected) =>
         (Brush)Application.Current.Resources[isSelected ? "SiloOnPrimaryBrush" : "SiloForegroundBrush"];
 
-    public static Brush CornerFill(bool isSelected) => isSelected ? Accent() : new SolidColorBrush(Color.FromArgb(0x26, 0xFF, 0xFF, 0xFF));
+    // A place on the small poster: outlined in the web's control edge, so only the chosen one is filled.
+    public static Brush PlaceFill(bool isSelected) => isSelected ? Accent() : new SolidColorBrush(Colors.Transparent);
+
+    public static Brush PlaceRing(bool isSelected) => isSelected ? Accent() : new SolidColorBrush(Color.FromArgb(0xFF, 0x6A, 0x6A, 0x74));
 
     public static Brush TileRing(bool isSelected) => isSelected ? Accent() : new SolidColorBrush(Color.FromArgb(0x29, 0xFF, 0xFF, 0xFF));
 
