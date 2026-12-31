@@ -19563,6 +19563,12 @@
       "value": "評価"
     }
   ],
+  "web.item.rating.remove": [
+    {
+      "type": 0,
+      "value": "評価を削除"
+    }
+  ],
   "web.item.rating.stars": [
     {
       "type": 6,

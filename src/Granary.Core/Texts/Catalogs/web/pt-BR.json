@@ -21898,6 +21898,12 @@
       "value": "Avaliação"
     }
   ],
+  "web.item.rating.remove": [
+    {
+      "type": 0,
+      "value": "Remover avaliação"
+    }
+  ],
   "web.item.rating.stars": [
     {
       "type": 6,

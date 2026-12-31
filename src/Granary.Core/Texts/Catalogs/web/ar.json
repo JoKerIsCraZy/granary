@@ -24809,6 +24809,12 @@
       "value": "التقييم"
     }
   ],
+  "web.item.rating.remove": [
+    {
+      "type": 0,
+      "value": "إزالة التقييم"
+    }
+  ],
   "web.item.rating.stars": [
     {
       "type": 6,

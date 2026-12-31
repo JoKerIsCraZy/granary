@@ -21960,6 +21960,12 @@
       "value": "Note"
     }
   ],
+  "web.item.rating.remove": [
+    {
+      "type": 0,
+      "value": "Retirer la note"
+    }
+  ],
   "web.item.rating.stars": [
     {
       "type": 6,

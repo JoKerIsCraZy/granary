@@ -19651,6 +19651,12 @@
       "value": "评分"
     }
   ],
+  "web.item.rating.remove": [
+    {
+      "type": 0,
+      "value": "移除评分"
+    }
+  ],
   "web.item.rating.stars": [
     {
       "type": 6,

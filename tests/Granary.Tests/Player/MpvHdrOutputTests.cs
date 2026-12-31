@@ -237,7 +237,8 @@ public sealed class MpvHdrOutputTests : IDisposable
         await Plays(engine, HdrTitle, "pq");
         await Until(() => Hdr(engine) == "yes / 1000", () => Hdr(engine));
 
-        Assert.Equal("#FF808080 / 400", SubtitleLevels(engine));
+        // The engine sets the subtitles' colour right after the HDR options, on its own thread.
+        await Until(() => SubtitleLevels(engine) == "#FF808080 / 400", () => SubtitleLevels(engine));
         Assert.True(Logged("Granary leaves the brightness of image subtitles to it"));
     }
 

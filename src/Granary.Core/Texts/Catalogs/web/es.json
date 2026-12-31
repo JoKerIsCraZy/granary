@@ -21910,6 +21910,12 @@
       "value": "Calificación"
     }
   ],
+  "web.item.rating.remove": [
+    {
+      "type": 0,
+      "value": "Quitar calificación"
+    }
+  ],
   "web.item.rating.stars": [
     {
       "type": 6,
