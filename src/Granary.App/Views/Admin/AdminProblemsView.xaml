@@ -312,6 +312,8 @@
                                                 </StackPanel>
                                                 <StackPanel Grid.Column="4" Spacing="2" VerticalAlignment="Center">
                                                     <TextBlock Text="{x:Bind Client}" Style="{StaticResource AdminCellStyle}" ToolTipService.ToolTip="{x:Bind Client}" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" />
+                                                    <TextBlock Text="{x:Bind Version}" Style="{StaticResource AdminMutedCellStyle}" ToolTipService.ToolTip="{x:Bind Version}" FontSize="11"
+                                                               Visibility="{x:Bind local:AdminUsersView.Shown(Version)}" />
                                                     <TextBlock Text="{x:Bind Device}" Style="{StaticResource AdminMutedCellStyle}" ToolTipService.ToolTip="{x:Bind Device}" FontSize="11"
                                                                Visibility="{x:Bind local:AdminUsersView.Shown(Device)}" />
                                                 </StackPanel>
@@ -389,6 +391,8 @@
                                             </StackPanel>
                                             <StackPanel Grid.Column="6" Spacing="2" VerticalAlignment="Center">
                                                 <TextBlock Text="{x:Bind Client}" Style="{StaticResource AdminCellStyle}" ToolTipService.ToolTip="{x:Bind Client}" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" />
+                                                <TextBlock Text="{x:Bind Version}" Style="{StaticResource AdminMutedCellStyle}" ToolTipService.ToolTip="{x:Bind Version}" FontSize="11"
+                                                           Visibility="{x:Bind local:AdminUsersView.Shown(Version)}" />
                                                 <TextBlock Text="{x:Bind Device}" Style="{StaticResource AdminMutedCellStyle}" ToolTipService.ToolTip="{x:Bind Device}" FontSize="11"
                                                            Visibility="{x:Bind local:AdminUsersView.Shown(Device)}" />
                                             </StackPanel>

@@ -53,7 +53,7 @@ public enum AppRoute
     /// <summary>A week of airings.</summary>
     Calendar,
 
-    /// <summary>Live TV: what every channel shows now.</summary>
+    /// <summary>Live TV: the guide, or what every channel shows now; the parameter is an optional <see cref="LiveTvGuideRouteParameter"/>.</summary>
     LiveTv,
 
     /// <summary>The profile's notification inbox.</summary>
@@ -101,6 +101,17 @@ public enum AppRoute
 
 /// <summary>A movie box set, by its TMDB collection id in one library; the title names the page while it loads.</summary>
 public sealed record BoxSetRouteParameter(string BoxSetId, string LibraryId, string Title);
+
+/// <summary>Live TV's guide, whichever view the profile left the page in: from the player, or at one program.</summary>
+/// <param name="ChannelId">The channel whose program to go to; null opens the guide at now.</param>
+/// <param name="At">When the program is on.</param>
+/// <remarks>Each is a way of its own to the page: the same program asked for twice is gone to twice.</remarks>
+public sealed class LiveTvGuideRouteParameter(string? ChannelId = null, DateTimeOffset At = default)
+{
+    public string? ChannelId { get; } = ChannelId;
+
+    public DateTimeOffset At { get; } = At;
+}
 
 /// <summary>Which row an "Explore all" grid lists: a Home row, or a library row when <see cref="LibraryId"/> is set.</summary>
 /// <param name="SectionType">The row's <c>section_type</c>; Continue Watching and Next Up list landscape cards.</param>

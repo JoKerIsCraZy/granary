@@ -63,7 +63,7 @@ internal static partial class InsightPresentation
             },
             Protocol(data),
             new(Text("devices.versions.title"), [.. (data.ClientVersions ?? []).Select(v => new InsightRow(ClientName(v.ClientName),
-                [v.ClientVersion, SessionCount(v.Sessions), v.LastSeenAt is { } at
+                [AdminText.AppVersion(v.ClientVersion, v.ClientBuild), SessionCount(v.Sessions), v.LastSeenAt is { } at
                     ? DateText.MediumDate(TimeZoneInfo.ConvertTime(at, zone).DateTime) : AdminText.None])
                 { Detail = v.DevicePlatform, Badges = Jellyfin(v.IsJellyfinClient) })], Text("devices.versions.subtitle"),
                 [Text("devices.matrix.clientColumn"), Text("devices.versions.versionColumn"), Text("devices.versions.sessionsColumn"),

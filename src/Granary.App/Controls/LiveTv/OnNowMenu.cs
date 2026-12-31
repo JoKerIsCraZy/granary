@@ -24,6 +24,13 @@ internal static class OnNowMenu
         {
             Text = card.WatchLabel, Icon = new FontIcon { Glyph = card.Text.Plays ? "\uF5B0" : "\uE823" }, Command = card.WatchCommand,
         });
+        if (card.Text.HasMatch)
+        {
+            menu.Items.Add(new MenuFlyoutItem
+            {
+                Text = card.Text.MatchLabel, Icon = new HudIcon { Shape = "CalendarClock", Size = 16 }, Command = card.ShowMatchCommand,
+            });
+        }
         if (card.Text.HasProgram)
         {
             menu.Items.Add(new MenuFlyoutItem

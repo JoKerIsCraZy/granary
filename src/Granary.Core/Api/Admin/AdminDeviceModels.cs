@@ -28,7 +28,9 @@ public sealed record DeviceRegistration
     public DateTimeOffset? LastSeenAt { get; init; }
     public int OverrideCount { get; init; }
     public IReadOnlyList<DeviceProfileEntry> Profiles { get; init; } = [];
-    public IReadOnlyList<DeviceLink> Connections { get; init; } = [];
+
+    /// <summary>Its networks. Only a single device's answer has them; the lists leave them out, so there they are empty.</summary>
+    public IReadOnlyList<DeviceLink> Connections { get; init => field = value ?? []; } = [];
 
     // Deliberately ignore the compatibility "settings" array. Canonical edits live in the account's settings values.
 }

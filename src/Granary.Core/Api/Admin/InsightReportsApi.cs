@@ -47,6 +47,9 @@ public sealed class InsightReportsApi(SiloHttp http)
     internal Task<InsightAi> AiAsync(AdminActor actor, QueryBuilder query, CancellationToken token) =>
         ReadAsync(actor, "insights/ai" + query, AdminJsonContext.Default.InsightAi, token);
 
+    internal Task<InsightDownloads> DownloadsAsync(AdminActor actor, QueryBuilder query, CancellationToken token) =>
+        ReadAsync(actor, "media-transfers" + query, AdminJsonContext.Default.InsightDownloads, token);
+
     internal Task<InsightHistory> HistoryAsync(AdminActor actor, string? cursor, InsightHistoryFilter? filter, CancellationToken token)
     {
         var query = new QueryBuilder().Add("limit", 50).Add("cursor", cursor);

@@ -975,6 +975,93 @@
       "value": "فشل تحديث الإشعار"
     }
   ],
+  "settings.liveBuffer.automatic": [
+    {
+      "type": 0,
+      "value": "تلقائي"
+    }
+  ],
+  "settings.liveBuffer.extra": [
+    {
+      "type": 6,
+      "value": "seconds",
+      "options": {
+        "zero": {
+          "value": [
+            {
+              "type": 0,
+              "value": "لا ثوانٍ إضافية"
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "ثانية إضافية واحدة"
+            }
+          ]
+        },
+        "two": {
+          "value": [
+            {
+              "type": 0,
+              "value": "ثانيتان إضافيتان"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " ثوانٍ إضافية"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " ثانية إضافية"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " ثانية إضافية"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "settings.liveBuffer.serverDefault": [
+    {
+      "type": 0,
+      "value": "الإعداد الافتراضي للخادم ("
+    },
+    {
+      "type": 1,
+      "value": "value"
+    },
+    {
+      "type": 0,
+      "value": ")"
+    }
+  ],
   "settings.nextUp.atEnd": [
     {
       "type": 0,
@@ -1763,6 +1850,30 @@
       "value": "تمديد"
     }
   ],
+  "settingsManifest.tv.live_buffer_seconds.description": [
+    {
+      "type": 0,
+      "value": "أضف تخزينًا مؤقتًا إضافيًا ليقلّ توقف التشغيل على القنوات غير المستقرة. تستغرق القنوات وقتًا أطول لتُفتح، ويتأخر تشغيلها أكثر عن البث المباشر."
+    }
+  ],
+  "settingsManifest.tv.live_buffer_seconds.label": [
+    {
+      "type": 0,
+      "value": "التخزين المؤقت للتلفزيون المباشر"
+    }
+  ],
+  "settingsManifest.tv.on_screen_logos.description": [
+    {
+      "type": 0,
+      "value": "عرض شعار القناة في زاوية الصورة. عطّله إن كنت قلقًا من احتراق الشاشة."
+    }
+  ],
+  "settingsManifest.tv.on_screen_logos.label": [
+    {
+      "type": 0,
+      "value": "شعارات القنوات على الشاشة"
+    }
+  ],
   "settingsManifest.ui.app_language.description": [
     {
       "type": 0,
@@ -1987,6 +2098,12 @@
     {
       "type": 0,
       "value": "ضعاف السمع"
+    }
+  ],
+  "tv.detail.noListingsBody": [
+    {
+      "type": 0,
+      "value": "لا توجد معلومات في الدليل لهذه القناة في هذا الوقت."
     }
   ],
   "tv.guide.noListings": [
@@ -25099,6 +25216,12 @@
       "value": " ث"
     }
   ],
+  "web.admin.history.duration.none": [
+    {
+      "type": 0,
+      "value": "0 د"
+    }
+  ],
   "web.admin.history.duration.seconds": [
     {
       "type": 1,
@@ -27782,6 +27905,242 @@
       "value": "الإصدار"
     }
   ],
+  "web.admin.insights.downloads.active": [
+    {
+      "type": 0,
+      "value": "نشط"
+    }
+  ],
+  "web.admin.insights.downloads.atPlaybackSpeed": [
+    {
+      "type": 0,
+      "value": "بسرعة التشغيل"
+    }
+  ],
+  "web.admin.insights.downloads.column.account": [
+    {
+      "type": 0,
+      "value": "الحساب"
+    }
+  ],
+  "web.admin.insights.downloads.column.app": [
+    {
+      "type": 0,
+      "value": "التطبيق"
+    }
+  ],
+  "web.admin.insights.downloads.column.file": [
+    {
+      "type": 0,
+      "value": "الملف"
+    }
+  ],
+  "web.admin.insights.downloads.column.sent": [
+    {
+      "type": 0,
+      "value": "المُرسَل"
+    }
+  ],
+  "web.admin.insights.downloads.column.speed": [
+    {
+      "type": 0,
+      "value": "السرعة"
+    }
+  ],
+  "web.admin.insights.downloads.column.started": [
+    {
+      "type": 0,
+      "value": "وقت البدء"
+    }
+  ],
+  "web.admin.insights.downloads.empty": [
+    {
+      "type": 0,
+      "value": "لا تنزيلات في هذه الفترة"
+    }
+  ],
+  "web.admin.insights.downloads.emptyFiltered": [
+    {
+      "type": 0,
+      "value": "لا تنزيلات مطابقة في هذه الفترة"
+    }
+  ],
+  "web.admin.insights.downloads.kind.direct_download": [
+    {
+      "type": 0,
+      "value": "تنزيل مباشر"
+    }
+  ],
+  "web.admin.insights.downloads.kind.jellyfin_download": [
+    {
+      "type": 0,
+      "value": "تنزيل Jellyfin"
+    }
+  ],
+  "web.admin.insights.downloads.kind.managed_download": [
+    {
+      "type": 0,
+      "value": "تنزيل من تطبيق Silo"
+    }
+  ],
+  "web.admin.insights.downloads.kind.otherRequest": [
+    {
+      "type": 0,
+      "value": "طلب ملف آخر"
+    }
+  ],
+  "web.admin.insights.downloads.kind.proxy_download": [
+    {
+      "type": 0,
+      "value": "مُرسَل عبر خادم وكيل"
+    }
+  ],
+  "web.admin.insights.downloads.pace": [
+    {
+      "type": 1,
+      "value": "pace"
+    },
+    {
+      "type": 0,
+      "value": "× من سرعة التشغيل"
+    }
+  ],
+  "web.admin.insights.downloads.playbackSpeedNote": [
+    {
+      "type": 0,
+      "value": "عمليات النقل التي استمرت 5 دقائق على الأقل بسرعة تتراوح بين 0.5× و2× من سرعة التشغيل. هكذا يبدو البث، وكذلك التنزيل عبر اتصال تقارب سرعته معدل البت للملف. هذا مؤشر وليس دليلًا."
+    }
+  ],
+  "web.admin.insights.downloads.requests": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "zero": {
+          "value": [
+            {
+              "type": 0,
+              "value": "لا طلبات"
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "طلب واحد"
+            }
+          ]
+        },
+        "two": {
+          "value": [
+            {
+              "type": 0,
+              "value": "طلبان"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " طلبات"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " طلبًا"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " طلب"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.insights.downloads.sentOfSize": [
+    {
+      "type": 1,
+      "value": "sent"
+    },
+    {
+      "type": 0,
+      "value": " (ملف بحجم "
+    },
+    {
+      "type": 1,
+      "value": "size"
+    },
+    {
+      "type": 0,
+      "value": ")"
+    }
+  ],
+  "web.admin.insights.downloads.subtitle": [
+    {
+      "type": 0,
+      "value": "ملفات الوسائط المرسلة خارج جلسة التشغيل. يقيس الخادم كل عملية نقل ويحتفظ بالسجل لمدة تصل إلى 90 يومًا."
+    }
+  ],
+  "web.admin.insights.downloads.title": [
+    {
+      "type": 0,
+      "value": "التنزيلات"
+    }
+  ],
+  "web.admin.insights.downloads.unknownApp": [
+    {
+      "type": 0,
+      "value": "تطبيق غير معروف"
+    }
+  ],
+  "web.admin.insights.downloads.view.active": [
+    {
+      "type": 0,
+      "value": "النشطة"
+    }
+  ],
+  "web.admin.insights.downloads.view.all": [
+    {
+      "type": 0,
+      "value": "الكل"
+    }
+  ],
+  "web.admin.insights.downloads.view.label": [
+    {
+      "type": 0,
+      "value": "تصفية التنزيلات"
+    }
+  ],
+  "web.admin.insights.downloads.view.playbackSpeed": [
+    {
+      "type": 0,
+      "value": "سرعة التشغيل"
+    }
+  ],
   "web.admin.insights.episodeCount": [
     {
       "type": 6,
@@ -29809,6 +30168,12 @@
     {
       "type": 0,
       "value": "الأجهزة والجودة"
+    }
+  ],
+  "web.admin.insights.tabs.downloads": [
+    {
+      "type": 0,
+      "value": "التنزيلات"
     }
   ],
   "web.admin.insights.tabs.library": [
@@ -57792,6 +58157,18 @@
       "value": "بعيد"
     }
   ],
+  "web.player.routeBadge.siloDirect": [
+    {
+      "type": 0,
+      "value": "Silo Direct"
+    }
+  ],
+  "web.player.routeBadge.siloDirectTitle": [
+    {
+      "type": 0,
+      "value": "تنتقل الوسائط عبر اتصال مباشر بين الجهاز وهذا الخادم."
+    }
+  ],
   "web.player.seekBar.dragMarkerEnd": [
     {
       "type": 0,
@@ -68710,6 +69087,105 @@
       "value": "جارٍ الرفع…"
     }
   ],
+  "web.tv.block.about": [
+    {
+      "type": 0,
+      "value": "تُعرض البرامج القصيرة في هذه الفترة كإدخال واحد في الدليل. شاهد القناة لترى ما يُعرض."
+    }
+  ],
+  "web.tv.block.aboutNamed": [
+    {
+      "type": 0,
+      "value": "تُعرض البرامج القصيرة في هذه الفترة كإدخال واحد في الدليل."
+    }
+  ],
+  "web.tv.block.average": [
+    {
+      "type": 0,
+      "value": "نحو "
+    },
+    {
+      "type": 1,
+      "value": "time"
+    },
+    {
+      "type": 0,
+      "value": " لكل برنامج"
+    }
+  ],
+  "web.tv.block.count": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "zero": {
+          "value": [
+            {
+              "type": 0,
+              "value": "لا برامج قصيرة"
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "برنامج قصير واحد"
+            }
+          ]
+        },
+        "two": {
+          "value": [
+            {
+              "type": 0,
+              "value": "برنامجان قصيران"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " برامج قصيرة"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " برنامجًا قصيرًا"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " برنامج قصير"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.tv.block.playingNow": [
+    {
+      "type": 0,
+      "value": "يُعرض الآن"
+    }
+  ],
   "web.tv.block.seconds": [
     {
       "type": 6,
@@ -68792,6 +69268,50 @@
       "pluralType": "cardinal"
     }
   ],
+  "web.tv.cell.label": [
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": "، من "
+    },
+    {
+      "type": 1,
+      "value": "start"
+    },
+    {
+      "type": 0,
+      "value": " إلى "
+    },
+    {
+      "type": 1,
+      "value": "end"
+    }
+  ],
+  "web.tv.cell.labelNow": [
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": "، يُعرض الآن، من "
+    },
+    {
+      "type": 1,
+      "value": "start"
+    },
+    {
+      "type": 0,
+      "value": " إلى "
+    },
+    {
+      "type": 1,
+      "value": "end"
+    }
+  ],
   "web.tv.cell.timeRange": [
     {
       "type": 1,
@@ -68810,6 +69330,24 @@
     {
       "type": 0,
       "value": "لا شيء مجدول"
+    }
+  ],
+  "web.tv.cell.unavailableLabel": [
+    {
+      "type": 0,
+      "value": "لا شيء مجدول، من "
+    },
+    {
+      "type": 1,
+      "value": "start"
+    },
+    {
+      "type": 0,
+      "value": " إلى "
+    },
+    {
+      "type": 1,
+      "value": "end"
     }
   ],
   "web.tv.channel.addFavorite": [
@@ -69038,6 +69576,12 @@
       "value": "المزيد"
     }
   ],
+  "web.tv.detail.nothingScheduled": [
+    {
+      "type": 0,
+      "value": "لا شيء مجدول على هذه القناة في هذا الوقت."
+    }
+  ],
   "web.tv.detail.onNow": [
     {
       "type": 0,
@@ -69086,6 +69630,12 @@
     {
       "type": 0,
       "value": "مشاهدة"
+    }
+  ],
+  "web.tv.detail.watchChannel": [
+    {
+      "type": 0,
+      "value": "مشاهدة القناة"
     }
   ],
   "web.tv.detail.watchNow": [
@@ -69174,6 +69724,12 @@
       "value": "الكل"
     }
   ],
+  "web.tv.guide.channelColumn": [
+    {
+      "type": 0,
+      "value": "القناة"
+    }
+  ],
   "web.tv.guide.channelCount": [
     {
       "type": 6,
@@ -69241,6 +69797,54 @@
       "pluralType": "cardinal"
     }
   ],
+  "web.tv.guide.closeDetails": [
+    {
+      "type": 0,
+      "value": "إغلاق التفاصيل"
+    }
+  ],
+  "web.tv.guide.colorBy.channel": [
+    {
+      "type": 0,
+      "value": "القناة"
+    }
+  ],
+  "web.tv.guide.colorBy.label": [
+    {
+      "type": 0,
+      "value": "التلوين حسب"
+    }
+  ],
+  "web.tv.guide.colorBy.none": [
+    {
+      "type": 0,
+      "value": "بلا"
+    }
+  ],
+  "web.tv.guide.colorBy.type": [
+    {
+      "type": 0,
+      "value": "النوع"
+    }
+  ],
+  "web.tv.guide.compactRows": [
+    {
+      "type": 0,
+      "value": "صفوف مضغوطة"
+    }
+  ],
+  "web.tv.guide.detailsPanel": [
+    {
+      "type": 0,
+      "value": "لوحة التفاصيل"
+    }
+  ],
+  "web.tv.guide.earlier": [
+    {
+      "type": 0,
+      "value": "أبكر"
+    }
+  ],
   "web.tv.guide.empty.body": [
     {
       "type": 0,
@@ -69289,10 +69893,128 @@
       "value": "القنوات المعروضة"
     }
   ],
+  "web.tv.guide.gridLabel": [
+    {
+      "type": 0,
+      "value": "دليل البرامج ليوم "
+    },
+    {
+      "type": 1,
+      "value": "day"
+    }
+  ],
   "web.tv.guide.hideCollection": [
     {
       "type": 0,
       "value": "إخفاء المجموعة"
+    }
+  ],
+  "web.tv.guide.jumpLabel": [
+    {
+      "type": 0,
+      "value": "الانتقال إلى وقت"
+    }
+  ],
+  "web.tv.guide.keyboardHint": [
+    {
+      "type": 0,
+      "value": "تنقّل في الدليل بمفاتيح الأسهم. اضغط على Enter لمشاهدة القناة، وعلى Space لعرض التفاصيل."
+    }
+  ],
+  "web.tv.guide.later": [
+    {
+      "type": 0,
+      "value": "لاحقًا"
+    }
+  ],
+  "web.tv.guide.loadFailed": [
+    {
+      "type": 0,
+      "value": "تعذّر تحميل الدليل."
+    }
+  ],
+  "web.tv.guide.loading": [
+    {
+      "type": 0,
+      "value": "جارٍ تحميل الدليل…"
+    }
+  ],
+  "web.tv.guide.loadingMore": [
+    {
+      "type": 0,
+      "value": "جارٍ تحميل المزيد…"
+    }
+  ],
+  "web.tv.guide.now": [
+    {
+      "type": 0,
+      "value": "الآن"
+    }
+  ],
+  "web.tv.guide.nowLine": [
+    {
+      "type": 0,
+      "value": "الآن "
+    },
+    {
+      "type": 1,
+      "value": "time"
+    }
+  ],
+  "web.tv.guide.resizeChannels": [
+    {
+      "type": 0,
+      "value": "تغيير حجم عمود القنوات"
+    }
+  ],
+  "web.tv.guide.resizeChannelsHint": [
+    {
+      "type": 0,
+      "value": "اسحب لتغيير حجم عمود القنوات، أو استخدم مفتاحَي السهم الأيسر والأيمن. انقر نقرًا مزدوجًا أو اضغط على Enter لإعادة الضبط."
+    }
+  ],
+  "web.tv.guide.scheduleEnd": [
+    {
+      "type": 0,
+      "value": "نهاية الجدول"
+    }
+  ],
+  "web.tv.guide.scheduleStart": [
+    {
+      "type": 0,
+      "value": "بداية الجدول"
+    }
+  ],
+  "web.tv.guide.selected": [
+    {
+      "type": 0,
+      "value": "البرنامج المحدد"
+    }
+  ],
+  "web.tv.guide.timeColumn": [
+    {
+      "type": 0,
+      "value": "البرامج يوم "
+    },
+    {
+      "type": 1,
+      "value": "day"
+    },
+    {
+      "type": 0,
+      "value": " من "
+    },
+    {
+      "type": 1,
+      "value": "start"
+    },
+    {
+      "type": 0,
+      "value": " إلى "
+    },
+    {
+      "type": 1,
+      "value": "end"
     }
   ],
   "web.tv.guide.tomorrow": [
@@ -70322,6 +71044,12 @@
       "value": "مسح البحث"
     }
   ],
+  "web.tv.search.clipsLabel": [
+    {
+      "type": 0,
+      "value": "يُعرض الآن أو قريبًا"
+    }
+  ],
   "web.tv.search.empty.body": [
     {
       "type": 0,
@@ -70356,6 +71084,24 @@
     {
       "type": 0,
       "value": "يتعذّر على Silo البحث عن ذلك"
+    }
+  ],
+  "web.tv.search.showInGuide": [
+    {
+      "type": 0,
+      "value": "عرض "
+    },
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": " في الدليل، "
+    },
+    {
+      "type": 1,
+      "value": "time"
     }
   ],
   "web.tv.timeZone.button": [
@@ -70482,6 +71228,24 @@
     {
       "type": 0,
       "value": " غير متاح"
+    }
+  ],
+  "web.tv.view.fullGuide": [
+    {
+      "type": 0,
+      "value": "الدليل الكامل"
+    }
+  ],
+  "web.tv.view.label": [
+    {
+      "type": 0,
+      "value": "طريقة العرض"
+    }
+  ],
+  "web.tv.view.onNow": [
+    {
+      "type": 0,
+      "value": "يُعرض الآن"
     }
   ],
   "web.ui.close": [

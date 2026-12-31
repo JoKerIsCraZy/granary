@@ -13,10 +13,10 @@ using Microsoft.Extensions.Logging;
 namespace Granary.Core.ViewModels.LiveTv;
 
 /// <summary>
-/// Live TV's On Now page, as Silo's web shows it (<c>pages/tv/LiveTV.tsx</c> and <c>OnNowView.tsx</c>): what every channel of
-/// the profile shows now, as cards, as shelves by collection or as a dense list, with a search, favorites, the program type
-/// and the collections and groups to narrow it by. This part holds the page's state, its clock and its header; the filters,
-/// the lists and the viewer's marks are in the other parts.
+/// Live TV's page, as Silo's web shows it (<c>pages/tv/LiveTV.tsx</c> and <c>OnNowView.tsx</c>): the guide with every channel's
+/// schedule, or what every channel of the profile shows now, as cards, as shelves by collection or as a dense list; with a search,
+/// favorites, the program type and the collections and groups to narrow both by. This part holds the page's state, its clock and its
+/// header; the filters, the lists, the guide and the viewer's marks are in the other parts.
 /// </summary>
 public sealed partial class LiveTvViewModel : ObservableObject, IOnNowHost
 {
@@ -40,16 +40,19 @@ public sealed partial class LiveTvViewModel : ObservableObject, IOnNowHost
     private readonly ChannelOpener _opener;
     private readonly ImageParameterCache _images;
     private readonly INavigationService _navigation;
+    private readonly IUiDispatcher _dispatcher;
     private readonly TimeProvider _time;
     private readonly ILogger<LiveTvViewModel> _logger;
     private (string? ServerId, string? ProfileId)? _shownFor;
     private ServerEntry? _server;
     private CancellationTokenSource _run = new();
     private CancellationTokenSource? _ticking;
+    // The changes there had been when the page went off screen (LiveTvChanges.Count).
+    private int _heard;
 
     public LiveTvViewModel(ISessionManager session, LiveTvApi api, LiveTvFeature feature, LiveTvChanges changes, LiveTvClock clock,
         LiveTvTimeZone timeZone, LiveTvChoices choices, LastTvChannel last, ChannelOpener opener, ImageParameterCache images,
-        INavigationService navigation, TimeProvider time, ILogger<LiveTvViewModel> logger)
+        INavigationService navigation, IUiDispatcher dispatcher, TimeProvider time, ILogger<LiveTvViewModel> logger)
     {
         _session = session;
         _api = api;
@@ -62,6 +65,7 @@ public sealed partial class LiveTvViewModel : ObservableObject, IOnNowHost
         _opener = opener;
         _images = images;
         _navigation = navigation;
+        _dispatcher = dispatcher;
         _time = time;
         _logger = logger;
         Continue = new ContinueChannelViewModel(this, last, time, logger);
@@ -144,6 +148,7 @@ public sealed partial class LiveTvViewModel : ObservableObject, IOnNowHost
     public Task ActivateAsync()
     {
         Deactivate();
+        bool missed = _changes.Count != _heard;
         _changes.Changed += OnChanged;
         _feature.PropertyChanged += OnFeatureChanged;
         _timeZone.PropertyChanged += OnZoneChanged;
@@ -152,6 +157,12 @@ public sealed partial class LiveTvViewModel : ObservableObject, IOnNowHost
         ShowClock();
         if (_shownFor == Key() && _feature.IsAvailable && State is LibraryLoadState.Ready or LibraryLoadState.Empty)
         {
+            if (missed)
+            {
+                InvalidateAll();
+            }
+            // Also what was asked for while the page was away: the guide at a program.
+            Arrange();
             foreach (var list in Lists())
             {
                 list.SetActive(true);
@@ -160,7 +171,7 @@ public sealed partial class LiveTvViewModel : ObservableObject, IOnNowHost
             Details?.Start();
             // It may have been another channel that was watched meanwhile.
             Continue.Tick();
-            Continue.Start();
+            FollowLastChannel();
             Loading = ReadLineupAsync(_run.Token);
         }
         else
@@ -174,6 +185,10 @@ public sealed partial class LiveTvViewModel : ObservableObject, IOnNowHost
     /// <summary>The page goes off screen: nothing more is read until it is back.</summary>
     public void Deactivate()
     {
+        if (IsOnScreen)
+        {
+            _heard = _changes.Count;
+        }
         _changes.Changed -= OnChanged;
         _feature.PropertyChanged -= OnFeatureChanged;
         _timeZone.PropertyChanged -= OnZoneChanged;
@@ -186,11 +201,20 @@ public sealed partial class LiveTvViewModel : ObservableObject, IOnNowHost
         {
             list.SetActive(false);
         }
+        Guide?.SetActive(false);
     }
 
     /// <summary>Asks again for whatever failed.</summary>
     [RelayCommand]
-    private Task RetryAsync() => Loading = List is { HasError: true } list && _feature.IsAvailable ? list.RetryCommand.ExecuteAsync(null) : LoadAsync(force: true);
+    private Task RetryAsync()
+    {
+        if (Guide is { State: LibraryLoadState.Error } guide && _feature.IsAvailable)
+        {
+            guide.Retry();
+            return Task.CompletedTask;
+        }
+        return Loading = List is { HasError: true } list && _feature.IsAvailable ? list.RetryCommand.ExecuteAsync(null) : LoadAsync(force: true);
+    }
 
     [RelayCommand]
     private void CloseDetails()
@@ -208,7 +232,12 @@ public sealed partial class LiveTvViewModel : ObservableObject, IOnNowHost
     }
 
     // The details do not wait on the page for the viewer's return; closed first, the focus is back on their card when it is noted.
-    Task IOnNowHost.WatchAsync(string channelId) => _opener.OpenAsync(channelId, CloseDetails);
+    // The card at the mouse is above everything in the window, the player too.
+    Task IOnNowHost.WatchAsync(string channelId) => _opener.OpenAsync(channelId, () =>
+    {
+        CloseDetails();
+        Guide?.Hover.Pressed();
+    });
 
     async Task<TvOnNowPage> IOnNowHost.ReadAsync(TvFilter filter, int offset, int limit, CancellationToken cancellationToken)
     {
@@ -228,13 +257,18 @@ public sealed partial class LiveTvViewModel : ObservableObject, IOnNowHost
 
     private TvOnNowPage Noted(TvOnNowPage page, ServerEntry server, int asked, int saved)
     {
+        NoteAnswer(server, page.ServerTime, page.LineupRevision, asked);
+        return page with { Items = [.. page.Items.Select(item => item with { Channel = WithSavedStar(item.Channel, saved) })] };
+    }
+
+    private void NoteAnswer(ServerEntry server, DateTimeOffset serverTime, string? revision, int asked)
+    {
         // A late answer of a server the viewer left says nothing of this one's clock.
         if (server.Id == _session.ActiveServer?.Id)
         {
-            _clock.Note(page.ServerTime);
+            _clock.Note(serverTime);
         }
-        NoteRevision(page.LineupRevision, asked);
-        return page with { Items = [.. page.Items.Select(item => item with { Channel = WithSavedStar(item.Channel, saved) })] };
+        NoteRevision(revision, asked);
     }
 
     // Reads whether there is Live TV, then the profile's channels, starting from how the profile left the page.
@@ -244,7 +278,7 @@ public sealed partial class LiveTvViewModel : ObservableObject, IOnNowHost
         _run = new CancellationTokenSource();
         var token = _run.Token;
         CloseDetails();
-        CloseLists();
+        CloseAll();
         ForgetLineup();
         Continue.Stop();
         Message = "";
@@ -284,10 +318,7 @@ public sealed partial class LiveTvViewModel : ObservableObject, IOnNowHost
         }
         OnPropertyChanged(nameof(ShowsControls));
         _ = _timeZone.RefreshAsync(token);
-        if (_ticking is not null)
-        {
-            Continue.Start();
-        }
+        FollowLastChannel();
         // With a filter, or a layout the profile picked, the channels need not wait for what the header counts.
         Arrange();
         await ReadLineupAsync(token);
@@ -320,7 +351,7 @@ public sealed partial class LiveTvViewModel : ObservableObject, IOnNowHost
         else if (!_feature.IsAvailable && _feature.IsKnown && State != LibraryLoadState.Loading)
         {
             CloseDetails();
-            CloseLists();
+            CloseAll();
             Continue.Stop();
             State = LibraryLoadState.Unavailable;
         }
@@ -334,12 +365,7 @@ public sealed partial class LiveTvViewModel : ObservableObject, IOnNowHost
         }
         if (change.IsSchedule || change.LineupRevision is null)
         {
-            foreach (var list in Lists())
-            {
-                list.Invalidate();
-            }
-            Details?.Refresh();
-            Continue.Refresh();
+            InvalidateAll();
         }
         if (string.IsNullOrEmpty(change.LineupRevision))
         {
@@ -352,6 +378,18 @@ public sealed partial class LiveTvViewModel : ObservableObject, IOnNowHost
         }
     }
 
+    // What was read may be out of date. While the page is away nothing is read for it yet.
+    private void InvalidateAll()
+    {
+        foreach (var list in Lists())
+        {
+            list.Invalidate();
+        }
+        Guide?.Invalidate();
+        Details?.Refresh();
+        Continue.Refresh();
+    }
+
     private void OnZoneChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
     {
         if (e.PropertyName == nameof(LiveTvTimeZone.Zone))
@@ -361,7 +399,11 @@ public sealed partial class LiveTvViewModel : ObservableObject, IOnNowHost
     }
 
     // The player lies over the page, which stays: it shows the new channel when the viewer comes back.
-    private void OnLastChannelChanged(object? sender, EventArgs e) => Continue.Refresh();
+    private void OnLastChannelChanged(object? sender, EventArgs e)
+    {
+        Continue.Refresh();
+        Guide?.ReadLastChannel();
+    }
 
     private async Task TickAsync(CancellationToken token)
     {
@@ -386,14 +428,32 @@ public sealed partial class LiveTvViewModel : ObservableObject, IOnNowHost
         {
             list.Tick();
         }
+        if (IsFullGuide)
+        {
+            Guide?.Tick();
+        }
         Details?.Tick();
         Continue.Tick();
     }
 
     partial void OnStateChanged(LibraryLoadState value) => ShowContinue();
 
-    // The web shows it with the lists, not while it searches them (OnNowView.tsx).
-    private void ShowContinue() => ShowsContinue = Continue.Card is not null && !IsSearching && State is LibraryLoadState.Ready or LibraryLoadState.Empty;
+    // The web shows it with the lists, not while it searches them (OnNowView.tsx), and not in the guide, which opens at that channel.
+    private void ShowContinue() =>
+        ShowsContinue = View == LiveTvView.OnNow && Continue.Card is not null && !IsSearching && State is LibraryLoadState.Ready or LibraryLoadState.Empty;
+
+    // Read only where it is shown.
+    private void FollowLastChannel()
+    {
+        if (View == LiveTvView.OnNow && IsOnScreen)
+        {
+            Continue.Start();
+        }
+        else
+        {
+            Continue.Stop();
+        }
+    }
 
     private void ShowClock()
     {

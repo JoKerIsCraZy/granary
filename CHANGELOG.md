@@ -14,6 +14,10 @@ release's section is what its update says it changes (docs/release.md).
   viewers, devices, bandwidth and AI usage by time range, with details for individual viewers, titles and problem sessions.
   Switch between stream cards and a sortable table, inspect a chart, follow a title back to its viewers or pin
   a report to the dashboard. Library coverage uses a 0–100% scale. Problem reports follow the selected time zone.
+- **Admin → Insights → Downloads** lists the files your Silo server sent outside a playback session: who asked, with which
+  app, how much was sent and how fast. Playback speed finds apps that stream through the download feature.
+- **Silo Direct** has a badge wherever admins see a stream or its history, and a filter that shows only those streams.
+- App versions in the admin pages show the build too, such as “1.3.0 (31)”.
 - **Admin → Logs** shows application events and audit changes as they arrive. Follow a playback session into
   its FFmpeg logs or browse earlier results with the same filters.
 - **Auto read-ahead** in Settings → Playback → This PC sizes the buffer for the stream and your connection.
@@ -45,7 +49,10 @@ release's section is what its update says it changes (docs/release.md).
 - **Live** in the sidebar shows what the channels of your Silo server's Live TV have on now, as cards, as shelves by collection
   or as a list. Search by channel or program, filter by program type, collection or group, mark favorites and hide
   collections you don't need. Details tells you about the program and what comes next. Times can follow your PC or a
-  time zone you pick. The full guide follows later.
+  time zone you pick.
+- **Full guide** on the Live page shows every channel's schedule in a grid, from two days ago to two weeks ahead. Jump to a time,
+  color programs by type or channel, make the rows compact, and pick a program for its details. The player's new **Full guide**
+  button opens it while your channel plays on at the bottom of the window.
 - **Watch a channel** by clicking it, whether it is a live stream or made of your library's titles. Pause live TV or go back
   in it as far as your server keeps it, and return with **LIVE**. Page Up and Page Down, or your remote's channel keys, change
   the channel. The Live page offers the channel you watched last. Channels leave your history and Continue Watching alone.
@@ -53,6 +60,8 @@ release's section is what its update says it changes (docs/release.md).
   collection or group, search by channel or program, or type a channel's number.
 - Channels made of your library's titles show their **logo over the picture** when your Silo server has one set up for them, in the
   corner and at the times chosen there.
+- **Settings → Playback → Live** sets the extra buffer that live channels start with, for a connection that stalls, and whether
+  channels' logos show over the picture.
 - **Show Next Up** in Settings → Playback can be turned off. An episode then plays to its end, and the player closes
   unless a shuffle goes on.
 - **Episode counts on unstarted shows:** a new switch under Settings → Navigation & Cards → Badges shows how many episodes
@@ -124,6 +133,9 @@ release's section is what its update says it changes (docs/release.md).
 ### Fixed
 
 - **A title's buttons** go on a second line in a narrow window. The stars and "…" were cut off at its edge.
+- **Settings** can be read in a narrow window. A section's title goes above its settings, and a control under its text
+  where both don't fit side by side. Texts were squeezed to one letter per line, and some choices were cut off.
+- **Home's featured banner:** the slide counter no longer covers **More Info** in a narrow window.
 - **Star ratings** are right again on a Silo server since mid-November 2026, whose ratings go from 1 to 10. Five stars
   were saved as two and a half, and a rating of three stars or more showed as none. If you rated titles in Granary
   since your server's update, check them: they were saved at half their stars.

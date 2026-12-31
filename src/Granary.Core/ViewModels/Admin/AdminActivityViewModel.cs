@@ -93,6 +93,15 @@ public sealed partial class AdminActivityViewModel : ObservableObject
     [ObservableProperty]
     public partial string? NodeFilter { get; private set; }
 
+    /// <summary>Only the streams whose media travels over Silo Direct.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasSiloDirectChoice))]
+    public partial bool SiloDirectOnly { get; private set; }
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasSiloDirectChoice))]
+    public partial int SiloDirectCount { get; private set; }
+
     /// <summary>"Showing 2 of 5 streams" while a search or filter narrows them; empty otherwise.</summary>
     [ObservableProperty]
     public partial string FilterStatusText { get; private set; } = "";
@@ -117,6 +126,9 @@ public sealed partial class AdminActivityViewModel : ObservableObject
     public bool HasStreams => State == LibraryLoadState.Ready;
 
     public bool HasNodeChoice => Nodes.Count > 1;
+
+    /// <summary>The filter stays while it is on, so the last Silo Direct stream's end does not leave it without its button.</summary>
+    public bool HasSiloDirectChoice => SiloDirectCount > 0 || SiloDirectOnly;
 
     public bool IsMoviesOnly => TypeFilter == "movie";
 
@@ -191,10 +203,14 @@ public sealed partial class AdminActivityViewModel : ObservableObject
     [RelayCommand]
     private void ToggleNode(AdminNodeShare? share) => NodeFilter = share is null || NodeFilter == share.Key ? null : share.Key;
 
-    /// <summary>Clears the method, node and type filters; the search stays, as on the web.</summary>
+    [RelayCommand]
+    private void ToggleSiloDirect() => SiloDirectOnly = !SiloDirectOnly;
+
+    /// <summary>Clears the method, node, type and Silo Direct filters; the search stays, as on the web.</summary>
     [RelayCommand]
     private void ClearFilters()
     {
+        SiloDirectOnly = false;
         MethodFilter = null;
         NodeFilter = null;
         TypeFilter = null;
@@ -223,6 +239,8 @@ public sealed partial class AdminActivityViewModel : ObservableObject
     partial void OnMethodFilterChanged(string? value) => ShowStreams();
 
     partial void OnNodeFilterChanged(string? value) => ShowStreams();
+
+    partial void OnSiloDirectOnlyChanged(bool value) => ShowStreams();
 
     private async Task LoadAsync(bool manual)
     {
@@ -320,6 +338,7 @@ public sealed partial class AdminActivityViewModel : ObservableObject
     private void ShowShares()
     {
         int total = Math.Max(1, _rows.Count);
+        SiloDirectCount = _rows.Values.Count(row => row.IsSiloDirect);
         Methods = [.. _rows.Values.GroupBy(row => row.Method)
             .OrderBy(group => AdminPlayMethod.Rank(group.Key)).ThenBy(group => group.Key, StringComparer.Ordinal)
             .Select(group => new AdminMethodShare(group.Key, group.Count(), group.Count() / (double)total, MethodFilter == group.Key,
@@ -347,6 +366,7 @@ public sealed partial class AdminActivityViewModel : ObservableObject
             .Where(row => query.Length == 0 || row.Matches(query))
             .Where(row => MethodFilter is null || row.Method == MethodFilter)
             .Where(row => NodeFilter is null || AdminSessionText.Route(row.Session).Any(node => node.Key == NodeFilter))
+            .Where(row => !SiloDirectOnly || row.IsSiloDirect)
             .Where(row => TypeFilter is null || row.MediaType == TypeFilter ||
                 (_insights && TypeFilter == "series" && row.MediaType == "episode"));
         var shown = Ordered(matches).ToList();
@@ -369,7 +389,7 @@ public sealed partial class AdminActivityViewModel : ObservableObject
                 Streams.Move(at, i);
             }
         }
-        HasFilters = MethodFilter is not null || NodeFilter is not null || TypeFilter is not null;
+        HasFilters = MethodFilter is not null || NodeFilter is not null || TypeFilter is not null || SiloDirectOnly;
         FilterStatusText = query.Length > 0 || HasFilters
             ? AppText.Get("web.admin.activity.filter.showing", ("total", _rows.Count), ("shown", shown.Count), ("total_text", _rows.Count))
             : "";

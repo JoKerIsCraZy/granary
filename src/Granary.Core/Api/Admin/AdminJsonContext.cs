@@ -21,6 +21,7 @@ namespace Granary.Core.Api.Admin;
 [JsonSerializable(typeof(InsightBandwidth))]
 [JsonSerializable(typeof(InsightAi))]
 [JsonSerializable(typeof(InsightHistory))]
+[JsonSerializable(typeof(InsightDownloads))]
 [JsonSerializable(typeof(InsightJobs))]
 [JsonSerializable(typeof(InsightJobHistory))]
 [JsonSerializable(typeof(InsightJobAccess))]

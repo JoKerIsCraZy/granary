@@ -28,7 +28,9 @@ public sealed record ChannelRowText
 
     public string LaterTime { get; private init; } = "";
 
-    public bool IsLater => LaterTitle.Length > 0;
+    public DateTimeOffset? LaterStart { get; private init; }
+
+    public bool IsLater => LaterStart is not null;
 
     /// <summary>Neither a program that is on nor a later one: the line is quiet.</summary>
     public bool IsQuiet => !HasProgram && !IsLater;
@@ -37,7 +39,7 @@ public sealed record ChannelRowText
     {
         if (item.Channel.Matched is { By: "upcoming", ProgramTitle: { Length: > 0 } title, ProgramStartAt: { } start } && start > now)
         {
-            return new ChannelRowText { LaterTitle = title, LaterTime = TvText.UpcomingTime(start, now, zone) };
+            return new ChannelRowText { LaterTitle = title, LaterTime = TvText.UpcomingTime(start, now, zone), LaterStart = start };
         }
         // Between reads the row is stepped on by the clock: a program that ended gives way to the next.
         var slot = TvProgramTimes.PlayingAt(item, now).Now;
@@ -103,11 +105,11 @@ public sealed partial class ChannelRowViewModel : ObservableObject
     [ObservableProperty]
     public partial int NumberChars { get; internal set; } = 2;
 
-    /// <summary>The whole row for a screen reader: the channel, what is on and how long it has left; or the later program it was found by.</summary>
+    /// <summary>The whole row for a screen reader: the channel, what is on and how long it has left; or the way to the later program it was found by.</summary>
     public string Label => string.Join(TvText.Separator, new[]
     {
         Channel.Label,
-        Text.IsLater ? AppText.Get("tv.search.upcoming", ("title", Text.LaterTitle), ("time", Text.LaterTime)) : Text.Heading,
+        Text.IsLater ? AppText.Get("web.tv.search.showInGuide", ("title", Text.LaterTitle), ("time", Text.LaterTime)) : Text.Heading,
         Channel.IsUnplayable ? AppText.Get("web.tv.live.unplayable") : Text.TimeLeft,
     }.Where(part => part.Length > 0));
 

@@ -73,6 +73,7 @@ public sealed partial class PlayerPage
             _fullScreen.ForgetEscape();
         }
         ShowNextUpScreen();
+        ShowScreenLogo();
         ShowControls();
         LiftSubtitles();
         if (!IsDocked)
@@ -146,6 +147,8 @@ public sealed partial class PlayerPage
 
     private void OnMinimizeClick(object sender, RoutedEventArgs e) => MinimizeRequested?.Invoke(this, EventArgs.Empty);
 
+    private void OnMinimizeAsked(object? sender, EventArgs e) => MinimizeRequested?.Invoke(this, EventArgs.Empty);
+
     // With a key (a remote's OK on the picture), the player comes back as OK shows its controls: focus on Play/Pause.
     private void OnExpandClick(object sender, RoutedEventArgs e)
     {
@@ -164,5 +167,9 @@ public sealed partial class PlayerPage
     private void OnDockStopClick(object sender, RoutedEventArgs e) => StopRequested?.Invoke(this, EventArgs.Empty);
 
     // Instance methods because x:Bind function bindings call them on the page.
+    public Visibility ShowsDockSeekBar(bool isDocked, bool isChannel) => isDocked && !isChannel ? Visibility.Visible : Visibility.Collapsed;
+
+    public Visibility ShowsDockCover(bool isDocked, bool isCovered) => isDocked && isCovered ? Visibility.Visible : Visibility.Collapsed;
+
     public Visibility ShowsUndocked(bool isDocked) => isDocked ? Visibility.Collapsed : Visibility.Visible;
 }

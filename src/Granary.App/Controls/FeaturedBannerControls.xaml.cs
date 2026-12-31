@@ -57,6 +57,9 @@ public sealed partial class FeaturedBannerControls : UserControl
         _railFill = ElementCompositionPreview.GetElementVisual(RailFill);
         _railFill.Scale = _animates ? Empty : Vector3.One;
         FollowSizes();
+        // The banner's width is the page's, and the buttons' width changes with the slide: neither is the indicator's to change.
+        Root.SizeChanged += (_, _) => FitIndicator();
+        Actions.SizeChanged += (_, _) => FitIndicator();
     }
 
     public FeaturedBannerViewModel? Banner
@@ -136,6 +139,18 @@ public sealed partial class FeaturedBannerControls : UserControl
         double top = Math.Max(0, sizes.RowsTop / 2 - sizes.CompactHeight - ArrowSize / 2);
         PreviousButton.Margin = PreviousButton.Margin with { Top = top };
         NextButton.Margin = NextButton.Margin with { Top = top };
+    }
+
+    // The counter and the rail give way before they reach More Info.
+    private void FitIndicator()
+    {
+        var fit = BannerIndicatorFit.For(Root.ActualWidth, Actions.ActualWidth);
+        Counter.Visibility = fit.ShowsCounter ? Visibility.Visible : Visibility.Collapsed;
+        Rail.Visibility = fit.RailWidth > 0 ? Visibility.Visible : Visibility.Collapsed;
+        if (fit.RailWidth > 0)
+        {
+            Rail.Width = fit.RailWidth;
+        }
     }
 
     // A new countdown fills the rail from empty over the slide's 8 s, as the web restarts its rail with each; a new slide that

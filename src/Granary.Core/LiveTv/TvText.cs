@@ -65,7 +65,14 @@ public static partial class TvText
     public static string EpisodeLine(TvSlot slot)
     {
         ArgumentNullException.ThrowIfNull(slot);
-        var (program, summary) = slot;
+        var (code, name) = EpisodeParts(slot.Program, slot.Summary);
+        return code.Length > 0 && name.Length > 0 ? code + Separator + name : code + name;
+    }
+
+    /// <summary>The same in its two parts, "S2:E6" and "The Lighthouse", either of them empty.</summary>
+    public static (string Code, string Name) EpisodeParts(TvProgram program, TvProgramSummary? summary = null)
+    {
+        ArgumentNullException.ThrowIfNull(program);
         int? season = summary?.SeasonNumber ?? program.SeasonNumber;
         int? episode = summary?.EpisodeNumber ?? program.EpisodeNumber;
         string? title = FirstOf(summary?.Type == "episode" ? summary.Title : null, program.Subtitle)?.Trim();
@@ -75,9 +82,9 @@ public static partial class TvText
         {
             string code = AppText.Get("web.player.episode.code", ("season", s.ToString(CultureInfo.InvariantCulture)),
                 ("episode", e.ToString(CultureInfo.InvariantCulture)));
-            return own is null ? code : code + Separator + own;
+            return (code, own ?? "");
         }
-        return own ?? (episode is int number ? AppText.Get("web.detail.episodes.numbered", ("episode", number)) : "");
+        return ("", own ?? (episode is int number ? AppText.Get("web.detail.episodes.numbered", ("episode", number)) : ""));
     }
 
     /// <summary>The line under a program's title: the episode, else its first two genres and its rating.</summary>
@@ -96,9 +103,16 @@ public static partial class TvText
     /// <summary>"8:00 PM – 9:30 PM" on the zone's clock; to the second for a clip that minutes would misread.</summary>
     public static string TimeRange(DateTimeOffset start, DateTimeOffset end, TvZone zone)
     {
+        var times = Times(start, end, zone);
+        return AppText.Get("web.tv.cell.timeRange", ("start", times.Start), ("end", times.End));
+    }
+
+    /// <summary>The two times of <see cref="TimeRange"/>, for a text that has them apart.</summary>
+    public static (string Start, string End) Times(DateTimeOffset start, DateTimeOffset end, TvZone zone)
+    {
         ArgumentNullException.ThrowIfNull(zone);
         bool seconds = IsShortSpan(start, end) || zone.Time(start) == zone.Time(end);
-        return AppText.Get("web.tv.cell.timeRange", ("start", zone.Time(start, seconds)), ("end", zone.Time(end, seconds)));
+        return (zone.Time(start, seconds), zone.Time(end, seconds));
     }
 
     /// <summary>When a program of about now starts: "9:00 PM", "Tomorrow 1:00 AM", or with its day on any other.</summary>
@@ -129,6 +143,17 @@ public static partial class TvText
     /// <summary>How long a program runs, "1h 20m"; at least a minute.</summary>
     public static string SlotLength(DateTimeOffset start, DateTimeOffset end) =>
         Minutes(Math.Max(1, (int)Math.Round((end - start).TotalMinutes, MidpointRounding.AwayFromZero)));
+
+    /// <summary>"18 short programs": a run of them the guide shows as one entry, which has no title.</summary>
+    public static string ShortPrograms(int count) => AppText.Get("web.tv.block.count", ("count", count));
+
+    /// <summary>How long each of <paramref name="count"/> programs in a span runs on average: "3m", and "12s" under a minute.</summary>
+    public static string AverageLength(TimeSpan span, int count)
+    {
+        var each = span / Math.Max(1, count);
+        return each >= TimeSpan.FromMinutes(1) ? Minutes((int)Math.Round(each.TotalMinutes, MidpointRounding.AwayFromZero))
+            : Seconds(Math.Max(1, (int)Math.Round(each.TotalSeconds, MidpointRounding.AwayFromZero)));
+    }
 
     /// <summary>
     /// A summary's overview, to read. One the server cut stops inside a word: it goes back to the last whole one and ends in an
