@@ -152,6 +152,11 @@ public sealed partial class AdminPage : Page, IDockSpace, IPadSections
                     Show(_issues);
                     await Issues.EnterQueueAsync();
                     break;
+                case AdminPages.Libraries:
+                    var libraries = new AdminLibrariesView();
+                    Show(libraries);
+                    await libraries.ActivateAsync();
+                    break;
                 case AdminPages.Users:
                     var requested = _requestedAccount;
                     _requestedAccount = null;
@@ -200,6 +205,10 @@ public sealed partial class AdminPage : Page, IDockSpace, IPadSections
         _insights?.Deactivate();
         _issues?.Release();
         _issues = null;
+        if (PageHost.Content is AdminLibrariesView libraries)
+        {
+            libraries.Deactivate();
+        }
         _users?.Deactivate();
         CloseDetail();
     }

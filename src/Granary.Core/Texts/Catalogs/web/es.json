@@ -2455,6 +2455,18 @@
       }
     }
   ],
+  "web.admin.common.diagnosticsSection.countError": [
+    {
+      "type": 0,
+      "value": "Error al cargar el recuento"
+    }
+  ],
+  "web.admin.common.diagnosticsSection.countNotLoaded": [
+    {
+      "type": 0,
+      "value": "Recuento no cargado"
+    }
+  ],
   "web.admin.common.downloadAccess.conversionOff": [
     {
       "type": 0,
@@ -2493,6 +2505,2278 @@
     {
       "type": 0,
       "value": "."
+    }
+  ],
+  "web.admin.common.folderBrowser.absolutePath": [
+    {
+      "type": 0,
+      "value": "Usa una ruta absoluta que empiece por /."
+    }
+  ],
+  "web.admin.common.folderBrowser.addFolders": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Añadir "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " carpeta"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Añadir "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " de carpetas"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Añadir "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " carpetas"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.folderBrowser.alreadyAdded": [
+    {
+      "type": 0,
+      "value": "Ya añadida"
+    }
+  ],
+  "web.admin.common.folderBrowser.alreadyListed": [
+    {
+      "type": 0,
+      "value": "Esta carpeta ya figura en la biblioteca."
+    }
+  ],
+  "web.admin.common.folderBrowser.browse": [
+    {
+      "type": 0,
+      "value": "Explorar"
+    }
+  ],
+  "web.admin.common.folderBrowser.browseFailed": [
+    {
+      "type": 0,
+      "value": "No se pudo explorar la carpeta"
+    }
+  ],
+  "web.admin.common.folderBrowser.currentFolder": [
+    {
+      "type": 0,
+      "value": "Carpeta actual"
+    }
+  ],
+  "web.admin.common.folderBrowser.deselect": [
+    {
+      "type": 0,
+      "value": "Deseleccionar"
+    }
+  ],
+  "web.admin.common.folderBrowser.empty": [
+    {
+      "type": 0,
+      "value": "No hay subcarpetas aquí."
+    }
+  ],
+  "web.admin.common.folderBrowser.loadMore": [
+    {
+      "type": 0,
+      "value": "Cargar más carpetas"
+    }
+  ],
+  "web.admin.common.folderBrowser.restart": [
+    {
+      "type": 0,
+      "value": "Reiniciar la lista de carpetas"
+    }
+  ],
+  "web.admin.common.folderBrowser.select": [
+    {
+      "type": 0,
+      "value": "Seleccionar"
+    }
+  ],
+  "web.admin.common.folderBrowser.selectHint": [
+    {
+      "type": 0,
+      "value": "Selecciona carpetas o usa la actual"
+    }
+  ],
+  "web.admin.common.folderBrowser.selectedCount": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " carpeta seleccionada"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " de carpetas seleccionadas"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " carpetas seleccionadas"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.folderBrowser.title": [
+    {
+      "type": 0,
+      "value": "Explorar carpetas de la biblioteca"
+    }
+  ],
+  "web.admin.common.folderBrowser.up": [
+    {
+      "type": 0,
+      "value": "Subir"
+    }
+  ],
+  "web.admin.common.folderBrowser.useCurrent": [
+    {
+      "type": 0,
+      "value": "Usar la carpeta actual"
+    }
+  ],
+  "web.admin.common.jobHistory.empty": [
+    {
+      "type": 0,
+      "value": "Aún no hay trabajos."
+    }
+  ],
+  "web.admin.common.jobHistory.finished": [
+    {
+      "type": 0,
+      "value": "Finalizado: "
+    },
+    {
+      "type": 1,
+      "value": "date"
+    }
+  ],
+  "web.admin.common.jobHistory.jobType.backupRestore": [
+    {
+      "type": 0,
+      "value": "Restauración de copia de seguridad"
+    }
+  ],
+  "web.admin.common.jobHistory.jobType.catalogExport": [
+    {
+      "type": 0,
+      "value": "Exportación del catálogo"
+    }
+  ],
+  "web.admin.common.jobHistory.jobType.catalogImport": [
+    {
+      "type": 0,
+      "value": "Importación del catálogo"
+    }
+  ],
+  "web.admin.common.jobHistory.jobType.deleteLibrary": [
+    {
+      "type": 0,
+      "value": "Eliminación de biblioteca"
+    }
+  ],
+  "web.admin.common.jobHistory.jobType.imageCacheCleanup": [
+    {
+      "type": 0,
+      "value": "Limpieza de caché de imágenes"
+    }
+  ],
+  "web.admin.common.jobHistory.jobType.itemRefresh": [
+    {
+      "type": 0,
+      "value": "Actualización de elemento"
+    }
+  ],
+  "web.admin.common.jobHistory.jobType.libraryRefresh": [
+    {
+      "type": 0,
+      "value": "Actualización de biblioteca"
+    }
+  ],
+  "web.admin.common.jobHistory.jobType.storageTransition": [
+    {
+      "type": 0,
+      "value": "Transición de almacenamiento"
+    }
+  ],
+  "web.admin.common.jobHistory.jobType.templateBundleApply": [
+    {
+      "type": 0,
+      "value": "Aplicación de paquete de plantillas"
+    }
+  ],
+  "web.admin.common.jobHistory.progress": [
+    {
+      "type": 0,
+      "value": "Progreso: "
+    },
+    {
+      "type": 1,
+      "value": "progress"
+    }
+  ],
+  "web.admin.common.jobHistory.refresh": [
+    {
+      "type": 0,
+      "value": "Actualizar el historial de trabajos"
+    }
+  ],
+  "web.admin.common.jobHistory.refreshing": [
+    {
+      "type": 0,
+      "value": "Actualizando"
+    }
+  ],
+  "web.admin.common.jobHistory.result.cachedObjects": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " objeto en caché"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " de objetos en caché"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " objetos en caché"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.jobHistory.result.cleanupCanceled": [
+    {
+      "type": 0,
+      "value": "Cancelado tras eliminar "
+    },
+    {
+      "type": 1,
+      "value": "objects"
+    },
+    {
+      "type": 0,
+      "value": "; "
+    },
+    {
+      "type": 1,
+      "value": "prefixes"
+    },
+    {
+      "type": 0,
+      "value": " limpiados por completo"
+    }
+  ],
+  "web.admin.common.jobHistory.result.cleanupDone": [
+    {
+      "type": 0,
+      "value": "Se eliminaron "
+    },
+    {
+      "type": 1,
+      "value": "objects"
+    },
+    {
+      "type": 0,
+      "value": " en "
+    },
+    {
+      "type": 1,
+      "value": "prefixes"
+    }
+  ],
+  "web.admin.common.jobHistory.result.cleanupQueued": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "limpieza de caché en cola para "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " directorio"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "limpieza de caché en cola para "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " de directorios"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "limpieza de caché en cola para "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " directorios"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.jobHistory.result.deleted": [
+    {
+      "type": 0,
+      "value": "Se eliminaron "
+    },
+    {
+      "type": 1,
+      "value": "parts"
+    }
+  ],
+  "web.admin.common.jobHistory.result.deletedEmpty": [
+    {
+      "type": 0,
+      "value": "Eliminada (vacía)"
+    }
+  ],
+  "web.admin.common.jobHistory.result.exported": [
+    {
+      "type": 0,
+      "value": "Se exportaron "
+    },
+    {
+      "type": 1,
+      "value": "items"
+    },
+    {
+      "type": 0,
+      "value": ", "
+    },
+    {
+      "type": 1,
+      "value": "files"
+    }
+  ],
+  "web.admin.common.jobHistory.result.files": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " archivo"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " de archivos"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " archivos"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.jobHistory.result.imported": [
+    {
+      "type": 0,
+      "value": "Se importaron "
+    },
+    {
+      "type": 1,
+      "value": "items"
+    },
+    {
+      "type": 0,
+      "value": ", "
+    },
+    {
+      "type": 1,
+      "value": "files"
+    }
+  ],
+  "web.admin.common.jobHistory.result.items": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " elemento"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " de elementos"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " elementos"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.jobHistory.result.nothingToRefresh": [
+    {
+      "type": 0,
+      "value": "No hay elementos de la biblioteca que actualizar"
+    }
+  ],
+  "web.admin.common.jobHistory.result.prefixes": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " prefijo"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " de prefijos"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " prefijos"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.jobHistory.result.refreshSummary": [
+    {
+      "type": 0,
+      "value": "Total "
+    },
+    {
+      "type": 1,
+      "value": "total"
+    },
+    {
+      "type": 0,
+      "value": ", "
+    },
+    {
+      "type": 1,
+      "value": "with_ids"
+    },
+    {
+      "type": 0,
+      "value": " directos, "
+    },
+    {
+      "type": 1,
+      "value": "without_ids"
+    },
+    {
+      "type": 0,
+      "value": " sin coincidencia, directos "
+    },
+    {
+      "type": 1,
+      "value": "refreshed_ok"
+    },
+    {
+      "type": 0,
+      "value": " correctos/"
+    },
+    {
+      "type": 1,
+      "value": "refreshed_failed"
+    },
+    {
+      "type": 0,
+      "value": " con error, canalización "
+    },
+    {
+      "type": 1,
+      "value": "pipeline_ok"
+    },
+    {
+      "type": 0,
+      "value": " correctos/"
+    },
+    {
+      "type": 1,
+      "value": "pipeline_failed"
+    },
+    {
+      "type": 0,
+      "value": " con error"
+    }
+  ],
+  "web.admin.common.jobHistory.subtitle": [
+    {
+      "type": 0,
+      "value": "Trabajos en segundo plano recientes de todos los tipos."
+    }
+  ],
+  "web.admin.common.jobHistory.target.allLibraries": [
+    {
+      "type": 0,
+      "value": "Todas las bibliotecas"
+    }
+  ],
+  "web.admin.common.jobHistory.target.catalogSeed": [
+    {
+      "type": 0,
+      "value": "Semilla del catálogo"
+    }
+  ],
+  "web.admin.common.jobHistory.target.library": [
+    {
+      "type": 0,
+      "value": "“"
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "”"
+    }
+  ],
+  "web.admin.common.jobHistory.target.libraryCount": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " biblioteca"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " de bibliotecas"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " bibliotecas"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.jobHistory.target.libraryNumber": [
+    {
+      "type": 0,
+      "value": "Biblioteca n.º "
+    },
+    {
+      "type": 1,
+      "value": "id"
+    }
+  ],
+  "web.admin.common.jobHistory.title": [
+    {
+      "type": 0,
+      "value": "Historial de trabajos"
+    }
+  ],
+  "web.admin.common.libraryEditor.advanced.chapterThumbnails": [
+    {
+      "type": 0,
+      "value": "Generar miniaturas de capítulos"
+    }
+  ],
+  "web.admin.common.libraryEditor.advanced.chapterThumbnailsDescription": [
+    {
+      "type": 0,
+      "value": "Guarda imágenes de vista previa de los capítulos en el almacenamiento de ilustraciones (disco local o S3). Las marcas y los menús de capítulos siguen funcionando sin miniaturas."
+    }
+  ],
+  "web.admin.common.libraryEditor.advanced.chapterThumbnailsUnavailable": [
+    {
+      "type": 0,
+      "value": "El almacenamiento de ilustraciones debe estar disponible para poder activar esta opción. Revísalo en la configuración de Almacenamiento y base de datos."
+    }
+  ],
+  "web.admin.common.libraryEditor.advanced.creditsDescription": [
+    {
+      "type": 0,
+      "value": "Busca los créditos finales en las películas de esta biblioteca a partir de los capítulos incrustados y de la imagen cerca del final. Algunas películas no reciben marca de créditos o reciben una que empieza tarde. Requiere activar Detectar créditos en la configuración del servidor."
+    }
+  ],
+  "web.admin.common.libraryEditor.advanced.creditsTitle": [
+    {
+      "type": 0,
+      "value": "Detectar marcas de créditos (aproximado)"
+    }
+  ],
+  "web.admin.common.libraryEditor.advanced.introCreditsDescription": [
+    {
+      "type": 0,
+      "value": "Analiza el audio en segundo plano para los episodios de esta biblioteca. Si hay capítulos de introducción y créditos incrustados, se usan. Detectar introducciones y Detectar créditos, en la configuración del servidor, determinan qué marcas se buscan."
+    }
+  ],
+  "web.admin.common.libraryEditor.advanced.introCreditsMixedDescription": [
+    {
+      "type": 0,
+      "value": "Analiza el audio en segundo plano para los episodios de esta biblioteca. Si hay capítulos de introducción y créditos incrustados, se usan. Las películas solo reciben créditos finales, de forma aproximada. Detectar introducciones y Detectar créditos, en la configuración del servidor, determinan qué marcas se buscan."
+    }
+  ],
+  "web.admin.common.libraryEditor.advanced.introCreditsTitle": [
+    {
+      "type": 0,
+      "value": "Detectar marcas de introducción y créditos"
+    }
+  ],
+  "web.admin.common.libraryEditor.advanced.trickplay": [
+    {
+      "type": 0,
+      "value": "Generar vistas previas al desplazarse"
+    }
+  ],
+  "web.admin.common.libraryEditor.advanced.trickplayDescription": [
+    {
+      "type": 0,
+      "value": "Crea las miniaturas que muestran los reproductores al desplazarse por el video, en el almacenamiento público de recursos configurado. Los archivos se procesan en segundo plano con prioridad baja. Si desactivas esta opción, se eliminan las vistas previas de la biblioteca."
+    }
+  ],
+  "web.admin.common.libraryEditor.advanced.trickplayGenerate": [
+    {
+      "type": 0,
+      "value": "Generar con FFmpeg las vistas previas que falten"
+    }
+  ],
+  "web.admin.common.libraryEditor.advanced.trickplayGenerateDescription": [
+    {
+      "type": 0,
+      "value": "Primero se usan los archivos sidecar .trickplay y .bif que haya junto a los archivos multimedia. Desactiva esta opción para importar solo los archivos sidecar y omitir la generación con FFmpeg."
+    }
+  ],
+  "web.admin.common.libraryEditor.advanced.trickplayUnavailable": [
+    {
+      "type": 0,
+      "value": "Se necesita un almacenamiento público de recursos para poder activar esta opción."
+    }
+  ],
+  "web.admin.common.libraryEditor.boxSets.description": [
+    {
+      "type": 0,
+      "value": "Agrupa en una saga de esta biblioteca las películas que TMDB incluye en la misma colección, como las películas de Harry Potter. Tus archivos y tu historial de reproducción no cambian."
+    }
+  ],
+  "web.admin.common.libraryEditor.boxSets.inSearch": [
+    {
+      "type": 0,
+      "value": "Mostrar sagas en la búsqueda"
+    }
+  ],
+  "web.admin.common.libraryEditor.boxSets.inSearchHelp": [
+    {
+      "type": 0,
+      "value": "Muestra primero la saga que coincida en los resultados de búsqueda, seguida de sus películas."
+    }
+  ],
+  "web.admin.common.libraryEditor.boxSets.lookupNote": [
+    {
+      "type": 0,
+      "value": "Las sagas aparecen cuando Silo termina de consultar las colecciones de tus películas, algo que se hace en segundo plano después de guardar."
+    }
+  ],
+  "web.admin.common.libraryEditor.boxSets.minMovies": [
+    {
+      "type": 0,
+      "value": "Mínimo de películas por saga"
+    }
+  ],
+  "web.admin.common.libraryEditor.boxSets.minMoviesHelp": [
+    {
+      "type": 0,
+      "value": "Una saga necesita al menos esta cantidad de sus películas en esta biblioteca. Si hay menos, las películas se muestran por separado."
+    }
+  ],
+  "web.admin.common.libraryEditor.boxSets.title": [
+    {
+      "type": 0,
+      "value": "Sagas"
+    }
+  ],
+  "web.admin.common.libraryEditor.contentLevel.audiobook": [
+    {
+      "type": 0,
+      "value": "Audiolibro"
+    }
+  ],
+  "web.admin.common.libraryEditor.contentLevel.ebook": [
+    {
+      "type": 0,
+      "value": "Libro electrónico"
+    }
+  ],
+  "web.admin.common.libraryEditor.contentLevel.episode": [
+    {
+      "type": 0,
+      "value": "Episodio"
+    }
+  ],
+  "web.admin.common.libraryEditor.contentLevel.manga": [
+    {
+      "type": 0,
+      "value": "Manga"
+    }
+  ],
+  "web.admin.common.libraryEditor.contentLevel.movie": [
+    {
+      "type": 0,
+      "value": "Película"
+    }
+  ],
+  "web.admin.common.libraryEditor.contentLevel.podcast": [
+    {
+      "type": 0,
+      "value": "Pódcast"
+    }
+  ],
+  "web.admin.common.libraryEditor.contentLevel.podcastEpisode": [
+    {
+      "type": 0,
+      "value": "Episodio de pódcast"
+    }
+  ],
+  "web.admin.common.libraryEditor.contentLevel.season": [
+    {
+      "type": 0,
+      "value": "Temporada"
+    }
+  ],
+  "web.admin.common.libraryEditor.contentLevel.series": [
+    {
+      "type": 0,
+      "value": "Serie"
+    }
+  ],
+  "web.admin.common.libraryEditor.dialog.addDescription": [
+    {
+      "type": 0,
+      "value": "Configura una nueva biblioteca a partir de carpetas de tu servidor."
+    }
+  ],
+  "web.admin.common.libraryEditor.dialog.addTitle": [
+    {
+      "type": 0,
+      "value": "Añadir biblioteca"
+    }
+  ],
+  "web.admin.common.libraryEditor.dialog.create": [
+    {
+      "type": 0,
+      "value": "Crear biblioteca"
+    }
+  ],
+  "web.admin.common.libraryEditor.dialog.creating": [
+    {
+      "type": 0,
+      "value": "Creando…"
+    }
+  ],
+  "web.admin.common.libraryEditor.dialog.editDescription": [
+    {
+      "type": 0,
+      "value": "Configura cómo se analiza y se identifica “"
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "”."
+    }
+  ],
+  "web.admin.common.libraryEditor.dialog.editTitle": [
+    {
+      "type": 0,
+      "value": "Editar biblioteca"
+    }
+  ],
+  "web.admin.common.libraryEditor.dialog.saveChanges": [
+    {
+      "type": 0,
+      "value": "Guardar cambios"
+    }
+  ],
+  "web.admin.common.libraryEditor.dialog.saving": [
+    {
+      "type": 0,
+      "value": "Guardando…"
+    }
+  ],
+  "web.admin.common.libraryEditor.errors.nameRequired": [
+    {
+      "type": 0,
+      "value": "Ponle un nombre a esta biblioteca."
+    }
+  ],
+  "web.admin.common.libraryEditor.errors.pathsRequired": [
+    {
+      "type": 0,
+      "value": "Añade al menos una carpeta para analizar."
+    }
+  ],
+  "web.admin.common.libraryEditor.folders.addPath": [
+    {
+      "type": 0,
+      "value": "Añadir ruta"
+    }
+  ],
+  "web.admin.common.libraryEditor.folders.browse": [
+    {
+      "type": 0,
+      "value": "Examinar"
+    }
+  ],
+  "web.admin.common.libraryEditor.folders.remove": [
+    {
+      "type": 0,
+      "value": "Quitar carpeta"
+    }
+  ],
+  "web.admin.common.libraryEditor.form.saving": [
+    {
+      "type": 0,
+      "value": "Guardando..."
+    }
+  ],
+  "web.admin.common.libraryEditor.general.enabled": [
+    {
+      "type": 0,
+      "value": "Activada"
+    }
+  ],
+  "web.admin.common.libraryEditor.general.enabledDescription": [
+    {
+      "type": 0,
+      "value": "Las bibliotecas desactivadas no aparecen al explorar y los análisis las omiten."
+    }
+  ],
+  "web.admin.common.libraryEditor.general.name": [
+    {
+      "type": 0,
+      "value": "Nombre"
+    }
+  ],
+  "web.admin.common.libraryEditor.general.namePlaceholder": [
+    {
+      "type": 0,
+      "value": "p. ej., Películas"
+    }
+  ],
+  "web.admin.common.libraryEditor.general.type": [
+    {
+      "type": 0,
+      "value": "Tipo"
+    }
+  ],
+  "web.admin.common.libraryEditor.general.typeChangeWarning": [
+    {
+      "type": 0,
+      "value": "Cambiar el tipo de una biblioteca existente puede requerir un nuevo análisis completo para volver a identificar los elementos."
+    }
+  ],
+  "web.admin.common.libraryEditor.general.typeGroup": [
+    {
+      "type": 0,
+      "value": "Tipo de biblioteca"
+    }
+  ],
+  "web.admin.common.libraryEditor.matcher.ambiguous": [
+    {
+      "type": 0,
+      "value": "Las puntuaciones de los mejores resultados están demasiado cerca para elegir uno automáticamente."
+    }
+  ],
+  "web.admin.common.libraryEditor.matcher.awaitingMatch": [
+    {
+      "type": 0,
+      "value": "Esperando la primera identificación"
+    }
+  ],
+  "web.admin.common.libraryEditor.matcher.awaitingMatchFor": [
+    {
+      "type": 0,
+      "value": "Esperando la primera identificación: "
+    },
+    {
+      "type": 1,
+      "value": "identity"
+    }
+  ],
+  "web.admin.common.libraryEditor.matcher.belowFloor": [
+    {
+      "type": 0,
+      "value": "Ningún resultado válido alcanzó la puntuación mínima."
+    }
+  ],
+  "web.admin.common.libraryEditor.matcher.description": [
+    {
+      "type": 0,
+      "value": "Elementos pendientes y apartados que aún necesitan una coincidencia de un proveedor."
+    }
+  ],
+  "web.admin.common.libraryEditor.matcher.library": [
+    {
+      "type": 0,
+      "value": "Biblioteca"
+    }
+  ],
+  "web.admin.common.libraryEditor.matcher.libraryFallback": [
+    {
+      "type": 0,
+      "value": "Biblioteca "
+    },
+    {
+      "type": 1,
+      "value": "id"
+    }
+  ],
+  "web.admin.common.libraryEditor.matcher.loneCandidate": [
+    {
+      "type": 0,
+      "value": "Un resultado único necesita una puntuación más alta si nada más lo confirma."
+    }
+  ],
+  "web.admin.common.libraryEditor.matcher.matchedTitle": [
+    {
+      "type": 0,
+      "value": "coincide con “"
+    },
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": "”"
+    }
+  ],
+  "web.admin.common.libraryEditor.matcher.next": [
+    {
+      "type": 0,
+      "value": "Siguiente"
+    }
+  ],
+  "web.admin.common.libraryEditor.matcher.noDetails": [
+    {
+      "type": 0,
+      "value": "No hay detalles de elementos en cola."
+    }
+  ],
+  "web.admin.common.libraryEditor.matcher.page": [
+    {
+      "type": 0,
+      "value": "Página "
+    },
+    {
+      "type": 1,
+      "value": "page"
+    }
+  ],
+  "web.admin.common.libraryEditor.matcher.parked": [
+    {
+      "type": 0,
+      "value": "Apartados"
+    }
+  ],
+  "web.admin.common.libraryEditor.matcher.pending": [
+    {
+      "type": 0,
+      "value": "Pendientes"
+    }
+  ],
+  "web.admin.common.libraryEditor.matcher.previous": [
+    {
+      "type": 0,
+      "value": "Anterior"
+    }
+  ],
+  "web.admin.common.libraryEditor.matcher.retryNow": [
+    {
+      "type": 0,
+      "value": "Reintentar ahora"
+    }
+  ],
+  "web.admin.common.libraryEditor.matcher.runtimeMismatch": [
+    {
+      "type": 0,
+      "value": "La duración de la película difiere demasiado de la del archivo de video."
+    }
+  ],
+  "web.admin.common.libraryEditor.matcher.score": [
+    {
+      "type": 0,
+      "value": "puntuación "
+    },
+    {
+      "type": 1,
+      "value": "score"
+    }
+  ],
+  "web.admin.common.libraryEditor.matcher.scoreOfBar": [
+    {
+      "type": 0,
+      "value": "puntuación "
+    },
+    {
+      "type": 1,
+      "value": "score"
+    },
+    {
+      "type": 0,
+      "value": " / "
+    },
+    {
+      "type": 1,
+      "value": "bar"
+    }
+  ],
+  "web.admin.common.libraryEditor.matcher.stateParked": [
+    {
+      "type": 0,
+      "value": "apartado"
+    }
+  ],
+  "web.admin.common.libraryEditor.matcher.statePending": [
+    {
+      "type": 0,
+      "value": "pendiente"
+    }
+  ],
+  "web.admin.common.libraryEditor.matcher.title": [
+    {
+      "type": 0,
+      "value": "Identificador de metadatos"
+    }
+  ],
+  "web.admin.common.libraryEditor.matcher.trustedIdMissing": [
+    {
+      "type": 0,
+      "value": "Ningún resultado tiene el ID de proveedor establecido para este elemento."
+    }
+  ],
+  "web.admin.common.libraryEditor.matcher.via": [
+    {
+      "type": 0,
+      "value": "mediante "
+    },
+    {
+      "type": 1,
+      "value": "sources"
+    }
+  ],
+  "web.admin.common.libraryEditor.matcher.yearMismatch": [
+    {
+      "type": 0,
+      "value": "El año del mejor resultado difiere en más de 2 años del año del elemento."
+    }
+  ],
+  "web.admin.common.libraryEditor.metadata.autoTranslate": [
+    {
+      "type": 0,
+      "value": "Traducir descripciones automáticamente"
+    }
+  ],
+  "web.admin.common.libraryEditor.metadata.autoTranslateHelp": [
+    {
+      "type": 0,
+      "value": "Si los proveedores no tienen traducción al idioma de esta biblioteca, traduce las descripciones con IA después de cada actualización. Requiere activar la traducción de descripciones con IA en Configuración de administración → IA."
+    }
+  ],
+  "web.admin.common.libraryEditor.metadata.episodeOrder": [
+    {
+      "type": 0,
+      "value": "Orden de episodios"
+    }
+  ],
+  "web.admin.common.libraryEditor.metadata.episodeOrderChange": [
+    {
+      "type": 0,
+      "value": "Al guardar un nuevo orden, se actualizan las series de la biblioteca y se vuelven a numerar sus episodios. El historial de visualización se mantiene con cada episodio."
+    }
+  ],
+  "web.admin.common.libraryEditor.metadata.episodeOrderFallback": [
+    {
+      "type": 0,
+      "value": "Cuando "
+    },
+    {
+      "type": 1,
+      "value": "provider"
+    },
+    {
+      "type": 0,
+      "value": " no tiene episodios de una serie, Silo usa el orden de "
+    },
+    {
+      "type": 1,
+      "value": "other"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "web.admin.common.libraryEditor.metadata.episodeOrderHelp": [
+    {
+      "type": 0,
+      "value": "Las temporadas y los números de episodio de qué proveedor siguen las series de esta biblioteca. Los nombres de archivo se interpretan en este orden."
+    }
+  ],
+  "web.admin.common.libraryEditor.metadata.episodeOrderNoFallback": [
+    {
+      "type": 1,
+      "value": "other"
+    },
+    {
+      "type": 0,
+      "value": " está desactivado para los episodios, así que una serie que "
+    },
+    {
+      "type": 1,
+      "value": "provider"
+    },
+    {
+      "type": 0,
+      "value": " no conoce conserva los números de sus nombres de archivo."
+    }
+  ],
+  "web.admin.common.libraryEditor.metadata.episodeOrderOverride": [
+    {
+      "type": 0,
+      "value": "Cualquier serie puede cambiar esto desde su página: Administrar → Orden de episodios."
+    }
+  ],
+  "web.admin.common.libraryEditor.metadata.language": [
+    {
+      "type": 0,
+      "value": "Idioma de los metadatos"
+    }
+  ],
+  "web.admin.common.libraryEditor.metadata.languageHelp": [
+    {
+      "type": 0,
+      "value": "Idioma preferido para los títulos, resúmenes e ilustraciones que se obtienen de los proveedores."
+    }
+  ],
+  "web.admin.common.libraryEditor.metadata.loadingProviders": [
+    {
+      "type": 0,
+      "value": "Cargando proveedores…"
+    }
+  ],
+  "web.admin.common.libraryEditor.metadata.localMetadata": [
+    {
+      "type": 0,
+      "value": "Metadatos locales (NFO + ilustraciones)"
+    }
+  ],
+  "web.admin.common.libraryEditor.metadata.localMetadataDescription": [
+    {
+      "type": 0,
+      "value": "Lee los archivos .nfo y las ilustraciones guardados junto a tus archivos multimedia. Se ejecuta primero en todos los niveles, así que sus valores prevalecen sobre los proveedores remotos; los campos que bloquees al editar un elemento prevalecen sobre ambos."
+    }
+  ],
+  "web.admin.common.libraryEditor.metadata.noProviders": [
+    {
+      "type": 0,
+      "value": "No hay complementos de proveedores de metadatos instalados. Instala uno en Administración → Complementos para obtener ilustraciones y descripciones."
+    }
+  ],
+  "web.admin.common.libraryEditor.metadata.noRemoteProviders": [
+    {
+      "type": 0,
+      "value": "No hay complementos de proveedores de metadatos remotos instalados. Instala uno en Administración → Complementos para obtener ilustraciones y descripciones."
+    }
+  ],
+  "web.admin.common.libraryEditor.metadata.providerPriority": [
+    {
+      "type": 0,
+      "value": "Prioridad de proveedores"
+    }
+  ],
+  "web.admin.common.libraryEditor.metadata.providerPriorityHelp": [
+    {
+      "type": 0,
+      "value": "Los metadatos locales siempre van primero. Los proveedores remotos se consultan en orden de arriba abajo y completan lo que aún falte. Desmarca un proveedor para omitirlo en ese nivel."
+    }
+  ],
+  "web.admin.common.libraryEditor.metadata.trailerKinds": [
+    {
+      "type": 0,
+      "value": "Tipos de tráileres y extras"
+    }
+  ],
+  "web.admin.common.libraryEditor.metadata.trailerKindsGroup": [
+    {
+      "type": 0,
+      "value": "Tipos de tráileres y extras"
+    }
+  ],
+  "web.admin.common.libraryEditor.metadata.trailerKindsHelp": [
+    {
+      "type": 0,
+      "value": "Tipos de video que se obtienen de los proveedores de metadatos durante la actualización. Desmarca todo para desactivar los tráileres remotos en esta biblioteca."
+    }
+  ],
+  "web.admin.common.libraryEditor.monitoring.description": [
+    {
+      "type": 0,
+      "value": "Analiza esta biblioteca automáticamente cuando cambien sus archivos."
+    }
+  ],
+  "web.admin.common.libraryEditor.monitoring.serverOff": [
+    {
+      "type": 0,
+      "value": "La supervisión en tiempo real está desactivada en todo el servidor. Actívala en "
+    },
+    {
+      "type": 8,
+      "value": "link",
+      "children": [
+        {
+          "type": 0,
+          "value": "Configuración → Biblioteca y metadatos"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "web.admin.common.libraryEditor.monitoring.title": [
+    {
+      "type": 0,
+      "value": "Supervisión en tiempo real"
+    }
+  ],
+  "web.admin.common.libraryEditor.monitoringBadge.label": [
+    {
+      "type": 0,
+      "value": "Supervisión: "
+    },
+    {
+      "type": 1,
+      "value": "state"
+    }
+  ],
+  "web.admin.common.libraryEditor.monitoringBadge.srDetail": [
+    {
+      "type": 0,
+      "value": ". "
+    },
+    {
+      "type": 1,
+      "value": "detail"
+    }
+  ],
+  "web.admin.common.libraryEditor.monitoringBadge.title": [
+    {
+      "type": 0,
+      "value": "Supervisión en tiempo real: "
+    },
+    {
+      "type": 1,
+      "value": "state"
+    }
+  ],
+  "web.admin.common.libraryEditor.monitoringState.error": [
+    {
+      "type": 0,
+      "value": "Error"
+    }
+  ],
+  "web.admin.common.libraryEditor.monitoringState.libraryDisabled": [
+    {
+      "type": 0,
+      "value": "La biblioteca está desactivada"
+    }
+  ],
+  "web.admin.common.libraryEditor.monitoringState.limitReached": [
+    {
+      "type": 0,
+      "value": "Límite de supervisión alcanzado"
+    }
+  ],
+  "web.admin.common.libraryEditor.monitoringState.monitoring": [
+    {
+      "type": 0,
+      "value": "Supervisando"
+    }
+  ],
+  "web.admin.common.libraryEditor.monitoringState.monitoringOff": [
+    {
+      "type": 0,
+      "value": "Desactivada"
+    }
+  ],
+  "web.admin.common.libraryEditor.monitoringState.notReporting": [
+    {
+      "type": 0,
+      "value": "Sin informes"
+    }
+  ],
+  "web.admin.common.libraryEditor.monitoringState.rootUnavailable": [
+    {
+      "type": 0,
+      "value": "Carpeta no disponible"
+    }
+  ],
+  "web.admin.common.libraryEditor.monitoringState.serverDisabled": [
+    {
+      "type": 0,
+      "value": "Desactivada en todo el servidor"
+    }
+  ],
+  "web.admin.common.libraryEditor.monitoringState.starting": [
+    {
+      "type": 0,
+      "value": "Iniciando"
+    }
+  ],
+  "web.admin.common.libraryEditor.monitoringState.unsupportedFilesystem": [
+    {
+      "type": 0,
+      "value": "Sistema de archivos no compatible"
+    }
+  ],
+  "web.admin.common.libraryEditor.monitoringState.unsupportedPlatform": [
+    {
+      "type": 0,
+      "value": "Plataforma no compatible"
+    }
+  ],
+  "web.admin.common.libraryEditor.monitoringStatus.folders": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Supervisando "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " carpeta"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Supervisando "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " de carpetas"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Supervisando "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " carpetas"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.libraryEditor.monitoringStatus.foldersWithBackend": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Supervisando "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " carpeta ("
+            },
+            {
+              "type": 1,
+              "value": "backend"
+            },
+            {
+              "type": 0,
+              "value": ")"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Supervisando "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " de carpetas ("
+            },
+            {
+              "type": 1,
+              "value": "backend"
+            },
+            {
+              "type": 0,
+              "value": ")"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Supervisando "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " carpetas ("
+            },
+            {
+              "type": 1,
+              "value": "backend"
+            },
+            {
+              "type": 0,
+              "value": ")"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.libraryEditor.monitoringStatus.line": [
+    {
+      "type": 0,
+      "value": "Estado: "
+    },
+    {
+      "type": 1,
+      "value": "status"
+    }
+  ],
+  "web.admin.common.libraryEditor.monitoringStatus.withDetail": [
+    {
+      "type": 1,
+      "value": "summary"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 1,
+      "value": "detail"
+    }
+  ],
+  "web.admin.common.libraryEditor.poster.alt": [
+    {
+      "type": 0,
+      "value": "Póster de "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    }
+  ],
+  "web.admin.common.libraryEditor.poster.label": [
+    {
+      "type": 0,
+      "value": "Póster"
+    }
+  ],
+  "web.admin.common.libraryEditor.poster.remove": [
+    {
+      "type": 0,
+      "value": "Quitar póster"
+    }
+  ],
+  "web.admin.common.libraryEditor.poster.replace": [
+    {
+      "type": 0,
+      "value": "Reemplazar"
+    }
+  ],
+  "web.admin.common.libraryEditor.poster.upload": [
+    {
+      "type": 0,
+      "value": "Subir"
+    }
+  ],
+  "web.admin.common.libraryEditor.refresh.allDescription": [
+    {
+      "type": 0,
+      "value": "Vuelve a obtener cada elemento de sus proveedores, incluidos títulos, imágenes, temporadas y episodios. En bibliotecas grandes puede tardar horas. Los campos y las imágenes bloqueados no cambian."
+    }
+  ],
+  "web.admin.common.libraryEditor.refresh.allTitle": [
+    {
+      "type": 0,
+      "value": "Actualizar todos los metadatos"
+    }
+  ],
+  "web.admin.common.libraryEditor.refresh.description": [
+    {
+      "type": 0,
+      "value": "Elige qué parte de "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " actualizar desde sus proveedores de metadatos."
+    }
+  ],
+  "web.admin.common.libraryEditor.refresh.descriptionUnnamed": [
+    {
+      "type": 0,
+      "value": "Elige qué parte de esta biblioteca actualizar desde sus proveedores de metadatos."
+    }
+  ],
+  "web.admin.common.libraryEditor.refresh.missingDescription": [
+    {
+      "type": 0,
+      "value": "Actualiza los elementos identificados que nunca se actualizaron, a los que les falta una sinopsis o imágenes, o cuya actualización anterior falló."
+    }
+  ],
+  "web.admin.common.libraryEditor.refresh.missingTitle": [
+    {
+      "type": 0,
+      "value": "Actualizar metadatos que faltan"
+    }
+  ],
+  "web.admin.common.libraryEditor.refresh.title": [
+    {
+      "type": 0,
+      "value": "Actualizar metadatos de la biblioteca"
+    }
+  ],
+  "web.admin.common.libraryEditor.section.advanced": [
+    {
+      "type": 0,
+      "value": "Avanzado"
+    }
+  ],
+  "web.admin.common.libraryEditor.section.advancedDescription": [
+    {
+      "type": 0,
+      "value": "Procesamiento opcional en segundo plano para esta biblioteca."
+    }
+  ],
+  "web.admin.common.libraryEditor.section.folders": [
+    {
+      "type": 0,
+      "value": "Carpetas"
+    }
+  ],
+  "web.admin.common.libraryEditor.section.foldersDescription": [
+    {
+      "type": 0,
+      "value": "Silo analiza estas carpetas en busca de contenido y supervisa sus cambios."
+    }
+  ],
+  "web.admin.common.libraryEditor.section.general": [
+    {
+      "type": 0,
+      "value": "General"
+    }
+  ],
+  "web.admin.common.libraryEditor.section.generalDescription": [
+    {
+      "type": 0,
+      "value": "Ponle nombre a esta biblioteca y elige el tipo de contenido que contiene."
+    }
+  ],
+  "web.admin.common.libraryEditor.section.metadata": [
+    {
+      "type": 0,
+      "value": "Metadatos"
+    }
+  ],
+  "web.admin.common.libraryEditor.section.metadataDescription": [
+    {
+      "type": 0,
+      "value": "Controla de dónde vienen las imágenes y las descripciones, y en qué idioma."
+    }
+  ],
+  "web.admin.common.libraryEditor.translate.description": [
+    {
+      "type": 0,
+      "value": "Traduce todas las sinopsis y los lemas de esta biblioteca, incluidas las sinopsis de temporadas y episodios, que falten en el idioma elegido. Se conservan las descripciones que ya existen en ese idioma. De lo contrario, los espectadores reciben las traducciones mientras navegan."
+    }
+  ],
+  "web.admin.common.libraryEditor.translate.failed": [
+    {
+      "type": 0,
+      "value": "No se pudo traducir la biblioteca."
+    }
+  ],
+  "web.admin.common.libraryEditor.translate.finished": [
+    {
+      "type": 0,
+      "value": "Traducción de la biblioteca terminada."
+    }
+  ],
+  "web.admin.common.libraryEditor.translate.language": [
+    {
+      "type": 0,
+      "value": "Idioma"
+    }
+  ],
+  "web.admin.common.libraryEditor.translate.pickLanguage": [
+    {
+      "type": 0,
+      "value": "Primero elige un idioma de destino."
+    }
+  ],
+  "web.admin.common.libraryEditor.translate.queued": [
+    {
+      "type": 0,
+      "value": "En cola"
+    }
+  ],
+  "web.admin.common.libraryEditor.translate.selectLanguage": [
+    {
+      "type": 0,
+      "value": "Seleccionar…"
+    }
+  ],
+  "web.admin.common.libraryEditor.translate.starting": [
+    {
+      "type": 0,
+      "value": "Iniciando…"
+    }
+  ],
+  "web.admin.common.libraryEditor.translate.statusWithLanguage": [
+    {
+      "type": 1,
+      "value": "language"
+    },
+    {
+      "type": 0,
+      "value": ": "
+    },
+    {
+      "type": 1,
+      "value": "status"
+    }
+  ],
+  "web.admin.common.libraryEditor.translate.statusWithPercent": [
+    {
+      "type": 1,
+      "value": "status"
+    },
+    {
+      "type": 0,
+      "value": " ("
+    },
+    {
+      "type": 1,
+      "value": "percent"
+    },
+    {
+      "type": 0,
+      "value": " %)"
+    }
+  ],
+  "web.admin.common.libraryEditor.translate.stop": [
+    {
+      "type": 0,
+      "value": "Detener"
+    }
+  ],
+  "web.admin.common.libraryEditor.translate.title": [
+    {
+      "type": 0,
+      "value": "Traducir descripciones de la biblioteca"
+    }
+  ],
+  "web.admin.common.libraryEditor.translate.translate": [
+    {
+      "type": 0,
+      "value": "Traducir"
+    }
+  ],
+  "web.admin.common.libraryEditor.type.audiobooks": [
+    {
+      "type": 0,
+      "value": "Audiolibros"
+    }
+  ],
+  "web.admin.common.libraryEditor.type.ebooks": [
+    {
+      "type": 0,
+      "value": "Libros electrónicos"
+    }
+  ],
+  "web.admin.common.libraryEditor.type.manga": [
+    {
+      "type": 0,
+      "value": "Manga"
+    }
+  ],
+  "web.admin.common.libraryEditor.type.mixed": [
+    {
+      "type": 0,
+      "value": "Mixta"
+    }
+  ],
+  "web.admin.common.libraryEditor.type.movies": [
+    {
+      "type": 0,
+      "value": "Películas"
+    }
+  ],
+  "web.admin.common.libraryEditor.type.podcasts": [
+    {
+      "type": 0,
+      "value": "Pódcasts"
+    }
+  ],
+  "web.admin.common.libraryEditor.type.series": [
+    {
+      "type": 0,
+      "value": "Series"
+    }
+  ],
+  "web.admin.common.scans.entireLibrary": [
+    {
+      "type": 0,
+      "value": "Biblioteca completa"
+    }
+  ],
+  "web.admin.common.scans.mode.file": [
+    {
+      "type": 0,
+      "value": "Escaneo de un solo archivo"
+    }
+  ],
+  "web.admin.common.scans.mode.library": [
+    {
+      "type": 0,
+      "value": "Escaneo completo de la biblioteca"
+    }
+  ],
+  "web.admin.common.scans.mode.subtree": [
+    {
+      "type": 0,
+      "value": "Escaneo de subárbol"
+    }
+  ],
+  "web.admin.common.scans.processingFiles": [
+    {
+      "type": 0,
+      "value": "Procesando archivos"
+    }
+  ],
+  "web.admin.common.scans.progress": [
+    {
+      "type": 1,
+      "value": "message"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 1,
+      "value": "processed"
+    },
+    {
+      "type": 0,
+      "value": " / "
+    },
+    {
+      "type": 1,
+      "value": "total"
+    },
+    {
+      "type": 0,
+      "value": " ("
+    },
+    {
+      "type": 1,
+      "value": "percent"
+    },
+    {
+      "type": 0,
+      "value": "%)"
+    }
+  ],
+  "web.admin.common.scans.started": [
+    {
+      "type": 0,
+      "value": "Iniciado"
+    }
+  ],
+  "web.admin.common.scans.startedDaysAgo": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Iniciado hace "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " d"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Iniciado hace "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " d"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Iniciado hace "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " d"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.scans.startedHoursAgo": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Iniciado hace "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " h"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Iniciado hace "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " h"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Iniciado hace "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " h"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.scans.startedJustNow": [
+    {
+      "type": 0,
+      "value": "Iniciado hace un momento"
+    }
+  ],
+  "web.admin.common.scans.startedMinutesAgo": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Iniciado hace "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " min"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Iniciado hace "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " min"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Iniciado hace "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " min"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.scans.trigger.autoscan": [
+    {
+      "type": 0,
+      "value": "Autoscan"
+    }
+  ],
+  "web.admin.common.scans.trigger.created": [
+    {
+      "type": 0,
+      "value": "Creación"
+    }
+  ],
+  "web.admin.common.scans.trigger.fileChange": [
+    {
+      "type": 0,
+      "value": "Cambio de archivo"
+    }
+  ],
+  "web.admin.common.scans.trigger.manual": [
+    {
+      "type": 0,
+      "value": "Manual"
+    }
+  ],
+  "web.admin.common.scans.trigger.scheduled": [
+    {
+      "type": 0,
+      "value": "Programado"
+    }
+  ],
+  "web.admin.common.scans.trigger.updated": [
+    {
+      "type": 0,
+      "value": "Actualización"
     }
   ],
   "web.admin.common.serverActivity.connecting": [
@@ -3215,6 +5499,282 @@
     {
       "type": 0,
       "value": "en ejecución"
+    }
+  ],
+  "web.admin.common.trickplay.badge.awaitingSidecarCount": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " archivo pendiente de sidecar"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " de archivos pendientes de sidecar"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " archivos pendientes de sidecar"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.trickplay.badge.detail": [
+    {
+      "type": 0,
+      "value": "Vistas previas de avance: "
+    },
+    {
+      "type": 1,
+      "value": "details"
+    }
+  ],
+  "web.admin.common.trickplay.badge.failedCount": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " fallido"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " fallidos"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " fallidos"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.trickplay.badge.percent": [
+    {
+      "type": 0,
+      "value": "Vistas previas "
+    },
+    {
+      "type": 1,
+      "value": "percent"
+    },
+    {
+      "type": 0,
+      "value": "%"
+    }
+  ],
+  "web.admin.common.trickplay.badge.ready": [
+    {
+      "type": 0,
+      "value": "Vistas previas listas"
+    }
+  ],
+  "web.admin.common.trickplay.badge.readyCount": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " listo"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " listos"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " listos"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.trickplay.badge.runningCount": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " en curso"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " en curso"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " en curso"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.trickplay.badge.sidecarsOnly": [
+    {
+      "type": 0,
+      "value": "solo archivos sidecar"
+    }
+  ],
+  "web.admin.common.trickplay.badge.srDetail": [
+    {
+      "type": 0,
+      "value": ". "
+    },
+    {
+      "type": 1,
+      "value": "detail"
+    }
+  ],
+  "web.admin.common.trickplay.badge.waitingCount": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " en espera"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " en espera"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " en espera"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
     }
   ],
   "web.admin.dashboard.chart.columnReading": [
@@ -10281,6 +12841,2271 @@
       "value": "No compatible con el gestor"
     }
   ],
+  "web.admin.libraries.activeWork.cancelRefresh": [
+    {
+      "type": 0,
+      "value": "Cancelar actualización de metadatos"
+    }
+  ],
+  "web.admin.libraries.activeWork.cancelScans": [
+    {
+      "type": 0,
+      "value": "Cancelar análisis de la biblioteca"
+    }
+  ],
+  "web.admin.libraries.activeWork.metadata": [
+    {
+      "type": 0,
+      "value": "Metadatos"
+    }
+  ],
+  "web.admin.libraries.activeWork.refreshQueued": [
+    {
+      "type": 0,
+      "value": "Actualización de metadatos en cola"
+    }
+  ],
+  "web.admin.libraries.activeWork.scan": [
+    {
+      "type": 0,
+      "value": "Análisis"
+    }
+  ],
+  "web.admin.libraries.activeWork.showAll": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Mostrar "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Mostrar los "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Mostrar los "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.activity.emptyDescription": [
+    {
+      "type": 0,
+      "value": "Los análisis y las actualizaciones de metadatos aparecen aquí mientras se ejecutan."
+    }
+  ],
+  "web.admin.libraries.activity.emptyTitle": [
+    {
+      "type": 0,
+      "value": "No hay análisis ni actualizaciones activos"
+    }
+  ],
+  "web.admin.libraries.activity.filterAll": [
+    {
+      "type": 0,
+      "value": "Todas ("
+    },
+    {
+      "type": 1,
+      "value": "count"
+    },
+    {
+      "type": 0,
+      "value": ")"
+    }
+  ],
+  "web.admin.libraries.activity.hideQueue": [
+    {
+      "type": 0,
+      "value": "Ocultar cola"
+    }
+  ],
+  "web.admin.libraries.activity.moreLibraries": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "+ "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " biblioteca más"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "+ "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " de bibliotecas más"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "+ "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " bibliotecas más"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.activity.refreshSectionTitle": [
+    {
+      "type": 0,
+      "value": "Actualizaciones de metadatos"
+    }
+  ],
+  "web.admin.libraries.activity.refreshingMetadata": [
+    {
+      "type": 0,
+      "value": "Actualizando metadatos"
+    }
+  ],
+  "web.admin.libraries.activity.viewQueue": [
+    {
+      "type": 0,
+      "value": "Ver cola"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.confidence.high": [
+    {
+      "type": 0,
+      "value": "Alta"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.confidence.low": [
+    {
+      "type": 0,
+      "value": "Baja"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.confidence.medium": [
+    {
+      "type": 0,
+      "value": "Media"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.description": [
+    {
+      "type": 0,
+      "value": "Raíces del escáner que siguen visibles, pero no entran en la asignación automática de metadatos."
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.empty": [
+    {
+      "type": 0,
+      "value": "Esta biblioteca no tiene raíces ambiguas."
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.evidence.ancestorPromotions": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " promoción de carpeta superior"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " de promociones de carpeta superior"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " promociones de carpeta superior"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.evidence.folderIds": [
+    {
+      "type": 0,
+      "value": "ID en la carpeta"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.evidence.movieFiles": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " archivo con forma de película"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " de archivos con forma de película"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " archivos con forma de película"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.evidence.noFolderIds": [
+    {
+      "type": 0,
+      "value": "sin ID en la carpeta"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.evidence.seasonFiles": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " archivo con estructura de temporada"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " de archivos con estructura de temporada"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " archivos con estructura de temporada"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.evidence.wrapperCollapses": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " carpeta contenedora contraída"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " de carpetas contenedoras contraídas"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " carpetas contenedoras contraídas"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.filterPlaceholder": [
+    {
+      "type": 0,
+      "value": "Filtrar por ruta, título o archivo de muestra..."
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.loadFailed": [
+    {
+      "type": 0,
+      "value": "No se pudieron cargar las raíces ambiguas de esta biblioteca."
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.loading": [
+    {
+      "type": 0,
+      "value": "Cargando las raíces ambiguas de esta biblioteca."
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.noMatches": [
+    {
+      "type": 0,
+      "value": "Ninguna raíz ambigua coincide con tu filtro."
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.override": [
+    {
+      "type": 0,
+      "value": "Forzar"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.resolve": [
+    {
+      "type": 0,
+      "value": "Resolver"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.resolveTitle": [
+    {
+      "type": 0,
+      "value": "Abre el elemento asignado y usa su acción Separar versiones para separar los archivos combinados por error"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.selectLibrary": [
+    {
+      "type": 0,
+      "value": "Seleccionar biblioteca"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.showing": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Mostrando "
+            },
+            {
+              "type": 1,
+              "value": "shown"
+            },
+            {
+              "type": 0,
+              "value": " de "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " raíz ambigua"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Mostrando "
+            },
+            {
+              "type": 1,
+              "value": "shown"
+            },
+            {
+              "type": 0,
+              "value": " de "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " de raíces ambiguas"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Mostrando "
+            },
+            {
+              "type": 1,
+              "value": "shown"
+            },
+            {
+              "type": 0,
+              "value": " de "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " raíces ambiguas"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.title": [
+    {
+      "type": 0,
+      "value": "Raíces ambiguas"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.unknownType": [
+    {
+      "type": 0,
+      "value": "desconocido"
+    }
+  ],
+  "web.admin.libraries.column.actions": [
+    {
+      "type": 0,
+      "value": "Acciones"
+    }
+  ],
+  "web.admin.libraries.column.confidence": [
+    {
+      "type": 0,
+      "value": "Confianza"
+    }
+  ],
+  "web.admin.libraries.column.files": [
+    {
+      "type": 0,
+      "value": "Archivos"
+    }
+  ],
+  "web.admin.libraries.column.firstSeen": [
+    {
+      "type": 0,
+      "value": "Visto por primera vez"
+    }
+  ],
+  "web.admin.libraries.column.item": [
+    {
+      "type": 0,
+      "value": "Elemento"
+    }
+  ],
+  "web.admin.libraries.column.lastScanned": [
+    {
+      "type": 0,
+      "value": "Último análisis"
+    }
+  ],
+  "web.admin.libraries.column.lastSeen": [
+    {
+      "type": 0,
+      "value": "Visto por última vez"
+    }
+  ],
+  "web.admin.libraries.column.library": [
+    {
+      "type": 0,
+      "value": "Biblioteca"
+    }
+  ],
+  "web.admin.libraries.column.name": [
+    {
+      "type": 0,
+      "value": "Nombre"
+    }
+  ],
+  "web.admin.libraries.column.paths": [
+    {
+      "type": 0,
+      "value": "Rutas"
+    }
+  ],
+  "web.admin.libraries.column.provider": [
+    {
+      "type": 0,
+      "value": "Proveedor"
+    }
+  ],
+  "web.admin.libraries.column.providerId": [
+    {
+      "type": 0,
+      "value": "ID del proveedor"
+    }
+  ],
+  "web.admin.libraries.column.reason": [
+    {
+      "type": 0,
+      "value": "Motivo"
+    }
+  ],
+  "web.admin.libraries.column.root": [
+    {
+      "type": 0,
+      "value": "Raíz"
+    }
+  ],
+  "web.admin.libraries.column.status": [
+    {
+      "type": 0,
+      "value": "Estado"
+    }
+  ],
+  "web.admin.libraries.column.title": [
+    {
+      "type": 0,
+      "value": "Título"
+    }
+  ],
+  "web.admin.libraries.column.type": [
+    {
+      "type": 0,
+      "value": "Tipo"
+    }
+  ],
+  "web.admin.libraries.column.year": [
+    {
+      "type": 0,
+      "value": "Año"
+    }
+  ],
+  "web.admin.libraries.deleteDialog.confirm": [
+    {
+      "type": 0,
+      "value": "Eliminar"
+    }
+  ],
+  "web.admin.libraries.deleteDialog.description": [
+    {
+      "type": 0,
+      "value": "¿Eliminar la biblioteca “"
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "”? Esta acción no se puede deshacer."
+    }
+  ],
+  "web.admin.libraries.deleteDialog.title": [
+    {
+      "type": 0,
+      "value": "Eliminar biblioteca"
+    }
+  ],
+  "web.admin.libraries.emptyRootDialog.confirm": [
+    {
+      "type": 0,
+      "value": "Confirmar"
+    }
+  ],
+  "web.admin.libraries.emptyRootDialog.description": [
+    {
+      "type": 0,
+      "value": "En el próximo análisis de “"
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "”, ¿quitar los elementos de las raíces accesibles que siguen vacías? Las raíces inaccesibles seguirán protegidas."
+    }
+  ],
+  "web.admin.libraries.emptyRootDialog.title": [
+    {
+      "type": 0,
+      "value": "Confirmar limpieza de raíces vacías"
+    }
+  ],
+  "web.admin.libraries.health.inspect": [
+    {
+      "type": 0,
+      "value": "Inspeccionar"
+    }
+  ],
+  "web.admin.libraries.health.matcherEmpty": [
+    {
+      "type": 0,
+      "value": "No hay elementos esperando en la cola del asociador de metadatos."
+    }
+  ],
+  "web.admin.libraries.health.skippedEmpty": [
+    {
+      "type": 0,
+      "value": "No hay raíces omitidas registradas."
+    }
+  ],
+  "web.admin.libraries.health.staleEmpty": [
+    {
+      "type": 0,
+      "value": "No hay ID externos obsoletos registrados."
+    }
+  ],
+  "web.admin.libraries.list.confirmCleanupTitle": [
+    {
+      "type": 0,
+      "value": "Confirmar limpieza de raíces ausentes o vacías"
+    }
+  ],
+  "web.admin.libraries.list.delete": [
+    {
+      "type": 0,
+      "value": "Eliminar "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    }
+  ],
+  "web.admin.libraries.list.disabled": [
+    {
+      "type": 0,
+      "value": "Desactivada"
+    }
+  ],
+  "web.admin.libraries.list.dragToReorder": [
+    {
+      "type": 0,
+      "value": "Arrastrar para reordenar"
+    }
+  ],
+  "web.admin.libraries.list.edit": [
+    {
+      "type": 0,
+      "value": "Editar "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    }
+  ],
+  "web.admin.libraries.list.editAction": [
+    {
+      "type": 0,
+      "value": "Editar"
+    }
+  ],
+  "web.admin.libraries.list.empty": [
+    {
+      "type": 0,
+      "value": "Aún no hay bibliotecas configuradas."
+    }
+  ],
+  "web.admin.libraries.list.emptyRootGuarded": [
+    {
+      "type": 0,
+      "value": "Raíz vacía protegida"
+    }
+  ],
+  "web.admin.libraries.list.enabled": [
+    {
+      "type": 0,
+      "value": "Activada"
+    }
+  ],
+  "web.admin.libraries.list.folderCount": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " carpeta"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " de carpetas"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " carpetas"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.list.hidePaths": [
+    {
+      "type": 0,
+      "value": "Ocultar rutas"
+    }
+  ],
+  "web.admin.libraries.list.idle": [
+    {
+      "type": 0,
+      "value": "Inactiva"
+    }
+  ],
+  "web.admin.libraries.list.moreActions": [
+    {
+      "type": 0,
+      "value": "Más acciones para "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    }
+  ],
+  "web.admin.libraries.list.moveDown": [
+    {
+      "type": 0,
+      "value": "Bajar"
+    }
+  ],
+  "web.admin.libraries.list.moveUp": [
+    {
+      "type": 0,
+      "value": "Subir"
+    }
+  ],
+  "web.admin.libraries.list.neverScanned": [
+    {
+      "type": 0,
+      "value": "Nunca"
+    }
+  ],
+  "web.admin.libraries.list.partialScan": [
+    {
+      "type": 0,
+      "value": "Análisis parcial"
+    }
+  ],
+  "web.admin.libraries.list.refreshMetadataDescription": [
+    {
+      "type": 0,
+      "value": "Completar los metadatos que faltan o reemplazarlos todos"
+    }
+  ],
+  "web.admin.libraries.list.rescanMetadata": [
+    {
+      "type": 0,
+      "value": "Volver a analizar metadatos"
+    }
+  ],
+  "web.admin.libraries.list.rootUnreachable": [
+    {
+      "type": 0,
+      "value": "Raíz inaccesible"
+    }
+  ],
+  "web.admin.libraries.list.scanAction": [
+    {
+      "type": 0,
+      "value": "Analizar"
+    }
+  ],
+  "web.admin.libraries.list.scanLibrary": [
+    {
+      "type": 0,
+      "value": "Analizar biblioteca"
+    }
+  ],
+  "web.admin.libraries.list.showPaths": [
+    {
+      "type": 0,
+      "value": "Mostrar rutas"
+    }
+  ],
+  "web.admin.libraries.list.stopAction": [
+    {
+      "type": 0,
+      "value": "Detener"
+    }
+  ],
+  "web.admin.libraries.list.stopRefresh": [
+    {
+      "type": 0,
+      "value": "Detener actualización de metadatos"
+    }
+  ],
+  "web.admin.libraries.list.stopScans": [
+    {
+      "type": 0,
+      "value": "Detener análisis de la biblioteca"
+    }
+  ],
+  "web.admin.libraries.list.verifyMounts": [
+    {
+      "type": 0,
+      "value": "Verificar montajes"
+    }
+  ],
+  "web.admin.libraries.list.verifyMountsDescription": [
+    {
+      "type": 0,
+      "value": "Comprobar que todas las carpetas de la biblioteca sean accesibles"
+    }
+  ],
+  "web.admin.libraries.list.viewScansFor": [
+    {
+      "type": 0,
+      "value": "Ver los análisis activos de "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    }
+  ],
+  "web.admin.libraries.list.warningAt": [
+    {
+      "type": 0,
+      "value": "Advertencia: "
+    },
+    {
+      "type": 1,
+      "value": "time"
+    }
+  ],
+  "web.admin.libraries.loadMore": [
+    {
+      "type": 0,
+      "value": "Cargar más"
+    }
+  ],
+  "web.admin.libraries.loadingMore": [
+    {
+      "type": 0,
+      "value": "Cargando…"
+    }
+  ],
+  "web.admin.libraries.match": [
+    {
+      "type": 0,
+      "value": "Asignar"
+    }
+  ],
+  "web.admin.libraries.mountCheck.failure": [
+    {
+      "type": 1,
+      "value": "summary"
+    },
+    {
+      "type": 0,
+      "value": ": "
+    },
+    {
+      "type": 1,
+      "value": "path"
+    }
+  ],
+  "web.admin.libraries.mountCheck.failureWithError": [
+    {
+      "type": 1,
+      "value": "summary"
+    },
+    {
+      "type": 0,
+      "value": ": "
+    },
+    {
+      "type": 1,
+      "value": "path"
+    },
+    {
+      "type": 0,
+      "value": " ("
+    },
+    {
+      "type": 1,
+      "value": "error"
+    },
+    {
+      "type": 0,
+      "value": ")"
+    }
+  ],
+  "web.admin.libraries.page.addLibrary": [
+    {
+      "type": 0,
+      "value": "Añadir biblioteca"
+    }
+  ],
+  "web.admin.libraries.page.catalogMaintenance": [
+    {
+      "type": 0,
+      "value": "Mantenimiento del catálogo"
+    }
+  ],
+  "web.admin.libraries.page.loadOlderRefreshJobs": [
+    {
+      "type": 0,
+      "value": "Cargar trabajos de actualización anteriores"
+    }
+  ],
+  "web.admin.libraries.page.loading": [
+    {
+      "type": 0,
+      "value": "Cargando bibliotecas..."
+    }
+  ],
+  "web.admin.libraries.page.scanAll": [
+    {
+      "type": 0,
+      "value": "Analizar todas las bibliotecas"
+    }
+  ],
+  "web.admin.libraries.page.subtitle": [
+    {
+      "type": 0,
+      "value": "Administra las carpetas multimedia, supervisa los análisis y resuelve los problemas de asignación."
+    }
+  ],
+  "web.admin.libraries.page.title": [
+    {
+      "type": 0,
+      "value": "Bibliotecas"
+    }
+  ],
+  "web.admin.libraries.pagination.first": [
+    {
+      "type": 0,
+      "value": "Primera página"
+    }
+  ],
+  "web.admin.libraries.pagination.last": [
+    {
+      "type": 0,
+      "value": "Última página"
+    }
+  ],
+  "web.admin.libraries.pagination.next": [
+    {
+      "type": 0,
+      "value": "Página siguiente"
+    }
+  ],
+  "web.admin.libraries.pagination.previous": [
+    {
+      "type": 0,
+      "value": "Página anterior"
+    }
+  ],
+  "web.admin.libraries.pagination.range": [
+    {
+      "type": 1,
+      "value": "start"
+    },
+    {
+      "type": 0,
+      "value": "–"
+    },
+    {
+      "type": 1,
+      "value": "end"
+    },
+    {
+      "type": 0,
+      "value": " de "
+    },
+    {
+      "type": 1,
+      "value": "total"
+    }
+  ],
+  "web.admin.libraries.rootOverride.auto": [
+    {
+      "type": 0,
+      "value": "Automático"
+    }
+  ],
+  "web.admin.libraries.rootOverride.description": [
+    {
+      "type": 0,
+      "value": "Fuerza la identidad inferida de "
+    },
+    {
+      "type": 8,
+      "value": "code",
+      "children": [
+        {
+          "type": 1,
+          "value": "path"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "web.admin.libraries.rootOverride.imdbId": [
+    {
+      "type": 0,
+      "value": "ID de IMDb"
+    }
+  ],
+  "web.admin.libraries.rootOverride.movie": [
+    {
+      "type": 0,
+      "value": "Película"
+    }
+  ],
+  "web.admin.libraries.rootOverride.note": [
+    {
+      "type": 0,
+      "value": "Nota"
+    }
+  ],
+  "web.admin.libraries.rootOverride.notePlaceholder": [
+    {
+      "type": 0,
+      "value": "Por qué existe esta regla forzada"
+    }
+  ],
+  "web.admin.libraries.rootOverride.remove": [
+    {
+      "type": 0,
+      "value": "Quitar regla forzada"
+    }
+  ],
+  "web.admin.libraries.rootOverride.save": [
+    {
+      "type": 0,
+      "value": "Guardar regla forzada"
+    }
+  ],
+  "web.admin.libraries.rootOverride.series": [
+    {
+      "type": 0,
+      "value": "Serie"
+    }
+  ],
+  "web.admin.libraries.rootOverride.title": [
+    {
+      "type": 0,
+      "value": "Forzar raíz"
+    }
+  ],
+  "web.admin.libraries.rootOverride.titleLabel": [
+    {
+      "type": 0,
+      "value": "Título"
+    }
+  ],
+  "web.admin.libraries.rootOverride.titlePlaceholder": [
+    {
+      "type": 0,
+      "value": "Título forzado"
+    }
+  ],
+  "web.admin.libraries.rootOverride.tmdbId": [
+    {
+      "type": 0,
+      "value": "ID de TMDB"
+    }
+  ],
+  "web.admin.libraries.rootOverride.tvdbId": [
+    {
+      "type": 0,
+      "value": "ID de TVDB"
+    }
+  ],
+  "web.admin.libraries.rootOverride.type": [
+    {
+      "type": 0,
+      "value": "Tipo"
+    }
+  ],
+  "web.admin.libraries.rootOverride.year": [
+    {
+      "type": 0,
+      "value": "Año"
+    }
+  ],
+  "web.admin.libraries.scanQueue.libraryFallback": [
+    {
+      "type": 0,
+      "value": "Biblioteca n.º "
+    },
+    {
+      "type": 1,
+      "value": "id"
+    }
+  ],
+  "web.admin.libraries.scanQueue.more": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "+ "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " más"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "+ "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " más"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "+ "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " más"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.scanQueue.moreQueued": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "+ "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " más en cola"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "+ "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " más en cola"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "+ "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " más en cola"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.scanQueue.showLess": [
+    {
+      "type": 0,
+      "value": "Mostrar menos"
+    }
+  ],
+  "web.admin.libraries.scanQueue.title": [
+    {
+      "type": 0,
+      "value": "Cola de escaneo"
+    }
+  ],
+  "web.admin.libraries.scanQueue.trigger": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " escaneo"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " de escaneos"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " escaneos"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.scanQueue.waiting": [
+    {
+      "type": 0,
+      "value": "Esperando capacidad"
+    }
+  ],
+  "web.admin.libraries.scans.queued": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " en cola"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " en cola"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " en cola"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.scans.running": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " en curso"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " en curso"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " en curso"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.skippedRoots.description": [
+    {
+      "type": 0,
+      "value": "Raíces sin ID de proveedor en el nombre de la carpeta o, en el caso de las películas, en el nombre de un archivo."
+    }
+  ],
+  "web.admin.libraries.skippedRoots.filesAffected": [
+    {
+      "type": 0,
+      "value": "Archivos afectados"
+    }
+  ],
+  "web.admin.libraries.skippedRoots.filterPlaceholder": [
+    {
+      "type": 0,
+      "value": "Filtrar por ruta, biblioteca o motivo..."
+    }
+  ],
+  "web.admin.libraries.skippedRoots.loading": [
+    {
+      "type": 0,
+      "value": "Cargando..."
+    }
+  ],
+  "web.admin.libraries.skippedRoots.rootPath": [
+    {
+      "type": 0,
+      "value": "Ruta raíz"
+    }
+  ],
+  "web.admin.libraries.skippedRoots.sampleFile": [
+    {
+      "type": 0,
+      "value": "Archivo de ejemplo"
+    }
+  ],
+  "web.admin.libraries.skippedRoots.title": [
+    {
+      "type": 0,
+      "value": "Solución de problemas"
+    }
+  ],
+  "web.admin.libraries.staleIds.description": [
+    {
+      "type": 0,
+      "value": "Los ID de proveedor ya no se resuelven; la actualización de metadatos fallará hasta que se vuelvan a asociar. Los vistos más recientemente aparecen primero."
+    }
+  ],
+  "web.admin.libraries.staleIds.filterPlaceholder": [
+    {
+      "type": 0,
+      "value": "Filtrar por título, proveedor o ID..."
+    }
+  ],
+  "web.admin.libraries.staleIds.showing": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Mostrando "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " ID obsoleto"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Mostrando "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " de ID obsoletos"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Mostrando "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " ID obsoletos"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.staleIds.tableLabel": [
+    {
+      "type": 0,
+      "value": "ID externos obsoletos"
+    }
+  ],
+  "web.admin.libraries.staleIds.title": [
+    {
+      "type": 0,
+      "value": "ID externos obsoletos"
+    }
+  ],
+  "web.admin.libraries.tabs.activeCount": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " en curso"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " en curso"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " en curso"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.tabs.activity": [
+    {
+      "type": 0,
+      "value": "Actividad de análisis"
+    }
+  ],
+  "web.admin.libraries.tabs.health": [
+    {
+      "type": 0,
+      "value": "Estado del catálogo"
+    }
+  ],
+  "web.admin.libraries.tabs.libraries": [
+    {
+      "type": 0,
+      "value": "Bibliotecas"
+    }
+  ],
+  "web.admin.libraries.toast.cancelJobFailed": [
+    {
+      "type": 0,
+      "value": "No se pudo cancelar el trabajo"
+    }
+  ],
+  "web.admin.libraries.toast.cancellationRequested": [
+    {
+      "type": 0,
+      "value": "Cancelación solicitada"
+    }
+  ],
+  "web.admin.libraries.toast.cleanupConfirmFailed": [
+    {
+      "type": 0,
+      "value": "No se pudo confirmar la limpieza"
+    }
+  ],
+  "web.admin.libraries.toast.cleanupConfirmed": [
+    {
+      "type": 0,
+      "value": "Eliminación confirmada para el próximo escaneo con raíz vacía"
+    }
+  ],
+  "web.admin.libraries.toast.deleteFailed": [
+    {
+      "type": 0,
+      "value": "No se pudo eliminar"
+    }
+  ],
+  "web.admin.libraries.toast.deletionStarted": [
+    {
+      "type": 0,
+      "value": "Se inició la eliminación de la biblioteca"
+    }
+  ],
+  "web.admin.libraries.toast.exportLinkSaved": [
+    {
+      "type": 0,
+      "value": "Enlace de descarga de siete días guardado"
+    }
+  ],
+  "web.admin.libraries.toast.exportPublishFailed": [
+    {
+      "type": 0,
+      "value": "No se pudo publicar la exportación del catálogo"
+    }
+  ],
+  "web.admin.libraries.toast.exportQueueFailed": [
+    {
+      "type": 0,
+      "value": "No se pudo poner en cola la exportación del catálogo"
+    }
+  ],
+  "web.admin.libraries.toast.exportQueued": [
+    {
+      "type": 0,
+      "value": "Exportación del catálogo en cola"
+    }
+  ],
+  "web.admin.libraries.toast.fullRefreshQueued": [
+    {
+      "type": 0,
+      "value": "Actualización completa de metadatos en cola"
+    }
+  ],
+  "web.admin.libraries.toast.ignoreFailed": [
+    {
+      "type": 0,
+      "value": "No se pudo ignorar el elemento"
+    }
+  ],
+  "web.admin.libraries.toast.ignored": [
+    {
+      "type": 0,
+      "value": "Se ignoró "
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
+  "web.admin.libraries.toast.ignoredDescription": [
+    {
+      "type": 0,
+      "value": "Silo no volverá a intentar asociarlo. Puedes restaurarlo desde la vista Ignorados."
+    }
+  ],
+  "web.admin.libraries.toast.importFailed": [
+    {
+      "type": 0,
+      "value": "No se pudo importar la semilla del catálogo"
+    }
+  ],
+  "web.admin.libraries.toast.importQueued": [
+    {
+      "type": 0,
+      "value": "Importación del catálogo en cola"
+    }
+  ],
+  "web.admin.libraries.toast.imported": [
+    {
+      "type": 0,
+      "value": "Catálogo importado: "
+    },
+    {
+      "type": 1,
+      "value": "items"
+    },
+    {
+      "type": 0,
+      "value": ", "
+    },
+    {
+      "type": 1,
+      "value": "files"
+    }
+  ],
+  "web.admin.libraries.toast.importedFiles": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " archivo"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " de archivos"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " archivos"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.toast.importedItems": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " elemento"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " de elementos"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " elementos"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.toast.libraryCreated": [
+    {
+      "type": 0,
+      "value": "Biblioteca creada"
+    }
+  ],
+  "web.admin.libraries.toast.libraryUpdated": [
+    {
+      "type": 0,
+      "value": "Biblioteca actualizada"
+    }
+  ],
+  "web.admin.libraries.toast.matcherBacklogFailed": [
+    {
+      "type": 0,
+      "value": "No se pudo reconstruir el trabajo pendiente del asociador de metadatos"
+    }
+  ],
+  "web.admin.libraries.toast.matcherBacklogQueued": [
+    {
+      "type": 0,
+      "value": "Se volvió a poner en cola el trabajo pendiente del asociador de metadatos"
+    }
+  ],
+  "web.admin.libraries.toast.mountCheckFailed": [
+    {
+      "type": 0,
+      "value": "Falló la comprobación del montaje"
+    }
+  ],
+  "web.admin.libraries.toast.mountCheckPassed": [
+    {
+      "type": 0,
+      "value": "Comprobación del montaje superada"
+    }
+  ],
+  "web.admin.libraries.toast.mountCheckUnreachable": [
+    {
+      "type": 0,
+      "value": "La comprobación del montaje encontró raíces inaccesibles"
+    }
+  ],
+  "web.admin.libraries.toast.posterRemoveFailed": [
+    {
+      "type": 0,
+      "value": "No se pudo quitar el póster"
+    }
+  ],
+  "web.admin.libraries.toast.posterRemoved": [
+    {
+      "type": 0,
+      "value": "Póster de la biblioteca quitado"
+    }
+  ],
+  "web.admin.libraries.toast.posterUpdated": [
+    {
+      "type": 0,
+      "value": "Póster de la biblioteca actualizado"
+    }
+  ],
+  "web.admin.libraries.toast.posterUploadFailed": [
+    {
+      "type": 0,
+      "value": "No se pudo subir el póster"
+    }
+  ],
+  "web.admin.libraries.toast.providerChainFailed": [
+    {
+      "type": 0,
+      "value": "No se pudo actualizar la cadena de proveedores"
+    }
+  ],
+  "web.admin.libraries.toast.providerChainUpdated": [
+    {
+      "type": 0,
+      "value": "Cadena de proveedores actualizada"
+    }
+  ],
+  "web.admin.libraries.toast.refreshFailed": [
+    {
+      "type": 0,
+      "value": "Falló la actualización"
+    }
+  ],
+  "web.admin.libraries.toast.refreshQueued": [
+    {
+      "type": 0,
+      "value": "Actualización de metadatos en cola"
+    }
+  ],
+  "web.admin.libraries.toast.reorderFailed": [
+    {
+      "type": 0,
+      "value": "No se pudieron reordenar las bibliotecas"
+    }
+  ],
+  "web.admin.libraries.toast.restoreFailed": [
+    {
+      "type": 0,
+      "value": "No se pudo restaurar el elemento"
+    }
+  ],
+  "web.admin.libraries.toast.restored": [
+    {
+      "type": 0,
+      "value": "Se restauró "
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
+  "web.admin.libraries.toast.restoredDescription": [
+    {
+      "type": 0,
+      "value": "Volvió a la lista de elementos sin asociar y Silo intentará asociarlo de nuevo."
+    }
+  ],
+  "web.admin.libraries.toast.rootOverrideRemoveFailed": [
+    {
+      "type": 0,
+      "value": "No se pudo quitar la anulación de la raíz"
+    }
+  ],
+  "web.admin.libraries.toast.rootOverrideRemoved": [
+    {
+      "type": 0,
+      "value": "Anulación de la raíz quitada"
+    }
+  ],
+  "web.admin.libraries.toast.rootOverrideSaveFailed": [
+    {
+      "type": 0,
+      "value": "No se pudo guardar la anulación de la raíz"
+    }
+  ],
+  "web.admin.libraries.toast.rootOverrideSaved": [
+    {
+      "type": 0,
+      "value": "Anulación de la raíz guardada"
+    }
+  ],
+  "web.admin.libraries.toast.saveFailed": [
+    {
+      "type": 0,
+      "value": "No se pudo guardar"
+    }
+  ],
+  "web.admin.libraries.toast.scanAllStarted": [
+    {
+      "type": 0,
+      "value": "Se inició el escaneo completo de ingesta de todas las bibliotecas"
+    }
+  ],
+  "web.admin.libraries.toast.scanFailed": [
+    {
+      "type": 0,
+      "value": "Falló el escaneo"
+    }
+  ],
+  "web.admin.libraries.toast.undo": [
+    {
+      "type": 0,
+      "value": "Deshacer"
+    }
+  ],
+  "web.admin.libraries.toast.undoFailed": [
+    {
+      "type": 0,
+      "value": "No se pudo deshacer"
+    }
+  ],
+  "web.admin.libraries.unmatched.description": [
+    {
+      "type": 0,
+      "value": "Elementos que no se pudieron asociar con ningún proveedor de metadatos."
+    }
+  ],
+  "web.admin.libraries.unmatched.emptyAwaiting": [
+    {
+      "type": 0,
+      "value": "No hay elementos pendientes de asociar."
+    }
+  ],
+  "web.admin.libraries.unmatched.emptyAwaitingSearch": [
+    {
+      "type": 0,
+      "value": "Ningún elemento sin asociar coincide con tu búsqueda."
+    }
+  ],
+  "web.admin.libraries.unmatched.emptyIgnored": [
+    {
+      "type": 0,
+      "value": "No hay elementos ignorados."
+    }
+  ],
+  "web.admin.libraries.unmatched.emptyIgnoredSearch": [
+    {
+      "type": 0,
+      "value": "Ningún elemento ignorado coincide con tu búsqueda."
+    }
+  ],
+  "web.admin.libraries.unmatched.ignore": [
+    {
+      "type": 0,
+      "value": "Ignorar"
+    }
+  ],
+  "web.admin.libraries.unmatched.ignoreLabel": [
+    {
+      "type": 0,
+      "value": "Ignorar "
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
+  "web.admin.libraries.unmatched.ignoreTitle": [
+    {
+      "type": 0,
+      "value": "Marca este elemento como no asociado intencionadamente: Silo dejará de intentar asociarlo y lo moverá a la vista Ignorados"
+    }
+  ],
+  "web.admin.libraries.unmatched.restore": [
+    {
+      "type": 0,
+      "value": "Restaurar"
+    }
+  ],
+  "web.admin.libraries.unmatched.restoreLabel": [
+    {
+      "type": 0,
+      "value": "Restaurar "
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
+  "web.admin.libraries.unmatched.restoreTitle": [
+    {
+      "type": 0,
+      "value": "Devuelve este elemento a la lista de elementos sin asociar para que Silo vuelva a intentar asociarlo"
+    }
+  ],
+  "web.admin.libraries.unmatched.searchAwaiting": [
+    {
+      "type": 0,
+      "value": "Buscar todos los elementos sin asociar por título, biblioteca o tipo..."
+    }
+  ],
+  "web.admin.libraries.unmatched.searchIgnored": [
+    {
+      "type": 0,
+      "value": "Buscar elementos ignorados por título, biblioteca o tipo..."
+    }
+  ],
+  "web.admin.libraries.unmatched.status.ambiguous": [
+    {
+      "type": 0,
+      "value": "Ambiguo"
+    }
+  ],
+  "web.admin.libraries.unmatched.status.pending": [
+    {
+      "type": 0,
+      "value": "Pendiente"
+    }
+  ],
+  "web.admin.libraries.unmatched.status.unmatched": [
+    {
+      "type": 0,
+      "value": "Sin asignar"
+    }
+  ],
+  "web.admin.libraries.unmatched.title": [
+    {
+      "type": 0,
+      "value": "Elementos sin asociar"
+    }
+  ],
+  "web.admin.libraries.unmatched.viewAwaiting": [
+    {
+      "type": 0,
+      "value": "Pendientes de asociar"
+    }
+  ],
+  "web.admin.libraries.unmatched.viewIgnored": [
+    {
+      "type": 0,
+      "value": "Ignorados"
+    }
+  ],
+  "web.admin.libraries.unmatched.viewLabel": [
+    {
+      "type": 0,
+      "value": "Vista de elementos sin asociar"
+    }
+  ],
+  "web.admin.libraries.unmatched.year": [
+    {
+      "type": 0,
+      "value": "("
+    },
+    {
+      "type": 1,
+      "value": "year"
+    },
+    {
+      "type": 0,
+      "value": ")"
+    }
+  ],
+  "web.admin.libraries.warning.checkMount": [
+    {
+      "type": 0,
+      "value": "Comprobar montaje"
+    }
+  ],
+  "web.admin.libraries.warning.checkMountTitle": [
+    {
+      "type": 0,
+      "value": "Comprobar montaje"
+    }
+  ],
+  "web.admin.libraries.warning.confirmCleanup": [
+    {
+      "type": 0,
+      "value": "Confirmar limpieza"
+    }
+  ],
+  "web.admin.libraries.warning.deadRoot": [
+    {
+      "type": 0,
+      "value": "Una o más raíces de la biblioteca son inaccesibles o están montadas pero no devolvieron archivos. Sus archivos están ocultos, pero no se eliminará nada hasta que la raíz vuelva a estar disponible o se confirme la limpieza."
+    }
+  ],
+  "web.admin.libraries.warning.deadRootHint": [
+    {
+      "type": 0,
+      "value": "Ejecuta otro escaneo cuando vuelva el almacenamiento o usa Comprobar montaje para verificar la conectividad."
+    }
+  ],
+  "web.admin.libraries.warning.emptyRoot": [
+    {
+      "type": 0,
+      "value": "El escaneo encontró 0 archivos multimedia en esta biblioteca. La limpieza se pausó para evitar una eliminación accidental."
+    }
+  ],
+  "web.admin.libraries.warning.emptyRootHint": [
+    {
+      "type": 0,
+      "value": "Ejecuta otro escaneo cuando vuelva el almacenamiento o confirma la eliminación antes del próximo escaneo con raíz vacía."
+    }
+  ],
+  "web.admin.libraries.warning.partialScanHint": [
+    {
+      "type": 0,
+      "value": "No se pudieron leer algunas rutas. Ejecuta otro escaneo cuando el almacenamiento esté disponible."
+    }
+  ],
   "web.admin.requests.action.approve": [
     {
       "type": 0,
@@ -12245,6 +17070,12 @@
     {
       "type": 0,
       "value": "Problemas"
+    }
+  ],
+  "web.admin.shell.nav.page.libraries.label": [
+    {
+      "type": 0,
+      "value": "Bibliotecas"
     }
   ],
   "web.admin.shell.nav.page.requests.label": [
@@ -18722,6 +23553,36 @@
       "value": "Solicitud enviada"
     }
   ],
+  "web.common.scans.cancelFailed": [
+    {
+      "type": 0,
+      "value": "No se pudieron cancelar los escaneos"
+    }
+  ],
+  "web.common.scans.cancelRequested": [
+    {
+      "type": 0,
+      "value": "Se solicitó cancelar el escaneo"
+    }
+  ],
+  "web.common.scans.fullIngestStarted": [
+    {
+      "type": 0,
+      "value": "Se inició el escaneo completo de ingesta"
+    }
+  ],
+  "web.common.scans.scanFailed": [
+    {
+      "type": 0,
+      "value": "No se pudo escanear"
+    }
+  ],
+  "web.common.scans.selectAdminProfile": [
+    {
+      "type": 0,
+      "value": "Selecciona un perfil de administrador antes de escanear."
+    }
+  ],
   "web.common.sort.bitrate": [
     {
       "type": 0,
@@ -21812,6 +26673,215 @@
     {
       "type": 0,
       "value": "Elige una imagen JPEG, PNG o WebP"
+    }
+  ],
+  "web.item.match.addProviderId": [
+    {
+      "type": 0,
+      "value": "Añadir ID de proveedor"
+    }
+  ],
+  "web.item.match.applyMatch": [
+    {
+      "type": 0,
+      "value": "Aplicar coincidencia"
+    }
+  ],
+  "web.item.match.copiedRootPath": [
+    {
+      "type": 0,
+      "value": "Ruta raíz copiada"
+    }
+  ],
+  "web.item.match.copyFolderPathFor": [
+    {
+      "type": 0,
+      "value": "Copiar la ruta de la carpeta "
+    },
+    {
+      "type": 1,
+      "value": "path"
+    }
+  ],
+  "web.item.match.copyFullPath": [
+    {
+      "type": 0,
+      "value": "Copiar ruta completa"
+    }
+  ],
+  "web.item.match.copyRootPath": [
+    {
+      "type": 0,
+      "value": "Copiar ruta raíz"
+    }
+  ],
+  "web.item.match.copyRootPathFor": [
+    {
+      "type": 0,
+      "value": "Copiar la ruta raíz "
+    },
+    {
+      "type": 1,
+      "value": "path"
+    }
+  ],
+  "web.item.match.loadingLocalMedia": [
+    {
+      "type": 0,
+      "value": "Cargando contenido local…"
+    }
+  ],
+  "web.item.match.localMedia": [
+    {
+      "type": 0,
+      "value": "Contenido local"
+    }
+  ],
+  "web.item.match.matchReasons": [
+    {
+      "type": 0,
+      "value": "Motivos de la coincidencia: "
+    },
+    {
+      "type": 1,
+      "value": "reasons"
+    }
+  ],
+  "web.item.match.matchedAlias": [
+    {
+      "type": 0,
+      "value": "Alias coincidente: "
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
+  "web.item.match.nativeTitle": [
+    {
+      "type": 0,
+      "value": "Título nativo: "
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
+  "web.item.match.noFilePaths": [
+    {
+      "type": 0,
+      "value": "No hay rutas de archivo disponibles para este elemento."
+    }
+  ],
+  "web.item.match.noFolderPaths": [
+    {
+      "type": 0,
+      "value": "No hay rutas de carpeta disponibles para este elemento."
+    }
+  ],
+  "web.item.match.originalTitle": [
+    {
+      "type": 0,
+      "value": "Original: "
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
+  "web.item.match.provider": [
+    {
+      "type": 0,
+      "value": "Proveedor"
+    }
+  ],
+  "web.item.match.providerId": [
+    {
+      "type": 0,
+      "value": "ID de proveedor"
+    }
+  ],
+  "web.item.match.providerIds": [
+    {
+      "type": 0,
+      "value": "ID de proveedores"
+    }
+  ],
+  "web.item.match.removeProviderId": [
+    {
+      "type": 0,
+      "value": "Quitar ID de proveedor"
+    }
+  ],
+  "web.item.match.results": [
+    {
+      "type": 0,
+      "value": "Resultados"
+    }
+  ],
+  "web.item.match.rootPath": [
+    {
+      "type": 0,
+      "value": "Ruta raíz"
+    }
+  ],
+  "web.item.match.score": [
+    {
+      "type": 0,
+      "value": "Puntuación "
+    },
+    {
+      "type": 1,
+      "value": "score"
+    }
+  ],
+  "web.item.match.sourcesAgree": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " fuente coincide"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " de fuentes coinciden"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " fuentes coinciden"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.item.match.truncated": [
+    {
+      "type": 0,
+      "value": "Se muestran las primeras 500 coincidencias. Ajusta el título, el año o el ID de proveedor para acotar los resultados."
     }
   ],
   "web.item.menu.addToFavorites": [

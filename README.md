@@ -65,6 +65,7 @@ screenshots were taken on.</sub>
   and a bar the player minimizes to. An administrator's pause, stop and messages reach the player.
 - **Settings:** playback, language and subtitles, card badges and the sidebar's entries per profile, the app's
   language, servers, and About with Check for updates. Granary takes the server's accent colour.
+- **Library administration** lets administrators manage server folders, run scans and correct catalog matches.
 - **Languages:** English, Spanish, German, French, Brazilian Portuguese, Japanese and Simplified Chinese, in the
   translations of Silo's web and apps where they have the text, chosen per profile or from Windows' languages.
 - **Admin** (for a server's administrators): the Dashboard, Activity with the streams playing now,

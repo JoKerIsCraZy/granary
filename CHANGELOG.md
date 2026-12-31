@@ -23,6 +23,8 @@ release's section is what its update says it changes (docs/release.md).
 - **AI subtitles** in the player's subtitle menu, where your Silo server offers them. Translate a subtitle or generate
   one from audio in the spoken language or another language. Keep watching while Silo works, then the new subtitle
   shows on the video.
+- **Admin → Libraries** lets you add and edit libraries, check their server folders, scan one or all of them
+  and follow the work. Catalog Health helps you correct unmatched titles, ambiguous folders and stale provider IDs.
 - **Admin → Requests** lets you review requests for films and series, approve them, decline with a reason,
   or retry a failed delivery. Open a request to see its history and delivery targets.
 - **Issues** lets you follow problems you reported, reply to an administrator, mark a fix or reopen a report.

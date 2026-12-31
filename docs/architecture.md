@@ -1333,6 +1333,13 @@ SiloHttp ─▶ ClientIdentityHandler ─▶ AuthenticationHandler ─▶ Socket
   `AdminFailures.IsExpected` and word it as a refusal. A reset or invitation link is shown only in its dialog, without text
   selection, leaves it only through `SecretClipboard` (off the clipboard's history and roaming) and is forgotten when the
   dialog closes.
+- Admin → Libraries creates one `AdminLibrariesViewModel` per visit. The active actor owns all reads, scans,
+  folder browsing and changes. Losing the profile or admin access closes open dialogs and clears the results.
+  Scan updates come from the existing activity channel. Metadata refreshes use a separate cursor and job ID.
+  The library form edits a private `LibraryDraft`. A create can carry provider priorities. An update sends the
+  chain only after a successful library update and only if the administrator changed it. The local provider stays
+  first. A failed second write leaves the saved library visible and reports the remaining error.
+  Each catalog action uses the current row, library and result set. Another search invalidates earlier candidates.
 
 ### Signing in with a provider
 

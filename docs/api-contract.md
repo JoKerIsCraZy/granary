@@ -1526,6 +1526,29 @@ web's Dashboard, Activity and Insights. It sends Activity's commands, reads what
   progress; its pause, resume and cancel are not used. Source:
   `silo-server/internal/apiv2/admin_download_preparations.go`.
 
+#### Library administration
+
+Silo Web's `api/v2/libraries.ts`, `pages/AdminLibraries.tsx` and `components/admin/libraries/` use the following
+routes under `/api/v2`. All are bound to the original server, administrator and profile. Writes use a single attempt.
+
+- `GET libraries` and `libraries/capabilities` supply the editable rows and feature flags. `libraries/realtime-monitoring`
+  and `admin/trickplay/libraries` supply badges. `POST libraries` excludes update-only flags. `PATCH libraries/{id}`
+  includes the episode order only when the user changes it. `POST libraries/reorder` sends all IDs and zero-based
+  positions. `DELETE libraries/{id}` schedules deletion. `PUT` and `DELETE libraries/{id}/poster` manage the poster.
+- `GET admin/filesystem/browse` accepts a path, name prefix and cursor. `GET libraries/provider-defaults` and
+  `GET/PUT libraries/{id}/providers` describe complete provider chains. `capabilities/metadata-ai`,
+  `capabilities/watch-companion` and `admin/ai/providers` govern the optional controls. A translation starts only
+  on an explicit action at `admin/libraries/{id}/metadata-translation`. Its jobs can be listed and cancelled.
+- `POST scan` and `scan/cancel` take a library ID. Scan All invokes `admin/tasks/scan_libraries/run`.
+  `POST libraries/{id}/refresh-metadata` uses quick or full mode. Read `admin/jobs?kind=library_refresh` for progress,
+  then `POST library-jobs/{job_id}/cancel` to stop a cancellable job. Mount checks and guarded cleanup have distinct
+  `check-mount` and `confirm-empty-root-cleanup` actions on the library.
+- Catalog Health reads `unmatched-items`, `unlinked-episode-files`, `metadata-match-queue`, `roots`, `skipped-roots`
+  and `stale-ids` under `libraries/`. It uses first-page totals, opaque cursors and library-scoped queue details and
+  retry. Ignore and restore use `PUT/DELETE libraries/unmatched-items/{id}/ignore`. Overrides use `libraries/roots/override`.
+  `POST admin/items/{id}/match/search` returns candidates for the current item. Only provider IDs from the chosen
+  result are sent to `match/apply`.
+
 ### 7.16a Accounts
 
 Admin → Users, as the web's `api/v2/adminUsers.ts` and `accessGroups.ts`. An account's name and address are personal data:
