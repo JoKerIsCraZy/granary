@@ -30,6 +30,11 @@ release's section is what its update says it changes (docs/release.md).
 
 ### Changed
 
+- **Series pages** follow Silo's web: pick a season from the pills under the series and go through its episodes in one row,
+  with the episode to play next marked. Picking an episode shows it at the top of the same page, with "← Back to" the
+  series. A season of more than 50 episodes comes in ranges, with a search by number, title or date ("/"). "…" opens the
+  season's own details, with Mark Season Watched, Download season, its cast and its crew. Season cards, season pages and
+  More Episodes are gone.
 - **Settings → Language & Subtitles** names the spoken language you have not chosen "Original language", as Silo does now:
   a title plays in the language it was made in. An older server plays the file's default track instead.
 - The player asks for settings, title details and playback capabilities in parallel when starting a stream.

@@ -313,23 +313,6 @@ public sealed class MediaCardFactoryTests
     }
 
     [Fact]
-    public void Season_ShowsHowManyEpisodesAreWatched()
-    {
-        var season = new Season
-        {
-            ContentId = "season-3", SeasonNumber = 3, Title = "Staffel 3", EpisodeCount = 8,
-            UserData = new WatchRollup { WatchedCount = 4 }, PosterUrl = "/api/v2/artwork/s3.webp",
-        };
-
-        var card = MediaCardFactory.Season(season, Server);
-
-        Assert.Equal("Staffel 3", card.Title);
-        Assert.Equal("4 of 8 episodes", card.Caption);
-        Assert.Equal(0.5, card.Progress);
-        Assert.False(card.IsWatched);
-    }
-
-    [Fact]
     public void Episode_ShowsCodeTitleDateAndRuntime()
     {
         var episode = new Episode

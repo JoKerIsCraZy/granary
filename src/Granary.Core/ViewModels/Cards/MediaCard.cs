@@ -115,8 +115,8 @@ public sealed record MediaCard(string Id, string Type, string Title)
     public Api.Requests.MediaRequestCreate? RequestOffer { get; init; }
 
     /// <summary>
-    /// How the card marks the title its page is about, among its siblings: an episode's own card in its season's More
-    /// Episodes, and a movie's own in its box set's row. <see cref="CurrentMark.None"/> on every other card.
+    /// How the card marks the title its page is about, among its siblings: a movie's own in its box set's row.
+    /// <see cref="CurrentMark.None"/> on every other card.
     /// </summary>
     public CurrentMark CurrentMark { get; init; }
 
@@ -166,12 +166,7 @@ public sealed record MediaCard(string Id, string Type, string Title)
             })
             .Where(text => !string.IsNullOrWhiteSpace(text)));
 
-    private string? CurrentName => CurrentMark switch
-    {
-        CurrentMark.NowViewing => AppText.Get("web.detail.episodes.nowViewing"),
-        CurrentMark.ThisFilm => AppText.Get("web.detail.boxSet.thisFilm"),
-        _ => null,
-    };
+    private string? CurrentName => CurrentMark == CurrentMark.ThisFilm ? AppText.Get("web.detail.boxSet.thisFilm") : null;
 }
 
 /// <summary>How a card marks the title its page is about (<see cref="MediaCard.IsCurrent"/>).</summary>
@@ -179,9 +174,6 @@ public enum CurrentMark
 {
     /// <summary>Not the page's own title: no mark.</summary>
     None,
-
-    /// <summary>An episode among its season's: an accent ring and "Now Viewing" top left, as the web's <c>EpisodeCarousel</c>.</summary>
-    NowViewing,
 
     /// <summary>
     /// A movie among its box set's films: a light ring and "This film" at the poster's foot, as the web's <c>MovieBoxSetRow</c>.

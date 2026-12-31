@@ -1,4 +1,4 @@
-using System.Collections.ObjectModel;
+using CommunityToolkit.Mvvm.ComponentModel;
 using Granary.Core.Api.Catalog;
 using Granary.Core.ViewModels.Detail;
 using Microsoft.Extensions.Logging;
@@ -7,9 +7,9 @@ namespace Granary.Core.ViewModels;
 
 // The places of the episodes a season's listing lacks, Granary's own (docs/ui-design.md, "Detail pages"): one missing between
 // those the library has or aired after its last, and one still to air. Silo's season listing leaves out an episode without
-// a file; the calendar still names it (docs/api-contract.md 7.13). A season's grid shows them among its episodes, and an
-// episode's More Episodes among its season's. The places come after the load, which does not wait for them, and take no
-// part in playing, marking or spoilers: those work on the listed episodes alone.
+// a file; the calendar still names it (docs/api-contract.md 7.13). The season shows them among its episodes. The places come
+// after the load, which does not wait for them, and take no part in playing, marking or spoilers: those work on the listed
+// episodes alone.
 public sealed partial class ItemDetailViewModel
 {
     // The listed episodes' multi-episode files read at once, at most.
@@ -21,10 +21,11 @@ public sealed partial class ItemDetailViewModel
     private (Uri Server, string SeriesId, int Season)? _placedAt;
 
     /// <summary>
-    /// The season's grid: <see cref="Episodes"/>, with the places of missing and upcoming episodes among them. It changes in
-    /// place, so the cards that stay keep their elements, the keyboard focus and the scroll position.
+    /// The season's episodes as shown: <see cref="Episodes"/>, with the places of missing and upcoming ones among them. The
+    /// page shows them in ranges (<see cref="ItemPageViewModel.Slides"/>).
     /// </summary>
-    public ObservableCollection<DetailEpisodeEntry> EpisodeGrid { get; } = [];
+    [ObservableProperty]
+    internal partial IReadOnlyList<DetailEpisodeEntry> EpisodeGrid { get; private set; } = [];
 
     /// <summary>The placing the last load started, for tests.</summary>
     internal Task Placing { get; private set; } = Task.CompletedTask;
@@ -99,7 +100,7 @@ public sealed partial class ItemDetailViewModel
             if (places is not null && current)
             {
                 _places = places;
-                ShowPlaces();
+                ShowEpisodeGrid();
             }
         });
     }
@@ -183,74 +184,14 @@ public sealed partial class ItemDetailViewModel
         }
     }
 
-    // A season's grid, or an episode's More Episodes.
-    private void ShowPlaces()
-    {
-        if (_listsEpisodes)
-        {
-            ShowEpisodeGrid();
-        }
-        else
-        {
-            ShowSiblingCards();
-        }
-    }
-
-    // The grid changes in place, as HomeRowViewModel.Take changes a row: an entry that stays keeps its element, a changed card
-    // is replaced where it is, and the places come and go around them. Each place goes before the first episode numbered
-    // after it; one whose episode the listing now has is gone.
+    // Each place goes before the first episode numbered after it; one whose episode the listing now has is gone. The same
+    // entries again change nothing.
     private void ShowEpisodeGrid()
     {
-        var next = GridEntries();
-        var keys = next.Select(KeyOf).ToHashSet(StringComparer.Ordinal);
-        for (int i = EpisodeGrid.Count - 1; i >= 0; i--)
+        var next = SeasonGaps.Among<DetailEpisodeEntry>(_episodes, Episodes, _places, place => place);
+        if (!next.SequenceEqual(EpisodeGrid))
         {
-            if (!keys.Contains(KeyOf(EpisodeGrid[i])))
-            {
-                EpisodeGrid.RemoveAt(i);
-            }
-        }
-        for (int i = 0; i < next.Count; i++)
-        {
-            int at = IndexInGrid(KeyOf(next[i]), i);
-            if (at < 0)
-            {
-                EpisodeGrid.Insert(i, next[i]);
-                continue;
-            }
-            if (at != i)
-            {
-                EpisodeGrid.Move(at, i);
-            }
-            if (!Equals(EpisodeGrid[i], next[i]))
-            {
-                EpisodeGrid[i] = next[i];
-            }
-        }
-        while (EpisodeGrid.Count > next.Count)
-        {
-            EpisodeGrid.RemoveAt(EpisodeGrid.Count - 1);
+            EpisodeGrid = next;
         }
     }
-
-    private List<DetailEpisodeEntry> GridEntries() => SeasonGaps.Among<DetailEpisodeEntry>(_episodes, Episodes, _places, place => place);
-
-    private int IndexInGrid(string key, int from)
-    {
-        for (int i = from; i < EpisodeGrid.Count; i++)
-        {
-            if (KeyOf(EpisodeGrid[i]) == key)
-            {
-                return i;
-            }
-        }
-        return -1;
-    }
-
-    private static string KeyOf(DetailEpisodeEntry entry) => entry switch
-    {
-        DetailEpisode episode => "episode " + episode.Id,
-        DetailEpisodePlaceholder place => "place " + place.EpisodeNumber,
-        _ => "",
-    };
 }

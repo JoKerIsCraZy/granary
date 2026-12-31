@@ -53,6 +53,9 @@ public sealed class NavigationService : INavigationService
     private Frame? _frame;
     private IPlayerOverlay? _player;
 
+    // The page shown changed its parameter in place: its entry in the back stack takes it once another page opens.
+    private bool _isParameterReplaced;
+
     // How many pages lay under the section's own page when it was shown: 0 under Home or a reset, 1 (Home) otherwise.
     private int _sectionDepth;
 
@@ -190,16 +193,27 @@ public sealed class NavigationService : INavigationService
         }
     }
 
+    public void ReplaceParameter(object? parameter)
+    {
+        CurrentParameter = parameter;
+        _isParameterReplaced = true;
+    }
+
     private void Navigate(AppRoute route, object? parameter, bool isStart = false)
     {
         IsStart = isStart;
+        var left = _frame!.CurrentSourcePageType;
         if (TransitionFor?.Invoke(route) is { } transition)
         {
-            _frame!.Navigate(Pages[route], parameter, transition);
+            _frame.Navigate(Pages[route], parameter, transition);
         }
         else
         {
-            _frame!.Navigate(Pages[route], parameter);
+            _frame.Navigate(Pages[route], parameter);
+        }
+        if (_isParameterReplaced && _frame.BackStack is [.., var entry] && entry.SourcePageType == left)
+        {
+            _frame.BackStack[^1] = new PageStackEntry(entry.SourcePageType, CurrentParameter, entry.NavigationTransitionInfo);
         }
     }
 
@@ -261,6 +275,7 @@ public sealed class NavigationService : INavigationService
     {
         Current = route;
         CurrentParameter = parameter;
+        _isParameterReplaced = false;
         Navigated?.Invoke(this, route);
     }
 }

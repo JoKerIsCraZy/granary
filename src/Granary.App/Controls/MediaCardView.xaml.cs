@@ -129,9 +129,7 @@ public sealed partial class MediaCardView : UserControl
         Show(null);
     }
 
-    // The web's marks on a card, in capitals as its CSS shows them: an episode's own, a box set's film, a box set.
-    private static string NowViewingText => AppText.Upper(AppText.Get("web.detail.episodes.nowViewing"));
-
+    // The web's marks on a card, in capitals as its CSS shows them: a box set's film, a box set.
     private static string ThisFilmText => AppText.Upper(AppText.Get("web.detail.boxSet.thisFilm"));
 
     private static string BoxSetLabel => AppText.Upper(AppText.Get("web.detail.boxSet.label"));
@@ -1139,8 +1137,6 @@ public sealed partial class MediaCardView : UserControl
         }
         FollowHostPresses();
         ShowState();
-        _loaded = true;
-        UpdatePing();
     }
 
     private void OnUnloaded(object sender, RoutedEventArgs e)
@@ -1152,8 +1148,6 @@ public sealed partial class MediaCardView : UserControl
         _actions.Changed -= OnStateChanged;
         _overlays.PropertyChanged -= OnOverlaysChanged;
         ForgetHost();
-        _loaded = false;
-        UpdatePing();
     }
 
     private void ForgetHost()

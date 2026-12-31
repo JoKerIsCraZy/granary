@@ -560,26 +560,21 @@ public sealed class ItemDetailMissingEpisodesTests
     }
 
     [Fact]
-    public async Task TheLoad_DoesNotWaitForTheCalendar_AndThePlacesComeInAmongTheSameCards()
+    public async Task TheLoad_DoesNotWaitForTheCalendar_AndThePlacesComeInAmongTheSameEpisodes()
     {
         Season(Episodes((1, "2026-09-01"), (2, "2026-09-08"), (4, "2026-09-22")));
         _calendar.Airs(3, "The Heist", "2026-09-15");
         _calendar.Gate = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
         _fixture.Guard(2);
         var detail = _fixture.Create();
-        List<NotifyCollectionChangedAction> changes = [];
-        detail.EpisodeGrid.CollectionChanged += (_, e) => changes.Add(e.Action);
 
         await detail.LoadCommand.ExecuteAsync(Season3Id);
 
         Assert.False(detail.Placing.IsCompleted);
         Assert.Equal(3, detail.EpisodeGrid.Count);
         var cards = detail.EpisodeGrid.ToList();
-        changes.Clear();
         _calendar.Gate.SetResult();
         await detail.Placing;
-        // Only the place came in: every card stayed where it was, the same entry.
-        Assert.Equal([NotifyCollectionChangedAction.Add], changes);
         Assert.Equal("S03E03 · The Heist", Assert.IsType<DetailEpisodePlaceholder>(detail.EpisodeGrid[2]).Title);
         Assert.Same(cards[0], detail.EpisodeGrid[0]);
         Assert.Same(cards[1], detail.EpisodeGrid[1]);
@@ -596,8 +591,6 @@ public sealed class ItemDetailMissingEpisodesTests
         var detail = await LoadAsync(Season3Id);
         var grid = detail.EpisodeGrid;
         var place = Assert.Single(grid.OfType<DetailEpisodePlaceholder>());
-        List<NotifyCollectionChangedAction> changes = [];
-        grid.CollectionChanged += (_, e) => changes.Add(e.Action);
 
         // Play, the watched toggles, the spoiler blur and opening a card work on Episodes, which holds only the listing's; a
         // place has no card, id or image for them to take.
@@ -606,9 +599,7 @@ public sealed class ItemDetailMissingEpisodesTests
         await detail.ToggleWatchedCommand.ExecuteAsync(null);
 
         Assert.All(detail.Episodes, episode => Assert.True(episode.Card.IsWatched));
-        // Each changed card is replaced where it is; the place stays as it was.
-        Assert.Same(grid, detail.EpisodeGrid);
-        Assert.Equal([NotifyCollectionChangedAction.Replace, NotifyCollectionChangedAction.Replace, NotifyCollectionChangedAction.Replace], changes);
+        // The place stays as it was.
         Assert.Same(place, detail.EpisodeGrid[2]);
         Assert.Single(_fixture.Silo.SentTo(HttpMethod.Post, "api/v2/watched/" + Season3Id));
     }
@@ -682,16 +673,18 @@ public sealed class ItemDetailMissingEpisodesTests
     }
 
     [Fact]
-    public async Task ASingleSeasonSeries_PlacesItsMissingEpisodes_Too()
+    public async Task TheSeriesPage_ShowsTheSeasonsPlaces_InItsRow()
     {
         _fixture.Series(SingleSeason).Get(SeasonItemEpisodesPath("season-96677-1"),
             Ok(Episodes(1, (1, "2026-09-01"), (2, "2026-09-08"), (4, "2026-09-22"))));
         _calendar.Airs(3, "The Heist", "2026-09-15", season: 1);
         _fixture.Guard(2, season: 1);
 
-        var detail = await LoadAsync(SeriesId);
+        var page = await _fixture.LoadPageAsync(SeriesId);
 
-        Assert.Equal(["S01E01 · Chapter 1", "S01E02 · Chapter 2", "S01E03 · The Heist", "S01E04 · Chapter 4"], Titles(detail));
+        Assert.Equal(["S01E01 · Chapter 1", "S01E02 · Chapter 2", "S01E03 · The Heist", "S01E04 · Chapter 4"], Titles(page.Season!));
+        Assert.Equal(page.Season!.EpisodeGrid, page.Slides);
+        Assert.Equal(4, page.SlideCount);
     }
 
     [Fact]

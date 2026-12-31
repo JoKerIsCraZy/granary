@@ -107,6 +107,12 @@
       "value": "إعادة المحاولة"
     }
   ],
+  "detail.error.loadEpisodes": [
+    {
+      "type": 0,
+      "value": "تعذّر تحميل الحلقات."
+    }
+  ],
   "home.section.becauseYouEnjoy": [
     {
       "type": 0,
@@ -21715,6 +21721,12 @@
       "value": "وضع علامة كمشاهد"
     }
   ],
+  "web.detail.actions.more": [
+    {
+      "type": 0,
+      "value": "المزيد"
+    }
+  ],
   "web.detail.actions.moreActions": [
     {
       "type": 0,
@@ -22176,12 +22188,6 @@
       "value": "total"
     }
   ],
-  "web.detail.breadcrumb.label": [
-    {
-      "type": 0,
-      "value": "مسار التنقل"
-    }
-  ],
   "web.detail.carousel.scrollLeft": [
     {
       "type": 0,
@@ -22216,6 +22222,18 @@
     {
       "type": 0,
       "value": "المخرج"
+    }
+  ],
+  "web.detail.castCrew.directors": [
+    {
+      "type": 0,
+      "value": "المخرجون"
+    }
+  ],
+  "web.detail.castCrew.producers": [
+    {
+      "type": 0,
+      "value": "المنتجون"
     }
   ],
   "web.detail.castCrew.writer": [
@@ -22280,33 +22298,7 @@
       "value": "الحلقات"
     }
   ],
-  "web.detail.episodes.moreEpisodes": [
-    {
-      "type": 0,
-      "value": "المزيد من الحلقات"
-    }
-  ],
-  "web.detail.episodes.nowViewing": [
-    {
-      "type": 0,
-      "value": "المعروضة الآن"
-    }
-  ],
-  "web.detail.episodes.numbered": [
-    {
-      "type": 0,
-      "value": "الحلقة "
-    },
-    {
-      "type": 1,
-      "value": "episode"
-    }
-  ],
-  "web.detail.episodes.numberedRange": [
-    {
-      "type": 0,
-      "value": "الحلقات "
-    },
+  "web.detail.episodes.numberRange": [
     {
       "type": 1,
       "value": "start"
@@ -22318,6 +22310,16 @@
     {
       "type": 1,
       "value": "end"
+    }
+  ],
+  "web.detail.episodes.numbered": [
+    {
+      "type": 0,
+      "value": "الحلقة "
+    },
+    {
+      "type": 1,
+      "value": "episode"
     }
   ],
   "web.detail.episodes.partCode": [
@@ -22814,78 +22816,14 @@
       "value": "إيقاف إعلامي"
     }
   ],
-  "web.detail.seasons.episodeCount": [
+  "web.detail.seasons.backToSeries": [
     {
-      "type": 6,
-      "value": "count",
-      "options": {
-        "zero": {
-          "value": [
-            {
-              "type": 1,
-              "value": "count_text"
-            },
-            {
-              "type": 0,
-              "value": " حلقة"
-            }
-          ]
-        },
-        "one": {
-          "value": [
-            {
-              "type": 0,
-              "value": "حلقة واحدة"
-            }
-          ]
-        },
-        "two": {
-          "value": [
-            {
-              "type": 0,
-              "value": "حلقتان"
-            }
-          ]
-        },
-        "few": {
-          "value": [
-            {
-              "type": 1,
-              "value": "count_text"
-            },
-            {
-              "type": 0,
-              "value": " حلقات"
-            }
-          ]
-        },
-        "many": {
-          "value": [
-            {
-              "type": 1,
-              "value": "count_text"
-            },
-            {
-              "type": 0,
-              "value": " حلقة"
-            }
-          ]
-        },
-        "other": {
-          "value": [
-            {
-              "type": 1,
-              "value": "count_text"
-            },
-            {
-              "type": 0,
-              "value": " حلقة"
-            }
-          ]
-        }
-      },
-      "offset": 0,
-      "pluralType": "cardinal"
+      "type": 0,
+      "value": "→ العودة إلى "
+    },
+    {
+      "type": 1,
+      "value": "title"
     }
   ],
   "web.detail.seasons.heading": [
@@ -22894,10 +22832,22 @@
       "value": "المواسم"
     }
   ],
+  "web.detail.seasons.navigationRegion": [
+    {
+      "type": 0,
+      "value": "المواسم والحلقات"
+    }
+  ],
   "web.detail.seasons.noEpisodes": [
     {
       "type": 0,
       "value": "لا تتوفر حلقات لهذا الموسم بعد."
+    }
+  ],
+  "web.detail.seasons.notFound": [
+    {
+      "type": 0,
+      "value": "لم يُعثر على الموسم"
     }
   ],
   "web.detail.seasons.numbered": [
@@ -22920,16 +22870,6 @@
     {
       "type": 0,
       "value": "الحلقات الخاصة"
-    }
-  ],
-  "web.detail.seasons.totalCount": [
-    {
-      "type": 0,
-      "value": "الإجمالي "
-    },
-    {
-      "type": 1,
-      "value": "count"
     }
   ],
   "web.detail.seasons.watchedProgress": [
@@ -23062,6 +23002,18 @@
     {
       "type": 0,
       "value": "طاقم التمثيل والعمل"
+    }
+  ],
+  "web.detail.separator.dot": [
+    {
+      "type": 0,
+      "value": "·"
+    }
+  ],
+  "web.detail.separator.list": [
+    {
+      "type": 0,
+      "value": "، "
     }
   ],
   "web.detail.subtitles.button": [
@@ -23901,6 +23853,12 @@
     {
       "type": 0,
       "value": "الرئيسية"
+    }
+  ],
+  "web.home.rows.kinds.nextUp": [
+    {
+      "type": 0,
+      "value": "الحلقات التالية"
     }
   ],
   "web.home.sectionRow.seriesType": [
@@ -30653,6 +30611,12 @@
     {
       "type": 0,
       "value": "لا توجد نتائج مطابقة"
+    }
+  ],
+  "web.search.placeholder": [
+    {
+      "type": 0,
+      "value": "بحث..."
     }
   ],
   "web.search.placeholderProminent": [

@@ -129,32 +129,8 @@
             </controls:BadgeEdge>
 
             <!--
-                The page's own title among its siblings, as the web's EpisodeCarousel.tsx marks it, made for the first marked card
-                only (MediaCardView.ShowMark). The 2 px accent ring is the art's hairline in the accent and one pixel more inside it
-                (the hairline's 16 px corners less the hairline), so the art keeps its layout. The "Now Viewing" pill 10 px into the
-                art, its dot pinging in the accent's label colour, is 18 high as the web's leading-none: the capitals' own height
-                with the rest around them.
-            -->
-            <Border x:Name="NowViewing" x:Load="False" BorderBrush="{StaticResource SiloPrimaryBrush}" BorderThickness="1" CornerRadius="15"
-                    IsHitTestVisible="False" AutomationProperties.AccessibilityView="Raw">
-                <Border Margin="9" Padding="10,5.5" HorizontalAlignment="Left" VerticalAlignment="Top" CornerRadius="{StaticResource SiloPillCornerRadius}"
-                        controls:Pill.IsEnabled="True" Background="{StaticResource SiloPrimaryBrush}">
-                    <StackPanel Orientation="Horizontal" Spacing="6">
-                        <Grid Width="6" Height="6" VerticalAlignment="Center">
-                            <Ellipse x:Name="NowViewingPing" Fill="{StaticResource SiloOnPrimaryBadgeBrush}" />
-                            <Ellipse Fill="{StaticResource SiloOnPrimaryBadgeBrush}" />
-                        </Grid>
-                        <!-- The card's name says it already ("…, now viewing"). -->
-                        <TextBlock x:Name="NowViewingLabel" Style="{StaticResource SiloBadgeTextStyle}" CharacterSpacing="80" TextLineBounds="Tight"
-                                   Foreground="{StaticResource SiloOnPrimaryBadgeBrush}" VerticalAlignment="Center"
-                                   AutomationProperties.AccessibilityView="Raw" />
-                    </StackPanel>
-                </Border>
-            </Border>
-
-            <!--
                 A movie's own card in its box set's row, as the web's MovieBoxSetRow.tsx marks it: a 2 px ring in the text colour at
-                80 % (the art's hairline and one pixel inside it, as Now Viewing's) and "THIS FILM" in the page's dark at 85 %,
+                80 % (the art's hairline and one pixel inside it, so the art keeps its layout) and "THIS FILM" in the page's dark at 85 %,
                 10 px semibold capitals 0.14 em apart, centred with its top 32 px above the poster's foot, or just above the
                 bottom badges when the card shows any (MediaCardView.PlaceThisFilm). Made for the first such card only
                 (MediaCardView.ShowMark); the corners keep their badges.
@@ -272,6 +248,13 @@
             <!-- The faint light along the top edge, as on the web. -->
             <Border BorderBrush="#0DFFFFFF" BorderThickness="0,1,0,0" CornerRadius="{StaticResource SiloCardCornerRadius}" IsHitTestVisible="False" />
         </Grid>
+
+        <!--
+            The episode its page shows, among its season's, as the web's EpisodeCard.tsx (ring-2 ring-primary ring-offset-2): a
+            2 px accent ring 2 px outside the artwork. Made for the first marked card only (MediaCardView.IsCurrentEpisode).
+        -->
+        <Border x:Name="CurrentRing" x:Load="False" Margin="-4" BorderBrush="{StaticResource SiloPrimaryBrush}" BorderThickness="2" CornerRadius="20"
+                IsHitTestVisible="False" AutomationProperties.AccessibilityView="Raw" />
 
         <!--
             The lines are links of their own for the pointer, as the web's (MediaCardView.Links.cs). The fill takes no colour:

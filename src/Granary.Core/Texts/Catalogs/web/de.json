@@ -107,6 +107,12 @@
       "value": "Erneut versuchen"
     }
   ],
+  "detail.error.loadEpisodes": [
+    {
+      "type": 0,
+      "value": "Folgen konnten nicht geladen werden."
+    }
+  ],
   "home.section.becauseYouEnjoy": [
     {
       "type": 0,
@@ -18026,6 +18032,12 @@
       "value": "Als gesehen markieren"
     }
   ],
+  "web.detail.actions.more": [
+    {
+      "type": 0,
+      "value": "Mehr"
+    }
+  ],
   "web.detail.actions.moreActions": [
     {
       "type": 0,
@@ -18372,12 +18384,6 @@
       "value": " gesehen"
     }
   ],
-  "web.detail.breadcrumb.label": [
-    {
-      "type": 0,
-      "value": "Navigationspfad"
-    }
-  ],
   "web.detail.carousel.scrollLeft": [
     {
       "type": 0,
@@ -18412,6 +18418,18 @@
     {
       "type": 0,
       "value": "Regie"
+    }
+  ],
+  "web.detail.castCrew.directors": [
+    {
+      "type": 0,
+      "value": "Regie"
+    }
+  ],
+  "web.detail.castCrew.producers": [
+    {
+      "type": 0,
+      "value": "Produktion"
     }
   ],
   "web.detail.castCrew.writer": [
@@ -18476,33 +18494,7 @@
       "value": "Folgen"
     }
   ],
-  "web.detail.episodes.moreEpisodes": [
-    {
-      "type": 0,
-      "value": "Weitere Folgen"
-    }
-  ],
-  "web.detail.episodes.nowViewing": [
-    {
-      "type": 0,
-      "value": "Aktuell"
-    }
-  ],
-  "web.detail.episodes.numbered": [
-    {
-      "type": 0,
-      "value": "Folge "
-    },
-    {
-      "type": 1,
-      "value": "episode"
-    }
-  ],
-  "web.detail.episodes.numberedRange": [
-    {
-      "type": 0,
-      "value": "Folgen "
-    },
+  "web.detail.episodes.numberRange": [
     {
       "type": 1,
       "value": "start"
@@ -18514,6 +18506,16 @@
     {
       "type": 1,
       "value": "end"
+    }
+  ],
+  "web.detail.episodes.numbered": [
+    {
+      "type": 0,
+      "value": "Folge "
+    },
+    {
+      "type": 1,
+      "value": "episode"
     }
   ],
   "web.detail.episodes.partCode": [
@@ -18930,38 +18932,14 @@
       "value": "Nicht mehr benachrichtigen"
     }
   ],
-  "web.detail.seasons.episodeCount": [
+  "web.detail.seasons.backToSeries": [
     {
-      "type": 6,
-      "value": "count",
-      "options": {
-        "one": {
-          "value": [
-            {
-              "type": 1,
-              "value": "count_text"
-            },
-            {
-              "type": 0,
-              "value": " Folge"
-            }
-          ]
-        },
-        "other": {
-          "value": [
-            {
-              "type": 1,
-              "value": "count_text"
-            },
-            {
-              "type": 0,
-              "value": " Folgen"
-            }
-          ]
-        }
-      },
-      "offset": 0,
-      "pluralType": "cardinal"
+      "type": 0,
+      "value": "← Zurück zu "
+    },
+    {
+      "type": 1,
+      "value": "title"
     }
   ],
   "web.detail.seasons.heading": [
@@ -18970,10 +18948,22 @@
       "value": "Staffeln"
     }
   ],
+  "web.detail.seasons.navigationRegion": [
+    {
+      "type": 0,
+      "value": "Staffeln und Folgen"
+    }
+  ],
   "web.detail.seasons.noEpisodes": [
     {
       "type": 0,
       "value": "Für diese Staffel sind noch keine Folgen verfügbar."
+    }
+  ],
+  "web.detail.seasons.notFound": [
+    {
+      "type": 0,
+      "value": "Staffel nicht gefunden"
     }
   ],
   "web.detail.seasons.numbered": [
@@ -18996,16 +18986,6 @@
     {
       "type": 0,
       "value": "Specials"
-    }
-  ],
-  "web.detail.seasons.totalCount": [
-    {
-      "type": 1,
-      "value": "count"
-    },
-    {
-      "type": 0,
-      "value": " insgesamt"
     }
   ],
   "web.detail.seasons.watchedProgress": [
@@ -19074,6 +19054,18 @@
     {
       "type": 0,
       "value": "Besetzung & Crew"
+    }
+  ],
+  "web.detail.separator.dot": [
+    {
+      "type": 0,
+      "value": "·"
+    }
+  ],
+  "web.detail.separator.list": [
+    {
+      "type": 0,
+      "value": ", "
     }
   ],
   "web.detail.subtitles.button": [
@@ -19889,6 +19881,12 @@
     {
       "type": 0,
       "value": "Startseite"
+    }
+  ],
+  "web.home.rows.kinds.nextUp": [
+    {
+      "type": 0,
+      "value": "Nächste Folgen"
     }
   ],
   "web.home.sectionRow.seriesType": [
@@ -25601,6 +25599,12 @@
     {
       "type": 0,
       "value": "Keine Treffer"
+    }
+  ],
+  "web.search.placeholder": [
+    {
+      "type": 0,
+      "value": "Suchen …"
     }
   ],
   "web.search.placeholderProminent": [

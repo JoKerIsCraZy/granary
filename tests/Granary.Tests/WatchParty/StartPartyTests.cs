@@ -445,7 +445,7 @@ public sealed partial class StartPartyTests : IAsyncDisposable
 
         var sheet = await OpenAsync(ItemDetailPayloads.Season3Id);
 
-        Assert.Equal(("Lupin", "Staffel 3"), (sheet.Title, sheet.Caption));
+        Assert.Equal(("Lupin", "Season 3"), (sheet.Title, sheet.Caption));
         Assert.Equal(new StartPartyTarget(ItemDetailPayloads.Episode2Id, "episode", "Chapter 2", "S3 E2", "Lupin"), sheet.Target);
     }
 

@@ -1,10 +1,9 @@
-using System.Windows.Input;
+using System.ComponentModel;
 using Granary.App.Controls;
-using Granary.Core.Texts;
 using Granary.Core.ViewModels;
-using Granary.Core.ViewModels.Cards;
 using Granary.Core.ViewModels.Detail;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
@@ -13,7 +12,8 @@ using Microsoft.UI.Xaml.Navigation;
 namespace Granary.App.Views;
 
 /// <summary>
-/// Any catalog item; the navigation parameter is its content id (<see cref="Core.Abstractions.AppRoute.Item"/>). Its Download
+/// Any catalog item, a season and an episode on their series' page; the navigation parameter is the content id
+/// (<see cref="Core.Abstractions.AppRoute.Item"/>), and follows what the page shows. Its Download
 /// items follow the app's downloads only while it shows: from <see cref="OnNavigatedTo"/> until it is left or unloads, so the
 /// downloads, which live as long as the app, never hold it (<c>ItemDetailDownloadsTests</c>).
 /// </summary>
@@ -22,30 +22,30 @@ public sealed partial class ItemDetailPage : Page, IArrivalFocus
     public ItemDetailPage()
     {
         // Transient and not disposable: the root provider does not keep it alive.
-        ViewModel = App.Services.GetRequiredService<ItemDetailViewModel>();
+        ViewModel = App.Services.GetRequiredService<ItemPageViewModel>();
         InitializeComponent();
+        ViewModel.PropertyChanged += OnPageChanged;
         Loaded += OnLoaded;
         Unloaded += OnUnloaded;
     }
 
-    public ItemDetailViewModel ViewModel { get; }
+    // An episode picked with the keyboard is on its way to the hero.
+    private bool _focusesPlay;
+
+    public ItemPageViewModel ViewModel { get; }
 
     Control? IArrivalFocus.ArrivalFocus => Hero.ArrivalFocus;
 
     /// <summary>A remote's Play anywhere on the page plays the title as its Play does; false while it cannot.</summary>
     internal bool PlayFromKey()
     {
-        if (!ViewModel.PlayCommand.CanExecute(null))
+        if (!ViewModel.Hero.PlayCommand.CanExecute(null))
         {
             return false;
         }
-        ViewModel.PlayCommand.Execute(null);
+        ViewModel.Hero.PlayCommand.Execute(null);
         return true;
     }
-
-    // Static because x:Bind function bindings in item templates call them without the page.
-    public static string SeasonName(string title, string caption, bool isWatched) =>
-        isWatched ? $"{title}, {caption}, {AppText.Get("web.item.card.watched")}" : $"{title}, {caption}";
 
     // The backdrop's placeholder. The view model passes "" for none rather than null: x:Bind skips a function whose
     // argument is null, and a page shown again for another title would keep the last one's picture.
@@ -83,20 +83,30 @@ public sealed partial class ItemDetailPage : Page, IArrivalFocus
 
     private void OnBackdropOpened(object sender, RoutedEventArgs e) => Backdrop.Opacity = 1;
 
-    private void OnSeasonClick(object sender, RoutedEventArgs e) =>
-        Invoke(ViewModel.OpenCardCommand, (sender as FrameworkElement)?.DataContext as MediaCard);
-
-    private void OnEpisodeClick(object sender, RoutedEventArgs e) =>
-        Invoke(ViewModel.OpenEpisodeCommand, (sender as FrameworkElement)?.DataContext as DetailEpisode);
-
-    private void OnPersonClick(object sender, RoutedEventArgs e) =>
-        Invoke(ViewModel.OpenPersonCommand, (sender as FrameworkElement)?.DataContext as DetailPerson);
-
-    private static void Invoke(ICommand command, object? parameter)
+    // Another picture fades in over its placeholder, as the first did.
+    private void OnPageChanged(object? sender, PropertyChangedEventArgs e)
     {
-        if (parameter is not null && command.CanExecute(parameter))
+        switch (e.PropertyName)
         {
-            command.Execute(parameter);
+            case nameof(ItemPageViewModel.BackdropUrl):
+                Backdrop.Opacity = 0;
+                break;
+            // The picked episode is in the hero: with the keyboard or a remote, on to its Play. Once the hero is laid out.
+            case nameof(ItemPageViewModel.Hero) when _focusesPlay && ViewModel.ShowsEpisode:
+                _focusesPlay = false;
+                DispatcherQueue.TryEnqueue(DispatcherQueuePriority.Low, () => Hero.ArrivalFocus.Focus(FocusState.Keyboard));
+                break;
+        }
+    }
+
+    // An episode picked while the hero shows the series takes the viewer up to the hero, as the web's page starts at its top;
+    // from one episode to the next the page stays where it is.
+    private void OnEpisodePicked(object? sender, bool byKeyboard)
+    {
+        _focusesPlay = byKeyboard;
+        if (!ViewModel.ShowsEpisode)
+        {
+            PageScroller.ChangeView(null, 0, null);
         }
     }
 

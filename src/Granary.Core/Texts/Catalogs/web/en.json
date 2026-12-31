@@ -107,6 +107,12 @@
       "value": "Try again"
     }
   ],
+  "detail.error.loadEpisodes": [
+    {
+      "type": 0,
+      "value": "Couldn't load episodes."
+    }
+  ],
   "home.section.becauseYouEnjoy": [
     {
       "type": 0,
@@ -18036,6 +18042,12 @@
       "value": "Mark Watched"
     }
   ],
+  "web.detail.actions.more": [
+    {
+      "type": 0,
+      "value": "More"
+    }
+  ],
   "web.detail.actions.moreActions": [
     {
       "type": 0,
@@ -18374,12 +18386,6 @@
       "value": " watched"
     }
   ],
-  "web.detail.breadcrumb.label": [
-    {
-      "type": 0,
-      "value": "Breadcrumb"
-    }
-  ],
   "web.detail.carousel.scrollLeft": [
     {
       "type": 0,
@@ -18414,6 +18420,18 @@
     {
       "type": 0,
       "value": "Director"
+    }
+  ],
+  "web.detail.castCrew.directors": [
+    {
+      "type": 0,
+      "value": "Directors"
+    }
+  ],
+  "web.detail.castCrew.producers": [
+    {
+      "type": 0,
+      "value": "Producers"
     }
   ],
   "web.detail.castCrew.writer": [
@@ -18478,33 +18496,7 @@
       "value": "Episodes"
     }
   ],
-  "web.detail.episodes.moreEpisodes": [
-    {
-      "type": 0,
-      "value": "More Episodes"
-    }
-  ],
-  "web.detail.episodes.nowViewing": [
-    {
-      "type": 0,
-      "value": "Now Viewing"
-    }
-  ],
-  "web.detail.episodes.numbered": [
-    {
-      "type": 0,
-      "value": "Episode "
-    },
-    {
-      "type": 1,
-      "value": "episode"
-    }
-  ],
-  "web.detail.episodes.numberedRange": [
-    {
-      "type": 0,
-      "value": "Episodes "
-    },
+  "web.detail.episodes.numberRange": [
     {
       "type": 1,
       "value": "start"
@@ -18516,6 +18508,16 @@
     {
       "type": 1,
       "value": "end"
+    }
+  ],
+  "web.detail.episodes.numbered": [
+    {
+      "type": 0,
+      "value": "Episode "
+    },
+    {
+      "type": 1,
+      "value": "episode"
     }
   ],
   "web.detail.episodes.partCode": [
@@ -18932,38 +18934,14 @@
       "value": "Stop notifying me"
     }
   ],
-  "web.detail.seasons.episodeCount": [
+  "web.detail.seasons.backToSeries": [
     {
-      "type": 6,
-      "value": "count",
-      "options": {
-        "one": {
-          "value": [
-            {
-              "type": 1,
-              "value": "count_text"
-            },
-            {
-              "type": 0,
-              "value": " episode"
-            }
-          ]
-        },
-        "other": {
-          "value": [
-            {
-              "type": 1,
-              "value": "count_text"
-            },
-            {
-              "type": 0,
-              "value": " episodes"
-            }
-          ]
-        }
-      },
-      "offset": 0,
-      "pluralType": "cardinal"
+      "type": 0,
+      "value": "← Back to "
+    },
+    {
+      "type": 1,
+      "value": "title"
     }
   ],
   "web.detail.seasons.heading": [
@@ -18972,10 +18950,22 @@
       "value": "Seasons"
     }
   ],
+  "web.detail.seasons.navigationRegion": [
+    {
+      "type": 0,
+      "value": "Seasons and episodes"
+    }
+  ],
   "web.detail.seasons.noEpisodes": [
     {
       "type": 0,
       "value": "No episodes are available for this season yet."
+    }
+  ],
+  "web.detail.seasons.notFound": [
+    {
+      "type": 0,
+      "value": "Season not found"
     }
   ],
   "web.detail.seasons.numbered": [
@@ -18998,16 +18988,6 @@
     {
       "type": 0,
       "value": "Specials"
-    }
-  ],
-  "web.detail.seasons.totalCount": [
-    {
-      "type": 1,
-      "value": "count"
-    },
-    {
-      "type": 0,
-      "value": " total"
     }
   ],
   "web.detail.seasons.watchedProgress": [
@@ -19076,6 +19056,18 @@
     {
       "type": 0,
       "value": "Cast & Crew"
+    }
+  ],
+  "web.detail.separator.dot": [
+    {
+      "type": 0,
+      "value": "·"
+    }
+  ],
+  "web.detail.separator.list": [
+    {
+      "type": 0,
+      "value": ", "
     }
   ],
   "web.detail.subtitles.button": [
@@ -19893,6 +19885,12 @@
     {
       "type": 0,
       "value": "Home"
+    }
+  ],
+  "web.home.rows.kinds.nextUp": [
+    {
+      "type": 0,
+      "value": "Next up"
     }
   ],
   "web.home.sectionRow.seriesType": [
@@ -25621,6 +25619,12 @@
     {
       "type": 0,
       "value": "No matches"
+    }
+  ],
+  "web.search.placeholder": [
+    {
+      "type": 0,
+      "value": "Search..."
     }
   ],
   "web.search.placeholderProminent": [

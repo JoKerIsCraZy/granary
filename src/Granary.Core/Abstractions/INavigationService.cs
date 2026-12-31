@@ -141,6 +141,12 @@ public interface INavigationService
     void GoBack();
 
     /// <summary>
+    /// The page shows something else in place, such as another episode of its series: Back from a page opened after opens it
+    /// with this parameter, and Back from this page still leaves it.
+    /// </summary>
+    void ReplaceParameter(object? parameter);
+
+    /// <summary>
     /// A sidebar section (Home, Collections, a library), as the apps' tabs: only Home stays under it, so Back from it
     /// goes Home. Also where a page goes that replaces itself, as after its collection was deleted.
     /// </summary>

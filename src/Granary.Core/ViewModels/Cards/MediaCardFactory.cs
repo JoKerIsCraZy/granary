@@ -96,30 +96,22 @@ public static class MediaCardFactory
     }
 
     /// <summary>
-    /// A season poster: "Staffel 3" with "4 of 8 episodes" and the season's progress; a season without a name of its own is
-    /// "Season 3" in the language on screen, as the web's SeasonCarousel names it (getSeasonDisplayTitle). Its corner has
-    /// the check once watched, or the episodes left once started (the web's CardWatchStatus, from the season's rollup).
+    /// The poster in a season's panel, with its badges and the watch status of its corner, as the web's <c>SeasonDetails.tsx</c>:
+    /// a picture to look at, which opens nothing.
     /// </summary>
-    public static MediaCard Season(Season season, Uri serverBase)
+    public static MediaCard SeasonPoster(CatalogItemDetail season, WatchRollup? watch, Uri serverBase)
     {
-        int watched = season.UserData?.WatchedCount ?? 0;
-        bool played = season.UserData?.Played == true;
-        return new MediaCard(season.ContentId, CatalogItemTypes.Season,
-            DetailText.SeasonDisplayTitle(season.SeasonNumber, season.Title, season.IsSpecials == true))
+        ArgumentNullException.ThrowIfNull(season);
+        bool played = watch?.Played == true;
+        return new MediaCard(season.ContentId, CatalogItemTypes.Season, DetailText.SeasonLabel(season.SeasonNumber ?? 0))
         {
             Shape = MediaCardShape.Poster,
-            Caption = watched > 0 && watched < season.EpisodeCount
-                ? AppText.Get("web.detail.seasons.watchedProgress", ("count", season.EpisodeCount), ("count_text", AppText.Number(season.EpisodeCount)),
-                    ("watched", AppText.Number(watched)))
-                : AppText.Get("web.detail.seasons.episodeCount", ("count", season.EpisodeCount), ("count_text", AppText.Number(season.EpisodeCount))),
             ImageUrl = ArtworkUrl.Resolve(serverBase, season.PosterUrl),
             ImageThumbhash = season.PosterThumbhash,
-            // A season watched to the end keeps a full bar, green, as on the web.
-            Progress = season.EpisodeCount > 0 && watched > 0 ? Math.Min(1, (double)watched / season.EpisodeCount) : null,
+            Overlay = OverlayOf(season),
             IsWatched = played,
             ShowsWatchedMark = true,
-            EpisodesLeft = EpisodesLeft(played, watched, season.UserData?.UnplayedCount ?? 0),
-            PlayContentId = season.PlayContentId,
+            EpisodesLeft = EpisodesLeft(played, watch?.WatchedCount ?? 0, watch?.UnplayedCount ?? 0),
         };
     }
 
@@ -134,7 +126,7 @@ public static class MediaCardFactory
         ArgumentNullException.ThrowIfNull(episode);
         var meta = new[] { DetailText.EpisodesPlayed(episode), FormatDate(episode.AirDate), DetailText.Runtime(episode.Runtime) }.Where(s => s is not null);
         return new MediaCard(episode.ContentId, CatalogItemTypes.Episode,
-            $"{DetailText.EpisodeCode(episode)} · {episode.Title}")
+            DetailText.RowTitle(episode))
         {
             Shape = MediaCardShape.Landscape,
             Subtitle = string.Join(" · ", meta) is { Length: > 0 } line ? line : null,

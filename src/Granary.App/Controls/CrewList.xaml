@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    The crew of an episode or a season by job, as the web's CrewList.tsx: under "Crew" a glass card with a line for each job,
+    "Directors" in muted text and the names beside it, each opening its person's page. The lines are made in code, so the jobs
+    share one column as wide as the longest.
+-->
+<UserControl
+    x:Class="Granary.App.Controls.CrewList"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:t="using:Granary.Core.Texts">
+
+    <UserControl.Resources>
+        <Style x:Key="CrewNameStyle" TargetType="HyperlinkButton">
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="MinHeight" Value="0" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Foreground" Value="#D9E8E8EC" />
+        </Style>
+    </UserControl.Resources>
+
+    <StackPanel Spacing="16">
+        <TextBlock Text="{x:Bind t:AppText.Get('web.detail.castCrew.crew')}" Style="{StaticResource SiloRowTitleTextStyle}"
+                   AutomationProperties.HeadingLevel="Level2" />
+        <!-- The web's glass-subtle: the surface at 40 %, a hairline at 30 %. -->
+        <Border Padding="20,16" CornerRadius="16" Background="#66161619" BorderBrush="#4D28282E" BorderThickness="1">
+            <Grid x:Name="Lines" ColumnSpacing="24" RowSpacing="12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+            </Grid>
+        </Border>
+    </StackPanel>
+</UserControl>

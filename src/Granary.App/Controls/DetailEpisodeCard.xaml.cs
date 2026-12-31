@@ -20,6 +20,13 @@ public sealed partial class DetailEpisodeCard : UserControl
         set => SetValue(EpisodeProperty, value);
     }
 
+    /// <summary>The episode the page shows or would play (<see cref="MediaCardView.IsCurrentEpisode"/>).</summary>
+    public bool IsCurrent
+    {
+        get => View.IsCurrentEpisode;
+        set => View.IsCurrentEpisode = value;
+    }
+
     // Set here, not by an x:Bind function: those are skipped when their argument is null, and containers are recycled.
     private static void OnEpisodeChanged(DependencyObject sender, DependencyPropertyChangedEventArgs e) =>
         ((DetailEpisodeCard)sender).OverviewText.Visibility =

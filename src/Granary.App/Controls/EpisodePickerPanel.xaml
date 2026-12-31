@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    A long season's picker, as the web's EpisodePicker.tsx: a search by number, title or date, the next and the latest episode,
+    and the season's ranges of 50, which give way to what the search finds. Shown in a dialog (EpisodePickerPanel.ShowAsync).
+-->
+<UserControl
+    x:Class="Granary.App.Controls.EpisodePickerPanel"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:Granary.App.Controls"
+    xmlns:detail="using:Granary.Core.ViewModels.Detail"
+    xmlns:t="using:Granary.Core.Texts">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="ms-appx:///Themes/SiloSettings.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <Style x:Key="RangeStyle" TargetType="Button" BasedOn="{StaticResource SiloGhostButtonStyle}">
+                <Setter Property="MinHeight" Value="44" />
+                <Setter Property="Padding" Value="4,0" />
+                <Setter Property="CornerRadius" Value="12" />
+                <Setter Property="HorizontalAlignment" Value="Stretch" />
+                <Setter Property="HorizontalContentAlignment" Value="Center" />
+                <Setter Property="FontFamily" Value="{StaticResource SiloFontSemiBold}" />
+                <Setter Property="FontWeight" Value="SemiBold" />
+            </Style>
+            <Style x:Key="MatchStyle" TargetType="Button" BasedOn="{StaticResource SiloGhostButtonStyle}">
+                <Setter Property="MinHeight" Value="44" />
+                <Setter Property="Padding" Value="12,0" />
+                <Setter Property="CornerRadius" Value="12" />
+                <Setter Property="HorizontalAlignment" Value="Stretch" />
+                <Setter Property="HorizontalContentAlignment" Value="Left" />
+                <Setter Property="FontFamily" Value="{StaticResource SiloFontRegular}" />
+                <Setter Property="FontWeight" Value="Normal" />
+                <!-- Inside: the list cuts off what stands out of it. -->
+                <Setter Property="FocusVisualMargin" Value="1" />
+            </Style>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <StackPanel Width="448" Spacing="16">
+        <TextBox x:Name="Search" MinHeight="36" CornerRadius="10" PlaceholderText="{x:Bind t:AppText.Get('web.search.placeholder')}"
+                 Text="{x:Bind Picker.Query, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" KeyDown="OnSearchKeyDown"
+                 AutomationProperties.Name="{x:Bind t:AppText.Get('web.search.label')}" />
+
+        <Grid>
+            <Button Style="{StaticResource SiloGhostButtonStyle}" HorizontalAlignment="Left" Click="OnNextUpClick" Content="{x:Bind Picker.NextUpText}"
+                    Visibility="{x:Bind controls:DetailHero.Shows(Picker.NextUpText)}" />
+            <Button Style="{StaticResource SiloGhostButtonStyle}" HorizontalAlignment="Right" Click="OnLatestClick" Content="{x:Bind Picker.LatestText}"
+                    Visibility="{x:Bind controls:DetailHero.Shows(Picker.LatestText)}" />
+        </Grid>
+
+        <!-- A season of thousands has more ranges than the window is high. -->
+        <ScrollViewer x:Name="RangesScroller" MaxHeight="320" Visibility="{x:Bind controls:EpisodePickerPanel.HiddenBy(Picker.IsSearching), Mode=OneWay}">
+            <Grid x:Name="Ranges" ColumnSpacing="8" RowSpacing="8" Padding="4" XYFocusKeyboardNavigation="Enabled">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+            </Grid>
+        </ScrollViewer>
+
+        <Grid Visibility="{x:Bind Picker.IsSearching, Mode=OneWay}">
+            <TextBlock Text="{x:Bind t:AppText.Get('web.search.noMatches')}" FontSize="14" Foreground="{StaticResource SiloMutedBrush}" HorizontalAlignment="Center"
+                       Margin="0,16" AutomationProperties.LiveSetting="Polite" Visibility="{x:Bind Picker.FindsNothing, Mode=OneWay}" />
+            <ScrollViewer MaxHeight="320">
+                <StackPanel XYFocusKeyboardNavigation="Enabled">
+                    <ItemsControl ItemsSource="{x:Bind Picker.Matches, Mode=OneWay}" IsTabStop="False">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="detail:EpisodeMatch">
+                                <Button Style="{StaticResource MatchStyle}" Click="OnMatchClick" DataContext="{x:Bind}" AutomationProperties.Name="{x:Bind AccessibleName}">
+                                    <Grid ColumnSpacing="12">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="{x:Bind Code}" Foreground="{StaticResource SiloMutedBrush}" />
+                                        <TextBlock Grid.Column="1" Text="{x:Bind Title}" TextTrimming="CharacterEllipsis" />
+                                    </Grid>
+                                </Button>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <Button Style="{StaticResource SiloGhostButtonStyle}" MinHeight="36" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                            Content="{x:Bind t:AppText.Get('web.common.ui.loadMore.button')}" Command="{x:Bind Picker.LoadMoreCommand}"
+                            Visibility="{x:Bind Picker.HasMore, Mode=OneWay}" />
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+    </StackPanel>
+</UserControl>
