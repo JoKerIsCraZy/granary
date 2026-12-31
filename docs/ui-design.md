@@ -60,16 +60,19 @@ skips), `SiloPlayerIconButtonStyle` (bare icon: mute, full screen) and `SiloPlay
 - `MediaCardView` draws one `MediaCard` (`Granary.Core.ViewModels.Cards`): 2:3 poster or 16:9
   landscape artwork with radius 16, the profile's badges in the four corners, the card's own status ("NEW", "APPROVED")
   top right, a 3 px progress bar in the accent, then title, subtitle and an optional caption. The top right corner itself
-  is the watch status's, as the web's `CardWatchStatus` (silo-server `docs/architecture/card-overlays.md`): on the poster
+  is the watch status's, as the web's `WatchStatusBadge` (silo-server `docs/architecture/card-overlays.md`): on the poster
   of a matched title (library grids and rows, Home's rows, search, a person's titles, a box set's films, More Like This;
-  not a manga's, whose card has its own counts) and on a season's poster, a watched one has the watched mark, a 22 px
+  not a manga's, whose card has its own counts) and on a season's poster, a watched one has the watched mark, an
   emerald circle (`#10B981`, white 35 % edge) with a black check (white on that green is under 3:1), and a series or
   season that is started but not finished the episodes left in its place (`user_state.watched_count` and
-  `unplayed_count`, a season's from its rollup: a 22 px pill, black 65 % with a white 20 % edge, the number 11 px Bold;
+  `unplayed_count`, a season's from its rollup: a pill, black 65 % with a white 20 % edge, the number Bold;
   read as "4 episodes left"); one not begun has neither, so a library of new shows is not covered in numbers. It is no
-  setting and shows whether or not badges are on; a wide card never has it, an episode's still has the mark alone
-  (Granary's own: the web marks an episode in its lines). A badge the profile placed top right stands under it, then the
-  card's own status. A mark set from a card's menu shows at once and takes the title's count away on every card of it,
+  setting and shows whether or not badges are on; a wide card (Continue Watching, Next Up) and an episode's still have
+  the mark alone, never a count. Its sizes follow the artwork within bounds (`WatchStatusLook`), whatever the badges'
+  scale: the mark 16–20 px on a poster (11 % of its width) and 18–24 px on a wide card (12.5 % of its height), the check
+  70 % of it; the pill 20–24 px high (14 % of the width) with 11–13 px digits (8.5 %); 5–9 px from the edges (4.5 % of the
+  shorter side); all of it larger with Windows' text size, up to 1.35 times. The badges top left end 3 px before it. A
+  badge the profile placed top right stands under it, then the card's own status. A mark set from a card's menu shows at once and takes the title's count away on every card of it,
   whether the server answered or not: the mark changes every episode there, and a stale "N left" must not stand beside
   the new state (as the Android app zeroes both counts on such a mark). A card does not say when it was read, so the
   title counts again with the next session or profile, not before. In a row or grid
@@ -87,7 +90,7 @@ skips), `SiloPlayerIconButtonStyle` (bare icon: mute, full screen) and `SiloPlay
   `CardBadgeViews` in the five styles (Minimal, Classic, Vibrant, Pill, Square; colours mixed as CSS `color-mix`). An
   edge's two corners share its width only when they must (`BadgeEdge`, the web's `justify-between`), a label then ending
   in "…". A poster lays them out at the web's 185 px and scales them, insets and all, to its width; a wide card keeps
-  them. Over a progress bar the bottom row rises 8 px clear of it. Icons are Segoe Fluent glyphs; HDR10, Atmos and AV1
+  them. Over a progress bar the bottom row stands at twice its inset, at least 14 px up, clear of it. Icons are Segoe Fluent glyphs; HDR10, Atmos and AV1
   are heavy words, as Silo writes them. Cards show no badges until the profile's are known, so no defaults flash.
   Without artwork, or when it fails (expired signature), the title stands in. An episode's poster
   reads as the web's grid card (`lib/episodeCardLabels.ts`): the series ("Tracker"), the episode's own title
@@ -208,9 +211,9 @@ skips), `SiloPlayerIconButtonStyle` (bare icon: mute, full screen) and `SiloPlay
   nearest grid above it (`ICardMenuHost`; none in a `MediaRow`), asked as the menu opens: a collection's own.
   Right-click, Shift+F10, the menu key and a controller's Menu open the same menu. The web's admin entries (play
   history, metadata) are not there yet.
-- Page-specific pieces: `PersonCard` (search people, opening the person's page), `AlphabetJumpBar` (library A–Z: "#" and A–Z on a
-  26 px round panel, letters without titles at 35 %, the top row's letter in the accent with its label; a letter
-  scrolls the grid to its first title, as the web's `LetterBar`),
+- Page-specific pieces: `PersonCard` (search people, opening the person's page), `AlphabetJumpBar` (library A–Z: "#" and A–Z
+  straight on the page, 26 px wide without a panel behind them, letters without titles at 35 %, the top row's letter in the
+  accent with its label; a letter scrolls the grid to its first title, as the web's `LetterBar`),
   `DetailHero`, `DetailShelf`, `DetailEpisodeCard`, `DetailEpisodePlaceholderCard`, `DetailExtrasSection`, `DetailExtraCard`,
   `DetailInfoPanel`, `DetailTrailerCard`, `PersonCreditCard`
   (detail pages; a card with a person opens their page, one without, as a TMDB title's cast, is only a card),
@@ -1059,18 +1062,23 @@ View models build `MediaCard`s with the texts already worded; the controls only 
     again." (the dialog then shows the monitor as it is now), "This series is no longer monitored.", or "Granary couldn't
     confirm the monitoring change. Check this series again once you're back online."
   - The stars, the web's `StarRating` after the heart (ActionBar.tsx), on movies and series only, as on the web: five
-    20 px stars (16 below 1400 px) 2 apart in a dark pill as high as the buttons (82 % of the surface colour, a 30 %
-    border, a faint light along its top). The profile's rating is yellow and filled (`#FACC15`), the other stars a
-    muted outline at 50 %; the star under the pointer previews its value instead, until a click shows what it made. A
-    click on a star sets that rating, a click on the current star clears it; the stars change at once and go back when the
+    20 px stars (16 below 1400 px) 6 apart, filled by halves, in a dark pill as high as the buttons (82 % of the surface
+    colour, a 30 % border, a faint light along its top). The profile's rating, 1 to 10 on Silo, is yellow and filled
+    (`#FACC15`; 7 is three and a half stars), the other stars a muted outline at 65 %; the star under the pointer previews
+    its value instead, until a click shows what it made and the pointer leaves the star. A click or a tap fills the whole
+    star; on the star that is set it clears the rating, and the pointer there leaves only the stars' yellow outlines, with
+    "Remove rating" as the tooltip. A sideways drag of 6 px or more sets half stars and rates when it ends, also past the
+    pill's ends (`RatingScore`). The stars change at once and go back when the
     server refuses, with the web's "Failed to update rating" and the reason in the toggles' words in the hero's error bar
     ("Failed to update rating (error 500). Try again."). A title's page opened again while its stars are still being
     sent shows the newest click and follows it to its end; opened as they end, it shows what they left rather than an
-    answer read before. No tooltips, as on the web; screen readers get the group
-    "Rating" of radio buttons "1 star" to "5 stars", "3 of 5", the rating's selected. One Tab stop, landing on the
+    answer read before. Screen readers get the group
+    "Rating" of radio buttons "1 star" to "5 stars", "3 of 5", with the star the rating ends in selected and named for the
+    rating, such as "3.5 stars" (the web has a radio button for each half). One Tab stop, landing on the
     rating's star (the first without one), as the web's roving tab stop. Unlike the web, where each arrow changes the
     rating, the arrows only move between the stars, so a remote crossing the action bar rates nothing: the star they reach
-    previews its value, and OK (Enter, Space or a gamepad's A) rates. A held OK rates once.
+    previews its value, and OK (Enter, Space or a gamepad's A) takes the whole star, OK again its half, once more no
+    rating, so half stars need no mouse. A held OK rates once.
   - A movie's or episode's stream pickers under the buttons, the web's `VersionDropdown`, `AudioTracksPopover` and
     `SubtitlesPopover` (ActionBar.tsx): dark pills 38 high (34 below 1400 px), 10 apart, each an icon, its label
     ("Version", "Audio", "Subs"), what is chosen in 13 px muted text and a chevron. "Version 2160p · HEVC · HDR10 · DTS"
@@ -1355,7 +1363,7 @@ View models build `MediaCard`s with the texts already worded; the controls only 
     leave Enter, a remote's OK, unhandled. A held OK checks once. A dialog's keys do not reach the window, so the Watch
     Party start sheet's How to pick cards do the same themselves (`StartPartyPanel`).
   - A title's stars are five buttons, not radio buttons, so the arrows pass them as any other button and rate nothing:
-    the star they reach previews its value, OK rates (or clears the current star), and a held OK rates once. Left from
+    the star they reach previews its value, OK takes it whole, then half, then clears, and a held OK rates once. Left from
     the first star goes to the heart, Right from the last to ⋮.
   - The Menu key on a card opens the card's menu, as its ⋮ does.
   - With the player minimized, Down from the page's bottom goes to the bar's picture, OK on it brings the player back

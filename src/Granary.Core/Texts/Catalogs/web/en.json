@@ -20801,6 +20801,12 @@
       "value": "Rating"
     }
   ],
+  "web.item.rating.remove": [
+    {
+      "type": 0,
+      "value": "Remove rating"
+    }
+  ],
   "web.item.rating.stars": [
     {
       "type": 6,
