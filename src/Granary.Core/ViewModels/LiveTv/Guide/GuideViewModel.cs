@@ -189,6 +189,13 @@ public sealed partial class GuideViewModel : ObservableObject, IGuideGridHost, I
         }
     }
 
+    /// <summary>The page shows its other view: the guide reads nothing until it is back, and its details do not lie over that view.</summary>
+    internal void Hide()
+    {
+        IsSheetOpen = false;
+        SetActive(false);
+    }
+
     /// <summary>What was read may be out of date.</summary>
     internal void Invalidate()
     {

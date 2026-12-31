@@ -62,9 +62,9 @@ internal sealed class ChannelPlaying
     /// <summary>The schedule may have changed: the channel is read again.</summary>
     public void Refresh()
     {
+        _again = true;
         if (_run is not null)
         {
-            _again = true;
             Start();
         }
     }

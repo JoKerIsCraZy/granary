@@ -47,6 +47,8 @@ public sealed partial class LiveTvViewModel : ObservableObject, IOnNowHost
     private ServerEntry? _server;
     private CancellationTokenSource _run = new();
     private CancellationTokenSource? _ticking;
+    // The changes there had been when the page went off screen (LiveTvChanges.Count).
+    private int _heard;
 
     public LiveTvViewModel(ISessionManager session, LiveTvApi api, LiveTvFeature feature, LiveTvChanges changes, LiveTvClock clock,
         LiveTvTimeZone timeZone, LiveTvChoices choices, LastTvChannel last, ChannelOpener opener, ImageParameterCache images,
@@ -146,6 +148,7 @@ public sealed partial class LiveTvViewModel : ObservableObject, IOnNowHost
     public Task ActivateAsync()
     {
         Deactivate();
+        bool missed = _changes.Count != _heard;
         _changes.Changed += OnChanged;
         _feature.PropertyChanged += OnFeatureChanged;
         _timeZone.PropertyChanged += OnZoneChanged;
@@ -154,20 +157,21 @@ public sealed partial class LiveTvViewModel : ObservableObject, IOnNowHost
         ShowClock();
         if (_shownFor == Key() && _feature.IsAvailable && State is LibraryLoadState.Ready or LibraryLoadState.Empty)
         {
+            if (missed)
+            {
+                InvalidateAll();
+            }
+            // Also what was asked for while the page was away: the guide at a program.
+            Arrange();
             foreach (var list in Lists())
             {
                 list.SetActive(true);
                 list.Tick();
             }
-            Guide?.SetActive(true);
             Details?.Start();
             // It may have been another channel that was watched meanwhile.
             Continue.Tick();
             FollowLastChannel();
-            if (_askedFor is not null)
-            {
-                Arrange();
-            }
             Loading = ReadLineupAsync(_run.Token);
         }
         else
@@ -181,6 +185,10 @@ public sealed partial class LiveTvViewModel : ObservableObject, IOnNowHost
     /// <summary>The page goes off screen: nothing more is read until it is back.</summary>
     public void Deactivate()
     {
+        if (IsOnScreen)
+        {
+            _heard = _changes.Count;
+        }
         _changes.Changed -= OnChanged;
         _feature.PropertyChanged -= OnFeatureChanged;
         _timeZone.PropertyChanged -= OnZoneChanged;
@@ -357,13 +365,7 @@ public sealed partial class LiveTvViewModel : ObservableObject, IOnNowHost
         }
         if (change.IsSchedule || change.LineupRevision is null)
         {
-            foreach (var list in Lists())
-            {
-                list.Invalidate();
-            }
-            Guide?.Invalidate();
-            Details?.Refresh();
-            Continue.Refresh();
+            InvalidateAll();
         }
         if (string.IsNullOrEmpty(change.LineupRevision))
         {
@@ -374,6 +376,18 @@ public sealed partial class LiveTvViewModel : ObservableObject, IOnNowHost
             // The server says it outright: it is taken as it comes, also while the first answers of a visit are still on their way.
             NoteRevision(change.LineupRevision, _lineupStamp, isChange: true);
         }
+    }
+
+    // What was read may be out of date. While the page is away nothing is read for it yet.
+    private void InvalidateAll()
+    {
+        foreach (var list in Lists())
+        {
+            list.Invalidate();
+        }
+        Guide?.Invalidate();
+        Details?.Refresh();
+        Continue.Refresh();
     }
 
     private void OnZoneChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
@@ -414,7 +428,10 @@ public sealed partial class LiveTvViewModel : ObservableObject, IOnNowHost
         {
             list.Tick();
         }
-        Guide?.Tick();
+        if (IsFullGuide)
+        {
+            Guide?.Tick();
+        }
         Details?.Tick();
         Continue.Tick();
     }

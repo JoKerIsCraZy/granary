@@ -115,6 +115,7 @@ public sealed partial class LiveTvViewModel : IGuideSource
             }
         }
         Guide.Show(ListFilter);
+        Guide.SetActive(true);
         ShowGuideState();
     }
 
