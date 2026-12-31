@@ -77,6 +77,67 @@ public sealed class CardOverlayPrefsTests
         Assert.True(written.GetProperty("enabled").GetBoolean());
     }
 
+    private const string NewerWeb = """
+        {
+          "version": 2, "preset": "band", "style": { "size": 1.25, "background": "#112233cc" },
+          "order": ["availability", "year", "resolution"],
+          "items": {
+            "year": { "enabled": true, "position": "left-edge", "accentColor": "#ec4899" },
+            "resolution": { "enabled": true, "position": "top-left", "valueImages": { "4K": "aa.webp" }, "image": "bb.webp" },
+            "resolution_hdr_audio": { "enabled": false, "position": "right-edge" },
+            "availability": { "enabled": true, "position": "bottom-left", "image": "cc.webp" }
+          }
+        }
+        """;
+
+    private static JsonElement Saved(CardOverlayPrefs prefs) => prefs.ToJson();
+
+    [Fact]
+    public void WhatANewerWebStored_IsWrittenBackAsItCame()
+    {
+        var saved = Saved(CardOverlayPrefs.ParseText(NewerWeb).With("audio", new OverlayItemConfig(false, OverlayPosition.TopLeft)));
+
+        Assert.Equal("band", saved.GetProperty("preset").GetString());
+        Assert.Equal("""{"size":1.25,"background":"#112233cc"}""", Compact(saved.GetProperty("style")));
+        Assert.Equal(["availability", "year", "resolution"], saved.GetProperty("order").EnumerateArray().Select(id => id.GetString()));
+        var items = saved.GetProperty("items");
+        Assert.Equal("left-edge", items.GetProperty("year").GetProperty("position").GetString());
+        Assert.Equal("""{"4K":"aa.webp"}""", Compact(items.GetProperty("resolution").GetProperty("valueImages")));
+        Assert.Equal("bb.webp", items.GetProperty("resolution").GetProperty("image").GetString());
+        Assert.Equal("right-edge", items.GetProperty("resolution_hdr_audio").GetProperty("position").GetString());
+        Assert.Equal("""{"enabled":true,"position":"bottom-left","image":"cc.webp"}""", Compact(items.GetProperty("availability")));
+        Assert.False(items.GetProperty("audio").GetProperty("enabled").GetBoolean());
+    }
+
+    [Fact]
+    public void WhatGranaryDoesNotDraw_ComesOutAsBefore()
+    {
+        var prefs = CardOverlayPrefs.ParseText(NewerWeb);
+
+        // The badge in the registry's corner, the badges in the classic style.
+        Assert.Equal(OverlayPresetId.Classic, prefs.Preset);
+        Assert.Contains(prefs.OrderedFor(OverlayPosition.BottomLeft), def => def.Id == "year");
+        Assert.True(prefs.SameAs(CardOverlayPrefs.Parse(prefs.ToJson())));
+    }
+
+    [Fact]
+    public void AServerFromBeforeTheEdgesAndStyles_IsSentNoneOfThem()
+    {
+        var saved = Saved(CardOverlayPrefs.ParseText(NewerWeb).ForServer(24, new HashSet<string>()));
+
+        Assert.Equal("classic", saved.GetProperty("preset").GetString());
+        Assert.False(saved.TryGetProperty("style", out _));
+        Assert.Equal(["year", "resolution"], saved.GetProperty("order").EnumerateArray().Select(id => id.GetString()));
+        var items = saved.GetProperty("items");
+        Assert.Equal("bottom-left", items.GetProperty("year").GetProperty("position").GetString());
+        Assert.False(items.GetProperty("resolution").TryGetProperty("image", out _));
+        Assert.False(items.TryGetProperty("availability", out _));
+        // While the revision is unknown, the server has stored it all itself.
+        Assert.Equal("band", Saved(CardOverlayPrefs.ParseText(NewerWeb).ForServer(null, new HashSet<string>())).GetProperty("preset").GetString());
+    }
+
+    private static string Compact(JsonElement value) => JsonSerializer.Serialize(value);
+
     [Fact]
     public void AServer_IsSentOnlyTheIdsItsManifestKnows()
     {
