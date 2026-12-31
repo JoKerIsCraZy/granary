@@ -115,7 +115,6 @@ public sealed class PlaybackPreferencesReader(SettingsApi settings, ILogger<Play
     /// <summary>The longest sleep timer duration the contract allows, in minutes.</summary>
     public const int MaxSleepTimerMinutes = 240;
 
-    private const int MaxNextUpPromptSeconds = 120;
 
     /// <summary>The web player's limit for the subtitle delay.</summary>
     public const int MaxSubtitleDelayMs = 10_000;
@@ -267,9 +266,7 @@ public sealed class PlaybackPreferencesReader(SettingsApi settings, ILogger<Play
             Bool(values.Find(MarkerKeys[1])) ?? defaults.AutoSkipCredits,
             Bool(values.Find(MarkerKeys[2])) ?? defaults.AutoSkipRecap,
             Bool(values.Find(MarkerKeys[3])) ?? defaults.AutoPlayNext,
-            Number(values.Find(MarkerKeys[4])) is { } seconds && seconds is >= 0 and <= MaxNextUpPromptSeconds
-                ? (int)Math.Round(seconds)
-                : defaults.NextUpPromptSeconds);
+            MarkerSettings.PromptSeconds(Number(values.Find(MarkerKeys[4]))));
     }
 
     private async Task<PlaybackPreferences> ReadMainAsync(Uri server, bool orKept, CancellationToken cancellationToken)

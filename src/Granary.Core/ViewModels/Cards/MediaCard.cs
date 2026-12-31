@@ -85,9 +85,9 @@ public sealed record MediaCard(string Id, string Type, string Title)
     public bool IsWatched { get; init; }
 
     /// <summary>
-    /// Whether the artwork's top right corner shows the watch status (the web's CardWatchStatus): the watched mark, or
-    /// <see cref="EpisodesLeft"/>. Every poster of a matched title and a season's has it, a wide card does not; an
-    /// episode's still has the mark, which is Granary's own.
+    /// Whether the artwork's top right corner shows the watch status (the web's WatchStatusBadge): the watched mark, or
+    /// <see cref="EpisodesLeft"/>. Every poster of a matched title and a season's has it; a wide card and an episode's still
+    /// have the mark alone.
     /// </summary>
     public bool ShowsWatchedMark { get; init; }
 

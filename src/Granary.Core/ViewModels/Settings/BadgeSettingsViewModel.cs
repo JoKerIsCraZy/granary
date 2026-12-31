@@ -66,7 +66,10 @@ public sealed partial class BadgeSettingsViewModel : ObservableObject, IDisposab
 
     [RelayCommand]
     private Task PickStyleAsync(OverlayPresetId preset) =>
-        preset == _settings.Prefs.Preset ? Task.CompletedTask : _settings.SetPrefsAsync(_settings.Prefs with { Preset = preset });
+        IsPicked(preset, _settings.Prefs) ? Task.CompletedTask : _settings.SetPrefsAsync(_settings.Prefs with { Preset = preset, StoredPreset = null });
+
+    // A style of the web's that Granary does not have is none of the tiles.
+    private static bool IsPicked(OverlayPresetId preset, CardOverlayPrefs prefs) => prefs.StoredPreset is null && preset == prefs.Preset;
 
     /// <summary>Clears the profile's badge choices; the page asks first.</summary>
     [RelayCommand]
@@ -107,7 +110,7 @@ public sealed partial class BadgeSettingsViewModel : ObservableObject, IDisposab
         var prefs = _settings.Prefs;
         Styles = [.. OverlayPreset.All.Select(preset =>
             new BadgeStyleChoice(preset.Id, BadgeSettingsText.PresetLabel(preset.Id), BadgeSettingsText.PresetDescription(preset.Id),
-                preset.Id == prefs.Preset, PickStyleCommand))];
+                IsPicked(preset.Id, prefs), PickStyleCommand))];
 
         var offered = OverlayRegistry.All.Where(_settings.IsOffered).ToList();
         string offeredKey = string.Join(",", offered.Select(def => def.Id));
@@ -227,7 +230,7 @@ public sealed partial class BadgeRowViewModel : ObservableObject
     [RelayCommand]
     private Task PickCornerAsync(string corner) =>
         Enum.TryParse<OverlayPosition>(corner, out var position) && Enum.IsDefined(position)
-            ? _owner.UpdateAsync(Id, item => item with { Position = position })
+            ? _owner.UpdateAsync(Id, item => item with { Position = position, StoredPosition = null })
             : Task.CompletedTask;
 
     /// <summary>Picks a palette colour; null goes back to the default.</summary>
