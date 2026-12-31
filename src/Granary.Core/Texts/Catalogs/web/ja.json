@@ -59,6 +59,12 @@
       "value": "年"
     }
   ],
+  "collections.collection": [
+    {
+      "type": 0,
+      "value": "コレクション"
+    }
+  ],
   "common.back": [
     {
       "type": 0,
@@ -27475,6 +27481,12 @@
       "value": "id"
     }
   ],
+  "web.catalog.filters.loadingCount": [
+    {
+      "type": 0,
+      "value": "件数を読み込み中"
+    }
+  ],
   "web.catalog.filters.locked": [
     {
       "type": 0,
@@ -30208,6 +30220,36 @@
       "value": "自分に共有されたコレクション"
     }
   ],
+  "web.collections.pageActions.byline": [
+    {
+      "type": 0,
+      "value": "作成者："
+    },
+    {
+      "type": 8,
+      "value": "name",
+      "children": [
+        {
+          "type": 1,
+          "value": "owner"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 8,
+      "value": "readOnly",
+      "children": [
+        {
+          "type": 0,
+          "value": "読み取り専用"
+        }
+      ]
+    }
+  ],
   "web.collections.pageActions.deleteTitle": [
     {
       "type": 0,
@@ -31941,6 +31983,18 @@
     {
       "type": 0,
       "value": "監督："
+    }
+  ],
+  "web.detail.overview.less": [
+    {
+      "type": 0,
+      "value": "閉じる"
+    }
+  ],
+  "web.detail.overview.more": [
+    {
+      "type": 0,
+      "value": "もっと見る"
     }
   ],
   "web.detail.overview.revealHidden": [

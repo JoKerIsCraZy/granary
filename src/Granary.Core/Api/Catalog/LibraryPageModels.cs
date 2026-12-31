@@ -66,6 +66,13 @@ public sealed record LibraryCuratedCollection
 
     public string? PosterUrl { get; init; }
 
+    public string? Description { get; init; }
+
+    /// <summary>Presigned and short-lived; empty when there is none.</summary>
+    public string? BackdropUrl { get; init; }
+
+    public string? BackdropThumbhash { get; init; }
+
     public int ItemCount { get; init; }
 
     public int SortOrder { get; init; }

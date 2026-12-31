@@ -59,6 +59,12 @@
       "value": "年份"
     }
   ],
+  "collections.collection": [
+    {
+      "type": 0,
+      "value": "合集"
+    }
+  ],
   "common.back": [
     {
       "type": 0,
@@ -27675,6 +27681,12 @@
       "value": "id"
     }
   ],
+  "web.catalog.filters.loadingCount": [
+    {
+      "type": 0,
+      "value": "正在加载项目数量"
+    }
+  ],
   "web.catalog.filters.locked": [
     {
       "type": 0,
@@ -30436,6 +30448,36 @@
       "value": "与我共享"
     }
   ],
+  "web.collections.pageActions.byline": [
+    {
+      "type": 0,
+      "value": "由"
+    },
+    {
+      "type": 8,
+      "value": "name",
+      "children": [
+        {
+          "type": 1,
+          "value": "owner"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": "创建 · "
+    },
+    {
+      "type": 8,
+      "value": "readOnly",
+      "children": [
+        {
+          "type": 0,
+          "value": "只读"
+        }
+      ]
+    }
+  ],
   "web.collections.pageActions.deleteTitle": [
     {
       "type": 0,
@@ -32189,6 +32231,18 @@
     {
       "type": 0,
       "value": "导演："
+    }
+  ],
+  "web.detail.overview.less": [
+    {
+      "type": 0,
+      "value": "收起"
+    }
+  ],
+  "web.detail.overview.more": [
+    {
+      "type": 0,
+      "value": "更多"
     }
   ],
   "web.detail.overview.revealHidden": [

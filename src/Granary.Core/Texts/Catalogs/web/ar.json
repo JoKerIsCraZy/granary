@@ -59,6 +59,12 @@
       "value": "السنة"
     }
   ],
+  "collections.collection": [
+    {
+      "type": 0,
+      "value": "مجموعة"
+    }
+  ],
   "common.back": [
     {
       "type": 0,
@@ -41582,6 +41588,12 @@
       "value": "id"
     }
   ],
+  "web.catalog.filters.loadingCount": [
+    {
+      "type": 0,
+      "value": "جارٍ تحميل عدد العناصر"
+    }
+  ],
   "web.catalog.filters.locked": [
     {
       "type": 0,
@@ -45117,6 +45129,36 @@
       "value": "تمت مشاركتها معي"
     }
   ],
+  "web.collections.pageActions.byline": [
+    {
+      "type": 0,
+      "value": "بواسطة "
+    },
+    {
+      "type": 8,
+      "value": "name",
+      "children": [
+        {
+          "type": 1,
+          "value": "owner"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 8,
+      "value": "readOnly",
+      "children": [
+        {
+          "type": 0,
+          "value": "للقراءة فقط"
+        }
+      ]
+    }
+  ],
   "web.collections.pageActions.deleteTitle": [
     {
       "type": 0,
@@ -47472,6 +47514,18 @@
     {
       "type": 0,
       "value": "إخراج"
+    }
+  ],
+  "web.detail.overview.less": [
+    {
+      "type": 0,
+      "value": "أقل"
+    }
+  ],
+  "web.detail.overview.more": [
+    {
+      "type": 0,
+      "value": "المزيد"
     }
   ],
   "web.detail.overview.revealHidden": [

@@ -3,6 +3,7 @@ using CommunityToolkit.Mvvm.Input;
 using Granary.Core.Abstractions;
 using Granary.Core.Api.Catalog;
 using Granary.Core.Api.Images;
+using Granary.Core.Api.Profiles;
 using Granary.Core.Auth;
 using Granary.Core.Playback;
 using Granary.Core.Texts;
@@ -66,6 +67,8 @@ public sealed partial class PersonalListViewModel : ObservableObject
     private readonly ILogger<PersonalListViewModel> _logger;
     private readonly ViewerStateChanges? _changes;
     private readonly CollectionsApi? _collections;
+    private readonly LibraryPageApi? _libraryPages;
+    private readonly ProfilesApi? _profiles;
     private readonly IConfirmation? _confirmation;
     private readonly MediaCardActions? _cardActions;
     private (string? ServerId, string? ProfileId, string Source, CollectionRouteParameter? Collection)? _loadedFor;
@@ -75,10 +78,12 @@ public sealed partial class PersonalListViewModel : ObservableObject
 
     public PersonalListViewModel(ISessionManager session, CatalogApi catalog, ImageParameterCache images, INavigationService navigation,
         WatchlistTitlesViewModel titles, ILogger<PersonalListViewModel> logger, ViewerStateChanges? changes = null, CollectionsApi? collections = null,
-        IConfirmation? confirmation = null, MediaCardActions? cardActions = null, LibraryPageApi? shuffles = null)
+        IConfirmation? confirmation = null, MediaCardActions? cardActions = null, LibraryPageApi? libraryPages = null, ProfilesApi? profiles = null)
     {
         _cardActions = cardActions;
         _collections = collections;
+        _libraryPages = libraryPages;
+        _profiles = profiles;
         _confirmation = confirmation;
         _session = session;
         _catalog = catalog;
@@ -86,7 +91,7 @@ public sealed partial class PersonalListViewModel : ObservableObject
         _navigation = navigation;
         _logger = logger;
         _changes = changes;
-        Shuffle = new ShuffleAction(session, shuffles, navigation, logger, message => CollectionNotice = message);
+        Shuffle = new ShuffleAction(session, libraryPages, navigation, logger, message => CollectionNotice = message);
         Grid = new LibraryGridViewModel(catalog, logger);
         Grid.PropertyChanged += (_, e) =>
         {
@@ -216,16 +221,16 @@ public sealed partial class PersonalListViewModel : ObservableObject
     public Task ShowCollectionAsync(CollectionRouteParameter collection)
     {
         ArgumentNullException.ThrowIfNull(collection);
-        Task owner = Task.CompletedTask;
         if (collection != _collection)
         {
             Show(collection.Source, collection.Title, collection);
-            owner = ReadCollectionAsync(collection);
         }
+        // The same one again too: its editor may have changed its name and description.
+        var hero = ReadCollectionAsync(collection);
         Titles.Deactivate();
         var shuffle = Shuffle.LoadAsync(_session.ActiveServer, _session.ProfileId, CancellationToken.None);
         ShowCollectionShuffle();
-        return Task.WhenAll(LoadUnlessCurrentAsync(), owner, shuffle);
+        return Task.WhenAll(LoadUnlessCurrentAsync(), hero, shuffle);
     }
 
     private void ShowCollectionShuffle() =>
@@ -239,6 +244,7 @@ public sealed partial class PersonalListViewModel : ObservableObject
         _collection = collection;
         CollectionNotice = "";
         IsOwnCollection = CanEditCollection = false;
+        ClearHero();
         Source = source;
         LeaveHistory();
         IsTitlesTab = false;

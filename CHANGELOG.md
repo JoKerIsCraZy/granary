@@ -66,8 +66,10 @@ release's section is what its update says it changes (docs/release.md).
 - The player gets ready in the background once you have looked at a title for a second, so the first Play after a start
   rarely makes the window pause.
 - Every page now opens with the same heading, as on Silo's web: the title at one size and height, one line under it and the
-  page's buttons at the right. Favorites, Watchlist, History and collections show their count under the title.
+  page's buttons at the right. Favorites, Watchlist and History show their count under the title.
   Notifications, issues and settings start at the page's left margin instead of being centred. The Calendar stays as it was.
+- A collection's page opens as on Silo's web: its backdrop from edge to edge behind a large name, its description, whose it
+  is when another profile shares it, and Shuffle, Edit and ⋯ at the right. The count stands after the menus.
 - **Collections** is now one wall of posters across the page, as on Silo's web. Pills above it show all collections, yours,
   the shared ones, the server's or one library's, each with its count.
 

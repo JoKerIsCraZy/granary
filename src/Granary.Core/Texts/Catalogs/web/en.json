@@ -59,6 +59,12 @@
       "value": "Year"
     }
   ],
+  "collections.collection": [
+    {
+      "type": 0,
+      "value": "Collection"
+    }
+  ],
   "common.back": [
     {
       "type": 0,
@@ -30588,6 +30594,12 @@
       "value": "id"
     }
   ],
+  "web.catalog.filters.loadingCount": [
+    {
+      "type": 0,
+      "value": "Loading item count"
+    }
+  ],
   "web.catalog.filters.locked": [
     {
       "type": 0,
@@ -33485,6 +33497,36 @@
       "value": "Shared with me"
     }
   ],
+  "web.collections.pageActions.byline": [
+    {
+      "type": 0,
+      "value": "by "
+    },
+    {
+      "type": 8,
+      "value": "name",
+      "children": [
+        {
+          "type": 1,
+          "value": "owner"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 8,
+      "value": "readOnly",
+      "children": [
+        {
+          "type": 0,
+          "value": "Read-only"
+        }
+      ]
+    }
+  ],
   "web.collections.pageActions.deleteTitle": [
     {
       "type": 0,
@@ -35329,6 +35371,18 @@
     {
       "type": 0,
       "value": "Directed by"
+    }
+  ],
+  "web.detail.overview.less": [
+    {
+      "type": 0,
+      "value": "Less"
+    }
+  ],
+  "web.detail.overview.more": [
+    {
+      "type": 0,
+      "value": "More"
     }
   ],
   "web.detail.overview.revealHidden": [

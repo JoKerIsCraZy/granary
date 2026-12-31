@@ -59,6 +59,12 @@
       "value": "Ano"
     }
   ],
+  "collections.collection": [
+    {
+      "type": 0,
+      "value": "Coleção"
+    }
+  ],
   "common.back": [
     {
       "type": 0,
@@ -33476,6 +33482,12 @@
       "value": "id"
     }
   ],
+  "web.catalog.filters.loadingCount": [
+    {
+      "type": 0,
+      "value": "Carregando a contagem de itens"
+    }
+  ],
   "web.catalog.filters.locked": [
     {
       "type": 0,
@@ -36532,6 +36544,36 @@
       "value": "Compartilhadas comigo"
     }
   ],
+  "web.collections.pageActions.byline": [
+    {
+      "type": 0,
+      "value": "por "
+    },
+    {
+      "type": 8,
+      "value": "name",
+      "children": [
+        {
+          "type": 1,
+          "value": "owner"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 8,
+      "value": "readOnly",
+      "children": [
+        {
+          "type": 0,
+          "value": "Somente leitura"
+        }
+      ]
+    }
+  ],
   "web.collections.pageActions.deleteTitle": [
     {
       "type": 0,
@@ -38531,6 +38573,18 @@
     {
       "type": 0,
       "value": "Direção de"
+    }
+  ],
+  "web.detail.overview.less": [
+    {
+      "type": 0,
+      "value": "Menos"
+    }
+  ],
+  "web.detail.overview.more": [
+    {
+      "type": 0,
+      "value": "Mais"
     }
   ],
   "web.detail.overview.revealHidden": [
