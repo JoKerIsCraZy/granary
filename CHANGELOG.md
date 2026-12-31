@@ -33,6 +33,8 @@ release's section is what its update says it changes (docs/release.md).
   reorder or hide them, change the hero and choose how Next Up works. Export a layout or preview one before importing it.
 - **Issues** lets you follow problems you reported, reply to an administrator, mark a fix or reopen a report.
   Administrators can search the queue, reply to one reporter or everyone and resolve or dismiss an issue.
+- **Change server** in the profile menu, under Switch Profile, opens Settings → Servers. It shows once more than one
+  server is saved.
 
 ### Changed
 

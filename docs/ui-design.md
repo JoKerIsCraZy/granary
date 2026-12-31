@@ -269,7 +269,8 @@ View models build `MediaCard`s with the texts already worded; the controls only 
   account's, else "?") in bold 12 px on the accent, in the colour labels have on it. The avatar's middle is on the other
   icons' line and the name on the other labels'. Its menu starts with the web's label: the 40 px avatar (a 14 px
   letter), the name in 14 px semibold and, when the account's name is another, that in 11 px muted under it; then Switch
-  Profile and Logout, in the web's words (the servers are in Settings → Servers). The label takes no focus or click and
+  Profile and Logout, in the web's words. Between them, while more than one server is saved, Change server (the apps'
+  words) opens Settings → Servers, with that page's icon; the web's menu has no such entry. The label takes no focus or click and
   is no menu item for a screen reader; the entry stays "Elena menu". Another profile shows its letter at once, then its
   picture; a picture changed elsewhere shows when the sidebar reads the profile again, five minutes at most; a picture
   whose address the server signed anew stays until the new one is decoded. While a sign-out runs, which can take about
