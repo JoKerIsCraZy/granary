@@ -1333,6 +1333,10 @@ SiloHttp ─▶ ClientIdentityHandler ─▶ AuthenticationHandler ─▶ Socket
 - `ShellViewModel` navigates on state changes. Pages change the session; they do not navigate after
   sign-in themselves. A start that cannot reach the server opens the remembered profile's downloads instead of Home
   (Downloads, "Offline start").
+- Admin → Logs ties the server, administrator and profile to one visit in `AdminLogsViewModel`. The stream
+  keeps 100 distinct entries, batching appends over 75 ms. A new filter, history request or closed visit cancels
+  the old receive loop. The detail sheet closes on access loss. Server messages, attributes and tickets remain
+  out of Granary's own logs.
 - Admin → Insights uses the existing Activity view for live streams. `InsightReportsViewModel` owns the page's
   administrator, available filters and current report. Changing tabs cancels ongoing reads. Each response is checked
   against the page's account and profile before it reaches the view. `InsightPresentation` turns typed API results

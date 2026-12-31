@@ -140,6 +140,11 @@ public sealed partial class AdminPage : Page, IDockSpace, IPadSections
                     Show(_activity);
                     await _activity.ActivateAsync();
                     break;
+                case AdminPages.Logs:
+                    var logs = new AdminLogsView(TakeLogSession());
+                    Show(logs);
+                    await logs.ActivateAsync();
+                    break;
                 case AdminPages.Insights:
                     if (_insights is null)
                     {
@@ -227,6 +232,10 @@ public sealed partial class AdminPage : Page, IDockSpace, IPadSections
     private void DeactivateAll()
     {
         _navigation++;
+        if (PageHost.Content is AdminLogsView logs)
+        {
+            logs.Deactivate();
+        }
         _requests?.Deactivate();
         _requests = null;
         if (PageHost.Content is AdminDiagnosticsView diagnostics)

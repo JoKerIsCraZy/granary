@@ -85,6 +85,12 @@
                                     <TextBlock Text="{x:Bind t:AppText.Get('web.admin.shell.nav.page.insights.label')}" FontSize="14" />
                                 </StackPanel>
                             </ListViewItem>
+                            <ListViewItem Tag="logs" AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.shell.nav.page.logs.label')}">
+                                <StackPanel Orientation="Horizontal" Spacing="12">
+                                    <FontIcon Glyph="&#xE8A5;" FontSize="14" />
+                                    <TextBlock Text="{x:Bind t:AppText.Get('web.admin.shell.nav.page.logs.label')}" FontSize="14" />
+                                </StackPanel>
+                            </ListViewItem>
                         </ListView>
                         <TextBlock Text="{x:Bind ManageHeading}" Margin="8,16,0,6" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" FontSize="11"
                                    CharacterSpacing="150" Foreground="{StaticResource SiloMutedBrush}" AutomationProperties.HeadingLevel="Level2" />

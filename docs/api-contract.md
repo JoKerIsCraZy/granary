@@ -1518,6 +1518,10 @@ web's Dashboard, Activity and Insights. It sends Activity's commands, reads what
 - Playback history drill-downs carry the report's `started_after` and exclusive `started_before`, library, user and
   profile. A movie sets `media_item_id` and a show sets `series_id`. Device links may add `client_name`,
   `device_platform`, `source_video_codec`, `adaptation_reason`, `play_method` and `subtitle_burn_in`.
+- Logs streams `app` or `audit` via `/api/v2/admin/logs/ws`. A single POST to `/api/v2/admin/logs/ws-ticket`
+  supplies a short-lived ticket for the second subprotocol, after `silo.admin-logs.v2`. The URL holds filters
+  only. Reconnect requests a fresh ticket. History reads `GET /api/v2/admin/logs/{app|audit}` and its opaque
+  `page.next_cursor`. The bridge can send numeric IDs while HTTP sends strings.
 - Live Activity consumes the existing sessions channel and periodic reads. Opening the console requests
   `GET /api/v2/admin/logs/app` with `component=ffmpeg`, `playback_session_id` and `limit=12`.
 - `GET /api/v2/admin/dashboard/layout` returns the layout and its ETag. Adding a report uses
