@@ -131,10 +131,17 @@
             const bounds = main.getBoundingClientRect();
             const box = target.getClientRects()[0];
             if (!box) return;
-            const loc = distance() + (yAxis() ? box.top - bounds.top :
-                settings.rtl || vertical() ? bounds.right - box.right : box.left - bounds.left);
-            if (paged()) position(Math.min(pages() - 1, Math.max(0, Math.floor(loc / stride()))) / pages());
-            else scrollToOffset(loc - 32);
+            // Match the inline start used by scrollToOffset, including bottom-to-top vertical pages.
+            const delta = yAxis()
+                ? vertical() && settings.rtl ? bounds.bottom - box.bottom : box.top - bounds.top
+                : settings.rtl || vertical() ? bounds.right - box.right : box.left - bounds.left;
+            const loc = distance() + delta;
+            if (paged()) {
+                position(Math.min(pages() - 1, Math.max(0, Math.floor(loc / stride()))) / pages());
+            } else {
+                scrollToOffset(loc - 32);
+                place = extent() > 0 ? clamp(distance() / extent()) : 0;
+            }
         }
     }
 

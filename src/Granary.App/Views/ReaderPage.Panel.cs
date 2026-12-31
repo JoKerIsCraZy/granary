@@ -12,6 +12,7 @@ namespace Granary.App.Views;
 public sealed partial class ReaderPage
 {
     private Button? _tab;
+    private NumberBox? _pageNumber;
     private CancellationTokenSource? _search;
     private string _query = "";
     private ContentDialog? _dialog;
@@ -68,6 +69,7 @@ public sealed partial class ReaderPage
     private void DrawPanel()
     {
         CancelSearch();
+        _pageNumber = null;
         PanelBody.Children.Clear();
         if (!_panelOpen || _vm.Book is not { } book)
         {
@@ -174,21 +176,33 @@ public sealed partial class ReaderPage
         }
         else if (_pages > 0)
         {
-            var page = new NumberBox { Minimum = 1, Maximum = _pages, Value = _page + 1, SmallChange = 1,
+            var page = _pageNumber = new NumberBox { Minimum = 1, Maximum = _pages, Value = _displayedPage + 1, SmallChange = 1,
                 SpinButtonPlacementMode = NumberBoxSpinButtonPlacementMode.Compact };
             AutomationProperties.SetName(page, T("toolbar.progress"));
-            page.ValueChanged += (sender, e) =>
-            {
-                if (double.IsFinite(e.NewValue))
-                {
-                    _ = PictureAsync((int)Math.Round(e.NewValue) - 1, move: true);
-                }
-            };
+            page.ValueChanged += OnPageNumberChanged;
             PanelBody.Children.Add(Line(page, Label("/ " + AppText.Number(_pages), muted: true)));
         }
         else
         {
             PanelBody.Children.Add(Label(T("toc.empty"), muted: true));
+        }
+    }
+
+    private void OnPageNumberChanged(NumberBox sender, NumberBoxValueChangedEventArgs e)
+    {
+        if (sender == _pageNumber && double.IsFinite(e.NewValue))
+        {
+            _ = PictureAsync((int)Math.Round(e.NewValue) - 1, move: true);
+        }
+    }
+
+    private void UpdatePageNumber()
+    {
+        if (_pageNumber is { } page)
+        {
+            page.ValueChanged -= OnPageNumberChanged;
+            page.Value = _displayedPage + 1;
+            page.ValueChanged += OnPageNumberChanged;
         }
     }
 
@@ -234,6 +248,7 @@ public sealed partial class ReaderPage
             results.Children.Clear();
             if (_query.Length == 0)
             {
+                run.IsEnabled = true;
                 return;
             }
             var request = _search = new CancellationTokenSource();
@@ -381,7 +396,7 @@ public sealed partial class ReaderPage
 
     private async void OnBookmark(object sender, RoutedEventArgs e)
     {
-        double? fraction = _pages > 0 ? (double)_page / _pages : null;
+        double? fraction = _pages > 0 ? (double)_displayedPage / _pages : null;
         if (await _vm.BookmarkAsync(fraction))
         {
             _tab = NotesTab;

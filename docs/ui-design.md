@@ -2408,7 +2408,9 @@ The 40 px progress strip underneath remains available with the panel closed.
 
 The 320 px panel has Contents, Search, Notes and Settings tabs. It docks on the right at 1024 px and above
 and overlays narrower pages. Comics start with it closed. Contents lists the book sections or series
-chapters. Page images have a page number control and zoom. Text search returns up to 1000 matches.
+chapters. Page images have a page number control and zoom. While the next page loads, a bookmark still
+refers to the visible page. Image brightness ranges from 70% to 100% and text brightness from 70% to 125%.
+Text search returns up to 1000 matches.
 Selecting text enables highlighting. Bookmarks and notes use the current position. A saved annotation can be
 edited or deleted only with its version. The page can follow the next chapter of a manga series.
 

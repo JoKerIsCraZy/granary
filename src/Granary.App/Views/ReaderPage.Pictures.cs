@@ -66,7 +66,8 @@ public sealed partial class ReaderPage
             return;
         }
         int drawing = ++_drawing;
-        _page = index;
+        // Consecutive turns build on the latest request. A bookmark belongs to the last image actually drawn.
+        _requestedPage = index;
         var ct = _render.Token;
         try
         {
@@ -105,6 +106,8 @@ public sealed partial class ReaderPage
                 return;
             }
             Sheet.Source = bitmap;
+            _displayedPage = index;
+            UpdatePageNumber();
             Picture.ChangeView(0, 0, 1, disableAnimation: true);
             Message.Text = "";
             FileFormat.Text = $"{book.Format.ToUpperInvariant()}  ·  {AppText.Number(index + 1)} / {AppText.Number(_pages)}";
@@ -120,7 +123,8 @@ public sealed partial class ReaderPage
         {
             if (!ct.IsCancellationRequested && drawing == _drawing)
             {
-                Sheet.Source = null;
+                _requestedPage = _displayedPage;
+                UpdatePageNumber();
                 Failed(T("error.unsupportedOrCorrupted"));
             }
         }

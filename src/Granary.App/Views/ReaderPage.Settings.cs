@@ -83,7 +83,10 @@ public sealed partial class ReaderPage
             Choice(T("settings.font"), prefs.FontFamily, fonts, font => Set(_vm.Settings with { FontFamily = font }));
             Range(T("settings.fontSize"), prefs.FontSize, 80, 180, 1, "%", n => Set(_vm.Settings with { FontSize = (int)n }));
         }
-        Range(T("settings.brightness"), prefs.FontBrightness, 70, 125, 1, "%", n => Set(_vm.Settings with { FontBrightness = (int)n }));
+        // Images use opacity. Leave brighter text settings intact when opening an image version.
+        int maximum = text ? 125 : 100;
+        Range(T("settings.brightness"), Math.Min(maximum, prefs.FontBrightness), 70, maximum, 1, "%",
+            n => Set(_vm.Settings with { FontBrightness = (int)n }));
         if (text)
         {
             Range(T("settings.lineHeight"), prefs.LineHeight, 1.1, 2.4, .05, "", n => Set(_vm.Settings with { LineHeight = n }));

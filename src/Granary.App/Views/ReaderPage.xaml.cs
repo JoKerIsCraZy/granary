@@ -29,7 +29,8 @@ public sealed partial class ReaderPage : Page, IArrivalFocus
     private bool _panelOpen = true;
     private CancellationTokenSource? _render;
     private int _chapter;
-    private int _page;
+    private int _displayedPage;
+    private int _requestedPage;
     private int _pages;
 
     public ReaderPage()
@@ -130,6 +131,7 @@ public sealed partial class ReaderPage : Page, IArrivalFocus
         ReleaseDisplay();
         CloseText();
         ClosePictures();
+        _pageNumber = null;
         PanelBody.Children.Clear();
         Files.Items.Clear();
         Files.Visibility = Visibility.Collapsed;
@@ -140,7 +142,7 @@ public sealed partial class ReaderPage : Page, IArrivalFocus
         PanelToggle.IsEnabled = Ruler.IsEnabled = Highlight.IsEnabled = Bookmark.IsEnabled = false;
         Previous.IsEnabled = Next.IsEnabled = SaveFile.IsEnabled = Scrub.IsEnabled = false;
         _selection = null;
-        _page = _pages = _chapter = 0;
+        _displayedPage = _requestedPage = _pages = _chapter = 0;
     }
 
     private async Task OpenAsync(string id, string? fileId = null, bool switching = false)
@@ -151,6 +153,7 @@ public sealed partial class ReaderPage : Page, IArrivalFocus
         }
         int visit = ++_visit;
         _working = true;
+        Files.IsEnabled = Advance.IsEnabled = false;
         try
         {
             StopContent();
@@ -184,7 +187,6 @@ public sealed partial class ReaderPage : Page, IArrivalFocus
             FileFormat.Text = (_vm.File?.Format ?? book.Format).ToUpperInvariant();
             bool comic = book.Format is "cbz" or "cbr";
             Ruler.Visibility = Show(!comic);
-            Bookmark.IsEnabled = _vm.CanAnnotate;
             _panelOpen = !comic && ActualWidth >= 1024;
             _tab = ContentsTab;
             Adapt();
@@ -216,6 +218,7 @@ public sealed partial class ReaderPage : Page, IArrivalFocus
             if (visit == _visit)
             {
                 _working = false;
+                Files.IsEnabled = Advance.IsEnabled = true;
             }
         }
     }
@@ -399,7 +402,7 @@ public sealed partial class ReaderPage : Page, IArrivalFocus
         }
         else if (_pages > 0)
         {
-            _ = PictureAsync(Math.Clamp(_page + direction, 0, _pages - 1), move: true);
+            _ = PictureAsync(Math.Clamp(_requestedPage + direction, 0, _pages - 1), move: true);
         }
     }
 
