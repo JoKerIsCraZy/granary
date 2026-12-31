@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    The guide's grid, as the web's GuideGrid.tsx: channels down, time across, with a ruler over it and the channels at its left. Its
+    parts are drawn in code (GuideGridView.Draw.cs), only those on screen: a schedule is sixteen days of thousands of channels.
+    Time runs from left to right in every language.
+-->
+<UserControl
+    x:Class="Granary.App.Controls.LiveTv.Guide.GuideGridView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:guide="using:Granary.App.Controls.LiveTv.Guide"
+    FlowDirection="LeftToRight"
+    IsTabStop="False"
+    ManipulationMode="None">
+
+    <Grid>
+        <Grid x:Name="Frame" CornerRadius="16" BorderThickness="1" BorderBrush="#FF28282E" Background="#FF1C1C20" ManipulationMode="None"
+              SizeChanged="OnFrameSizeChanged" PointerWheelChanged="OnWheel">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="36" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition x:Name="ChannelColumn" Width="304" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <Grid x:Name="Lanes" Grid.Row="1" Grid.Column="1" Background="Transparent" SizeChanged="OnClippedSizeChanged">
+                <!-- The lines of time, under everything. -->
+                <Canvas x:Name="Lines" IsHitTestVisible="False" AutomationProperties.AccessibilityView="Raw">
+                    <Canvas.RenderTransform>
+                        <TranslateTransform x:Name="LinesShift" />
+                    </Canvas.RenderTransform>
+                    <Rectangle x:Name="NowLine" Width="2" Fill="#FFDC2626" />
+                    <Rectangle x:Name="StartLine" Width="2" Fill="#B3A4A4AE" />
+                    <Border x:Name="Tail" Width="176" BorderBrush="#B3A4A4AE" BorderThickness="2,0,0,0" />
+                </Canvas>
+                <Canvas x:Name="RowLines" IsHitTestVisible="False" />
+                <Canvas x:Name="Waiting" IsHitTestVisible="False" />
+                <Canvas x:Name="Cells">
+                    <Canvas.RenderTransform>
+                        <TranslateTransform x:Name="CellsShift" />
+                    </Canvas.RenderTransform>
+                </Canvas>
+                <Canvas x:Name="Failed" />
+            </Grid>
+
+            <Grid x:Name="HeadsView" Grid.Row="1" Background="#FF1C1C20" SizeChanged="OnClippedSizeChanged">
+                <Canvas x:Name="Heads">
+                    <Canvas.RenderTransform>
+                        <TranslateTransform x:Name="HeadsShift" />
+                    </Canvas.RenderTransform>
+                </Canvas>
+                <Border Width="1" HorizontalAlignment="Right" Background="#FF28282E" />
+            </Grid>
+
+            <Grid x:Name="RulerView" Grid.Column="1" SizeChanged="OnClippedSizeChanged">
+                <Canvas x:Name="Ruler" AutomationProperties.AccessibilityView="Raw">
+                    <Canvas.RenderTransform>
+                        <TranslateTransform x:Name="RulerShift" />
+                    </Canvas.RenderTransform>
+                    <Border x:Name="RulerStart" Height="35" BorderBrush="#B3A4A4AE" BorderThickness="2,0,0,0" Padding="8,0,4,0" Background="#FF1C1C20" Canvas.ZIndex="2">
+                        <TextBlock x:Name="RulerStartText" FontSize="12" VerticalAlignment="Center" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold"
+                                   Foreground="{StaticResource SiloMutedBrush}" />
+                    </Border>
+                    <Border x:Name="RulerEnd" Width="176" Height="35" BorderBrush="#B3A4A4AE" BorderThickness="2,0,0,0" Padding="8,0,0,0">
+                        <TextBlock x:Name="RulerEndText" FontSize="12" VerticalAlignment="Center" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold"
+                                   Foreground="{StaticResource SiloMutedBrush}" />
+                    </Border>
+                </Canvas>
+                <Canvas>
+                    <Border x:Name="NowPill" Height="20" CornerRadius="10" Background="#FFDC2626" Canvas.Top="8" IsHitTestVisible="False">
+                        <TextBlock x:Name="NowPillText" FontSize="11" HorizontalAlignment="Center" VerticalAlignment="Center" FontFamily="{StaticResource SiloFontSemiBold}"
+                                   FontWeight="SemiBold" Foreground="White" Typography.NumeralAlignment="Tabular" />
+                    </Border>
+                </Canvas>
+            </Grid>
+            <Grid x:Name="ColumnHeader" Padding="12,0" ColumnSpacing="8" Background="#FF1C1C20" BorderBrush="#FF28282E" BorderThickness="0,0,1,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock x:Name="ColumnTitle" FontSize="11" CharacterSpacing="50" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                           FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" Foreground="{StaticResource SiloMutedBrush}" />
+                <TextBlock x:Name="ColumnCount" Grid.Column="1" FontSize="11" CharacterSpacing="50" VerticalAlignment="Center" Typography.NumeralAlignment="Tabular"
+                           FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" Foreground="{StaticResource SiloMutedBrush}" AutomationProperties.AccessibilityView="Raw" />
+            </Grid>
+            <Border Grid.ColumnSpan="2" Height="1" VerticalAlignment="Bottom" Background="#FF28282E" IsHitTestVisible="False" />
+        </Grid>
+
+        <!-- Beside the grid, not in it: the grid is one place for Tab, and the handle is the next. -->
+        <Canvas>
+            <guide:GuideColumnHandle x:Name="Handle" Height="36" Canvas.Top="1" />
+            <!-- The whole name of a channel the keyboard is on, where its row cuts it. -->
+            <Border x:Name="FullName" MaxWidth="320" Padding="10,6" CornerRadius="8" Background="#FF1C1C20" BorderBrush="#FF28282E" BorderThickness="1" Visibility="Collapsed"
+                    IsHitTestVisible="False" AutomationProperties.AccessibilityView="Raw">
+                <TextBlock x:Name="FullNameText" FontSize="14" LineHeight="20" TextWrapping="Wrap" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold"
+                           Foreground="{StaticResource SiloForegroundBrush}" />
+            </Border>
+        </Canvas>
+    </Grid>
+</UserControl>

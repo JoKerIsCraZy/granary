@@ -175,6 +175,31 @@ public sealed record TvChannelPage(
     string? SearchRevision = null,
     bool? SearchPartial = null);
 
+/// <summary>Channels with what they show over a stretch of time (<c>GET /api/v2/tv/guide</c>).</summary>
+/// <param name="Items">The page's channels, each with cells that tile the page's time.</param>
+/// <param name="End">Where every row of this page ends: earlier than asked for when one channel alone would be too much for an answer.</param>
+/// <param name="Summaries">What the library knows of the programs, by <see cref="TvProgram.MediaItemId"/>.</param>
+public sealed record TvGuidePage(
+    IReadOnlyList<TvGuideRow> Items,
+    DateTimeOffset Start,
+    DateTimeOffset End,
+    DateTimeOffset ServerTime,
+    PageInfo? Page = null,
+    string? LineupRevision = null,
+    TvListPosition? Position = null,
+    string? SearchRevision = null,
+    bool? SearchPartial = null,
+    IReadOnlyDictionary<string, TvProgramSummary>? Summaries = null);
+
+public sealed record TvGuideRow(TvChannel Channel, IReadOnlyList<TvGuideCell> Cells);
+
+/// <summary>A part of a channel's time, cut to the time asked for.</summary>
+/// <param name="Status"><c>program</c>, <c>block</c> or <c>unavailable</c>; one not known here counts as unavailable.</param>
+public sealed record TvGuideCell(DateTimeOffset StartAt, DateTimeOffset EndAt, string Status, TvProgram? Program = null, TvGuideBlock? Block = null);
+
+/// <summary>A run of short programs the guide shows as one entry: when it starts and ends, and how many it holds.</summary>
+public sealed record TvGuideBlock(DateTimeOffset StartAt, DateTimeOffset EndAt, int ProgramCount);
+
 /// <summary>An administrator's set of channels the profile is offered.</summary>
 /// <param name="Hidden">The profile hid it from its lists; it is listed only when asked for.</param>
 public sealed record TvCollection(string Id, string Name, int ChannelCount, bool Hidden = false, IReadOnlyList<string>? ChannelIds = null);

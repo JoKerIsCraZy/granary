@@ -725,8 +725,9 @@ once between them. The page's load waits for neither.
   or what follows asks it, so a PC whose clock is wrong shows the right program.
 - `LiveTvTimeZone` is the profile's zone (`tv.timezone`), this PC's until it picks one. `TvZone` writes times in it.
 - `LiveTvChanges` carries the news of the events stream (docs/api-contract.md, 12) to the page.
-- `LiveTvChoices` keeps how each profile left the page: the layout, favorites, and the collection or group, in
-  `live-tv.json` in the data directory, by "server id/profile id". The program type and the search are not kept.
+- `LiveTvChoices` keeps how each profile left the page: the view, the layout, favorites, the collection or group, and the guide's
+  colors, row height, panel and column width, in `live-tv.json` in the data directory, by "server id/profile id". The program type
+  and the search are not kept.
 
 `LiveTvViewModel` is the page, in parts by area: its state and header, the filters, the lists, and the viewer's marks.
 What a list shows is an `OnNowList`, one for the page or one per shelf:
@@ -748,6 +749,24 @@ programs it read by the clock (`TvProgramTimes.PlayingAt`) and asks the server a
 `ContinueChannelViewModel` follows the channel watched last (`LastTvChannel`, the setting `tv.last_channel`) in the same way,
 with a read of its own, since that channel need not be in any list. The player lies over the page, which stays: the
 page hears from `LastTvChannel.Changed` that another channel was watched.
+
+**The guide** (`ViewModels/LiveTv/Guide`, `LiveTv/Guide`) is the page's other view, made when it is first shown:
+
+- `GuideSheet` is one list over a stretch of time. The list's length places every row at once; the rows and the time on screen are
+  read in blocks of 50 channels (`GuideBlocks`), then a little around them. A view that moves fast is read where it stops,
+  at most four reads run at a time, and at most 64 blocks are held. What holds now is read again every five minutes and when the
+  events stream says so. Blocks of another lineup are drawn until the new ones are in, and the channel at the top stays there.
+- `GuideRows` joins what the blocks have of a channel to one row of cells, which are known by their program from read to read, so
+  a cell keeps its place, its focus and what it drew.
+- `GuideGridViewModel` holds the place in the list and in time, the size and the focus, and answers keys, drags and the wheel
+  (`GuideMotion`) in pixels: all of it is tested without a window. `GuideViewModel` has the jumps, the selection, the matches of a
+  search and the panel, `GuideHoverViewModel` the timing of the hover card.
+- `GuideGridView` in the App draws only what is on screen, with elements it uses again, on canvases it moves itself: WinUI's
+  scrolling goes one way at a time and cannot hold a column and a ruler still.
+- A page that needs the window's width says so with `IWantsRoom`, and `MainWindow` shows the sidebar as the rail meanwhile.
+- `LiveTvGuideRouteParameter` opens the page on the guide at a channel and a time: from the player's Full guide button, and from a
+  later program that the player's channel list found. The player becomes the bar first (`PlayerViewModel.MinimizeAsked`). A channel
+  watched from the guide while another plays in the bar goes to that player (`ChannelWatchViewModel.Pick`), not to a new one.
 
 In the App, `OnNowChannels` and `OnNowShelf` tell their list which cards are on screen (`OnNowList.SetShown`) and have the next
 page read as the end comes near. A channel without a color of its own takes one from its logo (`LogoPalette` in Core counts the

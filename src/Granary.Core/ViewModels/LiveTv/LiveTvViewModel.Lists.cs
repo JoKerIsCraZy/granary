@@ -91,6 +91,12 @@ public sealed partial class LiveTvViewModel
         {
             return;
         }
+        if (View == LiveTvView.FullGuide)
+        {
+            CloseLists();
+            ArrangeGuide();
+            return;
+        }
         Layout = _pickedLayout ?? (_isLineupKnown ? (ChannelCount ?? 0) > LongLineup ? OnNowLayout.Shelves : OnNowLayout.Cards : null);
         // Shelves are for the whole lineup: a filter or a search already narrows it.
         bool shelving = Layout is null or OnNowLayout.Shelves && !IsNarrowed;
@@ -174,6 +180,12 @@ public sealed partial class LiveTvViewModel
     }
 
     private OnNowList NewList(TvFilter filter, int pageSize, int maxPages) => new(this, filter, pageSize, maxPages, _time, _logger);
+
+    private void CloseAll()
+    {
+        CloseLists();
+        CloseGuide();
+    }
 
     private void CloseLists()
     {
@@ -281,6 +293,7 @@ public sealed partial class LiveTvViewModel
             {
                 list.Schedule();
             }
+            Guide?.CheckLineup();
             Continue.Refresh();
             _ = ReloadLineupAsync();
         }

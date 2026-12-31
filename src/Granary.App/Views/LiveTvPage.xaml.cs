@@ -1,6 +1,7 @@
 using System.ComponentModel;
 using Granary.App.Controls;
 using Granary.App.Controls.LiveTv;
+using Granary.Core.Abstractions;
 using Granary.Core.Api.LiveTv;
 using Granary.Core.LiveTv;
 using Granary.Core.Texts;
@@ -18,14 +19,18 @@ using Windows.System;
 
 namespace Granary.App.Views;
 
-/// <summary>Live TV: what the profile's channels show now.</summary>
-public sealed partial class LiveTvPage : Page, IPageOverlay
+/// <summary>Live TV: the schedule of the profile's channels, or what they show now.</summary>
+public sealed partial class LiveTvPage : Page, IPageOverlay, IWantsRoom
 {
     // The web's breakpoints of its page: narrower, buttons show their pictures alone and the filters take two lines.
     private const double WidthForLabels = 1024;
     private const double WidthForPicker = 640;
     private const double WidthForOneLine = 820;
-    private const double WidthForSearchBeside = 620;
+    private const double WidthForSearchBeside = 860;
+
+    // Under the channels; the guide goes down to the web's gutter.
+    private const double RoomBelow = 48;
+    private const double RoomBelowGuide = 32;
 
     private static readonly Brush None = new SolidColorBrush(Colors.Transparent);
 
@@ -41,18 +46,28 @@ public sealed partial class LiveTvPage : Page, IPageOverlay
     /// <summary>"Live TV is not available", with the page's name.</summary>
     public string UnavailableTitle => AppText.Get("web.tv.unavailable.title", ("label", AppText.Get("web.tv.title")));
 
+    public event EventHandler? WantsRoomChanged;
+
+    /// <summary>The guide takes the sidebar's room, as on the web.</summary>
+    public bool WantsRoom => ViewModel.IsFullGuide;
+
     public event EventHandler? OverlayChanged;
 
-    public bool IsOverlayOpen => ViewModel.Details is not null;
+    public bool IsOverlayOpen => Sheet.IsOpen || GuideSheet.IsOpen;
 
     bool IPageOverlay.CloseOverlay()
     {
-        if (!IsOverlayOpen)
+        if (ViewModel.Details is not null)
         {
-            return false;
+            ViewModel.CloseDetailsCommand.Execute(null);
+            return true;
         }
-        ViewModel.CloseDetailsCommand.Execute(null);
-        return true;
+        if (ViewModel.Guide is { IsSheetOpen: true } guide)
+        {
+            guide.CloseDetailsCommand.Execute(null);
+            return true;
+        }
+        return ViewModel.IsFullGuide && FullGuide.ClosesByKey();
     }
 
     protected override async void OnNavigatedTo(NavigationEventArgs e)
@@ -62,6 +77,10 @@ public sealed partial class LiveTvPage : Page, IPageOverlay
         if (e.NavigationMode != NavigationMode.Back)
         {
             Scroller.ChangeView(null, 0, null, disableAnimation: true);
+            if (e.Parameter is LiveTvGuideRouteParameter guide)
+            {
+                ViewModel.OpenGuide(guide);
+            }
         }
         try
         {
@@ -94,11 +113,25 @@ public sealed partial class LiveTvPage : Page, IPageOverlay
         {
             Announcer.Announce(this, ViewModel.EmptyTitle, "LiveTvEmpty");
         }
-        else if (e.PropertyName == nameof(LiveTvViewModel.Details))
+        else if (e.PropertyName == nameof(LiveTvViewModel.IsFullGuide))
         {
-            OverlayChanged?.Invoke(this, EventArgs.Empty);
+            FillWindow();
+            WantsRoomChanged?.Invoke(this, EventArgs.Empty);
         }
     }
+
+    // The guide takes the window down to its lower edge, and scrolls in itself. On Now is as long as it is, and the page scrolls.
+    private void FillWindow()
+    {
+        Body.Padding = new Thickness(48, 32, 48, ViewModel.IsFullGuide ? RoomBelowGuide : RoomBelow);
+        if (ViewModel.IsFullGuide && FullGuide.Visibility == Visibility.Visible && Scroller.ViewportHeight > 0)
+        {
+            double top = FullGuide.TransformToVisual(Body).TransformPoint(default).Y;
+            FullGuide.FillHeight(Scroller.ActualHeight - top - RoomBelowGuide);
+        }
+    }
+
+    private void OnScrollerSizeChanged(object sender, SizeChangedEventArgs e) => FillWindow();
 
     // Labels go first as the page narrows, then the filters take a second line, then the search.
     private void OnBodySizeChanged(object sender, SizeChangedEventArgs e)
@@ -107,9 +140,10 @@ public sealed partial class LiveTvPage : Page, IPageOverlay
         var labels = width >= WidthForLabels ? Visibility.Visible : Visibility.Collapsed;
         HideText.Visibility = ManageText.Visibility = CardsText.Visibility = ShelvesText.Visibility = ListText.Visibility = labels;
         PickerText.Visibility = width >= WidthForPicker ? Visibility.Visible : Visibility.Collapsed;
-        SearchArea.Width = width >= WidthForLabels ? 320 : 240;
+        SearchColumn.Width = new GridLength(width >= WidthForLabels ? 320 : 240);
         PlaceBeside(SearchArea, width >= WidthForSearchBeside);
         PlaceBeside(Tools, width >= WidthForOneLine);
+        FillWindow();
     }
 
     private static void PlaceBeside(FrameworkElement element, bool isBeside)
@@ -146,6 +180,10 @@ public sealed partial class LiveTvPage : Page, IPageOverlay
         ViewModel.ClearSearchCommand.Execute(null);
         SearchBox.Focus(FocusState.Programmatic);
     }
+
+    private void OnFullGuideClick(object sender, RoutedEventArgs e) => ViewModel.SetViewCommand.Execute(LiveTvView.FullGuide);
+
+    private void OnOnNowClick(object sender, RoutedEventArgs e) => ViewModel.SetViewCommand.Execute(LiveTvView.OnNow);
 
     private void OnCardsClick(object sender, RoutedEventArgs e) => ViewModel.SetLayoutCommand.Execute(OnNowLayout.Cards);
 
@@ -200,7 +238,11 @@ public sealed partial class LiveTvPage : Page, IPageOverlay
         }
     }
 
+    private void OnSheetOpenChanged(object? sender, EventArgs e) => OverlayChanged?.Invoke(this, EventArgs.Empty);
+
     private void OnSheetFocusLost(object? sender, EventArgs e) => AllChip.Focus(FocusState.Programmatic);
+
+    private void OnGuideSheetFocusLost(object? sender, EventArgs e) => FullGuide.FocusGrid(FocusState.Programmatic);
 
     public Brush Fill(bool isChosen) => Resource(isChosen ? "SiloPrimaryBrush" : "SiloSurfaceRaisedBrush");
 
@@ -225,9 +267,17 @@ public sealed partial class LiveTvPage : Page, IPageOverlay
 
     public Visibility Fails(bool hasError, bool isSearchRefused) => hasError && !isSearchRefused ? Visibility.Visible : Visibility.Collapsed;
 
+    public Visibility Checks(bool isPartial, bool isOnNow) => isPartial && isOnNow ? Visibility.Visible : Visibility.Collapsed;
+
+    public Visibility ShowsGuide(bool isFullGuide, bool showsControls) => isFullGuide && showsControls ? Visibility.Visible : Visibility.Collapsed;
+
+    // Also what says that there is no Live TV, or that it could not be asked for.
+    public Visibility ShowsOnNow(bool isFullGuide, bool showsControls) => isFullGuide && showsControls ? Visibility.Collapsed : Visibility.Visible;
+
     // While they load too, as their places; behind the shelves only when there are channels in none of them.
-    public Visibility ShowsChannels(LibraryLoadState state, bool showsOtherShelf, bool isShelved) =>
-        isShelved ? showsOtherShelf ? Visibility.Visible : Visibility.Collapsed
+    public Visibility ShowsChannels(LibraryLoadState state, bool showsOtherShelf, bool isShelved, bool isOnNow) =>
+        !isOnNow ? Visibility.Collapsed
+        : isShelved ? showsOtherShelf ? Visibility.Visible : Visibility.Collapsed
         : state is LibraryLoadState.Idle or LibraryLoadState.Loading or LibraryLoadState.Ready ? Visibility.Visible : Visibility.Collapsed;
 
     private static Brush Resource(string key) => (Brush)Application.Current.Resources[key];

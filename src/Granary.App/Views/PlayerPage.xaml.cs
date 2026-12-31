@@ -208,6 +208,7 @@ public sealed partial class PlayerPage : Page
         ShowWindowMode();
         ViewModel.PropertyChanged += OnViewModelPropertyChanged;
         ViewModel.ViewerSought += OnViewerSought;
+        ViewModel.MinimizeAsked += OnMinimizeAsked;
         Report.Attach(ViewModel);
         ViewModel.StepCommitted += OnStepCommitted;
         _taskbarToolbar ??= new PlayerTaskbarToolbar(ViewModel, App.Services.GetRequiredService<ITaskbarToolbar>(),
@@ -244,6 +245,7 @@ public sealed partial class PlayerPage : Page
         ViewModel.StepCommitted -= OnStepCommitted;
         ViewModel.PropertyChanged -= OnViewModelPropertyChanged;
         ViewModel.ViewerSought -= OnViewerSought;
+        ViewModel.MinimizeAsked -= OnMinimizeAsked;
         Report.Detach();
         StopInput();
         StopAutoHide();

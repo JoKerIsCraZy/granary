@@ -1913,6 +1913,12 @@
       "value": "HI"
     }
   ],
+  "tv.detail.noListingsBody": [
+    {
+      "type": 0,
+      "value": "There are no listings for this channel at this time."
+    }
+  ],
   "tv.guide.noListings": [
     {
       "type": 0,
@@ -52655,6 +52661,70 @@
       "value": "Uploading…"
     }
   ],
+  "web.tv.block.about": [
+    {
+      "type": 0,
+      "value": "Short programs in this time are shown as one entry in the guide. Watch the channel to see what is playing."
+    }
+  ],
+  "web.tv.block.aboutNamed": [
+    {
+      "type": 0,
+      "value": "Short programs in this time are shown as one entry in the guide."
+    }
+  ],
+  "web.tv.block.average": [
+    {
+      "type": 0,
+      "value": "About "
+    },
+    {
+      "type": 1,
+      "value": "time"
+    },
+    {
+      "type": 0,
+      "value": " each"
+    }
+  ],
+  "web.tv.block.count": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " short program"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " short programs"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.tv.block.playingNow": [
+    {
+      "type": 0,
+      "value": "Playing now"
+    }
+  ],
   "web.tv.block.seconds": [
     {
       "type": 6,
@@ -52689,6 +52759,50 @@
       "pluralType": "cardinal"
     }
   ],
+  "web.tv.cell.label": [
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": ", "
+    },
+    {
+      "type": 1,
+      "value": "start"
+    },
+    {
+      "type": 0,
+      "value": " to "
+    },
+    {
+      "type": 1,
+      "value": "end"
+    }
+  ],
+  "web.tv.cell.labelNow": [
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": ", on now, "
+    },
+    {
+      "type": 1,
+      "value": "start"
+    },
+    {
+      "type": 0,
+      "value": " to "
+    },
+    {
+      "type": 1,
+      "value": "end"
+    }
+  ],
   "web.tv.cell.timeRange": [
     {
       "type": 1,
@@ -52707,6 +52821,24 @@
     {
       "type": 0,
       "value": "Nothing scheduled"
+    }
+  ],
+  "web.tv.cell.unavailableLabel": [
+    {
+      "type": 0,
+      "value": "Nothing scheduled, "
+    },
+    {
+      "type": 1,
+      "value": "start"
+    },
+    {
+      "type": 0,
+      "value": " to "
+    },
+    {
+      "type": 1,
+      "value": "end"
     }
   ],
   "web.tv.channel.addFavorite": [
@@ -52931,6 +53063,12 @@
       "value": "More"
     }
   ],
+  "web.tv.detail.nothingScheduled": [
+    {
+      "type": 0,
+      "value": "Nothing is scheduled on this channel at this time."
+    }
+  ],
   "web.tv.detail.onNow": [
     {
       "type": 0,
@@ -52979,6 +53117,12 @@
     {
       "type": 0,
       "value": "Watch"
+    }
+  ],
+  "web.tv.detail.watchChannel": [
+    {
+      "type": 0,
+      "value": "Watch channel"
     }
   ],
   "web.tv.detail.watchNow": [
@@ -53063,6 +53207,12 @@
       "value": "All"
     }
   ],
+  "web.tv.guide.channelColumn": [
+    {
+      "type": 0,
+      "value": "Channel"
+    }
+  ],
   "web.tv.guide.channelCount": [
     {
       "type": 6,
@@ -53093,6 +53243,54 @@
       },
       "offset": 0,
       "pluralType": "cardinal"
+    }
+  ],
+  "web.tv.guide.closeDetails": [
+    {
+      "type": 0,
+      "value": "Close details"
+    }
+  ],
+  "web.tv.guide.colorBy.channel": [
+    {
+      "type": 0,
+      "value": "Channel"
+    }
+  ],
+  "web.tv.guide.colorBy.label": [
+    {
+      "type": 0,
+      "value": "Color by"
+    }
+  ],
+  "web.tv.guide.colorBy.none": [
+    {
+      "type": 0,
+      "value": "None"
+    }
+  ],
+  "web.tv.guide.colorBy.type": [
+    {
+      "type": 0,
+      "value": "Type"
+    }
+  ],
+  "web.tv.guide.compactRows": [
+    {
+      "type": 0,
+      "value": "Compact rows"
+    }
+  ],
+  "web.tv.guide.detailsPanel": [
+    {
+      "type": 0,
+      "value": "Details panel"
+    }
+  ],
+  "web.tv.guide.earlier": [
+    {
+      "type": 0,
+      "value": "Earlier"
     }
   ],
   "web.tv.guide.empty.body": [
@@ -53143,10 +53341,128 @@
       "value": "Channels shown"
     }
   ],
+  "web.tv.guide.gridLabel": [
+    {
+      "type": 0,
+      "value": "Program guide for "
+    },
+    {
+      "type": 1,
+      "value": "day"
+    }
+  ],
   "web.tv.guide.hideCollection": [
     {
       "type": 0,
       "value": "Hide collection"
+    }
+  ],
+  "web.tv.guide.jumpLabel": [
+    {
+      "type": 0,
+      "value": "Jump to a time"
+    }
+  ],
+  "web.tv.guide.keyboardHint": [
+    {
+      "type": 0,
+      "value": "Arrow keys move through the guide. Enter watches the channel. Space shows details."
+    }
+  ],
+  "web.tv.guide.later": [
+    {
+      "type": 0,
+      "value": "Later"
+    }
+  ],
+  "web.tv.guide.loadFailed": [
+    {
+      "type": 0,
+      "value": "The guide couldn’t be loaded."
+    }
+  ],
+  "web.tv.guide.loading": [
+    {
+      "type": 0,
+      "value": "Loading the guide…"
+    }
+  ],
+  "web.tv.guide.loadingMore": [
+    {
+      "type": 0,
+      "value": "Loading more…"
+    }
+  ],
+  "web.tv.guide.now": [
+    {
+      "type": 0,
+      "value": "Now"
+    }
+  ],
+  "web.tv.guide.nowLine": [
+    {
+      "type": 0,
+      "value": "Now "
+    },
+    {
+      "type": 1,
+      "value": "time"
+    }
+  ],
+  "web.tv.guide.resizeChannels": [
+    {
+      "type": 0,
+      "value": "Resize the channel column"
+    }
+  ],
+  "web.tv.guide.resizeChannelsHint": [
+    {
+      "type": 0,
+      "value": "Drag to resize the channel column, or use the Left and Right arrow keys. Double-click or press Enter to reset."
+    }
+  ],
+  "web.tv.guide.scheduleEnd": [
+    {
+      "type": 0,
+      "value": "End of the schedule"
+    }
+  ],
+  "web.tv.guide.scheduleStart": [
+    {
+      "type": 0,
+      "value": "Start of the schedule"
+    }
+  ],
+  "web.tv.guide.selected": [
+    {
+      "type": 0,
+      "value": "Selected program"
+    }
+  ],
+  "web.tv.guide.timeColumn": [
+    {
+      "type": 0,
+      "value": "Programs on "
+    },
+    {
+      "type": 1,
+      "value": "day"
+    },
+    {
+      "type": 0,
+      "value": " from "
+    },
+    {
+      "type": 1,
+      "value": "start"
+    },
+    {
+      "type": 0,
+      "value": " to "
+    },
+    {
+      "type": 1,
+      "value": "end"
     }
   ],
   "web.tv.guide.tomorrow": [
@@ -53957,6 +54273,12 @@
       "value": "Clear search"
     }
   ],
+  "web.tv.search.clipsLabel": [
+    {
+      "type": 0,
+      "value": "Playing now or coming up"
+    }
+  ],
   "web.tv.search.empty.body": [
     {
       "type": 0,
@@ -53991,6 +54313,24 @@
     {
       "type": 0,
       "value": "Silo can’t search for that"
+    }
+  ],
+  "web.tv.search.showInGuide": [
+    {
+      "type": 0,
+      "value": "Show "
+    },
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": " in the guide, "
+    },
+    {
+      "type": 1,
+      "value": "time"
     }
   ],
   "web.tv.timeZone.button": [
@@ -54117,6 +54457,24 @@
     {
       "type": 0,
       "value": " isn’t available"
+    }
+  ],
+  "web.tv.view.fullGuide": [
+    {
+      "type": 0,
+      "value": "Full Guide"
+    }
+  ],
+  "web.tv.view.label": [
+    {
+      "type": 0,
+      "value": "View"
+    }
+  ],
+  "web.tv.view.onNow": [
+    {
+      "type": 0,
+      "value": "On Now"
     }
   ],
   "web.ui.close": [

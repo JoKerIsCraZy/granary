@@ -88,7 +88,7 @@
         <!--
             Top left: Minimize (the web's chevron) and Exit beside it. They start below the title bar's 32 px strip, where the
             caption buttons float in a window and Exit full screen sits in full screen. The dark behind them takes no clicks.
-            A channel has no bar to become, as on the web; its own buttons are at the right.
+            A channel becomes the bar with its Full guide button, as on the web; its own buttons are at the right.
         -->
         <Grid x:Name="TopChrome" VerticalAlignment="Top" Visibility="{x:Bind ShowsTopChrome(ViewModel.IsNextUpScreenShown, IsCompact), Mode=OneWay}">
             <Grid.OpacityTransition>
@@ -1454,7 +1454,14 @@
                 <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
-            <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+            <!-- A channel, as beside the web's docked picture: its name and what is on, or why there is no picture. -->
+            <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2" Visibility="{x:Bind ViewModel.IsChannel, Mode=OneWay}">
+                <TextBlock Text="{x:Bind ViewModel.Channel.Look.Label, Mode=OneWay, FallbackValue=''}" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold"
+                           FontSize="14" Foreground="{StaticResource SiloForegroundBrush}" TextTrimming="CharacterEllipsis" MaxLines="1" />
+                <TextBlock Text="{x:Bind ViewModel.Channel.Doing, Mode=OneWay, FallbackValue=''}" FontSize="14" Foreground="{StaticResource SiloMutedBrush}"
+                           TextTrimming="CharacterEllipsis" MaxLines="1" />
+            </StackPanel>
+            <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2" Visibility="{x:Bind Not(ViewModel.IsChannel), Mode=OneWay}">
                 <TextBlock Text="{x:Bind ViewModel.Title, Mode=OneWay}" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold"
                            FontSize="14" Foreground="{StaticResource SiloForegroundBrush}" TextTrimming="CharacterEllipsis" MaxLines="1" />
                 <TextBlock Text="{x:Bind ViewModel.Subtitle, Mode=OneWay}" FontSize="12" Foreground="{StaticResource SiloMutedBrush}"
@@ -1481,7 +1488,7 @@
                         ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.player.controls.previousEpisode')}">
                     <FontIcon Glyph="&#xE892;" FontSize="14" />
                 </Button>
-                <Button x:Name="DockSkipBackButton" Style="{StaticResource SiloPlayerIconButtonStyle}" Command="{x:Bind ViewModel.SkipBackCommand}"
+                <Button x:Name="DockSkipBackButton" Style="{StaticResource SiloPlayerIconButtonStyle}" Command="{x:Bind ViewModel.SkipBackCommand}" Visibility="{x:Bind Not(ViewModel.IsChannel), Mode=OneWay}"
                         IsEnabled="{x:Bind ViewModel.CanSeek, Mode=OneWay}">
                     <Grid>
                         <FontIcon Glyph="&#xE72C;" FontSize="22" RenderTransformOrigin="0.5,0.5">
@@ -1499,7 +1506,7 @@
                     <FontIcon Glyph="{x:Bind PlayPauseGlyph(ViewModel.IsPaused), Mode=OneWay}" FontSize="18"
                               Margin="{x:Bind PlayPauseGlyphMargin(ViewModel.IsPaused), Mode=OneWay}" />
                 </Button>
-                <Button x:Name="DockSkipForwardButton" Style="{StaticResource SiloPlayerIconButtonStyle}" Command="{x:Bind ViewModel.SkipForwardCommand}"
+                <Button x:Name="DockSkipForwardButton" Style="{StaticResource SiloPlayerIconButtonStyle}" Command="{x:Bind ViewModel.SkipForwardCommand}" Visibility="{x:Bind Not(ViewModel.IsChannel), Mode=OneWay}"
                         IsEnabled="{x:Bind ViewModel.CanSeek, Mode=OneWay}">
                     <Grid>
                         <FontIcon Glyph="&#xE72C;" FontSize="22" />
@@ -1534,7 +1541,7 @@
             bubble above it.
         -->
         <controls:SeekBar x:Name="DockSeekBar" Canvas.ZIndex="4" VerticalAlignment="Top" Margin="178,-14,10,0"
-                          Visibility="{x:Bind IsDocked, Mode=OneWay}" AutomationProperties.Name="{x:Bind t:AppText.Get('web.player.seekBar.label')}"
+                          Visibility="{x:Bind ShowsDockSeekBar(IsDocked, ViewModel.IsChannel), Mode=OneWay}" AutomationProperties.Name="{x:Bind t:AppText.Get('web.player.seekBar.label')}"
                           Position="{x:Bind ViewModel.PositionSeconds, Mode=OneWay}"
                           Duration="{x:Bind ViewModel.DurationSeconds, Mode=OneWay}"
                           Buffered="{x:Bind ViewModel.Buffered, Mode=OneWay}"
@@ -1543,6 +1550,12 @@
                           Trickplay="{x:Bind ViewModel.Trickplay, Mode=OneWay}"
                           IsEnabled="{x:Bind ViewModel.CanSeek, Mode=OneWay}"
                           DragStarted="OnSeekDragStarted" StepRequested="OnStepRequested" SeekRequested="OnSeekRequested" />
+
+        <!-- A channel without a picture shows its logo there. -->
+        <Grid Canvas.ZIndex="3" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="8,0,0,0" Width="160" Height="90" CornerRadius="8" Background="Black"
+              IsHitTestVisible="False" Visibility="{x:Bind ShowsDockCover(IsDocked, ViewModel.IsCovered), Mode=OneWay}">
+            <live:TvChannelBadge Size="44" HorizontalAlignment="Center" VerticalAlignment="Center" Channel="{x:Bind ViewModel.Channel.Look, Mode=OneWay, FallbackValue={x:Null}}" />
+        </Grid>
 
         <!--
             The picture in the bar: a click on it brings the full player back, its only way there. Under the pointer, or with

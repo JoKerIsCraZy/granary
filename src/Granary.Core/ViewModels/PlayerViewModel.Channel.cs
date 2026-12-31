@@ -1,5 +1,6 @@
 using System.ComponentModel;
 using CommunityToolkit.Mvvm.ComponentModel;
+using Granary.Core.Abstractions;
 using Granary.Core.Playback;
 using Granary.Core.ViewModels.LiveTv;
 using Microsoft.Extensions.Logging;
@@ -33,6 +34,9 @@ public sealed partial class PlayerViewModel
     /// <summary>The channel shows its cover in place of a picture: while it is tuned, and when it has none.</summary>
     [ObservableProperty]
     public partial bool IsCovered { get; private set; }
+
+    /// <summary>What comes next shows on the page under the player: it is to become the bar.</summary>
+    public event EventHandler? MinimizeAsked;
 
     partial void OnChannelChanged(ChannelWatchViewModel? value)
     {
@@ -158,6 +162,15 @@ public sealed partial class PlayerViewModel
 
         public void Say(PlaybackNotice notice) => player.ShowNotice(notice);
 
+        public void ShowGuide(LiveTvGuideRouteParameter guide)
+        {
+            if (IsCurrent)
+            {
+                player.MinimizeAsked?.Invoke(player, EventArgs.Empty);
+                player._navigation.ShowSection(AppRoute.LiveTv, guide);
+            }
+        }
+
         public void Close()
         {
             if (!IsCurrent)
@@ -166,9 +179,9 @@ public sealed partial class PlayerViewModel
             }
             player.Leave();
             player._navigation.LeavePlayer();
-            if (player._navigation.Current != Abstractions.AppRoute.LiveTv)
+            if (player._navigation.Current != AppRoute.LiveTv)
             {
-                player._navigation.ShowSection(Abstractions.AppRoute.LiveTv);
+                player._navigation.ShowSection(AppRoute.LiveTv);
             }
         }
     }

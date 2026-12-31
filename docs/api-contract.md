@@ -2053,6 +2053,16 @@ Live TV answers 404.
   - `q` takes 200 characters and finds a channel by its name and number, by what it shows and by what it shows in the next
     24 hours. `search_partial` says that the index is still being built. Words the server cannot search for are refused with
     `validation_failed`.
+- `GET /api/v2/tv/guide?start=&end=&include=summary[&offset= | &cursor=]&limit=1..50` with the filters of `on-now` but
+  `program_kind`, and the image widths → `{ "items": [{ "channel", "cells": [{ "start_at", "end_at", "status", "program"?,
+  "block"? }] }], "summaries"?, "start", "end", "page", "position", "lineup_revision", "server_time", "search_revision"?,
+  "search_partial"? }`: what a stretch of the lineup shows in that time.
+  - `status` is `program`, `block` (a run of short programs as one entry, `{ "start_at", "end_at", "program_count" }`) or
+    `unavailable`. A cell is cut to the time asked for; its program has its own times. `summaries` has the library's titles by
+    `media_item_id`.
+  - A large answer comes short: fewer channels, which its cursor goes on with, or an earlier `end`, from where the same channels
+    are asked for again (`GuideBlocks`). All answers of a block must have one `lineup_revision` and `search_revision`.
+  `GET /api/v2/tv/channels?around={id}&limit=1` with the same filters says in `position.offset` which row a channel is.
 - `GET /api/v2/tv/channels` takes the same filters, without programs. Granary asks for `limit=1` and reads
   `position.total`: how many channels the profile has, and how many are favorites.
 - `GET /api/v2/tv/collections[?include_hidden=true]` → `{ "items": [{ "id", "name", "channel_ids", "channel_count",

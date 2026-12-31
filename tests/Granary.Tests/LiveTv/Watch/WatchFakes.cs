@@ -1,3 +1,4 @@
+using Granary.Core.Abstractions;
 using Granary.Core.Api;
 using Granary.Core.Api.LiveTv;
 using Granary.Core.LiveTv;
@@ -158,6 +159,10 @@ internal sealed class FakeChannelPlayer : IChannelPlayer
     public void PlayFrom(double seconds) => SeekedTo.Add(seconds);
 
     public void Say(PlaybackNotice notice) => Notices.Add(notice);
+
+    public List<LiveTvGuideRouteParameter> Guides { get; } = [];
+
+    public void ShowGuide(LiveTvGuideRouteParameter guide) => Guides.Add(guide);
 
     public void Close() => Closed++;
 }

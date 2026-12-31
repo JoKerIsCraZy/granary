@@ -268,6 +268,11 @@ public sealed partial class MainWindow
     private void PagePad(FocusNavigationDirection way)
     {
         var focused = FocusedElement();
+        if (GuideAround(focused) is { } guide)
+        {
+            guide.Page(way == FocusNavigationDirection.Down);
+            return;
+        }
         if (ScrollerFor(focused) is not { } scroller)
         {
             return;
@@ -316,6 +321,11 @@ public sealed partial class MainWindow
     // The right stick scrolls what the viewer looks at, and focus stays where it is.
     private void ScrollPad(double right, double up)
     {
+        if (GuideAround(FocusedElement()) is { } guide)
+        {
+            guide.ScrollBy(right, -up);
+            return;
+        }
         if (ScrollerFor(FocusedElement()) is not { } scroller)
         {
             return;

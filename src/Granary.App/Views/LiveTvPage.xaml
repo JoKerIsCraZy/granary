@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    Live TV: what every channel of the profile shows now, as the web's pages/tv/LiveTV.tsx with its On Now view. The header has the
-    day, the time and the zone they are in, and a search; under it the filters and how the channels are listed; then the channels,
-    as cards, as shelves by collection or as rows. A program's details come in from the right (ProgramSheet).
+    Live TV, as the web's pages/tv/LiveTV.tsx: the Full Guide, every channel's schedule on a time grid, or On Now, what the channels show
+    at this moment, as cards, as shelves by collection or as rows. The header has the day, the time and the zone they are in, a search
+    and the two views; under it the filters. A program's details come in from the right (ProgramSheet).
 -->
 <Page
     x:Class="Granary.App.Views.LiveTvPage"
@@ -10,6 +10,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:controls="using:Granary.App.Controls"
     xmlns:tv="using:Granary.App.Controls.LiveTv"
+    xmlns:guide="using:Granary.App.Controls.LiveTv.Guide"
     xmlns:vm="using:Granary.Core.ViewModels.LiveTv"
     xmlns:t="using:Granary.Core.Texts"
     NavigationCacheMode="Enabled"
@@ -32,6 +33,12 @@
                 <Setter Property="FontSize" Value="14" />
                 <Setter Property="Foreground" Value="{StaticResource SiloForegroundBrush}" />
             </Style>
+            <!-- One of the page's two views: the web's px-3 py-1.5 14 px semibold. -->
+            <Style x:Key="LiveTvViewButtonStyle" TargetType="Button" BasedOn="{StaticResource SiloTvButtonStyle}">
+                <Setter Property="Padding" Value="12,0" />
+                <Setter Property="MinHeight" Value="32" />
+                <Setter Property="FontSize" Value="14" />
+            </Style>
             <Style x:Key="LiveTvLayoutButtonStyle" TargetType="Button" BasedOn="{StaticResource SiloTvButtonStyle}">
                 <Setter Property="Padding" Value="10,0" />
                 <Setter Property="MinHeight" Value="36" />
@@ -44,7 +51,7 @@
     </Page.KeyboardAccelerators>
 
     <Grid>
-        <ScrollViewer x:Name="Scroller" XYFocusKeyboardNavigation="Enabled">
+        <ScrollViewer x:Name="Scroller" XYFocusKeyboardNavigation="Enabled" SizeChanged="OnScrollerSizeChanged">
             <StackPanel x:Name="Body" Padding="48,32,48,48" Spacing="12" SizeChanged="OnBodySizeChanged">
                 <Grid ColumnSpacing="16">
                     <Grid.ColumnDefinitions>
@@ -70,18 +77,44 @@
                             </Border>
                         </StackPanel>
                     </StackPanel>
-                    <Grid x:Name="SearchArea" Grid.Column="1" Width="320" VerticalAlignment="Center" Visibility="{x:Bind ViewModel.ShowsControls, Mode=OneWay}">
-                        <controls:SearchField x:Name="SearchBox" Height="40" CornerRadius="20" Padding="38,0" controls:FieldText.IsCentered="True" FontSize="14" MaxLength="200"
-                                              Text="{x:Bind ViewModel.Search, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                              PlaceholderText="{x:Bind t:AppText.Get('web.tv.search.placeholder')}" ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.tv.search.placeholder')}"
-                                              AutomationProperties.Name="{x:Bind t:AppText.Get('web.tv.search.label')}" KeyDown="OnSearchBoxKeyDown" />
-                        <FontIcon Glyph="&#xE721;" FontSize="14" Margin="14,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" Foreground="{StaticResource SiloMutedBrush}"
-                                  IsHitTestVisible="False" AutomationProperties.AccessibilityView="Raw" />
-                        <Button Style="{StaticResource SiloTvButtonStyle}" Width="24" Height="24" Margin="0,0,9,0" HorizontalAlignment="Right" IsTabStop="False" Click="OnClearSearchClick"
-                                Foreground="{StaticResource SiloMutedBrush}" Visibility="{x:Bind ViewModel.HasSearch, Mode=OneWay}"
-                                AutomationProperties.Name="{x:Bind t:AppText.Get('web.tv.search.clear')}" ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.tv.search.clear')}">
-                            <FontIcon Glyph="&#xE711;" FontSize="12" />
-                        </Button>
+                    <Grid x:Name="SearchArea" Grid.Column="1" ColumnSpacing="8" VerticalAlignment="Center" Visibility="{x:Bind ViewModel.ShowsControls, Mode=OneWay}">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition x:Name="SearchColumn" Width="320" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Grid>
+                            <controls:SearchField x:Name="SearchBox" Height="40" CornerRadius="20" Padding="38,0" controls:FieldText.IsCentered="True" FontSize="14" MaxLength="200"
+                                                  Text="{x:Bind ViewModel.Search, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                  PlaceholderText="{x:Bind t:AppText.Get('web.tv.search.placeholder')}" ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.tv.search.placeholder')}"
+                                                  AutomationProperties.Name="{x:Bind t:AppText.Get('web.tv.search.label')}" KeyDown="OnSearchBoxKeyDown" />
+                            <FontIcon Glyph="&#xE721;" FontSize="14" Margin="14,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" Foreground="{StaticResource SiloMutedBrush}"
+                                      IsHitTestVisible="False" AutomationProperties.AccessibilityView="Raw" />
+                            <Button Style="{StaticResource SiloTvButtonStyle}" Width="24" Height="24" Margin="0,0,9,0" HorizontalAlignment="Right" IsTabStop="False" Click="OnClearSearchClick"
+                                    Foreground="{StaticResource SiloMutedBrush}" Visibility="{x:Bind ViewModel.HasSearch, Mode=OneWay}"
+                                    AutomationProperties.Name="{x:Bind t:AppText.Get('web.tv.search.clear')}" ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.tv.search.clear')}">
+                                <FontIcon Glyph="&#xE711;" FontSize="12" />
+                            </Button>
+                        </Grid>
+                        <Border Grid.Column="1" CornerRadius="21" BorderThickness="1" BorderBrush="{StaticResource SiloBorderBrush}" Background="{StaticResource SiloSurfaceRaisedBrush}" Padding="4">
+                            <StackPanel Orientation="Horizontal" AutomationProperties.Name="{x:Bind t:AppText.Get('web.tv.view.label')}">
+                                <Button Style="{StaticResource LiveTvViewButtonStyle}" Click="OnFullGuideClick" Background="{x:Bind LayoutFill(ViewModel.IsFullGuide), Mode=OneWay}"
+                                        Foreground="{x:Bind Ink(ViewModel.IsFullGuide), Mode=OneWay}" AutomationProperties.ItemStatus="{x:Bind Status(ViewModel.IsFullGuide), Mode=OneWay}"
+                                        AutomationProperties.Name="{x:Bind t:AppText.Get('web.tv.view.fullGuide')}">
+                                    <StackPanel Orientation="Horizontal" Spacing="6">
+                                        <controls:HudIcon Shape="Rows3" Size="16" />
+                                        <TextBlock Text="{x:Bind t:AppText.Get('web.tv.view.fullGuide')}" />
+                                    </StackPanel>
+                                </Button>
+                                <Button Style="{StaticResource LiveTvViewButtonStyle}" Click="OnOnNowClick" Background="{x:Bind LayoutFill(ViewModel.IsOnNow), Mode=OneWay}"
+                                        Foreground="{x:Bind Ink(ViewModel.IsOnNow), Mode=OneWay}" AutomationProperties.ItemStatus="{x:Bind Status(ViewModel.IsOnNow), Mode=OneWay}"
+                                        AutomationProperties.Name="{x:Bind t:AppText.Get('web.tv.view.onNow')}">
+                                    <StackPanel Orientation="Horizontal" Spacing="6">
+                                        <controls:HudIcon Shape="LayoutGrid" Size="16" />
+                                        <TextBlock Text="{x:Bind t:AppText.Get('web.tv.view.onNow')}" />
+                                    </StackPanel>
+                                </Button>
+                            </StackPanel>
+                        </Border>
                     </Grid>
                 </Grid>
 
@@ -162,7 +195,8 @@
                                 <TextBlock x:Name="ManageText" Text="{x:Bind t:AppText.Get('web.tv.collections.manage')}" />
                             </StackPanel>
                         </Button>
-                        <Border CornerRadius="21" BorderThickness="1" BorderBrush="{StaticResource SiloBorderBrush}" Background="{StaticResource SiloSurfaceRaisedBrush}" Padding="2">
+                        <Border CornerRadius="21" BorderThickness="1" BorderBrush="{StaticResource SiloBorderBrush}" Background="{StaticResource SiloSurfaceRaisedBrush}" Padding="2"
+                                Visibility="{x:Bind ViewModel.IsOnNow, Mode=OneWay}">
                             <StackPanel Orientation="Horizontal" AutomationProperties.Name="{x:Bind t:AppText.Get('web.tv.onNow.layout.label')}">
                                 <Button Style="{StaticResource LiveTvLayoutButtonStyle}" Click="OnCardsClick" Background="{x:Bind LayoutFill(ViewModel.IsCards), Mode=OneWay}"
                                         Foreground="{x:Bind Ink(ViewModel.IsCards), Mode=OneWay}" AutomationProperties.ItemStatus="{x:Bind Status(ViewModel.IsCards), Mode=OneWay}"
@@ -217,12 +251,14 @@
                     </Grid>
                 </Border>
 
-                <TextBlock Text="{x:Bind t:AppText.Get('web.tv.search.checkingPrograms')}" Visibility="{x:Bind ViewModel.IsSearchPartial, Mode=OneWay}" FontSize="14" LineHeight="20"
+                <TextBlock Text="{x:Bind t:AppText.Get('web.tv.search.checkingPrograms')}" Visibility="{x:Bind Checks(ViewModel.IsSearchPartial, ViewModel.IsOnNow), Mode=OneWay}" FontSize="14" LineHeight="20"
                            Foreground="{StaticResource SiloMutedBrush}" />
 
                 <tv:ContinueChannel Margin="0,0,0,12" Continue="{x:Bind ViewModel.Continue}" Visibility="{x:Bind ViewModel.ShowsContinue, Mode=OneWay}" />
 
-                <Grid>
+                <guide:GuideView x:Name="FullGuide" Live="{x:Bind ViewModel}" Visibility="{x:Bind ShowsGuide(ViewModel.IsFullGuide, ViewModel.ShowsControls), Mode=OneWay}" />
+
+                <Grid Visibility="{x:Bind ShowsOnNow(ViewModel.IsFullGuide, ViewModel.ShowsControls), Mode=OneWay}">
                     <tv:TvMessage Visibility="{x:Bind ViewModel.IsUnavailable, Mode=OneWay}" Title="{x:Bind UnavailableTitle}" Text="{x:Bind t:AppText.Get('web.tv.unavailable.body')}" />
                     <tv:TvMessage Visibility="{x:Bind Fails(ViewModel.HasError, ViewModel.IsSearchRefused), Mode=OneWay}" Text="{x:Bind ViewModel.Message, Mode=OneWay}"
                                   Action="{x:Bind t:AppText.Get('common.tryAgain')}" Command="{x:Bind ViewModel.RetryCommand}" />
@@ -245,13 +281,17 @@
                         </ItemsRepeater>
                         <tv:OnNowShelfTitle Margin="0,32,0,12" Visibility="{x:Bind ViewModel.ShowsOtherShelf, Mode=OneWay}" Title="{x:Bind t:AppText.Get('web.tv.onNow.otherChannels')}"
                                             Count="{x:Bind ViewModel.OtherCountText, Mode=OneWay}" />
-                        <tv:OnNowChannels Visibility="{x:Bind ShowsChannels(ViewModel.State, ViewModel.ShowsOtherShelf, ViewModel.IsShelved), Mode=OneWay}"
+                        <tv:OnNowChannels Visibility="{x:Bind ShowsChannels(ViewModel.State, ViewModel.ShowsOtherShelf, ViewModel.IsShelved, ViewModel.IsOnNow), Mode=OneWay}"
                                           List="{x:Bind ViewModel.List, Mode=OneWay}" IsRows="{x:Bind ViewModel.IsList, Mode=OneWay}" />
                     </StackPanel>
                 </Grid>
             </StackPanel>
         </ScrollViewer>
 
-        <tv:ProgramSheet x:Name="Sheet" Details="{x:Bind ViewModel.Details, Mode=OneWay}" CloseCommand="{x:Bind ViewModel.CloseDetailsCommand}" FocusLost="OnSheetFocusLost" />
+        <tv:ProgramSheet x:Name="Sheet" Details="{x:Bind ViewModel.Details, Mode=OneWay}" CloseCommand="{x:Bind ViewModel.CloseDetailsCommand}"
+                         OpenChanged="OnSheetOpenChanged" FocusLost="OnSheetFocusLost" />
+        <!-- The guide's, where its details have no room beside the grid. -->
+        <tv:ProgramSheet x:Name="GuideSheet" Details="{x:Bind ViewModel.Guide.Sheet, Mode=OneWay, FallbackValue={x:Null}}" CloseCommand="{x:Bind ViewModel.Guide.CloseDetailsCommand, Mode=OneWay}"
+                         OpenChanged="OnSheetOpenChanged" FocusLost="OnGuideSheetFocusLost" />
     </Grid>
 </Page>

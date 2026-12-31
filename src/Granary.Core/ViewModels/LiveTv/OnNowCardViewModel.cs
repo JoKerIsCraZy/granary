@@ -103,6 +103,16 @@ public sealed partial class OnNowCardViewModel : ObservableObject
         }
     }
 
+    /// <summary>Goes to the later program a search found the channel by.</summary>
+    [RelayCommand]
+    private void ShowMatch()
+    {
+        if (Text.MatchStart is { } start)
+        {
+            _host.ShowInGuide(Item.Channel.Id, start);
+        }
+    }
+
     partial void OnChannelChanged(TvChannelLook value)
     {
         OnPropertyChanged(nameof(FavoriteLabel));
@@ -134,6 +144,9 @@ internal interface IOnNowHost
     Task SetFavoriteAsync(string channelId, bool favorite);
 
     void ShowDetails(OnNowCardViewModel card);
+
+    /// <summary>Opens the guide at a program of a channel.</summary>
+    void ShowInGuide(string channelId, DateTimeOffset at);
 
     /// <summary>Opens a channel in the player.</summary>
     Task WatchAsync(string channelId);

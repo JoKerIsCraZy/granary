@@ -62,7 +62,7 @@ public sealed class LiveTvViewModelTests : IDisposable
         page.ShowFavoritesCommand.Execute(null);
         await _harness.Choices.Saving;
 
-        Assert.Equal(new LiveTvChoice(OnNowLayout.List, FavoritesOnly: true), _harness.NewChoices().Current);
+        Assert.Equal(new LiveTvChoice(OnNowLayout.List, FavoritesOnly: true) { View = LiveTvView.OnNow }, _harness.NewChoices().Current);
         var again = await _harness.OpenAsync();
         Assert.True(again is { IsList: true, FavoritesOnly: true });
     }
@@ -287,7 +287,7 @@ public sealed class LiveTvViewModelTests : IDisposable
         dialog.Rows[0].IsShown = false;
         page.Deactivate();
 
-        _harness.Library.Session.ProfileId = "8";
+        _harness.SwitchProfile("8");
         await page.ActivateAsync();
         await LiveTvHarness.SettleAsync(page);
         page.NewPicker().Choose(page.NewPicker().Entries.Single(entry => entry.CollectionId == "col-1"));
@@ -478,7 +478,7 @@ public sealed class LiveTvViewModelTests : IDisposable
         page.ShowFavoritesCommand.Execute(null);
         page.Deactivate();
 
-        _harness.Library.Session.ProfileId = "8";
+        _harness.SwitchProfile("8");
         await page.ActivateAsync();
         await LiveTvHarness.SettleAsync(page);
 
@@ -496,7 +496,7 @@ public sealed class LiveTvViewModelTests : IDisposable
         var saving = page.List!.Cards[0].ToggleFavoriteCommand.ExecuteAsync(null);
         page.Deactivate();
 
-        _harness.Library.Session.ProfileId = "8";
+        _harness.SwitchProfile("8");
         await page.ActivateAsync();
         await LiveTvHarness.SettleAsync(page);
         var other = page.List!.Cards[0].ToggleFavoriteCommand.ExecuteAsync(null);
@@ -519,7 +519,7 @@ public sealed class LiveTvViewModelTests : IDisposable
         page.Search = "Channel 2";
         page.Deactivate();
 
-        _harness.Library.Session.ProfileId = "8";
+        _harness.SwitchProfile("8");
         await page.ActivateAsync();
         _harness.Clock.Advance(LiveTvViewModel.SearchDelay);
         await LiveTvHarness.SettleAsync(page);
@@ -539,7 +539,7 @@ public sealed class LiveTvViewModelTests : IDisposable
         Assert.True(page.CanUndo);
         page.Deactivate();
 
-        _harness.Library.Session.ProfileId = "8";
+        _harness.SwitchProfile("8");
         await page.ActivateAsync();
         await page.UndoCommand.ExecuteAsync(null);
 
