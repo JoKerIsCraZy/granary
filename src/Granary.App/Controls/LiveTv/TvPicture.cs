@@ -28,6 +28,8 @@ internal sealed class TvPicture
     private int _tried;
     // Every try failed. The same picture may be shown again once that is long enough ago.
     private bool _gaveUp;
+    // The address that failed for good: a picture of the library is asked for again only once its address was signed anew.
+    private Uri? _failed;
 
     /// <param name="changed">Called when the picture shows, or no longer does.</param>
     public TvPicture(Image image, Action changed)
@@ -48,7 +50,7 @@ internal sealed class TvPicture
     public void Show(Uri? url, double width)
     {
         string key = url is null ? "" : ArtworkCacheKey.From(url);
-        if (key == _key && !_gaveUp && (key.Length == 0 || Math.Abs(width - _width) <= _width * RedecodeChange))
+        if (key == _key && !_gaveUp && (_failed is null || _failed == url) && (key.Length == 0 || Math.Abs(width - _width) <= _width * RedecodeChange))
         {
             // The same picture, signed anew: the next try has the newer address.
             _url = url;
@@ -56,7 +58,7 @@ internal sealed class TvPicture
         }
         bool isAnother = key != _key;
         Stop();
-        (_key, _url, _width, _tried, _gaveUp) = (key, url, width, 0, false);
+        (_key, _url, _width, _tried, _gaveUp, _failed) = (key, url, width, 0, false, null);
         if (isAnother)
         {
             _image.Source = null;
@@ -116,7 +118,9 @@ internal sealed class TvPicture
         {
             _gaveUp = true;
             Remember(_key);
+            return;
         }
+        _failed = url;
     }
 
     // On the UI thread again after the wait; a view that left or shows another picture meanwhile has cancelled it.
