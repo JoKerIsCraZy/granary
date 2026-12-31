@@ -19,6 +19,9 @@ public sealed partial class LiveTvViewModel : IGuideSource
     // The guide was asked for, at a program or as it is, until it takes that.
     private (string? ChannelId, DateTimeOffset At, bool AmongAll)? _askedFor;
 
+    // What a row on Home asked for, until the page takes it: these channels, as On Now.
+    private LiveTvOnNowRouteParameter? _askedChannels;
+
     /// <summary>The guide until the profile chose On Now; the choice is kept for the next visit.</summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(IsFullGuide), nameof(IsOnNow))]
@@ -41,13 +44,26 @@ public sealed partial class LiveTvViewModel : IGuideSource
         OpenGuideAt(guide.ChannelId, guide.At, amongAll: guide.ChannelId is not null);
     }
 
+    /// <summary>Opens On Now on the channels of a row on Home, whatever the profile left the page at.</summary>
+    public void OpenOnNow(LiveTvOnNowRouteParameter channels)
+    {
+        ArgumentNullException.ThrowIfNull(channels);
+        (_askedFor, _askedChannels) = (null, channels);
+        if (_shownFor == Key())
+        {
+            CloseDetails();
+            TakeAskedFor();
+            Arrange();
+        }
+    }
+
     void IOnNowHost.ShowInGuide(string channelId, DateTimeOffset at) => OpenGuideAt(channelId, at);
 
     /// <summary>Opens the guide at a program. The way back from it is the list the page is narrowed to, not a search.</summary>
     /// <param name="amongAll">The program was found among all channels, whatever the page is narrowed to.</param>
     internal void OpenGuideAt(string? channelId, DateTimeOffset at, bool amongAll = false)
     {
-        _askedFor = (channelId, at, amongAll);
+        (_askedFor, _askedChannels) = ((channelId, at, amongAll), null);
         if (_shownFor == Key())
         {
             CloseDetails();
@@ -72,12 +88,12 @@ public sealed partial class LiveTvViewModel : IGuideSource
 
     async Task<TvGuidePage> IGuideSource.ReadGuideAsync(TvFilter filter, GuideSpan span, int offset, string? cursor, int limit, CancellationToken cancellationToken)
     {
-        var (asked, saved) = (_lineupStamp, _starsSaved);
+        var (asked, saved) = (_lineupStamp, _stars.Count);
         var server = _server!;
         var images = await _images.GetAsync(server, GuideSizes, cancellationToken);
         var page = await WatchedAsync(_api.ListGuideAsync(server.BaseUri, filter, span.From, span.To, offset, cursor, limit, images, cancellationToken));
         NoteAnswer(server, page.ServerTime, page.LineupRevision, asked);
-        return page with { Items = [.. page.Items.Select(row => row with { Channel = WithSavedStar(row.Channel, saved) })] };
+        return page with { Items = [.. page.Items.Select(row => row with { Channel = _stars.On(row.Channel, saved) })] };
     }
 
     async Task<TvListPosition?> IGuideSource.FindRowAsync(TvFilter filter, string channelId, CancellationToken cancellationToken)
@@ -121,22 +137,31 @@ public sealed partial class LiveTvViewModel : IGuideSource
     // Not a choice to keep: the view and the filters of the next visit are what the viewer picked.
     private void TakeAskedFor()
     {
-        if (_askedFor is not { } program)
+        if (_askedFor is null && _askedChannels is null)
         {
             return;
         }
         bool wasRestoring = _restoring;
         _restoring = true;
-        if (program.ChannelId is not null)
+        if (_askedChannels is not null || _askedFor?.ChannelId is not null)
         {
             _searching?.Cancel();
             (Search, _searched, _searching) = ("", "", null);
         }
-        if (program.AmongAll)
+        if (_askedChannels is { } channels)
         {
-            (Kind, CollectionId, Group, FavoritesOnly) = (null, null, null, false);
+            _askedChannels = null;
+            (Kind, CollectionId, Group, FavoritesOnly) = (null, channels.CollectionId, channels.Group, channels.FavoritesOnly);
+            View = LiveTvView.OnNow;
         }
-        View = LiveTvView.FullGuide;
+        else
+        {
+            if (_askedFor?.AmongAll == true)
+            {
+                (Kind, CollectionId, Group, FavoritesOnly) = (null, null, null, false);
+            }
+            View = LiveTvView.FullGuide;
+        }
         _restoring = wasRestoring;
         FollowLastChannel();
         ShowContinue();

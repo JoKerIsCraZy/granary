@@ -9,6 +9,7 @@ namespace Granary.Core.Api.LiveTv;
     PropertyNameCaseInsensitive = false)]
 [JsonSerializable(typeof(TvCapabilities))]
 [JsonSerializable(typeof(TvOnNowPage))]
+[JsonSerializable(typeof(TvHomeRowList))]
 [JsonSerializable(typeof(TvChannelPage))]
 [JsonSerializable(typeof(TvGuidePage))]
 [JsonSerializable(typeof(TvCollectionList))]

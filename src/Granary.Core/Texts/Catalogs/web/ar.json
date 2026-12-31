@@ -53208,6 +53208,12 @@
       "value": "الرائج على هذا الخادم"
     }
   ],
+  "web.home.rows.kinds.tvOnNow": [
+    {
+      "type": 0,
+      "value": "يُعرض الآن"
+    }
+  ],
   "web.home.rows.kinds.unknown": [
     {
       "type": 0,

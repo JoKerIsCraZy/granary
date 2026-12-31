@@ -12,10 +12,7 @@ public sealed partial class LiveTvViewModel
 {
     // Of the profile that turned the star: another one can turn its own meanwhile.
     private readonly HashSet<((string? ServerId, string? ProfileId) Of, string ChannelId)> _savingFavorites = [];
-    // The stars saved while the page is open, counted, each channel's last one with its count: a read asked for before a save may
-    // answer after it, with the star as it was.
-    private readonly Dictionary<string, (bool IsFavorite, int Count)> _savedStars = new(StringComparer.Ordinal);
-    private int _starsSaved;
+    private readonly SavedStars _stars = new();
     private (string Id, string Name)? _hidden;
 
     /// <summary>"News is hidden from your guide." with Undo, or a mark that could not be saved; empty for none.</summary>
@@ -72,16 +69,12 @@ public sealed partial class LiveTvViewModel
         }
         if (Key() == key)
         {
-            _savedStars[channelId] = (favorite, ++_starsSaved);
+            _stars.Note(channelId, favorite);
             // Also on cards made while it was being saved.
             Turn(channelId, favorite);
             await ReloadAfterOwnWriteAsync();
         }
     }
-
-    // A channel as an answer has it that was asked for when so many stars were saved.
-    private TvChannel WithSavedStar(TvChannel channel, int saved) =>
-        _savedStars.TryGetValue(channel.Id, out var star) && star.Count > saved ? channel with { Favorite = star.IsFavorite } : channel;
 
     /// <summary>
     /// Hides the collection the page is narrowed to. The filter goes first, since a read of a hidden collection finds nothing;

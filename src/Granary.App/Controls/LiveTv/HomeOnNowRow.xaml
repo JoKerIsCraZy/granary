@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    A row of Home with what Live TV has on now, as the web's HomeOnNowRow.tsx: its name, "See all" at the far end, and the cards of
+    the On Now page side by side. Empty cards hold its place where cards stood last time.
+-->
+<UserControl
+    x:Class="Granary.App.Controls.LiveTv.HomeOnNowRow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:Granary.App.Controls"
+    xmlns:tv="using:Granary.App.Controls.LiveTv"
+    xmlns:vm="using:Granary.Core.ViewModels.LiveTv"
+    xmlns:t="using:Granary.Core.Texts"
+    IsTabStop="False"
+    PointerEntered="OnPointerEntered"
+    PointerExited="OnPointerExited">
+
+    <StackPanel Spacing="12">
+        <Grid ColumnSpacing="12" MinHeight="28">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="{x:Bind Row.Title, Mode=OneWay}" Style="{StaticResource SiloRowTitleTextStyle}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"
+                       AutomationProperties.HeadingLevel="Level2" />
+            <Border x:Name="TitlePlace" Width="192" Height="28" CornerRadius="6" HorizontalAlignment="Left" Background="{StaticResource SiloSurfaceRaisedBrush}"
+                    Visibility="Collapsed" />
+            <Button Grid.Column="1" Style="{StaticResource SiloTvButtonStyle}" FontSize="14" Foreground="{StaticResource SiloMutedBrush}" MinHeight="0" Padding="6,2"
+                    VerticalAlignment="Center" controls:Pill.IsEnabled="False" CornerRadius="6" Content="{x:Bind Row.SeeAllText, Mode=OneWay}"
+                    Command="{x:Bind Row.SeeAllCommand, Mode=OneWay}" Visibility="{x:Bind HasText(Row.SeeAllText), Mode=OneWay, FallbackValue=Collapsed}"
+                    AutomationProperties.Name="{x:Bind SeeAllName(Row.Title, Row.SeeAllText), Mode=OneWay}" />
+        </Grid>
+
+        <Grid x:Name="Track">
+            <ScrollView x:Name="Scroller" ContentOrientation="Horizontal" HorizontalScrollMode="Enabled" HorizontalScrollBarVisibility="Hidden"
+                        VerticalScrollMode="Disabled" VerticalScrollBarVisibility="Hidden" ViewChanged="OnViewChanged" SizeChanged="OnScrollerSizeChanged"
+                        ExtentChanged="OnViewChanged" controls:WheelScrollsPage.IsEnabled="True">
+                <ItemsRepeater x:Name="Items" HorizontalCacheLength="1">
+                    <ItemsRepeater.Layout>
+                        <StackLayout Orientation="Horizontal" Spacing="20" />
+                    </ItemsRepeater.Layout>
+                    <ItemsRepeater.ItemTemplate>
+                        <DataTemplate x:DataType="vm:OnNowCardViewModel">
+                            <Button Style="{StaticResource SiloCardButtonStyle}" Width="296" VerticalAlignment="Top" Command="{x:Bind WatchCommand}"
+                                    AutomationProperties.Name="{x:Bind Label, Mode=OneWay}" AutomationProperties.HelpText="{x:Bind WatchHint, Mode=OneWay}">
+                                <tv:OnNowCard Card="{x:Bind}" />
+                            </Button>
+                        </DataTemplate>
+                    </ItemsRepeater.ItemTemplate>
+                </ItemsRepeater>
+            </ScrollView>
+            <!-- As high as cards, so what follows stays where it is when they come. -->
+            <StackPanel x:Name="Places" Orientation="Horizontal" Spacing="20" MinHeight="271" Visibility="Collapsed" />
+
+            <!-- Mouse users get arrows, as Home's other rows: touch and touchpads scroll directly, the arrow keys go through the cards. -->
+            <Button x:Name="PreviousButton" Style="{StaticResource SiloIconButtonStyle}" HorizontalAlignment="Left" VerticalAlignment="Center"
+                    Margin="-18,0,0,105" Visibility="Collapsed" Click="OnPreviousClick" IsTabStop="False"
+                    AutomationProperties.Name="{x:Bind t:AppText.Get('web.catalog.carousel.scrollLeft')}">
+                <FontIcon Glyph="&#xE76B;" FontSize="14" />
+            </Button>
+            <Button x:Name="NextButton" Style="{StaticResource SiloIconButtonStyle}" HorizontalAlignment="Right" VerticalAlignment="Center"
+                    Margin="0,0,-18,105" Visibility="Collapsed" Click="OnNextClick" IsTabStop="False"
+                    AutomationProperties.Name="{x:Bind t:AppText.Get('web.catalog.carousel.scrollRight')}">
+                <FontIcon Glyph="&#xE76C;" FontSize="14" />
+            </Button>
+        </Grid>
+
+        <StackPanel x:Name="Failure" Orientation="Horizontal" Spacing="12" Visibility="Collapsed">
+            <TextBlock Text="{x:Bind Row.List.Error, Mode=OneWay, FallbackValue=''}" FontSize="14" VerticalAlignment="Center" Foreground="{StaticResource SiloForegroundBrush}"
+                       AutomationProperties.LiveSetting="Assertive" />
+            <Button Style="{StaticResource SiloSecondaryButtonStyle}" MinHeight="32" Padding="12,4" Content="{x:Bind t:AppText.Get('common.retry')}"
+                    Command="{x:Bind Row.List.RetryCommand, Mode=OneWay}" />
+        </StackPanel>
+    </StackPanel>
+</UserControl>

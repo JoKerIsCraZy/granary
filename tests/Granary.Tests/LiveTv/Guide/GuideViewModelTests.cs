@@ -58,6 +58,8 @@ public sealed class GuideViewModelTests : IDisposable, IOnNowHost
         return Task.CompletedTask;
     }
 
+    bool IOnNowHost.HasDetails => true;
+
     void IOnNowHost.ShowDetails(OnNowCardViewModel card) => throw new NotSupportedException();
 
     void IOnNowHost.ShowInGuide(string channelId, DateTimeOffset at)

@@ -167,6 +167,25 @@ public sealed record TvOnNowPage(
     string? SearchRevision = null,
     bool? SearchPartial = null);
 
+/// <summary><c>GET /api/v2/tv/home-rows</c>: a row of the profile's Home with what channels have on now.</summary>
+/// <param name="Source"><c>favorites</c>, <c>collection</c> or <c>group</c>: which channels it shows.</param>
+/// <param name="ItemLimit">How many cards it shows at most.</param>
+/// <param name="Title">Null for the row's usual name.</param>
+/// <param name="After">The Home section it stands right after; null at the top.</param>
+public sealed record TvHomeRow(string Id, string Source, int ItemLimit, string? Title = null, string? CollectionId = null, string? Group = null,
+    string? After = null)
+{
+    /// <summary>The channels it shows.</summary>
+    public TvFilter Filter => Source switch
+    {
+        "collection" => new TvFilter(CollectionId: CollectionId),
+        "group" => new TvFilter(Group: Group),
+        _ => new TvFilter(FavoritesOnly: true),
+    };
+}
+
+public sealed record TvHomeRowList(IReadOnlyList<TvHomeRow> Items);
+
 public sealed record TvChannelPage(
     IReadOnlyList<TvChannel> Items,
     PageInfo? Page = null,

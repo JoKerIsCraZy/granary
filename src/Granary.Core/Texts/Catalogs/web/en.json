@@ -40221,6 +40221,12 @@
       "value": "Trending on this server"
     }
   ],
+  "web.home.rows.kinds.tvOnNow": [
+    {
+      "type": 0,
+      "value": "On Now"
+    }
+  ],
   "web.home.rows.kinds.unknown": [
     {
       "type": 0,

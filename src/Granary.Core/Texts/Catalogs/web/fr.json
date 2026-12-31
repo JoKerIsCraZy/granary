@@ -43733,6 +43733,12 @@
       "value": "Tendances sur ce serveur"
     }
   ],
+  "web.home.rows.kinds.tvOnNow": [
+    {
+      "type": 0,
+      "value": "En ce moment"
+    }
+  ],
   "web.home.rows.kinds.unknown": [
     {
       "type": 0,

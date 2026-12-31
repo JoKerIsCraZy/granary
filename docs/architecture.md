@@ -768,6 +768,14 @@ page hears from `LastTvChannel.Changed` that another channel was watched.
   later program that the player's channel list found. The player becomes the bar first (`PlayerViewModel.MinimizeAsked`). A channel
   watched from the guide while another plays in the bar goes to that player (`ChannelWatchViewModel.Pick`), not to a new one.
 
+**On Home** (`HomeOnNowViewModel`, `HomeViewModel.OnNow.cs`) each On Now row is an `OnNowList` of one page:
+
+- `HomeViewModel.Places` is what the page lists: Home's own rows and these. Home's rows never wait for Live TV. The On Now rows
+  come and go in the list one by one, so what is on screen stays where it is.
+- The page's repeater tells a row that it is near the screen (`SetNear`), and only then are its channels read and kept up to date.
+- `LiveTvChoices` keeps where rows with cards stood, and `HomeOnNowViewModel` holds those places until it knows the rows.
+- `LiveTvOnNowRouteParameter` opens the Live page on a row's channels.
+
 In the App, `OnNowChannels` and `OnNowShelf` tell their list which cards are on screen (`OnNowList.SetShown`) and have the next
 page read as the end comes near. A channel without a color of its own takes one from its logo (`LogoPalette` in Core counts the
 pixels `LogoPalettes` decodes), as the web does. The details lie over the page as `IPageOverlay`, which the window closes

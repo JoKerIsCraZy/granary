@@ -24,7 +24,7 @@ public sealed partial class LiveTvViewModel : ObservableObject, IOnNowHost
     internal static readonly TimeSpan TickInterval = TimeSpan.FromSeconds(20);
 
     // A card's picture at 200 %, the poster that stands in for it whole, and a logo.
-    private static readonly ImageSizes CardSizes = new(Poster: 240, Backdrop: 640, Logo: 300);
+    internal static readonly ImageSizes CardSizes = new(Poster: 240, Backdrop: 640, Logo: 300);
 
     // The channel to go back to has a picture over more than half the page.
     private static readonly ImageSizes WideSizes = CardSizes with { Backdrop = 1280 };
@@ -215,6 +215,8 @@ public sealed partial class LiveTvViewModel : ObservableObject, IOnNowHost
         Details = null;
     }
 
+    bool IOnNowHost.HasDetails => true;
+
     void IOnNowHost.ShowDetails(OnNowCardViewModel card)
     {
         Details?.Stop();
@@ -228,7 +230,7 @@ public sealed partial class LiveTvViewModel : ObservableObject, IOnNowHost
 
     async Task<TvOnNowPage> IOnNowHost.ReadAsync(TvFilter filter, int offset, int limit, CancellationToken cancellationToken)
     {
-        var (asked, saved) = (_lineupStamp, _starsSaved);
+        var (asked, saved) = (_lineupStamp, _stars.Count);
         var server = _server!;
         var images = await _images.GetAsync(server, CardSizes, cancellationToken);
         return Noted(await WatchedAsync(_api.ListOnNowAsync(server.BaseUri, filter, offset, limit, images, cancellationToken)), server, asked, saved);
@@ -236,7 +238,7 @@ public sealed partial class LiveTvViewModel : ObservableObject, IOnNowHost
 
     async Task<TvOnNowPage> IOnNowHost.ReadChannelAsync(string channelId, bool isWide, CancellationToken cancellationToken)
     {
-        var (asked, saved) = (_lineupStamp, _starsSaved);
+        var (asked, saved) = (_lineupStamp, _stars.Count);
         var server = _server!;
         var images = await _images.GetAsync(server, isWide ? WideSizes : CardSizes, cancellationToken);
         return Noted(await WatchedAsync(_api.GetChannelOnNowAsync(server.BaseUri, channelId, images, cancellationToken)), server, asked, saved);
@@ -245,7 +247,7 @@ public sealed partial class LiveTvViewModel : ObservableObject, IOnNowHost
     private TvOnNowPage Noted(TvOnNowPage page, ServerEntry server, int asked, int saved)
     {
         NoteAnswer(server, page.ServerTime, page.LineupRevision, asked);
-        return page with { Items = [.. page.Items.Select(item => item with { Channel = WithSavedStar(item.Channel, saved) })] };
+        return page with { Items = [.. page.Items.Select(item => item with { Channel = _stars.On(item.Channel, saved) })] };
     }
 
     private void NoteAnswer(ServerEntry server, DateTimeOffset serverTime, string? revision, int asked)

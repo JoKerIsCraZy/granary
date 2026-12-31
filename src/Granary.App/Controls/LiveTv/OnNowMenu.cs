@@ -31,7 +31,7 @@ internal static class OnNowMenu
                 Text = card.Text.MatchLabel, Icon = new HudIcon { Shape = "CalendarClock", Size = 16 }, Command = card.ShowMatchCommand,
             });
         }
-        if (card.Text.HasProgram)
+        if (card.OffersDetails)
         {
             menu.Items.Add(new MenuFlyoutItem
             {

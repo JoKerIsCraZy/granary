@@ -54,6 +54,8 @@ release's section is what its update says it changes (docs/release.md).
   the channel. The Live page offers the channel you watched last. Channels leave your history and Continue Watching alone.
 - **Channels** in the player lists what every channel has on now while yours plays on beside it. Browse by favorites,
   collection or group, search by channel or program, or type a channel's number.
+- **On Now on Home:** rows with what your favorite channels, a collection or a group have on now show among Home's rows, where
+  your Silo server or your own Home Screen settings put them. Click a card to watch, or See all to open the Live page.
 - Channels made of your library's titles show their **logo over the picture** when your Silo server has one set up for them, in the
   corner and at the times chosen there.
 - **Show Next Up** in Settings → Playback can be turned off. An episode then plays to its end, and the player closes

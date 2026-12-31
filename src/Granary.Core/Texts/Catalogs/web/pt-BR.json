@@ -43667,6 +43667,12 @@
       "value": "Em alta neste servidor"
     }
   ],
+  "web.home.rows.kinds.tvOnNow": [
+    {
+      "type": 0,
+      "value": "No ar agora"
+    }
+  ],
   "web.home.rows.kinds.unknown": [
     {
       "type": 0,

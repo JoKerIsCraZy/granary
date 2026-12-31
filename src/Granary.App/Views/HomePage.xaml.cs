@@ -1,7 +1,9 @@
 using System.ComponentModel;
 using Granary.App.Controls;
+using Granary.App.Controls.LiveTv;
 using Granary.Core.Texts;
 using Granary.Core.ViewModels;
+using Granary.Core.ViewModels.LiveTv;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Microsoft.UI.Dispatching;
@@ -94,6 +96,18 @@ public sealed partial class HomePage : Page, IStartupContent
 
     public Style StatusStyle(bool hasError) =>
         (Style)Application.Current.Resources[hasError ? "SiloBodyTextStyle" : "SiloRowTitleTextStyle"];
+
+    // An On Now row reads its channels only near the screen, which is where the repeater keeps rows.
+    private void OnRowPrepared(ItemsRepeater sender, ItemsRepeaterElementPreparedEventArgs args) =>
+        (sender.ItemsSourceView?.GetAt(args.Index) as HomeOnNowRowViewModel)?.SetNear(true);
+
+    private void OnRowClearing(ItemsRepeater sender, ItemsRepeaterElementClearingEventArgs args)
+    {
+        if (args.Element is Grid { Children: [HomeOnNowRow { Row: { } row }] })
+        {
+            row.SetNear(false);
+        }
+    }
 
     // The banner holds still once the rows fold the hero, as the web's scrolled out of view.
     private void FollowScroll() => ViewModel.Banner.IsInView = !BrowseHeroLayout.IsFolded(Scroller.VerticalOffset, Hero.Sizes);
