@@ -33,6 +33,10 @@ public static partial class LogRedactor
     [GeneratedRegex(@"(127\.0\.0\.1:\d+/)[0-9a-f]{64}(?:/[0-9a-f]{32})?")]
     private static partial Regex ProxySecret();
 
+    // A live channel's stream: whoever has its address may watch it.
+    [GeneratedRegex(@"(/tv/live/s/)[^/\s""']+")]
+    private static partial Regex LiveStream();
+
     public static string Redact(string text)
     {
         if (string.IsNullOrEmpty(text))
@@ -43,6 +47,7 @@ public static partial class LogRedactor
         masked = SecretField().Replace(masked, "$1" + Mask);
         masked = SignInSecret().Replace(masked, "$1" + Mask);
         masked = ProxySecret().Replace(masked, "$1" + Mask);
+        masked = LiveStream().Replace(masked, "$1" + Mask);
         return Jwt().Replace(masked, Mask);
     }
 }

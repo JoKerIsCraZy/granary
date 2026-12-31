@@ -107,6 +107,18 @@
       "value": "Try again"
     }
   ],
+  "error.permission_denied": [
+    {
+      "type": 0,
+      "value": "You don’t have permission to do that."
+    }
+  ],
+  "error.tv_source_refused": [
+    {
+      "type": 0,
+      "value": "This channel can’t be played until an administrator changes its source."
+    }
+  ],
   "home.section.becauseYouEnjoy": [
     {
       "type": 0,
@@ -1377,6 +1389,28 @@
     {
       "type": 0,
       "value": "No listings"
+    }
+  ],
+  "tv.live.refused.limit.conversion_limit": [
+    {
+      "type": 0,
+      "value": "This channel must be converted to play here, and your account or the server is at its limit. Stop a stream on another device, or try again later."
+    }
+  ],
+  "tv.live.refused.limit.conversion_off": [
+    {
+      "type": 0,
+      "value": "This channel has to be converted to play here, and that is turned off for your account or this server. An administrator can turn it on."
+    }
+  ],
+  "tv.live.switchFailed": [
+    {
+      "type": 0,
+      "value": "Couldn’t switch to "
+    },
+    {
+      "type": 1,
+      "value": "channel"
     }
   ],
   "tv.search.upcoming": [
@@ -30943,6 +30977,338 @@
       "value": "Sports"
     }
   ],
+  "web.tv.live.atLive": [
+    {
+      "type": 0,
+      "value": "At live"
+    }
+  ],
+  "web.tv.live.behind": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " second behind live"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " seconds behind live"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.tv.live.behindMinutes": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " minute behind live"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " minutes behind live"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.tv.live.cover.connecting": [
+    {
+      "type": 0,
+      "value": "Connecting to the channel"
+    }
+  ],
+  "web.tv.live.cover.loading": [
+    {
+      "type": 0,
+      "value": "Loading the picture"
+    }
+  ],
+  "web.tv.live.ended.access": [
+    {
+      "type": 0,
+      "value": "This profile may no longer watch this channel or what is on it now."
+    }
+  ],
+  "web.tv.live.ended.expired": [
+    {
+      "type": 0,
+      "value": "It stopped after no sign of anyone watching. Try again to keep watching."
+    }
+  ],
+  "web.tv.live.ended.interrupted": [
+    {
+      "type": 0,
+      "value": "The channel was interrupted and did not come back. Try again in a moment."
+    }
+  ],
+  "web.tv.live.ended.outranked": [
+    {
+      "type": 0,
+      "value": "The live stream limit was reached. Try again later."
+    }
+  ],
+  "web.tv.live.ended.repeatingClip": [
+    {
+      "type": 0,
+      "value": "The source is sending a repeating clip. The account behind it may have expired or reached its connection limit."
+    }
+  ],
+  "web.tv.live.ended.replaced": [
+    {
+      "type": 0,
+      "value": "This player started another channel."
+    }
+  ],
+  "web.tv.live.ended.signedOut": [
+    {
+      "type": 0,
+      "value": "You were signed out, or the profile changed."
+    }
+  ],
+  "web.tv.live.ended.sourceChanged": [
+    {
+      "type": 0,
+      "value": "An administrator changed this channel. The channel list has been reloaded."
+    }
+  ],
+  "web.tv.live.ended.stopped": [
+    {
+      "type": 0,
+      "value": "It was stopped."
+    }
+  ],
+  "web.tv.live.ended.stoppedByAdmin": [
+    {
+      "type": 0,
+      "value": "An administrator stopped this stream. You can tune in again."
+    }
+  ],
+  "web.tv.live.ended.title": [
+    {
+      "type": 0,
+      "value": "The channel stopped"
+    }
+  ],
+  "web.tv.live.leftWindow": [
+    {
+      "type": 0,
+      "value": "This channel no longer keeps that moment. Playing from the earliest point it still has."
+    }
+  ],
+  "web.tv.live.pausedNoWindow": [
+    {
+      "type": 0,
+      "value": "This channel has no rewind, so it picks up at live."
+    }
+  ],
+  "web.tv.live.pausedPastWindow": [
+    {
+      "type": 0,
+      "value": "You were paused for longer than this channel keeps. Playing from the earliest point it still has."
+    }
+  ],
+  "web.tv.live.reconnecting": [
+    {
+      "type": 0,
+      "value": "Reconnecting to the channel"
+    }
+  ],
+  "web.tv.live.refused.disabled.body": [
+    {
+      "type": 0,
+      "value": "They are turned off on this server."
+    }
+  ],
+  "web.tv.live.refused.disabled.title": [
+    {
+      "type": 0,
+      "value": "Live channels are not available"
+    }
+  ],
+  "web.tv.live.refused.error.body": [
+    {
+      "type": 0,
+      "value": "Something went wrong while opening it."
+    }
+  ],
+  "web.tv.live.refused.error.title": [
+    {
+      "type": 0,
+      "value": "The channel did not start"
+    }
+  ],
+  "web.tv.live.refused.limit.account": [
+    {
+      "type": 0,
+      "value": "Your account has reached its stream limit. Stop a stream on another device, then try again."
+    }
+  ],
+  "web.tv.live.refused.limit.server": [
+    {
+      "type": 0,
+      "value": "The server is already playing as many live channels as it is set up for. Try again when someone stops watching."
+    }
+  ],
+  "web.tv.live.refused.limit.source": [
+    {
+      "type": 0,
+      "value": "This channel's source is already playing as many channels as it can. Try again when someone stops watching, or pick a channel that is already on."
+    }
+  ],
+  "web.tv.live.refused.limit.title": [
+    {
+      "type": 0,
+      "value": "No stream is free"
+    }
+  ],
+  "web.tv.live.refused.limit.unknown": [
+    {
+      "type": 0,
+      "value": "Try again when someone stops watching."
+    }
+  ],
+  "web.tv.live.refused.repeatingClip.title": [
+    {
+      "type": 0,
+      "value": "The source isn’t sending this channel"
+    }
+  ],
+  "web.tv.live.refused.unavailable.body": [
+    {
+      "type": 0,
+      "value": "Trying again by itself in a moment."
+    }
+  ],
+  "web.tv.live.refused.unavailable.gaveUp": [
+    {
+      "type": 0,
+      "value": "It has not answered for ten minutes, so this page has stopped trying. Try again later."
+    }
+  ],
+  "web.tv.live.refused.unavailable.title": [
+    {
+      "type": 0,
+      "value": "The channel is not answering"
+    }
+  ],
+  "web.tv.live.refused.unavailable.wait": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Its source asked for a pause. Trying again by itself in about "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " minute."
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Its source asked for a pause. Trying again by itself in about "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " minutes."
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.tv.live.refused.unreachable.body": [
+    {
+      "type": 0,
+      "value": "Check your connection. The channel picks up where it is when you try again."
+    }
+  ],
+  "web.tv.live.refused.unreachable.title": [
+    {
+      "type": 0,
+      "value": "The server cannot be reached"
+    }
+  ],
+  "web.tv.live.refused.unsupported.body": [
+    {
+      "type": 0,
+      "value": "Its stream is in a format this server cannot play. An administrator can see the details under Sources."
+    }
+  ],
+  "web.tv.live.refused.unsupported.title": [
+    {
+      "type": 0,
+      "value": "This channel cannot be played"
+    }
+  ],
+  "web.tv.live.restarted": [
+    {
+      "type": 0,
+      "value": "The channel's stream restarted, so it picks up at live."
+    }
+  ],
+  "web.tv.live.starting.long": [
+    {
+      "type": 0,
+      "value": "Still opening. This can take up to half a minute."
+    }
+  ],
   "web.tv.live.unplayable": [
     {
       "type": 0,
@@ -31135,6 +31501,106 @@
     {
       "type": 0,
       "value": "Collections and groups"
+    }
+  ],
+  "web.tv.player.channelGone.body": [
+    {
+      "type": 0,
+      "value": "It may have been removed, or it isn’t part of this profile’s channels."
+    }
+  ],
+  "web.tv.player.channelGone.title": [
+    {
+      "type": 0,
+      "value": "This channel isn’t available"
+    }
+  ],
+  "web.tv.player.nothingPlaying.between": [
+    {
+      "type": 0,
+      "value": "The next program starts soon."
+    }
+  ],
+  "web.tv.player.nothingPlaying.body": [
+    {
+      "type": 0,
+      "value": "This channel has nothing scheduled. It starts by itself when something comes on."
+    }
+  ],
+  "web.tv.player.nothingPlaying.title": [
+    {
+      "type": 0,
+      "value": "Nothing playing right now"
+    }
+  ],
+  "web.tv.player.nowPlaying": [
+    {
+      "type": 1,
+      "value": "program"
+    },
+    {
+      "type": 0,
+      "value": " on "
+    },
+    {
+      "type": 1,
+      "value": "channel"
+    }
+  ],
+  "web.tv.player.startFailed.nextProgram": [
+    {
+      "type": 0,
+      "value": "The channel continues with the next program."
+    }
+  ],
+  "web.tv.player.startFailed.only4K": [
+    {
+      "type": 0,
+      "value": "This program is only available in 4K and needs to be transcoded for this device, but 4K transcoding is turned off on this server."
+    }
+  ],
+  "web.tv.player.startFailed.retrying": [
+    {
+      "type": 0,
+      "value": "Trying again shortly."
+    }
+  ],
+  "web.tv.player.startFailed.title": [
+    {
+      "type": 0,
+      "value": "This program can’t be played right now"
+    }
+  ],
+  "web.tv.player.title": [
+    {
+      "type": 1,
+      "value": "channel"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 1,
+      "value": "program"
+    }
+  ],
+  "web.tv.player.tuning": [
+    {
+      "type": 0,
+      "value": "Tuning…"
+    }
+  ],
+  "web.tv.player.unreachable.body": [
+    {
+      "type": 0,
+      "value": "Trying again…"
+    }
+  ],
+  "web.tv.player.unreachable.title": [
+    {
+      "type": 0,
+      "value": "Can’t reach the channel"
     }
   ],
   "web.tv.program.titleYear": [

@@ -107,6 +107,18 @@
       "value": "Erneut versuchen"
     }
   ],
+  "error.permission_denied": [
+    {
+      "type": 0,
+      "value": "Du hast keine Berechtigung dafür."
+    }
+  ],
+  "error.tv_source_refused": [
+    {
+      "type": 0,
+      "value": "Dieser Sender kann erst abgespielt werden, wenn jemand mit Administratorrechten seine Quelle ändert."
+    }
+  ],
   "home.section.becauseYouEnjoy": [
     {
       "type": 0,
@@ -1389,6 +1401,28 @@
     {
       "type": 0,
       "value": "Keine Programminfos"
+    }
+  ],
+  "tv.live.refused.limit.conversion_limit": [
+    {
+      "type": 0,
+      "value": "Dieser Sender muss für die Wiedergabe hier konvertiert werden, und dein Konto oder der Server hat sein Limit erreicht. Beende einen Stream auf einem anderen Gerät oder versuche es später erneut."
+    }
+  ],
+  "tv.live.refused.limit.conversion_off": [
+    {
+      "type": 0,
+      "value": "Dieser Sender muss für die Wiedergabe hier konvertiert werden, und das ist für dein Konto oder diesen Server ausgeschaltet. Die Administration kann es einschalten."
+    }
+  ],
+  "tv.live.switchFailed": [
+    {
+      "type": 0,
+      "value": "Fehler beim Wechseln zu "
+    },
+    {
+      "type": 1,
+      "value": "channel"
     }
   ],
   "tv.search.upcoming": [
@@ -30955,6 +30989,338 @@
       "value": "Sport"
     }
   ],
+  "web.tv.live.atLive": [
+    {
+      "type": 0,
+      "value": "Live"
+    }
+  ],
+  "web.tv.live.behind": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Sekunde hinter Live"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Sekunden hinter Live"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.tv.live.behindMinutes": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Minute hinter Live"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Minuten hinter Live"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.tv.live.cover.connecting": [
+    {
+      "type": 0,
+      "value": "Verbindung zum Sender wird hergestellt"
+    }
+  ],
+  "web.tv.live.cover.loading": [
+    {
+      "type": 0,
+      "value": "Bild wird geladen"
+    }
+  ],
+  "web.tv.live.ended.access": [
+    {
+      "type": 0,
+      "value": "Dieses Profil darf diesen Sender oder die aktuelle Sendung nicht mehr ansehen."
+    }
+  ],
+  "web.tv.live.ended.expired": [
+    {
+      "type": 0,
+      "value": "Der Sender wurde beendet, weil niemand mehr zuzuschauen schien. Versuche es erneut, um weiterzuschauen."
+    }
+  ],
+  "web.tv.live.ended.interrupted": [
+    {
+      "type": 0,
+      "value": "Der Sender wurde unterbrochen und ist nicht zurückgekommen. Versuche es gleich erneut."
+    }
+  ],
+  "web.tv.live.ended.outranked": [
+    {
+      "type": 0,
+      "value": "Das Live-Stream-Limit wurde erreicht. Versuche es später erneut."
+    }
+  ],
+  "web.tv.live.ended.repeatingClip": [
+    {
+      "type": 0,
+      "value": "Die Quelle sendet einen sich wiederholenden Clip. Das Konto dahinter ist möglicherweise abgelaufen oder hat sein Verbindungslimit erreicht."
+    }
+  ],
+  "web.tv.live.ended.replaced": [
+    {
+      "type": 0,
+      "value": "Dieser Player hat einen anderen Sender gestartet."
+    }
+  ],
+  "web.tv.live.ended.signedOut": [
+    {
+      "type": 0,
+      "value": "Du wurdest abgemeldet oder das Profil wurde gewechselt."
+    }
+  ],
+  "web.tv.live.ended.sourceChanged": [
+    {
+      "type": 0,
+      "value": "Dieser Sender wurde von der Administration geändert. Die Senderliste wurde neu geladen."
+    }
+  ],
+  "web.tv.live.ended.stopped": [
+    {
+      "type": 0,
+      "value": "Er wurde gestoppt."
+    }
+  ],
+  "web.tv.live.ended.stoppedByAdmin": [
+    {
+      "type": 0,
+      "value": "Die Administration hat diesen Stream gestoppt. Du kannst wieder einschalten."
+    }
+  ],
+  "web.tv.live.ended.title": [
+    {
+      "type": 0,
+      "value": "Der Sender wurde beendet"
+    }
+  ],
+  "web.tv.live.leftWindow": [
+    {
+      "type": 0,
+      "value": "Dieser Sender speichert diesen Moment nicht mehr. Die Wiedergabe beginnt am frühesten noch verfügbaren Punkt."
+    }
+  ],
+  "web.tv.live.pausedNoWindow": [
+    {
+      "type": 0,
+      "value": "Dieser Sender hat keinen Rücklauf, daher geht es live weiter."
+    }
+  ],
+  "web.tv.live.pausedPastWindow": [
+    {
+      "type": 0,
+      "value": "Die Pause war länger, als dieser Sender speichert. Die Wiedergabe beginnt am frühesten noch verfügbaren Punkt."
+    }
+  ],
+  "web.tv.live.reconnecting": [
+    {
+      "type": 0,
+      "value": "Verbindung zum Sender wird wiederhergestellt"
+    }
+  ],
+  "web.tv.live.refused.disabled.body": [
+    {
+      "type": 0,
+      "value": "Auf diesem Server sind sie ausgeschaltet."
+    }
+  ],
+  "web.tv.live.refused.disabled.title": [
+    {
+      "type": 0,
+      "value": "Live-Sender sind nicht verfügbar"
+    }
+  ],
+  "web.tv.live.refused.error.body": [
+    {
+      "type": 0,
+      "value": "Beim Öffnen ist ein Fehler aufgetreten."
+    }
+  ],
+  "web.tv.live.refused.error.title": [
+    {
+      "type": 0,
+      "value": "Der Sender ist nicht gestartet"
+    }
+  ],
+  "web.tv.live.refused.limit.account": [
+    {
+      "type": 0,
+      "value": "Dein Konto hat sein Stream-Limit erreicht. Stoppe einen Stream auf einem anderen Gerät und versuche es dann erneut."
+    }
+  ],
+  "web.tv.live.refused.limit.server": [
+    {
+      "type": 0,
+      "value": "Der Server spielt bereits so viele Live-Sender ab, wie eingerichtet ist. Versuche es erneut, wenn jemand aufhört zuzuschauen."
+    }
+  ],
+  "web.tv.live.refused.limit.source": [
+    {
+      "type": 0,
+      "value": "Die Quelle dieses Senders spielt bereits so viele Sender ab, wie sie kann. Versuche es erneut, wenn jemand aufhört zuzuschauen, oder wähle einen Sender, der bereits läuft."
+    }
+  ],
+  "web.tv.live.refused.limit.title": [
+    {
+      "type": 0,
+      "value": "Kein Stream frei"
+    }
+  ],
+  "web.tv.live.refused.limit.unknown": [
+    {
+      "type": 0,
+      "value": "Versuche es erneut, wenn jemand aufhört zuzuschauen."
+    }
+  ],
+  "web.tv.live.refused.repeatingClip.title": [
+    {
+      "type": 0,
+      "value": "Die Quelle sendet diesen Sender nicht"
+    }
+  ],
+  "web.tv.live.refused.unavailable.body": [
+    {
+      "type": 0,
+      "value": "Gleich wird es automatisch erneut versucht."
+    }
+  ],
+  "web.tv.live.refused.unavailable.gaveUp": [
+    {
+      "type": 0,
+      "value": "Er hat zehn Minuten lang nicht geantwortet, daher versucht es diese Seite nicht mehr. Versuche es später erneut."
+    }
+  ],
+  "web.tv.live.refused.unavailable.title": [
+    {
+      "type": 0,
+      "value": "Der Sender antwortet nicht"
+    }
+  ],
+  "web.tv.live.refused.unavailable.wait": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Seine Quelle hat um eine Pause gebeten. Neuer Versuch automatisch in etwa "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Minute."
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Seine Quelle hat um eine Pause gebeten. Neuer Versuch automatisch in etwa "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Minuten."
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.tv.live.refused.unreachable.body": [
+    {
+      "type": 0,
+      "value": "Prüfe deine Verbindung. Beim erneuten Versuch setzt der Sender am aktuellen Stand ein."
+    }
+  ],
+  "web.tv.live.refused.unreachable.title": [
+    {
+      "type": 0,
+      "value": "Der Server ist nicht erreichbar"
+    }
+  ],
+  "web.tv.live.refused.unsupported.body": [
+    {
+      "type": 0,
+      "value": "Sein Stream hat ein Format, das dieser Server nicht abspielen kann. Wer den Server verwaltet, findet die Details unter „Quellen“."
+    }
+  ],
+  "web.tv.live.refused.unsupported.title": [
+    {
+      "type": 0,
+      "value": "Dieser Sender kann nicht abgespielt werden"
+    }
+  ],
+  "web.tv.live.restarted": [
+    {
+      "type": 0,
+      "value": "Der Stream des Senders wurde neu gestartet, daher geht es live weiter."
+    }
+  ],
+  "web.tv.live.starting.long": [
+    {
+      "type": 0,
+      "value": "Wird noch geöffnet. Das kann bis zu einer halben Minute dauern."
+    }
+  ],
   "web.tv.live.unplayable": [
     {
       "type": 0,
@@ -31159,6 +31525,106 @@
     {
       "type": 0,
       "value": "Sammlungen und Gruppen"
+    }
+  ],
+  "web.tv.player.channelGone.body": [
+    {
+      "type": 0,
+      "value": "Er wurde möglicherweise entfernt oder gehört nicht zu den Sendern dieses Profils."
+    }
+  ],
+  "web.tv.player.channelGone.title": [
+    {
+      "type": 0,
+      "value": "Dieser Sender ist nicht verfügbar"
+    }
+  ],
+  "web.tv.player.nothingPlaying.between": [
+    {
+      "type": 0,
+      "value": "Die nächste Sendung beginnt gleich."
+    }
+  ],
+  "web.tv.player.nothingPlaying.body": [
+    {
+      "type": 0,
+      "value": "Auf diesem Sender ist nichts geplant. Die Wiedergabe startet von selbst, sobald etwas läuft."
+    }
+  ],
+  "web.tv.player.nothingPlaying.title": [
+    {
+      "type": 0,
+      "value": "Gerade läuft nichts"
+    }
+  ],
+  "web.tv.player.nowPlaying": [
+    {
+      "type": 1,
+      "value": "program"
+    },
+    {
+      "type": 0,
+      "value": " auf "
+    },
+    {
+      "type": 1,
+      "value": "channel"
+    }
+  ],
+  "web.tv.player.startFailed.nextProgram": [
+    {
+      "type": 0,
+      "value": "Der Sender macht mit der nächsten Sendung weiter."
+    }
+  ],
+  "web.tv.player.startFailed.only4K": [
+    {
+      "type": 0,
+      "value": "Diese Sendung ist nur in 4K verfügbar und muss für dieses Gerät transkodiert werden, aber die 4K-Transkodierung ist auf diesem Server ausgeschaltet."
+    }
+  ],
+  "web.tv.player.startFailed.retrying": [
+    {
+      "type": 0,
+      "value": "Wird gleich erneut versucht."
+    }
+  ],
+  "web.tv.player.startFailed.title": [
+    {
+      "type": 0,
+      "value": "Diese Sendung kann gerade nicht abgespielt werden"
+    }
+  ],
+  "web.tv.player.title": [
+    {
+      "type": 1,
+      "value": "channel"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 1,
+      "value": "program"
+    }
+  ],
+  "web.tv.player.tuning": [
+    {
+      "type": 0,
+      "value": "Sender wird eingestellt…"
+    }
+  ],
+  "web.tv.player.unreachable.body": [
+    {
+      "type": 0,
+      "value": "Wird erneut versucht…"
+    }
+  ],
+  "web.tv.player.unreachable.title": [
+    {
+      "type": 0,
+      "value": "Sender nicht erreichbar"
     }
   ],
   "web.tv.program.titleYear": [

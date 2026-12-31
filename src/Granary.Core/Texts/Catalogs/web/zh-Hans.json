@@ -107,6 +107,18 @@
       "value": "重试"
     }
   ],
+  "error.permission_denied": [
+    {
+      "type": 0,
+      "value": "你没有执行此操作的权限。"
+    }
+  ],
+  "error.tv_source_refused": [
+    {
+      "type": 0,
+      "value": "在管理员更改此频道的来源之前，无法播放此频道。"
+    }
+  ],
   "home.section.becauseYouEnjoy": [
     {
       "type": 0,
@@ -1367,6 +1379,28 @@
     {
       "type": 0,
       "value": "暂无节目信息"
+    }
+  ],
+  "tv.live.refused.limit.conversion_limit": [
+    {
+      "type": 0,
+      "value": "此频道需要转码后才能在这里播放，但你的账户或服务器已达到上限。请在其他设备上停止一个串流，或稍后重试。"
+    }
+  ],
+  "tv.live.refused.limit.conversion_off": [
+    {
+      "type": 0,
+      "value": "此频道需要转码后才能在这里播放，但你的账户或此服务器已关闭转码。管理员可以将其开启。"
+    }
+  ],
+  "tv.live.switchFailed": [
+    {
+      "type": 0,
+      "value": "无法切换到"
+    },
+    {
+      "type": 1,
+      "value": "channel"
     }
   ],
   "tv.search.upcoming": [
@@ -29134,6 +29168,306 @@
       "value": "体育"
     }
   ],
+  "web.tv.live.atLive": [
+    {
+      "type": 0,
+      "value": "已在直播点"
+    }
+  ],
+  "web.tv.live.behind": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "落后直播"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "秒"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.tv.live.behindMinutes": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "落后直播"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "分钟"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.tv.live.cover.connecting": [
+    {
+      "type": 0,
+      "value": "正在连接频道"
+    }
+  ],
+  "web.tv.live.cover.loading": [
+    {
+      "type": 0,
+      "value": "正在加载画面"
+    }
+  ],
+  "web.tv.live.ended.access": [
+    {
+      "type": 0,
+      "value": "此个人资料已无法观看此频道或其当前节目。"
+    }
+  ],
+  "web.tv.live.ended.expired": [
+    {
+      "type": 0,
+      "value": "由于没有检测到有人观看，播放已停止。请重试以继续观看。"
+    }
+  ],
+  "web.tv.live.ended.interrupted": [
+    {
+      "type": 0,
+      "value": "频道已中断且未恢复。请稍后重试。"
+    }
+  ],
+  "web.tv.live.ended.outranked": [
+    {
+      "type": 0,
+      "value": "已达到直播串流上限。请稍后重试。"
+    }
+  ],
+  "web.tv.live.ended.repeatingClip": [
+    {
+      "type": 0,
+      "value": "来源正在发送循环片段。来源所用的账户可能已过期或已达到连接数上限。"
+    }
+  ],
+  "web.tv.live.ended.replaced": [
+    {
+      "type": 0,
+      "value": "此播放器已开始播放另一个频道。"
+    }
+  ],
+  "web.tv.live.ended.signedOut": [
+    {
+      "type": 0,
+      "value": "你已退出登录，或个人资料已更改。"
+    }
+  ],
+  "web.tv.live.ended.sourceChanged": [
+    {
+      "type": 0,
+      "value": "管理员更改了此频道。频道列表已重新加载。"
+    }
+  ],
+  "web.tv.live.ended.stopped": [
+    {
+      "type": 0,
+      "value": "播放已停止。"
+    }
+  ],
+  "web.tv.live.ended.stoppedByAdmin": [
+    {
+      "type": 0,
+      "value": "管理员停止了此串流。你可以重新收看。"
+    }
+  ],
+  "web.tv.live.ended.title": [
+    {
+      "type": 0,
+      "value": "频道已停止"
+    }
+  ],
+  "web.tv.live.leftWindow": [
+    {
+      "type": 0,
+      "value": "此频道已不再保留该时刻。正在从仍保留的最早时间点播放。"
+    }
+  ],
+  "web.tv.live.pausedNoWindow": [
+    {
+      "type": 0,
+      "value": "此频道不支持回退，因此将从直播点继续。"
+    }
+  ],
+  "web.tv.live.pausedPastWindow": [
+    {
+      "type": 0,
+      "value": "你暂停的时间超过了此频道的保留时长。正在从仍保留的最早时间点播放。"
+    }
+  ],
+  "web.tv.live.reconnecting": [
+    {
+      "type": 0,
+      "value": "正在重新连接频道"
+    }
+  ],
+  "web.tv.live.refused.disabled.body": [
+    {
+      "type": 0,
+      "value": "此服务器已关闭直播频道。"
+    }
+  ],
+  "web.tv.live.refused.disabled.title": [
+    {
+      "type": 0,
+      "value": "直播频道不可用"
+    }
+  ],
+  "web.tv.live.refused.error.body": [
+    {
+      "type": 0,
+      "value": "打开频道时出错。"
+    }
+  ],
+  "web.tv.live.refused.error.title": [
+    {
+      "type": 0,
+      "value": "频道未能启动"
+    }
+  ],
+  "web.tv.live.refused.limit.account": [
+    {
+      "type": 0,
+      "value": "你的账户已达到串流数上限。请在其他设备上停止一个串流，然后重试。"
+    }
+  ],
+  "web.tv.live.refused.limit.server": [
+    {
+      "type": 0,
+      "value": "服务器正在播放的直播频道数已达设定上限。请在有人停止观看后重试。"
+    }
+  ],
+  "web.tv.live.refused.limit.source": [
+    {
+      "type": 0,
+      "value": "此频道的来源正在播放的频道数已达上限。请在有人停止观看后重试，或选择一个已在播放的频道。"
+    }
+  ],
+  "web.tv.live.refused.limit.title": [
+    {
+      "type": 0,
+      "value": "没有空闲的串流"
+    }
+  ],
+  "web.tv.live.refused.limit.unknown": [
+    {
+      "type": 0,
+      "value": "请在有人停止观看后重试。"
+    }
+  ],
+  "web.tv.live.refused.repeatingClip.title": [
+    {
+      "type": 0,
+      "value": "来源未发送此频道"
+    }
+  ],
+  "web.tv.live.refused.unavailable.body": [
+    {
+      "type": 0,
+      "value": "稍后将自动重试。"
+    }
+  ],
+  "web.tv.live.refused.unavailable.gaveUp": [
+    {
+      "type": 0,
+      "value": "频道已十分钟没有响应，此页面已停止重试。请稍后再试。"
+    }
+  ],
+  "web.tv.live.refused.unavailable.title": [
+    {
+      "type": 0,
+      "value": "频道没有响应"
+    }
+  ],
+  "web.tv.live.refused.unavailable.wait": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "其来源要求暂停。将在约"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "分钟后自动重试。"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.tv.live.refused.unreachable.body": [
+    {
+      "type": 0,
+      "value": "请检查你的网络连接。重试时，频道将从当前直播位置继续。"
+    }
+  ],
+  "web.tv.live.refused.unreachable.title": [
+    {
+      "type": 0,
+      "value": "无法连接到服务器"
+    }
+  ],
+  "web.tv.live.refused.unsupported.body": [
+    {
+      "type": 0,
+      "value": "此服务器无法播放该频道的串流格式。管理员可以在来源中查看详细信息。"
+    }
+  ],
+  "web.tv.live.refused.unsupported.title": [
+    {
+      "type": 0,
+      "value": "此频道无法播放"
+    }
+  ],
+  "web.tv.live.restarted": [
+    {
+      "type": 0,
+      "value": "频道的串流已重启，因此将从直播点继续。"
+    }
+  ],
+  "web.tv.live.starting.long": [
+    {
+      "type": 0,
+      "value": "仍在打开。最多可能需要半分钟。"
+    }
+  ],
   "web.tv.live.unplayable": [
     {
       "type": 0,
@@ -29315,6 +29649,106 @@
     {
       "type": 0,
       "value": "合集和分组"
+    }
+  ],
+  "web.tv.player.channelGone.body": [
+    {
+      "type": 0,
+      "value": "它可能已被移除，或不属于此个人资料的频道。"
+    }
+  ],
+  "web.tv.player.channelGone.title": [
+    {
+      "type": 0,
+      "value": "此频道不可用"
+    }
+  ],
+  "web.tv.player.nothingPlaying.between": [
+    {
+      "type": 0,
+      "value": "下一个节目即将开始。"
+    }
+  ],
+  "web.tv.player.nothingPlaying.body": [
+    {
+      "type": 0,
+      "value": "此频道暂无节目安排。有节目时会自动开始播放。"
+    }
+  ],
+  "web.tv.player.nothingPlaying.title": [
+    {
+      "type": 0,
+      "value": "现在没有正在播放的节目"
+    }
+  ],
+  "web.tv.player.nowPlaying": [
+    {
+      "type": 1,
+      "value": "channel"
+    },
+    {
+      "type": 0,
+      "value": "正在播放"
+    },
+    {
+      "type": 1,
+      "value": "program"
+    }
+  ],
+  "web.tv.player.startFailed.nextProgram": [
+    {
+      "type": 0,
+      "value": "频道将从下一个节目继续播放。"
+    }
+  ],
+  "web.tv.player.startFailed.only4K": [
+    {
+      "type": 0,
+      "value": "此节目仅提供4K版本，需要转码才能在此设备上播放，但此服务器已关闭4K转码。"
+    }
+  ],
+  "web.tv.player.startFailed.retrying": [
+    {
+      "type": 0,
+      "value": "稍后将自动重试。"
+    }
+  ],
+  "web.tv.player.startFailed.title": [
+    {
+      "type": 0,
+      "value": "此节目现在无法播放"
+    }
+  ],
+  "web.tv.player.title": [
+    {
+      "type": 1,
+      "value": "channel"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 1,
+      "value": "program"
+    }
+  ],
+  "web.tv.player.tuning": [
+    {
+      "type": 0,
+      "value": "正在调台……"
+    }
+  ],
+  "web.tv.player.unreachable.body": [
+    {
+      "type": 0,
+      "value": "正在重试……"
+    }
+  ],
+  "web.tv.player.unreachable.title": [
+    {
+      "type": 0,
+      "value": "无法连接到该频道"
     }
   ],
   "web.tv.program.titleYear": [

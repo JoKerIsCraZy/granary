@@ -147,6 +147,24 @@ public sealed class MediaProxyTests : IDisposable
     }
 
     [Fact]
+    public async Task AStreamWhosePathIsTheRightToIt_IsReachedBesideItsPlaylist_AndNamedNowhere()
+    {
+        using var route = Open(new Uri("https://nas.example/silo/api/v2/tv/live/s/grant-7/master.m3u8"), MediaRouteScope.SecretDirectory);
+        string local = route.LocalUrl.OriginalString;
+        string folder = local[..(local.LastIndexOf('/') + 1)];
+        Assert.DoesNotContain("grant-7", local, StringComparison.Ordinal);
+
+        using var master = await _player.GetAsync(route.LocalUrl, Cancellation);
+        using var segment = await _player.GetAsync(folder + "v1/seg_9.ts?x=1", Cancellation);
+        using var outside = await _player.GetAsync(folder + "%2e%2e/other/master.m3u8", Cancellation);
+
+        Assert.Equal((HttpStatusCode.OK, HttpStatusCode.OK, HttpStatusCode.NotFound), (master.StatusCode, segment.StatusCode, outside.StatusCode));
+        Assert.Equal(["/silo/api/v2/tv/live/s/grant-7/master.m3u8", "/silo/api/v2/tv/live/s/grant-7/v1/seg_9.ts?x=1"],
+            _sent.Select(sent => sent.RequestUri!.PathAndQuery));
+        Assert.DoesNotContain("grant-7", _logs.All, StringComparison.Ordinal);
+    }
+
+    [Fact]
     public async Task AProgressiveRoute_ReachesItsOwnUrlOnly()
     {
         using var route = Open(new Uri("https://nas.example/silo/api/v2/stream/s1?seek=600"));

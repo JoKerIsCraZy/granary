@@ -107,6 +107,18 @@
       "value": "再試行"
     }
   ],
+  "error.permission_denied": [
+    {
+      "type": 0,
+      "value": "この操作を行う権限がありません。"
+    }
+  ],
+  "error.tv_source_refused": [
+    {
+      "type": 0,
+      "value": "管理者がソースを変更するまで、このチャンネルは再生できません。"
+    }
+  ],
   "home.section.becauseYouEnjoy": [
     {
       "type": 1,
@@ -1363,6 +1375,28 @@
     {
       "type": 0,
       "value": "番組情報なし"
+    }
+  ],
+  "tv.live.refused.limit.conversion_limit": [
+    {
+      "type": 0,
+      "value": "このチャンネルをここで再生するには変換が必要ですが、アカウントまたはサーバーが上限に達しています。別のデバイスでストリームを停止するか、しばらくしてからもう一度お試しください。"
+    }
+  ],
+  "tv.live.refused.limit.conversion_off": [
+    {
+      "type": 0,
+      "value": "このチャンネルをここで再生するには変換が必要ですが、アカウントまたはこのサーバーで変換がオフになっています。管理者がオンにできます。"
+    }
+  ],
+  "tv.live.switchFailed": [
+    {
+      "type": 1,
+      "value": "channel"
+    },
+    {
+      "type": 0,
+      "value": "に切り替えられませんでした"
     }
   ],
   "tv.search.upcoming": [
@@ -28914,6 +28948,306 @@
       "value": "スポーツ"
     }
   ],
+  "web.tv.live.atLive": [
+    {
+      "type": 0,
+      "value": "ライブ"
+    }
+  ],
+  "web.tv.live.behind": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "ライブから"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "秒遅れ"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.tv.live.behindMinutes": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "ライブから"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "分遅れ"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.tv.live.cover.connecting": [
+    {
+      "type": 0,
+      "value": "チャンネルに接続中"
+    }
+  ],
+  "web.tv.live.cover.loading": [
+    {
+      "type": 0,
+      "value": "映像を読み込み中"
+    }
+  ],
+  "web.tv.live.ended.access": [
+    {
+      "type": 0,
+      "value": "このプロフィールでは、このチャンネルまたは現在放送中の番組を視聴できなくなりました。"
+    }
+  ],
+  "web.tv.live.ended.expired": [
+    {
+      "type": 0,
+      "value": "視聴が確認できなかったため停止しました。視聴を続けるにはもう一度お試しください。"
+    }
+  ],
+  "web.tv.live.ended.interrupted": [
+    {
+      "type": 0,
+      "value": "チャンネルが中断され、復旧しませんでした。しばらくしてからもう一度お試しください。"
+    }
+  ],
+  "web.tv.live.ended.outranked": [
+    {
+      "type": 0,
+      "value": "ライブストリームの上限に達しました。しばらくしてからもう一度お試しください。"
+    }
+  ],
+  "web.tv.live.ended.repeatingClip": [
+    {
+      "type": 0,
+      "value": "ソースが繰り返しのクリップを送信しています。ソースのアカウントの有効期限が切れているか、接続数の上限に達している可能性があります。"
+    }
+  ],
+  "web.tv.live.ended.replaced": [
+    {
+      "type": 0,
+      "value": "このプレーヤーで別のチャンネルが開始されました。"
+    }
+  ],
+  "web.tv.live.ended.signedOut": [
+    {
+      "type": 0,
+      "value": "サインアウトされたか、プロフィールが変更されました。"
+    }
+  ],
+  "web.tv.live.ended.sourceChanged": [
+    {
+      "type": 0,
+      "value": "管理者がこのチャンネルを変更しました。チャンネルリストを再読み込みしました。"
+    }
+  ],
+  "web.tv.live.ended.stopped": [
+    {
+      "type": 0,
+      "value": "停止されました。"
+    }
+  ],
+  "web.tv.live.ended.stoppedByAdmin": [
+    {
+      "type": 0,
+      "value": "管理者がこのストリームを停止しました。もう一度視聴できます。"
+    }
+  ],
+  "web.tv.live.ended.title": [
+    {
+      "type": 0,
+      "value": "チャンネルが停止しました"
+    }
+  ],
+  "web.tv.live.leftWindow": [
+    {
+      "type": 0,
+      "value": "このチャンネルにはその時点の映像が残っていません。残っている最も古い時点から再生します。"
+    }
+  ],
+  "web.tv.live.pausedNoWindow": [
+    {
+      "type": 0,
+      "value": "このチャンネルは巻き戻しに対応していないため、ライブから再開します。"
+    }
+  ],
+  "web.tv.live.pausedPastWindow": [
+    {
+      "type": 0,
+      "value": "一時停止の時間がこのチャンネルの保持時間を超えました。残っている最も古い時点から再生します。"
+    }
+  ],
+  "web.tv.live.reconnecting": [
+    {
+      "type": 0,
+      "value": "チャンネルに再接続中"
+    }
+  ],
+  "web.tv.live.refused.disabled.body": [
+    {
+      "type": 0,
+      "value": "このサーバーではオフになっています。"
+    }
+  ],
+  "web.tv.live.refused.disabled.title": [
+    {
+      "type": 0,
+      "value": "ライブチャンネルは利用できません"
+    }
+  ],
+  "web.tv.live.refused.error.body": [
+    {
+      "type": 0,
+      "value": "開く際に問題が発生しました。"
+    }
+  ],
+  "web.tv.live.refused.error.title": [
+    {
+      "type": 0,
+      "value": "チャンネルを開始できませんでした"
+    }
+  ],
+  "web.tv.live.refused.limit.account": [
+    {
+      "type": 0,
+      "value": "アカウントのストリーム数の上限に達しています。別のデバイスでストリームを停止してから、もう一度お試しください。"
+    }
+  ],
+  "web.tv.live.refused.limit.server": [
+    {
+      "type": 0,
+      "value": "サーバーで設定されているライブチャンネルの同時再生数の上限に達しています。誰かが視聴を停止してから、もう一度お試しください。"
+    }
+  ],
+  "web.tv.live.refused.limit.source": [
+    {
+      "type": 0,
+      "value": "このチャンネルのソースで再生できるチャンネル数の上限に達しています。誰かが視聴を停止してからもう一度お試しいただくか、すでに放送中のチャンネルを選択してください。"
+    }
+  ],
+  "web.tv.live.refused.limit.title": [
+    {
+      "type": 0,
+      "value": "空いているストリームがありません"
+    }
+  ],
+  "web.tv.live.refused.limit.unknown": [
+    {
+      "type": 0,
+      "value": "誰かが視聴を停止してから、もう一度お試しください。"
+    }
+  ],
+  "web.tv.live.refused.repeatingClip.title": [
+    {
+      "type": 0,
+      "value": "ソースがこのチャンネルを送信していません"
+    }
+  ],
+  "web.tv.live.refused.unavailable.body": [
+    {
+      "type": 0,
+      "value": "まもなく自動的に再試行します。"
+    }
+  ],
+  "web.tv.live.refused.unavailable.gaveUp": [
+    {
+      "type": 0,
+      "value": "10分間応答がないため、このページでの再試行を停止しました。しばらくしてからもう一度お試しください。"
+    }
+  ],
+  "web.tv.live.refused.unavailable.title": [
+    {
+      "type": 0,
+      "value": "チャンネルが応答しません"
+    }
+  ],
+  "web.tv.live.refused.unavailable.wait": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "ソースから待機を求められました。約"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "分後に自動的に再試行します。"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.tv.live.refused.unreachable.body": [
+    {
+      "type": 0,
+      "value": "接続を確認してください。もう一度試すと、チャンネルは現在の放送から再開します。"
+    }
+  ],
+  "web.tv.live.refused.unreachable.title": [
+    {
+      "type": 0,
+      "value": "サーバーに接続できません"
+    }
+  ],
+  "web.tv.live.refused.unsupported.body": [
+    {
+      "type": 0,
+      "value": "このチャンネルのストリームは、このサーバーで再生できない形式です。管理者はソースで詳細を確認できます。"
+    }
+  ],
+  "web.tv.live.refused.unsupported.title": [
+    {
+      "type": 0,
+      "value": "このチャンネルは再生できません"
+    }
+  ],
+  "web.tv.live.restarted": [
+    {
+      "type": 0,
+      "value": "チャンネルのストリームが再起動したため、ライブから再開します。"
+    }
+  ],
+  "web.tv.live.starting.long": [
+    {
+      "type": 0,
+      "value": "まだ開いています。最大30秒ほどかかる場合があります。"
+    }
+  ],
   "web.tv.live.unplayable": [
     {
       "type": 0,
@@ -29087,6 +29421,106 @@
     {
       "type": 0,
       "value": "コレクションとグループ"
+    }
+  ],
+  "web.tv.player.channelGone.body": [
+    {
+      "type": 0,
+      "value": "削除されたか、このプロフィールのチャンネルに含まれていない可能性があります。"
+    }
+  ],
+  "web.tv.player.channelGone.title": [
+    {
+      "type": 0,
+      "value": "このチャンネルは利用できません"
+    }
+  ],
+  "web.tv.player.nothingPlaying.between": [
+    {
+      "type": 0,
+      "value": "まもなく次の番組が始まります。"
+    }
+  ],
+  "web.tv.player.nothingPlaying.body": [
+    {
+      "type": 0,
+      "value": "このチャンネルには予定された番組がありません。番組が始まると自動的に再生されます。"
+    }
+  ],
+  "web.tv.player.nothingPlaying.title": [
+    {
+      "type": 0,
+      "value": "現在再生中の番組はありません"
+    }
+  ],
+  "web.tv.player.nowPlaying": [
+    {
+      "type": 1,
+      "value": "channel"
+    },
+    {
+      "type": 0,
+      "value": "で"
+    },
+    {
+      "type": 1,
+      "value": "program"
+    }
+  ],
+  "web.tv.player.startFailed.nextProgram": [
+    {
+      "type": 0,
+      "value": "チャンネルは次の番組から再開します。"
+    }
+  ],
+  "web.tv.player.startFailed.only4K": [
+    {
+      "type": 0,
+      "value": "この番組は4Kでのみ提供されており、このデバイスで再生するにはトランスコードが必要ですが、このサーバーでは4Kのトランスコードがオフになっています。"
+    }
+  ],
+  "web.tv.player.startFailed.retrying": [
+    {
+      "type": 0,
+      "value": "まもなく再試行します。"
+    }
+  ],
+  "web.tv.player.startFailed.title": [
+    {
+      "type": 0,
+      "value": "この番組は現在再生できません"
+    }
+  ],
+  "web.tv.player.title": [
+    {
+      "type": 1,
+      "value": "channel"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 1,
+      "value": "program"
+    }
+  ],
+  "web.tv.player.tuning": [
+    {
+      "type": 0,
+      "value": "チャンネルに接続中…"
+    }
+  ],
+  "web.tv.player.unreachable.body": [
+    {
+      "type": 0,
+      "value": "再試行しています…"
+    }
+  ],
+  "web.tv.player.unreachable.title": [
+    {
+      "type": 0,
+      "value": "チャンネルに接続できません"
     }
   ],
   "web.tv.program.titleYear": [

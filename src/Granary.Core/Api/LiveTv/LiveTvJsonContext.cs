@@ -13,4 +13,8 @@ namespace Granary.Core.Api.LiveTv;
 [JsonSerializable(typeof(TvCollectionList))]
 [JsonSerializable(typeof(TvGroupPage))]
 [JsonSerializable(typeof(TvProgram))]
+[JsonSerializable(typeof(TvTune))]
+[JsonSerializable(typeof(TvLiveSessionStart))]
+[JsonSerializable(typeof(TvLiveHeartbeat))]
+[JsonSerializable(typeof(TvLiveSession))]
 internal sealed partial class LiveTvJsonContext : JsonSerializerContext;

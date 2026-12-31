@@ -316,8 +316,8 @@ public sealed partial class ServerPlayback : IServerPlayback
         _engine.SetSubtitleLook(_context.Preferences.Subtitles);
         _engine.SetSubtitleBrightness(_context.Preferences.SubtitleBrightness ?? SubtitleBrightness.Default);
         _subtitleDelayMs = _context.Preferences.SubtitleDelayMs;
-        // A Watch Party plays at the room's speed: 1x, with the room's own corrections.
-        _speed = request.IsWatchParty ? 1 : _context.Preferences.Speed;
+        // A Watch Party plays at the room's speed: 1x, with the room's own corrections; a channel at its own.
+        _speed = request.IsWatchParty || request.Program is not null ? 1 : _context.Preferences.Speed;
         _engine.SetSpeed(_speed);
         StartAudioDelay(_context.Preferences, audioDelayRead);
         SetStatus(Status);
@@ -360,7 +360,7 @@ public sealed partial class ServerPlayback : IServerPlayback
             {
                 _logger.LogWarning("Starting playback failed: {Failure}", ApiFailureText.Describe(ex));
                 var described = PlaybackStarter.Describe(ex);
-                Fail(described.Message, described.CanRetry);
+                Fail(described.Message, described.CanRetry, (ex as SiloApiException)?.RetryAfter);
                 return;
             }
             if (Superseded(generation))
@@ -397,7 +397,8 @@ public sealed partial class ServerPlayback : IServerPlayback
         if (!decision.IsPlayable)
         {
             SendRouteEvent(RouteEvents.Terminal, withPlan: !newSession, failure: decision.Terminal?.Reason);
-            string message = decision.Terminal?.Message is { Length: > 0 } text ? text : AppText.Get("granary.player.error.notPlayableNow");
+            string message = Is4KRefused(decision) ? AppText.Get("web.tv.player.startFailed.only4K")
+                : decision.Terminal?.Message is { Length: > 0 } text ? text : AppText.Get("granary.player.error.notPlayableNow");
             Fail(message, decision.Terminal?.Retryable ?? false);
             return;
         }
@@ -871,7 +872,12 @@ public sealed partial class ServerPlayback : IServerPlayback
         }
     }
 
-    private void Fail(string message, bool canRetry)
+    // A channel's program that exists only in 4K, which the server does not convert: the web says so by name there.
+    private bool Is4KRefused(PlaybackDecision decision) =>
+        _context is { IsChannelProgram: true } context && decision.Terminal?.Reason == "no_alternate_version"
+        && context.Watch.Versions.Count > 0 && context.Watch.Versions.All(v => v.Resolution.ToLowerInvariant() is "2160p" or "4k" or "uhd" or "4320p" or "8k");
+
+    private void Fail(string message, bool canRetry, TimeSpan? retryAfter = null)
     {
         if (_stopping)
         {
@@ -885,7 +891,7 @@ public sealed partial class ServerPlayback : IServerPlayback
         _engine.Stop();
         CloseRoute();
         SetPlanChange(PlanChange.None);
-        SetStatus(new ServerPlaybackStatus(ServerPlaybackPhase.Failed, message, canRetry));
+        SetStatus(new ServerPlaybackStatus(ServerPlaybackPhase.Failed, message, canRetry, retryAfter));
     }
 
     private void SetStatus(ServerPlaybackStatus status)

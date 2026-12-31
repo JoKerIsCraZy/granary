@@ -652,6 +652,7 @@ Profile and device settings live on the server (manifest
 | `player.sleep_timer_default_minutes` | profile_device only (a `profile` write is refused) | `30` (0 to 240; 0 none) | the duration the sleep timer's menu opens on; read in a batch of its own, a started duration saved back |
 | `player.resume_rewind_seconds`, `player.passout_threshold` | **client_local** (never on the server) | `7`, `3` | resume rewind ([10.5](#105-resume); 0 to 30 s, Granary's default 0), auto-advance streak limit |
 | `tv.timezone` | profile | `UTC` | The zone Live TV shows its times in; the default is nobody's choice (7.21) |
+| `tv.last_channel` | profile_device | – | The channel watched last on this PC (7.21) |
 | `ui.next_up_mode`, `ui.disabled_library_ids`, `ui.library_order` | profile | `combined`, –, – | Home row behaviour, hidden libraries, library order |
 | `ui.card_overlays`, `ui.card_overlays_enabled` | profile | server defaults, `true` | card badges ([6.6.1](#661-card-badges)) |
 | `ui.card_presentation` | profile, profile_client, profile_device | `{ "poster_size": "standard", "caption": "title_metadata" }` | poster size and caption ([6.6.2](#662-poster-size-and-caption)) |
@@ -1910,6 +1911,38 @@ Live TV answers 404.
 - The profile's setting `tv.timezone` (6) is the IANA zone the times are shown in. Its default, `UTC`, is nobody's choice:
   while `source` is `default`, Granary shows this PC's zone, as the web does the browser's.
 
+**Watching a channel** (`LiveTv/Watch`, `ViewModels/LiveTv/ChannelWatchViewModel*.cs`):
+
+- `POST /api/v2/tv/channels/{id}/tune` (no body) → what to play now, by `status`:
+  - `on_air`: a scheduled channel. `file_id`, `media_item_id`, `start_position_seconds` at `server_time`, `slot_end_at`,
+    `program`. It plays with an ordinary `POST /playback/start` (8.4) for that `file_id`, at `start_position_seconds` plus the
+    time since, with `"origin": "tv"` and `"progress_persistence": "client"`: nothing of it reaches the profile's history.
+    `origin` without the other is refused with `422`. Tuned again at `slot_end_at`.
+  - `session_required`: a live channel, with its `program` when the guide has one. It needs a session (below).
+  - `unavailable`: nothing is on; `retry_after_seconds` says when to ask again.
+  - `404`: the channel is not in the profile's lineup.
+- `GET /api/v2/tv/channels?around={id}&limit=` → a stretch of the lineup around a channel, for channel up and down; `404` for a
+  channel no list has. `?offset=&limit=1` reads its first and its last channel.
+- `POST /api/v2/tv/channels/{id}/session` `{ "installation_id", "player_instance_id", "attempt_id", "client_capabilities",
+  "replace_session_id"? }` → `201` a session. The body is strict. `player_instance_id` is one per player, `attempt_id` one per
+  start: a start whose answer was lost is sent again unchanged. `replace_session_id` names the session with the picture, which
+  ends once the new one is ready, so a source with one stream can change channel. `client_capabilities` says that the player
+  takes the source's own HEVC, only while the capability has `live_hevc` and the GPU decodes 10-bit HEVC; otherwise it is empty.
+  Granary asks for neither `direct` nor `quick_start`.
+  - Refusals by problem type: `tv_stream_limit_reached` (its error's code says which limit), `tv_unsupported_source`,
+    `tv_source_refused`, `tv_stream_stopped`, `permission_denied`, `capability_disabled`, and `dependency_unavailable`, which is
+    tried again after 5, 15, 30 and 60 seconds, or later when `Retry-After` says so, for ten minutes.
+- `GET /api/v2/tv/sessions/{id}` → `{ "id", "channel_id", "state": "starting" | "ready" | "reconnecting" | "ended",
+  "master_url", "heartbeat_interval_seconds", "timeshift_window_seconds", "window_start"?, "live_offset_seconds"?, "playback"?,
+  "refusal"?, "end_reason"? }`. Read every second while it starts, for 45 seconds at most.
+- `POST /api/v2/tv/sessions/{id}/heartbeat` `{ "is_paused" }` every `heartbeat_interval_seconds`; `410 tv_session_ended` once
+  it is over. With `live_stall_reports` it also carries `stall_count` and `stalled_ms`. `DELETE /api/v2/tv/sessions/{id}` stops
+  it, which frees its stream.
+- `master_url` is an HLS playlist whose path is itself the right to the stream: no header goes along, it is only taken from the
+  signed-in server's own address, mpv gets a loopback address without it, and no log line has it.
+- `tv.last_channel` (`profile_device`) is the channel watched last on this PC, saved after five seconds on it. The server keeps
+  the id unchecked: when it is gone, the first channel takes its place.
+
 ## 8. Playback protocol v3
 
 The server decides **how** a file is delivered; the client reports honestly what it can play and
@@ -2001,7 +2034,8 @@ audio-language layer at start reads the legacy `X-Device-ID` header instead (see
 | `bandwidth_estimate_source` | no | `probe` or `observed_rebuffer`; requires `bandwidth_estimate_kbps` and `buffering_quality_v1` |
 | `observed_throughput_kbps`, `learned_limit` | no | only with `buffering_quality_v1` (else `422`); `learned_limit` is `ignore` or `clear` |
 | `metered` | no | deprecated and ignored |
-| `progress_persistence` | no | `server` (default) |
+| `origin` | no | `tv` for a scheduled channel's program (7.21); then `progress_persistence` has to be `client` |
+| `progress_persistence` | no | `server` (default); `client` for a scheduled channel's program |
 | `client_capabilities` | yes | below |
 | `client_playback_context` | yes | below |
 
@@ -3142,6 +3176,7 @@ What it does:
 - `tv`: the snapshot (`{ "lineup_revision" }`), `tv.guide_changed` and `tv.collections_changed` go on to Live TV at once
   (`LiveTvChanges`). The first two read the capability again, for the sidebar entry and the page; the page on screen
   compares the revision with the one it holds and reads what is out of date. A server without Live TV rejects the channel.
+  `tv.session_ended` (`{ "session_id", "channel_id", "reason" }`) tells the player that its live channel is over.
 - Left out: `user_settings` (card badges and other profile settings are read on sign-in and profile
   switch), the web's toasts for new notifications, the open inbox's own list (only the count follows),
   the request lists, the channels `jobs`, `settings` and `history_import`, the playback sessions' lifecycle

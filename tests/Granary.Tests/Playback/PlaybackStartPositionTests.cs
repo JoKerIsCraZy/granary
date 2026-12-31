@@ -45,6 +45,26 @@ public sealed class PlaybackStartPositionTests
     public void AChangeOfEpisode_ResumesExactly_WhateverTheRewind() =>
         Assert.Equal(1325.5, StartPosition(At(1325.5), PlayRequest.ResumeWithoutRewind("episode-1-4"), rewind: ResumeRewind.MaxSeconds));
 
+    [Theory]
+    [InlineData(1200.4, 1200.4)]
+    [InlineData(-3, 0)]
+    public void AChannelsProgram_StartsWhereTheChannelIs_WhateverTheProfileHadWatched(double live, double start) =>
+        Assert.Equal(start, StartPosition(At(1325.5), PlayRequest.OnChannel("movie-1", new ChannelProgram("42", () => live))));
+
+    [Fact]
+    public async Task AChannelsProgram_PlaysTheChannelsFile_AndLeavesNoTraceInTheHistory()
+    {
+        await _fixture.StartAsync(PlayRequest.OnChannel(ServerPlaybackFixture.MovieId, new ChannelProgram("file-of-the-channel", () => 600)));
+
+        var body = _fixture.Body(HttpMethod.Post, ServerPlaybackFixture.StartPath);
+        Assert.Equal(("file-of-the-channel", "tv", "client"),
+            (body.GetProperty("file_id").GetString(), body.GetProperty("origin").GetString(), body.GetProperty("progress_persistence").GetString()));
+        Assert.Equal(600, body.GetProperty("start_position").GetDouble());
+
+        await _fixture.StartAsync();
+        Assert.False(_fixture.Body(HttpMethod.Post, ServerPlaybackFixture.StartPath, 1).TryGetProperty("origin", out _));
+    }
+
     [Fact]
     public void At_KeepsThePositionAndTheChoice()
     {
