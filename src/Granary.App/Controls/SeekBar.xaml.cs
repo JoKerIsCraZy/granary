@@ -248,10 +248,7 @@ public sealed partial class SeekBar : UserControl
         // Cleared first: releasing the capture raises PointerCaptureLost, which cancels a drag.
         _dragSeconds = null;
         ReleasePointerCapture(e.Pointer);
-        if (!_isPointerOver)
-        {
-            HideTip();
-        }
+        ShowTipAfterDrag();
         RequestSeek(seconds);
     }
 
@@ -363,11 +360,21 @@ public sealed partial class SeekBar : UserControl
         // Cleared before the release, which raises PointerCaptureLost and so comes back here.
         _dragSeconds = null;
         ReleasePointerCaptures();
-        if (!_isPointerOver)
+        ShowTipAfterDrag();
+        Render();
+    }
+
+    // The pointer still over the bar points at a place again: its line and the marked part under it come back.
+    private void ShowTipAfterDrag()
+    {
+        if (_isPointerOver && _tip is { } tip)
+        {
+            ShowTip(tip.Seconds, tip.X);
+        }
+        else
         {
             HideTip();
         }
-        Render();
     }
 
     private void ShowTip(double seconds, double x)

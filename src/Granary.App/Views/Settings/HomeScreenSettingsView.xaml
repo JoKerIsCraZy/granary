@@ -29,7 +29,7 @@
                 </StackPanel>
             </controls:PageHeader.Actions>
         </controls:PageHeader>
-        <ProgressBar IsIndeterminate="{x:Bind ViewModel.Busy, Mode=OneWay}" Height="2" />
+        <ProgressBar Height="2" IsIndeterminate="{x:Bind ViewModel.Busy, Mode=OneWay}" Visibility="{x:Bind ViewModel.Busy, Mode=OneWay}" />
         <InfoBar IsOpen="{x:Bind ViewModel.HasMessage, Mode=OneWay}" IsClosable="False"
                  Severity="{x:Bind Severity(ViewModel.IsError), Mode=OneWay}" Message="{x:Bind ViewModel.Message, Mode=OneWay}" />
         <controls:WrapPanel x:Name="Pages" HorizontalSpacing="6" VerticalSpacing="7"
