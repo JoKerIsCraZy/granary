@@ -33889,6 +33889,46 @@
       "value": "stereo"
     }
   ],
+  "web.common.format.manga.chapter": [
+    {
+      "type": 0,
+      "value": "Chapter "
+    },
+    {
+      "type": 1,
+      "value": "number"
+    }
+  ],
+  "web.common.format.manga.chapterFallback": [
+    {
+      "type": 0,
+      "value": "Chapter"
+    }
+  ],
+  "web.common.format.manga.volume": [
+    {
+      "type": 0,
+      "value": "Volume "
+    },
+    {
+      "type": 1,
+      "value": "number"
+    }
+  ],
+  "web.common.format.manga.volumeChapter": [
+    {
+      "type": 1,
+      "value": "volume"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 1,
+      "value": "chapter"
+    }
+  ],
   "web.common.format.runtime.hoursMinutes": [
     {
       "type": 1,
@@ -34711,6 +34751,12 @@
       },
       "offset": 0,
       "pluralType": "cardinal"
+    }
+  ],
+  "web.detail.books.read": [
+    {
+      "type": 0,
+      "value": "Read"
     }
   ],
   "web.detail.boxSet.cardLabel": [
@@ -45003,6 +45049,672 @@
     {
       "type": 0,
       "value": "0 = unlimited"
+    }
+  ],
+  "web.reader.document.fallbackTitle": [
+    {
+      "type": 0,
+      "value": "Document"
+    }
+  ],
+  "web.reader.endOfBook.nextChapter": [
+    {
+      "type": 0,
+      "value": "Next: "
+    },
+    {
+      "type": 1,
+      "value": "chapter"
+    }
+  ],
+  "web.reader.error.fileEmpty": [
+    {
+      "type": 0,
+      "value": "File is empty"
+    }
+  ],
+  "web.reader.error.fileIdentifier": [
+    {
+      "type": 0,
+      "value": "The reader cannot represent this file identifier."
+    }
+  ],
+  "web.reader.error.openFailed": [
+    {
+      "type": 0,
+      "value": "Unable to open ebook"
+    }
+  ],
+  "web.reader.error.tooLarge": [
+    {
+      "type": 0,
+      "value": "This file is too large to open in the browser. Download it instead."
+    }
+  ],
+  "web.reader.error.unsupportedFormat": [
+    {
+      "type": 0,
+      "value": "Unsupported ebook format"
+    }
+  ],
+  "web.reader.error.unsupportedOrCorrupted": [
+    {
+      "type": 0,
+      "value": "Unsupported or corrupted ebook file"
+    }
+  ],
+  "web.reader.fileOption.unnamed": [
+    {
+      "type": 0,
+      "value": "File "
+    },
+    {
+      "type": 1,
+      "value": "id"
+    }
+  ],
+  "web.reader.flow.paginated": [
+    {
+      "type": 0,
+      "value": "Paginated"
+    }
+  ],
+  "web.reader.flow.scrolled": [
+    {
+      "type": 0,
+      "value": "Scrolled"
+    }
+  ],
+  "web.reader.font.bookDefault": [
+    {
+      "type": 0,
+      "value": "Book default"
+    }
+  ],
+  "web.reader.font.custom": [
+    {
+      "type": 0,
+      "value": "Custom"
+    }
+  ],
+  "web.reader.font.monospace": [
+    {
+      "type": 0,
+      "value": "Monospace"
+    }
+  ],
+  "web.reader.font.systemSans": [
+    {
+      "type": 0,
+      "value": "System sans"
+    }
+  ],
+  "web.reader.font.systemSerif": [
+    {
+      "type": 0,
+      "value": "System serif"
+    }
+  ],
+  "web.reader.loading": [
+    {
+      "type": 0,
+      "value": "Loading reader..."
+    }
+  ],
+  "web.reader.notes.delete": [
+    {
+      "type": 0,
+      "value": "Delete annotation"
+    }
+  ],
+  "web.reader.notes.empty": [
+    {
+      "type": 0,
+      "value": "No annotations yet."
+    }
+  ],
+  "web.reader.notes.kind": [
+    {
+      "type": 5,
+      "value": "kind",
+      "options": {
+        "highlight": {
+          "value": [
+            {
+              "type": 0,
+              "value": "highlight"
+            }
+          ]
+        },
+        "note": {
+          "value": [
+            {
+              "type": 0,
+              "value": "note"
+            }
+          ]
+        },
+        "bookmark": {
+          "value": [
+            {
+              "type": 0,
+              "value": "bookmark"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "kind"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "web.reader.page.noFiles": [
+    {
+      "type": 0,
+      "value": "No ebook files found."
+    }
+  ],
+  "web.reader.page.notFound": [
+    {
+      "type": 0,
+      "value": "Ebook not found."
+    }
+  ],
+  "web.reader.page.unsupportedFormat": [
+    {
+      "type": 0,
+      "value": "Unsupported ebook format."
+    }
+  ],
+  "web.reader.profile.accessible": [
+    {
+      "type": 0,
+      "value": "Accessible"
+    }
+  ],
+  "web.reader.profile.accessibleDescription": [
+    {
+      "type": 0,
+      "value": "Larger sans text"
+    }
+  ],
+  "web.reader.profile.comfortable": [
+    {
+      "type": 0,
+      "value": "Comfortable"
+    }
+  ],
+  "web.reader.profile.comfortableDescription": [
+    {
+      "type": 0,
+      "value": "Serif, roomier lines"
+    }
+  ],
+  "web.reader.profile.compact": [
+    {
+      "type": 0,
+      "value": "Compact"
+    }
+  ],
+  "web.reader.profile.compactDescription": [
+    {
+      "type": 0,
+      "value": "More words per page"
+    }
+  ],
+  "web.reader.ruler.dragHint": [
+    {
+      "type": 0,
+      "value": "Drag to reposition the reading ruler"
+    }
+  ],
+  "web.reader.ruler.position": [
+    {
+      "type": 0,
+      "value": "Reading ruler position"
+    }
+  ],
+  "web.reader.ruler.valueText": [
+    {
+      "type": 1,
+      "value": "percent"
+    },
+    {
+      "type": 0,
+      "value": "%"
+    }
+  ],
+  "web.reader.search.input": [
+    {
+      "type": 0,
+      "value": "Search text"
+    }
+  ],
+  "web.reader.search.run": [
+    {
+      "type": 0,
+      "value": "Run search"
+    }
+  ],
+  "web.reader.search.truncated": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Showing the first "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " match."
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Showing the first "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " matches."
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.reader.settings.brightness": [
+    {
+      "type": 0,
+      "value": "Brightness"
+    }
+  ],
+  "web.reader.settings.flow": [
+    {
+      "type": 0,
+      "value": "Flow"
+    }
+  ],
+  "web.reader.settings.font": [
+    {
+      "type": 0,
+      "value": "Font"
+    }
+  ],
+  "web.reader.settings.fontFamily": [
+    {
+      "type": 0,
+      "value": "Font family"
+    }
+  ],
+  "web.reader.settings.fontSize": [
+    {
+      "type": 0,
+      "value": "Font size"
+    }
+  ],
+  "web.reader.settings.hyphenation": [
+    {
+      "type": 0,
+      "value": "Hyphenation"
+    }
+  ],
+  "web.reader.settings.keepAwake": [
+    {
+      "type": 0,
+      "value": "Keep screen awake"
+    }
+  ],
+  "web.reader.settings.lineHeight": [
+    {
+      "type": 0,
+      "value": "Line height"
+    }
+  ],
+  "web.reader.settings.margin": [
+    {
+      "type": 0,
+      "value": "Margin"
+    }
+  ],
+  "web.reader.settings.pauseSpeech": [
+    {
+      "type": 0,
+      "value": "Pause speech"
+    }
+  ],
+  "web.reader.settings.profile": [
+    {
+      "type": 0,
+      "value": "Reading profile"
+    }
+  ],
+  "web.reader.settings.readAloud": [
+    {
+      "type": 0,
+      "value": "Read aloud"
+    }
+  ],
+  "web.reader.settings.readingRuler": [
+    {
+      "type": 0,
+      "value": "Reading ruler"
+    }
+  ],
+  "web.reader.settings.reset": [
+    {
+      "type": 0,
+      "value": "Reset"
+    }
+  ],
+  "web.reader.settings.resetAria": [
+    {
+      "type": 0,
+      "value": "Reset reader settings"
+    }
+  ],
+  "web.reader.settings.resumeSpeech": [
+    {
+      "type": 0,
+      "value": "Resume speech"
+    }
+  ],
+  "web.reader.settings.rightToLeft": [
+    {
+      "type": 0,
+      "value": "Right to left"
+    }
+  ],
+  "web.reader.settings.rulerPosition": [
+    {
+      "type": 0,
+      "value": "Ruler position"
+    }
+  ],
+  "web.reader.settings.speak": [
+    {
+      "type": 0,
+      "value": "Speak"
+    }
+  ],
+  "web.reader.settings.speakAria": [
+    {
+      "type": 0,
+      "value": "Speak text"
+    }
+  ],
+  "web.reader.settings.speechRate": [
+    {
+      "type": 0,
+      "value": "Speech rate"
+    }
+  ],
+  "web.reader.settings.spread": [
+    {
+      "type": 0,
+      "value": "Spread"
+    }
+  ],
+  "web.reader.settings.stopSpeech": [
+    {
+      "type": 0,
+      "value": "Stop speech"
+    }
+  ],
+  "web.reader.settings.theme": [
+    {
+      "type": 0,
+      "value": "Theme"
+    }
+  ],
+  "web.reader.settings.typography": [
+    {
+      "type": 0,
+      "value": "Typography"
+    }
+  ],
+  "web.reader.settings.voice": [
+    {
+      "type": 0,
+      "value": "Voice"
+    }
+  ],
+  "web.reader.settings.voiceDefault": [
+    {
+      "type": 0,
+      "value": "Default"
+    }
+  ],
+  "web.reader.settings.width": [
+    {
+      "type": 0,
+      "value": "Width"
+    }
+  ],
+  "web.reader.settings.writingMode": [
+    {
+      "type": 0,
+      "value": "Writing mode"
+    }
+  ],
+  "web.reader.spread.auto": [
+    {
+      "type": 0,
+      "value": "Auto"
+    }
+  ],
+  "web.reader.spread.single": [
+    {
+      "type": 0,
+      "value": "Single page"
+    }
+  ],
+  "web.reader.sync.annotationsFailed": [
+    {
+      "type": 0,
+      "value": "Annotations could not sync. Your selection and saved notes are retained. Retry a new note, or reload before changing an existing note."
+    }
+  ],
+  "web.reader.sync.settingsFailed": [
+    {
+      "type": 0,
+      "value": "Reader settings are saved on this device, but could not sync. Reopen the book to reload server settings."
+    }
+  ],
+  "web.reader.tabs.contents": [
+    {
+      "type": 0,
+      "value": "Contents"
+    }
+  ],
+  "web.reader.tabs.contentsAria": [
+    {
+      "type": 0,
+      "value": "Table of contents"
+    }
+  ],
+  "web.reader.tabs.notes": [
+    {
+      "type": 0,
+      "value": "Notes"
+    }
+  ],
+  "web.reader.tabs.notesAria": [
+    {
+      "type": 0,
+      "value": "Annotations and bookmarks"
+    }
+  ],
+  "web.reader.tabs.search": [
+    {
+      "type": 0,
+      "value": "Search"
+    }
+  ],
+  "web.reader.tabs.searchAria": [
+    {
+      "type": 0,
+      "value": "Search book"
+    }
+  ],
+  "web.reader.tabs.settings": [
+    {
+      "type": 0,
+      "value": "Settings"
+    }
+  ],
+  "web.reader.tabs.settingsAria": [
+    {
+      "type": 0,
+      "value": "Reader settings"
+    }
+  ],
+  "web.reader.theme.dark": [
+    {
+      "type": 0,
+      "value": "Dark"
+    }
+  ],
+  "web.reader.theme.light": [
+    {
+      "type": 0,
+      "value": "Light"
+    }
+  ],
+  "web.reader.theme.sepia": [
+    {
+      "type": 0,
+      "value": "Sepia"
+    }
+  ],
+  "web.reader.toc.empty": [
+    {
+      "type": 0,
+      "value": "No contents found."
+    }
+  ],
+  "web.reader.toolbar.addBookmark": [
+    {
+      "type": 0,
+      "value": "Add bookmark"
+    }
+  ],
+  "web.reader.toolbar.back": [
+    {
+      "type": 0,
+      "value": "Back"
+    }
+  ],
+  "web.reader.toolbar.closePanel": [
+    {
+      "type": 0,
+      "value": "Close reader panel"
+    }
+  ],
+  "web.reader.toolbar.downloadFile": [
+    {
+      "type": 0,
+      "value": "File"
+    }
+  ],
+  "web.reader.toolbar.fileSelect": [
+    {
+      "type": 0,
+      "value": "Reader file"
+    }
+  ],
+  "web.reader.toolbar.highlight": [
+    {
+      "type": 0,
+      "value": "Highlight"
+    }
+  ],
+  "web.reader.toolbar.highlightSelection": [
+    {
+      "type": 0,
+      "value": "Highlight selection"
+    }
+  ],
+  "web.reader.toolbar.nextChapterTitle": [
+    {
+      "type": 0,
+      "value": "Next: "
+    },
+    {
+      "type": 1,
+      "value": "chapter"
+    }
+  ],
+  "web.reader.toolbar.nextPage": [
+    {
+      "type": 0,
+      "value": "Next page"
+    }
+  ],
+  "web.reader.toolbar.openPanel": [
+    {
+      "type": 0,
+      "value": "Open reader panel"
+    }
+  ],
+  "web.reader.toolbar.previousPage": [
+    {
+      "type": 0,
+      "value": "Previous page"
+    }
+  ],
+  "web.reader.toolbar.progress": [
+    {
+      "type": 0,
+      "value": "Reading progress"
+    }
+  ],
+  "web.reader.toolbar.rulerTitle": [
+    {
+      "type": 0,
+      "value": "Reading ruler"
+    }
+  ],
+  "web.reader.toolbar.toggleRuler": [
+    {
+      "type": 0,
+      "value": "Toggle reading ruler"
+    }
+  ],
+  "web.reader.writingMode.auto": [
+    {
+      "type": 0,
+      "value": "Auto"
+    }
+  ],
+  "web.reader.writingMode.horizontal": [
+    {
+      "type": 0,
+      "value": "Horizontal"
+    }
+  ],
+  "web.reader.writingMode.vertical": [
+    {
+      "type": 0,
+      "value": "Vertical"
     }
   ],
   "web.recommendations.emptyBody": [

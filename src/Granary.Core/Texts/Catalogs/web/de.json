@@ -33783,6 +33783,46 @@
       "value": "Stereo"
     }
   ],
+  "web.common.format.manga.chapter": [
+    {
+      "type": 0,
+      "value": "Kapitel "
+    },
+    {
+      "type": 1,
+      "value": "number"
+    }
+  ],
+  "web.common.format.manga.chapterFallback": [
+    {
+      "type": 0,
+      "value": "Kapitel"
+    }
+  ],
+  "web.common.format.manga.volume": [
+    {
+      "type": 0,
+      "value": "Band "
+    },
+    {
+      "type": 1,
+      "value": "number"
+    }
+  ],
+  "web.common.format.manga.volumeChapter": [
+    {
+      "type": 1,
+      "value": "volume"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 1,
+      "value": "chapter"
+    }
+  ],
   "web.common.format.runtime.hoursMinutes": [
     {
       "type": 1,
@@ -34613,6 +34653,12 @@
       },
       "offset": 0,
       "pluralType": "cardinal"
+    }
+  ],
+  "web.detail.books.read": [
+    {
+      "type": 0,
+      "value": "Lesen"
     }
   ],
   "web.detail.boxSet.cardLabel": [
@@ -44859,6 +44905,665 @@
     {
       "type": 0,
       "value": "0 = unbegrenzt"
+    }
+  ],
+  "web.reader.document.fallbackTitle": [
+    {
+      "type": 0,
+      "value": "Dokument"
+    }
+  ],
+  "web.reader.endOfBook.nextChapter": [
+    {
+      "type": 0,
+      "value": "Weiter: "
+    },
+    {
+      "type": 1,
+      "value": "chapter"
+    }
+  ],
+  "web.reader.error.fileEmpty": [
+    {
+      "type": 0,
+      "value": "Datei ist leer"
+    }
+  ],
+  "web.reader.error.fileIdentifier": [
+    {
+      "type": 0,
+      "value": "Der Reader kann diese Datei-ID nicht verarbeiten."
+    }
+  ],
+  "web.reader.error.openFailed": [
+    {
+      "type": 0,
+      "value": "E-Book konnte nicht geöffnet werden"
+    }
+  ],
+  "web.reader.error.tooLarge": [
+    {
+      "type": 0,
+      "value": "Diese Datei ist zu groß, um sie im Browser zu öffnen. Lade sie stattdessen herunter."
+    }
+  ],
+  "web.reader.error.unsupportedFormat": [
+    {
+      "type": 0,
+      "value": "Nicht unterstütztes E-Book-Format"
+    }
+  ],
+  "web.reader.error.unsupportedOrCorrupted": [
+    {
+      "type": 0,
+      "value": "Nicht unterstützte oder beschädigte E-Book-Datei"
+    }
+  ],
+  "web.reader.fileOption.unnamed": [
+    {
+      "type": 0,
+      "value": "Datei "
+    },
+    {
+      "type": 1,
+      "value": "id"
+    }
+  ],
+  "web.reader.flow.paginated": [
+    {
+      "type": 0,
+      "value": "Seitenweise"
+    }
+  ],
+  "web.reader.flow.scrolled": [
+    {
+      "type": 0,
+      "value": "Fortlaufend"
+    }
+  ],
+  "web.reader.font.bookDefault": [
+    {
+      "type": 0,
+      "value": "Vorgabe des Buchs"
+    }
+  ],
+  "web.reader.font.custom": [
+    {
+      "type": 0,
+      "value": "Benutzerdefiniert"
+    }
+  ],
+  "web.reader.font.monospace": [
+    {
+      "type": 0,
+      "value": "Festbreitenschrift"
+    }
+  ],
+  "web.reader.font.systemSans": [
+    {
+      "type": 0,
+      "value": "System (serifenlos)"
+    }
+  ],
+  "web.reader.font.systemSerif": [
+    {
+      "type": 0,
+      "value": "System (Serifen)"
+    }
+  ],
+  "web.reader.loading": [
+    {
+      "type": 0,
+      "value": "Reader wird geladen …"
+    }
+  ],
+  "web.reader.notes.delete": [
+    {
+      "type": 0,
+      "value": "Anmerkung löschen"
+    }
+  ],
+  "web.reader.notes.empty": [
+    {
+      "type": 0,
+      "value": "Noch keine Anmerkungen."
+    }
+  ],
+  "web.reader.notes.kind": [
+    {
+      "type": 5,
+      "value": "kind",
+      "options": {
+        "highlight": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Markierung"
+            }
+          ]
+        },
+        "note": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Notiz"
+            }
+          ]
+        },
+        "bookmark": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Lesezeichen"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "kind"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "web.reader.page.noFiles": [
+    {
+      "type": 0,
+      "value": "Keine E-Book-Dateien gefunden."
+    }
+  ],
+  "web.reader.page.notFound": [
+    {
+      "type": 0,
+      "value": "E-Book nicht gefunden."
+    }
+  ],
+  "web.reader.page.unsupportedFormat": [
+    {
+      "type": 0,
+      "value": "Nicht unterstütztes E-Book-Format."
+    }
+  ],
+  "web.reader.profile.accessible": [
+    {
+      "type": 0,
+      "value": "Barrierearm"
+    }
+  ],
+  "web.reader.profile.accessibleDescription": [
+    {
+      "type": 0,
+      "value": "Größere serifenlose Schrift"
+    }
+  ],
+  "web.reader.profile.comfortable": [
+    {
+      "type": 0,
+      "value": "Angenehm"
+    }
+  ],
+  "web.reader.profile.comfortableDescription": [
+    {
+      "type": 0,
+      "value": "Serifen, mehr Zeilenabstand"
+    }
+  ],
+  "web.reader.profile.compact": [
+    {
+      "type": 0,
+      "value": "Kompakt"
+    }
+  ],
+  "web.reader.profile.compactDescription": [
+    {
+      "type": 0,
+      "value": "Mehr Wörter pro Seite"
+    }
+  ],
+  "web.reader.ruler.dragHint": [
+    {
+      "type": 0,
+      "value": "Ziehen, um das Leselineal zu verschieben"
+    }
+  ],
+  "web.reader.ruler.position": [
+    {
+      "type": 0,
+      "value": "Position des Leselineals"
+    }
+  ],
+  "web.reader.ruler.valueText": [
+    {
+      "type": 1,
+      "value": "percent"
+    },
+    {
+      "type": 0,
+      "value": " %"
+    }
+  ],
+  "web.reader.search.input": [
+    {
+      "type": 0,
+      "value": "Text suchen"
+    }
+  ],
+  "web.reader.search.run": [
+    {
+      "type": 0,
+      "value": "Suche starten"
+    }
+  ],
+  "web.reader.search.truncated": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Der erste Treffer wird angezeigt."
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Die ersten "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " Treffer werden angezeigt."
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.reader.settings.brightness": [
+    {
+      "type": 0,
+      "value": "Helligkeit"
+    }
+  ],
+  "web.reader.settings.flow": [
+    {
+      "type": 0,
+      "value": "Seitenfluss"
+    }
+  ],
+  "web.reader.settings.font": [
+    {
+      "type": 0,
+      "value": "Schrift"
+    }
+  ],
+  "web.reader.settings.fontFamily": [
+    {
+      "type": 0,
+      "value": "Schriftart"
+    }
+  ],
+  "web.reader.settings.fontSize": [
+    {
+      "type": 0,
+      "value": "Schriftgröße"
+    }
+  ],
+  "web.reader.settings.hyphenation": [
+    {
+      "type": 0,
+      "value": "Silbentrennung"
+    }
+  ],
+  "web.reader.settings.keepAwake": [
+    {
+      "type": 0,
+      "value": "Bildschirm aktiv halten"
+    }
+  ],
+  "web.reader.settings.lineHeight": [
+    {
+      "type": 0,
+      "value": "Zeilenhöhe"
+    }
+  ],
+  "web.reader.settings.margin": [
+    {
+      "type": 0,
+      "value": "Rand"
+    }
+  ],
+  "web.reader.settings.pauseSpeech": [
+    {
+      "type": 0,
+      "value": "Vorlesen pausieren"
+    }
+  ],
+  "web.reader.settings.profile": [
+    {
+      "type": 0,
+      "value": "Leseprofil"
+    }
+  ],
+  "web.reader.settings.readAloud": [
+    {
+      "type": 0,
+      "value": "Vorlesen"
+    }
+  ],
+  "web.reader.settings.readingRuler": [
+    {
+      "type": 0,
+      "value": "Leselineal"
+    }
+  ],
+  "web.reader.settings.reset": [
+    {
+      "type": 0,
+      "value": "Zurücksetzen"
+    }
+  ],
+  "web.reader.settings.resetAria": [
+    {
+      "type": 0,
+      "value": "Reader-Einstellungen zurücksetzen"
+    }
+  ],
+  "web.reader.settings.resumeSpeech": [
+    {
+      "type": 0,
+      "value": "Vorlesen fortsetzen"
+    }
+  ],
+  "web.reader.settings.rightToLeft": [
+    {
+      "type": 0,
+      "value": "Von rechts nach links"
+    }
+  ],
+  "web.reader.settings.rulerPosition": [
+    {
+      "type": 0,
+      "value": "Linealposition"
+    }
+  ],
+  "web.reader.settings.speak": [
+    {
+      "type": 0,
+      "value": "Vorlesen"
+    }
+  ],
+  "web.reader.settings.speakAria": [
+    {
+      "type": 0,
+      "value": "Text vorlesen"
+    }
+  ],
+  "web.reader.settings.speechRate": [
+    {
+      "type": 0,
+      "value": "Sprechgeschwindigkeit"
+    }
+  ],
+  "web.reader.settings.spread": [
+    {
+      "type": 0,
+      "value": "Doppelseite"
+    }
+  ],
+  "web.reader.settings.stopSpeech": [
+    {
+      "type": 0,
+      "value": "Vorlesen beenden"
+    }
+  ],
+  "web.reader.settings.theme": [
+    {
+      "type": 0,
+      "value": "Design"
+    }
+  ],
+  "web.reader.settings.typography": [
+    {
+      "type": 0,
+      "value": "Typografie"
+    }
+  ],
+  "web.reader.settings.voice": [
+    {
+      "type": 0,
+      "value": "Stimme"
+    }
+  ],
+  "web.reader.settings.voiceDefault": [
+    {
+      "type": 0,
+      "value": "Standard"
+    }
+  ],
+  "web.reader.settings.width": [
+    {
+      "type": 0,
+      "value": "Breite"
+    }
+  ],
+  "web.reader.settings.writingMode": [
+    {
+      "type": 0,
+      "value": "Schreibrichtung"
+    }
+  ],
+  "web.reader.spread.auto": [
+    {
+      "type": 0,
+      "value": "Automatisch"
+    }
+  ],
+  "web.reader.spread.single": [
+    {
+      "type": 0,
+      "value": "Einzelseite"
+    }
+  ],
+  "web.reader.sync.annotationsFailed": [
+    {
+      "type": 0,
+      "value": "Anmerkungen konnten nicht synchronisiert werden. Deine Auswahl und gespeicherten Notizen bleiben erhalten. Versuche es mit einer neuen Notiz erneut oder lade die Seite neu, bevor du eine vorhandene Notiz änderst."
+    }
+  ],
+  "web.reader.sync.settingsFailed": [
+    {
+      "type": 0,
+      "value": "Die Reader-Einstellungen sind auf diesem Gerät gespeichert, konnten aber nicht synchronisiert werden. Öffne das Buch erneut, um die Einstellungen vom Server zu laden."
+    }
+  ],
+  "web.reader.tabs.contents": [
+    {
+      "type": 0,
+      "value": "Inhalt"
+    }
+  ],
+  "web.reader.tabs.contentsAria": [
+    {
+      "type": 0,
+      "value": "Inhaltsverzeichnis"
+    }
+  ],
+  "web.reader.tabs.notes": [
+    {
+      "type": 0,
+      "value": "Notizen"
+    }
+  ],
+  "web.reader.tabs.notesAria": [
+    {
+      "type": 0,
+      "value": "Anmerkungen und Lesezeichen"
+    }
+  ],
+  "web.reader.tabs.search": [
+    {
+      "type": 0,
+      "value": "Suche"
+    }
+  ],
+  "web.reader.tabs.searchAria": [
+    {
+      "type": 0,
+      "value": "Buch durchsuchen"
+    }
+  ],
+  "web.reader.tabs.settings": [
+    {
+      "type": 0,
+      "value": "Einstellungen"
+    }
+  ],
+  "web.reader.tabs.settingsAria": [
+    {
+      "type": 0,
+      "value": "Reader-Einstellungen"
+    }
+  ],
+  "web.reader.theme.dark": [
+    {
+      "type": 0,
+      "value": "Dunkel"
+    }
+  ],
+  "web.reader.theme.light": [
+    {
+      "type": 0,
+      "value": "Hell"
+    }
+  ],
+  "web.reader.theme.sepia": [
+    {
+      "type": 0,
+      "value": "Sepia"
+    }
+  ],
+  "web.reader.toc.empty": [
+    {
+      "type": 0,
+      "value": "Kein Inhaltsverzeichnis gefunden."
+    }
+  ],
+  "web.reader.toolbar.addBookmark": [
+    {
+      "type": 0,
+      "value": "Lesezeichen hinzufügen"
+    }
+  ],
+  "web.reader.toolbar.back": [
+    {
+      "type": 0,
+      "value": "Zurück"
+    }
+  ],
+  "web.reader.toolbar.closePanel": [
+    {
+      "type": 0,
+      "value": "Seitenleiste schließen"
+    }
+  ],
+  "web.reader.toolbar.downloadFile": [
+    {
+      "type": 0,
+      "value": "Datei"
+    }
+  ],
+  "web.reader.toolbar.fileSelect": [
+    {
+      "type": 0,
+      "value": "Datei zum Lesen"
+    }
+  ],
+  "web.reader.toolbar.highlight": [
+    {
+      "type": 0,
+      "value": "Markieren"
+    }
+  ],
+  "web.reader.toolbar.highlightSelection": [
+    {
+      "type": 0,
+      "value": "Auswahl markieren"
+    }
+  ],
+  "web.reader.toolbar.nextChapterTitle": [
+    {
+      "type": 0,
+      "value": "Weiter: "
+    },
+    {
+      "type": 1,
+      "value": "chapter"
+    }
+  ],
+  "web.reader.toolbar.nextPage": [
+    {
+      "type": 0,
+      "value": "Nächste Seite"
+    }
+  ],
+  "web.reader.toolbar.openPanel": [
+    {
+      "type": 0,
+      "value": "Seitenleiste öffnen"
+    }
+  ],
+  "web.reader.toolbar.previousPage": [
+    {
+      "type": 0,
+      "value": "Vorherige Seite"
+    }
+  ],
+  "web.reader.toolbar.progress": [
+    {
+      "type": 0,
+      "value": "Lesefortschritt"
+    }
+  ],
+  "web.reader.toolbar.rulerTitle": [
+    {
+      "type": 0,
+      "value": "Leselineal"
+    }
+  ],
+  "web.reader.toolbar.toggleRuler": [
+    {
+      "type": 0,
+      "value": "Leselineal ein- oder ausblenden"
+    }
+  ],
+  "web.reader.writingMode.auto": [
+    {
+      "type": 0,
+      "value": "Automatisch"
+    }
+  ],
+  "web.reader.writingMode.horizontal": [
+    {
+      "type": 0,
+      "value": "Horizontal"
+    }
+  ],
+  "web.reader.writingMode.vertical": [
+    {
+      "type": 0,
+      "value": "Vertikal"
     }
   ],
   "web.recommendations.emptyBody": [

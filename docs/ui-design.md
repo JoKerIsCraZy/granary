@@ -2462,6 +2462,27 @@ for the window that the app, the player and a trailer share; `AppWindow`'s full-
   F11 there leaves full screen for both. F11 works with the keyboard in the trailer's page or YouTube's player too: the
   page hands it to the window (`TrailerPage.CloseKeysScript`), once per press and at most twice a second.
 
+## E-book reader
+
+Read on an ebook or manga detail page opens the reader in place of the library navigation. The top 56 px
+strip follows Silo's `EbookReader.tsx`. Back, title, format and the version selector share the row with
+selection highlighting, bookmark, ruler, panel, page controls and a File button for saving a copy.
+The 40 px progress strip underneath remains available with the panel closed.
+
+The 320 px panel has Contents, Search, Notes and Settings tabs. It docks on the right at 1024 px and above
+and overlays narrower pages. Comics start with it closed. Contents lists the book sections or series
+chapters. Page images have a page number control and zoom. While the next page loads, a bookmark still
+refers to the visible page. Image brightness ranges from 70% to 100% and text brightness from 70% to 125%.
+Text search returns up to 1000 matches.
+Selecting text enables highlighting. Bookmarks and notes use the current position. A saved annotation can be
+edited or deleted only with its version. The page can follow the next chapter of a manga series.
+
+Text uses light, sepia or dark paper. Choose a reading profile or adjust font, size, spacing, width, brightness,
+direction, writing mode, spread and scrolling. The reading ruler can be dragged or moved with Up and Down.
+Windows voices can read a selection or the remaining chapter. PDF and comic pages are images, without text
+search or speech. Page Up and Page Down turn pages. Left and Right follow reading direction. Back returns to
+the previous page. An unsupported, encrypted or damaged file offers a retry and alternate versions when available.
+
 ## Player
 
 `Views/PlayerPage` on `PlayerViewModel`, drawn as the server's web player (`web/src/player`, measured below).

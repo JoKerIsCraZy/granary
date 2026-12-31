@@ -450,7 +450,7 @@ public sealed partial class MainWindow : Window
         return new SuppressNavigationTransitionInfo();
     }
 
-    private static bool ShowsPane(AppRoute route) => route is not (AppRoute.Player or AppRoute.Settings or AppRoute.Admin);
+    private static bool ShowsPane(AppRoute route) => route is not (AppRoute.Player or AppRoute.Settings or AppRoute.Admin or AppRoute.Reader);
 
     private void OnPaneSettled(NavigationView sender, object args) => RevealPage();
 
@@ -663,7 +663,7 @@ public sealed partial class MainWindow : Window
     {
         bool isPlayer = route == AppRoute.Player;
         // The settings and the admin area bring their own sidebar, as on the web.
-        bool hidesPane = isPlayer || route is AppRoute.Settings or AppRoute.Admin;
+        bool hidesPane = isPlayer || route is AppRoute.Settings or AppRoute.Admin or AppRoute.Reader;
         // A detail page's rail opens over the page (compact mode), not beside it: the page keeps its width.
         _isRail = IsDetail(route);
         _railHover.Stop();
@@ -671,7 +671,7 @@ public sealed partial class MainWindow : Window
         // a row in full, a collection, the servers); the sidebar's own pages have none, Back (Alt+Left) still leads home.
         // A Watch Party room has none either, as on the web: its status strip starts where the disc would sit, and Leave
         // is its way out.
-        _showsPageBack = _navigation.CanGoBack && route is not (null or AppRoute.Player or AppRoute.Settings or AppRoute.Admin or AppRoute.Home
+        _showsPageBack = _navigation.CanGoBack && route is not (null or AppRoute.Player or AppRoute.Settings or AppRoute.Admin or AppRoute.Reader or AppRoute.Home
             or AppRoute.Search or AppRoute.Library or AppRoute.List or AppRoute.Collections or AppRoute.ForYou or AppRoute.Calendar
             or AppRoute.Notifications or AppRoute.Issues or AppRoute.Requests or AppRoute.WatchParty or AppRoute.WatchPartyRoom or AppRoute.Downloads);
         // Clear of the page's heading, which starts 48 px in: just right of the pane, a little further beside the rail, and
@@ -699,7 +699,7 @@ public sealed partial class MainWindow : Window
             SetPaneVisible(false);
         }
         bool wasOpen = Navigation.IsPaneOpen;
-        bool open = Shell.IsSignedIn && !IsDetail(route) && route != AppRoute.Player;
+        bool open = Shell.IsSignedIn && !IsDetail(route) && route is not (AppRoute.Player or AppRoute.Reader);
         if (wasOpen != open)
         {
             Navigation.IsPaneOpen = open;

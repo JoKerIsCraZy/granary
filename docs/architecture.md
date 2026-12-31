@@ -1411,6 +1411,33 @@ A provider (OIDC) sign-in runs in the default browser and comes back through Sil
   masks `code`, `state`, `app_state`, `code_verifier` and `link_ticket` values. A redirect read by the wrong process is worth
   nothing without the verifier.
 
+## Reading
+
+`ReaderViewModel` owns a single visit. It chooses an explicit file, the saved version, EPUB or the first
+readable version in that order. Only a movement by the reader queues progress. Position and settings share
+a short debounce and a serialized flush on file changes or exit. A failed initial progress read disables
+position writes. Leaving the active account or profile clears the document, annotations and pending edits.
+Android page numbers, Android reflow locations and the web's fraction form are understood. For positions that
+name a node in another renderer's document, the server's book fraction is the fallback.
+
+`ReaderBook` reads ZIP members and RAR comics from memory. It never extracts a server path onto disk.
+Member sizes, expanded text, XML depth and chapter counts have limits. The XML reader ignores DTDs and has
+no external resolver. It follows an EPUB spine and navigation labels or FictionBook sections. A new tree
+keeps a small set of formatting tags, encoded text, numbered local images and internal chapter links.
+Author styles, scripts, frames and external references are discarded. This changes some publisher layouts.
+Documents that require DRM, scripts or malformed HTML are outside this reader.
+
+`ReaderPage` supplies the native controls. Only text layout uses the system WebView2 runtime, in an InPrivate
+controller separate from trailers. The app answers a fixed local document address, the bundled
+`Views/Reader/Surface.js` and image ids from the current book. Requests default to a local 404. A content
+security policy, navigation checks and denied permissions also prevent external resource loads. Only messages
+from the fixed origin and current chapter affect navigation. The reader never sends the server URL or the
+profile's credentials to the web view.
+
+Windows.Data.Pdf renders PDFs on demand. Comics use indexed page images. Only the most recent render can
+replace the sheet. The reader releases its display request, speech synthesizer, audio player, browser and
+file streams when leaving or switching books. A local copy is written only after the user picks a destination.
+
 ## Trailers
 
 A title's YouTube trailers play in Granary, in YouTube's own embedded player inside a WebView2 (`TrailerOverlay` in
