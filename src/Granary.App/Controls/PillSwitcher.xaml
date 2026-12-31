@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    The web's calm/PillSwitcher: a row of round 34 px pills, the chosen one in the accent, the others outlined, each with how
+    many things it holds after its label. The web scrolls a strip that is too wide sideways; a mouse has no easy way to do that
+    here, so pills without room start a second line. Arrow keys move between them.
+-->
+<UserControl
+    x:Class="Granary.App.Controls.PillSwitcher"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:Granary.App.Controls"
+    IsTabStop="False">
+
+    <UserControl.Resources>
+        <Style x:Key="SwitcherPillStyle" TargetType="RadioButton">
+            <!-- The page's text at 80 %. -->
+            <Setter Property="Foreground" Value="#CCFFFFFF" />
+            <Setter Property="FontFamily" Value="{StaticResource SiloFontMedium}" />
+            <Setter Property="FontWeight" Value="Medium" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Padding" Value="14,0" />
+            <Setter Property="MinWidth" Value="0" />
+            <Setter Property="MinHeight" Value="34" />
+            <Setter Property="UseSystemFocusVisuals" Value="True" />
+            <Setter Property="FocusVisualMargin" Value="-2" />
+            <Setter Property="controls:Pill.IsEnabled" Value="True" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Grid x:Name="Root" MinHeight="{TemplateBinding MinHeight}" CornerRadius="{TemplateBinding CornerRadius}" Background="Transparent">
+                            <VisualStateManager.VisualStateGroups>
+                                <VisualStateGroup x:Name="CommonStates">
+                                    <VisualState x:Name="Normal" />
+                                    <VisualState x:Name="PointerOver">
+                                        <VisualState.Setters>
+                                            <Setter Target="Hover.Opacity" Value="1" />
+                                        </VisualState.Setters>
+                                    </VisualState>
+                                    <VisualState x:Name="Pressed">
+                                        <VisualState.Setters>
+                                            <Setter Target="Hover.Opacity" Value="1" />
+                                        </VisualState.Setters>
+                                    </VisualState>
+                                    <VisualState x:Name="Disabled">
+                                        <VisualState.Setters>
+                                            <Setter Target="Root.Opacity" Value="0.6" />
+                                        </VisualState.Setters>
+                                    </VisualState>
+                                </VisualStateGroup>
+                                <VisualStateGroup x:Name="CheckStates">
+                                    <VisualState x:Name="Checked">
+                                        <VisualState.Setters>
+                                            <Setter Target="Chosen.Opacity" Value="1" />
+                                            <Setter Target="Content.Foreground" Value="{StaticResource SiloOnPrimaryBrush}" />
+                                        </VisualState.Setters>
+                                    </VisualState>
+                                    <VisualState x:Name="Unchecked" />
+                                    <VisualState x:Name="Indeterminate" />
+                                </VisualStateGroup>
+                            </VisualStateManager.VisualStateGroups>
+                            <Border x:Name="Hover" Background="#14FFFFFF" Opacity="0" />
+                            <Border BorderBrush="{StaticResource SiloBorderBrush}" BorderThickness="1" CornerRadius="{TemplateBinding CornerRadius}" />
+                            <Border x:Name="Chosen" Background="{StaticResource SiloPrimaryBrush}" Opacity="0" />
+                            <ContentPresenter x:Name="Content" Padding="{TemplateBinding Padding}" HorizontalAlignment="Center"
+                                              VerticalAlignment="Center" Content="{TemplateBinding Content}"
+                                              Foreground="{TemplateBinding Foreground}" AutomationProperties.AccessibilityView="Raw" />
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+
+    <controls:WrapPanel x:Name="Pills" HorizontalSpacing="8" VerticalSpacing="8" XYFocusKeyboardNavigation="Enabled" />
+</UserControl>

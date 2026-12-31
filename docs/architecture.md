@@ -1334,6 +1334,10 @@ SiloHttp ─▶ ClientIdentityHandler ─▶ AuthenticationHandler ─▶ Socket
 - `ShellViewModel` navigates on state changes. Pages change the session; they do not navigate after
   sign-in themselves. A start that cannot reach the server opens the remembered profile's downloads instead of Home
   (Downloads, "Offline start").
+- Admin → Logs ties the server, administrator and profile to one visit in `AdminLogsViewModel`. The stream
+  keeps 100 distinct entries, batching appends over 75 ms. A new filter, history request or closed visit cancels
+  the old receive loop. The detail sheet closes on access loss. Server messages, attributes and tickets remain
+  out of Granary's own logs.
 - Admin → Insights uses the existing Activity view for live streams. `InsightReportsViewModel` owns the page's
   administrator, available filters and current report. Changing tabs cancels ongoing reads. Each response is checked
   against the page's account and profile before it reaches the view. `InsightPresentation` turns typed API results
@@ -1345,10 +1349,16 @@ SiloHttp ─▶ ClientIdentityHandler ─▶ AuthenticationHandler ─▶ Socket
   Only the table or cards preference is saved to disk. Log excerpts are held in memory while their stream is selected.
   The dashboard layout is read and updated as the original admin. A pin keeps unknown layout fields and requires
   a fresh version. Granary reads the result again before showing it as placed.
+- Admin → Downloads has one `AdminDownloadsViewModel` per visit. It binds the five server views to the acting administrator and uses separate cursors for devices and their nested copies. A filter or command invalidates the associated selection. Reference checks reject confirmations from a previous result or visit. The running queue follows `ServerActivity` readings for the same attempt, with a periodic full read while open. The queue badge uses the server counts even beyond the first 200 jobs. A disconnected command may have applied in part, so the view reloads authoritative data before offering another selection. Local downloads are separate.
 - Admin → Requests uses `AdminRequestsApi` and an `AdminRequestsViewModel` per visit. The administrator, active
   profile and server are fixed on entry. Each filter change cancels the last read and resets the cursor trail. The
   queue can still load without counts or user names. A decision targets a row from the current page and disables
   competing changes until the page is read again. A lost response triggers a read without replaying the POST.
+- Admin → Devices binds each request to an `AdminActor`. `AdminDevicesViewModel` keeps the account summary
+  until a filter needs the whole list. `DeviceFleet` uses the platform median and the age of each customization
+  to find outliers. Device IDs are unique only within the owning account. `DeviceSettingDefinition` projects
+  Silo’s revision 39 device-scoped settings and value types. Canonical values supersede the legacy array on
+  device details. Successful writes immediately replace the edited value, including partial resets.
 - Admin → Users and its Invitations tab act as the account and profile they were opened as (`AdminActor`, taken by
   `AdminActors.Of` when the list, an account's page or the tab opens; their dialogs and the sessions panel are handed the
   page's), as the web captures its admin authority. Every call of `AdminUsersApi` and `AdminInvitationsApi`, and the
@@ -1357,6 +1367,13 @@ SiloHttp ─▶ ClientIdentityHandler ─▶ AuthenticationHandler ─▶ Socket
   `AdminFailures.IsExpected` and word it as a refusal. A reset or invitation link is shown only in its dialog, without text
   selection, leaves it only through `SecretClipboard` (off the clipboard's history and roaming) and is forgotten when the
   dialog closes.
+- Admin → Libraries creates one `AdminLibrariesViewModel` per visit. The active actor owns all reads, scans,
+  folder browsing and changes. Losing the profile or admin access closes open dialogs and clears the results.
+  Scan updates come from the existing activity channel. Metadata refreshes use a separate cursor and job ID.
+  The library form edits a private `LibraryDraft`. A create can carry provider priorities. An update sends the
+  chain only after a successful library update and only if the administrator changed it. The local provider stays
+  first. A failed second write leaves the saved library visible and reports the remaining error.
+  Each catalog action uses the current row, library and result set. Another search invalidates earlier candidates.
 
 ### Signing in with a provider
 
@@ -1398,6 +1415,33 @@ A provider (OIDC) sign-in runs in the default browser and comes back through Sil
   `NativeSignInCallback`, `CompleteOAuthLoginRequest` and `BrowserSignIn` print without their secrets, and `LogRedactor`
   masks `code`, `state`, `app_state`, `code_verifier` and `link_ticket` values. A redirect read by the wrong process is worth
   nothing without the verifier.
+
+## Reading
+
+`ReaderViewModel` owns a single visit. It chooses an explicit file, the saved version, EPUB or the first
+readable version in that order. Only a movement by the reader queues progress. Position and settings share
+a short debounce and a serialized flush on file changes or exit. A failed initial progress read disables
+position writes. Leaving the active account or profile clears the document, annotations and pending edits.
+Android page numbers, Android reflow locations and the web's fraction form are understood. For positions that
+name a node in another renderer's document, the server's book fraction is the fallback.
+
+`ReaderBook` reads ZIP members and RAR comics from memory. It never extracts a server path onto disk.
+Member sizes, expanded text, XML depth and chapter counts have limits. The XML reader ignores DTDs and has
+no external resolver. It follows an EPUB spine and navigation labels or FictionBook sections. A new tree
+keeps a small set of formatting tags, encoded text, numbered local images and internal chapter links.
+Author styles, scripts, frames and external references are discarded. This changes some publisher layouts.
+Documents that require DRM, scripts or malformed HTML are outside this reader.
+
+`ReaderPage` supplies the native controls. Only text layout uses the system WebView2 runtime, in an InPrivate
+controller separate from trailers. The app answers a fixed local document address, the bundled
+`Views/Reader/Surface.js` and image ids from the current book. Requests default to a local 404. A content
+security policy, navigation checks and denied permissions also prevent external resource loads. Only messages
+from the fixed origin and current chapter affect navigation. The reader never sends the server URL or the
+profile's credentials to the web view.
+
+Windows.Data.Pdf renders PDFs on demand. Comics use indexed page images. Only the most recent render can
+replace the sheet. The reader releases its display request, speech synthesizer, audio player, browser and
+file streams when leaving or switching books. A local copy is written only after the user picks a destination.
 
 ## Trailers
 
@@ -1668,7 +1712,9 @@ The administrator's activity indicator (docs/ui-design.md, "Activity indicator")
 - **`RealtimeEvents`** (Core) holds the one events connection. For an account whose role is `admin` it wants the
   administrator's channels too (the lane asks for those the server's `hello` offers) and hands every frame, and the connection's state (`EventsConnection`: connecting, live,
   disconnected), on to `ServerActivity`. Not for a profile that switched its indicator off (`ActivityIndicatorSetting`,
-  below): that is a following without the activity, as an account that is no administrator is. The lane takes frames
+  below). With it off, visiting Admin → Libraries still asks for the `scans` channel alone alongside the viewer
+  channels. The last library visit releases it, without opening a second lane or persisting an indicator preference.
+  Without a complete snapshot the page blocks starts; it can stop known scans in a partial snapshot. The lane takes frames
   up to 1 MiB whole and cuts a larger one to its head
   (`EventsFrame.IsCut`), so a `sessions` frame with every running stream never costs the connection Home and the
   notification count live on (docs/api-contract.md, 12). A frame that is only a cue to read a list again (every
