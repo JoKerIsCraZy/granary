@@ -74,6 +74,11 @@ common.tryAgain
 # src/Granary.Core/ViewModels/Detail/SeriesNavigation.cs.
 detail.error.loadEpisodes
 
+# Two refusals a live channel's start can meet, in the web's general error words (components/tv/liveRefusalText.ts):
+# src/Granary.Core/LiveTv/Watch/LiveText.cs.
+error.permission_denied
+error.tv_source_refused
+
 # The titles Silo writes for Home and library rows, sent as title_key with title_args (library, title, genre, genres):
 # Section.TitleKey and Section.TitleArgs in src/Granary.Core/Api/Catalog/HomeModels.cs. For You's rows and Requests'
 # Discover rows (discover…) carry them too: RecommendationRow in RecommendationModels.cs and DiscoverSection in
@@ -399,6 +404,9 @@ signIn.withProvider
 subtitleSearch.hearingImpaired
 # Live TV's words that every Silo client shares: src/Granary.Core/ViewModels/LiveTv.
 tv.guide.noListings
+tv.live.refused.limit.conversion_limit
+tv.live.refused.limit.conversion_off
+tv.live.switchFailed
 tv.search.upcoming
 upNext.endOfPlayback
 upNext.headingFinished
@@ -421,6 +429,7 @@ watchParty.end.confirm
 watchParty.options.everyoneVotes
 watchParty.page.start
 watchParty.seat.host
+watchParty.soloGuard.confirm
 watchParty.strip.guest
 watchParty.strip.manager
 watchParty.theHost
@@ -5362,6 +5371,7 @@ web.player.quality.versionRequested
 
 # More of Watch Together's words, as above under watchParty.button.imReady.
 web.player.room.inviteNotReady
+web.player.room.leave
 web.player.room.noticeTitle
 web.player.room.onlyHostCanControl
 web.player.room.onlyHostCanSeek
@@ -6480,6 +6490,7 @@ web.subtitles.menu.syncedResult
 web.subtitles.menu.syncing
 web.subtitles.menu.timing
 web.subtitles.menu.timingForbidden
+web.subtitles.menu.tracksLabel
 web.subtitles.menu.translateWithAi
 web.subtitles.menu.triggerWithValue
 web.subtitles.quotaWindow.day
@@ -6582,6 +6593,7 @@ web.tv.block.seconds
 web.tv.cell.timeRange
 web.tv.channel.addFavorite
 web.tv.channel.removeFavorite
+web.tv.channel.watch
 web.tv.collections.description
 web.tv.collections.empty
 web.tv.collections.hidden
@@ -6593,6 +6605,8 @@ web.tv.collections.saveFailed
 web.tv.collections.title
 web.tv.collections.undo
 web.tv.collections.undoFailed
+web.tv.continue.label
+web.tv.continue.resume
 web.tv.credit.actor
 web.tv.credit.adapter
 web.tv.credit.commentator
@@ -6614,6 +6628,8 @@ web.tv.detail.premiere
 web.tv.detail.starRating
 web.tv.detail.title
 web.tv.detail.upNext
+web.tv.detail.watch
+web.tv.detail.watchNow
 web.tv.favorite.saveFailed
 web.tv.groups.all
 web.tv.groups.empty.body
@@ -6642,6 +6658,51 @@ web.tv.kind.news
 web.tv.kind.series
 web.tv.kind.shopping
 web.tv.kind.sports
+web.tv.lastTuned.resume
+web.tv.live.atLive
+web.tv.live.behind
+web.tv.live.behindMinutes
+web.tv.live.captions.off
+web.tv.live.captions.on
+web.tv.live.cover.connecting
+web.tv.live.cover.loading
+web.tv.live.ended.access
+web.tv.live.ended.expired
+web.tv.live.ended.interrupted
+web.tv.live.ended.outranked
+web.tv.live.ended.repeatingClip
+web.tv.live.ended.replaced
+web.tv.live.ended.signedOut
+web.tv.live.ended.sourceChanged
+web.tv.live.ended.stopped
+web.tv.live.ended.stoppedByAdmin
+web.tv.live.ended.title
+web.tv.live.leftWindow
+web.tv.live.pausedNoWindow
+web.tv.live.pausedPastWindow
+web.tv.live.reconnecting
+web.tv.live.refused.disabled.body
+web.tv.live.refused.disabled.title
+web.tv.live.refused.error.body
+web.tv.live.refused.error.title
+web.tv.live.refused.limit.account
+web.tv.live.refused.limit.server
+web.tv.live.refused.limit.source
+web.tv.live.refused.limit.title
+web.tv.live.refused.limit.unknown
+web.tv.live.refused.repeatingClip.title
+web.tv.live.refused.unavailable.body
+web.tv.live.refused.unavailable.gaveUp
+web.tv.live.refused.unavailable.title
+web.tv.live.refused.unavailable.wait
+web.tv.live.refused.unreachable.body
+web.tv.live.refused.unreachable.title
+web.tv.live.refused.unsupported.body
+web.tv.live.refused.unsupported.title
+web.tv.live.restarted
+web.tv.live.retry
+web.tv.live.rewind
+web.tv.live.starting.long
 web.tv.live.unplayable
 web.tv.onNow.details
 web.tv.onNow.detailsOf
@@ -6666,6 +6727,24 @@ web.tv.picker.findCollection
 web.tv.picker.noCollection
 web.tv.picker.none
 web.tv.picker.title
+web.tv.player.channelDown
+web.tv.player.channelGone.body
+web.tv.player.channelGone.title
+web.tv.player.channelUp
+web.tv.player.goLive
+web.tv.player.live
+web.tv.player.nothingPlaying.between
+web.tv.player.nothingPlaying.body
+web.tv.player.nothingPlaying.title
+web.tv.player.nowPlaying
+web.tv.player.startFailed.nextProgram
+web.tv.player.startFailed.only4K
+web.tv.player.startFailed.retrying
+web.tv.player.startFailed.title
+web.tv.player.title
+web.tv.player.tuning
+web.tv.player.unreachable.body
+web.tv.player.unreachable.title
 web.tv.program.titleYear
 web.tv.progress.timeLeft
 web.tv.search.checkingPrograms

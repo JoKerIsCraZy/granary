@@ -220,6 +220,8 @@
                 <TextBlock Text="{x:Bind t:AppText.Get('web.tv.search.checkingPrograms')}" Visibility="{x:Bind ViewModel.IsSearchPartial, Mode=OneWay}" FontSize="14" LineHeight="20"
                            Foreground="{StaticResource SiloMutedBrush}" />
 
+                <tv:ContinueChannel Margin="0,0,0,12" Continue="{x:Bind ViewModel.Continue}" Visibility="{x:Bind ViewModel.ShowsContinue, Mode=OneWay}" />
+
                 <Grid>
                     <tv:TvMessage Visibility="{x:Bind ViewModel.IsUnavailable, Mode=OneWay}" Title="{x:Bind UnavailableTitle}" Text="{x:Bind t:AppText.Get('web.tv.unavailable.body')}" />
                     <tv:TvMessage Visibility="{x:Bind Fails(ViewModel.HasError, ViewModel.IsSearchRefused), Mode=OneWay}" Text="{x:Bind ViewModel.Message, Mode=OneWay}"

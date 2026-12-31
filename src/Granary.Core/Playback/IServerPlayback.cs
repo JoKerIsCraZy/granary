@@ -23,7 +23,8 @@ public enum ServerPlaybackPhase
     Ended,
 }
 
-public sealed record ServerPlaybackStatus(ServerPlaybackPhase Phase, string Message = "", bool CanRetry = false);
+/// <param name="RetryAfter">With <see cref="CanRetry"/>: how long the server asked to be left alone first.</param>
+public sealed record ServerPlaybackStatus(ServerPlaybackPhase Phase, string Message = "", bool CanRetry = false, TimeSpan? RetryAfter = null);
 
 /// <summary>
 /// What a plan change in flight is for: the stream that plays is being replaced by a new plan, as the web player's

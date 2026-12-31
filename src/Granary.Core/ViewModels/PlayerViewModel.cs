@@ -83,7 +83,8 @@ public sealed partial class PlayerViewModel : ObservableObject, IDisposable
         IPlaybackDevicePreferences? devicePreferences = null,
         global::Granary.Core.Downloads.DownloadPlaybacks? downloads = null,
         LibraryPageApi? shuffles = null,
-        ISessionManager? session = null)
+        ISessionManager? session = null,
+        Func<LiveTv.ChannelWatchViewModel>? channels = null)
     {
         _engine = engine;
         _dispatcher = dispatcher;
@@ -113,6 +114,7 @@ public sealed partial class PlayerViewModel : ObservableObject, IDisposable
         _downloads = downloads;
         _shuffles = shuffles;
         _shuffleSession = session;
+        _channels = channels;
         ShowsTimeLeft = devicePreferences?.TimeLeft == true;
         TakeKeptVolume();
         _engine.StateChanged += OnStateChanged;
@@ -253,10 +255,45 @@ public sealed partial class PlayerViewModel : ObservableObject, IDisposable
     private async Task PlayAsync(PlayRequest request)
     {
         EndWatchParty();
+        EndChannel();
         _request = request;
         int start = ++_starts;
         // A start before this one that still waits for its playback is no longer the title.
         _awaitsPlayback = false;
+        BeginTitle();
+        if (request.IsChannel)
+        {
+            StartChannel(request);
+            return;
+        }
+        if (request.DirectSource is { } direct)
+        {
+            _engine.SetAudioDelay(AudioDelayMs / 1000.0);
+            StartDirect(direct);
+            return;
+        }
+        if (request.Shuffle is not null && !AttachShuffle(request))
+        {
+            Fail(PlaybackUnavailableException.StartedForAnotherProfile, canRetry: false);
+            return;
+        }
+        if (await CreatePlaybackAsync(request, start) is not { } playback)
+        {
+            return;
+        }
+        TakePlayback(playback);
+        BeginWatchParty(request);
+        // The room was over, or had moved on, before the player bound to it: the player left already.
+        if (HasLeft)
+        {
+            return;
+        }
+        await playback.StartAsync(request, CancellationToken.None);
+    }
+
+    // The player as it is before a title plays: what the one before showed is gone.
+    private void BeginTitle()
+    {
         // A seek on its way belongs to the title before.
         _seekTarget = null;
         ErrorMessage = "";
@@ -278,26 +315,15 @@ public sealed partial class PlayerViewModel : ObservableObject, IDisposable
         ShowSleepTimer();
         ShowAudioDelay();
         StartWithChosenVolume();
-        if (request.DirectSource is { } direct)
-        {
-            _engine.SetAudioDelay(AudioDelayMs / 1000.0);
-            StartDirect(direct);
-            return;
-        }
-        if (request.Shuffle is not null && !AttachShuffle(request))
-        {
-            Fail(PlaybackUnavailableException.StartedForAnotherProfile, canRetry: false);
-            return;
-        }
-        if (await CreatePlaybackAsync(request, start) is not { } playback)
-        {
-            return;
-        }
+    }
+
+    private void TakePlayback(IServerPlayback playback)
+    {
         _playback = playback;
         // Only now: until the playback is the player's, what the engine still says belongs to the title before.
         _awaitsPlayback = false;
         _playing = _stops.Playing();
-        HasSubtitleMenu = true;
+        ShowSubtitleMenu(playback);
         ReadMarkerPermission();
         playback.StatusChanged += OnPlaybackStatusChanged;
         playback.TracksChanged += OnTracksChanged;
@@ -306,13 +332,6 @@ public sealed partial class PlayerViewModel : ObservableObject, IDisposable
         playback.NoticeRaised += OnNoticeRaised;
         playback.PlanChangeChanged += OnPlaybackPlanChanged;
         FollowSubtitleSync(playback);
-        BeginWatchParty(request);
-        // The room was over, or had moved on, before the player bound to it: the player left already.
-        if (HasLeft)
-        {
-            return;
-        }
-        await playback.StartAsync(request, CancellationToken.None);
     }
 
     // A title whose download is on this PC plays from it (DownloadPlaybacks); every other one, and a download whose folder
@@ -363,7 +382,7 @@ public sealed partial class PlayerViewModel : ObservableObject, IDisposable
 
     // A file or URL played directly, with no playback of its own: the engine's state alone says what it does. Not while a
     // server title's playback is still being made.
-    private bool PlaysDirectly => _playback is null && !_awaitsPlayback;
+    private bool PlaysDirectly => _playback is null && !_awaitsPlayback && !IsChannel;
 
     /// <summary>The viewer's pick in the audio menu: it plays at once and is saved for the series.</summary>
     public void SelectAudio(int ordinal) => _playback?.SelectAudio(ordinal);
@@ -412,7 +431,13 @@ public sealed partial class PlayerViewModel : ObservableObject, IDisposable
     // Moves the player itself: the viewer's seek, or the room's.
     private void SeekLocally(double seconds)
     {
-        double target = Math.Max(0, seconds);
+        if (Channel is { IsLive: true })
+        {
+            // A live channel has no time of its own to go to; its timeline counts back from live.
+            return;
+        }
+        // Nobody watches further than where a scheduled channel is.
+        double target = Math.Max(0, Math.Min(seconds, SeekLimitSeconds));
         if (DurationSeconds > 0)
         {
             target = Math.Min(target, DurationSeconds);
@@ -444,6 +469,7 @@ public sealed partial class PlayerViewModel : ObservableObject, IDisposable
         }
         HasLeft = true;
         EndWatchParty();
+        EndChannel();
         LeavePlayback();
         _engine.Stop();
         // As Apple's player ends its timer with the player.
@@ -454,6 +480,10 @@ public sealed partial class PlayerViewModel : ObservableObject, IDisposable
     [RelayCommand]
     private void TogglePause()
     {
+        if (Channel?.TogglePause() == true)
+        {
+            return;
+        }
         if (IsPlaying)
         {
             _streak.Reset();
@@ -491,16 +521,32 @@ public sealed partial class PlayerViewModel : ObservableObject, IDisposable
 
     private void Pause()
     {
+        if (Channel?.Pause() == true)
+        {
+            return;
+        }
         // Before the engine pauses: while it still plays, its time can be held against the player's.
         CheckFollowsEngine();
         _engine.SetPaused(true);
     }
 
     [RelayCommand]
-    private void SkipBack() => SeekTo((StepPreviewSeconds ?? SkipOrigin) - SkipBackSeconds);
+    private void SkipBack()
+    {
+        if (Channel?.Skip(isForward: false) != true)
+        {
+            SeekTo((StepPreviewSeconds ?? SkipOrigin) - SkipBackSeconds);
+        }
+    }
 
     [RelayCommand]
-    private void SkipForward() => SeekTo((StepPreviewSeconds ?? SkipOrigin) + SkipForwardSeconds);
+    private void SkipForward()
+    {
+        if (Channel?.Skip(isForward: true) != true)
+        {
+            SeekTo((StepPreviewSeconds ?? SkipOrigin) + SkipForwardSeconds);
+        }
+    }
 
     // Where a skip goes from: a seek on its way, else the position.
     private double SkipOrigin => _party?.PendingSeekSeconds ?? PendingSeek ?? PositionSeconds;
@@ -622,6 +668,7 @@ public sealed partial class PlayerViewModel : ObservableObject, IDisposable
         Title = playback.Title;
         Subtitle = playback.Subtitle;
         MediaInfo = playback.MediaInfo;
+        NameChannel();
         SubtitleDelayMs = playback.SubtitleDelayMs;
         SkipBackSeconds = playback.Preferences.SkipBackSeconds;
         SkipForwardSeconds = playback.Preferences.SkipForwardSeconds;
@@ -638,8 +685,20 @@ public sealed partial class PlayerViewModel : ObservableObject, IDisposable
                 break;
             case ServerPlaybackPhase.Playing or ServerPlaybackPhase.Reconnecting:
                 Phase = PlayerPhase.Playing;
-                BeginNextUp(playback);
+                if (!IsChannel)
+                {
+                    BeginNextUp(playback);
+                }
                 PauseIfSleptWhileLoading();
+                break;
+            case ServerPlaybackPhase.Failed or ServerPlaybackPhase.Ended when IsChannel:
+                // The channel has been told, and says what follows; until then the last picture stays.
+                if (status.Phase == ServerPlaybackPhase.Ended && _sleepAtEnd)
+                {
+                    // No countdown to hold back here: the next program pauses as it starts.
+                    EndSleepAtEnd();
+                    _sleepPausePending = true;
+                }
                 break;
             case ServerPlaybackPhase.Failed:
                 if (_shuffle is not null)
@@ -716,9 +775,10 @@ public sealed partial class PlayerViewModel : ObservableObject, IDisposable
         {
             _seekTarget = null;
         }
-        DurationSeconds = _playback?.DurationSeconds ?? (state.Duration is { } duration ? duration.TotalSeconds + offset : 0);
+        bool isLive = Channel is { IsLive: true };
+        DurationSeconds = isLive ? 0 : _playback?.DurationSeconds ?? (state.Duration is { } duration ? duration.TotalSeconds + offset : 0);
         ShowEngineVolume(state);
-        CanSeek = state.IsLoaded && state.HasStarted && (PlaysDirectly || _playback?.Status.Phase == ServerPlaybackPhase.Playing);
+        CanSeek = !isLive && state.IsLoaded && state.HasStarted && (PlaysDirectly || _playback?.Status.Phase == ServerPlaybackPhase.Playing);
         FollowBuffered(state, offset);
         FollowMarkers(state);
         ShowMarkerEdit();
@@ -727,6 +787,10 @@ public sealed partial class PlayerViewModel : ObservableObject, IDisposable
         // During a plan change the spinner waits for the picture to stop.
         FollowWait();
         ShowEndsAt();
+        if (state.HasStarted)
+        {
+            Channel?.PictureMoved(PositionSeconds, DurationSeconds, isPlaying: !state.IsPaused && !IsBuffering);
+        }
     }
 
     private void OnEnded(object? sender, PlaybackEnded ended) => _dispatcher.Post(() =>

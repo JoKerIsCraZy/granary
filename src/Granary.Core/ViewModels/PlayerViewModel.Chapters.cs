@@ -80,6 +80,7 @@ public sealed partial class PlayerViewModel
     {
         _currentChapter = current;
         Chapters = ChapterOption.For(ChapterMarks, current);
-        CurrentChapterTitle = ChapterMarks.Count > 1 && current >= 0 ? ChapterMarks[current].Title.Trim() : "";
+        // A channel says what is on in the guide's words alone.
+        CurrentChapterTitle = !IsChannel && ChapterMarks.Count > 1 && current >= 0 ? ChapterMarks[current].Title.Trim() : "";
     }
 }

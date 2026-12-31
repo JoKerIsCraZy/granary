@@ -128,6 +128,10 @@ public sealed class MpvPlaybackEngineTests : IDisposable
         Assert.Equal(["start=12.5", "aid=2", "sid=no"], MpvPlaybackEngine.PerFileOptions(source));
         Assert.Equal(["aid=auto", "sid=3"], MpvPlaybackEngine.PerFileOptions(source with { Start = null, AudioStream = null, SubtitleStream = 3 }));
         Assert.Equal(["aid=auto"], MpvPlaybackEngine.PerFileOptions(MediaSource.Local(@"C:\clip.mkv")));
+        // A live channel: where its playlist says, or so many segments from its end.
+        var live = MediaSource.Local("live");
+        Assert.Equal("demuxer-lavf-o=prefer_x_start=1", MpvPlaybackEngine.PerFileOptions(live with { LiveSegmentsFromEnd = 0 }).Last());
+        Assert.Equal("demuxer-lavf-o=live_start_index=-60", MpvPlaybackEngine.PerFileOptions(live with { LiveSegmentsFromEnd = 60 }).Last());
     }
 
     [Fact]

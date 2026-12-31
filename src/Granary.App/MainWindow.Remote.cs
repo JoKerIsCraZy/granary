@@ -100,17 +100,24 @@ public sealed partial class MainWindow
     }
 
     // A remote's Play sent as a command, not as a key: on the focused card or title, as the Play key, while nothing plays;
-    // while something plays Windows hands it to the media session.
+    // while something plays Windows hands it to the media session. Its channel keys only come as commands: they are the full
+    // player's, while a channel plays.
     private bool TakeAppCommand(int command)
     {
         try
         {
-            return command == WindowMessageHook.MediaPlay && PlayFocused();
+            return command switch
+            {
+                WindowMessageHook.MediaPlay => PlayFocused(),
+                WindowMessageHook.MediaChannelUp or WindowMessageHook.MediaChannelDown =>
+                    _player is { IsDocked: false } player && player.StepChannel(command == WindowMessageHook.MediaChannelUp),
+                _ => false,
+            };
         }
         catch (Exception ex)
         {
             // Called from the window's message loop: nothing may escape.
-            _logger.LogError(ex, "A remote's Play command could not be handled");
+            _logger.LogError(ex, "A remote's command could not be handled");
             return false;
         }
     }
@@ -351,6 +358,10 @@ public sealed partial class MainWindow
             return false;
         }
         var focused = FocusedElement();
+        if (focused is Button { Content: ITvCard channel })
+        {
+            return channel.WatchFromKey();
+        }
         if (IsCard(focused))
         {
             if (CardOf(focused) is not { } card || !MediaCardActions.CanPlay(card))

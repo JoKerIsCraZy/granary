@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
     One channel of On Now as a line of a list, as the web's OnNowRow.tsx: the channel, a small picture, what is on, how long it
-    has left, what follows where there is room, and the star and the details at its end.
+    has left, what follows where there is room, and the star, the details and Watch at its end. The whole row watches its channel.
 -->
 <UserControl
     x:Class="Granary.App.Controls.LiveTv.OnNowRow"
@@ -125,7 +125,7 @@
                        Visibility="{x:Bind Card.Text.ShowsNothingNext, Mode=OneWay}" />
         </Grid>
 
-        <!-- The arrow keys go from row to row; the row's menu has both buttons for them. -->
+        <!-- The arrow keys go from row to row; the row's menu has these buttons for them. -->
         <StackPanel Grid.Column="5" Orientation="Horizontal" Spacing="2" VerticalAlignment="Center">
             <Button Style="{StaticResource SiloTvButtonStyle}" Width="36" Height="36" IsTabStop="False" Command="{x:Bind Card.ToggleFavoriteCommand, Mode=OneWay}"
                     AutomationProperties.Name="{x:Bind Card.FavoriteLabel, Mode=OneWay}" ToolTipService.ToolTip="{x:Bind Card.FavoriteLabel, Mode=OneWay}">
@@ -139,6 +139,10 @@
                     <FontIcon Glyph="&#xE946;" FontSize="16" />
                 </Button>
             </Grid>
+            <Button Style="{StaticResource SiloTvButtonStyle}" Width="36" Height="36" Background="#FF232328" IsTabStop="False" Command="{x:Bind Card.WatchCommand, Mode=OneWay}"
+                    AutomationProperties.Name="{x:Bind Card.WatchLabel, Mode=OneWay}" ToolTipService.ToolTip="{x:Bind Card.WatchHint, Mode=OneWay}">
+                <FontIcon Glyph="{x:Bind WatchGlyph(Card.Text.Plays), Mode=OneWay}" FontSize="15" />
+            </Button>
         </StackPanel>
     </Grid>
 </UserControl>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Beside the timeline on both kinds of channel (the web's LiveButton.tsx): lit at live; behind, the way back there. -->
+<UserControl
+    x:Class="Granary.App.Controls.LiveTv.LiveButton"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    IsTabStop="False">
+
+    <!-- The press target is 44 px; the pill inside it, which the focus ring goes around, is smaller. -->
+    <Button x:Name="Press" MinWidth="44" Height="44" Padding="12,6" BorderThickness="1" Click="OnClick" UseSystemFocusVisuals="True" FocusVisualMargin="-4"
+            FocusVisualPrimaryBrush="{StaticResource SiloHudPaperBrush}" FocusVisualPrimaryThickness="2" FocusVisualSecondaryBrush="#99000000" FocusVisualSecondaryThickness="2">
+        <Button.Template>
+            <ControlTemplate TargetType="Button">
+                <Grid Background="Transparent">
+                    <VisualStateManager.VisualStateGroups>
+                        <VisualStateGroup x:Name="CommonStates">
+                            <VisualState x:Name="Normal" />
+                            <VisualState x:Name="PointerOver">
+                                <VisualState.Setters>
+                                    <Setter Target="Highlight.Opacity" Value="0.25" />
+                                </VisualState.Setters>
+                            </VisualState>
+                            <VisualState x:Name="Pressed">
+                                <VisualState.Setters>
+                                    <Setter Target="Highlight.Opacity" Value="0.25" />
+                                </VisualState.Setters>
+                            </VisualState>
+                            <VisualState x:Name="Disabled" />
+                        </VisualStateGroup>
+                    </VisualStateManager.VisualStateGroups>
+                    <Grid Control.IsTemplateFocusTarget="True" MinHeight="28" CornerRadius="14" HorizontalAlignment="Center" VerticalAlignment="Center"
+                          Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+                        <!-- In the edge's colour: the lit pill has no edge, and does not change under the pointer. -->
+                        <Border x:Name="Highlight" Background="{TemplateBinding BorderBrush}" Opacity="0" />
+                        <ContentPresenter Margin="{TemplateBinding Padding}" VerticalAlignment="Center" />
+                    </Grid>
+                </Grid>
+            </ControlTemplate>
+        </Button.Template>
+        <StackPanel Orientation="Horizontal" Spacing="6">
+            <Ellipse x:Name="Dot" Width="8" Height="8" VerticalAlignment="Center" />
+            <TextBlock x:Name="Word" FontFamily="{StaticResource SiloFontBold}" FontWeight="Bold" FontSize="11" CharacterSpacing="25" VerticalAlignment="Center" />
+        </StackPanel>
+    </Button>
+</UserControl>

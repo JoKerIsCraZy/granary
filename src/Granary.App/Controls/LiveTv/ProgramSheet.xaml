@@ -66,14 +66,25 @@
                                        TextWrapping="Wrap" Foreground="{StaticResource SiloMutedBrush}" />
                         </StackPanel>
 
-                        <Button Style="{StaticResource SiloTvButtonStyle}" FontSize="14" Foreground="{StaticResource SiloForegroundBrush}" MinHeight="36" Padding="12,0" HorizontalAlignment="Left"
-                                Command="{x:Bind Shown.OpenInLibraryCommand, Mode=OneWay}" Visibility="{x:Bind Shown.IsInLibrary, Mode=OneWay}"
-                                AutomationProperties.Name="{x:Bind t:AppText.Get('web.tv.detail.openInLibrary')}">
-                            <StackPanel Orientation="Horizontal" Spacing="8">
-                                <FontIcon Glyph="&#xE8A7;" FontSize="16" />
-                                <TextBlock Text="{x:Bind t:AppText.Get('web.tv.detail.openInLibrary')}" VerticalAlignment="Center" />
-                            </StackPanel>
-                        </Button>
+                        <controls:WrapPanel HorizontalSpacing="8" VerticalSpacing="8">
+                            <!-- A program that is not on now cannot be watched: its channel can, as it is now. -->
+                            <Button x:Name="WatchButton" Style="{StaticResource SiloTvButtonStyle}" FontSize="14" MinHeight="36" Padding="12,0" Background="{x:Bind WatchFill(Shown.Text.IsOn), Mode=OneWay}"
+                                    Foreground="{x:Bind WatchInk(Shown.Text.IsOn), Mode=OneWay}" Command="{x:Bind Shown.WatchCommand, Mode=OneWay}"
+                                    AutomationProperties.Name="{x:Bind Shown.WatchLabel, Mode=OneWay}">
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <FontIcon Glyph="&#xF5B0;" FontSize="15" />
+                                    <TextBlock Text="{x:Bind Shown.WatchText, Mode=OneWay}" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </Button>
+                            <Button Style="{StaticResource SiloTvButtonStyle}" FontSize="14" Foreground="{StaticResource SiloForegroundBrush}" MinHeight="36" Padding="12,0"
+                                    Command="{x:Bind Shown.OpenInLibraryCommand, Mode=OneWay}" Visibility="{x:Bind Shown.IsInLibrary, Mode=OneWay}"
+                                    AutomationProperties.Name="{x:Bind t:AppText.Get('web.tv.detail.openInLibrary')}">
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <FontIcon Glyph="&#xE8A7;" FontSize="16" />
+                                    <TextBlock Text="{x:Bind t:AppText.Get('web.tv.detail.openInLibrary')}" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </Button>
+                        </controls:WrapPanel>
 
                         <controls:WrapPanel x:Name="Facts" HorizontalSpacing="6" VerticalSpacing="6" />
 

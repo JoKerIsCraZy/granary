@@ -23,6 +23,7 @@ internal static class TvLook
     private const double WashGround = 0.22;
     private const double WashInk = 0.7;
     private const double EdgeShare = 0.65;
+    private const double CoverLight = 0.28;
 
     private static readonly Dictionary<Color, SolidColorBrush> Brushes = [];
 
@@ -58,6 +59,19 @@ internal static class TvLook
         light.GradientStops.Add(new GradientStop { Color = WithAlpha(color, WashTop), Offset = 0 });
         light.GradientStops.Add(new GradientStop { Color = WithAlpha(color, 0), Offset = 0.7 });
         return (Solid(Mix(color, WashGround, Card)), light);
+    }
+
+    /// <summary>The light behind a channel that is being tuned: its color, else plain white, faint (<c>.hud-cover-ground</c>).</summary>
+    public static Brush CoverGround(TvChannelColor? color)
+    {
+        var tile = color is null ? Color.FromArgb(0xFF, 0xFF, 0xFF, 0xFF) : FromHex(color.Tile);
+        var light = new RadialGradientBrush
+        {
+            Center = new(0.5, 0.42), GradientOrigin = new(0.5, 0.42), RadiusX = 0.7, RadiusY = 0.55,
+        };
+        light.GradientStops.Add(new GradientStop { Color = WithAlpha(tile, color is null ? CoverLight / 2 : CoverLight), Offset = 0 });
+        light.GradientStops.Add(new GradientStop { Color = WithAlpha(tile, 0), Offset = 0.7 });
+        return light;
     }
 
     /// <summary>The letters on that wash.</summary>

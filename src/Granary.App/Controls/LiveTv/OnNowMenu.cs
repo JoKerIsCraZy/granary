@@ -20,6 +20,10 @@ internal static class OnNowMenu
             return false;
         }
         var menu = new MenuFlyout();
+        menu.Items.Add(new MenuFlyoutItem
+        {
+            Text = card.WatchLabel, Icon = new FontIcon { Glyph = card.Text.Plays ? "\uF5B0" : "\uE823" }, Command = card.WatchCommand,
+        });
         if (card.Text.HasProgram)
         {
             menu.Items.Add(new MenuFlyoutItem
@@ -43,6 +47,13 @@ internal static class OnNowMenu
             options.Position = point;
         }
         args.Handled = Show(owner, card, options);
+    }
+
+    /// <summary>Watches a card's channel; false without one.</summary>
+    public static bool Watch(OnNowCardViewModel? card)
+    {
+        card?.WatchCommand.Execute(null);
+        return card is not null;
     }
 
     /// <summary>The star: filled for a favorite.</summary>

@@ -129,6 +129,13 @@ public sealed partial class PlayerPage
             e.Handled = true;
             return;
         }
+        // The seek bar would take End for the end of the file; on a channel it is the way to live, there too.
+        if (e.Key == VirtualKey.End && ViewModel.IsChannel && AcceptsShortcut()
+            && (SeekBar.FocusState != FocusState.Unfocused || DockSeekBar.FocusState != FocusState.Unfocused))
+        {
+            e.Handled = TakesChannelKey(e.Key, e.KeyStatus.WasKeyDown);
+            return;
+        }
         bool okOnPicture = e.Key == VirtualKey.Enter && !HasFocusInControls() && !HasShownButtonFocus();
         if (okOnPicture && !IsDocked && !ShowsNextUpScreen && AcceptsShortcut())
         {
@@ -200,6 +207,11 @@ public sealed partial class PlayerPage
             return;
         }
         if (MovesThroughControls(e.Key) || HidesControls(e.Key, isRepeat))
+        {
+            e.Handled = true;
+            return;
+        }
+        if (TakesChannelKey(e.Key, isRepeat))
         {
             e.Handled = true;
             return;
@@ -358,7 +370,8 @@ public sealed partial class PlayerPage
     // closes it onto its button, among the shown controls.
     private void OpenPlaybackMenu()
     {
-        if (IsMiniView)
+        // A channel has at most its captions to choose, often only on and off: the controls then.
+        if (IsMiniView || (ViewModel.IsLiveChannel && (ViewModel.IsCaptionSwitch || !ViewModel.HasSubtitleMenu)))
         {
             FocusTransport();
             return;
@@ -387,6 +400,11 @@ public sealed partial class PlayerPage
     {
         _movesThroughControls = true;
         RestartHideTimer();
+        if (ViewModel.IsCovered)
+        {
+            FocusCovered(FocusState.Keyboard);
+            return;
+        }
         // The mini view shows only its own Play/Pause.
         (IsMiniView ? MiniPlayPauseButton : PlayPauseButton).Focus(FocusState.Keyboard);
     }
@@ -411,7 +429,7 @@ public sealed partial class PlayerPage
             return false;
         }
         bool upOrDown = direction is FocusNavigationDirection.Up or FocusNavigationDirection.Down
-            && (UpDownMovesFocus || FocusManager.GetFocusedElement(XamlRoot) is SeekBar);
+            && (UpDownMovesFocus || HasFocusOnBar());
         if (!_movesThroughControls && !upOrDown)
         {
             return false;
@@ -421,6 +439,10 @@ public sealed partial class PlayerPage
         MoveFocusPastVolumeSlider(direction);
         return true;
     }
+
+    // The seek bar, or a live channel's timeline.
+    private bool HasFocusOnBar() =>
+        FocusManager.GetFocusedElement(XamlRoot) is { } focused && (ReferenceEquals(focused, SeekBar) || ReferenceEquals(focused, LiveTimeline));
 
     // The arrows pass the volume slider by: on it every arrow would change the volume, and no remote could get past it to
     // the buttons beside it. Tab still reaches it; a remote sets the volume with its own volume keys, with M, or with Up

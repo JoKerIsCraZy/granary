@@ -18,6 +18,12 @@ public sealed record MediaSource(
     /// <summary>The server applied a limit after buffering on this connection.</summary>
     public bool IsBandwidthLimited { get; init; }
 
+    /// <summary>
+    /// A live playlist: how many segments before its end to start, or 0 to start where the playlist itself says. Null for
+    /// everything else.
+    /// </summary>
+    public int? LiveSegmentsFromEnd { get; init; }
+
     public static MediaSource Local(string path, TimeSpan? start = null) => new(new Uri(Path.GetFullPath(path)), [], start);
 }
 

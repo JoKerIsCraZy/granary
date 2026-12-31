@@ -5,6 +5,7 @@ using Granary.Core.Api.Images;
 using Granary.Core.Api.LiveTv;
 using Granary.Core.Auth;
 using Granary.Core.LiveTv;
+using Granary.Core.LiveTv.Watch;
 using Granary.Core.Servers;
 using Granary.Core.Texts;
 using Microsoft.Extensions.Logging;
@@ -25,6 +26,9 @@ public sealed partial class LiveTvViewModel : ObservableObject, IOnNowHost
     // A card's picture at 200 %, the poster that stands in for it whole, and a logo.
     private static readonly ImageSizes CardSizes = new(Poster: 240, Backdrop: 640, Logo: 300);
 
+    // The channel to go back to has a picture over more than half the page.
+    private static readonly ImageSizes WideSizes = CardSizes with { Backdrop = 1280 };
+
     private readonly ISessionManager _session;
     private readonly LiveTvApi _api;
     private readonly LiveTvFeature _feature;
@@ -32,6 +36,8 @@ public sealed partial class LiveTvViewModel : ObservableObject, IOnNowHost
     private readonly LiveTvClock _clock;
     private readonly LiveTvTimeZone _timeZone;
     private readonly LiveTvChoices _choices;
+    private readonly LastTvChannel _last;
+    private readonly ChannelOpener _opener;
     private readonly ImageParameterCache _images;
     private readonly INavigationService _navigation;
     private readonly TimeProvider _time;
@@ -42,8 +48,8 @@ public sealed partial class LiveTvViewModel : ObservableObject, IOnNowHost
     private CancellationTokenSource? _ticking;
 
     public LiveTvViewModel(ISessionManager session, LiveTvApi api, LiveTvFeature feature, LiveTvChanges changes, LiveTvClock clock,
-        LiveTvTimeZone timeZone, LiveTvChoices choices, ImageParameterCache images, INavigationService navigation, TimeProvider time,
-        ILogger<LiveTvViewModel> logger)
+        LiveTvTimeZone timeZone, LiveTvChoices choices, LastTvChannel last, ChannelOpener opener, ImageParameterCache images,
+        INavigationService navigation, TimeProvider time, ILogger<LiveTvViewModel> logger)
     {
         _session = session;
         _api = api;
@@ -52,10 +58,20 @@ public sealed partial class LiveTvViewModel : ObservableObject, IOnNowHost
         _clock = clock;
         _timeZone = timeZone;
         _choices = choices;
+        _last = last;
+        _opener = opener;
         _images = images;
         _navigation = navigation;
         _time = time;
         _logger = logger;
+        Continue = new ContinueChannelViewModel(this, last, time, logger);
+        Continue.PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName == nameof(ContinueChannelViewModel.Card))
+            {
+                ShowContinue();
+            }
+        };
     }
 
     [ObservableProperty]
@@ -96,6 +112,13 @@ public sealed partial class LiveTvViewModel : ObservableObject, IOnNowHost
     [ObservableProperty]
     public partial string ZoneLabel { get; private set; } = "";
 
+    /// <summary>The channel this PC watched last, above the lineup.</summary>
+    public ContinueChannelViewModel Continue { get; }
+
+    /// <summary>There is a channel to go back to, and the page is not looking for another.</summary>
+    [ObservableProperty]
+    public partial bool ShowsContinue { get; private set; }
+
     /// <summary>The details of a program, beside the page; null while they are closed.</summary>
     [ObservableProperty]
     public partial ProgramDetailsViewModel? Details { get; private set; }
@@ -124,6 +147,7 @@ public sealed partial class LiveTvViewModel : ObservableObject, IOnNowHost
         _changes.Changed += OnChanged;
         _feature.PropertyChanged += OnFeatureChanged;
         _timeZone.PropertyChanged += OnZoneChanged;
+        _last.Changed += OnLastChannelChanged;
         _ticking = new CancellationTokenSource();
         ShowClock();
         if (_shownFor == Key() && _feature.IsAvailable && State is LibraryLoadState.Ready or LibraryLoadState.Empty)
@@ -134,6 +158,9 @@ public sealed partial class LiveTvViewModel : ObservableObject, IOnNowHost
                 list.Tick();
             }
             Details?.Start();
+            // It may have been another channel that was watched meanwhile.
+            Continue.Tick();
+            Continue.Start();
             Loading = ReadLineupAsync(_run.Token);
         }
         else
@@ -150,9 +177,11 @@ public sealed partial class LiveTvViewModel : ObservableObject, IOnNowHost
         _changes.Changed -= OnChanged;
         _feature.PropertyChanged -= OnFeatureChanged;
         _timeZone.PropertyChanged -= OnZoneChanged;
+        _last.Changed -= OnLastChannelChanged;
         _ticking?.Cancel();
         _ticking = null;
         Details?.Stop();
+        Continue.Stop();
         foreach (var list in Lists())
         {
             list.SetActive(false);
@@ -178,6 +207,9 @@ public sealed partial class LiveTvViewModel : ObservableObject, IOnNowHost
         details.Start();
     }
 
+    // The details do not wait on the page for the viewer's return; closed first, the focus is back on their card when it is noted.
+    Task IOnNowHost.WatchAsync(string channelId) => _opener.OpenAsync(channelId, CloseDetails);
+
     async Task<TvOnNowPage> IOnNowHost.ReadAsync(TvFilter filter, int offset, int limit, CancellationToken cancellationToken)
     {
         var (asked, saved) = (_lineupStamp, _starsSaved);
@@ -186,11 +218,11 @@ public sealed partial class LiveTvViewModel : ObservableObject, IOnNowHost
         return Noted(await WatchedAsync(_api.ListOnNowAsync(server.BaseUri, filter, offset, limit, images, cancellationToken)), server, asked, saved);
     }
 
-    async Task<TvOnNowPage> IOnNowHost.ReadChannelAsync(string channelId, CancellationToken cancellationToken)
+    async Task<TvOnNowPage> IOnNowHost.ReadChannelAsync(string channelId, bool isWide, CancellationToken cancellationToken)
     {
         var (asked, saved) = (_lineupStamp, _starsSaved);
         var server = _server!;
-        var images = await _images.GetAsync(server, CardSizes, cancellationToken);
+        var images = await _images.GetAsync(server, isWide ? WideSizes : CardSizes, cancellationToken);
         return Noted(await WatchedAsync(_api.GetChannelOnNowAsync(server.BaseUri, channelId, images, cancellationToken)), server, asked, saved);
     }
 
@@ -214,10 +246,12 @@ public sealed partial class LiveTvViewModel : ObservableObject, IOnNowHost
         CloseDetails();
         CloseLists();
         ForgetLineup();
+        Continue.Stop();
         Message = "";
         if (_session is not { State: SessionState.Ready, ActiveServer: { } server, ProfileId: not null })
         {
             _shownFor = null;
+            Continue.Forget();
             State = LibraryLoadState.Idle;
             return;
         }
@@ -225,6 +259,7 @@ public sealed partial class LiveTvViewModel : ObservableObject, IOnNowHost
         if (_shownFor != Key())
         {
             _shownFor = Key();
+            Continue.Forget();
             // What the last profile was told, and could undo, was its own.
             ShowNotice("");
             RestoreChoices();
@@ -249,6 +284,10 @@ public sealed partial class LiveTvViewModel : ObservableObject, IOnNowHost
         }
         OnPropertyChanged(nameof(ShowsControls));
         _ = _timeZone.RefreshAsync(token);
+        if (_ticking is not null)
+        {
+            Continue.Start();
+        }
         // With a filter, or a layout the profile picked, the channels need not wait for what the header counts.
         Arrange();
         await ReadLineupAsync(token);
@@ -282,6 +321,7 @@ public sealed partial class LiveTvViewModel : ObservableObject, IOnNowHost
         {
             CloseDetails();
             CloseLists();
+            Continue.Stop();
             State = LibraryLoadState.Unavailable;
         }
     }
@@ -299,6 +339,7 @@ public sealed partial class LiveTvViewModel : ObservableObject, IOnNowHost
                 list.Invalidate();
             }
             Details?.Refresh();
+            Continue.Refresh();
         }
         if (string.IsNullOrEmpty(change.LineupRevision))
         {
@@ -318,6 +359,9 @@ public sealed partial class LiveTvViewModel : ObservableObject, IOnNowHost
             Tick();
         }
     }
+
+    // The player lies over the page, which stays: it shows the new channel when the viewer comes back.
+    private void OnLastChannelChanged(object? sender, EventArgs e) => Continue.Refresh();
 
     private async Task TickAsync(CancellationToken token)
     {
@@ -343,7 +387,13 @@ public sealed partial class LiveTvViewModel : ObservableObject, IOnNowHost
             list.Tick();
         }
         Details?.Tick();
+        Continue.Tick();
     }
+
+    partial void OnStateChanged(LibraryLoadState value) => ShowContinue();
+
+    // The web shows it with the lists, not while it searches them (OnNowView.tsx).
+    private void ShowContinue() => ShowsContinue = Continue.Card is not null && !IsSearching && State is LibraryLoadState.Ready or LibraryLoadState.Empty;
 
     private void ShowClock()
     {

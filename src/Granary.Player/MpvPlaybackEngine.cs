@@ -166,6 +166,11 @@ public sealed partial class MpvPlaybackEngine : IPlaybackEngine, ICompositionVid
         {
             yield return "sid=" + (subtitle > 0 ? subtitle.ToString(CultureInfo.InvariantCulture) : "no");
         }
+        if (source.LiveSegmentsFromEnd is { } fromEnd)
+        {
+            // FFmpeg's HLS reader: it starts three segments before the end, and heeds the playlist's own start only when told.
+            yield return "demuxer-lavf-o=" + (fromEnd > 0 ? "live_start_index=-" + fromEnd.ToString(CultureInfo.InvariantCulture) : "prefer_x_start=1");
+        }
     }
 
     /// <summary>

@@ -94,6 +94,9 @@ public sealed partial class LiveTvViewModel
     // What the lists are asked for, without the search's words.
     private bool IsNarrowed => !ShowsAll || _searched.Length > 0;
 
+    // The viewer looks for something among all channels, by its words or its type.
+    private bool IsSearching => Kind is not null || !string.IsNullOrWhiteSpace(Search);
+
     /// <summary>The wait for a pause in typing, for tests.</summary>
     internal Task SearchPause { get; private set; } = Task.CompletedTask;
 
@@ -213,8 +216,11 @@ public sealed partial class LiveTvViewModel
         }
     }
 
+    partial void OnKindChanged(string? value) => ShowContinue();
+
     partial void OnSearchChanged(string value)
     {
+        ShowContinue();
         if (_restoring)
         {
             return;

@@ -166,7 +166,8 @@ public sealed partial class PlayerViewModel
         ShowSkipPrompt();
     }
 
-    private bool FollowsMarkers => _playback is not null && CanSeek && Phase == PlayerPhase.Playing;
+    // Not on a channel: it plays its programs whole.
+    private bool FollowsMarkers => _playback is not null && !IsChannel && CanSeek && Phase == PlayerPhase.Playing;
 
     // The texts first: whoever sees the pill appear reads them. The card and the screen of the next episode take its place,
     // and a room's guest, who cannot seek, has none. While playback cannot go on (a reconnect, a new plan, the end) none

@@ -12,6 +12,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:controls="using:Granary.App.Controls"
     xmlns:player="using:Granary.Core.ViewModels.Player"
+    xmlns:live="using:Granary.App.Controls.LiveTv"
     xmlns:issues="using:Granary.Core.ViewModels.Issues"
     xmlns:wp="using:Granary.Core.ViewModels.WatchParty"
     xmlns:t="using:Granary.Core.Texts"
@@ -40,13 +41,13 @@
         -->
         <Grid HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False"
               AutomationProperties.Name="{x:Bind SpinnerName(ViewModel.Phase, ViewModel.IsChangingPlan), Mode=OneWay}"
-              Visibility="{x:Bind SpinnerVisibility(ViewModel.Phase, ViewModel.IsWaiting, IsDocked), Mode=OneWay}">
+              Visibility="{x:Bind SpinnerVisibility(ViewModel.Phase, ViewModel.IsWaiting, IsDocked, ViewModel.IsCovered), Mode=OneWay}">
             <controls:HudRing Width="36" Height="36" Visibility="{x:Bind ShowsLoadingRing(ViewModel.Phase), Mode=OneWay}"
-                              IsActive="{x:Bind ShowsSpinner(ViewModel.Phase, ViewModel.IsWaiting, IsDocked), Mode=OneWay}" />
+                              IsActive="{x:Bind ShowsSpinner(ViewModel.Phase, ViewModel.IsWaiting, IsDocked, ViewModel.IsCovered), Mode=OneWay}" />
             <Grid Visibility="{x:Bind ShowsBufferingRing(ViewModel.Phase), Mode=OneWay}">
                 <Ellipse Width="56" Height="56" Fill="#8C000000" />
                 <controls:HudRing Width="56" Height="56" Thickness="4"
-                                  IsActive="{x:Bind ShowsSpinner(ViewModel.Phase, ViewModel.IsWaiting, IsDocked), Mode=OneWay}" />
+                                  IsActive="{x:Bind ShowsSpinner(ViewModel.Phase, ViewModel.IsWaiting, IsDocked, ViewModel.IsCovered), Mode=OneWay}" />
             </Grid>
         </Grid>
 
@@ -68,9 +69,14 @@
             </Border>
         </Grid>
 
+        <!-- A Live TV channel without a picture: while it is tuned, and when it cannot play (PlayerPage.Channel.cs). -->
+        <live:ChannelCoverView x:Name="ChannelCover" Watch="{x:Bind ViewModel.Channel, Mode=OneWay}" IsTight="{x:Bind Hud.IsTight, Mode=OneWay}"
+                               Visibility="{x:Bind ShowsInWindow(ViewModel.IsCovered, IsDocked), Mode=OneWay}" />
+
         <!--
             Top left: Minimize (the web's chevron) and Exit beside it. They start below the title bar's 32 px strip, where the
             caption buttons float in a window and Exit full screen sits in full screen. The dark behind them takes no clicks.
+            A channel has no bar to become, as on the web; its own buttons are at the right.
         -->
         <Grid x:Name="TopChrome" VerticalAlignment="Top" Visibility="{x:Bind ShowsTopChrome(ViewModel.IsNextUpScreenShown, IsCompact), Mode=OneWay}">
             <Grid.OpacityTransition>
@@ -79,19 +85,23 @@
             <Border x:Name="TopScrim" Height="128" VerticalAlignment="Top" Background="{StaticResource SiloHudTopScrimBrush}" IsHitTestVisible="False" />
             <StackPanel x:Name="TopBar" Orientation="Horizontal" Spacing="8" Padding="{x:Bind TopBarPadding(Hud.IsTight), Mode=OneWay}"
                         HorizontalAlignment="Left" VerticalAlignment="Top">
-                <Button x:Name="MinimizeButton" Style="{StaticResource SiloHudGlassButtonStyle}" Click="OnMinimizeClick"
+                <Button x:Name="MinimizeButton" Style="{StaticResource SiloHudGlassButtonStyle}" Click="OnMinimizeClick" Visibility="{x:Bind Not(ViewModel.IsChannel), Mode=OneWay}"
                         AutomationProperties.Name="{x:Bind t:AppText.Get('web.player.minimize')}" ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.player.minimize')}">
                     <controls:HudIcon Shape="ChevronDown" Size="20" />
                 </Button>
-                <Button x:Name="ExitButton" Style="{StaticResource SiloHudGlassButtonStyle}" Padding="14,0,18,0"
+                <Button x:Name="ExitButton" Style="{StaticResource SiloHudGlassButtonStyle}" Padding="{x:Bind ExitPadding(Hud.IsNarrow, ViewModel.IsChannel), Mode=OneWay}"
                         Command="{x:Bind ViewModel.CloseCommand}" AutomationProperties.Name="{x:Bind t:AppText.Get('web.player.exit')}"
                         AutomationProperties.AcceleratorKey="Escape" ToolTipService.ToolTip="{x:Bind t:AppText.Get('granary.player.exitTooltip')}">
                     <StackPanel Orientation="Horizontal" Spacing="8">
                         <controls:HudIcon Shape="Close" Size="20" />
-                        <TextBlock Text="{x:Bind t:AppText.Get('web.player.exit')}" VerticalAlignment="Center" />
+                        <TextBlock Text="{x:Bind t:AppText.Get('web.player.exit')}" VerticalAlignment="Center"
+                                   Visibility="{x:Bind ShowsExitWord(Hud.IsNarrow, ViewModel.IsChannel), Mode=OneWay}" />
                     </StackPanel>
                 </Button>
             </StackPanel>
+            <live:ChannelBar x:Name="ChannelBar" Watch="{x:Bind ViewModel.Channel, Mode=OneWay}" IsCovered="{x:Bind ViewModel.IsCovered, Mode=OneWay}"
+                             IsTight="{x:Bind Hud.IsTight, Mode=OneWay}" Margin="{x:Bind ChannelBarMargin(Hud.IsTight), Mode=OneWay}"
+                             HorizontalAlignment="Right" VerticalAlignment="Top" Visibility="{x:Bind ViewModel.IsChannel, Mode=OneWay}" />
         </Grid>
 
         <!--
@@ -99,7 +109,7 @@
             buttons at the right (PlayerDockRow, PlayerRail). It changes shape with the player's width (Hud, PlayerPage.Hud.cs).
             Only the dock takes clicks, not the dark above it, so a click there still plays and pauses.
         -->
-        <Grid x:Name="BottomChrome" Visibility="{x:Bind ShowsTransport(ViewModel.Phase, ViewModel.IsNextUpScreenShown, IsCompact), Mode=OneWay}">
+        <Grid x:Name="BottomChrome" Visibility="{x:Bind ShowsDock(ViewModel.Phase, ViewModel.IsNextUpScreenShown, IsCompact, ViewModel.IsCovered), Mode=OneWay}">
             <Grid.OpacityTransition>
                 <ScalarTransition Duration="0:0:0.3" />
             </Grid.OpacityTransition>
@@ -110,10 +120,39 @@
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto" />
                     <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
 
-                <!-- In the compact layout the time that has played and the time left stand beside the bar. -->
-                <Grid ColumnSpacing="{x:Bind TimesGap(Hud.IsCompact, Hud.IsTight), Mode=OneWay}">
+                <!-- On a channel the web's ChannelHud above the bar takes the title's place. -->
+                <live:ChannelHeader Watch="{x:Bind ViewModel.Channel, Mode=OneWay}" IsTight="{x:Bind Hud.IsTight, Mode=OneWay}" Margin="4,0,4,8"
+                                    Visibility="{x:Bind ViewModel.IsChannel, Mode=OneWay}" />
+
+                <!--
+                    A live channel's timeline, how far behind live the picture is, and the way back (the web's LiveControls.tsx).
+                    The time keeps its place at live too, so the bar is one length throughout.
+                -->
+                <Grid Grid.Row="1" Margin="0,8,0,0" ColumnSpacing="8" Visibility="{x:Bind ViewModel.IsLiveChannel, Mode=OneWay}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <live:LiveTimelineBar x:Name="LiveTimeline" Timeline="{x:Bind ViewModel.Channel.Timeline, Mode=OneWay}"
+                                          BehindRequested="OnBehindRequested" SkipRequested="OnLiveSkipRequested" />
+                    <TextBlock Grid.Column="1" Style="{StaticResource SiloHudTimeTextStyle}" TextAlignment="Right" AutomationProperties.AccessibilityView="Raw"
+                               Text="{x:Bind ViewModel.Channel.Behind, Mode=OneWay}"
+                               Visibility="{x:Bind ShowsBehind(ViewModel.Channel.Timeline, Hud.IsTight), Mode=OneWay}"
+                               Opacity="{x:Bind BehindOpacity(ViewModel.Channel.Timeline), Mode=OneWay}" />
+                    <live:LiveButton Grid.Column="2" IsAtLive="{x:Bind ViewModel.Channel.IsAtLive, Mode=OneWay}" IsTight="{x:Bind Hud.IsTight, Mode=OneWay}"
+                                     GoLiveRequested="OnGoLiveRequested" />
+                </Grid>
+
+                <!--
+                    In the compact layout the time that has played and the time left stand beside the bar; a channel's program
+                    has the way to live there instead of the time left.
+                -->
+                <Grid Grid.Row="1" ColumnSpacing="{x:Bind TimesGap(Hud.IsCompact, Hud.IsTight, ViewModel.IsChannel), Mode=OneWay}"
+                      Visibility="{x:Bind Not(ViewModel.IsLiveChannel), Mode=OneWay}">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto" />
                         <ColumnDefinition Width="*" />
@@ -125,6 +164,7 @@
                     <controls:SeekBar x:Name="SeekBar" Grid.Column="1" AutomationProperties.Name="{x:Bind t:AppText.Get('web.player.seekBar.label')}"
                                       Position="{x:Bind ViewModel.PositionSeconds, Mode=OneWay}"
                                       Duration="{x:Bind ViewModel.DurationSeconds, Mode=OneWay}"
+                                      LiveEdge="{x:Bind ViewModel.SeekLimitSeconds, Mode=OneWay}"
                                       Buffered="{x:Bind ViewModel.Buffered, Mode=OneWay}"
                                       Markers="{x:Bind ViewModel.SeekBarMarkers, Mode=OneWay}"
                                       EditKind="{x:Bind EditKindOf(ViewModel.MarkerEditor.IsEditing, ViewModel.MarkerEditor.ActiveKind), Mode=OneWay}"
@@ -134,21 +174,23 @@
                                       Trickplay="{x:Bind ViewModel.Trickplay, Mode=OneWay}"
                                       IsEnabled="{x:Bind ViewModel.CanSeek, Mode=OneWay}"
                                       DragStarted="OnSeekDragStarted" StepRequested="OnStepRequested" SeekRequested="OnSeekRequested" />
-                    <TextBlock Grid.Column="2" Style="{StaticResource SiloHudTimeTextStyle}" Visibility="{x:Bind Hud.IsCompact, Mode=OneWay}"
+                    <live:LiveButton Grid.Column="2" IsAtLive="{x:Bind ViewModel.Channel.IsAtLive, Mode=OneWay}" IsTight="{x:Bind Hud.IsTight, Mode=OneWay}"
+                                     GoLiveRequested="OnGoLiveRequested" Visibility="{x:Bind ViewModel.IsChannel, Mode=OneWay}" />
+                    <TextBlock Grid.Column="2" Style="{StaticResource SiloHudTimeTextStyle}" Visibility="{x:Bind ShowsRemaining(Hud.IsCompact, ViewModel.IsChannel), Mode=OneWay}"
                                Text="{x:Bind RemainingText(ViewModel.PositionSeconds, ViewModel.DurationSeconds), Mode=OneWay}"
                                AutomationProperties.Name="{x:Bind RemainingName(ViewModel.PositionSeconds, ViewModel.DurationSeconds), Mode=OneWay}" />
                 </Grid>
 
-                <controls:PlayerDockRow x:Name="DockRow" Grid.Row="1" Margin="{x:Bind DockRowMargin(Hud.IsCompact), Mode=OneWay}" Hud="{x:Bind Hud, Mode=OneWay}">
+                <controls:PlayerDockRow x:Name="DockRow" Grid.Row="2" Margin="{x:Bind DockRowMargin(Hud.IsCompact, Hud.IsLive), Mode=OneWay}" Hud="{x:Bind Hud, Mode=OneWay}">
                     <!--
                         The title, under it "S1 · E1 — Episode · Chapter", and under that "31:55 / 48:41 · Ends 22:41". A narrow
                         line cuts the chapter first, then the episode (PlayerMetaRow); hovering shows it whole. Clicking the times
                         switches their end between duration and time left, Granary's own, which this PC keeps; a narrow line leaves
                         the end clock out, never the times. The compact layout has its times beside the seek bar and puts the end
-                        clock behind the chapter.
+                        clock behind the chapter. On a channel only the times stand here, and on a live one nothing.
                     -->
-                    <StackPanel Spacing="4">
-                        <TextBlock Text="{x:Bind ViewModel.Title, Mode=OneWay}" Style="{StaticResource SiloHudTitleTextStyle}"
+                    <StackPanel Spacing="4" Visibility="{x:Bind Not(Hud.IsLive), Mode=OneWay}">
+                        <TextBlock Text="{x:Bind ViewModel.Title, Mode=OneWay}" Style="{StaticResource SiloHudTitleTextStyle}" Visibility="{x:Bind Not(ViewModel.IsChannel), Mode=OneWay}"
                                    FontSize="{x:Bind TitleSize(Hud.IsCompact), Mode=OneWay}" />
                         <controls:PlayerMetaRow HorizontalAlignment="Left"
                                                 Visibility="{x:Bind ShowsMetaLine(ViewModel.Subtitle, ViewModel.CurrentChapterTitle, ViewModel.EndsAtText, Hud.IsCompact), Mode=OneWay}"
@@ -191,7 +233,7 @@
                         Previous and next episode either side of the skips, as on the web: both slots stay while one has an
                         episode, so Play keeps the middle.
                     -->
-                    <StackPanel x:Name="Transport" Orientation="Horizontal" Spacing="{x:Bind TransportGap(Hud.IsCompact, Hud.IsTight), Mode=OneWay}">
+                    <StackPanel x:Name="Transport" Orientation="Horizontal" Spacing="{x:Bind TransportGap(Hud.IsCompact, Hud.IsTight, Hud.IsLive), Mode=OneWay}">
                         <Grid Width="48" Visibility="{x:Bind ViewModel.ShowsEpisodeSlots, Mode=OneWay}">
                             <Button x:Name="PreviousEpisodeButton" Style="{StaticResource SiloHudTransportButtonStyle}"
                                     Command="{x:Bind ViewModel.PlayPreviousEpisodeCommand}" Visibility="{x:Bind ViewModel.HasPreviousEpisode, Mode=OneWay}"
@@ -201,8 +243,8 @@
                         </Grid>
                         <!-- A curved arrow with the seconds inside it. -->
                         <Button x:Name="SkipBackButton" Style="{StaticResource SiloHudTransportButtonStyle}" VerticalAlignment="Center" Command="{x:Bind ViewModel.SkipBackCommand}"
-                                IsEnabled="{x:Bind ViewModel.CanSeek, Mode=OneWay}" AutomationProperties.AcceleratorKey="Left">
-                            <Grid>
+                                IsEnabled="{x:Bind CanSkip(ViewModel.CanSeek, ViewModel.IsLiveChannel), Mode=OneWay}" AutomationProperties.AcceleratorKey="Left">
+                            <Grid x:Name="SkipBackFace">
                                 <controls:HudIcon Shape="SkipLoopBack" Size="28" />
                                 <TextBlock x:Name="SkipBackText" Margin="0,1,0,0" HorizontalAlignment="Center" VerticalAlignment="Center"
                                            FontFamily="{StaticResource SiloFontBold}" FontWeight="Bold" FontSize="9" Typography.NumeralAlignment="Tabular" />
@@ -211,12 +253,12 @@
                         <Button x:Name="PlayPauseButton" Style="{StaticResource SiloHudPlayButtonStyle}" Command="{x:Bind ViewModel.TogglePauseCommand}"
                                 AutomationProperties.Name="{x:Bind PlayPauseName(ViewModel.IsPaused), Mode=OneWay}" AutomationProperties.AcceleratorKey="Space"
                                 ToolTipService.ToolTip="{x:Bind PlayPauseToolTip(ViewModel.IsPaused), Mode=OneWay}">
-                            <controls:HudIcon Shape="{x:Bind PlayPauseIcon(ViewModel.IsPaused), Mode=OneWay}" Size="26"
-                                      Margin="{x:Bind PlayPauseIconMargin(ViewModel.IsPaused), Mode=OneWay}" />
+                            <controls:HudIcon Shape="{x:Bind PlayPauseIcon(ViewModel.IsPaused), Mode=OneWay}" Size="{x:Bind PlayPauseSize(Hud.IsLive), Mode=OneWay}"
+                                      Margin="{x:Bind PlayPauseIconMargin(ViewModel.IsPaused, Hud.IsLive), Mode=OneWay}" />
                         </Button>
                         <Button x:Name="SkipForwardButton" Style="{StaticResource SiloHudTransportButtonStyle}" VerticalAlignment="Center" Command="{x:Bind ViewModel.SkipForwardCommand}"
-                                IsEnabled="{x:Bind ViewModel.CanSeek, Mode=OneWay}" AutomationProperties.AcceleratorKey="Right">
-                            <Grid>
+                                IsEnabled="{x:Bind CanSkip(ViewModel.CanSeek, ViewModel.IsLiveChannel), Mode=OneWay}" AutomationProperties.AcceleratorKey="Right">
+                            <Grid x:Name="SkipForwardFace">
                                 <controls:HudIcon Shape="SkipLoopForward" Size="28" />
                                 <TextBlock x:Name="SkipForwardText" Margin="0,1,0,0" HorizontalAlignment="Center" VerticalAlignment="Center"
                                            FontFamily="{StaticResource SiloFontBold}" FontWeight="Bold" FontSize="9" Typography.NumeralAlignment="Tabular" />
@@ -372,12 +414,16 @@
                                 </Button.Flyout>
                             </Button>
                         </Grid>
-                        <!-- Subtitles: there for every server title, as its menu also adds them. Struck through while none shows. -->
+                        <!--
+                            Subtitles: there for every server title, as its menu also adds them. Struck through while none shows. On a
+                            live channel once its stream has captions: a menu of its tracks alone, or with one track a switch.
+                        -->
                         <Button x:Name="SubtitleButton" controls:PlayerRail.Section="1" Style="{StaticResource SiloHudIconButtonStyle}"
                                 Padding="{x:Bind LabelledPadding(Hud.ShowsRailLabels), Mode=OneWay}"
                                 Visibility="{x:Bind ShowsButton(ViewModel.HasSubtitleMenu, ViewModel.Bar.Subtitles), Mode=OneWay}"
-                                AutomationProperties.Name="{x:Bind SubtitleName(ViewModel.SubtitleLabel), Mode=OneWay}"
-                                AutomationProperties.AcceleratorKey="C" ToolTipService.ToolTip="{x:Bind t:AppText.Get('granary.player.subtitlesTooltip')}">
+                                Click="OnSubtitleButtonClick"
+                                AutomationProperties.Name="{x:Bind SubtitleName(ViewModel.SubtitleLabel, ViewModel.IsCaptionSwitch, ViewModel.IsSubtitleOn), Mode=OneWay}"
+                                AutomationProperties.AcceleratorKey="C" ToolTipService.ToolTip="{x:Bind SubtitleTip(ViewModel.IsCaptionSwitch, ViewModel.IsSubtitleOn), Mode=OneWay}">
                             <StackPanel Orientation="Horizontal" Spacing="6">
                                 <controls:HudIcon Shape="{x:Bind SubtitleIcon(ViewModel.IsSubtitleOn), Mode=OneWay}" Size="22" />
                                 <TextBlock Text="{x:Bind ViewModel.SubtitleLabel, Mode=OneWay}" Style="{StaticResource SiloHudRailLabelStyle}"
@@ -387,7 +433,7 @@
                                 <Flyout x:Name="SubtitleMenu" Placement="TopEdgeAlignedRight" FlyoutPresenterStyle="{StaticResource SiloHudSubtitleMenuStyle}"
                                         Opened="OnSubtitleMenuOpened">
                                     <StackPanel XYFocusKeyboardNavigation="Enabled">
-                                        <TextBlock Text="{x:Bind t:AppText.Get('web.subtitles.menu.heading')}" Style="{StaticResource SiloHudMenuHeaderTextStyle}" />
+                                        <TextBlock Text="{x:Bind SubtitleHeading(ViewModel.IsLiveChannel), Mode=OneWay}" Style="{StaticResource SiloHudMenuHeaderTextStyle}" />
                                         <!-- The tracks scroll by themselves, so the delay and the tools stay in sight. -->
                                         <ScrollViewer MaxHeight="248" HorizontalScrollMode="Disabled" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
                                             <ItemsControl x:Name="SubtitleRows" ItemsSource="{x:Bind ViewModel.SubtitleTracks, Mode=OneWay}" IsTabStop="False">
@@ -425,114 +471,117 @@
                                                 </ItemsControl.ItemTemplate>
                                             </ItemsControl>
                                         </ScrollViewer>
-                                        <Border Style="{StaticResource SiloHudMenuDividerStyle}" />
-                                        <!-- Silo's web: Delay, then earlier, the value, later, and Reset; steps of 100 ms up to 10 s. -->
-                                        <Grid Padding="16,4" ColumnSpacing="12">
-                                            <Grid.ColumnDefinitions>
-                                                <ColumnDefinition Width="*" />
-                                                <ColumnDefinition Width="Auto" />
-                                            </Grid.ColumnDefinitions>
-                                            <TextBlock Text="{x:Bind t:AppText.Get('web.subtitles.menu.delay')}" Style="{StaticResource SiloHudMenuLabelTextStyle}"
-                                                       AutomationProperties.AccessibilityView="Raw" />
-                                            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6">
-                                                <Button Style="{StaticResource SiloHudMiniButtonStyle}" Click="OnSubtitleEarlierClick"
-                                                        IsEnabled="{x:Bind ViewModel.CanDelayEarlier, Mode=OneWay}" AutomationProperties.Name="{x:Bind SubtitleEarlierName}">
-                                                    <controls:HudIcon Shape="Minus" Size="16" />
-                                                </Button>
-                                                <TextBlock MinWidth="68" Text="{x:Bind ViewModel.SubtitleDelayText, Mode=OneWay}" Style="{StaticResource SiloHudMenuLabelTextStyle}"
-                                                           FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" TextAlignment="Center" Typography.NumeralAlignment="Tabular"
-                                                           AutomationProperties.LiveSetting="Polite" AutomationProperties.Name="{x:Bind controls:PlayerMenus.DelayName(ViewModel.SubtitleDelayText), Mode=OneWay}" />
-                                                <Button Style="{StaticResource SiloHudMiniButtonStyle}" Click="OnSubtitleLaterClick"
-                                                        IsEnabled="{x:Bind ViewModel.CanDelayLater, Mode=OneWay}" AutomationProperties.Name="{x:Bind SubtitleLaterName}">
-                                                    <controls:HudIcon Shape="Plus" Size="16" />
-                                                </Button>
-                                                <Button Style="{StaticResource SiloHudMiniButtonStyle}" Click="OnSubtitleDelayResetClick"
-                                                        IsEnabled="{x:Bind ViewModel.CanResetSubtitleDelay, Mode=OneWay}" AutomationProperties.Name="{x:Bind t:AppText.Get('web.subtitles.menu.resetDelayLabel')}">
-                                                    <TextBlock Text="{x:Bind t:AppText.Get('web.subtitles.menu.resetDelay')}" />
-                                                </Button>
-                                            </StackPanel>
-                                        </Grid>
-                                        <!--
-                                            Silo's web: Timing for the subtitle that shows, stored or a file next to the media: Sync to audio and
-                                            Reset timing, a running sync's progress, and the last result; a refusal says why instead.
-                                        -->
-                                        <StackPanel Padding="16,6" Spacing="4" Visibility="{x:Bind ViewModel.SubtitleTiming.IsVisible, Mode=OneWay}">
-                                            <Grid ColumnSpacing="12">
+                                        <!-- A live channel's captions have only their tracks. -->
+                                        <StackPanel Visibility="{x:Bind Not(ViewModel.IsLiveChannel), Mode=OneWay}">
+                                            <Border Style="{StaticResource SiloHudMenuDividerStyle}" />
+                                            <!-- Silo's web: Delay, then earlier, the value, later, and Reset; steps of 100 ms up to 10 s. -->
+                                            <Grid Padding="16,4" ColumnSpacing="12">
                                                 <Grid.ColumnDefinitions>
                                                     <ColumnDefinition Width="*" />
                                                     <ColumnDefinition Width="Auto" />
                                                 </Grid.ColumnDefinitions>
-                                                <TextBlock Text="{x:Bind t:AppText.Get('web.subtitles.menu.timing')}" Style="{StaticResource SiloHudMenuLabelTextStyle}"
+                                                <TextBlock Text="{x:Bind t:AppText.Get('web.subtitles.menu.delay')}" Style="{StaticResource SiloHudMenuLabelTextStyle}"
                                                            AutomationProperties.AccessibilityView="Raw" />
-                                                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="4" Visibility="{x:Bind ViewModel.SubtitleTiming.ShowsActions, Mode=OneWay}">
-                                                    <Button Style="{StaticResource SiloHudMiniButtonStyle}" Command="{x:Bind ViewModel.SyncSubtitleToAudioCommand}"
-                                                            IsEnabled="{x:Bind ViewModel.SubtitleTiming.AreActionsEnabled, Mode=OneWay}"
-                                                            Visibility="{x:Bind ViewModel.SubtitleTiming.ShowsSync, Mode=OneWay}"
-                                                            AutomationProperties.Name="{x:Bind ViewModel.SubtitleTiming.SyncLabel, Mode=OneWay}">
-                                                        <TextBlock Text="{x:Bind ViewModel.SubtitleTiming.SyncLabel, Mode=OneWay}" />
+                                                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6">
+                                                    <Button Style="{StaticResource SiloHudMiniButtonStyle}" Click="OnSubtitleEarlierClick"
+                                                            IsEnabled="{x:Bind ViewModel.CanDelayEarlier, Mode=OneWay}" AutomationProperties.Name="{x:Bind SubtitleEarlierName}">
+                                                        <controls:HudIcon Shape="Minus" Size="16" />
                                                     </Button>
-                                                    <Button Style="{StaticResource SiloHudMiniButtonStyle}" Command="{x:Bind ViewModel.ResetSubtitleTimingCommand}"
-                                                            IsEnabled="{x:Bind ViewModel.SubtitleTiming.AreActionsEnabled, Mode=OneWay}"
-                                                            Visibility="{x:Bind ViewModel.SubtitleTiming.ShowsReset, Mode=OneWay}"
-                                                            AutomationProperties.Name="{x:Bind t:AppText.Get('web.subtitles.menu.resetTiming')}">
-                                                        <TextBlock Text="{x:Bind t:AppText.Get('web.subtitles.menu.resetTiming')}" />
+                                                    <TextBlock MinWidth="68" Text="{x:Bind ViewModel.SubtitleDelayText, Mode=OneWay}" Style="{StaticResource SiloHudMenuLabelTextStyle}"
+                                                               FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" TextAlignment="Center" Typography.NumeralAlignment="Tabular"
+                                                               AutomationProperties.LiveSetting="Polite" AutomationProperties.Name="{x:Bind controls:PlayerMenus.DelayName(ViewModel.SubtitleDelayText), Mode=OneWay}" />
+                                                    <Button Style="{StaticResource SiloHudMiniButtonStyle}" Click="OnSubtitleLaterClick"
+                                                            IsEnabled="{x:Bind ViewModel.CanDelayLater, Mode=OneWay}" AutomationProperties.Name="{x:Bind SubtitleLaterName}">
+                                                        <controls:HudIcon Shape="Plus" Size="16" />
+                                                    </Button>
+                                                    <Button Style="{StaticResource SiloHudMiniButtonStyle}" Click="OnSubtitleDelayResetClick"
+                                                            IsEnabled="{x:Bind ViewModel.CanResetSubtitleDelay, Mode=OneWay}" AutomationProperties.Name="{x:Bind t:AppText.Get('web.subtitles.menu.resetDelayLabel')}">
+                                                        <TextBlock Text="{x:Bind t:AppText.Get('web.subtitles.menu.resetDelay')}" />
                                                     </Button>
                                                 </StackPanel>
                                             </Grid>
-                                            <StackPanel Margin="0,4,0,0" Spacing="4" Visibility="{x:Bind ViewModel.SubtitleTiming.IsRunning, Mode=OneWay}">
-                                                <ProgressBar Height="4" MinHeight="4" CornerRadius="2" Maximum="100" Foreground="{StaticResource SiloHudLampBrush}" Background="#33FFFFFF"
-                                                             Value="{x:Bind ViewModel.SubtitleTiming.PercentValue, Mode=OneWay}"
-                                                             AutomationProperties.Name="{x:Bind t:AppText.Get('web.subtitles.sync.progressLabel')}" />
-                                                <Grid>
-                                                    <TextBlock Text="{x:Bind ViewModel.SubtitleTiming.PhaseText, Mode=OneWay}" Style="{StaticResource SiloHudMenuSecondaryTextStyle}" />
-                                                    <TextBlock Text="{x:Bind ViewModel.SubtitleTiming.PercentText, Mode=OneWay}" Style="{StaticResource SiloHudMenuSecondaryTextStyle}"
-                                                               HorizontalAlignment="Right" Typography.NumeralAlignment="Tabular" />
+                                            <!--
+                                                Silo's web: Timing for the subtitle that shows, stored or a file next to the media: Sync to audio and
+                                                Reset timing, a running sync's progress, and the last result; a refusal says why instead.
+                                            -->
+                                            <StackPanel Padding="16,6" Spacing="4" Visibility="{x:Bind ViewModel.SubtitleTiming.IsVisible, Mode=OneWay}">
+                                                <Grid ColumnSpacing="12">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*" />
+                                                        <ColumnDefinition Width="Auto" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Text="{x:Bind t:AppText.Get('web.subtitles.menu.timing')}" Style="{StaticResource SiloHudMenuLabelTextStyle}"
+                                                               AutomationProperties.AccessibilityView="Raw" />
+                                                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="4" Visibility="{x:Bind ViewModel.SubtitleTiming.ShowsActions, Mode=OneWay}">
+                                                        <Button Style="{StaticResource SiloHudMiniButtonStyle}" Command="{x:Bind ViewModel.SyncSubtitleToAudioCommand}"
+                                                                IsEnabled="{x:Bind ViewModel.SubtitleTiming.AreActionsEnabled, Mode=OneWay}"
+                                                                Visibility="{x:Bind ViewModel.SubtitleTiming.ShowsSync, Mode=OneWay}"
+                                                                AutomationProperties.Name="{x:Bind ViewModel.SubtitleTiming.SyncLabel, Mode=OneWay}">
+                                                            <TextBlock Text="{x:Bind ViewModel.SubtitleTiming.SyncLabel, Mode=OneWay}" />
+                                                        </Button>
+                                                        <Button Style="{StaticResource SiloHudMiniButtonStyle}" Command="{x:Bind ViewModel.ResetSubtitleTimingCommand}"
+                                                                IsEnabled="{x:Bind ViewModel.SubtitleTiming.AreActionsEnabled, Mode=OneWay}"
+                                                                Visibility="{x:Bind ViewModel.SubtitleTiming.ShowsReset, Mode=OneWay}"
+                                                                AutomationProperties.Name="{x:Bind t:AppText.Get('web.subtitles.menu.resetTiming')}">
+                                                            <TextBlock Text="{x:Bind t:AppText.Get('web.subtitles.menu.resetTiming')}" />
+                                                        </Button>
+                                                    </StackPanel>
                                                 </Grid>
-                                            </StackPanel>
-                                            <TextBlock Text="{x:Bind ViewModel.SubtitleTiming.ResultText, Mode=OneWay}" Style="{StaticResource SiloHudMenuSecondaryTextStyle}" TextWrapping="Wrap"
-                                                       Visibility="{x:Bind ViewModel.SubtitleTiming.ShowsResult, Mode=OneWay}" />
-                                            <TextBlock Text="{x:Bind ViewModel.SubtitleTiming.ResultText, Mode=OneWay}" Style="{StaticResource SiloHudMenuSecondaryTextStyle}" TextWrapping="Wrap"
-                                                       Foreground="#FFFDE68A" Visibility="{x:Bind ViewModel.SubtitleTiming.ShowsWarning, Mode=OneWay}" />
-                                            <TextBlock Text="{x:Bind ViewModel.SubtitleTiming.HintText, Mode=OneWay}" Style="{StaticResource SiloHudMenuSecondaryTextStyle}" TextWrapping="Wrap"
-                                                       Visibility="{x:Bind ViewModel.SubtitleTiming.HasHint, Mode=OneWay}" />
-                                            <TextBlock Text="{x:Bind t:AppText.Get('web.subtitles.menu.timingForbidden')}" Style="{StaticResource SiloHudMenuSecondaryTextStyle}" TextWrapping="Wrap"
-                                                       Visibility="{x:Bind ViewModel.SubtitleTiming.IsForbidden, Mode=OneWay}" />
-                                            <TextBlock Text="{x:Bind ViewModel.SubtitleTiming.ErrorText, Mode=OneWay}" Style="{StaticResource SiloHudMenuSecondaryTextStyle}" TextWrapping="Wrap"
-                                                       Foreground="#FFFCA5A5" Visibility="{x:Bind ViewModel.SubtitleTiming.HasError, Mode=OneWay}" AutomationProperties.LiveSetting="Assertive" />
-                                        </StackPanel>
-                                        <Border Style="{StaticResource SiloHudMenuDividerStyle}" />
-                                        <!-- The web's tools: add subtitles, translate or generate them, and the look. -->
-                                        <Button x:Name="AddSubtitlesButton" Style="{StaticResource SiloHudMenuItemStyle}" Click="OnAddSubtitlesClick"
-                                                AutomationProperties.Name="{x:Bind t:AppText.Get('web.subtitles.menu.addSubtitles')}">
-                                            <StackPanel Orientation="Horizontal" Spacing="12">
-                                                <controls:HudIcon Shape="Plus" Size="20" Foreground="{StaticResource SiloHudAshBrush}" />
-                                                <TextBlock Text="{x:Bind t:AppText.Get('web.subtitles.menu.addSubtitles')}" />
-                                            </StackPanel>
-                                        </Button>
-                                        <Button Style="{StaticResource SiloHudMenuItemStyle}" Click="OnSubtitleAiClick"
-                                                Visibility="{x:Bind SubtitleAi.IsAvailable, Mode=OneWay}"
-                                                AutomationProperties.Name="{x:Bind SubtitleAi.MenuLabel, Mode=OneWay}"
-                                                AutomationProperties.ItemStatus="{x:Bind SubtitleAi.StatusText, Mode=OneWay}">
-                                            <Grid ColumnSpacing="12">
-                                                <Grid.ColumnDefinitions>
-                                                    <ColumnDefinition Width="Auto" />
-                                                    <ColumnDefinition Width="*" />
-                                                </Grid.ColumnDefinitions>
-                                                <controls:HudIcon Shape="Languages" Size="20" Foreground="{StaticResource SiloHudAshBrush}" />
-                                                <StackPanel Grid.Column="1" Spacing="2">
-                                                    <TextBlock Text="{x:Bind SubtitleAi.MenuLabel, Mode=OneWay}" TextWrapping="Wrap" />
-                                                    <TextBlock Text="{x:Bind SubtitleAi.StatusText, Mode=OneWay}" Style="{StaticResource SiloHudMenuSecondaryTextStyle}"
-                                                               Visibility="{x:Bind Shows(SubtitleAi.StatusText), Mode=OneWay}" />
+                                                <StackPanel Margin="0,4,0,0" Spacing="4" Visibility="{x:Bind ViewModel.SubtitleTiming.IsRunning, Mode=OneWay}">
+                                                    <ProgressBar Height="4" MinHeight="4" CornerRadius="2" Maximum="100" Foreground="{StaticResource SiloHudLampBrush}" Background="#33FFFFFF"
+                                                                 Value="{x:Bind ViewModel.SubtitleTiming.PercentValue, Mode=OneWay}"
+                                                                 AutomationProperties.Name="{x:Bind t:AppText.Get('web.subtitles.sync.progressLabel')}" />
+                                                    <Grid>
+                                                        <TextBlock Text="{x:Bind ViewModel.SubtitleTiming.PhaseText, Mode=OneWay}" Style="{StaticResource SiloHudMenuSecondaryTextStyle}" />
+                                                        <TextBlock Text="{x:Bind ViewModel.SubtitleTiming.PercentText, Mode=OneWay}" Style="{StaticResource SiloHudMenuSecondaryTextStyle}"
+                                                                   HorizontalAlignment="Right" Typography.NumeralAlignment="Tabular" />
+                                                    </Grid>
                                                 </StackPanel>
-                                            </Grid>
-                                        </Button>
-                                        <Button x:Name="AppearanceButton" Style="{StaticResource SiloHudMenuItemStyle}" Click="OnAppearanceClick"
-                                                AutomationProperties.Name="{x:Bind t:AppText.Get('web.subtitles.menu.appearance')}">
-                                            <StackPanel Orientation="Horizontal" Spacing="12">
-                                                <controls:HudIcon Shape="Sliders" Size="20" Foreground="{StaticResource SiloHudAshBrush}" />
-                                                <TextBlock Text="{x:Bind t:AppText.Get('web.subtitles.menu.appearance')}" />
+                                                <TextBlock Text="{x:Bind ViewModel.SubtitleTiming.ResultText, Mode=OneWay}" Style="{StaticResource SiloHudMenuSecondaryTextStyle}" TextWrapping="Wrap"
+                                                           Visibility="{x:Bind ViewModel.SubtitleTiming.ShowsResult, Mode=OneWay}" />
+                                                <TextBlock Text="{x:Bind ViewModel.SubtitleTiming.ResultText, Mode=OneWay}" Style="{StaticResource SiloHudMenuSecondaryTextStyle}" TextWrapping="Wrap"
+                                                           Foreground="#FFFDE68A" Visibility="{x:Bind ViewModel.SubtitleTiming.ShowsWarning, Mode=OneWay}" />
+                                                <TextBlock Text="{x:Bind ViewModel.SubtitleTiming.HintText, Mode=OneWay}" Style="{StaticResource SiloHudMenuSecondaryTextStyle}" TextWrapping="Wrap"
+                                                           Visibility="{x:Bind ViewModel.SubtitleTiming.HasHint, Mode=OneWay}" />
+                                                <TextBlock Text="{x:Bind t:AppText.Get('web.subtitles.menu.timingForbidden')}" Style="{StaticResource SiloHudMenuSecondaryTextStyle}" TextWrapping="Wrap"
+                                                           Visibility="{x:Bind ViewModel.SubtitleTiming.IsForbidden, Mode=OneWay}" />
+                                                <TextBlock Text="{x:Bind ViewModel.SubtitleTiming.ErrorText, Mode=OneWay}" Style="{StaticResource SiloHudMenuSecondaryTextStyle}" TextWrapping="Wrap"
+                                                           Foreground="#FFFCA5A5" Visibility="{x:Bind ViewModel.SubtitleTiming.HasError, Mode=OneWay}" AutomationProperties.LiveSetting="Assertive" />
                                             </StackPanel>
-                                        </Button>
+                                            <Border Style="{StaticResource SiloHudMenuDividerStyle}" />
+                                            <!-- The web's tools: add subtitles, translate or generate them, and the look. -->
+                                            <Button x:Name="AddSubtitlesButton" Style="{StaticResource SiloHudMenuItemStyle}" Click="OnAddSubtitlesClick" Visibility="{x:Bind Not(ViewModel.IsChannel), Mode=OneWay}"
+                                                    AutomationProperties.Name="{x:Bind t:AppText.Get('web.subtitles.menu.addSubtitles')}">
+                                                <StackPanel Orientation="Horizontal" Spacing="12">
+                                                    <controls:HudIcon Shape="Plus" Size="20" Foreground="{StaticResource SiloHudAshBrush}" />
+                                                    <TextBlock Text="{x:Bind t:AppText.Get('web.subtitles.menu.addSubtitles')}" />
+                                                </StackPanel>
+                                            </Button>
+                                            <Button Style="{StaticResource SiloHudMenuItemStyle}" Click="OnSubtitleAiClick"
+                                                    Visibility="{x:Bind ShowsSubtitleAi(SubtitleAi.IsAvailable, ViewModel.IsChannel), Mode=OneWay}"
+                                                    AutomationProperties.Name="{x:Bind SubtitleAi.MenuLabel, Mode=OneWay}"
+                                                    AutomationProperties.ItemStatus="{x:Bind SubtitleAi.StatusText, Mode=OneWay}">
+                                                <Grid ColumnSpacing="12">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="Auto" />
+                                                        <ColumnDefinition Width="*" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <controls:HudIcon Shape="Languages" Size="20" Foreground="{StaticResource SiloHudAshBrush}" />
+                                                    <StackPanel Grid.Column="1" Spacing="2">
+                                                        <TextBlock Text="{x:Bind SubtitleAi.MenuLabel, Mode=OneWay}" TextWrapping="Wrap" />
+                                                        <TextBlock Text="{x:Bind SubtitleAi.StatusText, Mode=OneWay}" Style="{StaticResource SiloHudMenuSecondaryTextStyle}"
+                                                                   Visibility="{x:Bind Shows(SubtitleAi.StatusText), Mode=OneWay}" />
+                                                    </StackPanel>
+                                                </Grid>
+                                            </Button>
+                                            <Button x:Name="AppearanceButton" Style="{StaticResource SiloHudMenuItemStyle}" Click="OnAppearanceClick"
+                                                    AutomationProperties.Name="{x:Bind t:AppText.Get('web.subtitles.menu.appearance')}">
+                                                <StackPanel Orientation="Horizontal" Spacing="12">
+                                                    <controls:HudIcon Shape="Sliders" Size="20" Foreground="{StaticResource SiloHudAshBrush}" />
+                                                    <TextBlock Text="{x:Bind t:AppText.Get('web.subtitles.menu.appearance')}" />
+                                                </StackPanel>
+                                            </Button>
+                                        </StackPanel>
                                     </StackPanel>
                                 </Flyout>
                             </Button.Flyout>
@@ -628,9 +677,9 @@
                                 <Flyout x:Name="SettingsMenu" Placement="TopEdgeAlignedRight" FlyoutPresenterStyle="{StaticResource SiloHudFixedMenuStyle}">
                                     <StackPanel XYFocusKeyboardNavigation="Enabled">
                                         <TextBlock Text="{x:Bind t:AppText.Get('web.player.quality.playbackSettings')}" Style="{StaticResource SiloHudMenuHeaderTextStyle}" />
-                                        <!-- A Watch Party plays at the room's speed. -->
+                                        <!-- A Watch Party plays at the room's speed, and a channel at its own. -->
                                         <controls:SpeedTrack x:Name="SpeedTrack" Speed="{x:Bind ViewModel.Speed, Mode=OneWay}" SpeedPicked="OnSpeedPicked"
-                                                             AutomationProperties.Name="{x:Bind t:AppText.Get('granary.player.speedName')}" Visibility="{x:Bind Not(ViewModel.IsWatchParty), Mode=OneWay}" />
+                                                             AutomationProperties.Name="{x:Bind t:AppText.Get('granary.player.speedName')}" Visibility="{x:Bind ViewModel.CanSetSpeed, Mode=OneWay}" />
 
                                         <!--
                                             Silo's Android player (Sync): the sound earlier or later, 50 ms a step up to 5 s, and Reset, drawn as

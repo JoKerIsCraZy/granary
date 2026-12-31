@@ -22,6 +22,12 @@ internal static unsafe partial class WindowMessageHook
     /// <summary>APPCOMMAND_MEDIA_PLAY.</summary>
     public const int MediaPlay = 46;
 
+    /// <summary>APPCOMMAND_MEDIA_CHANNEL_UP.</summary>
+    public const int MediaChannelUp = 51;
+
+    /// <summary>APPCOMMAND_MEDIA_CHANNEL_DOWN.</summary>
+    public const int MediaChannelDown = 52;
+
     private const uint WmCommand = 0x0111;
     private const uint WmAppCommand = 0x0319;
     private const uint WmDpiChanged = 0x02E0;

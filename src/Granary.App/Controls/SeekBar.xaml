@@ -28,7 +28,11 @@
             <Grid x:Name="BufferedParts" />
             <Grid x:Name="PlayedParts" />
             <Grid x:Name="Regions" />
+            <!-- On a TV channel: what lies past where the channel is, out of reach (SeekBar.Edge.cs). -->
+            <Border x:Name="PastEdge" HorizontalAlignment="Right" CornerRadius="0,3,3,0" Background="#99000000" Visibility="Collapsed" />
         </Grid>
+        <Border x:Name="EdgeLine" Width="2" Height="12" CornerRadius="1" HorizontalAlignment="Left" VerticalAlignment="Center"
+                Background="{StaticResource SiloHudLampBrush}" IsHitTestVisible="False" Visibility="Collapsed" />
         <Border x:Name="RegionHighlight" Height="11" VerticalAlignment="Center" HorizontalAlignment="Left" CornerRadius="5.5"
                 BorderThickness="1" BorderBrush="#CCFFFFFF" IsHitTestVisible="False" Visibility="Collapsed" />
         <!-- While markers are edited: the draft's parts, past the track (SeekBar.Editing.cs). -->

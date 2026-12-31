@@ -745,10 +745,35 @@ A favorite turns on every card of the channel at once and turns back if the serv
 forgets the revision it held, since the write moved it, and reads the lineup once. `ProgramDetailsViewModel` walks the
 programs it read by the clock (`TvProgramTimes.PlayingAt`) and asks the server again only when that list has run out.
 
+`ContinueChannelViewModel` follows the channel watched last (`LastTvChannel`, the setting `tv.last_channel`) in the same way,
+with a read of its own, since that channel need not be in any list. The player lies over the page, which stays: the
+page hears from `LastTvChannel.Changed` that another channel was watched.
+
 In the App, `OnNowChannels` and `OnNowShelf` tell their list which cards are on screen (`OnNowList.SetShown`) and have the next
 page read as the end comes near. A channel without a color of its own takes one from its logo (`LogoPalette` in Core counts the
 pixels `LogoPalettes` decodes), as the web does. The details lie over the page as `IPageOverlay`, which the window closes
 first on every way back.
+
+### Watching a channel
+
+`ChannelOpener` is the way in: it asks a viewer in a Watch Party to leave it, then opens the player with `PlayRequest.Channel`.
+The player's `ChannelWatchViewModel` follows the channel (`Core/LiveTv/Watch`), and `PlayerViewModel` plays what it is told:
+
+- `ChannelTuner` asks the server what the channel plays, and again when that ends. One question is out at a time, and an answer
+  counts only for the channel it was asked for. It turns errors into waits, so the viewer sees one state (`ChannelTune`).
+- A **scheduled** channel answers with a file of the library and the place in it. It is an ordinary playback
+  (`PlayRequest.OnChannel`) that leaves nothing in the history. `PlayerViewModel` keeps it from running ahead of the channel (`SeekLimitSeconds`).
+- A **live** channel answers that it needs a session. `LiveSessionController` starts one, keeps it with heartbeats, hands the
+  source's one stream over when the viewer changes the channel, tries again after a source fails, and stops it when the
+  viewer leaves. The server ends a session by itself 45 seconds after it last heard of the player.
+- `LiveChannelPlayback` plays the session's HLS stream. The stream's address is itself the right to watch it: mpv gets a loopback
+  address from `MediaProxy` (`MediaRouteScope.SecretDirectory`), and `LogRedactor` takes the address out of any line. mpv
+  seeks a live stream only in what it has cached, so `LiveTimeline` joins that to what the server still keeps, and going
+  further back loads the stream again at that place.
+- `ChannelLineup` reads the channels around the one that plays, for channel up and down, never the whole lineup.
+
+`ChannelWatchViewModel.Cover` says why there is no picture, and null once there is one. `ILiveSessionServer` stands between the
+controller and the API, so its waits and retries are tested with a clock and no server.
 
 ## Artwork
 

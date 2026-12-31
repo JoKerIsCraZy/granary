@@ -34,7 +34,7 @@ public sealed partial class OnNowCardViewModel : ObservableObject
     public partial TvArtworkLook Artwork { get; private set; }
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(DetailsLabel), nameof(Label), nameof(Position))]
+    [NotifyPropertyChangedFor(nameof(DetailsLabel), nameof(Label), nameof(Position), nameof(WatchHint), nameof(IsWaiting), nameof(ShowsPlay))]
     public partial OnNowText Text { get; private set; }
 
     [ObservableProperty]
@@ -44,6 +44,19 @@ public sealed partial class OnNowCardViewModel : ObservableObject
     /// <summary>What the star does: "Add 12 Daily News to favorites".</summary>
     public string FavoriteLabel =>
         AppText.Get(IsFavorite ? "web.tv.channel.removeFavorite" : "web.tv.channel.addFavorite", ("channel", Channel.Label));
+
+    /// <summary>"Watch 12 Daily News", and that this PC cannot play it, where that is known.</summary>
+    public string WatchLabel => AppText.Get("web.tv.channel.watch", ("channel", Channel.Label))
+        + (Channel.IsUnplayable ? TvText.Separator + AppText.Get("web.tv.live.unplayable") : "");
+
+    /// <summary>What pointing at the picture says: a scheduled channel with nothing on starts by itself.</summary>
+    public string WatchHint => IsWaiting ? AppText.Get("web.tv.player.nothingPlaying.body") : WatchLabel;
+
+    /// <summary>A scheduled channel with nothing on now.</summary>
+    public bool IsWaiting => !Text.Plays && Item is { Reason: "no_program", Channel.IsLive: false };
+
+    /// <summary>The picture shows a play mark: watching shows a program at once.</summary>
+    public bool ShowsPlay => Text.Plays && !Channel.IsUnplayable;
 
     /// <summary>"Details of The Glass Horizon (2024)".</summary>
     public string DetailsLabel => AppText.Get("web.tv.onNow.detailsOf", ("title", Text.Heading));
@@ -76,6 +89,10 @@ public sealed partial class OnNowCardViewModel : ObservableObject
     [RelayCommand]
     private Task ToggleFavoriteAsync() => _host.SetFavoriteAsync(Item.Channel.Id, !IsFavorite);
 
+    /// <summary>Watches the channel.</summary>
+    [RelayCommand]
+    private Task WatchAsync() => _host.WatchAsync(Item.Channel.Id);
+
     /// <summary>Opens the details of what is on; a channel that shows nothing with a name has none.</summary>
     [RelayCommand]
     private void ShowDetails()
@@ -90,6 +107,9 @@ public sealed partial class OnNowCardViewModel : ObservableObject
     {
         OnPropertyChanged(nameof(FavoriteLabel));
         OnPropertyChanged(nameof(Label));
+        OnPropertyChanged(nameof(WatchLabel));
+        OnPropertyChanged(nameof(WatchHint));
+        OnPropertyChanged(nameof(ShowsPlay));
     }
 }
 
@@ -115,9 +135,13 @@ internal interface IOnNowHost
 
     void ShowDetails(OnNowCardViewModel card);
 
+    /// <summary>Opens a channel in the player.</summary>
+    Task WatchAsync(string channelId);
+
     /// <summary>Reads what the channels of a list show now, and notes the server's clock.</summary>
     Task<TvOnNowPage> ReadAsync(TvFilter filter, int offset, int limit, CancellationToken cancellationToken);
 
     /// <summary>As <see cref="ReadAsync"/>, for one channel with the programs that follow.</summary>
-    Task<TvOnNowPage> ReadChannelAsync(string channelId, CancellationToken cancellationToken);
+    /// <param name="isWide">Its picture is drawn wider than a card's.</param>
+    Task<TvOnNowPage> ReadChannelAsync(string channelId, bool isWide, CancellationToken cancellationToken);
 }

@@ -57,6 +57,7 @@ public sealed class RealtimeEvents : IDisposable
     private const string ProgressChange = "progress";
     private const string TvGuideChanged = "tv.guide_changed";
     private const string TvCollectionsChanged = "tv.collections_changed";
+    private const string TvSessionEnded = "tv.session_ended";
 
     private static readonly string[] Channels =
         [EventsChannels.Catalog, EventsChannels.UserState, EventsChannels.Notifications, EventsChannels.Tv];
@@ -223,6 +224,11 @@ public sealed class RealtimeEvents : IDisposable
             if (followed && frame.Channel == EventsChannels.Tv && TvChangeOf(frame) is { } change)
             {
                 _tv?.Report(change);
+            }
+            if (followed && frame is { Type: EventsFrameTypes.Event, Channel: EventsChannels.Tv, Event: TvSessionEnded }
+                && frame.Text("session_id") is { Length: > 0 } session)
+            {
+                _tv?.ReportEnd(new LiveSessionEnd(session, frame.Text("reason") ?? ""));
             }
         }
         finally

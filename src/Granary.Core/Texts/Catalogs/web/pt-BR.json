@@ -119,6 +119,18 @@
       "value": "Não foi possível carregar os episódios."
     }
   ],
+  "error.permission_denied": [
+    {
+      "type": 0,
+      "value": "Você não tem permissão para fazer isso."
+    }
+  ],
+  "error.tv_source_refused": [
+    {
+      "type": 0,
+      "value": "Este canal não pode ser reproduzido até que um administrador altere a origem dele."
+    }
+  ],
   "home.section.becauseYouEnjoy": [
     {
       "type": 0,
@@ -1929,6 +1941,28 @@
       "value": "Sem programação"
     }
   ],
+  "tv.live.refused.limit.conversion_limit": [
+    {
+      "type": 0,
+      "value": "Este canal precisa ser convertido para ser reproduzido aqui, e sua conta ou o servidor atingiu o limite. Interrompa uma transmissão em outro dispositivo ou tente novamente mais tarde."
+    }
+  ],
+  "tv.live.refused.limit.conversion_off": [
+    {
+      "type": 0,
+      "value": "Este canal precisa ser convertido para ser reproduzido aqui, e isso está desativado para sua conta ou para este servidor. Um administrador pode ativar essa opção."
+    }
+  ],
+  "tv.live.switchFailed": [
+    {
+      "type": 0,
+      "value": "Não foi possível mudar para "
+    },
+    {
+      "type": 1,
+      "value": "channel"
+    }
+  ],
   "tv.search.upcoming": [
     {
       "type": 1,
@@ -2041,6 +2075,12 @@
     {
       "type": 0,
       "value": "Anfitrião"
+    }
+  ],
+  "watchParty.soloGuard.confirm": [
+    {
+      "type": 0,
+      "value": "Sair e reproduzir"
     }
   ],
   "watchParty.strip.guest": [
@@ -47749,6 +47789,12 @@
       "value": "O link de convite ainda não está pronto."
     }
   ],
+  "web.player.room.leave": [
+    {
+      "type": 0,
+      "value": "Sair da Watch Party"
+    }
+  ],
   "web.player.room.noticeTitle": [
     {
       "type": 0,
@@ -55838,6 +55884,12 @@
       "value": "Este servidor não permite alterar a sincronia das legendas."
     }
   ],
+  "web.subtitles.menu.tracksLabel": [
+    {
+      "type": 0,
+      "value": "Faixas de legendas"
+    }
+  ],
   "web.subtitles.menu.translateWithAi": [
     {
       "type": 0,
@@ -56943,6 +56995,16 @@
       "value": " dos favoritos"
     }
   ],
+  "web.tv.channel.watch": [
+    {
+      "type": 0,
+      "value": "Assistir a "
+    },
+    {
+      "type": 1,
+      "value": "channel"
+    }
+  ],
   "web.tv.collections.description": [
     {
       "type": 0,
@@ -57019,6 +57081,18 @@
     {
       "type": 0,
       "value": " novamente. Ative-a de novo em Coleções."
+    }
+  ],
+  "web.tv.continue.label": [
+    {
+      "type": 0,
+      "value": "Continuar assistindo"
+    }
+  ],
+  "web.tv.continue.resume": [
+    {
+      "type": 0,
+      "value": "Retomar"
     }
   ],
   "web.tv.credit.actor": [
@@ -57157,6 +57231,18 @@
     {
       "type": 1,
       "value": "channel"
+    }
+  ],
+  "web.tv.detail.watch": [
+    {
+      "type": 0,
+      "value": "Assistir"
+    }
+  ],
+  "web.tv.detail.watchNow": [
+    {
+      "type": 0,
+      "value": "Assistir ao que está passando agora"
     }
   ],
   "web.tv.favorite.saveFailed": [
@@ -57366,6 +57452,412 @@
     {
       "type": 0,
       "value": "Esportes"
+    }
+  ],
+  "web.tv.lastTuned.resume": [
+    {
+      "type": 0,
+      "value": "Retomar "
+    },
+    {
+      "type": 1,
+      "value": "channel"
+    }
+  ],
+  "web.tv.live.atLive": [
+    {
+      "type": 0,
+      "value": "Ao vivo"
+    }
+  ],
+  "web.tv.live.behind": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " segundo atrás do ao vivo"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " de segundos atrás do ao vivo"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " segundos atrás do ao vivo"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.tv.live.behindMinutes": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " minuto atrás do ao vivo"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " de minutos atrás do ao vivo"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " minutos atrás do ao vivo"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.tv.live.captions.off": [
+    {
+      "type": 0,
+      "value": "Desativar legendas"
+    }
+  ],
+  "web.tv.live.captions.on": [
+    {
+      "type": 0,
+      "value": "Ativar legendas"
+    }
+  ],
+  "web.tv.live.cover.connecting": [
+    {
+      "type": 0,
+      "value": "Conectando ao canal"
+    }
+  ],
+  "web.tv.live.cover.loading": [
+    {
+      "type": 0,
+      "value": "Carregando a imagem"
+    }
+  ],
+  "web.tv.live.ended.access": [
+    {
+      "type": 0,
+      "value": "Este perfil não pode mais assistir a este canal nem ao que está passando nele agora."
+    }
+  ],
+  "web.tv.live.ended.expired": [
+    {
+      "type": 0,
+      "value": "A transmissão parou porque ninguém parecia estar assistindo. Tente novamente para continuar assistindo."
+    }
+  ],
+  "web.tv.live.ended.interrupted": [
+    {
+      "type": 0,
+      "value": "O canal foi interrompido e não voltou. Tente novamente em instantes."
+    }
+  ],
+  "web.tv.live.ended.outranked": [
+    {
+      "type": 0,
+      "value": "O limite de transmissões ao vivo foi atingido. Tente novamente mais tarde."
+    }
+  ],
+  "web.tv.live.ended.repeatingClip": [
+    {
+      "type": 0,
+      "value": "A origem está enviando um clipe repetido. A conta por trás dela pode ter expirado ou atingido o limite de conexões."
+    }
+  ],
+  "web.tv.live.ended.replaced": [
+    {
+      "type": 0,
+      "value": "Este player iniciou outro canal."
+    }
+  ],
+  "web.tv.live.ended.signedOut": [
+    {
+      "type": 0,
+      "value": "Você saiu da conta, ou o perfil mudou."
+    }
+  ],
+  "web.tv.live.ended.sourceChanged": [
+    {
+      "type": 0,
+      "value": "Um administrador alterou este canal. A lista de canais foi recarregada."
+    }
+  ],
+  "web.tv.live.ended.stopped": [
+    {
+      "type": 0,
+      "value": "A transmissão foi interrompida."
+    }
+  ],
+  "web.tv.live.ended.stoppedByAdmin": [
+    {
+      "type": 0,
+      "value": "Um administrador interrompeu esta transmissão. Você pode sintonizar novamente."
+    }
+  ],
+  "web.tv.live.ended.title": [
+    {
+      "type": 0,
+      "value": "O canal parou"
+    }
+  ],
+  "web.tv.live.leftWindow": [
+    {
+      "type": 0,
+      "value": "Este canal não guarda mais esse momento. Reproduzindo a partir do ponto mais antigo que ainda tem."
+    }
+  ],
+  "web.tv.live.pausedNoWindow": [
+    {
+      "type": 0,
+      "value": "Este canal não permite retroceder, então continua do ao vivo."
+    }
+  ],
+  "web.tv.live.pausedPastWindow": [
+    {
+      "type": 0,
+      "value": "Você pausou por mais tempo do que este canal guarda. Reproduzindo a partir do ponto mais antigo que ainda tem."
+    }
+  ],
+  "web.tv.live.reconnecting": [
+    {
+      "type": 0,
+      "value": "Reconectando ao canal"
+    }
+  ],
+  "web.tv.live.refused.disabled.body": [
+    {
+      "type": 0,
+      "value": "Eles estão desativados neste servidor."
+    }
+  ],
+  "web.tv.live.refused.disabled.title": [
+    {
+      "type": 0,
+      "value": "Canais ao vivo não estão disponíveis"
+    }
+  ],
+  "web.tv.live.refused.error.body": [
+    {
+      "type": 0,
+      "value": "Algo deu errado ao abri-lo."
+    }
+  ],
+  "web.tv.live.refused.error.title": [
+    {
+      "type": 0,
+      "value": "O canal não iniciou"
+    }
+  ],
+  "web.tv.live.refused.limit.account": [
+    {
+      "type": 0,
+      "value": "Sua conta atingiu o limite de transmissões. Interrompa uma transmissão em outro dispositivo e tente novamente."
+    }
+  ],
+  "web.tv.live.refused.limit.server": [
+    {
+      "type": 0,
+      "value": "O servidor já está reproduzindo o máximo de canais ao vivo para o qual está configurado. Tente novamente quando alguém parar de assistir."
+    }
+  ],
+  "web.tv.live.refused.limit.source": [
+    {
+      "type": 0,
+      "value": "A origem deste canal já está reproduzindo o máximo de canais que consegue. Tente novamente quando alguém parar de assistir ou escolha um canal que já esteja passando."
+    }
+  ],
+  "web.tv.live.refused.limit.title": [
+    {
+      "type": 0,
+      "value": "Nenhuma transmissão disponível"
+    }
+  ],
+  "web.tv.live.refused.limit.unknown": [
+    {
+      "type": 0,
+      "value": "Tente novamente quando alguém parar de assistir."
+    }
+  ],
+  "web.tv.live.refused.repeatingClip.title": [
+    {
+      "type": 0,
+      "value": "A origem não está enviando este canal"
+    }
+  ],
+  "web.tv.live.refused.unavailable.body": [
+    {
+      "type": 0,
+      "value": "Tentando novamente automaticamente em instantes."
+    }
+  ],
+  "web.tv.live.refused.unavailable.gaveUp": [
+    {
+      "type": 0,
+      "value": "O canal não responde há dez minutos, então esta página parou de tentar. Tente novamente mais tarde."
+    }
+  ],
+  "web.tv.live.refused.unavailable.title": [
+    {
+      "type": 0,
+      "value": "O canal não está respondendo"
+    }
+  ],
+  "web.tv.live.refused.unavailable.wait": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "A origem pediu uma pausa. Tentando novamente automaticamente em cerca de "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " minuto."
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "A origem pediu uma pausa. Tentando novamente automaticamente em cerca de "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " de minutos."
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "A origem pediu uma pausa. Tentando novamente automaticamente em cerca de "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " minutos."
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.tv.live.refused.unreachable.body": [
+    {
+      "type": 0,
+      "value": "Verifique sua conexão. O canal continua de onde estiver quando você tentar novamente."
+    }
+  ],
+  "web.tv.live.refused.unreachable.title": [
+    {
+      "type": 0,
+      "value": "Não é possível acessar o servidor"
+    }
+  ],
+  "web.tv.live.refused.unsupported.body": [
+    {
+      "type": 0,
+      "value": "A transmissão está em um formato que este servidor não consegue reproduzir. Um administrador pode ver os detalhes em Origens."
+    }
+  ],
+  "web.tv.live.refused.unsupported.title": [
+    {
+      "type": 0,
+      "value": "Este canal não pode ser reproduzido"
+    }
+  ],
+  "web.tv.live.restarted": [
+    {
+      "type": 0,
+      "value": "A transmissão do canal foi reiniciada, então ela continua do ao vivo."
+    }
+  ],
+  "web.tv.live.retry": [
+    {
+      "type": 0,
+      "value": "Tentar novamente"
+    }
+  ],
+  "web.tv.live.rewind": [
+    {
+      "type": 0,
+      "value": "Retroceder"
+    }
+  ],
+  "web.tv.live.starting.long": [
+    {
+      "type": 0,
+      "value": "Ainda abrindo. Isso pode levar até meio minuto."
     }
   ],
   "web.tv.live.unplayable": [
@@ -57579,6 +58071,130 @@
     {
       "type": 0,
       "value": "Coleções e grupos"
+    }
+  ],
+  "web.tv.player.channelDown": [
+    {
+      "type": 0,
+      "value": "Canal anterior"
+    }
+  ],
+  "web.tv.player.channelGone.body": [
+    {
+      "type": 0,
+      "value": "Ele pode ter sido removido ou não faz parte dos canais deste perfil."
+    }
+  ],
+  "web.tv.player.channelGone.title": [
+    {
+      "type": 0,
+      "value": "Este canal não está disponível"
+    }
+  ],
+  "web.tv.player.channelUp": [
+    {
+      "type": 0,
+      "value": "Próximo canal"
+    }
+  ],
+  "web.tv.player.goLive": [
+    {
+      "type": 0,
+      "value": "Ir para o ao vivo"
+    }
+  ],
+  "web.tv.player.live": [
+    {
+      "type": 0,
+      "value": "Ao vivo"
+    }
+  ],
+  "web.tv.player.nothingPlaying.between": [
+    {
+      "type": 0,
+      "value": "O próximo programa começa em breve."
+    }
+  ],
+  "web.tv.player.nothingPlaying.body": [
+    {
+      "type": 0,
+      "value": "Este canal não tem nada agendado. Ele começa sozinho quando algo entrar no ar."
+    }
+  ],
+  "web.tv.player.nothingPlaying.title": [
+    {
+      "type": 0,
+      "value": "Nada sendo reproduzido agora"
+    }
+  ],
+  "web.tv.player.nowPlaying": [
+    {
+      "type": 1,
+      "value": "program"
+    },
+    {
+      "type": 0,
+      "value": " em "
+    },
+    {
+      "type": 1,
+      "value": "channel"
+    }
+  ],
+  "web.tv.player.startFailed.nextProgram": [
+    {
+      "type": 0,
+      "value": "O canal continua com o próximo programa."
+    }
+  ],
+  "web.tv.player.startFailed.only4K": [
+    {
+      "type": 0,
+      "value": "Este programa só está disponível em 4K e precisa ser transcodificado para este dispositivo, mas a transcodificação em 4K está desativada neste servidor."
+    }
+  ],
+  "web.tv.player.startFailed.retrying": [
+    {
+      "type": 0,
+      "value": "Tentando novamente em instantes."
+    }
+  ],
+  "web.tv.player.startFailed.title": [
+    {
+      "type": 0,
+      "value": "Não é possível reproduzir este programa agora"
+    }
+  ],
+  "web.tv.player.title": [
+    {
+      "type": 1,
+      "value": "channel"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 1,
+      "value": "program"
+    }
+  ],
+  "web.tv.player.tuning": [
+    {
+      "type": 0,
+      "value": "Sintonizando…"
+    }
+  ],
+  "web.tv.player.unreachable.body": [
+    {
+      "type": 0,
+      "value": "Tentando novamente…"
+    }
+  ],
+  "web.tv.player.unreachable.title": [
+    {
+      "type": 0,
+      "value": "Não foi possível acessar o canal"
     }
   ],
   "web.tv.program.titleYear": [

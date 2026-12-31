@@ -281,6 +281,7 @@ public sealed partial class LiveTvViewModel
             {
                 list.Schedule();
             }
+            Continue.Refresh();
             _ = ReloadLineupAsync();
         }
     }

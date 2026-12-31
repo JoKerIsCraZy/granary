@@ -119,6 +119,18 @@
       "value": "تعذّر تحميل الحلقات."
     }
   ],
+  "error.permission_denied": [
+    {
+      "type": 0,
+      "value": "ليس لديك إذن للقيام بذلك."
+    }
+  ],
+  "error.tv_source_refused": [
+    {
+      "type": 0,
+      "value": "لا يمكن تشغيل هذه القناة حتى يغيّر أحد المسؤولين مصدرها."
+    }
+  ],
   "home.section.becauseYouEnjoy": [
     {
       "type": 0,
@@ -1983,6 +1995,28 @@
       "value": "لا معلومات في الدليل"
     }
   ],
+  "tv.live.refused.limit.conversion_limit": [
+    {
+      "type": 0,
+      "value": "يجب تحويل هذه القناة لتشغيلها هنا، وقد بلغ حسابك أو الخادم الحد المسموح به. أوقف بثًا على جهاز آخر، أو حاول مرة أخرى لاحقًا."
+    }
+  ],
+  "tv.live.refused.limit.conversion_off": [
+    {
+      "type": 0,
+      "value": "يجب تحويل هذه القناة لتشغيلها هنا، والتحويل معطّل لحسابك أو على هذا الخادم. يمكن للمسؤول تفعيله."
+    }
+  ],
+  "tv.live.switchFailed": [
+    {
+      "type": 0,
+      "value": "تعذّر التبديل إلى "
+    },
+    {
+      "type": 1,
+      "value": "channel"
+    }
+  ],
   "tv.search.upcoming": [
     {
       "type": 1,
@@ -2095,6 +2129,12 @@
     {
       "type": 0,
       "value": "المضيف"
+    }
+  ],
+  "watchParty.soloGuard.confirm": [
+    {
+      "type": 0,
+      "value": "المغادرة والتشغيل"
     }
   ],
   "watchParty.strip.guest": [
@@ -57672,6 +57712,12 @@
       "value": "رابط الدعوة غير جاهز بعد."
     }
   ],
+  "web.player.room.leave": [
+    {
+      "type": 0,
+      "value": "مغادرة Watch Party"
+    }
+  ],
   "web.player.room.noticeTitle": [
     {
       "type": 0,
@@ -67024,6 +67070,12 @@
       "value": "لا يسمح هذا الخادم بتغيير توقيت الترجمة."
     }
   ],
+  "web.subtitles.menu.tracksLabel": [
+    {
+      "type": 0,
+      "value": "مسارات الترجمة"
+    }
+  ],
   "web.subtitles.menu.translateWithAi": [
     {
       "type": 0,
@@ -68402,6 +68454,16 @@
       "value": " من المفضلة"
     }
   ],
+  "web.tv.channel.watch": [
+    {
+      "type": 0,
+      "value": "مشاهدة "
+    },
+    {
+      "type": 1,
+      "value": "channel"
+    }
+  ],
   "web.tv.collections.description": [
     {
       "type": 0,
@@ -68482,6 +68544,18 @@
     {
       "type": 0,
       "value": " مرة أخرى. أعد تشغيلها في «المجموعات»."
+    }
+  ],
+  "web.tv.continue.label": [
+    {
+      "type": 0,
+      "value": "متابعة المشاهدة"
+    }
+  ],
+  "web.tv.continue.resume": [
+    {
+      "type": 0,
+      "value": "استئناف"
     }
   ],
   "web.tv.credit.actor": [
@@ -68620,6 +68694,18 @@
     {
       "type": 1,
       "value": "channel"
+    }
+  ],
+  "web.tv.detail.watch": [
+    {
+      "type": 0,
+      "value": "مشاهدة"
+    }
+  ],
+  "web.tv.detail.watchNow": [
+    {
+      "type": 0,
+      "value": "مشاهدة ما يُعرض الآن"
     }
   ],
   "web.tv.favorite.saveFailed": [
@@ -68857,6 +68943,532 @@
     {
       "type": 0,
       "value": "رياضة"
+    }
+  ],
+  "web.tv.lastTuned.resume": [
+    {
+      "type": 0,
+      "value": "استئناف "
+    },
+    {
+      "type": 1,
+      "value": "channel"
+    }
+  ],
+  "web.tv.live.atLive": [
+    {
+      "type": 0,
+      "value": "عند البث المباشر"
+    }
+  ],
+  "web.tv.live.behind": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "zero": {
+          "value": [
+            {
+              "type": 0,
+              "value": "متأخر "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " ثانية عن البث المباشر"
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "متأخر ثانية واحدة عن البث المباشر"
+            }
+          ]
+        },
+        "two": {
+          "value": [
+            {
+              "type": 0,
+              "value": "متأخر ثانيتين عن البث المباشر"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 0,
+              "value": "متأخر "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " ثوانٍ عن البث المباشر"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "متأخر "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " ثانية عن البث المباشر"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "متأخر "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " ثانية عن البث المباشر"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.tv.live.behindMinutes": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "zero": {
+          "value": [
+            {
+              "type": 0,
+              "value": "متأخر "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " دقيقة عن البث المباشر"
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "متأخر دقيقة واحدة عن البث المباشر"
+            }
+          ]
+        },
+        "two": {
+          "value": [
+            {
+              "type": 0,
+              "value": "متأخر دقيقتين عن البث المباشر"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 0,
+              "value": "متأخر "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " دقائق عن البث المباشر"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "متأخر "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " دقيقة عن البث المباشر"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "متأخر "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " دقيقة عن البث المباشر"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.tv.live.captions.off": [
+    {
+      "type": 0,
+      "value": "إيقاف الترجمة"
+    }
+  ],
+  "web.tv.live.captions.on": [
+    {
+      "type": 0,
+      "value": "تشغيل الترجمة"
+    }
+  ],
+  "web.tv.live.cover.connecting": [
+    {
+      "type": 0,
+      "value": "جارٍ الاتصال بالقناة"
+    }
+  ],
+  "web.tv.live.cover.loading": [
+    {
+      "type": 0,
+      "value": "جارٍ تحميل الصورة"
+    }
+  ],
+  "web.tv.live.ended.access": [
+    {
+      "type": 0,
+      "value": "لم يعد بإمكان هذا الملف الشخصي مشاهدة هذه القناة أو ما يُعرض عليها الآن."
+    }
+  ],
+  "web.tv.live.ended.expired": [
+    {
+      "type": 0,
+      "value": "توقفت لعدم وجود ما يدل على أن أحدًا يشاهد. حاول مرة أخرى لمتابعة المشاهدة."
+    }
+  ],
+  "web.tv.live.ended.interrupted": [
+    {
+      "type": 0,
+      "value": "انقطعت القناة ولم تعد. حاول مرة أخرى بعد قليل."
+    }
+  ],
+  "web.tv.live.ended.outranked": [
+    {
+      "type": 0,
+      "value": "تم بلوغ حد البث المباشر. حاول مرة أخرى لاحقًا."
+    }
+  ],
+  "web.tv.live.ended.repeatingClip": [
+    {
+      "type": 0,
+      "value": "يرسل المصدر مقطعًا متكررًا. ربما انتهت صلاحية الحساب الذي يقف وراءه أو بلغ حد الاتصالات."
+    }
+  ],
+  "web.tv.live.ended.replaced": [
+    {
+      "type": 0,
+      "value": "بدأ هذا المشغّل قناة أخرى."
+    }
+  ],
+  "web.tv.live.ended.signedOut": [
+    {
+      "type": 0,
+      "value": "تم تسجيل خروجك، أو تغيّر الملف الشخصي."
+    }
+  ],
+  "web.tv.live.ended.sourceChanged": [
+    {
+      "type": 0,
+      "value": "غيّر أحد المسؤولين هذه القناة. أُعيد تحميل قائمة القنوات."
+    }
+  ],
+  "web.tv.live.ended.stopped": [
+    {
+      "type": 0,
+      "value": "تم إيقافها."
+    }
+  ],
+  "web.tv.live.ended.stoppedByAdmin": [
+    {
+      "type": 0,
+      "value": "أوقف أحد المسؤولين هذا البث. يمكنك تشغيل القناة مرة أخرى."
+    }
+  ],
+  "web.tv.live.ended.title": [
+    {
+      "type": 0,
+      "value": "توقفت القناة"
+    }
+  ],
+  "web.tv.live.leftWindow": [
+    {
+      "type": 0,
+      "value": "لم تعد هذه القناة تحتفظ بتلك اللحظة. جارٍ التشغيل من أقدم نقطة لا تزال متوفرة لديها."
+    }
+  ],
+  "web.tv.live.pausedNoWindow": [
+    {
+      "type": 0,
+      "value": "لا تدعم هذه القناة الإرجاع، لذا يُستأنف التشغيل من البث المباشر."
+    }
+  ],
+  "web.tv.live.pausedPastWindow": [
+    {
+      "type": 0,
+      "value": "استمر الإيقاف المؤقت مدة أطول مما تحتفظ به هذه القناة. جارٍ التشغيل من أقدم نقطة لا تزال متوفرة لديها."
+    }
+  ],
+  "web.tv.live.reconnecting": [
+    {
+      "type": 0,
+      "value": "جارٍ إعادة الاتصال بالقناة"
+    }
+  ],
+  "web.tv.live.refused.disabled.body": [
+    {
+      "type": 0,
+      "value": "إنها معطّلة على هذا الخادم."
+    }
+  ],
+  "web.tv.live.refused.disabled.title": [
+    {
+      "type": 0,
+      "value": "القنوات المباشرة غير متاحة"
+    }
+  ],
+  "web.tv.live.refused.error.body": [
+    {
+      "type": 0,
+      "value": "حدث خطأ أثناء فتحها."
+    }
+  ],
+  "web.tv.live.refused.error.title": [
+    {
+      "type": 0,
+      "value": "لم تبدأ القناة"
+    }
+  ],
+  "web.tv.live.refused.limit.account": [
+    {
+      "type": 0,
+      "value": "بلغ حسابك الحد الأقصى للبث. أوقف بثًا على جهاز آخر، ثم حاول مرة أخرى."
+    }
+  ],
+  "web.tv.live.refused.limit.server": [
+    {
+      "type": 0,
+      "value": "يشغّل الخادم بالفعل الحد الأقصى من القنوات المباشرة المُعدّ له. حاول مرة أخرى عندما يتوقف أحدهم عن المشاهدة."
+    }
+  ],
+  "web.tv.live.refused.limit.source": [
+    {
+      "type": 0,
+      "value": "يشغّل مصدر هذه القناة بالفعل أقصى عدد من القنوات يمكنه تشغيله. حاول مرة أخرى عندما يتوقف أحدهم عن المشاهدة، أو اختر قناة قيد التشغيل بالفعل."
+    }
+  ],
+  "web.tv.live.refused.limit.title": [
+    {
+      "type": 0,
+      "value": "لا يوجد بث متاح"
+    }
+  ],
+  "web.tv.live.refused.limit.unknown": [
+    {
+      "type": 0,
+      "value": "حاول مرة أخرى عندما يتوقف أحدهم عن المشاهدة."
+    }
+  ],
+  "web.tv.live.refused.repeatingClip.title": [
+    {
+      "type": 0,
+      "value": "المصدر لا يرسل هذه القناة"
+    }
+  ],
+  "web.tv.live.refused.unavailable.body": [
+    {
+      "type": 0,
+      "value": "ستُعاد المحاولة تلقائيًا بعد قليل."
+    }
+  ],
+  "web.tv.live.refused.unavailable.gaveUp": [
+    {
+      "type": 0,
+      "value": "لم تستجب القناة منذ عشر دقائق، لذا توقفت هذه الصفحة عن المحاولة. حاول مرة أخرى لاحقًا."
+    }
+  ],
+  "web.tv.live.refused.unavailable.title": [
+    {
+      "type": 0,
+      "value": "القناة لا تستجيب"
+    }
+  ],
+  "web.tv.live.refused.unavailable.wait": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "zero": {
+          "value": [
+            {
+              "type": 0,
+              "value": "طلب مصدرها التوقف مؤقتًا. ستُعاد المحاولة تلقائيًا بعد نحو "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " دقيقة."
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "طلب مصدرها التوقف مؤقتًا. ستُعاد المحاولة تلقائيًا بعد نحو دقيقة واحدة."
+            }
+          ]
+        },
+        "two": {
+          "value": [
+            {
+              "type": 0,
+              "value": "طلب مصدرها التوقف مؤقتًا. ستُعاد المحاولة تلقائيًا بعد نحو دقيقتين."
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 0,
+              "value": "طلب مصدرها التوقف مؤقتًا. ستُعاد المحاولة تلقائيًا بعد نحو "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " دقائق."
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "طلب مصدرها التوقف مؤقتًا. ستُعاد المحاولة تلقائيًا بعد نحو "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " دقيقة."
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "طلب مصدرها التوقف مؤقتًا. ستُعاد المحاولة تلقائيًا بعد نحو "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " دقيقة."
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.tv.live.refused.unreachable.body": [
+    {
+      "type": 0,
+      "value": "تحقق من اتصالك. تُستأنف القناة من موضعها الحالي عندما تحاول مرة أخرى."
+    }
+  ],
+  "web.tv.live.refused.unreachable.title": [
+    {
+      "type": 0,
+      "value": "تعذّر الوصول إلى الخادم"
+    }
+  ],
+  "web.tv.live.refused.unsupported.body": [
+    {
+      "type": 0,
+      "value": "بثها بتنسيق لا يستطيع هذا الخادم تشغيله. يمكن للمسؤول الاطلاع على التفاصيل ضمن «المصادر»."
+    }
+  ],
+  "web.tv.live.refused.unsupported.title": [
+    {
+      "type": 0,
+      "value": "لا يمكن تشغيل هذه القناة"
+    }
+  ],
+  "web.tv.live.restarted": [
+    {
+      "type": 0,
+      "value": "أُعيد تشغيل بث القناة، لذا يُستأنف التشغيل من البث المباشر."
+    }
+  ],
+  "web.tv.live.retry": [
+    {
+      "type": 0,
+      "value": "إعادة المحاولة"
+    }
+  ],
+  "web.tv.live.rewind": [
+    {
+      "type": 0,
+      "value": "الإرجاع"
+    }
+  ],
+  "web.tv.live.starting.long": [
+    {
+      "type": 0,
+      "value": "لا يزال الفتح جاريًا. قد يستغرق ذلك حتى نصف دقيقة."
     }
   ],
   "web.tv.live.unplayable": [
@@ -69110,6 +69722,130 @@
     {
       "type": 0,
       "value": "المجموعات والفئات"
+    }
+  ],
+  "web.tv.player.channelDown": [
+    {
+      "type": 0,
+      "value": "القناة السابقة"
+    }
+  ],
+  "web.tv.player.channelGone.body": [
+    {
+      "type": 0,
+      "value": "ربما أُزيلت، أو أنها ليست ضمن قنوات هذا الملف الشخصي."
+    }
+  ],
+  "web.tv.player.channelGone.title": [
+    {
+      "type": 0,
+      "value": "هذه القناة غير متاحة"
+    }
+  ],
+  "web.tv.player.channelUp": [
+    {
+      "type": 0,
+      "value": "القناة التالية"
+    }
+  ],
+  "web.tv.player.goLive": [
+    {
+      "type": 0,
+      "value": "الانتقال إلى البث المباشر"
+    }
+  ],
+  "web.tv.player.live": [
+    {
+      "type": 0,
+      "value": "مباشر"
+    }
+  ],
+  "web.tv.player.nothingPlaying.between": [
+    {
+      "type": 0,
+      "value": "يبدأ البرنامج التالي قريبًا."
+    }
+  ],
+  "web.tv.player.nothingPlaying.body": [
+    {
+      "type": 0,
+      "value": "لا يوجد شيء مجدول على هذه القناة. يبدأ التشغيل تلقائيًا عند عرض شيء ما."
+    }
+  ],
+  "web.tv.player.nothingPlaying.title": [
+    {
+      "type": 0,
+      "value": "لا يُعرض شيء الآن"
+    }
+  ],
+  "web.tv.player.nowPlaying": [
+    {
+      "type": 1,
+      "value": "program"
+    },
+    {
+      "type": 0,
+      "value": " على "
+    },
+    {
+      "type": 1,
+      "value": "channel"
+    }
+  ],
+  "web.tv.player.startFailed.nextProgram": [
+    {
+      "type": 0,
+      "value": "تستمر القناة مع البرنامج التالي."
+    }
+  ],
+  "web.tv.player.startFailed.only4K": [
+    {
+      "type": 0,
+      "value": "هذا البرنامج متاح بدقة 4K فقط ويجب تحويل ترميزه لهذا الجهاز، لكن تحويل ترميز 4K معطّل على هذا الخادم."
+    }
+  ],
+  "web.tv.player.startFailed.retrying": [
+    {
+      "type": 0,
+      "value": "ستتم إعادة المحاولة قريبًا."
+    }
+  ],
+  "web.tv.player.startFailed.title": [
+    {
+      "type": 0,
+      "value": "لا يمكن تشغيل هذا البرنامج الآن"
+    }
+  ],
+  "web.tv.player.title": [
+    {
+      "type": 1,
+      "value": "channel"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 1,
+      "value": "program"
+    }
+  ],
+  "web.tv.player.tuning": [
+    {
+      "type": 0,
+      "value": "جارٍ ضبط القناة…"
+    }
+  ],
+  "web.tv.player.unreachable.body": [
+    {
+      "type": 0,
+      "value": "جارٍ إعادة المحاولة…"
+    }
+  ],
+  "web.tv.player.unreachable.title": [
+    {
+      "type": 0,
+      "value": "تعذّر الوصول إلى القناة"
     }
   ],
   "web.tv.program.titleYear": [

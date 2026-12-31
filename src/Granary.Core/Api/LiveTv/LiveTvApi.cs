@@ -13,6 +13,9 @@ public sealed class LiveTvApi(SiloHttp http)
     /// <summary>The largest page of channels with what is on now.</summary>
     public const int MaxOnNowPage = 100;
 
+    /// <summary>The largest page of channels without their programs.</summary>
+    public const int MaxChannelPage = 500;
+
     /// <summary>The largest page of groups.</summary>
     public const int MaxGroupPage = 1000;
 
@@ -54,9 +57,27 @@ public sealed class LiveTvApi(SiloHttp http)
     public Task<TvChannelPage> ListChannelsAsync(Uri server, TvFilter filter, int limit, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(filter);
-        CheckLimit(limit, 500);
-        return http.GetAsync(server, "api/v2/tv/channels" + Filtered(filter).Add("limit", limit), SiloAuth.Profile,
-            LiveTvJsonContext.Default.TvChannelPage, cancellationToken);
+        CheckLimit(limit, MaxChannelPage);
+        return ReadChannelsAsync(server, Filtered(filter).Add("limit", limit), cancellationToken);
+    }
+
+    /// <summary>
+    /// The channels around <paramref name="channelId"/> in the profile's lineup, <paramref name="limit"/> in all, with their place
+    /// in the whole. 404 when no list has the channel.
+    /// </summary>
+    public Task<TvChannelPage> ListChannelsAroundAsync(Uri server, string channelId, int limit, CancellationToken cancellationToken = default)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(channelId);
+        CheckLimit(limit, MaxChannelPage);
+        return ReadChannelsAsync(server, new QueryBuilder().Add("around", channelId).Add("limit", limit), cancellationToken);
+    }
+
+    /// <summary>A page of the whole lineup from its <paramref name="offset"/>th channel on.</summary>
+    public Task<TvChannelPage> ListChannelsAtAsync(Uri server, int offset, int limit, CancellationToken cancellationToken = default)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegative(offset);
+        CheckLimit(limit, MaxChannelPage);
+        return ReadChannelsAsync(server, new QueryBuilder().Add("offset", offset > 0 ? offset : null).Add("limit", limit), cancellationToken);
     }
 
     /// <summary>The collections the profile is offered, those it hid only with <paramref name="includeHidden"/>.</summary>
@@ -82,6 +103,51 @@ public sealed class LiveTvApi(SiloHttp http)
     public Task SetCollectionHiddenAsync(Uri server, string collectionId, bool hidden, string profileId, CancellationToken cancellationToken = default) =>
         http.SendAsProfileAsync(hidden ? HttpMethod.Put : HttpMethod.Delete, server,
             "api/v2/tv/hidden-collections/" + SiloHttp.PathSegment(collectionId, nameof(collectionId)), profileId, cancellationToken);
+
+    /// <summary>
+    /// What to play on a channel now: the file a scheduled channel is in and where, that a live channel needs a session, or that
+    /// nothing is on. 404 outside the profile's lineup.
+    /// </summary>
+    public Task<TvTune> TuneAsync(Uri server, string channelId, CancellationToken cancellationToken = default) =>
+        http.SendAsync(HttpMethod.Post, server, ChannelPath(channelId) + "/tune", SiloAuth.Profile, LiveTvJsonContext.Default.TvTune, cancellationToken);
+
+    /// <summary>
+    /// Starts <paramref name="profileId"/>'s session on a live channel. Sending the same start again answers the session the first
+    /// one made; a refusal is a problem of its own type.
+    /// </summary>
+    public Task<TvLiveSession> StartSessionAsync(Uri server, string channelId, TvLiveSessionStart start, string profileId,
+        CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(start);
+        return http.SendAsProfileAsync(HttpMethod.Post, server, ChannelPath(channelId) + "/session", profileId, start,
+            LiveTvJsonContext.Default.TvLiveSessionStart, LiveTvJsonContext.Default.TvLiveSession, cancellationToken);
+    }
+
+    /// <summary>A session as it is now. One that is starting is answered once it no longer is, or after <paramref name="waitSeconds"/>.</summary>
+    /// <param name="waitSeconds">Up to 10, only for a server with <see cref="TvCapabilities.LiveQuickStart"/>.</param>
+    public Task<TvLiveSession> GetSessionAsync(Uri server, string sessionId, int? waitSeconds, string profileId, CancellationToken cancellationToken = default) =>
+        http.GetAsProfileAsync(server, SessionPath(sessionId) + new QueryBuilder().Add("wait_seconds", waitSeconds), profileId,
+            LiveTvJsonContext.Default.TvLiveSession, cancellationToken);
+
+    /// <summary>Says the player still watches, and answers the session as it is now. 410 once it ended.</summary>
+    public Task<TvLiveSession> SendHeartbeatAsync(Uri server, string sessionId, TvLiveHeartbeat heartbeat, string profileId,
+        CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(heartbeat);
+        return http.SendAsProfileAsync(HttpMethod.Post, server, SessionPath(sessionId) + "/heartbeat", profileId, heartbeat,
+            LiveTvJsonContext.Default.TvLiveHeartbeat, LiveTvJsonContext.Default.TvLiveSession, cancellationToken);
+    }
+
+    /// <summary>Stops a session, which frees its stream; one already gone is no error.</summary>
+    public Task StopSessionAsync(Uri server, string sessionId, string profileId, CancellationToken cancellationToken = default) =>
+        http.SendAsProfileAsync(HttpMethod.Delete, server, SessionPath(sessionId), profileId, cancellationToken);
+
+    private static string ChannelPath(string channelId) => "api/v2/tv/channels/" + SiloHttp.PathSegment(channelId, nameof(channelId));
+
+    private static string SessionPath(string sessionId) => "api/v2/tv/sessions/" + SiloHttp.PathSegment(sessionId, nameof(sessionId));
+
+    private Task<TvChannelPage> ReadChannelsAsync(Uri server, QueryBuilder query, CancellationToken cancellationToken) =>
+        http.GetAsync(server, "api/v2/tv/channels" + query, SiloAuth.Profile, LiveTvJsonContext.Default.TvChannelPage, cancellationToken);
 
     private static QueryBuilder Filtered(TvFilter filter)
     {

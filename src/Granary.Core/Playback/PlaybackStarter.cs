@@ -30,6 +30,9 @@ public sealed class PlaybackUnavailableException(string message, bool canRetry) 
     public static string NotOfferedText => AppText.Get("granary.player.error.notOffered");
 
     public bool CanRetry { get; } = canRetry;
+
+    /// <summary>How long the server asks to wait before the next try; null when it does not say.</summary>
+    public TimeSpan? RetryAfter { get; init; }
 }
 
 /// <summary>What every start and replan of one playback needs, gathered before the first start.</summary>
@@ -59,6 +62,9 @@ public sealed record PlaybackContext(
 
     /// <summary>The viewer picked the file on the detail page: the server may not swap in another version either.</summary>
     public bool VersionPicked { get; init; }
+
+    /// <summary>A scheduled channel plays the title (<see cref="PlayRequest.Program"/>): no resume point and no history come of it.</summary>
+    public bool IsChannelProgram { get; init; }
 
     /// <summary>Every start keeps to <see cref="Version"/>: the server may send none of the title's other files.</summary>
     public bool KeepsVersion => FilePinned || VersionPicked;
@@ -125,7 +131,8 @@ public sealed class PlaybackStarter(
                 throw Describe(ex);
             }
             var picked = pinnedFileId is null ? Picked(detail, choice) : null;
-            var version = (pinnedFileId is not null ? detail.Versions.FirstOrDefault(v => v.FileId == pinnedFileId) : picked?.Version ?? ChooseVersion(detail))
+            var version = (request.Program is { } program ? ChannelVersion(detail, program.FileId)
+                : pinnedFileId is not null ? detail.Versions.FirstOrDefault(v => v.FileId == pinnedFileId) : picked?.Version ?? ChooseVersion(detail))
                 ?? throw new PlaybackUnavailableException(request.IsWatchParty && pinnedFileId is not null
                     ? PlaybackUnavailableException.RoomFileUnavailableText
                     : PlaybackUnavailableException.NoFileText, canRetry: false);
@@ -151,6 +158,7 @@ public sealed class PlaybackStarter(
                 ContentId = contentId,
                 FilePinned = pinned,
                 VersionPicked = versionPicked,
+                IsChannelProgram = request.Program is not null,
                 DecodesInSoftware = software,
             };
         }
@@ -177,6 +185,10 @@ public sealed class PlaybackStarter(
             throw new PlaybackUnavailableException(PlaybackUnavailableException.StartedForAnotherProfile, canRetry: false);
         }
     }
+
+    // The channel's file is the channel's to choose, also one the title does not list to this profile.
+    private static WatchFileVersion ChannelVersion(WatchDetail detail, string fileId) =>
+        detail.Versions.FirstOrDefault(v => v.FileId == fileId) ?? new WatchFileVersion { FileId = fileId };
 
     // The detail page's file with its picked audio as the one it starts with, and its picked subtitle; null when the title
     // no longer has that file, which then plays as without a pick (Apple's client falls back the same way). A track the
@@ -284,6 +296,8 @@ public sealed class PlaybackStarter(
                 ? (pick >= 0 ? pick : null)
                 : SubtitleAutoSelection.ForStart(context.Watch, context.Version),
             BandwidthCapKbps = context.Preferences.MaxBitrateKbps,
+            Origin = context.IsChannelProgram ? "tv" : null,
+            ProgressPersistence = context.IsChannelProgram ? "client" : null,
             ClientCapabilities = context.Report.ClientCapabilities,
             ClientPlaybackContext = context.Report.ClientPlaybackContext,
         };
@@ -358,6 +372,12 @@ public sealed class PlaybackStarter(
     {
         ArgumentNullException.ThrowIfNull(detail);
         ArgumentNullException.ThrowIfNull(request);
+        if (request.Program is { } program)
+        {
+            // Its slot may outlast the file by a little: the last second, whose end the channel then takes for the program's.
+            double at = Math.Max(0, program.LivePosition());
+            return fileSeconds > 0 ? Math.Min(at, Math.Max(0, fileSeconds - 1)) : Math.Min(at, PlaybackApi.MaxRequestedPosition);
+        }
         if (ExplicitStart(request, fileSeconds > 0 ? fileSeconds : detail.UserData?.DurationSeconds ?? 0) is { } given)
         {
             return given;
@@ -421,9 +441,9 @@ public sealed class PlaybackStarter(
     {
         PlaybackUnavailableException unavailable => unavailable,
         SiloApiException { Status: 404 } => new(AppText.Get("granary.player.error.titleUnavailable"), canRetry: false),
-        SiloApiException { Status: 429 } api => new(ApiFailureText.TooManyRequests(api.RetryAfter), canRetry: true),
-        SiloApiException { Status: 503 } => new(ApiFailureText.Busy, canRetry: true),
-        SiloApiException api => new(AppText.Get("granary.player.error.startFailed", ("status", api.Status)), canRetry: true),
+        SiloApiException { Status: 429 } api => new(ApiFailureText.TooManyRequests(api.RetryAfter), canRetry: true) { RetryAfter = api.RetryAfter },
+        SiloApiException { Status: 503 } api => new(ApiFailureText.Busy, canRetry: true) { RetryAfter = api.RetryAfter },
+        SiloApiException api => new(AppText.Get("granary.player.error.startFailed", ("status", api.Status)), canRetry: true) { RetryAfter = api.RetryAfter },
         _ => new(ApiFailureText.ForTransport(ex), canRetry: true),
     };
 

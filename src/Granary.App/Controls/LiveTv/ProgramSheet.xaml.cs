@@ -303,5 +303,9 @@ public sealed partial class ProgramSheet : UserControl
 
     public Brush StarBrush(bool isFavorite) => (Brush)Application.Current.Resources[isFavorite ? "SiloWarningBrush" : "SiloMutedBrush"];
 
+    public Brush WatchFill(bool isOn) => isOn ? (Brush)Application.Current.Resources["SiloPrimaryBrush"] : TvLook.Solid(TvLook.Secondary);
+
+    public Brush WatchInk(bool isOn) => (Brush)Application.Current.Resources[isOn ? "SiloOnPrimaryBrush" : "SiloForegroundBrush"];
+
     public Brush Accent(TvChannelLook channel) => TvLook.Accent(channel.Color);
 }

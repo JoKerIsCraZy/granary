@@ -29,6 +29,7 @@ using Granary.Core.Controller;
 using Granary.Core.Downloads;
 using Granary.Core.Http;
 using Granary.Core.LiveTv;
+using Granary.Core.LiveTv.Watch;
 using Granary.Core.Overlays;
 using Granary.Core.Playback;
 using Granary.Core.Playback.Themes;
@@ -396,6 +397,16 @@ public static class CoreServiceCollectionExtensions
         services.AddSingleton(sp => new LiveTvChoices(LiveTvChoices.DefaultPath, sp.GetRequiredService<ISessionManager>(),
             sp.GetRequiredService<ILogger<LiveTvChoices>>()));
         services.AddTransient<ViewModels.LiveTv.LiveTvViewModel>();
+        // Watching a channel. The address of a live stream is the right to it: its requests are not logged.
+        services.AddSingleton<LastTvChannel>();
+        services.AddSingleton<ChannelOpener>();
+        services.AddSingleton<LiveHevcMarks>();
+        services.AddHttpClient(LivePlaylistReader.HttpClientName, client => client.Timeout = TimeSpan.FromSeconds(10)).RemoveAllLoggers();
+        services.AddTransient<LivePlaylistReader>();
+        services.AddTransient<IChannelParts, ChannelParts>();
+        // Made and disposed by the player: one resolved from the container would live as long as the app.
+        services.AddSingleton<Func<ViewModels.LiveTv.ChannelWatchViewModel>>(sp =>
+            () => ActivatorUtilities.CreateInstance<ViewModels.LiveTv.ChannelWatchViewModel>(sp));
     }
 
     // The server's events for the signed-in profile (docs/api-contract.md, 12): one connection for as long as the app runs.
