@@ -606,7 +606,7 @@ public sealed partial class PlaybackSettingsViewModel : ObservableObject, IDispo
         {
             return;
         }
-        Save(key, value, shown, show, failure, async () =>
+        _ = Save(key, value, shown, show, failure, async () =>
         {
             if (json is { } stored)
             {
@@ -625,13 +625,19 @@ public sealed partial class PlaybackSettingsViewModel : ObservableObject, IDispo
         _sources[key] = SettingScopes.Profile;
     }
 
-    private void Save<T>(string key, T value, Func<T> shown, Action<T> show, string failure, Func<Task> write)
+    private Task Save<T>(string key, T value, Func<T> shown, Action<T> show, string failure, Func<Task> write)
     {
         ErrorMessage = "";
-        _ = _saves.RunAsync(
-            write,
+        var owner = _settings.Owner;
+        return _saves.RunAsync(
+            // Another profile acting by the time its turn comes: the choice was not that one's.
+            () => _settings.Owner == owner ? write() : Task.CompletedTask,
             saved =>
             {
+                if (_settings.Owner != owner)
+                {
+                    return;
+                }
                 if (saved)
                 {
                     _confirmed[key] = value;
