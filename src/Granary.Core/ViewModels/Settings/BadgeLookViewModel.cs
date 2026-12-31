@@ -158,7 +158,7 @@ public sealed partial class BadgeLookViewModel : ObservableObject
         }
         var style = prefs.Style ?? OverlayStyle.None;
         IsSupported = _settings.SupportsStyles;
-        HasChanges = prefs.Style is not null;
+        HasChanges = prefs.HasStyle;
         foreach (var (choice, isOn) in _choices)
         {
             choice.IsSelected = isOn(style);

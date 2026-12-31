@@ -141,6 +141,9 @@ public sealed record CardOverlayPrefs(OverlayPresetId Preset, IReadOnlyList<stri
         };
     }
 
+    /// <summary>A style is stored on top of <see cref="Preset"/>, be it only in fields Granary does not draw.</summary>
+    public bool HasStyle => Style is not null || KeptMembers.Has(Kept, "style");
+
     /// <summary>The badges in <see cref="Preset"/> as it is.</summary>
     public CardOverlayPrefs WithoutStyle() => this with { Style = null, Kept = KeptMembers.With(Kept, "style", null) };
 
