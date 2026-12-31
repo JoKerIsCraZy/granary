@@ -33,7 +33,7 @@ public enum PadActionKind
     /// <summary>X: plays or pauses wherever focus is.</summary>
     TogglePause,
 
-    /// <summary>A while Skip Intro or the next episode's card shows.</summary>
+    /// <summary>A while Skip Intro shows.</summary>
     TriggerPrompt,
 
     /// <summary>The bar shows and takes focus.</summary>

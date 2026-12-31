@@ -225,6 +225,11 @@ profiles.farm.windmill
 # src/Granary.Core/ViewModels.
 requests.error.create
 requests.error.follow
+settings.nextUp.atEnd
+settings.nextUp.minutesBeforeEnd
+settings.nextUp.secondsBeforeEnd
+settings.nextUp.title
+settings.off
 
 # A setting's name, description and choices as Silo's settings manifest words them for every client
 # (settingsManifest.<key>.label, .description, .option.<value>), where the web's settings pages show them for the same
@@ -5249,8 +5254,6 @@ web.player.jellyfinSession.label
 web.player.jellyfinSession.title
 web.player.loadingVideo
 web.player.minimize
-web.player.nextEpisode.countdown
-web.player.nextEpisode.episodeLine
 web.player.quality.auto
 web.player.quality.bitrateKbps
 web.player.quality.bitrateMbps
@@ -6034,8 +6037,6 @@ web.settings.overlays.preset.vibrant.label
 web.settings.playback.autoPlayNext.description
 web.settings.playback.maxBitrate.description
 web.settings.playback.maxBitrate.saveFailed
-web.settings.playback.nextEpisode.previewDescription
-web.settings.playback.nextEpisode.previewLabel
 web.settings.playback.nextEpisode.title
 web.settings.playback.quality.autoDescription
 web.settings.playback.quality.description

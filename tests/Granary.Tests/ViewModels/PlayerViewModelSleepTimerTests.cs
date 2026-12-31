@@ -232,11 +232,6 @@ public sealed class PlayerViewModelSleepTimerTests
         Assert.Equal("Sleep", viewModel.SleepTimerText);
         Assert.Equal("End of episode", viewModel.SleepTimerStatus);
 
-        // The card names the next episode, but counts nothing down: it will not start by itself.
-        PlayTo(2045);
-        Assert.True(viewModel.IsNextUpCardShown);
-        Assert.Equal("UP NEXT", viewModel.NextUpCardHeading);
-
         PlaysToItsEnd();
         Assert.True(viewModel.IsNextUpScreenShown);
         Assert.False(viewModel.IsNextUpCountingDown);

@@ -37,8 +37,7 @@ public sealed partial class PlayerPage
 
     private void AnnounceSkipCaption() => Announcer.Announce(this, ViewModel.SkipCaption, "SkipPrompt");
 
-    // A prompt that appears takes focus, as the intro pill of Silo's TV app does (TvIntroAutoSkipBanner's autoFocus): the
-    // skip pill, or the next episode's Play Now. Enter, a remote's OK and a game controller's A then press what the viewer
+    // The skip pill takes focus as it appears, as the intro pill of Silo's TV app does (TvIntroAutoSkipBanner's autoFocus). Enter, a remote's OK and a game controller's A then press what the viewer
     // sees focus on. Asked a turn later, once the prompt shows. Never the Skip Intro that comes back with the controls after
     // its time ran out: Silo's design for intro skipping has it take no focus, as the web's untimed offer.
     private void FocusPromptSoon() => DispatcherQueue.TryEnqueue(() => FocusPrompt(fromControls: false));
@@ -58,17 +57,15 @@ public sealed partial class PlayerPage
         {
             return false;
         }
-        ButtonBase? prompt = ViewModel.HasSkipPrompt && !ViewModel.IsSkipPromptWithControls ? SkipButton
-            : ViewModel.IsNextUpCardShown ? NextUpPlayButton
-            : null;
-        return prompt is not null && prompt.Focus(_lastInputWasKey ? FocusState.Keyboard : FocusState.Programmatic);
+        return ViewModel.HasSkipPrompt && !ViewModel.IsSkipPromptWithControls
+            && SkipButton.Focus(_lastInputWasKey ? FocusState.Keyboard : FocusState.Programmatic);
     }
 
     // The timed pill whose time ran out with the controls up stays as the offer without a timer, and gives up the focus it
     // had, as the web's IntroSkipButton blurs: the next OK then shows the controls' focus, not a skip.
     private void ReleaseExpiredPrompt()
     {
-        if (FocusedPrompt() is { } focused && IsWithin(focused, SkipPrompt))
+        if (FocusedPrompt() is not null)
         {
             Focus(FocusState.Programmatic);
         }
@@ -83,10 +80,8 @@ public sealed partial class PlayerPage
         }
     }
 
-    // The focused button of the skip pill or of the next episode's card. The arrows and a pad's D-pad go on as on the
+    // The skip pill's button while it has focus. The arrows and a pad's D-pad go on as on the
     // picture while it has focus: Left and Right seek, Up brings the bar.
     private ButtonBase? FocusedPrompt() =>
-        FocusManager.GetFocusedElement(XamlRoot) is ButtonBase button && (IsWithin(button, SkipPrompt) || IsWithin(button, NextUpCard))
-            ? button
-            : null;
+        FocusManager.GetFocusedElement(XamlRoot) is ButtonBase button && IsWithin(button, SkipPrompt) ? button : null;
 }

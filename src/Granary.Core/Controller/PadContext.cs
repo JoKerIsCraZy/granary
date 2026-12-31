@@ -21,7 +21,7 @@ public enum PadFocus
 }
 
 /// <summary>What the window knows when a pad reading comes.</summary>
-/// <param name="HasPrompt">Skip Intro or the next episode's card shows: A on the picture takes it.</param>
+/// <param name="HasPrompt">Skip Intro shows: A on the picture takes it.</param>
 /// <param name="CanSeek">The title can be sought right now.</param>
 /// <param name="SkipBackSeconds">The profile's step back, the first step of a seek to the left.</param>
 /// <param name="SkipForwardSeconds">The profile's step forward.</param>
