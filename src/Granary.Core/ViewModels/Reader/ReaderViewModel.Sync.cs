@@ -231,7 +231,7 @@ public sealed partial class ReaderViewModel
         _saved = null;
         _config = null;
         _canSaveProgress = false;
-        _pendingNote = null;
+        _pendingNotes.Clear();
         CanAnnotate = false;
         SavingNote = false;
         Notes = [];

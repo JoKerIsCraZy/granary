@@ -128,6 +128,36 @@ public sealed partial class ReaderTests
     }
 
     [Fact]
+    public async Task ALostBookmarkReplyRetainsItsIdAcrossOtherBookmarksUntilAcknowledged()
+    {
+        var ids = new List<string>();
+        _server.Map(Notes, async (request, token) =>
+        {
+            if (request.Method == HttpMethod.Get)
+            {
+                return BrowseFakeSilo.Json("""{"items":[]}""");
+            }
+            using var body = JsonDocument.Parse(await request.Content!.ReadAsStringAsync(token));
+            var id = body.RootElement.GetProperty("id").GetString()!;
+            ids.Add(id);
+            if (ids.Count == 1)
+            {
+                throw new HttpRequestException();
+            }
+            return BrowseFakeSilo.Json(Mark.Replace("a123", id, StringComparison.Ordinal));
+        });
+        var vm = await OpenAsync();
+        Assert.False(await vm.BookmarkAsync(.25));
+        Assert.True(await vm.BookmarkAsync(.5));
+        Assert.True(await vm.BookmarkAsync(.25));
+        Assert.True(await vm.BookmarkAsync(.25));
+        Assert.Equal(ids[0], ids[2]);
+        Assert.NotEqual(ids[0], ids[1]);
+        Assert.NotEqual(ids[0], ids[3]);
+        await vm.CloseAsync();
+    }
+
+    [Fact]
     public async Task APageBookmarkTargetsTheDisplayedPageInsteadOfTheFollowingPage()
     {
         _server.Map(Notes, async (req, token) =>

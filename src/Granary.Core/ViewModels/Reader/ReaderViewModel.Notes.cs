@@ -9,7 +9,7 @@ namespace Granary.Core.ViewModels.Reader;
 
 public sealed partial class ReaderViewModel
 {
-    private AddEbookNote? _pendingNote;
+    private readonly Dictionary<string, AddEbookNote> _pendingNotes = new(StringComparer.Ordinal);
 
     [ObservableProperty]
     public partial IReadOnlyList<EbookNote> Notes { get; private set; } = [];
@@ -67,10 +67,10 @@ public sealed partial class ReaderViewModel
         }
 
         // A POST that lost its reply may have succeeded. Retrying the same intent must reuse its id.
-        string id = _pendingNote is { } pending && pending.Kind == kind && pending.Location == location && pending.Note == note &&
-            pending.SelectedText == selectedText && JsonNode.DeepEquals(metadata, pending.Metadata) ? pending.Id : Guid.NewGuid().ToString("D");
-        var change = new AddEbookNote(id, kind, location, note, selectedText, selection is null ? null : "highlight",
-            selection is null ? null : "#facc15", metadata);
+        var change = _pendingNotes.Values.FirstOrDefault(p => p.Kind == kind && p.Location == location && p.Note == note &&
+            p.SelectedText == selectedText && JsonNode.DeepEquals(metadata, p.Metadata)) ??
+            new AddEbookNote(Guid.NewGuid().ToString("D"), kind, location, note, selectedText, selection is null ? null : "highlight",
+                selection is null ? null : "#facc15", metadata);
         return WriteNoteAsync(null, change, null);
     }
 
@@ -91,7 +91,7 @@ public sealed partial class ReaderViewModel
             EbookNote? saved = null;
             if (change is not null)
             {
-                _pendingNote = change;
+                _pendingNotes[change.Id] = change;
                 saved = await api.AddAsync(v, change, ct);
             }
             else if (text is not null)
@@ -116,7 +116,7 @@ public sealed partial class ReaderViewModel
             Notes = saved is null ? [.. others] : [saved, .. others];
             if (change is not null)
             {
-                _pendingNote = null;
+                _pendingNotes.Remove(change.Id);
             }
             return true;
         }
