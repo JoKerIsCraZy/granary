@@ -116,9 +116,18 @@ public sealed class WatchPartyPanelTests : IAsyncDisposable
 
         Assert.Equal([("Elena (you)", "Ready"), ("Maya", "Buffering")], panel.Viewers.Select(v => (v.Name, v.State)));
 
+        // The rows are made anew on the socket's thread here: read only once the panel says they are all there.
+        var shown = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        panel.PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName == nameof(panel.HasViewers))
+            {
+                shown.TrySetResult();
+            }
+        };
         _sockets[0].Push(WatchPartyPayloads.Snapshot(Playing(maya: "\"is_syncing\": true", generation: 4)));
-        await ServerPlaybackFixture.Until(() => panel.Viewers.Count == 2 && panel.Viewers[1].State == "Syncing", "Maya syncing");
-        Assert.Equal("Connected", panel.Viewers[0].State);
+        await shown.Task.WaitAsync(TimeSpan.FromSeconds(5), TestContext.Current.CancellationToken);
+        Assert.Equal([("Elena (you)", "Connected"), ("Maya", "Syncing")], panel.Viewers.Select(v => (v.Name, v.State)));
     }
 
     [Fact]

@@ -81,8 +81,8 @@ public static class ActivityIndicatorPlace
     /// <summary>The button's width.</summary>
     public const double Size = 36;
 
-    /// <summary>The room kept between the button and a control beside it.</summary>
-    public const double Gap = 8;
+    /// <summary>The room kept between the button and a control beside it, as on the web.</summary>
+    public const double Gap = 18;
 
     /// <summary>How far in from the page's right edge the button's room reaches.</summary>
     public const double Room = EdgeMargin + Size + Gap;

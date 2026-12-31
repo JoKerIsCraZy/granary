@@ -24,9 +24,7 @@
             </StackPanel>
         </Button>
         <!-- The file's name: not a text. -->
-        <TextBlock Margin="0,12,0,0" Text="mpv.conf" Style="{StaticResource SiloSettingsPageTitleStyle}" AutomationProperties.HeadingLevel="Level1" />
-        <TextBlock Margin="0,8,0,24" Style="{StaticResource SiloSettingsMutedTextStyle}" FontSize="14"
-                   Text="{x:Bind t:AppText.Get('granary.settings.mpv.editor.lead')}" />
+        <controls:PageHeader Margin="0,12,0,24" Title="mpv.conf" Subtitle="{x:Bind t:AppText.Get('granary.settings.mpv.editor.lead')}" />
         <InfoBar IsOpen="{x:Bind controls:SettingsText.Has(ViewModel.Message), Mode=OneWay}" Severity="Error" IsClosable="False"
                  Message="{x:Bind ViewModel.Message, Mode=OneWay}" Margin="0,0,0,16" />
 

@@ -21,58 +21,50 @@
 
         <ScrollViewer x:Name="Scroller" XYFocusKeyboardNavigation="Enabled" Margin="{x:Bind controls:BrowseHero.RowsViewMargin(ViewModel.Hero.HasTitle, Hero.Sizes), Mode=OneWay}">
             <StackPanel Padding="{x:Bind controls:BrowseHero.RowsPadding(ViewModel.Hero.HasTitle, Hero.Sizes), Mode=OneWay}" Spacing="32">
-                <Grid ColumnSpacing="32">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="Auto" />
-                    </Grid.ColumnDefinitions>
-                    <StackPanel Spacing="6">
-                        <TextBlock Text="{x:Bind t:AppText.Get('web.recommendations.title')}" Style="{StaticResource SiloDisplayTextStyle}" AutomationProperties.HeadingLevel="Level1" />
-                        <TextBlock Text="{x:Bind ViewModel.Subtitle, Mode=OneWay}" Style="{StaticResource SiloBodyTextStyle}"
-                                   Foreground="{StaticResource SiloMutedBrush}" TextWrapping="Wrap" />
-                    </StackPanel>
-
-                    <!-- Your Taste Profile: genres as filled pills, directors as outlined ones. -->
-                    <Border Grid.Column="1" MaxWidth="420" Padding="20" CornerRadius="12" Background="#0AFFFFFF"
-                            BorderBrush="{StaticResource SiloBorderBrush}" BorderThickness="1" VerticalAlignment="Top"
-                            Visibility="{x:Bind ViewModel.HasTasteProfile, Mode=OneWay}">
-                        <StackPanel Spacing="16">
-                            <TextBlock Text="{x:Bind t:AppText.Get('web.recommendations.tasteProfile')}" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" FontSize="16"
-                                       Foreground="{StaticResource SiloForegroundBrush}" AutomationProperties.HeadingLevel="Level2" />
-                            <StackPanel Spacing="8" Visibility="{x:Bind ViewModel.HasTopGenres, Mode=OneWay}">
-                                <TextBlock x:Name="TopGenresHeading" Style="{StaticResource SiloOverlineTextStyle}" />
-                                <ItemsRepeater ItemsSource="{x:Bind ViewModel.TopGenres, Mode=OneWay}">
-                                    <ItemsRepeater.Layout>
-                                        <controls:WrapLayout />
-                                    </ItemsRepeater.Layout>
-                                    <ItemsRepeater.ItemTemplate>
-                                        <DataTemplate x:DataType="x:String">
-                                            <Border Padding="10,2,10,3" CornerRadius="10" Background="#1FFFFFFF">
-                                                <TextBlock Text="{x:Bind}" FontSize="12" FontFamily="{StaticResource SiloFontMedium}" FontWeight="Medium"
-                                                           Foreground="{StaticResource SiloForegroundBrush}" />
-                                            </Border>
-                                        </DataTemplate>
-                                    </ItemsRepeater.ItemTemplate>
-                                </ItemsRepeater>
+                <controls:PageHeader Title="{x:Bind t:AppText.Get('web.recommendations.title')}" Subtitle="{x:Bind ViewModel.Subtitle, Mode=OneWay}">
+                    <controls:PageHeader.Actions>
+                        <!-- Your Taste Profile: genres as filled pills, directors as outlined ones. -->
+                        <Border MaxWidth="420" Padding="20" CornerRadius="12" Background="#0AFFFFFF"
+                                BorderBrush="{StaticResource SiloBorderBrush}" BorderThickness="1" VerticalAlignment="Top"
+                                Visibility="{x:Bind ViewModel.HasTasteProfile, Mode=OneWay}">
+                            <StackPanel Spacing="16">
+                                <TextBlock Text="{x:Bind t:AppText.Get('web.recommendations.tasteProfile')}" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" FontSize="16"
+                                           Foreground="{StaticResource SiloForegroundBrush}" AutomationProperties.HeadingLevel="Level2" />
+                                <StackPanel Spacing="8" Visibility="{x:Bind ViewModel.HasTopGenres, Mode=OneWay}">
+                                    <TextBlock x:Name="TopGenresHeading" Style="{StaticResource SiloOverlineTextStyle}" />
+                                    <ItemsRepeater ItemsSource="{x:Bind ViewModel.TopGenres, Mode=OneWay}">
+                                        <ItemsRepeater.Layout>
+                                            <controls:WrapLayout />
+                                        </ItemsRepeater.Layout>
+                                        <ItemsRepeater.ItemTemplate>
+                                            <DataTemplate x:DataType="x:String">
+                                                <Border Padding="10,2,10,3" CornerRadius="10" Background="#1FFFFFFF">
+                                                    <TextBlock Text="{x:Bind}" FontSize="12" FontFamily="{StaticResource SiloFontMedium}" FontWeight="Medium"
+                                                               Foreground="{StaticResource SiloForegroundBrush}" />
+                                                </Border>
+                                            </DataTemplate>
+                                        </ItemsRepeater.ItemTemplate>
+                                    </ItemsRepeater>
+                                </StackPanel>
+                                <StackPanel Spacing="8" Visibility="{x:Bind ViewModel.HasFavoriteDirectors, Mode=OneWay}">
+                                    <TextBlock x:Name="FavoriteDirectorsHeading" Style="{StaticResource SiloOverlineTextStyle}" />
+                                    <ItemsRepeater ItemsSource="{x:Bind ViewModel.FavoriteDirectors, Mode=OneWay}">
+                                        <ItemsRepeater.Layout>
+                                            <controls:WrapLayout />
+                                        </ItemsRepeater.Layout>
+                                        <ItemsRepeater.ItemTemplate>
+                                            <DataTemplate x:DataType="x:String">
+                                                <Border Padding="10,2,10,3" CornerRadius="10" BorderBrush="{StaticResource SiloBorderBrush}" BorderThickness="1">
+                                                    <TextBlock Text="{x:Bind}" FontSize="12" Foreground="{StaticResource SiloForegroundBrush}" />
+                                                </Border>
+                                            </DataTemplate>
+                                        </ItemsRepeater.ItemTemplate>
+                                    </ItemsRepeater>
+                                </StackPanel>
                             </StackPanel>
-                            <StackPanel Spacing="8" Visibility="{x:Bind ViewModel.HasFavoriteDirectors, Mode=OneWay}">
-                                <TextBlock x:Name="FavoriteDirectorsHeading" Style="{StaticResource SiloOverlineTextStyle}" />
-                                <ItemsRepeater ItemsSource="{x:Bind ViewModel.FavoriteDirectors, Mode=OneWay}">
-                                    <ItemsRepeater.Layout>
-                                        <controls:WrapLayout />
-                                    </ItemsRepeater.Layout>
-                                    <ItemsRepeater.ItemTemplate>
-                                        <DataTemplate x:DataType="x:String">
-                                            <Border Padding="10,2,10,3" CornerRadius="10" BorderBrush="{StaticResource SiloBorderBrush}" BorderThickness="1">
-                                                <TextBlock Text="{x:Bind}" FontSize="12" Foreground="{StaticResource SiloForegroundBrush}" />
-                                            </Border>
-                                        </DataTemplate>
-                                    </ItemsRepeater.ItemTemplate>
-                                </ItemsRepeater>
-                            </StackPanel>
-                        </StackPanel>
-                    </Border>
-                </Grid>
+                        </Border>
+                    </controls:PageHeader.Actions>
+                </controls:PageHeader>
 
                 <ProgressRing IsActive="{x:Bind ViewModel.IsLoading, Mode=OneWay}" Visibility="{x:Bind ViewModel.IsLoading, Mode=OneWay}"
                               Width="32" Height="32" Margin="0,48" HorizontalAlignment="Center" AutomationProperties.Name="{x:Bind t:AppText.Get('granary.forYou.loading')}" />
