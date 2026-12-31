@@ -2067,6 +2067,10 @@ commands on Activity, decide requests, handle issues and manage accounts, invita
   grey dot) and Users (the eight
   most recently active: initial, name, an "owner" or "admin" badge, the email, "Last active", Active or a red Disabled).
   Recent Activity: "alex (Kids) started watching Dark", "5m ago · Granary 0.3.0". Each card says its own failure in red.
+- **Diagnostics** follows Silo Web's `AdminDiagnostics.tsx`. The client uploads switch and retention period sit
+  beside the title. The six filters wrap above an eight-column list. Opening a row places the detail sheet at
+  the right edge. The sheet includes device information, crash summary, links to correlated logs, report sizes
+  and the original JSON manifest. Only ready reports offer a download. Deletion requires a second confirmation.
 - **Activity** (`AdminActivityView` on `AdminActivityViewModel`, the web's Activity): "Activity", "2 active streams across
   1 node", the live badge, Refresh, and "AUTO REFRESH · Every 10 s" where the web says its realtime state (Granary
   reads the streams again every ten seconds). A notice bar for what a command or Refresh answered. IP Lookup (an

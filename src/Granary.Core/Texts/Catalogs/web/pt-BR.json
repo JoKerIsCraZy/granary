@@ -4631,10 +4631,3882 @@
       "value": "Plataforma"
     }
   ],
+  "web.admin.devices.groupBy.user": [
+    {
+      "type": 0,
+      "value": "Usuário"
+    }
+  ],
+  "web.admin.devices.jsonEditor.help": [
+    {
+      "type": 0,
+      "value": "Edite o valor bruto. Um JSON inválido é salvo como está e pode fazer os clientes voltarem aos valores padrão."
+    }
+  ],
+  "web.admin.devices.jsonEditor.save": [
+    {
+      "type": 0,
+      "value": "Salvar substituição"
+    }
+  ],
+  "web.admin.devices.jsonEditor.titleFallback": [
+    {
+      "type": 0,
+      "value": "JSON"
+    }
+  ],
+  "web.admin.devices.list.clearAll": [
+    {
+      "type": 0,
+      "value": "limpar tudo"
+    }
+  ],
+  "web.admin.devices.list.count": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " dispositivo"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " de dispositivos"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " dispositivos"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.devices.list.countOfTotal": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 8,
+              "value": "muted",
+              "children": [
+                {
+                  "type": 0,
+                  "value": " de "
+                },
+                {
+                  "type": 1,
+                  "value": "total"
+                }
+              ]
+            },
+            {
+              "type": 0,
+              "value": " dispositivo"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 8,
+              "value": "muted",
+              "children": [
+                {
+                  "type": 0,
+                  "value": " de "
+                },
+                {
+                  "type": 1,
+                  "value": "total"
+                }
+              ]
+            },
+            {
+              "type": 0,
+              "value": " de dispositivos"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 8,
+              "value": "muted",
+              "children": [
+                {
+                  "type": 0,
+                  "value": " de "
+                },
+                {
+                  "type": 1,
+                  "value": "total"
+                }
+              ]
+            },
+            {
+              "type": 0,
+              "value": " dispositivos"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.devices.readout.acrossProfiles": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "em "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " perfil"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "em "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " de perfis"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "em "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " perfis"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.devices.readout.aligned": [
+    {
+      "type": 0,
+      "value": "alinhado com a frota de "
+    },
+    {
+      "type": 1,
+      "value": "platform"
+    }
+  ],
+  "web.admin.devices.readout.lastUpdate": [
+    {
+      "type": 0,
+      "value": "Última atualização"
+    }
+  ],
+  "web.admin.devices.readout.moreProfiles": [
+    {
+      "type": 0,
+      "value": "+ "
+    },
+    {
+      "type": 1,
+      "value": "count"
+    },
+    {
+      "type": 0,
+      "value": " outros"
+    }
+  ],
+  "web.admin.devices.readout.overrides": [
+    {
+      "type": 0,
+      "value": "Substituições"
+    }
+  ],
+  "web.admin.devices.readout.profilesTouched": [
+    {
+      "type": 0,
+      "value": "Perfis envolvidos"
+    }
+  ],
+  "web.admin.devices.readout.status": [
+    {
+      "type": 0,
+      "value": "Status"
+    }
+  ],
+  "web.admin.devices.readout.statusAnomaly": [
+    {
+      "type": 0,
+      "value": "Anomalia"
+    }
+  ],
+  "web.admin.devices.readout.statusNormal": [
+    {
+      "type": 0,
+      "value": "Normal"
+    }
+  ],
+  "web.admin.devices.resetProfile.confirm": [
+    {
+      "type": 0,
+      "value": "Redefinir tudo"
+    }
+  ],
+  "web.admin.devices.resetProfile.description": [
+    {
+      "type": 0,
+      "value": "Todas as substituições deste perfil neste dispositivo serão limpas."
+    }
+  ],
+  "web.admin.devices.resetProfile.title": [
+    {
+      "type": 0,
+      "value": "Redefinir as substituições de "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "?"
+    }
+  ],
+  "web.admin.devices.resetProfile.titleFallback": [
+    {
+      "type": 0,
+      "value": "Redefinir perfil"
+    }
+  ],
+  "web.admin.devices.resetSetting.confirm": [
+    {
+      "type": 0,
+      "value": "Redefinir substituição"
+    }
+  ],
+  "web.admin.devices.resetSetting.description": [
+    {
+      "type": 0,
+      "value": "A substituição será removida e o dispositivo voltará ao padrão do perfil."
+    }
+  ],
+  "web.admin.devices.resetSetting.title": [
+    {
+      "type": 0,
+      "value": "Redefinir esta substituição?"
+    }
+  ],
+  "web.admin.devices.row.anomalyAriaLabel": [
+    {
+      "type": 0,
+      "value": "anomalia"
+    }
+  ],
+  "web.admin.devices.row.anomalyTitle": [
+    {
+      "type": 0,
+      "value": "Anomalia: o padrão de substituições difere do de outros dispositivos da plataforma, ou o dispositivo está inativo"
+    }
+  ],
+  "web.admin.devices.scope.allDevices": [
+    {
+      "type": 0,
+      "value": "Todos os dispositivos"
+    }
+  ],
+  "web.admin.devices.scope.withOverrides": [
+    {
+      "type": 0,
+      "value": "Dispositivos com substituições"
+    }
+  ],
+  "web.admin.devices.search.clear": [
+    {
+      "type": 0,
+      "value": "Limpar pesquisa"
+    }
+  ],
+  "web.admin.devices.search.placeholder": [
+    {
+      "type": 0,
+      "value": "Buscar aparelhos, usuários, IDs, perfis…"
+    }
+  ],
+  "web.admin.devices.separator": [
+    {
+      "type": 0,
+      "value": "·"
+    }
+  ],
+  "web.admin.devices.settingsScope.allSettings": [
+    {
+      "type": 0,
+      "value": "Todas as configurações"
+    }
+  ],
+  "web.admin.devices.settingsScope.noOverrides": [
+    {
+      "type": 0,
+      "value": "Este dispositivo ainda não tem substituições, então todas as configurações do dispositivo são mostradas"
+    }
+  ],
+  "web.admin.devices.settingsScope.noProfile": [
+    {
+      "type": 0,
+      "value": "Este dispositivo ainda não tem um perfil registrado"
+    }
+  ],
+  "web.admin.devices.settingsScope.overrides": [
+    {
+      "type": 0,
+      "value": "Substituições"
+    }
+  ],
+  "web.admin.devices.stats.anomalies": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "anomalia"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "de anomalias"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "anomalias"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.devices.stats.density": [
+    {
+      "type": 0,
+      "value": "densidade"
+    }
+  ],
+  "web.admin.devices.stats.devices": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "dispositivo"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "de dispositivos"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "dispositivos"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.devices.stats.overrides": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "substituição"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "de substituições"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "substituições"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.devices.stats.profiles": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "perfil"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "de perfis"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "perfis"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.devices.stats.users": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "usuário"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "de usuários"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "usuários"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.devices.subtitle": [
+    {
+      "type": 0,
+      "value": "Inspecione, ajuste e redefina as substituições de reprodução por perfil em toda a frota. Filtre por usuário, plataforma ou padrão de substituições. Pressione "
+    },
+    {
+      "type": 8,
+      "value": "kbd",
+      "children": [
+        {
+          "type": 1,
+          "value": "shortcut"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": " para ir para outra página de administração."
+    }
+  ],
+  "web.admin.devices.subtitleBrightnessTitle": [
+    {
+      "type": 0,
+      "value": "Brilho das legendas"
+    }
+  ],
+  "web.admin.devices.title": [
+    {
+      "type": 0,
+      "value": "Dispositivos"
+    }
+  ],
+  "web.admin.devices.unnamedDevice": [
+    {
+      "type": 0,
+      "value": "Dispositivo sem nome"
+    }
+  ],
+  "web.admin.diagnostics.banner.disabled": [
+    {
+      "type": 0,
+      "value": "Os envios de diagnósticos dos clientes estão desativados no momento. Use a chave Envios dos clientes acima para ativá-los. Relatórios do período em que o recurso estava ativado ainda podem estar disponíveis abaixo."
+    }
+  ],
+  "web.admin.diagnostics.banner.storageUnavailable": [
+    {
+      "type": 0,
+      "value": "O armazenamento de diagnósticos dos clientes está indisponível no momento. Os metadados dos relatórios existentes ainda podem estar disponíveis abaixo."
+    }
+  ],
+  "web.admin.diagnostics.columns.bundle": [
+    {
+      "type": 0,
+      "value": "Pacote"
+    }
+  ],
+  "web.admin.diagnostics.columns.platform": [
+    {
+      "type": 0,
+      "value": "Plataforma"
+    }
+  ],
+  "web.admin.diagnostics.columns.received": [
+    {
+      "type": 0,
+      "value": "Recebido"
+    }
+  ],
+  "web.admin.diagnostics.columns.shortId": [
+    {
+      "type": 0,
+      "value": "ID curto"
+    }
+  ],
+  "web.admin.diagnostics.columns.state": [
+    {
+      "type": 0,
+      "value": "Estado"
+    }
+  ],
+  "web.admin.diagnostics.columns.summary": [
+    {
+      "type": 0,
+      "value": "Resumo"
+    }
+  ],
+  "web.admin.diagnostics.columns.type": [
+    {
+      "type": 0,
+      "value": "Tipo"
+    }
+  ],
+  "web.admin.diagnostics.columns.user": [
+    {
+      "type": 0,
+      "value": "Usuário"
+    }
+  ],
+  "web.admin.diagnostics.delete.confirm": [
+    {
+      "type": 0,
+      "value": "Excluir relatório"
+    }
+  ],
+  "web.admin.diagnostics.delete.description": [
+    {
+      "type": 0,
+      "value": "Isso exclui permanentemente o relatório "
+    },
+    {
+      "type": 1,
+      "value": "id"
+    },
+    {
+      "type": 0,
+      "value": " e o pacote enviado."
+    }
+  ],
+  "web.admin.diagnostics.delete.title": [
+    {
+      "type": 0,
+      "value": "Excluir relatório de diagnóstico?"
+    }
+  ],
+  "web.admin.diagnostics.detail.app": [
+    {
+      "type": 0,
+      "value": "App"
+    }
+  ],
+  "web.admin.diagnostics.detail.appVersionWithBuild": [
+    {
+      "type": 1,
+      "value": "version"
+    },
+    {
+      "type": 0,
+      "value": " ("
+    },
+    {
+      "type": 1,
+      "value": "build"
+    },
+    {
+      "type": 0,
+      "value": ")"
+    }
+  ],
+  "web.admin.diagnostics.detail.captured": [
+    {
+      "type": 0,
+      "value": "Capturado"
+    }
+  ],
+  "web.admin.diagnostics.detail.compressed": [
+    {
+      "type": 0,
+      "value": "Compactado"
+    }
+  ],
+  "web.admin.diagnostics.detail.crashSummary": [
+    {
+      "type": 0,
+      "value": "Resumo da falha"
+    }
+  ],
+  "web.admin.diagnostics.detail.delete": [
+    {
+      "type": 0,
+      "value": "Excluir"
+    }
+  ],
+  "web.admin.diagnostics.detail.device": [
+    {
+      "type": 0,
+      "value": "Dispositivo"
+    }
+  ],
+  "web.admin.diagnostics.detail.download": [
+    {
+      "type": 0,
+      "value": "Baixar pacote"
+    }
+  ],
+  "web.admin.diagnostics.detail.downloadFailed": [
+    {
+      "type": 0,
+      "value": "Não foi possível baixar o relatório de diagnóstico"
+    }
+  ],
+  "web.admin.diagnostics.detail.formFactor": [
+    {
+      "type": 0,
+      "value": "Tipo de dispositivo"
+    }
+  ],
+  "web.admin.diagnostics.detail.manifestJson": [
+    {
+      "type": 0,
+      "value": "JSON completo do manifesto"
+    }
+  ],
+  "web.admin.diagnostics.detail.noPlaybackSessions": [
+    {
+      "type": 0,
+      "value": "Nenhuma sessão de reprodução foi anexada."
+    }
+  ],
+  "web.admin.diagnostics.detail.onlyReadyDownloadable": [
+    {
+      "type": 0,
+      "value": "Só é possível baixar relatórios prontos."
+    }
+  ],
+  "web.admin.diagnostics.detail.os": [
+    {
+      "type": 0,
+      "value": "Sistema operacional"
+    }
+  ],
+  "web.admin.diagnostics.detail.playbackSessions": [
+    {
+      "type": 0,
+      "value": "Sessões de reprodução"
+    }
+  ],
+  "web.admin.diagnostics.detail.preparing": [
+    {
+      "type": 0,
+      "value": "Preparando…"
+    }
+  ],
+  "web.admin.diagnostics.detail.profile": [
+    {
+      "type": 0,
+      "value": "Perfil"
+    }
+  ],
+  "web.admin.diagnostics.detail.received": [
+    {
+      "type": 0,
+      "value": "Recebido"
+    }
+  ],
+  "web.admin.diagnostics.detail.reportId": [
+    {
+      "type": 0,
+      "value": "ID do relatório"
+    }
+  ],
+  "web.admin.diagnostics.detail.state": [
+    {
+      "type": 0,
+      "value": "Estado"
+    }
+  ],
+  "web.admin.diagnostics.detail.uncompressed": [
+    {
+      "type": 0,
+      "value": "Descompactado"
+    }
+  ],
+  "web.admin.diagnostics.detail.user": [
+    {
+      "type": 0,
+      "value": "Usuário"
+    }
+  ],
+  "web.admin.diagnostics.empty.filtered": [
+    {
+      "type": 0,
+      "value": "Nenhum relatório corresponde a estes filtros. Os clientes criam relatórios pela configuração Diagnósticos."
+    }
+  ],
+  "web.admin.diagnostics.empty.title": [
+    {
+      "type": 0,
+      "value": "Nenhum relatório de diagnóstico"
+    }
+  ],
+  "web.admin.diagnostics.empty.unfiltered": [
+    {
+      "type": 0,
+      "value": "Os usuários podem ativar os diagnósticos nas configurações do cliente e depois enviar um relatório de falha ou manual."
+    }
+  ],
+  "web.admin.diagnostics.filters.allPlatforms": [
+    {
+      "type": 0,
+      "value": "Todas as plataformas"
+    }
+  ],
   "web.admin.diagnostics.filters.allTypes": [
     {
       "type": 0,
       "value": "Todos os tipos"
+    }
+  ],
+  "web.admin.diagnostics.filters.apply": [
+    {
+      "type": 0,
+      "value": "Aplicar"
+    }
+  ],
+  "web.admin.diagnostics.filters.clear": [
+    {
+      "type": 0,
+      "value": "Limpar"
+    }
+  ],
+  "web.admin.diagnostics.filters.clearLabel": [
+    {
+      "type": 0,
+      "value": "Limpar filtros de relatórios de diagnóstico"
+    }
+  ],
+  "web.admin.diagnostics.filters.from": [
+    {
+      "type": 0,
+      "value": "De"
+    }
+  ],
+  "web.admin.diagnostics.filters.invalidUserId": [
+    {
+      "type": 0,
+      "value": "O ID do usuário deve ser um número inteiro positivo."
+    }
+  ],
+  "web.admin.diagnostics.filters.platform": [
+    {
+      "type": 0,
+      "value": "Plataforma"
+    }
+  ],
+  "web.admin.diagnostics.filters.reportType": [
+    {
+      "type": 0,
+      "value": "Tipo de relatório"
+    }
+  ],
+  "web.admin.diagnostics.filters.shortId": [
+    {
+      "type": 0,
+      "value": "ID curto"
+    }
+  ],
+  "web.admin.diagnostics.filters.shortIdPlaceholder": [
+    {
+      "type": 0,
+      "value": "ID exato"
+    }
+  ],
+  "web.admin.diagnostics.filters.to": [
+    {
+      "type": 0,
+      "value": "Até"
+    }
+  ],
+  "web.admin.diagnostics.filters.type.abnormalExit": [
+    {
+      "type": 0,
+      "value": "Saída anormal"
+    }
+  ],
+  "web.admin.diagnostics.filters.type.anr": [
+    {
+      "type": 0,
+      "value": "ANR"
+    }
+  ],
+  "web.admin.diagnostics.filters.type.crash": [
+    {
+      "type": 0,
+      "value": "Falha"
+    }
+  ],
+  "web.admin.diagnostics.filters.type.hang": [
+    {
+      "type": 0,
+      "value": "Travamento"
+    }
+  ],
+  "web.admin.diagnostics.filters.type.manual": [
+    {
+      "type": 0,
+      "value": "Manual"
+    }
+  ],
+  "web.admin.diagnostics.filters.type.nativeCrash": [
+    {
+      "type": 0,
+      "value": "Falha nativa"
+    }
+  ],
+  "web.admin.diagnostics.filters.user": [
+    {
+      "type": 0,
+      "value": "Usuário"
+    }
+  ],
+  "web.admin.diagnostics.filters.userAny": [
+    {
+      "type": 0,
+      "value": "Qualquer"
+    }
+  ],
+  "web.admin.diagnostics.hooks.diagnostics.deleteFailed": [
+    {
+      "type": 0,
+      "value": "Não foi possível excluir o relatório de diagnóstico"
+    }
+  ],
+  "web.admin.diagnostics.hooks.diagnostics.deleteSelectProfile": [
+    {
+      "type": 0,
+      "value": "Selecione um perfil de administrador antes de excluir."
+    }
+  ],
+  "web.admin.diagnostics.hooks.diagnostics.reportDeleted": [
+    {
+      "type": 0,
+      "value": "Relatório de diagnóstico excluído"
+    }
+  ],
+  "web.admin.diagnostics.hooks.diagnostics.uploadsDisabled": [
+    {
+      "type": 0,
+      "value": "Envios de diagnósticos dos clientes desativados"
+    }
+  ],
+  "web.admin.diagnostics.hooks.diagnostics.uploadsEnabled": [
+    {
+      "type": 0,
+      "value": "Envios de diagnósticos dos clientes ativados"
+    }
+  ],
+  "web.admin.diagnostics.list.loadError": [
+    {
+      "type": 0,
+      "value": "Não foi possível carregar os relatórios de diagnóstico."
+    }
+  ],
+  "web.admin.diagnostics.list.loading": [
+    {
+      "type": 0,
+      "value": "Carregando relatórios de diagnóstico…"
+    }
+  ],
+  "web.admin.diagnostics.page.clientUploads": [
+    {
+      "type": 0,
+      "value": "Envios dos clientes"
+    }
+  ],
+  "web.admin.diagnostics.page.loading": [
+    {
+      "type": 0,
+      "value": "Carregando…"
+    }
+  ],
+  "web.admin.diagnostics.page.retention": [
+    {
+      "type": 0,
+      "value": "Retenção"
+    }
+  ],
+  "web.admin.diagnostics.page.retentionDays": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " dia"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " de dias"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " dias"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.diagnostics.page.subtitle": [
+    {
+      "type": 0,
+      "value": "Analise relatórios de falhas dos clientes, o contexto do dispositivo e as sessões de reprodução relacionadas."
+    }
+  ],
+  "web.admin.diagnostics.page.title": [
+    {
+      "type": 0,
+      "value": "Diagnósticos dos clientes"
+    }
+  ],
+  "web.admin.diagnostics.pagination.next": [
+    {
+      "type": 0,
+      "value": "Próxima"
+    }
+  ],
+  "web.admin.diagnostics.pagination.page": [
+    {
+      "type": 0,
+      "value": "Página "
+    },
+    {
+      "type": 1,
+      "value": "page"
+    }
+  ],
+  "web.admin.diagnostics.pagination.pageWithMore": [
+    {
+      "type": 0,
+      "value": "Página "
+    },
+    {
+      "type": 1,
+      "value": "page"
+    },
+    {
+      "type": 0,
+      "value": " · Mais relatórios"
+    }
+  ],
+  "web.admin.diagnostics.pagination.previous": [
+    {
+      "type": 0,
+      "value": "Anterior"
+    }
+  ],
+  "web.admin.diagnostics.pagination.refreshing": [
+    {
+      "type": 0,
+      "value": "Atualizando…"
+    }
+  ],
+  "web.admin.diagnostics.reportType.abnormalExit": [
+    {
+      "type": 0,
+      "value": "Saída anormal"
+    }
+  ],
+  "web.admin.diagnostics.reportType.anr": [
+    {
+      "type": 0,
+      "value": "ANR"
+    }
+  ],
+  "web.admin.diagnostics.reportType.crash": [
+    {
+      "type": 0,
+      "value": "Falha"
+    }
+  ],
+  "web.admin.diagnostics.reportType.hang": [
+    {
+      "type": 0,
+      "value": "Travamento"
+    }
+  ],
+  "web.admin.diagnostics.reportType.manual": [
+    {
+      "type": 0,
+      "value": "Manual"
+    }
+  ],
+  "web.admin.diagnostics.reportType.nativeCrash": [
+    {
+      "type": 0,
+      "value": "Falha nativa"
+    }
+  ],
+  "web.admin.diagnostics.row.openLabel": [
+    {
+      "type": 0,
+      "value": "Abrir relatório de diagnóstico "
+    },
+    {
+      "type": 1,
+      "value": "id"
+    }
+  ],
+  "web.admin.diagnostics.row.version": [
+    {
+      "type": 0,
+      "value": "v"
+    },
+    {
+      "type": 1,
+      "value": "version"
+    }
+  ],
+  "web.admin.diagnostics.row.versionWithBuild": [
+    {
+      "type": 0,
+      "value": "v"
+    },
+    {
+      "type": 1,
+      "value": "version"
+    },
+    {
+      "type": 0,
+      "value": " ("
+    },
+    {
+      "type": 1,
+      "value": "build"
+    },
+    {
+      "type": 0,
+      "value": ")"
+    }
+  ],
+  "web.admin.diagnostics.sheet.description": [
+    {
+      "type": 1,
+      "value": "type"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 1,
+      "value": "received"
+    }
+  ],
+  "web.admin.diagnostics.sheet.descriptionFallback": [
+    {
+      "type": 0,
+      "value": "Detalhes do relatório de diagnóstico do cliente"
+    }
+  ],
+  "web.admin.diagnostics.sheet.loadError": [
+    {
+      "type": 0,
+      "value": "Não foi possível carregar os detalhes do relatório."
+    }
+  ],
+  "web.admin.diagnostics.sheet.loading": [
+    {
+      "type": 0,
+      "value": "Carregando detalhes do relatório…"
+    }
+  ],
+  "web.admin.diagnostics.sheet.titleFallback": [
+    {
+      "type": 0,
+      "value": "Relatório"
+    }
+  ],
+  "web.admin.diagnostics.state.failed": [
+    {
+      "type": 0,
+      "value": "Com falha"
+    }
+  ],
+  "web.admin.diagnostics.state.ready": [
+    {
+      "type": 0,
+      "value": "Pronto"
+    }
+  ],
+  "web.admin.diagnostics.state.receiving": [
+    {
+      "type": 0,
+      "value": "Recebendo"
+    }
+  ],
+  "web.admin.diagnostics.userRef": [
+    {
+      "type": 0,
+      "value": "#"
+    },
+    {
+      "type": 1,
+      "value": "id"
+    }
+  ],
+  "web.admin.downloads.controls.countOverflow": [
+    {
+      "type": 0,
+      "value": "99+"
+    }
+  ],
+  "web.admin.downloads.controls.loadMore": [
+    {
+      "type": 0,
+      "value": "Carregar mais"
+    }
+  ],
+  "web.admin.downloads.controls.loadingMore": [
+    {
+      "type": 0,
+      "value": "Carregando…"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.column.copies": [
+    {
+      "type": 0,
+      "value": "Cópias"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.column.device": [
+    {
+      "type": 0,
+      "value": "Dispositivo"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.column.lastSeen": [
+    {
+      "type": 0,
+      "value": "Visto por último"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.column.onDevice": [
+    {
+      "type": 0,
+      "value": "No dispositivo"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.column.person": [
+    {
+      "type": 0,
+      "value": "Pessoa"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.copiesSummary": [
+    {
+      "type": 1,
+      "value": "copies"
+    },
+    {
+      "type": 0,
+      "value": " "
+    },
+    {
+      "type": 8,
+      "value": "muted",
+      "children": [
+        {
+          "type": 0,
+          "value": "· "
+        },
+        {
+          "type": 1,
+          "value": "summary"
+        }
+      ]
+    }
+  ],
+  "web.admin.downloads.deviceCopies.empty": [
+    {
+      "type": 0,
+      "value": "Nenhum dispositivo tem downloads."
+    }
+  ],
+  "web.admin.downloads.deviceCopies.emptyStale": [
+    {
+      "type": 0,
+      "value": "Nenhum dispositivo inativo tem downloads."
+    }
+  ],
+  "web.admin.downloads.deviceCopies.episodeTitle": [
+    {
+      "type": 1,
+      "value": "series"
+    },
+    {
+      "type": 0,
+      "value": " · T"
+    },
+    {
+      "type": 1,
+      "value": "season"
+    },
+    {
+      "type": 0,
+      "value": " E"
+    },
+    {
+      "type": 1,
+      "value": "episode"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.failed": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " com falha"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " com falha"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " com falha"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.finished": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " concluído"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " concluídos"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " concluídos"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.hideEntries": [
+    {
+      "type": 0,
+      "value": "Ocultar downloads em "
+    },
+    {
+      "type": 1,
+      "value": "device"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.loadError": [
+    {
+      "type": 0,
+      "value": "Não foi possível ler os dispositivos."
+    }
+  ],
+  "web.admin.downloads.deviceCopies.loadingMore": [
+    {
+      "type": 0,
+      "value": "Carregando…"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.monitors": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " série monitorada"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " séries monitoradas"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " séries monitoradas"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.neverSeen": [
+    {
+      "type": 0,
+      "value": "Nunca"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.noneActive": [
+    {
+      "type": 0,
+      "value": "nenhum ativo"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.preparedOn": [
+    {
+      "type": 0,
+      "value": "preparado em "
+    },
+    {
+      "type": 1,
+      "value": "location"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.qualityBitrate": [
+    {
+      "type": 1,
+      "value": "mbps"
+    },
+    {
+      "type": 0,
+      "value": " Mbps"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.qualityOriginal": [
+    {
+      "type": 0,
+      "value": "Original"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revoke": [
+    {
+      "type": 0,
+      "value": "Revogar"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeAll": [
+    {
+      "type": 0,
+      "value": "Revogar todos…"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeAllLabel": [
+    {
+      "type": 0,
+      "value": "Revogar todos os downloads em "
+    },
+    {
+      "type": 1,
+      "value": "device"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeDialog.alreadyRevoked": [
+    {
+      "type": 0,
+      "value": "Esses downloads já foram revogados"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeDialog.cacheHours": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Os arquivos preparados no servidor que só esses downloads aguardavam passam para o cache e expiram após "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " hora. As preparações de que nada mais precisa são canceladas."
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Os arquivos preparados no servidor que só esses downloads aguardavam passam para o cache e expiram após "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " horas. As preparações de que nada mais precisa são canceladas."
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Os arquivos preparados no servidor que só esses downloads aguardavam passam para o cache e expiram após "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " horas. As preparações de que nada mais precisa são canceladas."
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeDialog.cacheUnknown": [
+    {
+      "type": 0,
+      "value": "Os arquivos preparados no servidor que só esses downloads aguardavam passam para o cache e expiram após o período de cache. As preparações de que nada mais precisa são canceladas."
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeDialog.confirm": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Revogar download"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Revogar "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " downloads"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Revogar "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " downloads"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeDialog.description": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "O app Silo no "
+            },
+            {
+              "type": 1,
+              "value": "device"
+            },
+            {
+              "type": 0,
+              "value": " vai excluí-lo na próxima vez que se conectar."
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "O app Silo no "
+            },
+            {
+              "type": 1,
+              "value": "device"
+            },
+            {
+              "type": 0,
+              "value": " vai excluí-los na próxima vez que se conectar."
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "O app Silo no "
+            },
+            {
+              "type": 1,
+              "value": "device"
+            },
+            {
+              "type": 0,
+              "value": " vai excluí-los na próxima vez que se conectar."
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeDialog.descriptionProfile": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "O app Silo no "
+            },
+            {
+              "type": 1,
+              "value": "device"
+            },
+            {
+              "type": 0,
+              "value": " de "
+            },
+            {
+              "type": 1,
+              "value": "profile"
+            },
+            {
+              "type": 0,
+              "value": " vai excluí-lo na próxima vez que se conectar."
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "O app Silo no "
+            },
+            {
+              "type": 1,
+              "value": "device"
+            },
+            {
+              "type": 0,
+              "value": " de "
+            },
+            {
+              "type": 1,
+              "value": "profile"
+            },
+            {
+              "type": 0,
+              "value": " vai excluí-los na próxima vez que se conectar."
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "O app Silo no "
+            },
+            {
+              "type": 1,
+              "value": "device"
+            },
+            {
+              "type": 0,
+              "value": " de "
+            },
+            {
+              "type": 1,
+              "value": "profile"
+            },
+            {
+              "type": 0,
+              "value": " vai excluí-los na próxima vez que se conectar."
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeDialog.deviceFallback": [
+    {
+      "type": 0,
+      "value": "dispositivo"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeDialog.failed": [
+    {
+      "type": 0,
+      "value": "Não foi possível revogar os downloads."
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeDialog.frees": [
+    {
+      "type": 0,
+      "value": "Libera "
+    },
+    {
+      "type": 1,
+      "value": "size"
+    },
+    {
+      "type": 0,
+      "value": " no dispositivo."
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeDialog.oldApps": [
+    {
+      "type": 0,
+      "value": "Apps lançados antes do suporte à revogação mantêm os arquivos que já baixaram."
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeDialog.pauseHint": [
+    {
+      "type": 0,
+      "value": "Caso contrário, novos episódios serão baixados de novo."
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeDialog.pauseMonitors": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Pausar também o monitor de série neste dispositivo"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Pausar também os "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " monitores de série neste dispositivo"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Pausar também os "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " monitores de série neste dispositivo"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeDialog.reason": [
+    {
+      "type": 0,
+      "value": "Motivo "
+    },
+    {
+      "type": 8,
+      "value": "hint",
+      "children": [
+        {
+          "type": 0,
+          "value": "(opcional, mantido no Histórico)"
+        }
+      ]
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeDialog.reasonPlaceholder": [
+    {
+      "type": 0,
+      "value": "ex.: Dispositivo perdido"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeDialog.revoked": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " download revogado em "
+            },
+            {
+              "type": 1,
+              "value": "device"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " downloads revogados em "
+            },
+            {
+              "type": 1,
+              "value": "device"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " downloads revogados em "
+            },
+            {
+              "type": 1,
+              "value": "device"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeDialog.revoking": [
+    {
+      "type": 0,
+      "value": "Revogando…"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeDialog.staleSeen": [
+    {
+      "type": 0,
+      "value": "Ele foi visto pela última vez "
+    },
+    {
+      "type": 1,
+      "value": "when"
+    },
+    {
+      "type": 0,
+      "value": ", então isso pode demorar um pouco."
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeDialog.staleUnknown": [
+    {
+      "type": 0,
+      "value": "Ele foi visto pela última vez há muito tempo, então isso pode demorar um pouco."
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeDialog.thisDevice": [
+    {
+      "type": 0,
+      "value": "um dispositivo sem nome"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeDialog.titleCount": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Revogar "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " download em "
+            },
+            {
+              "type": 1,
+              "value": "device"
+            },
+            {
+              "type": 0,
+              "value": "?"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Revogar "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " downloads em "
+            },
+            {
+              "type": 1,
+              "value": "device"
+            },
+            {
+              "type": 0,
+              "value": "?"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Revogar "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " downloads em "
+            },
+            {
+              "type": 1,
+              "value": "device"
+            },
+            {
+              "type": 0,
+              "value": "?"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeDialog.titleEntry": [
+    {
+      "type": 0,
+      "value": "Revogar “"
+    },
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": "” em "
+    },
+    {
+      "type": 1,
+      "value": "device"
+    },
+    {
+      "type": 0,
+      "value": "?"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeDialog.toastDevice": [
+    {
+      "type": 0,
+      "value": "um dispositivo sem nome"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeDialog.withStale": [
+    {
+      "type": 1,
+      "value": "description"
+    },
+    {
+      "type": 0,
+      "value": " "
+    },
+    {
+      "type": 1,
+      "value": "stale"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeEntry": [
+    {
+      "type": 0,
+      "value": "Revogar "
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeSelected": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Revogar "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "…"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Revogar "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "…"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Revogar "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "…"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokedPending": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " revogado, aguardando o dispositivo"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " revogados, aguardando o dispositivo"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " revogados, aguardando o dispositivo"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.search": [
+    {
+      "type": 0,
+      "value": "Pesquisar pessoas ou dispositivos"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.selectEntry": [
+    {
+      "type": 0,
+      "value": "Selecionar "
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.selected": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " selecionado"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " selecionados"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " selecionados"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.sent": [
+    {
+      "type": 0,
+      "value": "enviado"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.showEntries": [
+    {
+      "type": 0,
+      "value": "Mostrar downloads em "
+    },
+    {
+      "type": 1,
+      "value": "device"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.showMore": [
+    {
+      "type": 0,
+      "value": "Mostrar mais"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.sort": [
+    {
+      "type": 0,
+      "value": "Ordenar"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.sortLastSeen": [
+    {
+      "type": 0,
+      "value": "Inativos há mais tempo primeiro"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.sortSize": [
+    {
+      "type": 0,
+      "value": "Mais dados no dispositivo primeiro"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.staleFilter": [
+    {
+      "type": 6,
+      "value": "days",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Não visto há "
+            },
+            {
+              "type": 1,
+              "value": "days_text"
+            },
+            {
+              "type": 0,
+              "value": "+ dia"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Não visto há "
+            },
+            {
+              "type": 1,
+              "value": "days_text"
+            },
+            {
+              "type": 0,
+              "value": "+ dias"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Não visto há "
+            },
+            {
+              "type": 1,
+              "value": "days_text"
+            },
+            {
+              "type": 0,
+              "value": "+ dias"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.status.cancelled": [
+    {
+      "type": 0,
+      "value": "Cancelado"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.status.downloading": [
+    {
+      "type": 0,
+      "value": "Baixando"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.status.failed": [
+    {
+      "type": 0,
+      "value": "Com falha"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.status.finished": [
+    {
+      "type": 0,
+      "value": "Concluído"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.status.revoked": [
+    {
+      "type": 0,
+      "value": "Revogado"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.status.waiting": [
+    {
+      "type": 0,
+      "value": "Aguardando"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.unknownPlatform": [
+    {
+      "type": 0,
+      "value": "Plataforma desconhecida"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.unknownSeries": [
+    {
+      "type": 0,
+      "value": "Série desconhecida"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.unknownTitle": [
+    {
+      "type": 0,
+      "value": "Título desconhecido"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.waiting": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " aguardando"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " aguardando"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " aguardando"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.history.allKept": [
+    {
+      "type": 0,
+      "value": "Todo o histórico mantido"
+    }
+  ],
+  "web.admin.downloads.history.allLocations": [
+    {
+      "type": 0,
+      "value": "Todos os locais"
+    }
+  ],
+  "web.admin.downloads.history.automatic": [
+    {
+      "type": 0,
+      "value": "Automático"
+    }
+  ],
+  "web.admin.downloads.history.cacheDetail": [
+    {
+      "type": 0,
+      "value": "após o último uso"
+    }
+  ],
+  "web.admin.downloads.history.cacheFor": [
+    {
+      "type": 0,
+      "value": "Manter arquivos em cache por"
+    }
+  ],
+  "web.admin.downloads.history.cacheHours": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " h"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " h"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " h"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.history.column.by": [
+    {
+      "type": 0,
+      "value": "Por"
+    }
+  ],
+  "web.admin.downloads.history.column.item": [
+    {
+      "type": 0,
+      "value": "Item"
+    }
+  ],
+  "web.admin.downloads.history.column.location": [
+    {
+      "type": 0,
+      "value": "Local"
+    }
+  ],
+  "web.admin.downloads.history.column.size": [
+    {
+      "type": 0,
+      "value": "Tamanho"
+    }
+  ],
+  "web.admin.downloads.history.column.whatHappened": [
+    {
+      "type": 0,
+      "value": "O que aconteceu"
+    }
+  ],
+  "web.admin.downloads.history.column.when": [
+    {
+      "type": 0,
+      "value": "Quando"
+    }
+  ],
+  "web.admin.downloads.history.deviceConfirmed": [
+    {
+      "type": 0,
+      "value": "Confirmado pelo dispositivo"
+    }
+  ],
+  "web.admin.downloads.history.devices": [
+    {
+      "type": 0,
+      "value": "Dispositivos"
+    }
+  ],
+  "web.admin.downloads.history.diskCeiling": [
+    {
+      "type": 0,
+      "value": "Limite de disco"
+    }
+  ],
+  "web.admin.downloads.history.diskCeilingDetail": [
+    {
+      "type": 0,
+      "value": "acima dele, os arquivos em cache saem antes"
+    }
+  ],
+  "web.admin.downloads.history.diskCeilingValue": [
+    {
+      "type": 1,
+      "value": "percent"
+    },
+    {
+      "type": 0,
+      "value": "%"
+    }
+  ],
+  "web.admin.downloads.history.empty": [
+    {
+      "type": 0,
+      "value": "Nada foi limpo ou revogado neste período."
+    }
+  ],
+  "web.admin.downloads.history.everyReason": [
+    {
+      "type": 0,
+      "value": "Todos os motivos"
+    }
+  ],
+  "web.admin.downloads.history.freed": [
+    {
+      "type": 0,
+      "value": "Liberado, 30 dias"
+    }
+  ],
+  "web.admin.downloads.history.freedDetail": [
+    {
+      "type": 0,
+      "value": "servidor e nós"
+    }
+  ],
+  "web.admin.downloads.history.kept": [
+    {
+      "type": 0,
+      "value": "Histórico mantido"
+    }
+  ],
+  "web.admin.downloads.history.keptDetail": [
+    {
+      "type": 0,
+      "value": "uma linha por limpeza ou ação"
+    }
+  ],
+  "web.admin.downloads.history.keptValue": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " dia"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " dias"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " dias"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.history.lastDays": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Último dia"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Últimos "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " dias"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Últimos "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " dias"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.history.loadFailed": [
+    {
+      "type": 0,
+      "value": "Não foi possível ler o histórico."
+    }
+  ],
+  "web.admin.downloads.history.locationLabel": [
+    {
+      "type": 0,
+      "value": "Local"
+    }
+  ],
+  "web.admin.downloads.history.reasonLabel": [
+    {
+      "type": 0,
+      "value": "Motivo"
+    }
+  ],
+  "web.admin.downloads.history.waitingForDevice": [
+    {
+      "type": 0,
+      "value": "aguardando o dispositivo"
+    }
+  ],
+  "web.admin.downloads.history.whenLabel": [
+    {
+      "type": 0,
+      "value": "Quando"
+    }
+  ],
+  "web.admin.downloads.location.budget": [
+    {
+      "type": 0,
+      "value": "Cota de armazenamento"
+    }
+  ],
+  "web.admin.downloads.location.budgetCustom": [
+    {
+      "type": 0,
+      "value": "Personalizada"
+    }
+  ],
+  "web.admin.downloads.location.budgetDefault": [
+    {
+      "type": 0,
+      "value": "Padrão"
+    }
+  ],
+  "web.admin.downloads.location.budgetHelp": [
+    {
+      "type": 1,
+      "value": "size"
+    },
+    {
+      "type": 0,
+      "value": " armazenados agora. Acima da cota, o Silo exclui antes os arquivos em cache, começando pelos usados há mais tempo. Arquivos que um dispositivo ainda aguarda são mantidos."
+    }
+  ],
+  "web.admin.downloads.location.budgetInput": [
+    {
+      "type": 0,
+      "value": "Cota em GB"
+    }
+  ],
+  "web.admin.downloads.location.budgetNone": [
+    {
+      "type": 0,
+      "value": "Nenhuma"
+    }
+  ],
+  "web.admin.downloads.location.budgetNoneHint": [
+    {
+      "type": 0,
+      "value": "Somente o limite do disco"
+    }
+  ],
+  "web.admin.downloads.location.ceilingNote": [
+    {
+      "type": 0,
+      "value": "Limite do disco: "
+    },
+    {
+      "type": 1,
+      "value": "percent"
+    },
+    {
+      "type": 0,
+      "value": "%, definido para todos os locais em "
+    },
+    {
+      "type": 8,
+      "value": "link",
+      "children": [
+        {
+          "type": 0,
+          "value": "Configurações → Downloads"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "web.admin.downloads.location.close": [
+    {
+      "type": 0,
+      "value": "Fechar"
+    }
+  ],
+  "web.admin.downloads.location.defaultBudget": [
+    {
+      "type": 0,
+      "value": "Cota de armazenamento em todos os locais sem cota própria"
+    }
+  ],
+  "web.admin.downloads.location.dirChangeNoDir": [
+    {
+      "type": 0,
+      "value": "Alterar o diretório não move os arquivos. Dos "
+    },
+    {
+      "type": 1,
+      "value": "stored"
+    },
+    {
+      "type": 0,
+      "value": " aqui, "
+    },
+    {
+      "type": 8,
+      "value": "b",
+      "children": [
+        {
+          "type": 1,
+          "value": "in_use"
+        },
+        {
+          "type": 0,
+          "value": " em uso"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": " são preparados novamente no novo diretório e "
+    },
+    {
+      "type": 8,
+      "value": "b",
+      "children": [
+        {
+          "type": 1,
+          "value": "cached"
+        },
+        {
+          "type": 0,
+          "value": " em cache"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": " são descartados. Os arquivos antigos ficam no diretório antigo até você excluí-los. "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " aplica a alteração ao reiniciar."
+    }
+  ],
+  "web.admin.downloads.location.dirChangeWithDir": [
+    {
+      "type": 0,
+      "value": "Alterar o diretório não move os arquivos. Dos "
+    },
+    {
+      "type": 1,
+      "value": "stored"
+    },
+    {
+      "type": 0,
+      "value": " aqui, "
+    },
+    {
+      "type": 8,
+      "value": "b",
+      "children": [
+        {
+          "type": 1,
+          "value": "in_use"
+        },
+        {
+          "type": 0,
+          "value": " em uso"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": " são preparados novamente no novo diretório e "
+    },
+    {
+      "type": 8,
+      "value": "b",
+      "children": [
+        {
+          "type": 1,
+          "value": "cached"
+        },
+        {
+          "type": 0,
+          "value": " em cache"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": " são descartados. Os arquivos antigos ficam em "
+    },
+    {
+      "type": 8,
+      "value": "code",
+      "children": [
+        {
+          "type": 1,
+          "value": "dir"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": " até você excluí-los. "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " aplica a alteração ao reiniciar."
+    }
+  ],
+  "web.admin.downloads.location.dirError": [
+    {
+      "type": 0,
+      "value": "Use um caminho absoluto."
+    }
+  ],
+  "web.admin.downloads.location.dirHelpCluster": [
+    {
+      "type": 0,
+      "value": "Deixe em branco para usar "
+    },
+    {
+      "type": 8,
+      "value": "code",
+      "children": [
+        {
+          "type": 1,
+          "value": "dir"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": ", o diretório em Configurações → Downloads; ele precisa existir neste nó. Um disco separado evita que os downloads disputem recursos com transcodificações ao vivo."
+    }
+  ],
+  "web.admin.downloads.location.dirHelpDefault": [
+    {
+      "type": 0,
+      "value": "Deixe em branco para usar "
+    },
+    {
+      "type": 8,
+      "value": "code",
+      "children": [
+        {
+          "type": 0,
+          "value": "download-artifacts"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": " dentro do diretório de transcodificação deste nó. Um disco separado evita que os downloads disputem recursos com transcodificações ao vivo."
+    }
+  ],
+  "web.admin.downloads.location.dirPlaceholder": [
+    {
+      "type": 0,
+      "value": "download-artifacts dentro do diretório de transcodificação"
+    }
+  ],
+  "web.admin.downloads.location.directory": [
+    {
+      "type": 0,
+      "value": "Diretório de arquivos preparados"
+    }
+  ],
+  "web.admin.downloads.location.diskCeiling": [
+    {
+      "type": 0,
+      "value": "Limite do disco"
+    }
+  ],
+  "web.admin.downloads.location.gb": [
+    {
+      "type": 0,
+      "value": "GB"
+    }
+  ],
+  "web.admin.downloads.location.gbError": [
+    {
+      "type": 0,
+      "value": "Insira uma cota em GB."
+    }
+  ],
+  "web.admin.downloads.location.keepCached": [
+    {
+      "type": 0,
+      "value": "Manter arquivos em cache por"
+    }
+  ],
+  "web.admin.downloads.location.keepCachedValue": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " hora após o último uso"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " de horas após o último uso"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " horas após o último uso"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.location.loadingNode": [
+    {
+      "type": 0,
+      "value": "Carregando o nó…"
+    }
+  ],
+  "web.admin.downloads.location.noBudget": [
+    {
+      "type": 0,
+      "value": "Sem cota"
+    }
+  ],
+  "web.admin.downloads.location.nodeDescription": [
+    {
+      "type": 0,
+      "value": "Onde este nó guarda os arquivos de download preparados e quanto pode guardar."
+    }
+  ],
+  "web.admin.downloads.location.nodeError": [
+    {
+      "type": 0,
+      "value": "Não foi possível ler este nó. Recarregue e tente novamente."
+    }
+  ],
+  "web.admin.downloads.location.nodeTitle": [
+    {
+      "type": 0,
+      "value": "Editar local · "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    }
+  ],
+  "web.admin.downloads.location.openSettings": [
+    {
+      "type": 0,
+      "value": "Abrir configurações de Downloads"
+    }
+  ],
+  "web.admin.downloads.location.percent": [
+    {
+      "type": 1,
+      "value": "percent"
+    },
+    {
+      "type": 0,
+      "value": "%"
+    }
+  ],
+  "web.admin.downloads.location.saving": [
+    {
+      "type": 0,
+      "value": "Salvando…"
+    }
+  ],
+  "web.admin.downloads.location.serverDescription": [
+    {
+      "type": 0,
+      "value": "O diretório de arquivos preparados do servidor e a cota padrão são configurações do servidor."
+    }
+  ],
+  "web.admin.downloads.location.serverTitle": [
+    {
+      "type": 0,
+      "value": "Editar local · Servidor"
+    }
+  ],
+  "web.admin.downloads.location.sharesScratch": [
+    {
+      "type": 0,
+      "value": "O diretório atual está no mesmo disco que os arquivos temporários de transcodificação."
+    }
+  ],
+  "web.admin.downloads.page.subtitle": [
+    {
+      "type": 0,
+      "value": "Preparação de downloads, os arquivos preparados no servidor e nos nós, e as cópias nos dispositivos das pessoas."
+    }
+  ],
+  "web.admin.downloads.page.title": [
+    {
+      "type": 0,
+      "value": "Downloads"
+    }
+  ],
+  "web.admin.downloads.preparation.actionFailed.cancel": [
+    {
+      "type": 0,
+      "value": "Não foi possível cancelar. Confira a lista antes de tentar novamente."
+    }
+  ],
+  "web.admin.downloads.preparation.actionFailed.pause": [
+    {
+      "type": 0,
+      "value": "Não foi possível pausar. Confira a lista antes de tentar novamente."
+    }
+  ],
+  "web.admin.downloads.preparation.actionFailed.resume": [
+    {
+      "type": 0,
+      "value": "Não foi possível retomar. Confira a lista antes de tentar novamente."
+    }
+  ],
+  "web.admin.downloads.preparation.ago.hours": [
+    {
+      "type": 6,
+      "value": "hours",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "há "
+            },
+            {
+              "type": 1,
+              "value": "hours_text"
+            },
+            {
+              "type": 0,
+              "value": " h"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "há "
+            },
+            {
+              "type": 1,
+              "value": "hours_text"
+            },
+            {
+              "type": 0,
+              "value": " h"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "há "
+            },
+            {
+              "type": 1,
+              "value": "hours_text"
+            },
+            {
+              "type": 0,
+              "value": " h"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.ago.justNow": [
+    {
+      "type": 0,
+      "value": "agora mesmo"
+    }
+  ],
+  "web.admin.downloads.preparation.ago.minutes": [
+    {
+      "type": 6,
+      "value": "minutes",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "há "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " min"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "há "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " min"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "há "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " min"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.audioOutput.allTracksConverted": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "=0": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Todas as faixas → "
+            },
+            {
+              "type": 1,
+              "value": "codec"
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " faixa → "
+            },
+            {
+              "type": 1,
+              "value": "codec"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Todas as "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " de faixas → "
+            },
+            {
+              "type": 1,
+              "value": "codec"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Todas as "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " faixas → "
+            },
+            {
+              "type": 1,
+              "value": "codec"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.audioOutput.allTracksCopied": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "=0": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Todas as faixas copiadas"
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " faixa copiada"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Todas as "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " de faixas copiadas"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Todas as "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " faixas copiadas"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.audioOutput.copied": [
+    {
+      "type": 0,
+      "value": "Copiado"
+    }
+  ],
+  "web.admin.downloads.preparation.audioOutput.stereoAac": [
+    {
+      "type": 0,
+      "value": "AAC estéreo"
+    }
+  ],
+  "web.admin.downloads.preparation.bitrate": [
+    {
+      "type": 1,
+      "value": "value"
+    },
+    {
+      "type": 0,
+      "value": " Mbps"
+    }
+  ],
+  "web.admin.downloads.preparation.byWorker": [
+    {
+      "type": 0,
+      "value": "Por worker"
+    }
+  ],
+  "web.admin.downloads.preparation.cancelDialog.keep": [
+    {
+      "type": 0,
+      "value": "Manter"
+    }
+  ],
+  "web.admin.downloads.preparation.cancelPrompt.cancelOneConfirm": [
+    {
+      "type": 0,
+      "value": "Cancelar trabalho"
+    }
+  ],
+  "web.admin.downloads.preparation.cancelPrompt.cancelOneTitle": [
+    {
+      "type": 0,
+      "value": "Cancelar a preparação de "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "?"
+    }
+  ],
+  "web.admin.downloads.preparation.cancelPrompt.confirmMany": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Cancelar "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " trabalho"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Cancelar "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " de trabalhos"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Cancelar "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " trabalhos"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.cancelPrompt.encodingLost": [
+    {
+      "type": 0,
+      "value": "A codificação é interrompida e o progresso é perdido."
+    }
+  ],
+  "web.admin.downloads.preparation.cancelPrompt.noneWaiting": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Nenhum download aguarda este trabalho."
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Nenhum download aguarda estes trabalhos."
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Nenhum download aguarda estes trabalhos."
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.cancelPrompt.removeConfirm": [
+    {
+      "type": 0,
+      "value": "Remover"
+    }
+  ],
+  "web.admin.downloads.preparation.cancelPrompt.removeFailedTitle": [
+    {
+      "type": 0,
+      "value": "Remover o trabalho com falha de "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "?"
+    }
+  ],
+  "web.admin.downloads.preparation.cancelPrompt.titleMany": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Cancelar "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " trabalho?"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Cancelar "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " de trabalhos?"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Cancelar "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " trabalhos?"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.cancelPrompt.waitingFail": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " download em espera falha com “Cancelado por um administrador”. Os usuários podem baixar novamente depois, o que inicia um novo trabalho."
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " de downloads em espera falham com “Cancelado por um administrador”. Os usuários podem baixar novamente depois, o que inicia um novo trabalho."
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " downloads em espera falham com “Cancelado por um administrador”. Os usuários podem baixar novamente depois, o que inicia um novo trabalho."
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.column.output": [
+    {
+      "type": 0,
+      "value": "Saída"
+    }
+  ],
+  "web.admin.downloads.preparation.column.progress": [
+    {
+      "type": 0,
+      "value": "Progresso"
+    }
+  ],
+  "web.admin.downloads.preparation.column.requestedBy": [
+    {
+      "type": 0,
+      "value": "Solicitado por"
+    }
+  ],
+  "web.admin.downloads.preparation.column.title": [
+    {
+      "type": 0,
+      "value": "Título"
+    }
+  ],
+  "web.admin.downloads.preparation.column.worker": [
+    {
+      "type": 0,
+      "value": "Worker"
     }
   ],
   "web.admin.downloads.preparation.compactEpisodeTitle": [
@@ -4934,6 +8806,3274 @@
     {
       "type": 1,
       "value": "id"
+    }
+  ],
+  "web.admin.downloads.preparation.worker.server": [
+    {
+      "type": 0,
+      "value": "Servidor"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.aDevice": [
+    {
+      "type": 0,
+      "value": "Um dispositivo"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.allFormats": [
+    {
+      "type": 0,
+      "value": "Todos os formatos"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.allLocations": [
+    {
+      "type": 0,
+      "value": "Todos os locais"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.clear": [
+    {
+      "type": 0,
+      "value": "Limpar"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.column.lastUsed": [
+    {
+      "type": 0,
+      "value": "Último uso"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.column.location": [
+    {
+      "type": 0,
+      "value": "Local"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.column.onDisk": [
+    {
+      "type": 0,
+      "value": "No disco"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.column.preparedAs": [
+    {
+      "type": 0,
+      "value": "Preparado como"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.column.state": [
+    {
+      "type": 0,
+      "value": "Estado"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.column.title": [
+    {
+      "type": 0,
+      "value": "Título"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.column.usedBy": [
+    {
+      "type": 0,
+      "value": "Usado por"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.delete": [
+    {
+      "type": 0,
+      "value": "Excluir…"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.deleteDeletedPart": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " excluído"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " excluídos"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " excluídos"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.deleteError": [
+    {
+      "type": 0,
+      "value": "Não foi possível excluir os arquivos."
+    }
+  ],
+  "web.admin.downloads.preparedFiles.deleteFailed": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Não foi possível excluir "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " arquivo. Verifique o log do servidor."
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Não foi possível excluir "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " de arquivos. Verifique o log do servidor."
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Não foi possível excluir "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " arquivos. Verifique o log do servidor."
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.deleteFailedPart": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Não foi possível excluir "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " arquivo"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Não foi possível excluir "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " de arquivos"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Não foi possível excluir "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " arquivos"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.deleteFailedSome": [
+    {
+      "type": 1,
+      "value": "failed"
+    },
+    {
+      "type": 0,
+      "value": "; "
+    },
+    {
+      "type": 1,
+      "value": "deleted"
+    },
+    {
+      "type": 0,
+      "value": ". Verifique o log do servidor."
+    }
+  ],
+  "web.admin.downloads.preparedFiles.deleted": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " arquivo preparado excluído ("
+            },
+            {
+              "type": 1,
+              "value": "size"
+            },
+            {
+              "type": 0,
+              "value": ")"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " de arquivos preparados excluídos ("
+            },
+            {
+              "type": 1,
+              "value": "size"
+            },
+            {
+              "type": 0,
+              "value": ")"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " arquivos preparados excluídos ("
+            },
+            {
+              "type": 1,
+              "value": "size"
+            },
+            {
+              "type": 0,
+              "value": ")"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.deletedSkipped": [
+    {
+      "type": 1,
+      "value": "deleted"
+    },
+    {
+      "type": 0,
+      "value": "; "
+    },
+    {
+      "type": 1,
+      "value": "skipped"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.dialog.cachedList": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 8,
+              "value": "b",
+              "children": [
+                {
+                  "type": 1,
+                  "value": "count_text"
+                },
+                {
+                  "type": 0,
+                  "value": " em cache"
+                }
+              ]
+            },
+            {
+              "type": 0,
+              "value": " · "
+            },
+            {
+              "type": 1,
+              "value": "names"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 8,
+              "value": "b",
+              "children": [
+                {
+                  "type": 1,
+                  "value": "count_text"
+                },
+                {
+                  "type": 0,
+                  "value": " em cache"
+                }
+              ]
+            },
+            {
+              "type": 0,
+              "value": " · "
+            },
+            {
+              "type": 1,
+              "value": "names"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 8,
+              "value": "b",
+              "children": [
+                {
+                  "type": 1,
+                  "value": "count_text"
+                },
+                {
+                  "type": 0,
+                  "value": " em cache"
+                }
+              ]
+            },
+            {
+              "type": 0,
+              "value": " · "
+            },
+            {
+              "type": 1,
+              "value": "names"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.dialog.cachedNote": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Nenhum dispositivo está aguardando este arquivo. Ele será excluído agora, e não quando expirar."
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Nenhum dispositivo está aguardando estes arquivos. Eles serão excluídos agora, e não quando expirarem."
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Nenhum dispositivo está aguardando estes arquivos. Eles serão excluídos agora, e não quando expirarem."
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.dialog.deleteCached": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Excluir "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " arquivo em cache"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Excluir "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " de arquivos em cache"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Excluir "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " arquivos em cache"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.dialog.deleteFiles": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Excluir "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " arquivo"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Excluir "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " de arquivos"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Excluir "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " arquivos"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.dialog.deleting": [
+    {
+      "type": 0,
+      "value": "Excluindo…"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.dialog.description": [
+    {
+      "type": 0,
+      "value": "Libera até "
+    },
+    {
+      "type": 1,
+      "value": "size"
+    },
+    {
+      "type": 0,
+      "value": ". Os dispositivos que já concluíram mantêm suas cópias."
+    }
+  ],
+  "web.admin.downloads.preparedFiles.dialog.inUseList": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 8,
+              "value": "b",
+              "children": [
+                {
+                  "type": 1,
+                  "value": "count_text"
+                },
+                {
+                  "type": 0,
+                  "value": " em uso"
+                }
+              ]
+            },
+            {
+              "type": 0,
+              "value": " · "
+            },
+            {
+              "type": 1,
+              "value": "names"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 8,
+              "value": "b",
+              "children": [
+                {
+                  "type": 1,
+                  "value": "count_text"
+                },
+                {
+                  "type": 0,
+                  "value": " em uso"
+                }
+              ]
+            },
+            {
+              "type": 0,
+              "value": " · "
+            },
+            {
+              "type": 1,
+              "value": "names"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 8,
+              "value": "b",
+              "children": [
+                {
+                  "type": 1,
+                  "value": "count_text"
+                },
+                {
+                  "type": 0,
+                  "value": " em uso"
+                }
+              ]
+            },
+            {
+              "type": 0,
+              "value": " · "
+            },
+            {
+              "type": 1,
+              "value": "names"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.dialog.inUseNote": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Um dispositivo ainda está aguardando este arquivo. Se você excluí-lo, o Silo vai prepará-lo novamente para esses dispositivos. Para liberar o espaço de vez, revogue os downloads na aba Cópias nos dispositivos."
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Há dispositivos ainda aguardando estes arquivos. Se você excluí-los, o Silo vai prepará-los novamente para esses dispositivos. Para liberar o espaço de vez, revogue os downloads na aba Cópias nos dispositivos."
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Há dispositivos ainda aguardando estes arquivos. Se você excluí-los, o Silo vai prepará-los novamente para esses dispositivos. Para liberar o espaço de vez, revogue os downloads na aba Cópias nos dispositivos."
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.dialog.includeInUse": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Excluir também o arquivo em uso"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Excluir também os "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " de arquivos em uso"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Excluir também os "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " arquivos em uso"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.dialog.title": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Excluir "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " arquivo preparado?"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Excluir "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " de arquivos preparados?"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Excluir "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " arquivos preparados?"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.empty": [
+    {
+      "type": 0,
+      "value": "Nenhum arquivo preparado encontrado."
+    }
+  ],
+  "web.admin.downloads.preparedFiles.expires": [
+    {
+      "type": 0,
+      "value": "expira "
+    },
+    {
+      "type": 1,
+      "value": "when"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.formatFilter": [
+    {
+      "type": 0,
+      "value": "Formato"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.formatRemux": [
+    {
+      "type": 0,
+      "value": "Remux"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.formatTranscode": [
+    {
+      "type": 0,
+      "value": "Transcodificação"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.loadError": [
+    {
+      "type": 0,
+      "value": "Não foi possível ler os arquivos preparados."
+    }
+  ],
+  "web.admin.downloads.preparedFiles.locationFilter": [
+    {
+      "type": 0,
+      "value": "Local"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.namesMore": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "names"
+            },
+            {
+              "type": 0,
+              "value": " e mais "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 1,
+              "value": "names"
+            },
+            {
+              "type": 0,
+              "value": " e mais "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "names"
+            },
+            {
+              "type": 0,
+              "value": " e mais "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.nothingDeleted": [
+    {
+      "type": 0,
+      "value": "Nada foi excluído: os arquivos estão em uso ou já foram removidos."
+    }
+  ],
+  "web.admin.downloads.preparedFiles.search": [
+    {
+      "type": 0,
+      "value": "Pesquisar títulos"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.selectAll": [
+    {
+      "type": 0,
+      "value": "Selecionar todos os arquivos listados"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.selectFile": [
+    {
+      "type": 0,
+      "value": "Selecionar "
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.selectedCount": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " selecionado"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " selecionados"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " selecionados"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.selectedInUse": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " em uso"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " em uso"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " em uso"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.selectionToolbar": [
+    {
+      "type": 0,
+      "value": "Arquivos preparados selecionados"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.skippedPart": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " ignorado"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " ignorados"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " ignorados"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.sort.created": [
+    {
+      "type": 0,
+      "value": "Mais recentes primeiro"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.sort.lastUsed": [
+    {
+      "type": 0,
+      "value": "Usados há mais tempo primeiro"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.sort.size": [
+    {
+      "type": 0,
+      "value": "Maiores primeiro"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.sortFilter": [
+    {
+      "type": 0,
+      "value": "Ordenar"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.staleNever": [
+    {
+      "type": 1,
+      "value": "device"
+    },
+    {
+      "type": 0,
+      "value": " · nunca visto"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.staleSeen": [
+    {
+      "type": 1,
+      "value": "device"
+    },
+    {
+      "type": 0,
+      "value": " · visto "
+    },
+    {
+      "type": 1,
+      "value": "when"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.state.all": [
+    {
+      "type": 0,
+      "value": "Em uso e em cache"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.state.cached": [
+    {
+      "type": 0,
+      "value": "Em cache"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.state.expired": [
+    {
+      "type": 0,
+      "value": "Expirado"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.state.inUse": [
+    {
+      "type": 0,
+      "value": "Em uso"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.stateFilter": [
+    {
+      "type": 0,
+      "value": "Estado"
+    }
+  ],
+  "web.admin.downloads.presentation.budget.amount": [
+    {
+      "type": 0,
+      "value": "Limite de "
+    },
+    {
+      "type": 1,
+      "value": "size"
+    }
+  ],
+  "web.admin.downloads.presentation.budget.none": [
+    {
+      "type": 0,
+      "value": "Sem limite"
+    }
+  ],
+  "web.admin.downloads.presentation.budget.sourceCustom": [
+    {
+      "type": 0,
+      "value": "personalizado"
+    }
+  ],
+  "web.admin.downloads.presentation.budget.sourceDefault": [
+    {
+      "type": 0,
+      "value": "padrão"
+    }
+  ],
+  "web.admin.downloads.presentation.directoryDefault": [
+    {
+      "type": 0,
+      "value": "download-artifacts dentro do diretório de transcodificação"
+    }
+  ],
+  "web.admin.downloads.presentation.event.downloads": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " download · "
+            },
+            {
+              "type": 1,
+              "value": "device"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " de downloads · "
+            },
+            {
+              "type": 1,
+              "value": "device"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " downloads · "
+            },
+            {
+              "type": 1,
+              "value": "device"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.presentation.event.downloadsWithOwner": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " download · "
+            },
+            {
+              "type": 1,
+              "value": "device"
+            },
+            {
+              "type": 0,
+              "value": " · "
+            },
+            {
+              "type": 1,
+              "value": "owner"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " de downloads · "
+            },
+            {
+              "type": 1,
+              "value": "device"
+            },
+            {
+              "type": 0,
+              "value": " · "
+            },
+            {
+              "type": 1,
+              "value": "owner"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " downloads · "
+            },
+            {
+              "type": 1,
+              "value": "device"
+            },
+            {
+              "type": 0,
+              "value": " · "
+            },
+            {
+              "type": 1,
+              "value": "owner"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.presentation.event.files": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " arquivo"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " de arquivos"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " arquivos"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.presentation.event.locationDevice": [
+    {
+      "type": 0,
+      "value": "Dispositivo"
+    }
+  ],
+  "web.admin.downloads.presentation.event.locationServer": [
+    {
+      "type": 0,
+      "value": "Servidor"
+    }
+  ],
+  "web.admin.downloads.presentation.event.unknownDevice": [
+    {
+      "type": 0,
+      "value": "um dispositivo"
+    }
+  ],
+  "web.admin.downloads.presentation.expires.days": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "em "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " d"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "em "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " d"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "em "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " d"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.presentation.expires.hours": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "em "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " h"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "em "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " h"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "em "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " h"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.presentation.expires.minutes": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "em "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " min"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "em "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " min"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "em "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " min"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.presentation.expires.now": [
+    {
+      "type": 0,
+      "value": "agora"
+    }
+  ],
+  "web.admin.downloads.presentation.file.episode": [
+    {
+      "type": 0,
+      "value": "T"
+    },
+    {
+      "type": 1,
+      "value": "season"
+    },
+    {
+      "type": 0,
+      "value": " · E"
+    },
+    {
+      "type": 1,
+      "value": "episode"
+    }
+  ],
+  "web.admin.downloads.presentation.file.episodeWithTitle": [
+    {
+      "type": 0,
+      "value": "T"
+    },
+    {
+      "type": 1,
+      "value": "season"
+    },
+    {
+      "type": 0,
+      "value": " · E"
+    },
+    {
+      "type": 1,
+      "value": "episode"
+    },
+    {
+      "type": 0,
+      "value": " "
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
+  "web.admin.downloads.presentation.file.unknownTitle": [
+    {
+      "type": 0,
+      "value": "Título desconhecido"
+    }
+  ],
+  "web.admin.downloads.presentation.reason.adminDelete": [
+    {
+      "type": 0,
+      "value": "Excluído por um administrador"
+    }
+  ],
+  "web.admin.downloads.presentation.reason.budget": [
+    {
+      "type": 0,
+      "value": "Acima do limite"
+    }
+  ],
+  "web.admin.downloads.presentation.reason.cacheExpired": [
+    {
+      "type": 0,
+      "value": "Expirado do cache"
+    }
+  ],
+  "web.admin.downloads.presentation.reason.deviceRemoved": [
+    {
+      "type": 0,
+      "value": "Removido do dispositivo"
+    }
+  ],
+  "web.admin.downloads.presentation.reason.diskCeiling": [
+    {
+      "type": 0,
+      "value": "Limite do disco atingido"
+    }
+  ],
+  "web.admin.downloads.presentation.reason.missing": [
+    {
+      "type": 0,
+      "value": "Arquivos não encontrados"
+    }
+  ],
+  "web.admin.downloads.presentation.reason.revoked": [
+    {
+      "type": 0,
+      "value": "Downloads revogados"
+    }
+  ],
+  "web.admin.downloads.presentation.reason.untracked": [
+    {
+      "type": 0,
+      "value": "Arquivos não rastreados excluídos"
+    }
+  ],
+  "web.admin.downloads.presentation.recipe.bitrate": [
+    {
+      "type": 1,
+      "value": "mbps"
+    },
+    {
+      "type": 0,
+      "value": " Mbps"
+    }
+  ],
+  "web.admin.downloads.presentation.recipe.originalQuality": [
+    {
+      "type": 0,
+      "value": "qualidade original"
+    }
+  ],
+  "web.admin.downloads.presentation.recipe.remux": [
+    {
+      "type": 0,
+      "value": "Remux para MP4"
+    }
+  ],
+  "web.admin.downloads.presentation.recipe.transcode": [
+    {
+      "type": 0,
+      "value": "Transcodificação"
+    }
+  ],
+  "web.admin.downloads.presentation.segment.cached": [
+    {
+      "type": 0,
+      "value": "Em cache"
+    }
+  ],
+  "web.admin.downloads.presentation.segment.free": [
+    {
+      "type": 0,
+      "value": "Livre"
+    }
+  ],
+  "web.admin.downloads.presentation.segment.inUse": [
+    {
+      "type": 0,
+      "value": "Em uso"
+    }
+  ],
+  "web.admin.downloads.presentation.segment.otherData": [
+    {
+      "type": 0,
+      "value": "Outros dados"
+    }
+  ],
+  "web.admin.downloads.presentation.segment.untracked": [
+    {
+      "type": 0,
+      "value": "Não rastreado"
+    }
+  ],
+  "web.admin.downloads.presentation.usage.downloading": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " baixando"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " baixando"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " baixando"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.presentation.usage.finished": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " concluído"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " concluídos"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " concluídos"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.presentation.usage.none": [
+    {
+      "type": 0,
+      "value": "Nenhum download"
+    }
+  ],
+  "web.admin.downloads.presentation.usage.waiting": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " aguardando"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " aguardando"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " aguardando"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.presentation.warning.ephemeral.body": [
+    {
+      "type": 0,
+      "value": "Este sistema de arquivos não persiste após uma reinicialização ou a recriação do contêiner, então todos os arquivos preparados são preparados novamente depois. Aponte o diretório para um volume montado."
+    }
+  ],
+  "web.admin.downloads.presentation.warning.ephemeral.bodyWithType": [
+    {
+      "type": 1,
+      "value": "fs_type"
+    },
+    {
+      "type": 0,
+      "value": " não sobrevive a uma reinicialização nem à recriação do contêiner, então todos os arquivos preparados são preparados novamente depois. Aponte o diretório para um volume montado."
+    }
+  ],
+  "web.admin.downloads.presentation.warning.ephemeral.title": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " guarda os arquivos preparados em armazenamento temporário."
+    }
+  ],
+  "web.admin.downloads.presentation.warning.fill.body": [
+    {
+      "type": 0,
+      "value": "A limpeza exclui antes os arquivos em cache ao atingir "
+    },
+    {
+      "type": 1,
+      "value": "ceiling"
+    },
+    {
+      "type": 0,
+      "value": "%."
+    }
+  ],
+  "web.admin.downloads.presentation.warning.fill.bodyScratch": [
+    {
+      "type": 0,
+      "value": "A limpeza exclui antes os arquivos em cache ao atingir "
+    },
+    {
+      "type": 1,
+      "value": "ceiling"
+    },
+    {
+      "type": 0,
+      "value": "%. Os arquivos preparados compartilham este disco com os arquivos temporários de transcodificação e, em "
+    },
+    {
+      "type": 1,
+      "value": "scratch"
+    },
+    {
+      "type": 0,
+      "value": "%, o nó deixa de aceitar sessões de reprodução."
+    }
+  ],
+  "web.admin.downloads.presentation.warning.fill.title": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " está com "
+    },
+    {
+      "type": 1,
+      "value": "percent"
+    },
+    {
+      "type": 0,
+      "value": " do disco ocupado."
+    }
+  ],
+  "web.admin.downloads.presentation.warning.offline.body": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Seus "
+            },
+            {
+              "type": 1,
+              "value": "size"
+            },
+            {
+              "type": 0,
+              "value": " de arquivos preparados estão inacessíveis; "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " download aguarda esses arquivos."
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Seus "
+            },
+            {
+              "type": 1,
+              "value": "size"
+            },
+            {
+              "type": 0,
+              "value": " de arquivos preparados estão inacessíveis; "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " de downloads aguardam esses arquivos."
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Seus "
+            },
+            {
+              "type": 1,
+              "value": "size"
+            },
+            {
+              "type": 0,
+              "value": " de arquivos preparados estão inacessíveis; "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " downloads aguardam esses arquivos."
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.presentation.warning.offline.title": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " está offline."
+    }
+  ],
+  "web.admin.downloads.presentation.warning.replicas.body": [
+    {
+      "type": 0,
+      "value": "Todos os servidores de API devem compartilhar um único volume de arquivos preparados; um arquivo preparado por um servidor pode estar ausente em outro."
+    }
+  ],
+  "web.admin.downloads.presentation.warning.replicas.title": [
+    {
+      "type": 0,
+      "value": "Os servidores de API informam diretórios de download diferentes."
+    }
+  ],
+  "web.admin.downloads.presentation.warning.stale.body": [
+    {
+      "type": 0,
+      "value": "Revogar esses downloads permite que os arquivos expirem."
+    }
+  ],
+  "web.admin.downloads.presentation.warning.stale.title": [
+    {
+      "type": 6,
+      "value": "days",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "size"
+            },
+            {
+              "type": 0,
+              "value": " aguardam dispositivos não vistos há "
+            },
+            {
+              "type": 1,
+              "value": "days_text"
+            },
+            {
+              "type": 0,
+              "value": " dia ou mais."
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 1,
+              "value": "size"
+            },
+            {
+              "type": 0,
+              "value": " aguardam dispositivos não vistos há "
+            },
+            {
+              "type": 1,
+              "value": "days_text"
+            },
+            {
+              "type": 0,
+              "value": " de dias ou mais."
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "size"
+            },
+            {
+              "type": 0,
+              "value": " aguardam dispositivos não vistos há "
+            },
+            {
+              "type": 1,
+              "value": "days_text"
+            },
+            {
+              "type": 0,
+              "value": " dias ou mais."
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.presentation.warning.untracked.body": [
+    {
+      "type": 0,
+      "value": "O Silo não tem registro desses arquivos, então a limpeza nunca os remove."
+    }
+  ],
+  "web.admin.downloads.presentation.warning.untracked.title": [
+    {
+      "type": 1,
+      "value": "size"
+    },
+    {
+      "type": 0,
+      "value": " de arquivos não rastreados em "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "web.admin.downloads.storage.card.asOf": [
+    {
+      "type": 0,
+      "value": "medido "
+    },
+    {
+      "type": 1,
+      "value": "when"
+    }
+  ],
+  "web.admin.downloads.storage.card.asOfEarlier": [
+    {
+      "type": 0,
+      "value": "conforme uma verificação anterior"
+    }
+  ],
+  "web.admin.downloads.storage.card.browse": [
+    {
+      "type": 0,
+      "value": "Navegar pelos arquivos"
+    }
+  ],
+  "web.admin.downloads.storage.card.cleanUp": [
+    {
+      "type": 0,
+      "value": "Limpar agora"
+    }
+  ],
+  "web.admin.downloads.storage.card.diskUsed": [
+    {
+      "type": 8,
+      "value": "b",
+      "children": [
+        {
+          "type": 1,
+          "value": "used"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": " de "
+    },
+    {
+      "type": 1,
+      "value": "total"
+    },
+    {
+      "type": 0,
+      "value": " usados ("
+    },
+    {
+      "type": 1,
+      "value": "percent"
+    },
+    {
+      "type": 0,
+      "value": ")"
+    }
+  ],
+  "web.admin.downloads.storage.card.fullNode": [
+    {
+      "type": 0,
+      "value": "Acima da cota e sem nada mais para liberar; novas preparações vão para outro local."
+    }
+  ],
+  "web.admin.downloads.storage.card.fullServer": [
+    {
+      "type": 0,
+      "value": "Acima da cota e sem nada mais para liberar; as preparações que rodariam aqui aguardam espaço."
+    }
+  ],
+  "web.admin.downloads.storage.card.notMeasuredOffline": [
+    {
+      "type": 0,
+      "value": "Não medido: o nó está offline."
+    }
+  ],
+  "web.admin.downloads.storage.card.ownDisk": [
+    {
+      "type": 0,
+      "value": "Disco próprio"
+    }
+  ],
+  "web.admin.downloads.storage.card.ownDiskWithType": [
+    {
+      "type": 0,
+      "value": "Disco próprio · "
+    },
+    {
+      "type": 1,
+      "value": "fs_type"
+    }
+  ],
+  "web.admin.downloads.storage.card.pendingDir": [
+    {
+      "type": 0,
+      "value": "Passa para "
+    },
+    {
+      "type": 8,
+      "value": "code",
+      "children": [
+        {
+          "type": 1,
+          "value": "dir"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": " quando "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " reiniciar."
+    }
+  ],
+  "web.admin.downloads.storage.card.prepared": [
+    {
+      "type": 0,
+      "value": "Arquivos preparados "
+    },
+    {
+      "type": 8,
+      "value": "b",
+      "children": [
+        {
+          "type": 1,
+          "value": "size"
+        }
+      ]
+    }
+  ],
+  "web.admin.downloads.storage.card.preparedWithBudget": [
+    {
+      "type": 0,
+      "value": "Arquivos preparados "
+    },
+    {
+      "type": 8,
+      "value": "b",
+      "children": [
+        {
+          "type": 1,
+          "value": "size"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": " de "
+    },
+    {
+      "type": 1,
+      "value": "budget"
+    },
+    {
+      "type": 0,
+      "value": " de cota"
+    }
+  ],
+  "web.admin.downloads.storage.card.queued": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " na fila para exclusão"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " na fila para exclusão"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " na fila para exclusão"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.storage.card.recordsDrift": [
+    {
+      "type": 0,
+      "value": "Os registros do Silo indicam "
+    },
+    {
+      "type": 1,
+      "value": "indexed"
+    },
+    {
+      "type": 0,
+      "value": "; o diretório contém "
+    },
+    {
+      "type": 1,
+      "value": "bytes"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "web.admin.downloads.storage.card.recordsMatch": [
+    {
+      "type": 0,
+      "value": "O disco corresponde aos registros do Silo"
+    }
+  ],
+  "web.admin.downloads.storage.card.recordsMatchMeasured": [
+    {
+      "type": 0,
+      "value": "O disco corresponde aos registros do Silo · medido "
+    },
+    {
+      "type": 1,
+      "value": "when"
+    }
+  ],
+  "web.admin.downloads.storage.card.recordsUntracked": [
+    {
+      "type": 0,
+      "value": "Os registros do Silo indicam "
+    },
+    {
+      "type": 1,
+      "value": "indexed"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 1,
+      "value": "untracked"
+    },
+    {
+      "type": 0,
+      "value": " não rastreados · "
+    },
+    {
+      "type": 8,
+      "value": "review",
+      "children": [
+        {
+          "type": 0,
+          "value": "Revisar"
+        }
+      ]
+    }
+  ],
+  "web.admin.downloads.storage.card.sharesScratch": [
+    {
+      "type": 0,
+      "value": "Compartilha o disco com os arquivos temporários de transcodificação"
+    }
+  ],
+  "web.admin.downloads.storage.card.temporary": [
+    {
+      "type": 0,
+      "value": "Armazenamento temporário"
+    }
+  ],
+  "web.admin.downloads.storage.card.waiting": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " aguardando"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " aguardando"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " aguardando"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.storage.card.waitingMeasurement": [
+    {
+      "type": 0,
+      "value": "Aguardando a primeira medição deste diretório."
+    }
+  ],
+  "web.admin.downloads.storage.cleanUp.failed": [
+    {
+      "type": 0,
+      "value": "A limpeza em "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " falhou"
+    }
+  ],
+  "web.admin.downloads.storage.cleanUp.freed": [
+    {
+      "type": 1,
+      "value": "size"
+    },
+    {
+      "type": 0,
+      "value": " liberados em "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    }
+  ],
+  "web.admin.downloads.storage.cleanUp.nothing": [
+    {
+      "type": 0,
+      "value": "Nada para limpar em "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    }
+  ],
+  "web.admin.downloads.storage.editLocation": [
+    {
+      "type": 0,
+      "value": "Editar local"
+    }
+  ],
+  "web.admin.downloads.storage.fileCount": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " arquivo"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " de arquivos"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " arquivos"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.storage.loadError": [
+    {
+      "type": 0,
+      "value": "Não foi possível ler o armazenamento de downloads."
+    }
+  ],
+  "web.admin.downloads.storage.loading": [
+    {
+      "type": 0,
+      "value": "Carregando armazenamento"
+    }
+  ],
+  "web.admin.downloads.storage.meter.ceiling": [
+    {
+      "type": 0,
+      "value": "Limite da limpeza ("
+    },
+    {
+      "type": 1,
+      "value": "ceiling"
+    },
+    {
+      "type": 0,
+      "value": "%)"
+    }
+  ],
+  "web.admin.downloads.storage.meter.label": [
+    {
+      "type": 0,
+      "value": "Uso do disco: "
+    },
+    {
+      "type": 1,
+      "value": "segments"
+    }
+  ],
+  "web.admin.downloads.storage.meter.scratch": [
+    {
+      "type": 0,
+      "value": "O nó deixa de aceitar reprodução ("
+    },
+    {
+      "type": 1,
+      "value": "percent"
+    },
+    {
+      "type": 0,
+      "value": "%, somente discos de arquivos temporários)"
+    }
+  ],
+  "web.admin.downloads.storage.meter.segment": [
+    {
+      "type": 1,
+      "value": "label"
+    },
+    {
+      "type": 0,
+      "value": " "
+    },
+    {
+      "type": 1,
+      "value": "size"
+    }
+  ],
+  "web.admin.downloads.storage.review": [
+    {
+      "type": 0,
+      "value": "Revisar"
+    }
+  ],
+  "web.admin.downloads.storage.stats.cached": [
+    {
+      "type": 0,
+      "value": "Em cache"
+    }
+  ],
+  "web.admin.downloads.storage.stats.cachedDetail": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "expiram "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " h após o último uso"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "expiram "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " h após o último uso"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "expiram "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " h após o último uso"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.storage.stats.freed": [
+    {
+      "type": 0,
+      "value": "Liberado em 30 dias"
+    }
+  ],
+  "web.admin.downloads.storage.stats.inUse": [
+    {
+      "type": 0,
+      "value": "Em uso"
+    }
+  ],
+  "web.admin.downloads.storage.stats.inUseDetail": [
+    {
+      "type": 0,
+      "value": "dispositivos ainda precisam deles"
+    }
+  ],
+  "web.admin.downloads.storage.stats.locationCount": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " local"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " de locais"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " locais"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.storage.stats.nothingPreparing": [
+    {
+      "type": 0,
+      "value": "nada em preparação"
+    }
+  ],
+  "web.admin.downloads.storage.stats.onDisk": [
+    {
+      "type": 0,
+      "value": "No disco"
+    }
+  ],
+  "web.admin.downloads.storage.stats.onDiskDetail": [
+    {
+      "type": 1,
+      "value": "locations"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 1,
+      "value": "files"
+    }
+  ],
+  "web.admin.downloads.storage.stats.preparingNow": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " em preparação agora"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " em preparação agora"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " em preparação agora"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.storage.stats.untracked": [
+    {
+      "type": 0,
+      "value": "Não rastreados"
+    }
+  ],
+  "web.admin.downloads.storage.stats.untrackedDetail": [
+    {
+      "type": 0,
+      "value": "fora dos registros do Silo"
+    }
+  ],
+  "web.admin.downloads.storage.status.disabled": [
+    {
+      "type": 0,
+      "value": "Desativado"
+    }
+  ],
+  "web.admin.downloads.storage.status.offline": [
+    {
+      "type": 0,
+      "value": "Offline"
+    }
+  ],
+  "web.admin.downloads.storage.status.online": [
+    {
+      "type": 0,
+      "value": "Online"
+    }
+  ],
+  "web.admin.downloads.storage.untracked.confirm": [
+    {
+      "type": 0,
+      "value": "Excluir arquivos não rastreados"
+    }
+  ],
+  "web.admin.downloads.storage.untracked.confirmDescription": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "size"
+            },
+            {
+              "type": 0,
+              "value": " em "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " arquivo na última verificação. O Silo lista o diretório novamente antes e só exclui arquivos que nenhum registro de arquivo preparado explica e em que nada gravou na última hora."
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 1,
+              "value": "size"
+            },
+            {
+              "type": 0,
+              "value": " em "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " de arquivos na última verificação. O Silo lista o diretório novamente antes e só exclui arquivos que nenhum registro de arquivo preparado explica e em que nada gravou na última hora."
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "size"
+            },
+            {
+              "type": 0,
+              "value": " em "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " arquivos na última verificação. O Silo lista o diretório novamente antes e só exclui arquivos que nenhum registro de arquivo preparado explica e em que nada gravou na última hora."
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.storage.untracked.confirmTitle": [
+    {
+      "type": 0,
+      "value": "Excluir arquivos não rastreados em "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "?"
+    }
+  ],
+  "web.admin.downloads.storage.untracked.deleteFailed": [
+    {
+      "type": 0,
+      "value": "Não foi possível excluir os arquivos não rastreados. Tente novamente."
+    }
+  ],
+  "web.admin.downloads.storage.untracked.deleted": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " arquivo não rastreado excluído ("
+            },
+            {
+              "type": 1,
+              "value": "size"
+            },
+            {
+              "type": 0,
+              "value": ")"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " de arquivos não rastreados excluídos ("
+            },
+            {
+              "type": 1,
+              "value": "size"
+            },
+            {
+              "type": 0,
+              "value": ")"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " arquivos não rastreados excluídos ("
+            },
+            {
+              "type": 1,
+              "value": "size"
+            },
+            {
+              "type": 0,
+              "value": ")"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.storage.untracked.failed": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Não foi possível excluir "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " arquivo não rastreado em "
+            },
+            {
+              "type": 1,
+              "value": "name"
+            },
+            {
+              "type": 0,
+              "value": ". Verifique as permissões do diretório."
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Não foi possível excluir "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " de arquivos não rastreados em "
+            },
+            {
+              "type": 1,
+              "value": "name"
+            },
+            {
+              "type": 0,
+              "value": ". Verifique as permissões do diretório."
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Não foi possível excluir "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " arquivos não rastreados em "
+            },
+            {
+              "type": 1,
+              "value": "name"
+            },
+            {
+              "type": 0,
+              "value": ". Verifique as permissões do diretório."
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.storage.untracked.failedAndDeleted": [
+    {
+      "type": 1,
+      "value": "failed"
+    },
+    {
+      "type": 0,
+      "value": " "
+    },
+    {
+      "type": 1,
+      "value": "deleted"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "web.admin.downloads.storage.untracked.listFailed": [
+    {
+      "type": 0,
+      "value": "Não foi possível listar o diretório de "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": ". Tente novamente mais tarde."
+    }
+  ],
+  "web.admin.downloads.storage.untracked.noneLeft": [
+    {
+      "type": 0,
+      "value": "Não havia arquivos não rastreados para excluir"
+    }
+  ],
+  "web.admin.downloads.storage.warningAction.reviewDevices": [
+    {
+      "type": 0,
+      "value": "Revisar dispositivos"
+    }
+  ],
+  "web.admin.downloads.storage.warningAction.viewFiles": [
+    {
+      "type": 0,
+      "value": "Ver arquivos"
+    }
+  ],
+  "web.admin.downloads.tabs.devices": [
+    {
+      "type": 0,
+      "value": "Cópias nos dispositivos"
+    }
+  ],
+  "web.admin.downloads.tabs.files": [
+    {
+      "type": 0,
+      "value": "Arquivos preparados"
+    }
+  ],
+  "web.admin.downloads.tabs.history": [
+    {
+      "type": 0,
+      "value": "Histórico"
+    }
+  ],
+  "web.admin.downloads.tabs.preparation": [
+    {
+      "type": 0,
+      "value": "Preparação"
+    }
+  ],
+  "web.admin.downloads.tabs.storage": [
+    {
+      "type": 0,
+      "value": "Armazenamento"
+    }
+  ],
+  "web.admin.errors.devicesTooMany": [
+    {
+      "type": 0,
+      "value": "Dispositivos demais para exibir. Recarregue a lista."
+    }
+  ],
+  "web.admin.errors.diagnosticFormatUnexpected": [
+    {
+      "type": 0,
+      "value": "O servidor retornou um relatório de diagnóstico em um formato inesperado."
     }
   ],
   "web.admin.errors.requestPageIncomplete": [
@@ -11273,6 +18413,12 @@
       "value": "Não foi possível atualizar o código de convite"
     }
   ],
+  "web.admin.settings.hooks.settings.conflict.title": [
+    {
+      "type": 0,
+      "value": "Configurações alteradas em outro lugar"
+    }
+  ],
   "web.admin.settings.invitations.capabilitiesFailed": [
     {
       "type": 0,
@@ -12259,6 +19405,24 @@
     {
       "type": 0,
       "value": "Painel"
+    }
+  ],
+  "web.admin.shell.nav.page.devices.label": [
+    {
+      "type": 0,
+      "value": "Dispositivos"
+    }
+  ],
+  "web.admin.shell.nav.page.diagnostics.label": [
+    {
+      "type": 0,
+      "value": "Diagnóstico"
+    }
+  ],
+  "web.admin.shell.nav.page.downloads.label": [
+    {
+      "type": 0,
+      "value": "Downloads"
     }
   ],
   "web.admin.shell.nav.page.insights.label": [

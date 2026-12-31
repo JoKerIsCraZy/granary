@@ -1444,6 +1444,12 @@ administrator account on a profile that is not its primary one (the server's "ac
 web's Dashboard, Activity and Insights. It sends Activity's commands, reads what the activity indicator shows
 (12.3) and manages accounts, invitations and invite codes in Users (7.16a to 7.16c), the request queue (7.16d) and reported issues.
 
+- Client Diagnostics reads `GET /api/v2/diagnostics/capabilities` and `GET /api/v2/admin/settings/effective`.
+  The latter supplies a strong ETag for `PUT /api/v2/admin/settings/diagnostics.uploads_enabled` with a string
+  `value` and `If-Match`. A conflict reloads the setting. Reads of `GET /api/v2/admin/diagnostics/reports` take
+  `limit=25` and optional `cursor`, `user_id`, `platform`, `report_type`, `from`, `to` and `short_id`. Under that
+  path `GET {id}` includes the original client manifest, `GET {id}/download` returns the raw gzip bundle and
+  `DELETE {id}` removes a confirmed report and its bundle. Uploads can be disabled while reports remain readable.
 - Insights reads `GET /api/v2/admin/insights/capabilities`. The Problems tab needs `available`, `problems` and no
   refusal in `allowed`. Filter choices use the existing library and admin user lists. Live streams use Activity's API.
 - Reports use GET under `/api/v2/admin/insights/`. All take `range` (7d, 30d, 90d, 1y, all or custom), `tz` (IANA),

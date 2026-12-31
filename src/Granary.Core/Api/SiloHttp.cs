@@ -156,6 +156,20 @@ public sealed class SiloHttp(HttpClient http)
         return await ReadAsync(response, responseType, cancellationToken).ConfigureAwait(false);
     }
 
+    /// <summary>A confirmed deletion must not be sent again after a lost reply.</summary>
+    internal async Task DeleteOnceAsAccountProfileAsync(Uri server, string path, string accountId, string profileId,
+        CancellationToken cancellationToken, string? version = null)
+    {
+        using var request = CreateAsAccountProfile(HttpMethod.Delete, server, path, profileId, accountId);
+        request.Options.Set(SiloRequestOptions.SingleAttempt, true);
+        if (version is not null)
+        {
+            IfMatch(request, version);
+        }
+        using var response = await http.SendAsync(request, cancellationToken).ConfigureAwait(false);
+        await EnsureSuccessAsync(response, cancellationToken).ConfigureAwait(false);
+    }
+
     /// <summary>As the bodiless 204 <c>SendAsProfileAsync</c>, bound to account <paramref name="accountId"/> as well.</summary>
     public async Task SendAsAccountProfileAsync(HttpMethod method, Uri server, string path, string accountId, string profileId,
         CancellationToken cancellationToken)
