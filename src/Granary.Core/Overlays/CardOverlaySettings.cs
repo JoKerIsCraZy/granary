@@ -524,7 +524,8 @@ public sealed partial class CardOverlaySettings : ObservableObject
         {
             Custom = custom;
         }
-        OffersCustom = supported && read is not null && definitions.Count > 0;
+        // A change drops those to badges the server no longer has, so it waits for the list of them.
+        OffersCustom = supported && read is not null && config is not null && definitions.Count > 0;
     }
 
     // The server's images and own badges reach the cards whatever becomes of the badges read with them: an image no longer

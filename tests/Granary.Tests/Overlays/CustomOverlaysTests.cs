@@ -287,6 +287,22 @@ public sealed class CustomOverlaysTests : IDisposable
     }
 
     [Fact]
+    public async Task WhileTheServersBadgesCannotBeRead_ThereIsNoWayToDropAChangeToAnotherOne()
+    {
+        var overlays = await StartAsync();
+        _harness.Silo.On(HttpMethod.Get, ConfigPath, ScriptedSilo.Problem(503, "unavailable"));
+        // Made elsewhere since, for a badge that is not known here yet.
+        Store($$"""{ "version": 1, "items": { "custom:new": { "enabled": false } } }""");
+
+        await overlays.RefreshAsync();
+        await overlays.SetCustomAsync(Top, item => item with { Enabled = false });
+
+        Assert.False(overlays.OffersCustom);
+        Assert.Empty(_harness.Silo.SentTo(HttpMethod.Put, CustomPath));
+        Assert.Equal("TOP 250", Badge(overlays, On(Top))!.Text);
+    }
+
+    [Fact]
     public async Task AChangeToABuiltInBadgeDuringARead_KeepsTheChangesReadToTheServersOnes()
     {
         var overlays = await StartAsync();
