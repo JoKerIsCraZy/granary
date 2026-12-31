@@ -165,15 +165,16 @@
             <FontIcon Glyph="&#xE76C;" FontSize="14" />
         </Button>
 
-        <!-- "01 —— 05", the rail that fills over each slide's 8 s, and the pause button, level with Play. -->
+        <!-- "01 —— 05", the rail that fills over each slide's 8 s, and the pause button, level with Play. A narrow banner has
+             a shorter rail or none, and in the end only the pause button (BannerIndicatorFit). -->
         <StackPanel x:Name="Indicator" Margin="0,0,48,34" Orientation="Horizontal" Spacing="12" HorizontalAlignment="Right" VerticalAlignment="Bottom"
                     Visibility="{x:Bind Banner.HasSeveral, Mode=OneWay}">
-            <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center" AutomationProperties.AccessibilityView="Raw">
+            <StackPanel x:Name="Counter" Orientation="Horizontal" Spacing="12" VerticalAlignment="Center" AutomationProperties.AccessibilityView="Raw">
                 <TextBlock Text="{x:Bind Banner.NumberText, Mode=OneWay}" Style="{StaticResource BannerCounterTextStyle}" Foreground="#FFFFFFFF" />
                 <Rectangle Width="40" Height="1" Fill="#59FFFFFF" VerticalAlignment="Center" />
                 <TextBlock Text="{x:Bind Banner.CountText, Mode=OneWay}" Style="{StaticResource BannerCounterTextStyle}" />
             </StackPanel>
-            <Grid Width="144" Height="2" CornerRadius="1" Background="#2EFFFFFF" VerticalAlignment="Center" AutomationProperties.AccessibilityView="Raw">
+            <Grid x:Name="Rail" Width="144" Height="2" CornerRadius="1" Background="#2EFFFFFF" VerticalAlignment="Center" AutomationProperties.AccessibilityView="Raw">
                 <Rectangle x:Name="RailFill" Fill="#E0FFFFFF" />
             </Grid>
             <Button x:Name="PauseButton" Style="{StaticResource BannerPauseButtonStyle}" AllowFocusOnInteraction="False"

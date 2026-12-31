@@ -65,11 +65,7 @@
 
         <!-- The preview's title column has Reset beside the title, so it is laid out as a group by hand. -->
         <Border Padding="0,32" BorderThickness="0,1,0,0" BorderBrush="{StaticResource SiloSettingsHairlineBrush}">
-            <Grid ColumnSpacing="48">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="256" />
-                    <ColumnDefinition Width="*" />
-                </Grid.ColumnDefinitions>
+            <controls:SettingsGroupPanel>
                 <StackPanel Spacing="6">
                     <Grid>
                         <TextBlock Text="{x:Bind t:AppText.Get('web.settings.subtitleAppearance.preview.title')}" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" FontSize="15"
@@ -85,7 +81,7 @@
                     </Grid>
                     <TextBlock Text="{x:Bind t:AppText.Get('web.settings.subtitleAppearance.preview.description')}" Style="{StaticResource SiloSettingsMutedTextStyle}" />
                 </StackPanel>
-                <StackPanel Grid.Column="1" Spacing="16">
+                <StackPanel Spacing="16">
                     <controls:SubtitlePreview Appearance="{x:Bind ViewModel.Look.Appearance, Mode=OneWay}" />
                     <StackPanel Orientation="Horizontal" Spacing="8">
                         <Button Content="{x:Bind t:AppText.Get('web.settings.subtitleAppearance.preview.save')}" Style="{StaticResource SiloPrimaryButtonStyle}" controls:Pill.IsEnabled="False" CornerRadius="8"
@@ -93,7 +89,7 @@
                         <Button Content="{x:Bind t:AppText.Get('web.settings.subtitleAppearance.preview.discard')}" Style="{StaticResource SiloSettingsOutlineButtonStyle}" Command="{x:Bind ViewModel.DiscardAppearanceCommand}" />
                     </StackPanel>
                 </StackPanel>
-            </Grid>
+            </controls:SettingsGroupPanel>
         </Border>
 
         <controls:SettingsGroup Title="{x:Bind t:AppText.Get('web.settings.subtitleAppearance.text.title')}"
