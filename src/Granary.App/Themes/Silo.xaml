@@ -199,6 +199,20 @@
         <GradientStop Offset="0" Color="#33E8E8EC" />
         <GradientStop Offset="1" Color="#00E8E8EC" />
     </RadialGradientBrush>
+    <!--
+        The accent's glow along the top of a page, as the web's layouts lay it: 160 px fading out downwards, blurred by 64 px.
+        The stops are that blur's strength from the top to 280 px down; the element that shows it sets how strong the accent is.
+    -->
+    <LinearGradientBrush x:Key="SiloPageGlowBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Offset="0" Color="#57E8E8EC" />
+        <GradientStop Offset="0.1429" Color="#6CE8E8EC" />
+        <GradientStop Offset="0.2857" Color="#65E8E8EC" />
+        <GradientStop Offset="0.4286" Color="#47E8E8EC" />
+        <GradientStop Offset="0.5714" Color="#27E8E8EC" />
+        <GradientStop Offset="0.7143" Color="#10E8E8EC" />
+        <GradientStop Offset="0.8571" Color="#05E8E8EC" />
+        <GradientStop Offset="1" Color="#00E8E8EC" />
+    </LinearGradientBrush>
     <SolidColorBrush x:Key="SiloBadgeBackgroundBrush" Color="{StaticResource SiloBadgeBackgroundColor}" />
     <SolidColorBrush x:Key="SiloBadgeBorderBrush" Color="{StaticResource SiloBadgeBorderColor}" />
     <SolidColorBrush x:Key="SiloRatingBadgeBrush" Color="{StaticResource SiloRatingBadgeColor}" />

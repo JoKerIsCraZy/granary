@@ -2245,7 +2245,8 @@ Activity (the web's "2 live" in red beside it while streams run) and Insights, M
 topic Granary has, with its Users, Invitations and Invite Codes tabs), and BUILD at its foot ("1715 · 13ad7a74", "dev build", "load failed"); as in Settings, the head and
 BUILD stay and the pages between them scroll in a window too short for them. Request integration settings open in Silo web. The pages switch inside
 the area, not in the app's history, so Back to App leaves it in one step. Pages scroll in a centred column of at most
-1560 px, 40 px from the sides and 56 px down, each under the page header; cards are the surface with a hairline and 16 px corners. Administrators can send
+1560 px, 40 px from the sides and 56 px down, on the web's glow of the accent along the top (`SiloPageGlowBrush` at 6 %, gone after
+about 240 px, in place while the page scrolls), each under the page header; cards are the surface with a hairline and 16 px corners. Administrators can send
 commands on Activity, decide requests, handle issues and manage accounts, invitations and invite codes.
 
 - **Words**: the web's admin pages', by their keys, so they come in the language on screen: the area's sidebar, the

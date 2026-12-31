@@ -43,8 +43,8 @@ internal static class AccentPainter
 
     private static readonly string[] LampLabelKeys = ["SiloHudLampInkBrush"];
 
-    // The accent's glows: the signed-out screens' and a card's.
-    private static readonly string[] GlowKeys = ["SiloAccentGlowBrush", "SiloCardGlowBrush"];
+    // The accent's glows: the signed-out screens', a card's and the one along the top of a page.
+    private static readonly string[] GlowKeys = ["SiloAccentGlowBrush", "SiloCardGlowBrush", "SiloPageGlowBrush"];
 
     public static void Apply(AccentPalette palette)
     {

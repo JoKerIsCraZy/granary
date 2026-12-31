@@ -172,6 +172,10 @@
             </Grid>
         </Border>
 
+        <!-- The web's glow of the accent at 6 % (AdminLayout.tsx). It stays at the top while the page scrolls over it. -->
+        <Border Grid.Column="1" Height="280" VerticalAlignment="Top" Background="{StaticResource SiloPageGlowBrush}" Opacity="0.06"
+                IsHitTestVisible="False" />
+
         <!-- The page in a column of at most 1560 px, centred in a wider window, as the web's PageFrame. -->
         <ScrollViewer x:Name="PageScroller" Grid.Column="1" HorizontalScrollMode="Disabled" HorizontalScrollBarVisibility="Disabled">
             <Grid Padding="40,56,40,64">
