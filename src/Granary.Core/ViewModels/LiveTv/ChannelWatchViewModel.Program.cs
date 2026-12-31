@@ -178,7 +178,7 @@ public sealed partial class ChannelWatchViewModel
         bool moved = isPlaying ? step > 0 : play.IsPlaying && step >= 0;
         if (play.Joined is null && moved && position >= play.JoinsFrom && step < PlayedStepSeconds)
         {
-            play.Joined = Math.Clamp(play.Tune.LivePosition(Now) - position, 0, StartAllowanceSeconds);
+            play.Joined = Math.Clamp(play.LivePosition(Now) - position, 0, StartAllowanceSeconds);
         }
         (play.Position, play.Length, play.IsPlaying) = (position, length, isPlaying);
         FollowClock();
@@ -192,7 +192,7 @@ public sealed partial class ChannelWatchViewModel
         {
             return;
         }
-        double live = play.Tune.LivePosition(Now);
+        double live = play.LivePosition(Now);
         LivePosition = Math.Floor(live);
         IsAtLive = play.Joined is not { } joined || live - play.Position <= joined + BehindLiveSeconds;
         if (!play.IsPlaying)
@@ -208,7 +208,7 @@ public sealed partial class ChannelWatchViewModel
     // A program has no other way to where the channel is than a seek there.
     private void ProgramToLive(ProgramPlay play)
     {
-        double live = play.Tune.LivePosition(Now);
+        double live = play.LivePosition(Now);
         play.Joined = null;
         play.JoinsFrom = live;
         IsAtLive = true;
@@ -218,6 +218,8 @@ public sealed partial class ChannelWatchViewModel
     /// <summary>One play of one program.</summary>
     private sealed class ProgramPlay(string playKey, OnAirTune tune)
     {
+        private double _lead;
+
         public string PlayKey { get; } = playKey;
 
         public OnAirTune Tune { get; set; } = tune;
@@ -241,6 +243,22 @@ public sealed partial class ChannelWatchViewModel
 
         /// <summary>Where the picture was sent: one that is still before it has not come there.</summary>
         public double JoinsFrom { get; set; }
+
+        // The server plays another version of the title when this PC cannot take the scheduled one, and has every version end
+        // with the slot: in one of another length the channel is at another second.
+        private double Shift => LengthOf(Playback?.PlayingFileId) is > 0 and var playing && LengthOf(Tune.FileId) is > 0 and var scheduled
+            ? playing - scheduled : 0;
+
+        /// <summary>Where the channel is in the file that plays, in seconds.</summary>
+        public double LivePosition(DateTimeOffset now)
+        {
+            double position = Tune.LivePosition(now) + Shift;
+            // A shorter version joined before its beginning is due starts at once, and stays that far ahead.
+            _lead = Math.Max(_lead, -position);
+            return position + _lead;
+        }
+
+        private double LengthOf(string? fileId) => Playback?.Versions.FirstOrDefault(version => version.FileId == fileId)?.DurationSeconds ?? 0;
     }
 
     /// <param name="IsPassing">It is worth another try with the same program.</param>

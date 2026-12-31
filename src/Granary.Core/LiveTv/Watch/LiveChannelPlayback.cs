@@ -174,8 +174,8 @@ public sealed partial class LiveChannelPlayback : IServerPlayback
         }
         else if (Window < before && _goingTo > Reach)
         {
-            // Nor is one on its way there.
-            MovesWhileLoading(Reach);
+            // Nor is one on its way there. A pause stays one: the viewer did not ask for this.
+            MovesWhileLoading(Reach, isViewers: false);
         }
         ShowTimeline();
     }
@@ -243,12 +243,7 @@ public sealed partial class LiveChannelPlayback : IServerPlayback
             return;
         }
         EndStall();
-        if (_paused)
-        {
-            _paused = false;
-            _advancedAt = Now;
-            _engine.SetPaused(false);
-        }
+        PlayOn();
         if (MovesWhileLoading(0))
         {
             return;
@@ -311,8 +306,19 @@ public sealed partial class LiveChannelPlayback : IServerPlayback
         ShowTimeline();
     }
 
+    // To live is to play, wherever the picture stood still.
+    private void PlayOn()
+    {
+        if (_paused)
+        {
+            _paused = false;
+            _advancedAt = Now;
+            _engine.SetPaused(false);
+        }
+    }
+
     // Another move before the picture of the last one is there goes on from where that one was going.
-    private bool MovesWhileLoading(double? behind)
+    private bool MovesWhileLoading(double? behind, bool isViewers = true)
     {
         if (_started || _failed || _goingTo is null || behind is not { } asked)
         {
@@ -321,6 +327,10 @@ public sealed partial class LiveChannelPlayback : IServerPlayback
         double target = Math.Min(asked, Timeline.Available);
         if (target <= LiveTimelineView.SnapToLiveSeconds)
         {
+            if (isViewers)
+            {
+                PlayOn();
+            }
             LoadLive();
         }
         else

@@ -45,15 +45,16 @@ public sealed class PlayerHudLayoutTests
     }
 
     [Theory]
-    [InlineData(1600, true, false, false)]
-    [InlineData(1023, false, false, false)]
-    [InlineData(700, false, true, false)]
-    [InlineData(500, false, true, true)]
-    public void ALiveChannel_KeepsItsFewButtonsInOneRow_AtEveryWidth(double width, bool slider, bool narrow, bool tight)
+    [InlineData(1600, true, false, false, false)]
+    [InlineData(1023, false, false, false, false)]
+    [InlineData(700, false, true, false, false)]
+    [InlineData(560, false, true, true, false)]
+    [InlineData(559, false, true, true, true)]
+    public void ALiveChannel_KeepsItsFewButtonsInOneRow_AtEveryWidth(double width, bool slider, bool narrow, bool tight, bool compact)
     {
         var hud = PlayerHudLayout.For(width, isLive: true);
 
-        Assert.Equal((true, false, false, false), (hud.IsLive, hud.IsCompact, hud.IsTransportOverPicture, hud.ShowsRailLabels));
+        Assert.Equal((true, compact, false, false), (hud.IsLive, hud.IsCompact, hud.IsTransportOverPicture, hud.ShowsRailLabels));
         Assert.Equal((slider, narrow, tight), (hud.ShowsVolumeSlider, hud.IsNarrow, hud.IsTight));
         Assert.NotEqual(PlayerHudLayout.For(width), hud);
     }

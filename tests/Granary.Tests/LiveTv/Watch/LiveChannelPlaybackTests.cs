@@ -232,6 +232,33 @@ public sealed class LiveChannelPlaybackTests
     }
 
     [Fact]
+    public async Task ASkipThatReachesLive_WhileAPausedPictureIsMoved_PlaysOn()
+    {
+        var live = await StartAsync(windowStart: Tv.Start.AddMinutes(-20));
+        PlayFor(10);
+        live.Pause();
+        live.GoBehind(20);
+
+        live.SkipForward();
+        Play(at: 0.2, loaded: 6);
+
+        Assert.Equal((false, false, true), (live.IsPaused, Engine.IsPauseAsked, live.Timeline.IsAtLive));
+    }
+
+    [Fact]
+    public async Task AWindowCutShort_WhileAPausedPictureIsMoved_KeepsThePause()
+    {
+        var live = await StartAsync(windowStart: Tv.Start.AddMinutes(-20));
+        PlayFor(10);
+        live.Pause();
+        live.GoBehind(200);
+
+        live.Take(Tv.Session("s1", "c1", window: 0));
+
+        Assert.Equal((true, true), (live.IsPaused, Engine.IsPauseAsked));
+    }
+
+    [Fact]
     public async Task AWindowCutShort_StopsAMoveOnItsWay()
     {
         var live = await StartAsync(windowStart: Tv.Start.AddMinutes(-20));

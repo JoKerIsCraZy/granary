@@ -1,4 +1,6 @@
+using System.Net;
 using Granary.Core.Api.LiveTv;
+using Granary.Core.Api.Playback;
 using Granary.Core.LiveTv;
 using Granary.Core.LiveTv.Watch;
 using Granary.Core.Playback;
@@ -199,6 +201,30 @@ public sealed class ChannelWatchViewModelTests : IDisposable
         Assert.False(Watch.TogglePause());
     }
 
+    // The server plays another version of the title when this PC cannot take the scheduled one. Every version ends with the slot.
+    [Theory]
+    [InlineData(3660, 658, 690)]
+    [InlineData(2900, 0, 30)]
+    public void AnotherVersionThanTheScheduledOne_IsAtTheChannelsPlaceInThatFile(long length, double joined, double live)
+    {
+        _tv.Scheduled.Add("c3");
+        Open("c3");
+        _tv.Parts.Program.Versions =
+        [
+            new WatchFileVersion { FileId = "file-3", DurationSeconds = 3600 },
+            new WatchFileVersion { FileId = "other", DurationSeconds = length },
+        ];
+        _tv.Parts.Program.PlayingFileId = "other";
+        PlayProgram(at: joined, length: length);
+        Assert.True(Watch.IsAtLive);
+
+        Watch.PictureMoved(joined + 1, length, isPlaying: false);
+        _tv.Clock.Advance(TimeSpan.FromSeconds(30));
+        Assert.Equal((false, live), (Watch.IsAtLive, Watch.LivePosition));
+        Watch.GoLiveCommand.Execute(null);
+        Assert.Equal([live], _tv.Player.SeekedTo);
+    }
+
     [Fact]
     public void PlayOnALiveChannel_IsTheChannelsOwn_AndTheHeartbeatSaysThatItIsPaused()
     {
@@ -330,6 +356,36 @@ public sealed class ChannelWatchViewModelTests : IDisposable
         int asked = _tv.Tv.Library.Silo.Sent.Count;
         _tv.Clock.Advance(TimeSpan.FromMinutes(20));
         Assert.Equal((asked, 0), (_tv.Tv.Library.Silo.Sent.Count, _tv.Server.Beats.Count));
+    }
+
+    [Fact]
+    public void LeavingWhileTheLastChannelIsRead_AsksForNoOther()
+    {
+        var gate = _tv.Tv.Settings.ReadGate = new TaskCompletionSource();
+        Open(null);
+        Watch.Dispose();
+        int asked = _tv.Tv.Library.Silo.Sent.Count;
+
+        gate.SetResult();
+
+        Assert.Equal((asked, 0), (_tv.Tv.Library.Silo.Sent.Count, _tv.Tuned.Count));
+    }
+
+    [Fact]
+    public async Task LeavingWhileAChannelIsTuned_ReadsNoOtherLineup()
+    {
+        Open("c3");
+        var gate = new TaskCompletionSource<HttpResponseMessage>();
+        _tv.Tunes["c4"] = () => gate.Task;
+        Watch.Step(isUp: true);
+        Watch.Dispose();
+        int asked = _tv.Tv.Library.Silo.Sent.Count;
+
+        gate.SetResult(await ScriptedSilo.Json(HttpStatusCode.OK, $$"""
+            {"status": "session_required", "server_time": "{{_tv.Clock.GetUtcNow().UtcDateTime:O}}", "mode": "live", "lineup_revision": "another"}
+            """)());
+
+        Assert.Equal(asked, _tv.Tv.Library.Silo.Sent.Count);
     }
 
     private void Open(string? channelId) => _watch = _tv.Open(channelId);
