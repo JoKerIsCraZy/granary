@@ -852,15 +852,24 @@ Settings → Profiles, and Add profile on the picker, create, change and delete 
   tokens. When the acting profile's own PIN changes, Granary checks the new PIN once (`verify-pin`) and selects the same
   profile with the new token, as the web's `onSaveSuccess` does for a newly set one; a removed PIN needs no token.
 - **Preset pictures** (silo-server `docs/images-api.md`, "Profile avatars"). A server that reports
-  `farm_avatars_supported` takes `preset:farm-<id>` and answers the same reference with `avatar_source: preset` and
-  `avatar_url` `/profile-avatars/farm-<id>.png`. The ids, by the web's categories (`lib/profile-avatars.ts`): Animals
-  `cow`, `hen`, `pig`, `sheep`, `horse`, `sheepdog`, `cat`, `duck`, `goat`, `donkey`, `rabbit`, `alpaca`; Farmers `bea`,
-  `otis`, `june`, `kit`, `dev`, `rosa`, `max`, `malik`, `hana`, `samir`, `lou`, `amina`, `tala`, `luis`, `mei`, `arun`;
-  Harvest `corn`, `pumpkin`, `apple`, `carrot`; Buildings `barn`, `silo`, `windmill`, `farmhouse`; Machines `tractor`,
-  `harvester`, `pickup`, `loader`. Such a server maps the presets from before (`dicebear:<style>:<seed>`, `avatar-1` …
-  `avatar-8`) to an animal by profile id, on reads and writes. Without the flag Granary offers no presets, as the web and
-  Silo's apps hide the picker; a profile's stored picture still shows from its `avatar_url` where that is on the server's
-  origin (its own drawings), and a generated one from elsewhere shows the initials.
+  `farm_avatars_supported` takes `preset:farm-<id>` and answers the same reference with `avatar_source: preset` and an
+  `avatar_url`: a signed link `/api/v2/profile-avatars/farm-<id>.<revision>.png?exp=…&sig=…` (the same for up to 72
+  hours, loaded without credentials and cached without its signature), on a server from before them
+  `/profile-avatars/farm-<id>.png`. `GET /api/v2/profiles/avatar-catalog?locale=<tag>` (`getAvatarCatalog`) lists what
+  the editor offers, 72 pictures today: `{ categories: [{ id, label, presets: [{ id, label, url, image_url? }] }] }`,
+  in the order to show them and named in the language asked for, read as the managing profile when the editor opens. A
+  picture loads from `image_url`; without one, or when it is not the server's own `/api/v2/profile-avatars/<id>.`
+  path, from `url`, which must be the public path. A catalog that is empty or has any part missing, doubled or
+  elsewhere is not used in parts. Then, on `404` (a server from before the catalog) and on any other failure Granary
+  offers the first forty with its own names, as the web does. Their ids, by the web's categories
+  (`lib/profile-avatars.ts`): Animals `cow`, `hen`, `pig`, `sheep`, `horse`, `sheepdog`, `cat`, `duck`, `goat`,
+  `donkey`, `rabbit`, `alpaca`; Farmers `bea`, `otis`, `june`, `kit`, `dev`, `rosa`, `max`, `malik`, `hana`, `samir`,
+  `lou`, `amina`, `tala`, `luis`, `mei`, `arun`; Harvest `corn`, `pumpkin`, `apple`, `carrot`; Buildings `barn`,
+  `silo`, `windmill`, `farmhouse`; Machines `tractor`, `harvester`, `pickup`, `loader`. Such a server maps the presets
+  from before (`dicebear:<style>:<seed>`, `avatar-1` … `avatar-8`) to an animal by profile id, on reads and writes.
+  Without the flag Granary offers no presets, as the web and Silo's apps hide the picker; a profile's stored picture
+  still shows from its `avatar_url` where that is on the server's origin (its own drawings), and a generated one from
+  elsewhere shows the initials.
 
 ## 7. Catalog
 

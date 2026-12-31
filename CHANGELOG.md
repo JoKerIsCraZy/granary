@@ -65,6 +65,8 @@ release's section is what its update says it changes (docs/release.md).
   compiled while they run. The download is about 20 MB larger for it.
 - The player gets ready in the background once you have looked at a title for a second, so the first Play after a start
   rarely makes the window pause.
+- **Profile pictures:** the profile editor offers every picture your Silo server has, 72 today instead of 40, and pictures
+  it adds later show without an update. The one you picked has a ring and a check, as on Silo's web app.
 - Every page now opens with the same heading, as on Silo's web: the title at one size and height, one line under it and the
   page's buttons at the right. Favorites, Watchlist and History show their count under the title.
   Notifications, issues and settings start at the page's left margin instead of being centred. The Calendar stays as it was.
