@@ -251,15 +251,15 @@ public sealed partial class CardOverlaySettings : ObservableObject
         return _saves = SaveInTurnAsync(_saves, key, value, generation, owner);
     }
 
-    private async Task SaveInTurnAsync(Task previous, string key, JsonElement value, int generation, (string?, string?) owner)
+    private async Task SaveInTurnAsync(Task previous, string key, JsonElement value, int generation, (string? ServerId, string? ProfileId) owner)
     {
         await previous.ConfigureAwait(ConfigureAwaitOptions.SuppressThrowing | ConfigureAwaitOptions.ContinueOnCapturedContext);
         try
         {
             bool latest = generation == _saveGenerations[key];
-            if (latest && owner == Owner)
+            if (latest && owner == Owner && owner.ProfileId is { } profileId)
             {
-                await SaveAsync(key, value);
+                await SaveAsync(key, value, profileId);
             }
         }
         finally
@@ -274,7 +274,7 @@ public sealed partial class CardOverlaySettings : ObservableObject
         }
     }
 
-    private async Task SaveAsync(string key, JsonElement value)
+    private async Task SaveAsync(string key, JsonElement value, string profileId)
     {
         if (_session is not { State: SessionState.Ready, ActiveServer: { } server })
         {
@@ -282,7 +282,11 @@ public sealed partial class CardOverlaySettings : ObservableObject
         }
         try
         {
-            await _settings.SetValueAsync(server.BaseUri, key, value, SettingScopes.Profile);
+            await _settings.SetValueAsProfileAsync(server.BaseUri, key, value, SettingScopes.Profile, profileId);
+        }
+        catch (ProfileChangedException)
+        {
+            // Another profile acts now, whose badges these are not; its own are read as the session changes.
         }
         catch (Exception ex) when (ApiFailureText.IsRequestFailure(ex))
         {

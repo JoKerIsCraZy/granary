@@ -1,4 +1,5 @@
 using System.Text.Json;
+using Granary.Core.Api;
 using Granary.Core.Api.Catalog;
 using Granary.Core.Api.Settings;
 using Granary.Core.Overlays;
@@ -300,6 +301,22 @@ public sealed class CustomOverlaysTests : IDisposable
         Assert.False(overlays.OffersCustom);
         Assert.Empty(_harness.Silo.SentTo(HttpMethod.Put, CustomPath));
         Assert.Equal("TOP 250", Badge(overlays, On(Top))!.Text);
+    }
+
+    [Fact]
+    public async Task AChange_GoesOutOnlyAsTheProfileItWasMadeFor()
+    {
+        var overlays = await StartAsync();
+        await overlays.SetCustomAsync(Top, item => item with { Position = OverlayPosition.TopLeft });
+        await overlays.SetPrefsAsync(overlays.Prefs with { Preset = OverlayPresetId.Square });
+        Assert.Equal("7", Assert.Single(_harness.Silo.SentTo(HttpMethod.Put, CustomPath)).AsProfile);
+        Assert.Equal("7", Assert.Single(_harness.Silo.SentTo(HttpMethod.Put, PrefsPath)).AsProfile);
+
+        // The server acts as another profile already, before the session says so: nothing failed, and nothing is read again.
+        _harness.Silo.OnUrl(HttpMethod.Put, CustomPath, (_, _) => Task.FromException<HttpResponseMessage>(new ProfileChangedException()));
+        int reads = _harness.Count(EffectivePath);
+        await overlays.SetCustomAsync(Top, item => item with { Enabled = false });
+        Assert.Equal(reads, _harness.Count(EffectivePath));
     }
 
     [Fact]
