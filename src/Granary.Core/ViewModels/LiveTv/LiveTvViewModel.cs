@@ -100,6 +100,8 @@ public sealed partial class LiveTvViewModel : ObservableObject, IOnNowHost
     [ObservableProperty]
     public partial ProgramDetailsViewModel? Details { get; private set; }
 
+    private bool IsOnScreen => _ticking is not null;
+
     /// <summary>The load the page started, for tests.</summary>
     internal Task Loading { get; private set; } = Task.CompletedTask;
 
@@ -217,11 +219,14 @@ public sealed partial class LiveTvViewModel : ObservableObject, IOnNowHost
         if (_shownFor != Key())
         {
             _shownFor = Key();
+            // What the last profile was told, and could undo, was its own.
+            ShowNotice("");
             RestoreChoices();
         }
         State = LibraryLoadState.Loading;
         await _feature.RefreshAsync(force, CancellationToken.None);
-        if (token.IsCancellationRequested)
+        // A page that went off screen meanwhile loads when it is back (ActivateAsync).
+        if (token.IsCancellationRequested || !IsOnScreen)
         {
             return;
         }

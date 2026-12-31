@@ -91,6 +91,7 @@ public sealed class TvTextTests
     [InlineData("(ABC 12) | Nature Hour", "NH")]
     [InlineData("ZZ: Harbour Channel", "HC")]
     [InlineData("24", "24")]
+    [InlineData("\U00020BB7\u91CE", "\U00020BB7\u91CE")]
     [InlineData("★", "?")]
     public void AChannelWithoutALogo_ShowsTheLettersThatTellItApart(string name, string expected) => Assert.Equal(expected, TvMonogram.Of(name));
 

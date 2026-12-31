@@ -137,6 +137,44 @@ public sealed class OnNowListTests : IDisposable
     }
 
     [Fact]
+    public async Task AChangeWhileThePageIsRead_IsReadOnceMore()
+    {
+        _harness.Fill(3);
+        var page = await _harness.OpenAsync();
+        _harness.Gate = new TaskCompletionSource();
+        _harness.Clock.Advance(TimeSpan.FromMinutes(50) + OnNowList.Slack);
+        _harness.Changes.Report(new(null, IsSchedule: true));
+        _harness.Gate.SetResult();
+        _harness.Gate = null;
+        await LiveTvHarness.SettleAsync(page);
+        int asked = _harness.Asked().Count;
+
+        _harness.Clock.Advance(OnNowList.StaleGap);
+        await LiveTvHarness.SettleAsync(page);
+
+        Assert.Equal(asked + 1, _harness.Asked().Count);
+    }
+
+    [Fact]
+    public async Task AShelfScrolledAway_IsReadAgainOnlyWhenItIsBack()
+    {
+        _harness.Fill(3);
+        var page = await _harness.OpenAsync();
+        var list = page.List!;
+
+        list.SetInView(false);
+        page.Deactivate();
+        await page.ActivateAsync();
+        _harness.Clock.Advance(TimeSpan.FromHours(1));
+        await LiveTvHarness.SettleAsync(page);
+        Assert.Single(_harness.Asked());
+
+        list.SetInView(true);
+        await LiveTvHarness.SettleAsync(page);
+        Assert.Equal(2, _harness.Asked().Count);
+    }
+
+    [Fact]
     public async Task TheSameLineupNamedAgain_ReadsNothing()
     {
         _harness.Fill(3);

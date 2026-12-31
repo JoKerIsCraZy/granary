@@ -46,6 +46,22 @@ public sealed class LiveTvServicesTests : IDisposable
     }
 
     [Fact]
+    public async Task AnAnswerThatCouldNotBeReadAgain_IsAskedForLater()
+    {
+        _harness.Library.Answer(LiveTvHarness.Capabilities, ScriptedSilo.Problem(404, "not_found"), ScriptedSilo.NetworkError(),
+            ScriptedSilo.Json(System.Net.HttpStatusCode.OK, TvPayloads.Available));
+        await _harness.Feature.RefreshAsync(cancellationToken: Token);
+        await _harness.Feature.RefreshAsync(force: true, Token);
+        await _harness.Feature.RefreshAsync(cancellationToken: Token);
+        Assert.False(_harness.Feature.IsAvailable);
+
+        _harness.Clock.Advance(TimeSpan.FromMinutes(1));
+        await _harness.Feature.RefreshAsync(cancellationToken: Token);
+
+        Assert.True(_harness.Feature.IsAvailable);
+    }
+
+    [Fact]
     public async Task TheDefaultZone_IsNobodysChoice_SoThisPcsIsShown()
     {
         _harness.Settings.Set(LiveTvTimeZone.Key, "\"UTC\"", "default");

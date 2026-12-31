@@ -83,6 +83,22 @@ public sealed class ProgramDetailsTests : IDisposable
     }
 
     [Fact]
+    public async Task AScheduleReadBetweenTwoPrograms_IsTakenAsItIs()
+    {
+        var details = await OpenAsync(Item(endsIn: 1, upcoming: 2));
+        _harness.Channels[0] = new("c1", TvPayloads.Item(TvPayloads.Channel("c1", "Harbour", "1"), now: null,
+            TvPayloads.Program("later", "Later", _harness.Now.AddMinutes(40), _harness.Now.AddMinutes(60))));
+
+        _harness.Clock.Advance(TimeSpan.FromSeconds(30));
+        details.Refresh();
+        _harness.Clock.Advance(TimeSpan.FromMinutes(2));
+
+        Assert.Equal("Program 1", details.Text.Heading);
+        Assert.Equal(["Later"], details.UpNext.Select(next => next.Heading));
+        Assert.Equal("Add 1 Harbour to favorites", details.FavoriteLabel);
+    }
+
+    [Fact]
     public async Task ClosedDetails_ReadNothingMore()
     {
         _harness.Channels.Add(new("c1", Item(endsIn: 1)));
@@ -107,16 +123,17 @@ public sealed class ProgramDetailsTests : IDisposable
         Assert.Equal("Add 1 Channel 1 to favorites", page.Details!.FavoriteLabel);
 
         var turning = new List<bool>();
-        page.List.Cards[0].PropertyChanged += (_, e) =>
+        // The details turn after the cards.
+        page.Details.PropertyChanged += (_, e) =>
         {
-            if (e.PropertyName == nameof(OnNowCardViewModel.IsFavorite))
+            if (e.PropertyName == nameof(ProgramDetailsViewModel.IsFavorite))
             {
                 turning.Add(page.List.Cards[0].IsFavorite && page.Details.IsFavorite);
             }
         };
         await page.Details.ToggleFavoriteCommand.ExecuteAsync(null);
 
-        Assert.Equal(2, turning.Count);
+        Assert.Equal([true, false], turning);
         Assert.False(page.Details.IsFavorite || page.List.Cards[0].IsFavorite);
     }
 

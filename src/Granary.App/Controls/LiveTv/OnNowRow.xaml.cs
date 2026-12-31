@@ -18,6 +18,8 @@ public sealed partial class OnNowRow : UserControl, ITvCard
     // wider column from its lg one.
     private const double TimeColumnFrom = 800;
     private const double NextColumnFrom = 1280;
+    // The other columns and the gaps take 944 of it: from here on the program keeps a readable part.
+    private const double NextColumnRowFrom = 1120;
     private const double WideChannelFrom = 1024;
     private const double ChannelWidth = 240;
     private const double WideChannelWidth = 256;
@@ -53,7 +55,7 @@ public sealed partial class OnNowRow : UserControl, ITvCard
             bool hasTime = availableSize.Width >= TimeColumnFrom;
             ChannelColumn.Width = window >= WideChannelFrom ? WideChannelWidth : ChannelWidth;
             TimeColumn.Visibility = hasTime ? Visibility.Visible : Visibility.Collapsed;
-            NextColumn.Visibility = window >= NextColumnFrom ? Visibility.Visible : Visibility.Collapsed;
+            NextColumn.Visibility = window >= NextColumnFrom && availableSize.Width >= NextColumnRowFrom ? Visibility.Visible : Visibility.Collapsed;
             NarrowLeft.Visibility = NarrowBar.Visibility = hasTime ? Visibility.Collapsed : Visibility.Visible;
         }
         return base.MeasureOverride(availableSize);

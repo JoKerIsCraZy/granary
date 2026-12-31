@@ -50,6 +50,7 @@ public sealed partial class ProgramDetailsViewModel : ObservableObject
     }
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(FavoriteLabel))]
     public partial TvChannelLook Channel { get; private set; }
 
     [ObservableProperty]
@@ -193,11 +194,14 @@ public sealed partial class ProgramDetailsViewModel : ObservableObject
         {
             var answer = await _host.ReadChannelAsync(_item.Channel.Id, token);
             token.ThrowIfCancellationRequested();
-            // One that names nothing on air is of the moment the program ended: what is shown stays.
-            if (answer.Items is [{ Now.Program.IsUnlisted: false } item, ..])
+            if (answer.Items is [{ } item, ..])
             {
                 _item = item;
-                _slot = item.Now;
+                // One that names nothing on air is of the moment the program ended: the program shown stays.
+                if (item.Now is { Program.IsUnlisted: false } now)
+                {
+                    _slot = now;
+                }
                 Channel = TvChannelLook.Of(item.Channel, _host.Server);
                 if (!_host.IsSavingFavorite(item.Channel.Id))
                 {

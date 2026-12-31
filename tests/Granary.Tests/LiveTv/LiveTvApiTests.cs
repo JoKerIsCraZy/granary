@@ -82,5 +82,7 @@ public sealed class LiveTvApiTests
         _silo.ActingProfile = () => "8";
 
         await Assert.ThrowsAsync<ProfileChangedException>(() => Api.SetFavoriteAsync(ScriptedSilo.Base, "ch-1", true, "7", Token));
+
+        Assert.Empty(_silo.Sent);
     }
 }

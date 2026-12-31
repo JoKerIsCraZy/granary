@@ -126,17 +126,17 @@ public sealed partial class TvChannelBadge : Grid
     private void OnLogoChanged()
     {
         _letters.Visibility = _picture.IsShown ? Visibility.Collapsed : Visibility.Visible;
-        if (_picture.IsShown && Channel is { Color: null, Logo: { } logo } channel)
+        if (_picture is { IsShown: true, TriedUrl: { } shown } && Channel is { Color: null, Logo: { } logo } channel)
         {
-            _ = ReadPaletteAsync(channel, logo);
+            _ = ReadPaletteAsync(channel, logo, shown);
         }
     }
 
     // The server's word for the art comes first; where it has none, the logo's own pixels say it.
-    private async Task ReadPaletteAsync(TvChannelLook channel, Uri logo)
+    private async Task ReadPaletteAsync(TvChannelLook channel, Uri logo, Uri shown)
     {
         ShowGround(channel.LogoTone);
-        var palette = await LogoPalettes.GetAsync(logo);
+        var palette = await LogoPalettes.GetAsync(logo, shown);
         if (ReferenceEquals(Channel, channel) && _picture.IsShown)
         {
             ShowGround(channel.LogoTone ?? palette.Tone);

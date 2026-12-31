@@ -21,6 +21,8 @@ public sealed partial class LiveTvViewModel
     // The search the lists were asked for; what stands in the box may be ahead of it.
     private string _searched = "";
     private OnNowLayout? _pickedLayout;
+    // Counts the choices of what the page is narrowed to.
+    private int _narrowed;
 
     /// <summary>The search box; it finds channels by name and number, and by what they show now or in the next 24 hours.</summary>
     [ObservableProperty]
@@ -170,6 +172,7 @@ public sealed partial class LiveTvViewModel
 
     private void Narrow(bool favorites, string? collection, string? group)
     {
+        _narrowed++;
         FavoritesOnly = favorites;
         CollectionId = collection;
         Group = group;
@@ -181,6 +184,8 @@ public sealed partial class LiveTvViewModel
     private void RestoreChoices()
     {
         var choice = _choices.Current;
+        _searching?.Cancel();
+        _searching = null;
         _restoring = true;
         try
         {

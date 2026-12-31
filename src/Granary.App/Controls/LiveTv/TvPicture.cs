@@ -39,8 +39,8 @@ internal sealed class TvPicture
     /// <summary>The picture is in: what stands in for it can go.</summary>
     public bool IsShown { get; private set; }
 
-    /// <summary>The picture's address; null for none.</summary>
-    public Uri? Url => _url;
+    /// <summary>The address of the try that is shown, or under way; null for none.</summary>
+    public Uri? TriedUrl => _url is { } url ? TvPictures.Again(url, _tried) : null;
 
     /// <summary>Shows the picture, decoded this many logical pixels wide; null takes the last one away.</summary>
     public void Show(Uri? url, double width)
