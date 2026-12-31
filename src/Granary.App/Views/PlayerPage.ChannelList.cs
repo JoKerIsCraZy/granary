@@ -62,6 +62,17 @@ public sealed partial class PlayerPage
         }
     }
 
+    /// <summary>One step back out of the channel list: its picker of groups closes first, then the list. False when it is not open.</summary>
+    public bool GoBackInChannelList()
+    {
+        if (_channelTray is not { } tray)
+        {
+            return false;
+        }
+        tray.GoBack();
+        return true;
+    }
+
     /// <summary>Closes the channel list beside the picture; false when it is not open.</summary>
     public bool CloseChannelList() => ViewModel.Channel?.CloseList() == true;
 

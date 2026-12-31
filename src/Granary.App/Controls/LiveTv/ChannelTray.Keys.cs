@@ -25,11 +25,16 @@ public sealed partial class ChannelTray
     {
         GotFocus += (_, e) =>
         {
-            _isInList = e.OriginalSource is DependencyObject element && IsWithin(element, Scroller);
+            var element = e.OriginalSource as DependencyObject;
+            _isInList = element is not null && IsWithin(element, Scroller);
             if (!_isInList)
             {
                 // The viewer went elsewhere, to the search box say: a row still to be made does not take the focus back.
                 _focusPlace = null;
+                if (element is not null && !IsWithin(element, MessageArea))
+                {
+                    ViewModel.List.LeaveFocus();
+                }
             }
         };
         PreviewKeyDown += OnPreviewKeyDown;

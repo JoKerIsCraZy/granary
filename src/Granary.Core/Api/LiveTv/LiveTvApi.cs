@@ -64,6 +64,7 @@ public sealed class LiveTvApi(SiloHttp http)
         ArgumentOutOfRangeException.ThrowIfNegative(place.Offset);
         CheckLimit(limit, MaxOnNowPage);
         string query = Filtered(filter)
+            .AddFlag("uncollected", filter.Uncollected)
             .Add("around", place.Around)
             .Add("from_number", place.FromNumber)
             .Add("offset", place.Offset > 0 ? place.Offset : null)

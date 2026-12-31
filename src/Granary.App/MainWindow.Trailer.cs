@@ -30,7 +30,7 @@ public sealed partial class MainWindow
 
     // What lies over the page goes first on every way back: a trailer, else a panel of the page's own.
     private bool CloseLayer() => CloseTrailer()
-        || (IsPlayerFull ? _player?.CloseChannelList() == true : ContentFrame.Content is IPageOverlay page && page.CloseOverlay());
+        || (IsPlayerFull ? _player?.GoBackInChannelList() == true : ContentFrame.Content is IPageOverlay page && page.CloseOverlay());
 
     // Back (Alt+Left, the mouse's back button) while a trailer is open closes it, and goes no further.
     private bool CloseTrailer()

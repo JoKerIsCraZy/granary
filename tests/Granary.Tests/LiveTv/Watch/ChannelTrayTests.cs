@@ -103,7 +103,9 @@ public sealed class ChannelTrayTests : IDisposable
         Assert.Equal(ChannelListWindow.MostRows, tray.List.Rows.Count);
         Assert.Equal((240, 1000), (tray.List.First, tray.List.Total));
         Assert.Equal("c241", tray.List.Rows[0].Id);
-        Assert.Null(tray.List.Active);
+        // The row the keys were on is among those let go of: they come back to one that was on screen.
+        Assert.InRange(tray.List.Active!.Place, 240, 719);
+        Assert.True(tray.List.Active.IsActive);
     }
 
     [Fact]
@@ -382,6 +384,36 @@ public sealed class ChannelTrayTests : IDisposable
 
         Assert.False(tray.List.HasNextFailed);
         Assert.Equal(120, tray.List.Rows.Count);
+    }
+
+    [Fact]
+    public async Task APageOfAnotherLineup_IsNotAskedForAgain_BeforeTheRowsHeldAre()
+    {
+        _tv.Fill(300);
+        var tray = await OpenAsync("c150");
+        _tv.Revision = "another";
+
+        tray.List.SetShown(165, 175);
+        await tray.List.Reading;
+        Assert.Equal((2, 60), (_tv.Asked().Count, tray.List.Rows.Count));
+
+        _tv.Clock.Advance(OnNowList.StaleGap);
+        await tray.List.Reading;
+        Assert.Equal("around=c171&limit=60", _tv.Asked()[2]);
+    }
+
+    [Fact]
+    public async Task AViewerWhoWentElsewhereMeanwhile_KeepsTheFocusThere()
+    {
+        _tv.Fill(300);
+        _tv.Instead.Enqueue(ScriptedSilo.Problem(500, "internal_error"));
+        var tray = await OpenAsync("c150");
+
+        tray.List.LeaveFocus();
+        tray.RetryCommand.Execute(null);
+        await tray.List.Reading;
+
+        Assert.False(_moves[^1].TakesFocus);
     }
 
     [Fact]

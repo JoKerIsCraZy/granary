@@ -145,6 +145,9 @@ public sealed partial class ChannelListWindow : ObservableObject, IDisposable
         Reading = OpenAsync();
     }
 
+    /// <summary>The viewer went elsewhere while the list was on its way: its row leaves the focus there.</summary>
+    public void LeaveFocus() => _focusesOnArrival = false;
+
     /// <summary>Reads the list again where it was opened, after it could not be read.</summary>
     internal void Retry()
     {
@@ -340,6 +343,7 @@ public sealed partial class ChannelListWindow : ObservableObject, IDisposable
             Drop(0);
             First++;
         }
+        KeepActive();
         FitNumbers();
         Follow();
     }
@@ -500,6 +504,12 @@ public sealed partial class ChannelListWindow : ObservableObject, IDisposable
         First = first;
         Total = Math.Max(answer.Position?.Total ?? 0, first + Rows.Count);
         FitNumbers();
+        KeepActive();
+    }
+
+    // The keys come back to a row on screen when theirs is no longer held.
+    private void KeepActive()
+    {
         if (Active is null && Rows.Count > 0)
         {
             Activate(Rows[Math.Clamp(((_firstShown + _lastShown) / 2) - First, 0, Rows.Count - 1)]);
@@ -533,12 +543,13 @@ public sealed partial class ChannelListWindow : ObservableObject, IDisposable
             Reading = JumpAsync(Math.Max(0, ((_firstShown + _lastShown) / 2) - (PageSize / 2)));
             return;
         }
-        if (HasNext && !HasNextFailed && _lastShown >= end - NearEnd)
+        // A page would not fit the rows held once those are out of date: they are read again first.
+        if (HasNext && !HasNextFailed && !_isLineupOld && _lastShown >= end - NearEnd)
         {
             Reading = ReadPageAsync(isNext: true);
             return;
         }
-        if (HasPrevious && !HasPreviousFailed && _firstShown < First + NearEnd)
+        if (HasPrevious && !HasPreviousFailed && !_isLineupOld && _firstShown < First + NearEnd)
         {
             Reading = ReadPageAsync(isNext: false);
             return;
