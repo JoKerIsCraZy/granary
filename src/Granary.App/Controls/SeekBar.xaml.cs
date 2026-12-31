@@ -146,6 +146,8 @@ public sealed partial class SeekBar : UserControl
         {
             return;
         }
+        // Steps are added up elsewhere, and playback stops them at the live edge.
+        target = Math.Clamp(target, 0, LastSeconds);
         double previous = DisplayedSeconds;
         _pendingSeconds = target;
         _pendingSince = Environment.TickCount64;

@@ -429,11 +429,13 @@ public sealed partial class ServerPlayback : IServerPlayback
         }
         // Another version of a channel's program ends with its slot as well, so the server moves the position along with it.
         bool isMoved = _context!.IsChannelProgram && _plan is { } before && before.EffectiveMediaFileId != plan.EffectiveMediaFileId;
+        var moved = PlayingVersion;
         _plan = plan;
         if (isMoved)
         {
-            // Where the viewer is from here on, also for a replan before this stream is loaded.
+            // Where the viewer is from here on, also for a replan before this stream is loaded. A seek that waits goes along.
             _playerPosition = plan.Timeline.PlayerStartSeconds;
+            _pendingSeek = _pendingSeek is { } target && ShiftOf(moved, PlayingVersion) is { } shift ? Math.Max(0, target + shift) : null;
         }
         TakeTracks(plan);
         TakeAddedSubtitle(plan);

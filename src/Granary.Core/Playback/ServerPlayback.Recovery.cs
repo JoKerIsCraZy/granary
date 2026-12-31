@@ -252,10 +252,17 @@ public sealed partial class ServerPlayback
     private double InAskedFile(double position)
     {
         var context = _context!;
-        return context.IsChannelProgram && PlayingVersion is { DurationSeconds: > 0 } playing && context.Version.DurationSeconds > 0
-            ? Math.Max(0, position + context.Version.DurationSeconds - playing.DurationSeconds)
-            : position;
+        if (context.Program is not { } program || _plan is not { EffectiveMediaFileId: { Length: > 0 } playing } || playing == context.Version.FileId)
+        {
+            return position;
+        }
+        // Not known how the two lie to each other: on with what the channel shows.
+        return ShiftOf(PlayingVersion, context.Version) is { } shift ? Math.Max(0, position + shift) : program.LivePosition();
     }
+
+    // How much later the channel's same moment is in another version: each ends with the slot. Null when a length is not known.
+    private static double? ShiftOf(WatchFileVersion? from, WatchFileVersion? to) =>
+        from is { DurationSeconds: > 0 } && to is { DurationSeconds: > 0 } ? to.DurationSeconds - from.DurationSeconds : null;
 
     // A new attempt after the session refused to go on, with fresh capabilities if the server was reinstalled.
     private async Task RestartAfterAsync(Exception refusal, double position)

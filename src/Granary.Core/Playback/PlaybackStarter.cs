@@ -63,8 +63,11 @@ public sealed record PlaybackContext(
     /// <summary>The viewer picked the file on the detail page: the server may not swap in another version either.</summary>
     public bool VersionPicked { get; init; }
 
-    /// <summary>A scheduled channel plays the title (<see cref="PlayRequest.Program"/>): no resume point and no history come of it.</summary>
-    public bool IsChannelProgram { get; init; }
+    /// <summary>The scheduled channel that plays the title; null for a title of the library.</summary>
+    public ChannelProgram? Program { get; init; }
+
+    /// <summary>A scheduled channel plays the title: no resume point and no history come of it.</summary>
+    public bool IsChannelProgram => Program is not null;
 
     /// <summary>Every start keeps to <see cref="Version"/>: the server may send none of the title's other files.</summary>
     public bool KeepsVersion => FilePinned || VersionPicked;
@@ -158,7 +161,7 @@ public sealed class PlaybackStarter(
                 ContentId = contentId,
                 FilePinned = pinned,
                 VersionPicked = versionPicked,
-                IsChannelProgram = request.Program is not null,
+                Program = request.Program,
                 DecodesInSoftware = software,
             };
         }
