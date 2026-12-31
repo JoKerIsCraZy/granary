@@ -944,7 +944,7 @@
   "settingsManifest.catalog.hide_unwatched_episode_images.description": [
     {
       "type": 0,
-      "value": "エピソードのサムネイルを視聴を始めるまでぼかし、画像からストーリーがわからないようにします。"
+      "value": "エピソードのサムネイルを視聴を始めるまでぼかします。"
     }
   ],
   "settingsManifest.catalog.hide_unwatched_episode_images.label": [
@@ -998,7 +998,7 @@
   "settingsManifest.playback.audio_language.unsetLabel": [
     {
       "type": 0,
-      "value": "指定なし"
+      "value": "元の言語"
     }
   ],
   "settingsManifest.playback.auto_play_next.label": [
@@ -1308,7 +1308,7 @@
   "upNext.playNow": [
     {
       "type": 0,
-      "value": "次のエピソードを再生"
+      "value": "次を再生"
     }
   ],
   "upNext.shuffleContinueFailed": [

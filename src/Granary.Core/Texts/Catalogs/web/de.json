@@ -952,7 +952,7 @@
   "settingsManifest.catalog.hide_unwatched_episode_images.description": [
     {
       "type": 0,
-      "value": "Zeichnet das Vorschaubild einer Folge weich, bis du sie zu schauen beginnst, damit das Bild nichts von der Handlung verrät."
+      "value": "Zeichnet das Vorschaubild einer Folge weich, bis du sie zu schauen beginnst."
     }
   ],
   "settingsManifest.catalog.hide_unwatched_episode_images.label": [
@@ -1006,7 +1006,7 @@
   "settingsManifest.playback.audio_language.unsetLabel": [
     {
       "type": 0,
-      "value": "Keine Vorgabe"
+      "value": "Originalsprache"
     }
   ],
   "settingsManifest.playback.auto_play_next.label": [
@@ -1320,7 +1320,7 @@
   "upNext.playNow": [
     {
       "type": 0,
-      "value": "Nächste Folge abspielen"
+      "value": "Nächstes abspielen"
     }
   ],
   "upNext.shuffleContinueFailed": [

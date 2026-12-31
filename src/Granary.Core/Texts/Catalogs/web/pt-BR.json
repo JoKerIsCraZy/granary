@@ -944,7 +944,7 @@
   "settingsManifest.catalog.hide_unwatched_episode_images.description": [
     {
       "type": 0,
-      "value": "Desfoca a miniatura de um episódio até você começar a assistir, para que a imagem não revele a história."
+      "value": "Desfoca a miniatura de um episódio até você começar a assistir."
     }
   ],
   "settingsManifest.catalog.hide_unwatched_episode_images.label": [
@@ -998,7 +998,7 @@
   "settingsManifest.playback.audio_language.unsetLabel": [
     {
       "type": 0,
-      "value": "Sem preferência"
+      "value": "Idioma original"
     }
   ],
   "settingsManifest.playback.auto_play_next.label": [
@@ -1308,7 +1308,7 @@
   "upNext.playNow": [
     {
       "type": 0,
-      "value": "Ver próximo episódio"
+      "value": "Reproduzir o próximo"
     }
   ],
   "upNext.shuffleContinueFailed": [

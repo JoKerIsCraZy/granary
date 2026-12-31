@@ -1787,9 +1787,9 @@ entry is chosen, and a controller's bumpers, which go from the chosen entry, do 
   connection) there is no button: the description says "Speed tests are skipped on cellular, and the Cellular quality
   settings apply." or "Speed tests are skipped on metered networks.", and the Auto budget line goes. Leaving Settings
   stops a test that still runs.
-- **Language & Subtitles**: spoken and subtitle language ("No preference" / "None" clear the value), subtitle behaviour,
-  forced subtitles; a 16:9 preview of the look, edited as a draft with Save Appearance and Discard Changes, Reset back to
-  the default; Text (size, family, colour swatches, opacity, outline and its colour), Background & Position (style,
+- **Language & Subtitles**: spoken and subtitle language ("Original language" / "None" clear the value; a stored
+  `x-silo-original` shows as the first), subtitle behaviour, forced subtitles; a 16:9 preview of the look, edited as a draft
+  with Save Appearance and Discard Changes, Reset back to the default; Text (size, family, colour swatches, opacity, outline and its colour), Background & Position (style,
   opacity and colour for the box, position); Timing (the profile's subtitle offset in 100 ms steps, Reset).
 - **Navigation & Cards** (`InterfaceSettingsView` on `PosterSettingsViewModel`, `BadgeSettingsViewModel`,
   `TitlePreviewSettingsViewModel`, `ActivityIndicatorSettingsViewModel`, `ControllerSettingsViewModel` and
@@ -1843,7 +1843,7 @@ entry is chosen, and a controller's bumpers, which go from the chosen entry, do 
   music while browsing movie and show detail pages.") and "Loop theme music" ("Repeat theme music while the detail page
   stays open."), saved to the profile, this PC's own value cleared with it. Then Spoilers ("Applies to
   episodes you have not started, on every device that uses this profile.") with "Blur unwatched episode images" ("Blur an
-  episode's thumbnail until you start watching it, so the image does not give away the story.") and "Hide unwatched episode
+  episode's thumbnail until you start watching it.") and "Hide unwatched episode
   descriptions" ("Hide an episode's description until you start watching it."). Each switch saves to the profile at once and
   shows on every page that shows episodes: a season's episode grid, More Episodes and an episode's own page, Continue
   Watching and Next Up on Home and in a library, Home's banner and hero, and the player's Playing Next screen. A
