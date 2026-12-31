@@ -1,4 +1,5 @@
 using System.Net;
+using Granary.Core.Abstractions;
 using Granary.Core.Api.LiveTv;
 using Granary.Core.LiveTv;
 using Granary.Core.ViewModels;
@@ -14,6 +15,7 @@ public sealed class ChannelTrayTests : IDisposable
     private readonly LiveTvHarness _tv = new();
     private readonly List<ChannelTrayViewModel> _open = [];
     private readonly List<string?> _picked = [];
+    private readonly List<LiveTvGuideRouteParameter> _guides = [];
     private readonly List<ChannelListMove> _moves = [];
 
     public void Dispose()
@@ -290,7 +292,7 @@ public sealed class ChannelTrayTests : IDisposable
     }
 
     [Fact]
-    public async Task ALaterProgramASearchFound_SaysWhenItBegins()
+    public async Task ALaterProgramASearchFound_SaysWhenItBegins_AndIsShownInTheGuide()
     {
         var start = _tv.Now.AddHours(3);
         _tv.Channels.Add(new("c1", TvPayloads.Item(TvPayloads.Channel("c1", "One", "1",
@@ -303,6 +305,12 @@ public sealed class ChannelTrayTests : IDisposable
 
         Assert.True(row.Text is { IsLater: true, LaterTitle: "Match", IsQuiet: false });
         Assert.Equal(TvText.UpcomingTime(start, _tv.Now, _tv.TimeZone.Zone), row.Text.LaterTime);
+
+        // It is in the guide: the channel shows something else now.
+        row.PickCommand.Execute(null);
+        Assert.Empty(_picked);
+        var guide = Assert.Single(_guides);
+        Assert.Equal(("c1", start), (guide.ChannelId, guide.At));
     }
 
     [Fact]
@@ -552,7 +560,7 @@ public sealed class ChannelTrayTests : IDisposable
         var parts = new ChannelTrayParts(_tv.Api, _tv.Library.Session.ActiveServer!.BaseUri, _tv.ServerClock, _tv.TimeZone, _tv.Changes, _tv.Choices,
             new ImmediateDispatcher(), _tv.Clock, _tv.Library.Logs.For<ChannelTrayTests>());
         var channel = new TvChannel(current, current, "live", Favorite: false, Group: group);
-        var tray = new ChannelTrayViewModel(parts, current, channel, digit, _picked.Add);
+        var tray = new ChannelTrayViewModel(parts, current, channel, digit, _picked.Add, _guides.Add);
         _open.Add(tray);
         tray.List.Moved += (_, move) => _moves.Add(move);
         await tray.List.Reading;

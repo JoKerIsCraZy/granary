@@ -1,5 +1,6 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Granary.Core.Abstractions;
 
 namespace Granary.Core.ViewModels.LiveTv;
 
@@ -15,7 +16,7 @@ public sealed partial class ChannelWatchViewModel
 
     /// <summary>The profile's lineup has channels to list.</summary>
     [ObservableProperty]
-    [NotifyCanExecuteChangedFor(nameof(OpenListCommand))]
+    [NotifyCanExecuteChangedFor(nameof(OpenListCommand), nameof(OpenGuideCommand))]
     public partial bool HasChannels { get; private set; }
 
     /// <summary>A digit typed while watching opens the list on that number, as a remote does; false when there is no list to open.</summary>
@@ -64,6 +65,16 @@ public sealed partial class ChannelWatchViewModel
                 {
                     GoTo(picked, Arrival.Picked);
                 }
-            });
+            }, ShowGuide);
+    }
+
+    /// <summary>The whole schedule, with the player as the bar under it.</summary>
+    [RelayCommand(CanExecute = nameof(HasChannels))]
+    private void OpenGuide() => ShowGuide(new LiveTvGuideRouteParameter());
+
+    private void ShowGuide(LiveTvGuideRouteParameter guide)
+    {
+        CloseList();
+        _player?.ShowGuide(guide);
     }
 }

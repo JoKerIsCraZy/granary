@@ -10,6 +10,7 @@ namespace Granary.Core.Api.LiveTv;
 [JsonSerializable(typeof(TvCapabilities))]
 [JsonSerializable(typeof(TvOnNowPage))]
 [JsonSerializable(typeof(TvChannelPage))]
+[JsonSerializable(typeof(TvGuidePage))]
 [JsonSerializable(typeof(TvCollectionList))]
 [JsonSerializable(typeof(TvGroupPage))]
 [JsonSerializable(typeof(TvProgram))]

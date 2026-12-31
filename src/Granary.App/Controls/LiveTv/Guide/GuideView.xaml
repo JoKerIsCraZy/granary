@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    The Full Guide, as the web's pages/tv/FullGuideView.tsx: the times to go to and how the guide is drawn, then the grid, which takes the
+    window down to its lower edge, with the picked program's details beside it. Where there is no room for them, a bar under the grid
+    names the program and opens them over the page.
+-->
+<UserControl
+    x:Class="Granary.App.Controls.LiveTv.Guide.GuideView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:Granary.App.Controls"
+    xmlns:tv="using:Granary.App.Controls.LiveTv"
+    xmlns:guide="using:Granary.App.Controls.LiveTv.Guide"
+    xmlns:vmg="using:Granary.Core.ViewModels.LiveTv.Guide"
+    xmlns:t="using:Granary.Core.Texts"
+    IsTabStop="False">
+
+    <UserControl.Resources>
+        <!-- A time to go to: the web's 32 px chip. Its fill says whether the guide is there. -->
+        <Style x:Key="GuideChipStyle" TargetType="Button" BasedOn="{StaticResource SiloTvButtonStyle}">
+            <Setter Property="Padding" Value="14,0" />
+            <Setter Property="MinHeight" Value="32" />
+        </Style>
+        <!-- The web's small ghost button. -->
+        <Style x:Key="GuideToolStyle" TargetType="Button" BasedOn="{StaticResource SiloTvButtonStyle}">
+            <Setter Property="Padding" Value="10,0" />
+            <Setter Property="MinHeight" Value="32" />
+            <Setter Property="FontSize" Value="14" />
+        </Style>
+    </UserControl.Resources>
+
+    <StackPanel x:Name="Root" Spacing="12">
+        <Grid x:Name="Toolbar" ColumnSpacing="8" SizeChanged="OnToolbarSizeChanged">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <controls:WrapPanel x:Name="Times" HorizontalSpacing="6" VerticalSpacing="6" VerticalAlignment="Center" AutomationProperties.Name="{x:Bind t:AppText.Get('web.tv.guide.jumpLabel')}">
+                <Button Style="{StaticResource GuideToolStyle}" Width="32" Padding="0" Foreground="{StaticResource SiloForegroundBrush}" Command="{x:Bind Live.Guide.EarlierCommand, Mode=OneWay}"
+                        AutomationProperties.Name="{x:Bind t:AppText.Get('web.tv.guide.earlier')}" ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.tv.guide.earlier')}">
+                    <controls:HudIcon Shape="ChevronLeft" Size="16" />
+                </Button>
+                <Button x:Name="NowChip" Style="{StaticResource GuideChipStyle}" Content="{x:Bind t:AppText.Get('web.tv.guide.now')}" Command="{x:Bind Live.Guide.GoToNowCommand, Mode=OneWay}"
+                        Background="{x:Bind Fill(Live.Guide.FollowsNow), Mode=OneWay}" Foreground="{x:Bind Ink(Live.Guide.FollowsNow), Mode=OneWay}"
+                        AutomationProperties.ItemStatus="{x:Bind Status(Live.Guide.FollowsNow), Mode=OneWay}" />
+                <!-- In a narrow window the times are behind a clock, which names the one the guide is at. -->
+                <Button x:Name="ClockButton" Style="{StaticResource GuideToolStyle}" Background="#FF232328" Foreground="{StaticResource SiloForegroundBrush}" Click="OnClockClick" Visibility="Collapsed"
+                        AutomationProperties.Name="{x:Bind t:AppText.Get('web.tv.guide.jumpLabel')}" ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.tv.guide.jumpLabel')}">
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <FontIcon Glyph="&#xE823;" FontSize="15" />
+                        <TextBlock Text="{x:Bind Live.Guide.JumpedText, Mode=OneWay}" Visibility="{x:Bind HasText(Live.Guide.JumpedText), Mode=OneWay}" />
+                    </StackPanel>
+                </Button>
+                <!-- The next hour, two hours later and tomorrow stand here (GuideView.xaml.cs). -->
+                <Button x:Name="LaterButton" Style="{StaticResource GuideToolStyle}" Width="32" Padding="0" Foreground="{StaticResource SiloForegroundBrush}"
+                        Command="{x:Bind Live.Guide.LaterCommand, Mode=OneWay}"
+                        AutomationProperties.Name="{x:Bind t:AppText.Get('web.tv.guide.later')}" ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.tv.guide.later')}">
+                    <controls:HudIcon Shape="ChevronRight" Size="16" />
+                </Button>
+                <Grid MinHeight="32" Margin="2,0,0,0">
+                    <TextBlock x:Name="LongDay" Text="{x:Bind Live.Guide.DayText, Mode=OneWay}" FontSize="14" LineHeight="20" VerticalAlignment="Center" Foreground="#FFD0D0D6" />
+                    <TextBlock x:Name="ShortDay" Text="{x:Bind Live.Guide.ShortDayText, Mode=OneWay}" FontSize="14" LineHeight="20" VerticalAlignment="Center" Foreground="#FFD0D0D6"
+                               Visibility="Collapsed" />
+                </Grid>
+            </controls:WrapPanel>
+            <StackPanel x:Name="Tools" Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Top" HorizontalAlignment="Right">
+                <Button Style="{StaticResource GuideToolStyle}" Foreground="{StaticResource SiloForegroundBrush}" Click="OnColorClick"
+                        AutomationProperties.Name="{x:Bind t:AppText.Get('web.tv.guide.colorBy.label')}" ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.tv.guide.colorBy.label')}">
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <controls:HudIcon Shape="Palette" Size="16" />
+                        <TextBlock x:Name="ColorText" Text="{x:Bind t:AppText.Get('web.tv.guide.colorBy.label')}" />
+                    </StackPanel>
+                </Button>
+                <Button Style="{StaticResource GuideToolStyle}" Command="{x:Bind Live.Guide.ToggleCompactCommand, Mode=OneWay}" Background="{x:Bind ToolFill(Live.Guide.IsCompact), Mode=OneWay}"
+                        Foreground="{x:Bind ToolInk(Live.Guide.IsCompact), Mode=OneWay}" AutomationProperties.ItemStatus="{x:Bind Status(Live.Guide.IsCompact), Mode=OneWay}"
+                        AutomationProperties.Name="{x:Bind t:AppText.Get('web.tv.guide.compactRows')}" ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.tv.guide.compactRows')}">
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <controls:HudIcon Shape="Rows4" Size="16" />
+                        <TextBlock x:Name="CompactText" Text="{x:Bind t:AppText.Get('web.tv.guide.compactRows')}" />
+                    </StackPanel>
+                </Button>
+                <Button x:Name="PanelToggle" Style="{StaticResource GuideToolStyle}" Click="OnPanelToggleClick" Visibility="{x:Bind Live.Guide.IsRoomy, Mode=OneWay}"
+                        Background="{x:Bind ToolFill(Live.Guide.IsDetailsOpen), Mode=OneWay}" Foreground="{x:Bind ToolInk(Live.Guide.IsDetailsOpen), Mode=OneWay}"
+                        AutomationProperties.ItemStatus="{x:Bind Status(Live.Guide.IsDetailsOpen), Mode=OneWay}"
+                        AutomationProperties.Name="{x:Bind t:AppText.Get('web.tv.guide.detailsPanel')}">
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <controls:HudIcon Shape="PanelRight" Size="16" />
+                        <TextBlock Text="{x:Bind t:AppText.Get('web.tv.guide.detailsPanel')}" />
+                    </StackPanel>
+                </Button>
+            </StackPanel>
+        </Grid>
+
+        <Grid x:Name="Workspace" MinHeight="240">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <TextBlock Text="{x:Bind t:AppText.Get('web.tv.search.checkingPrograms')}" Visibility="{x:Bind Checks(Live.IsSearchPartial, Live.HasError), Mode=OneWay}" Margin="0,0,0,8"
+                       FontSize="14" LineHeight="20" Foreground="{StaticResource SiloMutedBrush}" />
+            <!-- What a search found later in the schedule, or inside a run of short programs. -->
+            <ScrollViewer Grid.Row="1" Margin="0,0,0,8" HorizontalScrollMode="Auto" HorizontalScrollBarVisibility="Hidden" VerticalScrollMode="Disabled" VerticalScrollBarVisibility="Disabled"
+                          Visibility="{x:Bind Live.Guide.HasMatches, Mode=OneWay, FallbackValue=Collapsed}">
+                <ItemsRepeater ItemsSource="{x:Bind Live.Guide.Matches, Mode=OneWay}" AutomationProperties.Name="{x:Bind t:AppText.Get('web.tv.search.clipsLabel')}">
+                    <ItemsRepeater.Layout>
+                        <StackLayout Orientation="Horizontal" Spacing="6" />
+                    </ItemsRepeater.Layout>
+                    <ItemsRepeater.ItemTemplate>
+                        <DataTemplate x:DataType="vmg:GuideMatch">
+                            <Button Style="{StaticResource SiloTvButtonStyle}" Background="{StaticResource SiloSurfaceRaisedBrush}" MinHeight="32" Padding="6,4,12,4" FontSize="12" MaxWidth="560"
+                                    Tag="{x:Bind}" Click="OnMatchClick">
+                                <Grid ColumnSpacing="6">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <tv:TvChannelBadge Size="24" IsRound="True" Channel="{x:Bind Channel}" />
+                                    <TextBlock Grid.Column="1" Text="{x:Bind Title}" MaxWidth="260" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Foreground="{StaticResource SiloForegroundBrush}" />
+                                    <TextBlock Grid.Column="2" Text="{x:Bind Channel.Label}" MaxWidth="170" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                                               FontFamily="{StaticResource SiloFontRegular}" FontWeight="Normal" Foreground="{StaticResource SiloMutedBrush}" />
+                                    <TextBlock Grid.Column="3" Text="{x:Bind Time}" VerticalAlignment="Center" FontFamily="{StaticResource SiloFontRegular}" FontWeight="Normal"
+                                               Foreground="{StaticResource SiloMutedBrush}" />
+                                </Grid>
+                            </Button>
+                        </DataTemplate>
+                    </ItemsRepeater.ItemTemplate>
+                </ItemsRepeater>
+            </ScrollViewer>
+
+            <!-- The grid is there all the time: how much time is read follows its width. -->
+            <guide:GuideGridView x:Name="Rows" Grid.Row="2" Guide="{x:Bind Live.Guide, Mode=OneWay}" Opacity="{x:Bind Seen(Live.IsReady), Mode=OneWay}"
+                                 IsEnabled="{x:Bind Live.IsReady, Mode=OneWay}" IsHitTestVisible="{x:Bind Live.IsReady, Mode=OneWay}" />
+            <Border x:Name="Places" Grid.Row="2" Visibility="{x:Bind Live.IsLoading, Mode=OneWay}" CornerRadius="16" BorderThickness="1" BorderBrush="#FF28282E" Background="#FF1C1C20" Padding="12"
+                    AutomationProperties.Name="{x:Bind t:AppText.Get('web.tv.guide.loading')}" />
+            <Grid Grid.Row="2">
+                <tv:TvMessage Visibility="{x:Bind Fails(Live.HasError, Live.IsSearchRefused), Mode=OneWay}" Text="{x:Bind Live.Message, Mode=OneWay}"
+                              Action="{x:Bind t:AppText.Get('common.tryAgain')}" Command="{x:Bind Live.RetryCommand}" />
+                <tv:TvMessage Visibility="{x:Bind Live.IsSearchRefused, Mode=OneWay}" Title="{x:Bind t:AppText.Get('web.tv.search.refused.title')}"
+                              Text="{x:Bind t:AppText.Get('web.tv.search.refused.body')}" Action="{x:Bind t:AppText.Get('web.tv.search.clear')}" Command="{x:Bind Live.ClearSearchCommand}" />
+                <tv:TvMessage Visibility="{x:Bind Live.IsEmpty, Mode=OneWay}" Title="{x:Bind Live.EmptyTitle, Mode=OneWay}" Text="{x:Bind Live.EmptyText, Mode=OneWay}"
+                              Action="{x:Bind Live.EmptyAction, Mode=OneWay}" Command="{x:Bind Live.LeaveEmptyCommand}" />
+            </Grid>
+
+            <Border x:Name="PanelFrame" Grid.Column="1" Grid.RowSpan="4" Width="348" Margin="12,0,0,0" CornerRadius="16" BorderThickness="1" BorderBrush="#FF28282E" Background="#FF1C1C20"
+                    Visibility="{x:Bind ShowsPanel(Live.Guide.ShowsPanel, Live.IsReady), Mode=OneWay, FallbackValue=Collapsed}" AutomationProperties.Name="{x:Bind t:AppText.Get('web.tv.detail.title')}"
+                    AutomationProperties.LandmarkType="Custom" AutomationProperties.LocalizedLandmarkType="{x:Bind t:AppText.Get('web.tv.detail.title')}">
+                <ScrollViewer x:Name="PanelScroller" HorizontalScrollMode="Disabled">
+                    <tv:ProgramPanel x:Name="Panel" Details="{x:Bind Live.Guide.Panel, Mode=OneWay, FallbackValue={x:Null}}" />
+                </ScrollViewer>
+            </Border>
+
+            <Border x:Name="Bar" Grid.Row="3" Margin="0,12,0,0" CornerRadius="16" BorderThickness="1" BorderBrush="#FF28282E" Background="#FF1C1C20" Padding="10"
+                    Visibility="{x:Bind ShowsPanel(Live.Guide.ShowsBar, Live.IsReady), Mode=OneWay, FallbackValue=Collapsed}" AutomationProperties.Name="{x:Bind t:AppText.Get('web.tv.guide.selected')}">
+                <Grid ColumnSpacing="12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <tv:TvChannelBadge Size="36" Channel="{x:Bind Live.Guide.Panel.Channel, Mode=OneWay}" VerticalAlignment="Center" />
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <!-- The channel keeps its place; the times give way first. -->
+                        <controls:WrapPanel Height="16" HorizontalSpacing="0">
+                            <TextBlock Text="{x:Bind Live.Guide.Panel.Channel.Label, Mode=OneWay}" FontSize="12" LineHeight="16" TextTrimming="CharacterEllipsis"
+                                       FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" Foreground="{StaticResource SiloMutedBrush}" />
+                            <TextBlock Text="{x:Bind AfterName(Live.Guide.Panel.Text.Times), Mode=OneWay}" FontSize="12" LineHeight="16" Foreground="{StaticResource SiloMutedBrush}"
+                                       Typography.NumeralAlignment="Tabular" />
+                        </controls:WrapPanel>
+                        <TextBlock x:Name="BarHeading" Text="{x:Bind Live.Guide.Panel.Text.Heading, Mode=OneWay}" FontSize="14" LineHeight="18" MaxLines="2" TextWrapping="Wrap" TextTrimming="CharacterEllipsis"
+                                   FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" Foreground="{StaticResource SiloForegroundBrush}"
+                                   ToolTipService.ToolTip="{x:Bind Live.Guide.Panel.Text.Heading, Mode=OneWay}" />
+                    </StackPanel>
+                    <Button Grid.Column="2" Style="{StaticResource GuideToolStyle}" Background="{StaticResource SiloPrimaryBrush}" Foreground="{StaticResource SiloOnPrimaryBrush}" VerticalAlignment="Center"
+                            Command="{x:Bind Live.Guide.Panel.WatchCommand, Mode=OneWay}" AutomationProperties.Name="{x:Bind Live.Guide.Panel.WatchLabel, Mode=OneWay}">
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <FontIcon Glyph="{x:Bind WatchGlyph(Live.Guide.Panel.Text.IsScheduled), Mode=OneWay}" FontSize="14" />
+                            <TextBlock x:Name="BarWatchText" Text="{x:Bind Live.Guide.Panel.WatchText, Mode=OneWay}" />
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="BarDetails" Grid.Column="3" Style="{StaticResource GuideToolStyle}" Background="#FF232328" Foreground="{StaticResource SiloForegroundBrush}" VerticalAlignment="Center"
+                            Command="{x:Bind Live.Guide.ShowDetailsCommand, Mode=OneWay}" AutomationProperties.Name="{x:Bind Live.Guide.Panel.DetailsLabel, Mode=OneWay}">
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <controls:HudIcon Shape="Info" Size="16" />
+                            <TextBlock x:Name="BarDetailsText" Text="{x:Bind t:AppText.Get('web.tv.onNow.details')}" />
+                        </StackPanel>
+                    </Button>
+                </Grid>
+            </Border>
+        </Grid>
+    </StackPanel>
+</UserControl>

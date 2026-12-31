@@ -62,7 +62,7 @@ public sealed class LiveTvViewModelTests : IDisposable
         page.ShowFavoritesCommand.Execute(null);
         await _harness.Choices.Saving;
 
-        Assert.Equal(new LiveTvChoice(OnNowLayout.List, FavoritesOnly: true), _harness.NewChoices().Current);
+        Assert.Equal(new LiveTvChoice(OnNowLayout.List, FavoritesOnly: true) { View = LiveTvView.OnNow }, _harness.NewChoices().Current);
         var again = await _harness.OpenAsync();
         Assert.True(again is { IsList: true, FavoritesOnly: true });
     }
@@ -287,7 +287,7 @@ public sealed class LiveTvViewModelTests : IDisposable
         dialog.Rows[0].IsShown = false;
         page.Deactivate();
 
-        _harness.Library.Session.ProfileId = "8";
+        _harness.SwitchProfile("8");
         await page.ActivateAsync();
         await LiveTvHarness.SettleAsync(page);
         page.NewPicker().Choose(page.NewPicker().Entries.Single(entry => entry.CollectionId == "col-1"));
@@ -352,32 +352,40 @@ public sealed class LiveTvViewModelTests : IDisposable
     public async Task AChangeWhileThePageFirstReads_IsNotCoveredByTheAnswersFromBeforeIt()
     {
         _harness.Fill(3);
-        var first = new TaskCompletionSource();
-        _harness.Gate = first;
-        // What is asked before the change is answered after it, as it was.
-        _harness.Library.Silo.OnUrl(HttpMethod.Get, LiveTvHarness.ChannelsPath, (_, _) => AnswerAsync(3 + (_harness.Revision == "next" ? 1 : 0)));
-        _harness.Library.Silo.OnUrl(HttpMethod.Get, LiveTvHarness.Collections, async (_, _) =>
+        var before = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var asked = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        _harness.Gate = before;
+        // What is asked before the change is answered long after it, as it was; what is asked since, at once.
+        _harness.Library.Silo.OnUrl(HttpMethod.Get, LiveTvHarness.ChannelsPath, (_, _) => AnswerAsync(revision => TvPayloads.Count(revision == "next" ? 4 : 3, revision)));
+        _harness.Library.Silo.OnUrl(HttpMethod.Get, LiveTvHarness.Collections, (_, _) =>
         {
-            string list = _harness.CollectionList.Replace(TvPayloads.Revision, _harness.Revision);
-            await first.Task;
-            return await ScriptedSilo.Json(HttpStatusCode.OK, list)();
+            var answer = AnswerAsync(revision => _harness.CollectionList.Replace(TvPayloads.Revision, revision));
+            asked.TrySetResult();
+            return answer;
         });
         var page = _harness.Create();
         var opening = page.ActivateAsync();
+        await asked.Task;
 
         _harness.Revision = "next";
         _harness.Changes.Report(new("next", IsSchedule: false));
-        first.SetResult();
+        await page.Reloading;
+        int? shown = page.ChannelCount;
+        before.SetResult();
         await opening;
         await LiveTvHarness.SettleAsync(page);
 
+        Assert.Equal(4, shown);
         Assert.Equal(4, page.ChannelCount);
 
-        async Task<HttpResponseMessage> AnswerAsync(int count)
+        async Task<HttpResponseMessage> AnswerAsync(Func<string, string> answer)
         {
             string revision = _harness.Revision;
-            await first.Task;
-            return await ScriptedSilo.Json(HttpStatusCode.OK, TvPayloads.Count(count, revision))();
+            if (revision != "next")
+            {
+                await before.Task;
+            }
+            return await ScriptedSilo.Json(HttpStatusCode.OK, answer(revision))();
         }
     }
 
@@ -426,6 +434,28 @@ public sealed class LiveTvViewModelTests : IDisposable
         await LiveTvHarness.SettleAsync(page);
         Assert.Equal(2, _harness.Asked().Count);
         Assert.Equal(cards, page.List.Cards);
+    }
+
+    [Fact]
+    public async Task AChangeWhileThePageWasAway_IsReadOnTheWayBack_AndOnlyThen()
+    {
+        _harness.Fill(3);
+        var page = await _harness.OpenAsync();
+        _harness.Clock.Advance(OnNowList.StaleGap);
+
+        page.Deactivate();
+        await page.ActivateAsync();
+        await LiveTvHarness.SettleAsync(page);
+        Assert.Single(_harness.Asked());
+
+        page.Deactivate();
+        _harness.Channels[0] = new("c1", _harness.On(1, favorite: true));
+        _harness.Changes.Report(new(_harness.Revision, IsSchedule: true));
+        await page.ActivateAsync();
+        await LiveTvHarness.SettleAsync(page);
+
+        Assert.Equal(2, _harness.Asked().Count);
+        Assert.True(page.List!.Cards[0].IsFavorite);
     }
 
     [Fact]
@@ -478,7 +508,7 @@ public sealed class LiveTvViewModelTests : IDisposable
         page.ShowFavoritesCommand.Execute(null);
         page.Deactivate();
 
-        _harness.Library.Session.ProfileId = "8";
+        _harness.SwitchProfile("8");
         await page.ActivateAsync();
         await LiveTvHarness.SettleAsync(page);
 
@@ -496,7 +526,7 @@ public sealed class LiveTvViewModelTests : IDisposable
         var saving = page.List!.Cards[0].ToggleFavoriteCommand.ExecuteAsync(null);
         page.Deactivate();
 
-        _harness.Library.Session.ProfileId = "8";
+        _harness.SwitchProfile("8");
         await page.ActivateAsync();
         await LiveTvHarness.SettleAsync(page);
         var other = page.List!.Cards[0].ToggleFavoriteCommand.ExecuteAsync(null);
@@ -519,7 +549,7 @@ public sealed class LiveTvViewModelTests : IDisposable
         page.Search = "Channel 2";
         page.Deactivate();
 
-        _harness.Library.Session.ProfileId = "8";
+        _harness.SwitchProfile("8");
         await page.ActivateAsync();
         _harness.Clock.Advance(LiveTvViewModel.SearchDelay);
         await LiveTvHarness.SettleAsync(page);
@@ -539,7 +569,7 @@ public sealed class LiveTvViewModelTests : IDisposable
         Assert.True(page.CanUndo);
         page.Deactivate();
 
-        _harness.Library.Session.ProfileId = "8";
+        _harness.SwitchProfile("8");
         await page.ActivateAsync();
         await page.UndoCommand.ExecuteAsync(null);
 

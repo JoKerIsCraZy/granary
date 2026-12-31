@@ -1972,6 +1972,12 @@
       "value": "听障"
     }
   ],
+  "tv.detail.noListingsBody": [
+    {
+      "type": 0,
+      "value": "此频道在这个时段没有节目信息。"
+    }
+  ],
   "tv.guide.noListings": [
     {
       "type": 0,
@@ -48840,6 +48846,55 @@
       "value": "正在上传……"
     }
   ],
+  "web.tv.block.about": [
+    {
+      "type": 0,
+      "value": "此时段内的短节目在节目指南中显示为一个条目。观看该频道即可了解正在播放的内容。"
+    }
+  ],
+  "web.tv.block.aboutNamed": [
+    {
+      "type": 0,
+      "value": "此时段内的短节目在节目指南中显示为一个条目。"
+    }
+  ],
+  "web.tv.block.average": [
+    {
+      "type": 0,
+      "value": "每个约"
+    },
+    {
+      "type": 1,
+      "value": "time"
+    }
+  ],
+  "web.tv.block.count": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": "个短节目"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.tv.block.playingNow": [
+    {
+      "type": 0,
+      "value": "正在播放"
+    }
+  ],
   "web.tv.block.seconds": [
     {
       "type": 6,
@@ -48862,6 +48917,50 @@
       "pluralType": "cardinal"
     }
   ],
+  "web.tv.cell.label": [
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": "，"
+    },
+    {
+      "type": 1,
+      "value": "start"
+    },
+    {
+      "type": 0,
+      "value": "至"
+    },
+    {
+      "type": 1,
+      "value": "end"
+    }
+  ],
+  "web.tv.cell.labelNow": [
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": "，正在播出，"
+    },
+    {
+      "type": 1,
+      "value": "start"
+    },
+    {
+      "type": 0,
+      "value": "至"
+    },
+    {
+      "type": 1,
+      "value": "end"
+    }
+  ],
   "web.tv.cell.timeRange": [
     {
       "type": 1,
@@ -48880,6 +48979,24 @@
     {
       "type": 0,
       "value": "无节目安排"
+    }
+  ],
+  "web.tv.cell.unavailableLabel": [
+    {
+      "type": 0,
+      "value": "无节目安排，"
+    },
+    {
+      "type": 1,
+      "value": "start"
+    },
+    {
+      "type": 0,
+      "value": "至"
+    },
+    {
+      "type": 1,
+      "value": "end"
     }
   ],
   "web.tv.channel.addFavorite": [
@@ -49100,6 +49217,12 @@
       "value": "更多"
     }
   ],
+  "web.tv.detail.nothingScheduled": [
+    {
+      "type": 0,
+      "value": "此频道在此时段没有节目安排。"
+    }
+  ],
   "web.tv.detail.onNow": [
     {
       "type": 0,
@@ -49148,6 +49271,12 @@
     {
       "type": 0,
       "value": "观看"
+    }
+  ],
+  "web.tv.detail.watchChannel": [
+    {
+      "type": 0,
+      "value": "观看频道"
     }
   ],
   "web.tv.detail.watchNow": [
@@ -49232,6 +49361,12 @@
       "value": "全部"
     }
   ],
+  "web.tv.guide.channelColumn": [
+    {
+      "type": 0,
+      "value": "频道"
+    }
+  ],
   "web.tv.guide.channelCount": [
     {
       "type": 6,
@@ -49251,6 +49386,54 @@
       },
       "offset": 0,
       "pluralType": "cardinal"
+    }
+  ],
+  "web.tv.guide.closeDetails": [
+    {
+      "type": 0,
+      "value": "关闭详情"
+    }
+  ],
+  "web.tv.guide.colorBy.channel": [
+    {
+      "type": 0,
+      "value": "频道"
+    }
+  ],
+  "web.tv.guide.colorBy.label": [
+    {
+      "type": 0,
+      "value": "着色依据"
+    }
+  ],
+  "web.tv.guide.colorBy.none": [
+    {
+      "type": 0,
+      "value": "无"
+    }
+  ],
+  "web.tv.guide.colorBy.type": [
+    {
+      "type": 0,
+      "value": "类型"
+    }
+  ],
+  "web.tv.guide.compactRows": [
+    {
+      "type": 0,
+      "value": "紧凑行"
+    }
+  ],
+  "web.tv.guide.detailsPanel": [
+    {
+      "type": 0,
+      "value": "详情面板"
+    }
+  ],
+  "web.tv.guide.earlier": [
+    {
+      "type": 0,
+      "value": "更早"
     }
   ],
   "web.tv.guide.empty.body": [
@@ -49301,10 +49484,124 @@
       "value": "显示的频道"
     }
   ],
+  "web.tv.guide.gridLabel": [
+    {
+      "type": 1,
+      "value": "day"
+    },
+    {
+      "type": 0,
+      "value": "的节目指南"
+    }
+  ],
   "web.tv.guide.hideCollection": [
     {
       "type": 0,
       "value": "隐藏合集"
+    }
+  ],
+  "web.tv.guide.jumpLabel": [
+    {
+      "type": 0,
+      "value": "跳转到某个时间"
+    }
+  ],
+  "web.tv.guide.keyboardHint": [
+    {
+      "type": 0,
+      "value": "使用方向键在节目指南中移动。按Enter观看频道。按Space显示详情。"
+    }
+  ],
+  "web.tv.guide.later": [
+    {
+      "type": 0,
+      "value": "更晚"
+    }
+  ],
+  "web.tv.guide.loadFailed": [
+    {
+      "type": 0,
+      "value": "无法加载节目指南。"
+    }
+  ],
+  "web.tv.guide.loading": [
+    {
+      "type": 0,
+      "value": "正在加载节目指南……"
+    }
+  ],
+  "web.tv.guide.loadingMore": [
+    {
+      "type": 0,
+      "value": "正在加载更多……"
+    }
+  ],
+  "web.tv.guide.now": [
+    {
+      "type": 0,
+      "value": "现在"
+    }
+  ],
+  "web.tv.guide.nowLine": [
+    {
+      "type": 0,
+      "value": "现在"
+    },
+    {
+      "type": 1,
+      "value": "time"
+    }
+  ],
+  "web.tv.guide.resizeChannels": [
+    {
+      "type": 0,
+      "value": "调整频道列宽度"
+    }
+  ],
+  "web.tv.guide.resizeChannelsHint": [
+    {
+      "type": 0,
+      "value": "拖动以调整频道列宽度，或使用向左和向右方向键。双击或按Enter可重置。"
+    }
+  ],
+  "web.tv.guide.scheduleEnd": [
+    {
+      "type": 0,
+      "value": "节目表结束"
+    }
+  ],
+  "web.tv.guide.scheduleStart": [
+    {
+      "type": 0,
+      "value": "节目表开始"
+    }
+  ],
+  "web.tv.guide.selected": [
+    {
+      "type": 0,
+      "value": "所选节目"
+    }
+  ],
+  "web.tv.guide.timeColumn": [
+    {
+      "type": 1,
+      "value": "day"
+    },
+    {
+      "type": 1,
+      "value": "start"
+    },
+    {
+      "type": 0,
+      "value": "至"
+    },
+    {
+      "type": 1,
+      "value": "end"
+    },
+    {
+      "type": 0,
+      "value": "的节目"
     }
   ],
   "web.tv.guide.tomorrow": [
@@ -50072,6 +50369,12 @@
       "value": "清除搜索"
     }
   ],
+  "web.tv.search.clipsLabel": [
+    {
+      "type": 0,
+      "value": "正在播放或即将播出"
+    }
+  ],
   "web.tv.search.empty.body": [
     {
       "type": 0,
@@ -50106,6 +50409,24 @@
     {
       "type": 0,
       "value": "Silo无法搜索该内容"
+    }
+  ],
+  "web.tv.search.showInGuide": [
+    {
+      "type": 0,
+      "value": "在节目指南中显示"
+    },
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": "，"
+    },
+    {
+      "type": 1,
+      "value": "time"
     }
   ],
   "web.tv.timeZone.button": [
@@ -50236,6 +50557,24 @@
     {
       "type": 0,
       "value": "不可用"
+    }
+  ],
+  "web.tv.view.fullGuide": [
+    {
+      "type": 0,
+      "value": "完整节目指南"
+    }
+  ],
+  "web.tv.view.label": [
+    {
+      "type": 0,
+      "value": "视图"
+    }
+  ],
+  "web.tv.view.onNow": [
+    {
+      "type": 0,
+      "value": "正在播出"
     }
   ],
   "web.ui.close": [

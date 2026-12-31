@@ -2100,6 +2100,12 @@
       "value": "ضعاف السمع"
     }
   ],
+  "tv.detail.noListingsBody": [
+    {
+      "type": 0,
+      "value": "لا توجد معلومات في الدليل لهذه القناة في هذا الوقت."
+    }
+  ],
   "tv.guide.noListings": [
     {
       "type": 0,
@@ -68719,6 +68725,105 @@
       "value": "جارٍ الرفع…"
     }
   ],
+  "web.tv.block.about": [
+    {
+      "type": 0,
+      "value": "تُعرض البرامج القصيرة في هذه الفترة كإدخال واحد في الدليل. شاهد القناة لترى ما يُعرض."
+    }
+  ],
+  "web.tv.block.aboutNamed": [
+    {
+      "type": 0,
+      "value": "تُعرض البرامج القصيرة في هذه الفترة كإدخال واحد في الدليل."
+    }
+  ],
+  "web.tv.block.average": [
+    {
+      "type": 0,
+      "value": "نحو "
+    },
+    {
+      "type": 1,
+      "value": "time"
+    },
+    {
+      "type": 0,
+      "value": " لكل برنامج"
+    }
+  ],
+  "web.tv.block.count": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "zero": {
+          "value": [
+            {
+              "type": 0,
+              "value": "لا برامج قصيرة"
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "برنامج قصير واحد"
+            }
+          ]
+        },
+        "two": {
+          "value": [
+            {
+              "type": 0,
+              "value": "برنامجان قصيران"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " برامج قصيرة"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " برنامجًا قصيرًا"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " برنامج قصير"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.tv.block.playingNow": [
+    {
+      "type": 0,
+      "value": "يُعرض الآن"
+    }
+  ],
   "web.tv.block.seconds": [
     {
       "type": 6,
@@ -68801,6 +68906,50 @@
       "pluralType": "cardinal"
     }
   ],
+  "web.tv.cell.label": [
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": "، من "
+    },
+    {
+      "type": 1,
+      "value": "start"
+    },
+    {
+      "type": 0,
+      "value": " إلى "
+    },
+    {
+      "type": 1,
+      "value": "end"
+    }
+  ],
+  "web.tv.cell.labelNow": [
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": "، يُعرض الآن، من "
+    },
+    {
+      "type": 1,
+      "value": "start"
+    },
+    {
+      "type": 0,
+      "value": " إلى "
+    },
+    {
+      "type": 1,
+      "value": "end"
+    }
+  ],
   "web.tv.cell.timeRange": [
     {
       "type": 1,
@@ -68819,6 +68968,24 @@
     {
       "type": 0,
       "value": "لا شيء مجدول"
+    }
+  ],
+  "web.tv.cell.unavailableLabel": [
+    {
+      "type": 0,
+      "value": "لا شيء مجدول، من "
+    },
+    {
+      "type": 1,
+      "value": "start"
+    },
+    {
+      "type": 0,
+      "value": " إلى "
+    },
+    {
+      "type": 1,
+      "value": "end"
     }
   ],
   "web.tv.channel.addFavorite": [
@@ -69047,6 +69214,12 @@
       "value": "المزيد"
     }
   ],
+  "web.tv.detail.nothingScheduled": [
+    {
+      "type": 0,
+      "value": "لا شيء مجدول على هذه القناة في هذا الوقت."
+    }
+  ],
   "web.tv.detail.onNow": [
     {
       "type": 0,
@@ -69095,6 +69268,12 @@
     {
       "type": 0,
       "value": "مشاهدة"
+    }
+  ],
+  "web.tv.detail.watchChannel": [
+    {
+      "type": 0,
+      "value": "مشاهدة القناة"
     }
   ],
   "web.tv.detail.watchNow": [
@@ -69183,6 +69362,12 @@
       "value": "الكل"
     }
   ],
+  "web.tv.guide.channelColumn": [
+    {
+      "type": 0,
+      "value": "القناة"
+    }
+  ],
   "web.tv.guide.channelCount": [
     {
       "type": 6,
@@ -69250,6 +69435,54 @@
       "pluralType": "cardinal"
     }
   ],
+  "web.tv.guide.closeDetails": [
+    {
+      "type": 0,
+      "value": "إغلاق التفاصيل"
+    }
+  ],
+  "web.tv.guide.colorBy.channel": [
+    {
+      "type": 0,
+      "value": "القناة"
+    }
+  ],
+  "web.tv.guide.colorBy.label": [
+    {
+      "type": 0,
+      "value": "التلوين حسب"
+    }
+  ],
+  "web.tv.guide.colorBy.none": [
+    {
+      "type": 0,
+      "value": "بلا"
+    }
+  ],
+  "web.tv.guide.colorBy.type": [
+    {
+      "type": 0,
+      "value": "النوع"
+    }
+  ],
+  "web.tv.guide.compactRows": [
+    {
+      "type": 0,
+      "value": "صفوف مضغوطة"
+    }
+  ],
+  "web.tv.guide.detailsPanel": [
+    {
+      "type": 0,
+      "value": "لوحة التفاصيل"
+    }
+  ],
+  "web.tv.guide.earlier": [
+    {
+      "type": 0,
+      "value": "أبكر"
+    }
+  ],
   "web.tv.guide.empty.body": [
     {
       "type": 0,
@@ -69298,10 +69531,128 @@
       "value": "القنوات المعروضة"
     }
   ],
+  "web.tv.guide.gridLabel": [
+    {
+      "type": 0,
+      "value": "دليل البرامج ليوم "
+    },
+    {
+      "type": 1,
+      "value": "day"
+    }
+  ],
   "web.tv.guide.hideCollection": [
     {
       "type": 0,
       "value": "إخفاء المجموعة"
+    }
+  ],
+  "web.tv.guide.jumpLabel": [
+    {
+      "type": 0,
+      "value": "الانتقال إلى وقت"
+    }
+  ],
+  "web.tv.guide.keyboardHint": [
+    {
+      "type": 0,
+      "value": "تنقّل في الدليل بمفاتيح الأسهم. اضغط على Enter لمشاهدة القناة، وعلى Space لعرض التفاصيل."
+    }
+  ],
+  "web.tv.guide.later": [
+    {
+      "type": 0,
+      "value": "لاحقًا"
+    }
+  ],
+  "web.tv.guide.loadFailed": [
+    {
+      "type": 0,
+      "value": "تعذّر تحميل الدليل."
+    }
+  ],
+  "web.tv.guide.loading": [
+    {
+      "type": 0,
+      "value": "جارٍ تحميل الدليل…"
+    }
+  ],
+  "web.tv.guide.loadingMore": [
+    {
+      "type": 0,
+      "value": "جارٍ تحميل المزيد…"
+    }
+  ],
+  "web.tv.guide.now": [
+    {
+      "type": 0,
+      "value": "الآن"
+    }
+  ],
+  "web.tv.guide.nowLine": [
+    {
+      "type": 0,
+      "value": "الآن "
+    },
+    {
+      "type": 1,
+      "value": "time"
+    }
+  ],
+  "web.tv.guide.resizeChannels": [
+    {
+      "type": 0,
+      "value": "تغيير حجم عمود القنوات"
+    }
+  ],
+  "web.tv.guide.resizeChannelsHint": [
+    {
+      "type": 0,
+      "value": "اسحب لتغيير حجم عمود القنوات، أو استخدم مفتاحَي السهم الأيسر والأيمن. انقر نقرًا مزدوجًا أو اضغط على Enter لإعادة الضبط."
+    }
+  ],
+  "web.tv.guide.scheduleEnd": [
+    {
+      "type": 0,
+      "value": "نهاية الجدول"
+    }
+  ],
+  "web.tv.guide.scheduleStart": [
+    {
+      "type": 0,
+      "value": "بداية الجدول"
+    }
+  ],
+  "web.tv.guide.selected": [
+    {
+      "type": 0,
+      "value": "البرنامج المحدد"
+    }
+  ],
+  "web.tv.guide.timeColumn": [
+    {
+      "type": 0,
+      "value": "البرامج يوم "
+    },
+    {
+      "type": 1,
+      "value": "day"
+    },
+    {
+      "type": 0,
+      "value": " من "
+    },
+    {
+      "type": 1,
+      "value": "start"
+    },
+    {
+      "type": 0,
+      "value": " إلى "
+    },
+    {
+      "type": 1,
+      "value": "end"
     }
   ],
   "web.tv.guide.tomorrow": [
@@ -70331,6 +70682,12 @@
       "value": "مسح البحث"
     }
   ],
+  "web.tv.search.clipsLabel": [
+    {
+      "type": 0,
+      "value": "يُعرض الآن أو قريبًا"
+    }
+  ],
   "web.tv.search.empty.body": [
     {
       "type": 0,
@@ -70365,6 +70722,24 @@
     {
       "type": 0,
       "value": "يتعذّر على Silo البحث عن ذلك"
+    }
+  ],
+  "web.tv.search.showInGuide": [
+    {
+      "type": 0,
+      "value": "عرض "
+    },
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": " في الدليل، "
+    },
+    {
+      "type": 1,
+      "value": "time"
     }
   ],
   "web.tv.timeZone.button": [
@@ -70491,6 +70866,24 @@
     {
       "type": 0,
       "value": " غير متاح"
+    }
+  ],
+  "web.tv.view.fullGuide": [
+    {
+      "type": 0,
+      "value": "الدليل الكامل"
+    }
+  ],
+  "web.tv.view.label": [
+    {
+      "type": 0,
+      "value": "طريقة العرض"
+    }
+  ],
+  "web.tv.view.onNow": [
+    {
+      "type": 0,
+      "value": "يُعرض الآن"
     }
   ],
   "web.ui.close": [

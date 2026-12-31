@@ -52,6 +52,9 @@ public sealed partial class MainWindow : Window
     private bool _revealPending;
     private bool _closeAfterStops;
     private bool _isRail;
+    private readonly Granary.Core.LiveTv.LiveTvChoices _liveTvChoices;
+    // The page on screen that says whether it wants the sidebar's room.
+    private IWantsRoom? _roomPage;
     private bool _showsPageBack;
 
     // The start screen leaves once its intro has played and the first page has what it shows, or after this at the
@@ -69,7 +72,8 @@ public sealed partial class MainWindow : Window
         Granary.Core.Downloads.DownloadsFeature downloads, Granary.Core.ViewModels.Downloads.DownloadActivity downloadActivity,
         Granary.Core.ViewModels.Downloads.DownloadNotices downloadNotices, IUiDispatcher dispatcher,
         Granary.Core.ViewModels.RemoteIndicatorViewModel remote, Granary.Core.Remote.RemoteReceiver receiver,
-        Granary.Core.Issues.IssueReporting issues, PluginApps apps, PlaybackWarmUp warmUp, Granary.Core.LiveTv.LiveTvFeature liveTv)
+        Granary.Core.Issues.IssueReporting issues, PluginApps apps, PlaybackWarmUp warmUp, Granary.Core.LiveTv.LiveTvFeature liveTv,
+        Granary.Core.LiveTv.LiveTvChoices liveTvChoices)
     {
         _warmUp = warmUp;
         Layout = layout;
@@ -94,6 +98,7 @@ public sealed partial class MainWindow : Window
         WatchParty = watchParty;
         Apps = apps;
         LiveTv = liveTv;
+        _liveTvChoices = liveTvChoices;
         Downloads = downloads;
         DownloadsActivity = downloadActivity;
         DownloadNotices = downloadNotices;
@@ -501,7 +506,7 @@ public sealed partial class MainWindow : Window
     private NavigationTransitionInfo? TransitionFor(AppRoute target)
     {
         bool fromPane = _navigation.Current is { } current && ShowsPane(current);
-        if (!Shell.IsSignedIn || !fromPane || !ShowsPane(target) || IsDetail(target) == _isRail)
+        if (!Shell.IsSignedIn || !fromPane || !ShowsPane(target) || IsRailNext(target) == _isRail)
         {
             return null;
         }
@@ -684,6 +689,7 @@ public sealed partial class MainWindow : Window
     {
         // A trailer belongs to the page it was opened from.
         Trailers.Close();
+        FollowRoomPage(ContentFrame.Content as IWantsRoom);
         ShowChrome(route);
         ShowDockSpace();
         SelectItem(route, _navigation.CurrentParameter);
@@ -734,7 +740,7 @@ public sealed partial class MainWindow : Window
         // The settings and the admin area bring their own sidebar, as on the web.
         bool hidesPane = isPlayer || route is AppRoute.Settings or AppRoute.Admin or AppRoute.Reader;
         // A detail page's rail opens over the page (compact mode), not beside it: the page keeps its width.
-        _isRail = IsDetail(route);
+        _isRail = IsRail(route);
         _railHover.Stop();
         // The way back is the web's: no arrow in the sidebar, a disc at the top left of a page opened from another (a title,
         // a row in full, a collection, the servers); the sidebar's own pages have none, Back (Alt+Left) still leads home.
@@ -769,7 +775,7 @@ public sealed partial class MainWindow : Window
             SetPaneVisible(false);
         }
         bool wasOpen = Navigation.IsPaneOpen;
-        bool open = Shell.IsSignedIn && !IsDetail(route) && route is not (AppRoute.Player or AppRoute.Reader);
+        bool open = Shell.IsSignedIn && !IsRail(route) && route is not (AppRoute.Player or AppRoute.Reader);
         if (wasOpen != open)
         {
             Navigation.IsPaneOpen = open;
@@ -808,6 +814,38 @@ public sealed partial class MainWindow : Window
 
     // A title's page, a person's and a box set's, the web's detail pages: the sidebar narrows to its rail beside them.
     private static bool IsDetail(AppRoute? route) => route is AppRoute.Item or AppRoute.Person or AppRoute.BoxSet;
+
+    // Live TV's guide takes the sidebar's room too, its other view does not.
+    private bool IsRail(AppRoute? route) => IsDetail(route) || (route == AppRoute.LiveTv && _roomPage is { WantsRoom: true });
+
+    // The same for a page that is not there yet: Live TV opens as the profile left it.
+    private bool IsRailNext(AppRoute route) =>
+        IsDetail(route) || (route == AppRoute.LiveTv && _liveTvChoices.Current.View is not Granary.Core.LiveTv.LiveTvView.OnNow);
+
+    private void FollowRoomPage(IWantsRoom? page)
+    {
+        if (ReferenceEquals(page, _roomPage))
+        {
+            return;
+        }
+        if (_roomPage is { } last)
+        {
+            last.WantsRoomChanged -= OnWantsRoomChanged;
+        }
+        _roomPage = page;
+        if (page is not null)
+        {
+            page.WantsRoomChanged += OnWantsRoomChanged;
+        }
+    }
+
+    private void OnWantsRoomChanged(object? sender, EventArgs e)
+    {
+        if (_navigation.Current == AppRoute.LiveTv)
+        {
+            ShowChrome(AppRoute.LiveTv);
+        }
+    }
 
     // The headers fold their sections in the open pane; in the icon-only rail each is the web's short divider. Set here,
     // not by NavigationView's pane states, which lag behind after the player's minimal mode. LIBRARIES only with libraries.

@@ -134,7 +134,7 @@ public sealed class LiveTvServicesTests : IDisposable
     [Fact]
     public async Task TheChoices_AreKeptByProfile_AndSurviveABrokenFile()
     {
-        _harness.Choices.Remember(choice => choice with { Layout = OnNowLayout.List, Group = "News" });
+        _harness.Choices.Remember(_ => new LiveTvChoice(OnNowLayout.List, Group: "News"));
         await _harness.Choices.Saving;
         Assert.Equal(new LiveTvChoice(OnNowLayout.List, Group: "News"), _harness.NewChoices().Current);
 

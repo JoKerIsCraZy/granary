@@ -45,6 +45,13 @@ public sealed partial class MainWindow : IPlayerOverlay
         {
             return;
         }
+        // A channel picked while another plays in the bar: the player is that TV set already.
+        if (play.ChannelId is { } channelId && _player is { IsDocked: true } set && set.ViewModel.Channel is { } watched)
+        {
+            watched.Pick(channelId);
+            Expand();
+            return;
+        }
         // A phone's title while the window is not in front (minimized, behind others, unfocused) changes nothing about the
         // window: no presenter is set or left, so it is neither restored nor raised (design 5.9).
         bool keepsWindow = IsFromPhone(play) && !_isInFront;

@@ -53,6 +53,17 @@ public sealed partial class ProfilesSettingsView : UserControl, IDisposable
         }
     }
 
+    // The actions and the reason under them end at the page's edge beside a profile's name, and begin with the name under it.
+    private void OnProfileRowSizeChanged(object sender, SizeChangedEventArgs e)
+    {
+        if (sender is not SettingsRowPanel { Children: [_, StackPanel { Children: [StackPanel buttons, TextBlock reason] }] } row)
+        {
+            return;
+        }
+        buttons.HorizontalAlignment = reason.HorizontalAlignment = row.IsBeside ? HorizontalAlignment.Right : HorizontalAlignment.Left;
+        reason.TextAlignment = row.IsBeside ? TextAlignment.Right : TextAlignment.Left;
+    }
+
     private void OnNewProfileClick(object sender, RoutedEventArgs e) => _ = EditAsync(null);
 
     private void OnEditClick(object sender, RoutedEventArgs e) => _ = EditAsync((sender as FrameworkElement)?.Tag as ProfileSettingsRow);

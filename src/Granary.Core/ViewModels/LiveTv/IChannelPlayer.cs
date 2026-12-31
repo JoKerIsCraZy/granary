@@ -1,3 +1,4 @@
+using Granary.Core.Abstractions;
 using Granary.Core.Playback;
 
 namespace Granary.Core.ViewModels.LiveTv;
@@ -15,6 +16,9 @@ public interface IChannelPlayer
     void PlayFrom(double seconds);
 
     void Say(PlaybackNotice notice);
+
+    /// <summary>Minimizes the player and opens Live TV's guide, at one program or at now.</summary>
+    void ShowGuide(LiveTvGuideRouteParameter guide);
 
     /// <summary>Leaves the player for Live TV's page.</summary>
     void Close();

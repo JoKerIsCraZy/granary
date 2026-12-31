@@ -410,6 +410,7 @@ signIn.withProvider
 # More of the player's words, as above under bufferingQuality.autoLimited.
 subtitleSearch.hearingImpaired
 # Live TV's words that every Silo client shares: src/Granary.Core/ViewModels/LiveTv.
+tv.detail.noListingsBody
 tv.guide.noListings
 tv.live.refused.limit.conversion_limit
 tv.live.refused.limit.conversion_off
@@ -6634,9 +6635,17 @@ web.subtitles.upload.uploadFailed
 web.subtitles.upload.uploading
 
 # Live TV, in the words of the web's pages/tv and components/tv: src/Granary.Core/LiveTv and ViewModels/LiveTv, LiveTvPage.
+web.tv.block.about
+web.tv.block.aboutNamed
+web.tv.block.average
+web.tv.block.count
+web.tv.block.playingNow
 web.tv.block.seconds
+web.tv.cell.label
+web.tv.cell.labelNow
 web.tv.cell.timeRange
 web.tv.cell.unavailable
+web.tv.cell.unavailableLabel
 web.tv.channel.addFavorite
 web.tv.channel.removeFavorite
 web.tv.channel.watch
@@ -6668,6 +6677,7 @@ web.tv.detail.credits
 web.tv.detail.less
 web.tv.detail.live
 web.tv.detail.more
+web.tv.detail.nothingScheduled
 web.tv.detail.onNow
 web.tv.detail.openInLibrary
 web.tv.detail.premiere
@@ -6675,6 +6685,7 @@ web.tv.detail.starRating
 web.tv.detail.title
 web.tv.detail.upNext
 web.tv.detail.watch
+web.tv.detail.watchChannel
 web.tv.detail.watchNow
 web.tv.favorite.saveFailed
 web.tv.groups.all
@@ -6688,7 +6699,16 @@ web.tv.groups.none
 web.tv.groups.remove
 web.tv.groups.title
 web.tv.guide.all
+web.tv.guide.channelColumn
 web.tv.guide.channelCount
+web.tv.guide.closeDetails
+web.tv.guide.colorBy.channel
+web.tv.guide.colorBy.label
+web.tv.guide.colorBy.none
+web.tv.guide.colorBy.type
+web.tv.guide.compactRows
+web.tv.guide.detailsPanel
+web.tv.guide.earlier
 web.tv.guide.empty.body
 web.tv.guide.empty.title
 web.tv.guide.emptyCollection.body
@@ -6697,7 +6717,22 @@ web.tv.guide.emptyFavorites.body
 web.tv.guide.emptyFavorites.title
 web.tv.guide.favorites
 web.tv.guide.filterLabel
+web.tv.guide.gridLabel
 web.tv.guide.hideCollection
+web.tv.guide.jumpLabel
+web.tv.guide.keyboardHint
+web.tv.guide.later
+web.tv.guide.loadFailed
+web.tv.guide.loading
+web.tv.guide.loadingMore
+web.tv.guide.now
+web.tv.guide.nowLine
+web.tv.guide.resizeChannels
+web.tv.guide.resizeChannelsHint
+web.tv.guide.scheduleEnd
+web.tv.guide.scheduleStart
+web.tv.guide.selected
+web.tv.guide.timeColumn
 web.tv.guide.tomorrow
 web.tv.kind.documentary
 web.tv.kind.kids
@@ -6803,12 +6838,14 @@ web.tv.program.titleYear
 web.tv.progress.timeLeft
 web.tv.search.checkingPrograms
 web.tv.search.clear
+web.tv.search.clipsLabel
 web.tv.search.empty.body
 web.tv.search.empty.title
 web.tv.search.label
 web.tv.search.placeholder
 web.tv.search.refused.body
 web.tv.search.refused.title
+web.tv.search.showInGuide
 web.tv.timeZone.button
 web.tv.timeZone.description
 web.tv.timeZone.device
@@ -6824,6 +6861,9 @@ web.tv.typeFilter.label
 web.tv.typeFilter.named
 web.tv.unavailable.body
 web.tv.unavailable.title
+web.tv.view.fullGuide
+web.tv.view.label
+web.tv.view.onNow
 # More of a title's page's words, as above under web.common.toast.subtitles.resetPreferenceFailed.
 web.ui.close
 web.ui.loading

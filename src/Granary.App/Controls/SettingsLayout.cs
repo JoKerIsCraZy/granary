@@ -5,8 +5,8 @@ namespace Granary.App.Controls;
 
 /// <summary>
 /// A section of a settings page, as Silo's web draws it (SettingsGroup): on the page itself between hairlines, its title
-/// and description in a 256 px column on the left, its rows on the right. Its look is the implicit style in
-/// Themes/SiloSettings.xaml.
+/// and description in a 256 px column on the left, its rows on the right, or above them where the page is narrow
+/// (<see cref="SettingsGroupPanel"/>). Its look is the implicit style in Themes/SiloSettings.xaml.
 /// </summary>
 public sealed partial class SettingsGroup : ContentControl
 {
@@ -42,9 +42,9 @@ public sealed partial class SettingsGroup : ContentControl
 }
 
 /// <summary>
-/// One setting (the web's SettingRow): its label and description on the left, its control on the right, a hairline
-/// above it unless it is the group's first (<c>SiloSettingsFirstRowStyle</c>). The label names the control for screen
-/// readers.
+/// One setting (the web's SettingRow): its label and description on the left, its control on the right, or under them where
+/// there is no room (<see cref="SettingsRowPanel"/>), a hairline above it unless it is the group's first
+/// (<c>SiloSettingsFirstRowStyle</c>). The label names the control for screen readers.
 /// </summary>
 public sealed partial class SettingsRow : ContentControl
 {
