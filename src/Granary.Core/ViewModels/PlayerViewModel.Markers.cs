@@ -90,6 +90,7 @@ public sealed partial class PlayerViewModel
     {
         _markerPrompts.FollowControls(value);
         ShowSkipPrompt();
+        Channel?.ControlsShown(value);
     }
 
     // A new playback starts with nothing resolved; the controls stay as they are.

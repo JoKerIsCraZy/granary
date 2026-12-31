@@ -394,6 +394,7 @@ public static class CoreServiceCollectionExtensions
         services.AddSingleton<LiveTvChanges>();
         services.AddSingleton<LiveTvFeature>();
         services.AddSingleton<LiveTvTimeZone>();
+        services.AddSingleton<LiveTvScreenLogos>();
         services.AddSingleton(sp => new LiveTvChoices(LiveTvChoices.DefaultPath, sp.GetRequiredService<ISessionManager>(),
             sp.GetRequiredService<ILogger<LiveTvChoices>>()));
         services.AddTransient<ViewModels.LiveTv.LiveTvViewModel>();

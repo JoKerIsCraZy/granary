@@ -33,6 +33,7 @@ public sealed partial class ChannelWatchViewModel : ObservableObject, IDisposabl
     private readonly LiveTvChanges _changes;
     private readonly LiveTvClock _clock;
     private readonly LiveTvTimeZone _timeZone;
+    private readonly LiveTvScreenLogos _screenLogos;
     private readonly LastTvChannel _lastChannel;
     private readonly LiveTvChoices _choices;
     private readonly PlaybackPreferencesReader _preferencesReader;
@@ -63,8 +64,8 @@ public sealed partial class ChannelWatchViewModel : ObservableObject, IDisposabl
     private bool _isRestored;
 
     public ChannelWatchViewModel(ISessionManager session, LiveTvApi api, LiveTvFeature feature, LiveTvChanges changes, LiveTvClock clock,
-        LiveTvTimeZone timeZone, LastTvChannel lastChannel, LiveTvChoices choices, PlaybackPreferencesReader preferences, IChannelParts parts,
-        PlaybackStops stops, ServerRecovery recovery, IUiDispatcher dispatcher, TimeProvider time, ILogger<ChannelWatchViewModel> logger)
+        LiveTvTimeZone timeZone, LiveTvScreenLogos screenLogos, LastTvChannel lastChannel, LiveTvChoices choices, PlaybackPreferencesReader preferences,
+        IChannelParts parts, PlaybackStops stops, ServerRecovery recovery, IUiDispatcher dispatcher, TimeProvider time, ILogger<ChannelWatchViewModel> logger)
     {
         _session = session;
         _api = api;
@@ -72,6 +73,7 @@ public sealed partial class ChannelWatchViewModel : ObservableObject, IDisposabl
         _changes = changes;
         _clock = clock;
         _timeZone = timeZone;
+        _screenLogos = screenLogos;
         _lastChannel = lastChannel;
         _choices = choices;
         _preferencesReader = preferences;
@@ -121,9 +123,11 @@ public sealed partial class ChannelWatchViewModel : ObservableObject, IDisposabl
         _changes.SessionEnded += OnSessionEnded;
         _recovery.Recovered += OnServerBack;
         _timeZone.PropertyChanged += OnTimeZoneChanged;
+        _screenLogos.PropertyChanged += OnScreenLogosChanged;
         _tickedAt = Now;
         _tick.Set(TickInterval, Tick);
         _ = _timeZone.RefreshAsync(_closing.Token);
+        _ = _screenLogos.RefreshAsync(_closing.Token);
         try
         {
             if (!_feature.IsKnown)
@@ -172,6 +176,7 @@ public sealed partial class ChannelWatchViewModel : ObservableObject, IDisposabl
         _changes.SessionEnded -= OnSessionEnded;
         _recovery.Recovered -= OnServerBack;
         _timeZone.PropertyChanged -= OnTimeZoneChanged;
+        _screenLogos.PropertyChanged -= OnScreenLogosChanged;
         foreach (var timer in new[] { _tick, _remember, _startWait, _keysRest })
         {
             timer.Dispose();
@@ -230,6 +235,7 @@ public sealed partial class ChannelWatchViewModel : ObservableObject, IDisposabl
         _failures = 0;
         _startWait.Clear();
         _onNow = null;
+        _arrivalShownUntil = null;
         ChannelId = channelId;
         Channel = Known(channelId);
         _lineup!.From(_refusedStep is { } step && step.From == channelId ? step.To : channelId);

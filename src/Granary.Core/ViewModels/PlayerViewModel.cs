@@ -770,6 +770,7 @@ public sealed partial class PlayerViewModel : ObservableObject, IDisposable
         IsPaused = state.IsPaused;
         IsBuffering = state.IsBuffering || _playback?.Status.Phase == ServerPlaybackPhase.Reconnecting;
         IsAudioOnly = state.IsAudioOnly;
+        PictureAspect = state.PictureAspect;
         PositionSeconds = state.Position.TotalSeconds + offset;
         if (_seekTarget is { } target && Math.Abs(PositionSeconds - target) < 1.5)
         {

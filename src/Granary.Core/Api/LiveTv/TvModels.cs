@@ -27,6 +27,8 @@ public sealed record TvCapabilities(
 /// <param name="Mode"><c>scheduled</c> or <c>live</c>.</param>
 /// <param name="Color">One of <see cref="TvChannelColors"/>' names; null without one.</param>
 /// <param name="LogoTone">The art of a logo without a ground of its own: <c>light</c> or <c>dark</c>.</param>
+/// <param name="OnScreenLogoUrl">The image <paramref name="OnScreenLogo"/> draws over the picture.</param>
+/// <param name="OnScreenLogo">How the player draws the channel's logo over its picture; null for none, as on every live channel.</param>
 /// <param name="Unplayable">Why nobody can play the channel now (<c>unsupported</c>); null while it plays.</param>
 /// <param name="Listed">False for a channel only collections the profile hid hold: it plays, and no list has it.</param>
 /// <param name="Matched">What a search found the channel by.</param>
@@ -45,11 +47,34 @@ public sealed record TvChannel(
     string? LogoUrl = null,
     string? LogoTone = null,
     string? OnScreenLogoUrl = null,
+    TvOnScreenLogo? OnScreenLogo = null,
     string? Unplayable = null,
     TvSearchMatch? Matched = null)
 {
     public bool IsLive => Mode == "live";
 }
+
+/// <summary>How a scheduled channel's logo stands over its picture. The player draws it: it is never in the stream.</summary>
+/// <param name="Corner"><c>top_left</c>, <c>top_right</c>, <c>bottom_left</c> or <c>bottom_right</c>, never mirrored.</param>
+/// <param name="Anchor">What the corner is of: the <c>picture</c> without its bars, or the <c>screen</c>.</param>
+/// <param name="Style"><c>color</c>, or <c>white</c> for its shape alone.</param>
+/// <param name="WidthPercent">Its width, and with the margins a part of the width of what <paramref name="Anchor"/> names.</param>
+/// <param name="EverySeconds">It comes up this often in the program, for <paramref name="ShowSeconds"/>; 0 keeps it up.</param>
+/// <param name="AvoidCredits">It stays off in the file's marked parts.</param>
+/// <param name="ShowOnTune">It also comes up once as the viewer comes to the channel.</param>
+public sealed record TvOnScreenLogo(
+    bool Enabled,
+    string Corner,
+    string Anchor,
+    string Style,
+    int WidthPercent,
+    int MarginXPercent,
+    int MarginYPercent,
+    int OpacityPercent,
+    int EverySeconds,
+    int ShowSeconds,
+    bool AvoidCredits,
+    bool ShowOnTune);
 
 /// <summary>Why a search lists a channel.</summary>
 /// <param name="By"><c>channel</c> (its name or number), <c>program</c> (what is on now) or <c>upcoming</c> (a later program).</param>

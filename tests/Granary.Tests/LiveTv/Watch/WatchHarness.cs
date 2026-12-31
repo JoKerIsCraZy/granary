@@ -21,6 +21,7 @@ internal sealed class WatchHarness : IDisposable
         Tv = new LiveTvHarness();
         Lineup = new TvLineup(Tv.Library.Silo, 30);
         Parts = new FakeChannelParts(Tv.Clock, Tv.ServerClock);
+        ScreenLogos = new LiveTvScreenLogos(Tv.Settings, Tv.Library.Logs.For<LiveTvScreenLogos>());
         Last = new LastTvChannel(Tv.Settings, Tv.Library.Logs.For<LastTvChannel>());
         Recovery = new ServerRecovery(Tv.Library.Logs.For<ServerRecovery>());
         for (int number = 1; number <= 30; number++)
@@ -42,6 +43,8 @@ internal sealed class WatchHarness : IDisposable
 
     public FakeChannelPlayer Player { get; } = new();
 
+    public LiveTvScreenLogos ScreenLogos { get; }
+
     public LastTvChannel Last { get; }
 
     public ServerRecovery Recovery { get; }
@@ -62,7 +65,7 @@ internal sealed class WatchHarness : IDisposable
 
     public bool RefusesFavorites { get; set; }
 
-    public ChannelWatchViewModel Create() => new(Tv.Library.Session, Tv.Api, Tv.Feature, Tv.Changes, Tv.ServerClock, Tv.TimeZone, Last, Tv.Choices,
+    public ChannelWatchViewModel Create() => new(Tv.Library.Session, Tv.Api, Tv.Feature, Tv.Changes, Tv.ServerClock, Tv.TimeZone, ScreenLogos, Last, Tv.Choices,
         new PlaybackPreferencesReader(new Granary.Core.Api.Settings.SettingsApi(Tv.Library.Silo.Http), Tv.Library.Logs.For<PlaybackPreferencesReader>()),
         Parts, Stops, Recovery, new ImmediateDispatcher(), Clock, Tv.Library.Logs.For<ChannelWatchViewModel>());
 

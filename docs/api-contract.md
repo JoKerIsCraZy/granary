@@ -653,6 +653,7 @@ Profile and device settings live on the server (manifest
 | `player.resume_rewind_seconds`, `player.passout_threshold` | **client_local** (never on the server) | `7`, `3` | resume rewind ([10.5](#105-resume); 0 to 30 s, Granary's default 0), auto-advance streak limit |
 | `tv.timezone` | profile | `UTC` | The zone Live TV shows its times in; the default is nobody's choice (7.21) |
 | `tv.last_channel` | profile_device | – | The channel watched last on this PC (7.21) |
+| `tv.on_screen_logos` | profile, profile_device | `true` | The player draws channels' logos over the picture; none until the server has said so (7.21) |
 | `ui.next_up_mode`, `ui.disabled_library_ids`, `ui.library_order` | profile | `combined`, –, – | Home row behaviour, hidden libraries, library order |
 | `ui.card_overlays`, `ui.card_overlays_enabled` | profile | server defaults, `true` | card badges ([6.6.1](#661-card-badges)) |
 | `ui.card_unstarted_episode_counts` | profile | `false` | the poster of a series or season not started counts its episodes ([6.6.1](#661-card-badges)); since revision 34, so read in a request of its own, and a server that refuses it (`422`) shows no count and no switch |
@@ -2102,6 +2103,12 @@ Live TV answers 404.
   signed-in server's own address, mpv gets a loopback address without it, and no log line has it.
 - `tv.last_channel` (`profile_device`) is the channel watched last on this PC, saved after five seconds on it. The server keeps
   the id unchecked: when it is gone, the first channel takes its place.
+- A scheduled channel can carry `on_screen_logo` with `on_screen_logo_url`: `{ "enabled", "corner": "top_left" | "top_right" |
+  "bottom_left" | "bottom_right", "anchor": "picture" | "screen", "style": "color" | "white", "width_percent",
+  "margin_x_percent", "margin_y_percent", "opacity_percent", "every_seconds", "show_seconds", "avoid_credits",
+  "show_on_tune" }`. The player draws it (`ScreenLogos`); it is never in the stream. Each period of `every_seconds`, counted in
+  the file, has one showing of `show_seconds`; 0 keeps the logo up. Granary draws none for a value it does not know, and none
+  while `tv.on_screen_logos` (6) is off or could not be read.
 
 ## 8. Playback protocol v3
 

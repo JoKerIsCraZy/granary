@@ -1,5 +1,6 @@
 using Granary.Core.Abstractions;
 using Granary.Core.Api.Playback;
+using Granary.Core.LiveTv;
 using Granary.Core.Playback;
 using Granary.Core.ViewModels;
 using Granary.Core.ViewModels.Player;
@@ -66,6 +67,28 @@ public sealed class PlayerViewModelChannelTests : IDisposable
         Assert.InRange(_tv.Parts.Program.Seeks[^1], 600, 602);
         _player.SeekTo(100);
         Assert.Equal(100, _tv.Parts.Program.Seeks[^1]);
+    }
+
+    // The page puts the channel's logo into the picture, and takes it away while its controls show.
+    [Fact]
+    public async Task AChannelsLogo_KnowsThePicturesShape_AndWhetherTheControlsShow()
+    {
+        _tv.Scheduled.Add("c3");
+        _tv.Tv.Settings.Set(LiveTvScreenLogos.Key, "true");
+        _tv.Tv.Channels[2] = new LiveTvHarness.Entry("c3", TvPayloads.Item(TvPayloads.Channel("c3", more: """
+            , "on_screen_logo_url": "/logo.png", "on_screen_logo": {"enabled": true, "corner": "top_left", "anchor": "picture", "style": "white",
+            "width_percent": 9, "margin_x_percent": 4, "margin_y_percent": 4, "opacity_percent": 60, "every_seconds": 0, "show_seconds": 20,
+            "avoid_credits": true, "show_on_tune": false}
+            """)));
+        _player.AreControlsShown = true;
+        await _player.StartAsync(PlayRequest.Channel("c3"));
+        _tv.Parts.Program.Raise(new ServerPlaybackStatus(ServerPlaybackPhase.Playing));
+        Engine.RaiseState(PlaybackSnapshot.Idle with { IsLoaded = true, HasStarted = true, Position = TimeSpan.FromSeconds(600), PictureAspect = 1.5 });
+        Assert.Equal(1.5, _player.PictureAspect);
+        Assert.NotNull(_player.Channel!.ScreenLogo);
+        Assert.False(_player.Channel.IsScreenLogoUp);
+        _player.AreControlsShown = false;
+        Assert.True(_player.Channel.IsScreenLogoUp);
     }
 
     [Fact]

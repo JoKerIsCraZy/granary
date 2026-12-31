@@ -438,6 +438,33 @@ public sealed class MpvPlaybackEngineTests : IDisposable
     }
 
     [Fact]
+    public async Task AVideoFile_SaysTheShapeOfItsPicture()
+    {
+        using var engine = CreateEngine();
+        var shaped = new TaskCompletionSource<double?>(TaskCreationOptions.RunContinuationsAsynchronously);
+        engine.StateChanged += (_, s) =>
+        {
+            if (s.PictureAspect > 0)
+            {
+                shaped.TrySetResult(s.PictureAspect);
+            }
+        };
+        engine.Ended += (_, e) =>
+        {
+            if (e.Reason == PlaybackEndReason.Error)
+            {
+                shaped.TrySetResult(null);
+            }
+        };
+        Assert.Equal(0, engine.Current.PictureAspect);
+        engine.Load(MediaSource.Local(TempY4m(3.0)));
+
+        double? aspect = await shaped.Task.WaitAsync(Timeout, TestContext.Current.CancellationToken);
+        Assert.SkipUnless(aspect is not null, "This libmpv cannot read YUV4MPEG2.");
+        Assert.Equal(1, aspect);
+    }
+
+    [Fact]
     public async Task AVideoFile_HasAPicture_AndALoadCountsAsOneUntilItsFileSaysOtherwise()
     {
         using var engine = CreateEngine();

@@ -2659,6 +2659,11 @@ the previous page. An unsupported, encrypted or damaged file offers a retry and 
   - **Cover** (`ChannelCoverView`): from the press to the first picture the channel's logo on a glow of its color, with the
     program and one line of what is happening ("Tuning…", "Reconnecting…"). A channel with nothing on, one that is gone or one
     that will not play says so on a card, with Try again where that can help, and with what comes next.
+  - **Logo over the picture** (`ChannelScreenLogoView`, the web's `ChannelScreenLogo.tsx`): on a scheduled channel whose
+    administrator set one up, in its corner of the picture without the bars, or of the player, as large and as strong as set,
+    in its colors or white, with a thin dark edge. It comes up at its times in the program and, where set, once when the viewer
+    comes to the channel; it fades for a second, stays off while the controls show and during intros and credits, and moves by
+    a few pixels every three minutes to spare the screen. Subtitles are part of mpv's picture, so the logo lies over them.
   - A live channel with one track of captions has a button that turns them on and off instead of the subtitle menu. Speed, sleep at
     the end of the episode, Add Subtitles, AI subtitles, the marker editor, the next episode and Report an issue are not there, nor
     are the delays and the appearance of the subtitles on a live one.

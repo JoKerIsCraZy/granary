@@ -75,6 +75,24 @@ public sealed class LiveTvServicesTests : IDisposable
     }
 
     [Fact]
+    public async Task ChannelLogos_WaitForEachProfilesOwnChoice()
+    {
+        var logos = new LiveTvScreenLogos(_harness.Settings, _harness.Library.Logs.For<LiveTvScreenLogos>());
+        _harness.Settings.Set(LiveTvScreenLogos.Key, "true", "default");
+        Assert.False(logos.AreShown);
+        await logos.RefreshAsync(Token);
+        Assert.True(logos.AreShown);
+
+        _harness.Settings.Owner = ("srv1", "1", "8");
+        _harness.Settings.ReadGate = new TaskCompletionSource();
+        var reading = logos.RefreshAsync(Token);
+        Assert.False(logos.AreShown);
+        _harness.Settings.ReadGate.SetResult();
+        await reading;
+        Assert.True(logos.AreShown);
+    }
+
+    [Fact]
     public async Task TheZoneDialog_SavesWhatWasPicked_AndNothingWhenItIsTheSame()
     {
         await _harness.TimeZone.RefreshAsync(Token);
