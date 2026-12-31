@@ -45,6 +45,8 @@ release's section is what its update says it changes (docs/release.md).
 ### Fixed
 
 - **Search and other text fields:** the text stands in the middle of its box, no longer too high.
+- **Sidebars:** the scroll bar shows only while the mouse is over the sidebar, as on Silo's web. It used to stay for
+  seconds after the mouse had left.
 - **Next title:** a title no longer stays unopened when the one before ends or fails at the very moment it starts.
 - Closing a download after a read error in the credits keeps your place and no longer marks the title watched.
 - If your PC sends progress while a download opens, an older server reply can no longer take you back.

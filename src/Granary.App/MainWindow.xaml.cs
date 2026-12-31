@@ -104,7 +104,11 @@ public sealed partial class MainWindow : Window
         _reveal.Interval = RevealFallback;
         _reveal.IsRepeating = false;
         _reveal.Tick += (_, _) => RevealPage();
-        Navigation.Loaded += (_, _) => FollowRailPointer();
+        Navigation.Loaded += (_, _) =>
+        {
+            FollowRailPointer();
+            ShowScrollBarOnHover();
+        };
         // A restart into an update closes the window as the user would; the update is handed over as it closes.
         Updates.CloseRequested += (_, _) => Close();
         Closed += (_, _) =>
@@ -261,6 +265,20 @@ public sealed partial class MainWindow : Window
         }
     }
 
+    // The sidebar's scroll bar shows only under the mouse, as the web's. The entries and the footer each scroll in a window
+    // too short for them, in scrollers of NavigationView's template, found once that is up.
+    private void ShowScrollBarOnHover()
+    {
+        if (FindDescendant<SplitView>(Navigation)?.Pane is not { } pane)
+        {
+            return;
+        }
+        foreach (var scroller in Descendants<ScrollViewer>(pane))
+        {
+            HoverScrollBar.SetIsEnabled(scroller, true);
+        }
+    }
+
     // The icon-only rail of a detail page opens over the page while the mouse rests on it, as the web's does: the pane
     // is the NavigationView's SplitView pane, found once the template is up.
     private void FollowRailPointer()
@@ -324,17 +342,19 @@ public sealed partial class MainWindow : Window
         }
     }
 
-    private static T? FindDescendant<T>(DependencyObject root) where T : DependencyObject
+    private static T? FindDescendant<T>(DependencyObject root) where T : DependencyObject => Descendants<T>(root).FirstOrDefault();
+
+    // The outermost ones, in the order of the tree: not one inside another.
+    private static IEnumerable<T> Descendants<T>(DependencyObject root) where T : DependencyObject
     {
         for (int i = 0; i < VisualTreeHelper.GetChildrenCount(root); i++)
         {
             var child = VisualTreeHelper.GetChild(root, i);
-            if ((child as T ?? FindDescendant<T>(child)) is { } found)
+            foreach (var found in child is T match ? [match] : Descendants<T>(child))
             {
-                return found;
+                yield return found;
             }
         }
-        return null;
     }
 
 #if DEBUG

@@ -91,7 +91,7 @@
                     </StackPanel>
                 </StackPanel>
                 <ScrollViewer x:Name="PagesScroller" Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollMode="Disabled"
-                              HorizontalScrollBarVisibility="Disabled">
+                              HorizontalScrollBarVisibility="Disabled" controls:HoverScrollBar.IsEnabled="True">
                     <!-- An arrow moves the focus on from list to list here, before the scroller would take it to scroll a line. -->
                     <StackPanel Padding="12,0,12,24" Spacing="4" XYFocusKeyboardNavigation="Enabled">
                         <TextBlock x:Name="PlaybackGroup" Margin="8,8,0,6" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" FontSize="11"

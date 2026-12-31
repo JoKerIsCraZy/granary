@@ -8,6 +8,7 @@
     x:Class="Granary.App.Views.AdminPage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:Granary.App.Controls"
     xmlns:t="using:Granary.Core.Texts"
     AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.shell.mobileHeader.eyebrow')}">
 
@@ -41,7 +42,7 @@
                                FontWeight="Bold" FontSize="22" Foreground="{StaticResource SiloForegroundBrush}" AutomationProperties.HeadingLevel="Level1" />
                 </StackPanel>
                 <ScrollViewer x:Name="PagesScroller" Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollMode="Disabled"
-                              HorizontalScrollBarVisibility="Disabled">
+                              HorizontalScrollBarVisibility="Disabled" controls:HoverScrollBar.IsEnabled="True">
                     <!-- An arrow moves the focus on here, before the scroller would take it to scroll a line. -->
                     <StackPanel Padding="12,0,12,4" Spacing="4" XYFocusKeyboardNavigation="Enabled">
                         <!-- The web's section name, in capitals as its CSS shows it. -->
