@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    The A–Z bar on the right edge of a title-ordered grid, as on Silo's web client: "#" and the letters A to Z on a
-    round panel, the letter of the top row in the accent. Letters without titles are greyed. One tab stop: the arrow keys move
-    between letters, typing a letter goes to it, and Enter jumps. It shrinks to fit short windows.
+    The A–Z bar on the right edge of a title-ordered grid, as on Silo's web client: "#" and the letters A to Z
+    straight on the page, the letter of the top row in the accent. Letters without titles are greyed. One tab stop: the arrow
+    keys move between letters, typing a letter goes to it, and Enter jumps. It shrinks to fit short windows.
 -->
 <UserControl
     x:Class="Granary.App.Controls.AlphabetJumpBar"
@@ -96,9 +96,7 @@
     </UserControl.Resources>
 
     <Viewbox StretchDirection="DownOnly" VerticalAlignment="Center">
-        <Border Background="#E61C1C20" BorderBrush="#B828282E" BorderThickness="1" CornerRadius="13" Padding="0,6" Width="26">
-            <StackPanel x:Name="Letters" TabFocusNavigation="Once" XYFocusKeyboardNavigation="Enabled" KeyDown="OnLettersKeyDown"
-                        AutomationProperties.Name="{x:Bind t:AppText.Get('web.catalog.letters.toolbar')}" />
-        </Border>
+        <StackPanel x:Name="Letters" Width="26" Padding="0,6" TabFocusNavigation="Once" XYFocusKeyboardNavigation="Enabled"
+                    KeyDown="OnLettersKeyDown" AutomationProperties.Name="{x:Bind t:AppText.Get('web.catalog.letters.toolbar')}" />
     </Viewbox>
 </UserControl>
