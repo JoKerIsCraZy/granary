@@ -31,7 +31,7 @@
             -->
             <controls:PageHeader Margin="0,0,0,8" Title="{x:Bind t:AppText.Get('web.admin.users.list.title')}" Subtitle="{x:Bind t:AppText.Get('web.admin.users.list.subtitle')}">
                 <controls:PageHeader.Actions>
-                    <StackPanel Orientation="Horizontal" Spacing="8">
+                    <controls:WrapPanel HorizontalSpacing="8" VerticalSpacing="8">
                         <HyperlinkButton Padding="0" VerticalAlignment="Center" Click="OnSignupsClick" Visibility="{x:Bind ViewModel.SignupsKnown, Mode=OneWay}"
                                          AutomationProperties.Name="{x:Bind SignupsText(ViewModel.SignupsOn), Mode=OneWay}">
                             <Grid>
@@ -67,7 +67,7 @@
                                 <TextBlock Text="{x:Bind t:AppText.Get('web.admin.users.list.addUser')}" />
                             </StackPanel>
                         </Button>
-                    </StackPanel>
+                    </controls:WrapPanel>
                 </controls:PageHeader.Actions>
             </controls:PageHeader>
 
@@ -127,105 +127,109 @@
                 <Border Style="{StaticResource AdminFormCardStyle}" Padding="16,8" Visibility="{x:Bind local:AdminUsersView.Ready(ViewModel.State), Mode=OneWay}">
                     <StackPanel>
                         <!-- The headings sort, as the web's SortableUserHead: the chevron shows the column and its order. -->
-                        <Grid ColumnSpacing="12" Padding="0,8" BorderBrush="{StaticResource SiloBorderBrush}" BorderThickness="0,0,0,1">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="1.4*" />
-                                <ColumnDefinition Width="1.8*" />
-                                <ColumnDefinition Width="84" />
-                                <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="84" />
-                                <ColumnDefinition Width="1.2*" />
-                                <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="64" />
-                            </Grid.ColumnDefinitions>
-                            <Button Style="{StaticResource AdminSortHeadingStyle}" Click="OnSortClick" Tag="Username">
-                                <StackPanel Orientation="Horizontal" Spacing="4">
-                                    <TextBlock Text="{x:Bind t:AppText.Get('web.admin.users.list.column.username')}" />
-                                    <FontIcon x:Name="UsernameChevron" FontSize="10" Glyph="&#xE70D;" />
-                                </StackPanel>
-                            </Button>
-                            <Button Grid.Column="1" Style="{StaticResource AdminSortHeadingStyle}" Click="OnSortClick" Tag="Email">
-                                <StackPanel Orientation="Horizontal" Spacing="4">
-                                    <TextBlock Text="{x:Bind t:AppText.Get('web.admin.users.list.column.email')}" />
-                                    <FontIcon x:Name="EmailChevron" FontSize="10" Glyph="&#xE70D;" />
-                                </StackPanel>
-                            </Button>
-                            <Button Grid.Column="2" Style="{StaticResource AdminSortHeadingStyle}" Click="OnSortClick" Tag="Role">
-                                <StackPanel Orientation="Horizontal" Spacing="4">
-                                    <TextBlock Text="{x:Bind t:AppText.Get('web.admin.users.list.column.role')}" />
-                                    <FontIcon x:Name="RoleChevron" FontSize="10" Glyph="&#xE70D;" />
-                                </StackPanel>
-                            </Button>
-                            <TextBlock Grid.Column="3" Text="{x:Bind t:AppText.Get('web.admin.users.list.column.group')}" Style="{StaticResource AdminColumnHeadingStyle}" />
-                            <Button Grid.Column="4" Style="{StaticResource AdminSortHeadingStyle}" Click="OnSortClick" Tag="Status">
-                                <StackPanel Orientation="Horizontal" Spacing="4">
-                                    <TextBlock Text="{x:Bind t:AppText.Get('web.admin.users.list.column.status')}" />
-                                    <FontIcon x:Name="StatusChevron" FontSize="10" Glyph="&#xE70D;" />
-                                </StackPanel>
-                            </Button>
-                            <Button Grid.Column="5" Style="{StaticResource AdminSortHeadingStyle}" Click="OnSortClick" Tag="Created">
-                                <StackPanel Orientation="Horizontal" Spacing="4">
-                                    <TextBlock Text="{x:Bind t:AppText.Get('web.admin.users.list.column.created')}" />
-                                    <FontIcon x:Name="CreatedChevron" FontSize="10" Glyph="&#xE70D;" />
-                                </StackPanel>
-                            </Button>
-                            <Button Grid.Column="6" Style="{StaticResource AdminSortHeadingStyle}" Click="OnSortClick" Tag="LastActive">
-                                <StackPanel Orientation="Horizontal" Spacing="4">
-                                    <TextBlock Text="{x:Bind t:AppText.Get('web.admin.users.list.column.lastActive')}" />
-                                    <FontIcon x:Name="LastActiveChevron" FontSize="10" Glyph="&#xE70D;" />
-                                </StackPanel>
-                            </Button>
-                            <TextBlock Grid.Column="7" Text="{x:Bind t:AppText.Get('web.admin.users.list.column.actions')}" Style="{StaticResource AdminColumnHeadingStyle}" />
-                        </Grid>
-
-                        <ItemsControl ItemsSource="{x:Bind ViewModel.Rows, Mode=OneWay}" IsTabStop="False"
-                                      AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.users.list.title')}">
-                            <ItemsControl.ItemTemplate>
-                                <DataTemplate x:DataType="admin:AdminAccountRow">
-                                    <Grid ColumnSpacing="12" Padding="0,6" BorderBrush="#4D2A2A2F" BorderThickness="0,0,0,1">
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="1.4*" />
-                                            <ColumnDefinition Width="1.8*" />
-                                            <ColumnDefinition Width="84" />
-                                            <ColumnDefinition Width="*" />
-                                            <ColumnDefinition Width="84" />
-                                            <ColumnDefinition Width="1.2*" />
-                                            <ColumnDefinition Width="*" />
-                                            <ColumnDefinition Width="64" />
-                                        </Grid.ColumnDefinitions>
-                                        <HyperlinkButton Padding="0" Click="OnOpenClick" Tag="{x:Bind Id}" Foreground="{StaticResource SiloForegroundBrush}">
-                                            <TextBlock Text="{x:Bind Username}" FontFamily="{StaticResource SiloFontMedium}" FontSize="13" TextTrimming="CharacterEllipsis" />
-                                        </HyperlinkButton>
-                                        <TextBlock Grid.Column="1" Text="{x:Bind Email}" Style="{StaticResource AdminCellStyle}" IsTextSelectionEnabled="True" />
-                                        <Border Grid.Column="2" Style="{StaticResource AdminBadgeStyle}" Background="{x:Bind local:AdminUsersView.RoleBackground(IsAdmin)}"
-                                                BorderBrush="{x:Bind local:AdminUsersView.RoleBackground(IsAdmin)}">
-                                            <TextBlock Text="{x:Bind RoleText}" Style="{StaticResource AdminBadgeTextStyle}"
-                                                       Foreground="{x:Bind local:AdminUsersView.RoleForeground(IsAdmin)}" />
-                                        </Border>
-                                        <TextBlock Grid.Column="3" Text="{x:Bind GroupText}"
-                                                   Style="{StaticResource AdminCellStyle}" Foreground="{x:Bind local:AdminUsersView.GroupForeground(HasGroup)}" />
-                                        <Border Grid.Column="4" Style="{StaticResource AdminBadgeStyle}"
-                                                BorderBrush="{x:Bind local:AdminDashboardView.StatusBorder(IsEnabled)}"
-                                                Background="{x:Bind local:AdminDashboardView.StatusBackground(IsEnabled)}">
-                                            <TextBlock Text="{x:Bind StatusText}" Style="{StaticResource AdminBadgeTextStyle}" Foreground="{StaticResource SiloForegroundBrush}" />
-                                        </Border>
-                                        <TextBlock Grid.Column="5" Text="{x:Bind CreatedText}" Style="{StaticResource AdminCellStyle}" ToolTipService.ToolTip="{x:Bind CreatedTitle}" />
-                                        <TextBlock Grid.Column="6" Text="{x:Bind LastActiveText}" Style="{StaticResource AdminCellStyle}"
-                                                   ToolTipService.ToolTip="{x:Bind local:AdminUsersView.TipOrNull(LastActiveTitle)}" />
-                                        <StackPanel Grid.Column="7" Orientation="Horizontal" Spacing="4">
-                                            <Button Style="{StaticResource AdminRowIconButtonStyle}" Visibility="{x:Bind CanEdit}" Click="OnOpenClick" Tag="{x:Bind Id}"
-                                                    ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.admin.users.list.editTooltip')}" AutomationProperties.Name="{x:Bind EditName}">
-                                                <FontIcon Glyph="&#xE70F;" FontSize="12" />
-                                            </Button>
-                                            <Button Style="{StaticResource AdminRowIconButtonStyle}" Visibility="{x:Bind CanDelete}" Click="OnDeleteClick" Tag="{x:Bind Id}"
-                                                    ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.admin.users.list.deleteTooltip')}" AutomationProperties.Name="{x:Bind DeleteName}">
-                                                <FontIcon Glyph="&#xE74D;" FontSize="12" />
-                                            </Button>
+                        <ScrollView controls:SidewaysTable.LeastWidth="960">
+                            <StackPanel>
+                                <Grid ColumnSpacing="12" Padding="0,8" BorderBrush="{StaticResource SiloBorderBrush}" BorderThickness="0,0,0,1">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="1.4*" />
+                                        <ColumnDefinition Width="1.8*" />
+                                        <ColumnDefinition Width="84" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="84" />
+                                        <ColumnDefinition Width="1.2*" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="64" />
+                                    </Grid.ColumnDefinitions>
+                                    <Button Style="{StaticResource AdminSortHeadingStyle}" Click="OnSortClick" Tag="Username">
+                                        <StackPanel Orientation="Horizontal" Spacing="4">
+                                            <TextBlock Text="{x:Bind t:AppText.Get('web.admin.users.list.column.username')}" />
+                                            <FontIcon x:Name="UsernameChevron" FontSize="10" Glyph="&#xE70D;" />
                                         </StackPanel>
-                                    </Grid>
-                                </DataTemplate>
-                            </ItemsControl.ItemTemplate>
-                        </ItemsControl>
+                                    </Button>
+                                    <Button Grid.Column="1" Style="{StaticResource AdminSortHeadingStyle}" Click="OnSortClick" Tag="Email">
+                                        <StackPanel Orientation="Horizontal" Spacing="4">
+                                            <TextBlock Text="{x:Bind t:AppText.Get('web.admin.users.list.column.email')}" />
+                                            <FontIcon x:Name="EmailChevron" FontSize="10" Glyph="&#xE70D;" />
+                                        </StackPanel>
+                                    </Button>
+                                    <Button Grid.Column="2" Style="{StaticResource AdminSortHeadingStyle}" Click="OnSortClick" Tag="Role">
+                                        <StackPanel Orientation="Horizontal" Spacing="4">
+                                            <TextBlock Text="{x:Bind t:AppText.Get('web.admin.users.list.column.role')}" />
+                                            <FontIcon x:Name="RoleChevron" FontSize="10" Glyph="&#xE70D;" />
+                                        </StackPanel>
+                                    </Button>
+                                    <TextBlock Grid.Column="3" Text="{x:Bind t:AppText.Get('web.admin.users.list.column.group')}" Style="{StaticResource AdminColumnHeadingStyle}" />
+                                    <Button Grid.Column="4" Style="{StaticResource AdminSortHeadingStyle}" Click="OnSortClick" Tag="Status">
+                                        <StackPanel Orientation="Horizontal" Spacing="4">
+                                            <TextBlock Text="{x:Bind t:AppText.Get('web.admin.users.list.column.status')}" />
+                                            <FontIcon x:Name="StatusChevron" FontSize="10" Glyph="&#xE70D;" />
+                                        </StackPanel>
+                                    </Button>
+                                    <Button Grid.Column="5" Style="{StaticResource AdminSortHeadingStyle}" Click="OnSortClick" Tag="Created">
+                                        <StackPanel Orientation="Horizontal" Spacing="4">
+                                            <TextBlock Text="{x:Bind t:AppText.Get('web.admin.users.list.column.created')}" />
+                                            <FontIcon x:Name="CreatedChevron" FontSize="10" Glyph="&#xE70D;" />
+                                        </StackPanel>
+                                    </Button>
+                                    <Button Grid.Column="6" Style="{StaticResource AdminSortHeadingStyle}" Click="OnSortClick" Tag="LastActive">
+                                        <StackPanel Orientation="Horizontal" Spacing="4">
+                                            <TextBlock Text="{x:Bind t:AppText.Get('web.admin.users.list.column.lastActive')}" />
+                                            <FontIcon x:Name="LastActiveChevron" FontSize="10" Glyph="&#xE70D;" />
+                                        </StackPanel>
+                                    </Button>
+                                    <TextBlock Grid.Column="7" Text="{x:Bind t:AppText.Get('web.admin.users.list.column.actions')}" Style="{StaticResource AdminColumnHeadingStyle}" />
+                                </Grid>
+
+                                <ItemsControl ItemsSource="{x:Bind ViewModel.Rows, Mode=OneWay}" IsTabStop="False"
+                                              AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.users.list.title')}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="admin:AdminAccountRow">
+                                            <Grid ColumnSpacing="12" Padding="0,6" BorderBrush="#4D2A2A2F" BorderThickness="0,0,0,1">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="1.4*" />
+                                                    <ColumnDefinition Width="1.8*" />
+                                                    <ColumnDefinition Width="84" />
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="84" />
+                                                    <ColumnDefinition Width="1.2*" />
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="64" />
+                                                </Grid.ColumnDefinitions>
+                                                <HyperlinkButton Padding="0" Click="OnOpenClick" Tag="{x:Bind Id}" Foreground="{StaticResource SiloForegroundBrush}">
+                                                    <TextBlock Text="{x:Bind Username}" FontFamily="{StaticResource SiloFontMedium}" FontSize="13" TextTrimming="CharacterEllipsis" />
+                                                </HyperlinkButton>
+                                                <TextBlock Grid.Column="1" Text="{x:Bind Email}" Style="{StaticResource AdminCellStyle}" IsTextSelectionEnabled="True" />
+                                                <Border Grid.Column="2" Style="{StaticResource AdminBadgeStyle}" Background="{x:Bind local:AdminUsersView.RoleBackground(IsAdmin)}"
+                                                        BorderBrush="{x:Bind local:AdminUsersView.RoleBackground(IsAdmin)}">
+                                                    <TextBlock Text="{x:Bind RoleText}" Style="{StaticResource AdminBadgeTextStyle}"
+                                                               Foreground="{x:Bind local:AdminUsersView.RoleForeground(IsAdmin)}" />
+                                                </Border>
+                                                <TextBlock Grid.Column="3" Text="{x:Bind GroupText}"
+                                                           Style="{StaticResource AdminCellStyle}" Foreground="{x:Bind local:AdminUsersView.GroupForeground(HasGroup)}" />
+                                                <Border Grid.Column="4" Style="{StaticResource AdminBadgeStyle}"
+                                                        BorderBrush="{x:Bind local:AdminDashboardView.StatusBorder(IsEnabled)}"
+                                                        Background="{x:Bind local:AdminDashboardView.StatusBackground(IsEnabled)}">
+                                                    <TextBlock Text="{x:Bind StatusText}" Style="{StaticResource AdminBadgeTextStyle}" Foreground="{StaticResource SiloForegroundBrush}" />
+                                                </Border>
+                                                <TextBlock Grid.Column="5" Text="{x:Bind CreatedText}" Style="{StaticResource AdminCellStyle}" ToolTipService.ToolTip="{x:Bind CreatedTitle}" />
+                                                <TextBlock Grid.Column="6" Text="{x:Bind LastActiveText}" Style="{StaticResource AdminCellStyle}"
+                                                           ToolTipService.ToolTip="{x:Bind local:AdminUsersView.TipOrNull(LastActiveTitle)}" />
+                                                <StackPanel Grid.Column="7" Orientation="Horizontal" Spacing="4">
+                                                    <Button Style="{StaticResource AdminRowIconButtonStyle}" Visibility="{x:Bind CanEdit}" Click="OnOpenClick" Tag="{x:Bind Id}"
+                                                            ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.admin.users.list.editTooltip')}" AutomationProperties.Name="{x:Bind EditName}">
+                                                        <FontIcon Glyph="&#xE70F;" FontSize="12" />
+                                                    </Button>
+                                                    <Button Style="{StaticResource AdminRowIconButtonStyle}" Visibility="{x:Bind CanDelete}" Click="OnDeleteClick" Tag="{x:Bind Id}"
+                                                            ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.admin.users.list.deleteTooltip')}" AutomationProperties.Name="{x:Bind DeleteName}">
+                                                        <FontIcon Glyph="&#xE74D;" FontSize="12" />
+                                                    </Button>
+                                                </StackPanel>
+                                            </Grid>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </ScrollView>
                         <TextBlock Text="{x:Bind ViewModel.NoMatchesText}" Style="{StaticResource SiloSettingsMutedTextStyle}" HorizontalAlignment="Center" Margin="0,16"
                                    Visibility="{x:Bind ViewModel.HasNoMatches, Mode=OneWay}" />
 

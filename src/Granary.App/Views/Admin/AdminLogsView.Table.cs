@@ -21,6 +21,7 @@ public sealed partial class AdminLogsView
         new("message", 45, 0, r => r.Message),
     ];
 
+    // An id's column shows once the table is wide enough for its short form; the end sheet has it in full.
     private static readonly Column[] AuditColumns =
     [
         new("time", 16, 420, r => r.Time),
@@ -31,9 +32,9 @@ public sealed partial class AdminLogsView
         new("status", 7, 0, r => r.Status),
         new("client", 13, 960, r => r.Client),
         new("actor", 9, 865, r => r.Actor),
-        new("session", 10, 1150, r => r.ShortSession),
-        new("playback", 10, 1260, r => r.ShortPlayback),
-        new("request", 10, 1300, r => r.ShortRequest),
+        new("session", 12, 1250, r => r.ShortSession),
+        new("playback", 12, 1370, r => r.ShortPlayback),
+        new("request", 12, 1480, r => r.ShortRequest),
     ];
 
     private Column[] _shown = [];

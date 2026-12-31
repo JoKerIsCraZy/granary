@@ -177,7 +177,9 @@ public sealed partial class AdminLibrariesView
         bool confirmed = false;
         var dialog = new ContentDialog { XamlRoot = XamlRoot, RequestedTheme = ActualTheme };
         var close = Action(accept is null ? CloseText : CancelText, Dismiss, style: "AdminGhostButtonStyle");
-        var x = Named(Action("×", Dismiss, style: "AdminDialogCloseButtonStyle"), CloseText);
+        var x = Named(Action("", Dismiss, style: "AdminDialogCloseButtonStyle"), CloseText);
+        x.Padding = new Thickness(0);
+        x.Content = new FontIcon { Glyph = "\uE711", FontSize = 14 };
         var header = Pair(Label(title, 18, bold: true), x);
         var error = Label("", 12);
         error.Foreground = Amber;
@@ -206,6 +208,8 @@ public sealed partial class AdminLibrariesView
         grid.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Star) });
         grid.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
         var footer = Stack(error, buttons);
+        // The body has the scrollbar's gutter at its right, so the X and the buttons end where the fields do.
+        header.Margin = footer.Margin = new Thickness(0, 0, AdminDialogs.Gutter, 0);
         Grid.SetRow(scroll, 1);
         Grid.SetRow(footer, 2);
         grid.Children.Add(header);

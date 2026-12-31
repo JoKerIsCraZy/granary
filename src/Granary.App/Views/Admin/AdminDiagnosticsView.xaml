@@ -86,67 +86,71 @@
         </Border>
         <Border Background="{StaticResource SiloSurfaceBrush}" CornerRadius="16">
             <StackPanel>
-                <Grid Padding="16,12" Background="{StaticResource SiloSurfaceRaisedBrush}" ColumnSpacing="12">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="135*" />
-                        <ColumnDefinition Width="100*" />
-                        <ColumnDefinition Width="100*" />
-                        <ColumnDefinition Width="125*" />
-                        <ColumnDefinition Width="115*" />
-                        <ColumnDefinition Width="240*" />
-                        <ColumnDefinition Width="100*" />
-                        <ColumnDefinition Width="90*" />
-                    </Grid.ColumnDefinitions>
-                    <TextBlock Grid.Column="0" Style="{StaticResource AdminTableHeadStyle}" TextWrapping="Wrap" Text="{x:Bind t:AppText.Get('web.admin.diagnostics.columns.received')}" />
-                    <TextBlock Grid.Column="1" Style="{StaticResource AdminTableHeadStyle}" TextWrapping="Wrap" Text="{x:Bind t:AppText.Get('web.admin.diagnostics.columns.shortId')}" />
-                    <TextBlock Grid.Column="2" Style="{StaticResource AdminTableHeadStyle}" TextWrapping="Wrap" Text="{x:Bind t:AppText.Get('web.admin.diagnostics.columns.user')}" />
-                    <TextBlock Grid.Column="3" Style="{StaticResource AdminTableHeadStyle}" TextWrapping="Wrap" Text="{x:Bind t:AppText.Get('web.admin.diagnostics.columns.platform')}" />
-                    <TextBlock Grid.Column="4" Style="{StaticResource AdminTableHeadStyle}" TextWrapping="Wrap" Text="{x:Bind t:AppText.Get('web.admin.diagnostics.columns.type')}" />
-                    <TextBlock Grid.Column="5" Style="{StaticResource AdminTableHeadStyle}" TextWrapping="Wrap" Text="{x:Bind t:AppText.Get('web.admin.diagnostics.columns.summary')}" />
-                    <TextBlock Grid.Column="6" Style="{StaticResource AdminTableHeadStyle}" TextWrapping="Wrap" Text="{x:Bind t:AppText.Get('web.admin.diagnostics.columns.state')}" />
-                    <TextBlock Grid.Column="7" Style="{StaticResource AdminTableHeadStyle}" TextWrapping="Wrap" Text="{x:Bind t:AppText.Get('web.admin.diagnostics.columns.bundle')}" HorizontalAlignment="Right" />
-                </Grid>
-                <ItemsControl ItemsSource="{x:Bind ViewModel.Rows, Mode=OneWay}">
-                    <ItemsControl.ItemTemplate>
-                        <DataTemplate x:DataType="vm:DiagnosticRow">
-                            <Button Style="{StaticResource AdminGhostButtonStyle}" Padding="0" BorderThickness="0" CornerRadius="0" HorizontalAlignment="Stretch"
-                                    HorizontalContentAlignment="Stretch" Click="OnOpen" Tag="{x:Bind}" AutomationProperties.Name="{x:Bind Label}">
-                                <Grid Padding="16,12" BorderBrush="{StaticResource SiloBorderBrush}" BorderThickness="0,0,0,1" ColumnSpacing="12">
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="135*" />
-                                        <ColumnDefinition Width="100*" />
-                                        <ColumnDefinition Width="100*" />
-                                        <ColumnDefinition Width="125*" />
-                                        <ColumnDefinition Width="115*" />
-                                        <ColumnDefinition Width="240*" />
-                                        <ColumnDefinition Width="100*" />
-                                        <ColumnDefinition Width="90*" />
-                                    </Grid.ColumnDefinitions>
-                                    <TextBlock Grid.Column="0" VerticalAlignment="Center" Text="{x:Bind Received}" FontSize="13" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" />
-                                    <TextBlock Grid.Column="1" VerticalAlignment="Center" Text="{x:Bind ShortId}" FontSize="12" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" FontFamily="Consolas" />
-                                    <StackPanel Grid.Column="2" Spacing="3">
-                                        <TextBlock Text="{x:Bind User}" FontSize="13" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" />
-                                        <TextBlock Text="{x:Bind Profile}" Style="{StaticResource AdminMutedCellStyle}" TextTrimming="CharacterEllipsis" />
-                                    </StackPanel>
-                                    <StackPanel Grid.Column="3" Spacing="3">
-                                        <TextBlock Text="{x:Bind Platform}" FontSize="13" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" />
-                                        <TextBlock Text="{x:Bind Version}" Style="{StaticResource AdminMutedCellStyle}" TextTrimming="CharacterEllipsis" />
-                                    </StackPanel>
-                                    <Border Grid.Column="4" CornerRadius="12" BorderThickness="1" BorderBrush="{StaticResource SiloBorderBrush}" Padding="7,3" VerticalAlignment="Center"
-                                            HorizontalAlignment="Left" Background="Transparent">
-                                        <TextBlock Text="{x:Bind Kind}" FontSize="13" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" />
-                                    </Border>
-                                    <TextBlock Grid.Column="5" VerticalAlignment="Center" Text="{x:Bind Summary}" FontSize="13" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" />
-                                    <Border Grid.Column="6" CornerRadius="12" BorderThickness="1" BorderBrush="{StaticResource SiloBorderBrush}" Padding="7,3" VerticalAlignment="Center"
-                                            HorizontalAlignment="Left" Background="{x:Bind local:AdminDiagnosticsView.StateFill(Ready)}">
-                                        <TextBlock Text="{x:Bind State}" FontSize="13" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" />
-                                    </Border>
-                                    <TextBlock Grid.Column="7" VerticalAlignment="Center" Text="{x:Bind Bundle}" FontSize="12" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" FontFamily="Consolas" HorizontalAlignment="Right" />
-                                </Grid>
-                            </Button>
-                        </DataTemplate>
-                    </ItemsControl.ItemTemplate>
-                </ItemsControl>
+                <ScrollView controls:SidewaysTable.LeastWidth="1000">
+                    <StackPanel>
+                        <Grid Padding="16,12" Background="{StaticResource SiloSurfaceRaisedBrush}" ColumnSpacing="12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="135*" />
+                                <ColumnDefinition Width="100*" />
+                                <ColumnDefinition Width="100*" />
+                                <ColumnDefinition Width="125*" />
+                                <ColumnDefinition Width="115*" />
+                                <ColumnDefinition Width="240*" />
+                                <ColumnDefinition Width="100*" />
+                                <ColumnDefinition Width="90*" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Style="{StaticResource AdminTableHeadStyle}" TextWrapping="Wrap" Text="{x:Bind t:AppText.Get('web.admin.diagnostics.columns.received')}" />
+                            <TextBlock Grid.Column="1" Style="{StaticResource AdminTableHeadStyle}" TextWrapping="Wrap" Text="{x:Bind t:AppText.Get('web.admin.diagnostics.columns.shortId')}" />
+                            <TextBlock Grid.Column="2" Style="{StaticResource AdminTableHeadStyle}" TextWrapping="Wrap" Text="{x:Bind t:AppText.Get('web.admin.diagnostics.columns.user')}" />
+                            <TextBlock Grid.Column="3" Style="{StaticResource AdminTableHeadStyle}" TextWrapping="Wrap" Text="{x:Bind t:AppText.Get('web.admin.diagnostics.columns.platform')}" />
+                            <TextBlock Grid.Column="4" Style="{StaticResource AdminTableHeadStyle}" TextWrapping="Wrap" Text="{x:Bind t:AppText.Get('web.admin.diagnostics.columns.type')}" />
+                            <TextBlock Grid.Column="5" Style="{StaticResource AdminTableHeadStyle}" TextWrapping="Wrap" Text="{x:Bind t:AppText.Get('web.admin.diagnostics.columns.summary')}" />
+                            <TextBlock Grid.Column="6" Style="{StaticResource AdminTableHeadStyle}" TextWrapping="Wrap" Text="{x:Bind t:AppText.Get('web.admin.diagnostics.columns.state')}" />
+                            <TextBlock Grid.Column="7" Style="{StaticResource AdminTableHeadStyle}" TextWrapping="Wrap" Text="{x:Bind t:AppText.Get('web.admin.diagnostics.columns.bundle')}" HorizontalAlignment="Right" />
+                        </Grid>
+                        <ItemsControl ItemsSource="{x:Bind ViewModel.Rows, Mode=OneWay}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:DiagnosticRow">
+                                    <Button Style="{StaticResource AdminGhostButtonStyle}" Padding="0" BorderThickness="0" CornerRadius="0" HorizontalAlignment="Stretch"
+                                            HorizontalContentAlignment="Stretch" Click="OnOpen" Tag="{x:Bind}" AutomationProperties.Name="{x:Bind Label}">
+                                        <Grid Padding="16,12" BorderBrush="{StaticResource SiloBorderBrush}" BorderThickness="0,0,0,1" ColumnSpacing="12">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="135*" />
+                                                <ColumnDefinition Width="100*" />
+                                                <ColumnDefinition Width="100*" />
+                                                <ColumnDefinition Width="125*" />
+                                                <ColumnDefinition Width="115*" />
+                                                <ColumnDefinition Width="240*" />
+                                                <ColumnDefinition Width="100*" />
+                                                <ColumnDefinition Width="90*" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Grid.Column="0" VerticalAlignment="Center" Text="{x:Bind Received}" FontSize="13" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" />
+                                            <TextBlock Grid.Column="1" VerticalAlignment="Center" Text="{x:Bind ShortId}" FontSize="12" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" FontFamily="Consolas" />
+                                            <StackPanel Grid.Column="2" Spacing="3">
+                                                <TextBlock Text="{x:Bind User}" FontSize="13" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" />
+                                                <TextBlock Text="{x:Bind Profile}" Style="{StaticResource AdminMutedCellStyle}" TextTrimming="CharacterEllipsis" />
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="3" Spacing="3">
+                                                <TextBlock Text="{x:Bind Platform}" FontSize="13" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" />
+                                                <TextBlock Text="{x:Bind Version}" Style="{StaticResource AdminMutedCellStyle}" TextTrimming="CharacterEllipsis" />
+                                            </StackPanel>
+                                            <Border Grid.Column="4" CornerRadius="12" BorderThickness="1" BorderBrush="{StaticResource SiloBorderBrush}" Padding="7,3" VerticalAlignment="Center"
+                                                    HorizontalAlignment="Left" Background="Transparent">
+                                                <TextBlock Text="{x:Bind Kind}" FontSize="13" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" />
+                                            </Border>
+                                            <TextBlock Grid.Column="5" VerticalAlignment="Center" Text="{x:Bind Summary}" FontSize="13" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" />
+                                            <Border Grid.Column="6" CornerRadius="12" BorderThickness="1" BorderBrush="{StaticResource SiloBorderBrush}" Padding="7,3" VerticalAlignment="Center"
+                                                    HorizontalAlignment="Left" Background="{x:Bind local:AdminDiagnosticsView.StateFill(Ready)}">
+                                                <TextBlock Text="{x:Bind State}" FontSize="13" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" />
+                                            </Border>
+                                            <TextBlock Grid.Column="7" VerticalAlignment="Center" Text="{x:Bind Bundle}" FontSize="12" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" FontFamily="Consolas" HorizontalAlignment="Right" />
+                                        </Grid>
+                                    </Button>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </ScrollView>
                 <StackPanel Visibility="{x:Bind ViewModel.Empty, Mode=OneWay}" Padding="16,56" Spacing="8" HorizontalAlignment="Center">
                     <FontIcon Glyph="&#xEBE8;" FontSize="24" />
                     <TextBlock Text="{x:Bind t:AppText.Get('web.admin.diagnostics.empty.title')}" FontSize="16" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" HorizontalAlignment="Center" />

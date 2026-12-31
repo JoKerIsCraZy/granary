@@ -11,6 +11,7 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:local="using:Granary.App.Views.Admin"
+    xmlns:controls="using:Granary.App.Controls"
     xmlns:admin="using:Granary.Core.ViewModels.Admin"
     xmlns:t="using:Granary.Core.Texts"
     AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.users.list.tab.inviteCodes')}">
@@ -72,79 +73,81 @@
                        Foreground="{x:Bind local:AdminInviteCodesView.MessageBrush(ViewModel.MessageIsError), Mode=OneWay}" />
 
             <!-- The web's Table: a heading row, then a row a code, each with a hairline under it. -->
-            <StackPanel>
-                <Grid Height="40" BorderBrush="{StaticResource AdminCardBorderBrush}" BorderThickness="0,0,0,1">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="1.4*" />
-                        <ColumnDefinition Width="1.2*" />
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="1.2*" />
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="128" />
-                    </Grid.ColumnDefinitions>
-                    <TextBlock Text="{x:Bind t:AppText.Get('web.admin.settings.inviteCodes.table.code')}" Style="{StaticResource CodeHeadStyle}" />
-                    <TextBlock Grid.Column="1" Text="{x:Bind t:AppText.Get('web.admin.settings.inviteCodes.table.label')}" Style="{StaticResource CodeHeadStyle}" />
-                    <TextBlock Grid.Column="2" Text="{x:Bind t:AppText.Get('web.admin.settings.inviteCodes.table.usage')}" Style="{StaticResource CodeHeadStyle}" />
-                    <TextBlock Grid.Column="3" Text="{x:Bind t:AppText.Get('web.admin.settings.inviteCodes.table.status')}" Style="{StaticResource CodeHeadStyle}" />
-                    <TextBlock Grid.Column="4" Text="{x:Bind t:AppText.Get('web.admin.settings.inviteCodes.table.created')}" Style="{StaticResource CodeHeadStyle}" />
-                    <TextBlock Grid.Column="5" Text="{x:Bind t:AppText.Get('web.admin.settings.inviteCodes.table.actions')}" Style="{StaticResource CodeHeadStyle}" />
-                </Grid>
-                <TextBlock Text="{x:Bind t:AppText.Get('web.admin.settings.inviteCodes.empty')}" FontSize="14" Foreground="{StaticResource SiloMutedBrush}"
-                           HorizontalAlignment="Center" Margin="0,8" Visibility="{x:Bind ViewModel.IsEmpty, Mode=OneWay}" />
-                <ItemsControl ItemsSource="{x:Bind ViewModel.Rows}" IsTabStop="False" IsEnabled="{x:Bind ViewModel.RowsEnabled, Mode=OneWay}"
-                              AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.users.list.tab.inviteCodes')}">
-                    <ItemsControl.ItemTemplate>
-                        <DataTemplate x:DataType="admin:AdminInviteCodeRow">
-                            <Grid BorderBrush="{StaticResource AdminCardBorderBrush}" BorderThickness="0,0,0,1">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="1.4*" />
-                                    <ColumnDefinition Width="1.2*" />
-                                    <ColumnDefinition Width="*" />
-                                    <ColumnDefinition Width="1.2*" />
-                                    <ColumnDefinition Width="*" />
-                                    <ColumnDefinition Width="128" />
-                                </Grid.ColumnDefinitions>
-                                <!-- The code in a muted chip (font-mono text-xs), Copy beside it. -->
-                                <StackPanel Orientation="Horizontal" Spacing="6" Margin="12,8" VerticalAlignment="Center">
-                                    <Border Background="{StaticResource SiloSurfaceRaisedBrush}" CornerRadius="4" Padding="6,2" VerticalAlignment="Center">
-                                        <TextBlock Text="{x:Bind Code}" FontFamily="Consolas" FontSize="12" IsTextSelectionEnabled="False" />
-                                    </Border>
-                                    <Button Style="{StaticResource AdminRowIconButtonStyle}" Width="24" Height="24" Click="OnCopyClick" Tag="{x:Bind Id}"
-                                            AutomationProperties.Name="{x:Bind t:AppText.Get('web.settings.watchProviders.auth.copyCode')}"
-                                            ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.settings.watchProviders.auth.copyCode')}">
-                                        <FontIcon Glyph="&#xE8C8;" FontSize="12" />
-                                    </Button>
-                                </StackPanel>
-                                <TextBlock Grid.Column="1" Text="{x:Bind LabelText}" Style="{StaticResource CodeCellStyle}"
-                                           Foreground="{x:Bind local:AdminInviteCodesView.LabelBrush(HasLabel)}" />
-                                <TextBlock Grid.Column="2" Text="{x:Bind UsageText}" Style="{StaticResource CodeCellStyle}"
-                                           Foreground="{x:Bind local:AdminInviteCodesView.UsageBrush(IsUsedUp)}" />
-                                <!-- The switch and the badge: outline Active, secondary Disabled. -->
-                                <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="8" Margin="12,8" VerticalAlignment="Center">
-                                    <ToggleSwitch Style="{StaticResource SiloSettingsSwitchStyle}" IsOn="{x:Bind Enabled}" Toggled="OnToggled" Tag="{x:Bind Id}"
-                                                  AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.settings.inviteCodes.table.status')}" />
-                                    <Border Style="{StaticResource AdminWebBadgeStyle}" Background="{x:Bind local:AdminInviteCodesView.StatusFill(Enabled)}"
-                                            BorderBrush="{x:Bind local:AdminInviteCodesView.StatusBorder(Enabled)}">
-                                        <TextBlock Text="{x:Bind StatusText}" Style="{StaticResource AdminWebBadgeTextStyle}" />
-                                    </Border>
-                                </StackPanel>
-                                <TextBlock Grid.Column="4" Text="{x:Bind CreatedText}" Style="{StaticResource CodeCellStyle}" FontSize="12"
-                                           Foreground="{StaticResource SiloMutedBrush}" />
-                                <StackPanel Grid.Column="5" Orientation="Horizontal" Spacing="4" Margin="12,8" VerticalAlignment="Center">
-                                    <Button Style="{StaticResource AdminRowIconButtonStyle}" Click="OnTopUpClick" Tag="{x:Bind Id}"
-                                            AutomationProperties.Name="{x:Bind TopUpName}" ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.admin.settings.inviteCodes.topUpForm.submit')}">
-                                        <FontIcon Glyph="&#xECC8;" FontSize="12" />
-                                    </Button>
-                                    <Button Style="{StaticResource AdminRowIconButtonStyle}" Click="OnDeleteClick" Tag="{x:Bind Id}"
-                                            AutomationProperties.Name="{x:Bind DeleteName}" ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.admin.settings.inviteCodes.delete.confirm')}">
-                                        <FontIcon Glyph="&#xE74D;" FontSize="12" />
-                                    </Button>
-                                </StackPanel>
-                            </Grid>
-                        </DataTemplate>
-                    </ItemsControl.ItemTemplate>
-                </ItemsControl>
-            </StackPanel>
+            <ScrollView controls:SidewaysTable.LeastWidth="840">
+                <StackPanel>
+                    <Grid Height="40" BorderBrush="{StaticResource AdminCardBorderBrush}" BorderThickness="0,0,0,1">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1.4*" />
+                            <ColumnDefinition Width="1.2*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="1.2*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="128" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="{x:Bind t:AppText.Get('web.admin.settings.inviteCodes.table.code')}" Style="{StaticResource CodeHeadStyle}" />
+                        <TextBlock Grid.Column="1" Text="{x:Bind t:AppText.Get('web.admin.settings.inviteCodes.table.label')}" Style="{StaticResource CodeHeadStyle}" />
+                        <TextBlock Grid.Column="2" Text="{x:Bind t:AppText.Get('web.admin.settings.inviteCodes.table.usage')}" Style="{StaticResource CodeHeadStyle}" />
+                        <TextBlock Grid.Column="3" Text="{x:Bind t:AppText.Get('web.admin.settings.inviteCodes.table.status')}" Style="{StaticResource CodeHeadStyle}" />
+                        <TextBlock Grid.Column="4" Text="{x:Bind t:AppText.Get('web.admin.settings.inviteCodes.table.created')}" Style="{StaticResource CodeHeadStyle}" />
+                        <TextBlock Grid.Column="5" Text="{x:Bind t:AppText.Get('web.admin.settings.inviteCodes.table.actions')}" Style="{StaticResource CodeHeadStyle}" />
+                    </Grid>
+                    <ItemsControl ItemsSource="{x:Bind ViewModel.Rows}" IsTabStop="False" IsEnabled="{x:Bind ViewModel.RowsEnabled, Mode=OneWay}"
+                                  AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.users.list.tab.inviteCodes')}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="admin:AdminInviteCodeRow">
+                                <Grid BorderBrush="{StaticResource AdminCardBorderBrush}" BorderThickness="0,0,0,1">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="1.4*" />
+                                        <ColumnDefinition Width="1.2*" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="1.2*" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="128" />
+                                    </Grid.ColumnDefinitions>
+                                    <!-- The code in a muted chip (font-mono text-xs), Copy beside it. -->
+                                    <StackPanel Orientation="Horizontal" Spacing="6" Margin="12,8" VerticalAlignment="Center">
+                                        <Border Background="{StaticResource SiloSurfaceRaisedBrush}" CornerRadius="4" Padding="6,2" VerticalAlignment="Center">
+                                            <TextBlock Text="{x:Bind Code}" FontFamily="Consolas" FontSize="12" IsTextSelectionEnabled="False" />
+                                        </Border>
+                                        <Button Style="{StaticResource AdminRowIconButtonStyle}" Width="24" Height="24" Click="OnCopyClick" Tag="{x:Bind Id}"
+                                                AutomationProperties.Name="{x:Bind t:AppText.Get('web.settings.watchProviders.auth.copyCode')}"
+                                                ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.settings.watchProviders.auth.copyCode')}">
+                                            <FontIcon Glyph="&#xE8C8;" FontSize="12" />
+                                        </Button>
+                                    </StackPanel>
+                                    <TextBlock Grid.Column="1" Text="{x:Bind LabelText}" Style="{StaticResource CodeCellStyle}"
+                                               Foreground="{x:Bind local:AdminInviteCodesView.LabelBrush(HasLabel)}" />
+                                    <TextBlock Grid.Column="2" Text="{x:Bind UsageText}" Style="{StaticResource CodeCellStyle}"
+                                               Foreground="{x:Bind local:AdminInviteCodesView.UsageBrush(IsUsedUp)}" />
+                                    <!-- The switch and the badge: outline Active, secondary Disabled. -->
+                                    <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="8" Margin="12,8" VerticalAlignment="Center">
+                                        <ToggleSwitch Style="{StaticResource SiloSettingsSwitchStyle}" IsOn="{x:Bind Enabled}" Toggled="OnToggled" Tag="{x:Bind Id}"
+                                                      AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.settings.inviteCodes.table.status')}" />
+                                        <Border Style="{StaticResource AdminWebBadgeStyle}" Background="{x:Bind local:AdminInviteCodesView.StatusFill(Enabled)}"
+                                                BorderBrush="{x:Bind local:AdminInviteCodesView.StatusBorder(Enabled)}">
+                                            <TextBlock Text="{x:Bind StatusText}" Style="{StaticResource AdminWebBadgeTextStyle}" />
+                                        </Border>
+                                    </StackPanel>
+                                    <TextBlock Grid.Column="4" Text="{x:Bind CreatedText}" Style="{StaticResource CodeCellStyle}" FontSize="12"
+                                               Foreground="{StaticResource SiloMutedBrush}" />
+                                    <StackPanel Grid.Column="5" Orientation="Horizontal" Spacing="4" Margin="12,8" VerticalAlignment="Center">
+                                        <Button Style="{StaticResource AdminRowIconButtonStyle}" Click="OnTopUpClick" Tag="{x:Bind Id}"
+                                                AutomationProperties.Name="{x:Bind TopUpName}" ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.admin.settings.inviteCodes.topUpForm.submit')}">
+                                            <FontIcon Glyph="&#xECC8;" FontSize="12" />
+                                        </Button>
+                                        <Button Style="{StaticResource AdminRowIconButtonStyle}" Click="OnDeleteClick" Tag="{x:Bind Id}"
+                                                AutomationProperties.Name="{x:Bind DeleteName}" ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.admin.settings.inviteCodes.delete.confirm')}">
+                                            <FontIcon Glyph="&#xE74D;" FontSize="12" />
+                                        </Button>
+                                    </StackPanel>
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </ScrollView>
+            <TextBlock Text="{x:Bind t:AppText.Get('web.admin.settings.inviteCodes.empty')}" FontSize="14" Foreground="{StaticResource SiloMutedBrush}"
+                       TextWrapping="Wrap" HorizontalAlignment="Center" Margin="0,8" Visibility="{x:Bind ViewModel.IsEmpty, Mode=OneWay}" />
 
             <Button Style="{StaticResource AdminPrimaryButtonStyle}" Command="{x:Bind ViewModel.LoadMoreCommand}"
                     Content="{x:Bind t:AppText.Get('web.admin.settings.inviteCodes.loadMore')}" Visibility="{x:Bind ViewModel.HasMore, Mode=OneWay}" />
