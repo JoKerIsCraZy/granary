@@ -3935,6 +3935,398 @@
       "value": "所有类型"
     }
   ],
+  "web.admin.diagnostics.filters.apply": [
+    {
+      "type": 0,
+      "value": "应用"
+    }
+  ],
+  "web.admin.diagnostics.filters.clear": [
+    {
+      "type": 0,
+      "value": "清除"
+    }
+  ],
+  "web.admin.diagnostics.filters.clearLabel": [
+    {
+      "type": 0,
+      "value": "清除诊断报告筛选条件"
+    }
+  ],
+  "web.admin.diagnostics.filters.from": [
+    {
+      "type": 0,
+      "value": "开始时间"
+    }
+  ],
+  "web.admin.diagnostics.filters.invalidUserId": [
+    {
+      "type": 0,
+      "value": "用户ID必须是正整数。"
+    }
+  ],
+  "web.admin.diagnostics.filters.platform": [
+    {
+      "type": 0,
+      "value": "平台"
+    }
+  ],
+  "web.admin.diagnostics.filters.reportType": [
+    {
+      "type": 0,
+      "value": "报告类型"
+    }
+  ],
+  "web.admin.diagnostics.filters.shortId": [
+    {
+      "type": 0,
+      "value": "短ID"
+    }
+  ],
+  "web.admin.diagnostics.filters.shortIdPlaceholder": [
+    {
+      "type": 0,
+      "value": "完整ID"
+    }
+  ],
+  "web.admin.diagnostics.filters.to": [
+    {
+      "type": 0,
+      "value": "结束时间"
+    }
+  ],
+  "web.admin.diagnostics.filters.type.abnormalExit": [
+    {
+      "type": 0,
+      "value": "异常退出"
+    }
+  ],
+  "web.admin.diagnostics.filters.type.anr": [
+    {
+      "type": 0,
+      "value": "ANR"
+    }
+  ],
+  "web.admin.diagnostics.filters.type.crash": [
+    {
+      "type": 0,
+      "value": "崩溃"
+    }
+  ],
+  "web.admin.diagnostics.filters.type.hang": [
+    {
+      "type": 0,
+      "value": "卡死"
+    }
+  ],
+  "web.admin.diagnostics.filters.type.manual": [
+    {
+      "type": 0,
+      "value": "手动"
+    }
+  ],
+  "web.admin.diagnostics.filters.type.nativeCrash": [
+    {
+      "type": 0,
+      "value": "原生崩溃"
+    }
+  ],
+  "web.admin.diagnostics.filters.user": [
+    {
+      "type": 0,
+      "value": "用户"
+    }
+  ],
+  "web.admin.diagnostics.filters.userAny": [
+    {
+      "type": 0,
+      "value": "任意"
+    }
+  ],
+  "web.admin.diagnostics.hooks.diagnostics.deleteFailed": [
+    {
+      "type": 0,
+      "value": "无法删除诊断报告"
+    }
+  ],
+  "web.admin.diagnostics.hooks.diagnostics.deleteSelectProfile": [
+    {
+      "type": 0,
+      "value": "请先选择一个管理员个人资料，再进行删除。"
+    }
+  ],
+  "web.admin.diagnostics.hooks.diagnostics.reportDeleted": [
+    {
+      "type": 0,
+      "value": "诊断报告已删除"
+    }
+  ],
+  "web.admin.diagnostics.hooks.diagnostics.uploadsDisabled": [
+    {
+      "type": 0,
+      "value": "客户端诊断上传已关闭"
+    }
+  ],
+  "web.admin.diagnostics.hooks.diagnostics.uploadsEnabled": [
+    {
+      "type": 0,
+      "value": "客户端诊断上传已开启"
+    }
+  ],
+  "web.admin.diagnostics.list.loadError": [
+    {
+      "type": 0,
+      "value": "无法加载诊断报告。"
+    }
+  ],
+  "web.admin.diagnostics.list.loading": [
+    {
+      "type": 0,
+      "value": "正在加载诊断报告……"
+    }
+  ],
+  "web.admin.diagnostics.page.clientUploads": [
+    {
+      "type": 0,
+      "value": "客户端上传"
+    }
+  ],
+  "web.admin.diagnostics.page.loading": [
+    {
+      "type": 0,
+      "value": "正在加载……"
+    }
+  ],
+  "web.admin.diagnostics.page.retention": [
+    {
+      "type": 0,
+      "value": "保留期限"
+    }
+  ],
+  "web.admin.diagnostics.page.retentionDays": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "天"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.diagnostics.page.subtitle": [
+    {
+      "type": 0,
+      "value": "查看客户端崩溃报告、设备信息以及相关的播放会话。"
+    }
+  ],
+  "web.admin.diagnostics.page.title": [
+    {
+      "type": 0,
+      "value": "客户端诊断"
+    }
+  ],
+  "web.admin.diagnostics.pagination.next": [
+    {
+      "type": 0,
+      "value": "下一页"
+    }
+  ],
+  "web.admin.diagnostics.pagination.page": [
+    {
+      "type": 0,
+      "value": "第"
+    },
+    {
+      "type": 1,
+      "value": "page"
+    },
+    {
+      "type": 0,
+      "value": "页"
+    }
+  ],
+  "web.admin.diagnostics.pagination.pageWithMore": [
+    {
+      "type": 0,
+      "value": "第"
+    },
+    {
+      "type": 1,
+      "value": "page"
+    },
+    {
+      "type": 0,
+      "value": "页 · 还有更多报告"
+    }
+  ],
+  "web.admin.diagnostics.pagination.previous": [
+    {
+      "type": 0,
+      "value": "上一页"
+    }
+  ],
+  "web.admin.diagnostics.pagination.refreshing": [
+    {
+      "type": 0,
+      "value": "正在刷新……"
+    }
+  ],
+  "web.admin.diagnostics.reportType.abnormalExit": [
+    {
+      "type": 0,
+      "value": "异常退出"
+    }
+  ],
+  "web.admin.diagnostics.reportType.anr": [
+    {
+      "type": 0,
+      "value": "ANR"
+    }
+  ],
+  "web.admin.diagnostics.reportType.crash": [
+    {
+      "type": 0,
+      "value": "崩溃"
+    }
+  ],
+  "web.admin.diagnostics.reportType.hang": [
+    {
+      "type": 0,
+      "value": "卡死"
+    }
+  ],
+  "web.admin.diagnostics.reportType.manual": [
+    {
+      "type": 0,
+      "value": "手动"
+    }
+  ],
+  "web.admin.diagnostics.reportType.nativeCrash": [
+    {
+      "type": 0,
+      "value": "原生崩溃"
+    }
+  ],
+  "web.admin.diagnostics.row.openLabel": [
+    {
+      "type": 0,
+      "value": "打开诊断报告"
+    },
+    {
+      "type": 1,
+      "value": "id"
+    }
+  ],
+  "web.admin.diagnostics.row.version": [
+    {
+      "type": 0,
+      "value": "v"
+    },
+    {
+      "type": 1,
+      "value": "version"
+    }
+  ],
+  "web.admin.diagnostics.row.versionWithBuild": [
+    {
+      "type": 0,
+      "value": "v"
+    },
+    {
+      "type": 1,
+      "value": "version"
+    },
+    {
+      "type": 0,
+      "value": "（"
+    },
+    {
+      "type": 1,
+      "value": "build"
+    },
+    {
+      "type": 0,
+      "value": "）"
+    }
+  ],
+  "web.admin.diagnostics.sheet.description": [
+    {
+      "type": 1,
+      "value": "type"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 1,
+      "value": "received"
+    }
+  ],
+  "web.admin.diagnostics.sheet.descriptionFallback": [
+    {
+      "type": 0,
+      "value": "客户端诊断报告详情"
+    }
+  ],
+  "web.admin.diagnostics.sheet.loadError": [
+    {
+      "type": 0,
+      "value": "无法加载报告详情。"
+    }
+  ],
+  "web.admin.diagnostics.sheet.loading": [
+    {
+      "type": 0,
+      "value": "正在加载报告详情……"
+    }
+  ],
+  "web.admin.diagnostics.sheet.titleFallback": [
+    {
+      "type": 0,
+      "value": "报告"
+    }
+  ],
+  "web.admin.diagnostics.state.failed": [
+    {
+      "type": 0,
+      "value": "失败"
+    }
+  ],
+  "web.admin.diagnostics.state.ready": [
+    {
+      "type": 0,
+      "value": "已就绪"
+    }
+  ],
+  "web.admin.diagnostics.state.receiving": [
+    {
+      "type": 0,
+      "value": "正在接收"
+    }
+  ],
+  "web.admin.diagnostics.userRef": [
+    {
+      "type": 0,
+      "value": "#"
+    },
+    {
+      "type": 1,
+      "value": "id"
+    }
+  ],
   "web.admin.downloads.controls.countOverflow": [
     {
       "type": 0,
@@ -9402,6 +9794,18 @@
     {
       "type": 0,
       "value": "存储"
+    }
+  ],
+  "web.admin.errors.devicesTooMany": [
+    {
+      "type": 0,
+      "value": "设备过多，无法显示。请重新加载列表。"
+    }
+  ],
+  "web.admin.errors.diagnosticFormatUnexpected": [
+    {
+      "type": 0,
+      "value": "服务器返回了意外的诊断报告格式。"
     }
   ],
   "web.admin.errors.requestPageIncomplete": [
@@ -16021,6 +16425,18 @@
     {
       "type": 0,
       "value": "仪表板"
+    }
+  ],
+  "web.admin.shell.nav.page.devices.label": [
+    {
+      "type": 0,
+      "value": "设备"
+    }
+  ],
+  "web.admin.shell.nav.page.diagnostics.label": [
+    {
+      "type": 0,
+      "value": "诊断"
     }
   ],
   "web.admin.shell.nav.page.downloads.label": [
