@@ -176,6 +176,17 @@ public sealed partial class AdminPage : Page, IDockSpace, IPadSections
                         OpenUser(users, requested);
                     }
                     break;
+                case AdminPages.Devices:
+                    var devices = new AdminDevicesView();
+                    devices.JumpRequested += ShowAdminPages;
+                    devices.UserRequested += id =>
+                    {
+                        _requestedAccount = id;
+                        Open(AdminPages.Users);
+                    };
+                    Show(devices);
+                    await devices.ActivateAsync();
+                    break;
                 case AdminPages.Requests:
                     _requests = new AdminRequestsView();
                     Show(_requests);
@@ -222,6 +233,10 @@ public sealed partial class AdminPage : Page, IDockSpace, IPadSections
         _issues?.Release();
         _issues = null;
         _users?.Deactivate();
+        if (PageHost.Content is AdminDevicesView devices)
+        {
+            devices.Deactivate();
+        }
         CloseDetail();
     }
 

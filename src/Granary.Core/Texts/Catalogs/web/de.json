@@ -1003,16 +1003,58 @@
       "value": "Gesehene Downloads behalten"
     }
   ],
+  "settingsManifest.nav.primary_menu.description": [
+    {
+      "type": 0,
+      "value": "Die sichtbaren Ziele in ihrer Reihenfolge, gemeinsam für gleichartige Clients."
+    }
+  ],
+  "settingsManifest.nav.primary_menu.label": [
+    {
+      "type": 0,
+      "value": "Hauptmenü"
+    }
+  ],
+  "settingsManifest.playback.audio_language.description": [
+    {
+      "type": 0,
+      "value": "Wähle, welche gesprochene Sprache Silo zuerst abspielt. „Originalsprache“ wählt die Sprache, in der der jeweilige Titel gedreht wurde."
+    }
+  ],
+  "settingsManifest.playback.audio_language.label": [
+    {
+      "type": 0,
+      "value": "Bevorzugte Audiosprache"
+    }
+  ],
   "settingsManifest.playback.audio_language.unsetLabel": [
     {
       "type": 0,
       "value": "Originalsprache"
     }
   ],
+  "settingsManifest.playback.auto_play_next.description": [
+    {
+      "type": 0,
+      "value": "Spielt automatisch die nächste Folge ab."
+    }
+  ],
   "settingsManifest.playback.auto_play_next.label": [
     {
       "type": 0,
       "value": "Nächste Folge automatisch abspielen"
+    }
+  ],
+  "settingsManifest.playback.auto_play_next_preview.description": [
+    {
+      "type": 0,
+      "value": "Zeigt während des Abspanns eine Vorschau der nächsten Folge an."
+    }
+  ],
+  "settingsManifest.playback.auto_play_next_preview.label": [
+    {
+      "type": 0,
+      "value": "Vorschau der nächsten Folge"
     }
   ],
   "settingsManifest.playback.auto_skip_credits.description": [
@@ -1025,6 +1067,24 @@
     {
       "type": 0,
       "value": "Abspann automatisch überspringen"
+    }
+  ],
+  "settingsManifest.playback.auto_skip_intro.description": [
+    {
+      "type": 0,
+      "value": "Überspringt Intros automatisch, wenn Silo sie erkennen kann."
+    }
+  ],
+  "settingsManifest.playback.auto_skip_intro.label": [
+    {
+      "type": 0,
+      "value": "Intros automatisch überspringen"
+    }
+  ],
+  "settingsManifest.playback.auto_skip_recap.description": [
+    {
+      "type": 0,
+      "value": "Überspringt Rückblicke („Was bisher geschah“) automatisch, wenn Silo sie erkennen kann."
     }
   ],
   "settingsManifest.playback.auto_skip_recap.label": [
@@ -1063,6 +1123,66 @@
       "value": "Nie"
     }
   ],
+  "settingsManifest.playback.cellular_max_bitrate_kbps.description": [
+    {
+      "type": 0,
+      "value": "Begrenzt, wie viele Daten die Wiedergabe über mobile Daten oder eine andere getaktete Verbindung nutzen darf."
+    }
+  ],
+  "settingsManifest.playback.cellular_max_bitrate_kbps.label": [
+    {
+      "type": 0,
+      "value": "Maximale Bitrate (Mobilfunk)"
+    }
+  ],
+  "settingsManifest.playback.cellular_preferred_quality.description": [
+    {
+      "type": 0,
+      "value": "Die Auflösung für die Wiedergabe über mobile Daten oder eine andere getaktete Verbindung."
+    }
+  ],
+  "settingsManifest.playback.cellular_preferred_quality.label": [
+    {
+      "type": 0,
+      "value": "Qualität (Mobilfunk)"
+    }
+  ],
+  "settingsManifest.playback.cellular_preferred_quality.option.1080p": [
+    {
+      "type": 0,
+      "value": "1080p"
+    }
+  ],
+  "settingsManifest.playback.cellular_preferred_quality.option.2160p": [
+    {
+      "type": 0,
+      "value": "2160p / 4K"
+    }
+  ],
+  "settingsManifest.playback.cellular_preferred_quality.option.480p": [
+    {
+      "type": 0,
+      "value": "480p"
+    }
+  ],
+  "settingsManifest.playback.cellular_preferred_quality.option.720p": [
+    {
+      "type": 0,
+      "value": "720p"
+    }
+  ],
+  "settingsManifest.playback.cellular_preferred_quality.option.auto": [
+    {
+      "type": 0,
+      "value": "Automatisch"
+    }
+  ],
+  "settingsManifest.playback.intro_skip_mode.description": [
+    {
+      "type": 0,
+      "value": "Was Silo tut, wenn ein Intro beginnt: nichts, die Schaltfläche „Intro überspringen“ anbieten oder es überspringen und Rückgängigmachen anbieten."
+    }
+  ],
   "settingsManifest.playback.intro_skip_mode.label": [
     {
       "type": 0,
@@ -1087,10 +1207,46 @@
       "value": "Nie"
     }
   ],
+  "settingsManifest.playback.max_bitrate_kbps.description": [
+    {
+      "type": 0,
+      "value": "Begrenzt, wie viel Bandbreite die Wiedergabe nutzen darf. Ohne Grenze wählt Silo passend zur gewählten Auflösung."
+    }
+  ],
   "settingsManifest.playback.max_bitrate_kbps.label": [
     {
       "type": 0,
       "value": "Maximale Bitrate"
+    }
+  ],
+  "settingsManifest.playback.next_up_enabled.description": [
+    {
+      "type": 0,
+      "value": "Zeigt gegen Ende einer Folge die Karte „Nächste Folgen“ an."
+    }
+  ],
+  "settingsManifest.playback.next_up_enabled.label": [
+    {
+      "type": 0,
+      "value": "Nächste Folgen anzeigen"
+    }
+  ],
+  "settingsManifest.playback.next_up_prompt_seconds.description": [
+    {
+      "type": 0,
+      "value": "Wie lange vor dem Ende einer Folge der Hinweis auf die nächste Folge erscheint."
+    }
+  ],
+  "settingsManifest.playback.next_up_prompt_seconds.label": [
+    {
+      "type": 0,
+      "value": "Hinweis zur nächsten Folge"
+    }
+  ],
+  "settingsManifest.playback.preferred_quality.description": [
+    {
+      "type": 0,
+      "value": "Wähle die Qualität, die Silo bevorzugen soll."
     }
   ],
   "settingsManifest.playback.preferred_quality.label": [
@@ -1129,6 +1285,18 @@
       "value": "Automatisch"
     }
   ],
+  "settingsManifest.playback.preferred_quality.option.original": [
+    {
+      "type": 0,
+      "value": "Originalqualität"
+    }
+  ],
+  "settingsManifest.playback.show_forced_subtitles.description": [
+    {
+      "type": 0,
+      "value": "Zeigt Untertitel für fremdsprachige Dialoge an, auch wenn Untertitel aus sind."
+    }
+  ],
   "settingsManifest.playback.show_forced_subtitles.label": [
     {
       "type": 0,
@@ -1159,10 +1327,58 @@
       "value": "Quelle der Markierung anzeigen"
     }
   ],
+  "settingsManifest.playback.subtitle_appearance.description": [
+    {
+      "type": 0,
+      "value": "Wie Untertitel während der Wiedergabe dargestellt werden."
+    }
+  ],
+  "settingsManifest.playback.subtitle_appearance.label": [
+    {
+      "type": 0,
+      "value": "Darstellung der Untertitel"
+    }
+  ],
+  "settingsManifest.playback.subtitle_brightness.description": [
+    {
+      "type": 0,
+      "value": "Lege die Untertitelhelligkeit getrennt für die Wiedergabe in SDR, HDR und Dolby Vision fest."
+    }
+  ],
+  "settingsManifest.playback.subtitle_brightness.label": [
+    {
+      "type": 0,
+      "value": "Untertitelhelligkeit"
+    }
+  ],
+  "settingsManifest.playback.subtitle_language.description": [
+    {
+      "type": 0,
+      "value": "Wähle, welche Untertitelsprache Silo zuerst bevorzugen soll."
+    }
+  ],
+  "settingsManifest.playback.subtitle_language.label": [
+    {
+      "type": 0,
+      "value": "Bevorzugte Untertitelsprache"
+    }
+  ],
   "settingsManifest.playback.subtitle_language.unsetLabel": [
     {
       "type": 0,
       "value": "Keine"
+    }
+  ],
+  "settingsManifest.playback.subtitle_mode.description": [
+    {
+      "type": 0,
+      "value": "Wann Silo Untertitel einschalten soll."
+    }
+  ],
+  "settingsManifest.playback.subtitle_mode.label": [
+    {
+      "type": 0,
+      "value": "Untertitel"
     }
   ],
   "settingsManifest.playback.subtitle_mode.option.always": [
@@ -1195,10 +1411,94 @@
       "value": "Audioversatz"
     }
   ],
+  "settingsManifest.player.dolby_vision_enabled.description": [
+    {
+      "type": 0,
+      "value": "Dolby-Vision-Ausgabe auf diesem Gerät erlauben."
+    }
+  ],
+  "settingsManifest.player.dolby_vision_enabled.label": [
+    {
+      "type": 0,
+      "value": "Dolby Vision"
+    }
+  ],
+  "settingsManifest.player.dv_profile7_hdr10_fallback.description": [
+    {
+      "type": 0,
+      "value": "Quellen mit Profil 7 als HDR10 abspielen, wenn dieses Gerät sie nicht nativ decodieren kann."
+    }
+  ],
+  "settingsManifest.player.dv_profile7_hdr10_fallback.label": [
+    {
+      "type": 0,
+      "value": "Dolby Vision Profil 7: Ausweichlösung"
+    }
+  ],
+  "settingsManifest.player.hdr_enabled.description": [
+    {
+      "type": 0,
+      "value": "HDR-Ausgabe auf diesem Gerät erlauben."
+    }
+  ],
+  "settingsManifest.player.hdr_enabled.label": [
+    {
+      "type": 0,
+      "value": "HDR"
+    }
+  ],
+  "settingsManifest.player.match_frame_rate.description": [
+    {
+      "type": 0,
+      "value": "Die Bildwiederholrate des Displays an den laufenden Inhalt anpassen."
+    }
+  ],
+  "settingsManifest.player.match_frame_rate.label": [
+    {
+      "type": 0,
+      "value": "Bildrate an Inhalt anpassen"
+    }
+  ],
+  "settingsManifest.player.orientation_mode.description": [
+    {
+      "type": 0,
+      "value": "Ob sich der Player mit dem Gerät dreht."
+    }
+  ],
+  "settingsManifest.player.orientation_mode.label": [
+    {
+      "type": 0,
+      "value": "Bildschirmausrichtung"
+    }
+  ],
+  "settingsManifest.player.orientation_mode.option.landscapeLocked": [
+    {
+      "type": 0,
+      "value": "Querformat"
+    }
+  ],
+  "settingsManifest.player.orientation_mode.option.rotateFreely": [
+    {
+      "type": 0,
+      "value": "Frei drehen"
+    }
+  ],
   "settingsManifest.player.passout_threshold.label": [
     {
       "type": 0,
       "value": "Abfrage „Schaust du noch?“"
+    }
+  ],
+  "settingsManifest.player.playback_speed.description": [
+    {
+      "type": 0,
+      "value": "Standard-Wiedergabegeschwindigkeit auf diesem Gerät."
+    }
+  ],
+  "settingsManifest.player.playback_speed.label": [
+    {
+      "type": 0,
+      "value": "Wiedergabegeschwindigkeit"
     }
   ],
   "settingsManifest.player.resume_rewind_seconds.description": [
@@ -1213,10 +1513,100 @@
       "value": "Beim Fortsetzen zurückspulen"
     }
   ],
+  "settingsManifest.player.seek_cache_enabled.description": [
+    {
+      "type": 0,
+      "value": "Zuletzt abgespielte Segmente gepuffert halten, um schneller zu spulen."
+    }
+  ],
+  "settingsManifest.player.seek_cache_enabled.label": [
+    {
+      "type": 0,
+      "value": "Spul-Cache"
+    }
+  ],
+  "settingsManifest.player.sleep_timer_default_minutes.description": [
+    {
+      "type": 0,
+      "value": "Dauer, mit der der Sleep-Timer startet, wenn du ihn einschaltest. Bei 0 bleibt er aus."
+    }
+  ],
+  "settingsManifest.player.sleep_timer_default_minutes.label": [
+    {
+      "type": 0,
+      "value": "Standard-Sleep-Timer"
+    }
+  ],
+  "settingsManifest.player.subtitle_sync_ms.description": [
+    {
+      "type": 0,
+      "value": "Untertitel für dieses Profil früher oder später anzeigen. Ein Gerät kann seinen eigenen Versatz behalten."
+    }
+  ],
+  "settingsManifest.player.subtitle_sync_ms.label": [
+    {
+      "type": 0,
+      "value": "Untertitel-Versatz"
+    }
+  ],
+  "settingsManifest.player.video_gravity.description": [
+    {
+      "type": 0,
+      "value": "Wie das Video den Bildschirm auf diesem Gerät ausfüllt."
+    }
+  ],
+  "settingsManifest.player.video_gravity.label": [
+    {
+      "type": 0,
+      "value": "Videogröße"
+    }
+  ],
+  "settingsManifest.player.video_gravity.option.fill": [
+    {
+      "type": 0,
+      "value": "Füllen"
+    }
+  ],
+  "settingsManifest.player.video_gravity.option.fit": [
+    {
+      "type": 0,
+      "value": "Einpassen"
+    }
+  ],
+  "settingsManifest.player.video_gravity.option.stretch": [
+    {
+      "type": 0,
+      "value": "Strecken"
+    }
+  ],
   "settingsManifest.ui.app_language.description": [
     {
       "type": 0,
       "value": "Sprache der Menüs, Schaltflächen und Meldungen der App. Unabhängig von den Sprachen für Audio, Untertitel und Metadaten."
+    }
+  ],
+  "settingsManifest.ui.app_language.label": [
+    {
+      "type": 0,
+      "value": "App-Sprache"
+    }
+  ],
+  "settingsManifest.ui.app_language.unsetLabel": [
+    {
+      "type": 0,
+      "value": "Wie Gerät"
+    }
+  ],
+  "settingsManifest.ui.card_presentation.description": [
+    {
+      "type": 0,
+      "value": "Postergröße der Medienkarten."
+    }
+  ],
+  "settingsManifest.ui.card_presentation.label": [
+    {
+      "type": 0,
+      "value": "Medienkarten"
     }
   ],
   "settingsManifest.ui.date_format.option.auto": [
@@ -1367,6 +1757,12 @@
     {
       "type": 0,
       "value": "Wie Gerät"
+    }
+  ],
+  "settingsManifest.ui.title_art.description": [
+    {
+      "type": 0,
+      "value": "Auf Detailseiten das Logo eines Titels als Namen verwenden, wenn eines verfügbar ist. Bei Aus wird der Name immer als Text angezeigt."
     }
   ],
   "settingsManifest.ui.title_art.label": [
@@ -2513,6 +2909,706 @@
       }
     }
   ],
+  "web.admin.common.deviceConnections.bufferingAction.accepted": [
+    {
+      "type": 0,
+      "value": "auf Nachfrage gesenkt"
+    }
+  ],
+  "web.admin.common.deviceConnections.bufferingAction.cantLower": [
+    {
+      "type": 0,
+      "value": "senken nicht möglich"
+    }
+  ],
+  "web.admin.common.deviceConnections.bufferingAction.ignored": [
+    {
+      "type": 0,
+      "value": "Pufferung erkannt, Senken aus"
+    }
+  ],
+  "web.admin.common.deviceConnections.bufferingAction.kept": [
+    {
+      "type": 0,
+      "value": "Qualität auf Nachfrage beibehalten"
+    }
+  ],
+  "web.admin.common.deviceConnections.bufferingAction.lowered": [
+    {
+      "type": 0,
+      "value": "automatisch gesenkt"
+    }
+  ],
+  "web.admin.common.deviceConnections.bufferingAction.none": [
+    {
+      "type": 0,
+      "value": "keine Pufferaktion"
+    }
+  ],
+  "web.admin.common.deviceConnections.bufferingAction.restored": [
+    {
+      "type": 0,
+      "value": "Qualität wiederhergestellt"
+    }
+  ],
+  "web.admin.common.deviceConnections.bufferingAction.timedOut": [
+    {
+      "type": 0,
+      "value": "Hinweis nicht beantwortet"
+    }
+  ],
+  "web.admin.common.deviceConnections.bufferingSeconds": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Sekunde gepuffert"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Sekunden gepuffert"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.deviceConnections.clearLimit": [
+    {
+      "type": 0,
+      "value": "Limit entfernen"
+    }
+  ],
+  "web.admin.common.deviceConnections.direct": [
+    {
+      "type": 0,
+      "value": "Direkt"
+    }
+  ],
+  "web.admin.common.deviceConnections.latestPlayback": [
+    {
+      "type": 0,
+      "value": "Letzte Wiedergabe: "
+    },
+    {
+      "type": 1,
+      "value": "summary"
+    }
+  ],
+  "web.admin.common.deviceConnections.learnedLimit": [
+    {
+      "type": 0,
+      "value": "Nach Pufferung auf "
+    },
+    {
+      "type": 1,
+      "value": "rate"
+    },
+    {
+      "type": 0,
+      "value": " begrenzt · bis "
+    },
+    {
+      "type": 1,
+      "value": "until"
+    }
+  ],
+  "web.admin.common.deviceConnections.local": [
+    {
+      "type": 0,
+      "value": "Lokales Netzwerk"
+    }
+  ],
+  "web.admin.common.deviceConnections.playbackSample": [
+    {
+      "type": 0,
+      "value": "Schneller als "
+    },
+    {
+      "type": 1,
+      "value": "rate"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 1,
+      "value": "seen"
+    },
+    {
+      "type": 0,
+      "value": " während der Wiedergabe beobachtet"
+    }
+  ],
+  "web.admin.common.deviceConnections.probe": [
+    {
+      "type": 5,
+      "value": "lower_bound",
+      "options": {
+        "yes": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Schneller als "
+            },
+            {
+              "type": 1,
+              "value": "rate"
+            },
+            {
+              "type": 0,
+              "value": " über "
+            },
+            {
+              "type": 1,
+              "value": "transport"
+            },
+            {
+              "type": 0,
+              "value": " · "
+            },
+            {
+              "type": 1,
+              "value": "measured"
+            },
+            {
+              "type": 0,
+              "value": " gemessen"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "rate"
+            },
+            {
+              "type": 0,
+              "value": " über "
+            },
+            {
+              "type": 1,
+              "value": "transport"
+            },
+            {
+              "type": 0,
+              "value": " · "
+            },
+            {
+              "type": 1,
+              "value": "measured"
+            },
+            {
+              "type": 0,
+              "value": " gemessen"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "web.admin.common.deviceConnections.provider": [
+    {
+      "type": 0,
+      "value": "Netzwerkzugang: "
+    },
+    {
+      "type": 1,
+      "value": "provider"
+    }
+  ],
+  "web.admin.common.deviceConnections.remote": [
+    {
+      "type": 0,
+      "value": "Remoteverbindung"
+    }
+  ],
+  "web.admin.common.deviceConnections.stalls": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Unterbrechung"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Unterbrechungen"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.deviceConnections.title": [
+    {
+      "type": 0,
+      "value": "Verbindungen"
+    }
+  ],
+  "web.admin.common.deviceConnections.transport.cellular": [
+    {
+      "type": 0,
+      "value": "Mobilfunk"
+    }
+  ],
+  "web.admin.common.deviceConnections.transport.ethernet": [
+    {
+      "type": 0,
+      "value": "Ethernet"
+    }
+  ],
+  "web.admin.common.deviceConnections.transport.otherNetwork": [
+    {
+      "type": 0,
+      "value": "Anderes Netzwerk"
+    }
+  ],
+  "web.admin.common.deviceConnections.transport.wifi": [
+    {
+      "type": 0,
+      "value": "Wi-Fi"
+    }
+  ],
+  "web.admin.common.deviceOverrides.anomaly.extreme": [
+    {
+      "type": 0,
+      "value": "Weit vom Standardwert entfernt ("
+    },
+    {
+      "type": 1,
+      "value": "value"
+    },
+    {
+      "type": 0,
+      "value": " statt "
+    },
+    {
+      "type": 1,
+      "value": "default_value"
+    },
+    {
+      "type": 0,
+      "value": ") – vermutlich eine Notlösung, die nicht rückgängig gemacht wurde."
+    }
+  ],
+  "web.admin.common.deviceOverrides.anomaly.stale": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Das Gerät wurde seit "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Tag nicht gesehen – diese Überschreibung ist möglicherweise veraltet."
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Das Gerät wurde seit "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Tagen nicht gesehen – diese Überschreibung ist möglicherweise veraltet."
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.deviceOverrides.badge.conflict": [
+    {
+      "type": 0,
+      "value": "Konflikt"
+    }
+  ],
+  "web.admin.common.deviceOverrides.badge.default": [
+    {
+      "type": 0,
+      "value": "Standard"
+    }
+  ],
+  "web.admin.common.deviceOverrides.badge.extreme": [
+    {
+      "type": 0,
+      "value": "extrem"
+    }
+  ],
+  "web.admin.common.deviceOverrides.badge.profile": [
+    {
+      "type": 0,
+      "value": "Profil"
+    }
+  ],
+  "web.admin.common.deviceOverrides.badge.stale": [
+    {
+      "type": 0,
+      "value": "veraltet"
+    }
+  ],
+  "web.admin.common.deviceOverrides.changeToOverride": [
+    {
+      "type": 0,
+      "value": "ändern, um eine Überschreibung hinzuzufügen"
+    }
+  ],
+  "web.admin.common.deviceOverrides.conflict.dvFallbackWithoutHdr": [
+    {
+      "type": 0,
+      "value": "Konflikt mit deaktiviertem HDR – der Fallback gilt nur, wenn HDR eingeschaltet ist."
+    }
+  ],
+  "web.admin.common.deviceOverrides.conflict.hdrWithDvFallback": [
+    {
+      "type": 0,
+      "value": "Konflikt mit der Überschreibung für den Profil-7-HDR10-Fallback oben."
+    }
+  ],
+  "web.admin.common.deviceOverrides.conflict.skipCreditsWithoutAutoPlay": [
+    {
+      "type": 0,
+      "value": "Wird der Abspann übersprungen, während das automatische Abspielen der nächsten Folge deaktiviert ist, zeigt der Player einen leeren Bildschirm."
+    }
+  ],
+  "web.admin.common.deviceOverrides.edit.customize": [
+    {
+      "type": 0,
+      "value": "Anpassen"
+    }
+  ],
+  "web.admin.common.deviceOverrides.edit.json": [
+    {
+      "type": 0,
+      "value": "JSON bearbeiten"
+    }
+  ],
+  "web.admin.common.deviceOverrides.override.notSetTitle": [
+    {
+      "type": 0,
+      "value": "Auf diesem Gerät nicht überschrieben ("
+    },
+    {
+      "type": 1,
+      "value": "source"
+    },
+    {
+      "type": 0,
+      "value": ")"
+    }
+  ],
+  "web.admin.common.deviceOverrides.override.setLabel": [
+    {
+      "type": 0,
+      "value": "überschrieben"
+    }
+  ],
+  "web.admin.common.deviceOverrides.override.setTitle": [
+    {
+      "type": 0,
+      "value": "Auf diesem Gerät ist eine Überschreibung gesetzt"
+    }
+  ],
+  "web.admin.common.deviceOverrides.reset": [
+    {
+      "type": 0,
+      "value": "Zurücksetzen"
+    }
+  ],
+  "web.admin.common.deviceOverrides.source.appDefault": [
+    {
+      "type": 0,
+      "value": "App-Standard"
+    }
+  ],
+  "web.admin.common.deviceOverrides.source.orVaries": [
+    {
+      "type": 5,
+      "value": "scope",
+      "options": {
+        "app_family": {
+          "value": [
+            {
+              "type": 1,
+              "value": "source"
+            },
+            {
+              "type": 0,
+              "value": " oder eine App-Familien-Einstellung, sofern vorhanden"
+            }
+          ]
+        },
+        "device": {
+          "value": [
+            {
+              "type": 1,
+              "value": "source"
+            },
+            {
+              "type": 0,
+              "value": " oder eine Geräteeinstellung, sofern vorhanden"
+            }
+          ]
+        },
+        "library": {
+          "value": [
+            {
+              "type": 1,
+              "value": "source"
+            },
+            {
+              "type": 0,
+              "value": " oder eine Mediathek-Einstellung, sofern vorhanden"
+            }
+          ]
+        },
+        "series": {
+          "value": [
+            {
+              "type": 1,
+              "value": "source"
+            },
+            {
+              "type": 0,
+              "value": " oder eine Serien-Einstellung, sofern vorhanden"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "source"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "web.admin.common.deviceOverrides.source.profile": [
+    {
+      "type": 0,
+      "value": "aus dem Profil von "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    }
+  ],
+  "web.admin.common.deviceOverrides.summary.inherited": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " geerbt"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " geerbt"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.deviceOverrides.summary.overrides": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 8,
+              "value": "b",
+              "children": [
+                {
+                  "type": 1,
+                  "value": "count_text"
+                }
+              ]
+            },
+            {
+              "type": 0,
+              "value": " Überschreibung"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 8,
+              "value": "b",
+              "children": [
+                {
+                  "type": 1,
+                  "value": "count_text"
+                }
+              ]
+            },
+            {
+              "type": 0,
+              "value": " Überschreibungen"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.deviceOverrides.summary.resetAll": [
+    {
+      "type": 0,
+      "value": "Alle Überschreibungen zurücksetzen"
+    }
+  ],
+  "web.admin.common.deviceOverrides.summary.suspect": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " verdächtig"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " verdächtig"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.deviceOverrides.summary.suspectTitle": [
+    {
+      "type": 0,
+      "value": "Mindestens eine Überschreibung in diesem Profil wirkt verdächtig – siehe die markierten Zeilen unten."
+    }
+  ],
+  "web.admin.common.deviceOverrides.tabs.label": [
+    {
+      "type": 0,
+      "value": "Profile auf diesem Gerät"
+    }
+  ],
+  "web.admin.common.deviceOverrides.tabs.unnamed": [
+    {
+      "type": 0,
+      "value": "Unbenannt"
+    }
+  ],
+  "web.admin.common.deviceOverrides.value.default": [
+    {
+      "type": 0,
+      "value": "Standard "
+    },
+    {
+      "type": 1,
+      "value": "value"
+    }
+  ],
+  "web.admin.common.diagnosticsSection.countError": [
+    {
+      "type": 0,
+      "value": "Fehler beim Laden der Anzahl"
+    }
+  ],
+  "web.admin.common.diagnosticsSection.countNotLoaded": [
+    {
+      "type": 0,
+      "value": "Anzahl nicht geladen"
+    }
+  ],
   "web.admin.common.downloadAccess.conversionOff": [
     {
       "type": 0,
@@ -3155,6 +4251,246 @@
     {
       "type": 0,
       "value": "läuft"
+    }
+  ],
+  "web.admin.common.trickplay.badge.awaitingSidecarCount": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " wartet auf Begleitdatei"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " warten auf Begleitdatei"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.trickplay.badge.detail": [
+    {
+      "type": 0,
+      "value": "Vorschaubilder: "
+    },
+    {
+      "type": 1,
+      "value": "details"
+    }
+  ],
+  "web.admin.common.trickplay.badge.failedCount": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " fehlgeschlagen"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " fehlgeschlagen"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.trickplay.badge.percent": [
+    {
+      "type": 0,
+      "value": "Vorschaubilder "
+    },
+    {
+      "type": 1,
+      "value": "percent"
+    },
+    {
+      "type": 0,
+      "value": " %"
+    }
+  ],
+  "web.admin.common.trickplay.badge.ready": [
+    {
+      "type": 0,
+      "value": "Vorschaubilder bereit"
+    }
+  ],
+  "web.admin.common.trickplay.badge.readyCount": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " bereit"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " bereit"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.trickplay.badge.runningCount": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " in Bearbeitung"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " in Bearbeitung"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.trickplay.badge.sidecarsOnly": [
+    {
+      "type": 0,
+      "value": "nur Begleitdateien"
+    }
+  ],
+  "web.admin.common.trickplay.badge.srDetail": [
+    {
+      "type": 0,
+      "value": ". "
+    },
+    {
+      "type": 1,
+      "value": "detail"
+    }
+  ],
+  "web.admin.common.trickplay.badge.waitingCount": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " wartend"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " wartend"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.users.deviceOverrideReset": [
+    {
+      "type": 0,
+      "value": "Geräteüberschreibung zurückgesetzt"
+    }
+  ],
+  "web.admin.common.users.deviceOverrideResetFailed": [
+    {
+      "type": 0,
+      "value": "Die Überschreibung konnte nicht zurückgesetzt werden"
+    }
+  ],
+  "web.admin.common.users.deviceOverrideSaveFailed": [
+    {
+      "type": 0,
+      "value": "Die Geräteüberschreibung konnte nicht gespeichert werden"
+    }
+  ],
+  "web.admin.common.users.deviceOverrideUpdated": [
+    {
+      "type": 0,
+      "value": "Geräteüberschreibung aktualisiert"
     }
   ],
   "web.admin.dashboard.chart.columnReading": [
@@ -4385,6 +5721,610 @@
     {
       "type": 0,
       "value": "Benutzer"
+    }
+  ],
+  "web.admin.devices.anomaly.detailJoin": [
+    {
+      "type": 1,
+      "value": "first"
+    },
+    {
+      "type": 0,
+      "value": " "
+    },
+    {
+      "type": 1,
+      "value": "second"
+    }
+  ],
+  "web.admin.devices.anomaly.detailMedian": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Hat "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Überschreibung – "
+            },
+            {
+              "type": 1,
+              "value": "ratio"
+            },
+            {
+              "type": 0,
+              "value": "× der "
+            },
+            {
+              "type": 1,
+              "value": "platform"
+            },
+            {
+              "type": 0,
+              "value": "-Median von "
+            },
+            {
+              "type": 1,
+              "value": "median"
+            },
+            {
+              "type": 0,
+              "value": "."
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Hat "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Überschreibungen – "
+            },
+            {
+              "type": 1,
+              "value": "ratio"
+            },
+            {
+              "type": 0,
+              "value": "× der "
+            },
+            {
+              "type": 1,
+              "value": "platform"
+            },
+            {
+              "type": 0,
+              "value": "-Median von "
+            },
+            {
+              "type": 1,
+              "value": "median"
+            },
+            {
+              "type": 0,
+              "value": "."
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.devices.anomaly.detailStale": [
+    {
+      "type": 6,
+      "value": "days",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Letzte Aktivität vor "
+            },
+            {
+              "type": 1,
+              "value": "days_text"
+            },
+            {
+              "type": 0,
+              "value": " Tag – die Überschreibungen spiegeln möglicherweise nicht mehr wider, wie das Gerät genutzt wird."
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Letzte Aktivität vor "
+            },
+            {
+              "type": 1,
+              "value": "days_text"
+            },
+            {
+              "type": 0,
+              "value": " Tagen – die Überschreibungen spiegeln möglicherweise nicht mehr wider, wie das Gerät genutzt wird."
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.devices.anomaly.detailTypical": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Hat "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Überschreibung – deutlich mehr als ein typisches "
+            },
+            {
+              "type": 1,
+              "value": "platform"
+            },
+            {
+              "type": 0,
+              "value": "-Gerät."
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Hat "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Überschreibungen – deutlich mehr als ein typisches "
+            },
+            {
+              "type": 1,
+              "value": "platform"
+            },
+            {
+              "type": 0,
+              "value": "-Gerät."
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.devices.anomaly.summaryCount": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Überschreibung"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Überschreibungen"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.devices.anomaly.summaryRatio": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Überschreibung · "
+            },
+            {
+              "type": 1,
+              "value": "ratio"
+            },
+            {
+              "type": 0,
+              "value": "× "
+            },
+            {
+              "type": 1,
+              "value": "platform"
+            },
+            {
+              "type": 0,
+              "value": "-Median"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Überschreibungen · "
+            },
+            {
+              "type": 1,
+              "value": "ratio"
+            },
+            {
+              "type": 0,
+              "value": "× "
+            },
+            {
+              "type": 1,
+              "value": "platform"
+            },
+            {
+              "type": 0,
+              "value": "-Median"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.devices.anomaly.summarySeparator": [
+    {
+      "type": 1,
+      "value": "first"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 1,
+      "value": "second"
+    }
+  ],
+  "web.admin.devices.anomaly.summaryStale": [
+    {
+      "type": 0,
+      "value": "inaktiv "
+    },
+    {
+      "type": 1,
+      "value": "days"
+    },
+    {
+      "type": 0,
+      "value": " Tg."
+    }
+  ],
+  "web.admin.devices.detail.anomalyBadge": [
+    {
+      "type": 0,
+      "value": "Anomalie"
+    }
+  ],
+  "web.admin.devices.detail.emptyBody": [
+    {
+      "type": 0,
+      "value": "Wähle ein Gerät aus der Liste, um seine profilbezogenen Überschreibungen zu prüfen, Einstellungen anzupassen oder einzelne Schlüssel zurückzusetzen."
+    }
+  ],
+  "web.admin.devices.detail.emptyTitle": [
+    {
+      "type": 0,
+      "value": "Gerät auswählen"
+    }
+  ],
+  "web.admin.devices.detail.loadErrorBody": [
+    {
+      "type": 0,
+      "value": "Lade die Seite neu, um es erneut zu versuchen."
+    }
+  ],
+  "web.admin.devices.detail.loadErrorTitle": [
+    {
+      "type": 0,
+      "value": "Die Einstellungen dieses Geräts konnten nicht geladen werden"
+    }
+  ],
+  "web.admin.devices.detail.noProfilesBody": [
+    {
+      "type": 0,
+      "value": "Das Gerät existiert, hat aber nicht genug Profilkontext, um Überschreibungen zu erstellen."
+    }
+  ],
+  "web.admin.devices.detail.noProfilesTitle": [
+    {
+      "type": 0,
+      "value": "Keine Profile registriert"
+    }
+  ],
+  "web.admin.devices.detail.notFoundBody": [
+    {
+      "type": 0,
+      "value": "Das Gerät wurde möglicherweise entfernt, oder seine Überschreibungen wurden geleert."
+    }
+  ],
+  "web.admin.devices.detail.notFoundTitle": [
+    {
+      "type": 0,
+      "value": "Gerät nicht gefunden"
+    }
+  ],
+  "web.admin.devices.detail.openUser": [
+    {
+      "type": 0,
+      "value": "Benutzer öffnen"
+    }
+  ],
+  "web.admin.devices.detail.updated": [
+    {
+      "type": 0,
+      "value": "aktualisiert "
+    },
+    {
+      "type": 1,
+      "value": "time"
+    }
+  ],
+  "web.admin.devices.empty.clearFilters": [
+    {
+      "type": 0,
+      "value": "Filter zurücksetzen"
+    }
+  ],
+  "web.admin.devices.empty.noDevicesBody": [
+    {
+      "type": 0,
+      "value": "Geräte erscheinen hier, sobald sich ein Client mit einer stabilen Geräte-ID verbindet."
+    }
+  ],
+  "web.admin.devices.empty.noDevicesTitle": [
+    {
+      "type": 0,
+      "value": "Noch keine Geräte gesehen"
+    }
+  ],
+  "web.admin.devices.empty.noMatchBody": [
+    {
+      "type": 0,
+      "value": "Versuche einen anderen Suchbegriff oder setze einige Filter zurück."
+    }
+  ],
+  "web.admin.devices.empty.noMatchTitle": [
+    {
+      "type": 0,
+      "value": "Keine Geräte entsprechen deinen Filtern"
+    }
+  ],
+  "web.admin.devices.filters.anomalies": [
+    {
+      "type": 0,
+      "value": "Anomalien"
+    }
+  ],
+  "web.admin.devices.filters.clear": [
+    {
+      "type": 0,
+      "value": "zurücksetzen"
+    }
+  ],
+  "web.admin.devices.filters.dormant": [
+    {
+      "type": 0,
+      "value": "Inaktiv 30 Tg."
+    }
+  ],
+  "web.admin.devices.filters.hdr": [
+    {
+      "type": 0,
+      "value": "HDR-fähig"
+    }
+  ],
+  "web.admin.devices.filters.heavyCustomizers": [
+    {
+      "type": 0,
+      "value": "Viele Anpassungen"
+    }
+  ],
+  "web.admin.devices.filters.lastSeen": [
+    {
+      "type": 0,
+      "value": "Zuletzt gesehen"
+    }
+  ],
+  "web.admin.devices.filters.overrideCount": [
+    {
+      "type": 0,
+      "value": "Anzahl Überschreibungen"
+    }
+  ],
+  "web.admin.devices.filters.overrideNone": [
+    {
+      "type": 0,
+      "value": "keine"
+    }
+  ],
+  "web.admin.devices.filters.platform": [
+    {
+      "type": 0,
+      "value": "Plattform"
+    }
+  ],
+  "web.admin.devices.filters.recency24h": [
+    {
+      "type": 0,
+      "value": "<24 Std."
+    }
+  ],
+  "web.admin.devices.filters.recency30d": [
+    {
+      "type": 0,
+      "value": "<30 Tg."
+    }
+  ],
+  "web.admin.devices.filters.recency7d": [
+    {
+      "type": 0,
+      "value": "<7 Tg."
+    }
+  ],
+  "web.admin.devices.filters.recencyOlder": [
+    {
+      "type": 0,
+      "value": ">30 Tg."
+    }
+  ],
+  "web.admin.devices.filters.recent": [
+    {
+      "type": 0,
+      "value": "Aktualisiert < 7 Tg."
+    }
+  ],
+  "web.admin.devices.filters.savedViews": [
+    {
+      "type": 0,
+      "value": "Gespeicherte Ansichten"
+    }
+  ],
+  "web.admin.devices.group.last24h": [
+    {
+      "type": 0,
+      "value": "Letzte 24 Stunden"
+    }
+  ],
+  "web.admin.devices.group.meta": [
+    {
+      "type": 1,
+      "value": "devices"
+    },
+    {
+      "type": 0,
+      "value": " G · "
+    },
+    {
+      "type": 1,
+      "value": "profiles"
+    },
+    {
+      "type": 0,
+      "value": " P · "
+    },
+    {
+      "type": 1,
+      "value": "overrides"
+    },
+    {
+      "type": 0,
+      "value": " S"
+    }
+  ],
+  "web.admin.devices.group.older": [
+    {
+      "type": 0,
+      "value": "Älter als 30 Tage"
+    }
+  ],
+  "web.admin.devices.group.open": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " öffnen"
+    }
+  ],
+  "web.admin.devices.group.thisMonth": [
+    {
+      "type": 0,
+      "value": "Diesen Monat"
+    }
+  ],
+  "web.admin.devices.group.thisWeek": [
+    {
+      "type": 0,
+      "value": "Diese Woche"
+    }
+  ],
+  "web.admin.devices.group.userFallback": [
+    {
+      "type": 0,
+      "value": "Benutzer "
+    },
+    {
+      "type": 1,
+      "value": "id"
+    }
+  ],
+  "web.admin.devices.groupBy.activity": [
+    {
+      "type": 0,
+      "value": "Aktivität"
+    }
+  ],
+  "web.admin.devices.groupBy.label": [
+    {
+      "type": 0,
+      "value": "gruppieren nach"
     }
   ],
   "web.admin.devices.groupBy.platform": [
@@ -10682,6 +12622,12 @@
     {
       "type": 0,
       "value": "Unvollständige Anfrageseite. Lade neu, um es erneut zu versuchen."
+    }
+  ],
+  "web.admin.errors.settingsPageInvalid": [
+    {
+      "type": 0,
+      "value": "Ungültige Einstellungsseite. Lade die Einstellungen neu."
     }
   ],
   "web.admin.history.column.client": [
@@ -25469,6 +27415,12 @@
     {
       "type": 0,
       "value": "Andere"
+    }
+  ],
+  "web.common.devicePlatform.unknown": [
+    {
+      "type": 0,
+      "value": "Unbekannte Plattform"
     }
   ],
   "web.common.format.bitrate.kbps": [

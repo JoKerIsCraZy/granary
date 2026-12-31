@@ -2166,6 +2166,11 @@ commands on Activity, decide requests, handle issues and manage accounts, invita
   - The timeline names who can see each message and shows its relay status. Reply on a card selects just that
     reporter. The editor can also address everyone. Resolve and Dismiss ask for an optional note to reporters.
     Closed issues offer Reopen. Delete asks first. If the issue changed meanwhile, the detail reloads for review.
+- **Devices** follows Silo’s `pages/AdminDevices.tsx`. A fleet summary, override density and grouping controls
+  sit above saved views and filters, the device groups and a detail panel. On narrow windows the panels stack.
+  Ctrl+F focuses search. Ctrl+K opens the available admin destinations. The profile tabs show which settings
+  override the profile and which they inherit. A preview accompanies the subtitle appearance and brightness
+  editors. Resetting one key and resetting a profile both require confirmation.
 - **Users** (`AdminUsersView` on `AdminUsersViewModel`, the web's `pages/AdminUsers.tsx`): "Users", its line, and on
   the right the web's badge "Public signups on →" (emerald outline) or "Public signups off →" (secondary), shown once the
   settings are read, Access Groups (outline, small) and + Add User (small). The badge and Access Groups open those pages

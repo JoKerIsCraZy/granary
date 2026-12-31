@@ -1348,6 +1348,11 @@ SiloHttp ─▶ ClientIdentityHandler ─▶ AuthenticationHandler ─▶ Socket
   profile and server are fixed on entry. Each filter change cancels the last read and resets the cursor trail. The
   queue can still load without counts or user names. A decision targets a row from the current page and disables
   competing changes until the page is read again. A lost response triggers a read without replaying the POST.
+- Admin → Devices binds each request to an `AdminActor`. `AdminDevicesViewModel` keeps the account summary
+  until a filter needs the whole list. `DeviceFleet` uses the platform median and the age of each customization
+  to find outliers. Device IDs are unique only within the owning account. `DeviceSettingDefinition` projects
+  Silo’s revision 39 device-scoped settings and value types. Canonical values supersede the legacy array on
+  device details. Successful writes immediately replace the edited value, including partial resets.
 - Admin → Users and its Invitations tab act as the account and profile they were opened as (`AdminActor`, taken by
   `AdminActors.Of` when the list, an account's page or the tab opens; their dialogs and the sessions panel are handed the
   page's), as the web captures its admin authority. Every call of `AdminUsersApi` and `AdminInvitationsApi`, and the

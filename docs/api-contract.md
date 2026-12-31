@@ -1515,6 +1515,13 @@ web's Dashboard, Activity and Insights. It sends Activity's commands, reads what
   "buckets": [{ "hour", "direct", "remux", "transcode" }] }`, only the buckets that saw a start; past two days the server
   groups by day. `GET /api/v2/admin/stats/top-activity?days=` → `{ "titles": [{ "media_item_id", "title", "plays",
   "total_seconds" }], "profiles": [{ "profile_id", "profile_name", "user_id", "username", "plays", "total_seconds" }] }`.
+- Devices reads `/api/v2/admin/devices/accounts?limit=100&summary=true` on entry. Further cursors omit the
+  summary. Open a group with `/api/v2/admin/users/{id}/devices`. Search, facets and other groupings read
+  `/api/v2/admin/devices?limit=200` to completion. A detail is keyed by `/api/v2/admin/devices/{user_id}/{device_id}`.
+  DELETE its `connections/{connection_id}/learned-limit` to reset only the learned cap.
+- Device overrides come from GET `/api/v2/admin/users/{id}/settings/values`. Compare the manifest revision from
+  `/api/v2/settings/contract/capabilities` with the key’s first revision. PUT a typed JSON value or DELETE at
+  `settings/values/{key}?scope=profile_device&profile_id=…&device_id=…`. Each write is a single attempt.
 - `GET /api/v2/admin/users?limit=200` → `{ "items": [{ "id", "username", "email", "role", "enabled", "is_owner",
   "created_at", "last_active_at" }], "page" }`. `GET /api/v2/libraries` answers an administrator with each library's
   `enabled`, `paths` and scan state.

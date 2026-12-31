@@ -16,6 +16,8 @@ release's section is what its update says it changes (docs/release.md).
   a report to the dashboard. Library coverage uses a 0–100% scale. Problem reports follow the selected time zone.
 - **Auto read-ahead** in Settings → Playback → This PC sizes the buffer for the stream and your connection.
   The default is still 384 MB. Your mpv.conf takes precedence.
+- **Admin → Devices** groups the server’s devices by user, platform or last update. Inspect connection limits
+  and overrides, compare settings with profile defaults and change or reset them for one device.
 - **Playback Info** explains why your server is transcoding when the plan gives a clear reason. Choose Copy to preview
   a technical summary without titles, addresses, file paths or personal identifiers, then Copy to put it on the clipboard.
 - **Admin → Diagnostics** lists client reports, including reports retained while uploads are disabled. Filter the
