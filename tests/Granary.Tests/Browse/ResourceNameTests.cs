@@ -13,6 +13,14 @@ public sealed partial class ResourceNameTests
     private const string App = "src/Granary.App/";
     private static readonly XName Key = XName.Get("Key", "http://schemas.microsoft.com/winfx/2006/xaml");
 
+    // What the app takes from WinUI itself. Any other name nobody defines is one of the app's that is gone.
+    private static readonly HashSet<string> WinUI =
+    [
+        "AccentButtonStyle", "BodyStrongTextBlockStyle", "CaptionTextBlockStyle", "DefaultAutoSuggestBoxStyle", "DefaultButtonStyle",
+        "DefaultContentDialogStyle", "DefaultGridViewItemStyle", "DefaultListViewItemStyle", "DefaultPasswordBoxStyle",
+        "DefaultTextBoxStyle", "DefaultToggleSwitchStyle", "SystemFillColorCriticalBrush", "TitleLargeTextBlockStyle", "TitleTextBlockStyle",
+    ];
+
     [Fact]
     public void EveryResourceMarkupNames_IsInReachOfItsFile()
     {
@@ -32,9 +40,19 @@ public sealed partial class ResourceNameTests
     [Fact]
     public void AStyleOnlyAnotherPageMerges_IsFoundMissing()
     {
-        var files = new Dictionaries(Sample("""<TextBlock Style="{StaticResource PageTitle}" Foreground="{StaticResource Accent}" Margin="{ThemeResource Gap}" />"""));
+        var files = new Dictionaries(Sample("""<TextBlock Style="{StaticResource PageTitle}" Foreground="{StaticResource Accent}" FontSize="{ThemeResource Gone}" />"""));
 
-        Assert.Equal(["src/Granary.App/Views/B.xaml: PageTitle"], files.MissingInMarkup());
+        Assert.Equal(["src/Granary.App/Views/B.xaml: Gone", "src/Granary.App/Views/B.xaml: PageTitle"], files.MissingInMarkup());
+    }
+
+    [Fact]
+    public void AStyleADictionaryBuildsOn_IsFoundMissing()
+    {
+        var markup = Sample("""<Button Style="{StaticResource DefaultButtonStyle}" />""");
+        markup["src/Granary.App/Themes/Look.xaml"] = markup["src/Granary.App/Themes/Look.xaml"]
+            .Replace("</ResourceDictionary>", """<Style x:Key="Big" BasedOn="{StaticResource PageTitle}" /></ResourceDictionary>""", StringComparison.Ordinal);
+
+        Assert.Equal(["src/Granary.App/Themes/Look.xaml: PageTitle"], new Dictionaries(markup).MissingInMarkup());
     }
 
     [Fact]
@@ -47,7 +65,7 @@ public sealed partial class ResourceNameTests
                 private static Brush Paint(string key) => (Brush)Application.Current.Resources[key];
                 private Style Own => (Style)Resources["PageTitle"];
                 """,
-            ["src/Granary.App/Views/A.Rows.cs"] = """Paint(on ? "Accent" : "PageTitle"); Paint("NotOurs");""",
+            ["src/Granary.App/Views/A.Rows.cs"] = """Paint(state == "open" ? "Accent" : "PageTitle");""",
             ["src/Granary.App/Views/B.xaml.cs"] = """Application.Current.Resources["PageTitle"]; Paint("PageTitle");""",
         };
 
@@ -85,30 +103,27 @@ public sealed partial class ResourceNameTests
     private static partial Regex Helper();
 
     // A whole name; "SiloFont" + weight is put together as the page runs and not checked.
-    [GeneratedRegex("\"([A-Za-z]\\w*)\"(?!\\s*\\+)")]
+    [GeneratedRegex("\"([A-Z]\\w*)\"(?!\\s*\\+)")]
     private static partial Regex Quoted();
 
-    // The app's markup by path. A name none of its files defines is WinUI's own and left alone.
+    // The app's markup by path.
     private sealed class Dictionaries
     {
         private readonly Dictionary<string, (HashSet<string> Names, string[] Merges, string[] Uses)> _files;
         private readonly HashSet<string> _app;
-        private readonly HashSet<string> _all;
 
         public Dictionaries(IReadOnlyDictionary<string, string> markup)
         {
             _files = markup.ToDictionary(file => file.Key, file => Read(XDocument.Parse(file.Value)));
-            _app = Reach(App + "App.xaml");
-            _all = [.. _files.Values.SelectMany(file => file.Names)];
+            _app = [.. Reach(App + "App.xaml"), .. WinUI];
         }
 
         public List<string> MissingInMarkup() =>
         [
             .. from file in _files
-               where !file.Key.StartsWith(App + "Themes/", StringComparison.Ordinal)
                let reach = Reach(file.Key)
                from name in file.Value.Uses.Distinct()
-               where IsOurs(name) && !reach.Contains(name) && !_app.Contains(name)
+               where !reach.Contains(name) && !_app.Contains(name)
                orderby file.Key, name
                select $"{file.Key}: {name}",
         ];
@@ -119,7 +134,7 @@ public sealed partial class ResourceNameTests
                let helpers = type.SelectMany(file => Helper().Matches(file.Value)).Select(match => match.Groups[1].Value).Distinct().ToArray()
                from file in type
                from name in Asked(file.Value, helpers).Distinct()
-               where IsOurs(name) && !_app.Contains(name)
+               where !_app.Contains(name)
                orderby file.Key, name
                select $"{file.Key}: {name}",
         ];
@@ -129,9 +144,6 @@ public sealed partial class ResourceNameTests
             var calls = AppLookup().Matches(code).Concat(helpers.SelectMany(helper => Regex.Matches(code, $@"\b{helper}\(([^()]*)\)")));
             return calls.SelectMany(call => Quoted().Matches(call.Groups[1].Value)).Select(match => match.Groups[1].Value);
         }
-
-        // One only a pull request removed is defined nowhere any more; the app's own prefix still gives it away.
-        private bool IsOurs(string name) => _all.Contains(name) || name.StartsWith("Silo", StringComparison.Ordinal) || name.StartsWith("Admin", StringComparison.Ordinal);
 
         private HashSet<string> Reach(string path)
         {
