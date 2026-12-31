@@ -21,6 +21,9 @@ public sealed partial class MediaCardView
     // Windows' text size, which the status follows itself, to a limit.
     private static double TextScale => TextSettings.TextScaleFactor;
 
+    // Raised off the UI thread while the card is on screen.
+    private void OnTextScaleChanged(UISettings sender, object args) => DispatcherQueue.TryEnqueue(PlaceBadges);
+
     private enum WatchStatus
     {
         None,
