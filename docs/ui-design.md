@@ -953,7 +953,8 @@ View models build `MediaCard`s with the texts already worded; the controls only 
     1:02:33" for a movie or episode in the web's words: the saved point, which is also where playback starts unless
     Settings → Playback → This PC → Rewind on resume sets a lead-in), Play from Beginning (a round button),
     "Mark Watched", "Info", the heart, the stars and ⋮ (Watchlist, Add to Collection, Download and Delete download, then
-    Start a Watch Party below a line, then Report an issue below another). Pills 50 high with 17 px labels, round buttons 50, 14 apart. An episode has ⋮ with
+    Start a Watch Party below a line, then Report an issue below another). Pills 50 high with 17 px labels, round buttons 50, 12 apart; what
+    has no room goes on a second line, as the web's `flex-wrap`. An episode has ⋮ with
     Download and Start a Watch Party, a season with Download season and Start a Watch Party, a series with Watchlist, Add
     to Collection, Download series and Start a Watch Party; ⋮ shows while any of its items does. Under a single file's
     buttons "Available version: 1080P · H264 · EAC3 · 6.6 GB" in 14 at 45 % white: a line of Granary's own (the web has

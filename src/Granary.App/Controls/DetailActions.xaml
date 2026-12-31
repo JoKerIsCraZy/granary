@@ -46,8 +46,6 @@
                         <AdaptiveTrigger MinWindowWidth="0" />
                     </VisualState.StateTriggers>
                     <VisualState.Setters>
-                        <Setter Target="Buttons.Spacing" Value="12" />
-                        <Setter Target="Buttons.Margin" Value="0,6,0,0" />
                         <Setter Target="PlayButton.MinHeight" Value="44" />
                         <Setter Target="PlayButton.Padding" Value="14,5,20,5" />
                         <Setter Target="PlayButton.FontSize" Value="15" />
@@ -76,7 +74,8 @@
             </VisualStateGroup>
         </VisualStateManager.VisualStateGroups>
 
-        <StackPanel x:Name="Buttons" Margin="0,6,0,0" Orientation="Horizontal" Spacing="14">
+        <!-- What has no room beside the others goes on a second line, as the web's flex-wrap. -->
+        <controls:WrapPanel Margin="0,6,0,0" HorizontalSpacing="12" VerticalSpacing="12">
             <Button x:Name="PlayButton" Style="{StaticResource HeroPrimaryButtonStyle}" Command="{x:Bind ViewModel.PlayCommand, Mode=OneWay}"
                     AutomationProperties.Name="{x:Bind ViewModel.PlayButtonText, Mode=OneWay}">
                 <StackPanel Orientation="Horizontal" Spacing="12">
@@ -181,6 +180,6 @@
                     </MenuFlyout>
                 </Button.Flyout>
             </Button>
-        </StackPanel>
+        </controls:WrapPanel>
     </Grid>
 </UserControl>
