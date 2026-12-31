@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The profile's HomeRowsPage and HomePreferencesCard. SettingsPage owns the only vertical scroller. -->
+<UserControl
+    x:Class="Granary.App.Views.Settings.HomeScreenSettingsView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:t="using:Granary.Core.Texts"
+    xmlns:controls="using:Granary.App.Controls"
+    Loaded="OnLoaded" Unloaded="OnUnloaded">
+    <UserControl.Resources>
+        <ResourceDictionary Source="ms-appx:///Themes/AdminForms.xaml" />
+    </UserControl.Resources>
+    <StackPanel Spacing="16" SizeChanged="OnWidth">
+        <Grid RowSpacing="12" ColumnSpacing="16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <StackPanel x:Name="Heading" Spacing="6">
+                <TextBlock Style="{StaticResource SiloSettingsPageTitleStyle}" Text="{x:Bind t:AppText.Get('web.settings.homeScreen.title')}"
+                           AutomationProperties.HeadingLevel="Level1" />
+                <TextBlock Style="{StaticResource SiloSettingsMutedTextStyle}" FontSize="14" TextWrapping="Wrap"
+                           Text="{x:Bind t:AppText.Get('web.settings.homeScreen.subtitle')}" />
+            </StackPanel>
+            <StackPanel x:Name="Actions" Orientation="Horizontal" Grid.Column="1" Spacing="8" VerticalAlignment="Center">
+                <Button x:Name="More" Style="{StaticResource AdminOutlineButtonStyle}" IsEnabled="{x:Bind ViewModel.Ready, Mode=OneWay}"
+                        AutomationProperties.Name="{x:Bind t:AppText.Get('web.home.rows.page.actionsRegion')}">
+                    <FontIcon Glyph="&#xE712;" FontSize="14" />
+                </Button>
+                <Button x:Name="Add" Style="{StaticResource AdminPrimaryButtonStyle}" Click="OnAdd" IsEnabled="False"
+                        AutomationProperties.Name="{x:Bind t:AppText.Get('web.home.rows.page.addRow')}">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <FontIcon Glyph="&#xE710;" FontSize="14" />
+                        <TextBlock Text="{x:Bind t:AppText.Get('web.home.rows.page.addRow')}" />
+                    </StackPanel>
+                </Button>
+            </StackPanel>
+        </Grid>
+        <ProgressBar IsIndeterminate="{x:Bind ViewModel.Busy, Mode=OneWay}" Height="2" />
+        <InfoBar IsOpen="{x:Bind ViewModel.HasMessage, Mode=OneWay}" IsClosable="False"
+                 Severity="{x:Bind Severity(ViewModel.IsError), Mode=OneWay}" Message="{x:Bind ViewModel.Message, Mode=OneWay}" />
+        <controls:WrapPanel x:Name="Pages" HorizontalSpacing="6" VerticalSpacing="7"
+                            AutomationProperties.Name="{x:Bind t:AppText.Get('web.home.rows.page.pageSwitcher')}" />
+        <TextBlock x:Name="Note" TextWrapping="Wrap" Style="{StaticResource SiloSettingsMutedTextStyle}" Visibility="Collapsed" />
+        <controls:WrapPanel x:Name="Bulk" HorizontalSpacing="8" VerticalSpacing="6" Visibility="Collapsed" />
+        <Border x:Name="ListCard" Style="{StaticResource AdminFormCardStyle}" Padding="6" CornerRadius="26" Visibility="Collapsed">
+            <StackPanel x:Name="RowList" Spacing="2" />
+        </Border>
+        <Border x:Name="PreferencesCard" Style="{StaticResource AdminFormCardStyle}" Padding="22,0" CornerRadius="26" Visibility="Collapsed">
+            <StackPanel x:Name="Preferences" />
+        </Border>
+        <Button x:Name="Retry" Style="{StaticResource AdminOutlineButtonStyle}" Visibility="Collapsed" Click="OnRetry"
+                Content="{x:Bind t:AppText.Get('web.settings.homeScreen.reloadRows')}" />
+    </StackPanel>
+</UserControl>

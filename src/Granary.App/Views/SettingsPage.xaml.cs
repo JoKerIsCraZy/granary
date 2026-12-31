@@ -15,7 +15,7 @@ namespace Granary.App.Views;
 
 /// <summary>
 /// The settings (docs/ui-design.md, Settings): the profile's, the account's devices, and the app's own servers, downloads and
-/// About. The parameter names the page to open first (<c>playback</c>, <c>subtitles</c>, <c>interface</c>, <c>title-pages</c>,
+/// About. The parameter names the page to open first (<c>playback</c>, <c>subtitles</c>, <c>interface</c>, <c>home-screen</c>, <c>title-pages</c>,
 /// <c>accessibility</c>, <c>profiles</c>, <c>devices</c>, <c>servers</c>, <c>downloads</c>, <c>about</c>). The mpv.conf editor opens in Playback's
 /// place; leaving with unsaved edits in it asks first. The search at the top of the sidebar is in SettingsPage.Search.cs.
 /// </summary>
@@ -29,6 +29,7 @@ public sealed partial class SettingsPage : Page, IDockSpace, ILeaveGuard, IPadSe
         [PlaybackPage] = (nameof(PlaybackSettingsView), () => new PlaybackSettingsView()),
         ["subtitles"] = (nameof(LanguageSettingsView), () => new LanguageSettingsView()),
         ["interface"] = (nameof(InterfaceSettingsView), () => new InterfaceSettingsView()),
+        ["home-screen"] = (nameof(HomeScreenSettingsView), () => new HomeScreenSettingsView()),
         ["title-pages"] = (nameof(TitlePagesSettingsView), () => new TitlePagesSettingsView()),
         ["accessibility"] = (nameof(AccessibilitySettingsView), () => new AccessibilitySettingsView()),
         ["profiles"] = (nameof(ProfilesSettingsView), () => new ProfilesSettingsView()),
