@@ -43,6 +43,8 @@ public sealed partial class GuideViewModel : ObservableObject, IGuideGridHost, I
     private Task<string?>? _lastChannel;
     private string? _openingChannel;
     private (string ChannelId, DateTimeOffset At)? _target;
+    // The channel a program was asked for on, until a list opened at it.
+    private string? _asked;
 
     internal GuideViewModel(IOnNowHost host, IGuideSource source, GuideParts parts)
     {
@@ -143,8 +145,11 @@ public sealed partial class GuideViewModel : ObservableObject, IGuideGridHost, I
     internal void OpenAt(string channelId, DateTimeOffset at)
     {
         _target = (channelId, at);
-        _openingChannel = channelId;
+        _openingChannel = _asked = channelId;
+        // The one watched last may still be on its way: it is not where the guide opens any more.
+        _lastChannel = null;
         Drop(ref _listed);
+        Drop(ref _found);
         StopOpening();
         if (_isShown)
         {
@@ -372,8 +377,13 @@ public sealed partial class GuideViewModel : ObservableObject, IGuideGridHost, I
         }
         if (IsNarrowed)
         {
-            StopOpening();
             _listed?.SetActive(false);
+            if (_found is null && _asked is not null)
+            {
+                Open(_filter);
+                return;
+            }
+            StopOpening();
             bool isNew = _found is null;
             _found ??= NewSheet(_filter, null);
             _found.SetActive(true);
@@ -385,23 +395,30 @@ public sealed partial class GuideViewModel : ObservableObject, IGuideGridHost, I
         }
         else if (_listed is not null)
         {
+            StopOpening();
             _listed.SetActive(true);
             Present(_listed, _listed.FirstRow);
         }
         else
         {
-            Present(null);
-            if (_opening?.Filter != plain)
-            {
-                StopOpening();
-                var stop = CancellationTokenSource.CreateLinkedTokenSource(_closed.Token);
-                _opening = (plain, stop);
-                Opening = OpenAsync(plain, stop.Token);
-            }
+            Open(plain);
         }
     }
 
-    // The list opens at the channel watched last, or at its top where that is not in it.
+    private void Open(TvFilter filter)
+    {
+        Present(null);
+        if (_opening?.Filter != filter)
+        {
+            StopOpening();
+            var stop = CancellationTokenSource.CreateLinkedTokenSource(_closed.Token);
+            _opening = (filter, stop);
+            Opening = OpenAsync(filter, stop.Token);
+        }
+    }
+
+    // The list opens at the channel watched last, or at its top where that is not in it. What a search or a type finds opens at its
+    // top, unless a program was asked for there.
     private async Task OpenAsync(TvFilter filter, CancellationToken token)
     {
         int? row = null;
@@ -426,9 +443,18 @@ public sealed partial class GuideViewModel : ObservableObject, IGuideGridHost, I
             return;
         }
         _opening = null;
-        _listed = NewSheet(filter, row);
-        Present(_listed, row ?? 0, isCentered: row is not null);
-        _listed.Start();
+        _asked = null;
+        var sheet = NewSheet(filter, row);
+        if (IsNarrowed)
+        {
+            _found = sheet;
+        }
+        else
+        {
+            _listed = sheet;
+        }
+        Present(sheet, row ?? 0, isCentered: row is not null);
+        sheet.Start();
     }
 
     private GuideSheet NewSheet(TvFilter filter, int? row) => new(_source, filter, _frame, Grid.View, row, _parts.Time, _parts.Dispatcher, _parts.Logger);
