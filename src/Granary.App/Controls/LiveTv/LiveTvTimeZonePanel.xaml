@@ -7,6 +7,11 @@
     xmlns:t="using:Granary.Core.Texts"
     IsTabStop="False">
 
+    <UserControl.Resources>
+        <!-- Not the dialog's own: its box for a zone would have WinUI's light line under it. -->
+        <ResourceDictionary Source="ms-appx:///Themes/SiloField.xaml" />
+    </UserControl.Resources>
+
     <StackPanel Spacing="16">
         <TextBlock Text="{x:Bind ViewModel.Description}" FontSize="14" LineHeight="20" TextWrapping="Wrap" Foreground="{StaticResource SiloMutedBrush}" />
         <TextBlock Text="{x:Bind ViewModel.Error, Mode=OneWay}" Visibility="{x:Bind ViewModel.HasError, Mode=OneWay}" FontSize="14" LineHeight="20" TextWrapping="Wrap"
