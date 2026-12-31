@@ -81,6 +81,7 @@ public sealed partial class AdminLibrariesView
         var path = row.Paths.Length == 1 ? row.Paths[0] : T("list.folderCount", ("count", row.Paths.Length));
         var editPaths = Action(path, () => EditAsync(row, "folders"), style: "AdminGhostButtonStyle");
         editPaths.Padding = new Thickness(0);
+        editPaths.MinHeight = 0;
         editPaths.Content = Label(path, 11, true);
         Remember(editPaths, row, "folders");
         editPaths.HorizontalContentAlignment = HorizontalAlignment.Left;
@@ -107,6 +108,7 @@ public sealed partial class AdminLibrariesView
         if (_wide)
         {
             controls.HorizontalAlignment = HorizontalAlignment.Right;
+            controls.VerticalAlignment = VerticalAlignment.Center;
             body.Children.Add(LibraryColumns(heading, status, date, controls));
         }
         else

@@ -72,7 +72,7 @@ public sealed partial class AdminLibrariesView
     private static Brush Green => Color(62, 201, 118);
     private static Brush Blue => Color(94, 157, 252);
     private static string CloseText => AppText.Get("web.ui.close");
-    private static string CancelText => AppText.Get("web.admin.requests.action.cancel");
+    private static string CancelText => AppText.Get("common.cancel");
 
     private static Border Badge(string value, Brush? color = null)
     {
