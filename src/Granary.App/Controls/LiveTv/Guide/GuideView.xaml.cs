@@ -59,6 +59,14 @@ public sealed partial class GuideView : UserControl
         Panel.Hint = AppText.Get("web.tv.guide.keyboardHint");
         Places.Child = NewPlaces();
         GotFocus += (_, e) => _isFocusInPanel = e.OriginalSource is DependencyObject element && IsIn(element, PanelFrame);
+        LosingFocus += (_, e) =>
+        {
+            // Out of the guide, to the page's search say. Not when the panel itself goes, which hands its focus on to anything.
+            if (_guide is { IsRoomy: true } && e.NewFocusedElement is { } next && !IsIn(next, this))
+            {
+                _isFocusInPanel = false;
+            }
+        };
     }
 
     /// <summary>The page the guide is on.</summary>

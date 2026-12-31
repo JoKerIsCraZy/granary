@@ -307,7 +307,6 @@ public sealed partial class GuideCellView : UserControl
             _info.Visibility = shows ? Visibility.Visible : Visibility.Collapsed;
             PlaceInfo();
         }
-        _body.Opacity = shows && Info == InfoPlace.Middle ? FadedText : 1;
     }
 
     private void PointAtInfo(PointerRoutedEventArgs e)
@@ -329,6 +328,7 @@ public sealed partial class GuideCellView : UserControl
         var place = Info;
         _info.HorizontalAlignment = place == InfoPlace.Middle ? HorizontalAlignment.Center : HorizontalAlignment.Right;
         _info.VerticalAlignment = place == InfoPlace.Corner ? VerticalAlignment.Bottom : VerticalAlignment.Center;
+        _body.Opacity = _isOver && place == InfoPlace.Middle ? FadedText : 1;
         _info.Margin = place == InfoPlace.Middle ? new Thickness(_shift, 0, _past, 0) : new Thickness(0, 0, _past + 4, place == InfoPlace.Corner ? 4 : 0);
     }
 }

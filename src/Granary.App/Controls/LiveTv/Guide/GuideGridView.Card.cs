@@ -23,7 +23,8 @@ public sealed partial class GuideGridView
     private Border? _cardFrame;
     private ProgramPanel? _cardDetails;
     private UIElement? _cardPage;
-    // Where the mouse is across the window: a cell can be wider than the screen.
+    // Where the mouse is across the window, and was when the card came: a cell can be wider than the screen.
+    private double _pointedX;
     private double _cardX;
 
     private void OnInfoPointed(object? sender, PointerRoutedEventArgs? e)
@@ -41,10 +42,7 @@ public sealed partial class GuideGridView
         {
             return;
         }
-        if (hover.Card is null)
-        {
-            _cardX = e.GetCurrentPoint(null).Position.X;
-        }
+        _pointedX = e.GetCurrentPoint(null).Position.X;
         hover.Over(cell.Selection);
     }
 
@@ -68,6 +66,7 @@ public sealed partial class GuideGridView
             HideCard();
             _card = NewCard(root);
         }
+        _cardX = _pointedX;
         _cardFrame!.Width = Math.Min(CardWidth, root.Size.Width - (2 * CardAir));
         _cardFrame.FlowDirection = Parent is FrameworkElement around ? around.FlowDirection : FlowDirection;
         _cardDetails!.Details = details;

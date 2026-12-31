@@ -664,7 +664,8 @@ View models build `MediaCard`s with the texts already worded; the controls only 
       cell with their number. Time without listings is hatched and says so. A program type picked in the filter dims the others.
     - A click picks a program: the panel at the right (348 px, `ProgramPanel`) shows its details, and below 1200 px a bar under the
       grid shows its name with Watch and Details, which open the sheet On Now has. A double click watches the channel. The mouse on
-      a cell's info mark opens a card (480 px) with the same details beside it, which stays while the mouse is on it.
+      a cell's info mark opens a card (480 px) with the same details beside it, which stays while the mouse is on it. Any
+      key or button of a controller puts it away, and it goes with its program.
     - A search keeps the channels it found, and lists what it found later in the schedule over the grid, at most twelve. A press
       goes to that program.
     - The wheel goes through the channels, with Shift or sideways through time; a drag goes both ways and glides on. The grid has no
