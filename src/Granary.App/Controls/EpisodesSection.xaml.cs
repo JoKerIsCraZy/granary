@@ -145,6 +145,9 @@ public sealed partial class EpisodesSection : UserControl
             case nameof(ItemPageViewModel.Range):
                 UpdateArrows();
                 break;
+            case nameof(ItemPageViewModel.SlideCount):
+                ShowPlaces();
+                break;
         }
     }
 
@@ -307,6 +310,18 @@ public sealed partial class EpisodesSection : UserControl
         {
             AutomationProperties.SetPositionInSet(card, page.FirstSlide + index + 1);
             AutomationProperties.SetSizeOfSet(card, page.SlideCount);
+        }
+    }
+
+    // The cards that stay as the season gets more or fewer: "5 of 25" by now.
+    private void ShowPlaces()
+    {
+        foreach (var card in Cards())
+        {
+            if (Items.GetElementIndex(card) is >= 0 and var index)
+            {
+                ShowPlace(card, index);
+            }
         }
     }
 

@@ -512,16 +512,17 @@ public sealed partial class ItemPageViewModel
         string? currentId = SeriesNavigation.RowOf(Rows, SelectedId ?? TargetId)?.ContentId;
         int current = IndexOf(entries, currentId);
         int lastRange = SeriesNavigation.LastRange(entries.Count);
-        var (item, count) = _shown;
+        var (item, last) = _shown;
         bool isAnother = !ReferenceEquals(item, Season);
-        repositions |= isAnother || (count != entries.Count && _browsed is null);
+        bool hasOthers = last.Count != entries.Count;
+        repositions |= isAnother || (hasOthers && _browsed is null && (last.Count == 0 || IndexOf(last, currentId) != current));
         int range = _browsed is { } browsed ? Math.Min(browsed.Range, lastRange)
             : repositions ? Math.Max(0, current) / SeriesNavigation.EpisodesPerRange
             : Math.Min(Range, lastRange);
         int start = range * SeriesNavigation.EpisodesPerRange;
         List<DetailEpisodeEntry> slides = [.. entries.Skip(start).Take(SeriesNavigation.EpisodesPerRange)];
         bool isAnotherRange = isAnother || range != Range;
-        _shown = (Season, entries.Count);
+        _shown = (Season, entries);
         Range = range;
         if (isAnotherRange)
         {
@@ -530,6 +531,10 @@ public sealed partial class ItemPageViewModel
         else
         {
             EpisodeSlides.Show(Slides, slides);
+        }
+        if (hasOthers)
+        {
+            OnPropertyChanged(nameof(SlideCount));
         }
         CurrentSlideId = currentId;
         HasRanges = lastRange > 0;
@@ -546,8 +551,8 @@ public sealed partial class ItemPageViewModel
         }
     }
 
-    // What the row showed last: a season's item and how many entries it had.
-    private (ItemDetailViewModel? Season, int Count) _shown;
+    // What the row showed last: a season's item and its entries.
+    private (ItemDetailViewModel? Season, IReadOnlyList<DetailEpisodeEntry> Entries) _shown = (null, []);
 
     // A card shown already comes into view, one card before it.
     private void Reveal(string rowId)
