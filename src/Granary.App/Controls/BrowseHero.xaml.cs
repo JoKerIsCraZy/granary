@@ -160,10 +160,10 @@ public sealed partial class BrowseHero : UserControl
     // that went would have left its room behind (BrowseHeroViewModel.HasTitle).
 
     /// <summary>
-    /// How far down a page of rows begins without a hero: the web's Home, For You and Requests lay out their own top, 24 px
-    /// (<c>pt-6</c>), rather than the 32 px of its other pages.
+    /// How far down a page of rows begins without a hero: 56 px, level with every other page's title, as the web's
+    /// (<c>lg:pt-14</c>).
     /// </summary>
-    public const double TopWithoutHero = 24;
+    public const double TopWithoutHero = 56;
 
     /// <summary>Where the rows' scroller begins under a hero of <paramref name="sizes"/>, while the page <paramref name="hasHero"/>.</summary>
     public static Thickness RowsViewMargin(bool hasHero, BrowseHeroSizes sizes) => new(0, hasHero ? sizes.CompactHeight : 0, 0, 0);
