@@ -18,7 +18,8 @@ public static class SettingsSwatches
     }
 
     // "#RRGGBB", or "#RRGGBBAA" for one that lets show through.
-    public static Brush FillWithAlpha(string hex) => CardBadgeViews.Brush(BadgeColor.FromHexWithAlpha(hex) ?? BadgeColor.Transparent);
+    public static Brush FillWithAlpha(string hex) =>
+        CardBadgeViews.Brush(BadgeColor.FromHexWithAlpha(hex) ?? BadgeColor.FromHex(hex) ?? BadgeColor.Transparent);
 
     // The chosen colour has a white ring, the others none.
     public static Brush Ring(bool isSelected) => new SolidColorBrush(isSelected ? Colors.White : Colors.Transparent);

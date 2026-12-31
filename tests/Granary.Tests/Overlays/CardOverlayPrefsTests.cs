@@ -156,6 +156,35 @@ public sealed class CardOverlayPrefsTests
     }
 
     [Fact]
+    public void AChangeOfTheStyle_LeavesTheFieldsItDoesNotName_AsTheyWereStored()
+    {
+        var prefs = CardOverlayPrefs.ParseText(Styled).WithStyle(style => style with { Size = null, Shape = OverlayShape.Pill, TextColor = "#FFFFFF" });
+
+        var style = Saved(prefs).GetProperty("style");
+        Assert.Equal(new OverlayStyle(Shape: OverlayShape.Pill, Shadow: false, TextColor: "#FFFFFF"), prefs.Style);
+        Assert.False(style.TryGetProperty("size", out _));
+        Assert.Equal("pill", style.GetProperty("shape").GetString());
+        Assert.Equal("#FFFFFF", style.GetProperty("textColor").GetString());
+        // No width Granary draws.
+        Assert.Equal(9, style.GetProperty("borderWidth").GetInt32());
+        var last = prefs.WithStyle(_ => OverlayStyle.None);
+        Assert.Null(last.Style);
+        Assert.Equal("""{"borderWidth":9}""", Compact(Saved(last).GetProperty("style")));
+        Assert.False(Saved(last.WithoutStyle()).TryGetProperty("style", out _));
+    }
+
+    [Fact]
+    public void AnImageForOneValue_LeavesTheOthersAsTheyWereStored()
+    {
+        var item = CardOverlayPrefs.ParseText(Styled).ItemOf("resolution");
+
+        var images = Saved(CardOverlayPrefs.Default.With("resolution", item.WithValueImage("1080p", "new.webp").WithValueImage("2160p", null)))
+            .GetProperty("items").GetProperty("resolution").GetProperty("valueImages");
+
+        Assert.Equal("""{"720p":"../secret","1080p":"new.webp"}""", Compact(images));
+    }
+
+    [Fact]
     public void AServerFromBeforeTheEdgesAndStyles_IsSentNoneOfThem()
     {
         var saved = Saved(CardOverlayPrefs.ParseText(Styled).ForServer(24, new HashSet<string>()));
@@ -177,6 +206,8 @@ public sealed class CardOverlayPrefsTests
         var prefs = CardOverlayPrefs.ParseText(Styled);
 
         Assert.True(CardOverlayPrefs.StoresStyles(Json(Styled)));
+        // A style newer than Granary came after these.
+        Assert.True(CardOverlayPrefs.StoresStyles(Json("""{ "version": 2, "preset": "neon", "order": [], "items": {} }""")));
         Assert.False(CardOverlayPrefs.StoresStyles(CardOverlayPrefs.Default.ForServer(24, new HashSet<string>()).ToJson()));
         Assert.Equal("band", Saved(prefs.ForServer(null, new HashSet<string>(), storedStyles: true)).GetProperty("preset").GetString());
         Assert.Equal("classic", Saved(prefs.ForServer(null, new HashSet<string>())).GetProperty("preset").GetString());
