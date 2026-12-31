@@ -113,6 +113,8 @@ public sealed record AdminPlaybackSession
 
     public string? ClientVersion { get; init; }
 
+    public string? ClientBuild { get; init; }
+
     /// <summary>The client with its build and channel, when that says more than <see cref="ClientLabel"/>.</summary>
     public string? ClientLabelFull { get; init; }
 
@@ -124,6 +126,9 @@ public sealed record AdminPlaybackSession
 
     /// <summary>local or remote.</summary>
     public string StreamLocation { get; init => field = value ?? ""; } = "";
+
+    /// <summary>direct while the media travels over Silo Direct; null or empty otherwise, and from an older server.</summary>
+    public string? MediaTransport { get; init; }
 
     public string? SourceContainer { get; init; }
 

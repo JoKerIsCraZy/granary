@@ -7,12 +7,29 @@ internal static partial class InsightPresentation
 {
     internal static InsightReport History(InsightHistory history, TimeZoneInfo zone) => new([],
     [
-        new("", [.. (history.Items ?? []).Select(s => new InsightRow(Join(s.SeriesTitle, s.MediaTitle),
-            [Join(s.Username, s.ProfileName), s.DevicePlatform ?? AdminText.None, AdminPlayMethod.Label(s.PlayMethod == "direct_play" ? "direct" : s.PlayMethod ?? ""),
-                Stamp(s.StartedAt, zone)]))], Headers: [AppText.Get("web.admin.history.column.media"), AppText.Get("web.admin.history.column.user"),
+        new("", [.. (history.Items ?? []).Select(s => HistoryRow(s, zone))], Headers: [AppText.Get("web.admin.history.column.media"), AppText.Get("web.admin.history.column.user"),
             AppText.Get("web.admin.history.column.client"), AppText.Get("web.admin.history.column.method"),
             AppText.Get("web.admin.history.detail.field.started")], Wide: true),
     ], Title: Text("action.history"));
+
+    private static InsightRow HistoryRow(InsightSession session, TimeZoneInfo zone)
+    {
+        // As the web's HistoryTableRow: the app over its platform and version, the method over the Silo Direct badge.
+        string client = First(session.ClientName) ?? AdminText.None;
+        string method = AdminPlayMethod.Label(session.PlayMethod == "direct_play" ? "direct" : session.PlayMethod ?? "");
+        return new(Join(session.SeriesTitle, session.MediaTitle),
+            [Join(session.Username, session.ProfileName), client, method, Stamp(session.StartedAt, zone)])
+        {
+            Stacked =
+            [
+                null,
+                Named(client, Join(session.DevicePlatform, AdminText.AppVersion(session.ClientVersion, session.ClientBuild))),
+                AdminText.IsSiloDirect(session.MediaTransport)
+                    ? Cell(method) with { Badge = AppText.Get("web.player.routeBadge.siloDirect") } : null,
+                null,
+            ],
+        };
+    }
 
     internal static InsightSection Recent(InsightJobHistory history, TimeZoneInfo zone)
     {

@@ -14,6 +14,10 @@ release's section is what its update says it changes (docs/release.md).
   viewers, devices, bandwidth and AI usage by time range, with details for individual viewers, titles and problem sessions.
   Switch between stream cards and a sortable table, inspect a chart, follow a title back to its viewers or pin
   a report to the dashboard. Library coverage uses a 0–100% scale. Problem reports follow the selected time zone.
+- **Admin → Insights → Downloads** lists the files your Silo server sent outside a playback session: who asked, with which
+  app, how much was sent and how fast. Playback speed finds apps that stream through the download feature.
+- **Silo Direct** has a badge wherever admins see a stream or its history, and a filter that shows only those streams.
+- App versions in the admin pages show the build too, such as “1.3.0 (31)”.
 - **Admin → Logs** shows application events and audit changes as they arrive. Follow a playback session into
   its FFmpeg logs or browse earlier results with the same filters.
 - **Auto read-ahead** in Settings → Playback → This PC sizes the buffer for the stream and your connection.

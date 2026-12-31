@@ -1420,6 +1420,7 @@ SiloHttp ─▶ ClientIdentityHandler ─▶ AuthenticationHandler ─▶ Socket
   administrator, available filters and current report. Changing tabs cancels ongoing reads. Each response is checked
   against the page's account and profile before it reaches the view. `InsightPresentation` turns typed API results
   into cards, ordered sections, chart series and rows. `AdminInsightsView` lays them out with native WinUI controls.
+  A cell of more than one line is an `InsightCell` in the row's `Stacked` (the playback history, the Downloads tab).
   The Problems tab has its own `AdminInsightsViewModel` for the three cursor trails, group filters and session dialog.
   Each history dialog owns its cursor. Closing the dialog or opening another detail cancels the previous read.
   Refreshing the subtitle queue cancels pending pages. A failed continuation leaves its cursor available for retry.

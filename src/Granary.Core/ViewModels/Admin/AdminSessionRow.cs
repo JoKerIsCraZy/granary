@@ -28,7 +28,7 @@ public sealed partial class AdminSessionRow : ObservableObject
         nameof(IsAudioConverted), nameof(Bitrate), nameof(HasBitrate), nameof(BitrateReference), nameof(HasBitrateReference),
         nameof(BitrateShare), nameof(HasBitrateShare), nameof(IsBitrateLimited), nameof(BitrateLimit), nameof(HasBitrateLimit),
         nameof(Route), nameof(Position), nameof(Progress), nameof(IsPaused), nameof(PauseLabel), nameof(CanControl), nameof(CannotControl),
-        nameof(Location), nameof(MediaType), nameof(Elapsed), nameof(ActiveText))]
+        nameof(Location), nameof(MediaType), nameof(Elapsed), nameof(ActiveText), nameof(IsSiloDirect))]
     public partial AdminPlaybackSession Session { get; private set; }
 
     [ObservableProperty]
@@ -94,6 +94,9 @@ public sealed partial class AdminSessionRow : ObservableObject
     public string Method => AdminPlayMethod.Of(Session);
 
     public string MethodLabel => AdminPlayMethod.Label(Method);
+
+    /// <summary>The Silo Direct badge shows beside the method.</summary>
+    public bool IsSiloDirect => AdminText.IsSiloDirect(Session.MediaTransport);
 
     public string Container => AdminSessionText.Container(Session);
 
@@ -195,7 +198,7 @@ public sealed partial class AdminSessionRow : ObservableObject
     public bool Matches(string query)
     {
         bool Has(string? value) => value?.Contains(query, StringComparison.OrdinalIgnoreCase) == true;
-        return Has(Session.Username) || Has(Session.MediaTitle) || Has(Session.SeriesName) || Has(Session.EpisodeName) || Has(ClientFull)
-            || Has(Session.ClientIp) || AdminSessionText.Route(Session).Any(node => Has($"{node.Label} {node.Name}"));
+        return Has(Session.Username) || Has(Session.MediaTitle) || Has(Session.SeriesName) || Has(Session.EpisodeName) || Has(Client)
+            || Has(ClientFull) || Has(Session.ClientIp) || AdminSessionText.Route(Session).Any(node => Has($"{node.Label} {node.Name}"));
     }
 }

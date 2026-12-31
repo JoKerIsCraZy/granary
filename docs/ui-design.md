@@ -2210,8 +2210,10 @@ commands on Activity, decide requests, handle issues and manage accounts, invita
   expander): an address, Lookup or Enter, the accounts seen there over 30 days (User, First Seen, Last Seen, Requests),
   Load more. PLAYBACK METHOD: one bar of the methods' shares and their legend, each a toggle that filters (the others
   dim); BY ROUTING NODE with more than one node. The filter box ("Filter by user, media, client, or node..."), Movies,
-  Series, Clear filters, "Showing 1 of 2 streams". A card a stream, newest first: poster, title, "S1E3 · Dark", the
-  account, profile, method tag and client; then the web's two conversion lines (12 px), the video's behind lucide's Film
+  Series, Silo Direct with its count (only while a stream uses it or the filter is on), Clear filters, "Showing 1 of 2
+  streams". A card a stream, newest first: poster, title, "S1E3 · Dark", the account, profile, method tag, the Silo Direct
+  badge (`SiloDirectBadge`: 10 px on a tint of the primary colour, its meaning in the tooltip; also in Insights' cards and
+  table and on the Dashboard's Now Playing) and client, "Silo for iOS 1.3.0 (31)"; then the web's two conversion lines (12 px), the video's behind lucide's Film
   and the audio's behind AudioLines: an untouched stream's source alone, muted ("HEVC 2160p", "TrueHD 7.1"), a converted
   one's "HEVC 2160p → H.264 1080p" in the text colour, and after a video transcode its encoder in a small outlined chip
   ("HW QSV", "SW"); a line too long for the column is cut with an ellipsis, the chip staying beside it. As on the web,
@@ -2253,6 +2255,15 @@ commands on Activity, decide requests, handle issues and manage accounts, invita
     titles and clients scoped to a profile or the whole household. A title links back to its viewers, the media
     page and the history of the movie or series. History labels each session by its start time. Closing a dialog
     discards pending results. A library row narrows the current report.
+  - Every app shows its build beside its version, "1.3.0 (31)", unless the build says the same: in the live streams, the
+    history, Problems (a line of its own under the client), app versions, Devices and Issues. The history dialog has a
+    Silo Direct button that reads only those sessions, and the badge under their method.
+  - Downloads (`DownloadsTab.tsx`) appears on supporting servers, after Bandwidth: every file the server sent outside a
+    playback session. All, Active or Playback speed (with a note that this is a hint, not proof) sit beside the
+    heading. The table has the start over how long it took or "Active", the file over its episode and kind of request,
+    the account over its address, the app over its version and user agent, what was sent over the number of requests,
+    and the speed as a multiple of the file's own with an amber "At playback speed" badge. Longer lines are cut and
+    show whole in a tooltip. Load more keeps the focus. Account and timezone apply, the library does not.
   - Devices shows client and codec compatibility, transcoding, resolution, app versions and track use. Bandwidth and
     AI use server-wide daily series with source, provider, model and feature breakdowns.
   - On servers with a versioned dashboard layout, Add to dashboard appends a supported report widget. The link
