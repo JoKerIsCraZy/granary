@@ -2884,6 +2884,31 @@ web.admin.shell.sidebar.build.loading
 web.admin.shell.sidebar.liveSessions
 web.admin.shell.sidebar.navigation
 
+# The AI subtitle jobs of Admin → Insights → Activity: src/Granary.App/Views/Admin/AdminInsightsView.xaml(.cs) and
+# src/Granary.Core/ViewModels/Admin/InsightPresentation.Live.cs.
+web.admin.subtitleJobs.auto
+web.admin.subtitleJobs.both
+web.admin.subtitleJobs.cancel
+web.admin.subtitleJobs.cancelError
+web.admin.subtitleJobs.completed
+web.admin.subtitleJobs.day
+web.admin.subtitleJobs.empty
+web.admin.subtitleJobs.failed
+web.admin.subtitleJobs.file
+web.admin.subtitleJobs.historyError
+web.admin.subtitleJobs.languages
+web.admin.subtitleJobs.loadError
+web.admin.subtitleJobs.month
+web.admin.subtitleJobs.more
+web.admin.subtitleJobs.period
+web.admin.subtitleJobs.recent
+web.admin.subtitleJobs.requester
+web.admin.subtitleJobs.title
+web.admin.subtitleJobs.transcribe
+web.admin.subtitleJobs.translate
+web.admin.subtitleJobs.unknownRequester
+web.admin.subtitleJobs.week
+
 web.admin.tasks.actions.runNow
 web.admin.tasks.category.library
 web.admin.tasks.category.metadata
