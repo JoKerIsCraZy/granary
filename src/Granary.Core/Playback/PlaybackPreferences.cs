@@ -99,8 +99,9 @@ public sealed class PlaybackPreferencesReader(SettingsApi settings, ILogger<Play
         "playback.next_up_prompt_seconds",
     ];
 
-    // Asked on its own: a server from before it refuses a batch with it, and the marker settings must not go with it.
-    internal static readonly string[] PreviewKeys = ["playback.auto_play_next_preview"];
+    // Whether the next episode is offered at all (settings contract 33), asked on its own: a server from before it refuses a
+    // batch with it, and the marker settings must not go with it.
+    internal static readonly string[] NextUpKeys = ["playback.next_up_enabled"];
 
     // The skip pill's line (settings contract 24), the same way: an older server leaves it off.
     internal static readonly string[] ProvenanceKeys = ["playback.show_marker_confidence", "playback.show_marker_source"];
@@ -139,7 +140,7 @@ public sealed class PlaybackPreferencesReader(SettingsApi settings, ILogger<Play
         var subtitles = ReadBatchAsync(server, SubtitleKeys, "Subtitle", orKept, cancellationToken);
         var brightness = ReadBatchAsync(server, BrightnessKeys, "Subtitle brightness", orKept, cancellationToken);
         var markers = ReadBatchAsync(server, MarkerKeys, "Marker", orKept, cancellationToken);
-        var preview = ReadBatchAsync(server, PreviewKeys, "Next episode preview", orKept, cancellationToken);
+        var nextUp = ReadBatchAsync(server, NextUpKeys, "Next Up", orKept, cancellationToken);
         var provenance = ReadBatchAsync(server, ProvenanceKeys, "Marker provenance", orKept, cancellationToken);
         var sleepTimer = ReadBatchAsync(server, SleepTimerKeys, "Sleep timer", orKept, cancellationToken);
         var audioDelay = ReadAudioDelayAsync(server, orKept, cancellationToken);
@@ -168,9 +169,9 @@ public sealed class PlaybackPreferencesReader(SettingsApi settings, ILogger<Play
         {
             preferences = preferences with { Markers = Markers(markerValues) };
         }
-        if (await preview.ConfigureAwait(false) is { } previewValues && Bool(previewValues.Find(PreviewKeys[0])) is { } fromPreview)
+        if (await nextUp.ConfigureAwait(false) is { } nextUpValues && Bool(nextUpValues.Find(NextUpKeys[0])) is { } nextUpEnabled)
         {
-            preferences = preferences with { Markers = preferences.Markers with { AutoPlayNextPreview = fromPreview } };
+            preferences = preferences with { Markers = preferences.Markers with { NextUpEnabled = nextUpEnabled } };
         }
         if (await provenance.ConfigureAwait(false) is { } provenanceValues)
         {

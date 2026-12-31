@@ -226,6 +226,11 @@ requests.error.follow
 # A setting's name, description and choices as Silo's settings manifest words them for every client
 # (settingsManifest.<key>.label, .description, .option.<value>), where the web's settings pages show them for the same
 # setting: src/Granary.App/Views/Settings and src/Granary.Core/ViewModels/Settings.
+settings.nextUp.atEnd
+settings.nextUp.minutesBeforeEnd
+settings.nextUp.secondsBeforeEnd
+settings.nextUp.title
+settings.off
 settingsManifest.catalog.hide_unwatched_episode_images.description
 settingsManifest.catalog.hide_unwatched_episode_images.label
 settingsManifest.catalog.hide_unwatched_episode_overviews.description
@@ -257,6 +262,7 @@ settingsManifest.playback.intro_skip_mode.option.always
 settingsManifest.playback.intro_skip_mode.option.ask
 settingsManifest.playback.intro_skip_mode.option.never
 settingsManifest.playback.max_bitrate_kbps.label
+settingsManifest.playback.next_up_prompt_seconds.description
 settingsManifest.playback.preferred_quality.label
 settingsManifest.playback.preferred_quality.option.1080p
 settingsManifest.playback.preferred_quality.option.2160p
@@ -3233,8 +3239,6 @@ web.player.jellyfinSession.label
 web.player.jellyfinSession.title
 web.player.loadingVideo
 web.player.minimize
-web.player.nextEpisode.countdown
-web.player.nextEpisode.episodeLine
 web.player.quality.auto
 web.player.quality.bitrateKbps
 web.player.quality.bitrateMbps
@@ -3871,8 +3875,6 @@ web.settings.overlays.preset.vibrant.label
 web.settings.playback.autoPlayNext.description
 web.settings.playback.maxBitrate.description
 web.settings.playback.maxBitrate.saveFailed
-web.settings.playback.nextEpisode.previewDescription
-web.settings.playback.nextEpisode.previewLabel
 web.settings.playback.nextEpisode.title
 web.settings.playback.quality.autoDescription
 web.settings.playback.quality.description

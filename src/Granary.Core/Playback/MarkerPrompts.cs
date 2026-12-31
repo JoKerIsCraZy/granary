@@ -99,7 +99,7 @@ public sealed record PlaybackChapter(string Title, double StartSeconds, double E
 
 /// <summary>The profile's settings for marked parts and what follows the title (docs/api-contract.md, 10.7 and 11.2).</summary>
 /// <param name="IntroSkipMode"><c>never</c>, <c>ask</c> or <c>always</c>.</param>
-/// <param name="NextUpPromptSeconds">Without a credits marker, the next episode is offered this long before the end; 0 only at the end.</param>
+/// <param name="NextUpPromptSeconds">The next episode is offered this long before the end; 0 only at the end.</param>
 public sealed record MarkerSettings(string IntroSkipMode, bool AutoSkipCredits, bool AutoSkipRecap, bool AutoPlayNext, int NextUpPromptSeconds)
 {
     public const string Never = "never";
@@ -108,40 +108,17 @@ public sealed record MarkerSettings(string IntroSkipMode, bool AutoSkipCredits, 
 
     public static MarkerSettings Default { get; } = new(Ask, false, false, true, 30);
 
-    /// <summary><c>playback.auto_play_next_preview</c>: the next episode is offered from the preview teaser on, not the credits.</summary>
-    public bool AutoPlayNextPreview { get; init; }
+    /// <summary>
+    /// <c>playback.next_up_enabled</c>: off, an episode plays to its end and the player closes, whatever
+    /// <see cref="AutoPlayNext"/> says.
+    /// </summary>
+    public bool NextUpEnabled { get; init; } = true;
 
     /// <summary><c>playback.show_marker_confidence</c>: the skip pill says how confident the marker's source is.</summary>
     public bool ShowMarkerConfidence { get; init; }
 
     /// <summary><c>playback.show_marker_source</c>: the skip pill says where the marker came from.</summary>
     public bool ShowMarkerSource { get; init; }
-
-    /// <summary>
-    /// Where the next episode is offered, as Silo's web player finds it (resolveAutoplayMarker): from the end back, the
-    /// credits, and with <see cref="AutoPlayNextPreview"/> the preview, that run on to the end, taken together; null
-    /// when none ends the title. Without a length, the last credits' start.
-    /// </summary>
-    public double? AutoplayStart(IReadOnlyList<PlaybackMarker> markers, double durationSeconds)
-    {
-        ArgumentNullException.ThrowIfNull(markers);
-        if (durationSeconds <= 0)
-        {
-            return markers.LastOrDefault(m => m.Kind == Api.Playback.WatchMarkerKinds.Credits)?.StartSeconds;
-        }
-        double start = durationSeconds;
-        foreach (var marker in markers.OrderBy(m => m.StartSeconds).Reverse())
-        {
-            bool ends = marker.Kind == Api.Playback.WatchMarkerKinds.Credits
-                || (AutoPlayNextPreview && marker.Kind == Api.Playback.WatchMarkerKinds.Preview);
-            // A second of rounding at the end, but never across a gap of story.
-            if (ends && marker.EndSeconds >= start - 1)
-            {
-                start = Math.Min(start, marker.StartSeconds);
-            }
-        }
-        return start < durationSeconds ? start : null;
-    }
 }
 
 /// <summary>The pill the player shows over the picture: its label, a confirmation above it, and how far its time has run.</summary>
@@ -169,7 +146,7 @@ public enum MarkerActivity
     /// <summary>Loading or buffering: shorter than 1.5 s it counts as playing, longer as a pause.</summary>
     Stalled,
 
-    /// <summary>Paused, or the pills are covered (the next episode's card): their clocks stand.</summary>
+    /// <summary>Paused, or the pills are covered (the Playing Next screen): their clocks stand.</summary>
     Paused,
 }
 

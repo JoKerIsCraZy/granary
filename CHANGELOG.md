@@ -27,9 +27,13 @@ release's section is what its update says it changes (docs/release.md).
   or retry a failed delivery. Open a request to see its history and delivery targets.
 - **Issues** lets you follow problems you reported, reply to an administrator, mark a fix or reopen a report.
   Administrators can search the queue, reply to one reporter or everyone and resolve or dismiss an issue.
+- **Show Next Up** in Settings → Playback can be turned off. An episode then plays to its end and the player closes.
 
 ### Changed
 
+- **Playing Next** opens when Show Next Up says: 10 seconds to 2 minutes before an episode's end, or only at the end. The
+  small Up Next card at the credits is gone, as on Silo's web app. So is the setting "start next at preview", which no Silo
+  app follows any more.
 - **Settings → Language & Subtitles** names the spoken language you have not chosen "Original language", as Silo does now:
   a title plays in the language it was made in. An older server plays the file's default track instead.
 - The player asks for settings, title details and playback capabilities in parallel when starting a stream.

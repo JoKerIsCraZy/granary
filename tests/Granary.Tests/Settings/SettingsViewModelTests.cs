@@ -659,6 +659,77 @@ public sealed class SettingsViewModelTests : IDisposable
     }
 
     [Fact]
+    public async Task ShowNextUp_OffersOffAndTheTimes_AndOffKeepsTheStoredTime()
+    {
+        _settings.Set(SettingKeys.NextUpEnabled, "true", "default");
+        _settings.Set(SettingKeys.NextUpPromptSeconds, "60");
+        Capabilities();
+        var page = Playback();
+        await page.LoadAsync(TestContext.Current.CancellationToken);
+
+        Assert.Equal(["Off", "At end", "10 seconds before end", "30 seconds before end", "1 minute before end", "2 minutes before end"],
+            page.NextUpChoices.Select(c => c.Label));
+        Assert.Equal("1 minute before end", page.SelectedNextUp?.Label);
+        Assert.Empty(_settings.Writes);
+
+        page.SelectedNextUp = page.NextUpChoices[0];
+        Assert.Equal(["save playback.next_up_enabled false"], _settings.Writes);
+
+        // A time turns it on again.
+        page.SelectedNextUp = page.NextUpChoices[2];
+        Assert.Equal(["save playback.next_up_prompt_seconds 10", "save playback.next_up_enabled true"], _settings.Writes[1..]);
+    }
+
+    [Fact]
+    public async Task ShowNextUp_Off_WinsOverTheStoredTime_AndEachDevicesOwnValueIsCleared()
+    {
+        _settings.Set(SettingKeys.NextUpEnabled, "false", "profile_device");
+        _settings.Set(SettingKeys.NextUpPromptSeconds, "45", "profile_device");
+        Capabilities();
+        var page = Playback();
+        await page.LoadAsync(TestContext.Current.CancellationToken);
+
+        Assert.Equal("Off", page.SelectedNextUp?.Label);
+        // Another client's time is none of the choices: it joins them.
+        Assert.Equal("45 seconds before end", page.NextUpChoices[4].Label);
+
+        page.SelectedNextUp = page.NextUpChoices[4];
+
+        Assert.Equal(["save playback.next_up_prompt_seconds 45 clearing the device", "save playback.next_up_enabled true clearing the device"], _settings.Writes);
+    }
+
+    [Fact]
+    public async Task ShowNextUp_OnAServerWithoutTheSwitch_HasNoOff_AndNeverWritesIt()
+    {
+        _settings.Set(SettingKeys.NextUpPromptSeconds, "30");
+        Capabilities();
+        var page = Playback();
+        await page.LoadAsync(TestContext.Current.CancellationToken);
+
+        Assert.Equal("At end", page.NextUpChoices[0].Label);
+        page.SelectedNextUp = page.NextUpChoices[0];
+
+        Assert.Equal(["save playback.next_up_prompt_seconds 0"], _settings.Writes);
+    }
+
+    [Fact]
+    public async Task ShowNextUp_ThatCannotBeSaved_GoesBack()
+    {
+        _settings.Set(SettingKeys.NextUpEnabled, "true");
+        _settings.Set(SettingKeys.NextUpPromptSeconds, "30");
+        Capabilities();
+        var page = Playback();
+        await page.LoadAsync(TestContext.Current.CancellationToken);
+        _settings.Refuses = true;
+
+        page.SelectedNextUp = page.NextUpChoices[0];
+        await Until(() => page.ErrorMessage.Length > 0);
+
+        Assert.Equal("30 seconds before end", page.SelectedNextUp?.Label);
+        Assert.Equal("Failed to save playback setting", page.ErrorMessage);
+    }
+
+    [Fact]
     public async Task AServerFromBeforeTheMarkerLine_ShowsNeitherSwitch()
     {
         // Settings contract 24 brought them: an older server refuses them (422), in a batch and alone, and knows the rest.

@@ -867,8 +867,6 @@
   "@granary.player.miniViewBackTooltip": { "description": "The player in its small window: the tooltip of the button that goes back. P and Esc are keys; keep them." },
   "granary.player.miniViewTooltip": "Mini view (P)",
   "@granary.player.miniViewTooltip": { "description": "The player: the tooltip of the Mini view button. P is the key; keep it." },
-  "granary.player.nextUp.heading": "Up Next",
-  "@granary.player.nextUp.heading": { "description": "The player's Up Next card near the end of an episode, when no countdown runs: its heading, shown in capitals. Silo apps: upNext.heading." },
   "granary.player.nextUp.stillWatching": "Still watching?",
   "@granary.player.nextUp.stillWatching": { "description": "The player's Playing Next screen after many episodes in a row: its heading, shown in capitals. The next episode waits for an answer." },
   "granary.player.on": "On",

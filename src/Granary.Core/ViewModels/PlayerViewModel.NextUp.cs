@@ -12,8 +12,8 @@ using Granary.Core.ViewModels.Detail;
 
 namespace Granary.Core.ViewModels;
 
-// The next episode (docs/api-contract.md, 10.7; NextUpFlow): the card at the credits, the "Playing Next" screen before
-// the end with On Deck under it, and the countdown at the end.
+// The next episode (docs/api-contract.md, 10.7; NextUpFlow): the "Playing Next" screen before the end with On Deck under
+// it, and the countdown at the end.
 public sealed partial class PlayerViewModel
 {
     // The countdown's ring moves this often.
@@ -26,18 +26,7 @@ public sealed partial class PlayerViewModel
     private ITimer? _countdown;
 
     [ObservableProperty]
-    public partial bool IsNextUpCardShown { get; private set; }
-
-    [ObservableProperty]
     public partial bool IsNextUpScreenShown { get; private set; }
-
-    /// <summary>"UP NEXT IN 31S", or "UP NEXT" without a countdown.</summary>
-    [ObservableProperty]
-    public partial string NextUpCardHeading { get; private set; } = "";
-
-    /// <summary>"S1:E4 — Schrei der Verlorenen".</summary>
-    [ObservableProperty]
-    public partial string NextUpEpisodeText { get; private set; } = "";
 
     /// <summary>The prompt has a title to play, including a shuffle's pick.</summary>
     [ObservableProperty]
@@ -115,17 +104,9 @@ public sealed partial class PlayerViewModel
 
     private TimeSpan Now => _time.GetElapsedTime(_created);
 
-    /// <summary>Play Now, on the card and on the screen (Enter on the screen): the viewer's own choice.</summary>
+    /// <summary>Play Now on the screen (or Enter there): the viewer's own choice.</summary>
     [RelayCommand(CanExecute = nameof(CanPlayNextNow))]
     private Task PlayNextNowAsync() => PlayNextAsync(automatic: false);
-
-    /// <summary>Cancel on the card.</summary>
-    [RelayCommand]
-    private void CancelNextUp()
-    {
-        _nextUp.Dismiss(Now);
-        ShowNextUp();
-    }
 
     /// <summary>The video in the screen's corner: back to it until the end, which then waits for the viewer.</summary>
     [RelayCommand]
@@ -204,7 +185,6 @@ public sealed partial class PlayerViewModel
         {
             _nextUp.Hold(true, Now);
         }
-        TakeCredits(Markers);
         if (_shuffle is not null)
         {
             _nextUpLoad = new CancellationTokenSource();
@@ -242,9 +222,6 @@ public sealed partial class PlayerViewModel
             }
         });
     }
-
-    private void TakeCredits(IReadOnlyList<PlaybackMarker> markers) =>
-        _nextUp.TakeCredits((_playback?.Preferences.Markers ?? MarkerSettings.Default).AutoplayStart(markers, _playback?.DurationSeconds ?? 0));
 
     private void FollowNextUp()
     {
@@ -306,7 +283,7 @@ public sealed partial class PlayerViewModel
 
     private void ShowNextUp()
     {
-        var view = _nextUp.View;
+        bool isShown = _nextUp.IsShown;
         var next = _nextUp.Next;
         HasNextItem = next is not null;
         HasNextEpisode = next is not null && _shuffle is null;
@@ -316,9 +293,6 @@ public sealed partial class PlayerViewModel
                 DateTimeStyles.None, out var day) ? DateText.MediumDate(day.ToDateTime(TimeOnly.MinValue)) : null;
             NextUpCode = next.IsMovie ? "" : date ?? AppText.Get("web.player.episode.code", ("season", next.SeasonNumber), ("episode", next.EpisodeNumber));
             NextUpTitle = next.Title;
-            NextUpEpisodeText = next.IsMovie ? next.Title : string.IsNullOrWhiteSpace(next.Title) ? NextUpCode
-                : date is not null ? $"{date} • {next.Title}"
-                : AppText.Get("web.player.nextEpisode.episodeLine", ("season", next.SeasonNumber), ("episode", next.EpisodeNumber), ("title", next.Title));
             NextUpMeta = string.Join(" • ", new[] { LongDate(next.AirDate), DetailText.Runtime(next.RuntimeMinutes) }.OfType<string>());
             // The profile's switches as they are now: the screen is shown again with every step of the playback.
             var spoilers = _spoilers?.Shown ?? EpisodeSpoilers.Off;
@@ -328,7 +302,7 @@ public sealed partial class PlayerViewModel
         }
         else
         {
-            NextUpTitle = NextUpCode = NextUpEpisodeText = NextUpMeta = NextUpOverview = "";
+            NextUpTitle = NextUpCode = NextUpMeta = NextUpOverview = "";
             NextUpStill = null;
             NextUpBlursStill = false;
         }
@@ -336,21 +310,17 @@ public sealed partial class PlayerViewModel
         NextUpFinishedHeading = _shuffle is null && NextUpSeriesTitle.Length > 0
             ? AppText.Get("web.player.upNext.finishedSeries", ("series", NextUpSeriesTitle))
             : AppText.Get("upNext.endOfPlayback");
-        NextUpCardHeading = _nextUp.Seconds is { } seconds && view == NextUpView.Card
-            ? AppText.Upper(AppText.Get("web.player.nextEpisode.countdown", ("count", seconds)))
-            : AppText.Upper(AppText.Get("granary.player.nextUp.heading"));
         // The web writes these in mixed case and shows them in capitals.
         NextUpScreenLabel = AppText.Upper(next is null ? AppText.Get("upNext.headingFinished")
             : _nextUp.IsAskingStillWatching ? AppText.Get("granary.player.nextUp.stillWatching")
             : _shuffle is not null ? AppText.Get("web.player.upNext.headingShuffle")
             : AppText.Get("web.player.upNext.playingNext"));
-        IsNextUpCountingDown = view == NextUpView.Screen && _nextUp.IsCountingDown && !IsChangingShuffle;
+        IsNextUpCountingDown = isShown && _nextUp.IsCountingDown && !IsChangingShuffle;
         NextUpSecondsText = _nextUp.Seconds is { } left ? AppText.Get("web.player.upNext.countdownSeconds", ("count", left)) : "";
         NextUpCountdownLeft = _nextUp.CountdownLeft;
         AutoPlayText = _nextUp.AutoPlayNext ? AppText.Get("web.player.upNext.autoplayOn") : AppText.Get("web.player.upNext.autoplayOff");
-        IsNextUpCardShown = view == NextUpView.Card;
-        IsNextUpScreenShown = view == NextUpView.Screen;
-        if (view == NextUpView.Screen)
+        IsNextUpScreenShown = isShown;
+        if (isShown)
         {
             LoadOnDeck();
         }
@@ -362,8 +332,8 @@ public sealed partial class PlayerViewModel
         {
             StopCountdown();
         }
-        FollowShufflePrompt(view);
-        // The skip pill gives way to the card and the screen, as on the web player.
+        FollowShufflePrompt(isShown);
+        // The skip pill gives way to the screen, as on the web player.
         ShowSkipPrompt();
     }
 

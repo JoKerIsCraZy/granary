@@ -339,9 +339,6 @@ public sealed partial class PlayerPage : Page
                 AnnounceSkipCaption();
                 FocusPromptSoon();
                 break;
-            case nameof(PlayerViewModel.IsNextUpCardShown) when ViewModel.IsNextUpCardShown:
-                FocusPromptSoon();
-                break;
             case nameof(PlayerViewModel.IsSkipPromptWithControls) when ViewModel.IsSkipPromptWithControls:
                 ReleaseExpiredPrompt();
                 break;
@@ -354,12 +351,10 @@ public sealed partial class PlayerPage : Page
                 ShowBar();
                 break;
             case nameof(PlayerViewModel.HasSkipPrompt):
-            case nameof(PlayerViewModel.IsNextUpCardShown):
             case nameof(PlayerViewModel.HasSyncNotice) when !ViewModel.HasSyncNotice:
-                // A pill, the next episode's card or the sync card that had the keyboard is gone. A prompt that goes with
-                // focus still on it gives it to the picture at once, before XAML could hand it on to a button of the
+                // A pill or the sync card that had the keyboard is gone. A pill that goes with focus still on it gives it to the picture at once, before XAML could hand it on to a button of the
                 // hidden bar.
-                if (FocusedPrompt() is { } gone && !(IsWithin(gone, SkipPrompt) ? ViewModel.HasSkipPrompt : ViewModel.IsNextUpCardShown))
+                if (FocusedPrompt() is not null && !ViewModel.HasSkipPrompt)
                 {
                     Focus(FocusState.Programmatic);
                 }
