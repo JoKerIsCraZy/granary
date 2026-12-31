@@ -174,6 +174,13 @@ public sealed partial class BadgeLookViewModel : ObservableObject
     /// <summary>Saves a size that still waits, before another change is made on top of the badges and as the page closes.</summary>
     internal Task SaveSizeAsync() => _sizeFor is null ? Task.CompletedTask : ChangeAsync(style => style);
 
+    /// <summary>Forgets a size that still waits, before the profile's badges are reset.</summary>
+    internal void DropSize()
+    {
+        _sizeFor = null;
+        Show(_settings.Prefs);
+    }
+
     partial void OnSizeChanged(double value)
     {
         if (!_showing)

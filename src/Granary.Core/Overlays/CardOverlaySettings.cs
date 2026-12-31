@@ -192,9 +192,10 @@ public sealed partial class CardOverlaySettings : ObservableObject
 
     private async Task ResetCoreAsync()
     {
+        var owner = Owner;
         // After the saves on their way, or one of them would put a choice back.
         await _saves.ConfigureAwait(ConfigureAwaitOptions.SuppressThrowing | ConfigureAwaitOptions.ContinueOnCapturedContext);
-        if (_session is not { State: SessionState.Ready, ActiveServer: { } server })
+        if (_session is not { State: SessionState.Ready, ActiveServer: { } server } || Owner != owner || owner.ProfileId is not { } profileId)
         {
             return;
         }
@@ -202,7 +203,12 @@ public sealed partial class CardOverlaySettings : ObservableObject
         {
             try
             {
-                await _settings.ClearValueAsync(server.BaseUri, key, SettingScopes.Profile);
+                await _settings.ClearValueAsProfileAsync(server.BaseUri, key, SettingScopes.Profile, profileId);
+            }
+            catch (ProfileChangedException)
+            {
+                // Another profile acts now: its choices are not the ones to drop.
+                return;
             }
             catch (SiloApiException ex) when (ex.Status == 404)
             {
@@ -493,7 +499,7 @@ public sealed partial class CardOverlaySettings : ObservableObject
         {
             Custom = custom;
         }
-        OffersCustom = supported && _customReadFor == key && definitions.Count > 0;
+        OffersCustom = supported && read is not null && definitions.Count > 0;
     }
 
     // The server's images and own badges reach the cards whatever becomes of the badges read with them: an image no longer

@@ -83,7 +83,11 @@ public sealed partial class BadgeSettingsViewModel : ObservableObject, IDisposab
 
     /// <summary>Clears the profile's badge choices; the page asks first.</summary>
     [RelayCommand]
-    private Task ResetAsync() => _settings.ResetAsync();
+    private Task ResetAsync()
+    {
+        Look.DropSize();
+        return _settings.ResetAsync();
+    }
 
     /// <summary>Saves one badge's change on top of the badges as they are now.</summary>
     internal Task UpdateAsync(string id, Func<OverlayItemConfig, OverlayItemConfig> change)

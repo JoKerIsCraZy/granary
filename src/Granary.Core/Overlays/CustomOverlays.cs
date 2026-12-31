@@ -144,24 +144,27 @@ public sealed record CustomOverlays(IReadOnlyList<CustomOverlayDef> Definitions,
         string? entry = Prefs.Items.GetValueOrDefault(id);
         if (after.Enabled != before.Enabled)
         {
-            entry = KeptMembers.With(entry, "enabled", (writer, _) => writer.WriteBooleanValue(after.Enabled));
+            entry = KeptMembers.With(entry, "enabled", writer => writer.WriteBooleanValue(after.Enabled));
         }
         if (after.Position != before.Position || after.StoredPosition != before.StoredPosition)
         {
-            entry = KeptMembers.With(entry, "position", (writer, _) => writer.WriteStringValue(CardOverlayPrefs.PositionName(after.Position)));
+            entry = KeptMembers.With(entry, "position", writer => writer.WriteStringValue(CardOverlayPrefs.PositionName(after.Position)));
         }
-        if (after.AccentColor != before.AccentColor)
+        // A stored null, no colour at all, reads as none of the profile's own too: what the change does to a colour tells picking
+        // the default, which takes the null away, from a change of something else.
+        bool picksUsualColor = KeptMembers.Has(entry, "accentColor") && change(before with { AccentColor = "#000000" }).AccentColor is null;
+        if (after.AccentColor != before.AccentColor || picksUsualColor)
         {
-            entry = KeptMembers.With(entry, "accentColor", after.AccentColor is null ? null : (writer, _) => writer.WriteStringValue(after.AccentColor));
+            entry = KeptMembers.With(entry, "accentColor", after.AccentColor is null ? null : writer => writer.WriteStringValue(after.AccentColor));
         }
         if (after.Image != before.Image)
         {
             // Null hides the server's image; without one there is nothing to hide.
-            entry = KeptMembers.With(entry, "image", after.Image is null && def.Item.Image is null ? null : (writer, _) => writer.WriteStringValue(after.Image));
+            entry = KeptMembers.With(entry, "image", after.Image is null && def.Item.Image is null ? null : writer => writer.WriteStringValue(after.Image));
         }
         if (!ReferenceEquals(after.ValueImages, before.ValueImages))
         {
-            entry = KeptMembers.With(entry, "valueImages", after.ValueImages is null && def.Item.ValueImages is null ? null : (writer, _) =>
+            entry = KeptMembers.With(entry, "valueImages", after.ValueImages is null && def.Item.ValueImages is null ? null : writer =>
             {
                 writer.WriteStartObject();
                 foreach (var (value, image) in after.ValueImages ?? NoImages)

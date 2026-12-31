@@ -246,11 +246,40 @@ public sealed class CustomOverlaysTests : IDisposable
         Assert.True(overlays.OffersCustom);
         Assert.Null(Badge(overlays, On(Top)));
 
-        // Known once, they stay when a later read fails.
+        // Known once, they stay when a later read fails, but a change could overwrite one made elsewhere meanwhile.
         _harness.Silo.On(HttpMethod.Get, EffectivePath, ScriptedSilo.Problem(503, "unavailable"));
         await overlays.RefreshAsync();
         Assert.Null(Badge(overlays, On(Top)));
-        Assert.True(overlays.OffersCustom);
+        Assert.False(overlays.OffersCustom);
+    }
+
+    [Fact]
+    public async Task TheDefaultColour_TakesAStoredNoColourAway_AndAnotherChangeKeepsIt()
+    {
+        Store($$"""{ "version": 1, "items": { "{{Top}}": { "accentColor": null, "position": "top-left" } } }""");
+        var overlays = await StartAsync();
+
+        await overlays.SetCustomAsync(Top, item => item with { Position = OverlayPosition.BottomLeft });
+        Assert.Equal(JsonValueKind.Null, overlays.Custom.Prefs.ToJson().GetProperty("items").GetProperty(Top).GetProperty("accentColor").ValueKind);
+
+        await overlays.SetCustomAsync(Top, item => item with { AccentColor = null });
+        Assert.False(overlays.Custom.Prefs.ToJson().GetProperty("items").GetProperty(Top).TryGetProperty("accentColor", out _));
+    }
+
+    [Fact]
+    public async Task AReset_ClearsNothingOfAProfileSwitchedToMeanwhile()
+    {
+        var saving = new TaskCompletionSource<HttpResponseMessage>();
+        _harness.Silo.OnUrl(HttpMethod.Put, CustomPath, (_, _) => saving.Task);
+        var overlays = await StartAsync();
+        _ = overlays.SetCustomAsync(Top, item => item with { Enabled = false });
+
+        var reset = overlays.ResetAsync();
+        _harness.Session.ProfileId = "8";
+        saving.SetResult(new HttpResponseMessage(System.Net.HttpStatusCode.NoContent));
+        await reset;
+
+        Assert.DoesNotContain(_harness.Silo.Sent, request => request.Method == HttpMethod.Delete);
     }
 
     [Fact]

@@ -67,6 +67,16 @@ internal static class KeptMembers
     public static string? WithObject(string? kept, string name, string? members) =>
         With(kept, name, members is null ? null : writer => writer.WriteRawValue(members));
 
+    public static bool Has(string? kept, string name)
+    {
+        if (kept is null)
+        {
+            return false;
+        }
+        using var document = JsonDocument.Parse(kept);
+        return document.RootElement.TryGetProperty(name, out _);
+    }
+
     /// <summary>The object stored under <paramref name="name"/>, as text; null when there is none.</summary>
     public static string? ObjectOf(string? kept, string name)
     {
