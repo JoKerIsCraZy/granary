@@ -94,6 +94,9 @@ public enum AppRoute
 
     /// <summary>This profile's reports, optionally at a report id from a notification.</summary>
     Issues,
+
+    /// <summary>An ebook file or manga series. The parameter is the catalog content id.</summary>
+    Reader,
 }
 
 /// <summary>A movie box set, by its TMDB collection id in one library; the title names the page while it loads.</summary>

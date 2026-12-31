@@ -8,16 +8,23 @@ namespace Granary.Core.ViewModels;
 /// <summary>The Collections page's poster cards, worded as the web's <c>CollectionMetaLine</c>: "Manual · 4 titles".</summary>
 internal static class CollectionCards
 {
+    /// <summary>The <see cref="MediaCard.Type"/> of a personal collection's card. A server's collection can have the same id.</summary>
+    public const string PersonalType = "personal_collection";
+
     public static MediaCard Of(LibraryCollectionCard collection, Uri server) =>
         new(collection.Id, LibraryCollectionsViewModel.CardType, collection.Title)
         {
             Shape = MediaCardShape.Poster,
             Subtitle = Titles(collection.ItemCount),
+            PlainSubtitle = true,
             ImageUrl = ArtworkUrl.Resolve(server, collection.PosterUrl),
         };
 
-    /// <param name="isOwn">The profile's own collection, which says when other profiles see it too.</param>
-    public static MediaCard Of(PersonalCollection collection, Uri server, bool isOwn)
+    /// <param name="owner">
+    /// The other profile that shares the collection, named under its title ("by Mara"). Null for the profile's own, which says
+    /// instead when other profiles see it too.
+    /// </param>
+    public static MediaCard Of(PersonalCollection collection, Uri server, string? owner = null)
     {
         // The web's CollectionMetaLine: its parts after each other, with a dot between.
         string meta = $"{KindLabel(collection.CollectionType)} · {Titles(collection.ItemCount)}";
@@ -28,13 +35,14 @@ internal static class CollectionCards
             PersonalCollectionTypes.SyncFailed => $"{meta} · {AppText.Get("web.collections.list.syncFailed")}",
             _ => meta,
         };
-        return new MediaCard(collection.Id, LibraryCollectionsViewModel.CardType, collection.Name)
+        return new MediaCard(collection.Id, PersonalType, collection.Name)
         {
             Shape = MediaCardShape.Poster,
+            EpisodeTitle = owner is null ? null : AppText.Get("web.collections.posterCard.byOwner", ("owner", owner)),
             Subtitle = meta,
+            PlainSubtitle = true,
             ImageUrl = ArtworkUrl.Resolve(server, collection.PosterUrl),
-            // The web's Shared tag, in capitals as cards' badges show them.
-            StatusBadge = isOwn && collection.IsShared ? AppText.Upper(AppText.Get("web.collections.tags.shared")) : null,
+            SharedTag = owner is null && collection.IsShared ? AppText.Get("web.collections.tags.shared") : null,
         };
     }
 

@@ -15,6 +15,7 @@ public static class BadgeSettingsText
         "resolution" => AppText.Get("web.settings.overlays.badge.resolution.label"),
         "hdr" => AppText.Get("web.settings.overlays.badge.hdr.label"),
         "resolution_hdr" => AppText.Get("web.settings.overlays.badge.resolutionHdr.label"),
+        "resolution_hdr_audio" => AppText.Get("web.settings.overlays.badge.resolutionHdrAudio.label"),
         "audio" => AppText.Get("web.settings.overlays.badge.audio.label"),
         "audio_channels" => AppText.Get("web.settings.overlays.badge.audioChannels.label"),
         "video_codec" => AppText.Get("web.settings.overlays.badge.videoCodec.label"),
@@ -37,6 +38,7 @@ public static class BadgeSettingsText
         "network" => AppText.Get("web.settings.overlays.badge.network.label"),
         "show_status" => AppText.Get("web.settings.overlays.badge.showStatus.label"),
         "request_status" => AppText.Get("web.settings.overlays.badge.requestStatus.label"),
+        "availability" => AppText.Get("web.settings.overlays.badge.availability.label"),
         _ => id,
     };
 
@@ -47,6 +49,7 @@ public static class BadgeSettingsText
         "hdr" => AppText.Get("web.settings.overlays.badge.hdr.description"),
         // Granary's combined badge has no HDR10+ of its own, so not the web's example of one.
         "resolution_hdr" => AppText.Get("granary.settings.badges.resolutionHdrDescription"),
+        "resolution_hdr_audio" => AppText.Get("web.settings.overlays.badge.resolutionHdrAudio.description"),
         "audio" => AppText.Get("web.settings.overlays.badge.audio.description"),
         "audio_channels" => AppText.Get("web.settings.overlays.badge.audioChannels.description"),
         "video_codec" => AppText.Get("web.settings.overlays.badge.videoCodec.description"),
@@ -69,6 +72,7 @@ public static class BadgeSettingsText
         "network" => AppText.Get("web.settings.overlays.badge.network.description"),
         "show_status" => AppText.Get("web.settings.overlays.badge.showStatus.description"),
         "request_status" => AppText.Get("web.settings.overlays.badge.requestStatus.description"),
+        "availability" => AppText.Get("web.settings.overlays.badge.availability.description"),
         _ => "",
     };
 
@@ -76,9 +80,14 @@ public static class BadgeSettingsText
     public static string? AvailabilityNote(string id) =>
         id == "show_status" ? AppText.Get("web.settings.overlays.badge.showStatus.availabilityNote") : null;
 
-    /// <summary>The note on a badge the combined Resolution + HDR badge stands in for.</summary>
-    public static string SuppressedHint => AppText.Get("web.settings.cardOverlay.suppressedHint",
-        ("badge", AppText.Get("web.settings.overlays.badge.resolutionHdr.shortLabel")));
+    /// <summary>The note on a badge that <paramref name="combined"/>, a combined badge, stands in for.</summary>
+    public static string SuppressedHint(string combined) => AppText.Get("web.settings.cardOverlay.suppressedHint",
+        ("badge", combined switch
+        {
+            "resolution_hdr" => AppText.Get("web.settings.overlays.badge.resolutionHdr.shortLabel"),
+            "resolution_hdr_audio" => AppText.Get("web.settings.overlays.badge.resolutionHdrAudio.shortLabel"),
+            _ => Label(combined),
+        }));
 
     public static string CategoryTitle(OverlayCategory category) => category switch
     {
@@ -102,6 +111,8 @@ public static class BadgeSettingsText
         OverlayPresetId.Classic => AppText.Get("web.settings.overlays.preset.classic.label"),
         OverlayPresetId.Vibrant => AppText.Get("web.settings.overlays.preset.vibrant.label"),
         OverlayPresetId.Pill => AppText.Get("web.settings.overlays.preset.pill.label"),
+        OverlayPresetId.Plate => AppText.Get("web.settings.overlays.preset.plate.label"),
+        OverlayPresetId.Band => AppText.Get("web.settings.overlays.preset.band.label"),
         _ => AppText.Get("web.settings.overlays.preset.square.label"),
     };
 
@@ -111,6 +122,8 @@ public static class BadgeSettingsText
         OverlayPresetId.Classic => AppText.Get("web.settings.overlays.preset.classic.description"),
         OverlayPresetId.Vibrant => AppText.Get("web.settings.overlays.preset.vibrant.description"),
         OverlayPresetId.Pill => AppText.Get("web.settings.overlays.preset.pill.description"),
+        OverlayPresetId.Plate => AppText.Get("web.settings.overlays.preset.plate.description"),
+        OverlayPresetId.Band => AppText.Get("web.settings.overlays.preset.band.description"),
         // Granary's own: the web's line goes on to name another product.
         _ => AppText.Get("granary.settings.badges.squareDescription"),
     };
