@@ -41983,12 +41983,6 @@
       "value": "تعذّر تحميل نتائج الكتالوج."
     }
   ],
-  "web.catalog.page.catalogSubtitle": [
-    {
-      "type": 0,
-      "value": "صفِّ الأرشيف حسب النوع أو الحقبة أو التقييم أو التصنيف."
-    }
-  ],
   "web.catalog.page.clearSelection": [
     {
       "type": 0,
@@ -42007,12 +42001,6 @@
       "value": "المفضلة"
     }
   ],
-  "web.catalog.page.favoritesSubtitle": [
-    {
-      "type": 0,
-      "value": "الأفلام والمسلسلات التي أضفتها إلى المفضلة."
-    }
-  ],
   "web.catalog.page.history": [
     {
       "type": 0,
@@ -42029,12 +42017,6 @@
     {
       "type": 0,
       "value": "سجل المشاهدة"
-    }
-  ],
-  "web.catalog.page.historySubtitle": [
-    {
-      "type": 0,
-      "value": "كل ما شاهدته مؤخرًا."
     }
   ],
   "web.catalog.page.people": [
@@ -42135,64 +42117,6 @@
             {
               "type": 0,
               "value": " نتيجة"
-            }
-          ]
-        }
-      },
-      "offset": 0,
-      "pluralType": "cardinal"
-    }
-  ],
-  "web.catalog.page.resultNoun": [
-    {
-      "type": 6,
-      "value": "count",
-      "options": {
-        "zero": {
-          "value": [
-            {
-              "type": 0,
-              "value": "نتيجة"
-            }
-          ]
-        },
-        "one": {
-          "value": [
-            {
-              "type": 0,
-              "value": "نتيجة"
-            }
-          ]
-        },
-        "two": {
-          "value": [
-            {
-              "type": 0,
-              "value": "نتيجتان"
-            }
-          ]
-        },
-        "few": {
-          "value": [
-            {
-              "type": 0,
-              "value": "نتائج"
-            }
-          ]
-        },
-        "many": {
-          "value": [
-            {
-              "type": 0,
-              "value": "نتيجةً"
-            }
-          ]
-        },
-        "other": {
-          "value": [
-            {
-              "type": 0,
-              "value": "نتيجة"
             }
           ]
         }
@@ -42353,12 +42277,6 @@
     {
       "type": 0,
       "value": "قائمة المشاهدة"
-    }
-  ],
-  "web.catalog.page.watchlistSubtitle": [
-    {
-      "type": 0,
-      "value": "ما حفظته لمشاهدته لاحقًا."
     }
   ],
   "web.catalog.rules.amount": [

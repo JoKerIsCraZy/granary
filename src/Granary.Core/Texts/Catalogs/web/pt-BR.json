@@ -33750,12 +33750,6 @@
       "value": "Não foi possível carregar os resultados do catálogo."
     }
   ],
-  "web.catalog.page.catalogSubtitle": [
-    {
-      "type": 0,
-      "value": "Refine o acervo por tipo, época, avaliação ou gênero."
-    }
-  ],
   "web.catalog.page.clearSelection": [
     {
       "type": 0,
@@ -33774,12 +33768,6 @@
       "value": "Favoritos"
     }
   ],
-  "web.catalog.page.favoritesSubtitle": [
-    {
-      "type": 0,
-      "value": "Filmes e séries que você marcou como favoritos."
-    }
-  ],
   "web.catalog.page.history": [
     {
       "type": 0,
@@ -33796,12 +33784,6 @@
     {
       "type": 0,
       "value": "Histórico de exibição"
-    }
-  ],
-  "web.catalog.page.historySubtitle": [
-    {
-      "type": 0,
-      "value": "Tudo o que você assistiu recentemente."
     }
   ],
   "web.catalog.page.people": [
@@ -33866,40 +33848,6 @@
             {
               "type": 0,
               "value": " resultados"
-            }
-          ]
-        }
-      },
-      "offset": 0,
-      "pluralType": "cardinal"
-    }
-  ],
-  "web.catalog.page.resultNoun": [
-    {
-      "type": 6,
-      "value": "count",
-      "options": {
-        "one": {
-          "value": [
-            {
-              "type": 0,
-              "value": "resultado"
-            }
-          ]
-        },
-        "many": {
-          "value": [
-            {
-              "type": 0,
-              "value": "de resultados"
-            }
-          ]
-        },
-        "other": {
-          "value": [
-            {
-              "type": 0,
-              "value": "resultados"
             }
           ]
         }
@@ -34036,12 +33984,6 @@
     {
       "type": 0,
       "value": "Lista para assistir"
-    }
-  ],
-  "web.catalog.page.watchlistSubtitle": [
-    {
-      "type": 0,
-      "value": "O que você salvou para assistir depois."
     }
   ],
   "web.catalog.rules.amount": [

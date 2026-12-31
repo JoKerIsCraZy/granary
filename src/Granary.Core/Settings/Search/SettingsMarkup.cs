@@ -24,6 +24,7 @@ public static partial class SettingsMarkup
     private const string HeadingLevel = "AutomationProperties.HeadingLevel";
     private const string AutomationName = "AutomationProperties.Name";
     private static readonly XNamespace XamlNamespace = "http://schemas.microsoft.com/winfx/2006/xaml";
+    private static readonly XName PageHeader = XName.Get("PageHeader", ControlsNamespace);
     private static readonly XName Keywords = XName.Get("SearchKeywords.Terms", ControlsNamespace);
 
     /// <summary>
@@ -39,6 +40,11 @@ public static partial class SettingsMarkup
         var seen = new HashSet<string>(StringComparer.Ordinal);
         foreach (var element in Shown(root))
         {
+            if (element.Name == PageHeader)
+            {
+                description ??= KeyOf(Attribute(element, "Subtitle"));
+                continue;
+            }
             if (Attribute(element, HeadingLevel) == "Level1")
             {
                 description ??= KeyOf(Attribute(element.ElementsAfterSelf().FirstOrDefault(), "Text"));

@@ -155,9 +155,7 @@ public sealed partial class AdminDevicesView : UserControl
         }
         bool narrow = e.NewSize.Width < 690;
         bool stack = e.NewSize.Width < 965;
-        Grid.SetColumn(SearchInput, narrow ? 0 : 1);
-        Grid.SetRow(SearchInput, narrow ? 1 : 0);
-        SearchInput.Width = narrow ? double.NaN : 340;
+        SearchInput.Width = Math.Min(340, e.NewSize.Width);
         FacetColumn.Width = narrow ? new GridLength(1, GridUnitType.Star) : new GridLength(e.NewSize.Width >= 1200 ? 220 : 200);
         ListColumn.Width = narrow ? new GridLength(0) : stack ? new GridLength(1, GridUnitType.Star)
             : new GridLength(e.NewSize.Width >= 1200 ? 380 : 320);
