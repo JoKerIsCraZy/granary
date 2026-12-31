@@ -231,6 +231,51 @@ public sealed class AdminDevicesTests
     }
 
     [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task AFailedRosterRefreshKeepsSuccessfulResetsAndOnlyThePagesJustRead(bool secondPage)
+    {
+        string first = AccountPage.Replace("\"accounts\":1", "\"accounts\":2", StringComparison.Ordinal);
+        if (secondPage)
+        {
+            first = first.Replace("\"has_more\":false", "\"has_more\":true,\"next_cursor\":\"next\"", StringComparison.Ordinal);
+        }
+        _server.Map(Accounts, first);
+        var vm = Create();
+        await vm.ActivateAsync();
+        if (secondPage)
+        {
+            _server.Map(Accounts, AccountPage.Replace("\"user_id\":\"4\"", "\"user_id\":\"5\"", StringComparison.Ordinal));
+            await vm.MoreAsync();
+            Assert.Equal(2, vm.Groups.Count);
+        }
+
+        await vm.ToggleAsync(vm.Groups[0]);
+        await vm.SelectAsync(Assert.Single(vm.Groups[0].Devices));
+        Assert.Single(vm.Overrides);
+        int reads = 0;
+        _server.Map(Accounts, _ => ++reads == 1 && secondPage ? BrowseFakeSilo.Json(first) : BrowseFakeSilo.Problem(500, "internal_error"));
+        _server.Map(Settings + "/player.hdr_enabled", _ => BrowseFakeSilo.NoContent());
+        await vm.ResetProfileAsync(vm.Selected!, "p1");
+
+        Assert.Equal(secondPage ? 2 : 1, reads);
+        Assert.Equal(HttpMethod.Delete, Assert.Single(_server.To(Settings + "/player.hdr_enabled")).Method);
+        Assert.True(vm.IsError);
+        Assert.Empty(vm.Overrides);
+        Assert.Equal("p1", vm.ProfileId);
+        if (secondPage)
+        {
+            Assert.True(Assert.Single(vm.Groups).Expanded);
+            Assert.True(vm.More);
+        }
+        else
+        {
+            Assert.Empty(vm.Groups);
+            Assert.False(vm.More);
+        }
+    }
+
+    [Theory]
     [InlineData("Android TV")]
     [InlineData("android_tv")]
     [InlineData("android-tv")]
