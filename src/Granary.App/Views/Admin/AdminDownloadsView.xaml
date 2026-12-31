@@ -14,21 +14,15 @@
         </ResourceDictionary>
     </UserControl.Resources>
     <StackPanel Spacing="20" SizeChanged="OnWidth">
-        <Grid ColumnSpacing="12">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="Auto" />
-            </Grid.ColumnDefinitions>
-            <StackPanel Spacing="4">
-                <TextBlock Style="{StaticResource SiloSettingsPageTitleStyle}" Text="{x:Bind t:AppText.Get('web.admin.downloads.page.title')}" />
-                <TextBlock Style="{StaticResource SiloSettingsMutedTextStyle}" TextWrapping="Wrap"
-                           Text="{x:Bind t:AppText.Get('web.admin.downloads.page.subtitle')}" />
-            </StackPanel>
-            <Button Grid.Column="1" Style="{StaticResource AdminSmallOutlineButtonStyle}" Click="OnRefresh"
-                    AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.requests.queue.refresh')}">
-                <FontIcon Glyph="&#xE72C;" FontSize="15" />
-            </Button>
-        </Grid>
+        <controls:PageHeader Margin="0,0,0,12" Title="{x:Bind t:AppText.Get('web.admin.downloads.page.title')}"
+                             Subtitle="{x:Bind t:AppText.Get('web.admin.downloads.page.subtitle')}">
+            <controls:PageHeader.Actions>
+                <Button Style="{StaticResource AdminSmallOutlineButtonStyle}" Click="OnRefresh"
+                        AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.requests.queue.refresh')}">
+                    <FontIcon Glyph="&#xE72C;" FontSize="15" />
+                </Button>
+            </controls:PageHeader.Actions>
+        </controls:PageHeader>
         <Border BorderBrush="{StaticResource SiloSettingsHairlineBrush}" BorderThickness="0,0,0,1">
             <controls:WrapPanel x:Name="Tabs" HorizontalSpacing="10" VerticalSpacing="4">
                 <RadioButton GroupName="DownloadPages" Tag="storage" Style="{StaticResource AdminLineTabStyle}" Click="OnTab"
