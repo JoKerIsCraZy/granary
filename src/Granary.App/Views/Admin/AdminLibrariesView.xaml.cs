@@ -188,10 +188,6 @@ public sealed partial class AdminLibrariesView : UserControl
     private void OnWidth(object sender, SizeChangedEventArgs args)
     {
         bool wide = args.NewSize.Width >= 960;
-        Grid.SetColumn(MainActions, wide ? 1 : 0);
-        Grid.SetRow(MainActions, wide ? 0 : 1);
-        Grid.SetColumnSpan(Heading, wide ? 1 : 2);
-        Grid.SetColumnSpan(MainActions, wide ? 1 : 2);
         if (_wide == wide)
         {
             return;
