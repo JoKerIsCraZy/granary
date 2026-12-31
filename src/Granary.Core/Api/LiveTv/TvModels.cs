@@ -21,6 +21,9 @@ public sealed record TvCapabilities(
     string? Revision = null)
 {
     public bool IsAvailable => State == "available" && Allowed;
+
+    /// <summary>The profile has live channels, not only scheduled ones.</summary>
+    public bool HasLiveChannels => SupportedModes?.Contains("live") == true;
 }
 
 /// <summary>A channel as the profile's lineup lists it.</summary>

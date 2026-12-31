@@ -983,6 +983,58 @@
       "value": "Die Benachrichtigung konnte nicht aktualisiert werden"
     }
   ],
+  "settings.liveBuffer.automatic": [
+    {
+      "type": 0,
+      "value": "Automatisch"
+    }
+  ],
+  "settings.liveBuffer.extra": [
+    {
+      "type": 6,
+      "value": "seconds",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " Sekunde zusätzlich"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " Sekunden zusätzlich"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "settings.liveBuffer.serverDefault": [
+    {
+      "type": 0,
+      "value": "Serverstandard ("
+    },
+    {
+      "type": 1,
+      "value": "value"
+    },
+    {
+      "type": 0,
+      "value": ")"
+    }
+  ],
   "settings.nextUp.atEnd": [
     {
       "type": 0,
@@ -1693,6 +1745,30 @@
     {
       "type": 0,
       "value": "Strecken"
+    }
+  ],
+  "settingsManifest.tv.live_buffer_seconds.description": [
+    {
+      "type": 0,
+      "value": "Füge zusätzlichen Puffer hinzu, damit die Wiedergabe bei instabilen Sendern seltener stockt. Sender brauchen dann länger zum Öffnen und laufen weiter hinter dem Live-Signal."
+    }
+  ],
+  "settingsManifest.tv.live_buffer_seconds.label": [
+    {
+      "type": 0,
+      "value": "Live-TV-Puffer"
+    }
+  ],
+  "settingsManifest.tv.on_screen_logos.description": [
+    {
+      "type": 0,
+      "value": "Zeigt das Logo eines Senders in der Ecke des Bildes an. Schalte es aus, wenn du befürchtest, dass es sich in den Bildschirm einbrennt."
+    }
+  ],
+  "settingsManifest.tv.on_screen_logos.label": [
+    {
+      "type": 0,
+      "value": "Senderlogos im Bild"
     }
   ],
   "settingsManifest.ui.app_language.description": [

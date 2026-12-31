@@ -653,7 +653,8 @@ Profile and device settings live on the server (manifest
 | `player.resume_rewind_seconds`, `player.passout_threshold` | **client_local** (never on the server) | `7`, `3` | resume rewind ([10.5](#105-resume); 0 to 30 s, Granary's default 0), auto-advance streak limit |
 | `tv.timezone` | profile | `UTC` | The zone Live TV shows its times in; the default is nobody's choice (7.21) |
 | `tv.last_channel` | profile_device | – | The channel watched last on this PC (7.21) |
-| `tv.on_screen_logos` | profile, profile_device | `true` | The player draws channels' logos over the picture; none until the server has said so (7.21) |
+| `tv.on_screen_logos` | profile, profile_device | `true` | The player draws channels' logos over the picture; none until the server has said so (7.21); edited under Settings → Playback → Live, where the server knows it |
+| `tv.live_buffer_seconds` | profile, profile_device | the administrator's | Seconds a live channel starts further behind live than the server's own distance, 0 for Automatic; the server applies it as the channel is opened. Edited under Settings → Playback → Live, where `supported_modes` has `live` and `live_buffer_default_seconds` says what the server's default is |
 | `ui.next_up_mode`, `ui.disabled_library_ids`, `ui.library_order` | profile | `combined`, –, – | Home row behaviour, hidden libraries, library order |
 | `ui.card_overlays`, `ui.card_overlays_enabled` | profile | server defaults, `true` | card badges ([6.6.1](#661-card-badges)) |
 | `ui.card_unstarted_episode_counts` | profile | `false` | the poster of a series or season not started counts its episodes ([6.6.1](#661-card-badges)); since revision 34, so read in a request of its own, and a server that refuses it (`422`) shows no count and no switch |

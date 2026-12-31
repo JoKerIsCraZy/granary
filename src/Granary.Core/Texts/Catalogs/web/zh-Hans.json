@@ -975,6 +975,51 @@
       "value": "无法更新通知"
     }
   ],
+  "settings.liveBuffer.automatic": [
+    {
+      "type": 0,
+      "value": "自动"
+    }
+  ],
+  "settings.liveBuffer.extra": [
+    {
+      "type": 6,
+      "value": "seconds",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "额外"
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": "秒"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "settings.liveBuffer.serverDefault": [
+    {
+      "type": 0,
+      "value": "服务器默认（"
+    },
+    {
+      "type": 1,
+      "value": "value"
+    },
+    {
+      "type": 0,
+      "value": "）"
+    }
+  ],
   "settings.nextUp.atEnd": [
     {
       "type": 0,
@@ -1671,6 +1716,30 @@
     {
       "type": 0,
       "value": "拉伸"
+    }
+  ],
+  "settingsManifest.tv.live_buffer_seconds.description": [
+    {
+      "type": 0,
+      "value": "增加额外缓冲，减少不稳定频道上的播放卡顿。频道打开会更慢，播放也会更落后于直播。"
+    }
+  ],
+  "settingsManifest.tv.live_buffer_seconds.label": [
+    {
+      "type": 0,
+      "value": "直播电视缓冲"
+    }
+  ],
+  "settingsManifest.tv.on_screen_logos.description": [
+    {
+      "type": 0,
+      "value": "在画面角落显示频道台标。如果担心烧屏，可以关闭此选项。"
+    }
+  ],
+  "settingsManifest.tv.on_screen_logos.label": [
+    {
+      "type": 0,
+      "value": "在屏幕上显示频道台标"
     }
   ],
   "settingsManifest.ui.app_language.description": [

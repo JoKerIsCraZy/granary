@@ -237,6 +237,9 @@ profiles.farm.windmill
 # src/Granary.Core/ViewModels.
 requests.error.create
 requests.error.follow
+settings.liveBuffer.automatic
+settings.liveBuffer.extra
+settings.liveBuffer.serverDefault
 settings.nextUp.atEnd
 settings.nextUp.minutesBeforeEnd
 settings.nextUp.secondsBeforeEnd
@@ -358,6 +361,10 @@ settingsManifest.player.video_gravity.label
 settingsManifest.player.video_gravity.option.fill
 settingsManifest.player.video_gravity.option.fit
 settingsManifest.player.video_gravity.option.stretch
+settingsManifest.tv.live_buffer_seconds.description
+settingsManifest.tv.live_buffer_seconds.label
+settingsManifest.tv.on_screen_logos.description
+settingsManifest.tv.on_screen_logos.label
 settingsManifest.ui.app_language.description
 settingsManifest.ui.app_language.label
 settingsManifest.ui.app_language.unsetLabel

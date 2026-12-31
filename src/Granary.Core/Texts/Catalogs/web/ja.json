@@ -975,6 +975,47 @@
       "value": "通知を更新できませんでした"
     }
   ],
+  "settings.liveBuffer.automatic": [
+    {
+      "type": 0,
+      "value": "自動"
+    }
+  ],
+  "settings.liveBuffer.extra": [
+    {
+      "type": 6,
+      "value": "seconds",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": "秒追加"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "settings.liveBuffer.serverDefault": [
+    {
+      "type": 0,
+      "value": "サーバーのデフォルト（"
+    },
+    {
+      "type": 1,
+      "value": "value"
+    },
+    {
+      "type": 0,
+      "value": "）"
+    }
+  ],
   "settings.nextUp.atEnd": [
     {
       "type": 0,
@@ -1671,6 +1712,30 @@
     {
       "type": 0,
       "value": "引き伸ばし"
+    }
+  ],
+  "settingsManifest.tv.live_buffer_seconds.description": [
+    {
+      "type": 0,
+      "value": "バッファを追加して、不安定なチャンネルで再生が止まりにくくします。チャンネルを開くまでの時間が長くなり、ライブからの遅れも大きくなります。"
+    }
+  ],
+  "settingsManifest.tv.live_buffer_seconds.label": [
+    {
+      "type": 0,
+      "value": "ライブTVのバッファ"
+    }
+  ],
+  "settingsManifest.tv.on_screen_logos.description": [
+    {
+      "type": 0,
+      "value": "映像の隅にチャンネルのロゴを表示します。画面の焼き付きが気になる場合はオフにしてください。"
+    }
+  ],
+  "settingsManifest.tv.on_screen_logos.label": [
+    {
+      "type": 0,
+      "value": "画面上のチャンネルロゴ"
     }
   ],
   "settingsManifest.ui.app_language.description": [

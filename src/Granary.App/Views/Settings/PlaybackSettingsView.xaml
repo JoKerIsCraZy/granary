@@ -354,6 +354,27 @@
             </StackPanel>
         </controls:SettingsGroup>
 
+        <!-- How channels play, for a profile that has Live TV (the web's LiveBufferSetting.tsx): each row where the server knows the setting. -->
+        <controls:SettingsGroup Title="{x:Bind t:AppText.Get('web.tv.title')}" Visibility="{x:Bind LiveTv.IsShown, Mode=OneWay}">
+            <StackPanel>
+                <InfoBar IsOpen="{x:Bind controls:SettingsText.Has(LiveTv.ErrorMessage), Mode=OneWay}" Severity="Error" IsClosable="False"
+                         Message="{x:Bind LiveTv.ErrorMessage, Mode=OneWay}" Margin="0,0,0,16" />
+                <controls:SettingsRow Style="{StaticResource SiloSettingsFirstRowStyle}" Label="{x:Bind t:AppText.Get('settingsManifest.tv.live_buffer_seconds.label')}"
+                                      Description="{x:Bind t:AppText.Get('settingsManifest.tv.live_buffer_seconds.description')}"
+                                      Visibility="{x:Bind LiveTv.ShowsBuffer, Mode=OneWay}">
+                    <ComboBox Style="{StaticResource SiloSettingsComboBoxStyle}" ItemsSource="{x:Bind LiveTv.BufferChoices, Mode=OneWay}"
+                              SelectedItem="{x:Bind LiveTv.SelectedBuffer, Mode=TwoWay}"
+                              AutomationProperties.Name="{x:Bind t:AppText.Get('settingsManifest.tv.live_buffer_seconds.label')}" />
+                </controls:SettingsRow>
+                <controls:SettingsRow Style="{x:Bind LogosRowStyle(LiveTv.ShowsBuffer), Mode=OneWay}" Label="{x:Bind t:AppText.Get('settingsManifest.tv.on_screen_logos.label')}"
+                                      Description="{x:Bind t:AppText.Get('settingsManifest.tv.on_screen_logos.description')}"
+                                      Visibility="{x:Bind LiveTv.ShowsLogos, Mode=OneWay}">
+                    <ToggleSwitch Style="{StaticResource SiloSettingsSwitchStyle}" IsOn="{x:Bind LiveTv.ShowsScreenLogos, Mode=TwoWay}"
+                                  AutomationProperties.Name="{x:Bind t:AppText.Get('settingsManifest.tv.on_screen_logos.label')}" />
+                </controls:SettingsRow>
+            </StackPanel>
+        </controls:SettingsGroup>
+
         <StackPanel Padding="0,32,0,16" BorderThickness="0,1,0,0" BorderBrush="{StaticResource SiloSettingsHairlineBrush}" Spacing="8">
             <TextBlock Text="{x:Bind t:AppText.Get('web.settings.playback.seek.title')}" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" FontSize="16"
                        Foreground="{StaticResource SiloForegroundBrush}" AutomationProperties.HeadingLevel="Level2" />

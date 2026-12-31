@@ -1781,7 +1781,10 @@ entry is chosen, and a controller's bumpers, which go from the chosen entry, do 
   person, or the provider that supplied the marker.", both switches off by default and left out on a server from before
   settings contract 24, as on the web; auto-skip recaps and credits), Next episode ("Show Next Up": Off, At end,
   or 10 or 30 seconds, 1 or 2 minutes before end, and a time another client stored; Off only where the server knows
-  `playback.next_up_enabled`, settings contract 33; then auto-play),
+  `playback.next_up_enabled`, settings contract 33; then auto-play), Live (`LiveTvSettingsViewModel`, the web's
+  `LiveBufferSetting.tsx`; only for a profile that has Live TV, on a server that knows the settings: "Live TV buffer" with
+  "Server default (Automatic)", Automatic, 5 and 10 seconds extra, and an amount another client stored, for a profile that has live
+  channels; and the switch for channels' logos over the picture, which a channel that plays follows at once),
   Seek controls (rewind and fast-forward intervals).
 - **Player buttons** (`PlayerButtonsSettingsViewModel` on `PlayerButtonsLayout`; Granary's own, Silo's clients have no
   such editor): which buttons the right of the player's bar shows, and in which order, laid out as Navigation & Cards →
