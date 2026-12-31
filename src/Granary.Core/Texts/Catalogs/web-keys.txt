@@ -51,6 +51,9 @@ catalog.sort.series
 catalog.sort.title
 catalog.sort.year
 
+# The word over a collection's name on its page (src/Granary.App/Controls/CollectionHero.xaml.cs).
+collections.collection
+
 # Buttons on many pages: Back, Cancel, Done, Retry, Save, Try again (for example
 # src/Granary.App/Views/AddServerPage.xaml, src/Granary.App/Services/DialogConfirmation.cs and SaveLabel in
 # src/Granary.Core/ViewModels/Collections/CollectionEditorViewModel.cs). Sign out is a saved server's, in the server
@@ -1887,6 +1890,7 @@ web.catalog.filters.heading
 web.catalog.filters.libraryFallback
 
 # More of a library page's words, as above under catalog.sort.added.
+web.catalog.filters.loadingCount
 web.catalog.filters.locked
 web.catalog.filters.open
 web.catalog.filters.removeBadge
@@ -2316,6 +2320,7 @@ web.collections.page.wallServer
 web.collections.page.wallShared
 
 # More of the personal lists' words, as above under web.catalog.history.dialogBody.
+web.collections.pageActions.byline
 web.collections.pageActions.deleteTitle
 web.collections.pageActions.edit
 
@@ -2642,6 +2647,8 @@ web.detail.overview.createdBy
 web.detail.overview.directedBy
 
 # More of a title's page's words, as above under web.common.toast.subtitles.resetPreferenceFailed.
+web.detail.overview.less
+web.detail.overview.more
 web.detail.overview.revealHidden
 
 # More of a TMDB title's page's words, as above under requests.error.create.

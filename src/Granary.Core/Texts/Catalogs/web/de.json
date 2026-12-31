@@ -59,6 +59,12 @@
       "value": "Jahr"
     }
   ],
+  "collections.collection": [
+    {
+      "type": 0,
+      "value": "Sammlung"
+    }
+  ],
   "common.back": [
     {
       "type": 0,
@@ -14117,6 +14123,12 @@
       "value": "id"
     }
   ],
+  "web.catalog.filters.loadingCount": [
+    {
+      "type": 0,
+      "value": "Anzahl der Titel wird geladen"
+    }
+  ],
   "web.catalog.filters.locked": [
     {
       "type": 0,
@@ -16976,6 +16988,36 @@
       "value": "Mit mir geteilt"
     }
   ],
+  "web.collections.pageActions.byline": [
+    {
+      "type": 0,
+      "value": "von "
+    },
+    {
+      "type": 8,
+      "value": "name",
+      "children": [
+        {
+          "type": 1,
+          "value": "owner"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 8,
+      "value": "readOnly",
+      "children": [
+        {
+          "type": 0,
+          "value": "Schreibgeschützt"
+        }
+      ]
+    }
+  ],
   "web.collections.pageActions.deleteTitle": [
     {
       "type": 0,
@@ -18748,6 +18790,18 @@
     {
       "type": 0,
       "value": "Regie:"
+    }
+  ],
+  "web.detail.overview.less": [
+    {
+      "type": 0,
+      "value": "Weniger"
+    }
+  ],
+  "web.detail.overview.more": [
+    {
+      "type": 0,
+      "value": "Mehr"
     }
   ],
   "web.detail.overview.revealHidden": [

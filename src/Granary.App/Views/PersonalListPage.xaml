@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    Favorites, Watchlist, History or a collection, as Silo's web catalog page shows them: the list's name and what it
-    holds, the count on the right, the media and sort menus, and the posters. The watchlist adds the web's two line tabs
+    Favorites, Watchlist, History or a collection, as Silo's web catalog page shows them: the list's name with its count,
+    the media and sort menus, and the posters. A collection opens with a hero instead (CollectionHero), over its backdrop when it
+    has one, and its count stands after the menus. The watchlist adds the web's two line tabs
     when the server keeps titles the library does not have: In your library (the list) and Not in your library yet
     (WatchlistTitlesTab). The page is cached: Back keeps the list, the tab and the place.
 -->
@@ -29,262 +30,289 @@
             <Setter Property="BorderBrush" Value="#FFDC2626" />
             <Setter Property="Foreground" Value="White" />
         </Style>
+        <!-- The buttons of a collection's hero: the web's pill-primary and pill-glass. -->
+        <Style x:Key="HeroPrimaryPillStyle" TargetType="Button" BasedOn="{StaticResource SiloPrimaryButtonStyle}">
+            <Setter Property="Padding" Value="22,6" />
+            <Setter Property="FontSize" Value="13.5" />
+            <Setter Property="CharacterSpacing" Value="10" />
+        </Style>
+        <Style x:Key="HeroGlassPillStyle" TargetType="Button" BasedOn="{StaticResource SiloSecondaryButtonStyle}">
+            <Setter Property="Padding" Value="22,6" />
+            <Setter Property="FontFamily" Value="{StaticResource SiloFontBold}" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="FontSize" Value="13.5" />
+            <Setter Property="Background" Value="#1FE8E8EC" />
+        </Style>
     </Page.Resources>
 
     <ScrollViewer x:Name="Scroller" XYFocusKeyboardNavigation="Enabled">
-        <StackPanel Padding="{StaticResource SiloPagePadding}" Spacing="24">
-            <!-- "18 results" under the title, its line kept free until the count is known, so the grid does not move. -->
-            <controls:PageHeader Title="{x:Bind ViewModel.Title, Mode=OneWay}" Subtitle="{x:Bind CountLine(ViewModel.Grid.IsReady, ViewModel.Grid.IsEmpty, ViewModel.Grid.Total), Mode=OneWay}">
-                <controls:PageHeader.Actions>
-                    <!-- As the web's CollectionPageHero: Shuffle, then Edit and ⋯ Delete… for the profile's own. -->
-                    <StackPanel Orientation="Horizontal" Spacing="8">
-                        <Button Style="{StaticResource HistoryButtonStyle}" Command="{x:Bind ViewModel.Shuffle.StartCommand}"
-                                Visibility="{x:Bind ViewModel.Shuffle.IsAvailable, Mode=OneWay}" AutomationProperties.Name="{x:Bind t:AppText.Get('web.catalog.page.shuffle')}">
-                            <StackPanel Orientation="Horizontal" Spacing="8">
-                                <FontIcon Glyph="&#xE8B1;" FontSize="13" />
-                                <TextBlock Text="{x:Bind t:AppText.Get('web.catalog.page.shuffle')}" />
-                            </StackPanel>
-                        </Button>
-                        <Button Style="{StaticResource HistoryButtonStyle}" Command="{x:Bind ViewModel.EditCollectionCommand}"
-                                Visibility="{x:Bind ViewModel.CanEditCollection, Mode=OneWay}" AutomationProperties.Name="{x:Bind t:AppText.Get('web.collections.pageActions.edit')}">
-                            <StackPanel Orientation="Horizontal" Spacing="8">
-                                <FontIcon Glyph="&#xE70F;" FontSize="13" />
-                                <TextBlock Text="{x:Bind t:AppText.Get('web.collections.pageActions.edit')}" />
-                            </StackPanel>
-                        </Button>
-                        <Button Style="{StaticResource SiloIconButtonStyle}" Visibility="{x:Bind ViewModel.IsOwnCollection, Mode=OneWay}"
-                                AutomationProperties.Name="{x:Bind t:AppText.Get('web.collections.actions.moreActions')}"
-                                ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.collections.actions.moreActions')}">
-                            <FontIcon Glyph="&#xE712;" FontSize="16" />
-                            <Button.Flyout>
-                                <MenuFlyout Placement="BottomEdgeAlignedRight">
-                                    <MenuFlyoutItem Text="{x:Bind t:AppText.Get('web.collections.actions.delete')}" Command="{x:Bind ViewModel.DeleteCollectionCommand}">
-                                        <MenuFlyoutItem.Icon>
-                                            <FontIcon Glyph="&#xE74D;" />
-                                        </MenuFlyoutItem.Icon>
-                                    </MenuFlyoutItem>
-                                </MenuFlyout>
-                            </Button.Flyout>
-                        </Button>
-                    </StackPanel>
-                </controls:PageHeader.Actions>
-            </controls:PageHeader>
-
-            <TextBlock Text="{x:Bind ViewModel.CollectionNotice, Mode=OneWay}" Visibility="{x:Bind ViewModel.HasCollectionNotice, Mode=OneWay}"
-                       Foreground="{StaticResource SiloDestructiveBrush}" FontSize="13" TextWrapping="Wrap" />
-
-            <!-- The watchlist's tabs: the list, and the titles the library doesn't have yet with their count and an amber dot. -->
-            <Grid Visibility="{x:Bind ViewModel.ShowsTabs, Mode=OneWay}">
-                <Border Height="1" VerticalAlignment="Bottom" Background="{StaticResource SiloBorderBrush}" />
-                <StackPanel Orientation="Horizontal" Spacing="4" XYFocusKeyboardNavigation="Enabled" AutomationProperties.Name="{x:Bind t:AppText.Get('granary.watchlist.tabsName')}">
-                    <RadioButton GroupName="WatchlistTabs" Content="{x:Bind t:AppText.Get('web.library.watchlist.inLibraryTab')}" Style="{StaticResource SiloLineTabStyle}"
-                                 IsChecked="{x:Bind Not(ViewModel.IsTitlesTab), Mode=OneWay}" Checked="OnLibraryTabChecked" />
-                    <RadioButton GroupName="WatchlistTabs" Style="{StaticResource SiloLineTabStyle}" IsChecked="{x:Bind ViewModel.IsTitlesTab, Mode=OneWay}"
-                                 Checked="OnTitlesTabChecked"
-                                 AutomationProperties.Name="{x:Bind TitlesTabName(ViewModel.Titles.Count, ViewModel.Titles.NeedsAttention), Mode=OneWay}">
-                        <StackPanel Orientation="Horizontal" Spacing="6">
-                            <TextBlock Text="{x:Bind t:AppText.Get('web.library.watchlist.notInLibraryTab')}" />
-                            <Border MinWidth="20" Height="20" Padding="6,0" CornerRadius="10" Background="#33FFFFFF"
-                                    Visibility="{x:Bind ViewModel.Titles.HasCount, Mode=OneWay}">
-                                <TextBlock Text="{x:Bind ViewModel.Titles.Count, Mode=OneWay}" FontSize="10" FontFamily="{StaticResource SiloFontSemiBold}"
-                                           FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                            </Border>
-                            <Ellipse Width="8" Height="8" VerticalAlignment="Center" Fill="{StaticResource SiloAttentionDotBrush}"
-                                     Visibility="{x:Bind ViewModel.Titles.NeedsAttention, Mode=OneWay}" />
-                        </StackPanel>
-                    </RadioButton>
-                </StackPanel>
-            </Grid>
-
-            <!-- In your library: the list itself. -->
-            <StackPanel Spacing="24" Visibility="{x:Bind ViewModel.ShowsLibrary, Mode=OneWay}">
-                <!-- "All Media ▾", "List Order ▾": dark pills, as the library's sort and order; the applied filters as badges under them. -->
-                <StackPanel Spacing="12">
-                    <StackPanel Orientation="Horizontal" Spacing="10">
-                        <DropDownButton CornerRadius="{StaticResource SiloPillCornerRadius}" controls:Pill.IsEnabled="True" MinHeight="38" Padding="16,6,12,6"
-                                        FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" FontSize="13"
-                                        Background="#CC1C1C20" BorderBrush="{StaticResource SiloBorderBrush}" Content="{x:Bind ViewModel.ScopeLabel, Mode=OneWay}"
-                                        AutomationProperties.Name="{x:Bind ScopeName(ViewModel.ScopeLabel), Mode=OneWay}">
-                            <DropDownButton.Flyout>
-                                <MenuFlyout x:Name="ScopeMenu" Placement="BottomEdgeAlignedLeft" Opening="OnScopeMenuOpening" />
-                            </DropDownButton.Flyout>
-                        </DropDownButton>
-                        <DropDownButton CornerRadius="{StaticResource SiloPillCornerRadius}" controls:Pill.IsEnabled="True" MinHeight="38" Padding="16,6,12,6"
-                                        FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" FontSize="13"
-                                        Background="#CC1C1C20" BorderBrush="{StaticResource SiloBorderBrush}" Content="{x:Bind ViewModel.SortLabel, Mode=OneWay}"
-                                        AutomationProperties.Name="{x:Bind SortName(ViewModel.SortLabel), Mode=OneWay}">
-                            <DropDownButton.Flyout>
-                                <MenuFlyout x:Name="SortMenu" Placement="BottomEdgeAlignedLeft" Opening="OnSortMenuOpening" />
-                            </DropDownButton.Flyout>
-                        </DropDownButton>
-                        <DropDownButton CornerRadius="{StaticResource SiloPillCornerRadius}" controls:Pill.IsEnabled="True" MinHeight="38" Padding="16,6,12,6"
-                                        FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" FontSize="13"
-                                        Background="#CC1C1C20" BorderBrush="{StaticResource SiloBorderBrush}" Content="{x:Bind ViewModel.OrderLabel, Mode=OneWay}"
-                                        Visibility="{x:Bind ViewModel.IsOrderShown, Mode=OneWay}"
-                                        AutomationProperties.Name="{x:Bind OrderName(ViewModel.OrderLabel), Mode=OneWay}">
-                            <DropDownButton.Flyout>
-                                <MenuFlyout Placement="BottomEdgeAlignedLeft">
-                                    <RadioMenuFlyoutItem Text="{x:Bind t:AppText.Get('web.catalog.sort.ascending')}" GroupName="ListOrder" Command="{x:Bind ViewModel.SortAscendingCommand}"
-                                                         IsChecked="{x:Bind Not(ViewModel.IsDescending), Mode=OneWay}" />
-                                    <RadioMenuFlyoutItem Text="{x:Bind t:AppText.Get('web.catalog.sort.descending')}" GroupName="ListOrder" Command="{x:Bind ViewModel.SortDescendingCommand}"
-                                                         IsChecked="{x:Bind ViewModel.IsDescending, Mode=OneWay}" />
-                                </MenuFlyout>
-                            </DropDownButton.Flyout>
-                        </DropDownButton>
-                        <controls:CatalogFiltersButton x:Name="FiltersButton" Filters="{x:Bind ViewModel.Filters}" />
-                    </StackPanel>
-                    <controls:ActiveFilterBadges Filters="{x:Bind ViewModel.Filters}" FiltersButton="{x:Bind FiltersButton}"
-                                                 Visibility="{x:Bind ViewModel.Filters.HasBadges, Mode=OneWay}" />
-                </StackPanel>
-
-                <!--
-                    History's watch data, as the web's panel: what removing does, and Select; while selecting, the count,
-                    Select Loaded, Clear, Remove Selected (asks first) and Done. The cards then pick on a click.
-                -->
-                <Border Visibility="{x:Bind ViewModel.IsHistory, Mode=OneWay}" CornerRadius="16" Padding="16" Background="#E61C1C20"
-                        BorderBrush="{StaticResource SiloBorderBrush}" BorderThickness="1">
-                    <Grid ColumnSpacing="16" RowSpacing="12">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="Auto" />
-                        </Grid.ColumnDefinitions>
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                        </Grid.RowDefinitions>
-                        <StackPanel Spacing="4" VerticalAlignment="Center">
-                            <TextBlock Text="{x:Bind t:AppText.Get('web.catalog.page.historyHeading')}" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" FontSize="14"
-                                       Foreground="{StaticResource SiloForegroundBrush}" AutomationProperties.HeadingLevel="Level2" />
-                            <TextBlock Text="{x:Bind t:AppText.Get('web.catalog.page.historyBody')}" FontSize="13"
-                                       Foreground="{StaticResource SiloMutedBrush}" TextWrapping="Wrap" />
-                        </StackPanel>
-                        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
-                            <Button Style="{StaticResource HistoryButtonStyle}" Command="{x:Bind ViewModel.StartSelectingCommand}"
-                                    Visibility="{x:Bind Unless(ViewModel.Selection.IsActive), Mode=OneWay}" AutomationProperties.Name="{x:Bind t:AppText.Get('web.catalog.page.select')}">
+        <Grid>
+            <controls:CollectionBackdrop x:Name="Backdrop" VerticalAlignment="Top" Title="{x:Bind ViewModel.CollectionBackdrop, Mode=OneWay}" />
+            <StackPanel Padding="{StaticResource SiloPagePadding}" Spacing="24">
+                <!-- "18 results" under the title, its line kept free until the count is known, so the grid does not move. -->
+                <controls:PageHeader Title="{x:Bind ViewModel.Title, Mode=OneWay}" Visibility="{x:Bind Unless(ViewModel.IsCollection), Mode=OneWay}"
+                                     Subtitle="{x:Bind CountLine(ViewModel.Grid.IsReady, ViewModel.Grid.IsEmpty, ViewModel.Grid.Total), Mode=OneWay}" />
+                <controls:CollectionHero x:Name="Hero" Title="{x:Bind ViewModel.Title, Mode=OneWay}" Description="{x:Bind ViewModel.CollectionDescription, Mode=OneWay}"
+                                         Byline="{x:Bind ViewModel.CollectionByline, Mode=OneWay}" Visibility="{x:Bind ViewModel.IsCollection, Mode=OneWay}">
+                    <controls:CollectionHero.Actions>
+                        <!-- As the web's CollectionPageHero: Shuffle, then Edit and ⋯ Delete… for the profile's own. -->
+                        <StackPanel Orientation="Horizontal" Spacing="12">
+                            <Button Style="{StaticResource HeroPrimaryPillStyle}" Command="{x:Bind ViewModel.Shuffle.StartCommand}"
+                                    Visibility="{x:Bind ViewModel.Shuffle.IsAvailable, Mode=OneWay}" AutomationProperties.Name="{x:Bind t:AppText.Get('web.catalog.page.shuffle')}">
                                 <StackPanel Orientation="Horizontal" Spacing="8">
-                                    <FontIcon Glyph="&#xE73A;" FontSize="13" />
-                                    <TextBlock Text="{x:Bind t:AppText.Get('web.catalog.page.select')}" />
+                                    <FontIcon Glyph="&#xE8B1;" FontSize="16" />
+                                    <TextBlock Text="{x:Bind t:AppText.Get('web.catalog.page.shuffle')}" />
                                 </StackPanel>
                             </Button>
-                            <StackPanel Orientation="Horizontal" Spacing="8" Visibility="{x:Bind ViewModel.Selection.IsActive, Mode=OneWay}">
-                                <TextBlock Text="{x:Bind ViewModel.Selection.CountText, Mode=OneWay}" FontSize="13" VerticalAlignment="Center"
-                                           Foreground="{StaticResource SiloMutedBrush}" AutomationProperties.LiveSetting="Polite" />
-                                <Button Content="{x:Bind t:AppText.Get('web.catalog.page.selectLoaded')}" Style="{StaticResource HistoryButtonStyle}" Command="{x:Bind ViewModel.SelectLoadedCommand}" />
-                                <Button Content="{x:Bind t:AppText.Get('web.catalog.page.clearSelection')}" Style="{StaticResource HistoryGhostButtonStyle}" Command="{x:Bind ViewModel.ClearSelectionCommand}" />
-                                <Button Style="{StaticResource HistoryRemoveButtonStyle}" Click="OnRemoveSelectedClick"
-                                        IsEnabled="{x:Bind ViewModel.Selection.HasPicks, Mode=OneWay}" AutomationProperties.Name="{x:Bind t:AppText.Get('web.catalog.page.removeSelected')}">
-                                    <StackPanel Orientation="Horizontal" Spacing="8">
-                                        <FontIcon Glyph="&#xE74D;" FontSize="13" />
-                                        <TextBlock Text="{x:Bind t:AppText.Get('web.catalog.page.removeSelected')}" />
-                                    </StackPanel>
-                                </Button>
-                                <Button Style="{StaticResource HistoryGhostButtonStyle}" Command="{x:Bind ViewModel.StopSelectingCommand}"
-                                        AutomationProperties.Name="{x:Bind t:AppText.Get('web.catalog.page.doneSelecting')}">
-                                    <StackPanel Orientation="Horizontal" Spacing="8">
-                                        <FontIcon Glyph="&#xE711;" FontSize="12" />
-                                        <TextBlock Text="{x:Bind t:AppText.Get('web.catalog.page.doneSelecting')}" />
-                                    </StackPanel>
-                                </Button>
-                            </StackPanel>
+                            <Button Style="{StaticResource HeroGlassPillStyle}" Command="{x:Bind ViewModel.EditCollectionCommand}"
+                                    Visibility="{x:Bind ViewModel.CanEditCollection, Mode=OneWay}" AutomationProperties.Name="{x:Bind t:AppText.Get('web.collections.pageActions.edit')}">
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <FontIcon Glyph="&#xE70F;" FontSize="16" />
+                                    <TextBlock Text="{x:Bind t:AppText.Get('web.collections.pageActions.edit')}" />
+                                </StackPanel>
+                            </Button>
+                            <Button Style="{StaticResource HeroGlassPillStyle}" Width="44" Padding="0" Visibility="{x:Bind ViewModel.IsOwnCollection, Mode=OneWay}"
+                                    AutomationProperties.Name="{x:Bind t:AppText.Get('web.collections.actions.moreActions')}"
+                                    ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.collections.actions.moreActions')}">
+                                <FontIcon Glyph="&#xE712;" FontSize="16" />
+                                <Button.Flyout>
+                                    <MenuFlyout Placement="BottomEdgeAlignedRight">
+                                        <MenuFlyoutItem Text="{x:Bind t:AppText.Get('web.collections.actions.delete')}" Command="{x:Bind ViewModel.DeleteCollectionCommand}">
+                                            <MenuFlyoutItem.Icon>
+                                                <FontIcon Glyph="&#xE74D;" />
+                                            </MenuFlyoutItem.Icon>
+                                        </MenuFlyoutItem>
+                                    </MenuFlyout>
+                                </Button.Flyout>
+                            </Button>
                         </StackPanel>
-                        <TextBlock Grid.Row="1" Grid.ColumnSpan="2" Text="{x:Bind ViewModel.RemovalNotice, Mode=OneWay}" FontSize="13" TextWrapping="Wrap"
-                                   Visibility="{x:Bind ViewModel.HasRemovalNotice, Mode=OneWay}" AutomationProperties.LiveSetting="Assertive"
-                                   Foreground="{x:Bind NoticeBrush(ViewModel.RemovalFailed), Mode=OneWay}" />
-                    </Grid>
-                </Border>
+                    </controls:CollectionHero.Actions>
+                </controls:CollectionHero>
 
-                <!-- A title the watchlist could not lose is back in its place: the web's toast words say so. -->
-                <TextBlock Text="{x:Bind ViewModel.RemovalNotice, Mode=OneWay}" Style="{StaticResource SiloBodyTextStyle}" Foreground="{StaticResource SiloDestructiveBrush}"
-                           TextWrapping="Wrap" Visibility="{x:Bind ViewModel.ShowsWatchlistNotice, Mode=OneWay}" AutomationProperties.LiveSetting="Assertive" />
+                <TextBlock Text="{x:Bind ViewModel.CollectionNotice, Mode=OneWay}" Visibility="{x:Bind ViewModel.HasCollectionNotice, Mode=OneWay}"
+                           Foreground="{StaticResource SiloDestructiveBrush}" FontSize="13" TextWrapping="Wrap" />
 
-                <ProgressRing IsActive="{x:Bind ViewModel.Grid.IsLoading, Mode=OneWay}" Visibility="{x:Bind ViewModel.Grid.IsLoading, Mode=OneWay}"
-                              Width="32" Height="32" Margin="0,48" HorizontalAlignment="Center" AutomationProperties.Name="{x:Bind t:AppText.Get('granary.lists.loadingTitles')}" />
-                <StackPanel Visibility="{x:Bind ViewModel.Grid.HasError, Mode=OneWay}" Spacing="16" Margin="0,48" HorizontalAlignment="Center">
-                    <TextBlock Text="{x:Bind ViewModel.Grid.ErrorMessage, Mode=OneWay}" Style="{StaticResource SiloBodyTextStyle}" TextAlignment="Center" />
-                    <Button Content="{x:Bind t:AppText.Get('common.retry')}" Style="{StaticResource SiloSecondaryButtonStyle}" HorizontalAlignment="Center"
-                            Command="{x:Bind ViewModel.Grid.RetryCommand}" />
-                </StackPanel>
-                <TextBlock Visibility="{x:Bind FirstOnly(ViewModel.Grid.IsEmpty, ViewModel.IsNarrowed), Mode=OneWay}" Margin="0,48" HorizontalAlignment="Center"
-                           Style="{StaticResource SiloBodyTextStyle}" Foreground="{StaticResource SiloMutedBrush}" Text="{x:Bind t:AppText.Get('web.catalog.grid.noItems')}" />
-                <!-- Filters that leave nothing: the library page's words, and the way back. -->
-                <StackPanel Visibility="{x:Bind Both(ViewModel.Grid.IsEmpty, ViewModel.IsNarrowed), Mode=OneWay}" Spacing="16" Margin="0,48"
-                            HorizontalAlignment="Center">
-                    <TextBlock Text="{x:Bind t:AppText.Get('web.library.browse.noMatches')}" Style="{StaticResource SiloRowTitleTextStyle}" HorizontalAlignment="Center" />
-                    <Button Content="{x:Bind t:AppText.Get('web.library.browse.clearFilters')}" Style="{StaticResource SiloSecondaryButtonStyle}" HorizontalAlignment="Center"
-                            Command="{x:Bind ViewModel.ClearFiltersCommand}" />
-                </StackPanel>
-
-                <controls:MediaGrid x:Name="ListGrid" ItemsSource="{x:Bind ViewModel.Grid.Cards, Mode=OneWay}"
-                                    CardInvokedCommand="{x:Bind ViewModel.OpenItemCommand}" Selection="{x:Bind ViewModel.Selection}"
-                                    ViewportCommand="{x:Bind ViewModel.Grid.ShowViewportCommand}"
-                                    Visibility="{x:Bind ViewModel.Grid.IsReady, Mode=OneWay}" />
-
-                <StackPanel Visibility="{x:Bind ViewModel.Grid.HasPageError, Mode=OneWay}" Orientation="Horizontal" Spacing="12" HorizontalAlignment="Center">
-                    <TextBlock Text="{x:Bind t:AppText.Get('web.library.browse.someItemsFailed')}" Style="{StaticResource SiloCaptionTextStyle}" VerticalAlignment="Center" />
-                    <Button Content="{x:Bind t:AppText.Get('common.retry')}" Style="{StaticResource SiloSecondaryButtonStyle}" Command="{x:Bind ViewModel.Grid.RetryPagesCommand}" />
-                </StackPanel>
-            </StackPanel>
-
-            <!-- Not in your library yet: the web's WatchlistTitlesTab. -->
-            <StackPanel Spacing="24" Visibility="{x:Bind ViewModel.ShowsTitles, Mode=OneWay}">
-                <ProgressRing IsActive="{x:Bind ViewModel.Titles.IsLoading, Mode=OneWay}" Visibility="{x:Bind ViewModel.Titles.IsLoading, Mode=OneWay}"
-                              Width="32" Height="32" Margin="0,48" HorizontalAlignment="Center" AutomationProperties.Name="{x:Bind t:AppText.Get('granary.lists.loadingTitles')}" />
-
-                <Border Visibility="{x:Bind ViewModel.Titles.HasError, Mode=OneWay}" BorderBrush="{StaticResource SiloBorderBrush}" BorderThickness="1"
-                        CornerRadius="20" Padding="16,64">
-                    <StackPanel Spacing="12" HorizontalAlignment="Center">
-                        <TextBlock Text="{x:Bind t:AppText.Get('web.library.watchlist.loadFailed')}" Style="{StaticResource SiloBodyTextStyle}" FontSize="16"
-                                   FontFamily="{StaticResource SiloFontMedium}" FontWeight="Medium" HorizontalAlignment="Center"
-                                   AutomationProperties.LiveSetting="Assertive" />
-                        <Button Style="{StaticResource SiloSecondaryButtonStyle}" HorizontalAlignment="Center" Command="{x:Bind ViewModel.Titles.RetryCommand}"
-                                AutomationProperties.Name="{x:Bind t:AppText.Get('common.retry')}">
-                            <StackPanel Orientation="Horizontal" Spacing="8">
-                                <FontIcon Glyph="&#xE72C;" FontSize="14" />
-                                <TextBlock Text="{x:Bind t:AppText.Get('common.retry')}" />
+                <!-- The watchlist's tabs: the list, and the titles the library doesn't have yet with their count and an amber dot. -->
+                <Grid Visibility="{x:Bind ViewModel.ShowsTabs, Mode=OneWay}">
+                    <Border Height="1" VerticalAlignment="Bottom" Background="{StaticResource SiloBorderBrush}" />
+                    <StackPanel Orientation="Horizontal" Spacing="4" XYFocusKeyboardNavigation="Enabled" AutomationProperties.Name="{x:Bind t:AppText.Get('granary.watchlist.tabsName')}">
+                        <RadioButton GroupName="WatchlistTabs" Content="{x:Bind t:AppText.Get('web.library.watchlist.inLibraryTab')}" Style="{StaticResource SiloLineTabStyle}"
+                                     IsChecked="{x:Bind Not(ViewModel.IsTitlesTab), Mode=OneWay}" Checked="OnLibraryTabChecked" />
+                        <RadioButton GroupName="WatchlistTabs" Style="{StaticResource SiloLineTabStyle}" IsChecked="{x:Bind ViewModel.IsTitlesTab, Mode=OneWay}"
+                                     Checked="OnTitlesTabChecked"
+                                     AutomationProperties.Name="{x:Bind TitlesTabName(ViewModel.Titles.Count, ViewModel.Titles.NeedsAttention), Mode=OneWay}">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <TextBlock Text="{x:Bind t:AppText.Get('web.library.watchlist.notInLibraryTab')}" />
+                                <Border MinWidth="20" Height="20" Padding="6,0" CornerRadius="10" Background="#33FFFFFF"
+                                        Visibility="{x:Bind ViewModel.Titles.HasCount, Mode=OneWay}">
+                                    <TextBlock Text="{x:Bind ViewModel.Titles.Count, Mode=OneWay}" FontSize="10" FontFamily="{StaticResource SiloFontSemiBold}"
+                                               FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                </Border>
+                                <Ellipse Width="8" Height="8" VerticalAlignment="Center" Fill="{StaticResource SiloAttentionDotBrush}"
+                                         Visibility="{x:Bind ViewModel.Titles.NeedsAttention, Mode=OneWay}" />
                             </StackPanel>
-                        </Button>
-                    </StackPanel>
-                </Border>
-
-                <!-- Nothing waiting: a dashed box, as the web's. -->
-                <Grid Visibility="{x:Bind ViewModel.Titles.IsEmpty, Mode=OneWay}">
-                    <Rectangle RadiusX="20" RadiusY="20" Stroke="{StaticResource SiloBorderBrush}" StrokeThickness="1" StrokeDashArray="4,3" />
-                    <StackPanel Spacing="12" Padding="16,64" HorizontalAlignment="Center">
-                        <controls:BookmarkIcon Width="32" Height="32" HorizontalAlignment="Center" Foreground="{StaticResource SiloMutedBrush}"
-                                               AutomationProperties.AccessibilityView="Raw" />
-                        <TextBlock Text="{x:Bind t:AppText.Get('web.library.watchlist.emptyTitle')}" Style="{StaticResource SiloBodyTextStyle}" FontSize="16"
-                                   FontFamily="{StaticResource SiloFontMedium}" FontWeight="Medium" HorizontalAlignment="Center" />
-                        <TextBlock Text="{x:Bind t:AppText.Get('web.library.watchlist.emptyBody')}"
-                                   Style="{StaticResource SiloBodyTextStyle}" FontSize="14" Foreground="{StaticResource SiloMutedBrush}" MaxWidth="448"
-                                   TextWrapping="Wrap" TextAlignment="Center" HorizontalAlignment="Center" />
-                        <Button Style="{StaticResource SiloSecondaryButtonStyle}" HorizontalAlignment="Center" Command="{x:Bind ViewModel.Titles.BrowseDiscoverCommand}"
-                                AutomationProperties.Name="{x:Bind t:AppText.Get('web.library.watchlist.browseDiscover')}">
-                            <StackPanel Orientation="Horizontal" Spacing="8">
-                                <FontIcon Glyph="&#xE909;" FontSize="14" />
-                                <TextBlock Text="{x:Bind t:AppText.Get('web.library.watchlist.browseDiscover')}" />
-                            </StackPanel>
-                        </Button>
+                        </RadioButton>
                     </StackPanel>
                 </Grid>
 
-                <!-- What these titles are, and the way to more. -->
-                <Border Visibility="{x:Bind ViewModel.Titles.IsReady, Mode=OneWay}" Background="{StaticResource SiloSurfaceBrush}" CornerRadius="16" Padding="16">
-                    <Grid ColumnSpacing="16">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="Auto" />
-                        </Grid.ColumnDefinitions>
-                        <TextBlock Text="{x:Bind ViewModel.Titles.Hint, Mode=OneWay}" Style="{StaticResource SiloBodyTextStyle}" FontSize="14"
-                                   Foreground="{StaticResource SiloMutedBrush}" TextWrapping="Wrap" VerticalAlignment="Center" />
-                        <HyperlinkButton Grid.Column="1" Content="{x:Bind t:AppText.Get('web.library.watchlist.findMore')}" VerticalAlignment="Center" Padding="4,2"
-                                         FontFamily="{StaticResource SiloFontMedium}" FontWeight="Medium" FontSize="14"
-                                         Foreground="{StaticResource SiloPrimaryBrush}" Command="{x:Bind ViewModel.Titles.BrowseDiscoverCommand}" />
-                    </Grid>
-                </Border>
+                <!-- In your library: the list itself. -->
+                <StackPanel Spacing="24" Visibility="{x:Bind ViewModel.ShowsLibrary, Mode=OneWay}">
+                    <!-- "All Media ▾", "List Order ▾": dark pills, as the library's sort and order; the applied filters as badges under them. -->
+                    <StackPanel Spacing="12">
+                        <StackPanel Orientation="Horizontal" Spacing="10">
+                            <DropDownButton CornerRadius="{StaticResource SiloPillCornerRadius}" controls:Pill.IsEnabled="True" MinHeight="38" Padding="16,6,12,6"
+                                            FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" FontSize="13"
+                                            Background="#CC1C1C20" BorderBrush="{StaticResource SiloBorderBrush}" Content="{x:Bind ViewModel.ScopeLabel, Mode=OneWay}"
+                                            AutomationProperties.Name="{x:Bind ScopeName(ViewModel.ScopeLabel), Mode=OneWay}">
+                                <DropDownButton.Flyout>
+                                    <MenuFlyout x:Name="ScopeMenu" Placement="BottomEdgeAlignedLeft" Opening="OnScopeMenuOpening" />
+                                </DropDownButton.Flyout>
+                            </DropDownButton>
+                            <DropDownButton CornerRadius="{StaticResource SiloPillCornerRadius}" controls:Pill.IsEnabled="True" MinHeight="38" Padding="16,6,12,6"
+                                            FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" FontSize="13"
+                                            Background="#CC1C1C20" BorderBrush="{StaticResource SiloBorderBrush}" Content="{x:Bind ViewModel.SortLabel, Mode=OneWay}"
+                                            AutomationProperties.Name="{x:Bind SortName(ViewModel.SortLabel), Mode=OneWay}">
+                                <DropDownButton.Flyout>
+                                    <MenuFlyout x:Name="SortMenu" Placement="BottomEdgeAlignedLeft" Opening="OnSortMenuOpening" />
+                                </DropDownButton.Flyout>
+                            </DropDownButton>
+                            <DropDownButton CornerRadius="{StaticResource SiloPillCornerRadius}" controls:Pill.IsEnabled="True" MinHeight="38" Padding="16,6,12,6"
+                                            FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" FontSize="13"
+                                            Background="#CC1C1C20" BorderBrush="{StaticResource SiloBorderBrush}" Content="{x:Bind ViewModel.OrderLabel, Mode=OneWay}"
+                                            Visibility="{x:Bind ViewModel.IsOrderShown, Mode=OneWay}"
+                                            AutomationProperties.Name="{x:Bind OrderName(ViewModel.OrderLabel), Mode=OneWay}">
+                                <DropDownButton.Flyout>
+                                    <MenuFlyout Placement="BottomEdgeAlignedLeft">
+                                        <RadioMenuFlyoutItem Text="{x:Bind t:AppText.Get('web.catalog.sort.ascending')}" GroupName="ListOrder" Command="{x:Bind ViewModel.SortAscendingCommand}"
+                                                             IsChecked="{x:Bind Not(ViewModel.IsDescending), Mode=OneWay}" />
+                                        <RadioMenuFlyoutItem Text="{x:Bind t:AppText.Get('web.catalog.sort.descending')}" GroupName="ListOrder" Command="{x:Bind ViewModel.SortDescendingCommand}"
+                                                             IsChecked="{x:Bind ViewModel.IsDescending, Mode=OneWay}" />
+                                    </MenuFlyout>
+                                </DropDownButton.Flyout>
+                            </DropDownButton>
+                            <controls:CatalogFiltersButton x:Name="FiltersButton" Filters="{x:Bind ViewModel.Filters}" />
+                            <!-- A collection's count, "36 titles": its hero has none. -->
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Visibility="{x:Bind ViewModel.IsCollection, Mode=OneWay}">
+                                <ProgressRing Width="16" Height="16" IsActive="{x:Bind ViewModel.Grid.IsLoading, Mode=OneWay}"
+                                              Visibility="{x:Bind ViewModel.Grid.IsLoading, Mode=OneWay}" Foreground="{StaticResource SiloMutedBrush}"
+                                              AutomationProperties.Name="{x:Bind t:AppText.Get('web.catalog.filters.loadingCount')}" />
+                                <TextBlock Text="{x:Bind TitleCount(ViewModel.Grid.IsReady, ViewModel.Grid.IsEmpty, ViewModel.Grid.Total), Mode=OneWay}" FontSize="14"
+                                           Foreground="{StaticResource SiloMutedBrush}" AutomationProperties.LiveSetting="Polite" />
+                            </StackPanel>
+                        </StackPanel>
+                        <controls:ActiveFilterBadges Filters="{x:Bind ViewModel.Filters}" FiltersButton="{x:Bind FiltersButton}"
+                                                     Visibility="{x:Bind ViewModel.Filters.HasBadges, Mode=OneWay}" />
+                    </StackPanel>
 
-                <controls:MediaGrid ItemsSource="{x:Bind ViewModel.Titles.Cards, Mode=OneWay}" CardInvokedCommand="{x:Bind ViewModel.Titles.OpenCardCommand}"
-                                    Visibility="{x:Bind ViewModel.Titles.IsReady, Mode=OneWay}" />
+                    <!--
+                        History's watch data, as the web's panel: what removing does, and Select; while selecting, the count,
+                        Select Loaded, Clear, Remove Selected (asks first) and Done. The cards then pick on a click.
+                    -->
+                    <Border Visibility="{x:Bind ViewModel.IsHistory, Mode=OneWay}" CornerRadius="16" Padding="16" Background="#E61C1C20"
+                            BorderBrush="{StaticResource SiloBorderBrush}" BorderThickness="1">
+                        <Grid ColumnSpacing="16" RowSpacing="12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <StackPanel Spacing="4" VerticalAlignment="Center">
+                                <TextBlock Text="{x:Bind t:AppText.Get('web.catalog.page.historyHeading')}" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" FontSize="14"
+                                           Foreground="{StaticResource SiloForegroundBrush}" AutomationProperties.HeadingLevel="Level2" />
+                                <TextBlock Text="{x:Bind t:AppText.Get('web.catalog.page.historyBody')}" FontSize="13"
+                                           Foreground="{StaticResource SiloMutedBrush}" TextWrapping="Wrap" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                                <Button Style="{StaticResource HistoryButtonStyle}" Command="{x:Bind ViewModel.StartSelectingCommand}"
+                                        Visibility="{x:Bind Unless(ViewModel.Selection.IsActive), Mode=OneWay}" AutomationProperties.Name="{x:Bind t:AppText.Get('web.catalog.page.select')}">
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <FontIcon Glyph="&#xE73A;" FontSize="13" />
+                                        <TextBlock Text="{x:Bind t:AppText.Get('web.catalog.page.select')}" />
+                                    </StackPanel>
+                                </Button>
+                                <StackPanel Orientation="Horizontal" Spacing="8" Visibility="{x:Bind ViewModel.Selection.IsActive, Mode=OneWay}">
+                                    <TextBlock Text="{x:Bind ViewModel.Selection.CountText, Mode=OneWay}" FontSize="13" VerticalAlignment="Center"
+                                               Foreground="{StaticResource SiloMutedBrush}" AutomationProperties.LiveSetting="Polite" />
+                                    <Button Content="{x:Bind t:AppText.Get('web.catalog.page.selectLoaded')}" Style="{StaticResource HistoryButtonStyle}" Command="{x:Bind ViewModel.SelectLoadedCommand}" />
+                                    <Button Content="{x:Bind t:AppText.Get('web.catalog.page.clearSelection')}" Style="{StaticResource HistoryGhostButtonStyle}" Command="{x:Bind ViewModel.ClearSelectionCommand}" />
+                                    <Button Style="{StaticResource HistoryRemoveButtonStyle}" Click="OnRemoveSelectedClick"
+                                            IsEnabled="{x:Bind ViewModel.Selection.HasPicks, Mode=OneWay}" AutomationProperties.Name="{x:Bind t:AppText.Get('web.catalog.page.removeSelected')}">
+                                        <StackPanel Orientation="Horizontal" Spacing="8">
+                                            <FontIcon Glyph="&#xE74D;" FontSize="13" />
+                                            <TextBlock Text="{x:Bind t:AppText.Get('web.catalog.page.removeSelected')}" />
+                                        </StackPanel>
+                                    </Button>
+                                    <Button Style="{StaticResource HistoryGhostButtonStyle}" Command="{x:Bind ViewModel.StopSelectingCommand}"
+                                            AutomationProperties.Name="{x:Bind t:AppText.Get('web.catalog.page.doneSelecting')}">
+                                        <StackPanel Orientation="Horizontal" Spacing="8">
+                                            <FontIcon Glyph="&#xE711;" FontSize="12" />
+                                            <TextBlock Text="{x:Bind t:AppText.Get('web.catalog.page.doneSelecting')}" />
+                                        </StackPanel>
+                                    </Button>
+                                </StackPanel>
+                            </StackPanel>
+                            <TextBlock Grid.Row="1" Grid.ColumnSpan="2" Text="{x:Bind ViewModel.RemovalNotice, Mode=OneWay}" FontSize="13" TextWrapping="Wrap"
+                                       Visibility="{x:Bind ViewModel.HasRemovalNotice, Mode=OneWay}" AutomationProperties.LiveSetting="Assertive"
+                                       Foreground="{x:Bind NoticeBrush(ViewModel.RemovalFailed), Mode=OneWay}" />
+                        </Grid>
+                    </Border>
+
+                    <!-- A title the watchlist could not lose is back in its place: the web's toast words say so. -->
+                    <TextBlock Text="{x:Bind ViewModel.RemovalNotice, Mode=OneWay}" Style="{StaticResource SiloBodyTextStyle}" Foreground="{StaticResource SiloDestructiveBrush}"
+                               TextWrapping="Wrap" Visibility="{x:Bind ViewModel.ShowsWatchlistNotice, Mode=OneWay}" AutomationProperties.LiveSetting="Assertive" />
+
+                    <ProgressRing IsActive="{x:Bind ViewModel.Grid.IsLoading, Mode=OneWay}" Visibility="{x:Bind ViewModel.Grid.IsLoading, Mode=OneWay}"
+                                  Width="32" Height="32" Margin="0,48" HorizontalAlignment="Center" AutomationProperties.Name="{x:Bind t:AppText.Get('granary.lists.loadingTitles')}" />
+                    <StackPanel Visibility="{x:Bind ViewModel.Grid.HasError, Mode=OneWay}" Spacing="16" Margin="0,48" HorizontalAlignment="Center">
+                        <TextBlock Text="{x:Bind ViewModel.Grid.ErrorMessage, Mode=OneWay}" Style="{StaticResource SiloBodyTextStyle}" TextAlignment="Center" />
+                        <Button Content="{x:Bind t:AppText.Get('common.retry')}" Style="{StaticResource SiloSecondaryButtonStyle}" HorizontalAlignment="Center"
+                                Command="{x:Bind ViewModel.Grid.RetryCommand}" />
+                    </StackPanel>
+                    <TextBlock Visibility="{x:Bind FirstOnly(ViewModel.Grid.IsEmpty, ViewModel.IsNarrowed), Mode=OneWay}" Margin="0,48" HorizontalAlignment="Center"
+                               Style="{StaticResource SiloBodyTextStyle}" Foreground="{StaticResource SiloMutedBrush}" Text="{x:Bind t:AppText.Get('web.catalog.grid.noItems')}" />
+                    <!-- Filters that leave nothing: the library page's words, and the way back. -->
+                    <StackPanel Visibility="{x:Bind Both(ViewModel.Grid.IsEmpty, ViewModel.IsNarrowed), Mode=OneWay}" Spacing="16" Margin="0,48"
+                                HorizontalAlignment="Center">
+                        <TextBlock Text="{x:Bind t:AppText.Get('web.library.browse.noMatches')}" Style="{StaticResource SiloRowTitleTextStyle}" HorizontalAlignment="Center" />
+                        <Button Content="{x:Bind t:AppText.Get('web.library.browse.clearFilters')}" Style="{StaticResource SiloSecondaryButtonStyle}" HorizontalAlignment="Center"
+                                Command="{x:Bind ViewModel.ClearFiltersCommand}" />
+                    </StackPanel>
+
+                    <controls:MediaGrid x:Name="ListGrid" ItemsSource="{x:Bind ViewModel.Grid.Cards, Mode=OneWay}"
+                                        CardInvokedCommand="{x:Bind ViewModel.OpenItemCommand}" Selection="{x:Bind ViewModel.Selection}"
+                                        ViewportCommand="{x:Bind ViewModel.Grid.ShowViewportCommand}"
+                                        Visibility="{x:Bind ViewModel.Grid.IsReady, Mode=OneWay}" />
+
+                    <StackPanel Visibility="{x:Bind ViewModel.Grid.HasPageError, Mode=OneWay}" Orientation="Horizontal" Spacing="12" HorizontalAlignment="Center">
+                        <TextBlock Text="{x:Bind t:AppText.Get('web.library.browse.someItemsFailed')}" Style="{StaticResource SiloCaptionTextStyle}" VerticalAlignment="Center" />
+                        <Button Content="{x:Bind t:AppText.Get('common.retry')}" Style="{StaticResource SiloSecondaryButtonStyle}" Command="{x:Bind ViewModel.Grid.RetryPagesCommand}" />
+                    </StackPanel>
+                </StackPanel>
+
+                <!-- Not in your library yet: the web's WatchlistTitlesTab. -->
+                <StackPanel Spacing="24" Visibility="{x:Bind ViewModel.ShowsTitles, Mode=OneWay}">
+                    <ProgressRing IsActive="{x:Bind ViewModel.Titles.IsLoading, Mode=OneWay}" Visibility="{x:Bind ViewModel.Titles.IsLoading, Mode=OneWay}"
+                                  Width="32" Height="32" Margin="0,48" HorizontalAlignment="Center" AutomationProperties.Name="{x:Bind t:AppText.Get('granary.lists.loadingTitles')}" />
+
+                    <Border Visibility="{x:Bind ViewModel.Titles.HasError, Mode=OneWay}" BorderBrush="{StaticResource SiloBorderBrush}" BorderThickness="1"
+                            CornerRadius="20" Padding="16,64">
+                        <StackPanel Spacing="12" HorizontalAlignment="Center">
+                            <TextBlock Text="{x:Bind t:AppText.Get('web.library.watchlist.loadFailed')}" Style="{StaticResource SiloBodyTextStyle}" FontSize="16"
+                                       FontFamily="{StaticResource SiloFontMedium}" FontWeight="Medium" HorizontalAlignment="Center"
+                                       AutomationProperties.LiveSetting="Assertive" />
+                            <Button Style="{StaticResource SiloSecondaryButtonStyle}" HorizontalAlignment="Center" Command="{x:Bind ViewModel.Titles.RetryCommand}"
+                                    AutomationProperties.Name="{x:Bind t:AppText.Get('common.retry')}">
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <FontIcon Glyph="&#xE72C;" FontSize="14" />
+                                    <TextBlock Text="{x:Bind t:AppText.Get('common.retry')}" />
+                                </StackPanel>
+                            </Button>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Nothing waiting: a dashed box, as the web's. -->
+                    <Grid Visibility="{x:Bind ViewModel.Titles.IsEmpty, Mode=OneWay}">
+                        <Rectangle RadiusX="20" RadiusY="20" Stroke="{StaticResource SiloBorderBrush}" StrokeThickness="1" StrokeDashArray="4,3" />
+                        <StackPanel Spacing="12" Padding="16,64" HorizontalAlignment="Center">
+                            <controls:BookmarkIcon Width="32" Height="32" HorizontalAlignment="Center" Foreground="{StaticResource SiloMutedBrush}"
+                                                   AutomationProperties.AccessibilityView="Raw" />
+                            <TextBlock Text="{x:Bind t:AppText.Get('web.library.watchlist.emptyTitle')}" Style="{StaticResource SiloBodyTextStyle}" FontSize="16"
+                                       FontFamily="{StaticResource SiloFontMedium}" FontWeight="Medium" HorizontalAlignment="Center" />
+                            <TextBlock Text="{x:Bind t:AppText.Get('web.library.watchlist.emptyBody')}"
+                                       Style="{StaticResource SiloBodyTextStyle}" FontSize="14" Foreground="{StaticResource SiloMutedBrush}" MaxWidth="448"
+                                       TextWrapping="Wrap" TextAlignment="Center" HorizontalAlignment="Center" />
+                            <Button Style="{StaticResource SiloSecondaryButtonStyle}" HorizontalAlignment="Center" Command="{x:Bind ViewModel.Titles.BrowseDiscoverCommand}"
+                                    AutomationProperties.Name="{x:Bind t:AppText.Get('web.library.watchlist.browseDiscover')}">
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <FontIcon Glyph="&#xE909;" FontSize="14" />
+                                    <TextBlock Text="{x:Bind t:AppText.Get('web.library.watchlist.browseDiscover')}" />
+                                </StackPanel>
+                            </Button>
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- What these titles are, and the way to more. -->
+                    <Border Visibility="{x:Bind ViewModel.Titles.IsReady, Mode=OneWay}" Background="{StaticResource SiloSurfaceBrush}" CornerRadius="16" Padding="16">
+                        <Grid ColumnSpacing="16">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="{x:Bind ViewModel.Titles.Hint, Mode=OneWay}" Style="{StaticResource SiloBodyTextStyle}" FontSize="14"
+                                       Foreground="{StaticResource SiloMutedBrush}" TextWrapping="Wrap" VerticalAlignment="Center" />
+                            <HyperlinkButton Grid.Column="1" Content="{x:Bind t:AppText.Get('web.library.watchlist.findMore')}" VerticalAlignment="Center" Padding="4,2"
+                                             FontFamily="{StaticResource SiloFontMedium}" FontWeight="Medium" FontSize="14"
+                                             Foreground="{StaticResource SiloPrimaryBrush}" Command="{x:Bind ViewModel.Titles.BrowseDiscoverCommand}" />
+                        </Grid>
+                    </Border>
+
+                    <controls:MediaGrid ItemsSource="{x:Bind ViewModel.Titles.Cards, Mode=OneWay}" CardInvokedCommand="{x:Bind ViewModel.Titles.OpenCardCommand}"
+                                        Visibility="{x:Bind ViewModel.Titles.IsReady, Mode=OneWay}" />
+                </StackPanel>
             </StackPanel>
-        </StackPanel>
+        </Grid>
     </ScrollViewer>
 </Page>

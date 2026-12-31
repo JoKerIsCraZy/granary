@@ -980,6 +980,10 @@ episode `season_premiere`: the first episode of a season after the first, aired 
   "collections": LibraryCollectionCard[] }] }`, each library cut to its first few; the rest come from that library's
   `GET /api/v2/library/{id}/collections` (`collections`, same order). A collection in several libraries opens without
   a library id, across all of them.
+- A collection's page reads its head besides the titles: a personal one's `name`, `description` and `creator_profile_id`
+  from `GET /api/v2/collections/{id}`; a server one's `description`, `backdrop_url` (presigned) and `backdrop_thumbhash`
+  from `collections` of `GET /api/v2/library/{id}/collections`, of the library it was opened in, else the first that
+  `GET /api/v2/collections/server` shows it under, else each library that list cuts short.
 - Shuffle uses the server's shuffle operations (10.8). The catalog rejects `sort=random` with `422`.
 
 ### 7.4 Browse: `GET /api/v2/catalog`

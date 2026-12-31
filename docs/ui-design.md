@@ -280,7 +280,16 @@ View models build `MediaCard`s with the texts already worded; the controls only 
   Release Date, Year, Duration, IMDb Rating), Filters (the library page's `CatalogFiltersButton`, every section of it,
   their options read for the list with `GET /api/v2/catalog/filters?source=…`, and the applied ones as badges under the
   bar as on the library page; another list starts unfiltered, and filters that leave nothing say "No items match your
-  current filters." with Clear filters), and the posters by window. A collection's page has the same Filters.
+  current filters." with Clear filters), and the posters by window. A collection's page has the same Filters, and a head of
+  its own (`CollectionHero`, the web's `CollectionPageHero`): "COLLECTION" in tracked capitals, the name in 60 px extra bold
+  (48 below 1024 px of window, 36 below 640, there without the word and with the buttons under the text), "by Mara ·
+  Read-only" on another profile's, the description in three lines with its line breaks and More/Less, and at the right,
+  level with its foot, Shuffle in the accent, Edit and a round ⋯ in glass. A server collection with a backdrop shows it
+  behind the head and the menus (`CollectionBackdrop`): from the page's top, edge to edge, its upper part, a tenth darker
+  and gone into the page at the foot and the left; the head is then 30 % of the page high, between 208 and 352 px, its text
+  at the foot. "36 titles" stands after the menus, a small ring until it is known. The description and backdrop come from the
+  Collections tab of the library it was opened in, else of one that lists it. The web's Add to my Home and the backdrop's slow
+  pan are left out.
   A title taken off the watchlist from a card, on the Watchlist or in another row while it shows, leaves the grid at
   once and the count goes down, as the apps' watchlist screens drop it; titles still to load after it are read again
   at their new places. One the server refuses comes back in its place, with the web's "Failed to update your watchlist"
@@ -464,7 +473,7 @@ View models build `MediaCard`s with the texts already worded; the controls only 
   opens by title.
 - Shuffle sits beside the library tabs for movie, TV and mixed libraries. Open a collection on the Collections tab
   and the button moves to its heading and plays from that collection. A personal, shared or server collection's own
-  page has Shuffle beside its title, ahead of Edit and ⋯ where those show. A series with more than one episode and
+  page has Shuffle in its head, ahead of Edit and ⋯ where those show. A series with more than one episode and
   a season with two or more playable episodes have Shuffle first in ⋮, as in the web's `ActionBar`. Only the scopes
   the server offers this profile show the action. It plays the first pick immediately. Leaving the player returns
   to the page underneath.
@@ -697,9 +706,9 @@ View models build `MediaCard`s with the texts already worded; the controls only 
   pages never moves the title: the title (32 px bold, letters −0.035 em), 8 px under it one muted line (14 px, 72
   characters wide at most) and the page's buttons at the right, level with the title. Buttons that don't fit beside the
   title with 24 px between them go 12 px under it, still at the right (`PageHeaderLayout`). The gap below is the page's. It
-  is on For You, Requests, Notifications, Issues, Favorites, Watchlist, History, a collection's page, Collections, a row
+  is on For You, Requests, Notifications, Issues, Favorites, Watchlist, History, Collections, a row
   in full, Downloads, a series' downloads, Servers, every settings page but About and the admin area's pages but a user's.
-  Left out: the Calendar (Granary's own look), Search, libraries, title pages, and a studio's or genre's titles, whose
+  Left out: the Calendar (Granary's own look), a collection's page (`CollectionHero`), Search, libraries, title pages, and a studio's or genre's titles, whose
   header is a tile as on the web.
 - Home's hero (`BrowseHero`, `BrowseHeroViewModel`, also on For You and Requests): while Home has no hero banner (below),
   the title of the card the pointer or the keyboard is on, in any row, at the top of the page, a deliberate departure from

@@ -76,13 +76,18 @@ public sealed partial class PersonalListViewModel
         }
     }
 
-    // Whose collection it is, and the version a delete sends back: read for a personal collection, once per showing.
+    // What the page shows of the collection besides its titles, on every visit. A personal one says whose it is and carries
+    // the version a delete sends back.
     private async Task ReadCollectionAsync(CollectionRouteParameter collection)
     {
         _collectionVersion = null;
-        if (collection.Source != CatalogSources.UserCollection || _collections is null
-            || _session is not { State: SessionState.Ready, ActiveServer: { } server })
+        if (_collections is null || _session is not { State: SessionState.Ready, ActiveServer: { } server })
         {
+            return;
+        }
+        if (collection.Source != CatalogSources.UserCollection)
+        {
+            await ReadServerCollectionAsync(collection, server.BaseUri);
             return;
         }
         try
@@ -96,6 +101,15 @@ public sealed partial class PersonalListViewModel
             _collectionShared = read.Value.IsShared;
             IsOwnCollection = read.Value.CreatorProfileId == _session.ProfileId;
             CanEditCollection = IsOwnCollection && (read.Value.IsManual || read.Value.IsSmart);
+            if (!string.IsNullOrWhiteSpace(read.Value.Name))
+            {
+                Title = read.Value.Name;
+            }
+            CollectionDescription = read.Value.Description.Trim();
+            if (!IsOwnCollection)
+            {
+                await ShowOwnerAsync(collection, read.Value.CreatorProfileId, server.BaseUri);
+            }
         }
         catch (Exception ex) when (LibraryErrors.IsExpected(ex))
         {

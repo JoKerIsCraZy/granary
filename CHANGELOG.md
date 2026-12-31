@@ -30,8 +30,10 @@ release's section is what its update says it changes (docs/release.md).
 
 ### Changed
 
+- A collection's page opens as on Silo's web: its backdrop from edge to edge behind a large name, its description, whose it
+  is when another profile shares it, and Shuffle, Edit and ⋯ at the right. The count stands after the menus.
 - Every page now opens with the same heading, as on Silo's web: the title at one size and height, one line under it and the
-  page's buttons at the right. Favorites, Watchlist, History and collections show their count under the title.
+  page's buttons at the right. Favorites, Watchlist and History show their count under the title.
   Notifications, issues and settings start at the page's left margin instead of being centred. The Calendar stays as it was.
 - The player asks for settings, title details and playback capabilities in parallel when starting a stream.
 - Rapid arrow presses and repeated gamepad bumper jumps without chapters preview the destination and seek once.
