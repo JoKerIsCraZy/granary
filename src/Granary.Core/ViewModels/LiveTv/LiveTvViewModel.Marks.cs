@@ -83,6 +83,7 @@ public sealed partial class LiveTvViewModel
         }
         var key = Key();
         Narrow(favorites: false, collection: null, group: null);
+        int narrowed = _narrowed;
         if (await SetHiddenAsync(collection.Id, hidden: true) is not { } failure)
         {
             if (Key() == key)
@@ -94,7 +95,7 @@ public sealed partial class LiveTvViewModel
         }
         if (Key() == key)
         {
-            if (CollectionId is null && !FavoritesOnly && Group is null)
+            if (narrowed == _narrowed)
             {
                 Narrow(favorites: false, collection.Id, group: null);
             }

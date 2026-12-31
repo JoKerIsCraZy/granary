@@ -44,9 +44,12 @@ public sealed partial class OnNowList : ObservableObject
     private CancellationTokenSource? _wake;
     private string? _searchRevision;
     private bool _isActive = true;
+    private bool _isInView = true;
     private int _firstShown;
     private int _lastShown;
     private int _failures;
+    // Counts what made the pages stale, for a read to tell whether it began before.
+    private int _invalidations;
 
     internal OnNowList(IOnNowHost host, TvFilter filter, int pageSize, int maxPages, TimeProvider time, ILogger logger)
     {
@@ -165,6 +168,7 @@ public sealed partial class OnNowList : ObservableObject
     /// <summary>What was read may be out of date (the schedule or the lineup changed): the pages on screen are read again, the others when they come back.</summary>
     internal void Invalidate()
     {
+        _invalidations++;
         foreach (var page in _pages)
         {
             page.IsStale = true;
@@ -177,6 +181,20 @@ public sealed partial class OnNowList : ObservableObject
     {
         _isActive = isActive;
         Schedule();
+    }
+
+    /// <summary>A shelf that scrolled away stops reading until it is back, whether or not the page is on screen.</summary>
+    public void SetInView(bool isInView)
+    {
+        if (_isInView != isInView)
+        {
+            _isInView = isInView;
+            if (isInView)
+            {
+                Tick();
+            }
+            Schedule();
+        }
     }
 
     /// <summary>Another list took its place: whatever is still on its way is dropped.</summary>
@@ -192,6 +210,7 @@ public sealed partial class OnNowList : ObservableObject
     private async Task ReadAsync(int index)
     {
         bool isNew = index == _pages.Count;
+        int invalidations = _invalidations;
         IsReading = true;
         if (Cards.Count == 0 && isNew)
         {
@@ -207,6 +226,8 @@ public sealed partial class OnNowList : ObservableObject
             }
             _failures = 0;
             Show(index, answer);
+            // What changed since it was asked for may not be in it.
+            _pages[index].IsStale = invalidations != _invalidations;
         }
         catch (Exception ex) when (LibraryErrors.IsExpected(ex))
         {
@@ -269,7 +290,6 @@ public sealed partial class OnNowList : ObservableObject
         page.ReadAt = _time.GetUtcNow();
         page.Due = TvProgramTimes.NextChange(answer.Items);
         page.Revision = answer.LineupRevision;
-        page.IsStale = false;
         if (answer.Page?.HasMore != true)
         {
             // The list became shorter: the pages after its end are gone.
@@ -308,7 +328,7 @@ public sealed partial class OnNowList : ObservableObject
     {
         _wake?.Cancel();
         _wake = null;
-        if (!_isActive || IsReading || _pages.Count == 0)
+        if (!_isActive || !_isInView || IsReading || _pages.Count == 0)
         {
             return;
         }

@@ -56,6 +56,7 @@ public sealed partial class OnNowShelf : UserControl
         if (_followed is not null)
         {
             _followed.PropertyChanged -= OnListPropertyChanged;
+            _followed.SetInView(false);
         }
         _followed = list;
         if (list is not null)
@@ -63,6 +64,7 @@ public sealed partial class OnNowShelf : UserControl
             list.PropertyChanged += OnListPropertyChanged;
             ShowState();
             TellShown();
+            list.SetInView(true);
             // Its failure shows as the list's own error.
             _ = Shelf?.ShowAsync();
         }

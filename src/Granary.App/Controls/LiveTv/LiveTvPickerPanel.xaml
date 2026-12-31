@@ -52,7 +52,8 @@
                             </Grid.ColumnDefinitions>
                             <FontIcon Glyph="&#xE73E;" FontSize="14" Foreground="{StaticResource SiloForegroundBrush}" Visibility="{x:Bind IsChosen}" />
                             <TextBlock Grid.Column="1" Text="{x:Bind Name}" FontSize="14" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
-                                       FontFamily="{x:Bind tv:LiveTvPickerPanel.Font(IsChosen)}" Foreground="{StaticResource SiloForegroundBrush}" />
+                                       FontFamily="{x:Bind tv:LiveTvPickerPanel.Font(IsChosen)}" FontWeight="{x:Bind tv:LiveTvPickerPanel.Weight(IsChosen)}"
+                                       Foreground="{StaticResource SiloForegroundBrush}" />
                             <TextBlock Grid.Column="2" Text="{x:Bind CountText}" FontSize="12" VerticalAlignment="Center" Foreground="{StaticResource SiloMutedBrush}" />
                         </Grid>
                     </Grid>

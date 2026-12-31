@@ -70,7 +70,7 @@ public sealed partial class LiveTvTimeZoneViewModel : ObservableObject
     {
         // Naming several hundred zones takes a moment, so only once they are asked for.
         _choices ??= [.. TvZone.Choices().Select(id => new LiveTvZoneChoice(id, Label(id))).OrderBy(choice => choice.Label, StringComparer.CurrentCultureIgnoreCase)];
-        Matches = TvGroups.Matching(_choices, typed, choice => $"{choice.Label} {choice.Id.Replace('_', ' ')}");
+        Matches = TvGroups.Matching(_choices, typed, choice => $"{choice.Label} {choice.Id} {choice.Id.Replace('_', ' ')}");
     }
 
     public void Choose(LiveTvZoneChoice choice)
