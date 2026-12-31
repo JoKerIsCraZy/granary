@@ -52,6 +52,42 @@ public sealed class ServerActivitySwitchTests : IAsyncDisposable
     }
 
     [Fact]
+    public async Task HiddenIndicatorFollowsOnlyScansDuringLibraryVisits()
+    {
+        await _harness.Indicator.SetShownAsync(false);
+        await _harness.StartedAsync();
+        using var visit = _harness.Events.FollowLibraryScans();
+        using var nested = _harness.Events.FollowLibraryScans();
+        var scans = await _harness.OpenedAsync(1, EventsChannels.Scans);
+        Assert.Contains("\"scans\"", Assert.Single(scans.Sent), StringComparison.Ordinal);
+        foreach (var channel in EventsChannels.Admin.Where(channel => channel != EventsChannels.Scans))
+        {
+            Assert.DoesNotContain($"\"{channel}\"", Assert.Single(scans.Sent), StringComparison.Ordinal);
+        }
+        await _harness.PushedAsync(scans, """{"type":"snapshot","channel":"scans","timestamp":"t","data":[{"id":"r","library_id":1,"status":"running"}]}""");
+        nested.Dispose();
+        nested.Dispose();
+        Assert.Equal("r", Assert.Single(_harness.State.Scans!).Id);
+        visit.Dispose();
+        var normal = await _harness.OpenedAsync(2);
+        Assert.Contains(EveryonesChannels, Assert.Single(normal.Sent), StringComparison.Ordinal);
+        Assert.Same(ServerActivityState.None, _harness.State);
+        Assert.Equal(0, Reads);
+    }
+
+    [Fact]
+    public async Task OpeningLibrariesWithIndicatorOnReusesTheExistingConnection()
+    {
+        await _harness.StartedAsync(EventsChannels.Scans);
+        using (var visit = _harness.Events.FollowLibraryScans())
+        {
+            Assert.Equal(1, _harness.SocketCount);
+        }
+        Assert.Equal(1, _harness.SocketCount);
+        Assert.Contains(EventsChannels.Scans, _harness.State.Channels.AsEnumerable());
+    }
+
+    [Fact]
     public async Task SwitchingItOff_LeavesNothingOfTheActivity_AndAConnectionWithoutTheAdministratorsChannels()
     {
         var first = await _harness.StartedAsync(EventsChannels.Sessions);

@@ -269,7 +269,8 @@ View models build `MediaCard`s with the texts already worded; the controls only 
   account's, else "?") in bold 12 px on the accent, in the colour labels have on it. The avatar's middle is on the other
   icons' line and the name on the other labels'. Its menu starts with the web's label: the 40 px avatar (a 14 px
   letter), the name in 14 px semibold and, when the account's name is another, that in 11 px muted under it; then Switch
-  Profile and Logout, in the web's words (the servers are in Settings → Servers). The label takes no focus or click and
+  Profile and Logout, in the web's words. Between them, while more than one server is saved, Change server (the apps'
+  words) opens Settings → Servers, with that page's icon; the web's menu has no such entry. The label takes no focus or click and
   is no menu item for a screen reader; the entry stays "Elena menu". Another profile shows its letter at once, then its
   picture; a picture changed elsewhere shows when the sidebar reads the profile again, five minutes at most; a picture
   whose address the server signed anew stays until the new one is decoded. While a sign-out runs, which can take about
@@ -501,11 +502,17 @@ View models build `MediaCard`s with the texts already worded; the controls only 
   every ✕, and after one is removed focus goes to the next badge's ✕, else the one before, else Filters; a double click's
   second click, or a held Enter's repeat, on the ✕ that moved into place removes nothing more. There is no
   Clear filters button beside the bar: the flyout's Clear and the ✕s remove filters.
-- Collections (`CollectionsPage`, the web's `pages/Collections.tsx`): "Your collections" with its count ("Manual ·
-  4 titles", a SHARED badge on one other profiles see), "Shared with me" by owner ("by Mara"), and "Server
-  collections" with a pill per library (All first) and Load more, which the end of the grid presses by itself. A
+- Collections (`CollectionsPage`, the web's `pages/Collections.tsx`): one wall of posters across the
+  page: the profile's own ("Manual · 4 titles" under the name, and a sky "Shared" tag on one other profiles see), then the
+  ones other profiles share ("by Mara" above that line), then the server's ("24 titles"). Pills above it (`PillSwitcher`,
+  the web's: 34 px, the chosen one in the accent, the others outlined, each with its count) say what the wall shows: All,
+  Mine, Shared, Server and, with several libraries, one for each behind a divider; there is no count where a collection
+  could be counted twice. They go when there are only the profile's own. Pills without room start a second line, where the
+  web scrolls its strip sideways. Load more, which the end of the wall presses by itself, reads one library's rest at a
+  time. Eight skeleton cards hold the wall while it loads; with nothing to show, one line says so. The web's drag to
+  reorder the profile's own is left out. A
   collection opens on the list page with its name and "Collection Order"; the sidebar keeps Collections picked. The
-  New collection in the accent at the title (and, with none yet, the dashed card) opens the web's picker ("New collection", what
+  New collection in the accent at the title opens the web's picker ("New collection", what
   decides what's in it, a card each for Manual and Smart with "Good for …"; synced lists are left out), and the card the
   collection editor (`CollectionEditorPage`, the web's `CollectionEditor` for a personal collection): "‹ Collections", the tags
   (Manual, Shared, Not created yet), the name and "3 titles", Open and ⋯ Delete… once it exists; then cards for Name,
@@ -2124,6 +2131,10 @@ commands on Activity, decide requests, handle issues and manage accounts, invita
   the web's. "No active streams" or "No streams match your filters" when nothing shows. The page's subtitle stays
   "2 active streams across 1 node": the web's summary line after it (video transcodes, the bandwidth out, remote and
   paused streams) is not taken yet.
+- **Logs** follows Silo's `AdminLogs.tsx`. The stream indicator sits beside the title, above a shared playback
+  filter, a session summary and the Application and Audit tabs. Each has its own filters and table. As the window
+  narrows, some columns move into the end sheet where all fields and the full message remain selectable.
+  Browse history pauses the stream. A filter or tab change returns to live results.
 - **Insights** follows the web's `pages/admin-insights/AdminInsights.tsx`. The title, subtitle, History, Reset and Refresh
   sit above the underlined tabs, which start a second line in a narrow window. Activity opens first. Up to eight streams default to
   cards, larger groups to a table. An explicit layout choice sticks on this device. Both layouts show the connection
@@ -2152,12 +2163,27 @@ commands on Activity, decide requests, handle issues and manage accounts, invita
     for an existing widget goes to the native Dashboard. Granary shows the pinned reports below its regular cards.
     Refresh reloads both sets of cards and stays busy until both finish. Returning to a fresh dashboard still
     reads the saved layout so a newly pinned chart appears straight away.
+- **Libraries** (`AdminLibrariesView`, following Silo's `AdminLibraries.tsx`) has a sortable list, Scan Activity and
+  Catalog Health. Desktop rows have a type icon, name, folder link, status badges, last scan, scan or stop,
+  edit and an overflow menu. Narrow windows use cards. Drag the grip or move by one position from the menu.
+  A scan reads files. A separate dialog offers missing-only or full metadata refresh. Check Mount reports each
+  root. Cleanup needs a current guard warning and confirmation. Deletion requires the library name.
+  - The editor separates General, Folders, Metadata and Advanced. The folder picker browses the server, including
+    multiple selections. The poster picker reads a local JPEG, PNG or WebP up to 10 MiB. The form explains AI
+    access and offers only settings applicable to the media type. Save and Cancel stay below the scrolling form.
+  - Activity groups scans by library, lists pending paths and shows metadata refresh history. A measured scan
+    uses the number of processed files divided by the total. An unknown total uses an indeterminate bar.
+  - If the server saves a match, override or ignore decision but the list fails to reload, the dialog closes.
+    A warning asks for a refresh. The previous row is no longer actionable.
+  - Health tiles open the unmatched list, unlinked episodes when supported, matcher backlog, ambiguous roots,
+    skipped roots and stale IDs. Match shows provider candidates for an explicit selection before applying one.
 - **Requests** (`AdminRequestsView`, following Silo's `admin-requests/RequestQueue.tsx`) opens on Needs approval
   when any requests await a decision. Otherwise it starts on In progress. Failed and Done have their own tabs.
   Counts cover the whole queue. Search by title, filter by media type or select a requester to see just their requests.
   Open a row for its history, progress and delivery targets. A pending request offers Approve and Decline. The dialog
   for declining or cancelling accepts an optional reason. A failed delivery offers Retry or Close. A reload keeps the
   chosen filters and reflects decisions already made by another administrator. Settings opens Silo web.
+- **Downloads** (`AdminDownloadsView`) follows Silo's `AdminDownloads.tsx` and `admin-downloads/`. The storage page starts with five totals, actionable warnings and one card per location. The disk meter fits in-use, cached and untracked files into the measured directory, then shows other data and free space. A separate bar measures the configured budget. The preparation tab shows queue states, workers, progress, requesters, actions and the last 12 FFmpeg lines. Prepared files, device copies and history use filters and paged tables that become labelled cards in narrow windows. A device action names the profile and offers to pause monitors. Individual revocations never pause monitors. Including files still in use requires opting in. Server-wide settings and the full filtered FFmpeg log open on the server.
 - **Issues** (`AdminIssuesView` on `AdminIssuesViewModel`, the web's `pages/admin-issues`) has the open count beside it
   in MANAGE for an acting administrator. The queue opens on Open, with counts on all three status tabs. Pick a
   category or search after a 300 ms pause. Each row has the poster, report count, latest description and tracker
@@ -2168,6 +2194,11 @@ commands on Activity, decide requests, handle issues and manage accounts, invita
   - The timeline names who can see each message and shows its relay status. Reply on a card selects just that
     reporter. The editor can also address everyone. Resolve and Dismiss ask for an optional note to reporters.
     Closed issues offer Reopen. Delete asks first. If the issue changed meanwhile, the detail reloads for review.
+- **Devices** follows Silo’s `pages/AdminDevices.tsx`. A fleet summary, override density and grouping controls
+  sit above saved views and filters, the device groups and a detail panel. On narrow windows the panels stack.
+  Ctrl+F focuses search. Ctrl+K opens the available admin destinations. The profile tabs show which settings
+  override the profile and which they inherit. A preview accompanies the subtitle appearance and brightness
+  editors. Resetting one key and resetting a profile both require confirmation.
 - **Users** (`AdminUsersView` on `AdminUsersViewModel`, the web's `pages/AdminUsers.tsx`): "Users", its line, and on
   the right the web's badge "Public signups on →" (emerald outline) or "Public signups off →" (secondary), shown once the
   settings are read, Access Groups (outline, small) and + Add User (small). The badge and Access Groups open those pages
@@ -2443,6 +2474,27 @@ for the window that the app, the player and a trailer share; `AppWindow`'s full-
   in full screen. While a trailer fills the screen the title bar's buttons are away (YouTube's button and Esc leave it);
   F11 there leaves full screen for both. F11 works with the keyboard in the trailer's page or YouTube's player too: the
   page hands it to the window (`TrailerPage.CloseKeysScript`), once per press and at most twice a second.
+
+## E-book reader
+
+Read on an ebook or manga detail page opens the reader in place of the library navigation. The top 56 px
+strip follows Silo's `EbookReader.tsx`. Back, title, format and the version selector share the row with
+selection highlighting, bookmark, ruler, panel, page controls and a File button for saving a copy.
+The 40 px progress strip underneath remains available with the panel closed.
+
+The 320 px panel has Contents, Search, Notes and Settings tabs. It docks on the right at 1024 px and above
+and overlays narrower pages. Comics start with it closed. Contents lists the book sections or series
+chapters. Page images have a page number control and zoom. While the next page loads, a bookmark still
+refers to the visible page. Image brightness ranges from 70% to 100% and text brightness from 70% to 125%.
+Text search returns up to 1000 matches.
+Selecting text enables highlighting. Bookmarks and notes use the current position. A saved annotation can be
+edited or deleted only with its version. The page can follow the next chapter of a manga series.
+
+Text uses light, sepia or dark paper. Choose a reading profile or adjust font, size, spacing, width, brightness,
+direction, writing mode, spread and scrolling. The reading ruler can be dragged or moved with Up and Down.
+Windows voices can read a selection or the remaining chapter. PDF and comic pages are images, without text
+search or speech. Page Up and Page Down turn pages. Left and Right follow reading direction. Back returns to
+the previous page. An unsupported, encrypted or damaged file offers a retry and alternate versions when available.
 
 ## Player
 
@@ -3070,6 +3122,15 @@ so text in Plus Jakarta Sans sat too high, most of all in a field stretched to t
 `controls:FieldText.IsCentered` centres the text and its placeholder. App-wide styles in `Themes/Silo.xaml` set it for text,
 password, search and number boxes; a field style with a key takes their place and sets it itself. Paddings are the same above
 and below. Fields of several lines start at the top (`FieldTextTests`).
+
+### Scroll bars in the sidebars
+
+The web's sidebars show their scroll bar only under the mouse (`.sidebar-scroll` in `app.css`). WinUI's bars go by time: one
+stays for seconds after the mouse has left, and goes under a mouse that rests. `controls:HoverScrollBar.IsEnabled` ties the
+bar of the app's sidebar, Settings' and Admin's to the mouse: it shows while the mouse is over the sidebar, fades out in the
+web's 200 ms as it leaves, and stays while it is dragged (`HoverScrollBarTests`). It has WinUI's look, and it always shows with
+Windows' "Always show scrollbars" on, which it follows as it changes. Pages keep Windows' bars, as the web's pages keep the
+browser's.
 
 ## Accounts and permissions
 

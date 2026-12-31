@@ -8,6 +8,7 @@
     x:Class="Granary.App.Views.AdminPage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:Granary.App.Controls"
     xmlns:t="using:Granary.Core.Texts"
     AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.shell.mobileHeader.eyebrow')}">
 
@@ -41,7 +42,7 @@
                                FontWeight="Bold" FontSize="22" Foreground="{StaticResource SiloForegroundBrush}" AutomationProperties.HeadingLevel="Level1" />
                 </StackPanel>
                 <ScrollViewer x:Name="PagesScroller" Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollMode="Disabled"
-                              HorizontalScrollBarVisibility="Disabled">
+                              HorizontalScrollBarVisibility="Disabled" controls:HoverScrollBar.IsEnabled="True">
                     <!-- An arrow moves the focus on here, before the scroller would take it to scroll a line. -->
                     <StackPanel Padding="12,0,12,4" Spacing="4" XYFocusKeyboardNavigation="Enabled">
                         <!-- The web's section name, in capitals as its CSS shows it. -->
@@ -84,12 +85,24 @@
                                     <TextBlock Text="{x:Bind t:AppText.Get('web.admin.shell.nav.page.insights.label')}" FontSize="14" />
                                 </StackPanel>
                             </ListViewItem>
+                            <ListViewItem Tag="logs" AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.shell.nav.page.logs.label')}">
+                                <StackPanel Orientation="Horizontal" Spacing="12">
+                                    <FontIcon Glyph="&#xE8A5;" FontSize="14" />
+                                    <TextBlock Text="{x:Bind t:AppText.Get('web.admin.shell.nav.page.logs.label')}" FontSize="14" />
+                                </StackPanel>
+                            </ListViewItem>
                         </ListView>
                         <TextBlock Text="{x:Bind ManageHeading}" Margin="8,16,0,6" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" FontSize="11"
                                    CharacterSpacing="150" Foreground="{StaticResource SiloMutedBrush}" AutomationProperties.HeadingLevel="Level2" />
                         <!-- An acting administrator can follow a report here even when reporting is switched off. -->
                         <ListView x:Name="ManagePages" SelectionMode="Single" SelectionChanged="OnPageSelected" IsItemClickEnabled="False"
                                   AutomationProperties.Name="{x:Bind ManageHeading}">
+                            <ListViewItem Tag="libraries" AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.shell.nav.page.libraries.label')}">
+                                <StackPanel Orientation="Horizontal" Spacing="12">
+                                    <FontIcon Glyph="&#xE8F1;" FontSize="14" />
+                                    <TextBlock Text="{x:Bind t:AppText.Get('web.admin.shell.nav.page.libraries.label')}" FontSize="14" />
+                                </StackPanel>
+                            </ListViewItem>
                             <ListViewItem Tag="requests" AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.shell.nav.page.requests.label')}">
                                 <StackPanel Orientation="Horizontal" Spacing="12">
                                     <FontIcon Glyph="&#xE724;" FontSize="14" />
@@ -112,10 +125,22 @@
                                     </Border>
                                 </Grid>
                             </ListViewItem>
+                            <ListViewItem Tag="devices" AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.shell.nav.page.devices.label')}">
+                                <StackPanel Orientation="Horizontal" Spacing="12">
+                                    <FontIcon Glyph="&#xE772;" FontSize="14" />
+                                    <TextBlock Text="{x:Bind t:AppText.Get('web.admin.shell.nav.page.devices.label')}" FontSize="14" />
+                                </StackPanel>
+                            </ListViewItem>
                             <ListViewItem Tag="users" Tapped="OnUsersTapped" AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.shell.nav.page.users.label')}">
                                 <StackPanel Orientation="Horizontal" Spacing="12">
                                     <FontIcon Glyph="&#xE716;" FontSize="14" />
                                     <TextBlock Text="{x:Bind t:AppText.Get('web.admin.shell.nav.page.users.label')}" FontSize="14" />
+                                </StackPanel>
+                            </ListViewItem>
+                            <ListViewItem Tag="downloads" AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.shell.nav.page.downloads.label')}">
+                                <StackPanel Orientation="Horizontal" Spacing="12">
+                                    <FontIcon Glyph="&#xE896;" FontSize="14" />
+                                    <TextBlock Text="{x:Bind t:AppText.Get('web.admin.shell.nav.page.downloads.label')}" FontSize="14" />
                                 </StackPanel>
                             </ListViewItem>
                         </ListView>
