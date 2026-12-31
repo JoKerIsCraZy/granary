@@ -68,7 +68,7 @@ windows and messages (`CursorShieldTests`); the page hands on what happens on th
 
 The panel shows the last presented picture unscaled, from its top-left corner, and mpv resizes its
 buffers a little after the panel on its own thread. After a jump in size (the player minimized to its
-bar or brought back, full screen, the Playing Next corner), `MpvVideoHost` therefore hides the picture
+bar or brought back, full screen, its place on the Playing Next screen), `MpvVideoHost` therefore hides the picture
 in the layout pass that gives the panel its new size, and passes the new size to mpv only once the desktop
 compositor has drawn that frame (`DwmFlush`, twice): the hidden panel and mpv's pictures reach the compositor
 separately, and a heavy frame could otherwise arrive after mpv's first picture at the new size. It shows the picture again once mpv has presented
@@ -832,7 +832,8 @@ also walks all live XAML that .NET holds (the reference tracker), so its pause g
   count's pill, each made when a card first needs it (`x:Load`) and sized by Core's `WatchStatusLook` with the artwork
   (`MediaCardView.WatchStatus.cs`). They stand outside the badges' scaled layers, so that the status has the corner itself as
   on the web; the card's own status ("NEW") stands under it. What they show is
-  Core's: the mark by the card's session state (`MediaCardActions.StateOf`), the count by `MediaCardActions.EpisodesLeft`,
+  Core's: the mark by the card's session state (`MediaCardActions.StateOf`), the count by `MediaCardActions.EpisodesLeft`
+  (with `UnstartedCountSetting` on, also of a series or season not started, `MediaCard.UnstartedEpisodes`),
   which leaves out every card of a title the session marked watched or unwatched from a card (kept by content id beside
   the session's changes, also for a mark that failed, and dropped with them when the session or profile changes). A
   change that fails goes back to what the session had set before it, or to none: a state kept for it would stand over

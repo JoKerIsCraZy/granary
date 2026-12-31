@@ -356,6 +356,8 @@ settingsManifest.ui.app_language.label
 settingsManifest.ui.app_language.unsetLabel
 settingsManifest.ui.card_presentation.description
 settingsManifest.ui.card_presentation.label
+settingsManifest.ui.card_unstarted_episode_counts.description
+settingsManifest.ui.card_unstarted_episode_counts.label
 settingsManifest.ui.date_format.option.auto
 settingsManifest.ui.high_contrast.description
 settingsManifest.ui.high_contrast.label
@@ -5228,6 +5230,7 @@ web.player.controls.volume
 
 # More of the player's words, as above under bufferingQuality.autoLimited.
 web.player.episode.code
+web.player.episode.codeWithTitle
 web.player.error.authenticationRequired.message
 web.player.error.noPlayableVersion.title
 web.player.error.playbackError
@@ -5273,6 +5276,7 @@ web.player.jellyfinSession.label
 web.player.jellyfinSession.title
 web.player.loadingVideo
 web.player.minimize
+web.player.postRoll.stillPlaying
 web.player.quality.auto
 web.player.quality.bitrateKbps
 web.player.quality.bitrateMbps
@@ -5340,14 +5344,21 @@ web.player.tracks.resetAudioFailed
 web.player.tracks.saveAudioFailed
 
 # More of the player's words, as above under bufferingQuality.autoLimited.
+web.player.upNext.autoplay
 web.player.upNext.autoplayOff
 web.player.upNext.autoplayOn
 web.player.upNext.closeTitle
-web.player.upNext.countdownSeconds
 web.player.upNext.finishedSeries
+web.player.upNext.heading
 web.player.upNext.headingShuffle
+web.player.upNext.minutesLeft
+web.player.upNext.noImage
 web.player.upNext.noMoreEpisodes
-web.player.upNext.playingNext
+web.player.upNext.noPreview
+web.player.upNext.onDeckScrollBack
+web.player.upNext.onDeckScrollForward
+web.player.upNext.startsAfterCredits
+web.player.upNext.startsIn
 web.player.volume.mute
 web.player.volume.muteShortcut
 web.player.volume.unmute
@@ -5880,11 +5891,13 @@ web.settings.cardOverlay.positionHint
 web.settings.cardOverlay.resetBadges
 web.settings.cardOverlay.resetBadgesConfirmDescription
 web.settings.cardOverlay.resetBadgesConfirmTitle
+web.settings.cardOverlay.saveFailed
 web.settings.cardOverlay.showBadges
 web.settings.cardOverlay.showIcon
 web.settings.cardOverlay.someOn
 web.settings.cardOverlay.style
 web.settings.cardOverlay.suppressedHint
+web.settings.cardOverlay.unstartedCountsLoadFailed
 web.settings.currentProfileLink.caption
 web.settings.device.changedCount
 web.settings.device.empty

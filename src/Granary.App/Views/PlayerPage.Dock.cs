@@ -79,7 +79,7 @@ public sealed partial class PlayerPage
         }
     }
 
-    // The picture's place: in the bar's box, in the Playing Next screen's corner, or the whole page.
+    // The picture's place: in the bar's box, its part of the Playing Next screen, or the whole page.
     private void PlaceVideoFrame()
     {
         if (IsDocked)
@@ -95,11 +95,7 @@ public sealed partial class PlayerPage
         }
         else if (ShowsNextUpScreen)
         {
-            VideoFrame.Width = MiniPlayerWidth;
-            VideoFrame.Height = MiniPlayerWidth * 9 / 16;
-            VideoFrame.HorizontalAlignment = HorizontalAlignment.Left;
-            VideoFrame.VerticalAlignment = VerticalAlignment.Top;
-            VideoFrame.Margin = CornerInset(24);
+            PlaceMiniPlayer();
             VideoFrame.CornerRadius = new CornerRadius(16);
             VideoFrame.BorderThickness = new Thickness(1);
             VideoFrame.BorderBrush = MiniPlayerEdge;

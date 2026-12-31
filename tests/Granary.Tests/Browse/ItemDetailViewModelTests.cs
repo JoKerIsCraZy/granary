@@ -254,6 +254,8 @@ public sealed class ItemDetailViewModelTests
         Assert.Equal("10 episodes", detail.Seasons[0].Caption);
         // The corner of a started season counts what is left; a watched one has the check, one not begun nothing.
         Assert.Equal([null, null, 4, null], detail.Seasons.Select(s => s.EpisodesLeft));
+        // Unless the profile asks for the episodes of a season not begun.
+        Assert.Equal([null, null, null, 2], detail.Seasons.Select(s => s.UnstartedEpisodes));
     }
 
     [Fact]
