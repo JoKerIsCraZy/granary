@@ -103,5 +103,10 @@ public sealed partial class AdminTasksView : UserControl
     public static Visibility Empty(int count) => count == 0 ? Visibility.Visible : Visibility.Collapsed;
     public static InfoBarSeverity Severity(bool error) => error ? InfoBarSeverity.Error : InfoBarSeverity.Success;
     public static Brush Bar(string state) => (Brush)Application.Current.Resources[state == "cancelling" ? "SiloWarningBrush" : "SiloPrimaryBrush"];
-    public static Brush Badge(bool failed) => (Brush)Application.Current.Resources[failed ? "SiloDestructiveBrush" : "SiloForegroundBrush"];
+    public static Brush BadgeFill(bool failed, bool cancelled) => WebBadge.Fill(Tone(failed, cancelled));
+    public static Brush BadgeBorder(bool failed, bool cancelled) => WebBadge.Border(Tone(failed, cancelled));
+    public static Brush BadgeText(bool failed, bool cancelled) => WebBadge.Text(Tone(failed, cancelled));
+
+    private static BadgeTone Tone(bool failed, bool cancelled) =>
+        failed ? BadgeTone.Destructive : cancelled ? BadgeTone.Outline : BadgeTone.Secondary;
 }

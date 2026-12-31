@@ -66,7 +66,7 @@ public sealed partial class AdminDiagnosticsView
 
         var links = new List<HyperlinkButton>();
         var actions = new WrapPanel();
-        var download = new Button { Style = (Style)Resources["AdminOutlineButtonStyle"], IsEnabled = row.Ready, Content = Text("download") };
+        var download = new Button { Style = (Style)Resources["AdminPrimaryButtonStyle"], IsEnabled = row.Ready, Content = Text("download") };
         var delete = new Button { Style = (Style)Resources["AdminDestructiveButtonStyle"], Content = Text("delete") };
         var error = Line("", 13);
         error.Foreground = BrushFor("SiloDestructiveBrush");

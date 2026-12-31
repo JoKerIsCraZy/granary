@@ -29,7 +29,7 @@
                 </StackPanel>
             </controls:PageHeader.Actions>
         </controls:PageHeader>
-        <InfoBar Severity="Error" IsClosable="False" IsOpen="{x:Bind ViewModel.HasMessage, Mode=OneWay}"
+        <InfoBar Severity="Error" IsClosable="False" IsOpen="{x:Bind ViewModel.HasMessage, Mode=OneWay}" Visibility="{x:Bind ViewModel.HasMessage, Mode=OneWay}"
                  Message="{x:Bind ViewModel.Message, Mode=OneWay}" />
         <Border Style="{StaticResource AdminFormCardStyle}" Padding="12" BorderThickness="0">
             <controls:WrapPanel HorizontalSpacing="10" VerticalSpacing="8">

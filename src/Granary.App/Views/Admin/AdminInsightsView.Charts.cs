@@ -34,7 +34,7 @@ public sealed partial class AdminInsightsView
         foreach (string state in new[] { "", "PointerOver", "Pressed" })
         {
             group.Resources["ToggleButtonBackgroundChecked" + state] = Brush(state == "" ? "PrimaryTint15" : "PrimaryTint20");
-            group.Resources["ToggleButtonBorderBrushChecked" + state] = Brush("PrimaryTint40");
+            group.Resources["ToggleButtonBorderBrushChecked" + state] = Brush("HitArea");
             group.Resources["ToggleButtonForegroundChecked" + state] = Brush("Foreground");
         }
         for (int i = 0; i < labels.Count; i++)

@@ -1,5 +1,6 @@
 using System.ComponentModel;
 using Granary.App.Controls;
+using Granary.Core.Api.Admin;
 using Granary.Core.Texts;
 using Granary.Core.ViewModels.Admin;
 using Microsoft.Extensions.DependencyInjection;
@@ -61,7 +62,16 @@ public sealed partial class AdminDiagnosticsView : UserControl
 
     public static Visibility ShowBusy(bool busy) => busy ? Visibility.Visible : Visibility.Collapsed;
 
-    public static Brush StateFill(bool ready) => BrushFor(ready ? "SiloPrimaryTint15Brush" : "SiloSurfaceRaisedBrush");
+    public static Brush StateFill(DiagnosticReport report) => WebBadge.Fill(Tone(report));
+    public static Brush StateBorder(DiagnosticReport report) => WebBadge.Border(Tone(report));
+    public static Brush StateText(DiagnosticReport report) => WebBadge.Text(Tone(report));
+
+    private static BadgeTone Tone(DiagnosticReport report) => report.State switch
+    {
+        "ready" => BadgeTone.Good,
+        "failed" => BadgeTone.Bad,
+        _ => BadgeTone.Waiting,
+    };
 
     private void OnChanged(object? sender, PropertyChangedEventArgs e)
     {

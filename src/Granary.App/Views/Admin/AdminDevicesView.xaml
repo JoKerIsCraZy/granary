@@ -11,6 +11,16 @@
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="ms-appx:///Themes/AdminForms.xaml" />
             </ResourceDictionary.MergedDictionaries>
+            <!-- A checked filter is the text's colour, as the web's, not the accent. -->
+            <StaticResource x:Key="CheckBoxCheckBackgroundFillChecked" ResourceKey="SiloForegroundBrush" />
+            <StaticResource x:Key="CheckBoxCheckBackgroundFillCheckedPointerOver" ResourceKey="SiloForegroundBrush" />
+            <StaticResource x:Key="CheckBoxCheckBackgroundFillCheckedPressed" ResourceKey="SiloForegroundBrush" />
+            <StaticResource x:Key="CheckBoxCheckBackgroundStrokeChecked" ResourceKey="SiloForegroundBrush" />
+            <StaticResource x:Key="CheckBoxCheckBackgroundStrokeCheckedPointerOver" ResourceKey="SiloForegroundBrush" />
+            <StaticResource x:Key="CheckBoxCheckBackgroundStrokeCheckedPressed" ResourceKey="SiloForegroundBrush" />
+            <StaticResource x:Key="CheckBoxCheckGlyphForegroundChecked" ResourceKey="SiloBackgroundBrush" />
+            <StaticResource x:Key="CheckBoxCheckGlyphForegroundCheckedPointerOver" ResourceKey="SiloBackgroundBrush" />
+            <StaticResource x:Key="CheckBoxCheckGlyphForegroundCheckedPressed" ResourceKey="SiloBackgroundBrush" />
         </ResourceDictionary>
     </UserControl.Resources>
     <UserControl.KeyboardAccelerators>
@@ -26,7 +36,7 @@
                          AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.devices.search.placeholder')}" />
             </controls:PageHeader.Actions>
         </controls:PageHeader>
-        <InfoBar IsClosable="False" IsOpen="{x:Bind ViewModel.HasMessage, Mode=OneWay}" Message="{x:Bind ViewModel.Message, Mode=OneWay}"
+        <InfoBar IsClosable="False" IsOpen="{x:Bind ViewModel.HasMessage, Mode=OneWay}" Visibility="{x:Bind ViewModel.HasMessage, Mode=OneWay}" Message="{x:Bind ViewModel.Message, Mode=OneWay}"
                  Severity="{x:Bind Severity(ViewModel.IsError), Mode=OneWay}">
             <InfoBar.ActionButton>
                 <Button Style="{StaticResource AdminSmallOutlineButtonStyle}" IsEnabled="{x:Bind ViewModel.Ready, Mode=OneWay}"

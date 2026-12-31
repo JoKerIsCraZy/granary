@@ -72,7 +72,7 @@ public sealed partial class AdminDevicesView
                 {
                     var check = new CheckBox
                     {
-                        Content = name, FontSize = 12, MinWidth = 0, MinHeight = 30,
+                        Content = name, FontSize = 12, MinWidth = 0, MinHeight = 30, CornerRadius = new CornerRadius(3),
                         // WinUI's own padding hangs the text from the top of the box, for a larger font.
                         Padding = new Thickness(8, 0, 0, 0), VerticalContentAlignment = VerticalAlignment.Center,
                     };
@@ -267,7 +267,9 @@ public sealed partial class AdminDevicesView
         }
         if (ViewModel.Selected is { } current && current.UserId == row.Device.UserId && current.DeviceId == row.Device.DeviceId)
         {
-            button.Background = Paint("SiloPrimaryTint15Brush");
+            button.Background = WebBadge.Fill(BadgeTone.Secondary);
+            button.BorderBrush = Paint("SiloForegroundBrush");
+            button.BorderThickness = new Thickness(2, 0, 0, 0);
         }
         button.Click += async (_, _) =>
         {

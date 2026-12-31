@@ -124,6 +124,8 @@ release's section is what its update says it changes (docs/release.md).
   side. Long badges beside the check stay readable instead of ending in "…".
 - **Profile pictures:** the profile editor offers every picture your Silo server has, 72 today instead of 40, and pictures
   it adds later show without an update. The one you picked has a ring and a check, as on Silo's web app.
+- **Admin and Settings** look closer to Silo's web app: the same sidebar, font and badges, and a soft glow of your server's
+  accent color along the top of the admin pages.
 - Every page now opens with the same heading, as on Silo's web: the title at one size and height, one line under it and the
   page's buttons at the right. Favorites, Watchlist and History show their count under the title.
   Notifications, issues and settings start at the page's left margin instead of being centred. The Calendar stays as it was.

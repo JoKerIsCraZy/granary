@@ -127,9 +127,9 @@
                                             </StackPanel>
                                             <TextBlock Grid.Column="1" Text="{x:Bind RoleText}" Style="{StaticResource AdminMutedCellStyle}" />
                                             <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
-                                                <Border Style="{StaticResource AdminBadgeStyle}" Background="{x:Bind local:AdminInvitationsView.StatusBackground(IsPending)}"
+                                                <Border Style="{StaticResource AdminWebBadgeStyle}" Background="{x:Bind local:AdminInvitationsView.StatusBackground(IsPending)}"
                                                         BorderBrush="{x:Bind local:AdminInvitationsView.StatusBorder(IsPending)}">
-                                                    <TextBlock Text="{x:Bind StatusText}" Style="{StaticResource AdminBadgeTextStyle}"
+                                                    <TextBlock Text="{x:Bind StatusText}" Style="{StaticResource AdminWebBadgeTextStyle}"
                                                                Foreground="{x:Bind local:AdminInvitationsView.StatusForeground(IsPending)}" />
                                                 </Border>
                                                 <TextBlock Text="{x:Bind ExpiresText}" Style="{StaticResource AdminMutedCellStyle}" FontSize="12"

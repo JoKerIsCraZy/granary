@@ -13,6 +13,8 @@
                 <ResourceDictionary Source="ms-appx:///Themes/AdminForms.xaml" />
             </ResourceDictionary.MergedDictionaries>
             <Style x:Key="InsightSelect" TargetType="ComboBox" BasedOn="{StaticResource SiloSettingsComboBoxStyle}">
+                <!-- As wide as its text, as the web's: the settings' own selects are all 220 px. -->
+                <Setter Property="Width" Value="Auto" />
                 <Setter Property="MinWidth" Value="136" />
                 <Setter Property="MaxWidth" Value="224" />
                 <Setter Property="FontSize" Value="12" />
@@ -84,7 +86,7 @@
             </controls:WrapPanel>
         </Border>
         <Border x:Name="Toolbar" Background="{StaticResource SiloSurfaceRaisedBrush}" CornerRadius="20" Padding="12" Visibility="Collapsed">
-            <controls:WrapPanel HorizontalSpacing="10" VerticalSpacing="10">
+            <controls:WrapPanel HorizontalSpacing="10" VerticalSpacing="10" PushesLastToEnd="True">
                 <Border CornerRadius="10" Padding="2" BorderThickness="1" BorderBrush="{StaticResource SiloBorderBrush}"
                         Background="{StaticResource SiloBackgroundBrush}">
                     <controls:WrapPanel x:Name="Presets" HorizontalSpacing="2" VerticalSpacing="2"
@@ -95,13 +97,15 @@
                     <TextBlock Text="–" VerticalAlignment="Center" />
                     <CalendarDatePicker x:Name="To" Width="172" AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.insights.filter.toDate')}" />
                 </StackPanel>
-                <ComboBox x:Name="Libraries" Style="{StaticResource InsightSelect}" AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.insights.filter.allLibraries')}" />
-                <ComboBox x:Name="Accounts" Style="{StaticResource InsightSelect}" AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.insights.filter.allAccounts')}" />
-                <ComboBox x:Name="Zones" Style="{StaticResource InsightSelect}" AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.insights.filter.timezone')}" />
+                <controls:WrapPanel HorizontalSpacing="8" VerticalSpacing="8">
+                    <ComboBox x:Name="Libraries" Style="{StaticResource InsightSelect}" AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.insights.filter.allLibraries')}" />
+                    <ComboBox x:Name="Accounts" Style="{StaticResource InsightSelect}" AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.insights.filter.allAccounts')}" />
+                    <ComboBox x:Name="Zones" Style="{StaticResource InsightSelect}" AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.insights.filter.timezone')}" />
+                </controls:WrapPanel>
             </controls:WrapPanel>
         </Border>
         <ProgressBar x:Name="RefreshingReport" Visibility="Collapsed" Height="2" Margin="0,-14,0,-12" IsIndeterminate="False" />
-        <InfoBar x:Name="PinFeedback" IsOpen="False" />
+        <InfoBar x:Name="PinFeedback" IsOpen="False" Visibility="{x:Bind PinFeedback.IsOpen, Mode=OneWay}" />
         <TextBlock x:Name="Error" Style="{StaticResource AdminErrorTextStyle}" Visibility="Collapsed" />
         <StackPanel x:Name="Live" Spacing="20">
             <TextBlock x:Name="JobsError" Style="{StaticResource AdminErrorTextStyle}" Visibility="Collapsed"

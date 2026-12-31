@@ -295,9 +295,9 @@
                                                     <ColumnDefinition Width="1.9*" />
                                                 </Grid.ColumnDefinitions>
                                                 <TextBlock Grid.Column="0" Text="{x:Bind When}" Style="{StaticResource AdminCellStyle}" TextWrapping="Wrap" />
-                                                <Border Grid.Column="1" Style="{StaticResource AdminBadgeStyle}" Background="{x:Bind local:AdminProblemsView.TintBrush(Series)}"
+                                                <Border Grid.Column="1" Style="{StaticResource AdminWebBadgeStyle}" Background="{x:Bind local:AdminProblemsView.TintBrush(Series)}"
                                                         BorderBrush="{x:Bind local:AdminProblemsView.TintBrush(Series)}">
-                                                    <TextBlock Text="{x:Bind Kind}" Style="{StaticResource AdminBadgeTextStyle}" TextWrapping="Wrap"
+                                                    <TextBlock Text="{x:Bind Kind}" Style="{StaticResource AdminWebBadgeTextStyle}" TextWrapping="Wrap"
                                                                Foreground="{x:Bind local:AdminProblemsView.SeriesBrush(Series)}" />
                                                 </Border>
                                                 <StackPanel Grid.Column="2" Spacing="2" VerticalAlignment="Center">
@@ -373,9 +373,9 @@
                                             </Grid.ColumnDefinitions>
                                             <TextBlock Grid.Column="0" Text="{x:Bind When}" Style="{StaticResource AdminCellStyle}" TextWrapping="Wrap" />
                                             <TextBlock Grid.Column="1" Text="{x:Bind Evidence}" Style="{StaticResource AdminCellStyle}" TextWrapping="Wrap" />
-                                            <Border Grid.Column="2" Style="{StaticResource AdminBadgeStyle}" Background="{x:Bind local:AdminProblemsView.TintBrush(Series)}"
+                                            <Border Grid.Column="2" Style="{StaticResource AdminWebBadgeStyle}" Background="{x:Bind local:AdminProblemsView.TintBrush(Series)}"
                                                     BorderBrush="{x:Bind local:AdminProblemsView.TintBrush(Series)}">
-                                                <TextBlock Text="{x:Bind Kind}" Style="{StaticResource AdminBadgeTextStyle}" TextWrapping="Wrap"
+                                                <TextBlock Text="{x:Bind Kind}" Style="{StaticResource AdminWebBadgeTextStyle}" TextWrapping="Wrap"
                                                            Foreground="{x:Bind local:AdminProblemsView.SeriesBrush(Series)}" />
                                             </Border>
                                             <TextBlock Grid.Column="3" Text="{x:Bind Count}" Style="{StaticResource AdminCellStyle}" TextWrapping="Wrap" TextAlignment="Right" />

@@ -118,9 +118,9 @@ public sealed partial class AdminTasksView
         {
             chips.Children.Add(new Border
             {
-                Background = (Brush)Application.Current.Resources["SiloPrimaryTint10Brush"],
-                CornerRadius = new CornerRadius(16),
-                Padding = new Thickness(10, 3, 10, 3),
+                Background = WebBadge.Fill(BadgeTone.Secondary),
+                CornerRadius = new CornerRadius(10),
+                Padding = new Thickness(8, 2, 8, 2),
                 Child = Line(reason, 12),
             });
         }

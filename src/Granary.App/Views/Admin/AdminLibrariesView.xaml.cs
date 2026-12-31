@@ -212,7 +212,8 @@ public sealed partial class AdminLibrariesView : UserControl
         static StackPanel TabLabel(string tab, string? count)
         {
             var head = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8 };
-            head.Children.Add(Label(T("tabs." + tab), 13, bold: true));
+            // No colour of its own: the tab mutes it until it is picked.
+            head.Children.Add(new TextBlock { Text = T("tabs." + tab) });
             if (count is not null)
             {
                 head.Children.Add(Badge(count, tab == "health" ? Amber : tab == "activity" ? Green : null));

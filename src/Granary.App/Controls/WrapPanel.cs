@@ -29,6 +29,20 @@ internal sealed partial class WrapPanel : Panel
         }
     }
 
+    /// <summary>The last child stands at the end of its line, as with CSS <c>margin-inline-start: auto</c>.</summary>
+    public bool PushesLastToEnd
+    {
+        get;
+        set
+        {
+            if (field != value)
+            {
+                field = value;
+                InvalidateArrange();
+            }
+        }
+    }
+
     // The widest line as last measured.
     private double _measuredWidth;
 
@@ -66,7 +80,7 @@ internal sealed partial class WrapPanel : Panel
             var size = child.DesiredSize;
             if (x > 0 && x + size.Width > width)
             {
-                ArrangeLine(lineStart, i, y, lineHeight, arrange, Start(x));
+                ArrangeLine(lineStart, i, y, lineHeight, arrange, Start(x), room);
                 lineStart = i;
                 x = 0;
                 y += lineHeight + VerticalSpacing;
@@ -76,7 +90,7 @@ internal sealed partial class WrapPanel : Panel
             x += size.Width + HorizontalSpacing;
             lineHeight = Math.Max(lineHeight, size.Height);
         }
-        ArrangeLine(lineStart, Children.Count, y, lineHeight, arrange, Start(x));
+        ArrangeLine(lineStart, Children.Count, y, lineHeight, arrange, Start(x), room);
         return new Size(used, y + lineHeight);
 
         // Where a line begins that ends at x, the space after its last child included.
@@ -84,7 +98,7 @@ internal sealed partial class WrapPanel : Panel
     }
 
     // The children from start up to end stand on one line: its height is known only once the last of them is.
-    private void ArrangeLine(int start, int end, double y, double lineHeight, bool arrange, double x)
+    private void ArrangeLine(int start, int end, double y, double lineHeight, bool arrange, double x, double room)
     {
         if (!arrange)
         {
@@ -98,6 +112,10 @@ internal sealed partial class WrapPanel : Panel
                 continue;
             }
             var size = child.DesiredSize;
+            if (PushesLastToEnd && i == Children.Count - 1)
+            {
+                x = Math.Max(x, room - size.Width);
+            }
             child.Arrange(new Rect(x, y + ((lineHeight - size.Height) / 2), size.Width, size.Height));
             x += size.Width + HorizontalSpacing;
         }

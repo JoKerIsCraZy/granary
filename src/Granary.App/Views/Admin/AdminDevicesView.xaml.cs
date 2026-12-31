@@ -78,9 +78,10 @@ public sealed partial class AdminDevicesView : UserControl
 
     private static void Highlight(Button button, bool selected)
     {
-        button.Background = Paint(selected ? "SiloPrimaryTint15Brush" : "SiloBackgroundBrush");
+        // Grey, not the accent: the web's segments.
+        button.Background = selected ? WebBadge.Fill(BadgeTone.Secondary) : Paint("SiloBackgroundBrush");
         button.Foreground = Paint(selected ? "SiloForegroundBrush" : "SiloMutedBrush");
-        button.BorderBrush = Paint(selected ? "SiloPrimaryTint40Brush" : "SiloBorderBrush");
+        button.BorderBrush = Paint("SiloBorderBrush");
         button.BorderThickness = new Thickness(1);
         AutomationProperties.SetItemStatus(button, selected ? "✓" : "");
     }

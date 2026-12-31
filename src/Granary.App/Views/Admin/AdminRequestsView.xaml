@@ -15,6 +15,14 @@
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="ms-appx:///Themes/AdminForms.xaml" />
             </ResourceDictionary.MergedDictionaries>
+            <!-- A tab's count in a round pill. -->
+            <Style x:Key="CountPill" TargetType="Border">
+                <Setter Property="Padding" Value="6,0" />
+                <Setter Property="MinWidth" Value="18" />
+                <Setter Property="Height" Value="18" />
+                <Setter Property="CornerRadius" Value="9" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+            </Style>
         </ResourceDictionary>
     </UserControl.Resources>
     <StackPanel Spacing="16" Padding="0,0,0,24">
@@ -40,7 +48,7 @@
         </controls:PageHeader>
         <ProgressBar IsIndeterminate="{x:Bind ViewModel.IsLoading, Mode=OneWay}" Visibility="{x:Bind ViewModel.IsLoading, Mode=OneWay}"
                      AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.requests.queue.listLabel')}" />
-        <InfoBar IsOpen="{x:Bind ViewModel.HasNotice, Mode=OneWay}" IsClosable="False"
+        <InfoBar IsOpen="{x:Bind ViewModel.HasNotice, Mode=OneWay}" Visibility="{x:Bind ViewModel.HasNotice, Mode=OneWay}" IsClosable="False"
                  Severity="{x:Bind local:AdminRequestsView.Severity(ViewModel.NoticeIsError), Mode=OneWay}" Message="{x:Bind ViewModel.Notice, Mode=OneWay}" />
         <TextBlock Style="{StaticResource AdminErrorTextStyle}" Text="{x:Bind ViewModel.Error, Mode=OneWay}"
                    Visibility="{x:Bind ViewModel.HasError, Mode=OneWay}" AutomationProperties.LiveSetting="Polite" />
@@ -53,8 +61,10 @@
                                  AutomationProperties.Name="{x:Bind local:AdminRequestsView.TabName('web.admin.requests.queue.view.needsApproval', ViewModel.Pending, ViewModel.HasCounts), Mode=OneWay}">
                         <StackPanel Orientation="Horizontal" Spacing="6">
                             <TextBlock Text="{x:Bind t:AppText.Get('web.admin.requests.queue.view.needsApproval')}" />
-                            <Border Style="{StaticResource AdminBadgeStyle}" Visibility="{x:Bind ViewModel.HasCounts, Mode=OneWay}">
-                                <TextBlock Style="{StaticResource AdminBadgeTextStyle}" Text="{x:Bind local:AdminRequestsView.Count(ViewModel.Pending), Mode=OneWay}" />
+                            <Border Style="{StaticResource CountPill}" Visibility="{x:Bind ViewModel.HasCounts, Mode=OneWay}"
+                                    Background="{x:Bind local:AdminRequestsView.CountFill('Pending', ViewModel.Pending), Mode=OneWay}">
+                                <TextBlock Style="{StaticResource AdminWebBadgeTextStyle}" Text="{x:Bind local:AdminRequestsView.Count(ViewModel.Pending), Mode=OneWay}"
+                                           Foreground="{x:Bind local:AdminRequestsView.CountText('Pending', ViewModel.Pending), Mode=OneWay}" />
                             </Border>
                         </StackPanel>
                     </RadioButton>
@@ -63,8 +73,10 @@
                                  AutomationProperties.Name="{x:Bind local:AdminRequestsView.TabName('web.admin.requests.queue.view.inProgress', ViewModel.InProgress, ViewModel.HasCounts), Mode=OneWay}">
                         <StackPanel Orientation="Horizontal" Spacing="6">
                             <TextBlock Text="{x:Bind t:AppText.Get('web.admin.requests.queue.view.inProgress')}" />
-                            <Border Style="{StaticResource AdminBadgeStyle}" Visibility="{x:Bind ViewModel.HasCounts, Mode=OneWay}">
-                                <TextBlock Style="{StaticResource AdminBadgeTextStyle}" Text="{x:Bind local:AdminRequestsView.Count(ViewModel.InProgress), Mode=OneWay}" />
+                            <Border Style="{StaticResource CountPill}" Visibility="{x:Bind ViewModel.HasCounts, Mode=OneWay}"
+                                    Background="{x:Bind local:AdminRequestsView.CountFill('InProgress', ViewModel.InProgress), Mode=OneWay}">
+                                <TextBlock Style="{StaticResource AdminWebBadgeTextStyle}" Text="{x:Bind local:AdminRequestsView.Count(ViewModel.InProgress), Mode=OneWay}"
+                                           Foreground="{x:Bind local:AdminRequestsView.CountText('InProgress', ViewModel.InProgress), Mode=OneWay}" />
                             </Border>
                         </StackPanel>
                     </RadioButton>
@@ -73,8 +85,10 @@
                                  AutomationProperties.Name="{x:Bind local:AdminRequestsView.TabName('web.admin.requests.queue.view.failed', ViewModel.Failed, ViewModel.HasCounts), Mode=OneWay}">
                         <StackPanel Orientation="Horizontal" Spacing="6">
                             <TextBlock Text="{x:Bind t:AppText.Get('web.admin.requests.queue.view.failed')}" />
-                            <Border Style="{StaticResource AdminBadgeStyle}" Visibility="{x:Bind ViewModel.HasCounts, Mode=OneWay}">
-                                <TextBlock Style="{StaticResource AdminBadgeTextStyle}" Text="{x:Bind local:AdminRequestsView.Count(ViewModel.Failed), Mode=OneWay}" />
+                            <Border Style="{StaticResource CountPill}" Visibility="{x:Bind ViewModel.HasCounts, Mode=OneWay}"
+                                    Background="{x:Bind local:AdminRequestsView.CountFill('Failed', ViewModel.Failed), Mode=OneWay}">
+                                <TextBlock Style="{StaticResource AdminWebBadgeTextStyle}" Text="{x:Bind local:AdminRequestsView.Count(ViewModel.Failed), Mode=OneWay}"
+                                           Foreground="{x:Bind local:AdminRequestsView.CountText('Failed', ViewModel.Failed), Mode=OneWay}" />
                             </Border>
                         </StackPanel>
                     </RadioButton>
@@ -83,8 +97,10 @@
                                  AutomationProperties.Name="{x:Bind local:AdminRequestsView.TabName('web.admin.requests.queue.view.done', ViewModel.Done, ViewModel.HasCounts), Mode=OneWay}">
                         <StackPanel Orientation="Horizontal" Spacing="6">
                             <TextBlock Text="{x:Bind t:AppText.Get('web.admin.requests.queue.view.done')}" />
-                            <Border Style="{StaticResource AdminBadgeStyle}" Visibility="{x:Bind ViewModel.HasCounts, Mode=OneWay}">
-                                <TextBlock Style="{StaticResource AdminBadgeTextStyle}" Text="{x:Bind local:AdminRequestsView.Count(ViewModel.Done), Mode=OneWay}" />
+                            <Border Style="{StaticResource CountPill}" Visibility="{x:Bind ViewModel.HasCounts, Mode=OneWay}"
+                                    Background="{x:Bind local:AdminRequestsView.CountFill('Done', ViewModel.Done), Mode=OneWay}">
+                                <TextBlock Style="{StaticResource AdminWebBadgeTextStyle}" Text="{x:Bind local:AdminRequestsView.Count(ViewModel.Done), Mode=OneWay}"
+                                           Foreground="{x:Bind local:AdminRequestsView.CountText('Done', ViewModel.Done), Mode=OneWay}" />
                             </Border>
                         </StackPanel>
                     </RadioButton>
@@ -137,14 +153,15 @@
                                                          AutomationProperties.Name="{x:Bind DetailLabel}" Foreground="{StaticResource SiloForegroundBrush}">
                                             <TextBlock Text="{x:Bind Title}" TextWrapping="Wrap" FontSize="15" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" />
                                         </HyperlinkButton>
-                                        <Border Style="{StaticResource AdminBadgeStyle}" Background="{x:Bind pages:RequestsPage.BadgeBackground(Look)}"
+                                        <Border Style="{StaticResource AdminWebBadgeStyle}" Background="{x:Bind pages:RequestsPage.BadgeBackground(Look)}"
                                                 BorderBrush="{x:Bind pages:RequestsPage.BadgeBorder(Look)}">
-                                            <TextBlock Text="{x:Bind State}" Style="{StaticResource AdminBadgeTextStyle}" Foreground="{x:Bind pages:RequestsPage.BadgeForeground(Look)}" />
+                                            <TextBlock Text="{x:Bind State}" Style="{StaticResource AdminWebBadgeTextStyle}" Foreground="{x:Bind pages:RequestsPage.BadgeForeground(Look)}" />
                                         </Border>
                                     </controls:WrapPanel>
                                     <TextBlock Text="{x:Bind Subtitle}" Style="{StaticResource AdminHintTextStyle}" />
                                     <controls:WrapPanel HorizontalSpacing="10" VerticalSpacing="4">
                                         <HyperlinkButton Click="OnUser" Tag="{x:Bind}" Content="{x:Bind Requester}" Padding="0" MinHeight="18" FontSize="12"
+                                                         Foreground="{StaticResource SiloMutedBrush}"
                                                          Visibility="{x:Bind HasUser}" ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.admin.requests.queue.filterByUser')}" />
                                         <TextBlock Text="{x:Bind Requester}" Visibility="{x:Bind HasNoUser}" Style="{StaticResource AdminHintTextStyle}" />
                                         <TextBlock Text="{x:Bind When}" Style="{StaticResource AdminHintTextStyle}" />

@@ -2241,12 +2241,22 @@ entry is chosen, and a controller's bumpers, which go from the chosen entry, do 
 
 For an administrator (`Account.IsAdmin`) the sidebar offers Admin above Settings, as the web's does. As Settings, the app's
 sidebar gives way to the area's own (`AdminPage`, 260 px): "← Back to App", "Admin", MONITOR with Dashboard,
-Activity (the web's "2 live" in red beside it while streams run) and Insights, MANAGE with Requests, Issues and Users (the one page of the web's Users
-topic Granary has, with its Users, Invitations and Invite Codes tabs), and BUILD at its foot ("1715 · 13ad7a74", "dev build", "load failed"); as in Settings, the head and
+Activity (the web's "2 live" in red beside it while streams run), Insights, Logs and Diagnostics, MANAGE with Libraries, Requests,
+Issues, Users, Devices and Downloads, CONFIGURE with Scheduled Tasks, in the order of the web's topics, and BUILD at its foot
+("1715 · 13ad7a74", "dev build", "load failed"). A page in it, as in Settings' (`SiloSideNavItemStyle`, the web's `SideNavItem`), is
+a pill 12 px in from the edges with an icon and 13 px medium text, muted until the pointer is on it; the open one is in the accent
+on a grey fill, with the accent's 3 px mark at the sidebar's edge. As in Settings, the head and
 BUILD stay and the pages between them scroll in a window too short for them. Request integration settings open in Silo web. The pages switch inside
 the area, not in the app's history, so Back to App leaves it in one step. Pages scroll in a centred column of at most
-1560 px, 40 px from the sides and 56 px down, each under the page header; cards are the surface with a hairline and 16 px corners. Administrators can send
+1560 px, 40 px from the sides and 56 px down, on the web's glow of the accent along the top (`SiloPageGlowBrush` at 6 %, gone after
+about 240 px, in place while the page scrolls), each under the page header; cards are the surface with a hairline and 16 px corners. Administrators can send
 commands on Activity, decide requests, handle issues and manage accounts, invitations and invite codes.
+
+The accent stands where the web has it: the page open in the sidebar, primary buttons, a chosen time range and what waits for someone
+(requests that need approval, an open issue). What is only chosen, such as a device or how devices are grouped, is grey. A badge
+(`AdminWebBadgeStyle`) is 12 px medium with 10 px corners in one of the web's variants (`WebBadge`): the accent for what waits, grey for what
+is settled, a border alone, red for what failed, or green, amber or red words on a tint. A text that names no font is in Silo's: the page's
+host sets it.
 
 - **Words**: the web's admin pages', by their keys, so they come in the language on screen: the area's sidebar, the
   Dashboard's widgets, Activity with its IP lookup and a stream's commands and answers, and the activity indicator
@@ -2322,7 +2332,8 @@ commands on Activity, decide requests, handle issues and manage accounts, invita
   an on-demand FFmpeg log excerpt. The subtitle queue can page in either direction and cancel an active job.
   If a page fails, the current list and recent history stay visible. The same button retries that page.
   - The shared toolbar starts at 30 days and offers seven or 90 days, one year, all time and two inclusive dates.
-    Library, account and timezone picks appear where the web offers them. The page keeps the filters between tabs.
+    The chosen range is on the accent at 15 %. Library, account and timezone picks appear where the web offers them, at the
+    toolbar's right end. The page keeps the filters between tabs.
   - Playback shows starts, watch time, completions and peak streams above the volume chart, weekday and hour heatmap,
     daily peaks, viewing patterns, active viewers and end reasons. Cards wrap, wide tables scroll horizontally, and
     hovering or focusing a chart bucket shows its counts. The web's chart choices use native selectors. A bar row

@@ -14,6 +14,11 @@
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="ms-appx:///Themes/SiloSettings.xaml" />
             </ResourceDictionary.MergedDictionaries>
+            <Style x:Key="IssueBadgeStyle" TargetType="Border">
+                <Setter Property="Padding" Value="8,2" />
+                <Setter Property="CornerRadius" Value="10" />
+                <Setter Property="BorderThickness" Value="1" />
+            </Style>
             <Style x:Key="IssueSkeletonStyle" TargetType="Border">
                 <Setter Property="Background" Value="{StaticResource SiloSurfaceBrush}" />
                 <Setter Property="Height" Value="64" />
@@ -157,12 +162,14 @@
                            Visibility="{x:Bind Unless(ViewModel.Thread.HasTitleLink), Mode=OneWay}" AutomationProperties.HeadingLevel="Level1" />
             </Grid>
             <StackPanel Orientation="Horizontal" Spacing="8">
-                <Border Style="{StaticResource SiloBadgeStyle}">
-                    <TextBlock Text="{x:Bind ViewModel.Thread.StatusLabel, Mode=OneWay}" FontSize="12"
-                               Foreground="{x:Bind DetailBrush(ViewModel.Thread.Status), Mode=OneWay}" />
+                <!-- As the web's IssueStatusBadge: an open issue in the accent, a resolved one in grey, a dismissed one with a border. -->
+                <Border Style="{StaticResource IssueBadgeStyle}" Background="{x:Bind StatusFill(ViewModel.Thread.Status), Mode=OneWay}"
+                        BorderBrush="{x:Bind StatusBorder(ViewModel.Thread.Status), Mode=OneWay}">
+                    <TextBlock Text="{x:Bind ViewModel.Thread.StatusLabel, Mode=OneWay}" FontFamily="{StaticResource SiloFontMedium}" FontWeight="Medium" FontSize="12"
+                               Foreground="{x:Bind StatusText(ViewModel.Thread.Status), Mode=OneWay}" />
                 </Border>
-                <Border Style="{StaticResource SiloBadgeStyle}">
-                    <TextBlock Text="{x:Bind ViewModel.Thread.Category, Mode=OneWay}" FontSize="12" />
+                <Border Style="{StaticResource IssueBadgeStyle}" BorderBrush="{StaticResource SiloBorderBrush}">
+                    <TextBlock Text="{x:Bind ViewModel.Thread.Category, Mode=OneWay}" FontFamily="{StaticResource SiloFontMedium}" FontWeight="Medium" FontSize="12" />
                 </Border>
             </StackPanel>
             <TextBlock Text="{x:Bind t:AppText.Get('web.issues.receipt.detail')}" Visibility="{x:Bind ViewModel.Thread.Receipt, Mode=OneWay}"
