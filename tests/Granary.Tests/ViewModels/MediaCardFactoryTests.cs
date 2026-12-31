@@ -298,7 +298,7 @@ public sealed class MediaCardFactoryTests
     }
 
     [Fact]
-    public void AWideCard_NeverHasTheWatchStatus()
+    public void AWideCard_HasTheWatchedMark_ButNeverCountsEpisodes()
     {
         var series = Movie() with
         {
@@ -308,7 +308,8 @@ public sealed class MediaCardFactoryTests
 
         var card = MediaCardFactory.Landscape(series, Server);
 
-        Assert.False(card.ShowsWatchedMark);
+        Assert.True(card.ShowsWatchedMark);
+        Assert.False(card.IsWatched);
         Assert.Null(card.EpisodesLeft);
     }
 
