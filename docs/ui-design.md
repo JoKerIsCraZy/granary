@@ -60,16 +60,19 @@ skips), `SiloPlayerIconButtonStyle` (bare icon: mute, full screen) and `SiloPlay
 - `MediaCardView` draws one `MediaCard` (`Granary.Core.ViewModels.Cards`): 2:3 poster or 16:9
   landscape artwork with radius 16, the profile's badges in the four corners, the card's own status ("NEW", "APPROVED")
   top right, a 3 px progress bar in the accent, then title, subtitle and an optional caption. The top right corner itself
-  is the watch status's, as the web's `CardWatchStatus` (silo-server `docs/architecture/card-overlays.md`): on the poster
+  is the watch status's, as the web's `WatchStatusBadge` (silo-server `docs/architecture/card-overlays.md`): on the poster
   of a matched title (library grids and rows, Home's rows, search, a person's titles, a box set's films, More Like This;
-  not a manga's, whose card has its own counts) and on a season's poster, a watched one has the watched mark, a 22 px
+  not a manga's, whose card has its own counts) and on a season's poster, a watched one has the watched mark, an
   emerald circle (`#10B981`, white 35 % edge) with a black check (white on that green is under 3:1), and a series or
   season that is started but not finished the episodes left in its place (`user_state.watched_count` and
-  `unplayed_count`, a season's from its rollup: a 22 px pill, black 65 % with a white 20 % edge, the number 11 px Bold;
+  `unplayed_count`, a season's from its rollup: a pill, black 65 % with a white 20 % edge, the number Bold;
   read as "4 episodes left"); one not begun has neither, so a library of new shows is not covered in numbers. It is no
-  setting and shows whether or not badges are on; a wide card never has it, an episode's still has the mark alone
-  (Granary's own: the web marks an episode in its lines). A badge the profile placed top right stands under it, then the
-  card's own status. A mark set from a card's menu shows at once and takes the title's count away on every card of it,
+  setting and shows whether or not badges are on; a wide card (Continue Watching, Next Up) and an episode's still have
+  the mark alone, never a count. Its sizes follow the artwork within bounds (`WatchStatusLook`), whatever the badges'
+  scale: the mark 16–20 px on a poster (11 % of its width) and 18–24 px on a wide card (12.5 % of its height), the check
+  70 % of it; the pill 20–24 px high (14 % of the width) with 11–13 px digits (8.5 %); 5–9 px from the edges (4.5 % of the
+  shorter side); all of it larger with Windows' text size, up to 1.35 times. The badges top left end 3 px before it. A
+  badge the profile placed top right stands under it, then the card's own status. A mark set from a card's menu shows at once and takes the title's count away on every card of it,
   whether the server answered or not: the mark changes every episode there, and a stale "N left" must not stand beside
   the new state (as the Android app zeroes both counts on such a mark). A card does not say when it was read, so the
   title counts again with the next session or profile, not before. In a row or grid
@@ -87,7 +90,7 @@ skips), `SiloPlayerIconButtonStyle` (bare icon: mute, full screen) and `SiloPlay
   `CardBadgeViews` in the five styles (Minimal, Classic, Vibrant, Pill, Square; colours mixed as CSS `color-mix`). An
   edge's two corners share its width only when they must (`BadgeEdge`, the web's `justify-between`), a label then ending
   in "…". A poster lays them out at the web's 185 px and scales them, insets and all, to its width; a wide card keeps
-  them. Over a progress bar the bottom row rises 8 px clear of it. Icons are Segoe Fluent glyphs; HDR10, Atmos and AV1
+  them. Over a progress bar the bottom row stands at twice its inset, at least 14 px up, clear of it. Icons are Segoe Fluent glyphs; HDR10, Atmos and AV1
   are heavy words, as Silo writes them. Cards show no badges until the profile's are known, so no defaults flash.
   Without artwork, or when it fails (expired signature), the title stands in. An episode's poster
   reads as the web's grid card (`lib/episodeCardLabels.ts`): the series ("Tracker"), the episode's own title

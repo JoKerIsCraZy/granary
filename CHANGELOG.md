@@ -30,6 +30,8 @@ release's section is what its update says it changes (docs/release.md).
 
 ### Changed
 
+- **Watched check on cards:** its size follows the picture, as on Silo's web app, so it no longer covers a small poster or
+  gets lost on a large one, and so does the number of episodes left. A watched title in Continue Watching shows the check too.
 - The player asks for settings, title details and playback capabilities in parallel when starting a stream.
 - Rapid arrow presses and repeated gamepad bumper jumps without chapters preview the destination and seek once.
 - Posters and backdrops show as soon as they are downloaded, before they are saved for the next start. A slow or busy
