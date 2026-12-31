@@ -268,6 +268,7 @@
     </Style>
 
     <Style x:Key="SiloSettingsMutedTextStyle" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource SiloFontRegular}" />
         <Setter Property="FontSize" Value="13" />
         <Setter Property="LineHeight" Value="21" />
         <Setter Property="TextWrapping" Value="Wrap" />

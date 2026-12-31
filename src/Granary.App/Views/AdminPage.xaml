@@ -180,7 +180,8 @@
                     <ColumnDefinition Width="1000*" MaxWidth="1560" />
                     <ColumnDefinition Width="*" />
                 </Grid.ColumnDefinitions>
-                <ContentControl x:Name="PageHost" Grid.Column="1" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
+                <!-- The font here reaches every text of a page that names none; Windows' own would show instead. -->
+                <ContentControl x:Name="PageHost" FontFamily="{StaticResource SiloFontRegular}" Grid.Column="1" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
                                 IsTabStop="False" />
             </Grid>
         </ScrollViewer>
