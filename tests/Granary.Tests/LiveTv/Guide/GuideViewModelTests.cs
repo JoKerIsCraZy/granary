@@ -508,6 +508,31 @@ public sealed class GuideViewModelTests : IDisposable, IOnNowHost
         Assert.Null(Guide.Hover.Card);
     }
 
+    [Fact]
+    public async Task AProgramThatLeavesTheSchedule_TakesItsCardAlong()
+    {
+        await OpenAsync();
+        await RestAsync();
+        // What is around the view is read too, before the schedule changes.
+        _harness.Clock.Advance(GuideSheet.Idle);
+        await SettleAsync();
+        Guide.Hover.Over(new GuideSelection("c1", Guide.Grid.RowAt(1)!.CellAt(Now)!.Key));
+        _harness.Clock.Advance(GuideHoverViewModel.OpenAfter);
+        Assert.NotNull(Guide.Hover.Card);
+        _source.Instead.Enqueue(() =>
+        {
+            var page = _source.Page(new GuideSpan(Hour(17), Hour(23)), 0, 50);
+            return page with { Items = [.. page.Items.Select(row => row.Channel.Id == "c1" ? row with { Cells = [FakeGuide.Program("c1", page.Start, page.End, "evening")] } : row)] };
+        });
+
+        Guide.Invalidate();
+        _harness.Clock.Advance(GuideSheet.StaleGap);
+        await SettleAsync();
+        Guide.Tick();
+
+        Assert.Null(Guide.Hover.Card);
+    }
+
     private GuideViewModel NewGuide() => new(this, _source, new GuideParts(_harness.Api, _harness.Choices, _harness.LastChannel, _harness.Library.Navigation,
         new ImmediateDispatcher(), _harness.Clock, _harness.Library.Logs.For<GuideViewModel>()));
 

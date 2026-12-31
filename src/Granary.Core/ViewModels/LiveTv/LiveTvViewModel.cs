@@ -208,7 +208,7 @@ public sealed partial class LiveTvViewModel : ObservableObject, IOnNowHost
     [RelayCommand]
     private Task RetryAsync()
     {
-        if (Guide is { State: LibraryLoadState.Error } guide && _feature.IsAvailable)
+        if (IsFullGuide && Guide is { State: LibraryLoadState.Error } guide && _feature.IsAvailable)
         {
             guide.Retry();
             return Task.CompletedTask;

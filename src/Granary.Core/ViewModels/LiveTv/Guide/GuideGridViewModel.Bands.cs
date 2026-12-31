@@ -21,16 +21,20 @@ public sealed partial class GuideGridViewModel
         for (int from = first; from <= last;)
         {
             var held = RowAt(from)?.Held;
+            var failed = FailedIn(from);
             int to = from + 1;
-            // Rows not read are split where their blocks are: each has its own read, which can fail alone.
-            while (to <= last && RowAt(to)?.Held == held && (held is not null || !IsBlockStart(to)))
+            // Each block of rows has its own read, which can fail alone: rows not read are split where their blocks are, others where
+            // one failed and the next did not.
+            while (to <= last && RowAt(to)?.Held == held && (!IsBlockStart(to) || (held is not null && FailedIn(to).SequenceEqual(failed))))
             {
                 to++;
             }
-            AddBands(bands, from, to, held, [.. failures.Where(part => part.FromRow < to && part.ToRow > from).Select(part => part.Span).OrderBy(span => span.From)]);
+            AddBands(bands, from, to, held, failed);
             from = to;
         }
         return bands;
+
+        List<GuideSpan> FailedIn(int row) => [.. failures.Where(part => part.FromRow <= row && row < part.ToRow).Select(part => part.Span).OrderBy(span => span.From)];
     }
 
     private static bool IsBlockStart(int row) => row % GuideBlocks.Rows == 0;

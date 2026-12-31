@@ -85,7 +85,7 @@ public sealed class GuideDetailsViewModel : ProgramPanelViewModel, IDisposable
 
     private void AskWhatPlays()
     {
-        bool isRunOnAir = _cell.Kind == GuideCellKind.Block && _cell.Holds(Host.Now);
+        bool isRunOnAir = _cell.Kind == GuideCellKind.Block && _cell.Times.Holds(Host.Now);
         if (!isRunOnAir)
         {
             StopPlaying();
