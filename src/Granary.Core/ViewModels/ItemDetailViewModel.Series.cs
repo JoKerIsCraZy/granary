@@ -104,6 +104,8 @@ public sealed partial class ItemDetailViewModel
         if (_hasDetails || _item is null || _session.ActiveServer is not { } server || _serverBase is null)
         {
             ShowsSeasonDetails = _hasDetails;
+            // A season on its way is read once it is shown; the page asks again then.
+            IsLoadingSeasonDetails = _item is null && !EpisodesFailed;
             return;
         }
         int generation = _generation;

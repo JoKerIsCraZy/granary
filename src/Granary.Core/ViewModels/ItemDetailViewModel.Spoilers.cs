@@ -286,8 +286,14 @@ public sealed partial class ItemDetailViewModel
             // purpose: the heart, the watchlist and the stars live outside _item and follow their own writes.
             // The season panel may have read the season's details meanwhile.
             _item = _item with { UserData = fresh.UserData, PlayContentId = fresh.PlayContentId, PlaySeasonNumber = fresh.PlaySeasonNumber };
+            bool isAnotherCount = _watch != fresh.UserData;
             _watch = fresh.UserData;
             IsWatched = fresh.UserData?.Played ?? fresh.UserState?.Played ?? false;
+            if (isAnotherCount)
+            {
+                // Its corner counts the episodes left.
+                OnPropertyChanged(nameof(SeasonPoster));
+            }
             if (list is not null)
             {
                 PlaceAgainIfChanged(_episodes, list.Items, generation);
