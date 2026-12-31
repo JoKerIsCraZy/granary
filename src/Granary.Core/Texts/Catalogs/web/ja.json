@@ -1697,6 +1697,18 @@
       "value": "メディアカード"
     }
   ],
+  "settingsManifest.ui.card_unstarted_episode_counts.description": [
+    {
+      "type": 0,
+      "value": "視聴を始める前のシリーズやシーズンのポスターに、エピソード数を表示します。"
+    }
+  ],
+  "settingsManifest.ui.card_unstarted_episode_counts.label": [
+    {
+      "type": 0,
+      "value": "未視聴のシリーズのエピソード数"
+    }
+  ],
   "settingsManifest.ui.date_format.option.auto": [
     {
       "type": 0,
@@ -39386,6 +39398,32 @@
       "value": "episode"
     }
   ],
+  "web.player.episode.codeWithTitle": [
+    {
+      "type": 0,
+      "value": "S"
+    },
+    {
+      "type": 1,
+      "value": "season"
+    },
+    {
+      "type": 0,
+      "value": ":E"
+    },
+    {
+      "type": 1,
+      "value": "episode"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
   "web.player.error.authenticationRequired.message": [
     {
       "type": 0,
@@ -39702,6 +39740,12 @@
     {
       "type": 0,
       "value": "プレーヤーを最小化"
+    }
+  ],
+  "web.player.postRoll.stillPlaying": [
+    {
+      "type": 0,
+      "value": "再生中 · クリックして戻る"
     }
   ],
   "web.player.quality.auto": [
@@ -40119,6 +40163,12 @@
       "value": "音声の設定を保存できませんでした"
     }
   ],
+  "web.player.upNext.autoplay": [
+    {
+      "type": 0,
+      "value": "自動再生"
+    }
+  ],
   "web.player.upNext.autoplayOff": [
     {
       "type": 0,
@@ -40137,7 +40187,91 @@
       "value": "閉じる（Esc）"
     }
   ],
-  "web.player.upNext.countdownSeconds": [
+  "web.player.upNext.finishedSeries": [
+    {
+      "type": 1,
+      "value": "series"
+    },
+    {
+      "type": 0,
+      "value": "を見終わりました"
+    }
+  ],
+  "web.player.upNext.heading": [
+    {
+      "type": 0,
+      "value": "次に再生"
+    }
+  ],
+  "web.player.upNext.headingShuffle": [
+    {
+      "type": 0,
+      "value": "次にランダム再生"
+    }
+  ],
+  "web.player.upNext.minutesLeft": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "残り"
+            },
+            {
+              "type": 1,
+              "value": "minutes"
+            },
+            {
+              "type": 0,
+              "value": "分"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.player.upNext.noImage": [
+    {
+      "type": 0,
+      "value": "画像なし"
+    }
+  ],
+  "web.player.upNext.noMoreEpisodes": [
+    {
+      "type": 0,
+      "value": "視聴できるエピソードはこれ以上ありません。下の視聴中から別の作品を選んでください。"
+    }
+  ],
+  "web.player.upNext.noPreview": [
+    {
+      "type": 0,
+      "value": "プレビューなし"
+    }
+  ],
+  "web.player.upNext.onDeckScrollBack": [
+    {
+      "type": 0,
+      "value": "視聴中を前へスクロール"
+    }
+  ],
+  "web.player.upNext.onDeckScrollForward": [
+    {
+      "type": 0,
+      "value": "視聴中を次へスクロール"
+    }
+  ],
+  "web.player.upNext.startsAfterCredits": [
+    {
+      "type": 0,
+      "value": "クレジット終了後に自動的に始まります"
+    }
+  ],
+  "web.player.upNext.startsIn": [
     {
       "type": 6,
       "value": "count",
@@ -40149,41 +40283,13 @@
             },
             {
               "type": 0,
-              "value": "秒"
+              "value": "秒後に開始"
             }
           ]
         }
       },
       "offset": 0,
       "pluralType": "cardinal"
-    }
-  ],
-  "web.player.upNext.finishedSeries": [
-    {
-      "type": 1,
-      "value": "series"
-    },
-    {
-      "type": 0,
-      "value": "を見終わりました"
-    }
-  ],
-  "web.player.upNext.headingShuffle": [
-    {
-      "type": 0,
-      "value": "次にランダム再生"
-    }
-  ],
-  "web.player.upNext.noMoreEpisodes": [
-    {
-      "type": 0,
-      "value": "視聴できるエピソードはこれ以上ありません。下の視聴中から別の作品を選んでください。"
-    }
-  ],
-  "web.player.upNext.playingNext": [
-    {
-      "type": 0,
-      "value": "次に再生"
     }
   ],
   "web.player.volume.mute": [
@@ -43314,6 +43420,12 @@
       "value": "バッジをリセットしますか？"
     }
   ],
+  "web.settings.cardOverlay.saveFailed": [
+    {
+      "type": 0,
+      "value": "この設定を保存できませんでした"
+    }
+  ],
   "web.settings.cardOverlay.showBadges": [
     {
       "type": 0,
@@ -43358,6 +43470,12 @@
     {
       "type": 0,
       "value": "の統合バッジがオンの間は非表示になります。"
+    }
+  ],
+  "web.settings.cardOverlay.unstartedCountsLoadFailed": [
+    {
+      "type": 0,
+      "value": "この設定を読み込めませんでした。ページを再読み込みして、もう一度お試しください。"
     }
   ],
   "web.settings.currentProfileLink.caption": [

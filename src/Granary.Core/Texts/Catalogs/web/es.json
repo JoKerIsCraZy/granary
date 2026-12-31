@@ -1733,6 +1733,18 @@
       "value": "Tarjetas multimedia"
     }
   ],
+  "settingsManifest.ui.card_unstarted_episode_counts.description": [
+    {
+      "type": 0,
+      "value": "Muestra en el póster de una serie o temporada cuántos episodios tiene antes de que empieces a verla."
+    }
+  ],
+  "settingsManifest.ui.card_unstarted_episode_counts.label": [
+    {
+      "type": 0,
+      "value": "Número de episodios en series sin empezar"
+    }
+  ],
   "settingsManifest.ui.date_format.option.auto": [
     {
       "type": 0,
@@ -47006,6 +47018,32 @@
       "value": "episode"
     }
   ],
+  "web.player.episode.codeWithTitle": [
+    {
+      "type": 0,
+      "value": "T"
+    },
+    {
+      "type": 1,
+      "value": "season"
+    },
+    {
+      "type": 0,
+      "value": ":E"
+    },
+    {
+      "type": 1,
+      "value": "episode"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
   "web.player.error.authenticationRequired.message": [
     {
       "type": 0,
@@ -47322,6 +47360,12 @@
     {
       "type": 0,
       "value": "Minimizar reproductor"
+    }
+  ],
+  "web.player.postRoll.stillPlaying": [
+    {
+      "type": 0,
+      "value": "Sigue reproduciéndose · Haz clic para volver"
     }
   ],
   "web.player.quality.auto": [
@@ -47789,6 +47833,12 @@
       "value": "No se pudo guardar la preferencia de audio"
     }
   ],
+  "web.player.upNext.autoplay": [
+    {
+      "type": 0,
+      "value": "Reproducción automática"
+    }
+  ],
   "web.player.upNext.autoplayOff": [
     {
       "type": 0,
@@ -47807,13 +47857,133 @@
       "value": "Cerrar (Esc)"
     }
   ],
-  "web.player.upNext.countdownSeconds": [
+  "web.player.upNext.finishedSeries": [
+    {
+      "type": 0,
+      "value": "Terminaste "
+    },
+    {
+      "type": 1,
+      "value": "series"
+    }
+  ],
+  "web.player.upNext.heading": [
+    {
+      "type": 0,
+      "value": "A continuación"
+    }
+  ],
+  "web.player.upNext.headingShuffle": [
+    {
+      "type": 0,
+      "value": "A continuación, al azar"
+    }
+  ],
+  "web.player.upNext.minutesLeft": [
     {
       "type": 6,
       "value": "count",
       "options": {
         "one": {
           "value": [
+            {
+              "type": 0,
+              "value": "Queda "
+            },
+            {
+              "type": 1,
+              "value": "minutes"
+            },
+            {
+              "type": 0,
+              "value": " min"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Quedan "
+            },
+            {
+              "type": 1,
+              "value": "minutes"
+            },
+            {
+              "type": 0,
+              "value": " min"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Quedan "
+            },
+            {
+              "type": 1,
+              "value": "minutes"
+            },
+            {
+              "type": 0,
+              "value": " min"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.player.upNext.noImage": [
+    {
+      "type": 0,
+      "value": "Sin imagen"
+    }
+  ],
+  "web.player.upNext.noMoreEpisodes": [
+    {
+      "type": 0,
+      "value": "No hay más episodios disponibles. Elige otra cosa de En curso, más abajo."
+    }
+  ],
+  "web.player.upNext.noPreview": [
+    {
+      "type": 0,
+      "value": "Sin vista previa"
+    }
+  ],
+  "web.player.upNext.onDeckScrollBack": [
+    {
+      "type": 0,
+      "value": "Desplazar En curso hacia atrás"
+    }
+  ],
+  "web.player.upNext.onDeckScrollForward": [
+    {
+      "type": 0,
+      "value": "Desplazar En curso hacia adelante"
+    }
+  ],
+  "web.player.upNext.startsAfterCredits": [
+    {
+      "type": 0,
+      "value": "Se inicia automáticamente al terminar los créditos"
+    }
+  ],
+  "web.player.upNext.startsIn": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Empieza en "
+            },
             {
               "type": 7
             },
@@ -47826,6 +47996,10 @@
         "many": {
           "value": [
             {
+              "type": 0,
+              "value": "Empieza en "
+            },
+            {
               "type": 7
             },
             {
@@ -47836,6 +48010,10 @@
         },
         "other": {
           "value": [
+            {
+              "type": 0,
+              "value": "Empieza en "
+            },
             {
               "type": 7
             },
@@ -47848,34 +48026,6 @@
       },
       "offset": 0,
       "pluralType": "cardinal"
-    }
-  ],
-  "web.player.upNext.finishedSeries": [
-    {
-      "type": 0,
-      "value": "Terminaste "
-    },
-    {
-      "type": 1,
-      "value": "series"
-    }
-  ],
-  "web.player.upNext.headingShuffle": [
-    {
-      "type": 0,
-      "value": "A continuación, al azar"
-    }
-  ],
-  "web.player.upNext.noMoreEpisodes": [
-    {
-      "type": 0,
-      "value": "No hay más episodios disponibles. Elige otra cosa de En curso, más abajo."
-    }
-  ],
-  "web.player.upNext.playingNext": [
-    {
-      "type": 0,
-      "value": "A continuación"
     }
   ],
   "web.player.volume.mute": [
@@ -51415,6 +51565,12 @@
       "value": "¿Restablecer etiquetas?"
     }
   ],
+  "web.settings.cardOverlay.saveFailed": [
+    {
+      "type": 0,
+      "value": "No se pudo guardar este ajuste"
+    }
+  ],
   "web.settings.cardOverlay.showBadges": [
     {
       "type": 0,
@@ -51463,6 +51619,12 @@
     {
       "type": 0,
       "value": " esté activa."
+    }
+  ],
+  "web.settings.cardOverlay.unstartedCountsLoadFailed": [
+    {
+      "type": 0,
+      "value": "No se pudo cargar este ajuste. Actualiza la página para volver a intentarlo."
     }
   ],
   "web.settings.currentProfileLink.caption": [

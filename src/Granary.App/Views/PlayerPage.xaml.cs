@@ -336,6 +336,9 @@ public sealed partial class PlayerPage : Page
             case nameof(PlayerViewModel.HasNextItem) when ShowsNextUpScreen:
                 FocusNextUpAction();
                 break;
+            case nameof(PlayerViewModel.IsNextUpCountingDown) when ViewModel.IsNextUpCountingDown:
+                AnnounceNextUpCountdown();
+                break;
             case nameof(PlayerViewModel.NextUpStill) or nameof(PlayerViewModel.NextUpBlursStill):
                 QueueNextUpStill();
                 break;

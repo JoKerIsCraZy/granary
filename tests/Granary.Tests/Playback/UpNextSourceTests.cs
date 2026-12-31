@@ -264,6 +264,31 @@ public sealed class UpNextSourceTests
     }
 
     [Fact]
+    public async Task OnDeckCards_SayTheEpisodeAndTheTimeLeft()
+    {
+        _silo.On(HttpMethod.Get, "api/v2/home/sections", ScriptedSilo.Json(HttpStatusCode.OK, """
+            { "sections": [
+              { "id": "cw", "section_type": "continue_watching", "title": "Continue Watching", "total_count": 4, "items": [
+                { "content_id": "mob-2-6", "type": "episode", "title": "A Different Corner", "series_id": "mobland", "series_title": "MobLand",
+                  "season_number": 2, "episode_number": 6, "position_seconds": 600, "duration_seconds": 2400 },
+                { "content_id": "pig-1-3", "type": "episode", "title": "Episode 3", "series_id": "pig", "series_title": "The Pig",
+                  "season_number": 1, "episode_number": 3, "position_seconds": 2390, "duration_seconds": 2400 },
+                { "content_id": "m-1", "type": "movie", "title": "Alles Routine", "year": 2024, "position_seconds": 60, "duration_seconds": 5460 },
+                { "content_id": "sev-1-1", "type": "episode", "title": "Good News", "series_id": "sev", "series_title": "Severance",
+                  "season_number": 1, "episode_number": 1, "item_source": "next_up" }
+              ] }
+            ] }
+            """));
+
+        var cards = await Create().OnDeckAsync("ted", Token);
+
+        Assert.Equal(["MobLand", "The Pig", "Alles Routine", "Severance"], cards.Select(c => c.Title));
+        Assert.Equal(["S2:E6 · A Different Corner", "S1:E3", null, "S1:E1 · Good News"], cards.Select(c => c.Subtitle));
+        Assert.Equal(["30 min left", null, "90 min left", "Next Episode"], cards.Select(c => c.Caption));
+        Assert.Equal(0.25, cards[0].Progress);
+    }
+
+    [Fact]
     public async Task OnDeckCards_HaveNoLinks_AClickOnThemPlays()
     {
         _silo.On(HttpMethod.Get, "api/v2/home/sections", ScriptedSilo.Json(HttpStatusCode.OK, """

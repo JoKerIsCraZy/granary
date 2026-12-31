@@ -55,6 +55,8 @@ release's section is what its update says it changes (docs/release.md).
   corner and at the times chosen there.
 - **Show Next Up** in Settings → Playback can be turned off. An episode then plays to its end, and the player closes
   unless a shuffle goes on.
+- **Episode counts on unstarted shows:** a new switch under Settings → Navigation & Cards → Badges shows how many episodes
+  a series or season has on its poster before you start it. It is off by default.
 - **Card badges** go on the sides of a poster too, and come in Silo's two new styles, Plate and Edge band. Your own size,
   colours and images, set in Silo's web app, now show in Granary. New badges: resolution, HDR and audio in one, and how much
   of a series or season your library has.
@@ -92,6 +94,9 @@ release's section is what its update says it changes (docs/release.md).
   Intro, recap, credits and preview have Silo's new colours.
 - **The player's menus** are wider and easier to read. Playback speed is a row of buttons, and subtitle and audio delay sit
   on one line. The mouse wheel over the volume changes it.
+- **Playing Next** looks like Silo's new screen. In a wide window the episode that ends keeps playing large on the left, and
+  the next one stands beside it with its still, its description and an Auto-play switch. It says whether the next episode
+  starts on its own, and On Deck shows each title's episode and the time left.
 - **Card badges:** the top right corner of a poster belongs to the watched check. A badge you had there is now on the right
   side. Long badges beside the check stay readable instead of ending in "…".
 - **Profile pictures:** the profile editor offers every picture your Silo server has, 72 today instead of 40, and pictures
