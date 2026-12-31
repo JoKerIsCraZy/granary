@@ -271,7 +271,10 @@ public static class CoreServiceCollectionExtensions
         services.AddTransient<PlayerViewModel>();
         services.AddTransient<Granary.Core.ViewModels.Player.AddSubtitlesViewModel>();
         services.AddTransient<Granary.Core.ViewModels.Player.SubtitleAiViewModel>();
+        // A title's page, and the items it shows: a series, its seasons and the chosen episode are each read by one.
         services.AddTransient<ItemDetailViewModel>();
+        services.AddSingleton<Func<ItemDetailViewModel>>(sp => () => sp.GetRequiredService<ItemDetailViewModel>());
+        services.AddTransient<ItemPageViewModel>();
         services.AddTransient<ReaderViewModel>();
         services.AddTransient<BoxSetViewModel>();
         // One writer per title's stars for the whole app, so a title's page opened again joins the writes still on their way.

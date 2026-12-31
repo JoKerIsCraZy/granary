@@ -31,10 +31,11 @@ public enum ItemDetailState
 }
 
 /// <summary>
-/// The detail page of a movie, series, season or episode (docs/api-contract.md 7.6, 7.7, 7.11), worded like
-/// Silo's web client. The item comes first; its seasons, episodes and "More like this" follow in parallel,
-/// and one that fails only hides its section. Watched, favourite, watchlist and the stars change at once and roll
-/// back when the server refuses.
+/// One item of a title's page: a movie, a series, a season or an episode (docs/api-contract.md 7.6, 7.7, 7.11), worded
+/// like Silo's web client. The page (<see cref="ItemPageViewModel"/>) shows a series, one of its seasons and the chosen
+/// episode together, each read by one of these. The item comes first; a series' seasons, a season's episodes and "More like
+/// this" follow in parallel, and one that fails only hides its section. Watched, favourite, watchlist and the stars change
+/// at once and roll back when the server refuses.
 /// </summary>
 /// <remarks>
 /// Only <see cref="LoadCommand"/> is cancellable. The toggles take no token on purpose: a cancellable command
@@ -79,14 +80,10 @@ public sealed partial class ItemDetailViewModel : ObservableObject
     private string _contentId = "";
     private Uri? _serverBase;
     private WatchRollup? _watch;
-    private IReadOnlyList<Season> _seasons = [];
     private IReadOnlyList<Episode> _episodes = [];
-    // The season whose episodes the page lists, and an episode's siblings in More Episodes.
-    private string? _episodesSeasonId;
-    private IReadOnlyList<Episode> _siblings = [];
     private ImageParameters _imageParameters = ImageParameters.None;
 
-    // The page lists episodes: a season, or a series with a single season.
+    // A season's episodes are read.
     private bool _listsEpisodes;
     private bool _logoFailed;
 
@@ -177,7 +174,7 @@ public sealed partial class ItemDetailViewModel : ObservableObject
 
     /// <summary>The item type (open set, <see cref="CatalogItemTypes"/>).</summary>
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(WatchedLabel), nameof(IsReadable))]
+    [NotifyPropertyChangedFor(nameof(WatchedLabel), nameof(IsEpisode), nameof(ShowsTitleText), nameof(IsReadable))]
     public partial string Type { get; private set; } = "";
 
     public bool IsReadable => Type is CatalogItemTypes.Ebook or CatalogItemTypes.Manga;
@@ -195,10 +192,6 @@ public sealed partial class ItemDetailViewModel : ObservableObject
     [ObservableProperty]
     public partial string Tagline { get; private set; } = "";
 
-    /// <summary>A season's own name under the series title ("Staffel 3"), or empty.</summary>
-    [ObservableProperty]
-    public partial string Subtitle { get; private set; } = "";
-
     [ObservableProperty]
     public partial Uri? BackdropUrl { get; private set; }
 
@@ -213,14 +206,10 @@ public sealed partial class ItemDetailViewModel : ObservableObject
 
     public bool ShowsLogo => LogoUrl is not null && !_logoFailed;
 
-    public bool ShowsTitleText => !ShowsLogo && !HoldsTitle;
+    /// <summary>The name shows in text: always on an episode, whose logo is its series' and stands above it.</summary>
+    public bool ShowsTitleText => IsEpisode || (!ShowsLogo && !HoldsTitle);
 
-    [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(HasBreadcrumbs))]
-    public partial IReadOnlyList<DetailCrumb> Breadcrumbs { get; private set; } = [];
-
-    public bool HasBreadcrumbs => Breadcrumbs.Count > 0;
-
+    public bool IsEpisode => Type == CatalogItemTypes.Episode;
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HasOverview), nameof(ShowsOverview))]
@@ -230,9 +219,6 @@ public sealed partial class ItemDetailViewModel : ObservableObject
 
     /// <summary>The hero shows the overview: there is one, and spoiler protection does not hide it (<see cref="IsOverviewHidden"/>).</summary>
     public bool ShowsOverview => HasOverview && !IsOverviewHidden;
-
-
-
 
     /// <summary>The one line under the title: "2026 · 1h 58m · R · Mystery, Thriller".</summary>
     [ObservableProperty]
@@ -291,7 +277,7 @@ public sealed partial class ItemDetailViewModel : ObservableObject
     public partial bool ShowsWatchedAction { get; private set; }
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(WatchedLabel))]
+    [NotifyPropertyChangedFor(nameof(WatchedLabel), nameof(SeasonPoster))]
     public partial bool IsWatched { get; private set; }
 
     public string WatchedLabel => DetailFacts.WatchedLabel(Type, IsWatched);
@@ -329,49 +315,28 @@ public sealed partial class ItemDetailViewModel : ObservableObject
 
     // Sections
 
+    /// <summary>A series' seasons in the server's order, the specials first, read again with the viewer's state; null until they are read.</summary>
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(HasSeasons))]
-    public partial IReadOnlyList<MediaCard> Seasons { get; private set; } = [];
+    internal partial IReadOnlyList<Season>? SeasonList { get; private set; }
 
-    public bool HasSeasons => Seasons.Count > 0;
-
+    /// <summary>The seasons could not be read.</summary>
     [ObservableProperty]
-    public partial string SeasonsTotalText { get; private set; } = "";
+    internal partial bool SeasonsFailed { get; private set; }
 
-    /// <summary>The season's episodes; also a single-season series', which lists them instead of one season card.</summary>
+    /// <summary>The season's episodes.</summary>
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(HasEpisodes), nameof(ShowsEpisodesSection))]
+    [NotifyPropertyChangedFor(nameof(HasEpisodes))]
     public partial IReadOnlyList<DetailEpisode> Episodes { get; private set; } = [];
 
     public bool HasEpisodes => Episodes.Count > 0;
 
     /// <summary>The episode list arrived and is empty.</summary>
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(ShowsEpisodesSection))]
     public partial bool ShowsNoEpisodes { get; private set; }
 
-    public bool ShowsEpisodesSection => HasEpisodes || ShowsNoEpisodes;
-
+    /// <summary>The episode list could not be read.</summary>
     [ObservableProperty]
-    public partial string EpisodesTotalText { get; private set; } = "";
-
-    /// <summary>
-    /// The cards of an episode's whole season in its order, the episode itself marked (<see cref="MediaCard.IsCurrent"/>), as
-    /// the web's; empty while the row does not show (<see cref="MoreEpisodesRow"/>).
-    /// </summary>
-    [ObservableProperty]
-    public partial IReadOnlyList<MediaCard> MoreEpisodes { get; private set; } = [];
-
-    /// <summary>
-    /// The "More Episodes" row as shown: <see cref="MoreEpisodes"/> with the places of the season's missing and upcoming
-    /// episodes among them (<see cref="DetailEpisodePlaceholder"/>, ItemDetailViewModel.Airings.cs); empty unless it has more
-    /// than one entry.
-    /// </summary>
-    [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(HasMoreEpisodes))]
-    public partial IReadOnlyList<object> MoreEpisodesRow { get; private set; } = [];
-
-    public bool HasMoreEpisodes => MoreEpisodesRow.Count > 0;
+    public partial bool EpisodesFailed { get; private set; }
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HasTrailers))]
@@ -412,20 +377,30 @@ public sealed partial class ItemDetailViewModel : ObservableObject
 
     /// <summary>Loads the item with this catalog content id; executing it again cancels the running load.</summary>
     [RelayCommand]
-    private async Task LoadAsync(string? id, CancellationToken cancellationToken)
+    private async Task LoadAsync(string? id, CancellationToken cancellationToken) =>
+        await LoadRestAsync(await OpenAsync(id, cancellationToken), cancellationToken);
+
+    /// <summary>An item that shows, whose sections are still to load (<see cref="LoadRestAsync"/>).</summary>
+    internal sealed record OpenedItem(CatalogItemDetail Item, ServerEntry Server, string? ProfileId, ImageParameters Images, int Generation);
+
+    /// <summary>
+    /// Reads the item and shows it. Null when it does not show: <see cref="State"/> then says why, or is still Loading when the
+    /// page was left.
+    /// </summary>
+    internal async Task<OpenedItem?> OpenAsync(string? id, CancellationToken cancellationToken)
     {
         int generation = ++_generation;
         Reset(id);
         if (string.IsNullOrWhiteSpace(id) || id.Trim() is "." or "..")
         {
             State = ItemDetailState.NotFound;
-            return;
+            return null;
         }
         if (_session.ActiveServer is not { } server)
         {
             LoadErrorText = AppText.Get("granary.detail.noServer");
             State = ItemDetailState.Failed;
-            return;
+            return null;
         }
         // The profile the item is read for: a switch during the read must not bind this page's writes to the next one. And
         // where the rating writes stand, to see one that ends during the read.
@@ -438,12 +413,52 @@ public sealed partial class ItemDetailViewModel : ObservableObject
             var item = await _catalog.GetItemAsync(server.BaseUri, id, images: images, cancellationToken: cancellationToken);
             if (generation != _generation)
             {
-                return;
+                return null;
             }
             Show(item, server.BaseUri, profileId, ratingMark);
+            _hasDetails = true;
             State = ItemDetailState.Ready;
-            StartNextAiring(server.BaseUri, generation, cancellationToken);
-            var shuffle = item.Type is CatalogItemTypes.Series or CatalogItemTypes.Season
+            return new OpenedItem(item, server, profileId, images, generation);
+        }
+        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+        {
+            // The page was left or the load restarted.
+            return null;
+        }
+        catch (Exception ex) when (ApiFailureText.IsRequestFailure(ex, cancellationToken))
+        {
+            if (generation != _generation)
+            {
+                return null;
+            }
+            if (ex is SiloApiException { Status: 404 })
+            {
+                State = ItemDetailState.NotFound;
+                return null;
+            }
+            _logger.LogWarning("Loading item {ItemId} failed: {Failure}", id, ApiFailureText.Describe(ex));
+            LoadErrorText = DescribeLoadFailure(ex);
+            State = ItemDetailState.Failed;
+            return null;
+        }
+    }
+
+    /// <summary>What follows the item: its sections, its Shuffle and its series' next airing.</summary>
+    internal async Task LoadRestAsync(OpenedItem? opened, CancellationToken cancellationToken)
+    {
+        if (opened is null || opened.Generation != _generation)
+        {
+            return;
+        }
+        var (item, server, profileId, images, generation) = opened;
+        try
+        {
+            // A season out of its series' list shows neither before its details are read.
+            if (_hasDetails)
+            {
+                StartNextAiring(server.BaseUri, generation, cancellationToken);
+            }
+            var shuffle = _hasDetails && item.Type is CatalogItemTypes.Series or CatalogItemTypes.Season
                 ? Shuffle.LoadAsync(server, profileId, cancellationToken) : Task.CompletedTask;
             await Task.WhenAll(shuffle, LoadSectionsAsync(item, server.BaseUri, profileId, images, generation, cancellationToken));
             if (generation == _generation)
@@ -456,21 +471,6 @@ public sealed partial class ItemDetailViewModel : ObservableObject
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
         {
             // The page was left or the load restarted.
-        }
-        catch (Exception ex) when (ApiFailureText.IsRequestFailure(ex, cancellationToken))
-        {
-            if (generation != _generation)
-            {
-                return;
-            }
-            if (ex is SiloApiException { Status: 404 })
-            {
-                State = ItemDetailState.NotFound;
-                return;
-            }
-            _logger.LogWarning("Loading item {ItemId} failed: {Failure}", id, ApiFailureText.Describe(ex));
-            LoadErrorText = DescribeLoadFailure(ex);
-            State = ItemDetailState.Failed;
         }
     }
 
@@ -525,10 +525,7 @@ public sealed partial class ItemDetailViewModel : ObservableObject
         _contentId = "";
         _serverBase = null;
         _watch = null;
-        _seasons = [];
         _episodes = [];
-        _episodesSeasonId = null;
-        _siblings = [];
         _listsEpisodes = false;
         _logoFailed = false;
         // What changed before this load is in what it reads.
@@ -537,7 +534,6 @@ public sealed partial class ItemDetailViewModel : ObservableObject
         State = ItemDetailState.Loading;
         LoadErrorText = "";
         ActionError = "";
-        Breadcrumbs = [];
         Overview = "";
         IsOverviewHidden = false;
         ResetEpisodeRange();
@@ -551,20 +547,23 @@ public sealed partial class ItemDetailViewModel : ObservableObject
         ResetRating();
         InfoSections = [];
         LogoUrl = null;
-        Seasons = [];
+        SeasonList = null;
+        SeasonsFailed = false;
+        ResetSeasonDetails();
+        _playTarget = null;
         Episodes = [];
         StopPlacing();
         _places = [];
         _placedAt = null;
-        EpisodeGrid.Clear();
+        EpisodeGrid = [];
         StopNextAiring();
         NextAiringText = "";
         ShowsNoEpisodes = false;
-        MoreEpisodes = [];
-        MoreEpisodesRow = [];
+        EpisodesFailed = false;
         ExtraGroups = [];
         Trailers = [];
         Credits = [];
+        CrewJobs = [];
         Similar = [];
         ResetBoxSet();
         // A read of the last title's collections that answers now is not this one's.
@@ -579,18 +578,15 @@ public sealed partial class ItemDetailViewModel : ObservableObject
         _contentId = string.IsNullOrWhiteSpace(item.ContentId) ? ItemId.Trim() : item.ContentId;
         _serverBase = server;
         _watch = item.UserData;
-        bool isEpisode = item.Type == CatalogItemTypes.Episode;
         Type = item.Type;
         Title = item.Title;
         DisplayTitle = DetailFacts.DisplayTitle(item);
         Tagline = item.Tagline?.Trim() ?? "";
-        Subtitle = DetailFacts.Subtitle(item) ?? "";
         BackdropUrl = ArtworkUrl.Resolve(server, item.BackdropUrl);
         BackdropThumbhash = item.BackdropThumbhash ?? "";
-        // An episode's logo would be its series': the episode's own title stays visible instead.
-        _titleLogo = isEpisode ? null : ArtworkUrl.Resolve(server, item.LogoUrl);
+        // An episode's logo is its series', which ShowSeries brings.
+        _titleLogo = IsEpisode ? null : ArtworkUrl.Resolve(server, item.LogoUrl);
         ShowTitleArt();
-        Breadcrumbs = DetailFacts.Breadcrumbs(item);
         Overview = item.Overview?.Trim() ?? "";
         ShowMetaLine();
         Ratings = item.Type is CatalogItemTypes.Movie or CatalogItemTypes.Series or CatalogItemTypes.Episode ? DetailFacts.Ratings(item) : [];
@@ -599,6 +595,7 @@ public sealed partial class ItemDetailViewModel : ObservableObject
         InfoSections = DetailFacts.InfoSections(item);
         Credits = DetailCredits.Row(DetailCredits.Groups(item, server));
         PeopleTitle = DetailCredits.PeopleTitle(People);
+        CrewJobs = item.Type is CatalogItemTypes.Season or CatalogItemTypes.Episode ? DetailCredits.Jobs(item) : [];
         ExtraGroups = DetailExtraGroup.From(item.Extras, server);
         Trailers = DetailTrailer.From(item.Videos);
         ShowsWatchedAction = DetailFacts.IsVideo(item.Type);
@@ -625,18 +622,22 @@ public sealed partial class ItemDetailViewModel : ObservableObject
                 LoadBoxSetAsync(server, profileId, images, generation, cancellationToken),
                 LoadCollectionsAsync(server, profileId, images, generation, cancellationToken)),
             CatalogItemTypes.Season => LoadSeasonEpisodesAsync(item, server, images, generation, cancellationToken),
-            CatalogItemTypes.Episode => LoadEpisodeContextAsync(item, server, images, generation, cancellationToken),
             _ => Task.CompletedTask,
         };
 
     private async Task LoadSeasonsAsync(CatalogItemDetail item, Uri server, ImageParameters images, int generation, CancellationToken cancellationToken)
     {
         var collection = await TryLoadAsync("seasons", () => _catalog.ListSeasonsAsync(server, _contentId, images: images, cancellationToken: cancellationToken), cancellationToken);
-        if (collection is null || generation != _generation)
+        if (generation != _generation)
         {
             return;
         }
-        var seasons = OrderSeasons(collection.Items);
+        if (collection is null)
+        {
+            SeasonsFailed = !cancellationToken.IsCancellationRequested;
+            return;
+        }
+        var seasons = collection.Items;
         // The web's SeriesContent uses the episode count across all seasons.
         if (seasons.Sum(s => (long)s.EpisodeCount) > 1)
         {
@@ -644,49 +645,30 @@ public sealed partial class ItemDetailViewModel : ObservableObject
         }
         ShowMetaLine(seasons);
         InfoSections = DetailFacts.InfoSections(item, seasons);
-        if (seasons is [{ ContentId.Length: > 0 }])
-        {
-            // A single-season show lists its episodes right here, as on the web.
-            var only = seasons[0];
-            var episodes = await TryLoadAsync("episodes", () => _catalog.ListSeasonEpisodesAsync(server, only.ContentId, images: images, cancellationToken: cancellationToken), cancellationToken);
-            if (generation != _generation)
-            {
-                return;
-            }
-            _seasons = seasons;
-            if (episodes is not null)
-            {
-                ShowEpisodes(only.ContentId, episodes.Items, only.EpisodeCount);
-                StartPlacing(server, _contentId, only.SeasonNumber, episodes.Items, generation, cancellationToken);
-                return;
-            }
-        }
-        _seasons = seasons;
-        ShowSeasonCards();
-        if (seasons.Count > 1)
-        {
-            await PrefetchEpisodeStillsAsync(item, seasons, server, images, generation);
-        }
+        SeasonList = seasons;
     }
 
-    // A season the user opens then shows its stills at once. The lists load one after another, the season to
-    // play first, and the season page asks with the same image parameters, so its stills are the ones cached
-    // here. Opening a season leaves this page: the prefetch is not cancelled with the page's load, so the
-    // other seasons keep coming while the user looks at one; only loading another item stops it.
-    private async Task PrefetchEpisodeStillsAsync(CatalogItemDetail item, IReadOnlyList<Season> seasons, Uri server, ImageParameters images, int generation)
+    /// <summary>
+    /// The stills of the seasons that do not show, so a season the viewer picks next shows its own at once. The lists load one
+    /// after another with the image sizes the page loaded with, so the stills are the ones the season asks for.
+    /// </summary>
+    internal async Task PrefetchStillsAsync(int shownSeason, CancellationToken cancellationToken)
     {
-        int budget = MaxPrefetchedStills;
-        foreach (var season in seasons.OrderBy(s => s.SeasonNumber == item.PlaySeasonNumber ? 0 : 1))
+        if (SeasonList is not { } seasons || _serverBase is not { } server)
         {
-            if (budget <= 0 || generation != _generation)
+            return;
+        }
+        int generation = _generation;
+        var images = _imageParameters;
+        int budget = MaxPrefetchedStills;
+        foreach (var season in seasons.Where(s => s.SeasonNumber != shownSeason && s.ContentId.Length > 0))
+        {
+            if (budget <= 0 || generation != _generation || cancellationToken.IsCancellationRequested)
             {
                 return;
             }
-            if (season.ContentId.Length == 0)
-            {
-                continue;
-            }
-            var episodes = await TryLoadAsync("episodes to prefetch", () => _catalog.ListSeasonEpisodesAsync(server, season.ContentId, images: images), CancellationToken.None);
+            var episodes = await TryLoadAsync("episodes to prefetch",
+                () => _catalog.ListSeasonEpisodesAsync(server, season.ContentId, images: images, cancellationToken: cancellationToken), CancellationToken.None);
             if (episodes is null)
             {
                 continue;
@@ -699,9 +681,14 @@ public sealed partial class ItemDetailViewModel : ObservableObject
 
     private async Task LoadSeasonEpisodesAsync(CatalogItemDetail item, Uri server, ImageParameters images, int generation, CancellationToken cancellationToken)
     {
-        var collection = await TryLoadAsync("episodes", () => _catalog.ListSeasonEpisodesAsync(server, _contentId, images: images, cancellationToken: cancellationToken), cancellationToken);
-        if (collection is null || generation != _generation)
+        var collection = await ListEpisodesAsync(server, item, images, cancellationToken);
+        if (generation != _generation)
         {
+            return;
+        }
+        if (collection is null)
+        {
+            EpisodesFailed = !cancellationToken.IsCancellationRequested;
             return;
         }
         // As in the web's SeasonDetails, a season needs at least two playable episodes.
@@ -709,37 +696,19 @@ public sealed partial class ItemDetailViewModel : ObservableObject
         {
             Shuffle.SetScope(new LibraryShuffleScope(CatalogItemTypes.Season, _contentId));
         }
-        ShowEpisodes(_contentId, collection.Items, item.EpisodeCount);
+        ShowEpisodes(collection.Items);
         ShowMetaLine(listedEpisodes: collection.Items.Count);
-        InfoSections = DetailFacts.InfoSections(item, listedEpisodes: collection.Items.Count);
+        // The season's panel may have read its details meanwhile.
+        InfoSections = DetailFacts.InfoSections(_item ?? item, listedEpisodes: collection.Items.Count);
         ShowPlayAction();
         StartPlacing(server, item.SeriesId, item.SeasonNumber, collection.Items, generation, cancellationToken);
     }
 
-    // The season crumb links once the season is known; "More Episodes" lists the whole season, this episode marked Now
-    // Viewing, as the web's EpisodeContent.tsx, and the places of the episodes the season's listing lacks as its grid does.
-    private async Task LoadEpisodeContextAsync(CatalogItemDetail item, Uri server, ImageParameters images, int generation, CancellationToken cancellationToken)
-    {
-        if (string.IsNullOrWhiteSpace(item.SeriesId) || item.SeasonNumber is not { } number || number < 0)
-        {
-            return;
-        }
-        string seriesId = item.SeriesId;
-        var seasonsLoad = TryLoadAsync("seasons", () => _catalog.ListSeasonsAsync(server, seriesId, images: images, cancellationToken: cancellationToken), cancellationToken);
-        var episodesLoad = TryLoadAsync("episodes", () => _catalog.ListEpisodesAsync(server, seriesId, number, images: images, cancellationToken: cancellationToken), cancellationToken);
-        var seasons = await seasonsLoad;
-        if (generation == _generation && seasons?.Items.FirstOrDefault(s => s.SeasonNumber == number) is { } season)
-        {
-            _crumbSeason = season;
-            ShowEpisodeCrumbs(item);
-        }
-        var episodes = await episodesLoad;
-        if (generation == _generation && episodes is not null)
-        {
-            ShowSiblings(episodes.Items);
-            StartPlacing(server, seriesId, number, _siblings, generation, cancellationToken);
-        }
-    }
+    // A season's episodes; some series have episodes with a season number before the season has an id.
+    private Task<EpisodeCollection?> ListEpisodesAsync(Uri server, CatalogItemDetail season, ImageParameters images, CancellationToken cancellationToken) =>
+        TryLoadAsync("episodes", () => _contentId.Length == 0 && season is { SeriesId: { Length: > 0 } seriesId, SeasonNumber: { } number }
+            ? _catalog.ListEpisodesAsync(server, seriesId, number, images: images, cancellationToken: cancellationToken)
+            : _catalog.ListSeasonEpisodesAsync(server, _contentId, images: images, cancellationToken: cancellationToken), cancellationToken);
 
     private async Task LoadSimilarAsync(CatalogItemDetail item, Uri server, ImageParameters images, int generation, CancellationToken cancellationToken)
     {
@@ -765,13 +734,11 @@ public sealed partial class ItemDetailViewModel : ObservableObject
         }
     }
 
-    private void ShowEpisodes(string seasonId, IReadOnlyList<Episode> episodes, int? total)
+    private void ShowEpisodes(IReadOnlyList<Episode> episodes)
     {
-        _episodesSeasonId = seasonId;
         _episodes = episodes;
         _listsEpisodes = true;
         ShowEpisodeCards();
-        EpisodesTotalText = AppText.Get("web.detail.seasons.totalCount", ("count", total ?? episodes.Count));
         ShowsNoEpisodes = episodes.Count == 0;
         ShowDownloads();
     }
@@ -786,7 +753,7 @@ public sealed partial class ItemDetailViewModel : ObservableObject
         var spoilers = Spoilers;
         // The overview gets three lines of its own under the card instead of the card's one-line caption.
         IReadOnlyList<DetailEpisode> episodes = [.. _episodes.Select(e => new DetailEpisode(MediaCardFactory.Episode(e, server, spoilers) with { Caption = null },
-            spoilers.HidesOverview(e) || string.IsNullOrWhiteSpace(e.Overview) ? null : e.Overview.Trim()))];
+            spoilers.HidesOverview(e) || string.IsNullOrWhiteSpace(e.Overview) ? null : e.Overview.Trim(), e.EpisodeNumber, e.RangeEnd))];
         // The same cards again keep the grid as it is.
         if (!episodes.SequenceEqual(Episodes))
         {
@@ -795,27 +762,12 @@ public sealed partial class ItemDetailViewModel : ObservableObject
         ShowEpisodeGrid();
     }
 
-    private void ShowSeasonCards()
-    {
-        if (_serverBase is not { } server || _listsEpisodes)
-        {
-            return;
-        }
-        Seasons = [.. _seasons.Select(s => MediaCardFactory.Season(s, server))];
-        SeasonsTotalText = AppText.Get("web.detail.seasons.totalCount", ("count", _seasons.Count));
-    }
-
     private void ShowWatchState()
     {
         if (_listsEpisodes)
         {
             ShowEpisodeCards();
         }
-        else if (_seasons.Count > 0)
-        {
-            ShowSeasonCards();
-        }
-        ShowSiblingCards();
         ShowPlayAction();
         ShowOverview();
     }
@@ -826,17 +778,14 @@ public sealed partial class ItemDetailViewModel : ObservableObject
         {
             return;
         }
-        var action = DetailFacts.PlayAction(item, _watch, item.Type == CatalogItemTypes.Season ? _episodes.FirstOrDefault()?.ContentId : null,
-            resolvedContentId: _contentId);
+        var action = DetailFacts.PlayAction(item, _watch,
+            item.Type == CatalogItemTypes.Season ? _episodes.FirstOrDefault(e => e.Files.Any(f => !f.Unreadable))?.ContentId : null,
+            _playTarget is { } target && target.Id == item.PlayContentId ? target.Code : null, _contentId);
         PlayLabel = action.Label;
         PlayResumes = action.Resumes;
         PlayTargetId = action.TargetId;
         PlayButtonText = DetailFacts.PlayButtonText(item, _watch, action);
     }
-
-    // Specials (season 0) go last, as in the Android client.
-    private static IReadOnlyList<Season> OrderSeasons(IReadOnlyList<Season> seasons) =>
-        [.. seasons.OrderBy(s => DetailFacts.IsSpecials(s) ? 1 : 0).ThenBy(s => s.SeasonNumber)];
 
     private static string DescribeLoadFailure(Exception ex) => ex switch
     {

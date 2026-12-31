@@ -1,15 +1,9 @@
-using System.ComponentModel;
-using Granary.App.Services;
+using System.Windows.Input;
 using Granary.Core.Texts;
 using Granary.Core.ViewModels;
-using Granary.Core.ViewModels.Collections;
 using Granary.Core.ViewModels.Detail;
-using Granary.Core.ViewModels.Issues;
-using Granary.Core.ViewModels.WatchParty;
-using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Logging;
+using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
-using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
 
@@ -18,80 +12,38 @@ namespace Granary.App.Controls;
 /// <summary>The hero of <see cref="Views.ItemDetailPage"/>; it shows and acts on <see cref="ViewModel"/>.</summary>
 public sealed partial class DetailHero : UserControl
 {
-    private string ActionGlyph(bool book) => book ? "\uE8F1" : "\uF5B0";
-
     public static readonly DependencyProperty ViewModelProperty =
-        DependencyProperty.Register(nameof(ViewModel), typeof(ItemDetailViewModel), typeof(DetailHero), new PropertyMetadata(null, OnViewModelChanged));
+        DependencyProperty.Register(nameof(ViewModel), typeof(ItemDetailViewModel), typeof(DetailHero), new PropertyMetadata(null));
 
-    // The Info dialog: wide, most of the window's height.
-    private const double InfoWidth = 980;
-    private const double InfoHeightShare = 0.86;
-    private const double InfoChrome = 170;
+    public static readonly DependencyProperty BackTextProperty =
+        DependencyProperty.Register(nameof(BackText), typeof(string), typeof(DetailHero), new PropertyMetadata(""));
 
-    public DetailHero()
-    {
-        Party = App.Services.GetRequiredService<StartPartyViewModel>();
-        Party.CopyText = SecretClipboard.Copy;
-        Report = App.Services.GetRequiredService<ReportProblemViewModel>();
-        InitializeComponent();
-        // The menu's Watch Party entry follows the page, the server's rooms and this profile's room while the hero shows.
-        // Loaded and Unloaded can come out of order (an Unloaded after the next Loaded), so they are counted: only the
-        // last Unloaded lets go, and the session and the server's rooms, which live for the whole app, no longer hold the
-        // page.
-        Loaded += (_, _) =>
-        {
-            _loads++;
-            if (ViewModel is { } page)
-            {
-                Party.Attach(page);
-                Report.Attach(page);
-            }
-        };
-        Unloaded += (_, _) =>
-        {
-            _loads = Math.Max(0, _loads - 1);
-            if (_loads == 0)
-            {
-                Party.Detach();
-                Report.Detach();
-            }
-        };
-    }
+    public static readonly DependencyProperty BackCommandProperty =
+        DependencyProperty.Register(nameof(BackCommand), typeof(ICommand), typeof(DetailHero), new PropertyMetadata(null));
 
-    private int _loads;
-
-    // A view model set or swapped while the hero shows: the Watch Party entry follows the new one, and none without one.
-    private static void OnViewModelChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
-    {
-        if (d is not DetailHero { _loads: > 0 } hero)
-        {
-            return;
-        }
-        if (e.NewValue is ItemDetailViewModel page)
-        {
-            hero.Party.Attach(page);
-            hero.Report.Attach(page);
-        }
-        else
-        {
-            hero.Party.Detach();
-            hero.Report.Detach();
-        }
-    }
-
-    /// <summary>"Start a Watch Party" in the More menu, and the sheet it opens.</summary>
-    public StartPartyViewModel Party { get; }
-
-    /// <summary>"Report an issue" in the More menu, and the dialog it opens.</summary>
-    public ReportProblemViewModel Report { get; }
+    public DetailHero() => InitializeComponent();
 
     /// <summary>Play, where keyboard focus starts when the page opens with a remote, as on Silo's TV app.</summary>
-    public Control ArrivalFocus => PlayButton;
+    public Control ArrivalFocus => Actions.Play;
 
     public ItemDetailViewModel? ViewModel
     {
         get => (ItemDetailViewModel?)GetValue(ViewModelProperty);
         set => SetValue(ViewModelProperty, value);
+    }
+
+    /// <summary>"← Back to Dark" over an episode; empty for none.</summary>
+    public string BackText
+    {
+        get => (string)GetValue(BackTextProperty);
+        set => SetValue(BackTextProperty, value);
+    }
+
+    /// <summary>Shows the series in the episode's place.</summary>
+    public ICommand? BackCommand
+    {
+        get => (ICommand?)GetValue(BackCommandProperty);
+        set => SetValue(BackCommandProperty, value);
     }
 
     // Static helpers because x:Bind function bindings call them; TitlePage shares them.
@@ -104,6 +56,8 @@ public sealed partial class DetailHero : UserControl
     public static Visibility Either(bool first, bool second) => first || second ? Visibility.Visible : Visibility.Collapsed;
 
     public static Visibility Both(bool first, bool second) => first && second ? Visibility.Visible : Visibility.Collapsed;
+
+    public static Visibility ShowsUnless(bool shown, bool hidden) => shown && !hidden ? Visibility.Visible : Visibility.Collapsed;
 
     // The More button shows for any of its groups: the library's, Watch Party, Report an issue.
     public static Visibility Any(bool first, bool second, bool third) => first || second || third ? Visibility.Visible : Visibility.Collapsed;
@@ -141,19 +95,12 @@ public sealed partial class DetailHero : UserControl
     // A missing or expired logo: the display title takes its place.
     private void OnLogoFailed(object sender, ExceptionRoutedEventArgs e) => ViewModel?.OnLogoFailed();
 
-    private void OnCrumbClick(object sender, RoutedEventArgs e)
+    // The button goes with the episode it leaves: keyboard focus stays in the hero, on the series' Play.
+    private void OnBackClick(object sender, RoutedEventArgs e)
     {
-        if (sender is FrameworkElement { DataContext: DetailCrumb crumb } && ViewModel?.OpenCrumbCommand is { } command && command.CanExecute(crumb))
+        if (BackToSeries.FocusState == FocusState.Keyboard)
         {
-            command.Execute(crumb);
-        }
-    }
-
-    private void OnPartOfClick(object sender, RoutedEventArgs e)
-    {
-        if (ViewModel is { PartOf: { } row, OpenCrumbCommand: { } command } && command.CanExecute(row))
-        {
-            command.Execute(row);
+            DispatcherQueue.TryEnqueue(DispatcherQueuePriority.Low, () => Actions.Play.Focus(FocusState.Keyboard));
         }
     }
 
@@ -166,7 +113,7 @@ public sealed partial class DetailHero : UserControl
         ViewModel?.RevealOverviewCommand.Execute(null);
         if (byKeyboard)
         {
-            PlayButton.Focus(FocusState.Keyboard);
+            Actions.Play.Focus(FocusState.Keyboard);
         }
     }
 
@@ -240,148 +187,5 @@ public sealed partial class DetailHero : UserControl
             }
         }
         return null;
-    }
-
-    // Everything the hero leaves out: the full overview, ratings, cast and crew by job, and each file's facts.
-    private async void OnInfoClick(object sender, RoutedEventArgs e)
-    {
-        if (ViewModel is not { } item || XamlRoot is not { } root)
-        {
-            return;
-        }
-        var panel = new DetailInfoPanel(item.InfoSections);
-        // A resized window resizes the open dialog's list.
-        void Fit(XamlRoot sender, XamlRootChangedEventArgs args) => panel.MaxHeight = PanelHeight(sender);
-        try
-        {
-            panel.MaxHeight = PanelHeight(root);
-            var dialog = new ContentDialog
-            {
-                XamlRoot = root,
-                Title = item.DisplayTitle,
-                Content = panel,
-                CloseButtonText = AppText.Get("web.ui.close"),
-                DefaultButton = ContentDialogButton.Close,
-            };
-            dialog.Resources["ContentDialogMaxWidth"] = InfoWidth;
-            dialog.Resources["ContentDialogMaxHeight"] = root.Size.Height * InfoHeightShare;
-            root.Changed += Fit;
-            await dialog.ShowAsync();
-        }
-        catch (Exception ex)
-        {
-            // async void: nothing may escape (another dialog may already be open).
-            App.Services.GetRequiredService<ILogger<DetailHero>>().LogWarning("The Info dialog could not be shown: {Error}", ex.GetType().Name);
-        }
-        finally
-        {
-            root.Changed -= Fit;
-        }
-    }
-
-    private static double PanelHeight(XamlRoot root) => Math.Max(240, root.Size.Height * InfoHeightShare - InfoChrome);
-
-    // The web's StartPartySheet, in a dialog: it closes once the room opened (or the profile it was for is gone), or with
-    // Cancel, which leaves focus where the menu was.
-    private async void OnStartWatchPartyClick(object sender, RoutedEventArgs e)
-    {
-        if (XamlRoot is not { } root || !Party.Open())
-        {
-            return;
-        }
-        var focus = (sender as Control)?.FocusState is FocusState.Keyboard ? FocusState.Keyboard : FocusState.Programmatic;
-        StartPartyPanel? panel = null;
-        ContentDialog? dialog = null;
-        void CloseWhenDone(object? s, PropertyChangedEventArgs args)
-        {
-            if (args.PropertyName == nameof(StartPartyViewModel.IsDone) && Party.IsDone)
-            {
-                dialog?.Hide();
-            }
-        }
-        Party.PropertyChanged += CloseWhenDone;
-        try
-        {
-            panel = new StartPartyPanel(Party);
-            dialog = new ContentDialog
-            {
-                XamlRoot = root,
-                Content = panel,
-                CloseButtonText = AppText.Get("common.cancel"),
-                DefaultButton = ContentDialogButton.None,
-            };
-            AutomationProperties.SetName(dialog, AppText.Get("web.watchTogether.startSheet.title"));
-            await dialog.ShowAsync();
-            if (!Party.IsDone && IsLoaded)
-            {
-                MoreButton.Focus(focus);
-            }
-        }
-        catch (Exception ex)
-        {
-            // async void: nothing may escape (another dialog may already be open).
-            App.Services.GetRequiredService<ILogger<DetailHero>>().LogWarning("The Watch Party sheet could not be shown: {Error}", ex.GetType().Name);
-        }
-        finally
-        {
-            Party.PropertyChanged -= CloseWhenDone;
-            panel?.Detach();
-            Party.Close();
-        }
-    }
-
-    // Focus goes back to the More button, where the menu was.
-    private async void OnReportClick(object sender, RoutedEventArgs e)
-    {
-        if (XamlRoot is { } root)
-        {
-            await ReportProblemPanel.ShowAsync(root, Report);
-            if (IsLoaded)
-            {
-                MoreButton.Focus(FocusState.Programmatic);
-            }
-        }
-    }
-
-    // The web's "Add to a collection": the profile's own manual collections, ticked where the title is in them.
-    private async void OnAddToCollectionClick(object sender, RoutedEventArgs e)
-    {
-        if (ViewModel is not { ContentId.Length: > 0 } item)
-        {
-            return;
-        }
-        try
-        {
-            var collections = App.Services.GetRequiredService<AddToCollectionViewModel>();
-            var dialog = new ContentDialog
-            {
-                XamlRoot = XamlRoot,
-                Title = AppText.Get("web.collections.addToCollection.title"),
-                Content = new AddToCollectionPanel(collections),
-                CloseButtonText = AppText.Get("common.done"),
-                DefaultButton = ContentDialogButton.Close,
-            };
-            var shown = dialog.ShowAsync();
-            try
-            {
-                await collections.LoadAsync(item.ContentId, item.DisplayTitle);
-            }
-            catch
-            {
-                // Not left open, empty and loading.
-                dialog.Hide();
-                throw;
-            }
-            await shown;
-            // The title may be in other collections now: once the ticks still on their way are answered, the page's collections
-            // row reads them again, as the web's and the apps' rows follow a change of the title's collections.
-            await collections.WritesSettled;
-            await item.RefreshCollectionsAsync();
-        }
-        catch (Exception ex)
-        {
-            // async void: nothing may escape. A failed read or tick is the dialog's to say; this is anything else.
-            App.Services.GetRequiredService<ILogger<DetailHero>>().LogError(ex, "Add to collection could not be shown");
-        }
     }
 }

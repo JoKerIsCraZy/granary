@@ -113,6 +113,12 @@
       "value": "重试"
     }
   ],
+  "detail.error.loadEpisodes": [
+    {
+      "type": 0,
+      "value": "无法加载剧集。"
+    }
+  ],
   "home.section.becauseYouEnjoy": [
     {
       "type": 0,
@@ -31582,6 +31588,12 @@
       "value": "标记为已看"
     }
   ],
+  "web.detail.actions.more": [
+    {
+      "type": 0,
+      "value": "更多"
+    }
+  ],
   "web.detail.actions.moreActions": [
     {
       "type": 0,
@@ -31899,12 +31911,6 @@
       "value": "部"
     }
   ],
-  "web.detail.breadcrumb.label": [
-    {
-      "type": 0,
-      "value": "面包屑导航"
-    }
-  ],
   "web.detail.carousel.scrollLeft": [
     {
       "type": 0,
@@ -31939,6 +31945,18 @@
     {
       "type": 0,
       "value": "导演"
+    }
+  ],
+  "web.detail.castCrew.directors": [
+    {
+      "type": 0,
+      "value": "导演"
+    }
+  ],
+  "web.detail.castCrew.producers": [
+    {
+      "type": 0,
+      "value": "制片人"
     }
   ],
   "web.detail.castCrew.writer": [
@@ -32003,37 +32021,7 @@
       "value": "分集"
     }
   ],
-  "web.detail.episodes.moreEpisodes": [
-    {
-      "type": 0,
-      "value": "更多分集"
-    }
-  ],
-  "web.detail.episodes.nowViewing": [
-    {
-      "type": 0,
-      "value": "正在查看"
-    }
-  ],
-  "web.detail.episodes.numbered": [
-    {
-      "type": 0,
-      "value": "第"
-    },
-    {
-      "type": 1,
-      "value": "episode"
-    },
-    {
-      "type": 0,
-      "value": "集"
-    }
-  ],
-  "web.detail.episodes.numberedRange": [
-    {
-      "type": 0,
-      "value": "第"
-    },
+  "web.detail.episodes.numberRange": [
     {
       "type": 1,
       "value": "start"
@@ -32045,6 +32033,16 @@
     {
       "type": 1,
       "value": "end"
+    }
+  ],
+  "web.detail.episodes.numbered": [
+    {
+      "type": 0,
+      "value": "第"
+    },
+    {
+      "type": 1,
+      "value": "episode"
     },
     {
       "type": 0,
@@ -32453,26 +32451,14 @@
       "value": "停止通知我"
     }
   ],
-  "web.detail.seasons.episodeCount": [
+  "web.detail.seasons.backToSeries": [
     {
-      "type": 6,
-      "value": "count",
-      "options": {
-        "other": {
-          "value": [
-            {
-              "type": 1,
-              "value": "count_text"
-            },
-            {
-              "type": 0,
-              "value": "集"
-            }
-          ]
-        }
-      },
-      "offset": 0,
-      "pluralType": "cardinal"
+      "type": 0,
+      "value": "← 返回"
+    },
+    {
+      "type": 1,
+      "value": "title"
     }
   ],
   "web.detail.seasons.heading": [
@@ -32481,10 +32467,22 @@
       "value": "季"
     }
   ],
+  "web.detail.seasons.navigationRegion": [
+    {
+      "type": 0,
+      "value": "季和集"
+    }
+  ],
   "web.detail.seasons.noEpisodes": [
     {
       "type": 0,
       "value": "这一季暂时还没有可观看的集。"
+    }
+  ],
+  "web.detail.seasons.notFound": [
+    {
+      "type": 0,
+      "value": "未找到该季"
     }
   ],
   "web.detail.seasons.numbered": [
@@ -32511,20 +32509,6 @@
     {
       "type": 0,
       "value": "特别篇"
-    }
-  ],
-  "web.detail.seasons.totalCount": [
-    {
-      "type": 0,
-      "value": "共"
-    },
-    {
-      "type": 1,
-      "value": "count"
-    },
-    {
-      "type": 0,
-      "value": "项"
     }
   ],
   "web.detail.seasons.watchedProgress": [
@@ -32577,6 +32561,18 @@
     {
       "type": 0,
       "value": "演职人员"
+    }
+  ],
+  "web.detail.separator.dot": [
+    {
+      "type": 0,
+      "value": "·"
+    }
+  ],
+  "web.detail.separator.list": [
+    {
+      "type": 0,
+      "value": "、"
     }
   ],
   "web.detail.subtitles.button": [
@@ -43364,6 +43360,12 @@
     {
       "type": 0,
       "value": "无匹配结果"
+    }
+  ],
+  "web.search.placeholder": [
+    {
+      "type": 0,
+      "value": "搜索……"
     }
   ],
   "web.search.placeholderProminent": [

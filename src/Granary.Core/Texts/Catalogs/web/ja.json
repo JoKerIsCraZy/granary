@@ -113,6 +113,12 @@
       "value": "再試行"
     }
   ],
+  "detail.error.loadEpisodes": [
+    {
+      "type": 0,
+      "value": "エピソードを読み込めませんでした。"
+    }
+  ],
   "home.section.becauseYouEnjoy": [
     {
       "type": 1,
@@ -31342,6 +31348,12 @@
       "value": "視聴済みにする"
     }
   ],
+  "web.detail.actions.more": [
+    {
+      "type": 0,
+      "value": "その他"
+    }
+  ],
   "web.detail.actions.moreActions": [
     {
       "type": 0,
@@ -31659,12 +31671,6 @@
       "value": "本視聴済み"
     }
   ],
-  "web.detail.breadcrumb.label": [
-    {
-      "type": 0,
-      "value": "パンくずリスト"
-    }
-  ],
   "web.detail.carousel.scrollLeft": [
     {
       "type": 0,
@@ -31699,6 +31705,18 @@
     {
       "type": 0,
       "value": "監督"
+    }
+  ],
+  "web.detail.castCrew.directors": [
+    {
+      "type": 0,
+      "value": "監督"
+    }
+  ],
+  "web.detail.castCrew.producers": [
+    {
+      "type": 0,
+      "value": "プロデューサー"
     }
   ],
   "web.detail.castCrew.writer": [
@@ -31763,33 +31781,7 @@
       "value": "エピソード"
     }
   ],
-  "web.detail.episodes.moreEpisodes": [
-    {
-      "type": 0,
-      "value": "その他のエピソード"
-    }
-  ],
-  "web.detail.episodes.nowViewing": [
-    {
-      "type": 0,
-      "value": "表示中"
-    }
-  ],
-  "web.detail.episodes.numbered": [
-    {
-      "type": 0,
-      "value": "エピソード"
-    },
-    {
-      "type": 1,
-      "value": "episode"
-    }
-  ],
-  "web.detail.episodes.numberedRange": [
-    {
-      "type": 0,
-      "value": "エピソード"
-    },
+  "web.detail.episodes.numberRange": [
     {
       "type": 1,
       "value": "start"
@@ -31801,6 +31793,16 @@
     {
       "type": 1,
       "value": "end"
+    }
+  ],
+  "web.detail.episodes.numbered": [
+    {
+      "type": 0,
+      "value": "エピソード"
+    },
+    {
+      "type": 1,
+      "value": "episode"
     }
   ],
   "web.detail.episodes.partCode": [
@@ -32205,26 +32207,18 @@
       "value": "通知を停止"
     }
   ],
-  "web.detail.seasons.episodeCount": [
+  "web.detail.seasons.backToSeries": [
     {
-      "type": 6,
-      "value": "count",
-      "options": {
-        "other": {
-          "value": [
-            {
-              "type": 1,
-              "value": "count_text"
-            },
-            {
-              "type": 0,
-              "value": "エピソード"
-            }
-          ]
-        }
-      },
-      "offset": 0,
-      "pluralType": "cardinal"
+      "type": 0,
+      "value": "← "
+    },
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": "に戻る"
     }
   ],
   "web.detail.seasons.heading": [
@@ -32233,10 +32227,22 @@
       "value": "シーズン"
     }
   ],
+  "web.detail.seasons.navigationRegion": [
+    {
+      "type": 0,
+      "value": "シーズンとエピソード"
+    }
+  ],
   "web.detail.seasons.noEpisodes": [
     {
       "type": 0,
       "value": "このシーズンで視聴できるエピソードはまだありません。"
+    }
+  ],
+  "web.detail.seasons.notFound": [
+    {
+      "type": 0,
+      "value": "シーズンが見つかりません"
     }
   ],
   "web.detail.seasons.numbered": [
@@ -32259,20 +32265,6 @@
     {
       "type": 0,
       "value": "特別編"
-    }
-  ],
-  "web.detail.seasons.totalCount": [
-    {
-      "type": 0,
-      "value": "全"
-    },
-    {
-      "type": 1,
-      "value": "count"
-    },
-    {
-      "type": 0,
-      "value": "件"
     }
   ],
   "web.detail.seasons.watchedProgress": [
@@ -32321,6 +32313,18 @@
     {
       "type": 0,
       "value": "キャスト＆スタッフ"
+    }
+  ],
+  "web.detail.separator.dot": [
+    {
+      "type": 0,
+      "value": "·"
+    }
+  ],
+  "web.detail.separator.list": [
+    {
+      "type": 0,
+      "value": "、"
     }
   ],
   "web.detail.subtitles.button": [
@@ -42956,6 +42960,12 @@
     {
       "type": 0,
       "value": "一致する項目はありません"
+    }
+  ],
+  "web.search.placeholder": [
+    {
+      "type": 0,
+      "value": "検索…"
     }
   ],
   "web.search.placeholderProminent": [

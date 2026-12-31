@@ -113,6 +113,12 @@
       "value": "Reintentar"
     }
   ],
+  "detail.error.loadEpisodes": [
+    {
+      "type": 0,
+      "value": "No se pudieron cargar los episodios."
+    }
+  ],
   "home.section.becauseYouEnjoy": [
     {
       "type": 0,
@@ -37986,6 +37992,12 @@
       "value": "Marcar como visto"
     }
   ],
+  "web.detail.actions.more": [
+    {
+      "type": 0,
+      "value": "Más"
+    }
+  ],
   "web.detail.actions.moreActions": [
     {
       "type": 0,
@@ -38365,12 +38377,6 @@
       "value": " vistas"
     }
   ],
-  "web.detail.breadcrumb.label": [
-    {
-      "type": 0,
-      "value": "Ruta de navegación"
-    }
-  ],
   "web.detail.carousel.scrollLeft": [
     {
       "type": 0,
@@ -38405,6 +38411,18 @@
     {
       "type": 0,
       "value": "Dirección"
+    }
+  ],
+  "web.detail.castCrew.directors": [
+    {
+      "type": 0,
+      "value": "Dirección"
+    }
+  ],
+  "web.detail.castCrew.producers": [
+    {
+      "type": 0,
+      "value": "Producción"
     }
   ],
   "web.detail.castCrew.writer": [
@@ -38469,33 +38487,7 @@
       "value": "Episodios"
     }
   ],
-  "web.detail.episodes.moreEpisodes": [
-    {
-      "type": 0,
-      "value": "Más episodios"
-    }
-  ],
-  "web.detail.episodes.nowViewing": [
-    {
-      "type": 0,
-      "value": "Viendo ahora"
-    }
-  ],
-  "web.detail.episodes.numbered": [
-    {
-      "type": 0,
-      "value": "Episodio "
-    },
-    {
-      "type": 1,
-      "value": "episode"
-    }
-  ],
-  "web.detail.episodes.numberedRange": [
-    {
-      "type": 0,
-      "value": "Episodios "
-    },
+  "web.detail.episodes.numberRange": [
     {
       "type": 1,
       "value": "start"
@@ -38507,6 +38499,16 @@
     {
       "type": 1,
       "value": "end"
+    }
+  ],
+  "web.detail.episodes.numbered": [
+    {
+      "type": 0,
+      "value": "Episodio "
+    },
+    {
+      "type": 1,
+      "value": "episode"
     }
   ],
   "web.detail.episodes.partCode": [
@@ -38959,50 +38961,14 @@
       "value": "Dejar de avisarme"
     }
   ],
-  "web.detail.seasons.episodeCount": [
+  "web.detail.seasons.backToSeries": [
     {
-      "type": 6,
-      "value": "count",
-      "options": {
-        "one": {
-          "value": [
-            {
-              "type": 1,
-              "value": "count_text"
-            },
-            {
-              "type": 0,
-              "value": " episodio"
-            }
-          ]
-        },
-        "many": {
-          "value": [
-            {
-              "type": 1,
-              "value": "count_text"
-            },
-            {
-              "type": 0,
-              "value": " de episodios"
-            }
-          ]
-        },
-        "other": {
-          "value": [
-            {
-              "type": 1,
-              "value": "count_text"
-            },
-            {
-              "type": 0,
-              "value": " episodios"
-            }
-          ]
-        }
-      },
-      "offset": 0,
-      "pluralType": "cardinal"
+      "type": 0,
+      "value": "← Volver a "
+    },
+    {
+      "type": 1,
+      "value": "title"
     }
   ],
   "web.detail.seasons.heading": [
@@ -39011,10 +38977,22 @@
       "value": "Temporadas"
     }
   ],
+  "web.detail.seasons.navigationRegion": [
+    {
+      "type": 0,
+      "value": "Temporadas y episodios"
+    }
+  ],
   "web.detail.seasons.noEpisodes": [
     {
       "type": 0,
       "value": "Aún no hay episodios disponibles para esta temporada."
+    }
+  ],
+  "web.detail.seasons.notFound": [
+    {
+      "type": 0,
+      "value": "No se encontró la temporada"
     }
   ],
   "web.detail.seasons.numbered": [
@@ -39037,16 +39015,6 @@
     {
       "type": 0,
       "value": "Especiales"
-    }
-  ],
-  "web.detail.seasons.totalCount": [
-    {
-      "type": 1,
-      "value": "count"
-    },
-    {
-      "type": 0,
-      "value": " en total"
     }
   ],
   "web.detail.seasons.watchedProgress": [
@@ -39135,6 +39103,18 @@
     {
       "type": 0,
       "value": "Reparto y equipo"
+    }
+  ],
+  "web.detail.separator.dot": [
+    {
+      "type": 0,
+      "value": "·"
+    }
+  ],
+  "web.detail.separator.list": [
+    {
+      "type": 0,
+      "value": ", "
     }
   ],
   "web.detail.subtitles.button": [
@@ -51017,6 +50997,12 @@
     {
       "type": 0,
       "value": "Sin coincidencias"
+    }
+  ],
+  "web.search.placeholder": [
+    {
+      "type": 0,
+      "value": "Buscar..."
     }
   ],
   "web.search.placeholderProminent": [

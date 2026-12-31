@@ -9,7 +9,7 @@ using Granary.Core.ViewModels.Detail;
 
 namespace Granary.Core.ViewModels;
 
-// Spoiler protection on the page, as the web's SeasonEpisodeGrid, EpisodeCarousel and EpisodeContent apply the profile's
+// Spoiler protection on the page, as the web's EpisodeCarousel and EpisodeContent apply the profile's
 // switches (EpisodeSpoilerSettings): an unwatched episode's still blurred and its description left out, the page's own
 // episode's description behind "Show it". While the page shows it follows the switches, and the viewer's state: a stop of
 // the player above it, as Silo's apps read their page again once the player is gone (Android's refreshOnReturn, Apple's
@@ -36,6 +36,23 @@ public sealed partial class ItemDetailViewModel
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(ShowsOverview))]
     public partial bool IsOverviewHidden { get; private set; }
+
+    /// <summary>
+    /// The season is not the one on screen: it reads no change of the viewer's state until the page shows it again, then what
+    /// changed meanwhile.
+    /// </summary>
+    internal bool IsSuspended
+    {
+        get;
+        set
+        {
+            field = value;
+            if (!value)
+            {
+                RefreshIfStale();
+            }
+        }
+    }
 
     /// <summary>The read of the viewer's state after a change elsewhere, for tests.</summary>
     internal Task Refreshing { get; private set; } = Task.CompletedTask;
@@ -94,7 +111,7 @@ public sealed partial class ItemDetailViewModel
         {
             ShowEpisodeCards();
         }
-        ShowSiblingCards();
+        ShowBackdrop();
         ShowOverview();
     }
 
@@ -110,51 +127,14 @@ public sealed partial class ItemDetailViewModel
         // The page's episode decides for every description of its video, a row of several episodes' tabs too, and one
         // ask shows them all (the web's partsHidden): they are one video, watched and marked as one.
         bool protects = _revealedOverviewId != _contentId && Spoilers.HidesOverview(!IsWatched && EpisodeSpoilers.IsUnwatched(_watch));
-        IsOverviewHidden = HasOverview && protects;
+        // The series' description standing in for the episode's gives nothing away.
+        IsOverviewHidden = HasOverview && !_showsSeriesOverview && protects;
         // The Info dialog lists the episode's own description, whichever tab shows, one without a description too.
         bool infoHidden = !string.IsNullOrWhiteSpace(item.Overview) && protects;
         if (infoHidden != _infoOverviewHidden)
         {
             _infoOverviewHidden = infoHidden;
             InfoSections = DetailFacts.InfoSections(item, withOverview: !infoHidden);
-        }
-    }
-
-    private void ShowSiblings(IReadOnlyList<Episode> episodes)
-    {
-        _siblings = [.. episodes.Where(e => e.ContentId.Length > 0)];
-        ShowEpisodeRange();
-        ShowSiblingCards();
-    }
-
-    // Only a row of more than one entry shows, as the web shows a season of more than one episode; the places count.
-    private void ShowSiblingCards()
-    {
-        if (_serverBase is not { } server)
-        {
-            return;
-        }
-        var spoilers = Spoilers;
-        // Matched by content id, as the apps match the episode they show; a later episode of a row of several marks the
-        // row whose video plays it.
-        IReadOnlyList<MediaCard> cards = [.. _siblings.Select(e => MediaCardFactory.Episode(e, server, spoilers) with
-        {
-            CurrentMark = e.ContentId == _contentId || e.SpannedEpisodes.Any(part => part.ContentId == _contentId)
-                ? CurrentMark.NowViewing : CurrentMark.None,
-        })];
-        if (SeasonGaps.Among<object>(_siblings, cards, _places, place => place).Count <= 1)
-        {
-            cards = [];
-        }
-        if (!cards.SequenceEqual(MoreEpisodes))
-        {
-            MoreEpisodes = cards;
-        }
-        // The row holds the very cards above. A new list centres it on the episode again: only for entries that changed.
-        IReadOnlyList<object> row = MoreEpisodes.Count == 0 ? [] : SeasonGaps.Among<object>(_siblings, MoreEpisodes, _places, place => place);
-        if (!row.SequenceEqual(MoreEpisodesRow))
-        {
-            MoreEpisodesRow = row;
         }
     }
 
@@ -193,7 +173,7 @@ public sealed partial class ItemDetailViewModel
         {
             return;
         }
-        if (_isChangingWatched)
+        if (_isChangingWatched || IsSuspended)
         {
             _watchStateStale = true;
             return;
@@ -221,7 +201,7 @@ public sealed partial class ItemDetailViewModel
     // After the load, or the page's own watched change: what changed meanwhile.
     private void RefreshIfStale()
     {
-        if (_watchStateStale && _isActive)
+        if (_watchStateStale && _isActive && !IsSuspended)
         {
             _watchStateStale = false;
             Refreshing = RefreshWatchStateAsync();
@@ -242,9 +222,9 @@ public sealed partial class ItemDetailViewModel
         }
     }
 
-    // A watched mark, a start or a stop: the item's own state (where Play resumes, a series' or season's next episode), its
-    // listed episodes, a series' season cards and an episode's siblings, read again with the image sizes the page loaded
-    // with, so their stills stay the ones shown; then the series' next airing. The reads count as one: if any fails, the page keeps what it shows and
+    // A watched mark, a start or a stop: the item's own state (where Play resumes, a series' or season's next episode), a
+    // season's episodes or a series' seasons, read again with the image sizes the page loaded with, so their stills stay
+    // the ones shown; then the series' next airing. The reads count as one: if any fails, the page keeps what it shows and
     // stays stale, so a row never sits beside an older Play.
     private async Task RefreshWatchStateAsync()
     {
@@ -268,12 +248,14 @@ public sealed partial class ItemDetailViewModel
         var cancellationToken = run.Token;
         int generation = _generation;
         int edits = _watchEdits;
+        bool hadDetails = _hasDetails;
         var images = _imageParameters;
         try
         {
-            var itemRead = TryLoadAsync("watch state", () => _catalog.GetItemAsync(server, _contentId, images: images, cancellationToken: cancellationToken),
-                cancellationToken);
-            var listRead = ListToRefresh(server, item, images, cancellationToken);
+            // A season out of its series' list has its episodes alone; its own state comes with its details.
+            var itemRead = !_hasDetails ? Task.FromResult<CatalogItemDetail?>(item with { UserData = _watch })
+                : TryLoadAsync("watch state", () => _catalog.GetItemAsync(server, _contentId, images: images, cancellationToken: cancellationToken), cancellationToken);
+            var listRead = _listsEpisodes ? ListEpisodesAsync(server, item, images, cancellationToken) : null;
             var seasonsRead = SeasonsToRefresh(server, item, images, cancellationToken);
             // All are awaited, so a cancelled one does not leave the others unobserved.
             await Task.WhenAll(new Task?[] { itemRead, listRead, seasonsRead }.OfType<Task>());
@@ -290,9 +272,9 @@ public sealed partial class ItemDetailViewModel
                 _watchStateStale = true;
                 return;
             }
-            if (edits != _watchEdits || _isChangingWatched)
+            if (edits != _watchEdits || _isChangingWatched || hadDetails != _hasDetails)
             {
-                // Older than the page's own change: read again once that is done.
+                // Older than the page's own change, or than the season's details its panel read: read again once that is done.
                 _watchStateStale = true;
                 if (!_isChangingWatched)
                 {
@@ -302,31 +284,35 @@ public sealed partial class ItemDetailViewModel
             }
             // Only what the viewer's state moves; the rest stays as the page read it. UserState keeps the first read on
             // purpose: the heart, the watchlist and the stars live outside _item and follow their own writes.
-            _item = item with { UserData = fresh.UserData, PlayContentId = fresh.PlayContentId, PlaySeasonNumber = fresh.PlaySeasonNumber };
+            // The season panel may have read the season's details meanwhile.
+            _item = _item with { UserData = fresh.UserData, PlayContentId = fresh.PlayContentId, PlaySeasonNumber = fresh.PlaySeasonNumber };
+            bool isAnotherCount = _watch != fresh.UserData;
             _watch = fresh.UserData;
             IsWatched = fresh.UserData?.Played ?? fresh.UserState?.Played ?? false;
-            if (list is not null && _listsEpisodes)
+            if (isAnotherCount)
+            {
+                // Its corner counts the episodes left.
+                OnPropertyChanged(nameof(SeasonPoster));
+            }
+            if (list is not null)
             {
                 PlaceAgainIfChanged(_episodes, list.Items, generation);
                 _episodes = list.Items;
                 ShowEpisodeCards();
             }
-            else if (list is not null)
-            {
-                var before = _siblings;
-                ShowSiblings(list.Items);
-                PlaceAgainIfChanged(before, _siblings, generation);
-            }
             if (seasons is not null)
             {
-                _seasons = OrderSeasons(seasons.Items);
-                ShowSeasonCards();
+                SeasonList = seasons.Items;
             }
             ShowPlayAction();
+            ShowBackdrop();
             ShowOverview();
             // The episodes read again are the ones the Download items offer and follow.
             ShowDownloads();
-            StartNextAiring(server, generation, CancellationToken.None);
+            if (_hasDetails)
+            {
+                StartNextAiring(server, generation, CancellationToken.None);
+            }
         }
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
         {
@@ -356,28 +342,10 @@ public sealed partial class ItemDetailViewModel
         }
     }
 
-    // The list the page shows or keeps, or null when it has none. An episode's season is kept even while More Episodes is
-    // hidden: a place that comes later shows the row with its cards.
-    private Task<EpisodeCollection?>? ListToRefresh(Uri server, CatalogItemDetail item, Api.Images.ImageParameters images, CancellationToken cancellationToken)
-    {
-        if (_listsEpisodes && _episodesSeasonId is { } seasonId)
-        {
-            return TryLoadAsync("episodes", () => _catalog.ListSeasonEpisodesAsync(server, seasonId, images: images, cancellationToken: cancellationToken),
-                cancellationToken);
-        }
-        if (_siblings.Count > 0 && !string.IsNullOrWhiteSpace(item.SeriesId) && item.SeasonNumber is { } number)
-        {
-            string seriesId = item.SeriesId;
-            return TryLoadAsync("episodes", () => _catalog.ListEpisodesAsync(server, seriesId, number, images: images, cancellationToken: cancellationToken),
-                cancellationToken);
-        }
-        return null;
-    }
-
-    // A series' season cards count its watched episodes; a single-season series lists its episodes instead. Null when none show.
+    // A series' seasons count its watched episodes and name the next one to play in each. Null when the item has none.
     private Task<SeasonCollection?>? SeasonsToRefresh(Uri server, CatalogItemDetail item, Api.Images.ImageParameters images, CancellationToken cancellationToken)
     {
-        if (item.Type != CatalogItemTypes.Series || _listsEpisodes || _seasons.Count == 0)
+        if (item.Type != CatalogItemTypes.Series || SeasonList is not { Count: > 0 })
         {
             return null;
         }

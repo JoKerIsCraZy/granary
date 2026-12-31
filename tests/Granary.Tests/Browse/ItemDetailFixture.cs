@@ -191,6 +191,19 @@ internal sealed class ItemDetailFixture
         return viewModel;
     }
 
+    /// <summary>A title's page; its items are made by <see cref="Create"/>.</summary>
+    public ItemPageViewModel CreatePage() => new(Create, Navigation);
+
+    /// <summary>A title's page once loaded, the places of its season's missing and upcoming episodes included.</summary>
+    public async Task<ItemPageViewModel> LoadPageAsync(string id)
+    {
+        var page = CreatePage();
+        await page.LoadCommand.ExecuteAsync(id);
+        await (page.Season?.Placing ?? Task.CompletedTask);
+        await page.Main.NextAiringRead;
+        return page;
+    }
+
     /// <summary>A response the test releases when it wants, to look at the page while the call is pending.</summary>
     public static (Func<Task<HttpResponseMessage>> Responder, TaskCompletionSource<HttpResponseMessage> Gate) Held()
     {

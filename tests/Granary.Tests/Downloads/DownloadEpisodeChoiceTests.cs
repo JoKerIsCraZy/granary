@@ -327,7 +327,7 @@ public sealed class DownloadEpisodeChoiceTests : IAsyncDisposable
 
         var options = await SeriesDialogAsync(HalfWatched, PlaysThird);
 
-        Assert.Equal([("S02F03 · Chapter 3", "Auf diesem PC"), ("Season 2", "2 Folgen"), ("Alle Folgen", "Alle Staffeln")],
+        Assert.Equal([("S02F03 · Chapter 3", "Auf diesem PC"), ("Staffel 2", "2 Folgen"), ("Alle Folgen", "Alle Staffeln")],
             options.OneTimeRows.Select(r => (r.Title, r.Detail)));
         Assert.Equal("Nur ungesehene Folgen", DownloadOptionsViewModel.OnlyUnwatchedLabel);
     }

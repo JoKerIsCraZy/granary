@@ -10,8 +10,8 @@ using Windows.Foundation;
 namespace Granary.App.Controls;
 
 /// <summary>
-/// The place of a poster card whose title has not arrived yet, as the web's skeleton: a 2:3 box and a title bar three
-/// quarters wide, pulsing slowly. Screen readers skip it.
+/// The place of a card whose title has not arrived yet, as the web's skeleton: a 2:3 box, or an episode's 16:9 one, and a
+/// title bar three quarters wide, pulsing slowly. Screen readers skip it.
 /// </summary>
 public sealed partial class MediaCardSkeleton : Grid
 {
@@ -45,11 +45,14 @@ public sealed partial class MediaCardSkeleton : Grid
     {
         if (double.IsFinite(availableSize.Width) && availableSize.Width > 0)
         {
-            _art.Height = availableSize.Width * 3 / 2;
+            _art.Height = IsLandscape ? availableSize.Width * 9 / 16 : availableSize.Width * 3 / 2;
             _title.Width = availableSize.Width * 3 / 4;
         }
         return base.MeasureOverride(availableSize);
     }
+
+    /// <summary>An episode's still in place of a poster; set as it is made.</summary>
+    public bool IsLandscape { get; set; }
 
     /// <summary>The title bar shows: off while the profile has nothing written under posters, as the web's skeleton.</summary>
     public bool ShowsTitle

@@ -68,6 +68,12 @@ common.save
 common.signOut
 common.tryAgain
 
+# The series page's seasons and episodes, in the words of the web's EpisodeCarousel.tsx, SeasonPicker.tsx, EpisodePicker.tsx,
+# SeasonDetails.tsx and EpisodeContent.tsx (pages/ItemDetail): src/Granary.App/Controls/EpisodesSection.xaml(.cs),
+# EpisodePickerPanel.xaml(.cs) and SeasonDetailsPanel.xaml, src/Granary.Core/ViewModels/ItemPageViewModel*.cs and
+# src/Granary.Core/ViewModels/Detail/SeriesNavigation.cs.
+detail.error.loadEpisodes
+
 # The titles Silo writes for Home and library rows, sent as title_key with title_args (library, title, genre, genres):
 # Section.TitleKey and Section.TitleArgs in src/Granary.Core/Api/Catalog/HomeModels.cs. For You's rows and Requests'
 # Discover rows (discover…) carry them too: RecommendationRow in RecommendationModels.cs and DiscoverSection in
@@ -4111,6 +4117,9 @@ web.detail.actions.markSeriesWatched
 web.detail.actions.markUnwatched
 web.detail.actions.markWatched
 
+# More of the series page's words, as above under detail.error.loadEpisodes.
+web.detail.actions.more
+
 # More of a title's page's words, as above under web.common.toast.subtitles.resetPreferenceFailed.
 web.detail.actions.moreActions
 web.detail.actions.play
@@ -4155,13 +4164,18 @@ web.detail.boxSet.watchedFraction
 web.detail.boxSet.watchedOf
 
 # More of a title's page's words, as above under web.common.toast.subtitles.resetPreferenceFailed.
-web.detail.breadcrumb.label
 web.detail.carousel.scrollLeft
 web.detail.carousel.scrollRight
 web.detail.castCrew.cast
 web.detail.castCrew.creator
 web.detail.castCrew.crew
 web.detail.castCrew.director
+
+# More of the series page's words, as above under detail.error.loadEpisodes.
+web.detail.castCrew.directors
+web.detail.castCrew.producers
+
+# More of a title's page's words, as above under web.common.toast.subtitles.resetPreferenceFailed.
 web.detail.castCrew.writer
 web.detail.castCrew.writers
 
@@ -4175,16 +4189,14 @@ web.detail.episodeRangeCode
 
 # More of a title's page's words, as above under web.common.toast.subtitles.resetPreferenceFailed.
 web.detail.episodes.heading
-web.detail.episodes.moreEpisodes
 
-# More of the box set's and person's pages' words, as above under web.detail.boxSet.loadFailedBody.
-web.detail.episodes.nowViewing
+# More of the series page's words, as above under detail.error.loadEpisodes.
+web.detail.episodes.numberRange
 
 # More of a title's page's words, as above under web.common.toast.subtitles.resetPreferenceFailed.
 web.detail.episodes.numbered
 
 # More of a row of several episodes' words, as above under web.detail.episodeRangeCode.
-web.detail.episodes.numberedRange
 web.detail.episodes.partCode
 web.detail.episodes.partOf
 web.detail.episodes.partsHeading
@@ -4273,12 +4285,20 @@ web.detail.request.requestSeries
 web.detail.request.requested
 web.detail.request.stopNotifying
 
-# More of the box set's and person's pages' words, as above under web.detail.boxSet.loadFailedBody.
-web.detail.seasons.episodeCount
+# More of the series page's words, as above under detail.error.loadEpisodes.
+web.detail.seasons.backToSeries
 
 # More of a title's page's words, as above under web.common.toast.subtitles.resetPreferenceFailed.
 web.detail.seasons.heading
+
+# More of the series page's words, as above under detail.error.loadEpisodes.
+web.detail.seasons.navigationRegion
+
+# More of a title's page's words, as above under web.common.toast.subtitles.resetPreferenceFailed.
 web.detail.seasons.noEpisodes
+
+# More of the series page's words, as above under detail.error.loadEpisodes.
+web.detail.seasons.notFound
 
 # More of the box set's and person's pages' words, as above under web.detail.boxSet.loadFailedBody.
 web.detail.seasons.numbered
@@ -4286,7 +4306,6 @@ web.detail.seasons.seasonFallback
 
 # More of a title's page's words, as above under web.common.toast.subtitles.resetPreferenceFailed.
 web.detail.seasons.specials
-web.detail.seasons.totalCount
 
 # More of the box set's and person's pages' words, as above under web.detail.boxSet.loadFailedBody.
 web.detail.seasons.watchedProgress
@@ -4297,6 +4316,12 @@ web.detail.sections.alsoIn
 # More of a title's page's words, as above under web.common.toast.subtitles.resetPreferenceFailed.
 web.detail.sections.cast
 web.detail.sections.castAndCrew
+
+# More of the series page's words, as above under detail.error.loadEpisodes.
+web.detail.separator.dot
+web.detail.separator.list
+
+# More of a title's page's words, as above under web.common.toast.subtitles.resetPreferenceFailed.
 web.detail.subtitles.button
 web.detail.subtitles.forcedMarker
 web.detail.subtitles.off
@@ -5802,6 +5827,11 @@ web.search.clear
 # src/Granary.App/Views/SearchPage.xaml.
 web.search.label
 web.search.noMatches
+
+# More of the series page's words, as above under detail.error.loadEpisodes.
+web.search.placeholder
+
+# More of the search box's words, as above under web.search.label.
 web.search.placeholderProminent
 
 # Search's overview and views, as the web's pages/SearchResults.tsx: src/Granary.App/Views/SearchPage.xaml.
