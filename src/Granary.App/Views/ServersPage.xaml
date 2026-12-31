@@ -3,33 +3,30 @@
     x:Class="Granary.App.Views.ServersPage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:Granary.App.Controls"
     xmlns:vm="using:Granary.Core.ViewModels"
     xmlns:t="using:Granary.Core.Texts">
 
     <ScrollViewer>
         <!-- The other pages' gutter, which leaves the top left to the way back. -->
-        <Grid Padding="48,32">
+        <Grid Padding="{StaticResource SiloPagePadding}">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" MaxWidth="880" />
                 <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
 
             <StackPanel Spacing="16">
-                <Grid ColumnSpacing="12">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="Auto" />
-                    </Grid.ColumnDefinitions>
-                    <TextBlock Text="{x:Bind t:AppText.Get('granary.servers.title')}" Style="{StaticResource TitleTextBlockStyle}"
-                               AutomationProperties.HeadingLevel="Level1" />
-                    <Button Grid.Column="1" Style="{StaticResource AccentButtonStyle}"
-                            Command="{x:Bind ViewModel.AddServerCommand}" AutomationProperties.Name="{x:Bind t:AppText.Get('granary.servers.add')}">
-                        <StackPanel Orientation="Horizontal" Spacing="8">
-                            <FontIcon Glyph="&#xE710;" FontSize="14" />
-                            <TextBlock Text="{x:Bind t:AppText.Get('granary.servers.add')}" />
-                        </StackPanel>
-                    </Button>
-                </Grid>
+                <controls:PageHeader Title="{x:Bind t:AppText.Get('granary.servers.title')}" Margin="0,0,0,16">
+                    <controls:PageHeader.Actions>
+                        <Button Style="{StaticResource AccentButtonStyle}"
+                                Command="{x:Bind ViewModel.AddServerCommand}" AutomationProperties.Name="{x:Bind t:AppText.Get('granary.servers.add')}">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <FontIcon Glyph="&#xE710;" FontSize="14" />
+                                <TextBlock Text="{x:Bind t:AppText.Get('granary.servers.add')}" />
+                            </StackPanel>
+                        </Button>
+                    </controls:PageHeader.Actions>
+                </controls:PageHeader>
 
                 <TextBlock Visibility="{x:Bind ViewModel.HasNoServers, Mode=OneWay}" TextWrapping="Wrap"
                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"

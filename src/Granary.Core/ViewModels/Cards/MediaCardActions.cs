@@ -184,7 +184,9 @@ public sealed class MediaCardActions
             : null;
     }
 
-    public static bool CanPlay(MediaCard card) => card.PlayContentId is { Length: > 0 } && !IsOwnFilm(card);
+    public static bool CanPlay(MediaCard card) => !IsOwnFilm(card) && (card.Type is CatalogItemTypes.Ebook or CatalogItemTypes.Manga
+        ? !string.IsNullOrWhiteSpace(card.Id)
+        : card.PlayContentId is { Length: > 0 });
 
     public static bool CanMarkWatched(MediaCard card) => DetailFacts.IsVideo(card.Type) && !IsOwnFilm(card);
 
@@ -267,7 +269,14 @@ public sealed class MediaCardActions
     /// <summary>Starts what the card's Play stands for (a series' next episode), where the viewer left off.</summary>
     public void Play(MediaCard card)
     {
-        if (card.PlayContentId is { Length: > 0 } contentId)
+        if (card.Type is CatalogItemTypes.Ebook or CatalogItemTypes.Manga)
+        {
+            if (CanPlay(card))
+            {
+                _navigation.NavigateTo(AppRoute.Reader, card.Id);
+            }
+        }
+        else if (card.PlayContentId is { Length: > 0 } contentId)
         {
             _navigation.NavigateTo(AppRoute.Player, PlayRequest.Resume(contentId));
         }
