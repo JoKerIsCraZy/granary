@@ -671,6 +671,16 @@
       "value": "あらすじをスキップ"
     }
   ],
+  "player.scrubber.endsAt": [
+    {
+      "type": 1,
+      "value": "time"
+    },
+    {
+      "type": 0,
+      "value": "に終了"
+    }
+  ],
   "profiles.farm.alpaca": [
     {
       "type": 0,
@@ -951,6 +961,74 @@
     {
       "type": 0,
       "value": "通知を更新できませんでした"
+    }
+  ],
+  "settings.nextUp.atEnd": [
+    {
+      "type": 0,
+      "value": "終了時"
+    }
+  ],
+  "settings.nextUp.minutesBeforeEnd": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "終了の"
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": "分前"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "settings.nextUp.secondsBeforeEnd": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "終了の"
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": "秒前"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "settings.nextUp.title": [
+    {
+      "type": 0,
+      "value": "次のエピソードを表示"
+    }
+  ],
+  "settings.off": [
+    {
+      "type": 0,
+      "value": "オフ"
     }
   ],
   "settingsManifest.catalog.hide_unwatched_episode_images.description": [
@@ -1611,6 +1689,18 @@
     {
       "type": 0,
       "value": "メディアカード"
+    }
+  ],
+  "settingsManifest.ui.card_unstarted_episode_counts.description": [
+    {
+      "type": 0,
+      "value": "視聴を始める前のシリーズやシーズンのポスターに、エピソード数を表示します。"
+    }
+  ],
+  "settingsManifest.ui.card_unstarted_episode_counts.label": [
+    {
+      "type": 0,
+      "value": "未視聴のシリーズのエピソード数"
     }
   ],
   "settingsManifest.ui.date_format.option.auto": [
@@ -38881,6 +38971,12 @@
       "value": "音声"
     }
   ],
+  "web.player.audioMenu.onlyOneTrack": [
+    {
+      "type": 0,
+      "value": "音声トラックは1つのみ"
+    }
+  ],
   "web.player.audioMenu.trackFallback": [
     {
       "type": 0,
@@ -38895,6 +38991,16 @@
     {
       "type": 0,
       "value": "音声トラック"
+    }
+  ],
+  "web.player.audioMenu.triggerWithTrack": [
+    {
+      "type": 0,
+      "value": "音声トラック、"
+    },
+    {
+      "type": 1,
+      "value": "track"
     }
   ],
   "web.player.bar.pause": [
@@ -39070,6 +39176,26 @@
       "value": "チャプター"
     }
   ],
+  "web.player.chaptersMenu.nowPlaying": [
+    {
+      "type": 1,
+      "value": "time"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 8,
+      "value": "now",
+      "children": [
+        {
+          "type": 0,
+          "value": "再生中"
+        }
+      ]
+    }
+  ],
   "web.player.chaptersMenu.trigger": [
     {
       "type": 0,
@@ -39086,6 +39212,18 @@
     {
       "type": 0,
       "value": "画面いっぱいに表示"
+    }
+  ],
+  "web.player.controls.more": [
+    {
+      "type": 0,
+      "value": "その他"
+    }
+  ],
+  "web.player.controls.moreOptions": [
+    {
+      "type": 0,
+      "value": "その他のプレーヤーオプション"
     }
   ],
   "web.player.controls.nextEpisode": [
@@ -39116,6 +39254,26 @@
     {
       "type": 0,
       "value": "前のエピソード"
+    }
+  ],
+  "web.player.controls.remainingTime": [
+    {
+      "type": 0,
+      "value": "−"
+    },
+    {
+      "type": 1,
+      "value": "time"
+    }
+  ],
+  "web.player.controls.remainingTimeLabel": [
+    {
+      "type": 0,
+      "value": "残り"
+    },
+    {
+      "type": 1,
+      "value": "time"
     }
   ],
   "web.player.controls.skipBack": [
@@ -39182,6 +39340,32 @@
     {
       "type": 1,
       "value": "episode"
+    }
+  ],
+  "web.player.episode.codeWithTitle": [
+    {
+      "type": 0,
+      "value": "S"
+    },
+    {
+      "type": 1,
+      "value": "season"
+    },
+    {
+      "type": 0,
+      "value": ":E"
+    },
+    {
+      "type": 1,
+      "value": "episode"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 1,
+      "value": "title"
     }
   ],
   "web.player.error.authenticationRequired.message": [
@@ -39502,51 +39686,10 @@
       "value": "プレーヤーを最小化"
     }
   ],
-  "web.player.nextEpisode.countdown": [
-    {
-      "type": 6,
-      "value": "count",
-      "options": {
-        "other": {
-          "value": [
-            {
-              "type": 7
-            },
-            {
-              "type": 0,
-              "value": "秒後に次のエピソード"
-            }
-          ]
-        }
-      },
-      "offset": 0,
-      "pluralType": "cardinal"
-    }
-  ],
-  "web.player.nextEpisode.episodeLine": [
+  "web.player.postRoll.stillPlaying": [
     {
       "type": 0,
-      "value": "S"
-    },
-    {
-      "type": 1,
-      "value": "season"
-    },
-    {
-      "type": 0,
-      "value": ":E"
-    },
-    {
-      "type": 1,
-      "value": "episode"
-    },
-    {
-      "type": 0,
-      "value": " — "
-    },
-    {
-      "type": 1,
-      "value": "title"
+      "value": "再生中 · クリックして戻る"
     }
   ],
   "web.player.quality.auto": [
@@ -39587,16 +39730,22 @@
       "value": "選択中"
     }
   ],
+  "web.player.quality.sourceFile": [
+    {
+      "type": 0,
+      "value": "ソースファイル"
+    }
+  ],
+  "web.player.quality.streamingQuality": [
+    {
+      "type": 0,
+      "value": "ストリーミング画質"
+    }
+  ],
   "web.player.quality.title": [
     {
       "type": 0,
       "value": "画質"
-    }
-  ],
-  "web.player.quality.version": [
-    {
-      "type": 0,
-      "value": "バージョン"
     }
   ],
   "web.player.quality.versionPlaying": [
@@ -39743,6 +39892,20 @@
           ]
         }
       }
+    }
+  ],
+  "web.player.seekBar.markerRange": [
+    {
+      "type": 1,
+      "value": "start"
+    },
+    {
+      "type": 0,
+      "value": "～"
+    },
+    {
+      "type": 1,
+      "value": "end"
     }
   ],
   "web.player.seekBar.positionMinutes": [
@@ -39938,6 +40101,12 @@
       "value": "音声の設定を保存できませんでした"
     }
   ],
+  "web.player.upNext.autoplay": [
+    {
+      "type": 0,
+      "value": "自動再生"
+    }
+  ],
   "web.player.upNext.autoplayOff": [
     {
       "type": 0,
@@ -39956,7 +40125,91 @@
       "value": "閉じる（Esc）"
     }
   ],
-  "web.player.upNext.countdownSeconds": [
+  "web.player.upNext.finishedSeries": [
+    {
+      "type": 1,
+      "value": "series"
+    },
+    {
+      "type": 0,
+      "value": "を見終わりました"
+    }
+  ],
+  "web.player.upNext.heading": [
+    {
+      "type": 0,
+      "value": "次に再生"
+    }
+  ],
+  "web.player.upNext.headingShuffle": [
+    {
+      "type": 0,
+      "value": "次にランダム再生"
+    }
+  ],
+  "web.player.upNext.minutesLeft": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "残り"
+            },
+            {
+              "type": 1,
+              "value": "minutes"
+            },
+            {
+              "type": 0,
+              "value": "分"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.player.upNext.noImage": [
+    {
+      "type": 0,
+      "value": "画像なし"
+    }
+  ],
+  "web.player.upNext.noMoreEpisodes": [
+    {
+      "type": 0,
+      "value": "視聴できるエピソードはこれ以上ありません。下の視聴中から別の作品を選んでください。"
+    }
+  ],
+  "web.player.upNext.noPreview": [
+    {
+      "type": 0,
+      "value": "プレビューなし"
+    }
+  ],
+  "web.player.upNext.onDeckScrollBack": [
+    {
+      "type": 0,
+      "value": "視聴中を前へスクロール"
+    }
+  ],
+  "web.player.upNext.onDeckScrollForward": [
+    {
+      "type": 0,
+      "value": "視聴中を次へスクロール"
+    }
+  ],
+  "web.player.upNext.startsAfterCredits": [
+    {
+      "type": 0,
+      "value": "クレジット終了後に自動的に始まります"
+    }
+  ],
+  "web.player.upNext.startsIn": [
     {
       "type": 6,
       "value": "count",
@@ -39968,41 +40221,13 @@
             },
             {
               "type": 0,
-              "value": "秒"
+              "value": "秒後に開始"
             }
           ]
         }
       },
       "offset": 0,
       "pluralType": "cardinal"
-    }
-  ],
-  "web.player.upNext.finishedSeries": [
-    {
-      "type": 1,
-      "value": "series"
-    },
-    {
-      "type": 0,
-      "value": "を見終わりました"
-    }
-  ],
-  "web.player.upNext.headingShuffle": [
-    {
-      "type": 0,
-      "value": "次にランダム再生"
-    }
-  ],
-  "web.player.upNext.noMoreEpisodes": [
-    {
-      "type": 0,
-      "value": "視聴できるエピソードはこれ以上ありません。下の視聴中から別の作品を選んでください。"
-    }
-  ],
-  "web.player.upNext.playingNext": [
-    {
-      "type": 0,
-      "value": "次に再生"
     }
   ],
   "web.player.volume.mute": [
@@ -43139,6 +43364,12 @@
       "value": "バッジをリセットしますか？"
     }
   ],
+  "web.settings.cardOverlay.saveFailed": [
+    {
+      "type": 0,
+      "value": "この設定を保存できませんでした"
+    }
+  ],
   "web.settings.cardOverlay.showBadges": [
     {
       "type": 0,
@@ -43183,6 +43414,12 @@
     {
       "type": 0,
       "value": "の統合バッジがオンの間は非表示になります。"
+    }
+  ],
+  "web.settings.cardOverlay.unstartedCountsLoadFailed": [
+    {
+      "type": 0,
+      "value": "この設定を読み込めませんでした。ページを再読み込みして、もう一度お試しください。"
     }
   ],
   "web.settings.currentProfileLink.caption": [
@@ -44335,18 +44572,6 @@
     {
       "type": 0,
       "value": "最大ビットレートを保存できませんでした"
-    }
-  ],
-  "web.settings.playback.nextEpisode.previewDescription": [
-    {
-      "type": 0,
-      "value": "エンドクレジットを待たずに、現在のエピソードが次回予告に達した時点で次のエピソードを開始します。"
-    }
-  ],
-  "web.settings.playback.nextEpisode.previewLabel": [
-    {
-      "type": 0,
-      "value": "予告で次を開始"
     }
   ],
   "web.settings.playback.nextEpisode.title": [
@@ -46432,6 +46657,12 @@
       "value": "AIで字幕を生成…"
     }
   ],
+  "web.subtitles.menu.heading": [
+    {
+      "type": 0,
+      "value": "字幕"
+    }
+  ],
   "web.subtitles.menu.noMatch": [
     {
       "type": 0,
@@ -46530,6 +46761,16 @@
     {
       "type": 0,
       "value": "AIで翻訳…"
+    }
+  ],
+  "web.subtitles.menu.triggerWithValue": [
+    {
+      "type": 0,
+      "value": "字幕、"
+    },
+    {
+      "type": 1,
+      "value": "value"
     }
   ],
   "web.subtitles.quotaWindow.day": [

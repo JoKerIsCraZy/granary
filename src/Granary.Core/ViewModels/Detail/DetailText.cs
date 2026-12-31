@@ -18,6 +18,15 @@ public static class DetailText
         _ => AppText.Get("web.common.format.runtime.minutes", ("count", minutes.Value), ("count_text", AppText.Number(minutes.Value))),
     };
 
+    /// <summary>
+    /// An episode's own title; null when it has none or only the "Episode 4" the server stores for an untitled one, as the
+    /// web's <c>episodeOwnTitle</c>.
+    /// </summary>
+    public static string? OwnEpisodeTitle(int? number, string? title) =>
+        title?.Trim() is { Length: > 0 } own && !(number is { } episode && own == string.Create(CultureInfo.InvariantCulture, $"Episode {episode}"))
+            ? own
+            : null;
+
     /// <summary>The year of a <c>YYYY-MM-DD</c> date, or null when it has none.</summary>
     public static string? YearOf(string? isoDate) =>
         isoDate is { Length: >= 4 }

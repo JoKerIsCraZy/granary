@@ -57,12 +57,18 @@ public static class MediaCardFactory
             EpisodesLeft = hasWatchStatus
                 ? EpisodesLeft(item.UserState?.Played == true, item.UserState?.WatchedCount ?? 0, item.UserState?.UnplayedCount ?? 0)
                 : null,
+            UnstartedEpisodes = hasWatchStatus
+                ? UnstartedEpisodes(item.UserState?.Played == true, item.UserState?.WatchedCount, item.UserState?.UnplayedCount ?? 0)
+                : null,
         }, item);
     }
 
     // The web's remainingEpisodes: the episodes a started, unfinished series or season has left. An untouched one has
-    // none: its count would be on every new show.
+    // none: its count would be on every new show, unless the profile asks for it (UnstartedEpisodes).
     private static int? EpisodesLeft(bool played, int watched, int left) => !played && watched > 0 && left > 0 ? left : null;
+
+    // The web's unstartedEpisodeCount: the episodes of a series or season not started.
+    private static int? UnstartedEpisodes(bool played, int? watched, int left) => !played && watched == 0 && left > 0 ? left : null;
 
     /// <summary>
     /// "ted" / "Season 1 Episode 1 • Schulanfang" / "18 min left", as on the web's Continue Watching row. The first episode of
@@ -98,6 +104,34 @@ public static class MediaCardFactory
     }
 
     /// <summary>
+    /// "MobLand" / "S2:E6 · A Different Corner" / "18 min left", an On Deck card of the player's Playing Next screen, as the
+    /// web's <c>OnDeckCarousel</c>. A click plays it, so its lines are no links to its page or its series.
+    /// </summary>
+    public static MediaCard OnDeck(CatalogItemBase item, Uri serverBase)
+    {
+        var card = Landscape(item, serverBase);
+        int left = item.DurationSeconds is > 0 and var duration
+            ? (int)Math.Round((duration - (item.PositionSeconds ?? 0)) / 60, MidpointRounding.AwayFromZero)
+            : 0;
+        return card with
+        {
+            Subtitle = item.SeasonNumber is { } season && item.EpisodeNumber is { } episode ? DeckEpisodeLine(item, season, episode) : null,
+            // A next episode not started has no time left; the row it comes from calls it "Next Episode".
+            Caption = left > 0 && item.PositionSeconds is > 0
+                ? AppText.Get("web.player.upNext.minutesLeft", ("count", left), ("minutes", left))
+                : item.ItemSource == ItemSources.NextUp ? card.Caption : null,
+            Links = CardLines.None,
+            HeadingId = null,
+        };
+    }
+
+    // The title is in the card's first line already when the series is not known.
+    private static string DeckEpisodeLine(CatalogItemBase item, int season, int episode) =>
+        !string.IsNullOrEmpty(item.SeriesTitle) && DetailText.OwnEpisodeTitle(episode, item.Title) is { } title
+            ? AppText.Get("web.player.episode.codeWithTitle", ("season", season), ("episode", episode), ("title", title))
+            : AppText.Get("web.player.episode.code", ("season", season), ("episode", episode));
+
+    /// <summary>
     /// The poster in a season's panel, with its badges and the watch status of its corner, as the web's <c>SeasonDetails.tsx</c>:
     /// a picture to look at, which opens nothing.
     /// </summary>
@@ -117,6 +151,7 @@ public static class MediaCardFactory
             IsWatched = played,
             ShowsWatchedMark = true,
             EpisodesLeft = EpisodesLeft(played, watch?.WatchedCount ?? 0, watch?.UnplayedCount ?? 0),
+            UnstartedEpisodes = UnstartedEpisodes(played, watch?.WatchedCount, watch?.UnplayedCount ?? 0),
         };
     }
 

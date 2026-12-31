@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    A message from the server or an administrator, as the web's PlaybackNoticeOverlay: 16 px corners, sky blue or amber at
-    15 % with its edge at 50 %, the title 14 px semibold and the message 14 px white at 85 %. Over near-black: the web blurs
-    the picture behind it, which the picture here cannot be, so it is opaque.
+    A message from the server or an administrator, as the web's PlaybackNoticeOverlay: a card of the player's panels with a
+    coloured rule along its leading edge (sky blue, amber for a warning), the title 14 px semibold and the message 14 px.
 -->
 <UserControl
     x:Class="Granary.App.Controls.PlaybackNoticeView"
@@ -10,14 +9,16 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     IsHitTestVisible="False">
 
-    <Grid CornerRadius="16" Background="#FF050608">
-        <Border x:Name="Frame" CornerRadius="16" BorderThickness="1" Padding="20,16">
-            <StackPanel Spacing="4">
-                <TextBlock x:Name="TitleText" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" FontSize="14" CharacterSpacing="25"
-                           Foreground="White" TextWrapping="Wrap" />
-                <TextBlock x:Name="MessageText" FontSize="14" LineHeight="24" Foreground="#D9FFFFFF" TextWrapping="Wrap"
+    <Border CornerRadius="16" BorderThickness="1" Background="{StaticResource SiloHudPanelBrush}" BorderBrush="{StaticResource SiloHudHairlineBrush}">
+        <!-- The rule follows the card's round corners: a grid with corners cuts what it holds to them. -->
+        <Grid CornerRadius="15">
+            <Rectangle x:Name="Rule" Width="4" HorizontalAlignment="Left" />
+            <StackPanel Spacing="4" Padding="24,16,20,16">
+                <TextBlock x:Name="TitleText" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" FontSize="14"
+                           Foreground="{StaticResource SiloHudPaperBrush}" TextWrapping="Wrap" />
+                <TextBlock x:Name="MessageText" FontSize="14" LineHeight="24" Foreground="{StaticResource SiloHudAshBrush}" TextWrapping="Wrap"
                            AutomationProperties.LiveSetting="Assertive" />
             </StackPanel>
-        </Border>
-    </Grid>
+        </Grid>
+    </Border>
 </UserControl>

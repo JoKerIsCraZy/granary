@@ -679,6 +679,16 @@
       "value": "Rückblick überspringen"
     }
   ],
+  "player.scrubber.endsAt": [
+    {
+      "type": 0,
+      "value": "Endet um "
+    },
+    {
+      "type": 1,
+      "value": "time"
+    }
+  ],
   "profiles.farm.alpaca": [
     {
       "type": 0,
@@ -959,6 +969,88 @@
     {
       "type": 0,
       "value": "Die Benachrichtigung konnte nicht aktualisiert werden"
+    }
+  ],
+  "settings.nextUp.atEnd": [
+    {
+      "type": 0,
+      "value": "Am Ende"
+    }
+  ],
+  "settings.nextUp.minutesBeforeEnd": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " Minute vor Ende"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " Minuten vor Ende"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "settings.nextUp.secondsBeforeEnd": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " Sekunde vor Ende"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " Sekunden vor Ende"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "settings.nextUp.title": [
+    {
+      "type": 0,
+      "value": "Nächste Folgen anzeigen"
+    }
+  ],
+  "settings.off": [
+    {
+      "type": 0,
+      "value": "Aus"
     }
   ],
   "settingsManifest.catalog.hide_unwatched_episode_images.description": [
@@ -1619,6 +1711,18 @@
     {
       "type": 0,
       "value": "Medienkarten"
+    }
+  ],
+  "settingsManifest.ui.card_unstarted_episode_counts.description": [
+    {
+      "type": 0,
+      "value": "Zeigt auf dem Poster einer Serie oder Staffel an, wie viele Folgen sie hat, bevor du sie zu schauen beginnst."
+    }
+  ],
+  "settingsManifest.ui.card_unstarted_episode_counts.label": [
+    {
+      "type": 0,
+      "value": "Folgenanzahl bei nicht begonnenen Serien"
     }
   ],
   "settingsManifest.ui.date_format.option.auto": [
@@ -42569,6 +42673,12 @@
       "value": "Audio"
     }
   ],
+  "web.player.audioMenu.onlyOneTrack": [
+    {
+      "type": 0,
+      "value": "Nur eine Audiospur"
+    }
+  ],
   "web.player.audioMenu.trackFallback": [
     {
       "type": 0,
@@ -42583,6 +42693,16 @@
     {
       "type": 0,
       "value": "Audiospuren"
+    }
+  ],
+  "web.player.audioMenu.triggerWithTrack": [
+    {
+      "type": 0,
+      "value": "Audiospuren, "
+    },
+    {
+      "type": 1,
+      "value": "track"
     }
   ],
   "web.player.bar.pause": [
@@ -42811,6 +42931,26 @@
       "value": "Kapitel"
     }
   ],
+  "web.player.chaptersMenu.nowPlaying": [
+    {
+      "type": 1,
+      "value": "time"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 8,
+      "value": "now",
+      "children": [
+        {
+          "type": 0,
+          "value": "Wird wiedergegeben"
+        }
+      ]
+    }
+  ],
   "web.player.chaptersMenu.trigger": [
     {
       "type": 0,
@@ -42827,6 +42967,18 @@
     {
       "type": 0,
       "value": "Bildschirm füllen"
+    }
+  ],
+  "web.player.controls.more": [
+    {
+      "type": 0,
+      "value": "Mehr"
+    }
+  ],
+  "web.player.controls.moreOptions": [
+    {
+      "type": 0,
+      "value": "Weitere Player-Optionen"
     }
   ],
   "web.player.controls.nextEpisode": [
@@ -42857,6 +43009,26 @@
     {
       "type": 0,
       "value": "Vorherige Folge"
+    }
+  ],
+  "web.player.controls.remainingTime": [
+    {
+      "type": 0,
+      "value": "−"
+    },
+    {
+      "type": 1,
+      "value": "time"
+    }
+  ],
+  "web.player.controls.remainingTimeLabel": [
+    {
+      "type": 0,
+      "value": "Verbleibend: "
+    },
+    {
+      "type": 1,
+      "value": "time"
     }
   ],
   "web.player.controls.skipBack": [
@@ -42945,6 +43117,32 @@
     {
       "type": 1,
       "value": "episode"
+    }
+  ],
+  "web.player.episode.codeWithTitle": [
+    {
+      "type": 0,
+      "value": "S"
+    },
+    {
+      "type": 1,
+      "value": "season"
+    },
+    {
+      "type": 0,
+      "value": ":F"
+    },
+    {
+      "type": 1,
+      "value": "episode"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 1,
+      "value": "title"
     }
   ],
   "web.player.error.authenticationRequired.message": [
@@ -43265,70 +43463,10 @@
       "value": "Player minimieren"
     }
   ],
-  "web.player.nextEpisode.countdown": [
-    {
-      "type": 6,
-      "value": "count",
-      "options": {
-        "one": {
-          "value": [
-            {
-              "type": 0,
-              "value": "Als Nächstes in "
-            },
-            {
-              "type": 7
-            },
-            {
-              "type": 0,
-              "value": " Sek."
-            }
-          ]
-        },
-        "other": {
-          "value": [
-            {
-              "type": 0,
-              "value": "Als Nächstes in "
-            },
-            {
-              "type": 7
-            },
-            {
-              "type": 0,
-              "value": " Sek."
-            }
-          ]
-        }
-      },
-      "offset": 0,
-      "pluralType": "cardinal"
-    }
-  ],
-  "web.player.nextEpisode.episodeLine": [
+  "web.player.postRoll.stillPlaying": [
     {
       "type": 0,
-      "value": "S"
-    },
-    {
-      "type": 1,
-      "value": "season"
-    },
-    {
-      "type": 0,
-      "value": ":F"
-    },
-    {
-      "type": 1,
-      "value": "episode"
-    },
-    {
-      "type": 0,
-      "value": " — "
-    },
-    {
-      "type": 1,
-      "value": "title"
+      "value": "Läuft noch · Klicken zum Zurückkehren"
     }
   ],
   "web.player.quality.auto": [
@@ -43369,16 +43507,22 @@
       "value": "Ausgewählt"
     }
   ],
+  "web.player.quality.sourceFile": [
+    {
+      "type": 0,
+      "value": "Quelldatei"
+    }
+  ],
+  "web.player.quality.streamingQuality": [
+    {
+      "type": 0,
+      "value": "Streaming-Qualität"
+    }
+  ],
   "web.player.quality.title": [
     {
       "type": 0,
       "value": "Qualität"
-    }
-  ],
-  "web.player.quality.version": [
-    {
-      "type": 0,
-      "value": "Version"
     }
   ],
   "web.player.quality.versionPlaying": [
@@ -43525,6 +43669,20 @@
           ]
         }
       }
+    }
+  ],
+  "web.player.seekBar.markerRange": [
+    {
+      "type": 1,
+      "value": "start"
+    },
+    {
+      "type": 0,
+      "value": "–"
+    },
+    {
+      "type": 1,
+      "value": "end"
     }
   ],
   "web.player.seekBar.positionMinutes": [
@@ -43747,6 +43905,12 @@
       "value": "Fehler beim Speichern der Audioeinstellung"
     }
   ],
+  "web.player.upNext.autoplay": [
+    {
+      "type": 0,
+      "value": "Autoplay"
+    }
+  ],
   "web.player.upNext.autoplayOff": [
     {
       "type": 0,
@@ -43765,38 +43929,6 @@
       "value": "Schließen (Esc)"
     }
   ],
-  "web.player.upNext.countdownSeconds": [
-    {
-      "type": 6,
-      "value": "count",
-      "options": {
-        "one": {
-          "value": [
-            {
-              "type": 7
-            },
-            {
-              "type": 0,
-              "value": " Sek."
-            }
-          ]
-        },
-        "other": {
-          "value": [
-            {
-              "type": 7
-            },
-            {
-              "type": 0,
-              "value": " Sek."
-            }
-          ]
-        }
-      },
-      "offset": 0,
-      "pluralType": "cardinal"
-    }
-  ],
   "web.player.upNext.finishedSeries": [
     {
       "type": 0,
@@ -43811,10 +43943,64 @@
       "value": " beendet"
     }
   ],
+  "web.player.upNext.heading": [
+    {
+      "type": 0,
+      "value": "Als Nächstes"
+    }
+  ],
   "web.player.upNext.headingShuffle": [
     {
       "type": 0,
       "value": "Als Nächstes per Zufall"
+    }
+  ],
+  "web.player.upNext.minutesLeft": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "noch "
+            },
+            {
+              "type": 1,
+              "value": "minutes"
+            },
+            {
+              "type": 0,
+              "value": " Min."
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "noch "
+            },
+            {
+              "type": 1,
+              "value": "minutes"
+            },
+            {
+              "type": 0,
+              "value": " Min."
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.player.upNext.noImage": [
+    {
+      "type": 0,
+      "value": "Kein Bild"
     }
   ],
   "web.player.upNext.noMoreEpisodes": [
@@ -43823,10 +44009,68 @@
       "value": "Es sind keine weiteren Folgen verfügbar. Wähle unten etwas anderes aus „Laufend“."
     }
   ],
-  "web.player.upNext.playingNext": [
+  "web.player.upNext.noPreview": [
     {
       "type": 0,
-      "value": "Als Nächstes"
+      "value": "Keine Vorschau"
+    }
+  ],
+  "web.player.upNext.onDeckScrollBack": [
+    {
+      "type": 0,
+      "value": "„Laufend“ zurückscrollen"
+    }
+  ],
+  "web.player.upNext.onDeckScrollForward": [
+    {
+      "type": 0,
+      "value": "„Laufend“ vorscrollen"
+    }
+  ],
+  "web.player.upNext.startsAfterCredits": [
+    {
+      "type": 0,
+      "value": "Startet automatisch nach dem Abspann"
+    }
+  ],
+  "web.player.upNext.startsIn": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Startet in "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " Sek."
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Startet in "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " Sek."
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
     }
   ],
   "web.player.volume.mute": [
@@ -47174,6 +47418,12 @@
       "value": "Badges zurücksetzen?"
     }
   ],
+  "web.settings.cardOverlay.saveFailed": [
+    {
+      "type": 0,
+      "value": "Die Einstellung konnte nicht gespeichert werden"
+    }
+  ],
   "web.settings.cardOverlay.showBadges": [
     {
       "type": 0,
@@ -47222,6 +47472,12 @@
     {
       "type": 0,
       "value": "“ eingeschaltet ist."
+    }
+  ],
+  "web.settings.cardOverlay.unstartedCountsLoadFailed": [
+    {
+      "type": 0,
+      "value": "Die Einstellung konnte nicht geladen werden. Lade die Seite neu, um es erneut zu versuchen."
     }
   ],
   "web.settings.currentProfileLink.caption": [
@@ -48474,18 +48730,6 @@
     {
       "type": 0,
       "value": "Maximale Bitrate konnte nicht gespeichert werden"
-    }
-  ],
-  "web.settings.playback.nextEpisode.previewDescription": [
-    {
-      "type": 0,
-      "value": "Die nächste Folge starten, sobald die aktuelle ihre Vorschau auf die nächste Folge erreicht, statt auf den Abspann zu warten."
-    }
-  ],
-  "web.settings.playback.nextEpisode.previewLabel": [
-    {
-      "type": 0,
-      "value": "Bei Vorschau nächste Folge starten"
     }
   ],
   "web.settings.playback.nextEpisode.title": [
@@ -50774,6 +51018,12 @@
       "value": "Untertitel mit KI erstellen…"
     }
   ],
+  "web.subtitles.menu.heading": [
+    {
+      "type": 0,
+      "value": "Untertitel"
+    }
+  ],
   "web.subtitles.menu.noMatch": [
     {
       "type": 0,
@@ -50872,6 +51122,16 @@
     {
       "type": 0,
       "value": "Mit KI übersetzen…"
+    }
+  ],
+  "web.subtitles.menu.triggerWithValue": [
+    {
+      "type": 0,
+      "value": "Untertitel, "
+    },
+    {
+      "type": 1,
+      "value": "value"
     }
   ],
   "web.subtitles.quotaWindow.day": [

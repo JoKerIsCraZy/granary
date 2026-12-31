@@ -7,8 +7,7 @@ namespace Granary.Core.ViewModels;
 
 // The line under the title. The times, "31:55 / 48:41" as the web player writes them, whose end a click turns into the
 // time left; Granary's own is that this PC keeps that choice for the next player (IPlaybackDevicePreferences.TimeLeft),
-// where the web forgets it. After them, also Granary's own, as none of Silo's clients has it: the clock time the title
-// ends, "Ends 22:41".
+// where the web forgets it. After them, as in the web's TitleBlock, the clock time the title ends, "Ends 22:41".
 public sealed partial class PlayerViewModel
 {
     // How often the end is worked out again while paused or waiting: it moves later as the clock runs on.
@@ -157,7 +156,7 @@ public sealed partial class PlayerViewModel
         _endsAtFormats = formats;
         _endsAtPreferences = preferences;
         string time = minute is { } at ? DateText.Time(TimeZoneInfo.ConvertTime(at, zone).DateTime) : "";
-        EndsAtText = minute is null ? "" : AppText.Get("granary.player.endsAt", ("time", time));
+        EndsAtText = minute is null ? "" : AppText.Get("player.scrubber.endsAt", ("time", time));
         EndsAtSpoken = minute is null ? "" : AppText.Get("granary.player.endsAtSpoken", ("time", time));
         EndsAtClock = time;
     }

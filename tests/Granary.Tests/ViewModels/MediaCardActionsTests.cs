@@ -306,6 +306,20 @@ public sealed class MediaCardActionsTests
     }
 
     [Fact]
+    public async Task ASeriesNotStarted_CountsOnlyWhenTheProfileAsksForIt()
+    {
+        _silo.On(HttpMethod.Post, "api/v2/watched/series-tvdb-375921", ScriptedSilo.NoContent());
+        var actions = Create();
+        var unstarted = Lupin with { ShowsWatchedMark = true, UnstartedEpisodes = 10 };
+
+        Assert.Null(actions.EpisodesLeft(unstarted, actions.StateOf(unstarted)));
+        Assert.Equal(10, actions.EpisodesLeft(unstarted, actions.StateOf(unstarted), countsUnstarted: true));
+
+        await actions.ToggleWatchedAsync(unstarted);
+        Assert.Null(actions.EpisodesLeft(unstarted, actions.StateOf(unstarted), countsUnstarted: true));
+    }
+
+    [Fact]
     public async Task AMarkFromAWideCard_TakesThePostersCountToo()
     {
         _silo.On(HttpMethod.Post, "api/v2/watched/series-tvdb-375921", ScriptedSilo.NoContent());
