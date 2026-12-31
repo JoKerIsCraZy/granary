@@ -86,8 +86,7 @@ skips), `SiloPlayerIconButtonStyle` (bare icon: mute, full screen) and `SiloPlay
   as the web's `ContinueWatchingCard`: a pill 6 px after the text, 10 px semibold capitals in the accent on the accent at
   20 %, edged with it at 40 % (`MediaCard.CaptionBadge`). On a Next Up card it takes the place of "Next Episode" (the web's text). It is
   one of the caption's details, so the title-only and no-caption choices hide it with the time left. Poster cards never
-  show it, as the web's `SectionItemCard` and catalog pages; the player's On Deck shows Continue Watching's own cards, so
-  it says it there too. The badges are
+  show it, as the web's `SectionItemCard` and catalog pages, nor does the player's On Deck, which has cards of its own. The badges are
   the web's CardOverlays (`Granary.Core.Overlays`): which ones, their place, colour, icon, images and style come from the
   profile's `ui.card_overlays` (or the server's defaults), at most three a corner and four a side (`CardBadges`), laid out by
   `CardBadgeLayer` and drawn by `CardBadgeViews` in the seven styles (Minimal, Classic, Vibrant, Pill, Square, Plate, Edge
@@ -481,7 +480,7 @@ View models build `MediaCard`s with the texts already worded; the controls only 
   Notify when downloads finish turns both off.
 - Sideways rows (`MediaRow`, `BrandRow`, the detail pages' `DetailShelf`) reach the window's right edge as the web's
   carousels do: the track takes the page's 48 px right gutter and keeps it inside, so the next card shows in the gutter
-  rather than stopping at an invisible wall (`RowBleed`; the player's On Deck row has a 32 px gutter). On the left a row
+  rather than stopping at an invisible wall (`RowBleed`; the player's On Deck stays within its column). On the left a row
   ends at the page's gutter, no cut-off card beside the sidebar, and the arrows page by as many whole cards as show, so a
   card starts right on the gutter after each click.
 - A library (`LibraryPage`) opens on the view it was last left on, Recommended, Library or Collections, as the web's
@@ -2483,7 +2482,7 @@ for the window that the app, the player and a trailer share; `AppWindow`'s full-
   Back) keeps it too. Over the full player the title bar's buttons are away; in full screen the corner shows Exit full
   screen alone, fading with the player's controls and staying on the Playing Next screen, and the window's Close is left
   out: the player's own ✕ Exit sits right under it, and two crosses, one quitting Granary and one only leaving the
-  player, would be mistaken for each other. The player's top bar, and the Playing Next screen's Close and small video,
+  player, would be mistaken for each other. The player's top bar, and the Playing Next screen's Close and, in a narrow window, its video,
   keep the place below the 32 px strip in full screen too. The mini view (P) from full screen goes back to full screen, from a window back to that window.
 - **The next title** (Granary's own; Silo's web ends full screen with its player): a title that opens the player (Play,
   Resume, a card's play, Continue Watching, a Watch Party, `--play` and `--play-item`) opens it in full screen when the
@@ -2998,23 +2997,36 @@ the previous page. An unsupported, encrypted or damaged file offers a retry and 
   500 ms, in the mini view and the bar too.
 - **Next episode** (the web's PlayingNextScreen):
   - As long before the end of an episode as Show Next Up says (30 s by default; "At end" only there), whatever its credits,
-    the "Playing Next" screen takes the page: its still blurred and darkened behind,
-    "PLAYING NEXT", or "STILL WATCHING?" where the Still watching prompt holds the countdown back (11 px, wide spacing, white 40 %), the still (16:9, radius 16, up to 38 % of the page high, 400 px at most; asked of the server as wide as it can be drawn, as the web's `upNext` widths), the
-    series (18 px bold), "S1:E4 — Title", the air date and runtime, two lines of overview (left out for an episode not
-    started while the profile hides descriptions, and its still blurred while it hides images, as on cards), the Play Next Up pill in
-    the accent, and
-    once the episode has ended a 10 s ring in the accent with the seconds; "Auto-play is on" switches the profile's
-    `playback.auto_play_next`. On Deck (Continue Watching without this series) runs along the bottom; Close (Esc) top
-    right. The video plays on in a 320 px window top left (radius 16), a click on it returns to it; it fades out at
-    the end. Enter plays the next episode. With Show Next Up off there is no screen: the episode plays to its end and the
-    player goes back, as after a movie.
+    the Playing Next screen takes the page, its still blurred at 15 % behind black 60 %. `PlayingNextLayout` places it:
+    - From 1024 px on, the finishing episode stays large on the left: 48 px in, in the middle of the height, 44 % of the width
+      and 832 px at most, 16:9, radius 16, a white 10 % edge. What comes next stands to its right, 48 px after it, up to 544 px
+      wide, its texts at the left. The web's handle to size the video is not here.
+    - Below that the episode plays in a 320 px window top left, and the column, up to 820 px wide, stands in the middle with
+      its texts centred.
+    - The video says "Still playing · click to return" at its foot; a click on it returns to it. It fades out at the end.
+  - The column, top to bottom: "UP NEXT", or "STILL WATCHING?" where the Still watching prompt holds the countdown back
+    (12 px semibold, wide spacing, the lamp); the still, as wide as the column and up to 30 % of the page high, 300 px at most, cut
+    above and below beyond that ("No preview available" without one; asked of the server as wide as it can be drawn, as the
+    web's `upNext` widths); the series (24 px semibold); "S1:E4 · Title", the title left out while it is only the "Episode 4" the server
+    gives an untitled one; the air date and runtime; two lines of overview (left out for an episode not started while the profile
+    hides descriptions, and its still blurred while it hides images, as on cards).
+  - Then Play Next Up, a paper pill 56 px high with the focus on it, and beside it what happens without a click: "Starts on its
+    own when the credits end" while it will, and once the episode has ended a 40 px ring in the lamp with "Starts in 8s"
+    (10 s; screen readers hear it once, as it starts). The Auto-play switch under it is the profile's
+    `playback.auto_play_next`.
+  - On Deck (Continue Watching without this series) closes the column (`OnDeckRow`): three 16:9 cards beside each other, two
+    in a narrow window, with a 3 px bar of what was watched, the title, "S2:E6 · Title" and "30 min left"; a mouse darkens the
+    picture and shows Play on it. The arrows across from the heading page by as many cards as show and are there only when more
+    do not fit.
+  - Close (Esc), a glass disc, top right. Enter plays the next episode. With Show Next Up off there is no screen: the episode
+    plays to its end and the player goes back, as after a movie.
   - Without a next episode the screen says "You've finished {series}" with Back. A movie's end goes back outside a shuffle.
   - During **Shuffle** the same screen offers the server's next pick for movies and episodes alike, also with Show Next
     Up off. The
-    web's `ShufflePlayingNext` names the scope in a pill ("Shuffling Lupin · Season 2") above "UP NEXT AT RANDOM".
+    web's `ShufflePlayingNext` names the scope in a chip ("Shuffling Lupin · Season 2") above "UP NEXT AT RANDOM".
     A movie shows its title and backdrop. An episode shows its own series, still and code or air date with the
     profile's spoiler protection. Pick Another beside Play Next Up exchanges the pick and a new title gets the
-    full countdown. A click on the small video turns away the prompt until the end and stops auto-play
+    full countdown. A click on the video turns away the prompt until the end and stops auto-play
     for this pick. Stop shuffling under the buttons ends the shuffle and exits. With only this title left or
     nothing playable the screen says Finished and waits. A title chosen from On Deck plays normally. A pick streams
     even when this PC has its download: a download is one file and does not know the pick's other parts.

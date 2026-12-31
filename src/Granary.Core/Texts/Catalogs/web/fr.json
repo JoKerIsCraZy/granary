@@ -46920,6 +46920,32 @@
       "value": "episode"
     }
   ],
+  "web.player.episode.codeWithTitle": [
+    {
+      "type": 0,
+      "value": "S"
+    },
+    {
+      "type": 1,
+      "value": "season"
+    },
+    {
+      "type": 0,
+      "value": ":E"
+    },
+    {
+      "type": 1,
+      "value": "episode"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
   "web.player.error.authenticationRequired.message": [
     {
       "type": 0,
@@ -47236,6 +47262,12 @@
     {
       "type": 0,
       "value": "Réduire le lecteur"
+    }
+  ],
+  "web.player.postRoll.stillPlaying": [
+    {
+      "type": 0,
+      "value": "Toujours en lecture · Cliquez pour revenir"
     }
   ],
   "web.player.quality.auto": [
@@ -47701,6 +47733,12 @@
       "value": "Impossible d’enregistrer la préférence audio"
     }
   ],
+  "web.player.upNext.autoplay": [
+    {
+      "type": 0,
+      "value": "Lecture automatique"
+    }
+  ],
   "web.player.upNext.autoplayOff": [
     {
       "type": 0,
@@ -47719,13 +47757,121 @@
       "value": "Fermer (Esc)"
     }
   ],
-  "web.player.upNext.countdownSeconds": [
+  "web.player.upNext.finishedSeries": [
+    {
+      "type": 0,
+      "value": "Vous avez terminé "
+    },
+    {
+      "type": 1,
+      "value": "series"
+    }
+  ],
+  "web.player.upNext.heading": [
+    {
+      "type": 0,
+      "value": "À suivre"
+    }
+  ],
+  "web.player.upNext.headingShuffle": [
+    {
+      "type": 0,
+      "value": "À suivre au hasard"
+    }
+  ],
+  "web.player.upNext.minutesLeft": [
     {
       "type": 6,
       "value": "count",
       "options": {
         "one": {
           "value": [
+            {
+              "type": 1,
+              "value": "minutes"
+            },
+            {
+              "type": 0,
+              "value": " min restante"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 1,
+              "value": "minutes"
+            },
+            {
+              "type": 0,
+              "value": " min restantes"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "minutes"
+            },
+            {
+              "type": 0,
+              "value": " min restantes"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.player.upNext.noImage": [
+    {
+      "type": 0,
+      "value": "Aucune image"
+    }
+  ],
+  "web.player.upNext.noMoreEpisodes": [
+    {
+      "type": 0,
+      "value": "Aucun autre épisode n’est disponible. Choisissez autre chose dans En cours ci-dessous."
+    }
+  ],
+  "web.player.upNext.noPreview": [
+    {
+      "type": 0,
+      "value": "Aucun aperçu"
+    }
+  ],
+  "web.player.upNext.onDeckScrollBack": [
+    {
+      "type": 0,
+      "value": "Faire défiler En cours vers l’arrière"
+    }
+  ],
+  "web.player.upNext.onDeckScrollForward": [
+    {
+      "type": 0,
+      "value": "Faire défiler En cours vers l’avant"
+    }
+  ],
+  "web.player.upNext.startsAfterCredits": [
+    {
+      "type": 0,
+      "value": "Démarre automatiquement à la fin du générique"
+    }
+  ],
+  "web.player.upNext.startsIn": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Démarre dans "
+            },
             {
               "type": 7
             },
@@ -47738,6 +47884,10 @@
         "many": {
           "value": [
             {
+              "type": 0,
+              "value": "Démarre dans "
+            },
+            {
               "type": 7
             },
             {
@@ -47748,6 +47898,10 @@
         },
         "other": {
           "value": [
+            {
+              "type": 0,
+              "value": "Démarre dans "
+            },
             {
               "type": 7
             },
@@ -47760,34 +47914,6 @@
       },
       "offset": 0,
       "pluralType": "cardinal"
-    }
-  ],
-  "web.player.upNext.finishedSeries": [
-    {
-      "type": 0,
-      "value": "Vous avez terminé "
-    },
-    {
-      "type": 1,
-      "value": "series"
-    }
-  ],
-  "web.player.upNext.headingShuffle": [
-    {
-      "type": 0,
-      "value": "À suivre au hasard"
-    }
-  ],
-  "web.player.upNext.noMoreEpisodes": [
-    {
-      "type": 0,
-      "value": "Aucun autre épisode n’est disponible. Choisissez autre chose dans En cours ci-dessous."
-    }
-  ],
-  "web.player.upNext.playingNext": [
-    {
-      "type": 0,
-      "value": "À suivre"
     }
   ],
   "web.player.volume.mute": [

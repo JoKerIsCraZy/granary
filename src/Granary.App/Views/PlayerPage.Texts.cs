@@ -13,8 +13,6 @@ public sealed partial class PlayerPage
 
     public string PartyHeading => AppText.Upper(AppText.Get("web.player.watchTogether.title"));
 
-    public string OnDeckHeading => AppText.Upper(AppText.Get("upNext.onDeck"));
-
     /// <summary>"Subtitle delay 100ms earlier", as the web's SubtitleMenu names its step buttons.</summary>
     public string SubtitleEarlierName => AppText.Get("web.subtitles.menu.delayEarlier", ("step", SubtitleDelayStepMs));
 

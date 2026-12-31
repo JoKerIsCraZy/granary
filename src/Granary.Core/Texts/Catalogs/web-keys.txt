@@ -5219,6 +5219,7 @@ web.player.controls.volume
 
 # More of the player's words, as above under bufferingQuality.autoLimited.
 web.player.episode.code
+web.player.episode.codeWithTitle
 web.player.error.authenticationRequired.message
 web.player.error.noPlayableVersion.title
 web.player.error.playbackError
@@ -5264,6 +5265,7 @@ web.player.jellyfinSession.label
 web.player.jellyfinSession.title
 web.player.loadingVideo
 web.player.minimize
+web.player.postRoll.stillPlaying
 web.player.quality.auto
 web.player.quality.bitrateKbps
 web.player.quality.bitrateMbps
@@ -5330,14 +5332,21 @@ web.player.tracks.resetAudioFailed
 web.player.tracks.saveAudioFailed
 
 # More of the player's words, as above under bufferingQuality.autoLimited.
+web.player.upNext.autoplay
 web.player.upNext.autoplayOff
 web.player.upNext.autoplayOn
 web.player.upNext.closeTitle
-web.player.upNext.countdownSeconds
 web.player.upNext.finishedSeries
+web.player.upNext.heading
 web.player.upNext.headingShuffle
+web.player.upNext.minutesLeft
+web.player.upNext.noImage
 web.player.upNext.noMoreEpisodes
-web.player.upNext.playingNext
+web.player.upNext.noPreview
+web.player.upNext.onDeckScrollBack
+web.player.upNext.onDeckScrollForward
+web.player.upNext.startsAfterCredits
+web.player.upNext.startsIn
 web.player.volume.mute
 web.player.volume.muteShortcut
 web.player.volume.unmute

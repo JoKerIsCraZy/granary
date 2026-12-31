@@ -83,6 +83,9 @@ release's section is what its update says it changes (docs/release.md).
   Intro, recap, credits and preview have Silo's new colours.
 - **The player's menus** are wider and easier to read. Playback speed is a row of buttons, and subtitle and audio delay sit
   on one line. The mouse wheel over the volume changes it.
+- **Playing Next** looks like Silo's new screen. In a wide window the episode that ends keeps playing large on the left, and
+  the next one stands beside it with its still, its description and an Auto-play switch. It says whether the next episode
+  starts on its own, and On Deck shows each title's episode and the time left.
 - **Card badges:** the top right corner of a poster belongs to the watched check. A badge you had there is now on the right
   side. Long badges beside the check stay readable instead of ending in "…".
 - **Profile pictures:** the profile editor offers every picture your Silo server has, 72 today instead of 40, and pictures

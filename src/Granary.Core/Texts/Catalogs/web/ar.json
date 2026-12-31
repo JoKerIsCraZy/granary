@@ -56733,6 +56733,32 @@
       "value": "episode"
     }
   ],
+  "web.player.episode.codeWithTitle": [
+    {
+      "type": 0,
+      "value": "م"
+    },
+    {
+      "type": 1,
+      "value": "season"
+    },
+    {
+      "type": 0,
+      "value": ":ح"
+    },
+    {
+      "type": 1,
+      "value": "episode"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
   "web.player.error.authenticationRequired.message": [
     {
       "type": 0,
@@ -57049,6 +57075,12 @@
     {
       "type": 0,
       "value": "تصغير المشغّل"
+    }
+  ],
+  "web.player.postRoll.stillPlaying": [
+    {
+      "type": 0,
+      "value": "لا يزال قيد التشغيل · انقر للعودة"
     }
   ],
   "web.player.quality.auto": [
@@ -57569,6 +57601,12 @@
       "value": "تعذّر حفظ تفضيل الصوت"
     }
   ],
+  "web.player.upNext.autoplay": [
+    {
+      "type": 0,
+      "value": "التشغيل التلقائي"
+    }
+  ],
   "web.player.upNext.autoplayOff": [
     {
       "type": 0,
@@ -57587,13 +57625,181 @@
       "value": "إغلاق (Esc)"
     }
   ],
-  "web.player.upNext.countdownSeconds": [
+  "web.player.upNext.finishedSeries": [
+    {
+      "type": 0,
+      "value": "أنهيت "
+    },
+    {
+      "type": 1,
+      "value": "series"
+    }
+  ],
+  "web.player.upNext.heading": [
+    {
+      "type": 0,
+      "value": "التالي"
+    }
+  ],
+  "web.player.upNext.headingShuffle": [
+    {
+      "type": 0,
+      "value": "التالي عشوائيًا"
+    }
+  ],
+  "web.player.upNext.minutesLeft": [
     {
       "type": 6,
       "value": "count",
       "options": {
         "zero": {
           "value": [
+            {
+              "type": 0,
+              "value": "متبقٍ "
+            },
+            {
+              "type": 1,
+              "value": "minutes"
+            },
+            {
+              "type": 0,
+              "value": " د"
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "متبقٍ "
+            },
+            {
+              "type": 1,
+              "value": "minutes"
+            },
+            {
+              "type": 0,
+              "value": " د"
+            }
+          ]
+        },
+        "two": {
+          "value": [
+            {
+              "type": 0,
+              "value": "متبقٍ "
+            },
+            {
+              "type": 1,
+              "value": "minutes"
+            },
+            {
+              "type": 0,
+              "value": " د"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 0,
+              "value": "متبقٍ "
+            },
+            {
+              "type": 1,
+              "value": "minutes"
+            },
+            {
+              "type": 0,
+              "value": " د"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "متبقٍ "
+            },
+            {
+              "type": 1,
+              "value": "minutes"
+            },
+            {
+              "type": 0,
+              "value": " د"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "متبقٍ "
+            },
+            {
+              "type": 1,
+              "value": "minutes"
+            },
+            {
+              "type": 0,
+              "value": " د"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.player.upNext.noImage": [
+    {
+      "type": 0,
+      "value": "لا توجد صورة"
+    }
+  ],
+  "web.player.upNext.noMoreEpisodes": [
+    {
+      "type": 0,
+      "value": "لا توجد حلقات أخرى متاحة. اختر شيئًا آخر من «قيد المشاهدة» أدناه."
+    }
+  ],
+  "web.player.upNext.noPreview": [
+    {
+      "type": 0,
+      "value": "لا توجد معاينة"
+    }
+  ],
+  "web.player.upNext.onDeckScrollBack": [
+    {
+      "type": 0,
+      "value": "تمرير «قيد المشاهدة» للخلف"
+    }
+  ],
+  "web.player.upNext.onDeckScrollForward": [
+    {
+      "type": 0,
+      "value": "تمرير «قيد المشاهدة» للأمام"
+    }
+  ],
+  "web.player.upNext.startsAfterCredits": [
+    {
+      "type": 0,
+      "value": "يبدأ تلقائيًا عند انتهاء شارة النهاية"
+    }
+  ],
+  "web.player.upNext.startsIn": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "zero": {
+          "value": [
+            {
+              "type": 0,
+              "value": "يبدأ خلال "
+            },
             {
               "type": 7
             },
@@ -57606,6 +57812,10 @@
         "one": {
           "value": [
             {
+              "type": 0,
+              "value": "يبدأ خلال "
+            },
+            {
               "type": 7
             },
             {
@@ -57616,6 +57826,10 @@
         },
         "two": {
           "value": [
+            {
+              "type": 0,
+              "value": "يبدأ خلال "
+            },
             {
               "type": 7
             },
@@ -57628,6 +57842,10 @@
         "few": {
           "value": [
             {
+              "type": 0,
+              "value": "يبدأ خلال "
+            },
+            {
               "type": 7
             },
             {
@@ -57638,6 +57856,10 @@
         },
         "many": {
           "value": [
+            {
+              "type": 0,
+              "value": "يبدأ خلال "
+            },
             {
               "type": 7
             },
@@ -57650,6 +57872,10 @@
         "other": {
           "value": [
             {
+              "type": 0,
+              "value": "يبدأ خلال "
+            },
+            {
               "type": 7
             },
             {
@@ -57661,34 +57887,6 @@
       },
       "offset": 0,
       "pluralType": "cardinal"
-    }
-  ],
-  "web.player.upNext.finishedSeries": [
-    {
-      "type": 0,
-      "value": "أنهيت "
-    },
-    {
-      "type": 1,
-      "value": "series"
-    }
-  ],
-  "web.player.upNext.headingShuffle": [
-    {
-      "type": 0,
-      "value": "التالي عشوائيًا"
-    }
-  ],
-  "web.player.upNext.noMoreEpisodes": [
-    {
-      "type": 0,
-      "value": "لا توجد حلقات أخرى متاحة. اختر شيئًا آخر من «قيد المشاهدة» أدناه."
-    }
-  ],
-  "web.player.upNext.playingNext": [
-    {
-      "type": 0,
-      "value": "التالي"
     }
   ],
   "web.player.volume.mute": [

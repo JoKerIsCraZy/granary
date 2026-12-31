@@ -68,7 +68,7 @@ windows and messages (`CursorShieldTests`); the page hands on what happens on th
 
 The panel shows the last presented picture unscaled, from its top-left corner, and mpv resizes its
 buffers a little after the panel on its own thread. After a jump in size (the player minimized to its
-bar or brought back, full screen, the Playing Next corner), `MpvVideoHost` therefore hides the picture
+bar or brought back, full screen, its place on the Playing Next screen), `MpvVideoHost` therefore hides the picture
 in the layout pass that gives the panel its new size, and passes the new size to mpv only once the desktop
 compositor has drawn that frame (`DwmFlush`, twice): the hidden panel and mpv's pictures reach the compositor
 separately, and a heavy frame could otherwise arrive after mpv's first picture at the new size. It shows the picture again once mpv has presented
