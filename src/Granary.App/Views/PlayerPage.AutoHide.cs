@@ -65,7 +65,7 @@ public sealed partial class PlayerPage
         SizeChanged += (_, _) =>
         {
             LiftSubtitles();
-            SizeNextUpStill();
+            ArrangeNextUp();
             KeepShield();
         };
         _hideTimer = DispatcherQueue.CreateTimer();

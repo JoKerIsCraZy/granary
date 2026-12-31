@@ -22647,6 +22647,32 @@
       "value": "episode"
     }
   ],
+  "web.player.episode.codeWithTitle": [
+    {
+      "type": 0,
+      "value": "S"
+    },
+    {
+      "type": 1,
+      "value": "season"
+    },
+    {
+      "type": 0,
+      "value": ":F"
+    },
+    {
+      "type": 1,
+      "value": "episode"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
   "web.player.error.authenticationRequired.message": [
     {
       "type": 0,
@@ -22963,6 +22989,12 @@
     {
       "type": 0,
       "value": "Player minimieren"
+    }
+  ],
+  "web.player.postRoll.stillPlaying": [
+    {
+      "type": 0,
+      "value": "Läuft noch · Klicken zum Zurückkehren"
     }
   ],
   "web.player.quality.auto": [
@@ -23407,6 +23439,12 @@
       "value": "Fehler beim Speichern der Audioeinstellung"
     }
   ],
+  "web.player.upNext.autoplay": [
+    {
+      "type": 0,
+      "value": "Autoplay"
+    }
+  ],
   "web.player.upNext.autoplayOff": [
     {
       "type": 0,
@@ -23425,38 +23463,6 @@
       "value": "Schließen (Esc)"
     }
   ],
-  "web.player.upNext.countdownSeconds": [
-    {
-      "type": 6,
-      "value": "count",
-      "options": {
-        "one": {
-          "value": [
-            {
-              "type": 7
-            },
-            {
-              "type": 0,
-              "value": " Sek."
-            }
-          ]
-        },
-        "other": {
-          "value": [
-            {
-              "type": 7
-            },
-            {
-              "type": 0,
-              "value": " Sek."
-            }
-          ]
-        }
-      },
-      "offset": 0,
-      "pluralType": "cardinal"
-    }
-  ],
   "web.player.upNext.finishedSeries": [
     {
       "type": 0,
@@ -23471,10 +23477,64 @@
       "value": " beendet"
     }
   ],
+  "web.player.upNext.heading": [
+    {
+      "type": 0,
+      "value": "Als Nächstes"
+    }
+  ],
   "web.player.upNext.headingShuffle": [
     {
       "type": 0,
       "value": "Als Nächstes per Zufall"
+    }
+  ],
+  "web.player.upNext.minutesLeft": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "noch "
+            },
+            {
+              "type": 1,
+              "value": "minutes"
+            },
+            {
+              "type": 0,
+              "value": " Min."
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "noch "
+            },
+            {
+              "type": 1,
+              "value": "minutes"
+            },
+            {
+              "type": 0,
+              "value": " Min."
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.player.upNext.noImage": [
+    {
+      "type": 0,
+      "value": "Kein Bild"
     }
   ],
   "web.player.upNext.noMoreEpisodes": [
@@ -23483,10 +23543,68 @@
       "value": "Es sind keine weiteren Folgen verfügbar. Wähle unten etwas anderes aus „Laufend“."
     }
   ],
-  "web.player.upNext.playingNext": [
+  "web.player.upNext.noPreview": [
     {
       "type": 0,
-      "value": "Als Nächstes"
+      "value": "Keine Vorschau"
+    }
+  ],
+  "web.player.upNext.onDeckScrollBack": [
+    {
+      "type": 0,
+      "value": "„Laufend“ zurückscrollen"
+    }
+  ],
+  "web.player.upNext.onDeckScrollForward": [
+    {
+      "type": 0,
+      "value": "„Laufend“ vorscrollen"
+    }
+  ],
+  "web.player.upNext.startsAfterCredits": [
+    {
+      "type": 0,
+      "value": "Startet automatisch nach dem Abspann"
+    }
+  ],
+  "web.player.upNext.startsIn": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Startet in "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " Sek."
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Startet in "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " Sek."
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
     }
   ],
   "web.player.volume.mute": [

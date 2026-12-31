@@ -39,6 +39,9 @@ release's section is what its update says it changes (docs/release.md).
   Intro, recap, credits and preview have Silo's new colours.
 - **The player's menus** are wider and easier to read. Playback speed is a row of buttons, and subtitle and audio delay sit
   on one line. The mouse wheel over the volume changes it.
+- **Playing Next** looks like Silo's new screen. In a wide window the episode that ends keeps playing large on the left, and
+  the next one stands beside it with its still, its description and an Auto-play switch. It says whether the next episode
+  starts on its own, and On Deck shows each title's episode and the time left.
 - **Playing Next** opens when Show Next Up says: 10 seconds to 2 minutes before an episode's end, or only at the end. The
   small Up Next card at the credits is gone, as on Silo's web app. So is the setting "start next at preview", which no Silo
   app follows any more.
