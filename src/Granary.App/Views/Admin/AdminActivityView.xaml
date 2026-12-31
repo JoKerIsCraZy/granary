@@ -643,17 +643,13 @@
                                         </StackPanel>
                                     </StackPanel>
                                 </Grid>
-                                <Grid ColumnSpacing="14">
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="140" />
-                                        <ColumnDefinition Width="Auto" />
-                                    </Grid.ColumnDefinitions>
+                                <controls:WrapPanel HorizontalSpacing="14">
                                     <!--
                                         The web's BitrateCell, beside the stream's lines as its column is: the rate the viewer gets, what it is
                                         measured against, and a bar of the delivered share of the source, in amber while a transcode encodes to
                                         a limit, green otherwise.
                                     -->
-                                    <StackPanel VerticalAlignment="Center">
+                                    <StackPanel Width="140" VerticalAlignment="Center">
                                         <TextBlock Text="{x:Bind Bitrate, Mode=OneWay}" Visibility="{x:Bind HasBitrate, Mode=OneWay}" FontSize="12"
                                                    Foreground="{StaticResource SiloForegroundBrush}" TextTrimming="CharacterEllipsis" />
                                         <TextBlock Text="{x:Bind BitrateReference, Mode=OneWay}" Visibility="{x:Bind HasBitrateReference, Mode=OneWay}" FontSize="11"
@@ -664,7 +660,7 @@
                                                     Background="{x:Bind local:AdminActivityView.BitrateBarBrush(IsBitrateLimited), Mode=OneWay}" />
                                         </Border>
                                     </StackPanel>
-                                    <StackPanel Grid.Column="1" Spacing="6" HorizontalAlignment="Right" MinWidth="200">
+                                    <StackPanel Spacing="6" HorizontalAlignment="Right" MinWidth="200">
                                         <!-- As the web's row: Terminate beside the menu (Granary asks first), the rest in the menu. -->
                                         <StackPanel Orientation="Horizontal" Spacing="6" HorizontalAlignment="Right">
                                             <Button Style="{StaticResource ActivityTerminateStyle}" IsEnabled="{x:Bind IsIdle, Mode=OneWay}" Click="OnTerminateClick" Tag="{x:Bind}">
@@ -704,7 +700,7 @@
                                         <ProgressBar Value="{x:Bind local:AdminActivityView.Percent(Progress), Mode=OneWay}" Maximum="100" Width="200" HorizontalAlignment="Right"
                                                      AutomationProperties.Name="{x:Bind t:AppText.Get('web.player.bar.positionLabel')}" />
                                     </StackPanel>
-                                </Grid>
+                                </controls:WrapPanel>
                             </controls:SettingsRowPanel>
                             <Expander Header="{x:Bind t:AppText.Get('web.admin.activity.row.details')}" IsExpanded="{x:Bind IsExpanded, Mode=TwoWay}"
                                       HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">

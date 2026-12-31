@@ -322,7 +322,8 @@ public sealed partial class AdminInsightsView
             var metrics = new StackPanel { Spacing = 16 };
             var sections = new StackPanel { Spacing = 16 };
             Draw(metrics, sections, result);
-            var content = new StackPanel { Spacing = 16 };
+            // The scroll bar's gutter, as in the other admin dialogs.
+            var content = new StackPanel { Spacing = 16, Padding = new Thickness(0, 0, AdminDialogs.Gutter, 0) };
             if (link is not null && result.Scope is { } scope)
             {
                 AddDetailActions(content, link, scope, result.Title ?? title);

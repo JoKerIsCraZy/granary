@@ -36,12 +36,7 @@ public sealed partial class AdminInsightsView
         {
             rows.Children.Add(Line([.. row.Stacked!.Select(cell => StackedCell(cell!, HorizontalAlignment.Left))]));
         }
-        DownloadsTable.Children.Add(new ScrollViewer
-        {
-            Content = rows, HorizontalScrollMode = ScrollMode.Enabled, HorizontalScrollBarVisibility = ScrollBarVisibility.Auto,
-            VerticalScrollMode = ScrollMode.Disabled, VerticalScrollBarVisibility = ScrollBarVisibility.Disabled,
-            HorizontalContentAlignment = HorizontalAlignment.Stretch, IsTabStop = false,
-        });
+        DownloadsTable.Children.Add(Sideways(rows));
 
         static Grid Line(FrameworkElement[] cells)
         {

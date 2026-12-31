@@ -2372,7 +2372,7 @@ commands on Activity, decide requests, handle issues and manage accounts, invita
   row's Edit and Delete where the viewer may (`AdminAccountRules`, the web's `lib/accountOwner.ts`: never the Owner's or
   one's own Delete). Each heading but Group sorts, and again turns its order round; dates start newest first, the never
   seen last. The table is never narrower than 960 px: a narrow window scrolls it sideways (`SidewaysTable`), as the web's
-  `components/ui/table.tsx` does, and so do Invitations (1000 px), Invite Codes (840) and Diagnostics (1000). Below, 25, 50 or 100 rows a page: "Showing 1-25 of 140", the page size, Previous and Next. "No users match
+  `components/ui/table.tsx` does, and so do Invitations (1000 px), Invite Codes (840), Diagnostics (1000) and the tables of Insights. Below, 25, 50 or 100 rows a page: "Showing 1-25 of 140", the page size, Previous and Next. "No users match
   your search or filter." when nothing is left. Not taken: the web's View as and an account's playback history.
   - **The admin dialogs** are dressed as the web's `DialogContent` (`AdminDialogs`): 24 px padding, 12 px corners, a
     hairline, the page's #141417, 512 px wide (672 for Add User). The title (18 px semibold), its line (14 px muted) and

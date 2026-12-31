@@ -127,7 +127,7 @@ public sealed partial class AdminLibrariesView
         }
         string prompt = query.Area == "unmatched-items" ? T(query.Ignored ? "unmatched.searchIgnored" : "unmatched.searchAwaiting")
             : HealthText(query.Area, "filterPlaceholder");
-        var search = new TextBox { PlaceholderText = prompt, Width = AdminSearchBox.WidthFor(prompt), Text = query.Search ?? "" };
+        var search = new TextBox { PlaceholderText = prompt, Text = query.Search ?? "" };
         AutomationProperties.SetName(search, prompt);
         _healthSearch = search;
         search.TextChanged += (sender, _) =>
@@ -140,7 +140,7 @@ public sealed partial class AdminLibrariesView
             _delay.Stop();
             _delay.Start();
         };
-        fields.Children.Add(search);
+        fields.Children.Add(new AdminSearchBox(search));
         HealthControls.Children.Add(fields);
     }
 

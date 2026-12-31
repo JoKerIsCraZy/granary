@@ -11,6 +11,7 @@ namespace Granary.Tests.Admin;
 public sealed class AdminTableTests
 {
     private const int WideTable = 5;
+    private const string SidewaysBar = "HorizontalScrollBarVisibility";
 
     [Fact]
     public void AWideAdminTable_ScrollsSideways()
@@ -36,10 +37,10 @@ public sealed class AdminTableTests
     }
 
     [Fact]
-    public void ATableWithoutAScroller_IsFound()
+    public void ATableInAScrollerThatOnlyGoesDown_IsFound()
     {
         var page = XDocument.Parse("""
-            <StackPanel xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+            <ScrollViewer xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
               <ItemsControl>
                 <ItemsControl.ItemTemplate>
                   <DataTemplate>
@@ -55,7 +56,7 @@ public sealed class AdminTableTests
                   </DataTemplate>
                 </ItemsControl.ItemTemplate>
               </ItemsControl>
-            </StackPanel>
+            </ScrollViewer>
             """, LoadOptions.SetLineInfo);
 
         var table = Assert.Single(TablesOf(page, "page"));
@@ -86,10 +87,19 @@ public sealed class AdminTableTests
         [.. grid.Elements().Where(element => element.Name.LocalName == "Grid.ColumnDefinitions").Elements()
             .Select(column => column.Attribute("Width")?.Value ?? "*")];
 
-    // Either Granary's own (SidewaysTable) or a ScrollViewer around the table alone; the page's scroller is another file's.
-    private static bool IsSidewaysScroller(XElement element) =>
-        (element.Name.LocalName == "ScrollView" && element.Attributes().Any(a => a.Name.LocalName == "SidewaysTable.LeastWidth"))
-        || element.Name.LocalName == "ScrollViewer";
+    // Either Granary's own (SidewaysTable) or a ScrollViewer whose sideways bar is on, set on it or by its style on the page.
+    private static bool IsSidewaysScroller(XElement element) => element.Name.LocalName switch
+    {
+        "ScrollView" => element.Attributes().Any(attribute => attribute.Name.LocalName == "SidewaysTable.LeastWidth"),
+        "ScrollViewer" => (element.Attribute(SidewaysBar)?.Value ?? StyledBar(element)) is "Auto" or "Visible",
+        _ => false,
+    };
+
+    private static string? StyledBar(XElement scroller) =>
+        scroller.Document!.Descendants()
+            .Where(style => style.Name.LocalName == "Style" && style.Attributes().Any(key =>
+                key.Name.LocalName == "Key" && scroller.Attribute("Style")?.Value == $"{{StaticResource {key.Value}}}"))
+            .Elements().FirstOrDefault(setter => setter.Attribute("Property")?.Value == SidewaysBar)?.Attribute("Value")?.Value;
 
     private sealed record Table(string Place, XElement Rows, List<string> Columns);
 }

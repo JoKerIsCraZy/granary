@@ -244,7 +244,14 @@ public sealed partial class AdminInsightsView
         return button;
     }
 
-    private ScrollViewer Table(string[] headers, InsightSection section)
+    private static ScrollView Sideways(StackPanel table)
+    {
+        var scroller = new ScrollView { Content = table };
+        SidewaysTable.SetLeastWidth(scroller, table.MinWidth);
+        return scroller;
+    }
+
+    private ScrollView Table(string[] headers, InsightSection section)
     {
         double minimum = section.Matrix ? 86 : headers.Length <= 4 ? 88 : 102;
         var stack = new StackPanel { MinWidth = 160 + Math.Max(0, headers.Length - 1) * minimum + (section.People ? 88 : 0) };
@@ -312,11 +319,6 @@ public sealed partial class AdminInsightsView
                 stack.Children.Add(children);
             }
         }
-        return new ScrollViewer
-        {
-            Content = stack, HorizontalScrollMode = ScrollMode.Enabled, HorizontalScrollBarVisibility = ScrollBarVisibility.Auto,
-            VerticalScrollMode = ScrollMode.Disabled, VerticalScrollBarVisibility = ScrollBarVisibility.Disabled,
-            HorizontalContentAlignment = HorizontalAlignment.Stretch, IsTabStop = false,
-        };
+        return Sideways(stack);
     }
 }

@@ -31,7 +31,7 @@
             -->
             <controls:PageHeader Margin="0,0,0,8" Title="{x:Bind t:AppText.Get('web.admin.users.list.title')}" Subtitle="{x:Bind t:AppText.Get('web.admin.users.list.subtitle')}">
                 <controls:PageHeader.Actions>
-                    <StackPanel Orientation="Horizontal" Spacing="8">
+                    <controls:WrapPanel HorizontalSpacing="8" VerticalSpacing="8">
                         <HyperlinkButton Padding="0" VerticalAlignment="Center" Click="OnSignupsClick" Visibility="{x:Bind ViewModel.SignupsKnown, Mode=OneWay}"
                                          AutomationProperties.Name="{x:Bind SignupsText(ViewModel.SignupsOn), Mode=OneWay}">
                             <Grid>
@@ -67,7 +67,7 @@
                                 <TextBlock Text="{x:Bind t:AppText.Get('web.admin.users.list.addUser')}" />
                             </StackPanel>
                         </Button>
-                    </StackPanel>
+                    </controls:WrapPanel>
                 </controls:PageHeader.Actions>
             </controls:PageHeader>
 

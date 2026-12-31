@@ -135,7 +135,9 @@ release's section is what its update says it changes (docs/release.md).
 - **Home's featured banner:** the slide counter no longer covers **More Info** in a narrow window.
 - **Admin pages** can be read in a narrow window. The tables of Users, Invitations, Invite Codes and Diagnostics scroll
   sideways instead of cutting their headings, a stream in Activity shows its title and user again, and the search
-  boxes of Libraries and Downloads show their whole hint.
+  boxes of Libraries and Downloads are as wide as their hint where the window has the room.
+- **Admin → Insights:** the columns of a table stand under their headings. Each row had widths of its own, most visibly
+  in the playback history.
 - **Admin → Libraries:** a dialog's X is as large as in the other dialogs.
 - **Star ratings** are right again on a Silo server since mid-November 2026, whose ratings go from 1 to 10. Five stars
   were saved as two and a half, and a rating of three stars or more showed as none. If you rated titles in Granary
