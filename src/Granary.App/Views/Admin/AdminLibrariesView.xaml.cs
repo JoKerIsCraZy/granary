@@ -27,6 +27,8 @@ public sealed partial class AdminLibrariesView : UserControl
     private ContentDialog? _dialog;
     private bool _active;
     private bool _drawing;
+    private bool _pollingJobs;
+    private readonly Dictionary<(string Id, string Action), Control> _actions = [];
     private bool _wide;
     private string _tab = "libraries";
 
@@ -84,6 +86,7 @@ public sealed partial class AdminLibrariesView : UserControl
         ScanAll.IsEnabled = false;
         _drag = null;
         _paths.Clear();
+        _actions.Clear();
         _healthSearch = null;
         _searchPending = false;
         _activityFilter = null;
@@ -109,7 +112,7 @@ public sealed partial class AdminLibrariesView : UserControl
                 filter.IsEnabled = ViewModel.Ready;
             }
         }
-        if (args.PropertyName == nameof(ViewModel.Ready) && ViewModel.Ready && _dialog is null)
+        if (args.PropertyName == nameof(ViewModel.Ready) && ViewModel.Ready && _dialog is null && !_pollingJobs)
         {
             Draw();
             if (_searchPending && !_delay.IsRunning)
@@ -163,7 +166,21 @@ public sealed partial class AdminLibrariesView : UserControl
         else if (now - _lastRead >= TimeSpan.FromSeconds(ViewModel.Jobs.Any(AdminLibrariesViewModel.Running) ? 5 : 60))
         {
             _lastRead = now;
-            await ViewModel.PollJobsAsync();
+            var previous = ViewModel.Jobs;
+            bool more = ViewModel.MoreJobs;
+            _pollingJobs = true;
+            try
+            {
+                await ViewModel.PollJobsAsync();
+            }
+            finally
+            {
+                _pollingJobs = false;
+            }
+            if (more != ViewModel.MoreJobs || !previous.SequenceEqual(ViewModel.Jobs))
+            {
+                Draw();
+            }
         }
     }
 
@@ -295,6 +312,12 @@ public sealed partial class AdminLibrariesView : UserControl
 
     private async void OnCreate(object sender, RoutedEventArgs args) => await EditAsync(null, "general");
 
+    private Button Remember(Button control, ManagedLibrary library, string command)
+    {
+        _actions[(library.Id, command)] = control;
+        return control;
+    }
+
     private void Draw()
     {
         if (!_active || !ViewModel.Ready || _drawing || _dialog is not null)
@@ -304,6 +327,10 @@ public sealed partial class AdminLibrariesView : UserControl
         _drawing = true;
         try
         {
+            var focused = XamlRoot is { } root ? Microsoft.UI.Xaml.Input.FocusManager.GetFocusedElement(root) as Control : null;
+            var key = _actions.FirstOrDefault(pair => ReferenceEquals(pair.Value, focused)).Key;
+            var focusState = focused?.FocusState ?? FocusState.Unfocused;
+            _actions.Clear();
             Rows.Children.Clear();
             UpdateTabs();
             HealthControls.Visibility = Visible(_tab == "health");
@@ -316,6 +343,27 @@ public sealed partial class AdminLibrariesView : UserControl
                 case "libraries": DrawLibraries(); break;
                 case "activity": DrawActivity(); break;
                 case "health": DrawHealth(); break;
+            }
+            if (key.Id is not null && focusState != FocusState.Unfocused && _actions.TryGetValue(key, out var target))
+            {
+                if (!target.IsEnabled)
+                {
+                    target = _actions[(key.Id, "edit")];
+                }
+                if (!target.Focus(focusState))
+                {
+                    var fallback = Microsoft.UI.Xaml.Input.FocusManager.GetFocusedElement(XamlRoot);
+                    target.Loaded += Restore;
+                    void Restore(object sender, RoutedEventArgs args)
+                    {
+                        target.Loaded -= Restore;
+                        if (_active && _dialog is null && target.XamlRoot is { } current &&
+                            ReferenceEquals(Microsoft.UI.Xaml.Input.FocusManager.GetFocusedElement(current), fallback))
+                        {
+                            target.Focus(focusState);
+                        }
+                    }
+                }
             }
         }
         finally

@@ -39,6 +39,9 @@ public sealed class AdminLibrariesApi(SiloHttp http)
     internal Task<LibraryPageResult<LibraryJob>> JobsAsync(AdminActor a, string? cursor, CancellationToken ct) =>
         Read(a, "api/v2/admin/jobs" + new QueryBuilder().Add("kind", "library_refresh").Add("limit", 50).Add("cursor", cursor), Json.Jobs, ct);
 
+    internal Task<LibraryJob> JobAsync(AdminActor a, string id, CancellationToken ct) =>
+        Read(a, "api/v2/admin/jobs/" + Esc(id), Json.LibraryJob, ct);
+
     internal Task<LibraryScanResponse> ScanAsync(AdminActor a, string id, bool cancel, CancellationToken ct) =>
         Send(a, HttpMethod.Post, cancel ? "api/v2/scan/cancel" : "api/v2/scan", Json.LibraryScanResponse, ct,
             JsonContent.Create(new LibraryScanRequest(id), Json.LibraryScanRequest));

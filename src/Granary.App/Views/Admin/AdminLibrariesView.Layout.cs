@@ -223,6 +223,10 @@ public sealed partial class AdminLibrariesView
         {
             _dialog = null;
             Draw();
+            if (_searchPending && !_delay.IsRunning && _active && _tab == "health")
+            {
+                _delay.Start();
+            }
         }
 
         Task Dismiss()

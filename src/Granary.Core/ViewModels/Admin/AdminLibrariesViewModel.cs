@@ -16,6 +16,8 @@ public sealed partial class AdminLibrariesViewModel(ISessionManager session, IUi
 {
     private readonly HashSet<string> _jobCursors = new(StringComparer.Ordinal);
     private string? _nextJob;
+    private bool _loadedHistory;
+    public bool DirectoryLoaded { get; private set; }
     private IReadOnlyList<LibraryMonitor> _monitors = [];
     private IReadOnlyList<LibraryPreviews> _previews = [];
 
@@ -73,6 +75,8 @@ public sealed partial class AdminLibrariesViewModel(ISessionManager session, IUi
     protected override void Clear()
     {
         Libraries = [];
+        DirectoryLoaded = false;
+        _loadedHistory = false;
         Jobs = [];
         _nextJob = null;
         _jobCursors.Clear();
@@ -115,6 +119,7 @@ public sealed partial class AdminLibrariesViewModel(ISessionManager session, IUi
             throw new JsonException();
         }
         Libraries = result.Items.OrderBy(l => l.SortOrder).ToArray();
+        DirectoryLoaded = true;
         DirectoryStale = false;
         Mount = null;
     }
@@ -185,6 +190,7 @@ public sealed partial class AdminLibrariesViewModel(ISessionManager session, IUi
             _jobCursors.Clear();
         }
         _nextJob = Cursor(page.Page, _jobCursors);
+        _loadedHistory = !first;
         Jobs = (first ? page.Items : Jobs.Concat(page.Items)).DistinctBy(job => job.Id).ToArray();
         JobsAvailable = true;
     }
@@ -198,23 +204,70 @@ public sealed partial class AdminLibrariesViewModel(ISessionManager session, IUi
         }
     }) : Task.CompletedTask;
 
-    public Task PollJobsAsync() => ExecuteAsync(async (a, token) =>
+    // The first page changes as jobs arrive. Keep the continuation for already opened pages and
+    // fetch only retained active jobs by ID: a completed job must stop blocking a new refresh.
+    public Task PollJobsAsync() => !JobsAvailable && Jobs.Count == 0 ? Task.CompletedTask : ExecuteAsync(async (a, token) =>
     {
-        var result = await api.JobsAsync(a, null, token);
+        var first = await OptionalAsync(api.JobsAsync(a, null, token), token);
+        if (!Live(token) || first?.Items is null || first.Items.Any(j => j is null || !Valid(j.Id) || j.Kind != "library_refresh"))
+        {
+            return;
+        }
+        var known = Jobs.ToDictionary(job => job.Id, StringComparer.Ordinal);
+        var current = new List<LibraryJob>();
+        foreach (var job in first.Items.DistinctBy(job => job.Id))
+        {
+            current.Add(known.Remove(job.Id, out var previous) ? WithOwner(job, previous) : job);
+        }
+        foreach (var retained in known.Values)
+        {
+            if (!Running(retained))
+            {
+                if (_loadedHistory)
+                {
+                    current.Add(retained);
+                }
+                continue;
+            }
+            LibraryJob fresh;
+            try
+            {
+                fresh = await api.JobAsync(a, retained.Id, token);
+            }
+            catch (SiloApiException ex) when (ex.Status == 404 && Live(token))
+            {
+                // Silo pruned this job. Don't keep an invisible operation running forever.
+                continue;
+            }
+            catch (Exception ex) when (Expected(ex) && Live(token))
+            {
+                current.Add(retained);
+                continue;
+            }
+            if (!Live(token))
+            {
+                return;
+            }
+            current.Add(fresh is { Kind: "library_refresh" } && fresh.Id == retained.Id ? WithOwner(fresh, retained) : retained);
+        }
         if (!Live(token))
         {
             return;
         }
-        // A background refresh must not throw away older pages the administrator already opened.
-        if (_jobCursors.Count <= 1 && Jobs.Count <= 50)
+        if (!_loadedHistory)
         {
-            SetJobs(result, true);
+            _jobCursors.Clear();
+            _nextJob = Cursor(first.Page, _jobCursors);
         }
-        else if (result.Items is not null && result.Items.All(j => j is not null && Valid(j.Id) && j.Kind == "library_refresh"))
-        {
-            Jobs = result.Items.Concat(Jobs).DistinctBy(j => j.Id).ToArray();
-        }
+        Jobs = current;
+        JobsAvailable = true;
     });
+
+    private static LibraryJob WithOwner(LibraryJob job, LibraryJob previous) => job with
+    {
+        LibraryId = job.Owner ?? previous.Owner,
+        LibraryName = job.LibraryName ?? previous.LibraryName,
+    };
 
     public Task MoveAsync(ManagedLibrary row, int index)
     {

@@ -113,6 +113,77 @@ public sealed class AdminLibrariesTests
     }
 
     [Fact]
+    public async Task FirstReadyNotificationDoesNotClaimThatAnUnreadDirectoryIsEmpty()
+    {
+        var vm = new AdminLibrariesViewModel(_session, new ImmediateDispatcher(), new AdminLibrariesApi(_server.Http));
+        var emptyStates = new List<bool>();
+        vm.PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName == nameof(vm.Ready) && vm.Ready)
+            {
+                emptyStates.Add(vm.DirectoryLoaded && vm.Libraries.Count == 0);
+            }
+        };
+        await vm.ActivateAsync();
+        Assert.True(vm.DirectoryLoaded);
+        Assert.DoesNotContain(true, emptyStates);
+        vm.Deactivate();
+        Assert.False(vm.DirectoryLoaded);
+    }
+
+    [Fact]
+    public async Task PollingDoesNotTurnAnUnsupportedJobListIntoAnError()
+    {
+        _server.Map(Jobs, _ => BrowseFakeSilo.Problem(404, "not_found"));
+        var vm = await OpenAsync();
+        await vm.PollJobsAsync();
+        Assert.False(vm.JobsAvailable);
+        Assert.False(vm.IsError);
+        Assert.True(vm.Ready);
+        Assert.Single(_server.To(Jobs));
+        Assert.Equal(2, vm.Libraries.Count);
+    }
+
+    [Fact]
+    public async Task PollingReconcilesOlderActiveJobsWithoutDroppingHistory()
+    {
+        const string recent = """
+            {"items":[{"id":"recent","kind":"library_refresh","state":"succeeded","terminal":true}],
+            "page":{"has_more":true,"next_cursor":"c1"}}
+            """;
+        _server.Map(Jobs, recent);
+        var vm = await OpenAsync();
+        _server.Map(Jobs, $$$"""
+            {"items":[{{{Refresh}}},{"id":"old","kind":"library_refresh","state":"succeeded","terminal":true}],
+            "page":{"has_more":true,"next_cursor":"c2"}}
+            """);
+        await vm.MoreJobsAsync();
+        Assert.NotNull(vm.ActiveJob("1"));
+        _server.Map(Jobs, recent);
+        _server.Map(Jobs + "/a+7", """{"id":"a+7","kind":"library_refresh","state":"succeeded","terminal":true}""");
+        await vm.PollJobsAsync();
+        Assert.False(vm.IsError);
+        Assert.Null(vm.ActiveJob("1"));
+        Assert.Equal(["recent", "a+7", "old"], vm.Jobs.Select(job => job.Id));
+        Assert.Equal("1", vm.Jobs[1].Owner);
+        Assert.True(vm.MoreJobs);
+        _server.Map(Jobs, Empty);
+        await vm.MoreJobsAsync();
+        Assert.Equal("c2", _server.To(Jobs).Last().Query("cursor"));
+        Assert.False(vm.MoreJobs);
+    }
+
+    [Fact]
+    public async Task PollingRechecksPermissionsWhenAJobEndpointIsWithdrawn()
+    {
+        var vm = await OpenAsync();
+        _server.Map(Jobs, _ => BrowseFakeSilo.Problem(403, "forbidden"));
+        await vm.PollJobsAsync();
+        Assert.False(vm.Active);
+        Assert.Empty(vm.Libraries);
+    }
+
+    [Fact]
     public async Task ScanStartStopAndScanAllHaveDistinctRoutesAndDoNotReplay()
     {
         _server.Map(Scan, r =>

@@ -1540,8 +1540,8 @@ routes under `/api/v2`. All are bound to the original server, administrator and 
   `capabilities/watch-companion` and `admin/ai/providers` govern the optional controls. A translation starts only
   on an explicit action at `admin/libraries/{id}/metadata-translation`. Its jobs can be listed and cancelled.
 - `POST scan` and `scan/cancel` take a library ID. Scan All invokes `admin/tasks/scan_libraries/run`.
-  `POST libraries/{id}/refresh-metadata` uses quick or full mode. Read `admin/jobs?kind=library_refresh` for progress,
-  then `POST library-jobs/{job_id}/cancel` to stop a cancellable job. Mount checks and guarded cleanup have distinct
+  `POST libraries/{id}/refresh-metadata` uses quick or full mode. Read `admin/jobs?kind=library_refresh` for progress
+  and `admin/jobs/{id}` for older ongoing jobs off the first page. Use `POST library-jobs/{job_id}/cancel` to stop a cancellable job. Mount checks and guarded cleanup have distinct
   `check-mount` and `confirm-empty-root-cleanup` actions on the library.
 - Catalog Health reads `unmatched-items`, `unlinked-episode-files`, `metadata-match-queue`, `roots`, `skipped-roots`
   and `stale-ids` under `libraries/`. It uses first-page totals, opaque cursors and library-scoped queue details and

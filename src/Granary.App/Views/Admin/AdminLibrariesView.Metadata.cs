@@ -41,6 +41,7 @@ public sealed partial class AdminLibrariesView
     {
         var draft = form.Draft;
         var body = form.Content.Children;
+        Action? updateOrder = null;
         var choices = Languages.Append(draft.MetadataLanguage).Where(code => code.Length == 2).Distinct()
             .Select(code => (code, LanguageName(code)));
         var language = Choices(choices, draft.MetadataLanguage, Editor("metadata.language"));
@@ -64,7 +65,7 @@ public sealed partial class AdminLibrariesView
             }
             if (draft.HasEpisodes && ViewModel.Support?.EpisodeOrdering != false)
             {
-                EpisodeOrder(form, library);
+                updateOrder = EpisodeOrder(form, library);
             }
         }
         if (draft.HasMovies && ViewModel.Support?.BoxSets != false)
@@ -112,11 +113,11 @@ public sealed partial class AdminLibrariesView
         }
         foreach (var level in levels)
         {
-            body.Add(ProviderGroup(draft, level));
+            body.Add(ProviderGroup(draft, level, level == "episode" ? updateOrder : null));
         }
     }
 
-    private FrameworkElement ProviderGroup(LibraryDraft draft, string level)
+    private FrameworkElement ProviderGroup(LibraryDraft draft, string level, Action? updateOrder)
     {
         var entries = new StackPanel { Spacing = 4 };
         string key = level == "podcast_episode" ? "podcastEpisode" : level;
@@ -140,6 +141,7 @@ public sealed partial class AdminLibrariesView
                     if (index < current.Count)
                     {
                         draft.SetProvider(level, current[index], toggle.IsChecked == true);
+                        updateOrder?.Invoke();
                     }
                 };
                 Button Move(int step) => Named(Action(step == -1 ? "↑" : "↓", () =>
@@ -148,6 +150,7 @@ public sealed partial class AdminLibrariesView
                     if (index < current.Count)
                     {
                         draft.MoveProvider(level, current[index], step);
+                        updateOrder?.Invoke();
                     }
                     Render();
                     return Task.CompletedTask;
@@ -158,12 +161,11 @@ public sealed partial class AdminLibrariesView
         }
     }
 
-    private static void EpisodeOrder(EditorForm form, ManagedLibrary library)
+    private static Action EpisodeOrder(EditorForm form, ManagedLibrary library)
     {
         var draft = form.Draft;
-        var providers = draft.Remotes("episode");
         string current = draft.EpisodeOrderProvider is "tvdb" or "tmdb" ? draft.EpisodeOrderProvider :
-            providers.FirstOrDefault(p => p.Enabled && p.ProviderSlug is "tvdb" or "tmdb")?.ProviderSlug ?? "tvdb";
+            draft.Remotes("episode").FirstOrDefault(p => p.Enabled && p.ProviderSlug is "tvdb" or "tmdb")?.ProviderSlug ?? "tvdb";
         var select = Choices([("tvdb", "TVDB"), ("tmdb", "TMDB")], current, Editor("metadata.episodeOrder"));
         var description = Label("", 12, true);
         var changed = Label(Editor("metadata.episodeOrderChange"), 12);
@@ -181,8 +183,11 @@ public sealed partial class AdminLibrariesView
         form.Content.Children.Add(Card(Stack(Lines(Editor("metadata.episodeOrder"), Editor("metadata.episodeOrderHelp")),
             select, description, Label(Editor("metadata.episodeOrderOverride"), 12, true), changed), 12));
 
+        return Update;
+
         void Update()
         {
+            var providers = draft.Remotes("episode");
             var other = current == "tvdb" ? "tmdb" : "tvdb";
             bool available = providers.Count == 0 || providers.Any(p => p.Enabled && p.ProviderSlug == other);
             description.Text = Editor(available ? "metadata.episodeOrderFallback" : "metadata.episodeOrderNoFallback",

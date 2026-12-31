@@ -19,7 +19,7 @@ public sealed partial class AdminLibrariesView
     {
         if (ViewModel.Libraries.Count == 0)
         {
-            if (!ViewModel.IsError)
+            if (ViewModel.DirectoryLoaded && !ViewModel.IsError)
             {
                 Rows.Children.Add(Card(Label(T("list.empty"), muted: true)));
             }
@@ -51,6 +51,7 @@ public sealed partial class AdminLibrariesView
     private FrameworkElement LibraryRow(ManagedLibrary row, int index)
     {
         var grip = Named(Action("⠿", () => Task.CompletedTask, style: "AdminGhostButtonStyle"), T("list.dragToReorder"));
+        Remember(grip, row, "move");
         grip.CanDrag = true;
         grip.Padding = new Thickness(3, 6, 3, 6);
         grip.DragStarting += (_, args) =>
@@ -81,6 +82,7 @@ public sealed partial class AdminLibrariesView
         var editPaths = Action(path, () => EditAsync(row, "folders"), style: "AdminGhostButtonStyle");
         editPaths.Padding = new Thickness(0);
         editPaths.Content = Label(path, 11, true);
+        Remember(editPaths, row, "folders");
         editPaths.HorizontalContentAlignment = HorizontalAlignment.Left;
         var name = Lines(row.Name);
         name.Children.Add(editPaths);
@@ -97,9 +99,10 @@ public sealed partial class AdminLibrariesView
         {
             scan.Foreground = Color(255, 99, 99);
         }
-        controls.Children.Add(scan);
-        controls.Children.Add(Named(Action(T("list.editAction"), () => EditAsync(row, "general")), T("list.edit", ("name", row.Name))));
-        controls.Children.Add(MoreMenu(row, job, index));
+        controls.Children.Add(Remember(scan, row, "scan"));
+        var edit = Named(Action(T("list.editAction"), () => EditAsync(row, "general")), T("list.edit", ("name", row.Name)));
+        controls.Children.Add(Remember(edit, row, "edit"));
+        controls.Children.Add(Remember(MoreMenu(row, job, index), row, "menu"));
         var body = new StackPanel { Spacing = 9 };
         if (_wide)
         {

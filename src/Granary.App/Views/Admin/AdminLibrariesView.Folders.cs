@@ -99,10 +99,15 @@ public sealed partial class AdminLibrariesView
                 AutomationProperties.SetName(text, Editor("section.folders") + " " + AdminText.Count(i + 1));
                 text.TextChanged += (_, _) =>
                 {
+                    if (!ReferenceEquals(paths, draft.Paths))
+                    {
+                        return;
+                    }
                     paths[index] = text.Text;
                     if (picker.Visibility == Visibility.Visible)
                     {
-                        Selection();
+                        chosen.ExceptWith(draft.CleanPaths);
+                        Listing();
                     }
                 };
                 var remove = Named(Action("×", () =>
