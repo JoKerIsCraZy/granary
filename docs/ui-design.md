@@ -2004,7 +2004,8 @@ entry is chosen, and a controller's bumpers, which go from the chosen entry, do 
   (`StickyInScroll`, `StickyPlace`), 24 px under the top, down to the group's end. In a narrow window it stands above the settings and scrolls
   with them. Badges the server
   cannot store (an older manifest) or whose rating it does not show (Rotten Tomatoes) are not offered; a server without
-  badge settings shows its own, and the page says so. Every change saves to the profile at once. Then Pages, Granary's
+  badge settings shows its own, and the page says so. Until the profile's own badges are read, and while they cannot be, the group is dimmed and takes no
+  mouse or keyboard, as a change would save the server's badges over them. Every change saves to the profile at once. Then Pages, Granary's
   own group since Silo's clients have no such settings (`TitlePreviewSettingsViewModel` on `BrowseHeroSetting`): "The top
   of Home, For You and Discover, for this profile on this PC.", with Title preview at the top ("Home, For You and
   Discover open with a large picture of the title you point at. Off, they start with the rows."), on by default, and
