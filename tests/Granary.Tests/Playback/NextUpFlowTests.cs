@@ -3,21 +3,19 @@ using Granary.Core.Playback;
 
 namespace Granary.Tests.Playback;
 
-/// <summary>The way to the next episode: the card at the credits, the screen before the end, the countdown at it.</summary>
+/// <summary>The way to the next episode: the screen before the end, the countdown at it.</summary>
 public sealed class NextUpFlowTests
 {
     private const double Length = 2100;
-    private const double CreditsStart = 2040;
 
     private static readonly NextEpisode Next = new("episode-1-4", 1, 4, "Schrei der Verlorenen");
 
     private readonly NextUpFlow _flow = new();
     private TimeSpan _now;
 
-    private NextUpFlow Episode(MarkerSettings? settings = null, bool gated = false, double? credits = CreditsStart)
+    private NextUpFlow Episode(MarkerSettings? settings = null, bool gated = false)
     {
         _flow.Start(isEpisode: true, settings ?? MarkerSettings.Default, gated);
-        _flow.TakeCredits(credits);
         _flow.TakeNext(Next, _now);
         return _flow;
     }
@@ -39,61 +37,86 @@ public sealed class NextUpFlowTests
     }
 
     [Fact]
-    public void TheCredits_BringTheCard_CountingThePlaybackLeft()
+    public void ThePromptSecondsBeforeTheEnd_TheScreenComes_WithoutACountdownYet()
     {
         Episode();
 
-        Play(2030, 2039.75);
-        Assert.Equal(NextUpView.None, _flow.View);
+        Play(2060, 2069.75);
+        Assert.False(_flow.IsShown);
 
-        Play(2039, 2045);
-        Assert.Equal(NextUpView.Card, _flow.View);
-        Assert.Equal(55, _flow.Seconds);
+        Play(2069.75, 2071);
+        Assert.True(_flow.IsShown);
+        Assert.Null(_flow.Seconds);
+    }
+
+    [Theory]
+    [InlineData(10, 2090)]
+    [InlineData(60, 2040)]
+    [InlineData(120, 1980)]
+    public void TheViewersTime_MovesThePoint(int seconds, double point)
+    {
+        Episode(MarkerSettings.Default with { NextUpPromptSeconds = seconds });
+
+        Play(point - 5, point - 0.25);
+        Assert.False(_flow.IsShown);
+
+        Play(point - 0.25, point);
+        Assert.True(_flow.IsShown);
     }
 
     [Fact]
-    public void WithoutCredits_TheCardComesThePromptSecondsBeforeTheEnd_AndNotAtAllForZero()
+    public void AtEnd_ShowsTheScreenOnlyThen()
     {
-        Episode(MarkerSettings.Default with { NextUpPromptSeconds = 60 }, credits: null);
-        Play(2035, 2041);
-        Assert.Equal(NextUpView.Card, _flow.View);
+        Episode(MarkerSettings.Default with { NextUpPromptSeconds = 0 });
+        Play(2035, 2099.75);
+        Assert.False(_flow.IsShown);
 
-        // The default 30 s fall on the screen's point: the screen comes straight away.
-        Episode(credits: null);
+        Assert.Equal(NextUpStep.None, _flow.End(_now));
+
+        Assert.True(_flow.IsShown);
+        Assert.True(_flow.IsCountingDown);
+    }
+
+    [Fact]
+    public void Off_LeavesAtTheEpisodesEnd_WithoutAScreen_WhateverAutoPlaySays()
+    {
+        Episode(MarkerSettings.Default with { NextUpEnabled = false });
+
+        Play(2035, 2099.75);
+        Assert.False(_flow.IsShown);
+
+        Assert.Equal(NextUpStep.Leave, _flow.End(_now));
+        Assert.False(_flow.IsShown);
+        Assert.False(_flow.IsCountingDown);
+        // The transport's Next still has its episode.
+        Assert.Equal(Next, _flow.Next);
+    }
+
+    [Fact]
+    public void Off_KeepsAShufflesScreen()
+    {
+        _flow.Start(isEpisode: true, MarkerSettings.Default with { NextUpEnabled = false }, gated: false, isShuffle: true);
+        _flow.TakeNext(Next, _now);
+
         Play(2065, 2071);
-        Assert.Equal(NextUpView.Screen, _flow.View);
-
-        Episode(MarkerSettings.Default with { NextUpPromptSeconds = 0 }, credits: null);
-        Play(2035, 2069);
-        Assert.Equal(NextUpView.None, _flow.View);
+        Assert.True(_flow.IsShown);
+        Assert.Equal(NextUpStep.None, _flow.End(_now));
+        Assert.True(_flow.IsCountingDown);
     }
 
     [Fact]
-    public void ResumingOrSeekingIntoTheCredits_BringsNoCard()
+    public void ResumingOrSeekingPastThePoint_ShowsNothingUntilTheEnd()
     {
         Episode();
 
-        _flow.Update(2050, Length, _now);
-        Play(2050.25, 2055);
-        Assert.Equal(NextUpView.None, _flow.View);
+        _flow.Update(2080, Length, _now);
+        Play(2080.25, 2085);
+        Assert.False(_flow.IsShown);
 
         Episode();
         Play(1000, 1001);
-        _flow.Update(2050, Length, _now);
-        Assert.Equal(NextUpView.None, _flow.View);
-    }
-
-    [Fact]
-    public void ThirtySecondsBeforeTheEnd_TheScreenTakesOver_WithoutACountdownYet()
-    {
-        Episode();
-        Play(2039, 2069.75);
-        Assert.Equal(NextUpView.Card, _flow.View);
-
-        Play(2070, 2071);
-
-        Assert.Equal(NextUpView.Screen, _flow.View);
-        Assert.Null(_flow.Seconds);
+        _flow.Update(2080, Length, _now);
+        Assert.False(_flow.IsShown);
     }
 
     [Fact]
@@ -103,7 +126,7 @@ public sealed class NextUpFlowTests
         Play(2065, 2099);
 
         Assert.Equal(NextUpStep.None, _flow.End(_now));
-        Assert.Equal(NextUpView.Screen, _flow.View);
+        Assert.True(_flow.IsShown);
         Assert.Equal(10, _flow.Seconds);
 
         Assert.Equal(NextUpStep.None, After(2.5));
@@ -112,89 +135,59 @@ public sealed class NextUpFlowTests
     }
 
     [Fact]
-    public void Cancel_KeepsThePromptsAwayUntilTheEnd_WhichThenWaitsForTheViewer()
+    public void KeepWatching_KeepsTheScreenAwayUntilTheEnd_WhichThenWaitsForTheViewer()
     {
         Episode();
-        Play(2039, 2045);
+        Play(2065, 2075);
 
         _flow.Dismiss(_now);
-        Play(2045.25, 2075);
-        Assert.Equal(NextUpView.None, _flow.View);
+        Play(2075.25, 2090);
+        Assert.False(_flow.IsShown);
 
         _flow.End(_now);
-        Assert.Equal(NextUpView.Screen, _flow.View);
+        Assert.True(_flow.IsShown);
         Assert.False(_flow.IsCountingDown);
         Assert.Equal(NextUpStep.None, After(30));
     }
 
     [Fact]
-    public void APauseDuringTheCard_StopsItsCountdown_AndTheEndWaits()
+    public void AShortSkipAcrossThePoint_ShowsNothing()
     {
         Episode();
-        Play(2039, 2045);
+        Play(2060, 2067);
 
-        _flow.Paused(_now);
+        _flow.Sought();
+        Play(2071, 2075);
 
-        Assert.Equal(NextUpView.Card, _flow.View);
-        Assert.Null(_flow.Seconds);
-        _flow.End(_now);
-        Assert.False(_flow.IsCountingDown);
+        Assert.False(_flow.IsShown);
     }
 
     [Fact]
-    public void AShortSkipAcrossThePoint_BringsNoCard()
-    {
-        Episode();
-        Play(2030, 2037);
-
-        _flow.Sought(_now);
-        Play(2041, 2045);
-
-        Assert.Equal(NextUpView.None, _flow.View);
-    }
-
-    [Fact]
-    public void ASeekDuringTheCard_CancelsIt()
-    {
-        Episode();
-        Play(2039, 2045);
-
-        _flow.Sought(_now);
-
-        Assert.Equal(NextUpView.None, _flow.View);
-    }
-
-    [Fact]
-    public void AutoPlayOff_OrTheGate_ShowEverythingWithoutCountingDown()
+    public void AutoPlayOff_OrTheGate_ShowTheScreenWithoutCountingDown()
     {
         Episode(MarkerSettings.Default with { AutoPlayNext = false });
-        Play(2039, 2045);
-        Assert.Equal(NextUpView.Card, _flow.View);
-        Assert.Null(_flow.Seconds);
+        Play(2065, 2075);
+        Assert.True(_flow.IsShown);
         _flow.End(_now);
         Assert.False(_flow.IsCountingDown);
 
         Episode(gated: true);
-        Play(2039, 2045);
-        Assert.Null(_flow.Seconds);
+        Play(2065, 2075);
+        Assert.True(_flow.IsShown);
         _flow.End(_now);
         Assert.False(_flow.IsCountingDown);
     }
 
     [Theory]
-    [InlineData("paused")]
     [InlineData("dismissed")]
     [InlineData("sleep")]
     [InlineData("gated")]
     public void ANewOfferAfterAShuffleFailure_StillRespectsTheViewersHold(string hold)
     {
         Episode(gated: hold == "gated");
-        Play(2039, 2045);
+        Play(2065, 2075);
         switch (hold)
         {
-            case "paused":
-                _flow.Paused(_now);
-                break;
             case "dismissed":
                 _flow.Dismiss(_now);
                 break;
@@ -216,19 +209,15 @@ public sealed class NextUpFlowTests
     }
 
     [Fact]
-    public void TheSleepTimersHold_ShowsEverythingWithoutCountingDown_AndLetsGoBeforeTheEnd()
+    public void TheSleepTimersHold_ShowsTheScreenWithoutCountingDown()
     {
         Episode();
         _flow.Hold(true, _now);
-        Play(2039, 2045);
-        Assert.Equal(NextUpView.Card, _flow.View);
-        Assert.Null(_flow.Seconds);
-        _flow.Hold(false, _now);
-        Assert.Equal(55, _flow.Seconds);
+        Play(2065, 2075);
+        Assert.True(_flow.IsShown);
 
-        _flow.Hold(true, _now);
         _flow.End(_now);
-        Assert.Equal(NextUpView.Screen, _flow.View);
+        Assert.True(_flow.IsShown);
         Assert.False(_flow.IsCountingDown);
         Assert.False(_flow.IsAskingStillWatching);
         Assert.Equal(NextUpStep.None, After(30));
@@ -300,7 +289,7 @@ public sealed class NextUpFlowTests
     {
         _flow.Start(isEpisode: true, MarkerSettings.Default, gated: false);
         _flow.End(_now);
-        Assert.Equal(NextUpView.Screen, _flow.View);
+        Assert.True(_flow.IsShown);
         Assert.Null(_flow.Next);
 
         _flow.TakeNext(Next, _now);
@@ -309,19 +298,16 @@ public sealed class NextUpFlowTests
     }
 
     [Fact]
-    public void TheLastEpisode_GetsTheScreenWithoutACard_AndAMovieLeavesAtItsEnd()
+    public void TheLastEpisode_GetsTheScreenToo_AndAMovieLeavesAtItsEnd()
     {
         _flow.Start(isEpisode: true, MarkerSettings.Default, gated: false);
-        _flow.TakeCredits(CreditsStart);
         _flow.TakeNext(null, _now);
-        Play(2039, 2045);
-        Assert.Equal(NextUpView.None, _flow.View);
-        Play(2045.25, 2071);
-        Assert.Equal(NextUpView.Screen, _flow.View);
+        Play(2065, 2071);
+        Assert.True(_flow.IsShown);
 
         _flow.Start(isEpisode: false, MarkerSettings.Default, gated: false);
         Play(2039, 2075);
-        Assert.Equal(NextUpView.None, _flow.View);
+        Assert.False(_flow.IsShown);
         Assert.Equal(NextUpStep.Leave, _flow.End(_now));
     }
 

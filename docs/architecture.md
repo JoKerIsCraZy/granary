@@ -1043,7 +1043,7 @@ A title plays through one `ServerPlayback` (Granary.Core) per start of the playe
   a picked, turned away (Esc) or settled intro is not offered again in that playback. Recap, credits and preview
   get a pill on the same `ask` rules whatever the intro mode, as Silo's apps time them: 10 s with their own clock, then
   back without a timer with the controls; a pick or Esc resolves the part. The part's pill waits behind the intro's with
-  its clock standing, and `PlayerViewModel` stands both clocks while the next episode's card or screen covers them or a
+  its clock standing, and `PlayerViewModel` stands both clocks while the Playing Next screen covers them or a
   room's guest cannot seek. They skip themselves once where `playback.auto_skip_recap` or `auto_skip_credits` say so,
   as Apple's client does, which resolves them too. The settings are read as their own batch; an unknown mode neither prompts nor skips.
   Each part carries where its kind came from (`MarkerProvenance`, from the watch detail's or a save's singular range,
@@ -1061,12 +1061,13 @@ A title plays through one `ServerPlayback` (Granary.Core) per start of the playe
   over what is not marked.
 - **Next episode** (10.7): the playback names its episode (series, season, number); `UpNextSource` reads the
   current season's episodes, and when none is later, those of the lowest later season that is not specials, and the
-  smallest (season, episode) after this one plays next. `NextUpFlow` decides what shows: the card when playback
-  crosses the credits' start (else the length less `playback.next_up_prompt_seconds`), the screen 30 s before the
-  end (the web's post-roll), and at the end a 10 s countdown, when `playback.auto_play_next` is on, the viewer did
-  not turn the prompt away (Cancel, Keep watching, a pause or seek during the card), and fewer episodes in a row started
+  smallest (season, episode) after this one plays next. `NextUpFlow` decides what shows: the Playing Next screen (the
+  web's post-roll) when playback crosses the length less `playback.next_up_prompt_seconds`, never from a credits marker,
+  and at the end a 10 s countdown, when `playback.auto_play_next` is on, the viewer did not turn the prompt away (Keep
+  watching), and fewer episodes in a row started
   by themselves than Settings' Still watching prompt allows (`AutoPlayStreak`, Android's pass-out gate; 3 by default,
-  Unlimited never holds back), and the sleep timer does not hold it (`NextUpFlow.Hold`). The next episode starts as a new playback
+  Unlimited never holds back), and the sleep timer does not hold it (`NextUpFlow.Hold`). With `playback.next_up_enabled`
+  off, read in a batch of its own at each start, an episode ends as a movie does; a shuffle keeps its screen. The next episode starts as a new playback
   from 0; the saved track preferences carry the picks over. The transport's previous and next episode buttons start
   theirs from the resume point, as the web player does for the viewer, and exactly there, never rewound, as Android
   changes episode (`PlayRequest.ResumeWithoutRewind`); the previous one is the largest episode before
@@ -1167,9 +1168,9 @@ A title plays through one `ServerPlayback` (Granary.Core) per start of the playe
 - **Settings pages** (6.6): `ProfileSettings` reads the page's keys in one batch, key by key when an older server
   refuses one it does not know (422), and leaves those out. A save writes the profile's value and, when the value
   shown came from this device's row (`source: profile_device`), clears that row, which would otherwise keep shadowing
-  it; a reset clears both. "No limit" and "Original language" are resets, not stored values. Playback reads
-  `playback.auto_play_next_preview` in a batch of its own; with it the next episode is offered from the preview teaser
-  that runs into the credits (`MarkerSettings.AutoplayStart`, the web's resolveAutoplayMarker).
+  it; a reset clears both. "No limit" and "Original language" are resets, not stored values. Show Next Up is
+  two settings in one choice (`PlaybackSettingsViewModel.NextUp`, the web's `nextUpPicker.ts`): Off writes
+  `playback.next_up_enabled` alone and keeps the stored time; a time writes `playback.next_up_prompt_seconds` and turns it on.
 - **Test speed** (`connection_speed_v1`; the server's buffering-quality design, Connection speed test):
   `ConnectionSpeedTest` runs the accurate test only, never the automatic quick one, and sends no estimate on starts.
   It asks the advertised `bandwidth_probe_url` (resolved against the server) for `size=1000000000` through `SiloHttp`,

@@ -387,7 +387,7 @@ public sealed partial class PlayerViewModel : ObservableObject, IDisposable
     {
         ViewerSought?.Invoke(this, EventArgs.Empty);
         _streak.Reset();
-        _nextUp.Sought(Now);
+        _nextUp.Sought();
         ShowNextUp();
     }
 
@@ -481,13 +481,10 @@ public sealed partial class PlayerViewModel : ObservableObject, IDisposable
         return true;
     }
 
-    // A pause also stops the next-up card's countdown.
     private void Pause()
     {
         // Before the engine pauses: while it still plays, its time can be held against the player's.
         CheckFollowsEngine();
-        _nextUp.Paused(Now);
-        ShowNextUp();
         _engine.SetPaused(true);
     }
 

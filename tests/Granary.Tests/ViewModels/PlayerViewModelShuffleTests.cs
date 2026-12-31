@@ -106,7 +106,7 @@ public sealed class PlayerViewModelShuffleTests
         Assert.Equal("UP NEXT AT RANDOM", player.NextUpScreenLabel);
         Assert.Equal("Heat", player.NextUpSeriesTitle);
         Assert.Empty(player.NextUpCode);
-        Assert.Equal("Heat", player.NextUpEpisodeText);
+        Assert.Equal("Heat", player.NextUpTitle);
         Assert.Equal("A detective.", player.NextUpOverview);
         Assert.False(player.NextUpBlursStill);
         Assert.Equal(ScriptedSilo.Url("wide"), player.NextUpStill);
@@ -428,17 +428,16 @@ public sealed class PlayerViewModelShuffleTests
     }
 
     [Fact]
-    public async Task CancellingTheCard_DisarmsTheEndAndDropsAnAdvanceInFlight()
+    public async Task KeepWatching_DisarmsTheEndAndDropsAnAdvanceInFlight()
     {
         using var player = await StartAsync();
-        Playback.RaiseMarkers([new PlaybackMarker(WatchMarkerKinds.Credits, 540, 600)]);
-        PlayTo(539);
-        PlayTo(541);
-        Assert.True(player.IsNextUpCardShown);
+        PlayTo(569);
+        PlayTo(571);
+        Assert.True(player.IsNextUpScreenShown);
         var release = new TaskCompletionSource();
         _harness.Silo.On(HttpMethod.Post, Advance, LibraryHarness.Held(release, Shuffle(Movie, Episode)));
         var advance = player.PlayNextNowCommand.ExecuteAsync(null);
-        player.CancelNextUpCommand.Execute(null);
+        player.KeepWatchingCommand.Execute(null);
         release.SetResult();
         await advance;
 

@@ -42,6 +42,8 @@ release's section is what its update says it changes (docs/release.md).
   reorder or hide them, change the hero and choose how Next Up works. Export a layout or preview one before importing it.
 - **Issues** lets you follow problems you reported, reply to an administrator, mark a fix or reopen a report.
   Administrators can search the queue, reply to one reporter or everyone and resolve or dismiss an issue.
+- **Show Next Up** in Settings → Playback can be turned off. An episode then plays to its end, and the player closes
+  unless a shuffle goes on.
 - **Episode counts on unstarted shows:** a new switch under Settings → Navigation & Cards → Badges shows how many episodes
   a series or season has on its poster before you start it. It is off by default.
 - **Card badges** go on the sides of a poster too, and come in Silo's two new styles, Plate and Edge band. Your own size,
@@ -70,6 +72,9 @@ release's section is what its update says it changes (docs/release.md).
   compiled while they run. The download is about 20 MB larger for it.
 - The player gets ready in the background once you have looked at a title for a second, so the first Play after a start
   rarely makes the window pause.
+- **Playing Next** opens when Show Next Up says: 10 seconds to 2 minutes before an episode's end, or only at the end. The
+  small Up Next card at the credits is gone, as on Silo's web app. So is the setting "start next at preview", which no Silo
+  app follows any more.
 - **Card badges:** the top right corner of a poster belongs to the watched check. A badge you had there is now on the right
   side. Long badges beside the check stay readable instead of ending in "…".
 - **Profile pictures:** the profile editor offers every picture your Silo server has, 72 today instead of 40, and pictures
