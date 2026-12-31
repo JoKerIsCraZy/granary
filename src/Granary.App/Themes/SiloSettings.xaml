@@ -73,6 +73,90 @@
     <StaticResource x:Key="ListViewItemSelectionIndicatorBrush" ResourceKey="SiloPrimaryBrush" />
     <StaticResource x:Key="ListViewItemSelectionIndicatorPointerOverBrush" ResourceKey="SiloPrimaryBrush" />
 
+    <!--
+        A page in the sidebar of Settings and Admin, as the web's SideNavItem: a pill 12 px in from the sidebar's edges, muted until
+        the pointer is on it, in the accent once open, with the accent's mark at the sidebar's very edge. The item is as wide as the
+        sidebar, so the mark can stand there: a ListView cuts off what an item draws outside itself.
+    -->
+    <Style x:Key="SiloSideNavItemStyle" TargetType="ListViewItem" BasedOn="{StaticResource DefaultListViewItemStyle}">
+        <Setter Property="Foreground" Value="{StaticResource SiloMutedBrush}" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="Padding" Value="12,0" />
+        <Setter Property="MinHeight" Value="42" />
+        <Setter Property="FontFamily" Value="{StaticResource SiloFontMedium}" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ListViewItem">
+                    <Grid x:Name="Root">
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="CommonStates">
+                                <VisualState x:Name="Normal" />
+                                <VisualState x:Name="PointerOver">
+                                    <VisualState.Setters>
+                                        <Setter Target="Pill.Background" Value="{StaticResource ListViewItemBackgroundPointerOver}" />
+                                        <Setter Target="Text.Foreground" Value="{StaticResource SiloForegroundBrush}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="Pressed">
+                                    <VisualState.Setters>
+                                        <Setter Target="Pill.Background" Value="{StaticResource ListViewItemBackgroundSelected}" />
+                                        <Setter Target="Text.Foreground" Value="{StaticResource SiloForegroundBrush}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="Selected">
+                                    <VisualState.Setters>
+                                        <Setter Target="Pill.Background" Value="{StaticResource ListViewItemBackgroundSelected}" />
+                                        <Setter Target="Text.Foreground" Value="{StaticResource SiloPrimaryBrush}" />
+                                        <Setter Target="Mark.Opacity" Value="1" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="PointerOverSelected">
+                                    <VisualState.Setters>
+                                        <Setter Target="Pill.Background" Value="{StaticResource ListViewItemBackgroundSelectedPointerOver}" />
+                                        <Setter Target="Text.Foreground" Value="{StaticResource SiloPrimaryBrush}" />
+                                        <Setter Target="Mark.Opacity" Value="1" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="PressedSelected">
+                                    <VisualState.Setters>
+                                        <Setter Target="Pill.Background" Value="{StaticResource ListViewItemBackgroundSelectedPressed}" />
+                                        <Setter Target="Text.Foreground" Value="{StaticResource SiloPrimaryBrush}" />
+                                        <Setter Target="Mark.Opacity" Value="1" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+                        <Border x:Name="Mark" Width="3" Height="18" HorizontalAlignment="Left" VerticalAlignment="Center" CornerRadius="0,3,3,0"
+                                Background="{StaticResource SiloPrimaryBrush}" Opacity="0" />
+                        <Grid x:Name="Pill" Margin="12,1" CornerRadius="16" Background="Transparent" Control.IsTemplateFocusTarget="True">
+                            <ContentPresenter x:Name="Text" Padding="{TemplateBinding Padding}" Content="{TemplateBinding Content}"
+                                              Foreground="{TemplateBinding Foreground}" VerticalContentAlignment="Center"
+                                              HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" />
+                        </Grid>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- The item's icon in the web's 18 px column. -->
+    <Style x:Key="SiloSideNavIconStyle" TargetType="FontIcon">
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="Width" Value="18" />
+    </Style>
+
+    <!-- A group's name over its pages, as the web's SideNavSection. -->
+    <Style x:Key="SiloSideNavHeadingStyle" TargetType="TextBlock">
+        <Setter Property="Margin" Value="20,15,12,3" />
+        <Setter Property="FontFamily" Value="{StaticResource SiloFontSemiBold}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="FontSize" Value="10" />
+        <Setter Property="CharacterSpacing" Value="180" />
+        <Setter Property="Foreground" Value="{StaticResource SiloMutedBrush}" />
+        <Setter Property="AutomationProperties.HeadingLevel" Value="Level2" />
+    </Style>
+
     <Style x:Key="SiloSettingsBackButtonStyle" TargetType="Button" BasedOn="{StaticResource DefaultButtonStyle}">
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="BorderThickness" Value="0" />

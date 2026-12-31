@@ -93,107 +93,103 @@
                 <ScrollViewer x:Name="PagesScroller" Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollMode="Disabled"
                               HorizontalScrollBarVisibility="Disabled" controls:HoverScrollBar.IsEnabled="True">
                     <!-- An arrow moves the focus on from list to list here, before the scroller would take it to scroll a line. -->
-                    <StackPanel Padding="12,0,12,24" Spacing="4" XYFocusKeyboardNavigation="Enabled">
-                        <TextBlock x:Name="PlaybackGroup" Margin="8,8,0,6" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" FontSize="11"
-                                   CharacterSpacing="150" Foreground="{StaticResource SiloMutedBrush}" AutomationProperties.HeadingLevel="Level2" />
+                    <StackPanel Padding="0,0,0,24" Spacing="4" XYFocusKeyboardNavigation="Enabled">
+                        <TextBlock x:Name="PlaybackGroup" Margin="20,8,12,3" Style="{StaticResource SiloSideNavHeadingStyle}" />
                         <!-- Each list is named by its group's heading as the page is made (SettingsPage.NameGroup). -->
-                        <ListView x:Name="Pages" SelectionMode="Single" SelectionChanged="OnPageSelected" IsItemClickEnabled="False">
+                        <ListView x:Name="Pages" ItemContainerStyle="{StaticResource SiloSideNavItemStyle}" SelectionMode="Single" SelectionChanged="OnPageSelected" IsItemClickEnabled="False">
                             <ListViewItem Tag="playback" AutomationProperties.Name="{x:Bind t:AppText.Get('web.settings.playback.title')}"
                                           controls:SearchKeywords.Terms="video quality, resolution, bitrate, bandwidth, auto skip, intro, credits, recap, auto play, preview, rewind, fast forward, skip, seek">
-                                <StackPanel Orientation="Horizontal" Spacing="12">
-                                    <FontIcon Glyph="&#xE768;" FontSize="14" />
-                                    <TextBlock Text="{x:Bind t:AppText.Get('web.settings.playback.title')}" FontSize="14" />
+                                <StackPanel Orientation="Horizontal" Spacing="10">
+                                    <FontIcon Glyph="&#xE768;" Style="{StaticResource SiloSideNavIconStyle}" />
+                                    <TextBlock Text="{x:Bind t:AppText.Get('web.settings.playback.title')}" />
                                 </StackPanel>
                             </ListViewItem>
                             <ListViewItem Tag="subtitles" AutomationProperties.Name="{x:Bind t:AppText.Get('web.settings.subtitleAppearance.title')}"
                                           controls:SearchKeywords.Terms="audio language, audio track, translation, captions, forced subtitles, font size, font color, background, position, timing, subtitle delay">
-                                <StackPanel Orientation="Horizontal" Spacing="12">
-                                    <FontIcon Glyph="&#xE7F0;" FontSize="14" />
-                                    <TextBlock Text="{x:Bind t:AppText.Get('web.settings.subtitleAppearance.title')}" FontSize="14" />
+                                <StackPanel Orientation="Horizontal" Spacing="10">
+                                    <FontIcon Glyph="&#xE7F0;" Style="{StaticResource SiloSideNavIconStyle}" />
+                                    <TextBlock Text="{x:Bind t:AppText.Get('web.settings.subtitleAppearance.title')}" />
                                 </StackPanel>
                             </ListViewItem>
                         </ListView>
                         <!-- How Granary looks: posters, badges and the sidebar; what a title's page shows; the language it speaks. -->
-                        <TextBlock x:Name="AppearanceGroup" Margin="8,20,0,6" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" FontSize="11"
-                                   CharacterSpacing="150" Foreground="{StaticResource SiloMutedBrush}" AutomationProperties.HeadingLevel="Level2" />
-                        <ListView x:Name="AppearancePages" SelectionMode="Single" SelectionChanged="OnPageSelected" IsItemClickEnabled="False">
+                        <TextBlock x:Name="AppearanceGroup" Style="{StaticResource SiloSideNavHeadingStyle}" />
+                        <ListView x:Name="AppearancePages" ItemContainerStyle="{StaticResource SiloSideNavItemStyle}" SelectionMode="Single" SelectionChanged="OnPageSelected" IsItemClickEnabled="False">
                             <ListViewItem Tag="interface" AutomationProperties.Name="{x:Bind t:AppText.Get('web.settings.interface.title')}"
                                           controls:SearchKeywords.Terms="navigation, menu, poster size, card size, poster, badges, overlay, card overlays, corner, position">
-                                <StackPanel Orientation="Horizontal" Spacing="12">
-                                    <FontIcon Glyph="&#xE8A1;" FontSize="14" />
-                                    <TextBlock Text="{x:Bind t:AppText.Get('web.settings.interface.title')}" FontSize="14" />
+                                <StackPanel Orientation="Horizontal" Spacing="10">
+                                    <FontIcon Glyph="&#xE8A1;" Style="{StaticResource SiloSideNavIconStyle}" />
+                                    <TextBlock Text="{x:Bind t:AppText.Get('web.settings.interface.title')}" />
                                 </StackPanel>
                             </ListViewItem>
                             <ListViewItem Tag="home-screen" AutomationProperties.Name="{x:Bind t:AppText.Get('web.settings.homeScreen.title')}"
                                           controls:SearchKeywords.Terms="home, customize, rows, hide watched items, next up, continue watching, hero banner, libraries, layout, import, export">
-                                <StackPanel Orientation="Horizontal" Spacing="12">
-                                    <FontIcon Glyph="&#xE80F;" FontSize="14" />
-                                    <TextBlock Text="{x:Bind t:AppText.Get('web.settings.homeScreen.title')}" FontSize="14" />
+                                <StackPanel Orientation="Horizontal" Spacing="10">
+                                    <FontIcon Glyph="&#xE80F;" Style="{StaticResource SiloSideNavIconStyle}" />
+                                    <TextBlock Text="{x:Bind t:AppText.Get('web.settings.homeScreen.title')}" />
                                 </StackPanel>
                             </ListViewItem>
                             <ListViewItem Tag="title-pages" AutomationProperties.Name="{x:Bind t:AppText.Get('web.settings.titlePages.title')}"
                                           controls:SearchKeywords.Terms="title art, logo, clearlogo, theme music, detail page, spoilers, blur, unwatched, advisory age, age rating">
-                                <StackPanel Orientation="Horizontal" Spacing="12">
-                                    <FontIcon Glyph="&#xE8B2;" FontSize="14" />
-                                    <TextBlock Text="{x:Bind t:AppText.Get('web.settings.titlePages.title')}" FontSize="14" />
+                                <StackPanel Orientation="Horizontal" Spacing="10">
+                                    <FontIcon Glyph="&#xE8B2;" Style="{StaticResource SiloSideNavIconStyle}" />
+                                    <TextBlock Text="{x:Bind t:AppText.Get('web.settings.titlePages.title')}" />
                                 </StackPanel>
                             </ListViewItem>
                             <ListViewItem Tag="accessibility" AutomationProperties.Name="{x:Bind t:AppText.Get('web.settings.accessibility.title')}">
-                                <StackPanel Orientation="Horizontal" Spacing="12">
-                                    <FontIcon Glyph="&#xE890;" FontSize="14" />
-                                    <TextBlock Text="{x:Bind t:AppText.Get('web.settings.accessibility.title')}" FontSize="14" />
+                                <StackPanel Orientation="Horizontal" Spacing="10">
+                                    <FontIcon Glyph="&#xE890;" Style="{StaticResource SiloSideNavIconStyle}" />
+                                    <TextBlock Text="{x:Bind t:AppText.Get('web.settings.accessibility.title')}" />
                                 </StackPanel>
                             </ListViewItem>
                         </ListView>
                         <!-- The account's: where it is signed in, and the devices it watches on. -->
-                        <TextBlock x:Name="AccountGroup" Margin="8,20,0,6" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" FontSize="11"
-                                   CharacterSpacing="150" Foreground="{StaticResource SiloMutedBrush}" AutomationProperties.HeadingLevel="Level2" />
-                        <ListView x:Name="AccountPages" SelectionMode="Single" SelectionChanged="OnPageSelected" IsItemClickEnabled="False">
+                        <TextBlock x:Name="AccountGroup" Style="{StaticResource SiloSideNavHeadingStyle}" />
+                        <ListView x:Name="AccountPages" ItemContainerStyle="{StaticResource SiloSideNavItemStyle}" SelectionMode="Single" SelectionChanged="OnPageSelected" IsItemClickEnabled="False">
                             <!-- The household's profiles: for its primary profile only, as the web's RequirePrimaryOrAdmin. -->
                             <ListViewItem Tag="profiles" AutomationProperties.Name="{x:Bind t:AppText.Get('web.settings.profiles.title')}"
                                           Visibility="{x:Bind ShowsProfiles(Sidebar.Profile), Mode=OneWay}"
                                           controls:SearchKeywords.Terms="household, add profile, new profile, pin, kids, parental controls, avatar">
-                                <StackPanel Orientation="Horizontal" Spacing="12">
-                                    <FontIcon Glyph="&#xE716;" FontSize="14" />
-                                    <TextBlock Text="{x:Bind t:AppText.Get('web.settings.profiles.title')}" FontSize="14" />
+                                <StackPanel Orientation="Horizontal" Spacing="10">
+                                    <FontIcon Glyph="&#xE716;" Style="{StaticResource SiloSideNavIconStyle}" />
+                                    <TextBlock Text="{x:Bind t:AppText.Get('web.settings.profiles.title')}" />
                                 </StackPanel>
                             </ListViewItem>
                             <ListViewItem Tag="devices" AutomationProperties.Name="{x:Bind t:AppText.Get('granary.settings.devices.title')}"
                                           controls:SearchKeywords.Terms="tv, phone, tablet, browser, this device, forget device, sessions, sign out">
-                                <StackPanel Orientation="Horizontal" Spacing="12">
-                                    <FontIcon Glyph="&#xE8EA;" FontSize="14" />
-                                    <TextBlock Text="{x:Bind t:AppText.Get('granary.settings.devices.title')}" FontSize="14" />
+                                <StackPanel Orientation="Horizontal" Spacing="10">
+                                    <FontIcon Glyph="&#xE8EA;" Style="{StaticResource SiloSideNavIconStyle}" />
+                                    <TextBlock Text="{x:Bind t:AppText.Get('granary.settings.devices.title')}" />
                                 </StackPanel>
                             </ListViewItem>
                         </ListView>
                         <!-- The app's own: its servers, its downloads on this PC, and what it is. One page is open across all the lists. -->
-                        <TextBlock x:Name="AppGroup" Margin="8,20,0,6" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" FontSize="11"
-                                   CharacterSpacing="150" Foreground="{StaticResource SiloMutedBrush}" AutomationProperties.HeadingLevel="Level2" />
-                        <ListView x:Name="AppPages" SelectionMode="Single" SelectionChanged="OnPageSelected" IsItemClickEnabled="False">
+                        <TextBlock x:Name="AppGroup" Style="{StaticResource SiloSideNavHeadingStyle}" />
+                        <ListView x:Name="AppPages" ItemContainerStyle="{StaticResource SiloSideNavItemStyle}" SelectionMode="Single" SelectionChanged="OnPageSelected" IsItemClickEnabled="False">
                             <ListViewItem Tag="servers" AutomationProperties.Name="{x:Bind t:AppText.Get('granary.servers.title')}"
                                           controls:SearchKeywords.Terms="sign in, sign out, switch server, add server">
-                                <StackPanel Orientation="Horizontal" Spacing="12">
-                                    <FontIcon Glyph="&#xE968;" FontSize="14" />
-                                    <TextBlock Text="{x:Bind t:AppText.Get('granary.servers.title')}" FontSize="14" />
+                                <StackPanel Orientation="Horizontal" Spacing="10">
+                                    <FontIcon Glyph="&#xE968;" Style="{StaticResource SiloSideNavIconStyle}" />
+                                    <TextBlock Text="{x:Bind t:AppText.Get('granary.servers.title')}" />
                                 </StackPanel>
                             </ListViewItem>
                             <ListViewItem Tag="downloads" AutomationProperties.Name="{x:Bind t:AppText.Get('granary.settings.nav.downloads')}"
                                           controls:SearchKeywords.Terms="offline, storage">
-                                <StackPanel Orientation="Horizontal" Spacing="12">
-                                    <FontIcon Glyph="&#xE896;" FontSize="14" />
-                                    <TextBlock Text="{x:Bind t:AppText.Get('granary.settings.nav.downloads')}" FontSize="14" />
+                                <StackPanel Orientation="Horizontal" Spacing="10">
+                                    <FontIcon Glyph="&#xE896;" Style="{StaticResource SiloSideNavIconStyle}" />
+                                    <TextBlock Text="{x:Bind t:AppText.Get('granary.settings.nav.downloads')}" />
                                 </StackPanel>
                             </ListViewItem>
                             <ListViewItem Tag="about" AutomationProperties.Name="{x:Bind t:AppText.Get('granary.settings.nav.about')}"
                                           controls:SearchKeywords.Terms="version, updates, license, logs">
-                                <StackPanel Orientation="Horizontal" Spacing="12">
-                                    <FontIcon Glyph="&#xE946;" FontSize="14" />
-                                    <TextBlock Text="{x:Bind t:AppText.Get('granary.settings.nav.about')}" FontSize="14" />
+                                <StackPanel Orientation="Horizontal" Spacing="10">
+                                    <FontIcon Glyph="&#xE946;" Style="{StaticResource SiloSideNavIconStyle}" />
+                                    <TextBlock Text="{x:Bind t:AppText.Get('granary.settings.nav.about')}" />
                                 </StackPanel>
                             </ListViewItem>
                         </ListView>
                         <!-- Nothing fits the search: said where the pages were, as under the box. -->
-                        <TextBlock Margin="8,8,8,0" FontSize="14" TextWrapping="Wrap" Foreground="{StaticResource SiloMutedBrush}"
+                        <TextBlock Margin="20,8,20,0" FontSize="14" TextWrapping="Wrap" Foreground="{StaticResource SiloMutedBrush}"
                                    Text="{x:Bind t:AppText.Get('web.settings.search.noMatches')}" Visibility="{x:Bind Search.ShowsNoMatches, Mode=OneWay}" />
                     </StackPanel>
                 </ScrollViewer>
