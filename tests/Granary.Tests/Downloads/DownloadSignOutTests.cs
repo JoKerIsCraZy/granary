@@ -844,7 +844,7 @@ public sealed class DownloadSignOutTests : IAsyncDisposable
     {
         var kept = await KeptAsync("dl_1");
         var http = _h.Silo.Http;
-        using var sidebar = new SidebarViewModel(_h.Session, new ProfilesApi(http),
+        using var sidebar = new SidebarViewModel(_h.Session, _registry, new ProfilesApi(http),
             new VisibleLibraries(new CatalogApi(http), new SettingsApi(http), _h.Logs.For<VisibleLibraries>()), new RecordingNavigation(),
             new ImmediateDispatcher(), _h.Time, _h.Logs.For<SidebarViewModel>(), downloads: NewSignOut());
 

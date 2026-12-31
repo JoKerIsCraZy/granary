@@ -90,10 +90,6 @@ public sealed partial class HomeScreenSettingsView : UserControl
     private void OnWidth(object sender, SizeChangedEventArgs args)
     {
         bool narrow = args.NewSize.Width < 640;
-        Grid.SetRow(Actions, narrow ? 1 : 0);
-        Grid.SetColumn(Actions, narrow ? 0 : 1);
-        Grid.SetColumnSpan(Actions, narrow ? 2 : 1);
-        Grid.SetColumnSpan(Heading, narrow ? 2 : 1);
         if (_narrow != narrow)
         {
             _narrow = narrow;

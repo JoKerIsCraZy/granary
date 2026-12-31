@@ -14,19 +14,28 @@ release's section is what its update says it changes (docs/release.md).
   viewers, devices, bandwidth and AI usage by time range, with details for individual viewers, titles and problem sessions.
   Switch between stream cards and a sortable table, inspect a chart, follow a title back to its viewers or pin
   a report to the dashboard. Library coverage uses a 0–100% scale. Problem reports follow the selected time zone.
+- **Admin → Logs** shows application events and audit changes as they arrive. Follow a playback session into
+  its FFmpeg logs or browse earlier results with the same filters.
 - **Auto read-ahead** in Settings → Playback → This PC sizes the buffer for the stream and your connection.
   The default is still 384 MB. Your mpv.conf takes precedence.
+- **Admin → Devices** groups the server’s devices by user, platform or last update. Inspect connection limits
+  and overrides, compare settings with profile defaults and change or reset them for one device.
 - **Playback Info** explains why your server is transcoding when the plan gives a clear reason. Choose Copy to preview
   a technical summary without titles, addresses, file paths or personal identifiers, then Copy to put it on the clipboard.
 - **Admin → Diagnostics** lists client reports, including reports retained while uploads are disabled. Filter the
   list, inspect a manifest, follow a playback session, save a bundle or confirm deletion.
 - **Report an issue** from the player's settings while streaming a movie or episode. The report includes the version
   playing and the time you opened the form, so the admins can find the problem.
+- **Admin → Downloads** shows prepared storage across the server and its nodes, the preparation queue, cached files, device copies and clean-up history. You can edit node storage, manage jobs, release disk space or revoke downloads for a specific device and profile.
 - **Shuffle** plays movies and episodes from a library, series, season or collection. Pick Another changes what
   plays next. Stop shuffling takes you back to the page you started from.
+- **E-book reader** opens books and comics from their title pages. Resume across Silo clients, add bookmarks
+  and notes, and use search, highlighting, typography controls and Windows voices for reflowable text.
 - **AI subtitles** in the player's subtitle menu, where your Silo server offers them. Translate a subtitle or generate
   one from audio in the spoken language or another language. Keep watching while Silo works, then the new subtitle
   shows on the video.
+- **Admin → Libraries** lets you add and edit libraries, check their server folders, scan one or all of them
+  and follow the work. Catalog Health helps you correct unmatched titles, ambiguous folders and stale provider IDs.
 - **Admin → Requests** lets you review requests for films and series, approve them, decline with a reason,
   or retry a failed delivery. Open a request to see its history and delivery targets.
 - **Settings → Home Screen** lets each profile choose the rows on Home and its library pages. Add rows,
@@ -37,6 +46,8 @@ release's section is what its update says it changes (docs/release.md).
   Navigation & Cards has Silo's new choices: size, shape, letters, shadow, colours and border for all badges, and the images
   your server's admin uploaded in place of a badge or its icon. A sample poster beside them shows each change. New badges: resolution,
   HDR and audio in one, and how much of a series or season your library has.
+- **Change server** in the profile menu, under Switch Profile, opens Settings → Servers. It shows once more than one
+  server is saved.
 
 ### Changed
 
@@ -60,6 +71,15 @@ release's section is what its update says it changes (docs/release.md).
   rarely makes the window pause.
 - **Card badges:** the top right corner of a poster belongs to the watched check. A badge you had there is now on the right
   side. Long badges beside the check stay readable instead of ending in "…".
+- **Profile pictures:** the profile editor offers every picture your Silo server has, 72 today instead of 40, and pictures
+  it adds later show without an update. The one you picked has a ring and a check, as on Silo's web app.
+- Every page now opens with the same heading, as on Silo's web: the title at one size and height, one line under it and the
+  page's buttons at the right. Favorites, Watchlist and History show their count under the title.
+  Notifications, issues and settings start at the page's left margin instead of being centred. The Calendar stays as it was.
+- A collection's page opens as on Silo's web: its backdrop from edge to edge behind a large name, its description, whose it
+  is when another profile shares it, and Shuffle, Edit and ⋯ at the right. The count stands after the menus.
+- **Collections** is now one wall of posters across the page, as on Silo's web. Pills above it show all collections, yours,
+  the shared ones, the server's or one library's, each with its count.
 
 ### Fixed
 
@@ -69,6 +89,8 @@ release's section is what its update says it changes (docs/release.md).
 - **Card badges:** changing a badge in Granary no longer removes what you set for badges in Silo's web app: your own look,
   uploaded images and badges newer than Granary.
 - **Search and other text fields:** the text stands in the middle of its box, no longer too high.
+- **Sidebars:** the scroll bar shows only while the mouse is over the sidebar, as on Silo's web. It used to stay for
+  seconds after the mouse had left.
 - **Next title:** a title no longer stays unopened when the one before ends or fails at the very moment it starts.
 - Closing a download after a read error in the credits keeps your place and no longer marks the title watched.
 - If your PC sends progress while a download opens, an older server reply can no longer take you back.
