@@ -418,10 +418,13 @@ public sealed partial class ChannelListWindow : ObservableObject, IDisposable
         if (isNext == true)
         {
             HasNextFailed = true;
+            // The rows held go on being kept true.
+            Follow();
         }
         else if (isNext == false)
         {
             HasPreviousFailed = true;
+            Follow();
         }
         else if (State == LibraryLoadState.Loading)
         {

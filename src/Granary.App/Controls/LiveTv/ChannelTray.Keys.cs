@@ -23,7 +23,15 @@ public sealed partial class ChannelTray
 
     private void InitializeKeys()
     {
-        GotFocus += (_, e) => _isInList = e.OriginalSource is DependencyObject element && IsWithin(element, Scroller);
+        GotFocus += (_, e) =>
+        {
+            _isInList = e.OriginalSource is DependencyObject element && IsWithin(element, Scroller);
+            if (!_isInList)
+            {
+                // The viewer went elsewhere, to the search box say: a row still to be made does not take the focus back.
+                _focusPlace = null;
+            }
+        };
         PreviewKeyDown += OnPreviewKeyDown;
     }
 

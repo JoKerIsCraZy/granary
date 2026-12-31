@@ -176,7 +176,9 @@ public sealed partial class ChannelTrayViewModel : ObservableObject, IDisposable
         {
             return false;
         }
-        Search += TypedNumber + key;
+        string search = Search + TypedNumber + key;
+        // No longer than the box takes.
+        Search = search.Length > LiveTvApi.MaxSearch ? search[..LiveTvApi.MaxSearch] : search;
         SearchStarted?.Invoke(this, EventArgs.Empty);
         return true;
     }
@@ -272,6 +274,7 @@ public sealed partial class ChannelTrayViewModel : ObservableObject, IDisposable
             Search = "";
             _typing.Clear();
             TypedNumber = entry;
+            _numberEntry.Set(NumberEntry, () => TypedNumber = "");
         }
         ShowAll();
         List.Open(TvFilter.All, new TvListPlace(FromNumber: number), ChannelListAlign.Start, takesFocus: false);

@@ -53,7 +53,7 @@ public sealed partial class ChannelTrayViewModel
         _parts.Choices.Remember(choice => choice with { ListsByGroup = group.Kind == ChannelGroupKind.Source });
         LetGoOfNumber();
         Show(group);
-        if (Search.Length > 0)
+        if (Search.Trim().Length > 0)
         {
             // A search goes on looking in all channels.
             return;

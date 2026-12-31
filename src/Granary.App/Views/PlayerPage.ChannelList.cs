@@ -62,7 +62,8 @@ public sealed partial class PlayerPage
         }
     }
 
-    private bool CloseChannelList() => ViewModel.Channel?.CloseList() == true;
+    /// <summary>Closes the channel list beside the picture; false when it is not open.</summary>
+    public bool CloseChannelList() => ViewModel.Channel?.CloseList() == true;
 
     /// <summary>Gives the list its place on a page of this size, and hands back what is left for the picture.</summary>
     private Size PlaceChannelList(Size page)

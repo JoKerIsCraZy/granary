@@ -180,6 +180,24 @@ public sealed class ChannelTrayTests : IDisposable
     }
 
     [Fact]
+    public async Task ANumberTypedOverASearch_TakesItsPlace_AndIsLetGoOfAfterAPause()
+    {
+        _tv.Fill(30);
+        var tray = await OpenAsync("c1");
+        tray.Search = "Channel";
+        _tv.Clock.Advance(ChannelTrayViewModel.TypingPause);
+        await tray.List.Reading;
+
+        tray.Type('2');
+        _tv.Clock.Advance(ChannelTrayViewModel.TypingPause);
+        await tray.List.Reading;
+        Assert.Equal(("", "2"), (tray.Search, tray.TypedNumber));
+        _tv.Clock.Advance(ChannelTrayViewModel.NumberEntry);
+
+        Assert.False(tray.HasTypedNumber);
+    }
+
+    [Fact]
     public async Task AHalfTypedNumber_WaitsForTheRest_AndCanBeTakenBack()
     {
         _tv.Fill(3);
@@ -211,6 +229,23 @@ public sealed class ChannelTrayTests : IDisposable
         Assert.False(tray.HasTypedNumber);
         Assert.Equal(1, started);
         Assert.False(tray.Type(' '));
+
+        tray.Search = new string('a', LiveTvApi.MaxSearch);
+        tray.Type('b');
+        Assert.Equal(LiveTvApi.MaxSearch, tray.Search.Length);
+    }
+
+    [Fact]
+    public async Task AGroupPickedWithOnlySpacesInTheBox_IsShown()
+    {
+        _tv.Fill(3);
+        var tray = await OpenAsync("c1");
+        tray.Search = " ";
+
+        tray.Choose(tray.Groups[1]);
+        await tray.List.Reading;
+
+        Assert.Equal("favorites_only=true&limit=60", _tv.Asked()[^1]);
     }
 
     [Fact]
@@ -339,6 +374,23 @@ public sealed class ChannelTrayTests : IDisposable
 
         Assert.False(tray.List.HasNextFailed);
         Assert.Equal(120, tray.List.Rows.Count);
+    }
+
+    [Fact]
+    public async Task AfterAPageThatCouldNotBeRead_TheRowsHeldAreStillKeptTrue()
+    {
+        _tv.Fill(300);
+        var tray = await OpenAsync("c150");
+        _tv.Instead.Enqueue(ScriptedSilo.Problem(500, "internal_error"));
+        tray.List.SetShown(165, 175);
+        await tray.List.Reading;
+        Assert.Equal(2, _tv.Asked().Count);
+
+        // Their programs end within the hour.
+        _tv.Clock.Advance(TimeSpan.FromHours(1));
+        await tray.List.Reading;
+
+        Assert.True(_tv.Asked().Count > 2);
     }
 
     [Fact]
