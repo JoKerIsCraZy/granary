@@ -24616,6 +24616,18 @@
       "value": "适合"
     }
   ],
+  "web.collections.page.emptyAll": [
+    {
+      "type": 0,
+      "value": "还没有合集。"
+    }
+  ],
+  "web.collections.page.emptyMine": [
+    {
+      "type": 0,
+      "value": "你还没有创建任何合集。"
+    }
+  ],
   "web.collections.page.filterAll": [
     {
       "type": 0,
@@ -24626,6 +24638,24 @@
     {
       "type": 0,
       "value": "显示"
+    }
+  ],
+  "web.collections.page.filterMine": [
+    {
+      "type": 0,
+      "value": "我的"
+    }
+  ],
+  "web.collections.page.filterServer": [
+    {
+      "type": 0,
+      "value": "服务器"
+    }
+  ],
+  "web.collections.page.filterShared": [
+    {
+      "type": 0,
+      "value": "已共享"
     }
   ],
   "web.collections.page.loadMore": [
@@ -24667,6 +24697,22 @@
     }
   ],
   "web.collections.page.title": [
+    {
+      "type": 0,
+      "value": "合集"
+    }
+  ],
+  "web.collections.page.wallAll": [
+    {
+      "type": 0,
+      "value": "所有合集"
+    }
+  ],
+  "web.collections.page.wallLibrary": [
+    {
+      "type": 1,
+      "value": "library"
+    },
     {
       "type": 0,
       "value": "合集"
