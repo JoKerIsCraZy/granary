@@ -44,6 +44,14 @@ public sealed class PlayerHudLayoutTests
         Assert.Equal(!cuts, hud.IsTight);
     }
 
+    // At 768 pixels with both episode buttons and the remote's icon, the middle would put Next episode under the buttons.
+    [Theory]
+    [InlineData(900, 300, 200, 300)]
+    [InlineData(768, 360, 240, 164)]
+    [InlineData(500, 360, 240, 0)]
+    public void TheCompactTransport_KeepsTheMiddle_UntilTheButtonsNeedTheRoom(double width, double transport, double buttons, double left) =>
+        Assert.Equal(left, PlayerHudLayout.CompactTransportLeft(width, transport, buttons, 4));
+
     [Fact]
     public void TwoWidthsOfTheSameStep_AreTheSameLayout()
     {

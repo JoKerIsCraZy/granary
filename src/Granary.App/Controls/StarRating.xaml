@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    The web's StarRating (components/StarRating.tsx, app.css .star-rating): five stars in a dark pill with a faint edge. The
-    rating's stars are yellow and filled, the rest a muted outline; the star under the pointer previews its value instead, and
-    so does a star the keyboard or a remote moves to, until a click or OK rates. The stars' size follows FontSize, the pill's
-    the height.
+    The web's StarRating (components/StarRating.tsx, app.css .star-rating): five stars, filled by halves, in a dark pill with a
+    faint edge. The rating's stars are yellow and filled, the rest a muted outline; the star under the pointer previews its
+    value instead, and so does a star the keyboard or a remote moves to, until a click or OK rates. On the star that is set
+    the pointer leaves only the yellow outlines: a click there clears the rating. The stars' size follows FontSize, the
+    pill's the height.
 -->
 <UserControl
     x:Class="Granary.App.Controls.StarRating"
@@ -14,14 +15,14 @@
     FontSize="20">
 
     <UserControl.Resources>
-        <!-- The web's rgb(250 204 21) for a rated star, its muted foreground at 50 % for the others. -->
+        <!-- The web's rgb(250 204 21) for a rated star, its muted foreground at 65 % for the others. -->
         <SolidColorBrush x:Key="StarFilledBrush" Color="#FFFACC15" />
-        <SolidColorBrush x:Key="StarEmptyBrush" Color="#80A4A4AE" />
+        <SolidColorBrush x:Key="StarEmptyBrush" Color="#A6A4A4AE" />
         <!-- A bare star: no fill of its own under the pointer, only the system focus ring. -->
         <Style x:Key="StarButtonStyle" TargetType="Button">
             <Setter Property="Background" Value="Transparent" />
             <Setter Property="BorderThickness" Value="0" />
-            <Setter Property="Padding" Value="2" />
+            <Setter Property="Padding" Value="3,2" />
             <Setter Property="MinWidth" Value="0" />
             <Setter Property="MinHeight" Value="0" />
             <Setter Property="CornerRadius" Value="4" />
@@ -41,10 +42,14 @@
         </Style>
     </UserControl.Resources>
 
-    <Grid Background="#D11B1B1E" BorderBrush="#4D28282E" BorderThickness="1" controls:Pill.IsEnabled="True">
+    <!-- The pill takes the pointer itself, a finger's too, so a sideways drag sets half stars rather than moving the page. -->
+    <Grid x:Name="Bar" Background="#D11C1C20" BorderBrush="#4D28282E" BorderThickness="1" controls:Pill.IsEnabled="True"
+          ManipulationMode="None" PointerPressed="OnBarPointerPressed" PointerMoved="OnBarPointerMoved"
+          PointerReleased="OnBarPointerReleased" PointerExited="OnBarPointerExited"
+          PointerCanceled="OnBarPointerLost" PointerCaptureLost="OnBarPointerLost">
         <Border BorderBrush="#0DFFFFFF" BorderThickness="0,1,0,0" IsHitTestVisible="False" controls:Pill.IsEnabled="True" />
         <!-- One Tab stop that lands on the rating's star (StarRating.xaml.cs); the arrows move between the stars. -->
-        <StackPanel x:Name="Stars" Margin="12,0" Orientation="Horizontal" Spacing="2" VerticalAlignment="Center"
+        <StackPanel x:Name="Stars" Margin="10,0" Orientation="Horizontal" VerticalAlignment="Center"
                     TabFocusNavigation="Once" XYFocusKeyboardNavigation="Enabled"
                     GettingFocus="OnStarsGettingFocus" PreviewKeyDown="OnStarsPreviewKeyDown" />
     </Grid>

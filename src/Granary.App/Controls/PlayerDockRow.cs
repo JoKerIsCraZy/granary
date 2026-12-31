@@ -8,8 +8,8 @@ namespace Granary.App.Controls;
 /// <summary>
 /// The row under the player's seek bar, as the web's <c>PlayerControls</c> lays it out: the title, the transport and the
 /// buttons, in this order. The transport keeps the middle; the buttons are never narrower than they need, and the title
-/// gives up its width first. In the compact layout the title takes no more than leaves the transport its middle, and below
-/// 768 pixels the transport stands in the middle of the picture instead (<see cref="PictureMiddle"/>).
+/// gives up its width first. In the compact layout the title takes no more than leaves the transport its middle, which moves
+/// left when the buttons need more than half of the rest, and below 768 pixels the transport stands in the middle of the picture instead (<see cref="PictureMiddle"/>).
 /// </summary>
 internal sealed partial class PlayerDockRow : Panel
 {
@@ -80,7 +80,9 @@ internal sealed partial class PlayerDockRow : Panel
         double titleWidth = TitleWidth(width);
         double transport = Transport.DesiredSize.Width;
         double rail = Rail.DesiredSize.Width;
-        double transportLeft = _hud.IsCompact ? (width - transport) / 2 : titleWidth + FullGap;
+        double transportLeft = _hud.IsTransportOverPicture ? (width - transport) / 2
+            : _hud.IsCompact ? PlayerHudLayout.CompactTransportLeft(width, transport, rail, CompactGap)
+            : titleWidth + FullGap;
         double transportTop = (finalSize.Height - Transport.DesiredSize.Height) / 2;
         if (_hud.IsTransportOverPicture)
         {
@@ -105,7 +107,8 @@ internal sealed partial class PlayerDockRow : Panel
         }
         if (_hud.IsCompact)
         {
-            return Math.Max(0, width / 2 - HalfTransport);
+            double left = PlayerHudLayout.CompactTransportLeft(width, transport, rail, CompactGap);
+            return Math.Max(0, Math.Min(width / 2 - HalfTransport, left - CompactGap));
         }
         // Equal sides, as long as the buttons need no more than half of what the transport leaves.
         double sides = width - transport - 2 * FullGap;

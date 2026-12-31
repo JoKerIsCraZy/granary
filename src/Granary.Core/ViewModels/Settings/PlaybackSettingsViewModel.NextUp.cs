@@ -1,8 +1,11 @@
 using System.Globalization;
 using CommunityToolkit.Mvvm.ComponentModel;
+using Granary.Core.Api;
 using Granary.Core.Api.Settings;
+using Granary.Core.Playback;
 using Granary.Core.Settings;
 using Granary.Core.Texts;
+using Microsoft.Extensions.Logging;
 
 namespace Granary.Core.ViewModels.Settings;
 
@@ -11,12 +14,14 @@ namespace Granary.Core.ViewModels.Settings;
 public sealed partial class PlaybackSettingsViewModel
 {
     private const string NextUpOff = "off";
-    private const int DefaultNextUpSeconds = 30;
 
     private static readonly int[] NextUpSeconds = [0, 10, 30, 60, 120];
 
     // The server knows playback.next_up_enabled (settings contract 33). Without it Off is not offered, nor the key written.
     private bool _offersNextUpOff;
+
+    // Counts the viewer's choices: what is read after a failed one does not put a later one back.
+    private int _nextUpPicks;
 
     /// <summary>"Off" where the server knows it, "At end", "10 seconds before end" and so on to two minutes.</summary>
     [ObservableProperty]
@@ -29,7 +34,8 @@ public sealed partial class PlaybackSettingsViewModel
     private void ApplyNextUp(EffectiveSetting? enabled, EffectiveSetting? seconds)
     {
         _offersNextUpOff = enabled is not null;
-        int stored = SettingValues.Number(seconds) is { } value ? (int)value : DefaultNextUpSeconds;
+        // As playback reads it, so the choice shown is the time that applies.
+        int stored = MarkerSettings.PromptSeconds(SettingValues.Number(seconds));
         SettingChoice[] off = _offersNextUpOff ? [new(NextUpOff, AppText.Get("settings.off"))] : [];
         NextUpChoices = [.. off, .. NextUpSeconds.Append(stored).Distinct().Order().Select(s => new SettingChoice(SettingValues.Invariant(s), NextUpText(s)))];
         string selected = SettingValues.Bool(enabled) == false ? NextUpOff : SettingValues.Invariant(stored);
@@ -46,19 +52,76 @@ public sealed partial class PlaybackSettingsViewModel
         {
             return;
         }
-        bool offersOff = _offersNextUpOff;
-        Save(SettingKeys.NextUpEnabled, value, () => SelectedNextUp, v => SelectedNextUp = v, AppText.Get("web.settings.playback.saveFailed"), async () =>
+        _ = SaveNextUpAsync(value, ++_nextUpPicks, _offersNextUpOff);
+    }
+
+    private async Task SaveNextUpAsync(SettingChoice choice, int pick, bool offersOff)
+    {
+        var owner = _settings.Owner;
+        bool failed = false;
+        await Save(SettingKeys.NextUpEnabled, choice, () => SelectedNextUp, v => SelectedNextUp = v, AppText.Get("web.settings.playback.saveFailed"), async () =>
         {
-            if (value.Value == NextUpOff)
+            try
             {
-                await SaveValueAsync(SettingKeys.NextUpEnabled, SettingValues.Json(false));
-                return;
+                if (choice.Value == NextUpOff)
+                {
+                    await SaveValueAsync(SettingKeys.NextUpEnabled, SettingValues.Json(false));
+                    return;
+                }
+                await SaveValueAsync(SettingKeys.NextUpPromptSeconds, SettingValues.Json(int.Parse(choice.Value, CultureInfo.InvariantCulture)));
+                // Another profile can act by now: the second half is not its choice.
+                if (offersOff && _settings.Owner == owner)
+                {
+                    await SaveValueAsync(SettingKeys.NextUpEnabled, SettingValues.Json(true));
+                }
             }
-            await SaveValueAsync(SettingKeys.NextUpPromptSeconds, SettingValues.Json(int.Parse(value.Value, CultureInfo.InvariantCulture)));
-            if (offersOff)
+            catch
             {
-                await SaveValueAsync(SettingKeys.NextUpEnabled, SettingValues.Json(true));
+                failed = true;
+                throw;
             }
         });
+        if (failed)
+        {
+            await ReadNextUpAgainAsync(owner, pick);
+        }
+    }
+
+    // Of the two settings one may be saved: the choice shows what the server has now, not what it had before.
+    private async Task ReadNextUpAgainAsync((string? Server, string? Account, string? Profile) owner, int pick)
+    {
+        if (pick != _nextUpPicks || owner != _settings.Owner)
+        {
+            return;
+        }
+        IReadOnlyDictionary<string, EffectiveSetting> values;
+        try
+        {
+            values = await _settings.ReadAsync([SettingKeys.NextUpEnabled, SettingKeys.NextUpPromptSeconds], CancellationToken.None);
+        }
+        catch (Exception ex) when (ApiFailureText.IsRequestFailure(ex) || ex is ProfileChangedException or InvalidOperationException)
+        {
+            // Signed out, or out of reach: the choice before this one stays shown.
+            _logger.LogInformation("Show Next Up could not be read again after a failed save: {Failure}", ApiFailureText.Describe(ex));
+            return;
+        }
+        if (pick != _nextUpPicks || owner != _settings.Owner)
+        {
+            return;
+        }
+        _applying = true;
+        try
+        {
+            foreach (var (key, value) in values)
+            {
+                _sources[key] = value.Source;
+            }
+            ApplyNextUp(values.GetValueOrDefault(SettingKeys.NextUpEnabled), values.GetValueOrDefault(SettingKeys.NextUpPromptSeconds));
+            _confirmed[SettingKeys.NextUpEnabled] = SelectedNextUp;
+        }
+        finally
+        {
+            _applying = false;
+        }
     }
 }

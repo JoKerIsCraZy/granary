@@ -81,13 +81,13 @@
                         HorizontalAlignment="Left" VerticalAlignment="Top">
                 <Button x:Name="MinimizeButton" Style="{StaticResource SiloHudGlassButtonStyle}" Click="OnMinimizeClick"
                         AutomationProperties.Name="{x:Bind t:AppText.Get('web.player.minimize')}" ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.player.minimize')}">
-                    <PathIcon Width="20" Height="20" Data="{x:Bind controls:HudIcons.Draw('ChevronDown', 20)}" />
+                    <controls:HudIcon Shape="ChevronDown" Size="20" />
                 </Button>
                 <Button x:Name="ExitButton" Style="{StaticResource SiloHudGlassButtonStyle}" Padding="14,0,18,0"
                         Command="{x:Bind ViewModel.CloseCommand}" AutomationProperties.Name="{x:Bind t:AppText.Get('web.player.exit')}"
                         AutomationProperties.AcceleratorKey="Escape" ToolTipService.ToolTip="{x:Bind t:AppText.Get('granary.player.exitTooltip')}">
                     <StackPanel Orientation="Horizontal" Spacing="8">
-                        <PathIcon Width="20" Height="20" Data="{x:Bind controls:HudIcons.Draw('Close', 20)}" />
+                        <controls:HudIcon Shape="Close" Size="20" />
                         <TextBlock Text="{x:Bind t:AppText.Get('web.player.exit')}" VerticalAlignment="Center" />
                     </StackPanel>
                 </Button>
@@ -196,14 +196,14 @@
                             <Button x:Name="PreviousEpisodeButton" Style="{StaticResource SiloHudTransportButtonStyle}"
                                     Command="{x:Bind ViewModel.PlayPreviousEpisodeCommand}" Visibility="{x:Bind ViewModel.HasPreviousEpisode, Mode=OneWay}"
                                     AutomationProperties.Name="{x:Bind t:AppText.Get('web.player.controls.previousEpisode')}" ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.player.controls.previousEpisode')}">
-                                <PathIcon Width="26" Height="26" Data="{x:Bind controls:HudIcons.Draw('SkipBack', 26)}" />
+                                <controls:HudIcon Shape="SkipBack" Size="26" />
                             </Button>
                         </Grid>
                         <!-- A curved arrow with the seconds inside it. -->
                         <Button x:Name="SkipBackButton" Style="{StaticResource SiloHudTransportButtonStyle}" VerticalAlignment="Center" Command="{x:Bind ViewModel.SkipBackCommand}"
                                 IsEnabled="{x:Bind ViewModel.CanSeek, Mode=OneWay}" AutomationProperties.AcceleratorKey="Left">
                             <Grid>
-                                <PathIcon Width="28" Height="28" Data="{x:Bind controls:HudIcons.Draw('SkipLoopBack', 28)}" />
+                                <controls:HudIcon Shape="SkipLoopBack" Size="28" />
                                 <TextBlock x:Name="SkipBackText" Margin="0,1,0,0" HorizontalAlignment="Center" VerticalAlignment="Center"
                                            FontFamily="{StaticResource SiloFontBold}" FontWeight="Bold" FontSize="9" Typography.NumeralAlignment="Tabular" />
                             </Grid>
@@ -211,13 +211,13 @@
                         <Button x:Name="PlayPauseButton" Style="{StaticResource SiloHudPlayButtonStyle}" Command="{x:Bind ViewModel.TogglePauseCommand}"
                                 AutomationProperties.Name="{x:Bind PlayPauseName(ViewModel.IsPaused), Mode=OneWay}" AutomationProperties.AcceleratorKey="Space"
                                 ToolTipService.ToolTip="{x:Bind PlayPauseToolTip(ViewModel.IsPaused), Mode=OneWay}">
-                            <PathIcon Width="26" Height="26" Data="{x:Bind PlayPauseIcon(ViewModel.IsPaused), Mode=OneWay}"
+                            <controls:HudIcon Shape="{x:Bind PlayPauseIcon(ViewModel.IsPaused), Mode=OneWay}" Size="26"
                                       Margin="{x:Bind PlayPauseIconMargin(ViewModel.IsPaused), Mode=OneWay}" />
                         </Button>
                         <Button x:Name="SkipForwardButton" Style="{StaticResource SiloHudTransportButtonStyle}" VerticalAlignment="Center" Command="{x:Bind ViewModel.SkipForwardCommand}"
                                 IsEnabled="{x:Bind ViewModel.CanSeek, Mode=OneWay}" AutomationProperties.AcceleratorKey="Right">
                             <Grid>
-                                <PathIcon Width="28" Height="28" Data="{x:Bind controls:HudIcons.Draw('SkipLoopForward', 28)}" />
+                                <controls:HudIcon Shape="SkipLoopForward" Size="28" />
                                 <TextBlock x:Name="SkipForwardText" Margin="0,1,0,0" HorizontalAlignment="Center" VerticalAlignment="Center"
                                            FontFamily="{StaticResource SiloFontBold}" FontWeight="Bold" FontSize="9" Typography.NumeralAlignment="Tabular" />
                             </Grid>
@@ -226,7 +226,7 @@
                             <Button x:Name="NextEpisodeButton" Style="{StaticResource SiloHudTransportButtonStyle}"
                                     Command="{x:Bind ViewModel.PlayNextEpisodeCommand}" Visibility="{x:Bind ViewModel.HasNextEpisode, Mode=OneWay}"
                                     AutomationProperties.Name="{x:Bind t:AppText.Get('web.player.controls.nextEpisode')}" ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.player.controls.nextEpisode')}">
-                                <PathIcon Width="26" Height="26" Data="{x:Bind controls:HudIcons.Draw('SkipForward', 26)}" />
+                                <controls:HudIcon Shape="SkipForward" Size="26" />
                             </Button>
                         </Grid>
                     </StackPanel>
@@ -244,7 +244,7 @@
                         -->
                         <Button x:Name="RemoteButton" Style="{StaticResource SiloHudIconButtonStyle}" Visibility="{x:Bind Remote.IsActive, Mode=OneWay}"
                                 AutomationProperties.Name="{x:Bind RemoteActiveText}" ToolTipService.ToolTip="{x:Bind RemoteActiveText}">
-                            <PathIcon Width="22" Height="22" Data="{x:Bind controls:HudIcons.Draw('Smartphone', 22)}" />
+                            <controls:HudIcon Shape="Smartphone" Size="22" />
                             <Button.Flyout>
                                 <Flyout x:Name="RemoteMenu" Placement="TopEdgeAlignedRight" FlyoutPresenterStyle="{StaticResource SiloHudMenuStyle}">
                                     <Button Style="{StaticResource SiloHudMenuItemStyle}" Click="OnDisconnectRemoteClick"
@@ -269,9 +269,9 @@
                                     AutomationProperties.Name="{x:Bind MuteName(ViewModel.IsMuted), Mode=OneWay}" AutomationProperties.AcceleratorKey="M"
                                     ToolTipService.ToolTip="{x:Bind MuteToolTip(ViewModel.IsMuted), Mode=OneWay}">
                                 <Grid>
-                                    <PathIcon Width="22" Height="22" Data="{x:Bind controls:HudIcons.Draw('Volume', 22)}"
+                                    <controls:HudIcon Shape="Volume" Size="22"
                                               Visibility="{x:Bind ShowsSound(ViewModel.IsMuted, ViewModel.Volume), Mode=OneWay}" />
-                                    <PathIcon Width="22" Height="22" Data="{x:Bind controls:HudIcons.Draw('VolumeOff', 22)}"
+                                    <controls:HudIcon Shape="VolumeOff" Size="22"
                                               Visibility="{x:Bind ShowsSilence(ViewModel.IsMuted, ViewModel.Volume), Mode=OneWay}" />
                                 </Grid>
                             </Button>
@@ -296,7 +296,7 @@
                                 AutomationProperties.Name="{x:Bind t:AppText.Get('web.player.sleepTimer.trigger')}" AutomationProperties.ItemStatus="{x:Bind ViewModel.SleepTimerStatus, Mode=OneWay}"
                                 ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.player.sleepTimer.trigger')}">
                             <StackPanel Orientation="Horizontal" Spacing="6">
-                                <PathIcon Width="22" Height="22" Data="{x:Bind controls:HudIcons.Draw('Moon', 22)}" />
+                                <controls:HudIcon Shape="Moon" Size="22" />
                                 <TextBlock Text="{x:Bind ViewModel.SleepTimerText, Mode=OneWay}" Style="{StaticResource SiloHudRailLabelStyle}"
                                            Visibility="{x:Bind ViewModel.IsSleepTimerOn, Mode=OneWay}" Typography.NumeralAlignment="Tabular" />
                             </StackPanel>
@@ -330,7 +330,7 @@
                             <Button x:Name="AudioButton" Style="{StaticResource SiloHudIconButtonStyle}" Padding="{x:Bind LabelledPadding(Hud.ShowsRailLabels), Mode=OneWay}"
                                     IsEnabled="{x:Bind ViewModel.CanChooseAudio, Mode=OneWay}" AutomationProperties.Name="{x:Bind AudioName(ViewModel.AudioLabel), Mode=OneWay}">
                                 <StackPanel Orientation="Horizontal" Spacing="6">
-                                    <PathIcon Width="22" Height="22" Data="{x:Bind controls:HudIcons.Draw('AudioLines', 22)}" />
+                                    <controls:HudIcon Shape="AudioLines" Size="22" />
                                     <TextBlock Text="{x:Bind ViewModel.AudioLabel, Mode=OneWay}" Style="{StaticResource SiloHudRailLabelStyle}"
                                                Visibility="{x:Bind Hud.ShowsRailLabels, Mode=OneWay}" />
                                 </StackPanel>
@@ -351,7 +351,7 @@
                                                                     <ColumnDefinition Width="*" />
                                                                     <ColumnDefinition Width="Auto" />
                                                                 </Grid.ColumnDefinitions>
-                                                                <PathIcon Width="18" Height="18" Margin="0,1,0,0" VerticalAlignment="Top" Data="{x:Bind controls:HudIcons.Draw('Check', 18)}"
+                                                                <controls:HudIcon Shape="Check" Size="18" Margin="0,1,0,0" VerticalAlignment="Top"
                                                                           Foreground="{StaticResource SiloHudLampBrush}" Visibility="{x:Bind IsSelected}" />
                                                                 <StackPanel Grid.Column="1" Spacing="2">
                                                                     <TextBlock Text="{x:Bind Title}" FontFamily="{x:Bind controls:PlayerMenus.RowFont(IsSelected)}" TextWrapping="Wrap" MaxLines="2"
@@ -379,7 +379,7 @@
                                 AutomationProperties.Name="{x:Bind SubtitleName(ViewModel.SubtitleLabel), Mode=OneWay}"
                                 AutomationProperties.AcceleratorKey="C" ToolTipService.ToolTip="{x:Bind t:AppText.Get('granary.player.subtitlesTooltip')}">
                             <StackPanel Orientation="Horizontal" Spacing="6">
-                                <PathIcon Width="22" Height="22" Data="{x:Bind SubtitleIcon(ViewModel.IsSubtitleOn), Mode=OneWay}" />
+                                <controls:HudIcon Shape="{x:Bind SubtitleIcon(ViewModel.IsSubtitleOn), Mode=OneWay}" Size="22" />
                                 <TextBlock Text="{x:Bind ViewModel.SubtitleLabel, Mode=OneWay}" Style="{StaticResource SiloHudRailLabelStyle}"
                                            Visibility="{x:Bind Hud.ShowsRailLabels, Mode=OneWay}" />
                             </StackPanel>
@@ -401,7 +401,7 @@
                                                                     <ColumnDefinition Width="18" />
                                                                     <ColumnDefinition Width="*" />
                                                                 </Grid.ColumnDefinitions>
-                                                                <PathIcon Width="18" Height="18" Data="{x:Bind controls:HudIcons.Draw('Check', 18)}"
+                                                                <controls:HudIcon Shape="Check" Size="18"
                                                                           Foreground="{StaticResource SiloHudLampBrush}" Visibility="{x:Bind IsSelected}" />
                                                                 <StackPanel Grid.Column="1" Spacing="2">
                                                                     <Grid ColumnSpacing="12">
@@ -437,14 +437,14 @@
                                             <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6">
                                                 <Button Style="{StaticResource SiloHudMiniButtonStyle}" Click="OnSubtitleEarlierClick"
                                                         IsEnabled="{x:Bind ViewModel.CanDelayEarlier, Mode=OneWay}" AutomationProperties.Name="{x:Bind SubtitleEarlierName}">
-                                                    <PathIcon Width="16" Height="16" Data="{x:Bind controls:HudIcons.Draw('Minus', 16)}" />
+                                                    <controls:HudIcon Shape="Minus" Size="16" />
                                                 </Button>
                                                 <TextBlock MinWidth="68" Text="{x:Bind ViewModel.SubtitleDelayText, Mode=OneWay}" Style="{StaticResource SiloHudMenuLabelTextStyle}"
                                                            FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" TextAlignment="Center" Typography.NumeralAlignment="Tabular"
                                                            AutomationProperties.LiveSetting="Polite" AutomationProperties.Name="{x:Bind controls:PlayerMenus.DelayName(ViewModel.SubtitleDelayText), Mode=OneWay}" />
                                                 <Button Style="{StaticResource SiloHudMiniButtonStyle}" Click="OnSubtitleLaterClick"
                                                         IsEnabled="{x:Bind ViewModel.CanDelayLater, Mode=OneWay}" AutomationProperties.Name="{x:Bind SubtitleLaterName}">
-                                                    <PathIcon Width="16" Height="16" Data="{x:Bind controls:HudIcons.Draw('Plus', 16)}" />
+                                                    <controls:HudIcon Shape="Plus" Size="16" />
                                                 </Button>
                                                 <Button Style="{StaticResource SiloHudMiniButtonStyle}" Click="OnSubtitleDelayResetClick"
                                                         IsEnabled="{x:Bind ViewModel.CanResetSubtitleDelay, Mode=OneWay}" AutomationProperties.Name="{x:Bind t:AppText.Get('web.subtitles.menu.resetDelayLabel')}">
@@ -505,7 +505,7 @@
                                         <Button x:Name="AddSubtitlesButton" Style="{StaticResource SiloHudMenuItemStyle}" Click="OnAddSubtitlesClick"
                                                 AutomationProperties.Name="{x:Bind t:AppText.Get('web.subtitles.menu.addSubtitles')}">
                                             <StackPanel Orientation="Horizontal" Spacing="12">
-                                                <PathIcon Width="20" Height="20" Data="{x:Bind controls:HudIcons.Draw('Plus', 20)}" Foreground="{StaticResource SiloHudAshBrush}" />
+                                                <controls:HudIcon Shape="Plus" Size="20" Foreground="{StaticResource SiloHudAshBrush}" />
                                                 <TextBlock Text="{x:Bind t:AppText.Get('web.subtitles.menu.addSubtitles')}" />
                                             </StackPanel>
                                         </Button>
@@ -518,7 +518,7 @@
                                                     <ColumnDefinition Width="Auto" />
                                                     <ColumnDefinition Width="*" />
                                                 </Grid.ColumnDefinitions>
-                                                <PathIcon Width="20" Height="20" Data="{x:Bind controls:HudIcons.Draw('Languages', 20)}" Foreground="{StaticResource SiloHudAshBrush}" />
+                                                <controls:HudIcon Shape="Languages" Size="20" Foreground="{StaticResource SiloHudAshBrush}" />
                                                 <StackPanel Grid.Column="1" Spacing="2">
                                                     <TextBlock Text="{x:Bind SubtitleAi.MenuLabel, Mode=OneWay}" TextWrapping="Wrap" />
                                                     <TextBlock Text="{x:Bind SubtitleAi.StatusText, Mode=OneWay}" Style="{StaticResource SiloHudMenuSecondaryTextStyle}"
@@ -529,7 +529,7 @@
                                         <Button x:Name="AppearanceButton" Style="{StaticResource SiloHudMenuItemStyle}" Click="OnAppearanceClick"
                                                 AutomationProperties.Name="{x:Bind t:AppText.Get('web.subtitles.menu.appearance')}">
                                             <StackPanel Orientation="Horizontal" Spacing="12">
-                                                <PathIcon Width="20" Height="20" Data="{x:Bind controls:HudIcons.Draw('Sliders', 20)}" Foreground="{StaticResource SiloHudAshBrush}" />
+                                                <controls:HudIcon Shape="Sliders" Size="20" Foreground="{StaticResource SiloHudAshBrush}" />
                                                 <TextBlock Text="{x:Bind t:AppText.Get('web.subtitles.menu.appearance')}" />
                                             </StackPanel>
                                         </Button>
@@ -546,7 +546,7 @@
                                 Visibility="{x:Bind ShowsInRailWith(ViewModel.HasChapters, ViewModel.Bar.Chapters, Hud.IsCompact), Mode=OneWay}"
                                 AutomationProperties.Name="{x:Bind t:AppText.Get('web.player.chaptersMenu.trigger')}" ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.player.chaptersMenu.trigger')}">
                             <StackPanel Orientation="Horizontal" Spacing="6">
-                                <PathIcon Width="22" Height="22" Data="{x:Bind controls:HudIcons.Draw('Chapters', 22)}" />
+                                <controls:HudIcon Shape="Chapters" Size="22" />
                                 <TextBlock Text="{x:Bind t:AppText.Get('web.player.chaptersMenu.trigger')}" Style="{StaticResource SiloHudRailLabelStyle}"
                                            Visibility="{x:Bind Hud.ShowsRailLabels, Mode=OneWay}" />
                             </StackPanel>
@@ -609,7 +609,7 @@
                                 ToolTipService.ToolTip="{x:Bind SettingsTip(ViewModel.StreamMethod), Mode=OneWay}">
                             <StackPanel Orientation="Horizontal" Spacing="6">
                                 <Grid VerticalAlignment="Center">
-                                    <PathIcon Width="22" Height="22" Data="{x:Bind controls:HudIcons.Draw('Settings', 22)}" />
+                                    <controls:HudIcon Shape="Settings" Size="22" />
                                     <!-- Over the icon's inner ring, 7 px across. Not rounded to whole pixels, so it stays on its centre. -->
                                     <Ellipse Width="7" Height="7" HorizontalAlignment="Center" VerticalAlignment="Center"
                                              UseLayoutRounding="False" IsHitTestVisible="False"
@@ -647,14 +647,14 @@
                                             <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
                                                 <Button Style="{StaticResource SiloHudMiniButtonStyle}" Click="OnAudioEarlierClick"
                                                         IsEnabled="{x:Bind ViewModel.CanDelayAudioEarlier, Mode=OneWay}" AutomationProperties.Name="{x:Bind AudioEarlierName}">
-                                                    <PathIcon Width="16" Height="16" Data="{x:Bind controls:HudIcons.Draw('Minus', 16)}" />
+                                                    <controls:HudIcon Shape="Minus" Size="16" />
                                                 </Button>
                                                 <TextBlock MinWidth="60" Text="{x:Bind ViewModel.AudioDelayText, Mode=OneWay}" Style="{StaticResource SiloHudMenuLabelTextStyle}"
                                                            FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" TextAlignment="Center" Typography.NumeralAlignment="Tabular"
                                                            AutomationProperties.LiveSetting="Polite" AutomationProperties.Name="{x:Bind controls:PlayerMenus.AudioDelayName(ViewModel.AudioDelayText), Mode=OneWay}" />
                                                 <Button Style="{StaticResource SiloHudMiniButtonStyle}" Click="OnAudioLaterClick"
                                                         IsEnabled="{x:Bind ViewModel.CanDelayAudioLater, Mode=OneWay}" AutomationProperties.Name="{x:Bind AudioLaterName}">
-                                                    <PathIcon Width="16" Height="16" Data="{x:Bind controls:HudIcons.Draw('Plus', 16)}" />
+                                                    <controls:HudIcon Shape="Plus" Size="16" />
                                                 </Button>
                                                 <Button Style="{StaticResource SiloHudMiniButtonStyle}" Click="OnAudioDelayResetClick"
                                                         IsEnabled="{x:Bind ViewModel.CanResetAudioDelay, Mode=OneWay}" AutomationProperties.Name="{x:Bind t:AppText.Get('granary.player.audioDelayReset')}">
@@ -678,7 +678,7 @@
                                                                     <ColumnDefinition Width="*" />
                                                                     <ColumnDefinition Width="Auto" />
                                                                 </Grid.ColumnDefinitions>
-                                                                <PathIcon Width="18" Height="18" Data="{x:Bind controls:HudIcons.Draw('Check', 18)}"
+                                                                <controls:HudIcon Shape="Check" Size="18"
                                                                           Foreground="{StaticResource SiloHudLampBrush}" Visibility="{x:Bind IsPlaying}" />
                                                                 <TextBlock Grid.Column="1" Text="{x:Bind Label}" FontFamily="{x:Bind controls:PlayerMenus.RowFont(IsPlaying)}" TextTrimming="CharacterEllipsis"
                                                                            VerticalAlignment="Center" />
@@ -707,7 +707,7 @@
                                                                     <ColumnDefinition Width="*" />
                                                                     <ColumnDefinition Width="Auto" />
                                                                 </Grid.ColumnDefinitions>
-                                                                <PathIcon Width="18" Height="18" Data="{x:Bind controls:HudIcons.Draw('Check', 18)}"
+                                                                <controls:HudIcon Shape="Check" Size="18"
                                                                           Foreground="{StaticResource SiloHudLampBrush}" Visibility="{x:Bind IsSelected}" />
                                                                 <TextBlock Grid.Column="1" Text="{x:Bind Label}" FontFamily="{x:Bind controls:PlayerMenus.RowFont(IsSelected)}" TextWrapping="Wrap"
                                                                            VerticalAlignment="Center" />
@@ -731,7 +731,7 @@
                         <Button x:Name="MoreButton" controls:PlayerRail.Section="2" Style="{StaticResource SiloHudIconButtonStyle}"
                                 Visibility="{x:Bind ShowsMore(ViewModel.Bar, Hud.IsCompact, ViewModel.CanEditMarkers, Report.IsOffered, ViewModel.ShowsSleepTimer, ViewModel.HasAudioTracks, ViewModel.HasChapters), Mode=OneWay}"
                                 AutomationProperties.Name="{x:Bind t:AppText.Get('web.player.controls.moreOptions')}" ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.player.controls.more')}">
-                            <PathIcon Width="22" Height="22" Data="{x:Bind controls:HudIcons.Draw('More', 22)}" />
+                            <controls:HudIcon Shape="More" Size="22" />
                             <Button.Flyout>
                                 <Flyout x:Name="MoreMenu" Placement="TopEdgeAlignedRight" FlyoutPresenterStyle="{StaticResource SiloHudMenuStyle}">
                                     <StackPanel x:Name="MoreRows" XYFocusKeyboardNavigation="Enabled">
@@ -746,9 +746,9 @@
                                                 <Button Style="{StaticResource SiloHudIconButtonStyle}" Command="{x:Bind ViewModel.ToggleMuteCommand}"
                                                         AutomationProperties.Name="{x:Bind MuteName(ViewModel.IsMuted), Mode=OneWay}">
                                                     <Grid>
-                                                        <PathIcon Width="22" Height="22" Data="{x:Bind controls:HudIcons.Draw('Volume', 22)}"
+                                                        <controls:HudIcon Shape="Volume" Size="22"
                                                                   Visibility="{x:Bind ShowsSound(ViewModel.IsMuted, ViewModel.Volume), Mode=OneWay}" />
-                                                        <PathIcon Width="22" Height="22" Data="{x:Bind controls:HudIcons.Draw('VolumeOff', 22)}"
+                                                        <controls:HudIcon Shape="VolumeOff" Size="22"
                                                                   Visibility="{x:Bind ShowsSilence(ViewModel.IsMuted, ViewModel.Volume), Mode=OneWay}" />
                                                     </Grid>
                                                 </Button>
@@ -763,7 +763,7 @@
                                                     <ColumnDefinition Width="Auto" />
                                                     <ColumnDefinition Width="*" />
                                                 </Grid.ColumnDefinitions>
-                                                <PathIcon Width="20" Height="20" Data="{x:Bind controls:HudIcons.Draw('Moon', 20)}" Foreground="{StaticResource SiloHudAshBrush}" />
+                                                <controls:HudIcon Shape="Moon" Size="20" Foreground="{StaticResource SiloHudAshBrush}" />
                                                 <TextBlock Grid.Column="1" Text="{x:Bind MoreSleepText(ViewModel.IsSleepTimerOn, ViewModel.SleepTimerText), Mode=OneWay}" Typography.NumeralAlignment="Tabular" />
                                             </Grid>
                                         </Button>
@@ -771,7 +771,7 @@
                                                 Visibility="{x:Bind ShowsInMoreWith(ViewModel.HasAudioTracks, ViewModel.Bar.Audio, Hud.IsCompact), Mode=OneWay}"
                                                 AutomationProperties.Name="{x:Bind AudioName(ViewModel.AudioLabel), Mode=OneWay}">
                                             <StackPanel Orientation="Horizontal" Spacing="12">
-                                                <PathIcon Width="20" Height="20" Data="{x:Bind controls:HudIcons.Draw('AudioLines', 20)}" Foreground="{StaticResource SiloHudAshBrush}" />
+                                                <controls:HudIcon Shape="AudioLines" Size="20" Foreground="{StaticResource SiloHudAshBrush}" />
                                                 <TextBlock Text="{x:Bind t:AppText.Get('web.player.audioMenu.trigger')}" />
                                             </StackPanel>
                                         </Button>
@@ -779,7 +779,7 @@
                                                 Visibility="{x:Bind ShowsInMoreWith(ViewModel.HasChapters, ViewModel.Bar.Chapters, Hud.IsCompact), Mode=OneWay}"
                                                 AutomationProperties.Name="{x:Bind t:AppText.Get('web.player.chaptersMenu.trigger')}">
                                             <StackPanel Orientation="Horizontal" Spacing="12">
-                                                <PathIcon Width="20" Height="20" Data="{x:Bind controls:HudIcons.Draw('Chapters', 20)}" Foreground="{StaticResource SiloHudAshBrush}" />
+                                                <controls:HudIcon Shape="Chapters" Size="20" Foreground="{StaticResource SiloHudAshBrush}" />
                                                 <TextBlock Text="{x:Bind t:AppText.Get('web.player.chaptersMenu.trigger')}" />
                                             </StackPanel>
                                         </Button>
@@ -792,7 +792,7 @@
                                                     <ColumnDefinition Width="*" />
                                                     <ColumnDefinition Width="Auto" />
                                                 </Grid.ColumnDefinitions>
-                                                <PathIcon Width="20" Height="20" Data="{x:Bind controls:HudIcons.Draw('Fill', 20)}" Foreground="{StaticResource SiloHudAshBrush}" />
+                                                <controls:HudIcon Shape="Fill" Size="20" Foreground="{StaticResource SiloHudAshBrush}" />
                                                 <TextBlock Grid.Column="1" Text="{x:Bind t:AppText.Get('web.player.controls.fillScreen')}" VerticalAlignment="Center" />
                                                 <controls:HudSwitch Grid.Column="2" IsOn="{x:Bind ViewModel.IsFillingScreen, Mode=OneWay}" />
                                             </Grid>
@@ -805,7 +805,7 @@
                                                     <ColumnDefinition Width="*" />
                                                     <ColumnDefinition Width="Auto" />
                                                 </Grid.ColumnDefinitions>
-                                                <PathIcon Width="20" Height="20" Data="{x:Bind controls:HudIcons.Draw('Info', 20)}" Foreground="{StaticResource SiloHudAshBrush}" />
+                                                <controls:HudIcon Shape="Info" Size="20" Foreground="{StaticResource SiloHudAshBrush}" />
                                                 <TextBlock Grid.Column="1" Text="{x:Bind t:AppText.Get('web.player.controls.playbackInfo')}" VerticalAlignment="Center" />
                                                 <controls:HudSwitch Grid.Column="2" IsOn="{x:Bind ViewModel.IsPlaybackInfoShown, Mode=OneWay}" />
                                             </Grid>
@@ -820,7 +820,7 @@
                                                     <ColumnDefinition Width="*" />
                                                     <ColumnDefinition Width="Auto" />
                                                 </Grid.ColumnDefinitions>
-                                                <PathIcon Width="20" Height="20" Data="{x:Bind controls:HudIcons.Draw('Tags', 20)}" Foreground="{StaticResource SiloHudAshBrush}" />
+                                                <controls:HudIcon Shape="Tags" Size="20" Foreground="{StaticResource SiloHudAshBrush}" />
                                                 <TextBlock Grid.Column="1" Text="{x:Bind t:AppText.Get('web.player.controls.editMarkers')}" VerticalAlignment="Center" />
                                                 <controls:HudSwitch Grid.Column="2" IsOn="{x:Bind ViewModel.MarkerEditor.IsEditing, Mode=OneWay}" />
                                             </Grid>
@@ -829,14 +829,14 @@
                                         <Button x:Name="MoreMiniViewRow" Style="{StaticResource SiloHudMenuItemStyle}" Click="OnMoreMiniViewClick" Visibility="{x:Bind ViewModel.Bar.MiniView, Mode=OneWay}"
                                                 AutomationProperties.Name="{x:Bind t:AppText.Get('granary.player.miniView')}" AutomationProperties.AcceleratorKey="P" ToolTipService.ToolTip="{x:Bind t:AppText.Get('granary.player.miniViewTooltip')}">
                                             <StackPanel Orientation="Horizontal" Spacing="12">
-                                                <PathIcon Width="20" Height="20" Data="{x:Bind controls:HudIcons.Draw('PictureInPicture', 20)}" Foreground="{StaticResource SiloHudAshBrush}" />
+                                                <controls:HudIcon Shape="PictureInPicture" Size="20" Foreground="{StaticResource SiloHudAshBrush}" />
                                                 <TextBlock Text="{x:Bind t:AppText.Get('granary.player.miniView')}" />
                                             </StackPanel>
                                         </Button>
                                         <Button Style="{StaticResource SiloHudMenuItemStyle}" Click="OnReportClick" Visibility="{x:Bind Report.IsOffered, Mode=OneWay}"
                                                 AutomationProperties.Name="{x:Bind issues:ReportProblemViewModel.EntryLabel}">
                                             <StackPanel Orientation="Horizontal" Spacing="12">
-                                                <PathIcon Width="20" Height="20" Data="{x:Bind controls:HudIcons.Draw('Flag', 20)}" Foreground="{StaticResource SiloHudAshBrush}" />
+                                                <controls:HudIcon Shape="Flag" Size="20" Foreground="{StaticResource SiloHudAshBrush}" />
                                                 <TextBlock Text="{x:Bind issues:ReportProblemViewModel.EntryLabel}" />
                                             </StackPanel>
                                         </Button>
@@ -848,7 +848,7 @@
                                 Visibility="{x:Bind ViewModel.Bar.FullScreen, Mode=OneWay}"
                                 AutomationProperties.Name="{x:Bind FullScreenName(IsFullScreen), Mode=OneWay}" AutomationProperties.AcceleratorKey="F"
                                 ToolTipService.ToolTip="{x:Bind FullScreenToolTip(IsFullScreen), Mode=OneWay}">
-                            <PathIcon Width="22" Height="22" Data="{x:Bind FullScreenIcon(IsFullScreen), Mode=OneWay}" />
+                            <controls:HudIcon Shape="{x:Bind FullScreenIcon(IsFullScreen), Mode=OneWay}" Size="22" />
                         </Button>
                     </controls:PlayerRail>
                 </controls:PlayerDockRow>
@@ -884,7 +884,7 @@
                     </Button>
                     <Button Grid.Column="2" Style="{StaticResource SiloHudIconButtonStyle}"
                             Command="{x:Bind ViewModel.TogglePlaybackInfoCommand}" AutomationProperties.Name="{x:Bind t:AppText.Get('web.player.info.close')}">
-                        <PathIcon Width="22" Height="22" Data="{x:Bind controls:HudIcons.Draw('Close', 22)}" />
+                        <controls:HudIcon Shape="Close" Size="22" />
                     </Button>
                 </Grid>
                 <ScrollViewer Grid.Row="1" Padding="16,4,16,12" HorizontalScrollMode="Disabled" HorizontalScrollBarVisibility="Disabled"
@@ -1151,7 +1151,7 @@
                     </Border>
                     <StackPanel Orientation="Horizontal" Spacing="8" Margin="20,0,16,0" VerticalAlignment="Center">
                         <TextBlock Text="{x:Bind ViewModel.SkipLabel, Mode=OneWay}" VerticalAlignment="Center" />
-                        <PathIcon Width="20" Height="20" Data="{x:Bind controls:HudIcons.Draw('SkipForward', 20)}" />
+                        <controls:HudIcon Shape="SkipForward" Size="20" />
                     </StackPanel>
                 </Grid>
             </Button>
