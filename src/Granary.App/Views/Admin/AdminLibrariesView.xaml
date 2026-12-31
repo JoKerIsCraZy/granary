@@ -57,7 +57,7 @@
         <ProgressBar IsIndeterminate="{x:Bind ViewModel.Busy, Mode=OneWay}" Visibility="{x:Bind ViewModel.Busy, Mode=OneWay}"
                      Height="2" Margin="0,-13,0,-9" />
         <InfoBar IsClosable="False" IsOpen="{x:Bind ViewModel.HasMessage, Mode=OneWay}" Message="{x:Bind ViewModel.Message, Mode=OneWay}"
-                 Severity="{x:Bind Severity(ViewModel.IsError), Mode=OneWay}" />
+                 Severity="{x:Bind Severity(ViewModel.IsError, ViewModel.Message), Mode=OneWay}" />
         <StackPanel x:Name="HealthControls" Spacing="12" Visibility="Collapsed" />
         <StackPanel x:Name="Rows" Spacing="14" />
     </StackPanel>

@@ -17,6 +17,7 @@ public sealed partial class AdminLibrariesViewModel(ISessionManager session, IUi
     private readonly HashSet<string> _jobCursors = new(StringComparer.Ordinal);
     private string? _nextJob;
     private bool _loadedHistory;
+    private bool _jobsUnsupported;
     public bool DirectoryLoaded { get; private set; }
     private IReadOnlyList<LibraryMonitor> _monitors = [];
     private IReadOnlyList<LibraryPreviews> _previews = [];
@@ -77,6 +78,7 @@ public sealed partial class AdminLibrariesViewModel(ISessionManager session, IUi
         Libraries = [];
         DirectoryLoaded = false;
         _loadedHistory = false;
+        _jobsUnsupported = false;
         Jobs = [];
         _nextJob = null;
         _jobCursors.Clear();
@@ -135,7 +137,8 @@ public sealed partial class AdminLibrariesViewModel(ISessionManager session, IUi
         var capabilities = OptionalAsync(api.SupportAsync(actor, token), token);
         var monitoring = OptionalAsync(api.MonitoringAsync(actor, token), token);
         var previews = OptionalAsync(api.PreviewsAsync(actor, token), token);
-        var jobs = OptionalAsync(api.JobsAsync(actor, null, token), token);
+        _jobsUnsupported = false;
+        var jobs = FirstJobsAsync(actor, token);
         var queues = OptionalAsync(api.QueuesAsync(actor, token), token);
         var unmatched = OptionalAsync(api.HealthAsync(actor, new("unmatched-items"), null, token), token);
         await Task.WhenAll(capabilities, monitoring, previews, jobs, queues, unmatched);
@@ -179,6 +182,20 @@ public sealed partial class AdminLibrariesViewModel(ISessionManager session, IUi
         }
     }
 
+    private async Task<LibraryPageResult<LibraryJob>?> FirstJobsAsync(AdminActor actor, CancellationToken token)
+    {
+        try
+        {
+            return await api.JobsAsync(actor, null, token);
+        }
+        catch (Exception ex) when (Live(token) && Expected(ex))
+        {
+            // Only an explicit "not supported" response suppresses polling until a manual refresh.
+            _jobsUnsupported = ex is SiloApiException { Status: 404 or 405 or 501 };
+            return null;
+        }
+    }
+
     private void SetJobs(LibraryPageResult<LibraryJob> page, bool first)
     {
         if (page.Items is null || page.Items.Any(job => job is null || !Valid(job.Id) || job.Kind != "library_refresh"))
@@ -206,9 +223,9 @@ public sealed partial class AdminLibrariesViewModel(ISessionManager session, IUi
 
     // The first page changes as jobs arrive. Keep the continuation for already opened pages and
     // fetch only retained active jobs by ID: a completed job must stop blocking a new refresh.
-    public Task PollJobsAsync() => !JobsAvailable && Jobs.Count == 0 ? Task.CompletedTask : ExecuteAsync(async (a, token) =>
+    public Task PollJobsAsync() => _jobsUnsupported ? Task.CompletedTask : ExecuteAsync(async (a, token) =>
     {
-        var first = await OptionalAsync(api.JobsAsync(a, null, token), token);
+        var first = await FirstJobsAsync(a, token);
         if (!Live(token) || first?.Items is null || first.Items.Any(j => j is null || !Valid(j.Id) || j.Kind != "library_refresh"))
         {
             return;

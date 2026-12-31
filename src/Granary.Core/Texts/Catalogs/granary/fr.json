@@ -45,6 +45,7 @@
   "granary.admin.libraries.advanced.dialogueProcessingNoProviderEnabled": "Aucun fournisseur de texte n’est défini ; rien n’est donc envoyé. Configurez-en un dans Services d’IA.",
   "granary.admin.libraries.advanced.dialogueProcessingUnavailable": "Configurez d’abord un fournisseur de texte dans Services d’IA.",
   "granary.admin.libraries.column.filePath": "Chemin du fichier",
+  "granary.admin.libraries.refreshAfterSave": "La modification a été enregistrée. Actualisez l’état du catalogue pour voir la liste à jour.",
   "granary.admin.libraries.unlinkedEpisodeFiles.description": "Ces fichiers appartiennent à une série, mais ne sont liés à aucun épisode : ils n’apparaissent donc dans aucune saison. Renommez le fichier pour y inclure un numéro de saison et d’épisode, comme S01E02, ou S00E05 pour un épisode spécial (E00 n’est pas pris en charge), puis analysez la bibliothèque. Si le nom du fichier est déjà correct, utilisez plutôt Actualiser les métadonnées sur la page de la série.",
   "granary.admin.libraries.unlinkedEpisodeFiles.empty": "Aucun fichier d’épisode non lié.",
   "granary.admin.libraries.unlinkedEpisodeFiles.filterPlaceholder": "Filtrer par titre, chemin ou bibliothèque…",

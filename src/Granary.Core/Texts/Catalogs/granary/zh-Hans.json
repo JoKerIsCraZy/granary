@@ -45,6 +45,7 @@
   "granary.admin.libraries.advanced.dialogueProcessingNoProviderEnabled": "未设置文本提供商，因此不会发送任何内容。请在AI服务中设置。",
   "granary.admin.libraries.advanced.dialogueProcessingUnavailable": "请先在AI服务中设置文本提供商。",
   "granary.admin.libraries.column.filePath": "文件路径",
+  "granary.admin.libraries.refreshAfterSave": "更改已保存。请刷新目录健康状况以查看更新后的列表。",
   "granary.admin.libraries.unlinkedEpisodeFiles.description": "这些文件属于某部剧集，但未关联到任何一集，因此不会出现在任何一季中。请重命名文件，使其包含季和集编号，例如S01E02，特别篇则用S00E05（不支持E00），然后扫描媒体库。如果文件名已经正确，请改为在剧集页面使用刷新元数据。",
   "granary.admin.libraries.unlinkedEpisodeFiles.empty": "没有未关联的单集文件。",
   "granary.admin.libraries.unlinkedEpisodeFiles.filterPlaceholder": "按标题、路径或媒体库筛选……",

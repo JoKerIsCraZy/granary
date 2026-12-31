@@ -223,13 +223,36 @@ public sealed partial class AdminLibrariesViewModel
             {
                 return;
             }
-            await ReloadIssuesAsync(a, token);
-            if (Live(token))
-            {
-                Notify(ignore ? AppText.Get("web.admin.libraries.toast.ignored", "title", issue.Title ?? issue.ContentId)
-                    : AppText.Get("web.admin.libraries.toast.restored", "title", issue.Title ?? issue.ContentId));
-            }
+            await ReloadAfterSaveAsync(a, token, ignore ? AppText.Get("web.admin.libraries.toast.ignored", "title", issue.Title ?? issue.ContentId)
+                : AppText.Get("web.admin.libraries.toast.restored", "title", issue.Title ?? issue.ContentId));
         }, Text(ignore ? "ignoreFailed" : "restoreFailed"));
+    }
+
+    public static string SavedWarning => AppText.Get("granary.admin.libraries.refreshAfterSave");
+
+    // A successful write must close its dialog even if the next GET fails. Access loss still invalidates the visit.
+    private async Task ReloadAfterSaveAsync(AdminActor actor, CancellationToken token, string? success = null)
+    {
+        try
+        {
+            if (Query.Area == "roots")
+            {
+                await LoadHealthAsync(actor, Query, token);
+            }
+            else
+            {
+                await ReloadIssuesAsync(actor, token);
+            }
+        }
+        catch (Exception ex) when (Live(token) && Expected(ex))
+        {
+            Notify(SavedWarning);
+            return;
+        }
+        if (success is not null && Live(token))
+        {
+            Notify(success);
+        }
     }
 
     private async Task ReloadIssuesAsync(AdminActor actor, CancellationToken token)
@@ -261,11 +284,7 @@ public sealed partial class AdminLibrariesViewModel
             {
                 return;
             }
-            await LoadHealthAsync(a, Query, token);
-            if (Live(token))
-            {
-                Notify(Text(edit is null ? "rootOverrideRemoved" : "rootOverrideSaved"));
-            }
+            await ReloadAfterSaveAsync(a, token, Text(edit is null ? "rootOverrideRemoved" : "rootOverrideSaved"));
         }, Text(edit is null ? "rootOverrideRemoveFailed" : "rootOverrideSaveFailed"));
     }
 
@@ -311,7 +330,7 @@ public sealed partial class AdminLibrariesViewModel
             {
                 throw new JsonException();
             }
-            await ReloadIssuesAsync(a, token);
+            await ReloadAfterSaveAsync(a, token);
         });
     }
 }

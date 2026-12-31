@@ -145,6 +145,20 @@ public sealed class AdminLibrariesTests
     }
 
     [Fact]
+    public async Task FirstJobReadRecoversOnTheNextPollAfterTemporaryUnavailability()
+    {
+        _server.Map(Jobs, _ => BrowseFakeSilo.Problem(503, "unavailable"));
+        var vm = await OpenAsync();
+        Assert.False(vm.JobsAvailable);
+        Assert.False(vm.IsError);
+        _server.Map(Jobs, $$$"""{"items":[{{{Refresh}}}]}""");
+        await vm.PollJobsAsync();
+        Assert.True(vm.JobsAvailable);
+        Assert.Equal("a+7", vm.ActiveJob("1")?.Id);
+        Assert.False(vm.IsError);
+    }
+
+    [Fact]
     public async Task PollingReconcilesOlderActiveJobsWithoutDroppingHistory()
     {
         const string recent = """
@@ -468,6 +482,56 @@ public sealed class AdminLibrariesTests
         Assert.True(vm.IsError);
         Assert.Empty(vm.Backlog);
         Assert.Null(vm.ExpandedQueue);
+    }
+
+    [Theory]
+    [InlineData(500, true)]
+    [InlineData(403, false)]
+    public async Task CommittedMatchCannotBeRepeatedAfterReloadFails(int status, bool allowed)
+    {
+        const string list = Root + "/unmatched-items";
+        const string apply = "api/v2/admin/items/55/match/apply";
+        _server.Map(list, """{"items":[{"library_id":"1","content_id":"55","title":"A"}],"total":1}""");
+        _server.Map("api/v2/admin/items/55/match/search", """{"candidates":[{"title":"A","provider_ids":{"tmdb":"123"}}]}""");
+        _server.Map(apply, """{"content_id":"55","updated":true}""");
+        var vm = await OpenAsync();
+        await vm.HealthAsync(new("unmatched-items"));
+        var item = Assert.Single(vm.Issues);
+        await vm.SearchAsync(item, "A", null);
+        var candidate = Assert.Single(vm.Candidates);
+        _server.Map(list, _ => BrowseFakeSilo.Problem(status, "unavailable"));
+        await vm.MatchAsync(item, candidate);
+        Assert.Equal(allowed, vm.Active);
+        Assert.Equal(!allowed, vm.IsError);
+        if (allowed)
+        {
+            Assert.Equal(AdminLibrariesViewModel.SavedWarning, vm.Message);
+        }
+        Assert.Empty(vm.Issues);
+        Assert.Empty(vm.Candidates);
+        await vm.MatchAsync(item, candidate);
+        Assert.Single(_server.To(apply));
+    }
+
+    [Fact]
+    public async Task SuccessfulOverrideWithFailedRereadShowsARefreshWarning()
+    {
+        const string list = Root + "/roots";
+        const string uri = list + "/override";
+        _server.Map(list, """{"items":[{"library_id":"1","root_path":"/movies/a","active_override":{"forced_type":"movie"}}]}""");
+        _server.Map(uri, _ => BrowseFakeSilo.NoContent());
+        var vm = await OpenAsync();
+        await vm.HealthAsync(new("roots", LibraryId: "1"));
+        var item = Assert.Single(vm.Issues);
+        _server.Map(list, _ => BrowseFakeSilo.Problem(500, "unavailable"));
+        await vm.OverrideAsync(item, null);
+        Assert.False(vm.IsError);
+        Assert.Equal(AdminLibrariesViewModel.SavedWarning, vm.Message);
+        await vm.OverrideAsync(item, null);
+        Assert.Single(_server.To(uri));
+        _server.Map(list, Empty);
+        await vm.HealthAsync(vm.Query);
+        Assert.False(vm.HasMessage);
     }
 
     [Fact]

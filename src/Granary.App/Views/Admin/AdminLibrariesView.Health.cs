@@ -162,7 +162,7 @@ public sealed partial class AdminLibrariesView
         }
         if (ViewModel.Issues.Count == 0)
         {
-            if (ViewModel.IsError)
+            if (ViewModel.IsError || ViewModel.Message == AdminLibrariesViewModel.SavedWarning)
             {
                 return;
             }

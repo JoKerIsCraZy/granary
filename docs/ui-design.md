@@ -2115,6 +2115,8 @@ commands on Activity, decide requests, handle issues and manage accounts, invita
     access and offers only settings applicable to the media type. Save and Cancel stay below the scrolling form.
   - Activity groups scans by library, lists pending paths and shows metadata refresh history. A measured scan
     uses the number of processed files divided by the total. An unknown total uses an indeterminate bar.
+  - If the server saves a match, override or ignore decision but the list fails to reload, the dialog closes.
+    A warning asks for a refresh. The previous row is no longer actionable.
   - Health tiles open the unmatched list, unlinked episodes when supported, matcher backlog, ambiguous roots,
     skipped roots and stale IDs. Match shows provider candidates for an explicit selection before applying one.
 - **Requests** (`AdminRequestsView`, following Silo's `admin-requests/RequestQueue.tsx`) opens on Needs approval

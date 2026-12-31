@@ -1542,7 +1542,8 @@ routes under `/api/v2`. All are bound to the original server, administrator and 
 - `POST scan` and `scan/cancel` take a library ID. Scan All invokes `admin/tasks/scan_libraries/run`.
   `POST libraries/{id}/refresh-metadata` uses quick or full mode. Read `admin/jobs?kind=library_refresh` for progress
   and `admin/jobs/{id}` for older ongoing jobs off the first page. Use `POST library-jobs/{job_id}/cancel` to stop a cancellable job. Mount checks and guarded cleanup have distinct
-  `check-mount` and `confirm-empty-root-cleanup` actions on the library.
+  `check-mount` and `confirm-empty-root-cleanup` actions on the library. Temporary job read failures are retried
+  on the next poll. Only a 404, 405 or 501 for the list suspends polling until a manual refresh.
 - Catalog Health reads `unmatched-items`, `unlinked-episode-files`, `metadata-match-queue`, `roots`, `skipped-roots`
   and `stale-ids` under `libraries/`. It uses first-page totals, opaque cursors and library-scoped queue details and
   retry. Ignore and restore use `PUT/DELETE libraries/unmatched-items/{id}/ignore`. Overrides use `libraries/roots/override`.

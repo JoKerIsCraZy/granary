@@ -45,6 +45,7 @@
   "granary.admin.libraries.advanced.dialogueProcessingNoProviderEnabled": "テキストプロバイダーが設定されていないため、何も送信されません。AIサービスで設定してください。",
   "granary.admin.libraries.advanced.dialogueProcessingUnavailable": "先にAIサービスでテキストプロバイダーを設定してください。",
   "granary.admin.libraries.column.filePath": "ファイルパス",
+  "granary.admin.libraries.refreshAfterSave": "変更を保存しました。カタログの状態を更新すると、最新の一覧が表示されます。",
   "granary.admin.libraries.unlinkedEpisodeFiles.description": "これらのファイルはシリーズに属していますが、エピソードに関連付けられていないため、どのシーズンにも表示されません。ファイル名を変更してS01E02のようなシーズン番号とエピソード番号を含めてから（特別編の場合はS00E05。E00には対応していません）、ライブラリをスキャンしてください。ファイル名がすでに正しい場合は、代わりにシリーズのページで「メタデータを更新」を使用してください。",
   "granary.admin.libraries.unlinkedEpisodeFiles.empty": "関連付けられていないエピソードファイルはありません。",
   "granary.admin.libraries.unlinkedEpisodeFiles.filterPlaceholder": "タイトル、パス、ライブラリで絞り込み…",

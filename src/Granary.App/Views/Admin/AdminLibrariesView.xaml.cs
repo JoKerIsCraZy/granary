@@ -46,7 +46,8 @@ public sealed partial class AdminLibrariesView : UserControl
     }
 
     public AdminLibrariesViewModel ViewModel { get; }
-    public InfoBarSeverity Severity(bool error) => error ? InfoBarSeverity.Error : InfoBarSeverity.Success;
+    public InfoBarSeverity Severity(bool error, string message) => error ? InfoBarSeverity.Error
+        : message == AdminLibrariesViewModel.SavedWarning ? InfoBarSeverity.Warning : InfoBarSeverity.Success;
 
     public async Task ActivateAsync()
     {

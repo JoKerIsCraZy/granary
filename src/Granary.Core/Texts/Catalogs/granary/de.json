@@ -45,6 +45,7 @@
   "granary.admin.libraries.advanced.dialogueProcessingNoProviderEnabled": "Es ist kein Textanbieter eingerichtet, daher wird nichts gesendet. Richte einen unter KI-Dienste ein.",
   "granary.admin.libraries.advanced.dialogueProcessingUnavailable": "Richte zuerst unter KI-Dienste einen Textanbieter ein.",
   "granary.admin.libraries.column.filePath": "Dateipfad",
+  "granary.admin.libraries.refreshAfterSave": "Deine Änderung wurde gespeichert. Aktualisiere den Katalogstatus, um die neue Liste zu sehen.",
   "granary.admin.libraries.unlinkedEpisodeFiles.description": "Diese Dateien gehören zu einer Serie, sind aber nicht mit einer Folge verknüpft und erscheinen deshalb in keiner Staffel. Benenne eine Datei so um, dass sie eine Staffel- und Folgennummer wie S01E02 enthält, oder S00E05 für eine Spezialfolge (E00 wird nicht unterstützt), und scanne dann die Mediathek. Wenn der Dateiname bereits stimmt, verwende stattdessen „Metadaten aktualisieren“ auf der Seite der Serie.",
   "granary.admin.libraries.unlinkedEpisodeFiles.empty": "Keine nicht verknüpften Folgendateien.",
   "granary.admin.libraries.unlinkedEpisodeFiles.filterPlaceholder": "Nach Titel, Pfad oder Mediathek filtern…",

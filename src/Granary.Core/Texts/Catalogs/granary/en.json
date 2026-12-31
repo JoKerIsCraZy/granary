@@ -91,6 +91,8 @@
   "@granary.admin.libraries.advanced.dialogueProcessingUnavailable": { "description": "Port of web.admin.common.libraryEditor.advanced.dialogueProcessingUnavailable for the native Silo page." },
   "granary.admin.libraries.column.filePath": "File path",
   "@granary.admin.libraries.column.filePath": { "description": "Port of web.admin.libraries.column.filePath for the native Silo page." },
+  "granary.admin.libraries.refreshAfterSave": "Your change was saved. Refresh Catalog Health to see the updated list.",
+  "@granary.admin.libraries.refreshAfterSave": { "description": "Warning when a Catalog Health write succeeded and the follow-up read failed. Avoid suggesting a duplicate save." },
   "granary.admin.libraries.unlinkedEpisodeFiles.description": "These files belong to a series but aren't linked to an episode, so they don't appear in any season. Rename a file to include a season and episode number such as S01E02, or S00E05 for a special (E00 isn't supported), then scan the library. If the file name is already correct, use Refresh Metadata on the series page instead.",
   "@granary.admin.libraries.unlinkedEpisodeFiles.description": { "description": "Port of web.admin.libraries.unlinkedEpisodeFiles.description for the native Silo page." },
   "granary.admin.libraries.unlinkedEpisodeFiles.empty": "No unlinked episode files.",
