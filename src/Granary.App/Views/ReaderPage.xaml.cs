@@ -1,8 +1,10 @@
 using System.ComponentModel;
 using Granary.Core.Abstractions;
 using Granary.Core.Api.Catalog;
+using Granary.Core.Navigation;
 using Granary.Core.Reader;
 using Granary.Core.Texts;
+using Granary.Core.ViewModels.Admin;
 using Granary.Core.ViewModels.Reader;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.UI.Xaml;
@@ -21,6 +23,7 @@ public sealed partial class ReaderPage : Page, IArrivalFocus
 {
     private readonly INavigationService _navigation = App.Services.GetRequiredService<INavigationService>();
     private readonly ReaderViewModel _vm = App.Services.GetRequiredService<ReaderViewModel>();
+    private readonly ServerActivityViewModel _activity = App.Services.GetRequiredService<ServerActivityViewModel>();
     private string _id = "";
     private int _visit;
     private bool _active;
@@ -72,6 +75,8 @@ public sealed partial class ReaderPage : Page, IArrivalFocus
         }
         _active = true;
         _vm.PropertyChanged += Changed;
+        _activity.PropertyChanged += ActivityChanged;
+        KeepTopBarClear();
         _ = OpenAsync(_id);
     }
 
@@ -85,8 +90,26 @@ public sealed partial class ReaderPage : Page, IArrivalFocus
         ++_visit;
         _working = false;
         _vm.PropertyChanged -= Changed;
+        _activity.PropertyChanged -= ActivityChanged;
         StopContent();
         _ = _vm.CloseAsync();
+    }
+
+    private void ActivityChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName == nameof(ServerActivityViewModel.IsVisible))
+        {
+            KeepTopBarClear();
+        }
+    }
+
+    // The administrator's activity indicator floats over the page's top right corner (MainWindow.Activity.cs): while it shows,
+    // the bar ends where its room begins, or "File" lies under it.
+    private void KeepTopBarClear()
+    {
+        double edge = TopBar.Padding.Left;
+        double inset = _activity.IsVisible ? ActivityIndicatorPlace.InsetFor(ActualWidth, ActualWidth - edge) : 0;
+        TopBar.Padding = new Thickness(edge, 0, edge + inset, 0);
     }
 
     private void Changed(object? sender, PropertyChangedEventArgs e)
@@ -293,6 +316,7 @@ public sealed partial class ReaderPage : Page, IArrivalFocus
     {
         if (Side is not null)
         {
+            KeepTopBarClear();
             Adapt();
         }
     }

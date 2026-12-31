@@ -42,7 +42,7 @@
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
         <!-- EbookReader.tsx places the progress scrubber directly under the action strip. -->
-        <Grid Padding="14,0" ColumnSpacing="12">
+        <Grid x:Name="TopBar" Padding="14,0" ColumnSpacing="12">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="*" />
