@@ -325,82 +325,85 @@
                         </controls:SettingsRow>
                     </StackPanel>
 
-                    <StackPanel Spacing="24" Visibility="{x:Bind ViewModel.IsEnabled, Mode=OneWay}" IsHitTestVisible="{x:Bind ViewModel.CanEdit, Mode=OneWay}"
-                                Opacity="{x:Bind controls:SettingsText.Dim(ViewModel.CanEdit), Mode=OneWay}">
-                        <StackPanel Spacing="12">
-                            <TextBlock Text="{x:Bind t:AppText.Get('web.settings.cardOverlay.style')}" controls:SearchKeywords.Terms="badge size, badge shape, badge colour, badge border, badge shadow, capitals" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" FontSize="13"
-                                       Foreground="{StaticResource SiloMutedBrush}" AutomationProperties.HeadingLevel="Level3" />
-                            <ItemsControl ItemsSource="{x:Bind ViewModel.Styles, Mode=OneWay}" IsTabStop="False" AutomationProperties.Name="{x:Bind t:AppText.Get('web.settings.overlays.look.style')}">
-                                <ItemsControl.ItemsPanel>
-                                    <ItemsPanelTemplate>
-                                        <VariableSizedWrapGrid Orientation="Horizontal" />
-                                    </ItemsPanelTemplate>
-                                </ItemsControl.ItemsPanel>
+                    <!-- Off as a whole, for the keyboard too, while the badges cannot be edited: a change would save over a choice not read. -->
+                    <ContentControl IsTabStop="False" HorizontalContentAlignment="Stretch" IsEnabled="{x:Bind ViewModel.CanEdit, Mode=OneWay}"
+                                    Visibility="{x:Bind ViewModel.IsEnabled, Mode=OneWay}" Opacity="{x:Bind controls:SettingsText.Dim(ViewModel.CanEdit), Mode=OneWay}">
+                        <StackPanel Spacing="24">
+                            <StackPanel Spacing="12">
+                                <TextBlock Text="{x:Bind t:AppText.Get('web.settings.cardOverlay.style')}" controls:SearchKeywords.Terms="badge size, badge shape, badge colour, badge border, badge shadow, capitals" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" FontSize="13"
+                                           Foreground="{StaticResource SiloMutedBrush}" AutomationProperties.HeadingLevel="Level3" />
+                                <ItemsControl ItemsSource="{x:Bind ViewModel.Styles, Mode=OneWay}" IsTabStop="False" AutomationProperties.Name="{x:Bind t:AppText.Get('web.settings.overlays.look.style')}">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <VariableSizedWrapGrid Orientation="Horizontal" />
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="settings:BadgeStyleChoice">
+                                            <!-- A tile with the style's "4K" on a dark slate, as the web's picker; in more rows where one is too narrow. -->
+                                            <Button Width="112" Margin="0,0,8,8" Padding="8" CornerRadius="12" BorderThickness="1"
+                                                    Background="{x:Bind controls:BadgeSettingsLook.TileFill(IsSelected)}"
+                                                    BorderBrush="{x:Bind controls:BadgeSettingsLook.TileRing(IsSelected)}"
+                                                    Command="{x:Bind Pick}" CommandParameter="{x:Bind Id}" HorizontalContentAlignment="Stretch"
+                                                    AutomationProperties.Name="{x:Bind Label}" ToolTipService.ToolTip="{x:Bind Description}"
+                                                    AutomationProperties.ItemStatus="{x:Bind controls:SettingsSwatches.Status(IsSelected)}">
+                                                <StackPanel Spacing="8">
+                                                    <Border Height="40" CornerRadius="6">
+                                                        <Border.Background>
+                                                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                                                <GradientStop Offset="0" Color="#FF334155" />
+                                                                <GradientStop Offset="1" Color="#FF0F172A" />
+                                                            </LinearGradientBrush>
+                                                        </Border.Background>
+                                                        <ContentControl Content="{x:Bind controls:CardBadgeViews.Sample(Id)}" HorizontalAlignment="Center"
+                                                                        VerticalAlignment="Center" IsTabStop="False" />
+                                                    </Border>
+                                                    <TextBlock Text="{x:Bind Label}" FontFamily="{StaticResource SiloFontMedium}" FontSize="12"
+                                                               HorizontalAlignment="Center" Foreground="{StaticResource SiloForegroundBrush}" />
+                                                </StackPanel>
+                                            </Button>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+
+                            <controls:BadgeLookPanel Look="{x:Bind ViewModel.Look}" Visibility="{x:Bind ViewModel.Look.IsSupported, Mode=OneWay}" />
+
+                            <!--
+                                Folded by category, each saying how many are on, so the page stays short: a flat accordion as the
+                                web's, its headers and rows flush with each other and divided by hairlines only.
+                            -->
+                            <ItemsControl ItemsSource="{x:Bind ViewModel.Groups, Mode=OneWay}" IsTabStop="False"
+                                          BorderThickness="0,1,0,0" BorderBrush="{StaticResource SiloSettingsHairlineBrush}">
                                 <ItemsControl.ItemTemplate>
-                                    <DataTemplate x:DataType="settings:BadgeStyleChoice">
-                                        <!-- A tile with the style's "4K" on a dark slate, as the web's picker; in more rows where one is too narrow. -->
-                                        <Button Width="112" Margin="0,0,8,8" Padding="8" CornerRadius="12" BorderThickness="1"
-                                                Background="{x:Bind controls:BadgeSettingsLook.TileFill(IsSelected)}"
-                                                BorderBrush="{x:Bind controls:BadgeSettingsLook.TileRing(IsSelected)}"
-                                                Command="{x:Bind Pick}" CommandParameter="{x:Bind Id}" HorizontalContentAlignment="Stretch"
-                                                AutomationProperties.Name="{x:Bind Label}" ToolTipService.ToolTip="{x:Bind Description}"
-                                                AutomationProperties.ItemStatus="{x:Bind controls:SettingsSwatches.Status(IsSelected)}">
-                                            <StackPanel Spacing="8">
-                                                <Border Height="40" CornerRadius="6">
-                                                    <Border.Background>
-                                                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                                                            <GradientStop Offset="0" Color="#FF334155" />
-                                                            <GradientStop Offset="1" Color="#FF0F172A" />
-                                                        </LinearGradientBrush>
-                                                    </Border.Background>
-                                                    <ContentControl Content="{x:Bind controls:CardBadgeViews.Sample(Id)}" HorizontalAlignment="Center"
-                                                                    VerticalAlignment="Center" IsTabStop="False" />
-                                                </Border>
-                                                <TextBlock Text="{x:Bind Label}" FontFamily="{StaticResource SiloFontMedium}" FontSize="12"
-                                                           HorizontalAlignment="Center" Foreground="{StaticResource SiloForegroundBrush}" />
-                                            </StackPanel>
-                                        </Button>
+                                    <DataTemplate x:DataType="settings:BadgeGroupViewModel">
+                                        <StackPanel BorderThickness="0,0,0,1" BorderBrush="{StaticResource SiloSettingsHairlineBrush}">
+                                            <Button Style="{StaticResource SiloSettingsGhostButtonStyle}" CornerRadius="0" Padding="0" MinHeight="56"
+                                                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Command="{x:Bind ToggleCommand}"
+                                                    AutomationProperties.Name="{x:Bind Title}"
+                                                    AutomationProperties.ItemStatus="{x:Bind controls:BadgeSettingsLook.Folded(IsExpanded), Mode=OneWay}">
+                                                <Grid ColumnSpacing="16">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*" />
+                                                        <ColumnDefinition Width="Auto" />
+                                                        <ColumnDefinition Width="40" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Text="{x:Bind Title}" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" FontSize="14"
+                                                               Foreground="{StaticResource SiloForegroundBrush}" VerticalAlignment="Center" />
+                                                    <TextBlock Grid.Column="1" Text="{x:Bind OnText, Mode=OneWay}" FontSize="12" VerticalAlignment="Center"
+                                                               Foreground="{StaticResource SiloMutedBrush}" />
+                                                    <FontIcon Grid.Column="2" Glyph="{x:Bind controls:BadgeSettingsLook.Chevron(IsExpanded), Mode=OneWay}" FontSize="12"
+                                                              HorizontalAlignment="Center" Foreground="{StaticResource SiloMutedBrush}" />
+                                                </Grid>
+                                            </Button>
+                                            <ItemsControl ItemsSource="{x:Bind Rows}" ItemTemplate="{StaticResource BadgeRowTemplate}" IsTabStop="False"
+                                                          Visibility="{x:Bind IsExpanded, Mode=OneWay}" Margin="0,0,0,8" />
+                                        </StackPanel>
                                     </DataTemplate>
                                 </ItemsControl.ItemTemplate>
                             </ItemsControl>
                         </StackPanel>
-
-                        <controls:BadgeLookPanel Look="{x:Bind ViewModel.Look}" Visibility="{x:Bind ViewModel.Look.IsSupported, Mode=OneWay}" />
-
-                        <!--
-                            Folded by category, each saying how many are on, so the page stays short: a flat accordion as the
-                            web's, its headers and rows flush with each other and divided by hairlines only.
-                        -->
-                        <ItemsControl ItemsSource="{x:Bind ViewModel.Groups, Mode=OneWay}" IsTabStop="False"
-                                      BorderThickness="0,1,0,0" BorderBrush="{StaticResource SiloSettingsHairlineBrush}">
-                            <ItemsControl.ItemTemplate>
-                                <DataTemplate x:DataType="settings:BadgeGroupViewModel">
-                                    <StackPanel BorderThickness="0,0,0,1" BorderBrush="{StaticResource SiloSettingsHairlineBrush}">
-                                        <Button Style="{StaticResource SiloSettingsGhostButtonStyle}" CornerRadius="0" Padding="0" MinHeight="56"
-                                                HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Command="{x:Bind ToggleCommand}"
-                                                AutomationProperties.Name="{x:Bind Title}"
-                                                AutomationProperties.ItemStatus="{x:Bind controls:BadgeSettingsLook.Folded(IsExpanded), Mode=OneWay}">
-                                            <Grid ColumnSpacing="16">
-                                                <Grid.ColumnDefinitions>
-                                                    <ColumnDefinition Width="*" />
-                                                    <ColumnDefinition Width="Auto" />
-                                                    <ColumnDefinition Width="40" />
-                                                </Grid.ColumnDefinitions>
-                                                <TextBlock Text="{x:Bind Title}" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" FontSize="14"
-                                                           Foreground="{StaticResource SiloForegroundBrush}" VerticalAlignment="Center" />
-                                                <TextBlock Grid.Column="1" Text="{x:Bind OnText, Mode=OneWay}" FontSize="12" VerticalAlignment="Center"
-                                                           Foreground="{StaticResource SiloMutedBrush}" />
-                                                <FontIcon Grid.Column="2" Glyph="{x:Bind controls:BadgeSettingsLook.Chevron(IsExpanded), Mode=OneWay}" FontSize="12"
-                                                          HorizontalAlignment="Center" Foreground="{StaticResource SiloMutedBrush}" />
-                                            </Grid>
-                                        </Button>
-                                        <ItemsControl ItemsSource="{x:Bind Rows}" ItemTemplate="{StaticResource BadgeRowTemplate}" IsTabStop="False"
-                                                      Visibility="{x:Bind IsExpanded, Mode=OneWay}" Margin="0,0,0,8" />
-                                    </StackPanel>
-                                </DataTemplate>
-                            </ItemsControl.ItemTemplate>
-                        </ItemsControl>
-                    </StackPanel>
+                    </ContentControl>
                 </StackPanel>
             </controls:SettingsGroupPanel>
         </Border>

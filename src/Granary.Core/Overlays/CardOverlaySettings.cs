@@ -89,7 +89,10 @@ public sealed partial class CardOverlaySettings : ObservableObject
     [ObservableProperty]
     public partial bool HasOverride { get; private set; }
 
-    /// <summary>The server stores badge choices; an older one does not, and the settings only show its defaults.</summary>
+    /// <summary>
+    /// The profile's badges were read and the server stores a change of them. An older server does not, and the settings only
+    /// show its defaults; a change of badges that were not read would save those defaults over the profile's own.
+    /// </summary>
     [ObservableProperty]
     public partial bool CanEdit { get; private set; }
 
@@ -146,10 +149,17 @@ public sealed partial class CardOverlaySettings : ObservableObject
         return Working = LoadIfNewAsync();
     }
 
-    /// <summary>Saves <paramref name="next"/> as the profile's badges: shown at once, put back as the server has it when refused.</summary>
+    /// <summary>
+    /// Saves <paramref name="next"/> as the profile's badges: shown at once, put back as the server has it when refused.
+    /// Nothing happens while they <see cref="CanEdit">cannot be edited</see>.
+    /// </summary>
     public Task SetPrefsAsync(CardOverlayPrefs next)
     {
         ArgumentNullException.ThrowIfNull(next);
+        if (!CanEdit || _readFor != Owner)
+        {
+            return Task.CompletedTask;
+        }
         var storable = next.ForServer(_manifestRevision, _storedIds, _storedStyles);
         if (HasOverride && storable.SameAs(Prefs.ForServer(_manifestRevision, _storedIds, _storedStyles)))
         {
@@ -179,9 +189,10 @@ public sealed partial class CardOverlaySettings : ObservableObject
         return Working = QueueSave(CustomKey, next.Prefs.ToJson());
     }
 
+    /// <summary>Turns badges on or off for the profile, under the same condition as <see cref="SetPrefsAsync"/>.</summary>
     public Task SetEnabledAsync(bool enabled)
     {
-        if (enabled == IsEnabled)
+        if (enabled == IsEnabled || !CanEdit || _readFor != Owner)
         {
             return Task.CompletedTask;
         }
@@ -291,7 +302,12 @@ public sealed partial class CardOverlaySettings : ObservableObject
         {
             return Task.CompletedTask;
         }
-        // Another profile's badges stay until this one's are known: the same server mostly shows the same.
+        // Another profile's badges stay until this one's are known: the same server mostly shows the same. They cannot be
+        // changed meanwhile, or this profile would get them as its own.
+        if (_readFor != key)
+        {
+            CanEdit = false;
+        }
         _loadedFor = key;
         return LoadAsync(server.BaseUri, key, ++_loads);
     }

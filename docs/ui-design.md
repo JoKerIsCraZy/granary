@@ -1999,12 +1999,13 @@ entry is chosen, and a controller's bumpers, which go from the chosen entry, do 
   server stays as "Removed image" until another is picked. Under the group's description, on the left, a poster shows the
   badges as they are set (`BadgePreviewPanel` on `BadgePreviewViewModel`, the web's `PosterCardPreview`): "Preview",
   "Updates as you change things", Movie, Show and Requested as choice buttons (Requested where the server has that badge),
-  and in a bordered panel a made-up title's card, drawn as every card is, as wide as the profile's posters in a row. The
-  web shows all samples side by side; the column here has room for one. The panel stays in sight while the group scrolls
+  and in a bordered panel a made-up title's card, drawn as every card is, as wide as the profile's posters in a row, or as
+  the panel has room for. The web shows all samples side by side; the column here has room for one. The panel stays in sight while the group scrolls
   (`StickyInScroll`, `StickyPlace`), 24 px under the top, down to the group's end. In a narrow window it stands above the settings and scrolls
   with them. Badges the server
   cannot store (an older manifest) or whose rating it does not show (Rotten Tomatoes) are not offered; a server without
-  badge settings shows its own, and the page says so. Every change saves to the profile at once. Then Pages, Granary's
+  badge settings shows its own, and the page says so. Until the profile's own badges are read, and while they cannot be, the group is dimmed and takes no
+  mouse or keyboard, as a change would save the server's badges over them. Every change saves to the profile at once. Then Pages, Granary's
   own group since Silo's clients have no such settings (`TitlePreviewSettingsViewModel` on `BrowseHeroSetting`): "The top
   of Home, For You and Discover, for this profile on this PC.", with Title preview at the top ("Home, For You and
   Discover open with a large picture of the title you point at. Off, they start with the rows."), on by default, and

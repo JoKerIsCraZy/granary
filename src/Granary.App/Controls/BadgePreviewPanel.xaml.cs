@@ -7,7 +7,8 @@ using Windows.Foundation;
 namespace Granary.App.Controls;
 
 /// <summary>
-/// The badge settings' preview: one poster as wide as the profile's in a row, so its badges show at the size they really have.
+/// The badge settings' preview: one poster as wide as the profile's in a row, so its badges show at the size they really have;
+/// narrower only where its panel has no room for that.
 /// It stays in sight while the settings beside it scroll (<see cref="KeepInSight"/>).
 /// </summary>
 public sealed partial class BadgePreviewPanel : UserControl
@@ -16,6 +17,7 @@ public sealed partial class BadgePreviewPanel : UserControl
         DependencyProperty.Register(nameof(Preview), typeof(BadgePreviewViewModel), typeof(BadgePreviewPanel), new PropertyMetadata(null));
 
     private readonly CardLook _look;
+    private double _rowWidth;
 
     public BadgePreviewPanel()
     {
@@ -36,8 +38,14 @@ public sealed partial class BadgePreviewPanel : UserControl
     {
         if (_look.Update())
         {
-            Poster.Width = _look.Presentation.RowCardWidth(MediaCardShape.Poster, _look.Breakpoint);
+            _rowWidth = _look.Presentation.RowCardWidth(MediaCardShape.Poster, _look.Breakpoint);
             Poster.Caption = _look.Presentation.Caption;
+        }
+        double frame = Panel.Padding.Left + Panel.Padding.Right + Panel.BorderThickness.Left + Panel.BorderThickness.Right;
+        double width = Math.Min(_rowWidth, Math.Max(0, availableSize.Width - frame));
+        if (Poster.Width != width)
+        {
+            Poster.Width = width;
         }
         return base.MeasureOverride(availableSize);
     }

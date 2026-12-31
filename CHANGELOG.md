@@ -141,6 +141,8 @@ release's section is what its update says it changes (docs/release.md).
   since your server's update, check them: they were saved at half their stars.
 - **Card badges:** changing a badge in Granary no longer removes what you set for badges in Silo's web app: your own look,
   uploaded images and badges newer than Granary.
+- **Card badges:** when your badges cannot be read, the keyboard can no longer change them and save the server's badges
+  over your own.
 - **Search and other text fields:** the text stands in the middle of its box, no longer too high.
 - **Sidebars:** the scroll bar shows only while the mouse is over the sidebar, as on Silo's web. It used to stay for
   seconds after the mouse had left.
