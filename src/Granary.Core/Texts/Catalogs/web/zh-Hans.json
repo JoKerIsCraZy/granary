@@ -944,7 +944,7 @@
   "settingsManifest.catalog.hide_unwatched_episode_images.description": [
     {
       "type": 0,
-      "value": "在你开始观看前模糊显示该集的缩略图，以免图片剧透。"
+      "value": "在你开始观看前模糊该集的缩略图。"
     }
   ],
   "settingsManifest.catalog.hide_unwatched_episode_images.label": [
@@ -998,7 +998,7 @@
   "settingsManifest.playback.audio_language.unsetLabel": [
     {
       "type": 0,
-      "value": "无偏好"
+      "value": "原始语言"
     }
   ],
   "settingsManifest.playback.auto_play_next.label": [

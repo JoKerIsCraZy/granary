@@ -1135,7 +1135,7 @@ A title plays through one `ServerPlayback` (Granary.Core) per start of the playe
 - **Settings pages** (6.6): `ProfileSettings` reads the page's keys in one batch, key by key when an older server
   refuses one it does not know (422), and leaves those out. A save writes the profile's value and, when the value
   shown came from this device's row (`source: profile_device`), clears that row, which would otherwise keep shadowing
-  it; a reset clears both. "No limit" and "No preference" are resets, not stored values. Playback reads
+  it; a reset clears both. "No limit" and "Original language" are resets, not stored values. Playback reads
   `playback.auto_play_next_preview` in a batch of its own; with it the next episode is offered from the preview teaser
   that runs into the credits (`MarkerSettings.AutoplayStart`, the web's resolveAutoplayMarker).
 - **Test speed** (`connection_speed_v1`; the server's buffering-quality design, Connection speed test):

@@ -30,6 +30,8 @@ release's section is what its update says it changes (docs/release.md).
 
 ### Changed
 
+- **Settings → Language & Subtitles** names the spoken language you have not chosen "Original language", as Silo does now:
+  a title plays in the language it was made in. An older server plays the file's default track instead.
 - The player asks for settings, title details and playback capabilities in parallel when starting a stream.
 - Rapid arrow presses and repeated gamepad bumper jumps without chapters preview the destination and seek once.
 - Posters and backdrops show as soon as they are downloaded, before they are saved for the next start. A slow or busy
