@@ -944,7 +944,7 @@
   "settingsManifest.catalog.hide_unwatched_episode_images.description": [
     {
       "type": 0,
-      "value": "تمويه الصورة المصغّرة للحلقة حتى تبدأ مشاهدتها، كي لا تكشف الصورة أحداث القصة."
+      "value": "تمويه الصورة المصغّرة للحلقة حتى تبدأ مشاهدتها."
     }
   ],
   "settingsManifest.catalog.hide_unwatched_episode_images.label": [
@@ -998,7 +998,7 @@
   "settingsManifest.playback.audio_language.unsetLabel": [
     {
       "type": 0,
-      "value": "بلا تفضيل"
+      "value": "اللغة الأصلية"
     }
   ],
   "settingsManifest.playback.auto_play_next.label": [
@@ -1308,7 +1308,7 @@
   "upNext.playNow": [
     {
       "type": 0,
-      "value": "تشغيل الحلقة التالية"
+      "value": "تشغيل التالي"
     }
   ],
   "upNext.shuffleContinueFailed": [
@@ -3749,16 +3749,34 @@
       "value": "عرض الكل"
     }
   ],
+  "web.admin.common.taskStatus.cancelled": [
+    {
+      "type": 0,
+      "value": "ملغاة"
+    }
+  ],
   "web.admin.common.taskStatus.completed": [
     {
       "type": 0,
       "value": "مكتملة"
     }
   ],
+  "web.admin.common.taskStatus.completedWithErrors": [
+    {
+      "type": 0,
+      "value": "مكتملة مع أخطاء"
+    }
+  ],
   "web.admin.common.taskStatus.failed": [
     {
       "type": 0,
       "value": "فاشلة"
+    }
+  ],
+  "web.admin.common.taskStatus.failedDetails": [
+    {
+      "type": 0,
+      "value": "فشلت المهمة. راجع تشخيصات المسؤول للاطلاع على التفاصيل."
     }
   ],
   "web.admin.common.taskStatus.queued": [
@@ -24330,10 +24348,22 @@
       "value": "الطلبات"
     }
   ],
+  "web.admin.shell.nav.page.scheduledTasks.label": [
+    {
+      "type": 0,
+      "value": "المهام المجدولة"
+    }
+  ],
   "web.admin.shell.nav.page.users.label": [
     {
       "type": 0,
       "value": "المستخدمون"
+    }
+  ],
+  "web.admin.shell.nav.section.configure": [
+    {
+      "type": 0,
+      "value": "التهيئة"
     }
   ],
   "web.admin.shell.nav.section.manage": [
@@ -24466,10 +24496,662 @@
       "value": "تنقل الإدارة"
     }
   ],
+  "web.admin.tasks.actions.runNow": [
+    {
+      "type": 0,
+      "value": "تشغيل الآن"
+    }
+  ],
+  "web.admin.tasks.category.library": [
+    {
+      "type": 0,
+      "value": "المكتبة"
+    }
+  ],
+  "web.admin.tasks.category.metadata": [
+    {
+      "type": 0,
+      "value": "البيانات الوصفية"
+    }
+  ],
+  "web.admin.tasks.category.system": [
+    {
+      "type": 0,
+      "value": "النظام"
+    }
+  ],
+  "web.admin.tasks.detail.addTrigger": [
+    {
+      "type": 0,
+      "value": "إضافة مشغّل"
+    }
+  ],
+  "web.admin.tasks.detail.allTasks": [
+    {
+      "type": 0,
+      "value": "كل المهام"
+    }
+  ],
+  "web.admin.tasks.detail.attemptBucket": [
+    {
+      "type": 0,
+      "value": "المحاولات "
+    },
+    {
+      "type": 1,
+      "value": "range"
+    }
+  ],
+  "web.admin.tasks.detail.backupSchedule": [
+    {
+      "type": 0,
+      "value": "تأتي هذه الجدولة من إعدادات النسخ الاحتياطي. غيّرها في "
+    },
+    {
+      "type": 8,
+      "value": "link",
+      "children": [
+        {
+          "type": 0,
+          "value": "الخادم ← النسخ الاحتياطية"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "web.admin.tasks.detail.breadcrumb.admin": [
+    {
+      "type": 0,
+      "value": "الإدارة"
+    }
+  ],
+  "web.admin.tasks.detail.breadcrumb.label": [
+    {
+      "type": 0,
+      "value": "مسار التنقل"
+    }
+  ],
+  "web.admin.tasks.detail.breadcrumb.tasks": [
+    {
+      "type": 0,
+      "value": "المهام المجدولة"
+    }
+  ],
+  "web.admin.tasks.detail.cancelRun": [
+    {
+      "type": 0,
+      "value": "إلغاء"
+    }
+  ],
   "web.admin.tasks.detail.columns.attempts": [
     {
       "type": 0,
       "value": "المحاولات"
+    }
+  ],
+  "web.admin.tasks.detail.columns.item": [
+    {
+      "type": 0,
+      "value": "العنصر"
+    }
+  ],
+  "web.admin.tasks.detail.columns.lastAttempt": [
+    {
+      "type": 0,
+      "value": "آخر محاولة"
+    }
+  ],
+  "web.admin.tasks.detail.columns.nextRefresh": [
+    {
+      "type": 0,
+      "value": "التحديث التالي"
+    }
+  ],
+  "web.admin.tasks.detail.currentSavedSchedule": [
+    {
+      "type": 0,
+      "value": "الجدولة المحفوظة حاليًا:"
+    }
+  ],
+  "web.admin.tasks.detail.dueSamples": [
+    {
+      "type": 0,
+      "value": "عينات العناصر المستحقة"
+    }
+  ],
+  "web.admin.tasks.detail.editSchedule": [
+    {
+      "type": 0,
+      "value": "تعديل الجدولة"
+    }
+  ],
+  "web.admin.tasks.detail.executionHistory": [
+    {
+      "type": 0,
+      "value": "سجل التنفيذ"
+    }
+  ],
+  "web.admin.tasks.detail.history.columns.duration": [
+    {
+      "type": 0,
+      "value": "المدة"
+    }
+  ],
+  "web.admin.tasks.detail.history.columns.error": [
+    {
+      "type": 0,
+      "value": "الخطأ"
+    }
+  ],
+  "web.admin.tasks.detail.history.columns.started": [
+    {
+      "type": 0,
+      "value": "وقت البدء"
+    }
+  ],
+  "web.admin.tasks.detail.history.columns.status": [
+    {
+      "type": 0,
+      "value": "الحالة"
+    }
+  ],
+  "web.admin.tasks.detail.history.empty": [
+    {
+      "type": 0,
+      "value": "لا يوجد سجل تنفيذ."
+    }
+  ],
+  "web.admin.tasks.detail.history.failedSteps": [
+    {
+      "type": 0,
+      "value": "الخطوات الفاشلة: "
+    },
+    {
+      "type": 1,
+      "value": "steps"
+    }
+  ],
+  "web.admin.tasks.detail.history.loadError": [
+    {
+      "type": 0,
+      "value": "تعذّر تحميل السجل. "
+    },
+    {
+      "type": 8,
+      "value": "restart",
+      "children": [
+        {
+          "type": 0,
+          "value": "إعادة تحميل السجل"
+        }
+      ]
+    }
+  ],
+  "web.admin.tasks.detail.history.loadOlder": [
+    {
+      "type": 0,
+      "value": "تحميل عمليات التنفيذ الأقدم"
+    }
+  ],
+  "web.admin.tasks.detail.intervalUnit.hours": [
+    {
+      "type": 0,
+      "value": "ساعات"
+    }
+  ],
+  "web.admin.tasks.detail.intervalUnit.minutes": [
+    {
+      "type": 0,
+      "value": "دقائق"
+    }
+  ],
+  "web.admin.tasks.detail.intervalUnit.seconds": [
+    {
+      "type": 0,
+      "value": "ثوانٍ"
+    }
+  ],
+  "web.admin.tasks.detail.itemFallback": [
+    {
+      "type": 0,
+      "value": "عنصر"
+    }
+  ],
+  "web.admin.tasks.detail.loadErrorDescription": [
+    {
+      "type": 0,
+      "value": "حدث خطأ أثناء التحميل. حاول مرة أخرى بعد قليل."
+    }
+  ],
+  "web.admin.tasks.detail.loadErrorTitle": [
+    {
+      "type": 0,
+      "value": "تعذّر تحميل هذه المهمة"
+    }
+  ],
+  "web.admin.tasks.detail.loading": [
+    {
+      "type": 0,
+      "value": "جارٍ التحميل..."
+    }
+  ],
+  "web.admin.tasks.detail.manualOnly": [
+    {
+      "type": 0,
+      "value": "يدوي فقط. اختر «تشغيل الآن» لبدء هذه المهمة."
+    }
+  ],
+  "web.admin.tasks.detail.maxRuntime": [
+    {
+      "type": 0,
+      "value": "الحد الأقصى لمدة التشغيل (غير مُطبَّق):"
+    }
+  ],
+  "web.admin.tasks.detail.maxRuntimeLabel": [
+    {
+      "type": 0,
+      "value": "الحد الأقصى لمدة التشغيل:"
+    }
+  ],
+  "web.admin.tasks.detail.maxRuntimeNone": [
+    {
+      "type": 0,
+      "value": "بلا حد"
+    }
+  ],
+  "web.admin.tasks.detail.maxRuntimeUnit": [
+    {
+      "type": 0,
+      "value": "دقائق"
+    }
+  ],
+  "web.admin.tasks.detail.noDueItems": [
+    {
+      "type": 0,
+      "value": "لا توجد عناصر مستحقة حاليًا."
+    }
+  ],
+  "web.admin.tasks.detail.noQueuedDebt": [
+    {
+      "type": 0,
+      "value": "لا توجد عناصر متراكمة في قائمة الانتظار."
+    }
+  ],
+  "web.admin.tasks.detail.noRecentErrors": [
+    {
+      "type": 0,
+      "value": "لا توجد أخطاء حديثة في قائمة الانتظار."
+    }
+  ],
+  "web.admin.tasks.detail.noTriggers": [
+    {
+      "type": 0,
+      "value": "لم يُضبط أي مشغّل."
+    }
+  ],
+  "web.admin.tasks.detail.notFoundDescription": [
+    {
+      "type": 0,
+      "value": "لا توجد مهمة مجدولة تستخدم هذا المفتاح. ربما أُزيلت، أو قد يكون الرابط خاطئًا."
+    }
+  ],
+  "web.admin.tasks.detail.notFoundTitle": [
+    {
+      "type": 0,
+      "value": "لم يتم العثور على المهمة"
+    }
+  ],
+  "web.admin.tasks.detail.queueHealth": [
+    {
+      "type": 0,
+      "value": "سلامة قائمة الانتظار"
+    }
+  ],
+  "web.admin.tasks.detail.reasonBreakdown": [
+    {
+      "type": 0,
+      "value": "التوزيع حسب السبب"
+    }
+  ],
+  "web.admin.tasks.detail.recentErrorAttempts": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "zero": {
+          "value": [
+            {
+              "type": 1,
+              "value": "type"
+            },
+            {
+              "type": 0,
+              "value": " · "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " محاولة"
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "type"
+            },
+            {
+              "type": 0,
+              "value": " · "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " محاولة"
+            }
+          ]
+        },
+        "two": {
+          "value": [
+            {
+              "type": 1,
+              "value": "type"
+            },
+            {
+              "type": 0,
+              "value": " · محاولتان"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 1,
+              "value": "type"
+            },
+            {
+              "type": 0,
+              "value": " · "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " محاولات"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 1,
+              "value": "type"
+            },
+            {
+              "type": 0,
+              "value": " · "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " محاولة"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "type"
+            },
+            {
+              "type": 0,
+              "value": " · "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " محاولة"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.tasks.detail.recentErrors": [
+    {
+      "type": 0,
+      "value": "الأخطاء الحديثة"
+    }
+  ],
+  "web.admin.tasks.detail.refreshFailed": [
+    {
+      "type": 0,
+      "value": "فشل التحديث. راجع تشخيصات المسؤول للاطلاع على التفاصيل."
+    }
+  ],
+  "web.admin.tasks.detail.reviewSchedule": [
+    {
+      "type": 0,
+      "value": "مراجعة الجدولة الحالية"
+    }
+  ],
+  "web.admin.tasks.detail.sampleEpisode": [
+    {
+      "type": 1,
+      "value": "code"
+    },
+    {
+      "type": 0,
+      "value": " "
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
+  "web.admin.tasks.detail.sampleSeriesEpisode": [
+    {
+      "type": 1,
+      "value": "series"
+    },
+    {
+      "type": 0,
+      "value": " - "
+    },
+    {
+      "type": 1,
+      "value": "code"
+    },
+    {
+      "type": 0,
+      "value": " "
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
+  "web.admin.tasks.detail.sampleTitle": [
+    {
+      "type": 1,
+      "value": "series"
+    },
+    {
+      "type": 0,
+      "value": " - "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    }
+  ],
+  "web.admin.tasks.detail.scanLibrariesNote": [
+    {
+      "type": 0,
+      "value": "يسجّل سجل هذه المهمة المدة التي استغرقها وضع عمليات فحص كل مكتبة في قائمة الانتظار. يستمر الفحص الفعلي في الخلفية ويمكن متابعته من "
+    },
+    {
+      "type": 8,
+      "value": "link",
+      "children": [
+        {
+          "type": 0,
+          "value": "مكتبات الإدارة"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": " ونشاط الخادم."
+    }
+  ],
+  "web.admin.tasks.detail.schedule": [
+    {
+      "type": 0,
+      "value": "الجدولة"
+    }
+  ],
+  "web.admin.tasks.detail.triggerType.daily": [
+    {
+      "type": 0,
+      "value": "يومي"
+    }
+  ],
+  "web.admin.tasks.detail.triggerType.interval": [
+    {
+      "type": 0,
+      "value": "فاصل زمني"
+    }
+  ],
+  "web.admin.tasks.detail.triggerType.startup": [
+    {
+      "type": 0,
+      "value": "عند بدء التشغيل"
+    }
+  ],
+  "web.admin.tasks.detail.triggerType.weekly": [
+    {
+      "type": 0,
+      "value": "أسبوعي"
+    }
+  ],
+  "web.admin.tasks.detail.useRevision": [
+    {
+      "type": 0,
+      "value": "استخدام هذه النسخة مع الاحتفاظ بمسودتي"
+    }
+  ],
+  "web.admin.tasks.duration.hoursMinutes": [
+    {
+      "type": 1,
+      "value": "hours"
+    },
+    {
+      "type": 0,
+      "value": " س "
+    },
+    {
+      "type": 1,
+      "value": "minutes"
+    },
+    {
+      "type": 0,
+      "value": " د"
+    }
+  ],
+  "web.admin.tasks.duration.milliseconds": [
+    {
+      "type": 1,
+      "value": "ms"
+    },
+    {
+      "type": 0,
+      "value": " ms"
+    }
+  ],
+  "web.admin.tasks.duration.minutesSeconds": [
+    {
+      "type": 1,
+      "value": "minutes"
+    },
+    {
+      "type": 0,
+      "value": " د "
+    },
+    {
+      "type": 1,
+      "value": "seconds"
+    },
+    {
+      "type": 0,
+      "value": " ث"
+    }
+  ],
+  "web.admin.tasks.duration.seconds": [
+    {
+      "type": 1,
+      "value": "seconds"
+    },
+    {
+      "type": 0,
+      "value": " ث"
+    }
+  ],
+  "web.admin.tasks.duration.underOneMs": [
+    {
+      "type": 0,
+      "value": "أقل من 1 ms"
+    }
+  ],
+  "web.admin.tasks.hooks.tasks.cancelRequested": [
+    {
+      "type": 0,
+      "value": "طُلب الإلغاء على هذا الخادم"
+    }
+  ],
+  "web.admin.tasks.hooks.tasks.outcomeUnknown": [
+    {
+      "type": 0,
+      "value": "النتيجة غير معروفة. تحقّق من الحالة الحالية للمهمة قبل المحاولة مرة أخرى."
+    }
+  ],
+  "web.admin.tasks.hooks.tasks.scheduleChanged": [
+    {
+      "type": 0,
+      "value": "تغيّرت الجدولة. تم الاحتفاظ بمسودتك. راجع الجدولة الحالية قبل إرسال تعديل جديد."
+    }
+  ],
+  "web.admin.tasks.hooks.tasks.scheduleSaved": [
+    {
+      "type": 0,
+      "value": "تم حفظ الجدولة وتطبيقها على هذا الخادم. تحمّلها الخوادم الأخرى عند إعادة التشغيل."
+    }
+  ],
+  "web.admin.tasks.hooks.tasks.started": [
+    {
+      "type": 0,
+      "value": "بدأت المهمة على هذا الخادم"
     }
   ],
   "web.admin.tasks.lib.taskProgress.percent": [
@@ -24482,10 +25164,284 @@
       "value": "%"
     }
   ],
+  "web.admin.tasks.nextRun.inDays": [
+    {
+      "type": 0,
+      "value": "بعد "
+    },
+    {
+      "type": 1,
+      "value": "days"
+    },
+    {
+      "type": 0,
+      "value": " ي"
+    }
+  ],
+  "web.admin.tasks.nextRun.inHours": [
+    {
+      "type": 0,
+      "value": "بعد "
+    },
+    {
+      "type": 1,
+      "value": "hours"
+    },
+    {
+      "type": 0,
+      "value": " س"
+    }
+  ],
+  "web.admin.tasks.nextRun.inMinutes": [
+    {
+      "type": 0,
+      "value": "بعد "
+    },
+    {
+      "type": 1,
+      "value": "minutes"
+    },
+    {
+      "type": 0,
+      "value": " د"
+    }
+  ],
+  "web.admin.tasks.nextRun.overdue": [
+    {
+      "type": 0,
+      "value": "متأخرة"
+    }
+  ],
+  "web.admin.tasks.onDemand.description": [
+    {
+      "type": 0,
+      "value": "لا تعمل هذه المهام وفق جدولة أبدًا. استخدمها للإصلاحات والصيانة لمرة واحدة."
+    }
+  ],
+  "web.admin.tasks.onDemand.label": [
+    {
+      "type": 0,
+      "value": "عند الطلب"
+    }
+  ],
+  "web.admin.tasks.page.loading": [
+    {
+      "type": 0,
+      "value": "جارٍ تحميل المهام..."
+    }
+  ],
+  "web.admin.tasks.page.subtitle": [
+    {
+      "type": 0,
+      "value": "اعرض مهام الخلفية وأدِرها. يمكنك تشغيل المهام يدويًا أو ضبط جدولتها، بما في ذلك تشغيل المهمة عند بدء تشغيل الخادم. تعمل العمليات الداخلية التي لا تحتاج إلى متابعة تلقائيًا ولا تظهر في القائمة."
+    }
+  ],
+  "web.admin.tasks.page.title": [
+    {
+      "type": 0,
+      "value": "المهام المجدولة"
+    }
+  ],
+  "web.admin.tasks.progress.cancelling": [
+    {
+      "type": 0,
+      "value": "جارٍ الإلغاء..."
+    }
+  ],
+  "web.admin.tasks.progress.running": [
+    {
+      "type": 0,
+      "value": "قيد التشغيل"
+    }
+  ],
+  "web.admin.tasks.refreshMetrics.backlog": [
+    {
+      "type": 0,
+      "value": "العناصر المتراكمة للتحديث"
+    }
+  ],
+  "web.admin.tasks.refreshMetrics.due": [
+    {
+      "type": 0,
+      "value": "مستحقة للتحديث"
+    }
+  ],
+  "web.admin.tasks.refreshMetrics.nextClaimTimeout": [
+    {
+      "type": 0,
+      "value": "انتهاء المطالبة التالية"
+    }
+  ],
+  "web.admin.tasks.refreshMetrics.processing": [
+    {
+      "type": 0,
+      "value": "قيد المعالجة"
+    }
+  ],
+  "web.admin.tasks.refreshMetrics.reasonCount": [
+    {
+      "type": 1,
+      "value": "reason"
+    },
+    {
+      "type": 0,
+      "value": ": "
+    },
+    {
+      "type": 1,
+      "value": "count"
+    }
+  ],
+  "web.admin.tasks.refreshMetrics.waitingSince": [
+    {
+      "type": 0,
+      "value": "في الانتظار منذ"
+    }
+  ],
+  "web.admin.tasks.refreshReason.coreMetadataIncomplete": [
+    {
+      "type": 0,
+      "value": "البيانات الوصفية الأساسية غير مكتملة"
+    }
+  ],
+  "web.admin.tasks.refreshReason.episodeIncomplete": [
+    {
+      "type": 0,
+      "value": "الحلقة غير مكتملة"
+    }
+  ],
+  "web.admin.tasks.refreshReason.providerArtwork": [
+    {
+      "type": 0,
+      "value": "صور المزود"
+    }
+  ],
+  "web.admin.tasks.refreshReason.providerIdIncomplete": [
+    {
+      "type": 0,
+      "value": "معرّف المزود غير مكتمل"
+    }
+  ],
+  "web.admin.tasks.refreshReason.refreshFailure": [
+    {
+      "type": 0,
+      "value": "فشل التحديث"
+    }
+  ],
+  "web.admin.tasks.refreshReason.staleProviderId": [
+    {
+      "type": 0,
+      "value": "معرّف مزود قديم"
+    }
+  ],
+  "web.admin.tasks.refreshReason.trailersRequested": [
+    {
+      "type": 0,
+      "value": "الإعلانات الترويجية مطلوبة"
+    }
+  ],
+  "web.admin.tasks.row.lastRun": [
+    {
+      "type": 0,
+      "value": "· آخر تشغيل: "
+    },
+    {
+      "type": 1,
+      "value": "time"
+    }
+  ],
+  "web.admin.tasks.row.lastRunWithDuration": [
+    {
+      "type": 0,
+      "value": "· آخر تشغيل: "
+    },
+    {
+      "type": 1,
+      "value": "time"
+    },
+    {
+      "type": 0,
+      "value": " · المدة: "
+    },
+    {
+      "type": 1,
+      "value": "duration"
+    }
+  ],
+  "web.admin.tasks.row.manualOnly": [
+    {
+      "type": 0,
+      "value": "يدوي فقط"
+    }
+  ],
+  "web.admin.tasks.row.neverRun": [
+    {
+      "type": 0,
+      "value": "· لم تُشغَّل قط"
+    }
+  ],
+  "web.admin.tasks.row.next": [
+    {
+      "type": 0,
+      "value": "· التالي: "
+    },
+    {
+      "type": 1,
+      "value": "next"
+    }
+  ],
+  "web.admin.tasks.row.noSchedule": [
+    {
+      "type": 0,
+      "value": "بلا جدولة"
+    }
+  ],
+  "web.admin.tasks.row.overdue": [
+    {
+      "type": 0,
+      "value": "متأخرة"
+    }
+  ],
+  "web.admin.tasks.row.starting": [
+    {
+      "type": 0,
+      "value": "جارٍ البدء..."
+    }
+  ],
+  "web.admin.tasks.row.stop": [
+    {
+      "type": 0,
+      "value": "إيقاف"
+    }
+  ],
+  "web.admin.tasks.row.stopTitle": [
+    {
+      "type": 0,
+      "value": "إيقاف تشغيل هذه المهمة"
+    }
+  ],
+  "web.admin.tasks.row.stopping": [
+    {
+      "type": 0,
+      "value": "جارٍ الإيقاف..."
+    }
+  ],
+  "web.admin.tasks.task.autoscan_poll.description": [
+    {
+      "type": 0,
+      "value": "استطلاع مزودي مصادر الفحص المثبّتين بحثًا عن تغييرات ووضع عمليات إعادة الفحص في قائمة الانتظار"
+    }
+  ],
   "web.admin.tasks.task.autoscan_poll.name": [
     {
       "type": 0,
       "value": "استطلاع Autoscan"
+    }
+  ],
+  "web.admin.tasks.task.autoscan_webhook_retry.description": [
+    {
+      "type": 0,
+      "value": "إعادة محاولة تسليم webhooks من Autoscan التي قُبلت وحُفظت بشكل دائم"
     }
   ],
   "web.admin.tasks.task.autoscan_webhook_retry.name": [
@@ -24494,10 +25450,34 @@
       "value": "إعادة محاولة webhook في Autoscan"
     }
   ],
+  "web.admin.tasks.task.backfill_attachment_bitrate.description": [
+    {
+      "type": 0,
+      "value": "يعيد قراءة ترويسة ملفات MKV ذات ترجمة ASS التي فُحصت قبل أن يستبعد Silo الخطوط المضمّنة من معدل البت، لكي لا يُعاد ترميزها بسبب معدل بت لا تبثّه فعليًا."
+    }
+  ],
+  "web.admin.tasks.task.backfill_attachment_bitrate.name": [
+    {
+      "type": 0,
+      "value": "تصحيح معدل البت للملفات ذات الخطوط المضمّنة"
+    }
+  ],
+  "web.admin.tasks.task.backfill_ebook_metadata.description": [
+    {
+      "type": 0,
+      "value": "يُثري الكتب الإلكترونية القديمة المتراكمة دون التنافس مع مزامنة البيانات الوصفية المجدولة"
+    }
+  ],
   "web.admin.tasks.task.backfill_ebook_metadata.name": [
     {
       "type": 0,
       "value": "استكمال البيانات الوصفية للكتب الإلكترونية"
+    }
+  ],
+  "web.admin.tasks.task.backfill_hdr10_plus.description": [
+    {
+      "type": 0,
+      "value": "يقرأ الإطار الأول من فيديو HDR الذي فُحص قبل أن يكتشف Silo تنسيق HDR10+\u200E، مرة واحدة لكل ملف، لكي تُصنَّف ملفات HDR10+\u200E على أنها HDR10+\u200E بدلًا من HDR10."
     }
   ],
   "web.admin.tasks.task.backfill_hdr10_plus.name": [
@@ -24506,10 +25486,22 @@
       "value": "اكتشاف فيديو HDR10+\u200E"
     }
   ],
+  "web.admin.tasks.task.backfill_matroska_track_numbers.description": [
+    {
+      "type": 0,
+      "value": "يقرأ قائمة المسارات في ملفات MKV ذات الترجمة النصية التي فُحصت قبل أن يسجّل Silo أرقام مسارات الترجمة، مرة واحدة لكل ملف، لكي تتمكن التطبيقات من عرض الترجمة المضمّنة دون استخراجها على الخادم."
+    }
+  ],
   "web.admin.tasks.task.backfill_matroska_track_numbers.name": [
     {
       "type": 0,
       "value": "تسجيل أرقام مسارات الترجمة في Matroska"
+    }
+  ],
+  "web.admin.tasks.task.backfill_media_item_aliases.description": [
+    {
+      "type": 0,
+      "value": "ينشئ أسماء بديلة قابلة للبحث من عناوين الوسائط الأصلية والمترجمة الموجودة، على دفعات قابلة للاستئناف."
     }
   ],
   "web.admin.tasks.task.backfill_media_item_aliases.name": [
@@ -24518,10 +25510,22 @@
       "value": "استكمال الأسماء البديلة لعناصر الوسائط"
     }
   ],
+  "web.admin.tasks.task.backfill_metadata_images.description": [
+    {
+      "type": 0,
+      "value": "يكتشف يدويًا صور المزودين المفقودة في الكتالوج بأكمله ويخزّنها مؤقتًا"
+    }
+  ],
   "web.admin.tasks.task.backfill_metadata_images.name": [
     {
       "type": 0,
       "value": "استكمال صور البيانات الوصفية"
+    }
+  ],
+  "web.admin.tasks.task.backup.description": [
+    {
+      "type": 0,
+      "value": "ينشئ نسخة احتياطية من قاعدة البيانات والملفات المرفوعة في وجهة النسخ الاحتياطي، ثم يحذف النسخ الاحتياطية التي تتجاوز العدد المضبوط"
     }
   ],
   "web.admin.tasks.task.backup.name": [
@@ -24530,10 +25534,22 @@
       "value": "نسخ الخادم احتياطيًا"
     }
   ],
+  "web.admin.tasks.task.bulk_metadata_enrichment.description": [
+    {
+      "type": 0,
+      "value": "يبحث عن الأفلام والمسلسلات لدى مزودي الإثراء الذين يجمعون الطلبات في دفعات، مثل MDBList، عددًا كبيرًا من العناوين في كل مرة"
+    }
+  ],
   "web.admin.tasks.task.bulk_metadata_enrichment.name": [
     {
       "type": 0,
       "value": "إثراء البيانات الوصفية بالجملة"
+    }
+  ],
+  "web.admin.tasks.task.cache_metadata_images.description": [
+    {
+      "type": 0,
+      "value": "يعالج فقط الصور الموجودة مسبقًا في قائمة الانتظار بسبب عمليات الفحص والتحديث وتغييرات البيانات الوصفية"
     }
   ],
   "web.admin.tasks.task.cache_metadata_images.name": [
@@ -24542,10 +25558,22 @@
       "value": "التخزين المؤقت لصور البيانات الوصفية"
     }
   ],
+  "web.admin.tasks.task.chapter_thumbnail_backfill.description": [
+    {
+      "type": 0,
+      "value": "ينشئ الصور المصغّرة المفقودة للفصول في المكتبات التي فُعّل فيها هذا الخيار"
+    }
+  ],
   "web.admin.tasks.task.chapter_thumbnail_backfill.name": [
     {
       "type": 0,
       "value": "استكمال الصور المصغّرة للفصول"
+    }
+  ],
+  "web.admin.tasks.task.check_plugin_updates.description": [
+    {
+      "type": 0,
+      "value": "يجلب مستودعات المكونات الإضافية ويطبّق تحديثات المكونات الإضافية المتاحة أو يسجّلها"
     }
   ],
   "web.admin.tasks.task.check_plugin_updates.name": [
@@ -24554,10 +25582,22 @@
       "value": "التحقق من تحديثات المكونات الإضافية"
     }
   ],
+  "web.admin.tasks.task.cleanup_activity_log.description": [
+    {
+      "type": 0,
+      "value": "يحذف صفوف سجل النشاط وتقسيماته المنتهية الصلاحية"
+    }
+  ],
   "web.admin.tasks.task.cleanup_activity_log.name": [
     {
       "type": 0,
       "value": "تنظيف سجل النشاط"
+    }
+  ],
+  "web.admin.tasks.task.cleanup_artwork_revisions.description": [
+    {
+      "type": 0,
+      "value": "يحذف مراجعات الصور الثابتة غير المنشورة أو المستبدلة بعد فترة سماح عندما لا يشير إليها أي سجل في الكتالوج."
     }
   ],
   "web.admin.tasks.task.cleanup_artwork_revisions.name": [
@@ -24566,10 +25606,22 @@
       "value": "تنظيف مراجعات الصور"
     }
   ],
+  "web.admin.tasks.task.cleanup_auth_sessions.description": [
+    {
+      "type": 0,
+      "value": "يحذف جلسات تسجيل الدخول التي انتهت صلاحيتها، سواء أُلغيت أم لا"
+    }
+  ],
   "web.admin.tasks.task.cleanup_auth_sessions.name": [
     {
       "type": 0,
       "value": "تنظيف جلسات تسجيل الدخول المنتهية"
+    }
+  ],
+  "web.admin.tasks.task.cleanup_autoscan_events.description": [
+    {
+      "type": 0,
+      "value": "يحذف أحداث استطلاع Autoscan وwebhook القديمة من سجل النشاط"
     }
   ],
   "web.admin.tasks.task.cleanup_autoscan_events.name": [
@@ -24578,10 +25630,22 @@
       "value": "تنظيف أحداث Autoscan"
     }
   ],
+  "web.admin.tasks.task.cleanup_catalog_search_index_events.description": [
+    {
+      "type": 0,
+      "value": "يحذف أحداث صندوق الصادر لبحث الكتالوج التي تم تأكيدها بعد انتهاء فترة الاسترداد."
+    }
+  ],
   "web.admin.tasks.task.cleanup_catalog_search_index_events.name": [
     {
       "type": 0,
       "value": "تنظيف أحداث فهرس بحث الكتالوج"
+    }
+  ],
+  "web.admin.tasks.task.cleanup_chapter_thumbnail_originals.description": [
+    {
+      "type": 0,
+      "value": "يحذف صور الفصول المصغّرة بالحجم الكامل التي خزّنتها الإصدارات السابقة. لا تحمّل التطبيقات إلا الصورة المصغّرة بعرض 300px؛ وتتوقف المهمة عندما لا يبقى منها شيء في التخزين."
     }
   ],
   "web.admin.tasks.task.cleanup_chapter_thumbnail_originals.name": [
@@ -24590,10 +25654,22 @@
       "value": "تنظيف الصور المصغّرة للفصول بالحجم الكامل"
     }
   ],
+  "web.admin.tasks.task.cleanup_client_diagnostics.description": [
+    {
+      "type": 0,
+      "value": "يحذف تقارير التشخيص المنتهية الصلاحية من العملاء والحزم اليتيمة"
+    }
+  ],
   "web.admin.tasks.task.cleanup_client_diagnostics.name": [
     {
       "type": 0,
       "value": "تنظيف تشخيصات العملاء"
+    }
+  ],
+  "web.admin.tasks.task.cleanup_device_logins.description": [
+    {
+      "type": 0,
+      "value": "يحذف طلبات تسجيل الدخول من الأجهزة التي انتهت صلاحيتها منذ مدة طويلة"
     }
   ],
   "web.admin.tasks.task.cleanup_device_logins.name": [
@@ -24602,10 +25678,22 @@
       "value": "تنظيف طلبات تسجيل الدخول من الأجهزة المنتهية"
     }
   ],
+  "web.admin.tasks.task.cleanup_oauth_flows.description": [
+    {
+      "type": 0,
+      "value": "يحذف تدفقات تسجيل الدخول عبر OAuth التي انتهت صلاحيتها منذ مدة طويلة"
+    }
+  ],
   "web.admin.tasks.task.cleanup_oauth_flows.name": [
     {
       "type": 0,
       "value": "تنظيف تدفقات تسجيل الدخول عبر OAuth المنتهية"
+    }
+  ],
+  "web.admin.tasks.task.cleanup_operational_log.description": [
+    {
+      "type": 0,
+      "value": "يحذف صفوف السجل التشغيلي وتقسيماته المنتهية الصلاحية"
     }
   ],
   "web.admin.tasks.task.cleanup_operational_log.name": [
@@ -24614,10 +25702,22 @@
       "value": "تنظيف السجل التشغيلي"
     }
   ],
+  "web.admin.tasks.task.cleanup_orphaned_media_items.description": [
+    {
+      "type": 0,
+      "value": "يحذف عناصر الوسائط المؤقتة المنفصلة التي لا تحتوي على ملفات أو عضويات في مكتبات أو مراجع دائمة من المستخدمين أو المزامنة."
+    }
+  ],
   "web.admin.tasks.task.cleanup_orphaned_media_items.name": [
     {
       "type": 0,
       "value": "تنظيف عناصر الوسائط اليتيمة"
+    }
+  ],
+  "web.admin.tasks.task.cleanup_policy_decision_log.description": [
+    {
+      "type": 0,
+      "value": "يحذف صفوف سجل قرارات السياسات وتقسيماته المنتهية الصلاحية"
     }
   ],
   "web.admin.tasks.task.cleanup_policy_decision_log.name": [
@@ -24626,10 +25726,22 @@
       "value": "تنظيف سجل قرارات السياسات"
     }
   ],
+  "web.admin.tasks.task.cleanup_removed_media_images.description": [
+    {
+      "type": 0,
+      "value": "يحذف، بعد فترة سماح، الصور المصغّرة للفصول ومعاينات التنقل لملفات الوسائط المُزالة من الكتالوج، ومعاينات التنقل التي استُبدلت."
+    }
+  ],
   "web.admin.tasks.task.cleanup_removed_media_images.name": [
     {
       "type": 0,
       "value": "تنظيف صور الوسائط المُزالة"
+    }
+  ],
+  "web.admin.tasks.task.cleanup_task_history.description": [
+    {
+      "type": 0,
+      "value": "يحذف سجل تنفيذ مهام الخلفية القديم"
     }
   ],
   "web.admin.tasks.task.cleanup_task_history.name": [
@@ -24638,10 +25750,22 @@
       "value": "تنظيف سجل المهام"
     }
   ],
+  "web.admin.tasks.task.contribute_markers.description": [
+    {
+      "type": 0,
+      "value": "يرسل المقدمات وشارات النهاية المؤهلة التي اكتُشفت على هذا الخادم إلى المزودين الذين فُعّلت لديهم المشاركة التلقائية، ويعيد إرسال العلامات اليدوية التي تعذّر توصيلها عند الحفظ."
+    }
+  ],
   "web.admin.tasks.task.contribute_markers.name": [
     {
       "type": 0,
       "value": "مشاركة العلامات المكتشفة"
+    }
+  ],
+  "web.admin.tasks.task.database_maintenance.description": [
+    {
+      "type": 0,
+      "value": "يحذف سجلات النشاط والسياسات المنتهية الصلاحية، وسجل المهام، وأحداث Autoscan، وعمليات الفحص، وجلسات تسجيل الدخول، وطلبات تسجيل الدخول من الأجهزة، وتدفقات تسجيل الدخول عبر OAuth، وأحداث فهرس البحث، والإشعارات، ويجهّز تقسيمات السجل القادمة"
     }
   ],
   "web.admin.tasks.task.database_maintenance.name": [
@@ -24650,10 +25774,22 @@
       "value": "صيانة قاعدة البيانات"
     }
   ],
+  "web.admin.tasks.task.detect_intro_markers.description": [
+    {
+      "type": 0,
+      "value": "يحلل الملفات بحثًا عن المقدمات وشارات النهاية في المكتبات التي فُعّل فيها اكتشاف العلامات."
+    }
+  ],
   "web.admin.tasks.task.detect_intro_markers.name": [
     {
       "type": 0,
       "value": "اكتشاف العلامات على هذا الخادم"
+    }
+  ],
+  "web.admin.tasks.task.encode_download_artifacts.description": [
+    {
+      "type": 0,
+      "value": "يرمّز ملفات التنزيل المُعدّة بـ Remux أو تحويل الترميز الموجودة في قائمة الانتظار، ويستعيد العمليات العالقة، ويحذف الملفات القديمة"
     }
   ],
   "web.admin.tasks.task.encode_download_artifacts.name": [
@@ -24662,10 +25798,34 @@
       "value": "تجهيز ملفات التنزيل"
     }
   ],
+  "web.admin.tasks.task.generate_extra_stills.description": [
+    {
+      "type": 0,
+      "value": "يلتقط إطارًا من كل مادة إضافية محلية لا يوجد بجانبها ملف صورة"
+    }
+  ],
   "web.admin.tasks.task.generate_extra_stills.name": [
     {
       "type": 0,
       "value": "إنشاء صور مصغّرة للمواد الإضافية"
+    }
+  ],
+  "web.admin.tasks.task.issue_work.description": [
+    {
+      "type": 0,
+      "value": "يُعلم المُبلغين بتحديثات المشكلات ويزامن الحالة مع أداة تتبع المشكلات"
+    }
+  ],
+  "web.admin.tasks.task.issue_work.name": [
+    {
+      "type": 0,
+      "value": "معالجة المشكلات"
+    }
+  ],
+  "web.admin.tasks.task.match_media.description": [
+    {
+      "type": 0,
+      "value": "يطابق ملفات الوسائط غير المطابقة مع البيانات الوصفية من المزودين"
     }
   ],
   "web.admin.tasks.task.match_media.name": [
@@ -24674,10 +25834,22 @@
       "value": "مطابقة ملفات الوسائط"
     }
   ],
+  "web.admin.tasks.task.notifications_retention.description": [
+    {
+      "type": 0,
+      "value": "يحذف الإشعارات القديمة وأحداث الإصدارات المعالَجة وفقًا لإعدادات الاحتفاظ."
+    }
+  ],
   "web.admin.tasks.task.notifications_retention.name": [
     {
       "type": 0,
       "value": "تنظيف الإشعارات"
+    }
+  ],
+  "web.admin.tasks.task.queue_seek_previews.description": [
+    {
+      "type": 0,
+      "value": "يضع معاينات شريط التنقل في قائمة الانتظار لملفات الفيديو في المكتبات التي فُعّلت فيها، ويعيد وضع المعاينات التي لم تعد تطابق ملفها أو إعداداتها في قائمة الانتظار."
     }
   ],
   "web.admin.tasks.task.queue_seek_previews.name": [
@@ -24686,10 +25858,22 @@
       "value": "وضع معاينات التنقل في قائمة الانتظار"
     }
   ],
+  "web.admin.tasks.task.rebuild_catalog_search_index.description": [
+    {
+      "type": 0,
+      "value": "يعيد بناء فهرس كتالوج Meilisearch المضبوط من PostgreSQL."
+    }
+  ],
   "web.admin.tasks.task.rebuild_catalog_search_index.name": [
     {
       "type": 0,
       "value": "إعادة بناء فهرس بحث الكتالوج"
+    }
+  ],
+  "web.admin.tasks.task.rebuild_release_interest.description": [
+    {
+      "type": 0,
+      "value": "يعيد حساب المسلسلات التي تهم كل ملف شخصي (المفضلة، قائمة المشاهدة، تقدم المشاهدة) لإشعارات الحلقات الجديدة."
     }
   ],
   "web.admin.tasks.task.rebuild_release_interest.name": [
@@ -24698,10 +25882,22 @@
       "value": "إعادة بناء اهتمامات الإشعارات"
     }
   ],
+  "web.admin.tasks.task.recheck_external_identities.description": [
+    {
+      "type": 0,
+      "value": "يستعلم من مزود تسجيل الدخول الخارجي عن الحسابات التي تملك مفاتيح API أو جلسات خاملة، ويلغي وصول الحسابات التي لم يعد المزود يقبلها"
+    }
+  ],
   "web.admin.tasks.task.recheck_external_identities.name": [
     {
       "type": 0,
       "value": "إعادة التحقق من حسابات تسجيل الدخول الخارجي"
+    }
+  ],
+  "web.admin.tasks.task.reconcile_artwork_cache.description": [
+    {
+      "type": 0,
+      "value": "يتحقق يدويًا من الصور المخزّنة مؤقتًا مقابل تخزين الكائنات؛ قد يُعاد تعيين السجلات المفقودة في المكتبة بأكملها، ويتطلب ذلك استكمالًا صريحًا لصور البيانات الوصفية"
     }
   ],
   "web.admin.tasks.task.reconcile_artwork_cache.name": [
@@ -24710,10 +25906,22 @@
       "value": "مطابقة ذاكرة التخزين المؤقت للصور"
     }
   ],
+  "web.admin.tasks.task.reconcile_requests.description": [
+    {
+      "type": 0,
+      "value": "يطابق طلبات الوسائط المعتمدة والنشطة مع المكونات الإضافية للطلبات وكتالوج Silo"
+    }
+  ],
   "web.admin.tasks.task.reconcile_requests.name": [
     {
       "type": 0,
       "value": "مطابقة الطلبات"
+    }
+  ],
+  "web.admin.tasks.task.reconcile_watch_history.description": [
+    {
+      "type": 0,
+      "value": "يعيد ربط صفوف سجل المشاهدة اليتيمة بكتالوج الوسائط الحالي باستخدام المعرّفات الثابتة المخزّنة."
     }
   ],
   "web.admin.tasks.task.reconcile_watch_history.name": [
@@ -24722,10 +25930,22 @@
       "value": "مطابقة سجل المشاهدة"
     }
   ],
+  "web.admin.tasks.task.refresh_all_library_metadata.description": [
+    {
+      "type": 0,
+      "value": "يعيد جلب البيانات الوصفية من المزودين لكل عنصر في جميع المكتبات المفعّلة. لا تعمل إلا عند بدئها يدويًا؛ وقد تستغرق المكتبات الكبيرة ساعات وتُرسل طلبات كثيرة إلى المزودين"
+    }
+  ],
   "web.admin.tasks.task.refresh_all_library_metadata.name": [
     {
       "type": 0,
       "value": "تحديث البيانات الوصفية لجميع المكتبات"
+    }
+  ],
+  "web.admin.tasks.task.refresh_anime_ids.description": [
+    {
+      "type": 0,
+      "value": "ينزّل قائمة الأنمي المستندة إلى AniDB التي يستخدمها توجيه الطلبات للتعرف على الأنمي الذي لا يصنّفه TMDB"
     }
   ],
   "web.admin.tasks.task.refresh_anime_ids.name": [
@@ -24734,10 +25954,22 @@
       "value": "تحديث قائمة الأنمي"
     }
   ],
+  "web.admin.tasks.task.refresh_metadata.description": [
+    {
+      "type": 0,
+      "value": "يحدّث البيانات الوصفية القديمة من المزودين لعناصر الوسائط الموجودة"
+    }
+  ],
   "web.admin.tasks.task.refresh_metadata.name": [
     {
       "type": 0,
       "value": "تحديث البيانات الوصفية"
+    }
+  ],
+  "web.admin.tasks.task.refresh_request_discover_lists.description": [
+    {
+      "type": 0,
+      "value": "ينزّل قوائم TMDB وMDBList التي تستند إليها صفوف القوائم في صفحة «استكشاف» الخاصة بالطلبات"
     }
   ],
   "web.admin.tasks.task.refresh_request_discover_lists.name": [
@@ -24746,10 +25978,22 @@
       "value": "تحديث قوائم استكشاف الطلبات"
     }
   ],
+  "web.admin.tasks.task.refresh_request_downloads.description": [
+    {
+      "type": 0,
+      "value": "يحدّث تقدم التنزيل لطلبات الوسائط التي ينزّلها مكون إضافي للطلبات"
+    }
+  ],
   "web.admin.tasks.task.refresh_request_downloads.name": [
     {
       "type": 0,
       "value": "تحديث تنزيلات الطلبات"
+    }
+  ],
+  "web.admin.tasks.task.refresh_seasonal_lists.description": [
+    {
+      "type": 0,
+      "value": "ينزّل قوائم MDBList المنتقاة التي تستند إليها صفوف «اختيارات موسمية» في الرئيسية قبل كل عطلة"
     }
   ],
   "web.admin.tasks.task.refresh_seasonal_lists.name": [
@@ -24758,10 +26002,34 @@
       "value": "تحديث القوائم الموسمية"
     }
   ],
+  "web.admin.tasks.task.refresh_series_air_dates.description": [
+    {
+      "type": 0,
+      "value": "يحدّث تاريخ آخر حلقة عُرضت للمسلسلات التي عُرضت حلقتها التالية المعروفة."
+    }
+  ],
   "web.admin.tasks.task.refresh_series_air_dates.name": [
     {
       "type": 0,
       "value": "تحديث تواريخ عرض المسلسلات"
+    }
+  ],
+  "web.admin.tasks.task.refresh_taste_seed_engagement.description": [
+    {
+      "type": 0,
+      "value": "يحسب عدد الملفات الشخصية التي شاهدت كل عنوان خلال آخر 180 يومًا، وهو ما يحدد ترتيب العناوين المعروضة في «اختر ما تحب»"
+    }
+  ],
+  "web.admin.tasks.task.refresh_taste_seed_engagement.name": [
+    {
+      "type": 0,
+      "value": "تحديث ترتيب أداة اختيار الذوق"
+    }
+  ],
+  "web.admin.tasks.task.refresh_trending_discover.description": [
+    {
+      "type": 0,
+      "value": "يحدّث قوائم الرائج الخارجية المحفوظة (TMDB) لأقسام «استكشاف الرائج» في الرئيسية وعرض «الرائج» في التقويم"
     }
   ],
   "web.admin.tasks.task.refresh_trending_discover.name": [
@@ -24770,10 +26038,22 @@
       "value": "تحديث استكشاف الرائج"
     }
   ],
+  "web.admin.tasks.task.release_stored_artwork.description": [
+    {
+      "type": 0,
+      "value": "ما دامت صور المزودين لا تُحفظ في التخزين، يعيد توجيه الصور المخزّنة إلى مزوديها ويضع في قائمة الانتظار تحديثات للصور التي لا يمكن استبدالها إلا من المزود"
+    }
+  ],
   "web.admin.tasks.task.release_stored_artwork.name": [
     {
       "type": 0,
       "value": "تحرير الصور المخزّنة"
+    }
+  ],
+  "web.admin.tasks.task.repair_provider_id_integrity.description": [
+    {
+      "type": 0,
+      "value": "يصلح عدم التطابق بين أعمدة معرّفات المزود في media_items وصفوف معرّفات المزود الموحّدة."
     }
   ],
   "web.admin.tasks.task.repair_provider_id_integrity.name": [
@@ -24782,10 +26062,22 @@
       "value": "إصلاح سلامة معرّفات المزود"
     }
   ],
+  "web.admin.tasks.task.scan_libraries.description": [
+    {
+      "type": 0,
+      "value": "يضع عمليات فحص كاملة ومستمرة لكل المكتبات المفعّلة في قائمة الانتظار؛ ويمكن متابعة تقدّم الفحص الفعلي من مكتبات الإدارة ونشاط الخادم"
+    }
+  ],
   "web.admin.tasks.task.scan_libraries.name": [
     {
       "type": 0,
       "value": "وضع عمليات فحص مكتبات الوسائط في قائمة الانتظار"
+    }
+  ],
+  "web.admin.tasks.task.seed_content_availability.description": [
+    {
+      "type": 0,
+      "value": "يسجّل الحلقات والأفلام الموجودة مسبقًا على أنها صادرة بالفعل، حتى لا تُرسل إشعارات المحتوى الجديد إلا للعناصر التي تصل بعد ذلك."
     }
   ],
   "web.admin.tasks.task.seed_content_availability.name": [
@@ -24794,10 +26086,22 @@
       "value": "تهيئة توفّر المحتوى"
     }
   ],
+  "web.admin.tasks.task.setting_mutations_retention.description": [
+    {
+      "type": 0,
+      "value": "يحذف إيصالات عدم التكرار المنتهية الصلاحية لتعديلات الإعدادات من مخزن كل مستخدم."
+    }
+  ],
   "web.admin.tasks.task.setting_mutations_retention.name": [
     {
       "type": 0,
       "value": "تنظيف إيصالات تعديل الإعدادات"
+    }
+  ],
+  "web.admin.tasks.task.summarize_api_usage.description": [
+    {
+      "type": 0,
+      "value": "يحصي طلبات API لكل جلسة تسجيل دخول لبطاقة عملاء API في لوحة التحكم"
     }
   ],
   "web.admin.tasks.task.summarize_api_usage.name": [
@@ -24806,10 +26110,22 @@
       "value": "تلخيص استخدام API"
     }
   ],
+  "web.admin.tasks.task.sweep_artwork_storage.description": [
+    {
+      "type": 0,
+      "value": "يحذف كائنات الصور المخزّنة مؤقتًا التي لا يشير إليها أي سجل في الفهرس، مستعيدًا المراجعات التي لم يرصدها جامع البيانات المهملة للصور"
+    }
+  ],
   "web.admin.tasks.task.sweep_artwork_storage.name": [
     {
       "type": 0,
       "value": "تنظيف تخزين الصور"
+    }
+  ],
+  "web.admin.tasks.task.sweep_orphaned_media_images.description": [
+    {
+      "type": 0,
+      "value": "يعثر على الصور المصغّرة للفصول ومعاينات التنقل المخزّنة التي لم يعد يشير إليها أي شيء، ويجدول حذفها."
     }
   ],
   "web.admin.tasks.task.sweep_orphaned_media_images.name": [
@@ -24818,10 +26134,22 @@
       "value": "تنظيف صور الوسائط اليتيمة"
     }
   ],
+  "web.admin.tasks.task.sync_audiobook_metadata.description": [
+    {
+      "type": 0,
+      "value": "يجلب البيانات الوصفية (صورة الغلاف والنبذة والراوي) للكتب الصوتية التي لم تُستكمل بياناتها بعد"
+    }
+  ],
   "web.admin.tasks.task.sync_audiobook_metadata.name": [
     {
       "type": 0,
       "value": "مزامنة البيانات الوصفية للكتب الصوتية"
+    }
+  ],
+  "web.admin.tasks.task.sync_catalog_search_index.description": [
+    {
+      "type": 0,
+      "value": "ينشئ فهرس بحث الكتالوج في Meilisearch أو يرقّيه عند الحاجة، ثم يزامن تغييرات الكتالوج المعلّقة."
     }
   ],
   "web.admin.tasks.task.sync_catalog_search_index.name": [
@@ -24830,10 +26158,22 @@
       "value": "مزامنة فهرس بحث الكتالوج"
     }
   ],
+  "web.admin.tasks.task.sync_collections.description": [
+    {
+      "type": 0,
+      "value": "يزامن المجموعات التي لها مزامنة تلقائية مجدولة"
+    }
+  ],
   "web.admin.tasks.task.sync_collections.name": [
     {
       "type": 0,
       "value": "مزامنة المجموعات"
+    }
+  ],
+  "web.admin.tasks.task.sync_ebook_metadata.description": [
+    {
+      "type": 0,
+      "value": "يجلب البيانات الوصفية للكتب الإلكترونية الجديدة والكتب الإلكترونية المستحقة للتحديث الدوري"
     }
   ],
   "web.admin.tasks.task.sync_ebook_metadata.name": [
@@ -24842,10 +26182,22 @@
       "value": "مزامنة البيانات الوصفية للكتب الإلكترونية"
     }
   ],
+  "web.admin.tasks.task.sync_manga_metadata.description": [
+    {
+      "type": 0,
+      "value": "يجلب البيانات الوصفية (صورة الغلاف والنبذة والمؤلفين) للمانغا التي لم تُستكمل بياناتها بعد"
+    }
+  ],
   "web.admin.tasks.task.sync_manga_metadata.name": [
     {
       "type": 0,
       "value": "مزامنة البيانات الوصفية للمانغا"
+    }
+  ],
+  "web.admin.tasks.task.sync_markers.description": [
+    {
+      "type": 0,
+      "value": "يجلب العلامات الناقصة من المزودين المفعّلين عبر الإنترنت ويحدّث العلامات المحفوظة. يتطلب خيار «الحفظ في المكتبة»."
     }
   ],
   "web.admin.tasks.task.sync_markers.name": [
@@ -24854,10 +26206,22 @@
       "value": "مزامنة العلامات عبر الإنترنت"
     }
   ],
+  "web.admin.tasks.task.sync_movie_box_sets.description": [
+    {
+      "type": 0,
+      "value": "يبحث عن مجموعة TMDB التي ينتمي إليها كل فيلم في المكتبات التي فُعّلت فيها سلاسل الأفلام، ويحدّث أسماء المجموعات وصورها وترتيبها."
+    }
+  ],
   "web.admin.tasks.task.sync_movie_box_sets.name": [
     {
       "type": 0,
       "value": "مزامنة سلاسل الأفلام"
+    }
+  ],
+  "web.admin.tasks.task.sync_podcast_feeds.description": [
+    {
+      "type": 0,
+      "value": "يحدّث خلاصات RSS للبودكاست المستحقة للاستطلاع ويضيف الحلقات الجديدة أو يحدّثها"
     }
   ],
   "web.admin.tasks.task.sync_podcast_feeds.name": [
@@ -24866,16 +26230,1238 @@
       "value": "مزامنة خلاصات البودكاست"
     }
   ],
+  "web.admin.tasks.task.sync_user_collections.description": [
+    {
+      "type": 0,
+      "value": "يحدّث المجموعات المستوردة التابعة للملفات الشخصية (TMDB وMDBList) وفق جدولتها"
+    }
+  ],
   "web.admin.tasks.task.sync_user_collections.name": [
     {
       "type": 0,
       "value": "مزامنة مجموعات المستخدم"
     }
   ],
+  "web.admin.tasks.task.sync_watch_providers.description": [
+    {
+      "type": 0,
+      "value": "يتحقق من مزودي المشاهدة المرتبطين بحثًا عن أعمال مزامنة تلقائية مستحقة"
+    }
+  ],
   "web.admin.tasks.task.sync_watch_providers.name": [
     {
       "type": 0,
       "value": "مزامنة مزودي المشاهدة"
+    }
+  ],
+  "web.admin.tasks.triggerText.daily": [
+    {
+      "type": 0,
+      "value": "يوميًا الساعة "
+    },
+    {
+      "type": 1,
+      "value": "time"
+    }
+  ],
+  "web.admin.tasks.triggerText.everyDays": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "zero": {
+          "value": [
+            {
+              "type": 0,
+              "value": "كل "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " يوم"
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "كل "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " يوم"
+            }
+          ]
+        },
+        "two": {
+          "value": [
+            {
+              "type": 0,
+              "value": "كل يومين"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 0,
+              "value": "كل "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " أيام"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "كل "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " يومًا"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "كل "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " يوم"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.tasks.triggerText.everyDaysShort": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "zero": {
+          "value": [
+            {
+              "type": 0,
+              "value": "كل "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " ي"
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "كل "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " ي"
+            }
+          ]
+        },
+        "two": {
+          "value": [
+            {
+              "type": 0,
+              "value": "كل "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " ي"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 0,
+              "value": "كل "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " ي"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "كل "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " ي"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "كل "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " ي"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.tasks.triggerText.everyHours": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "zero": {
+          "value": [
+            {
+              "type": 0,
+              "value": "كل "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " ساعة"
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "كل "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " ساعة"
+            }
+          ]
+        },
+        "two": {
+          "value": [
+            {
+              "type": 0,
+              "value": "كل ساعتين"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 0,
+              "value": "كل "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " ساعات"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "كل "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " ساعة"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "كل "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " ساعة"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.tasks.triggerText.everyHoursShort": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "zero": {
+          "value": [
+            {
+              "type": 0,
+              "value": "كل "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " س"
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "كل "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " س"
+            }
+          ]
+        },
+        "two": {
+          "value": [
+            {
+              "type": 0,
+              "value": "كل "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " س"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 0,
+              "value": "كل "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " س"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "كل "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " س"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "كل "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " س"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.tasks.triggerText.everyMilliseconds": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "zero": {
+          "value": [
+            {
+              "type": 0,
+              "value": "كل "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " ميلي ثانية"
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "كل "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " ميلي ثانية"
+            }
+          ]
+        },
+        "two": {
+          "value": [
+            {
+              "type": 0,
+              "value": "كل ميلي ثانيتين"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 0,
+              "value": "كل "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " ميلي ثوانٍ"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "كل "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " ميلي ثانية"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "كل "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " ميلي ثانية"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.tasks.triggerText.everyMillisecondsShort": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "zero": {
+          "value": [
+            {
+              "type": 0,
+              "value": "كل "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " ms"
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "كل "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " ms"
+            }
+          ]
+        },
+        "two": {
+          "value": [
+            {
+              "type": 0,
+              "value": "كل "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " ms"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 0,
+              "value": "كل "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " ms"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "كل "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " ms"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "كل "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " ms"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.tasks.triggerText.everyMinutes": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "zero": {
+          "value": [
+            {
+              "type": 0,
+              "value": "كل "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " دقيقة"
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "كل "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " دقيقة"
+            }
+          ]
+        },
+        "two": {
+          "value": [
+            {
+              "type": 0,
+              "value": "كل دقيقتين"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 0,
+              "value": "كل "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " دقائق"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "كل "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " دقيقة"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "كل "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " دقيقة"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.tasks.triggerText.everyMinutesShort": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "zero": {
+          "value": [
+            {
+              "type": 0,
+              "value": "كل "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " د"
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "كل "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " د"
+            }
+          ]
+        },
+        "two": {
+          "value": [
+            {
+              "type": 0,
+              "value": "كل "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " د"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 0,
+              "value": "كل "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " د"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "كل "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " د"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "كل "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " د"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.tasks.triggerText.everySeconds": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "zero": {
+          "value": [
+            {
+              "type": 0,
+              "value": "كل "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " ثانية"
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "كل "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " ثانية"
+            }
+          ]
+        },
+        "two": {
+          "value": [
+            {
+              "type": 0,
+              "value": "كل ثانيتين"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 0,
+              "value": "كل "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " ثوانٍ"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "كل "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " ثانية"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "كل "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " ثانية"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.tasks.triggerText.everySecondsShort": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "zero": {
+          "value": [
+            {
+              "type": 0,
+              "value": "كل "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " ث"
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "كل "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " ث"
+            }
+          ]
+        },
+        "two": {
+          "value": [
+            {
+              "type": 0,
+              "value": "كل "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " ث"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 0,
+              "value": "كل "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " ث"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "كل "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " ث"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "كل "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " ث"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.tasks.triggerText.startup": [
+    {
+      "type": 0,
+      "value": "عند بدء تشغيل الخادم"
+    }
+  ],
+  "web.admin.tasks.triggerText.startupShort": [
+    {
+      "type": 0,
+      "value": "عند بدء التشغيل"
+    }
+  ],
+  "web.admin.tasks.triggerText.weekly": [
+    {
+      "type": 5,
+      "value": "day",
+      "options": {
+        "0": {
+          "value": [
+            {
+              "type": 0,
+              "value": "الأحد"
+            }
+          ]
+        },
+        "1": {
+          "value": [
+            {
+              "type": 0,
+              "value": "الاثنين"
+            }
+          ]
+        },
+        "2": {
+          "value": [
+            {
+              "type": 0,
+              "value": "الثلاثاء"
+            }
+          ]
+        },
+        "3": {
+          "value": [
+            {
+              "type": 0,
+              "value": "الأربعاء"
+            }
+          ]
+        },
+        "4": {
+          "value": [
+            {
+              "type": 0,
+              "value": "الخميس"
+            }
+          ]
+        },
+        "5": {
+          "value": [
+            {
+              "type": 0,
+              "value": "الجمعة"
+            }
+          ]
+        },
+        "6": {
+          "value": [
+            {
+              "type": 0,
+              "value": "السبت"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "اليوم "
+            },
+            {
+              "type": 1,
+              "value": "day"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": 0,
+      "value": " الساعة "
+    },
+    {
+      "type": 1,
+      "value": "time"
+    }
+  ],
+  "web.admin.tasks.triggerText.weeklyShort": [
+    {
+      "type": 5,
+      "value": "day",
+      "options": {
+        "0": {
+          "value": [
+            {
+              "type": 0,
+              "value": "أحد"
+            }
+          ]
+        },
+        "1": {
+          "value": [
+            {
+              "type": 0,
+              "value": "اثنين"
+            }
+          ]
+        },
+        "2": {
+          "value": [
+            {
+              "type": 0,
+              "value": "ثلاثاء"
+            }
+          ]
+        },
+        "3": {
+          "value": [
+            {
+              "type": 0,
+              "value": "أربعاء"
+            }
+          ]
+        },
+        "4": {
+          "value": [
+            {
+              "type": 0,
+              "value": "خميس"
+            }
+          ]
+        },
+        "5": {
+          "value": [
+            {
+              "type": 0,
+              "value": "جمعة"
+            }
+          ]
+        },
+        "6": {
+          "value": [
+            {
+              "type": 0,
+              "value": "سبت"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "يوم "
+            },
+            {
+              "type": 1,
+              "value": "day"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": 0,
+      "value": " "
+    },
+    {
+      "type": 1,
+      "value": "time"
     }
   ],
   "web.admin.users.deleteDialog.confirm": [
@@ -35025,6 +37611,12 @@
       "value": "التقييم"
     }
   ],
+  "web.item.rating.remove": [
+    {
+      "type": 0,
+      "value": "إزالة التقييم"
+    }
+  ],
   "web.item.rating.stars": [
     {
       "type": 6,
@@ -40961,6 +43553,54 @@
     {
       "type": 0,
       "value": "جارٍ البحث..."
+    }
+  ],
+  "web.search.typeAudiobook": [
+    {
+      "type": 0,
+      "value": "كتاب صوتي"
+    }
+  ],
+  "web.search.typeEbook": [
+    {
+      "type": 0,
+      "value": "كتاب إلكتروني"
+    }
+  ],
+  "web.search.typeEpisode": [
+    {
+      "type": 0,
+      "value": "حلقة"
+    }
+  ],
+  "web.search.typeManga": [
+    {
+      "type": 0,
+      "value": "مانغا"
+    }
+  ],
+  "web.search.typeMovie": [
+    {
+      "type": 0,
+      "value": "فيلم"
+    }
+  ],
+  "web.search.typePodcast": [
+    {
+      "type": 0,
+      "value": "بودكاست"
+    }
+  ],
+  "web.search.typeSeason": [
+    {
+      "type": 0,
+      "value": "موسم"
+    }
+  ],
+  "web.search.typeSeries": [
+    {
+      "type": 0,
+      "value": "مسلسل"
     }
   ],
   "web.settings.accessibility.appLanguage": [

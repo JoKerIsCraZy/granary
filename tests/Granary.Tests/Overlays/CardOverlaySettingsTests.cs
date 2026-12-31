@@ -328,6 +328,37 @@ public sealed class CardOverlaySettingsTests
     }
 
     [Fact]
+    public async Task TheSettingsPage_KeepsTheWebsNewerChoices_UntilTheViewerPicksAnother()
+    {
+        _harness.Answer(CapabilitiesPath, """{ "api_version": 1, "manifest_revision": 38 }""");
+        _harness.Answer(EffectivePath, """
+            { "items": [
+                { "key": "ui.card_overlays", "source": "profile",
+                  "value": { "version": 2, "preset": "plate", "style": { "size": 1.5 }, "order": [],
+                             "items": { "year": { "enabled": true, "position": "left-edge" } } } }
+              ], "revision": 3 }
+            """);
+        var overlays = Create();
+        await overlays.StartAsync();
+        using var page = new BadgeSettingsViewModel(overlays);
+        var year = page.Groups.SelectMany(g => g.Rows).Single(row => row.Id == "year");
+        Assert.DoesNotContain(page.Styles, style => style.IsSelected);
+
+        await year.PickColorCommand.ExecuteAsync("#ec4899");
+        var saved = Saved(PrefsPath);
+        Assert.Equal("plate", saved.GetProperty("preset").GetString());
+        Assert.Equal(1.5, saved.GetProperty("style").GetProperty("size").GetDouble());
+        Assert.Equal("left-edge", saved.GetProperty("items").GetProperty("year").GetProperty("position").GetString());
+
+        // Where Granary draws it now is a choice too, once the viewer picks it.
+        await year.PickCornerCommand.ExecuteAsync("BottomLeft");
+        Assert.Equal("bottom-left", Saved(PrefsPath, 1).GetProperty("items").GetProperty("year").GetProperty("position").GetString());
+        await page.PickStyleCommand.ExecuteAsync(OverlayPresetId.Classic);
+        Assert.Equal("classic", Saved(PrefsPath, 2).GetProperty("preset").GetString());
+        Assert.True(page.Styles.Single(style => style.Id == OverlayPresetId.Classic).IsSelected);
+    }
+
+    [Fact]
     public async Task TheSettingsPage_PicksACornerAndAColour_AndShowsTheChoice()
     {
         var overlays = Create();

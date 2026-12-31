@@ -70,6 +70,8 @@ screenshots were taken on.</sub>
 - **Admin** (for a server's administrators): the Dashboard, Activity with the streams playing now,
   Insights with live stream cards and tables, interactive playback and usage charts, dashboard pins, media requests, reported issues and Users.
 
+- **Scheduled Tasks** lets an administrator run or stop server tasks, inspect their history and change their schedules.
+
 Profiles hide libraries the same way they do on the web. The full description of each screen is in
 [docs/ui-design.md](docs/ui-design.md).
 
