@@ -34,6 +34,7 @@ public sealed class NavigationService : INavigationService
         [AppRoute.ForYou] = typeof(ForYouPage),
         [AppRoute.RecommendationSection] = typeof(RecommendationSectionPage),
         [AppRoute.Calendar] = typeof(CalendarPage),
+        [AppRoute.LiveTv] = typeof(LiveTvPage),
         [AppRoute.Notifications] = typeof(NotificationsPage),
         [AppRoute.Issues] = typeof(IssuesPage),
         [AppRoute.Requests] = typeof(RequestsPage),

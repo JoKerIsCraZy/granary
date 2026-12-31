@@ -42,6 +42,10 @@ release's section is what its update says it changes (docs/release.md).
   reorder or hide them, change the hero and choose how Next Up works. Export a layout or preview one before importing it.
 - **Issues** lets you follow problems you reported, reply to an administrator, mark a fix or reopen a report.
   Administrators can search the queue, reply to one reporter or everyone and resolve or dismiss an issue.
+- **Live** in the sidebar shows what the channels of your Silo server's Live TV have on now, as cards, as shelves by collection
+  or as a list. Search by channel or program, filter by program type, collection or group, mark favorites and hide
+  collections you don't need. Click a channel for the program's details and what comes next. Times can follow your PC or a
+  time zone you pick. Watching a channel and the full guide follow later.
 - **Show Next Up** in Settings → Playback can be turned off. An episode then plays to its end, and the player closes
   unless a shuffle goes on.
 - **Episode counts on unstarted shows:** a new switch under Settings → Navigation & Cards → Badges shows how many episodes

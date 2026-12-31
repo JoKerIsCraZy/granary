@@ -67,7 +67,7 @@ public sealed partial class MainWindow : Window
         Granary.Core.Downloads.DownloadsFeature downloads, Granary.Core.ViewModels.Downloads.DownloadActivity downloadActivity,
         Granary.Core.ViewModels.Downloads.DownloadNotices downloadNotices, IUiDispatcher dispatcher,
         Granary.Core.ViewModels.RemoteIndicatorViewModel remote, Granary.Core.Remote.RemoteReceiver receiver,
-        Granary.Core.Issues.IssueReporting issues, PlaybackWarmUp warmUp)
+        Granary.Core.Issues.IssueReporting issues, PlaybackWarmUp warmUp, Granary.Core.LiveTv.LiveTvFeature liveTv)
     {
         _warmUp = warmUp;
         Layout = layout;
@@ -90,6 +90,7 @@ public sealed partial class MainWindow : Window
         Notifications = notifications;
         Requests = requests;
         WatchParty = watchParty;
+        LiveTv = liveTv;
         Downloads = downloads;
         DownloadsActivity = downloadActivity;
         DownloadNotices = downloadNotices;
@@ -172,6 +173,13 @@ public sealed partial class MainWindow : Window
                 ShowSections();
             }
         };
+        LiveTv.PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName == nameof(Granary.Core.LiveTv.LiveTvFeature.IsAvailable))
+            {
+                ShowSections();
+            }
+        };
         Notifications.PropertyChanged += (_, e) =>
         {
             if (e.PropertyName == nameof(NotificationBadge.IsAvailable))
@@ -216,6 +224,9 @@ public sealed partial class MainWindow : Window
 
     /// <summary>Whether the sidebar shows Watch Party.</summary>
     public Granary.Core.WatchParty.WatchPartyFeature WatchParty { get; }
+
+    /// <summary>Whether the sidebar shows Live TV.</summary>
+    public Granary.Core.LiveTv.LiveTvFeature LiveTv { get; }
 
     /// <summary>Whether the sidebar shows Downloads.</summary>
     public Granary.Core.Downloads.DownloadsFeature Downloads { get; }
@@ -498,7 +509,7 @@ public sealed partial class MainWindow : Window
     }
 
     // A folded section hides its entries, all but the page shown, so the sidebar still says where the viewer is. The
-    // icon-only pane shows them all, as the web's rail does: it has no headers to open them by. Requests and
+    // icon-only pane shows them all, as the web's rail does: it has no headers to open them by. Requests, Live TV and
     // Notifications show only while the server offers them, and an entry the profile hid not at all but while it is the
     // page shown; a section with nothing left to show loses its header too. Downloads shows while the server offers them or the
     // profile has some on this PC.
@@ -587,6 +598,7 @@ public sealed partial class MainWindow : Window
     {
         nameof(AppRoute.Requests) => Requests.IsEnabled,
         nameof(AppRoute.WatchParty) => WatchParty.IsAvailable,
+        nameof(AppRoute.LiveTv) => LiveTv.IsAvailable,
         nameof(AppRoute.Notifications) => Notifications.IsAvailable,
         nameof(AppRoute.Issues) => _issues.Status?.CanReport == true,
         nameof(AppRoute.Downloads) => Downloads.IsOffered,
@@ -623,14 +635,14 @@ public sealed partial class MainWindow : Window
     }
 
     // The unread count is read again on the way through the app, at most every half minute, as the web's sidebar does;
-    // whether the server takes requests, offers rooms or lets the profile download once per profile. Downloads also shows
+    // whether the server takes requests, offers rooms or Live TV, or lets the profile download once per profile. Downloads also shows
     // again whether the profile has any on this PC.
     private async void RefreshNotifications()
     {
         try
         {
-            await Task.WhenAll(Notifications.RefreshAsync(), Requests.RefreshAsync(), WatchParty.RefreshAsync(), RefreshDownloadsAsync(),
-                _issues.GetAsync());
+            await Task.WhenAll(Notifications.RefreshAsync(), Requests.RefreshAsync(), WatchParty.RefreshAsync(), LiveTv.RefreshAsync(),
+                RefreshDownloadsAsync(), _issues.GetAsync());
         }
         catch (Exception ex)
         {
@@ -673,7 +685,7 @@ public sealed partial class MainWindow : Window
         // is its way out.
         _showsPageBack = _navigation.CanGoBack && route is not (null or AppRoute.Player or AppRoute.Settings or AppRoute.Admin or AppRoute.Reader or AppRoute.Home
             or AppRoute.Search or AppRoute.Library or AppRoute.List or AppRoute.Collections or AppRoute.ForYou or AppRoute.Calendar
-            or AppRoute.Notifications or AppRoute.Issues or AppRoute.Requests or AppRoute.WatchParty or AppRoute.WatchPartyRoom or AppRoute.Downloads);
+            or AppRoute.LiveTv or AppRoute.Notifications or AppRoute.Issues or AppRoute.Requests or AppRoute.WatchParty or AppRoute.WatchPartyRoom or AppRoute.Downloads);
         // Clear of the page's heading, which starts 48 px in: just right of the pane, a little further beside the rail, and
         // near the window's edge where there is no sidebar (signing in).
         bool paneShown = Shell.IsSignedIn && !hidesPane;
@@ -815,8 +827,8 @@ public sealed partial class MainWindow : Window
                 _navigation.ShowSection(AppRoute.List, tag[ListTagPrefix.Length..]);
                 break;
             case string tag when Enum.TryParse<AppRoute>(tag, out var route)
-                && route is AppRoute.Home or AppRoute.Search or AppRoute.Collections or AppRoute.ForYou or AppRoute.Calendar or AppRoute.Notifications
-                    or AppRoute.Issues or AppRoute.Requests or AppRoute.WatchParty or AppRoute.Downloads:
+                && route is AppRoute.Home or AppRoute.Search or AppRoute.Collections or AppRoute.ForYou or AppRoute.Calendar or AppRoute.LiveTv
+                    or AppRoute.Notifications or AppRoute.Issues or AppRoute.Requests or AppRoute.WatchParty or AppRoute.Downloads:
                 _navigation.ShowSection(route);
                 break;
             // Settings and Admin open over the page they were opened from, and go back to it.
@@ -855,7 +867,7 @@ public sealed partial class MainWindow : Window
 
     private void OnBackAccelerator(KeyboardAccelerator sender, KeyboardAcceleratorInvokedEventArgs args)
     {
-        if (CloseTrailer())
+        if (CloseLayer())
         {
             args.Handled = true;
             return;
@@ -879,7 +891,7 @@ public sealed partial class MainWindow : Window
     /// </summary>
     public void GoBackByMouse()
     {
-        if (!CloseTrailer())
+        if (!CloseLayer())
         {
             _navigation.GoBack();
         }

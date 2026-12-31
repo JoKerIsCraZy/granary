@@ -103,13 +103,19 @@ internal static class RowBleed
 
     public static void Apply(double bleed, FrameworkElement track, FrameworkElement scroller, FrameworkElement? content, Button previous, Button next)
     {
+        Apply(bleed, track, scroller, content);
+        previous.Margin = new Thickness(-ArrowOverhang, 0, 0, previous.Margin.Bottom);
+        next.Margin = new Thickness(0, 0, bleed - ArrowOverhang, next.Margin.Bottom);
+    }
+
+    /// <summary>As above, for a row whose arrows stand beside its title.</summary>
+    public static void Apply(double bleed, FrameworkElement track, FrameworkElement scroller, FrameworkElement? content)
+    {
         track.Margin = new Thickness(0, 0, -bleed, 0);
         scroller.Margin = new Thickness(-FocusRoom, 0, 0, -FocusRoomBelow);
         if (content is not null)
         {
             content.Margin = new Thickness(FocusRoom, 0, bleed, FocusRoomBelow);
         }
-        previous.Margin = new Thickness(-ArrowOverhang, 0, 0, previous.Margin.Bottom);
-        next.Margin = new Thickness(0, 0, bleed - ArrowOverhang, next.Margin.Bottom);
     }
 }

@@ -14,6 +14,8 @@ namespace Granary.App;
 // is its bar.
 public sealed partial class MainWindow
 {
+    private IPageOverlay? _overlaid;
+
     private void InitializeActivity()
     {
         Activity.PropertyChanged += (_, e) =>
@@ -24,12 +26,13 @@ public sealed partial class MainWindow
             }
         };
         Activity.StreamsRequested += (_, _) => OpenAdminActivity();
+        ContentFrame.Navigated += (_, e) => FollowOverlay(e.Content as IPageOverlay);
     }
 
     /// <summary>What the server does, for the indicator.</summary>
     public ServerActivityViewModel Activity { get; }
 
-    private bool ShowsActivity => ActivityButton.Visibility == Visibility.Visible;
+    private bool ShowsActivity => ActivityButton.Visibility == Visibility.Visible && PageIndicators.Visibility == Visibility.Visible;
 
     private void ShowActivity()
     {
@@ -51,6 +54,26 @@ public sealed partial class MainWindow
         }
         ActivityButton.Visibility = shown ? Visibility.Visible : Visibility.Collapsed;
     }
+
+    // A page's own panel lies over the corner the indicators are in, as a sheet lies over the web's: they step back while it is open,
+    // or they would cover its ✕.
+    private void FollowOverlay(IPageOverlay? page)
+    {
+        if (_overlaid is { } last)
+        {
+            last.OverlayChanged -= OnOverlayChanged;
+        }
+        _overlaid = page;
+        if (page is not null)
+        {
+            page.OverlayChanged += OnOverlayChanged;
+        }
+        ShowIndicators();
+    }
+
+    private void OnOverlayChanged(object? sender, EventArgs e) => ShowIndicators();
+
+    private void ShowIndicators() => PageIndicators.Visibility = _overlaid is { IsOverlayOpen: true } ? Visibility.Collapsed : Visibility.Visible;
 
     // "View all" beside Streams. Inside the admin area its pages switch in place, as its own sidebar switches them;
     // from anywhere else the area opens on Activity, and Back returns to where it was opened from.

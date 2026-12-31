@@ -715,6 +715,40 @@ once between them. The page's load waits for neither.
   the page keeps it, and a request on its way does, so a page opened again meanwhile does not send it twice.
 - The grey pictures are decoded at the size shown and changed off the UI thread (`GrayArtwork`, `UnavailableArtView`), as
   the spoiler blur is (`SpoilerArtwork`).
+## Live TV
+
+`LiveTvApi` (docs/api-contract.md, 7.21) is read by a page and by services that outlive it, all in `Core/LiveTv`:
+
+- `LiveTvFeature` holds whether the profile has Live TV. The sidebar offers the entry from it, and a read the server turned
+  down because its TV is off makes it ask again. A server that could not be asked is asked again after a minute.
+- `LiveTvClock` keeps how far the server's clock is off this PC's. Everything that says what is on, how long it has left
+  or what follows asks it, so a PC whose clock is wrong shows the right program.
+- `LiveTvTimeZone` is the profile's zone (`tv.timezone`), this PC's until it picks one. `TvZone` writes times in it.
+- `LiveTvChanges` carries the news of the events stream (docs/api-contract.md, 12) to the page.
+- `LiveTvChoices` keeps how each profile left the page: the layout, favorites, and the collection or group, in
+  `live-tv.json` in the data directory, by "server id/profile id". The program type and the search are not kept.
+
+`LiveTvViewModel` is the page, in parts by area: its state and header, the filters, the lists, and the viewer's marks.
+What a list shows is an `OnNowList`, one for the page or one per shelf:
+
+- It reads a page of channels by its offset, as far as the viewer comes. A lineup can have thousands of channels and is
+  never read through; the counts come from the lists' lengths.
+- Its cards stay. A page that is read again gives each card its new program in place, so nothing jumps, and pictures of
+  the same program are not loaded again.
+- Only pages on screen are read again: when the first program on them ends (at most every 20 seconds, since clips can be
+  seconds long), when the lineup's revision is another, or, for a search, every minute. One off screen waits until it is
+  back. A failed refresh keeps the cards and waits longer each time; a failed first or next page says so and offers Try again.
+- Between reads the cards count by themselves, every 20 seconds. A program that ran out before the answer came shows no
+  time and no bar rather than a full one.
+
+A favorite turns on every card of the channel at once and turns back if the server refuses. After a write of its own the page
+forgets the revision it held, since the write moved it, and reads the lineup once. `ProgramDetailsViewModel` walks the
+programs it read by the clock (`TvProgramTimes.PlayingAt`) and asks the server again only when that list has run out.
+
+In the App, `OnNowChannels` and `OnNowShelf` tell their list which cards are on screen (`OnNowList.SetShown`) and have the next
+page read as the end comes near. A channel without a color of its own takes one from its logo (`LogoPalette` in Core counts the
+pixels `LogoPalettes` decodes), as the web does. The details lie over the page as `IPageOverlay`, which the window closes
+first on every way back.
 
 ## Artwork
 

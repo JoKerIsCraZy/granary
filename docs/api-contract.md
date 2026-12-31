@@ -651,6 +651,7 @@ Profile and device settings live on the server (manifest
 | `player.audio_sync_ms` | profile_device only | `0` (−5000 to 5000 ms) | this device's audio delay, positive for later sound (mpv's `audio-delay`, as Android's `DelayAudioProcessor` pads the start with silence); read at each start in a batch of its own, so a server that refuses the key (`422`) keeps the other playback settings and has no audio delay (no Sound in Settings, no row in the player); edited under Settings → Playback → Sound and in the player's settings menu, saved once it settles, bound to the profile it was made for |
 | `player.sleep_timer_default_minutes` | profile_device only (a `profile` write is refused) | `30` (0 to 240; 0 none) | the duration the sleep timer's menu opens on; read in a batch of its own, a started duration saved back |
 | `player.resume_rewind_seconds`, `player.passout_threshold` | **client_local** (never on the server) | `7`, `3` | resume rewind ([10.5](#105-resume); 0 to 30 s, Granary's default 0), auto-advance streak limit |
+| `tv.timezone` | profile | `UTC` | The zone Live TV shows its times in; the default is nobody's choice (7.21) |
 | `ui.next_up_mode`, `ui.disabled_library_ids`, `ui.library_order` | profile | `combined`, –, – | Home row behaviour, hidden libraries, library order |
 | `ui.card_overlays`, `ui.card_overlays_enabled` | profile | server defaults, `true` | card badges ([6.6.1](#661-card-badges)) |
 | `ui.card_unstarted_episode_counts` | profile | `false` | the poster of a series or season not started counts its episodes ([6.6.1](#661-card-badges)); since revision 34, so read in a request of its own, and a server that refuses it (`422`) shows no count and no switch |
@@ -2014,6 +2015,50 @@ bound to its server, account and profile. Disabled reporting (including `409 cap
   `If-Match` with the detail response's `ETag`. A 412 triggers a fresh read and leaves the decision to the administrator.
   Replies, comments and notes are limited to 2000 characters.
 
+### 7.21 Live TV
+
+`silo-server/docs/tv-api.md`; the shapes and the examples Granary's tests use are the server's `contracts/api/v2/fixtures/
+tv_*.json`. Every call carries the profile headers. While the server's TV is off, each of them but the capability answers
+409 `capability_disabled`; Granary then reads the capability again and says that there is no Live TV. A server from before
+Live TV answers 404.
+
+- `GET /api/v2/tv/capabilities` → `{ "state": "available" | "disabled" | "not_configured" | "unsupported", "allowed",
+  "supported_modes": ["scheduled", "live"], "timeshift_window_seconds", "home_rows", … }`. The profile has Live TV when the
+  state is `available` and `allowed` is true. Read on sign-in and profile switch, and again when the events stream says that
+  the programs changed (12).
+- `GET /api/v2/tv/on-now[?collection_id=][&favorites_only=true][&group=][&program_kind=][&q=][&uncollected=true][&offset=]
+  &limit=1..100` with the image widths (7.10) → `{ "items": OnNow[], "page", "lineup_revision", "server_time", "timezone",
+  "utc_offsets", "position": { "offset", "total" }, "search_revision"?, "search_partial"? }`, in the lineup's order.
+  `OnNow` is `{ "channel", "now"?, "reason"?, "next"?, "upcoming"? }`; `now` and `next` are `{ "program", "summary"? }`, and
+  `reason` says why there is no `now`. `channel_id=…&upcoming=0..5` reads one channel with the programs that follow, also
+  a channel no list has.
+  - `channel`: `id`, `number`, `name`, `mode` (`scheduled`: made of the library's titles; `live`: a stream), `color` (one
+    of the server's names), `logo_url`, `logo_tone`, `group`, `favorite`, `listed`, `unplayable`, and in a search `matched
+    { "by": "channel" | "program" | "upcoming", "program_title", "program_start_at", … }`.
+  - `program`: `id`, `start_at`, `end_at`, `title`, `subtitle`, `season_number`, `episode_number`, `year`, `kind`,
+    `categories`, `rating`, `star_rating`, `is_live`, `is_new`, `is_premiere`, `image_url`, `media_item_id`, and
+    `listing: "none"` for time its guide has nothing for. `summary` is the library's title: `type`, `title`,
+    `series_title`, `runtime`, `genres`, `content_rating`, an `overview` cut to about 280 characters, and its pictures.
+  - `server_time` is the clock "on now" is told by: Granary keeps the difference to this PC's (`LiveTvClock`). Pages are
+    asked for by `offset`, since cursors last five minutes only. Another `lineup_revision` than the one held means that the
+    profile's channels changed.
+  - `q` takes 200 characters and finds a channel by its name and number, by what it shows and by what it shows in the next
+    24 hours. `search_partial` says that the index is still being built. Words the server cannot search for are refused with
+    `validation_failed`.
+- `GET /api/v2/tv/channels` takes the same filters, without programs. Granary asks for `limit=1` and reads
+  `position.total`: how many channels the profile has, and how many are favorites.
+- `GET /api/v2/tv/collections[?include_hidden=true]` → `{ "items": [{ "id", "name", "channel_ids", "channel_count",
+  "hidden" }], "lineup_revision", "uncollected_count" }`. `GET /api/v2/tv/groups?limit=1000[&cursor=]` → `{ "items":
+  [{ "name", "channel_count" }], "page", … }`: a source's own names for sets of its channels, which can be thousands.
+- `GET /api/v2/tv/programs/{id}` → the program with `description` and `credits [{ "role", "name" }]`, which no list carries.
+- `PUT` / `DELETE /api/v2/tv/favorites/{channel_id}` and `/api/v2/tv/hidden-collections/{collection_id}` → `204`. Hiding is
+  the profile's own mark on its lists; what it may watch stays the same.
+- `logo_url` of a live channel (`/api/v2/tv/channel-logos/…`) and a program's `image_url` (`/api/v2/tv/program-images/…`)
+  are fetched by the server itself: they take the drawn width as `w` (a program's 320, 640 or 1280) and may answer 503 while
+  the server still fetches them. Granary tries again after 3, 6 and 12 seconds.
+- The profile's setting `tv.timezone` (6) is the IANA zone the times are shown in. Its default, `UTC`, is nobody's choice:
+  while `source` is `default`, Granary shows this PC's zone, as the web does the browser's.
+
 ## 8. Playback protocol v3
 
 The server decides **how** a file is delivered; the client reports honestly what it can play and
@@ -3205,7 +3250,7 @@ after `access_changed`). Sources: `silo-server/docs/realtime-api.md:23-106`,
 Granary (`Realtime/EventsLane`, `Realtime/RealtimeEvents`): one connection per signed-in profile, opened
 with the window and replaced on a profile or server switch, none while signed out. A profile-bound
 ticket (bearer and profile headers, no body), the protocol and `silo.ticket.<ticket>` offered, `subscribe`
-to `catalog`, `user_state`, `notifications` after `hello`, and for an administrator account also to `sessions`,
+to `catalog`, `user_state`, `notifications`, `tv` after `hello`, and for an administrator account also to `sessions`,
 `tasks`, `scans` and `download_preparations` (12.3), unless the profile switched its activity indicator off. While off,
 only the Libraries page requests the extra `scans` channel during its visit. The
 server writes `hello` first, before it reads anything, with
@@ -3244,6 +3289,9 @@ What it does:
   when the app reports (its own reload covers it); a waiting catalog or access change still reloads.
 - Any `notifications` event or snapshot: the sidebar's unread count is read again after 1 s of quiet
   (`GET /notifications/unread-count`), rather than counted locally.
+- `tv`: the snapshot (`{ "lineup_revision" }`), `tv.guide_changed` and `tv.collections_changed` go on to Live TV at once
+  (`LiveTvChanges`). The first two read the capability again, for the sidebar entry and the page; the page on screen
+  compares the revision with the one it holds and reads what is out of date. A server without Live TV rejects the channel.
 - Left out: `user_settings` (card badges and other profile settings are read on sign-in and profile
   switch), the web's toasts for new notifications, the open inbox's own list (only the count follows),
   the request lists, the channels `jobs`, `settings` and `history_import`, the playback sessions' lifecycle

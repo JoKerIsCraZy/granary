@@ -53,6 +53,9 @@ public enum AppRoute
     /// <summary>A week of airings.</summary>
     Calendar,
 
+    /// <summary>Live TV: what every channel shows now.</summary>
+    LiveTv,
+
     /// <summary>The profile's notification inbox.</summary>
     Notifications,
 
