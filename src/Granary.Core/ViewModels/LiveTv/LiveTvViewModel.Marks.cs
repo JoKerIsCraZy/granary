@@ -1,6 +1,7 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Granary.Core.Api;
+using Granary.Core.Api.LiveTv;
 using Granary.Core.Texts;
 using Microsoft.Extensions.Logging;
 
@@ -10,6 +11,10 @@ namespace Granary.Core.ViewModels.LiveTv;
 public sealed partial class LiveTvViewModel
 {
     private readonly HashSet<string> _savingFavorites = new(StringComparer.Ordinal);
+    // The stars saved while the page is open, counted, each channel's last one with its count: a read asked for before a save may
+    // answer after it, with the star as it was.
+    private readonly Dictionary<string, (bool IsFavorite, int Count)> _savedStars = new(StringComparer.Ordinal);
+    private int _starsSaved;
     private (string Id, string Name)? _hidden;
 
     /// <summary>"News is hidden from your guide." with Undo, or a mark that could not be saved; empty for none.</summary>
@@ -66,11 +71,16 @@ public sealed partial class LiveTvViewModel
         }
         if (Key() == key)
         {
+            _savedStars[channelId] = (favorite, ++_starsSaved);
             // Also on cards made while it was being saved.
             Turn(channelId, favorite);
             await ReloadAfterOwnWriteAsync();
         }
     }
+
+    // A channel as an answer has it that was asked for when so many stars were saved.
+    private TvChannel WithSavedStar(TvChannel channel, int saved) =>
+        _savedStars.TryGetValue(channel.Id, out var star) && star.Count > saved ? channel with { Favorite = star.IsFavorite } : channel;
 
     /// <summary>
     /// Hides the collection the page is narrowed to. The filter goes first, since a read of a hidden collection finds nothing;
@@ -126,8 +136,10 @@ public sealed partial class LiveTvViewModel
         async token => (await _api.ListCollectionsAsync(_server!.BaseUri, includeHidden: true, token)).Items,
         async (id, hidden) =>
         {
+            var key = Key();
             var failure = await SetHiddenAsync(id, hidden);
-            if (failure is null && hidden && CollectionId == id)
+            // Another profile's page may have come meanwhile, narrowed to the same collection.
+            if (failure is null && hidden && CollectionId == id && Key() == key)
             {
                 Narrow(favorites: false, collection: null, group: null);
             }

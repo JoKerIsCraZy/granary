@@ -180,21 +180,21 @@ public sealed partial class LiveTvViewModel : ObservableObject, IOnNowHost
 
     async Task<TvOnNowPage> IOnNowHost.ReadAsync(TvFilter filter, int offset, int limit, CancellationToken cancellationToken)
     {
-        int asked = _lineupStamp;
+        var (asked, saved) = (_lineupStamp, _starsSaved);
         var server = _server!;
         var images = await _images.GetAsync(server, CardSizes, cancellationToken);
-        return Noted(await WatchedAsync(_api.ListOnNowAsync(server.BaseUri, filter, offset, limit, images, cancellationToken)), server, asked);
+        return Noted(await WatchedAsync(_api.ListOnNowAsync(server.BaseUri, filter, offset, limit, images, cancellationToken)), server, asked, saved);
     }
 
     async Task<TvOnNowPage> IOnNowHost.ReadChannelAsync(string channelId, CancellationToken cancellationToken)
     {
-        int asked = _lineupStamp;
+        var (asked, saved) = (_lineupStamp, _starsSaved);
         var server = _server!;
         var images = await _images.GetAsync(server, CardSizes, cancellationToken);
-        return Noted(await WatchedAsync(_api.GetChannelOnNowAsync(server.BaseUri, channelId, images, cancellationToken)), server, asked);
+        return Noted(await WatchedAsync(_api.GetChannelOnNowAsync(server.BaseUri, channelId, images, cancellationToken)), server, asked, saved);
     }
 
-    private TvOnNowPage Noted(TvOnNowPage page, ServerEntry server, int asked)
+    private TvOnNowPage Noted(TvOnNowPage page, ServerEntry server, int asked, int saved)
     {
         // A late answer of a server the viewer left says nothing of this one's clock.
         if (server.Id == _session.ActiveServer?.Id)
@@ -202,7 +202,7 @@ public sealed partial class LiveTvViewModel : ObservableObject, IOnNowHost
             _clock.Note(page.ServerTime);
         }
         NoteRevision(page.LineupRevision, asked);
-        return page;
+        return page with { Items = [.. page.Items.Select(item => item with { Channel = WithSavedStar(item.Channel, saved) })] };
     }
 
     // Reads whether there is Live TV, then the profile's channels, starting from how the profile left the page.
