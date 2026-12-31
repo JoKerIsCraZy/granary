@@ -2611,6 +2611,988 @@
       }
     }
   ],
+  "web.admin.common.deviceConnections.bufferingAction.accepted": [
+    {
+      "type": 0,
+      "value": "خُفّضت عند الطلب"
+    }
+  ],
+  "web.admin.common.deviceConnections.bufferingAction.cantLower": [
+    {
+      "type": 0,
+      "value": "تعذّر التخفيض"
+    }
+  ],
+  "web.admin.common.deviceConnections.bufferingAction.ignored": [
+    {
+      "type": 0,
+      "value": "رُصد تخزين مؤقت، والتخفيض معطّل"
+    }
+  ],
+  "web.admin.common.deviceConnections.bufferingAction.kept": [
+    {
+      "type": 0,
+      "value": "أُبقيت الجودة عند الطلب"
+    }
+  ],
+  "web.admin.common.deviceConnections.bufferingAction.lowered": [
+    {
+      "type": 0,
+      "value": "خُفّضت تلقائيًا"
+    }
+  ],
+  "web.admin.common.deviceConnections.bufferingAction.none": [
+    {
+      "type": 0,
+      "value": "لا إجراء للتخزين المؤقت"
+    }
+  ],
+  "web.admin.common.deviceConnections.bufferingAction.restored": [
+    {
+      "type": 0,
+      "value": "استُعيدت الجودة"
+    }
+  ],
+  "web.admin.common.deviceConnections.bufferingAction.timedOut": [
+    {
+      "type": 0,
+      "value": "لم يُرد على المطالبة"
+    }
+  ],
+  "web.admin.common.deviceConnections.bufferingSeconds": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "zero": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " ثانية من التخزين المؤقت"
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " ثانية من التخزين المؤقت"
+            }
+          ]
+        },
+        "two": {
+          "value": [
+            {
+              "type": 0,
+              "value": "ثانيتان من التخزين المؤقت"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " ثوانٍ من التخزين المؤقت"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " ثانيةً من التخزين المؤقت"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " ثانية من التخزين المؤقت"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.deviceConnections.clearLimit": [
+    {
+      "type": 0,
+      "value": "مسح الحد"
+    }
+  ],
+  "web.admin.common.deviceConnections.direct": [
+    {
+      "type": 0,
+      "value": "مباشر"
+    }
+  ],
+  "web.admin.common.deviceConnections.latestPlayback": [
+    {
+      "type": 0,
+      "value": "آخر تشغيل: "
+    },
+    {
+      "type": 1,
+      "value": "summary"
+    }
+  ],
+  "web.admin.common.deviceConnections.learnedLimit": [
+    {
+      "type": 0,
+      "value": "محدود بـ "
+    },
+    {
+      "type": 1,
+      "value": "rate"
+    },
+    {
+      "type": 0,
+      "value": " بعد التخزين المؤقت · حتى "
+    },
+    {
+      "type": 1,
+      "value": "until"
+    }
+  ],
+  "web.admin.common.deviceConnections.local": [
+    {
+      "type": 0,
+      "value": "الشبكة المحلية"
+    }
+  ],
+  "web.admin.common.deviceConnections.playbackSample": [
+    {
+      "type": 0,
+      "value": "أسرع من "
+    },
+    {
+      "type": 1,
+      "value": "rate"
+    },
+    {
+      "type": 0,
+      "value": " · رُصد أثناء التشغيل "
+    },
+    {
+      "type": 1,
+      "value": "seen"
+    }
+  ],
+  "web.admin.common.deviceConnections.probe": [
+    {
+      "type": 5,
+      "value": "lower_bound",
+      "options": {
+        "yes": {
+          "value": [
+            {
+              "type": 0,
+              "value": "أسرع من "
+            },
+            {
+              "type": 1,
+              "value": "rate"
+            },
+            {
+              "type": 0,
+              "value": " عبر "
+            },
+            {
+              "type": 1,
+              "value": "transport"
+            },
+            {
+              "type": 0,
+              "value": " · تم القياس "
+            },
+            {
+              "type": 1,
+              "value": "measured"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "rate"
+            },
+            {
+              "type": 0,
+              "value": " عبر "
+            },
+            {
+              "type": 1,
+              "value": "transport"
+            },
+            {
+              "type": 0,
+              "value": " · تم القياس "
+            },
+            {
+              "type": 1,
+              "value": "measured"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "web.admin.common.deviceConnections.provider": [
+    {
+      "type": 0,
+      "value": "الوصول إلى الشبكة: "
+    },
+    {
+      "type": 1,
+      "value": "provider"
+    }
+  ],
+  "web.admin.common.deviceConnections.remote": [
+    {
+      "type": 0,
+      "value": "اتصال عن بُعد"
+    }
+  ],
+  "web.admin.common.deviceConnections.stalls": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "zero": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " توقف"
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " توقف"
+            }
+          ]
+        },
+        "two": {
+          "value": [
+            {
+              "type": 0,
+              "value": "توقفان"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " توقفات"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " توقفًا"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " توقف"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.deviceConnections.title": [
+    {
+      "type": 0,
+      "value": "الاتصالات"
+    }
+  ],
+  "web.admin.common.deviceConnections.transport.cellular": [
+    {
+      "type": 0,
+      "value": "بيانات الجوّال"
+    }
+  ],
+  "web.admin.common.deviceConnections.transport.ethernet": [
+    {
+      "type": 0,
+      "value": "إيثرنت"
+    }
+  ],
+  "web.admin.common.deviceConnections.transport.otherNetwork": [
+    {
+      "type": 0,
+      "value": "شبكة أخرى"
+    }
+  ],
+  "web.admin.common.deviceConnections.transport.wifi": [
+    {
+      "type": 0,
+      "value": "Wi-Fi"
+    }
+  ],
+  "web.admin.common.deviceOverrides.anomaly.extreme": [
+    {
+      "type": 0,
+      "value": "بعيد عن القيمة الافتراضية ("
+    },
+    {
+      "type": 1,
+      "value": "value"
+    },
+    {
+      "type": 0,
+      "value": " مقابل "
+    },
+    {
+      "type": 1,
+      "value": "default_value"
+    },
+    {
+      "type": 0,
+      "value": ") — على الأرجح حل مؤقت لم يُتراجع عنه."
+    }
+  ],
+  "web.admin.common.deviceOverrides.anomaly.stale": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "zero": {
+          "value": [
+            {
+              "type": 0,
+              "value": "لم يُرصد الجهاز منذ "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " يوم — قد يكون هذا التجاوز قديمًا."
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "لم يُرصد الجهاز منذ "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " يوم — قد يكون هذا التجاوز قديمًا."
+            }
+          ]
+        },
+        "two": {
+          "value": [
+            {
+              "type": 0,
+              "value": "لم يُرصد الجهاز منذ يومين — قد يكون هذا التجاوز قديمًا."
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 0,
+              "value": "لم يُرصد الجهاز منذ "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " أيام — قد يكون هذا التجاوز قديمًا."
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "لم يُرصد الجهاز منذ "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " يومًا — قد يكون هذا التجاوز قديمًا."
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "لم يُرصد الجهاز منذ "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " يوم — قد يكون هذا التجاوز قديمًا."
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.deviceOverrides.badge.conflict": [
+    {
+      "type": 0,
+      "value": "تعارض"
+    }
+  ],
+  "web.admin.common.deviceOverrides.badge.default": [
+    {
+      "type": 0,
+      "value": "افتراضي"
+    }
+  ],
+  "web.admin.common.deviceOverrides.badge.extreme": [
+    {
+      "type": 0,
+      "value": "متطرف"
+    }
+  ],
+  "web.admin.common.deviceOverrides.badge.profile": [
+    {
+      "type": 0,
+      "value": "الملف الشخصي"
+    }
+  ],
+  "web.admin.common.deviceOverrides.badge.stale": [
+    {
+      "type": 0,
+      "value": "قديم"
+    }
+  ],
+  "web.admin.common.deviceOverrides.changeToOverride": [
+    {
+      "type": 0,
+      "value": "غيّر القيمة لإضافة تجاوز"
+    }
+  ],
+  "web.admin.common.deviceOverrides.conflict.dvFallbackWithoutHdr": [
+    {
+      "type": 0,
+      "value": "يتعارض مع تعطيل HDR — لا ينطبق البديل إلا عند تفعيل HDR."
+    }
+  ],
+  "web.admin.common.deviceOverrides.conflict.hdrWithDvFallback": [
+    {
+      "type": 0,
+      "value": "يتعارض مع تجاوز بديل HDR10 لـ Profile 7 أعلاه."
+    }
+  ],
+  "web.admin.common.deviceOverrides.conflict.skipCreditsWithoutAutoPlay": [
+    {
+      "type": 0,
+      "value": "تخطي شارة النهاية مع تعطيل التشغيل التلقائي للتالي ينقل المشغل إلى شاشة فارغة."
+    }
+  ],
+  "web.admin.common.deviceOverrides.edit.customize": [
+    {
+      "type": 0,
+      "value": "تخصيص"
+    }
+  ],
+  "web.admin.common.deviceOverrides.edit.json": [
+    {
+      "type": 0,
+      "value": "تعديل JSON"
+    }
+  ],
+  "web.admin.common.deviceOverrides.override.notSetTitle": [
+    {
+      "type": 0,
+      "value": "غير متجاوز على هذا الجهاز ("
+    },
+    {
+      "type": 1,
+      "value": "source"
+    },
+    {
+      "type": 0,
+      "value": ")"
+    }
+  ],
+  "web.admin.common.deviceOverrides.override.setLabel": [
+    {
+      "type": 0,
+      "value": "متجاوز"
+    }
+  ],
+  "web.admin.common.deviceOverrides.override.setTitle": [
+    {
+      "type": 0,
+      "value": "تم تعيين تجاوز على هذا الجهاز"
+    }
+  ],
+  "web.admin.common.deviceOverrides.reset": [
+    {
+      "type": 0,
+      "value": "إعادة تعيين"
+    }
+  ],
+  "web.admin.common.deviceOverrides.source.appDefault": [
+    {
+      "type": 0,
+      "value": "القيمة الافتراضية للتطبيق"
+    }
+  ],
+  "web.admin.common.deviceOverrides.source.orVaries": [
+    {
+      "type": 5,
+      "value": "scope",
+      "options": {
+        "app_family": {
+          "value": [
+            {
+              "type": 1,
+              "value": "source"
+            },
+            {
+              "type": 0,
+              "value": "، أو إعداد عائلة التطبيقات حيثما ينطبق"
+            }
+          ]
+        },
+        "device": {
+          "value": [
+            {
+              "type": 1,
+              "value": "source"
+            },
+            {
+              "type": 0,
+              "value": "، أو إعداد الجهاز حيثما ينطبق"
+            }
+          ]
+        },
+        "library": {
+          "value": [
+            {
+              "type": 1,
+              "value": "source"
+            },
+            {
+              "type": 0,
+              "value": "، أو إعداد المكتبة حيثما ينطبق"
+            }
+          ]
+        },
+        "series": {
+          "value": [
+            {
+              "type": 1,
+              "value": "source"
+            },
+            {
+              "type": 0,
+              "value": "، أو إعداد المسلسل حيثما ينطبق"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "source"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "web.admin.common.deviceOverrides.source.profile": [
+    {
+      "type": 0,
+      "value": "من الملف الشخصي لـ "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    }
+  ],
+  "web.admin.common.deviceOverrides.summary.inherited": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "zero": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " موروث"
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " موروث"
+            }
+          ]
+        },
+        "two": {
+          "value": [
+            {
+              "type": 0,
+              "value": "موروثان"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " موروثة"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " موروثًا"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " موروث"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.deviceOverrides.summary.overrides": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "zero": {
+          "value": [
+            {
+              "type": 8,
+              "value": "b",
+              "children": [
+                {
+                  "type": 1,
+                  "value": "count_text"
+                }
+              ]
+            },
+            {
+              "type": 0,
+              "value": " تجاوز"
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 8,
+              "value": "b",
+              "children": [
+                {
+                  "type": 1,
+                  "value": "count_text"
+                }
+              ]
+            },
+            {
+              "type": 0,
+              "value": " تجاوز"
+            }
+          ]
+        },
+        "two": {
+          "value": [
+            {
+              "type": 8,
+              "value": "b",
+              "children": [
+                {
+                  "type": 0,
+                  "value": "تجاوزان"
+                }
+              ]
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 8,
+              "value": "b",
+              "children": [
+                {
+                  "type": 1,
+                  "value": "count_text"
+                }
+              ]
+            },
+            {
+              "type": 0,
+              "value": " تجاوزات"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 8,
+              "value": "b",
+              "children": [
+                {
+                  "type": 1,
+                  "value": "count_text"
+                }
+              ]
+            },
+            {
+              "type": 0,
+              "value": " تجاوزًا"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 8,
+              "value": "b",
+              "children": [
+                {
+                  "type": 1,
+                  "value": "count_text"
+                }
+              ]
+            },
+            {
+              "type": 0,
+              "value": " تجاوز"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.deviceOverrides.summary.resetAll": [
+    {
+      "type": 0,
+      "value": "إعادة تعيين كل التجاوزات"
+    }
+  ],
+  "web.admin.common.deviceOverrides.summary.suspect": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "zero": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " مريب"
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " مريب"
+            }
+          ]
+        },
+        "two": {
+          "value": [
+            {
+              "type": 0,
+              "value": "مريبان"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " مريبة"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " مريبًا"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " مريب"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.deviceOverrides.summary.suspectTitle": [
+    {
+      "type": 0,
+      "value": "يبدو تجاوز واحد أو أكثر في هذا الملف الشخصي مريبًا — راجع الصفوف المميزة أدناه."
+    }
+  ],
+  "web.admin.common.deviceOverrides.tabs.label": [
+    {
+      "type": 0,
+      "value": "الملفات الشخصية على هذا الجهاز"
+    }
+  ],
+  "web.admin.common.deviceOverrides.tabs.unnamed": [
+    {
+      "type": 0,
+      "value": "بلا اسم"
+    }
+  ],
+  "web.admin.common.deviceOverrides.value.default": [
+    {
+      "type": 0,
+      "value": "الافتراضي "
+    },
+    {
+      "type": 1,
+      "value": "value"
+    }
+  ],
+  "web.admin.common.diagnosticsSection.countError": [
+    {
+      "type": 0,
+      "value": "خطأ في تحميل العدد"
+    }
+  ],
   "web.admin.common.diagnosticsSection.countNotLoaded": [
     {
       "type": 0,
@@ -12148,6 +13130,2866 @@
       "value": "غير مدعومة في المتتبع"
     }
   ],
+  "web.admin.libraries.activeWork.cancelRefresh": [
+    {
+      "type": 0,
+      "value": "إلغاء تحديث البيانات الوصفية"
+    }
+  ],
+  "web.admin.libraries.activeWork.cancelScans": [
+    {
+      "type": 0,
+      "value": "إلغاء فحوصات المكتبة"
+    }
+  ],
+  "web.admin.libraries.activeWork.metadata": [
+    {
+      "type": 0,
+      "value": "البيانات الوصفية"
+    }
+  ],
+  "web.admin.libraries.activeWork.refreshQueued": [
+    {
+      "type": 0,
+      "value": "تحديث البيانات الوصفية في قائمة الانتظار"
+    }
+  ],
+  "web.admin.libraries.activeWork.scan": [
+    {
+      "type": 0,
+      "value": "الفحص"
+    }
+  ],
+  "web.admin.libraries.activeWork.showAll": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "zero": {
+          "value": [
+            {
+              "type": 0,
+              "value": "عرض الكل ("
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": ")"
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "عرض الكل ("
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": ")"
+            }
+          ]
+        },
+        "two": {
+          "value": [
+            {
+              "type": 0,
+              "value": "عرض الكل ("
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": ")"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 0,
+              "value": "عرض الكل ("
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": ")"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "عرض الكل ("
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": ")"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "عرض الكل ("
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": ")"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.activity.emptyDescription": [
+    {
+      "type": 0,
+      "value": "تظهر هنا الفحوصات وعمليات تحديث البيانات الوصفية أثناء تشغيلها."
+    }
+  ],
+  "web.admin.libraries.activity.emptyTitle": [
+    {
+      "type": 0,
+      "value": "لا توجد فحوصات أو عمليات تحديث نشطة"
+    }
+  ],
+  "web.admin.libraries.activity.filterAll": [
+    {
+      "type": 0,
+      "value": "الكل ("
+    },
+    {
+      "type": 1,
+      "value": "count"
+    },
+    {
+      "type": 0,
+      "value": ")"
+    }
+  ],
+  "web.admin.libraries.activity.hideQueue": [
+    {
+      "type": 0,
+      "value": "إخفاء قائمة الانتظار"
+    }
+  ],
+  "web.admin.libraries.activity.moreLibraries": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "zero": {
+          "value": [
+            {
+              "type": 0,
+              "value": "+ "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " مكتبة أخرى"
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "+ مكتبة أخرى"
+            }
+          ]
+        },
+        "two": {
+          "value": [
+            {
+              "type": 0,
+              "value": "+ مكتبتان أخريان"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 0,
+              "value": "+ "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " مكتبات أخرى"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "+ "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " مكتبة أخرى"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "+ "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " مكتبة أخرى"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.activity.refreshSectionTitle": [
+    {
+      "type": 0,
+      "value": "تحديثات البيانات الوصفية"
+    }
+  ],
+  "web.admin.libraries.activity.refreshingMetadata": [
+    {
+      "type": 0,
+      "value": "جارٍ تحديث البيانات الوصفية"
+    }
+  ],
+  "web.admin.libraries.activity.viewQueue": [
+    {
+      "type": 0,
+      "value": "عرض قائمة الانتظار"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.confidence.high": [
+    {
+      "type": 0,
+      "value": "عالية"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.confidence.low": [
+    {
+      "type": 0,
+      "value": "منخفضة"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.confidence.medium": [
+    {
+      "type": 0,
+      "value": "متوسطة"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.description": [
+    {
+      "type": 0,
+      "value": "جذور الفاحص التي تبقى ظاهرة لكنها لا تدخل في مطابقة البيانات الوصفية التلقائية."
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.empty": [
+    {
+      "type": 0,
+      "value": "لا توجد جذور ملتبسة في هذه المكتبة."
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.evidence.ancestorPromotions": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "zero": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " ترقية لمجلد أصل"
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " ترقية لمجلد أصل"
+            }
+          ]
+        },
+        "two": {
+          "value": [
+            {
+              "type": 0,
+              "value": "ترقيتان لمجلد أصل"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " ترقيات لمجلد أصل"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " ترقية لمجلد أصل"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " ترقية لمجلد أصل"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.evidence.folderIds": [
+    {
+      "type": 0,
+      "value": "معرّفات في اسم المجلد"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.evidence.movieFiles": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "zero": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " ملف بنمط فيلم"
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " ملف بنمط فيلم"
+            }
+          ]
+        },
+        "two": {
+          "value": [
+            {
+              "type": 0,
+              "value": "ملفان بنمط فيلم"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " ملفات بنمط فيلم"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " ملفًا بنمط فيلم"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " ملف بنمط فيلم"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.evidence.noFolderIds": [
+    {
+      "type": 0,
+      "value": "لا معرّفات في اسم المجلد"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.evidence.seasonFiles": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "zero": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " ملف ببنية مواسم"
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " ملف ببنية مواسم"
+            }
+          ]
+        },
+        "two": {
+          "value": [
+            {
+              "type": 0,
+              "value": "ملفان ببنية مواسم"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " ملفات ببنية مواسم"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " ملفًا ببنية مواسم"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " ملف ببنية مواسم"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.evidence.wrapperCollapses": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "zero": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " مجلد مغلّف مطوي"
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " مجلد مغلّف مطوي"
+            }
+          ]
+        },
+        "two": {
+          "value": [
+            {
+              "type": 0,
+              "value": "مجلدان مغلّفان مطويان"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " مجلدات مغلّفة مطوية"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " مجلدًا مغلّفًا مطويًا"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " مجلد مغلّف مطوي"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.filterPlaceholder": [
+    {
+      "type": 0,
+      "value": "تصفية حسب المسار أو العنوان أو ملف العيّنة..."
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.loadFailed": [
+    {
+      "type": 0,
+      "value": "تعذّر تحميل الجذور الملتبسة لهذه المكتبة."
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.loading": [
+    {
+      "type": 0,
+      "value": "جارٍ تحميل الجذور الملتبسة لهذه المكتبة."
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.noMatches": [
+    {
+      "type": 0,
+      "value": "لا توجد جذور ملتبسة تطابق عامل التصفية."
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.override": [
+    {
+      "type": 0,
+      "value": "تجاوز"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.resolve": [
+    {
+      "type": 0,
+      "value": "حل"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.resolveTitle": [
+    {
+      "type": 0,
+      "value": "افتح العنصر المطابق، واستخدم إجراء «فصل الإصدارات» فيه لفصل الملفات المدمجة خطأً"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.selectLibrary": [
+    {
+      "type": 0,
+      "value": "اختيار مكتبة"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.showing": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "zero": {
+          "value": [
+            {
+              "type": 0,
+              "value": "يُعرض "
+            },
+            {
+              "type": 1,
+              "value": "shown"
+            },
+            {
+              "type": 0,
+              "value": " من "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " جذر ملتبس"
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "يُعرض "
+            },
+            {
+              "type": 1,
+              "value": "shown"
+            },
+            {
+              "type": 0,
+              "value": " من "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " جذر ملتبس"
+            }
+          ]
+        },
+        "two": {
+          "value": [
+            {
+              "type": 0,
+              "value": "يُعرض "
+            },
+            {
+              "type": 1,
+              "value": "shown"
+            },
+            {
+              "type": 0,
+              "value": " من جذرين ملتبسين"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 0,
+              "value": "يُعرض "
+            },
+            {
+              "type": 1,
+              "value": "shown"
+            },
+            {
+              "type": 0,
+              "value": " من "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " جذور ملتبسة"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "يُعرض "
+            },
+            {
+              "type": 1,
+              "value": "shown"
+            },
+            {
+              "type": 0,
+              "value": " من "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " جذرًا ملتبسًا"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "يُعرض "
+            },
+            {
+              "type": 1,
+              "value": "shown"
+            },
+            {
+              "type": 0,
+              "value": " من "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " جذر ملتبس"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.title": [
+    {
+      "type": 0,
+      "value": "الجذور الملتبسة"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.unknownType": [
+    {
+      "type": 0,
+      "value": "غير معروف"
+    }
+  ],
+  "web.admin.libraries.column.actions": [
+    {
+      "type": 0,
+      "value": "الإجراءات"
+    }
+  ],
+  "web.admin.libraries.column.confidence": [
+    {
+      "type": 0,
+      "value": "الثقة"
+    }
+  ],
+  "web.admin.libraries.column.files": [
+    {
+      "type": 0,
+      "value": "الملفات"
+    }
+  ],
+  "web.admin.libraries.column.firstSeen": [
+    {
+      "type": 0,
+      "value": "أول ظهور"
+    }
+  ],
+  "web.admin.libraries.column.item": [
+    {
+      "type": 0,
+      "value": "العنصر"
+    }
+  ],
+  "web.admin.libraries.column.lastScanned": [
+    {
+      "type": 0,
+      "value": "آخر فحص"
+    }
+  ],
+  "web.admin.libraries.column.lastSeen": [
+    {
+      "type": 0,
+      "value": "آخر ظهور"
+    }
+  ],
+  "web.admin.libraries.column.library": [
+    {
+      "type": 0,
+      "value": "المكتبة"
+    }
+  ],
+  "web.admin.libraries.column.name": [
+    {
+      "type": 0,
+      "value": "الاسم"
+    }
+  ],
+  "web.admin.libraries.column.paths": [
+    {
+      "type": 0,
+      "value": "المسارات"
+    }
+  ],
+  "web.admin.libraries.column.provider": [
+    {
+      "type": 0,
+      "value": "المزود"
+    }
+  ],
+  "web.admin.libraries.column.providerId": [
+    {
+      "type": 0,
+      "value": "معرّف المزود"
+    }
+  ],
+  "web.admin.libraries.column.reason": [
+    {
+      "type": 0,
+      "value": "السبب"
+    }
+  ],
+  "web.admin.libraries.column.root": [
+    {
+      "type": 0,
+      "value": "الجذر"
+    }
+  ],
+  "web.admin.libraries.column.status": [
+    {
+      "type": 0,
+      "value": "الحالة"
+    }
+  ],
+  "web.admin.libraries.column.title": [
+    {
+      "type": 0,
+      "value": "العنوان"
+    }
+  ],
+  "web.admin.libraries.column.type": [
+    {
+      "type": 0,
+      "value": "النوع"
+    }
+  ],
+  "web.admin.libraries.column.year": [
+    {
+      "type": 0,
+      "value": "السنة"
+    }
+  ],
+  "web.admin.libraries.deleteDialog.confirm": [
+    {
+      "type": 0,
+      "value": "حذف"
+    }
+  ],
+  "web.admin.libraries.deleteDialog.description": [
+    {
+      "type": 0,
+      "value": "هل تريد حذف المكتبة «"
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "»؟ لا يمكن التراجع عن هذا الإجراء."
+    }
+  ],
+  "web.admin.libraries.deleteDialog.title": [
+    {
+      "type": 0,
+      "value": "حذف المكتبة"
+    }
+  ],
+  "web.admin.libraries.emptyRootDialog.confirm": [
+    {
+      "type": 0,
+      "value": "تأكيد"
+    }
+  ],
+  "web.admin.libraries.emptyRootDialog.description": [
+    {
+      "type": 0,
+      "value": "هل تريد، عند الفحص التالي لـ«"
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "»، إزالة العناصر من الجذور التي يمكن الوصول إليها لكنها لا تزال فارغة؟ تبقى الجذور التي يتعذّر الوصول إليها محمية."
+    }
+  ],
+  "web.admin.libraries.emptyRootDialog.title": [
+    {
+      "type": 0,
+      "value": "تأكيد تنظيف الجذور الفارغة"
+    }
+  ],
+  "web.admin.libraries.health.inspect": [
+    {
+      "type": 0,
+      "value": "فحص"
+    }
+  ],
+  "web.admin.libraries.health.matcherEmpty": [
+    {
+      "type": 0,
+      "value": "لا توجد عناصر في انتظار قائمة مطابقة البيانات الوصفية."
+    }
+  ],
+  "web.admin.libraries.health.skippedEmpty": [
+    {
+      "type": 0,
+      "value": "لم تُسجَّل أي جذور متخطاة."
+    }
+  ],
+  "web.admin.libraries.health.staleEmpty": [
+    {
+      "type": 0,
+      "value": "لم تُسجَّل أي معرّفات خارجية قديمة."
+    }
+  ],
+  "web.admin.libraries.list.confirmCleanupTitle": [
+    {
+      "type": 0,
+      "value": "تأكيد تنظيف الجذور المفقودة أو الفارغة"
+    }
+  ],
+  "web.admin.libraries.list.delete": [
+    {
+      "type": 0,
+      "value": "حذف "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    }
+  ],
+  "web.admin.libraries.list.disabled": [
+    {
+      "type": 0,
+      "value": "معطّلة"
+    }
+  ],
+  "web.admin.libraries.list.dragToReorder": [
+    {
+      "type": 0,
+      "value": "اسحب لإعادة الترتيب"
+    }
+  ],
+  "web.admin.libraries.list.edit": [
+    {
+      "type": 0,
+      "value": "تعديل "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    }
+  ],
+  "web.admin.libraries.list.editAction": [
+    {
+      "type": 0,
+      "value": "تعديل"
+    }
+  ],
+  "web.admin.libraries.list.empty": [
+    {
+      "type": 0,
+      "value": "لم تُضبط أي مكتبات بعد."
+    }
+  ],
+  "web.admin.libraries.list.emptyRootGuarded": [
+    {
+      "type": 0,
+      "value": "جذر فارغ محمي"
+    }
+  ],
+  "web.admin.libraries.list.enabled": [
+    {
+      "type": 0,
+      "value": "مفعّلة"
+    }
+  ],
+  "web.admin.libraries.list.folderCount": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "zero": {
+          "value": [
+            {
+              "type": 0,
+              "value": "لا مجلدات"
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "مجلد واحد"
+            }
+          ]
+        },
+        "two": {
+          "value": [
+            {
+              "type": 0,
+              "value": "مجلدان"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " مجلدات"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " مجلدًا"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " مجلد"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.list.hidePaths": [
+    {
+      "type": 0,
+      "value": "إخفاء المسارات"
+    }
+  ],
+  "web.admin.libraries.list.idle": [
+    {
+      "type": 0,
+      "value": "خاملة"
+    }
+  ],
+  "web.admin.libraries.list.moreActions": [
+    {
+      "type": 0,
+      "value": "مزيد من الإجراءات لـ "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    }
+  ],
+  "web.admin.libraries.list.moveDown": [
+    {
+      "type": 0,
+      "value": "نقل لأسفل"
+    }
+  ],
+  "web.admin.libraries.list.moveUp": [
+    {
+      "type": 0,
+      "value": "نقل لأعلى"
+    }
+  ],
+  "web.admin.libraries.list.neverScanned": [
+    {
+      "type": 0,
+      "value": "لم تُفحص قط"
+    }
+  ],
+  "web.admin.libraries.list.partialScan": [
+    {
+      "type": 0,
+      "value": "فحص جزئي"
+    }
+  ],
+  "web.admin.libraries.list.refreshMetadataDescription": [
+    {
+      "type": 0,
+      "value": "إكمال البيانات الوصفية الناقصة أو استبدالها كلها"
+    }
+  ],
+  "web.admin.libraries.list.rescanMetadata": [
+    {
+      "type": 0,
+      "value": "إعادة فحص البيانات الوصفية"
+    }
+  ],
+  "web.admin.libraries.list.rootUnreachable": [
+    {
+      "type": 0,
+      "value": "يتعذّر الوصول إلى الجذر"
+    }
+  ],
+  "web.admin.libraries.list.scanAction": [
+    {
+      "type": 0,
+      "value": "فحص"
+    }
+  ],
+  "web.admin.libraries.list.scanLibrary": [
+    {
+      "type": 0,
+      "value": "فحص المكتبة"
+    }
+  ],
+  "web.admin.libraries.list.showPaths": [
+    {
+      "type": 0,
+      "value": "عرض المسارات"
+    }
+  ],
+  "web.admin.libraries.list.stopAction": [
+    {
+      "type": 0,
+      "value": "إيقاف"
+    }
+  ],
+  "web.admin.libraries.list.stopRefresh": [
+    {
+      "type": 0,
+      "value": "إيقاف تحديث البيانات الوصفية"
+    }
+  ],
+  "web.admin.libraries.list.stopScans": [
+    {
+      "type": 0,
+      "value": "إيقاف فحوصات المكتبة"
+    }
+  ],
+  "web.admin.libraries.list.verifyMounts": [
+    {
+      "type": 0,
+      "value": "التحقق من نقاط التحميل"
+    }
+  ],
+  "web.admin.libraries.list.verifyMountsDescription": [
+    {
+      "type": 0,
+      "value": "التحقق من إمكانية الوصول إلى كل مجلدات المكتبة"
+    }
+  ],
+  "web.admin.libraries.list.viewScansFor": [
+    {
+      "type": 0,
+      "value": "عرض الفحوصات النشطة لـ "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    }
+  ],
+  "web.admin.libraries.list.warningAt": [
+    {
+      "type": 0,
+      "value": "تحذير: "
+    },
+    {
+      "type": 1,
+      "value": "time"
+    }
+  ],
+  "web.admin.libraries.loadMore": [
+    {
+      "type": 0,
+      "value": "تحميل المزيد"
+    }
+  ],
+  "web.admin.libraries.loadingMore": [
+    {
+      "type": 0,
+      "value": "جارٍ التحميل…"
+    }
+  ],
+  "web.admin.libraries.match": [
+    {
+      "type": 0,
+      "value": "مطابقة"
+    }
+  ],
+  "web.admin.libraries.mountCheck.failure": [
+    {
+      "type": 1,
+      "value": "summary"
+    },
+    {
+      "type": 0,
+      "value": ": "
+    },
+    {
+      "type": 1,
+      "value": "path"
+    }
+  ],
+  "web.admin.libraries.mountCheck.failureWithError": [
+    {
+      "type": 1,
+      "value": "summary"
+    },
+    {
+      "type": 0,
+      "value": ": "
+    },
+    {
+      "type": 1,
+      "value": "path"
+    },
+    {
+      "type": 0,
+      "value": " ("
+    },
+    {
+      "type": 1,
+      "value": "error"
+    },
+    {
+      "type": 0,
+      "value": ")"
+    }
+  ],
+  "web.admin.libraries.page.addLibrary": [
+    {
+      "type": 0,
+      "value": "إضافة مكتبة"
+    }
+  ],
+  "web.admin.libraries.page.catalogMaintenance": [
+    {
+      "type": 0,
+      "value": "صيانة الكتالوج"
+    }
+  ],
+  "web.admin.libraries.page.loadOlderRefreshJobs": [
+    {
+      "type": 0,
+      "value": "تحميل عمليات التحديث الأقدم"
+    }
+  ],
+  "web.admin.libraries.page.loading": [
+    {
+      "type": 0,
+      "value": "جارٍ تحميل المكتبات..."
+    }
+  ],
+  "web.admin.libraries.page.scanAll": [
+    {
+      "type": 0,
+      "value": "فحص كل المكتبات"
+    }
+  ],
+  "web.admin.libraries.page.subtitle": [
+    {
+      "type": 0,
+      "value": "أدر مجلدات الوسائط، وراقب الفحوصات، وحلّ مشكلات المطابقة."
+    }
+  ],
+  "web.admin.libraries.page.title": [
+    {
+      "type": 0,
+      "value": "المكتبات"
+    }
+  ],
+  "web.admin.libraries.pagination.first": [
+    {
+      "type": 0,
+      "value": "الصفحة الأولى"
+    }
+  ],
+  "web.admin.libraries.pagination.last": [
+    {
+      "type": 0,
+      "value": "الصفحة الأخيرة"
+    }
+  ],
+  "web.admin.libraries.pagination.next": [
+    {
+      "type": 0,
+      "value": "الصفحة التالية"
+    }
+  ],
+  "web.admin.libraries.pagination.previous": [
+    {
+      "type": 0,
+      "value": "الصفحة السابقة"
+    }
+  ],
+  "web.admin.libraries.pagination.range": [
+    {
+      "type": 1,
+      "value": "start"
+    },
+    {
+      "type": 0,
+      "value": "–"
+    },
+    {
+      "type": 1,
+      "value": "end"
+    },
+    {
+      "type": 0,
+      "value": " من "
+    },
+    {
+      "type": 1,
+      "value": "total"
+    }
+  ],
+  "web.admin.libraries.rootOverride.auto": [
+    {
+      "type": 0,
+      "value": "تلقائي"
+    }
+  ],
+  "web.admin.libraries.rootOverride.description": [
+    {
+      "type": 0,
+      "value": "افرض الهوية المستنتجة للمسار "
+    },
+    {
+      "type": 8,
+      "value": "code",
+      "children": [
+        {
+          "type": 1,
+          "value": "path"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "web.admin.libraries.rootOverride.imdbId": [
+    {
+      "type": 0,
+      "value": "معرّف IMDb"
+    }
+  ],
+  "web.admin.libraries.rootOverride.movie": [
+    {
+      "type": 0,
+      "value": "فيلم"
+    }
+  ],
+  "web.admin.libraries.rootOverride.note": [
+    {
+      "type": 0,
+      "value": "ملاحظة"
+    }
+  ],
+  "web.admin.libraries.rootOverride.notePlaceholder": [
+    {
+      "type": 0,
+      "value": "سبب وجود هذا التجاوز"
+    }
+  ],
+  "web.admin.libraries.rootOverride.remove": [
+    {
+      "type": 0,
+      "value": "إزالة التجاوز"
+    }
+  ],
+  "web.admin.libraries.rootOverride.save": [
+    {
+      "type": 0,
+      "value": "حفظ التجاوز"
+    }
+  ],
+  "web.admin.libraries.rootOverride.series": [
+    {
+      "type": 0,
+      "value": "مسلسل"
+    }
+  ],
+  "web.admin.libraries.rootOverride.title": [
+    {
+      "type": 0,
+      "value": "تجاوز الجذر"
+    }
+  ],
+  "web.admin.libraries.rootOverride.titleLabel": [
+    {
+      "type": 0,
+      "value": "العنوان"
+    }
+  ],
+  "web.admin.libraries.rootOverride.titlePlaceholder": [
+    {
+      "type": 0,
+      "value": "العنوان المفروض"
+    }
+  ],
+  "web.admin.libraries.rootOverride.tmdbId": [
+    {
+      "type": 0,
+      "value": "معرّف TMDB"
+    }
+  ],
+  "web.admin.libraries.rootOverride.tvdbId": [
+    {
+      "type": 0,
+      "value": "معرّف TVDB"
+    }
+  ],
+  "web.admin.libraries.rootOverride.type": [
+    {
+      "type": 0,
+      "value": "النوع"
+    }
+  ],
+  "web.admin.libraries.rootOverride.year": [
+    {
+      "type": 0,
+      "value": "السنة"
+    }
+  ],
+  "web.admin.libraries.scanQueue.libraryFallback": [
+    {
+      "type": 0,
+      "value": "مكتبة #"
+    },
+    {
+      "type": 1,
+      "value": "id"
+    }
+  ],
+  "web.admin.libraries.scanQueue.more": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "zero": {
+          "value": [
+            {
+              "type": 0,
+              "value": "+ "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " أخرى"
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "+ "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " آخر"
+            }
+          ]
+        },
+        "two": {
+          "value": [
+            {
+              "type": 0,
+              "value": "+ "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " آخران"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 0,
+              "value": "+ "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " أخرى"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "+ "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " أخرى"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "+ "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " أخرى"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.scanQueue.moreQueued": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "zero": {
+          "value": [
+            {
+              "type": 0,
+              "value": "+ "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " أخرى في قائمة الانتظار"
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "+ "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " آخر في قائمة الانتظار"
+            }
+          ]
+        },
+        "two": {
+          "value": [
+            {
+              "type": 0,
+              "value": "+ "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " آخران في قائمة الانتظار"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 0,
+              "value": "+ "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " أخرى في قائمة الانتظار"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "+ "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " أخرى في قائمة الانتظار"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "+ "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " أخرى في قائمة الانتظار"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.scanQueue.showLess": [
+    {
+      "type": 0,
+      "value": "عرض أقل"
+    }
+  ],
+  "web.admin.libraries.scanQueue.title": [
+    {
+      "type": 0,
+      "value": "قائمة انتظار الفحص"
+    }
+  ],
+  "web.admin.libraries.scanQueue.trigger": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "zero": {
+          "value": [
+            {
+              "type": 0,
+              "value": "لا فحوصات"
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "فحص واحد"
+            }
+          ]
+        },
+        "two": {
+          "value": [
+            {
+              "type": 0,
+              "value": "فحصان"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " فحوصات"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " فحصًا"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " فحص"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.scanQueue.waiting": [
+    {
+      "type": 0,
+      "value": "في انتظار توفر السعة"
+    }
+  ],
+  "web.admin.libraries.scans.queued": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "zero": {
+          "value": [
+            {
+              "type": 0,
+              "value": "في قائمة الانتظار: "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "في قائمة الانتظار: "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            }
+          ]
+        },
+        "two": {
+          "value": [
+            {
+              "type": 0,
+              "value": "في قائمة الانتظار: "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 0,
+              "value": "في قائمة الانتظار: "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "في قائمة الانتظار: "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "في قائمة الانتظار: "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.scans.running": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "zero": {
+          "value": [
+            {
+              "type": 0,
+              "value": "قيد التشغيل: "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "قيد التشغيل: "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            }
+          ]
+        },
+        "two": {
+          "value": [
+            {
+              "type": 0,
+              "value": "قيد التشغيل: "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 0,
+              "value": "قيد التشغيل: "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "قيد التشغيل: "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "قيد التشغيل: "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.skippedRoots.description": [
+    {
+      "type": 0,
+      "value": "مجلدات جذر لا تحتوي على معرّفات مزود في اسم المجلد، أو في اسم ملف بالنسبة إلى الأفلام."
+    }
+  ],
+  "web.admin.libraries.skippedRoots.filesAffected": [
+    {
+      "type": 0,
+      "value": "الملفات المتأثرة"
+    }
+  ],
+  "web.admin.libraries.skippedRoots.filterPlaceholder": [
+    {
+      "type": 0,
+      "value": "التصفية حسب المسار أو المكتبة أو السبب..."
+    }
+  ],
+  "web.admin.libraries.skippedRoots.loading": [
+    {
+      "type": 0,
+      "value": "جارٍ التحميل..."
+    }
+  ],
+  "web.admin.libraries.skippedRoots.rootPath": [
+    {
+      "type": 0,
+      "value": "مسار الجذر"
+    }
+  ],
+  "web.admin.libraries.skippedRoots.sampleFile": [
+    {
+      "type": 0,
+      "value": "ملف نموذجي"
+    }
+  ],
+  "web.admin.libraries.skippedRoots.title": [
+    {
+      "type": 0,
+      "value": "استكشاف الأخطاء وإصلاحها"
+    }
+  ],
+  "web.admin.libraries.staleIds.description": [
+    {
+      "type": 0,
+      "value": "لم تعد معرّفات المزود تشير إلى أي عنصر؛ سيفشل تحديث البيانات الوصفية حتى تُعاد المطابقة. الأحدث ظهورًا أولًا."
+    }
+  ],
+  "web.admin.libraries.staleIds.filterPlaceholder": [
+    {
+      "type": 0,
+      "value": "التصفية حسب العنوان أو المزود أو المعرّف..."
+    }
+  ],
+  "web.admin.libraries.staleIds.showing": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "zero": {
+          "value": [
+            {
+              "type": 0,
+              "value": "لا تُعرض أي معرّفات قديمة"
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "يُعرض معرّف قديم واحد"
+            }
+          ]
+        },
+        "two": {
+          "value": [
+            {
+              "type": 0,
+              "value": "يُعرض معرّفان قديمان"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 0,
+              "value": "يُعرض "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " معرّفات قديمة"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "يُعرض "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " معرّفًا قديمًا"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "يُعرض "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " معرّف قديم"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.staleIds.tableLabel": [
+    {
+      "type": 0,
+      "value": "المعرّفات الخارجية القديمة"
+    }
+  ],
+  "web.admin.libraries.staleIds.title": [
+    {
+      "type": 0,
+      "value": "المعرّفات الخارجية القديمة"
+    }
+  ],
+  "web.admin.libraries.tabs.activeCount": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "zero": {
+          "value": [
+            {
+              "type": 0,
+              "value": "لا مهام نشطة"
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "مهمة نشطة واحدة"
+            }
+          ]
+        },
+        "two": {
+          "value": [
+            {
+              "type": 0,
+              "value": "مهمتان نشطتان"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " مهام نشطة"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " مهمة نشطة"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " مهمة نشطة"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.tabs.activity": [
+    {
+      "type": 0,
+      "value": "نشاط الفحص"
+    }
+  ],
+  "web.admin.libraries.tabs.health": [
+    {
+      "type": 0,
+      "value": "سلامة الكتالوج"
+    }
+  ],
+  "web.admin.libraries.tabs.libraries": [
+    {
+      "type": 0,
+      "value": "المكتبات"
+    }
+  ],
+  "web.admin.libraries.toast.cancelJobFailed": [
+    {
+      "type": 0,
+      "value": "تعذّر إلغاء العملية"
+    }
+  ],
+  "web.admin.libraries.toast.cancellationRequested": [
+    {
+      "type": 0,
+      "value": "تم طلب الإلغاء"
+    }
+  ],
+  "web.admin.libraries.toast.cleanupConfirmFailed": [
+    {
+      "type": 0,
+      "value": "تعذّر تأكيد التنظيف"
+    }
+  ],
+  "web.admin.libraries.toast.cleanupConfirmed": [
+    {
+      "type": 0,
+      "value": "تم تأكيد الحذف عند الفحص التالي للجذر الفارغ"
+    }
+  ],
+  "web.admin.libraries.toast.deleteFailed": [
+    {
+      "type": 0,
+      "value": "تعذّر الحذف"
+    }
+  ],
+  "web.admin.libraries.toast.deletionStarted": [
+    {
+      "type": 0,
+      "value": "بدأ حذف المكتبة"
+    }
+  ],
+  "web.admin.libraries.toast.exportLinkSaved": [
+    {
+      "type": 0,
+      "value": "تم حفظ رابط تنزيل صالح لسبعة أيام"
+    }
+  ],
+  "web.admin.libraries.toast.exportPublishFailed": [
+    {
+      "type": 0,
+      "value": "تعذّر نشر تصدير الكتالوج"
+    }
+  ],
+  "web.admin.libraries.toast.exportQueueFailed": [
+    {
+      "type": 0,
+      "value": "تعذّرت إضافة تصدير الكتالوج إلى قائمة الانتظار"
+    }
+  ],
+  "web.admin.libraries.toast.exportQueued": [
+    {
+      "type": 0,
+      "value": "أُضيف تصدير الكتالوج إلى قائمة الانتظار"
+    }
+  ],
+  "web.admin.libraries.toast.fullRefreshQueued": [
+    {
+      "type": 0,
+      "value": "أُضيف التحديث الكامل للبيانات الوصفية إلى قائمة الانتظار"
+    }
+  ],
+  "web.admin.libraries.toast.ignoreFailed": [
+    {
+      "type": 0,
+      "value": "تعذّر تجاهل العنصر"
+    }
+  ],
+  "web.admin.libraries.toast.ignored": [
+    {
+      "type": 0,
+      "value": "تم تجاهل "
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
+  "web.admin.libraries.toast.ignoredDescription": [
+    {
+      "type": 0,
+      "value": "لن يحاول Silo مطابقته مرة أخرى. يمكنك استعادته من عرض «المتجاهلة»."
+    }
+  ],
+  "web.admin.libraries.toast.importFailed": [
+    {
+      "type": 0,
+      "value": "تعذّر استيراد بيانات الكتالوج الأولية"
+    }
+  ],
+  "web.admin.libraries.toast.importQueued": [
+    {
+      "type": 0,
+      "value": "أُضيف استيراد الكتالوج إلى قائمة الانتظار"
+    }
+  ],
+  "web.admin.libraries.toast.imported": [
+    {
+      "type": 0,
+      "value": "تم استيراد الكتالوج: "
+    },
+    {
+      "type": 1,
+      "value": "items"
+    },
+    {
+      "type": 0,
+      "value": "، "
+    },
+    {
+      "type": 1,
+      "value": "files"
+    }
+  ],
+  "web.admin.libraries.toast.importedFiles": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "zero": {
+          "value": [
+            {
+              "type": 0,
+              "value": "لا ملفات"
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "ملف واحد"
+            }
+          ]
+        },
+        "two": {
+          "value": [
+            {
+              "type": 0,
+              "value": "ملفان"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " ملفات"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " ملفًا"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " ملف"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.toast.importedItems": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "zero": {
+          "value": [
+            {
+              "type": 0,
+              "value": "لا عناصر"
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "عنصر واحد"
+            }
+          ]
+        },
+        "two": {
+          "value": [
+            {
+              "type": 0,
+              "value": "عنصران"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " عناصر"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " عنصرًا"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " عنصر"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.toast.libraryCreated": [
+    {
+      "type": 0,
+      "value": "تم إنشاء المكتبة"
+    }
+  ],
+  "web.admin.libraries.toast.libraryUpdated": [
+    {
+      "type": 0,
+      "value": "تم تحديث المكتبة"
+    }
+  ],
+  "web.admin.libraries.toast.matcherBacklogFailed": [
+    {
+      "type": 0,
+      "value": "تعذّرت إعادة بناء قائمة العناصر المتراكمة لمطابقة البيانات الوصفية"
+    }
+  ],
+  "web.admin.libraries.toast.matcherBacklogQueued": [
+    {
+      "type": 0,
+      "value": "أُضيفت العناصر المتراكمة لمطابقة البيانات الوصفية إلى قائمة الانتظار"
+    }
+  ],
+  "web.admin.libraries.toast.mountCheckFailed": [
+    {
+      "type": 0,
+      "value": "فشل التحقق من نقطة التحميل"
+    }
+  ],
+  "web.admin.libraries.toast.mountCheckPassed": [
+    {
+      "type": 0,
+      "value": "نجح التحقق من نقطة التحميل"
+    }
+  ],
+  "web.admin.libraries.toast.mountCheckUnreachable": [
+    {
+      "type": 0,
+      "value": "عثر التحقق من نقطة التحميل على جذور يتعذّر الوصول إليها"
+    }
+  ],
+  "web.admin.libraries.toast.posterRemoveFailed": [
+    {
+      "type": 0,
+      "value": "تعذّرت إزالة الملصق"
+    }
+  ],
+  "web.admin.libraries.toast.posterRemoved": [
+    {
+      "type": 0,
+      "value": "تمت إزالة ملصق المكتبة"
+    }
+  ],
+  "web.admin.libraries.toast.posterUpdated": [
+    {
+      "type": 0,
+      "value": "تم تحديث ملصق المكتبة"
+    }
+  ],
+  "web.admin.libraries.toast.posterUploadFailed": [
+    {
+      "type": 0,
+      "value": "تعذّر رفع الملصق"
+    }
+  ],
+  "web.admin.libraries.toast.providerChainFailed": [
+    {
+      "type": 0,
+      "value": "تعذّر تحديث سلسلة المزودين"
+    }
+  ],
+  "web.admin.libraries.toast.providerChainUpdated": [
+    {
+      "type": 0,
+      "value": "تم تحديث سلسلة المزودين"
+    }
+  ],
+  "web.admin.libraries.toast.refreshFailed": [
+    {
+      "type": 0,
+      "value": "فشل التحديث"
+    }
+  ],
+  "web.admin.libraries.toast.refreshQueued": [
+    {
+      "type": 0,
+      "value": "أُضيف تحديث البيانات الوصفية إلى قائمة الانتظار"
+    }
+  ],
+  "web.admin.libraries.toast.reorderFailed": [
+    {
+      "type": 0,
+      "value": "تعذّرت إعادة ترتيب المكتبات"
+    }
+  ],
+  "web.admin.libraries.toast.restoreFailed": [
+    {
+      "type": 0,
+      "value": "تعذّرت استعادة العنصر"
+    }
+  ],
+  "web.admin.libraries.toast.restored": [
+    {
+      "type": 0,
+      "value": "تمت استعادة "
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
+  "web.admin.libraries.toast.restoredDescription": [
+    {
+      "type": 0,
+      "value": "عاد إلى قائمة العناصر غير المطابقة، وسيحاول Silo مطابقته مرة أخرى."
+    }
+  ],
+  "web.admin.libraries.toast.rootOverrideRemoveFailed": [
+    {
+      "type": 0,
+      "value": "تعذّرت إزالة تجاوز الجذر"
+    }
+  ],
+  "web.admin.libraries.toast.rootOverrideRemoved": [
+    {
+      "type": 0,
+      "value": "تمت إزالة تجاوز الجذر"
+    }
+  ],
+  "web.admin.libraries.toast.rootOverrideSaveFailed": [
+    {
+      "type": 0,
+      "value": "تعذّر حفظ تجاوز الجذر"
+    }
+  ],
+  "web.admin.libraries.toast.rootOverrideSaved": [
+    {
+      "type": 0,
+      "value": "تم حفظ تجاوز الجذر"
+    }
+  ],
+  "web.admin.libraries.toast.saveFailed": [
+    {
+      "type": 0,
+      "value": "تعذّر الحفظ"
+    }
+  ],
+  "web.admin.libraries.toast.scanAllStarted": [
+    {
+      "type": 0,
+      "value": "بدأ فحص الاستيعاب الكامل لجميع المكتبات"
+    }
+  ],
+  "web.admin.libraries.toast.scanFailed": [
+    {
+      "type": 0,
+      "value": "فشل الفحص"
+    }
+  ],
+  "web.admin.libraries.toast.undo": [
+    {
+      "type": 0,
+      "value": "تراجع"
+    }
+  ],
+  "web.admin.libraries.toast.undoFailed": [
+    {
+      "type": 0,
+      "value": "تعذّر التراجع"
+    }
+  ],
+  "web.admin.libraries.unmatched.description": [
+    {
+      "type": 0,
+      "value": "عناصر تعذّرت مطابقتها مع أي مزود للبيانات الوصفية."
+    }
+  ],
+  "web.admin.libraries.unmatched.emptyAwaiting": [
+    {
+      "type": 0,
+      "value": "لا توجد عناصر في انتظار المطابقة."
+    }
+  ],
+  "web.admin.libraries.unmatched.emptyAwaitingSearch": [
+    {
+      "type": 0,
+      "value": "لا توجد عناصر غير مطابقة تطابق بحثك."
+    }
+  ],
+  "web.admin.libraries.unmatched.emptyIgnored": [
+    {
+      "type": 0,
+      "value": "لا توجد عناصر متجاهلة."
+    }
+  ],
+  "web.admin.libraries.unmatched.emptyIgnoredSearch": [
+    {
+      "type": 0,
+      "value": "لا توجد عناصر متجاهلة تطابق بحثك."
+    }
+  ],
+  "web.admin.libraries.unmatched.ignore": [
+    {
+      "type": 0,
+      "value": "تجاهل"
+    }
+  ],
+  "web.admin.libraries.unmatched.ignoreLabel": [
+    {
+      "type": 0,
+      "value": "تجاهل "
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
+  "web.admin.libraries.unmatched.ignoreTitle": [
+    {
+      "type": 0,
+      "value": "وضع علامة على هذا العنصر بأنه غير مطابق عن قصد: يتوقف Silo عن محاولة مطابقته وينقله إلى عرض «المتجاهلة»"
+    }
+  ],
+  "web.admin.libraries.unmatched.restore": [
+    {
+      "type": 0,
+      "value": "استعادة"
+    }
+  ],
+  "web.admin.libraries.unmatched.restoreLabel": [
+    {
+      "type": 0,
+      "value": "استعادة "
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
+  "web.admin.libraries.unmatched.restoreTitle": [
+    {
+      "type": 0,
+      "value": "إعادة هذا العنصر إلى قائمة العناصر غير المطابقة ليحاول Silo مطابقته مرة أخرى"
+    }
+  ],
+  "web.admin.libraries.unmatched.searchAwaiting": [
+    {
+      "type": 0,
+      "value": "ابحث في جميع العناصر غير المطابقة حسب العنوان أو المكتبة أو النوع..."
+    }
+  ],
+  "web.admin.libraries.unmatched.searchIgnored": [
+    {
+      "type": 0,
+      "value": "ابحث في العناصر المتجاهلة حسب العنوان أو المكتبة أو النوع..."
+    }
+  ],
+  "web.admin.libraries.unmatched.status.ambiguous": [
+    {
+      "type": 0,
+      "value": "ملتبس"
+    }
+  ],
+  "web.admin.libraries.unmatched.status.pending": [
+    {
+      "type": 0,
+      "value": "قيد الانتظار"
+    }
+  ],
+  "web.admin.libraries.unmatched.status.unmatched": [
+    {
+      "type": 0,
+      "value": "غير مطابق"
+    }
+  ],
+  "web.admin.libraries.unmatched.title": [
+    {
+      "type": 0,
+      "value": "العناصر غير المطابقة"
+    }
+  ],
+  "web.admin.libraries.unmatched.viewAwaiting": [
+    {
+      "type": 0,
+      "value": "في انتظار المطابقة"
+    }
+  ],
+  "web.admin.libraries.unmatched.viewIgnored": [
+    {
+      "type": 0,
+      "value": "المتجاهلة"
+    }
+  ],
+  "web.admin.libraries.unmatched.viewLabel": [
+    {
+      "type": 0,
+      "value": "عرض العناصر غير المطابقة"
+    }
+  ],
+  "web.admin.libraries.unmatched.year": [
+    {
+      "type": 0,
+      "value": "("
+    },
+    {
+      "type": 1,
+      "value": "year"
+    },
+    {
+      "type": 0,
+      "value": ")"
+    }
+  ],
+  "web.admin.libraries.warning.checkMount": [
+    {
+      "type": 0,
+      "value": "التحقق من نقطة التحميل"
+    }
+  ],
+  "web.admin.libraries.warning.checkMountTitle": [
+    {
+      "type": 0,
+      "value": "التحقق من نقطة التحميل"
+    }
+  ],
+  "web.admin.libraries.warning.confirmCleanup": [
+    {
+      "type": 0,
+      "value": "تأكيد التنظيف"
+    }
+  ],
+  "web.admin.libraries.warning.deadRoot": [
+    {
+      "type": 0,
+      "value": "يتعذّر الوصول إلى جذر واحد أو أكثر من جذور المكتبة، أو أنه محمّل لكنه لم يُرجع أي ملفات. ملفاته مخفية، لكن لن يُحذف شيء حتى يعود الجذر أو يتم تأكيد التنظيف."
+    }
+  ],
+  "web.admin.libraries.warning.deadRootHint": [
+    {
+      "type": 0,
+      "value": "شغّل فحصًا آخر بعد عودة وحدة التخزين، أو استخدم «التحقق من نقطة التحميل» للتأكد من الاتصال."
+    }
+  ],
+  "web.admin.libraries.warning.emptyRoot": [
+    {
+      "type": 0,
+      "value": "لم يعثر الفحص على أي ملفات وسائط لهذه المكتبة (0). تم إيقاف التنظيف مؤقتًا لتجنب الحذف غير المقصود."
+    }
+  ],
+  "web.admin.libraries.warning.emptyRootHint": [
+    {
+      "type": 0,
+      "value": "شغّل فحصًا آخر بعد عودة وحدة التخزين، أو أكّد الحذف قبل الفحص التالي للجذر الفارغ."
+    }
+  ],
+  "web.admin.libraries.warning.partialScanHint": [
+    {
+      "type": 0,
+      "value": "تعذّرت قراءة بعض المسارات. شغّل فحصًا آخر بعد توفر وحدة التخزين."
+    }
+  ],
   "web.admin.logs.app.empty": [
     {
       "type": 0,
@@ -14792,6 +18634,12 @@
     {
       "type": 0,
       "value": "المشكلات"
+    }
+  ],
+  "web.admin.shell.nav.page.libraries.label": [
+    {
+      "type": 0,
+      "value": "المكتبات"
     }
   ],
   "web.admin.shell.nav.page.logs.label": [

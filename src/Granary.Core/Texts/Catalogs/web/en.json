@@ -2395,6 +2395,692 @@
       }
     }
   ],
+  "web.admin.common.deviceConnections.bufferingAction.accepted": [
+    {
+      "type": 0,
+      "value": "lowered when asked"
+    }
+  ],
+  "web.admin.common.deviceConnections.bufferingAction.cantLower": [
+    {
+      "type": 0,
+      "value": "could not lower"
+    }
+  ],
+  "web.admin.common.deviceConnections.bufferingAction.ignored": [
+    {
+      "type": 0,
+      "value": "buffering seen, lowering off"
+    }
+  ],
+  "web.admin.common.deviceConnections.bufferingAction.kept": [
+    {
+      "type": 0,
+      "value": "quality kept when asked"
+    }
+  ],
+  "web.admin.common.deviceConnections.bufferingAction.lowered": [
+    {
+      "type": 0,
+      "value": "lowered automatically"
+    }
+  ],
+  "web.admin.common.deviceConnections.bufferingAction.none": [
+    {
+      "type": 0,
+      "value": "no buffering action"
+    }
+  ],
+  "web.admin.common.deviceConnections.bufferingAction.restored": [
+    {
+      "type": 0,
+      "value": "quality restored"
+    }
+  ],
+  "web.admin.common.deviceConnections.bufferingAction.timedOut": [
+    {
+      "type": 0,
+      "value": "prompt not answered"
+    }
+  ],
+  "web.admin.common.deviceConnections.bufferingSeconds": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " second buffering"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " seconds buffering"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.deviceConnections.clearLimit": [
+    {
+      "type": 0,
+      "value": "Clear limit"
+    }
+  ],
+  "web.admin.common.deviceConnections.direct": [
+    {
+      "type": 0,
+      "value": "Direct"
+    }
+  ],
+  "web.admin.common.deviceConnections.latestPlayback": [
+    {
+      "type": 0,
+      "value": "Latest playback: "
+    },
+    {
+      "type": 1,
+      "value": "summary"
+    }
+  ],
+  "web.admin.common.deviceConnections.learnedLimit": [
+    {
+      "type": 0,
+      "value": "Limited to "
+    },
+    {
+      "type": 1,
+      "value": "rate"
+    },
+    {
+      "type": 0,
+      "value": " after buffering · until "
+    },
+    {
+      "type": 1,
+      "value": "until"
+    }
+  ],
+  "web.admin.common.deviceConnections.local": [
+    {
+      "type": 0,
+      "value": "Local network"
+    }
+  ],
+  "web.admin.common.deviceConnections.playbackSample": [
+    {
+      "type": 0,
+      "value": "Faster than "
+    },
+    {
+      "type": 1,
+      "value": "rate"
+    },
+    {
+      "type": 0,
+      "value": " · seen during playback "
+    },
+    {
+      "type": 1,
+      "value": "seen"
+    }
+  ],
+  "web.admin.common.deviceConnections.probe": [
+    {
+      "type": 5,
+      "value": "lower_bound",
+      "options": {
+        "yes": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Faster than "
+            },
+            {
+              "type": 1,
+              "value": "rate"
+            },
+            {
+              "type": 0,
+              "value": " on "
+            },
+            {
+              "type": 1,
+              "value": "transport"
+            },
+            {
+              "type": 0,
+              "value": " · measured "
+            },
+            {
+              "type": 1,
+              "value": "measured"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "rate"
+            },
+            {
+              "type": 0,
+              "value": " on "
+            },
+            {
+              "type": 1,
+              "value": "transport"
+            },
+            {
+              "type": 0,
+              "value": " · measured "
+            },
+            {
+              "type": 1,
+              "value": "measured"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "web.admin.common.deviceConnections.provider": [
+    {
+      "type": 0,
+      "value": "Network access: "
+    },
+    {
+      "type": 1,
+      "value": "provider"
+    }
+  ],
+  "web.admin.common.deviceConnections.remote": [
+    {
+      "type": 0,
+      "value": "Remote connection"
+    }
+  ],
+  "web.admin.common.deviceConnections.stalls": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " stall"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " stalls"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.deviceConnections.title": [
+    {
+      "type": 0,
+      "value": "Connections"
+    }
+  ],
+  "web.admin.common.deviceConnections.transport.cellular": [
+    {
+      "type": 0,
+      "value": "Cellular"
+    }
+  ],
+  "web.admin.common.deviceConnections.transport.ethernet": [
+    {
+      "type": 0,
+      "value": "Ethernet"
+    }
+  ],
+  "web.admin.common.deviceConnections.transport.otherNetwork": [
+    {
+      "type": 0,
+      "value": "Other network"
+    }
+  ],
+  "web.admin.common.deviceConnections.transport.wifi": [
+    {
+      "type": 0,
+      "value": "Wi-Fi"
+    }
+  ],
+  "web.admin.common.deviceOverrides.anomaly.extreme": [
+    {
+      "type": 0,
+      "value": "Far from the default ("
+    },
+    {
+      "type": 1,
+      "value": "value"
+    },
+    {
+      "type": 0,
+      "value": " vs "
+    },
+    {
+      "type": 1,
+      "value": "default_value"
+    },
+    {
+      "type": 0,
+      "value": ") — likely a workaround that wasn't reverted."
+    }
+  ],
+  "web.admin.common.deviceOverrides.anomaly.stale": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Device hasn't been seen in "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " day — this override may be obsolete."
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Device hasn't been seen in "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " days — this override may be obsolete."
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.deviceOverrides.badge.conflict": [
+    {
+      "type": 0,
+      "value": "conflict"
+    }
+  ],
+  "web.admin.common.deviceOverrides.badge.default": [
+    {
+      "type": 0,
+      "value": "default"
+    }
+  ],
+  "web.admin.common.deviceOverrides.badge.extreme": [
+    {
+      "type": 0,
+      "value": "extreme"
+    }
+  ],
+  "web.admin.common.deviceOverrides.badge.profile": [
+    {
+      "type": 0,
+      "value": "profile"
+    }
+  ],
+  "web.admin.common.deviceOverrides.badge.stale": [
+    {
+      "type": 0,
+      "value": "stale"
+    }
+  ],
+  "web.admin.common.deviceOverrides.changeToOverride": [
+    {
+      "type": 0,
+      "value": "change to add override"
+    }
+  ],
+  "web.admin.common.deviceOverrides.conflict.dvFallbackWithoutHdr": [
+    {
+      "type": 0,
+      "value": "Conflicts with HDR disabled — the fallback only applies when HDR is on."
+    }
+  ],
+  "web.admin.common.deviceOverrides.conflict.hdrWithDvFallback": [
+    {
+      "type": 0,
+      "value": "Conflicts with the Profile 7 HDR10 fallback override above."
+    }
+  ],
+  "web.admin.common.deviceOverrides.conflict.skipCreditsWithoutAutoPlay": [
+    {
+      "type": 0,
+      "value": "Skipping credits with auto-play next disabled lands the player on a blank screen."
+    }
+  ],
+  "web.admin.common.deviceOverrides.edit.customize": [
+    {
+      "type": 0,
+      "value": "Customize"
+    }
+  ],
+  "web.admin.common.deviceOverrides.edit.json": [
+    {
+      "type": 0,
+      "value": "Edit JSON"
+    }
+  ],
+  "web.admin.common.deviceOverrides.override.notSetTitle": [
+    {
+      "type": 0,
+      "value": "Not overridden on this device ("
+    },
+    {
+      "type": 1,
+      "value": "source"
+    },
+    {
+      "type": 0,
+      "value": ")"
+    }
+  ],
+  "web.admin.common.deviceOverrides.override.setLabel": [
+    {
+      "type": 0,
+      "value": "overridden"
+    }
+  ],
+  "web.admin.common.deviceOverrides.override.setTitle": [
+    {
+      "type": 0,
+      "value": "Override is set on this device"
+    }
+  ],
+  "web.admin.common.deviceOverrides.reset": [
+    {
+      "type": 0,
+      "value": "Reset"
+    }
+  ],
+  "web.admin.common.deviceOverrides.source.appDefault": [
+    {
+      "type": 0,
+      "value": "app default"
+    }
+  ],
+  "web.admin.common.deviceOverrides.source.orVaries": [
+    {
+      "type": 5,
+      "value": "scope",
+      "options": {
+        "app_family": {
+          "value": [
+            {
+              "type": 1,
+              "value": "source"
+            },
+            {
+              "type": 0,
+              "value": ", or an app family setting where one applies"
+            }
+          ]
+        },
+        "device": {
+          "value": [
+            {
+              "type": 1,
+              "value": "source"
+            },
+            {
+              "type": 0,
+              "value": ", or a device setting where one applies"
+            }
+          ]
+        },
+        "library": {
+          "value": [
+            {
+              "type": 1,
+              "value": "source"
+            },
+            {
+              "type": 0,
+              "value": ", or a library setting where one applies"
+            }
+          ]
+        },
+        "series": {
+          "value": [
+            {
+              "type": 1,
+              "value": "source"
+            },
+            {
+              "type": 0,
+              "value": ", or a series setting where one applies"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "source"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "web.admin.common.deviceOverrides.source.profile": [
+    {
+      "type": 0,
+      "value": "from "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "'s profile"
+    }
+  ],
+  "web.admin.common.deviceOverrides.summary.inherited": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " inherited"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " inherited"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.deviceOverrides.summary.overrides": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 8,
+              "value": "b",
+              "children": [
+                {
+                  "type": 1,
+                  "value": "count_text"
+                }
+              ]
+            },
+            {
+              "type": 0,
+              "value": " override"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 8,
+              "value": "b",
+              "children": [
+                {
+                  "type": 1,
+                  "value": "count_text"
+                }
+              ]
+            },
+            {
+              "type": 0,
+              "value": " overrides"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.deviceOverrides.summary.resetAll": [
+    {
+      "type": 0,
+      "value": "Reset all overrides"
+    }
+  ],
+  "web.admin.common.deviceOverrides.summary.suspect": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " suspect"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " suspect"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.deviceOverrides.summary.suspectTitle": [
+    {
+      "type": 0,
+      "value": "One or more overrides in this profile look suspect — see the highlighted rows below."
+    }
+  ],
+  "web.admin.common.deviceOverrides.tabs.label": [
+    {
+      "type": 0,
+      "value": "Profiles on this device"
+    }
+  ],
+  "web.admin.common.deviceOverrides.tabs.unnamed": [
+    {
+      "type": 0,
+      "value": "Unnamed"
+    }
+  ],
+  "web.admin.common.deviceOverrides.value.default": [
+    {
+      "type": 0,
+      "value": "default "
+    },
+    {
+      "type": 1,
+      "value": "value"
+    }
+  ],
+  "web.admin.common.diagnosticsSection.countError": [
+    {
+      "type": 0,
+      "value": "Error loading count"
+    }
+  ],
   "web.admin.common.diagnosticsSection.countNotLoaded": [
     {
       "type": 0,
@@ -9515,6 +10201,2042 @@
       "value": "Unsupported by tracker"
     }
   ],
+  "web.admin.libraries.activeWork.cancelRefresh": [
+    {
+      "type": 0,
+      "value": "Cancel metadata refresh"
+    }
+  ],
+  "web.admin.libraries.activeWork.cancelScans": [
+    {
+      "type": 0,
+      "value": "Cancel library scans"
+    }
+  ],
+  "web.admin.libraries.activeWork.metadata": [
+    {
+      "type": 0,
+      "value": "Metadata"
+    }
+  ],
+  "web.admin.libraries.activeWork.refreshQueued": [
+    {
+      "type": 0,
+      "value": "Metadata refresh queued"
+    }
+  ],
+  "web.admin.libraries.activeWork.scan": [
+    {
+      "type": 0,
+      "value": "Scan"
+    }
+  ],
+  "web.admin.libraries.activeWork.showAll": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Show all "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Show all "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.activity.emptyDescription": [
+    {
+      "type": 0,
+      "value": "Scans and metadata refreshes appear here while they run."
+    }
+  ],
+  "web.admin.libraries.activity.emptyTitle": [
+    {
+      "type": 0,
+      "value": "No active scans or refreshes"
+    }
+  ],
+  "web.admin.libraries.activity.filterAll": [
+    {
+      "type": 0,
+      "value": "All ("
+    },
+    {
+      "type": 1,
+      "value": "count"
+    },
+    {
+      "type": 0,
+      "value": ")"
+    }
+  ],
+  "web.admin.libraries.activity.hideQueue": [
+    {
+      "type": 0,
+      "value": "Hide queue"
+    }
+  ],
+  "web.admin.libraries.activity.moreLibraries": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "+ "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " other library"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "+ "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " other libraries"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.activity.refreshSectionTitle": [
+    {
+      "type": 0,
+      "value": "Metadata Refreshes"
+    }
+  ],
+  "web.admin.libraries.activity.refreshingMetadata": [
+    {
+      "type": 0,
+      "value": "Refreshing metadata"
+    }
+  ],
+  "web.admin.libraries.activity.viewQueue": [
+    {
+      "type": 0,
+      "value": "View queue"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.confidence.high": [
+    {
+      "type": 0,
+      "value": "High"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.confidence.low": [
+    {
+      "type": 0,
+      "value": "Low"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.confidence.medium": [
+    {
+      "type": 0,
+      "value": "Medium"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.description": [
+    {
+      "type": 0,
+      "value": "Scanner roots that stay visible but do not enter unattended metadata matching."
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.empty": [
+    {
+      "type": 0,
+      "value": "No ambiguous roots for this library."
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.evidence.ancestorPromotions": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " ancestor promotion"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " ancestor promotions"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.evidence.folderIds": [
+    {
+      "type": 0,
+      "value": "folder IDs"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.evidence.movieFiles": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " movie-shaped file"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " movie-shaped files"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.evidence.noFolderIds": [
+    {
+      "type": 0,
+      "value": "no folder IDs"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.evidence.seasonFiles": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " season-structured file"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " season-structured files"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.evidence.wrapperCollapses": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " wrapper collapse"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " wrapper collapses"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.filterPlaceholder": [
+    {
+      "type": 0,
+      "value": "Filter by path, title, or sample file..."
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.loadFailed": [
+    {
+      "type": 0,
+      "value": "Failed to load ambiguous roots for this library."
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.loading": [
+    {
+      "type": 0,
+      "value": "Loading ambiguous roots for this library."
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.noMatches": [
+    {
+      "type": 0,
+      "value": "No ambiguous roots match your filter."
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.override": [
+    {
+      "type": 0,
+      "value": "Override"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.resolve": [
+    {
+      "type": 0,
+      "value": "Resolve"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.resolveTitle": [
+    {
+      "type": 0,
+      "value": "Open the matched item; use its Split Versions action to separate wrongly merged files"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.selectLibrary": [
+    {
+      "type": 0,
+      "value": "Select library"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.showing": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Showing "
+            },
+            {
+              "type": 1,
+              "value": "shown"
+            },
+            {
+              "type": 0,
+              "value": " of "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " ambiguous root"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Showing "
+            },
+            {
+              "type": 1,
+              "value": "shown"
+            },
+            {
+              "type": 0,
+              "value": " of "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " ambiguous roots"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.title": [
+    {
+      "type": 0,
+      "value": "Ambiguous Roots"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.unknownType": [
+    {
+      "type": 0,
+      "value": "unknown"
+    }
+  ],
+  "web.admin.libraries.column.actions": [
+    {
+      "type": 0,
+      "value": "Actions"
+    }
+  ],
+  "web.admin.libraries.column.confidence": [
+    {
+      "type": 0,
+      "value": "Confidence"
+    }
+  ],
+  "web.admin.libraries.column.files": [
+    {
+      "type": 0,
+      "value": "Files"
+    }
+  ],
+  "web.admin.libraries.column.firstSeen": [
+    {
+      "type": 0,
+      "value": "First seen"
+    }
+  ],
+  "web.admin.libraries.column.item": [
+    {
+      "type": 0,
+      "value": "Item"
+    }
+  ],
+  "web.admin.libraries.column.lastScanned": [
+    {
+      "type": 0,
+      "value": "Last Scanned"
+    }
+  ],
+  "web.admin.libraries.column.lastSeen": [
+    {
+      "type": 0,
+      "value": "Last seen"
+    }
+  ],
+  "web.admin.libraries.column.library": [
+    {
+      "type": 0,
+      "value": "Library"
+    }
+  ],
+  "web.admin.libraries.column.name": [
+    {
+      "type": 0,
+      "value": "Name"
+    }
+  ],
+  "web.admin.libraries.column.paths": [
+    {
+      "type": 0,
+      "value": "Paths"
+    }
+  ],
+  "web.admin.libraries.column.provider": [
+    {
+      "type": 0,
+      "value": "Provider"
+    }
+  ],
+  "web.admin.libraries.column.providerId": [
+    {
+      "type": 0,
+      "value": "Provider ID"
+    }
+  ],
+  "web.admin.libraries.column.reason": [
+    {
+      "type": 0,
+      "value": "Reason"
+    }
+  ],
+  "web.admin.libraries.column.root": [
+    {
+      "type": 0,
+      "value": "Root"
+    }
+  ],
+  "web.admin.libraries.column.status": [
+    {
+      "type": 0,
+      "value": "Status"
+    }
+  ],
+  "web.admin.libraries.column.title": [
+    {
+      "type": 0,
+      "value": "Title"
+    }
+  ],
+  "web.admin.libraries.column.type": [
+    {
+      "type": 0,
+      "value": "Type"
+    }
+  ],
+  "web.admin.libraries.column.year": [
+    {
+      "type": 0,
+      "value": "Year"
+    }
+  ],
+  "web.admin.libraries.deleteDialog.confirm": [
+    {
+      "type": 0,
+      "value": "Delete"
+    }
+  ],
+  "web.admin.libraries.deleteDialog.description": [
+    {
+      "type": 0,
+      "value": "Delete library \""
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "\"? This action cannot be undone."
+    }
+  ],
+  "web.admin.libraries.deleteDialog.title": [
+    {
+      "type": 0,
+      "value": "Delete library"
+    }
+  ],
+  "web.admin.libraries.emptyRootDialog.confirm": [
+    {
+      "type": 0,
+      "value": "Confirm"
+    }
+  ],
+  "web.admin.libraries.emptyRootDialog.description": [
+    {
+      "type": 0,
+      "value": "On the next scan of \""
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "\", remove items from roots that are reachable but still empty? Unreachable roots remain protected."
+    }
+  ],
+  "web.admin.libraries.emptyRootDialog.title": [
+    {
+      "type": 0,
+      "value": "Confirm empty root cleanup"
+    }
+  ],
+  "web.admin.libraries.health.inspect": [
+    {
+      "type": 0,
+      "value": "Inspect"
+    }
+  ],
+  "web.admin.libraries.health.matcherEmpty": [
+    {
+      "type": 0,
+      "value": "No items are waiting in the metadata matcher queue."
+    }
+  ],
+  "web.admin.libraries.health.skippedEmpty": [
+    {
+      "type": 0,
+      "value": "No skipped roots recorded."
+    }
+  ],
+  "web.admin.libraries.health.staleEmpty": [
+    {
+      "type": 0,
+      "value": "No stale external IDs recorded."
+    }
+  ],
+  "web.admin.libraries.list.confirmCleanupTitle": [
+    {
+      "type": 0,
+      "value": "Confirm cleanup for missing or empty roots"
+    }
+  ],
+  "web.admin.libraries.list.delete": [
+    {
+      "type": 0,
+      "value": "Delete "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    }
+  ],
+  "web.admin.libraries.list.disabled": [
+    {
+      "type": 0,
+      "value": "Disabled"
+    }
+  ],
+  "web.admin.libraries.list.dragToReorder": [
+    {
+      "type": 0,
+      "value": "Drag to reorder"
+    }
+  ],
+  "web.admin.libraries.list.edit": [
+    {
+      "type": 0,
+      "value": "Edit "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    }
+  ],
+  "web.admin.libraries.list.editAction": [
+    {
+      "type": 0,
+      "value": "Edit"
+    }
+  ],
+  "web.admin.libraries.list.empty": [
+    {
+      "type": 0,
+      "value": "No libraries configured yet."
+    }
+  ],
+  "web.admin.libraries.list.emptyRootGuarded": [
+    {
+      "type": 0,
+      "value": "Empty root guarded"
+    }
+  ],
+  "web.admin.libraries.list.enabled": [
+    {
+      "type": 0,
+      "value": "Enabled"
+    }
+  ],
+  "web.admin.libraries.list.folderCount": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " folder"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " folders"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.list.hidePaths": [
+    {
+      "type": 0,
+      "value": "Hide paths"
+    }
+  ],
+  "web.admin.libraries.list.idle": [
+    {
+      "type": 0,
+      "value": "Idle"
+    }
+  ],
+  "web.admin.libraries.list.moreActions": [
+    {
+      "type": 0,
+      "value": "More actions for "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    }
+  ],
+  "web.admin.libraries.list.moveDown": [
+    {
+      "type": 0,
+      "value": "Move down"
+    }
+  ],
+  "web.admin.libraries.list.moveUp": [
+    {
+      "type": 0,
+      "value": "Move up"
+    }
+  ],
+  "web.admin.libraries.list.neverScanned": [
+    {
+      "type": 0,
+      "value": "Never"
+    }
+  ],
+  "web.admin.libraries.list.partialScan": [
+    {
+      "type": 0,
+      "value": "Partial scan"
+    }
+  ],
+  "web.admin.libraries.list.refreshMetadataDescription": [
+    {
+      "type": 0,
+      "value": "Fill missing or replace all metadata"
+    }
+  ],
+  "web.admin.libraries.list.rescanMetadata": [
+    {
+      "type": 0,
+      "value": "Rescan Metadata"
+    }
+  ],
+  "web.admin.libraries.list.rootUnreachable": [
+    {
+      "type": 0,
+      "value": "Root unreachable"
+    }
+  ],
+  "web.admin.libraries.list.scanAction": [
+    {
+      "type": 0,
+      "value": "Scan"
+    }
+  ],
+  "web.admin.libraries.list.scanLibrary": [
+    {
+      "type": 0,
+      "value": "Scan Library"
+    }
+  ],
+  "web.admin.libraries.list.showPaths": [
+    {
+      "type": 0,
+      "value": "Show paths"
+    }
+  ],
+  "web.admin.libraries.list.stopAction": [
+    {
+      "type": 0,
+      "value": "Stop"
+    }
+  ],
+  "web.admin.libraries.list.stopRefresh": [
+    {
+      "type": 0,
+      "value": "Stop Metadata Refresh"
+    }
+  ],
+  "web.admin.libraries.list.stopScans": [
+    {
+      "type": 0,
+      "value": "Stop Library Scans"
+    }
+  ],
+  "web.admin.libraries.list.verifyMounts": [
+    {
+      "type": 0,
+      "value": "Verify Mounts"
+    }
+  ],
+  "web.admin.libraries.list.verifyMountsDescription": [
+    {
+      "type": 0,
+      "value": "Check that all library folders are reachable"
+    }
+  ],
+  "web.admin.libraries.list.viewScansFor": [
+    {
+      "type": 0,
+      "value": "View active scans for "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    }
+  ],
+  "web.admin.libraries.list.warningAt": [
+    {
+      "type": 0,
+      "value": "Warning: "
+    },
+    {
+      "type": 1,
+      "value": "time"
+    }
+  ],
+  "web.admin.libraries.loadMore": [
+    {
+      "type": 0,
+      "value": "Load more"
+    }
+  ],
+  "web.admin.libraries.loadingMore": [
+    {
+      "type": 0,
+      "value": "Loading…"
+    }
+  ],
+  "web.admin.libraries.match": [
+    {
+      "type": 0,
+      "value": "Match"
+    }
+  ],
+  "web.admin.libraries.mountCheck.failure": [
+    {
+      "type": 1,
+      "value": "summary"
+    },
+    {
+      "type": 0,
+      "value": ": "
+    },
+    {
+      "type": 1,
+      "value": "path"
+    }
+  ],
+  "web.admin.libraries.mountCheck.failureWithError": [
+    {
+      "type": 1,
+      "value": "summary"
+    },
+    {
+      "type": 0,
+      "value": ": "
+    },
+    {
+      "type": 1,
+      "value": "path"
+    },
+    {
+      "type": 0,
+      "value": " ("
+    },
+    {
+      "type": 1,
+      "value": "error"
+    },
+    {
+      "type": 0,
+      "value": ")"
+    }
+  ],
+  "web.admin.libraries.page.addLibrary": [
+    {
+      "type": 0,
+      "value": "Add Library"
+    }
+  ],
+  "web.admin.libraries.page.catalogMaintenance": [
+    {
+      "type": 0,
+      "value": "Catalog Maintenance"
+    }
+  ],
+  "web.admin.libraries.page.loadOlderRefreshJobs": [
+    {
+      "type": 0,
+      "value": "Load older refresh jobs"
+    }
+  ],
+  "web.admin.libraries.page.loading": [
+    {
+      "type": 0,
+      "value": "Loading libraries..."
+    }
+  ],
+  "web.admin.libraries.page.scanAll": [
+    {
+      "type": 0,
+      "value": "Scan All Libraries"
+    }
+  ],
+  "web.admin.libraries.page.subtitle": [
+    {
+      "type": 0,
+      "value": "Manage media folders, monitor scans, and resolve matching issues."
+    }
+  ],
+  "web.admin.libraries.page.title": [
+    {
+      "type": 0,
+      "value": "Libraries"
+    }
+  ],
+  "web.admin.libraries.pagination.first": [
+    {
+      "type": 0,
+      "value": "First page"
+    }
+  ],
+  "web.admin.libraries.pagination.last": [
+    {
+      "type": 0,
+      "value": "Last page"
+    }
+  ],
+  "web.admin.libraries.pagination.next": [
+    {
+      "type": 0,
+      "value": "Next page"
+    }
+  ],
+  "web.admin.libraries.pagination.previous": [
+    {
+      "type": 0,
+      "value": "Previous page"
+    }
+  ],
+  "web.admin.libraries.pagination.range": [
+    {
+      "type": 1,
+      "value": "start"
+    },
+    {
+      "type": 0,
+      "value": "–"
+    },
+    {
+      "type": 1,
+      "value": "end"
+    },
+    {
+      "type": 0,
+      "value": " of "
+    },
+    {
+      "type": 1,
+      "value": "total"
+    }
+  ],
+  "web.admin.libraries.rootOverride.auto": [
+    {
+      "type": 0,
+      "value": "Auto"
+    }
+  ],
+  "web.admin.libraries.rootOverride.description": [
+    {
+      "type": 0,
+      "value": "Force the inferred identity for "
+    },
+    {
+      "type": 8,
+      "value": "code",
+      "children": [
+        {
+          "type": 1,
+          "value": "path"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "web.admin.libraries.rootOverride.imdbId": [
+    {
+      "type": 0,
+      "value": "IMDb ID"
+    }
+  ],
+  "web.admin.libraries.rootOverride.movie": [
+    {
+      "type": 0,
+      "value": "Movie"
+    }
+  ],
+  "web.admin.libraries.rootOverride.note": [
+    {
+      "type": 0,
+      "value": "Note"
+    }
+  ],
+  "web.admin.libraries.rootOverride.notePlaceholder": [
+    {
+      "type": 0,
+      "value": "Why this override exists"
+    }
+  ],
+  "web.admin.libraries.rootOverride.remove": [
+    {
+      "type": 0,
+      "value": "Remove Override"
+    }
+  ],
+  "web.admin.libraries.rootOverride.save": [
+    {
+      "type": 0,
+      "value": "Save Override"
+    }
+  ],
+  "web.admin.libraries.rootOverride.series": [
+    {
+      "type": 0,
+      "value": "Series"
+    }
+  ],
+  "web.admin.libraries.rootOverride.title": [
+    {
+      "type": 0,
+      "value": "Root Override"
+    }
+  ],
+  "web.admin.libraries.rootOverride.titleLabel": [
+    {
+      "type": 0,
+      "value": "Title"
+    }
+  ],
+  "web.admin.libraries.rootOverride.titlePlaceholder": [
+    {
+      "type": 0,
+      "value": "Forced title"
+    }
+  ],
+  "web.admin.libraries.rootOverride.tmdbId": [
+    {
+      "type": 0,
+      "value": "TMDB ID"
+    }
+  ],
+  "web.admin.libraries.rootOverride.tvdbId": [
+    {
+      "type": 0,
+      "value": "TVDB ID"
+    }
+  ],
+  "web.admin.libraries.rootOverride.type": [
+    {
+      "type": 0,
+      "value": "Type"
+    }
+  ],
+  "web.admin.libraries.rootOverride.year": [
+    {
+      "type": 0,
+      "value": "Year"
+    }
+  ],
+  "web.admin.libraries.scanQueue.libraryFallback": [
+    {
+      "type": 0,
+      "value": "Library #"
+    },
+    {
+      "type": 1,
+      "value": "id"
+    }
+  ],
+  "web.admin.libraries.scanQueue.more": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "+ "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " more"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "+ "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " more"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.scanQueue.moreQueued": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "+ "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " more queued"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "+ "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " more queued"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.scanQueue.showLess": [
+    {
+      "type": 0,
+      "value": "Show less"
+    }
+  ],
+  "web.admin.libraries.scanQueue.title": [
+    {
+      "type": 0,
+      "value": "Scan Queue"
+    }
+  ],
+  "web.admin.libraries.scanQueue.trigger": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " scan"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " scans"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.scanQueue.waiting": [
+    {
+      "type": 0,
+      "value": "Waiting for capacity"
+    }
+  ],
+  "web.admin.libraries.scans.queued": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " queued"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " queued"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.scans.running": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " running"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " running"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.skippedRoots.description": [
+    {
+      "type": 0,
+      "value": "Roots with no provider IDs in the folder name or, for movies, in a file name."
+    }
+  ],
+  "web.admin.libraries.skippedRoots.filesAffected": [
+    {
+      "type": 0,
+      "value": "Files affected"
+    }
+  ],
+  "web.admin.libraries.skippedRoots.filterPlaceholder": [
+    {
+      "type": 0,
+      "value": "Filter by path, library, or reason..."
+    }
+  ],
+  "web.admin.libraries.skippedRoots.loading": [
+    {
+      "type": 0,
+      "value": "Loading..."
+    }
+  ],
+  "web.admin.libraries.skippedRoots.rootPath": [
+    {
+      "type": 0,
+      "value": "Root path"
+    }
+  ],
+  "web.admin.libraries.skippedRoots.sampleFile": [
+    {
+      "type": 0,
+      "value": "Sample file"
+    }
+  ],
+  "web.admin.libraries.skippedRoots.title": [
+    {
+      "type": 0,
+      "value": "Troubleshooting"
+    }
+  ],
+  "web.admin.libraries.staleIds.description": [
+    {
+      "type": 0,
+      "value": "Provider IDs no longer resolve; metadata refresh will fail until re-matched. Most recently seen first."
+    }
+  ],
+  "web.admin.libraries.staleIds.filterPlaceholder": [
+    {
+      "type": 0,
+      "value": "Filter by title, provider, or ID..."
+    }
+  ],
+  "web.admin.libraries.staleIds.showing": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Showing "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " stale ID"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Showing "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " stale IDs"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.staleIds.tableLabel": [
+    {
+      "type": 0,
+      "value": "Stale external IDs"
+    }
+  ],
+  "web.admin.libraries.staleIds.title": [
+    {
+      "type": 0,
+      "value": "Stale External IDs"
+    }
+  ],
+  "web.admin.libraries.tabs.activeCount": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " active"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " active"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.tabs.activity": [
+    {
+      "type": 0,
+      "value": "Scan Activity"
+    }
+  ],
+  "web.admin.libraries.tabs.health": [
+    {
+      "type": 0,
+      "value": "Catalog Health"
+    }
+  ],
+  "web.admin.libraries.tabs.libraries": [
+    {
+      "type": 0,
+      "value": "Libraries"
+    }
+  ],
+  "web.admin.libraries.toast.cancelJobFailed": [
+    {
+      "type": 0,
+      "value": "Failed to cancel job"
+    }
+  ],
+  "web.admin.libraries.toast.cancellationRequested": [
+    {
+      "type": 0,
+      "value": "Cancellation requested"
+    }
+  ],
+  "web.admin.libraries.toast.cleanupConfirmFailed": [
+    {
+      "type": 0,
+      "value": "Failed to confirm cleanup"
+    }
+  ],
+  "web.admin.libraries.toast.cleanupConfirmed": [
+    {
+      "type": 0,
+      "value": "Deletion confirmed for the next empty-root scan"
+    }
+  ],
+  "web.admin.libraries.toast.deleteFailed": [
+    {
+      "type": 0,
+      "value": "Failed to delete"
+    }
+  ],
+  "web.admin.libraries.toast.deletionStarted": [
+    {
+      "type": 0,
+      "value": "Library deletion started"
+    }
+  ],
+  "web.admin.libraries.toast.exportLinkSaved": [
+    {
+      "type": 0,
+      "value": "Seven-day download link saved"
+    }
+  ],
+  "web.admin.libraries.toast.exportPublishFailed": [
+    {
+      "type": 0,
+      "value": "Failed to publish catalog export"
+    }
+  ],
+  "web.admin.libraries.toast.exportQueueFailed": [
+    {
+      "type": 0,
+      "value": "Failed to queue catalog export"
+    }
+  ],
+  "web.admin.libraries.toast.exportQueued": [
+    {
+      "type": 0,
+      "value": "Catalog export queued"
+    }
+  ],
+  "web.admin.libraries.toast.fullRefreshQueued": [
+    {
+      "type": 0,
+      "value": "Full metadata refresh queued"
+    }
+  ],
+  "web.admin.libraries.toast.ignoreFailed": [
+    {
+      "type": 0,
+      "value": "Failed to ignore item"
+    }
+  ],
+  "web.admin.libraries.toast.ignored": [
+    {
+      "type": 0,
+      "value": "Ignored "
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
+  "web.admin.libraries.toast.ignoredDescription": [
+    {
+      "type": 0,
+      "value": "Silo won't try to match it again. You can restore it from the Ignored view."
+    }
+  ],
+  "web.admin.libraries.toast.importFailed": [
+    {
+      "type": 0,
+      "value": "Failed to import catalog seed"
+    }
+  ],
+  "web.admin.libraries.toast.importQueued": [
+    {
+      "type": 0,
+      "value": "Catalog import queued"
+    }
+  ],
+  "web.admin.libraries.toast.imported": [
+    {
+      "type": 0,
+      "value": "Catalog imported: "
+    },
+    {
+      "type": 1,
+      "value": "items"
+    },
+    {
+      "type": 0,
+      "value": ", "
+    },
+    {
+      "type": 1,
+      "value": "files"
+    }
+  ],
+  "web.admin.libraries.toast.importedFiles": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " file"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " files"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.toast.importedItems": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " item"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " items"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.toast.libraryCreated": [
+    {
+      "type": 0,
+      "value": "Library created"
+    }
+  ],
+  "web.admin.libraries.toast.libraryUpdated": [
+    {
+      "type": 0,
+      "value": "Library updated"
+    }
+  ],
+  "web.admin.libraries.toast.matcherBacklogFailed": [
+    {
+      "type": 0,
+      "value": "Failed to rebuild metadata matcher backlog"
+    }
+  ],
+  "web.admin.libraries.toast.matcherBacklogQueued": [
+    {
+      "type": 0,
+      "value": "Metadata matcher backlog queued"
+    }
+  ],
+  "web.admin.libraries.toast.mountCheckFailed": [
+    {
+      "type": 0,
+      "value": "Mount check failed"
+    }
+  ],
+  "web.admin.libraries.toast.mountCheckPassed": [
+    {
+      "type": 0,
+      "value": "Mount check passed"
+    }
+  ],
+  "web.admin.libraries.toast.mountCheckUnreachable": [
+    {
+      "type": 0,
+      "value": "Mount check found unreachable roots"
+    }
+  ],
+  "web.admin.libraries.toast.posterRemoveFailed": [
+    {
+      "type": 0,
+      "value": "Failed to remove poster"
+    }
+  ],
+  "web.admin.libraries.toast.posterRemoved": [
+    {
+      "type": 0,
+      "value": "Library poster removed"
+    }
+  ],
+  "web.admin.libraries.toast.posterUpdated": [
+    {
+      "type": 0,
+      "value": "Library poster updated"
+    }
+  ],
+  "web.admin.libraries.toast.posterUploadFailed": [
+    {
+      "type": 0,
+      "value": "Failed to upload poster"
+    }
+  ],
+  "web.admin.libraries.toast.providerChainFailed": [
+    {
+      "type": 0,
+      "value": "Failed to update provider chain"
+    }
+  ],
+  "web.admin.libraries.toast.providerChainUpdated": [
+    {
+      "type": 0,
+      "value": "Provider chain updated"
+    }
+  ],
+  "web.admin.libraries.toast.refreshFailed": [
+    {
+      "type": 0,
+      "value": "Refresh failed"
+    }
+  ],
+  "web.admin.libraries.toast.refreshQueued": [
+    {
+      "type": 0,
+      "value": "Metadata refresh queued"
+    }
+  ],
+  "web.admin.libraries.toast.reorderFailed": [
+    {
+      "type": 0,
+      "value": "Failed to reorder libraries"
+    }
+  ],
+  "web.admin.libraries.toast.restoreFailed": [
+    {
+      "type": 0,
+      "value": "Failed to restore item"
+    }
+  ],
+  "web.admin.libraries.toast.restored": [
+    {
+      "type": 0,
+      "value": "Restored "
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
+  "web.admin.libraries.toast.restoredDescription": [
+    {
+      "type": 0,
+      "value": "It's back on the unmatched list, and Silo will try to match it again."
+    }
+  ],
+  "web.admin.libraries.toast.rootOverrideRemoveFailed": [
+    {
+      "type": 0,
+      "value": "Failed to remove root override"
+    }
+  ],
+  "web.admin.libraries.toast.rootOverrideRemoved": [
+    {
+      "type": 0,
+      "value": "Root override removed"
+    }
+  ],
+  "web.admin.libraries.toast.rootOverrideSaveFailed": [
+    {
+      "type": 0,
+      "value": "Failed to save root override"
+    }
+  ],
+  "web.admin.libraries.toast.rootOverrideSaved": [
+    {
+      "type": 0,
+      "value": "Root override saved"
+    }
+  ],
+  "web.admin.libraries.toast.saveFailed": [
+    {
+      "type": 0,
+      "value": "Failed to save"
+    }
+  ],
+  "web.admin.libraries.toast.scanAllStarted": [
+    {
+      "type": 0,
+      "value": "Full ingest scan started for all libraries"
+    }
+  ],
+  "web.admin.libraries.toast.scanFailed": [
+    {
+      "type": 0,
+      "value": "Scan failed"
+    }
+  ],
+  "web.admin.libraries.toast.undo": [
+    {
+      "type": 0,
+      "value": "Undo"
+    }
+  ],
+  "web.admin.libraries.toast.undoFailed": [
+    {
+      "type": 0,
+      "value": "Failed to undo"
+    }
+  ],
+  "web.admin.libraries.unmatched.description": [
+    {
+      "type": 0,
+      "value": "Items that could not be matched to any metadata provider."
+    }
+  ],
+  "web.admin.libraries.unmatched.emptyAwaiting": [
+    {
+      "type": 0,
+      "value": "No items are awaiting a match."
+    }
+  ],
+  "web.admin.libraries.unmatched.emptyAwaitingSearch": [
+    {
+      "type": 0,
+      "value": "No unmatched items match your search."
+    }
+  ],
+  "web.admin.libraries.unmatched.emptyIgnored": [
+    {
+      "type": 0,
+      "value": "No items are ignored."
+    }
+  ],
+  "web.admin.libraries.unmatched.emptyIgnoredSearch": [
+    {
+      "type": 0,
+      "value": "No ignored items match your search."
+    }
+  ],
+  "web.admin.libraries.unmatched.ignore": [
+    {
+      "type": 0,
+      "value": "Ignore"
+    }
+  ],
+  "web.admin.libraries.unmatched.ignoreLabel": [
+    {
+      "type": 0,
+      "value": "Ignore "
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
+  "web.admin.libraries.unmatched.ignoreTitle": [
+    {
+      "type": 0,
+      "value": "Mark this item as intentionally unmatched: Silo stops trying to match it and moves it to the Ignored view"
+    }
+  ],
+  "web.admin.libraries.unmatched.restore": [
+    {
+      "type": 0,
+      "value": "Restore"
+    }
+  ],
+  "web.admin.libraries.unmatched.restoreLabel": [
+    {
+      "type": 0,
+      "value": "Restore "
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
+  "web.admin.libraries.unmatched.restoreTitle": [
+    {
+      "type": 0,
+      "value": "Put this item back on the unmatched list so Silo tries to match it again"
+    }
+  ],
+  "web.admin.libraries.unmatched.searchAwaiting": [
+    {
+      "type": 0,
+      "value": "Search all unmatched items by title, library, or type..."
+    }
+  ],
+  "web.admin.libraries.unmatched.searchIgnored": [
+    {
+      "type": 0,
+      "value": "Search ignored items by title, library, or type..."
+    }
+  ],
+  "web.admin.libraries.unmatched.status.ambiguous": [
+    {
+      "type": 0,
+      "value": "Ambiguous"
+    }
+  ],
+  "web.admin.libraries.unmatched.status.pending": [
+    {
+      "type": 0,
+      "value": "Pending"
+    }
+  ],
+  "web.admin.libraries.unmatched.status.unmatched": [
+    {
+      "type": 0,
+      "value": "Unmatched"
+    }
+  ],
+  "web.admin.libraries.unmatched.title": [
+    {
+      "type": 0,
+      "value": "Unmatched Items"
+    }
+  ],
+  "web.admin.libraries.unmatched.viewAwaiting": [
+    {
+      "type": 0,
+      "value": "Awaiting a match"
+    }
+  ],
+  "web.admin.libraries.unmatched.viewIgnored": [
+    {
+      "type": 0,
+      "value": "Ignored"
+    }
+  ],
+  "web.admin.libraries.unmatched.viewLabel": [
+    {
+      "type": 0,
+      "value": "Unmatched item view"
+    }
+  ],
+  "web.admin.libraries.unmatched.year": [
+    {
+      "type": 0,
+      "value": "("
+    },
+    {
+      "type": 1,
+      "value": "year"
+    },
+    {
+      "type": 0,
+      "value": ")"
+    }
+  ],
+  "web.admin.libraries.warning.checkMount": [
+    {
+      "type": 0,
+      "value": "Check Mount"
+    }
+  ],
+  "web.admin.libraries.warning.checkMountTitle": [
+    {
+      "type": 0,
+      "value": "Check mount"
+    }
+  ],
+  "web.admin.libraries.warning.confirmCleanup": [
+    {
+      "type": 0,
+      "value": "Confirm Cleanup"
+    }
+  ],
+  "web.admin.libraries.warning.deadRoot": [
+    {
+      "type": 0,
+      "value": "One or more library roots are unreachable or mounted but returned no files. Their files are hidden, but nothing will be deleted until the root is back or cleanup is confirmed."
+    }
+  ],
+  "web.admin.libraries.warning.deadRootHint": [
+    {
+      "type": 0,
+      "value": "Run another scan after storage returns, or use Check Mount to verify connectivity."
+    }
+  ],
+  "web.admin.libraries.warning.emptyRoot": [
+    {
+      "type": 0,
+      "value": "Scan found 0 media files for this library. Cleanup was paused to avoid accidental deletion."
+    }
+  ],
+  "web.admin.libraries.warning.emptyRootHint": [
+    {
+      "type": 0,
+      "value": "Run another scan after storage returns, or confirm deletion before the next empty-root scan."
+    }
+  ],
+  "web.admin.libraries.warning.partialScanHint": [
+    {
+      "type": 0,
+      "value": "Some paths could not be read. Run another scan after storage is available."
+    }
+  ],
   "web.admin.logs.app.empty": [
     {
       "type": 0,
@@ -12159,6 +14881,12 @@
     {
       "type": 0,
       "value": "Issues"
+    }
+  ],
+  "web.admin.shell.nav.page.libraries.label": [
+    {
+      "type": 0,
+      "value": "Libraries"
     }
   ],
   "web.admin.shell.nav.page.logs.label": [

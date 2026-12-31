@@ -2399,6 +2399,700 @@
       }
     }
   ],
+  "web.admin.common.deviceConnections.bufferingAction.accepted": [
+    {
+      "type": 0,
+      "value": "auf Nachfrage gesenkt"
+    }
+  ],
+  "web.admin.common.deviceConnections.bufferingAction.cantLower": [
+    {
+      "type": 0,
+      "value": "senken nicht möglich"
+    }
+  ],
+  "web.admin.common.deviceConnections.bufferingAction.ignored": [
+    {
+      "type": 0,
+      "value": "Pufferung erkannt, Senken aus"
+    }
+  ],
+  "web.admin.common.deviceConnections.bufferingAction.kept": [
+    {
+      "type": 0,
+      "value": "Qualität auf Nachfrage beibehalten"
+    }
+  ],
+  "web.admin.common.deviceConnections.bufferingAction.lowered": [
+    {
+      "type": 0,
+      "value": "automatisch gesenkt"
+    }
+  ],
+  "web.admin.common.deviceConnections.bufferingAction.none": [
+    {
+      "type": 0,
+      "value": "keine Pufferaktion"
+    }
+  ],
+  "web.admin.common.deviceConnections.bufferingAction.restored": [
+    {
+      "type": 0,
+      "value": "Qualität wiederhergestellt"
+    }
+  ],
+  "web.admin.common.deviceConnections.bufferingAction.timedOut": [
+    {
+      "type": 0,
+      "value": "Hinweis nicht beantwortet"
+    }
+  ],
+  "web.admin.common.deviceConnections.bufferingSeconds": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Sekunde gepuffert"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Sekunden gepuffert"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.deviceConnections.clearLimit": [
+    {
+      "type": 0,
+      "value": "Limit entfernen"
+    }
+  ],
+  "web.admin.common.deviceConnections.direct": [
+    {
+      "type": 0,
+      "value": "Direkt"
+    }
+  ],
+  "web.admin.common.deviceConnections.latestPlayback": [
+    {
+      "type": 0,
+      "value": "Letzte Wiedergabe: "
+    },
+    {
+      "type": 1,
+      "value": "summary"
+    }
+  ],
+  "web.admin.common.deviceConnections.learnedLimit": [
+    {
+      "type": 0,
+      "value": "Nach Pufferung auf "
+    },
+    {
+      "type": 1,
+      "value": "rate"
+    },
+    {
+      "type": 0,
+      "value": " begrenzt · bis "
+    },
+    {
+      "type": 1,
+      "value": "until"
+    }
+  ],
+  "web.admin.common.deviceConnections.local": [
+    {
+      "type": 0,
+      "value": "Lokales Netzwerk"
+    }
+  ],
+  "web.admin.common.deviceConnections.playbackSample": [
+    {
+      "type": 0,
+      "value": "Schneller als "
+    },
+    {
+      "type": 1,
+      "value": "rate"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 1,
+      "value": "seen"
+    },
+    {
+      "type": 0,
+      "value": " während der Wiedergabe beobachtet"
+    }
+  ],
+  "web.admin.common.deviceConnections.probe": [
+    {
+      "type": 5,
+      "value": "lower_bound",
+      "options": {
+        "yes": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Schneller als "
+            },
+            {
+              "type": 1,
+              "value": "rate"
+            },
+            {
+              "type": 0,
+              "value": " über "
+            },
+            {
+              "type": 1,
+              "value": "transport"
+            },
+            {
+              "type": 0,
+              "value": " · "
+            },
+            {
+              "type": 1,
+              "value": "measured"
+            },
+            {
+              "type": 0,
+              "value": " gemessen"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "rate"
+            },
+            {
+              "type": 0,
+              "value": " über "
+            },
+            {
+              "type": 1,
+              "value": "transport"
+            },
+            {
+              "type": 0,
+              "value": " · "
+            },
+            {
+              "type": 1,
+              "value": "measured"
+            },
+            {
+              "type": 0,
+              "value": " gemessen"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "web.admin.common.deviceConnections.provider": [
+    {
+      "type": 0,
+      "value": "Netzwerkzugang: "
+    },
+    {
+      "type": 1,
+      "value": "provider"
+    }
+  ],
+  "web.admin.common.deviceConnections.remote": [
+    {
+      "type": 0,
+      "value": "Remoteverbindung"
+    }
+  ],
+  "web.admin.common.deviceConnections.stalls": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Unterbrechung"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Unterbrechungen"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.deviceConnections.title": [
+    {
+      "type": 0,
+      "value": "Verbindungen"
+    }
+  ],
+  "web.admin.common.deviceConnections.transport.cellular": [
+    {
+      "type": 0,
+      "value": "Mobilfunk"
+    }
+  ],
+  "web.admin.common.deviceConnections.transport.ethernet": [
+    {
+      "type": 0,
+      "value": "Ethernet"
+    }
+  ],
+  "web.admin.common.deviceConnections.transport.otherNetwork": [
+    {
+      "type": 0,
+      "value": "Anderes Netzwerk"
+    }
+  ],
+  "web.admin.common.deviceConnections.transport.wifi": [
+    {
+      "type": 0,
+      "value": "Wi-Fi"
+    }
+  ],
+  "web.admin.common.deviceOverrides.anomaly.extreme": [
+    {
+      "type": 0,
+      "value": "Weit vom Standardwert entfernt ("
+    },
+    {
+      "type": 1,
+      "value": "value"
+    },
+    {
+      "type": 0,
+      "value": " statt "
+    },
+    {
+      "type": 1,
+      "value": "default_value"
+    },
+    {
+      "type": 0,
+      "value": ") – vermutlich eine Notlösung, die nicht rückgängig gemacht wurde."
+    }
+  ],
+  "web.admin.common.deviceOverrides.anomaly.stale": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Das Gerät wurde seit "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Tag nicht gesehen – diese Überschreibung ist möglicherweise veraltet."
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Das Gerät wurde seit "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Tagen nicht gesehen – diese Überschreibung ist möglicherweise veraltet."
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.deviceOverrides.badge.conflict": [
+    {
+      "type": 0,
+      "value": "Konflikt"
+    }
+  ],
+  "web.admin.common.deviceOverrides.badge.default": [
+    {
+      "type": 0,
+      "value": "Standard"
+    }
+  ],
+  "web.admin.common.deviceOverrides.badge.extreme": [
+    {
+      "type": 0,
+      "value": "extrem"
+    }
+  ],
+  "web.admin.common.deviceOverrides.badge.profile": [
+    {
+      "type": 0,
+      "value": "Profil"
+    }
+  ],
+  "web.admin.common.deviceOverrides.badge.stale": [
+    {
+      "type": 0,
+      "value": "veraltet"
+    }
+  ],
+  "web.admin.common.deviceOverrides.changeToOverride": [
+    {
+      "type": 0,
+      "value": "ändern, um eine Überschreibung hinzuzufügen"
+    }
+  ],
+  "web.admin.common.deviceOverrides.conflict.dvFallbackWithoutHdr": [
+    {
+      "type": 0,
+      "value": "Konflikt mit deaktiviertem HDR – der Fallback gilt nur, wenn HDR eingeschaltet ist."
+    }
+  ],
+  "web.admin.common.deviceOverrides.conflict.hdrWithDvFallback": [
+    {
+      "type": 0,
+      "value": "Konflikt mit der Überschreibung für den Profil-7-HDR10-Fallback oben."
+    }
+  ],
+  "web.admin.common.deviceOverrides.conflict.skipCreditsWithoutAutoPlay": [
+    {
+      "type": 0,
+      "value": "Wird der Abspann übersprungen, während das automatische Abspielen der nächsten Folge deaktiviert ist, zeigt der Player einen leeren Bildschirm."
+    }
+  ],
+  "web.admin.common.deviceOverrides.edit.customize": [
+    {
+      "type": 0,
+      "value": "Anpassen"
+    }
+  ],
+  "web.admin.common.deviceOverrides.edit.json": [
+    {
+      "type": 0,
+      "value": "JSON bearbeiten"
+    }
+  ],
+  "web.admin.common.deviceOverrides.override.notSetTitle": [
+    {
+      "type": 0,
+      "value": "Auf diesem Gerät nicht überschrieben ("
+    },
+    {
+      "type": 1,
+      "value": "source"
+    },
+    {
+      "type": 0,
+      "value": ")"
+    }
+  ],
+  "web.admin.common.deviceOverrides.override.setLabel": [
+    {
+      "type": 0,
+      "value": "überschrieben"
+    }
+  ],
+  "web.admin.common.deviceOverrides.override.setTitle": [
+    {
+      "type": 0,
+      "value": "Auf diesem Gerät ist eine Überschreibung gesetzt"
+    }
+  ],
+  "web.admin.common.deviceOverrides.reset": [
+    {
+      "type": 0,
+      "value": "Zurücksetzen"
+    }
+  ],
+  "web.admin.common.deviceOverrides.source.appDefault": [
+    {
+      "type": 0,
+      "value": "App-Standard"
+    }
+  ],
+  "web.admin.common.deviceOverrides.source.orVaries": [
+    {
+      "type": 5,
+      "value": "scope",
+      "options": {
+        "app_family": {
+          "value": [
+            {
+              "type": 1,
+              "value": "source"
+            },
+            {
+              "type": 0,
+              "value": " oder eine App-Familien-Einstellung, sofern vorhanden"
+            }
+          ]
+        },
+        "device": {
+          "value": [
+            {
+              "type": 1,
+              "value": "source"
+            },
+            {
+              "type": 0,
+              "value": " oder eine Geräteeinstellung, sofern vorhanden"
+            }
+          ]
+        },
+        "library": {
+          "value": [
+            {
+              "type": 1,
+              "value": "source"
+            },
+            {
+              "type": 0,
+              "value": " oder eine Mediathek-Einstellung, sofern vorhanden"
+            }
+          ]
+        },
+        "series": {
+          "value": [
+            {
+              "type": 1,
+              "value": "source"
+            },
+            {
+              "type": 0,
+              "value": " oder eine Serien-Einstellung, sofern vorhanden"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "source"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "web.admin.common.deviceOverrides.source.profile": [
+    {
+      "type": 0,
+      "value": "aus dem Profil von "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    }
+  ],
+  "web.admin.common.deviceOverrides.summary.inherited": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " geerbt"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " geerbt"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.deviceOverrides.summary.overrides": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 8,
+              "value": "b",
+              "children": [
+                {
+                  "type": 1,
+                  "value": "count_text"
+                }
+              ]
+            },
+            {
+              "type": 0,
+              "value": " Überschreibung"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 8,
+              "value": "b",
+              "children": [
+                {
+                  "type": 1,
+                  "value": "count_text"
+                }
+              ]
+            },
+            {
+              "type": 0,
+              "value": " Überschreibungen"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.deviceOverrides.summary.resetAll": [
+    {
+      "type": 0,
+      "value": "Alle Überschreibungen zurücksetzen"
+    }
+  ],
+  "web.admin.common.deviceOverrides.summary.suspect": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " verdächtig"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " verdächtig"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.deviceOverrides.summary.suspectTitle": [
+    {
+      "type": 0,
+      "value": "Mindestens eine Überschreibung in diesem Profil wirkt verdächtig – siehe die markierten Zeilen unten."
+    }
+  ],
+  "web.admin.common.deviceOverrides.tabs.label": [
+    {
+      "type": 0,
+      "value": "Profile auf diesem Gerät"
+    }
+  ],
+  "web.admin.common.deviceOverrides.tabs.unnamed": [
+    {
+      "type": 0,
+      "value": "Unbenannt"
+    }
+  ],
+  "web.admin.common.deviceOverrides.value.default": [
+    {
+      "type": 0,
+      "value": "Standard "
+    },
+    {
+      "type": 1,
+      "value": "value"
+    }
+  ],
+  "web.admin.common.diagnosticsSection.countError": [
+    {
+      "type": 0,
+      "value": "Fehler beim Laden der Anzahl"
+    }
+  ],
   "web.admin.common.diagnosticsSection.countNotLoaded": [
     {
       "type": 0,
@@ -9527,6 +10221,2038 @@
       "value": "Vom Tracker nicht unterstützt"
     }
   ],
+  "web.admin.libraries.activeWork.cancelRefresh": [
+    {
+      "type": 0,
+      "value": "Metadaten-Aktualisierung abbrechen"
+    }
+  ],
+  "web.admin.libraries.activeWork.cancelScans": [
+    {
+      "type": 0,
+      "value": "Mediathek-Scans abbrechen"
+    }
+  ],
+  "web.admin.libraries.activeWork.metadata": [
+    {
+      "type": 0,
+      "value": "Metadaten"
+    }
+  ],
+  "web.admin.libraries.activeWork.refreshQueued": [
+    {
+      "type": 0,
+      "value": "Metadaten-Aktualisierung in der Warteschlange"
+    }
+  ],
+  "web.admin.libraries.activeWork.scan": [
+    {
+      "type": 0,
+      "value": "Scan"
+    }
+  ],
+  "web.admin.libraries.activeWork.showAll": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Alle "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " anzeigen"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Alle "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " anzeigen"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.activity.emptyDescription": [
+    {
+      "type": 0,
+      "value": "Scans und Metadaten-Aktualisierungen werden hier angezeigt, während sie laufen."
+    }
+  ],
+  "web.admin.libraries.activity.emptyTitle": [
+    {
+      "type": 0,
+      "value": "Keine aktiven Scans oder Aktualisierungen"
+    }
+  ],
+  "web.admin.libraries.activity.filterAll": [
+    {
+      "type": 0,
+      "value": "Alle ("
+    },
+    {
+      "type": 1,
+      "value": "count"
+    },
+    {
+      "type": 0,
+      "value": ")"
+    }
+  ],
+  "web.admin.libraries.activity.hideQueue": [
+    {
+      "type": 0,
+      "value": "Warteschlange ausblenden"
+    }
+  ],
+  "web.admin.libraries.activity.moreLibraries": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "+ "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " weitere Mediathek"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "+ "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " weitere Mediatheken"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.activity.refreshSectionTitle": [
+    {
+      "type": 0,
+      "value": "Metadaten-Aktualisierungen"
+    }
+  ],
+  "web.admin.libraries.activity.refreshingMetadata": [
+    {
+      "type": 0,
+      "value": "Metadaten werden aktualisiert"
+    }
+  ],
+  "web.admin.libraries.activity.viewQueue": [
+    {
+      "type": 0,
+      "value": "Warteschlange anzeigen"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.confidence.high": [
+    {
+      "type": 0,
+      "value": "Hoch"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.confidence.low": [
+    {
+      "type": 0,
+      "value": "Niedrig"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.confidence.medium": [
+    {
+      "type": 0,
+      "value": "Mittel"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.description": [
+    {
+      "type": 0,
+      "value": "Stammordner, die sichtbar bleiben, aber nicht in den unbeaufsichtigten Abgleich der Metadaten einfließen."
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.empty": [
+    {
+      "type": 0,
+      "value": "Keine mehrdeutigen Stammordner in dieser Mediathek."
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.evidence.ancestorPromotions": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Hochstufung eines übergeordneten Ordners"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Hochstufungen übergeordneter Ordner"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.evidence.folderIds": [
+    {
+      "type": 0,
+      "value": "Ordner-IDs"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.evidence.movieFiles": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " wie ein Film benannte Datei"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " wie ein Film benannte Dateien"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.evidence.noFolderIds": [
+    {
+      "type": 0,
+      "value": "keine Ordner-IDs"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.evidence.seasonFiles": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Datei in Staffelstruktur"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Dateien in Staffelstruktur"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.evidence.wrapperCollapses": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " zusammengefasster Hüllordner"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " zusammengefasste Hüllordner"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.filterPlaceholder": [
+    {
+      "type": 0,
+      "value": "Nach Pfad, Titel oder Beispieldatei filtern…"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.loadFailed": [
+    {
+      "type": 0,
+      "value": "Mehrdeutige Stammordner dieser Mediathek konnten nicht geladen werden."
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.loading": [
+    {
+      "type": 0,
+      "value": "Mehrdeutige Stammordner dieser Mediathek werden geladen."
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.noMatches": [
+    {
+      "type": 0,
+      "value": "Keine mehrdeutigen Stammordner entsprechen deinem Filter."
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.override": [
+    {
+      "type": 0,
+      "value": "Überschreiben"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.resolve": [
+    {
+      "type": 0,
+      "value": "Auflösen"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.resolveTitle": [
+    {
+      "type": 0,
+      "value": "Öffne das zugeordnete Element und trenne falsch zusammengeführte Dateien mit der Aktion „Versionen trennen“"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.selectLibrary": [
+    {
+      "type": 0,
+      "value": "Mediathek auswählen"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.showing": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "shown"
+            },
+            {
+              "type": 0,
+              "value": " von "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " mehrdeutigen Stammordner angezeigt"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "shown"
+            },
+            {
+              "type": 0,
+              "value": " von "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " mehrdeutigen Stammordnern angezeigt"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.title": [
+    {
+      "type": 0,
+      "value": "Mehrdeutige Stammordner"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.unknownType": [
+    {
+      "type": 0,
+      "value": "unbekannt"
+    }
+  ],
+  "web.admin.libraries.column.actions": [
+    {
+      "type": 0,
+      "value": "Aktionen"
+    }
+  ],
+  "web.admin.libraries.column.confidence": [
+    {
+      "type": 0,
+      "value": "Konfidenz"
+    }
+  ],
+  "web.admin.libraries.column.files": [
+    {
+      "type": 0,
+      "value": "Dateien"
+    }
+  ],
+  "web.admin.libraries.column.firstSeen": [
+    {
+      "type": 0,
+      "value": "Zuerst gesehen"
+    }
+  ],
+  "web.admin.libraries.column.item": [
+    {
+      "type": 0,
+      "value": "Element"
+    }
+  ],
+  "web.admin.libraries.column.lastScanned": [
+    {
+      "type": 0,
+      "value": "Zuletzt gescannt"
+    }
+  ],
+  "web.admin.libraries.column.lastSeen": [
+    {
+      "type": 0,
+      "value": "Zuletzt gesehen"
+    }
+  ],
+  "web.admin.libraries.column.library": [
+    {
+      "type": 0,
+      "value": "Mediathek"
+    }
+  ],
+  "web.admin.libraries.column.name": [
+    {
+      "type": 0,
+      "value": "Name"
+    }
+  ],
+  "web.admin.libraries.column.paths": [
+    {
+      "type": 0,
+      "value": "Pfade"
+    }
+  ],
+  "web.admin.libraries.column.provider": [
+    {
+      "type": 0,
+      "value": "Anbieter"
+    }
+  ],
+  "web.admin.libraries.column.providerId": [
+    {
+      "type": 0,
+      "value": "Anbieter-ID"
+    }
+  ],
+  "web.admin.libraries.column.reason": [
+    {
+      "type": 0,
+      "value": "Grund"
+    }
+  ],
+  "web.admin.libraries.column.root": [
+    {
+      "type": 0,
+      "value": "Stammordner"
+    }
+  ],
+  "web.admin.libraries.column.status": [
+    {
+      "type": 0,
+      "value": "Status"
+    }
+  ],
+  "web.admin.libraries.column.title": [
+    {
+      "type": 0,
+      "value": "Titel"
+    }
+  ],
+  "web.admin.libraries.column.type": [
+    {
+      "type": 0,
+      "value": "Typ"
+    }
+  ],
+  "web.admin.libraries.column.year": [
+    {
+      "type": 0,
+      "value": "Jahr"
+    }
+  ],
+  "web.admin.libraries.deleteDialog.confirm": [
+    {
+      "type": 0,
+      "value": "Löschen"
+    }
+  ],
+  "web.admin.libraries.deleteDialog.description": [
+    {
+      "type": 0,
+      "value": "Mediathek „"
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "“ löschen? Diese Aktion kann nicht rückgängig gemacht werden."
+    }
+  ],
+  "web.admin.libraries.deleteDialog.title": [
+    {
+      "type": 0,
+      "value": "Mediathek löschen"
+    }
+  ],
+  "web.admin.libraries.emptyRootDialog.confirm": [
+    {
+      "type": 0,
+      "value": "Bestätigen"
+    }
+  ],
+  "web.admin.libraries.emptyRootDialog.description": [
+    {
+      "type": 0,
+      "value": "Beim nächsten Scan von „"
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "“ Elemente aus Stammordnern entfernen, die erreichbar, aber noch leer sind? Nicht erreichbare Stammordner bleiben geschützt."
+    }
+  ],
+  "web.admin.libraries.emptyRootDialog.title": [
+    {
+      "type": 0,
+      "value": "Bereinigung leerer Stammordner bestätigen"
+    }
+  ],
+  "web.admin.libraries.health.inspect": [
+    {
+      "type": 0,
+      "value": "Prüfen"
+    }
+  ],
+  "web.admin.libraries.health.matcherEmpty": [
+    {
+      "type": 0,
+      "value": "In der Warteschlange des Metadaten-Abgleichs warten keine Einträge."
+    }
+  ],
+  "web.admin.libraries.health.skippedEmpty": [
+    {
+      "type": 0,
+      "value": "Keine übersprungenen Stammordner erfasst."
+    }
+  ],
+  "web.admin.libraries.health.staleEmpty": [
+    {
+      "type": 0,
+      "value": "Keine veralteten externen IDs erfasst."
+    }
+  ],
+  "web.admin.libraries.list.confirmCleanupTitle": [
+    {
+      "type": 0,
+      "value": "Bereinigung fehlender oder leerer Stammordner bestätigen"
+    }
+  ],
+  "web.admin.libraries.list.delete": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " löschen"
+    }
+  ],
+  "web.admin.libraries.list.disabled": [
+    {
+      "type": 0,
+      "value": "Deaktiviert"
+    }
+  ],
+  "web.admin.libraries.list.dragToReorder": [
+    {
+      "type": 0,
+      "value": "Zum Neuordnen ziehen"
+    }
+  ],
+  "web.admin.libraries.list.edit": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " bearbeiten"
+    }
+  ],
+  "web.admin.libraries.list.editAction": [
+    {
+      "type": 0,
+      "value": "Bearbeiten"
+    }
+  ],
+  "web.admin.libraries.list.empty": [
+    {
+      "type": 0,
+      "value": "Noch keine Mediatheken eingerichtet."
+    }
+  ],
+  "web.admin.libraries.list.emptyRootGuarded": [
+    {
+      "type": 0,
+      "value": "Leerer Stammordner geschützt"
+    }
+  ],
+  "web.admin.libraries.list.enabled": [
+    {
+      "type": 0,
+      "value": "Aktiviert"
+    }
+  ],
+  "web.admin.libraries.list.folderCount": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " Ordner"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " Ordner"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.list.hidePaths": [
+    {
+      "type": 0,
+      "value": "Pfade ausblenden"
+    }
+  ],
+  "web.admin.libraries.list.idle": [
+    {
+      "type": 0,
+      "value": "Inaktiv"
+    }
+  ],
+  "web.admin.libraries.list.moreActions": [
+    {
+      "type": 0,
+      "value": "Weitere Aktionen für "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    }
+  ],
+  "web.admin.libraries.list.moveDown": [
+    {
+      "type": 0,
+      "value": "Nach unten verschieben"
+    }
+  ],
+  "web.admin.libraries.list.moveUp": [
+    {
+      "type": 0,
+      "value": "Nach oben verschieben"
+    }
+  ],
+  "web.admin.libraries.list.neverScanned": [
+    {
+      "type": 0,
+      "value": "Nie"
+    }
+  ],
+  "web.admin.libraries.list.partialScan": [
+    {
+      "type": 0,
+      "value": "Teilweiser Scan"
+    }
+  ],
+  "web.admin.libraries.list.refreshMetadataDescription": [
+    {
+      "type": 0,
+      "value": "Fehlende Metadaten ergänzen oder alle ersetzen"
+    }
+  ],
+  "web.admin.libraries.list.rescanMetadata": [
+    {
+      "type": 0,
+      "value": "Metadaten neu scannen"
+    }
+  ],
+  "web.admin.libraries.list.rootUnreachable": [
+    {
+      "type": 0,
+      "value": "Stammordner nicht erreichbar"
+    }
+  ],
+  "web.admin.libraries.list.scanAction": [
+    {
+      "type": 0,
+      "value": "Scannen"
+    }
+  ],
+  "web.admin.libraries.list.scanLibrary": [
+    {
+      "type": 0,
+      "value": "Mediathek scannen"
+    }
+  ],
+  "web.admin.libraries.list.showPaths": [
+    {
+      "type": 0,
+      "value": "Pfade anzeigen"
+    }
+  ],
+  "web.admin.libraries.list.stopAction": [
+    {
+      "type": 0,
+      "value": "Stoppen"
+    }
+  ],
+  "web.admin.libraries.list.stopRefresh": [
+    {
+      "type": 0,
+      "value": "Metadaten-Aktualisierung stoppen"
+    }
+  ],
+  "web.admin.libraries.list.stopScans": [
+    {
+      "type": 0,
+      "value": "Mediathek-Scans stoppen"
+    }
+  ],
+  "web.admin.libraries.list.verifyMounts": [
+    {
+      "type": 0,
+      "value": "Einhängepunkte prüfen"
+    }
+  ],
+  "web.admin.libraries.list.verifyMountsDescription": [
+    {
+      "type": 0,
+      "value": "Prüfen, ob alle Ordner der Mediathek erreichbar sind"
+    }
+  ],
+  "web.admin.libraries.list.viewScansFor": [
+    {
+      "type": 0,
+      "value": "Aktive Scans für "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " anzeigen"
+    }
+  ],
+  "web.admin.libraries.list.warningAt": [
+    {
+      "type": 0,
+      "value": "Warnung: "
+    },
+    {
+      "type": 1,
+      "value": "time"
+    }
+  ],
+  "web.admin.libraries.loadMore": [
+    {
+      "type": 0,
+      "value": "Mehr laden"
+    }
+  ],
+  "web.admin.libraries.loadingMore": [
+    {
+      "type": 0,
+      "value": "Wird geladen…"
+    }
+  ],
+  "web.admin.libraries.match": [
+    {
+      "type": 0,
+      "value": "Zuordnen"
+    }
+  ],
+  "web.admin.libraries.mountCheck.failure": [
+    {
+      "type": 1,
+      "value": "summary"
+    },
+    {
+      "type": 0,
+      "value": ": "
+    },
+    {
+      "type": 1,
+      "value": "path"
+    }
+  ],
+  "web.admin.libraries.mountCheck.failureWithError": [
+    {
+      "type": 1,
+      "value": "summary"
+    },
+    {
+      "type": 0,
+      "value": ": "
+    },
+    {
+      "type": 1,
+      "value": "path"
+    },
+    {
+      "type": 0,
+      "value": " ("
+    },
+    {
+      "type": 1,
+      "value": "error"
+    },
+    {
+      "type": 0,
+      "value": ")"
+    }
+  ],
+  "web.admin.libraries.page.addLibrary": [
+    {
+      "type": 0,
+      "value": "Mediathek hinzufügen"
+    }
+  ],
+  "web.admin.libraries.page.catalogMaintenance": [
+    {
+      "type": 0,
+      "value": "Katalogwartung"
+    }
+  ],
+  "web.admin.libraries.page.loadOlderRefreshJobs": [
+    {
+      "type": 0,
+      "value": "Ältere Aktualisierungsaufträge laden"
+    }
+  ],
+  "web.admin.libraries.page.loading": [
+    {
+      "type": 0,
+      "value": "Mediatheken werden geladen…"
+    }
+  ],
+  "web.admin.libraries.page.scanAll": [
+    {
+      "type": 0,
+      "value": "Alle Mediatheken scannen"
+    }
+  ],
+  "web.admin.libraries.page.subtitle": [
+    {
+      "type": 0,
+      "value": "Verwalte Medienordner, überwache Scans und löse Zuordnungsprobleme."
+    }
+  ],
+  "web.admin.libraries.page.title": [
+    {
+      "type": 0,
+      "value": "Mediatheken"
+    }
+  ],
+  "web.admin.libraries.pagination.first": [
+    {
+      "type": 0,
+      "value": "Erste Seite"
+    }
+  ],
+  "web.admin.libraries.pagination.last": [
+    {
+      "type": 0,
+      "value": "Letzte Seite"
+    }
+  ],
+  "web.admin.libraries.pagination.next": [
+    {
+      "type": 0,
+      "value": "Nächste Seite"
+    }
+  ],
+  "web.admin.libraries.pagination.previous": [
+    {
+      "type": 0,
+      "value": "Vorherige Seite"
+    }
+  ],
+  "web.admin.libraries.pagination.range": [
+    {
+      "type": 1,
+      "value": "start"
+    },
+    {
+      "type": 0,
+      "value": "–"
+    },
+    {
+      "type": 1,
+      "value": "end"
+    },
+    {
+      "type": 0,
+      "value": " von "
+    },
+    {
+      "type": 1,
+      "value": "total"
+    }
+  ],
+  "web.admin.libraries.rootOverride.auto": [
+    {
+      "type": 0,
+      "value": "Automatisch"
+    }
+  ],
+  "web.admin.libraries.rootOverride.description": [
+    {
+      "type": 0,
+      "value": "Erzwinge die erkannte Identität für "
+    },
+    {
+      "type": 8,
+      "value": "code",
+      "children": [
+        {
+          "type": 1,
+          "value": "path"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "web.admin.libraries.rootOverride.imdbId": [
+    {
+      "type": 0,
+      "value": "IMDb-ID"
+    }
+  ],
+  "web.admin.libraries.rootOverride.movie": [
+    {
+      "type": 0,
+      "value": "Film"
+    }
+  ],
+  "web.admin.libraries.rootOverride.note": [
+    {
+      "type": 0,
+      "value": "Notiz"
+    }
+  ],
+  "web.admin.libraries.rootOverride.notePlaceholder": [
+    {
+      "type": 0,
+      "value": "Grund für diese Überschreibung"
+    }
+  ],
+  "web.admin.libraries.rootOverride.remove": [
+    {
+      "type": 0,
+      "value": "Überschreibung entfernen"
+    }
+  ],
+  "web.admin.libraries.rootOverride.save": [
+    {
+      "type": 0,
+      "value": "Überschreibung speichern"
+    }
+  ],
+  "web.admin.libraries.rootOverride.series": [
+    {
+      "type": 0,
+      "value": "Serie"
+    }
+  ],
+  "web.admin.libraries.rootOverride.title": [
+    {
+      "type": 0,
+      "value": "Stammordner-Überschreibung"
+    }
+  ],
+  "web.admin.libraries.rootOverride.titleLabel": [
+    {
+      "type": 0,
+      "value": "Titel"
+    }
+  ],
+  "web.admin.libraries.rootOverride.titlePlaceholder": [
+    {
+      "type": 0,
+      "value": "Erzwungener Titel"
+    }
+  ],
+  "web.admin.libraries.rootOverride.tmdbId": [
+    {
+      "type": 0,
+      "value": "TMDB-ID"
+    }
+  ],
+  "web.admin.libraries.rootOverride.tvdbId": [
+    {
+      "type": 0,
+      "value": "TVDB-ID"
+    }
+  ],
+  "web.admin.libraries.rootOverride.type": [
+    {
+      "type": 0,
+      "value": "Typ"
+    }
+  ],
+  "web.admin.libraries.rootOverride.year": [
+    {
+      "type": 0,
+      "value": "Jahr"
+    }
+  ],
+  "web.admin.libraries.scanQueue.libraryFallback": [
+    {
+      "type": 0,
+      "value": "Mediathek #"
+    },
+    {
+      "type": 1,
+      "value": "id"
+    }
+  ],
+  "web.admin.libraries.scanQueue.more": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "+ "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " weiterer"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "+ "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " weitere"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.scanQueue.moreQueued": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "+ "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " weiterer in Warteschlange"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "+ "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " weitere in Warteschlange"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.scanQueue.showLess": [
+    {
+      "type": 0,
+      "value": "Weniger anzeigen"
+    }
+  ],
+  "web.admin.libraries.scanQueue.title": [
+    {
+      "type": 0,
+      "value": "Scan-Warteschlange"
+    }
+  ],
+  "web.admin.libraries.scanQueue.trigger": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Scan"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Scans"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.scanQueue.waiting": [
+    {
+      "type": 0,
+      "value": "Wartet auf freie Kapazität"
+    }
+  ],
+  "web.admin.libraries.scans.queued": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " in Warteschlange"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " in Warteschlange"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.scans.running": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " läuft"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " laufen"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.skippedRoots.description": [
+    {
+      "type": 0,
+      "value": "Stammordner ohne Anbieter-IDs im Ordnernamen oder, bei Filmen, in einem Dateinamen."
+    }
+  ],
+  "web.admin.libraries.skippedRoots.filesAffected": [
+    {
+      "type": 0,
+      "value": "Betroffene Dateien"
+    }
+  ],
+  "web.admin.libraries.skippedRoots.filterPlaceholder": [
+    {
+      "type": 0,
+      "value": "Nach Pfad, Mediathek oder Grund filtern…"
+    }
+  ],
+  "web.admin.libraries.skippedRoots.loading": [
+    {
+      "type": 0,
+      "value": "Wird geladen…"
+    }
+  ],
+  "web.admin.libraries.skippedRoots.rootPath": [
+    {
+      "type": 0,
+      "value": "Stammpfad"
+    }
+  ],
+  "web.admin.libraries.skippedRoots.sampleFile": [
+    {
+      "type": 0,
+      "value": "Beispieldatei"
+    }
+  ],
+  "web.admin.libraries.skippedRoots.title": [
+    {
+      "type": 0,
+      "value": "Fehlerbehebung"
+    }
+  ],
+  "web.admin.libraries.staleIds.description": [
+    {
+      "type": 0,
+      "value": "Anbieter-IDs werden nicht mehr aufgelöst; die Aktualisierung der Metadaten schlägt fehl, bis sie neu zugeordnet sind. Zuletzt gesehene zuerst."
+    }
+  ],
+  "web.admin.libraries.staleIds.filterPlaceholder": [
+    {
+      "type": 0,
+      "value": "Nach Titel, Anbieter oder ID filtern…"
+    }
+  ],
+  "web.admin.libraries.staleIds.showing": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " veraltete ID angezeigt"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " veraltete IDs angezeigt"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.staleIds.tableLabel": [
+    {
+      "type": 0,
+      "value": "Veraltete externe IDs"
+    }
+  ],
+  "web.admin.libraries.staleIds.title": [
+    {
+      "type": 0,
+      "value": "Veraltete externe IDs"
+    }
+  ],
+  "web.admin.libraries.tabs.activeCount": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " aktiv"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " aktiv"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.tabs.activity": [
+    {
+      "type": 0,
+      "value": "Scan-Aktivität"
+    }
+  ],
+  "web.admin.libraries.tabs.health": [
+    {
+      "type": 0,
+      "value": "Katalogzustand"
+    }
+  ],
+  "web.admin.libraries.tabs.libraries": [
+    {
+      "type": 0,
+      "value": "Mediatheken"
+    }
+  ],
+  "web.admin.libraries.toast.cancelJobFailed": [
+    {
+      "type": 0,
+      "value": "Auftrag konnte nicht abgebrochen werden"
+    }
+  ],
+  "web.admin.libraries.toast.cancellationRequested": [
+    {
+      "type": 0,
+      "value": "Abbruch angefordert"
+    }
+  ],
+  "web.admin.libraries.toast.cleanupConfirmFailed": [
+    {
+      "type": 0,
+      "value": "Bereinigung konnte nicht bestätigt werden"
+    }
+  ],
+  "web.admin.libraries.toast.cleanupConfirmed": [
+    {
+      "type": 0,
+      "value": "Löschen für den nächsten Scan leerer Stammordner bestätigt"
+    }
+  ],
+  "web.admin.libraries.toast.deleteFailed": [
+    {
+      "type": 0,
+      "value": "Fehler beim Löschen"
+    }
+  ],
+  "web.admin.libraries.toast.deletionStarted": [
+    {
+      "type": 0,
+      "value": "Löschen der Mediathek gestartet"
+    }
+  ],
+  "web.admin.libraries.toast.exportLinkSaved": [
+    {
+      "type": 0,
+      "value": "Download-Link für sieben Tage gespeichert"
+    }
+  ],
+  "web.admin.libraries.toast.exportPublishFailed": [
+    {
+      "type": 0,
+      "value": "Katalogexport konnte nicht veröffentlicht werden"
+    }
+  ],
+  "web.admin.libraries.toast.exportQueueFailed": [
+    {
+      "type": 0,
+      "value": "Katalogexport konnte nicht in die Warteschlange gestellt werden"
+    }
+  ],
+  "web.admin.libraries.toast.exportQueued": [
+    {
+      "type": 0,
+      "value": "Katalogexport in Warteschlange gestellt"
+    }
+  ],
+  "web.admin.libraries.toast.fullRefreshQueued": [
+    {
+      "type": 0,
+      "value": "Vollständige Metadaten-Aktualisierung in Warteschlange gestellt"
+    }
+  ],
+  "web.admin.libraries.toast.ignoreFailed": [
+    {
+      "type": 0,
+      "value": "Eintrag konnte nicht ignoriert werden"
+    }
+  ],
+  "web.admin.libraries.toast.ignored": [
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": " ignoriert"
+    }
+  ],
+  "web.admin.libraries.toast.ignoredDescription": [
+    {
+      "type": 0,
+      "value": "Silo versucht nicht mehr, den Eintrag zuzuordnen. Du kannst ihn in der Ansicht „Ignoriert“ wiederherstellen."
+    }
+  ],
+  "web.admin.libraries.toast.importFailed": [
+    {
+      "type": 0,
+      "value": "Katalog-Seed konnte nicht importiert werden"
+    }
+  ],
+  "web.admin.libraries.toast.importQueued": [
+    {
+      "type": 0,
+      "value": "Katalogimport in Warteschlange gestellt"
+    }
+  ],
+  "web.admin.libraries.toast.imported": [
+    {
+      "type": 0,
+      "value": "Katalog importiert: "
+    },
+    {
+      "type": 1,
+      "value": "items"
+    },
+    {
+      "type": 0,
+      "value": ", "
+    },
+    {
+      "type": 1,
+      "value": "files"
+    }
+  ],
+  "web.admin.libraries.toast.importedFiles": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Datei"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Dateien"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.toast.importedItems": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Eintrag"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Einträge"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.toast.libraryCreated": [
+    {
+      "type": 0,
+      "value": "Mediathek erstellt"
+    }
+  ],
+  "web.admin.libraries.toast.libraryUpdated": [
+    {
+      "type": 0,
+      "value": "Mediathek aktualisiert"
+    }
+  ],
+  "web.admin.libraries.toast.matcherBacklogFailed": [
+    {
+      "type": 0,
+      "value": "Rückstand des Metadaten-Abgleichs konnte nicht neu aufgebaut werden"
+    }
+  ],
+  "web.admin.libraries.toast.matcherBacklogQueued": [
+    {
+      "type": 0,
+      "value": "Rückstand des Metadaten-Abgleichs in Warteschlange gestellt"
+    }
+  ],
+  "web.admin.libraries.toast.mountCheckFailed": [
+    {
+      "type": 0,
+      "value": "Mount-Prüfung fehlgeschlagen"
+    }
+  ],
+  "web.admin.libraries.toast.mountCheckPassed": [
+    {
+      "type": 0,
+      "value": "Mount-Prüfung bestanden"
+    }
+  ],
+  "web.admin.libraries.toast.mountCheckUnreachable": [
+    {
+      "type": 0,
+      "value": "Mount-Prüfung hat nicht erreichbare Stammordner gefunden"
+    }
+  ],
+  "web.admin.libraries.toast.posterRemoveFailed": [
+    {
+      "type": 0,
+      "value": "Poster konnte nicht entfernt werden"
+    }
+  ],
+  "web.admin.libraries.toast.posterRemoved": [
+    {
+      "type": 0,
+      "value": "Mediathek-Poster entfernt"
+    }
+  ],
+  "web.admin.libraries.toast.posterUpdated": [
+    {
+      "type": 0,
+      "value": "Mediathek-Poster aktualisiert"
+    }
+  ],
+  "web.admin.libraries.toast.posterUploadFailed": [
+    {
+      "type": 0,
+      "value": "Poster konnte nicht hochgeladen werden"
+    }
+  ],
+  "web.admin.libraries.toast.providerChainFailed": [
+    {
+      "type": 0,
+      "value": "Anbieterkette konnte nicht aktualisiert werden"
+    }
+  ],
+  "web.admin.libraries.toast.providerChainUpdated": [
+    {
+      "type": 0,
+      "value": "Anbieterkette aktualisiert"
+    }
+  ],
+  "web.admin.libraries.toast.refreshFailed": [
+    {
+      "type": 0,
+      "value": "Aktualisierung fehlgeschlagen"
+    }
+  ],
+  "web.admin.libraries.toast.refreshQueued": [
+    {
+      "type": 0,
+      "value": "Metadaten-Aktualisierung in Warteschlange gestellt"
+    }
+  ],
+  "web.admin.libraries.toast.reorderFailed": [
+    {
+      "type": 0,
+      "value": "Mediatheken konnten nicht neu angeordnet werden"
+    }
+  ],
+  "web.admin.libraries.toast.restoreFailed": [
+    {
+      "type": 0,
+      "value": "Eintrag konnte nicht wiederhergestellt werden"
+    }
+  ],
+  "web.admin.libraries.toast.restored": [
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": " wiederhergestellt"
+    }
+  ],
+  "web.admin.libraries.toast.restoredDescription": [
+    {
+      "type": 0,
+      "value": "Der Eintrag ist wieder in der Liste nicht zugeordneter Einträge, und Silo versucht erneut, ihn zuzuordnen."
+    }
+  ],
+  "web.admin.libraries.toast.rootOverrideRemoveFailed": [
+    {
+      "type": 0,
+      "value": "Stammordner-Überschreibung konnte nicht entfernt werden"
+    }
+  ],
+  "web.admin.libraries.toast.rootOverrideRemoved": [
+    {
+      "type": 0,
+      "value": "Stammordner-Überschreibung entfernt"
+    }
+  ],
+  "web.admin.libraries.toast.rootOverrideSaveFailed": [
+    {
+      "type": 0,
+      "value": "Stammordner-Überschreibung konnte nicht gespeichert werden"
+    }
+  ],
+  "web.admin.libraries.toast.rootOverrideSaved": [
+    {
+      "type": 0,
+      "value": "Stammordner-Überschreibung gespeichert"
+    }
+  ],
+  "web.admin.libraries.toast.saveFailed": [
+    {
+      "type": 0,
+      "value": "Fehler beim Speichern"
+    }
+  ],
+  "web.admin.libraries.toast.scanAllStarted": [
+    {
+      "type": 0,
+      "value": "Vollständiger Import-Scan für alle Mediatheken gestartet"
+    }
+  ],
+  "web.admin.libraries.toast.scanFailed": [
+    {
+      "type": 0,
+      "value": "Scan fehlgeschlagen"
+    }
+  ],
+  "web.admin.libraries.toast.undo": [
+    {
+      "type": 0,
+      "value": "Rückgängig machen"
+    }
+  ],
+  "web.admin.libraries.toast.undoFailed": [
+    {
+      "type": 0,
+      "value": "Konnte nicht rückgängig gemacht werden"
+    }
+  ],
+  "web.admin.libraries.unmatched.description": [
+    {
+      "type": 0,
+      "value": "Einträge, die keinem Metadaten-Anbieter zugeordnet werden konnten."
+    }
+  ],
+  "web.admin.libraries.unmatched.emptyAwaiting": [
+    {
+      "type": 0,
+      "value": "Keine Einträge warten auf eine Zuordnung."
+    }
+  ],
+  "web.admin.libraries.unmatched.emptyAwaitingSearch": [
+    {
+      "type": 0,
+      "value": "Keine nicht zugeordneten Einträge entsprechen deiner Suche."
+    }
+  ],
+  "web.admin.libraries.unmatched.emptyIgnored": [
+    {
+      "type": 0,
+      "value": "Keine Einträge ignoriert."
+    }
+  ],
+  "web.admin.libraries.unmatched.emptyIgnoredSearch": [
+    {
+      "type": 0,
+      "value": "Keine ignorierten Einträge entsprechen deiner Suche."
+    }
+  ],
+  "web.admin.libraries.unmatched.ignore": [
+    {
+      "type": 0,
+      "value": "Ignorieren"
+    }
+  ],
+  "web.admin.libraries.unmatched.ignoreLabel": [
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": " ignorieren"
+    }
+  ],
+  "web.admin.libraries.unmatched.ignoreTitle": [
+    {
+      "type": 0,
+      "value": "Diesen Eintrag als absichtlich nicht zugeordnet markieren: Silo versucht nicht mehr, ihn zuzuordnen, und verschiebt ihn in die Ansicht „Ignoriert“"
+    }
+  ],
+  "web.admin.libraries.unmatched.restore": [
+    {
+      "type": 0,
+      "value": "Wiederherstellen"
+    }
+  ],
+  "web.admin.libraries.unmatched.restoreLabel": [
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": " wiederherstellen"
+    }
+  ],
+  "web.admin.libraries.unmatched.restoreTitle": [
+    {
+      "type": 0,
+      "value": "Diesen Eintrag zurück in die Liste nicht zugeordneter Einträge verschieben, damit Silo erneut versucht, ihn zuzuordnen"
+    }
+  ],
+  "web.admin.libraries.unmatched.searchAwaiting": [
+    {
+      "type": 0,
+      "value": "Alle nicht zugeordneten Einträge nach Titel, Mediathek oder Typ durchsuchen…"
+    }
+  ],
+  "web.admin.libraries.unmatched.searchIgnored": [
+    {
+      "type": 0,
+      "value": "Ignorierte Einträge nach Titel, Mediathek oder Typ durchsuchen…"
+    }
+  ],
+  "web.admin.libraries.unmatched.status.ambiguous": [
+    {
+      "type": 0,
+      "value": "Mehrdeutig"
+    }
+  ],
+  "web.admin.libraries.unmatched.status.pending": [
+    {
+      "type": 0,
+      "value": "Ausstehend"
+    }
+  ],
+  "web.admin.libraries.unmatched.status.unmatched": [
+    {
+      "type": 0,
+      "value": "Nicht zugeordnet"
+    }
+  ],
+  "web.admin.libraries.unmatched.title": [
+    {
+      "type": 0,
+      "value": "Nicht zugeordnete Einträge"
+    }
+  ],
+  "web.admin.libraries.unmatched.viewAwaiting": [
+    {
+      "type": 0,
+      "value": "Warten auf Zuordnung"
+    }
+  ],
+  "web.admin.libraries.unmatched.viewIgnored": [
+    {
+      "type": 0,
+      "value": "Ignoriert"
+    }
+  ],
+  "web.admin.libraries.unmatched.viewLabel": [
+    {
+      "type": 0,
+      "value": "Ansicht nicht zugeordneter Einträge"
+    }
+  ],
+  "web.admin.libraries.unmatched.year": [
+    {
+      "type": 0,
+      "value": "("
+    },
+    {
+      "type": 1,
+      "value": "year"
+    },
+    {
+      "type": 0,
+      "value": ")"
+    }
+  ],
+  "web.admin.libraries.warning.checkMount": [
+    {
+      "type": 0,
+      "value": "Mount prüfen"
+    }
+  ],
+  "web.admin.libraries.warning.checkMountTitle": [
+    {
+      "type": 0,
+      "value": "Mount prüfen"
+    }
+  ],
+  "web.admin.libraries.warning.confirmCleanup": [
+    {
+      "type": 0,
+      "value": "Bereinigung bestätigen"
+    }
+  ],
+  "web.admin.libraries.warning.deadRoot": [
+    {
+      "type": 0,
+      "value": "Mindestens ein Stammordner der Mediathek ist nicht erreichbar oder eingehängt, hat aber keine Dateien geliefert. Die betroffenen Dateien sind ausgeblendet, aber es wird nichts gelöscht, bis der Stammordner wieder verfügbar ist oder die Bereinigung bestätigt wurde."
+    }
+  ],
+  "web.admin.libraries.warning.deadRootHint": [
+    {
+      "type": 0,
+      "value": "Starte einen weiteren Scan, sobald der Speicher wieder verfügbar ist, oder prüfe die Verbindung mit „Mount prüfen“."
+    }
+  ],
+  "web.admin.libraries.warning.emptyRoot": [
+    {
+      "type": 0,
+      "value": "Der Scan hat 0 Mediendateien für diese Mediathek gefunden. Die Bereinigung wurde angehalten, um versehentliches Löschen zu vermeiden."
+    }
+  ],
+  "web.admin.libraries.warning.emptyRootHint": [
+    {
+      "type": 0,
+      "value": "Starte einen weiteren Scan, sobald der Speicher wieder verfügbar ist, oder bestätige das Löschen vor dem nächsten Scan leerer Stammordner."
+    }
+  ],
+  "web.admin.libraries.warning.partialScanHint": [
+    {
+      "type": 0,
+      "value": "Einige Pfade konnten nicht gelesen werden. Starte einen weiteren Scan, sobald der Speicher verfügbar ist."
+    }
+  ],
   "web.admin.logs.app.empty": [
     {
       "type": 0,
@@ -12187,6 +14913,12 @@
     {
       "type": 0,
       "value": "Probleme"
+    }
+  ],
+  "web.admin.shell.nav.page.libraries.label": [
+    {
+      "type": 0,
+      "value": "Mediatheken"
     }
   ],
   "web.admin.shell.nav.page.logs.label": [
