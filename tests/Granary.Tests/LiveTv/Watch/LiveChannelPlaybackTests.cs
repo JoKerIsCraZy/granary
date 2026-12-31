@@ -184,6 +184,67 @@ public sealed class LiveChannelPlaybackTests
     }
 
     [Fact]
+    public async Task CaptionsTheViewerPicked_AreShownAgainAfterAnotherLoad()
+    {
+        var live = await StartAsync(windowStart: Tv.Start.AddMinutes(-20));
+        Engine.SubtitleTracks.Add(new EngineSubtitleTrack(1, "en", null, "eia_608", false, false));
+        Engine.SubtitleTracks.Add(new EngineSubtitleTrack(2, "de", null, "eia_608", false, false));
+        PlayFor(10);
+        live.SelectSubtitle("stream:2");
+        int changes = 0;
+        live.TracksChanged += (_, _) => changes++;
+
+        live.GoBehind(200);
+        Play(at: 0.2, loaded: 30);
+        Assert.Equal(("stream:2", 2, 0), (live.SubtitleTrack, Engine.SubtitleStreams[^1], changes));
+
+        // The list can come back without one for a moment.
+        Engine.SubtitleTracks.RemoveAt(1);
+        PlayFor(6);
+        Assert.Equal("stream:1", live.SubtitleTrack);
+        Engine.SubtitleTracks.Add(new EngineSubtitleTrack(2, "de", null, "eia_608", false, false));
+        PlayFor(6);
+        Assert.Equal(("stream:2", 2), (live.SubtitleTrack, Engine.SubtitleStreams[^1]));
+
+        // A load without captions leaves none in the menu.
+        Engine.SubtitleTracks.Clear();
+        live.GoBehind(400);
+        Play(at: 0.2, loaded: 30);
+        Assert.Equal((0, null, true), (live.SubtitleTracks.Count, live.SubtitleTrack, live.ShowsCaptions));
+    }
+
+    [Fact]
+    public async Task LiveWhileAPausedPictureIsMoved_PlaysOn()
+    {
+        var live = await StartAsync(windowStart: Tv.Start.AddMinutes(-20));
+        PlayFor(10);
+        live.Pause();
+        live.GoBehind(200);
+        Assert.True(live.IsPaused);
+
+        live.GoLive();
+        Play(at: 0.2, loaded: 6);
+
+        Assert.Equal((false, false, true), (live.IsPaused, Engine.IsPauseAsked, live.Timeline.IsAtLive));
+    }
+
+    [Fact]
+    public async Task AWindowCutShort_StopsAMoveOnItsWay()
+    {
+        var live = await StartAsync(windowStart: Tv.Start.AddMinutes(-20));
+        PlayFor(10);
+        live.GoBehind(200);
+        Assert.Equal((true, true, true), (live.Timeline.IsSeekable, live.Timeline.CanBack, live.Timeline.CanForward));
+
+        live.Take(Tv.Session("s1", "c1", window: 0));
+
+        Assert.Equal((false, 0, false, false), (live.Timeline.IsSeekable, live.Timeline.Available, live.Timeline.CanBack, live.Timeline.CanForward));
+        Assert.Equal(0, Engine.Loaded[^1].LiveSegmentsFromEnd);
+        Play(at: 0.2, loaded: 6);
+        Assert.True(live.Timeline.IsAtLive);
+    }
+
+    [Fact]
     public async Task AWindowCutShort_BringsAPictureLeftBehindBackToLive()
     {
         var live = await StartAsync(windowStart: Tv.Start.AddMinutes(-20));

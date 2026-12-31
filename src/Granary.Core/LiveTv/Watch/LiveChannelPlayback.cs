@@ -125,11 +125,24 @@ public sealed partial class LiveChannelPlayback : IServerPlayback
 
     private double Window => _session.TimeshiftWindowSeconds;
 
+    // How far behind live the window lets the viewer go.
+    private double Reach => Window < LiveTimelineView.MinWindowSeconds ? 0 : Math.Max(0, Window - _follow.Delay);
+
     public Task StartAsync(PlayRequest request, CancellationToken cancellationToken)
     {
-        // The path is the right to the stream: no header goes along, and no log line may have it.
-        _route = _proxy.Open(_source.Master, MediaRouteScope.SecretDirectory,
-            static (_, _) => Task.FromResult(new MediaCredentials([], DateTimeOffset.MaxValue)));
+        try
+        {
+            // The path is the right to the stream: no header goes along, and no log line may have it.
+            _route = _proxy.Open(_source.Master, MediaRouteScope.SecretDirectory,
+                static (_, _) => Task.FromResult(new MediaCredentials([], DateTimeOffset.MaxValue)));
+        }
+        catch (Exception ex)
+        {
+            // Told a moment later: the channel is still in the middle of starting it.
+            _logger.LogWarning("The live stream has no way to the player ({Failure})", ex.GetType().Name);
+            _dispatcher.Post(() => Fail());
+            return Task.CompletedTask;
+        }
         _engine.SetSubtitleLook(Preferences.Subtitles);
         _engine.SetSubtitleBrightness(Preferences.SubtitleBrightness ?? SubtitleBrightness.Default);
         _engine.SetSubtitleDelay(0);
@@ -156,6 +169,11 @@ public sealed partial class LiveChannelPlayback : IServerPlayback
                 bool wasPaused = _paused;
                 GoTo(now.Live, now, isFollowing: !wasPaused);
             }
+        }
+        else if (Window < before && _goingTo > Reach)
+        {
+            // Nor is one on its way there.
+            MovesWhileLoading(Reach);
         }
         ShowTimeline();
     }
@@ -218,7 +236,7 @@ public sealed partial class LiveChannelPlayback : IServerPlayback
     /// <summary>To live, and playing.</summary>
     public void GoLive()
     {
-        if (MovesWhileLoading(0) || !_started || _failed)
+        if (_failed || (!_started && _goingTo is null))
         {
             return;
         }
@@ -228,6 +246,10 @@ public sealed partial class LiveChannelPlayback : IServerPlayback
             _paused = false;
             _advancedAt = Now;
             _engine.SetPaused(false);
+        }
+        if (MovesWhileLoading(0))
+        {
+            return;
         }
         _following = true;
         // Never back: a first viewer already plays closer to the end than "live".
@@ -454,9 +476,18 @@ public sealed partial class LiveChannelPlayback : IServerPlayback
     private LiveTimelineView ReadTimeline()
     {
         var view = LiveTimelineView.Of(Place(), _following, Window, _follow.Delay);
-        return _goingTo is { } behind && !_started
-            ? Timeline with { IsAtLive = false, Behind = Math.Min(behind, view.Span), Span = view.Span }
-            : view;
+        if (_goingTo is not { } going || _started)
+        {
+            return view;
+        }
+        // What the channel holds is not known until the picture is there: as before, as far as the window still allows.
+        double available = Math.Min(Timeline.Available, Reach);
+        double behind = Math.Min(going, view.Span);
+        return view with
+        {
+            IsAtLive = false, Behind = behind, Available = available,
+            CanBack = view.IsSeekable && available - behind >= 1, CanForward = view.IsSeekable,
+        };
     }
 
     private void ShowTimeline()

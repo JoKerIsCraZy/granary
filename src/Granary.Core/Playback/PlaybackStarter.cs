@@ -30,6 +30,9 @@ public sealed class PlaybackUnavailableException(string message, bool canRetry) 
     public static string NotOfferedText => AppText.Get("granary.player.error.notOffered");
 
     public bool CanRetry { get; } = canRetry;
+
+    /// <summary>How long the server asks to wait before the next try; null when it does not say.</summary>
+    public TimeSpan? RetryAfter { get; init; }
 }
 
 /// <summary>What every start and replan of one playback needs, gathered before the first start.</summary>
@@ -438,9 +441,9 @@ public sealed class PlaybackStarter(
     {
         PlaybackUnavailableException unavailable => unavailable,
         SiloApiException { Status: 404 } => new(AppText.Get("granary.player.error.titleUnavailable"), canRetry: false),
-        SiloApiException { Status: 429 } api => new(ApiFailureText.TooManyRequests(api.RetryAfter), canRetry: true),
-        SiloApiException { Status: 503 } => new(ApiFailureText.Busy, canRetry: true),
-        SiloApiException api => new(AppText.Get("granary.player.error.startFailed", ("status", api.Status)), canRetry: true),
+        SiloApiException { Status: 429 } api => new(ApiFailureText.TooManyRequests(api.RetryAfter), canRetry: true) { RetryAfter = api.RetryAfter },
+        SiloApiException { Status: 503 } api => new(ApiFailureText.Busy, canRetry: true) { RetryAfter = api.RetryAfter },
+        SiloApiException api => new(AppText.Get("granary.player.error.startFailed", ("status", api.Status)), canRetry: true) { RetryAfter = api.RetryAfter },
         _ => new(ApiFailureText.ForTransport(ex), canRetry: true),
     };
 

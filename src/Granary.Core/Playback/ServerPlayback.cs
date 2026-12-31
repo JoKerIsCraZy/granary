@@ -303,7 +303,7 @@ public sealed partial class ServerPlayback : IServerPlayback
         }
         catch (PlaybackUnavailableException ex)
         {
-            Fail(ex.Message, ex.CanRetry);
+            Fail(ex.Message, ex.CanRetry, ex.RetryAfter);
             return;
         }
         if (_stopping)
@@ -831,7 +831,7 @@ public sealed partial class ServerPlayback : IServerPlayback
             // Playback that ended meanwhile (paused too long, say) keeps the notice it ended with.
             if (!Superseded(generation))
             {
-                Fail(ex.Message, ex.CanRetry);
+                Fail(ex.Message, ex.CanRetry, ex.RetryAfter);
             }
             return false;
         }
