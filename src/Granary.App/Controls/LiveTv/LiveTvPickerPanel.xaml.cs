@@ -31,6 +31,8 @@ public sealed partial class LiveTvPickerPanel : UserControl
         }
         else
         {
+            // In the player, the box has the colors of the channel list around it.
+            Resources.MergedDictionaries.Add(new ResourceDictionary { Source = new Uri("ms-appx:///Themes/SiloField.xaml") });
             // The dialog keeps its height while typing narrows the list.
             Choices.Height = Math.Min(MostHeight, viewModel.Entries.Count * RowHeight);
         }
