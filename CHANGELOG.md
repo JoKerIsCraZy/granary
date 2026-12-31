@@ -27,6 +27,8 @@ release's section is what its update says it changes (docs/release.md).
   or retry a failed delivery. Open a request to see its history and delivery targets.
 - **Issues** lets you follow problems you reported, reply to an administrator, mark a fix or reopen a report.
   Administrators can search the queue, reply to one reporter or everyone and resolve or dismiss an issue.
+- **Change server** in the profile menu, under Switch Profile, opens Settings → Servers. It shows once more than one
+  server is saved.
 
 ### Changed
 
