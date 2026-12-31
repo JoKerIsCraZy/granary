@@ -112,9 +112,12 @@ public sealed partial class PersonalListPage : Page
     public string TitlesTabName(int count, bool needsAttention) =>
         AppText.Get("granary.watchlist.titlesTabName", ("count", count), ("attention", needsAttention ? "yes" : "no"));
 
-    /// <summary>"18 results", as the web's under the title; a blank line until the count is known.</summary>
-    public string CountLine(bool ready, bool empty, int total) =>
-        ready || empty ? AppText.Get("web.catalog.page.resultCount", ("count", total), ("shown", AppText.Number(total))) : " ";
+    /// <summary>
+    /// "18 results", as the web's under the title; a blank line until the count is known, and on the watchlist's second tab,
+    /// whose titles it does not count.
+    /// </summary>
+    public string CountLine(bool showsLibrary, bool ready, bool empty, int total) =>
+        showsLibrary && (ready || empty) ? AppText.Get("web.catalog.page.resultCount", ("count", total), ("shown", AppText.Number(total))) : " ";
 
     /// <summary>"36 titles" after a collection's menus; nothing until the count is known.</summary>
     public string TitleCount(bool ready, bool empty, int total) =>

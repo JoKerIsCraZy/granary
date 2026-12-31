@@ -51,7 +51,7 @@
             <StackPanel Padding="{StaticResource SiloPagePadding}" Spacing="24">
                 <!-- "18 results" under the title, its line kept free until the count is known, so the grid does not move. -->
                 <controls:PageHeader Title="{x:Bind ViewModel.Title, Mode=OneWay}" Visibility="{x:Bind Unless(ViewModel.IsCollection), Mode=OneWay}"
-                                     Subtitle="{x:Bind CountLine(ViewModel.Grid.IsReady, ViewModel.Grid.IsEmpty, ViewModel.Grid.Total), Mode=OneWay}" />
+                                     Subtitle="{x:Bind CountLine(ViewModel.ShowsLibrary, ViewModel.Grid.IsReady, ViewModel.Grid.IsEmpty, ViewModel.Grid.Total), Mode=OneWay}" />
                 <controls:CollectionHero x:Name="Hero" Title="{x:Bind ViewModel.Title, Mode=OneWay}" Description="{x:Bind ViewModel.CollectionDescription, Mode=OneWay}"
                                          Byline="{x:Bind ViewModel.CollectionByline, Mode=OneWay}" Visibility="{x:Bind ViewModel.IsCollection, Mode=OneWay}">
                     <controls:CollectionHero.Actions>
