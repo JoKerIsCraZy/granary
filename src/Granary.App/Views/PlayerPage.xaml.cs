@@ -85,6 +85,7 @@ public sealed partial class PlayerPage : Page
         InitializeDiagnosis();
         InitializeVolume();
         InitializeHud();
+        InitializeChannel();
         RegisterPropertyChangedCallback(IsMiniViewProperty, (_, _) =>
         {
             ShowNextUpScreen();
@@ -220,6 +221,7 @@ public sealed partial class PlayerPage : Page
         _remoteControl ??= new PlayerRemoteControl(ViewModel, App.Services.GetRequiredService<RemoteReceiver>(),
             App.Services.GetRequiredService<IUiDispatcher>());
         ShowSkipIntervals();
+        FollowChannel();
         FollowNextUpStillWidth();
         QueueNextUpStill();
         Focus(FocusState.Programmatic);
@@ -236,6 +238,7 @@ public sealed partial class PlayerPage : Page
     {
         _modes.Changed -= OnWindowModeChanged;
         StopNextUpStillWidth();
+        StopChannel();
         ViewModel.CancelStep();
         ViewModel.StepCommitted -= OnStepCommitted;
         ViewModel.PropertyChanged -= OnViewModelPropertyChanged;
@@ -349,6 +352,18 @@ public sealed partial class PlayerPage : Page
                 break;
             case nameof(PlayerViewModel.Bar):
                 ShowBar();
+                break;
+            case nameof(PlayerViewModel.Channel):
+                FollowChannel();
+                break;
+            case nameof(PlayerViewModel.IsLiveChannel):
+                ArrangeHud();
+                break;
+            case nameof(PlayerViewModel.IsCovered):
+                ShowCovered();
+                break;
+            case nameof(PlayerViewModel.IsCaptionSwitch):
+                ShowCaptionSwitch();
                 break;
             case nameof(PlayerViewModel.HasSkipPrompt):
             case nameof(PlayerViewModel.HasSyncNotice) when !ViewModel.HasSyncNotice:
@@ -702,11 +717,12 @@ public sealed partial class PlayerPage : Page
 
     // Preparing at once; later a picture that stands still, once it has (PlayerViewModel.IsWaiting). The bar has no room
     // for the ring: its picture shows the wait, and the ring does not turn unseen.
-    public bool ShowsSpinner(PlayerPhase phase, bool isWaiting, bool isDocked) =>
-        !isDocked && (phase == PlayerPhase.Preparing || (phase == PlayerPhase.Playing && isWaiting));
+    // A channel's cover says itself what is being waited for.
+    public bool ShowsSpinner(PlayerPhase phase, bool isWaiting, bool isDocked, bool isCovered) =>
+        !isDocked && !isCovered && (phase == PlayerPhase.Preparing || (phase == PlayerPhase.Playing && isWaiting));
 
-    public Visibility SpinnerVisibility(PlayerPhase phase, bool isWaiting, bool isDocked) =>
-        ShowsSpinner(phase, isWaiting, isDocked) ? Visibility.Visible : Visibility.Collapsed;
+    public Visibility SpinnerVisibility(PlayerPhase phase, bool isWaiting, bool isDocked, bool isCovered) =>
+        ShowsSpinner(phase, isWaiting, isDocked, isCovered) ? Visibility.Visible : Visibility.Collapsed;
 
     // On black while the title loads; larger and on a disc of its own over the picture later.
     public Visibility ShowsLoadingRing(PlayerPhase phase) => Not(phase != PlayerPhase.Preparing);

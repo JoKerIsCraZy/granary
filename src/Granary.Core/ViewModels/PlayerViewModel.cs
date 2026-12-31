@@ -323,7 +323,7 @@ public sealed partial class PlayerViewModel : ObservableObject, IDisposable
         // Only now: until the playback is the player's, what the engine still says belongs to the title before.
         _awaitsPlayback = false;
         _playing = _stops.Playing();
-        HasSubtitleMenu = true;
+        ShowSubtitleMenu(playback);
         ReadMarkerPermission();
         playback.StatusChanged += OnPlaybackStatusChanged;
         playback.TracksChanged += OnTracksChanged;
@@ -437,7 +437,7 @@ public sealed partial class PlayerViewModel : ObservableObject, IDisposable
             return;
         }
         // Nobody watches further than where a scheduled channel is.
-        double target = Math.Max(0, Math.Min(seconds, Channel?.LivePosition ?? double.PositiveInfinity));
+        double target = Math.Max(0, Math.Min(seconds, SeekLimitSeconds));
         if (DurationSeconds > 0)
         {
             target = Math.Min(target, DurationSeconds);

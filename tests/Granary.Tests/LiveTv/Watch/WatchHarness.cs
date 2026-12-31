@@ -79,6 +79,14 @@ internal sealed class WatchHarness : IDisposable
         IsLoaded = true, HasStarted = true, Position = TimeSpan.FromSeconds(0.1), Buffered = BufferedRanges.Of([new BufferedRange(0, 6)]),
     });
 
+    /// <summary>The stream has captions from now on.</summary>
+    public void ShowCaptions()
+    {
+        Parts.Engine.SubtitleTracks.Add(new EngineSubtitleTrack(1, "en", null, "eia_608", false, false));
+        Clock.Advance(TimeSpan.FromSeconds(3));
+        Parts.Engine.RaiseState(Parts.Engine.Current with { Position = TimeSpan.FromSeconds(3), Buffered = BufferedRanges.Of([new BufferedRange(0, 9)]) });
+    }
+
     public void Dispose() => Tv.Dispose();
 
     private Task<HttpResponseMessage> TuneAsync(string id)

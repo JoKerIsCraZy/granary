@@ -44,6 +44,20 @@ public sealed class PlayerHudLayoutTests
         Assert.Equal(!cuts, hud.IsTight);
     }
 
+    [Theory]
+    [InlineData(1600, true, false, false)]
+    [InlineData(1023, false, false, false)]
+    [InlineData(700, false, true, false)]
+    [InlineData(500, false, true, true)]
+    public void ALiveChannel_KeepsItsFewButtonsInOneRow_AtEveryWidth(double width, bool slider, bool narrow, bool tight)
+    {
+        var hud = PlayerHudLayout.For(width, isLive: true);
+
+        Assert.Equal((true, false, false, false), (hud.IsLive, hud.IsCompact, hud.IsTransportOverPicture, hud.ShowsRailLabels));
+        Assert.Equal((slider, narrow, tight), (hud.ShowsVolumeSlider, hud.IsNarrow, hud.IsTight));
+        Assert.NotEqual(PlayerHudLayout.For(width), hud);
+    }
+
     [Fact]
     public void TwoWidthsOfTheSameStep_AreTheSameLayout()
     {

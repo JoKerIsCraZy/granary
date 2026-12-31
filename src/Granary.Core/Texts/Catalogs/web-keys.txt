@@ -334,6 +334,7 @@ watchParty.end.confirm
 watchParty.options.everyoneVotes
 watchParty.page.start
 watchParty.seat.host
+watchParty.soloGuard.confirm
 watchParty.strip.guest
 watchParty.strip.manager
 watchParty.theHost
@@ -3272,6 +3273,7 @@ web.player.quality.versionRequested
 
 # More of Watch Together's words, as above under watchParty.button.imReady.
 web.player.room.inviteNotReady
+web.player.room.leave
 web.player.room.noticeTitle
 web.player.room.onlyHostCanControl
 web.player.room.onlyHostCanSeek
@@ -4229,6 +4231,7 @@ web.subtitles.menu.syncedResult
 web.subtitles.menu.syncing
 web.subtitles.menu.timing
 web.subtitles.menu.timingForbidden
+web.subtitles.menu.tracksLabel
 web.subtitles.menu.translateWithAi
 web.subtitles.menu.triggerWithValue
 web.subtitles.quotaWindow.day
@@ -4331,6 +4334,7 @@ web.tv.block.seconds
 web.tv.cell.timeRange
 web.tv.channel.addFavorite
 web.tv.channel.removeFavorite
+web.tv.channel.watch
 web.tv.collections.description
 web.tv.collections.empty
 web.tv.collections.hidden
@@ -4342,6 +4346,8 @@ web.tv.collections.saveFailed
 web.tv.collections.title
 web.tv.collections.undo
 web.tv.collections.undoFailed
+web.tv.continue.label
+web.tv.continue.resume
 web.tv.credit.actor
 web.tv.credit.adapter
 web.tv.credit.commentator
@@ -4363,6 +4369,8 @@ web.tv.detail.premiere
 web.tv.detail.starRating
 web.tv.detail.title
 web.tv.detail.upNext
+web.tv.detail.watch
+web.tv.detail.watchNow
 web.tv.favorite.saveFailed
 web.tv.groups.all
 web.tv.groups.empty.body
@@ -4391,9 +4399,12 @@ web.tv.kind.news
 web.tv.kind.series
 web.tv.kind.shopping
 web.tv.kind.sports
+web.tv.lastTuned.resume
 web.tv.live.atLive
 web.tv.live.behind
 web.tv.live.behindMinutes
+web.tv.live.captions.off
+web.tv.live.captions.on
 web.tv.live.cover.connecting
 web.tv.live.cover.loading
 web.tv.live.ended.access
@@ -4430,6 +4441,8 @@ web.tv.live.refused.unreachable.title
 web.tv.live.refused.unsupported.body
 web.tv.live.refused.unsupported.title
 web.tv.live.restarted
+web.tv.live.retry
+web.tv.live.rewind
 web.tv.live.starting.long
 web.tv.live.unplayable
 web.tv.onNow.details
@@ -4455,8 +4468,12 @@ web.tv.picker.findCollection
 web.tv.picker.noCollection
 web.tv.picker.none
 web.tv.picker.title
+web.tv.player.channelDown
 web.tv.player.channelGone.body
 web.tv.player.channelGone.title
+web.tv.player.channelUp
+web.tv.player.goLive
+web.tv.player.live
 web.tv.player.nothingPlaying.between
 web.tv.player.nothingPlaying.body
 web.tv.player.nothingPlaying.title

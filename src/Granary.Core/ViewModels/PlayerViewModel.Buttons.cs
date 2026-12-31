@@ -17,7 +17,13 @@ public sealed partial class PlayerViewModel
     // thread waits for the UI thread, so a sleep tick queued before that change already finds the timer hidden.
     private volatile PlayerBar _barToCome = PlayerBar.Default;
 
-    /// <summary>The bar's buttons in the profile's order, and which it hides; without a layout, as in tests that leave it out, all of them.</summary>
+    // The profile's bar, whatever plays; Bar is what is left of it while a TV channel does.
+    private PlayerBar _profileBar = PlayerBar.Default;
+
+    /// <summary>
+    /// The bar's buttons in the profile's order, and which it hides; without a layout, as in tests that leave it out, all of
+    /// them. A TV channel's has fewer (<see cref="PlayerBar.ForChannel"/>).
+    /// </summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(ShowsSleepTimer))]
     public partial PlayerBar Bar { get; private set; } = PlayerBar.Default;
@@ -26,7 +32,7 @@ public sealed partial class PlayerViewModel
     {
         if (_buttons is { } buttons)
         {
-            Bar = _barToCome = buttons.Current;
+            Bar = _profileBar = _barToCome = buttons.Current;
             buttons.Changed += OnButtonsChanged;
         }
     }
@@ -58,7 +64,17 @@ public sealed partial class PlayerViewModel
     private void ApplyButtons(PlayerBar bar)
     {
         // Posted before the player was left for good: nothing is left to change.
-        if (_disposed || bar.Equals(Bar))
+        if (!_disposed)
+        {
+            _profileBar = bar;
+            ShowButtons();
+        }
+    }
+
+    private void ShowButtons()
+    {
+        var bar = Channel is { } channel ? _profileBar.ForChannel(channel.IsLive, HasQualityOptions || ShowsAudioDelay) : _profileBar;
+        if (bar.Equals(Bar))
         {
             return;
         }

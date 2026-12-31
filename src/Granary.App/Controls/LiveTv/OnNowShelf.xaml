@@ -47,8 +47,8 @@
                     </ItemsRepeater.Layout>
                     <ItemsRepeater.ItemTemplate>
                         <DataTemplate x:DataType="vm:OnNowCardViewModel">
-                            <Button Style="{StaticResource SiloCardButtonStyle}" Width="296" VerticalAlignment="Top" Command="{x:Bind ShowDetailsCommand}"
-                                    AutomationProperties.Name="{x:Bind Label, Mode=OneWay}">
+                            <Button Style="{StaticResource SiloCardButtonStyle}" Width="296" VerticalAlignment="Top" Command="{x:Bind WatchCommand}"
+                                    AutomationProperties.Name="{x:Bind Label, Mode=OneWay}" AutomationProperties.HelpText="{x:Bind WatchHint, Mode=OneWay}">
                                 <tv:OnNowCard Card="{x:Bind}" />
                             </Button>
                         </DataTemplate>

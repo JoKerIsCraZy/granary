@@ -1549,6 +1549,12 @@
       "value": "Anfitrião"
     }
   ],
+  "watchParty.soloGuard.confirm": [
+    {
+      "type": 0,
+      "value": "Sair e reproduzir"
+    }
+  ],
   "watchParty.strip.guest": [
     {
       "type": 0,
@@ -24347,6 +24353,12 @@
       "value": "O link de convite ainda não está pronto."
     }
   ],
+  "web.player.room.leave": [
+    {
+      "type": 0,
+      "value": "Sair da Watch Party"
+    }
+  ],
   "web.player.room.noticeTitle": [
     {
       "type": 0,
@@ -31307,6 +31319,12 @@
       "value": "Este servidor não permite alterar a sincronia das legendas."
     }
   ],
+  "web.subtitles.menu.tracksLabel": [
+    {
+      "type": 0,
+      "value": "Faixas de legendas"
+    }
+  ],
   "web.subtitles.menu.translateWithAi": [
     {
       "type": 0,
@@ -32412,6 +32430,16 @@
       "value": " dos favoritos"
     }
   ],
+  "web.tv.channel.watch": [
+    {
+      "type": 0,
+      "value": "Assistir a "
+    },
+    {
+      "type": 1,
+      "value": "channel"
+    }
+  ],
   "web.tv.collections.description": [
     {
       "type": 0,
@@ -32488,6 +32516,18 @@
     {
       "type": 0,
       "value": " novamente. Ative-a de novo em Coleções."
+    }
+  ],
+  "web.tv.continue.label": [
+    {
+      "type": 0,
+      "value": "Continuar assistindo"
+    }
+  ],
+  "web.tv.continue.resume": [
+    {
+      "type": 0,
+      "value": "Retomar"
     }
   ],
   "web.tv.credit.actor": [
@@ -32626,6 +32666,18 @@
     {
       "type": 1,
       "value": "channel"
+    }
+  ],
+  "web.tv.detail.watch": [
+    {
+      "type": 0,
+      "value": "Assistir"
+    }
+  ],
+  "web.tv.detail.watchNow": [
+    {
+      "type": 0,
+      "value": "Assistir ao que está passando agora"
     }
   ],
   "web.tv.favorite.saveFailed": [
@@ -32837,6 +32889,16 @@
       "value": "Esportes"
     }
   ],
+  "web.tv.lastTuned.resume": [
+    {
+      "type": 0,
+      "value": "Retomar "
+    },
+    {
+      "type": 1,
+      "value": "channel"
+    }
+  ],
   "web.tv.live.atLive": [
     {
       "type": 0,
@@ -32933,6 +32995,18 @@
       },
       "offset": 0,
       "pluralType": "cardinal"
+    }
+  ],
+  "web.tv.live.captions.off": [
+    {
+      "type": 0,
+      "value": "Desativar legendas"
+    }
+  ],
+  "web.tv.live.captions.on": [
+    {
+      "type": 0,
+      "value": "Ativar legendas"
     }
   ],
   "web.tv.live.cover.connecting": [
@@ -33203,6 +33277,18 @@
       "value": "A transmissão do canal foi reiniciada, então ela continua do ao vivo."
     }
   ],
+  "web.tv.live.retry": [
+    {
+      "type": 0,
+      "value": "Tentar novamente"
+    }
+  ],
+  "web.tv.live.rewind": [
+    {
+      "type": 0,
+      "value": "Retroceder"
+    }
+  ],
   "web.tv.live.starting.long": [
     {
       "type": 0,
@@ -33422,6 +33508,12 @@
       "value": "Coleções e grupos"
     }
   ],
+  "web.tv.player.channelDown": [
+    {
+      "type": 0,
+      "value": "Canal anterior"
+    }
+  ],
   "web.tv.player.channelGone.body": [
     {
       "type": 0,
@@ -33432,6 +33524,24 @@
     {
       "type": 0,
       "value": "Este canal não está disponível"
+    }
+  ],
+  "web.tv.player.channelUp": [
+    {
+      "type": 0,
+      "value": "Próximo canal"
+    }
+  ],
+  "web.tv.player.goLive": [
+    {
+      "type": 0,
+      "value": "Ir para o ao vivo"
+    }
+  ],
+  "web.tv.player.live": [
+    {
+      "type": 0,
+      "value": "Ao vivo"
     }
   ],
   "web.tv.player.nothingPlaying.between": [

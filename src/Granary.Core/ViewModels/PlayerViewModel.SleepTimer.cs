@@ -76,7 +76,7 @@ public sealed partial class PlayerViewModel
                 StartSleepTimer(option.Minutes);
                 break;
             // A row from a menu opened before the end: that end has come already.
-            case SleepTimerAction.EndOfTitle when !IsWatchParty && Phase != PlayerPhase.Ended:
+            case SleepTimerAction.EndOfTitle when HasEndToSleepAt:
                 SleepAtEndOfTitle();
                 break;
             case SleepTimerAction.TurnOff:
@@ -226,6 +226,9 @@ public sealed partial class PlayerViewModel
         }
     }
 
+    // Not once the title has ended: that end has come. A channel goes on after every program.
+    private bool HasEndToSleepAt => !IsWatchParty && !IsChannel && Phase != PlayerPhase.Ended;
+
     // The web's rows; a default that is none of its durations gets a row of its own, in order.
     private List<SleepTimerOption> SleepOptions(bool isOn, string end)
     {
@@ -238,8 +241,7 @@ public sealed partial class PlayerViewModel
         var durations = preferred > 0 && !SleepTimerPresets.Contains(preferred) ? SleepTimerPresets.Append(preferred).Order() : SleepTimerPresets.AsEnumerable();
         options.AddRange(durations.Select(minutes =>
             new SleepTimerOption(SleepTimerAction.Minutes, minutes, MinutesLabel(minutes), IsDefault: minutes == preferred)));
-        // Not once the title has ended: that end has come.
-        if (!IsWatchParty && Phase != PlayerPhase.Ended)
+        if (HasEndToSleepAt)
         {
             options.Add(new SleepTimerOption(SleepTimerAction.EndOfTitle, 0, end));
         }

@@ -15,8 +15,8 @@
 
     <UserControl.Resources>
         <DataTemplate x:Key="CardTemplate" x:DataType="vm:OnNowCardViewModel">
-            <Button Style="{StaticResource SiloCardButtonStyle}" VerticalAlignment="Top" Command="{x:Bind ShowDetailsCommand}"
-                    AutomationProperties.Name="{x:Bind Label, Mode=OneWay}">
+            <Button Style="{StaticResource SiloCardButtonStyle}" VerticalAlignment="Top" Command="{x:Bind WatchCommand}"
+                    AutomationProperties.Name="{x:Bind Label, Mode=OneWay}" AutomationProperties.HelpText="{x:Bind WatchHint, Mode=OneWay}">
                 <tv:OnNowCard Card="{x:Bind}" />
             </Button>
         </DataTemplate>
@@ -24,8 +24,8 @@
             <!-- A line above every row but the first (OnNowChannels.ShowLine). -->
             <Grid>
                 <Button Style="{StaticResource SiloTvButtonStyle}" controls:Pill.IsEnabled="False" CornerRadius="12" BorderBrush="{StaticResource SiloSurfaceRaisedBrush}"
-                        HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Command="{x:Bind ShowDetailsCommand}"
-                        AutomationProperties.Name="{x:Bind Label, Mode=OneWay}">
+                        HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Command="{x:Bind WatchCommand}"
+                        AutomationProperties.Name="{x:Bind Label, Mode=OneWay}" AutomationProperties.HelpText="{x:Bind WatchHint, Mode=OneWay}">
                     <tv:OnNowRow Card="{x:Bind}" />
                 </Button>
                 <Border Height="1" VerticalAlignment="Top" Background="#9928282E" IsHitTestVisible="False" />

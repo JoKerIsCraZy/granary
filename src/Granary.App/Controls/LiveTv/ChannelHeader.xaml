@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    The head of the player's bottom controls while a channel plays (the web's ChannelHud.tsx): the channel above what is on it,
+    under that the times, the episode and what is left, and in one quiet line what follows.
+-->
+<UserControl
+    x:Class="Granary.App.Controls.LiveTv.ChannelHeader"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:live="using:Granary.App.Controls.LiveTv"
+    xmlns:t="using:Granary.Core.Texts"
+    IsTabStop="False">
+    <UserControl.Resources>
+        <ResourceDictionary Source="ms-appx:///Themes/SiloHud.xaml" />
+    </UserControl.Resources>
+
+    <Grid ColumnSpacing="{x:Bind BadgeGap(IsTight), Mode=OneWay}">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <live:TvChannelBadge x:Name="Badge" Channel="{x:Bind Watch.Look, Mode=OneWay}" VerticalAlignment="Center" />
+        <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
+            <Grid HorizontalAlignment="Left">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="{x:Bind Watch.Look.Number, Mode=OneWay}" Visibility="{x:Bind Watch.Look.HasNumber, Mode=OneWay}" Margin="0,0,8,0"
+                           Style="{StaticResource SiloHudMetaTextStyle}" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold"
+                           Foreground="{StaticResource SiloHudPaperBrush}" Typography.NumeralAlignment="Tabular" />
+                <TextBlock Grid.Column="1" Text="{x:Bind Watch.Look.Name, Mode=OneWay}" Style="{StaticResource SiloHudMetaTextStyle}"
+                           FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" Foreground="{StaticResource SiloHudAshBrush}" />
+            </Grid>
+            <Grid HorizontalAlignment="Left" ColumnSpacing="8" Visibility="{x:Bind Watch.Hud.HasProgram, Mode=OneWay}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="{x:Bind Watch.Hud.Heading, Mode=OneWay}" Style="{StaticResource SiloHudTitleTextStyle}" FontSize="20"
+                           AutomationProperties.HeadingLevel="Level2" />
+                <live:TvProgramBadge Grid.Column="1" IsOverPicture="True" Mark="{x:Bind Watch.Hud.Mark, Mode=OneWay}" VerticalAlignment="Center" />
+            </Grid>
+            <Grid HorizontalAlignment="Left" Visibility="{x:Bind Watch.Hud.HasProgram, Mode=OneWay}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="{x:Bind TimesIn(Watch.Hud.Times, Watch.ZoneText), Mode=OneWay}" Style="{StaticResource SiloHudMetaTextStyle}"
+                           Foreground="{StaticResource SiloHudAshBrush}" Typography.NumeralAlignment="Tabular" />
+                <Grid Grid.Column="1" Visibility="{x:Bind Watch.Hud.HasEpisodeLine, Mode=OneWay}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Ellipse Style="{StaticResource SiloHudDotStyle}" />
+                    <TextBlock Grid.Column="1" Text="{x:Bind Watch.Hud.EpisodeLine, Mode=OneWay}" Style="{StaticResource SiloHudMetaTextStyle}"
+                               Foreground="{StaticResource SiloHudAshBrush}" />
+                </Grid>
+                <StackPanel Grid.Column="2" Orientation="Horizontal" Visibility="{x:Bind ShowsTimeLeft(Watch.Hud.HasTimeLeft, IsTight), Mode=OneWay}">
+                    <Ellipse Style="{StaticResource SiloHudDotStyle}" />
+                    <TextBlock Text="{x:Bind Watch.Hud.TimeLeft, Mode=OneWay}" Style="{StaticResource SiloHudMetaTextStyle}"
+                               Foreground="{StaticResource SiloHudAshBrush}" Typography.NumeralAlignment="Tabular" />
+                </StackPanel>
+            </Grid>
+            <TextBlock Text="{x:Bind t:AppText.Get('tv.guide.noListings')}" Style="{StaticResource SiloHudTitleTextStyle}" FontSize="20"
+                       Foreground="{StaticResource SiloHudAshBrush}" Visibility="{x:Bind Not(Watch.Hud.HasProgram), Mode=OneWay}" />
+            <Grid HorizontalAlignment="Left" ColumnSpacing="8" Margin="0,4,0,0" Visibility="{x:Bind Watch.Hud.HasNext, Mode=OneWay}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="{x:Bind t:AppText.Get('web.tv.onNow.upNext')}" FontSize="12" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold"
+                           Foreground="{StaticResource SiloHudPaperBrush}" />
+                <TextBlock Grid.Column="1" Text="{x:Bind Watch.Hud.NextTime, Mode=OneWay}" FontSize="12" Foreground="{StaticResource SiloHudAshBrush}"
+                           Typography.NumeralAlignment="Tabular" />
+                <TextBlock Grid.Column="2" Text="{x:Bind Watch.Hud.NextHeading, Mode=OneWay}" FontSize="12" Foreground="{StaticResource SiloHudAshBrush}"
+                           TextTrimming="CharacterEllipsis" />
+            </Grid>
+        </StackPanel>
+    </Grid>
+</UserControl>

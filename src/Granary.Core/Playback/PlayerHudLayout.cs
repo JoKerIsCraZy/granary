@@ -17,17 +17,31 @@ public sealed record PlayerHudLayout
     private const double RailLabelsFrom = 1536;
     private const double WideSliderFrom = 1600;
 
-    private PlayerHudLayout(double width)
+    private PlayerHudLayout(double width, bool isLive)
     {
-        IsCompact = width < FullFrom;
-        IsTransportOverPicture = width < TransportInRowFrom;
-        ShowsRailLabels = width >= RailLabelsFrom;
-        ShowsVolumeSlider = width >= SliderFrom;
-        ShowsSettingsLabel = ShowsVolumeSlider || (IsCompact && width >= CompactSettingsLabelFrom);
+        IsLive = isLive;
+        IsNarrow = width < TransportInRowFrom;
         VolumeSliderWidth = width is >= SliderFrom and < WideSliderFrom ? 72 : 96;
         CutsAtChapters = width >= ChapterCutsFrom;
-        IsTight = !CutsAtChapters;
+        ShowsVolumeSlider = width >= SliderFrom;
+        if (isLive)
+        {
+            return;
+        }
+        IsCompact = width < FullFrom;
+        IsTransportOverPicture = IsNarrow;
+        ShowsRailLabels = width >= RailLabelsFrom;
+        ShowsSettingsLabel = ShowsVolumeSlider || (IsCompact && width >= CompactSettingsLabelFrom);
     }
+
+    /// <summary>
+    /// A live channel's controls (the web's <c>LiveControls.tsx</c>): Play and the skips at the left, the few buttons at the
+    /// right, in one row at every width.
+    /// </summary>
+    public bool IsLive { get; }
+
+    /// <summary>Below 768 pixels: a channel's Exit loses its word.</summary>
+    public bool IsNarrow { get; }
 
     /// <summary>The compact layout: the times beside the seek bar, and Volume, Audio and Chapters in More.</summary>
     public bool IsCompact { get; }
@@ -51,8 +65,8 @@ public sealed record PlayerHudLayout
     public bool CutsAtChapters { get; }
 
     /// <summary>The narrowest step: less room around the controls and between them.</summary>
-    public bool IsTight { get; }
+    public bool IsTight => !CutsAtChapters;
 
     /// <summary>The layout of a player <paramref name="width"/> pixels wide.</summary>
-    public static PlayerHudLayout For(double width) => new(width);
+    public static PlayerHudLayout For(double width, bool isLive = false) => new(width, isLive);
 }

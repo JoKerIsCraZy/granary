@@ -16,6 +16,11 @@ public sealed partial class TvProgramBadge : UserControl
         DependencyProperty.Register(nameof(Mark), typeof(TvProgramMark), typeof(TvProgramBadge),
             new PropertyMetadata(TvProgramMark.None, (sender, _) => ((TvProgramBadge)sender).Show()));
 
+    // Over a picture of any brightness: a ground of its own, not a wash.
+    private static readonly Brush LiveGround = TvLook.Solid(TvLook.FromHex("#DC2626"));
+    private static readonly Brush DarkGround = TvLook.Solid(Windows.UI.Color.FromArgb(0xB3, 0, 0, 0));
+    private static readonly Brush DarkEdge = TvLook.Solid(Windows.UI.Color.FromArgb(0x4D, 0xFF, 0xFF, 0xFF));
+
     private const double Ground = 0.1;
     private const double Edge = 0.3;
 
@@ -41,6 +46,9 @@ public sealed partial class TvProgramBadge : UserControl
         set => SetValue(MarkProperty, value);
     }
 
+    /// <summary>It stands over the player's picture.</summary>
+    public bool IsOverPicture { get; set; }
+
     /// <summary>Colors a mark's box and its text: red for live, blue for a premiere and a first airing.</summary>
     internal static void Paint(Border box, TextBlock text, bool isLive)
     {
@@ -63,6 +71,12 @@ public sealed partial class TvProgramBadge : UserControl
             TvProgramMark.Premiere => "web.tv.detail.premiere",
             _ => "web.tv.onNow.new",
         }));
+        if (IsOverPicture)
+        {
+            _text.Foreground = TvLook.White;
+            (_box.Background, _box.BorderBrush) = Mark == TvProgramMark.Live ? (LiveGround, null) : (DarkGround, DarkEdge);
+            return;
+        }
         Paint(_box, _text, Mark == TvProgramMark.Live);
     }
 }

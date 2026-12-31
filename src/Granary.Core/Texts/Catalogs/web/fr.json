@@ -1549,6 +1549,12 @@
       "value": "Hôte"
     }
   ],
+  "watchParty.soloGuard.confirm": [
+    {
+      "type": 0,
+      "value": "Quitter et lire"
+    }
+  ],
   "watchParty.strip.guest": [
     {
       "type": 0,
@@ -24409,6 +24415,12 @@
       "value": "Le lien d’invitation n’est pas encore prêt."
     }
   ],
+  "web.player.room.leave": [
+    {
+      "type": 0,
+      "value": "Quitter la Watch Party"
+    }
+  ],
   "web.player.room.noticeTitle": [
     {
       "type": 0,
@@ -31365,6 +31377,12 @@
       "value": "Ce serveur n’autorise pas la modification du minutage des sous-titres."
     }
   ],
+  "web.subtitles.menu.tracksLabel": [
+    {
+      "type": 0,
+      "value": "Pistes de sous-titres"
+    }
+  ],
   "web.subtitles.menu.translateWithAi": [
     {
       "type": 0,
@@ -32486,6 +32504,16 @@
       "value": " des favoris"
     }
   ],
+  "web.tv.channel.watch": [
+    {
+      "type": 0,
+      "value": "Regarder "
+    },
+    {
+      "type": 1,
+      "value": "channel"
+    }
+  ],
   "web.tv.collections.description": [
     {
       "type": 0,
@@ -32566,6 +32594,18 @@
     {
       "type": 0,
       "value": ". Réactivez-la dans Collections."
+    }
+  ],
+  "web.tv.continue.label": [
+    {
+      "type": 0,
+      "value": "Reprendre la lecture"
+    }
+  ],
+  "web.tv.continue.resume": [
+    {
+      "type": 0,
+      "value": "Reprendre"
     }
   ],
   "web.tv.credit.actor": [
@@ -32704,6 +32744,18 @@
     {
       "type": 1,
       "value": "channel"
+    }
+  ],
+  "web.tv.detail.watch": [
+    {
+      "type": 0,
+      "value": "Regarder"
+    }
+  ],
+  "web.tv.detail.watchNow": [
+    {
+      "type": 0,
+      "value": "Regarder ce qui passe en ce moment"
     }
   ],
   "web.tv.favorite.saveFailed": [
@@ -32915,6 +32967,16 @@
       "value": "Sport"
     }
   ],
+  "web.tv.lastTuned.resume": [
+    {
+      "type": 0,
+      "value": "Reprendre "
+    },
+    {
+      "type": 1,
+      "value": "channel"
+    }
+  ],
   "web.tv.live.atLive": [
     {
       "type": 0,
@@ -33011,6 +33073,18 @@
       },
       "offset": 0,
       "pluralType": "cardinal"
+    }
+  ],
+  "web.tv.live.captions.off": [
+    {
+      "type": 0,
+      "value": "Désactiver les sous-titres"
+    }
+  ],
+  "web.tv.live.captions.on": [
+    {
+      "type": 0,
+      "value": "Activer les sous-titres"
     }
   ],
   "web.tv.live.cover.connecting": [
@@ -33281,6 +33355,18 @@
       "value": "Le flux de la chaîne a redémarré, la lecture reprend donc en direct."
     }
   ],
+  "web.tv.live.retry": [
+    {
+      "type": 0,
+      "value": "Réessayer"
+    }
+  ],
+  "web.tv.live.rewind": [
+    {
+      "type": 0,
+      "value": "Retour en arrière"
+    }
+  ],
   "web.tv.live.starting.long": [
     {
       "type": 0,
@@ -33504,6 +33590,12 @@
       "value": "Collections et groupes"
     }
   ],
+  "web.tv.player.channelDown": [
+    {
+      "type": 0,
+      "value": "Chaîne précédente"
+    }
+  ],
   "web.tv.player.channelGone.body": [
     {
       "type": 0,
@@ -33514,6 +33606,24 @@
     {
       "type": 0,
       "value": "Cette chaîne n’est pas disponible"
+    }
+  ],
+  "web.tv.player.channelUp": [
+    {
+      "type": 0,
+      "value": "Chaîne suivante"
+    }
+  ],
+  "web.tv.player.goLive": [
+    {
+      "type": 0,
+      "value": "Revenir au direct"
+    }
+  ],
+  "web.tv.player.live": [
+    {
+      "type": 0,
+      "value": "En direct"
     }
   ],
   "web.tv.player.nothingPlaying.between": [

@@ -18,6 +18,9 @@ public sealed class LastTvChannel(IProfileSettings settings, ILogger<LastTvChann
     private (string? Server, string? Account, string? Profile)? _savedFor;
     private string? _saved;
 
+    /// <summary>Another channel is watched now. Raised where <see cref="SaveAsync"/> is called.</summary>
+    public event EventHandler? Changed;
+
     /// <summary>The channel's id; null when none was watched yet, or it cannot be read.</summary>
     public async Task<string?> ReadAsync(CancellationToken cancellationToken = default)
     {
@@ -53,6 +56,7 @@ public sealed class LastTvChannel(IProfileSettings settings, ILogger<LastTvChann
             return;
         }
         (_savedFor, _saved) = (owner, channelId);
+        Changed?.Invoke(this, EventArgs.Empty);
         try
         {
             await settings.SaveOnDeviceAsync(Key, SettingValues.Json(channelId), cancellationToken);

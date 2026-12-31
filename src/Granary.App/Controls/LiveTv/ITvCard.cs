@@ -7,4 +7,7 @@ namespace Granary.App.Controls.LiveTv;
 internal interface ITvCard
 {
     bool ShowMenuFromKey();
+
+    /// <summary>A remote's Play watches the channel, as OK does.</summary>
+    bool WatchFromKey();
 }

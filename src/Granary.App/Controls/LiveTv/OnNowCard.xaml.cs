@@ -21,7 +21,22 @@ public sealed partial class OnNowCard : UserControl, ITvCard
 
     private const double UnplayableOpacity = 0.4;
 
-    public OnNowCard() => InitializeComponent();
+    // The play mark under the pointer.
+    private const float HoverScale = 1.1f;
+
+    private static readonly Brush QuietDisc = TvLook.Solid(Windows.UI.Color.FromArgb(0x99, 0, 0, 0));
+    private static readonly Brush Ink = TvLook.Solid(Windows.UI.Color.FromArgb(0xFF, 0, 0, 0));
+
+    private ButtonBase? _host;
+    private bool _isHovered;
+
+    public OnNowCard()
+    {
+        InitializeComponent();
+        ShowPlay();
+        Loaded += OnLoaded;
+        Unloaded += OnUnloaded;
+    }
 
     public OnNowCardViewModel? Card
     {
@@ -38,6 +53,8 @@ public sealed partial class OnNowCard : UserControl, ITvCard
 
     bool ITvCard.ShowMenuFromKey() => OnNowMenu.Show(this, Card, new FlyoutShowOptions());
 
+    bool ITvCard.WatchFromKey() => OnNowMenu.Watch(Card);
+
     // By the width it is measured at (AGENTS.md, "Items of an ItemsRepeater").
     protected override Size MeasureOverride(Size availableSize)
     {
@@ -49,9 +66,82 @@ public sealed partial class OnNowCard : UserControl, ITvCard
         return base.MeasureOverride(availableSize);
     }
 
+    private void OnLoaded(object sender, RoutedEventArgs e)
+    {
+        ForgetHost();
+        _host = HostButton();
+        if (_host is not null)
+        {
+            _host.GotFocus += OnHostFocusChanged;
+            _host.LostFocus += OnHostFocusChanged;
+        }
+        ShowPlay();
+    }
+
+    // WinUI can raise Unloaded while the card is still in the tree (DetailExtraCard): such an Unloaded changes nothing.
+    private void OnUnloaded(object sender, RoutedEventArgs e)
+    {
+        if (!IsLoaded)
+        {
+            ForgetHost();
+            _isHovered = false;
+            ShowPlay();
+        }
+    }
+
+    private void ForgetHost()
+    {
+        if (_host is not null)
+        {
+            _host.GotFocus -= OnHostFocusChanged;
+            _host.LostFocus -= OnHostFocusChanged;
+            _host = null;
+        }
+    }
+
+    // The button around the card, which takes the focus.
+    private ButtonBase? HostButton()
+    {
+        var parent = VisualTreeHelper.GetParent(this);
+        for (int depth = 0; parent is not null && depth < 3; depth++, parent = VisualTreeHelper.GetParent(parent))
+        {
+            if (parent is ButtonBase button)
+            {
+                return button;
+            }
+        }
+        return null;
+    }
+
+    private void OnHostFocusChanged(object sender, RoutedEventArgs e) => ShowPlay();
+
+    private void OnPicturePointerEntered(object sender, PointerRoutedEventArgs e)
+    {
+        _isHovered = true;
+        ShowPlay();
+    }
+
+    private void OnPicturePointerExited(object sender, PointerRoutedEventArgs e)
+    {
+        _isHovered = false;
+        ShowPlay();
+    }
+
+    // White under the pointer and with the keyboard on the card; it grows under the pointer alone, as the web's.
+    private void ShowPlay()
+    {
+        bool isLit = _isHovered || _host?.FocusState == FocusState.Keyboard;
+        PlayDisc.Background = isLit ? TvLook.White : QuietDisc;
+        PlayMark.Foreground = isLit ? Ink : TvLook.White;
+        PlayDisc.Scale = _isHovered ? new(HoverScale, HoverScale, 1) : new(1);
+    }
+
     private void OnContextRequested(UIElement sender, ContextRequestedEventArgs args) => OnNowMenu.Show(this, Card, args);
 
     public double PictureOpacity(bool isUnplayable) => isUnplayable ? UnplayableOpacity : 1;
+
+    /// <summary>Only a channel with nothing on has something to say here; every other card says by itself what it is.</summary>
+    public string? Hint(bool isWaiting, string hint) => isWaiting ? hint : null;
 
     // No chip of a program that has just ended, nor of one nobody lists: neither has a time left to say.
     public Visibility HasChip(bool isUnplayable, OnNowText text) => Chip(isUnplayable, text).Length > 0 ? Visibility.Visible : Visibility.Collapsed;

@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    What the player shows in place of a channel's picture. From the press to the first frame, and when a live channel cannot
+    play, the channel itself on a glow of its colour, what the guide has on it, and one line of what is happening (the web's
+    LiveTuneCover.tsx). Where only words help, a card with them (ChannelMessage.tsx).
+-->
+<UserControl
+    x:Class="Granary.App.Controls.LiveTv.ChannelCoverView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:Granary.App.Controls"
+    xmlns:live="using:Granary.App.Controls.LiveTv"
+    xmlns:t="using:Granary.Core.Texts"
+    IsTabStop="False">
+    <UserControl.Resources>
+        <ResourceDictionary Source="ms-appx:///Themes/SiloHud.xaml" />
+    </UserControl.Resources>
+
+    <Grid Background="Black">
+        <!-- The channel's cover. -->
+        <Grid Visibility="{x:Bind Not(Watch.Cover.IsCard), Mode=OneWay}">
+            <Border Background="{x:Bind Ground(Watch.Look), Mode=OneWay}" />
+            <ScrollViewer VerticalScrollBarVisibility="Hidden" VerticalScrollMode="Auto" IsTabStop="False">
+                <StackPanel Padding="24,80,24,48" Spacing="24" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <StackPanel Spacing="16">
+                        <live:TvChannelBadge x:Name="Badge" Channel="{x:Bind Watch.Look, Mode=OneWay}" HorizontalAlignment="Center" />
+                        <Grid HorizontalAlignment="Center" ColumnSpacing="10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="{x:Bind Watch.Look.Number, Mode=OneWay}" Visibility="{x:Bind Watch.Look.HasNumber, Mode=OneWay}"
+                                       FontSize="{x:Bind NameSize(IsTight), Mode=OneWay}" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold"
+                                       Foreground="{StaticResource SiloHudAshBrush}" Typography.NumeralAlignment="Tabular" />
+                            <TextBlock Grid.Column="1" Text="{x:Bind Watch.Look.Name, Mode=OneWay}" TextTrimming="CharacterEllipsis" CharacterSpacing="-25"
+                                       FontSize="{x:Bind NameSize(IsTight), Mode=OneWay}" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold"
+                                       Foreground="{StaticResource SiloHudPaperBrush}" />
+                        </Grid>
+                        <StackPanel Spacing="2" Visibility="{x:Bind Watch.Hud.HasProgram, Mode=OneWay}">
+                            <TextBlock Text="{x:Bind Watch.Hud.Heading, Mode=OneWay}" FontSize="{x:Bind ProgramSize(IsTight), Mode=OneWay}" TextAlignment="Center"
+                                       TextTrimming="CharacterEllipsis" Foreground="{StaticResource SiloHudPaperBrush}" />
+                            <TextBlock Text="{x:Bind TimesIn(Watch.Hud.Times, Watch.ZoneText), Mode=OneWay}" FontSize="13" TextAlignment="Center"
+                                       Foreground="{StaticResource SiloHudAshBrush}" Typography.NumeralAlignment="Tabular" />
+                        </StackPanel>
+                    </StackPanel>
+                    <StackPanel MaxWidth="448" Spacing="12">
+                        <live:WaitLine IsActive="{x:Bind Watch.Cover.HasStatus, Mode=OneWay}" Visibility="{x:Bind Watch.Cover.HasStatus, Mode=OneWay}"
+                                       HorizontalAlignment="Center" />
+                        <StackPanel Spacing="8" MinHeight="20">
+                            <TextBlock Text="{x:Bind Watch.Cover.Title, Mode=OneWay}" Visibility="{x:Bind Watch.Cover.HasTitle, Mode=OneWay}" FontSize="18"
+                                       FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" TextAlignment="Center" TextWrapping="Wrap"
+                                       Foreground="{StaticResource SiloHudPaperBrush}" AutomationProperties.HeadingLevel="Level2" />
+                            <TextBlock Text="{x:Bind Watch.Cover.Detail, Mode=OneWay}" Visibility="{x:Bind Watch.Cover.HasDetail, Mode=OneWay}" FontSize="14"
+                                       LineHeight="23" TextAlignment="Center" TextWrapping="Wrap" Foreground="{StaticResource SiloHudAshBrush}" />
+                            <TextBlock Text="{x:Bind Watch.Cover.Status, Mode=OneWay}" Visibility="{x:Bind Watch.Cover.HasStatus, Mode=OneWay}" FontSize="14"
+                                       TextAlignment="Center" TextWrapping="Wrap" Foreground="{StaticResource SiloHudAshBrush}" />
+                        </StackPanel>
+                    </StackPanel>
+                    <Button x:Name="RetryButton" Content="{x:Bind t:AppText.Get('web.tv.live.retry')}" Style="{StaticResource SiloHudPrimaryButtonStyle}"
+                            HorizontalAlignment="Center" Command="{x:Bind Watch.RetryCommand, Mode=OneWay}"
+                            Visibility="{x:Bind Watch.Cover.CanRetry, Mode=OneWay}" />
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+
+        <!-- The card. -->
+        <Grid Visibility="{x:Bind Watch.Cover.IsCard, Mode=OneWay}" Padding="24">
+            <Grid.Background>
+                <RadialGradientBrush Center="0.5,0.5" GradientOrigin="0.5,0.5" RadiusX="0.71" RadiusY="0.71">
+                    <GradientStop Offset="0" Color="#0FFFFFFF" />
+                    <GradientStop Offset="0.6" Color="#00FFFFFF" />
+                </RadialGradientBrush>
+            </Grid.Background>
+            <Border MaxWidth="448" Padding="24" CornerRadius="16" BorderThickness="1" HorizontalAlignment="Center" VerticalAlignment="Center"
+                    Background="{StaticResource SiloHudPanelBrush}" BorderBrush="{StaticResource SiloHudHairlineBrush}">
+                <StackPanel Spacing="16">
+                    <controls:HudRing Width="32" Height="32" HorizontalAlignment="Center" IsActive="{x:Bind Watch.Cover.IsBusy, Mode=OneWay}"
+                                      Visibility="{x:Bind Watch.Cover.IsBusy, Mode=OneWay}" />
+                    <Grid HorizontalAlignment="Center" ColumnSpacing="8" Visibility="{x:Bind Has(Watch.Look), Mode=OneWay, FallbackValue=Collapsed}">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <live:TvChannelBadge Channel="{x:Bind Watch.Look, Mode=OneWay}" Size="28" />
+                        <TextBlock Grid.Column="1" Text="{x:Bind Watch.Look.Label, Mode=OneWay}" FontSize="14" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                                   FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" Foreground="{StaticResource SiloHudAshBrush}" />
+                    </Grid>
+                    <TextBlock Text="{x:Bind Watch.Cover.Title, Mode=OneWay}" Visibility="{x:Bind Watch.Cover.HasTitle, Mode=OneWay}" FontSize="18"
+                               FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" TextAlignment="Center" TextWrapping="Wrap"
+                               Foreground="{StaticResource SiloHudPaperBrush}" AutomationProperties.HeadingLevel="Level2" />
+                    <TextBlock Text="{x:Bind Watch.Cover.Detail, Mode=OneWay}" Visibility="{x:Bind Watch.Cover.HasDetail, Mode=OneWay}" FontSize="14"
+                               LineHeight="23" TextAlignment="Center" TextWrapping="Wrap" Foreground="{StaticResource SiloHudAshBrush}" />
+                    <StackPanel Spacing="2" Visibility="{x:Bind Watch.Cover.HasNext, Mode=OneWay}">
+                        <TextBlock FontSize="14" TextAlignment="Center" Foreground="{StaticResource SiloHudAshBrush}" Text="{x:Bind NextLine(Watch.Cover.Next.Time), Mode=OneWay}" />
+                        <TextBlock Text="{x:Bind Watch.Cover.Next.Heading, Mode=OneWay}" FontSize="14" TextAlignment="Center" TextWrapping="Wrap" MaxLines="2"
+                                   TextTrimming="CharacterEllipsis" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold"
+                                   Foreground="{StaticResource SiloHudPaperBrush}" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

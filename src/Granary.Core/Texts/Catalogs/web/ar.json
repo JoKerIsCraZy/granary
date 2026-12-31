@@ -1603,6 +1603,12 @@
       "value": "المضيف"
     }
   ],
+  "watchParty.soloGuard.confirm": [
+    {
+      "type": 0,
+      "value": "المغادرة والتشغيل"
+    }
+  ],
   "watchParty.strip.guest": [
     {
       "type": 0,
@@ -27542,6 +27548,12 @@
       "value": "رابط الدعوة غير جاهز بعد."
     }
   ],
+  "web.player.room.leave": [
+    {
+      "type": 0,
+      "value": "مغادرة Watch Party"
+    }
+  ],
   "web.player.room.noticeTitle": [
     {
       "type": 0,
@@ -35674,6 +35686,12 @@
       "value": "لا يسمح هذا الخادم بتغيير توقيت الترجمة."
     }
   ],
+  "web.subtitles.menu.tracksLabel": [
+    {
+      "type": 0,
+      "value": "مسارات الترجمة"
+    }
+  ],
   "web.subtitles.menu.translateWithAi": [
     {
       "type": 0,
@@ -37052,6 +37070,16 @@
       "value": " من المفضلة"
     }
   ],
+  "web.tv.channel.watch": [
+    {
+      "type": 0,
+      "value": "مشاهدة "
+    },
+    {
+      "type": 1,
+      "value": "channel"
+    }
+  ],
   "web.tv.collections.description": [
     {
       "type": 0,
@@ -37132,6 +37160,18 @@
     {
       "type": 0,
       "value": " مرة أخرى. أعد تشغيلها في «المجموعات»."
+    }
+  ],
+  "web.tv.continue.label": [
+    {
+      "type": 0,
+      "value": "متابعة المشاهدة"
+    }
+  ],
+  "web.tv.continue.resume": [
+    {
+      "type": 0,
+      "value": "استئناف"
     }
   ],
   "web.tv.credit.actor": [
@@ -37270,6 +37310,18 @@
     {
       "type": 1,
       "value": "channel"
+    }
+  ],
+  "web.tv.detail.watch": [
+    {
+      "type": 0,
+      "value": "مشاهدة"
+    }
+  ],
+  "web.tv.detail.watchNow": [
+    {
+      "type": 0,
+      "value": "مشاهدة ما يُعرض الآن"
     }
   ],
   "web.tv.favorite.saveFailed": [
@@ -37509,6 +37561,16 @@
       "value": "رياضة"
     }
   ],
+  "web.tv.lastTuned.resume": [
+    {
+      "type": 0,
+      "value": "استئناف "
+    },
+    {
+      "type": 1,
+      "value": "channel"
+    }
+  ],
   "web.tv.live.atLive": [
     {
       "type": 0,
@@ -37693,6 +37755,18 @@
       },
       "offset": 0,
       "pluralType": "cardinal"
+    }
+  ],
+  "web.tv.live.captions.off": [
+    {
+      "type": 0,
+      "value": "إيقاف الترجمة"
+    }
+  ],
+  "web.tv.live.captions.on": [
+    {
+      "type": 0,
+      "value": "تشغيل الترجمة"
     }
   ],
   "web.tv.live.cover.connecting": [
@@ -37995,6 +38069,18 @@
       "value": "أُعيد تشغيل بث القناة، لذا يُستأنف التشغيل من البث المباشر."
     }
   ],
+  "web.tv.live.retry": [
+    {
+      "type": 0,
+      "value": "إعادة المحاولة"
+    }
+  ],
+  "web.tv.live.rewind": [
+    {
+      "type": 0,
+      "value": "الإرجاع"
+    }
+  ],
   "web.tv.live.starting.long": [
     {
       "type": 0,
@@ -38254,6 +38340,12 @@
       "value": "المجموعات والفئات"
     }
   ],
+  "web.tv.player.channelDown": [
+    {
+      "type": 0,
+      "value": "القناة السابقة"
+    }
+  ],
   "web.tv.player.channelGone.body": [
     {
       "type": 0,
@@ -38264,6 +38356,24 @@
     {
       "type": 0,
       "value": "هذه القناة غير متاحة"
+    }
+  ],
+  "web.tv.player.channelUp": [
+    {
+      "type": 0,
+      "value": "القناة التالية"
+    }
+  ],
+  "web.tv.player.goLive": [
+    {
+      "type": 0,
+      "value": "الانتقال إلى البث المباشر"
+    }
+  ],
+  "web.tv.player.live": [
+    {
+      "type": 0,
+      "value": "مباشر"
     }
   ],
   "web.tv.player.nothingPlaying.between": [

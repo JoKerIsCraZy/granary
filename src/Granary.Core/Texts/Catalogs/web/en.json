@@ -1527,6 +1527,12 @@
       "value": "Host"
     }
   ],
+  "watchParty.soloGuard.confirm": [
+    {
+      "type": 0,
+      "value": "Leave and play"
+    }
+  ],
   "watchParty.strip.guest": [
     {
       "type": 0,
@@ -23115,6 +23121,12 @@
       "value": "Invite link is not ready yet."
     }
   ],
+  "web.player.room.leave": [
+    {
+      "type": 0,
+      "value": "Leave Watch Party"
+    }
+  ],
   "web.player.room.noticeTitle": [
     {
       "type": 0,
@@ -29559,6 +29571,12 @@
       "value": "This server doesn't allow changing subtitle timing."
     }
   ],
+  "web.subtitles.menu.tracksLabel": [
+    {
+      "type": 0,
+      "value": "Subtitle tracks"
+    }
+  ],
   "web.subtitles.menu.translateWithAi": [
     {
       "type": 0,
@@ -30563,6 +30581,16 @@
       "value": " from favorites"
     }
   ],
+  "web.tv.channel.watch": [
+    {
+      "type": 0,
+      "value": "Watch "
+    },
+    {
+      "type": 1,
+      "value": "channel"
+    }
+  ],
   "web.tv.collections.description": [
     {
       "type": 0,
@@ -30639,6 +30667,18 @@
     {
       "type": 0,
       "value": " again. Turn it back on in Collections."
+    }
+  ],
+  "web.tv.continue.label": [
+    {
+      "type": 0,
+      "value": "Continue watching"
+    }
+  ],
+  "web.tv.continue.resume": [
+    {
+      "type": 0,
+      "value": "Resume"
     }
   ],
   "web.tv.credit.actor": [
@@ -30777,6 +30817,18 @@
     {
       "type": 1,
       "value": "channel"
+    }
+  ],
+  "web.tv.detail.watch": [
+    {
+      "type": 0,
+      "value": "Watch"
+    }
+  ],
+  "web.tv.detail.watchNow": [
+    {
+      "type": 0,
+      "value": "Watch what’s on now"
     }
   ],
   "web.tv.favorite.saveFailed": [
@@ -30977,6 +31029,16 @@
       "value": "Sports"
     }
   ],
+  "web.tv.lastTuned.resume": [
+    {
+      "type": 0,
+      "value": "Resume "
+    },
+    {
+      "type": 1,
+      "value": "channel"
+    }
+  ],
   "web.tv.live.atLive": [
     {
       "type": 0,
@@ -31049,6 +31111,18 @@
       },
       "offset": 0,
       "pluralType": "cardinal"
+    }
+  ],
+  "web.tv.live.captions.off": [
+    {
+      "type": 0,
+      "value": "Turn captions off"
+    }
+  ],
+  "web.tv.live.captions.on": [
+    {
+      "type": 0,
+      "value": "Turn captions on"
     }
   ],
   "web.tv.live.cover.connecting": [
@@ -31303,6 +31377,18 @@
       "value": "The channel's stream restarted, so it picks up at live."
     }
   ],
+  "web.tv.live.retry": [
+    {
+      "type": 0,
+      "value": "Try again"
+    }
+  ],
+  "web.tv.live.rewind": [
+    {
+      "type": 0,
+      "value": "Rewind"
+    }
+  ],
   "web.tv.live.starting.long": [
     {
       "type": 0,
@@ -31503,6 +31589,12 @@
       "value": "Collections and groups"
     }
   ],
+  "web.tv.player.channelDown": [
+    {
+      "type": 0,
+      "value": "Previous channel"
+    }
+  ],
   "web.tv.player.channelGone.body": [
     {
       "type": 0,
@@ -31513,6 +31605,24 @@
     {
       "type": 0,
       "value": "This channel isn’t available"
+    }
+  ],
+  "web.tv.player.channelUp": [
+    {
+      "type": 0,
+      "value": "Next channel"
+    }
+  ],
+  "web.tv.player.goLive": [
+    {
+      "type": 0,
+      "value": "Go to live"
+    }
+  ],
+  "web.tv.player.live": [
+    {
+      "type": 0,
+      "value": "Live"
     }
   ],
   "web.tv.player.nothingPlaying.between": [

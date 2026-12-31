@@ -572,31 +572,42 @@ View models build `MediaCard`s with the texts already worded; the controls only 
   dialog with a switch for each) and the layout: Cards, Shelves or List. Below 1024 px the last ones show their pictures
   alone, below 820 px they take a line of their own, below 620 px the search does too. Hiding a collection says so in a box over
   the channels, with Undo.
+  - **Continue watching** (`ContinueChannel`, the web's `ContinueWatching.tsx`), above the channels, except in a search or with a
+    program type: the channel this PC watched last, in a panel (radius 16, #1C1C20) with the program's picture over its right
+    62 %, which dissolves into it. A chip with the words, the channel and the times; the title (24 px ExtraBold, two lines), its
+    second line, what it is about (two lines), how far it is; at the right foot Resume, the page's one filled button, and
+    Details. Below 960 px of width the buttons stand under the words, below 640 px the picture is behind all of it. The
+    channel need not be in the lists shown; one the profile can no longer watch is not offered.
   - **Cards** (`OnNowCard`), at least 232 px wide and as many as fit, 20 px apart: the program's picture (16:9, radius 12;
     a poster stands whole over a blur of itself; without a picture the channel's color with its logo or letters), the
-    time left at its top left, the star in a dark disc at its top right, a 4 px bar in the channel's color along its
+    time left at its top left, the star in a dark disc at its top right, a play mark (36 px, black 60 %) at its bottom right,
+    white under the pointer and with the keyboard on the card, and a 4 px bar in the channel's color along its
     foot; under it the channel (logo tile, number, name) with Details, the title (16 px semibold, two lines) with LIVE or
     NEW, its second line, and "Next 9:00 PM Title". A card keeps the room of the lines it has not got, so a row's cards are as high as
-    one another. A channel with nothing on shows a striped field; one that cannot be played is dimmed and says so.
+    one another. A channel with nothing on shows a striped field; one that cannot be played is dimmed and says so. Neither
+    has the play mark; a channel made of the library's titles says when pointed at that it starts by itself.
   - **Shelves** (`OnNowShelf`): the favorites and each collection, its name (18 px Bold) with its count, See all when there
     are more, two arrows, and 296 px cards that scroll out to the window's edge; after them "Other channels" with those in no
     collection. A lineup of more than 40 channels opens so until the profile picks a layout; a filter or a search
     shows cards.
   - **List** (`OnNowRow`): one 56 px row per channel with a line between them: the channel, a 96 px picture, what is on, the
-    time left with its bar, what follows where there is room, the star and Details.
-  - A click opens the program's details (`ProgramSheet`), a 448 px panel (#141417) from the right over the dimmed page: the
-    picture with a round close button, ON NOW, the channel with its star, the times, the title (20 px Bold), Open in library
-    when the library has it, its facts as small chips (type with its color, LIVE, NEW, rating, year, genres), how far it is,
+    time left with its bar, what follows where there is room, the star, Details and Watch.
+  - A click watches the channel (see Player, "A channel of Live TV"), as OK and Play on a remote do. In a Watch Party it
+    asks first: "Leave Watch Party", with what leaving means, and Leave and play.
+  - **Details** opens the program's (`ProgramSheet`), a 448 px panel (#141417) from the right over the dimmed page: the
+    picture with a round close button, ON NOW, the channel with its star, the times, the title (20 px Bold), Watch
+    (filled; "Watch what's on now", quieter, for a program that has ended), Open in library when the library has it, its
+    facts as small chips (type with its color, LIVE, NEW, rating, year, genres), how far it is,
     the description (four lines, then More), the credits (closed until pressed) and up to what is known next. Esc,
     Back, the button and a click beside it close it, and the focus returns to the channel. The panel keeps the arrow keys;
     where nothing more can take the focus, they scroll it.
-  - The menu key or a right click on a card offers Details and the favorite, since the small buttons on it are the mouse's: the
-    arrow keys go from channel to channel.
+  - The menu key or a right click on a card offers Watch, Details and the favorite, since the small buttons on it are the
+    mouse's: the arrow keys go from channel to channel.
   - While it loads, places in the cards' or rows' size pulse. Nothing to show says why, with the way out (Clear search, All types,
     All groups); a failure says so with Try again. Without Live TV on the server the sidebar has no entry, and the page says
     that it is not available.
   - The page keeps the layout, favorites and the collection or group for each profile on this PC, as the web does in its
-    browser. The web's Full Guide and watching a channel are not here yet.
+    browser. The web's Full Guide is not here yet.
 - Notifications (`NotificationsPage`, the web's `pages/Notifications.tsx`): one centred column of the web's width with
   the bell and title, Mark all read while anything is unread, Preferences (a flyout with the master switch and
   Favorites, Watchlist, Continue Watching, Next Up, read each time it opens and saved at once), All and "Unread (3)",
@@ -2473,6 +2484,28 @@ for the window that the app, the player and a trailer share; `AppWindow`'s full-
   manifest describes it: Container, Size, Video codec, Video range type (HDR or SDR), and the codec and channels of the
   audio track that plays. A file that will not play shows the failed screen with Granary's own "This download can't be played. Try
   again, or delete it and download it again." and Retry: the words name what the button beside them does.
+- **A channel of Live TV** (`PlayerPage.Channel.cs`, `Controls/LiveTv`, the web's `pages/tv/TVWatch.tsx` with
+  `player/components/ChannelOverlay.tsx`, `LiveTuneCover.tsx` and `ChannelMessage.tsx`) plays in the same player. A scheduled one
+  plays the library's titles one after the other, a live one a stream. What differs:
+  - At the bottom left, over the seek bar, the channel (`ChannelHeader`): its number and name, the program (20 px) with LIVE or NEW,
+    its times with the zone, the episode and the time left, and "Next 9:00 PM Title". The transport stands at the left
+    edge of the row of buttons, without the title.
+  - At the top right a glass bar (`ChannelBar`): the star, and the channel before and after. Holding one goes on through the
+    channels and tunes the one it stops at. There is no Minimize, since a channel does not play on as the bar.
+  - **Seek bar**: on a scheduled channel the program's own, up to where the channel is now; a line marks that place, and the viewer
+    can go back in the program, not ahead of the channel. On a live one (`LiveTimelineBar`) the bar is as long as the server
+    keeps the picture, its right end is live, and what can be reached is lighter. "12s behind" stands at its left while the
+    viewer is. Beside both, LIVE (`LiveButton`): lit at live, else the way back there.
+  - **Cover** (`ChannelCoverView`): from the press to the first picture the channel's logo on a glow of its color, with the
+    program and one line of what is happening ("Tuning…", "Reconnecting…"). A channel with nothing on, one that is gone or one
+    that will not play says so on a card, with Try again where that can help, and with what comes next.
+  - A live channel with one track of captions has a button that turns them on and off instead of the subtitle menu. Speed, sleep at
+    the end of the episode, Add Subtitles, AI subtitles, the marker editor, the next episode and Report an issue are not there, nor
+    are the delays and the appearance of the subtitles on a live one.
+  - Keys: Page Up and Page Down, and a remote's Channel up and down (which come as WM_APPCOMMAND), change the channel; L and End go
+    to live; on a live channel Left and Right skip in what can be reached, by the profile's skip times.
+  - Nothing of it reaches Continue Watching or the history. The channel watched for five seconds is the one the Live page
+    continues with.
 - **Notices** (the web's PlaybackNoticeOverlay): a message from the server or an administrator (the control lane,
   api-contract 12.1) shows below the top bar, centred, at most 576 px wide: a card like the player's panels (radius 16, a
   hairline) with a 4 px rule along its leading edge, sky blue or amber while the server restarts or shuts down, the title

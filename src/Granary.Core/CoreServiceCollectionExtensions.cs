@@ -373,6 +373,7 @@ public static class CoreServiceCollectionExtensions
         services.AddTransient<ViewModels.LiveTv.LiveTvViewModel>();
         // Watching a channel. The address of a live stream is the right to it: its requests are not logged.
         services.AddSingleton<LastTvChannel>();
+        services.AddSingleton<ChannelOpener>();
         services.AddSingleton<LiveHevcMarks>();
         services.AddHttpClient(LivePlaylistReader.HttpClientName, client => client.Timeout = TimeSpan.FromSeconds(10)).RemoveAllLoggers();
         services.AddTransient<LivePlaylistReader>();

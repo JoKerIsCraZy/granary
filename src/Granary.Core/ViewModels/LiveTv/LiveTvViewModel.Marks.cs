@@ -168,6 +168,7 @@ public sealed partial class LiveTvViewModel
         {
             list.Invalidate();
         }
+        Continue.Refresh();
         return ReloadLineupAsync();
     }
 

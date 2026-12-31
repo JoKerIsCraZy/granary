@@ -3,6 +3,7 @@ using System.Web;
 using Granary.Core.Api.Images;
 using Granary.Core.Api.LiveTv;
 using Granary.Core.LiveTv;
+using Granary.Core.LiveTv.Watch;
 using Granary.Core.ViewModels.LiveTv;
 using Granary.Tests.Browse;
 using Granary.Tests.Fakes;
@@ -39,6 +40,7 @@ internal sealed class LiveTvHarness : IDisposable
         TimeZone = new LiveTvTimeZone(Settings, Library.Logs.For<LiveTvTimeZone>());
         Choices = NewChoices();
         ServerClock = new LiveTvClock(Clock);
+        LastChannel = new LastTvChannel(Settings, Library.Logs.For<LastTvChannel>());
     }
 
     public LibraryHarness Library { get; } = new();
@@ -60,6 +62,8 @@ internal sealed class LiveTvHarness : IDisposable
     public LiveTvChoices Choices { get; }
 
     public LiveTvClock ServerClock { get; }
+
+    public LastTvChannel LastChannel { get; }
 
     /// <summary>The lineup's channels, as items of what is on now.</summary>
     public List<Entry> Channels { get; } = [];
@@ -86,8 +90,8 @@ internal sealed class LiveTvHarness : IDisposable
 
     public LiveTvChoices NewChoices() => new(ChoicesPath, Library.Session, Library.Logs.For<LiveTvChoices>());
 
-    public LiveTvViewModel Create() => new(Library.Session, Api, Feature, Changes, ServerClock, TimeZone, Choices,
-        new ImageParameterCache(new ImagesApi(Library.Silo.Http), Library.Logs.For<ImageParameterCache>()), Library.Navigation, Clock,
+    public LiveTvViewModel Create() => new(Library.Session, Api, Feature, Changes, ServerClock, TimeZone, Choices, LastChannel,
+        new ChannelOpener(Library.Navigation), new ImageParameterCache(new ImagesApi(Library.Silo.Http), Library.Logs.For<ImageParameterCache>()), Library.Navigation, Clock,
         Library.Logs.For<LiveTvViewModel>());
 
     /// <summary>The page, open, with everything it reads at first read.</summary>

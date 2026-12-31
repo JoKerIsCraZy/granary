@@ -1517,6 +1517,12 @@
       "value": "主持人"
     }
   ],
+  "watchParty.soloGuard.confirm": [
+    {
+      "type": 0,
+      "value": "离开并播放"
+    }
+  ],
   "watchParty.strip.guest": [
     {
       "type": 0,
@@ -21842,6 +21848,12 @@
       "value": "邀请链接尚未就绪。"
     }
   ],
+  "web.player.room.leave": [
+    {
+      "type": 0,
+      "value": "离开Watch Party"
+    }
+  ],
   "web.player.room.noticeTitle": [
     {
       "type": 0,
@@ -27850,6 +27862,12 @@
       "value": "此服务器不允许更改字幕时间轴。"
     }
   ],
+  "web.subtitles.menu.tracksLabel": [
+    {
+      "type": 0,
+      "value": "字幕轨道"
+    }
+  ],
   "web.subtitles.menu.translateWithAi": [
     {
       "type": 0,
@@ -28765,6 +28783,16 @@
       "value": "channel"
     }
   ],
+  "web.tv.channel.watch": [
+    {
+      "type": 0,
+      "value": "观看"
+    },
+    {
+      "type": 1,
+      "value": "channel"
+    }
+  ],
   "web.tv.collections.description": [
     {
       "type": 0,
@@ -28841,6 +28869,18 @@
     {
       "type": 0,
       "value": "。请在合集中重新开启它。"
+    }
+  ],
+  "web.tv.continue.label": [
+    {
+      "type": 0,
+      "value": "继续观看"
+    }
+  ],
+  "web.tv.continue.resume": [
+    {
+      "type": 0,
+      "value": "继续"
     }
   ],
   "web.tv.credit.actor": [
@@ -28979,6 +29019,18 @@
     {
       "type": 0,
       "value": "即将播放"
+    }
+  ],
+  "web.tv.detail.watch": [
+    {
+      "type": 0,
+      "value": "观看"
+    }
+  ],
+  "web.tv.detail.watchNow": [
+    {
+      "type": 0,
+      "value": "观看正在播出的内容"
     }
   ],
   "web.tv.favorite.saveFailed": [
@@ -29168,6 +29220,16 @@
       "value": "体育"
     }
   ],
+  "web.tv.lastTuned.resume": [
+    {
+      "type": 0,
+      "value": "继续观看"
+    },
+    {
+      "type": 1,
+      "value": "channel"
+    }
+  ],
   "web.tv.live.atLive": [
     {
       "type": 0,
@@ -29224,6 +29286,18 @@
       },
       "offset": 0,
       "pluralType": "cardinal"
+    }
+  ],
+  "web.tv.live.captions.off": [
+    {
+      "type": 0,
+      "value": "关闭字幕"
+    }
+  ],
+  "web.tv.live.captions.on": [
+    {
+      "type": 0,
+      "value": "开启字幕"
     }
   ],
   "web.tv.live.cover.connecting": [
@@ -29462,6 +29536,18 @@
       "value": "频道的串流已重启，因此将从直播点继续。"
     }
   ],
+  "web.tv.live.retry": [
+    {
+      "type": 0,
+      "value": "重试"
+    }
+  ],
+  "web.tv.live.rewind": [
+    {
+      "type": 0,
+      "value": "回退"
+    }
+  ],
   "web.tv.live.starting.long": [
     {
       "type": 0,
@@ -29651,6 +29737,12 @@
       "value": "合集和分组"
     }
   ],
+  "web.tv.player.channelDown": [
+    {
+      "type": 0,
+      "value": "上一个频道"
+    }
+  ],
   "web.tv.player.channelGone.body": [
     {
       "type": 0,
@@ -29661,6 +29753,24 @@
     {
       "type": 0,
       "value": "此频道不可用"
+    }
+  ],
+  "web.tv.player.channelUp": [
+    {
+      "type": 0,
+      "value": "下一个频道"
+    }
+  ],
+  "web.tv.player.goLive": [
+    {
+      "type": 0,
+      "value": "回到直播"
+    }
+  ],
+  "web.tv.player.live": [
+    {
+      "type": 0,
+      "value": "直播"
     }
   ],
   "web.tv.player.nothingPlaying.between": [

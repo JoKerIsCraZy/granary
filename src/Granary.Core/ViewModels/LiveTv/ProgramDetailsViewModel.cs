@@ -50,12 +50,14 @@ public sealed partial class ProgramDetailsViewModel : ObservableObject
     }
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(WatchLabel))]
     public partial TvChannelLook Channel { get; private set; }
 
     [ObservableProperty]
     public partial TvArtworkLook Artwork { get; private set; }
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(WatchText))]
     public partial ProgramDetailsText Text { get; private set; }
 
     [ObservableProperty]
@@ -90,6 +92,12 @@ public sealed partial class ProgramDetailsViewModel : ObservableObject
     public bool HasAbout => About.Length > 0;
 
     public bool HasCredits => Credits.Count > 0;
+
+    /// <summary>"Watch", or "Watch what's on now" for a program that is not on: its channel can be watched all the same.</summary>
+    public string WatchText => AppText.Get(Text.IsOn ? "web.tv.detail.watch" : "web.tv.detail.watchNow");
+
+    /// <summary>"Watch 12 Daily News".</summary>
+    public string WatchLabel => AppText.Get("web.tv.channel.watch", ("channel", Channel.Label));
 
     public string FavoriteLabel =>
         AppText.Get(IsFavorite ? "web.tv.channel.removeFavorite" : "web.tv.channel.addFavorite", ("channel", Channel.Label));
@@ -144,6 +152,9 @@ public sealed partial class ProgramDetailsViewModel : ObservableObject
     private Task ToggleFavoriteAsync() => _host.SetFavoriteAsync(_item.Channel.Id, !IsFavorite);
 
     [RelayCommand]
+    private Task WatchAsync() => _host.WatchAsync(_item.Channel.Id);
+
+    [RelayCommand]
     private void OpenInLibrary()
     {
         if (LibraryItem is { } item)
@@ -191,7 +202,7 @@ public sealed partial class ProgramDetailsViewModel : ObservableObject
         _readAt = _time.GetUtcNow();
         try
         {
-            var answer = await _host.ReadChannelAsync(_item.Channel.Id, token);
+            var answer = await _host.ReadChannelAsync(_item.Channel.Id, isWide: false, token);
             token.ThrowIfCancellationRequested();
             // One that names nothing on air is of the moment the program ended: what is shown stays.
             if (answer.Items is [{ Now.Program.IsUnlisted: false } item, ..])

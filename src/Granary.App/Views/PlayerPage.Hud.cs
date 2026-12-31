@@ -46,11 +46,14 @@ public sealed partial class PlayerPage
         ApplyHud();
     }
 
+    // At the size the page has, when what plays asks for other controls.
+    private void ArrangeHud() => ArrangeHud(new Size(ActualWidth, ActualHeight));
+
     private void ArrangeHud(Size size)
     {
         TopScrim.Height = Math.Min(size.Height, Math.Max(TopScrimMin, size.Height * TopScrimShare));
         BottomScrim.Height = Math.Min(size.Height, Math.Max(BottomScrimMin, size.Height * BottomScrimShare));
-        var hud = PlayerHudLayout.For(size.Width);
+        var hud = PlayerHudLayout.For(size.Width, ViewModel.IsLiveChannel);
         if (!hud.Equals(Hud))
         {
             // A menu would stay over a button that has moved or gone into More.
@@ -64,6 +67,7 @@ public sealed partial class PlayerPage
     private void ApplyHud()
     {
         ArrangeBarButtons();
+        ArrangeTransport();
         PlaceVolumeSlider();
         AudioMenu.FlyoutPresenterStyle = (Style)Resources[Hud.IsCompact ? "SiloHudFixedMenuStyle" : "SiloHudAudioMenuStyle"];
         SubtitleMenu.FlyoutPresenterStyle = (Style)Resources[Hud.IsCompact ? "SiloHudFixedMenuStyle" : "SiloHudSubtitleMenuStyle"];
@@ -71,6 +75,23 @@ public sealed partial class PlayerPage
         // row, up to it over the picture.
         SeekBar.XYFocusDown = Hud.IsTransportOverPicture ? null : PlayPauseButton;
         SeekBar.XYFocusUp = Hud.IsTransportOverPicture ? PlayPauseButton : null;
+        LiveTimeline.XYFocusDown = PlayPauseButton;
+    }
+
+    // A live channel's transport is three plain icons at the left, Play first, as the web's LiveControls.tsx; a title's stands
+    // in the middle with Play between the skips.
+    private void ArrangeTransport()
+    {
+        var buttons = Transport.Children;
+        int place = Hud.IsLive ? 1 : 2;
+        int at = buttons.IndexOf(PlayPauseButton);
+        if (at != place)
+        {
+            buttons.Move((uint)at, (uint)place);
+        }
+        PlayPauseButton.Style = (Style)Resources[Hud.IsLive ? "SiloHudIconButtonStyle" : "SiloHudPlayButtonStyle"];
+        SkipBackButton.Style = SkipForwardButton.Style = (Style)Resources[Hud.IsLive ? "SiloHudIconButtonStyle" : "SiloHudTransportButtonStyle"];
+        ShowLiveSkips();
     }
 
     private void OnMenuOpening(object? sender, object e)
@@ -188,11 +209,11 @@ public sealed partial class PlayerPage
 
     public Thickness DockPadding(bool isTight) => isTight ? new(16, 16, 16, 12) : new(32, 16, 32, 32);
 
-    public Thickness DockRowMargin(bool isCompact) => new(0, isCompact ? 4 : 12, 0, 0);
+    public Thickness DockRowMargin(bool isCompact, bool isLive) => new(0, isLive ? 0 : isCompact ? 4 : 12, 0, 0);
 
-    public double TimesGap(bool isCompact, bool isTight) => !isCompact ? 0 : isTight ? 8 : 12;
+    public double TimesGap(bool isCompact, bool isTight, bool isChannel) => !isCompact && !isChannel ? 0 : isTight ? 8 : 12;
 
-    public double TransportGap(bool isCompact, bool isTight) => isCompact && !isTight ? 20 : 12;
+    public double TransportGap(bool isCompact, bool isTight, bool isLive) => isLive ? isTight ? 4 : 6 : isCompact && !isTight ? 20 : 12;
 
     public double TitleSize(bool isCompact) => isCompact ? 20 : 18;
 
@@ -205,10 +226,12 @@ public sealed partial class PlayerPage
     public Visibility ShowsSettingsLabel(string label, bool showsLabel) =>
         showsLabel && label.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
 
-    public Geometry PlayPauseIcon(bool isPaused) => HudIcons.Draw(isPaused ? "Play" : "Pause", 26);
+    public double PlayPauseSize(bool isLive) => isLive ? 22 : 26;
+
+    public Geometry PlayPauseIcon(bool isPaused, bool isLive) => HudIcons.Draw(isPaused ? "Play" : "Pause", PlayPauseSize(isLive));
 
     // The play triangle's weight sits left of its box; one pixel to the right it looks centred in the disc.
-    public Thickness PlayPauseIconMargin(bool isPaused) => isPaused ? new(2, 0, 0, 0) : new(0);
+    public Thickness PlayPauseIconMargin(bool isPaused, bool isLive) => isPaused && !isLive ? new(2, 0, 0, 0) : new(0);
 
     public Geometry SubtitleIcon(bool isOn) => HudIcons.Draw(isOn ? "Captions" : "CaptionsOff", 22);
 
@@ -240,7 +263,14 @@ public sealed partial class PlayerPage
     public string AudioToolTip(bool canChoose) =>
         AppText.Get(canChoose ? "web.player.audioMenu.trigger" : "web.player.audioMenu.onlyOneTrack");
 
-    public string SubtitleName(string value) => AppText.Get("web.subtitles.menu.triggerWithValue", ("value", value));
+    public string SubtitleName(string value, bool isSwitch, bool isOn) =>
+        isSwitch ? CaptionSwitchText(isOn) : AppText.Get("web.subtitles.menu.triggerWithValue", ("value", value));
+
+    public string SubtitleTip(bool isSwitch, bool isOn) =>
+        isSwitch ? CaptionSwitchText(isOn) : AppText.Get("granary.player.subtitlesTooltip");
+
+    public string SubtitleHeading(bool isLiveChannel) =>
+        isLiveChannel ? AppText.Get("web.subtitles.menu.tracksLabel") : AppText.Get("web.subtitles.menu.heading");
 
     public string MoreSleepText(bool isOn, string timer) => isOn ? timer : AppText.Get("web.player.sleepTimer.trigger");
 

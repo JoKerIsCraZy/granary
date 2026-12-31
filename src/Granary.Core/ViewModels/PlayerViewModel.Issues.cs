@@ -9,7 +9,7 @@ namespace Granary.Core.ViewModels;
 // measurements. Opening the form takes them once, before the server's status read or anything typed in the form.
 public sealed partial class PlayerViewModel
 {
-    internal PlaybackReportSource? ReportSource => !HasLeft && IsPlaying && MediaInfo.Kind is PlaybackMediaKind.Movie or PlaybackMediaKind.Episode
+    internal PlaybackReportSource? ReportSource => !HasLeft && !IsChannel && IsPlaying && MediaInfo.Kind is PlaybackMediaKind.Movie or PlaybackMediaKind.Episode
         ? _playback?.ReportSource
         : null;
 

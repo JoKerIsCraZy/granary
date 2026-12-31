@@ -201,6 +201,25 @@ public sealed class PlayerBar : IEquatable<PlayerBar>
         Fill || PlaybackInfo || MiniView || (EditMarkers && canEditMarkers)
         || (isCompact && (Volume || (SleepTimer && hasSleepTimer) || (Audio && hasAudioTracks) || (Chapters && hasChapters)));
 
+    /// <summary>
+    /// The bar while the player is a TV set, as the web's: a live channel has the sound, its captions and full screen, and
+    /// Granary's own sleep timer; a program of the library keeps the title's buttons, without what would change its file or
+    /// take the player away from the channel. <paramref name="hasSettings"/> is whether the gear's menu has anything left.
+    /// </summary>
+    public PlayerBar ForChannel(bool isLive, bool hasSettings)
+    {
+        List<PlayerButton> off = [PlayerButton.EditMarkers, PlayerButton.MiniView];
+        if (isLive)
+        {
+            off.AddRange([PlayerButton.Audio, PlayerButton.Chapters, PlayerButton.PlaybackInfo, PlayerButton.Fill]);
+        }
+        if (isLive || !hasSettings)
+        {
+            off.Add(PlayerButton.Settings);
+        }
+        return new(Order, [.. _hidden, .. off]);
+    }
+
     public bool Shows(PlayerButton button) => Array.IndexOf(_hidden, button) < 0;
 
     public PlayerBar WithShown(PlayerButton button, bool shown) =>

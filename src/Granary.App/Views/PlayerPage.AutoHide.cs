@@ -183,10 +183,11 @@ public sealed partial class PlayerPage
         IsDocked = IsDocked,
         IsMiniView = IsMiniView,
         IsPointerOverWindow = countsMouseOverMiniView && IsMiniView && IsPointerOverWindow(),
-        IsPlaying = ViewModel.IsPlaying,
+        // A channel's cover has no picture for the controls to stand in the way of.
+        IsPlaying = ViewModel.IsPlaying && !ViewModel.IsCovered,
         IsPaused = ViewModel.IsPaused,
         IsBuffering = ViewModel.IsBuffering,
-        IsDraggingSeekBar = SeekBar.IsDragging,
+        IsDraggingSeekBar = SeekBar.IsDragging || LiveTimeline.IsDragging,
         HasOpenMenu = HasOpenMenu(),
         HasKeyboardFocus = HasKeyboardFocusInControls(),
         MovesThroughControls = _movesThroughControls,

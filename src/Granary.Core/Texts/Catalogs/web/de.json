@@ -1539,6 +1539,12 @@
       "value": "Gastgeber"
     }
   ],
+  "watchParty.soloGuard.confirm": [
+    {
+      "type": 0,
+      "value": "Verlassen und abspielen"
+    }
+  ],
   "watchParty.strip.guest": [
     {
       "type": 0,
@@ -23099,6 +23105,12 @@
       "value": "Der Einladungslink ist noch nicht bereit."
     }
   ],
+  "web.player.room.leave": [
+    {
+      "type": 0,
+      "value": "Watch Party verlassen"
+    }
+  ],
   "web.player.room.noticeTitle": [
     {
       "type": 0,
@@ -29587,6 +29599,12 @@
       "value": "Dieser Server erlaubt keine Änderung des Untertitel-Timings."
     }
   ],
+  "web.subtitles.menu.tracksLabel": [
+    {
+      "type": 0,
+      "value": "Untertitelspuren"
+    }
+  ],
   "web.subtitles.menu.translateWithAi": [
     {
       "type": 0,
@@ -30575,6 +30593,16 @@
       "value": " aus Favoriten entfernen"
     }
   ],
+  "web.tv.channel.watch": [
+    {
+      "type": 1,
+      "value": "channel"
+    },
+    {
+      "type": 0,
+      "value": " ansehen"
+    }
+  ],
   "web.tv.collections.description": [
     {
       "type": 0,
@@ -30647,6 +30675,18 @@
     {
       "type": 0,
       "value": " konnte nicht wieder eingeblendet werden. Schalte sie unter „Sammlungen“ wieder ein."
+    }
+  ],
+  "web.tv.continue.label": [
+    {
+      "type": 0,
+      "value": "Weiterschauen"
+    }
+  ],
+  "web.tv.continue.resume": [
+    {
+      "type": 0,
+      "value": "Fortsetzen"
     }
   ],
   "web.tv.credit.actor": [
@@ -30785,6 +30825,18 @@
     {
       "type": 1,
       "value": "channel"
+    }
+  ],
+  "web.tv.detail.watch": [
+    {
+      "type": 0,
+      "value": "Ansehen"
+    }
+  ],
+  "web.tv.detail.watchNow": [
+    {
+      "type": 0,
+      "value": "Aktuelles Programm ansehen"
     }
   ],
   "web.tv.favorite.saveFailed": [
@@ -30989,6 +31041,16 @@
       "value": "Sport"
     }
   ],
+  "web.tv.lastTuned.resume": [
+    {
+      "type": 1,
+      "value": "channel"
+    },
+    {
+      "type": 0,
+      "value": " fortsetzen"
+    }
+  ],
   "web.tv.live.atLive": [
     {
       "type": 0,
@@ -31061,6 +31123,18 @@
       },
       "offset": 0,
       "pluralType": "cardinal"
+    }
+  ],
+  "web.tv.live.captions.off": [
+    {
+      "type": 0,
+      "value": "Untertitel ausschalten"
+    }
+  ],
+  "web.tv.live.captions.on": [
+    {
+      "type": 0,
+      "value": "Untertitel einschalten"
     }
   ],
   "web.tv.live.cover.connecting": [
@@ -31315,6 +31389,18 @@
       "value": "Der Stream des Senders wurde neu gestartet, daher geht es live weiter."
     }
   ],
+  "web.tv.live.retry": [
+    {
+      "type": 0,
+      "value": "Erneut versuchen"
+    }
+  ],
+  "web.tv.live.rewind": [
+    {
+      "type": 0,
+      "value": "Zurückspulen"
+    }
+  ],
   "web.tv.live.starting.long": [
     {
       "type": 0,
@@ -31527,6 +31613,12 @@
       "value": "Sammlungen und Gruppen"
     }
   ],
+  "web.tv.player.channelDown": [
+    {
+      "type": 0,
+      "value": "Vorheriger Sender"
+    }
+  ],
   "web.tv.player.channelGone.body": [
     {
       "type": 0,
@@ -31537,6 +31629,24 @@
     {
       "type": 0,
       "value": "Dieser Sender ist nicht verfügbar"
+    }
+  ],
+  "web.tv.player.channelUp": [
+    {
+      "type": 0,
+      "value": "Nächster Sender"
+    }
+  ],
+  "web.tv.player.goLive": [
+    {
+      "type": 0,
+      "value": "Zu Live springen"
+    }
+  ],
+  "web.tv.player.live": [
+    {
+      "type": 0,
+      "value": "Live"
     }
   ],
   "web.tv.player.nothingPlaying.between": [

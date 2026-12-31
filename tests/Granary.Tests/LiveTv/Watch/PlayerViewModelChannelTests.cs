@@ -2,6 +2,7 @@ using Granary.Core.Abstractions;
 using Granary.Core.Api.Playback;
 using Granary.Core.Playback;
 using Granary.Core.ViewModels;
+using Granary.Core.ViewModels.Player;
 using Granary.Tests.Fakes;
 
 namespace Granary.Tests.LiveTv.Watch;
@@ -59,6 +60,7 @@ public sealed class PlayerViewModelChannelTests : IDisposable
         At(600);
         Assert.True(_player.CanSeek);
         Assert.False(_player.HasSkipPrompt);
+        Assert.InRange(_player.SeekLimitSeconds, 600, 602);
 
         _player.SeekTo(3000);
         Assert.InRange(_tv.Parts.Program.Seeks[^1], 600, 602);
@@ -101,6 +103,82 @@ public sealed class PlayerViewModelChannelTests : IDisposable
         _titles[^1].Raise(new ServerPlaybackStatus(ServerPlaybackPhase.Playing));
         At(10);
         Assert.Equal((true, 6000.0), (_player.CanSeek, _player.DurationSeconds));
+    }
+
+    [Fact]
+    public async Task TheBar_IsTheChannels_AndTheProfilesAgainAfterIt()
+    {
+        _tv.Scheduled.Add("c4");
+        await _player.StartAsync(PlayRequest.Channel("c3"));
+        _tv.ShowLivePicture();
+        Assert.Equal((false, false, false, true), (_player.Bar.Audio, _player.Bar.MiniView, _player.Bar.Settings, _player.Bar.Volume));
+
+        _player.Channel!.ChannelUpCommand.Execute(null);
+        _tv.Parts.Program.Raise(new ServerPlaybackStatus(ServerPlaybackPhase.Playing));
+        Assert.Equal((true, false), (_player.Bar.Audio, _player.Bar.MiniView));
+
+        await _player.StartAsync(PlayRequest.Resume("movie-1"));
+        Assert.True(_player.Bar.IsDefault);
+    }
+
+    [Fact]
+    public async Task ACoverStandsInForThePicture_UntilTheChannelHasOne()
+    {
+        _tv.Scheduled.Add("c4");
+        await _player.StartAsync(PlayRequest.Channel("c3"));
+        Assert.True(_player.IsCovered);
+        _tv.ShowLivePicture();
+        Assert.Equal((false, true), (_player.IsCovered, _player.IsLiveChannel));
+
+        _player.Channel!.ChannelUpCommand.Execute(null);
+        Assert.True(_player.IsCovered);
+        _tv.Parts.Program.Raise(new ServerPlaybackStatus(ServerPlaybackPhase.Playing));
+        Assert.Equal((false, false), (_player.IsCovered, _player.IsLiveChannel));
+
+        await _player.StartAsync(PlayRequest.Resume("movie-1"));
+        Assert.Equal((false, false), (_player.IsCovered, _player.IsLiveChannel));
+    }
+
+    [Fact]
+    public async Task AChannel_PlaysAtItsOwnSpeed()
+    {
+        _tv.Scheduled.Add("c3");
+        await _player.StartAsync(PlayRequest.Channel("c3"));
+        _tv.Parts.Program.Raise(new ServerPlaybackStatus(ServerPlaybackPhase.Playing));
+        Assert.False(_player.CanSetSpeed);
+        _player.SetSpeed(2);
+        Assert.Equal(1, _player.Speed);
+    }
+
+    [Fact]
+    public async Task TheSleepTimer_HasNoEndOfTheTitle_OnAChannel()
+    {
+        await _player.StartAsync(PlayRequest.Resume("movie-1"));
+        Assert.Contains(_player.SleepTimerOptions, option => option.Action == SleepTimerAction.EndOfTitle);
+
+        await _player.StartAsync(PlayRequest.Channel("c3"));
+        Assert.NotEmpty(_player.SleepTimerOptions);
+        Assert.DoesNotContain(_player.SleepTimerOptions, option => option.Action == SleepTimerAction.EndOfTitle);
+        _player.ChooseSleepTimer(new SleepTimerOption(SleepTimerAction.EndOfTitle, 0, ""));
+        Assert.False(_player.IsSleepTimerOn);
+    }
+
+    [Fact]
+    public async Task ALiveChannelsCaptions_HaveAButton_OnceTheStreamHasSome()
+    {
+        await _player.StartAsync(PlayRequest.Channel("c3"));
+        _tv.ShowLivePicture();
+        Assert.False(_player.HasSubtitleMenu);
+
+        _tv.ShowCaptions();
+        Assert.True(_player.HasSubtitleMenu);
+        Assert.True(_player.IsCaptionSwitch);
+        Assert.False(_player.IsSubtitleOn);
+        // None has shown yet: the one there is.
+        _player.ToggleSubtitles();
+        Assert.True(_player.IsSubtitleOn);
+        _player.ToggleSubtitles();
+        Assert.False(_player.IsSubtitleOn);
     }
 
     [Fact]

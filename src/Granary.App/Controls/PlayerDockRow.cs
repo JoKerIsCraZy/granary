@@ -80,7 +80,7 @@ internal sealed partial class PlayerDockRow : Panel
         double titleWidth = TitleWidth(width);
         double transport = Transport.DesiredSize.Width;
         double rail = Rail.DesiredSize.Width;
-        double transportLeft = _hud.IsCompact ? (width - transport) / 2 : titleWidth + FullGap;
+        double transportLeft = _hud.IsLive ? 0 : _hud.IsCompact ? (width - transport) / 2 : titleWidth + FullGap;
         double transportTop = (finalSize.Height - Transport.DesiredSize.Height) / 2;
         if (_hud.IsTransportOverPicture)
         {
@@ -97,6 +97,11 @@ internal sealed partial class PlayerDockRow : Panel
 
     private double TitleWidth(double width)
     {
+        if (_hud.IsLive)
+        {
+            // The channel and what is on it stand above the timeline.
+            return 0;
+        }
         double transport = Transport.DesiredSize.Width;
         double rail = Rail.DesiredSize.Width;
         if (_hud.IsTransportOverPicture)

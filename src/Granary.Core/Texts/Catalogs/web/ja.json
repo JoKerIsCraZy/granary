@@ -1513,6 +1513,12 @@
       "value": "ホスト"
     }
   ],
+  "watchParty.soloGuard.confirm": [
+    {
+      "type": 0,
+      "value": "退出して再生"
+    }
+  ],
   "watchParty.strip.guest": [
     {
       "type": 0,
@@ -21722,6 +21728,12 @@
       "value": "招待リンクはまだ準備できていません。"
     }
   ],
+  "web.player.room.leave": [
+    {
+      "type": 0,
+      "value": "Watch Partyから退出"
+    }
+  ],
   "web.player.room.noticeTitle": [
     {
       "type": 0,
@@ -27666,6 +27678,12 @@
       "value": "このサーバーでは字幕のタイミングを変更できません。"
     }
   ],
+  "web.subtitles.menu.tracksLabel": [
+    {
+      "type": 0,
+      "value": "字幕トラック"
+    }
+  ],
   "web.subtitles.menu.translateWithAi": [
     {
       "type": 0,
@@ -28549,6 +28567,16 @@
       "value": "をお気に入りから外す"
     }
   ],
+  "web.tv.channel.watch": [
+    {
+      "type": 1,
+      "value": "channel"
+    },
+    {
+      "type": 0,
+      "value": "を視聴"
+    }
+  ],
   "web.tv.collections.description": [
     {
       "type": 0,
@@ -28621,6 +28649,18 @@
     {
       "type": 0,
       "value": "を再表示できませんでした。コレクションでオンに戻してください。"
+    }
+  ],
+  "web.tv.continue.label": [
+    {
+      "type": 0,
+      "value": "視聴を続ける"
+    }
+  ],
+  "web.tv.continue.resume": [
+    {
+      "type": 0,
+      "value": "再開"
     }
   ],
   "web.tv.credit.actor": [
@@ -28759,6 +28799,18 @@
     {
       "type": 0,
       "value": "で次に再生"
+    }
+  ],
+  "web.tv.detail.watch": [
+    {
+      "type": 0,
+      "value": "視聴"
+    }
+  ],
+  "web.tv.detail.watchNow": [
+    {
+      "type": 0,
+      "value": "放送中の番組を見る"
     }
   ],
   "web.tv.favorite.saveFailed": [
@@ -28948,6 +29000,16 @@
       "value": "スポーツ"
     }
   ],
+  "web.tv.lastTuned.resume": [
+    {
+      "type": 1,
+      "value": "channel"
+    },
+    {
+      "type": 0,
+      "value": "を再開"
+    }
+  ],
   "web.tv.live.atLive": [
     {
       "type": 0,
@@ -29004,6 +29066,18 @@
       },
       "offset": 0,
       "pluralType": "cardinal"
+    }
+  ],
+  "web.tv.live.captions.off": [
+    {
+      "type": 0,
+      "value": "字幕をオフにする"
+    }
+  ],
+  "web.tv.live.captions.on": [
+    {
+      "type": 0,
+      "value": "字幕をオンにする"
     }
   ],
   "web.tv.live.cover.connecting": [
@@ -29242,6 +29316,18 @@
       "value": "チャンネルのストリームが再起動したため、ライブから再開します。"
     }
   ],
+  "web.tv.live.retry": [
+    {
+      "type": 0,
+      "value": "再試行"
+    }
+  ],
+  "web.tv.live.rewind": [
+    {
+      "type": 0,
+      "value": "巻き戻し"
+    }
+  ],
   "web.tv.live.starting.long": [
     {
       "type": 0,
@@ -29423,6 +29509,12 @@
       "value": "コレクションとグループ"
     }
   ],
+  "web.tv.player.channelDown": [
+    {
+      "type": 0,
+      "value": "前のチャンネル"
+    }
+  ],
   "web.tv.player.channelGone.body": [
     {
       "type": 0,
@@ -29433,6 +29525,24 @@
     {
       "type": 0,
       "value": "このチャンネルは利用できません"
+    }
+  ],
+  "web.tv.player.channelUp": [
+    {
+      "type": 0,
+      "value": "次のチャンネル"
+    }
+  ],
+  "web.tv.player.goLive": [
+    {
+      "type": 0,
+      "value": "ライブに戻る"
+    }
+  ],
+  "web.tv.player.live": [
+    {
+      "type": 0,
+      "value": "ライブ"
     }
   ],
   "web.tv.player.nothingPlaying.between": [

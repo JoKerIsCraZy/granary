@@ -44,6 +44,8 @@ public sealed partial class OnNowRow : UserControl, ITvCard
 
     bool ITvCard.ShowMenuFromKey() => OnNowMenu.Show(this, Card, new FlyoutShowOptions());
 
+    bool ITvCard.WatchFromKey() => OnNowMenu.Watch(Card);
+
     // By the width it is measured at (AGENTS.md, "Items of an ItemsRepeater").
     protected override Size MeasureOverride(Size availableSize)
     {
@@ -66,6 +68,9 @@ public sealed partial class OnNowRow : UserControl, ITvCard
     public double BadgeOpacity(bool isUnplayable) => isUnplayable ? UnplayableBadge : 1;
 
     public string Star(bool isFavorite) => OnNowMenu.StarGlyph(isFavorite);
+
+    // A channel with nothing on now waits for its next program.
+    public string WatchGlyph(bool plays) => plays ? "\uF5B0" : "\uE823";
 
     public Brush StarBrush(bool isFavorite) => isFavorite ? (Brush)Application.Current.Resources["SiloWarningBrush"] : TvLook.SecondaryInk;
 

@@ -14,10 +14,39 @@ public sealed partial class PlayerViewModel
 
     /// <summary>What is watched, while the player is a TV set; null while it plays a title.</summary>
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(IsChannel))]
+    [NotifyPropertyChangedFor(nameof(IsChannel), nameof(CanSetSpeed))]
     public partial ChannelWatchViewModel? Channel { get; private set; }
 
     public bool IsChannel => Channel is not null;
+
+    /// <summary>A live channel: the controls are its own, with a timeline that ends at live. A program of the library has the title's.</summary>
+    [ObservableProperty]
+    public partial bool IsLiveChannel { get; private set; }
+
+    /// <summary>
+    /// How far the picture can be moved, in seconds: on a program of the library to where the channel is, which nobody
+    /// watches past; infinity for everything else.
+    /// </summary>
+    [ObservableProperty]
+    public partial double SeekLimitSeconds { get; private set; } = double.PositiveInfinity;
+
+    /// <summary>The channel shows its cover in place of a picture: while it is tuned, and when it has none.</summary>
+    [ObservableProperty]
+    public partial bool IsCovered { get; private set; }
+
+    partial void OnChannelChanged(ChannelWatchViewModel? value)
+    {
+        ShowChannelState();
+        ShowSleepTimer();
+    }
+
+    private void ShowChannelState()
+    {
+        IsLiveChannel = Channel is { IsLive: true };
+        IsCovered = Channel is { Cover: not null };
+        SeekLimitSeconds = Channel?.LivePosition ?? double.PositiveInfinity;
+        ShowButtons();
+    }
 
     private void StartChannel(PlayRequest request)
     {
@@ -48,9 +77,25 @@ public sealed partial class PlayerViewModel
 
     private void OnChannelChanged(object? sender, PropertyChangedEventArgs e)
     {
-        if (e.PropertyName == nameof(ChannelWatchViewModel.PlayerTitle) && sender == Channel)
+        if (sender != Channel)
         {
-            NameChannel();
+            return;
+        }
+        switch (e.PropertyName)
+        {
+            case nameof(ChannelWatchViewModel.PlayerTitle):
+                NameChannel();
+                break;
+            case nameof(ChannelWatchViewModel.IsLive):
+                ShowChannelState();
+                if (_playback is { } playback)
+                {
+                    ShowSubtitleMenu(playback);
+                }
+                break;
+            case nameof(ChannelWatchViewModel.Cover) or nameof(ChannelWatchViewModel.LivePosition):
+                ShowChannelState();
+                break;
         }
     }
 
