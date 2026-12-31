@@ -35,6 +35,10 @@ release's section is what its update says it changes (docs/release.md).
   series. A season of more than 50 episodes comes in ranges, with a search by number, title or date ("/"). "…" opens the
   season's own details, with Mark Season Watched, Download season, its cast and its crew. Season cards, season pages and
   More Episodes are gone.
+- **Missing and upcoming episodes** look as in Silo's web: with a picture, an amber frame and the date for a missing one, and
+  "Airs – …" with the days left for one still to air, specials included. More than three missing in a row are one card that
+  opens in place. Where your server allows it, a missing episode has Request for its season, or Notify me when someone else
+  already asked. An older server shows the cards without Request, by its calendar.
 - **Settings → Language & Subtitles** names the spoken language you have not chosen "Original language", as Silo does now:
   a title plays in the language it was made in. An older server plays the file's default track instead.
 - The player asks for settings, title details and playback capabilities in parallel when starting a stream.

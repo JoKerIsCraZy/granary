@@ -674,13 +674,24 @@ was, with one entry for the series.
 ## Calendar airings
 
 The detail pages read the calendar (docs/api-contract.md 7.13) through `SeriesAirings`, one for the whole app: a season's
-row places the episodes the season's listing lacks (`SeasonGaps`,
+row places the episodes the season's listing lacks, on a server that does not list them itself (`SeasonGaps`,
 `ItemDetailViewModel.Airings`), and the hero of a series and of its episodes names the series' next airing
 (`NextAiring`, `ItemDetailViewModel.NextAiring`). A window's answer lists every series, so `KeptAnswers` keeps it by
 server, profile, zone and window for 5 minutes and every page waiting for a window shares its one request. The hero reads
 today's two windows, which every season asks too, and `CalendarNow` gives each reader the same moment, zone and day, so
 they ask the same windows: while the answers are kept, a series, its season and an episode ask each of today's windows
 once between them. The page's load waits for neither.
+
+## Missing and upcoming episodes
+
+- Both sources, the server's list and the calendar, give `UnavailableEpisode`s. `UnavailableEpisodeCards` makes the row's
+  entries of them, folding included, from what the season lists at that moment, so a listing read again or a run unfolded
+  only makes them anew; `EpisodeSlides` then changes the cards that differ.
+- What a missing one offers is one `SeasonRequest` for each season, which every card of the season shows.
+  `SeasonRequests`, one for the whole app, hands out the same for every page of the profile and holds a series only weakly:
+  the page keeps it, and a request on its way does, so a page opened again meanwhile does not send it twice.
+- The grey pictures are decoded at the size shown and changed off the UI thread (`GrayArtwork`, `UnavailableArtView`), as
+  the spoiler blur is (`SpoilerArtwork`).
 
 ## Artwork
 

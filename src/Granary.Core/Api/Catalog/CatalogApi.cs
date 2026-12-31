@@ -120,6 +120,24 @@ public sealed class CatalogApi(SiloHttp http)
         http.GetAsync(server, $"api/v2/catalog/items/{Segment(seasonId)}/episodes{Query(images, libraryId)}", SiloAuth.Profile,
             SiloJsonContext.Default.EpisodeCollection, cancellationToken);
 
+    /// <summary>Whether the server lists a season's episodes without a file; one without the capability answers 404.</summary>
+    public Task<UnavailableEpisodesCapability> GetUnavailableEpisodesCapabilityAsync(Uri server, CancellationToken cancellationToken = default) =>
+        http.GetAsync(server, "api/v2/capabilities/unavailable-episodes", SiloAuth.Profile, SiloJsonContext.Default.UnavailableEpisodesCapability,
+            cancellationToken);
+
+    /// <summary>
+    /// The episodes of a season item that no library has a file for and that have an air date, in episode order: those still to
+    /// air and those missing. Only while the server has the capability.
+    /// </summary>
+    public Task<EpisodeCollection> ListUnavailableEpisodesAsync(Uri server, string seasonId, string? libraryId = null, ImageParameters? images = null, CancellationToken cancellationToken = default) =>
+        http.GetAsync(server, $"api/v2/catalog/items/{Segment(seasonId)}/unavailable-episodes{Query(images, libraryId)}", SiloAuth.Profile,
+            SiloJsonContext.Default.EpisodeCollection, cancellationToken);
+
+    /// <summary>What the profile can request for a season item. Only while the server has the capability.</summary>
+    public Task<SeasonRequestState> GetSeasonRequestStateAsync(Uri server, string seasonId, CancellationToken cancellationToken = default) =>
+        http.GetAsync(server, $"api/v2/catalog/items/{Segment(seasonId)}/request-state", SiloAuth.Profile,
+            SiloJsonContext.Default.SeasonRequestState, cancellationToken);
+
     /// <summary>"More like this": cards similar by content, without titles the profile marked Not interested.</summary>
     /// <param name="limit">1..50; the server's default is 20 (the web client asks for 12).</param>
     public Task<CatalogItemCollection> ListSimilarAsync(Uri server, string itemId, int? limit = null, ImageParameters? images = null, CancellationToken cancellationToken = default)

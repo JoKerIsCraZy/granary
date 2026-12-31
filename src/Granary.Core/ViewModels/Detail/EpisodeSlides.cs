@@ -57,6 +57,7 @@ internal static class EpisodeSlides
     {
         DetailEpisode episode => "episode " + episode.Id,
         DetailEpisodePlaceholder place => "place " + place.EpisodeNumber,
+        DetailMissingStack stack => "stack " + stack.First,
         _ => "",
     };
 }

@@ -39,11 +39,16 @@
         <DataTemplate x:Key="PlaceholderTemplate" x:DataType="detail:DetailEpisodePlaceholder">
             <!-- A plain Grid as the root, on purpose: see "ItemsRepeater templates" in AGENTS.md. -->
             <Grid VerticalAlignment="Top">
-                <controls:DetailEpisodePlaceholderCard Placeholder="{x:Bind}" />
+                <controls:DetailEpisodePlaceholderCard Placeholder="{x:Bind}" FoldPressed="OnFoldPressed" />
+            </Grid>
+        </DataTemplate>
+        <DataTemplate x:Key="StackTemplate" x:DataType="detail:DetailMissingStack">
+            <Grid VerticalAlignment="Top">
+                <controls:MissingStackCard Stack="{x:Bind}" UnfoldPressed="OnUnfoldPressed" />
             </Grid>
         </DataTemplate>
         <controls:DetailEpisodeTemplateSelector x:Key="SlideTemplates" Episode="{StaticResource EpisodeTemplate}"
-                                                Placeholder="{StaticResource PlaceholderTemplate}" />
+                                                Placeholder="{StaticResource PlaceholderTemplate}" Stack="{StaticResource StackTemplate}" />
     </UserControl.Resources>
 
     <StackPanel>

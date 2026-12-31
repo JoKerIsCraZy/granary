@@ -1158,6 +1158,24 @@ it as Silo's apps do, from its start (`PlayRequest.FromStart`), and as it is no 
   gone loses its membership, and with it its place in the listing, in the same scan, and comes back as it was when the
   file returns within the scanner's removal grace (24 h by default; `silo-server/docs/architecture/missing-files.md`).
   Specials are season 0.
+- The episodes without a file, for a season's row (`silo-server/docs/catalog-api.md`, "Upcoming and missing episodes"; the web's
+  `useUnavailableEpisodeCards.tsx`):
+  - `GET /api/v2/capabilities/unavailable-episodes` → `{ "state": "available|disabled" }`; an administrator can turn it off,
+    and an older server answers `404`. Asked again after a minute, and forgotten with a change of server, profile or session
+    (`UnavailableEpisodesSupport`). `404` goes by the calendar instead (7.13); `disabled` and any other failure show none.
+  - `GET /api/v2/catalog/items/{season_id}/unavailable-episodes[?library_id=]` (image params) → `{ "items": Episode[] }`,
+    those with an air date only, specials too. Granary splits them by the viewer's day (today or later is upcoming), leaves
+    out one the listing has by now, and takes `still_url` only when `still_is_episode_still` is not `false`.
+  - `GET /api/v2/catalog/items/{season_id}/request-state` → `{ "state": "requestable|requested|none", "season_number",
+    "request"?, "requested_by_viewer"?, "following"?, "tmdb_id"? }`, from the server's own data. Read each time a season
+    with a missing episode shows, also when it shows again; one about another `season_number` offers nothing. `request` is
+    the body of `POST /api/v2/requests` (7.15) for this season and goes back unchanged, `catalog_season_id` and fields
+    Granary does not know included. `requested` that is not the viewer's own, with a `tmdb_id`, offers to follow it; without
+    `requested_by_viewer` it reads as plain "Requested".
+  - After a request, whatever became of it, no season of the series offers anything until it was read again
+    (`SeriesRequests`): the ones on screen at once, the others when they show. No answer from before the request counts.
+    A request refused with a `4xx` other than 401, 403, 408, 409 or 429 is not offered again for the same season and body.
+    A Notify me that fails keeps its pill as it was until a read answers.
 - A double episode (S01E05-E06 in one file) is one file linked to its first episode, with the range in that file's
   `multi_episode_start` and `multi_episode_end` (item detail and versions, 7.6). The current server gives each later
   episode of the range a membership of its own (`internal/catalog/multi_episode_files.go`), so the listing has E05 and
@@ -1300,8 +1318,8 @@ tracks ([8.8.1](#881-initial-track-selection-before-start)) → `POST /api/v2/pl
   window whose series is in a library the profile may see, whether the episode has a file or not; no specials (season
   0); a `season_premiere` only for a season whose first episode has no air date. A double episode's later episode is a
   row of its own. `filter` absent is `all`, no restriction; `library_id` keeps one library's series.
-- A season's row on its series' page (`ItemDetailViewModel.Airings.cs`, `SeasonGaps`, Granary's own; no Silo
-  client does this) places the episodes the season's listing lacks by the calendar, asked with no `filter` and the viewer's zone, and matched by `series_id`,
+- On a server that does not list a season's episodes without a file itself (7.7), its row on the series' page
+  (`ItemDetailViewModel.Airings.cs`, `SeasonGaps`, Granary's own) places them by the calendar, asked with no `filter` and the viewer's zone, and matched by `series_id`,
   season and episode number. Its windows, at most 4 requests a page: today's next 62 days as two, always; then, the
   latest first, each gap's between listed episodes, from one neighbour's `air_date` to the other's when they are at most
   31 days apart (a day more at each end where that still fits, as the listing's source dates can be a day off the
@@ -1400,7 +1418,10 @@ tracks ([8.8.1](#881-initial-track-selection-before-start)) → `POST /api/v2/pl
   "backdrop_path"?, "seasons"? }` → `201` with the request. Not idempotent: never retried. Without `seasons` the server
   picks a series' aired seasons still missing, or the whole series when none aired. `GET /api/v2/requests/{id}` → one
   request (`requested_by_user_id` says whose; only the owner may cancel).
-- Follows: `PUT`/`DELETE /api/v2/requests/follows/{media_type}/{tmdb_id}` (hear when someone else's request lands).
+  A season's page sends the body it was offered (7.7), whose `catalog_season_id` makes the server check that the season
+  still belongs to the title (`409` when not).
+- Follows: `PUT`/`DELETE /api/v2/requests/follows/{media_type}/{tmdb_id}[?catalog_season_id=]` (hear when someone else's
+  request lands; with the season whose page asks, `409` when it no longer belongs to the title).
 - Watchlist of TMDB titles (while `requests_enabled` and `watchlist_titles_supported`): `PUT
   /api/v2/watchlist/titles/{media_type}/{tmdb_id}` (no body) → `{ "item_id"?, "request": RequestMediaState }`, which says
   whether the add also requested the title (`watchlist_requests`); `DELETE` → `204`. `GET

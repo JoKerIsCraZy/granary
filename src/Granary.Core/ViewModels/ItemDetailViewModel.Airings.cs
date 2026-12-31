@@ -1,43 +1,105 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using Granary.Core.Api.Catalog;
+using Granary.Core.Api.Images;
+using Granary.Core.Settings;
 using Granary.Core.ViewModels.Detail;
 using Microsoft.Extensions.Logging;
 
 namespace Granary.Core.ViewModels;
 
-// The places of the episodes a season's listing lacks, Granary's own (docs/ui-design.md, "Detail pages"): one missing between
-// those the library has or aired after its last, and one still to air. Silo's season listing leaves out an episode without
-// a file; the calendar still names it (docs/api-contract.md 7.13). The season shows them among its episodes. The places come
-// after the load, which does not wait for them, and take no part in playing, marking or spoilers: those work on the listed
-// episodes alone.
+// The cards of the episodes a season's listing lacks, as the web's useUnavailableEpisodeCards.tsx: those missing and those still
+// to air (docs/ui-design.md, "Detail pages"). Silo's season listing leaves out an episode without a file, and a second one
+// names those (docs/api-contract.md 7.7). An older server has no such list: there the calendar names them (7.13), one missing
+// between those the library has or aired after its last, and one still to air. The cards come after the load, which does not
+// wait for them, and take no part in playing, marking or the episodes' search: those work on the listed episodes alone.
 public sealed partial class ItemDetailViewModel
 {
     // The listed episodes' multi-episode files read at once, at most.
     private const int MaxParallelReads = 3;
 
-    private IReadOnlyList<DetailEpisodePlaceholder> _places = [];
+    private IReadOnlyList<UnavailableEpisode> _places = [];
+    // The runs of missing episodes the viewer unfolded, by their first one's number.
+    private readonly HashSet<int> _unfolded = [];
     private CancellationTokenSource? _placing;
     // Where the last placing looked, so a listing read again can be placed again.
-    private (Uri Server, string SeriesId, int Season)? _placedAt;
+    private (Uri Server, string? SeriesId, int Season)? _placedAt;
 
     /// <summary>
-    /// The season's episodes as shown: <see cref="Episodes"/>, with the places of missing and upcoming ones among them. The
+    /// The season's episodes as shown: <see cref="Episodes"/>, with the cards of missing and upcoming ones among them. The
     /// page shows them in ranges (<see cref="ItemPageViewModel.Slides"/>).
     /// </summary>
     [ObservableProperty]
     internal partial IReadOnlyList<DetailEpisodeEntry> EpisodeGrid { get; private set; } = [];
 
+    /// <summary>The item's own poster.</summary>
+    internal Uri? Poster => _serverBase is { } server ? ArtworkUrl.Resolve(server, _item?.PosterUrl) : null;
+
+    /// <summary>The series' poster, for a missing episode whose season has none; the series' page knows it.</summary>
+    internal Uri? SeriesPoster
+    {
+        get;
+        set
+        {
+            if (field != value)
+            {
+                field = value;
+                ShowEpisodeGrid();
+            }
+        }
+    }
+
+    /// <summary>What the season's missing episodes offer; null while it has none, or the server does not say.</summary>
+    internal SeasonRequest? MissingRequest
+    {
+        get;
+        private set
+        {
+            if (ReferenceEquals(field, value))
+            {
+                return;
+            }
+            if (field is { } last)
+            {
+                last.Failed -= OnMissingRequestFailed;
+                last.IsShown = false;
+            }
+            field = value;
+            value?.Failed += OnMissingRequestFailed;
+        }
+    }
+
+    /// <summary>Says an error on the page the season is part of; without one the item shows it itself.</summary>
+    internal Action<string>? SaysError { get; set; }
+
     /// <summary>The placing the last load started, for tests.</summary>
     internal Task Placing { get; private set; } = Task.CompletedTask;
 
-    // After the episodes show, on the UI thread: the places among the season's listed episodes. A newer load (Reset) and
-    // leaving the page (Deactivate) stop it, and so does the load's own cancellation while the load still runs. Specials have
-    // no places: the calendar leaves season 0 out.
+    /// <summary>Unfolds a run of missing episodes, by its first one's number, or folds it into one card again.</summary>
+    internal void FoldMissing(int first, bool folds)
+    {
+        if (folds ? _unfolded.Remove(first) : _unfolded.Add(first))
+        {
+            ShowEpisodeGrid();
+        }
+    }
+
+    /// <summary>Every run is one card again, as when the page shows another season.</summary>
+    internal void FoldEveryMissing()
+    {
+        if (_unfolded.Count > 0)
+        {
+            _unfolded.Clear();
+            ShowEpisodeGrid();
+        }
+    }
+
+    // After the episodes show, on the UI thread: the cards among the season's listed episodes. A newer load (Reset) and
+    // leaving the page (Deactivate) stop it, and so does the load's own cancellation while the load still runs.
     private void StartPlacing(Uri server, string? seriesId, int? season, IReadOnlyList<Episode> listed, int generation,
         CancellationToken loadCancellation)
     {
         StopPlacing();
-        if (_airings is null || string.IsNullOrWhiteSpace(seriesId) || season is not { } number || number <= 0)
+        if ((_airings is null && _unavailable is null) || season is not { } number || number < 0)
         {
             return;
         }
@@ -69,14 +131,22 @@ public sealed partial class ItemDetailViewModel
         _placing = null;
     }
 
-    private async Task PlaceAsync(Uri server, string seriesId, int season, IReadOnlyList<Episode> listed, int generation,
+    private async Task PlaceAsync(Uri server, string? seriesId, int season, IReadOnlyList<Episode> listed, int generation,
         CancellationTokenSource run)
     {
         var cancellationToken = run.Token;
-        IReadOnlyList<DetailEpisodePlaceholder>? places = null;
+        string? profileId = _session.ProfileId;
+        var offer = UnavailableEpisodesOffer.Unknown;
+        IReadOnlyList<UnavailableEpisode>? places = null;
         try
         {
-            places = await PlacesAsync(server, seriesId, season, listed, cancellationToken);
+            offer = await OfferAsync(server, cancellationToken);
+            places = offer switch
+            {
+                UnavailableEpisodesOffer.Available => await ListedAsUnavailableAsync(server, cancellationToken),
+                UnavailableEpisodesOffer.Disabled => [],
+                _ => await PlacesAsync(server, seriesId, season, listed, cancellationToken),
+            };
         }
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
         {
@@ -100,15 +170,73 @@ public sealed partial class ItemDetailViewModel
             if (places is not null && current)
             {
                 _places = places;
+                MissingRequest = offer == UnavailableEpisodesOffer.Available && !string.IsNullOrWhiteSpace(seriesId) && places.Any(p => p.IsMissing)
+                    ? _seasonRequests?.Of(server, profileId, seriesId, _contentId, season) : null;
+                ReadMissingRequest();
                 ShowEpisodeGrid();
             }
         });
     }
 
-    // Null when the calendar cannot be read: the season shows as listed.
-    private async Task<IReadOnlyList<DetailEpisodePlaceholder>?> PlacesAsync(Uri server, string seriesId, int season, IReadOnlyList<Episode> listed,
+    // Whether the server lists the episodes itself. A failed read counts as no: the season shows as listed.
+    private async Task<UnavailableEpisodesOffer> OfferAsync(Uri server, CancellationToken cancellationToken)
+    {
+        if (_unavailable is null)
+        {
+            return UnavailableEpisodesOffer.Unknown;
+        }
+        try
+        {
+            return await _unavailable.GetAsync(server, cancellationToken);
+        }
+        catch (Exception ex) when (ApiFailureText.IsRequestFailure(ex, cancellationToken))
+        {
+            _logger.LogWarning("Asking whether the server lists the missing episodes of item {ItemId} failed: {Failure}", ItemId,
+                ApiFailureText.Describe(ex));
+            return UnavailableEpisodesOffer.Disabled;
+        }
+    }
+
+    // The server's own list. None when it cannot be read, whatever was known before: an older one would offer a request the
+    // season may no longer need.
+    private async Task<IReadOnlyList<UnavailableEpisode>> ListedAsUnavailableAsync(Uri server, CancellationToken cancellationToken)
+    {
+        // A season known only from its episodes has no id to ask with.
+        if (_contentId.Length == 0)
+        {
+            return [];
+        }
+        var images = _imageParameters;
+        var list = await TryLoadAsync("missing and upcoming episodes",
+            () => _catalog.ListUnavailableEpisodesAsync(server, _contentId, images: images, cancellationToken: cancellationToken), cancellationToken);
+        return list is null ? [] : UnavailableEpisodeCards.From(list.Items, server, CalendarNow.Of(_time).LocalToday);
+    }
+
+    // The season is on screen, or shows again: what it offers can have changed since it was asked last.
+    private void ReadMissingRequest()
+    {
+        if (MissingRequest is not { } request)
+        {
+            return;
+        }
+        request.IsShown = _isActive && !IsSuspended;
+        if (request.IsShown)
+        {
+            _ = request.ReadAsync();
+        }
+    }
+
+    private void OnMissingRequestFailed(object? sender, string message) => (SaysError ?? ShowError)(message);
+
+    // By the calendar, on an older server. Null when it cannot be read: the season shows as listed. Specials have none: the
+    // calendar leaves season 0 out.
+    private async Task<IReadOnlyList<UnavailableEpisode>?> PlacesAsync(Uri server, string? seriesId, int season, IReadOnlyList<Episode> listed,
         CancellationToken cancellationToken)
     {
+        if (_airings is null || string.IsNullOrWhiteSpace(seriesId) || season == 0)
+        {
+            return [];
+        }
         // What the profile may see decides what the calendar lists, so its answers are kept per profile.
         string? profileId = _session.ProfileId;
         var last = listed.Where(e => e.EpisodeNumber > 0).MaxBy(e => e.EpisodeNumber);
@@ -118,7 +246,7 @@ public sealed partial class ItemDetailViewModel
         try
         {
             var reads = SeasonGaps.Windows(gaps, last, clock.Today)
-                .Select(w => _airings!.GetAsync(server, profileId, seriesId, w.Start, w.End, clock.TimeZone, cancellationToken)).ToList();
+                .Select(w => _airings.GetAsync(server, profileId, seriesId, w.Start, w.End, clock.TimeZone, cancellationToken)).ToList();
             foreach (var read in await Task.WhenAll(reads))
             {
                 airings.AddRange(read);
@@ -184,14 +312,28 @@ public sealed partial class ItemDetailViewModel
         }
     }
 
-    // Each place goes before the first episode numbered after it; one whose episode the listing now has is gone. The same
+    // Each card goes before the first episode numbered after it; one whose episode the listing now has is gone. The same
     // entries again change nothing.
     private void ShowEpisodeGrid()
     {
-        var next = SeasonGaps.Among<DetailEpisodeEntry>(_episodes, Episodes, _places, place => place);
+        var next = SeasonGaps.Among(_episodes, Episodes, UnavailableCards());
         if (!next.SequenceEqual(EpisodeGrid))
         {
             EpisodeGrid = next;
         }
+    }
+
+    private IReadOnlyList<DetailEpisodeEntry> UnavailableCards()
+    {
+        if (_places.Count == 0 || _placedAt is not { } at)
+        {
+            return [];
+        }
+        // Until the profile's switches are known, a still could give away what it hides.
+        bool hidesStills = _spoilers is { } spoilers
+            && (spoilers.Shown.HidesImages || spoilers.State is EpisodeSpoilerState.Loading or EpisodeSpoilerState.Unavailable);
+        return UnavailableEpisodeCards.Of(at.Season, SeasonGaps.Unlisted(_episodes, _places), _episodes.Select(e => e.EpisodeNumber), _unfolded,
+            CalendarNow.Of(_time).LocalToday, new UnavailableArt(null, Poster, SeriesPoster), hidesStills,
+            MissingRequest);
     }
 }

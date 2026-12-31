@@ -75,10 +75,8 @@ public sealed class MultiEpisodeRowTests
         Assert.Equal((5, 6), (gap.First, gap.Last));
 
         // A place the calendar named for episode 3 stays out: the second row plays it.
-        IReadOnlyList<DetailEpisodePlaceholder> places =
-            [new(3, IsMissing: true, "E3", null, "three"), new(5, IsMissing: true, "E5", null, "five")];
-        var entries = SeasonGaps.Among<object>(listed, [.. listed], places, place => place);
-        Assert.Equal(["e1", "e2", "e4", "five", "e7"], entries.Select(e => e is Episode row ? row.ContentId : ((DetailEpisodePlaceholder)e).AccessibleName));
+        var places = SeasonGaps.Unlisted(listed, [new(3, IsMissing: true, "three"), new(5, IsMissing: true, "five")]);
+        Assert.Equal("five", Assert.Single(places).Title);
     }
 
     [Fact]

@@ -212,7 +212,7 @@ skips), `SiloPlayerIconButtonStyle` (bare icon: mute, full screen) and `SiloPlay
   26 px round panel, letters without titles at 35 %, the top row's letter in the accent with its label; a letter
   scrolls the grid to its first title, as the web's `LetterBar`),
   `DetailHero`, `DetailActions`, `DetailShelf`, `EpisodesSection` with `SeasonPicker`, `EpisodePickerPanel` and
-  `SeasonDetailsPanel`, `DetailEpisodeCard`, `DetailEpisodePlaceholderCard`, `DetailExtrasSection`, `DetailExtraCard`,
+  `SeasonDetailsPanel`, `DetailEpisodeCard`, `DetailEpisodePlaceholderCard`, `MissingStackCard`, `DetailExtrasSection`, `DetailExtraCard`,
   `DetailInfoPanel`, `DetailTrailerCard`, `PeopleShelf`, `PersonCreditCard`, `CrewList`
   (detail pages; a card with a person opens their page, one without, as a TMDB title's cast, is only a card),
   `TrailerOverlay` (a trailer over the window, in YouTube's player),
@@ -1167,22 +1167,36 @@ View models build `MediaCard`s with the texts already worded; the controls only 
     is chosen, and keyboard focus moves on to Play. The Info dialog leaves the overview out meanwhile. The backdrop and
     the title stay, as on the web. While the page shows, a change of the switches shows at once, and a change of the
     viewer's state lifts a blur with the page's next reading of that state (above).
-  - Missing and upcoming episodes, Granary's own (no Silo client shows them): a season's row
-    also holds the places of episodes the library does not have, named by the calendar
-    ([7.13](api-contract.md#713-calendar)): one missing between the episodes it lists or aired in the 31 days after its
-    last, and one still to air in the next 62 days, after the last or in a season it has none of. A gap of more than 10
-    numbers (numbering, or a stray number) shows only the episodes the calendar names, and a season at most 50 places.
-    A place is as large as an episode card and kept quiet: no image, a faint dashed box for the still (the surface at
-    half, a 20 % white hairline dashed 4 and 3, radius 16), "MISSING" in the badge style with muted text in its top left
-    corner for a missing one, and under it the episode's line in the card title style, muted ("S01E05 · Title", or
-    "Episode 5" when the calendar does not name it), and its air date where an episode card has its date and runtime
-    ("Oct 23, 2026", or "Airs Thu, Nov 19" for an upcoming one; the viewer's day, as the Calendar writes days). The page
-    does not wait for the places: they come in once the calendar answers, among the episode cards, which stay as they
-    are, so the keyboard focus and the scroll position stay too; the row changes in place for a watched mark as well,
-    the changed cards only. A failed answer leaves the row as listed. A range of 50 counts them. A place is not a button: no play disc, no menu,
-    nothing opens; Tab and a remote's arrows pass it by, and screen readers hear one line, "Episode 5, missing" or
-    "Episode 11, airs November 19". Play, Resume, the watched
-    toggles and the spoiler blur know only the listed episodes, and specials get no places.
+  - Missing and upcoming episodes, as the web's `UnavailableEpisodeCards.tsx` and `useUnavailableEpisodeCards.tsx`: a
+    season's row also holds cards for the episodes the library has no file for, in their number's place, as the server lists
+    them ([7.7](api-contract.md#77-series--seasons--episodes)), specials included. One that airs today or later is
+    upcoming, an earlier one missing, by the viewer's day. Each is as large as an episode card, without colours in its
+    picture: the episode's own still, unless the profile hides unwatched ones, else the season's poster, else the series',
+    in the middle over a blurred copy of itself, else a calendar.
+    - Upcoming (`DetailEpisodePlaceholderCard`): the picture at a quarter, thin diagonal lines over it, a dashed 2 px frame, and
+      in the middle an accent pill "Airs – Nov 19, 2026" or "Airs today"; under it the title in muted italics, "UPCOMING"
+      outlined in the accent, and "tomorrow" or "in 8 days".
+    - Missing: the picture at two fifths in a 2 px amber frame (`#F59E0B` at 60 %), an amber pill "Aired Sep 15, 2026" (at the
+      top once the picture is narrower than 224 px), under it the muted title and "MISSING" outlined in amber.
+    - More than three missing ones with nothing shown between them are one card (`MissingStackCard`): the bottoms of two
+      narrower cards behind it, "5 missing episodes" over "Aired Sep 1, 2026 – Sep 29, 2026", under it "S01E04–E08",
+      "MISSING" and Show all. Pressed, it gives way to the run's cards, the first and last of which have Fold beside their
+      tag. The row goes to the card that takes the pressed one's place, and the focus with it; another season and back
+      starts folded.
+    - In a missing card's or stack's corner a small pill (`MissingRequestChip`) offers what the server allows, for the whole
+      season: Request, then "Requesting…" and "Requested"; for someone else's request Notify me, then "Notifying". Its
+      tooltip says so ("Requests Season 2 for its missing episodes"). While a request is on its way, or the state could not
+      be read since, the series' seasons offer nothing else. A failure says so in the hero's error bar. In Granary Down
+      on a stack goes to its pill, for the keyboard and a remote.
+    - The page does not wait for the cards: they come in among the episode cards, which stay as they are, so the keyboard
+      focus and the scroll position stay too. A failed answer leaves the row as listed. A range of 50 counts them, a stack as
+      one. A card itself is not a button: nothing plays or opens, and screen readers read it as a group, "S01E05 · Title,
+      missing, aired Sep 15, 2026". Play, Resume, the watched toggles and the search know only the listed episodes.
+    - An older server does not list them. There the calendar names them, Granary's own
+      ([7.13](api-contract.md#713-calendar)), in the same cards without the request: one missing between the episodes the
+      season lists or aired in the 31 days after its last, and one still to air in the next 62 days, after the last or in a
+      season it has none of. A gap of more than 10 numbers (numbering, or a stray number) shows only the episodes the
+      calendar names, one it does not name as "Episode 5" without a date, and a season at most 50 places. Specials get none.
   - A row of several episodes (a file such as S01E04-E05, which a newer server lists as one row for its first episode,
     [7.7](api-contract.md#77-series--seasons--episodes)), as the web's `lib/episodeRange.ts`, `EpisodeRangeBadge`,
     `EpisodeCardCaption`, `EpisodeParts` and `EpisodeContent`. Its card is named
