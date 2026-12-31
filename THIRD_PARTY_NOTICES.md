@@ -166,7 +166,7 @@ translations, as Silo publishes them for its web client. They are not translatio
 | | |
 |---|---|
 | Source | `web/src/locales/<tag>.json` of <https://github.com/Silo-Server/silo-server> |
-| Commit | `35f5e022f817f3d57bc22e9a087c0c7a1d62f508` (2026-12-13), with each file's SHA-256 pinned in `texts.lock.json` |
+| Commit | `df1ec5d0ae8096d87f31bf7dc199907afc815bb7` (2026-12-30), with each file's SHA-256 pinned in `texts.lock.json` |
 | Languages | `en`, `de`, `es`, `fr`, `pt-BR`, `ja`, `zh-Hans`, `ar` |
 | Changes | Trimmed to the keys Granary uses (`src/Granary.Core/Texts/Catalogs/web-keys.txt`); each message is unchanged |
 | Copyright | Copyright (C) 2026 Silo Media L.L.C. and contributors |

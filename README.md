@@ -66,12 +66,16 @@ screenshots were taken on.</sub>
   AI translation and transcription where available, and subtitle appearance), intro and credits skipping and marker
   editing, the next episode, chapters, previews on the seek bar, playback info, a mini view (picture in picture)
   and a bar the player minimizes to. An administrator's pause, stop and messages reach the player.
-- **Settings:** playback, language and subtitles, card badges and the sidebar's entries per profile, the app's
+- **Settings:** customize Home and library rows per profile, transfer a layout, choose Next Up and hide watched items.
+  Settings also include playback, language and subtitles, card badges and the sidebar's entries per profile, the app's
   language, servers, and About with Check for updates. Granary takes the server's accent colour.
+- **Library administration** lets administrators manage server folders, run scans and correct catalog matches.
 - **Languages:** English, Spanish, German, French, Brazilian Portuguese, Japanese and Simplified Chinese, in the
   translations of Silo's web and apps where they have the text, chosen per profile or from Windows' languages.
 - **Admin** (for a server's administrators): the Dashboard, Activity with the streams playing now,
   Insights with live stream cards and tables, interactive playback and usage charts, dashboard pins, media requests, reported issues and Users.
+
+- **Scheduled Tasks** lets an administrator run or stop server tasks, inspect their history and change their schedules.
 
 Profiles hide libraries the same way they do on the web. The full description of each screen is in
 [docs/ui-design.md](docs/ui-design.md).

@@ -668,7 +668,11 @@ way, so a profile's badges look alike in both.
 - `ui.card_overlays` is the document `{ "version": 2, "preset": "classic|minimal|vibrant|pill|square", "order": [ids],
   "items": { id: { enabled, position: "top-left|top-right|bottom-left|bottom-right", accentColor?, showIcon? } } }`.
   Older values are a JSON string of it, or version 1: a flat map of id to `{ enabled, position }`. Read every form;
-  write the object. Keep ids you do not draw (`imdb_top_250`, `rt_certified_fresh`): another client chose them.
+  write the object. A save replaces the whole document, so keep everything you do not draw, on every level: another
+  client chose it. Granary writes back ids, places, a preset and members it does not know as they came
+  (`CardOverlayPrefs.Kept`, `KeptItems`, `StoredPreset`, `OverlayItemConfig.StoredPosition`), a place until the viewer
+  picks a corner and a preset until they pick a style. A server known to be below revision 25 refuses the edges, `plate`,
+  `band`, `style` and images, so it is sent none of them, as the web's `overlayPrefsForServer`.
 - Without a profile value, `GET /api/v2/settings/overlay-config` gives the server's: `{ defaults: JSON string | null,
   enabled, quick_actions_* }`. Reset deletes both keys (`DELETE /api/v2/settings/values/{key}?scope=profile`); a copy
   of the server's values would freeze the profile at them.
@@ -933,6 +937,26 @@ backdrop cards with a progress bar
 (`silo-android/shared/.../apiv2/HomeSectionsV2Api.kt:32-58`,
 `silo-android/shared/.../viewmodel/HomeSectionHydrator.kt:22-52`).
 
+#### 7.1.1 Edit Home for this profile
+
+The editor uses the current profile on every read and write. Paths below start with `/api/v2/`.
+
+- Read `user/libraries`, `home/capabilities` and `profile/sections/flags`. For each page read the complete row list
+  from `profile/sections/settings` and the saved overrides from `profile/sections`. Both take the same scope and
+  library ID. The editor checks the IDs and refuses incomplete pages.
+- `PUT profile/sections` sends overrides for the changed page. With `scoped_override_replace`, old and new IDs in
+  `listed_ids` scope edits to the rows the profile saw. Other servers receive a whole-page replacement including
+  unlisted saved overrides and tombstones, without `listed_ids`. A removed server row gets a tombstone. A deleted
+  personal row leaves the list. Changing or resetting Next Up reloads the page before more edits are accepted.
+  A confirmed reset uses DELETE. `sections/recipes`, `sections/seasonal-themes`, `collections` and
+  `library/{id}/collections` supply the choices. Previews read the saved home or library row's items.
+- When `tv/capabilities` allows Home rows, read `tv/home-rows?editing=true`. Keep its own strong ETag for the TV
+  PUT. Its slots use an anchor to a regular row. TV groups and collections have their own selectors. A layout
+  file contains profile section overrides and the Hide watched items preference, outside the TV API.
+- Home preferences use the effective settings and profile value routes (6.6). Layout files use Silo's version 1
+  format, server identity and optional `profile/sections/baseline` tokens. An import re-reads the overrides for each
+  affected page and reports failures by page. It does not replay successful pages after a partial failure.
+
 ### 7.2 Cards: `CatalogItem`
 
 Required: `content_id`, `type`, `title`, `status`, `genres[]`, `keywords[]`. `type` is documented as
@@ -1100,7 +1124,7 @@ device-specific audio/subtitle preferences). Accepts movie, series, season and e
 `CatalogItemDetail` = `CatalogItem` plus: `original_title`, `tagline`, `overview`, `studios`,
 `networks`, `countries`, `first_air_date`, `last_air_date`, `season_count`, `episode_count`,
 `ratings[{ source, name, score, display }]` (every one with a `display` and a `name` or `source` rendered as given, in order: the server chose the sources; one without is left out), `cast[{ name, character, order, person_id?, photo_url? }]`,
-`crew[{ name, job, person_id?, photo_url? }]`, `user_state`, `user_rating?` (the profile's own stars, 1 to 5, absent
+`crew[{ name, job, person_id?, photo_url? }]`, `user_state`, `user_rating?` (the profile's own rating, 1 to 10, absent
 when unrated; 7.11), `user_data` (`played`,
 `watched_count`, `unplayed_count`, `in_progress_count`, `is_in_progress?`, `position_seconds?`,
 `duration_seconds?`, `last_file_id?`), `play_content_id`, `play_season_number` (next episode for a
@@ -1273,21 +1297,25 @@ tracks ([8.8.1](#881-initial-track-selection-before-start)) → `POST /api/v2/pl
   (gate on `GET /api/v2/capabilities/personal-lists` → `membership_supported`). Avoid the older
   entry-or-404 `GET /api/v2/favorites/{item_id}`: bursts of 404s can trip intrusion detection.
 - `POST` / `DELETE /api/v2/watched/{id}` → `204` (movie, episode, season or series; non-retryable).
-- Ratings, the profile's own whole stars: `PUT /api/v2/ratings/{item_id}` `{ "rating": 1-5 }` → `204` replaces any
-  earlier rating of an item the viewer may see (else `404`); `DELETE /api/v2/ratings/{item_id}` → `204` runs no access
-  check and also answers `204` for a rating that never existed. Both are non-retryable (a repeat refreshes the
-  profile's recommendations again), so a failed write is not sent again. Granary has one writer per title and profile
-  for the whole app (`RatingWrites`), which sends one write at a time and, of the clicks made meanwhile, only the last,
-  each bound to the profile the page was read for (`SiloRequestOptions.Profile`), so a click waiting when the profile
-  changes is dropped unsent. It skips a click only when one of its own writes already stored it. The read is
-  `user_rating` on the item detail (7.6), absent when unrated, as the web reads it; a page that reads while the title's
-  writes are on their way shows their newest click instead, and one whose read began before they ended (within a
-  minute) what they left. `GET /api/v2/ratings` (the profile's ratings, newest first,
-  `{ items: [{ item_id, rating, rated_at }], page }` with a cursor) and `GET /api/v2/ratings/{item_id}`
-  (`{ item_id, rating, rated_at }`, `404` when unrated or hidden) are not used. The server takes any catalog item; the web, and Granary, show the stars on movies and series only
-  (`ItemDetail/components/MediaUserActionBar.tsx`). A profile that turned on "Send ratings" for a watch provider in the
-  web's Watch Providers settings has each change passed on by the server (`internal/watchsync/ratings.go`, 4 stars as
-  8/10); Granary only writes the rating.
+- Ratings, the profile's own, shown as five stars with half stars (7 is 3.5 stars): `PUT /api/v2/ratings/{item_id}` `{
+  "rating": 1-10 }` → `204` replaces any earlier rating of an item the viewer may see (else `404`); `DELETE
+  /api/v2/ratings/{item_id}` → `204` runs no access check and also answers `204` for a rating that never existed. Both
+  are non-retryable (a repeat refreshes the profile's recommendations again), so a failed write is not sent again.
+  Granary has one writer per title and profile for the whole app (`RatingWrites`), which sends one write at a time
+  and, of the clicks made meanwhile, only the last, each bound to the profile the page was read for
+  (`SiloRequestOptions.Profile`), so a click waiting when the profile changes is dropped unsent. It skips a click only
+  when one of its own writes already stored it. The read is `user_rating` on the item detail (7.6), absent when
+  unrated, as the web reads it; a page that reads while the title's writes are on their way shows their newest click
+  instead, and one whose read began before they ended (within a minute) what they left. `GET /api/v2/ratings` (the
+  profile's ratings, newest first, `{ items: [{ item_id, rating, rated_at }], page }` with a cursor) and `GET
+  /api/v2/ratings/{item_id}` (`{ item_id, rating, rated_at }`, `404` when unrated or hidden) are not used. The server
+  takes any catalog item; the web, and Granary, show the stars on movies and series only
+  (`ItemDetail/components/MediaUserActionBar.tsx`). A profile that turned on "Send ratings" for a watch provider in
+  the web's Watch Providers settings has each change passed on by the server (`internal/watchsync/ratings.go`, on the
+  same scale of ten); Granary only writes the rating. Silo's scale was 1 to 5 whole stars until its #4398
+  (2026-11-17), which doubled every rating it kept. No capability names the scale, so Granary, like Silo's apps,
+  always speaks the new one: an older server shows its ratings as half as many stars and refuses more than 5 with
+  `422`.
 - `POST /api/v2/history/remove` `{ targets: [{ content_id, scope }] }` → `204`: clears the titles' watch history,
   watched state and resume progress for the profile. `scope` is `show` for a series or season, else `item`
   (the web's `lib/historyRemoval.ts`).
@@ -1459,6 +1487,12 @@ administrator account on a profile that is not its primary one (the server's "ac
 web's Dashboard, Activity and Insights. It sends Activity's commands, reads what the activity indicator shows
 (12.3) and manages accounts, invitations and invite codes in Users (7.16a to 7.16c), the request queue (7.16d) and reported issues.
 
+- Client Diagnostics reads `GET /api/v2/diagnostics/capabilities` and `GET /api/v2/admin/settings/effective`.
+  The latter supplies a strong ETag for `PUT /api/v2/admin/settings/diagnostics.uploads_enabled` with a string
+  `value` and `If-Match`. A conflict reloads the setting. Reads of `GET /api/v2/admin/diagnostics/reports` take
+  `limit=25` and optional `cursor`, `user_id`, `platform`, `report_type`, `from`, `to` and `short_id`. Under that
+  path `GET {id}` includes the original client manifest, `GET {id}/download` returns the raw gzip bundle and
+  `DELETE {id}` removes a confirmed report and its bundle. Uploads can be disabled while reports remain readable.
 - Insights reads `GET /api/v2/admin/insights/capabilities`. The Problems tab needs `available`, `problems` and no
   refusal in `allowed`. Filter choices use the existing library and admin user lists. Live streams use Activity's API.
 - Reports use GET under `/api/v2/admin/insights/`. All take `range` (7d, 30d, 90d, 1y, all or custom), `tz` (IANA),
@@ -1504,6 +1538,13 @@ web's Dashboard, Activity and Insights. It sends Activity's commands, reads what
   "buckets": [{ "hour", "direct", "remux", "transcode" }] }`, only the buckets that saw a start; past two days the server
   groups by day. `GET /api/v2/admin/stats/top-activity?days=` → `{ "titles": [{ "media_item_id", "title", "plays",
   "total_seconds" }], "profiles": [{ "profile_id", "profile_name", "user_id", "username", "plays", "total_seconds" }] }`.
+- Devices reads `/api/v2/admin/devices/accounts?limit=100&summary=true` on entry. Further cursors omit the
+  summary. Open a group with `/api/v2/admin/users/{id}/devices`. Search, facets and other groupings read
+  `/api/v2/admin/devices?limit=200` to completion. A detail is keyed by `/api/v2/admin/devices/{user_id}/{device_id}`.
+  DELETE its `connections/{connection_id}/learned-limit` to reset only the learned cap.
+- Device overrides come from GET `/api/v2/admin/users/{id}/settings/values`. Compare the manifest revision from
+  `/api/v2/settings/contract/capabilities` with the key’s first revision. PUT a typed JSON value or DELETE at
+  `settings/values/{key}?scope=profile_device&profile_id=…&device_id=…`. Each write is a single attempt.
 - `GET /api/v2/admin/users?limit=200` → `{ "items": [{ "id", "username", "email", "role", "enabled", "is_owner",
   "created_at", "last_active_at" }], "page" }`. `GET /api/v2/libraries` answers an administrator with each library's
   `enabled`, `paths` and scan state.
@@ -1528,12 +1569,21 @@ web's Dashboard, Activity and Insights. It sends Activity's commands, reads what
   session's playback authority is revoked for good, the player told as best it can be.
 - `GET /api/v2/admin/ips?ip=&days=30&limit=50[&cursor=]` → `{ "items": [{ "user_id", "username", "first_seen",
   "last_seen", "request_count" }], "page" }`: the accounts seen at an address.
+- Scheduled Tasks uses `GET /api/v2/admin/tasks` without hidden workers and `GET /api/v2/admin/tasks/{key}`.
+  Below that task, `GET history?limit=20&cursor=…` pages through executions. `GET metrics` supplies queue health for
+  `refresh_metadata`. Bodyless `POST run` and `POST cancel` return the updated task. `GET triggers` returns the saved
+  schedule and a strong ETag. `PUT triggers` sends `{ "triggers": [...] }` under that `If-Match` with at most 32
+  triggers. The server owns the clock. An absent weekday means Sunday on weekly triggers. Never retry a command
+  automatically, including a schedule rejected with HTTP 412.
 - `GET /api/v2/admin/tasks?include_hidden=true` → `{ "items": [{ "key", "name", "description", "category", "state"
   (`idle`, `running`, `cancelling`), "progress" (0 to 100, 0 while unknown), "manual_only", "last_execution"?,
   "triggers", "next_run_at"?, "execution_scope" }] }`: the scheduled tasks as the answering server process runs them.
   Without `include_hidden` the hidden workers are missing, also while they run. Granary reads `key`, `name`, `state` and
   `progress` for the activity indicator; `name` is the server's English, which the web shows too for a task it has no
   translation for. Source: `silo-server/internal/apiv2/admin_tasks.go`.
+- Admin → Downloads uses the same administrator and profile on every request. Relative to `/api/v2/admin/downloads/`, `GET storage` returns server and node measurements, the budget, retention and ceiling. `GET storage/files`, `devices`, `entries` and `storage/events` use 50-row cursors. Entries must match the requested user, profile and device. History uses `days=0` for all retained data. FFmpeg detail reads `GET /api/v2/admin/logs/app` with `component=ffmpeg`, a playback session ID and `limit=12`.
+- Single-attempt commands under that prefix include `POST preparations/{pause|resume|cancel}`, `storage/files/delete` (with explicit `include_in_use`), `storage/locations/{location}/cleanup` and `storage/locations/{location}/untracked/delete`. `POST revoke` takes either nonempty IDs or the full user/profile/device tuple and a monitor flag. Batches have at most 500 distinct IDs. The server reports per-ID outcomes for file and preparation actions.
+- Editing node storage reads `GET /api/v2/admin/nodes` and sends just the changed overrides to `PUT /api/v2/admin/nodes/{id}` with the strong configuration ETag. Null restores inheritance, a zero budget removes the cap, and custom GB values use decimal bytes. The reply must identify the same node and acknowledge its new version.
 - `GET /api/v2/admin/downloads/preparations?limit=200` (1 to 500) → `{ "counts": { "running", "queued", "retrying",
   "paused", "failed_recent" }, "items": [...] }`: the jobs that turn library files into offline downloads, running
   first, then those waiting to retry, the queue, the paused ones and the failures of the last 24 hours; the counts
@@ -1548,6 +1598,30 @@ web's Dashboard, Activity and Insights. It sends Activity's commands, reads what
   items, the id, state, format, titles and numbers, `output.video_codec` and `output.resolution`, the worker and the
   progress; its pause, resume and cancel are not used. Source:
   `silo-server/internal/apiv2/admin_download_preparations.go`.
+
+#### Library administration
+
+Silo Web's `api/v2/libraries.ts`, `pages/AdminLibraries.tsx` and `components/admin/libraries/` use the following
+routes under `/api/v2`. All are bound to the original server, administrator and profile. Writes use a single attempt.
+
+- `GET libraries` and `libraries/capabilities` supply the editable rows and feature flags. `libraries/realtime-monitoring`
+  and `admin/trickplay/libraries` supply badges. `POST libraries` excludes update-only flags. `PATCH libraries/{id}`
+  includes the episode order only when the user changes it. `POST libraries/reorder` sends all IDs and zero-based
+  positions. `DELETE libraries/{id}` schedules deletion. `PUT` and `DELETE libraries/{id}/poster` manage the poster.
+- `GET admin/filesystem/browse` accepts a path, name prefix and cursor. `GET libraries/provider-defaults` and
+  `GET/PUT libraries/{id}/providers` describe complete provider chains. `capabilities/metadata-ai`,
+  `capabilities/watch-companion` and `admin/ai/providers` govern the optional controls. A translation starts only
+  on an explicit action at `admin/libraries/{id}/metadata-translation`. Its jobs can be listed and cancelled.
+- `POST scan` and `scan/cancel` take a library ID. Scan All invokes `admin/tasks/scan_libraries/run`.
+  `POST libraries/{id}/refresh-metadata` uses quick or full mode. Read `admin/jobs?kind=library_refresh` for progress
+  and `admin/jobs/{id}` for older ongoing jobs off the first page. Use `POST library-jobs/{job_id}/cancel` to stop a cancellable job. Mount checks and guarded cleanup have distinct
+  `check-mount` and `confirm-empty-root-cleanup` actions on the library. Temporary job read failures are retried
+  on the next poll. Only a 404, 405 or 501 for the list suspends polling until a manual refresh.
+- Catalog Health reads `unmatched-items`, `unlinked-episode-files`, `metadata-match-queue`, `roots`, `skipped-roots`
+  and `stale-ids` under `libraries/`. It uses first-page totals, opaque cursors and library-scoped queue details and
+  retry. Ignore and restore use `PUT/DELETE libraries/unmatched-items/{id}/ignore`. Overrides use `libraries/roots/override`.
+  `POST admin/items/{id}/match/search` returns candidates for the current item. Only provider IDs from the chosen
+  result are sent to `match/apply`.
 
 ### 7.16a Accounts
 
@@ -3080,7 +3154,8 @@ Granary (`Realtime/EventsLane`, `Realtime/RealtimeEvents`): one connection per s
 with the window and replaced on a profile or server switch, none while signed out. A profile-bound
 ticket (bearer and profile headers, no body), the protocol and `silo.ticket.<ticket>` offered, `subscribe`
 to `catalog`, `user_state`, `notifications` after `hello`, and for an administrator account also to `sessions`,
-`tasks`, `scans` and `download_preparations` (12.3), unless the profile switched its activity indicator off. The
+`tasks`, `scans` and `download_preparations` (12.3), unless the profile switched its activity indicator off. While off,
+only the Libraries page requests the extra `scans` channel during its visit. The
 server writes `hello` first, before it reads anything, with
 `available_channels`: what this connection may subscribe to (`events_ws.go`, `allowedChannelsForClaims`). Granary asks
 only for the wanted channels that list names; a `hello` without the list, or with none of the wanted channels in it,
@@ -3280,8 +3355,8 @@ with 4001. Sources: `silo-server/internal/api/handlers/events_ws.go` (`allowedCh
 
 Granary (`Realtime/RealtimeEvents`, `Realtime/ServerActivity`) wants `sessions`, `tasks`, `scans` and
 `download_preparations` on every connection of an account whose role is `admin` (not for a profile that switched the
-indicator off in Settings, `Realtime/ActivityIndicatorSetting`: its connection asks for none of them and nothing below
-is read, and switching replaces the connection), asks for those of them the `hello`
+indicator off in Settings, `Realtime/ActivityIndicatorSetting`: its connection then asks only for `scans` during an
+Admin → Libraries visit, and switching replaces the connection), asks for those of them the `hello`
 offers (all of them when it offers nothing to go by, 12), and takes the `channels` of the `subscribed` answer as the
 only say on who is an acting administrator: the activity indicator and its reads exist for the accepted channels, and
 a profile the server does not take as one causes no request and, on a server that says so in its `hello`, no channel

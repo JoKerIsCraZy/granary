@@ -77,7 +77,7 @@ public sealed class RatingWrites(CatalogApi catalog, TimeProvider time, ILogger<
         }
     }
 
-    /// <summary>Rates the title with <paramref name="rating"/> stars, 0 to clear it, and answers once its writes are all done.</summary>
+    /// <summary>Rates the title <paramref name="rating"/> (1 to 10), 0 to clear it, and answers once its writes are all done.</summary>
     public Task<RatingSettled> RateAsync(RatingTarget target, int rating)
     {
         ArgumentNullException.ThrowIfNull(target);

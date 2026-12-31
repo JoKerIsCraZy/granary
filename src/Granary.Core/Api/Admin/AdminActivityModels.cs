@@ -1,6 +1,6 @@
 namespace Granary.Core.Api.Admin;
 
-/// <summary>A scheduled task of <c>GET /api/v2/admin/tasks</c>, as far as the activity indicator shows it.</summary>
+/// <summary>A scheduled task of <c>GET /api/v2/admin/tasks</c>.</summary>
 public sealed record AdminTask
 {
     /// <summary>The task's stable id, such as <c>refresh_metadata</c>.</summary>
@@ -16,6 +16,13 @@ public sealed record AdminTask
     public double Progress { get; init; }
 
     public bool IsRunning => State == "running";
+
+    public string? Category { get; init; }
+    public string? Description { get; init; }
+    public bool ManualOnly { get; init; }
+    public TaskExecution? LastExecution { get; init; }
+    public DateTimeOffset? NextRunAt { get; init; }
+    public IReadOnlyList<TaskTrigger> Triggers { get; init => field = value ?? []; } = [];
 }
 
 public sealed record AdminTaskCollection
@@ -89,7 +96,7 @@ public sealed record AdminDownloadPreparationCounts
 }
 
 /// <summary>One remux or transcode that turns a library file into an offline download, as far as the indicator shows it.</summary>
-public sealed record AdminDownloadPreparation
+public sealed partial record AdminDownloadPreparation
 {
     public string Id { get; init => field = value ?? ""; } = "";
 
@@ -122,7 +129,7 @@ public sealed record AdminDownloadPreparation
 
 /// <param name="VideoCodec">The target video codec, or <c>copy</c>.</param>
 /// <param name="Resolution">"1080p"; null when the output keeps the source's.</param>
-public sealed record AdminDownloadPreparationOutput(string? VideoCodec, string? Resolution);
+public sealed partial record AdminDownloadPreparationOutput(string? VideoCodec, string? Resolution);
 
 /// <param name="Kind">server (an API server) or node (a transcode node).</param>
 /// <param name="NodeId">The transcode node's id when <paramref name="Kind"/> is node.</param>
@@ -132,7 +139,7 @@ public sealed record AdminDownloadPreparationWorker(string? Kind, string? NodeId
 /// <param name="EncodedSeconds">The output timeline written so far.</param>
 /// <param name="DurationSeconds">The length progress is measured against; 0 when unknown.</param>
 /// <param name="Speed">The encode rate as a multiple of realtime; 0 when not reported yet.</param>
-public sealed record AdminDownloadPreparationProgress(double EncodedSeconds, double DurationSeconds, double Speed);
+public sealed partial record AdminDownloadPreparationProgress(double EncodedSeconds, double DurationSeconds, double Speed);
 
 /// <summary>The payload of a <c>download_preparation.progress</c> event: a job's newest reading.</summary>
 public sealed record AdminDownloadPreparationReading(string? Id, AdminDownloadPreparationProgress? Progress);

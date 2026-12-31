@@ -93,6 +93,17 @@ public sealed class SiloHttp(HttpClient http)
         return await SendAsync(request, responseType, cancellationToken).ConfigureAwait(false);
     }
 
+    /// <summary>A single-attempt command whose successful reply has no body.</summary>
+    internal async Task SendOnceEmptyAsAccountProfileAsync(HttpMethod method, Uri server, string path, string accountId, string profileId,
+        CancellationToken cancellationToken, HttpContent? body = null)
+    {
+        using var request = CreateAsAccountProfile(method, server, path, profileId, accountId);
+        request.Options.Set(SiloRequestOptions.SingleAttempt, true);
+        request.Content = body;
+        using var response = await http.SendAsync(request, cancellationToken).ConfigureAwait(false);
+        await EnsureSuccessAsync(response, cancellationToken).ConfigureAwait(false);
+    }
+
     /// <summary>As the 204 <c>SendAsProfileAsync</c> with a body, for a write that answers JSON.</summary>
     public async Task<TResponse> SendAsProfileAsync<TRequest, TResponse>(HttpMethod method, Uri server, string path, string profileId, TRequest body,
         JsonTypeInfo<TRequest> requestType, JsonTypeInfo<TResponse> responseType, CancellationToken cancellationToken)
