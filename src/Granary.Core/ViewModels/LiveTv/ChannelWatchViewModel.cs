@@ -138,6 +138,10 @@ public sealed partial class ChannelWatchViewModel : ObservableObject, IDisposabl
             if (channelId is null && !_isClosed)
             {
                 channelId = await _lastChannel.ReadAsync(_closing.Token);
+                if (_isClosed)
+                {
+                    return;
+                }
                 _isRestored = channelId is not null;
                 channelId ??= (await _api.ListChannelsAtAsync(_server, 0, 1, _closing.Token)).Items.FirstOrDefault()?.Id;
             }

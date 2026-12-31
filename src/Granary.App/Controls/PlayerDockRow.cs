@@ -69,7 +69,7 @@ internal sealed partial class PlayerDockRow : Panel
         double height = Math.Max(Title.DesiredSize.Height, Rail.DesiredSize.Height);
         if (!_hud.IsTransportOverPicture)
         {
-            height = Math.Max(height, Math.Max(Transport.DesiredSize.Height, _hud.IsCompact ? CompactHeight : 0));
+            height = Math.Max(height, Math.Max(Transport.DesiredSize.Height, _hud is { IsCompact: true, IsLive: false } ? CompactHeight : 0));
         }
         return new Size(availableSize.Width, height);
     }

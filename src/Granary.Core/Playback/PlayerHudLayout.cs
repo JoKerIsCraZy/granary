@@ -17,6 +17,9 @@ public sealed record PlayerHudLayout
     private const double RailLabelsFrom = 1536;
     private const double WideSliderFrom = 1600;
 
+    // What a live channel's row takes with everything in it: the phone remote's icon and a running sleep timer are Granary's own.
+    private const double LiveRowFrom = 560;
+
     private PlayerHudLayout(double width, bool isLive)
     {
         IsLive = isLive;
@@ -24,11 +27,11 @@ public sealed record PlayerHudLayout
         VolumeSliderWidth = width is >= SliderFrom and < WideSliderFrom ? 72 : 96;
         CutsAtChapters = width >= ChapterCutsFrom;
         ShowsVolumeSlider = width >= SliderFrom;
+        IsCompact = width < (isLive ? LiveRowFrom : FullFrom);
         if (isLive)
         {
             return;
         }
-        IsCompact = width < FullFrom;
         IsTransportOverPicture = IsNarrow;
         ShowsRailLabels = width >= RailLabelsFrom;
         ShowsSettingsLabel = ShowsVolumeSlider || (IsCompact && width >= CompactSettingsLabelFrom);
@@ -36,7 +39,7 @@ public sealed record PlayerHudLayout
 
     /// <summary>
     /// A live channel's controls (the web's <c>LiveControls.tsx</c>): Play and the skips at the left, the few buttons at the
-    /// right, in one row at every width.
+    /// right, in one row at every width. In the compact layout the volume and the sleep timer are in More.
     /// </summary>
     public bool IsLive { get; }
 

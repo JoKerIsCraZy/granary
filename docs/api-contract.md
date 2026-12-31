@@ -2072,7 +2072,10 @@ Live TV answers 404.
   - `on_air`: a scheduled channel. `file_id`, `media_item_id`, `start_position_seconds` at `server_time`, `slot_end_at`,
     `program`. It plays with an ordinary `POST /playback/start` (8.4) for that `file_id`, at `start_position_seconds` plus the
     time since, with `"origin": "tv"` and `"progress_persistence": "client"`: nothing of it reaches the profile's history.
-    `origin` without the other is refused with `422`. Tuned again at `slot_end_at`.
+    `origin` without the other is refused with `422`. Tuned again at `slot_end_at`. `allow_alternate_versions` is left out, so the
+    server may play another version of the title when this PC cannot take the one asked for. Every version ends with the slot: in one
+    of another length the channel is that much further on or back, by the two files' `duration_seconds` in the watch detail, and a shorter
+    one that would have to begin later starts at 0 and stays that far ahead.
   - `session_required`: a live channel, with its `program` when the guide has one. It needs a session (below).
   - `unavailable`: nothing is on; `retry_after_seconds` says when to ask again.
   - `404`: the channel is not in the profile's lineup.
