@@ -3001,16 +3001,34 @@
       "value": "Alle anzeigen"
     }
   ],
+  "web.admin.common.taskStatus.cancelled": [
+    {
+      "type": 0,
+      "value": "abgebrochen"
+    }
+  ],
   "web.admin.common.taskStatus.completed": [
     {
       "type": 0,
       "value": "abgeschlossen"
     }
   ],
+  "web.admin.common.taskStatus.completedWithErrors": [
+    {
+      "type": 0,
+      "value": "Mit Fehlern abgeschlossen"
+    }
+  ],
   "web.admin.common.taskStatus.failed": [
     {
       "type": 0,
       "value": "fehlgeschlagen"
+    }
+  ],
+  "web.admin.common.taskStatus.failedDetails": [
+    {
+      "type": 0,
+      "value": "Aufgabe fehlgeschlagen. Details findest du in der Administratordiagnose."
     }
   ],
   "web.admin.common.taskStatus.queued": [
@@ -11509,10 +11527,22 @@
       "value": "Anfragen"
     }
   ],
+  "web.admin.shell.nav.page.scheduledTasks.label": [
+    {
+      "type": 0,
+      "value": "Geplante Aufgaben"
+    }
+  ],
   "web.admin.shell.nav.page.users.label": [
     {
       "type": 0,
       "value": "Benutzer"
+    }
+  ],
+  "web.admin.shell.nav.section.configure": [
+    {
+      "type": 0,
+      "value": "Konfigurieren"
     }
   ],
   "web.admin.shell.nav.section.manage": [
@@ -11597,10 +11627,590 @@
       "value": "Admin-Navigation"
     }
   ],
+  "web.admin.tasks.actions.runNow": [
+    {
+      "type": 0,
+      "value": "Jetzt ausführen"
+    }
+  ],
+  "web.admin.tasks.category.library": [
+    {
+      "type": 0,
+      "value": "Mediathek"
+    }
+  ],
+  "web.admin.tasks.category.metadata": [
+    {
+      "type": 0,
+      "value": "Metadaten"
+    }
+  ],
+  "web.admin.tasks.category.system": [
+    {
+      "type": 0,
+      "value": "System"
+    }
+  ],
+  "web.admin.tasks.detail.addTrigger": [
+    {
+      "type": 0,
+      "value": "Trigger hinzufügen"
+    }
+  ],
+  "web.admin.tasks.detail.allTasks": [
+    {
+      "type": 0,
+      "value": "Alle Aufgaben"
+    }
+  ],
+  "web.admin.tasks.detail.attemptBucket": [
+    {
+      "type": 0,
+      "value": "Versuche "
+    },
+    {
+      "type": 1,
+      "value": "range"
+    }
+  ],
+  "web.admin.tasks.detail.backupSchedule": [
+    {
+      "type": 0,
+      "value": "Dieser Zeitplan stammt aus den Sicherungseinstellungen. Ändere ihn unter "
+    },
+    {
+      "type": 8,
+      "value": "link",
+      "children": [
+        {
+          "type": 0,
+          "value": "Server › Sicherungen"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "web.admin.tasks.detail.breadcrumb.admin": [
+    {
+      "type": 0,
+      "value": "Admin"
+    }
+  ],
+  "web.admin.tasks.detail.breadcrumb.label": [
+    {
+      "type": 0,
+      "value": "Pfadnavigation"
+    }
+  ],
+  "web.admin.tasks.detail.breadcrumb.tasks": [
+    {
+      "type": 0,
+      "value": "Geplante Aufgaben"
+    }
+  ],
+  "web.admin.tasks.detail.cancelRun": [
+    {
+      "type": 0,
+      "value": "Abbrechen"
+    }
+  ],
   "web.admin.tasks.detail.columns.attempts": [
     {
       "type": 0,
       "value": "Versuche"
+    }
+  ],
+  "web.admin.tasks.detail.columns.item": [
+    {
+      "type": 0,
+      "value": "Eintrag"
+    }
+  ],
+  "web.admin.tasks.detail.columns.lastAttempt": [
+    {
+      "type": 0,
+      "value": "Letzter Versuch"
+    }
+  ],
+  "web.admin.tasks.detail.columns.nextRefresh": [
+    {
+      "type": 0,
+      "value": "Nächste Aktualisierung"
+    }
+  ],
+  "web.admin.tasks.detail.currentSavedSchedule": [
+    {
+      "type": 0,
+      "value": "Aktuell gespeicherter Zeitplan:"
+    }
+  ],
+  "web.admin.tasks.detail.dueSamples": [
+    {
+      "type": 0,
+      "value": "Fällige Einträge (Auswahl)"
+    }
+  ],
+  "web.admin.tasks.detail.editSchedule": [
+    {
+      "type": 0,
+      "value": "Zeitplan bearbeiten"
+    }
+  ],
+  "web.admin.tasks.detail.executionHistory": [
+    {
+      "type": 0,
+      "value": "Ausführungsverlauf"
+    }
+  ],
+  "web.admin.tasks.detail.history.columns.duration": [
+    {
+      "type": 0,
+      "value": "Dauer"
+    }
+  ],
+  "web.admin.tasks.detail.history.columns.error": [
+    {
+      "type": 0,
+      "value": "Fehler"
+    }
+  ],
+  "web.admin.tasks.detail.history.columns.started": [
+    {
+      "type": 0,
+      "value": "Gestartet"
+    }
+  ],
+  "web.admin.tasks.detail.history.columns.status": [
+    {
+      "type": 0,
+      "value": "Status"
+    }
+  ],
+  "web.admin.tasks.detail.history.empty": [
+    {
+      "type": 0,
+      "value": "Kein Ausführungsverlauf."
+    }
+  ],
+  "web.admin.tasks.detail.history.failedSteps": [
+    {
+      "type": 0,
+      "value": "Fehlgeschlagene Schritte: "
+    },
+    {
+      "type": 1,
+      "value": "steps"
+    }
+  ],
+  "web.admin.tasks.detail.history.loadError": [
+    {
+      "type": 0,
+      "value": "Der Verlauf konnte nicht geladen werden. "
+    },
+    {
+      "type": 8,
+      "value": "restart",
+      "children": [
+        {
+          "type": 0,
+          "value": "Verlauf neu laden"
+        }
+      ]
+    }
+  ],
+  "web.admin.tasks.detail.history.loadOlder": [
+    {
+      "type": 0,
+      "value": "Ältere Ausführungen laden"
+    }
+  ],
+  "web.admin.tasks.detail.intervalUnit.hours": [
+    {
+      "type": 0,
+      "value": "Stunden"
+    }
+  ],
+  "web.admin.tasks.detail.intervalUnit.minutes": [
+    {
+      "type": 0,
+      "value": "Minuten"
+    }
+  ],
+  "web.admin.tasks.detail.intervalUnit.seconds": [
+    {
+      "type": 0,
+      "value": "Sekunden"
+    }
+  ],
+  "web.admin.tasks.detail.itemFallback": [
+    {
+      "type": 0,
+      "value": "Eintrag"
+    }
+  ],
+  "web.admin.tasks.detail.loadErrorDescription": [
+    {
+      "type": 0,
+      "value": "Beim Laden ist ein Fehler aufgetreten. Versuche es gleich noch einmal."
+    }
+  ],
+  "web.admin.tasks.detail.loadErrorTitle": [
+    {
+      "type": 0,
+      "value": "Diese Aufgabe konnte nicht geladen werden"
+    }
+  ],
+  "web.admin.tasks.detail.loading": [
+    {
+      "type": 0,
+      "value": "Wird geladen…"
+    }
+  ],
+  "web.admin.tasks.detail.manualOnly": [
+    {
+      "type": 0,
+      "value": "Nur manuell. Wähle „Jetzt ausführen“, um diese Aufgabe zu starten."
+    }
+  ],
+  "web.admin.tasks.detail.maxRuntime": [
+    {
+      "type": 0,
+      "value": "Max. Laufzeit (nicht erzwungen):"
+    }
+  ],
+  "web.admin.tasks.detail.maxRuntimeLabel": [
+    {
+      "type": 0,
+      "value": "Max. Laufzeit:"
+    }
+  ],
+  "web.admin.tasks.detail.maxRuntimeNone": [
+    {
+      "type": 0,
+      "value": "Keine"
+    }
+  ],
+  "web.admin.tasks.detail.maxRuntimeUnit": [
+    {
+      "type": 0,
+      "value": "Minuten"
+    }
+  ],
+  "web.admin.tasks.detail.noDueItems": [
+    {
+      "type": 0,
+      "value": "Derzeit keine fälligen Einträge."
+    }
+  ],
+  "web.admin.tasks.detail.noQueuedDebt": [
+    {
+      "type": 0,
+      "value": "Keine ausstehenden Einträge in der Warteschlange."
+    }
+  ],
+  "web.admin.tasks.detail.noRecentErrors": [
+    {
+      "type": 0,
+      "value": "Keine aktuellen Fehler in der Warteschlange."
+    }
+  ],
+  "web.admin.tasks.detail.noTriggers": [
+    {
+      "type": 0,
+      "value": "Keine Trigger konfiguriert."
+    }
+  ],
+  "web.admin.tasks.detail.notFoundDescription": [
+    {
+      "type": 0,
+      "value": "Keine geplante Aufgabe verwendet diesen Schlüssel. Sie wurde möglicherweise entfernt, oder der Link ist falsch."
+    }
+  ],
+  "web.admin.tasks.detail.notFoundTitle": [
+    {
+      "type": 0,
+      "value": "Aufgabe nicht gefunden"
+    }
+  ],
+  "web.admin.tasks.detail.queueHealth": [
+    {
+      "type": 0,
+      "value": "Zustand der Warteschlange"
+    }
+  ],
+  "web.admin.tasks.detail.reasonBreakdown": [
+    {
+      "type": 0,
+      "value": "Aufschlüsselung nach Grund"
+    }
+  ],
+  "web.admin.tasks.detail.recentErrorAttempts": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "type"
+            },
+            {
+              "type": 0,
+              "value": " · "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Versuch"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "type"
+            },
+            {
+              "type": 0,
+              "value": " · "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Versuche"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.tasks.detail.recentErrors": [
+    {
+      "type": 0,
+      "value": "Aktuelle Fehler"
+    }
+  ],
+  "web.admin.tasks.detail.refreshFailed": [
+    {
+      "type": 0,
+      "value": "Aktualisierung fehlgeschlagen. Details findest du in der Administratordiagnose."
+    }
+  ],
+  "web.admin.tasks.detail.reviewSchedule": [
+    {
+      "type": 0,
+      "value": "Aktuellen Zeitplan prüfen"
+    }
+  ],
+  "web.admin.tasks.detail.sampleEpisode": [
+    {
+      "type": 1,
+      "value": "code"
+    },
+    {
+      "type": 0,
+      "value": " "
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
+  "web.admin.tasks.detail.sampleSeriesEpisode": [
+    {
+      "type": 1,
+      "value": "series"
+    },
+    {
+      "type": 0,
+      "value": " – "
+    },
+    {
+      "type": 1,
+      "value": "code"
+    },
+    {
+      "type": 0,
+      "value": " "
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
+  "web.admin.tasks.detail.sampleTitle": [
+    {
+      "type": 1,
+      "value": "series"
+    },
+    {
+      "type": 0,
+      "value": " – "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    }
+  ],
+  "web.admin.tasks.detail.scanLibrariesNote": [
+    {
+      "type": 0,
+      "value": "Dieser Aufgabenverlauf zeigt, wie lange das Einreihen der Scans pro Mediathek gedauert hat. Die eigentlichen Scans laufen im Hintergrund weiter und lassen sich unter "
+    },
+    {
+      "type": 8,
+      "value": "link",
+      "children": [
+        {
+          "type": 0,
+          "value": "Mediatheken (Admin)"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": " und Serveraktivität verfolgen."
+    }
+  ],
+  "web.admin.tasks.detail.schedule": [
+    {
+      "type": 0,
+      "value": "Zeitplan"
+    }
+  ],
+  "web.admin.tasks.detail.triggerType.daily": [
+    {
+      "type": 0,
+      "value": "Täglich"
+    }
+  ],
+  "web.admin.tasks.detail.triggerType.interval": [
+    {
+      "type": 0,
+      "value": "Intervall"
+    }
+  ],
+  "web.admin.tasks.detail.triggerType.startup": [
+    {
+      "type": 0,
+      "value": "Beim Start"
+    }
+  ],
+  "web.admin.tasks.detail.triggerType.weekly": [
+    {
+      "type": 0,
+      "value": "Wöchentlich"
+    }
+  ],
+  "web.admin.tasks.detail.useRevision": [
+    {
+      "type": 0,
+      "value": "Diese Version verwenden und meinen Entwurf behalten"
+    }
+  ],
+  "web.admin.tasks.duration.hoursMinutes": [
+    {
+      "type": 1,
+      "value": "hours"
+    },
+    {
+      "type": 0,
+      "value": " Std. "
+    },
+    {
+      "type": 1,
+      "value": "minutes"
+    },
+    {
+      "type": 0,
+      "value": " Min."
+    }
+  ],
+  "web.admin.tasks.duration.milliseconds": [
+    {
+      "type": 1,
+      "value": "ms"
+    },
+    {
+      "type": 0,
+      "value": " ms"
+    }
+  ],
+  "web.admin.tasks.duration.minutesSeconds": [
+    {
+      "type": 1,
+      "value": "minutes"
+    },
+    {
+      "type": 0,
+      "value": " Min. "
+    },
+    {
+      "type": 1,
+      "value": "seconds"
+    },
+    {
+      "type": 0,
+      "value": " Sek."
+    }
+  ],
+  "web.admin.tasks.duration.seconds": [
+    {
+      "type": 1,
+      "value": "seconds"
+    },
+    {
+      "type": 0,
+      "value": " Sek."
+    }
+  ],
+  "web.admin.tasks.duration.underOneMs": [
+    {
+      "type": 0,
+      "value": "<1 ms"
+    }
+  ],
+  "web.admin.tasks.hooks.tasks.cancelRequested": [
+    {
+      "type": 0,
+      "value": "Abbruch auf diesem Server angefragt"
+    }
+  ],
+  "web.admin.tasks.hooks.tasks.outcomeUnknown": [
+    {
+      "type": 0,
+      "value": "Das Ergebnis ist unbekannt. Prüfe den aktuellen Status der Aufgabe, bevor du es erneut versuchst."
+    }
+  ],
+  "web.admin.tasks.hooks.tasks.scheduleChanged": [
+    {
+      "type": 0,
+      "value": "Der Zeitplan wurde geändert. Dein Entwurf bleibt erhalten. Prüfe den aktuellen Zeitplan, bevor du eine neue Änderung speicherst."
+    }
+  ],
+  "web.admin.tasks.hooks.tasks.scheduleSaved": [
+    {
+      "type": 0,
+      "value": "Zeitplan gespeichert und auf diesem Server angewendet. Andere Server laden ihn beim Neustart."
+    }
+  ],
+  "web.admin.tasks.hooks.tasks.started": [
+    {
+      "type": 0,
+      "value": "Aufgabe auf diesem Server gestartet"
     }
   ],
   "web.admin.tasks.lib.taskProgress.percent": [
@@ -11613,10 +12223,284 @@
       "value": " %"
     }
   ],
+  "web.admin.tasks.nextRun.inDays": [
+    {
+      "type": 0,
+      "value": "in "
+    },
+    {
+      "type": 1,
+      "value": "days"
+    },
+    {
+      "type": 0,
+      "value": " Tg."
+    }
+  ],
+  "web.admin.tasks.nextRun.inHours": [
+    {
+      "type": 0,
+      "value": "in "
+    },
+    {
+      "type": 1,
+      "value": "hours"
+    },
+    {
+      "type": 0,
+      "value": " Std."
+    }
+  ],
+  "web.admin.tasks.nextRun.inMinutes": [
+    {
+      "type": 0,
+      "value": "in "
+    },
+    {
+      "type": 1,
+      "value": "minutes"
+    },
+    {
+      "type": 0,
+      "value": " Min."
+    }
+  ],
+  "web.admin.tasks.nextRun.overdue": [
+    {
+      "type": 0,
+      "value": "überfällig"
+    }
+  ],
+  "web.admin.tasks.onDemand.description": [
+    {
+      "type": 0,
+      "value": "Diese Aufgaben laufen nie nach Zeitplan. Verwende sie für Reparaturen und einmalige Wartung."
+    }
+  ],
+  "web.admin.tasks.onDemand.label": [
+    {
+      "type": 0,
+      "value": "Bei Bedarf"
+    }
+  ],
+  "web.admin.tasks.page.loading": [
+    {
+      "type": 0,
+      "value": "Aufgaben werden geladen…"
+    }
+  ],
+  "web.admin.tasks.page.subtitle": [
+    {
+      "type": 0,
+      "value": "Hintergrundaufgaben anzeigen und verwalten. Du kannst Aufgaben manuell starten oder ihre Zeitpläne anpassen, auch ob eine Aufgabe beim Serverstart läuft. Interne Worker, die keine Aufmerksamkeit brauchen, laufen automatisch und werden nicht aufgeführt."
+    }
+  ],
+  "web.admin.tasks.page.title": [
+    {
+      "type": 0,
+      "value": "Geplante Aufgaben"
+    }
+  ],
+  "web.admin.tasks.progress.cancelling": [
+    {
+      "type": 0,
+      "value": "Wird abgebrochen…"
+    }
+  ],
+  "web.admin.tasks.progress.running": [
+    {
+      "type": 0,
+      "value": "Wird ausgeführt"
+    }
+  ],
+  "web.admin.tasks.refreshMetrics.backlog": [
+    {
+      "type": 0,
+      "value": "Ausstehende Aktualisierungen"
+    }
+  ],
+  "web.admin.tasks.refreshMetrics.due": [
+    {
+      "type": 0,
+      "value": "Fällig zur Aktualisierung"
+    }
+  ],
+  "web.admin.tasks.refreshMetrics.nextClaimTimeout": [
+    {
+      "type": 0,
+      "value": "Nächster Claim-Ablauf"
+    }
+  ],
+  "web.admin.tasks.refreshMetrics.processing": [
+    {
+      "type": 0,
+      "value": "In Bearbeitung"
+    }
+  ],
+  "web.admin.tasks.refreshMetrics.reasonCount": [
+    {
+      "type": 1,
+      "value": "reason"
+    },
+    {
+      "type": 0,
+      "value": ": "
+    },
+    {
+      "type": 1,
+      "value": "count"
+    }
+  ],
+  "web.admin.tasks.refreshMetrics.waitingSince": [
+    {
+      "type": 0,
+      "value": "Wartet seit"
+    }
+  ],
+  "web.admin.tasks.refreshReason.coreMetadataIncomplete": [
+    {
+      "type": 0,
+      "value": "Basis-Metadaten unvollständig"
+    }
+  ],
+  "web.admin.tasks.refreshReason.episodeIncomplete": [
+    {
+      "type": 0,
+      "value": "Folge unvollständig"
+    }
+  ],
+  "web.admin.tasks.refreshReason.providerArtwork": [
+    {
+      "type": 0,
+      "value": "Artwork vom Anbieter"
+    }
+  ],
+  "web.admin.tasks.refreshReason.providerIdIncomplete": [
+    {
+      "type": 0,
+      "value": "Anbieter-ID unvollständig"
+    }
+  ],
+  "web.admin.tasks.refreshReason.refreshFailure": [
+    {
+      "type": 0,
+      "value": "Aktualisierung fehlgeschlagen"
+    }
+  ],
+  "web.admin.tasks.refreshReason.staleProviderId": [
+    {
+      "type": 0,
+      "value": "Veraltete Anbieter-ID"
+    }
+  ],
+  "web.admin.tasks.refreshReason.trailersRequested": [
+    {
+      "type": 0,
+      "value": "Trailer angefragt"
+    }
+  ],
+  "web.admin.tasks.row.lastRun": [
+    {
+      "type": 0,
+      "value": "· Zuletzt ausgeführt: "
+    },
+    {
+      "type": 1,
+      "value": "time"
+    }
+  ],
+  "web.admin.tasks.row.lastRunWithDuration": [
+    {
+      "type": 0,
+      "value": "· Zuletzt ausgeführt: "
+    },
+    {
+      "type": 1,
+      "value": "time"
+    },
+    {
+      "type": 0,
+      "value": " · Dauer: "
+    },
+    {
+      "type": 1,
+      "value": "duration"
+    }
+  ],
+  "web.admin.tasks.row.manualOnly": [
+    {
+      "type": 0,
+      "value": "Nur manuell"
+    }
+  ],
+  "web.admin.tasks.row.neverRun": [
+    {
+      "type": 0,
+      "value": "· Nie ausgeführt"
+    }
+  ],
+  "web.admin.tasks.row.next": [
+    {
+      "type": 0,
+      "value": "· Nächste: "
+    },
+    {
+      "type": 1,
+      "value": "next"
+    }
+  ],
+  "web.admin.tasks.row.noSchedule": [
+    {
+      "type": 0,
+      "value": "Kein Zeitplan"
+    }
+  ],
+  "web.admin.tasks.row.overdue": [
+    {
+      "type": 0,
+      "value": "Überfällig"
+    }
+  ],
+  "web.admin.tasks.row.starting": [
+    {
+      "type": 0,
+      "value": "Wird gestartet…"
+    }
+  ],
+  "web.admin.tasks.row.stop": [
+    {
+      "type": 0,
+      "value": "Stoppen"
+    }
+  ],
+  "web.admin.tasks.row.stopTitle": [
+    {
+      "type": 0,
+      "value": "Diese Ausführung stoppen"
+    }
+  ],
+  "web.admin.tasks.row.stopping": [
+    {
+      "type": 0,
+      "value": "Wird beendet…"
+    }
+  ],
+  "web.admin.tasks.task.autoscan_poll.description": [
+    {
+      "type": 0,
+      "value": "Fragt installierte Anbieter von Scan-Quellen nach Änderungen ab und reiht erneute Scans ein"
+    }
+  ],
   "web.admin.tasks.task.autoscan_poll.name": [
     {
       "type": 0,
       "value": "Autoscan-Abfrage"
+    }
+  ],
+  "web.admin.tasks.task.autoscan_webhook_retry.description": [
+    {
+      "type": 0,
+      "value": "Wiederholt dauerhaft angenommene Autoscan-Webhook-Zustellungen"
     }
   ],
   "web.admin.tasks.task.autoscan_webhook_retry.name": [
@@ -11625,10 +12509,34 @@
       "value": "Autoscan-Webhook-Wiederholung"
     }
   ],
+  "web.admin.tasks.task.backfill_attachment_bitrate.description": [
+    {
+      "type": 0,
+      "value": "Liest den Header von MKV-Dateien mit ASS-Untertiteln erneut, die gescannt wurden, bevor Silo eingebettete Schriftarten aus der Bitrate herausrechnete, damit sie nicht für eine Bitrate transkodiert werden, die sie gar nicht streamen."
+    }
+  ],
+  "web.admin.tasks.task.backfill_attachment_bitrate.name": [
+    {
+      "type": 0,
+      "value": "Bitrate von Dateien mit eingebetteten Schriftarten korrigieren"
+    }
+  ],
+  "web.admin.tasks.task.backfill_ebook_metadata.description": [
+    {
+      "type": 0,
+      "value": "Ergänzt den Altbestand an E-Books, ohne mit der geplanten Metadaten-Synchronisierung zu konkurrieren"
+    }
+  ],
   "web.admin.tasks.task.backfill_ebook_metadata.name": [
     {
       "type": 0,
       "value": "E-Book-Metadaten nachtragen"
+    }
+  ],
+  "web.admin.tasks.task.backfill_hdr10_plus.description": [
+    {
+      "type": 0,
+      "value": "Liest einmal pro Datei das erste Bild von HDR-Videos, die gescannt wurden, bevor Silo HDR10+ erkannte, damit HDR10+-Dateien als HDR10+ statt als HDR10 gekennzeichnet werden."
     }
   ],
   "web.admin.tasks.task.backfill_hdr10_plus.name": [
@@ -11637,10 +12545,22 @@
       "value": "HDR10+-Videos erkennen"
     }
   ],
+  "web.admin.tasks.task.backfill_matroska_track_numbers.description": [
+    {
+      "type": 0,
+      "value": "Liest einmal pro Datei die Spurliste von MKV-Dateien mit Text-Untertiteln, die gescannt wurden, bevor Silo Untertitel-Spurnummern speicherte, damit Apps eingebettete Untertitel ohne Extraktion auf dem Server anzeigen können."
+    }
+  ],
   "web.admin.tasks.task.backfill_matroska_track_numbers.name": [
     {
       "type": 0,
       "value": "Matroska-Untertitelspurnummern erfassen"
+    }
+  ],
+  "web.admin.tasks.task.backfill_media_item_aliases.description": [
+    {
+      "type": 0,
+      "value": "Legt in fortsetzbaren Stapeln durchsuchbare Aliasse aus vorhandenen Original- und lokalisierten Medientiteln an."
     }
   ],
   "web.admin.tasks.task.backfill_media_item_aliases.name": [
@@ -11649,10 +12569,22 @@
       "value": "Aliasse für Medieneinträge nachtragen"
     }
   ],
+  "web.admin.tasks.task.backfill_metadata_images.description": [
+    {
+      "type": 0,
+      "value": "Sucht bei manuellem Start im gesamten Katalog nach fehlendem Artwork vom Anbieter und speichert es im Cache"
+    }
+  ],
   "web.admin.tasks.task.backfill_metadata_images.name": [
     {
       "type": 0,
       "value": "Metadaten-Bilder nachtragen"
+    }
+  ],
+  "web.admin.tasks.task.backup.description": [
+    {
+      "type": 0,
+      "value": "Sichert die Datenbank und hochgeladene Dateien am Sicherungsziel und löscht danach Sicherungen über der konfigurierten Anzahl"
     }
   ],
   "web.admin.tasks.task.backup.name": [
@@ -11661,10 +12593,22 @@
       "value": "Server sichern"
     }
   ],
+  "web.admin.tasks.task.bulk_metadata_enrichment.description": [
+    {
+      "type": 0,
+      "value": "Fragt Filme und Serien bei Anreicherungs-Anbietern ab, die Anfragen bündeln, etwa MDBList, viele Titel auf einmal"
+    }
+  ],
   "web.admin.tasks.task.bulk_metadata_enrichment.name": [
     {
       "type": 0,
       "value": "Metadaten-Massenanreicherung"
+    }
+  ],
+  "web.admin.tasks.task.cache_metadata_images.description": [
+    {
+      "type": 0,
+      "value": "Verarbeitet nur Artwork, das bereits durch Scans, Aktualisierungen und Metadatenänderungen in die Warteschlange gestellt wurde"
     }
   ],
   "web.admin.tasks.task.cache_metadata_images.name": [
@@ -11673,10 +12617,22 @@
       "value": "Metadaten-Bilder zwischenspeichern"
     }
   ],
+  "web.admin.tasks.task.chapter_thumbnail_backfill.description": [
+    {
+      "type": 0,
+      "value": "Erzeugt fehlende Kapitel-Vorschaubilder für Mediatheken, in denen dies aktiviert ist"
+    }
+  ],
   "web.admin.tasks.task.chapter_thumbnail_backfill.name": [
     {
       "type": 0,
       "value": "Kapitel-Vorschaubilder nachtragen"
+    }
+  ],
+  "web.admin.tasks.task.check_plugin_updates.description": [
+    {
+      "type": 0,
+      "value": "Ruft Plugin-Repositorys ab und installiert verfügbare Plugin-Updates oder vermerkt sie"
     }
   ],
   "web.admin.tasks.task.check_plugin_updates.name": [
@@ -11685,10 +12641,22 @@
       "value": "Plugin-Updates prüfen"
     }
   ],
+  "web.admin.tasks.task.cleanup_activity_log.description": [
+    {
+      "type": 0,
+      "value": "Entfernt abgelaufene Zeilen und Partitionen des Aktivitätsprotokolls"
+    }
+  ],
   "web.admin.tasks.task.cleanup_activity_log.name": [
     {
       "type": 0,
       "value": "Aktivitätsprotokoll bereinigen"
+    }
+  ],
+  "web.admin.tasks.task.cleanup_artwork_revisions.description": [
+    {
+      "type": 0,
+      "value": "Löscht unveröffentlichte oder ersetzte unveränderliche Artwork-Revisionen nach einer Karenzzeit, wenn kein Katalogeintrag mehr auf sie verweist."
     }
   ],
   "web.admin.tasks.task.cleanup_artwork_revisions.name": [
@@ -11697,10 +12665,22 @@
       "value": "Artwork-Revisionen bereinigen"
     }
   ],
+  "web.admin.tasks.task.cleanup_auth_sessions.description": [
+    {
+      "type": 0,
+      "value": "Löscht Anmeldesitzungen, deren Ablaufzeit überschritten ist, ob widerrufen oder nicht"
+    }
+  ],
   "web.admin.tasks.task.cleanup_auth_sessions.name": [
     {
       "type": 0,
       "value": "Abgelaufene Anmeldesitzungen bereinigen"
+    }
+  ],
+  "web.admin.tasks.task.cleanup_autoscan_events.description": [
+    {
+      "type": 0,
+      "value": "Entfernt alte Autoscan-Abfrage- und Webhook-Ereignisse aus dem Aktivitätsverlauf"
     }
   ],
   "web.admin.tasks.task.cleanup_autoscan_events.name": [
@@ -11709,10 +12689,22 @@
       "value": "Autoscan-Ereignisse bereinigen"
     }
   ],
+  "web.admin.tasks.task.cleanup_catalog_search_index_events.description": [
+    {
+      "type": 0,
+      "value": "Entfernt bestätigte Outbox-Ereignisse der Katalogsuche nach Ablauf des Wiederherstellungsfensters."
+    }
+  ],
   "web.admin.tasks.task.cleanup_catalog_search_index_events.name": [
     {
       "type": 0,
       "value": "Ereignisse des Katalog-Suchindex bereinigen"
+    }
+  ],
+  "web.admin.tasks.task.cleanup_chapter_thumbnail_originals.description": [
+    {
+      "type": 0,
+      "value": "Löscht Kapitel-Vorschaubilder in voller Größe, die ältere Versionen gespeichert haben. Clients laden nur das Vorschaubild mit 300 px; die Aufgabe endet, sobald der Speicher keine mehr enthält."
     }
   ],
   "web.admin.tasks.task.cleanup_chapter_thumbnail_originals.name": [
@@ -11721,10 +12713,22 @@
       "value": "Kapitel-Vorschaubilder in voller Größe bereinigen"
     }
   ],
+  "web.admin.tasks.task.cleanup_client_diagnostics.description": [
+    {
+      "type": 0,
+      "value": "Entfernt abgelaufene Diagnoseberichte von Clients und verwaiste Pakete"
+    }
+  ],
   "web.admin.tasks.task.cleanup_client_diagnostics.name": [
     {
       "type": 0,
       "value": "Client-Diagnosen bereinigen"
+    }
+  ],
+  "web.admin.tasks.task.cleanup_device_logins.description": [
+    {
+      "type": 0,
+      "value": "Löscht Anmeldeanfragen von Geräten, die schon lange abgelaufen sind"
     }
   ],
   "web.admin.tasks.task.cleanup_device_logins.name": [
@@ -11733,10 +12737,22 @@
       "value": "Abgelaufene Geräte-Anmeldeanfragen bereinigen"
     }
   ],
+  "web.admin.tasks.task.cleanup_oauth_flows.description": [
+    {
+      "type": 0,
+      "value": "Löscht OAuth-Anmeldevorgänge, die schon lange abgelaufen sind"
+    }
+  ],
   "web.admin.tasks.task.cleanup_oauth_flows.name": [
     {
       "type": 0,
       "value": "Abgelaufene OAuth-Anmeldevorgänge bereinigen"
+    }
+  ],
+  "web.admin.tasks.task.cleanup_operational_log.description": [
+    {
+      "type": 0,
+      "value": "Entfernt abgelaufene Zeilen und Partitionen des Betriebsprotokolls"
     }
   ],
   "web.admin.tasks.task.cleanup_operational_log.name": [
@@ -11745,10 +12761,22 @@
       "value": "Betriebsprotokoll bereinigen"
     }
   ],
+  "web.admin.tasks.task.cleanup_orphaned_media_items.description": [
+    {
+      "type": 0,
+      "value": "Löscht losgelöste vorläufige Medieneinträge ohne Dateien, Mediathekszugehörigkeiten oder dauerhafte Benutzer- bzw. Synchronisierungsverweise."
+    }
+  ],
   "web.admin.tasks.task.cleanup_orphaned_media_items.name": [
     {
       "type": 0,
       "value": "Verwaiste Medieneinträge bereinigen"
+    }
+  ],
+  "web.admin.tasks.task.cleanup_policy_decision_log.description": [
+    {
+      "type": 0,
+      "value": "Entfernt abgelaufene Zeilen und Partitionen des Protokolls der Richtlinienentscheidungen"
     }
   ],
   "web.admin.tasks.task.cleanup_policy_decision_log.name": [
@@ -11757,10 +12785,22 @@
       "value": "Protokoll der Richtlinienentscheidungen bereinigen"
     }
   ],
+  "web.admin.tasks.task.cleanup_removed_media_images.description": [
+    {
+      "type": 0,
+      "value": "Löscht nach einer Karenzzeit die Kapitel-Vorschaubilder und Spulvorschauen von Mediendateien, die aus dem Katalog entfernt wurden, sowie ersetzte Spulvorschauen."
+    }
+  ],
   "web.admin.tasks.task.cleanup_removed_media_images.name": [
     {
       "type": 0,
       "value": "Bilder entfernter Medien bereinigen"
+    }
+  ],
+  "web.admin.tasks.task.cleanup_task_history.description": [
+    {
+      "type": 0,
+      "value": "Entfernt alten Ausführungsverlauf von Hintergrundaufgaben"
     }
   ],
   "web.admin.tasks.task.cleanup_task_history.name": [
@@ -11769,10 +12809,22 @@
       "value": "Aufgabenverlauf bereinigen"
     }
   ],
+  "web.admin.tasks.task.contribute_markers.description": [
+    {
+      "type": 0,
+      "value": "Sendet geeignete Intros und Abspanne, die auf diesem Server erkannt wurden, an Anbieter mit aktivierter automatischer Freigabe und sendet manuelle Marker erneut, die beim Speichern nicht zugestellt werden konnten."
+    }
+  ],
   "web.admin.tasks.task.contribute_markers.name": [
     {
       "type": 0,
       "value": "Erkannte Marker teilen"
+    }
+  ],
+  "web.admin.tasks.task.database_maintenance.description": [
+    {
+      "type": 0,
+      "value": "Entfernt abgelaufene Aktivitäts- und Richtlinienprotokolle, Aufgabenverlauf, Autoscan-Ereignisse, Anmeldesitzungen, Geräte-Anmeldeanfragen, OAuth-Anmeldevorgänge, Suchindex-Ereignisse und Benachrichtigungen und bereitet anstehende Protokollpartitionen vor"
     }
   ],
   "web.admin.tasks.task.database_maintenance.name": [
@@ -11781,10 +12833,22 @@
       "value": "Datenbankwartung"
     }
   ],
+  "web.admin.tasks.task.detect_intro_markers.description": [
+    {
+      "type": 0,
+      "value": "Analysiert Dateien in Mediatheken mit aktivierter Marker-Erkennung auf Intros und Abspann."
+    }
+  ],
   "web.admin.tasks.task.detect_intro_markers.name": [
     {
       "type": 0,
       "value": "Marker auf diesem Server erkennen"
+    }
+  ],
+  "web.admin.tasks.task.encode_download_artifacts.description": [
+    {
+      "type": 0,
+      "value": "Erstellt eingereihte Download-Artefakte (Remux oder transkodiert), setzt festhängende Aufträge fort und entfernt alte Artefakte"
     }
   ],
   "web.admin.tasks.task.encode_download_artifacts.name": [
@@ -11793,10 +12857,34 @@
       "value": "Download-Artefakte vorbereiten"
     }
   ],
+  "web.admin.tasks.task.generate_extra_stills.description": [
+    {
+      "type": 0,
+      "value": "Nimmt ein Einzelbild aus jedem lokalen Extra, neben dem keine Bilddatei liegt"
+    }
+  ],
   "web.admin.tasks.task.generate_extra_stills.name": [
     {
       "type": 0,
       "value": "Vorschaubilder für Extras erzeugen"
+    }
+  ],
+  "web.admin.tasks.task.issue_work.description": [
+    {
+      "type": 0,
+      "value": "Benachrichtigt meldende Personen über Aktualisierungen zu Problemen und synchronisiert den Status mit dem Issue-Tracker"
+    }
+  ],
+  "web.admin.tasks.task.issue_work.name": [
+    {
+      "type": 0,
+      "value": "Probleme verarbeiten"
+    }
+  ],
+  "web.admin.tasks.task.match_media.description": [
+    {
+      "type": 0,
+      "value": "Ordnet nicht zugeordnete Mediendateien Metadaten von Anbietern zu"
     }
   ],
   "web.admin.tasks.task.match_media.name": [
@@ -11805,10 +12893,22 @@
       "value": "Mediendateien zuordnen"
     }
   ],
+  "web.admin.tasks.task.notifications_retention.description": [
+    {
+      "type": 0,
+      "value": "Entfernt alte Benachrichtigungen und verarbeitete Veröffentlichungsereignisse gemäß den Aufbewahrungseinstellungen."
+    }
+  ],
   "web.admin.tasks.task.notifications_retention.name": [
     {
       "type": 0,
       "value": "Benachrichtigungen bereinigen"
+    }
+  ],
+  "web.admin.tasks.task.queue_seek_previews.description": [
+    {
+      "type": 0,
+      "value": "Reiht Spulvorschauen für die Videodateien von Mediatheken ein, in denen sie aktiviert sind, und reiht Vorschauen erneut ein, die nicht mehr zu ihrer Datei oder den Einstellungen passen."
     }
   ],
   "web.admin.tasks.task.queue_seek_previews.name": [
@@ -11817,10 +12917,22 @@
       "value": "Spulvorschauen einreihen"
     }
   ],
+  "web.admin.tasks.task.rebuild_catalog_search_index.description": [
+    {
+      "type": 0,
+      "value": "Baut den konfigurierten Meilisearch-Katalogindex aus PostgreSQL neu auf."
+    }
+  ],
   "web.admin.tasks.task.rebuild_catalog_search_index.name": [
     {
       "type": 0,
       "value": "Katalog-Suchindex neu aufbauen"
+    }
+  ],
+  "web.admin.tasks.task.rebuild_release_interest.description": [
+    {
+      "type": 0,
+      "value": "Berechnet für Benachrichtigungen über neue Folgen neu, welche Profile sich für welche Serien interessieren (Favoriten, Merkliste, Wiedergabefortschritt)."
     }
   ],
   "web.admin.tasks.task.rebuild_release_interest.name": [
@@ -11829,10 +12941,22 @@
       "value": "Benachrichtigungsinteressen neu aufbauen"
     }
   ],
+  "web.admin.tasks.task.recheck_external_identities.description": [
+    {
+      "type": 0,
+      "value": "Fragt beim externen Anmeldeanbieter nach Konten mit API-Schlüsseln oder inaktiven Sitzungen und widerruft den Zugriff von Konten, die der Anbieter nicht mehr zulässt"
+    }
+  ],
   "web.admin.tasks.task.recheck_external_identities.name": [
     {
       "type": 0,
       "value": "Externe Anmeldekonten erneut prüfen"
+    }
+  ],
+  "web.admin.tasks.task.reconcile_artwork_cache.description": [
+    {
+      "type": 0,
+      "value": "Gleicht bei manuellem Start zwischengespeichertes Artwork mit dem Objektspeicher ab; fehlende Einträge können in der gesamten Mediathek zurückgesetzt werden und erfordern ein ausdrückliches Nachtragen der Metadaten-Bilder"
     }
   ],
   "web.admin.tasks.task.reconcile_artwork_cache.name": [
@@ -11841,10 +12965,22 @@
       "value": "Artwork-Cache abgleichen"
     }
   ],
+  "web.admin.tasks.task.reconcile_requests.description": [
+    {
+      "type": 0,
+      "value": "Gleicht genehmigte und aktive Medienanfragen mit Radarr, Sonarr und dem Silo-Katalog ab"
+    }
+  ],
   "web.admin.tasks.task.reconcile_requests.name": [
     {
       "type": 0,
       "value": "Anfragen abgleichen"
+    }
+  ],
+  "web.admin.tasks.task.reconcile_watch_history.description": [
+    {
+      "type": 0,
+      "value": "Ordnet verwaiste Einträge im Wiedergabeverlauf anhand gespeicherter stabiler Kennungen erneut dem aktuellen Medienkatalog zu."
     }
   ],
   "web.admin.tasks.task.reconcile_watch_history.name": [
@@ -11853,10 +12989,22 @@
       "value": "Wiedergabeverlauf abgleichen"
     }
   ],
+  "web.admin.tasks.task.refresh_all_library_metadata.description": [
+    {
+      "type": 0,
+      "value": "Ruft die Metadaten der Anbieter für jeden Eintrag in allen aktivierten Mediatheken neu ab. Läuft nur bei manuellem Start; große Mediatheken können Stunden dauern und viele Anfragen an Anbieter stellen"
+    }
+  ],
   "web.admin.tasks.task.refresh_all_library_metadata.name": [
     {
       "type": 0,
       "value": "Alle Metadaten der Mediatheken aktualisieren"
+    }
+  ],
+  "web.admin.tasks.task.refresh_anime_ids.description": [
+    {
+      "type": 0,
+      "value": "Lädt die AniDB-basierte Anime-Liste herunter, mit der die Weiterleitung von Anfragen Anime erkennt, die TMDB nicht kennzeichnet"
     }
   ],
   "web.admin.tasks.task.refresh_anime_ids.name": [
@@ -11865,10 +13013,22 @@
       "value": "Anime-Liste aktualisieren"
     }
   ],
+  "web.admin.tasks.task.refresh_metadata.description": [
+    {
+      "type": 0,
+      "value": "Aktualisiert veraltete Metadaten vorhandener Medieneinträge von Anbietern"
+    }
+  ],
   "web.admin.tasks.task.refresh_metadata.name": [
     {
       "type": 0,
       "value": "Metadaten aktualisieren"
+    }
+  ],
+  "web.admin.tasks.task.refresh_request_discover_lists.description": [
+    {
+      "type": 0,
+      "value": "Lädt die TMDB- und MDBList-Listen herunter, die hinter den Listenreihen der Seite „Entdecken“ unter Anfragen stehen"
     }
   ],
   "web.admin.tasks.task.refresh_request_discover_lists.name": [
@@ -11877,10 +13037,22 @@
       "value": "Entdecken-Listen für Anfragen aktualisieren"
     }
   ],
+  "web.admin.tasks.task.refresh_request_downloads.description": [
+    {
+      "type": 0,
+      "value": "Aktualisiert den Download-Fortschritt von Medienanfragen, die Radarr, Sonarr oder ein anderes Anfrage-Plugin herunterlädt"
+    }
+  ],
   "web.admin.tasks.task.refresh_request_downloads.name": [
     {
       "type": 0,
       "value": "Downloads von Anfragen aktualisieren"
+    }
+  ],
+  "web.admin.tasks.task.refresh_seasonal_lists.description": [
+    {
+      "type": 0,
+      "value": "Lädt vor jedem Feiertag die kuratierten MDBList-Listen für die Reihen „Saisonale Tipps“ auf der Startseite herunter"
     }
   ],
   "web.admin.tasks.task.refresh_seasonal_lists.name": [
@@ -11889,10 +13061,34 @@
       "value": "Saisonale Listen aktualisieren"
     }
   ],
+  "web.admin.tasks.task.refresh_series_air_dates.description": [
+    {
+      "type": 0,
+      "value": "Aktualisiert das Ausstrahlungsdatum der zuletzt ausgestrahlten Folge von Serien, deren nächste bekannte Folge bereits ausgestrahlt wurde."
+    }
+  ],
   "web.admin.tasks.task.refresh_series_air_dates.name": [
     {
       "type": 0,
       "value": "Ausstrahlungsdaten von Serien aktualisieren"
+    }
+  ],
+  "web.admin.tasks.task.refresh_taste_seed_engagement.description": [
+    {
+      "type": 0,
+      "value": "Zählt, wie viele Profile jeden Titel in den letzten 180 Tagen angesehen haben; danach richtet sich die Reihenfolge der Titel, die in „Wähle, was du liebst“ angeboten werden"
+    }
+  ],
+  "web.admin.tasks.task.refresh_taste_seed_engagement.name": [
+    {
+      "type": 0,
+      "value": "Ranking der Geschmacksauswahl aktualisieren"
+    }
+  ],
+  "web.admin.tasks.task.refresh_trending_discover.description": [
+    {
+      "type": 0,
+      "value": "Aktualisiert die gespeicherten externen Im-Trend-Listen (TMDB) für die Bereiche „Im Trend“ unter Entdecken auf der Startseite und die Ansicht „Im Trend“ im Kalender"
     }
   ],
   "web.admin.tasks.task.refresh_trending_discover.name": [
@@ -11901,10 +13097,22 @@
       "value": "Im-Trend-Listen für Entdecken aktualisieren"
     }
   ],
+  "web.admin.tasks.task.release_stored_artwork.description": [
+    {
+      "type": 0,
+      "value": "Lässt gespeichertes Artwork, solange Artwork vom Anbieter nicht im Speicher abgelegt wird, wieder auf seine Anbieter verweisen und reiht Aktualisierungen für Artwork ein, das nur ein Anbieter ersetzen kann"
+    }
+  ],
   "web.admin.tasks.task.release_stored_artwork.name": [
     {
       "type": 0,
       "value": "Gespeichertes Artwork freigeben"
+    }
+  ],
+  "web.admin.tasks.task.repair_provider_id_integrity.description": [
+    {
+      "type": 0,
+      "value": "Behebt Abweichungen zwischen den Anbieter-ID-Spalten in media_items und den normalisierten Anbieter-ID-Zeilen."
     }
   ],
   "web.admin.tasks.task.repair_provider_id_integrity.name": [
@@ -11913,10 +13121,22 @@
       "value": "Integrität der Anbieter-IDs reparieren"
     }
   ],
+  "web.admin.tasks.task.scan_libraries.description": [
+    {
+      "type": 0,
+      "value": "Reiht dauerhafte vollständige Scans für alle aktivierten Mediatheken ein; den eigentlichen Scanfortschritt verfolgst du unter Mediatheken (Admin) und Serveraktivität"
+    }
+  ],
   "web.admin.tasks.task.scan_libraries.name": [
     {
       "type": 0,
       "value": "Mediathek-Scans einreihen"
+    }
+  ],
+  "web.admin.tasks.task.seed_content_availability.description": [
+    {
+      "type": 0,
+      "value": "Erfasst den vorhandenen Bestand an Folgen und Filmen als bereits veröffentlicht, damit Benachrichtigungen über neue Inhalte nur für Einträge ausgelöst werden, die danach hinzukommen."
     }
   ],
   "web.admin.tasks.task.seed_content_availability.name": [
@@ -11925,10 +13145,22 @@
       "value": "Inhaltsverfügbarkeit initialisieren"
     }
   ],
+  "web.admin.tasks.task.setting_mutations_retention.description": [
+    {
+      "type": 0,
+      "value": "Löscht abgelaufene Idempotenz-Belege für Einstellungsänderungen aus dem Speicher aller Benutzer."
+    }
+  ],
   "web.admin.tasks.task.setting_mutations_retention.name": [
     {
       "type": 0,
       "value": "Belege für Einstellungsänderungen bereinigen"
+    }
+  ],
+  "web.admin.tasks.task.summarize_api_usage.description": [
+    {
+      "type": 0,
+      "value": "Zählt API-Anfragen pro Anmeldesitzung für die Karte „API-Clients“ im Dashboard"
     }
   ],
   "web.admin.tasks.task.summarize_api_usage.name": [
@@ -11937,10 +13169,22 @@
       "value": "API-Nutzung zusammenfassen"
     }
   ],
+  "web.admin.tasks.task.sweep_artwork_storage.description": [
+    {
+      "type": 0,
+      "value": "Löscht zwischengespeicherte Artwork-Objekte, auf die kein Katalogeintrag verweist, und gibt so Revisionen frei, die die Artwork-Garbage-Collection nie erfasst hat"
+    }
+  ],
   "web.admin.tasks.task.sweep_artwork_storage.name": [
     {
       "type": 0,
       "value": "Artwork-Speicher bereinigen"
+    }
+  ],
+  "web.admin.tasks.task.sweep_orphaned_media_images.description": [
+    {
+      "type": 0,
+      "value": "Findet gespeicherte Kapitel-Vorschaubilder und Spulvorschauen, auf die nichts mehr verweist, und plant sie zum Löschen ein."
     }
   ],
   "web.admin.tasks.task.sweep_orphaned_media_images.name": [
@@ -11949,10 +13193,22 @@
       "value": "Verwaiste Medienbilder bereinigen"
     }
   ],
+  "web.admin.tasks.task.sync_audiobook_metadata.description": [
+    {
+      "type": 0,
+      "value": "Lädt Metadaten (Cover, Beschreibung, Sprecher) für Hörbücher, die noch nicht angereichert wurden"
+    }
+  ],
   "web.admin.tasks.task.sync_audiobook_metadata.name": [
     {
       "type": 0,
       "value": "Hörbuch-Metadaten synchronisieren"
+    }
+  ],
+  "web.admin.tasks.task.sync_catalog_search_index.description": [
+    {
+      "type": 0,
+      "value": "Erstellt oder aktualisiert bei Bedarf den Meilisearch-Katalogindex und synchronisiert dann ausstehende Katalogänderungen."
     }
   ],
   "web.admin.tasks.task.sync_catalog_search_index.name": [
@@ -11961,10 +13217,22 @@
       "value": "Katalog-Suchindex synchronisieren"
     }
   ],
+  "web.admin.tasks.task.sync_collections.description": [
+    {
+      "type": 0,
+      "value": "Synchronisiert Sammlungen mit geplanter automatischer Synchronisierung"
+    }
+  ],
   "web.admin.tasks.task.sync_collections.name": [
     {
       "type": 0,
       "value": "Sammlungen synchronisieren"
+    }
+  ],
+  "web.admin.tasks.task.sync_ebook_metadata.description": [
+    {
+      "type": 0,
+      "value": "Lädt Metadaten für neue E-Books und für E-Books, deren regelmäßige Aktualisierung fällig ist"
     }
   ],
   "web.admin.tasks.task.sync_ebook_metadata.name": [
@@ -11973,10 +13241,22 @@
       "value": "E-Book-Metadaten synchronisieren"
     }
   ],
+  "web.admin.tasks.task.sync_manga_metadata.description": [
+    {
+      "type": 0,
+      "value": "Lädt Metadaten (Cover, Beschreibung, Autoren) für Manga, die noch nicht angereichert wurden"
+    }
+  ],
   "web.admin.tasks.task.sync_manga_metadata.name": [
     {
       "type": 0,
       "value": "Manga-Metadaten synchronisieren"
+    }
+  ],
+  "web.admin.tasks.task.sync_markers.description": [
+    {
+      "type": 0,
+      "value": "Lädt fehlende Marker von aktivierten Online-Anbietern und aktualisiert gespeicherte Marker. Erfordert „In Mediathek speichern“."
     }
   ],
   "web.admin.tasks.task.sync_markers.name": [
@@ -11985,10 +13265,22 @@
       "value": "Online-Marker synchronisieren"
     }
   ],
+  "web.admin.tasks.task.sync_movie_box_sets.description": [
+    {
+      "type": 0,
+      "value": "Ermittelt in Mediatheken mit aktivierten Filmreihen, zu welcher TMDB-Filmreihe jeder Film gehört, und aktualisiert Namen, Artwork und Reihenfolge der Filmreihen."
+    }
+  ],
   "web.admin.tasks.task.sync_movie_box_sets.name": [
     {
       "type": 0,
       "value": "Filmreihen synchronisieren"
+    }
+  ],
+  "web.admin.tasks.task.sync_podcast_feeds.description": [
+    {
+      "type": 0,
+      "value": "Aktualisiert RSS-Podcast-Feeds, deren Abfrage fällig ist, und fügt neue Folgen hinzu oder aktualisiert sie"
     }
   ],
   "web.admin.tasks.task.sync_podcast_feeds.name": [
@@ -11997,16 +13289,638 @@
       "value": "Podcast-Feeds synchronisieren"
     }
   ],
+  "web.admin.tasks.task.sync_user_collections.description": [
+    {
+      "type": 0,
+      "value": "Aktualisiert importierte Sammlungen von Profilen (TMDB, MDBList) nach ihrem Zeitplan"
+    }
+  ],
   "web.admin.tasks.task.sync_user_collections.name": [
     {
       "type": 0,
       "value": "Benutzersammlungen synchronisieren"
     }
   ],
+  "web.admin.tasks.task.sync_watch_providers.description": [
+    {
+      "type": 0,
+      "value": "Prüft verknüpfte Watch-Anbieter auf fällige automatische Synchronisierungen"
+    }
+  ],
   "web.admin.tasks.task.sync_watch_providers.name": [
     {
       "type": 0,
       "value": "Watch-Anbieter synchronisieren"
+    }
+  ],
+  "web.admin.tasks.triggerText.daily": [
+    {
+      "type": 0,
+      "value": "Täglich um "
+    },
+    {
+      "type": 1,
+      "value": "time"
+    }
+  ],
+  "web.admin.tasks.triggerText.everyDays": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Alle "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Tag"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Alle "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Tage"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.tasks.triggerText.everyDaysShort": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Alle "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Tg."
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Alle "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Tg."
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.tasks.triggerText.everyHours": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Alle "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Stunde"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Alle "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Stunden"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.tasks.triggerText.everyHoursShort": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Alle "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Std."
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Alle "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Std."
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.tasks.triggerText.everyMilliseconds": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Alle "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Millisekunde"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Alle "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Millisekunden"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.tasks.triggerText.everyMillisecondsShort": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Alle "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " ms"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Alle "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " ms"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.tasks.triggerText.everyMinutes": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Alle "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Minute"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Alle "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Minuten"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.tasks.triggerText.everyMinutesShort": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Alle "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Min."
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Alle "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Min."
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.tasks.triggerText.everySeconds": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Alle "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Sekunde"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Alle "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Sekunden"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.tasks.triggerText.everySecondsShort": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Alle "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Sek."
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Alle "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Sek."
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.tasks.triggerText.startup": [
+    {
+      "type": 0,
+      "value": "Beim Serverstart"
+    }
+  ],
+  "web.admin.tasks.triggerText.startupShort": [
+    {
+      "type": 0,
+      "value": "Beim Start"
+    }
+  ],
+  "web.admin.tasks.triggerText.weekly": [
+    {
+      "type": 5,
+      "value": "day",
+      "options": {
+        "0": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Sonntags"
+            }
+          ]
+        },
+        "1": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Montags"
+            }
+          ]
+        },
+        "2": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Dienstags"
+            }
+          ]
+        },
+        "3": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Mittwochs"
+            }
+          ]
+        },
+        "4": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Donnerstags"
+            }
+          ]
+        },
+        "5": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Freitags"
+            }
+          ]
+        },
+        "6": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Samstags"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "An Tag "
+            },
+            {
+              "type": 1,
+              "value": "day"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": 0,
+      "value": " um "
+    },
+    {
+      "type": 1,
+      "value": "time"
+    }
+  ],
+  "web.admin.tasks.triggerText.weeklyShort": [
+    {
+      "type": 5,
+      "value": "day",
+      "options": {
+        "0": {
+          "value": [
+            {
+              "type": 0,
+              "value": "So"
+            }
+          ]
+        },
+        "1": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Mo"
+            }
+          ]
+        },
+        "2": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Di"
+            }
+          ]
+        },
+        "3": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Mi"
+            }
+          ]
+        },
+        "4": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Do"
+            }
+          ]
+        },
+        "5": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Fr"
+            }
+          ]
+        },
+        "6": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Sa"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Tag "
+            },
+            {
+              "type": 1,
+              "value": "day"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": 0,
+      "value": " um "
+    },
+    {
+      "type": 1,
+      "value": "time"
     }
   ],
   "web.admin.users.deleteDialog.confirm": [

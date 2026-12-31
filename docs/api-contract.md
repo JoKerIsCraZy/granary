@@ -1505,6 +1505,12 @@ web's Dashboard, Activity and Insights. It sends Activity's commands, reads what
   session's playback authority is revoked for good, the player told as best it can be.
 - `GET /api/v2/admin/ips?ip=&days=30&limit=50[&cursor=]` → `{ "items": [{ "user_id", "username", "first_seen",
   "last_seen", "request_count" }], "page" }`: the accounts seen at an address.
+- Scheduled Tasks uses `GET /api/v2/admin/tasks` without hidden workers and `GET /api/v2/admin/tasks/{key}`.
+  Below that task, `GET history?limit=20&cursor=…` pages through executions. `GET metrics` supplies queue health for
+  `refresh_metadata`. Bodyless `POST run` and `POST cancel` return the updated task. `GET triggers` returns the saved
+  schedule and a strong ETag. `PUT triggers` sends `{ "triggers": [...] }` under that `If-Match` with at most 32
+  triggers. The server owns the clock. An absent weekday means Sunday on weekly triggers. Never retry a command
+  automatically, including a schedule rejected with HTTP 412.
 - `GET /api/v2/admin/tasks?include_hidden=true` → `{ "items": [{ "key", "name", "description", "category", "state"
   (`idle`, `running`, `cancelling`), "progress" (0 to 100, 0 while unknown), "manual_only", "last_execution"?,
   "triggers", "next_run_at"?, "execution_scope" }] }`: the scheduled tasks as the answering server process runs them.

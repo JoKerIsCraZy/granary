@@ -2837,16 +2837,34 @@
       "value": "すべて表示"
     }
   ],
+  "web.admin.common.taskStatus.cancelled": [
+    {
+      "type": 0,
+      "value": "キャンセル"
+    }
+  ],
   "web.admin.common.taskStatus.completed": [
     {
       "type": 0,
       "value": "完了"
     }
   ],
+  "web.admin.common.taskStatus.completedWithErrors": [
+    {
+      "type": 0,
+      "value": "一部エラーありで完了"
+    }
+  ],
   "web.admin.common.taskStatus.failed": [
     {
       "type": 0,
       "value": "失敗"
+    }
+  ],
+  "web.admin.common.taskStatus.failedDetails": [
+    {
+      "type": 0,
+      "value": "タスクが失敗しました。詳細は管理者向けの診断情報を確認してください。"
     }
   ],
   "web.admin.common.taskStatus.queued": [
@@ -10769,10 +10787,22 @@
       "value": "リクエスト"
     }
   ],
+  "web.admin.shell.nav.page.scheduledTasks.label": [
+    {
+      "type": 0,
+      "value": "スケジュール済みタスク"
+    }
+  ],
   "web.admin.shell.nav.page.users.label": [
     {
       "type": 0,
       "value": "ユーザー"
+    }
+  ],
+  "web.admin.shell.nav.section.configure": [
+    {
+      "type": 0,
+      "value": "構成"
     }
   ],
   "web.admin.shell.nav.section.manage": [
@@ -10845,10 +10875,574 @@
       "value": "管理ナビゲーション"
     }
   ],
+  "web.admin.tasks.actions.runNow": [
+    {
+      "type": 0,
+      "value": "今すぐ実行"
+    }
+  ],
+  "web.admin.tasks.category.library": [
+    {
+      "type": 0,
+      "value": "ライブラリ"
+    }
+  ],
+  "web.admin.tasks.category.metadata": [
+    {
+      "type": 0,
+      "value": "メタデータ"
+    }
+  ],
+  "web.admin.tasks.category.system": [
+    {
+      "type": 0,
+      "value": "システム"
+    }
+  ],
+  "web.admin.tasks.detail.addTrigger": [
+    {
+      "type": 0,
+      "value": "トリガーを追加"
+    }
+  ],
+  "web.admin.tasks.detail.allTasks": [
+    {
+      "type": 0,
+      "value": "すべてのタスク"
+    }
+  ],
+  "web.admin.tasks.detail.attemptBucket": [
+    {
+      "type": 0,
+      "value": "試行"
+    },
+    {
+      "type": 1,
+      "value": "range"
+    },
+    {
+      "type": 0,
+      "value": "回"
+    }
+  ],
+  "web.admin.tasks.detail.backupSchedule": [
+    {
+      "type": 0,
+      "value": "このスケジュールはバックアップの設定で決まります。"
+    },
+    {
+      "type": 8,
+      "value": "link",
+      "children": [
+        {
+          "type": 0,
+          "value": "サーバー › バックアップ"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": "で変更してください。"
+    }
+  ],
+  "web.admin.tasks.detail.breadcrumb.admin": [
+    {
+      "type": 0,
+      "value": "管理"
+    }
+  ],
+  "web.admin.tasks.detail.breadcrumb.label": [
+    {
+      "type": 0,
+      "value": "パンくずリスト"
+    }
+  ],
+  "web.admin.tasks.detail.breadcrumb.tasks": [
+    {
+      "type": 0,
+      "value": "スケジュール済みタスク"
+    }
+  ],
+  "web.admin.tasks.detail.cancelRun": [
+    {
+      "type": 0,
+      "value": "キャンセル"
+    }
+  ],
   "web.admin.tasks.detail.columns.attempts": [
     {
       "type": 0,
       "value": "試行回数"
+    }
+  ],
+  "web.admin.tasks.detail.columns.item": [
+    {
+      "type": 0,
+      "value": "アイテム"
+    }
+  ],
+  "web.admin.tasks.detail.columns.lastAttempt": [
+    {
+      "type": 0,
+      "value": "最終試行"
+    }
+  ],
+  "web.admin.tasks.detail.columns.nextRefresh": [
+    {
+      "type": 0,
+      "value": "次回の更新"
+    }
+  ],
+  "web.admin.tasks.detail.currentSavedSchedule": [
+    {
+      "type": 0,
+      "value": "現在保存されているスケジュール："
+    }
+  ],
+  "web.admin.tasks.detail.dueSamples": [
+    {
+      "type": 0,
+      "value": "更新予定のサンプル"
+    }
+  ],
+  "web.admin.tasks.detail.editSchedule": [
+    {
+      "type": 0,
+      "value": "スケジュールを編集"
+    }
+  ],
+  "web.admin.tasks.detail.executionHistory": [
+    {
+      "type": 0,
+      "value": "実行履歴"
+    }
+  ],
+  "web.admin.tasks.detail.history.columns.duration": [
+    {
+      "type": 0,
+      "value": "所要時間"
+    }
+  ],
+  "web.admin.tasks.detail.history.columns.error": [
+    {
+      "type": 0,
+      "value": "エラー"
+    }
+  ],
+  "web.admin.tasks.detail.history.columns.started": [
+    {
+      "type": 0,
+      "value": "開始日時"
+    }
+  ],
+  "web.admin.tasks.detail.history.columns.status": [
+    {
+      "type": 0,
+      "value": "ステータス"
+    }
+  ],
+  "web.admin.tasks.detail.history.empty": [
+    {
+      "type": 0,
+      "value": "実行履歴はありません。"
+    }
+  ],
+  "web.admin.tasks.detail.history.failedSteps": [
+    {
+      "type": 0,
+      "value": "失敗したステップ："
+    },
+    {
+      "type": 1,
+      "value": "steps"
+    }
+  ],
+  "web.admin.tasks.detail.history.loadError": [
+    {
+      "type": 0,
+      "value": "履歴を読み込めませんでした。"
+    },
+    {
+      "type": 8,
+      "value": "restart",
+      "children": [
+        {
+          "type": 0,
+          "value": "履歴を再読み込み"
+        }
+      ]
+    }
+  ],
+  "web.admin.tasks.detail.history.loadOlder": [
+    {
+      "type": 0,
+      "value": "以前の実行を読み込む"
+    }
+  ],
+  "web.admin.tasks.detail.intervalUnit.hours": [
+    {
+      "type": 0,
+      "value": "時間"
+    }
+  ],
+  "web.admin.tasks.detail.intervalUnit.minutes": [
+    {
+      "type": 0,
+      "value": "分"
+    }
+  ],
+  "web.admin.tasks.detail.intervalUnit.seconds": [
+    {
+      "type": 0,
+      "value": "秒"
+    }
+  ],
+  "web.admin.tasks.detail.itemFallback": [
+    {
+      "type": 0,
+      "value": "アイテム"
+    }
+  ],
+  "web.admin.tasks.detail.loadErrorDescription": [
+    {
+      "type": 0,
+      "value": "読み込み中に問題が発生しました。しばらくしてからもう一度お試しください。"
+    }
+  ],
+  "web.admin.tasks.detail.loadErrorTitle": [
+    {
+      "type": 0,
+      "value": "このタスクを読み込めませんでした"
+    }
+  ],
+  "web.admin.tasks.detail.loading": [
+    {
+      "type": 0,
+      "value": "読み込み中…"
+    }
+  ],
+  "web.admin.tasks.detail.manualOnly": [
+    {
+      "type": 0,
+      "value": "手動のみです。このタスクを開始するには「今すぐ実行」を選択してください。"
+    }
+  ],
+  "web.admin.tasks.detail.maxRuntime": [
+    {
+      "type": 0,
+      "value": "最大実行時間（適用されません）："
+    }
+  ],
+  "web.admin.tasks.detail.maxRuntimeLabel": [
+    {
+      "type": 0,
+      "value": "最大実行時間："
+    }
+  ],
+  "web.admin.tasks.detail.maxRuntimeNone": [
+    {
+      "type": 0,
+      "value": "なし"
+    }
+  ],
+  "web.admin.tasks.detail.maxRuntimeUnit": [
+    {
+      "type": 0,
+      "value": "分"
+    }
+  ],
+  "web.admin.tasks.detail.noDueItems": [
+    {
+      "type": 0,
+      "value": "現在、更新予定のアイテムはありません。"
+    }
+  ],
+  "web.admin.tasks.detail.noQueuedDebt": [
+    {
+      "type": 0,
+      "value": "キューに未処理のアイテムはありません。"
+    }
+  ],
+  "web.admin.tasks.detail.noRecentErrors": [
+    {
+      "type": 0,
+      "value": "最近のキューエラーはありません。"
+    }
+  ],
+  "web.admin.tasks.detail.noTriggers": [
+    {
+      "type": 0,
+      "value": "トリガーが設定されていません。"
+    }
+  ],
+  "web.admin.tasks.detail.notFoundDescription": [
+    {
+      "type": 0,
+      "value": "このキーを使用するスケジュール済みタスクはありません。削除されたか、リンクが間違っている可能性があります。"
+    }
+  ],
+  "web.admin.tasks.detail.notFoundTitle": [
+    {
+      "type": 0,
+      "value": "タスクが見つかりません"
+    }
+  ],
+  "web.admin.tasks.detail.queueHealth": [
+    {
+      "type": 0,
+      "value": "キューの状態"
+    }
+  ],
+  "web.admin.tasks.detail.reasonBreakdown": [
+    {
+      "type": 0,
+      "value": "理由別の内訳"
+    }
+  ],
+  "web.admin.tasks.detail.recentErrorAttempts": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "type"
+            },
+            {
+              "type": 0,
+              "value": " · 試行"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "回"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.tasks.detail.recentErrors": [
+    {
+      "type": 0,
+      "value": "最近のエラー"
+    }
+  ],
+  "web.admin.tasks.detail.refreshFailed": [
+    {
+      "type": 0,
+      "value": "更新に失敗しました。詳細は管理者向けの診断情報を確認してください。"
+    }
+  ],
+  "web.admin.tasks.detail.reviewSchedule": [
+    {
+      "type": 0,
+      "value": "現在のスケジュールを確認"
+    }
+  ],
+  "web.admin.tasks.detail.sampleEpisode": [
+    {
+      "type": 1,
+      "value": "code"
+    },
+    {
+      "type": 0,
+      "value": " "
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
+  "web.admin.tasks.detail.sampleSeriesEpisode": [
+    {
+      "type": 1,
+      "value": "series"
+    },
+    {
+      "type": 0,
+      "value": " - "
+    },
+    {
+      "type": 1,
+      "value": "code"
+    },
+    {
+      "type": 0,
+      "value": " "
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
+  "web.admin.tasks.detail.sampleTitle": [
+    {
+      "type": 1,
+      "value": "series"
+    },
+    {
+      "type": 0,
+      "value": " - "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    }
+  ],
+  "web.admin.tasks.detail.scanLibrariesNote": [
+    {
+      "type": 0,
+      "value": "このタスクの履歴には、ライブラリごとのスキャン実行をキューに追加するのにかかった時間が記録されます。実際のスキャン処理はバックグラウンドで続行され、"
+    },
+    {
+      "type": 8,
+      "value": "link",
+      "children": [
+        {
+          "type": 0,
+          "value": "ライブラリ管理"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": "とサーバーアクティビティで確認できます。"
+    }
+  ],
+  "web.admin.tasks.detail.schedule": [
+    {
+      "type": 0,
+      "value": "スケジュール"
+    }
+  ],
+  "web.admin.tasks.detail.triggerType.daily": [
+    {
+      "type": 0,
+      "value": "毎日"
+    }
+  ],
+  "web.admin.tasks.detail.triggerType.interval": [
+    {
+      "type": 0,
+      "value": "間隔"
+    }
+  ],
+  "web.admin.tasks.detail.triggerType.startup": [
+    {
+      "type": 0,
+      "value": "起動時"
+    }
+  ],
+  "web.admin.tasks.detail.triggerType.weekly": [
+    {
+      "type": 0,
+      "value": "毎週"
+    }
+  ],
+  "web.admin.tasks.detail.useRevision": [
+    {
+      "type": 0,
+      "value": "このリビジョンを使用して下書きを保持"
+    }
+  ],
+  "web.admin.tasks.duration.hoursMinutes": [
+    {
+      "type": 1,
+      "value": "hours"
+    },
+    {
+      "type": 0,
+      "value": "時間"
+    },
+    {
+      "type": 1,
+      "value": "minutes"
+    },
+    {
+      "type": 0,
+      "value": "分"
+    }
+  ],
+  "web.admin.tasks.duration.milliseconds": [
+    {
+      "type": 1,
+      "value": "ms"
+    },
+    {
+      "type": 0,
+      "value": "ミリ秒"
+    }
+  ],
+  "web.admin.tasks.duration.minutesSeconds": [
+    {
+      "type": 1,
+      "value": "minutes"
+    },
+    {
+      "type": 0,
+      "value": "分"
+    },
+    {
+      "type": 1,
+      "value": "seconds"
+    },
+    {
+      "type": 0,
+      "value": "秒"
+    }
+  ],
+  "web.admin.tasks.duration.seconds": [
+    {
+      "type": 1,
+      "value": "seconds"
+    },
+    {
+      "type": 0,
+      "value": "秒"
+    }
+  ],
+  "web.admin.tasks.duration.underOneMs": [
+    {
+      "type": 0,
+      "value": "1ミリ秒未満"
+    }
+  ],
+  "web.admin.tasks.hooks.tasks.cancelRequested": [
+    {
+      "type": 0,
+      "value": "このサーバーでキャンセルをリクエストしました"
+    }
+  ],
+  "web.admin.tasks.hooks.tasks.outcomeUnknown": [
+    {
+      "type": 0,
+      "value": "結果が不明です。もう一度お試しになる前に、タスクの現在の状態を確認してください。"
+    }
+  ],
+  "web.admin.tasks.hooks.tasks.scheduleChanged": [
+    {
+      "type": 0,
+      "value": "スケジュールが変更されました。下書きは保持されています。新しい編集を送信する前に、現在のスケジュールを確認してください。"
+    }
+  ],
+  "web.admin.tasks.hooks.tasks.scheduleSaved": [
+    {
+      "type": 0,
+      "value": "スケジュールを保存し、このサーバーに適用しました。ほかのサーバーには再起動時に読み込まれます。"
+    }
+  ],
+  "web.admin.tasks.hooks.tasks.started": [
+    {
+      "type": 0,
+      "value": "このサーバーでタスクを開始しました"
     }
   ],
   "web.admin.tasks.lib.taskProgress.percent": [
@@ -10861,10 +11455,272 @@
       "value": "%"
     }
   ],
+  "web.admin.tasks.nextRun.inDays": [
+    {
+      "type": 1,
+      "value": "days"
+    },
+    {
+      "type": 0,
+      "value": "日後"
+    }
+  ],
+  "web.admin.tasks.nextRun.inHours": [
+    {
+      "type": 1,
+      "value": "hours"
+    },
+    {
+      "type": 0,
+      "value": "時間後"
+    }
+  ],
+  "web.admin.tasks.nextRun.inMinutes": [
+    {
+      "type": 1,
+      "value": "minutes"
+    },
+    {
+      "type": 0,
+      "value": "分後"
+    }
+  ],
+  "web.admin.tasks.nextRun.overdue": [
+    {
+      "type": 0,
+      "value": "期限超過"
+    }
+  ],
+  "web.admin.tasks.onDemand.description": [
+    {
+      "type": 0,
+      "value": "これらはスケジュールでは実行されません。修復や一回限りのメンテナンスに使用してください。"
+    }
+  ],
+  "web.admin.tasks.onDemand.label": [
+    {
+      "type": 0,
+      "value": "オンデマンド"
+    }
+  ],
+  "web.admin.tasks.page.loading": [
+    {
+      "type": 0,
+      "value": "タスクを読み込み中…"
+    }
+  ],
+  "web.admin.tasks.page.subtitle": [
+    {
+      "type": 0,
+      "value": "バックグラウンドタスクを表示・管理します。タスクを手動で実行したり、サーバー起動時に実行するかどうかを含めてスケジュールを調整したりできます。対応が不要な内部ワーカーは自動的に実行され、一覧には表示されません。"
+    }
+  ],
+  "web.admin.tasks.page.title": [
+    {
+      "type": 0,
+      "value": "スケジュール済みタスク"
+    }
+  ],
+  "web.admin.tasks.progress.cancelling": [
+    {
+      "type": 0,
+      "value": "キャンセル中…"
+    }
+  ],
+  "web.admin.tasks.progress.running": [
+    {
+      "type": 0,
+      "value": "実行中"
+    }
+  ],
+  "web.admin.tasks.refreshMetrics.backlog": [
+    {
+      "type": 0,
+      "value": "更新待ちの件数"
+    }
+  ],
+  "web.admin.tasks.refreshMetrics.due": [
+    {
+      "type": 0,
+      "value": "更新予定"
+    }
+  ],
+  "web.admin.tasks.refreshMetrics.nextClaimTimeout": [
+    {
+      "type": 0,
+      "value": "次の取得タイムアウト"
+    }
+  ],
+  "web.admin.tasks.refreshMetrics.processing": [
+    {
+      "type": 0,
+      "value": "処理中"
+    }
+  ],
+  "web.admin.tasks.refreshMetrics.reasonCount": [
+    {
+      "type": 1,
+      "value": "reason"
+    },
+    {
+      "type": 0,
+      "value": "："
+    },
+    {
+      "type": 1,
+      "value": "count"
+    }
+  ],
+  "web.admin.tasks.refreshMetrics.waitingSince": [
+    {
+      "type": 0,
+      "value": "待機開始"
+    }
+  ],
+  "web.admin.tasks.refreshReason.coreMetadataIncomplete": [
+    {
+      "type": 0,
+      "value": "基本メタデータが不完全"
+    }
+  ],
+  "web.admin.tasks.refreshReason.episodeIncomplete": [
+    {
+      "type": 0,
+      "value": "エピソードが不完全"
+    }
+  ],
+  "web.admin.tasks.refreshReason.providerArtwork": [
+    {
+      "type": 0,
+      "value": "プロバイダーのアートワーク"
+    }
+  ],
+  "web.admin.tasks.refreshReason.providerIdIncomplete": [
+    {
+      "type": 0,
+      "value": "プロバイダーIDが不完全"
+    }
+  ],
+  "web.admin.tasks.refreshReason.refreshFailure": [
+    {
+      "type": 0,
+      "value": "更新の失敗"
+    }
+  ],
+  "web.admin.tasks.refreshReason.staleProviderId": [
+    {
+      "type": 0,
+      "value": "古いプロバイダーID"
+    }
+  ],
+  "web.admin.tasks.refreshReason.trailersRequested": [
+    {
+      "type": 0,
+      "value": "予告編をリクエスト済み"
+    }
+  ],
+  "web.admin.tasks.row.lastRun": [
+    {
+      "type": 0,
+      "value": "· 前回の実行："
+    },
+    {
+      "type": 1,
+      "value": "time"
+    }
+  ],
+  "web.admin.tasks.row.lastRunWithDuration": [
+    {
+      "type": 0,
+      "value": "· 前回の実行："
+    },
+    {
+      "type": 1,
+      "value": "time"
+    },
+    {
+      "type": 0,
+      "value": " · 所要時間："
+    },
+    {
+      "type": 1,
+      "value": "duration"
+    }
+  ],
+  "web.admin.tasks.row.manualOnly": [
+    {
+      "type": 0,
+      "value": "手動のみ"
+    }
+  ],
+  "web.admin.tasks.row.neverRun": [
+    {
+      "type": 0,
+      "value": "· 未実行"
+    }
+  ],
+  "web.admin.tasks.row.next": [
+    {
+      "type": 0,
+      "value": "· 次回："
+    },
+    {
+      "type": 1,
+      "value": "next"
+    }
+  ],
+  "web.admin.tasks.row.noSchedule": [
+    {
+      "type": 0,
+      "value": "スケジュールなし"
+    }
+  ],
+  "web.admin.tasks.row.overdue": [
+    {
+      "type": 0,
+      "value": "期限超過"
+    }
+  ],
+  "web.admin.tasks.row.starting": [
+    {
+      "type": 0,
+      "value": "開始中…"
+    }
+  ],
+  "web.admin.tasks.row.stop": [
+    {
+      "type": 0,
+      "value": "停止"
+    }
+  ],
+  "web.admin.tasks.row.stopTitle": [
+    {
+      "type": 0,
+      "value": "このタスクの実行を停止"
+    }
+  ],
+  "web.admin.tasks.row.stopping": [
+    {
+      "type": 0,
+      "value": "停止中…"
+    }
+  ],
+  "web.admin.tasks.task.autoscan_poll.description": [
+    {
+      "type": 0,
+      "value": "インストール済みのスキャンソースプロバイダーに変更を問い合わせ、再スキャンをキューに追加します"
+    }
+  ],
   "web.admin.tasks.task.autoscan_poll.name": [
     {
       "type": 0,
       "value": "Autoscanのポーリング"
+    }
+  ],
+  "web.admin.tasks.task.autoscan_webhook_retry.description": [
+    {
+      "type": 0,
+      "value": "永続的に受け付けたAutoscanのWebhook配信を再試行します"
     }
   ],
   "web.admin.tasks.task.autoscan_webhook_retry.name": [
@@ -10873,10 +11729,34 @@
       "value": "AutoscanのWebhook再試行"
     }
   ],
+  "web.admin.tasks.task.backfill_attachment_bitrate.description": [
+    {
+      "type": 0,
+      "value": "Siloが埋め込みフォントをビットレートに含めなくなる前にスキャンされた、ASS字幕を含むMKVファイルのヘッダーを再度読み取り、実際にはストリーミングしないビットレートを理由にトランスコードされないようにします。"
+    }
+  ],
+  "web.admin.tasks.task.backfill_attachment_bitrate.name": [
+    {
+      "type": 0,
+      "value": "埋め込みフォントを含むファイルのビットレートを補正"
+    }
+  ],
+  "web.admin.tasks.task.backfill_ebook_metadata.description": [
+    {
+      "type": 0,
+      "value": "スケジュールされたメタデータ同期と競合せずに、従来の電子書籍の未処理分を補完します"
+    }
+  ],
   "web.admin.tasks.task.backfill_ebook_metadata.name": [
     {
       "type": 0,
       "value": "電子書籍メタデータの補完"
+    }
+  ],
+  "web.admin.tasks.task.backfill_hdr10_plus.description": [
+    {
+      "type": 0,
+      "value": "SiloがHDR10+を検出する前にスキャンされたHDR動画の最初のフレームをファイルごとに1回読み取り、HDR10+ファイルがHDR10ではなくHDR10+と表示されるようにします。"
     }
   ],
   "web.admin.tasks.task.backfill_hdr10_plus.name": [
@@ -10885,10 +11765,22 @@
       "value": "HDR10+動画の検出"
     }
   ],
+  "web.admin.tasks.task.backfill_matroska_track_numbers.description": [
+    {
+      "type": 0,
+      "value": "Siloが字幕トラック番号を記録する前にスキャンされた、テキスト字幕を含むMKVファイルのトラック一覧をファイルごとに1回読み取り、サーバーで抽出しなくてもアプリで埋め込み字幕を表示できるようにします。"
+    }
+  ],
   "web.admin.tasks.task.backfill_matroska_track_numbers.name": [
     {
       "type": 0,
       "value": "Matroska字幕のトラック番号を記録"
+    }
+  ],
+  "web.admin.tasks.task.backfill_media_item_aliases.description": [
+    {
+      "type": 0,
+      "value": "既存のメディアの原題とローカライズされたタイトルから、検索可能な別名を再開可能なバッチで作成します。"
     }
   ],
   "web.admin.tasks.task.backfill_media_item_aliases.name": [
@@ -10897,10 +11789,22 @@
       "value": "メディアアイテムの別名の補完"
     }
   ],
+  "web.admin.tasks.task.backfill_metadata_images.description": [
+    {
+      "type": 0,
+      "value": "カタログ全体で不足しているプロバイダーのアートワークを手動で検出してキャッシュします"
+    }
+  ],
   "web.admin.tasks.task.backfill_metadata_images.name": [
     {
       "type": 0,
       "value": "メタデータ画像の補完"
+    }
+  ],
+  "web.admin.tasks.task.backup.description": [
+    {
+      "type": 0,
+      "value": "データベースとアップロードされたファイルをバックアップ先にバックアップし、設定された数を超えるバックアップを削除します"
     }
   ],
   "web.admin.tasks.task.backup.name": [
@@ -10909,10 +11813,22 @@
       "value": "サーバーのバックアップ"
     }
   ],
+  "web.admin.tasks.task.bulk_metadata_enrichment.description": [
+    {
+      "type": 0,
+      "value": "MDBListなど、リクエストをまとめて処理する補完プロバイダーで、映画とシリーズを一度に多数検索します"
+    }
+  ],
   "web.admin.tasks.task.bulk_metadata_enrichment.name": [
     {
       "type": 0,
       "value": "メタデータの一括補完"
+    }
+  ],
+  "web.admin.tasks.task.cache_metadata_images.description": [
+    {
+      "type": 0,
+      "value": "スキャン、更新、メタデータの変更によってすでにキューに追加されたアートワークのみを処理します"
     }
   ],
   "web.admin.tasks.task.cache_metadata_images.name": [
@@ -10921,10 +11837,22 @@
       "value": "メタデータ画像のキャッシュ"
     }
   ],
+  "web.admin.tasks.task.chapter_thumbnail_backfill.description": [
+    {
+      "type": 0,
+      "value": "有効にしたライブラリで、不足しているチャプターのサムネイルを生成します"
+    }
+  ],
   "web.admin.tasks.task.chapter_thumbnail_backfill.name": [
     {
       "type": 0,
       "value": "チャプターサムネイルの補完"
+    }
+  ],
+  "web.admin.tasks.task.check_plugin_updates.description": [
+    {
+      "type": 0,
+      "value": "プラグインリポジトリを取得し、利用可能なプラグインの更新を適用または記録します"
     }
   ],
   "web.admin.tasks.task.check_plugin_updates.name": [
@@ -10933,10 +11861,22 @@
       "value": "プラグインの更新を確認"
     }
   ],
+  "web.admin.tasks.task.cleanup_activity_log.description": [
+    {
+      "type": 0,
+      "value": "期限切れのアクティビティログの行とパーティションを削除します"
+    }
+  ],
   "web.admin.tasks.task.cleanup_activity_log.name": [
     {
       "type": 0,
       "value": "アクティビティログのクリーンアップ"
+    }
+  ],
+  "web.admin.tasks.task.cleanup_artwork_revisions.description": [
+    {
+      "type": 0,
+      "value": "どのカタログレコードからも参照されていない、未公開または置き換えられた不変のアートワークリビジョンを、猶予期間の後に削除します。"
     }
   ],
   "web.admin.tasks.task.cleanup_artwork_revisions.name": [
@@ -10945,10 +11885,22 @@
       "value": "アートワークリビジョンのクリーンアップ"
     }
   ],
+  "web.admin.tasks.task.cleanup_auth_sessions.description": [
+    {
+      "type": 0,
+      "value": "取り消しの有無にかかわらず、有効期限を過ぎたログインセッションを削除します"
+    }
+  ],
   "web.admin.tasks.task.cleanup_auth_sessions.name": [
     {
       "type": 0,
       "value": "期限切れのログインセッションのクリーンアップ"
+    }
+  ],
+  "web.admin.tasks.task.cleanup_autoscan_events.description": [
+    {
+      "type": 0,
+      "value": "古いAutoscanのポーリングとWebhookのイベントをアクティビティ履歴から削除します"
     }
   ],
   "web.admin.tasks.task.cleanup_autoscan_events.name": [
@@ -10957,10 +11909,22 @@
       "value": "Autoscanイベントのクリーンアップ"
     }
   ],
+  "web.admin.tasks.task.cleanup_catalog_search_index_events.description": [
+    {
+      "type": 0,
+      "value": "確認済みのカタログ検索のアウトボックスイベントを、復旧期間の経過後に削除します。"
+    }
+  ],
   "web.admin.tasks.task.cleanup_catalog_search_index_events.name": [
     {
       "type": 0,
       "value": "カタログ検索インデックスイベントのクリーンアップ"
+    }
+  ],
+  "web.admin.tasks.task.cleanup_chapter_thumbnail_originals.description": [
+    {
+      "type": 0,
+      "value": "以前のバージョンで保存されたフルサイズのチャプターサムネイル画像を削除します。クライアントは300pxのサムネイルのみを読み込みます。ストレージに該当する画像がなくなるとタスクは停止します。"
     }
   ],
   "web.admin.tasks.task.cleanup_chapter_thumbnail_originals.name": [
@@ -10969,10 +11933,22 @@
       "value": "フルサイズのチャプターサムネイルのクリーンアップ"
     }
   ],
+  "web.admin.tasks.task.cleanup_client_diagnostics.description": [
+    {
+      "type": 0,
+      "value": "期限切れのクライアント診断レポートと孤立したバンドルを削除します"
+    }
+  ],
   "web.admin.tasks.task.cleanup_client_diagnostics.name": [
     {
       "type": 0,
       "value": "クライアント診断のクリーンアップ"
+    }
+  ],
+  "web.admin.tasks.task.cleanup_device_logins.description": [
+    {
+      "type": 0,
+      "value": "有効期限を大きく過ぎたデバイスのサインインリクエストを削除します"
     }
   ],
   "web.admin.tasks.task.cleanup_device_logins.name": [
@@ -10981,10 +11957,22 @@
       "value": "期限切れのデバイスサインインリクエストのクリーンアップ"
     }
   ],
+  "web.admin.tasks.task.cleanup_oauth_flows.description": [
+    {
+      "type": 0,
+      "value": "有効期限を大きく過ぎたOAuthサインインフローを削除します"
+    }
+  ],
   "web.admin.tasks.task.cleanup_oauth_flows.name": [
     {
       "type": 0,
       "value": "期限切れのOAuthサインインフローのクリーンアップ"
+    }
+  ],
+  "web.admin.tasks.task.cleanup_operational_log.description": [
+    {
+      "type": 0,
+      "value": "期限切れの運用ログの行とパーティションを削除します"
     }
   ],
   "web.admin.tasks.task.cleanup_operational_log.name": [
@@ -10993,10 +11981,22 @@
       "value": "運用ログのクリーンアップ"
     }
   ],
+  "web.admin.tasks.task.cleanup_orphaned_media_items.description": [
+    {
+      "type": 0,
+      "value": "ファイル、ライブラリへの所属、ユーザーや同期の永続的な参照がない、切り離された仮のメディアアイテムを削除します。"
+    }
+  ],
   "web.admin.tasks.task.cleanup_orphaned_media_items.name": [
     {
       "type": 0,
       "value": "孤立したメディアアイテムのクリーンアップ"
+    }
+  ],
+  "web.admin.tasks.task.cleanup_policy_decision_log.description": [
+    {
+      "type": 0,
+      "value": "期限切れのポリシー判定ログの行とパーティションを削除します"
     }
   ],
   "web.admin.tasks.task.cleanup_policy_decision_log.name": [
@@ -11005,10 +12005,22 @@
       "value": "ポリシー判定ログのクリーンアップ"
     }
   ],
+  "web.admin.tasks.task.cleanup_removed_media_images.description": [
+    {
+      "type": 0,
+      "value": "カタログから削除されたメディアファイルのチャプターサムネイルとシークプレビュー、および置き換えられたシークプレビューを、猶予期間の後に削除します。"
+    }
+  ],
   "web.admin.tasks.task.cleanup_removed_media_images.name": [
     {
       "type": 0,
       "value": "削除済みメディアの画像のクリーンアップ"
+    }
+  ],
+  "web.admin.tasks.task.cleanup_task_history.description": [
+    {
+      "type": 0,
+      "value": "古いバックグラウンドタスクの実行履歴を削除します"
     }
   ],
   "web.admin.tasks.task.cleanup_task_history.name": [
@@ -11017,10 +12029,22 @@
       "value": "タスク履歴のクリーンアップ"
     }
   ],
+  "web.admin.tasks.task.contribute_markers.description": [
+    {
+      "type": 0,
+      "value": "このサーバーで検出された対象のイントロとクレジットを自動共有が有効なプロバイダーに送信し、保存時に送信できなかった手動のマーカーを再送信します。"
+    }
+  ],
   "web.admin.tasks.task.contribute_markers.name": [
     {
       "type": 0,
       "value": "検出したマーカーの共有"
+    }
+  ],
+  "web.admin.tasks.task.database_maintenance.description": [
+    {
+      "type": 0,
+      "value": "期限切れのアクティビティログとポリシーログ、タスク履歴、Autoscanイベント、ログインセッション、デバイスのサインインリクエスト、OAuthサインインフロー、検索インデックスイベント、通知を削除し、今後のログパーティションを準備します"
     }
   ],
   "web.admin.tasks.task.database_maintenance.name": [
@@ -11029,10 +12053,22 @@
       "value": "データベースのメンテナンス"
     }
   ],
+  "web.admin.tasks.task.detect_intro_markers.description": [
+    {
+      "type": 0,
+      "value": "マーカー検出が有効なライブラリのファイルを解析し、イントロとクレジットを検出します。"
+    }
+  ],
   "web.admin.tasks.task.detect_intro_markers.name": [
     {
       "type": 0,
       "value": "このサーバーでマーカーを検出"
+    }
+  ],
+  "web.admin.tasks.task.encode_download_artifacts.description": [
+    {
+      "type": 0,
+      "value": "キュー内のRemux／トランスコードのダウンロード用ファイルをエンコードし、停止したジョブを復旧して、古いファイルを削除します"
     }
   ],
   "web.admin.tasks.task.encode_download_artifacts.name": [
@@ -11041,10 +12077,34 @@
       "value": "ダウンロード用ファイルの準備"
     }
   ],
+  "web.admin.tasks.task.generate_extra_stills.description": [
+    {
+      "type": 0,
+      "value": "横に画像ファイルがないローカルの特典映像から、それぞれ1フレームを取得します"
+    }
+  ],
   "web.admin.tasks.task.generate_extra_stills.name": [
     {
       "type": 0,
       "value": "特典映像のサムネイルを生成"
+    }
+  ],
+  "web.admin.tasks.task.issue_work.description": [
+    {
+      "type": 0,
+      "value": "問題の更新を報告者に通知し、ステータスをイシュートラッカーと同期します"
+    }
+  ],
+  "web.admin.tasks.task.issue_work.name": [
+    {
+      "type": 0,
+      "value": "問題報告を処理"
+    }
+  ],
+  "web.admin.tasks.task.match_media.description": [
+    {
+      "type": 0,
+      "value": "一致していないメディアファイルをプロバイダーのメタデータと照合します"
     }
   ],
   "web.admin.tasks.task.match_media.name": [
@@ -11053,10 +12113,22 @@
       "value": "メディアファイルの照合"
     }
   ],
+  "web.admin.tasks.task.notifications_retention.description": [
+    {
+      "type": 0,
+      "value": "保持設定に従って、古い通知と処理済みのリリースイベントを削除します。"
+    }
+  ],
   "web.admin.tasks.task.notifications_retention.name": [
     {
       "type": 0,
       "value": "通知のクリーンアップ"
+    }
+  ],
+  "web.admin.tasks.task.queue_seek_previews.description": [
+    {
+      "type": 0,
+      "value": "シークバーのプレビューが有効なライブラリの動画ファイルについてプレビューをキューに追加し、ファイルや設定と一致しなくなったプレビューを再びキューに追加します。"
     }
   ],
   "web.admin.tasks.task.queue_seek_previews.name": [
@@ -11065,10 +12137,22 @@
       "value": "シークプレビューをキューに追加"
     }
   ],
+  "web.admin.tasks.task.rebuild_catalog_search_index.description": [
+    {
+      "type": 0,
+      "value": "設定されたMeilisearchのカタログインデックスをPostgreSQLから再構築します。"
+    }
+  ],
   "web.admin.tasks.task.rebuild_catalog_search_index.name": [
     {
       "type": 0,
       "value": "カタログ検索インデックスの再構築"
+    }
+  ],
+  "web.admin.tasks.task.rebuild_release_interest.description": [
+    {
+      "type": 0,
+      "value": "新しいエピソードの通知のために、各プロフィールが関心を持つシリーズ（お気に入り、ウォッチリスト、視聴状況）を再計算します。"
     }
   ],
   "web.admin.tasks.task.rebuild_release_interest.name": [
@@ -11077,10 +12161,22 @@
       "value": "通知対象の関心の再構築"
     }
   ],
+  "web.admin.tasks.task.recheck_external_identities.description": [
+    {
+      "type": 0,
+      "value": "APIキーまたはアイドル状態のセッションを持つアカウントについて外部サインインプロバイダーに問い合わせ、プロバイダーが許可しなくなったアカウントのアクセスを取り消します"
+    }
+  ],
   "web.admin.tasks.task.recheck_external_identities.name": [
     {
       "type": 0,
       "value": "外部サインインアカウントの再確認"
+    }
+  ],
+  "web.admin.tasks.task.reconcile_artwork_cache.description": [
+    {
+      "type": 0,
+      "value": "キャッシュされたアートワークをオブジェクトストレージと手動で照合します。見つからないレコードはライブラリ全体でリセットされる場合があり、メタデータ画像の補完を明示的に実行する必要があります"
     }
   ],
   "web.admin.tasks.task.reconcile_artwork_cache.name": [
@@ -11089,10 +12185,22 @@
       "value": "アートワークキャッシュの照合"
     }
   ],
+  "web.admin.tasks.task.reconcile_requests.description": [
+    {
+      "type": 0,
+      "value": "承認済みおよび処理中のメディアリクエストをRadarr、Sonarr、Siloのカタログと照合します"
+    }
+  ],
   "web.admin.tasks.task.reconcile_requests.name": [
     {
       "type": 0,
       "value": "リクエストの照合"
+    }
+  ],
+  "web.admin.tasks.task.reconcile_watch_history.description": [
+    {
+      "type": 0,
+      "value": "保存されている固定IDを使用して、孤立した視聴履歴の行を現在のメディアカタログと再照合します。"
     }
   ],
   "web.admin.tasks.task.reconcile_watch_history.name": [
@@ -11101,10 +12209,22 @@
       "value": "視聴履歴の照合"
     }
   ],
+  "web.admin.tasks.task.refresh_all_library_metadata.description": [
+    {
+      "type": 0,
+      "value": "有効なすべてのライブラリの全アイテムについて、プロバイダーのメタデータを再取得します。手動で開始した場合のみ実行されます。大規模なライブラリでは数時間かかり、プロバイダーへのリクエストが多数発生する場合があります"
+    }
+  ],
   "web.admin.tasks.task.refresh_all_library_metadata.name": [
     {
       "type": 0,
       "value": "全ライブラリのメタデータを更新"
+    }
+  ],
+  "web.admin.tasks.task.refresh_anime_ids.description": [
+    {
+      "type": 0,
+      "value": "TMDBでタグ付けされていないアニメをリクエストの振り分けで識別するための、AniDBベースのアニメ一覧をダウンロードします"
     }
   ],
   "web.admin.tasks.task.refresh_anime_ids.name": [
@@ -11113,10 +12233,22 @@
       "value": "アニメ一覧の更新"
     }
   ],
+  "web.admin.tasks.task.refresh_metadata.description": [
+    {
+      "type": 0,
+      "value": "既存のメディアアイテムについて、古くなったメタデータをプロバイダーから更新します"
+    }
+  ],
   "web.admin.tasks.task.refresh_metadata.name": [
     {
       "type": 0,
       "value": "メタデータの更新"
+    }
+  ],
+  "web.admin.tasks.task.refresh_request_discover_lists.description": [
+    {
+      "type": 0,
+      "value": "リクエストのディスカバーページのリスト行に使われるTMDBとMDBListのリストをダウンロードします"
     }
   ],
   "web.admin.tasks.task.refresh_request_discover_lists.name": [
@@ -11125,10 +12257,22 @@
       "value": "リクエストのディスカバーリストを更新"
     }
   ],
+  "web.admin.tasks.task.refresh_request_downloads.description": [
+    {
+      "type": 0,
+      "value": "Radarr、Sonarr、またはほかのリクエストプラグインがダウンロード中のメディアリクエストについて、ダウンロードの進捗を更新します"
+    }
+  ],
   "web.admin.tasks.task.refresh_request_downloads.name": [
     {
       "type": 0,
       "value": "リクエストのダウンロード状況を更新"
+    }
+  ],
+  "web.admin.tasks.task.refresh_seasonal_lists.description": [
+    {
+      "type": 0,
+      "value": "各祝日に先立ち、ホームの季節のおすすめ行に使われる厳選されたMDBListのリストをダウンロードします"
     }
   ],
   "web.admin.tasks.task.refresh_seasonal_lists.name": [
@@ -11137,10 +12281,34 @@
       "value": "季節のリストを更新"
     }
   ],
+  "web.admin.tasks.task.refresh_series_air_dates.description": [
+    {
+      "type": 0,
+      "value": "次の既知のエピソードが放送されたシリーズについて、最新の放送エピソードの日付を更新します。"
+    }
+  ],
   "web.admin.tasks.task.refresh_series_air_dates.name": [
     {
       "type": 0,
       "value": "シリーズの放送日を更新"
+    }
+  ],
+  "web.admin.tasks.task.refresh_taste_seed_engagement.description": [
+    {
+      "type": 0,
+      "value": "過去180日間に各タイトルを視聴したプロフィールの数を集計します。この数によって、「好きな作品を選ぶ」に表示されるタイトルの順序が決まります"
+    }
+  ],
+  "web.admin.tasks.task.refresh_taste_seed_engagement.name": [
+    {
+      "type": 0,
+      "value": "好み選択画面のランキングを更新"
+    }
+  ],
+  "web.admin.tasks.task.refresh_trending_discover.description": [
+    {
+      "type": 0,
+      "value": "ホームのトレンド（ディスカバー）セクションとカレンダーのトレンド表示に使われる、保存済みの外部トレンドリスト（TMDB）を更新します"
     }
   ],
   "web.admin.tasks.task.refresh_trending_discover.name": [
@@ -11149,10 +12317,22 @@
       "value": "トレンド（ディスカバー）を更新"
     }
   ],
+  "web.admin.tasks.task.release_stored_artwork.description": [
+    {
+      "type": 0,
+      "value": "プロバイダーのアートワークをストレージに保存しない設定の間、保存済みのアートワークの参照先をプロバイダーに戻し、プロバイダーでしか置き換えられないアートワークの更新をキューに追加します"
+    }
+  ],
   "web.admin.tasks.task.release_stored_artwork.name": [
     {
       "type": 0,
       "value": "保存済みアートワークの解放"
+    }
+  ],
+  "web.admin.tasks.task.repair_provider_id_integrity.description": [
+    {
+      "type": 0,
+      "value": "media_itemsのプロバイダーID列と正規化されたプロバイダーID行の間のずれを修復します。"
     }
   ],
   "web.admin.tasks.task.repair_provider_id_integrity.name": [
@@ -11161,10 +12341,22 @@
       "value": "プロバイダーIDの整合性を修復"
     }
   ],
+  "web.admin.tasks.task.scan_libraries.description": [
+    {
+      "type": 0,
+      "value": "有効なすべてのライブラリについて、永続的なライブラリ全体のスキャンをキューに追加します。実際のスキャンの進行状況はライブラリ管理とサーバーアクティビティで確認できます"
+    }
+  ],
   "web.admin.tasks.task.scan_libraries.name": [
     {
       "type": 0,
       "value": "メディアライブラリのスキャンをキューに追加"
+    }
+  ],
+  "web.admin.tasks.task.seed_content_availability.description": [
+    {
+      "type": 0,
+      "value": "既存のエピソードと映画のバックカタログを公開済みとして記録し、新着コンテンツの通知がその後に追加されたアイテムに対してのみ送信されるようにします。"
     }
   ],
   "web.admin.tasks.task.seed_content_availability.name": [
@@ -11173,10 +12365,22 @@
       "value": "コンテンツの公開状況を初期化"
     }
   ],
+  "web.admin.tasks.task.setting_mutations_retention.description": [
+    {
+      "type": 0,
+      "value": "すべてのユーザーのストアから、期限切れの設定変更の冪等性レシートを削除します。"
+    }
+  ],
   "web.admin.tasks.task.setting_mutations_retention.name": [
     {
       "type": 0,
       "value": "設定変更のレシートをクリーンアップ"
+    }
+  ],
+  "web.admin.tasks.task.summarize_api_usage.description": [
+    {
+      "type": 0,
+      "value": "ダッシュボードのAPIクライアントカード用に、サインインセッションごとのAPIリクエスト数を集計します"
     }
   ],
   "web.admin.tasks.task.summarize_api_usage.name": [
@@ -11185,10 +12389,22 @@
       "value": "API使用状況を集計"
     }
   ],
+  "web.admin.tasks.task.sweep_artwork_storage.description": [
+    {
+      "type": 0,
+      "value": "どのカタログレコードからも参照されていないキャッシュ済みのアートワークオブジェクトを削除し、アートワークのガベージコレクターが検出しなかったリビジョンを回収します"
+    }
+  ],
   "web.admin.tasks.task.sweep_artwork_storage.name": [
     {
       "type": 0,
       "value": "アートワークストレージを整理"
+    }
+  ],
+  "web.admin.tasks.task.sweep_orphaned_media_images.description": [
+    {
+      "type": 0,
+      "value": "どこからも参照されなくなった保存済みのチャプターサムネイルとシークプレビューを検出し、削除をスケジュールします。"
     }
   ],
   "web.admin.tasks.task.sweep_orphaned_media_images.name": [
@@ -11197,10 +12413,22 @@
       "value": "孤立したメディア画像を整理"
     }
   ],
+  "web.admin.tasks.task.sync_audiobook_metadata.description": [
+    {
+      "type": 0,
+      "value": "まだ情報が補完されていないオーディオブックのメタデータ（カバーアート、概要、ナレーター）を取得します"
+    }
+  ],
   "web.admin.tasks.task.sync_audiobook_metadata.name": [
     {
       "type": 0,
       "value": "オーディオブックのメタデータを同期"
+    }
+  ],
+  "web.admin.tasks.task.sync_catalog_search_index.description": [
+    {
+      "type": 0,
+      "value": "必要に応じてMeilisearchのカタログインデックスを構築またはアップグレードし、保留中のカタログの変更を同期します。"
     }
   ],
   "web.admin.tasks.task.sync_catalog_search_index.name": [
@@ -11209,10 +12437,22 @@
       "value": "カタログの検索インデックスを同期"
     }
   ],
+  "web.admin.tasks.task.sync_collections.description": [
+    {
+      "type": 0,
+      "value": "自動同期がスケジュールされているコレクションを同期します"
+    }
+  ],
   "web.admin.tasks.task.sync_collections.name": [
     {
       "type": 0,
       "value": "コレクションを同期"
+    }
+  ],
+  "web.admin.tasks.task.sync_ebook_metadata.description": [
+    {
+      "type": 0,
+      "value": "新しい電子書籍と定期更新の対象となる電子書籍のメタデータを取得します"
     }
   ],
   "web.admin.tasks.task.sync_ebook_metadata.name": [
@@ -11221,10 +12461,22 @@
       "value": "電子書籍のメタデータを同期"
     }
   ],
+  "web.admin.tasks.task.sync_manga_metadata.description": [
+    {
+      "type": 0,
+      "value": "まだ情報が補完されていないマンガのメタデータ（カバーアート、概要、著者）を取得します"
+    }
+  ],
   "web.admin.tasks.task.sync_manga_metadata.name": [
     {
       "type": 0,
       "value": "マンガのメタデータを同期"
+    }
+  ],
+  "web.admin.tasks.task.sync_markers.description": [
+    {
+      "type": 0,
+      "value": "有効なオンラインプロバイダーから不足しているマーカーを取得し、保存済みのマーカーを更新します。「ライブラリに保存」が必要です。"
     }
   ],
   "web.admin.tasks.task.sync_markers.name": [
@@ -11233,10 +12485,22 @@
       "value": "オンラインマーカーを同期"
     }
   ],
+  "web.admin.tasks.task.sync_movie_box_sets.description": [
+    {
+      "type": 0,
+      "value": "ボックスセットが有効なライブラリで、各映画が属するTMDBコレクションを調べ、コレクションの名前、アートワーク、順序を更新します。"
+    }
+  ],
   "web.admin.tasks.task.sync_movie_box_sets.name": [
     {
       "type": 0,
       "value": "映画のボックスセットを同期"
+    }
+  ],
+  "web.admin.tasks.task.sync_podcast_feeds.description": [
+    {
+      "type": 0,
+      "value": "ポーリング時期を迎えたRSSポッドキャストフィードを更新し、新しいエピソードを追加または更新します"
     }
   ],
   "web.admin.tasks.task.sync_podcast_feeds.name": [
@@ -11245,16 +12509,438 @@
       "value": "ポッドキャストフィードを同期"
     }
   ],
+  "web.admin.tasks.task.sync_user_collections.description": [
+    {
+      "type": 0,
+      "value": "プロフィールが所有するインポート済みコレクション（TMDB、MDBList）をスケジュールに従って更新します"
+    }
+  ],
   "web.admin.tasks.task.sync_user_collections.name": [
     {
       "type": 0,
       "value": "ユーザーコレクションを同期"
     }
   ],
+  "web.admin.tasks.task.sync_watch_providers.description": [
+    {
+      "type": 0,
+      "value": "連携済みの視聴プロバイダーに実行予定の自動同期処理があるか確認します"
+    }
+  ],
   "web.admin.tasks.task.sync_watch_providers.name": [
     {
       "type": 0,
       "value": "視聴プロバイダーを同期"
+    }
+  ],
+  "web.admin.tasks.triggerText.daily": [
+    {
+      "type": 0,
+      "value": "毎日"
+    },
+    {
+      "type": 1,
+      "value": "time"
+    }
+  ],
+  "web.admin.tasks.triggerText.everyDays": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "日ごと"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.tasks.triggerText.everyDaysShort": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "日ごと"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.tasks.triggerText.everyHours": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "時間ごと"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.tasks.triggerText.everyHoursShort": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "時間ごと"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.tasks.triggerText.everyMilliseconds": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "ミリ秒ごと"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.tasks.triggerText.everyMillisecondsShort": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "ミリ秒ごと"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.tasks.triggerText.everyMinutes": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "分ごと"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.tasks.triggerText.everyMinutesShort": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "分ごと"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.tasks.triggerText.everySeconds": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "秒ごと"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.tasks.triggerText.everySecondsShort": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "秒ごと"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.tasks.triggerText.startup": [
+    {
+      "type": 0,
+      "value": "サーバーの起動時"
+    }
+  ],
+  "web.admin.tasks.triggerText.startupShort": [
+    {
+      "type": 0,
+      "value": "起動時"
+    }
+  ],
+  "web.admin.tasks.triggerText.weekly": [
+    {
+      "type": 0,
+      "value": "毎週"
+    },
+    {
+      "type": 5,
+      "value": "day",
+      "options": {
+        "0": {
+          "value": [
+            {
+              "type": 0,
+              "value": "日曜日"
+            }
+          ]
+        },
+        "1": {
+          "value": [
+            {
+              "type": 0,
+              "value": "月曜日"
+            }
+          ]
+        },
+        "2": {
+          "value": [
+            {
+              "type": 0,
+              "value": "火曜日"
+            }
+          ]
+        },
+        "3": {
+          "value": [
+            {
+              "type": 0,
+              "value": "水曜日"
+            }
+          ]
+        },
+        "4": {
+          "value": [
+            {
+              "type": 0,
+              "value": "木曜日"
+            }
+          ]
+        },
+        "5": {
+          "value": [
+            {
+              "type": 0,
+              "value": "金曜日"
+            }
+          ]
+        },
+        "6": {
+          "value": [
+            {
+              "type": 0,
+              "value": "土曜日"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "曜日"
+            },
+            {
+              "type": 1,
+              "value": "day"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": 1,
+      "value": "time"
+    }
+  ],
+  "web.admin.tasks.triggerText.weeklyShort": [
+    {
+      "type": 0,
+      "value": "毎週"
+    },
+    {
+      "type": 5,
+      "value": "day",
+      "options": {
+        "0": {
+          "value": [
+            {
+              "type": 0,
+              "value": "日曜"
+            }
+          ]
+        },
+        "1": {
+          "value": [
+            {
+              "type": 0,
+              "value": "月曜"
+            }
+          ]
+        },
+        "2": {
+          "value": [
+            {
+              "type": 0,
+              "value": "火曜"
+            }
+          ]
+        },
+        "3": {
+          "value": [
+            {
+              "type": 0,
+              "value": "水曜"
+            }
+          ]
+        },
+        "4": {
+          "value": [
+            {
+              "type": 0,
+              "value": "木曜"
+            }
+          ]
+        },
+        "5": {
+          "value": [
+            {
+              "type": 0,
+              "value": "金曜"
+            }
+          ]
+        },
+        "6": {
+          "value": [
+            {
+              "type": 0,
+              "value": "土曜"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "曜日"
+            },
+            {
+              "type": 1,
+              "value": "day"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": 1,
+      "value": "time"
     }
   ],
   "web.admin.users.deleteDialog.confirm": [
