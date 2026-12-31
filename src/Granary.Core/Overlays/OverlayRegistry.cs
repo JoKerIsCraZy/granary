@@ -1,14 +1,19 @@
 using System.Globalization;
+using Granary.Core.Texts;
 
 namespace Granary.Core.Overlays;
 
-/// <summary>A corner of a poster where badges stack.</summary>
+/// <summary>
+/// Where badges stand on a poster: three corners, and a rail in the middle of each side. The top right corner is the
+/// watch status's (<c>WatchStatusLook</c>).
+/// </summary>
 public enum OverlayPosition
 {
     TopLeft,
-    TopRight,
     BottomLeft,
     BottomRight,
+    LeftEdge,
+    RightEdge,
 }
 
 /// <summary>The settings' groups of badges.</summary>
@@ -80,6 +85,12 @@ public sealed record OverlayData
 
     public string? ShowStatus { get; init; }
 
+    /// <summary>What the library has of the title: a series' complete seasons, a season's episodes.</summary>
+    public int? AvailabilityHave { get; init; }
+
+    /// <summary>What there is of it: the seasons that have aired, the episodes the season lists.</summary>
+    public int? AvailabilityTotal { get; init; }
+
     /// <summary>A watchlist title's request state: "Downloading 43%", "Out Dec 18".</summary>
     public string? RequestStatus { get; init; }
 
@@ -96,6 +107,13 @@ public sealed record OverlayData
 /// <param name="IntroducedInManifest">The settings manifest revision that first accepts the id; null for any.</param>
 /// <param name="AvailabilityNote">Why the badge may show on few titles yet, under it in the settings.</param>
 /// <param name="RatingSource">A rating an administrator can hide: offered only while the server shows it.</param>
+/// <param name="GetValueKey">
+/// The value as the server names it ("2160p", "DV HDR10"), which a profile's image for that value goes by; null for a badge
+/// that takes none.
+/// </param>
+/// <param name="SourceMark">A rating's source as its badge names it, "IMDb".</param>
+/// <param name="GetScore">A rating's score without its source, "7.8".</param>
+/// <param name="GetLines">A combined badge's parts, each its own line where one is too long beside the watch status.</param>
 public sealed record OverlayDef(
     string Id,
     OverlayCategory Category,
@@ -111,13 +129,20 @@ public sealed record OverlayDef(
     string? AvailabilityNote = null,
     string? RatingSource = null,
     Func<OverlayData, string?>? GetIcon = null,
-    Func<OverlayData, string?>? GetAccent = null);
+    Func<OverlayData, string?>? GetAccent = null,
+    Func<OverlayData, string?>? GetValueKey = null,
+    Func<string>? SourceMark = null,
+    Func<OverlayData, string?>? GetScore = null,
+    Func<OverlayData, IReadOnlyList<string>>? GetLines = null);
 
 /// <summary>Every badge Granary knows, in the web's order; the settings list them so and the corners stack them so.</summary>
 public static class OverlayRegistry
 {
-    /// <summary>The amber of a watchlist title TMDB lost.</summary>
+    /// <summary>The amber of a watchlist title TMDB lost, and of a series or season only partly in the library.</summary>
     public const string AttentionAccent = "#f59e0b";
+
+    /// <summary>The green of a series or season the library has whole.</summary>
+    public const string CompleteAccent = "#21c452";
 
     private static readonly CultureInfo English = CultureInfo.InvariantCulture;
 
@@ -125,49 +150,48 @@ public static class OverlayRegistry
     [
         // Media Info
         new("resolution", OverlayCategory.Tech, "Resolution", "Video resolution (4K, 1080p, 720p, etc.)", OverlayPosition.TopLeft, true,
-            d => PrettyResolution(d.Resolution), IconId: "monitor", IconCapable: true),
+            d => PrettyResolution(d.Resolution), IconId: "monitor", IconCapable: true, GetValueKey: d => Blank(d.Resolution)),
         new("hdr", OverlayCategory.Tech, "HDR / Dolby Vision", "Dynamic range format (HDR10, DV, HLG)", OverlayPosition.TopLeft, true,
-            d => Blank(d.Hdr), IconCapable: true, GetIcon: d => HdrIcon(d.Hdr)),
+            d => Blank(d.Hdr), IconCapable: true, GetIcon: d => HdrIcon(d.Hdr), GetValueKey: d => Blank(d.Hdr)),
         new("resolution_hdr", OverlayCategory.Tech, "Resolution + HDR (combined)",
             "Single badge combining resolution and dynamic range (e.g. \"4K DV\", \"1080p HDR\")", OverlayPosition.TopLeft, false,
-            d => PrettyResolution(d.Resolution) is { } resolution
-                ? CompactHdrSuffix(d.Hdr) is { } hdr ? $"{resolution} {hdr}" : resolution
-                : null,
-            IconCapable: true, GetIcon: d => d.Hdr?.Contains("DV", StringComparison.Ordinal) == true ? "dolby-vision" : null),
+            d => Joined(ResolutionHdrLines(d)), IconCapable: true, GetIcon: DolbyVisionIcon,
+            GetValueKey: d => string.IsNullOrEmpty(d.Resolution) ? null : Joined([d.Resolution, d.Hdr]), GetLines: ResolutionHdrLines),
+        new("resolution_hdr_audio", OverlayCategory.Tech, "Resolution + HDR + Audio (combined)",
+            "Single badge combining resolution, dynamic range and audio codec (e.g. \"4K DV Atmos\", \"1080p TrueHD\")", OverlayPosition.TopLeft, false,
+            d => Joined(ResolutionHdrAudioLines(d)), IconCapable: true, IntroducedInManifest: 26, GetIcon: DolbyVisionIcon,
+            GetValueKey: d => Joined([d.Resolution, d.Hdr, d.Audio]), GetLines: ResolutionHdrAudioLines),
         new("audio", OverlayCategory.Tech, "Audio Codec", "Audio codec (Atmos, DTS-HD, TrueHD, etc.)", OverlayPosition.TopLeft, true,
-            d => Blank(d.Audio), IconCapable: true, GetIcon: d => AudioIcon(d.Audio)),
+            d => Blank(d.Audio), IconCapable: true, GetIcon: d => AudioIcon(d.Audio), GetValueKey: d => Blank(d.Audio)),
         new("audio_channels", OverlayCategory.Tech, "Audio Channels", "Channel layout (Stereo, 5.1, 7.1)", OverlayPosition.TopLeft, false,
-            d => Blank(d.AudioChannels), IconId: "volume", IconCapable: true),
+            d => Blank(d.AudioChannels), IconId: "volume", IconCapable: true, GetValueKey: d => Blank(d.AudioChannels)),
         new("video_codec", OverlayCategory.Tech, "Video Codec", "Video codec (H.264, H.265, AV1)", OverlayPosition.TopLeft, false,
-            d => Blank(d.VideoCodec), IconId: "film", IconCapable: true, GetIcon: d => VideoCodecIcon(d.VideoCodec)),
+            d => Blank(d.VideoCodec), IconId: "film", IconCapable: true, GetIcon: d => VideoCodecIcon(d.VideoCodec),
+            GetValueKey: d => Blank(d.VideoCodec)),
         new("container", OverlayCategory.Tech, "Container", "File container (MKV, MP4, etc.)", OverlayPosition.BottomLeft, false,
-            d => Blank(d.Container)),
+            d => Blank(d.Container), GetValueKey: d => Blank(d.Container)),
         new("aspect_ratio", OverlayCategory.Tech, "Aspect Ratio", "Display aspect ratio (16:9, 2.39:1, etc.)", OverlayPosition.BottomRight, false,
-            d => Blank(d.AspectRatio), IconId: "layout", IconCapable: true),
+            d => Blank(d.AspectRatio), IconId: "layout", IconCapable: true, GetValueKey: d => Blank(d.AspectRatio)),
         new("release_type", OverlayCategory.Tech, "Release Type", "Source format (REMUX, BluRay, WEB-DL, etc.)", OverlayPosition.BottomLeft, true,
-            d => Blank(d.ReleaseType)),
+            d => Blank(d.ReleaseType), GetValueKey: d => Blank(d.ReleaseType)),
         new("edition", OverlayCategory.Tech, "Edition", "Edition label from the best available media version", OverlayPosition.BottomLeft, false,
-            d => Blank(d.Edition)),
+            d => Blank(d.Edition), GetValueKey: d => Blank(d.Edition)),
         new("multi_audio", OverlayCategory.Tech, "Multi-Audio", "Shown when the file has audio in 2+ languages", OverlayPosition.BottomRight, false,
-            d => d.MultiAudio ? "Multi-Audio" : null, IconId: "languages", IconCapable: true),
+            d => d.MultiAudio ? AppText.Get("web.settings.overlays.badge.multiAudio.value") : null, IconId: "languages", IconCapable: true),
         new("multi_sub", OverlayCategory.Tech, "Subtitles Available", "Shown when the file has any subtitle track", OverlayPosition.BottomRight, false,
-            d => d.MultiSub ? "CC" : null, IconId: "subtitles", IconCapable: true),
+            d => d.MultiSub ? AppText.Get("web.settings.overlays.badge.multiSub.value") : null, IconId: "subtitles", IconCapable: true),
 
         // Ratings & Certifications
-        new("rating_imdb", OverlayCategory.Ratings, "IMDb Rating", "IMDb score out of 10", OverlayPosition.TopRight, false,
-            d => Rating("IMDb", d.RatingImdb, outOfHundred: false), DefaultAccent: "#f5c518"),
-        new("rating_tmdb", OverlayCategory.Ratings, "TMDB Rating", "TMDB score out of 10", OverlayPosition.TopRight, false,
-            d => Rating("TMDB", d.RatingTmdb, outOfHundred: false), DefaultAccent: "#01b4e4"),
-        new("rating_rt", OverlayCategory.Ratings, "RT Critics", "Rotten Tomatoes critic score, when an administrator shows it",
-            OverlayPosition.TopRight, false, d => Rating("RT", d.RatingRtCritic, outOfHundred: true), DefaultAccent: "#fa320a",
-            RatingSource: "rt_critic"),
-        new("rating_rt_audience", OverlayCategory.Ratings, "RT Audience", "Rotten Tomatoes audience score, when an administrator shows it",
-            OverlayPosition.TopRight, false, d => Rating("RT Audience", d.RatingRtAudience, outOfHundred: true), DefaultAccent: "#fa6400",
-            RatingSource: "rt_audience"),
+        Rating("rating_imdb", "IMDb Rating", "IMDb score out of 10", "#f5c518", () => "IMDb", d => OutOfTen(d.RatingImdb)),
+        Rating("rating_tmdb", "TMDB Rating", "TMDB score out of 10", "#01b4e4", () => "TMDB", d => OutOfTen(d.RatingTmdb)),
+        Rating("rating_rt", "RT Critics", "Rotten Tomatoes critic score, when an administrator shows it", "#fa320a", () => "RT",
+            d => Percent(d.RatingRtCritic), "rt_critic"),
+        Rating("rating_rt_audience", "RT Audience", "Rotten Tomatoes audience score, when an administrator shows it", "#fa6400",
+            () => AppText.Get("web.item.card.rtAudience"), d => Percent(d.RatingRtAudience), "rt_audience"),
         new("content_rating", OverlayCategory.Ratings, "Age Rating", "Content rating (PG-13, TV-MA, R, etc.)", OverlayPosition.BottomRight, false,
-            d => Blank(d.ContentRating), IconId: "shield", IconCapable: true),
+            d => Blank(d.ContentRating), IconId: "shield", IconCapable: true, GetValueKey: d => Blank(d.ContentRating)),
         new("advisory_age", OverlayCategory.Ratings, "Advisory Age", "Recommended minimum viewer age, such as Common Sense Media's 13+",
-            OverlayPosition.BottomRight, false, d => d.AdvisoryAge is int age and > 0 ? $"{age.ToString(English)}+" : null,
+            OverlayPosition.BottomRight, false, d => d.AdvisoryAge is int age and > 0 ? AppText.Get("web.detail.badges.advisory", ("age", age)) : null,
             IconId: "users", IconCapable: true, IntroducedInManifest: 13),
 
         // Content Metadata
@@ -176,20 +200,24 @@ public static class OverlayRegistry
         new("runtime", OverlayCategory.Metadata, "Runtime", "Item runtime in hours and minutes", OverlayPosition.BottomLeft, false,
             d => Runtime(d.Runtime), IconId: "clock", IconCapable: true),
         new("original_language", OverlayCategory.Metadata, "Language", "Original language of the content", OverlayPosition.BottomLeft, false,
-            d => LanguageName(d.OriginalLanguage), IconId: "globe", IconCapable: true),
+            d => LanguageName(d.OriginalLanguage), IconId: "globe", IconCapable: true, GetValueKey: d => Blank(d.OriginalLanguage)),
         new("studio", OverlayCategory.Metadata, "Studio", "Primary production studio (movies)", OverlayPosition.BottomRight, false,
-            d => Blank(d.Studio), IconId: "building", IconCapable: true),
+            d => Blank(d.Studio), IconId: "building", IconCapable: true, GetValueKey: d => Blank(d.Studio)),
         new("network", OverlayCategory.Metadata, "Network", "Primary network (series)", OverlayPosition.BottomRight, false,
-            d => Blank(d.Network), IconId: "tv", IconCapable: true),
+            d => Blank(d.Network), IconId: "tv", IconCapable: true, GetValueKey: d => Blank(d.Network)),
 
         // Status & Awards
-        new("show_status", OverlayCategory.Ribbons, "Show Status", "Series lifecycle: Returning, Ended, Cancelled", OverlayPosition.TopRight, false,
+        new("show_status", OverlayCategory.Ribbons, "Show Status", "Series lifecycle: Returning, Ended, Cancelled", OverlayPosition.RightEdge, false,
             d => ShowStatus(d.ShowStatus), IconId: "tv", IconCapable: true,
-            AvailabilityNote: "Populated by metadata plugins (TMDB/TVDB updates pending)"),
+            AvailabilityNote: "Populated by metadata plugins (TMDB/TVDB updates pending)", GetValueKey: d => ShowStatusKey(d.ShowStatus)),
         new("request_status", OverlayCategory.Ribbons, "Request Status",
             "Where a watchlist title the library doesn't have yet stands: downloading, release date, awaiting approval",
             OverlayPosition.TopLeft, true, d => Blank(d.RequestStatus), IconCapable: true, IntroducedInManifest: 15,
             GetIcon: d => d.RequestStatusIcon, GetAccent: d => d.RequestStatusAttention ? AttentionAccent : null),
+        new("availability", OverlayCategory.Ribbons, "Availability", "Complete seasons on a series, or episodes in the library on a season",
+            OverlayPosition.TopLeft, false, Availability, IconCapable: true, IntroducedInManifest: 29,
+            GetIcon: d => IsComplete(d) == true ? "check" : null,
+            GetAccent: d => IsComplete(d) is { } complete ? complete ? CompleteAccent : AttentionAccent : null),
     ];
 
     /// <summary>
@@ -224,6 +252,24 @@ public static class OverlayRegistry
 
     private static string? Blank(string? value) => string.IsNullOrWhiteSpace(value) ? null : value;
 
+    // The parts there are, one space between them; null for none.
+    private static string? Joined(IEnumerable<string?> parts) =>
+        string.Join(" ", parts.Where(part => !string.IsNullOrEmpty(part))) is { Length: > 0 } text ? text : null;
+
+    // "4K" and "DV", "1080p" alone; nothing without a resolution.
+    private static IReadOnlyList<string> ResolutionHdrLines(OverlayData data) =>
+        PrettyResolution(data.Resolution) is { } resolution ? CompactHdrSuffix(data.Hdr) is { } hdr ? [resolution, hdr] : [resolution] : [];
+
+    // "4K DV" and "Atmos", with what the file has of them; without audio the resolution and the range are a part each.
+    private static IReadOnlyList<string> ResolutionHdrAudioLines(OverlayData data)
+    {
+        string?[] video = [PrettyResolution(data.Resolution), CompactHdrSuffix(data.Hdr)];
+        return Blank(data.Audio) is not { } audio ? [.. video.OfType<string>()] : Joined(video) is { } line ? [line, audio] : [audio];
+    }
+
+    // Beside a combined label only the Dolby Vision mark says something new; a word such as HDR10 would repeat the label's.
+    private static string? DolbyVisionIcon(OverlayData data) => data.Hdr?.Contains("DV", StringComparison.Ordinal) == true ? "dolby-vision" : null;
+
     private static string? HdrIcon(string? value) => value switch
     {
         null or "" => null,
@@ -244,12 +290,28 @@ public static class OverlayRegistry
     /// </summary>
     public static string OutOfTen(double score) => (Math.Round(score * 10, MidpointRounding.AwayFromZero) / 10).ToString("0.0", English);
 
-    // "IMDb 7.5", "RT 92%".
-    private static string? Rating(string mark, double? value, bool outOfHundred) => value is { } score
-        ? outOfHundred
-            ? $"{mark} {Math.Round(score, MidpointRounding.AwayFromZero).ToString(English)}%"
-            : $"{mark} {OutOfTen(score)}"
-        : null;
+    private static string? OutOfTen(double? value) => value is { } score ? OutOfTen(score) : null;
+
+    private static string? Percent(double? value) => value is { } score ? $"{Math.Round(score, MidpointRounding.AwayFromZero).ToString(English)}%" : null;
+
+    // "IMDb 7.5", "RT 92%": a score never stands without its source.
+    private static OverlayDef Rating(string id, string label, string description, string accent, Func<string> mark, Func<OverlayData, string?> score,
+        string? source = null) =>
+        new(id, OverlayCategory.Ratings, label, description, OverlayPosition.LeftEdge, false,
+            data => score(data) is { } value ? $"{mark()} {value}" : null,
+            DefaultAccent: accent, RatingSource: source, SourceMark: mark, GetScore: score);
+
+    // Whether the library has the series or season whole; null where the server does not say.
+    private static bool? IsComplete(OverlayData data) =>
+        data is { AvailabilityHave: int have, AvailabilityTotal: int total and > 0 } ? have >= total : null;
+
+    private static string? Availability(OverlayData data) => IsComplete(data) switch
+    {
+        true => AppText.Get("web.settings.overlays.badge.availability.value.complete"),
+        false => AppText.Get("web.settings.overlays.badge.availability.value.fraction", ("have", data.AvailabilityHave ?? 0),
+            ("total", data.AvailabilityTotal ?? 0)),
+        _ => null,
+    };
 
     private static string? Runtime(int? minutes) => minutes is int m and > 0
         ? m >= 60 ? $"{m / 60}h {m % 60}m" : $"{m}m"
@@ -275,7 +337,17 @@ public static class OverlayRegistry
         }
     }
 
-    private static string? ShowStatus(string? value) => value?.Trim().ToLowerInvariant() switch
+    // A status Silo knows in the language on screen, any other as the server sent it.
+    private static string? ShowStatus(string? value) => ShowStatusKey(value) switch
+    {
+        "Returning" => AppText.Get("web.settings.overlays.badge.showStatus.value.returning"),
+        "Ended" => AppText.Get("web.settings.overlays.badge.showStatus.value.ended"),
+        "Cancelled" => AppText.Get("web.settings.overlays.badge.showStatus.value.cancelled"),
+        "Upcoming" => AppText.Get("web.settings.overlays.badge.showStatus.value.upcoming"),
+        var other => other,
+    };
+
+    private static string? ShowStatusKey(string? value) => value?.Trim().ToLowerInvariant() switch
     {
         null or "" => null,
         "returning" or "returning series" or "continuing" or "in_production" or "in production" => "Returning",

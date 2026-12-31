@@ -58,7 +58,7 @@ skips), `SiloPlayerIconButtonStyle` (bare icon: mute, full screen) and `SiloPlay
 ## Components (`src/Granary.App/Controls`)
 
 - `MediaCardView` draws one `MediaCard` (`Granary.Core.ViewModels.Cards`): 2:3 poster or 16:9
-  landscape artwork with radius 16, the profile's badges in the four corners, the card's own status ("NEW", "APPROVED")
+  landscape artwork with radius 16, the profile's badges in three corners and on both sides, the card's own status ("NEW", "APPROVED")
   top right, a 3 px progress bar in the accent, then title, subtitle and an optional caption. The top right corner itself
   is the watch status's, as the web's `WatchStatusBadge` (silo-server `docs/architecture/card-overlays.md`): on the poster
   of a matched title (library grids and rows, Home's rows, search, a person's titles, a box set's films, More Like This;
@@ -71,8 +71,8 @@ skips), `SiloPlayerIconButtonStyle` (bare icon: mute, full screen) and `SiloPlay
   the mark alone, never a count. Its sizes follow the artwork within bounds (`WatchStatusLook`), whatever the badges'
   scale: the mark 16–20 px on a poster (11 % of its width) and 18–24 px on a wide card (12.5 % of its height), the check
   70 % of it; the pill 20–24 px high (14 % of the width) with 11–13 px digits (8.5 %); 5–9 px from the edges (4.5 % of the
-  shorter side); all of it larger with Windows' text size, up to 1.35 times. The badges top left end 3 px before it. A
-  badge the profile placed top right stands under it, then the card's own status. A mark set from a card's menu shows at once and takes the title's count away on every card of it,
+  shorter side); all of it larger with Windows' text size, up to 1.35 times. The badges top left end 3 px before it, and
+  the card's own status stands under it. A mark set from a card's menu shows at once and takes the title's count away on every card of it,
   whether the server answered or not: the mark changes every episode there, and a stale "N left" must not stand beside
   the new state (as the Android app zeroes both counts on such a mark). A card does not say when it was read, so the
   title counts again with the next session or profile, not before. In a row or grid
@@ -85,13 +85,28 @@ skips), `SiloPlayerIconButtonStyle` (bare icon: mute, full screen) and `SiloPlay
   one of the caption's details, so the title-only and no-caption choices hide it with the time left. Poster cards never
   show it, as the web's `SectionItemCard` and catalog pages; the player's On Deck shows Continue Watching's own cards, so
   it says it there too. The badges are
-  the web's CardOverlays (`Granary.Core.Overlays`): which ones, their corner, colour, icon and style come from the
-  profile's `ui.card_overlays` (or the server's defaults), at most three a corner (`CardBadges`), drawn by
-  `CardBadgeViews` in the five styles (Minimal, Classic, Vibrant, Pill, Square; colours mixed as CSS `color-mix`). An
-  edge's two corners share its width only when they must (`BadgeEdge`, the web's `justify-between`), a label then ending
-  in "…". A poster lays them out at the web's 185 px and scales them, insets and all, to its width; a wide card keeps
-  them. Over a progress bar the bottom row stands at twice its inset, at least 14 px up, clear of it. Icons are Segoe Fluent glyphs; HDR10, Atmos and AV1
-  are heavy words, as Silo writes them. Cards show no badges until the profile's are known, so no defaults flash.
+  the web's CardOverlays (`Granary.Core.Overlays`): which ones, their place, colour, icon, images and style come from the
+  profile's `ui.card_overlays` (or the server's defaults), at most three a corner and four a side (`CardBadges`), laid out by
+  `CardBadgeLayer` and drawn by `CardBadgeViews` in the seven styles (Minimal, Classic, Vibrant, Pill, Square, Plate, Edge
+  band; colours mixed as CSS `color-mix`), with the profile's own size, corners, weight, letters, border, shadow and colours
+  on top (`OverlayPreset.With`, the web's `applyOverlayStyle`). A poster lays them out at the web's 185 px and scales them,
+  insets and all, to its width; a wide card keeps them; their text follows Windows' text size up to 1.35 times.
+  - The sides' badges stand in the middle of the height, at most 60 % of the width, as tabs flush with the edge (square
+    there, no border on it); Minimal's keep the corners' 8 px.
+  - At the foot a badge shares its width only with the one level with it, the shorter corner lined up with the foot; a pair
+    too wide takes two lines (`BadgeLayout.BottomRows`). Over a progress bar they stand at twice the inset, at least 14 px
+    up, clear of it.
+  - Top left, beside the watch status or the card's own, a badge too long gets less padding, then letters condensed to 80 %
+    at the least, then a combined badge its parts on lines of their own and a rating its source over its score, and only
+    then an ellipsis (`TopBadgeFit`). A score standing alone is never cut.
+  - Edge band is one strip along the top and one along the foot, the marks apart by thin dividers over a scrim; a mark
+    without room for the whole of it is left out. Plate leads a rating with its source as a chip in the badge's colour.
+  - An uploaded image stands in the icon's place, or for one value in the whole badge's; one that does not load leaves the
+    badge as it is without it.
+  - Icons are Segoe Fluent glyphs, Dolby Vision's half disc and the check drawn as the web's; HDR10, Atmos and AV1 are heavy
+    words, as Silo writes them.
+
+  Cards show no badges until the profile's are known, so no defaults flash.
   Without artwork, or when it fails (expired signature), the title stands in. An episode's poster
   reads as the web's grid card (`lib/episodeCardLabels.ts`): the series ("Tracker"), the episode's own title
   ("Safe Harbor"), then "S04E01". The play disc, the card's buttons and its menu are made on first need (the pointer,
@@ -1796,12 +1811,13 @@ entry is chosen, and a controller's bumpers, which go from the chosen entry, do 
   server shows the web's panel instead of the buttons ("Couldn't load your poster settings", "Your server needs an
   update"), and a value of this PC's own its notice with "Use synced desktop settings". Then Badges,
   with Reset beside the title while the profile has its own (asks first: "Reset badges?"). "Show badges on posters";
-  while on, Style as five 112 px tiles, each with its "4K" on a dark slate (the chosen one outlined and tinted in the
-  accent), then the categories as a flat accordion (Media Info, Ratings & Certifications, Content Metadata, Status &
+  while on, Style as 112 px tiles, in more rows where one is too narrow, each with its "4K" on a dark slate (the chosen
+  one outlined and tinted in the accent; Plate and Edge band only on a server that takes them), then the categories as a flat accordion (Media Info, Ratings & Certifications, Content Metadata, Status &
   Awards), each header saying "None on" or "2 of 5 on" with a chevron, its rows flush with it between hairlines: name,
-  description, a muted italic hint (hidden by the combined Resolution + HDR badge, or, for Show Status, data still to
-  come), Adjust while on, and the switch. Adjust opens a popover (`SiloSettingsPopoverStyle`): Position, the corner on an
-  80 × 120 poster with four buttons, Color as Default and the web's twelve swatches, and Show icon for a badge that has
+  description, a muted italic hint (hidden by a combined badge, or, for Show Status, data still to
+  come), Adjust while on, and the switch. Adjust opens a popover (`SiloSettingsPopoverStyle`): Position, the place on an
+  80 × 120 poster: three corners and the two sides, the chosen one filled with the accent and the others outlined, the
+  watch status a dashed circle top right; Color as Default and the web's twelve swatches, and Show icon for a badge that has
   one. Badges the server
   cannot store (an older manifest) or whose rating it does not show (Rotten Tomatoes) are not offered; a server without
   badge settings shows its own, and the page says so. Every change saves to the profile at once. Then Pages, Granary's

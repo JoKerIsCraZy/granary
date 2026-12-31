@@ -665,28 +665,40 @@ Profile and device settings live on the server (manifest
 The web's card overlays (`web/src/lib/overlays`, `hooks/useOverlayPrefs.ts`), which Granary reads and edits the same
 way, so a profile's badges look alike in both.
 
-- `ui.card_overlays` is the document `{ "version": 2, "preset": "classic|minimal|vibrant|pill|square", "order": [ids],
-  "items": { id: { enabled, position: "top-left|top-right|bottom-left|bottom-right", accentColor?, showIcon? } } }`.
+- `ui.card_overlays` is the document `{ "version": 2, "preset": "classic|minimal|vibrant|pill|square|plate|band",
+  "style"?: { size?, shape?, fontWeight?, uppercase?, borderWidth?, shadow?, background?, textColor?, borderColor? },
+  "order": [ids], "items": { id: { enabled, position: "top-left|left-edge|right-edge|bottom-left|bottom-right",
+  accentColor?, showIcon?, image?, valueImages? } } }`.
   Older values are a JSON string of it, or version 1: a flat map of id to `{ enabled, position }`. Read every form;
   write the object. A save replaces the whole document, so keep everything you do not draw, on every level: another
   client chose it. Granary writes back ids, places, a preset and members it does not know as they came
   (`CardOverlayPrefs.Kept`, `KeptItems`, `StoredPreset`, `OverlayItemConfig.StoredPosition`), a place until the viewer
-  picks a corner and a preset until they pick a style. A server known to be below revision 25 refuses the edges, `plate`,
-  `band`, `style` and images, so it is sent none of them, as the web's `overlayPrefsForServer`.
+  picks another and a preset until they pick a style.
+- `style` is the profile's own on top of the preset: `size` 0.75–2, `shape` `pill|rounded|square`, `fontWeight`
+  `regular|semibold|extrabold`, `borderWidth` 0–3, `background` and `borderColor` `#RRGGBBAA`, `textColor` `#RRGGBB`
+  (`OverlayStyle`). A field of another form is left out when drawing and written back as it came.
+- `image` is the reference of an uploaded image (64 hex digits and `.webp`) for the icon's place, `valueImages` up to 32 of
+  them by the value they replace the whole badge for: the API's own (`2160p`, `DV HDR10`; joined by a space on a combined
+  badge). Granary draws both and does not set them yet.
+- A server below revision 25 refuses the edges, `plate`, `band`, `style` and images, so it is sent none of them, a side as the
+  corner over it, as the web's `overlayPrefsForServer`. While the revision is unknown they go only to a server whose own
+  stored document has one.
 - Without a profile value, `GET /api/v2/settings/overlay-config` gives the server's: `{ defaults: JSON string | null,
-  enabled, quick_actions_* }`. Reset deletes both keys (`DELETE /api/v2/settings/values/{key}?scope=profile`); a copy
+  enabled, quick_actions_*, images?: [{ ref, name, url, width, height }] }`. The images are public and never change
+  (`/api/v2/overlay-images/{ref}`); one no longer listed is not asked for. Reset deletes both keys (`DELETE /api/v2/settings/values/{key}?scope=profile`); a copy
   of the server's values would freeze the profile at them.
 - The server refuses the whole document over one id its settings manifest lacks. `GET
   /api/v2/settings/contract/capabilities` → `{ api_version: 1, manifest_revision }`: `advisory_age` came with revision
-  13, `request_status` with 15. While the revision is unknown, send only ids the server stored before.
+  13, `request_status` with 15, `resolution_hdr_audio` with 26, `availability` with 29. While the revision is unknown, send only ids the server stored before.
 - A server whose effective-settings read refuses the keys (`422`) predates them: show its defaults, offer no editing.
 - Since settings manifest revision 25 a poster's top right corner is the watch status's and no badge's (silo-server
   `docs/architecture/card-overlays.md`, the web's `CardWatchStatus`): a check on a watched title, the episodes left on a
   started series or season (`user_state.watched_count > 0` and `unplayed_count > 0`), nothing otherwise. It is not a
   setting: every poster draws it whether or not badges are on, a wide card never. Granary draws it so; a badge a stored
-  document places `top-right` stands under it. Of that revision Granary does not read yet: the rails `left-edge` and
-  `right-edge` (such a badge is drawn in its registry corner), the presets `plate` and `band`, `style`, and uploaded
-  badge images.
+  document places `top-right` moves to the right edge, as on the web.
+- `availability` reads a card's `availability { have, total }`: a series' complete seasons of those that have aired, a
+  season's episodes in the library of those it lists. The server sends it only while the profile's badges include it, so
+  cards read before it was turned on show it once their page is read again.
 - Rotten Tomatoes badges (`rating_rt`, `rating_rt_audience`) are offered only while `GET /api/v2/capabilities/ratings`
   lists their source (`rt_critic`, `rt_audience`); a server without the operation (`404`) shows none.
 
@@ -949,7 +961,8 @@ open string. Useful optional members: `series_id`, `series_title`, `season_numbe
 series/season card), `poster_is_episode_still`, `backdrop_is_episode_still` ([6.6.3](#663-episode-spoilers)),
 `user_state { played, is_favorite, in_watchlist, not_interested, watched_count?, unplayed_count? }` (the two counts
 only on a series or season the profile has not finished: episodes watched, and available episodes not watched; a poster's
-top right corner counts the latter once the former is above 0, [6.6.1](#661-card-badges)),
+top right corner counts the latter once the former is above 0, [6.6.1](#661-card-badges)), `availability { have, total }`
+(what the library has of a series or season, only with its badge on),
 `overlay_summary` (resolution, hdr, codecs, audio channels, …), `badges[]` (`new`; on a Continue Watching or Next Up
 episode `season_premiere`: the first episode of a season after the first, aired in the last 14 days,
 `internal/sections/fetcher.go` `recentSeasonPremiereBadges`), `rating_imdb`,

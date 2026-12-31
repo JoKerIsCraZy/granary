@@ -28,8 +28,14 @@ release's section is what its update says it changes (docs/release.md).
 - **Issues** lets you follow problems you reported, reply to an administrator, mark a fix or reopen a report.
   Administrators can search the queue, reply to one reporter or everyone and resolve or dismiss an issue.
 
+- **Card badges** go on the sides of a poster too, and come in Silo's two new styles, Plate and Edge band. Your own size,
+  colours and images, set in Silo's web app, now show in Granary. New badges: resolution, HDR and audio in one, and how much
+  of a series or season your library has.
+
 ### Changed
 
+- **Card badges:** the top right corner of a poster belongs to the watched check. A badge you had there is now on the right
+  side. Long badges beside the check stay readable instead of ending in "…".
 - **Watched check on cards:** its size follows the picture, as on Silo's web app, so it no longer covers a small poster or
   gets lost on a large one, and so does the number of episodes left. A watched title in Continue Watching shows the check too.
 - **Settings → Language & Subtitles** names the spoken language you have not chosen "Original language", as Silo does now:
@@ -48,8 +54,8 @@ release's section is what its update says it changes (docs/release.md).
 
 ### Fixed
 
-- **Card badges:** changing a badge in Granary no longer removes what you set for badges in Silo's web app and Granary
-  does not have yet: places at the side edges, the Plate and Band styles, your own look, uploaded images and newer badges.
+- **Card badges:** changing a badge in Granary no longer removes what you set for badges in Silo's web app: your own look,
+  uploaded images and badges newer than Granary.
 - **Search and other text fields:** the text stands in the middle of its box, no longer too high.
 - **Next title:** a title no longer stays unopened when the one before ends or fails at the very moment it starts.
 - Closing a download after a read error in the credits keeps your place and no longer marks the title watched.

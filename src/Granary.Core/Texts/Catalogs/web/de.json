@@ -20623,6 +20623,12 @@
       "value": " abspielen"
     }
   ],
+  "web.item.card.rtAudience": [
+    {
+      "type": 0,
+      "value": "RT-Publikum"
+    }
+  ],
   "web.item.card.watched": [
     {
       "type": 0,
@@ -25971,6 +25977,12 @@
       "value": "Position"
     }
   ],
+  "web.settings.cardOverlay.positionHint": [
+    {
+      "type": 0,
+      "value": "Wähle eine Ecke oder eine Seite. Badges an derselben Stelle werden gestapelt. Die Ecke oben rechts zeigt, ob du den Titel gesehen hast."
+    }
+  ],
   "web.settings.cardOverlay.resetBadges": [
     {
       "type": 0,
@@ -26619,6 +26631,38 @@
       "value": "Audiokanäle"
     }
   ],
+  "web.settings.overlays.badge.availability.description": [
+    {
+      "type": 0,
+      "value": "Vollständige Staffeln bei einer Serie oder Folgen in der Mediathek bei einer Staffel"
+    }
+  ],
+  "web.settings.overlays.badge.availability.label": [
+    {
+      "type": 0,
+      "value": "Verfügbarkeit"
+    }
+  ],
+  "web.settings.overlays.badge.availability.value.complete": [
+    {
+      "type": 0,
+      "value": "Vollständig"
+    }
+  ],
+  "web.settings.overlays.badge.availability.value.fraction": [
+    {
+      "type": 1,
+      "value": "have"
+    },
+    {
+      "type": 0,
+      "value": "/"
+    },
+    {
+      "type": 1,
+      "value": "total"
+    }
+  ],
   "web.settings.overlays.badge.container.description": [
     {
       "type": 0,
@@ -26679,6 +26723,12 @@
       "value": "Mehrsprachiger Ton"
     }
   ],
+  "web.settings.overlays.badge.multiAudio.value": [
+    {
+      "type": 0,
+      "value": "Multi-Audio"
+    }
+  ],
   "web.settings.overlays.badge.multiSub.description": [
     {
       "type": 0,
@@ -26689,6 +26739,12 @@
     {
       "type": 0,
       "value": "Untertitel verfügbar"
+    }
+  ],
+  "web.settings.overlays.badge.multiSub.value": [
+    {
+      "type": 0,
+      "value": "UT"
     }
   ],
   "web.settings.overlays.badge.network.description": [
@@ -26811,6 +26867,24 @@
       "value": "Auflösung + HDR"
     }
   ],
+  "web.settings.overlays.badge.resolutionHdrAudio.description": [
+    {
+      "type": 0,
+      "value": "Ein einzelnes Badge aus Auflösung, Dynamikumfang und Audio-Codec (z. B. „4K DV Atmos“, „1080p TrueHD“)"
+    }
+  ],
+  "web.settings.overlays.badge.resolutionHdrAudio.label": [
+    {
+      "type": 0,
+      "value": "Auflösung + HDR + Audio (kombiniert)"
+    }
+  ],
+  "web.settings.overlays.badge.resolutionHdrAudio.shortLabel": [
+    {
+      "type": 0,
+      "value": "Auflösung + HDR + Audio"
+    }
+  ],
   "web.settings.overlays.badge.runtime.description": [
     {
       "type": 0,
@@ -26839,6 +26913,30 @@
     {
       "type": 0,
       "value": "Serienstatus"
+    }
+  ],
+  "web.settings.overlays.badge.showStatus.value.cancelled": [
+    {
+      "type": 0,
+      "value": "Abgesetzt"
+    }
+  ],
+  "web.settings.overlays.badge.showStatus.value.ended": [
+    {
+      "type": 0,
+      "value": "Beendet"
+    }
+  ],
+  "web.settings.overlays.badge.showStatus.value.returning": [
+    {
+      "type": 0,
+      "value": "Wird fortgesetzt"
+    }
+  ],
+  "web.settings.overlays.badge.showStatus.value.upcoming": [
+    {
+      "type": 0,
+      "value": "Demnächst"
     }
   ],
   "web.settings.overlays.badge.studio.description": [
@@ -26943,10 +27041,34 @@
       "value": "Unten rechts"
     }
   ],
+  "web.settings.overlays.position.leftEdge": [
+    {
+      "type": 0,
+      "value": "Linker Rand"
+    }
+  ],
+  "web.settings.overlays.position.rightEdge": [
+    {
+      "type": 0,
+      "value": "Rechter Rand"
+    }
+  ],
   "web.settings.overlays.position.topLeft": [
     {
       "type": 0,
       "value": "Oben links"
+    }
+  ],
+  "web.settings.overlays.preset.band.description": [
+    {
+      "type": 0,
+      "value": "Die Badges jedes Rands in einem Streifen aus Markierungen über einem sanften Schleier."
+    }
+  ],
+  "web.settings.overlays.preset.band.label": [
+    {
+      "type": 0,
+      "value": "Randband"
     }
   ],
   "web.settings.overlays.preset.classic.description": [
@@ -26983,6 +27105,18 @@
     {
       "type": 0,
       "value": "Kapsel"
+    }
+  ],
+  "web.settings.overlays.preset.plate.description": [
+    {
+      "type": 0,
+      "value": "Große dunkle Schilder mit kräftiger Schrift. Bewertungen beginnen mit einem farbigen Quellen-Chip."
+    }
+  ],
+  "web.settings.overlays.preset.plate.label": [
+    {
+      "type": 0,
+      "value": "Schild"
     }
   ],
   "web.settings.overlays.preset.square.label": [

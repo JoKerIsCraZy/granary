@@ -24635,6 +24635,12 @@
       "value": "title"
     }
   ],
+  "web.item.card.rtAudience": [
+    {
+      "type": 0,
+      "value": "جمهور RT"
+    }
+  ],
   "web.item.card.watched": [
     {
       "type": 0,
@@ -31147,6 +31153,12 @@
       "value": "الموضع"
     }
   ],
+  "web.settings.cardOverlay.positionHint": [
+    {
+      "type": 0,
+      "value": "اختر زاوية أو جانبًا. تتراص الشارات الموجودة في المكان نفسه. تعرض الزاوية العلوية اليمنى ما إذا كنت قد شاهدته."
+    }
+  ],
   "web.settings.cardOverlay.resetBadges": [
     {
       "type": 0,
@@ -32071,6 +32083,38 @@
       "value": "قنوات الصوت"
     }
   ],
+  "web.settings.overlays.badge.availability.description": [
+    {
+      "type": 0,
+      "value": "المواسم المكتملة للمسلسل، أو حلقات الموسم الموجودة في المكتبة"
+    }
+  ],
+  "web.settings.overlays.badge.availability.label": [
+    {
+      "type": 0,
+      "value": "التوفر"
+    }
+  ],
+  "web.settings.overlays.badge.availability.value.complete": [
+    {
+      "type": 0,
+      "value": "مكتمل"
+    }
+  ],
+  "web.settings.overlays.badge.availability.value.fraction": [
+    {
+      "type": 1,
+      "value": "have"
+    },
+    {
+      "type": 0,
+      "value": "/"
+    },
+    {
+      "type": 1,
+      "value": "total"
+    }
+  ],
   "web.settings.overlays.badge.container.description": [
     {
       "type": 0,
@@ -32131,6 +32175,12 @@
       "value": "صوت متعدد اللغات"
     }
   ],
+  "web.settings.overlays.badge.multiAudio.value": [
+    {
+      "type": 0,
+      "value": "صوت متعدد"
+    }
+  ],
   "web.settings.overlays.badge.multiSub.description": [
     {
       "type": 0,
@@ -32141,6 +32191,12 @@
     {
       "type": 0,
       "value": "الترجمة متاحة"
+    }
+  ],
+  "web.settings.overlays.badge.multiSub.value": [
+    {
+      "type": 0,
+      "value": "CC"
     }
   ],
   "web.settings.overlays.badge.network.description": [
@@ -32263,6 +32319,24 @@
       "value": "الدقة + HDR"
     }
   ],
+  "web.settings.overlays.badge.resolutionHdrAudio.description": [
+    {
+      "type": 0,
+      "value": "شارة واحدة تجمع الدقة والنطاق الديناميكي وترميز الصوت (مثل «4K DV Atmos»، «1080p TrueHD»)"
+    }
+  ],
+  "web.settings.overlays.badge.resolutionHdrAudio.label": [
+    {
+      "type": 0,
+      "value": "الدقة + HDR + الصوت (مدمجة)"
+    }
+  ],
+  "web.settings.overlays.badge.resolutionHdrAudio.shortLabel": [
+    {
+      "type": 0,
+      "value": "الدقة + HDR + الصوت"
+    }
+  ],
   "web.settings.overlays.badge.runtime.description": [
     {
       "type": 0,
@@ -32291,6 +32365,30 @@
     {
       "type": 0,
       "value": "حالة المسلسل"
+    }
+  ],
+  "web.settings.overlays.badge.showStatus.value.cancelled": [
+    {
+      "type": 0,
+      "value": "ملغى"
+    }
+  ],
+  "web.settings.overlays.badge.showStatus.value.ended": [
+    {
+      "type": 0,
+      "value": "منتهٍ"
+    }
+  ],
+  "web.settings.overlays.badge.showStatus.value.returning": [
+    {
+      "type": 0,
+      "value": "مستمر"
+    }
+  ],
+  "web.settings.overlays.badge.showStatus.value.upcoming": [
+    {
+      "type": 0,
+      "value": "قادم"
     }
   ],
   "web.settings.overlays.badge.studio.description": [
@@ -32395,10 +32493,34 @@
       "value": "أسفل اليمين"
     }
   ],
+  "web.settings.overlays.position.leftEdge": [
+    {
+      "type": 0,
+      "value": "الحافة اليسرى"
+    }
+  ],
+  "web.settings.overlays.position.rightEdge": [
+    {
+      "type": 0,
+      "value": "الحافة اليمنى"
+    }
+  ],
   "web.settings.overlays.position.topLeft": [
     {
       "type": 0,
       "value": "أعلى اليسار"
+    }
+  ],
+  "web.settings.overlays.preset.band.description": [
+    {
+      "type": 0,
+      "value": "شارات كل حافة في شريط واحد من العلامات فوق تظليل خفيف."
+    }
+  ],
+  "web.settings.overlays.preset.band.label": [
+    {
+      "type": 0,
+      "value": "شريط الحافة"
     }
   ],
   "web.settings.overlays.preset.classic.description": [
@@ -32435,6 +32557,18 @@
     {
       "type": 0,
       "value": "كبسولة"
+    }
+  ],
+  "web.settings.overlays.preset.plate.description": [
+    {
+      "type": 0,
+      "value": "لوحات داكنة كبيرة بخط عريض. تبدأ التقييمات بشريحة ملونة للمصدر."
+    }
+  ],
+  "web.settings.overlays.preset.plate.label": [
+    {
+      "type": 0,
+      "value": "لوحة"
     }
   ],
   "web.settings.overlays.preset.square.label": [

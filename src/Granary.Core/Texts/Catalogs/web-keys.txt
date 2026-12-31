@@ -2894,6 +2894,7 @@ web.issues.version.part
 # More of a card's words, as above under web.calendar.event.badge.seasonPremiere.
 web.issues.version.unnamed
 web.item.card.play
+web.item.card.rtAudience
 web.item.card.watched
 
 # More of a title's page's words, as above under web.common.toast.subtitles.resetPreferenceFailed.
@@ -3730,6 +3731,7 @@ web.settings.cardOverlay.color
 web.settings.cardOverlay.colorDefault
 web.settings.cardOverlay.noneOn
 web.settings.cardOverlay.position
+web.settings.cardOverlay.positionHint
 web.settings.cardOverlay.resetBadges
 web.settings.cardOverlay.resetBadgesConfirmDescription
 web.settings.cardOverlay.resetBadgesConfirmTitle
@@ -3804,6 +3806,10 @@ web.settings.overlays.badge.audio.description
 web.settings.overlays.badge.audio.label
 web.settings.overlays.badge.audioChannels.description
 web.settings.overlays.badge.audioChannels.label
+web.settings.overlays.badge.availability.description
+web.settings.overlays.badge.availability.label
+web.settings.overlays.badge.availability.value.complete
+web.settings.overlays.badge.availability.value.fraction
 web.settings.overlays.badge.container.description
 web.settings.overlays.badge.container.label
 web.settings.overlays.badge.contentRating.description
@@ -3814,8 +3820,10 @@ web.settings.overlays.badge.hdr.description
 web.settings.overlays.badge.hdr.label
 web.settings.overlays.badge.multiAudio.description
 web.settings.overlays.badge.multiAudio.label
+web.settings.overlays.badge.multiAudio.value
 web.settings.overlays.badge.multiSub.description
 web.settings.overlays.badge.multiSub.label
+web.settings.overlays.badge.multiSub.value
 web.settings.overlays.badge.network.description
 web.settings.overlays.badge.network.label
 web.settings.overlays.badge.originalLanguage.description
@@ -3836,11 +3844,18 @@ web.settings.overlays.badge.resolution.description
 web.settings.overlays.badge.resolution.label
 web.settings.overlays.badge.resolutionHdr.label
 web.settings.overlays.badge.resolutionHdr.shortLabel
+web.settings.overlays.badge.resolutionHdrAudio.description
+web.settings.overlays.badge.resolutionHdrAudio.label
+web.settings.overlays.badge.resolutionHdrAudio.shortLabel
 web.settings.overlays.badge.runtime.description
 web.settings.overlays.badge.runtime.label
 web.settings.overlays.badge.showStatus.availabilityNote
 web.settings.overlays.badge.showStatus.description
 web.settings.overlays.badge.showStatus.label
+web.settings.overlays.badge.showStatus.value.cancelled
+web.settings.overlays.badge.showStatus.value.ended
+web.settings.overlays.badge.showStatus.value.returning
+web.settings.overlays.badge.showStatus.value.upcoming
 web.settings.overlays.badge.studio.description
 web.settings.overlays.badge.studio.label
 web.settings.overlays.badge.videoCodec.description
@@ -3858,13 +3873,19 @@ web.settings.overlays.category.tech.title
 web.settings.overlays.look.style
 web.settings.overlays.position.bottomLeft
 web.settings.overlays.position.bottomRight
+web.settings.overlays.position.leftEdge
+web.settings.overlays.position.rightEdge
 web.settings.overlays.position.topLeft
+web.settings.overlays.preset.band.description
+web.settings.overlays.preset.band.label
 web.settings.overlays.preset.classic.description
 web.settings.overlays.preset.classic.label
 web.settings.overlays.preset.minimal.description
 web.settings.overlays.preset.minimal.label
 web.settings.overlays.preset.pill.description
 web.settings.overlays.preset.pill.label
+web.settings.overlays.preset.plate.description
+web.settings.overlays.preset.plate.label
 web.settings.overlays.preset.square.label
 web.settings.overlays.preset.vibrant.description
 web.settings.overlays.preset.vibrant.label
