@@ -102,6 +102,28 @@ public sealed class LiveTvSettingsViewModelTests : IDisposable
         Assert.Equal(6, _tv.Settings.Writes.Count);
     }
 
+    [Fact]
+    public async Task ARefusedLogoSave_LeavesTheSwitchAsChosenSince()
+    {
+        var page = await OpenAsync();
+        var first = new TaskCompletionSource();
+        var others = new TaskCompletionSource();
+        _tv.Settings.Gate = first;
+        page.ShowsScreenLogos = false;
+        page.ShowsScreenLogos = true;
+        page.ShowsScreenLogos = false;
+
+        _tv.Settings.Gate = others;
+        _tv.Settings.Refuses = true;
+        first.SetResult();
+        Assert.Equal((false, "Failed to save playback setting"), (page.ShowsScreenLogos, page.ErrorMessage));
+
+        _tv.Settings.Refuses = false;
+        others.SetResult();
+        Assert.False(page.ShowsScreenLogos);
+        Assert.Equal(["save tv.on_screen_logos false", "save tv.on_screen_logos true", "save tv.on_screen_logos false"], _tv.Settings.Writes);
+    }
+
     [Theory]
     [InlineData("""["scheduled"]""", "5", true)]
     [InlineData("""["scheduled", "live"]""", "null", true)]
