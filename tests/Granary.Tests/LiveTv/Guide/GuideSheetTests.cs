@@ -280,13 +280,18 @@ public sealed class GuideSheetTests : IDisposable
         await WaitAsync(GuideSheet.Quiet);
         _guide.Instead.Enqueue(() =>
         {
-            // Only this part has the new order for now.
-            _guide.Gate = new TaskCompletionSource();
             var page = _guide.Page(_frame.SpanOf(1), 0, 50);
             return page with { SearchRevision = "b", Items = [page.Items[2]] };
         });
+        _guide.Instead.Enqueue(() =>
+        {
+            // The hours before are read again for it, and have yet another order: the later ones are the old ones now.
+            _guide.Gate = new TaskCompletionSource();
+            return _guide.Page(_frame.SpanOf(0), 0, 50) with { SearchRevision = "c" };
+        });
         Sheet.See(View(4.5), 0, 2);
         await WaitAsync(TimeSpan.Zero);
+        Assert.Empty(_guide.Instead);
         Assert.Equal(("c0", "c1"), (Sheet.RowAt(0)?.Channel.Id, Sheet.RowAt(1)?.Channel.Id));
 
         await WaitAsync(GuideSheet.Quiet);
