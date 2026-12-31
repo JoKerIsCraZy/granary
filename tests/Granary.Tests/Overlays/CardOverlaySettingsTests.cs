@@ -302,6 +302,52 @@ public sealed class CardOverlaySettingsTests
     }
 
     [Fact]
+    public async Task BackOnAProfileBeforeTheOtherWasRead_ItsBadgesCanBeChanged_EvenWhenTheyCannotBeReadAgain()
+    {
+        _harness.Answer(EffectivePath, ProfilesOwn);
+        var overlays = Create();
+        await overlays.StartAsync();
+        string? first = _harness.Session.ProfileId;
+        var release = new TaskCompletionSource();
+        _harness.Answer(EffectivePath, LibraryHarness.Held(release, """{ "items": [], "revision": 1 }"""));
+        _harness.Session.ProfileId = "8";
+        _harness.Session.RaiseChanged();
+        var other = overlays.Working;
+        _harness.Silo.On(HttpMethod.Get, EffectivePath, ScriptedSilo.Problem(503, "unavailable"));
+
+        _harness.Session.ProfileId = first;
+        _harness.Session.RaiseChanged();
+        await overlays.Working;
+        release.SetResult();
+        await other;
+
+        Assert.Equal(OverlayPresetId.Pill, overlays.Prefs.Preset);
+        Assert.True(overlays.CanEdit);
+    }
+
+    [Fact]
+    public async Task AfterAnotherProfileThatCouldNotBeRead_TheServersBadges_AreNotTakenForTheFirstOnes()
+    {
+        _harness.Answer(EffectivePath, ProfilesOwn);
+        var overlays = Create();
+        await overlays.StartAsync();
+        string? first = _harness.Session.ProfileId;
+        _harness.Silo.On(HttpMethod.Get, EffectivePath, ScriptedSilo.Problem(503, "unavailable"));
+        foreach (string? profile in new[] { "8", first })
+        {
+            _harness.Session.ProfileId = profile;
+            _harness.Session.RaiseChanged();
+            await overlays.Working;
+        }
+
+        await overlays.SetPrefsAsync(overlays.Prefs with { Preset = OverlayPresetId.Square });
+
+        Assert.Equal(OverlayPresetId.Vibrant, overlays.Prefs.Preset);
+        Assert.False(overlays.CanEdit);
+        Assert.Empty(_harness.Silo.SentTo(HttpMethod.Put, PrefsPath));
+    }
+
+    [Fact]
     public async Task QuickChanges_AreSavedOneAfterAnother_TheLastOneLast()
     {
         var overlays = Create();
