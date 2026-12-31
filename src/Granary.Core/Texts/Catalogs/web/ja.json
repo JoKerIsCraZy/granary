@@ -15955,6 +15955,18 @@
       "value": "おすすめ："
     }
   ],
+  "web.collections.page.emptyAll": [
+    {
+      "type": 0,
+      "value": "コレクションはまだありません。"
+    }
+  ],
+  "web.collections.page.emptyMine": [
+    {
+      "type": 0,
+      "value": "まだコレクションを作成していません。"
+    }
+  ],
   "web.collections.page.filterAll": [
     {
       "type": 0,
@@ -15965,6 +15977,24 @@
     {
       "type": 0,
       "value": "表示"
+    }
+  ],
+  "web.collections.page.filterMine": [
+    {
+      "type": 0,
+      "value": "自分"
+    }
+  ],
+  "web.collections.page.filterServer": [
+    {
+      "type": 0,
+      "value": "サーバー"
+    }
+  ],
+  "web.collections.page.filterShared": [
+    {
+      "type": 0,
+      "value": "共有"
     }
   ],
   "web.collections.page.loadMore": [
@@ -16005,6 +16035,22 @@
     {
       "type": 0,
       "value": "コレクション"
+    }
+  ],
+  "web.collections.page.wallAll": [
+    {
+      "type": 0,
+      "value": "すべてのコレクション"
+    }
+  ],
+  "web.collections.page.wallLibrary": [
+    {
+      "type": 1,
+      "value": "library"
+    },
+    {
+      "type": 0,
+      "value": "のコレクション"
     }
   ],
   "web.collections.page.wallMine": [

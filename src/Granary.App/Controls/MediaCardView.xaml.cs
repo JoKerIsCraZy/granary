@@ -823,13 +823,15 @@ public sealed partial class MediaCardView : UserControl
         ShowEpisodeTitle(card);
         SetText(SubtitleText, details ? card?.Subtitle : null);
         ShowCaptionText(details ? card?.Caption : null, details ? card?.CaptionBadge : null);
+        ShowSharedTag(details ? card?.SharedTag : null);
     }
 
     private void ShowEpisodeTitle(MediaCard? card)
     {
         bool details = _caption == CardCaption.TitleMetadata;
         SetText(EpisodeTitleText, details ? card?.EpisodeTitle : null);
-        bool keepsLine = details && _reservesEpisodeLine && string.IsNullOrEmpty(card?.EpisodeTitle) && card?.Shape == MediaCardShape.Poster;
+        bool keepsLine = details && _reservesEpisodeLine && string.IsNullOrEmpty(card?.EpisodeTitle)
+            && string.IsNullOrEmpty(card?.SharedTag) && card?.Shape == MediaCardShape.Poster;
         EpisodeLineSpacer.Visibility = keepsLine ? Visibility.Visible : Visibility.Collapsed;
     }
 

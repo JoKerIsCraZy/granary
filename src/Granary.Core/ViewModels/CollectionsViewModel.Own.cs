@@ -107,11 +107,8 @@ public sealed partial class CollectionsViewModel : ICardMenuSource
             }
             await _collections.DeleteAsync(server.BaseUri, collection.Id, read.Version);
             _ownCollections.Remove(collection.Id);
-            if (Own.FirstOrDefault(c => c.Id == collection.Id) is { } shown)
-            {
-                Own.Remove(shown);
-            }
-            OwnCount = Own.Count;
+            _own.RemoveAll(c => c.Id == collection.Id);
+            Arrange(anew: false);
             Say(AppText.Get("web.common.toast.collections.deleted"), failed: false);
         }
         catch (Exception ex) when (LibraryErrors.IsExpected(ex))
@@ -127,10 +124,11 @@ public sealed partial class CollectionsViewModel : ICardMenuSource
     private void Replace(PersonalCollection collection, Uri server)
     {
         _ownCollections[collection.Id] = collection;
-        int index = Own.ToList().FindIndex(c => c.Id == collection.Id);
+        int index = _own.FindIndex(c => c.Id == collection.Id);
         if (index >= 0)
         {
-            Own[index] = CollectionCards.Of(collection, server, isOwn: true);
+            _own[index] = CollectionCards.Of(collection, server);
+            Arrange(anew: false);
         }
     }
 

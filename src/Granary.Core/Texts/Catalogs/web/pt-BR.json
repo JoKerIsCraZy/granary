@@ -17828,6 +17828,18 @@
       "value": "Ideal para"
     }
   ],
+  "web.collections.page.emptyAll": [
+    {
+      "type": 0,
+      "value": "Ainda não há coleções."
+    }
+  ],
+  "web.collections.page.emptyMine": [
+    {
+      "type": 0,
+      "value": "Você ainda não criou nenhuma coleção."
+    }
+  ],
   "web.collections.page.filterAll": [
     {
       "type": 0,
@@ -17838,6 +17850,24 @@
     {
       "type": 0,
       "value": "Mostrar"
+    }
+  ],
+  "web.collections.page.filterMine": [
+    {
+      "type": 0,
+      "value": "Minhas"
+    }
+  ],
+  "web.collections.page.filterServer": [
+    {
+      "type": 0,
+      "value": "Servidor"
+    }
+  ],
+  "web.collections.page.filterShared": [
+    {
+      "type": 0,
+      "value": "Compartilhadas"
     }
   ],
   "web.collections.page.loadMore": [
@@ -17882,6 +17912,22 @@
     {
       "type": 0,
       "value": "Coleções"
+    }
+  ],
+  "web.collections.page.wallAll": [
+    {
+      "type": 0,
+      "value": "Todas as coleções"
+    }
+  ],
+  "web.collections.page.wallLibrary": [
+    {
+      "type": 0,
+      "value": "Coleções de "
+    },
+    {
+      "type": 1,
+      "value": "library"
     }
   ],
   "web.collections.page.wallMine": [

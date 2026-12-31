@@ -2303,14 +2303,21 @@ web.collections.manual.undo
 # More of the Collections page's words, as above under web.collections.admin.editCollection.
 web.collections.metaLine.titleCount
 web.collections.newPicker.goodFor
+web.collections.page.emptyAll
+web.collections.page.emptyMine
 web.collections.page.filterAll
 web.collections.page.filterLabel
+web.collections.page.filterMine
+web.collections.page.filterServer
+web.collections.page.filterShared
 web.collections.page.loadMore
 web.collections.page.stopSharing
 web.collections.page.stopSharingTitle
 web.collections.page.subtitle
 web.collections.page.subtitleShared
 web.collections.page.title
+web.collections.page.wallAll
+web.collections.page.wallLibrary
 web.collections.page.wallMine
 web.collections.page.wallServer
 web.collections.page.wallShared

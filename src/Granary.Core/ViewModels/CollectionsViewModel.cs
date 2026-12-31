@@ -1,5 +1,3 @@
-using System.Collections.ObjectModel;
-using System.Windows.Input;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Granary.Core.Abstractions;
@@ -12,19 +10,10 @@ using Microsoft.Extensions.Logging;
 
 namespace Granary.Core.ViewModels;
 
-/// <summary>Another profile's shared collections: "by Mara", read-only.</summary>
-/// <param name="OpenCommand">Takes the collection's <see cref="MediaCard"/>.</param>
-public sealed record SharedCollectionShelf(string OwnerName, IReadOnlyList<MediaCard> Cards, ICommand OpenCommand)
-{
-    public string Heading => AppText.Get("web.collections.posterCard.byOwner", ("owner", OwnerName));
-
-    public string Initial => OwnerName.Length > 0 ? OwnerName[..1].ToUpperInvariant() : "";
-}
-
 /// <summary>
-/// The Collections page, as Silo's web shows it (<c>pages/Collections.tsx</c>): the profile's own collections in its
-/// order, the ones other profiles on the login share with it (by owner, in the login's profile order), and the
-/// server's (<see cref="ServerCollectionsViewModel"/>). A collection opens as a list of its titles
+/// The Collections page, as Silo's web shows it (<c>pages/Collections.tsx</c>): one wall (<see cref="Wall"/>) of the
+/// profile's own collections in its order, the ones other profiles on the login share with it (by owner, in the login's
+/// profile order), and the server's (<see cref="ServerCollectionsViewModel"/>). A collection opens as a list of its titles
 /// (<see cref="AppRoute.Collection"/>). Each list fails on its own: the others still show.
 /// </summary>
 public sealed partial class CollectionsViewModel : ObservableObject
@@ -35,6 +24,11 @@ public sealed partial class CollectionsViewModel : ObservableObject
     private readonly INavigationService _navigation;
     private readonly IConfirmation _confirmation;
     private readonly ILogger<CollectionsViewModel> _logger;
+    // The profile's own collections, in its order, and the ones other profiles share with it.
+    private readonly List<MediaCard> _own = [];
+    private readonly List<MediaCard> _shared = [];
+    // The ids of both: they open as personal collections.
+    private readonly HashSet<string> _personal = new(StringComparer.Ordinal);
     private (string? ServerId, string? ProfileId)? _loadedFor;
     private CancellationTokenSource _run = new();
 
@@ -48,13 +42,9 @@ public sealed partial class CollectionsViewModel : ObservableObject
         _confirmation = confirmation;
         _logger = logger;
         Server = new ServerCollectionsViewModel(pages, navigation, logger);
+        Server.CardsChanged += OnServerCardsChanged;
         Subtitle = AppText.Get("web.collections.page.subtitle");
     }
-
-    /// <summary>The profile's own collections, in its order.</summary>
-    public ObservableCollection<MediaCard> Own { get; } = [];
-
-    public ObservableCollection<SharedCollectionShelf> Shared { get; } = [];
 
     public ServerCollectionsViewModel Server { get; }
 
@@ -68,7 +58,7 @@ public sealed partial class CollectionsViewModel : ObservableObject
 
     /// <summary>Why the profile's own and shared collections are missing while the server's show.</summary>
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(HasOwnError), nameof(IsOwnEmpty))]
+    [NotifyPropertyChangedFor(nameof(HasOwnError))]
     public partial string OwnErrorMessage { get; private set; } = "";
 
     /// <summary>Why the server's collections are missing while the profile's show.</summary>
@@ -79,24 +69,6 @@ public sealed partial class CollectionsViewModel : ObservableObject
     /// <summary>"Yours and the server's.", naming the shared ones too on a login with other profiles.</summary>
     [ObservableProperty]
     public partial string Subtitle { get; private set; } = "";
-
-    [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(OwnCountText), nameof(IsOwnEmpty), nameof(HasOwn))]
-    public partial int OwnCount { get; private set; }
-
-    [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(SharedCountText), nameof(HasShared))]
-    public partial int SharedCount { get; private set; }
-
-    public string OwnCountText => AppText.Number(OwnCount);
-
-    public string SharedCountText => AppText.Number(SharedCount);
-
-    public bool HasOwn => OwnCount > 0;
-
-    public bool IsOwnEmpty => OwnCount == 0 && !HasOwnError;
-
-    public bool HasShared => SharedCount > 0;
 
     public bool HasOwnError => OwnErrorMessage.Length > 0;
 
@@ -109,12 +81,17 @@ public sealed partial class CollectionsViewModel : ObservableObject
     public bool IsReady => State == LibraryLoadState.Ready;
 
     /// <summary>
-    /// Loads the page, unless <paramref name="isReturn"/> (Back from a collection) finds it shown for the same profile.
+    /// Loads the page from All, unless <paramref name="isReturn"/> (Back from a collection) finds it shown for the same profile.
     /// </summary>
     public Task ActivateAsync(bool isReturn)
     {
         bool current = _loadedFor == Key() && State is LibraryLoadState.Ready or LibraryLoadState.Loading;
-        return isReturn && current ? Task.CompletedTask : LoadAsync();
+        if (isReturn && current)
+        {
+            return Task.CompletedTask;
+        }
+        _show = ShowsAll;
+        return LoadAsync();
     }
 
     [RelayCommand]
@@ -125,13 +102,13 @@ public sealed partial class CollectionsViewModel : ObservableObject
         previous.Cancel();
         previous.Dispose();
         var token = _run.Token;
-        Own.Clear();
+        _own.Clear();
+        _shared.Clear();
+        _personal.Clear();
         _ownCollections.Clear();
         Notice = "";
-        Shared.Clear();
-        OwnCount = 0;
-        SharedCount = 0;
         Server.Clear();
+        ClearWall();
         OwnErrorMessage = "";
         ServerErrorMessage = "";
         if (_session is not { State: SessionState.Ready, ActiveServer: { } server })
@@ -142,6 +119,7 @@ public sealed partial class CollectionsViewModel : ObservableObject
         }
         _loadedFor = Key();
         State = LibraryLoadState.Loading;
+        ShowSkeletons();
         var personal = _collections.ListAsync(server.BaseUri, token);
         var serverLists = _collections.ListServerAsync(server.BaseUri, token);
         var profiles = _profiles.ListAsync(server.BaseUri, token);
@@ -155,6 +133,7 @@ public sealed partial class CollectionsViewModel : ObservableObject
         }
         if (personalError is not null && serverError is not null)
         {
+            ClearWall();
             ErrorMessage = LibraryErrors.Describe(personalError);
             State = LibraryLoadState.Error;
             return;
@@ -170,7 +149,7 @@ public sealed partial class CollectionsViewModel : ObservableObject
             OwnErrorMessage = LibraryErrors.Describe(personalError!);
         }
         // A one-profile login has nobody to share with.
-        Subtitle = others.Count > 0 || SharedCount > 0
+        Subtitle = others.Count > 0 || _shared.Count > 0
             ? AppText.Get("web.collections.page.subtitleShared")
             : AppText.Get("web.collections.page.subtitle");
         if (serverList is not null)
@@ -181,6 +160,7 @@ public sealed partial class CollectionsViewModel : ObservableObject
         {
             ServerErrorMessage = LibraryErrors.Describe(serverError!);
         }
+        Arrange(anew: true);
         State = LibraryLoadState.Ready;
 
         async Task<(T? Value, Exception? Error)> TryAsync<T>(Task<T> call, string what) where T : class
@@ -205,16 +185,6 @@ public sealed partial class CollectionsViewModel : ObservableObject
     private void NewCollection(string? kind) =>
         _navigation.NavigateTo(AppRoute.CollectionEditor, new CollectionEditorRouteParameter(null, kind ?? PersonalCollectionTypes.Manual));
 
-    /// <summary>Opens one of the profile's own or shared collections.</summary>
-    [RelayCommand]
-    private void Open(MediaCard? card)
-    {
-        if (card is { IsPlaceholder: false })
-        {
-            _navigation.NavigateTo(AppRoute.Collection, new CollectionRouteParameter(CatalogSources.UserCollection, card.Id, card.Title));
-        }
-    }
-
     // The profile's own collections in listed order; other profiles' by owner, in the login's profile order, owners no
     // longer listed last.
     private void ShowPersonal(PersonalCollectionList list, IReadOnlyList<Profile> profiles, Uri server)
@@ -224,7 +194,7 @@ public sealed partial class CollectionsViewModel : ObservableObject
         foreach (var collection in valid.Where(c => c.CreatorProfileId == self))
         {
             _ownCollections[collection.Id] = collection;
-            Own.Add(CollectionCards.Of(collection, server, isOwn: true));
+            _own.Add(CollectionCards.Of(collection, server));
         }
         int Position(string owner)
         {
@@ -237,10 +207,9 @@ public sealed partial class CollectionsViewModel : ObservableObject
         foreach (var owned in byOwner)
         {
             string name = profiles.FirstOrDefault(p => p.Id == owned.Key)?.Name ?? AppText.Get("web.collections.personalOwnership.anotherProfile");
-            Shared.Add(new SharedCollectionShelf(name, [.. owned.Select(c => CollectionCards.Of(c, server, isOwn: false))], OpenCommand));
+            _shared.AddRange(owned.Select(c => CollectionCards.Of(c, server, name)));
         }
-        OwnCount = Own.Count;
-        SharedCount = Shared.Sum(s => s.Cards.Count);
+        _personal.UnionWith(valid.Select(c => c.Id));
     }
 
     private (string? ServerId, string? ProfileId) Key() => (_session.ActiveServer?.Id, _session.ProfileId);

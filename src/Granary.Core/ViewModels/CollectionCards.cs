@@ -13,11 +13,15 @@ internal static class CollectionCards
         {
             Shape = MediaCardShape.Poster,
             Subtitle = Titles(collection.ItemCount),
+            PlainSubtitle = true,
             ImageUrl = ArtworkUrl.Resolve(server, collection.PosterUrl),
         };
 
-    /// <param name="isOwn">The profile's own collection, which says when other profiles see it too.</param>
-    public static MediaCard Of(PersonalCollection collection, Uri server, bool isOwn)
+    /// <param name="owner">
+    /// The other profile that shares the collection, named under its title ("by Mara"). Null for the profile's own, which says
+    /// instead when other profiles see it too.
+    /// </param>
+    public static MediaCard Of(PersonalCollection collection, Uri server, string? owner = null)
     {
         // The web's CollectionMetaLine: its parts after each other, with a dot between.
         string meta = $"{KindLabel(collection.CollectionType)} · {Titles(collection.ItemCount)}";
@@ -31,10 +35,11 @@ internal static class CollectionCards
         return new MediaCard(collection.Id, LibraryCollectionsViewModel.CardType, collection.Name)
         {
             Shape = MediaCardShape.Poster,
+            EpisodeTitle = owner is null ? null : AppText.Get("web.collections.posterCard.byOwner", ("owner", owner)),
             Subtitle = meta,
+            PlainSubtitle = true,
             ImageUrl = ArtworkUrl.Resolve(server, collection.PosterUrl),
-            // The web's Shared tag, in capitals as cards' badges show them.
-            StatusBadge = isOwn && collection.IsShared ? AppText.Upper(AppText.Get("web.collections.tags.shared")) : null,
+            SharedTag = owner is null && collection.IsShared ? AppText.Get("web.collections.tags.shared") : null,
         };
     }
 

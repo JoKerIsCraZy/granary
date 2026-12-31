@@ -30,6 +30,8 @@ release's section is what its update says it changes (docs/release.md).
 
 ### Changed
 
+- **Collections** is now one wall of posters across the page, as on Silo's web. Pills above it show all collections, yours,
+  the shared ones, the server's or one library's, each with its count.
 - Every page now opens with the same heading, as on Silo's web: the title at one size and height, one line under it and the
   page's buttons at the right. Favorites, Watchlist, History and collections show their count under the title.
   Notifications, issues and settings start at the page's left margin instead of being centred. The Calendar stays as it was.
