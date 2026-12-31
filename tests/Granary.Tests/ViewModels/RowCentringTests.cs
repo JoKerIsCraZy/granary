@@ -108,4 +108,27 @@ public sealed class RowCentringTests
     {
         Assert.True(Centre(Cards - 1, WholeRange - 0.5).IsSettled);
     }
+
+    private static RowCentring Lead(int index, double scrollRange) =>
+        RowCentring.Leading(index, Cards, Width, Spacing, Start, End, Viewport, scrollRange);
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(3)]
+    [InlineData(8)]
+    public void ACardToLeadWith_StartsTheView(int index) =>
+        Assert.Equal(new RowCentring(index * Pitch, IsSettled: true), Lead(index, WholeRange));
+
+    [Fact]
+    public void OneOfTheLastCards_LeadsAsFarAsTheRowGoes() =>
+        Assert.Equal(new RowCentring(WholeRange, IsSettled: true), Lead(11, WholeRange));
+
+    [Fact]
+    public void ARowNotLaidOutThatFar_IsWaitedFor()
+    {
+        // The scroller has taken in a few cards only: it goes as far as it can, and is to try again.
+        Assert.Equal(new RowCentring(2 * Pitch, IsSettled: false), Lead(6, 2 * Pitch));
+        // A card within them needs no more.
+        Assert.Equal(new RowCentring(Pitch, IsSettled: true), Lead(1, 2 * Pitch));
+    }
 }

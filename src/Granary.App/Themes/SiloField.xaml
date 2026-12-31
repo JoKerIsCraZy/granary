@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    A field in the look of Silo's web: the page's ground, a faint outline all around that brightens under the pointer and takes the
+    accent with the focus. Without it a field has WinUI's own box, whose lower edge is a light line.
+-->
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <SolidColorBrush x:Key="TextControlBackground" Color="#FF0E0E10" />
+    <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="#FF0E0E10" />
+    <SolidColorBrush x:Key="TextControlBackgroundFocused" Color="#FF0E0E10" />
+    <SolidColorBrush x:Key="TextControlBorderBrush" Color="#FF28282E" />
+    <SolidColorBrush x:Key="TextControlBorderBrushPointerOver" Color="#FF3A3A42" />
+    <StaticResource x:Key="TextControlBorderBrushFocused" ResourceKey="SiloPrimaryBrush" />
+    <SolidColorBrush x:Key="TextControlForeground" Color="#FFE8E8EC" />
+    <SolidColorBrush x:Key="TextControlForegroundPointerOver" Color="#FFE8E8EC" />
+    <SolidColorBrush x:Key="TextControlForegroundFocused" Color="#FFE8E8EC" />
+</ResourceDictionary>

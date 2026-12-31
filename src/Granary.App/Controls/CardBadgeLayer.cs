@@ -54,20 +54,6 @@ public sealed class CardBadgeLayer : Panel
     /// <summary>The space the badges at the foot take, from the artwork's foot to their top, in the card's pixels; 0 without any.</summary>
     internal double FootHeight { get; private set; }
 
-    /// <summary>The top left badges give way to another mark there.</summary>
-    internal bool HidesTopLeft
-    {
-        get;
-        set
-        {
-            if (field != value)
-            {
-                field = value;
-                Refresh();
-            }
-        }
-    }
-
     internal event EventHandler? FootHeightChanged;
 
     /// <summary>An image of a badge could not be shown: its reference.</summary>
@@ -136,10 +122,6 @@ public sealed class CardBadgeLayer : Panel
         {
             if (badge.Position == OverlayPosition.TopLeft)
             {
-                if (HidesTopLeft)
-                {
-                    continue;
-                }
                 if (isFitted)
                 {
                     foreach (var (part, form) in CardBadgeViews.Fitted(badge, _preset, _frame.TextScale, topRoom))

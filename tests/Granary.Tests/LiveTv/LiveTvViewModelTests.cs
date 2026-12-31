@@ -349,6 +349,39 @@ public sealed class LiveTvViewModelTests : IDisposable
     }
 
     [Fact]
+    public async Task AChangeWhileThePageFirstReads_IsNotCoveredByTheAnswersFromBeforeIt()
+    {
+        _harness.Fill(3);
+        var first = new TaskCompletionSource();
+        _harness.Gate = first;
+        // What is asked before the change is answered after it, as it was.
+        _harness.Library.Silo.OnUrl(HttpMethod.Get, LiveTvHarness.ChannelsPath, (_, _) => AnswerAsync(3 + (_harness.Revision == "next" ? 1 : 0)));
+        _harness.Library.Silo.OnUrl(HttpMethod.Get, LiveTvHarness.Collections, async (_, _) =>
+        {
+            string list = _harness.CollectionList.Replace(TvPayloads.Revision, _harness.Revision);
+            await first.Task;
+            return await ScriptedSilo.Json(HttpStatusCode.OK, list)();
+        });
+        var page = _harness.Create();
+        var opening = page.ActivateAsync();
+
+        _harness.Revision = "next";
+        _harness.Changes.Report(new("next", IsSchedule: false));
+        first.SetResult();
+        await opening;
+        await LiveTvHarness.SettleAsync(page);
+
+        Assert.Equal(4, page.ChannelCount);
+
+        async Task<HttpResponseMessage> AnswerAsync(int count)
+        {
+            string revision = _harness.Revision;
+            await first.Task;
+            return await ScriptedSilo.Json(HttpStatusCode.OK, TvPayloads.Count(count, revision))();
+        }
+    }
+
+    [Fact]
     public async Task AServerThatNamesTwoLineupsAtOnce_IsNotAskedInATightLoop()
     {
         _harness.Fill(3);
@@ -450,6 +483,32 @@ public sealed class LiveTvViewModelTests : IDisposable
         await LiveTvHarness.SettleAsync(page);
 
         Assert.True(page is { ShowsAll: true, State: LibraryLoadState.Ready });
+    }
+
+    [Fact]
+    public async Task AStarOneProfileIsStillSaving_DoesNotKeepAnotherFromTurningItsOwn()
+    {
+        _harness.Fill(3);
+        var answers = new Queue<TaskCompletionSource<HttpResponseMessage>>([new(), new()]);
+        var (first, second) = (answers.First(), answers.Last());
+        _harness.Library.Silo.On(HttpMethod.Put, "api/v2/tv/favorites/c1", () => answers.Dequeue().Task);
+        var page = await _harness.OpenAsync();
+        var saving = page.List!.Cards[0].ToggleFavoriteCommand.ExecuteAsync(null);
+        page.Deactivate();
+
+        _harness.Library.Session.ProfileId = "8";
+        await page.ActivateAsync();
+        await LiveTvHarness.SettleAsync(page);
+        var other = page.List!.Cards[0].ToggleFavoriteCommand.ExecuteAsync(null);
+        first.SetResult(await ScriptedSilo.NoContent()());
+        await saving;
+
+        // The first one's answer ends its own saving only.
+        Assert.Empty(answers);
+        Assert.True(((IOnNowHost)page).IsSavingFavorite("c1") && page.List.Cards[0].IsFavorite);
+        second.SetResult(await ScriptedSilo.NoContent()());
+        await other;
+        Assert.False(((IOnNowHost)page).IsSavingFavorite("c1"));
     }
 
     [Fact]
