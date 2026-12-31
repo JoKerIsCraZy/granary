@@ -249,7 +249,7 @@ public sealed partial class AdminInsightsView : UserControl
         foreach (var button in Presets.Children.OfType<Button>())
         {
             bool selected = button.Tag as string == _range;
-            button.Background = Brush(selected ? "SurfaceRaised" : "HitArea");
+            button.Background = Brush(selected ? "PrimaryTint15" : "HitArea");
             button.Foreground = Brush(selected ? "Foreground" : "Muted");
             AutomationProperties.SetItemStatus(button, selected ? button.Content.ToString() : "");
         }

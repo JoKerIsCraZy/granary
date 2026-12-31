@@ -2323,7 +2323,8 @@ commands on Activity, decide requests, handle issues and manage accounts, invita
   an on-demand FFmpeg log excerpt. The subtitle queue can page in either direction and cancel an active job.
   If a page fails, the current list and recent history stay visible. The same button retries that page.
   - The shared toolbar starts at 30 days and offers seven or 90 days, one year, all time and two inclusive dates.
-    Library, account and timezone picks appear where the web offers them. The page keeps the filters between tabs.
+    The chosen range is on the accent at 15 %. Library, account and timezone picks appear where the web offers them, at the
+    toolbar's right end. The page keeps the filters between tabs.
   - Playback shows starts, watch time, completions and peak streams above the volume chart, weekday and hour heatmap,
     daily peaks, viewing patterns, active viewers and end reasons. Cards wrap, wide tables scroll horizontally, and
     hovering or focusing a chart bucket shows its counts. The web's chart choices use native selectors. A bar row
