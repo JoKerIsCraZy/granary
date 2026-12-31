@@ -31,7 +31,6 @@ public sealed class ItemDetailViewModelTests
         Assert.Equal("One plan. No second chances.", detail.Tagline);
         Assert.Equal("2026 · 1h 49m · R · Action, Thriller", detail.MetaLine);
         Assert.Equal("A former soldier takes one last job.", detail.Overview);
-        Assert.Empty(detail.Breadcrumbs);
         // What the hero leaves out is in the Info dialog: the ratings, the crew by job, the played file's audio badge.
         var info = detail.InfoSections.ToDictionary(s => s.Title, s => s.Rows.ToDictionary(r => r.Label, r => r.Value));
         Assert.Equal("IMDb 5.4 · TMDB 7.1", info["Details"]["Ratings"]);
@@ -238,24 +237,12 @@ public sealed class ItemDetailViewModelTests
     }
 
     [Fact]
-    public async Task Series_ListsSeasonsWithTheSpecialsLast()
+    public async Task Series_ListsItsSeasons_InTheServersOrder()
     {
         var detail = await _fixture.Series().LoadAsync(SeriesId);
 
-        Assert.True(detail.HasSeasons);
-        Assert.False(detail.ShowsEpisodesSection);
-        Assert.Equal(["Staffel 1", "Staffel 2", "Staffel 3", "Specials"], detail.Seasons.Select(s => s.Title));
-        Assert.Equal("4 total", detail.SeasonsTotalText);
-        var third = detail.Seasons[2];
-        Assert.Equal("4 of 8 episodes", third.Caption);
-        Assert.Equal(0.5, third.Progress);
-        Assert.False(third.IsWatched);
-        Assert.True(detail.Seasons[0].IsWatched);
-        Assert.Equal("10 episodes", detail.Seasons[0].Caption);
-        // The corner of a started season counts what is left; a watched one has the check, one not begun nothing.
-        Assert.Equal([null, null, 4, null], detail.Seasons.Select(s => s.EpisodesLeft));
-        // Unless the profile asks for the episodes of a season not begun.
-        Assert.Equal([null, null, null, 2], detail.Seasons.Select(s => s.UnstartedEpisodes));
+        Assert.Equal([0, 2, 1, 3], detail.SeasonList?.Select(s => s.SeasonNumber));
+        Assert.False(detail.SeasonsFailed);
     }
 
     [Fact]
@@ -291,7 +278,7 @@ public sealed class ItemDetailViewModelTests
 
         var detail = await _fixture.LoadAsync(SeriesId);
 
-        Assert.Equal(4, detail.Seasons.Count);
+        Assert.Equal(4, detail.SeasonList?.Count);
         Assert.Single(detail.Similar);
     }
 
@@ -303,7 +290,8 @@ public sealed class ItemDetailViewModelTests
         var detail = await _fixture.LoadAsync(SeriesId);
 
         Assert.True(detail.IsReady);
-        Assert.False(detail.HasSeasons);
+        Assert.Null(detail.SeasonList);
+        Assert.True(detail.SeasonsFailed);
         Assert.True(detail.HasSimilar);
         Assert.True(detail.HasPeople);
         // The counts fall back to the detail's own.
@@ -323,108 +311,26 @@ public sealed class ItemDetailViewModelTests
 
         Assert.True(detail.IsReady);
         Assert.False(detail.HasSimilar);
-        Assert.Equal(4, detail.Seasons.Count);
+        Assert.Equal(4, detail.SeasonList?.Count);
     }
 
     [Fact]
-    public async Task Series_PrefetchesTheStillsOfEverySeason_TheSeasonToPlayFirst()
-    {
-        await _fixture.Series().LoadAsync(SeriesId);
-
-        // Season 3 holds the episode to resume; seasons 1, 2 and the specials follow.
-        Assert.Equal(
-            [Art("/api/v2/artwork/episodes/1/w400.webp?exp=1&sig=e1"), Art("/api/v2/artwork/episodes/11/w400.webp?exp=1&sig=s11")],
-            _fixture.Artwork.Urls);
-        Assert.Single(_fixture.Silo.SentTo(HttpMethod.Get, SeasonItemEpisodesPath("season-96677-0")));
-        Assert.Single(_fixture.Silo.SentTo(HttpMethod.Get, SeasonItemEpisodesPath("season-96677-2")));
-    }
-
-    [Fact]
-    public async Task Series_AFailedEpisodeList_SkipsOnlyThatSeasonsStills()
-    {
-        var detail = await _fixture.Series().Get(SeasonItemEpisodesPath(Season3Id), Busy()).LoadAsync(SeriesId);
-
-        Assert.Equal([Art("/api/v2/artwork/episodes/11/w400.webp?exp=1&sig=s11")], _fixture.Artwork.Urls);
-        Assert.Equal(ItemDetailState.Ready, detail.State);
-        Assert.Equal(4, detail.Seasons.Count);
-    }
-
-    [Fact]
-    public async Task Series_LeavingThePage_LetsThePrefetchFinish()
-    {
-        // Opening a season leaves the series page; the stills of the other seasons should keep coming.
-        var (held, gate) = Held();
-        _fixture.Series().Get(SeasonItemEpisodesPath("season-96677-1"), held);
-        var detail = _fixture.Create();
-
-        var load = detail.LoadCommand.ExecuteAsync(SeriesId);
-        await AuthPipeline.Eventually(() => _fixture.Silo.SentTo(HttpMethod.Get, SeasonItemEpisodesPath("season-96677-1")).Count == 1);
-        detail.LoadCommand.Cancel();
-        gate.SetResult(await Ok(SeasonOneEpisodes)());
-        await load;
-
-        Assert.Contains(Art("/api/v2/artwork/episodes/11/w400.webp?exp=1&sig=s11"), _fixture.Artwork.Urls);
-        Assert.Single(_fixture.Silo.SentTo(HttpMethod.Get, SeasonItemEpisodesPath("season-96677-0")));
-    }
-
-    [Fact]
-    public async Task SingleSeasonSeries_PrefetchesNothing_ItsEpisodesAreOnThePage()
-    {
-        _fixture.Series(SingleSeason).Get(SeasonItemEpisodesPath("season-96677-1"), Ok(SeasonEpisodes));
-
-        await _fixture.LoadAsync(SeriesId);
-
-        Assert.Empty(_fixture.Artwork.Urls);
-        Assert.Single(_fixture.Silo.SentTo(HttpMethod.Get, SeasonItemEpisodesPath("season-96677-1")));
-    }
-
-    [Fact]
-    public async Task SingleSeasonSeries_ListsItsEpisodesInsteadOfOneSeasonCard()
-    {
-        _fixture.Series(SingleSeason).Get(SeasonItemEpisodesPath("season-96677-1"), Ok(SeasonEpisodes));
-
-        var detail = await _fixture.LoadAsync(SeriesId);
-
-        Assert.False(detail.HasSeasons);
-        Assert.True(detail.ShowsEpisodesSection);
-        Assert.Equal(["S03E01 · Chapter 1", "S03E02 · Chapter 2"], detail.Episodes.Select(e => e.Card.Title));
-        Assert.Equal("2 total", detail.EpisodesTotalText);
-        Assert.Equal("2021–2026 · TV-MA · 1 Season · Crime, Drama, Mystery", detail.MetaLine);
-        var details = detail.InfoSections[0].Rows.ToDictionary(r => r.Label, r => r.Value);
-        Assert.Equal(("1 Season", "2 Episodes"), (details["Seasons"], details["Episodes"]));
-    }
-
-    [Fact]
-    public async Task SingleSeasonSeries_FailedEpisodes_FallBackToTheSeasonCard()
-    {
-        _fixture.Series(SingleSeason).Get(SeasonItemEpisodesPath("season-96677-1"), Busy());
-
-        var detail = await _fixture.LoadAsync(SeriesId);
-
-        Assert.Equal(["Season 1"], detail.Seasons.Select(s => s.Title));
-        Assert.False(detail.ShowsEpisodesSection);
-    }
-
-    [Fact]
-    public async Task Season_ShowsTheSeriesTitleBreadcrumbAndEpisodeGrid()
+    public async Task Season_ShowsItsEpisodes_AndItsOwnDetails()
     {
         var detail = await _fixture.Season().LoadAsync(Season3Id);
 
-        Assert.Equal("Lupin", detail.DisplayTitle);
-        Assert.Equal("Staffel 3", detail.Subtitle);
-        Assert.True(detail.ShowsTitleText);
-        Assert.Equal([new DetailCrumb("Lupin", SeriesId, true), new DetailCrumb("Season 3", null, false)], detail.Breadcrumbs);
+        Assert.Equal("Season 3", detail.SeasonLabel);
         Assert.Equal("2026 · 8 Episodes", detail.MetaLine);
         var details = detail.InfoSections[0].Rows.ToDictionary(r => r.Label, r => r.Value);
         Assert.Equal(("Season 3", "8 Episodes"), (details["Season"], details["Episodes"]));
         Assert.Equal("Assane faces his most personal heist yet.", detail.Overview);
+        Assert.Equal(Art("/api/v2/artwork/seasons/3/w342.webp?exp=1&sig=s3"), detail.SeasonPoster?.ImageUrl);
         Assert.Equal("Mark Season Watched", detail.WatchedLabel);
         Assert.False(detail.CanFavorite);
         Assert.Equal("Cast", detail.PeopleTitle);
         Assert.Equal(["Omar Sy"], detail.People.Select(p => p.Name));
         Assert.DoesNotContain(detail.Credits, c => c is DetailCreditSeparator);
 
-        Assert.Equal("8 total", detail.EpisodesTotalText);
         var first = detail.Episodes[0];
         Assert.Equal("S03E01 · Chapter 1", first.Card.Title);
         Assert.Equal("Oct 23, 2026 · 52m", first.Card.Subtitle);
@@ -447,16 +353,18 @@ public sealed class ItemDetailViewModelTests
     }
 
     [Fact]
-    public async Task Season_FailedEpisodes_HideOnlyTheGrid()
+    public async Task Season_FailedEpisodes_SaysSo()
     {
         _fixture.Season().Get(SeasonItemEpisodesPath(Season3Id), Busy());
 
         var detail = await _fixture.LoadAsync(Season3Id);
 
         Assert.True(detail.IsReady);
-        Assert.False(detail.ShowsEpisodesSection);
+        Assert.True(detail.EpisodesFailed);
+        Assert.False(detail.ShowsNoEpisodes);
         Assert.Equal("2026 · 8 Episodes", detail.MetaLine);
-        Assert.Equal(EpisodeId, detail.PlayTargetId);
+        // Which episode is its first is not known.
+        Assert.Null(detail.PlayTargetId);
     }
 
     [Fact]
@@ -467,7 +375,6 @@ public sealed class ItemDetailViewModelTests
         var detail = await _fixture.LoadAsync(Season3Id);
 
         Assert.True(detail.ShowsNoEpisodes);
-        Assert.True(detail.ShowsEpisodesSection);
         Assert.False(detail.HasEpisodes);
     }
 
@@ -488,7 +395,6 @@ public sealed class ItemDetailViewModelTests
         Assert.Equal(["Details", "Cast", "Crew", "Version 1", "Version 2"], detail.InfoSections.Select(s => s.Title));
         var second = detail.InfoSections[4].Rows.ToDictionary(r => r.Label, r => r.Value);
         Assert.Equal(("Director's Cut", "1080P", "H264", "EAC3"), (second["Edition"], second["Resolution"], second["Video"], second["Audio"]));
-        Assert.Equal(["Ludovic Bernard", "George Kay", "Omar Sy", "Guest Star"], detail.People.Select(p => p.Name));
         Assert.Equal("Play Episode", detail.PlayLabel);
         Assert.Equal(EpisodeId, detail.PlayTargetId);
         Assert.Equal("Mark Unwatched", detail.WatchedLabel);
@@ -496,66 +402,23 @@ public sealed class ItemDetailViewModelTests
     }
 
     [Fact]
-    public async Task Episode_LinksItsSeasonAndListsTheWholeSeason()
+    public async Task Episode_ListsItsCrewByJob_AndItsCastAlone()
     {
         var detail = await _fixture.Episode().LoadAsync(EpisodeId);
 
-        Assert.Equal(
-            [new DetailCrumb("Lupin", SeriesId, true), new DetailCrumb("Staffel 3", Season3Id, false), new DetailCrumb("Episode 1", null, false)],
-            detail.Breadcrumbs);
-        Assert.Equal(["S03E01 · Chapter 1", "S03E02 · Chapter 2"], detail.MoreEpisodes.Select(c => c.Title));
-        Assert.True(detail.HasMoreEpisodes);
-    }
+        Assert.Equal(["Omar Sy", "Guest Star"], detail.People.Select(p => p.Name));
+        Assert.Equal("Cast", detail.PeopleTitle);
+        Assert.True(detail.HasCrewJobs);
+        Assert.Equal(["Directors", "Writers"], detail.CrewJobs.Select(job => job.Label));
+        var director = Assert.Single(detail.CrewJobs[0].People);
+        Assert.Equal(("Ludovic Bernard", false), (director.Name, director.CanOpen));
+        var writer = Assert.Single(detail.CrewJobs[1].People);
+        Assert.Equal(("George Kay", "50", true), (writer.Name, writer.PersonId, writer.CanOpen));
 
-    [Fact]
-    public async Task EpisodePage_MoreEpisodes_KeepsTheSeasonsOrder_AndMarksOnlyThisEpisode()
-    {
-        _fixture.Episode().Get(SeriesEpisodesPath(SeriesId, 3), Ok(ThreeEpisodes));
-
-        var detail = await _fixture.LoadAsync(EpisodeId);
-
-        Assert.Equal(["S03E01 · Chapter 1", "S03E02 · Chapter 2", "S03E03 · Chapter 3"], detail.MoreEpisodes.Select(c => c.Title));
-        Assert.Equal([true, false, false], detail.MoreEpisodes.Select(c => c.IsCurrent));
-        Assert.Equal("S03E01 · Chapter 1, Now Viewing", detail.MoreEpisodes[0].AccessibleName);
-        Assert.Equal("S03E02 · Chapter 2", detail.MoreEpisodes[1].AccessibleName);
-    }
-
-    [Fact]
-    public async Task EpisodePage_SeasonOfOneEpisode_HidesMoreEpisodes()
-    {
-        _fixture.Episode().Get(SeriesEpisodesPath(SeriesId, 3), Ok(OnlyEpisode));
-
-        var detail = await _fixture.LoadAsync(EpisodeId);
-
-        Assert.False(detail.HasMoreEpisodes);
-        Assert.Empty(detail.MoreEpisodes);
-    }
-
-    [Fact]
-    public async Task SeriesSeasonAndMoviePages_MarkNoCard()
-    {
-        var series = await _fixture.Series().LoadAsync(SeriesId);
-        var season = await _fixture.Season().LoadAsync(Season3Id);
-        var movie = await _fixture.Movie().LoadAsync(MovieId);
-
-        var cards = series.Seasons.Concat(series.Similar).Concat(season.Episodes.Select(e => e.Card)).Concat(movie.Similar).ToList();
-        Assert.NotEmpty(series.Seasons);
-        Assert.NotEmpty(season.Episodes);
-        Assert.NotEmpty(movie.Similar);
-        Assert.DoesNotContain(cards, card => card.IsCurrent);
-        Assert.False(series.HasMoreEpisodes || season.HasMoreEpisodes || movie.HasMoreEpisodes);
-    }
-
-    [Fact]
-    public async Task Episode_FailedSeasonList_KeepsAnUnlinkedSeasonCrumb()
-    {
-        _fixture.Episode().Get(SeasonsPath(SeriesId), Busy()).Get(SeriesEpisodesPath(SeriesId, 3), Busy());
-
-        var detail = await _fixture.LoadAsync(EpisodeId);
-
-        Assert.True(detail.IsReady);
-        Assert.Equal(new DetailCrumb("Season 3", null, false), detail.Breadcrumbs[1]);
-        Assert.False(detail.HasMoreEpisodes);
+        detail.OpenCrewNameCommand.Execute(director);
+        Assert.Empty(_fixture.Navigation.Navigations);
+        detail.OpenCrewNameCommand.Execute(writer);
+        Assert.Equal((AppRoute.Person, (object)"50"), Assert.Single(_fixture.Navigation.Navigations));
     }
 
     [Fact]
@@ -634,28 +497,6 @@ public sealed class ItemDetailViewModelTests
     }
 
     [Fact]
-    public async Task SeasonCard_OpensTheSeason()
-    {
-        var detail = await _fixture.Series().LoadAsync(SeriesId);
-
-        detail.OpenCardCommand.Execute(detail.Seasons[2]);
-
-        Assert.Equal((AppRoute.Item, (object?)Season3Id), _fixture.Navigation.Navigations[^1]);
-    }
-
-    [Fact]
-    public async Task EpisodeCard_AndSeriesCrumb_OpenTheirItems()
-    {
-        var detail = await _fixture.Season().LoadAsync(Season3Id);
-
-        detail.OpenEpisodeCommand.Execute(detail.Episodes[1]);
-        detail.OpenCrumbCommand.Execute(detail.Breadcrumbs[0]);
-        detail.OpenCrumbCommand.Execute(detail.Breadcrumbs[1]);
-
-        Assert.Equal(new (AppRoute, object?)[] { (AppRoute.Item, Episode2Id), (AppRoute.Item, SeriesId) }, _fixture.Navigation.Navigations);
-    }
-
-    [Fact]
     public async Task SimilarCard_OpensThatTitle()
     {
         var detail = await _fixture.Movie().LoadAsync(MovieId);
@@ -663,30 +504,6 @@ public sealed class ItemDetailViewModelTests
         detail.OpenCardCommand.Execute(detail.Similar[0]);
 
         Assert.Equal((AppRoute.Item, (object?)"movie-tmdb-1002"), Assert.Single(_fixture.Navigation.Navigations));
-    }
-
-    [Fact]
-    public async Task EpisodePage_OpensTheSeasonAndOtherEpisodesButNotItself()
-    {
-        var detail = await _fixture.Episode().LoadAsync(EpisodeId);
-
-        detail.OpenCardCommand.Execute(detail.MoreEpisodes[1]);
-        detail.OpenCrumbCommand.Execute(new DetailCrumb("Episode 1", EpisodeId, false));
-        detail.OpenCrumbCommand.Execute(detail.Breadcrumbs[1]);
-
-        Assert.Equal(new (AppRoute, object?)[] { (AppRoute.Item, Episode2Id), (AppRoute.Item, Season3Id) }, _fixture.Navigation.Navigations);
-    }
-
-    [Fact]
-    public async Task EpisodePage_TheCurrentCard_OpensNothing()
-    {
-        var detail = await _fixture.Episode().LoadAsync(EpisodeId);
-        var current = Assert.Single(detail.MoreEpisodes, card => card.IsCurrent);
-
-        // The page stays, as the web's link to the page it is on.
-        detail.OpenCardCommand.Execute(current);
-
-        Assert.Empty(_fixture.Navigation.Navigations);
     }
 
     [Fact]

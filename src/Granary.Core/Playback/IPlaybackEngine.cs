@@ -18,6 +18,12 @@ public sealed record MediaSource(
     /// <summary>The server applied a limit after buffering on this connection.</summary>
     public bool IsBandwidthLimited { get; init; }
 
+    /// <summary>
+    /// A live playlist: how many segments before its end to start, or 0 to start where the playlist itself says. Null for
+    /// everything else.
+    /// </summary>
+    public int? LiveSegmentsFromEnd { get; init; }
+
     public static MediaSource Local(string path, TimeSpan? start = null) => new(new Uri(Path.GetFullPath(path)), [], start);
 }
 
@@ -90,6 +96,12 @@ public sealed record PlaybackSnapshot(
     /// it raises a snapshot of its own, also while the title is paused.
     /// </summary>
     public SubtitleDynamicRange SubtitleRange { get; init; }
+
+    /// <summary>
+    /// The picture's width over its height as it is shown; 0 while there is none, and until the first one is out.
+    /// A change of it raises a snapshot of its own.
+    /// </summary>
+    public double PictureAspect { get; init; }
 
     /// <summary>
     /// The order the engine made its snapshots in: each one it raises is numbered above every one before it (the

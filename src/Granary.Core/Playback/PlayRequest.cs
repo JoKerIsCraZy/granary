@@ -18,6 +18,11 @@ namespace Granary.Core.Playback;
 /// </param>
 public sealed record PrePlayChoice(string FileId, bool IsVersionPicked, int? AudioTrack = null, int? SubtitleTrack = null);
 
+/// <summary>A scheduled channel's program, which plays where the channel is.</summary>
+/// <param name="FileId">The file the channel plays.</param>
+/// <param name="LivePosition">Where in it the channel is, asked as the start goes out: the clock runs on while a title loads.</param>
+public sealed record ChannelProgram(string FileId, Func<double> LivePosition);
+
 /// <summary>What the player plays: the navigation parameter of the player route.</summary>
 public sealed record PlayRequest
 {
@@ -42,6 +47,15 @@ public sealed record PlayRequest
 
     /// <summary>A local path or URL played without the server (developer shortcut <c>--play</c>).</summary>
     public string? DirectSource { get; private init; }
+
+    /// <summary>The player is a TV set: it watches <see cref="ChannelId"/> and whatever channel the viewer goes to from there.</summary>
+    public bool IsChannel { get; private init; }
+
+    /// <summary>The Live TV channel to watch; null with <see cref="IsChannel"/> for the one watched last on this PC.</summary>
+    public string? ChannelId { get; private init; }
+
+    /// <summary>The title is what a scheduled channel shows: it starts where the channel is and leaves no trace in the profile's history.</summary>
+    public ChannelProgram? Program { get; private init; }
 
     /// <summary>The Watch Party plays this title: the room decides play, pause and position.</summary>
     public bool IsWatchParty { get; private init; }
@@ -153,6 +167,18 @@ public sealed record PlayRequest
     /// </summary>
     public PlayRequest BoundAs(PlayRequest? before) =>
         before is { OnlyForServer: { } server, OnlyForProfile: { } profile } ? OnlyFor(server, profile) : this;
+
+    /// <summary>Watches a Live TV channel; null for the one watched last on this PC, or else the first.</summary>
+    public static PlayRequest Channel(string? channelId) =>
+        new() { IsChannel = true, ChannelId = string.IsNullOrWhiteSpace(channelId) ? null : channelId };
+
+    /// <summary>Title <paramref name="contentId"/> as a scheduled channel shows it.</summary>
+    internal static PlayRequest OnChannel(string contentId, ChannelProgram program)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(contentId);
+        ArgumentNullException.ThrowIfNull(program);
+        return new PlayRequest { ContentId = contentId, Program = program };
+    }
 
     public static PlayRequest Direct(string pathOrUrl)
     {

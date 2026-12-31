@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    One channel of On Now as a card, as the web's OnNowCard.tsx: the program's picture with the time left, the star and how far
+    it is; under it the channel, the title, its second line, and what follows. The card watches its channel, which a quiet play
+    mark on the picture says. Every card of a grid is as high as the others, so a card keeps the room of a second title line and
+    of the lines it has not got.
+-->
+<UserControl
+    x:Class="Granary.App.Controls.LiveTv.OnNowCard"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:tv="using:Granary.App.Controls.LiveTv"
+    xmlns:t="using:Granary.Core.Texts"
+    IsTabStop="False"
+    ContextRequested="OnContextRequested">
+
+    <StackPanel>
+        <Grid CornerRadius="12" PointerEntered="OnPicturePointerEntered" PointerExited="OnPicturePointerExited" PointerCanceled="OnPicturePointerExited"
+              PointerCaptureLost="OnPicturePointerExited" ToolTipService.ToolTip="{x:Bind Hint(Card.IsWaiting, Card.WatchHint), Mode=OneWay}">
+            <tv:TvProgramArtwork Artwork="{x:Bind Card.Artwork, Mode=OneWay}" Opacity="{x:Bind PictureOpacity(Card.Channel.IsUnplayable), Mode=OneWay}" />
+
+            <!-- Nothing is on: a plain striped field, as the web's. -->
+            <Grid Background="{StaticResource SiloSurfaceRaisedBrush}" Visibility="{x:Bind Card.Text.IsOffAir, Mode=OneWay}">
+                <Border>
+                    <Border.Background>
+                        <LinearGradientBrush MappingMode="Absolute" SpreadMethod="Repeat" StartPoint="0,0" EndPoint="7.07,7.07">
+                            <GradientStop Color="#0028282E" Offset="0" />
+                            <GradientStop Color="#0028282E" Offset="0.9" />
+                            <GradientStop Color="#FF28282E" Offset="0.9" />
+                            <GradientStop Color="#FF28282E" Offset="1" />
+                        </LinearGradientBrush>
+                    </Border.Background>
+                </Border>
+                <FontIcon Glyph="&#xE733;" FontSize="28" Foreground="{StaticResource SiloMutedBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"
+                          AutomationProperties.AccessibilityView="Raw" />
+            </Grid>
+
+            <Grid VerticalAlignment="Top" Padding="10" ColumnSpacing="8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Border Background="#B3000000" Padding="10,4" CornerRadius="10" HorizontalAlignment="Left" VerticalAlignment="Top"
+                        Visibility="{x:Bind HasChip(Card.Channel.IsUnplayable, Card.Text), Mode=OneWay}">
+                    <TextBlock Text="{x:Bind Chip(Card.Channel.IsUnplayable, Card.Text), Mode=OneWay}" FontSize="12" LineHeight="12" LineStackingStrategy="BlockLineHeight"
+                               FontFamily="{StaticResource SiloFontBold}" FontWeight="Bold" Foreground="White" TextTrimming="CharacterEllipsis" />
+                </Border>
+                <!-- The arrow keys go from card to card; the card's menu has the star for them. -->
+                <Button Grid.Column="1" Style="{StaticResource SiloTvButtonStyle}" Width="32" Height="32" Background="#B3000000" BorderBrush="#80000000"
+                        IsTabStop="False" Command="{x:Bind Card.ToggleFavoriteCommand, Mode=OneWay}"
+                        AutomationProperties.Name="{x:Bind Card.FavoriteLabel, Mode=OneWay}" ToolTipService.ToolTip="{x:Bind Card.FavoriteLabel, Mode=OneWay}">
+                    <FontIcon Glyph="{x:Bind Star(Card.IsFavorite), Mode=OneWay}" FontSize="16" Foreground="{x:Bind StarBrush(Card.IsFavorite), Mode=OneWay}" />
+                </Button>
+            </Grid>
+
+            <Border x:Name="PlayDisc" Width="36" Height="36" CornerRadius="18" Margin="0,0,10,14" HorizontalAlignment="Right" VerticalAlignment="Bottom" CenterPoint="18,18,0"
+                    IsHitTestVisible="False" Visibility="{x:Bind Card.ShowsPlay, Mode=OneWay}">
+                <Border.ScaleTransition>
+                    <Vector3Transition Duration="0:0:0.15" />
+                </Border.ScaleTransition>
+                <Border.BackgroundTransition>
+                    <BrushTransition Duration="0:0:0.15" />
+                </Border.BackgroundTransition>
+                <FontIcon x:Name="PlayMark" Glyph="&#xF5B0;" FontSize="15" Margin="2,0,0,0" AutomationProperties.AccessibilityView="Raw" />
+            </Border>
+
+            <tv:TvProgressBar VerticalAlignment="Bottom" Background="#8C000000" Position="{x:Bind Card.Position, Mode=OneWay}" Fill="{x:Bind Accent(Card.Channel), Mode=OneWay}"
+                              Visibility="{x:Bind Card.Text.ShowsProgress, Mode=OneWay}" />
+        </Grid>
+
+        <Grid Margin="2,10,2,0" ColumnSpacing="8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <tv:TvChannelBadge Size="24" Channel="{x:Bind Card.Channel, Mode=OneWay}" VerticalAlignment="Center" />
+            <Grid Grid.Column="1" ColumnSpacing="6" MinHeight="32">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="{x:Bind Card.Channel.Number, Mode=OneWay}" Visibility="{x:Bind Card.Channel.HasNumber, Mode=OneWay}" FontSize="13" FlowDirection="LeftToRight"
+                           FontFamily="{StaticResource SiloFontBold}" FontWeight="Bold" Foreground="{StaticResource SiloForegroundBrush}" VerticalAlignment="Center" />
+                <TextBlock Grid.Column="1" Text="{x:Bind Card.Channel.Name, Mode=OneWay}" FontSize="13" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"
+                           FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" Foreground="{StaticResource SiloForegroundBrush}" />
+            </Grid>
+            <Button x:Name="DetailsButton" Grid.Column="2" Style="{StaticResource SiloTvButtonStyle}" MinHeight="32" Padding="10,0" FontSize="12"
+                    Background="#FF232328" IsTabStop="False" VerticalAlignment="Center" Command="{x:Bind Card.ShowDetailsCommand, Mode=OneWay}"
+                    Visibility="{x:Bind Card.Text.HasProgram, Mode=OneWay}" AutomationProperties.Name="{x:Bind Card.DetailsLabel, Mode=OneWay}">
+                <Grid ColumnSpacing="6">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <FontIcon Glyph="&#xE946;" FontSize="14" />
+                    <TextBlock x:Name="DetailsWord" Grid.Column="1" Text="{x:Bind t:AppText.Get('web.tv.onNow.details')}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                </Grid>
+            </Button>
+        </Grid>
+
+        <Grid Margin="2,4,2,0">
+            <!-- The room of two lines, for a title of one. -->
+            <TextBlock Text="&#xA0;&#x0A;&#xA0;" FontSize="16" LineHeight="22" LineStackingStrategy="BlockLineHeight" Opacity="0" IsHitTestVisible="False" AutomationProperties.AccessibilityView="Raw" />
+            <RichTextBlock x:Name="Heading" IsTextSelectionEnabled="False" IsTabStop="False" TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis"
+                           LineHeight="22" LineStackingStrategy="BlockLineHeight" FontSize="{x:Bind HeadingSize(Card.Text.IsUnlisted), Mode=OneWay}"
+                           FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" IsHitTestVisible="False"
+                           Foreground="{x:Bind HeadingBrush(Card.Text.IsUnlisted, Card.Channel.IsUnplayable), Mode=OneWay}">
+                <Paragraph>
+                    <Run Text="{x:Bind Card.Text.Heading, Mode=OneWay}" />
+                    <InlineUIContainer>
+                        <tv:TvProgramBadge Mark="{x:Bind Card.Text.Mark, Mode=OneWay}" Margin="2,0,0,0">
+                            <tv:TvProgramBadge.RenderTransform>
+                                <TranslateTransform Y="3" />
+                            </tv:TvProgramBadge.RenderTransform>
+                        </tv:TvProgramBadge>
+                    </InlineUIContainer>
+                </Paragraph>
+            </RichTextBlock>
+        </Grid>
+        <TextBlock Margin="2,2,2,0" Text="{x:Bind OrBlank(Card.Text.SecondLine), Mode=OneWay}" FontSize="13" LineHeight="20" LineStackingStrategy="BlockLineHeight"
+                   Foreground="#FFD0D0D6" TextTrimming="CharacterEllipsis" />
+
+        <Grid Margin="2,4,2,0">
+            <!-- The room of a search's chip, while the list is a search's: its cards are all as high. -->
+            <Border x:Name="MatchRoom" Padding="10,8" Margin="0,4,0,0" Visibility="Collapsed" Opacity="0" IsHitTestVisible="False">
+                <TextBlock Text="&#xA0;&#x0A;&#xA0;" FontSize="13" LineHeight="18" LineStackingStrategy="BlockLineHeight" AutomationProperties.AccessibilityView="Raw" />
+            </Border>
+            <TextBlock Text="&#xA0;" FontSize="13" LineHeight="20" LineStackingStrategy="BlockLineHeight" Opacity="0" AutomationProperties.AccessibilityView="Raw" />
+            <Grid ColumnSpacing="6" VerticalAlignment="Top" Visibility="{x:Bind Card.Text.ShowsNext, Mode=OneWay}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="{x:Bind t:AppText.Get('web.tv.onNow.upNext')}" FontSize="13" LineHeight="20" LineStackingStrategy="BlockLineHeight" Foreground="#FFD0D0D6" />
+                <TextBlock Grid.Column="1" Text="{x:Bind Card.Text.NextTime, Mode=OneWay}" FontSize="13" LineHeight="20" LineStackingStrategy="BlockLineHeight" Foreground="#FFD0D0D6" />
+                <TextBlock Grid.Column="2" Text="{x:Bind Card.Text.NextHeading, Mode=OneWay}" FontSize="13" LineHeight="20" LineStackingStrategy="BlockLineHeight"
+                           FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" Foreground="{StaticResource SiloForegroundBrush}" TextTrimming="CharacterEllipsis" />
+            </Grid>
+            <TextBlock Text="{x:Bind t:AppText.Get('web.tv.onNow.nothingNext')}" FontSize="13" LineHeight="20" LineStackingStrategy="BlockLineHeight" Foreground="#FFD0D0D6"
+                       VerticalAlignment="Top" TextTrimming="CharacterEllipsis" Visibility="{x:Bind Card.Text.ShowsNothingNext, Mode=OneWay}" />
+            <!-- The later program a search found the channel by. -->
+            <Border Background="#FF232328" CornerRadius="8" Padding="10,8" Margin="0,4,0,0" HorizontalAlignment="Left" VerticalAlignment="Top"
+                    Visibility="{x:Bind Card.Text.HasMatch, Mode=OneWay}">
+                <Grid ColumnSpacing="8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <FontIcon Glyph="&#xE787;" FontSize="16" Foreground="#FFD0D0D6" VerticalAlignment="Top" AutomationProperties.AccessibilityView="Raw" />
+                    <TextBlock Grid.Column="1" Text="{x:Bind Card.Text.Match, Mode=OneWay}" FontSize="13" LineHeight="18" LineStackingStrategy="BlockLineHeight"
+                               FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" Foreground="#FFD0D0D6" TextWrapping="Wrap" MaxLines="2"
+                               TextTrimming="CharacterEllipsis" />
+                </Grid>
+            </Border>
+        </Grid>
+    </StackPanel>
+</UserControl>

@@ -29,6 +29,7 @@ public sealed class LogRedactorTests
     [InlineData("{\"code\":\"oc-2\",\"code_verifier\":\"cv-2\"}", "cv-2")]
     [InlineData("{\"code\":\"oc-2\",\"code_verifier\":\"cv-2\"}", "oc-2")]
     [InlineData("link_ticket=lt-1", "lt-1")]
+    [InlineData("GET https://nas.example/api/v2/tv/live/s/grant-7/master.m3u8", "grant-7")]
     public void Redact_MasksCredentialValues(string input, string secret)
     {
         string output = LogRedactor.Redact(input);

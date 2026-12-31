@@ -333,6 +333,10 @@ public sealed partial class StartPartyTests
         {
         }
 
+        public void ReplaceParameter(object? parameter)
+        {
+        }
+
         public void LeavePlayer()
         {
         }

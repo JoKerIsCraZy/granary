@@ -230,8 +230,9 @@ skips), `SiloPlayerIconButtonStyle` (bare icon: mute, full screen) and `SiloPlay
 - Page-specific pieces: `PersonCard` (search people, opening the person's page), `AlphabetJumpBar` (library A–Z: "#" and A–Z
   straight on the page, 26 px wide without a panel behind them, letters without titles at 35 %, the top row's letter in the
   accent with its label; a letter scrolls the grid to its first title, as the web's `LetterBar`),
-  `DetailHero`, `DetailShelf`, `DetailEpisodeCard`, `DetailEpisodePlaceholderCard`, `DetailExtrasSection`, `DetailExtraCard`,
-  `DetailInfoPanel`, `DetailTrailerCard`, `PersonCreditCard`
+  `DetailHero`, `DetailActions`, `DetailShelf`, `EpisodesSection` with `SeasonPicker`, `EpisodePickerPanel` and
+  `SeasonDetailsPanel`, `DetailEpisodeCard`, `DetailEpisodePlaceholderCard`, `MissingStackCard`, `DetailExtrasSection`, `DetailExtraCard`,
+  `DetailInfoPanel`, `DetailTrailerCard`, `PeopleShelf`, `PersonCreditCard`, `CrewList`
   (detail pages; a card with a person opens their page, one without, as a TMDB title's cast, is only a card),
   `TrailerOverlay` (a trailer over the window, in YouTube's player),
   `SeekBar` and `MpvVideoHost` (player).
@@ -272,7 +273,8 @@ View models build `MediaCard`s with the texts already worded; the controls only 
   squeezed. The profile's avatar at the bottom is 28 px in the open pane and 24 px in the rail, whose slot cut the
   larger one off. Then Home, Search (`Ctrl+K`), "LIBRARIES" with the libraries the profile browses (its hidden
   ones left out, in its library order: the web's Settings → Libraries), "DISCOVER" (For
-  You, Requests while the server takes them, Calendar, Notifications with the unread count in the accent), "YOUR STUFF" (Favorites, Watchlist, Watch
+  You, Requests while the server takes them, Calendar, Live while the profile has channels on the server's Live TV, Notifications with the
+  unread count in the accent), "YOUR STUFF" (Favorites, Watchlist, Watch
   Party while the server offers rooms, Collections, History, Downloads while the server lets the profile download or the profile
   has downloads on this PC, with the count of its downloads coming or waiting in the accent as Notifications' count, and
   while one comes a 6 px dot in the accent before the count that slowly fades to a third and back every three seconds, and
@@ -449,8 +451,8 @@ View models build `MediaCard`s with the texts already worded; the controls only 
 - A series' downloads (`DownloadedSeriesPage`, `AppRoute.DownloadedSeries`, opened from its card on the Downloads page, as
   the Apple app opens a series' downloads on a screen of their own): the page header with the series' name
   and "3 episodes · 12.0 GB" under it; then each season under its row title ("Season 1", by number;
-  "Specials" last) with its episodes in a grid of 16:9 stills (`MediaGrid`'s landscape cards, as a season's page shows
-  them, from the stills on this PC), each named "S01E05 · Chapter Five" as a season's page names it, with its size and
+  "Specials" last) with its episodes in a grid of 16:9 stills (`MediaGrid`'s landscape cards, from the stills on
+  this PC), each named "S01E05 · Chapter Five" as its series' page names it, with its size and
   status and the Downloads page's click and menu. The still of an episode the profile has neither watched nor started is
   blurred while its spoiler switch hides those (`MediaCard.BlursImage`, as the apps' download rows), and follows the switch
   while the page shows; the switches are read from the server, so offline, before they were read, nothing is blurred.
@@ -597,6 +599,52 @@ View models build `MediaCard`s with the texts already worded; the controls only 
   ("Thursday, October 1st", TODAY), their cards wrapping at least 200 px wide, and puts the presets and the library
   menu on a line of their own under the title. A week with no airings shows the web's
   empty box naming the other presets. The preset is kept while the app runs (the web keeps it in the browser).
+- Live TV (`LiveTvPage`, the web's `pages/tv/LiveTV.tsx` with its On Now view; the web calls it "Live"): what every
+  channel of the profile shows now. "Live" (30 px Bold) over the day and the time ("Thu, Dec 31 · 2:14 PM", medium), " · 120
+  channels" (muted) and the time zone in a few letters in an outlined pill, which opens the choice of the zone; on the right
+  the search (320 px, 40 high, round), which finds channels by name and number and by what they show in the next 24 hours.
+  A line of chips (36 px, the one in use on the primary fill, the others muted on #1C1C20): All and Favorites with their
+  counts; at the right the program type (a menu of eight kinds, each beside its color), Collections and groups (a dialog; the
+  chosen one takes the chip's place with a cross to take it off), Hide collection while one is chosen, Manage collections (a
+  dialog with a switch for each) and the layout: Cards, Shelves or List. Below 1024 px the last ones show their pictures
+  alone, below 820 px they take a line of their own, below 620 px the search does too. Hiding a collection says so in a box over
+  the channels, with Undo.
+  - **Continue watching** (`ContinueChannel`, the web's `ContinueWatching.tsx`), above the channels, except in a search or with a
+    program type: the channel this PC watched last, in a panel (radius 16, #1C1C20) with the program's picture over its right
+    62 %, which dissolves into it. A chip with the words, the channel and the times; the title (24 px ExtraBold, two lines), its
+    second line, what it is about (two lines), how far it is; at the right foot Resume, the page's one filled button, and
+    Details. Below 960 px of width the buttons stand under the words, below 640 px the picture is behind all of it. The
+    channel need not be in the lists shown; one the profile can no longer watch is not offered.
+  - **Cards** (`OnNowCard`), at least 232 px wide and as many as fit, 20 px apart: the program's picture (16:9, radius 12;
+    a poster stands whole over a blur of itself; without a picture the channel's color with its logo or letters), the
+    time left at its top left, the star in a dark disc at its top right, a play mark (36 px, black 60 %) at its bottom right,
+    white under the pointer and with the keyboard on the card, and a 4 px bar in the channel's color along its
+    foot; under it the channel (logo tile, number, name) with Details, the title (16 px semibold, two lines) with LIVE or
+    NEW, its second line, and "Next 9:00 PM Title". A card keeps the room of the lines it has not got, so a row's cards are as high as
+    one another. A channel with nothing on shows a striped field; one that cannot be played is dimmed and says so. Neither
+    has the play mark; a channel made of the library's titles says when pointed at that it starts by itself.
+  - **Shelves** (`OnNowShelf`): the favorites and each collection, its name (18 px Bold) with its count, See all when there
+    are more, two arrows, and 296 px cards that scroll out to the window's edge; after them "Other channels" with those in no
+    collection. A lineup of more than 40 channels opens so until the profile picks a layout; a filter or a search
+    shows cards.
+  - **List** (`OnNowRow`): one 56 px row per channel with a line between them: the channel, a 96 px picture, what is on, the
+    time left with its bar, what follows where there is room, the star, Details and Watch.
+  - A click watches the channel (see Player, "A channel of Live TV"), as OK and Play on a remote do. In a Watch Party it
+    asks first: "Leave Watch Party", with what leaving means, and Leave and play.
+  - **Details** opens the program's (`ProgramSheet`), a 448 px panel (#141417) from the right over the dimmed page: the
+    picture with a round close button, ON NOW, the channel with its star, the times, the title (20 px Bold), Watch
+    (filled; "Watch what's on now", quieter, for a program that has ended), Open in library when the library has it, its
+    facts as small chips (type with its color, LIVE, NEW, rating, year, genres), how far it is,
+    the description (four lines, then More), the credits (closed until pressed) and up to what is known next. Esc,
+    Back, the button and a click beside it close it, and the focus returns to the channel. The panel keeps the arrow keys;
+    where nothing more can take the focus, they scroll it.
+  - The menu key or a right click on a card offers Watch, Details and the favorite, since the small buttons on it are the
+    mouse's: the arrow keys go from channel to channel.
+  - While it loads, places in the cards' or rows' size pulse. Nothing to show says why, with the way out (Clear search, All types,
+    All groups); a failure says so with Try again. Without Live TV on the server the sidebar has no entry, and the page says
+    that it is not available.
+  - The page keeps the layout, favorites and the collection or group for each profile on this PC, as the web does in its
+    browser. The web's Full Guide is not here yet.
 - Notifications (`NotificationsPage`, the web's `pages/Notifications.tsx`): the title with
   Mark all read while anything is unread and Preferences beside it (a flyout with the master switch and
   Favorites, Watchlist, Continue Watching, Next Up, read each time it opens and saved at once), then a column of the web's 1024 px at the page's margin: All and "Unread (3)",
@@ -907,25 +955,28 @@ View models build `MediaCard`s with the texts already worded; the controls only 
   any other row's card, nor On Deck under the player's Playing Next screen, as on the web. A change of the switch shows in
   the rows as they are, without a reload; starting the episode lifts the blur with the reload that follows. The top of
   Home, its banner and its hero, follows the same rule (Home's hero, above).
-- Detail pages: a layout of Granary's own, a deliberate departure from the web's look (the user preferred it).
+- Detail pages: a layout of Granary's own, a deliberate departure from the web's look (the user preferred it). What stands
+  under a series' hero, its seasons and episodes, looks and works as on the web. A series, a season and an episode open the
+  same page, the series' (`ItemPageViewModel`; the web's `SeriesContent.tsx`): the hero shows the series or the episode
+  chosen, and a choice changes the page in place, so Back leaves the series.
   - On black, the backdrop stands at the top right, 85 % of the page's height, and stays put while the hero and rows
     scroll over it. It fades to black toward the left (100 % → 92 % at a quarter → 25 % at 65 % → clear) and
     down (clear at 35 % → black at 82 %). Its thumbhash shows first, then the image fades in.
-  - Hero, 48 px in, 100 from the top, 14 apart: season and episode
-    breadcrumbs; the series' next airing (below); the logo at most 140 high and 520 wide, taking no room until it is in (or the title in 50 Bold, also
+  - Hero, 48 px in, 100 from the top, 14 apart: over an episode the way back to its series, "← Back to Lupin" (the web's
+    glass pill: the surface at 70 %, 14 px semibold); the series' next airing (below); the logo at most 140 high and 520 wide, taking no room until it is in (or the title in 50 Bold, also
     whenever Title Pages → Show title art is off; until the profile's choice is read, a title with a logo shows neither,
-    for 1.5 s at most, then its logo); a season's own name; one meta line in 17 at 60 % white ("2026 · 1h 58m · R · Mystery, Thriller", a series' air years,
+    for 1.5 s at most, then its logo); an episode's series' logo, at most 56 high, over its
+    own title "S03E01 · Chapter 1"; one meta line in 17 at 60 % white ("2026 · 1h 58m · R · Mystery, Thriller", a series' air years,
     rating, regular seasons and genres, an episode's "S2 E7 · 54m · Oct 30, 2026"; with Title Pages → Show advisory age a
     movie's or series' suggested age follows its rating in the web's words, "Common Sense 13+", "MDBList 16+" or "13+");
     a movie's, series' or episode's scores, as the web's `ScoreRow` (`pages/ItemDetail/components/ScoreRow.tsx`) under
     its badges: every rating the server gives, in its order, each source's mark ("IMDb") in 13 SemiBold at 75 %
     beside its score in 15 Bold, both in the accent colour, 6 apart, and TMDB's approved logo, 10 high, for TMDB's mark,
-    as the web's `RatingEntry` (no other source's logo may be used); 20 apart, wrapping 8 below at the overview's width (a
-    season's page has none, as the web's); the
+    as the web's `RatingEntry` (no other source's logo may be used); 20 apart, wrapping 8 below at the overview's width; the
     tagline in 17 italic; the overview in 16/25, four lines at most and 820 wide.
-  - The series' next airing, Granary's own (no Silo client shows it on a title's page): a series' page and its seasons'
-    and episodes' pages name when the series' next episode airs, the same on each, in a neutral chip (`SiloChipStyle`, a
-    12 px calendar mark in muted grey 7 before 13 px text) between the breadcrumbs and the logo or title. Its words are
+  - The series' next airing, Granary's own (no Silo client shows it on a title's page): the hero names
+    when the series' next episode airs, the same over the series and over each episode, in a neutral chip (`SiloChipStyle`, a
+    12 px calendar mark in muted grey 7 before 13 px text) above the logo or title. Its words are
     those Silo's Apple app gives a monitored series' next download: "Episode 6 on Thursday", "Episode 6 today",
     "Episode 6 tomorrow", and for a season's first episode "Season 4 starts on Oct 15", "… starts today", "… starts
     tomorrow". The day is the viewer's: today, tomorrow, the weekday within a week, else the month and day. It is the
@@ -949,7 +1000,8 @@ View models build `MediaCard`s with the texts already worded; the controls only 
     1:02:33" for a movie or episode in the web's words: the saved point, which is also where playback starts unless
     Settings → Playback → This PC → Rewind on resume sets a lead-in), Play from Beginning (a round button),
     "Mark Watched", "Info", the heart, the stars and ⋮ (Watchlist, Add to Collection, Download and Delete download, then
-    Start a Watch Party below a line, then Report an issue below another). Pills 50 high with 17 px labels, round buttons 50, 14 apart. An episode has ⋮ with
+    Start a Watch Party below a line, then Report an issue below another). Pills 50 high with 17 px labels, round buttons 50, 12 apart; what
+    has no room goes on a second line, as the web's `flex-wrap`. An episode has ⋮ with
     Download and Start a Watch Party, a season with Download season and Start a Watch Party, a series with Watchlist, Add
     to Collection, Download series and Start a Watch Party; ⋮ shows while any of its items does. Under a single file's
     buttons "Available version: 1080P · H264 · EAC3 · 6.6 GB" in 14 at 45 % white: a line of Granary's own (the web has
@@ -963,8 +1015,8 @@ View models build `MediaCard`s with the texts already worded; the controls only 
     player is up, full or minimized, a change only marks the page, which reads once when the playback's stop has reached
     the server; a change during the page's own load is read once the load, its rows included, is done. The page's own
     Mark Watched, heart and Watchlist read nothing. The read then shows where the viewer left off: the Play pill ("Resume
-    at" the new point, a series' or season's next episode), Mark Watched, the episode rows, a series' season cards and
-    More Episodes, all from one reading: if any of its reads fails, the page keeps all it shows and the next change reads
+    at" the new point, a series' next episode), Mark Watched, the episodes' row, how far the season is
+    ("4 of 8 episodes"), all from one reading for each title shown: if any of its reads fails, the page keeps all it shows and the next change reads
     again. A change that comes while the page's own Mark Watched is on its way is read once that is done. A page left
     meanwhile reads it all when it opens again.
   - Report an issue (the web's `ActionBar.tsx` and `components/issues/ReportProblemDialog.tsx`, the flag icon) is last in ⋮
@@ -1027,8 +1079,8 @@ View models build `MediaCard`s with the texts already worded; the controls only 
     available"), which opens the Downloads page, and the Apple app's "Delete download" (the bin) under it, which asks first
     as the Downloads page does (the Apple app's "Delete this download?", "This removes the downloaded copy from this PC.
     Nothing is deleted from your Silo server.", Delete and Cancel); both stay whatever the server says now. While the page
-    shows, the items follow the downloads: the title's progress, and its episodes' on a season's page. Its cards (the
-    episodes of a season's grid, More Episodes, More Like This, the seasons) carry their own Download in their ⋮ menu, as
+    shows, the items follow the downloads: the title's progress, and its episodes' in the season's panel. Its cards (the
+    episodes, More Like This) carry their own Download in their ⋮ menu, as
     every card does (Components, cards above); the page adds none to them.
   - The download dialog, the web's `DownloadVersionPicker.tsx` with its texts, 400 wide: the title "Download: Example
     Movie" ("Download: Example Series · S1 · E5" for an episode, "Download: Example Series · Season 1" for a season,
@@ -1155,9 +1207,47 @@ View models build `MediaCard`s with the texts already worded; the controls only 
     Size"). The web's chips, credits and version lines are there
     instead of in the hero. Its list is one keyboard stop that arrows and Page Down scroll; only the overview can be
     selected.
-  - Granary's rows follow, 56 apart: a series' seasons, all at once in a grid that wraps at the page's width (185 px
-    posters, a season opens its own page), or a season's episode grid, more episodes, extras, trailers, cast and crew,
-    a movie's box set, more like this.
+  - Granary's rows follow, 56 apart: a series' seasons and episodes, and under a chosen episode its own cast and crew;
+    then the movie's or series' extras, trailers, cast and crew, a movie's box set, more like this.
+  - Seasons and episodes (`EpisodesSection`, the web's `EpisodeCarousel`, `SeasonPicker`, `EpisodePicker` and
+    `SeasonDetails` in `pages/ItemDetail`). One line, 12 apart, 12 above the episodes: "Episodes" (20 px bold); the seasons
+    as pills in the server's order, "Specials" among them (at least 36 high, 14 px semibold, 6 apart; the chosen one in the
+    text colour on 10 % of it, the others muted), none for a series of one season, with a chevron at each end once they do
+    not all fit (the chosen one always comes into view); for a season of more than 50 cards its range as a round pill
+    ("1–50" with a chevron) and Search (its word only from 1024 px of window on); on the right how far the profile is
+    ("4 of 8 episodes", from 1024 px on), "…" for the season's panel, and two round 36 px arrows while the row has more than
+    one card. The page opens on the season of the episode Play starts, else one in progress, one partly watched, the first
+    regular one, the specials; a season's or an episode's link opens on its season.
+    - The season's episodes stand in a sideways row 16 apart, cards a fifth of the window wide (224 to 352; under 1024 px
+      64 % of it, at most 272): the still, "S03E01 · Chapter 1", "Oct 23, 2026 · 52m" and three lines of description. The
+      chosen episode's card, or while the hero shows the series the one Play starts, has a 2 px accent ring 2 px outside
+      its still and its title in the accent; screen readers hear it as selected, and each card's place in the season
+      ("3 of 24"). The row opens with one card before it, and goes somewhere by itself only when the viewer picks a season,
+      a range or an episode, never when a watched mark or a stop changes the cards; those change in place. A click on a
+      card shows the episode in the hero, which keeps the last title until the episode is read and says so when it cannot
+      be; picked from the series, the page goes up to the hero, from one episode to the next it stays. With the keyboard or
+      a remote, focus goes on to the hero's Play. Play on a card, or its play disc, plays it.
+    - The arrows page by whole cards, as every row's here (the web's go card by card), and past the row's end into the
+      season's next range. The wheel scrolls the page. Up or Down into the row lands on the marked card.
+    - A season of more than 50 cards has a line under the row, over a hairline: the range before, the code of the episode
+      to play (back to it) and the range after. The range pill and Search, or "/" anywhere in the section, open a dialog
+      "Episodes": a search field, "Next up S01E51" and "Latest episode S01E120", and the ranges four in a line (44 high,
+      the shown one in the accent, a check on a watched one), which give way to what the search finds: a number ("12",
+      "E12", "S02E12", "episode 12"), first of all, or part of a title or an air date, 20 at a time with Load more, "No
+      matches" for none. Enter opens the first; focus returns to the button.
+    - "…" opens the season's panel over the episodes, a card on the surface with a hairline (radius 16, 16 inside): its
+      poster, 96 wide with the profile's badges, "Season 3" in 18 px semibold, its year and episodes, four lines of its
+      description, and its own buttons in the narrow window's size (Play First Episode, Mark Season Watched, Info with the
+      whole description, and ⋮ with Shuffle, Download season, Start a Watch Party and Report an issue), then its cast and
+      crew. Its details are read when it opens; another season closes it.
+    - Another season picked leaves its pill where it was on the screen, whatever hero goes with it, and shows the series in
+      the hero again.
+    - While something is read, five cards' places pulse. Failed seasons say "Couldn't load this item", failed episodes
+      "Couldn't load episodes.", a link's season the series does not have "Season not found", each with Try again; a season
+      without episodes says so in muted text.
+    - An episode's cast is a row "Cast" of its own, and its crew a card "Crew" with a line for each job (`CrewList`, as the
+      web's): the job in 13 px muted, the names beside it, each opening its person's page. A long line wraps, where the web
+      cuts it.
   - Theme music (Title Pages → Theme music, off by default): a movie's, series', season's or episode's page plays the
     first theme of the set the server names for it, quietly under the page (35 %, faded in and out over 300 ms), once,
     or again and again with Loop theme music. A page that follows with the same theme, a season with its series' set, goes
@@ -1165,75 +1255,65 @@ View models build `MediaCard`s with the texts already worded; the controls only 
     seconds later unless the same theme shows again. The player, also as its bar, and a trailer stop it at once; it starts
     over once they close. Nothing on the page shows it; a title without themes, or a server that does not serve them, is
     silent.
-  - Spoilers, as the web's `SeasonEpisodeGrid`, `EpisodeCarousel` and `EpisodeContent` (the profile's Title Pages
-    switches, [episode spoilers](api-contract.md#663-episode-spoilers)): in the episode grid and More Episodes an episode
+  - Spoilers, as the web's `EpisodeCarousel` and `EpisodeContent` (the profile's Title Pages
+    switches, [episode spoilers](api-contract.md#663-episode-spoilers)): in the episodes' row an episode
     neither played nor started has its still blurred (only its own still: the series' art standing in for one stays) and
-    its description left out; its title, details, badges and progress stay. The episode's own card in More Episodes too.
-    On an unwatched episode's own page the description gives way to the web's link, a struck-through eye and
-    "Description hidden until you watch. Show it" in 14 px muted text; it shows the description until another episode's
-    page opens, and keyboard focus moves on to Play. The Info dialog leaves the overview out meanwhile. The backdrop and
+    its description left out; its title, details, badges and progress stay. The chosen episode's own card too.
+    In an unwatched episode's hero the description gives way to the web's link, a struck-through eye and
+    "Description hidden until you watch. Show it" in 14 px muted text; it shows the description until another episode
+    is chosen, and keyboard focus moves on to Play. The Info dialog leaves the overview out meanwhile. The backdrop and
     the title stay, as on the web. While the page shows, a change of the switches shows at once, and a change of the
     viewer's state lifts a blur with the page's next reading of that state (above).
-  - Missing and upcoming episodes, Granary's own (no Silo client shows them): a season's episode grid, and a
-    single-season series', also holds the places of episodes the library does not have, named by the calendar
-    ([7.13](api-contract.md#713-calendar)): one missing between the episodes it lists or aired in the 31 days after its
-    last, and one still to air in the next 62 days, after the last or in a season it has none of. A gap of more than 10
-    numbers (numbering, or a stray number) shows only the episodes the calendar names, and a season at most 50 places.
-    A place is as large as an episode card and kept quiet: no image, a faint dashed box for the still (the surface at
-    half, a 20 % white hairline dashed 4 and 3, radius 16), "MISSING" in the badge style with muted text in its top left
-    corner for a missing one, and under it the episode's line in the card title style, muted ("S01E05 · Title", or
-    "Episode 5" when the calendar does not name it), and its air date where an episode card has its date and runtime
-    ("Oct 23, 2026", or "Airs Thu, Nov 19" for an upcoming one; the viewer's day, as the Calendar writes days). The page
-    does not wait for the places: they come in once the calendar answers, among the episode cards, which stay as they
-    are, so the keyboard focus and the scroll position stay too; the grid changes in place for a watched mark as well,
-    the changed cards only. A failed answer leaves the grid as listed. A place is not a button: no play disc, no menu,
-    nothing opens; Tab and a remote's arrows pass it by, and screen readers hear one line, "Episode 5, missing" or
-    "Episode 11, airs November 19". An episode's More Episodes holds the same places (below). Play, Resume, the watched
-    toggles and the spoiler blur know only the listed episodes, and specials get no places.
+  - Missing and upcoming episodes, as the web's `UnavailableEpisodeCards.tsx` and `useUnavailableEpisodeCards.tsx`: a
+    season's row also holds cards for the episodes the library has no file for, in their number's place, as the server lists
+    them ([7.7](api-contract.md#77-series--seasons--episodes)), specials included. One that airs today or later is
+    upcoming, an earlier one missing, by the viewer's day. Each is as large as an episode card, without colours in its
+    picture: the episode's own still, unless the profile hides unwatched ones, else the season's poster, else the series',
+    in the middle over a blurred copy of itself, else a calendar.
+    - Upcoming (`DetailEpisodePlaceholderCard`): the picture at a quarter, thin diagonal lines over it, a dashed 2 px frame, and
+      in the middle an accent pill "Airs – Nov 19, 2026" or "Airs today"; under it the title in muted italics, "UPCOMING"
+      outlined in the accent, and "tomorrow" or "in 8 days".
+    - Missing: the picture at two fifths in a 2 px amber frame (`#F59E0B` at 60 %), an amber pill "Aired Sep 15, 2026" (at the
+      top once the picture is narrower than 224 px), under it the muted title and "MISSING" outlined in amber.
+    - More than three missing ones with nothing shown between them are one card (`MissingStackCard`): the bottoms of two
+      narrower cards behind it, "5 missing episodes" over "Aired Sep 1, 2026 – Sep 29, 2026", under it "S01E04–E08",
+      "MISSING" and Show all. Pressed, it gives way to the run's cards, the first and last of which have Fold beside their
+      tag. The row goes to the card that takes the pressed one's place, and the focus with it; another season and back
+      starts folded.
+    - In a missing card's or stack's corner a small pill (`MissingRequestChip`) offers what the server allows, for the whole
+      season: Request, then "Requesting…" and "Requested"; for someone else's request Notify me, then "Notifying". Its
+      tooltip says so ("Requests Season 2 for its missing episodes"). While a request is on its way, or the state could not
+      be read since, the series' seasons offer nothing else. A failure says so in the hero's error bar. In Granary Down
+      on a stack goes to its pill, for the keyboard and a remote.
+    - The page does not wait for the cards: they come in among the episode cards, which stay as they are, so the keyboard
+      focus and the scroll position stay too. A failed answer leaves the row as listed. A range of 50 counts them, a stack as
+      one. A card itself is not a button: nothing plays or opens, and screen readers read it as a group, "S01E05 · Title,
+      missing, aired Sep 15, 2026". Play, Resume, the watched toggles and the search know only the listed episodes.
+    - An older server does not list them. There the calendar names them, Granary's own
+      ([7.13](api-contract.md#713-calendar)), in the same cards without the request: one missing between the episodes the
+      season lists or aired in the 31 days after its last, and one still to air in the next 62 days, after the last or in a
+      season it has none of. A gap of more than 10 numbers (numbering, or a stray number) shows only the episodes the
+      calendar names, one it does not name as "Episode 5" without a date, and a season at most 50 places. Specials get none.
   - A row of several episodes (a file such as S01E04-E05, which a newer server lists as one row for its first episode,
     [7.7](api-contract.md#77-series--seasons--episodes)), as the web's `lib/episodeRange.ts`, `EpisodeRangeBadge`,
-    `EpisodeCardCaption`, `EpisodeParts` and `EpisodeContent`. Its card, in a season's grid and in More Episodes, is named
+    `EpisodeCardCaption`, `EpisodeParts` and `EpisodeContent`. Its card is named
     by the range and its first episode's title, "S01E04–E05 · Title", and its line of details starts with "2 episodes"
     (the web shows that as a small outlined badge with a layers mark; here it is text of the line). The episodes it plays
-    are no gap: the grid places no missing episode for them. The first episode's own page says "Episodes 4–5" in its last
-    crumb and "S1 E4–E5 · 2 episodes" at the start of its facts; where the episodes are described differently it has a
+    are no gap: the row places no missing episode for them. The first episode's hero says
+    "S1 E4–E5 · 2 episodes" at the start of its facts; where the episodes are described differently it has a
     tab for each over the one description shown ("E04 · Title", "E05 · Title", an episode without a title "Episode 5";
     the pills of `PillChoices`, read as "In this video"), opening on the first (a profile that hides unwatched episodes'
     descriptions hides every tab's until the page's episode is watched or the viewer asks once, as the web's `partsHidden`;
     the Info dialog keeps the first episode's out with them), and where they are described alike, or
-    not at all, the one description as for any episode. The page of a later episode of the row keeps its own crumb and
-    facts and has the web's link under its title, "Part of S01E04–E05 · Title", to the page of the row that plays it;
-    its More Episodes marks that row as Now Viewing. In the player, a step back from such a later episode goes to the row
+    not at all, the one description as for any episode. The hero of a later episode of the row keeps its own title and
+    facts and has the web's link under its title, "Part of S01E04–E05 · Title", which shows the row that plays it;
+    that row's card is marked. In the player, a step back from such a later episode goes to the row
     before its own. A server that sends no ranges shows all of this as before. Not taken over: the range in the names
     of downloads and in the Watch Party sheet, and the spoken "Season 1, Episodes 4 to 5" of the web's cards.
-  - "More Episodes" on an episode's page (the web's `EpisodeCarousel`): the episode's whole season in the server's
-    order, the episode itself included, and among them the places the season's grid shows (above), from the same
-    calendar answers: a place of the row's card size, its dashed box 16:9 as the episode cards' stills, with the grid's
-    words. The listed episodes show at once and the places come in once the calendar answers (a failed answer leaves the
-    row as listed). When the page reads the season again (after a stop, a start or a watched mark) and its episodes
-    changed, the places are made again, here and in the season's grid. A place is not a stop: Tab, the arrows, a controller and Up or Down into the row pass it by, and the
-    row centres on the page's own card as without places. The row shows only when it has more than one entry, places
-    included: a season of one listed episode shows it once a place joins it. The episode's own
-    card is marked as the web marks it: a 2 px accent ring at its artwork's edge (the hairline in the accent and a pixel
-    inside it), and a "NOW VIEWING" pill 10 px into the artwork at its top left (the accent, 10 px semibold capitals
-    0.08 em apart in the badge label colour, a 6 px dot whose copy pings to twice its size and fades, once a second,
-    standing still with Windows' animation effects off as the app starts), in place of that corner's badges. Screen
-    readers hear "S04E04 · Title, …, Now Viewing". The row opens scrolled at once so that card is as near its middle as it
-    can stand with a whole card at the row's start (`RowCentring`): a whole number of cards in, which is where the
-    row's arrows leave it too. Near the row's end, where that place lies past what the row scrolls, the view starts on
-    the last whole card it can while the page's card is whole in it; only for the row's very last cards does it go to
-    the row's end, where the card before the view is cut, as at the end of any row. Between two such places the card stands before the middle, so more
-    of the episodes after it show. The web's carousel scrolls the card to the very middle; that cut the card at the
-    row's start in two, and its buttons with it under the pointer. A new list never keeps the last one's place. Clicking it stays on the page, as the web's link to
-    the page it is on does.
-    With the keyboard or a remote, Up or Down into the row lands on it, as the TV app's episode rail starts on its page's
-    episode, also once the row has been scrolled away from it (the row brings it back to its middle); Left and Right then
-    go card by card, and Back to the page returns to the card it was left from.
   - "Extras" (the web's `ExtrasSection.tsx`): a movie's or series' local extras, when the server lists any, right before
     Trailers & More, as the web puts the extras that play in Silo before YouTube's videos. A group per kind in the
     server's order, headed by the web's label in 12 px semibold muted capitals, 0.05 em apart ("FEATURETTES", "DELETED
-    SCENES", "OTHER" for a kind it does not know), 10 above a grid of 16:9 cards; groups 24 apart. The grid is sized as
-    the season's episode grid, so an extra's card is as wide as an episode's: as many 280 px cards as fit, stretched to
+    SCENES", "OTHER" for a kind it does not know), 10 above a grid of 16:9 cards; groups 24 apart. The grid has as many 280 px cards as fit, stretched to
     the row and 20 apart, the rows 12 apart as the web's. A wide window takes more columns rather than the web's five
     larger cards. A card shows the still over its thumbhash (the cards' radius, the surface under both), or the thumbhash
     with a muted play mark (28 px at 40 %) when it has no still or the still fails to load, as the web's. Under the
@@ -1289,7 +1369,9 @@ View models build `MediaCard`s with the texts already worded; the controls only 
     hairline and a pixel inside it) and "THIS FILM" (10 px semibold capitals 0.14 em apart, on the page's dark at 85 %),
     centred with its top 32 px above the poster's foot; its corners keep their badges. While the card shows bottom badges
     (the profile's rating, say), the pill stands 4 px above them instead, a departure from the web, where the two overlap. Screen readers hear "Masterplan,
-    2026, This film". The row opens with that card in its middle and Up or Down into it lands on it, as More Episodes;
+    2026, This film". The row opens scrolled at once so that card is as near its middle as it can stand with
+    a whole card at the row's start (`RowCentring`), which is where the row's arrows leave it too; only for the row's very
+    last cards does it go to the row's end. Up or Down into the row lands on it, as on the marked episode of a series;
     clicking it stays on the page, and as in the apps it has no play disc, buttons or menu, since the page's own buttons
     hold its state. Another film opens its page. It is asked for only while one of the profile's libraries has box sets
     on, as the web asks. The row shows nothing while it loads, for a movie in no box set, and on a server without box sets
@@ -1521,8 +1603,8 @@ Always:
   tool that presents the pad to Windows as an Xbox pad works too, and the pad still counts once.
 
 Not yet: a keyboard on screen for the search box and other text fields (A on a text field does nothing), button
-pictures that match the pad, and a way to swap A and B. The bumpers do not go from one season to the next: a series'
-seasons are cards that each open a page, and a season's page does not know the seasons beside it. A library's Sort,
+pictures that match the pad, and a way to swap A and B. The bumpers do not go from one season to the next: the pills
+over a series' episodes do. A library's Sort,
 order and Filters are menus, not a row to step through: A opens them. Windows' folder picker (Settings → Downloads →
 Change) is a window of its own that takes no controller, and Granary reads none while it is in front; the Drive select
 beside it chooses where downloads go with a controller.
@@ -1918,7 +2000,7 @@ entry is chosen, and a controller's bumpers, which go from the chosen entry, do 
   episodes you have not started, on every device that uses this profile.") with "Blur unwatched episode images" ("Blur an
   episode's thumbnail until you start watching it.") and "Hide unwatched episode
   descriptions" ("Hide an episode's description until you start watching it."). Each switch saves to the profile at once and
-  shows on every page that shows episodes: a season's episode grid, More Episodes and an episode's own page, Continue
+  shows on every page that shows episodes: a series' episodes and an episode's hero, Continue
   Watching and Next Up on Home and in a library, Home's banner and hero, and the player's Playing Next screen. A
   switch the server refused goes back, and "Failed to save title page setting" (the web's words) shows above the group
   until the next change. While they load the group says "Loading…"; a failed read or an older server shows a panel instead
@@ -2387,6 +2469,9 @@ by `MainWindow.Activity.cs`.
   none of them known there is nothing to count, but hiding the button would say that nothing is going on. Never over
   the full player, which has the window to itself; over the pages while the
   player is its bar. Not on the signed-out screens.
+- **Under a page's own panel:** while a page shows a panel over itself (Live TV's program details), the indicator and the
+  phone's disc beside it step back (`IPageOverlay.IsOverlayOpen`), as a sheet lies over them on the web: the panel's ✕ is in
+  the same corner.
 - **Switched off** (Settings → Navigation & Cards → Server activity → Activity indicator; Granary's own, on by
   default, kept on this PC for each server and profile in `activity-indicator.json`, `hidden_for`, as the title
   preview's switch): the button shows nowhere, the admin area's pages included, so its panel cannot be opened; a
@@ -2571,6 +2656,56 @@ the previous page. An unsupported, encrypted or damaged file offers a retry and 
   manifest describes it: Container, Size, Video codec, Video range type (HDR or SDR), and the codec and channels of the
   audio track that plays. A file that will not play shows the failed screen with Granary's own "This download can't be played. Try
   again, or delete it and download it again." and Retry: the words name what the button beside them does.
+- **A channel of Live TV** (`PlayerPage.Channel.cs`, `Controls/LiveTv`, the web's `pages/tv/TVWatch.tsx` with
+  `player/components/ChannelOverlay.tsx`, `LiveTuneCover.tsx` and `ChannelMessage.tsx`) plays in the same player. A scheduled one
+  plays the library's titles one after the other, a live one a stream. What differs:
+  - At the bottom left, over the seek bar, the channel (`ChannelHeader`): its number and name, the program (20 px) with LIVE or NEW,
+    its times with the zone, the episode and the time left, and "Next 9:00 PM Title". The transport stands at the left
+    edge of the row of buttons, without the title. On a live channel below 560 px the volume and the sleep timer are in More, so
+    the row keeps its place for the rest.
+  - At the top right a glass bar (`ChannelBar`): the star, the channel before and after, and **Channels**, whose word goes below
+    768 px. Holding an arrow goes on through the channels and tunes the one it stops at. There is no Minimize, since a channel does
+    not play on as the bar.
+  - **Seek bar**: on a scheduled channel the program's own, up to where the channel is now; a line marks that place, and the viewer
+    can go back in the program, not ahead of the channel. On a live one (`LiveTimelineBar`) the bar is as long as the server
+    keeps the picture, its right end is live, and what can be reached is lighter. "12s behind" stands at its left while the
+    viewer is. Beside both, LIVE (`LiveButton`): lit at live, else the way back there.
+  - **Cover** (`ChannelCoverView`): from the press to the first picture the channel's logo on a glow of its color, with the
+    program and one line of what is happening ("Tuning…", "Reconnecting…"). A channel with nothing on, one that is gone or one
+    that will not play says so on a card, with Try again where that can help, and with what comes next.
+  - **Logo over the picture** (`ChannelScreenLogoView`, the web's `ChannelScreenLogo.tsx`): on a scheduled channel whose
+    administrator set one up, in its corner of the picture without the bars, or of the player, as large and as strong as set,
+    in its colors or white, with a thin dark edge. It comes up at its times in the program and, where set, once when the viewer
+    comes to the channel; it fades for a second, stays off while the controls show and during intros and credits, and moves by
+    a few pixels every three minutes to spare the screen. Subtitles are part of mpv's picture, so the logo lies over them.
+  - A live channel with one track of captions has a button that turns them on and off instead of the subtitle menu. Speed, sleep at
+    the end of the episode, Add Subtitles, AI subtitles, the marker editor, the next episode and Report an issue are not there, nor
+    are the delays and the appearance of the subtitles on a live one.
+  - **Channels** (`ChannelTray`, `PlayerPage.ChannelList.cs`, the web's `ChannelTray.tsx`) opens the list of channels beside the
+    picture, which gets smaller and plays on. The list takes 48 % of the window, from 320 to 672 px; in an upright one 40 %, up
+    to 416 px; and below 768 px it lies under the picture (`ChannelListPlace`). Its ground is the player's panel.
+    - Over the list: Channels (16 px semibold), a number being typed in a chip, a round close button, and the search, which
+      looks through every channel's name, number and programs, also those of the next 24 hours.
+    - The groups: All channels, Favorites with a star, the collections, the group last picked, and "Groups" with the sources' own,
+      which opens a list to pick from in the channels' place (`LiveTvPickerPanel`). From 1200 px on they are a 208 px column at
+      the left, below that pills over the list, in two lines or, in a low window, in one that scrolls. The chosen one is light.
+      The list opens on every channel, or on the playing one's group when it was last browsed by group.
+    - A row (`ChannelTrayRow`, 64 px): the number, the logo (44 px, 32 in a narrow list), the channel with its star and the time
+      left, the program with LIVE or NEW, and a 2 px bar in the channel's color. A row the search found by a later program
+      shows that one with its time. The channel that plays has a light ground, a bar at its left and sound waves. A
+      click tunes the channel and closes the list.
+    - The list opens with the playing channel in the middle and reads more as it scrolls: 60 channels at a time, up to 480 held.
+      The scroll bar is as long as the whole list, and pulled past what is held, the list reads there. A page that could not be read
+      says so with Try again at that end; the rows held stay.
+    - Up and Down, Page Up and Down, Home and End go along the rows, OK tunes. Digits go to that number, letters start a
+      search, Backspace takes a digit back. Left goes to the groups, which the arrows choose at once, and Up from the first row
+      to what stands above. A digit typed while watching opens the list at that number. Back, the close button and a click
+      on the picture close it, and the focus returns to where it was; Back in the picker closes only that. A game controller does
+      the same.
+  - Keys: Page Up and Page Down, and a remote's Channel up and down (which come as WM_APPCOMMAND), change the channel; L and End go
+    to live; on a live channel Left and Right skip in what can be reached, by the profile's skip times.
+  - Nothing of it reaches Continue Watching or the history. The channel watched for five seconds is the one the Live page
+    continues with.
 - **Notices** (the web's PlaybackNoticeOverlay): a message from the server or an administrator (the control lane,
   api-contract 12.1) shows below the top bar, centred, at most 576 px wide: a card like the player's panels (radius 16, a
   hairline) with a 4 px rule along its leading edge, sky blue or amber while the server restarts or shuts down, the title

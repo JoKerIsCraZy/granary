@@ -35,6 +35,7 @@ public sealed partial class SidebarLayout : ObservableObject
         new("ForYou", AppText.Get("web.shell.sidebar.forYou"), SidebarSection.Discover, "ForYou"),
         new("Requests", AppText.Get("web.shell.sidebar.requests"), SidebarSection.Discover, "Requests"),
         new("Calendar", AppText.Get("web.shell.sidebar.calendar"), SidebarSection.Discover, "Calendar"),
+        new("LiveTv", AppText.Get("web.tv.title"), SidebarSection.Discover, "LiveTv"),
         new("Notifications", AppText.Get("web.shell.sidebar.notifications"), SidebarSection.Discover, "Notifications"),
         new("List:favorites", AppText.Get("web.shell.sidebar.favorites"), SidebarSection.YourStuff, "List:favorites"),
         new("List:watchlist", AppText.Get("web.shell.sidebar.watchlist"), SidebarSection.YourStuff, "List:watchlist"),

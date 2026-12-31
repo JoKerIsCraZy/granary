@@ -676,16 +676,115 @@ at a time and uses the same account and profile checks in `SiloHttp`. Leaving cl
 confirmation coming back after a profile change cannot send anything. After a reload, a targeted reply still belongs
 to the report selected by id. If that report disappeared, the draft goes with it.
 
+## A title's page
+
+`ItemPageViewModel` is the page of any title (`AppRoute.Item`). Each item on it is an `ItemDetailViewModel` of its own, which
+reads, shows and marks one movie, series, season or episode: `Main` (the movie or the series, whose sections and theme
+music are the page's), `Episode` (the chosen one, null while the hero shows the series), `Season` (the one whose episodes
+show) and every season opened before, so one picked again shows at once. `Hero` is `Episode`, else `Main`. A season's or an
+episode's link reads that item and its series before the page shows. Choosing one swaps these in place and gives the page's
+history entry the new link (`INavigationService.ReplaceParameter`), so Back and a restart of the page lead where the viewer
+was, with one entry for the series.
+
+- `Slides` is the shown range of the season (`SeriesNavigation.EpisodesPerRange`), one collection changed in place while
+  season and range stay (`EpisodeSlides`): a watched mark replaces a card, and the keyboard focus and the scroll position
+  of the others stay. `Repositioned` with `LeadingSlide` is the only thing that moves the row.
+- A season picked from the pills shows from the series' list at once and asks for its episodes only; its own item is read
+  when its panel opens (`ReadSeasonDetailsCommand`).
+- Only the shown season follows the viewer's state; the others are suspended until they show again.
+- The controls get their view models swapped, so every `x:Bind` through them is `Mode=OneWay`, commands included.
+
 ## Calendar airings
 
 The detail pages read the calendar (docs/api-contract.md 7.13) through `SeriesAirings`, one for the whole app: a season's
-grid and an episode's More Episodes place the episodes the season's listing lacks (`SeasonGaps`,
-`ItemDetailViewModel.Airings`), and the hero of a series', season's or episode's page names the series' next airing
+row places the episodes the season's listing lacks, on a server that does not list them itself (`SeasonGaps`,
+`ItemDetailViewModel.Airings`), and the hero of a series and of its episodes names the series' next airing
 (`NextAiring`, `ItemDetailViewModel.NextAiring`). A window's answer lists every series, so `KeptAnswers` keeps it by
 server, profile, zone and window for 5 minutes and every page waiting for a window shares its one request. The hero reads
 today's two windows, which every season asks too, and `CalendarNow` gives each reader the same moment, zone and day, so
 they ask the same windows: while the answers are kept, a series, its season and an episode ask each of today's windows
 once between them. The page's load waits for neither.
+
+## Missing and upcoming episodes
+
+- Both sources, the server's list and the calendar, give `UnavailableEpisode`s. `UnavailableEpisodeCards` makes the row's
+  entries of them, folding included, from what the season lists at that moment, so a listing read again or a run unfolded
+  only makes them anew; `EpisodeSlides` then changes the cards that differ.
+- What a missing one offers is one `SeasonRequest` for each season, which every card of the season shows.
+  `SeasonRequests`, one for the whole app, hands out the same for every page of the profile and holds a series only weakly:
+  the page keeps it, and a request on its way does, so a page opened again meanwhile does not send it twice.
+- The grey pictures are decoded at the size shown and changed off the UI thread (`GrayArtwork`, `UnavailableArtView`), as
+  the spoiler blur is (`SpoilerArtwork`).
+## Live TV
+
+`LiveTvApi` (docs/api-contract.md, 7.21) is read by a page and by services that outlive it, all in `Core/LiveTv`:
+
+- `LiveTvFeature` holds whether the profile has Live TV. The sidebar offers the entry from it, and a read the server turned
+  down because its TV is off makes it ask again. A server that could not be asked is asked again after a minute.
+- `LiveTvClock` keeps how far the server's clock is off this PC's. Everything that says what is on, how long it has left
+  or what follows asks it, so a PC whose clock is wrong shows the right program.
+- `LiveTvTimeZone` is the profile's zone (`tv.timezone`), this PC's until it picks one. `TvZone` writes times in it.
+- `LiveTvChanges` carries the news of the events stream (docs/api-contract.md, 12) to the page.
+- `LiveTvChoices` keeps how each profile left the page: the layout, favorites, and the collection or group, in
+  `live-tv.json` in the data directory, by "server id/profile id". The program type and the search are not kept.
+
+`LiveTvViewModel` is the page, in parts by area: its state and header, the filters, the lists, and the viewer's marks.
+What a list shows is an `OnNowList`, one for the page or one per shelf:
+
+- It reads a page of channels by its offset, as far as the viewer comes. A lineup can have thousands of channels and is
+  never read through; the counts come from the lists' lengths.
+- Its cards stay. A page that is read again gives each card its new program in place, so nothing jumps, and pictures of
+  the same program are not loaded again.
+- Only pages on screen are read again: when the first program on them ends (at most every 20 seconds, since clips can be
+  seconds long), when the lineup's revision is another, or, for a search, every minute. One off screen waits until it is
+  back. A failed refresh keeps the cards and waits longer each time; a failed first or next page says so and offers Try again.
+- Between reads the cards count by themselves, every 20 seconds. A program that ran out before the answer came shows no
+  time and no bar rather than a full one.
+
+A favorite turns on every card of the channel at once and turns back if the server refuses. After a write of its own the page
+forgets the revision it held, since the write moved it, and reads the lineup once. `ProgramDetailsViewModel` walks the
+programs it read by the clock (`TvProgramTimes.PlayingAt`) and asks the server again only when that list has run out.
+
+`ContinueChannelViewModel` follows the channel watched last (`LastTvChannel`, the setting `tv.last_channel`) in the same way,
+with a read of its own, since that channel need not be in any list. The player lies over the page, which stays: the
+page hears from `LastTvChannel.Changed` that another channel was watched.
+
+In the App, `OnNowChannels` and `OnNowShelf` tell their list which cards are on screen (`OnNowList.SetShown`) and have the next
+page read as the end comes near. A channel without a color of its own takes one from its logo (`LogoPalette` in Core counts the
+pixels `LogoPalettes` decodes), as the web does. The details lie over the page as `IPageOverlay`, which the window closes
+first on every way back.
+
+### Watching a channel
+
+`ChannelOpener` is the way in: it asks a viewer in a Watch Party to leave it, then opens the player with `PlayRequest.Channel`.
+The player's `ChannelWatchViewModel` follows the channel (`Core/LiveTv/Watch`), and `PlayerViewModel` plays what it is told:
+
+- `ChannelTuner` asks the server what the channel plays, and again when that ends. One question is out at a time, and an answer
+  counts only for the channel it was asked for. It turns errors into waits, so the viewer sees one state (`ChannelTune`).
+- A **scheduled** channel answers with a file of the library and the place in it. It is an ordinary playback
+  (`PlayRequest.OnChannel`) that leaves nothing in the history. `PlayerViewModel` keeps it from running ahead of the channel (`SeekLimitSeconds`).
+- A **live** channel answers that it needs a session. `LiveSessionController` starts one, keeps it with heartbeats, hands the
+  source's one stream over when the viewer changes the channel, tries again after a source fails, and stops it when the
+  viewer leaves. The server ends a session by itself 45 seconds after it last heard of the player.
+- `LiveChannelPlayback` plays the session's HLS stream. The stream's address is itself the right to watch it: mpv gets a loopback
+  address from `MediaProxy` (`MediaRouteScope.SecretDirectory`), and `LogRedactor` takes the address out of any line. mpv
+  seeks a live stream only in what it has cached, so `LiveTimeline` joins that to what the server still keeps, and going
+  further back loads the stream again at that place.
+- `ChannelLineup` reads the channels around the one that plays, for channel up and down, never the whole lineup.
+
+The list of channels beside the picture is a `ChannelTrayViewModel`, made when it opens and gone when it closes. Its rows are a
+`ChannelListWindow`: a stretch of a list that can be thousands long, opened at a channel, a number or an end, read on at both
+ends and let go of at the far one. A row knows its place in the whole list, so `PlacedRowsLayout` in the App lays it out there:
+pages read before the first row held move nothing on screen, and the scroll bar is true. WinUI's own scroll anchoring is off for
+it; the list says itself where the view goes (`Moved`, `Shifted`).
+
+The logo over a scheduled channel's picture is worked out in Core: `ScreenLogos` knows from the position in the program whether it
+is up, and where it stands in a player of any size. `ChannelWatchViewModel` adds the visit to the channel, the controls and the
+profile's setting (`LiveTvScreenLogos`), and `ChannelScreenLogoView` only draws. The picture's shape comes from mpv with the
+engine's snapshots (`PlaybackSnapshot.PictureAspect`).
+
+`ChannelWatchViewModel.Cover` says why there is no picture, and null once there is one. `ILiveSessionServer` stands between the
+controller and the API, so its waits and retries are tested with a clock and no server.
 
 ## Artwork
 
@@ -785,13 +884,12 @@ also walks all live XAML that .NET holds (the reference tracker), so its pause g
   per layout however often a recycled card's badges, status and size changed before it, and keeps a view whose badge draws
   the same but for its word. Shadows are plain borders and copies of the word, not compositor blurs: a grid shows them by
   the hundred while it scrolls.
-- More Episodes' Now Viewing mark (`MediaCard.IsCurrent`) costs the other cards nothing: its ring (the artwork's hairline
-  in the accent and one more pixel inside it, so the artwork keeps its layout) and its pill are made (`x:Load`) for the
-  first marked card only, and its ping is one composition animation that stops while the card is unloaded or parked for
-  reuse (the row's `ElementClearing`). The row centres that card once its list is laid out and the scroller's range
-  reaches it (`RowCentring`), following layout for at most 20 passes, so a row that stays hidden stops listening. A
-  movie's This film mark in its box set's row (`MediaCard.CurrentMark`) is made the same way, by its own `x:Load` element,
-  and does not ping.
+- The marks of a page's own title cost the other cards nothing: a movie's This film in its box set's row
+  (`MediaCard.CurrentMark`) and the ring of a series page's current episode (`MediaCardView.IsCurrentEpisode`, which the
+  row sets as it makes a card and when the episode changes) are made (`x:Load`) for the first marked card only. The rows go
+  to that card once their list is laid out and the scroller's range reaches it (`RowCentring`: in the middle of the box
+  set's row, one card before it at the start of the episodes'), following layout for at most 20 passes, so a row that
+  stays hidden stops listening.
 - A Continue Watching card's New Season pill (`MediaCard.CaptionBadge`) costs the other cards nothing: its line, a caption
   text of its own with the pill after it, is made (`x:Load`) for the first card that has one and stands in for the plain
   caption while it shows; a recycled card without one shows the plain caption again.

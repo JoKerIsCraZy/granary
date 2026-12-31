@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What stands where channels would (the web's GuideEmpty.tsx): why there are none, or that reading them failed, and what helps. -->
+<UserControl
+    x:Class="Granary.App.Controls.LiveTv.TvMessage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    IsTabStop="False">
+
+    <Grid MinHeight="256" Padding="24" CornerRadius="16" BorderThickness="1" BorderBrush="#FF28282E" Background="{StaticResource SiloSurfaceRaisedBrush}">
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="384">
+            <FontIcon Glyph="&#xE7F4;" FontSize="36" Foreground="{StaticResource SiloMutedBrush}" Opacity="0.6" Margin="0,0,0,16" AutomationProperties.AccessibilityView="Raw" />
+            <TextBlock Text="{x:Bind Title, Mode=OneWay}" Visibility="{x:Bind HasText(Title), Mode=OneWay}" FontSize="16" LineHeight="24" TextAlignment="Center" TextWrapping="Wrap"
+                       FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" Foreground="{StaticResource SiloForegroundBrush}"
+                       AutomationProperties.HeadingLevel="Level2" />
+            <TextBlock x:Name="Body" Text="{x:Bind Text, Mode=OneWay}" Visibility="{x:Bind HasText(Text), Mode=OneWay}" FontSize="14" LineHeight="20" Margin="0,4,0,0"
+                       TextAlignment="Center" TextWrapping="Wrap" Foreground="{x:Bind BodyBrush(Title), Mode=OneWay}" />
+            <Button Style="{StaticResource SiloSecondaryButtonStyle}" MinHeight="36" Padding="16,6" Margin="0,16,0,0" HorizontalAlignment="Center"
+                    Content="{x:Bind Action, Mode=OneWay}" Command="{x:Bind Command, Mode=OneWay}" Visibility="{x:Bind HasText(Action), Mode=OneWay}" />
+        </StackPanel>
+    </Grid>
+</UserControl>

@@ -17,17 +17,34 @@ public sealed record PlayerHudLayout
     private const double RailLabelsFrom = 1536;
     private const double WideSliderFrom = 1600;
 
-    private PlayerHudLayout(double width)
+    // What a live channel's row takes with everything in it: the phone remote's icon and a running sleep timer are Granary's own.
+    private const double LiveRowFrom = 560;
+
+    private PlayerHudLayout(double width, bool isLive)
     {
-        IsCompact = width < FullFrom;
-        IsTransportOverPicture = width < TransportInRowFrom;
-        ShowsRailLabels = width >= RailLabelsFrom;
-        ShowsVolumeSlider = width >= SliderFrom;
-        ShowsSettingsLabel = ShowsVolumeSlider || (IsCompact && width >= CompactSettingsLabelFrom);
+        IsLive = isLive;
+        IsNarrow = width < TransportInRowFrom;
         VolumeSliderWidth = width is >= SliderFrom and < WideSliderFrom ? 72 : 96;
         CutsAtChapters = width >= ChapterCutsFrom;
-        IsTight = !CutsAtChapters;
+        ShowsVolumeSlider = width >= SliderFrom;
+        IsCompact = width < (isLive ? LiveRowFrom : FullFrom);
+        if (isLive)
+        {
+            return;
+        }
+        IsTransportOverPicture = IsNarrow;
+        ShowsRailLabels = width >= RailLabelsFrom;
+        ShowsSettingsLabel = ShowsVolumeSlider || (IsCompact && width >= CompactSettingsLabelFrom);
     }
+
+    /// <summary>
+    /// A live channel's controls (the web's <c>LiveControls.tsx</c>): Play and the skips at the left, the few buttons at the
+    /// right, in one row at every width. In the compact layout the volume and the sleep timer are in More.
+    /// </summary>
+    public bool IsLive { get; }
+
+    /// <summary>Below 768 pixels: a channel's Exit loses its word.</summary>
+    public bool IsNarrow { get; }
 
     /// <summary>The compact layout: the times beside the seek bar, and Volume, Audio and Chapters in More.</summary>
     public bool IsCompact { get; }
@@ -51,7 +68,7 @@ public sealed record PlayerHudLayout
     public bool CutsAtChapters { get; }
 
     /// <summary>The narrowest step: less room around the controls and between them.</summary>
-    public bool IsTight { get; }
+    public bool IsTight => !CutsAtChapters;
 
     /// <summary>
     /// Where the transport starts in the compact row: in the middle, or as far left of it as the buttons at the right need.
@@ -61,5 +78,5 @@ public sealed record PlayerHudLayout
         Math.Max(0, Math.Min((width - transport) / 2, width - buttons - gap - transport));
 
     /// <summary>The layout of a player <paramref name="width"/> pixels wide.</summary>
-    public static PlayerHudLayout For(double width) => new(width);
+    public static PlayerHudLayout For(double width, bool isLive = false) => new(width, isLive);
 }

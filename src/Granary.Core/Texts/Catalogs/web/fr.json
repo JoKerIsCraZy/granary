@@ -113,6 +113,24 @@
       "value": "Réessayer"
     }
   ],
+  "detail.error.loadEpisodes": [
+    {
+      "type": 0,
+      "value": "Impossible de charger les épisodes."
+    }
+  ],
+  "error.permission_denied": [
+    {
+      "type": 0,
+      "value": "Vous n’avez pas l’autorisation de faire cela."
+    }
+  ],
+  "error.tv_source_refused": [
+    {
+      "type": 0,
+      "value": "Cette chaîne ne peut pas être lue tant qu’un administrateur n’a pas modifié sa source."
+    }
+  ],
   "home.section.becauseYouEnjoy": [
     {
       "type": 0,
@@ -1917,6 +1935,48 @@
       "value": "SME"
     }
   ],
+  "tv.guide.noListings": [
+    {
+      "type": 0,
+      "value": "Aucune information"
+    }
+  ],
+  "tv.live.refused.limit.conversion_limit": [
+    {
+      "type": 0,
+      "value": "Cette chaîne doit être convertie pour être lue ici, et votre compte ou le serveur a atteint sa limite. Arrêtez un flux sur un autre appareil, ou réessayez plus tard."
+    }
+  ],
+  "tv.live.refused.limit.conversion_off": [
+    {
+      "type": 0,
+      "value": "Cette chaîne doit être convertie pour être lue ici, et la conversion est désactivée pour votre compte ou sur ce serveur. Un administrateur peut l’activer."
+    }
+  ],
+  "tv.live.switchFailed": [
+    {
+      "type": 0,
+      "value": "Impossible de passer à "
+    },
+    {
+      "type": 1,
+      "value": "channel"
+    }
+  ],
+  "tv.search.upcoming": [
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": ", "
+    },
+    {
+      "type": 1,
+      "value": "time"
+    }
+  ],
   "upNext.endOfPlayback": [
     {
       "type": 0,
@@ -2015,6 +2075,12 @@
     {
       "type": 0,
       "value": "Hôte"
+    }
+  ],
+  "watchParty.soloGuard.confirm": [
+    {
+      "type": 0,
+      "value": "Quitter et lire"
     }
   ],
   "watchParty.strip.guest": [
@@ -28989,6 +29055,150 @@
       "value": "Navigation d’administration"
     }
   ],
+  "web.admin.subtitleJobs.auto": [
+    {
+      "type": 0,
+      "value": "Automatique"
+    }
+  ],
+  "web.admin.subtitleJobs.both": [
+    {
+      "type": 0,
+      "value": "Transcription et traduction"
+    }
+  ],
+  "web.admin.subtitleJobs.cancel": [
+    {
+      "type": 0,
+      "value": "Annuler le travail de sous-titres pour "
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
+  "web.admin.subtitleJobs.cancelError": [
+    {
+      "type": 0,
+      "value": "Impossible d’annuler le travail de sous-titres."
+    }
+  ],
+  "web.admin.subtitleJobs.completed": [
+    {
+      "type": 0,
+      "value": "Terminés"
+    }
+  ],
+  "web.admin.subtitleJobs.day": [
+    {
+      "type": 0,
+      "value": "Dernières 24 heures"
+    }
+  ],
+  "web.admin.subtitleJobs.empty": [
+    {
+      "type": 0,
+      "value": "Aucun travail terminé ou échoué sur cette période."
+    }
+  ],
+  "web.admin.subtitleJobs.failed": [
+    {
+      "type": 0,
+      "value": "Échoués"
+    }
+  ],
+  "web.admin.subtitleJobs.file": [
+    {
+      "type": 0,
+      "value": "Fichier "
+    },
+    {
+      "type": 1,
+      "value": "id"
+    }
+  ],
+  "web.admin.subtitleJobs.historyError": [
+    {
+      "type": 0,
+      "value": "Impossible de charger l’historique des travaux de sous-titres."
+    }
+  ],
+  "web.admin.subtitleJobs.languages": [
+    {
+      "type": 0,
+      "value": "Langues principales par travaux terminés"
+    }
+  ],
+  "web.admin.subtitleJobs.loadError": [
+    {
+      "type": 0,
+      "value": "Impossible de charger les travaux de sous-titres."
+    }
+  ],
+  "web.admin.subtitleJobs.month": [
+    {
+      "type": 0,
+      "value": "30 derniers jours"
+    }
+  ],
+  "web.admin.subtitleJobs.more": [
+    {
+      "type": 0,
+      "value": "Afficher plus de travaux"
+    }
+  ],
+  "web.admin.subtitleJobs.period": [
+    {
+      "type": 0,
+      "value": "Période"
+    }
+  ],
+  "web.admin.subtitleJobs.recent": [
+    {
+      "type": 0,
+      "value": "Travaux récents"
+    }
+  ],
+  "web.admin.subtitleJobs.requester": [
+    {
+      "type": 0,
+      "value": "Demandé par "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    }
+  ],
+  "web.admin.subtitleJobs.title": [
+    {
+      "type": 0,
+      "value": "Travaux de sous-titres IA"
+    }
+  ],
+  "web.admin.subtitleJobs.transcribe": [
+    {
+      "type": 0,
+      "value": "Transcription"
+    }
+  ],
+  "web.admin.subtitleJobs.translate": [
+    {
+      "type": 0,
+      "value": "Traduction"
+    }
+  ],
+  "web.admin.subtitleJobs.unknownRequester": [
+    {
+      "type": 0,
+      "value": "Compte demandeur inconnu"
+    }
+  ],
+  "web.admin.subtitleJobs.week": [
+    {
+      "type": 0,
+      "value": "7 derniers jours"
+    }
+  ],
   "web.admin.tasks.actions.runNow": [
     {
       "type": 0,
@@ -37982,6 +38192,12 @@
       "value": "Marquer comme vu"
     }
   ],
+  "web.detail.actions.more": [
+    {
+      "type": 0,
+      "value": "Plus"
+    }
+  ],
   "web.detail.actions.moreActions": [
     {
       "type": 0,
@@ -38361,12 +38577,6 @@
       "value": " vus"
     }
   ],
-  "web.detail.breadcrumb.label": [
-    {
-      "type": 0,
-      "value": "Fil d’Ariane"
-    }
-  ],
   "web.detail.carousel.scrollLeft": [
     {
       "type": 0,
@@ -38401,6 +38611,18 @@
     {
       "type": 0,
       "value": "Réalisation"
+    }
+  ],
+  "web.detail.castCrew.directors": [
+    {
+      "type": 0,
+      "value": "Réalisation"
+    }
+  ],
+  "web.detail.castCrew.producers": [
+    {
+      "type": 0,
+      "value": "Production"
     }
   ],
   "web.detail.castCrew.writer": [
@@ -38465,33 +38687,7 @@
       "value": "Épisodes"
     }
   ],
-  "web.detail.episodes.moreEpisodes": [
-    {
-      "type": 0,
-      "value": "Plus d’épisodes"
-    }
-  ],
-  "web.detail.episodes.nowViewing": [
-    {
-      "type": 0,
-      "value": "Épisode actuel"
-    }
-  ],
-  "web.detail.episodes.numbered": [
-    {
-      "type": 0,
-      "value": "Épisode "
-    },
-    {
-      "type": 1,
-      "value": "episode"
-    }
-  ],
-  "web.detail.episodes.numberedRange": [
-    {
-      "type": 0,
-      "value": "Épisodes "
-    },
+  "web.detail.episodes.numberRange": [
     {
       "type": 1,
       "value": "start"
@@ -38503,6 +38699,16 @@
     {
       "type": 1,
       "value": "end"
+    }
+  ],
+  "web.detail.episodes.numbered": [
+    {
+      "type": 0,
+      "value": "Épisode "
+    },
+    {
+      "type": 1,
+      "value": "episode"
     }
   ],
   "web.detail.episodes.partCode": [
@@ -38789,6 +38995,236 @@
       "value": "Vidéo"
     }
   ],
+  "web.detail.missing.aired": [
+    {
+      "type": 0,
+      "value": "Diffusé le "
+    },
+    {
+      "type": 1,
+      "value": "date"
+    }
+  ],
+  "web.detail.missing.cardLabel": [
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": ", manquant, diffusé le "
+    },
+    {
+      "type": 1,
+      "value": "date"
+    }
+  ],
+  "web.detail.missing.fold": [
+    {
+      "type": 0,
+      "value": "Replier"
+    }
+  ],
+  "web.detail.missing.notifyHint": [
+    {
+      "type": 1,
+      "value": "season"
+    },
+    {
+      "type": 0,
+      "value": " a déjà été demandée. Recevez une notification lorsque la demande sera terminée"
+    }
+  ],
+  "web.detail.missing.notifyMe": [
+    {
+      "type": 0,
+      "value": "Me prévenir"
+    }
+  ],
+  "web.detail.missing.notifying": [
+    {
+      "type": 0,
+      "value": "Notification activée"
+    }
+  ],
+  "web.detail.missing.request": [
+    {
+      "type": 0,
+      "value": "Demander"
+    }
+  ],
+  "web.detail.missing.requestHint": [
+    {
+      "type": 0,
+      "value": "Demande "
+    },
+    {
+      "type": 1,
+      "value": "season"
+    },
+    {
+      "type": 0,
+      "value": " pour ses épisodes manquants"
+    }
+  ],
+  "web.detail.missing.requested": [
+    {
+      "type": 0,
+      "value": "Demandée"
+    }
+  ],
+  "web.detail.missing.requesting": [
+    {
+      "type": 0,
+      "value": "Demande en cours…"
+    }
+  ],
+  "web.detail.missing.showAll": [
+    {
+      "type": 0,
+      "value": "Tout afficher"
+    }
+  ],
+  "web.detail.missing.stackAired": [
+    {
+      "type": 0,
+      "value": "Diffusion : "
+    },
+    {
+      "type": 1,
+      "value": "first"
+    },
+    {
+      "type": 0,
+      "value": " – "
+    },
+    {
+      "type": 1,
+      "value": "last"
+    }
+  ],
+  "web.detail.missing.stackCount": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " épisode manquant"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " d’épisodes manquants"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " épisodes manquants"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.detail.missing.stackLabel": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " épisode manquant"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " d’épisodes manquants"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " épisodes manquants"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    },
+    {
+      "type": 0,
+      "value": ", de "
+    },
+    {
+      "type": 1,
+      "value": "first"
+    },
+    {
+      "type": 0,
+      "value": " à "
+    },
+    {
+      "type": 1,
+      "value": "last"
+    },
+    {
+      "type": 0,
+      "value": ". Tout afficher."
+    }
+  ],
+  "web.detail.missing.stopNotifyHint": [
+    {
+      "type": 1,
+      "value": "season"
+    },
+    {
+      "type": 0,
+      "value": " a déjà été demandée. Désactivez les notifications pour toute la demande"
+    }
+  ],
+  "web.detail.missing.tag": [
+    {
+      "type": 0,
+      "value": "Manquant"
+    }
+  ],
   "web.detail.overview.createdBy": [
     {
       "type": 0,
@@ -38955,50 +39391,14 @@
       "value": "Ne plus me prévenir"
     }
   ],
-  "web.detail.seasons.episodeCount": [
+  "web.detail.seasons.backToSeries": [
     {
-      "type": 6,
-      "value": "count",
-      "options": {
-        "one": {
-          "value": [
-            {
-              "type": 1,
-              "value": "count_text"
-            },
-            {
-              "type": 0,
-              "value": " épisode"
-            }
-          ]
-        },
-        "many": {
-          "value": [
-            {
-              "type": 1,
-              "value": "count_text"
-            },
-            {
-              "type": 0,
-              "value": " d’épisodes"
-            }
-          ]
-        },
-        "other": {
-          "value": [
-            {
-              "type": 1,
-              "value": "count_text"
-            },
-            {
-              "type": 0,
-              "value": " épisodes"
-            }
-          ]
-        }
-      },
-      "offset": 0,
-      "pluralType": "cardinal"
+      "type": 0,
+      "value": "← Retour à "
+    },
+    {
+      "type": 1,
+      "value": "title"
     }
   ],
   "web.detail.seasons.heading": [
@@ -39007,10 +39407,22 @@
       "value": "Saisons"
     }
   ],
+  "web.detail.seasons.navigationRegion": [
+    {
+      "type": 0,
+      "value": "Saisons et épisodes"
+    }
+  ],
   "web.detail.seasons.noEpisodes": [
     {
       "type": 0,
       "value": "Aucun épisode n’est encore disponible pour cette saison."
+    }
+  ],
+  "web.detail.seasons.notFound": [
+    {
+      "type": 0,
+      "value": "Saison introuvable"
     }
   ],
   "web.detail.seasons.numbered": [
@@ -39033,16 +39445,6 @@
     {
       "type": 0,
       "value": "Épisodes spéciaux"
-    }
-  ],
-  "web.detail.seasons.totalCount": [
-    {
-      "type": 1,
-      "value": "count"
-    },
-    {
-      "type": 0,
-      "value": " au total"
     }
   ],
   "web.detail.seasons.watchedProgress": [
@@ -39133,6 +39535,18 @@
       "value": "Distribution et équipe"
     }
   ],
+  "web.detail.separator.dot": [
+    {
+      "type": 0,
+      "value": "·"
+    }
+  ],
+  "web.detail.separator.list": [
+    {
+      "type": 0,
+      "value": ", "
+    }
+  ],
   "web.detail.subtitles.button": [
     {
       "type": 0,
@@ -39201,6 +39615,103 @@
     {
       "type": 0,
       "value": "Lecteur vidéo de la bande-annonce"
+    }
+  ],
+  "web.detail.upcoming.airs": [
+    {
+      "type": 0,
+      "value": "Diffusion – "
+    },
+    {
+      "type": 1,
+      "value": "date"
+    }
+  ],
+  "web.detail.upcoming.airsToday": [
+    {
+      "type": 0,
+      "value": "Diffusé aujourd’hui"
+    }
+  ],
+  "web.detail.upcoming.cardLabel": [
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": ", diffusion le "
+    },
+    {
+      "type": 1,
+      "value": "date"
+    }
+  ],
+  "web.detail.upcoming.inDays": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "dans "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " jour"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "dans "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " de jours"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "dans "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " jours"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.detail.upcoming.tag": [
+    {
+      "type": 0,
+      "value": "À venir"
+    }
+  ],
+  "web.detail.upcoming.tomorrow": [
+    {
+      "type": 0,
+      "value": "demain"
     }
   ],
   "web.detail.versions.fileIdFallback": [
@@ -47382,6 +47893,12 @@
       "value": "Le lien d’invitation n’est pas encore prêt."
     }
   ],
+  "web.player.room.leave": [
+    {
+      "type": 0,
+      "value": "Quitter la Watch Party"
+    }
+  ],
   "web.player.room.noticeTitle": [
     {
       "type": 0,
@@ -51012,6 +51529,12 @@
     {
       "type": 0,
       "value": "Aucun résultat"
+    }
+  ],
+  "web.search.placeholder": [
+    {
+      "type": 0,
+      "value": "Rechercher…"
     }
   ],
   "web.search.placeholderProminent": [
@@ -55791,6 +56314,12 @@
       "value": "Ce serveur n’autorise pas la modification du minutage des sous-titres."
     }
   ],
+  "web.subtitles.menu.tracksLabel": [
+    {
+      "type": 0,
+      "value": "Pistes de sous-titres"
+    }
+  ],
   "web.subtitles.menu.translateWithAi": [
     {
       "type": 0,
@@ -56824,10 +57353,1570 @@
       "value": "Importation…"
     }
   ],
+  "web.tv.block.seconds": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " s"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " s"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " s"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.tv.cell.timeRange": [
+    {
+      "type": 1,
+      "value": "start"
+    },
+    {
+      "type": 0,
+      "value": " – "
+    },
+    {
+      "type": 1,
+      "value": "end"
+    }
+  ],
+  "web.tv.cell.unavailable": [
+    {
+      "type": 0,
+      "value": "Aucun programme prévu"
+    }
+  ],
+  "web.tv.channel.addFavorite": [
+    {
+      "type": 0,
+      "value": "Ajouter "
+    },
+    {
+      "type": 1,
+      "value": "channel"
+    },
+    {
+      "type": 0,
+      "value": " aux favoris"
+    }
+  ],
+  "web.tv.channel.removeFavorite": [
+    {
+      "type": 0,
+      "value": "Retirer "
+    },
+    {
+      "type": 1,
+      "value": "channel"
+    },
+    {
+      "type": 0,
+      "value": " des favoris"
+    }
+  ],
+  "web.tv.channel.watch": [
+    {
+      "type": 0,
+      "value": "Regarder "
+    },
+    {
+      "type": 1,
+      "value": "channel"
+    }
+  ],
+  "web.tv.collections.description": [
+    {
+      "type": 0,
+      "value": "Désactivez une collection pour retirer ses chaînes de votre guide. Les chaînes favorites restent."
+    }
+  ],
+  "web.tv.collections.empty": [
+    {
+      "type": 0,
+      "value": "Aucune collection."
+    }
+  ],
+  "web.tv.collections.hidden": [
+    {
+      "type": 0,
+      "value": "Masquée"
+    }
+  ],
+  "web.tv.collections.hiddenToast": [
+    {
+      "type": 0,
+      "value": "La collection "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " est masquée dans votre guide."
+    }
+  ],
+  "web.tv.collections.hiddenToastHint": [
+    {
+      "type": 0,
+      "value": "Vous pourrez la réafficher plus tard depuis Collections."
+    }
+  ],
+  "web.tv.collections.loadFailed": [
+    {
+      "type": 0,
+      "value": "Impossible de charger les collections."
+    }
+  ],
+  "web.tv.collections.manage": [
+    {
+      "type": 0,
+      "value": "Gérer les collections"
+    }
+  ],
+  "web.tv.collections.saveFailed": [
+    {
+      "type": 0,
+      "value": "Impossible de mettre à jour la collection."
+    }
+  ],
+  "web.tv.collections.title": [
+    {
+      "type": 0,
+      "value": "Collections"
+    }
+  ],
+  "web.tv.collections.undo": [
+    {
+      "type": 0,
+      "value": "Annuler"
+    }
+  ],
+  "web.tv.collections.undoFailed": [
+    {
+      "type": 0,
+      "value": "Impossible de réafficher "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": ". Réactivez-la dans Collections."
+    }
+  ],
+  "web.tv.continue.label": [
+    {
+      "type": 0,
+      "value": "Reprendre la lecture"
+    }
+  ],
+  "web.tv.continue.resume": [
+    {
+      "type": 0,
+      "value": "Reprendre"
+    }
+  ],
+  "web.tv.credit.actor": [
+    {
+      "type": 0,
+      "value": "Distribution"
+    }
+  ],
+  "web.tv.credit.adapter": [
+    {
+      "type": 0,
+      "value": "Adaptation"
+    }
+  ],
+  "web.tv.credit.commentator": [
+    {
+      "type": 0,
+      "value": "Commentaires"
+    }
+  ],
+  "web.tv.credit.composer": [
+    {
+      "type": 0,
+      "value": "Musique"
+    }
+  ],
+  "web.tv.credit.director": [
+    {
+      "type": 0,
+      "value": "Réalisation"
+    }
+  ],
+  "web.tv.credit.editor": [
+    {
+      "type": 0,
+      "value": "Montage"
+    }
+  ],
+  "web.tv.credit.guest": [
+    {
+      "type": 0,
+      "value": "Invités"
+    }
+  ],
+  "web.tv.credit.presenter": [
+    {
+      "type": 0,
+      "value": "Présentation"
+    }
+  ],
+  "web.tv.credit.producer": [
+    {
+      "type": 0,
+      "value": "Production"
+    }
+  ],
+  "web.tv.credit.writer": [
+    {
+      "type": 0,
+      "value": "Scénario"
+    }
+  ],
+  "web.tv.detail.afterThis": [
+    {
+      "type": 0,
+      "value": "Après ce programme sur "
+    },
+    {
+      "type": 1,
+      "value": "channel"
+    }
+  ],
+  "web.tv.detail.credits": [
+    {
+      "type": 0,
+      "value": "Distribution et équipe"
+    }
+  ],
+  "web.tv.detail.less": [
+    {
+      "type": 0,
+      "value": "Moins"
+    }
+  ],
+  "web.tv.detail.live": [
+    {
+      "type": 0,
+      "value": "En direct"
+    }
+  ],
+  "web.tv.detail.more": [
+    {
+      "type": 0,
+      "value": "Plus"
+    }
+  ],
+  "web.tv.detail.onNow": [
+    {
+      "type": 0,
+      "value": "En cours"
+    }
+  ],
+  "web.tv.detail.openInLibrary": [
+    {
+      "type": 0,
+      "value": "Ouvrir dans la bibliothèque"
+    }
+  ],
+  "web.tv.detail.premiere": [
+    {
+      "type": 0,
+      "value": "Inédit"
+    }
+  ],
+  "web.tv.detail.starRating": [
+    {
+      "type": 0,
+      "value": "Note : "
+    },
+    {
+      "type": 1,
+      "value": "rating"
+    }
+  ],
+  "web.tv.detail.title": [
+    {
+      "type": 0,
+      "value": "Détails du programme"
+    }
+  ],
+  "web.tv.detail.upNext": [
+    {
+      "type": 0,
+      "value": "À suivre sur "
+    },
+    {
+      "type": 1,
+      "value": "channel"
+    }
+  ],
+  "web.tv.detail.watch": [
+    {
+      "type": 0,
+      "value": "Regarder"
+    }
+  ],
+  "web.tv.detail.watchNow": [
+    {
+      "type": 0,
+      "value": "Regarder ce qui passe en ce moment"
+    }
+  ],
+  "web.tv.favorite.saveFailed": [
+    {
+      "type": 0,
+      "value": "Impossible de mettre à jour les favoris."
+    }
+  ],
+  "web.tv.groups.all": [
+    {
+      "type": 0,
+      "value": "Tous les groupes"
+    }
+  ],
+  "web.tv.groups.browse": [
+    {
+      "type": 0,
+      "value": "Parcourir par groupe"
+    }
+  ],
+  "web.tv.groups.empty.body": [
+    {
+      "type": 0,
+      "value": "Ses chaînes ont peut-être été déplacées vers un autre groupe. Choisissez un autre groupe ou affichez tous les groupes."
+    }
+  ],
+  "web.tv.groups.empty.title": [
+    {
+      "type": 0,
+      "value": "Aucune chaîne dans ce groupe"
+    }
+  ],
+  "web.tv.groups.emptyWith.body": [
+    {
+      "type": 0,
+      "value": "Aucune chaîne de ce groupe ne figure aussi dans vos favoris ou dans la collection choisie."
+    }
+  ],
+  "web.tv.groups.emptyWith.title": [
+    {
+      "type": 0,
+      "value": "Aucune chaîne ne correspond"
+    }
+  ],
+  "web.tv.groups.find": [
+    {
+      "type": 0,
+      "value": "Rechercher un groupe"
+    }
+  ],
+  "web.tv.groups.none": [
+    {
+      "type": 0,
+      "value": "Aucun groupe ne porte ce nom"
+    }
+  ],
+  "web.tv.groups.remove": [
+    {
+      "type": 0,
+      "value": "Ne plus afficher uniquement "
+    },
+    {
+      "type": 1,
+      "value": "group"
+    }
+  ],
+  "web.tv.groups.title": [
+    {
+      "type": 0,
+      "value": "Groupes"
+    }
+  ],
+  "web.tv.guide.all": [
+    {
+      "type": 0,
+      "value": "Toutes"
+    }
+  ],
+  "web.tv.guide.channelCount": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " chaîne"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " de chaînes"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " chaînes"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.tv.guide.empty.body": [
+    {
+      "type": 0,
+      "value": "Les chaînes configurées par l’administration s’affichent ici."
+    }
+  ],
+  "web.tv.guide.empty.title": [
+    {
+      "type": 0,
+      "value": "Aucune chaîne pour l’instant"
+    }
+  ],
+  "web.tv.guide.emptyCollection.body": [
+    {
+      "type": 0,
+      "value": "Choisissez une autre collection, ou Toutes."
+    }
+  ],
+  "web.tv.guide.emptyCollection.title": [
+    {
+      "type": 0,
+      "value": "Aucune chaîne dans cette collection"
+    }
+  ],
+  "web.tv.guide.emptyFavorites.body": [
+    {
+      "type": 0,
+      "value": "Marquez une chaîne d’une étoile pour qu’elle s’affiche ici."
+    }
+  ],
+  "web.tv.guide.emptyFavorites.title": [
+    {
+      "type": 0,
+      "value": "Aucune chaîne en favoris"
+    }
+  ],
+  "web.tv.guide.favorites": [
+    {
+      "type": 0,
+      "value": "Favoris"
+    }
+  ],
+  "web.tv.guide.filterLabel": [
+    {
+      "type": 0,
+      "value": "Chaînes affichées"
+    }
+  ],
+  "web.tv.guide.hideCollection": [
+    {
+      "type": 0,
+      "value": "Masquer la collection"
+    }
+  ],
+  "web.tv.guide.tomorrow": [
+    {
+      "type": 0,
+      "value": "Demain"
+    }
+  ],
+  "web.tv.kind.documentary": [
+    {
+      "type": 0,
+      "value": "Documentaire"
+    }
+  ],
+  "web.tv.kind.kids": [
+    {
+      "type": 0,
+      "value": "Jeunesse"
+    }
+  ],
+  "web.tv.kind.movie": [
+    {
+      "type": 0,
+      "value": "Film"
+    }
+  ],
+  "web.tv.kind.music": [
+    {
+      "type": 0,
+      "value": "Musique"
+    }
+  ],
+  "web.tv.kind.news": [
+    {
+      "type": 0,
+      "value": "Info"
+    }
+  ],
+  "web.tv.kind.series": [
+    {
+      "type": 0,
+      "value": "Série"
+    }
+  ],
+  "web.tv.kind.shopping": [
+    {
+      "type": 0,
+      "value": "Téléachat"
+    }
+  ],
+  "web.tv.kind.sports": [
+    {
+      "type": 0,
+      "value": "Sport"
+    }
+  ],
+  "web.tv.lastTuned.resume": [
+    {
+      "type": 0,
+      "value": "Reprendre "
+    },
+    {
+      "type": 1,
+      "value": "channel"
+    }
+  ],
+  "web.tv.live.atLive": [
+    {
+      "type": 0,
+      "value": "En direct"
+    }
+  ],
+  "web.tv.live.behind": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " seconde de retard sur le direct"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " de secondes de retard sur le direct"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " secondes de retard sur le direct"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.tv.live.behindMinutes": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " minute de retard sur le direct"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " de minutes de retard sur le direct"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " minutes de retard sur le direct"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.tv.live.captions.off": [
+    {
+      "type": 0,
+      "value": "Désactiver les sous-titres"
+    }
+  ],
+  "web.tv.live.captions.on": [
+    {
+      "type": 0,
+      "value": "Activer les sous-titres"
+    }
+  ],
+  "web.tv.live.cover.connecting": [
+    {
+      "type": 0,
+      "value": "Connexion à la chaîne"
+    }
+  ],
+  "web.tv.live.cover.loading": [
+    {
+      "type": 0,
+      "value": "Chargement de l’image"
+    }
+  ],
+  "web.tv.live.ended.access": [
+    {
+      "type": 0,
+      "value": "Ce profil n’est plus autorisé à regarder cette chaîne ou ce qui y est diffusé en ce moment."
+    }
+  ],
+  "web.tv.live.ended.expired": [
+    {
+      "type": 0,
+      "value": "Elle s’est arrêtée faute de signe que quelqu’un regardait. Réessayez pour continuer à regarder."
+    }
+  ],
+  "web.tv.live.ended.interrupted": [
+    {
+      "type": 0,
+      "value": "La chaîne a été interrompue et n’a pas repris. Réessayez dans un instant."
+    }
+  ],
+  "web.tv.live.ended.outranked": [
+    {
+      "type": 0,
+      "value": "La limite de flux en direct a été atteinte. Réessayez plus tard."
+    }
+  ],
+  "web.tv.live.ended.repeatingClip": [
+    {
+      "type": 0,
+      "value": "La source envoie un clip en boucle. Le compte associé a peut-être expiré ou atteint sa limite de connexions."
+    }
+  ],
+  "web.tv.live.ended.replaced": [
+    {
+      "type": 0,
+      "value": "Ce lecteur a lancé une autre chaîne."
+    }
+  ],
+  "web.tv.live.ended.signedOut": [
+    {
+      "type": 0,
+      "value": "Votre session a été fermée, ou le profil a changé."
+    }
+  ],
+  "web.tv.live.ended.sourceChanged": [
+    {
+      "type": 0,
+      "value": "Un administrateur a modifié cette chaîne. La liste des chaînes a été rechargée."
+    }
+  ],
+  "web.tv.live.ended.stopped": [
+    {
+      "type": 0,
+      "value": "Elle a été arrêtée."
+    }
+  ],
+  "web.tv.live.ended.stoppedByAdmin": [
+    {
+      "type": 0,
+      "value": "Un administrateur a arrêté ce flux. Vous pouvez relancer la chaîne."
+    }
+  ],
+  "web.tv.live.ended.title": [
+    {
+      "type": 0,
+      "value": "La chaîne s’est arrêtée"
+    }
+  ],
+  "web.tv.live.leftWindow": [
+    {
+      "type": 0,
+      "value": "Cette chaîne ne conserve plus ce moment. Lecture à partir du point le plus ancien encore disponible."
+    }
+  ],
+  "web.tv.live.pausedNoWindow": [
+    {
+      "type": 0,
+      "value": "Cette chaîne n’a pas de retour en arrière, la lecture reprend donc en direct."
+    }
+  ],
+  "web.tv.live.pausedPastWindow": [
+    {
+      "type": 0,
+      "value": "Votre pause a duré plus longtemps que ce que cette chaîne conserve. Lecture à partir du point le plus ancien encore disponible."
+    }
+  ],
+  "web.tv.live.reconnecting": [
+    {
+      "type": 0,
+      "value": "Reconnexion à la chaîne"
+    }
+  ],
+  "web.tv.live.refused.disabled.body": [
+    {
+      "type": 0,
+      "value": "Elles sont désactivées sur ce serveur."
+    }
+  ],
+  "web.tv.live.refused.disabled.title": [
+    {
+      "type": 0,
+      "value": "Les chaînes en direct ne sont pas disponibles"
+    }
+  ],
+  "web.tv.live.refused.error.body": [
+    {
+      "type": 0,
+      "value": "Un problème est survenu à son ouverture."
+    }
+  ],
+  "web.tv.live.refused.error.title": [
+    {
+      "type": 0,
+      "value": "La chaîne n’a pas démarré"
+    }
+  ],
+  "web.tv.live.refused.limit.account": [
+    {
+      "type": 0,
+      "value": "Votre compte a atteint sa limite de flux. Arrêtez un flux sur un autre appareil, puis réessayez."
+    }
+  ],
+  "web.tv.live.refused.limit.server": [
+    {
+      "type": 0,
+      "value": "Le serveur lit déjà autant de chaînes en direct que sa configuration le permet. Réessayez quand quelqu’un arrêtera de regarder."
+    }
+  ],
+  "web.tv.live.refused.limit.source": [
+    {
+      "type": 0,
+      "value": "La source de cette chaîne lit déjà autant de chaînes que possible. Réessayez quand quelqu’un arrêtera de regarder, ou choisissez une chaîne déjà en cours de diffusion."
+    }
+  ],
+  "web.tv.live.refused.limit.title": [
+    {
+      "type": 0,
+      "value": "Aucun flux disponible"
+    }
+  ],
+  "web.tv.live.refused.limit.unknown": [
+    {
+      "type": 0,
+      "value": "Réessayez quand quelqu’un arrêtera de regarder."
+    }
+  ],
+  "web.tv.live.refused.repeatingClip.title": [
+    {
+      "type": 0,
+      "value": "La source n’envoie pas cette chaîne"
+    }
+  ],
+  "web.tv.live.refused.unavailable.body": [
+    {
+      "type": 0,
+      "value": "Nouvelle tentative automatique dans un instant."
+    }
+  ],
+  "web.tv.live.refused.unavailable.gaveUp": [
+    {
+      "type": 0,
+      "value": "Elle ne répond plus depuis dix minutes, cette page a donc cessé de réessayer. Réessayez plus tard."
+    }
+  ],
+  "web.tv.live.refused.unavailable.title": [
+    {
+      "type": 0,
+      "value": "La chaîne ne répond pas"
+    }
+  ],
+  "web.tv.live.refused.unavailable.wait": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Sa source a demandé une pause. Nouvelle tentative automatique dans environ "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " minute."
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Sa source a demandé une pause. Nouvelle tentative automatique dans environ "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " de minutes."
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Sa source a demandé une pause. Nouvelle tentative automatique dans environ "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " minutes."
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.tv.live.refused.unreachable.body": [
+    {
+      "type": 0,
+      "value": "Vérifiez votre connexion. La chaîne reprendra là où elle en est quand vous réessaierez."
+    }
+  ],
+  "web.tv.live.refused.unreachable.title": [
+    {
+      "type": 0,
+      "value": "Impossible de joindre le serveur"
+    }
+  ],
+  "web.tv.live.refused.unsupported.body": [
+    {
+      "type": 0,
+      "value": "Son flux est dans un format que ce serveur ne peut pas lire. Un administrateur peut voir les détails dans « Sources »."
+    }
+  ],
+  "web.tv.live.refused.unsupported.title": [
+    {
+      "type": 0,
+      "value": "Cette chaîne ne peut pas être lue"
+    }
+  ],
+  "web.tv.live.restarted": [
+    {
+      "type": 0,
+      "value": "Le flux de la chaîne a redémarré, la lecture reprend donc en direct."
+    }
+  ],
+  "web.tv.live.retry": [
+    {
+      "type": 0,
+      "value": "Réessayer"
+    }
+  ],
+  "web.tv.live.rewind": [
+    {
+      "type": 0,
+      "value": "Retour en arrière"
+    }
+  ],
+  "web.tv.live.starting.long": [
+    {
+      "type": 0,
+      "value": "Ouverture en cours. Cela peut prendre jusqu’à une demi-minute."
+    }
+  ],
+  "web.tv.live.unplayable": [
+    {
+      "type": 0,
+      "value": "Lecture impossible"
+    }
+  ],
+  "web.tv.onNow.details": [
+    {
+      "type": 0,
+      "value": "Détails"
+    }
+  ],
+  "web.tv.onNow.detailsOf": [
+    {
+      "type": 0,
+      "value": "Détails de "
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
+  "web.tv.onNow.layout.cards": [
+    {
+      "type": 0,
+      "value": "Cartes"
+    }
+  ],
+  "web.tv.onNow.layout.label": [
+    {
+      "type": 0,
+      "value": "Disposition"
+    }
+  ],
+  "web.tv.onNow.layout.list": [
+    {
+      "type": 0,
+      "value": "Liste"
+    }
+  ],
+  "web.tv.onNow.layout.shelves": [
+    {
+      "type": 0,
+      "value": "Rangées"
+    }
+  ],
+  "web.tv.onNow.loadFailed": [
+    {
+      "type": 0,
+      "value": "Impossible de charger les programmes en cours."
+    }
+  ],
+  "web.tv.onNow.loading": [
+    {
+      "type": 0,
+      "value": "Chargement des programmes en cours…"
+    }
+  ],
+  "web.tv.onNow.new": [
+    {
+      "type": 0,
+      "value": "Inédit"
+    }
+  ],
+  "web.tv.onNow.nothingNext": [
+    {
+      "type": 0,
+      "value": "Rien de programmé ensuite"
+    }
+  ],
+  "web.tv.onNow.offAir": [
+    {
+      "type": 0,
+      "value": "Hors antenne"
+    }
+  ],
+  "web.tv.onNow.otherChannels": [
+    {
+      "type": 0,
+      "value": "Autres chaînes"
+    }
+  ],
+  "web.tv.onNow.reason.noProgram": [
+    {
+      "type": 0,
+      "value": "Rien à l’antenne pour le moment"
+    }
+  ],
+  "web.tv.onNow.seeAll": [
+    {
+      "type": 0,
+      "value": "Tout voir ("
+    },
+    {
+      "type": 1,
+      "value": "count"
+    },
+    {
+      "type": 0,
+      "value": ")"
+    }
+  ],
+  "web.tv.onNow.seeAllIn": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Voir la "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " chaîne de "
+            },
+            {
+              "type": 1,
+              "value": "name"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Voir les "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " de chaînes de "
+            },
+            {
+              "type": 1,
+              "value": "name"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Voir les "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " chaînes de "
+            },
+            {
+              "type": 1,
+              "value": "name"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.tv.onNow.upNext": [
+    {
+      "type": 0,
+      "value": "À suivre"
+    }
+  ],
+  "web.tv.picker.all": [
+    {
+      "type": 0,
+      "value": "Toutes les chaînes"
+    }
+  ],
+  "web.tv.picker.collections": [
+    {
+      "type": 0,
+      "value": "Collections"
+    }
+  ],
+  "web.tv.picker.find": [
+    {
+      "type": 0,
+      "value": "Rechercher une collection ou un groupe"
+    }
+  ],
+  "web.tv.picker.findCollection": [
+    {
+      "type": 0,
+      "value": "Rechercher une collection"
+    }
+  ],
+  "web.tv.picker.noCollection": [
+    {
+      "type": 0,
+      "value": "Aucune collection ne porte ce nom"
+    }
+  ],
+  "web.tv.picker.none": [
+    {
+      "type": 0,
+      "value": "Aucune collection ni aucun groupe ne porte ce nom"
+    }
+  ],
+  "web.tv.picker.title": [
+    {
+      "type": 0,
+      "value": "Collections et groupes"
+    }
+  ],
+  "web.tv.player.channelDown": [
+    {
+      "type": 0,
+      "value": "Chaîne précédente"
+    }
+  ],
+  "web.tv.player.channelGone.body": [
+    {
+      "type": 0,
+      "value": "Elle a peut-être été supprimée, ou elle ne fait pas partie des chaînes de ce profil."
+    }
+  ],
+  "web.tv.player.channelGone.title": [
+    {
+      "type": 0,
+      "value": "Cette chaîne n’est pas disponible"
+    }
+  ],
+  "web.tv.player.channelUp": [
+    {
+      "type": 0,
+      "value": "Chaîne suivante"
+    }
+  ],
+  "web.tv.player.channels": [
+    {
+      "type": 0,
+      "value": "Chaînes"
+    }
+  ],
+  "web.tv.player.find.label": [
+    {
+      "type": 0,
+      "value": "Rechercher une chaîne"
+    }
+  ],
+  "web.tv.player.find.placeholder": [
+    {
+      "type": 0,
+      "value": "Numéro de chaîne ou programme"
+    }
+  ],
+  "web.tv.player.goLive": [
+    {
+      "type": 0,
+      "value": "Revenir au direct"
+    }
+  ],
+  "web.tv.player.live": [
+    {
+      "type": 0,
+      "value": "En direct"
+    }
+  ],
+  "web.tv.player.nextChannelsFailed": [
+    {
+      "type": 0,
+      "value": "Impossible de charger les chaînes suivantes."
+    }
+  ],
+  "web.tv.player.nothingPlaying.between": [
+    {
+      "type": 0,
+      "value": "Le prochain programme commence bientôt."
+    }
+  ],
+  "web.tv.player.nothingPlaying.body": [
+    {
+      "type": 0,
+      "value": "Rien n’est programmé sur cette chaîne. La lecture démarrera d’elle-même dès qu’un programme commencera."
+    }
+  ],
+  "web.tv.player.nothingPlaying.title": [
+    {
+      "type": 0,
+      "value": "Aucune lecture en ce moment"
+    }
+  ],
+  "web.tv.player.nowPlaying": [
+    {
+      "type": 1,
+      "value": "program"
+    },
+    {
+      "type": 0,
+      "value": " sur "
+    },
+    {
+      "type": 1,
+      "value": "channel"
+    }
+  ],
+  "web.tv.player.previousChannelsFailed": [
+    {
+      "type": 0,
+      "value": "Impossible de charger les chaînes précédentes."
+    }
+  ],
+  "web.tv.player.startFailed.nextProgram": [
+    {
+      "type": 0,
+      "value": "La chaîne reprendra avec le programme suivant."
+    }
+  ],
+  "web.tv.player.startFailed.only4K": [
+    {
+      "type": 0,
+      "value": "Ce programme n’est disponible qu’en 4K et doit être transcodé pour cet appareil, mais le transcodage 4K est désactivé sur ce serveur."
+    }
+  ],
+  "web.tv.player.startFailed.retrying": [
+    {
+      "type": 0,
+      "value": "Nouvelle tentative dans un instant."
+    }
+  ],
+  "web.tv.player.startFailed.title": [
+    {
+      "type": 0,
+      "value": "Ce programme ne peut pas être lu pour le moment"
+    }
+  ],
+  "web.tv.player.title": [
+    {
+      "type": 1,
+      "value": "channel"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 1,
+      "value": "program"
+    }
+  ],
+  "web.tv.player.tuning": [
+    {
+      "type": 0,
+      "value": "Connexion à la chaîne…"
+    }
+  ],
+  "web.tv.player.unreachable.body": [
+    {
+      "type": 0,
+      "value": "Nouvelle tentative…"
+    }
+  ],
+  "web.tv.player.unreachable.title": [
+    {
+      "type": 0,
+      "value": "Impossible de joindre la chaîne"
+    }
+  ],
+  "web.tv.program.titleYear": [
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": " ("
+    },
+    {
+      "type": 1,
+      "value": "year"
+    },
+    {
+      "type": 0,
+      "value": ")"
+    }
+  ],
+  "web.tv.progress.timeLeft": [
+    {
+      "type": 0,
+      "value": "Encore "
+    },
+    {
+      "type": 1,
+      "value": "time"
+    }
+  ],
+  "web.tv.search.checkingPrograms": [
+    {
+      "type": 0,
+      "value": "Vérification des titres des programmes…"
+    }
+  ],
+  "web.tv.search.clear": [
+    {
+      "type": 0,
+      "value": "Effacer la recherche"
+    }
+  ],
+  "web.tv.search.empty.body": [
+    {
+      "type": 0,
+      "value": "Essayez un nom de chaîne, un numéro de chaîne ou un programme en cours ou prévu dans les 24 heures."
+    }
+  ],
+  "web.tv.search.empty.title": [
+    {
+      "type": 0,
+      "value": "Aucune chaîne ne correspond à votre recherche"
+    }
+  ],
+  "web.tv.search.label": [
+    {
+      "type": 0,
+      "value": "Rechercher des chaînes et des programmes"
+    }
+  ],
+  "web.tv.search.placeholder": [
+    {
+      "type": 0,
+      "value": "Rechercher des chaînes ou des programmes"
+    }
+  ],
+  "web.tv.search.refused.body": [
+    {
+      "type": 0,
+      "value": "Essayez un nom plus court ou moins de mots."
+    }
+  ],
+  "web.tv.search.refused.title": [
+    {
+      "type": 0,
+      "value": "Silo ne peut pas lancer cette recherche"
+    }
+  ],
+  "web.tv.timeZone.button": [
+    {
+      "type": 0,
+      "value": "Horaires : "
+    },
+    {
+      "type": 1,
+      "value": "zone"
+    }
+  ],
+  "web.tv.timeZone.description": [
+    {
+      "type": 0,
+      "value": "Choisissez le fuseau horaire dans lequel les horaires de "
+    },
+    {
+      "type": 1,
+      "value": "label"
+    },
+    {
+      "type": 0,
+      "value": " s’affichent pour ce profil."
+    }
+  ],
+  "web.tv.timeZone.device": [
+    {
+      "type": 0,
+      "value": "Utiliser le fuseau horaire de cet appareil"
+    }
+  ],
+  "web.tv.timeZone.refused": [
+    {
+      "type": 0,
+      "value": "Ce serveur ne connaît pas "
+    },
+    {
+      "type": 1,
+      "value": "zone"
+    },
+    {
+      "type": 0,
+      "value": ". Les horaires restent en "
+    },
+    {
+      "type": 1,
+      "value": "current"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "web.tv.timeZone.saveFailed": [
+    {
+      "type": 0,
+      "value": "Impossible d’enregistrer le fuseau horaire."
+    }
+  ],
+  "web.tv.timeZone.specific": [
+    {
+      "type": 0,
+      "value": "Choisir un fuseau horaire"
+    }
+  ],
+  "web.tv.timeZone.title": [
+    {
+      "type": 0,
+      "value": "Fuseau horaire"
+    }
+  ],
+  "web.tv.title": [
+    {
+      "type": 0,
+      "value": "TV en direct"
+    }
+  ],
+  "web.tv.typeFilter.all": [
+    {
+      "type": 0,
+      "value": "Tous les types"
+    }
+  ],
+  "web.tv.typeFilter.empty.body": [
+    {
+      "type": 0,
+      "value": "Les chaînes apparaissent ici lorsqu’elles diffusent un programme de ce type. Choisissez un autre type ou affichez-les toutes."
+    }
+  ],
+  "web.tv.typeFilter.empty.title": [
+    {
+      "type": 0,
+      "value": "Aucun programme de ce type en ce moment"
+    }
+  ],
+  "web.tv.typeFilter.label": [
+    {
+      "type": 0,
+      "value": "Type de programme"
+    }
+  ],
+  "web.tv.typeFilter.named": [
+    {
+      "type": 0,
+      "value": "Type de programme : "
+    },
+    {
+      "type": 1,
+      "value": "type"
+    }
+  ],
+  "web.tv.unavailable.body": [
+    {
+      "type": 0,
+      "value": "Cette fonctionnalité est désactivée sur ce serveur, ou ce profil n’a aucune chaîne."
+    }
+  ],
+  "web.tv.unavailable.title": [
+    {
+      "type": 1,
+      "value": "label"
+    },
+    {
+      "type": 0,
+      "value": " n’est pas disponible"
+    }
+  ],
   "web.ui.close": [
     {
       "type": 0,
       "value": "Fermer"
+    }
+  ],
+  "web.ui.loading": [
+    {
+      "type": 0,
+      "value": "Chargement…"
     }
   ],
   "web.ui.pagination.compact": [

@@ -183,10 +183,11 @@ public sealed partial class PlayerPage
         IsDocked = IsDocked,
         IsMiniView = IsMiniView,
         IsPointerOverWindow = countsMouseOverMiniView && IsMiniView && IsPointerOverWindow(),
-        IsPlaying = ViewModel.IsPlaying,
+        // A channel's cover has no picture for the controls to stand in the way of.
+        IsPlaying = ViewModel.IsPlaying && !ViewModel.IsCovered,
         IsPaused = ViewModel.IsPaused,
         IsBuffering = ViewModel.IsBuffering,
-        IsDraggingSeekBar = SeekBar.IsDragging,
+        IsDraggingSeekBar = SeekBar.IsDragging || LiveTimeline.IsDragging,
         HasOpenMenu = HasOpenMenu(),
         HasKeyboardFocus = HasKeyboardFocusInControls(),
         MovesThroughControls = _movesThroughControls,
@@ -222,7 +223,9 @@ public sealed partial class PlayerPage
         _areControlsVisible = visible;
         _movesThroughControls &= visible;
         TopChrome.Opacity = BottomChrome.Opacity = MiniChrome.Opacity = visible ? 1 : 0;
-        TopChrome.IsHitTestVisible = BottomChrome.IsHitTestVisible = MiniChrome.IsHitTestVisible = visible;
+        // Beside the channel list they only show: a click there closes it.
+        TopChrome.IsHitTestVisible = BottomChrome.IsHitTestVisible = visible && _channelTray is null;
+        MiniChrome.IsHitTestVisible = visible;
         ShowPartyPanel(visible);
         ShowCornerButton();
         LiftSubtitles();
@@ -269,8 +272,8 @@ public sealed partial class PlayerPage
     // Subtitles at the bottom move above the controls while they show, and back down when they fade. The bar's
     // picture has no controls over it.
     private void LiftSubtitles() =>
-        ViewModel.LiftSubtitles(!IsDocked && _areControlsVisible && ActualHeight > 0 && BottomBar.ActualHeight > 0
-            ? BottomBar.ActualHeight / ActualHeight
+        ViewModel.LiftSubtitles(!IsDocked && _areControlsVisible && PictureHeight > 0 && BottomBar.ActualHeight > 0
+            ? BottomBar.ActualHeight / PictureHeight
             : 0);
 
     private void OnPagePointerMoved(object sender, PointerRoutedEventArgs e) => PointerSeen(e.Pointer.PointerDeviceType);

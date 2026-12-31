@@ -1,13 +1,13 @@
 using System.Globalization;
 using Granary.Core.Api.Catalog;
 using Granary.Core.Texts;
-using Granary.Core.ViewModels.Cards;
 
 namespace Granary.Core.ViewModels.Detail;
 
 /// <summary>
-/// What a season's grid places for the episodes its listing lacks (ItemDetailViewModel.Airings.cs): the gaps between the
-/// episodes it lists, the calendar windows that can name them and those after the last, and the places made of the answers.
+/// What a season's row places for the episodes its listing lacks (ItemDetailViewModel.Airings.cs) on a server that does not
+/// list them itself: the gaps between the episodes it lists, the calendar windows that can name them and those after the last,
+/// and the places made of the answers.
 /// </summary>
 internal static class SeasonGaps
 {
@@ -42,7 +42,7 @@ internal static class SeasonGaps
     /// A place, and the listed episode whose multi-episode file might hold it, which is read before it shows; none for an
     /// episode still to air, or one of a season the listing has nothing of.
     /// </summary>
-    public sealed record Planned(DetailEpisodePlaceholder Place, Episode? HeldBy);
+    public sealed record Planned(UnavailableEpisode Place, Episode? HeldBy);
 
     public static IReadOnlyList<Gap> Find(IReadOnlyList<Episode> listed)
     {
@@ -143,33 +143,34 @@ internal static class SeasonGaps
         return [.. places.OrderBy(p => p.Place.EpisodeNumber).Take(MaxPlaces)];
     }
 
+    /// <summary>Those the listing does not have by now, as a row of its own or in one that plays several.</summary>
+    public static IReadOnlyList<UnavailableEpisode> Unlisted(IReadOnlyList<Episode> listed, IReadOnlyList<UnavailableEpisode> episodes) =>
+        [.. episodes.Where(place => !listed.Any(e => e.Plays(place.EpisodeNumber)))];
+
     /// <summary>
-    /// The listed episodes' entries in the listing's order with the places among them, as a season's grid and an episode's
-    /// More Episodes show them: each place before the first episode numbered after it, the rest at the end, and one whose
-    /// episode the listing now has left out. Entries that do not match the listing one for one come without places.
+    /// The listed episodes' cards in the listing's order with the unavailable ones' among them: each before the first episode
+    /// numbered after it, the rest at the end. Cards that do not match the listing one for one come without others.
     /// </summary>
-    /// <param name="entries">An entry for each of <paramref name="listed"/>, in its order.</param>
-    public static List<TEntry> Among<TEntry>(IReadOnlyList<Episode> listed, IReadOnlyList<TEntry> entries,
-        IReadOnlyList<DetailEpisodePlaceholder> places, Func<DetailEpisodePlaceholder, TEntry> entryOf)
+    /// <param name="cards">A card for each of <paramref name="listed"/>, in its order.</param>
+    /// <param name="others">The unavailable episodes' cards, by number.</param>
+    public static List<DetailEpisodeEntry> Among(IReadOnlyList<Episode> listed, IReadOnlyList<DetailEpisodeEntry> cards,
+        IReadOnlyList<DetailEpisodeEntry> others)
     {
-        List<TEntry> all = new(entries.Count + places.Count);
-        if (listed.Count != entries.Count)
+        if (listed.Count != cards.Count)
         {
-            all.AddRange(entries);
-            return all;
+            return [.. cards];
         }
-        // A row holds its own number and those its video plays after it.
-        var shown = places.Where(p => !listed.Any(e => e.Plays(p.EpisodeNumber))).ToList();
+        List<DetailEpisodeEntry> all = new(cards.Count + others.Count);
         int next = 0;
-        for (int i = 0; i < entries.Count; i++)
+        for (int i = 0; i < cards.Count; i++)
         {
-            while (next < shown.Count && shown[next].EpisodeNumber < listed[i].EpisodeNumber)
+            while (next < others.Count && others[next].FirstNumber < listed[i].EpisodeNumber)
             {
-                all.Add(entryOf(shown[next++]));
+                all.Add(others[next++]);
             }
-            all.Add(entries[i]);
+            all.Add(cards[i]);
         }
-        all.AddRange(shown.Skip(next).Select(entryOf));
+        all.AddRange(others.Skip(next));
         return all;
     }
 
@@ -184,12 +185,9 @@ internal static class SeasonGaps
         var day = Day(airing, zone);
         if (!HasAired(airing, now, today) && day is { } airs)
         {
-            return new(new DetailEpisodePlaceholder(number, IsMissing: false, Code(season, number, airing),
-                AppText.Get("granary.detail.upcomingAirs", ("date", CalendarText.ShortDate(airs))),
-                AppText.Get("granary.detail.upcomingEpisodeName", ("episode", number), ("date", CalendarText.MonthDay(airs)))), null);
+            return new(new UnavailableEpisode(number, IsMissing: false, Code(season, number, airing), airs), null);
         }
-        string? date = day is { } aired ? MediaCardFactory.FormatDate(aired) : null;
-        return new(new DetailEpisodePlaceholder(number, IsMissing: true, Code(season, number, airing), date, MissingName(number)), heldBy);
+        return new(new UnavailableEpisode(number, IsMissing: true, Code(season, number, airing), day), heldBy);
     }
 
     // By its instant when the calendar knows it, else by the day it is listed under; one without either counts as aired.
@@ -197,11 +195,8 @@ internal static class SeasonGaps
         ? at <= now
         : (DateOf(airing.LocalAirDate) ?? DateOf(airing.AirDate)) is not { } day || day < today;
 
-    private static DetailEpisodePlaceholder Missing(int number) =>
-        new(number, IsMissing: true, AppText.Get("web.detail.episodes.numbered", ("episode", number)), null, MissingName(number));
-
-    // "Episode 5, missing", for screen readers.
-    private static string MissingName(int number) => AppText.Get("granary.detail.missingEpisodeName", ("episode", number));
+    private static UnavailableEpisode Missing(int number) =>
+        new(number, IsMissing: true, AppText.Get("web.detail.episodes.numbered", ("episode", number)));
 
     // As an episode card's title: "S01E05 · Title".
     private static string Code(int season, int number, EpisodeAiring airing) => DetailText.EpisodeTitle(season, number, airing.Title);

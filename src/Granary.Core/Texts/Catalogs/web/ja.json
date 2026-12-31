@@ -113,6 +113,24 @@
       "value": "再試行"
     }
   ],
+  "detail.error.loadEpisodes": [
+    {
+      "type": 0,
+      "value": "エピソードを読み込めませんでした。"
+    }
+  ],
+  "error.permission_denied": [
+    {
+      "type": 0,
+      "value": "この操作を行う権限がありません。"
+    }
+  ],
+  "error.tv_source_refused": [
+    {
+      "type": 0,
+      "value": "管理者がソースを変更するまで、このチャンネルは再生できません。"
+    }
+  ],
   "home.section.becauseYouEnjoy": [
     {
       "type": 1,
@@ -1881,6 +1899,48 @@
       "value": "HI"
     }
   ],
+  "tv.guide.noListings": [
+    {
+      "type": 0,
+      "value": "番組情報なし"
+    }
+  ],
+  "tv.live.refused.limit.conversion_limit": [
+    {
+      "type": 0,
+      "value": "このチャンネルをここで再生するには変換が必要ですが、アカウントまたはサーバーが上限に達しています。別のデバイスでストリームを停止するか、しばらくしてからもう一度お試しください。"
+    }
+  ],
+  "tv.live.refused.limit.conversion_off": [
+    {
+      "type": 0,
+      "value": "このチャンネルをここで再生するには変換が必要ですが、アカウントまたはこのサーバーで変換がオフになっています。管理者がオンにできます。"
+    }
+  ],
+  "tv.live.switchFailed": [
+    {
+      "type": 1,
+      "value": "channel"
+    },
+    {
+      "type": 0,
+      "value": "に切り替えられませんでした"
+    }
+  ],
+  "tv.search.upcoming": [
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": "、"
+    },
+    {
+      "type": 1,
+      "value": "time"
+    }
+  ],
   "upNext.endOfPlayback": [
     {
       "type": 0,
@@ -1979,6 +2039,12 @@
     {
       "type": 0,
       "value": "ホスト"
+    }
+  ],
+  "watchParty.soloGuard.confirm": [
+    {
+      "type": 0,
+      "value": "退出して再生"
     }
   ],
   "watchParty.strip.guest": [
@@ -23422,6 +23488,150 @@
       "value": "管理ナビゲーション"
     }
   ],
+  "web.admin.subtitleJobs.auto": [
+    {
+      "type": 0,
+      "value": "自動"
+    }
+  ],
+  "web.admin.subtitleJobs.both": [
+    {
+      "type": 0,
+      "value": "文字起こしと翻訳"
+    }
+  ],
+  "web.admin.subtitleJobs.cancel": [
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": "の字幕ジョブをキャンセル"
+    }
+  ],
+  "web.admin.subtitleJobs.cancelError": [
+    {
+      "type": 0,
+      "value": "字幕ジョブをキャンセルできませんでした。"
+    }
+  ],
+  "web.admin.subtitleJobs.completed": [
+    {
+      "type": 0,
+      "value": "完了"
+    }
+  ],
+  "web.admin.subtitleJobs.day": [
+    {
+      "type": 0,
+      "value": "過去24時間"
+    }
+  ],
+  "web.admin.subtitleJobs.empty": [
+    {
+      "type": 0,
+      "value": "この期間に完了または失敗したジョブはありません。"
+    }
+  ],
+  "web.admin.subtitleJobs.failed": [
+    {
+      "type": 0,
+      "value": "失敗"
+    }
+  ],
+  "web.admin.subtitleJobs.file": [
+    {
+      "type": 0,
+      "value": "ファイル"
+    },
+    {
+      "type": 1,
+      "value": "id"
+    }
+  ],
+  "web.admin.subtitleJobs.historyError": [
+    {
+      "type": 0,
+      "value": "字幕ジョブの履歴を読み込めませんでした。"
+    }
+  ],
+  "web.admin.subtitleJobs.languages": [
+    {
+      "type": 0,
+      "value": "完了したジョブの多い言語"
+    }
+  ],
+  "web.admin.subtitleJobs.loadError": [
+    {
+      "type": 0,
+      "value": "字幕ジョブを読み込めませんでした。"
+    }
+  ],
+  "web.admin.subtitleJobs.month": [
+    {
+      "type": 0,
+      "value": "過去30日"
+    }
+  ],
+  "web.admin.subtitleJobs.more": [
+    {
+      "type": 0,
+      "value": "ジョブをさらに表示"
+    }
+  ],
+  "web.admin.subtitleJobs.period": [
+    {
+      "type": 0,
+      "value": "期間"
+    }
+  ],
+  "web.admin.subtitleJobs.recent": [
+    {
+      "type": 0,
+      "value": "最近のジョブ"
+    }
+  ],
+  "web.admin.subtitleJobs.requester": [
+    {
+      "type": 0,
+      "value": "リクエスト元："
+    },
+    {
+      "type": 1,
+      "value": "name"
+    }
+  ],
+  "web.admin.subtitleJobs.title": [
+    {
+      "type": 0,
+      "value": "AI字幕ジョブ"
+    }
+  ],
+  "web.admin.subtitleJobs.transcribe": [
+    {
+      "type": 0,
+      "value": "文字起こし"
+    }
+  ],
+  "web.admin.subtitleJobs.translate": [
+    {
+      "type": 0,
+      "value": "翻訳"
+    }
+  ],
+  "web.admin.subtitleJobs.unknownRequester": [
+    {
+      "type": 0,
+      "value": "不明なリクエスト元"
+    }
+  ],
+  "web.admin.subtitleJobs.week": [
+    {
+      "type": 0,
+      "value": "過去7日"
+    }
+  ],
   "web.admin.tasks.actions.runNow": [
     {
       "type": 0,
@@ -31380,6 +31590,12 @@
       "value": "視聴済みにする"
     }
   ],
+  "web.detail.actions.more": [
+    {
+      "type": 0,
+      "value": "その他"
+    }
+  ],
   "web.detail.actions.moreActions": [
     {
       "type": 0,
@@ -31697,12 +31913,6 @@
       "value": "本視聴済み"
     }
   ],
-  "web.detail.breadcrumb.label": [
-    {
-      "type": 0,
-      "value": "パンくずリスト"
-    }
-  ],
   "web.detail.carousel.scrollLeft": [
     {
       "type": 0,
@@ -31737,6 +31947,18 @@
     {
       "type": 0,
       "value": "監督"
+    }
+  ],
+  "web.detail.castCrew.directors": [
+    {
+      "type": 0,
+      "value": "監督"
+    }
+  ],
+  "web.detail.castCrew.producers": [
+    {
+      "type": 0,
+      "value": "プロデューサー"
     }
   ],
   "web.detail.castCrew.writer": [
@@ -31801,33 +32023,7 @@
       "value": "エピソード"
     }
   ],
-  "web.detail.episodes.moreEpisodes": [
-    {
-      "type": 0,
-      "value": "その他のエピソード"
-    }
-  ],
-  "web.detail.episodes.nowViewing": [
-    {
-      "type": 0,
-      "value": "表示中"
-    }
-  ],
-  "web.detail.episodes.numbered": [
-    {
-      "type": 0,
-      "value": "エピソード"
-    },
-    {
-      "type": 1,
-      "value": "episode"
-    }
-  ],
-  "web.detail.episodes.numberedRange": [
-    {
-      "type": 0,
-      "value": "エピソード"
-    },
+  "web.detail.episodes.numberRange": [
     {
       "type": 1,
       "value": "start"
@@ -31839,6 +32035,16 @@
     {
       "type": 1,
       "value": "end"
+    }
+  ],
+  "web.detail.episodes.numbered": [
+    {
+      "type": 0,
+      "value": "エピソード"
+    },
+    {
+      "type": 1,
+      "value": "episode"
     }
   ],
   "web.detail.episodes.partCode": [
@@ -32101,6 +32307,204 @@
       "value": "映像"
     }
   ],
+  "web.detail.missing.aired": [
+    {
+      "type": 1,
+      "value": "date"
+    },
+    {
+      "type": 0,
+      "value": "放送"
+    }
+  ],
+  "web.detail.missing.cardLabel": [
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": "、欠落、"
+    },
+    {
+      "type": 1,
+      "value": "date"
+    },
+    {
+      "type": 0,
+      "value": "放送"
+    }
+  ],
+  "web.detail.missing.fold": [
+    {
+      "type": 0,
+      "value": "折りたたむ"
+    }
+  ],
+  "web.detail.missing.notifyHint": [
+    {
+      "type": 1,
+      "value": "season"
+    },
+    {
+      "type": 0,
+      "value": "はリクエスト済みです。リクエストが完了したら通知を受け取ります"
+    }
+  ],
+  "web.detail.missing.notifyMe": [
+    {
+      "type": 0,
+      "value": "通知を受け取る"
+    }
+  ],
+  "web.detail.missing.notifying": [
+    {
+      "type": 0,
+      "value": "通知オン"
+    }
+  ],
+  "web.detail.missing.request": [
+    {
+      "type": 0,
+      "value": "リクエスト"
+    }
+  ],
+  "web.detail.missing.requestHint": [
+    {
+      "type": 0,
+      "value": "欠落しているエピソードのために"
+    },
+    {
+      "type": 1,
+      "value": "season"
+    },
+    {
+      "type": 0,
+      "value": "をリクエストします"
+    }
+  ],
+  "web.detail.missing.requested": [
+    {
+      "type": 0,
+      "value": "リクエスト済み"
+    }
+  ],
+  "web.detail.missing.requesting": [
+    {
+      "type": 0,
+      "value": "リクエスト中…"
+    }
+  ],
+  "web.detail.missing.showAll": [
+    {
+      "type": 0,
+      "value": "すべて表示"
+    }
+  ],
+  "web.detail.missing.stackAired": [
+    {
+      "type": 1,
+      "value": "first"
+    },
+    {
+      "type": 0,
+      "value": " – "
+    },
+    {
+      "type": 1,
+      "value": "last"
+    },
+    {
+      "type": 0,
+      "value": "放送"
+    }
+  ],
+  "web.detail.missing.stackCount": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "欠落エピソード"
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": "話"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.detail.missing.stackLabel": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "欠落エピソード"
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": "話"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    },
+    {
+      "type": 0,
+      "value": "、"
+    },
+    {
+      "type": 1,
+      "value": "first"
+    },
+    {
+      "type": 0,
+      "value": "から"
+    },
+    {
+      "type": 1,
+      "value": "last"
+    },
+    {
+      "type": 0,
+      "value": "。すべて表示。"
+    }
+  ],
+  "web.detail.missing.stopNotifyHint": [
+    {
+      "type": 1,
+      "value": "season"
+    },
+    {
+      "type": 0,
+      "value": "はリクエスト済みです。このリクエスト全体の通知をオフにします"
+    }
+  ],
+  "web.detail.missing.tag": [
+    {
+      "type": 0,
+      "value": "欠落"
+    }
+  ],
   "web.detail.overview.createdBy": [
     {
       "type": 0,
@@ -32243,26 +32647,18 @@
       "value": "通知を停止"
     }
   ],
-  "web.detail.seasons.episodeCount": [
+  "web.detail.seasons.backToSeries": [
     {
-      "type": 6,
-      "value": "count",
-      "options": {
-        "other": {
-          "value": [
-            {
-              "type": 1,
-              "value": "count_text"
-            },
-            {
-              "type": 0,
-              "value": "エピソード"
-            }
-          ]
-        }
-      },
-      "offset": 0,
-      "pluralType": "cardinal"
+      "type": 0,
+      "value": "← "
+    },
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": "に戻る"
     }
   ],
   "web.detail.seasons.heading": [
@@ -32271,10 +32667,22 @@
       "value": "シーズン"
     }
   ],
+  "web.detail.seasons.navigationRegion": [
+    {
+      "type": 0,
+      "value": "シーズンとエピソード"
+    }
+  ],
   "web.detail.seasons.noEpisodes": [
     {
       "type": 0,
       "value": "このシーズンで視聴できるエピソードはまだありません。"
+    }
+  ],
+  "web.detail.seasons.notFound": [
+    {
+      "type": 0,
+      "value": "シーズンが見つかりません"
     }
   ],
   "web.detail.seasons.numbered": [
@@ -32297,20 +32705,6 @@
     {
       "type": 0,
       "value": "特別編"
-    }
-  ],
-  "web.detail.seasons.totalCount": [
-    {
-      "type": 0,
-      "value": "全"
-    },
-    {
-      "type": 1,
-      "value": "count"
-    },
-    {
-      "type": 0,
-      "value": "件"
     }
   ],
   "web.detail.seasons.watchedProgress": [
@@ -32359,6 +32753,18 @@
     {
       "type": 0,
       "value": "キャスト＆スタッフ"
+    }
+  ],
+  "web.detail.separator.dot": [
+    {
+      "type": 0,
+      "value": "·"
+    }
+  ],
+  "web.detail.separator.list": [
+    {
+      "type": 0,
+      "value": "、"
     }
   ],
   "web.detail.subtitles.button": [
@@ -32429,6 +32835,73 @@
     {
       "type": 0,
       "value": "予告編の動画プレーヤー"
+    }
+  ],
+  "web.detail.upcoming.airs": [
+    {
+      "type": 0,
+      "value": "放送予定 – "
+    },
+    {
+      "type": 1,
+      "value": "date"
+    }
+  ],
+  "web.detail.upcoming.airsToday": [
+    {
+      "type": 0,
+      "value": "今日放送"
+    }
+  ],
+  "web.detail.upcoming.cardLabel": [
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": "、"
+    },
+    {
+      "type": 1,
+      "value": "date"
+    },
+    {
+      "type": 0,
+      "value": "放送"
+    }
+  ],
+  "web.detail.upcoming.inDays": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": "日後"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.detail.upcoming.tag": [
+    {
+      "type": 0,
+      "value": "放送予定"
+    }
+  ],
+  "web.detail.upcoming.tomorrow": [
+    {
+      "type": 0,
+      "value": "明日"
     }
   ],
   "web.detail.versions.fileIdFallback": [
@@ -39800,6 +40273,12 @@
       "value": "招待リンクはまだ準備できていません。"
     }
   ],
+  "web.player.room.leave": [
+    {
+      "type": 0,
+      "value": "Watch Partyから退出"
+    }
+  ],
   "web.player.room.noticeTitle": [
     {
       "type": 0,
@@ -42994,6 +43473,12 @@
     {
       "type": 0,
       "value": "一致する項目はありません"
+    }
+  ],
+  "web.search.placeholder": [
+    {
+      "type": 0,
+      "value": "検索…"
     }
   ],
   "web.search.placeholderProminent": [
@@ -47127,6 +47612,12 @@
       "value": "このサーバーでは字幕のタイミングを変更できません。"
     }
   ],
+  "web.subtitles.menu.tracksLabel": [
+    {
+      "type": 0,
+      "value": "字幕トラック"
+    }
+  ],
   "web.subtitles.menu.translateWithAi": [
     {
       "type": 0,
@@ -47954,10 +48445,1394 @@
       "value": "アップロード中…"
     }
   ],
+  "web.tv.block.seconds": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "秒"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.tv.cell.timeRange": [
+    {
+      "type": 1,
+      "value": "start"
+    },
+    {
+      "type": 0,
+      "value": " – "
+    },
+    {
+      "type": 1,
+      "value": "end"
+    }
+  ],
+  "web.tv.cell.unavailable": [
+    {
+      "type": 0,
+      "value": "番組なし"
+    }
+  ],
+  "web.tv.channel.addFavorite": [
+    {
+      "type": 1,
+      "value": "channel"
+    },
+    {
+      "type": 0,
+      "value": "をお気に入りに追加"
+    }
+  ],
+  "web.tv.channel.removeFavorite": [
+    {
+      "type": 1,
+      "value": "channel"
+    },
+    {
+      "type": 0,
+      "value": "をお気に入りから外す"
+    }
+  ],
+  "web.tv.channel.watch": [
+    {
+      "type": 1,
+      "value": "channel"
+    },
+    {
+      "type": 0,
+      "value": "を視聴"
+    }
+  ],
+  "web.tv.collections.description": [
+    {
+      "type": 0,
+      "value": "コレクションをオフにすると、そのチャンネルが番組表から外れます。お気に入りのチャンネルは残ります。"
+    }
+  ],
+  "web.tv.collections.empty": [
+    {
+      "type": 0,
+      "value": "コレクションはありません。"
+    }
+  ],
+  "web.tv.collections.hidden": [
+    {
+      "type": 0,
+      "value": "非表示"
+    }
+  ],
+  "web.tv.collections.hiddenToast": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "を番組表で非表示にしました。"
+    }
+  ],
+  "web.tv.collections.hiddenToastHint": [
+    {
+      "type": 0,
+      "value": "後でコレクションから再表示できます。"
+    }
+  ],
+  "web.tv.collections.loadFailed": [
+    {
+      "type": 0,
+      "value": "コレクションを読み込めませんでした。"
+    }
+  ],
+  "web.tv.collections.manage": [
+    {
+      "type": 0,
+      "value": "コレクションを管理"
+    }
+  ],
+  "web.tv.collections.saveFailed": [
+    {
+      "type": 0,
+      "value": "コレクションを更新できませんでした。"
+    }
+  ],
+  "web.tv.collections.title": [
+    {
+      "type": 0,
+      "value": "コレクション"
+    }
+  ],
+  "web.tv.collections.undo": [
+    {
+      "type": 0,
+      "value": "元に戻す"
+    }
+  ],
+  "web.tv.collections.undoFailed": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "を再表示できませんでした。コレクションでオンに戻してください。"
+    }
+  ],
+  "web.tv.continue.label": [
+    {
+      "type": 0,
+      "value": "視聴を続ける"
+    }
+  ],
+  "web.tv.continue.resume": [
+    {
+      "type": 0,
+      "value": "再開"
+    }
+  ],
+  "web.tv.credit.actor": [
+    {
+      "type": 0,
+      "value": "キャスト"
+    }
+  ],
+  "web.tv.credit.adapter": [
+    {
+      "type": 0,
+      "value": "脚色"
+    }
+  ],
+  "web.tv.credit.commentator": [
+    {
+      "type": 0,
+      "value": "解説"
+    }
+  ],
+  "web.tv.credit.composer": [
+    {
+      "type": 0,
+      "value": "音楽"
+    }
+  ],
+  "web.tv.credit.director": [
+    {
+      "type": 0,
+      "value": "監督"
+    }
+  ],
+  "web.tv.credit.editor": [
+    {
+      "type": 0,
+      "value": "編集"
+    }
+  ],
+  "web.tv.credit.guest": [
+    {
+      "type": 0,
+      "value": "ゲスト"
+    }
+  ],
+  "web.tv.credit.presenter": [
+    {
+      "type": 0,
+      "value": "司会"
+    }
+  ],
+  "web.tv.credit.producer": [
+    {
+      "type": 0,
+      "value": "プロデューサー"
+    }
+  ],
+  "web.tv.credit.writer": [
+    {
+      "type": 0,
+      "value": "脚本"
+    }
+  ],
+  "web.tv.detail.afterThis": [
+    {
+      "type": 1,
+      "value": "channel"
+    },
+    {
+      "type": 0,
+      "value": "でこの後に放送"
+    }
+  ],
+  "web.tv.detail.credits": [
+    {
+      "type": 0,
+      "value": "キャストとスタッフ"
+    }
+  ],
+  "web.tv.detail.less": [
+    {
+      "type": 0,
+      "value": "閉じる"
+    }
+  ],
+  "web.tv.detail.live": [
+    {
+      "type": 0,
+      "value": "生放送"
+    }
+  ],
+  "web.tv.detail.more": [
+    {
+      "type": 0,
+      "value": "もっと見る"
+    }
+  ],
+  "web.tv.detail.onNow": [
+    {
+      "type": 0,
+      "value": "放送中"
+    }
+  ],
+  "web.tv.detail.openInLibrary": [
+    {
+      "type": 0,
+      "value": "ライブラリで開く"
+    }
+  ],
+  "web.tv.detail.premiere": [
+    {
+      "type": 0,
+      "value": "初回放送"
+    }
+  ],
+  "web.tv.detail.starRating": [
+    {
+      "type": 0,
+      "value": "評価："
+    },
+    {
+      "type": 1,
+      "value": "rating"
+    }
+  ],
+  "web.tv.detail.title": [
+    {
+      "type": 0,
+      "value": "番組の詳細"
+    }
+  ],
+  "web.tv.detail.upNext": [
+    {
+      "type": 1,
+      "value": "channel"
+    },
+    {
+      "type": 0,
+      "value": "で次に再生"
+    }
+  ],
+  "web.tv.detail.watch": [
+    {
+      "type": 0,
+      "value": "視聴"
+    }
+  ],
+  "web.tv.detail.watchNow": [
+    {
+      "type": 0,
+      "value": "放送中の番組を見る"
+    }
+  ],
+  "web.tv.favorite.saveFailed": [
+    {
+      "type": 0,
+      "value": "お気に入りを更新できませんでした。"
+    }
+  ],
+  "web.tv.groups.all": [
+    {
+      "type": 0,
+      "value": "すべてのグループ"
+    }
+  ],
+  "web.tv.groups.browse": [
+    {
+      "type": 0,
+      "value": "グループで探す"
+    }
+  ],
+  "web.tv.groups.empty.body": [
+    {
+      "type": 0,
+      "value": "チャンネルが別のグループに移動した可能性があります。別のグループを選択するか、すべてのグループを表示してください。"
+    }
+  ],
+  "web.tv.groups.empty.title": [
+    {
+      "type": 0,
+      "value": "このグループにはチャンネルがありません"
+    }
+  ],
+  "web.tv.groups.emptyWith.body": [
+    {
+      "type": 0,
+      "value": "このグループには、お気に入りまたは選択したコレクションにも含まれるチャンネルはありません。"
+    }
+  ],
+  "web.tv.groups.emptyWith.title": [
+    {
+      "type": 0,
+      "value": "一致するチャンネルはありません"
+    }
+  ],
+  "web.tv.groups.find": [
+    {
+      "type": 0,
+      "value": "グループを検索"
+    }
+  ],
+  "web.tv.groups.none": [
+    {
+      "type": 0,
+      "value": "その名前のグループはありません"
+    }
+  ],
+  "web.tv.groups.remove": [
+    {
+      "type": 1,
+      "value": "group"
+    },
+    {
+      "type": 0,
+      "value": "のみの表示を解除"
+    }
+  ],
+  "web.tv.groups.title": [
+    {
+      "type": 0,
+      "value": "グループ"
+    }
+  ],
+  "web.tv.guide.all": [
+    {
+      "type": 0,
+      "value": "すべて"
+    }
+  ],
+  "web.tv.guide.channelCount": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": "チャンネル"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.tv.guide.empty.body": [
+    {
+      "type": 0,
+      "value": "管理者が設定したチャンネルがここに表示されます。"
+    }
+  ],
+  "web.tv.guide.empty.title": [
+    {
+      "type": 0,
+      "value": "チャンネルはまだありません"
+    }
+  ],
+  "web.tv.guide.emptyCollection.body": [
+    {
+      "type": 0,
+      "value": "別のコレクションか「すべて」を選択してください。"
+    }
+  ],
+  "web.tv.guide.emptyCollection.title": [
+    {
+      "type": 0,
+      "value": "このコレクションにはチャンネルがありません"
+    }
+  ],
+  "web.tv.guide.emptyFavorites.body": [
+    {
+      "type": 0,
+      "value": "チャンネルに星を付けると、ここに表示されます。"
+    }
+  ],
+  "web.tv.guide.emptyFavorites.title": [
+    {
+      "type": 0,
+      "value": "お気に入りのチャンネルはありません"
+    }
+  ],
+  "web.tv.guide.favorites": [
+    {
+      "type": 0,
+      "value": "お気に入り"
+    }
+  ],
+  "web.tv.guide.filterLabel": [
+    {
+      "type": 0,
+      "value": "表示するチャンネル"
+    }
+  ],
+  "web.tv.guide.hideCollection": [
+    {
+      "type": 0,
+      "value": "コレクションを非表示"
+    }
+  ],
+  "web.tv.guide.tomorrow": [
+    {
+      "type": 0,
+      "value": "明日"
+    }
+  ],
+  "web.tv.kind.documentary": [
+    {
+      "type": 0,
+      "value": "ドキュメンタリー"
+    }
+  ],
+  "web.tv.kind.kids": [
+    {
+      "type": 0,
+      "value": "キッズ"
+    }
+  ],
+  "web.tv.kind.movie": [
+    {
+      "type": 0,
+      "value": "映画"
+    }
+  ],
+  "web.tv.kind.music": [
+    {
+      "type": 0,
+      "value": "音楽"
+    }
+  ],
+  "web.tv.kind.news": [
+    {
+      "type": 0,
+      "value": "ニュース"
+    }
+  ],
+  "web.tv.kind.series": [
+    {
+      "type": 0,
+      "value": "シリーズ"
+    }
+  ],
+  "web.tv.kind.shopping": [
+    {
+      "type": 0,
+      "value": "ショッピング"
+    }
+  ],
+  "web.tv.kind.sports": [
+    {
+      "type": 0,
+      "value": "スポーツ"
+    }
+  ],
+  "web.tv.lastTuned.resume": [
+    {
+      "type": 1,
+      "value": "channel"
+    },
+    {
+      "type": 0,
+      "value": "を再開"
+    }
+  ],
+  "web.tv.live.atLive": [
+    {
+      "type": 0,
+      "value": "ライブ"
+    }
+  ],
+  "web.tv.live.behind": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "ライブから"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "秒遅れ"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.tv.live.behindMinutes": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "ライブから"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "分遅れ"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.tv.live.captions.off": [
+    {
+      "type": 0,
+      "value": "字幕をオフにする"
+    }
+  ],
+  "web.tv.live.captions.on": [
+    {
+      "type": 0,
+      "value": "字幕をオンにする"
+    }
+  ],
+  "web.tv.live.cover.connecting": [
+    {
+      "type": 0,
+      "value": "チャンネルに接続中"
+    }
+  ],
+  "web.tv.live.cover.loading": [
+    {
+      "type": 0,
+      "value": "映像を読み込み中"
+    }
+  ],
+  "web.tv.live.ended.access": [
+    {
+      "type": 0,
+      "value": "このプロフィールでは、このチャンネルまたは現在放送中の番組を視聴できなくなりました。"
+    }
+  ],
+  "web.tv.live.ended.expired": [
+    {
+      "type": 0,
+      "value": "視聴が確認できなかったため停止しました。視聴を続けるにはもう一度お試しください。"
+    }
+  ],
+  "web.tv.live.ended.interrupted": [
+    {
+      "type": 0,
+      "value": "チャンネルが中断され、復旧しませんでした。しばらくしてからもう一度お試しください。"
+    }
+  ],
+  "web.tv.live.ended.outranked": [
+    {
+      "type": 0,
+      "value": "ライブストリームの上限に達しました。しばらくしてからもう一度お試しください。"
+    }
+  ],
+  "web.tv.live.ended.repeatingClip": [
+    {
+      "type": 0,
+      "value": "ソースが繰り返しのクリップを送信しています。ソースのアカウントの有効期限が切れているか、接続数の上限に達している可能性があります。"
+    }
+  ],
+  "web.tv.live.ended.replaced": [
+    {
+      "type": 0,
+      "value": "このプレーヤーで別のチャンネルが開始されました。"
+    }
+  ],
+  "web.tv.live.ended.signedOut": [
+    {
+      "type": 0,
+      "value": "サインアウトされたか、プロフィールが変更されました。"
+    }
+  ],
+  "web.tv.live.ended.sourceChanged": [
+    {
+      "type": 0,
+      "value": "管理者がこのチャンネルを変更しました。チャンネルリストを再読み込みしました。"
+    }
+  ],
+  "web.tv.live.ended.stopped": [
+    {
+      "type": 0,
+      "value": "停止されました。"
+    }
+  ],
+  "web.tv.live.ended.stoppedByAdmin": [
+    {
+      "type": 0,
+      "value": "管理者がこのストリームを停止しました。もう一度視聴できます。"
+    }
+  ],
+  "web.tv.live.ended.title": [
+    {
+      "type": 0,
+      "value": "チャンネルが停止しました"
+    }
+  ],
+  "web.tv.live.leftWindow": [
+    {
+      "type": 0,
+      "value": "このチャンネルにはその時点の映像が残っていません。残っている最も古い時点から再生します。"
+    }
+  ],
+  "web.tv.live.pausedNoWindow": [
+    {
+      "type": 0,
+      "value": "このチャンネルは巻き戻しに対応していないため、ライブから再開します。"
+    }
+  ],
+  "web.tv.live.pausedPastWindow": [
+    {
+      "type": 0,
+      "value": "一時停止の時間がこのチャンネルの保持時間を超えました。残っている最も古い時点から再生します。"
+    }
+  ],
+  "web.tv.live.reconnecting": [
+    {
+      "type": 0,
+      "value": "チャンネルに再接続中"
+    }
+  ],
+  "web.tv.live.refused.disabled.body": [
+    {
+      "type": 0,
+      "value": "このサーバーではオフになっています。"
+    }
+  ],
+  "web.tv.live.refused.disabled.title": [
+    {
+      "type": 0,
+      "value": "ライブチャンネルは利用できません"
+    }
+  ],
+  "web.tv.live.refused.error.body": [
+    {
+      "type": 0,
+      "value": "開く際に問題が発生しました。"
+    }
+  ],
+  "web.tv.live.refused.error.title": [
+    {
+      "type": 0,
+      "value": "チャンネルを開始できませんでした"
+    }
+  ],
+  "web.tv.live.refused.limit.account": [
+    {
+      "type": 0,
+      "value": "アカウントのストリーム数の上限に達しています。別のデバイスでストリームを停止してから、もう一度お試しください。"
+    }
+  ],
+  "web.tv.live.refused.limit.server": [
+    {
+      "type": 0,
+      "value": "サーバーで設定されているライブチャンネルの同時再生数の上限に達しています。誰かが視聴を停止してから、もう一度お試しください。"
+    }
+  ],
+  "web.tv.live.refused.limit.source": [
+    {
+      "type": 0,
+      "value": "このチャンネルのソースで再生できるチャンネル数の上限に達しています。誰かが視聴を停止してからもう一度お試しいただくか、すでに放送中のチャンネルを選択してください。"
+    }
+  ],
+  "web.tv.live.refused.limit.title": [
+    {
+      "type": 0,
+      "value": "空いているストリームがありません"
+    }
+  ],
+  "web.tv.live.refused.limit.unknown": [
+    {
+      "type": 0,
+      "value": "誰かが視聴を停止してから、もう一度お試しください。"
+    }
+  ],
+  "web.tv.live.refused.repeatingClip.title": [
+    {
+      "type": 0,
+      "value": "ソースがこのチャンネルを送信していません"
+    }
+  ],
+  "web.tv.live.refused.unavailable.body": [
+    {
+      "type": 0,
+      "value": "まもなく自動的に再試行します。"
+    }
+  ],
+  "web.tv.live.refused.unavailable.gaveUp": [
+    {
+      "type": 0,
+      "value": "10分間応答がないため、このページでの再試行を停止しました。しばらくしてからもう一度お試しください。"
+    }
+  ],
+  "web.tv.live.refused.unavailable.title": [
+    {
+      "type": 0,
+      "value": "チャンネルが応答しません"
+    }
+  ],
+  "web.tv.live.refused.unavailable.wait": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "ソースから待機を求められました。約"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "分後に自動的に再試行します。"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.tv.live.refused.unreachable.body": [
+    {
+      "type": 0,
+      "value": "接続を確認してください。もう一度試すと、チャンネルは現在の放送から再開します。"
+    }
+  ],
+  "web.tv.live.refused.unreachable.title": [
+    {
+      "type": 0,
+      "value": "サーバーに接続できません"
+    }
+  ],
+  "web.tv.live.refused.unsupported.body": [
+    {
+      "type": 0,
+      "value": "このチャンネルのストリームは、このサーバーで再生できない形式です。管理者はソースで詳細を確認できます。"
+    }
+  ],
+  "web.tv.live.refused.unsupported.title": [
+    {
+      "type": 0,
+      "value": "このチャンネルは再生できません"
+    }
+  ],
+  "web.tv.live.restarted": [
+    {
+      "type": 0,
+      "value": "チャンネルのストリームが再起動したため、ライブから再開します。"
+    }
+  ],
+  "web.tv.live.retry": [
+    {
+      "type": 0,
+      "value": "再試行"
+    }
+  ],
+  "web.tv.live.rewind": [
+    {
+      "type": 0,
+      "value": "巻き戻し"
+    }
+  ],
+  "web.tv.live.starting.long": [
+    {
+      "type": 0,
+      "value": "まだ開いています。最大30秒ほどかかる場合があります。"
+    }
+  ],
+  "web.tv.live.unplayable": [
+    {
+      "type": 0,
+      "value": "再生不可"
+    }
+  ],
+  "web.tv.onNow.details": [
+    {
+      "type": 0,
+      "value": "詳細"
+    }
+  ],
+  "web.tv.onNow.detailsOf": [
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": "の詳細"
+    }
+  ],
+  "web.tv.onNow.layout.cards": [
+    {
+      "type": 0,
+      "value": "カード"
+    }
+  ],
+  "web.tv.onNow.layout.label": [
+    {
+      "type": 0,
+      "value": "レイアウト"
+    }
+  ],
+  "web.tv.onNow.layout.list": [
+    {
+      "type": 0,
+      "value": "リスト"
+    }
+  ],
+  "web.tv.onNow.layout.shelves": [
+    {
+      "type": 0,
+      "value": "棚"
+    }
+  ],
+  "web.tv.onNow.loadFailed": [
+    {
+      "type": 0,
+      "value": "放送中の番組を読み込めませんでした。"
+    }
+  ],
+  "web.tv.onNow.loading": [
+    {
+      "type": 0,
+      "value": "放送中の番組を読み込み中…"
+    }
+  ],
+  "web.tv.onNow.new": [
+    {
+      "type": 0,
+      "value": "新作"
+    }
+  ],
+  "web.tv.onNow.nothingNext": [
+    {
+      "type": 0,
+      "value": "次の番組の予定はありません"
+    }
+  ],
+  "web.tv.onNow.offAir": [
+    {
+      "type": 0,
+      "value": "放送休止"
+    }
+  ],
+  "web.tv.onNow.otherChannels": [
+    {
+      "type": 0,
+      "value": "その他のチャンネル"
+    }
+  ],
+  "web.tv.onNow.reason.noProgram": [
+    {
+      "type": 0,
+      "value": "現在放送中の番組はありません"
+    }
+  ],
+  "web.tv.onNow.seeAll": [
+    {
+      "type": 1,
+      "value": "count"
+    },
+    {
+      "type": 0,
+      "value": "件をすべて表示"
+    }
+  ],
+  "web.tv.onNow.seeAllIn": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "name"
+            },
+            {
+              "type": 0,
+              "value": "の"
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": "チャンネルをすべて表示"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.tv.onNow.upNext": [
+    {
+      "type": 0,
+      "value": "次に再生"
+    }
+  ],
+  "web.tv.picker.all": [
+    {
+      "type": 0,
+      "value": "すべてのチャンネル"
+    }
+  ],
+  "web.tv.picker.collections": [
+    {
+      "type": 0,
+      "value": "コレクション"
+    }
+  ],
+  "web.tv.picker.find": [
+    {
+      "type": 0,
+      "value": "コレクションまたはグループを検索"
+    }
+  ],
+  "web.tv.picker.findCollection": [
+    {
+      "type": 0,
+      "value": "コレクションを検索"
+    }
+  ],
+  "web.tv.picker.noCollection": [
+    {
+      "type": 0,
+      "value": "その名前のコレクションはありません"
+    }
+  ],
+  "web.tv.picker.none": [
+    {
+      "type": 0,
+      "value": "その名前のコレクションまたはグループはありません"
+    }
+  ],
+  "web.tv.picker.title": [
+    {
+      "type": 0,
+      "value": "コレクションとグループ"
+    }
+  ],
+  "web.tv.player.channelDown": [
+    {
+      "type": 0,
+      "value": "前のチャンネル"
+    }
+  ],
+  "web.tv.player.channelGone.body": [
+    {
+      "type": 0,
+      "value": "削除されたか、このプロフィールのチャンネルに含まれていない可能性があります。"
+    }
+  ],
+  "web.tv.player.channelGone.title": [
+    {
+      "type": 0,
+      "value": "このチャンネルは利用できません"
+    }
+  ],
+  "web.tv.player.channelUp": [
+    {
+      "type": 0,
+      "value": "次のチャンネル"
+    }
+  ],
+  "web.tv.player.channels": [
+    {
+      "type": 0,
+      "value": "チャンネル"
+    }
+  ],
+  "web.tv.player.find.label": [
+    {
+      "type": 0,
+      "value": "チャンネルを検索"
+    }
+  ],
+  "web.tv.player.find.placeholder": [
+    {
+      "type": 0,
+      "value": "チャンネル番号または番組"
+    }
+  ],
+  "web.tv.player.goLive": [
+    {
+      "type": 0,
+      "value": "ライブに戻る"
+    }
+  ],
+  "web.tv.player.live": [
+    {
+      "type": 0,
+      "value": "ライブ"
+    }
+  ],
+  "web.tv.player.nextChannelsFailed": [
+    {
+      "type": 0,
+      "value": "次のチャンネルを読み込めませんでした。"
+    }
+  ],
+  "web.tv.player.nothingPlaying.between": [
+    {
+      "type": 0,
+      "value": "まもなく次の番組が始まります。"
+    }
+  ],
+  "web.tv.player.nothingPlaying.body": [
+    {
+      "type": 0,
+      "value": "このチャンネルには予定された番組がありません。番組が始まると自動的に再生されます。"
+    }
+  ],
+  "web.tv.player.nothingPlaying.title": [
+    {
+      "type": 0,
+      "value": "現在再生中の番組はありません"
+    }
+  ],
+  "web.tv.player.nowPlaying": [
+    {
+      "type": 1,
+      "value": "channel"
+    },
+    {
+      "type": 0,
+      "value": "で"
+    },
+    {
+      "type": 1,
+      "value": "program"
+    }
+  ],
+  "web.tv.player.previousChannelsFailed": [
+    {
+      "type": 0,
+      "value": "前のチャンネルを読み込めませんでした。"
+    }
+  ],
+  "web.tv.player.startFailed.nextProgram": [
+    {
+      "type": 0,
+      "value": "チャンネルは次の番組から再開します。"
+    }
+  ],
+  "web.tv.player.startFailed.only4K": [
+    {
+      "type": 0,
+      "value": "この番組は4Kでのみ提供されており、このデバイスで再生するにはトランスコードが必要ですが、このサーバーでは4Kのトランスコードがオフになっています。"
+    }
+  ],
+  "web.tv.player.startFailed.retrying": [
+    {
+      "type": 0,
+      "value": "まもなく再試行します。"
+    }
+  ],
+  "web.tv.player.startFailed.title": [
+    {
+      "type": 0,
+      "value": "この番組は現在再生できません"
+    }
+  ],
+  "web.tv.player.title": [
+    {
+      "type": 1,
+      "value": "channel"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 1,
+      "value": "program"
+    }
+  ],
+  "web.tv.player.tuning": [
+    {
+      "type": 0,
+      "value": "チャンネルに接続中…"
+    }
+  ],
+  "web.tv.player.unreachable.body": [
+    {
+      "type": 0,
+      "value": "再試行しています…"
+    }
+  ],
+  "web.tv.player.unreachable.title": [
+    {
+      "type": 0,
+      "value": "チャンネルに接続できません"
+    }
+  ],
+  "web.tv.program.titleYear": [
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": "（"
+    },
+    {
+      "type": 1,
+      "value": "year"
+    },
+    {
+      "type": 0,
+      "value": "）"
+    }
+  ],
+  "web.tv.progress.timeLeft": [
+    {
+      "type": 0,
+      "value": "残り"
+    },
+    {
+      "type": 1,
+      "value": "time"
+    }
+  ],
+  "web.tv.search.checkingPrograms": [
+    {
+      "type": 0,
+      "value": "番組タイトルを確認中…"
+    }
+  ],
+  "web.tv.search.clear": [
+    {
+      "type": 0,
+      "value": "検索をクリア"
+    }
+  ],
+  "web.tv.search.empty.body": [
+    {
+      "type": 0,
+      "value": "チャンネル名、チャンネル番号、または現在から24時間以内に放送される番組名で検索してください。"
+    }
+  ],
+  "web.tv.search.empty.title": [
+    {
+      "type": 0,
+      "value": "検索に一致するチャンネルはありません"
+    }
+  ],
+  "web.tv.search.label": [
+    {
+      "type": 0,
+      "value": "チャンネルと番組を検索"
+    }
+  ],
+  "web.tv.search.placeholder": [
+    {
+      "type": 0,
+      "value": "チャンネルまたは番組を検索"
+    }
+  ],
+  "web.tv.search.refused.body": [
+    {
+      "type": 0,
+      "value": "名前を短くするか、単語を減らしてもう一度お試しください。"
+    }
+  ],
+  "web.tv.search.refused.title": [
+    {
+      "type": 0,
+      "value": "Siloではこの内容を検索できません"
+    }
+  ],
+  "web.tv.timeZone.button": [
+    {
+      "type": 1,
+      "value": "zone"
+    },
+    {
+      "type": 0,
+      "value": "の時刻"
+    }
+  ],
+  "web.tv.timeZone.description": [
+    {
+      "type": 0,
+      "value": "このプロフィールの"
+    },
+    {
+      "type": 1,
+      "value": "label"
+    },
+    {
+      "type": 0,
+      "value": "で時刻を表示するタイムゾーンを選択してください。"
+    }
+  ],
+  "web.tv.timeZone.device": [
+    {
+      "type": 0,
+      "value": "このデバイスのタイムゾーンを使用"
+    }
+  ],
+  "web.tv.timeZone.refused": [
+    {
+      "type": 0,
+      "value": "このサーバーは"
+    },
+    {
+      "type": 1,
+      "value": "zone"
+    },
+    {
+      "type": 0,
+      "value": "に対応していません。時刻は"
+    },
+    {
+      "type": 1,
+      "value": "current"
+    },
+    {
+      "type": 0,
+      "value": "のまま表示されます。"
+    }
+  ],
+  "web.tv.timeZone.saveFailed": [
+    {
+      "type": 0,
+      "value": "タイムゾーンを保存できませんでした。"
+    }
+  ],
+  "web.tv.timeZone.specific": [
+    {
+      "type": 0,
+      "value": "タイムゾーンを選択"
+    }
+  ],
+  "web.tv.timeZone.title": [
+    {
+      "type": 0,
+      "value": "タイムゾーン"
+    }
+  ],
+  "web.tv.title": [
+    {
+      "type": 0,
+      "value": "ライブ"
+    }
+  ],
+  "web.tv.typeFilter.all": [
+    {
+      "type": 0,
+      "value": "すべての種類"
+    }
+  ],
+  "web.tv.typeFilter.empty.body": [
+    {
+      "type": 0,
+      "value": "この種類の番組を放送中のチャンネルがここに表示されます。別の種類を選ぶか、すべて表示してください。"
+    }
+  ],
+  "web.tv.typeFilter.empty.title": [
+    {
+      "type": 0,
+      "value": "この種類の番組は現在放送されていません"
+    }
+  ],
+  "web.tv.typeFilter.label": [
+    {
+      "type": 0,
+      "value": "番組の種類"
+    }
+  ],
+  "web.tv.typeFilter.named": [
+    {
+      "type": 0,
+      "value": "番組の種類："
+    },
+    {
+      "type": 1,
+      "value": "type"
+    }
+  ],
+  "web.tv.unavailable.body": [
+    {
+      "type": 0,
+      "value": "このサーバーでオフになっているか、このプロフィールにチャンネルがありません。"
+    }
+  ],
+  "web.tv.unavailable.title": [
+    {
+      "type": 1,
+      "value": "label"
+    },
+    {
+      "type": 0,
+      "value": "は利用できません"
+    }
+  ],
   "web.ui.close": [
     {
       "type": 0,
       "value": "閉じる"
+    }
+  ],
+  "web.ui.loading": [
+    {
+      "type": 0,
+      "value": "読み込み中..."
     }
   ],
   "web.ui.pagination.compact": [

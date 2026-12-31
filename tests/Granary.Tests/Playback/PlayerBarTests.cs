@@ -204,6 +204,26 @@ public sealed class PlayerBarTests
     }
 
     [Fact]
+    public void ALiveChannel_LeavesOutWhatOnlyAFileHas()
+    {
+        var bar = PlayerBar.Default.ForChannel(isLive: true, hasSettings: true);
+
+        Assert.Equal([PlayerButton.Volume, PlayerButton.SleepTimer, PlayerButton.Subtitles, PlayerButton.FullScreen], bar.Order.Where(bar.Shows));
+        Assert.False(bar.AllowsKey(PlayerKey.MiniView, isMinimized: false));
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void AScheduledChannel_KeepsTheTracks_AndSettingsWhileThereAreAny(bool hasSettings)
+    {
+        var bar = PlayerBar.Default.WithShown(PlayerButton.Fill, false).ForChannel(isLive: false, hasSettings);
+
+        Assert.Equal((hasSettings, true, true, true), (bar.Settings, bar.Audio, bar.Chapters, bar.PlaybackInfo));
+        Assert.Equal((false, false, false), (bar.Fill, bar.MiniView, bar.EditMarkers));
+    }
+
+    [Fact]
     public void EverythingHidden_IsAllowed()
     {
         var bar = Today.Aggregate(PlayerBar.Default, (current, button) => current.WithShown(button, false));

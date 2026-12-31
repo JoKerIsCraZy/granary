@@ -67,6 +67,7 @@ internal static class KeptMembers
     public static string? WithObject(string? kept, string name, string? members) =>
         With(kept, name, members is null ? null : writer => writer.WriteRawValue(members));
 
+    /// <summary>Whether anything is stored under <paramref name="name"/>, also what Granary does not draw.</summary>
     public static bool Has(string? kept, string name)
     {
         if (kept is null)

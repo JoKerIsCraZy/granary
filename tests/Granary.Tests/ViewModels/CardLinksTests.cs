@@ -245,14 +245,12 @@ public sealed class CardLinksTests
     }
 
     [Fact]
-    public void SeasonAndEpisodeCardsOfATitlesPage_HaveNoLinks_AsTheWebsCarousels()
+    public void EpisodeCardsOfATitlesPage_HaveNoLinks_AsTheWebsCarousel()
     {
-        var season = MediaCardFactory.Season(new Season { ContentId = "season-1", Title = "Season 1", EpisodeCount = 8 }, Server);
         var episode = MediaCardFactory.Episode(new Episode { ContentId = "ep-1", Title = "Pilot", SeasonNumber = 1, EpisodeNumber = 1, Runtime = 52 }, Server);
 
         foreach (var line in new[] { CardLines.Title, CardLines.Subtitle, CardLines.Caption })
         {
-            Assert.Equal(CardLines.None, CardLinks.Underlined(season, line));
             Assert.Equal(CardLines.None, CardLinks.Underlined(episode, line));
         }
     }

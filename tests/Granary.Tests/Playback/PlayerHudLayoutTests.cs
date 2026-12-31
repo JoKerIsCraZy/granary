@@ -44,6 +44,21 @@ public sealed class PlayerHudLayoutTests
         Assert.Equal(!cuts, hud.IsTight);
     }
 
+    [Theory]
+    [InlineData(1600, true, false, false, false)]
+    [InlineData(1023, false, false, false, false)]
+    [InlineData(700, false, true, false, false)]
+    [InlineData(560, false, true, true, false)]
+    [InlineData(559, false, true, true, true)]
+    public void ALiveChannel_KeepsItsFewButtonsInOneRow_AtEveryWidth(double width, bool slider, bool narrow, bool tight, bool compact)
+    {
+        var hud = PlayerHudLayout.For(width, isLive: true);
+
+        Assert.Equal((true, compact, false, false), (hud.IsLive, hud.IsCompact, hud.IsTransportOverPicture, hud.ShowsRailLabels));
+        Assert.Equal((slider, narrow, tight), (hud.ShowsVolumeSlider, hud.IsNarrow, hud.IsTight));
+        Assert.NotEqual(PlayerHudLayout.For(width), hud);
+    }
+
     // At 768 pixels with both episode buttons and the remote's icon, the middle would put Next episode under the buttons.
     [Theory]
     [InlineData(900, 300, 200, 300)]
