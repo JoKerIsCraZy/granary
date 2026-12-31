@@ -106,6 +106,20 @@ public sealed class PlayerViewModelWatchPartyTests : IAsyncDisposable
     }
 
     [Fact]
+    public async Task TheSpeed_IsTheRooms_AndThePlayerHearsOfIt()
+    {
+        var viewModel = await JoinedAsync(WatchPartyPayloads.Room("playing", "playing", generation: 3, revision: 1, role: "host", selected: "movie:heat"));
+        var changed = new List<string?>();
+        viewModel.PropertyChanged += (_, e) => changed.Add(e.PropertyName);
+        Assert.True(viewModel.CanSetSpeed);
+
+        await viewModel.StartAsync(PlayRequest.WatchParty("movie:heat", "77", 1));
+
+        Assert.False(viewModel.CanSetSpeed);
+        Assert.Contains(nameof(PlayerViewModel.CanSetSpeed), changed);
+    }
+
+    [Fact]
     public async Task Pause_IsAskedOfTheRoom_NotDoneHere()
     {
         var viewModel = await PlayingAsync();
