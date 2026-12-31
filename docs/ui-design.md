@@ -599,15 +599,16 @@ View models build `MediaCard`s with the texts already worded; the controls only 
   ("Thursday, October 1st", TODAY), their cards wrapping at least 200 px wide, and puts the presets and the library
   menu on a line of their own under the title. A week with no airings shows the web's
   empty box naming the other presets. The preset is kept while the app runs (the web keeps it in the browser).
-- Live TV (`LiveTvPage`, the web's `pages/tv/LiveTV.tsx` with its On Now view; the web calls it "Live"): what every
-  channel of the profile shows now. "Live" (30 px Bold) over the day and the time ("Thu, Dec 31 · 2:14 PM", medium), " · 120
+- Live TV (`LiveTvPage`, the web's `pages/tv/LiveTV.tsx`; the web calls it "Live"): what every
+  channel of the profile shows now, or, with the two buttons beside the title, On Now and Full guide, the whole schedule. "Live" (30 px Bold) over the day and the time ("Thu, Dec 31 · 2:14 PM", medium), " · 120
   channels" (muted) and the time zone in a few letters in an outlined pill, which opens the choice of the zone; on the right
   the search (320 px, 40 high, round), which finds channels by name and number and by what they show in the next 24 hours.
   A line of chips (36 px, the one in use on the primary fill, the others muted on #1C1C20): All and Favorites with their
   counts; at the right the program type (a menu of eight kinds, each beside its color), Collections and groups (a dialog; the
   chosen one takes the chip's place with a cross to take it off), Hide collection while one is chosen, Manage collections (a
   dialog with a switch for each) and the layout: Cards, Shelves or List. Below 1024 px the last ones show their pictures
-  alone, below 820 px they take a line of their own, below 620 px the search does too. Hiding a collection says so in a box over
+  alone, below 820 px they take a line of their own. The search and the two buttons go under the title where they do not fit
+  beside it in the viewer's language (`LiveTvHeaderFit`), and below 512 px each takes a whole line. Hiding a collection says so in a box over
   the channels, with Undo.
   - **Continue watching** (`ContinueChannel`, the web's `ContinueWatching.tsx`), above the channels, except in a search or with a
     program type: the channel this PC watched last, in a panel (radius 16, #1C1C20) with the program's picture over its right
@@ -643,8 +644,39 @@ View models build `MediaCard`s with the texts already worded; the controls only 
   - While it loads, places in the cards' or rows' size pulse. Nothing to show says why, with the way out (Clear search, All types,
     All groups); a failure says so with Try again. Without Live TV on the server the sidebar has no entry, and the page says
     that it is not available.
-  - The page keeps the layout, favorites and the collection or group for each profile on this PC, as the web does in its
-    browser. The web's Full Guide is not here yet.
+  - A search that found a card by a later program says so on a chip ("9:00 PM Title"), which opens the guide there; the card's
+    menu has it too.
+  - **Full guide** (`GuideView`, the web's `pages/tv/FullGuideView.tsx`) shows every channel as a row and time from left to
+    right, two days back and two weeks ahead. The search, the chips and the filters above stay. The view fills the window: the
+    sidebar is the rail meanwhile (`IWantsRoom`), and the grid scrolls in itself, not the page.
+    - Over the grid: Now, the next hour, two hours after it and Tomorrow, two arrows for three hours back and on, and the day the
+      grid is at. Now is lit while the grid goes on with the clock; a scroll away from it stops that. Below 640 px, or in a window
+      under 500 px high, the times are one clock button with a menu. At the right Color by (program type with its legend,
+      channel, or none), Compact rows and, from 1200 px on, Details, which shows and hides the panel. This PC keeps all of them for
+      each profile.
+    - The grid (`GuideGridView`): the ruler (36 px) with a time every half hour, 5 px to a minute, and a line through all rows at
+      now. A row is 76 px high, 44 px when compact and 60 px in a low window. At its left the channel (`GuideRowHead`: number,
+      logo, name, star), in a column of 304 px that a drag of its edge, or the arrow keys on it, makes 168 to 480 px wide;
+      a double click sets it back.
+    - A cell (`GuideCellView`, radius 8) has the title, the times and the episode, as much of it as fits, with LIVE or NEW, and a
+      3 px edge of its kind's color at its start. What is on now is stronger, with a 2 px line for how far it is; what is over is
+      quieter. The title stays in sight while its start is scrolled away. A run of short programs, which the server gives as one, is a dashed
+      cell with their number. Time without listings is hatched and says so. A program type picked in the filter dims the others.
+    - A click picks a program: the panel at the right (348 px, `ProgramPanel`) shows its details, and below 1200 px a bar under the
+      grid shows its name with Watch and Details, which open the sheet On Now has. A double click watches the channel. The mouse on
+      a cell's info mark opens a card (480 px) with the same details beside it, which stays while the mouse is on it.
+    - A search keeps the channels it found, and lists what it found later in the schedule over the grid, at most twelve. A press
+      goes to that program.
+    - The wheel goes through the channels, with Shift or sideways through time; a drag goes both ways and glides on. The grid has no
+      scroll bars, as on the web.
+    - Keys: the arrows go from program to program and between the channels at the same time, at the left into the star and the
+      channel; Page Up and Page Down by a screen of channels, Home to the channel, End to the last program in sight. Enter
+      watches, Space opens the details. Up from the first row leaves the grid. A game controller does the same, and its right
+      stick and triggers scroll.
+    - Rows and time not read yet are grey places, read as they come on screen. A part that could not be read says so in its place,
+      with Try again.
+  - The page keeps the view, the layout, favorites and the collection or group for each profile on this PC, as the web does in its
+    browser.
 - Notifications (`NotificationsPage`, the web's `pages/Notifications.tsx`): the title with
   Mark all read while anything is unread and Preferences beside it (a flyout with the master switch and
   Favorites, Watchlist, Continue Watching, Next Up, read each time it opens and saved at once), then a column of the web's 1024 px at the page's margin: All and "Unread (3)",
@@ -2663,9 +2695,13 @@ the previous page. An unsupported, encrypted or damaged file offers a retry and 
     its times with the zone, the episode and the time left, and "Next 9:00 PM Title". The transport stands at the left
     edge of the row of buttons, without the title. On a live channel below 560 px the volume and the sleep timer are in More, so
     the row keeps its place for the rest.
-  - At the top right a glass bar (`ChannelBar`): the star, the channel before and after, and **Channels**, whose word goes below
-    768 px. Holding an arrow goes on through the channels and tunes the one it stops at. There is no Minimize, since a channel does
-    not play on as the bar.
+  - At the top right a glass bar (`ChannelBar`): the star, the channel before and after, **Full guide** and **Channels**, whose
+    words go below 768 px. Holding an arrow goes on through the channels and tunes the one it stops at.
+  - **Full guide** opens the guide at this channel while the channel plays on as the bar at the bottom of the window, where the web
+    docks the picture above its guide; it stands in Minimize's place, which a channel has not got. The bar shows the channel's name
+    and what is on, or what is wrong with it, with the channel's logo while there is no picture. It has Play/Pause, mute and Stop,
+    but no times, no seek bar and no skips. Watch in the guide opens the full player with that channel, and the remote's Channel up
+    and down change it in the bar too.
   - **Seek bar**: on a scheduled channel the program's own, up to where the channel is now; a line marks that place, and the viewer
     can go back in the program, not ahead of the channel. On a live one (`LiveTimelineBar`) the bar is as long as the server
     keeps the picture, its right end is live, and what can be reached is lighter. "12s behind" stands at its left while the

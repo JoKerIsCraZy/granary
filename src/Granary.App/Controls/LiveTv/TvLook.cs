@@ -12,8 +12,8 @@ internal static class TvLook
     // The web's --secondary and --secondary-foreground, --border, --card and --muted-foreground.
     public static readonly Color Secondary = FromHex("#232328");
     public static readonly Color Border = FromHex("#28282E");
-    private static readonly Color Card = FromHex("#1C1C20");
-    private static readonly Color MutedInk = FromHex("#A4A4AE");
+    public static readonly Color Card = FromHex("#1C1C20");
+    public static readonly Color MutedInk = FromHex("#A4A4AE");
 
     // A logo's plate: light under dark art, dark under light art.
     private static readonly Color LightPlate = FromHex("#F4F4F5");
@@ -89,9 +89,10 @@ internal static class TvLook
 
     public static Color FromHex(string hex) => BadgeColor.FromHex(hex) is { } color ? Color.FromArgb(color.A, color.R, color.G, color.B) : MutedInk;
 
-    private static Color WithAlpha(Color color, double alpha) => Color.FromArgb((byte)Math.Round(alpha * 255), color.R, color.G, color.B);
+    public static Color WithAlpha(Color color, double alpha) => Color.FromArgb((byte)Math.Round(alpha * 255), color.R, color.G, color.B);
 
-    private static Color Mix(Color color, double share, Color ground)
+    /// <summary>A color laid over a ground with this share.</summary>
+    public static Color Mix(Color color, double share, Color ground)
     {
         byte Channel(byte over, byte under) => (byte)Math.Round((over * share) + (under * (1 - share)));
         return Color.FromArgb(0xFF, Channel(color.R, ground.R), Channel(color.G, ground.G), Channel(color.B, ground.B));

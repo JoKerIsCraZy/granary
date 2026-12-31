@@ -185,7 +185,7 @@ public sealed class TvTextTests
         var first = new DateTimeOffset(2026, 11, 1, 5, 30, 0, TimeSpan.Zero);
         TvSlot[] slots = [Slot("a", first), Slot("b", first.AddHours(1))];
 
-        var next = ProgramDetailsText.UpNextOf(slots, zone);
+        var next = ProgramDetailsText.UpNextOf([.. slots.Select(Next)], zone);
 
         Assert.Equal([$"{zone.Time(first)} {zone.Abbreviation(first)}", $"{zone.Time(first)} {zone.Abbreviation(first.AddHours(1))}"], next.Select(entry => entry.Time));
         Assert.NotEqual(next[0].Time, next[1].Time);
@@ -196,13 +196,13 @@ public sealed class TvTextTests
     [Fact]
     public void TheNextPrograms_AreTimedToTheSecond_WhenTwoStartInOneMinute()
     {
-        TvSlot[] clips = [Slot("a", 0), Slot("b", 20), Slot("c", 90), Slot("d", 200)];
+        TvSlot[] clips = [Slot("a", 0), Slot("b", 20), Slot("c", 90)];
 
-        var next = ProgramDetailsText.UpNextOf(clips, Utc);
+        var next = ProgramDetailsText.UpNextOf([.. clips.Select(Next)], Utc);
 
         Assert.Equal(["a", "b", "c"], next.Select(entry => entry.Heading));
         Assert.Equal(Utc.Time(Eight.AddSeconds(20), seconds: true), next[1].Time);
-        Assert.Equal(Utc.Time(Eight), ProgramDetailsText.UpNextOf([clips[0]], Utc)[0].Time);
+        Assert.Equal(Utc.Time(Eight), ProgramDetailsText.UpNextOf([Next(clips[0])], Utc)[0].Time);
 
         static TvSlot Slot(string title, int seconds) =>
             new(Program(title) with { StartAt = Eight.AddSeconds(seconds), EndAt = Eight.AddSeconds(seconds + 10) });
@@ -232,6 +232,8 @@ public sealed class TvTextTests
         Assert.Equal(["Director", "Cast"], credits.Select(line => line.Role));
         Assert.Equal("B. Lind and D. Pai", credits[1].Names);
     }
+
+    private static TvPanelNext Next(TvSlot slot) => new(slot.Program.StartAt, slot);
 
     private static TvChannel Channel() => new("ch-1", "Channel", "live", Favorite: false, Number: "12");
 

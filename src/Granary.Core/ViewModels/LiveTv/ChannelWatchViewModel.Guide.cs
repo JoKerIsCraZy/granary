@@ -35,6 +35,7 @@ public sealed partial class ChannelWatchViewModel
 
     /// <summary>What is on, and what follows it.</summary>
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(Doing))]
     public partial ChannelHudText Hud { get; private set; } = ChannelHudText.Empty;
 
     /// <summary>The zone the times are in, "CET".</summary>
@@ -51,8 +52,16 @@ public sealed partial class ChannelWatchViewModel
 
     /// <summary>What stands in for the picture; null while there is one.</summary>
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(HasPicture))]
+    [NotifyPropertyChangedFor(nameof(HasPicture), nameof(Doing))]
     public partial ChannelCover? Cover { get; private set; }
+
+    /// <summary>One line for the minimized player: the program, or in place of a picture what is waited for or wrong.</summary>
+    public string Doing => Cover switch
+    {
+        null => Hud.Heading,
+        { HasTitle: true, Title: var title } => title,
+        { Status: var status } => status,
+    };
 
     public bool HasPicture => Cover is null;
 

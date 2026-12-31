@@ -49,7 +49,10 @@ release's section is what its update says it changes (docs/release.md).
 - **Live** in the sidebar shows what the channels of your Silo server's Live TV have on now, as cards, as shelves by collection
   or as a list. Search by channel or program, filter by program type, collection or group, mark favorites and hide
   collections you don't need. Details tells you about the program and what comes next. Times can follow your PC or a
-  time zone you pick. The full guide follows later.
+  time zone you pick.
+- **Full guide** on the Live page shows every channel's schedule in a grid, from two days ago to two weeks ahead. Jump to a time,
+  color programs by type or channel, make the rows compact, and pick a program for its details. The player's new **Full guide**
+  button opens it while your channel plays on at the bottom of the window.
 - **Watch a channel** by clicking it, whether it is a live stream or made of your library's titles. Pause live TV or go back
   in it as far as your server keeps it, and return with **LIVE**. Page Up and Page Down, or your remote's channel keys, change
   the channel. The Live page offers the channel you watched last. Channels leave your history and Continue Watching alone.

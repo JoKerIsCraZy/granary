@@ -106,6 +106,24 @@ public sealed class PlayerViewModelChannelTests : IDisposable
     }
 
     [Fact]
+    public async Task TheGuide_OpensUnderThePlayer_WhichPlaysOn()
+    {
+        await _player.StartAsync(PlayRequest.Channel("c3"));
+        _tv.ShowLivePicture();
+        var steps = new List<string>();
+        _player.MinimizeAsked += (_, _) => steps.Add($"minimize before {_tv.Tv.Library.Navigation.Navigations.Count}");
+
+        _player.Channel!.OpenGuideCommand.Execute(null);
+
+        // First the bar: a page opened under the full player would close it.
+        Assert.Equal(["minimize before 0"], steps);
+        var (route, parameter) = Assert.Single(_tv.Tv.Library.Navigation.Navigations);
+        Assert.Equal(AppRoute.LiveTv, route);
+        Assert.IsType<LiveTvGuideRouteParameter>(parameter);
+        Assert.Equal((PlayerPhase.Playing, false), (_player.Phase, _player.HasLeft));
+    }
+
+    [Fact]
     public async Task AProgramThatFails_IsTheChannelsToSay_NotThePlayers()
     {
         _tv.Scheduled.Add("c3");
