@@ -12,6 +12,7 @@ public sealed partial class AdminTasksViewModel(ISessionManager session, AdminTa
 {
     private CancellationTokenSource? _visit;
     private AdminActor? _actor;
+    private bool _historyPending;
     private string? _cursor;
     private DateTimeOffset _metricsRead;
     private TaskMetrics? _metrics;
@@ -40,6 +41,14 @@ public sealed partial class AdminTasksViewModel(ISessionManager session, AdminTa
 
     [ObservableProperty]
     public partial bool IsError { get; private set; }
+
+    partial void OnBusyChanged(bool value)
+    {
+        foreach (var row in Groups.SelectMany(g => g.Rows))
+        {
+            row.SetBusy(value);
+        }
+    }
 
     public bool IsList => Selected is null;
     public bool IsDetail => Selected is not null;
@@ -117,6 +126,7 @@ public sealed partial class AdminTasksViewModel(ISessionManager session, AdminTa
             {
                 var row = previous.GetValueOrDefault(task.Key) ?? new AdminTaskRow(task, clock.GetUtcNow());
                 row.Show(task, clock.GetUtcNow(), task.Key == "refresh_metadata" ? _metrics : null);
+                row.SetBusy(Busy);
                 rows.Add(row);
             }
             if (rows.Count > 0)
@@ -147,6 +157,7 @@ public sealed partial class AdminTasksViewModel(ISessionManager session, AdminTa
     {
         CancelEdit();
         Selected = null;
+        _historyPending = false;
         _cursor = null;
         _seen.Clear();
         History = [];
@@ -171,7 +182,7 @@ public sealed partial class AdminTasksViewModel(ISessionManager session, AdminTa
         }
         if (Live(token))
         {
-            bool reload = force || (row.Active && task.State == "idle") || row.Task.LastExecution?.CompletedAt != task.LastExecution?.CompletedAt;
+            bool reload = force || _historyPending || (row.Active && task.State == "idle") || row.Task.LastExecution?.CompletedAt != task.LastExecution?.CompletedAt;
             row.Show(task, clock.GetUtcNow(), row.Key == "refresh_metadata" ? _metrics : null);
             if (reload)
             {
@@ -208,6 +219,10 @@ public sealed partial class AdminTasksViewModel(ISessionManager session, AdminTa
 
     private async Task LoadHistoryAsync(AdminActor actor, string key, string? cursor, CancellationToken token)
     {
+        if (cursor is null)
+        {
+            _historyPending = true;
+        }
         var page = await api.HistoryAsync(actor, key, cursor, token);
         if (!Live(token))
         {
@@ -216,6 +231,12 @@ public sealed partial class AdminTasksViewModel(ISessionManager session, AdminTa
         if (cursor is null)
         {
             _seen.Clear();
+            _historyPending = false;
+            if (IsError)
+            {
+                Message = "";
+                IsError = false;
+            }
         }
         var rows = (page.Items ?? []).Where(e => e is not null).Select(e => new TaskHistoryRow(e));
         History = (cursor is null ? rows : History.Concat(rows)).DistinctBy(e => e.Id).ToArray();
@@ -266,7 +287,7 @@ public sealed partial class AdminTasksViewModel(ISessionManager session, AdminTa
         }
         var token = visit.Token;
         Busy = true;
-        if (!automatic)
+        if (!automatic || IsError)
         {
             IsError = false;
             Message = "";

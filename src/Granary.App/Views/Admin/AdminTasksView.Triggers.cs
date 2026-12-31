@@ -1,4 +1,3 @@
-using System.Globalization;
 using Granary.App.Controls;
 using Granary.Core.Api.Admin;
 using Granary.Core.Texts;
@@ -72,27 +71,17 @@ public sealed partial class AdminTasksView
         }
     }
 
-    private static long? Milliseconds(string text, int unit)
-    {
-        if (decimal.TryParse(text, NumberStyles.AllowDecimalPoint, AppText.Language.Culture, out var value) &&
-            value > 0 && value <= TaskTrigger.Maximum)
-        {
-            return (long)Math.Round(value * unit, MidpointRounding.AwayFromZero);
-        }
-        return null;
-    }
-
     private void AddTrigger(TaskTrigger trigger)
     {
         var panel = new WrapPanel();
-        var kind = Choice(Kinds.Select(k => AppText.Get("web.admin.tasks.detail.triggerType." + k)), Array.IndexOf(Kinds, trigger.Type),
+        var kind = Choice(Kinds.Select(k => AppText.Get($"web.admin.tasks.detail.triggerType.{k}")), Array.IndexOf(Kinds, trigger.Type),
             "web.admin.tasks.detail.schedule");
         var days = Choice(Enumerable.Range(0, 7).Select(TaskWords.Day), trigger.DayOfWeek ?? 0, "web.admin.tasks.detail.triggerType.weekly");
         var time = Box(trigger.TimeOfDay ?? "00:00", "web.admin.tasks.detail.triggerType.daily");
         long ms = trigger.IntervalMs ?? 3_600_000;
         int index = ms % Units[2] == 0 ? 2 : ms % Units[1] == 0 ? 1 : 0;
         var interval = Box(Amount(ms, Units[index]), "web.admin.tasks.detail.triggerType.interval");
-        var units = Choice(new[] { "seconds", "minutes", "hours" }.Select(u => AppText.Get("web.admin.tasks.detail.intervalUnit." + u)),
+        var units = Choice(new[] { "seconds", "minutes", "hours" }.Select(u => AppText.Get($"web.admin.tasks.detail.intervalUnit.{u}")),
             index, "web.admin.tasks.detail.triggerType.interval");
         var limit = Box(trigger.MaxRuntimeMs is > 0 and var max ? Amount(max, 60_000) : "", "web.admin.tasks.detail.maxRuntimeLabel");
         limit.PlaceholderText = AppText.Get("web.admin.tasks.detail.maxRuntimeNone");
@@ -103,10 +92,10 @@ public sealed partial class AdminTasksView
         {
             string type = Kinds[Math.Max(0, kind.SelectedIndex)];
             return new TaskTrigger(type,
-                type == "interval" ? Milliseconds(interval.Text, Units[Math.Max(0, units.SelectedIndex)]) : null,
+                type == "interval" ? TaskWords.Milliseconds(interval.Text, Units[Math.Max(0, units.SelectedIndex)]) : null,
                 type == "weekly" ? days.SelectedIndex : null,
                 type is "weekly" or "daily" ? time.Text : null,
-                string.IsNullOrWhiteSpace(limit.Text) ? null : Milliseconds(limit.Text, 60_000) ?? -1);
+                string.IsNullOrWhiteSpace(limit.Text) ? null : TaskWords.Milliseconds(limit.Text, 60_000) ?? -1);
         }
         void Update()
         {

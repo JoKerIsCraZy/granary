@@ -206,4 +206,43 @@ public sealed class AdminTasksTests
         Assert.Empty(vm.Groups);
         Assert.False(vm.Busy);
     }
+
+    [Theory]
+    [InlineData("3000000000000", 3_600_000, null)]
+    [InlineData("0.0001", 1000, null)]
+    [InlineData("0.001", 1000, 1L)]
+    [InlineData("9223372036.854", 1000, TaskTrigger.Maximum)]
+    [InlineData("9223372036.855", 1000, null)]
+    public void IntervalConversionChecksMillisecondsBeforeCasting(string text, int unit, long? expected) =>
+        Assert.Equal(expected, TaskWords.Milliseconds(text, unit));
+
+    [Fact]
+    public async Task HistoryIsRetriedOnTheNextTickAfterAReadFailure()
+    {
+        _silo.Map(Path + "/history", _ => BrowseFakeSilo.Problem(503, "busy"));
+        var vm = await OpenAsync();
+        await vm.ShowAsync(vm.Groups[0].Rows[0]);
+        Assert.True(vm.IsError);
+        _silo.Map(Path + "/history", """{"items":[{"id":"done"}]}""");
+        await vm.RefreshAsync(automatic: true);
+        Assert.Equal("done", Assert.Single(vm.History).Id);
+        Assert.False(vm.IsError);
+        await vm.RefreshAsync(automatic: true);
+        Assert.Equal(2, _silo.To(Path + "/history").Count);
+    }
+
+    [Fact]
+    public async Task ARefreshDisablesRunUntilItKnowsTheLatestState()
+    {
+        var vm = await OpenAsync();
+        var row = vm.Groups[0].Rows[0];
+        var waiting = new TaskCompletionSource<HttpResponseMessage>(TaskCreationOptions.RunContinuationsAsynchronously);
+        _silo.Map(Root, (_, _) => waiting.Task);
+        var refresh = vm.RefreshAsync(automatic: true);
+        Assert.False(row.CanRunOrStop);
+        waiting.SetResult(BrowseFakeSilo.Json($$"""{"items":[{{Idle}}]}"""));
+        await refresh;
+        Assert.True(row.CanRunOrStop);
+        Assert.Same(row, vm.Groups[0].Rows[0]);
+    }
 }

@@ -15,6 +15,7 @@
             </ResourceDictionary.MergedDictionaries>
             <Style x:Key="TaskSubheading" TargetType="TextBlock">
                 <Setter Property="FontSize" Value="18" />
+                <Setter Property="FontWeight" Value="SemiBold" />
                 <Setter Property="FontFamily" Value="{StaticResource SiloFontSemiBold}" />
                 <Setter Property="TextWrapping" Value="Wrap" />
             </Style>
@@ -33,7 +34,7 @@
                     <StackPanel Spacing="3" VerticalAlignment="Center">
                         <Button Style="{StaticResource AdminGhostButtonStyle}" Padding="0" MinHeight="22" Click="OnDetail"
                                 Tag="{x:Bind}" HorizontalContentAlignment="Left" AutomationProperties.Name="{x:Bind Title, Mode=OneWay}">
-                            <TextBlock Text="{x:Bind Title, Mode=OneWay}" FontSize="14" FontFamily="{StaticResource SiloFontMedium}" TextWrapping="Wrap" />
+                            <TextBlock Text="{x:Bind Title, Mode=OneWay}" FontSize="14" FontFamily="{StaticResource SiloFontMedium}" FontWeight="Medium" TextWrapping="Wrap" />
                         </Button>
                         <TextBlock Style="{StaticResource TaskNote}" Text="{x:Bind Summary, Mode=OneWay}" Visibility="{x:Bind Idle, Mode=OneWay}" />
                         <TextBlock Style="{StaticResource TaskNote}" Text="{x:Bind t:AppText.Get('web.admin.tasks.row.overdue')}"
@@ -67,7 +68,7 @@
                 <StackPanel Spacing="12" Margin="0,0,0,24">
                     <StackPanel Spacing="4">
                         <TextBlock Style="{StaticResource TaskNote}" Text="{x:Bind Title}" CharacterSpacing="240"
-                                   FontFamily="{StaticResource SiloFontMedium}" AutomationProperties.HeadingLevel="Level2" />
+                                   FontFamily="{StaticResource SiloFontMedium}" FontWeight="Medium" AutomationProperties.HeadingLevel="Level2" />
                         <TextBlock Style="{StaticResource TaskNote}" Text="{x:Bind Hint}" Visibility="{x:Bind HasHint}" />
                     </StackPanel>
                     <Border Background="{StaticResource SiloSurfaceBrush}" CornerRadius="16">

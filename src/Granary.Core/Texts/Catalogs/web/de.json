@@ -27609,6 +27609,54 @@
       "value": "Wird gesucht …"
     }
   ],
+  "web.search.typeAudiobook": [
+    {
+      "type": 0,
+      "value": "Hörbuch"
+    }
+  ],
+  "web.search.typeEbook": [
+    {
+      "type": 0,
+      "value": "E-Book"
+    }
+  ],
+  "web.search.typeEpisode": [
+    {
+      "type": 0,
+      "value": "Folge"
+    }
+  ],
+  "web.search.typeManga": [
+    {
+      "type": 0,
+      "value": "Manga"
+    }
+  ],
+  "web.search.typeMovie": [
+    {
+      "type": 0,
+      "value": "Film"
+    }
+  ],
+  "web.search.typePodcast": [
+    {
+      "type": 0,
+      "value": "Podcast"
+    }
+  ],
+  "web.search.typeSeason": [
+    {
+      "type": 0,
+      "value": "Staffel"
+    }
+  ],
+  "web.search.typeSeries": [
+    {
+      "type": 0,
+      "value": "Serie"
+    }
+  ],
   "web.settings.accessibility.appLanguage": [
     {
       "type": 0,

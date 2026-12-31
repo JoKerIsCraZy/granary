@@ -29203,6 +29203,54 @@
       "value": "Buscando..."
     }
   ],
+  "web.search.typeAudiobook": [
+    {
+      "type": 0,
+      "value": "Audiolibro"
+    }
+  ],
+  "web.search.typeEbook": [
+    {
+      "type": 0,
+      "value": "Libro electrónico"
+    }
+  ],
+  "web.search.typeEpisode": [
+    {
+      "type": 0,
+      "value": "Episodio"
+    }
+  ],
+  "web.search.typeManga": [
+    {
+      "type": 0,
+      "value": "Manga"
+    }
+  ],
+  "web.search.typeMovie": [
+    {
+      "type": 0,
+      "value": "Película"
+    }
+  ],
+  "web.search.typePodcast": [
+    {
+      "type": 0,
+      "value": "Pódcast"
+    }
+  ],
+  "web.search.typeSeason": [
+    {
+      "type": 0,
+      "value": "Temporada"
+    }
+  ],
+  "web.search.typeSeries": [
+    {
+      "type": 0,
+      "value": "Serie"
+    }
+  ],
   "web.settings.accessibility.appLanguage": [
     {
       "type": 0,

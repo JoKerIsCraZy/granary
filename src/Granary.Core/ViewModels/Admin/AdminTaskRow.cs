@@ -1,3 +1,4 @@
+using System.Globalization;
 using CommunityToolkit.Mvvm.ComponentModel;
 using Granary.Core.Api.Admin;
 using Granary.Core.Texts;
@@ -31,7 +32,19 @@ public sealed class AdminTaskRow : ObservableObject
     public bool Scheduled => !Task.ManualOnly;
     public bool Active => Task.State is "running" or "cancelling";
     public bool Idle => Task.State == "idle";
-    public bool CanRunOrStop => Idle || Task.IsRunning;
+    private bool _busy;
+
+    public bool CanRunOrStop => !_busy && (Idle || Task.IsRunning);
+
+    internal void SetBusy(bool busy)
+    {
+        if (_busy != busy)
+        {
+            _busy = busy;
+            OnPropertyChanged(nameof(CanRunOrStop));
+        }
+    }
+
     public string Action => AppText.Get(Task.State switch
     {
         "running" => "web.admin.tasks.row.stop",
@@ -92,6 +105,32 @@ public sealed class AdminTaskRow : ObservableObject
 /// <summary>Matches pages/AdminTasks.tsx, lib/taskTrigger.ts and TaskStatusBadge.</summary>
 public static partial class TaskWords
 {
+    public static long? Milliseconds(string text, int unit)
+    {
+        if (unit is not (1000 or 60_000 or 3_600_000) ||
+            !decimal.TryParse(text, NumberStyles.AllowDecimalPoint, AppText.Language.Culture, out decimal value)
+            || value is <= 0 or > TaskTrigger.Maximum)
+        {
+            return null;
+        }
+        decimal ms = Math.Round(value * unit, MidpointRounding.AwayFromZero);
+        return ms is >= 1 and <= TaskTrigger.Maximum ? (long)ms : null;
+    }
+
+    public static string ItemType(string? type) => type switch
+    {
+        "movie" => AppText.Get("web.search.typeMovie"),
+        "series" => AppText.Get("web.search.typeSeries"),
+        "season" => AppText.Get("web.search.typeSeason"),
+        "episode" => AppText.Get("web.search.typeEpisode"),
+        "ebook" => AppText.Get("web.search.typeEbook"),
+        "audiobook" => AppText.Get("web.search.typeAudiobook"),
+        "manga" => AppText.Get("web.search.typeManga"),
+        "podcast" => AppText.Get("web.search.typePodcast"),
+        null or "" => AppText.Get("web.admin.tasks.detail.itemFallback"),
+        _ => type,
+    };
+
     public static string At(DateTimeOffset? value) => value is { } instant ? DateText.DateTime(instant.LocalDateTime) : AdminText.None;
 
     public static string Duration(long ms) => ms switch
@@ -158,7 +197,7 @@ public static partial class TaskWords
             _ when ms % 1000 == 0 => ("Seconds", 1000),
             _ => ("Milliseconds", 1),
         };
-        return AppText.Get("web.admin.tasks.triggerText.every" + unit + (brief ? "Short" : ""),
+        return AppText.Get($"web.admin.tasks.triggerText.every{unit}{(brief ? "Short" : "")}",
             ("count", ms / scale), ("count_text", AdminText.Count(ms / scale)));
     }
 }

@@ -25994,6 +25994,54 @@
       "value": "正在搜索……"
     }
   ],
+  "web.search.typeAudiobook": [
+    {
+      "type": 0,
+      "value": "有声书"
+    }
+  ],
+  "web.search.typeEbook": [
+    {
+      "type": 0,
+      "value": "电子书"
+    }
+  ],
+  "web.search.typeEpisode": [
+    {
+      "type": 0,
+      "value": "集"
+    }
+  ],
+  "web.search.typeManga": [
+    {
+      "type": 0,
+      "value": "漫画"
+    }
+  ],
+  "web.search.typeMovie": [
+    {
+      "type": 0,
+      "value": "电影"
+    }
+  ],
+  "web.search.typePodcast": [
+    {
+      "type": 0,
+      "value": "播客"
+    }
+  ],
+  "web.search.typeSeason": [
+    {
+      "type": 0,
+      "value": "季"
+    }
+  ],
+  "web.search.typeSeries": [
+    {
+      "type": 0,
+      "value": "剧集"
+    }
+  ],
   "web.settings.accessibility.appLanguage": [
     {
       "type": 0,

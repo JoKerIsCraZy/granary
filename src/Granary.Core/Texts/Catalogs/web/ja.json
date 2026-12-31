@@ -25798,6 +25798,54 @@
       "value": "検索中…"
     }
   ],
+  "web.search.typeAudiobook": [
+    {
+      "type": 0,
+      "value": "オーディオブック"
+    }
+  ],
+  "web.search.typeEbook": [
+    {
+      "type": 0,
+      "value": "電子書籍"
+    }
+  ],
+  "web.search.typeEpisode": [
+    {
+      "type": 0,
+      "value": "エピソード"
+    }
+  ],
+  "web.search.typeManga": [
+    {
+      "type": 0,
+      "value": "マンガ"
+    }
+  ],
+  "web.search.typeMovie": [
+    {
+      "type": 0,
+      "value": "映画"
+    }
+  ],
+  "web.search.typePodcast": [
+    {
+      "type": 0,
+      "value": "ポッドキャスト"
+    }
+  ],
+  "web.search.typeSeason": [
+    {
+      "type": 0,
+      "value": "シーズン"
+    }
+  ],
+  "web.search.typeSeries": [
+    {
+      "type": 0,
+      "value": "シリーズ"
+    }
+  ],
   "web.settings.accessibility.appLanguage": [
     {
       "type": 0,

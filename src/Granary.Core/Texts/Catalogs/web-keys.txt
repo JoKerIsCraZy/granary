@@ -3886,6 +3886,14 @@ web.search.searching
 # the sidebar's entry for it: src/Granary.App/Views/Settings/AccessibilitySettingsView.xaml,
 # src/Granary.App/Views/SettingsPage.xaml, src/Granary.Core/ViewModels/Settings/AccessibilitySettingsViewModel.cs and
 # DateTimeFormatSettingsViewModel.cs.
+web.search.typeAudiobook
+web.search.typeEbook
+web.search.typeEpisode
+web.search.typeManga
+web.search.typeMovie
+web.search.typePodcast
+web.search.typeSeason
+web.search.typeSeries
 web.settings.accessibility.appLanguage
 web.settings.accessibility.appLanguageSaveFailed
 web.settings.accessibility.dateFormat

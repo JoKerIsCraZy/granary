@@ -34,7 +34,7 @@ public sealed record TaskMetrics(long Total, long Due, long Leased, DateTimeOffs
 
 public sealed record TaskReason(string Reason, long Count);
 public sealed record TaskBucket(string Label, long Count);
-public sealed record TaskSample(string Title, string? SeriesTitle, int? SeasonNumber, int? EpisodeNumber, long AttemptCount,
+public sealed record TaskSample(string Type, string Title, string? SeriesTitle, int? SeasonNumber, int? EpisodeNumber, long AttemptCount,
     DateTimeOffset? LastAttemptAt, DateTimeOffset? NextRefreshAt);
 
 internal sealed record TaskExecutions(IReadOnlyList<TaskExecution> Items, PageInfo? Page);

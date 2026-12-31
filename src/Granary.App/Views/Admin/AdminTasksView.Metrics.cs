@@ -60,7 +60,7 @@ public sealed partial class AdminTasksView
             var row = new StackPanel { Spacing = 4 };
             row.Children.Add(Line(TaskWords.Sample(sample)));
             string attempts = AppText.Get("web.admin.tasks.detail.recentErrorAttempts",
-                ("count", sample.AttemptCount), ("count_text", AdminText.Count(sample.AttemptCount)));
+                ("type", TaskWords.ItemType(sample.Type)), ("count", sample.AttemptCount), ("count_text", AdminText.Count(sample.AttemptCount)));
             row.Children.Add(Line(attempts + "  ·  " + TaskWords.At(sample.LastAttemptAt), 12, muted: true));
             row.Children.Add(Line(AppText.Get("web.admin.tasks.detail.refreshFailed"), 12));
             errors.Children.Add(Card(row, raised: true));
@@ -144,6 +144,7 @@ public sealed partial class AdminTasksView
         Text = text,
         TextWrapping = TextWrapping.Wrap,
         FontSize = size,
+        FontWeight = size >= 18 ? Microsoft.UI.Text.FontWeights.SemiBold : Microsoft.UI.Text.FontWeights.Medium,
         FontFamily = (FontFamily)Application.Current.Resources[size >= 18 ? "SiloFontSemiBold" : "SiloFontMedium"],
         Foreground = (Brush)Application.Current.Resources[muted ? "SiloMutedBrush" : "SiloForegroundBrush"],
     };

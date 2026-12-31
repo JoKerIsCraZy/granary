@@ -33333,6 +33333,54 @@
       "value": "جارٍ البحث..."
     }
   ],
+  "web.search.typeAudiobook": [
+    {
+      "type": 0,
+      "value": "كتاب صوتي"
+    }
+  ],
+  "web.search.typeEbook": [
+    {
+      "type": 0,
+      "value": "كتاب إلكتروني"
+    }
+  ],
+  "web.search.typeEpisode": [
+    {
+      "type": 0,
+      "value": "حلقة"
+    }
+  ],
+  "web.search.typeManga": [
+    {
+      "type": 0,
+      "value": "مانغا"
+    }
+  ],
+  "web.search.typeMovie": [
+    {
+      "type": 0,
+      "value": "فيلم"
+    }
+  ],
+  "web.search.typePodcast": [
+    {
+      "type": 0,
+      "value": "بودكاست"
+    }
+  ],
+  "web.search.typeSeason": [
+    {
+      "type": 0,
+      "value": "موسم"
+    }
+  ],
+  "web.search.typeSeries": [
+    {
+      "type": 0,
+      "value": "مسلسل"
+    }
+  ],
   "web.settings.accessibility.appLanguage": [
     {
       "type": 0,
