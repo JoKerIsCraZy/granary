@@ -132,19 +132,18 @@ public sealed partial class LiveTvPage : Page, IPageOverlay, IWantsRoom
         Body.Padding = new Thickness(48, 32, 48, ViewModel.IsFullGuide ? RoomBelowGuide : RoomBelow);
         if (ViewModel.IsFullGuide && FullGuide.Visibility == Visibility.Visible && Scroller.ViewportHeight > 0)
         {
-            double top = FullGuide.TransformToVisual(Body).TransformPoint(default).Y;
+            double top = Body.Padding.Top + AboveGuide.ActualHeight + Body.Spacing;
             FullGuide.FillHeight(Scroller.ActualHeight - top - RoomBelowGuide);
         }
     }
 
     private void OnScrollerSizeChanged(object sender, SizeChangedEventArgs e) => FillWindow();
 
-    // The header or one of its texts got another size: what stands under it moves, and it may fit otherwise.
-    private void OnHeaderSizeChanged(object sender, SizeChangedEventArgs e)
-    {
-        PlaceHeader();
-        FillWindow();
-    }
+    // The page's own size does not tell of it: it stays as high as the window while a part over a short guide goes.
+    private void OnAboveGuideSizeChanged(object sender, SizeChangedEventArgs e) => FillWindow();
+
+    // The header or one of its texts got another size: it may fit otherwise.
+    private void OnHeaderSizeChanged(object sender, SizeChangedEventArgs e) => PlaceHeader();
 
     private double PageWidth => Body.ActualWidth - Body.Padding.Left - Body.Padding.Right;
 
