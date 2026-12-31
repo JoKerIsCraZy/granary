@@ -53560,6 +53560,12 @@
       "value": "Ano"
     }
   ],
+  "web.settings.overlays.category.custom.title": [
+    {
+      "type": 0,
+      "value": "Personalizados"
+    }
+  ],
   "web.settings.overlays.category.metadata.description": [
     {
       "type": 0,

@@ -170,6 +170,22 @@ public sealed class BadgeLookTests : IDisposable
     }
 
     [Fact]
+    public async Task ResettingTheBadges_DropsASizeThatStillWaits()
+    {
+        _harness.Silo.On(HttpMethod.Delete, PrefsPath, ScriptedSilo.NoContent());
+        _harness.Silo.On(HttpMethod.Delete, "api/v2/settings/values/ui.card_overlays_enabled", ScriptedSilo.NoContent());
+        var page = await OpenAsync();
+        page.Look.Size = 1.5;
+
+        await page.ResetCommand.ExecuteAsync(null);
+        _time.Advance(BadgeLookViewModel.SizeSettles);
+        await page.Look.Settling;
+
+        Assert.Empty(Saves);
+        Assert.Equal(1, page.Look.Size);
+    }
+
+    [Fact]
     public async Task AChange_KeepsWhatANewerWebSetInTheLook()
     {
         Store("""{ "version": 2, "preset": "classic", "style": { "size": 1.2, "glow": true }, "order": [], "items": {} }""");

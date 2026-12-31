@@ -53610,6 +53610,12 @@
       "value": "Année"
     }
   ],
+  "web.settings.overlays.category.custom.title": [
+    {
+      "type": 0,
+      "value": "Personnalisés"
+    }
+  ],
   "web.settings.overlays.category.metadata.description": [
     {
       "type": 0,

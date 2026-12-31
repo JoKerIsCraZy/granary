@@ -49577,6 +49577,12 @@
       "value": "Year"
     }
   ],
+  "web.settings.overlays.category.custom.title": [
+    {
+      "type": 0,
+      "value": "Custom"
+    }
+  ],
   "web.settings.overlays.category.metadata.description": [
     {
       "type": 0,

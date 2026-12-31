@@ -45252,6 +45252,12 @@
       "value": "年"
     }
   ],
+  "web.settings.overlays.category.custom.title": [
+    {
+      "type": 0,
+      "value": "カスタム"
+    }
+  ],
   "web.settings.overlays.category.metadata.description": [
     {
       "type": 0,

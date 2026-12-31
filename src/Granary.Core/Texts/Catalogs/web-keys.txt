@@ -6182,6 +6182,7 @@ web.settings.overlays.badge.videoCodec.description
 web.settings.overlays.badge.videoCodec.label
 web.settings.overlays.badge.year.description
 web.settings.overlays.badge.year.label
+web.settings.overlays.category.custom.title
 web.settings.overlays.category.metadata.description
 web.settings.overlays.category.metadata.title
 web.settings.overlays.category.ratings.description

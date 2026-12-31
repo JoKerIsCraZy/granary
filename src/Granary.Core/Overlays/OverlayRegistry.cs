@@ -1,4 +1,5 @@
 using System.Globalization;
+using Granary.Core.Api.Catalog;
 using Granary.Core.Texts;
 
 namespace Granary.Core.Overlays;
@@ -91,6 +92,11 @@ public sealed record OverlayData
     /// <summary>What there is of it: the seasons that have aired, the episodes the season lists.</summary>
     public int? AvailabilityTotal { get; init; }
 
+    /// <summary>The badges administrators made that are on the title (<see cref="CustomBadge"/>).</summary>
+    public IReadOnlyList<CatalogItemCustomOverlay> CustomOverlays { get => _customOverlays.Items; init => _customOverlays = new(value); }
+
+    private readonly CustomOverlayList _customOverlays = new([]);
+
     /// <summary>A watchlist title's request state: "Downloading 43%", "Out Dec 18".</summary>
     public string? RequestStatus { get; init; }
 
@@ -98,6 +104,26 @@ public sealed record OverlayData
 
     /// <summary>TMDB lost the title as saved: the badge is amber.</summary>
     public bool RequestStatusAttention { get; init; }
+
+    // Compared by what it lists: a title read again unchanged is the same card, which a row keeps as it is.
+    private sealed class CustomOverlayList(IReadOnlyList<CatalogItemCustomOverlay> items) : IEquatable<CustomOverlayList>
+    {
+        public IReadOnlyList<CatalogItemCustomOverlay> Items { get; } = items;
+
+        public bool Equals(CustomOverlayList? other) => other is not null && Items.SequenceEqual(other.Items);
+
+        public override bool Equals(object? obj) => Equals(obj as CustomOverlayList);
+
+        public override int GetHashCode()
+        {
+            var hash = new HashCode();
+            foreach (var item in Items)
+            {
+                hash.Add(item);
+            }
+            return hash.ToHashCode();
+        }
+    }
 }
 
 /// <summary>One kind of badge, as the web's registry describes it (<c>lib/overlays/registry</c>).</summary>

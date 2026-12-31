@@ -658,6 +658,7 @@ Profile and device settings live on the server (manifest
 | `ui.next_up_mode`, `ui.disabled_library_ids`, `ui.library_order` | profile | `combined`, –, – | Home row behaviour, hidden libraries, library order |
 | `ui.card_overlays`, `ui.card_overlays_enabled` | profile | server defaults, `true` | card badges ([6.6.1](#661-card-badges)) |
 | `ui.card_unstarted_episode_counts` | profile | `false` | the poster of a series or season not started counts its episodes ([6.6.1](#661-card-badges)); since revision 34, so read in a request of its own, and a server that refuses it (`422`) shows no count and no switch |
+| `ui.custom_card_overlays` | profile | `null` | the profile's changes to badges administrators made; revision 38 ([6.6.1](#661-card-badges)) |
 | `ui.card_presentation` | profile, profile_client, profile_device | `{ "poster_size": "standard", "caption": "title_metadata" }` | poster size and caption ([6.6.2](#662-poster-size-and-caption)) |
 | `catalog.hide_unwatched_episode_images`, `catalog.hide_unwatched_episode_overviews` | profile | `false`, `false` | episode spoilers ([6.6.3](#663-episode-spoilers)) |
 | `catalog.show_advisory_age` | profile | `false` | a title's suggested age on its page ([6.6.4](#664-title-pages)) |
@@ -689,12 +690,24 @@ way, so a profile's badges look alike in both.
   the style's own is left out, and an empty `style` or `valueImages` goes with its last member (`CardOverlayPrefs.WithStyle`,
   `OverlayItemConfig.WithImage`).
 - A server below revision 25 refuses the edges, `plate`, `band`, `style` and images, so it is sent none of them, a side as the
-  corner over it, as the web's `overlayPrefsForServer`, and the settings page offers none of them there. While the revision is unknown they go only to a server whose own
-  stored document has one.
+  corner over it, as the web's `overlayPrefsForServer`, and the settings page offers none of them there. While the revision
+  is unknown they go only to a server whose own stored document has one.
 - Without a profile value, `GET /api/v2/settings/overlay-config` gives the server's: `{ defaults: JSON string | null,
   enabled, quick_actions_*, images?: [{ ref, name, url, width, height }] }`. The images are public and never change
-  (`/api/v2/overlay-images/{ref}`); one no longer listed is not asked for. Reset deletes both keys (`DELETE /api/v2/settings/values/{key}?scope=profile`); a copy
-  of the server's values would freeze the profile at them.
+  (`/api/v2/overlay-images/{ref}`); one no longer listed is not asked for. Reset deletes both keys, and `ui.custom_card_overlays` where the server has it
+  (`DELETE /api/v2/settings/values/{key}?scope=profile`); a copy of the server's values would freeze the profile at them.
+- Badges administrators make (the web's `lib/overlays/custom.ts`) come in the same answer: `custom_overlays: [{ id:
+  "custom:<slug>", slug, name, description?, label?, source, label_mode: "static|rank", default_enabled, default_position,
+  default_accent?, image?, value_images?, sort_order }]`. A card carries the ones it has in `custom_overlays [{ id, value?,
+  rank? }]`. The badge says the card's `value`, else for `rank` "label #14", else `label`, else, with an image, its `name`;
+  `value_images` go by the value, the rank as a number, or the label. A static badge with an image and no words is only the
+  image. They stand after the built-in badges of their place, within its limit (`CustomOverlays`, `CustomBadge`).
+- `ui.custom_card_overlays` (scope `profile`, default `null`) is what the profile changed of them: `{ "version": 1, "items":
+  { "custom:<slug>": { enabled?, position?, accentColor?, image?, valueImages? } }, "order"?: [ids] }`. A missing member
+  follows the server's badge; `null` takes its colour or image away, `{}` its images for values. A save sends the whole
+  document without the badges deleted on the server (at most 64). It came with revision 38: read it in a request of its own
+  and only while the capabilities say `supports_custom_overlays`, or an older server refuses the read (`422`). While it cannot
+  be read, the server's badges show and the settings do not offer them.
 - The server refuses the whole document over one id its settings manifest lacks. `GET
   /api/v2/settings/contract/capabilities` → `{ api_version: 1, manifest_revision }`: `advisory_age` came with revision
   13, `request_status` with 15, `resolution_hdr_audio` with 26, `availability` with 29. While the revision is unknown, send only ids the server stored before.
@@ -1001,7 +1014,8 @@ series/season card), `poster_is_episode_still`, `backdrop_is_episode_still` ([6.
 only on a series or season the profile has not finished: episodes watched, and available episodes not watched; a poster's
 top right corner counts the latter once the former is above 0, [6.6.1](#661-card-badges)), `availability { have, total }`
 (what the library has of a series or season, only with its badge on),
-`overlay_summary` (resolution, hdr, codecs, audio channels, …), `badges[]` (`new`; on a Continue Watching or Next Up
+`overlay_summary` (resolution, hdr, codecs, audio channels, …), `custom_overlays [{ id, value?, rank? }]` (the
+administrators' badges on the title, [6.6.1](#661-card-badges)), `badges[]` (`new`; on a Continue Watching or Next Up
 episode `season_premiere`: the first episode of a season after the first, aired in the last 14 days,
 `internal/sections/fetcher.go` `recentSeasonPremiereBadges`), `rating_imdb`,
 `rating_tmdb`, `added_at`. There is no subtitle field: compose "S1 · E5" or the year on the client

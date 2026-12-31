@@ -247,6 +247,7 @@ public static class MediaCardFactory
         ShowStatus = string.IsNullOrEmpty(item.ShowStatus) ? null : item.ShowStatus,
         AvailabilityHave = item.Availability?.Have,
         AvailabilityTotal = item.Availability?.Total,
+        CustomOverlays = item.CustomOverlays,
     };
 
     private static Overlays.OverlayData OverlayOf(CatalogItemOverlay? summary) => new()

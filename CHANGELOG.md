@@ -72,6 +72,8 @@ release's section is what its update says it changes (docs/release.md).
   Navigation & Cards has Silo's new choices: size, shape, letters, shadow, colours and border for all badges, and the images
   your server's admin uploaded in place of a badge or its icon. A sample poster beside them shows each change. New badges: resolution,
   HDR and audio in one, and how much of a series or season your library has.
+- **Badges your server's admin made**, such as "Top 250 #14", show on posters. Turn each on or off, move it, or give it another
+  colour or image in Settings → Navigation & Cards.
 - **Change server** in the profile menu, under Switch Profile, opens Settings → Servers. It shows once more than one
   server is saved.
 

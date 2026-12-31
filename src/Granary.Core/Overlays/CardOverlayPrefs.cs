@@ -103,6 +103,9 @@ public sealed record CardOverlayPrefs(OverlayPresetId Preset, IReadOnlyList<stri
     /// </summary>
     public IReadOnlyDictionary<string, OverlayImage> Images { get; init; } = NoImages;
 
+    /// <summary>The badges administrators made that cards draw, as <see cref="Images"/> no part of the stored document.</summary>
+    public IReadOnlyList<CustomBadge> Custom { get; init; } = [];
+
     /// <summary>
     /// The document's other members, and its <c>style</c> as it was stored: a JSON object as text, written back as it came.
     /// </summary>
@@ -315,7 +318,7 @@ public sealed record CardOverlayPrefs(OverlayPresetId Preset, IReadOnlyList<stri
     }
 
     // The stored value as an object, also from the legacy string; null for anything else.
-    private static JsonElement? StoredObject(JsonElement? raw)
+    internal static JsonElement? StoredObject(JsonElement? raw)
     {
         if (raw is not { ValueKind: JsonValueKind.String } text)
         {
@@ -414,7 +417,7 @@ public sealed record CardOverlayPrefs(OverlayPresetId Preset, IReadOnlyList<stri
     };
 
     // A badge stored top right, from before that corner showed the watch status, moves to the edge on the same side.
-    private static OverlayPosition? PositionOf(string? name) => name switch
+    internal static OverlayPosition? PositionOf(string? name) => name switch
     {
         "top-left" => OverlayPosition.TopLeft,
         "left-edge" => OverlayPosition.LeftEdge,
@@ -448,7 +451,8 @@ public sealed record CardOverlayPrefs(OverlayPresetId Preset, IReadOnlyList<stri
         return items;
     }
 
-    private static OverlayItemConfig Patch(OverlayItemConfig item, JsonElement entry)
+    /// <summary>A badge's stored entry over what the badge is without it; colour, icon and images are the entry's alone.</summary>
+    internal static OverlayItemConfig Patch(OverlayItemConfig item, JsonElement entry)
     {
         string? stored = entry.TryGetProperty("position", out var place) && place.ValueKind == JsonValueKind.String ? place.GetString() : null;
         var position = PositionOf(stored);
@@ -482,5 +486,5 @@ public sealed record CardOverlayPrefs(OverlayPresetId Preset, IReadOnlyList<stri
         return valid.Count > 0 ? valid : null;
     }
 
-    private static bool IsHex(string? value) => value is ['#', .. var digits] && digits.Length == 6 && digits.All(char.IsAsciiHexDigit);
+    internal static bool IsHex(string? value) => value is ['#', .. var digits] && digits.Length == 6 && digits.All(char.IsAsciiHexDigit);
 }
