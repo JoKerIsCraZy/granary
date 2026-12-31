@@ -57,13 +57,13 @@
                         <TextBlock Style="{StaticResource FilterLabel}" Text="{x:Bind local:AdminDiagnosticsView.Upper('web.admin.diagnostics.filters.reportType')}" />
                         <ComboBox x:Name="TypePicker" Style="{StaticResource AdminFullSelectStyle}" AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.diagnostics.filters.reportType')}" />
                     </StackPanel>
-                    <StackPanel Spacing="6" Width="145">
+                    <StackPanel Spacing="6" Width="172">
                         <TextBlock Style="{StaticResource FilterLabel}" Text="{x:Bind local:AdminDiagnosticsView.Upper('web.admin.diagnostics.filters.from')}" />
-                        <CalendarDatePicker x:Name="From" HorizontalAlignment="Stretch" MinWidth="0" AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.diagnostics.filters.from')}" />
+                        <CalendarDatePicker x:Name="From" Height="36" HorizontalAlignment="Stretch" MinWidth="0" AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.diagnostics.filters.from')}" />
                     </StackPanel>
-                    <StackPanel Spacing="6" Width="145">
+                    <StackPanel Spacing="6" Width="172">
                         <TextBlock Style="{StaticResource FilterLabel}" Text="{x:Bind local:AdminDiagnosticsView.Upper('web.admin.diagnostics.filters.to')}" />
-                        <CalendarDatePicker x:Name="To" HorizontalAlignment="Stretch" MinWidth="0" AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.diagnostics.filters.to')}" />
+                        <CalendarDatePicker x:Name="To" Height="36" HorizontalAlignment="Stretch" MinWidth="0" AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.diagnostics.filters.to')}" />
                     </StackPanel>
                     <StackPanel Spacing="6" Width="132">
                         <TextBlock Style="{StaticResource FilterLabel}" Text="{x:Bind local:AdminDiagnosticsView.Upper('web.admin.diagnostics.filters.shortId')}" />

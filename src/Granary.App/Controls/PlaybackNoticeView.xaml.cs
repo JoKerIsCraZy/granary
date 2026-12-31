@@ -20,10 +20,9 @@ public sealed partial class PlaybackNoticeView : UserControl
     public static readonly DependencyProperty IsWarningProperty = DependencyProperty.Register(
         nameof(IsWarning), typeof(bool), typeof(PlaybackNoticeView), new PropertyMetadata(false, (d, _) => ((PlaybackNoticeView)d).Show()));
 
-    private static readonly SolidColorBrush InfoTint = new(Color.FromArgb(0x26, 0x0E, 0xA5, 0xE9));
-    private static readonly SolidColorBrush InfoEdge = new(Color.FromArgb(0x80, 0x38, 0xBD, 0xF8));
-    private static readonly SolidColorBrush WarningTint = new(Color.FromArgb(0x26, 0xF5, 0x9E, 0x0B));
-    private static readonly SolidColorBrush WarningEdge = new(Color.FromArgb(0x80, 0xFB, 0xBF, 0x24));
+    // Tailwind's sky-300 and amber-300.
+    private static readonly SolidColorBrush InfoRule = new(Color.FromArgb(0xFF, 0x7D, 0xD3, 0xFC));
+    private static readonly SolidColorBrush WarningRule = new(Color.FromArgb(0xFF, 0xFC, 0xD3, 0x4D));
 
     public PlaybackNoticeView()
     {
@@ -56,7 +55,6 @@ public sealed partial class PlaybackNoticeView : UserControl
         // A message alone (a download's, the phone remote's "connected") has no empty line above it.
         TitleText.Visibility = string.IsNullOrEmpty(NoticeTitle) ? Visibility.Collapsed : Visibility.Visible;
         MessageText.Text = Message ?? "";
-        Frame.Background = IsWarning ? WarningTint : InfoTint;
-        Frame.BorderBrush = IsWarning ? WarningEdge : InfoEdge;
+        Rule.Fill = IsWarning ? WarningRule : InfoRule;
     }
 }

@@ -194,9 +194,9 @@ public sealed partial class PlayerPage : ICursorShieldOwner
     };
 
     // A click or a tap goes to what WinUI had under the pointer as it began, as if the shield were not there. The picture
-    // takes it as it takes WinUI's. A button is pressed: the skip pill and the next episode's card show without the
-    // controls. Anything else cannot be handed a click from here, and the viewer aimed at it without seeing the cursor:
-    // the controls show with the cursor, and the next click is WinUI's.
+    // takes it as it takes WinUI's. A button is pressed: the skip pill shows without the controls. Anything else cannot be
+    // handed a click from here, and the viewer aimed at it without seeing the cursor: the controls show with the cursor, and
+    // the next click is WinUI's.
     private void ClickedOnShield(PointerDeviceType device, bool isSecond)
     {
         if (device != PointerDeviceType.Mouse)

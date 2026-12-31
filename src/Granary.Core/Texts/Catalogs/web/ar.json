@@ -665,6 +665,16 @@
       "value": "تخطي الملخص"
     }
   ],
+  "player.scrubber.endsAt": [
+    {
+      "type": 0,
+      "value": "ينتهي "
+    },
+    {
+      "type": 1,
+      "value": "time"
+    }
+  ],
   "profiles.farm.alpaca": [
     {
       "type": 0,
@@ -945,6 +955,164 @@
     {
       "type": 0,
       "value": "فشل تحديث الإشعار"
+    }
+  ],
+  "settings.nextUp.atEnd": [
+    {
+      "type": 0,
+      "value": "عند النهاية"
+    }
+  ],
+  "settings.nextUp.minutesBeforeEnd": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "zero": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " دقائق قبل النهاية"
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "دقيقة واحدة قبل النهاية"
+            }
+          ]
+        },
+        "two": {
+          "value": [
+            {
+              "type": 0,
+              "value": "دقيقتان قبل النهاية"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " دقائق قبل النهاية"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " دقيقة قبل النهاية"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " دقيقة قبل النهاية"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "settings.nextUp.secondsBeforeEnd": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "zero": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " ثانية قبل النهاية"
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "ثانية واحدة قبل النهاية"
+            }
+          ]
+        },
+        "two": {
+          "value": [
+            {
+              "type": 0,
+              "value": "ثانيتان قبل النهاية"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " ثوانٍ قبل النهاية"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " ثانية قبل النهاية"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " ثانية قبل النهاية"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "settings.nextUp.title": [
+    {
+      "type": 0,
+      "value": "عرض الحلقات التالية"
+    }
+  ],
+  "settings.off": [
+    {
+      "type": 0,
+      "value": "معطّل"
     }
   ],
   "settingsManifest.catalog.hide_unwatched_episode_images.description": [
@@ -1605,6 +1773,18 @@
     {
       "type": 0,
       "value": "بطاقات الوسائط"
+    }
+  ],
+  "settingsManifest.ui.card_unstarted_episode_counts.description": [
+    {
+      "type": 0,
+      "value": "عرض عدد حلقات المسلسل أو الموسم على ملصقه قبل أن تبدأ مشاهدته."
+    }
+  ],
+  "settingsManifest.ui.card_unstarted_episode_counts.label": [
+    {
+      "type": 0,
+      "value": "عدد الحلقات في المسلسلات التي لم تبدأها"
     }
   ],
   "settingsManifest.ui.date_format.option.auto": [
@@ -55851,6 +56031,12 @@
       "value": "الصوت"
     }
   ],
+  "web.player.audioMenu.onlyOneTrack": [
+    {
+      "type": 0,
+      "value": "مسار صوتي واحد فقط"
+    }
+  ],
   "web.player.audioMenu.trackFallback": [
     {
       "type": 0,
@@ -55865,6 +56051,16 @@
     {
       "type": 0,
       "value": "المسارات الصوتية"
+    }
+  ],
+  "web.player.audioMenu.triggerWithTrack": [
+    {
+      "type": 0,
+      "value": "المسارات الصوتية، "
+    },
+    {
+      "type": 1,
+      "value": "track"
     }
   ],
   "web.player.bar.pause": [
@@ -56279,6 +56475,26 @@
       "value": "الفصول"
     }
   ],
+  "web.player.chaptersMenu.nowPlaying": [
+    {
+      "type": 1,
+      "value": "time"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 8,
+      "value": "now",
+      "children": [
+        {
+          "type": 0,
+          "value": "قيد التشغيل الآن"
+        }
+      ]
+    }
+  ],
   "web.player.chaptersMenu.trigger": [
     {
       "type": 0,
@@ -56295,6 +56511,18 @@
     {
       "type": 0,
       "value": "ملء الشاشة بالصورة"
+    }
+  ],
+  "web.player.controls.more": [
+    {
+      "type": 0,
+      "value": "المزيد"
+    }
+  ],
+  "web.player.controls.moreOptions": [
+    {
+      "type": 0,
+      "value": "مزيد من خيارات المشغّل"
     }
   ],
   "web.player.controls.nextEpisode": [
@@ -56325,6 +56553,26 @@
     {
       "type": 0,
       "value": "الحلقة السابقة"
+    }
+  ],
+  "web.player.controls.remainingTime": [
+    {
+      "type": 0,
+      "value": "−"
+    },
+    {
+      "type": 1,
+      "value": "time"
+    }
+  ],
+  "web.player.controls.remainingTimeLabel": [
+    {
+      "type": 0,
+      "value": "المتبقي "
+    },
+    {
+      "type": 1,
+      "value": "time"
     }
   ],
   "web.player.controls.skipBack": [
@@ -56521,6 +56769,32 @@
     {
       "type": 1,
       "value": "episode"
+    }
+  ],
+  "web.player.episode.codeWithTitle": [
+    {
+      "type": 0,
+      "value": "م"
+    },
+    {
+      "type": 1,
+      "value": "season"
+    },
+    {
+      "type": 0,
+      "value": ":ح"
+    },
+    {
+      "type": 1,
+      "value": "episode"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 1,
+      "value": "title"
     }
   ],
   "web.player.error.authenticationRequired.message": [
@@ -56841,130 +57115,10 @@
       "value": "تصغير المشغّل"
     }
   ],
-  "web.player.nextEpisode.countdown": [
-    {
-      "type": 6,
-      "value": "count",
-      "options": {
-        "zero": {
-          "value": [
-            {
-              "type": 0,
-              "value": "التالي خلال "
-            },
-            {
-              "type": 7
-            },
-            {
-              "type": 0,
-              "value": " ث"
-            }
-          ]
-        },
-        "one": {
-          "value": [
-            {
-              "type": 0,
-              "value": "التالي خلال "
-            },
-            {
-              "type": 7
-            },
-            {
-              "type": 0,
-              "value": " ث"
-            }
-          ]
-        },
-        "two": {
-          "value": [
-            {
-              "type": 0,
-              "value": "التالي خلال "
-            },
-            {
-              "type": 7
-            },
-            {
-              "type": 0,
-              "value": " ث"
-            }
-          ]
-        },
-        "few": {
-          "value": [
-            {
-              "type": 0,
-              "value": "التالي خلال "
-            },
-            {
-              "type": 7
-            },
-            {
-              "type": 0,
-              "value": " ث"
-            }
-          ]
-        },
-        "many": {
-          "value": [
-            {
-              "type": 0,
-              "value": "التالي خلال "
-            },
-            {
-              "type": 7
-            },
-            {
-              "type": 0,
-              "value": " ث"
-            }
-          ]
-        },
-        "other": {
-          "value": [
-            {
-              "type": 0,
-              "value": "التالي خلال "
-            },
-            {
-              "type": 7
-            },
-            {
-              "type": 0,
-              "value": " ث"
-            }
-          ]
-        }
-      },
-      "offset": 0,
-      "pluralType": "cardinal"
-    }
-  ],
-  "web.player.nextEpisode.episodeLine": [
+  "web.player.postRoll.stillPlaying": [
     {
       "type": 0,
-      "value": "م"
-    },
-    {
-      "type": 1,
-      "value": "season"
-    },
-    {
-      "type": 0,
-      "value": ":ح"
-    },
-    {
-      "type": 1,
-      "value": "episode"
-    },
-    {
-      "type": 0,
-      "value": " — "
-    },
-    {
-      "type": 1,
-      "value": "title"
+      "value": "لا يزال قيد التشغيل · انقر للعودة"
     }
   ],
   "web.player.quality.auto": [
@@ -57005,16 +57159,22 @@
       "value": "محدد"
     }
   ],
+  "web.player.quality.sourceFile": [
+    {
+      "type": 0,
+      "value": "ملف المصدر"
+    }
+  ],
+  "web.player.quality.streamingQuality": [
+    {
+      "type": 0,
+      "value": "جودة البث"
+    }
+  ],
   "web.player.quality.title": [
     {
       "type": 0,
       "value": "الجودة"
-    }
-  ],
-  "web.player.quality.version": [
-    {
-      "type": 0,
-      "value": "الإصدار"
     }
   ],
   "web.player.quality.versionPlaying": [
@@ -57161,6 +57321,20 @@
           ]
         }
       }
+    }
+  ],
+  "web.player.seekBar.markerRange": [
+    {
+      "type": 1,
+      "value": "start"
+    },
+    {
+      "type": 0,
+      "value": "-"
+    },
+    {
+      "type": 1,
+      "value": "end"
     }
   ],
   "web.player.seekBar.positionMinutes": [
@@ -57465,6 +57639,12 @@
       "value": "تعذّر حفظ تفضيل الصوت"
     }
   ],
+  "web.player.upNext.autoplay": [
+    {
+      "type": 0,
+      "value": "التشغيل التلقائي"
+    }
+  ],
   "web.player.upNext.autoplayOff": [
     {
       "type": 0,
@@ -57483,13 +57663,181 @@
       "value": "إغلاق (Esc)"
     }
   ],
-  "web.player.upNext.countdownSeconds": [
+  "web.player.upNext.finishedSeries": [
+    {
+      "type": 0,
+      "value": "أنهيت "
+    },
+    {
+      "type": 1,
+      "value": "series"
+    }
+  ],
+  "web.player.upNext.heading": [
+    {
+      "type": 0,
+      "value": "التالي"
+    }
+  ],
+  "web.player.upNext.headingShuffle": [
+    {
+      "type": 0,
+      "value": "التالي عشوائيًا"
+    }
+  ],
+  "web.player.upNext.minutesLeft": [
     {
       "type": 6,
       "value": "count",
       "options": {
         "zero": {
           "value": [
+            {
+              "type": 0,
+              "value": "متبقٍ "
+            },
+            {
+              "type": 1,
+              "value": "minutes"
+            },
+            {
+              "type": 0,
+              "value": " د"
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "متبقٍ "
+            },
+            {
+              "type": 1,
+              "value": "minutes"
+            },
+            {
+              "type": 0,
+              "value": " د"
+            }
+          ]
+        },
+        "two": {
+          "value": [
+            {
+              "type": 0,
+              "value": "متبقٍ "
+            },
+            {
+              "type": 1,
+              "value": "minutes"
+            },
+            {
+              "type": 0,
+              "value": " د"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 0,
+              "value": "متبقٍ "
+            },
+            {
+              "type": 1,
+              "value": "minutes"
+            },
+            {
+              "type": 0,
+              "value": " د"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "متبقٍ "
+            },
+            {
+              "type": 1,
+              "value": "minutes"
+            },
+            {
+              "type": 0,
+              "value": " د"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "متبقٍ "
+            },
+            {
+              "type": 1,
+              "value": "minutes"
+            },
+            {
+              "type": 0,
+              "value": " د"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.player.upNext.noImage": [
+    {
+      "type": 0,
+      "value": "لا توجد صورة"
+    }
+  ],
+  "web.player.upNext.noMoreEpisodes": [
+    {
+      "type": 0,
+      "value": "لا توجد حلقات أخرى متاحة. اختر شيئًا آخر من «قيد المشاهدة» أدناه."
+    }
+  ],
+  "web.player.upNext.noPreview": [
+    {
+      "type": 0,
+      "value": "لا توجد معاينة"
+    }
+  ],
+  "web.player.upNext.onDeckScrollBack": [
+    {
+      "type": 0,
+      "value": "تمرير «قيد المشاهدة» للخلف"
+    }
+  ],
+  "web.player.upNext.onDeckScrollForward": [
+    {
+      "type": 0,
+      "value": "تمرير «قيد المشاهدة» للأمام"
+    }
+  ],
+  "web.player.upNext.startsAfterCredits": [
+    {
+      "type": 0,
+      "value": "يبدأ تلقائيًا عند انتهاء شارة النهاية"
+    }
+  ],
+  "web.player.upNext.startsIn": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "zero": {
+          "value": [
+            {
+              "type": 0,
+              "value": "يبدأ خلال "
+            },
             {
               "type": 7
             },
@@ -57502,6 +57850,10 @@
         "one": {
           "value": [
             {
+              "type": 0,
+              "value": "يبدأ خلال "
+            },
+            {
               "type": 7
             },
             {
@@ -57512,6 +57864,10 @@
         },
         "two": {
           "value": [
+            {
+              "type": 0,
+              "value": "يبدأ خلال "
+            },
             {
               "type": 7
             },
@@ -57524,6 +57880,10 @@
         "few": {
           "value": [
             {
+              "type": 0,
+              "value": "يبدأ خلال "
+            },
+            {
               "type": 7
             },
             {
@@ -57534,6 +57894,10 @@
         },
         "many": {
           "value": [
+            {
+              "type": 0,
+              "value": "يبدأ خلال "
+            },
             {
               "type": 7
             },
@@ -57546,6 +57910,10 @@
         "other": {
           "value": [
             {
+              "type": 0,
+              "value": "يبدأ خلال "
+            },
+            {
               "type": 7
             },
             {
@@ -57557,34 +57925,6 @@
       },
       "offset": 0,
       "pluralType": "cardinal"
-    }
-  ],
-  "web.player.upNext.finishedSeries": [
-    {
-      "type": 0,
-      "value": "أنهيت "
-    },
-    {
-      "type": 1,
-      "value": "series"
-    }
-  ],
-  "web.player.upNext.headingShuffle": [
-    {
-      "type": 0,
-      "value": "التالي عشوائيًا"
-    }
-  ],
-  "web.player.upNext.noMoreEpisodes": [
-    {
-      "type": 0,
-      "value": "لا توجد حلقات أخرى متاحة. اختر شيئًا آخر من «قيد المشاهدة» أدناه."
-    }
-  ],
-  "web.player.upNext.playingNext": [
-    {
-      "type": 0,
-      "value": "التالي"
     }
   ],
   "web.player.volume.mute": [
@@ -61606,6 +61946,12 @@
       "value": "إعادة تعيين الشارات؟"
     }
   ],
+  "web.settings.cardOverlay.saveFailed": [
+    {
+      "type": 0,
+      "value": "تعذّر حفظ هذا الإعداد"
+    }
+  ],
   "web.settings.cardOverlay.showBadges": [
     {
       "type": 0,
@@ -61654,6 +62000,12 @@
     {
       "type": 0,
       "value": "."
+    }
+  ],
+  "web.settings.cardOverlay.unstartedCountsLoadFailed": [
+    {
+      "type": 0,
+      "value": "تعذّر تحميل هذا الإعداد. حدّث الصفحة وحاول مرة أخرى."
     }
   ],
   "web.settings.currentProfileLink.caption": [
@@ -63518,18 +63870,6 @@
     {
       "type": 0,
       "value": "تعذّر حفظ الحد الأقصى لمعدل البت"
-    }
-  ],
-  "web.settings.playback.nextEpisode.previewDescription": [
-    {
-      "type": 0,
-      "value": "بدء الحلقة التالية عندما تصل الحلقة الحالية إلى المقطع التشويقي للحلقة التالية، بدلًا من انتظار شارة النهاية."
-    }
-  ],
-  "web.settings.playback.nextEpisode.previewLabel": [
-    {
-      "type": 0,
-      "value": "بدء التالية عند المقطع التشويقي"
     }
   ],
   "web.settings.playback.nextEpisode.title": [
@@ -66437,6 +66777,12 @@
       "value": "إنشاء ترجمة باستخدام الذكاء الاصطناعي…"
     }
   ],
+  "web.subtitles.menu.heading": [
+    {
+      "type": 0,
+      "value": "الترجمة"
+    }
+  ],
   "web.subtitles.menu.noMatch": [
     {
       "type": 0,
@@ -66535,6 +66881,16 @@
     {
       "type": 0,
       "value": "الترجمة باستخدام الذكاء الاصطناعي…"
+    }
+  ],
+  "web.subtitles.menu.triggerWithValue": [
+    {
+      "type": 0,
+      "value": "الترجمة، "
+    },
+    {
+      "type": 1,
+      "value": "value"
     }
   ],
   "web.subtitles.quotaWindow.day": [

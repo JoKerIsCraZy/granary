@@ -5,19 +5,23 @@ namespace Granary.Core.ViewModels.Player;
 
 /// <summary>
 /// A row of the web player's Chapters menu: the picture over its blur (<paramref name="Thumbhash"/>), the title and where it
-/// starts; the one that plays is marked.
+/// starts; the one that plays is marked. Where no chapter has a picture, the rows show their <paramref name="Number"/>
+/// instead; it is empty otherwise.
 /// </summary>
-public sealed record ChapterOption(string Title, double StartSeconds, Uri? Thumbnail, bool IsCurrent, string? Thumbhash = null)
+public sealed record ChapterOption(string Title, double StartSeconds, Uri? Thumbnail, bool IsCurrent, string? Thumbhash = null,
+    string Number = "")
 {
     /// <summary>The rows of <paramref name="chapters"/>, the one at <paramref name="current"/> marked.</summary>
     public static IReadOnlyList<ChapterOption> For(IReadOnlyList<PlaybackChapter> chapters, int current)
     {
         ArgumentNullException.ThrowIfNull(chapters);
+        bool havePictures = chapters.Any(chapter => chapter.ThumbnailUrl is not null || chapter.Thumbhash is not null);
         return
         [
             .. chapters.Select((chapter, index) => new ChapterOption(
                 chapter.Title.Trim() is { Length: > 0 } title ? title : AppText.Get("granary.player.chapterNumber", ("number", index + 1)),
-                chapter.StartSeconds, chapter.ThumbnailUrl, index == current, chapter.Thumbhash)),
+                chapter.StartSeconds, chapter.ThumbnailUrl, index == current, chapter.Thumbhash,
+                havePictures ? "" : AppText.Number(index + 1))),
         ];
     }
 

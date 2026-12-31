@@ -15,6 +15,20 @@ internal sealed partial class WrapPanel : Panel
 
     public double VerticalSpacing { get; set; } = 8;
 
+    /// <summary>Each line stands in the middle of the panel, as CSS <c>justify-content: center</c>; otherwise at its start.</summary>
+    public bool CentresLines
+    {
+        get;
+        set
+        {
+            if (field != value)
+            {
+                field = value;
+                InvalidateArrange();
+            }
+        }
+    }
+
     // The widest line as last measured.
     private double _measuredWidth;
 
@@ -34,11 +48,11 @@ internal sealed partial class WrapPanel : Panel
     // and a child that then no longer fitted its line would land under the measured height.
     protected override Size ArrangeOverride(Size finalSize)
     {
-        Place(Math.Max(finalSize.Width, _measuredWidth), arrange: true);
+        Place(Math.Max(finalSize.Width, _measuredWidth), arrange: true, finalSize.Width);
         return finalSize;
     }
 
-    private Size Place(double width, bool arrange)
+    private Size Place(double width, bool arrange, double room = 0)
     {
         double x = 0, y = 0, lineHeight = 0, used = 0;
         int lineStart = 0;
@@ -52,7 +66,7 @@ internal sealed partial class WrapPanel : Panel
             var size = child.DesiredSize;
             if (x > 0 && x + size.Width > width)
             {
-                ArrangeLine(lineStart, i, y, lineHeight, arrange);
+                ArrangeLine(lineStart, i, y, lineHeight, arrange, Start(x));
                 lineStart = i;
                 x = 0;
                 y += lineHeight + VerticalSpacing;
@@ -62,18 +76,20 @@ internal sealed partial class WrapPanel : Panel
             x += size.Width + HorizontalSpacing;
             lineHeight = Math.Max(lineHeight, size.Height);
         }
-        ArrangeLine(lineStart, Children.Count, y, lineHeight, arrange);
+        ArrangeLine(lineStart, Children.Count, y, lineHeight, arrange, Start(x));
         return new Size(used, y + lineHeight);
+
+        // Where a line begins that ends at x, the space after its last child included.
+        double Start(double end) => CentresLines ? Math.Max(0, (room - (end - HorizontalSpacing)) / 2) : 0;
     }
 
     // The children from start up to end stand on one line: its height is known only once the last of them is.
-    private void ArrangeLine(int start, int end, double y, double lineHeight, bool arrange)
+    private void ArrangeLine(int start, int end, double y, double lineHeight, bool arrange, double x)
     {
         if (!arrange)
         {
             return;
         }
-        double x = 0;
         for (int i = start; i < end; i++)
         {
             var child = Children[i];
