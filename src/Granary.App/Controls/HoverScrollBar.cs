@@ -4,6 +4,7 @@ using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Controls.Primitives;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
+using Windows.Foundation;
 using Windows.UI.ViewManagement;
 
 namespace Granary.App.Controls;
@@ -80,8 +81,24 @@ public static class HoverScrollBar
             isDragged = e.ScrollEventType is ScrollEventType.ThumbTrack;
             Show();
         };
+        // Windows' setting can change while the bar is hidden. The event is raised off the UI thread, and its handler would keep
+        // the page in memory, so it is followed only while the sidebar is loaded.
+        TypedEventHandler<UISettings, UISettingsAutoHideScrollBarsChangedEventArgs> onSettingChanged =
+            (_, _) => scroller.DispatcherQueue.TryEnqueue(Show);
+        if (scroller.IsLoaded)
+        {
+            WindowsSettings.AutoHideScrollBarsChanged += onSettingChanged;
+        }
+        scroller.Loaded += (_, _) =>
+        {
+            // Once, also when its first load is still to be reported.
+            WindowsSettings.AutoHideScrollBarsChanged -= onSettingChanged;
+            WindowsSettings.AutoHideScrollBarsChanged += onSettingChanged;
+            Show();
+        };
         scroller.Unloaded += (_, _) =>
         {
+            WindowsSettings.AutoHideScrollBarsChanged -= onSettingChanged;
             isOver = false;
             isDragged = false;
             Show();

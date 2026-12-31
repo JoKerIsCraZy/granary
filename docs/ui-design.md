@@ -3032,7 +3032,8 @@ The web's sidebars show their scroll bar only under the mouse (`.sidebar-scroll`
 stays for seconds after the mouse has left, and goes under a mouse that rests. `controls:HoverScrollBar.IsEnabled` ties the
 bar of the app's sidebar, Settings' and Admin's to the mouse: it shows while the mouse is over the sidebar, fades out in the
 web's 200 ms as it leaves, and stays while it is dragged (`HoverScrollBarTests`). It has WinUI's look, and it always shows with
-Windows' "Always show scrollbars" on. Pages keep Windows' bars, as the web's pages keep the browser's.
+Windows' "Always show scrollbars" on, which it follows as it changes. Pages keep Windows' bars, as the web's pages keep the
+browser's.
 
 ## Accounts and permissions
 
