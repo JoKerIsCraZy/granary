@@ -23,11 +23,7 @@
     <ScrollViewer x:Name="Scroller" XYFocusKeyboardNavigation="Enabled"
                   Margin="{x:Bind controls:BrowseHero.RowsViewMargin(ViewModel.HasHeroTitle, Hero.Sizes), Mode=OneWay}">
         <StackPanel Padding="{x:Bind controls:BrowseHero.RowsPadding(ViewModel.HasHeroTitle, Hero.Sizes), Mode=OneWay}" Spacing="24">
-            <StackPanel Spacing="6">
-                <TextBlock Text="{x:Bind t:AppText.Get('web.requests.title')}" Style="{StaticResource SiloDisplayTextStyle}" AutomationProperties.HeadingLevel="Level1" />
-                <TextBlock Text="{x:Bind t:AppText.Get('web.requests.hub.intro')}" Style="{StaticResource SiloBodyTextStyle}"
-                           Foreground="{StaticResource SiloMutedBrush}" TextWrapping="Wrap" />
-            </StackPanel>
+            <controls:PageHeader Title="{x:Bind t:AppText.Get('web.requests.title')}" Subtitle="{x:Bind t:AppText.Get('web.requests.hub.intro')}" />
 
             <Grid>
                 <Border Height="1" VerticalAlignment="Bottom" Background="{StaticResource SiloBorderBrush}" />
