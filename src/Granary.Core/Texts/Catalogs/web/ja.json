@@ -32003,12 +32003,6 @@
       "value": "画質"
     }
   ],
-  "web.player.quality.version": [
-    {
-      "type": 0,
-      "value": "バージョン"
-    }
-  ],
   "web.player.quality.versionPlaying": [
     {
       "type": 0,

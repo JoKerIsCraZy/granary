@@ -32343,12 +32343,6 @@
       "value": "画质"
     }
   ],
-  "web.player.quality.version": [
-    {
-      "type": 0,
-      "value": "版本"
-    }
-  ],
   "web.player.quality.versionPlaying": [
     {
       "type": 0,
