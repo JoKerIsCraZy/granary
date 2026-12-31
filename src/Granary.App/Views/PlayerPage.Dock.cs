@@ -121,12 +121,10 @@ public sealed partial class PlayerPage
     // A menu or panel left open would float over the pages.
     private void CloseMenus()
     {
-        AudioMenu.Hide();
-        SleepTimerMenu.Hide();
-        ChaptersMenu.Hide();
-        SubtitleMenu.Hide();
-        SettingsMenu.Hide();
-        RemoteMenu.Hide();
+        foreach (var menu in Menus)
+        {
+            menu.Hide();
+        }
     }
 
     private bool _isPointerOverDockVideo;

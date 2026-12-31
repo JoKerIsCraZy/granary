@@ -15,7 +15,8 @@ public sealed partial class PlayerPage
 
     // Instance methods because x:Bind function bindings call them on the page; one per target type.
 
-    public string SettingsName(string speedBadge, StreamMethod method) => SettingsButtonText.Name(speedBadge, method);
+    public string SettingsName(string quality, string speedBadge, StreamMethod method) =>
+        SettingsButtonText.Name(quality, speedBadge, method);
 
     public string SettingsTip(StreamMethod method) => SettingsButtonText.Tip(method);
 

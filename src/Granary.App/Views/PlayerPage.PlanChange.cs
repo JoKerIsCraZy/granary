@@ -8,29 +8,14 @@ namespace Granary.App.Views;
 
 // While the stream is planned anew (PlayerViewModel.PlanChange): Granary's mark turns at the bottom right, where the skip
 // pill sits, above the pill when it shows and above the bar while the controls show. The
-// settings button says "…" meanwhile; on a narrow page it shows only its gear, as the web's below its sm breakpoint
-// (player/components/QualityMenu.tsx).
+// settings button says "…" meanwhile, where the player is wide enough for its label (PlayerHudLayout).
 public sealed partial class PlayerPage
 {
-    public static readonly DependencyProperty IsNarrowProperty =
-        DependencyProperty.Register(nameof(IsNarrow), typeof(bool), typeof(PlayerPage), new PropertyMetadata(false));
-
-    // Tailwind's sm breakpoint, below which the web's player/components/QualityMenu.tsx hides the quality.
-    private const double NarrowWidth = 640;
-
     // Between the mark and the pill or card under it.
     private const double PlanChangeMarkGap = 12;
 
-    /// <summary>The page is narrower than the web's sm breakpoint: the settings button leaves out its label.</summary>
-    public bool IsNarrow
-    {
-        get => (bool)GetValue(IsNarrowProperty);
-        private set => SetValue(IsNarrowProperty, value);
-    }
-
     private void InitializePlanChange()
     {
-        SizeChanged += (_, e) => IsNarrow = e.NewSize.Width < NarrowWidth;
         SkipPrompt.SizeChanged += (_, _) => PlaceSkipPrompt();
         // The view model is the page's own and goes with it.
         ViewModel.PropertyChanged += OnPlanChangePropertyChanged;
@@ -57,10 +42,6 @@ public sealed partial class PlayerPage
         double under = ViewModel.HasSkipPrompt && SkipPrompt.ActualHeight > 0 ? SkipPrompt.ActualHeight + PlanChangeMarkGap : 0;
         PlanChangeMark.Translation = new Vector3(0, -(float)(lift + under), 0);
     }
-
-    // Instance methods because x:Bind function bindings call them on the page.
-    public Visibility ShowsSettingsLabel(string label, bool isNarrow) =>
-        label.Length > 0 && !isNarrow ? Visibility.Visible : Visibility.Collapsed;
 
     // The mark's loop runs only where the mark shows: not in the mini view nor the bar.
     public bool RunsPlanChangeMark(bool isChangingPlan, bool isCompact) => isChangingPlan && !isCompact;

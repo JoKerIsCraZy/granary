@@ -1117,11 +1117,11 @@ A title plays through one `ServerPlayback` (Granary.Core) per start of the playe
   and a hold the timer left after the end lets go (`NextUpFlow.Hold(false)` then starts the countdown). A tick reads the
   latest bar the player was told of, so one that waits behind a change from another thread does not run out.
 - **Player buttons** (`PlayerBar`, `PlayerButtonsLayout`, `PlayerViewModel.Buttons.cs`; Granary's own, Silo's clients
-  have no such editor): which of the eleven buttons on the right of the bar may show, and in which order, for each server
+  have no such editor): which of the eleven buttons on the right of the bar and in its More menu may show, and in which order, for each server
   and profile on this PC (`player-buttons.json`, by "server id/profile id", as `SidebarLayout` keeps the sidebar; the
   server keeps nothing). A `PlayerBar` is immutable: every `PlayerButton` in the profile's order and the hidden ones. A
   profile's order names buttons by id (`volume`, `sleep_timer`, `audio`, `subtitles`, `chapters`, `settings`,
-  `edit_markers`, `playback_info`, `mini_view`, `fill`, `full_screen`); an id this Granary does not know is left out, and a
+  `fill`, `playback_info`, `edit_markers`, `mini_view`, `full_screen`); an id this Granary does not know is left out, and a
   button the order lacks, one an update added, takes its own place, after the one before it in the bar's own order, and
   shows. The order is written only when it is not the bar's own. A file that cannot be read shows today's bar and is
   kept as `player-buttons.json.bak` before the next write; when that copy fails, nothing writes over the file in that
@@ -1138,8 +1138,10 @@ A title plays through one `ServerPlayback` (Granary.Core) per start of the playe
   so work already queued there, such as the title's end, finds a hidden Sleep timer off; one from another thread is
   posted, and does nothing once the player is disposed. The player keeps the latest bar it was told of as well, on the
   telling thread, and a sleep tick reads that, so one queued ahead of a hide from another thread does not run out. Each change carries its own bar, so hidden and shown again before
-  the UI thread gets to them still end the timer. Another profile acting raises `Changed` too. The page arranges its
-  buttons in `PlayerBar.Order` (`PlayerPage.ArrangeBarButtons`) and shows each one while the bar does and, for one that
+  the UI thread gets to them still end the timer. Another profile acting raises `Changed` too. `PlayerBar.Rail` says what stands
+  in the bar and `More` what the menu holds, both in that order: Fill screen, Playback info, Edit markers and Mini view are
+  always More's, and in the compact layout the volume, the sleep timer, Audio and Chapters too (`IsInMore`). The page
+  arranges its buttons and rows so (`PlayerPage.ArrangeBarButtons`) and shows each one while the bar does and, for one that
   needs something, while there is that (`ShowsButton`); a menu goes with its hidden button. A hidden button is off: the
   page asks `PlayerBar.AllowsKey` before a key of one (`PlayerKey`: M, the volume keys, C, the chapter keys, P and F;
   the minimized bar keeps its own Mute and the volume keys; a double click on the picture is no key of the Full screen
@@ -1148,10 +1150,15 @@ A title plays through one `ServerPlayback` (Granary.Core) per start of the playe
   keys, opening Playback info, filling, opening the marker panel). Hidden, Playback info closes and Fill screen ends,
   as the Sleep timer does; an open marker panel stays with its draft. F11 is the window's (`MainWindow.FullScreen.cs`)
   and always works.
+- **The shape of the controls** is a pure function of the player's width (`PlayerHudLayout.For`, the web's breakpoints): what
+  is labelled, whether the volume slider stands beside Mute, the compact layout, and whether the seek bar is cut at chapters. The
+  page takes a new one from its `SizeChanged` and binds its parts (`PlayerPage.Hud.cs`); widths of the same step are equal,
+  so dragging the window's edge changes nothing in between. `SeekBarSegments` cuts the track for the seek bar, whose layers
+  keep their elements and set only what a tick changed (`SeekBar.Track.cs`).
 - **Chapters** (11.3): the playing file's `chapters` from the watch detail (mpv reads none through a remux or a
   transcode), in order, empty ones left out, pictures resolved against the server, each with its `thumbnail_thumbhash`
   for the blur behind the picture; they make the Chapters menu, the
-  seek bar's ticks and the chapter named in its bubble, and Ctrl+Left and Ctrl+Right go to their starts (`ChapterJump`,
+  seek bar's cuts and the chapter named in its bubble, and Ctrl+Left and Ctrl+Right go to their starts (`ChapterJump`,
   a pure function of the chapters and the position).
 - **Repeated seek steps** (`PlayerViewModel.Seeking`) follow Apple's `queueSkipDebounce` and Android TV's quick
   skip accumulator. On a stream the arrow keys and large gamepad jumps preview one source-time target. The last

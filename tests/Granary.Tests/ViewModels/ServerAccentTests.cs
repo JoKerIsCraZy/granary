@@ -117,6 +117,26 @@ public sealed class ServerAccentTests
     }
 
     [Fact]
+    public void ThePlayer_TakesTheAccentAsItIs_WhereItReadsOnItsPanels()
+    {
+        Assert.Equal(AccentPalette.Default.Primary, AccentPalette.Default.OnPlayer);
+        Assert.Equal(AccentPalette.DarkLabel, AccentPalette.Default.OnPlayerLabel);
+        Assert.Equal(AccentPalette.From("#facc15").Primary, AccentPalette.From("#facc15").OnPlayer);
+    }
+
+    [Theory]
+    [InlineData("#1d4ed8")]
+    [InlineData("#000000")]
+    [InlineData("#3f1d0b")]
+    public void ThePlayer_LightensADarkAccent_UntilItReads(string accent)
+    {
+        var palette = AccentPalette.From(accent);
+
+        Assert.True(palette.OnPlayer.Luminance > palette.Primary.Luminance);
+        Assert.True((palette.OnPlayer.Luminance + 0.05) / (AccentPalette.PlayerPanel.Luminance + 0.05) >= 4.5);
+    }
+
+    [Fact]
     public async Task TheServersAccent_IsReadWithoutASignIn_AndPainted()
     {
         _harness.Silo.On(HttpMethod.Get, BrandingPath, ScriptedSilo.Json(HttpStatusCode.OK, """{ "server_name": "Elena's Silo", "accent_color": "#1d4ed8" }"""));

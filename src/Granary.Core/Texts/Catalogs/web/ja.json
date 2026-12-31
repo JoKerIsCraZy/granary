@@ -665,6 +665,16 @@
       "value": "あらすじをスキップ"
     }
   ],
+  "player.scrubber.endsAt": [
+    {
+      "type": 1,
+      "value": "time"
+    },
+    {
+      "type": 0,
+      "value": "に終了"
+    }
+  ],
   "profiles.farm.alpaca": [
     {
       "type": 0,
@@ -38957,6 +38967,12 @@
       "value": "音声"
     }
   ],
+  "web.player.audioMenu.onlyOneTrack": [
+    {
+      "type": 0,
+      "value": "音声トラックは1つのみ"
+    }
+  ],
   "web.player.audioMenu.trackFallback": [
     {
       "type": 0,
@@ -38971,6 +38987,16 @@
     {
       "type": 0,
       "value": "音声トラック"
+    }
+  ],
+  "web.player.audioMenu.triggerWithTrack": [
+    {
+      "type": 0,
+      "value": "音声トラック、"
+    },
+    {
+      "type": 1,
+      "value": "track"
     }
   ],
   "web.player.bar.pause": [
@@ -39146,6 +39172,26 @@
       "value": "チャプター"
     }
   ],
+  "web.player.chaptersMenu.nowPlaying": [
+    {
+      "type": 1,
+      "value": "time"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 8,
+      "value": "now",
+      "children": [
+        {
+          "type": 0,
+          "value": "再生中"
+        }
+      ]
+    }
+  ],
   "web.player.chaptersMenu.trigger": [
     {
       "type": 0,
@@ -39162,6 +39208,18 @@
     {
       "type": 0,
       "value": "画面いっぱいに表示"
+    }
+  ],
+  "web.player.controls.more": [
+    {
+      "type": 0,
+      "value": "その他"
+    }
+  ],
+  "web.player.controls.moreOptions": [
+    {
+      "type": 0,
+      "value": "その他のプレーヤーオプション"
     }
   ],
   "web.player.controls.nextEpisode": [
@@ -39192,6 +39250,26 @@
     {
       "type": 0,
       "value": "前のエピソード"
+    }
+  ],
+  "web.player.controls.remainingTime": [
+    {
+      "type": 0,
+      "value": "−"
+    },
+    {
+      "type": 1,
+      "value": "time"
+    }
+  ],
+  "web.player.controls.remainingTimeLabel": [
+    {
+      "type": 0,
+      "value": "残り"
+    },
+    {
+      "type": 1,
+      "value": "time"
     }
   ],
   "web.player.controls.skipBack": [
@@ -39616,16 +39694,22 @@
       "value": "選択中"
     }
   ],
+  "web.player.quality.sourceFile": [
+    {
+      "type": 0,
+      "value": "ソースファイル"
+    }
+  ],
+  "web.player.quality.streamingQuality": [
+    {
+      "type": 0,
+      "value": "ストリーミング画質"
+    }
+  ],
   "web.player.quality.title": [
     {
       "type": 0,
       "value": "画質"
-    }
-  ],
-  "web.player.quality.version": [
-    {
-      "type": 0,
-      "value": "バージョン"
     }
   ],
   "web.player.quality.versionPlaying": [
@@ -39772,6 +39856,20 @@
           ]
         }
       }
+    }
+  ],
+  "web.player.seekBar.markerRange": [
+    {
+      "type": 1,
+      "value": "start"
+    },
+    {
+      "type": 0,
+      "value": "～"
+    },
+    {
+      "type": 1,
+      "value": "end"
     }
   ],
   "web.player.seekBar.positionMinutes": [
@@ -46455,6 +46553,12 @@
       "value": "AIで字幕を生成…"
     }
   ],
+  "web.subtitles.menu.heading": [
+    {
+      "type": 0,
+      "value": "字幕"
+    }
+  ],
   "web.subtitles.menu.noMatch": [
     {
       "type": 0,
@@ -46553,6 +46657,16 @@
     {
       "type": 0,
       "value": "AIで翻訳…"
+    }
+  ],
+  "web.subtitles.menu.triggerWithValue": [
+    {
+      "type": 0,
+      "value": "字幕、"
+    },
+    {
+      "type": 1,
+      "value": "value"
     }
   ],
   "web.subtitles.quotaWindow.day": [

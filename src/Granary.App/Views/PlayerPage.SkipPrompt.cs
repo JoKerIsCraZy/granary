@@ -1,45 +1,20 @@
-using System.Numerics;
 using Granary.App.Controls;
-using Microsoft.UI;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Controls.Primitives;
-using Microsoft.UI.Xaml.Hosting;
 using Microsoft.UI.Xaml.Input;
 
 namespace Granary.App.Views;
 
-// The skip pill's confirmation ("Intro skipped"), read out when its pill appears, and the line above it ("20% ·
-// Detected"): both shaded so that they stay readable where the picture behind them is bright. The web player's drop
-// shadow is fainter; on a white corner its line disappears.
+// The skip pill: its confirmation ("Intro skipped"), read out as the pill appears, and the focus it takes and gives up.
 public sealed partial class PlayerPage
 {
-    private void InitializeSkipPrompt()
-    {
-        Shade(SkipProvenanceText, SkipProvenanceShade);
-        Shade(SkipCaptionText, SkipCaptionShade);
-    }
-
-    private static void Shade(TextBlock text, Canvas shade)
-    {
-        var compositor = ElementCompositionPreview.GetElementVisual(text).Compositor;
-        var shadow = compositor.CreateDropShadow();
-        shadow.Mask = text.GetAlphaMask();
-        shadow.Color = Colors.Black;
-        shadow.Opacity = 0.85f;
-        shadow.BlurRadius = 6;
-        shadow.Offset = new Vector3(0, 1, 0);
-        var visual = compositor.CreateSpriteVisual();
-        visual.Shadow = shadow;
-        text.SizeChanged += (_, e) => visual.Size = e.NewSize.ToVector2();
-        ElementCompositionPreview.SetElementChildVisual(shade, visual);
-    }
-
     private void AnnounceSkipCaption() => Announcer.Announce(this, ViewModel.SkipCaption, "SkipPrompt");
 
-    // The skip pill takes focus as it appears, as the intro pill of Silo's TV app does (TvIntroAutoSkipBanner's autoFocus). Enter, a remote's OK and a game controller's A then press what the viewer
-    // sees focus on. Asked a turn later, once the prompt shows. Never the Skip Intro that comes back with the controls after
-    // its time ran out: Silo's design for intro skipping has it take no focus, as the web's untimed offer.
+    // The skip pill takes focus as it appears, as the intro pill of Silo's TV app does (TvIntroAutoSkipBanner's autoFocus).
+    // Enter, a remote's OK and a game controller's A then press what the viewer sees focus on. Asked a turn later, once the
+    // prompt shows. Never the Skip Intro that comes back with the controls after its time ran out: Silo's design for intro
+    // skipping has it take no focus, as the web's untimed offer.
     private void FocusPromptSoon() => DispatcherQueue.TryEnqueue(() => FocusPrompt(fromControls: false));
 
     // Only from the picture: a control the viewer is on, an open menu, a panel and the marker editor keep focus, so OK

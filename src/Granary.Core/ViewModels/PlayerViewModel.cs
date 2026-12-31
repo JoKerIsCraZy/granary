@@ -194,6 +194,10 @@ public sealed partial class PlayerViewModel : ObservableObject, IDisposable
     [NotifyPropertyChangedFor(nameof(HasAudioTracks), nameof(CanChooseAudio))]
     public partial IReadOnlyList<AudioTrackOption> AudioTracks { get; private set; } = [];
 
+    /// <summary>"English 5.1", which the audio button says where it has the room; empty while no track plays.</summary>
+    [ObservableProperty]
+    public partial string AudioLabel { get; private set; } = "";
+
     /// <summary>The audio button shows once there is a track; as on the web player, it opens with two or more.</summary>
     public bool HasAudioTracks => AudioTracks.Count > 0;
 
@@ -201,7 +205,11 @@ public sealed partial class PlayerViewModel : ObservableObject, IDisposable
 
     /// <summary>The rows of the subtitle menu, Off first, the one that shows checked; empty until a server title has a plan.</summary>
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(SubtitleLabel))]
     public partial IReadOnlyList<SubtitleTrackOption> SubtitleTracks { get; private set; } = [];
+
+    /// <summary>"German" or "Off", which the subtitles button says where it has the room.</summary>
+    public string SubtitleLabel => SubtitleTracks.FirstOrDefault(track => track.IsSelected)?.Title ?? AppText.Get("web.subtitles.menu.off");
 
     /// <summary>The subtitle delay in milliseconds, positive later.</summary>
     [ObservableProperty]
@@ -547,6 +555,7 @@ public sealed partial class PlayerViewModel : ObservableObject, IDisposable
         StreamMethod = StreamMethod.None;
         ResetNotice();
         AudioTracks = [];
+        AudioLabel = "";
         HasSubtitleMenu = false;
         ResetSubtitles();
         ResetMarkerEdit();
@@ -658,6 +667,7 @@ public sealed partial class PlayerViewModel : ObservableObject, IDisposable
         if (sender == _playback && _playback is { } playback)
         {
             AudioTracks = AudioTrackOption.For(playback.AudioTracks, playback.AudioTrack);
+            AudioLabel = AudioTrackOption.ButtonLabel(playback.AudioTracks, playback.AudioTrack);
             TakeSubtitles(playback);
             ShowMarkerEdit();
             TakeMarkers(playback);

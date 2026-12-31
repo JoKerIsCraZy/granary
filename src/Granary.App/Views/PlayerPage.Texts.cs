@@ -3,23 +3,13 @@ using Granary.Core.ViewModels;
 
 namespace Granary.App.Views;
 
-// The player's words that x:Bind cannot take from a key alone: the menus' headings, which the web writes in mixed case
-// and shows in capitals, and the names of the delay buttons, which hold their step.
+// The player's words that x:Bind cannot take from a key alone: headings that the web writes in mixed case and shows in
+// capitals, and the names of the delay buttons, which hold their step.
 public sealed partial class PlayerPage
 {
-    public string AudioHeading => AppText.Upper(AppText.Get("web.player.audioMenu.heading"));
+    public string SourceFileHeading => AppText.Upper(AppText.Get("web.player.quality.sourceFile"));
 
-    public string DelayHeading => AppText.Upper(AppText.Get("web.subtitles.menu.delay"));
-
-    public string TimingHeading => AppText.Upper(AppText.Get("web.subtitles.menu.timing"));
-
-    public string ChaptersHeading => AppText.Upper(AppText.Get("web.player.chaptersMenu.heading"));
-
-    public string AudioDelayHeading => AppText.Upper(AppText.Get("granary.player.audioDelay"));
-
-    public string VersionHeading => AppText.Upper(AppText.Get("web.player.quality.version"));
-
-    public string QualityHeading => AppText.Upper(AppText.Get("web.player.quality.title"));
+    public string StreamingQualityHeading => AppText.Upper(AppText.Get("web.player.quality.streamingQuality"));
 
     public string PartyHeading => AppText.Upper(AppText.Get("web.player.watchTogether.title"));
 

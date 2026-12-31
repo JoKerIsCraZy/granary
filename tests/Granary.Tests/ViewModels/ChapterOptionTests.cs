@@ -27,6 +27,14 @@ public sealed class ChapterOptionTests
             rows);
     }
 
+    [Fact]
+    public void WithoutAnyPicture_TheRowsShowTheirNumbers()
+    {
+        var rows = ChapterOption.For([new("Opening", 0, 300, null), new("Heist", 300, 900, null)], 0);
+
+        Assert.Equal(["1", "2"], rows.Select(row => row.Number));
+    }
+
     [Theory]
     [InlineData(0, 0)]
     [InlineData(299.9, 0)]
