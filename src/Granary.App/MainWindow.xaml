@@ -375,7 +375,7 @@
             <FontIcon Glyph="&#xE76B;" FontSize="14" />
         </Button>
 
-        <StackPanel Grid.Row="1" Margin="0,12,20,0" Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right" VerticalAlignment="Top">
+        <StackPanel x:Name="PageIndicators" Grid.Row="1" Margin="0,12,20,0" Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right" VerticalAlignment="Top">
             <!--
                 While Silo's phone app controls this PC (design 5.9): a quiet disc beside the activity indicator, "Remote control
                 active", whose menu lets the phones go. Shown and hidden by MainWindow.PhoneRemote.cs; the full player has its own

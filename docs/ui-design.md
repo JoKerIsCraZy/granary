@@ -2443,6 +2443,9 @@ by `MainWindow.Activity.cs`.
   none of them known there is nothing to count, but hiding the button would say that nothing is going on. Never over
   the full player, which has the window to itself; over the pages while the
   player is its bar. Not on the signed-out screens.
+- **Under a page's own panel:** while a page shows a panel over itself (Live TV's program details), the indicator and the
+  phone's disc beside it step back (`IPageOverlay.IsOverlayOpen`), as a sheet lies over them on the web: the panel's ✕ is in
+  the same corner.
 - **Switched off** (Settings → Navigation & Cards → Server activity → Activity indicator; Granary's own, on by
   default, kept on this PC for each server and profile in `activity-indicator.json`, `hidden_for`, as the title
   preview's switch): the button shows nowhere, the admin area's pages included, so its panel cannot be opened; a
