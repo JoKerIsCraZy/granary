@@ -34,7 +34,7 @@
     <ScrollViewer x:Name="Scroller" XYFocusKeyboardNavigation="Enabled">
         <StackPanel Padding="{StaticResource SiloPagePadding}" Spacing="24">
             <!-- "18 results" under the title, its line kept free until the count is known, so the grid does not move. -->
-            <controls:PageHeader Title="{x:Bind ViewModel.Title, Mode=OneWay}" Subtitle="{x:Bind CountLine(ViewModel.Grid.IsReady, ViewModel.Grid.IsEmpty, ViewModel.Grid.Total), Mode=OneWay}">
+            <controls:PageHeader Title="{x:Bind ViewModel.Title, Mode=OneWay}" Subtitle="{x:Bind CountLine(ViewModel.ShowsLibrary, ViewModel.Grid.IsReady, ViewModel.Grid.IsEmpty, ViewModel.Grid.Total), Mode=OneWay}">
                 <controls:PageHeader.Actions>
                     <!-- As the web's CollectionPageHero: Shuffle, then Edit and ⋯ Delete… for the profile's own. -->
                     <StackPanel Orientation="Horizontal" Spacing="8">
