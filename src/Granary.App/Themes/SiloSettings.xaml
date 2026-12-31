@@ -191,13 +191,6 @@
         <Setter Property="RequestedTheme" Value="Dark" />
     </Style>
 
-    <Style x:Key="SiloSettingsPageTitleStyle" TargetType="TextBlock">
-        <Setter Property="FontFamily" Value="{StaticResource SiloFontBold}" />
-        <Setter Property="FontWeight" Value="Bold" />
-        <Setter Property="FontSize" Value="32" />
-        <Setter Property="Foreground" Value="{StaticResource SiloForegroundBrush}" />
-    </Style>
-
     <Style x:Key="SiloSettingsMutedTextStyle" TargetType="TextBlock">
         <Setter Property="FontSize" Value="13" />
         <Setter Property="LineHeight" Value="21" />

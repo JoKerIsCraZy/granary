@@ -34,7 +34,8 @@ face of the file it names, so use the `SiloFont<Weight>` resources together with
 | Style | Font | Use |
 |---|---|---|
 | `SiloDisplayTextStyle` | 56 / ExtraBold / tight | Title fallback on detail pages (when there is no logo), Search's empty page ("Search", 60 px) |
-| `SiloPageTitleTextStyle` | 32 / Bold | Page titles |
+| `SiloPageTitleTextStyle` | 32 / Bold, −0.035 em | Page titles (`PageHeader`) |
+| `SiloPageSubtitleTextStyle` | 14 / Regular, line height 23, muted, 620 px at most | The line under a page title |
 | `SiloRowTitleTextStyle` | 20 / SemiBold | Row titles ("Continue Watching") |
 | `SiloBodyTextStyle` | 15 / Regular, line height 26 | Overviews |
 | `SiloCardTitleTextStyle` | 14 / SemiBold, one line | Card titles |
@@ -188,8 +189,7 @@ skips), `SiloPlayerIconButtonStyle` (bare icon: mute, full screen) and `SiloPlay
   height after arrange shrinks every row and throws the scroll position off. For the same reason, once an episode's
   poster with its extra line is among the cards, every card keeps that line free at its foot, as the web's grid grows
   its rows to the tallest card.
-- A row in full (`SectionPage`, the web's catalog page for a section): the row's name, with no line under it (the web
-  shows its "Refine the archive by type, era, rating, or genre." on pages that can be filtered, which a row's cannot),
+- A row in full (`SectionPage`, the web's catalog page for a section): the row's name, with no line under it,
   its panel "Filters are locked to this source.", and the cards as posters, Continue Watching too. No count: a section's total is only a lower bound.
 - Cards are buttons (`SiloCardButtonStyle`): Tab and Enter work, screen readers read
   `MediaCard.AccessibleName`. Card commands take the `MediaCard` as parameter. The links under a card are for the mouse,
@@ -277,7 +277,8 @@ View models build `MediaCard`s with the texts already worded; the controls only 
   right and takes no clicks, as Granary's busy buttons do ("Signing in…"); one that failed says "Couldn't sign out. Try
   again." in red under the name until the next Logout or another profile shows. The web's menu has neither. Favorites, Watchlist and History
   are one page (`PersonalListPage`, the web's `pages/Catalog.tsx` for those
-  sources): the list's name, what it holds and its count, the media menu (All Media, Movies & Series, Movies, Series,
+  sources): the list's name with "18 results" under it (the line stays blank until the count is known, so the grid does not
+  move) and Shuffle beside it, the media menu (All Media, Movies & Series, Movies, Series,
   Episodes), the list's own order ("List Order", History's "Watch History") or one of six sorts (Title, Date Added,
   Release Date, Year, Duration, IMDb Rating), Filters (the library page's `CatalogFiltersButton`, every section of it,
   their options read for the list with `GET /api/v2/catalog/filters?source=…`, and the applied ones as badges under the
@@ -324,8 +325,8 @@ View models build `MediaCard`s with the texts already worded; the controls only 
   the pane moves over the empty page, and the new page fades in (160 ms) once the pane stands, instead of the old page
   squeezing while the pane moved and the new one sliding in after it.
 - Downloads (`DownloadsPage`, Granary's own after the list pages, since the web has no such page; the apps' words): the
-  active profile's downloads on this PC. The padding of the list pages (48, 32, 48, 48); "Downloads" in the display style
-  and under it, muted, the space they use and the space left on the drive of the downloads folder ("12.0 GB used · 200.0 GB
+  active profile's downloads on this PC. The page header: "Downloads"
+  and under it the space they use and the space left on the drive of the downloads folder ("12.0 GB used · 200.0 GB
   free"; only the space used while the drive does not answer within 5 s). With none, the watchlist tab's dashed box: the
   download icon, "No downloads yet" and "Choose Download in a film's or episode's ⋯ menu to keep it on this PC and watch it
   without your Silo server.". While the profile has watched downloads that are whole on this PC, an outline
@@ -420,8 +421,8 @@ View models build `MediaCard`s with the texts already worded; the controls only 
   episodes keep the page from saying "No downloads yet". A waiting episode's own Download, on its card or its season's
   page, says "Queued" and opens this page, and its season's Download season leaves it out.
 - A series' downloads (`DownloadedSeriesPage`, `AppRoute.DownloadedSeries`, opened from its card on the Downloads page, as
-  the Apple app opens a series' downloads on a screen of their own): the page's padding, the series' name in the display
-  style and under it, muted, "3 episodes · 12.0 GB"; then each season under its row title ("Season 1", by number;
+  the Apple app opens a series' downloads on a screen of their own): the page header with the series' name
+  and "3 episodes · 12.0 GB" under it; then each season under its row title ("Season 1", by number;
   "Specials" last) with its episodes in a grid of 16:9 stills (`MediaGrid`'s landscape cards, as a season's page shows
   them, from the stills on this PC), each named "S01E05 · Chapter Five" as a season's page names it, with its size and
   status and the Downloads page's click and menu. The still of an episode the profile has neither watched nor started is
@@ -532,7 +533,7 @@ View models build `MediaCard`s with the texts already worded; the controls only 
   under its compact header with them; the hero's name is not read as a heading, so the page's "For You" stays first. Its
   cards are library titles, so they carry the same logo, backdrop and details as Home's; one without a logo shows its
   name in large type, one without a backdrop only the page's fade. With Title preview at the top off (Settings →
-  Navigation & Cards → Pages) there is no hero: the title starts 24 px down, as on the web (`pt-6`).
+  Navigation & Cards → Pages) there is no hero: the title starts 56 px down, as on every page.
 - Calendar (`CalendarPage`): Granary's own week grid, **the user's choice over the web's look** (the web's
   `pages/Calendar.tsx` lists a row per day; the user found it and the earlier copy of it ugly and picked this design
   from a mockup), so here, unlike the other pages, the web does not decide the look. The behaviour and the texts stay the
@@ -564,9 +565,9 @@ View models build `MediaCard`s with the texts already worded; the controls only 
   ("Thursday, October 1st", TODAY), their cards wrapping at least 200 px wide, and puts the presets and the library
   menu on a line of their own under the title. A week with no airings shows the web's
   empty box naming the other presets. The preset is kept while the app runs (the web keeps it in the browser).
-- Notifications (`NotificationsPage`, the web's `pages/Notifications.tsx`): one centred column of the web's width with
-  the bell and title, Mark all read while anything is unread, Preferences (a flyout with the master switch and
-  Favorites, Watchlist, Continue Watching, Next Up, read each time it opens and saved at once), All and "Unread (3)",
+- Notifications (`NotificationsPage`, the web's `pages/Notifications.tsx`): the title with
+  Mark all read while anything is unread and Preferences beside it (a flyout with the master switch and
+  Favorites, Watchlist, Continue Watching, Next Up, read each time it opens and saved at once), then a column of the web's 1024 px at the page's margin: All and "Unread (3)",
   then the entries: poster, a dot in the accent and a lighter background while unread, title, "5m ago", what happened
   ("S4E2 — Blind Rooster"), the reasons as pills, a check button to mark it read; 25 at a time with Load more. An entry
   opens its episode, series or issue report and is read from then. The sidebar hides the entry when the server has no inbox and
@@ -578,7 +579,7 @@ View models build `MediaCard`s with the texts already worded; the controls only 
   the foot comes into view. Mute and Unmute sit at a row's right; "Muted Dark" with Undo stands above the lists, where
   the web shows a toast, and the lists are read again, dimmed until they come.
 - Issues (`IssuesPage`, the web's `pages/Issues.tsx` and `IssueDetail.tsx`) shows the profile's own reports in a
-  centred column up to 896 px wide. The flag and title sit over All, Open, Resolved and Dismissed. The list shows
+  column up to 896 px wide at the page's margin. The title, with Refresh beside it, sits over All, Open, Resolved and Dismissed. The list shows
   each title, season or episode, category, date and status. Four blank rows hold its place while it loads. Load more
   adds another 25. An issue notification goes straight to the report it names.
   - A report opens in place. All issues leads back to the list. The report shows its title link, status and category
@@ -595,7 +596,7 @@ View models build `MediaCard`s with the texts already worded; the controls only 
   stands in the card badge's words ("2026 · Movie · Available", and "Pending" once a card's Request went through); the
   backdrop is TMDB's. The name is not read as a heading, so the page's "Requests" stays first. The title and the tabs
   scroll up under its compact header with the rows; Yours shows no hero, and neither does Discover with Title preview at
-  the top off (Settings → Navigation & Cards → Pages): the title then starts 24 px down, as on the web (`pt-6`), on both
+  the top off (Settings → Navigation & Cards → Pages): the title then starts 56 px down, as on every page, on both
   tabs. Another profile's Discover starts without one. Yours, up to the web's
   1024 px: "What the statuses mean", then Needs attention, On the way, In your library, Cancelled with their counts,
   each request a row with its poster, title and state badge (the web's variants, none in the accent: Failed destructive,
@@ -693,8 +694,16 @@ View models build `MediaCard`s with the texts already worded; the controls only 
   one in 400 ms, its blur first, decoded as wide as its box needs; the first result pointed at shows at once, later ones
   after 150 ms of rest, as on Home. Nothing shows until a result is pointed at, and each new search starts without one,
   as does every visit but Back. The pictures are let go while Search is not shown.
-- Pages: 48 px side margins, 32 px top; rows 40 px apart. Home, For You and Requests without a hero start 24 px down, as
-  the web's, which lays these pages out with their own `pt-6`.
+- Pages: 48 px side margins, 56 px top (`SiloPagePadding`, the web's `pt-14`); rows 40 px apart. Home, For You and Requests
+  without a hero start at the same height.
+- A plain page opens with one header (`Controls/PageHeader`, the web's `components/page/PageHeader.tsx`), so moving between
+  pages never moves the title: the title (32 px bold, letters −0.035 em), 8 px under it one muted line (14 px, 72
+  characters wide at most) and the page's buttons at the right, level with the title. Buttons that don't fit beside the
+  title with 24 px between them go 12 px under it, still at the right (`PageHeaderLayout`). The gap below is the page's. It
+  is on For You, Requests, Notifications, Issues, Favorites, Watchlist, History, a collection's page, Collections, a row
+  in full, Downloads, a series' downloads, Servers, every settings page but About and the admin area's pages but a user's.
+  Left out: the Calendar (Granary's own look), Search, libraries, title pages, and a studio's or genre's titles, whose
+  header is a tile as on the web.
 - Home's hero (`BrowseHero`, `BrowseHeroViewModel`, also on For You and Requests): while Home has no hero banner (below),
   the title of the card the pointer or the keyboard is on, in any row, at the top of the page, a deliberate departure from
   the web's Home, which then shows nothing there; with one, the banner's slides, as on the web. A page lays its rows under
@@ -815,7 +824,7 @@ View models build `MediaCard`s with the texts already worded; the controls only 
     to 45 px, the details move up under it, the overview fades and the backdrop shortens to the header. It follows the
     scroll on the compositor (`BrowseHeroLayout`; its numbers are a property set's, never text in the user's culture). A
     wheel (not a tilt or Ctrl with it) or a touch or pen drag over the header scrolls the rows. Without a hero (the title
-    preview off, loading, empty, an error) the rows start 24 px down, at the side margins of other pages.
+    preview off, loading, empty, an error) the rows start 56 px down, at the side margins of other pages.
 - Home's hero banner (`FeaturedBannerViewModel`, `FeaturedBannerControls`; the web's `components/HeroBanner.tsx`), shown
   in the hero above:
   - Which row: the first Home row the server marks as the hero (`featured`, docs/api-contract.md 7.1), as on the web
@@ -1580,8 +1589,9 @@ darker, a hairline at its edge): "← Back to App", "Settings", the current prof
 search box (below), then the pages by group: PLAYBACK (the profile's), APPEARANCE (Navigation & Cards, Home Screen, Title Pages, Accessibility), ACCOUNT (Profiles, for the household's primary profile only; Devices) and APP (Servers, Downloads, About). The page open is white 6 % with text and a
 mark in the accent. As on the web, the head stays and the groups scroll below it in a window too short for them all, so
 Downloads and About stay reachable; an arrow key or a controller's D-pad or bumper moves the focus from page to page
-across the groups and scrolls the one it reaches into view. Pages scroll on the right in a centred column of at most 1120 px, padded 50 px (a column, not MaxWidth on the
-host, which pushed a page of short lines off the right edge): the title (32 px bold) and its line, then sections between hairlines (`SettingsGroup`), their title
+across the groups and scrolls the one it reaches into view. Pages scroll on the right, 48 px from the sides and 56 px down, in a column of at most 1120 px at the start of a frame of
+at most 1560 px that is centred in a wider window, as the web's `PageFrame` and `PageColumn` (columns, not MaxWidth on the
+host, which pushed a page of short lines off the right edge; Devices takes the whole frame): the page header, then sections between hairlines (`SettingsGroup`), their title
 (15 px semibold) and description (13 px muted) in a 256 px column and their rows (`SettingsRow`: label 14 px medium,
 description 13 px muted, the control on the right, hairlines between rows). Selects are 220 px and 36 px high on the
 page background with a faint outline, in the accent when focused; switches are only their 40 px track, in the accent when on
@@ -2043,7 +2053,7 @@ Activity (the web's "2 live" in red beside it while streams run) and Insights, M
 topic Granary has, with its Users, Invitations and Invite Codes tabs), and BUILD at its foot ("1715 · 13ad7a74", "dev build", "load failed"); as in Settings, the head and
 BUILD stay and the pages between them scroll in a window too short for them. Request integration settings open in Silo web. The pages switch inside
 the area, not in the app's history, so Back to App leaves it in one step. Pages scroll in a centred column of at most
-1400 px, padded 40 px; cards are the surface with a hairline and 16 px corners. Administrators can send
+1560 px, 40 px from the sides and 56 px down, each under the page header; cards are the surface with a hairline and 16 px corners. Administrators can send
 commands on Activity, decide requests, handle issues and manage accounts, invitations and invite codes.
 
 - **Words**: the web's admin pages', by their keys, so they come in the language on screen: the area's sidebar, the
@@ -2289,12 +2299,10 @@ by `MainWindow.Activity.cs`.
   its `bg-red-500`, which the web's Tailwind 4 draws as #FB2C36, about 3.8:1 as on the web. A red dot of the same red
   at its foot once the events stream has had no connection for 4 s. Its name for a screen reader: "Server activity:
   3 active", or "Server activity" when idle.
-- **Where it lies.** It floats: what scrolls up passes under it. A page whose own controls reach into its corner at
-  rest keeps them clear of it (`ActivityIndicatorPlace`: 20 px from the edge, 36 wide, 8 px of room): the
-  Notifications page's "Mark all read" and "Preferences" end where its room begins while it shows, in a window
-  whose column reaches that far (under 864 px of page). Nothing else does, by its markup: the admin area's pages
-  begin 40 px down with their first row's actions centred beside a two-line heading, the settings' pages 48 px down,
-  both below the button, and Home's banner has its arrows half way down and its counter at its foot.
+- **Where it lies.** It floats: what scrolls up passes under it. While it shows, a page header's buttons end where its
+  room begins (`ActivityIndicatorPlace`: 20 px from the edge, 36 wide, 18 px of room, the web's
+  `clear-activity-button`), on a page whose header reaches that far. Home's banner has its arrows half way down and its
+  counter at its foot.
 - **When it shows.** As the web: on the admin area's pages always; on every other page only while something is going
   on, or while its panel is open. Also, without a count, while there may be scans nobody knows of (see Scans): with
   none of them known there is nothing to count, but hiding the button would say that nothing is going on. Never over

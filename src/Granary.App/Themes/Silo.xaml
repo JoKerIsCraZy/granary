@@ -254,12 +254,23 @@
         <Setter Property="Foreground" Value="{StaticResource SiloForegroundBrush}" />
         <Setter Property="TextWrapping" Value="Wrap" />
     </Style>
+    <!-- Where a plain page begins: its title 56 px down at the page's 48 px margin, as the web's (pt-14, xl:px-12). -->
+    <Thickness x:Key="SiloPagePadding">48,56,48,48</Thickness>
     <Style x:Key="SiloPageTitleTextStyle" TargetType="TextBlock">
         <Setter Property="FontFamily" Value="{StaticResource SiloFontBold}" />
         <Setter Property="FontWeight" Value="Bold" />
         <Setter Property="FontSize" Value="32" />
-        <Setter Property="CharacterSpacing" Value="-30" />
+        <Setter Property="CharacterSpacing" Value="-35" />
         <Setter Property="Foreground" Value="{StaticResource SiloForegroundBrush}" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <!-- The line under a page's title (Controls/PageHeader): the web's text-sm leading-relaxed, 72 characters wide. -->
+    <Style x:Key="SiloPageSubtitleTextStyle" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource SiloFontRegular}" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="LineHeight" Value="23" />
+        <Setter Property="MaxWidth" Value="620" />
+        <Setter Property="Foreground" Value="{StaticResource SiloMutedBrush}" />
         <Setter Property="TextWrapping" Value="Wrap" />
     </Style>
     <Style x:Key="SiloRowTitleTextStyle" TargetType="TextBlock">
