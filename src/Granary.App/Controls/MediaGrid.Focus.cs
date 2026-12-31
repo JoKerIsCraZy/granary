@@ -1,4 +1,4 @@
-using Microsoft.UI.Dispatching;
+using Granary.Core.ViewModels.Cards;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
@@ -25,20 +25,27 @@ public sealed partial class MediaGrid
     }
 
     // The card's place is the repeater's while it clears the card: cards before it that came or went since it took the focus
-    // have moved it, and the repeater moved its index with them.
+    // have moved it, and the repeater moved its index with them. A card the list still has (a download that sorts elsewhere
+    // now) takes the focus along to its new place.
     private void OnElementClearing(ItemsRepeater sender, ItemsRepeaterElementClearingEventArgs args)
     {
-        if (XamlRoot is not { } root || FocusManager.GetFocusedElement(root) is not DependencyObject focused
-            || !IsWithin(focused, args.Element) || sender.GetElementIndex(args.Element) is not (>= 0 and var place))
+        if (XamlRoot is not { } root || ItemFocus.In(args.Element) is not { } focus || sender.GetElementIndex(args.Element) is not (>= 0 and var place))
         {
             return;
         }
-        var state = focused is Control { FocusState: FocusState.Keyboard } ? FocusState.Keyboard : FocusState.Programmatic;
+        string? id = args.Element is Button { Content: MediaCardView { Card: { IsPlaceholder: false } card } } ? card.Id : null;
+        var state = focus.IsKeyboard ? FocusState.Keyboard : FocusState.Programmatic;
         // Found now, while the grid is still in its page.
         var host = FocusHostOf(this);
-        // After the list's change is laid out.
-        DispatcherQueue.TryEnqueue(DispatcherQueuePriority.Low, () => FocusCardAfterRemoval(root, place, state, host));
+        focus.ReturnTo(sender, item => id is not null && IdOf(item) == id, whenGone: () => FocusCardAfterRemoval(root, place, state, host));
     }
+
+    private static string? IdOf(object item) => item switch
+    {
+        LiveCard live => live.Card.Id,
+        MediaCard card => card.Id,
+        _ => null,
+    };
 
     private void FocusCardAfterRemoval(XamlRoot root, int place, FocusState state, ICardFocusHost? host)
     {

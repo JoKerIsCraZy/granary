@@ -142,6 +142,13 @@ classes in `tests/Granary.Tests/Fakes`.
   element a repeater makes to its template, the template to its recycle pool and the pool to the repeater, so every full
   collection's walk from a Granary control at the root took in the whole repeater: a pool of skeletons made over a
   million references, and full collections took seconds (`TemplateRootTests`, docs/architecture.md "Cards").
+- **Reordering a repeater's list:** a list an `ItemsRepeater` shows changes its order with `Reinsert`
+  (`ViewModels/RepeaterList.cs`: `RemoveAt`, then `Insert`), never with `ObservableCollection.Move`. The layout follows a
+  Move, so the order looks right, but the repeater's own indices do not: `GetElementIndex` and `TryGetElement` keep the old
+  places, and a moved item that had the focus is parked out of view under its old index and comes back there, shown twice
+  while another item is missing. The repeater puts the focus of any element it clears on the first item it has made, so
+  handle its `ElementClearing` with `ItemFocus` (`Controls/ItemFocus.cs`), which gives it back. `ItemsControl` and
+  `ListView` follow a Move.
 - **Timers:** a `DispatcherQueueTimer`'s Tick goes through `WeakTick.Subscribe` with a static lambda. The timer is not a
   XAML object, so a handler holding its control is a cycle the collector cannot see through, and the page stays in
   memory for good (`TimerTickTests`).

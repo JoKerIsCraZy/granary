@@ -1,3 +1,4 @@
+using System.Collections.Specialized;
 using System.Net;
 using Granary.Core.Abstractions;
 using Granary.Core.Api;
@@ -645,6 +646,26 @@ public sealed class HomeViewModelTests
         Assert.Equal(["c", "d", "a"], row.Cards.Select(c => c.Id));
         Assert.NotEqual(cardA, row.Cards[2]);
         Assert.Equal(row.Cards[2], Assert.Single(home.Rows).Cards.Last());
+    }
+
+    // The row's ItemsRepeater does not follow a Move (AGENTS.md, "Reordering a repeater's list").
+    [Fact]
+    public async Task AWatchedTitle_ComesToTheFrontOfItsRow_WithoutAMove()
+    {
+        _silo.Map(SectionsPath, Sections(Section("cw", "continue_watching", 3, Item("a"), Item("b"), Item("c"))));
+        var home = Create();
+        await home.ActivateAsync();
+        var row = home.Rows[0];
+        List<NotifyCollectionChangedAction> changes = [];
+        row.Cards.CollectionChanged += (_, e) => changes.Add(e.Action);
+        _silo.Map(SectionsPath, Sections(Section("cw", "continue_watching", 3, Item("c"), Item("a"), Item("b"))));
+
+        _changes.Report();
+        await home.Loading;
+
+        Assert.Same(row, home.Rows[0]);
+        Assert.Equal(["c", "a", "b"], row.Cards.Select(c => c.Id));
+        Assert.Equal([NotifyCollectionChangedAction.Remove, NotifyCollectionChangedAction.Add], changes);
     }
 
     [Fact]

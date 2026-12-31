@@ -86,6 +86,15 @@ public sealed partial class ItemDetailPage : Page, IArrivalFocus
     private void OnSeasonClick(object sender, RoutedEventArgs e) =>
         Invoke(ViewModel.OpenCardCommand, (sender as FrameworkElement)?.DataContext as MediaCard);
 
+    // An episode that comes to another place in the grid, or whose card is replaced (watched since), keeps the focus.
+    private void OnEpisodeClearing(ItemsRepeater sender, ItemsRepeaterElementClearingEventArgs args)
+    {
+        if (args.Element is FrameworkElement { DataContext: DetailEpisode episode })
+        {
+            ItemFocus.In(args.Element)?.ReturnTo(sender, item => item is DetailEpisode other && other.Id == episode.Id);
+        }
+    }
+
     private void OnEpisodeClick(object sender, RoutedEventArgs e) =>
         Invoke(ViewModel.OpenEpisodeCommand, (sender as FrameworkElement)?.DataContext as DetailEpisode);
 

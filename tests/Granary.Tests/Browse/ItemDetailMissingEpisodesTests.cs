@@ -559,6 +559,29 @@ public sealed class ItemDetailMissingEpisodesTests
         AssertQuiet();
     }
 
+    // The grid's ItemsRepeater does not follow a Move (AGENTS.md, "Reordering a repeater's list").
+    [Fact]
+    public async Task AListingInAnotherOrder_BringsItsCardsThere_WithoutAMove()
+    {
+        Season(Episodes((1, "2026-09-01"), (2, "2026-09-08")));
+        _fixture.Guard(2);
+        var detail = _fixture.Create();
+        await detail.LoadCommand.ExecuteAsync(Season3Id);
+        detail.Activate();
+        await detail.Placing;
+        List<NotifyCollectionChangedAction> changes = [];
+        detail.EpisodeGrid.CollectionChanged += (_, e) => changes.Add(e.Action);
+        _fixture.Get(SeasonItemEpisodesPath(Season3Id), Ok(Episodes((2, "2026-09-08"), (1, "2026-09-01"))));
+
+        _fixture.Stops.Track(Task.CompletedTask);
+        _fixture.Clock.Advance(ItemDetailViewModel.RefreshDelay);
+        await detail.Refreshing;
+        await detail.Placing;
+
+        Assert.Equal([EpisodeIdOf(2), EpisodeIdOf(1)], detail.EpisodeGrid.OfType<DetailEpisode>().Select(e => e.Id));
+        Assert.Equal([NotifyCollectionChangedAction.Remove, NotifyCollectionChangedAction.Add], changes);
+    }
+
     [Fact]
     public async Task TheLoad_DoesNotWaitForTheCalendar_AndThePlacesComeInAmongTheSameCards()
     {

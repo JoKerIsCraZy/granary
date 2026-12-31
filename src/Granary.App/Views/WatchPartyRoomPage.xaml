@@ -393,7 +393,7 @@
                                     </Grid>
                                     <TextBlock Text="{x:Bind ViewModel.SuggestionsEmptyText, Mode=OneWay}" Style="{StaticResource MutedStyle}" HorizontalAlignment="Center" Margin="0,16"
                                                Visibility="{x:Bind ViewModel.HasNoSuggestions, Mode=OneWay}" />
-                                    <ItemsRepeater ItemsSource="{x:Bind ViewModel.SuggestionRows}">
+                                    <ItemsRepeater ItemsSource="{x:Bind ViewModel.SuggestionRows}" ElementClearing="OnSuggestionClearing">
                                         <ItemsRepeater.Layout>
                                             <StackLayout Spacing="2" />
                                         </ItemsRepeater.Layout>

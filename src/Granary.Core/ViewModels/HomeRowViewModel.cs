@@ -87,7 +87,7 @@ public sealed class HomeRowViewModel
             }
             if (at != i)
             {
-                Cards.Move(at, i);
+                Cards.Reinsert(at, i);
             }
             if (!Equals(Cards[i], next[i]))
             {

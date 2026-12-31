@@ -1,3 +1,4 @@
+using System.Collections.Specialized;
 using System.Net;
 using System.Text.Json;
 using Granary.Core.Abstractions;
@@ -264,6 +265,8 @@ public sealed class WatchPartyRoomStageTests : IAsyncDisposable
         var page = await InRoomAsync(WatchPartyPayloads.Room(role: "guest", mode: "vote"), suggestions: 2);
         var heat = page.SuggestionRows[0];
         var alien = page.SuggestionRows[1];
+        List<NotifyCollectionChangedAction> changes = [];
+        page.SuggestionRows.CollectionChanged += (_, e) => changes.Add(e.Action);
 
         _sockets[0].Push(WatchPartyPayloads.SuggestionsUpdate(("s2", "Alien", 3), ("s1", "Heat", 1)));
         // The whole update, not only the move: the rows are reordered before their votes are set, and this polls from
@@ -273,6 +276,8 @@ public sealed class WatchPartyRoomStageTests : IAsyncDisposable
         Assert.Same(alien, page.SuggestionRows[0]);
         Assert.Same(heat, page.SuggestionRows[1]);
         Assert.Equal(("3 votes", true), (alien.VotesText, alien.IsLeading));
+        // The rows' ItemsRepeater does not follow a Move (AGENTS.md, "Reordering a repeater's list").
+        Assert.Equal([NotifyCollectionChangedAction.Remove, NotifyCollectionChangedAction.Add], changes);
         page.Deactivate();
     }
 

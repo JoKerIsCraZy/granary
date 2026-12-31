@@ -58,4 +58,21 @@ public sealed class LiveCardTests
 
         Assert.Equal([NotifyCollectionChangedAction.Remove, NotifyCollectionChangedAction.Add], actions);
     }
+
+    // The grid's ItemsRepeater does not follow a Move (AGENTS.md, "Reordering a repeater's list").
+    [Fact]
+    public void Sync_BringsACardToItsNewPlace_WithoutAMove()
+    {
+        var shown = new ObservableCollection<LiveCard>();
+        LiveCard.Sync(shown, [Card("a"), Card("b"), Card("c")]);
+        var c = shown[2];
+        var actions = new List<NotifyCollectionChangedAction>();
+        shown.CollectionChanged += (_, e) => actions.Add(e.Action);
+
+        LiveCard.Sync(shown, [Card("c"), Card("a"), Card("b")]);
+
+        Assert.Equal(["c", "a", "b"], shown.Select(s => s.Card.Id));
+        Assert.Same(c, shown[0]);
+        Assert.Equal([NotifyCollectionChangedAction.Remove, NotifyCollectionChangedAction.Add], actions);
+    }
 }

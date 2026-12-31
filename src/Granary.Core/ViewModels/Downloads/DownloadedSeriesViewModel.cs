@@ -219,7 +219,7 @@ public sealed partial class DownloadedSeriesViewModel : ObservableObject, IDispo
             }
             else if (at != i)
             {
-                _seasons.Move(at, i);
+                _seasons.Reinsert(at, i);
             }
             LiveCard.Sync(_seasons[i].Shown, cards);
         }

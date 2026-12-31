@@ -836,6 +836,14 @@ also walks all live XAML that .NET holds (the reference tracker), so its pause g
   that place when the focus went nowhere. Focus the repeater or the viewer put elsewhere stays there. A grid left
   without cards asks the page above it (`ICardFocusHost`; the Downloads page moves on to its other grid), and a series'
   downloads page moves on to the next season when one goes with its focused card.
+- A card that comes to another place in its list, as a title watched comes to the front of Continue Watching, is taken out
+  and put in there (`RepeaterList.Reinsert`): an `ItemsRepeater` does not follow a Move with its own indices, and parks a
+  moved card that had the focus out of view under its old one, where it comes back in another card's place. Taken out,
+  the card's element is cleared and the repeater puts the focus on the first card it has made. `ItemFocus`, asked from
+  `ElementClearing` by `MediaRow`, `MediaGrid`, a season's episodes and a watch party's suggestions, gives it back once the
+  change is laid out: to the same title at its new place, or replaced where it is, and to the same button of it. The
+  keyboard's focus is brought into view with its card; a click's scrolls nothing. Focus the viewer moved out of the list
+  meanwhile stays there.
 - A card's bar is in percent (0 to 100), the value screen readers say. A card whose lines change as it shows names itself
   by `MediaCard.AccessibleLines` instead of them, so its name stays while its bar moves; `MediaCard.ToolTip` gives its
   whole status where its lines show it in parts, and `MediaCard.PlainSubtitle` sets a poster's second line in the
@@ -2336,10 +2344,11 @@ client guide.
   `DownloadCards` (a film's or a series' poster, an episode's still, from the artwork files the record names), each held
   by a `LiveCard` in an observable list: `LiveCard.Sync` brings the list in line by card id, in place, so a card that stays
   keeps its `LiveCard`, its element in the grid and the focus, and only takes its new look (a `MediaCard` compares by
-  value, so an unchanged card tells nothing). What a card's click and its ⋮ menu do is `DownloadCardActions`, an
-  `ICardMenuSource` the pages hand to their cards (`ICardMenuHost`); each entry acts on the download as it is when it is
-  picked (`DownloadManager.Find`). Play on a card (its play disc, a remote's Play, a controller's X: the window's
-  `PlayFocused`, through `MediaCardActions`) plays its `PlayContentId`: a whole download's own title, and on a series'
+  value, so an unchanged card tells nothing); one that comes to another place keeps its `LiveCard` and the focus. What a
+  card's click and its ⋮ menu do is `DownloadCardActions`, an `ICardMenuSource` the pages hand to their cards
+  (`ICardMenuHost`); each entry acts on the download as it is when it is picked (`DownloadManager.Find`). Play on a card
+  (its play disc, a remote's Play, a controller's X: the window's `PlayFocused`, through `MediaCardActions`) plays its
+  `PlayContentId`: a whole download's own title, and on a series'
   card its next episode here (`DownloadCards.NextEpisode`). A whole download's card shows how much was watched from its record: `ResumeMs` (where
   a play from this PC left it, or the server's position read back when that is newer; see "Offline progress") over
   `DurationMs`, the title's length, which the manifest gives when it is read (before the first transfer, and again a day

@@ -220,7 +220,7 @@ public sealed partial class ItemDetailViewModel
             }
             if (at != i)
             {
-                EpisodeGrid.Move(at, i);
+                EpisodeGrid.Reinsert(at, i);
             }
             if (!Equals(EpisodeGrid[i], next[i]))
             {

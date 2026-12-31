@@ -202,11 +202,16 @@ public sealed partial class MediaRow : UserControl
         }
     }
 
-    // A card scrolled away waits in the repeater, still in the tree, for its next title.
+    // A card scrolled away waits in the repeater, still in the tree, for its next title. One that comes to another place (a
+    // title watched goes to the front of Continue Watching) or is replaced where it is keeps the focus.
     private void OnElementClearing(ItemsRepeater sender, ItemsRepeaterElementClearingEventArgs args)
     {
         if (args.Element is Button { Content: MediaCardView view })
         {
+            if (view.Card is { } card)
+            {
+                ItemFocus.In(args.Element)?.ReturnTo(sender, item => item is MediaCard other && other.Id == card.Id);
+            }
             view.IsParked = true;
         }
     }

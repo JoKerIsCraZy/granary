@@ -7,6 +7,7 @@ using Microsoft.Extensions.Logging;
 using Microsoft.UI;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Media.Imaging;
 using Microsoft.UI.Xaml.Navigation;
@@ -172,6 +173,16 @@ public sealed partial class WatchPartyRoomPage : Page
         {
             ViewModel.Shelf.ChooseCommand.Execute(card);
             Scroller.ChangeView(null, 0, null);
+        }
+    }
+
+    // A suggestion that votes bring to another place keeps the focus on its Vote (or Play this, or Delete), which would be on
+    // the first suggestion's otherwise: the next press would vote for that one.
+    private void OnSuggestionClearing(ItemsRepeater sender, ItemsRepeaterElementClearingEventArgs args)
+    {
+        if (ItemFocus.In(args.Element) is { } focus && FocusManager.GetFocusedElement(XamlRoot) is FrameworkElement { Tag: WatchPartySuggestionRow row })
+        {
+            focus.ReturnTo(sender, item => ReferenceEquals(item, row));
         }
     }
 

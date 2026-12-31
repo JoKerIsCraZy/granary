@@ -899,7 +899,8 @@ View models build `MediaCard`s with the texts already worded; the controls only 
   favourited, put on the watchlist or taken off Home there, or a title the server added or changed, reloads Home in
   place once the changes have been quiet for 2 s (rows keep where they were scrolled to; other pages reload on their
   next visit); another device's playback moves Continue Watching at most every 30 s; a new or read notification sets
-  the sidebar's count. Nothing shows the connection itself.
+  the sidebar's count. A card with the keyboard's focus that comes to another place in its row keeps it, and the row
+  scrolls to it. Nothing shows the connection itself.
 - Continue Watching and Next Up, on Home and in a library, blur the still of an episode neither played nor started while
   the profile hides unwatched episode images, as the web's `SectionRow` and `ContinueWatchingCard`: by the provenance of
   the picture the card shows (its backdrop, else its poster). An episode already started is not blurred, nor a movie, nor

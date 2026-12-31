@@ -190,7 +190,7 @@ public sealed partial class WatchPartyRoomViewModel
             }
             else if (SuggestionRows.IndexOf(row) is int at && at != i)
             {
-                SuggestionRows.Move(at, i);
+                SuggestionRows.Reinsert(at, i);
             }
             row.Suggestion = suggestion;
             row.SuggesterName = names.GetValueOrDefault(suggestion.SuggesterKey) ?? AppText.Get("web.watchTogether.common.someone");

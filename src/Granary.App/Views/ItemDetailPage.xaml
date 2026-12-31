@@ -168,7 +168,7 @@
                                        Foreground="{StaticResource SiloMutedBrush}" />
                         </Border>
                         <!-- The episodes with the places of those the library does not have among them (ItemDetailViewModel.Airings.cs). -->
-                        <ItemsRepeater ItemsSource="{x:Bind ViewModel.EpisodeGrid}">
+                        <ItemsRepeater ItemsSource="{x:Bind ViewModel.EpisodeGrid}" ElementClearing="OnEpisodeClearing">
                             <ItemsRepeater.Layout>
                                 <UniformGridLayout MinItemWidth="280" MinColumnSpacing="20" MinRowSpacing="28" ItemsStretch="Fill"
                                                    ItemsJustification="Start" />

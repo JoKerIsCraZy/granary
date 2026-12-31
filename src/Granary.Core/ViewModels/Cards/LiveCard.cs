@@ -16,8 +16,9 @@ public sealed partial class LiveCard(MediaCard card) : ObservableObject
 
     /// <summary>
     /// Brings <paramref name="shown"/> in line with <paramref name="wanted"/>, in place and by <see cref="MediaCard.Id"/>: a card
-    /// that stays keeps its <see cref="LiveCard"/>, and with it its element in the grid and the focus; one that went is
-    /// removed, one that came is inserted where it belongs, and every card that stays takes its new look.
+    /// that stays keeps its <see cref="LiveCard"/>, and with it its element in the grid and the focus; one that comes to
+    /// another place is taken out and put in there (the grid brings the focus along), one that went is removed, one that came
+    /// is inserted where it belongs, and every card that stays takes its new look.
     /// </summary>
     public static void Sync(ObservableCollection<LiveCard> shown, IReadOnlyList<MediaCard> wanted)
     {
@@ -41,7 +42,7 @@ public sealed partial class LiveCard(MediaCard card) : ObservableObject
             }
             if (at != i)
             {
-                shown.Move(at, i);
+                shown.Reinsert(at, i);
             }
             shown[i].Card = wanted[i];
         }
