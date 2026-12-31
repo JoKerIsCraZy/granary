@@ -545,15 +545,17 @@ public sealed class ItemPageViewModelTests
         var refresh = season.Refreshing;
         Assert.False(refresh.IsCompleted);
 
-        // The panel reads the season's details while the refresh waits: another episode is next by then.
-        _fixture.Get(ItemPath(Season3Id), Ok(Season.Replace(EpisodeId, Episode2Id, StringComparison.Ordinal)));
+        // The panel reads the season's details while the refresh waits: the season is watched by then.
+        _fixture.Get(ItemPath(Season3Id), Ok(Season.Replace("\"played\": false, \"watched_count\": 0, \"unplayed_count\": 8",
+            "\"played\": true, \"watched_count\": 8, \"unplayed_count\": 0", StringComparison.Ordinal)));
         page.ToggleSeasonPanelCommand.Execute(null);
         await (season.ReadSeasonDetailsCommand.ExecutionTask ?? Task.CompletedTask);
-        Assert.Equal(Episode2Id, season.PlayTargetId);
+        Assert.True(season.IsWatched);
         list.SetResult(await Ok(SeasonEpisodes)());
         await refresh;
+        await season.Refreshing;
 
-        Assert.Equal(Episode2Id, season.PlayTargetId);
+        Assert.True(season.IsWatched);
         Assert.Equal(2, _fixture.Silo.SentTo(HttpMethod.Get, ItemPath(Season3Id)).Count());
     }
 

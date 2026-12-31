@@ -19,6 +19,67 @@
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="ms-appx:///Themes/SiloSettings.xaml" />
             </ResourceDictionary.MergedDictionaries>
+            <!--
+                A preset picture as the web's button for it: a ring 2 px off the picture, faint under the pointer and full in the
+                accent with a check on the one picked.
+            -->
+            <Style x:Key="PresetItemStyle" TargetType="GridViewItem">
+                <Setter Property="Width" Value="84" />
+                <Setter Property="Height" Value="84" />
+                <Setter Property="Background" Value="Transparent" />
+                <Setter Property="IsTabStop" Value="True" />
+                <Setter Property="UseSystemFocusVisuals" Value="True" />
+                <Setter Property="CornerRadius" Value="42" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="GridViewItem">
+                            <Grid Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding CornerRadius}">
+                                <VisualStateManager.VisualStateGroups>
+                                    <VisualStateGroup x:Name="CommonStates">
+                                        <VisualState x:Name="Normal" />
+                                        <VisualState x:Name="PointerOver">
+                                            <VisualState.Setters>
+                                                <Setter Target="Ring.Opacity" Value="0.5" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="Pressed">
+                                            <VisualState.Setters>
+                                                <Setter Target="Ring.Opacity" Value="0.5" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="Selected">
+                                            <VisualState.Setters>
+                                                <Setter Target="Ring.Opacity" Value="1" />
+                                                <Setter Target="Badge.Visibility" Value="Visible" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="PointerOverSelected">
+                                            <VisualState.Setters>
+                                                <Setter Target="Ring.Opacity" Value="1" />
+                                                <Setter Target="Badge.Visibility" Value="Visible" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="PressedSelected">
+                                            <VisualState.Setters>
+                                                <Setter Target="Ring.Opacity" Value="1" />
+                                                <Setter Target="Badge.Visibility" Value="Visible" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                    </VisualStateGroup>
+                                </VisualStateManager.VisualStateGroups>
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Content="{TemplateBinding Content}"
+                                                  ContentTemplate="{TemplateBinding ContentTemplate}" />
+                                <Ellipse x:Name="Ring" Width="80" Height="80" Stroke="{StaticResource SiloPrimaryBrush}" StrokeThickness="2"
+                                         Opacity="0" IsHitTestVisible="False" />
+                                <Border x:Name="Badge" Width="20" Height="20" Margin="0,0,6,6" HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                                        Background="{StaticResource SiloPrimaryBrush}" CornerRadius="10" IsHitTestVisible="False" Visibility="Collapsed">
+                                    <FontIcon Glyph="&#xE73E;" FontSize="11" Foreground="{StaticResource SiloOnPrimaryBrush}" />
+                                </Border>
+                            </Grid>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
         </ResourceDictionary>
     </UserControl.Resources>
 
@@ -71,20 +132,25 @@
                 </StackPanel>
             </Grid>
 
-            <!-- Preset avatars, where the server takes them: Silo's farm pictures, a category at a time. -->
-            <StackPanel Spacing="8" Visibility="{x:Bind ViewModel.ShowsPresets}">
+            <!-- Preset avatars, where the server takes them: the farm pictures it lists, a category at a time. -->
+            <StackPanel Spacing="8" Visibility="{x:Bind ViewModel.ShowsPresets, Mode=OneWay}">
                 <TextBlock Text="{x:Bind t:AppText.Get('web.profiles.editor.presets')}" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" />
                 <TextBlock Text="{x:Bind t:AppText.Get('web.profiles.editor.presetsHint')}" Style="{StaticResource SiloSettingsMutedTextStyle}" FontSize="12" TextWrapping="Wrap"
                            Visibility="{x:Bind ViewModel.ShowsPresetsHint, Mode=OneWay}" />
-                <controls:PillChoices ItemsSource="{x:Bind ViewModel.Categories}" SelectedItem="{x:Bind ViewModel.ActiveCategory, Mode=TwoWay}"
+                <controls:PillChoices ItemsSource="{x:Bind ViewModel.Categories, Mode=OneWay}" SelectedItem="{x:Bind ViewModel.ActiveCategory, Mode=TwoWay}"
                                       HorizontalAlignment="Left" AutomationProperties.Name="{x:Bind t:AppText.Get('web.profiles.editor.presets')}" />
                 <GridView x:Name="PresetGrid" ItemsSource="{x:Bind ViewModel.Presets, Mode=OneWay}" SelectionMode="Single" IsItemClickEnabled="True"
-                          ItemClick="OnPresetClick" AutomationProperties.Name="{x:Bind ViewModel.ActiveCategory.Label, Mode=OneWay}"
-                          ContainerContentChanging="OnPresetContainerContentChanging">
+                          ItemClick="OnPresetClick" AutomationProperties.Name="{x:Bind ViewModel.CategoryLabel, Mode=OneWay}"
+                          ItemContainerStyle="{StaticResource PresetItemStyle}" ContainerContentChanging="OnPresetContainerContentChanging">
+                    <GridView.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <ItemsWrapGrid Orientation="Horizontal" MaximumRowsOrColumns="8" />
+                        </ItemsPanelTemplate>
+                    </GridView.ItemsPanel>
                     <GridView.ItemTemplate>
                         <DataTemplate x:DataType="profiles:ProfileAvatarPreset">
-                            <Grid Width="64" Height="64" Padding="4">
-                                <controls:ProfileAvatar Width="56" Height="56" FontSize="20" Image="{x:Bind controls:ProfileEditorView.PresetImage(PreviewUrl)}"
+                            <Grid Width="72" Height="72">
+                                <controls:ProfileAvatar Width="72" Height="72" FontSize="26" Image="{x:Bind controls:ProfileEditorView.PresetImage(PreviewUrl)}"
                                                         Initial="{x:Bind Initial}" />
                             </Grid>
                         </DataTemplate>

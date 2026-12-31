@@ -110,7 +110,10 @@ public static class MediaCardFactory
             Shape = MediaCardShape.Poster,
             ImageUrl = ArtworkUrl.Resolve(serverBase, season.PosterUrl),
             ImageThumbhash = season.PosterThumbhash,
-            Overlay = OverlayOf(season),
+            // All a season's poster can say in a badge, as the web's overlayDataFromSeason.
+            Overlay = season.Availability is { } availability
+                ? new Overlays.OverlayData { AvailabilityHave = availability.Have, AvailabilityTotal = availability.Total }
+                : null,
             IsWatched = played,
             ShowsWatchedMark = true,
             EpisodesLeft = EpisodesLeft(played, watch?.WatchedCount ?? 0, watch?.UnplayedCount ?? 0),
@@ -207,6 +210,8 @@ public static class MediaCardFactory
         Studio = item.Studios.FirstOrDefault(s => !string.IsNullOrWhiteSpace(s))?.Trim(),
         Network = item.Networks.FirstOrDefault(n => !string.IsNullOrWhiteSpace(n))?.Trim(),
         ShowStatus = string.IsNullOrEmpty(item.ShowStatus) ? null : item.ShowStatus,
+        AvailabilityHave = item.Availability?.Have,
+        AvailabilityTotal = item.Availability?.Total,
     };
 
     private static Overlays.OverlayData OverlayOf(CatalogItemOverlay? summary) => new()

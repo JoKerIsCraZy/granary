@@ -49,6 +49,8 @@ public sealed class CollectionsViewModelTests
         return page;
     }
 
+    private static void Pick(CollectionsViewModel page, string pill) => page.SelectedFilter = page.Filters.Single(f => f.Label == pill);
+
     private static List<string> Titles(IEnumerable<MediaCard> cards) => [.. cards.Select(c => c.Title)];
 
     [Fact]
@@ -63,32 +65,82 @@ public sealed class CollectionsViewModelTests
     }
 
     [Fact]
-    public async Task OwnCollections_ShowInTheProfilesOrder_WithTheirKindAndCount()
+    public async Task TheWall_HoldsTheProfilesOwn_ThenTheSharedOnes_ThenTheServers()
     {
         var page = await LoadedAsync();
 
         Assert.Equal(LibraryLoadState.Ready, page.State);
-        Assert.Equal(["Rainy days", "Top Picks"], Titles(page.Own));
-        Assert.Equal(["Manual · 4 titles", "Synced list · 1 title · Sync failed"], page.Own.Select(c => c.Subtitle));
-        Assert.Equal(["SHARED", null], page.Own.Select(c => c.StatusBadge));
-        Assert.Equal(new Uri("https://nas.example/silo/api/v2/artwork/user-collections/u1/poster.webp?sig=s"), page.Own[0].ImageUrl);
-        Assert.Equal("2", page.OwnCountText);
-        Assert.False(page.IsOwnEmpty);
+        Assert.Equal(["Rainy days", "Top Picks", "Cartoons", "Old favourites", "Oscar Winners", "Bond", "Anime"], Titles(page.Wall));
+        Assert.Equal("All collections", page.WallLabel);
+        Assert.False(page.HasEmptyText);
     }
 
     [Fact]
-    public async Task SharedCollections_GroupByOwner_InTheLoginsProfileOrder()
+    public async Task AnOwnCollection_SaysItsKindAndCount_AndWhetherOthersSeeIt()
+    {
+        var page = await LoadedAsync();
+        var own = page.Wall.Take(2).ToList();
+
+        Assert.Equal(["Manual · 4 titles", "Synced list · 1 title · Sync failed"], own.Select(c => c.Subtitle));
+        Assert.Equal(["Shared", null], own.Select(c => c.SharedTag));
+        Assert.Equal("Rainy days, Manual · 4 titles, Shared", own[0].AccessibleName);
+        Assert.Equal(new Uri("https://nas.example/silo/api/v2/artwork/user-collections/u1/poster.webp?sig=s"), own[0].ImageUrl);
+    }
+
+    [Fact]
+    public async Task SharedCollections_NameTheirOwner_InTheLoginsProfileOrder()
+    {
+        var page = await LoadedAsync();
+        var shared = page.Wall.Skip(2).Take(2).ToList();
+
+        Assert.Equal(["by Mara", "by Another profile"], shared.Select(c => c.EpisodeTitle));
+        Assert.Equal(["Manual · 2 titles", "Smart · 9 titles"], shared.Select(c => c.Subtitle));
+        // Shared is only said of the profile's own.
+        Assert.All(shared, card => Assert.Null(card.SharedTag));
+        Assert.Equal("Yours, the ones other profiles share with you, and the server's.", page.Subtitle);
+    }
+
+    [Fact]
+    public async Task ThePills_CountWhatTheyHold_AndDivideOffTheLibraries()
     {
         var page = await LoadedAsync();
 
-        Assert.Equal(["by Mara", "by Another profile"], page.Shared.Select(s => s.Heading));
-        Assert.Equal(["M", "A"], page.Shared.Select(s => s.Initial));
-        Assert.Equal(["Cartoons"], Titles(page.Shared[0].Cards));
-        Assert.Equal("Smart · 9 titles", page.Shared[1].Cards[0].Subtitle);
-        // Shared is only said of the profile's own.
-        Assert.Null(page.Shared[1].Cards[0].StatusBadge);
-        Assert.Equal("2", page.SharedCountText);
-        Assert.Equal("Yours, the ones other profiles share with you, and the server's.", page.Subtitle);
+        // A collection can be in both libraries, so nothing counts the server's or everything.
+        Assert.Equal(["All", "Mine 2", "Shared 2", "Server", "Filme 3", "Serien 3"], page.Filters.Select(f => f.Name));
+        Assert.Equal("Filme", Assert.Single(page.Filters, f => f.IsSeparated).Label);
+        Assert.Equal("All", page.SelectedFilter?.Label);
+    }
+
+    [Theory]
+    [InlineData("Mine", "Your collections", "Rainy days", "Top Picks")]
+    [InlineData("Shared", "Shared with me", "Cartoons", "Old favourites")]
+    [InlineData("Server", "Server collections", "Oscar Winners", "Bond", "Anime")]
+    public async Task APill_LeavesOnlyItsCollectionsOnTheWall(string pill, string label, params string[] titles)
+    {
+        var page = await LoadedAsync();
+
+        Pick(page, pill);
+
+        Assert.Equal(titles, Titles(page.Wall));
+        Assert.Equal(label, page.WallLabel);
+        Assert.Equal(pill == "Server", page.Server.CanLoadMore);
+    }
+
+    [Fact]
+    public async Task WhileTheListsLoad_SkeletonsHoldTheWall()
+    {
+        var release = new TaskCompletionSource();
+        _harness.Answer(PersonalPath, LibraryHarness.Held(release, CollectionPayloads.Personal));
+        var page = Create();
+
+        var load = page.ActivateAsync(isReturn: false);
+        Assert.Equal(8, page.Wall.Count);
+        Assert.All(page.Wall, card => Assert.True(card.IsPlaceholder));
+        Assert.False(page.HasFilters);
+
+        release.SetResult();
+        await load;
+        Assert.DoesNotContain(page.Wall, card => card.IsPlaceholder);
     }
 
     [Fact]
@@ -100,8 +152,25 @@ public sealed class CollectionsViewModelTests
         var page = await LoadedAsync();
 
         Assert.Equal("Yours and the server's.", page.Subtitle);
-        Assert.True(page.IsOwnEmpty);
-        Assert.False(page.HasShared);
+        Assert.Equal(["All", "Mine 0", "Server", "Filme 3", "Serien 3"], page.Filters.Select(f => f.Name));
+        Assert.False(page.HasEmptyText);
+
+        Pick(page, "Mine");
+        Assert.Empty(page.Wall);
+        Assert.Equal("You haven't made any collections yet.", page.EmptyText);
+    }
+
+    [Fact]
+    public async Task WithNoCollectionsAtAll_OneLineSaysSo_WithoutPills()
+    {
+        _harness.Answer(PersonalPath, CollectionPayloads.NoPersonal);
+        _harness.Answer(ServerPath, """{ "libraries": [] }""");
+
+        var page = await LoadedAsync();
+
+        Assert.False(page.HasFilters);
+        Assert.Empty(page.Wall);
+        Assert.Equal("There are no collections yet.", page.EmptyText);
     }
 
     [Fact]
@@ -109,10 +178,29 @@ public sealed class CollectionsViewModelTests
     {
         var page = await LoadedAsync();
 
-        page.OpenCommand.Execute(page.Shared[0].Cards[0]);
+        page.OpenCommand.Execute(page.Wall[2]);
 
         Assert.Equal((AppRoute.Collection, (object?)new CollectionRouteParameter(CatalogSources.UserCollection, "u3", "Cartoons")),
             Assert.Single(_harness.Navigation.Navigations));
+    }
+
+    // The server keeps personal and library collections apart, so nothing stops both from having one id.
+    [Fact]
+    public async Task AServerCollectionWithAnOwnOnesId_IsACardOfItsOwn_WithoutItsMenu()
+    {
+        _harness.Answer(ServerPath, CollectionPayloads.Server.Replace("\"id\": \"s1\"", "\"id\": \"u1\"", StringComparison.Ordinal));
+        var page = await LoadedAsync();
+        var winners = page.Wall.Single(c => c.Title == "Oscar Winners");
+
+        page.OpenCommand.Execute(winners);
+
+        Assert.Equal((AppRoute.Collection, (object?)new CollectionRouteParameter(CatalogSources.LibraryCollection, "u1", "Oscar Winners", "1")),
+            Assert.Single(_harness.Navigation.Navigations));
+        Assert.Empty(page.EntriesFor(winners));
+        Pick(page, "Server");
+        Assert.Equal(["Oscar Winners", "Bond", "Anime"], Titles(page.Wall));
+        Pick(page, "All");
+        Assert.Equal(["Rainy days", "Oscar Winners"], page.Wall.Where(c => c.Id == "u1").Select(c => c.Title));
     }
 
     [Fact]
@@ -121,8 +209,6 @@ public sealed class CollectionsViewModelTests
         var page = await LoadedAsync();
         var server = page.Server;
 
-        Assert.True(server.IsShown);
-        Assert.Equal(["All", "Filme", "Serien"], server.LibraryChoices.Select(c => c.Label));
         Assert.Equal(["Oscar Winners", "Bond", "Anime"], Titles(server.Cards));
         Assert.Equal(["12 titles", "25 titles", "1 title"], server.Cards.Select(c => c.Subtitle));
         Assert.True(server.CanLoadMore);
@@ -143,9 +229,10 @@ public sealed class CollectionsViewModelTests
         Assert.Equal(0, _harness.Count(SerienTabPath));
 
         // The end of the grid in view asks for the next.
-        server.ShowViewportCommand.Execute(new GridViewport(0, server.Cards.Count - 1, 3, IsAtEnd: false));
+        page.ShowViewportCommand.Execute(new GridViewport(0, page.Wall.Count - 1, 3, IsAtEnd: false));
         await WaitUntilAsync(() => !server.IsLoadingMore);
         Assert.Equal(["Oscar Winners", "Bond", "Anime", "Pixar", "Sitcoms"], Titles(server.Cards));
+        Assert.Equal(Titles(server.Cards), Titles(page.Wall).Skip(4));
         Assert.False(server.CanLoadMore);
     }
 
@@ -154,7 +241,7 @@ public sealed class CollectionsViewModelTests
     {
         var page = await LoadedAsync();
 
-        page.Server.ShowViewportCommand.Execute(new GridViewport(0, 1, 1, IsAtEnd: false));
+        page.ShowViewportCommand.Execute(new GridViewport(0, 1, 1, IsAtEnd: false));
 
         Assert.Equal(0, _harness.Count(FilmeTabPath));
     }
@@ -165,15 +252,16 @@ public sealed class CollectionsViewModelTests
         var page = await LoadedAsync();
         var server = page.Server;
 
-        server.SelectedLibrary = server.LibraryChoices.Single(c => c.Label == "Serien");
+        Pick(page, "Serien");
         await WaitUntilAsync(() => !server.IsLoadingMore);
 
-        Assert.Equal(["Bond", "Anime", "Sitcoms"], Titles(server.Cards));
+        Assert.Equal(["Bond", "Anime", "Sitcoms"], Titles(page.Wall));
+        Assert.Equal("Serien collections", page.WallLabel);
         Assert.False(server.CanLoadMore);
 
         // Back on All, a rest it never asked for stays out.
-        server.SelectedLibrary = server.LibraryChoices[0];
-        Assert.Equal(["Oscar Winners", "Bond", "Anime"], Titles(server.Cards));
+        Pick(page, "All");
+        Assert.Equal(["Oscar Winners", "Bond", "Anime"], Titles(page.Wall).Skip(4));
     }
 
     [Fact]
@@ -182,10 +270,10 @@ public sealed class CollectionsViewModelTests
         var page = await LoadedAsync();
         var server = page.Server;
 
-        server.OpenCommand.Execute(server.Cards[0]);
-        server.OpenCommand.Execute(server.Cards[1]);
-        server.SelectedLibrary = server.LibraryChoices.Single(c => c.Label == "Serien");
-        server.OpenCommand.Execute(server.Cards.Single(c => c.Title == "Bond"));
+        page.OpenCommand.Execute(server.Cards[0]);
+        page.OpenCommand.Execute(server.Cards[1]);
+        Pick(page, "Serien");
+        page.OpenCommand.Execute(server.Cards.Single(c => c.Title == "Bond"));
 
         Assert.Equal(
         [
@@ -196,13 +284,13 @@ public sealed class CollectionsViewModelTests
     }
 
     [Fact]
-    public async Task ALoneLibrary_HasNoPills()
+    public async Task ALoneLibrary_ShowsAsServer_AndCountsWithTheRest()
     {
         _harness.Answer(ServerPath, CollectionPayloads.ServerOneLibrary);
 
         var page = await LoadedAsync();
 
-        Assert.Empty(page.Server.LibraryChoices);
+        Assert.Equal(["All 5", "Mine 2", "Shared 2", "Server 1"], page.Filters.Select(f => f.Name));
         Assert.Equal(["Oscar Winners"], Titles(page.Server.Cards));
         Assert.False(page.Server.CanLoadMore);
     }
@@ -237,12 +325,12 @@ public sealed class CollectionsViewModelTests
         await WaitUntilAsync(() => !server.IsLoadingMore);
         Assert.Equal(["Oscar Winners", "Bond", "Anime", "Sitcoms"], Titles(server.Cards));
         bool reset = false;
-        server.Cards.CollectionChanged += (_, e) => reset |= e.Action == System.Collections.Specialized.NotifyCollectionChangedAction.Reset;
+        page.Wall.CollectionChanged += (_, e) => reset |= e.Action == System.Collections.Specialized.NotifyCollectionChangedAction.Reset;
 
         server.RetryCommand.Execute(null);
         await WaitUntilAsync(() => !server.IsLoadingMore);
 
-        Assert.Equal(["Oscar Winners", "Bond", "Anime", "Pixar", "Sitcoms"], Titles(server.Cards));
+        Assert.Equal(["Oscar Winners", "Bond", "Anime", "Pixar", "Sitcoms"], Titles(page.Wall).Skip(4));
         Assert.False(reset);
     }
 
@@ -291,8 +379,8 @@ public sealed class CollectionsViewModelTests
         await first;
 
         Assert.Equal(LibraryLoadState.Ready, page.State);
-        Assert.Equal(["Rainy days", "Top Picks"], Titles(page.Own));
-        Assert.Equal(3, page.Server.Cards.Count);
+        Assert.Equal(["Rainy days", "Top Picks"], Titles(page.Wall).Take(2));
+        Assert.Equal(7, page.Wall.Count);
     }
 
     [Fact]
@@ -304,8 +392,10 @@ public sealed class CollectionsViewModelTests
 
         Assert.Equal(LibraryLoadState.Ready, page.State);
         Assert.Equal(LibraryErrors.Busy, page.OwnErrorMessage);
-        Assert.False(page.IsOwnEmpty);
-        Assert.Equal(3, page.Server.Cards.Count);
+        Assert.Equal(["Oscar Winners", "Bond", "Anime"], Titles(page.Wall));
+        // A list that failed is not an empty one.
+        Pick(page, "Mine");
+        Assert.False(page.HasEmptyText);
     }
 
     [Fact]
@@ -317,8 +407,8 @@ public sealed class CollectionsViewModelTests
 
         Assert.Equal(LibraryLoadState.Ready, page.State);
         Assert.Equal(LibraryErrors.Unreachable, page.ServerErrorMessage);
-        Assert.False(page.Server.IsShown);
-        Assert.Equal(2, page.Own.Count);
+        Assert.Equal(["Rainy days", "Top Picks", "Cartoons", "Old favourites"], Titles(page.Wall));
+        Assert.DoesNotContain(page.Filters, f => f.Label == "Server");
     }
 
     [Fact]
@@ -330,22 +420,39 @@ public sealed class CollectionsViewModelTests
         var page = await LoadedAsync();
         Assert.Equal(LibraryLoadState.Error, page.State);
         Assert.Equal(LibraryErrors.Busy, page.ErrorMessage);
+        Assert.Empty(page.Wall);
 
         await page.LoadCommand.ExecuteAsync(null);
         Assert.Equal(LibraryLoadState.Ready, page.State);
-        Assert.Equal(2, page.Own.Count);
+        Assert.Equal(7, page.Wall.Count);
     }
 
     [Fact]
-    public async Task BackFromACollection_KeepsThePage_WhileTheSidebarLoadsItAgain()
+    public async Task BackFromACollection_KeepsThePage_WhileTheSidebarLoadsItAgainFromAll()
     {
         var page = await LoadedAsync();
+        Pick(page, "Mine");
 
         await page.ActivateAsync(isReturn: true);
         Assert.Equal(1, _harness.Count(PersonalPath));
+        Assert.Equal("Mine", page.SelectedFilter?.Label);
 
         await page.ActivateAsync(isReturn: false);
         Assert.Equal(2, _harness.Count(PersonalPath));
+        Assert.Equal("All", page.SelectedFilter?.Label);
+    }
+
+    [Fact]
+    public async Task TryingAgain_KeepsThePillPicked()
+    {
+        _harness.Answer(ServerPath, ScriptedSilo.NetworkError(), ScriptedSilo.Json(System.Net.HttpStatusCode.OK, CollectionPayloads.Server));
+        var page = await LoadedAsync();
+        Pick(page, "Mine");
+
+        await page.LoadCommand.ExecuteAsync(null);
+
+        Assert.Equal("Mine", page.SelectedFilter?.Label);
+        Assert.Equal(["Rainy days", "Top Picks"], Titles(page.Wall));
     }
 
     private static async Task WaitUntilAsync(Func<bool> condition)
@@ -373,11 +480,11 @@ public sealed class CollectionsViewModelTests
     {
         var page = await LoadedAsync();
 
-        var manual = page.EntriesFor(page.Own[0]);
+        var manual = page.EntriesFor(page.Wall[0]);
         Assert.Equal(["Edit collection", "Show to other profiles", "Delete…"], manual.Select(e => e.Label));
         Assert.Equal([null, true, null], manual.Select(e => e.IsChecked));
-        Assert.Equal(["Show to other profiles", "Delete…"], page.EntriesFor(page.Own[1]).Select(e => e.Label));
-        Assert.Empty(page.EntriesFor(page.Shared[0].Cards[0]));
+        Assert.Equal(["Show to other profiles", "Delete…"], page.EntriesFor(page.Wall[1]).Select(e => e.Label));
+        Assert.Empty(page.EntriesFor(page.Wall[2]));
     }
 
     [Fact]
@@ -388,8 +495,8 @@ public sealed class CollectionsViewModelTests
             """);
         var page = await LoadedAsync();
 
-        Assert.Equal("Edit collection", page.EntriesFor(page.Own[0])[0].Label);
-        page.EditCollectionCommand.Execute(page.Own[0]);
+        Assert.Equal("Edit collection", page.EntriesFor(page.Wall[0])[0].Label);
+        page.EditCollectionCommand.Execute(page.Wall[0]);
 
         Assert.Equal((AppRoute.CollectionEditor, (object?)new CollectionEditorRouteParameter("u9")), _harness.Navigation.Navigations[^1]);
     }
@@ -399,7 +506,7 @@ public sealed class CollectionsViewModelTests
     {
         var page = await LoadedAsync();
 
-        page.EditCollectionCommand.Execute(page.Own[0]);
+        page.EditCollectionCommand.Execute(page.Wall[0]);
 
         Assert.Equal((AppRoute.CollectionEditor, (object?)new CollectionEditorRouteParameter("u1")), _harness.Navigation.Navigations[^1]);
     }
@@ -411,15 +518,15 @@ public sealed class CollectionsViewModelTests
         _harness.Silo.On(HttpMethod.Patch, "api/v2/collections/u1", Versioned(RainyDays.Replace("\"is_shared\": true", "\"is_shared\": false", StringComparison.Ordinal), "\"r2\""));
         var page = await LoadedAsync();
 
-        await page.ToggleSharingCommand.ExecuteAsync(page.Own[0]);
+        await page.ToggleSharingCommand.ExecuteAsync(page.Wall[0]);
 
         Assert.Equal(("Stop sharing Rainy days?", "Mara loses it, including rows they made from it.", "Stop sharing"), Assert.Single(_confirmation.Asked));
         var sent = Assert.Single(_harness.Silo.SentTo(HttpMethod.Patch, "api/v2/collections/u1"));
         Assert.Equal("\"r1\"", sent.IfMatch);
         Assert.False(JsonDocument.Parse(sent.Body!).RootElement.GetProperty("is_shared").GetBoolean());
         Assert.Equal("Only you see it now", page.Notice);
-        Assert.Null(page.Own[0].StatusBadge);
-        Assert.Equal([null, false, null], page.EntriesFor(page.Own[0]).Select(e => e.IsChecked));
+        Assert.Null(page.Wall[0].SharedTag);
+        Assert.Equal([null, false, null], page.EntriesFor(page.Wall[0]).Select(e => e.IsChecked));
     }
 
     [Fact]
@@ -428,7 +535,7 @@ public sealed class CollectionsViewModelTests
         _confirmation.Answer = false;
         var page = await LoadedAsync();
 
-        await page.ToggleSharingCommand.ExecuteAsync(page.Own[0]);
+        await page.ToggleSharingCommand.ExecuteAsync(page.Wall[0]);
 
         Assert.Empty(_harness.Silo.SentTo(HttpMethod.Patch, "api/v2/collections/u1"));
         Assert.False(page.HasNotice);
@@ -441,12 +548,14 @@ public sealed class CollectionsViewModelTests
         _harness.Silo.On(HttpMethod.Delete, "api/v2/collections/u1", ScriptedSilo.NoContent());
         var page = await LoadedAsync();
 
-        await page.DeleteCollectionCommand.ExecuteAsync(page.Own[0]);
+        await page.DeleteCollectionCommand.ExecuteAsync(page.Wall[0]);
 
         Assert.Equal("Delete \"Rainy days\"?", _confirmation.Asked[0].Title);
         Assert.Equal("It's removed for you and every profile you share it with. This can't be undone.", _confirmation.Asked[0].Message);
         Assert.Equal("\"r1\"", Assert.Single(_harness.Silo.SentTo(HttpMethod.Delete, "api/v2/collections/u1")).IfMatch);
-        Assert.Equal(["Top Picks"], Titles(page.Own));
+        Assert.Equal("Top Picks", page.Wall[0].Title);
+        Assert.Equal(6, page.Wall.Count);
+        Assert.Equal("Mine 1", page.Filters[1].Name);
         Assert.Equal("Collection deleted", page.Notice);
     }
 }

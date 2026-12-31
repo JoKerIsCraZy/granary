@@ -86,12 +86,17 @@ public static class DetailFacts
     /// season's panel plays its first episode with a file, "Play First Episode" (web: SeasonDetails.tsx); an
     /// episode's button is "Play Episode".
     /// </summary>
-    public static DetailPlayAction PlayAction(CatalogItemDetail item, WatchRollup? watch, string? firstEpisodeId = null, string? targetCode = null)
+    public static DetailPlayAction PlayAction(CatalogItemDetail item, WatchRollup? watch, string? firstEpisodeId = null, string? targetCode = null,
+        string? resolvedContentId = null)
     {
         ArgumentNullException.ThrowIfNull(item);
         if (item.Type == CatalogItemTypes.Season)
         {
             return new DetailPlayAction(AppText.Get("web.detail.actions.playFirstEpisode"), Blank(firstEpisodeId));
+        }
+        if (item.Type is CatalogItemTypes.Ebook or CatalogItemTypes.Manga)
+        {
+            return new DetailPlayAction(AppText.Get("web.detail.books.read"), Blank(item.ContentId) ?? Blank(resolvedContentId));
         }
         if (item.Type == CatalogItemTypes.Series)
         {

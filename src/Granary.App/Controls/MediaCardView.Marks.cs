@@ -61,8 +61,8 @@ public sealed partial class MediaCardView
             {
                 FindName(nameof(ThisFilm));
                 ThisFilmLabel.Text = ThisFilmText;
-                // The bottom badges' height is known only once they are laid out.
-                BottomBadges.SizeChanged += (_, _) => PlaceThisFilm();
+                // The bottom badges' height is known only once they are laid out, too late to move the pill in the same pass.
+                LowerBadges.FootHeightChanged += (_, _) => DispatcherQueue.TryEnqueue(PlaceThisFilm);
             }
             Art.BorderBrush = mark == CurrentMark.ThisFilm ? Brush("SiloThisFilmRingBrush") : _artBorder;
             ThisFilm?.Visibility = Visible(mark == CurrentMark.ThisFilm);
@@ -79,11 +79,9 @@ public sealed partial class MediaCardView
         {
             return;
         }
-        bool hasBottomBadges = _cornerViews[2].Count + _cornerViews[3].Count > 0;
         // The badges' top above the art's inner foot, less the ring's pixel the pill sits inside of.
-        double overBadges = BottomBadges.Margin.Bottom + BottomBadges.ActualHeight * BottomScale.ScaleY + ThisFilmGap
-            - ThisFilm!.BorderThickness.Bottom;
-        double bottom = hasBottomBadges ? Math.Max(ThisFilmFoot, overBadges) : ThisFilmFoot;
+        double overBadges = LowerBadges.FootHeight + ThisFilmGap - ThisFilm!.BorderThickness.Bottom;
+        double bottom = LowerBadges.FootHeight > 0 ? Math.Max(ThisFilmFoot, overBadges) : ThisFilmFoot;
         if (ThisFilmPill.Margin.Bottom != bottom)
         {
             ThisFilmPill.Margin = new Thickness(0, 0, 0, bottom);

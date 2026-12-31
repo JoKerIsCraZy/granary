@@ -168,7 +168,7 @@ internal sealed class ProfileUpdateConverter : JsonConverter<ProfileUpdate>
     }
 }
 
-/// <summary>The wire format of <see cref="SiloJsonContext"/> for the household's writes (<see cref="ProfilesApi"/>).</summary>
+/// <summary>The wire format of <see cref="SiloJsonContext"/> for the household's writes and its picker of pictures (<see cref="ProfilesApi"/>).</summary>
 [JsonSourceGenerationOptions(
     PropertyNamingPolicy = JsonKnownNamingPolicy.SnakeCaseLower,
     DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull,
@@ -176,4 +176,5 @@ internal sealed class ProfileUpdateConverter : JsonConverter<ProfileUpdate>
 [JsonSerializable(typeof(ProfileCreate))]
 [JsonSerializable(typeof(ProfileUpdate))]
 [JsonSerializable(typeof(Profile))]
+[JsonSerializable(typeof(AvatarCatalog))]
 internal sealed partial class ProfilesJsonContext : JsonSerializerContext;

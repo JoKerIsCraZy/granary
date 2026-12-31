@@ -104,6 +104,7 @@ public sealed class MediaCardFactoryTests
 
         Assert.Equal("2021 SERIES", card.Subtitle);
         Assert.Equal("Returning Series", card.Overlay?.ShowStatus);
+        Assert.Null(card.Overlay?.AvailabilityTotal);
         Assert.Null(card.StatusBadge);
         Assert.Null(card.ImageUrl);
     }
@@ -210,6 +211,20 @@ public sealed class MediaCardFactoryTests
         Assert.Null(card.CaptionBadge);
         Assert.Null(card.CaptionBadgeName);
         Assert.Equal("NEW", card.StatusBadge);
+    }
+
+    [Fact]
+    public void SeriesAndSeasonCards_CarryWhatTheLibraryHasOfThem()
+    {
+        var series = new CatalogItem { ContentId = "s-1", Type = CatalogItemTypes.Series, Title = "Lupin", Availability = new(2, 3) };
+        var season = new CatalogItemDetail { ContentId = "s-1-1", Type = CatalogItemTypes.Season, SeasonNumber = 1, Availability = new(5, 10) };
+
+        var onSeries = MediaCardFactory.Poster(series, Server).Overlay;
+        var onSeason = MediaCardFactory.SeasonPoster(season, null, Server).Overlay;
+
+        Assert.Equal((2, 3), (onSeries?.AvailabilityHave, onSeries?.AvailabilityTotal));
+        Assert.Equal((5, 10), (onSeason?.AvailabilityHave, onSeason?.AvailabilityTotal));
+        Assert.Null(MediaCardFactory.SeasonPoster(season with { Availability = null }, null, Server).Overlay);
     }
 
     [Fact]

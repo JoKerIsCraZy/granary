@@ -84,6 +84,7 @@
     needs no list of its own to keep in step with them.
   -->
   <ItemGroup>
+    <EmbeddedResource Include="Views\Reader\Surface.js" LogicalName="Granary.App.Reader.Surface.js" />
     <EmbeddedResource Include="Views\SettingsPage.xaml;Views\Settings\*SettingsView.xaml" LogicalName="Granary.App.SettingsMarkup.%(Filename)%(Extension)" />
   </ItemGroup>
 

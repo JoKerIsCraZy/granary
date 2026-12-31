@@ -336,6 +336,13 @@
                                     <FontIcon Glyph="&#xE748;" />
                                 </MenuFlyoutItem.Icon>
                             </MenuFlyoutItem>
+                            <!-- Granary's own, with more than one server saved: straight to Settings → Servers. The web's menu has none. -->
+                            <MenuFlyoutItem Text="{x:Bind t:AppText.Get('common.changeServer')}" Command="{x:Bind Sidebar.OpenServersCommand}"
+                                            Visibility="{x:Bind Sidebar.HasOtherServers, Mode=OneWay}">
+                                <MenuFlyoutItem.Icon>
+                                    <FontIcon Glyph="&#xE968;" />
+                                </MenuFlyoutItem.Icon>
+                            </MenuFlyoutItem>
                             <MenuFlyoutSeparator />
                             <MenuFlyoutItem Text="{x:Bind t:AppText.Get('web.shell.sidebar.logout')}" Command="{x:Bind Sidebar.SignOutCommand}">
                                 <MenuFlyoutItem.Icon>
