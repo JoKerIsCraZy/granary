@@ -179,4 +179,46 @@ public sealed class AdminDiagnosticsTests
             File.Delete(target);
         }
     }
+
+    [Fact]
+    public async Task AFailedSwitchWriteReloadsTheActualVersionBeforeAnotherTry()
+    {
+        _silo.Map(Uploads, _ => BrowseFakeSilo.Problem(503, "unavailable"));
+        var vm = await OpenAsync();
+        await vm.SetUploadsAsync(true);
+        Assert.True(vm.IsError);
+        Assert.False(vm.UploadsEnabled);
+        Assert.True(vm.CanToggle);
+        Assert.Equal(2, _silo.To(Settings + "/effective").Count);
+        Assert.Single(_silo.To(Uploads));
+    }
+
+    [Fact]
+    public async Task AValidBundleAfterAFailedOneClearsThePreviousError()
+    {
+        byte[] bytes = [0x1f, 0x8b, 0x08, 0x00];
+        _silo.Map(Single + "/download", _ => BrowseFakeSilo.Problem(503, "busy"));
+        var vm = await OpenAsync();
+        await vm.OpenAsync(vm.Rows[0]);
+        string file = Path.GetTempFileName();
+        try
+        {
+            await vm.SaveBundleAsync(vm.Selected!, file);
+            Assert.True(vm.IsError);
+            _silo.Map(Single + "/download", _ =>
+            {
+                var response = new HttpResponseMessage { Content = new ByteArrayContent(bytes) };
+                response.Content.Headers.ContentType = new MediaTypeHeaderValue("application/gzip");
+                return response;
+            });
+            await vm.SaveBundleAsync(vm.Selected!, file);
+            Assert.False(vm.IsError);
+            Assert.False(vm.HasMessage);
+            Assert.Equal(bytes, await File.ReadAllBytesAsync(file, TestContext.Current.CancellationToken));
+        }
+        finally
+        {
+            File.Delete(file);
+        }
+    }
 }

@@ -64,6 +64,7 @@ public sealed partial class AdminDiagnosticsView
         Grid.SetRow(scroller, 1);
         layout.Children.Add(scroller);
 
+        var links = new List<HyperlinkButton>();
         var actions = new WrapPanel();
         var download = new Button { Style = (Style)Resources["AdminOutlineButtonStyle"], IsEnabled = row.Ready, Content = Text("download") };
         var delete = new Button { Style = (Style)Resources["AdminDestructiveButtonStyle"], Content = Text("delete") };
@@ -111,6 +112,7 @@ public sealed partial class AdminDiagnosticsView
                     SessionRequested?.Invoke(this, session);
                 }
             };
+            links.Add(link);
             body.Children.Add(link);
         }
         body.Children.Add(Line(Text("manifestJson"), 15));
@@ -157,6 +159,12 @@ public sealed partial class AdminDiagnosticsView
 
         async Task CommandAsync(Func<Task> command)
         {
+            error.Visibility = Visibility.Collapsed;
+            error.Text = "";
+            foreach (var link in links)
+            {
+                link.IsEnabled = false;
+            }
             sheet.IsLightDismissEnabled = false;
             close.IsEnabled = false;
             body.IsHitTestVisible = false;
@@ -172,6 +180,10 @@ public sealed partial class AdminDiagnosticsView
             }
             finally
             {
+                foreach (var link in links)
+                {
+                    link.IsEnabled = true;
+                }
                 body.IsHitTestVisible = true;
                 sheet.IsLightDismissEnabled = true;
                 close.IsEnabled = delete.IsEnabled = true;
@@ -195,12 +207,13 @@ public sealed partial class AdminDiagnosticsView
 
     private static Brush BrushFor(string key) => (Brush)Application.Current.Resources[key];
 
-    private static string Text(string field) => AppText.Get("web.admin.diagnostics.detail." + field);
+    private static string Text(string field) => AppText.Get($"web.admin.diagnostics.detail.{field}");
 
     private static TextBlock Line(string text, int size = 14, bool muted = false, bool mono = false) => new()
     {
         Text = text,
         FontSize = size,
+        FontWeight = mono ? Microsoft.UI.Text.FontWeights.Normal : Microsoft.UI.Text.FontWeights.Medium,
         FontFamily = mono ? new FontFamily("Consolas") : (FontFamily)Application.Current.Resources["SiloFontMedium"],
         Foreground = BrushFor(muted ? "SiloMutedBrush" : "SiloForegroundBrush"),
         TextWrapping = TextWrapping.Wrap,

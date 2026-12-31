@@ -136,9 +136,10 @@ public sealed partial class AdminDiagnosticsViewModel(ISessionManager session, I
                         "web.admin.diagnostics.hooks.diagnostics.uploadsDisabled"));
                 }
             }
-            catch (SiloApiException ex) when (ex.Status == 412 && Live(token))
+            catch (Exception ex) when (LibraryErrors.IsExpected(ex) && ex is not SiloApiException { Status: 401 or 403 } && Live(token))
             {
-                Notify(AppText.Get("web.admin.settings.hooks.settings.conflict.title"), error: true);
+                Notify(ex is SiloApiException { Status: 412 }
+                    ? AppText.Get("web.admin.settings.hooks.settings.conflict.title") : LibraryErrors.Describe(ex), error: true);
             }
             if (Live(token))
             {

@@ -24,7 +24,7 @@ public sealed record DiagnosticRow(DiagnosticReport Report)
     public bool HasSummary => Summary != AdminText.None;
     public bool Ready => Report.State == "ready";
     public string State => Report.State is "ready" or "receiving" or "failed"
-        ? AppText.Get("web.admin.diagnostics.state." + Report.State) : Report.State ?? AdminText.None;
+        ? AppText.Get($"web.admin.diagnostics.state.{Report.State}") : Report.State ?? AdminText.None;
     public string Kind => TypeName(Report.ReportType, filter: false);
     public string Bundle => Size(Report.BlobBytes);
     public string Original => Size(Report.UncompressedBytes);

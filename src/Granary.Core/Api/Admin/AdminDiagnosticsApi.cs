@@ -87,8 +87,11 @@ public sealed class AdminDiagnosticsApi(SiloHttp http)
         {
             throw new IOException();
         }
-        await response.Content.LoadIntoBufferAsync(MaximumBytes, token).ConfigureAwait(false);
-        var bytes = await response.Content.ReadAsByteArrayAsync(token).ConfigureAwait(false);
+        // ResponseHeadersRead stops HttpClient's deadline at the headers. Bound the transfer itself too.
+        using var transfer = CancellationTokenSource.CreateLinkedTokenSource(token);
+        transfer.CancelAfter(TimeSpan.FromMinutes(2));
+        await response.Content.LoadIntoBufferAsync(MaximumBytes, transfer.Token).ConfigureAwait(false);
+        var bytes = await response.Content.ReadAsByteArrayAsync(transfer.Token).ConfigureAwait(false);
         if (bytes is not [0x1f, 0x8b, 0x08, ..] || (report.BlobBytes is { } expected && bytes.Length != expected)
             || (!string.IsNullOrEmpty(report.BlobSha256) &&
                 !Convert.ToHexString(SHA256.HashData(bytes)).Equals(report.BlobSha256, StringComparison.OrdinalIgnoreCase)))

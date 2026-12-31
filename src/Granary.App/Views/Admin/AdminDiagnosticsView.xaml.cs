@@ -27,8 +27,11 @@ public sealed partial class AdminDiagnosticsView : UserControl
     {
         ViewModel = App.Services.GetRequiredService<AdminDiagnosticsViewModel>();
         InitializeComponent();
-        Platform.ItemsSource = DiagnosticRow.Platforms.Select(DiagnosticRow.PlatformName).ToArray();
-        Kind.ItemsSource = DiagnosticRow.Types.Select(type => DiagnosticRow.TypeName(type, filter: true)).ToArray();
+        FromTime.Header = AppText.Get("web.admin.diagnostics.filters.from");
+        ToTime.Header = AppText.Get("web.admin.diagnostics.filters.to");
+        Uploads.Header = AppText.Get("web.admin.diagnostics.page.clientUploads");
+        PlatformPicker.ItemsSource = DiagnosticRow.Platforms.Select(DiagnosticRow.PlatformName).ToArray();
+        TypePicker.ItemsSource = DiagnosticRow.Types.Select(type => DiagnosticRow.TypeName(type, filter: true)).ToArray();
         From.DateChanged += OnDate;
         To.DateChanged += OnDate;
         ClearInputs();
@@ -56,12 +59,9 @@ public sealed partial class AdminDiagnosticsView : UserControl
     public static string Upper(string key) => AppText.Upper(AppText.Get(key));
     public static InfoBarSeverity Severity(bool error) => error ? InfoBarSeverity.Error : InfoBarSeverity.Success;
 
-    public static Brush StateFill(string state) => (Brush)Application.Current.Resources[state switch
-    {
-        "ready" => "SiloPrimaryTint15Brush",
-        "failed" => "SiloDestructiveBrush",
-        _ => "SiloSurfaceRaisedBrush",
-    }];
+    public static Visibility ShowBusy(bool busy) => busy ? Visibility.Visible : Visibility.Collapsed;
+
+    public static Brush StateFill(bool ready) => BrushFor(ready ? "SiloPrimaryTint15Brush" : "SiloSurfaceRaisedBrush");
 
     private void OnChanged(object? sender, PropertyChangedEventArgs e)
     {
@@ -112,8 +112,8 @@ public sealed partial class AdminDiagnosticsView : UserControl
 
     private void ClearInputs()
     {
-        UserId.Text = ShortId.Text = "";
-        Platform.SelectedIndex = Kind.SelectedIndex = 0;
+        UserBox.Text = IdBox.Text = "";
+        PlatformPicker.SelectedIndex = TypePicker.SelectedIndex = 0;
         From.Date = To.Date = null;
         FromTime.Time = TimeSpan.Zero;
         ToTime.Time = new TimeSpan(23, 59, 0);
@@ -129,9 +129,9 @@ public sealed partial class AdminDiagnosticsView : UserControl
     private static DateTimeOffset? Instant(CalendarDatePicker date, TimePicker time) =>
         date.Date is { } day ? new DateTimeOffset(DateTime.SpecifyKind(day.Date + time.Time, DateTimeKind.Local)) : null;
 
-    private Task FilterAsync() => RunAsync(() => ViewModel.ApplyAsync(new(UserId.Text,
-        DiagnosticRow.Platforms[Math.Max(0, Platform.SelectedIndex)], DiagnosticRow.Types[Math.Max(0, Kind.SelectedIndex)],
-        Instant(From, FromTime), Instant(To, ToTime), ShortId.Text)));
+    private Task FilterAsync() => RunAsync(() => ViewModel.ApplyAsync(new(UserBox.Text,
+        DiagnosticRow.Platforms[Math.Max(0, PlatformPicker.SelectedIndex)], DiagnosticRow.Types[Math.Max(0, TypePicker.SelectedIndex)],
+        Instant(From, FromTime), Instant(To, ToTime), IdBox.Text)));
 
     private async void OnApply(object sender, RoutedEventArgs e) => await FilterAsync();
 
