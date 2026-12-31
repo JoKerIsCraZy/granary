@@ -7,7 +7,8 @@ namespace Granary.App.Controls;
 /// <summary>
 /// One edge of a card's badges, as the web's <c>flex justify-between</c> row: its first child in the left corner, its
 /// second in the right, each as wide as it needs. Only when the two don't fit beside each other do both give up width,
-/// in proportion to their own, and their labels end in an ellipsis.
+/// in proportion to their own, and their labels end in an ellipsis. The left one also ends before what the owner draws in
+/// the right corner itself (<see cref="RightReserve"/>).
 /// </summary>
 public sealed class BadgeEdge : Panel
 {
@@ -24,12 +25,26 @@ public sealed class BadgeEdge : Panel
         set => SetValue(GapProperty, value);
     }
 
+    /// <summary>The width at the right end the left corner leaves free, its gap included: a card's watch status.</summary>
+    public double RightReserve
+    {
+        get;
+        set
+        {
+            if (field != value)
+            {
+                field = value;
+                InvalidateMeasure();
+            }
+        }
+    }
+
     protected override Size MeasureOverride(Size availableSize)
     {
         var (left, right) = Corners();
         double width = availableSize.Width;
         var unbounded = new Size(width, double.PositiveInfinity);
-        left?.Measure(unbounded);
+        left?.Measure(new Size(Math.Max(0, width - RightReserve), double.PositiveInfinity));
         right?.Measure(unbounded);
         _leftWidth = left?.DesiredSize.Width ?? 0;
         _rightWidth = right?.DesiredSize.Width ?? 0;
