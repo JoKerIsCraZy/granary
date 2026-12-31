@@ -158,13 +158,14 @@ public sealed partial class UnstartedCountSetting : ObservableObject
 
     private async Task LoadAsync(Uri server, (string? ServerId, string? ProfileId) owner, int load, Task saves)
     {
+        // Counted before the wait: a change made during it has its own save, which this read does not wait for.
+        int edits = _edits;
         await saves.ConfigureAwait(ConfigureAwaitOptions.SuppressThrowing | ConfigureAwaitOptions.ContinueOnCapturedContext);
         if (load != _loads)
         {
             // A later read is on its way.
             return;
         }
-        int edits = _edits;
         JsonElement? value = null;
         bool failed = false;
         try

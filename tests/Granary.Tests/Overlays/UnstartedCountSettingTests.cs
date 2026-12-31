@@ -136,6 +136,31 @@ public sealed class UnstartedCountSettingTests
         Assert.Equal("Couldn't load this setting. Refresh the page to try again.", page.UnstartedCountsDescription);
     }
 
+    // The page reads again while a change is on its way, and the viewer changes their mind: the read answers with what the
+    // first change left, which is not what they chose last.
+    [Fact]
+    public async Task AChangeWhileAReadWaits_IsNotPutBackByIt()
+    {
+        var setting = Create();
+        await setting.StartAsync();
+        var first = new TaskCompletionSource<HttpResponseMessage>();
+        var second = new TaskCompletionSource<HttpResponseMessage>();
+        _harness.Silo.On(HttpMethod.Put, ValuePath, () => first.Task, () => second.Task);
+        _ = setting.SetAsync(true);
+        var read = setting.RefreshAsync();
+        _harness.Answer(EffectivePath, Answer("true"));
+
+        var last = setting.SetAsync(false);
+        first.SetResult(await ScriptedSilo.NoContent()());
+        await read;
+
+        Assert.False(setting.IsOn);
+        second.SetResult(await ScriptedSilo.NoContent()());
+        await last;
+        Assert.False(setting.IsOn);
+        Assert.Equal(["{\"value\":true}", "{\"value\":false}"], Saved);
+    }
+
     [Fact]
     public async Task AnotherProfile_ReadsItsOwnChoice()
     {
