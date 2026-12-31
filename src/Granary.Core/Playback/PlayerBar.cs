@@ -56,7 +56,7 @@ public sealed record PlayerButtonInfo(PlayerButton Button, string Id, string Lab
 /// </summary>
 public sealed class PlayerBar : IEquatable<PlayerBar>
 {
-    /// <summary>Every button, in the bar's own order.</summary>
+    /// <summary>Every button, in the bar's own order: the web's, those of its More menu as that menu has them.</summary>
     public static IReadOnlyList<PlayerButtonInfo> Buttons { get; } =
     [
         new(PlayerButton.Volume, "volume", "Volume", "Mute and the volume slider."),
@@ -65,10 +65,10 @@ public sealed class PlayerBar : IEquatable<PlayerBar>
         new(PlayerButton.Subtitles, "subtitles", "Subtitles", "Shows for titles from your Silo server."),
         new(PlayerButton.Chapters, "chapters", "Chapters", "Shows when a title has chapters."),
         new(PlayerButton.Settings, "settings", "Playback settings", "Speed, audio delay, version and quality."),
-        new(PlayerButton.EditMarkers, "edit_markers", "Edit markers", "Shows when your account may edit markers."),
-        new(PlayerButton.PlaybackInfo, "playback_info", "Playback info", null),
-        new(PlayerButton.MiniView, "mini_view", "Mini view", null),
         new(PlayerButton.Fill, "fill", "Fill screen", null),
+        new(PlayerButton.PlaybackInfo, "playback_info", "Playback info", null),
+        new(PlayerButton.EditMarkers, "edit_markers", "Edit markers", "Shows when your account may edit markers."),
+        new(PlayerButton.MiniView, "mini_view", "Mini view", null),
         new(PlayerButton.FullScreen, "full_screen", "Full screen", "F11 still switches full screen."),
     ];
 
@@ -156,6 +156,50 @@ public sealed class PlayerBar : IEquatable<PlayerBar>
         : hasSubtitleMenu && Subtitles ? PlayerButton.Subtitles
         : Settings ? PlayerButton.Settings
         : null;
+
+    /// <summary>
+    /// Whether <paramref name="button"/> is an entry of the More menu, as on the web: the less frequent ones always, and
+    /// in the compact layout also what then has no room beside the transport.
+    /// </summary>
+    public static bool IsInMore(PlayerButton button, bool isCompact) => button switch
+    {
+        PlayerButton.Fill or PlayerButton.PlaybackInfo or PlayerButton.EditMarkers or PlayerButton.MiniView => true,
+        PlayerButton.Volume or PlayerButton.SleepTimer or PlayerButton.Audio or PlayerButton.Chapters => isCompact,
+        _ => false,
+    };
+
+    /// <summary>
+    /// The buttons that stand in the bar, in the profile's order, with null where More stands: at the first of the entries
+    /// More always holds.
+    /// </summary>
+    public IReadOnlyList<PlayerButton?> Rail(bool isCompact)
+    {
+        var rail = new List<PlayerButton?>(Order.Count);
+        foreach (var button in Order)
+        {
+            if (!IsInMore(button, isCompact))
+            {
+                rail.Add(button);
+            }
+            else if (IsInMore(button, isCompact: false) && !rail.Contains(null))
+            {
+                rail.Add(null);
+            }
+        }
+        return rail;
+    }
+
+    /// <summary>More's entries in the profile's order, those that only the compact layout puts there first, as on the web.</summary>
+    public IReadOnlyList<PlayerButton> More(bool isCompact) =>
+        [.. Order.Where(button => IsInMore(button, isCompact)).OrderBy(button => IsInMore(button, isCompact: false))];
+
+    /// <summary>
+    /// Whether More has any of these entries to show; a title without chapters, or an account that may not edit markers,
+    /// leaves theirs out. <paramref name="hasSleepTimer"/> counts what the player offers besides the button showing.
+    /// </summary>
+    public bool HasMore(bool isCompact, bool canEditMarkers, bool hasSleepTimer, bool hasAudioTracks, bool hasChapters) =>
+        Fill || PlaybackInfo || MiniView || (EditMarkers && canEditMarkers)
+        || (isCompact && (Volume || (SleepTimer && hasSleepTimer) || (Audio && hasAudioTracks) || (Chapters && hasChapters)));
 
     public bool Shows(PlayerButton button) => Array.IndexOf(_hidden, button) < 0;
 

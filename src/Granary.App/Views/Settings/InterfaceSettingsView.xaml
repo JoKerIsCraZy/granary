@@ -317,14 +317,24 @@
                     <controls:BadgePreviewPanel x:Name="PreviewPanel" Preview="{x:Bind Preview}" Margin="0,24,0,0" />
                 </StackPanel>
 
-                <StackPanel Grid.Column="1" Spacing="24" IsHitTestVisible="{x:Bind ViewModel.CanEdit, Mode=OneWay}"
-                            Opacity="{x:Bind controls:SettingsText.Dim(ViewModel.CanEdit), Mode=OneWay}">
-                    <controls:SettingsRow Style="{StaticResource SiloSettingsFirstRowStyle}" Label="{x:Bind t:AppText.Get('web.settings.cardOverlay.showBadges')}">
-                        <ToggleSwitch Style="{StaticResource SiloSettingsSwitchStyle}" IsOn="{x:Bind ViewModel.IsEnabled, Mode=TwoWay}"
-                                      IsEnabled="{x:Bind ViewModel.CanEdit, Mode=OneWay}" AutomationProperties.Name="{x:Bind t:AppText.Get('web.settings.cardOverlay.showBadges')}" />
-                    </controls:SettingsRow>
+                <StackPanel Grid.Column="1" Spacing="24">
+                    <StackPanel>
+                        <controls:SettingsRow Style="{StaticResource SiloSettingsFirstRowStyle}" Label="{x:Bind t:AppText.Get('web.settings.cardOverlay.showBadges')}"
+                                              Opacity="{x:Bind controls:SettingsText.Dim(ViewModel.CanEdit), Mode=OneWay}">
+                            <ToggleSwitch Style="{StaticResource SiloSettingsSwitchStyle}" IsOn="{x:Bind ViewModel.IsEnabled, Mode=TwoWay}"
+                                          IsEnabled="{x:Bind ViewModel.CanEdit, Mode=OneWay}" AutomationProperties.Name="{x:Bind t:AppText.Get('web.settings.cardOverlay.showBadges')}" />
+                        </controls:SettingsRow>
+                        <!-- A setting of its own, read on its own: it can be changed while the badges cannot. -->
+                        <controls:SettingsRow Label="{x:Bind t:AppText.Get('settingsManifest.ui.card_unstarted_episode_counts.label')}"
+                                              Description="{x:Bind ViewModel.UnstartedCountsDescription, Mode=OneWay}"
+                                              Visibility="{x:Bind ViewModel.ShowsUnstartedCounts, Mode=OneWay}">
+                            <ToggleSwitch Style="{StaticResource SiloSettingsSwitchStyle}" IsOn="{x:Bind ViewModel.CountsUnstarted, Mode=TwoWay}"
+                                          Visibility="{x:Bind ViewModel.HasUnstartedCountsSwitch, Mode=OneWay}" />
+                        </controls:SettingsRow>
+                    </StackPanel>
 
-                    <StackPanel Spacing="24" Visibility="{x:Bind ViewModel.IsEnabled, Mode=OneWay}">
+                    <StackPanel Spacing="24" Visibility="{x:Bind ViewModel.IsEnabled, Mode=OneWay}" IsHitTestVisible="{x:Bind ViewModel.CanEdit, Mode=OneWay}"
+                                Opacity="{x:Bind controls:SettingsText.Dim(ViewModel.CanEdit), Mode=OneWay}">
                         <StackPanel Spacing="12">
                             <TextBlock Text="{x:Bind t:AppText.Get('web.settings.cardOverlay.style')}" controls:SearchKeywords.Terms="badge size, badge shape, badge colour, badge border, badge shadow, capitals" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" FontSize="13"
                                        Foreground="{StaticResource SiloMutedBrush}" AutomationProperties.HeadingLevel="Level3" />

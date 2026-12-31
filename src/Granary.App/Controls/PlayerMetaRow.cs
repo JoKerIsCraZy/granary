@@ -5,10 +5,11 @@ using Windows.Foundation;
 namespace Granary.App.Controls;
 
 /// <summary>
-/// The player's line under the title: the episode, the chapter, then the times and the end clock. The times and the end
-/// clock always show whole; a narrow line cuts the chapter first and the episode after it (<see cref="MetaLineFit"/>).
-/// The first child is the episode, the second the chapter, each with its dot; the others are the times, then the end clock
-/// with its dot as one part. None reaches past the line: the end clock goes first, then the times are cut.
+/// The player's line under the title: the episode, the chapter, then the times and the end clock; in the compact layout,
+/// where the times stand beside the seek bar, only the end clock. The times and the end clock always show whole; a narrow
+/// line cuts the chapter first and the episode after it (<see cref="MetaLineFit"/>). The first child is the episode, the
+/// second the chapter, each with its dot; the others are the times, then the end clock with its dot as one part. None
+/// reaches past the line: the end clock goes first, then the times are cut.
 /// </summary>
 internal sealed partial class PlayerMetaRow : Panel
 {

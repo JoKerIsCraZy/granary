@@ -49,7 +49,7 @@ public sealed class BadgeLookTests : IDisposable
         _overlays = new CardOverlaySettings(_harness.Session, new SettingsApi(_harness.Silo.Http), new CatalogApi(_harness.Silo.Http),
             new ImmediateDispatcher(), _harness.Logs.For<CardOverlaySettings>());
         await _overlays.StartAsync();
-        return _page = new BadgeSettingsViewModel(_overlays, _time);
+        return _page = new BadgeSettingsViewModel(_overlays, time: _time);
     }
 
     private IReadOnlyList<SentRequest> Saves => _harness.Silo.SentTo(HttpMethod.Put, PrefsPath);
