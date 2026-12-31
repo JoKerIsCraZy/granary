@@ -42,6 +42,8 @@ public sealed partial class CardOverlaySettings : ObservableObject
     private (string? ServerId, string? ProfileId)? _readFor;
     // The server stores badge choices, as that read found.
     private bool _storesBadges;
+    // Reset dropped those values, and they were not read since: a failed read shows the server's defaults, not what is gone.
+    private bool _wasReset;
     private string? _serverFor;
     private int _loads;
     // Counts the viewer's changes, to the administrators' badges apart: a read that began before one does not put the old
@@ -168,6 +170,7 @@ public sealed partial class CardOverlaySettings : ObservableObject
             return Task.CompletedTask;
         }
         _edits++;
+        _wasReset = false;
         Prefs = next;
         _hasBuiltInChoice = true;
         HasOverride = true;
@@ -199,6 +202,7 @@ public sealed partial class CardOverlaySettings : ObservableObject
             return Task.CompletedTask;
         }
         _edits++;
+        _wasReset = false;
         IsEnabled = enabled;
         _hasBuiltInChoice = true;
         HasOverride = true;
@@ -218,6 +222,7 @@ public sealed partial class CardOverlaySettings : ObservableObject
         {
             return;
         }
+        var kept = new HashSet<string>(StringComparer.Ordinal);
         foreach (string key in _supportsCustom ? new[] { PrefsKey, EnabledKey, CustomKey } : [PrefsKey, EnabledKey])
         {
             try
@@ -236,7 +241,13 @@ public sealed partial class CardOverlaySettings : ObservableObject
             catch (Exception ex) when (ApiFailureText.IsRequestFailure(ex))
             {
                 _logger.LogWarning("Resetting the card badges failed: {Failure}", ApiFailureText.Describe(ex));
+                kept.Add(key);
             }
+        }
+        _wasReset = !kept.Contains(PrefsKey) && !kept.Contains(EnabledKey);
+        if (!kept.Contains(CustomKey))
+        {
+            _customReadFor = null;
         }
         _loadedFor = null;
         await LoadIfNewAsync();
@@ -399,7 +410,7 @@ public sealed partial class CardOverlaySettings : ObservableObject
         {
             // The next refresh, or the next profile, reads again; until then what shows stays.
             _loadedFor = null;
-            if (_readFor == key)
+            if (_readFor == key && !_wasReset)
             {
                 HasOverride = _hasBuiltInChoice || _hasCustomChoice;
                 Redraw();
@@ -422,6 +433,7 @@ public sealed partial class CardOverlaySettings : ObservableObject
             return;
         }
         _readFor = key;
+        _wasReset = false;
         CanEdit = _storesBadges = knowsKeys;
         if (edits != _edits)
         {

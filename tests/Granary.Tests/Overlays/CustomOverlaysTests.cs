@@ -319,6 +319,32 @@ public sealed class CustomOverlaysTests : IDisposable
         Assert.Equal(reads, _harness.Count(EffectivePath));
     }
 
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task AResetWhoseBadgesCannotBeReadAgain_ShowsTheServersBadges_UnlessItFailedToo(bool isRefused)
+    {
+        _harness.Answer(EffectivePath, $$"""
+            { "items": [
+                { "key": "ui.card_overlays", "source": "profile", "value": { "version": 2, "preset": "square", "order": [], "items": {} } },
+                { "key": "ui.custom_card_overlays", "source": "profile", "value": { "version": 1, "items": { "{{Top}}": { "enabled": false } } } }
+              ], "revision": 4 }
+            """);
+        var overlays = await StartAsync();
+        if (isRefused)
+        {
+            _harness.Silo.On(HttpMethod.Delete, PrefsPath, ScriptedSilo.Problem(503, "unavailable"));
+            _harness.Silo.On(HttpMethod.Delete, CustomPath, ScriptedSilo.Problem(503, "unavailable"));
+        }
+
+        _harness.Silo.On(HttpMethod.Get, EffectivePath, ScriptedSilo.Problem(503, "unavailable"));
+        await overlays.ResetAsync();
+
+        Assert.Equal(isRefused, overlays.HasOverride);
+        Assert.Equal(isRefused, overlays.Prefs.Preset == OverlayPresetId.Square);
+        Assert.Equal(isRefused, Badge(overlays, On(Top)) is null);
+    }
+
     [Fact]
     public async Task AChangeToABuiltInBadgeDuringARead_KeepsTheChangesReadToTheServersOnes()
     {
