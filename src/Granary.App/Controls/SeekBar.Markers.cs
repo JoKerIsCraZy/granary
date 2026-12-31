@@ -1,5 +1,6 @@
 using Granary.Core.Api.Playback;
 using Granary.Core.Playback;
+using Granary.Core.Texts;
 using Granary.Core.ViewModels.Player;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
@@ -8,12 +9,15 @@ using Windows.UI;
 
 namespace Granary.App.Controls;
 
-// The marked parts on the track, tinted as Silo's web player tints them (sky intro, violet recap, amber credits,
-// emerald preview), under the played part; the bubble names the part under the pointer.
+// The marked parts on the track, tinted as Silo's web player tints them (blue intro, orange recap, purple credits, cyan
+// preview), over the played part; the bubble names the part under the pointer.
 public sealed partial class SeekBar
 {
     public static readonly DependencyProperty MarkersProperty = DependencyProperty.Register(nameof(Markers),
         typeof(IReadOnlyList<PlaybackMarker>), typeof(SeekBar), new PropertyMetadata(null, (sender, _) => ((SeekBar)sender).OnMarkersChanged()));
+
+    private IReadOnlyList<SolidColorBrush> _regionBrushes = [];
+    private (IReadOnlyList<PlaybackMarker>? Markers, double Duration, double Width) _regionsPlaced;
 
     /// <summary>The marked parts of the title, in seconds of <see cref="Duration"/>.</summary>
     public IReadOnlyList<PlaybackMarker>? Markers
@@ -22,45 +26,38 @@ public sealed partial class SeekBar
         set => SetValue(MarkersProperty, value);
     }
 
-    private static (Color Tint, Color Dot, string Name) Look(string kind) => kind switch
+    // Tailwind's blue-400, orange-400, purple-400 and cyan-400.
+    private static Color MarkerColor(string kind) => kind switch
     {
-        WatchMarkerKinds.Intro => (Color.FromArgb(0x66, 0x7D, 0xD3, 0xFC), Color.FromArgb(0xFF, 0x7D, 0xD3, 0xFC), MarkerEditorViewModel.Label(kind)),
-        WatchMarkerKinds.Recap => (Color.FromArgb(0x66, 0xC4, 0xB5, 0xFD), Color.FromArgb(0xFF, 0xC4, 0xB5, 0xFD), MarkerEditorViewModel.Label(kind)),
-        WatchMarkerKinds.Credits => (Color.FromArgb(0x73, 0xFC, 0xD3, 0x4D), Color.FromArgb(0xFF, 0xFC, 0xD3, 0x4D), MarkerEditorViewModel.Label(kind)),
-        _ => (Color.FromArgb(0x66, 0x6E, 0xE7, 0xB7), Color.FromArgb(0xFF, 0x6E, 0xE7, 0xB7), MarkerEditorViewModel.Label(kind)),
+        WatchMarkerKinds.Intro => Color.FromArgb(0xFF, 0x60, 0xA5, 0xFA),
+        WatchMarkerKinds.Recap => Color.FromArgb(0xFF, 0xFB, 0x92, 0x3C),
+        WatchMarkerKinds.Credits => Color.FromArgb(0xFF, 0xC0, 0x84, 0xFC),
+        _ => Color.FromArgb(0xFF, 0x22, 0xD3, 0xEE),
     };
+
+    // The colour at 45 % on the track, at 75 % while markers are edited.
+    private static SolidColorBrush MarkerTint(string kind, byte alpha)
+    {
+        var color = MarkerColor(kind);
+        return new SolidColorBrush(Color.FromArgb(alpha, color.R, color.G, color.B));
+    }
 
     private void OnMarkersChanged()
     {
-        Regions.Children.Clear();
-        foreach (var marker in Markers ?? [])
-        {
-            Regions.Children.Add(new Border
-            {
-                HorizontalAlignment = HorizontalAlignment.Left,
-                CornerRadius = new CornerRadius(1.5),
-                Background = new SolidColorBrush(Look(marker.Kind).Tint),
-                Tag = marker,
-            });
-        }
+        _regionBrushes = [.. (Markers ?? []).Select(marker => MarkerTint(marker.Kind, 0x73))];
+        _regionsPlaced = default;
         Render();
     }
 
     private void PlaceRegions(double width)
     {
-        foreach (var region in Regions.Children.OfType<Border>())
+        if (_regionsPlaced == (Markers, Duration, width))
         {
-            var marker = (PlaybackMarker)region.Tag;
-            bool shows = Duration > 0 && width > 0 && marker.StartSeconds < Duration;
-            region.Visibility = shows ? Visibility.Visible : Visibility.Collapsed;
-            if (shows)
-            {
-                double start = marker.StartSeconds / Duration * width;
-                double end = Math.Min(marker.EndSeconds, Duration) / Duration * width;
-                region.Margin = new Thickness(start, 0, 0, 0);
-                region.Width = Math.Max(0, end - start);
-            }
+            return;
         }
+        _regionsPlaced = (Markers, Duration, width);
+        _regions.Place(_segments, (Markers ?? []).Select((marker, i) =>
+            (At(marker.StartSeconds, width), At(marker.EndSeconds, width), (Brush)_regionBrushes[i])));
     }
 
     // The shortest part that holds the time, as the web player picks among parts that overlap.
@@ -72,14 +69,14 @@ public sealed partial class SeekBar
         {
             return null;
         }
-        var look = Look(marker.Kind);
-        TipRegionDot.Fill = new SolidColorBrush(look.Dot);
-        TipRegionName.Text = look.Name;
-        TipRegionRange.Text = PlayerTime.Format(marker.StartSeconds, Duration) + "-" + PlayerTime.Format(marker.EndSeconds, Duration);
+        TipRegionDot.Fill = new SolidColorBrush(MarkerColor(marker.Kind));
+        TipRegionName.Text = MarkerEditorViewModel.Label(marker.Kind);
+        TipRegionRange.Text = AppText.Get("web.player.seekBar.markerRange",
+            ("start", PlayerTime.Format(marker.StartSeconds, Duration)), ("end", PlayerTime.Format(marker.EndSeconds, Duration)));
         return marker;
     }
 
-    // The part under the pointer grows past the track, 8 px high, with a white ring, as on the web; none while dragging.
+    // The part under the pointer gets a white ring, as on the web; none while dragging.
     private void ShowRegionHighlight(PlaybackMarker? marker)
     {
         double width = Track.ActualWidth;
@@ -88,11 +85,10 @@ public sealed partial class SeekBar
             RegionHighlight.Visibility = Visibility.Collapsed;
             return;
         }
-        double start = marker.StartSeconds / Duration * width;
-        double end = Math.Min(marker.EndSeconds, Duration) / Duration * width;
-        RegionHighlight.Background = new SolidColorBrush(Look(marker.Kind).Tint);
-        RegionHighlight.Margin = new Thickness(start, 0, 0, 0);
-        RegionHighlight.Width = Math.Max(8, end - start);
+        double start = At(marker.StartSeconds, width);
+        double end = At(marker.EndSeconds, width);
+        RegionHighlight.Margin = new Thickness(start - 1, 0, 0, 0);
+        RegionHighlight.Width = Math.Max(0, end - start) + 2;
         RegionHighlight.Visibility = Visibility.Visible;
     }
 }

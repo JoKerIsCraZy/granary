@@ -20,7 +20,7 @@ release's section is what its update says it changes (docs/release.md).
   The default is still 384 MB. Your mpv.conf takes precedence.
 - **Playback Info** explains why your server is transcoding when the plan gives a clear reason. Choose Copy to preview
   a technical summary without titles, addresses, file paths or personal identifiers, then Copy to put it on the clipboard.
-- **Report an issue** from the player's settings while streaming a movie or episode. The report includes the version
+- **Report an issue** from the player's More menu while streaming a movie or episode. The report includes the version
   playing and the time you opened the form, so the admins can find the problem.
 - **Shuffle** plays movies and episodes from a library, series, season or collection. Pick Another changes what
   plays next. Stop shuffling takes you back to the page you started from.
@@ -31,9 +31,21 @@ release's section is what its update says it changes (docs/release.md).
   or retry a failed delivery. Open a request to see its history and delivery targets.
 - **Issues** lets you follow problems you reported, reply to an administrator, mark a fix or reopen a report.
   Administrators can search the queue, reply to one reporter or everyone and resolve or dismiss an issue.
+- **Show Next Up** in Settings → Playback can be turned off. An episode then plays to its end and the player closes.
 
 ### Changed
 
+- **The player's controls** look like Silo's new web player: larger buttons in groups, the title and times on the left, and
+  labels beside Audio, Subtitles, Chapters and quality in a wide window. Exit sits beside Minimize, top left. Fill screen,
+  Playback info, Edit markers, Mini view and Report an issue moved into a **More** menu. In a narrow window the volume,
+  the sleep timer, Audio and Chapters go there too. The buttons still follow Settings → Playback → Player buttons.
+- **The seek bar** is cut where chapters start, shows what has played in your accent colour and always shows where you are.
+  Intro, recap, credits and preview have Silo's new colours.
+- **The player's menus** are wider and easier to read. Playback speed is a row of buttons, and subtitle and audio delay sit
+  on one line. The mouse wheel over the volume changes it.
+- **Playing Next** opens when Show Next Up says: 10 seconds to 2 minutes before an episode's end, or only at the end. The
+  small Up Next card at the credits is gone, as on Silo's web app. So is the setting "start next at preview", which no Silo
+  app follows any more.
 - **Settings → Language & Subtitles** names the spoken language you have not chosen "Original language", as Silo does now:
   a title plays in the language it was made in. An older server plays the file's default track instead.
 - The player asks for settings, title details and playback capabilities in parallel when starting a stream.

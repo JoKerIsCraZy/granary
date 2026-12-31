@@ -659,6 +659,16 @@
       "value": "Passer le récapitulatif"
     }
   ],
+  "player.scrubber.endsAt": [
+    {
+      "type": 0,
+      "value": "Fin à "
+    },
+    {
+      "type": 1,
+      "value": "time"
+    }
+  ],
   "profiles.farm.alpaca": [
     {
       "type": 0,
@@ -941,6 +951,110 @@
       "value": "Impossible de mettre à jour la notification"
     }
   ],
+  "settings.nextUp.atEnd": [
+    {
+      "type": 0,
+      "value": "À la fin"
+    }
+  ],
+  "settings.nextUp.minutesBeforeEnd": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " minute avant la fin"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " de minutes avant la fin"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " minutes avant la fin"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "settings.nextUp.secondsBeforeEnd": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " seconde avant la fin"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " de secondes avant la fin"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " secondes avant la fin"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "settings.nextUp.title": [
+    {
+      "type": 0,
+      "value": "Afficher Prochains épisodes"
+    }
+  ],
+  "settings.off": [
+    {
+      "type": 0,
+      "value": "Désactivé"
+    }
+  ],
   "settingsManifest.catalog.hide_unwatched_episode_images.description": [
     {
       "type": 0,
@@ -1083,6 +1197,12 @@
     {
       "type": 0,
       "value": "Débit maximal"
+    }
+  ],
+  "settingsManifest.playback.next_up_prompt_seconds.description": [
+    {
+      "type": 0,
+      "value": "Combien de temps avant la fin d’un épisode l’invite de l’épisode suivant apparaît."
     }
   ],
   "settingsManifest.playback.preferred_quality.label": [
@@ -23296,6 +23416,12 @@
       "value": "Audio"
     }
   ],
+  "web.player.audioMenu.onlyOneTrack": [
+    {
+      "type": 0,
+      "value": "Une seule piste audio"
+    }
+  ],
   "web.player.audioMenu.trackFallback": [
     {
       "type": 0,
@@ -23310,6 +23436,16 @@
     {
       "type": 0,
       "value": "Pistes audio"
+    }
+  ],
+  "web.player.audioMenu.triggerWithTrack": [
+    {
+      "type": 0,
+      "value": "Pistes audio, "
+    },
+    {
+      "type": 1,
+      "value": "track"
     }
   ],
   "web.player.bar.pause": [
@@ -23607,6 +23743,26 @@
       "value": "Chapitres"
     }
   ],
+  "web.player.chaptersMenu.nowPlaying": [
+    {
+      "type": 1,
+      "value": "time"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 8,
+      "value": "now",
+      "children": [
+        {
+          "type": 0,
+          "value": "En lecture"
+        }
+      ]
+    }
+  ],
   "web.player.chaptersMenu.trigger": [
     {
       "type": 0,
@@ -23623,6 +23779,18 @@
     {
       "type": 0,
       "value": "Remplir l’écran"
+    }
+  ],
+  "web.player.controls.more": [
+    {
+      "type": 0,
+      "value": "Plus"
+    }
+  ],
+  "web.player.controls.moreOptions": [
+    {
+      "type": 0,
+      "value": "Plus d’options du lecteur"
     }
   ],
   "web.player.controls.nextEpisode": [
@@ -23653,6 +23821,26 @@
     {
       "type": 0,
       "value": "Épisode précédent"
+    }
+  ],
+  "web.player.controls.remainingTime": [
+    {
+      "type": 0,
+      "value": "−"
+    },
+    {
+      "type": 1,
+      "value": "time"
+    }
+  ],
+  "web.player.controls.remainingTimeLabel": [
+    {
+      "type": 0,
+      "value": "Temps restant "
+    },
+    {
+      "type": 1,
+      "value": "time"
     }
   ],
   "web.player.controls.skipBack": [
@@ -24107,87 +24295,6 @@
       "value": "Réduire le lecteur"
     }
   ],
-  "web.player.nextEpisode.countdown": [
-    {
-      "type": 6,
-      "value": "count",
-      "options": {
-        "one": {
-          "value": [
-            {
-              "type": 0,
-              "value": "À suivre dans "
-            },
-            {
-              "type": 7
-            },
-            {
-              "type": 0,
-              "value": " s"
-            }
-          ]
-        },
-        "many": {
-          "value": [
-            {
-              "type": 0,
-              "value": "À suivre dans "
-            },
-            {
-              "type": 7
-            },
-            {
-              "type": 0,
-              "value": " s"
-            }
-          ]
-        },
-        "other": {
-          "value": [
-            {
-              "type": 0,
-              "value": "À suivre dans "
-            },
-            {
-              "type": 7
-            },
-            {
-              "type": 0,
-              "value": " s"
-            }
-          ]
-        }
-      },
-      "offset": 0,
-      "pluralType": "cardinal"
-    }
-  ],
-  "web.player.nextEpisode.episodeLine": [
-    {
-      "type": 0,
-      "value": "S"
-    },
-    {
-      "type": 1,
-      "value": "season"
-    },
-    {
-      "type": 0,
-      "value": ":E"
-    },
-    {
-      "type": 1,
-      "value": "episode"
-    },
-    {
-      "type": 0,
-      "value": " — "
-    },
-    {
-      "type": 1,
-      "value": "title"
-    }
-  ],
   "web.player.quality.auto": [
     {
       "type": 0,
@@ -24224,6 +24331,18 @@
     {
       "type": 0,
       "value": "Sélectionnée"
+    }
+  ],
+  "web.player.quality.sourceFile": [
+    {
+      "type": 0,
+      "value": "Fichier source"
+    }
+  ],
+  "web.player.quality.streamingQuality": [
+    {
+      "type": 0,
+      "value": "Qualité de streaming"
     }
   ],
   "web.player.quality.title": [
@@ -24386,6 +24505,20 @@
           ]
         }
       }
+    }
+  ],
+  "web.player.seekBar.markerRange": [
+    {
+      "type": 1,
+      "value": "start"
+    },
+    {
+      "type": 0,
+      "value": "-"
+    },
+    {
+      "type": 1,
+      "value": "end"
     }
   ],
   "web.player.seekBar.positionMinutes": [
@@ -28633,18 +28766,6 @@
       "value": "Impossible d’enregistrer le débit maximal"
     }
   ],
-  "web.settings.playback.nextEpisode.previewDescription": [
-    {
-      "type": 0,
-      "value": "Lance l’épisode suivant dès que l’épisode en cours atteint l’aperçu du prochain épisode, sans attendre le générique de fin."
-    }
-  ],
-  "web.settings.playback.nextEpisode.previewLabel": [
-    {
-      "type": 0,
-      "value": "Lancer la suite dès l’aperçu"
-    }
-  ],
   "web.settings.playback.nextEpisode.title": [
     {
       "type": 0,
@@ -31110,6 +31231,12 @@
       "value": "Générer des sous-titres avec l’IA…"
     }
   ],
+  "web.subtitles.menu.heading": [
+    {
+      "type": 0,
+      "value": "Sous-titres"
+    }
+  ],
   "web.subtitles.menu.noMatch": [
     {
       "type": 0,
@@ -31208,6 +31335,16 @@
     {
       "type": 0,
       "value": "Traduire avec l’IA…"
+    }
+  ],
+  "web.subtitles.menu.triggerWithValue": [
+    {
+      "type": 0,
+      "value": "Sous-titres, "
+    },
+    {
+      "type": 1,
+      "value": "value"
     }
   ],
   "web.subtitles.quotaWindow.day": [

@@ -38,6 +38,11 @@ internal static class AccentPainter
         "TextOnAccentFillColorPrimaryBrush", "TextOnAccentFillColorSecondaryBrush", "TextOnAccentFillColorSelectedTextBrush",
     ];
 
+    // The accent on the full player's dark panels, and what is drawn on it there.
+    private static readonly string[] LampKeys = ["SiloHudLampBrush"];
+
+    private static readonly string[] LampLabelKeys = ["SiloHudLampInkBrush"];
+
     // The accent's glows: the signed-out screens' and a card's.
     private static readonly string[] GlowKeys = ["SiloAccentGlowBrush", "SiloCardGlowBrush"];
 
@@ -49,6 +54,8 @@ internal static class AccentPainter
         Paint(dictionaries, PressedKeys, palette.Pressed);
         Paint(dictionaries, LightTextKeys, palette.Primary.Mix(AccentPalette.White, 0.25));
         Paint(dictionaries, LabelKeys, palette.Label);
+        Paint(dictionaries, LampKeys, palette.OnPlayer);
+        Paint(dictionaries, LampLabelKeys, palette.OnPlayerLabel);
         foreach (var dictionary in dictionaries)
         {
             foreach (string key in GlowKeys)

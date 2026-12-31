@@ -645,6 +645,7 @@ Profile and device settings live on the server (manifest
 | `playback.intro_skip_mode` | profile, profile_device | `ask` | [11.2](#112-intro-skip-mode) |
 | `playback.show_marker_confidence`, `playback.show_marker_source` | profile, profile_device (resolved device, profile, default) | `false`, `false` | the line above the skip pill: the marker's confidence and where it came from ([11.1](#111-where-markers-come-from)); since revision 24, so read at each start in a batch of their own, and a server that refuses them (`422`) leaves the line off and keeps the other marker settings; Settings → Playback shows their switches only where the server knows them |
 | `playback.auto_play_next`, `playback.next_up_prompt_seconds` | profile, profile_device | `true`, `30` | [10.7](#107-next-episode) |
+| `playback.next_up_enabled` | profile, profile_device | `true` | off, an episode plays to its end without the next one being offered ([10.7](#107-next-episode)); since revision 33, so read at each start in a batch of its own, and a server that refuses it (`422`) offers the next episode; Settings → Playback has Off only where the server knows it |
 | `player.video_skip_back_seconds`, `player.video_skip_forward_seconds` | profile | `10`, `30` | skip buttons, arrow keys, media keys ([13.5](#135-system-media-controls-and-input)) |
 | `player.subtitle_sync_ms`, `player.playback_speed` | profile(_device) | – | player offsets and speed |
 | `player.audio_sync_ms` | profile_device only | `0` (−5000 to 5000 ms) | this device's audio delay, positive for later sound (mpv's `audio-delay`, as Android's `DelayAudioProcessor` pads the start with silence); read at each start in a batch of its own, so a server that refuses the key (`422`) keeps the other playback settings and has no audio delay (no Sound in Settings, no row in the player); edited under Settings → Playback → Sound and in the player's settings menu, saved once it settles, bound to the profile it was made for |
@@ -2881,8 +2882,7 @@ Sources: `silo-server/internal/apiv2/playback.go:206-212,413-426`,
 - `POST /api/v2/watched/{id}` / `DELETE /api/v2/watched/{id}` (`markWatched` / `unmarkWatched`,
   `204`) are for manual UI actions. Unmark also clears the resume position. `markWatched`,
   `unmarkWatched` and `clearResumePosition` are tagged `non_retryable`.
-- Android opens "Up Next" at `credits.start`, or at `duration − playback.next_up_prompt_seconds`
-  (default 30) without a credits marker; auto-advance follows `playback.auto_play_next` (default
+- Android opens "Up Next" at `duration − playback.next_up_prompt_seconds` (default 30); auto-advance follows `playback.auto_play_next` (default
   true). Advancing stops the current session and starts the next episode at 0; the next episode is
   resolved on the client from the current season's episodes plus those of the next regular season
   (`silo-android/androidApp/.../PlayerViewModel.kt:3003-3019,5510-5721`). Details in 10.7.
@@ -2899,15 +2899,15 @@ same way:
    A multi-part item plays its next part before moving on. Granary reads these episodes with `still_width` set to the
    widest the Playing Next screen draws the still (400 px high in 16:9, at the display's scale), as the web reads them for
    that screen (`web/src/lib/artworkWidths.ts`, `upNext`); without it the server sends a card's still (7.10).
-2. **Prompt**: when playback crosses `credits.start` of the playing version going forward, or
-   `duration − playback.next_up_prompt_seconds` (default 30; 0 = only at the end) without a credits
-   marker. Resuming inside the credits does not trigger it.
+2. **Prompt**: when playback crosses `duration − playback.next_up_prompt_seconds` (default 30; 0 = only at the end)
+   going forward. A credits marker does not move it (silo-server `docs/settings-api.md`, "Next Up"; Android's
+   `NextUpPrompt.kt`). Resuming or seeking past it does not trigger it. With `playback.next_up_enabled` false there is
+   no prompt, countdown or advance, whatever `playback.auto_play_next` says: the player closes at the end. A shuffle
+   keeps its queue. `playback.auto_play_next_preview` has no effect in any client.
 3. **Countdown**: only if `playback.auto_play_next` (default true) and the unattended-advance streak
    is below `player.passout_threshold` (client_local, default 3, 0 = off; in Granary, `passout_threshold` in
-   `playback-device.json`, set under Settings → Playback → This PC). A prompt opened before the
-   end counts down the remaining playback and advances at end of file; one opened at end of file uses
-   a 10 s countdown. "Play now" resets the streak; pause cancels the countdown but keeps the prompt;
-   dismiss hides it until the end.
+   `playback-device.json`, set under Settings → Playback → This PC). It runs 10 s from the end of the file. "Play now"
+   resets the streak; going back to the video hides the prompt until the end, which then waits.
 4. **Advance**: stop the current session (DELETE with the final sample), then `GET /watch/{next}`
    and a new start with a fresh `playback_attempt_id`, explicit `start_position: 0` and no resume
    rewind. Carry the audio/subtitle choice over by language, forced flag and codec (never by index),

@@ -1046,7 +1046,7 @@ A title plays through one `ServerPlayback` (Granary.Core) per start of the playe
   a picked, turned away (Esc) or settled intro is not offered again in that playback. Recap, credits and preview
   get a pill on the same `ask` rules whatever the intro mode, as Silo's apps time them: 10 s with their own clock, then
   back without a timer with the controls; a pick or Esc resolves the part. The part's pill waits behind the intro's with
-  its clock standing, and `PlayerViewModel` stands both clocks while the next episode's card or screen covers them or a
+  its clock standing, and `PlayerViewModel` stands both clocks while the Playing Next screen covers them or a
   room's guest cannot seek. They skip themselves once where `playback.auto_skip_recap` or `auto_skip_credits` say so,
   as Apple's client does, which resolves them too. The settings are read as their own batch; an unknown mode neither prompts nor skips.
   Each part carries where its kind came from (`MarkerProvenance`, from the watch detail's or a save's singular range,
@@ -1064,12 +1064,13 @@ A title plays through one `ServerPlayback` (Granary.Core) per start of the playe
   over what is not marked.
 - **Next episode** (10.7): the playback names its episode (series, season, number); `UpNextSource` reads the
   current season's episodes, and when none is later, those of the lowest later season that is not specials, and the
-  smallest (season, episode) after this one plays next. `NextUpFlow` decides what shows: the card when playback
-  crosses the credits' start (else the length less `playback.next_up_prompt_seconds`), the screen 30 s before the
-  end (the web's post-roll), and at the end a 10 s countdown, when `playback.auto_play_next` is on, the viewer did
-  not turn the prompt away (Cancel, Keep watching, a pause or seek during the card), and fewer episodes in a row started
+  smallest (season, episode) after this one plays next. `NextUpFlow` decides what shows: the Playing Next screen (the
+  web's post-roll) when playback crosses the length less `playback.next_up_prompt_seconds`, never from a credits marker,
+  and at the end a 10 s countdown, when `playback.auto_play_next` is on, the viewer did not turn the prompt away (Keep
+  watching), and fewer episodes in a row started
   by themselves than Settings' Still watching prompt allows (`AutoPlayStreak`, Android's pass-out gate; 3 by default,
-  Unlimited never holds back), and the sleep timer does not hold it (`NextUpFlow.Hold`). The next episode starts as a new playback
+  Unlimited never holds back), and the sleep timer does not hold it (`NextUpFlow.Hold`). With `playback.next_up_enabled`
+  off, read in a batch of its own at each start, an episode ends as a movie does; a shuffle keeps its screen. The next episode starts as a new playback
   from 0; the saved track preferences carry the picks over. The transport's previous and next episode buttons start
   theirs from the resume point, as the web player does for the viewer, and exactly there, never rewound, as Android
   changes episode (`PlayRequest.ResumeWithoutRewind`); the previous one is the largest episode before
@@ -1119,11 +1120,11 @@ A title plays through one `ServerPlayback` (Granary.Core) per start of the playe
   and a hold the timer left after the end lets go (`NextUpFlow.Hold(false)` then starts the countdown). A tick reads the
   latest bar the player was told of, so one that waits behind a change from another thread does not run out.
 - **Player buttons** (`PlayerBar`, `PlayerButtonsLayout`, `PlayerViewModel.Buttons.cs`; Granary's own, Silo's clients
-  have no such editor): which of the eleven buttons on the right of the bar may show, and in which order, for each server
+  have no such editor): which of the eleven buttons on the right of the bar and in its More menu may show, and in which order, for each server
   and profile on this PC (`player-buttons.json`, by "server id/profile id", as `SidebarLayout` keeps the sidebar; the
   server keeps nothing). A `PlayerBar` is immutable: every `PlayerButton` in the profile's order and the hidden ones. A
   profile's order names buttons by id (`volume`, `sleep_timer`, `audio`, `subtitles`, `chapters`, `settings`,
-  `edit_markers`, `playback_info`, `mini_view`, `fill`, `full_screen`); an id this Granary does not know is left out, and a
+  `fill`, `playback_info`, `edit_markers`, `mini_view`, `full_screen`); an id this Granary does not know is left out, and a
   button the order lacks, one an update added, takes its own place, after the one before it in the bar's own order, and
   shows. The order is written only when it is not the bar's own. A file that cannot be read shows today's bar and is
   kept as `player-buttons.json.bak` before the next write; when that copy fails, nothing writes over the file in that
@@ -1140,8 +1141,10 @@ A title plays through one `ServerPlayback` (Granary.Core) per start of the playe
   so work already queued there, such as the title's end, finds a hidden Sleep timer off; one from another thread is
   posted, and does nothing once the player is disposed. The player keeps the latest bar it was told of as well, on the
   telling thread, and a sleep tick reads that, so one queued ahead of a hide from another thread does not run out. Each change carries its own bar, so hidden and shown again before
-  the UI thread gets to them still end the timer. Another profile acting raises `Changed` too. The page arranges its
-  buttons in `PlayerBar.Order` (`PlayerPage.ArrangeBarButtons`) and shows each one while the bar does and, for one that
+  the UI thread gets to them still end the timer. Another profile acting raises `Changed` too. `PlayerBar.Rail` says what stands
+  in the bar and `More` what the menu holds, both in that order: Fill screen, Playback info, Edit markers and Mini view are
+  always More's, and in the compact layout the volume, the sleep timer, Audio and Chapters too (`IsInMore`). The page
+  arranges its buttons and rows so (`PlayerPage.ArrangeBarButtons`) and shows each one while the bar does and, for one that
   needs something, while there is that (`ShowsButton`); a menu goes with its hidden button. A hidden button is off: the
   page asks `PlayerBar.AllowsKey` before a key of one (`PlayerKey`: M, the volume keys, C, the chapter keys, P and F;
   the minimized bar keeps its own Mute and the volume keys; a double click on the picture is no key of the Full screen
@@ -1150,10 +1153,15 @@ A title plays through one `ServerPlayback` (Granary.Core) per start of the playe
   keys, opening Playback info, filling, opening the marker panel). Hidden, Playback info closes and Fill screen ends,
   as the Sleep timer does; an open marker panel stays with its draft. F11 is the window's (`MainWindow.FullScreen.cs`)
   and always works.
+- **The shape of the controls** is a pure function of the player's width (`PlayerHudLayout.For`, the web's breakpoints): what
+  is labelled, whether the volume slider stands beside Mute, the compact layout, and whether the seek bar is cut at chapters. The
+  page takes a new one from its `SizeChanged` and binds its parts (`PlayerPage.Hud.cs`); widths of the same step are equal,
+  so dragging the window's edge changes nothing in between. `SeekBarSegments` cuts the track for the seek bar, whose layers
+  keep their elements and set only what a tick changed (`SeekBar.Track.cs`).
 - **Chapters** (11.3): the playing file's `chapters` from the watch detail (mpv reads none through a remux or a
   transcode), in order, empty ones left out, pictures resolved against the server, each with its `thumbnail_thumbhash`
   for the blur behind the picture; they make the Chapters menu, the
-  seek bar's ticks and the chapter named in its bubble, and Ctrl+Left and Ctrl+Right go to their starts (`ChapterJump`,
+  seek bar's cuts and the chapter named in its bubble, and Ctrl+Left and Ctrl+Right go to their starts (`ChapterJump`,
   a pure function of the chapters and the position).
 - **Repeated seek steps** (`PlayerViewModel.Seeking`) follow Apple's `queueSkipDebounce` and Android TV's quick
   skip accumulator. On a stream the arrow keys and large gamepad jumps preview one source-time target. The last
@@ -1170,9 +1178,9 @@ A title plays through one `ServerPlayback` (Granary.Core) per start of the playe
 - **Settings pages** (6.6): `ProfileSettings` reads the page's keys in one batch, key by key when an older server
   refuses one it does not know (422), and leaves those out. A save writes the profile's value and, when the value
   shown came from this device's row (`source: profile_device`), clears that row, which would otherwise keep shadowing
-  it; a reset clears both. "No limit" and "Original language" are resets, not stored values. Playback reads
-  `playback.auto_play_next_preview` in a batch of its own; with it the next episode is offered from the preview teaser
-  that runs into the credits (`MarkerSettings.AutoplayStart`, the web's resolveAutoplayMarker).
+  it; a reset clears both. "No limit" and "Original language" are resets, not stored values. Show Next Up is
+  two settings in one choice (`PlaybackSettingsViewModel.NextUp`, the web's `nextUpPicker.ts`): Off writes
+  `playback.next_up_enabled` alone and keeps the stored time; a time writes `playback.next_up_prompt_seconds` and turns it on.
 - **Test speed** (`connection_speed_v1`; the server's buffering-quality design, Connection speed test):
   `ConnectionSpeedTest` runs the accurate test only, never the automatic quick one, and sends no estimate on starts.
   It asks the advertised `bandwidth_probe_url` (resolved against the server) for `size=1000000000` through `SiloHttp`,

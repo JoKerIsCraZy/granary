@@ -343,9 +343,10 @@
 
         <controls:SettingsGroup Title="{x:Bind t:AppText.Get('web.settings.playback.nextEpisode.title')}">
             <StackPanel>
-                <controls:SettingsRow Style="{StaticResource SiloSettingsFirstRowStyle}" Label="{x:Bind t:AppText.Get('web.settings.playback.nextEpisode.previewLabel')}"
-                                      Description="{x:Bind t:AppText.Get('web.settings.playback.nextEpisode.previewDescription')}">
-                    <ToggleSwitch Style="{StaticResource SiloSettingsSwitchStyle}" IsOn="{x:Bind ViewModel.StartNextAtPreview, Mode=TwoWay}" />
+                <controls:SettingsRow Style="{StaticResource SiloSettingsFirstRowStyle}" Label="{x:Bind t:AppText.Get('settings.nextUp.title')}"
+                                      Description="{x:Bind t:AppText.Get('settingsManifest.playback.next_up_prompt_seconds.description')}">
+                    <ComboBox Style="{StaticResource SiloSettingsComboBoxStyle}" ItemsSource="{x:Bind ViewModel.NextUpChoices, Mode=OneWay}"
+                              SelectedItem="{x:Bind ViewModel.SelectedNextUp, Mode=TwoWay}" />
                 </controls:SettingsRow>
                 <controls:SettingsRow Label="{x:Bind t:AppText.Get('settingsManifest.playback.auto_play_next.label')}"
                                       Description="{x:Bind t:AppText.Get('web.settings.playback.autoPlayNext.description')}">

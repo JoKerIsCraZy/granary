@@ -29,7 +29,8 @@ public sealed partial class PlaybackSettingsViewModel : ObservableObject, IDispo
     [
         SettingKeys.PreferredQuality, SettingKeys.MaxBitrateKbps, SettingKeys.BufferingQualityMode, SettingKeys.IntroSkipMode,
         SettingKeys.ShowMarkerConfidence, SettingKeys.ShowMarkerSource, SettingKeys.AutoSkipRecap, SettingKeys.AutoSkipCredits,
-        SettingKeys.AutoPlayNextPreview, SettingKeys.AutoPlayNext, SettingKeys.SkipBackSeconds, SettingKeys.SkipForwardSeconds,
+        SettingKeys.NextUpEnabled, SettingKeys.NextUpPromptSeconds, SettingKeys.AutoPlayNext, SettingKeys.SkipBackSeconds,
+        SettingKeys.SkipForwardSeconds,
     ];
 
     // The ladder of the web's bitrate select (lib/bitrateOptions.ts), within the setting's 100 to 200000 kbps.
@@ -200,9 +201,6 @@ public sealed partial class PlaybackSettingsViewModel : ObservableObject, IDispo
 
     [ObservableProperty]
     public partial bool AutoSkipCredits { get; set; }
-
-    [ObservableProperty]
-    public partial bool StartNextAtPreview { get; set; }
 
     [ObservableProperty]
     public partial bool AutoPlayNext { get; set; } = true;
@@ -379,7 +377,7 @@ public sealed partial class PlaybackSettingsViewModel : ObservableObject, IDispo
             ShowMarkerSource = SettingValues.Bool(Get(SettingKeys.ShowMarkerSource)) ?? false;
             AutoSkipRecaps = SettingValues.Bool(Get(SettingKeys.AutoSkipRecap)) ?? false;
             AutoSkipCredits = SettingValues.Bool(Get(SettingKeys.AutoSkipCredits)) ?? false;
-            StartNextAtPreview = SettingValues.Bool(Get(SettingKeys.AutoPlayNextPreview)) ?? false;
+            ApplyNextUp(Get(SettingKeys.NextUpEnabled), Get(SettingKeys.NextUpPromptSeconds));
             AutoPlayNext = SettingValues.Bool(Get(SettingKeys.AutoPlayNext)) ?? true;
             SelectedRewind = Choice(SkipChoices, Seconds(Get(SettingKeys.SkipBackSeconds)), "10");
             SelectedFastForward = Choice(SkipChoices, Seconds(Get(SettingKeys.SkipForwardSeconds)), "30");
@@ -391,7 +389,7 @@ public sealed partial class PlaybackSettingsViewModel : ObservableObject, IDispo
             _confirmed[SettingKeys.ShowMarkerSource] = ShowMarkerSource;
             _confirmed[SettingKeys.AutoSkipRecap] = AutoSkipRecaps;
             _confirmed[SettingKeys.AutoSkipCredits] = AutoSkipCredits;
-            _confirmed[SettingKeys.AutoPlayNextPreview] = StartNextAtPreview;
+            _confirmed[SettingKeys.NextUpEnabled] = SelectedNextUp;
             _confirmed[SettingKeys.AutoPlayNext] = AutoPlayNext;
             _confirmed[SettingKeys.SkipBackSeconds] = SelectedRewind;
             _confirmed[SettingKeys.SkipForwardSeconds] = SelectedFastForward;
@@ -578,9 +576,6 @@ public sealed partial class PlaybackSettingsViewModel : ObservableObject, IDispo
     partial void OnAutoSkipCreditsChanged(bool value) =>
         Save(SettingKeys.AutoSkipCredits, value, () => AutoSkipCredits, v => AutoSkipCredits = v, SettingValues.Json(value));
 
-    partial void OnStartNextAtPreviewChanged(bool value) =>
-        Save(SettingKeys.AutoPlayNextPreview, value, () => StartNextAtPreview, v => StartNextAtPreview = v, SettingValues.Json(value));
-
     partial void OnAutoPlayNextChanged(bool value) =>
         Save(SettingKeys.AutoPlayNext, value, () => AutoPlayNext, v => AutoPlayNext = v, SettingValues.Json(value));
 
@@ -611,16 +606,35 @@ public sealed partial class PlaybackSettingsViewModel : ObservableObject, IDispo
         {
             return;
         }
-        bool clearDevice = _sources.GetValueOrDefault(key) == SettingScopes.ProfileDevice;
+        Save(key, value, shown, show, failure, async () =>
+        {
+            if (json is { } stored)
+            {
+                await SaveValueAsync(key, stored);
+                return;
+            }
+            await _settings.ResetAsync(key, CancellationToken.None);
+            _sources[key] = SettingScopes.Profile;
+        });
+    }
+
+    // The profile's value, and this device's own cleared when that is the one that shows.
+    private async Task SaveValueAsync(string key, JsonElement value)
+    {
+        await _settings.SaveAsync(key, value, _sources.GetValueOrDefault(key) == SettingScopes.ProfileDevice, CancellationToken.None);
+        _sources[key] = SettingScopes.Profile;
+    }
+
+    private void Save<T>(string key, T value, Func<T> shown, Action<T> show, string failure, Func<Task> write)
+    {
         ErrorMessage = "";
         _ = _saves.RunAsync(
-            () => json is { } stored ? _settings.SaveAsync(key, stored, clearDevice, CancellationToken.None) : _settings.ResetAsync(key, CancellationToken.None),
+            write,
             saved =>
             {
                 if (saved)
                 {
                     _confirmed[key] = value;
-                    _sources[key] = SettingScopes.Profile;
                     return;
                 }
                 ErrorMessage = failure;

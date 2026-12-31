@@ -16,25 +16,59 @@ public static partial class TrackText
     // ("AC3 5.1 (from TrueHD Atmos)"), so its titles say nothing. E-AC-3 contains "ac-3" and is checked first.
     private static readonly string[] NonAtmosCodecs = ["aac", "ac3", "ac-3", "dts", "flac", "mp3", "opus", "vorbis", "pcm", "alac"];
 
+    // Words that only restate an audio format: codec short names, the long names FFprobe reports ("ATSC A/52B (AC-3,
+    // E-AC-3)") and layouts. The server's scanner stores FFprobe's long name as the title of a stream without one.
+    private static readonly HashSet<string> FormatWords = new(
+        ("atsc a/52 a/52a a/52b dca dts dts-hd ma coherent acoustics truehd atmos "
+        + "ac3 ac-3 eac3 e-ac3 eac-3 e-ac-3 aac advanced audio coding codec interactive "
+        + "flac free lossless alac apple opus vorbis mp2 mp3 mpeg layer pcm signed unsigned "
+        + "floating point little-endian big-endian dolby digital plus surround stereo mono "
+        + "1.0 2.0 2.1 5.0 5.1 7.0 7.1").Split(' '), StringComparer.OrdinalIgnoreCase);
+
     /// <summary>
-    /// The row title of an audio track: its own title, else the embedded one, else language, codec and channels as
-    /// the file has them (web: audioTitle), else "Track 2" by its place <paramref name="number"/>, from 1, as the web's
-    /// AudioTrackMenu.
+    /// The row title of an audio track, as the web's AudioTrackMenu: the title the stream carries, unless it only names the
+    /// format, else its language, else "Track 2" by its place <paramref name="number"/>, from 1.
     /// </summary>
     public static string AudioTitle(WatchAudioTrack track, int number)
     {
         ArgumentNullException.ThrowIfNull(track);
-        return NonBlank(track.Title) ?? NonBlank(track.EmbeddedTitle)
-            ?? NonBlank(Join(" ", track.Language?.Trim(), track.Codec?.Trim(), Channels(track.Channels)))
+        string? title = NonBlank(track.Title) ?? NonBlank(track.EmbeddedTitle);
+        string? language = NonBlank(LanguageName(track.Language));
+        return (title is not null && !(language is not null && OnlyNamesAudioFormat(title)) ? title : language)
             ?? AppText.Get("web.player.audioMenu.trackFallback", ("number", number));
     }
 
-    /// <summary>"German · 5.1(side) · 640 kbps · 48,000 Hz · 24-bit"; the language only when the title does not say it already.</summary>
+    /// <summary>
+    /// "DD+ Atmos · 5.1 · German": what tells two tracks in the same language apart; the language only when the title does
+    /// not say it already. Bitrate and sample rate are in the playback info.
+    /// </summary>
     public static string AudioMeta(WatchAudioTrack track, string title)
     {
         ArgumentNullException.ThrowIfNull(track);
         string language = LanguageName(track.Language);
-        return Join(" · ", string.Equals(language, title, StringComparison.OrdinalIgnoreCase) ? null : language, CompactAudioMeta(track));
+        return Join(" · ", AudioCodec(track), Channels(track.Channels),
+            string.Equals(language, title, StringComparison.OrdinalIgnoreCase) ? null : language);
+    }
+
+    /// <summary>
+    /// Whether a title only names the audio format, as one filled in from FFprobe does (web: titleOnlyNamesAudioFormat).
+    /// Numbers count next to a format word ("MPEG audio layer 3"); a title of numbers alone is a real one.
+    /// </summary>
+    public static bool OnlyNamesAudioFormat(string? title)
+    {
+        bool namesFormat = false;
+        foreach (string word in TitleSeparators().Split(title ?? "").Where(word => word.Length > 0))
+        {
+            if (FormatWords.Contains(word))
+            {
+                namesFormat = true;
+            }
+            else if (!FormatNumber().IsMatch(word))
+            {
+                return false;
+            }
+        }
+        return namesFormat;
     }
 
     /// <summary>
@@ -203,6 +237,12 @@ public static partial class TrackText
         string.Join(separator, parts.Where(part => !string.IsNullOrEmpty(part)));
 
     private static string? NonBlank(string? value) => string.IsNullOrWhiteSpace(value) ? null : value.Trim();
+
+    [GeneratedRegex(@"[\s()·,]+")]
+    private static partial Regex TitleSeparators();
+
+    [GeneratedRegex(@"^[0-9]{1,3}(?:-bit)?$", RegexOptions.IgnoreCase)]
+    private static partial Regex FormatNumber();
 
     [GeneratedRegex(@"\batmos\b", RegexOptions.IgnoreCase)]
     private static partial Regex AtmosWord();
