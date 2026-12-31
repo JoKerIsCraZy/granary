@@ -66,6 +66,8 @@ public sealed partial class LiveTvViewModel
         }
         if (Key() == key)
         {
+            // Also on cards made while it was being saved.
+            Turn(channelId, favorite);
             await ReloadAfterOwnWriteAsync();
         }
     }

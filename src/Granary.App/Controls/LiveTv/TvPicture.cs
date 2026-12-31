@@ -50,6 +50,8 @@ internal sealed class TvPicture
         string key = url is null ? "" : ArtworkCacheKey.From(url);
         if (key == _key && !_gaveUp && (key.Length == 0 || Math.Abs(width - _width) <= _width * RedecodeChange))
         {
+            // The same picture, signed anew: the next try has the newer address.
+            _url = url;
             return;
         }
         bool isAnother = key != _key;
