@@ -137,6 +137,23 @@ public sealed class ProgramDetailsTests : IDisposable
         Assert.False(page.Details.IsFavorite || page.List.Cards[0].IsFavorite);
     }
 
+    [Fact]
+    public async Task DetailsOpenedWhileAStarIsSaved_ShowItAsTheCardDoes()
+    {
+        _harness.Channels.Add(new("c1", Item(endsIn: 50)));
+        var answer = new TaskCompletionSource<HttpResponseMessage>();
+        _harness.Library.Silo.On(HttpMethod.Put, "api/v2/tv/favorites/c1", () => answer.Task);
+        var page = await _harness.OpenAsync();
+
+        var saving = page.List!.Cards[0].ToggleFavoriteCommand.ExecuteAsync(null);
+        page.List.Cards[0].ShowDetailsCommand.Execute(null);
+
+        Assert.True(page.Details!.IsFavorite);
+        answer.SetResult(await ScriptedSilo.NoContent()());
+        await saving;
+        Assert.True(page.Details.IsFavorite);
+    }
+
     private string Item(int endsIn, int upcoming = 0)
     {
         var end = _harness.Now.AddMinutes(endsIn);

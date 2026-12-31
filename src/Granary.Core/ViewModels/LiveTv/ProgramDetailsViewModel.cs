@@ -33,7 +33,8 @@ public sealed partial class ProgramDetailsViewModel : ObservableObject
     private bool _again;
     private CancellationTokenSource? _run;
 
-    internal ProgramDetailsViewModel(TvOnNowItem item, IOnNowHost host, LiveTvApi api, TimeProvider time, INavigationService navigation, ILogger logger)
+    /// <param name="isFavorite">As the card shows it: a star just turned may still be on its way to the server.</param>
+    internal ProgramDetailsViewModel(TvOnNowItem item, bool isFavorite, IOnNowHost host, LiveTvApi api, TimeProvider time, INavigationService navigation, ILogger logger)
     {
         _host = host;
         _api = api;
@@ -44,7 +45,7 @@ public sealed partial class ProgramDetailsViewModel : ObservableObject
         _slot = item.Now ?? throw new ArgumentException("A channel that shows nothing has no details.", nameof(item));
         Channel = TvChannelLook.Of(item.Channel, host.Server);
         Artwork = TvArtworkLook.Of(Channel, _slot, host.Server);
-        IsFavorite = item.Channel.Favorite;
+        IsFavorite = isFavorite;
         Text = ProgramDetailsText.Of(item.Channel, _slot, host.Now, host.Zone);
         Show();
     }

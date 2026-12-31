@@ -126,7 +126,7 @@ public sealed partial class LiveTvViewModel : ObservableObject, IOnNowHost
         _timeZone.PropertyChanged += OnZoneChanged;
         _ticking = new CancellationTokenSource();
         ShowClock();
-        if (_shownFor == Key() && State is LibraryLoadState.Ready or LibraryLoadState.Empty)
+        if (_shownFor == Key() && _feature.IsAvailable && State is LibraryLoadState.Ready or LibraryLoadState.Empty)
         {
             foreach (var list in Lists())
             {
@@ -173,7 +173,7 @@ public sealed partial class LiveTvViewModel : ObservableObject, IOnNowHost
     void IOnNowHost.ShowDetails(OnNowCardViewModel card)
     {
         Details?.Stop();
-        var details = new ProgramDetailsViewModel(card.Item, this, _api, _time, _navigation, _logger);
+        var details = new ProgramDetailsViewModel(card.Item, card.IsFavorite, this, _api, _time, _navigation, _logger);
         Details = details;
         details.Start();
     }
@@ -181,20 +181,26 @@ public sealed partial class LiveTvViewModel : ObservableObject, IOnNowHost
     async Task<TvOnNowPage> IOnNowHost.ReadAsync(TvFilter filter, int offset, int limit, CancellationToken cancellationToken)
     {
         int asked = _lineupStamp;
-        var images = await _images.GetAsync(_server!, CardSizes, cancellationToken);
-        return Noted(await WatchedAsync(_api.ListOnNowAsync(_server!.BaseUri, filter, offset, limit, images, cancellationToken)), asked);
+        var server = _server!;
+        var images = await _images.GetAsync(server, CardSizes, cancellationToken);
+        return Noted(await WatchedAsync(_api.ListOnNowAsync(server.BaseUri, filter, offset, limit, images, cancellationToken)), server, asked);
     }
 
     async Task<TvOnNowPage> IOnNowHost.ReadChannelAsync(string channelId, CancellationToken cancellationToken)
     {
         int asked = _lineupStamp;
-        var images = await _images.GetAsync(_server!, CardSizes, cancellationToken);
-        return Noted(await WatchedAsync(_api.GetChannelOnNowAsync(_server!.BaseUri, channelId, images, cancellationToken)), asked);
+        var server = _server!;
+        var images = await _images.GetAsync(server, CardSizes, cancellationToken);
+        return Noted(await WatchedAsync(_api.GetChannelOnNowAsync(server.BaseUri, channelId, images, cancellationToken)), server, asked);
     }
 
-    private TvOnNowPage Noted(TvOnNowPage page, int asked)
+    private TvOnNowPage Noted(TvOnNowPage page, ServerEntry server, int asked)
     {
-        _clock.Note(page.ServerTime);
+        // A late answer of a server the viewer left says nothing of this one's clock.
+        if (server.Id == _session.ActiveServer?.Id)
+        {
+            _clock.Note(page.ServerTime);
+        }
         NoteRevision(page.LineupRevision, asked);
         return page;
     }

@@ -84,6 +84,8 @@ public sealed class LiveTvServicesTests : IDisposable
         Assert.True(await dialog.SaveAsync());
         Assert.Empty(_harness.Settings.Writes);
 
+        dialog.Find("America/New_York");
+        Assert.Equal("America/New_York", Assert.Single(dialog.Matches).Id);
         dialog.Find("europe berlin");
         dialog.Choose(Assert.Single(dialog.Matches));
         Assert.True(await dialog.SaveAsync());

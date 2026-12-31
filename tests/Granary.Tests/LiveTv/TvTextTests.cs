@@ -179,6 +179,21 @@ public sealed class TvTextTests
     }
 
     [Fact]
+    public void TheNextPrograms_NameTheZone_WhenTheClocksGoBackBetweenThem()
+    {
+        var zone = TvZone.Find("America/New_York")!;
+        var first = new DateTimeOffset(2026, 11, 1, 5, 30, 0, TimeSpan.Zero);
+        TvSlot[] slots = [Slot("a", first), Slot("b", first.AddHours(1))];
+
+        var next = ProgramDetailsText.UpNextOf(slots, zone);
+
+        Assert.Equal([$"{zone.Time(first)} {zone.Abbreviation(first)}", $"{zone.Time(first)} {zone.Abbreviation(first.AddHours(1))}"], next.Select(entry => entry.Time));
+        Assert.NotEqual(next[0].Time, next[1].Time);
+
+        static TvSlot Slot(string title, DateTimeOffset at) => new(Program(title) with { StartAt = at, EndAt = at.AddMinutes(30) });
+    }
+
+    [Fact]
     public void TheNextPrograms_AreTimedToTheSecond_WhenTwoStartInOneMinute()
     {
         TvSlot[] clips = [Slot("a", 0), Slot("b", 20), Slot("c", 90), Slot("d", 200)];

@@ -1,11 +1,13 @@
 using Granary.Core.Texts;
 using Granary.Core.ViewModels.LiveTv;
+using Microsoft.UI.Text;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 using Windows.System;
+using Windows.UI.Text;
 
 namespace Granary.App.Controls.LiveTv;
 
@@ -41,6 +43,8 @@ public sealed partial class LiveTvPickerPanel : UserControl
     public static string Upper(string text) => AppText.Upper(text);
 
     public static FontFamily Font(bool isChosen) => (FontFamily)Application.Current.Resources[isChosen ? "SiloFontSemiBold" : "SiloFontRegular"];
+
+    public static FontWeight Weight(bool isChosen) => isChosen ? FontWeights.SemiBold : FontWeights.Normal;
 
     private void OnTyped(object sender, TextChangedEventArgs e) => ViewModel.Typed = Box.Text;
 

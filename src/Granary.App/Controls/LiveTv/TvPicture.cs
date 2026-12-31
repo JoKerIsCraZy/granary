@@ -26,6 +26,8 @@ internal sealed class TvPicture
     private Uri? _url;
     private double _width;
     private int _tried;
+    // Every try failed. The same picture may be shown again once that is long enough ago.
+    private bool _gaveUp;
 
     /// <param name="changed">Called when the picture shows, or no longer does.</param>
     public TvPicture(Image image, Action changed)
@@ -46,20 +48,25 @@ internal sealed class TvPicture
     public void Show(Uri? url, double width)
     {
         string key = url is null ? "" : ArtworkCacheKey.From(url);
-        if (key == _key && (key.Length == 0 || Math.Abs(width - _width) <= _width * RedecodeChange))
+        if (key == _key && !_gaveUp && (key.Length == 0 || Math.Abs(width - _width) <= _width * RedecodeChange))
         {
             return;
         }
         bool isAnother = key != _key;
         Stop();
-        (_key, _url, _width, _tried) = (key, url, width, 0);
+        (_key, _url, _width, _tried, _gaveUp) = (key, url, width, 0, false);
         if (isAnother)
         {
             _image.Source = null;
             Tell(false);
         }
-        if (url is null || width <= 0 || IsBroken(key))
+        if (url is null || width <= 0)
         {
+            return;
+        }
+        if (IsBroken(key))
+        {
+            _gaveUp = true;
             return;
         }
         Load();
@@ -105,6 +112,7 @@ internal sealed class TvPicture
         }
         if (TvPictures.MayComeLater(url))
         {
+            _gaveUp = true;
             Remember(_key);
         }
     }

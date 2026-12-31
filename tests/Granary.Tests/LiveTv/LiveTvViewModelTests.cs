@@ -343,6 +343,22 @@ public sealed class LiveTvViewModelTests : IDisposable
     }
 
     [Fact]
+    public async Task TvSwitchedOffWhileThePageIsAway_IsSaidWhenItIsBack()
+    {
+        _harness.Fill(3);
+        var page = await _harness.OpenAsync();
+        page.Deactivate();
+        _harness.Library.Answer(LiveTvHarness.Capabilities, ScriptedSilo.Problem(404, "not_found"));
+        _harness.Changes.Report(new("x", IsSchedule: true));
+        await _harness.Feature.Rereading;
+
+        await page.ActivateAsync();
+
+        Assert.Equal(LibraryLoadState.Unavailable, page.State);
+        Assert.Single(_harness.Asked());
+    }
+
+    [Fact]
     public async Task TheServersClock_SaysWhatIsOn()
     {
         // This PC is two hours behind the server.
