@@ -297,10 +297,18 @@
 
                 <StackPanel Grid.Column="1" Spacing="24" IsHitTestVisible="{x:Bind ViewModel.CanEdit, Mode=OneWay}"
                             Opacity="{x:Bind controls:SettingsText.Dim(ViewModel.CanEdit), Mode=OneWay}">
-                    <controls:SettingsRow Style="{StaticResource SiloSettingsFirstRowStyle}" Label="{x:Bind t:AppText.Get('web.settings.cardOverlay.showBadges')}">
-                        <ToggleSwitch Style="{StaticResource SiloSettingsSwitchStyle}" IsOn="{x:Bind ViewModel.IsEnabled, Mode=TwoWay}"
-                                      IsEnabled="{x:Bind ViewModel.CanEdit, Mode=OneWay}" AutomationProperties.Name="{x:Bind t:AppText.Get('web.settings.cardOverlay.showBadges')}" />
-                    </controls:SettingsRow>
+                    <StackPanel>
+                        <controls:SettingsRow Style="{StaticResource SiloSettingsFirstRowStyle}" Label="{x:Bind t:AppText.Get('web.settings.cardOverlay.showBadges')}">
+                            <ToggleSwitch Style="{StaticResource SiloSettingsSwitchStyle}" IsOn="{x:Bind ViewModel.IsEnabled, Mode=TwoWay}"
+                                          IsEnabled="{x:Bind ViewModel.CanEdit, Mode=OneWay}" AutomationProperties.Name="{x:Bind t:AppText.Get('web.settings.cardOverlay.showBadges')}" />
+                        </controls:SettingsRow>
+                        <controls:SettingsRow Label="{x:Bind t:AppText.Get('settingsManifest.ui.card_unstarted_episode_counts.label')}"
+                                              Description="{x:Bind ViewModel.UnstartedCountsDescription, Mode=OneWay}"
+                                              Visibility="{x:Bind ViewModel.ShowsUnstartedCounts, Mode=OneWay}">
+                            <ToggleSwitch Style="{StaticResource SiloSettingsSwitchStyle}" IsOn="{x:Bind ViewModel.CountsUnstarted, Mode=TwoWay}"
+                                          Visibility="{x:Bind ViewModel.HasUnstartedCountsSwitch, Mode=OneWay}" />
+                        </controls:SettingsRow>
+                    </StackPanel>
 
                     <StackPanel Spacing="24" Visibility="{x:Bind ViewModel.IsEnabled, Mode=OneWay}">
                         <StackPanel Spacing="12">

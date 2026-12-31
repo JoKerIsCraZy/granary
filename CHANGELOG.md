@@ -27,6 +27,8 @@ release's section is what its update says it changes (docs/release.md).
   or retry a failed delivery. Open a request to see its history and delivery targets.
 - **Issues** lets you follow problems you reported, reply to an administrator, mark a fix or reopen a report.
   Administrators can search the queue, reply to one reporter or everyone and resolve or dismiss an issue.
+- **Episode counts on unstarted shows:** a new switch under Settings → Navigation & Cards → Badges shows how many episodes
+  a series or season has on its poster before you start it. It is off by default.
 
 ### Changed
 

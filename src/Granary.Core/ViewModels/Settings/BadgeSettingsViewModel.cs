@@ -35,10 +35,12 @@ public sealed partial class BadgeSettingsViewModel : ObservableObject, IDisposab
     private readonly Dictionary<string, BadgeRowViewModel> _rows = new(StringComparer.Ordinal);
     private string _offeredKey = "";
 
-    public BadgeSettingsViewModel(CardOverlaySettings settings)
+    public BadgeSettingsViewModel(CardOverlaySettings settings, UnstartedCountSetting? unstarted = null)
     {
         _settings = settings;
         _settings.PropertyChanged += OnSettingsChanged;
+        _unstarted = unstarted;
+        _unstarted?.PropertyChanged += OnUnstartedChanged;
         Show();
     }
 
@@ -62,7 +64,7 @@ public sealed partial class BadgeSettingsViewModel : ObservableObject, IDisposab
     public partial IReadOnlyList<BadgeGroupViewModel> Groups { get; private set; } = [];
 
     /// <summary>Reads the badges again, as the page opens: another device may have changed them.</summary>
-    public Task LoadAsync() => _settings.RefreshAsync();
+    public Task LoadAsync() => Task.WhenAll(_settings.RefreshAsync(), _unstarted?.RefreshAsync() ?? Task.CompletedTask);
 
     [RelayCommand]
     private Task PickStyleAsync(OverlayPresetId preset) =>
@@ -80,7 +82,11 @@ public sealed partial class BadgeSettingsViewModel : ObservableObject, IDisposab
         return next == prefs.ItemOf(id) ? Task.CompletedTask : _settings.SetPrefsAsync(prefs.With(id, next));
     }
 
-    public void Dispose() => _settings.PropertyChanged -= OnSettingsChanged;
+    public void Dispose()
+    {
+        _settings.PropertyChanged -= OnSettingsChanged;
+        _unstarted?.PropertyChanged -= OnUnstartedChanged;
+    }
 
     private void OnSettingsChanged(object? sender, PropertyChangedEventArgs e)
     {

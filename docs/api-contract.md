@@ -652,6 +652,7 @@ Profile and device settings live on the server (manifest
 | `player.resume_rewind_seconds`, `player.passout_threshold` | **client_local** (never on the server) | `7`, `3` | resume rewind ([10.5](#105-resume); 0 to 30 s, Granary's default 0), auto-advance streak limit |
 | `ui.next_up_mode`, `ui.disabled_library_ids`, `ui.library_order` | profile | `combined`, –, – | Home row behaviour, hidden libraries, library order |
 | `ui.card_overlays`, `ui.card_overlays_enabled` | profile | server defaults, `true` | card badges ([6.6.1](#661-card-badges)) |
+| `ui.card_unstarted_episode_counts` | profile | `false` | the poster of a series or season not started counts its episodes ([6.6.1](#661-card-badges)); since revision 34, so read in a request of its own, and a server that refuses it (`422`) shows no count and no switch |
 | `ui.card_presentation` | profile, profile_client, profile_device | `{ "poster_size": "standard", "caption": "title_metadata" }` | poster size and caption ([6.6.2](#662-poster-size-and-caption)) |
 | `catalog.hide_unwatched_episode_images`, `catalog.hide_unwatched_episode_overviews` | profile | `false`, `false` | episode spoilers ([6.6.3](#663-episode-spoilers)) |
 | `catalog.show_advisory_age` | profile | `false` | a title's suggested age on its page ([6.6.4](#664-title-pages)) |
@@ -678,8 +679,9 @@ way, so a profile's badges look alike in both.
 - A server whose effective-settings read refuses the keys (`422`) predates them: show its defaults, offer no editing.
 - Since settings manifest revision 25 a poster's top right corner is the watch status's and no badge's (silo-server
   `docs/architecture/card-overlays.md`, the web's `CardWatchStatus`): a check on a watched title, the episodes left on a
-  started series or season (`user_state.watched_count > 0` and `unplayed_count > 0`), nothing otherwise. It is not a
-  setting: every poster draws it whether or not badges are on, a wide card never. Granary draws it so; a badge a stored
+  started series or season (`user_state.watched_count > 0` and `unplayed_count > 0`), and with `ui.card_unstarted_episode_counts` on every
+  episode of one not started (`watched_count` 0, `unplayed_count > 0`); nothing otherwise. Every poster draws it whether
+  or not badges are on, a wide card only the check. Granary draws it so; a badge a stored
   document places `top-right` stands under it. Of that revision Granary does not read yet: the rails `left-edge` and
   `right-edge` (such a badge is drawn in its registry corner), the presets `plate` and `band`, `style`, and uploaded
   badge images.

@@ -172,13 +172,14 @@ public sealed class MediaCardActions
     /// a stale "N left" must not show beside the new state, as the Android app's <c>MediaItemUserState.withPlayed</c>
     /// (silo-android, <c>model/catalog/CatalogModels.kt</c>) sets both counts to zero. That app shows the counts of the
     /// server's next answer; a card here does not say when it was read, so the title counts again with the next session
-    /// or profile.
+    /// or profile. With <paramref name="countsUnstarted"/> a series or season not started counts all its episodes.
     /// </summary>
-    public int? EpisodesLeft(MediaCard card, MediaCardState state)
+    public int? EpisodesLeft(MediaCard card, MediaCardState state, bool countsUnstarted = false)
     {
         ArgumentNullException.ThrowIfNull(card);
         ArgumentNullException.ThrowIfNull(state);
-        return card.ShowsWatchedMark && !state.IsWatched && card.EpisodesLeft is > 0 and var left && !_marked.ContainsKey(card.Id)
+        int? count = card.EpisodesLeft ?? (countsUnstarted ? card.UnstartedEpisodes : null);
+        return card.ShowsWatchedMark && !state.IsWatched && count is > 0 and var left && !_marked.ContainsKey(card.Id)
             ? left
             : null;
     }

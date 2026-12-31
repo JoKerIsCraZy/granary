@@ -98,6 +98,12 @@ public sealed record MediaCard(string Id, string Type, string Title)
     /// </summary>
     public int? EpisodesLeft { get; init; }
 
+    /// <summary>
+    /// The episodes of a series or season the viewer has not started. They are counted in the same corner, only for a profile
+    /// that asked for it (<see cref="Overlays.UnstartedCountSetting"/>).
+    /// </summary>
+    public int? UnstartedEpisodes { get; init; }
+
     public bool IsFavorite { get; init; }
 
     public bool InWatchlist { get; init; }

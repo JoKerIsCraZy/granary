@@ -748,7 +748,8 @@ also walks all live XAML that .NET holds (the reference tracker), so its pause g
   count's pill, each made when a card first needs it (`x:Load`) and sized by Core's `WatchStatusLook` with the artwork
   (`MediaCardView.WatchStatus.cs`). They stand outside the badges' scaled layer, so that the status has the corner itself as
   on the web; the profile's badges for that corner start under it, and the card's own status ("NEW") stays last. What they show is
-  Core's: the mark by the card's session state (`MediaCardActions.StateOf`), the count by `MediaCardActions.EpisodesLeft`,
+  Core's: the mark by the card's session state (`MediaCardActions.StateOf`), the count by `MediaCardActions.EpisodesLeft`
+  (with `UnstartedCountSetting` on, also of a series or season not started, `MediaCard.UnstartedEpisodes`),
   which leaves out every card of a title the session marked watched or unwatched from a card (kept by content id beside
   the session's changes, also for a mark that failed, and dropped with them when the session or profile changes). A
   change that fails goes back to what the session had set before it, or to none: a state kept for it would stand over

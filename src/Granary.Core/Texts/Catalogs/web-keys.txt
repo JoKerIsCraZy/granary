@@ -278,6 +278,8 @@ settingsManifest.player.passout_threshold.label
 settingsManifest.player.resume_rewind_seconds.description
 settingsManifest.player.resume_rewind_seconds.label
 settingsManifest.ui.app_language.description
+settingsManifest.ui.card_unstarted_episode_counts.description
+settingsManifest.ui.card_unstarted_episode_counts.label
 settingsManifest.ui.date_format.option.auto
 settingsManifest.ui.theme_music_enabled.description
 settingsManifest.ui.theme_music_enabled.label
@@ -3733,11 +3735,13 @@ web.settings.cardOverlay.position
 web.settings.cardOverlay.resetBadges
 web.settings.cardOverlay.resetBadgesConfirmDescription
 web.settings.cardOverlay.resetBadgesConfirmTitle
+web.settings.cardOverlay.saveFailed
 web.settings.cardOverlay.showBadges
 web.settings.cardOverlay.showIcon
 web.settings.cardOverlay.someOn
 web.settings.cardOverlay.style
 web.settings.cardOverlay.suppressedHint
+web.settings.cardOverlay.unstartedCountsLoadFailed
 web.settings.currentProfileLink.caption
 web.settings.device.changedCount
 web.settings.device.empty
