@@ -2,6 +2,7 @@ using System.Net.Http.Headers;
 using System.Text.Json;
 using Granary.Core.Api;
 using Granary.Core.Api.Admin;
+using Granary.Core.IO;
 using Granary.Core.ViewModels.Admin;
 using Granary.Tests.Browse;
 using Granary.Tests.Fakes;
@@ -151,6 +152,35 @@ public sealed class AdminDiagnosticsTests
         await vm.DeleteAsync(vm.Selected!);
         Assert.Null(vm.Selected);
         Assert.Empty(vm.Rows);
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void CancellationAfterWritingABundleDiscardsOnlyTheTemporaryCopy(bool throwFromWriter)
+    {
+        var directory = Directory.CreateTempSubdirectory();
+        try
+        {
+            string path = Path.Combine(directory.FullName, "report.gz");
+            File.WriteAllText(path, "existing");
+            using var visit = new CancellationTokenSource();
+            Assert.Throws<OperationCanceledException>(() => SafeFile.WriteWhole(path, temp =>
+            {
+                File.WriteAllText(temp, "private diagnostic report");
+                visit.Cancel();
+                if (throwFromWriter)
+                {
+                    visit.Token.ThrowIfCancellationRequested();
+                }
+            }, cancellationToken: visit.Token));
+            Assert.Equal("existing", File.ReadAllText(path));
+            Assert.Empty(directory.GetFiles("*.tmp"));
+        }
+        finally
+        {
+            directory.Delete(recursive: true);
+        }
     }
 
     [Theory]

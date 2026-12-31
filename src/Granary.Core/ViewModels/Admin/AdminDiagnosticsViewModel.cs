@@ -222,11 +222,8 @@ public sealed partial class AdminDiagnosticsViewModel(ISessionManager session, I
             var bytes = await api.BundleAsync(actor, row.Report, token);
             if (Live(token) && ReferenceEquals(Selected, row))
             {
-                await Task.Run(() => SafeFile.WriteWhole(path, temp =>
-                {
-                    File.WriteAllBytes(temp, bytes);
-                    token.ThrowIfCancellationRequested();
-                }, token.ThrowIfCancellationRequested), token);
+                await Task.Run(() => SafeFile.WriteWhole(path, temp => File.WriteAllBytes(temp, bytes),
+                    cancellationToken: token), token);
             }
         }, AppText.Get("web.admin.diagnostics.detail.downloadFailed")) : Task.CompletedTask;
 }
