@@ -181,7 +181,8 @@ public sealed partial class PlayerPage
             _ = ShowHiddenStillAsync(ViewModel.NextUpStill!, _hiddenStill.Token);
             return;
         }
-        NextUpStillImage.Source = Artwork.Load(ViewModel.NextUpStill, StillWidth);
+        // At the widest the column gets, so it stays sharp in a window made larger.
+        NextUpStillImage.Source = Artwork.Load(ViewModel.NextUpStill, (int)PlayingNextLayout.WidestColumn);
     }
 
     // As wide as the column at this size; the widest there is until the page has one.

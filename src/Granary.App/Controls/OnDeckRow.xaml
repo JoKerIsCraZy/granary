@@ -27,11 +27,11 @@
         <StackPanel x:Name="Arrows" Orientation="Horizontal" Spacing="4" HorizontalAlignment="Right" Visibility="Collapsed">
             <Button x:Name="PreviousButton" Style="{StaticResource SiloHudIconButtonStyle}" IsTabStop="False" Click="OnPreviousClick"
                     AutomationProperties.Name="{x:Bind t:AppText.Get('web.player.upNext.onDeckScrollBack')}">
-                <PathIcon Width="22" Height="22" Data="{x:Bind controls:HudIcons.Draw('ChevronLeft', 22)}" />
+                <controls:HudIcon Shape="ChevronLeft" Size="22" />
             </Button>
             <Button x:Name="NextButton" Style="{StaticResource SiloHudIconButtonStyle}" IsTabStop="False" Click="OnNextClick"
                     AutomationProperties.Name="{x:Bind t:AppText.Get('web.player.upNext.onDeckScrollForward')}">
-                <PathIcon Width="22" Height="22" Data="{x:Bind controls:HudIcons.Draw('ChevronRight', 22)}" />
+                <controls:HudIcon Shape="ChevronRight" Size="22" />
             </Button>
         </StackPanel>
 
