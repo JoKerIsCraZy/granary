@@ -574,6 +574,20 @@ differently; a text only Granary has keeps its English under a key of its own. A
 - **`Accept-Language`**: `ClientIdentityHandler` puts the language on screen on every request to a Silo server
   (docs/api-contract.md, 6.4).
 
+## Home Screen settings
+
+`HomeScreenViewModel` binds a visit to one server, account and profile. Leaving Settings or changing the profile
+discards its rows, candidates, previews and import plan. The view uses the editor's typed row models and the shared
+`SmartRuleEditor` for custom filters. `HomeRecipe` keeps unrecognised fields while changing the selected parameters.
+A normal write uses `HomeOverrides` to compare the complete settings list with the changed rows. It preserves
+override IDs and untouched server defaults. Home and library listeners receive a viewer-state change even if a
+write's reply was lost. The editor re-reads current values before allowing another edit.
+
+`HomeLayoutTransfer` parses bounded files, matches libraries, separates portable personal rows from server-specific
+overrides, and prepares a confirmation for the current visit. Files contain user-facing row names and filters.
+A file from a different server cannot patch that server's defaults by reusing an ID. The native file picker opens
+or saves local JSON only. The app never follows links in imported rows.
+
 ## Settings search
 
 The search box of the settings' sidebar (docs/ui-design.md, Settings) finds what the pages show without a list of its own,
@@ -639,6 +653,15 @@ where Silo's web keeps one by hand (lib/userSettingsNav.ts):
   pairing key's id is answered with the receiver's, anything else, or another key, with a plain `close unauthorized`.
   Only a phone with the key (the code it scanned) gets further, and every frame after is sealed under that key; a
   phone on another server stays connected but sees and controls nothing.
+
+## Client diagnostics
+
+`AdminDiagnosticsViewModel` keeps the applied query with its cursor stack. The view owns the draft and file picker.
+`AdminPageModel` cancels the visit on a change of administrator, server or profile, including open report details.
+The settings snapshot contributes only its validator, matched to the displayed switch value. No log line contains
+the manifest, report or session IDs. A download stays on the authenticated proxy. Before replacing the selected
+file Granary checks the media type, gzip header, 64 MiB limit, supplied size and optional SHA-256. It never opens
+files from a report.
 
 ## Issue reports
 
@@ -762,10 +785,10 @@ also walks all live XAML that .NET holds (the reference tracker), so its pause g
   recycle pool and the pool to the repeater, so the walk from a Granary control at the root took in the whole repeater.
   Placeholders never come back once their titles arrive, so each grid kept a pool of skeletons, and each of them walked
   the grid's thousands of references: 1.15 of 1.6 million references per collection. Guarded by `TemplateRootTests`.
-- The watch status in a card's top right corner (`MediaCard.ShowsWatchedMark`, `EpisodesLeft`) is two fixed elements every
-  card has, the watched mark and the count's pill, of which `ShowState` shows one or none. They are the corner's first
-  children, so that the status has the corner itself as on the web; the profile's badges for that corner are put in after
-  them (`ShowBadges` fills from `WatchStatusParts` on) and the card's own status ("NEW") stays last. What they show is
+- The watch status in a card's top right corner (`MediaCard.ShowsWatchedMark`, `EpisodesLeft`) is the watched mark or the
+  count's pill, each made when a card first needs it (`x:Load`) and sized by Core's `WatchStatusLook` with the artwork
+  (`MediaCardView.WatchStatus.cs`). They stand outside the badges' scaled layer, so that the status has the corner itself as
+  on the web; the profile's badges for that corner start under it, and the card's own status ("NEW") stays last. What they show is
   Core's: the mark by the card's session state (`MediaCardActions.StateOf`), the count by `MediaCardActions.EpisodesLeft`,
   which leaves out every card of a title the session marked watched or unwatched from a card (kept by content id beside
   the session's changes, also for a mark that failed, and dropped with them when the session or profile changes). A
@@ -1645,6 +1668,14 @@ panel follow it. It joins or opens the room over HTTP and keeps the room socket 
   in the sheet, a failed step after it only logged once the room stands. The read of the server's rooms an attach
   starts is waited for by nobody, so it catches everything too, and `WatchPartyFeature` drops an answer read for the
   server and profile before.
+
+## Scheduled tasks
+
+`AdminTasksViewModel` keeps visible tasks separate from the activity indicator's internal workers. Its page reads
+the list or the open task every 30 seconds, every 3 during a run. It keeps row identities across updates, suspends
+polling during edits and cancels the visit on exit. Each command carries the opening account and profile and makes a
+single attempt. Schedule edits require a strong ETag from a separate read. A conflict preserves the draft and requires
+the administrator to review and accept a new revision before submitting again.
 
 ## Server activity
 
