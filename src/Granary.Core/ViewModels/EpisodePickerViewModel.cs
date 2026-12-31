@@ -16,19 +16,21 @@ public sealed partial class EpisodePickerViewModel : ObservableObject
 
     private readonly ItemPageViewModel _page;
     private readonly IReadOnlyList<Episode> _rows;
+    private readonly string? _targetId;
     private IReadOnlyList<EpisodeMatch> _found = [];
     private int _limit = PageSize;
 
     internal EpisodePickerViewModel(ItemPageViewModel page, IReadOnlyList<Episode> rows, IReadOnlyList<DetailEpisodeEntry> entries, int range,
-        string? targetCode)
+        string? targetId, string targetCode)
     {
         _page = page;
         _rows = rows;
+        _targetId = targetId;
         Ranges = [.. Enumerable.Range(0, SeriesNavigation.LastRange(entries.Count) + 1).Select(i => new EpisodeRangeChoice(i,
             SeriesNavigation.RangeLabel(entries, i), i == range,
             entries.Skip(i * SeriesNavigation.EpisodesPerRange).Take(SeriesNavigation.EpisodesPerRange)
                 .All(entry => entry is DetailEpisode { Card.IsWatched: true })))];
-        NextUpText = targetCode is null ? "" : $"{AppText.Get("web.home.rows.kinds.nextUp")} {targetCode}";
+        NextUpText = targetId is null ? "" : $"{AppText.Get("web.home.rows.kinds.nextUp")} {targetCode}";
         LatestText = rows.Count == 0 ? "" : $"{AppText.Get("web.notifications.series.sortLatestEpisode")} {DetailText.EpisodeCode(rows[^1])}";
     }
 
@@ -71,7 +73,11 @@ public sealed partial class EpisodePickerViewModel : ObservableObject
         _page.OpenEpisode(match.Id);
     }
 
-    public void ShowNextUp() => _page.ShowTargetCommand.Execute(null);
+    /// <summary>Next up puts its episode in the page's hero; under the series it only shows it in the row.</summary>
+    public bool NextUpOpensEpisode => _page.TargetTakesHero;
+
+    /// <summary>The episode <see cref="NextUpText"/> names, also when the page has another to play by now.</summary>
+    public void ShowNextUp() => _page.ShowTarget(_targetId);
 
     public void OpenLatest()
     {

@@ -699,7 +699,8 @@ public sealed partial class ItemDetailViewModel : ObservableObject
         }
         ShowEpisodes(collection.Items);
         ShowMetaLine(listedEpisodes: collection.Items.Count);
-        InfoSections = DetailFacts.InfoSections(item, listedEpisodes: collection.Items.Count);
+        // The season's panel may have read its details meanwhile.
+        InfoSections = DetailFacts.InfoSections(_item ?? item, listedEpisodes: collection.Items.Count);
         ShowPlayAction();
         StartPlacing(server, item.SeriesId, item.SeasonNumber, collection.Items, generation, cancellationToken);
     }

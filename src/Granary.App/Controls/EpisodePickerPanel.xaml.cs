@@ -14,7 +14,8 @@ namespace Granary.App.Controls;
 
 /// <summary>What was picked in the dialog, to be done once it is gone.</summary>
 /// <param name="OpensEpisode">It puts an episode in the page's hero; otherwise it only moves the row.</param>
-internal sealed record EpisodePick(bool OpensEpisode, Action Run);
+/// <param name="ByKeyboard">Picked with the keyboard or a remote, whichever way the dialog was opened.</param>
+internal sealed record EpisodePick(bool OpensEpisode, bool ByKeyboard, Action Run);
 
 /// <summary>The picker's dialog content; <see cref="ShowAsync"/> shows it and gives what the viewer picked.</summary>
 public sealed partial class EpisodePickerPanel : UserControl
@@ -115,30 +116,33 @@ public sealed partial class EpisodePickerPanel : UserControl
     {
         if (sender is Button { Tag: EpisodeRangeChoice range })
         {
-            _picked?.Invoke(new EpisodePick(false, () => Picker.ShowRange(range)));
+            _picked?.Invoke(new EpisodePick(false, IsByKeyboard(sender), () => Picker.ShowRange(range)));
         }
     }
 
-    private void OnNextUpClick(object sender, RoutedEventArgs e) => _picked?.Invoke(new EpisodePick(false, Picker.ShowNextUp));
+    private void OnNextUpClick(object sender, RoutedEventArgs e) =>
+        _picked?.Invoke(new EpisodePick(Picker.NextUpOpensEpisode, IsByKeyboard(sender), Picker.ShowNextUp));
 
-    private void OnLatestClick(object sender, RoutedEventArgs e) => _picked?.Invoke(new EpisodePick(true, Picker.OpenLatest));
+    private void OnLatestClick(object sender, RoutedEventArgs e) => _picked?.Invoke(new EpisodePick(true, IsByKeyboard(sender), Picker.OpenLatest));
 
-    private void OnMatchClick(object sender, RoutedEventArgs e) => Open((sender as FrameworkElement)?.DataContext as EpisodeMatch);
+    private void OnMatchClick(object sender, RoutedEventArgs e) => Open((sender as FrameworkElement)?.DataContext as EpisodeMatch, IsByKeyboard(sender));
 
     private void OnSearchKeyDown(object sender, KeyRoutedEventArgs e)
     {
         if (e.Key == VirtualKey.Enter && Picker.First is { } first)
         {
             e.Handled = true;
-            Open(first);
+            Open(first, byKeyboard: true);
         }
     }
 
-    private void Open(EpisodeMatch? match)
+    private static bool IsByKeyboard(object sender) => sender is Control { FocusState: FocusState.Keyboard };
+
+    private void Open(EpisodeMatch? match, bool byKeyboard)
     {
         if (match is not null)
         {
-            _picked?.Invoke(new EpisodePick(true, () => Picker.Open(match)));
+            _picked?.Invoke(new EpisodePick(true, byKeyboard, () => Picker.Open(match)));
         }
     }
 

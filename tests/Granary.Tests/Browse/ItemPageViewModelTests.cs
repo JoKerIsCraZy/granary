@@ -460,6 +460,67 @@ public sealed class ItemPageViewModelTests
     }
 
     [Fact]
+    public async Task ThePickersNextUp_ShowsTheEpisodeItNames()
+    {
+        LongSeason(120, "e73", watched: 72);
+        LongSeasonsEpisode(12);
+        LongSeasonsEpisode(73);
+        var page = await _fixture.LoadPageAsync(SeriesId);
+        var picker = page.CreatePicker();
+
+        // Under the series it only comes into view.
+        Assert.False(picker.NextUpOpensEpisode);
+        page.ShowRange(0);
+        picker.ShowNextUp();
+        Assert.Equal((1, false), (page.Range, page.ShowsEpisode));
+
+        picker.Query = "12";
+        picker.Open(picker.First!);
+        await page.Choosing;
+        picker = page.CreatePicker();
+        // Another episode is next by the time it is picked.
+        _fixture.Get(ItemPath(SeriesId), Ok(Series.Replace(EpisodeId, "e74", StringComparison.Ordinal)
+            .Replace("\"play_season_number\": 3", "\"play_season_number\": 1", StringComparison.Ordinal)));
+        page.Activate();
+        _fixture.Stops.Track(Task.CompletedTask);
+        _fixture.Clock.Advance(ItemDetailViewModel.RefreshDelay);
+        await page.Main.Refreshing;
+        Assert.Equal("S01E74", page.TargetCode);
+
+        Assert.True(picker.NextUpOpensEpisode);
+        Assert.Equal("Next up S01E73", picker.NextUpText);
+        picker.ShowNextUp();
+        await page.Choosing;
+        Assert.Equal("e73", page.Hero.ContentId);
+    }
+
+    [Fact]
+    public async Task ARefreshOlderThanTheSeasonsDetails_IsReadAgain()
+    {
+        _fixture.Series().Season();
+        var page = await _fixture.LoadPageAsync(SeriesId);
+        page.Activate();
+        var season = page.Season!;
+        var (held, list) = ItemDetailFixture.Held();
+        _fixture.Get(SeasonItemEpisodesPath(Season3Id), held, Ok(SeasonEpisodes));
+        _fixture.Stops.Track(Task.CompletedTask);
+        _fixture.Clock.Advance(ItemDetailViewModel.RefreshDelay);
+        var refresh = season.Refreshing;
+        Assert.False(refresh.IsCompleted);
+
+        // The panel reads the season's details while the refresh waits: another episode is next by then.
+        _fixture.Get(ItemPath(Season3Id), Ok(Season.Replace(EpisodeId, Episode2Id, StringComparison.Ordinal)));
+        page.ToggleSeasonPanelCommand.Execute(null);
+        await (season.ReadSeasonDetailsCommand.ExecutionTask ?? Task.CompletedTask);
+        Assert.Equal(Episode2Id, season.PlayTargetId);
+        list.SetResult(await Ok(SeasonEpisodes)());
+        await refresh;
+
+        Assert.Equal(Episode2Id, season.PlayTargetId);
+        Assert.Equal(2, _fixture.Silo.SentTo(HttpMethod.Get, ItemPath(Season3Id)).Count());
+    }
+
+    [Fact]
     public async Task TheSeasonsPanel_ReadsItsDetailsAsItOpens_AndClosesWithTheSeason()
     {
         _fixture.Series().Season();

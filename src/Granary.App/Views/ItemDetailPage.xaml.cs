@@ -81,7 +81,8 @@ public sealed partial class ItemDetailPage : Page, IArrivalFocus
         }
     }
 
-    private void OnBackdropOpened(object sender, RoutedEventArgs e) => Backdrop.Opacity = 1;
+    // Not an episode's picture that arrives once the page is back at a series without one: x:Bind skips the null and leaves it.
+    private void OnBackdropOpened(object sender, RoutedEventArgs e) => Backdrop.Opacity = ViewModel.BackdropUrl is null ? 0 : 1;
 
     // Another picture fades in over its placeholder, as the first did.
     private void OnPageChanged(object? sender, PropertyChangedEventArgs e)
@@ -90,6 +91,9 @@ public sealed partial class ItemDetailPage : Page, IArrivalFocus
         {
             case nameof(ItemPageViewModel.BackdropUrl):
                 Backdrop.Opacity = 0;
+                break;
+            case nameof(ItemPageViewModel.PendingEpisodeId) when ViewModel.PendingEpisodeId is null:
+                DropFocusWithoutEpisode();
                 break;
             // The picked episode is in the hero: with the keyboard or a remote, on to its Play. Once the hero is laid out.
             case nameof(ItemPageViewModel.Hero) when _focusesPlay && ViewModel.ShowsEpisode:
@@ -108,7 +112,12 @@ public sealed partial class ItemDetailPage : Page, IArrivalFocus
         {
             PageScroller.ChangeView(null, 0, null);
         }
+        DropFocusWithoutEpisode();
     }
+
+    // A pick that opened nothing (the episode shown already, or one that could not be read) moves no later focus. Once the
+    // pick has run, or the episode read is in the hero.
+    private void DropFocusWithoutEpisode() => DispatcherQueue.TryEnqueue(() => _focusesPlay &= ViewModel.PendingEpisodeId is not null);
 
     // The API names only YouTube's video key; the trailer plays over the window in YouTube's own player (TrailerOverlay).
     private void OnTrailerClick(object sender, RoutedEventArgs e)

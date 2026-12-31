@@ -251,6 +251,7 @@ public sealed partial class ItemDetailViewModel
         var cancellationToken = run.Token;
         int generation = _generation;
         int edits = _watchEdits;
+        bool hadDetails = _hasDetails;
         var images = _imageParameters;
         try
         {
@@ -274,9 +275,9 @@ public sealed partial class ItemDetailViewModel
                 _watchStateStale = true;
                 return;
             }
-            if (edits != _watchEdits || _isChangingWatched)
+            if (edits != _watchEdits || _isChangingWatched || hadDetails != _hasDetails)
             {
-                // Older than the page's own change: read again once that is done.
+                // Older than the page's own change, or than the season's details its panel read: read again once that is done.
                 _watchStateStale = true;
                 if (!_isChangingWatched)
                 {

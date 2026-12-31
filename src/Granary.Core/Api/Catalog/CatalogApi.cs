@@ -191,7 +191,7 @@ public sealed class CatalogApi(SiloHttp http)
         http.SendAsync(inWatchlist ? HttpMethod.Put : HttpMethod.Delete, server, $"api/v2/watchlist/{Segment(itemId)}", SiloAuth.Profile, cancellationToken);
 
     /// <summary>
-    /// Sets profile <paramref name="profileId"/>'s stars for a movie or series, 1 to 5 (PUT), replacing any earlier rating.
+    /// Sets profile <paramref name="profileId"/>'s rating of a movie or series, 1 to 10 (PUT), replacing any earlier rating.
     /// Non-retryable: a repeat refreshes the profile's recommendations again. The server passes the change on to the
     /// profile's watch providers. While the server acts as another profile it throws <see cref="ProfileChangedException"/> unsent.
     /// </summary>
