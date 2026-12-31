@@ -1509,7 +1509,7 @@ In the full player:
 
 | Pad | Does |
 |---|---|
-| A | On the picture: plays or pauses, and the bar shows. While Skip Intro (or Recap, Credits, Preview) or the next episode's card shows: that, rather than pausing; the prompt has focus from the moment it appears (Player, "Skip pill"), and A takes it also when it could not get focus. A pill that comes back with the controls after its 10 s takes no focus and A only while focus is on it. Left and Right still seek then, and Up and Down bring the bar. On a control: presses it. |
+| A | On the picture: plays or pauses, and the bar shows. While Skip Intro (or Recap, Credits, Preview) shows: that, rather than pausing; the prompt has focus from the moment it appears (Player, "Skip pill"), and A takes it also when it could not get focus. A pill that comes back with the controls after its 10 s takes no focus and A only while focus is on it. Left and Right still seek then, and Up and Down bring the bar. On a control: presses it. |
 | X | Plays or pauses, wherever focus is. |
 | B | An open menu or panel closes, then the shown bar hides, then the player closes, as a remote's Back (so paused, where a hidden bar would leave a still picture, it closes at once). |
 | D-pad left and right, left stick | On the picture: a seek. Each press adds the profile's skip step; held, the steps grow (half a minute after 1.5 s, a minute after 3 s, three after 5 s, five after 8 s). The seek bar shows where it would land, as during a drag, and one seek is sent half a second after the last step. A seek stops at the title's start and at its end: held on, it stays there, and a step the other way counts from there at once, not after all that was pressed beyond it. On a control: move focus; on the seek bar, seek. |
@@ -1732,7 +1732,9 @@ entry is chosen, and a controller's bumpers, which go from the chosen entry, do 
   its own scale, so the percentage is only comparable within one source; turn the source line on to see which one it
   is.", and Show marker source, "Show where the skip came from above the Skip Intro button: Silo's own detection, a
   person, or the provider that supplied the marker.", both switches off by default and left out on a server from before
-  settings contract 24, as on the web; auto-skip recaps and credits), Next episode (start next at preview, auto-play),
+  settings contract 24, as on the web; auto-skip recaps and credits), Next episode ("Show Next Up": Off, At end,
+  or 10 or 30 seconds, 1 or 2 minutes before end, and a time another client stored; Off only where the server knows
+  `playback.next_up_enabled`, settings contract 33; then auto-play),
   Seek controls (rewind and fast-forward intervals).
 - **Player buttons** (`PlayerButtonsSettingsViewModel` on `PlayerButtonsLayout`; Granary's own, Silo's clients have no
   such editor): which buttons the right of the player's bar shows, and in which order, laid out as Navigation & Cards →
@@ -2673,8 +2675,8 @@ the previous page. An unsupported, encrypted or damaged file offers a retry and 
   reconnect or a new plan (quality, track, seek) leaves the countdown running. Run out while the next episode loads, it
   pauses that as it starts; during the Playing Next countdown, the countdown stops and the screen waits. Run out after
   playback failed, the timer just ends: Retry plays as usual. End of episode lets what
-  plays run to its end and holds the next episode back: the card shows "UP NEXT" without counting, and at the end the
-  Playing Next screen waits with Play Next Up, as with auto-play off; the timer is off then, and an episode started from there
+  plays run to its end and holds the next episode back: at the end the Playing
+  Next screen waits with Play Next Up, as with auto-play off; the timer is off then, and an episode started from there
   plays on as usual. Another episode started before the end (next, previous) takes End of episode along. A movie's end leaves
   the player as always, which ends a duration still running. Leaving the player ends the timer; the minimized bar and the mini view have no button, and the
   timer runs on there. In a Watch Party, a duration that runs out leaves the room, which plays on for the others, as
@@ -2962,7 +2964,7 @@ the previous page. An unsupported, encrypted or damaged file offers a retry and 
   pill comes back, without the fill, whenever the controls show while playback is still in its part, and hides again
   with them, focus on it or not (it holds them no longer than the web's does), as the web's untimed offer (Silo's design
   for intro skipping, `ask`); it is gone once playback leaves the part, and seeking back in offers it with its 10 s
-  again. While the next episode's card shows, the pill is hidden and its time stands.
+  again. While the Playing Next screen shows, the pill is hidden and its time stands.
   That offer takes no focus and gives up the focus the timed pill had; Esc, a remote's Back and a pad's B are not its,
   nor are OK, Space and A from elsewhere: only with focus on it (Tab, or the arrows from the controls) do Enter, Space,
   OK and A press it, as on the web; without focus Space plays and pauses, and over every other pill and focused button
@@ -2981,8 +2983,7 @@ the previous page. An unsupported, encrypted or damaged file offers a retry and 
   until playback reaches it, so a pick never skips what is no longer marked (Watch Intro stays, it only goes back).
   The two switches are read as a title starts, as the other skip settings, so a change applies from the next title.
   A pill takes focus when it appears (all but the Skip Intro back with the controls), as the intro pill of Silo's TV
-  app (`TvIntroAutoSkipBanner`), and so does Play Next Up
-  of the next episode's card: Enter, a remote's OK and a game controller's A press what shows, with its ring after a key
+  app (`TvIntroAutoSkipBanner`): Enter, a remote's OK and a game controller's A press what shows, with its ring after a key
   or the pad. Only from the picture: a control the viewer is on, an open menu, a panel and the marker editor keep focus,
   and so does a seek being made (a drag, a pad's seek). When the controls hide, focus leaves even a button the
   mouse pressed. A visible timed prompt takes it, otherwise it returns to the picture. The other keys
@@ -2990,7 +2991,7 @@ the previous page. An unsupported, encrypted or damaged file offers a retry and 
   focus is the picture's again (`PlayerPage.SkipPrompt.cs`).
 - **Plan change** (Granary's own; `PlayerViewModel.PlanChange`): while the stream is planned anew, Granary's mark runs
   its loading loop in the skip pill's corner: 32 px on a 44 px disc (black 45 %), 28 px off the corner, above the bar
-  while the controls show and above the skip pill or the next episode's card, 12 px apart, when one shows; hidden in the
+  while the controls show and above the skip pill, 12 px apart, when it shows; hidden in the
   mini view and the bar. It counts what the web counts as `replanning || replacing`: a quality, another file, an audio
   or subtitle track the stream cannot switch to itself (leaving a burn-in, a subtitle the viewer added), a seek outside
   what the stream holds, and a new attempt after the server lost the session. It shows from the request until the new
@@ -2999,11 +3000,9 @@ the previous page. An unsupported, encrypted or damaged file offers a retry and 
   and the settings button's "…" show the change. Screen readers hear "Switching quality", "Switching version",
   "Switching audio", "Switching subtitles", "Seeking" or "Restarting playback" once per change, when it has lasted
   500 ms, in the mini view and the bar too.
-- **Next episode** (the web's NextEpisodeOverlay and PlayingNextScreen):
-  - At the credits a card replaces the skip pill: black at 80 %, radius 8, "UP NEXT IN 34S" (12 px, white 60 %),
-    "S1:E4 — Title" (14 px medium), Play Next Up (white, black text) and Cancel (outlined), both rounded 4. It counts the
-    playback left, as the apps do.
-  - 30 s before the end of an episode the "Playing Next" screen takes the page: its still blurred and darkened behind,
+- **Next episode** (the web's PlayingNextScreen):
+  - As long before the end of an episode as Show Next Up says (30 s by default; "At end" only there), whatever its credits,
+    the "Playing Next" screen takes the page: its still blurred and darkened behind,
     "PLAYING NEXT", or "STILL WATCHING?" where the Still watching prompt holds the countdown back (11 px, wide spacing, white 40 %), the still (16:9, radius 16, up to 38 % of the page high, 400 px at most; asked of the server as wide as it can be drawn, as the web's `upNext` widths), the
     series (18 px bold), "S1:E4 — Title", the air date and runtime, two lines of overview (left out for an episode not
     started while the profile hides descriptions, and its still blurred while it hides images, as on cards), the Play Next Up pill in
@@ -3011,13 +3010,15 @@ the previous page. An unsupported, encrypted or damaged file offers a retry and 
     once the episode has ended a 10 s ring in the accent with the seconds; "Auto-play is on" switches the profile's
     `playback.auto_play_next`. On Deck (Continue Watching without this series) runs along the bottom; Close (Esc) top
     right. The video plays on in a 320 px window top left (radius 16), a click on it returns to it; it fades out at
-    the end. Enter plays the next episode.
+    the end. Enter plays the next episode. With Show Next Up off there is no screen: the episode plays to its end and the
+    player goes back, as after a movie.
   - Without a next episode the screen says "You've finished {series}" with Back. A movie's end goes back outside a shuffle.
-  - During **Shuffle** the same card and screen offer the server's next pick for movies and episodes alike. The
+  - During **Shuffle** the same screen offers the server's next pick for movies and episodes alike, also with Show Next
+    Up off. The
     web's `ShufflePlayingNext` names the scope in a pill ("Shuffling Lupin · Season 2") above "UP NEXT AT RANDOM".
     A movie shows its title and backdrop. An episode shows its own series, still and code or air date with the
     profile's spoiler protection. Pick Another beside Play Next Up exchanges the pick and a new title gets the
-    full countdown. Cancel or a click on the small video turns away the prompt until the end and stops auto-play
+    full countdown. A click on the small video turns away the prompt until the end and stops auto-play
     for this pick. Stop shuffling under the buttons ends the shuffle and exits. With only this title left or
     nothing playable the screen says Finished and waits. A title chosen from On Deck plays normally. A pick streams
     even when this PC has its download: a download is one file and does not know the pick's other parts.
@@ -3072,7 +3073,7 @@ the previous page. An unsupported, encrypted or damaged file offers a retry and 
   - a double click is told from its two clicks (`PlayerClicks`, within Windows' double-click time): the first shows the
     cursor and takes the shield away, so WinUI sees only the second and reports a click;
   - the click or tap goes to what WinUI had under the pointer as the press began, before the controls came up: the
-    picture, which plays, pauses or goes full screen as ever, or a button (the skip pill, the next episode's card),
+    picture, which plays, pauses or goes full screen as ever, or a button (the skip pill),
     which is pressed as a screen reader presses it; anything else gets no click, the viewer having aimed at what they
     could not see;
   - a finger or a pen always shows the cursor, so what it touches next is WinUI's again;
@@ -3103,7 +3104,7 @@ the previous page. An unsupported, encrypted or damaged file offers a retry and 
   OK on the minimized bar's picture); while a skip pill shows, OK on hidden
   controls does what the pill says instead (Skip Intro, Recap, Credits, Preview, or Watch Intro) and the controls stay
   away, and with the controls shown OK presses the pill too, which has focus since it appeared (see "Skip pill"; before,
-  OK then went to Play/Pause); OK on the next episode's card plays it, Play Next Up having focus; in the mini view OK lands
+  OK then went to Play/Pause); in the mini view OK lands
   on its own Play/Pause. From then until the controls hide, with focus on one of them,
   the arrows move between them (past the volume slider, which Tab still reaches; Down from the seek bar lands on
   Play/Pause); they hide after 5 s without a key, focus or not, as on Silo's TV app, and focus goes back to the picture.

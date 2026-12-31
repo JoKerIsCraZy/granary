@@ -947,6 +947,110 @@
       "value": "No se pudo actualizar la notificación"
     }
   ],
+  "settings.nextUp.atEnd": [
+    {
+      "type": 0,
+      "value": "Al final"
+    }
+  ],
+  "settings.nextUp.minutesBeforeEnd": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " minuto antes del final"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " de minutos antes del final"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " minutos antes del final"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "settings.nextUp.secondsBeforeEnd": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " segundo antes del final"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " de segundos antes del final"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " segundos antes del final"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "settings.nextUp.title": [
+    {
+      "type": 0,
+      "value": "Mostrar Próximos"
+    }
+  ],
+  "settings.off": [
+    {
+      "type": 0,
+      "value": "Desactivado"
+    }
+  ],
   "settingsManifest.catalog.hide_unwatched_episode_images.description": [
     {
       "type": 0,
@@ -47102,87 +47206,6 @@
       "value": "Minimizar reproductor"
     }
   ],
-  "web.player.nextEpisode.countdown": [
-    {
-      "type": 6,
-      "value": "count",
-      "options": {
-        "one": {
-          "value": [
-            {
-              "type": 0,
-              "value": "A continuación en "
-            },
-            {
-              "type": 7
-            },
-            {
-              "type": 0,
-              "value": " s"
-            }
-          ]
-        },
-        "many": {
-          "value": [
-            {
-              "type": 0,
-              "value": "A continuación en "
-            },
-            {
-              "type": 7
-            },
-            {
-              "type": 0,
-              "value": " s"
-            }
-          ]
-        },
-        "other": {
-          "value": [
-            {
-              "type": 0,
-              "value": "A continuación en "
-            },
-            {
-              "type": 7
-            },
-            {
-              "type": 0,
-              "value": " s"
-            }
-          ]
-        }
-      },
-      "offset": 0,
-      "pluralType": "cardinal"
-    }
-  ],
-  "web.player.nextEpisode.episodeLine": [
-    {
-      "type": 0,
-      "value": "T"
-    },
-    {
-      "type": 1,
-      "value": "season"
-    },
-    {
-      "type": 0,
-      "value": ":E"
-    },
-    {
-      "type": 1,
-      "value": "episode"
-    },
-    {
-      "type": 0,
-      "value": " — "
-    },
-    {
-      "type": 1,
-      "value": "title"
-    }
-  ],
   "web.player.quality.auto": [
     {
       "type": 0,
@@ -52624,18 +52647,6 @@
     {
       "type": 0,
       "value": "No se pudo guardar la tasa de bits máxima"
-    }
-  ],
-  "web.settings.playback.nextEpisode.previewDescription": [
-    {
-      "type": 0,
-      "value": "Inicia el siguiente episodio cuando el actual llegue al avance del próximo episodio, en lugar de esperar a los créditos finales."
-    }
-  ],
-  "web.settings.playback.nextEpisode.previewLabel": [
-    {
-      "type": 0,
-      "value": "Pasar al siguiente en el avance"
     }
   ],
   "web.settings.playback.nextEpisode.title": [

@@ -69,13 +69,12 @@ public sealed class ExtraPlaybackTests
         navigation.NavigateTo(AppRoute.Player);
         await player.StartAsync(PlayRequest.FromStart(ExtraId));
 
-        // It plays on through the credits (10000 s) and the last 30 s, where an episode shows its card and Playing Next.
+        // It plays on through the last 30 s, where an episode shows Playing Next.
         _fixture.Engine.RaiseState(Frame(12.5));
         for (double seconds = 9990; seconds <= 10199; seconds += 1)
         {
             _fixture.Time.Advance(TimeSpan.FromSeconds(1));
             _fixture.Engine.RaiseState(Frame(seconds));
-            Assert.False(player.IsNextUpCardShown, $"the card at {seconds} s");
             Assert.False(player.IsNextUpScreenShown, $"the screen at {seconds} s");
         }
         _fixture.Engine.RaiseEnded(new PlaybackEnded(PlaybackEndReason.EndOfFile, null));
