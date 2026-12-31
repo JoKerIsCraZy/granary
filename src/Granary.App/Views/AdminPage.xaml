@@ -72,6 +72,12 @@
                                     </Border>
                                 </Grid>
                             </ListViewItem>
+                            <ListViewItem Tag="diagnostics" AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.shell.nav.page.diagnostics.label')}">
+                                <StackPanel Orientation="Horizontal" Spacing="12">
+                                    <FontIcon Glyph="&#xE9D9;" FontSize="14" />
+                                    <TextBlock Text="{x:Bind t:AppText.Get('web.admin.shell.nav.page.diagnostics.label')}" FontSize="14" />
+                                </StackPanel>
+                            </ListViewItem>
                             <ListViewItem Tag="insights" AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.shell.nav.page.insights.label')}">
                                 <StackPanel Orientation="Horizontal" Spacing="12">
                                     <FontIcon Glyph="&#xE9D2;" FontSize="14" />
@@ -116,6 +122,18 @@
                                 <StackPanel Orientation="Horizontal" Spacing="12">
                                     <FontIcon Glyph="&#xE716;" FontSize="14" />
                                     <TextBlock Text="{x:Bind t:AppText.Get('web.admin.shell.nav.page.users.label')}" FontSize="14" />
+                                </StackPanel>
+                            </ListViewItem>
+                        </ListView>
+                        <TextBlock Text="{x:Bind ConfigureHeading}" Margin="8,16,0,6" FontFamily="{StaticResource SiloFontSemiBold}"
+                                   FontWeight="SemiBold" FontSize="11" CharacterSpacing="150" Foreground="{StaticResource SiloMutedBrush}"
+                                   AutomationProperties.HeadingLevel="Level2" />
+                        <ListView x:Name="ConfigurePages" SelectionMode="Single" SelectionChanged="OnPageSelected"
+                                  AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.shell.nav.section.configure')}">
+                            <ListViewItem Tag="tasks" AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.shell.nav.page.scheduledTasks.label')}">
+                                <StackPanel Orientation="Horizontal" Spacing="12">
+                                    <FontIcon Glyph="&#xE823;" FontSize="14" />
+                                    <TextBlock Text="{x:Bind t:AppText.Get('web.admin.shell.nav.page.scheduledTasks.label')}" FontSize="14" />
                                 </StackPanel>
                             </ListViewItem>
                         </ListView>

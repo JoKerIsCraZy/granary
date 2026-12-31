@@ -5,7 +5,8 @@ using Granary.Core.ViewModels.Detail;
 
 namespace Granary.Core.ViewModels;
 
-// The profile's stars for a movie or series, as the web's StarRating: a star sets that rating, the current star clears it.
+// The profile's rating of a movie or series, as the web's StarRating: 1 to 10, shown as five stars with half stars. What a
+// click makes of it is RatingScore's.
 // The stars change at once; the app's one writer for the title sends them (RatingWrites). Once its writes are done the page
 // shows what the server keeps, so a refused click goes back with the reason, unless a newer click came after it, as
 // Android's setRating keeps only the newest write's outcome. The writes are made for the profile the title was read for.
@@ -23,32 +24,31 @@ public sealed partial class ItemDetailViewModel
     [ObservableProperty]
     public partial bool CanRate { get; private set; }
 
-    /// <summary>The profile's stars for the title as the page shows them, 1 to 5; 0 when it has none.</summary>
+    /// <summary>The profile's rating of the title as the page shows it, 1 to 10 (7 is 3.5 stars); 0 when it has none.</summary>
     [ObservableProperty]
     public partial int UserRating { get; private set; }
 
     /// <summary>
-    /// Rates the title with <paramref name="stars"/> (1 to 5), or clears the rating when they are the current ones. Ends once
-    /// the title's writes are all done.
+    /// Rates the title <paramref name="score"/> (1 to 10), or clears the rating with 0. The rating it has already is not sent
+    /// again. Ends once the title's writes are all done.
     /// </summary>
     [RelayCommand(AllowConcurrentExecutions = true)]
-    private async Task RateAsync(int stars)
+    private async Task RateAsync(int score)
     {
-        if (_ratingTarget is not { } target || _ratings is not { } ratings || stars is < RatingSet.Min or > RatingSet.Max)
+        if (_ratingTarget is not { } target || _ratings is not { } ratings || score is < 0 or > RatingSet.Max || score == UserRating)
         {
             return;
         }
-        int rating = stars == UserRating ? 0 : stars;
         ActionError = "";
-        UserRating = rating;
-        ShowSettled(target, await ratings.RateAsync(target, rating));
+        UserRating = score;
+        ShowSettled(target, await ratings.RateAsync(target, score));
     }
 
     /// <param name="mark">Where the writes' ends stood when the read began (<see cref="RatingWrites.Mark"/>).</param>
     private void ShowRating(CatalogItemDetail item, Uri server, string? profileId, long mark)
     {
         bool takesStars = item.Type is CatalogItemTypes.Movie or CatalogItemTypes.Series;
-        _ratingKept = item.UserRating is int stars and >= RatingSet.Min and <= RatingSet.Max ? stars : 0;
+        _ratingKept = item.UserRating is int score and >= RatingSet.Min and <= RatingSet.Max ? score : 0;
         _ratingTarget = takesStars && _ratings is not null && profileId is { Length: > 0 } ? new RatingTarget(server, profileId, _contentId) : null;
         CanRate = _ratingTarget is not null;
         UserRating = CanRate ? _ratingKept : 0;

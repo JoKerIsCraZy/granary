@@ -952,7 +952,7 @@
   "settingsManifest.catalog.hide_unwatched_episode_images.description": [
     {
       "type": 0,
-      "value": "Zeichnet das Vorschaubild einer Folge weich, bis du sie zu schauen beginnst, damit das Bild nichts von der Handlung verrät."
+      "value": "Zeichnet das Vorschaubild einer Folge weich, bis du sie zu schauen beginnst."
     }
   ],
   "settingsManifest.catalog.hide_unwatched_episode_images.label": [
@@ -1018,7 +1018,7 @@
   "settingsManifest.playback.audio_language.description": [
     {
       "type": 0,
-      "value": "Wähle, welche gesprochene Sprache Silo zuerst bevorzugen soll."
+      "value": "Wähle, welche gesprochene Sprache Silo zuerst abspielt. „Originalsprache“ wählt die Sprache, in der der jeweilige Titel gedreht wurde."
     }
   ],
   "settingsManifest.playback.audio_language.label": [
@@ -1030,7 +1030,7 @@
   "settingsManifest.playback.audio_language.unsetLabel": [
     {
       "type": 0,
-      "value": "Keine Vorgabe"
+      "value": "Originalsprache"
     }
   ],
   "settingsManifest.playback.auto_play_next.description": [
@@ -1830,7 +1830,7 @@
   "upNext.playNow": [
     {
       "type": 0,
-      "value": "Nächste Folge abspielen"
+      "value": "Nächstes abspielen"
     }
   ],
   "upNext.shuffleContinueFailed": [
@@ -4211,16 +4211,34 @@
       "value": "Alle anzeigen"
     }
   ],
+  "web.admin.common.taskStatus.cancelled": [
+    {
+      "type": 0,
+      "value": "abgebrochen"
+    }
+  ],
   "web.admin.common.taskStatus.completed": [
     {
       "type": 0,
       "value": "abgeschlossen"
     }
   ],
+  "web.admin.common.taskStatus.completedWithErrors": [
+    {
+      "type": 0,
+      "value": "Mit Fehlern abgeschlossen"
+    }
+  ],
   "web.admin.common.taskStatus.failed": [
     {
       "type": 0,
       "value": "fehlgeschlagen"
+    }
+  ],
+  "web.admin.common.taskStatus.failedDetails": [
+    {
+      "type": 0,
+      "value": "Aufgabe fehlgeschlagen. Details findest du in der Administratordiagnose."
     }
   ],
   "web.admin.common.taskStatus.queued": [
@@ -7095,6 +7113,2593 @@
     {
       "type": 0,
       "value": "Alle Typen"
+    }
+  ],
+  "web.admin.diagnostics.filters.apply": [
+    {
+      "type": 0,
+      "value": "Anwenden"
+    }
+  ],
+  "web.admin.diagnostics.filters.clear": [
+    {
+      "type": 0,
+      "value": "Zurücksetzen"
+    }
+  ],
+  "web.admin.diagnostics.filters.clearLabel": [
+    {
+      "type": 0,
+      "value": "Filter für Diagnoseberichte zurücksetzen"
+    }
+  ],
+  "web.admin.diagnostics.filters.from": [
+    {
+      "type": 0,
+      "value": "Von"
+    }
+  ],
+  "web.admin.diagnostics.filters.invalidUserId": [
+    {
+      "type": 0,
+      "value": "Die Benutzer-ID muss eine positive ganze Zahl sein."
+    }
+  ],
+  "web.admin.diagnostics.filters.platform": [
+    {
+      "type": 0,
+      "value": "Plattform"
+    }
+  ],
+  "web.admin.diagnostics.filters.reportType": [
+    {
+      "type": 0,
+      "value": "Berichtstyp"
+    }
+  ],
+  "web.admin.diagnostics.filters.shortId": [
+    {
+      "type": 0,
+      "value": "Kurz-ID"
+    }
+  ],
+  "web.admin.diagnostics.filters.shortIdPlaceholder": [
+    {
+      "type": 0,
+      "value": "Exakte ID"
+    }
+  ],
+  "web.admin.diagnostics.filters.to": [
+    {
+      "type": 0,
+      "value": "Bis"
+    }
+  ],
+  "web.admin.diagnostics.filters.type.abnormalExit": [
+    {
+      "type": 0,
+      "value": "Unerwartetes Beenden"
+    }
+  ],
+  "web.admin.diagnostics.filters.type.anr": [
+    {
+      "type": 0,
+      "value": "ANR"
+    }
+  ],
+  "web.admin.diagnostics.filters.type.crash": [
+    {
+      "type": 0,
+      "value": "Absturz"
+    }
+  ],
+  "web.admin.diagnostics.filters.type.hang": [
+    {
+      "type": 0,
+      "value": "Hänger"
+    }
+  ],
+  "web.admin.diagnostics.filters.type.manual": [
+    {
+      "type": 0,
+      "value": "Manuell"
+    }
+  ],
+  "web.admin.diagnostics.filters.type.nativeCrash": [
+    {
+      "type": 0,
+      "value": "Nativer Absturz"
+    }
+  ],
+  "web.admin.diagnostics.filters.user": [
+    {
+      "type": 0,
+      "value": "Benutzer"
+    }
+  ],
+  "web.admin.diagnostics.filters.userAny": [
+    {
+      "type": 0,
+      "value": "Alle"
+    }
+  ],
+  "web.admin.diagnostics.hooks.diagnostics.deleteFailed": [
+    {
+      "type": 0,
+      "value": "Diagnosebericht konnte nicht gelöscht werden"
+    }
+  ],
+  "web.admin.diagnostics.hooks.diagnostics.deleteSelectProfile": [
+    {
+      "type": 0,
+      "value": "Wähle vor dem Löschen ein Administratorprofil aus."
+    }
+  ],
+  "web.admin.diagnostics.hooks.diagnostics.reportDeleted": [
+    {
+      "type": 0,
+      "value": "Diagnosebericht gelöscht"
+    }
+  ],
+  "web.admin.diagnostics.hooks.diagnostics.uploadsDisabled": [
+    {
+      "type": 0,
+      "value": "Client-Diagnose-Uploads deaktiviert"
+    }
+  ],
+  "web.admin.diagnostics.hooks.diagnostics.uploadsEnabled": [
+    {
+      "type": 0,
+      "value": "Client-Diagnose-Uploads aktiviert"
+    }
+  ],
+  "web.admin.diagnostics.list.loadError": [
+    {
+      "type": 0,
+      "value": "Diagnoseberichte konnten nicht geladen werden."
+    }
+  ],
+  "web.admin.diagnostics.list.loading": [
+    {
+      "type": 0,
+      "value": "Diagnoseberichte werden geladen…"
+    }
+  ],
+  "web.admin.diagnostics.page.clientUploads": [
+    {
+      "type": 0,
+      "value": "Client-Uploads"
+    }
+  ],
+  "web.admin.diagnostics.page.loading": [
+    {
+      "type": 0,
+      "value": "Wird geladen…"
+    }
+  ],
+  "web.admin.diagnostics.page.retention": [
+    {
+      "type": 0,
+      "value": "Aufbewahrung"
+    }
+  ],
+  "web.admin.diagnostics.page.retentionDays": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Tag"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Tage"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.diagnostics.page.subtitle": [
+    {
+      "type": 0,
+      "value": "Prüfe Absturzberichte von Clients, Gerätekontext und zugehörige Wiedergabesitzungen."
+    }
+  ],
+  "web.admin.diagnostics.page.title": [
+    {
+      "type": 0,
+      "value": "Client-Diagnose"
+    }
+  ],
+  "web.admin.diagnostics.pagination.next": [
+    {
+      "type": 0,
+      "value": "Weiter"
+    }
+  ],
+  "web.admin.diagnostics.pagination.page": [
+    {
+      "type": 0,
+      "value": "Seite "
+    },
+    {
+      "type": 1,
+      "value": "page"
+    }
+  ],
+  "web.admin.diagnostics.pagination.pageWithMore": [
+    {
+      "type": 0,
+      "value": "Seite "
+    },
+    {
+      "type": 1,
+      "value": "page"
+    },
+    {
+      "type": 0,
+      "value": " · Weitere Berichte"
+    }
+  ],
+  "web.admin.diagnostics.pagination.previous": [
+    {
+      "type": 0,
+      "value": "Zurück"
+    }
+  ],
+  "web.admin.diagnostics.pagination.refreshing": [
+    {
+      "type": 0,
+      "value": "Wird aktualisiert…"
+    }
+  ],
+  "web.admin.diagnostics.reportType.abnormalExit": [
+    {
+      "type": 0,
+      "value": "Unerwartetes Beenden"
+    }
+  ],
+  "web.admin.diagnostics.reportType.anr": [
+    {
+      "type": 0,
+      "value": "ANR"
+    }
+  ],
+  "web.admin.diagnostics.reportType.crash": [
+    {
+      "type": 0,
+      "value": "Absturz"
+    }
+  ],
+  "web.admin.diagnostics.reportType.hang": [
+    {
+      "type": 0,
+      "value": "Hänger"
+    }
+  ],
+  "web.admin.diagnostics.reportType.manual": [
+    {
+      "type": 0,
+      "value": "Manuell"
+    }
+  ],
+  "web.admin.diagnostics.reportType.nativeCrash": [
+    {
+      "type": 0,
+      "value": "Nativer Absturz"
+    }
+  ],
+  "web.admin.diagnostics.row.openLabel": [
+    {
+      "type": 0,
+      "value": "Diagnosebericht "
+    },
+    {
+      "type": 1,
+      "value": "id"
+    },
+    {
+      "type": 0,
+      "value": " öffnen"
+    }
+  ],
+  "web.admin.diagnostics.row.version": [
+    {
+      "type": 0,
+      "value": "v"
+    },
+    {
+      "type": 1,
+      "value": "version"
+    }
+  ],
+  "web.admin.diagnostics.row.versionWithBuild": [
+    {
+      "type": 0,
+      "value": "v"
+    },
+    {
+      "type": 1,
+      "value": "version"
+    },
+    {
+      "type": 0,
+      "value": " ("
+    },
+    {
+      "type": 1,
+      "value": "build"
+    },
+    {
+      "type": 0,
+      "value": ")"
+    }
+  ],
+  "web.admin.diagnostics.sheet.description": [
+    {
+      "type": 1,
+      "value": "type"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 1,
+      "value": "received"
+    }
+  ],
+  "web.admin.diagnostics.sheet.descriptionFallback": [
+    {
+      "type": 0,
+      "value": "Details zum Client-Diagnosebericht"
+    }
+  ],
+  "web.admin.diagnostics.sheet.loadError": [
+    {
+      "type": 0,
+      "value": "Berichtsdetails konnten nicht geladen werden."
+    }
+  ],
+  "web.admin.diagnostics.sheet.loading": [
+    {
+      "type": 0,
+      "value": "Berichtsdetails werden geladen…"
+    }
+  ],
+  "web.admin.diagnostics.sheet.titleFallback": [
+    {
+      "type": 0,
+      "value": "Bericht"
+    }
+  ],
+  "web.admin.diagnostics.state.failed": [
+    {
+      "type": 0,
+      "value": "Fehlgeschlagen"
+    }
+  ],
+  "web.admin.diagnostics.state.ready": [
+    {
+      "type": 0,
+      "value": "Bereit"
+    }
+  ],
+  "web.admin.diagnostics.state.receiving": [
+    {
+      "type": 0,
+      "value": "Wird empfangen"
+    }
+  ],
+  "web.admin.diagnostics.userRef": [
+    {
+      "type": 0,
+      "value": "#"
+    },
+    {
+      "type": 1,
+      "value": "id"
+    }
+  ],
+  "web.admin.downloads.controls.countOverflow": [
+    {
+      "type": 0,
+      "value": "99+"
+    }
+  ],
+  "web.admin.downloads.controls.loadMore": [
+    {
+      "type": 0,
+      "value": "Mehr laden"
+    }
+  ],
+  "web.admin.downloads.controls.loadingMore": [
+    {
+      "type": 0,
+      "value": "Wird geladen…"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.column.copies": [
+    {
+      "type": 0,
+      "value": "Kopien"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.column.device": [
+    {
+      "type": 0,
+      "value": "Gerät"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.column.lastSeen": [
+    {
+      "type": 0,
+      "value": "Zuletzt gesehen"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.column.onDevice": [
+    {
+      "type": 0,
+      "value": "Auf dem Gerät"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.column.person": [
+    {
+      "type": 0,
+      "value": "Person"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.copiesSummary": [
+    {
+      "type": 1,
+      "value": "copies"
+    },
+    {
+      "type": 0,
+      "value": " "
+    },
+    {
+      "type": 8,
+      "value": "muted",
+      "children": [
+        {
+          "type": 0,
+          "value": "· "
+        },
+        {
+          "type": 1,
+          "value": "summary"
+        }
+      ]
+    }
+  ],
+  "web.admin.downloads.deviceCopies.empty": [
+    {
+      "type": 0,
+      "value": "Keine Geräte mit Downloads."
+    }
+  ],
+  "web.admin.downloads.deviceCopies.emptyStale": [
+    {
+      "type": 0,
+      "value": "Keine inaktiven Geräte mit Downloads."
+    }
+  ],
+  "web.admin.downloads.deviceCopies.episodeTitle": [
+    {
+      "type": 1,
+      "value": "series"
+    },
+    {
+      "type": 0,
+      "value": " · S"
+    },
+    {
+      "type": 1,
+      "value": "season"
+    },
+    {
+      "type": 0,
+      "value": " F"
+    },
+    {
+      "type": 1,
+      "value": "episode"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.failed": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " fehlgeschlagen"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " fehlgeschlagen"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.finished": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " abgeschlossen"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " abgeschlossen"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.hideEntries": [
+    {
+      "type": 0,
+      "value": "Downloads auf "
+    },
+    {
+      "type": 1,
+      "value": "device"
+    },
+    {
+      "type": 0,
+      "value": " ausblenden"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.loadError": [
+    {
+      "type": 0,
+      "value": "Geräte konnten nicht geladen werden."
+    }
+  ],
+  "web.admin.downloads.deviceCopies.loadingMore": [
+    {
+      "type": 0,
+      "value": "Wird geladen…"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.monitors": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Serie überwacht"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Serien überwacht"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.neverSeen": [
+    {
+      "type": 0,
+      "value": "Nie"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.noneActive": [
+    {
+      "type": 0,
+      "value": "keine aktiv"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.preparedOn": [
+    {
+      "type": 0,
+      "value": "vorbereitet auf "
+    },
+    {
+      "type": 1,
+      "value": "location"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.qualityBitrate": [
+    {
+      "type": 1,
+      "value": "mbps"
+    },
+    {
+      "type": 0,
+      "value": " Mbps"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.qualityOriginal": [
+    {
+      "type": 0,
+      "value": "Original"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revoke": [
+    {
+      "type": 0,
+      "value": "Widerrufen"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeAll": [
+    {
+      "type": 0,
+      "value": "Alle widerrufen…"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeAllLabel": [
+    {
+      "type": 0,
+      "value": "Alle Downloads auf "
+    },
+    {
+      "type": 1,
+      "value": "device"
+    },
+    {
+      "type": 0,
+      "value": " widerrufen"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeDialog.alreadyRevoked": [
+    {
+      "type": 0,
+      "value": "Diese Downloads wurden bereits widerrufen"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeDialog.cacheHours": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Vorbereitete Dateien auf dem Server, auf die nur diese Downloads gewartet haben, werden zwischengespeichert und laufen nach "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Stunde ab. Vorbereitungen, die sonst nichts benötigt, werden abgebrochen."
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Vorbereitete Dateien auf dem Server, auf die nur diese Downloads gewartet haben, werden zwischengespeichert und laufen nach "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Stunden ab. Vorbereitungen, die sonst nichts benötigt, werden abgebrochen."
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeDialog.cacheUnknown": [
+    {
+      "type": 0,
+      "value": "Vorbereitete Dateien auf dem Server, auf die nur diese Downloads gewartet haben, werden zwischengespeichert und laufen nach der Cache-Dauer ab. Vorbereitungen, die sonst nichts benötigt, werden abgebrochen."
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeDialog.confirm": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Download widerrufen"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Downloads widerrufen"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeDialog.description": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Die Silo-App auf dem "
+            },
+            {
+              "type": 1,
+              "value": "device"
+            },
+            {
+              "type": 0,
+              "value": " löscht ihn, sobald sie sich das nächste Mal verbindet."
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Die Silo-App auf dem "
+            },
+            {
+              "type": 1,
+              "value": "device"
+            },
+            {
+              "type": 0,
+              "value": " löscht sie, sobald sie sich das nächste Mal verbindet."
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeDialog.descriptionProfile": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Die Silo-App auf dem "
+            },
+            {
+              "type": 1,
+              "value": "device"
+            },
+            {
+              "type": 0,
+              "value": " von "
+            },
+            {
+              "type": 1,
+              "value": "profile"
+            },
+            {
+              "type": 0,
+              "value": " löscht ihn, sobald sie sich das nächste Mal verbindet."
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Die Silo-App auf dem "
+            },
+            {
+              "type": 1,
+              "value": "device"
+            },
+            {
+              "type": 0,
+              "value": " von "
+            },
+            {
+              "type": 1,
+              "value": "profile"
+            },
+            {
+              "type": 0,
+              "value": " löscht sie, sobald sie sich das nächste Mal verbindet."
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeDialog.deviceFallback": [
+    {
+      "type": 0,
+      "value": "Gerät"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeDialog.failed": [
+    {
+      "type": 0,
+      "value": "Die Downloads konnten nicht widerrufen werden."
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeDialog.frees": [
+    {
+      "type": 0,
+      "value": "Gibt "
+    },
+    {
+      "type": 1,
+      "value": "size"
+    },
+    {
+      "type": 0,
+      "value": " auf dem Gerät frei."
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeDialog.oldApps": [
+    {
+      "type": 0,
+      "value": "Apps, die vor der Unterstützung für Widerrufe veröffentlicht wurden, behalten bereits heruntergeladene Dateien."
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeDialog.pauseHint": [
+    {
+      "type": 0,
+      "value": "Andernfalls werden neue Folgen erneut heruntergeladen."
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeDialog.pauseMonitors": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Auch die Serienüberwachung auf diesem Gerät pausieren"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Auch die "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Serienüberwachungen auf diesem Gerät pausieren"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeDialog.reason": [
+    {
+      "type": 0,
+      "value": "Grund "
+    },
+    {
+      "type": 8,
+      "value": "hint",
+      "children": [
+        {
+          "type": 0,
+          "value": "(optional, wird im Verlauf gespeichert)"
+        }
+      ]
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeDialog.reasonPlaceholder": [
+    {
+      "type": 0,
+      "value": "z. B. Gerät verloren"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeDialog.revoked": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Download auf "
+            },
+            {
+              "type": 1,
+              "value": "device"
+            },
+            {
+              "type": 0,
+              "value": " widerrufen"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Downloads auf "
+            },
+            {
+              "type": 1,
+              "value": "device"
+            },
+            {
+              "type": 0,
+              "value": " widerrufen"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeDialog.revoking": [
+    {
+      "type": 0,
+      "value": "Wird widerrufen…"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeDialog.staleSeen": [
+    {
+      "type": 0,
+      "value": "Das Gerät wurde zuletzt "
+    },
+    {
+      "type": 1,
+      "value": "when"
+    },
+    {
+      "type": 0,
+      "value": " gesehen, daher kann das eine Weile dauern."
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeDialog.staleUnknown": [
+    {
+      "type": 0,
+      "value": "Das Gerät wurde vor langer Zeit zuletzt gesehen, daher kann das eine Weile dauern."
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeDialog.thisDevice": [
+    {
+      "type": 0,
+      "value": "diesem Gerät"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeDialog.titleCount": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Download auf "
+            },
+            {
+              "type": 1,
+              "value": "device"
+            },
+            {
+              "type": 0,
+              "value": " widerrufen?"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Downloads auf "
+            },
+            {
+              "type": 1,
+              "value": "device"
+            },
+            {
+              "type": 0,
+              "value": " widerrufen?"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeDialog.titleEntry": [
+    {
+      "type": 0,
+      "value": "„"
+    },
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": "“ auf "
+    },
+    {
+      "type": 1,
+      "value": "device"
+    },
+    {
+      "type": 0,
+      "value": " widerrufen?"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeDialog.toastDevice": [
+    {
+      "type": 0,
+      "value": "dem Gerät"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeDialog.withStale": [
+    {
+      "type": 1,
+      "value": "description"
+    },
+    {
+      "type": 0,
+      "value": " "
+    },
+    {
+      "type": 1,
+      "value": "stale"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeEntry": [
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": " widerrufen"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeSelected": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " widerrufen…"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " widerrufen…"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokedPending": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " widerrufen, wartet auf Gerät"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " widerrufen, warten auf Gerät"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.search": [
+    {
+      "type": 0,
+      "value": "Personen oder Geräte suchen"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.selectEntry": [
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": " auswählen"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.selected": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " ausgewählt"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " ausgewählt"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.sent": [
+    {
+      "type": 0,
+      "value": "gesendet"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.showEntries": [
+    {
+      "type": 0,
+      "value": "Downloads auf "
+    },
+    {
+      "type": 1,
+      "value": "device"
+    },
+    {
+      "type": 0,
+      "value": " anzeigen"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.showMore": [
+    {
+      "type": 0,
+      "value": "Mehr anzeigen"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.sort": [
+    {
+      "type": 0,
+      "value": "Sortieren"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.sortLastSeen": [
+    {
+      "type": 0,
+      "value": "Am längsten nicht gesehen zuerst"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.sortSize": [
+    {
+      "type": 0,
+      "value": "Meiste Daten auf dem Gerät zuerst"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.staleFilter": [
+    {
+      "type": 6,
+      "value": "days",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Seit "
+            },
+            {
+              "type": 1,
+              "value": "days_text"
+            },
+            {
+              "type": 0,
+              "value": "+ Tag nicht gesehen"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Seit "
+            },
+            {
+              "type": 1,
+              "value": "days_text"
+            },
+            {
+              "type": 0,
+              "value": "+ Tagen nicht gesehen"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.status.cancelled": [
+    {
+      "type": 0,
+      "value": "Abgebrochen"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.status.downloading": [
+    {
+      "type": 0,
+      "value": "Wird heruntergeladen"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.status.failed": [
+    {
+      "type": 0,
+      "value": "Fehlgeschlagen"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.status.finished": [
+    {
+      "type": 0,
+      "value": "Abgeschlossen"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.status.revoked": [
+    {
+      "type": 0,
+      "value": "Widerrufen"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.status.waiting": [
+    {
+      "type": 0,
+      "value": "Wartend"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.unknownPlatform": [
+    {
+      "type": 0,
+      "value": "Unbekannte Plattform"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.unknownSeries": [
+    {
+      "type": 0,
+      "value": "Unbekannte Serie"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.unknownTitle": [
+    {
+      "type": 0,
+      "value": "Unbekannter Titel"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.waiting": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " wartend"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " wartend"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.history.allKept": [
+    {
+      "type": 0,
+      "value": "Gesamter gespeicherter Verlauf"
+    }
+  ],
+  "web.admin.downloads.history.allLocations": [
+    {
+      "type": 0,
+      "value": "Alle Speicherorte"
+    }
+  ],
+  "web.admin.downloads.history.automatic": [
+    {
+      "type": 0,
+      "value": "Automatisch"
+    }
+  ],
+  "web.admin.downloads.history.cacheDetail": [
+    {
+      "type": 0,
+      "value": "nach ihrer letzten Nutzung"
+    }
+  ],
+  "web.admin.downloads.history.cacheFor": [
+    {
+      "type": 0,
+      "value": "Zwischengespeicherte Dateien behalten für"
+    }
+  ],
+  "web.admin.downloads.history.cacheHours": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Std."
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Std."
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.history.column.by": [
+    {
+      "type": 0,
+      "value": "Von"
+    }
+  ],
+  "web.admin.downloads.history.column.item": [
+    {
+      "type": 0,
+      "value": "Element"
+    }
+  ],
+  "web.admin.downloads.history.column.location": [
+    {
+      "type": 0,
+      "value": "Speicherort"
+    }
+  ],
+  "web.admin.downloads.history.column.size": [
+    {
+      "type": 0,
+      "value": "Größe"
+    }
+  ],
+  "web.admin.downloads.history.column.whatHappened": [
+    {
+      "type": 0,
+      "value": "Ereignis"
+    }
+  ],
+  "web.admin.downloads.history.column.when": [
+    {
+      "type": 0,
+      "value": "Zeitpunkt"
+    }
+  ],
+  "web.admin.downloads.history.deviceConfirmed": [
+    {
+      "type": 0,
+      "value": "Vom Gerät bestätigt"
+    }
+  ],
+  "web.admin.downloads.history.devices": [
+    {
+      "type": 0,
+      "value": "Geräte"
+    }
+  ],
+  "web.admin.downloads.history.diskCeiling": [
+    {
+      "type": 0,
+      "value": "Speicherobergrenze"
+    }
+  ],
+  "web.admin.downloads.history.diskCeilingDetail": [
+    {
+      "type": 0,
+      "value": "darüber werden zwischengespeicherte Dateien früher entfernt"
+    }
+  ],
+  "web.admin.downloads.history.diskCeilingValue": [
+    {
+      "type": 1,
+      "value": "percent"
+    },
+    {
+      "type": 0,
+      "value": " %"
+    }
+  ],
+  "web.admin.downloads.history.empty": [
+    {
+      "type": 0,
+      "value": "In diesem Zeitraum wurde nichts bereinigt oder widerrufen."
+    }
+  ],
+  "web.admin.downloads.history.everyReason": [
+    {
+      "type": 0,
+      "value": "Alle Gründe"
+    }
+  ],
+  "web.admin.downloads.history.freed": [
+    {
+      "type": 0,
+      "value": "Freigegeben, 30 Tage"
+    }
+  ],
+  "web.admin.downloads.history.freedDetail": [
+    {
+      "type": 0,
+      "value": "Server und Knoten"
+    }
+  ],
+  "web.admin.downloads.history.kept": [
+    {
+      "type": 0,
+      "value": "Verlauf aufbewahrt"
+    }
+  ],
+  "web.admin.downloads.history.keptDetail": [
+    {
+      "type": 0,
+      "value": "eine Zeile pro Bereinigungsdurchlauf oder Aktion"
+    }
+  ],
+  "web.admin.downloads.history.keptValue": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " Tag"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " Tage"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.history.lastDays": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Letzter Tag"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Letzte "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " Tage"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.history.loadFailed": [
+    {
+      "type": 0,
+      "value": "Verlauf konnte nicht geladen werden."
+    }
+  ],
+  "web.admin.downloads.history.locationLabel": [
+    {
+      "type": 0,
+      "value": "Speicherort"
+    }
+  ],
+  "web.admin.downloads.history.reasonLabel": [
+    {
+      "type": 0,
+      "value": "Grund"
+    }
+  ],
+  "web.admin.downloads.history.waitingForDevice": [
+    {
+      "type": 0,
+      "value": "wartet auf Gerät"
+    }
+  ],
+  "web.admin.downloads.history.whenLabel": [
+    {
+      "type": 0,
+      "value": "Zeitraum"
+    }
+  ],
+  "web.admin.downloads.location.budget": [
+    {
+      "type": 0,
+      "value": "Speicherbudget"
+    }
+  ],
+  "web.admin.downloads.location.budgetCustom": [
+    {
+      "type": 0,
+      "value": "Benutzerdefiniert"
+    }
+  ],
+  "web.admin.downloads.location.budgetDefault": [
+    {
+      "type": 0,
+      "value": "Standard"
+    }
+  ],
+  "web.admin.downloads.location.budgetHelp": [
+    {
+      "type": 0,
+      "value": "Derzeit gespeichert: "
+    },
+    {
+      "type": 1,
+      "value": "size"
+    },
+    {
+      "type": 0,
+      "value": ". Wird das Budget überschritten, löscht Silo zwischengespeicherte Dateien vorzeitig, die am längsten nicht genutzten zuerst. Dateien, auf die ein Gerät noch wartet, bleiben erhalten."
+    }
+  ],
+  "web.admin.downloads.location.budgetInput": [
+    {
+      "type": 0,
+      "value": "Budget in GB"
+    }
+  ],
+  "web.admin.downloads.location.budgetNone": [
+    {
+      "type": 0,
+      "value": "Keins"
+    }
+  ],
+  "web.admin.downloads.location.budgetNoneHint": [
+    {
+      "type": 0,
+      "value": "Nur Festplattenlimit"
+    }
+  ],
+  "web.admin.downloads.location.ceilingNote": [
+    {
+      "type": 0,
+      "value": "Festplattenlimit: "
+    },
+    {
+      "type": 1,
+      "value": "percent"
+    },
+    {
+      "type": 0,
+      "value": " %, festgelegt für alle Speicherorte unter "
+    },
+    {
+      "type": 8,
+      "value": "link",
+      "children": [
+        {
+          "type": 0,
+          "value": "Einstellungen → Downloads"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "web.admin.downloads.location.close": [
+    {
+      "type": 0,
+      "value": "Schließen"
+    }
+  ],
+  "web.admin.downloads.location.defaultBudget": [
+    {
+      "type": 0,
+      "value": "Speicherbudget für jeden Speicherort ohne eigenes"
+    }
+  ],
+  "web.admin.downloads.location.dirChangeNoDir": [
+    {
+      "type": 0,
+      "value": "Beim Ändern des Verzeichnisses werden keine Dateien verschoben. Von den "
+    },
+    {
+      "type": 1,
+      "value": "stored"
+    },
+    {
+      "type": 0,
+      "value": " hier werden "
+    },
+    {
+      "type": 8,
+      "value": "b",
+      "children": [
+        {
+          "type": 1,
+          "value": "in_use"
+        },
+        {
+          "type": 0,
+          "value": " in Verwendung"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": " im neuen Verzeichnis erneut vorbereitet und "
+    },
+    {
+      "type": 8,
+      "value": "b",
+      "children": [
+        {
+          "type": 1,
+          "value": "cached"
+        },
+        {
+          "type": 0,
+          "value": " im Cache"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": " verworfen. Alte Dateien bleiben im alten Verzeichnis, bis du sie löschst. "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " übernimmt die Änderung beim nächsten Neustart."
+    }
+  ],
+  "web.admin.downloads.location.dirChangeWithDir": [
+    {
+      "type": 0,
+      "value": "Beim Ändern des Verzeichnisses werden keine Dateien verschoben. Von den "
+    },
+    {
+      "type": 1,
+      "value": "stored"
+    },
+    {
+      "type": 0,
+      "value": " hier werden "
+    },
+    {
+      "type": 8,
+      "value": "b",
+      "children": [
+        {
+          "type": 1,
+          "value": "in_use"
+        },
+        {
+          "type": 0,
+          "value": " in Verwendung"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": " im neuen Verzeichnis erneut vorbereitet und "
+    },
+    {
+      "type": 8,
+      "value": "b",
+      "children": [
+        {
+          "type": 1,
+          "value": "cached"
+        },
+        {
+          "type": 0,
+          "value": " im Cache"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": " verworfen. Alte Dateien bleiben in "
+    },
+    {
+      "type": 8,
+      "value": "code",
+      "children": [
+        {
+          "type": 1,
+          "value": "dir"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": ", bis du sie löschst. "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " übernimmt die Änderung beim nächsten Neustart."
+    }
+  ],
+  "web.admin.downloads.location.dirError": [
+    {
+      "type": 0,
+      "value": "Verwende einen absoluten Pfad."
+    }
+  ],
+  "web.admin.downloads.location.dirHelpCluster": [
+    {
+      "type": 0,
+      "value": "Leer lassen, um "
+    },
+    {
+      "type": 8,
+      "value": "code",
+      "children": [
+        {
+          "type": 1,
+          "value": "dir"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": " zu verwenden, das Verzeichnis unter Einstellungen → Downloads; es muss auf diesem Knoten existieren. Eine separate Festplatte verhindert, dass Downloads mit Streams konkurrieren, die gerade live transkodiert werden."
+    }
+  ],
+  "web.admin.downloads.location.dirHelpDefault": [
+    {
+      "type": 0,
+      "value": "Leer lassen, um "
+    },
+    {
+      "type": 8,
+      "value": "code",
+      "children": [
+        {
+          "type": 0,
+          "value": "download-artifacts"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": " im Verzeichnis dieses Knotens für transkodierte Dateien zu verwenden. Eine separate Festplatte verhindert, dass Downloads mit Streams konkurrieren, die gerade live transkodiert werden."
+    }
+  ],
+  "web.admin.downloads.location.dirPlaceholder": [
+    {
+      "type": 0,
+      "value": "download-artifacts im Verzeichnis für transkodierte Dateien"
+    }
+  ],
+  "web.admin.downloads.location.directory": [
+    {
+      "type": 0,
+      "value": "Verzeichnis für vorbereitete Dateien"
+    }
+  ],
+  "web.admin.downloads.location.diskCeiling": [
+    {
+      "type": 0,
+      "value": "Festplattenlimit"
+    }
+  ],
+  "web.admin.downloads.location.gb": [
+    {
+      "type": 0,
+      "value": "GB"
+    }
+  ],
+  "web.admin.downloads.location.gbError": [
+    {
+      "type": 0,
+      "value": "Gib ein Budget in GB ein."
+    }
+  ],
+  "web.admin.downloads.location.keepCached": [
+    {
+      "type": 0,
+      "value": "Zwischengespeicherte Dateien behalten für"
+    }
+  ],
+  "web.admin.downloads.location.keepCachedValue": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Stunde nach der letzten Nutzung"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Stunden nach der letzten Nutzung"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.location.loadingNode": [
+    {
+      "type": 0,
+      "value": "Knoten wird geladen…"
+    }
+  ],
+  "web.admin.downloads.location.noBudget": [
+    {
+      "type": 0,
+      "value": "Kein Budget"
+    }
+  ],
+  "web.admin.downloads.location.nodeDescription": [
+    {
+      "type": 0,
+      "value": "Wo dieser Knoten vorbereitete Download-Dateien speichert und wie viel er behalten darf."
+    }
+  ],
+  "web.admin.downloads.location.nodeError": [
+    {
+      "type": 0,
+      "value": "Dieser Knoten konnte nicht gelesen werden. Lade die Seite neu und versuche es erneut."
+    }
+  ],
+  "web.admin.downloads.location.nodeTitle": [
+    {
+      "type": 0,
+      "value": "Speicherort bearbeiten · "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    }
+  ],
+  "web.admin.downloads.location.openSettings": [
+    {
+      "type": 0,
+      "value": "Download-Einstellungen öffnen"
+    }
+  ],
+  "web.admin.downloads.location.percent": [
+    {
+      "type": 1,
+      "value": "percent"
+    },
+    {
+      "type": 0,
+      "value": " %"
+    }
+  ],
+  "web.admin.downloads.location.saving": [
+    {
+      "type": 0,
+      "value": "Wird gespeichert…"
+    }
+  ],
+  "web.admin.downloads.location.serverDescription": [
+    {
+      "type": 0,
+      "value": "Das Verzeichnis für vorbereitete Dateien des Servers und das Standardbudget sind Server-Einstellungen."
+    }
+  ],
+  "web.admin.downloads.location.serverTitle": [
+    {
+      "type": 0,
+      "value": "Speicherort bearbeiten · Server"
+    }
+  ],
+  "web.admin.downloads.location.sharesScratch": [
+    {
+      "type": 0,
+      "value": "Das aktuelle Verzeichnis liegt auf derselben Festplatte wie der Zwischenspeicher für transkodierte Streams."
+    }
+  ],
+  "web.admin.downloads.page.subtitle": [
+    {
+      "type": 0,
+      "value": "Vorbereitung von Downloads, die vorbereiteten Dateien auf Server und Knoten und die Kopien auf den Geräten der Benutzer."
+    }
+  ],
+  "web.admin.downloads.page.title": [
+    {
+      "type": 0,
+      "value": "Downloads"
+    }
+  ],
+  "web.admin.downloads.preparation.actionFailed.cancel": [
+    {
+      "type": 0,
+      "value": "Fehler beim Abbrechen. Prüfe die Liste, bevor du es erneut versuchst."
+    }
+  ],
+  "web.admin.downloads.preparation.actionFailed.pause": [
+    {
+      "type": 0,
+      "value": "Fehler beim Pausieren. Prüfe die Liste, bevor du es erneut versuchst."
+    }
+  ],
+  "web.admin.downloads.preparation.actionFailed.resume": [
+    {
+      "type": 0,
+      "value": "Fehler beim Fortsetzen. Prüfe die Liste, bevor du es erneut versuchst."
+    }
+  ],
+  "web.admin.downloads.preparation.ago.hours": [
+    {
+      "type": 6,
+      "value": "hours",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "vor "
+            },
+            {
+              "type": 1,
+              "value": "hours_text"
+            },
+            {
+              "type": 0,
+              "value": " Std."
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "vor "
+            },
+            {
+              "type": 1,
+              "value": "hours_text"
+            },
+            {
+              "type": 0,
+              "value": " Std."
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.ago.justNow": [
+    {
+      "type": 0,
+      "value": "gerade eben"
+    }
+  ],
+  "web.admin.downloads.preparation.ago.minutes": [
+    {
+      "type": 6,
+      "value": "minutes",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "vor "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " Min."
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "vor "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " Min."
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.audioOutput.allTracksConverted": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "=0": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Alle Spuren → "
+            },
+            {
+              "type": 1,
+              "value": "codec"
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " Spur → "
+            },
+            {
+              "type": 1,
+              "value": "codec"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Alle "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " Spuren → "
+            },
+            {
+              "type": 1,
+              "value": "codec"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.audioOutput.allTracksCopied": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "=0": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Alle Spuren kopiert"
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " Spur kopiert"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Alle "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " Spuren kopiert"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.audioOutput.copied": [
+    {
+      "type": 0,
+      "value": "Kopiert"
+    }
+  ],
+  "web.admin.downloads.preparation.audioOutput.stereoAac": [
+    {
+      "type": 0,
+      "value": "Stereo-AAC"
+    }
+  ],
+  "web.admin.downloads.preparation.bitrate": [
+    {
+      "type": 1,
+      "value": "value"
+    },
+    {
+      "type": 0,
+      "value": " Mbps"
+    }
+  ],
+  "web.admin.downloads.preparation.byWorker": [
+    {
+      "type": 0,
+      "value": "Nach Worker"
+    }
+  ],
+  "web.admin.downloads.preparation.cancelDialog.keep": [
+    {
+      "type": 0,
+      "value": "Behalten"
+    }
+  ],
+  "web.admin.downloads.preparation.cancelPrompt.cancelOneConfirm": [
+    {
+      "type": 0,
+      "value": "Auftrag abbrechen"
+    }
+  ],
+  "web.admin.downloads.preparation.cancelPrompt.cancelOneTitle": [
+    {
+      "type": 0,
+      "value": "Vorbereitung von "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " abbrechen?"
+    }
+  ],
+  "web.admin.downloads.preparation.cancelPrompt.confirmMany": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Auftrag abbrechen"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Aufträge abbrechen"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.cancelPrompt.encodingLost": [
+    {
+      "type": 0,
+      "value": "Die Kodierung wird gestoppt und ihr Fortschritt geht verloren."
+    }
+  ],
+  "web.admin.downloads.preparation.cancelPrompt.noneWaiting": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Auf diesen Auftrag warten keine Downloads."
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Auf diese Aufträge warten keine Downloads."
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.cancelPrompt.removeConfirm": [
+    {
+      "type": 0,
+      "value": "Entfernen"
+    }
+  ],
+  "web.admin.downloads.preparation.cancelPrompt.removeFailedTitle": [
+    {
+      "type": 0,
+      "value": "Fehlgeschlagenen Auftrag für "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " entfernen?"
+    }
+  ],
+  "web.admin.downloads.preparation.cancelPrompt.titleMany": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Auftrag abbrechen?"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Aufträge abbrechen?"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.cancelPrompt.waitingFail": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " wartender Download schlägt mit „Von einem Administrator abgebrochen“ fehl. Benutzer können später erneut herunterladen, wodurch ein neuer Auftrag startet."
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " wartende Downloads schlagen mit „Von einem Administrator abgebrochen“ fehl. Benutzer können später erneut herunterladen, wodurch ein neuer Auftrag startet."
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.column.output": [
+    {
+      "type": 0,
+      "value": "Ausgabe"
+    }
+  ],
+  "web.admin.downloads.preparation.column.progress": [
+    {
+      "type": 0,
+      "value": "Fortschritt"
+    }
+  ],
+  "web.admin.downloads.preparation.column.requestedBy": [
+    {
+      "type": 0,
+      "value": "Angefragt von"
+    }
+  ],
+  "web.admin.downloads.preparation.column.title": [
+    {
+      "type": 0,
+      "value": "Titel"
+    }
+  ],
+  "web.admin.downloads.preparation.column.worker": [
+    {
+      "type": 0,
+      "value": "Worker"
     }
   ],
   "web.admin.downloads.preparation.compactEpisodeTitle": [
@@ -15995,6 +18600,12 @@
       "value": "Der Einladungscode konnte nicht aktualisiert werden"
     }
   ],
+  "web.admin.settings.hooks.settings.conflict.title": [
+    {
+      "type": 0,
+      "value": "Einstellungen wurden anderswo geändert"
+    }
+  ],
   "web.admin.settings.invitations.capabilitiesFailed": [
     {
       "type": 0,
@@ -17035,10 +19646,22 @@
       "value": "Anfragen"
     }
   ],
+  "web.admin.shell.nav.page.scheduledTasks.label": [
+    {
+      "type": 0,
+      "value": "Geplante Aufgaben"
+    }
+  ],
   "web.admin.shell.nav.page.users.label": [
     {
       "type": 0,
       "value": "Benutzer"
+    }
+  ],
+  "web.admin.shell.nav.section.configure": [
+    {
+      "type": 0,
+      "value": "Konfigurieren"
     }
   ],
   "web.admin.shell.nav.section.manage": [
@@ -17123,10 +19746,590 @@
       "value": "Admin-Navigation"
     }
   ],
+  "web.admin.tasks.actions.runNow": [
+    {
+      "type": 0,
+      "value": "Jetzt ausführen"
+    }
+  ],
+  "web.admin.tasks.category.library": [
+    {
+      "type": 0,
+      "value": "Mediathek"
+    }
+  ],
+  "web.admin.tasks.category.metadata": [
+    {
+      "type": 0,
+      "value": "Metadaten"
+    }
+  ],
+  "web.admin.tasks.category.system": [
+    {
+      "type": 0,
+      "value": "System"
+    }
+  ],
+  "web.admin.tasks.detail.addTrigger": [
+    {
+      "type": 0,
+      "value": "Trigger hinzufügen"
+    }
+  ],
+  "web.admin.tasks.detail.allTasks": [
+    {
+      "type": 0,
+      "value": "Alle Aufgaben"
+    }
+  ],
+  "web.admin.tasks.detail.attemptBucket": [
+    {
+      "type": 0,
+      "value": "Versuche "
+    },
+    {
+      "type": 1,
+      "value": "range"
+    }
+  ],
+  "web.admin.tasks.detail.backupSchedule": [
+    {
+      "type": 0,
+      "value": "Dieser Zeitplan stammt aus den Sicherungseinstellungen. Ändere ihn unter "
+    },
+    {
+      "type": 8,
+      "value": "link",
+      "children": [
+        {
+          "type": 0,
+          "value": "Server › Sicherungen"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "web.admin.tasks.detail.breadcrumb.admin": [
+    {
+      "type": 0,
+      "value": "Admin"
+    }
+  ],
+  "web.admin.tasks.detail.breadcrumb.label": [
+    {
+      "type": 0,
+      "value": "Pfadnavigation"
+    }
+  ],
+  "web.admin.tasks.detail.breadcrumb.tasks": [
+    {
+      "type": 0,
+      "value": "Geplante Aufgaben"
+    }
+  ],
+  "web.admin.tasks.detail.cancelRun": [
+    {
+      "type": 0,
+      "value": "Abbrechen"
+    }
+  ],
   "web.admin.tasks.detail.columns.attempts": [
     {
       "type": 0,
       "value": "Versuche"
+    }
+  ],
+  "web.admin.tasks.detail.columns.item": [
+    {
+      "type": 0,
+      "value": "Eintrag"
+    }
+  ],
+  "web.admin.tasks.detail.columns.lastAttempt": [
+    {
+      "type": 0,
+      "value": "Letzter Versuch"
+    }
+  ],
+  "web.admin.tasks.detail.columns.nextRefresh": [
+    {
+      "type": 0,
+      "value": "Nächste Aktualisierung"
+    }
+  ],
+  "web.admin.tasks.detail.currentSavedSchedule": [
+    {
+      "type": 0,
+      "value": "Aktuell gespeicherter Zeitplan:"
+    }
+  ],
+  "web.admin.tasks.detail.dueSamples": [
+    {
+      "type": 0,
+      "value": "Fällige Einträge (Auswahl)"
+    }
+  ],
+  "web.admin.tasks.detail.editSchedule": [
+    {
+      "type": 0,
+      "value": "Zeitplan bearbeiten"
+    }
+  ],
+  "web.admin.tasks.detail.executionHistory": [
+    {
+      "type": 0,
+      "value": "Ausführungsverlauf"
+    }
+  ],
+  "web.admin.tasks.detail.history.columns.duration": [
+    {
+      "type": 0,
+      "value": "Dauer"
+    }
+  ],
+  "web.admin.tasks.detail.history.columns.error": [
+    {
+      "type": 0,
+      "value": "Fehler"
+    }
+  ],
+  "web.admin.tasks.detail.history.columns.started": [
+    {
+      "type": 0,
+      "value": "Gestartet"
+    }
+  ],
+  "web.admin.tasks.detail.history.columns.status": [
+    {
+      "type": 0,
+      "value": "Status"
+    }
+  ],
+  "web.admin.tasks.detail.history.empty": [
+    {
+      "type": 0,
+      "value": "Kein Ausführungsverlauf."
+    }
+  ],
+  "web.admin.tasks.detail.history.failedSteps": [
+    {
+      "type": 0,
+      "value": "Fehlgeschlagene Schritte: "
+    },
+    {
+      "type": 1,
+      "value": "steps"
+    }
+  ],
+  "web.admin.tasks.detail.history.loadError": [
+    {
+      "type": 0,
+      "value": "Der Verlauf konnte nicht geladen werden. "
+    },
+    {
+      "type": 8,
+      "value": "restart",
+      "children": [
+        {
+          "type": 0,
+          "value": "Verlauf neu laden"
+        }
+      ]
+    }
+  ],
+  "web.admin.tasks.detail.history.loadOlder": [
+    {
+      "type": 0,
+      "value": "Ältere Ausführungen laden"
+    }
+  ],
+  "web.admin.tasks.detail.intervalUnit.hours": [
+    {
+      "type": 0,
+      "value": "Stunden"
+    }
+  ],
+  "web.admin.tasks.detail.intervalUnit.minutes": [
+    {
+      "type": 0,
+      "value": "Minuten"
+    }
+  ],
+  "web.admin.tasks.detail.intervalUnit.seconds": [
+    {
+      "type": 0,
+      "value": "Sekunden"
+    }
+  ],
+  "web.admin.tasks.detail.itemFallback": [
+    {
+      "type": 0,
+      "value": "Eintrag"
+    }
+  ],
+  "web.admin.tasks.detail.loadErrorDescription": [
+    {
+      "type": 0,
+      "value": "Beim Laden ist ein Fehler aufgetreten. Versuche es gleich noch einmal."
+    }
+  ],
+  "web.admin.tasks.detail.loadErrorTitle": [
+    {
+      "type": 0,
+      "value": "Diese Aufgabe konnte nicht geladen werden"
+    }
+  ],
+  "web.admin.tasks.detail.loading": [
+    {
+      "type": 0,
+      "value": "Wird geladen…"
+    }
+  ],
+  "web.admin.tasks.detail.manualOnly": [
+    {
+      "type": 0,
+      "value": "Nur manuell. Wähle „Jetzt ausführen“, um diese Aufgabe zu starten."
+    }
+  ],
+  "web.admin.tasks.detail.maxRuntime": [
+    {
+      "type": 0,
+      "value": "Max. Laufzeit (nicht erzwungen):"
+    }
+  ],
+  "web.admin.tasks.detail.maxRuntimeLabel": [
+    {
+      "type": 0,
+      "value": "Max. Laufzeit:"
+    }
+  ],
+  "web.admin.tasks.detail.maxRuntimeNone": [
+    {
+      "type": 0,
+      "value": "Keine"
+    }
+  ],
+  "web.admin.tasks.detail.maxRuntimeUnit": [
+    {
+      "type": 0,
+      "value": "Minuten"
+    }
+  ],
+  "web.admin.tasks.detail.noDueItems": [
+    {
+      "type": 0,
+      "value": "Derzeit keine fälligen Einträge."
+    }
+  ],
+  "web.admin.tasks.detail.noQueuedDebt": [
+    {
+      "type": 0,
+      "value": "Keine ausstehenden Einträge in der Warteschlange."
+    }
+  ],
+  "web.admin.tasks.detail.noRecentErrors": [
+    {
+      "type": 0,
+      "value": "Keine aktuellen Fehler in der Warteschlange."
+    }
+  ],
+  "web.admin.tasks.detail.noTriggers": [
+    {
+      "type": 0,
+      "value": "Keine Trigger konfiguriert."
+    }
+  ],
+  "web.admin.tasks.detail.notFoundDescription": [
+    {
+      "type": 0,
+      "value": "Keine geplante Aufgabe verwendet diesen Schlüssel. Sie wurde möglicherweise entfernt, oder der Link ist falsch."
+    }
+  ],
+  "web.admin.tasks.detail.notFoundTitle": [
+    {
+      "type": 0,
+      "value": "Aufgabe nicht gefunden"
+    }
+  ],
+  "web.admin.tasks.detail.queueHealth": [
+    {
+      "type": 0,
+      "value": "Zustand der Warteschlange"
+    }
+  ],
+  "web.admin.tasks.detail.reasonBreakdown": [
+    {
+      "type": 0,
+      "value": "Aufschlüsselung nach Grund"
+    }
+  ],
+  "web.admin.tasks.detail.recentErrorAttempts": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "type"
+            },
+            {
+              "type": 0,
+              "value": " · "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Versuch"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "type"
+            },
+            {
+              "type": 0,
+              "value": " · "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Versuche"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.tasks.detail.recentErrors": [
+    {
+      "type": 0,
+      "value": "Aktuelle Fehler"
+    }
+  ],
+  "web.admin.tasks.detail.refreshFailed": [
+    {
+      "type": 0,
+      "value": "Aktualisierung fehlgeschlagen. Details findest du in der Administratordiagnose."
+    }
+  ],
+  "web.admin.tasks.detail.reviewSchedule": [
+    {
+      "type": 0,
+      "value": "Aktuellen Zeitplan prüfen"
+    }
+  ],
+  "web.admin.tasks.detail.sampleEpisode": [
+    {
+      "type": 1,
+      "value": "code"
+    },
+    {
+      "type": 0,
+      "value": " "
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
+  "web.admin.tasks.detail.sampleSeriesEpisode": [
+    {
+      "type": 1,
+      "value": "series"
+    },
+    {
+      "type": 0,
+      "value": " – "
+    },
+    {
+      "type": 1,
+      "value": "code"
+    },
+    {
+      "type": 0,
+      "value": " "
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
+  "web.admin.tasks.detail.sampleTitle": [
+    {
+      "type": 1,
+      "value": "series"
+    },
+    {
+      "type": 0,
+      "value": " – "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    }
+  ],
+  "web.admin.tasks.detail.scanLibrariesNote": [
+    {
+      "type": 0,
+      "value": "Dieser Aufgabenverlauf zeigt, wie lange das Einreihen der Scans pro Mediathek gedauert hat. Die eigentlichen Scans laufen im Hintergrund weiter und lassen sich unter "
+    },
+    {
+      "type": 8,
+      "value": "link",
+      "children": [
+        {
+          "type": 0,
+          "value": "Mediatheken (Admin)"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": " und Serveraktivität verfolgen."
+    }
+  ],
+  "web.admin.tasks.detail.schedule": [
+    {
+      "type": 0,
+      "value": "Zeitplan"
+    }
+  ],
+  "web.admin.tasks.detail.triggerType.daily": [
+    {
+      "type": 0,
+      "value": "Täglich"
+    }
+  ],
+  "web.admin.tasks.detail.triggerType.interval": [
+    {
+      "type": 0,
+      "value": "Intervall"
+    }
+  ],
+  "web.admin.tasks.detail.triggerType.startup": [
+    {
+      "type": 0,
+      "value": "Beim Start"
+    }
+  ],
+  "web.admin.tasks.detail.triggerType.weekly": [
+    {
+      "type": 0,
+      "value": "Wöchentlich"
+    }
+  ],
+  "web.admin.tasks.detail.useRevision": [
+    {
+      "type": 0,
+      "value": "Diese Version verwenden und meinen Entwurf behalten"
+    }
+  ],
+  "web.admin.tasks.duration.hoursMinutes": [
+    {
+      "type": 1,
+      "value": "hours"
+    },
+    {
+      "type": 0,
+      "value": " Std. "
+    },
+    {
+      "type": 1,
+      "value": "minutes"
+    },
+    {
+      "type": 0,
+      "value": " Min."
+    }
+  ],
+  "web.admin.tasks.duration.milliseconds": [
+    {
+      "type": 1,
+      "value": "ms"
+    },
+    {
+      "type": 0,
+      "value": " ms"
+    }
+  ],
+  "web.admin.tasks.duration.minutesSeconds": [
+    {
+      "type": 1,
+      "value": "minutes"
+    },
+    {
+      "type": 0,
+      "value": " Min. "
+    },
+    {
+      "type": 1,
+      "value": "seconds"
+    },
+    {
+      "type": 0,
+      "value": " Sek."
+    }
+  ],
+  "web.admin.tasks.duration.seconds": [
+    {
+      "type": 1,
+      "value": "seconds"
+    },
+    {
+      "type": 0,
+      "value": " Sek."
+    }
+  ],
+  "web.admin.tasks.duration.underOneMs": [
+    {
+      "type": 0,
+      "value": "<1 ms"
+    }
+  ],
+  "web.admin.tasks.hooks.tasks.cancelRequested": [
+    {
+      "type": 0,
+      "value": "Abbruch auf diesem Server angefragt"
+    }
+  ],
+  "web.admin.tasks.hooks.tasks.outcomeUnknown": [
+    {
+      "type": 0,
+      "value": "Das Ergebnis ist unbekannt. Prüfe den aktuellen Status der Aufgabe, bevor du es erneut versuchst."
+    }
+  ],
+  "web.admin.tasks.hooks.tasks.scheduleChanged": [
+    {
+      "type": 0,
+      "value": "Der Zeitplan wurde geändert. Dein Entwurf bleibt erhalten. Prüfe den aktuellen Zeitplan, bevor du eine neue Änderung speicherst."
+    }
+  ],
+  "web.admin.tasks.hooks.tasks.scheduleSaved": [
+    {
+      "type": 0,
+      "value": "Zeitplan gespeichert und auf diesem Server angewendet. Andere Server laden ihn beim Neustart."
+    }
+  ],
+  "web.admin.tasks.hooks.tasks.started": [
+    {
+      "type": 0,
+      "value": "Aufgabe auf diesem Server gestartet"
     }
   ],
   "web.admin.tasks.lib.taskProgress.percent": [
@@ -17139,10 +20342,284 @@
       "value": " %"
     }
   ],
+  "web.admin.tasks.nextRun.inDays": [
+    {
+      "type": 0,
+      "value": "in "
+    },
+    {
+      "type": 1,
+      "value": "days"
+    },
+    {
+      "type": 0,
+      "value": " Tg."
+    }
+  ],
+  "web.admin.tasks.nextRun.inHours": [
+    {
+      "type": 0,
+      "value": "in "
+    },
+    {
+      "type": 1,
+      "value": "hours"
+    },
+    {
+      "type": 0,
+      "value": " Std."
+    }
+  ],
+  "web.admin.tasks.nextRun.inMinutes": [
+    {
+      "type": 0,
+      "value": "in "
+    },
+    {
+      "type": 1,
+      "value": "minutes"
+    },
+    {
+      "type": 0,
+      "value": " Min."
+    }
+  ],
+  "web.admin.tasks.nextRun.overdue": [
+    {
+      "type": 0,
+      "value": "überfällig"
+    }
+  ],
+  "web.admin.tasks.onDemand.description": [
+    {
+      "type": 0,
+      "value": "Diese Aufgaben laufen nie nach Zeitplan. Verwende sie für Reparaturen und einmalige Wartung."
+    }
+  ],
+  "web.admin.tasks.onDemand.label": [
+    {
+      "type": 0,
+      "value": "Bei Bedarf"
+    }
+  ],
+  "web.admin.tasks.page.loading": [
+    {
+      "type": 0,
+      "value": "Aufgaben werden geladen…"
+    }
+  ],
+  "web.admin.tasks.page.subtitle": [
+    {
+      "type": 0,
+      "value": "Hintergrundaufgaben anzeigen und verwalten. Du kannst Aufgaben manuell starten oder ihre Zeitpläne anpassen, auch ob eine Aufgabe beim Serverstart läuft. Interne Worker, die keine Aufmerksamkeit brauchen, laufen automatisch und werden nicht aufgeführt."
+    }
+  ],
+  "web.admin.tasks.page.title": [
+    {
+      "type": 0,
+      "value": "Geplante Aufgaben"
+    }
+  ],
+  "web.admin.tasks.progress.cancelling": [
+    {
+      "type": 0,
+      "value": "Wird abgebrochen…"
+    }
+  ],
+  "web.admin.tasks.progress.running": [
+    {
+      "type": 0,
+      "value": "Wird ausgeführt"
+    }
+  ],
+  "web.admin.tasks.refreshMetrics.backlog": [
+    {
+      "type": 0,
+      "value": "Ausstehende Aktualisierungen"
+    }
+  ],
+  "web.admin.tasks.refreshMetrics.due": [
+    {
+      "type": 0,
+      "value": "Fällig zur Aktualisierung"
+    }
+  ],
+  "web.admin.tasks.refreshMetrics.nextClaimTimeout": [
+    {
+      "type": 0,
+      "value": "Nächster Claim-Ablauf"
+    }
+  ],
+  "web.admin.tasks.refreshMetrics.processing": [
+    {
+      "type": 0,
+      "value": "In Bearbeitung"
+    }
+  ],
+  "web.admin.tasks.refreshMetrics.reasonCount": [
+    {
+      "type": 1,
+      "value": "reason"
+    },
+    {
+      "type": 0,
+      "value": ": "
+    },
+    {
+      "type": 1,
+      "value": "count"
+    }
+  ],
+  "web.admin.tasks.refreshMetrics.waitingSince": [
+    {
+      "type": 0,
+      "value": "Wartet seit"
+    }
+  ],
+  "web.admin.tasks.refreshReason.coreMetadataIncomplete": [
+    {
+      "type": 0,
+      "value": "Basis-Metadaten unvollständig"
+    }
+  ],
+  "web.admin.tasks.refreshReason.episodeIncomplete": [
+    {
+      "type": 0,
+      "value": "Folge unvollständig"
+    }
+  ],
+  "web.admin.tasks.refreshReason.providerArtwork": [
+    {
+      "type": 0,
+      "value": "Artwork vom Anbieter"
+    }
+  ],
+  "web.admin.tasks.refreshReason.providerIdIncomplete": [
+    {
+      "type": 0,
+      "value": "Anbieter-ID unvollständig"
+    }
+  ],
+  "web.admin.tasks.refreshReason.refreshFailure": [
+    {
+      "type": 0,
+      "value": "Aktualisierung fehlgeschlagen"
+    }
+  ],
+  "web.admin.tasks.refreshReason.staleProviderId": [
+    {
+      "type": 0,
+      "value": "Veraltete Anbieter-ID"
+    }
+  ],
+  "web.admin.tasks.refreshReason.trailersRequested": [
+    {
+      "type": 0,
+      "value": "Trailer angefragt"
+    }
+  ],
+  "web.admin.tasks.row.lastRun": [
+    {
+      "type": 0,
+      "value": "· Zuletzt ausgeführt: "
+    },
+    {
+      "type": 1,
+      "value": "time"
+    }
+  ],
+  "web.admin.tasks.row.lastRunWithDuration": [
+    {
+      "type": 0,
+      "value": "· Zuletzt ausgeführt: "
+    },
+    {
+      "type": 1,
+      "value": "time"
+    },
+    {
+      "type": 0,
+      "value": " · Dauer: "
+    },
+    {
+      "type": 1,
+      "value": "duration"
+    }
+  ],
+  "web.admin.tasks.row.manualOnly": [
+    {
+      "type": 0,
+      "value": "Nur manuell"
+    }
+  ],
+  "web.admin.tasks.row.neverRun": [
+    {
+      "type": 0,
+      "value": "· Nie ausgeführt"
+    }
+  ],
+  "web.admin.tasks.row.next": [
+    {
+      "type": 0,
+      "value": "· Nächste: "
+    },
+    {
+      "type": 1,
+      "value": "next"
+    }
+  ],
+  "web.admin.tasks.row.noSchedule": [
+    {
+      "type": 0,
+      "value": "Kein Zeitplan"
+    }
+  ],
+  "web.admin.tasks.row.overdue": [
+    {
+      "type": 0,
+      "value": "Überfällig"
+    }
+  ],
+  "web.admin.tasks.row.starting": [
+    {
+      "type": 0,
+      "value": "Wird gestartet…"
+    }
+  ],
+  "web.admin.tasks.row.stop": [
+    {
+      "type": 0,
+      "value": "Stoppen"
+    }
+  ],
+  "web.admin.tasks.row.stopTitle": [
+    {
+      "type": 0,
+      "value": "Diese Ausführung stoppen"
+    }
+  ],
+  "web.admin.tasks.row.stopping": [
+    {
+      "type": 0,
+      "value": "Wird beendet…"
+    }
+  ],
+  "web.admin.tasks.task.autoscan_poll.description": [
+    {
+      "type": 0,
+      "value": "Fragt installierte Anbieter von Scan-Quellen nach Änderungen ab und reiht erneute Scans ein"
+    }
+  ],
   "web.admin.tasks.task.autoscan_poll.name": [
     {
       "type": 0,
       "value": "Autoscan-Abfrage"
+    }
+  ],
+  "web.admin.tasks.task.autoscan_webhook_retry.description": [
+    {
+      "type": 0,
+      "value": "Wiederholt dauerhaft angenommene Autoscan-Webhook-Zustellungen"
     }
   ],
   "web.admin.tasks.task.autoscan_webhook_retry.name": [
@@ -17151,10 +20628,34 @@
       "value": "Autoscan-Webhook-Wiederholung"
     }
   ],
+  "web.admin.tasks.task.backfill_attachment_bitrate.description": [
+    {
+      "type": 0,
+      "value": "Liest den Header von MKV-Dateien mit ASS-Untertiteln erneut, die gescannt wurden, bevor Silo eingebettete Schriftarten aus der Bitrate herausrechnete, damit sie nicht für eine Bitrate transkodiert werden, die sie gar nicht streamen."
+    }
+  ],
+  "web.admin.tasks.task.backfill_attachment_bitrate.name": [
+    {
+      "type": 0,
+      "value": "Bitrate von Dateien mit eingebetteten Schriftarten korrigieren"
+    }
+  ],
+  "web.admin.tasks.task.backfill_ebook_metadata.description": [
+    {
+      "type": 0,
+      "value": "Ergänzt den Altbestand an E-Books, ohne mit der geplanten Metadaten-Synchronisierung zu konkurrieren"
+    }
+  ],
   "web.admin.tasks.task.backfill_ebook_metadata.name": [
     {
       "type": 0,
       "value": "E-Book-Metadaten nachtragen"
+    }
+  ],
+  "web.admin.tasks.task.backfill_hdr10_plus.description": [
+    {
+      "type": 0,
+      "value": "Liest einmal pro Datei das erste Bild von HDR-Videos, die gescannt wurden, bevor Silo HDR10+ erkannte, damit HDR10+-Dateien als HDR10+ statt als HDR10 gekennzeichnet werden."
     }
   ],
   "web.admin.tasks.task.backfill_hdr10_plus.name": [
@@ -17163,10 +20664,22 @@
       "value": "HDR10+-Videos erkennen"
     }
   ],
+  "web.admin.tasks.task.backfill_matroska_track_numbers.description": [
+    {
+      "type": 0,
+      "value": "Liest einmal pro Datei die Spurliste von MKV-Dateien mit Text-Untertiteln, die gescannt wurden, bevor Silo Untertitel-Spurnummern speicherte, damit Apps eingebettete Untertitel ohne Extraktion auf dem Server anzeigen können."
+    }
+  ],
   "web.admin.tasks.task.backfill_matroska_track_numbers.name": [
     {
       "type": 0,
       "value": "Matroska-Untertitelspurnummern erfassen"
+    }
+  ],
+  "web.admin.tasks.task.backfill_media_item_aliases.description": [
+    {
+      "type": 0,
+      "value": "Legt in fortsetzbaren Stapeln durchsuchbare Aliasse aus vorhandenen Original- und lokalisierten Medientiteln an."
     }
   ],
   "web.admin.tasks.task.backfill_media_item_aliases.name": [
@@ -17175,10 +20688,22 @@
       "value": "Aliasse für Medieneinträge nachtragen"
     }
   ],
+  "web.admin.tasks.task.backfill_metadata_images.description": [
+    {
+      "type": 0,
+      "value": "Sucht bei manuellem Start im gesamten Katalog nach fehlendem Artwork vom Anbieter und speichert es im Cache"
+    }
+  ],
   "web.admin.tasks.task.backfill_metadata_images.name": [
     {
       "type": 0,
       "value": "Metadaten-Bilder nachtragen"
+    }
+  ],
+  "web.admin.tasks.task.backup.description": [
+    {
+      "type": 0,
+      "value": "Sichert die Datenbank und hochgeladene Dateien am Sicherungsziel und löscht danach Sicherungen über der konfigurierten Anzahl"
     }
   ],
   "web.admin.tasks.task.backup.name": [
@@ -17187,10 +20712,22 @@
       "value": "Server sichern"
     }
   ],
+  "web.admin.tasks.task.bulk_metadata_enrichment.description": [
+    {
+      "type": 0,
+      "value": "Fragt Filme und Serien bei Anreicherungs-Anbietern ab, die Anfragen bündeln, etwa MDBList, viele Titel auf einmal"
+    }
+  ],
   "web.admin.tasks.task.bulk_metadata_enrichment.name": [
     {
       "type": 0,
       "value": "Metadaten-Massenanreicherung"
+    }
+  ],
+  "web.admin.tasks.task.cache_metadata_images.description": [
+    {
+      "type": 0,
+      "value": "Verarbeitet nur Artwork, das bereits durch Scans, Aktualisierungen und Metadatenänderungen in die Warteschlange gestellt wurde"
     }
   ],
   "web.admin.tasks.task.cache_metadata_images.name": [
@@ -17199,10 +20736,22 @@
       "value": "Metadaten-Bilder zwischenspeichern"
     }
   ],
+  "web.admin.tasks.task.chapter_thumbnail_backfill.description": [
+    {
+      "type": 0,
+      "value": "Erzeugt fehlende Kapitel-Vorschaubilder für Mediatheken, in denen dies aktiviert ist"
+    }
+  ],
   "web.admin.tasks.task.chapter_thumbnail_backfill.name": [
     {
       "type": 0,
       "value": "Kapitel-Vorschaubilder nachtragen"
+    }
+  ],
+  "web.admin.tasks.task.check_plugin_updates.description": [
+    {
+      "type": 0,
+      "value": "Ruft Plugin-Repositorys ab und installiert verfügbare Plugin-Updates oder vermerkt sie"
     }
   ],
   "web.admin.tasks.task.check_plugin_updates.name": [
@@ -17211,10 +20760,22 @@
       "value": "Plugin-Updates prüfen"
     }
   ],
+  "web.admin.tasks.task.cleanup_activity_log.description": [
+    {
+      "type": 0,
+      "value": "Entfernt abgelaufene Zeilen und Partitionen des Aktivitätsprotokolls"
+    }
+  ],
   "web.admin.tasks.task.cleanup_activity_log.name": [
     {
       "type": 0,
       "value": "Aktivitätsprotokoll bereinigen"
+    }
+  ],
+  "web.admin.tasks.task.cleanup_artwork_revisions.description": [
+    {
+      "type": 0,
+      "value": "Löscht unveröffentlichte oder ersetzte unveränderliche Artwork-Revisionen nach einer Karenzzeit, wenn kein Katalogeintrag mehr auf sie verweist."
     }
   ],
   "web.admin.tasks.task.cleanup_artwork_revisions.name": [
@@ -17223,10 +20784,22 @@
       "value": "Artwork-Revisionen bereinigen"
     }
   ],
+  "web.admin.tasks.task.cleanup_auth_sessions.description": [
+    {
+      "type": 0,
+      "value": "Löscht Anmeldesitzungen, deren Ablaufzeit überschritten ist, ob widerrufen oder nicht"
+    }
+  ],
   "web.admin.tasks.task.cleanup_auth_sessions.name": [
     {
       "type": 0,
       "value": "Abgelaufene Anmeldesitzungen bereinigen"
+    }
+  ],
+  "web.admin.tasks.task.cleanup_autoscan_events.description": [
+    {
+      "type": 0,
+      "value": "Entfernt alte Autoscan-Abfrage- und Webhook-Ereignisse aus dem Aktivitätsverlauf"
     }
   ],
   "web.admin.tasks.task.cleanup_autoscan_events.name": [
@@ -17235,10 +20808,22 @@
       "value": "Autoscan-Ereignisse bereinigen"
     }
   ],
+  "web.admin.tasks.task.cleanup_catalog_search_index_events.description": [
+    {
+      "type": 0,
+      "value": "Entfernt bestätigte Outbox-Ereignisse der Katalogsuche nach Ablauf des Wiederherstellungsfensters."
+    }
+  ],
   "web.admin.tasks.task.cleanup_catalog_search_index_events.name": [
     {
       "type": 0,
       "value": "Ereignisse des Katalog-Suchindex bereinigen"
+    }
+  ],
+  "web.admin.tasks.task.cleanup_chapter_thumbnail_originals.description": [
+    {
+      "type": 0,
+      "value": "Löscht Kapitel-Vorschaubilder in voller Größe, die ältere Versionen gespeichert haben. Clients laden nur das Vorschaubild mit 300 px; die Aufgabe endet, sobald der Speicher keine mehr enthält."
     }
   ],
   "web.admin.tasks.task.cleanup_chapter_thumbnail_originals.name": [
@@ -17247,10 +20832,22 @@
       "value": "Kapitel-Vorschaubilder in voller Größe bereinigen"
     }
   ],
+  "web.admin.tasks.task.cleanup_client_diagnostics.description": [
+    {
+      "type": 0,
+      "value": "Entfernt abgelaufene Diagnoseberichte von Clients und verwaiste Pakete"
+    }
+  ],
   "web.admin.tasks.task.cleanup_client_diagnostics.name": [
     {
       "type": 0,
       "value": "Client-Diagnosen bereinigen"
+    }
+  ],
+  "web.admin.tasks.task.cleanup_device_logins.description": [
+    {
+      "type": 0,
+      "value": "Löscht Anmeldeanfragen von Geräten, die schon lange abgelaufen sind"
     }
   ],
   "web.admin.tasks.task.cleanup_device_logins.name": [
@@ -17259,10 +20856,22 @@
       "value": "Abgelaufene Geräte-Anmeldeanfragen bereinigen"
     }
   ],
+  "web.admin.tasks.task.cleanup_oauth_flows.description": [
+    {
+      "type": 0,
+      "value": "Löscht OAuth-Anmeldevorgänge, die schon lange abgelaufen sind"
+    }
+  ],
   "web.admin.tasks.task.cleanup_oauth_flows.name": [
     {
       "type": 0,
       "value": "Abgelaufene OAuth-Anmeldevorgänge bereinigen"
+    }
+  ],
+  "web.admin.tasks.task.cleanup_operational_log.description": [
+    {
+      "type": 0,
+      "value": "Entfernt abgelaufene Zeilen und Partitionen des Betriebsprotokolls"
     }
   ],
   "web.admin.tasks.task.cleanup_operational_log.name": [
@@ -17271,10 +20880,22 @@
       "value": "Betriebsprotokoll bereinigen"
     }
   ],
+  "web.admin.tasks.task.cleanup_orphaned_media_items.description": [
+    {
+      "type": 0,
+      "value": "Löscht losgelöste vorläufige Medieneinträge ohne Dateien, Mediathekszugehörigkeiten oder dauerhafte Benutzer- bzw. Synchronisierungsverweise."
+    }
+  ],
   "web.admin.tasks.task.cleanup_orphaned_media_items.name": [
     {
       "type": 0,
       "value": "Verwaiste Medieneinträge bereinigen"
+    }
+  ],
+  "web.admin.tasks.task.cleanup_policy_decision_log.description": [
+    {
+      "type": 0,
+      "value": "Entfernt abgelaufene Zeilen und Partitionen des Protokolls der Richtlinienentscheidungen"
     }
   ],
   "web.admin.tasks.task.cleanup_policy_decision_log.name": [
@@ -17283,10 +20904,22 @@
       "value": "Protokoll der Richtlinienentscheidungen bereinigen"
     }
   ],
+  "web.admin.tasks.task.cleanup_removed_media_images.description": [
+    {
+      "type": 0,
+      "value": "Löscht nach einer Karenzzeit die Kapitel-Vorschaubilder und Spulvorschauen von Mediendateien, die aus dem Katalog entfernt wurden, sowie ersetzte Spulvorschauen."
+    }
+  ],
   "web.admin.tasks.task.cleanup_removed_media_images.name": [
     {
       "type": 0,
       "value": "Bilder entfernter Medien bereinigen"
+    }
+  ],
+  "web.admin.tasks.task.cleanup_task_history.description": [
+    {
+      "type": 0,
+      "value": "Entfernt alten Ausführungsverlauf von Hintergrundaufgaben"
     }
   ],
   "web.admin.tasks.task.cleanup_task_history.name": [
@@ -17295,10 +20928,22 @@
       "value": "Aufgabenverlauf bereinigen"
     }
   ],
+  "web.admin.tasks.task.contribute_markers.description": [
+    {
+      "type": 0,
+      "value": "Sendet geeignete Intros und Abspanne, die auf diesem Server erkannt wurden, an Anbieter mit aktivierter automatischer Freigabe und sendet manuelle Marker erneut, die beim Speichern nicht zugestellt werden konnten."
+    }
+  ],
   "web.admin.tasks.task.contribute_markers.name": [
     {
       "type": 0,
       "value": "Erkannte Marker teilen"
+    }
+  ],
+  "web.admin.tasks.task.database_maintenance.description": [
+    {
+      "type": 0,
+      "value": "Entfernt abgelaufene Aktivitäts- und Richtlinienprotokolle, Aufgabenverlauf, Autoscan-Ereignisse, Scan-Durchläufe, Anmeldesitzungen, Geräte-Anmeldeanfragen, OAuth-Anmeldevorgänge, Suchindex-Ereignisse und Benachrichtigungen und bereitet anstehende Protokollpartitionen vor"
     }
   ],
   "web.admin.tasks.task.database_maintenance.name": [
@@ -17307,10 +20952,22 @@
       "value": "Datenbankwartung"
     }
   ],
+  "web.admin.tasks.task.detect_intro_markers.description": [
+    {
+      "type": 0,
+      "value": "Analysiert Dateien in Mediatheken mit aktivierter Marker-Erkennung auf Intros und Abspann."
+    }
+  ],
   "web.admin.tasks.task.detect_intro_markers.name": [
     {
       "type": 0,
       "value": "Marker auf diesem Server erkennen"
+    }
+  ],
+  "web.admin.tasks.task.encode_download_artifacts.description": [
+    {
+      "type": 0,
+      "value": "Erstellt eingereihte Download-Artefakte (Remux oder transkodiert), setzt festhängende Aufträge fort und entfernt alte Artefakte"
     }
   ],
   "web.admin.tasks.task.encode_download_artifacts.name": [
@@ -17319,10 +20976,34 @@
       "value": "Download-Artefakte vorbereiten"
     }
   ],
+  "web.admin.tasks.task.generate_extra_stills.description": [
+    {
+      "type": 0,
+      "value": "Nimmt ein Einzelbild aus jedem lokalen Extra, neben dem keine Bilddatei liegt"
+    }
+  ],
   "web.admin.tasks.task.generate_extra_stills.name": [
     {
       "type": 0,
       "value": "Vorschaubilder für Extras erzeugen"
+    }
+  ],
+  "web.admin.tasks.task.issue_work.description": [
+    {
+      "type": 0,
+      "value": "Benachrichtigt meldende Personen über Aktualisierungen zu Problemen und synchronisiert den Status mit dem Issue-Tracker"
+    }
+  ],
+  "web.admin.tasks.task.issue_work.name": [
+    {
+      "type": 0,
+      "value": "Probleme verarbeiten"
+    }
+  ],
+  "web.admin.tasks.task.match_media.description": [
+    {
+      "type": 0,
+      "value": "Ordnet nicht zugeordnete Mediendateien Metadaten von Anbietern zu"
     }
   ],
   "web.admin.tasks.task.match_media.name": [
@@ -17331,10 +21012,22 @@
       "value": "Mediendateien zuordnen"
     }
   ],
+  "web.admin.tasks.task.notifications_retention.description": [
+    {
+      "type": 0,
+      "value": "Entfernt alte Benachrichtigungen und verarbeitete Veröffentlichungsereignisse gemäß den Aufbewahrungseinstellungen."
+    }
+  ],
   "web.admin.tasks.task.notifications_retention.name": [
     {
       "type": 0,
       "value": "Benachrichtigungen bereinigen"
+    }
+  ],
+  "web.admin.tasks.task.queue_seek_previews.description": [
+    {
+      "type": 0,
+      "value": "Reiht Spulvorschauen für die Videodateien von Mediatheken ein, in denen sie aktiviert sind, und reiht Vorschauen erneut ein, die nicht mehr zu ihrer Datei oder den Einstellungen passen."
     }
   ],
   "web.admin.tasks.task.queue_seek_previews.name": [
@@ -17343,10 +21036,22 @@
       "value": "Spulvorschauen einreihen"
     }
   ],
+  "web.admin.tasks.task.rebuild_catalog_search_index.description": [
+    {
+      "type": 0,
+      "value": "Baut den konfigurierten Meilisearch-Katalogindex aus PostgreSQL neu auf."
+    }
+  ],
   "web.admin.tasks.task.rebuild_catalog_search_index.name": [
     {
       "type": 0,
       "value": "Katalog-Suchindex neu aufbauen"
+    }
+  ],
+  "web.admin.tasks.task.rebuild_release_interest.description": [
+    {
+      "type": 0,
+      "value": "Berechnet für Benachrichtigungen über neue Folgen neu, welche Profile sich für welche Serien interessieren (Favoriten, Merkliste, Wiedergabefortschritt)."
     }
   ],
   "web.admin.tasks.task.rebuild_release_interest.name": [
@@ -17355,10 +21060,22 @@
       "value": "Benachrichtigungsinteressen neu aufbauen"
     }
   ],
+  "web.admin.tasks.task.recheck_external_identities.description": [
+    {
+      "type": 0,
+      "value": "Fragt beim externen Anmeldeanbieter nach Konten mit API-Schlüsseln oder inaktiven Sitzungen und widerruft den Zugriff von Konten, die der Anbieter nicht mehr zulässt"
+    }
+  ],
   "web.admin.tasks.task.recheck_external_identities.name": [
     {
       "type": 0,
       "value": "Externe Anmeldekonten erneut prüfen"
+    }
+  ],
+  "web.admin.tasks.task.reconcile_artwork_cache.description": [
+    {
+      "type": 0,
+      "value": "Gleicht bei manuellem Start zwischengespeichertes Artwork mit dem Objektspeicher ab; fehlende Einträge können in der gesamten Mediathek zurückgesetzt werden und erfordern ein ausdrückliches Nachtragen der Metadaten-Bilder"
     }
   ],
   "web.admin.tasks.task.reconcile_artwork_cache.name": [
@@ -17367,10 +21084,22 @@
       "value": "Artwork-Cache abgleichen"
     }
   ],
+  "web.admin.tasks.task.reconcile_requests.description": [
+    {
+      "type": 0,
+      "value": "Gleicht genehmigte und aktive Medienanfragen mit Anfrage-Plugins und dem Silo-Katalog ab"
+    }
+  ],
   "web.admin.tasks.task.reconcile_requests.name": [
     {
       "type": 0,
       "value": "Anfragen abgleichen"
+    }
+  ],
+  "web.admin.tasks.task.reconcile_watch_history.description": [
+    {
+      "type": 0,
+      "value": "Ordnet verwaiste Einträge im Wiedergabeverlauf anhand gespeicherter stabiler Kennungen erneut dem aktuellen Medienkatalog zu."
     }
   ],
   "web.admin.tasks.task.reconcile_watch_history.name": [
@@ -17379,10 +21108,22 @@
       "value": "Wiedergabeverlauf abgleichen"
     }
   ],
+  "web.admin.tasks.task.refresh_all_library_metadata.description": [
+    {
+      "type": 0,
+      "value": "Ruft die Metadaten der Anbieter für jeden Eintrag in allen aktivierten Mediatheken neu ab. Läuft nur bei manuellem Start; große Mediatheken können Stunden dauern und viele Anfragen an Anbieter stellen"
+    }
+  ],
   "web.admin.tasks.task.refresh_all_library_metadata.name": [
     {
       "type": 0,
       "value": "Alle Metadaten der Mediatheken aktualisieren"
+    }
+  ],
+  "web.admin.tasks.task.refresh_anime_ids.description": [
+    {
+      "type": 0,
+      "value": "Lädt die AniDB-basierte Anime-Liste herunter, mit der die Weiterleitung von Anfragen Anime erkennt, die TMDB nicht kennzeichnet"
     }
   ],
   "web.admin.tasks.task.refresh_anime_ids.name": [
@@ -17391,10 +21132,22 @@
       "value": "Anime-Liste aktualisieren"
     }
   ],
+  "web.admin.tasks.task.refresh_metadata.description": [
+    {
+      "type": 0,
+      "value": "Aktualisiert veraltete Metadaten vorhandener Medieneinträge von Anbietern"
+    }
+  ],
   "web.admin.tasks.task.refresh_metadata.name": [
     {
       "type": 0,
       "value": "Metadaten aktualisieren"
+    }
+  ],
+  "web.admin.tasks.task.refresh_request_discover_lists.description": [
+    {
+      "type": 0,
+      "value": "Lädt die TMDB- und MDBList-Listen herunter, die hinter den Listenreihen der Seite „Entdecken“ unter Anfragen stehen"
     }
   ],
   "web.admin.tasks.task.refresh_request_discover_lists.name": [
@@ -17403,10 +21156,22 @@
       "value": "Entdecken-Listen für Anfragen aktualisieren"
     }
   ],
+  "web.admin.tasks.task.refresh_request_downloads.description": [
+    {
+      "type": 0,
+      "value": "Aktualisiert den Download-Fortschritt von Medienanfragen, die ein Anfrage-Plugin herunterlädt"
+    }
+  ],
   "web.admin.tasks.task.refresh_request_downloads.name": [
     {
       "type": 0,
       "value": "Downloads von Anfragen aktualisieren"
+    }
+  ],
+  "web.admin.tasks.task.refresh_seasonal_lists.description": [
+    {
+      "type": 0,
+      "value": "Lädt vor jedem Feiertag die kuratierten MDBList-Listen für die Reihen „Saisonale Tipps“ auf der Startseite herunter"
     }
   ],
   "web.admin.tasks.task.refresh_seasonal_lists.name": [
@@ -17415,10 +21180,34 @@
       "value": "Saisonale Listen aktualisieren"
     }
   ],
+  "web.admin.tasks.task.refresh_series_air_dates.description": [
+    {
+      "type": 0,
+      "value": "Aktualisiert das Ausstrahlungsdatum der zuletzt ausgestrahlten Folge von Serien, deren nächste bekannte Folge bereits ausgestrahlt wurde."
+    }
+  ],
   "web.admin.tasks.task.refresh_series_air_dates.name": [
     {
       "type": 0,
       "value": "Ausstrahlungsdaten von Serien aktualisieren"
+    }
+  ],
+  "web.admin.tasks.task.refresh_taste_seed_engagement.description": [
+    {
+      "type": 0,
+      "value": "Zählt, wie viele Profile jeden Titel in den letzten 180 Tagen angesehen haben; danach richtet sich die Reihenfolge der Titel, die in „Wähle, was du liebst“ angeboten werden"
+    }
+  ],
+  "web.admin.tasks.task.refresh_taste_seed_engagement.name": [
+    {
+      "type": 0,
+      "value": "Ranking der Geschmacksauswahl aktualisieren"
+    }
+  ],
+  "web.admin.tasks.task.refresh_trending_discover.description": [
+    {
+      "type": 0,
+      "value": "Aktualisiert die gespeicherten externen Im-Trend-Listen (TMDB) für die Bereiche „Im Trend“ unter Entdecken auf der Startseite und die Ansicht „Im Trend“ im Kalender"
     }
   ],
   "web.admin.tasks.task.refresh_trending_discover.name": [
@@ -17427,10 +21216,22 @@
       "value": "Im-Trend-Listen für Entdecken aktualisieren"
     }
   ],
+  "web.admin.tasks.task.release_stored_artwork.description": [
+    {
+      "type": 0,
+      "value": "Lässt gespeichertes Artwork, solange Artwork vom Anbieter nicht im Speicher abgelegt wird, wieder auf seine Anbieter verweisen und reiht Aktualisierungen für Artwork ein, das nur ein Anbieter ersetzen kann"
+    }
+  ],
   "web.admin.tasks.task.release_stored_artwork.name": [
     {
       "type": 0,
       "value": "Gespeichertes Artwork freigeben"
+    }
+  ],
+  "web.admin.tasks.task.repair_provider_id_integrity.description": [
+    {
+      "type": 0,
+      "value": "Behebt Abweichungen zwischen den Anbieter-ID-Spalten in media_items und den normalisierten Anbieter-ID-Zeilen."
     }
   ],
   "web.admin.tasks.task.repair_provider_id_integrity.name": [
@@ -17439,10 +21240,22 @@
       "value": "Integrität der Anbieter-IDs reparieren"
     }
   ],
+  "web.admin.tasks.task.scan_libraries.description": [
+    {
+      "type": 0,
+      "value": "Reiht dauerhafte vollständige Scans für alle aktivierten Mediatheken ein; den eigentlichen Scanfortschritt verfolgst du unter Mediatheken (Admin) und Serveraktivität"
+    }
+  ],
   "web.admin.tasks.task.scan_libraries.name": [
     {
       "type": 0,
       "value": "Mediathek-Scans einreihen"
+    }
+  ],
+  "web.admin.tasks.task.seed_content_availability.description": [
+    {
+      "type": 0,
+      "value": "Erfasst den vorhandenen Bestand an Folgen und Filmen als bereits veröffentlicht, damit Benachrichtigungen über neue Inhalte nur für Einträge ausgelöst werden, die danach hinzukommen."
     }
   ],
   "web.admin.tasks.task.seed_content_availability.name": [
@@ -17451,10 +21264,22 @@
       "value": "Inhaltsverfügbarkeit initialisieren"
     }
   ],
+  "web.admin.tasks.task.setting_mutations_retention.description": [
+    {
+      "type": 0,
+      "value": "Löscht abgelaufene Idempotenz-Belege für Einstellungsänderungen aus dem Speicher aller Benutzer."
+    }
+  ],
   "web.admin.tasks.task.setting_mutations_retention.name": [
     {
       "type": 0,
       "value": "Belege für Einstellungsänderungen bereinigen"
+    }
+  ],
+  "web.admin.tasks.task.summarize_api_usage.description": [
+    {
+      "type": 0,
+      "value": "Zählt API-Anfragen pro Anmeldesitzung für die Karte „API-Clients“ im Dashboard"
     }
   ],
   "web.admin.tasks.task.summarize_api_usage.name": [
@@ -17463,10 +21288,22 @@
       "value": "API-Nutzung zusammenfassen"
     }
   ],
+  "web.admin.tasks.task.sweep_artwork_storage.description": [
+    {
+      "type": 0,
+      "value": "Löscht zwischengespeicherte Artwork-Objekte, auf die kein Katalogeintrag verweist, und gibt so Revisionen frei, die die Artwork-Garbage-Collection nie erfasst hat"
+    }
+  ],
   "web.admin.tasks.task.sweep_artwork_storage.name": [
     {
       "type": 0,
       "value": "Artwork-Speicher bereinigen"
+    }
+  ],
+  "web.admin.tasks.task.sweep_orphaned_media_images.description": [
+    {
+      "type": 0,
+      "value": "Findet gespeicherte Kapitel-Vorschaubilder und Spulvorschauen, auf die nichts mehr verweist, und plant sie zum Löschen ein."
     }
   ],
   "web.admin.tasks.task.sweep_orphaned_media_images.name": [
@@ -17475,10 +21312,22 @@
       "value": "Verwaiste Medienbilder bereinigen"
     }
   ],
+  "web.admin.tasks.task.sync_audiobook_metadata.description": [
+    {
+      "type": 0,
+      "value": "Lädt Metadaten (Cover, Beschreibung, Sprecher) für Hörbücher, die noch nicht angereichert wurden"
+    }
+  ],
   "web.admin.tasks.task.sync_audiobook_metadata.name": [
     {
       "type": 0,
       "value": "Hörbuch-Metadaten synchronisieren"
+    }
+  ],
+  "web.admin.tasks.task.sync_catalog_search_index.description": [
+    {
+      "type": 0,
+      "value": "Erstellt oder aktualisiert bei Bedarf den Meilisearch-Katalogindex und synchronisiert dann ausstehende Katalogänderungen."
     }
   ],
   "web.admin.tasks.task.sync_catalog_search_index.name": [
@@ -17487,10 +21336,22 @@
       "value": "Katalog-Suchindex synchronisieren"
     }
   ],
+  "web.admin.tasks.task.sync_collections.description": [
+    {
+      "type": 0,
+      "value": "Synchronisiert Sammlungen mit geplanter automatischer Synchronisierung"
+    }
+  ],
   "web.admin.tasks.task.sync_collections.name": [
     {
       "type": 0,
       "value": "Sammlungen synchronisieren"
+    }
+  ],
+  "web.admin.tasks.task.sync_ebook_metadata.description": [
+    {
+      "type": 0,
+      "value": "Lädt Metadaten für neue E-Books und für E-Books, deren regelmäßige Aktualisierung fällig ist"
     }
   ],
   "web.admin.tasks.task.sync_ebook_metadata.name": [
@@ -17499,10 +21360,22 @@
       "value": "E-Book-Metadaten synchronisieren"
     }
   ],
+  "web.admin.tasks.task.sync_manga_metadata.description": [
+    {
+      "type": 0,
+      "value": "Lädt Metadaten (Cover, Beschreibung, Autoren) für Manga, die noch nicht angereichert wurden"
+    }
+  ],
   "web.admin.tasks.task.sync_manga_metadata.name": [
     {
       "type": 0,
       "value": "Manga-Metadaten synchronisieren"
+    }
+  ],
+  "web.admin.tasks.task.sync_markers.description": [
+    {
+      "type": 0,
+      "value": "Lädt fehlende Marker von aktivierten Online-Anbietern und aktualisiert gespeicherte Marker. Erfordert „In Mediathek speichern“."
     }
   ],
   "web.admin.tasks.task.sync_markers.name": [
@@ -17511,10 +21384,22 @@
       "value": "Online-Marker synchronisieren"
     }
   ],
+  "web.admin.tasks.task.sync_movie_box_sets.description": [
+    {
+      "type": 0,
+      "value": "Ermittelt in Mediatheken mit aktivierten Filmreihen, zu welcher TMDB-Filmreihe jeder Film gehört, und aktualisiert Namen, Artwork und Reihenfolge der Filmreihen."
+    }
+  ],
   "web.admin.tasks.task.sync_movie_box_sets.name": [
     {
       "type": 0,
       "value": "Filmreihen synchronisieren"
+    }
+  ],
+  "web.admin.tasks.task.sync_podcast_feeds.description": [
+    {
+      "type": 0,
+      "value": "Aktualisiert RSS-Podcast-Feeds, deren Abfrage fällig ist, und fügt neue Folgen hinzu oder aktualisiert sie"
     }
   ],
   "web.admin.tasks.task.sync_podcast_feeds.name": [
@@ -17523,16 +21408,638 @@
       "value": "Podcast-Feeds synchronisieren"
     }
   ],
+  "web.admin.tasks.task.sync_user_collections.description": [
+    {
+      "type": 0,
+      "value": "Aktualisiert importierte Sammlungen von Profilen (TMDB, MDBList) nach ihrem Zeitplan"
+    }
+  ],
   "web.admin.tasks.task.sync_user_collections.name": [
     {
       "type": 0,
       "value": "Benutzersammlungen synchronisieren"
     }
   ],
+  "web.admin.tasks.task.sync_watch_providers.description": [
+    {
+      "type": 0,
+      "value": "Prüft verknüpfte Watch-Anbieter auf fällige automatische Synchronisierungen"
+    }
+  ],
   "web.admin.tasks.task.sync_watch_providers.name": [
     {
       "type": 0,
       "value": "Watch-Anbieter synchronisieren"
+    }
+  ],
+  "web.admin.tasks.triggerText.daily": [
+    {
+      "type": 0,
+      "value": "Täglich um "
+    },
+    {
+      "type": 1,
+      "value": "time"
+    }
+  ],
+  "web.admin.tasks.triggerText.everyDays": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Alle "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Tag"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Alle "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Tage"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.tasks.triggerText.everyDaysShort": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Alle "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Tg."
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Alle "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Tg."
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.tasks.triggerText.everyHours": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Alle "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Stunde"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Alle "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Stunden"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.tasks.triggerText.everyHoursShort": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Alle "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Std."
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Alle "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Std."
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.tasks.triggerText.everyMilliseconds": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Alle "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Millisekunde"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Alle "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Millisekunden"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.tasks.triggerText.everyMillisecondsShort": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Alle "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " ms"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Alle "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " ms"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.tasks.triggerText.everyMinutes": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Alle "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Minute"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Alle "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Minuten"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.tasks.triggerText.everyMinutesShort": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Alle "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Min."
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Alle "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Min."
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.tasks.triggerText.everySeconds": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Alle "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Sekunde"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Alle "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Sekunden"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.tasks.triggerText.everySecondsShort": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Alle "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Sek."
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Alle "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Sek."
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.tasks.triggerText.startup": [
+    {
+      "type": 0,
+      "value": "Beim Serverstart"
+    }
+  ],
+  "web.admin.tasks.triggerText.startupShort": [
+    {
+      "type": 0,
+      "value": "Beim Start"
+    }
+  ],
+  "web.admin.tasks.triggerText.weekly": [
+    {
+      "type": 5,
+      "value": "day",
+      "options": {
+        "0": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Sonntags"
+            }
+          ]
+        },
+        "1": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Montags"
+            }
+          ]
+        },
+        "2": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Dienstags"
+            }
+          ]
+        },
+        "3": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Mittwochs"
+            }
+          ]
+        },
+        "4": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Donnerstags"
+            }
+          ]
+        },
+        "5": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Freitags"
+            }
+          ]
+        },
+        "6": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Samstags"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "An Tag "
+            },
+            {
+              "type": 1,
+              "value": "day"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": 0,
+      "value": " um "
+    },
+    {
+      "type": 1,
+      "value": "time"
+    }
+  ],
+  "web.admin.tasks.triggerText.weeklyShort": [
+    {
+      "type": 5,
+      "value": "day",
+      "options": {
+        "0": {
+          "value": [
+            {
+              "type": 0,
+              "value": "So"
+            }
+          ]
+        },
+        "1": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Mo"
+            }
+          ]
+        },
+        "2": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Di"
+            }
+          ]
+        },
+        "3": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Mi"
+            }
+          ]
+        },
+        "4": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Do"
+            }
+          ]
+        },
+        "5": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Fr"
+            }
+          ]
+        },
+        "6": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Sa"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Tag "
+            },
+            {
+              "type": 1,
+              "value": "day"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": 0,
+      "value": " um "
+    },
+    {
+      "type": 1,
+      "value": "time"
     }
   ],
   "web.admin.users.deleteDialog.confirm": [
@@ -23298,6 +27805,18 @@
       "value": "Sammlung gelöscht"
     }
   ],
+  "web.common.toast.homeRows.reset": [
+    {
+      "type": 0,
+      "value": "Auf die Reihen des Servers zurückgesetzt."
+    }
+  ],
+  "web.common.toast.homeRows.resetFailed": [
+    {
+      "type": 0,
+      "value": "Deine Reihen konnten nicht zurückgesetzt werden"
+    }
+  ],
   "web.common.toast.profiles.avatarRemoveFailed": [
     {
       "type": 0,
@@ -24738,16 +29257,1487 @@
       "value": "title"
     }
   ],
+  "web.home.addRow.addFailed": [
+    {
+      "type": 0,
+      "value": "Reihe konnte nicht hinzugefügt werden"
+    }
+  ],
+  "web.home.addRow.addRow": [
+    {
+      "type": 0,
+      "value": "Reihe hinzufügen"
+    }
+  ],
+  "web.home.addRow.addTitle": [
+    {
+      "type": 0,
+      "value": "Reihe zu "
+    },
+    {
+      "type": 1,
+      "value": "page"
+    },
+    {
+      "type": 0,
+      "value": " hinzufügen"
+    }
+  ],
+  "web.home.addRow.addToPages": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Zu "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " Seite hinzufügen"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Zu "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " Seiten hinzufügen"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.home.addRow.allRows": [
+    {
+      "type": 0,
+      "value": "Alle Reihen"
+    }
+  ],
+  "web.home.addRow.catalogFailed": [
+    {
+      "type": 0,
+      "value": "Die Reihenarten konnten nicht geladen werden. Schließe das Fenster und versuche es erneut."
+    }
+  ],
+  "web.home.addRow.catalogLoading": [
+    {
+      "type": 0,
+      "value": "Reihenarten werden geladen…"
+    }
+  ],
+  "web.home.addRow.changeDescription": [
+    {
+      "type": 0,
+      "value": "Wähle eine andere Reihenart. Ihre Einstellungen werden zurückgesetzt; Name und „Weitere Optionen“ bleiben erhalten."
+    }
+  ],
+  "web.home.addRow.changeTitle": [
+    {
+      "type": 0,
+      "value": "Ändern, was diese Reihe anzeigt"
+    }
+  ],
+  "web.home.addRow.changedElsewhere": [
+    {
+      "type": 0,
+      "value": "Anderswo geändert: "
+    },
+    {
+      "type": 1,
+      "value": "fields"
+    }
+  ],
+  "web.home.addRow.collection.failed": [
+    {
+      "type": 0,
+      "value": "Sammlungen konnten nicht geladen werden. Schließe das Fenster und versuche es erneut."
+    }
+  ],
+  "web.home.addRow.collection.filterAll": [
+    {
+      "type": 0,
+      "value": "Alle"
+    }
+  ],
+  "web.home.addRow.collection.filterManual": [
+    {
+      "type": 0,
+      "value": "Manuell"
+    }
+  ],
+  "web.home.addRow.collection.filterSmart": [
+    {
+      "type": 0,
+      "value": "Intelligent"
+    }
+  ],
+  "web.home.addRow.collection.filterSynced": [
+    {
+      "type": 0,
+      "value": "Synchronisierte Liste"
+    }
+  ],
+  "web.home.addRow.collection.label": [
+    {
+      "type": 0,
+      "value": "Sammlung"
+    }
+  ],
+  "web.home.addRow.collection.library": [
+    {
+      "type": 0,
+      "value": "Mediathek"
+    }
+  ],
+  "web.home.addRow.collection.loading": [
+    {
+      "type": 0,
+      "value": "Sammlungen werden geladen…"
+    }
+  ],
+  "web.home.addRow.collection.metaOnPage": [
+    {
+      "type": 1,
+      "value": "meta"
+    },
+    {
+      "type": 0,
+      "value": " · Auf "
+    },
+    {
+      "type": 1,
+      "value": "page"
+    }
+  ],
+  "web.home.addRow.collection.missing": [
+    {
+      "type": 0,
+      "value": "Die Sammlung dieser Reihe ist nicht in dieser Liste. Die Reihe behält sie, bis du eine andere wählst."
+    }
+  ],
+  "web.home.addRow.collection.noMatch": [
+    {
+      "type": 0,
+      "value": "Keine Sammlungen passen zu „"
+    },
+    {
+      "type": 1,
+      "value": "query"
+    },
+    {
+      "type": 0,
+      "value": "“."
+    }
+  ],
+  "web.home.addRow.collection.none": [
+    {
+      "type": 0,
+      "value": "Noch keine Sammlungen. Erstelle zuerst eine unter „Sammlungen“."
+    }
+  ],
+  "web.home.addRow.collection.noneInLibrary": [
+    {
+      "type": 0,
+      "value": "Keine Sammlungen dieses Typs in dieser Mediathek."
+    }
+  ],
+  "web.home.addRow.collection.noneOfType": [
+    {
+      "type": 0,
+      "value": "Keine Sammlungen dieses Typs."
+    }
+  ],
+  "web.home.addRow.collection.search": [
+    {
+      "type": 0,
+      "value": "Sammlungen durchsuchen"
+    }
+  ],
+  "web.home.addRow.collection.searchPlaceholder": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Sammlung durchsuchen"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Sammlungen durchsuchen"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.home.addRow.collection.type": [
+    {
+      "type": 0,
+      "value": "Sammlungstyp"
+    }
+  ],
+  "web.home.addRow.collectionDescription": [
+    {
+      "type": 0,
+      "value": "Zeige eine deiner Sammlungen als Reihe an. Erstelle oder ändere Sammlungen unter "
+    },
+    {
+      "type": 8,
+      "value": "link",
+      "children": [
+        {
+          "type": 0,
+          "value": "Sammlungen"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "web.home.addRow.collections.add": [
+    {
+      "type": 0,
+      "value": "Hinzufügen"
+    }
+  ],
+  "web.home.addRow.collections.addLabel": [
+    {
+      "type": 0,
+      "value": "Sammlungen hinzufügen"
+    }
+  ],
+  "web.home.addRow.collections.added": [
+    {
+      "type": 0,
+      "value": "Hinzugefügt"
+    }
+  ],
+  "web.home.addRow.collections.chosenLabel": [
+    {
+      "type": 0,
+      "value": "Sammlungen in dieser Reihe"
+    }
+  ],
+  "web.home.addRow.collections.count": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Sammlung, in dieser Reihenfolge angezeigt"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Sammlungen, in dieser Reihenfolge angezeigt"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.home.addRow.collections.drag.canceled": [
+    {
+      "type": 0,
+      "value": "Verschieben von "
+    },
+    {
+      "type": 1,
+      "value": "collection"
+    },
+    {
+      "type": 0,
+      "value": " abgebrochen."
+    }
+  ],
+  "web.home.addRow.collections.drag.dropped": [
+    {
+      "type": 1,
+      "value": "collection"
+    },
+    {
+      "type": 0,
+      "value": " abgelegt."
+    }
+  ],
+  "web.home.addRow.collections.drag.droppedAt": [
+    {
+      "type": 1,
+      "value": "collection"
+    },
+    {
+      "type": 0,
+      "value": " an Position "
+    },
+    {
+      "type": 1,
+      "value": "position"
+    },
+    {
+      "type": 0,
+      "value": " von "
+    },
+    {
+      "type": 1,
+      "value": "total"
+    },
+    {
+      "type": 0,
+      "value": " abgelegt."
+    }
+  ],
+  "web.home.addRow.collections.drag.instructions": [
+    {
+      "type": 0,
+      "value": "Um eine Sammlung zu verschieben, fokussiere ihren Griff und drücke Space oder Enter. Verschiebe sie mit den Pfeiltasten nach oben und unten, drücke Space oder Enter, um sie abzulegen, oder Escape, um abzubrechen."
+    }
+  ],
+  "web.home.addRow.collections.drag.over": [
+    {
+      "type": 1,
+      "value": "collection"
+    },
+    {
+      "type": 0,
+      "value": " ist jetzt an Position "
+    },
+    {
+      "type": 1,
+      "value": "position"
+    },
+    {
+      "type": 0,
+      "value": " von "
+    },
+    {
+      "type": 1,
+      "value": "total"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "web.home.addRow.collections.drag.pickedUp": [
+    {
+      "type": 1,
+      "value": "collection"
+    },
+    {
+      "type": 0,
+      "value": " aufgenommen, Position "
+    },
+    {
+      "type": 1,
+      "value": "position"
+    },
+    {
+      "type": 0,
+      "value": " von "
+    },
+    {
+      "type": 1,
+      "value": "total"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "web.home.addRow.collections.dragHandle": [
+    {
+      "type": 1,
+      "value": "collection"
+    },
+    {
+      "type": 0,
+      "value": " verschieben"
+    }
+  ],
+  "web.home.addRow.collections.empty": [
+    {
+      "type": 0,
+      "value": "Füge unten mindestens eine Sammlung hinzu."
+    }
+  ],
+  "web.home.addRow.collections.limit": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Eine Reihe enthält höchstens "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Sammlung."
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Eine Reihe enthält höchstens "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " Sammlungen."
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.home.addRow.collections.moveDown": [
+    {
+      "type": 1,
+      "value": "collection"
+    },
+    {
+      "type": 0,
+      "value": " nach unten verschieben"
+    }
+  ],
+  "web.home.addRow.collections.moveUp": [
+    {
+      "type": 1,
+      "value": "collection"
+    },
+    {
+      "type": 0,
+      "value": " nach oben verschieben"
+    }
+  ],
+  "web.home.addRow.collections.remove": [
+    {
+      "type": 1,
+      "value": "collection"
+    },
+    {
+      "type": 0,
+      "value": " entfernen"
+    }
+  ],
+  "web.home.addRow.collections.unavailable": [
+    {
+      "type": 0,
+      "value": "Nicht mehr verfügbar"
+    }
+  ],
+  "web.home.addRow.collections.yours": [
+    {
+      "type": 0,
+      "value": "Von dir"
+    }
+  ],
+  "web.home.addRow.conflict": [
+    {
+      "type": 0,
+      "value": "Diese Reihe wurde geändert, seit du sie geöffnet hast. Deine Änderungen bleiben erhalten. Lade die Reihe neu, um die Änderungen zu sehen, und speichere dann erneut."
+    }
+  ],
+  "web.home.addRow.curated.add": [
+    {
+      "type": 0,
+      "value": "Hinzufügen"
+    }
+  ],
+  "web.home.addRow.curated.addTitle": [
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": " hinzufügen"
+    }
+  ],
+  "web.home.addRow.curated.added": [
+    {
+      "type": 0,
+      "value": "Hinzugefügt"
+    }
+  ],
+  "web.home.addRow.curated.empty": [
+    {
+      "type": 0,
+      "value": "Suche oben und füge mindestens einen Titel hinzu."
+    }
+  ],
+  "web.home.addRow.curated.inOrder": [
+    {
+      "type": 1,
+      "value": "titles"
+    },
+    {
+      "type": 0,
+      "value": ", in dieser Reihenfolge angezeigt"
+    }
+  ],
+  "web.home.addRow.curated.isAdded": [
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": " ist hinzugefügt"
+    }
+  ],
+  "web.home.addRow.curated.moveDown": [
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": " nach unten verschieben"
+    }
+  ],
+  "web.home.addRow.curated.moveUp": [
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": " nach oben verschieben"
+    }
+  ],
+  "web.home.addRow.curated.noMatch": [
+    {
+      "type": 0,
+      "value": "Keine passenden Titel."
+    }
+  ],
+  "web.home.addRow.curated.remove": [
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": " entfernen"
+    }
+  ],
+  "web.home.addRow.curated.resultMeta": [
+    {
+      "type": 1,
+      "value": "year"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 1,
+      "value": "type"
+    }
+  ],
+  "web.home.addRow.curated.results": [
+    {
+      "type": 0,
+      "value": "Suchergebnisse"
+    }
+  ],
+  "web.home.addRow.curated.search": [
+    {
+      "type": 0,
+      "value": "Titel zum Hinzufügen suchen"
+    }
+  ],
+  "web.home.addRow.curated.searchFailed": [
+    {
+      "type": 0,
+      "value": "Die Suche hat nicht funktioniert. Versuche es erneut."
+    }
+  ],
+  "web.home.addRow.curated.searchPlaceholder": [
+    {
+      "type": 0,
+      "value": "Deine Mediatheken durchsuchen"
+    }
+  ],
+  "web.home.addRow.curated.searching": [
+    {
+      "type": 0,
+      "value": "Wird gesucht…"
+    }
+  ],
+  "web.home.addRow.curated.title": [
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": " ("
+    },
+    {
+      "type": 1,
+      "value": "year"
+    },
+    {
+      "type": 0,
+      "value": ")"
+    }
+  ],
+  "web.home.addRow.curated.titles": [
+    {
+      "type": 0,
+      "value": "Titel"
+    }
+  ],
+  "web.home.addRow.customFilterDescription": [
+    {
+      "type": 0,
+      "value": "Beschreibe die gewünschten Titel. Neue Treffer erscheinen automatisch."
+    }
+  ],
+  "web.home.addRow.deleteRow": [
+    {
+      "type": 0,
+      "value": "Reihe löschen…"
+    }
+  ],
+  "web.home.addRow.editDescription": [
+    {
+      "type": 0,
+      "value": "Änderungen gelten für alle auf "
+    },
+    {
+      "type": 1,
+      "value": "page"
+    },
+    {
+      "type": 0,
+      "value": ". Ein Profil, das diese Reihe geändert hat, behält seine eigenen Änderungen."
+    }
+  ],
+  "web.home.addRow.editDescriptionProfile": [
+    {
+      "type": 0,
+      "value": "Änderungen gelten nur für dieses Profil."
+    }
+  ],
+  "web.home.addRow.editRow": [
+    {
+      "type": 0,
+      "value": "Reihe bearbeiten"
+    }
+  ],
+  "web.home.addRow.footerFormStep": [
+    {
+      "type": 0,
+      "value": "Wird unten auf "
+    },
+    {
+      "type": 1,
+      "value": "page"
+    },
+    {
+      "type": 0,
+      "value": " eingefügt"
+    }
+  ],
+  "web.home.addRow.footerFormStepCopies": [
+    {
+      "type": 0,
+      "value": "Wird unten auf jeder Seite eingefügt"
+    }
+  ],
+  "web.home.addRow.footerPickStep": [
+    {
+      "type": 0,
+      "value": "Neue Reihen werden unten auf "
+    },
+    {
+      "type": 1,
+      "value": "page"
+    },
+    {
+      "type": 0,
+      "value": " eingefügt"
+    }
+  ],
+  "web.home.addRow.form.nameFollows": [
+    {
+      "type": 0,
+      "value": "Folgt "
+    },
+    {
+      "type": 1,
+      "value": "variant"
+    },
+    {
+      "type": 0,
+      "value": ", bis du einen eigenen Namen eingibst."
+    }
+  ],
+  "web.home.addRow.form.nameFromCollection": [
+    {
+      "type": 0,
+      "value": "Entspricht zunächst dem Namen der Sammlung."
+    }
+  ],
+  "web.home.addRow.form.rowName": [
+    {
+      "type": 0,
+      "value": "Name der Reihe"
+    }
+  ],
   "web.home.addRow.libraries": [
     {
       "type": 0,
       "value": "Mediatheken"
     }
   ],
+  "web.home.addRow.livePreview": [
+    {
+      "type": 0,
+      "value": "Live-Vorschau"
+    }
+  ],
+  "web.home.addRow.livePreviewAdd": [
+    {
+      "type": 0,
+      "value": "Live-Vorschau aus deinen Mediatheken"
+    }
+  ],
+  "web.home.addRow.more.appsHint": [
+    {
+      "type": 0,
+      "value": "Die Apps zeigen diese Reihe ebenfalls an."
+    }
+  ],
+  "web.home.addRow.more.hero": [
+    {
+      "type": 0,
+      "value": "als Hero-Banner"
+    }
+  ],
+  "web.home.addRow.more.heroBanner": [
+    {
+      "type": 0,
+      "value": "Hero-Banner"
+    }
+  ],
+  "web.home.addRow.more.heroHint": [
+    {
+      "type": 0,
+      "value": "Im Web erscheint diese Reihe als Banner. Die Apps zeigen sie als normale Reihe an."
+    }
+  ],
+  "web.home.addRow.more.heroHintWeb": [
+    {
+      "type": 0,
+      "value": "Im Web erscheint diese Reihe als Banner."
+    }
+  ],
+  "web.home.addRow.more.heroWebOnly": [
+    {
+      "type": 0,
+      "value": "als Hero-Banner nur im Web"
+    }
+  ],
+  "web.home.addRow.more.itemLimit": [
+    {
+      "type": 0,
+      "value": "Anzahl der Titel"
+    }
+  ],
+  "web.home.addRow.more.itemLimitHint": [
+    {
+      "type": 0,
+      "value": "Die maximale Anzahl an Titeln in der Reihe."
+    }
+  ],
+  "web.home.addRow.more.notHero": [
+    {
+      "type": 0,
+      "value": "nicht als Hero-Banner"
+    }
+  ],
+  "web.home.addRow.more.showInApps": [
+    {
+      "type": 0,
+      "value": "In den Apps anzeigen"
+    }
+  ],
+  "web.home.addRow.more.summary": [
+    {
+      "type": 5,
+      "value": "has_summary",
+      "options": {
+        "yes": {
+          "value": [
+            {
+              "type": 1,
+              "value": "summary"
+            },
+            {
+              "type": 8,
+              "value": "dot",
+              "children": [
+                {
+                  "type": 0,
+                  "value": "·"
+                }
+              ]
+            }
+          ]
+        },
+        "other": {
+          "value": []
+        }
+      }
+    },
+    {
+      "type": 1,
+      "value": "titles"
+    },
+    {
+      "type": 5,
+      "value": "has_hero",
+      "options": {
+        "yes": {
+          "value": [
+            {
+              "type": 8,
+              "value": "dot",
+              "children": [
+                {
+                  "type": 0,
+                  "value": "·"
+                }
+              ]
+            },
+            {
+              "type": 1,
+              "value": "hero"
+            }
+          ]
+        },
+        "other": {
+          "value": []
+        }
+      }
+    }
+  ],
+  "web.home.addRow.more.title": [
+    {
+      "type": 0,
+      "value": "Weitere Optionen"
+    }
+  ],
+  "web.home.addRow.more.webOnlyHint": [
+    {
+      "type": 0,
+      "value": "Nur das Web zeigt diese Reihe an. Die Apps erhalten sie nicht."
+    }
+  ],
+  "web.home.addRow.onPage": [
+    {
+      "type": 0,
+      "value": "Auf "
+    },
+    {
+      "type": 1,
+      "value": "page"
+    }
+  ],
+  "web.home.addRow.order": [
+    {
+      "type": 0,
+      "value": "Reihenfolge"
+    }
+  ],
+  "web.home.addRow.params.allLibraries": [
+    {
+      "type": 0,
+      "value": "Alle Mediatheken"
+    }
+  ],
+  "web.home.addRow.params.autoRotate": [
+    {
+      "type": 0,
+      "value": "Automatisch ein neues Thema wählen"
+    }
+  ],
+  "web.home.addRow.params.everyDay": [
+    {
+      "type": 0,
+      "value": "Täglich"
+    }
+  ],
+  "web.home.addRow.params.everyMonth": [
+    {
+      "type": 0,
+      "value": "Monatlich"
+    }
+  ],
+  "web.home.addRow.params.everyWeek": [
+    {
+      "type": 0,
+      "value": "Wöchentlich"
+    }
+  ],
+  "web.home.addRow.params.from": [
+    {
+      "type": 0,
+      "value": "Quelle"
+    }
+  ],
+  "web.home.addRow.params.fromHint": [
+    {
+      "type": 0,
+      "value": "Aus welchen Mediatheken die Reihe ihre Titel bezieht."
+    }
+  ],
+  "web.home.addRow.params.genre": [
+    {
+      "type": 0,
+      "value": "Genre (optional)"
+    }
+  ],
+  "web.home.addRow.params.genreHint": [
+    {
+      "type": 0,
+      "value": "Leer lassen, um dem stärksten Genre jeder Person zu folgen."
+    }
+  ],
+  "web.home.addRow.params.howOften": [
+    {
+      "type": 0,
+      "value": "Wie oft"
+    }
+  ],
+  "web.home.addRow.params.lookBack": [
+    {
+      "type": 0,
+      "value": "Zeitraum (Tage)"
+    }
+  ],
+  "web.home.addRow.params.lookBackHint": [
+    {
+      "type": 0,
+      "value": "Innerhalb welches Zeitraums eine neue Staffel hinzugekommen sein muss."
+    }
+  ],
+  "web.home.addRow.params.maxMinutes": [
+    {
+      "type": 0,
+      "value": "Längste Laufzeit (Minuten)"
+    }
+  ],
+  "web.home.addRow.params.maxMinutesHint": [
+    {
+      "type": 0,
+      "value": "Filme mit höchstens dieser Laufzeit kommen infrage."
+    }
+  ],
+  "web.home.addRow.params.mediaAudiobooks": [
+    {
+      "type": 0,
+      "value": "Hörbücher"
+    }
+  ],
+  "web.home.addRow.params.mediaEverything": [
+    {
+      "type": 0,
+      "value": "Alles"
+    }
+  ],
+  "web.home.addRow.params.mediaMovies": [
+    {
+      "type": 0,
+      "value": "Filme"
+    }
+  ],
+  "web.home.addRow.params.mediaShows": [
+    {
+      "type": 0,
+      "value": "Serien"
+    }
+  ],
   "web.home.addRow.params.mediaType": [
     {
       "type": 0,
       "value": "Medientyp"
+    }
+  ],
+  "web.home.addRow.params.milestone": [
+    {
+      "type": 0,
+      "value": "Jubiläumsschritt (Jahre)"
+    }
+  ],
+  "web.home.addRow.params.milestoneHint": [
+    {
+      "type": 0,
+      "value": "Nur Jubiläen, die ein Vielfaches davon sind. Bei 1 wird jedes Jubiläum angezeigt."
+    }
+  ],
+  "web.home.addRow.params.orderAddedAsc": [
+    {
+      "type": 0,
+      "value": "Älteste Einträge zuerst"
+    }
+  ],
+  "web.home.addRow.params.orderAddedDesc": [
+    {
+      "type": 0,
+      "value": "Neueste Einträge zuerst"
+    }
+  ],
+  "web.home.addRow.params.orderImdbDesc": [
+    {
+      "type": 0,
+      "value": "Beste IMDb-Bewertung zuerst"
+    }
+  ],
+  "web.home.addRow.params.orderList": [
+    {
+      "type": 0,
+      "value": "Listenreihenfolge"
+    }
+  ],
+  "web.home.addRow.params.orderReleaseAsc": [
+    {
+      "type": 0,
+      "value": "Älteste Veröffentlichung zuerst"
+    }
+  ],
+  "web.home.addRow.params.orderReleaseDesc": [
+    {
+      "type": 0,
+      "value": "Neueste Veröffentlichung zuerst"
+    }
+  ],
+  "web.home.addRow.params.orderTitleAsc": [
+    {
+      "type": 0,
+      "value": "A bis Z"
+    }
+  ],
+  "web.home.addRow.params.orderTitleDesc": [
+    {
+      "type": 0,
+      "value": "Z bis A"
+    }
+  ],
+  "web.home.addRow.params.subject": [
+    {
+      "type": 0,
+      "value": "Thema"
+    }
+  ],
+  "web.home.addRow.params.subjectEra": [
+    {
+      "type": 0,
+      "value": "z. B. 1990er"
+    }
+  ],
+  "web.home.addRow.params.subjectPerson": [
+    {
+      "type": 0,
+      "value": "z. B. Christopher Nolan"
+    }
+  ],
+  "web.home.addRow.params.trendingShow": [
+    {
+      "type": 0,
+      "value": "Anzeigen"
+    }
+  ],
+  "web.home.addRow.personalSentence": [
+    {
+      "type": 1,
+      "value": "sentence"
+    },
+    {
+      "type": 0,
+      "value": " Für alle, die zuschauen, unterschiedlich."
+    }
+  ],
+  "web.home.addRow.pickDescription": [
+    {
+      "type": 0,
+      "value": "Wähle, was die Reihe anzeigt. Danach siehst du eine Vorschau und kannst ihr einen Namen geben."
+    }
+  ],
+  "web.home.addRow.pickDescriptionPhone": [
+    {
+      "type": 0,
+      "value": "Wähle, was sie anzeigt. Sie wird unten auf "
+    },
+    {
+      "type": 1,
+      "value": "page"
+    },
+    {
+      "type": 0,
+      "value": " hinzugefügt."
+    }
+  ],
+  "web.home.addRow.picker.alreadyOn": [
+    {
+      "type": 0,
+      "value": "Bereits auf "
+    },
+    {
+      "type": 1,
+      "value": "page"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "web.home.addRow.picker.clearSearch": [
+    {
+      "type": 0,
+      "value": "Suche leeren"
+    }
+  ],
+  "web.home.addRow.picker.groupCount": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 8,
+              "value": "hidden",
+              "children": [
+                {
+                  "type": 0,
+                  "value": " Art"
+                }
+              ]
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 8,
+              "value": "hidden",
+              "children": [
+                {
+                  "type": 0,
+                  "value": " Arten"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.home.addRow.picker.kinds": [
+    {
+      "type": 0,
+      "value": "Arten von Reihen"
+    }
+  ],
+  "web.home.addRow.picker.noMatch": [
+    {
+      "type": 0,
+      "value": "Keine Reihen passen zu „"
+    },
+    {
+      "type": 1,
+      "value": "query"
+    },
+    {
+      "type": 0,
+      "value": "“."
+    }
+  ],
+  "web.home.addRow.picker.onPageNote": [
+    {
+      "type": 0,
+      "value": "Mit "
+    },
+    {
+      "type": 8,
+      "value": "b",
+      "children": [
+        {
+          "type": 0,
+          "value": "Auf "
+        },
+        {
+          "type": 1,
+          "value": "page"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": " markierte Reihen sind bereits hier. Du kannst sie mit anderen Einstellungen erneut hinzufügen."
+    }
+  ],
+  "web.home.addRow.preview.count": [
+    {
+      "type": 5,
+      "value": "refreshing",
+      "options": {
+        "yes": {
+          "value": [
+            {
+              "type": 8,
+              "value": "hidden",
+              "children": [
+                {
+                  "type": 0,
+                  "value": "Wird aktualisiert: "
+                }
+              ]
+            }
+          ]
+        },
+        "other": {
+          "value": []
+        }
+      }
+    },
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 8,
+              "value": "b",
+              "children": [
+                {
+                  "type": 1,
+                  "value": "total"
+                }
+              ]
+            },
+            {
+              "type": 0,
+              "value": " Titel passt"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 8,
+              "value": "b",
+              "children": [
+                {
+                  "type": 1,
+                  "value": "total"
+                }
+              ]
+            },
+            {
+              "type": 0,
+              "value": " Titel passen"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    },
+    {
+      "type": 8,
+      "value": "dot",
+      "children": [
+        {
+          "type": 0,
+          "value": "·"
+        }
+      ]
+    },
+    {
+      "type": 1,
+      "value": "shown"
+    },
+    {
+      "type": 0,
+      "value": " angezeigt"
+    }
+  ],
+  "web.home.addRow.preview.empty": [
+    {
+      "type": 0,
+      "value": "Zurzeit passen keine Titel. Die Reihe bleibt leer, bis welche passen."
+    }
+  ],
+  "web.home.addRow.preview.failed": [
+    {
+      "type": 0,
+      "value": "Die Vorschau konnte nicht geladen werden. Die Reihe wird trotzdem gespeichert."
+    }
+  ],
+  "web.home.addRow.preview.label": [
+    {
+      "type": 0,
+      "value": "Vorschau von "
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
+  "web.home.addRow.preview.labelUntitled": [
+    {
+      "type": 0,
+      "value": "Vorschau dieser Reihe"
+    }
+  ],
+  "web.home.addRow.preview.looksFor": [
+    {
+      "type": 0,
+      "value": "Sucht nach: "
+    },
+    {
+      "type": 1,
+      "value": "rule"
+    }
+  ],
+  "web.home.addRow.preview.rejected": [
+    {
+      "type": 0,
+      "value": "Die Vorschau kann diese Reihe nicht anzeigen: "
+    },
+    {
+      "type": 1,
+      "value": "reason"
+    }
+  ],
+  "web.home.addRow.preview.untitled": [
+    {
+      "type": 0,
+      "value": "Unbenannte Reihe"
+    }
+  ],
+  "web.home.addRow.previewAfterAdd": [
+    {
+      "type": 0,
+      "value": "Nach dem Hinzufügen siehst du sie auf "
+    },
+    {
+      "type": 1,
+      "value": "page"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "web.home.addRow.previewAfterSave": [
+    {
+      "type": 0,
+      "value": "Nach dem Speichern siehst du deine Änderungen auf "
+    },
+    {
+      "type": 1,
+      "value": "page"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "web.home.addRow.previewUnavailable": [
+    {
+      "type": 0,
+      "value": "Auf diesem Server sind keine Vorschauen verfügbar."
+    }
+  ],
+  "web.home.addRow.reloadFailed": [
+    {
+      "type": 0,
+      "value": "Diese Reihe konnte nicht neu geladen werden"
+    }
+  ],
+  "web.home.addRow.reloadRow": [
+    {
+      "type": 0,
+      "value": "Reihe neu laden"
     }
   ],
   "web.home.addRow.rules.addAndGroup": [
@@ -24766,6 +30756,22 @@
     {
       "type": 0,
       "value": "Regel hinzufügen"
+    }
+  ],
+  "web.home.addRow.rules.allLibraries": [
+    {
+      "type": 0,
+      "value": "allen Mediatheken"
+    }
+  ],
+  "web.home.addRow.rules.group": [
+    {
+      "type": 0,
+      "value": "Gruppe "
+    },
+    {
+      "type": 1,
+      "value": "number"
     }
   ],
   "web.home.addRow.rules.groupMatchLabel": [
@@ -24874,6 +30880,18 @@
       "value": "Noch keine Regeln. Füge eine hinzu, um festzulegen, welche Titel sie enthält."
     }
   ],
+  "web.home.addRow.rules.noRulesRow": [
+    {
+      "type": 0,
+      "value": "Noch keine Regeln, daher zeigt die Reihe alle Titel aus diesen Mediatheken an."
+    }
+  ],
+  "web.home.addRow.rules.orderHint": [
+    {
+      "type": 0,
+      "value": "Welche passenden Titel zuerst kommen."
+    }
+  ],
   "web.home.addRow.rules.removeGroup": [
     {
       "type": 0,
@@ -24886,6 +30904,16 @@
     {
       "type": 0,
       "value": " entfernen"
+    }
+  ],
+  "web.home.addRow.rules.rule": [
+    {
+      "type": 0,
+      "value": "Regel "
+    },
+    {
+      "type": 1,
+      "value": "number"
     }
   ],
   "web.home.addRow.rules.scopeAll": [
@@ -25245,6 +31273,332 @@
       }
     }
   ],
+  "web.home.addRow.rules.whatCollectionShows": [
+    {
+      "type": 0,
+      "value": "Was die Sammlung anzeigt"
+    }
+  ],
+  "web.home.addRow.rules.whatRowShows": [
+    {
+      "type": 0,
+      "value": "Was die Reihe anzeigt"
+    }
+  ],
+  "web.home.addRow.save": [
+    {
+      "type": 0,
+      "value": "Speichern"
+    }
+  ],
+  "web.home.addRow.saveFailed": [
+    {
+      "type": 0,
+      "value": "Diese Reihe konnte nicht gespeichert werden"
+    }
+  ],
+  "web.home.addRow.searchRows": [
+    {
+      "type": 0,
+      "value": "Reihen durchsuchen"
+    }
+  ],
+  "web.home.addRow.searchRowsPlaceholder": [
+    {
+      "type": 0,
+      "value": "Suchen, z. B. Im Trend, 4K, Ghibli, Weihnachten"
+    }
+  ],
+  "web.home.addRow.seasonal.addHoliday": [
+    {
+      "type": 0,
+      "value": "Feiertag hinzufügen"
+    }
+  ],
+  "web.home.addRow.seasonal.datePlaceholder": [
+    {
+      "type": 0,
+      "value": "MM-TT"
+    }
+  ],
+  "web.home.addRow.seasonal.dateRange": [
+    {
+      "type": 8,
+      "value": "start",
+      "children": []
+    },
+    {
+      "type": 0,
+      "value": " "
+    },
+    {
+      "type": 8,
+      "value": "w",
+      "children": [
+        {
+          "type": 0,
+          "value": "bis"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": " "
+    },
+    {
+      "type": 8,
+      "value": "end",
+      "children": []
+    }
+  ],
+  "web.home.addRow.seasonal.ends": [
+    {
+      "type": 1,
+      "value": "holiday"
+    },
+    {
+      "type": 0,
+      "value": " endet (MM-TT)"
+    }
+  ],
+  "web.home.addRow.seasonal.everyYear": [
+    {
+      "type": 0,
+      "value": "Jedes Jahr an diesen Tagen."
+    }
+  ],
+  "web.home.addRow.seasonal.failed": [
+    {
+      "type": 0,
+      "value": "Die Feiertage konnten nicht geladen werden. Schließe den Dialog und versuche es erneut."
+    }
+  ],
+  "web.home.addRow.seasonal.holidayName": [
+    {
+      "type": 0,
+      "value": "Name von Feiertag "
+    },
+    {
+      "type": 1,
+      "value": "number"
+    }
+  ],
+  "web.home.addRow.seasonal.holidayNamePlaceholder": [
+    {
+      "type": 0,
+      "value": "Name, z. B. Tag der Deutschen Einheit"
+    }
+  ],
+  "web.home.addRow.seasonal.holidayNumber": [
+    {
+      "type": 0,
+      "value": "Feiertag "
+    },
+    {
+      "type": 1,
+      "value": "number"
+    }
+  ],
+  "web.home.addRow.seasonal.holidays": [
+    {
+      "type": 0,
+      "value": "Feiertage"
+    }
+  ],
+  "web.home.addRow.seasonal.inSeason": [
+    {
+      "type": 8,
+      "value": "w",
+      "children": [
+        {
+          "type": 0,
+          "value": "Zeitraum"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": " "
+    },
+    {
+      "type": 8,
+      "value": "dates",
+      "children": [
+        {
+          "type": 8,
+          "value": "start",
+          "children": []
+        },
+        {
+          "type": 0,
+          "value": " "
+        },
+        {
+          "type": 8,
+          "value": "w",
+          "children": [
+            {
+              "type": 0,
+              "value": "bis"
+            }
+          ]
+        },
+        {
+          "type": 0,
+          "value": " "
+        },
+        {
+          "type": 8,
+          "value": "end",
+          "children": []
+        }
+      ]
+    }
+  ],
+  "web.home.addRow.seasonal.inSeasonNote": [
+    {
+      "type": 0,
+      "value": "Die Reihe zeigt den Feiertag an, der gerade ansteht, und blendet sich aus, wenn keiner ansteht."
+    }
+  ],
+  "web.home.addRow.seasonal.listLabel": [
+    {
+      "type": 0,
+      "value": "MDBList-Liste für "
+    },
+    {
+      "type": 1,
+      "value": "holiday"
+    }
+  ],
+  "web.home.addRow.seasonal.loading": [
+    {
+      "type": 0,
+      "value": "Feiertage werden geladen …"
+    }
+  ],
+  "web.home.addRow.seasonal.nameInSeason": [
+    {
+      "type": 0,
+      "value": "Name im Zeitraum (Standard: „"
+    },
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": "“)"
+    }
+  ],
+  "web.home.addRow.seasonal.pickOne": [
+    {
+      "type": 0,
+      "value": "Wähle mindestens einen Feiertag oder füge einen eigenen hinzu."
+    }
+  ],
+  "web.home.addRow.seasonal.picksFrom": [
+    {
+      "type": 0,
+      "value": "Titel aus"
+    }
+  ],
+  "web.home.addRow.seasonal.removeHoliday": [
+    {
+      "type": 1,
+      "value": "holiday"
+    },
+    {
+      "type": 0,
+      "value": " entfernen"
+    }
+  ],
+  "web.home.addRow.seasonal.rowNameDuring": [
+    {
+      "type": 0,
+      "value": "Name der Reihe während "
+    },
+    {
+      "type": 1,
+      "value": "holiday"
+    }
+  ],
+  "web.home.addRow.seasonal.sourceLists": [
+    {
+      "type": 0,
+      "value": "Nur die Listen"
+    }
+  ],
+  "web.home.addRow.seasonal.sourceListsHint": [
+    {
+      "type": 0,
+      "value": "Nur die Titel der Liste, die du hast, beliebteste zuerst."
+    }
+  ],
+  "web.home.addRow.seasonal.sourceRecommendations": [
+    {
+      "type": 0,
+      "value": "Silo-Empfehlungen"
+    }
+  ],
+  "web.home.addRow.seasonal.sourceRecommendationsHint": [
+    {
+      "type": 0,
+      "value": "Die Titel der Liste, die du hast, beliebteste zuerst, danach ähnliche Titel aus deiner Mediathek."
+    }
+  ],
+  "web.home.addRow.seasonal.starts": [
+    {
+      "type": 1,
+      "value": "holiday"
+    },
+    {
+      "type": 0,
+      "value": " beginnt (MM-TT)"
+    }
+  ],
+  "web.home.addRow.seasonal.usualDates": [
+    {
+      "type": 0,
+      "value": "Leer lassen für die üblichen Tage ("
+    },
+    {
+      "type": 1,
+      "value": "when"
+    },
+    {
+      "type": 0,
+      "value": ")."
+    }
+  ],
+  "web.home.addRow.seasonal.vibe": [
+    {
+      "type": 0,
+      "value": "Stimmung"
+    }
+  ],
+  "web.home.addRow.seasonal.vibeFor": [
+    {
+      "type": 0,
+      "value": "Stimmung für "
+    },
+    {
+      "type": 1,
+      "value": "holiday"
+    }
+  ],
+  "web.home.addRow.seasonal.yourHolidays": [
+    {
+      "type": 0,
+      "value": "Deine Feiertage"
+    }
+  ],
+  "web.home.addRow.seasonal.yourHolidaysIntro": [
+    {
+      "type": 0,
+      "value": "Füge mit einer beliebigen öffentlichen MDBList-Liste einen eigenen Feiertag hinzu. In seinem Zeitraum wird er vor den integrierten Feiertagen angezeigt."
+    }
+  ],
   "web.home.continueWatching.episodeLabelWithTitle": [
     {
       "type": 0,
@@ -25405,6 +31759,444 @@
       "value": "number"
     }
   ],
+  "web.home.layout.addedRowsHeading": [
+    {
+      "type": 0,
+      "value": "Server-Reihen ausblenden, die seit diesem Export hinzugefügt wurden:"
+    }
+  ],
+  "web.home.layout.addsFromOtherServer": [
+    {
+      "type": 0,
+      "value": "Dieses Layout stammt von einem anderen Server. Seine eigenen Bereiche werden hinzugefügt zu: "
+    },
+    {
+      "type": 8,
+      "value": "strong",
+      "children": [
+        {
+          "type": 1,
+          "value": "pages"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": " und ersetzen Bereiche, die du hier zuvor hinzugefügt hast. Deine Änderungen an den Bereichen dieses Servers bleiben erhalten."
+    }
+  ],
+  "web.home.layout.baselineUnmatched": [
+    {
+      "type": 0,
+      "value": "Die Reihen dieses Servers haben sich seit dem Export dieser Datei geändert. Wähle daher unten die Reihen aus, die ausgeblendet werden sollen."
+    }
+  ],
+  "web.home.layout.checking": [
+    {
+      "type": 0,
+      "value": "Layout wird mit diesem Server abgeglichen…"
+    }
+  ],
+  "web.home.layout.chooseFile": [
+    {
+      "type": 0,
+      "value": "Datei auswählen…"
+    }
+  ],
+  "web.home.layout.description": [
+    {
+      "type": 0,
+      "value": "Lade ein Layout, das aus einem anderen Profil oder von einem anderen Silo-Server exportiert wurde. Du siehst die Änderungen, bevor etwas gespeichert wird."
+    }
+  ],
+  "web.home.layout.fileLabel": [
+    {
+      "type": 0,
+      "value": "Layout-Datei"
+    }
+  ],
+  "web.home.layout.hideWatchedFailed": [
+    {
+      "type": 0,
+      "value": "Gesehene Titel ausblenden ("
+    },
+    {
+      "type": 1,
+      "value": "error"
+    },
+    {
+      "type": 0,
+      "value": ")"
+    }
+  ],
+  "web.home.layout.hideWatchedOff": [
+    {
+      "type": 0,
+      "value": "Schaltet „Gesehene Titel ausblenden“ aus."
+    }
+  ],
+  "web.home.layout.hideWatchedOn": [
+    {
+      "type": 0,
+      "value": "Schaltet „Gesehene Titel ausblenden“ ein."
+    }
+  ],
+  "web.home.layout.hidesOnlyOn": [
+    {
+      "type": 0,
+      "value": "Blendet ausgewählte Reihen aus auf: "
+    },
+    {
+      "type": 8,
+      "value": "strong",
+      "children": [
+        {
+          "type": 1,
+          "value": "pages"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": ", ohne deine anderen Reihen dort zu ändern."
+    }
+  ],
+  "web.home.layout.import": [
+    {
+      "type": 0,
+      "value": "Importieren"
+    }
+  ],
+  "web.home.layout.imported": [
+    {
+      "type": 0,
+      "value": "Layout der Startseite importiert"
+    }
+  ],
+  "web.home.layout.importing": [
+    {
+      "type": 0,
+      "value": "Wird importiert…"
+    }
+  ],
+  "web.home.layout.noLibraryMatches": [
+    {
+      "type": 0,
+      "value": "Keine Mediathek hier entspricht: "
+    },
+    {
+      "type": 1,
+      "value": "libraries"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "web.home.layout.nothingApplies": [
+    {
+      "type": 0,
+      "value": "Nichts in dieser Datei gilt für dieses Profil auf diesem Server."
+    }
+  ],
+  "web.home.layout.pageFailed": [
+    {
+      "type": 1,
+      "value": "page"
+    },
+    {
+      "type": 0,
+      "value": " ("
+    },
+    {
+      "type": 1,
+      "value": "error"
+    },
+    {
+      "type": 0,
+      "value": ")"
+    }
+  ],
+  "web.home.layout.partlyFailed": [
+    {
+      "type": 0,
+      "value": "Einige Teile wurden nicht importiert: "
+    },
+    {
+      "type": 1,
+      "value": "failures"
+    }
+  ],
+  "web.home.layout.pastePlaceholder": [
+    {
+      "type": 0,
+      "value": "Oder füge das exportierte JSON hier ein"
+    }
+  ],
+  "web.home.layout.profileChanged": [
+    {
+      "type": 0,
+      "value": "Das aktive Profil hat sich geändert. Schließe diesen Dialog und importiere erneut."
+    }
+  ],
+  "web.home.layout.readFailed": [
+    {
+      "type": 0,
+      "value": "Die Datei konnte nicht gelesen werden"
+    }
+  ],
+  "web.home.layout.replacesOn": [
+    {
+      "type": 0,
+      "value": "Ersetzt das Layout dieses Profils auf: "
+    },
+    {
+      "type": 8,
+      "value": "strong",
+      "children": [
+        {
+          "type": 1,
+          "value": "pages"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "web.home.layout.rowWithPage": [
+    {
+      "type": 1,
+      "value": "section"
+    },
+    {
+      "type": 0,
+      "value": " ("
+    },
+    {
+      "type": 1,
+      "value": "page"
+    },
+    {
+      "type": 0,
+      "value": ")"
+    }
+  ],
+  "web.home.layout.serverDetailsFailed": [
+    {
+      "type": 0,
+      "value": "Die Details dieses Servers konnten nicht geladen werden. Schließe den Dialog und versuche es erneut."
+    }
+  ],
+  "web.home.layout.skippedHeading": [
+    {
+      "type": 0,
+      "value": "Diese Bereiche werden übersprungen:"
+    }
+  ],
+  "web.home.layout.skippedSection": [
+    {
+      "type": 1,
+      "value": "section"
+    },
+    {
+      "type": 0,
+      "value": " ("
+    },
+    {
+      "type": 1,
+      "value": "page"
+    },
+    {
+      "type": 0,
+      "value": "): "
+    },
+    {
+      "type": 1,
+      "value": "reason"
+    }
+  ],
+  "web.home.layout.skippedServerChanges": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " Änderung an einem Bereich, den der Admin des anderen Servers festgelegt hat, gilt hier nicht."
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " Änderungen an Bereichen, die der Admin des anderen Servers festgelegt hat, gelten hier nicht."
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.home.layout.title": [
+    {
+      "type": 0,
+      "value": "Layout der Startseite importieren"
+    }
+  ],
+  "web.home.layout.tooLarge": [
+    {
+      "type": 0,
+      "value": "Diese Datei ist zu groß für einen Export eines Startseiten-Layouts."
+    }
+  ],
+  "web.home.layout.transfer.damaged": [
+    {
+      "type": 0,
+      "value": "Dieser Export des Startseiten-Layouts ist unvollständig oder beschädigt."
+    }
+  ],
+  "web.home.layout.transfer.exportFailed": [
+    {
+      "type": 0,
+      "value": "Fehler beim Exportieren des Startseiten-Layouts: "
+    },
+    {
+      "type": 1,
+      "value": "reason"
+    }
+  ],
+  "web.home.layout.transfer.exported": [
+    {
+      "type": 0,
+      "value": "Layout der Startseite exportiert"
+    }
+  ],
+  "web.home.layout.transfer.invalidJson": [
+    {
+      "type": 0,
+      "value": "Das ist kein gültiges JSON."
+    }
+  ],
+  "web.home.layout.transfer.librariesFailed": [
+    {
+      "type": 0,
+      "value": "Es konnte nicht gelesen werden, welche Mediatheken dieses Profil anzeigt, daher würde der Export fehlschlagen. Lade die Seite neu und versuche es erneut."
+    }
+  ],
+  "web.home.layout.transfer.libraryFallback": [
+    {
+      "type": 0,
+      "value": "Mediathek "
+    },
+    {
+      "type": 1,
+      "value": "id"
+    }
+  ],
+  "web.home.layout.transfer.newerVersion": [
+    {
+      "type": 0,
+      "value": "Dieser Export stammt von einer neueren Silo-Version."
+    }
+  ],
+  "web.home.layout.transfer.noProfile": [
+    {
+      "type": 0,
+      "value": "Wähle ein Profil, bevor du sein Startseiten-Layout exportierst."
+    }
+  ],
+  "web.home.layout.transfer.notExport": [
+    {
+      "type": 0,
+      "value": "Das ist kein Export eines Silo-Startseiten-Layouts."
+    }
+  ],
+  "web.home.layout.transfer.pageTooLarge": [
+    {
+      "type": 0,
+      "value": "diese Seite hätte mehr als "
+    },
+    {
+      "type": 1,
+      "value": "max"
+    },
+    {
+      "type": 0,
+      "value": " gespeicherte Bereichsänderungen"
+    }
+  ],
+  "web.home.layout.transfer.preferencesFailed": [
+    {
+      "type": 0,
+      "value": "Die Startseiten-Einstellungen dieses Profils konnten nicht gelesen werden, daher wäre der Export unvollständig. Lade die Seite neu und versuche es erneut."
+    }
+  ],
+  "web.home.layout.transfer.requestFailed": [
+    {
+      "type": 0,
+      "value": "Anfrage fehlgeschlagen"
+    }
+  ],
+  "web.home.layout.transfer.skip.collection": [
+    {
+      "type": 0,
+      "value": "Verwendet eine Sammlung, die dieses Profil hier nicht sehen kann"
+    }
+  ],
+  "web.home.layout.transfer.skip.customDisabled": [
+    {
+      "type": 0,
+      "value": "Nur ein Admin kann diese Art von Reihe hinzufügen"
+    }
+  ],
+  "web.home.layout.transfer.skip.library": [
+    {
+      "type": 0,
+      "value": "Verwendet eine Mediathek, die dieses Profil hier nicht hat"
+    }
+  ],
+  "web.home.layout.transfer.skip.profile": [
+    {
+      "type": 0,
+      "value": "Folgt einem Profil außerhalb dieses Kontos"
+    }
+  ],
+  "web.home.layout.transfer.skip.unknownRecipe": [
+    {
+      "type": 0,
+      "value": "Dieser Server bietet diesen Bereichstyp nicht an"
+    }
+  ],
+  "web.home.layout.transfer.tooLargeToExport": [
+    {
+      "type": 0,
+      "value": "Dieses Startseiten-Layout ist zu groß für den Export. Entferne einige eigene Bereiche und versuche es erneut."
+    }
+  ],
+  "web.home.layout.transfer.untitledSection": [
+    {
+      "type": 0,
+      "value": "Unbenannter Bereich"
+    }
+  ],
+  "web.home.layout.unlistedRowsHeading": [
+    {
+      "type": 0,
+      "value": "Server-Reihen ausblenden, die nicht in dieser Datei stehen:"
+    }
+  ],
   "web.home.page.loadFailedBody": [
     {
       "type": 0,
@@ -25421,6 +32213,1502 @@
     {
       "type": 0,
       "value": "Startseite"
+    }
+  ],
+  "web.home.preferences.adminHeading": [
+    {
+      "type": 0,
+      "value": "Standard für „Nächste Folgen“ für alle Profile"
+    }
+  ],
+  "web.home.preferences.adminHelp": [
+    {
+      "type": 0,
+      "value": "Gilt auf jeder Seite für Profile, die unter Einstellungen > Startseite keine eigene Auswahl getroffen haben. Die eigene Auswahl eines Profils hat immer Vorrang."
+    }
+  ],
+  "web.home.preferences.adminSaved": [
+    {
+      "type": 0,
+      "value": "Standard für Profile gespeichert"
+    }
+  ],
+  "web.home.preferences.hideWatchedHelp": [
+    {
+      "type": 0,
+      "value": "Entfernt fertig geschaute Titel aus normalen Reihen. Hero-Banner und Reihen mit dem Wiedergabeverlauf behalten sie."
+    }
+  ],
+  "web.home.preferences.hideWatchedLabel": [
+    {
+      "type": 0,
+      "value": "Gesehene Titel ausblenden"
+    }
+  ],
+  "web.home.preferences.inherited": [
+    {
+      "type": 0,
+      "value": "Server-Standard wird verwendet ("
+    },
+    {
+      "type": 1,
+      "value": "value"
+    },
+    {
+      "type": 0,
+      "value": ")."
+    }
+  ],
+  "web.home.preferences.newReleasesFirstHelp": [
+    {
+      "type": 0,
+      "value": "Verschiebt eine Serie, bei der du auf dem neuesten Stand bist, an den Anfang von „Weiterschauen“ und „Nächste Folgen“, sobald eine neue Folge oder Staffel erscheint."
+    }
+  ],
+  "web.home.preferences.newReleasesFirstLabel": [
+    {
+      "type": 0,
+      "value": "Neue Folgen zuerst anzeigen"
+    }
+  ],
+  "web.home.preferences.nextUpHelp": [
+    {
+      "type": 0,
+      "value": "Zeigt die nächste Folge einer Serie, die du gerade schaust, in „Weiterschauen“ an oder gibt diesen Folgen eine eigene Reihe."
+    }
+  ],
+  "web.home.preferences.nextUpLabel": [
+    {
+      "type": 0,
+      "value": "Nächste Folgen"
+    }
+  ],
+  "web.home.preferences.useServerDefault": [
+    {
+      "type": 0,
+      "value": "Server-Standard verwenden"
+    }
+  ],
+  "web.home.preferences.valueOff": [
+    {
+      "type": 0,
+      "value": "Aus"
+    }
+  ],
+  "web.home.preferences.valueOn": [
+    {
+      "type": 0,
+      "value": "Ein"
+    }
+  ],
+  "web.home.rows.deleteMany.confirm": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " Reihe löschen"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " Reihen löschen"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.home.rows.deleteMany.description": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Die Reihe wird für alle von "
+            },
+            {
+              "type": 1,
+              "value": "page"
+            },
+            {
+              "type": 0,
+              "value": " entfernt. Wenn Silo eine Sammlung nur für eine davon erstellt hat, wird auch diese Sammlung entfernt, sofern nichts anderes sie verwendet."
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Die Reihen werden für alle von "
+            },
+            {
+              "type": 1,
+              "value": "page"
+            },
+            {
+              "type": 0,
+              "value": " entfernt. Wenn Silo eine Sammlung nur für eine davon erstellt hat, wird auch diese Sammlung entfernt, sofern nichts anderes sie verwendet."
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.home.rows.deleteMany.title": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " Reihe löschen?"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " Reihen löschen?"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.home.rows.describe.pageNameLibrary": [
+    {
+      "type": 0,
+      "value": "Seite „"
+    },
+    {
+      "type": 1,
+      "value": "label"
+    },
+    {
+      "type": 0,
+      "value": "“"
+    }
+  ],
+  "web.home.rows.describe.renamedFrom": [
+    {
+      "type": 0,
+      "value": "Umbenannt, ursprünglich "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    }
+  ],
+  "web.home.rows.describe.switchProfile": [
+    {
+      "type": 1,
+      "value": "row"
+    },
+    {
+      "type": 0,
+      "value": " auf meiner "
+    },
+    {
+      "type": 5,
+      "value": "page_kind",
+      "options": {
+        "home": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Startseite"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Seite "
+            },
+            {
+              "type": 1,
+              "value": "page"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": 0,
+      "value": " anzeigen"
+    }
+  ],
+  "web.home.rows.draft.addCollection": [
+    {
+      "type": 0,
+      "value": "Füge eine Sammlung hinzu, um die Reihe zu sehen."
+    }
+  ],
+  "web.home.rows.draft.addTitles": [
+    {
+      "type": 0,
+      "value": "Füge Titel hinzu, um sie hier zu sehen."
+    }
+  ],
+  "web.home.rows.draft.pickCollection": [
+    {
+      "type": 0,
+      "value": "Wähle eine Sammlung, um ihre Titel hier zu sehen."
+    }
+  ],
+  "web.home.rows.draft.rowChanged": [
+    {
+      "type": 0,
+      "value": "Diese Reihe wurde geändert, seit du sie geöffnet hast."
+    }
+  ],
+  "web.home.rows.draft.saveFailed": [
+    {
+      "type": 0,
+      "value": "Deine Reihen konnten nicht gespeichert werden"
+    }
+  ],
+  "web.home.rows.draft.saveFailedDetail": [
+    {
+      "type": 0,
+      "value": "Deine Reihen konnten nicht gespeichert werden: "
+    },
+    {
+      "type": 1,
+      "value": "detail"
+    }
+  ],
+  "web.home.rows.draft.whatItShows": [
+    {
+      "type": 0,
+      "value": "Was sie zeigt"
+    }
+  ],
+  "web.home.rows.groups.collections": [
+    {
+      "type": 0,
+      "value": "Sammlungen & intelligente Reihen"
+    }
+  ],
+  "web.home.rows.groups.collectionsBlurb": [
+    {
+      "type": 0,
+      "value": "Deine Sammlungen oder intelligente Reihen aus Regeln"
+    }
+  ],
+  "web.home.rows.groups.keep": [
+    {
+      "type": 0,
+      "value": "Dranbleiben"
+    }
+  ],
+  "web.home.rows.groups.keepBlurb": [
+    {
+      "type": 0,
+      "value": "Dort weitermachen, wo jede Person aufgehört hat"
+    }
+  ],
+  "web.home.rows.groups.moods": [
+    {
+      "type": 0,
+      "value": "Stimmungen & Themen"
+    }
+  ],
+  "web.home.rows.groups.moodsBlurb": [
+    {
+      "type": 0,
+      "value": "Fertige Auswahlen zu einem Thema"
+    }
+  ],
+  "web.home.rows.groups.new": [
+    {
+      "type": 0,
+      "value": "Neuheiten"
+    }
+  ],
+  "web.home.rows.groups.newBlurb": [
+    {
+      "type": 0,
+      "value": "Neu in deinen Mediatheken"
+    }
+  ],
+  "web.home.rows.groups.picked": [
+    {
+      "type": 0,
+      "value": "Für dich ausgewählt"
+    }
+  ],
+  "web.home.rows.groups.pickedBlurb": [
+    {
+      "type": 0,
+      "value": "Für jede Person anders"
+    }
+  ],
+  "web.home.rows.groups.popular": [
+    {
+      "type": 0,
+      "value": "Beliebt"
+    }
+  ],
+  "web.home.rows.groups.popularBlurb": [
+    {
+      "type": 0,
+      "value": "Was hier und anderswo geschaut wird"
+    }
+  ],
+  "web.home.rows.kindSentences.adminCuratedList": [
+    {
+      "type": 0,
+      "value": "Handverlesene Titel."
+    }
+  ],
+  "web.home.rows.kindSentences.anniversaries": [
+    {
+      "type": 0,
+      "value": "Titel, deren Veröffentlichung diesen Monat ein Jubiläum hat."
+    }
+  ],
+  "web.home.rows.kindSentences.awardWinners": [
+    {
+      "type": 0,
+      "value": "Preisgekrönte Titel."
+    }
+  ],
+  "web.home.rows.kindSentences.becauseYouWatched": [
+    {
+      "type": 0,
+      "value": "Mehr wie das, was jede Person zuletzt zu Ende geschaut hat."
+    }
+  ],
+  "web.home.rows.kindSentences.collection": [
+    {
+      "type": 0,
+      "value": "Eine deiner Sammlungen anzeigen."
+    }
+  ],
+  "web.home.rows.kindSentences.collectionPosters": [
+    {
+      "type": 0,
+      "value": "Zeigt mehrere Sammlungen als Poster. Jedes öffnet seine Sammlung."
+    }
+  ],
+  "web.home.rows.kindSentences.continueWatching": [
+    {
+      "type": 0,
+      "value": "Dort weitermachen, wo jede Person aufgehört hat."
+    }
+  ],
+  "web.home.rows.kindSentences.criticallyAcclaimed": [
+    {
+      "type": 0,
+      "value": "Auf TMDB mit 8.0+ bewertet, bei 500+ Stimmen. Täglich neue Auswahl."
+    }
+  ],
+  "web.home.rows.kindSentences.customFilter": [
+    {
+      "type": 0,
+      "value": "Wie eine intelligente Sammlung, aber nur als Reihe. Wähle Titel mit Regeln wie Genre und Jahrzehnt aus."
+    }
+  ],
+  "web.home.rows.kindSentences.editorialSpotlight": [
+    {
+      "type": 0,
+      "value": "Jeweils eine Person aus Regie oder Schauspiel, ein Studio oder ein Jahrzehnt."
+    }
+  ],
+  "web.home.rows.kindSentences.favorites": [
+    {
+      "type": 0,
+      "value": "Die Favoriten jeder Person."
+    }
+  ],
+  "web.home.rows.kindSentences.forgottenFavorites": [
+    {
+      "type": 0,
+      "value": "Auf TMDB mit 7.0+ bewertet, bei 100+ Stimmen, und im letzten Jahr nicht geschaut. Täglich neue Auswahl."
+    }
+  ],
+  "web.home.rows.kindSentences.formatShowcase": [
+    {
+      "type": 0,
+      "value": "Deine Titel mit der besten Bildqualität."
+    }
+  ],
+  "web.home.rows.kindSentences.genre": [
+    {
+      "type": 0,
+      "value": "Titel aus ausgewählten Genres."
+    }
+  ],
+  "web.home.rows.kindSentences.genreRoulette": [
+    {
+      "type": 0,
+      "value": "Jede Woche ein anderes Genre, auf TMDB mit 6.0+ bewertet, bei 100+ Stimmen."
+    }
+  ],
+  "web.home.rows.kindSentences.hiddenGems": [
+    {
+      "type": 0,
+      "value": "Auf TMDB mit 7.5+ bewertet, bei 100+ Stimmen, und höchstens zweimal geschaut. Täglich neue Auswahl."
+    }
+  ],
+  "web.home.rows.kindSentences.moodCollection": [
+    {
+      "type": 0,
+      "value": "Genres passend zu einer Stimmung, auf TMDB gut bewertet. Täglich neue Auswahl."
+    }
+  ],
+  "web.home.rows.kindSentences.mostWatched": [
+    {
+      "type": 0,
+      "value": "Titel, die auf diesem Server am häufigsten zu Ende geschaut wurden."
+    }
+  ],
+  "web.home.rows.kindSentences.newToLibrary": [
+    {
+      "type": 0,
+      "value": "Alles, was in den letzten 30 Tagen hinzugefügt wurde."
+    }
+  ],
+  "web.home.rows.kindSentences.nextInSeries": [
+    {
+      "type": 0,
+      "value": "Bücher (Beta): das nächste Buch jeder Serie, die eine Person beendet hat."
+    }
+  ],
+  "web.home.rows.kindSentences.nextUp": [
+    {
+      "type": 0,
+      "value": "Die nächste Folge jeder Serie, die eine Person verfolgt."
+    }
+  ],
+  "web.home.rows.kindSentences.profileActivityFeed": [
+    {
+      "type": 0,
+      "value": "Die neuesten Wiedergaben anderer Profile im Haushalt."
+    }
+  ],
+  "web.home.rows.kindSentences.random": [
+    {
+      "type": 0,
+      "value": "Eine zufällige Mischung aus deinen Mediatheken."
+    }
+  ],
+  "web.home.rows.kindSentences.recentlyAdded": [
+    {
+      "type": 0,
+      "value": "Die neuesten Zugänge in deinen Mediatheken."
+    }
+  ],
+  "web.home.rows.kindSentences.recentlyReleased": [
+    {
+      "type": 0,
+      "value": "Titel nach Erscheinungsdatum, neueste zuerst."
+    }
+  ],
+  "web.home.rows.kindSentences.recentlyRequested": [
+    {
+      "type": 0,
+      "value": "Anfragen von allen, jetzt in der Mediathek."
+    }
+  ],
+  "web.home.rows.kindSentences.recommendedForYou": [
+    {
+      "type": 0,
+      "value": "Ausgewählt anhand des eigenen Wiedergabeverlaufs jeder Person."
+    }
+  ],
+  "web.home.rows.kindSentences.requestedByYou": [
+    {
+      "type": 0,
+      "value": "Die eigenen Anfragen jeder Person, jetzt in der Mediathek."
+    }
+  ],
+  "web.home.rows.kindSentences.returningShows": [
+    {
+      "type": 0,
+      "value": "Serien, die eine Person geschaut hat und die eine neue Staffel haben."
+    }
+  ],
+  "web.home.rows.kindSentences.seasonalThemed": [
+    {
+      "type": 0,
+      "value": "Festtagsfavoriten, die zur passenden Jahreszeit erscheinen."
+    }
+  ],
+  "web.home.rows.kindSentences.shortWatches": [
+    {
+      "type": 0,
+      "value": "Filme mit höchstens 95 Minuten, auf TMDB mit 6.0+ bewertet, bei 100+ Stimmen. Täglich neue Auswahl."
+    }
+  ],
+  "web.home.rows.kindSentences.similarUsersLiked": [
+    {
+      "type": 0,
+      "value": "Was Personen mit ähnlichem Geschmack geliebt haben."
+    }
+  ],
+  "web.home.rows.kindSentences.tasteMatch": [
+    {
+      "type": 0,
+      "value": "Täglich eine neue Auswahl für jede Person."
+    }
+  ],
+  "web.home.rows.kindSentences.trendingDiscover": [
+    {
+      "type": 0,
+      "value": "Beliebt auf TMDB, aus deinen Titeln."
+    }
+  ],
+  "web.home.rows.kindSentences.trendingOnServer": [
+    {
+      "type": 0,
+      "value": "Was hier zuletzt am meisten abgespielt wurde."
+    }
+  ],
+  "web.home.rows.kindSentences.unknown": [
+    {
+      "type": 0,
+      "value": "Eine Reihe mit Titeln."
+    }
+  ],
+  "web.home.rows.kindSentences.watchlist": [
+    {
+      "type": 0,
+      "value": "Was jede Person zum Anschauen gespeichert hat."
+    }
+  ],
+  "web.home.rows.kinds.adminCuratedList": [
+    {
+      "type": 0,
+      "value": "Redaktionstipps"
+    }
+  ],
+  "web.home.rows.kinds.anniversaries": [
+    {
+      "type": 0,
+      "value": "Jubiläen"
+    }
+  ],
+  "web.home.rows.kinds.awardWinners": [
+    {
+      "type": 0,
+      "value": "Preisgekrönt (nicht mehr angeboten)"
+    }
+  ],
+  "web.home.rows.kinds.becauseYouWatched": [
+    {
+      "type": 0,
+      "value": "Weil du geschaut hast"
+    }
+  ],
+  "web.home.rows.kinds.collection": [
+    {
+      "type": 0,
+      "value": "Eine Sammlung"
+    }
+  ],
+  "web.home.rows.kinds.collectionPosters": [
+    {
+      "type": 0,
+      "value": "Eine Reihe mit Sammlungen"
+    }
+  ],
+  "web.home.rows.kinds.continueWatching": [
+    {
+      "type": 0,
+      "value": "Weiterschauen"
+    }
+  ],
+  "web.home.rows.kinds.criticallyAcclaimed": [
+    {
+      "type": 0,
+      "value": "Von der Kritik gefeiert"
+    }
+  ],
+  "web.home.rows.kinds.customFilter": [
+    {
+      "type": 0,
+      "value": "Intelligente Reihe"
+    }
+  ],
+  "web.home.rows.kinds.editorialSpotlight": [
+    {
+      "type": 0,
+      "value": "Im Fokus"
+    }
+  ],
+  "web.home.rows.kinds.favorites": [
+    {
+      "type": 0,
+      "value": "Favoriten"
+    }
+  ],
+  "web.home.rows.kinds.forgottenFavorites": [
+    {
+      "type": 0,
+      "value": "Vergessene Favoriten"
+    }
+  ],
+  "web.home.rows.kinds.formatShowcase": [
+    {
+      "type": 0,
+      "value": "4K- & HDR-Highlights"
+    }
+  ],
+  "web.home.rows.kinds.genre": [
+    {
+      "type": 0,
+      "value": "Genre (nicht mehr angeboten)"
+    }
+  ],
+  "web.home.rows.kinds.genreRoulette": [
+    {
+      "type": 0,
+      "value": "Genre-Roulette"
+    }
+  ],
+  "web.home.rows.kinds.hiddenGems": [
+    {
+      "type": 0,
+      "value": "Versteckte Perlen"
+    }
+  ],
+  "web.home.rows.kinds.moodCollection": [
+    {
+      "type": 0,
+      "value": "Stimmungstipps"
+    }
+  ],
+  "web.home.rows.kinds.mostWatched": [
+    {
+      "type": 0,
+      "value": "Meistgeschaut"
+    }
+  ],
+  "web.home.rows.kinds.newToLibrary": [
+    {
+      "type": 0,
+      "value": "Neu diesen Monat"
+    }
+  ],
+  "web.home.rows.kinds.nextInSeries": [
+    {
+      "type": 0,
+      "value": "Nächstes Buch der Reihe"
+    }
+  ],
+  "web.home.rows.kinds.nextUp": [
+    {
+      "type": 0,
+      "value": "Nächste Folgen"
+    }
+  ],
+  "web.home.rows.kinds.profileActivityFeed": [
+    {
+      "type": 0,
+      "value": "Was andere gerade geschaut haben"
+    }
+  ],
+  "web.home.rows.kinds.random": [
+    {
+      "type": 0,
+      "value": "Überrasch mich"
+    }
+  ],
+  "web.home.rows.kinds.recentlyAdded": [
+    {
+      "type": 0,
+      "value": "Kürzlich hinzugefügt"
+    }
+  ],
+  "web.home.rows.kinds.recentlyReleased": [
+    {
+      "type": 0,
+      "value": "Neuerscheinungen"
+    }
+  ],
+  "web.home.rows.kinds.recentlyRequested": [
+    {
+      "type": 0,
+      "value": "Kürzlich angefragt"
+    }
+  ],
+  "web.home.rows.kinds.recommendedForYou": [
+    {
+      "type": 0,
+      "value": "Empfohlen für dich"
+    }
+  ],
+  "web.home.rows.kinds.requestedByYou": [
+    {
+      "type": 0,
+      "value": "Deine Anfragen"
+    }
+  ],
+  "web.home.rows.kinds.retiredAward": [
+    {
+      "type": 5,
+      "value": "award",
+      "options": {
+        "oscar": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Oscar-prämiert (nicht mehr angeboten)"
+            }
+          ]
+        },
+        "emmy": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Emmy-prämiert (nicht mehr angeboten)"
+            }
+          ]
+        },
+        "cannes": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Auswahl aus Cannes (nicht mehr angeboten)"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Preisgekrönt (nicht mehr angeboten)"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "web.home.rows.kinds.returningShows": [
+    {
+      "type": 0,
+      "value": "Zurückkehrende Serien"
+    }
+  ],
+  "web.home.rows.kinds.seasonalThemed": [
+    {
+      "type": 0,
+      "value": "Saisonale Tipps"
+    }
+  ],
+  "web.home.rows.kinds.shortWatches": [
+    {
+      "type": 0,
+      "value": "Kurz & gut"
+    }
+  ],
+  "web.home.rows.kinds.similarUsersLiked": [
+    {
+      "type": 0,
+      "value": "Beliebt bei ähnlichen Profilen"
+    }
+  ],
+  "web.home.rows.kinds.tasteMatch": [
+    {
+      "type": 0,
+      "value": "Top-Tipps für heute"
+    }
+  ],
+  "web.home.rows.kinds.trendingDiscover": [
+    {
+      "type": 0,
+      "value": "Weltweit im Trend"
+    }
+  ],
+  "web.home.rows.kinds.trendingOnServer": [
+    {
+      "type": 0,
+      "value": "Im Trend auf diesem Server"
+    }
+  ],
+  "web.home.rows.kinds.unknown": [
+    {
+      "type": 0,
+      "value": "Reihe"
+    }
+  ],
+  "web.home.rows.kinds.watchlist": [
+    {
+      "type": 0,
+      "value": "Merkliste"
+    }
+  ],
+  "web.home.rows.line.heroBanner": [
+    {
+      "type": 0,
+      "value": "Hero-Banner"
+    }
+  ],
+  "web.home.rows.line.heroBannerWebOnly": [
+    {
+      "type": 0,
+      "value": "Hero-Banner · Nur Web"
+    }
+  ],
+  "web.home.rows.line.server": [
+    {
+      "type": 0,
+      "value": "Server"
+    }
+  ],
+  "web.home.rows.line.webOnlyHero": [
+    {
+      "type": 0,
+      "value": "Hero nur im Web"
+    }
+  ],
+  "web.home.rows.line.yours": [
+    {
+      "type": 0,
+      "value": "Von dir"
+    }
+  ],
+  "web.home.rows.notes.libraryPage": [
+    {
+      "type": 0,
+      "value": "Diese Reihen erscheinen über dem vollständigen Raster von "
+    },
+    {
+      "type": 1,
+      "value": "library"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "web.home.rows.page.actionsRegion": [
+    {
+      "type": 0,
+      "value": "Seitenaktionen"
+    }
+  ],
+  "web.home.rows.page.addRow": [
+    {
+      "type": 0,
+      "value": "Reihe hinzufügen"
+    }
+  ],
+  "web.home.rows.page.empty": [
+    {
+      "type": 1,
+      "value": "page"
+    },
+    {
+      "type": 0,
+      "value": " hat noch keine Reihen."
+    }
+  ],
+  "web.home.rows.page.listLabel": [
+    {
+      "type": 0,
+      "value": "Reihen: "
+    },
+    {
+      "type": 1,
+      "value": "page"
+    }
+  ],
+  "web.home.rows.page.loadFailed": [
+    {
+      "type": 0,
+      "value": "Diese Reihen konnten nicht geladen werden."
+    }
+  ],
+  "web.home.rows.page.loading": [
+    {
+      "type": 0,
+      "value": "Reihen werden geladen…"
+    }
+  ],
+  "web.home.rows.page.moveToBottom": [
+    {
+      "type": 0,
+      "value": "Ans Ende verschieben"
+    }
+  ],
+  "web.home.rows.page.moveToTop": [
+    {
+      "type": 0,
+      "value": "An den Anfang verschieben"
+    }
+  ],
+  "web.home.rows.page.pageSwitcher": [
+    {
+      "type": 0,
+      "value": "Seite"
+    }
+  ],
+  "web.home.rows.page.rowMenu": [
+    {
+      "type": 0,
+      "value": "Mehr für "
+    },
+    {
+      "type": 1,
+      "value": "row"
+    }
+  ],
+  "web.home.rows.page.summaryAdmin": [
+    {
+      "type": 6,
+      "value": "row_count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " Reihe"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " Reihen"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 1,
+      "value": "shown_count"
+    },
+    {
+      "type": 0,
+      "value": " aktiviert"
+    }
+  ],
+  "web.home.rows.page.summaryProfile": [
+    {
+      "type": 6,
+      "value": "row_count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " Reihe"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " Reihen"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 1,
+      "value": "shown_count"
+    },
+    {
+      "type": 0,
+      "value": " angezeigt"
+    }
+  ],
+  "web.home.rows.pages.home": [
+    {
+      "type": 0,
+      "value": "Startseite"
+    }
+  ],
+  "web.home.rows.profilePage.removeDescription": [
+    {
+      "type": 0,
+      "value": "Du siehst diese Reihe nicht mehr auf "
+    },
+    {
+      "type": 5,
+      "value": "page_kind",
+      "options": {
+        "home": {
+          "value": [
+            {
+              "type": 0,
+              "value": "deiner Startseite"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "deiner Seite "
+            },
+            {
+              "type": 1,
+              "value": "page"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": 0,
+      "value": ". Wenn du sie behalten und nur vorerst ausblenden willst, schalte sie stattdessen aus. Mit „Zurücksetzen“ unter „Mehr“ kommt sie zurück."
+    }
+  ],
+  "web.home.rows.profilePage.removeDescriptionOwn": [
+    {
+      "type": 0,
+      "value": "Die Reihe, die du hinzugefügt hast, wird von "
+    },
+    {
+      "type": 5,
+      "value": "page_kind",
+      "options": {
+        "home": {
+          "value": [
+            {
+              "type": 0,
+              "value": "deiner Startseite"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "deiner Seite "
+            },
+            {
+              "type": 1,
+              "value": "page"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": 0,
+      "value": " entfernt."
+    }
+  ],
+  "web.home.rows.profilePage.removeTitle": [
+    {
+      "type": 1,
+      "value": "row"
+    },
+    {
+      "type": 0,
+      "value": " von "
+    },
+    {
+      "type": 5,
+      "value": "page_kind",
+      "options": {
+        "home": {
+          "value": [
+            {
+              "type": 0,
+              "value": "deiner Startseite"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "deiner Seite "
+            },
+            {
+              "type": 1,
+              "value": "page"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": 0,
+      "value": " entfernen?"
+    }
+  ],
+  "web.home.rows.profilePage.resetDescription": [
+    {
+      "type": 5,
+      "value": "page_kind",
+      "options": {
+        "home": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Deine Startseite"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Deine Seite "
+            },
+            {
+              "type": 1,
+              "value": "page"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": 0,
+      "value": " zeigt wieder die Reihen, die der Server allen zeigt."
+    }
+  ],
+  "web.home.rows.profilePage.resetTitle": [
+    {
+      "type": 5,
+      "value": "page_kind",
+      "options": {
+        "home": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Deine Startseite"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Deine Seite "
+            },
+            {
+              "type": 1,
+              "value": "page"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": 0,
+      "value": " auf die Reihen des Servers zurücksetzen?"
+    }
+  ],
+  "web.home.rows.remove.confirm": [
+    {
+      "type": 0,
+      "value": "Reihe entfernen"
+    }
+  ],
+  "web.home.rows.remove.onlyThisProfile": [
+    {
+      "type": 0,
+      "value": "Nur dieses Profil wird geändert."
+    }
+  ],
+  "web.home.rows.reset.added": [
+    {
+      "type": 0,
+      "value": "Von dir hinzugefügte Reihen ("
+    },
+    {
+      "type": 1,
+      "value": "rows"
+    },
+    {
+      "type": 0,
+      "value": ") werden gelöscht."
+    }
+  ],
+  "web.home.rows.reset.changed": [
+    {
+      "type": 0,
+      "value": "Von dir umbenannte oder geänderte Reihen erhalten wieder die Fassung des Servers."
+    }
+  ],
+  "web.home.rows.reset.confirm": [
+    {
+      "type": 0,
+      "value": "Zurücksetzen"
+    }
+  ],
+  "web.home.rows.reset.hidden": [
+    {
+      "type": 0,
+      "value": "Von dir ausgeblendete oder entfernte Reihen kommen zurück, in der Reihenfolge des Servers."
+    }
+  ],
+  "web.home.rows.reset.otherPages": [
+    {
+      "type": 0,
+      "value": "Deine anderen Seiten und andere Profile bleiben unverändert."
+    }
+  ],
+  "web.home.rows.sections.audiobooks": [
+    {
+      "type": 0,
+      "value": "Hörbücher"
+    }
+  ],
+  "web.home.rows.sections.delete": [
+    {
+      "type": 1,
+      "value": "section"
+    },
+    {
+      "type": 0,
+      "value": " löschen"
+    }
+  ],
+  "web.home.rows.sections.drag": [
+    {
+      "type": 1,
+      "value": "section"
+    },
+    {
+      "type": 0,
+      "value": " ziehen"
+    }
+  ],
+  "web.home.rows.sections.ebooks": [
+    {
+      "type": 0,
+      "value": "E-Books"
+    }
+  ],
+  "web.home.rows.sections.edit": [
+    {
+      "type": 1,
+      "value": "section"
+    },
+    {
+      "type": 0,
+      "value": " bearbeiten"
+    }
+  ],
+  "web.home.rows.sections.empty": [
+    {
+      "type": 0,
+      "value": "Keine Bereiche eingerichtet."
+    }
+  ],
+  "web.home.rows.sections.episodes": [
+    {
+      "type": 0,
+      "value": "Folgen"
+    }
+  ],
+  "web.home.rows.sections.featured": [
+    {
+      "type": 0,
+      "value": "Hervorgehoben"
+    }
+  ],
+  "web.home.rows.sections.hidden": [
+    {
+      "type": 0,
+      "value": "Ausgeblendet"
+    }
+  ],
+  "web.home.rows.sections.hide": [
+    {
+      "type": 1,
+      "value": "section"
+    },
+    {
+      "type": 0,
+      "value": " ausblenden"
+    }
+  ],
+  "web.home.rows.sections.kindAndLimit": [
+    {
+      "type": 6,
+      "value": "item_count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "kind"
+            },
+            {
+              "type": 0,
+              "value": " . "
+            },
+            {
+              "type": 1,
+              "value": "items"
+            },
+            {
+              "type": 0,
+              "value": " Titel"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "kind"
+            },
+            {
+              "type": 0,
+              "value": " . "
+            },
+            {
+              "type": 1,
+              "value": "items"
+            },
+            {
+              "type": 0,
+              "value": " Titel"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.home.rows.sections.listening": [
+    {
+      "type": 0,
+      "value": "Hören"
+    }
+  ],
+  "web.home.rows.sections.movies": [
+    {
+      "type": 0,
+      "value": "Filme"
+    }
+  ],
+  "web.home.rows.sections.off": [
+    {
+      "type": 0,
+      "value": "Aus"
+    }
+  ],
+  "web.home.rows.sections.on": [
+    {
+      "type": 0,
+      "value": "Ein"
+    }
+  ],
+  "web.home.rows.sections.reading": [
+    {
+      "type": 0,
+      "value": "Lesen"
+    }
+  ],
+  "web.home.rows.sections.series": [
+    {
+      "type": 0,
+      "value": "Serien"
+    }
+  ],
+  "web.home.rows.sections.show": [
+    {
+      "type": 1,
+      "value": "section"
+    },
+    {
+      "type": 0,
+      "value": " anzeigen"
+    }
+  ],
+  "web.home.rows.sections.visible": [
+    {
+      "type": 0,
+      "value": "Sichtbar"
+    }
+  ],
+  "web.home.rows.sections.watching": [
+    {
+      "type": 0,
+      "value": "Ansehen"
+    }
+  ],
+  "web.home.rows.select.delete": [
+    {
+      "type": 0,
+      "value": "Löschen…"
+    }
+  ],
+  "web.home.rows.select.turnOff": [
+    {
+      "type": 0,
+      "value": "Ausschalten"
+    }
+  ],
+  "web.home.rows.select.turnOn": [
+    {
+      "type": 0,
+      "value": "Einschalten"
     }
   ],
   "web.home.sectionRow.seriesType": [
@@ -26327,6 +34615,12 @@
     {
       "type": 0,
       "value": "Bewertung"
+    }
+  ],
+  "web.item.rating.remove": [
+    {
+      "type": 0,
+      "value": "Bewertung entfernen"
     }
   ],
   "web.item.rating.stars": [
@@ -31227,6 +39521,54 @@
       "value": "Wird gesucht …"
     }
   ],
+  "web.search.typeAudiobook": [
+    {
+      "type": 0,
+      "value": "Hörbuch"
+    }
+  ],
+  "web.search.typeEbook": [
+    {
+      "type": 0,
+      "value": "E-Book"
+    }
+  ],
+  "web.search.typeEpisode": [
+    {
+      "type": 0,
+      "value": "Folge"
+    }
+  ],
+  "web.search.typeManga": [
+    {
+      "type": 0,
+      "value": "Manga"
+    }
+  ],
+  "web.search.typeMovie": [
+    {
+      "type": 0,
+      "value": "Film"
+    }
+  ],
+  "web.search.typePodcast": [
+    {
+      "type": 0,
+      "value": "Podcast"
+    }
+  ],
+  "web.search.typeSeason": [
+    {
+      "type": 0,
+      "value": "Staffel"
+    }
+  ],
+  "web.search.typeSeries": [
+    {
+      "type": 0,
+      "value": "Serie"
+    }
+  ],
   "web.settings.accessibility.appLanguage": [
     {
       "type": 0,
@@ -31925,6 +40267,154 @@
     {
       "type": 0,
       "value": "Gestern"
+    }
+  ],
+  "web.settings.homeScreen.deleteRow": [
+    {
+      "type": 0,
+      "value": "Reihe löschen…"
+    }
+  ],
+  "web.settings.homeScreen.editRow": [
+    {
+      "type": 0,
+      "value": "Reihe bearbeiten…"
+    }
+  ],
+  "web.settings.homeScreen.export": [
+    {
+      "type": 0,
+      "value": "Layout exportieren"
+    }
+  ],
+  "web.settings.homeScreen.exportHelp": [
+    {
+      "type": 0,
+      "value": "Speichere deine Reihen für alle Seiten in einer Datei."
+    }
+  ],
+  "web.settings.homeScreen.exporting": [
+    {
+      "type": 0,
+      "value": "Layout wird exportiert…"
+    }
+  ],
+  "web.settings.homeScreen.import": [
+    {
+      "type": 0,
+      "value": "Layout importieren…"
+    }
+  ],
+  "web.settings.homeScreen.importHelp": [
+    {
+      "type": 0,
+      "value": "Lade ein Layout, das hier oder auf einem anderen Server gespeichert wurde."
+    }
+  ],
+  "web.settings.homeScreen.openRowFailed": [
+    {
+      "type": 0,
+      "value": "Diese Reihe konnte nicht geöffnet werden"
+    }
+  ],
+  "web.settings.homeScreen.overridesFailed": [
+    {
+      "type": 0,
+      "value": "Deine gespeicherten Änderungen konnten nicht geladen werden, daher kann diese Seite gerade nicht geändert werden."
+    }
+  ],
+  "web.settings.homeScreen.overridesLoading": [
+    {
+      "type": 0,
+      "value": "Deine gespeicherten Änderungen werden geladen…"
+    }
+  ],
+  "web.settings.homeScreen.reloadRows": [
+    {
+      "type": 0,
+      "value": "Reihen neu laden"
+    }
+  ],
+  "web.settings.homeScreen.removeFromPage": [
+    {
+      "type": 0,
+      "value": "Aus meiner "
+    },
+    {
+      "type": 1,
+      "value": "page"
+    },
+    {
+      "type": 0,
+      "value": " entfernen…"
+    }
+  ],
+  "web.settings.homeScreen.resetHelp": [
+    {
+      "type": 0,
+      "value": "Stellt ausgeblendete Reihen und ursprüngliche Namen wieder her und entfernt Reihen, die du hinzugefügt hast."
+    }
+  ],
+  "web.settings.homeScreen.resetHome": [
+    {
+      "type": 0,
+      "value": "Startseite auf die Reihen des Servers zurücksetzen…"
+    }
+  ],
+  "web.settings.homeScreen.resetLibrary": [
+    {
+      "type": 0,
+      "value": "Seite "
+    },
+    {
+      "type": 1,
+      "value": "page"
+    },
+    {
+      "type": 0,
+      "value": " auf die Reihen des Servers zurücksetzen…"
+    }
+  ],
+  "web.settings.homeScreen.resetPreferenceFailed": [
+    {
+      "type": 0,
+      "value": "Fehler beim Zurücksetzen der Einstellung für die Startseite"
+    }
+  ],
+  "web.settings.homeScreen.saveFailed": [
+    {
+      "type": 0,
+      "value": "Fehler beim Speichern der Einstellung für die Startseite"
+    }
+  ],
+  "web.settings.homeScreen.stopHero": [
+    {
+      "type": 0,
+      "value": "Nicht mehr als Titelbanner verwenden"
+    }
+  ],
+  "web.settings.homeScreen.subtitle": [
+    {
+      "type": 0,
+      "value": "Wähle die Reihen, die du siehst, und ihre Reihenfolge. Nur dieses Profil wird geändert, und alles wird sofort gespeichert."
+    }
+  ],
+  "web.settings.homeScreen.title": [
+    {
+      "type": 0,
+      "value": "Startseite"
+    }
+  ],
+  "web.settings.homeScreen.useHero": [
+    {
+      "type": 0,
+      "value": "Als Titelbanner verwenden"
+    }
+  ],
+  "web.settings.homeScreen.useOriginalName": [
+    {
+      "type": 0,
+      "value": "Ursprünglichen Namen verwenden"
     }
   ],
   "web.settings.interface.loadFailedDescription": [
