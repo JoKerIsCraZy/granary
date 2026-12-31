@@ -391,16 +391,16 @@ public sealed class CatalogApiTests
     }
 
     [Fact]
-    public async Task Rating_PutsTheStars()
+    public async Task Rating_PutsTheScore()
     {
         AnswerNoContent(HttpMethod.Put, "api/v2/ratings/movie%3Aheat-1995");
 
-        await Api.SetRatingAsync(Server, "movie:heat-1995", "7", 4, TestContext.Current.CancellationToken);
+        await Api.SetRatingAsync(Server, "movie:heat-1995", "7", 9, TestContext.Current.CancellationToken);
 
         var sent = Only();
         Assert.Equal(HttpMethod.Put, sent.Method);
         Assert.Equal("/silo/api/v2/ratings/movie%3Aheat-1995", sent.Uri.PathAndQuery);
-        Assert.Equal("""{"rating":4}""", sent.Body);
+        Assert.Equal("""{"rating":9}""", sent.Body);
         // Bound to the profile it was made for: never sent as another.
         Assert.Equal("7", sent.AsProfile);
     }
@@ -421,11 +421,11 @@ public sealed class CatalogApiTests
 
     [Theory]
     [InlineData(0)]
-    [InlineData(6)]
-    public async Task Rating_OutsideOneToFive_IsNotSent(int stars)
+    [InlineData(11)]
+    public async Task Rating_OutsideOneToTen_IsNotSent(int score)
     {
         await Assert.ThrowsAsync<ArgumentOutOfRangeException>(() =>
-            Api.SetRatingAsync(Server, "movie-1", "7", stars, TestContext.Current.CancellationToken));
+            Api.SetRatingAsync(Server, "movie-1", "7", score, TestContext.Current.CancellationToken));
 
         Assert.Empty(_silo.Sent);
     }
@@ -435,14 +435,14 @@ public sealed class CatalogApiTests
     {
         var ct = TestContext.Current.CancellationToken;
         Answer(HttpMethod.Get, "api/v2/catalog/items/movie-1",
-            """{ "content_id": "movie-1", "type": "movie", "title": "A", "status": "matched", "genres": [], "keywords": [], "user_rating": 3 }""");
+            """{ "content_id": "movie-1", "type": "movie", "title": "A", "status": "matched", "genres": [], "keywords": [], "user_rating": 9 }""");
         Answer(HttpMethod.Get, "api/v2/catalog/items/movie-2",
             """{ "content_id": "movie-2", "type": "movie", "title": "B", "status": "matched", "genres": [], "keywords": [] }""");
 
         var rated = await Api.GetItemAsync(Server, "movie-1", cancellationToken: ct);
         var unrated = await Api.GetItemAsync(Server, "movie-2", cancellationToken: ct);
 
-        Assert.Equal(3, rated.UserRating);
+        Assert.Equal(9, rated.UserRating);
         Assert.Null(unrated.UserRating);
     }
 

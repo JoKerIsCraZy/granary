@@ -150,7 +150,7 @@ public sealed partial class SettingsMarkupTests
         Assert.Equal(
             [
                 ("Pages", "playback subtitles"),
-                ("AppearancePages", "interface title-pages accessibility"),
+                ("AppearancePages", "interface home-screen title-pages accessibility"),
                 ("AccountPages", "profiles devices"),
                 ("AppPages", "servers downloads about"),
             ],
