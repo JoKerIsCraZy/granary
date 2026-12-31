@@ -217,14 +217,14 @@ public sealed class MediaCardFactoryTests
     public void SeriesAndSeasonCards_CarryWhatTheLibraryHasOfThem()
     {
         var series = new CatalogItem { ContentId = "s-1", Type = CatalogItemTypes.Series, Title = "Lupin", Availability = new(2, 3) };
-        var season = new Season { ContentId = "s-1-1", SeasonNumber = 1, Availability = new(5, 10) };
+        var season = new CatalogItemDetail { ContentId = "s-1-1", Type = CatalogItemTypes.Season, SeasonNumber = 1, Availability = new(5, 10) };
 
         var onSeries = MediaCardFactory.Poster(series, Server).Overlay;
-        var onSeason = MediaCardFactory.Season(season, Server).Overlay;
+        var onSeason = MediaCardFactory.SeasonPoster(season, null, Server).Overlay;
 
         Assert.Equal((2, 3), (onSeries?.AvailabilityHave, onSeries?.AvailabilityTotal));
         Assert.Equal((5, 10), (onSeason?.AvailabilityHave, onSeason?.AvailabilityTotal));
-        Assert.Null(MediaCardFactory.Season(season with { Availability = null }, Server).Overlay);
+        Assert.Null(MediaCardFactory.SeasonPoster(season with { Availability = null }, null, Server).Overlay);
     }
 
     [Fact]
@@ -313,6 +313,16 @@ public sealed class MediaCardFactoryTests
         Assert.Null(MediaCardFactory.Landscape(series, Server).UnstartedEpisodes);
     }
 
+    [Fact]
+    public void ASeasonNotStarted_KnowsItsEpisodes_OnThePosterOfItsPanel()
+    {
+        var season = new CatalogItemDetail { ContentId = "s-1-1", Type = CatalogItemTypes.Season, SeasonNumber = 1 };
+
+        Assert.Equal(10, MediaCardFactory.SeasonPoster(season, new WatchRollup { UnplayedCount = 10 }, Server).UnstartedEpisodes);
+        Assert.Null(MediaCardFactory.SeasonPoster(season, new WatchRollup { WatchedCount = 2, UnplayedCount = 8 }, Server).UnstartedEpisodes);
+        Assert.Null(MediaCardFactory.SeasonPoster(season, null, Server).UnstartedEpisodes);
+    }
+
     // As the web's ItemCard and SectionItemCard: a title still being matched has its own chip, a manga its own counts.
     [Theory]
     [InlineData(CatalogItemTypes.Series, "pending")]
@@ -346,23 +356,6 @@ public sealed class MediaCardFactoryTests
         Assert.True(card.ShowsWatchedMark);
         Assert.False(card.IsWatched);
         Assert.Null(card.EpisodesLeft);
-    }
-
-    [Fact]
-    public void Season_ShowsHowManyEpisodesAreWatched()
-    {
-        var season = new Season
-        {
-            ContentId = "season-3", SeasonNumber = 3, Title = "Staffel 3", EpisodeCount = 8,
-            UserData = new WatchRollup { WatchedCount = 4 }, PosterUrl = "/api/v2/artwork/s3.webp",
-        };
-
-        var card = MediaCardFactory.Season(season, Server);
-
-        Assert.Equal("Staffel 3", card.Title);
-        Assert.Equal("4 of 8 episodes", card.Caption);
-        Assert.Equal(0.5, card.Progress);
-        Assert.False(card.IsWatched);
     }
 
     [Fact]

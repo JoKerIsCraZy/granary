@@ -4,14 +4,21 @@ using Microsoft.UI.Xaml.Controls;
 
 namespace Granary.App.Controls;
 
-/// <summary>An episode's card template in a season's grid, or the place's for an episode the library does not have.</summary>
+/// <summary>The card of an entry in a season's row: an episode's, one the library has no file for, or several of those as a stack.</summary>
 public sealed partial class DetailEpisodeTemplateSelector : DataTemplateSelector
 {
     public DataTemplate? Episode { get; set; }
 
     public DataTemplate? Placeholder { get; set; }
 
-    protected override DataTemplate? SelectTemplateCore(object item) => item is DetailEpisodePlaceholder ? Placeholder : Episode;
+    public DataTemplate? Stack { get; set; }
+
+    protected override DataTemplate? SelectTemplateCore(object item) => item switch
+    {
+        DetailEpisodePlaceholder => Placeholder,
+        DetailMissingStack => Stack,
+        _ => Episode,
+    };
 
     protected override DataTemplate? SelectTemplateCore(object item, DependencyObject container) => SelectTemplateCore(item);
 }

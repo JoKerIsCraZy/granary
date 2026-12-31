@@ -510,12 +510,7 @@ public sealed class MediaCardActionsTests
         Assert.False(MediaCardActions.CanMarkNotInterested(own));
         Assert.False(MediaCardActions.CanPlayFromBeginning(own, state));
         Assert.False(MediaCardActions.CanResetProgress(own, state));
-        // An episode's own card in More Episodes keeps them, as the web's.
-        var episode = new MediaCard("episode-1", CatalogItemTypes.Episode, "Pilot") { PlayContentId = "episode-1", CurrentMark = CurrentMark.NowViewing };
-        Assert.True(MediaCardActions.CanPlay(episode));
-        Assert.True(MediaCardActions.CanMarkWatched(episode));
         Assert.Equal("Heat, This film", own.AccessibleName);
-        Assert.Equal("Pilot, Now Viewing", episode.AccessibleName);
     }
 
     [Fact]
@@ -525,7 +520,6 @@ public sealed class MediaCardActionsTests
         Assert.Equal(CurrentMark.None, Heat.CurrentMark);
         Assert.False(Heat.IsCurrent);
         Assert.Equal("Heat", Heat.AccessibleName);
-        Assert.True((Heat with { CurrentMark = CurrentMark.NowViewing }).IsCurrent);
         Assert.True((Heat with { CurrentMark = CurrentMark.ThisFilm }).IsCurrent);
     }
 }

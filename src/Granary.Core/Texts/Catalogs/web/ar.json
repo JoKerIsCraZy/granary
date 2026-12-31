@@ -113,6 +113,12 @@
       "value": "إعادة المحاولة"
     }
   ],
+  "detail.error.loadEpisodes": [
+    {
+      "type": 0,
+      "value": "تعذّر تحميل الحلقات."
+    }
+  ],
   "error.permission_denied": [
     {
       "type": 0,
@@ -36706,6 +36712,150 @@
       "value": "تنقل الإدارة"
     }
   ],
+  "web.admin.subtitleJobs.auto": [
+    {
+      "type": 0,
+      "value": "تلقائي"
+    }
+  ],
+  "web.admin.subtitleJobs.both": [
+    {
+      "type": 0,
+      "value": "النسخ والترجمة"
+    }
+  ],
+  "web.admin.subtitleJobs.cancel": [
+    {
+      "type": 0,
+      "value": "إلغاء عملية الترجمة النصية لـ "
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
+  "web.admin.subtitleJobs.cancelError": [
+    {
+      "type": 0,
+      "value": "تعذّر إلغاء عملية الترجمة النصية."
+    }
+  ],
+  "web.admin.subtitleJobs.completed": [
+    {
+      "type": 0,
+      "value": "مكتملة"
+    }
+  ],
+  "web.admin.subtitleJobs.day": [
+    {
+      "type": 0,
+      "value": "آخر 24 ساعة"
+    }
+  ],
+  "web.admin.subtitleJobs.empty": [
+    {
+      "type": 0,
+      "value": "لا توجد عمليات مكتملة أو فاشلة في هذه الفترة."
+    }
+  ],
+  "web.admin.subtitleJobs.failed": [
+    {
+      "type": 0,
+      "value": "فاشلة"
+    }
+  ],
+  "web.admin.subtitleJobs.file": [
+    {
+      "type": 0,
+      "value": "الملف "
+    },
+    {
+      "type": 1,
+      "value": "id"
+    }
+  ],
+  "web.admin.subtitleJobs.historyError": [
+    {
+      "type": 0,
+      "value": "تعذّر تحميل سجل عمليات الترجمة النصية."
+    }
+  ],
+  "web.admin.subtitleJobs.languages": [
+    {
+      "type": 0,
+      "value": "أكثر اللغات حسب العمليات المكتملة"
+    }
+  ],
+  "web.admin.subtitleJobs.loadError": [
+    {
+      "type": 0,
+      "value": "تعذّر تحميل عمليات الترجمة النصية."
+    }
+  ],
+  "web.admin.subtitleJobs.month": [
+    {
+      "type": 0,
+      "value": "آخر 30 يومًا"
+    }
+  ],
+  "web.admin.subtitleJobs.more": [
+    {
+      "type": 0,
+      "value": "عرض المزيد من العمليات"
+    }
+  ],
+  "web.admin.subtitleJobs.period": [
+    {
+      "type": 0,
+      "value": "الفترة الزمنية"
+    }
+  ],
+  "web.admin.subtitleJobs.recent": [
+    {
+      "type": 0,
+      "value": "العمليات الأخيرة"
+    }
+  ],
+  "web.admin.subtitleJobs.requester": [
+    {
+      "type": 0,
+      "value": "طلبها "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    }
+  ],
+  "web.admin.subtitleJobs.title": [
+    {
+      "type": 0,
+      "value": "عمليات الترجمة النصية بالذكاء الاصطناعي"
+    }
+  ],
+  "web.admin.subtitleJobs.transcribe": [
+    {
+      "type": 0,
+      "value": "النسخ"
+    }
+  ],
+  "web.admin.subtitleJobs.translate": [
+    {
+      "type": 0,
+      "value": "الترجمة"
+    }
+  ],
+  "web.admin.subtitleJobs.unknownRequester": [
+    {
+      "type": 0,
+      "value": "صاحب الطلب غير معروف"
+    }
+  ],
+  "web.admin.subtitleJobs.week": [
+    {
+      "type": 0,
+      "value": "آخر 7 أيام"
+    }
+  ],
   "web.admin.tasks.actions.runNow": [
     {
       "type": 0,
@@ -46825,6 +46975,12 @@
       "value": "وضع علامة كمشاهد"
     }
   ],
+  "web.detail.actions.more": [
+    {
+      "type": 0,
+      "value": "المزيد"
+    }
+  ],
   "web.detail.actions.moreActions": [
     {
       "type": 0,
@@ -47292,12 +47448,6 @@
       "value": "total"
     }
   ],
-  "web.detail.breadcrumb.label": [
-    {
-      "type": 0,
-      "value": "مسار التنقل"
-    }
-  ],
   "web.detail.carousel.scrollLeft": [
     {
       "type": 0,
@@ -47332,6 +47482,18 @@
     {
       "type": 0,
       "value": "المخرج"
+    }
+  ],
+  "web.detail.castCrew.directors": [
+    {
+      "type": 0,
+      "value": "المخرجون"
+    }
+  ],
+  "web.detail.castCrew.producers": [
+    {
+      "type": 0,
+      "value": "المنتجون"
     }
   ],
   "web.detail.castCrew.writer": [
@@ -47396,33 +47558,7 @@
       "value": "الحلقات"
     }
   ],
-  "web.detail.episodes.moreEpisodes": [
-    {
-      "type": 0,
-      "value": "المزيد من الحلقات"
-    }
-  ],
-  "web.detail.episodes.nowViewing": [
-    {
-      "type": 0,
-      "value": "المعروضة الآن"
-    }
-  ],
-  "web.detail.episodes.numbered": [
-    {
-      "type": 0,
-      "value": "الحلقة "
-    },
-    {
-      "type": 1,
-      "value": "episode"
-    }
-  ],
-  "web.detail.episodes.numberedRange": [
-    {
-      "type": 0,
-      "value": "الحلقات "
-    },
+  "web.detail.episodes.numberRange": [
     {
       "type": 1,
       "value": "start"
@@ -47434,6 +47570,16 @@
     {
       "type": 1,
       "value": "end"
+    }
+  ],
+  "web.detail.episodes.numbered": [
+    {
+      "type": 0,
+      "value": "الحلقة "
+    },
+    {
+      "type": 1,
+      "value": "episode"
     }
   ],
   "web.detail.episodes.partCode": [
@@ -47744,6 +47890,284 @@
       "value": "الفيديو"
     }
   ],
+  "web.detail.missing.aired": [
+    {
+      "type": 0,
+      "value": "عُرضت في "
+    },
+    {
+      "type": 1,
+      "value": "date"
+    }
+  ],
+  "web.detail.missing.cardLabel": [
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": "، مفقودة، عُرضت في "
+    },
+    {
+      "type": 1,
+      "value": "date"
+    }
+  ],
+  "web.detail.missing.fold": [
+    {
+      "type": 0,
+      "value": "طيّ"
+    }
+  ],
+  "web.detail.missing.notifyHint": [
+    {
+      "type": 1,
+      "value": "season"
+    },
+    {
+      "type": 0,
+      "value": " مطلوب بالفعل. احصل على إشعار عند اكتمال الطلب"
+    }
+  ],
+  "web.detail.missing.notifyMe": [
+    {
+      "type": 0,
+      "value": "إشعاري"
+    }
+  ],
+  "web.detail.missing.notifying": [
+    {
+      "type": 0,
+      "value": "الإشعار مفعّل"
+    }
+  ],
+  "web.detail.missing.request": [
+    {
+      "type": 0,
+      "value": "طلب"
+    }
+  ],
+  "web.detail.missing.requestHint": [
+    {
+      "type": 0,
+      "value": "يطلب "
+    },
+    {
+      "type": 1,
+      "value": "season"
+    },
+    {
+      "type": 0,
+      "value": " لحلقاته المفقودة"
+    }
+  ],
+  "web.detail.missing.requested": [
+    {
+      "type": 0,
+      "value": "مطلوب"
+    }
+  ],
+  "web.detail.missing.requesting": [
+    {
+      "type": 0,
+      "value": "جارٍ الطلب…"
+    }
+  ],
+  "web.detail.missing.showAll": [
+    {
+      "type": 0,
+      "value": "عرض الكل"
+    }
+  ],
+  "web.detail.missing.stackAired": [
+    {
+      "type": 0,
+      "value": "عُرضت "
+    },
+    {
+      "type": 1,
+      "value": "first"
+    },
+    {
+      "type": 0,
+      "value": " – "
+    },
+    {
+      "type": 1,
+      "value": "last"
+    }
+  ],
+  "web.detail.missing.stackCount": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "zero": {
+          "value": [
+            {
+              "type": 0,
+              "value": "لا حلقات مفقودة"
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "حلقة مفقودة واحدة"
+            }
+          ]
+        },
+        "two": {
+          "value": [
+            {
+              "type": 0,
+              "value": "حلقتان مفقودتان"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " حلقات مفقودة"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " حلقةً مفقودة"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " حلقة مفقودة"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.detail.missing.stackLabel": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "zero": {
+          "value": [
+            {
+              "type": 0,
+              "value": "لا حلقات مفقودة"
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "حلقة مفقودة واحدة"
+            }
+          ]
+        },
+        "two": {
+          "value": [
+            {
+              "type": 0,
+              "value": "حلقتان مفقودتان"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " حلقات مفقودة"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " حلقةً مفقودة"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " حلقة مفقودة"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    },
+    {
+      "type": 0,
+      "value": "، من "
+    },
+    {
+      "type": 1,
+      "value": "first"
+    },
+    {
+      "type": 0,
+      "value": " إلى "
+    },
+    {
+      "type": 1,
+      "value": "last"
+    },
+    {
+      "type": 0,
+      "value": ". عرض الكل."
+    }
+  ],
+  "web.detail.missing.stopNotifyHint": [
+    {
+      "type": 1,
+      "value": "season"
+    },
+    {
+      "type": 0,
+      "value": " مطلوب بالفعل. أوقف الإشعارات للطلب بأكمله"
+    }
+  ],
+  "web.detail.missing.tag": [
+    {
+      "type": 0,
+      "value": "مفقودة"
+    }
+  ],
   "web.detail.overview.createdBy": [
     {
       "type": 0,
@@ -47942,78 +48366,14 @@
       "value": "إيقاف إعلامي"
     }
   ],
-  "web.detail.seasons.episodeCount": [
+  "web.detail.seasons.backToSeries": [
     {
-      "type": 6,
-      "value": "count",
-      "options": {
-        "zero": {
-          "value": [
-            {
-              "type": 1,
-              "value": "count_text"
-            },
-            {
-              "type": 0,
-              "value": " حلقة"
-            }
-          ]
-        },
-        "one": {
-          "value": [
-            {
-              "type": 0,
-              "value": "حلقة واحدة"
-            }
-          ]
-        },
-        "two": {
-          "value": [
-            {
-              "type": 0,
-              "value": "حلقتان"
-            }
-          ]
-        },
-        "few": {
-          "value": [
-            {
-              "type": 1,
-              "value": "count_text"
-            },
-            {
-              "type": 0,
-              "value": " حلقات"
-            }
-          ]
-        },
-        "many": {
-          "value": [
-            {
-              "type": 1,
-              "value": "count_text"
-            },
-            {
-              "type": 0,
-              "value": " حلقة"
-            }
-          ]
-        },
-        "other": {
-          "value": [
-            {
-              "type": 1,
-              "value": "count_text"
-            },
-            {
-              "type": 0,
-              "value": " حلقة"
-            }
-          ]
-        }
-      },
-      "offset": 0,
-      "pluralType": "cardinal"
+      "type": 0,
+      "value": "→ العودة إلى "
+    },
+    {
+      "type": 1,
+      "value": "title"
     }
   ],
   "web.detail.seasons.heading": [
@@ -48022,10 +48382,22 @@
       "value": "المواسم"
     }
   ],
+  "web.detail.seasons.navigationRegion": [
+    {
+      "type": 0,
+      "value": "المواسم والحلقات"
+    }
+  ],
   "web.detail.seasons.noEpisodes": [
     {
       "type": 0,
       "value": "لا تتوفر حلقات لهذا الموسم بعد."
+    }
+  ],
+  "web.detail.seasons.notFound": [
+    {
+      "type": 0,
+      "value": "لم يُعثر على الموسم"
     }
   ],
   "web.detail.seasons.numbered": [
@@ -48048,16 +48420,6 @@
     {
       "type": 0,
       "value": "الحلقات الخاصة"
-    }
-  ],
-  "web.detail.seasons.totalCount": [
-    {
-      "type": 0,
-      "value": "الإجمالي "
-    },
-    {
-      "type": 1,
-      "value": "count"
     }
   ],
   "web.detail.seasons.watchedProgress": [
@@ -48192,6 +48554,18 @@
       "value": "طاقم التمثيل والعمل"
     }
   ],
+  "web.detail.separator.dot": [
+    {
+      "type": 0,
+      "value": "·"
+    }
+  ],
+  "web.detail.separator.list": [
+    {
+      "type": 0,
+      "value": "، "
+    }
+  ],
   "web.detail.subtitles.button": [
     {
       "type": 0,
@@ -48260,6 +48634,127 @@
     {
       "type": 0,
       "value": "مشغّل فيديو الإعلان الترويجي"
+    }
+  ],
+  "web.detail.upcoming.airs": [
+    {
+      "type": 0,
+      "value": "تُعرض – "
+    },
+    {
+      "type": 1,
+      "value": "date"
+    }
+  ],
+  "web.detail.upcoming.airsToday": [
+    {
+      "type": 0,
+      "value": "تُعرض اليوم"
+    }
+  ],
+  "web.detail.upcoming.cardLabel": [
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": "، تُعرض في "
+    },
+    {
+      "type": 1,
+      "value": "date"
+    }
+  ],
+  "web.detail.upcoming.inDays": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "zero": {
+          "value": [
+            {
+              "type": 0,
+              "value": "اليوم"
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "خلال يوم واحد"
+            }
+          ]
+        },
+        "two": {
+          "value": [
+            {
+              "type": 0,
+              "value": "خلال يومين"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 0,
+              "value": "خلال "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " أيام"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "خلال "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " يومًا"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "خلال "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " يوم"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.detail.upcoming.tag": [
+    {
+      "type": 0,
+      "value": "قادمة"
+    }
+  ],
+  "web.detail.upcoming.tomorrow": [
+    {
+      "type": 0,
+      "value": "غدًا"
     }
   ],
   "web.detail.versions.fileIdFallback": [
@@ -61408,6 +61903,12 @@
     {
       "type": 0,
       "value": "لا توجد نتائج مطابقة"
+    }
+  ],
+  "web.search.placeholder": [
+    {
+      "type": 0,
+      "value": "بحث..."
     }
   ],
   "web.search.placeholderProminent": [

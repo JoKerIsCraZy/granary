@@ -41,9 +41,13 @@ public sealed partial class LiveTvPage : Page, IPageOverlay
     /// <summary>"Live TV is not available", with the page's name.</summary>
     public string UnavailableTitle => AppText.Get("web.tv.unavailable.title", ("label", AppText.Get("web.tv.title")));
 
+    public event EventHandler? OverlayChanged;
+
+    public bool IsOverlayOpen => ViewModel.Details is not null;
+
     bool IPageOverlay.CloseOverlay()
     {
-        if (ViewModel.Details is null)
+        if (!IsOverlayOpen)
         {
             return false;
         }
@@ -89,6 +93,10 @@ public sealed partial class LiveTvPage : Page, IPageOverlay
         else if (e.PropertyName == nameof(LiveTvViewModel.State) && ViewModel.IsEmpty)
         {
             Announcer.Announce(this, ViewModel.EmptyTitle, "LiveTvEmpty");
+        }
+        else if (e.PropertyName == nameof(LiveTvViewModel.Details))
+        {
+            OverlayChanged?.Invoke(this, EventArgs.Empty);
         }
     }
 

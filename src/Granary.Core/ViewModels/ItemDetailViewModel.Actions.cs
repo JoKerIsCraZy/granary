@@ -21,15 +21,32 @@ public sealed partial class ItemDetailViewModel
     [RelayCommand]
     private void OpenCard(MediaCard? card) => Open(card?.Id);
 
-    [RelayCommand]
-    private void OpenEpisode(DetailEpisode? episode) => Open(episode?.Id);
+    /// <summary>What an episode opened from the hero does; the page puts it in the place of the one shown.</summary>
+    internal Action<string>? OpensEpisode { get; set; }
 
+    /// <summary>"Part of S01E04–E05": the episode whose video plays this one.</summary>
     [RelayCommand]
-    private void OpenCrumb(DetailCrumb? crumb) => Open(crumb?.TargetId);
+    private void OpenPartOf()
+    {
+        if (PartOf is { TargetId: var id })
+        {
+            (OpensEpisode ?? Open)(id);
+        }
+    }
 
     /// <summary>A cast or crew card opens the person's page, as the web's cast row links it; one without an id stays.</summary>
     [RelayCommand]
     private void OpenPerson(DetailPerson? person)
+    {
+        if (person is { CanOpen: true, PersonId: { } id })
+        {
+            _navigation.NavigateTo(AppRoute.Person, id);
+        }
+    }
+
+    /// <summary>A name of the Crew list opens the person's page too.</summary>
+    [RelayCommand]
+    private void OpenCrewName(DetailCrewName? person)
     {
         if (person is { CanOpen: true, PersonId: { } id })
         {
@@ -53,15 +70,13 @@ public sealed partial class ItemDetailViewModel
         DropRefreshOnItsWay();
         int generation = _generation;
         bool watched = !IsWatched;
-        var before = (Watch: _watch, IsWatched, Seasons: _seasons, Episodes: _episodes, Siblings: _siblings);
+        var before = (Watch: _watch, IsWatched, Seasons: SeasonList, Episodes: _episodes);
         ActionError = "";
         _watch = Marked(_watch, watched, item.Type is CatalogItemTypes.Movie or CatalogItemTypes.Episode);
         IsWatched = watched;
-        _seasons = [.. _seasons.Select(s => Marked(s, watched))];
+        SeasonList = SeasonList is { } seasons ? [.. seasons.Select(s => Marked(s, watched))] : null;
         _episodes = [.. _episodes.Select(e => Marked(e, watched))];
-        // An episode's own card in More Episodes, too.
-        _siblings = [.. _siblings.Select(e => e.ContentId == _contentId ? Marked(e, watched) : e)];
-        var marked = (Seasons: _seasons, Episodes: _episodes, Siblings: _siblings);
+        var marked = (Seasons: SeasonList, Episodes: _episodes);
         ShowWatchState();
         try
         {
@@ -76,9 +91,8 @@ public sealed partial class ItemDetailViewModel
                 _watch = before.Watch;
                 IsWatched = before.IsWatched;
                 // A list that arrived while the change was on its way already shows the server's state.
-                _seasons = ReferenceEquals(_seasons, marked.Seasons) ? before.Seasons : _seasons;
+                SeasonList = ReferenceEquals(SeasonList, marked.Seasons) ? before.Seasons : SeasonList;
                 _episodes = ReferenceEquals(_episodes, marked.Episodes) ? before.Episodes : _episodes;
-                _siblings = ReferenceEquals(_siblings, marked.Siblings) ? before.Siblings : _siblings;
                 ShowWatchState();
                 ActionError = DescribeWriteFailure(watched ? DetailWrite.MarkWatched : DetailWrite.MarkUnwatched, ex);
             }
@@ -153,6 +167,9 @@ public sealed partial class ItemDetailViewModel
             _isChangingWatchlist = false;
         }
     }
+
+    /// <summary>Says over the page why another episode did not open.</summary>
+    internal void ShowError(string message) => ActionError = message;
 
     private void Open(string? id)
     {

@@ -1,16 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    A movie, series, season or episode (docs/ui-design.md, "Detail pages"): on black, the
+    A movie, or a series with its seasons and episodes (docs/ui-design.md, "Detail pages"): on black, the
     backdrop stands at the top right behind everything and fades to the left and down while the hero and the rows scroll
-    over it. Then Granary's rows that fit the type: a series' seasons (opening a season's page) or a season's episodes,
-    more episodes, extras, trailers, cast and crew, more like this.
+    over it. A series' seasons and episodes are chosen right under the hero, which shows the episode picked; then the
+    movie's or the series' own rows: extras, trailers, cast and crew, more like this.
 -->
 <Page
     x:Class="Granary.App.Views.ItemDetailPage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:controls="using:Granary.App.Controls"
-    xmlns:cards="using:Granary.Core.ViewModels.Cards"
     xmlns:detail="using:Granary.Core.ViewModels.Detail"
     xmlns:local="using:Granary.App.Views"
     xmlns:t="using:Granary.Core.Texts">
@@ -18,42 +17,6 @@
     <Page.Resources>
         <!-- The page's black, under the standing backdrop and its fades. -->
         <SolidColorBrush x:Key="DetailPageBrush" Color="#FF000000" />
-
-        <!-- A card with a person opens their page; one without is only a card (not a stop for the keyboard). -->
-        <DataTemplate x:Key="PersonTemplate" x:DataType="detail:DetailPerson">
-            <Button Style="{StaticResource SiloCardButtonStyle}" HorizontalAlignment="Left" Click="OnPersonClick" DataContext="{x:Bind}"
-                    IsTabStop="{x:Bind CanOpen}" IsHitTestVisible="{x:Bind CanOpen}"
-                    AutomationProperties.Name="{x:Bind AccessibleName}" ToolTipService.ToolTip="{x:Bind Name}">
-                <controls:PersonCreditCard Person="{x:Bind}" />
-            </Button>
-        </DataTemplate>
-        <!--
-            The line and label before each group after the first ("WRITERS", "CAST"), as tall as the photos, as the
-            web's CastCarousel stops its line above the names. The web puts the label before its line, where it read as
-            part of the group before; here, by the owner's choice, the line comes first and the label stands right
-            before the cards it names: 24 from the previous card to the line (the row's 12 and its own 12), 10 to the
-            label, 12 to the next card. Arrows and the remote move from card to card over it, and it is hidden from
-            screen readers as the web's aria-hidden is: each card says its role.
-        -->
-        <DataTemplate x:Key="SeparatorTemplate" x:DataType="detail:DetailCreditSeparator">
-            <Grid Height="{StaticResource SiloCreditPhotoHeight}" VerticalAlignment="Top" Padding="12,0,0,0" ColumnSpacing="10"
-                  IsHitTestVisible="False">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto" />
-                    <ColumnDefinition Width="Auto" />
-                </Grid.ColumnDefinitions>
-                <Rectangle Width="1" Fill="{StaticResource SiloBorderBrush}" AutomationProperties.AccessibilityView="Raw" />
-                <controls:SidewaysPanel Grid.Column="1">
-                    <controls:SidewaysPanel.Child>
-                        <TextBlock Text="{x:Bind Text}" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" FontSize="10"
-                                   CharacterSpacing="200" Foreground="{StaticResource SiloMutedBrush}" Opacity="0.7"
-                                   AutomationProperties.AccessibilityView="Raw" />
-                    </controls:SidewaysPanel.Child>
-                </controls:SidewaysPanel>
-            </Grid>
-        </DataTemplate>
-        <controls:DetailCreditTemplateSelector x:Key="CreditTemplates" Person="{StaticResource PersonTemplate}"
-                                               Separator="{StaticResource SeparatorTemplate}" />
     </Page.Resources>
 
     <Grid Background="{StaticResource DetailPageBrush}">
@@ -121,97 +84,30 @@
 
         <ScrollViewer x:Name="PageScroller" Grid.RowSpan="2" Visibility="{x:Bind ViewModel.IsReady, Mode=OneWay}">
             <StackPanel>
-                <controls:DetailHero x:Name="Hero" ViewModel="{x:Bind ViewModel}" />
+                <controls:DetailHero x:Name="Hero" ViewModel="{x:Bind ViewModel.Hero, Mode=OneWay}" BackText="{x:Bind ViewModel.BackToSeriesText, Mode=OneWay}"
+                                     BackCommand="{x:Bind ViewModel.ShowSeriesCommand}" />
 
                 <StackPanel x:Name="Sections" Padding="48,56,48,96" Spacing="56">
-                    <!-- Every season at once, wrapping at the page's width: a series rarely has more than a few rows of them. -->
-                    <StackPanel Spacing="14" Visibility="{x:Bind ViewModel.HasSeasons, Mode=OneWay}">
-                        <Grid ColumnSpacing="16">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="Auto" />
-                            </Grid.ColumnDefinitions>
-                            <TextBlock Text="{x:Bind t:AppText.Get('web.detail.seasons.heading')}" Style="{StaticResource SiloRowTitleTextStyle}" AutomationProperties.HeadingLevel="Level2" />
-                            <TextBlock Grid.Column="1" VerticalAlignment="Center" Text="{x:Bind ViewModel.SeasonsTotalText, Mode=OneWay}"
-                                       Style="{StaticResource SiloCaptionTextStyle}" FontSize="13" />
-                        </Grid>
-                        <ItemsRepeater ItemsSource="{x:Bind ViewModel.Seasons, Mode=OneWay}">
-                            <ItemsRepeater.Layout>
-                                <UniformGridLayout MinItemWidth="185" MinColumnSpacing="20" MinRowSpacing="28" ItemsStretch="None"
-                                                   ItemsJustification="Start" />
-                            </ItemsRepeater.Layout>
-                            <ItemsRepeater.ItemTemplate>
-                                <DataTemplate x:DataType="cards:MediaCard">
-                                    <Button Width="185" VerticalAlignment="Top" Style="{StaticResource SiloCardButtonStyle}" Click="OnSeasonClick"
-                                            DataContext="{x:Bind}" AutomationProperties.Name="{x:Bind local:ItemDetailPage.SeasonName(Title, Caption, IsWatched)}">
-                                        <controls:MediaCardView Card="{x:Bind}" />
-                                    </Button>
-                                </DataTemplate>
-                            </ItemsRepeater.ItemTemplate>
-                        </ItemsRepeater>
-                    </StackPanel>
+                    <!-- A series' seasons and episodes; the hero shows the episode picked there. -->
+                    <controls:EpisodesSection x:Name="Episodes" ViewModel="{x:Bind ViewModel}" EpisodePicked="OnEpisodePicked" />
 
-                    <StackPanel Spacing="14" Visibility="{x:Bind ViewModel.ShowsEpisodesSection, Mode=OneWay}">
-                        <Grid ColumnSpacing="16">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="Auto" />
-                            </Grid.ColumnDefinitions>
-                            <TextBlock Text="{x:Bind t:AppText.Get('web.detail.episodes.heading')}" Style="{StaticResource SiloRowTitleTextStyle}" AutomationProperties.HeadingLevel="Level2" />
-                            <TextBlock Grid.Column="1" VerticalAlignment="Center" Text="{x:Bind ViewModel.EpisodesTotalText, Mode=OneWay}"
-                                       Style="{StaticResource SiloCaptionTextStyle}" FontSize="13" />
-                        </Grid>
-                        <Border Padding="20" CornerRadius="{StaticResource SiloCardCornerRadius}" Background="{StaticResource SiloSurfaceBrush}"
-                                BorderBrush="{StaticResource SiloBorderBrush}" BorderThickness="1"
-                                Visibility="{x:Bind ViewModel.ShowsNoEpisodes, Mode=OneWay}">
-                            <TextBlock Text="{x:Bind t:AppText.Get('web.detail.seasons.noEpisodes')}" Style="{StaticResource SiloBodyTextStyle}"
-                                       Foreground="{StaticResource SiloMutedBrush}" />
-                        </Border>
-                        <!-- The episodes with the places of those the library does not have among them (ItemDetailViewModel.Airings.cs). -->
-                        <ItemsRepeater ItemsSource="{x:Bind ViewModel.EpisodeGrid}">
-                            <ItemsRepeater.Layout>
-                                <UniformGridLayout MinItemWidth="280" MinColumnSpacing="20" MinRowSpacing="28" ItemsStretch="Fill"
-                                                   ItemsJustification="Start" />
-                            </ItemsRepeater.Layout>
-                            <ItemsRepeater.ItemTemplate>
-                                <controls:DetailEpisodeTemplateSelector>
-                                    <controls:DetailEpisodeTemplateSelector.Episode>
-                                        <DataTemplate x:DataType="detail:DetailEpisode">
-                                            <!-- Top-aligned: episodes without an overview are shorter than their row. -->
-                                            <Button VerticalAlignment="Top" Style="{StaticResource SiloCardButtonStyle}" Click="OnEpisodeClick" DataContext="{x:Bind}"
-                                                    AutomationProperties.Name="{x:Bind AccessibleName}">
-                                                <controls:DetailEpisodeCard Episode="{x:Bind}" />
-                                            </Button>
-                                        </DataTemplate>
-                                    </controls:DetailEpisodeTemplateSelector.Episode>
-                                    <controls:DetailEpisodeTemplateSelector.Placeholder>
-                                        <DataTemplate x:DataType="detail:DetailEpisodePlaceholder">
-                                            <!-- A plain Grid as the root, on purpose: see "ItemsRepeater templates" in AGENTS.md. -->
-                                            <Grid VerticalAlignment="Top">
-                                                <controls:DetailEpisodePlaceholderCard Placeholder="{x:Bind}" />
-                                            </Grid>
-                                        </DataTemplate>
-                                    </controls:DetailEpisodeTemplateSelector.Placeholder>
-                                </controls:DetailEpisodeTemplateSelector>
-                            </ItemsRepeater.ItemTemplate>
-                        </ItemsRepeater>
-                    </StackPanel>
-
-                    <!-- The season's episodes with the places of those the library does not have among them (ItemDetailViewModel.Airings.cs). -->
-                    <controls:MediaRow Title="{x:Bind t:AppText.Get('web.detail.episodes.moreEpisodes')}" ItemsSource="{x:Bind ViewModel.MoreEpisodesRow, Mode=OneWay}"
-                                       CardInvokedCommand="{x:Bind ViewModel.OpenCardCommand}"
-                                       Visibility="{x:Bind ViewModel.HasMoreEpisodes, Mode=OneWay}" />
+                    <!-- The shown episode's people, as the web's EpisodeContent.tsx; the series' sections follow. -->
+                    <controls:PeopleShelf Title="{x:Bind t:AppText.Get('web.detail.sections.cast')}" Credits="{x:Bind ViewModel.Episode.Credits, Mode=OneWay}"
+                                          OpenCommand="{x:Bind ViewModel.Episode.OpenPersonCommand, Mode=OneWay}"
+                                          Visibility="{x:Bind controls:DetailHero.Both(ViewModel.ShowsEpisode, ViewModel.Hero.HasPeople), Mode=OneWay}" />
+                    <controls:CrewList Jobs="{x:Bind ViewModel.Hero.CrewJobs, Mode=OneWay}" OpenCommand="{x:Bind ViewModel.Hero.OpenCrewNameCommand, Mode=OneWay}"
+                                       Visibility="{x:Bind ViewModel.Hero.HasCrewJobs, Mode=OneWay}" />
 
                     <!--
                         Local extras play in Granary, so they lead and YouTube's videos follow, as the web's MovieContent.tsx and
                         SeriesContent.tsx place them.
                     -->
-                    <controls:DetailExtrasSection Groups="{x:Bind ViewModel.ExtraGroups, Mode=OneWay}" PlayCommand="{x:Bind ViewModel.PlayExtraCommand}"
-                                                  Visibility="{x:Bind ViewModel.HasExtras, Mode=OneWay}" />
+                    <controls:DetailExtrasSection Groups="{x:Bind ViewModel.Main.ExtraGroups, Mode=OneWay}" PlayCommand="{x:Bind ViewModel.Main.PlayExtraCommand, Mode=OneWay}"
+                                                  Visibility="{x:Bind ViewModel.Main.HasExtras, Mode=OneWay}" />
 
-                    <controls:DetailShelf Title="{x:Bind t:AppText.Get('web.detail.trailers.heading')}" Visibility="{x:Bind ViewModel.HasTrailers, Mode=OneWay}">
+                    <controls:DetailShelf Title="{x:Bind t:AppText.Get('web.detail.trailers.heading')}" Visibility="{x:Bind ViewModel.Main.HasTrailers, Mode=OneWay}">
                         <controls:DetailShelf.ShelfContent>
-                            <ItemsRepeater ItemsSource="{x:Bind ViewModel.Trailers, Mode=OneWay}">
+                            <ItemsRepeater ItemsSource="{x:Bind ViewModel.Main.Trailers, Mode=OneWay}">
                                 <ItemsRepeater.Layout>
                                     <StackLayout Orientation="Horizontal" Spacing="16" />
                                 </ItemsRepeater.Layout>
@@ -227,35 +123,27 @@
                         </controls:DetailShelf.ShelfContent>
                     </controls:DetailShelf>
 
-                    <controls:DetailShelf Title="{x:Bind ViewModel.PeopleTitle, Mode=OneWay}" IsScrollerTabStop="True"
-                                          Visibility="{x:Bind ViewModel.HasPeople, Mode=OneWay}">
-                        <controls:DetailShelf.ShelfContent>
-                            <!-- The cards in their groups (the web's CastCarousel): the director or creators, the writers, the cast. -->
-                            <ItemsRepeater ItemsSource="{x:Bind ViewModel.Credits, Mode=OneWay}" ItemTemplate="{StaticResource CreditTemplates}">
-                                <ItemsRepeater.Layout>
-                                    <StackLayout Orientation="Horizontal" Spacing="12" />
-                                </ItemsRepeater.Layout>
-                            </ItemsRepeater>
-                        </controls:DetailShelf.ShelfContent>
-                    </controls:DetailShelf>
+                    <!-- The cards in their groups: the director or creators, the writers, the cast. -->
+                    <controls:PeopleShelf Title="{x:Bind ViewModel.Main.PeopleTitle, Mode=OneWay}" Credits="{x:Bind ViewModel.Main.Credits, Mode=OneWay}"
+                                          OpenCommand="{x:Bind ViewModel.Main.OpenPersonCommand, Mode=OneWay}" Visibility="{x:Bind ViewModel.Main.HasPeople, Mode=OneWay}" />
 
                     <!-- A movie's box set, where the web's MovieContent.tsx puts it: its films, this one marked; Explore all opens its page. -->
-                    <controls:MediaRow Title="{x:Bind ViewModel.BoxSetTitle, Mode=OneWay}" ItemsSource="{x:Bind ViewModel.BoxSetFilms, Mode=OneWay}"
-                                       CardInvokedCommand="{x:Bind ViewModel.OpenCardCommand}" ExploreAllCommand="{x:Bind ViewModel.OpenBoxSetCommand}"
-                                       Visibility="{x:Bind ViewModel.HasBoxSet, Mode=OneWay}" />
+                    <controls:MediaRow Title="{x:Bind ViewModel.Main.BoxSetTitle, Mode=OneWay}" ItemsSource="{x:Bind ViewModel.Main.BoxSetFilms, Mode=OneWay}"
+                                       CardInvokedCommand="{x:Bind ViewModel.Main.OpenCardCommand, Mode=OneWay}" ExploreAllCommand="{x:Bind ViewModel.Main.OpenBoxSetCommand, Mode=OneWay}"
+                                       Visibility="{x:Bind ViewModel.Main.HasBoxSet, Mode=OneWay}" />
 
                     <!--
                         The collections the movie or series is in, where the web's MovieContent.tsx and SeriesContent.tsx put
                         components/collections/ItemCollectionsRow.tsx: one collection's other titles under its name with Explore all,
                         or "Also in" with a card for each collection, which has no Explore all.
                     -->
-                    <controls:MediaRow Title="{x:Bind ViewModel.CollectionsRowTitle, Mode=OneWay}" ItemsSource="{x:Bind ViewModel.CollectionsRow, Mode=OneWay}"
-                                       CardInvokedCommand="{x:Bind ViewModel.OpenCollectionsRowCardCommand}" ExploreAllCommand="{x:Bind ViewModel.CollectionsExploreAll, Mode=OneWay}"
-                                       Visibility="{x:Bind ViewModel.HasCollectionsRow, Mode=OneWay}" />
+                    <controls:MediaRow Title="{x:Bind ViewModel.Main.CollectionsRowTitle, Mode=OneWay}" ItemsSource="{x:Bind ViewModel.Main.CollectionsRow, Mode=OneWay}"
+                                       CardInvokedCommand="{x:Bind ViewModel.Main.OpenCollectionsRowCardCommand, Mode=OneWay}" ExploreAllCommand="{x:Bind ViewModel.Main.CollectionsExploreAll, Mode=OneWay}"
+                                       Visibility="{x:Bind ViewModel.Main.HasCollectionsRow, Mode=OneWay}" />
 
-                    <controls:MediaRow Title="{x:Bind t:AppText.Get('web.recommendations.moreLikeThis')}" ItemsSource="{x:Bind ViewModel.Similar, Mode=OneWay}"
-                                       CardInvokedCommand="{x:Bind ViewModel.OpenCardCommand}"
-                                       Visibility="{x:Bind ViewModel.HasSimilar, Mode=OneWay}" />
+                    <controls:MediaRow Title="{x:Bind t:AppText.Get('web.recommendations.moreLikeThis')}" ItemsSource="{x:Bind ViewModel.Main.Similar, Mode=OneWay}"
+                                       CardInvokedCommand="{x:Bind ViewModel.Main.OpenCardCommand, Mode=OneWay}"
+                                       Visibility="{x:Bind ViewModel.Main.HasSimilar, Mode=OneWay}" />
                 </StackPanel>
             </StackPanel>
         </ScrollViewer>

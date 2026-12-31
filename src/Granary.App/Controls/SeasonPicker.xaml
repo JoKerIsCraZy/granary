@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    A series' seasons to choose from, as the web's SeasonPicker.tsx: a pill for each in one line, the chosen one in a light fill
+    with a hairline, and a chevron at each end once they do not all fit. The pills are made in code (SeasonPicker.xaml.cs), so
+    a season chosen changes them where they are and the keyboard focus stays on its pill.
+-->
+<UserControl
+    x:Class="Granary.App.Controls.SeasonPicker"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:Granary.App.Controls"
+    xmlns:t="using:Granary.Core.Texts"
+    SizeChanged="OnSizeChanged"
+    AutomationProperties.Name="{x:Bind t:AppText.Get('web.detail.seasons.heading')}">
+
+    <UserControl.Resources>
+        <Style x:Key="SeasonPillStyle" TargetType="Button" BasedOn="{StaticResource SiloGhostButtonStyle}">
+            <Setter Property="MinHeight" Value="36" />
+            <Setter Property="Padding" Value="12,0" />
+            <Setter Property="FontFamily" Value="{StaticResource SiloFontSemiBold}" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="controls:Pill.IsEnabled" Value="True" />
+            <!-- Inside the pill, as the web's: the strip cuts off what stands out of it. -->
+            <Setter Property="FocusVisualMargin" Value="1" />
+        </Style>
+        <SolidColorBrush x:Key="ChosenPillBrush" Color="#1AE8E8EC" />
+    </UserControl.Resources>
+
+    <Grid ColumnSpacing="4">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+
+        <!-- For the mouse: the keyboard moves from pill to pill, and the strip follows it. -->
+        <Button x:Name="PreviousButton" Style="{StaticResource SiloGhostIconButtonStyle}" Visibility="Collapsed" IsTabStop="False" Click="OnPreviousClick"
+                AutomationProperties.Name="{x:Bind t:AppText.Get('web.detail.carousel.scrollLeft')}">
+            <FontIcon Glyph="&#xE76B;" FontSize="12" />
+        </Button>
+        <ScrollView x:Name="Scroller" Grid.Column="1" ContentOrientation="Horizontal" HorizontalScrollMode="Enabled" HorizontalScrollBarVisibility="Hidden"
+                    VerticalScrollMode="Disabled" VerticalScrollBarVisibility="Hidden" IsTabStop="False" controls:WheelScrollsPage.IsEnabled="True"
+                    ViewChanged="OnViewChanged" ExtentChanged="OnExtentChanged">
+            <StackPanel x:Name="Strip" Orientation="Horizontal" Spacing="6" Padding="0,4" XYFocusKeyboardNavigation="Enabled" />
+        </ScrollView>
+        <Button x:Name="NextButton" Grid.Column="2" Style="{StaticResource SiloGhostIconButtonStyle}" Visibility="Collapsed" IsTabStop="False" Click="OnNextClick"
+                AutomationProperties.Name="{x:Bind t:AppText.Get('web.detail.carousel.scrollRight')}">
+            <FontIcon Glyph="&#xE76C;" FontSize="12" />
+        </Button>
+    </Grid>
+</UserControl>

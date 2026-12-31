@@ -16,26 +16,26 @@ internal static partial class InsightPresentation
 
     internal static InsightSection Recent(InsightJobHistory history, TimeZoneInfo zone)
     {
-        string completed = AppText.Get("granary.admin.subtitleJobs.completed") + "  " + Number(history.Completed);
-        string failed = AppText.Get("granary.admin.subtitleJobs.failed") + "  " + Number(history.Failed);
+        string completed = AppText.Get("web.admin.subtitleJobs.completed") + "  " + Number(history.Completed);
+        string failed = AppText.Get("web.admin.subtitleJobs.failed") + "  " + Number(history.Failed);
         string languages = string.Join(" · ", (history.Languages ?? []).Select(l => JobLanguage(l.Language) + "  " + Number(l.Completed)));
         return new(Join(completed, failed), [.. (history.Recent ?? []).Select(j => JobRow(j, zone, queue: false))],
-            languages.Length == 0 ? null : AppText.Get("granary.admin.subtitleJobs.languages") + "  " + languages,
-            Empty: AppText.Get("granary.admin.subtitleJobs.empty"));
+            languages.Length == 0 ? null : AppText.Get("web.admin.subtitleJobs.languages") + "  " + languages,
+            Empty: AppText.Get("web.admin.subtitleJobs.empty"));
     }
 
     internal static InsightSection Jobs(InsightJobs jobs, TimeZoneInfo zone) =>
-        new($"{AppText.Get("granary.admin.subtitleJobs.title")}   {Number(jobs.Total)}",
+        new($"{AppText.Get("web.admin.subtitleJobs.title")}   {Number(jobs.Total)}",
             [.. (jobs.Items ?? []).Select(j => JobRow(j, zone, queue: true))], Empty: AppText.Get("web.ui.select.noResults"));
 
     private static string JobLanguage(string? language) => string.IsNullOrWhiteSpace(language)
-        ? AppText.Get("granary.admin.subtitleJobs.auto") : Player.TrackText.LanguageName(language);
+        ? AppText.Get("web.admin.subtitleJobs.auto") : Player.TrackText.LanguageName(language);
 
     private static InsightRow JobRow(InsightJob job, TimeZoneInfo zone, bool queue)
     {
         bool active = queue && job.Status is "running" or "pending";
         string name = string.IsNullOrWhiteSpace(job.Title)
-            ? AppText.Get("granary.admin.subtitleJobs.file", ("id", job.MediaFileId ?? AdminText.None)) : job.Title;
+            ? AppText.Get("web.admin.subtitleJobs.file", ("id", job.MediaFileId ?? AdminText.None)) : job.Title;
         if (job.Season is { } season && job.Episode is { } episode)
         {
             name = Join(name, AppText.Get("web.admin.dashboard.widgets.nowPlaying.episodeFallback",
@@ -51,14 +51,14 @@ internal static partial class InsightPresentation
         };
         string? kind = job.Kind switch
         {
-            "translate" => AppText.Get("granary.admin.subtitleJobs.translate"),
-            "transcribe" => AppText.Get("granary.admin.subtitleJobs.transcribe"),
-            "transcribe_translate" => AppText.Get("granary.admin.subtitleJobs.both"),
+            "translate" => AppText.Get("web.admin.subtitleJobs.translate"),
+            "transcribe" => AppText.Get("web.admin.subtitleJobs.transcribe"),
+            "transcribe_translate" => AppText.Get("web.admin.subtitleJobs.both"),
             _ => job.Kind,
         };
         string requester = string.IsNullOrWhiteSpace(job.Requester)
-            ? AppText.Get("granary.admin.subtitleJobs.unknownRequester")
-            : AppText.Get("granary.admin.subtitleJobs.requester", ("name", job.Requester));
+            ? AppText.Get("web.admin.subtitleJobs.unknownRequester")
+            : AppText.Get("web.admin.subtitleJobs.requester", ("name", job.Requester));
         double? rate = active ? Math.Clamp(job.Progress ?? 0, 0, 1) : null;
         return new(name, [status, rate is { } p ? Percent(p) : ""], rate)
         {

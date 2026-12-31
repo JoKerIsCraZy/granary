@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    A series' seasons and the chosen one's episodes, as the web's EpisodeCarousel.tsx: one line with the seasons to choose from,
+    a long season's ranges and search, how far the profile is, the season's panel behind "…" and the row's arrows; under it the
+    episodes in a sideways row, and for a long season the ranges before and after with the way to the episode to play.
+-->
+<UserControl
+    x:Class="Granary.App.Controls.EpisodesSection"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:Granary.App.Controls"
+    xmlns:detail="using:Granary.Core.ViewModels.Detail"
+    xmlns:t="using:Granary.Core.Texts"
+    CharacterReceived="OnCharacterReceived"
+    AutomationProperties.Name="{x:Bind t:AppText.Get('web.detail.seasons.navigationRegion')}"
+    AutomationProperties.LandmarkType="Navigation">
+
+    <UserControl.Resources>
+        <!-- The web's round pill buttons beside the seasons: the range filled, the search outlined. -->
+        <Style x:Key="RangePillStyle" TargetType="Button" BasedOn="{StaticResource SiloGhostButtonStyle}">
+            <Setter Property="Background" Value="{StaticResource SiloSurfaceRaisedBrush}" />
+            <Setter Property="controls:Pill.IsEnabled" Value="True" />
+        </Style>
+        <Style x:Key="SearchPillStyle" TargetType="Button" BasedOn="{StaticResource SiloGhostButtonStyle}">
+            <Setter Property="BorderBrush" Value="#FF28282E" />
+            <Setter Property="controls:Pill.IsEnabled" Value="True" />
+        </Style>
+        <Style x:Key="ArrowStyle" TargetType="Button" BasedOn="{StaticResource SiloGhostIconButtonStyle}">
+            <Setter Property="Background" Value="{StaticResource SiloSurfaceRaisedBrush}" />
+        </Style>
+
+        <DataTemplate x:Key="EpisodeTemplate" x:DataType="detail:DetailEpisode">
+            <!-- Top-aligned: episodes without an overview are shorter than their row. -->
+            <Button VerticalAlignment="Top" Style="{StaticResource SiloCardButtonStyle}" Click="OnEpisodeClick"
+                    AutomationProperties.Name="{x:Bind AccessibleName}">
+                <controls:DetailEpisodeCard Episode="{x:Bind}" />
+            </Button>
+        </DataTemplate>
+        <DataTemplate x:Key="PlaceholderTemplate" x:DataType="detail:DetailEpisodePlaceholder">
+            <!-- A plain Grid as the root, on purpose: see "ItemsRepeater templates" in AGENTS.md. -->
+            <Grid VerticalAlignment="Top">
+                <controls:DetailEpisodePlaceholderCard Placeholder="{x:Bind}" FoldPressed="OnFoldPressed" />
+            </Grid>
+        </DataTemplate>
+        <DataTemplate x:Key="StackTemplate" x:DataType="detail:DetailMissingStack">
+            <Grid VerticalAlignment="Top">
+                <controls:MissingStackCard Stack="{x:Bind}" UnfoldPressed="OnUnfoldPressed" />
+            </Grid>
+        </DataTemplate>
+        <controls:DetailEpisodeTemplateSelector x:Key="SlideTemplates" Episode="{StaticResource EpisodeTemplate}"
+                                                Placeholder="{StaticResource PlaceholderTemplate}" Stack="{StaticResource StackTemplate}" />
+    </UserControl.Resources>
+
+    <StackPanel>
+        <VisualStateManager.VisualStateGroups>
+            <VisualStateGroup x:Name="SizeStates">
+                <VisualState x:Name="Wide">
+                    <VisualState.StateTriggers>
+                        <AdaptiveTrigger MinWindowWidth="1024" />
+                    </VisualState.StateTriggers>
+                </VisualState>
+                <VisualState x:Name="Narrow">
+                    <VisualState.StateTriggers>
+                        <AdaptiveTrigger MinWindowWidth="0" />
+                    </VisualState.StateTriggers>
+                    <VisualState.Setters>
+                        <Setter Target="SearchLabel.Visibility" Value="Collapsed" />
+                        <Setter Target="ProgressText.Visibility" Value="Collapsed" />
+                    </VisualState.Setters>
+                </VisualState>
+            </VisualStateGroup>
+        </VisualStateManager.VisualStateGroups>
+
+        <Grid ColumnSpacing="12" Margin="0,0,0,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="{x:Bind t:AppText.Get('web.detail.episodes.heading')}" Style="{StaticResource SiloRowTitleTextStyle}"
+                       FontFamily="{StaticResource SiloFontBold}" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,4,0"
+                       AutomationProperties.HeadingLevel="Level2" />
+
+            <!-- The seasons take what the range and the search leave them (their pills scroll), and those follow right after. -->
+            <Grid Grid.Column="1" ColumnSpacing="12" HorizontalAlignment="Left">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <controls:SeasonPicker x:Name="Seasons" Pills="{x:Bind ViewModel.SeasonPills, Mode=OneWay}" Picked="OnSeasonPicked"
+                                       Visibility="{x:Bind ViewModel.HasSeasonPills, Mode=OneWay}" />
+                <Button x:Name="RangeButton" Grid.Column="1" Style="{StaticResource RangePillStyle}" VerticalAlignment="Center" Click="OnRangeClick"
+                        Visibility="{x:Bind ViewModel.HasRanges, Mode=OneWay}" AutomationProperties.Name="{x:Bind ViewModel.RangeLabel, Mode=OneWay}">
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <TextBlock Text="{x:Bind ViewModel.RangeLabel, Mode=OneWay}" />
+                        <FontIcon Glyph="&#xE70D;" FontSize="10" />
+                    </StackPanel>
+                </Button>
+                <Button x:Name="SearchButton" Grid.Column="2" Style="{StaticResource SearchPillStyle}" VerticalAlignment="Center" Click="OnSearchClick"
+                        Visibility="{x:Bind ViewModel.HasRanges, Mode=OneWay}" AutomationProperties.AcceleratorKey="/"
+                        AutomationProperties.Name="{x:Bind t:AppText.Get('web.search.label')}">
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <FontIcon Glyph="&#xE721;" FontSize="13" />
+                        <TextBlock x:Name="SearchLabel" Text="{x:Bind t:AppText.Get('web.search.label')}" />
+                    </StackPanel>
+                </Button>
+            </Grid>
+
+            <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                <TextBlock x:Name="ProgressText" Text="{x:Bind ViewModel.SeasonProgress, Mode=OneWay}" Style="{StaticResource SiloCaptionTextStyle}"
+                           FontFamily="{StaticResource SiloFontRegular}" FontWeight="Normal" FontSize="14" VerticalAlignment="Center" Margin="0,0,4,0" />
+                <Button x:Name="MoreButton" Style="{StaticResource SiloGhostIconButtonStyle}" Command="{x:Bind ViewModel.ToggleSeasonPanelCommand, Mode=OneWay}"
+                        Visibility="{x:Bind controls:DetailHero.Shows(ViewModel.SeasonMoreLabel), Mode=OneWay}"
+                        AutomationProperties.Name="{x:Bind ViewModel.SeasonMoreLabel, Mode=OneWay}"
+                        ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.detail.actions.more')}">
+                    <FontIcon Glyph="&#xE712;" FontSize="16" />
+                </Button>
+                <!-- For the mouse, as every row's arrows: the keyboard moves from card to card. -->
+                <Button x:Name="PreviousButton" Style="{StaticResource ArrowStyle}" Visibility="Collapsed" IsTabStop="False" Click="OnPreviousClick"
+                        AutomationProperties.Name="{x:Bind t:AppText.Get('web.detail.carousel.scrollLeft')}">
+                    <FontIcon Glyph="&#xE76B;" FontSize="13" />
+                </Button>
+                <Button x:Name="NextButton" Style="{StaticResource ArrowStyle}" Visibility="Collapsed" IsTabStop="False" Click="OnNextClick"
+                        AutomationProperties.Name="{x:Bind t:AppText.Get('web.detail.carousel.scrollRight')}">
+                    <FontIcon Glyph="&#xE76C;" FontSize="13" />
+                </Button>
+            </StackPanel>
+        </Grid>
+
+        <!-- Made when the viewer opens it (EpisodesSection.ShowPanel). -->
+        <controls:SeasonDetailsPanel x:Name="SeasonPanel" x:Load="False" Margin="0,4,0,20" ViewModel="{x:Bind ViewModel.Season, Mode=OneWay}" />
+
+        <!-- What there is instead of episodes: a read that failed with its button, or a season without any. -->
+        <StackPanel x:Name="Notice" Orientation="Horizontal" Spacing="12" Visibility="Collapsed">
+            <TextBlock x:Name="NoticeText" VerticalAlignment="Center" FontSize="14" Foreground="{StaticResource SiloForegroundBrush}"
+                       AutomationProperties.LiveSetting="Polite" />
+            <Button x:Name="NoticeButton" Style="{StaticResource SearchPillStyle}" MinHeight="36" Padding="16,0" Click="OnNoticeClick"
+                    Content="{x:Bind t:AppText.Get('common.tryAgain')}" />
+        </StackPanel>
+        <StackPanel x:Name="Skeletons" Orientation="Horizontal" Spacing="16" Visibility="Collapsed" />
+
+        <Grid x:Name="Track">
+            <ScrollView x:Name="Scroller" ContentOrientation="Horizontal" HorizontalScrollMode="Enabled" HorizontalScrollBarVisibility="Hidden"
+                        VerticalScrollMode="Disabled" VerticalScrollBarVisibility="Hidden" ViewChanged="OnViewChanged" ExtentChanged="OnExtentChanged"
+                        controls:WheelScrollsPage.IsEnabled="True">
+                <ItemsRepeater x:Name="Items" ItemsSource="{x:Bind ViewModel.Slides, Mode=OneWay}" ItemTemplate="{StaticResource SlideTemplates}"
+                               ElementPrepared="OnElementPrepared" ElementIndexChanged="OnElementIndexChanged" GettingFocus="OnItemsGettingFocus"
+                               HorizontalCacheLength="1">
+                    <ItemsRepeater.Layout>
+                        <StackLayout Orientation="Horizontal" Spacing="16" />
+                    </ItemsRepeater.Layout>
+                </ItemsRepeater>
+            </ScrollView>
+        </Grid>
+
+        <!-- A long season's way on: the range before, the episode to play, the range after. -->
+        <Border BorderBrush="{StaticResource SiloBorderBrush}" BorderThickness="0,1,0,0" Padding="0,8,0,0" Margin="0,16,0,0"
+                Visibility="{x:Bind ViewModel.HasRanges, Mode=OneWay}">
+            <Grid>
+                <Button x:Name="PreviousRangeButton" Style="{StaticResource SiloGhostButtonStyle}" HorizontalAlignment="Left"
+                        Command="{x:Bind ViewModel.ShowPreviousRangeCommand, Mode=OneWay}"
+                        AutomationProperties.Name="{x:Bind controls:EpisodesSection.RangeName(ViewModel.PreviousRangeLabel, 'web.detail.carousel.scrollLeft'), Mode=OneWay}">
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <FontIcon Glyph="&#xE76B;" FontSize="11" />
+                        <TextBlock Text="{x:Bind ViewModel.PreviousRangeLabel, Mode=OneWay}" />
+                    </StackPanel>
+                </Button>
+                <Button Style="{StaticResource SiloGhostButtonStyle}" HorizontalAlignment="Center" Command="{x:Bind ViewModel.ShowTargetCommand, Mode=OneWay}"
+                        Visibility="{x:Bind ViewModel.HasTarget, Mode=OneWay}" AutomationProperties.Name="{x:Bind ViewModel.TargetCode, Mode=OneWay}">
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <FontIcon Glyph="&#xE7A7;" FontSize="13" />
+                        <TextBlock Text="{x:Bind ViewModel.TargetCode, Mode=OneWay}" />
+                    </StackPanel>
+                </Button>
+                <Button x:Name="NextRangeButton" Style="{StaticResource SiloGhostButtonStyle}" HorizontalAlignment="Right"
+                        Command="{x:Bind ViewModel.ShowNextRangeCommand, Mode=OneWay}"
+                        AutomationProperties.Name="{x:Bind controls:EpisodesSection.RangeName(ViewModel.NextRangeLabel, 'web.detail.carousel.scrollRight'), Mode=OneWay}">
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <TextBlock Text="{x:Bind ViewModel.NextRangeLabel, Mode=OneWay}" />
+                        <FontIcon Glyph="&#xE76C;" FontSize="11" />
+                    </StackPanel>
+                </Button>
+            </Grid>
+        </Border>
+    </StackPanel>
+</UserControl>

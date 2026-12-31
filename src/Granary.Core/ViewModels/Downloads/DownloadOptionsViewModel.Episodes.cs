@@ -114,7 +114,7 @@ public sealed partial class DownloadOptionsViewModel
         if (series.Season is { } season)
         {
             int left = season.Offer.Request.Episodes.Count;
-            rows.Add(new OneTimeRow(OneTimeChoice.Season, SeasonName(season.SeasonNumber, season.Title),
+            rows.Add(new OneTimeRow(OneTimeChoice.Season, SeasonName(season.SeasonNumber),
                 left > 0 ? AppText.Get("granary.downloadOptions.episodes", ("count", left)) : AppText.Get("granary.downloadOptions.onThisPc"), left > 0));
         }
         rows.Add(new OneTimeRow(OneTimeChoice.AllEpisodes, AppText.Get("granary.downloadOptions.allEpisodes"),
@@ -163,6 +163,6 @@ public sealed partial class DownloadOptionsViewModel
         }
     }
 
-    // A season by the name the server gives it, else "Season 3", or "Specials" for season 0.
-    private static string SeasonName(int number, string? title) => string.IsNullOrWhiteSpace(title) ? DetailText.SeasonLabel(number) : title.Trim();
+    // "Season 3", or "Specials" for season 0, as the title's page names it.
+    private static string SeasonName(int number) => DetailText.SeasonLabel(number);
 }

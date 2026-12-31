@@ -53,10 +53,10 @@ public sealed class ItemDetailTextTests
     [Theory]
     [InlineData(0, "Staffel 0", false, "Specials")]
     [InlineData(4, "Season 4", true, "Specials")]
-    [InlineData(3, "Staffel 3", false, "Staffel 3")]
+    [InlineData(3, "The Return", false, "Season 3")]
     [InlineData(2, "", false, "Season 2")]
-    public void SeasonDisplayTitle_PrefersTheSeasonsOwnName(int number, string title, bool isSpecials, string expected) =>
-        Assert.Equal(expected, DetailText.SeasonDisplayTitle(number, title, isSpecials));
+    public void SeasonDisplayTitle_IsTheSeasonsNumber_WhateverItsTitle(int number, string title, bool isSpecials, string expected) =>
+        Assert.Equal(expected, DetailText.SeasonDisplayTitle(new Season { SeasonNumber = number, Title = title, IsSpecials = isSpecials }));
 
     [Theory]
     [InlineData(CatalogItemTypes.Movie, null, null, null, false, "Play")]
@@ -67,7 +67,7 @@ public sealed class ItemDetailTextTests
     [InlineData(CatalogItemTypes.Series, null, null, 0, false, "Play Next")]
     [InlineData(CatalogItemTypes.Series, null, null, 0, true, "Start From Episode 1")]
     [InlineData(CatalogItemTypes.Series, null, null, null, false, "Start From Episode 1")]
-    [InlineData(CatalogItemTypes.Season, null, null, 2, false, "Resume")]
+    [InlineData(CatalogItemTypes.Season, null, null, 2, false, "Play First Episode")]
     [InlineData(CatalogItemTypes.Season, null, null, 0, true, "Play First Episode")]
     public void PlayAction_ResumesWhatIsInProgress(string type, double? position, bool? isInProgress, int? inProgressCount, bool played, string expected)
     {
@@ -90,9 +90,23 @@ public sealed class ItemDetailTextTests
         Assert.Equal(new DetailPlayAction("Play", "item-1"), DetailFacts.PlayAction(Item(CatalogItemTypes.Movie), null));
         // Nothing to play in a series: the web's "Browse Series", with no target.
         Assert.Equal(new DetailPlayAction("Browse Series", null), DetailFacts.PlayAction(Item(CatalogItemTypes.Series), null));
+        // A season's Play is its first episode's, whatever the viewer has watched: the series' Play goes on where they are.
         var season = Item(CatalogItemTypes.Season) with { PlayContentId = "episode-5" };
         Assert.Equal(new DetailPlayAction("Play First Episode", "episode-1"), DetailFacts.PlayAction(season, null, "episode-1"));
-        Assert.Equal(new DetailPlayAction("Play First Episode", "episode-5"), DetailFacts.PlayAction(season, null));
+        Assert.Equal(new DetailPlayAction("Play First Episode", null), DetailFacts.PlayAction(season, null));
+    }
+
+    [Theory]
+    [InlineData(1, 0, false, "Resume S02E05")]
+    [InlineData(0, 3, false, "Play Next S02E05")]
+    [InlineData(0, 0, false, "Play S02E05")]
+    [InlineData(0, 9, true, "Play S02E05")]
+    public void ASeriesPlay_NamesItsEpisode(int inProgress, int watched, bool played, string expected)
+    {
+        var series = Item(CatalogItemTypes.Series) with { PlayContentId = "episode-5" };
+        var watch = new WatchRollup { InProgressCount = inProgress, WatchedCount = watched, Played = played };
+
+        Assert.Equal(expected, DetailFacts.PlayAction(series, watch, targetCode: "S02E05").Label);
     }
 
     [Theory]
@@ -466,20 +480,19 @@ public sealed class ItemDetailTextTests
     }
 
     [Fact]
-    public void ASeasonWithoutANameOfItsOwn_IsNamedInTheLanguageOnScreen()
+    public void ASeason_IsNamedInTheLanguageOnScreen()
     {
         using var _ = AppText.Use(TextLanguage.Load("de"));
-        var unnamed = Item(CatalogItemTypes.Season) with { SeasonNumber = 2, Title = "Season 2" };
-        var named = Item(CatalogItemTypes.Season) with { SeasonNumber = 3, Title = "The Return" };
 
-        // The server's English "Season 2" is no name of its own: the page names the season in the viewer's words, and
-        // shows no second line for it.
-        Assert.Equal("Staffel 2", DetailText.SeasonDisplayTitle(2, "Season 2"));
-        Assert.Null(DetailFacts.Subtitle(unnamed));
-        Assert.Equal("Staffel 2", DetailFacts.Breadcrumbs(unnamed)[1].Label);
-        Assert.Equal("The Return", DetailFacts.Subtitle(named));
-        Assert.Equal("The Return", DetailText.SeasonDisplayTitle(3, "The Return"));
+        Assert.Equal("Staffel 2", DetailText.SeasonDisplayTitle(new Season { SeasonNumber = 2, Title = "Season 2" }));
     }
+
+    [Theory]
+    [InlineData("Episode 5", "S01E05")]
+    [InlineData("Episode 6", "S01E05 · Episode 6")]
+    [InlineData(" The Heist ", "S01E05 · The Heist")]
+    public void AnEpisodesDefaultTitle_IsNotSaidAgain(string title, string expected) =>
+        Assert.Equal(expected, DetailText.EpisodeTitle(1, 5, title));
 
     [Fact]
     public void AResumingPlay_IsKnownByItsKind_NotByItsWords()
