@@ -3945,6 +3945,422 @@
       "value": "プラットフォーム"
     }
   ],
+  "web.admin.devices.groupBy.user": [
+    {
+      "type": 0,
+      "value": "ユーザー"
+    }
+  ],
+  "web.admin.devices.jsonEditor.help": [
+    {
+      "type": 0,
+      "value": "未加工の値を編集します。無効なJSONもそのまま保存され、クライアントが既定値に戻る原因になることがあります。"
+    }
+  ],
+  "web.admin.devices.jsonEditor.save": [
+    {
+      "type": 0,
+      "value": "オーバーライドを保存"
+    }
+  ],
+  "web.admin.devices.jsonEditor.titleFallback": [
+    {
+      "type": 0,
+      "value": "JSON"
+    }
+  ],
+  "web.admin.devices.list.clearAll": [
+    {
+      "type": 0,
+      "value": "すべてクリア"
+    }
+  ],
+  "web.admin.devices.list.count": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "台のデバイス"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.devices.list.countOfTotal": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 8,
+              "value": "muted",
+              "children": [
+                {
+                  "type": 0,
+                  "value": "/"
+                },
+                {
+                  "type": 1,
+                  "value": "total"
+                }
+              ]
+            },
+            {
+              "type": 0,
+              "value": "台のデバイス"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.devices.readout.acrossProfiles": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件のプロフィール"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.devices.readout.aligned": [
+    {
+      "type": 1,
+      "value": "platform"
+    },
+    {
+      "type": 0,
+      "value": "全体と一致"
+    }
+  ],
+  "web.admin.devices.readout.lastUpdate": [
+    {
+      "type": 0,
+      "value": "最終更新"
+    }
+  ],
+  "web.admin.devices.readout.moreProfiles": [
+    {
+      "type": 0,
+      "value": "他"
+    },
+    {
+      "type": 1,
+      "value": "count"
+    },
+    {
+      "type": 0,
+      "value": "件"
+    }
+  ],
+  "web.admin.devices.readout.overrides": [
+    {
+      "type": 0,
+      "value": "オーバーライド"
+    }
+  ],
+  "web.admin.devices.readout.profilesTouched": [
+    {
+      "type": 0,
+      "value": "使用したプロフィール"
+    }
+  ],
+  "web.admin.devices.readout.status": [
+    {
+      "type": 0,
+      "value": "ステータス"
+    }
+  ],
+  "web.admin.devices.readout.statusAnomaly": [
+    {
+      "type": 0,
+      "value": "異常"
+    }
+  ],
+  "web.admin.devices.readout.statusNormal": [
+    {
+      "type": 0,
+      "value": "正常"
+    }
+  ],
+  "web.admin.devices.resetProfile.confirm": [
+    {
+      "type": 0,
+      "value": "すべてリセット"
+    }
+  ],
+  "web.admin.devices.resetProfile.description": [
+    {
+      "type": 0,
+      "value": "このデバイスでのこのプロフィールのオーバーライドがすべてクリアされます。"
+    }
+  ],
+  "web.admin.devices.resetProfile.title": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "のオーバーライドをリセットしますか？"
+    }
+  ],
+  "web.admin.devices.resetProfile.titleFallback": [
+    {
+      "type": 0,
+      "value": "プロフィールをリセット"
+    }
+  ],
+  "web.admin.devices.resetSetting.confirm": [
+    {
+      "type": 0,
+      "value": "オーバーライドをリセット"
+    }
+  ],
+  "web.admin.devices.resetSetting.description": [
+    {
+      "type": 0,
+      "value": "オーバーライドが削除され、デバイスはプロフィールの既定値に戻ります。"
+    }
+  ],
+  "web.admin.devices.resetSetting.title": [
+    {
+      "type": 0,
+      "value": "このオーバーライドをリセットしますか？"
+    }
+  ],
+  "web.admin.devices.row.anomalyAriaLabel": [
+    {
+      "type": 0,
+      "value": "異常"
+    }
+  ],
+  "web.admin.devices.row.anomalyTitle": [
+    {
+      "type": 0,
+      "value": "異常：オーバーライドの傾向が同じプラットフォームのデバイスと異なるか、デバイスが休止しています"
+    }
+  ],
+  "web.admin.devices.scope.allDevices": [
+    {
+      "type": 0,
+      "value": "すべてのデバイス"
+    }
+  ],
+  "web.admin.devices.scope.withOverrides": [
+    {
+      "type": 0,
+      "value": "オーバーライドのあるデバイス"
+    }
+  ],
+  "web.admin.devices.search.clear": [
+    {
+      "type": 0,
+      "value": "検索をクリア"
+    }
+  ],
+  "web.admin.devices.search.placeholder": [
+    {
+      "type": 0,
+      "value": "デバイス・ユーザー・IDを検索…"
+    }
+  ],
+  "web.admin.devices.separator": [
+    {
+      "type": 0,
+      "value": "·"
+    }
+  ],
+  "web.admin.devices.settingsScope.allSettings": [
+    {
+      "type": 0,
+      "value": "すべての設定"
+    }
+  ],
+  "web.admin.devices.settingsScope.noOverrides": [
+    {
+      "type": 0,
+      "value": "このデバイスにはまだオーバーライドがないため、すべてのデバイス設定を表示しています"
+    }
+  ],
+  "web.admin.devices.settingsScope.noProfile": [
+    {
+      "type": 0,
+      "value": "このデバイスにはまだ登録済みのプロフィールがありません"
+    }
+  ],
+  "web.admin.devices.settingsScope.overrides": [
+    {
+      "type": 0,
+      "value": "オーバーライド"
+    }
+  ],
+  "web.admin.devices.stats.anomalies": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "異常"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.devices.stats.density": [
+    {
+      "type": 0,
+      "value": "密度"
+    }
+  ],
+  "web.admin.devices.stats.devices": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "デバイス"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.devices.stats.overrides": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "オーバーライド"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.devices.stats.profiles": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "プロフィール"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.devices.stats.users": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "ユーザー"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.devices.subtitle": [
+    {
+      "type": 0,
+      "value": "全デバイスのプロフィールごとの再生オーバーライドを確認、調整、リセットします。ユーザー、プラットフォーム、オーバーライドの傾向で絞り込めます。"
+    },
+    {
+      "type": 8,
+      "value": "kbd",
+      "children": [
+        {
+          "type": 1,
+          "value": "shortcut"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": "を押すと別の管理ページに移動できます。"
+    }
+  ],
+  "web.admin.devices.subtitleBrightnessTitle": [
+    {
+      "type": 0,
+      "value": "字幕の明るさ"
+    }
+  ],
+  "web.admin.devices.title": [
+    {
+      "type": 0,
+      "value": "デバイス"
+    }
+  ],
+  "web.admin.devices.unnamedDevice": [
+    {
+      "type": 0,
+      "value": "名前のないデバイス"
+    }
+  ],
   "web.admin.diagnostics.banner.disabled": [
     {
       "type": 0,
@@ -4593,6 +5009,1793 @@
       "value": "id"
     }
   ],
+  "web.admin.downloads.controls.countOverflow": [
+    {
+      "type": 0,
+      "value": "99+"
+    }
+  ],
+  "web.admin.downloads.controls.loadMore": [
+    {
+      "type": 0,
+      "value": "さらに読み込む"
+    }
+  ],
+  "web.admin.downloads.controls.loadingMore": [
+    {
+      "type": 0,
+      "value": "読み込み中…"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.column.copies": [
+    {
+      "type": 0,
+      "value": "コピー"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.column.device": [
+    {
+      "type": 0,
+      "value": "デバイス"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.column.lastSeen": [
+    {
+      "type": 0,
+      "value": "最終接続"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.column.onDevice": [
+    {
+      "type": 0,
+      "value": "デバイス上の容量"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.column.person": [
+    {
+      "type": 0,
+      "value": "ユーザー"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.copiesSummary": [
+    {
+      "type": 1,
+      "value": "copies"
+    },
+    {
+      "type": 0,
+      "value": "件 "
+    },
+    {
+      "type": 8,
+      "value": "muted",
+      "children": [
+        {
+          "type": 0,
+          "value": "· "
+        },
+        {
+          "type": 1,
+          "value": "summary"
+        }
+      ]
+    }
+  ],
+  "web.admin.downloads.deviceCopies.empty": [
+    {
+      "type": 0,
+      "value": "ダウンロードを保持しているデバイスはありません。"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.emptyStale": [
+    {
+      "type": 0,
+      "value": "ダウンロードを保持している長期未接続のデバイスはありません。"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.episodeTitle": [
+    {
+      "type": 1,
+      "value": "series"
+    },
+    {
+      "type": 0,
+      "value": " · S"
+    },
+    {
+      "type": 1,
+      "value": "season"
+    },
+    {
+      "type": 0,
+      "value": " E"
+    },
+    {
+      "type": 1,
+      "value": "episode"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.failed": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件失敗"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.finished": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件完了"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.hideEntries": [
+    {
+      "type": 1,
+      "value": "device"
+    },
+    {
+      "type": 0,
+      "value": "のダウンロードを非表示"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.loadError": [
+    {
+      "type": 0,
+      "value": "デバイスを読み込めませんでした。"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.loadingMore": [
+    {
+      "type": 0,
+      "value": "読み込み中…"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.monitors": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "シリーズを監視中"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.neverSeen": [
+    {
+      "type": 0,
+      "value": "なし"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.noneActive": [
+    {
+      "type": 0,
+      "value": "アクティブなし"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.preparedOn": [
+    {
+      "type": 1,
+      "value": "location"
+    },
+    {
+      "type": 0,
+      "value": "で準備"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.qualityBitrate": [
+    {
+      "type": 1,
+      "value": "mbps"
+    },
+    {
+      "type": 0,
+      "value": " Mbps"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.qualityOriginal": [
+    {
+      "type": 0,
+      "value": "オリジナル"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revoke": [
+    {
+      "type": 0,
+      "value": "取り消し"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeAll": [
+    {
+      "type": 0,
+      "value": "すべて取り消し…"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeAllLabel": [
+    {
+      "type": 1,
+      "value": "device"
+    },
+    {
+      "type": 0,
+      "value": "のすべてのダウンロードを取り消し"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeDialog.alreadyRevoked": [
+    {
+      "type": 0,
+      "value": "これらのダウンロードはすでに取り消されています"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeDialog.cacheHours": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "これらのダウンロードだけが待っていたサーバー上の準備済みファイルはキャッシュになり、"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "時間後に期限切れになります。ほかで必要とされない準備はキャンセルされます。"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeDialog.cacheUnknown": [
+    {
+      "type": 0,
+      "value": "これらのダウンロードだけが待っていたサーバー上の準備済みファイルはキャッシュになり、キャッシュ期間の経過後に期限切れになります。ほかで必要とされない準備はキャンセルされます。"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeDialog.confirm": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件のダウンロードを取り消し"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeDialog.description": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "device"
+            },
+            {
+              "type": 0,
+              "value": "のSiloアプリが、次回の接続時に削除します。"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeDialog.descriptionProfile": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "profile"
+            },
+            {
+              "type": 0,
+              "value": "の"
+            },
+            {
+              "type": 1,
+              "value": "device"
+            },
+            {
+              "type": 0,
+              "value": "のSiloアプリが、次回の接続時に削除します。"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeDialog.deviceFallback": [
+    {
+      "type": 0,
+      "value": "デバイス"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeDialog.failed": [
+    {
+      "type": 0,
+      "value": "ダウンロードを取り消せませんでした。"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeDialog.frees": [
+    {
+      "type": 0,
+      "value": "デバイス上の"
+    },
+    {
+      "type": 1,
+      "value": "size"
+    },
+    {
+      "type": 0,
+      "value": "が解放されます。"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeDialog.oldApps": [
+    {
+      "type": 0,
+      "value": "取り消し機能に対応する前にリリースされたアプリでは、ダウンロード済みのファイルが残ります。"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeDialog.pauseHint": [
+    {
+      "type": 0,
+      "value": "一時停止しない場合、新しいエピソードが再度ダウンロードされます。"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeDialog.pauseMonitors": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "このデバイスのシリーズ監視（"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件）も一時停止する"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeDialog.reason": [
+    {
+      "type": 0,
+      "value": "理由"
+    },
+    {
+      "type": 8,
+      "value": "hint",
+      "children": [
+        {
+          "type": 0,
+          "value": "（任意、履歴に保存）"
+        }
+      ]
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeDialog.reasonPlaceholder": [
+    {
+      "type": 0,
+      "value": "例：デバイスの紛失"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeDialog.revoked": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "device"
+            },
+            {
+              "type": 0,
+              "value": "の"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件のダウンロードを取り消しました"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeDialog.revoking": [
+    {
+      "type": 0,
+      "value": "取り消し中…"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeDialog.staleSeen": [
+    {
+      "type": 0,
+      "value": "最終接続が"
+    },
+    {
+      "type": 1,
+      "value": "when"
+    },
+    {
+      "type": 0,
+      "value": "のため、時間がかかる場合があります。"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeDialog.staleUnknown": [
+    {
+      "type": 0,
+      "value": "最終接続がかなり前のため、時間がかかる場合があります。"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeDialog.thisDevice": [
+    {
+      "type": 0,
+      "value": "このデバイス"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeDialog.titleCount": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "device"
+            },
+            {
+              "type": 0,
+              "value": "の"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件のダウンロードを取り消しますか？"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeDialog.titleEntry": [
+    {
+      "type": 1,
+      "value": "device"
+    },
+    {
+      "type": 0,
+      "value": "の「"
+    },
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": "」を取り消しますか？"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeDialog.toastDevice": [
+    {
+      "type": 0,
+      "value": "デバイス"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeDialog.withStale": [
+    {
+      "type": 1,
+      "value": "description"
+    },
+    {
+      "type": 1,
+      "value": "stale"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeEntry": [
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": "を取り消し"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokeSelected": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件を取り消し…"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.revokedPending": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件取り消し済み、デバイスの応答待ち"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.search": [
+    {
+      "type": 0,
+      "value": "ユーザーまたはデバイスを検索"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.selectEntry": [
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": "を選択"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.selected": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件選択中"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.sent": [
+    {
+      "type": 0,
+      "value": "送信済み"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.showEntries": [
+    {
+      "type": 1,
+      "value": "device"
+    },
+    {
+      "type": 0,
+      "value": "のダウンロードを表示"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.showMore": [
+    {
+      "type": 0,
+      "value": "さらに表示"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.sort": [
+    {
+      "type": 0,
+      "value": "並べ替え"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.sortLastSeen": [
+    {
+      "type": 0,
+      "value": "未接続期間が長い順"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.sortSize": [
+    {
+      "type": 0,
+      "value": "デバイス上の容量が多い順"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.staleFilter": [
+    {
+      "type": 6,
+      "value": "days",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "days_text"
+            },
+            {
+              "type": 0,
+              "value": "日以上未接続"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.status.cancelled": [
+    {
+      "type": 0,
+      "value": "キャンセル済み"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.status.downloading": [
+    {
+      "type": 0,
+      "value": "ダウンロード中"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.status.failed": [
+    {
+      "type": 0,
+      "value": "失敗"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.status.finished": [
+    {
+      "type": 0,
+      "value": "完了"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.status.revoked": [
+    {
+      "type": 0,
+      "value": "取り消し済み"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.status.waiting": [
+    {
+      "type": 0,
+      "value": "待機中"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.unknownPlatform": [
+    {
+      "type": 0,
+      "value": "不明なプラットフォーム"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.unknownSeries": [
+    {
+      "type": 0,
+      "value": "不明なシリーズ"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.unknownTitle": [
+    {
+      "type": 0,
+      "value": "不明なタイトル"
+    }
+  ],
+  "web.admin.downloads.deviceCopies.waiting": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件待機中"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.history.allKept": [
+    {
+      "type": 0,
+      "value": "保存済みのすべての履歴"
+    }
+  ],
+  "web.admin.downloads.history.allLocations": [
+    {
+      "type": 0,
+      "value": "すべての場所"
+    }
+  ],
+  "web.admin.downloads.history.automatic": [
+    {
+      "type": 0,
+      "value": "自動"
+    }
+  ],
+  "web.admin.downloads.history.cacheDetail": [
+    {
+      "type": 0,
+      "value": "最後の使用後"
+    }
+  ],
+  "web.admin.downloads.history.cacheFor": [
+    {
+      "type": 0,
+      "value": "キャッシュファイルの保持期間"
+    }
+  ],
+  "web.admin.downloads.history.cacheHours": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "時間"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.history.column.by": [
+    {
+      "type": 0,
+      "value": "実行者"
+    }
+  ],
+  "web.admin.downloads.history.column.item": [
+    {
+      "type": 0,
+      "value": "アイテム"
+    }
+  ],
+  "web.admin.downloads.history.column.location": [
+    {
+      "type": 0,
+      "value": "場所"
+    }
+  ],
+  "web.admin.downloads.history.column.size": [
+    {
+      "type": 0,
+      "value": "サイズ"
+    }
+  ],
+  "web.admin.downloads.history.column.whatHappened": [
+    {
+      "type": 0,
+      "value": "内容"
+    }
+  ],
+  "web.admin.downloads.history.column.when": [
+    {
+      "type": 0,
+      "value": "日時"
+    }
+  ],
+  "web.admin.downloads.history.deviceConfirmed": [
+    {
+      "type": 0,
+      "value": "デバイスが確認"
+    }
+  ],
+  "web.admin.downloads.history.devices": [
+    {
+      "type": 0,
+      "value": "デバイス"
+    }
+  ],
+  "web.admin.downloads.history.diskCeiling": [
+    {
+      "type": 0,
+      "value": "ディスク使用率の上限"
+    }
+  ],
+  "web.admin.downloads.history.diskCeilingDetail": [
+    {
+      "type": 0,
+      "value": "超えるとキャッシュファイルを早期削除"
+    }
+  ],
+  "web.admin.downloads.history.diskCeilingValue": [
+    {
+      "type": 1,
+      "value": "percent"
+    },
+    {
+      "type": 0,
+      "value": "%"
+    }
+  ],
+  "web.admin.downloads.history.empty": [
+    {
+      "type": 0,
+      "value": "この期間にクリーンアップや取り消しはありませんでした。"
+    }
+  ],
+  "web.admin.downloads.history.everyReason": [
+    {
+      "type": 0,
+      "value": "すべての理由"
+    }
+  ],
+  "web.admin.downloads.history.freed": [
+    {
+      "type": 0,
+      "value": "解放容量（30日間）"
+    }
+  ],
+  "web.admin.downloads.history.freedDetail": [
+    {
+      "type": 0,
+      "value": "サーバーとノード"
+    }
+  ],
+  "web.admin.downloads.history.kept": [
+    {
+      "type": 0,
+      "value": "履歴の保持期間"
+    }
+  ],
+  "web.admin.downloads.history.keptDetail": [
+    {
+      "type": 0,
+      "value": "クリーンアップ1回または操作1件につき1行"
+    }
+  ],
+  "web.admin.downloads.history.keptValue": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": "日"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.history.lastDays": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "過去"
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": "日"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.history.loadFailed": [
+    {
+      "type": 0,
+      "value": "履歴を読み込めませんでした。"
+    }
+  ],
+  "web.admin.downloads.history.locationLabel": [
+    {
+      "type": 0,
+      "value": "場所"
+    }
+  ],
+  "web.admin.downloads.history.reasonLabel": [
+    {
+      "type": 0,
+      "value": "理由"
+    }
+  ],
+  "web.admin.downloads.history.waitingForDevice": [
+    {
+      "type": 0,
+      "value": "デバイスの確認待ち"
+    }
+  ],
+  "web.admin.downloads.history.whenLabel": [
+    {
+      "type": 0,
+      "value": "期間"
+    }
+  ],
+  "web.admin.downloads.location.budget": [
+    {
+      "type": 0,
+      "value": "ストレージ上限"
+    }
+  ],
+  "web.admin.downloads.location.budgetCustom": [
+    {
+      "type": 0,
+      "value": "カスタム"
+    }
+  ],
+  "web.admin.downloads.location.budgetDefault": [
+    {
+      "type": 0,
+      "value": "デフォルト"
+    }
+  ],
+  "web.admin.downloads.location.budgetHelp": [
+    {
+      "type": 0,
+      "value": "現在"
+    },
+    {
+      "type": 1,
+      "value": "size"
+    },
+    {
+      "type": 0,
+      "value": "を保存中です。上限を超えると、Siloはキャッシュされたファイルを最後に使用された日時が古い順に早めに削除します。デバイスが待機中のファイルは残ります。"
+    }
+  ],
+  "web.admin.downloads.location.budgetInput": [
+    {
+      "type": 0,
+      "value": "上限（GB）"
+    }
+  ],
+  "web.admin.downloads.location.budgetNone": [
+    {
+      "type": 0,
+      "value": "なし"
+    }
+  ],
+  "web.admin.downloads.location.budgetNoneHint": [
+    {
+      "type": 0,
+      "value": "ディスク上限のみ"
+    }
+  ],
+  "web.admin.downloads.location.ceilingNote": [
+    {
+      "type": 0,
+      "value": "ディスク上限："
+    },
+    {
+      "type": 1,
+      "value": "percent"
+    },
+    {
+      "type": 0,
+      "value": "%（すべての場所に対して"
+    },
+    {
+      "type": 8,
+      "value": "link",
+      "children": [
+        {
+          "type": 0,
+          "value": "設定 → ダウンロード"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": "で設定）。"
+    }
+  ],
+  "web.admin.downloads.location.close": [
+    {
+      "type": 0,
+      "value": "閉じる"
+    }
+  ],
+  "web.admin.downloads.location.defaultBudget": [
+    {
+      "type": 0,
+      "value": "個別の上限がない場所のストレージ上限"
+    }
+  ],
+  "web.admin.downloads.location.dirChangeNoDir": [
+    {
+      "type": 0,
+      "value": "ディレクトリを変更してもファイルは移動されません。ここにある"
+    },
+    {
+      "type": 1,
+      "value": "stored"
+    },
+    {
+      "type": 0,
+      "value": "のうち、"
+    },
+    {
+      "type": 8,
+      "value": "b",
+      "children": [
+        {
+          "type": 0,
+          "value": "使用中の"
+        },
+        {
+          "type": 1,
+          "value": "in_use"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": "は新しいディレクトリで再度準備され、"
+    },
+    {
+      "type": 8,
+      "value": "b",
+      "children": [
+        {
+          "type": 0,
+          "value": "キャッシュの"
+        },
+        {
+          "type": 1,
+          "value": "cached"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": "は破棄されます。古いファイルは削除するまで古いディレクトリに残ります。"
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "は再起動時に変更を反映します。"
+    }
+  ],
+  "web.admin.downloads.location.dirChangeWithDir": [
+    {
+      "type": 0,
+      "value": "ディレクトリを変更してもファイルは移動されません。ここにある"
+    },
+    {
+      "type": 1,
+      "value": "stored"
+    },
+    {
+      "type": 0,
+      "value": "のうち、"
+    },
+    {
+      "type": 8,
+      "value": "b",
+      "children": [
+        {
+          "type": 0,
+          "value": "使用中の"
+        },
+        {
+          "type": 1,
+          "value": "in_use"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": "は新しいディレクトリで再度準備され、"
+    },
+    {
+      "type": 8,
+      "value": "b",
+      "children": [
+        {
+          "type": 0,
+          "value": "キャッシュの"
+        },
+        {
+          "type": 1,
+          "value": "cached"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": "は破棄されます。古いファイルは削除するまで"
+    },
+    {
+      "type": 8,
+      "value": "code",
+      "children": [
+        {
+          "type": 1,
+          "value": "dir"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": "に残ります。"
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "は再起動時に変更を反映します。"
+    }
+  ],
+  "web.admin.downloads.location.dirError": [
+    {
+      "type": 0,
+      "value": "絶対パスを使用してください。"
+    }
+  ],
+  "web.admin.downloads.location.dirHelpCluster": [
+    {
+      "type": 0,
+      "value": "空欄にすると、設定 → ダウンロードのディレクトリ"
+    },
+    {
+      "type": 8,
+      "value": "code",
+      "children": [
+        {
+          "type": 1,
+          "value": "dir"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": "を使用します。このディレクトリはこのノード上に存在する必要があります。別のディスクを使うと、ダウンロードがライブのトランスコードと競合しなくなります。"
+    }
+  ],
+  "web.admin.downloads.location.dirHelpDefault": [
+    {
+      "type": 0,
+      "value": "空欄にすると、このノードのトランスコードディレクトリ内の"
+    },
+    {
+      "type": 8,
+      "value": "code",
+      "children": [
+        {
+          "type": 0,
+          "value": "download-artifacts"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": "を使用します。別のディスクを使うと、ダウンロードがライブのトランスコードと競合しなくなります。"
+    }
+  ],
+  "web.admin.downloads.location.dirPlaceholder": [
+    {
+      "type": 0,
+      "value": "トランスコードディレクトリ内のdownload-artifacts"
+    }
+  ],
+  "web.admin.downloads.location.directory": [
+    {
+      "type": 0,
+      "value": "準備済みファイルのディレクトリ"
+    }
+  ],
+  "web.admin.downloads.location.diskCeiling": [
+    {
+      "type": 0,
+      "value": "ディスク上限"
+    }
+  ],
+  "web.admin.downloads.location.gb": [
+    {
+      "type": 0,
+      "value": "GB"
+    }
+  ],
+  "web.admin.downloads.location.gbError": [
+    {
+      "type": 0,
+      "value": "上限をGBで入力してください。"
+    }
+  ],
+  "web.admin.downloads.location.keepCached": [
+    {
+      "type": 0,
+      "value": "キャッシュファイルの保持期間"
+    }
+  ],
+  "web.admin.downloads.location.keepCachedValue": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "最後の使用から"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "時間"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.location.loadingNode": [
+    {
+      "type": 0,
+      "value": "ノードを読み込み中…"
+    }
+  ],
+  "web.admin.downloads.location.noBudget": [
+    {
+      "type": 0,
+      "value": "上限なし"
+    }
+  ],
+  "web.admin.downloads.location.nodeDescription": [
+    {
+      "type": 0,
+      "value": "このノードが準備済みのダウンロードファイルを保存する場所と、保存できる容量です。"
+    }
+  ],
+  "web.admin.downloads.location.nodeError": [
+    {
+      "type": 0,
+      "value": "このノードを読み込めませんでした。再読み込みしてもう一度お試しください。"
+    }
+  ],
+  "web.admin.downloads.location.nodeTitle": [
+    {
+      "type": 0,
+      "value": "場所を編集・"
+    },
+    {
+      "type": 1,
+      "value": "name"
+    }
+  ],
+  "web.admin.downloads.location.openSettings": [
+    {
+      "type": 0,
+      "value": "ダウンロードの設定を開く"
+    }
+  ],
+  "web.admin.downloads.location.percent": [
+    {
+      "type": 1,
+      "value": "percent"
+    },
+    {
+      "type": 0,
+      "value": "%"
+    }
+  ],
+  "web.admin.downloads.location.saving": [
+    {
+      "type": 0,
+      "value": "保存中…"
+    }
+  ],
+  "web.admin.downloads.location.serverDescription": [
+    {
+      "type": 0,
+      "value": "サーバーの準備済みファイルのディレクトリとデフォルトの上限は、サーバーの設定です。"
+    }
+  ],
+  "web.admin.downloads.location.serverTitle": [
+    {
+      "type": 0,
+      "value": "場所を編集・サーバー"
+    }
+  ],
+  "web.admin.downloads.location.sharesScratch": [
+    {
+      "type": 0,
+      "value": "現在のディレクトリは、トランスコードの作業領域と同じディスク上にあります。"
+    }
+  ],
+  "web.admin.downloads.page.subtitle": [
+    {
+      "type": 0,
+      "value": "ダウンロードの準備、サーバーとノード上の準備済みファイル、各ユーザーのデバイス上のコピー。"
+    }
+  ],
+  "web.admin.downloads.page.title": [
+    {
+      "type": 0,
+      "value": "ダウンロード"
+    }
+  ],
+  "web.admin.downloads.preparation.actionFailed.cancel": [
+    {
+      "type": 0,
+      "value": "キャンセルできませんでした。もう一度試す前にリストを確認してください。"
+    }
+  ],
+  "web.admin.downloads.preparation.actionFailed.pause": [
+    {
+      "type": 0,
+      "value": "一時停止できませんでした。もう一度試す前にリストを確認してください。"
+    }
+  ],
+  "web.admin.downloads.preparation.actionFailed.resume": [
+    {
+      "type": 0,
+      "value": "再開できませんでした。もう一度試す前にリストを確認してください。"
+    }
+  ],
+  "web.admin.downloads.preparation.ago.hours": [
+    {
+      "type": 6,
+      "value": "hours",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "hours_text"
+            },
+            {
+              "type": 0,
+              "value": "時間前"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.ago.justNow": [
+    {
+      "type": 0,
+      "value": "たった今"
+    }
+  ],
+  "web.admin.downloads.preparation.ago.minutes": [
+    {
+      "type": 6,
+      "value": "minutes",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": "分前"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.audioOutput.allTracksConverted": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "=0": {
+          "value": [
+            {
+              "type": 0,
+              "value": "全トラック → "
+            },
+            {
+              "type": 1,
+              "value": "codec"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "全"
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": "トラック → "
+            },
+            {
+              "type": 1,
+              "value": "codec"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.audioOutput.allTracksCopied": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "=0": {
+          "value": [
+            {
+              "type": 0,
+              "value": "全トラックをコピー"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "全"
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": "トラックをコピー"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.audioOutput.copied": [
+    {
+      "type": 0,
+      "value": "コピー"
+    }
+  ],
+  "web.admin.downloads.preparation.audioOutput.stereoAac": [
+    {
+      "type": 0,
+      "value": "ステレオAAC"
+    }
+  ],
+  "web.admin.downloads.preparation.bitrate": [
+    {
+      "type": 1,
+      "value": "value"
+    },
+    {
+      "type": 0,
+      "value": " Mbps"
+    }
+  ],
+  "web.admin.downloads.preparation.byWorker": [
+    {
+      "type": 0,
+      "value": "ワーカー別"
+    }
+  ],
+  "web.admin.downloads.preparation.cancelDialog.keep": [
+    {
+      "type": 0,
+      "value": "保持"
+    }
+  ],
+  "web.admin.downloads.preparation.cancelPrompt.cancelOneConfirm": [
+    {
+      "type": 0,
+      "value": "ジョブをキャンセル"
+    }
+  ],
+  "web.admin.downloads.preparation.cancelPrompt.cancelOneTitle": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "の準備をキャンセルしますか？"
+    }
+  ],
+  "web.admin.downloads.preparation.cancelPrompt.confirmMany": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件のジョブをキャンセル"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.cancelPrompt.encodingLost": [
+    {
+      "type": 0,
+      "value": "エンコードが停止し、進行状況は失われます。"
+    }
+  ],
+  "web.admin.downloads.preparation.cancelPrompt.noneWaiting": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "対象のジョブを待っているダウンロードはありません。"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.cancelPrompt.removeConfirm": [
+    {
+      "type": 0,
+      "value": "削除"
+    }
+  ],
+  "web.admin.downloads.preparation.cancelPrompt.removeFailedTitle": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "の失敗したジョブを削除しますか？"
+    }
+  ],
+  "web.admin.downloads.preparation.cancelPrompt.titleMany": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件のジョブをキャンセルしますか？"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.cancelPrompt.waitingFail": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "待機中の"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件のダウンロードは「管理者によってキャンセルされました」というエラーで失敗します。ユーザーは後でもう一度ダウンロードでき、その際に新しいジョブが開始されます。"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.column.output": [
+    {
+      "type": 0,
+      "value": "出力"
+    }
+  ],
+  "web.admin.downloads.preparation.column.progress": [
+    {
+      "type": 0,
+      "value": "進行状況"
+    }
+  ],
+  "web.admin.downloads.preparation.column.requestedBy": [
+    {
+      "type": 0,
+      "value": "リクエスト元"
+    }
+  ],
+  "web.admin.downloads.preparation.column.title": [
+    {
+      "type": 0,
+      "value": "タイトル"
+    }
+  ],
+  "web.admin.downloads.preparation.column.worker": [
+    {
+      "type": 0,
+      "value": "ワーカー"
+    }
+  ],
   "web.admin.downloads.preparation.compactEpisodeTitle": [
     {
       "type": 1,
@@ -4780,6 +6983,2124 @@
     {
       "type": 1,
       "value": "id"
+    }
+  ],
+  "web.admin.downloads.preparation.worker.server": [
+    {
+      "type": 0,
+      "value": "サーバー"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.aDevice": [
+    {
+      "type": 0,
+      "value": "デバイス"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.allFormats": [
+    {
+      "type": 0,
+      "value": "すべての形式"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.allLocations": [
+    {
+      "type": 0,
+      "value": "すべての場所"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.clear": [
+    {
+      "type": 0,
+      "value": "クリア"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.column.lastUsed": [
+    {
+      "type": 0,
+      "value": "最終使用"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.column.location": [
+    {
+      "type": 0,
+      "value": "場所"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.column.onDisk": [
+    {
+      "type": 0,
+      "value": "ディスク使用量"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.column.preparedAs": [
+    {
+      "type": 0,
+      "value": "準備形式"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.column.state": [
+    {
+      "type": 0,
+      "value": "状態"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.column.title": [
+    {
+      "type": 0,
+      "value": "タイトル"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.column.usedBy": [
+    {
+      "type": 0,
+      "value": "使用元"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.delete": [
+    {
+      "type": 0,
+      "value": "削除…"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.deleteDeletedPart": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件を削除済み"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.deleteError": [
+    {
+      "type": 0,
+      "value": "ファイルを削除できませんでした。"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.deleteFailed": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件のファイルを削除できませんでした。サーバーログを確認してください。"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.deleteFailedPart": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件のファイルを削除できませんでした"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.deleteFailedSome": [
+    {
+      "type": 1,
+      "value": "failed"
+    },
+    {
+      "type": 0,
+      "value": "、"
+    },
+    {
+      "type": 1,
+      "value": "deleted"
+    },
+    {
+      "type": 0,
+      "value": "。サーバーログを確認してください。"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.deleted": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "準備済みファイルを"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件削除しました（"
+            },
+            {
+              "type": 1,
+              "value": "size"
+            },
+            {
+              "type": 0,
+              "value": "）"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.deletedSkipped": [
+    {
+      "type": 1,
+      "value": "deleted"
+    },
+    {
+      "type": 0,
+      "value": "、"
+    },
+    {
+      "type": 1,
+      "value": "skipped"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.dialog.cachedList": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 8,
+              "value": "b",
+              "children": [
+                {
+                  "type": 0,
+                  "value": "キャッシュ済み"
+                },
+                {
+                  "type": 1,
+                  "value": "count_text"
+                },
+                {
+                  "type": 0,
+                  "value": "件"
+                }
+              ]
+            },
+            {
+              "type": 0,
+              "value": " · "
+            },
+            {
+              "type": 1,
+              "value": "names"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.dialog.cachedNote": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "待機中のデバイスはありません。期限切れを待たずに今すぐ削除されます。"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.dialog.deleteCached": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "キャッシュ済みファイルを"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件削除"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.dialog.deleteFiles": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件のファイルを削除"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.dialog.deleting": [
+    {
+      "type": 0,
+      "value": "削除中…"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.dialog.description": [
+    {
+      "type": 0,
+      "value": "最大"
+    },
+    {
+      "type": 1,
+      "value": "size"
+    },
+    {
+      "type": 0,
+      "value": "を解放します。完了済みのデバイスはコピーを保持します。"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.dialog.inUseList": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 8,
+              "value": "b",
+              "children": [
+                {
+                  "type": 0,
+                  "value": "使用中"
+                },
+                {
+                  "type": 1,
+                  "value": "count_text"
+                },
+                {
+                  "type": 0,
+                  "value": "件"
+                }
+              ]
+            },
+            {
+              "type": 0,
+              "value": " · "
+            },
+            {
+              "type": 1,
+              "value": "names"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.dialog.inUseNote": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "まだデバイスが待機しています。削除すると、Siloはそれらのデバイス向けに再度準備します。容量を完全に解放するには、代わりに「デバイスのコピー」タブでダウンロードを取り消してください。"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.dialog.includeInUse": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "使用中の"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件のファイルも削除"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.dialog.title": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "準備済みファイルを"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件削除しますか？"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.empty": [
+    {
+      "type": 0,
+      "value": "一致する準備済みファイルはありません。"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.expires": [
+    {
+      "type": 0,
+      "value": "有効期限："
+    },
+    {
+      "type": 1,
+      "value": "when"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.formatFilter": [
+    {
+      "type": 0,
+      "value": "形式"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.formatRemux": [
+    {
+      "type": 0,
+      "value": "Remux"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.formatTranscode": [
+    {
+      "type": 0,
+      "value": "トランスコード"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.loadError": [
+    {
+      "type": 0,
+      "value": "準備済みファイルを読み込めませんでした。"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.locationFilter": [
+    {
+      "type": 0,
+      "value": "場所"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.namesMore": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "names"
+            },
+            {
+              "type": 0,
+              "value": "、他"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.nothingDeleted": [
+    {
+      "type": 0,
+      "value": "削除されたファイルはありません。ファイルは使用中か、すでに削除されています。"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.search": [
+    {
+      "type": 0,
+      "value": "タイトルを検索"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.selectAll": [
+    {
+      "type": 0,
+      "value": "表示中のファイルをすべて選択"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.selectFile": [
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": "を選択"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.selectedCount": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件を選択中"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.selectedInUse": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件が使用中"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.selectionToolbar": [
+    {
+      "type": 0,
+      "value": "選択した準備済みファイル"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.skippedPart": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件をスキップ"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.sort.created": [
+    {
+      "type": 0,
+      "value": "新しい順"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.sort.lastUsed": [
+    {
+      "type": 0,
+      "value": "最終使用が古い順"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.sort.size": [
+    {
+      "type": 0,
+      "value": "サイズが大きい順"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.sortFilter": [
+    {
+      "type": 0,
+      "value": "並べ替え"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.staleNever": [
+    {
+      "type": 1,
+      "value": "device"
+    },
+    {
+      "type": 0,
+      "value": " · 接続履歴なし"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.staleSeen": [
+    {
+      "type": 1,
+      "value": "device"
+    },
+    {
+      "type": 0,
+      "value": " · 最終接続："
+    },
+    {
+      "type": 1,
+      "value": "when"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.state.all": [
+    {
+      "type": 0,
+      "value": "使用中とキャッシュ済み"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.state.cached": [
+    {
+      "type": 0,
+      "value": "キャッシュ済み"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.state.expired": [
+    {
+      "type": 0,
+      "value": "期限切れ"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.state.inUse": [
+    {
+      "type": 0,
+      "value": "使用中"
+    }
+  ],
+  "web.admin.downloads.preparedFiles.stateFilter": [
+    {
+      "type": 0,
+      "value": "状態"
+    }
+  ],
+  "web.admin.downloads.presentation.budget.amount": [
+    {
+      "type": 0,
+      "value": "容量上限"
+    },
+    {
+      "type": 1,
+      "value": "size"
+    }
+  ],
+  "web.admin.downloads.presentation.budget.none": [
+    {
+      "type": 0,
+      "value": "容量上限なし"
+    }
+  ],
+  "web.admin.downloads.presentation.budget.sourceCustom": [
+    {
+      "type": 0,
+      "value": "カスタム"
+    }
+  ],
+  "web.admin.downloads.presentation.budget.sourceDefault": [
+    {
+      "type": 0,
+      "value": "デフォルト"
+    }
+  ],
+  "web.admin.downloads.presentation.directoryDefault": [
+    {
+      "type": 0,
+      "value": "トランスコードディレクトリ内のdownload-artifacts"
+    }
+  ],
+  "web.admin.downloads.presentation.event.downloads": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件のダウンロード · "
+            },
+            {
+              "type": 1,
+              "value": "device"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.presentation.event.downloadsWithOwner": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件のダウンロード · "
+            },
+            {
+              "type": 1,
+              "value": "device"
+            },
+            {
+              "type": 0,
+              "value": " · "
+            },
+            {
+              "type": 1,
+              "value": "owner"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.presentation.event.files": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件のファイル"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.presentation.event.locationDevice": [
+    {
+      "type": 0,
+      "value": "デバイス"
+    }
+  ],
+  "web.admin.downloads.presentation.event.locationServer": [
+    {
+      "type": 0,
+      "value": "サーバー"
+    }
+  ],
+  "web.admin.downloads.presentation.event.unknownDevice": [
+    {
+      "type": 0,
+      "value": "不明なデバイス"
+    }
+  ],
+  "web.admin.downloads.presentation.expires.days": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "日後"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.presentation.expires.hours": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "時間後"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.presentation.expires.minutes": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "分後"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.presentation.expires.now": [
+    {
+      "type": 0,
+      "value": "まもなく"
+    }
+  ],
+  "web.admin.downloads.presentation.file.episode": [
+    {
+      "type": 0,
+      "value": "S"
+    },
+    {
+      "type": 1,
+      "value": "season"
+    },
+    {
+      "type": 0,
+      "value": " · E"
+    },
+    {
+      "type": 1,
+      "value": "episode"
+    }
+  ],
+  "web.admin.downloads.presentation.file.episodeWithTitle": [
+    {
+      "type": 0,
+      "value": "S"
+    },
+    {
+      "type": 1,
+      "value": "season"
+    },
+    {
+      "type": 0,
+      "value": " · E"
+    },
+    {
+      "type": 1,
+      "value": "episode"
+    },
+    {
+      "type": 0,
+      "value": " "
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
+  "web.admin.downloads.presentation.file.unknownTitle": [
+    {
+      "type": 0,
+      "value": "不明なタイトル"
+    }
+  ],
+  "web.admin.downloads.presentation.reason.adminDelete": [
+    {
+      "type": 0,
+      "value": "管理者が削除"
+    }
+  ],
+  "web.admin.downloads.presentation.reason.budget": [
+    {
+      "type": 0,
+      "value": "容量上限を超過"
+    }
+  ],
+  "web.admin.downloads.presentation.reason.cacheExpired": [
+    {
+      "type": 0,
+      "value": "キャッシュの期限切れ"
+    }
+  ],
+  "web.admin.downloads.presentation.reason.deviceRemoved": [
+    {
+      "type": 0,
+      "value": "デバイスから削除"
+    }
+  ],
+  "web.admin.downloads.presentation.reason.diskCeiling": [
+    {
+      "type": 0,
+      "value": "ディスク上限に到達"
+    }
+  ],
+  "web.admin.downloads.presentation.reason.missing": [
+    {
+      "type": 0,
+      "value": "ファイルの欠落を検出"
+    }
+  ],
+  "web.admin.downloads.presentation.reason.revoked": [
+    {
+      "type": 0,
+      "value": "ダウンロードを取り消し"
+    }
+  ],
+  "web.admin.downloads.presentation.reason.untracked": [
+    {
+      "type": 0,
+      "value": "追跡外のファイルを削除"
+    }
+  ],
+  "web.admin.downloads.presentation.recipe.bitrate": [
+    {
+      "type": 1,
+      "value": "mbps"
+    },
+    {
+      "type": 0,
+      "value": " Mbps"
+    }
+  ],
+  "web.admin.downloads.presentation.recipe.originalQuality": [
+    {
+      "type": 0,
+      "value": "元の画質"
+    }
+  ],
+  "web.admin.downloads.presentation.recipe.remux": [
+    {
+      "type": 0,
+      "value": "MP4にRemux"
+    }
+  ],
+  "web.admin.downloads.presentation.recipe.transcode": [
+    {
+      "type": 0,
+      "value": "トランスコード"
+    }
+  ],
+  "web.admin.downloads.presentation.segment.cached": [
+    {
+      "type": 0,
+      "value": "キャッシュ済み"
+    }
+  ],
+  "web.admin.downloads.presentation.segment.free": [
+    {
+      "type": 0,
+      "value": "空き"
+    }
+  ],
+  "web.admin.downloads.presentation.segment.inUse": [
+    {
+      "type": 0,
+      "value": "使用中"
+    }
+  ],
+  "web.admin.downloads.presentation.segment.otherData": [
+    {
+      "type": 0,
+      "value": "その他のデータ"
+    }
+  ],
+  "web.admin.downloads.presentation.segment.untracked": [
+    {
+      "type": 0,
+      "value": "追跡外"
+    }
+  ],
+  "web.admin.downloads.presentation.usage.downloading": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件ダウンロード中"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.presentation.usage.finished": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件完了"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.presentation.usage.none": [
+    {
+      "type": 0,
+      "value": "ダウンロードなし"
+    }
+  ],
+  "web.admin.downloads.presentation.usage.waiting": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件待機中"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.presentation.warning.ephemeral.body": [
+    {
+      "type": 0,
+      "value": "このファイルシステムは再起動やコンテナの再作成後に保持されないため、その後すべての準備済みファイルが再度準備されます。ディレクトリをマウントされたボリュームに設定してください。"
+    }
+  ],
+  "web.admin.downloads.presentation.warning.ephemeral.bodyWithType": [
+    {
+      "type": 1,
+      "value": "fs_type"
+    },
+    {
+      "type": 0,
+      "value": "は再起動やコンテナの再作成で失われるため、その後すべての準備済みファイルが再度準備されます。ディレクトリをマウントされたボリュームに変更してください。"
+    }
+  ],
+  "web.admin.downloads.presentation.warning.ephemeral.title": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "は準備済みファイルを一時ストレージに保存しています。"
+    }
+  ],
+  "web.admin.downloads.presentation.warning.fill.body": [
+    {
+      "type": 0,
+      "value": "クリーンアップは"
+    },
+    {
+      "type": 1,
+      "value": "ceiling"
+    },
+    {
+      "type": 0,
+      "value": "%でキャッシュファイルを早期削除します。"
+    }
+  ],
+  "web.admin.downloads.presentation.warning.fill.bodyScratch": [
+    {
+      "type": 0,
+      "value": "クリーンアップは"
+    },
+    {
+      "type": 1,
+      "value": "ceiling"
+    },
+    {
+      "type": 0,
+      "value": "%でキャッシュファイルを早期削除します。準備済みファイルはこのディスクをトランスコード作業領域と共有しており、"
+    },
+    {
+      "type": 1,
+      "value": "scratch"
+    },
+    {
+      "type": 0,
+      "value": "%に達するとノードは再生セッションを受け付けなくなります。"
+    }
+  ],
+  "web.admin.downloads.presentation.warning.fill.title": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "のディスク使用率が"
+    },
+    {
+      "type": 1,
+      "value": "percent"
+    },
+    {
+      "type": 0,
+      "value": "です。"
+    }
+  ],
+  "web.admin.downloads.presentation.warning.offline.body": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "このノード上の準備済みファイル"
+            },
+            {
+              "type": 1,
+              "value": "size"
+            },
+            {
+              "type": 0,
+              "value": "にアクセスできません。"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件のダウンロードがこれらを待っています。"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.presentation.warning.offline.title": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "はオフラインです。"
+    }
+  ],
+  "web.admin.downloads.presentation.warning.replicas.body": [
+    {
+      "type": 0,
+      "value": "すべてのAPIサーバーで1つの準備済みファイル用ボリュームを共有してください。あるサーバーが準備したファイルが、別のサーバーにない場合があります。"
+    }
+  ],
+  "web.admin.downloads.presentation.warning.replicas.title": [
+    {
+      "type": 0,
+      "value": "APIサーバーごとに報告されるダウンロードディレクトリが異なります。"
+    }
+  ],
+  "web.admin.downloads.presentation.warning.stale.body": [
+    {
+      "type": 0,
+      "value": "これらのダウンロードを取り消すと、ファイルは期限切れになります。"
+    }
+  ],
+  "web.admin.downloads.presentation.warning.stale.title": [
+    {
+      "type": 6,
+      "value": "days",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "days_text"
+            },
+            {
+              "type": 0,
+              "value": "日以上未接続のデバイスを待っているファイルが"
+            },
+            {
+              "type": 1,
+              "value": "size"
+            },
+            {
+              "type": 0,
+              "value": "あります。"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.presentation.warning.untracked.body": [
+    {
+      "type": 0,
+      "value": "Siloにはこれらのファイルの記録がないため、クリーンアップで削除されることはありません。"
+    }
+  ],
+  "web.admin.downloads.presentation.warning.untracked.title": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "に未追跡のファイルが"
+    },
+    {
+      "type": 1,
+      "value": "size"
+    },
+    {
+      "type": 0,
+      "value": "あります。"
+    }
+  ],
+  "web.admin.downloads.storage.card.asOf": [
+    {
+      "type": 1,
+      "value": "when"
+    },
+    {
+      "type": 0,
+      "value": "時点"
+    }
+  ],
+  "web.admin.downloads.storage.card.asOfEarlier": [
+    {
+      "type": 0,
+      "value": "以前の確認時点"
+    }
+  ],
+  "web.admin.downloads.storage.card.browse": [
+    {
+      "type": 0,
+      "value": "ファイルを参照"
+    }
+  ],
+  "web.admin.downloads.storage.card.cleanUp": [
+    {
+      "type": 0,
+      "value": "今すぐクリーンアップ"
+    }
+  ],
+  "web.admin.downloads.storage.card.diskUsed": [
+    {
+      "type": 1,
+      "value": "total"
+    },
+    {
+      "type": 0,
+      "value": "中"
+    },
+    {
+      "type": 8,
+      "value": "b",
+      "children": [
+        {
+          "type": 1,
+          "value": "used"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": "使用（"
+    },
+    {
+      "type": 1,
+      "value": "percent"
+    },
+    {
+      "type": 0,
+      "value": "）"
+    }
+  ],
+  "web.admin.downloads.storage.card.fullNode": [
+    {
+      "type": 0,
+      "value": "容量上限を超えており、これ以上解放できるものがありません。新しい準備は別の場所で行われます。"
+    }
+  ],
+  "web.admin.downloads.storage.card.fullServer": [
+    {
+      "type": 0,
+      "value": "容量上限を超えており、これ以上解放できるものがありません。ここで実行される準備は空き容量ができるまで待機します。"
+    }
+  ],
+  "web.admin.downloads.storage.card.notMeasuredOffline": [
+    {
+      "type": 0,
+      "value": "未測定：ノードがオフラインです。"
+    }
+  ],
+  "web.admin.downloads.storage.card.ownDisk": [
+    {
+      "type": 0,
+      "value": "専用ディスク"
+    }
+  ],
+  "web.admin.downloads.storage.card.ownDiskWithType": [
+    {
+      "type": 0,
+      "value": "専用ディスク · "
+    },
+    {
+      "type": 1,
+      "value": "fs_type"
+    }
+  ],
+  "web.admin.downloads.storage.card.pendingDir": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "の再起動時に"
+    },
+    {
+      "type": 8,
+      "value": "code",
+      "children": [
+        {
+          "type": 1,
+          "value": "dir"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": "へ移動します。"
+    }
+  ],
+  "web.admin.downloads.storage.card.prepared": [
+    {
+      "type": 0,
+      "value": "準備済みファイル"
+    },
+    {
+      "type": 8,
+      "value": "b",
+      "children": [
+        {
+          "type": 1,
+          "value": "size"
+        }
+      ]
+    }
+  ],
+  "web.admin.downloads.storage.card.preparedWithBudget": [
+    {
+      "type": 0,
+      "value": "準備済みファイル"
+    },
+    {
+      "type": 8,
+      "value": "b",
+      "children": [
+        {
+          "type": 1,
+          "value": "size"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": "（上限"
+    },
+    {
+      "type": 1,
+      "value": "budget"
+    },
+    {
+      "type": 0,
+      "value": "）"
+    }
+  ],
+  "web.admin.downloads.storage.card.queued": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件が削除待ち"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.storage.card.recordsDrift": [
+    {
+      "type": 0,
+      "value": "Siloの記録では"
+    },
+    {
+      "type": 1,
+      "value": "indexed"
+    },
+    {
+      "type": 0,
+      "value": "ですが、ディレクトリには"
+    },
+    {
+      "type": 1,
+      "value": "bytes"
+    },
+    {
+      "type": 0,
+      "value": "あります。"
+    }
+  ],
+  "web.admin.downloads.storage.card.recordsMatch": [
+    {
+      "type": 0,
+      "value": "ディスク上の内容はSiloの記録と一致"
+    }
+  ],
+  "web.admin.downloads.storage.card.recordsMatchMeasured": [
+    {
+      "type": 0,
+      "value": "ディスク上の内容はSiloの記録と一致 · "
+    },
+    {
+      "type": 1,
+      "value": "when"
+    },
+    {
+      "type": 0,
+      "value": "に測定"
+    }
+  ],
+  "web.admin.downloads.storage.card.recordsUntracked": [
+    {
+      "type": 0,
+      "value": "Siloの記録では"
+    },
+    {
+      "type": 1,
+      "value": "indexed"
+    },
+    {
+      "type": 0,
+      "value": " · 未追跡"
+    },
+    {
+      "type": 1,
+      "value": "untracked"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 8,
+      "value": "review",
+      "children": [
+        {
+          "type": 0,
+          "value": "確認"
+        }
+      ]
+    }
+  ],
+  "web.admin.downloads.storage.card.sharesScratch": [
+    {
+      "type": 0,
+      "value": "トランスコード作業領域とディスクを共有"
+    }
+  ],
+  "web.admin.downloads.storage.card.temporary": [
+    {
+      "type": 0,
+      "value": "一時ストレージ"
+    }
+  ],
+  "web.admin.downloads.storage.card.waiting": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件待機中"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.storage.card.waitingMeasurement": [
+    {
+      "type": 0,
+      "value": "このディレクトリの初回測定を待っています。"
+    }
+  ],
+  "web.admin.downloads.storage.cleanUp.failed": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "のクリーンアップに失敗しました"
+    }
+  ],
+  "web.admin.downloads.storage.cleanUp.freed": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "で"
+    },
+    {
+      "type": 1,
+      "value": "size"
+    },
+    {
+      "type": 0,
+      "value": "を解放しました"
+    }
+  ],
+  "web.admin.downloads.storage.cleanUp.nothing": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "にクリーンアップするものはありません"
+    }
+  ],
+  "web.admin.downloads.storage.editLocation": [
+    {
+      "type": 0,
+      "value": "場所を編集"
+    }
+  ],
+  "web.admin.downloads.storage.fileCount": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "ファイル"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.storage.loadError": [
+    {
+      "type": 0,
+      "value": "ダウンロードのストレージを読み込めませんでした。"
+    }
+  ],
+  "web.admin.downloads.storage.loading": [
+    {
+      "type": 0,
+      "value": "ストレージを読み込み中"
+    }
+  ],
+  "web.admin.downloads.storage.meter.ceiling": [
+    {
+      "type": 0,
+      "value": "クリーンアップ上限（"
+    },
+    {
+      "type": 1,
+      "value": "ceiling"
+    },
+    {
+      "type": 0,
+      "value": "%）"
+    }
+  ],
+  "web.admin.downloads.storage.meter.label": [
+    {
+      "type": 0,
+      "value": "ディスク使用量："
+    },
+    {
+      "type": 1,
+      "value": "segments"
+    }
+  ],
+  "web.admin.downloads.storage.meter.scratch": [
+    {
+      "type": 0,
+      "value": "ノードが再生の受け付けを停止（"
+    },
+    {
+      "type": 1,
+      "value": "percent"
+    },
+    {
+      "type": 0,
+      "value": "%、作業用ディスクのみ）"
+    }
+  ],
+  "web.admin.downloads.storage.meter.segment": [
+    {
+      "type": 1,
+      "value": "label"
+    },
+    {
+      "type": 0,
+      "value": " "
+    },
+    {
+      "type": 1,
+      "value": "size"
+    }
+  ],
+  "web.admin.downloads.storage.review": [
+    {
+      "type": 0,
+      "value": "確認"
+    }
+  ],
+  "web.admin.downloads.storage.stats.cached": [
+    {
+      "type": 0,
+      "value": "キャッシュ"
+    }
+  ],
+  "web.admin.downloads.storage.stats.cachedDetail": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "最後の使用から"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "時間で期限切れ"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.storage.stats.freed": [
+    {
+      "type": 0,
+      "value": "解放容量（30日間）"
+    }
+  ],
+  "web.admin.downloads.storage.stats.inUse": [
+    {
+      "type": 0,
+      "value": "使用中"
+    }
+  ],
+  "web.admin.downloads.storage.stats.inUseDetail": [
+    {
+      "type": 0,
+      "value": "デバイスがまだ必要"
+    }
+  ],
+  "web.admin.downloads.storage.stats.locationCount": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "か所"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.storage.stats.nothingPreparing": [
+    {
+      "type": 0,
+      "value": "準備中のものなし"
+    }
+  ],
+  "web.admin.downloads.storage.stats.onDisk": [
+    {
+      "type": 0,
+      "value": "ディスク上"
+    }
+  ],
+  "web.admin.downloads.storage.stats.onDiskDetail": [
+    {
+      "type": 1,
+      "value": "locations"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 1,
+      "value": "files"
+    }
+  ],
+  "web.admin.downloads.storage.stats.preparingNow": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件を準備中"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.storage.stats.untracked": [
+    {
+      "type": 0,
+      "value": "未追跡"
+    }
+  ],
+  "web.admin.downloads.storage.stats.untrackedDetail": [
+    {
+      "type": 0,
+      "value": "Siloの記録にないファイル"
+    }
+  ],
+  "web.admin.downloads.storage.status.disabled": [
+    {
+      "type": 0,
+      "value": "無効"
+    }
+  ],
+  "web.admin.downloads.storage.status.offline": [
+    {
+      "type": 0,
+      "value": "オフライン"
+    }
+  ],
+  "web.admin.downloads.storage.status.online": [
+    {
+      "type": 0,
+      "value": "オンライン"
+    }
+  ],
+  "web.admin.downloads.storage.untracked.confirm": [
+    {
+      "type": 0,
+      "value": "未追跡のファイルを削除"
+    }
+  ],
+  "web.admin.downloads.storage.untracked.confirmDescription": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "前回の確認時点で"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "ファイル、"
+            },
+            {
+              "type": 1,
+              "value": "size"
+            },
+            {
+              "type": 0,
+              "value": "。Siloはまずディレクトリを再度一覧表示し、準備済みファイルの記録に該当せず、1時間以上書き込みのないファイルのみを削除します。"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.storage.untracked.confirmTitle": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "の未追跡のファイルを削除しますか？"
+    }
+  ],
+  "web.admin.downloads.storage.untracked.deleteFailed": [
+    {
+      "type": 0,
+      "value": "未追跡のファイルを削除できませんでした。もう一度お試しください。"
+    }
+  ],
+  "web.admin.downloads.storage.untracked.deleted": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "未追跡のファイル"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件（"
+            },
+            {
+              "type": 1,
+              "value": "size"
+            },
+            {
+              "type": 0,
+              "value": "）を削除しました"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.storage.untracked.failed": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "name"
+            },
+            {
+              "type": 0,
+              "value": "の未追跡のファイル"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件を削除できませんでした。ディレクトリの権限を確認してください。"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.storage.untracked.failedAndDeleted": [
+    {
+      "type": 1,
+      "value": "failed"
+    },
+    {
+      "type": 1,
+      "value": "deleted"
+    },
+    {
+      "type": 0,
+      "value": "。"
+    }
+  ],
+  "web.admin.downloads.storage.untracked.listFailed": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "のディレクトリを一覧表示できませんでした。後でもう一度お試しください。"
+    }
+  ],
+  "web.admin.downloads.storage.untracked.noneLeft": [
+    {
+      "type": 0,
+      "value": "削除する未追跡のファイルは残っていませんでした"
+    }
+  ],
+  "web.admin.downloads.storage.warningAction.reviewDevices": [
+    {
+      "type": 0,
+      "value": "デバイスを確認"
+    }
+  ],
+  "web.admin.downloads.storage.warningAction.viewFiles": [
+    {
+      "type": 0,
+      "value": "ファイルを表示"
+    }
+  ],
+  "web.admin.downloads.tabs.devices": [
+    {
+      "type": 0,
+      "value": "デバイス上のコピー"
+    }
+  ],
+  "web.admin.downloads.tabs.files": [
+    {
+      "type": 0,
+      "value": "準備済みファイル"
+    }
+  ],
+  "web.admin.downloads.tabs.history": [
+    {
+      "type": 0,
+      "value": "履歴"
+    }
+  ],
+  "web.admin.downloads.tabs.preparation": [
+    {
+      "type": 0,
+      "value": "準備"
+    }
+  ],
+  "web.admin.downloads.tabs.storage": [
+    {
+      "type": 0,
+      "value": "ストレージ"
+    }
+  ],
+  "web.admin.errors.devicesTooMany": [
+    {
+      "type": 0,
+      "value": "表示できるデバイスの数を超えています。一覧を再読み込みしてください。"
     }
   ],
   "web.admin.errors.diagnosticFormatUnexpected": [
@@ -11405,10 +15726,22 @@
       "value": "ダッシュボード"
     }
   ],
+  "web.admin.shell.nav.page.devices.label": [
+    {
+      "type": 0,
+      "value": "デバイス"
+    }
+  ],
   "web.admin.shell.nav.page.diagnostics.label": [
     {
       "type": 0,
       "value": "診断"
+    }
+  ],
+  "web.admin.shell.nav.page.downloads.label": [
+    {
+      "type": 0,
+      "value": "ダウンロード"
     }
   ],
   "web.admin.shell.nav.page.insights.label": [
