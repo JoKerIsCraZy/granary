@@ -175,6 +175,12 @@
                         <FontIcon Glyph="&#xE787;" />
                     </NavigationViewItem.Icon>
                 </NavigationViewItem>
+                <!-- Only while the server has Live TV for the profile. -->
+                <NavigationViewItem Content="{x:Bind t:AppText.Get('web.tv.title')}" Tag="LiveTv">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE7F4;" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
                 <!--
                     Hidden when the server has no inbox for the profile; the unread count beside it in the accent, as the web's
                     primary (components/AppSidebar.tsx), its number in the label drawn on the accent.
@@ -341,6 +347,13 @@
                                     <FontIcon Glyph="&#xE748;" />
                                 </MenuFlyoutItem.Icon>
                             </MenuFlyoutItem>
+                            <!-- Granary's own, with more than one server saved: straight to Settings → Servers. The web's menu has none. -->
+                            <MenuFlyoutItem Text="{x:Bind t:AppText.Get('common.changeServer')}" Command="{x:Bind Sidebar.OpenServersCommand}"
+                                            Visibility="{x:Bind Sidebar.HasOtherServers, Mode=OneWay}">
+                                <MenuFlyoutItem.Icon>
+                                    <FontIcon Glyph="&#xE968;" />
+                                </MenuFlyoutItem.Icon>
+                            </MenuFlyoutItem>
                             <MenuFlyoutSeparator />
                             <MenuFlyoutItem Text="{x:Bind t:AppText.Get('web.shell.sidebar.logout')}" Command="{x:Bind Sidebar.SignOutCommand}">
                                 <MenuFlyoutItem.Icon>
@@ -367,7 +380,7 @@
             <FontIcon Glyph="&#xE76B;" FontSize="14" />
         </Button>
 
-        <StackPanel Grid.Row="1" Margin="0,12,20,0" Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right" VerticalAlignment="Top">
+        <StackPanel x:Name="PageIndicators" Grid.Row="1" Margin="0,12,20,0" Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right" VerticalAlignment="Top">
             <!--
                 While Silo's phone app controls this PC (design 5.9): a quiet disc beside the activity indicator, "Remote control
                 active", whose menu lets the phones go. Shown and hidden by MainWindow.PhoneRemote.cs; the full player has its own

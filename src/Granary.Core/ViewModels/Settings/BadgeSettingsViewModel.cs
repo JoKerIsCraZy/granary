@@ -15,7 +15,7 @@ public sealed record BadgeColorChoice(string Hex, string Label, bool IsSelected,
 
 /// <summary>
 /// Settings → Navigation &amp; Cards → Badges, as Silo's web has it (pages/settings/CardOverlaySettings.tsx): badges on or
-/// off, their style, and per badge whether it shows, its corner, colour and icon, folded by category. Every change saves
+/// off, their style, and per badge whether it shows, its place, colour and icon, folded by category. Every change saves
 /// to the profile at once (<see cref="CardOverlaySettings"/>), so the web shows the same badges; Reset returns the profile
 /// to the server's.
 /// </summary>
@@ -35,10 +35,12 @@ public sealed partial class BadgeSettingsViewModel : ObservableObject, IDisposab
     private readonly Dictionary<string, BadgeRowViewModel> _rows = new(StringComparer.Ordinal);
     private string _offeredKey = "";
 
-    public BadgeSettingsViewModel(CardOverlaySettings settings)
+    public BadgeSettingsViewModel(CardOverlaySettings settings, UnstartedCountSetting? unstarted = null)
     {
         _settings = settings;
         _settings.PropertyChanged += OnSettingsChanged;
+        _unstarted = unstarted;
+        _unstarted?.PropertyChanged += OnUnstartedChanged;
         Show();
     }
 
@@ -62,11 +64,14 @@ public sealed partial class BadgeSettingsViewModel : ObservableObject, IDisposab
     public partial IReadOnlyList<BadgeGroupViewModel> Groups { get; private set; } = [];
 
     /// <summary>Reads the badges again, as the page opens: another device may have changed them.</summary>
-    public Task LoadAsync() => _settings.RefreshAsync();
+    public Task LoadAsync() => Task.WhenAll(_settings.RefreshAsync(), _unstarted?.RefreshAsync() ?? Task.CompletedTask);
 
     [RelayCommand]
     private Task PickStyleAsync(OverlayPresetId preset) =>
-        preset == _settings.Prefs.Preset ? Task.CompletedTask : _settings.SetPrefsAsync(_settings.Prefs with { Preset = preset });
+        IsPicked(preset, _settings.Prefs) ? Task.CompletedTask : _settings.SetPrefsAsync(_settings.Prefs with { Preset = preset, StoredPreset = null });
+
+    // A style of the web's that Granary does not have is none of the tiles.
+    private static bool IsPicked(OverlayPresetId preset, CardOverlayPrefs prefs) => prefs.StoredPreset is null && preset == prefs.Preset;
 
     /// <summary>Clears the profile's badge choices; the page asks first.</summary>
     [RelayCommand]
@@ -80,7 +85,11 @@ public sealed partial class BadgeSettingsViewModel : ObservableObject, IDisposab
         return next == prefs.ItemOf(id) ? Task.CompletedTask : _settings.SetPrefsAsync(prefs.With(id, next));
     }
 
-    public void Dispose() => _settings.PropertyChanged -= OnSettingsChanged;
+    public void Dispose()
+    {
+        _settings.PropertyChanged -= OnSettingsChanged;
+        _unstarted?.PropertyChanged -= OnUnstartedChanged;
+    }
 
     private void OnSettingsChanged(object? sender, PropertyChangedEventArgs e)
     {
@@ -95,7 +104,7 @@ public sealed partial class BadgeSettingsViewModel : ObservableObject, IDisposab
             case nameof(CardOverlaySettings.HasOverride):
                 OnPropertyChanged(nameof(HasOverride));
                 break;
-            case nameof(CardOverlaySettings.Prefs) or nameof(CardOverlaySettings.ShownRatingSources):
+            case nameof(CardOverlaySettings.Prefs) or nameof(CardOverlaySettings.ShownRatingSources) or nameof(CardOverlaySettings.SupportsStyles):
                 Show();
                 break;
         }
@@ -105,9 +114,9 @@ public sealed partial class BadgeSettingsViewModel : ObservableObject, IDisposab
     private void Show()
     {
         var prefs = _settings.Prefs;
-        Styles = [.. OverlayPreset.All.Select(preset =>
+        Styles = [.. OverlayPreset.All.Where(preset => _settings.SupportsStyles || preset.Id is not (OverlayPresetId.Plate or OverlayPresetId.Band)).Select(preset =>
             new BadgeStyleChoice(preset.Id, BadgeSettingsText.PresetLabel(preset.Id), BadgeSettingsText.PresetDescription(preset.Id),
-                preset.Id == prefs.Preset, PickStyleCommand))];
+                IsPicked(preset.Id, prefs), PickStyleCommand))];
 
         var offered = OverlayRegistry.All.Where(_settings.IsOffered).ToList();
         string offeredKey = string.Join(",", offered.Select(def => def.Id));
@@ -163,11 +172,9 @@ public sealed partial class BadgeGroupViewModel(string title, string description
     }
 }
 
-/// <summary>A badge's switch, and behind Adjust its corner, colour and icon.</summary>
+/// <summary>A badge's switch, and behind Adjust its place, colour and icon.</summary>
 public sealed partial class BadgeRowViewModel : ObservableObject
 {
-    public static string SuppressedHint => BadgeSettingsText.SuppressedHint;
-
     /// <summary>The web's badge colours (lib/overlays/presets.ts, ACCENT_PALETTE), named by <see cref="BadgeSettingsText.ColorName"/>.</summary>
     public static readonly IReadOnlyList<string> Palette =
     [
@@ -199,18 +206,20 @@ public sealed partial class BadgeRowViewModel : ObservableObject
     [ObservableProperty]
     public partial bool ShowIcon { get; set; }
 
-    /// <summary>Why the badge may not show: the combined badge hides it, or its data is not there yet.</summary>
+    /// <summary>Why the badge may not show: a combined badge hides it, or its data is not there yet.</summary>
     [ObservableProperty]
     public partial string? Hint { get; private set; }
 
-    /// <summary>The badge's corner; the four flags light the corner picker's buttons.</summary>
+    /// <summary>The badge's place; the five flags light the place picker's buttons.</summary>
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(IsTopLeft), nameof(IsTopRight), nameof(IsBottomLeft), nameof(IsBottomRight))]
+    [NotifyPropertyChangedFor(nameof(IsTopLeft), nameof(IsLeftEdge), nameof(IsRightEdge), nameof(IsBottomLeft), nameof(IsBottomRight))]
     public partial OverlayPosition Position { get; private set; }
 
     public bool IsTopLeft => Position == OverlayPosition.TopLeft;
 
-    public bool IsTopRight => Position == OverlayPosition.TopRight;
+    public bool IsLeftEdge => Position == OverlayPosition.LeftEdge;
+
+    public bool IsRightEdge => Position == OverlayPosition.RightEdge;
 
     public bool IsBottomLeft => Position == OverlayPosition.BottomLeft;
 
@@ -223,11 +232,11 @@ public sealed partial class BadgeRowViewModel : ObservableObject
     [ObservableProperty]
     public partial bool IsDefaultColor { get; private set; }
 
-    /// <summary>Moves the badge to a corner, named as <see cref="OverlayPosition"/> ("TopLeft"); the picker's buttons pass it as text.</summary>
+    /// <summary>Moves the badge to a place, named as <see cref="OverlayPosition"/> ("TopLeft"); the picker's buttons pass it as text.</summary>
     [RelayCommand]
-    private Task PickCornerAsync(string corner) =>
-        Enum.TryParse<OverlayPosition>(corner, out var position) && Enum.IsDefined(position)
-            ? _owner.UpdateAsync(Id, item => item with { Position = position })
+    private Task PickPlaceAsync(string place) =>
+        Enum.TryParse<OverlayPosition>(place, out var position) && Enum.IsDefined(position)
+            ? _owner.UpdateAsync(Id, item => item with { Position = position, StoredPosition = null })
             : Task.CompletedTask;
 
     /// <summary>Picks a palette colour; null goes back to the default.</summary>
@@ -247,7 +256,7 @@ public sealed partial class BadgeRowViewModel : ObservableObject
         {
             _showing = false;
         }
-        Hint = item.Enabled && prefs.IsSuppressed(Id) ? SuppressedHint : BadgeSettingsText.AvailabilityNote(Id);
+        Hint = item.Enabled && prefs.SuppressedBy(Id) is { } combined ? BadgeSettingsText.SuppressedHint(combined) : BadgeSettingsText.AvailabilityNote(Id);
         Position = item.Position;
         string? color = item.AccentColor?.ToLowerInvariant();
         Swatches = [.. Palette.Select(hex => new BadgeColorChoice(hex, BadgeSettingsText.ColorName(hex), hex == color, PickColorCommand))];

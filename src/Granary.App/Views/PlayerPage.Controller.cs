@@ -44,14 +44,13 @@ public sealed partial class PlayerPage
         PositionSeconds: _padSeekOrigin ?? SeekBar.DisplayedSeconds,
         ViewModel.DurationSeconds);
 
-    // Skip Intro (or Recap, Credits, Preview) and the next episode's card: A takes them rather than pausing. They take focus
-    // as they appear (FocusPrompt), and focus on one of them counts as on the picture, as for the arrow keys. The Skip Intro
+    // Skip Intro (or Recap, Credits, Preview): A takes it rather than pausing. It takes focus
+    // as it appears (FocusPrompt), and focus on one of them counts as on the picture, as for the arrow keys. The Skip Intro
     // back with the controls after its time ran out takes no focus, and A only while focus is on it.
     private bool HasPadPrompt =>
         !IsCompact && !ShowsNextUpScreen
-        && ((ViewModel.HasSkipPrompt && ViewModel.SkipCommand.CanExecute(null)
-                && (!ViewModel.IsSkipPromptWithControls || SkipButton.FocusState != FocusState.Unfocused))
-            || ViewModel.IsNextUpCardShown);
+        && ViewModel.HasSkipPrompt && ViewModel.SkipCommand.CanExecute(null)
+        && (!ViewModel.IsSkipPromptWithControls || SkipButton.FocusState != FocusState.Unfocused);
 
     internal void TakePad(PadAction action)
     {
@@ -70,9 +69,9 @@ public sealed partial class PlayerPage
                 {
                     PadControls.Press(prompt);
                 }
-                else if (!SkipsFromKey() && ViewModel.IsNextUpCardShown)
+                else
                 {
-                    ViewModel.PlayNextNowCommand.Execute(null);
+                    SkipsFromKey();
                 }
                 break;
             case PadActionKind.Activate:
@@ -194,6 +193,14 @@ public sealed partial class PlayerPage
         {
             return;
         }
+        if (_channelTray is { } tray)
+        {
+            if (!tray.MoveFocus(way))
+            {
+                PadControls.Move(way, tray);
+            }
+            return;
+        }
         DependencyObject scope = AddSubtitlesPanel.Visibility == Visibility.Visible ? AddSubtitlesPanel
             : SubtitleAi.IsVisible ? AiPanel
             : ViewModel.IsAppearanceOpen ? AppearancePanel
@@ -224,7 +231,11 @@ public sealed partial class PlayerPage
     // intro pill is turned away, and at last the player closes. The window has closed an open menu before this.
     private void GoBackByPad()
     {
-        if (AddSubtitlesPanel.Visibility == Visibility.Visible)
+        if (_channelTray is { } tray)
+        {
+            tray.GoBack();
+        }
+        else if (AddSubtitlesPanel.Visibility == Visibility.Visible)
         {
             CloseAddSubtitles();
         }

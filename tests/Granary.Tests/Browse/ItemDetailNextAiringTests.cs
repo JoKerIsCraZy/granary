@@ -79,7 +79,7 @@ public sealed class ItemDetailNextAiringTests
 
         Assert.True(detail.IsReady);
         Assert.False(detail.HasNextAiring);
-        Assert.Equal(4, detail.Seasons.Count);
+        Assert.Equal(4, detail.SeasonList?.Count);
         Assert.Contains(_fixture.Logs.Lines, line => line.StartsWith("Warning ItemDetailViewModel:", StringComparison.Ordinal)
             && line.Contains("503", StringComparison.Ordinal));
     }

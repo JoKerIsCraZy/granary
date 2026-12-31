@@ -1,9 +1,7 @@
-using System.Runtime.InteropServices.WindowsRuntime;
 using Granary.Core.Artwork;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Microsoft.UI.Xaml.Media;
-using Microsoft.UI.Xaml.Media.Imaging;
 using Windows.Graphics.Imaging;
 using Windows.Storage.Streams;
 
@@ -41,7 +39,7 @@ internal static class SpoilerArtwork
                 }
                 Blurred.Add(url, shownWidth, pixels);
             }
-            return cancellationToken.IsCancellationRequested ? null : Bitmap(pixels);
+            return cancellationToken.IsCancellationRequested ? null : PixelArtwork.Bitmap(pixels);
         }
         catch (Exception ex)
         {
@@ -69,7 +67,7 @@ internal static class SpoilerArtwork
             {
                 LocalArtwork.Forget(path);
             }
-            return pixels is null || cancellationToken.IsCancellationRequested ? null : Bitmap(pixels);
+            return pixels is null || cancellationToken.IsCancellationRequested ? null : PixelArtwork.Bitmap(pixels);
         }
         catch (Exception ex)
         {
@@ -78,37 +76,16 @@ internal static class SpoilerArtwork
         }
     }
 
-    // On the UI thread, which a bitmap needs.
-    private static WriteableBitmap Bitmap(BlurredPicture pixels)
-    {
-        var bitmap = new WriteableBitmap(pixels.Width, pixels.Height);
-        using (var target = bitmap.PixelBuffer.AsStream())
-        {
-            target.Write(pixels.Bgra);
-        }
-        bitmap.Invalidate();
-        return bitmap;
-    }
-
     // On the thread pool: the decoder is agile, and the blur works on a few thousand pixels.
     private static async Task<BlurredPicture?> DecodeAsync(IRandomAccessStream stream, double shownWidth)
     {
         var decoder = await BitmapDecoder.CreateAsync(stream);
         var plan = SpoilerBlur.Plan(shownWidth, (int)decoder.PixelWidth, (int)decoder.PixelHeight);
-        var transform = new BitmapTransform
-        {
-            ScaledWidth = (uint)plan.Width,
-            ScaledHeight = (uint)plan.Height,
-            InterpolationMode = BitmapInterpolationMode.Fant,
-        };
-        var data = await decoder.GetPixelDataAsync(BitmapPixelFormat.Bgra8, BitmapAlphaMode.Premultiplied, transform,
-            ExifOrientationMode.IgnoreExifOrientation, ColorManagementMode.DoNotColorManage);
-        byte[] bgra = data.DetachPixelData();
-        if (bgra.Length < plan.Width * plan.Height * 4)
+        if (await PixelArtwork.DecodeAsync(decoder, plan.Width, plan.Height) is not { } picture)
         {
             return null;
         }
-        SpoilerBlur.Blur(bgra, plan.Width, plan.Height, plan.Sigma);
-        return new BlurredPicture(plan.Width, plan.Height, bgra);
+        SpoilerBlur.Blur(picture.Bgra, plan.Width, plan.Height, plan.Sigma);
+        return picture;
     }
 }

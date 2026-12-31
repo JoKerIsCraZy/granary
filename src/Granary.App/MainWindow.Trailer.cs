@@ -1,3 +1,4 @@
+using Granary.App.Views;
 using Granary.Core.ViewModels.Detail;
 
 namespace Granary.App;
@@ -26,6 +27,10 @@ public sealed partial class MainWindow
             bar.ViewModel.PauseForTrailer();
         }
     }
+
+    // What lies over the page goes first on every way back: a trailer, else a panel of the page's own.
+    private bool CloseLayer() => CloseTrailer()
+        || (IsPlayerFull ? _player?.CloseChannelList() == true : ContentFrame.Content is IPageOverlay page && page.CloseOverlay());
 
     // Back (Alt+Left, the mouse's back button) while a trailer is open closes it, and goes no further.
     private bool CloseTrailer()

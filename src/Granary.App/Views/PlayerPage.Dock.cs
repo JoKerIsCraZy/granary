@@ -53,6 +53,8 @@ public sealed partial class PlayerPage
     {
         RegisterPropertyChangedCallback(IsDockedProperty, (_, _) => OnDockedChanged());
         RegisterPropertyChangedCallback(IsMiniViewProperty, (_, _) => IsCompact = IsMiniView || IsDocked);
+        // There is no room for the channels in the mini view.
+        RegisterPropertyChangedCallback(IsCompactProperty, (_, _) => CloseChannelList());
     }
 
     private void OnDockedChanged()
@@ -79,7 +81,7 @@ public sealed partial class PlayerPage
         }
     }
 
-    // The picture's place: in the bar's box, in the Playing Next screen's corner, or the whole page.
+    // The picture's place: in the bar's box, its part of the Playing Next screen, or the whole page.
     private void PlaceVideoFrame()
     {
         if (IsDocked)
@@ -95,11 +97,7 @@ public sealed partial class PlayerPage
         }
         else if (ShowsNextUpScreen)
         {
-            VideoFrame.Width = MiniPlayerWidth;
-            VideoFrame.Height = MiniPlayerWidth * 9 / 16;
-            VideoFrame.HorizontalAlignment = HorizontalAlignment.Left;
-            VideoFrame.VerticalAlignment = VerticalAlignment.Top;
-            VideoFrame.Margin = CornerInset(24);
+            PlaceMiniPlayer();
             VideoFrame.CornerRadius = new CornerRadius(16);
             VideoFrame.BorderThickness = new Thickness(1);
             VideoFrame.BorderBrush = MiniPlayerEdge;
@@ -121,12 +119,10 @@ public sealed partial class PlayerPage
     // A menu or panel left open would float over the pages.
     private void CloseMenus()
     {
-        AudioMenu.Hide();
-        SleepTimerMenu.Hide();
-        ChaptersMenu.Hide();
-        SubtitleMenu.Hide();
-        SettingsMenu.Hide();
-        RemoteMenu.Hide();
+        foreach (var menu in Menus)
+        {
+            menu.Hide();
+        }
     }
 
     private bool _isPointerOverDockVideo;

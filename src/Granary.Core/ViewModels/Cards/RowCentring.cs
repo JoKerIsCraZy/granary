@@ -18,6 +18,19 @@ public readonly record struct RowCentring(double Offset, bool IsSettled)
     // Layout rounding.
     private const double Tolerance = 1;
 
+    /// <summary>
+    /// Scrolls the row so that the card starts the view, as the web's carousel opens a season on the episode to play, or as far
+    /// as the row goes for one of its last.
+    /// </summary>
+    public static RowCentring Leading(int index, int cards, double cardWidth, double spacing, double startMargin, double endMargin,
+        double viewport, double scrollRange)
+    {
+        double target = Math.Max(0, index * (cardWidth + spacing));
+        double range = Math.Max(0, scrollRange);
+        bool isWholeRow = range >= WholeRange(cards, cardWidth, spacing, startMargin, endMargin, viewport) - Tolerance;
+        return new RowCentring(Math.Min(target, range), range >= target - Tolerance || isWholeRow);
+    }
+
     /// <param name="index">The card's place in the row.</param>
     /// <param name="cards">How many cards the row holds.</param>
     /// <param name="startMargin">The space before the first card, inside the scrolled content.</param>
@@ -31,9 +44,8 @@ public readonly record struct RowCentring(double Offset, bool IsSettled)
         // The nearest whole number of cards; right between two, the later, so the card stands before the middle and more
         // of what comes after it shows.
         double target = pitch > 0 ? Math.Floor(middle / pitch + 0.5) * pitch : middle;
-        double wholeRange = startMargin + cards * cardWidth + Math.Max(0, cards - 1) * spacing + endMargin - viewport;
         double range = Math.Max(0, scrollRange);
-        bool isWholeRow = range >= wholeRange - Tolerance;
+        bool isWholeRow = range >= WholeRange(cards, cardWidth, spacing, startMargin, endMargin, viewport) - Tolerance;
         bool settled = target <= 0 || range >= target || isWholeRow;
         if (target <= range || pitch <= 0)
         {
@@ -47,4 +59,8 @@ public readonly record struct RowCentring(double Offset, bool IsSettled)
         bool isWholeInView = cardEnd <= lastStart + viewport + Tolerance;
         return new RowCentring(isWholeRow && !isWholeInView ? range : Math.Min(lastStart, range), settled);
     }
+
+    // How far the row scrolls once all of it is laid out.
+    private static double WholeRange(int cards, double cardWidth, double spacing, double startMargin, double endMargin, double viewport) =>
+        startMargin + cards * cardWidth + Math.Max(0, cards - 1) * spacing + endMargin - viewport;
 }

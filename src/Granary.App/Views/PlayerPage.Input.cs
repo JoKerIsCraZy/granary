@@ -73,6 +73,11 @@ public sealed partial class PlayerPage
         if (!e.Handled && e.GetCurrentPoint(this).Properties.PointerUpdateKind == PointerUpdateKind.LeftButtonPressed)
         {
             e.Handled = true;
+            if (_channelTray is not null)
+            {
+                // The list keeps the focus until the click closes it.
+                return;
+            }
             Focus(FocusState.Pointer);
         }
     }
@@ -102,7 +107,7 @@ public sealed partial class PlayerPage
     private void OnPagePreviewKeyDown(object sender, KeyRoutedEventArgs e)
     {
         _lastInputWasKey = true;
-        if (e.Key != VirtualKey.Escape)
+        if (e.Key != VirtualKey.Escape || _channelTray is not null)
         {
             // Only Esc, Esc is the way out that keeps full screen for the next title (PlayerFullScreen).
             _fullScreen.ForgetEscape();
@@ -127,6 +132,13 @@ public sealed partial class PlayerPage
         if (JumpsChapter(e.Key, e.KeyStatus.WasKeyDown))
         {
             e.Handled = true;
+            return;
+        }
+        // The seek bar would take End for the end of the file; on a channel it is the way to live, there too.
+        if (e.Key == VirtualKey.End && ViewModel.IsChannel && AcceptsShortcut()
+            && (SeekBar.FocusState != FocusState.Unfocused || DockSeekBar.FocusState != FocusState.Unfocused))
+        {
+            e.Handled = TakesChannelKey(e.Key, e.KeyStatus.WasKeyDown);
             return;
         }
         bool okOnPicture = e.Key == VirtualKey.Enter && !HasFocusInControls() && !HasShownButtonFocus();
@@ -200,6 +212,11 @@ public sealed partial class PlayerPage
             return;
         }
         if (MovesThroughControls(e.Key) || HidesControls(e.Key, isRepeat))
+        {
+            e.Handled = true;
+            return;
+        }
+        if (TakesChannelKey(e.Key, isRepeat))
         {
             e.Handled = true;
             return;
@@ -358,7 +375,8 @@ public sealed partial class PlayerPage
     // closes it onto its button, among the shown controls.
     private void OpenPlaybackMenu()
     {
-        if (IsMiniView)
+        // A channel has at most its captions to choose, often only on and off: the controls then.
+        if (IsMiniView || (ViewModel.IsLiveChannel && (ViewModel.IsCaptionSwitch || !ViewModel.HasSubtitleMenu)))
         {
             FocusTransport();
             return;
@@ -373,10 +391,12 @@ public sealed partial class PlayerPage
             PlayerButton.Subtitles => (SubtitleButton, SubtitleMenu),
             _ => (SettingsButton, SettingsMenu),
         };
+        // In the compact layout Audio has no button in the bar: its menu opens from More.
+        var opener = PlayerBar.IsInMore(shown, Hud.IsCompact) ? MoreButton : button;
         _movesThroughControls = true;
         RestartHideTimer();
-        button.Focus(FocusState.Keyboard);
-        menu.ShowAt(button);
+        opener.Focus(FocusState.Keyboard);
+        menu.ShowAt(opener);
     }
 
     // A remote's OK showed the controls (on the picture, or on the bar's picture): focus on Play/Pause, and the arrows
@@ -385,6 +405,11 @@ public sealed partial class PlayerPage
     {
         _movesThroughControls = true;
         RestartHideTimer();
+        if (ViewModel.IsCovered)
+        {
+            FocusCovered(FocusState.Keyboard);
+            return;
+        }
         // The mini view shows only its own Play/Pause.
         (IsMiniView ? MiniPlayPauseButton : PlayPauseButton).Focus(FocusState.Keyboard);
     }
@@ -409,7 +434,7 @@ public sealed partial class PlayerPage
             return false;
         }
         bool upOrDown = direction is FocusNavigationDirection.Up or FocusNavigationDirection.Down
-            && (UpDownMovesFocus || FocusManager.GetFocusedElement(XamlRoot) is SeekBar);
+            && (UpDownMovesFocus || HasFocusOnBar());
         if (!_movesThroughControls && !upOrDown)
         {
             return false;
@@ -419,6 +444,10 @@ public sealed partial class PlayerPage
         MoveFocusPastVolumeSlider(direction);
         return true;
     }
+
+    // The seek bar, or a live channel's timeline.
+    private bool HasFocusOnBar() =>
+        FocusManager.GetFocusedElement(XamlRoot) is { } focused && (ReferenceEquals(focused, SeekBar) || ReferenceEquals(focused, LiveTimeline));
 
     // The arrows pass the volume slider by: on it every arrow would change the volume, and no remote could get past it to
     // the buttons beside it. Tab still reaches it; a remote sets the volume with its own volume keys, with M, or with Up
@@ -509,6 +538,10 @@ public sealed partial class PlayerPage
     // A click or a tap on the picture, from WinUI or from the cursor's shield while that lies over it.
     private void SurfaceTapped(PointerDeviceType device)
     {
+        if (CloseChannelList())
+        {
+            return;
+        }
         if (device == PointerDeviceType.Touch)
         {
             // On touch a tap shows or hides the controls, as in the web player; the buttons play and pause.

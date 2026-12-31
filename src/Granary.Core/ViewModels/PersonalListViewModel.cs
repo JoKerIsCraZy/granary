@@ -3,6 +3,7 @@ using CommunityToolkit.Mvvm.Input;
 using Granary.Core.Abstractions;
 using Granary.Core.Api.Catalog;
 using Granary.Core.Api.Images;
+using Granary.Core.Api.Profiles;
 using Granary.Core.Auth;
 using Granary.Core.Playback;
 using Granary.Core.Texts;
@@ -49,19 +50,13 @@ public sealed partial class PersonalListViewModel : ObservableObject
 
     // The lists in the web's catalog page's words (pages/Catalog.tsx, components/catalog/CatalogFiltersPanel.tsx), read when
     // shown; null for another source.
-    private static (string Title, string Description, string OrderLabel)? ListOf(string source) => source switch
+    private static (string Title, string OrderLabel)? ListOf(string source) => source switch
     {
-        CatalogSources.Favorites => (AppText.Get("web.catalog.page.favorites"), AppText.Get("web.catalog.page.favoritesSubtitle"),
-            AppText.Get("web.catalog.sort.listOrder")),
-        CatalogSources.Watchlist => (AppText.Get("web.catalog.page.watchlist"), AppText.Get("web.catalog.page.watchlistSubtitle"),
-            AppText.Get("web.catalog.sort.listOrder")),
-        CatalogSources.History => (AppText.Get("web.catalog.page.history"), AppText.Get("web.catalog.page.historySubtitle"),
-            AppText.Get("web.catalog.sort.watchHistory")),
+        CatalogSources.Favorites => (AppText.Get("web.catalog.page.favorites"), AppText.Get("web.catalog.sort.listOrder")),
+        CatalogSources.Watchlist => (AppText.Get("web.catalog.page.watchlist"), AppText.Get("web.catalog.sort.listOrder")),
+        CatalogSources.History => (AppText.Get("web.catalog.page.history"), AppText.Get("web.catalog.sort.watchHistory")),
         _ => null,
     };
-
-    // The web's catalog page says the same over every other source.
-    private static string CollectionDescription => AppText.Get("web.catalog.page.catalogSubtitle");
 
     private static string CollectionOrder => AppText.Get("web.catalog.sort.collectionOrder");
 
@@ -72,6 +67,8 @@ public sealed partial class PersonalListViewModel : ObservableObject
     private readonly ILogger<PersonalListViewModel> _logger;
     private readonly ViewerStateChanges? _changes;
     private readonly CollectionsApi? _collections;
+    private readonly LibraryPageApi? _libraryPages;
+    private readonly ProfilesApi? _profiles;
     private readonly IConfirmation? _confirmation;
     private readonly MediaCardActions? _cardActions;
     private (string? ServerId, string? ProfileId, string Source, CollectionRouteParameter? Collection)? _loadedFor;
@@ -81,10 +78,12 @@ public sealed partial class PersonalListViewModel : ObservableObject
 
     public PersonalListViewModel(ISessionManager session, CatalogApi catalog, ImageParameterCache images, INavigationService navigation,
         WatchlistTitlesViewModel titles, ILogger<PersonalListViewModel> logger, ViewerStateChanges? changes = null, CollectionsApi? collections = null,
-        IConfirmation? confirmation = null, MediaCardActions? cardActions = null, LibraryPageApi? shuffles = null)
+        IConfirmation? confirmation = null, MediaCardActions? cardActions = null, LibraryPageApi? libraryPages = null, ProfilesApi? profiles = null)
     {
         _cardActions = cardActions;
         _collections = collections;
+        _libraryPages = libraryPages;
+        _profiles = profiles;
         _confirmation = confirmation;
         _session = session;
         _catalog = catalog;
@@ -92,7 +91,7 @@ public sealed partial class PersonalListViewModel : ObservableObject
         _navigation = navigation;
         _logger = logger;
         _changes = changes;
-        Shuffle = new ShuffleAction(session, shuffles, navigation, logger, message => CollectionNotice = message);
+        Shuffle = new ShuffleAction(session, libraryPages, navigation, logger, message => CollectionNotice = message);
         Grid = new LibraryGridViewModel(catalog, logger);
         Grid.PropertyChanged += (_, e) =>
         {
@@ -155,9 +154,6 @@ public sealed partial class PersonalListViewModel : ObservableObject
     public partial string Title { get; private set; } = "";
 
     [ObservableProperty]
-    public partial string Description { get; private set; } = "";
-
-    [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(ScopeLabel))]
     public partial ListMediaScope Scope { get; private set; } = ListMediaScope.All[0];
 
@@ -202,7 +198,7 @@ public sealed partial class PersonalListViewModel : ObservableObject
         }
         if (source != Source || _collection is not null)
         {
-            Show(source, list.Title, list.Description, collection: null);
+            Show(source, list.Title, collection: null);
         }
         if (source == CatalogSources.Watchlist)
         {
@@ -225,34 +221,34 @@ public sealed partial class PersonalListViewModel : ObservableObject
     public Task ShowCollectionAsync(CollectionRouteParameter collection)
     {
         ArgumentNullException.ThrowIfNull(collection);
-        Task owner = Task.CompletedTask;
         if (collection != _collection)
         {
-            Show(collection.Source, collection.Title, CollectionDescription, collection);
-            owner = ReadCollectionAsync(collection);
+            Show(collection.Source, collection.Title, collection);
         }
+        // The same one again too: its editor may have changed its name and description.
+        var hero = ReadCollectionAsync(collection);
         Titles.Deactivate();
         var shuffle = Shuffle.LoadAsync(_session.ActiveServer, _session.ProfileId, CancellationToken.None);
         ShowCollectionShuffle();
-        return Task.WhenAll(LoadUnlessCurrentAsync(), owner, shuffle);
+        return Task.WhenAll(LoadUnlessCurrentAsync(), hero, shuffle);
     }
 
     private void ShowCollectionShuffle() =>
         Shuffle.SetScope(Grid.IsReady && _collection is { Source: CatalogSources.LibraryCollection or CatalogSources.UserCollection } collection
             ? new LibraryShuffleScope(collection.Source, collection.CollectionId) : null);
 
-    private void Show(string source, string title, string description, CollectionRouteParameter? collection)
+    private void Show(string source, string title, CollectionRouteParameter? collection)
     {
         StopFollowingCards();
         Shuffle.Reset();
         _collection = collection;
         CollectionNotice = "";
         IsOwnCollection = CanEditCollection = false;
+        ClearHero();
         Source = source;
         LeaveHistory();
         IsTitlesTab = false;
         Title = title;
-        Description = description;
         Scope = ListMediaScope.All[0];
         Sort = null;
         IsDescending = false;

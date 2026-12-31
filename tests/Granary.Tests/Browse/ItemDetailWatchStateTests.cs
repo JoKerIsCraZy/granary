@@ -93,51 +93,20 @@ public sealed class ItemDetailWatchStateTests
     }
 
     [Fact]
-    public async Task AStoppedPlayback_ShowsInAnEpisodesMoreEpisodes()
-    {
-        _fixture.Episode();
-        var detail = await _fixture.LoadAsync(EpisodeId);
-        detail.Activate();
-        Assert.Equal(0.5, detail.MoreEpisodes[1].Progress);
-        _fixture.Get(SeriesEpisodesPath(SeriesId, 3), Ok(SeasonEpisodesOn));
-
-        await StopPlaybackAsync(detail);
-
-        Assert.Equal(0.75, detail.MoreEpisodes[1].Progress);
-    }
-
-    [Fact]
-    public async Task AStoppedPlayback_ShowsInASingleSeasonSeriesEpisodes_AndItsPlay()
-    {
-        _fixture.Series(SingleSeason);
-        var detail = await _fixture.LoadAsync(SeriesId);
-        detail.Activate();
-        Assert.False(detail.Episodes[0].Card.IsWatched);
-        _fixture.Get(ItemPath(SeriesId), Ok(SeriesNext)).Get(SeasonItemEpisodesPath("season-96677-1"), Ok(PilotWatched));
-
-        await StopPlaybackAsync(detail);
-
-        Assert.True(detail.Episodes[0].Card.IsWatched);
-        Assert.Equal("Play Next", detail.PlayLabel);
-        // It lists its episodes, not season cards: the seasons are not asked again.
-        Assert.Single(_fixture.Silo.SentTo(HttpMethod.Get, SeasonsPath(SeriesId)));
-    }
-
-    [Fact]
-    public async Task AStoppedPlayback_MovesASeriesPlayOnToTheNextEpisode_AndItsSeasonCardsFollow()
+    public async Task AStoppedPlayback_MovesASeriesPlayOnToTheNextEpisode_AndItsSeasonsFollow()
     {
         _fixture.Series();
         var detail = await _fixture.LoadAsync(SeriesId);
         detail.Activate();
         Assert.Equal("Resume", detail.PlayLabel);
-        Assert.Equal("4 of 8 episodes", detail.Seasons.Single(s => s.Id == Season3Id).Caption);
+        Assert.Equal(4, detail.SeasonList!.Single(s => s.ContentId == Season3Id).UserData?.WatchedCount);
         _fixture.Get(ItemPath(SeriesId), Ok(SeriesNext)).Get(SeasonsPath(SeriesId), Ok(SeasonsNext));
 
         await StopPlaybackAsync(detail);
 
         Assert.Equal("Play Next", detail.PlayButtonText);
         Assert.Equal(Episode2Id, detail.PlayTargetId);
-        Assert.Equal("5 of 8 episodes", detail.Seasons.Single(s => s.Id == Season3Id).Caption);
+        Assert.Equal(5, detail.SeasonList!.Single(s => s.ContentId == Season3Id).UserData?.WatchedCount);
     }
 
     [Fact]
@@ -153,8 +122,9 @@ public sealed class ItemDetailWatchStateTests
         await StopPlaybackAsync(detail);
 
         Assert.Equal(0.75, detail.Episodes[1].Card.Progress);
-        Assert.Equal("Resume", detail.PlayLabel);
-        Assert.Equal(Episode2Id, detail.PlayTargetId);
+        // A season's Play stays its first episode's.
+        Assert.Equal("Play First Episode", detail.PlayLabel);
+        Assert.Equal(EpisodeId, detail.PlayTargetId);
     }
 
     [Fact]
@@ -252,7 +222,7 @@ public sealed class ItemDetailWatchStateTests
         await detail.Refreshing;
 
         Assert.Equal(2, _fixture.Silo.SentTo(HttpMethod.Get, SeasonsPath(SeriesId)).Count);
-        Assert.Equal("5 of 8 episodes", detail.Seasons.Single(s => s.Id == Season3Id).Caption);
+        Assert.Equal(5, detail.SeasonList!.Single(s => s.ContentId == Season3Id).UserData?.WatchedCount);
         Assert.Equal("Play Next", detail.PlayLabel);
     }
 
@@ -316,17 +286,17 @@ public sealed class ItemDetailWatchStateTests
         var detail = await _fixture.LoadAsync(Season3Id);
         detail.Activate();
         // The season's own state comes, its episodes do not.
-        _fixture.Get(ItemPath(Season3Id), Ok(SeasonStarted)).Get(SeasonItemEpisodesPath(Season3Id), Busy());
+        _fixture.Get(ItemPath(Season3Id), Ok(SeasonWatched)).Get(SeasonItemEpisodesPath(Season3Id), Busy());
 
         await StopPlaybackAsync(detail);
 
-        Assert.Equal("Play First Episode", detail.PlayLabel);
+        Assert.False(detail.IsWatched);
         Assert.Equal(0.5, detail.Episodes[1].Card.Progress);
 
         _fixture.Get(SeasonItemEpisodesPath(Season3Id), Ok(SeasonEpisodesOn));
         await StopPlaybackAsync(detail);
 
-        Assert.Equal("Resume", detail.PlayLabel);
+        Assert.True(detail.IsWatched);
         Assert.Equal(0.75, detail.Episodes[1].Card.Progress);
     }
 

@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    The player's seek bar as Silo's web player draws it: a thin track, lighter where the player holds the stream
-    (SeekBar.Buffered.cs), with the played part in white over the tinted marked parts (intro, recap, credits,
-    preview), a tick where each chapter starts. Under the pointer the track
-    thickens, a thumb appears and a bubble above it shows a picture of that moment (SeekBar.Preview.cs), the part and
-    its range, the time and the chapter; the part under the pointer stands out with a white ring. The whole row is the
-    hit area.
+    The player's seek bar as Silo's web player draws it: a track cut where chapters start (SeekBar.Track.cs), lighter
+    where the player holds the stream, the played part in the accent colour, and the marked parts (intro, recap, credits,
+    preview) tinted over it. The thumb always shows, so a paused picture says where it is. Under the pointer the track
+    thickens, a hairline marks the place and a bubble above it shows a picture of that moment (SeekBar.Preview.cs), the
+    part and its range, the time and the chapter; the part under the pointer gets a white ring. The whole row is the hit
+    area.
 -->
 <UserControl
     x:Class="Granary.App.Controls.SeekBar"
@@ -13,84 +13,94 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     IsTabStop="True"
     UseSystemFocusVisuals="True"
-    FocusVisualMargin="-6,0"
-    CornerRadius="8"
-    Height="36">
+    FocusVisualPrimaryBrush="{StaticResource SiloHudLampBrush}"
+    FocusVisualSecondaryBrush="#99000000"
+    CornerRadius="6"
+    Height="44">
 
-    <Grid Background="Transparent">
-        <Grid x:Name="Track" Height="3" VerticalAlignment="Center" CenterPoint="0,1.5,0" CornerRadius="1.5"
-              Background="{StaticResource SiloPlayerTrackBrush}">
+    <Grid Background="Transparent" Padding="6,0">
+        <!-- The web's order: buffered ranges, the played part, marked parts. -->
+        <Grid x:Name="Track" Height="6" VerticalAlignment="Center" CenterPoint="0,3,0">
+            <Grid.ScaleTransition>
+                <Vector3Transition Duration="0:0:0.18" />
+            </Grid.ScaleTransition>
+            <Grid x:Name="BaseParts" />
+            <Grid x:Name="BufferedParts" />
+            <Grid x:Name="PlayedParts" />
+            <Grid x:Name="Regions" />
+            <!-- On a TV channel: what lies past where the channel is, out of reach (SeekBar.Edge.cs). -->
+            <Border x:Name="PastEdge" HorizontalAlignment="Right" CornerRadius="0,3,3,0" Background="#99000000" Visibility="Collapsed" />
+        </Grid>
+        <Border x:Name="EdgeLine" Width="2" Height="12" CornerRadius="1" HorizontalAlignment="Left" VerticalAlignment="Center"
+                Background="{StaticResource SiloHudLampBrush}" IsHitTestVisible="False" Visibility="Collapsed" />
+        <Border x:Name="RegionHighlight" Height="11" VerticalAlignment="Center" HorizontalAlignment="Left" CornerRadius="5.5"
+                BorderThickness="1" BorderBrush="#CCFFFFFF" IsHitTestVisible="False" Visibility="Collapsed" />
+        <!-- While markers are edited: the draft's parts, past the track (SeekBar.Editing.cs). -->
+        <Grid x:Name="EditRegions" Height="12" VerticalAlignment="Center" IsHitTestVisible="False" />
+
+        <Border x:Name="HoverLine" Width="4" Height="20" CornerRadius="2" BorderThickness="1" HorizontalAlignment="Left" VerticalAlignment="Center"
+                Background="{StaticResource SiloHudPaperBrush}" BorderBrush="#59000000" IsHitTestVisible="False" Visibility="Collapsed" />
+        <!-- Its dark ring keeps it apart from a bright picture. -->
+        <Grid x:Name="Thumb" Width="22" Height="22" HorizontalAlignment="Left" VerticalAlignment="Center" CenterPoint="11,11,0"
+              IsHitTestVisible="False">
             <Grid.ScaleTransition>
                 <Vector3Transition Duration="0:0:0.15" />
             </Grid.ScaleTransition>
-            <!-- The web's order: buffered ranges, marked parts, the played part. -->
-            <Grid x:Name="BufferedParts" />
-            <Grid x:Name="Regions" />
-            <Border x:Name="Progress" Width="0" HorizontalAlignment="Left" CornerRadius="1.5"
-                    Background="{StaticResource SiloPlayerForegroundBrush}" />
+            <Ellipse Fill="#47000000" />
+            <Ellipse Width="16" Height="16" Fill="{StaticResource SiloHudPaperBrush}" />
         </Grid>
-        <!-- Outside the track, which clips to its rounded ends: the ticks stand out above and below it. -->
-        <Grid x:Name="ChapterTicks" Height="10" VerticalAlignment="Center" IsHitTestVisible="False" />
-        <Border x:Name="RegionHighlight" Height="8" VerticalAlignment="Center" HorizontalAlignment="Left" CornerRadius="4"
-                BorderThickness="1" BorderBrush="#CCFFFFFF" IsHitTestVisible="False" Visibility="Collapsed" />
-        <!-- While markers are edited: the draft's parts, past the track (SeekBar.Editing.cs). -->
-        <Grid x:Name="EditRegions" Height="10" VerticalAlignment="Center" IsHitTestVisible="False" />
-
-        <Ellipse x:Name="Thumb" Width="14" Height="14" HorizontalAlignment="Left" VerticalAlignment="Center"
-                 Fill="{StaticResource SiloPlayerForegroundBrush}" Opacity="0">
-            <Ellipse.OpacityTransition>
-                <ScalarTransition Duration="0:0:0.15" />
-            </Ellipse.OpacityTransition>
-        </Ellipse>
         <!-- The chosen part's handles, above the thumb. -->
         <Canvas x:Name="EditHandles" VerticalAlignment="Center" HorizontalAlignment="Left" />
 
         <!-- A canvas does not clip, so the bubble can sit above the bar's own row. -->
         <Canvas VerticalAlignment="Center" HorizontalAlignment="Left" IsHitTestVisible="False">
             <!-- The caret under the bubble, its edges continuing the bubble's. -->
-            <Canvas x:Name="TipCaret" Width="10" Height="6" Opacity="0">
+            <Canvas x:Name="TipCaret" Width="12" Height="6" Opacity="0">
                 <Canvas.OpacityTransition>
                     <ScalarTransition Duration="0:0:0.1" />
                 </Canvas.OpacityTransition>
-                <Polygon Points="0,0 10,0 5,6" Fill="{StaticResource SiloPlayerPopupBrush}" />
-                <Polyline Points="0,0 5,6 10,0" Stroke="#14FFFFFF" StrokeThickness="1" />
+                <Polygon Points="0,0 12,0 6,6" Fill="{StaticResource SiloHudPanelBrush}" />
             </Canvas>
-            <Border x:Name="Tip" CornerRadius="8" BorderThickness="1" Opacity="0"
-                    Background="{StaticResource SiloPlayerPopupBrush}" BorderBrush="#14FFFFFF">
+            <Border x:Name="Tip" CornerRadius="12" BorderThickness="1" Opacity="0"
+                    Background="{StaticResource SiloHudPanelBrush}" BorderBrush="{StaticResource SiloHudHairlineBrush}">
                 <Border.OpacityTransition>
                     <ScalarTransition Duration="0:0:0.1" />
                 </Border.OpacityTransition>
                 <StackPanel>
-                <Grid x:Name="TipPicture" Width="174" Visibility="Collapsed">
-                    <!-- The web's placeholder: a faint film frame on a faint gradient. -->
-                    <Grid>
-                        <Grid.Background>
-                            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                                <GradientStop Offset="0" Color="#0FFFFFFF" />
-                                <GradientStop Offset="1" Color="#05FFFFFF" />
-                            </LinearGradientBrush>
-                        </Grid.Background>
-                        <FontIcon Glyph="&#xE8B2;" FontSize="20" Foreground="#1FFFFFFF" />
+                    <Grid x:Name="TipPicture" Width="190" Visibility="Collapsed">
+                        <!-- The web's placeholder: a faint film frame on a faint gradient. -->
+                        <Grid>
+                            <Grid.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                    <GradientStop Offset="0" Color="#0FFFFFFF" />
+                                    <GradientStop Offset="1" Color="#05FFFFFF" />
+                                </LinearGradientBrush>
+                            </Grid.Background>
+                            <FontIcon Glyph="&#xE8B2;" FontSize="20" Foreground="#1FFFFFFF" />
+                        </Grid>
+                        <Image x:Name="TipImage" Stretch="UniformToFill" ImageFailed="OnTipImageFailed" />
+                        <Canvas x:Name="TipTile" Background="Black" Visibility="Collapsed">
+                            <Image x:Name="TipTileImage" Stretch="Fill" />
+                        </Canvas>
                     </Grid>
-                    <Image x:Name="TipImage" Stretch="UniformToFill" ImageFailed="OnTipImageFailed" />
-                    <Canvas x:Name="TipTile" Background="Black" Visibility="Collapsed">
-                        <Image x:Name="TipTileImage" Stretch="Fill" />
-                    </Canvas>
-                </Grid>
-                <StackPanel x:Name="TipLines" MinHeight="26" Padding="10,6" VerticalAlignment="Center" Spacing="2">
-                    <!-- The marked part under the pointer: a dot in its colour, its name and its range. -->
-                    <StackPanel x:Name="TipRegion" Orientation="Horizontal" Spacing="6" Visibility="Collapsed">
-                        <Ellipse x:Name="TipRegionDot" Width="6" Height="6" VerticalAlignment="Center" />
-                        <TextBlock x:Name="TipRegionName" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" FontSize="11"
-                                   Foreground="{StaticResource SiloPlayerForegroundBrush}" />
-                        <TextBlock x:Name="TipRegionRange" FontSize="11" Typography.NumeralAlignment="Tabular" Foreground="#73FFFFFF" />
+                    <StackPanel x:Name="TipLines" Padding="12,8" VerticalAlignment="Center" Spacing="2">
+                        <!-- The marked part under the pointer: a dot in its colour, its name and its range. -->
+                        <StackPanel x:Name="TipRegion" Orientation="Horizontal" Spacing="6" Margin="0,0,0,2" Visibility="Collapsed">
+                            <Ellipse x:Name="TipRegionDot" Width="8" Height="8" VerticalAlignment="Center" />
+                            <TextBlock x:Name="TipRegionName" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" FontSize="12"
+                                       Foreground="{StaticResource SiloHudPaperBrush}" />
+                            <TextBlock x:Name="TipRegionRange" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" FontSize="12"
+                                       Typography.NumeralAlignment="Tabular" Foreground="{StaticResource SiloHudAshBrush}" />
+                        </StackPanel>
+                        <!-- Over a dragged end of a marked part: "Intro Start". -->
+                        <TextBlock x:Name="TipEdge" FontFamily="{StaticResource SiloFontMedium}" FontWeight="Medium" FontSize="12" TextAlignment="Center"
+                                   Foreground="{StaticResource SiloHudAshBrush}" Visibility="Collapsed" />
+                        <TextBlock x:Name="TipText" Typography.NumeralAlignment="Tabular"
+                                   FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" FontSize="14"
+                                   Foreground="{StaticResource SiloHudPaperBrush}" />
+                        <TextBlock x:Name="TipChapter" MaxWidth="166" FontSize="12" TextTrimming="CharacterEllipsis"
+                                   Foreground="{StaticResource SiloHudAshBrush}" Visibility="Collapsed" />
                     </StackPanel>
-                    <TextBlock x:Name="TipText" Typography.NumeralAlignment="Tabular"
-                               FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" FontSize="12"
-                               Foreground="{StaticResource SiloPlayerForegroundBrush}" />
-                    <TextBlock x:Name="TipChapter" MaxWidth="154" FontSize="11" TextTrimming="CharacterEllipsis" Foreground="#80FFFFFF"
-                               Visibility="Collapsed" />
-                </StackPanel>
                 </StackPanel>
             </Border>
         </Canvas>

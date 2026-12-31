@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    At the player's top right while a channel is on (the web's ChannelOverlay.tsx and ChannelBar.tsx): the star, the channel
+    before and after, and the list of channels. It stays while a channel is tuned, so the buttons keep their place and the focus; the star waits for the
+    picture.
+-->
+<UserControl
+    x:Class="Granary.App.Controls.LiveTv.ChannelBar"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:Granary.App.Controls"
+    xmlns:t="using:Granary.Core.Texts"
+    IsTabStop="False">
+    <UserControl.Resources>
+        <ResourceDictionary Source="ms-appx:///Themes/SiloHud.xaml" />
+    </UserControl.Resources>
+
+    <Border CornerRadius="16" Padding="4" BorderThickness="1" Background="{StaticResource SiloHudPanelBrush}" BorderBrush="{StaticResource SiloHudHairlineBrush}">
+        <StackPanel Orientation="Horizontal" Spacing="{x:Bind Gap(IsTight), Mode=OneWay}" XYFocusKeyboardNavigation="Enabled">
+            <Button x:Name="FavoriteButton" Style="{StaticResource SiloHudIconButtonStyle}" Click="OnFavoriteClick"
+                    Visibility="{x:Bind ShowsStar(IsCovered, Watch.HasFavorite), Mode=OneWay}"
+                    AutomationProperties.Name="{x:Bind Watch.FavoriteLabel, Mode=OneWay}" ToolTipService.ToolTip="{x:Bind Watch.FavoriteLabel, Mode=OneWay}">
+                <Grid>
+                    <controls:HudIcon Shape="Star" Size="22" Visibility="{x:Bind Not(Watch.IsFavorite), Mode=OneWay}" />
+                    <controls:HudIcon Shape="StarFilled" Size="22" Foreground="{StaticResource SiloWarningBrush}"
+                              Visibility="{x:Bind Watch.IsFavorite, Mode=OneWay}" />
+                </Grid>
+            </Button>
+            <Button x:Name="DownButton" Style="{StaticResource SiloHudIconButtonStyle}" Click="OnDownClick"
+                    AutomationProperties.Name="{x:Bind t:AppText.Get('web.tv.player.channelDown')}" AutomationProperties.AcceleratorKey="PageDown"
+                    ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.tv.player.channelDown')}">
+                <controls:HudIcon Shape="ChevronDown" Size="22" Opacity="{x:Bind Dimmed(Watch.CanGoDown), Mode=OneWay}" />
+            </Button>
+            <Button x:Name="UpButton" Style="{StaticResource SiloHudIconButtonStyle}" Click="OnUpClick"
+                    AutomationProperties.Name="{x:Bind t:AppText.Get('web.tv.player.channelUp')}" AutomationProperties.AcceleratorKey="PageUp"
+                    ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.tv.player.channelUp')}">
+                <controls:HudIcon Shape="ChevronUp" Size="22" Opacity="{x:Bind Dimmed(Watch.CanGoUp), Mode=OneWay}" />
+            </Button>
+            <!-- The word goes on a narrow player, and is cut short in a long language. -->
+            <Button x:Name="ChannelsButton" Style="{StaticResource SiloHudIconButtonStyle}" Padding="{x:Bind WordPadding(IsNarrow), Mode=OneWay}"
+                    Command="{x:Bind Watch.OpenListCommand, Mode=OneWay}" Visibility="{x:Bind Watch.HasChannels, Mode=OneWay}"
+                    AutomationProperties.Name="{x:Bind t:AppText.Get('web.tv.player.channels')}" ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.tv.player.channels')}">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <controls:HudIcon Shape="Chapters" Size="22" />
+                    <TextBlock Text="{x:Bind t:AppText.Get('web.tv.player.channels')}" FontSize="14" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold"
+                               VerticalAlignment="Center" TextTrimming="CharacterEllipsis" MaxWidth="{x:Bind WidestWord, Mode=OneWay}"
+                               Visibility="{x:Bind Not(IsNarrow), Mode=OneWay}" />
+                </StackPanel>
+            </Button>
+        </StackPanel>
+    </Border>
+</UserControl>

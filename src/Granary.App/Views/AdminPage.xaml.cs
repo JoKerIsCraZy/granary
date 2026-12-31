@@ -49,6 +49,8 @@ public sealed partial class AdminPage : Page, IDockSpace, IPadSections
 
     public string ManageHeading => AppText.Upper(AppText.Get("web.admin.shell.nav.section.manage"));
 
+    public string ConfigureHeading => AppText.Upper(AppText.Get("web.admin.shell.nav.section.configure"));
+
     public string BuildHeading => AppText.Upper(AppText.Get("web.admin.shell.sidebar.build.heading"));
 
     protected override async void OnNavigatedTo(NavigationEventArgs e)
@@ -110,7 +112,7 @@ public sealed partial class AdminPage : Page, IDockSpace, IPadSections
     }
 
     // The sidebar's sections are lists of their own that share one pick.
-    private ListView[] Lists => [Pages, ManagePages];
+    private ListView[] Lists => [Pages, ManagePages, ConfigurePages];
 
     private async void OnPageSelected(object sender, SelectionChangedEventArgs e)
     {
@@ -128,10 +130,20 @@ public sealed partial class AdminPage : Page, IDockSpace, IPadSections
         {
             switch (page)
             {
+                case AdminPages.Tasks:
+                    var tasks = new AdminTasksView();
+                    Show(tasks);
+                    await tasks.ActivateAsync();
+                    break;
                 case AdminPages.Activity:
                     _activity ??= new AdminActivityView();
                     Show(_activity);
                     await _activity.ActivateAsync();
+                    break;
+                case AdminPages.Logs:
+                    var logs = new AdminLogsView(TakeLogSession());
+                    Show(logs);
+                    await logs.ActivateAsync();
                     break;
                 case AdminPages.Insights:
                     if (_insights is null)
@@ -147,10 +159,21 @@ public sealed partial class AdminPage : Page, IDockSpace, IPadSections
                     Show(_insights);
                     await _insights.ActivateAsync();
                     break;
+                case AdminPages.Diagnostics:
+                    var diagnostics = new AdminDiagnosticsView();
+                    diagnostics.SessionRequested += (_, id) => OpenPlaybackLog(diagnostics.ViewModel.Server, id);
+                    Show(diagnostics);
+                    await diagnostics.ActivateAsync();
+                    break;
                 case AdminPages.Issues:
                     _issues = new AdminIssuesView(Issues, () => PageScroller.ChangeView(null, 0, null, disableAnimation: true));
                     Show(_issues);
                     await Issues.EnterQueueAsync();
+                    break;
+                case AdminPages.Libraries:
+                    var libraries = new AdminLibrariesView();
+                    Show(libraries);
+                    await libraries.ActivateAsync();
                     break;
                 case AdminPages.Users:
                     var requested = _requestedAccount;
@@ -163,10 +186,26 @@ public sealed partial class AdminPage : Page, IDockSpace, IPadSections
                         OpenUser(users, requested);
                     }
                     break;
+                case AdminPages.Devices:
+                    var devices = new AdminDevicesView();
+                    devices.JumpRequested += ShowAdminPages;
+                    devices.UserRequested += id =>
+                    {
+                        _requestedAccount = id;
+                        Open(AdminPages.Users);
+                    };
+                    Show(devices);
+                    await devices.ActivateAsync();
+                    break;
                 case AdminPages.Requests:
                     _requests = new AdminRequestsView();
                     Show(_requests);
                     await _requests.ActivateAsync();
+                    break;
+                case AdminPages.Downloads:
+                    var downloads = new AdminDownloadsView();
+                    Show(downloads);
+                    await downloads.ActivateAsync();
                     break;
                 default:
                     _dashboard ??= CreateDashboard();
@@ -193,14 +232,38 @@ public sealed partial class AdminPage : Page, IDockSpace, IPadSections
     private void DeactivateAll()
     {
         _navigation++;
+        if (PageHost.Content is AdminLogsView logs)
+        {
+            logs.Deactivate();
+        }
         _requests?.Deactivate();
         _requests = null;
+        if (PageHost.Content is AdminDiagnosticsView diagnostics)
+        {
+            diagnostics.Deactivate();
+        }
         _dashboard?.Deactivate();
         _activity?.Deactivate();
+        if (PageHost.Content is AdminTasksView tasks)
+        {
+            tasks.Deactivate();
+        }
         _insights?.Deactivate();
+        if (PageHost.Content is AdminDownloadsView downloads)
+        {
+            downloads.Deactivate();
+        }
         _issues?.Release();
         _issues = null;
+        if (PageHost.Content is AdminLibrariesView libraries)
+        {
+            libraries.Deactivate();
+        }
         _users?.Deactivate();
+        if (PageHost.Content is AdminDevicesView devices)
+        {
+            devices.Deactivate();
+        }
         CloseDetail();
     }
 

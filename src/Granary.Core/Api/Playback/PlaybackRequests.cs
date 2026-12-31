@@ -66,6 +66,12 @@ public sealed record PlaybackStartRequest
     /// <summary>The user's bandwidth cap, 100 to 1,000,000.</summary>
     public int? BandwidthCapKbps { get; init; }
 
+    /// <summary><c>tv</c> for a scheduled channel's program, which needs <see cref="ProgressPersistence"/> <c>client</c>; null for a title.</summary>
+    public string? Origin { get; init; }
+
+    /// <summary><c>client</c> keeps the play out of the profile's history and Continue Watching; null for the server's own.</summary>
+    public string? ProgressPersistence { get; init; }
+
     /// <summary>From <see cref="PlaybackClientReport.ClientCapabilities"/>.</summary>
     public required ClientCapabilities ClientCapabilities { get; init; }
 

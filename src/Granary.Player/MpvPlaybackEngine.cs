@@ -22,6 +22,9 @@ public sealed partial class MpvPlaybackEngine : IPlaybackEngine, ICompositionVid
     // The video track that plays; mpv says it may have changed whenever the tracks or their choice change.
     private const string VideoTrackProperty = "current-tracks/video";
 
+    // The shape the picture is shown in, after its pixels' own and any filter; not available without a picture.
+    private const string PictureAspectProperty = "video-out-params/aspect";
+
     private const string AudioDelayOption = "audio-delay";
 
     private readonly ILogger<MpvPlaybackEngine> _logger;
@@ -165,6 +168,11 @@ public sealed partial class MpvPlaybackEngine : IPlaybackEngine, ICompositionVid
         if (source.SubtitleStream is { } subtitle)
         {
             yield return "sid=" + (subtitle > 0 ? subtitle.ToString(CultureInfo.InvariantCulture) : "no");
+        }
+        if (source.LiveSegmentsFromEnd is { } fromEnd)
+        {
+            // FFmpeg's HLS reader: it starts three segments before the end, and heeds the playlist's own start only when told.
+            yield return "demuxer-lavf-o=" + (fromEnd > 0 ? "live_start_index=-" + fromEnd.ToString(CultureInfo.InvariantCulture) : "prefer_x_start=1");
         }
     }
 
@@ -695,6 +703,9 @@ public sealed partial class MpvPlaybackEngine : IPlaybackEngine, ICompositionVid
                 break;
             case CacheStateProperty:
                 _bufferedReads.Signal();
+                break;
+            case PictureAspectProperty:
+                Update(s => s with { PictureAspect = value as double? ?? 0 }, force: true);
                 break;
             case VideoTrackProperty:
                 FollowVideoTrack();

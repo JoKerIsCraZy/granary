@@ -128,6 +128,10 @@ public sealed class MpvPlaybackEngineTests : IDisposable
         Assert.Equal(["start=12.5", "aid=2", "sid=no"], MpvPlaybackEngine.PerFileOptions(source));
         Assert.Equal(["aid=auto", "sid=3"], MpvPlaybackEngine.PerFileOptions(source with { Start = null, AudioStream = null, SubtitleStream = 3 }));
         Assert.Equal(["aid=auto"], MpvPlaybackEngine.PerFileOptions(MediaSource.Local(@"C:\clip.mkv")));
+        // A live channel: where its playlist says, or so many segments from its end.
+        var live = MediaSource.Local("live");
+        Assert.Equal("demuxer-lavf-o=prefer_x_start=1", MpvPlaybackEngine.PerFileOptions(live with { LiveSegmentsFromEnd = 0 }).Last());
+        Assert.Equal("demuxer-lavf-o=live_start_index=-60", MpvPlaybackEngine.PerFileOptions(live with { LiveSegmentsFromEnd = 60 }).Last());
     }
 
     [Fact]
@@ -431,6 +435,33 @@ public sealed class MpvPlaybackEngineTests : IDisposable
 
         var state = await loaded.Task.WaitAsync(Timeout, TestContext.Current.CancellationToken);
         Assert.True(state.IsAudioOnly);
+    }
+
+    [Fact]
+    public async Task AVideoFile_SaysTheShapeOfItsPicture()
+    {
+        using var engine = CreateEngine();
+        var shaped = new TaskCompletionSource<double?>(TaskCreationOptions.RunContinuationsAsynchronously);
+        engine.StateChanged += (_, s) =>
+        {
+            if (s.PictureAspect > 0)
+            {
+                shaped.TrySetResult(s.PictureAspect);
+            }
+        };
+        engine.Ended += (_, e) =>
+        {
+            if (e.Reason == PlaybackEndReason.Error)
+            {
+                shaped.TrySetResult(null);
+            }
+        };
+        Assert.Equal(0, engine.Current.PictureAspect);
+        engine.Load(MediaSource.Local(TempY4m(3.0)));
+
+        double? aspect = await shaped.Task.WaitAsync(Timeout, TestContext.Current.CancellationToken);
+        Assert.SkipUnless(aspect is not null, "This libmpv cannot read YUV4MPEG2.");
+        Assert.Equal(1, aspect);
     }
 
     [Fact]

@@ -14,9 +14,8 @@
     </UserControl.Resources>
 
     <StackPanel>
-        <TextBlock Text="{x:Bind t:AppText.Get('web.settings.playback.title')}" Style="{StaticResource SiloSettingsPageTitleStyle}" AutomationProperties.HeadingLevel="Level1" />
-        <TextBlock Margin="0,8,0,32" Style="{StaticResource SiloSettingsMutedTextStyle}" FontSize="14"
-                   Text="{x:Bind t:AppText.Get('web.settings.playback.subtitle')}" />
+        <controls:PageHeader Margin="0,0,0,32" Title="{x:Bind t:AppText.Get('web.settings.playback.title')}"
+                             Subtitle="{x:Bind t:AppText.Get('web.settings.playback.subtitle')}" />
         <InfoBar IsOpen="{x:Bind controls:SettingsText.Has(ViewModel.ErrorMessage), Mode=OneWay}" Severity="Error" IsClosable="False"
                  Message="{x:Bind ViewModel.ErrorMessage, Mode=OneWay}" Margin="0,0,0,16" />
 
@@ -343,13 +342,35 @@
 
         <controls:SettingsGroup Title="{x:Bind t:AppText.Get('web.settings.playback.nextEpisode.title')}">
             <StackPanel>
-                <controls:SettingsRow Style="{StaticResource SiloSettingsFirstRowStyle}" Label="{x:Bind t:AppText.Get('web.settings.playback.nextEpisode.previewLabel')}"
-                                      Description="{x:Bind t:AppText.Get('web.settings.playback.nextEpisode.previewDescription')}">
-                    <ToggleSwitch Style="{StaticResource SiloSettingsSwitchStyle}" IsOn="{x:Bind ViewModel.StartNextAtPreview, Mode=TwoWay}" />
+                <controls:SettingsRow Style="{StaticResource SiloSettingsFirstRowStyle}" Label="{x:Bind t:AppText.Get('settings.nextUp.title')}"
+                                      Description="{x:Bind t:AppText.Get('settingsManifest.playback.next_up_prompt_seconds.description')}">
+                    <ComboBox Style="{StaticResource SiloSettingsComboBoxStyle}" ItemsSource="{x:Bind ViewModel.NextUpChoices, Mode=OneWay}"
+                              SelectedItem="{x:Bind ViewModel.SelectedNextUp, Mode=TwoWay}" />
                 </controls:SettingsRow>
                 <controls:SettingsRow Label="{x:Bind t:AppText.Get('settingsManifest.playback.auto_play_next.label')}"
                                       Description="{x:Bind t:AppText.Get('web.settings.playback.autoPlayNext.description')}">
                     <ToggleSwitch Style="{StaticResource SiloSettingsSwitchStyle}" IsOn="{x:Bind ViewModel.AutoPlayNext, Mode=TwoWay}" />
+                </controls:SettingsRow>
+            </StackPanel>
+        </controls:SettingsGroup>
+
+        <!-- How channels play, for a profile that has Live TV (the web's LiveBufferSetting.tsx): each row where the server knows the setting. -->
+        <controls:SettingsGroup Title="{x:Bind t:AppText.Get('web.tv.title')}" Visibility="{x:Bind LiveTv.IsShown, Mode=OneWay}">
+            <StackPanel>
+                <InfoBar IsOpen="{x:Bind controls:SettingsText.Has(LiveTv.ErrorMessage), Mode=OneWay}" Severity="Error" IsClosable="False"
+                         Message="{x:Bind LiveTv.ErrorMessage, Mode=OneWay}" Margin="0,0,0,16" />
+                <controls:SettingsRow Style="{StaticResource SiloSettingsFirstRowStyle}" Label="{x:Bind t:AppText.Get('settingsManifest.tv.live_buffer_seconds.label')}"
+                                      Description="{x:Bind t:AppText.Get('settingsManifest.tv.live_buffer_seconds.description')}"
+                                      Visibility="{x:Bind LiveTv.ShowsBuffer, Mode=OneWay}">
+                    <ComboBox Style="{StaticResource SiloSettingsComboBoxStyle}" ItemsSource="{x:Bind LiveTv.BufferChoices, Mode=OneWay}"
+                              SelectedItem="{x:Bind LiveTv.SelectedBuffer, Mode=TwoWay}"
+                              AutomationProperties.Name="{x:Bind t:AppText.Get('settingsManifest.tv.live_buffer_seconds.label')}" />
+                </controls:SettingsRow>
+                <controls:SettingsRow Style="{x:Bind LogosRowStyle(LiveTv.ShowsBuffer), Mode=OneWay}" Label="{x:Bind t:AppText.Get('settingsManifest.tv.on_screen_logos.label')}"
+                                      Description="{x:Bind t:AppText.Get('settingsManifest.tv.on_screen_logos.description')}"
+                                      Visibility="{x:Bind LiveTv.ShowsLogos, Mode=OneWay}">
+                    <ToggleSwitch Style="{StaticResource SiloSettingsSwitchStyle}" IsOn="{x:Bind LiveTv.ShowsScreenLogos, Mode=TwoWay}"
+                                  AutomationProperties.Name="{x:Bind t:AppText.Get('settingsManifest.tv.on_screen_logos.label')}" />
                 </controls:SettingsRow>
             </StackPanel>
         </controls:SettingsGroup>

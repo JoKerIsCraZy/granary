@@ -190,8 +190,7 @@ public sealed class UpNextSource(CatalogApi catalog, ISessionManager session, Im
             [
                 .. row.Items
                     .Where(item => HomeRowRules.Shows(row.SectionType, item) && (exceptSeriesId is null || (item.SeriesId != exceptSeriesId && item.ContentId != exceptSeriesId)))
-                    // A click on an On Deck card plays it, so its lines are no links to its page or its series.
-                    .Select(item => MediaCardFactory.ForSection(row, item, server) with { Links = CardLines.None, HeadingId = null }),
+                    .Select(item => MediaCardFactory.OnDeck(item, server)),
             ];
         }
         catch (Exception ex) when (ApiFailureText.IsRequestFailure(ex, cancellationToken))

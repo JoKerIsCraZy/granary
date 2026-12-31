@@ -61,6 +61,24 @@ public sealed partial class SettingsMarkupTests
     }
 
     [Fact]
+    public void ThePageHeadersSubtitle_IsThePagesDescription()
+    {
+        var page = SettingsMarkup.ReadPage(Open + """
+            <StackPanel>
+              <controls:PageHeader Title="{x:Bind t:AppText.Get('playback.title')}" Subtitle="{x:Bind t:AppText.Get('playback.subtitle')}">
+                <controls:PageHeader.Actions>
+                  <Button AutomationProperties.Name="{x:Bind t:AppText.Get('playback.refresh')}" />
+                </controls:PageHeader.Actions>
+              </controls:PageHeader>
+            </StackPanel>
+            """ + Close);
+
+        Assert.Equal("playback.subtitle", page.DescriptionKey);
+        // The title is the page's own name; its buttons are found as any other control.
+        Assert.Equal(["playback.refresh"], page.Entries.Select(entry => entry.LabelKey));
+    }
+
+    [Fact]
     public void WhatATemplateOrTheResourcesHold_IsLeftOut()
     {
         var page = SettingsMarkup.ReadPage(Open + """
@@ -150,7 +168,7 @@ public sealed partial class SettingsMarkupTests
         Assert.Equal(
             [
                 ("Pages", "playback subtitles"),
-                ("AppearancePages", "interface title-pages accessibility"),
+                ("AppearancePages", "interface home-screen title-pages accessibility"),
                 ("AccountPages", "profiles devices"),
                 ("AppPages", "servers downloads about"),
             ],

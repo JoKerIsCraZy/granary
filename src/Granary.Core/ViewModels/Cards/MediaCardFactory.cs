@@ -50,19 +50,25 @@ public static class MediaCardFactory
             HeadingId = item.Type == CatalogItemTypes.Episode ? SeriesOf(item) : null,
             ImageUrl = ArtworkUrl.Resolve(serverBase, item.PosterUrl) ?? ArtworkUrl.Resolve(serverBase, item.BackdropUrl),
             ImageThumbhash = ArtworkUrl.Resolve(serverBase, item.PosterUrl) is not null ? item.PosterThumbhash : item.BackdropThumbhash,
-            // The poster's top right corner is the watch status's (the web's CardWatchStatus on ItemCard and SectionItemCard,
-            // silo-server docs/architecture/card-overlays.md): every poster of a matched title has it, a wide card never. A
-            // manga's card has its own counts there.
+            // The poster's top right corner is the watch status's (the web's CardOverlays on ItemCard and SectionItemCard,
+            // silo-server docs/architecture/card-overlays.md): every poster of a matched title has it. A manga's card has its
+            // own counts there.
             ShowsWatchedMark = hasWatchStatus,
             EpisodesLeft = hasWatchStatus
                 ? EpisodesLeft(item.UserState?.Played == true, item.UserState?.WatchedCount ?? 0, item.UserState?.UnplayedCount ?? 0)
+                : null,
+            UnstartedEpisodes = hasWatchStatus
+                ? UnstartedEpisodes(item.UserState?.Played == true, item.UserState?.WatchedCount, item.UserState?.UnplayedCount ?? 0)
                 : null,
         }, item);
     }
 
     // The web's remainingEpisodes: the episodes a started, unfinished series or season has left. An untouched one has
-    // none: its count would be on every new show.
+    // none: its count would be on every new show, unless the profile asks for it (UnstartedEpisodes).
     private static int? EpisodesLeft(bool played, int watched, int left) => !played && watched > 0 && left > 0 ? left : null;
+
+    // The web's unstartedEpisodeCount: the episodes of a series or season not started.
+    private static int? UnstartedEpisodes(bool played, int? watched, int left) => !played && watched == 0 && left > 0 ? left : null;
 
     /// <summary>
     /// "ted" / "Season 1 Episode 1 • Schulanfang" / "18 min left", as on the web's Continue Watching row. The first episode of
@@ -92,34 +98,60 @@ public static class MediaCardFactory
             ImageUrl = ArtworkUrl.Resolve(serverBase, item.BackdropUrl) ?? ArtworkUrl.Resolve(serverBase, item.PosterUrl),
             ImageThumbhash = showsBackdrop ? item.BackdropThumbhash : item.PosterThumbhash,
             BlursImage = spoilers.HidesImage(item, showsBackdrop),
+            // The check alone, for a title begun again: a wide card never counts episodes.
+            ShowsWatchedMark = true,
         }, item);
     }
 
     /// <summary>
-    /// A season poster: "Staffel 3" with "4 of 8 episodes" and the season's progress; a season without a name of its own is
-    /// "Season 3" in the language on screen, as the web's SeasonCarousel names it (getSeasonDisplayTitle). Its corner has
-    /// the check once watched, or the episodes left once started (the web's CardWatchStatus, from the season's rollup).
+    /// "MobLand" / "S2:E6 · A Different Corner" / "18 min left", an On Deck card of the player's Playing Next screen, as the
+    /// web's <c>OnDeckCarousel</c>. A click plays it, so its lines are no links to its page or its series.
     /// </summary>
-    public static MediaCard Season(Season season, Uri serverBase)
+    public static MediaCard OnDeck(CatalogItemBase item, Uri serverBase)
     {
-        int watched = season.UserData?.WatchedCount ?? 0;
-        bool played = season.UserData?.Played == true;
-        return new MediaCard(season.ContentId, CatalogItemTypes.Season,
-            DetailText.SeasonDisplayTitle(season.SeasonNumber, season.Title, season.IsSpecials == true))
+        var card = Landscape(item, serverBase);
+        int left = item.DurationSeconds is > 0 and var duration
+            ? (int)Math.Round((duration - (item.PositionSeconds ?? 0)) / 60, MidpointRounding.AwayFromZero)
+            : 0;
+        return card with
+        {
+            Subtitle = item.SeasonNumber is { } season && item.EpisodeNumber is { } episode ? DeckEpisodeLine(item, season, episode) : null,
+            // A next episode not started has no time left; the row it comes from calls it "Next Episode".
+            Caption = left > 0 && item.PositionSeconds is > 0
+                ? AppText.Get("web.player.upNext.minutesLeft", ("count", left), ("minutes", left))
+                : item.ItemSource == ItemSources.NextUp ? card.Caption : null,
+            Links = CardLines.None,
+            HeadingId = null,
+        };
+    }
+
+    // The title is in the card's first line already when the series is not known.
+    private static string DeckEpisodeLine(CatalogItemBase item, int season, int episode) =>
+        !string.IsNullOrEmpty(item.SeriesTitle) && DetailText.OwnEpisodeTitle(episode, item.Title) is { } title
+            ? AppText.Get("web.player.episode.codeWithTitle", ("season", season), ("episode", episode), ("title", title))
+            : AppText.Get("web.player.episode.code", ("season", season), ("episode", episode));
+
+    /// <summary>
+    /// The poster in a season's panel, with its badges and the watch status of its corner, as the web's <c>SeasonDetails.tsx</c>:
+    /// a picture to look at, which opens nothing.
+    /// </summary>
+    public static MediaCard SeasonPoster(CatalogItemDetail season, WatchRollup? watch, Uri serverBase)
+    {
+        ArgumentNullException.ThrowIfNull(season);
+        bool played = watch?.Played == true;
+        return new MediaCard(season.ContentId, CatalogItemTypes.Season, DetailText.SeasonLabel(season.SeasonNumber ?? 0))
         {
             Shape = MediaCardShape.Poster,
-            Caption = watched > 0 && watched < season.EpisodeCount
-                ? AppText.Get("web.detail.seasons.watchedProgress", ("count", season.EpisodeCount), ("count_text", AppText.Number(season.EpisodeCount)),
-                    ("watched", AppText.Number(watched)))
-                : AppText.Get("web.detail.seasons.episodeCount", ("count", season.EpisodeCount), ("count_text", AppText.Number(season.EpisodeCount))),
             ImageUrl = ArtworkUrl.Resolve(serverBase, season.PosterUrl),
             ImageThumbhash = season.PosterThumbhash,
-            // A season watched to the end keeps a full bar, green, as on the web.
-            Progress = season.EpisodeCount > 0 && watched > 0 ? Math.Min(1, (double)watched / season.EpisodeCount) : null,
+            // All a season's poster can say in a badge, as the web's overlayDataFromSeason.
+            Overlay = season.Availability is { } availability
+                ? new Overlays.OverlayData { AvailabilityHave = availability.Have, AvailabilityTotal = availability.Total }
+                : null,
             IsWatched = played,
             ShowsWatchedMark = true,
-            EpisodesLeft = EpisodesLeft(played, watched, season.UserData?.UnplayedCount ?? 0),
-            PlayContentId = season.PlayContentId,
+            EpisodesLeft = EpisodesLeft(played, watch?.WatchedCount ?? 0, watch?.UnplayedCount ?? 0),
+            UnstartedEpisodes = UnstartedEpisodes(played, watch?.WatchedCount, watch?.UnplayedCount ?? 0),
         };
     }
 
@@ -134,7 +166,7 @@ public static class MediaCardFactory
         ArgumentNullException.ThrowIfNull(episode);
         var meta = new[] { DetailText.EpisodesPlayed(episode), FormatDate(episode.AirDate), DetailText.Runtime(episode.Runtime) }.Where(s => s is not null);
         return new MediaCard(episode.ContentId, CatalogItemTypes.Episode,
-            $"{DetailText.EpisodeCode(episode)} · {episode.Title}")
+            DetailText.RowTitle(episode))
         {
             Shape = MediaCardShape.Landscape,
             Subtitle = string.Join(" · ", meta) is { Length: > 0 } line ? line : null,
@@ -213,6 +245,8 @@ public static class MediaCardFactory
         Studio = item.Studios.FirstOrDefault(s => !string.IsNullOrWhiteSpace(s))?.Trim(),
         Network = item.Networks.FirstOrDefault(n => !string.IsNullOrWhiteSpace(n))?.Trim(),
         ShowStatus = string.IsNullOrEmpty(item.ShowStatus) ? null : item.ShowStatus,
+        AvailabilityHave = item.Availability?.Have,
+        AvailabilityTotal = item.Availability?.Total,
     };
 
     private static Overlays.OverlayData OverlayOf(CatalogItemOverlay? summary) => new()

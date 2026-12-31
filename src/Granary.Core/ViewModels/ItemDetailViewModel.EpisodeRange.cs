@@ -1,20 +1,26 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using Granary.Core.Api.Catalog;
+using Granary.Core.Api.Images;
+using Granary.Core.Settings;
 using Granary.Core.Texts;
 using Granary.Core.ViewModels.Detail;
 using Granary.Core.ViewModels.Settings;
 
 namespace Granary.Core.ViewModels;
 
-// A file that holds several episodes (S01E04-E05): the season's listing has one row for its first episode, with the last
-// number and the later episodes (docs/api-contract.md, 7.7). That episode's page names the whole range and gives each
-// episode's description a tab when they differ; a later episode's page points to the row that plays it. As the web's
-// pages/ItemDetail/EpisodeContent.tsx and components/EpisodeParts.tsx.
+// What an episode takes from its series and its season's rows, which the page read already (the web's
+// pages/ItemDetail/EpisodeContent.tsx): the series' logo above its title, the series' backdrop and description where it has
+// none of its own, and its row. A file that holds several episodes (S01E04-E05) has one row for its first episode, with the
+// last number and the later episodes (docs/api-contract.md, 7.7): that episode names the whole range and gives each
+// episode's description a tab when they differ; a later one points to the row that plays it (components/EpisodeParts.tsx).
 public sealed partial class ItemDetailViewModel
 {
-    // The season of the episode's crumb, once the series' seasons are read; the row of several episodes the page is about.
-    private Season? _crumbSeason;
+    // The row of several episodes the page is about.
     private Episode? _rangeRow;
+
+    // The series, whose backdrop and description stand in for the episode's.
+    private CatalogItemDetail? _series;
+    private bool _showsSeriesOverview;
 
     // Each tab's description, by the episode's content id.
     private Dictionary<string, string> _partOverviews = [];
@@ -25,7 +31,7 @@ public sealed partial class ItemDetailViewModel
     /// <summary>"Part of S01E04–E05 · Title" on the page of a later episode of a row, which opens the row's page; null otherwise.</summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HasPartOf))]
-    public partial DetailCrumb? PartOf { get; private set; }
+    public partial DetailLink? PartOf { get; private set; }
 
     public bool HasPartOf => PartOf is not null;
 
@@ -54,8 +60,9 @@ public sealed partial class ItemDetailViewModel
 
     private void ResetEpisodeRange()
     {
-        _crumbSeason = null;
         _rangeRow = null;
+        _series = null;
+        _showsSeriesOverview = false;
         _partOverviews = [];
         _infoOverviewHidden = false;
         PartOf = null;
@@ -63,32 +70,70 @@ public sealed partial class ItemDetailViewModel
         SelectedOverviewPart = null;
     }
 
-    // From the season's rows as last read: the row this episode leads, or the row that plays it.
-    private void ShowEpisodeRange()
+    /// <summary>Gives an episode its series: the logo, and the backdrop and description it lacks.</summary>
+    internal void ShowSeries(CatalogItemDetail series)
+    {
+        if (_item is not { Type: CatalogItemTypes.Episode } || _serverBase is not { } server)
+        {
+            return;
+        }
+        _series = series;
+        _titleLogo = ArtworkUrl.Resolve(server, series.LogoUrl);
+        ShowTitleArt();
+        ShowBackdrop();
+        if (!HasOverviewParts)
+        {
+            ShowOwnOverview();
+        }
+    }
+
+    /// <summary>The season's rows as last read: the row this episode leads, or the row that plays it.</summary>
+    internal void ShowSeasonRows(IReadOnlyList<Episode> rows)
     {
         if (_item is not { Type: CatalogItemTypes.Episode } item)
         {
             return;
         }
-        var row = _siblings.FirstOrDefault(e => e.ContentId == _contentId && e.SpannedEpisodes.Count > 0);
-        var holder = row is null ? _siblings.FirstOrDefault(e => e.SpannedEpisodes.Any(part => part.ContentId == _contentId)) : null;
+        var row = rows.FirstOrDefault(e => e.ContentId == _contentId && e.SpannedEpisodes.Count > 0);
+        var holder = row is null ? rows.FirstOrDefault(e => e.SpannedEpisodes.Any(part => part.ContentId == _contentId)) : null;
         _rangeRow = row;
-        ShowEpisodeCrumbs(item);
+        // A row of several is named by its whole range, "S01E04–E05 · Title".
+        DisplayTitle = row is null ? DetailFacts.DisplayTitle(item) : DetailText.RowTitle(row);
         ShowMetaLine();
         PartOf = holder is null
             ? null
-            : new DetailCrumb(AppText.Get("web.detail.episodes.partOf", ("code", DetailText.EpisodeCode(holder)), ("title", holder.Title)),
-                holder.ContentId, IsFirst: true);
+            : new DetailLink(AppText.Get("web.detail.episodes.partOf", ("code", DetailText.EpisodeCode(holder)),
+                ("title", DetailText.OwnTitle(holder.EpisodeNumber, holder.Title)
+                    ?? AppText.Get("web.detail.episodes.numbered", ("episode", holder.EpisodeNumber)))),
+                holder.ContentId);
         ShowOverviewParts(item, row);
     }
 
-    private void ShowEpisodeCrumbs(CatalogItemDetail item)
+    // The episode's own backdrop, or the series' where it has none or the profile hides the still of an episode it has not
+    // started: a backdrop is too large to blur into the page.
+    private void ShowBackdrop()
     {
-        var crumbs = DetailFacts.Breadcrumbs(item, _crumbSeason, _rangeRow?.RangeEnd);
-        if (!crumbs.SequenceEqual(Breadcrumbs))
+        if (_item is not { } item || _serverBase is not { } server)
         {
-            Breadcrumbs = crumbs;
+            return;
         }
+        var source = item;
+        if (_series is { } series && (string.IsNullOrWhiteSpace(item.BackdropUrl)
+            || Spoilers.HidesImage(!IsWatched && EpisodeSpoilers.IsUnwatched(_watch), item.BackdropIsEpisodeStill)))
+        {
+            source = series;
+        }
+        BackdropUrl = ArtworkUrl.Resolve(server, source.BackdropUrl);
+        BackdropThumbhash = source.BackdropThumbhash ?? "";
+    }
+
+    private void ShowOwnOverview()
+    {
+        string own = _item?.Overview?.Trim() ?? "";
+        string shown = own.Length > 0 ? own : _series?.Overview?.Trim() ?? "";
+        _showsSeriesOverview = own.Length == 0 && shown.Length > 0;
+        Overview = shown;
+        ShowOverview();
     }
 
     // The first tab is the page's own description; a later episode's is the row's. An episode without a title is
@@ -104,17 +149,17 @@ public sealed partial class ItemDetailViewModel
                 _partOverviews = [];
                 OverviewParts = [];
                 SelectedOverviewPart = null;
-                Overview = own;
-                ShowOverview();
+                ShowOwnOverview();
             }
             return;
         }
+        _showsSeriesOverview = false;
         var parts = new List<(string Id, int Number, string Title, string Overview)> { (row.ContentId, row.EpisodeNumber, row.Title, own) };
         parts.AddRange(row.SpannedEpisodes.Select(part => (part.ContentId, part.EpisodeNumber, part.Title, part.Overview?.Trim() ?? "")));
         _partOverviews = parts.ToDictionary(part => part.Id, part => part.Overview, StringComparer.Ordinal);
         IReadOnlyList<SettingChoice> tabs = [.. parts.Select(part => new SettingChoice(part.Id, string.Join(" · ",
             AppText.Get("web.detail.episodes.partCode", ("episode", part.Number.ToString("00", System.Globalization.CultureInfo.InvariantCulture))),
-            string.IsNullOrWhiteSpace(part.Title) ? AppText.Get("web.detail.episodes.numbered", ("episode", part.Number)) : part.Title.Trim())))];
+            DetailText.OwnTitle(part.Number, part.Title) ?? AppText.Get("web.detail.episodes.numbered", ("episode", part.Number)))))];
         if (!tabs.SequenceEqual(OverviewParts))
         {
             OverviewParts = tabs;

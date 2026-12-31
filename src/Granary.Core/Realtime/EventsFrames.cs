@@ -31,6 +31,12 @@ public static class EventsChannels
     /// <summary>The profile's inbox: created and read notifications, and a snapshot of the unread ones on subscribing.</summary>
     public const string Notifications = "notifications";
 
+    /// <summary>
+    /// Live TV for the profile: its channels or their programs changed, and a snapshot of the lineup's revision on subscribing.
+    /// A server without Live TV turns it down and keeps the connection.
+    /// </summary>
+    public const string Tv = "tv";
+
     /// <summary>The playback sessions running now. An administrator's, as the three below.</summary>
     public const string Sessions = "sessions";
 

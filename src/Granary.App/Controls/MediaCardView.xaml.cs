@@ -46,10 +46,10 @@ public sealed partial class MediaCardView : UserControl
     private const float HoverScale = 1.06f;
     private const double WideCard = 250;
     private static readonly TimeSpan ZoomDuration = TimeSpan.FromMilliseconds(300);
-    // The web's inset of the badges from the artwork's edges, and of an edge's two corners from each other.
+    // The web's inset of the badges from the artwork's edges.
     private const double EdgeInset = 8;
-    // The top right corner's first children, WatchedMark and LeftMark: the watch status, which the profile's badges follow.
-    private const int WatchStatusParts = 2;
+    // The web's least distance of the bottom badges from the artwork's foot over a progress bar, on a small card.
+    private const double LeastInsetOverBar = 14;
     // Between the artwork and the title.
     private const double CaptionGap = 11;
 
@@ -59,6 +59,7 @@ public sealed partial class MediaCardView : UserControl
     private readonly MediaCardActions _actions = App.Services.GetRequiredService<MediaCardActions>();
     private readonly CardDownloads _downloads = App.Services.GetRequiredService<CardDownloads>();
     private readonly CardOverlaySettings _overlays = App.Services.GetRequiredService<CardOverlaySettings>();
+    private readonly UnstartedCountSetting _unstarted = App.Services.GetRequiredService<UnstartedCountSetting>();
 
     // Cancelled when the container is recycled for another card, so the old card's artwork stays out.
     private CancellationTokenSource? _artwork;
@@ -76,10 +77,11 @@ public sealed partial class MediaCardView : UserControl
     private MediaCard? _shown;
     private MediaCard? _pictured;
     private bool _artworkFailed;
-    // The card and badges the corners show, so a card loaded again keeps its badges rather than making them anew.
+    // The card and badges the artwork shows, so a card loaded again keeps its badges rather than making them anew.
     private MediaCard? _badgedCard;
     private CardOverlayPrefs? _badgedPrefs;
-    private OverlayPreset? _badgedPreset;
+    // Badges' images that could not be shown on this card: their badges show what they do without one.
+    private readonly HashSet<string> _lostImages = new(StringComparer.Ordinal);
     // What the subtitle's style and the caption's colour are set for: null before the first card.
     private bool? _subtitleAsCaption;
     private bool _captionAttention;
@@ -101,10 +103,10 @@ public sealed partial class MediaCardView : UserControl
     private bool _swallowKeyRepeats;
     private bool _followsHostFocus;
     private bool _sizedLandscape;
-    private (double Width, bool Landscape, bool Lifted) _placed;
-    // The badge views in each corner (top left, top right, bottom left, bottom right), ahead of its fixed children: a
-    // recycled card compares them here rather than asking the corner for its children.
-    private readonly List<BadgeView>[] _cornerViews = [[], [], [], []];
+    private (double Width, double Height, bool Landscape, bool Lifted, WatchStatus Status, int Left, string Own, double TextScale) _placed;
+    // What the top right corner says of the title, and the episodes it counts.
+    private WatchStatus _watchStatus;
+    private int _episodesLeft;
     private bool _reservesEpisodeLine;
     private CardCaption _caption = CardCaption.TitleMetadata;
     private ButtonBase? _host;
@@ -122,16 +124,14 @@ public sealed partial class MediaCardView : UserControl
     {
         InitializeComponent();
         ArtImage.ScaleTransition = new Vector3Transition { Duration = ZoomDuration };
-        TopBadges.Gap = BottomBadges.Gap = EdgeInset;
-        // The card's fixed words are set here and where a part is made (FindName), not bound: a card is made by the
-        // hundred, and each binding would cost every one of them its own bindings object.
-        AutomationProperties.SetName(WatchedMark, AppText.Get("web.item.card.watched"));
+        UpperBadges.ImageLost += OnBadgeImageLost;
+        LowerBadges.ImageLost += OnBadgeImageLost;
+        // The card's fixed words are set where a part is made (FindName), not bound: a card is made by the hundred, and each
+        // binding would cost every one of them its own bindings object.
         Show(null);
     }
 
-    // The web's marks on a card, in capitals as its CSS shows them: an episode's own, a box set's film, a box set.
-    private static string NowViewingText => AppText.Upper(AppText.Get("web.detail.episodes.nowViewing"));
-
+    // The web's marks on a card, in capitals as its CSS shows them: a box set's film, a box set.
     private static string ThisFilmText => AppText.Upper(AppText.Get("web.detail.boxSet.thisFilm"));
 
     private static string BoxSetLabel => AppText.Upper(AppText.Get("web.detail.boxSet.label"));
@@ -287,17 +287,7 @@ public sealed partial class MediaCardView : UserControl
         var card = Card;
         var state = card is null ? new MediaCardState(false, false, false) : _actions.StateOf(card);
 
-        WatchedMark.Visibility = card?.ShowsWatchedMark == true && state.IsWatched ? Visibility.Visible : Visibility.Collapsed;
-        // The count stands in the watched mark's place until the series or season is watched; a mark from a card takes
-        // the title's count away for the session (MediaCardActions.EpisodesLeft).
-        int left = card is null ? 0 : _actions.EpisodesLeft(card, state) ?? 0;
-        LeftMark.Visibility = left > 0 ? Visibility.Visible : Visibility.Collapsed;
-        if (left > 0)
-        {
-            string count = AppText.Number(left);
-            LeftText.Text = count;
-            AutomationProperties.SetName(LeftMark, AppText.Get("web.common.overlays.episodesLeft", ("count", left), ("count_text", count)));
-        }
+        ShowWatchStatus(card, state);
         bool hasProgress = card?.Progress is > 0 && !state.IsProgressCleared;
         _lifted = hasProgress;
         if (hasProgress && Progress is null)
@@ -707,8 +697,7 @@ public sealed partial class MediaCardView : UserControl
         ToolTipService.SetToolTip(button, label);
     }
 
-    // The profile's badges for this card, in its style; none while they load or are off. Top right they stand under the
-    // watch status, which has the corner as on the web, and over the card's own status.
+    // The profile's badges for this card, in its style; none while they load or are off.
     private void ShowBadges(MediaCard? card)
     {
         if (ReferenceEquals(card, _badgedCard) && ReferenceEquals(_overlays.Shown, _badgedPrefs) && card is not null)
@@ -717,68 +706,44 @@ public sealed partial class MediaCardView : UserControl
         }
         _badgedCard = card;
         _badgedPrefs = _overlays.Shown;
-        var badges = card?.Overlay is { } overlay && _overlays.Shown is { } prefs ? CardBadges.Resolve(overlay, prefs) : [];
-        var preset = OverlayPreset.Of(_overlays.Shown?.Preset ?? OverlayPresetId.Classic);
-        bool restyled = !ReferenceEquals(preset, _badgedPreset);
-        _badgedPreset = preset;
-        Fill(TopLeftBadges, _cornerViews[0], OverlayPosition.TopLeft);
-        Fill(TopRightBadges, _cornerViews[1], OverlayPosition.TopRight, first: WatchStatusParts);
-        Fill(BottomLeftBadges, _cornerViews[2], OverlayPosition.BottomLeft);
-        Fill(BottomRightBadges, _cornerViews[3], OverlayPosition.BottomRight);
+        _lostImages.Clear();
+        ResolveBadges();
+    }
 
-        // Shows the corner's badges from its child `first` on (top right after WatchedMark and LeftMark, and before
-        // StatusBadge), in the views already there where they draw the same: a recycled card mostly shows the same kinds
-        // of badge, and making them anew for each card took most of a scrolled card's time. The corner itself is touched
-        // only where its badges change.
-        void Fill(StackPanel corner, List<BadgeView> views, OverlayPosition position, int first = 0)
+    private void ResolveBadges()
+    {
+        var prefs = _badgedPrefs;
+        var badges = _badgedCard?.Overlay is { } overlay && prefs is not null ? CardBadges.Resolve(overlay, prefs, _lostImages) : [];
+        var preset = prefs is null ? OverlayPreset.Of(OverlayPresetId.Classic) : OverlayPreset.Of(prefs);
+        UpperBadges.Show([.. badges.Where(badge => !IsAtFoot(badge))], preset);
+        LowerBadges.Show([.. badges.Where(IsAtFoot)], preset);
+
+        static bool IsAtFoot(CardBadge badge) => badge.Position is OverlayPosition.BottomLeft or OverlayPosition.BottomRight;
+    }
+
+    private void OnBadgeImageLost(object? sender, string reference)
+    {
+        if (_lostImages.Add(reference))
         {
-            if (restyled)
-            {
-                corner.Spacing = preset.StackGap;
-            }
-            bool alignRight = position is OverlayPosition.TopRight or OverlayPosition.BottomRight;
-            int at = 0;
-            foreach (var badge in badges)
-            {
-                if (badge.Position != position)
-                {
-                    continue;
-                }
-                var shown = at < views.Count ? views[at] : null;
-                var view = CardBadgeViews.Reuse(shown, badge, preset, alignRight);
-                if (shown is null)
-                {
-                    corner.Children.Insert(first + at, view.View);
-                    views.Add(view);
-                }
-                else if (!ReferenceEquals(view, shown))
-                {
-                    corner.Children[first + at] = view.View;
-                    views[at] = view;
-                }
-                at++;
-            }
-            while (views.Count > at)
-            {
-                corner.Children.RemoveAt(first + at);
-                views.RemoveAt(at);
-            }
+            ResolveBadges();
         }
     }
 
     // A poster's badges are laid out at the web's 185 px poster and scaled to its width, insets and all; a wide card
-    // keeps them at their size. Over a progress bar the bottom row rises clear of it, as the web's does.
+    // keeps them at their size. Over a progress bar the bottom ones rise clear of it, as the web's do. The watch status
+    // has a size of its own: the top left badges end before it.
     private void PlaceBadges()
     {
-        // The badges lie inside the art's hairline: measured from its outer width, each edge was two pixels wider than its
-        // slot, and the right corner (the watched mark) lost them.
+        // The badges lie inside the art's hairline.
         double width = _artWidth - Art.BorderThickness.Left - Art.BorderThickness.Right;
+        double height = Art.Height - Art.BorderThickness.Top - Art.BorderThickness.Bottom;
         if (width <= 0)
         {
             return;
         }
-        // A recycled card of the same size and progress keeps them where they are.
-        var placed = (width, _landscape, _lifted);
+        // A recycled card of the same size, progress and status keeps them where they are.
+        double textScale = TextScale;
+        var placed = (width, height, _landscape, _lifted, _watchStatus, _episodesLeft, StatusText.Text, textScale);
         if (placed == _placed)
         {
             return;
@@ -786,16 +751,10 @@ public sealed partial class MediaCardView : UserControl
         _placed = placed;
         double scale = _landscape ? 1 : width / OverlayPreset.ReferenceWidth;
         double inset = EdgeInset * scale;
-        double edgeWidth = Math.Max(0, (width - 2 * inset) / scale);
-        bool lifted = _lifted;
-        // The layout slot holds the edge at its unscaled width, and on a poster wider than the web's also as drawn: a slot
-        // narrower than either clips the right corner. On a small poster the margin goes negative on purpose, so the slot
-        // is the unscaled width; on a big one it is the inset, so the slot is the scaled-up edge.
-        double right = width - inset - edgeWidth * Math.Max(scale, 1);
-        TopBadges.Width = BottomBadges.Width = edgeWidth;
-        TopBadges.Margin = new Thickness(inset, inset, right, 0);
-        BottomBadges.Margin = new Thickness(inset, 0, right, inset + (lifted ? EdgeInset : 0));
-        TopScale.ScaleX = TopScale.ScaleY = BottomScale.ScaleX = BottomScale.ScaleY = scale;
+        var frame = new CardBadgeFrame(width, height, scale, PlaceWatchStatus(width), _lifted ? Math.Max(2 * inset, LeastInsetOverBar) : inset,
+            Math.Clamp(textScale, 1, CardBadgeViews.MostTextScale));
+        UpperBadges.Place(frame);
+        LowerBadges.Place(frame);
         PlaceThisFilm();
     }
 
@@ -823,13 +782,15 @@ public sealed partial class MediaCardView : UserControl
         ShowEpisodeTitle(card);
         SetText(SubtitleText, details ? card?.Subtitle : null);
         ShowCaptionText(details ? card?.Caption : null, details ? card?.CaptionBadge : null);
+        ShowSharedTag(details ? card?.SharedTag : null);
     }
 
     private void ShowEpisodeTitle(MediaCard? card)
     {
         bool details = _caption == CardCaption.TitleMetadata;
         SetText(EpisodeTitleText, details ? card?.EpisodeTitle : null);
-        bool keepsLine = details && _reservesEpisodeLine && string.IsNullOrEmpty(card?.EpisodeTitle) && card?.Shape == MediaCardShape.Poster;
+        bool keepsLine = details && _reservesEpisodeLine && string.IsNullOrEmpty(card?.EpisodeTitle)
+            && string.IsNullOrEmpty(card?.SharedTag) && card?.Shape == MediaCardShape.Poster;
         EpisodeLineSpacer.Visibility = keepsLine ? Visibility.Visible : Visibility.Collapsed;
     }
 
@@ -942,7 +903,7 @@ public sealed partial class MediaCardView : UserControl
     {
         _hovered = hovered;
         ArtImage.Scale = hovered ? new Vector3(HoverScale, HoverScale, 1) : Vector3.One;
-        BottomBadges.Opacity = hovered ? 0 : 1;
+        LowerBadges.Opacity = hovered ? 0 : 1;
         if (HoverLayer is not null)
         {
             HoverLayer.Opacity = hovered ? 1 : 0;
@@ -1126,6 +1087,8 @@ public sealed partial class MediaCardView : UserControl
     {
         _actions.Changed += OnStateChanged;
         _overlays.PropertyChanged += OnOverlaysChanged;
+        _unstarted.PropertyChanged += OnUnstartedCountsChanged;
+        TextSettings.TextScaleFactorChanged += OnTextScaleChanged;
         ShowBadges(Card);
         ForgetHost();
         _host = HostButton();
@@ -1139,8 +1102,6 @@ public sealed partial class MediaCardView : UserControl
         }
         FollowHostPresses();
         ShowState();
-        _loaded = true;
-        UpdatePing();
     }
 
     private void OnUnloaded(object sender, RoutedEventArgs e)
@@ -1151,9 +1112,9 @@ public sealed partial class MediaCardView : UserControl
         SetHovered(false);
         _actions.Changed -= OnStateChanged;
         _overlays.PropertyChanged -= OnOverlaysChanged;
+        _unstarted.PropertyChanged -= OnUnstartedCountsChanged;
+        TextSettings.TextScaleFactorChanged -= OnTextScaleChanged;
         ForgetHost();
-        _loaded = false;
-        UpdatePing();
     }
 
     private void ForgetHost()

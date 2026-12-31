@@ -15,7 +15,8 @@ public sealed partial class PlayerPage
     // Made when first opened, then kept: the languages chosen stay while the page plays.
     private AddSubtitlesViewModel? _addSubtitles;
 
-    private bool IsPanelOpen => AddSubtitlesPanel.Visibility == Visibility.Visible || SubtitleAi.IsVisible || ViewModel.IsAppearanceOpen;
+    private bool IsPanelOpen => AddSubtitlesPanel.Visibility == Visibility.Visible || SubtitleAi.IsVisible || ViewModel.IsAppearanceOpen
+        || _channelTray is not null;
 
     private void InitializeSubtitlePanels()
     {

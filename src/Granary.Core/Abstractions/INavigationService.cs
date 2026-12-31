@@ -53,6 +53,9 @@ public enum AppRoute
     /// <summary>A week of airings.</summary>
     Calendar,
 
+    /// <summary>Live TV: what every channel shows now.</summary>
+    LiveTv,
+
     /// <summary>The profile's notification inbox.</summary>
     Notifications,
 
@@ -94,6 +97,9 @@ public enum AppRoute
 
     /// <summary>A plugin's page from the sidebar's Apps; the parameter is its <c>PluginApp.Key</c>.</summary>
     PluginApp,
+
+    /// <summary>An ebook file or manga series. The parameter is the catalog content id.</summary>
+    Reader,
 }
 
 /// <summary>A movie box set, by its TMDB collection id in one library; the title names the page while it loads.</summary>
@@ -142,6 +148,12 @@ public interface INavigationService
     void ResetTo(AppRoute route, object? parameter = null);
 
     void GoBack();
+
+    /// <summary>
+    /// The page shows something else in place, such as another episode of its series: Back from a page opened after opens it
+    /// with this parameter, and Back from this page still leaves it.
+    /// </summary>
+    void ReplaceParameter(object? parameter);
 
     /// <summary>
     /// A sidebar section (Home, Collections, a library), as the apps' tabs: only Home stays under it, so Back from it

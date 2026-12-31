@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    One catalog card in the Silo look (docs/ui-design.md), drawn as Silo's web draws it: badges in the corners over a
+    One catalog card in the Silo look (docs/ui-design.md), drawn as Silo's web draws it: badges in the corners and on the sides over a
     darkened foot, and under the pointer the artwork grows while the play disc and the card's own buttons appear.
     Opening the card belongs to the button around it.
     The code-behind fills every part when the card changes: x:Bind function bindings skip null arguments,
@@ -83,78 +83,46 @@
             </Rectangle>
 
             <!--
-                The profile's badges in the four corners, as the web's CardOverlays: each edge a row of two stacks that
-                share its width only when they must (BadgeEdge), a corner at most three badges (CardBadges). The top right
-                corner itself is the watch status's, as the web's CardWatchStatus: the profile's badges there stand under
-                it, then the card's own status ("NEW", "APPROVED"). Built in code (CardBadgeViews); a poster lays them out
-                at the web's 185 px and scales them to its width (MediaCardView.PlaceBadges).
+                The profile's badges, as the web's CardOverlays: at most three in the top left corner and in each bottom one, four
+                on each side (CardBadges). The top right corner is the watch status's (below), and under it the card's own status
+                ("NEW", "APPROVED"). Laid out at the web's 185 px and scaled to the poster's width (CardBadgeLayer,
+                CardBadgeViews).
             -->
-            <controls:BadgeEdge x:Name="TopBadges" Margin="8" HorizontalAlignment="Left" VerticalAlignment="Top" IsHitTestVisible="False">
-                <controls:BadgeEdge.RenderTransform>
-                    <ScaleTransform x:Name="TopScale" />
-                </controls:BadgeEdge.RenderTransform>
-                <StackPanel x:Name="TopLeftBadges" Spacing="4" HorizontalAlignment="Left" />
-                <StackPanel x:Name="TopRightBadges" Spacing="4" HorizontalAlignment="Right">
-                    <!--
-                        The watch status, first so that it has the corner: the check on a watched title, a 22 px emerald
-                        circle with a white 35 % edge and a black check (white on that green is under 3:1), or the
-                        episodes a started series or season has left, a 22 px pill, black 65 % with a white 20 % edge.
-                        The profile's badges are put in after these two (MediaCardView.ShowBadges).
-                    -->
-                    <Border x:Name="WatchedMark" Width="22" Height="22" CornerRadius="11" HorizontalAlignment="Right"
-                            Background="{StaticResource SiloWatchedBrush}" BorderBrush="#59FFFFFF" BorderThickness="1">
-                        <FontIcon Glyph="&#xE73E;" FontSize="12" Foreground="Black" />
-                    </Border>
-                    <Border x:Name="LeftMark" Height="22" MinWidth="22" CornerRadius="11" Padding="4.4,0" HorizontalAlignment="Right"
-                            Background="#A6000000" BorderBrush="#33FFFFFF" BorderThickness="1">
-                        <!-- The margin puts the digits in the pill's middle: centred by their box alone they stood a pixel left and
-                             one and a half low (measured on one digit and on two). -->
-                        <TextBlock x:Name="LeftText" FontSize="11" FontFamily="{StaticResource SiloFontBold}" FontWeight="Bold" Foreground="White"
-                                   LineHeight="0" TextLineBounds="Tight" Margin="2,0,0,2"
-                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
-                    </Border>
-                    <Border x:Name="StatusBadge" Style="{StaticResource SiloBadgeStyle}" HorizontalAlignment="Right">
-                        <TextBlock x:Name="StatusText" Style="{StaticResource SiloBadgeTextStyle}" />
-                    </Border>
-                </StackPanel>
-            </controls:BadgeEdge>
-
-            <controls:BadgeEdge x:Name="BottomBadges" Margin="8" HorizontalAlignment="Left" VerticalAlignment="Bottom" IsHitTestVisible="False"
-                                RenderTransformOrigin="0,1">
-                <controls:BadgeEdge.RenderTransform>
-                    <ScaleTransform x:Name="BottomScale" />
-                </controls:BadgeEdge.RenderTransform>
-                <StackPanel x:Name="BottomLeftBadges" Spacing="4" HorizontalAlignment="Left" VerticalAlignment="Bottom" />
-                <StackPanel x:Name="BottomRightBadges" Spacing="4" HorizontalAlignment="Right" VerticalAlignment="Bottom" />
-            </controls:BadgeEdge>
+            <controls:CardBadgeLayer x:Name="UpperBadges">
+                <Border x:Name="StatusBadge" Style="{StaticResource SiloBadgeStyle}">
+                    <TextBlock x:Name="StatusText" Style="{StaticResource SiloBadgeTextStyle}" />
+                </Border>
+            </controls:CardBadgeLayer>
 
             <!--
-                The page's own title among its siblings, as the web's EpisodeCarousel.tsx marks it, made for the first marked card
-                only (MediaCardView.ShowMark). The 2 px accent ring is the art's hairline in the accent and one pixel more inside it
-                (the hairline's 16 px corners less the hairline), so the art keeps its layout. The "Now Viewing" pill 10 px into the
-                art, its dot pinging in the accent's label colour, is 18 high as the web's leading-none: the capitals' own height
-                with the rest around them.
+                The watch status in the top right corner, as the web's WatchStatusBadge: the check on a watched title, an emerald
+                circle with a white 35 % edge and a black check (white on that green is under 3:1), or the episodes a started
+                series or season has left, a pill, black 65 % with a white 20 % edge. Each is made for the first card that shows
+                it. Their sizes follow the artwork within bounds of their own (WatchStatusLook), not the badges' scale.
             -->
-            <Border x:Name="NowViewing" x:Load="False" BorderBrush="{StaticResource SiloPrimaryBrush}" BorderThickness="1" CornerRadius="15"
-                    IsHitTestVisible="False" AutomationProperties.AccessibilityView="Raw">
-                <Border Margin="9" Padding="10,5.5" HorizontalAlignment="Left" VerticalAlignment="Top" CornerRadius="{StaticResource SiloPillCornerRadius}"
-                        controls:Pill.IsEnabled="True" Background="{StaticResource SiloPrimaryBrush}">
-                    <StackPanel Orientation="Horizontal" Spacing="6">
-                        <Grid Width="6" Height="6" VerticalAlignment="Center">
-                            <Ellipse x:Name="NowViewingPing" Fill="{StaticResource SiloOnPrimaryBadgeBrush}" />
-                            <Ellipse Fill="{StaticResource SiloOnPrimaryBadgeBrush}" />
-                        </Grid>
-                        <!-- The card's name says it already ("…, now viewing"). -->
-                        <TextBlock x:Name="NowViewingLabel" Style="{StaticResource SiloBadgeTextStyle}" CharacterSpacing="80" TextLineBounds="Tight"
-                                   Foreground="{StaticResource SiloOnPrimaryBadgeBrush}" VerticalAlignment="Center"
-                                   AutomationProperties.AccessibilityView="Raw" />
-                    </StackPanel>
-                </Border>
+            <Border x:Name="WatchedMark" x:Load="False" HorizontalAlignment="Right" VerticalAlignment="Top" IsHitTestVisible="False"
+                    Background="{StaticResource SiloWatchedBrush}" BorderBrush="#59FFFFFF" BorderThickness="1">
+                <Viewbox x:Name="WatchedCheck">
+                    <!-- The web's own check (lucide's), as heavy as it draws it here. -->
+                    <Polyline Width="24" Height="24" Points="20,6 9,17 4,12" Stroke="Black" StrokeThickness="3.25" StrokeLineJoin="Round"
+                              StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+                </Viewbox>
             </Border>
+            <Border x:Name="LeftMark" x:Load="False" HorizontalAlignment="Right" VerticalAlignment="Top" IsHitTestVisible="False"
+                    Background="#A6000000" BorderBrush="#33FFFFFF" BorderThickness="1">
+                <!-- The margin puts the digits in the pill's middle: centred by their box alone they stood a pixel left and
+                     one and a half low (measured on one digit and on two). -->
+                <TextBlock x:Name="LeftText" FontFamily="{StaticResource SiloFontBold}" FontWeight="Bold" Foreground="White"
+                           IsTextScaleFactorEnabled="False" LineHeight="0" TextLineBounds="Tight" Margin="2,0,0,2"
+                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Border>
+
+            <!-- The badges at the foot, on their own: under the pointer the card's buttons take their place. -->
+            <controls:CardBadgeLayer x:Name="LowerBadges" />
 
             <!--
                 A movie's own card in its box set's row, as the web's MovieBoxSetRow.tsx marks it: a 2 px ring in the text colour at
-                80 % (the art's hairline and one pixel inside it, as Now Viewing's) and "THIS FILM" in the page's dark at 85 %,
+                80 % (the art's hairline and one pixel inside it, so the art keeps its layout) and "THIS FILM" in the page's dark at 85 %,
                 10 px semibold capitals 0.14 em apart, centred with its top 32 px above the poster's foot, or just above the
                 bottom badges when the card shows any (MediaCardView.PlaceThisFilm). Made for the first such card only
                 (MediaCardView.ShowMark); the corners keep their badges.
@@ -274,6 +242,13 @@
         </Grid>
 
         <!--
+            The episode its page shows, among its season's, as the web's EpisodeCard.tsx (ring-2 ring-primary ring-offset-2): a
+            2 px accent ring 2 px outside the artwork. Made for the first marked card only (MediaCardView.IsCurrentEpisode).
+        -->
+        <Border x:Name="CurrentRing" x:Load="False" Margin="-4" BorderBrush="{StaticResource SiloPrimaryBrush}" BorderThickness="2" CornerRadius="20"
+                IsHitTestVisible="False" AutomationProperties.AccessibilityView="Raw" />
+
+        <!--
             The lines are links of their own for the pointer, as the web's (MediaCardView.Links.cs). The fill takes no colour:
             with it the pointer is on the card between and beside the lines too, so the line under it is found from its place.
             One brush for all cards.
@@ -305,7 +280,22 @@
                                Foreground="{StaticResource SiloPrimaryBrush}" AutomationProperties.AccessibilityView="Raw" />
                 </Border>
             </Grid>
-            <!-- The episode title's line kept free at the foot, so a title's year stays right under it (ReservesEpisodeLine). -->
+            <!--
+                "Shared" on the profile's own collection that other profiles see too (MediaCard.SharedTag), as the web's sky tag:
+                people beside it, 11 px semibold in sky on a tint of it. Its margin takes back what the pill is higher than a
+                caption line, whose place it takes in the grid's rows. Made for the first card that has one.
+            -->
+            <Border x:Name="SharedTag" x:Load="False" HorizontalAlignment="Left" Padding="8,1" Margin="0,-1,0,-2" BorderThickness="1"
+                    CornerRadius="{StaticResource SiloPillCornerRadius}" controls:Pill.IsEnabled="True"
+                    Background="#2600A6F4" BorderBrush="#6600A6F4">
+                <StackPanel Orientation="Horizontal" Spacing="4">
+                    <FontIcon Glyph="&#xE716;" FontSize="11" Foreground="#FF74D4FF" VerticalAlignment="Center" />
+                    <!-- The card's name says it already. -->
+                    <TextBlock x:Name="SharedTagText" FontSize="11" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" Foreground="#FF74D4FF"
+                               VerticalAlignment="Center" AutomationProperties.AccessibilityView="Raw" />
+                </StackPanel>
+            </Border>
+            <!-- The episode title's or the Shared tag's line kept free at the foot, so a title's year stays right under it (ReservesEpisodeLine). -->
             <TextBlock x:Name="EpisodeLineSpacer" Style="{StaticResource SiloCaptionTextStyle}" Text="&#160;" Visibility="Collapsed"
                        AutomationProperties.AccessibilityView="Raw" />
         </StackPanel>

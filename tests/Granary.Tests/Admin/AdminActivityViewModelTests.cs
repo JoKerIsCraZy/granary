@@ -179,6 +179,54 @@ public sealed class AdminActivityViewModelTests
     }
 
     [Fact]
+    public async Task SiloDirect_IsAFilterOnlyWhileAStreamUsesIt_OrTheFilterIsOn()
+    {
+        var activity = await ShownAsync();
+        Assert.False(activity.HasSiloDirectChoice);
+
+        _silo.Map("api/v2/admin/sessions", AdminPayloads.Sessions.Replace("\"session_id\": \"s2\"",
+            "\"session_id\": \"s2\", \"media_transport\": \"direct\"", StringComparison.Ordinal));
+        _clock.Now = AdminPayloads.Now.AddSeconds(10);
+        await activity.TickAsync();
+
+        Assert.True(activity.HasSiloDirectChoice);
+        Assert.Equal(1, activity.SiloDirectCount);
+        Assert.Equal([false, true], activity.Streams.OrderBy(row => row.SessionId).Select(row => row.IsSiloDirect));
+        activity.ToggleSiloDirectCommand.Execute(null);
+        Assert.Equal(["s2"], activity.Streams.Select(row => row.SessionId));
+        Assert.True(activity.HasFilters);
+
+        // Its last stream ends: the filter keeps its button, so it can be turned off.
+        _silo.Map("api/v2/admin/sessions", AdminPayloads.Sessions);
+        _clock.Now = AdminPayloads.Now.AddSeconds(20);
+        await activity.TickAsync();
+        Assert.Empty(activity.Streams);
+        Assert.Equal(0, activity.SiloDirectCount);
+        Assert.True(activity.HasSiloDirectChoice);
+
+        activity.ClearFiltersCommand.Execute(null);
+        Assert.Equal(2, activity.Streams.Count);
+        Assert.False(activity.HasSiloDirectChoice);
+        Assert.False(activity.HasFilters);
+    }
+
+    [Fact]
+    public async Task ASearch_FindsAClientByItsBuild_AndByTheServersFullLabel()
+    {
+        _silo.Map("api/v2/admin/sessions", AdminPayloads.Sessions.Replace("\"client_version\": \"0.3.0\"",
+            "\"client_version\": \"0.3.0\", \"client_build\": \"3107\", \"client_label_full\": \"Granary 0.3.0 nightly\"",
+            StringComparison.Ordinal));
+        var activity = await ShownAsync();
+
+        activity.SearchText = "3107";
+        Assert.Equal(["s1"], activity.Streams.Select(row => row.SessionId));
+        activity.SearchText = "NIGHTLY";
+        Assert.Equal(["s1"], activity.Streams.Select(row => row.SessionId));
+        activity.SearchText = "3108";
+        Assert.Empty(activity.Streams);
+    }
+
+    [Fact]
     public async Task ReadAgain_KeepsTheRows_AndDropsEndedSessions()
     {
         var activity = await ShownAsync();

@@ -1,6 +1,7 @@
 using System.ComponentModel;
 using Granary.Core.Abstractions;
 using Granary.Core.Auth;
+using Granary.Core.LiveTv;
 using Granary.Core.Playback;
 using Granary.Core.Servers;
 using Granary.Core.ViewModels;
@@ -21,7 +22,8 @@ namespace Granary.Core.Realtime;
 /// own; signed out there is none. An administrator account's connection also asks for the administrator's channels
 /// (<see cref="EventsChannels.Admin"/>), and all its frames go on to <see cref="ServerActivity"/>, which makes the
 /// activity indicator of them; not while the profile has the indicator switched off (<see cref="ActivityIndicatorSetting"/>):
-/// its connection then asks for what everyone's asks for, and the activity follows nothing.
+/// its connection then asks for everyone's channels, plus scans only while an admin visits Libraries. News of Live TV goes on to
+/// <see cref="LiveTvChanges"/> at once.
 /// </summary>
 /// <remarks>
 /// The stream does not say which device made a change, so this app's own come back too. A change of the profile's state
@@ -53,11 +55,17 @@ public sealed class RealtimeEvents : IDisposable
     private const string UserStateChanged = "user_state.changed";
     private const string NotificationCreated = "notification.created";
     private const string ProgressChange = "progress";
+    private const string TvGuideChanged = "tv.guide_changed";
+    private const string TvCollectionsChanged = "tv.collections_changed";
+    private const string TvSessionEnded = "tv.session_ended";
 
-    private static readonly string[] Channels = [EventsChannels.Catalog, EventsChannels.UserState, EventsChannels.Notifications];
+    private static readonly string[] Channels =
+        [EventsChannels.Catalog, EventsChannels.UserState, EventsChannels.Notifications, EventsChannels.Tv];
 
     // An account that is an administrator asks for these too. Whether this profile acts as one is the server's to say:
     // it turns them down otherwise and keeps the connection.
+    private static readonly string[] LibraryChannels = [.. Channels, EventsChannels.Scans];
+    private readonly HashSet<LibraryVisit> _libraryVisits = [];
     private static readonly string[] AdminChannels = [.. Channels, .. EventsChannels.Admin];
 
     // Set while this class reports, so its own reports are not taken for the app's.
@@ -76,6 +84,7 @@ public sealed class RealtimeEvents : IDisposable
     private readonly ILogger<RealtimeEvents> _logger;
     private readonly ActivityIndicatorSetting? _indicator;
     private readonly ServerRecovery? _recovery;
+    private readonly LiveTvChanges? _tv;
     private readonly ITimer _settle;
     private readonly ITimer _progress;
     private readonly ITimer _count;
@@ -100,7 +109,7 @@ public sealed class RealtimeEvents : IDisposable
 
     public RealtimeEvents(ISessionManager session, Func<EventsLane> lanes, ViewerStateChanges changes, PlaybackStops stops, NotificationBadge badge,
         ServerActivity activity, IUiDispatcher dispatcher, TimeProvider time, ILogger<RealtimeEvents> logger, ActivityIndicatorSetting? indicator = null,
-        ServerRecovery? recovery = null)
+        ServerRecovery? recovery = null, LiveTvChanges? tv = null)
     {
         _session = session;
         _lanes = lanes;
@@ -113,6 +122,7 @@ public sealed class RealtimeEvents : IDisposable
         _logger = logger;
         _indicator = indicator;
         _recovery = recovery;
+        _tv = tv;
         _settle = time.CreateTimer(_ => OnSettled(), null, Timeout.InfiniteTimeSpan, Timeout.InfiniteTimeSpan);
         _progress = time.CreateTimer(_ => OnProgressWindowClosed(), null, Timeout.InfiniteTimeSpan, Timeout.InfiniteTimeSpan);
         _count = time.CreateTimer(_ => OnNotificationsSettled(), null, Timeout.InfiniteTimeSpan, Timeout.InfiniteTimeSpan);
@@ -211,12 +221,29 @@ public sealed class RealtimeEvents : IDisposable
             {
                 NotificationArrived?.Invoke(this, EventArgs.Empty);
             }
+            if (followed && frame.Channel == EventsChannels.Tv && TvChangeOf(frame) is { } change)
+            {
+                _tv?.Report(change);
+            }
+            if (followed && frame is { Type: EventsFrameTypes.Event, Channel: EventsChannels.Tv, Event: TvSessionEnded }
+                && frame.Text("session_id") is { Length: > 0 } session)
+            {
+                _tv?.ReportEnd(new LiveSessionEnd(session, frame.Text("reason") ?? ""));
+            }
         }
         finally
         {
             Interlocked.Increment(ref _handled);
         }
     }
+
+    // The snapshot may follow news sent while nobody listened, so it counts for the programs too.
+    private static LiveTvChange? TvChangeOf(EventsFrame frame) => (frame.Type, frame.Event) switch
+    {
+        (EventsFrameTypes.Snapshot, _) or (EventsFrameTypes.Event, TvGuideChanged) => new LiveTvChange(frame.Text("lineup_revision"), IsSchedule: true),
+        (EventsFrameTypes.Event, TvCollectionsChanged) => new LiveTvChange(frame.Text("lineup_revision"), IsSchedule: false),
+        _ => null,
+    };
 
     // How the followed lane's connection stands: one that ended without subscribing means the server could not be reached.
     private void Connection(EventsConnection connection, EventsLane from)
@@ -302,6 +329,50 @@ public sealed class RealtimeEvents : IDisposable
         }
     }
 
+    // Silo has no HTTP read for active scans. Use the same lane as the indicator, only while this profile needs it.
+    public IDisposable FollowLibraryScans()
+    {
+        LibraryVisit visit;
+        lock (_gate)
+        {
+            visit = new(this, _session.ActiveServer?.Id, _session.ProfileId);
+            _libraryVisits.Add(visit);
+        }
+        Follow();
+        return visit;
+    }
+
+    private sealed class LibraryVisit(RealtimeEvents owner, string? server, string? profile) : IDisposable
+    {
+        public bool Matches(string serverId, string profileId) => server == serverId && profile == profileId;
+
+        public void Dispose()
+        {
+            lock (owner._gate)
+            {
+                if (!owner._libraryVisits.Remove(this))
+                {
+                    return;
+                }
+            }
+            owner.Follow();
+        }
+    }
+
+    // All three lists are static. Following compares their references so additional visits don't restart the lane.
+    private string[] RequestedChannels(string serverId, string profileId)
+    {
+        if (_session.Account?.IsAdmin != true)
+        {
+            return Channels;
+        }
+        if (_indicator?.IsShownFor(serverId, profileId) != false)
+        {
+            return AdminChannels;
+        }
+        return _libraryVisits.Any(visit => visit.Matches(serverId, profileId)) ? LibraryChannels : Channels;
+    }
+
     private void OnSessionChanged(object? sender, EventArgs e) => Follow();
 
     // The indicator switched on or off in Settings: the connection asks for other channels.
@@ -349,7 +420,7 @@ public sealed class RealtimeEvents : IDisposable
             }
             var following = _session is { State: SessionState.Ready, ActiveServer: { } server, ProfileId: { Length: > 0 } profileId }
                 ? new Following(server.Id, profileId, server.BaseUri,
-                    _session.Account?.IsAdmin == true && _indicator?.IsShownFor(server.Id, profileId) != false)
+                    RequestedChannels(server.Id, profileId))
                 : null;
             if (following == _following)
             {
@@ -362,7 +433,7 @@ public sealed class RealtimeEvents : IDisposable
             // account made or unmade an administrator): what waits to be reported still counts, and so does a server the
             // last connection could not reach. Another viewer starts over: the session's change sends what waits.
             bool isSameViewer = following is not null && _following is not null
-                && following with { FollowsActivity = _following.FollowsActivity } == _following;
+                && following with { Requested = _following.Requested } == _following;
             _following = following;
             if (isSameViewer)
             {
@@ -374,14 +445,18 @@ public sealed class RealtimeEvents : IDisposable
                 _unreachable = false;
             }
             // The activity starts over on the same change the lane is replaced on, and drops what the old one still sends.
-            long feed = _activity.Follow(following is { FollowsActivity: true } ? following.BaseUri : null);
+            long feed = _activity.Follow(following is not null && following.Requested != Channels ? following.BaseUri : null);
             if (following is not null)
             {
                 var next = _lanes();
                 _lane = next;
                 _logger.LogInformation("Following the server's events for the profile");
-                next.Follow(following.BaseUri, following.FollowsActivity ? AdminChannels : Channels, frame =>
+                next.Follow(following.BaseUri, following.Requested, frame =>
                 {
+                    if (following.Requested == LibraryChannels && frame.Type == EventsFrameTypes.Subscribed)
+                    {
+                        frame = frame with { Accepted = frame.Accepted.Where(c => c == EventsChannels.Scans).ToArray() };
+                    }
                     _activity.Handle(feed, frame);
                     Handle(frame, following.ProfileId, next);
                 }, connection =>
@@ -514,5 +589,5 @@ public sealed class RealtimeEvents : IDisposable
 
     // An account made or unmade an administrator, or a profile that switched its indicator, is another following: its
     // connection asks for other channels.
-    private sealed record Following(string ServerId, string ProfileId, Uri BaseUri, bool FollowsActivity);
+    private sealed record Following(string ServerId, string ProfileId, Uri BaseUri, string[] Requested);
 }

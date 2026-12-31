@@ -104,6 +104,7 @@ public sealed class MediaCardFactoryTests
 
         Assert.Equal("2021 SERIES", card.Subtitle);
         Assert.Equal("Returning Series", card.Overlay?.ShowStatus);
+        Assert.Null(card.Overlay?.AvailabilityTotal);
         Assert.Null(card.StatusBadge);
         Assert.Null(card.ImageUrl);
     }
@@ -213,6 +214,20 @@ public sealed class MediaCardFactoryTests
     }
 
     [Fact]
+    public void SeriesAndSeasonCards_CarryWhatTheLibraryHasOfThem()
+    {
+        var series = new CatalogItem { ContentId = "s-1", Type = CatalogItemTypes.Series, Title = "Lupin", Availability = new(2, 3) };
+        var season = new CatalogItemDetail { ContentId = "s-1-1", Type = CatalogItemTypes.Season, SeasonNumber = 1, Availability = new(5, 10) };
+
+        var onSeries = MediaCardFactory.Poster(series, Server).Overlay;
+        var onSeason = MediaCardFactory.SeasonPoster(season, null, Server).Overlay;
+
+        Assert.Equal((2, 3), (onSeries?.AvailabilityHave, onSeries?.AvailabilityTotal));
+        Assert.Equal((5, 10), (onSeason?.AvailabilityHave, onSeason?.AvailabilityTotal));
+        Assert.Null(MediaCardFactory.SeasonPoster(season with { Availability = null }, null, Server).Overlay);
+    }
+
+    [Fact]
     public void NewSeasonCard_IsAnnouncedAsANewSeason()
     {
         var card = MediaCardFactory.Landscape(SeasonPremiere(ItemSources.NextUp), Server);
@@ -278,6 +293,36 @@ public sealed class MediaCardFactoryTests
         Assert.Equal(left, card.EpisodesLeft);
     }
 
+    // The web's unstartedEpisodeCount: every episode of a series not started, and only when the server says none was watched.
+    [Theory]
+    [InlineData(false, 0, 10, 10)]
+    [InlineData(false, 2, 8, null)]
+    [InlineData(false, 0, 0, null)]
+    [InlineData(false, null, 10, null)]
+    [InlineData(true, 0, 10, null)]
+    public void ASeriesNotStarted_KnowsItsEpisodes(bool played, int? watched, int? unplayed, int? episodes)
+    {
+        var series = Movie() with
+        {
+            Type = CatalogItemTypes.Series, Status = "matched",
+            UserState = new CatalogItemUserState(played, false, false, false) { WatchedCount = watched, UnplayedCount = unplayed },
+        };
+
+        Assert.Equal(episodes, MediaCardFactory.Poster(series, Server).UnstartedEpisodes);
+        // A wide card counts no episodes.
+        Assert.Null(MediaCardFactory.Landscape(series, Server).UnstartedEpisodes);
+    }
+
+    [Fact]
+    public void ASeasonNotStarted_KnowsItsEpisodes_OnThePosterOfItsPanel()
+    {
+        var season = new CatalogItemDetail { ContentId = "s-1-1", Type = CatalogItemTypes.Season, SeasonNumber = 1 };
+
+        Assert.Equal(10, MediaCardFactory.SeasonPoster(season, new WatchRollup { UnplayedCount = 10 }, Server).UnstartedEpisodes);
+        Assert.Null(MediaCardFactory.SeasonPoster(season, new WatchRollup { WatchedCount = 2, UnplayedCount = 8 }, Server).UnstartedEpisodes);
+        Assert.Null(MediaCardFactory.SeasonPoster(season, null, Server).UnstartedEpisodes);
+    }
+
     // As the web's ItemCard and SectionItemCard: a title still being matched has its own chip, a manga its own counts.
     [Theory]
     [InlineData(CatalogItemTypes.Series, "pending")]
@@ -298,7 +343,7 @@ public sealed class MediaCardFactoryTests
     }
 
     [Fact]
-    public void AWideCard_NeverHasTheWatchStatus()
+    public void AWideCard_HasTheWatchedMark_ButNeverCountsEpisodes()
     {
         var series = Movie() with
         {
@@ -308,25 +353,9 @@ public sealed class MediaCardFactoryTests
 
         var card = MediaCardFactory.Landscape(series, Server);
 
-        Assert.False(card.ShowsWatchedMark);
-        Assert.Null(card.EpisodesLeft);
-    }
-
-    [Fact]
-    public void Season_ShowsHowManyEpisodesAreWatched()
-    {
-        var season = new Season
-        {
-            ContentId = "season-3", SeasonNumber = 3, Title = "Staffel 3", EpisodeCount = 8,
-            UserData = new WatchRollup { WatchedCount = 4 }, PosterUrl = "/api/v2/artwork/s3.webp",
-        };
-
-        var card = MediaCardFactory.Season(season, Server);
-
-        Assert.Equal("Staffel 3", card.Title);
-        Assert.Equal("4 of 8 episodes", card.Caption);
-        Assert.Equal(0.5, card.Progress);
+        Assert.True(card.ShowsWatchedMark);
         Assert.False(card.IsWatched);
+        Assert.Null(card.EpisodesLeft);
     }
 
     [Fact]

@@ -83,16 +83,6 @@ public sealed partial class AdminRequestsView : UserControl
         _selecting = false;
     }
 
-    private void OnHeadingSizeChanged(object sender, SizeChangedEventArgs e)
-    {
-        bool wrap = e.NewSize.Width < 680;
-        Grid.SetRow(Tools, wrap ? 1 : 0);
-        Grid.SetColumn(Tools, wrap ? 0 : 1);
-        Grid.SetColumnSpan(Tools, wrap ? 2 : 1);
-        Grid.SetColumnSpan(Heading, wrap ? 2 : 1);
-        Tools.Margin = new Thickness(0, wrap ? 12 : 0, 0, 0);
-    }
-
     private void OnSettings(object sender, RoutedEventArgs e) => AdminWebLinks.Open(ViewModel.Server, AdminWebLinks.RequestsSettings);
 
     private async void OnTab(object sender, RoutedEventArgs e)

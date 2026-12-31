@@ -21,7 +21,8 @@ public sealed partial class PlayerViewModel
 
     partial void OnHasSubtitleMenuChanged(bool value)
     {
-        if (value && _playback is { } playback)
+        // A channel offers none: what they make would stay with the library's file.
+        if (value && !IsChannel && _playback is { } playback)
         {
             _subtitleAi?.Follow(playback, () => PositionSeconds, ShowNotice);
         }
@@ -31,9 +32,16 @@ public sealed partial class PlayerViewModel
         }
     }
 
-    /// <summary>A server title plays: the subtitle button and its menu are there.</summary>
+    /// <summary>A server title plays: the subtitle button and its menu are there. A live channel has them once its stream has captions.</summary>
     [ObservableProperty]
     public partial bool HasSubtitleMenu { get; private set; }
+
+    /// <summary>
+    /// A live channel with captions in one language, as nearly every one has: the button switches them, without a menu
+    /// (the web's <c>LiveControls.tsx</c>).
+    /// </summary>
+    [ObservableProperty]
+    public partial bool IsCaptionSwitch { get; private set; }
 
     /// <summary>A subtitle shows.</summary>
     [ObservableProperty]
@@ -77,6 +85,10 @@ public sealed partial class PlayerViewModel
         {
             SelectSubtitle(last);
         }
+        else if (Channel is { IsLive: true } && playback.SubtitleTracks.Count > 0)
+        {
+            SelectSubtitle(playback.SubtitleTracks[0].TrackId);
+        }
     }
 
     /// <summary>Add Subtitles stored <paramref name="storedSubtitleId"/> for the file: a new plan lists it, and it shows.</summary>
@@ -95,6 +107,7 @@ public sealed partial class PlayerViewModel
         {
             SubtitleTracks = rows;
         }
+        ShowSubtitleMenu(playback);
         IsSubtitleOn = playback.SubtitleTrack is not null;
         if (playback.SubtitleTrack is { } showing)
         {
@@ -103,10 +116,18 @@ public sealed partial class PlayerViewModel
         TakeSubtitleSync(playback);
     }
 
+    // A title's menu is there at once; a live channel's captions are the stream's, which says later whether it has any.
+    private void ShowSubtitleMenu(Playback.IServerPlayback playback)
+    {
+        bool isLive = Channel is { IsLive: true };
+        IsCaptionSwitch = isLive && playback.SubtitleTracks.Count == 1;
+        HasSubtitleMenu = !isLive || playback.SubtitleTracks.Count > 0;
+    }
+
     private void ResetSubtitles()
     {
         SubtitleTracks = [];
-        IsSubtitleOn = false;
+        IsSubtitleOn = IsCaptionSwitch = false;
         _lastSubtitle = null;
         SubtitleTiming = Player.SubtitleTimingPanel.Hidden;
     }

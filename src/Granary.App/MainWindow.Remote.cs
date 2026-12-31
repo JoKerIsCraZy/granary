@@ -1,5 +1,6 @@
 using System.Runtime.CompilerServices;
 using Granary.App.Controls;
+using Granary.App.Controls.LiveTv;
 using Granary.App.Interop;
 using Granary.App.Views;
 using Granary.Core.Abstractions;
@@ -99,17 +100,24 @@ public sealed partial class MainWindow
     }
 
     // A remote's Play sent as a command, not as a key: on the focused card or title, as the Play key, while nothing plays;
-    // while something plays Windows hands it to the media session.
+    // while something plays Windows hands it to the media session. Its channel keys only come as commands: they are the full
+    // player's, while a channel plays.
     private bool TakeAppCommand(int command)
     {
         try
         {
-            return command == WindowMessageHook.MediaPlay && PlayFocused();
+            return command switch
+            {
+                WindowMessageHook.MediaPlay => PlayFocused(),
+                WindowMessageHook.MediaChannelUp or WindowMessageHook.MediaChannelDown =>
+                    _player is { IsDocked: false } player && player.StepChannel(command == WindowMessageHook.MediaChannelUp),
+                _ => false,
+            };
         }
         catch (Exception ex)
         {
             // Called from the window's message loop: nothing may escape.
-            _logger.LogError(ex, "A remote's Play command could not be handled");
+            _logger.LogError(ex, "A remote's command could not be handled");
             return false;
         }
     }
@@ -237,7 +245,12 @@ public sealed partial class MainWindow
     }
 
     // The Menu key on a card opens the card's menu, as its ⋮ does.
-    private bool ShowsCardMenu() => FocusedElement() is Button { Content: MediaCardView card } && card.ShowMenuFromKey();
+    private bool ShowsCardMenu() => FocusedElement() switch
+    {
+        Button { Content: MediaCardView card } => card.ShowMenuFromKey(),
+        Button { Content: ITvCard card } => card.ShowMenuFromKey(),
+        _ => false,
+    };
 
     /// <summary>Esc pressed in a plugin's page, which keeps the keyboard from the window: what Esc does on any other page.</summary>
     public void LeaveByEscape() => _ = Back(BackKey.Escape);
@@ -249,7 +262,7 @@ public sealed partial class MainWindow
         {
             return false;
         }
-        if (CloseTrailer())
+        if (CloseLayer())
         {
             return true;
         }
@@ -348,6 +361,10 @@ public sealed partial class MainWindow
             return false;
         }
         var focused = FocusedElement();
+        if (focused is Button { Content: ITvCard channel })
+        {
+            return channel.WatchFromKey();
+        }
         if (IsCard(focused))
         {
             if (CardOf(focused) is not { } card || !MediaCardActions.CanPlay(card))
@@ -366,8 +383,8 @@ public sealed partial class MainWindow
         };
     }
 
-    // A card button: a poster or episode card of a list, or an episode on a title's page.
-    private static bool IsCard(DependencyObject? element) => element is Button { Content: MediaCardView or DetailEpisodeCard };
+    // A card button: a poster or episode card of a list, an episode on a title's page, or a channel of Live TV.
+    private static bool IsCard(DependencyObject? element) => element is Button { Content: MediaCardView or DetailEpisodeCard or ITvCard };
 
     // The title a card button shows; a placeholder still loading shows none.
     private static MediaCard? CardOf(DependencyObject? element) => element switch

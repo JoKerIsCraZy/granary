@@ -659,6 +659,138 @@ public sealed class SettingsViewModelTests : IDisposable
     }
 
     [Fact]
+    public async Task ShowNextUp_OffersOffAndTheTimes_AndOffKeepsTheStoredTime()
+    {
+        _settings.Set(SettingKeys.NextUpEnabled, "true", "default");
+        _settings.Set(SettingKeys.NextUpPromptSeconds, "60");
+        Capabilities();
+        var page = Playback();
+        await page.LoadAsync(TestContext.Current.CancellationToken);
+
+        Assert.Equal(["Off", "At end", "10 seconds before end", "30 seconds before end", "1 minute before end", "2 minutes before end"],
+            page.NextUpChoices.Select(c => c.Label));
+        Assert.Equal("1 minute before end", page.SelectedNextUp?.Label);
+        Assert.Empty(_settings.Writes);
+
+        page.SelectedNextUp = page.NextUpChoices[0];
+        Assert.Equal(["save playback.next_up_enabled false"], _settings.Writes);
+
+        // A time turns it on again.
+        page.SelectedNextUp = page.NextUpChoices[2];
+        Assert.Equal(["save playback.next_up_prompt_seconds 10", "save playback.next_up_enabled true"], _settings.Writes[1..]);
+    }
+
+    // The time was saved and turning it on was refused: going back to "1 minute" would show a time the server no longer has.
+    [Fact]
+    public async Task ShowNextUp_HalfSaved_ShowsWhatTheServerHasNow()
+    {
+        _settings.Set(SettingKeys.NextUpEnabled, "true");
+        _settings.Set(SettingKeys.NextUpPromptSeconds, "60");
+        Capabilities();
+        var page = Playback();
+        await page.LoadAsync(TestContext.Current.CancellationToken);
+
+        _settings.RefusesOnly = "next_up_enabled";
+        _settings.Set(SettingKeys.NextUpPromptSeconds, "10");
+        page.SelectedNextUp = page.NextUpChoices[2];
+
+        Assert.Equal("10 seconds before end", page.SelectedNextUp?.Label);
+        Assert.NotEqual("", page.ErrorMessage);
+
+        // A later choice stays, whatever a read on its way answers.
+        _settings.ReadGate = new TaskCompletionSource();
+        page.SelectedNextUp = page.NextUpChoices[3];
+        _settings.RefusesOnly = null;
+        page.SelectedNextUp = page.NextUpChoices[0];
+        _settings.ReadGate.SetResult();
+        Assert.Equal("Off", page.SelectedNextUp?.Label);
+    }
+
+    [Fact]
+    public async Task ShowNextUp_IsSavedForTheProfileThatChoseIt_Only()
+    {
+        _settings.Set(SettingKeys.NextUpEnabled, "true");
+        _settings.Set(SettingKeys.NextUpPromptSeconds, "60");
+        Capabilities();
+        var page = Playback();
+        await page.LoadAsync(TestContext.Current.CancellationToken);
+
+        _settings.Gate = new TaskCompletionSource();
+        page.SelectedNextUp = page.NextUpChoices[2];
+        page.AutoPlayNext = false;
+        _settings.Owner = ("srv1", "1", "8");
+        _settings.Gate.SetResult();
+
+        Assert.Equal(["save playback.next_up_prompt_seconds 10"], _settings.Writes);
+    }
+
+    // The player reads a time over two minutes as the default, so the page shows that one.
+    [Theory]
+    [InlineData("300", "30 seconds before end")]
+    [InlineData("-5", "30 seconds before end")]
+    [InlineData("44.6", "45 seconds before end")]
+    public async Task ShowNextUp_ShowsTheTimeThatApplies(string stored, string label)
+    {
+        _settings.Set(SettingKeys.NextUpEnabled, "true");
+        _settings.Set(SettingKeys.NextUpPromptSeconds, stored);
+        Capabilities();
+        var page = Playback();
+
+        await page.LoadAsync(TestContext.Current.CancellationToken);
+
+        Assert.Equal(label, page.SelectedNextUp?.Label);
+    }
+
+    [Fact]
+    public async Task ShowNextUp_Off_WinsOverTheStoredTime_AndEachDevicesOwnValueIsCleared()
+    {
+        _settings.Set(SettingKeys.NextUpEnabled, "false", "profile_device");
+        _settings.Set(SettingKeys.NextUpPromptSeconds, "45", "profile_device");
+        Capabilities();
+        var page = Playback();
+        await page.LoadAsync(TestContext.Current.CancellationToken);
+
+        Assert.Equal("Off", page.SelectedNextUp?.Label);
+        // Another client's time is none of the choices: it joins them.
+        Assert.Equal("45 seconds before end", page.NextUpChoices[4].Label);
+
+        page.SelectedNextUp = page.NextUpChoices[4];
+
+        Assert.Equal(["save playback.next_up_prompt_seconds 45 clearing the device", "save playback.next_up_enabled true clearing the device"], _settings.Writes);
+    }
+
+    [Fact]
+    public async Task ShowNextUp_OnAServerWithoutTheSwitch_HasNoOff_AndNeverWritesIt()
+    {
+        _settings.Set(SettingKeys.NextUpPromptSeconds, "30");
+        Capabilities();
+        var page = Playback();
+        await page.LoadAsync(TestContext.Current.CancellationToken);
+
+        Assert.Equal("At end", page.NextUpChoices[0].Label);
+        page.SelectedNextUp = page.NextUpChoices[0];
+
+        Assert.Equal(["save playback.next_up_prompt_seconds 0"], _settings.Writes);
+    }
+
+    [Fact]
+    public async Task ShowNextUp_ThatCannotBeSaved_GoesBack()
+    {
+        _settings.Set(SettingKeys.NextUpEnabled, "true");
+        _settings.Set(SettingKeys.NextUpPromptSeconds, "30");
+        Capabilities();
+        var page = Playback();
+        await page.LoadAsync(TestContext.Current.CancellationToken);
+        _settings.Refuses = true;
+
+        page.SelectedNextUp = page.NextUpChoices[0];
+        await Until(() => page.ErrorMessage.Length > 0);
+
+        Assert.Equal("30 seconds before end", page.SelectedNextUp?.Label);
+        Assert.Equal("Failed to save playback setting", page.ErrorMessage);
+    }
+
+    [Fact]
     public async Task AServerFromBeforeTheMarkerLine_ShowsNeitherSwitch()
     {
         // Settings contract 24 brought them: an older server refuses them (422), in a batch and alone, and knows the rest.
@@ -756,7 +888,23 @@ public sealed class SettingsViewModelTests : IDisposable
         await page.LoadAsync(TestContext.Current.CancellationToken);
 
         Assert.Same(page.SelectedSpokenLanguage, page.SpokenLanguageChoices.Single(c => c.Value == "pt-AO"));
-        Assert.Equal("No preference", page.SpokenLanguageChoices[0].Label);
+        Assert.Equal("Original language", page.SpokenLanguageChoices[0].Label);
+        Assert.Empty(_settings.Writes);
+    }
+
+    [Theory]
+    [InlineData("x-silo-original")]
+    [InlineData("original")]
+    public async Task AStoredOriginalLanguage_IsTheRowOfThatName(string stored)
+    {
+        _settings.Set(SettingKeys.AudioLanguage, $"\"{stored}\"");
+        var page = Language();
+        int languages = page.SpokenLanguageChoices.Count;
+
+        await page.LoadAsync(TestContext.Current.CancellationToken);
+
+        Assert.Same(page.SpokenLanguageChoices[0], page.SelectedSpokenLanguage);
+        Assert.Equal(languages, page.SpokenLanguageChoices.Count);
         Assert.Empty(_settings.Writes);
     }
 

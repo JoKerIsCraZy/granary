@@ -1,7 +1,9 @@
 using CommunityToolkit.Mvvm.ComponentModel;
+using Granary.Core.Api;
 using Granary.Core.Api.Profiles;
 using Granary.Core.Texts;
 using Granary.Core.ViewModels.Settings;
+using Microsoft.Extensions.Logging;
 
 namespace Granary.Core.ViewModels.Profiles;
 
@@ -23,21 +25,25 @@ public sealed partial class ProfileEditorViewModel
     // A preset was picked or put back: only then does a save send the avatar, as the web's avatarChanged.
     private bool _presetChanged;
 
-    private readonly IReadOnlyList<ProfileAvatarCategory> _categories;
+    private IReadOnlyList<ProfileAvatarCategory> _categories = [];
 
-    /// <summary>The preset pictures show: the server takes them (<c>farm_avatars_supported</c>).</summary>
-    public bool ShowsPresets => _target.Household.FarmAvatarsSupported;
+    /// <summary>The preset pictures show: the server takes them (<c>farm_avatars_supported</c>), and which there are is known.</summary>
+    public bool ShowsPresets => Categories.Count > 0;
 
-    /// <summary>Animals, Farmers, Harvest, Buildings, Machines.</summary>
-    public IReadOnlyList<SettingChoice> Categories { get; }
-
-    /// <summary>The category whose pictures show.</summary>
+    /// <summary>The server's categories, such as Animals and Farmers; none until <see cref="LoadPresetsAsync"/> read them.</summary>
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(Presets))]
-    public partial SettingChoice ActiveCategory { get; set; }
+    [NotifyPropertyChangedFor(nameof(ShowsPresets))]
+    public partial IReadOnlyList<SettingChoice> Categories { get; private set; } = [];
+
+    /// <summary>The category whose pictures show; null while there are none.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(Presets), nameof(CategoryLabel))]
+    public partial SettingChoice? ActiveCategory { get; set; }
+
+    public string CategoryLabel => ActiveCategory?.Label ?? "";
 
     /// <summary>The pictures of <see cref="ActiveCategory"/>.</summary>
-    public IReadOnlyList<ProfileAvatarPreset> Presets => _categories.First(category => category.Id == ActiveCategory.Value).Presets;
+    public IReadOnlyList<ProfileAvatarPreset> Presets => _categories.FirstOrDefault(category => category.Id == ActiveCategory?.Value)?.Presets ?? [];
 
     /// <summary>The preset chosen; null for none.</summary>
     [ObservableProperty]
@@ -73,7 +79,7 @@ public sealed partial class ProfileEditorViewModel
     /// <summary>"Select an avatar or leave it blank to show initials." shows: no image of its own is the picture.</summary>
     public bool ShowsPresetsHint => !HasUploadedPicture && !HasNewPicture;
 
-    // A preset that is none of the forty (an older server's own drawing, or one a newer server added), while it stays:
+    // A preset that is none of those offered (an older server's own drawing), or any before they are read, while it stays:
     // drawn as the profile's picture is everywhere else, so not at all when its address is not on the server's origin.
     private AvatarImage? StoredPreset => !_presetChanged && SelectedPreset is null && Profile is { AvatarSource: "preset" } profile
         ? ProfileItemViewModel.From(profile, _target.Server).Avatar : null;
@@ -90,20 +96,57 @@ public sealed partial class ProfileEditorViewModel
         ? initial[..1] : "?";
 
     /// <summary>
-    /// What the preview shows: Custom upload selected, the preset's name, Custom upload, or Initials fallback; nothing for
-    /// a stored preset without a name here.
+    /// What the preview shows: Custom upload selected, the preset's name, Custom upload, Profile avatar for a stored preset
+    /// without a name here, or Initials fallback.
     /// </summary>
     public string PreviewLine => NewPicture is not null ? AppText.Get("web.profiles.editor.customUploadSelected")
         : SelectedPreset is { } preset ? preset.Label
         : HasUploadedPicture ? AppText.Get("web.profiles.editor.customUpload")
-        : StoredPreset is not null ? ""
+        : StoredPreset is not null ? AppText.Get("web.profiles.editor.avatarAlt")
         : AppText.Get("web.profiles.editor.initialsFallback");
 
-    // The stored preset with its category on show, else the first category, as the web's editor opens.
-    private void InitializeAvatar()
+    /// <summary>
+    /// Reads the preset pictures from the server, in the app's language, where it takes them. A server from before the list,
+    /// or one that cannot give it now, offers Silo's first forty. Nothing shows until then, as on the web.
+    /// </summary>
+    public async Task LoadPresetsAsync(CancellationToken cancellationToken = default)
     {
-        SelectedPreset = ProfileAvatarPresets.Resolve(Profile?.Avatar, _categories);
-        var category = SelectedPreset is { } picked ? _categories.First(c => c.Presets.Contains(picked)) : _categories[0];
+        if (!_target.Household.FarmAvatarsSupported)
+        {
+            return;
+        }
+        IReadOnlyList<ProfileAvatarCategory> categories;
+        try
+        {
+            categories = ProfileAvatarPresets.From(
+                await _profiles.GetAvatarCatalogAsync(_target.Server, AppText.Language.Tag, _target.Manager, cancellationToken), _target.Server);
+        }
+        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+        {
+            // The editor closed.
+            return;
+        }
+        catch (Exception ex) when (LibraryErrors.IsExpected(ex))
+        {
+            if (ex is not SiloApiException { Status: 404 })
+            {
+                _logger.LogWarning("The profile editor could not read the preset pictures: {Failure}", ApiFailureText.Describe(ex));
+            }
+            categories = ProfileAvatarPresets.Bundled(_target.Server);
+        }
+        ShowPresets(categories);
+    }
+
+    // The stored preset with its category on show, else the first category, as the web's editor opens.
+    private void ShowPresets(IReadOnlyList<ProfileAvatarCategory> categories)
+    {
+        _categories = categories;
+        if (!_presetChanged)
+        {
+            SelectedPreset = ProfileAvatarPresets.Resolve(Profile?.Avatar, categories);
+        }
+        var category = SelectedPreset is { } picked ? categories.First(c => c.Presets.Contains(picked)) : categories[0];
+        Categories = [.. categories.Select(c => new SettingChoice(c.Id, c.Label))];
         ActiveCategory = Categories.First(choice => choice.Value == category.Id);
     }
 

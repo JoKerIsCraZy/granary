@@ -25,6 +25,7 @@ public sealed class AdminInsightsViewModelTests
           "totals": { "problems": 3, "failed_starts": 1, "heavy_buffering": 1, "ended_before_picture": 2,
                       "refused_starts": { "fault": 1, "not_supported": 14, "policy": 5 } },
           "problems": [ { "kind": "heavy_buffering", "title": "Episode", "series_title": "Series", "session_id": "s-42", "season_number": 1, "episode_number": 3, "client_name": "Silo Android",
+                          "client_version": "1.3.0", "client_build": "31",
                           "user_name": "Sam", "started_at": "2026-01-02T02:55:05.678Z", "stall_total_ms": 5000, "played_ms": 15000 } ],
           "problems_page": { "has_more": true, "next_cursor": "p+1" },
           "refusals": [ { "kind": "not_supported", "title": "Movie", "reason": "client_hls_unsupported", "count": 14 } ],
@@ -67,7 +68,8 @@ public sealed class AdminInsightsViewModelTests
         Assert.True(vm.ShowRetention);
         var row = Assert.Single(vm.Problems);
         Assert.Contains("25%", row.Evidence, StringComparison.Ordinal);
-        Assert.Equal("Silo Android", row.Client);
+        Assert.Equal(("Silo Android", "1.3.0 (31)"), (row.Client, row.Version));
+        Assert.Empty(Assert.Single(vm.Refusals).Version);
         Assert.Equal("Series", row.Title);
         Assert.Equal("S01E03 · Episode", row.Subtitle);
         Assert.Contains("HLS not supported by client", Assert.Single(vm.Refusals).Evidence, StringComparison.Ordinal);
@@ -231,12 +233,17 @@ public sealed class AdminInsightsViewModelTests
     public async Task AProblemOpensOnlyItsOwnSession_AndLeavingClearsIt()
     {
         const string path = "api/v2/admin/playback-history/s-42";
-        _silo.Map(path, """{ "session_id": "s-42", "media_title": "Episode", "played_seconds": 90, "source_video_codec": "hevc" }""");
+        _silo.Map(path, """
+            { "session_id": "s-42", "media_title": "Episode", "played_seconds": 90, "source_video_codec": "hevc", "client_name": "Silo Android",
+              "client_version": "1.3.0", "client_build": "31", "device_platform": "Android", "media_transport": "direct" }
+            """);
         var vm = Create();
         await vm.LoadAsync(Month, false, false);
         await vm.OpenSessionAsync(Assert.Single(vm.Problems));
         Assert.Equal("7", Assert.Single(_silo.To(path)).AsProfile);
         Assert.Contains(vm.Details, detail => detail.Value.Contains("hevc", StringComparison.Ordinal));
+        Assert.Contains(vm.Details, detail => detail.Value == "Silo Android 1.3.0 (31) · Android");
+        Assert.Contains(vm.Details, detail => detail.Value.EndsWith("Silo Direct", StringComparison.Ordinal));
         vm.Deactivate();
         Assert.Empty(vm.Details);
     }

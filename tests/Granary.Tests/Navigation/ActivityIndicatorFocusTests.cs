@@ -64,10 +64,12 @@ public sealed class ActivityIndicatorFocusTests
     // A column in the middle of a wide page ends well before the indicator.
     [InlineData(1400, 1068, 0)]
     // The column ends right where the indicator's room begins.
-    [InlineData(1132, 1068, 0)]
+    [InlineData(1142, 1068, 0)]
     // A narrow page: the column reaches the window's edge, less its own 16 px.
-    [InlineData(700, 684, 48)]
-    [InlineData(800, 768, 32)]
+    [InlineData(700, 684, 58)]
+    [InlineData(800, 768, 42)]
+    // A page's header at its 48 px margin: the web's 4.625rem less the gutter.
+    [InlineData(1200, 1152, 26)]
     // Never a negative inset, and none for what is no place.
     [InlineData(700, 0, 0)]
     [InlineData(double.NaN, 684, 0)]

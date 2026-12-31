@@ -1,6 +1,6 @@
 namespace Granary.Core.Api.Plugins;
 
-/// <summary>The server's plugins and the launch of their pages (docs/api-contract.md, 7.21).</summary>
+/// <summary>The server's plugins and the launch of their pages (docs/api-contract.md, 7.22).</summary>
 public sealed class PluginsApi(SiloHttp http)
 {
     /// <summary>The cookie a launch sets, which opens the plugins' pages as the profile.</summary>

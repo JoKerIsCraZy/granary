@@ -8,7 +8,7 @@ public sealed class PlayerBarTests
     private static readonly PlayerButton[] Today =
     [
         PlayerButton.Volume, PlayerButton.SleepTimer, PlayerButton.Audio, PlayerButton.Subtitles, PlayerButton.Chapters,
-        PlayerButton.Settings, PlayerButton.EditMarkers, PlayerButton.PlaybackInfo, PlayerButton.MiniView, PlayerButton.Fill,
+        PlayerButton.Settings, PlayerButton.Fill, PlayerButton.PlaybackInfo, PlayerButton.EditMarkers, PlayerButton.MiniView,
         PlayerButton.FullScreen,
     ];
 
@@ -59,18 +59,72 @@ public sealed class PlayerBarTests
     }
 
     [Fact]
+    public void AWideBar_KeepsTheLessFrequentButtonsInMore_WhichStandsBeforeFullScreen()
+    {
+        Assert.Equal(
+            [PlayerButton.Volume, PlayerButton.SleepTimer, PlayerButton.Audio, PlayerButton.Subtitles, PlayerButton.Chapters,
+             PlayerButton.Settings, null, PlayerButton.FullScreen],
+            PlayerBar.Default.Rail(isCompact: false));
+        Assert.Equal([PlayerButton.Fill, PlayerButton.PlaybackInfo, PlayerButton.EditMarkers, PlayerButton.MiniView],
+            PlayerBar.Default.More(isCompact: false));
+    }
+
+    [Fact]
+    public void ACompactBar_LeavesSubtitlesSettingsAndFullScreen_AndMoreStartsWithTheVolume()
+    {
+        Assert.Equal([PlayerButton.Subtitles, PlayerButton.Settings, null, PlayerButton.FullScreen], PlayerBar.Default.Rail(isCompact: true));
+        Assert.Equal(
+            [PlayerButton.Volume, PlayerButton.SleepTimer, PlayerButton.Audio, PlayerButton.Chapters, PlayerButton.Fill,
+             PlayerButton.PlaybackInfo, PlayerButton.EditMarkers, PlayerButton.MiniView],
+            PlayerBar.Default.More(isCompact: true));
+    }
+
+    [Fact]
+    public void More_FollowsTheProfilesOrder_AndStandsAtTheFirstOfItsOwnButtons()
+    {
+        var bar = PlayerBar.Default.WithMoved(PlayerButton.MiniView, -1);
+        for (int i = 0; i < 6; i++)
+        {
+            bar = bar.WithMoved(PlayerButton.Fill, -1);
+        }
+
+        Assert.Equal([null, PlayerButton.Volume, PlayerButton.SleepTimer], bar.Rail(isCompact: false).Take(3));
+        Assert.Equal([PlayerButton.Fill, PlayerButton.PlaybackInfo, PlayerButton.MiniView, PlayerButton.EditMarkers], bar.More(isCompact: false));
+        Assert.Single(bar.Rail(isCompact: true), button => button is null);
+    }
+
+    [Theory]
+    [InlineData(false, false, false)]
+    [InlineData(false, true, false)]
+    [InlineData(true, false, false)]
+    [InlineData(true, true, true)]
+    public void WithItsOwnButtonsHidden_MoreShowsOnlyInACompactBar_ThatHasSomethingForIt(bool isCompact, bool hasChapters, bool shown)
+    {
+        PlayerButton[] hidden =
+        [
+            PlayerButton.Fill, PlayerButton.PlaybackInfo, PlayerButton.MiniView, PlayerButton.Volume, PlayerButton.SleepTimer,
+            PlayerButton.Audio,
+        ];
+        var bar = new PlayerBar([], hidden);
+
+        Assert.Equal(shown, bar.HasMore(isCompact, canEditMarkers: false, hasSleepTimer: true, hasAudioTracks: true, hasChapters));
+        Assert.True(bar.HasMore(isCompact, canEditMarkers: true, hasSleepTimer: false, hasAudioTracks: false, hasChapters: false));
+        Assert.True(PlayerBar.Default.HasMore(isCompact, false, false, false, false));
+    }
+
+    [Fact]
     public void AButtonTheProfileHasNotPlaced_TakesItsOwnPlace_AfterTheOneBeforeItByDefault()
     {
         // Saved before Chapters and Fill screen came: they show where they belong, around what the profile moved.
         var bar = new PlayerBar(
             [PlayerButton.FullScreen, PlayerButton.Volume, PlayerButton.SleepTimer, PlayerButton.Audio, PlayerButton.Subtitles,
-             PlayerButton.Settings, PlayerButton.EditMarkers, PlayerButton.PlaybackInfo, PlayerButton.MiniView],
+             PlayerButton.Settings, PlayerButton.PlaybackInfo, PlayerButton.EditMarkers, PlayerButton.MiniView],
             []);
 
         Assert.Equal(
             [PlayerButton.FullScreen, PlayerButton.Volume, PlayerButton.SleepTimer, PlayerButton.Audio, PlayerButton.Subtitles,
-             PlayerButton.Chapters, PlayerButton.Settings, PlayerButton.EditMarkers, PlayerButton.PlaybackInfo, PlayerButton.MiniView,
-             PlayerButton.Fill],
+             PlayerButton.Chapters, PlayerButton.Settings, PlayerButton.Fill, PlayerButton.PlaybackInfo, PlayerButton.EditMarkers,
+             PlayerButton.MiniView],
             bar.Order);
         Assert.True(bar.Shows(PlayerButton.Chapters));
     }
@@ -147,6 +201,26 @@ public sealed class PlayerBarTests
             .Aggregate(PlayerBar.Default, (current, name) => current.WithShown(Enum.Parse<PlayerButton>(name), false));
 
         Assert.Equal(expected, bar.MenuOnDown(canChooseAudio, hasSubtitleMenu));
+    }
+
+    [Fact]
+    public void ALiveChannel_LeavesOutWhatOnlyAFileHas()
+    {
+        var bar = PlayerBar.Default.ForChannel(isLive: true, hasSettings: true);
+
+        Assert.Equal([PlayerButton.Volume, PlayerButton.SleepTimer, PlayerButton.Subtitles, PlayerButton.FullScreen], bar.Order.Where(bar.Shows));
+        Assert.False(bar.AllowsKey(PlayerKey.MiniView, isMinimized: false));
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void AScheduledChannel_KeepsTheTracks_AndSettingsWhileThereAreAny(bool hasSettings)
+    {
+        var bar = PlayerBar.Default.WithShown(PlayerButton.Fill, false).ForChannel(isLive: false, hasSettings);
+
+        Assert.Equal((hasSettings, true, true, true), (bar.Settings, bar.Audio, bar.Chapters, bar.PlaybackInfo));
+        Assert.Equal((false, false, false), (bar.Fill, bar.MiniView, bar.EditMarkers));
     }
 
     [Fact]

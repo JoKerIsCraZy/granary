@@ -213,6 +213,19 @@ public sealed class MediaCardActionsTests
         Assert.Equal(PlayRequest.Resume("episode-tvdb-375921-1-1"), parameter);
     }
 
+    [Theory]
+    [InlineData(CatalogItemTypes.Ebook)]
+    [InlineData(CatalogItemTypes.Manga)]
+    public void ABookIsItsOwnPlayTargetAndOpensInTheReader(string type)
+    {
+        var card = new MediaCard("book", type, "A book");
+        var actions = Create();
+        Assert.True(MediaCardActions.CanPlay(card));
+        actions.Play(card);
+        Assert.Equal((AppRoute.Reader, (object?)"book"), Assert.Single(_navigation.Navigations));
+        Assert.False(MediaCardActions.CanPlay(card with { Id = " " }));
+    }
+
     [Fact]
     public void ACardWithoutAPlayTarget_StartsNothing()
     {
@@ -290,6 +303,20 @@ public sealed class MediaCardActionsTests
         // Another session or profile reads everything anew.
         _session.RaiseChanged();
         Assert.Equal(6, actions.EpisodesLeft(other, actions.StateOf(other)));
+    }
+
+    [Fact]
+    public async Task ASeriesNotStarted_CountsOnlyWhenTheProfileAsksForIt()
+    {
+        _silo.On(HttpMethod.Post, "api/v2/watched/series-tvdb-375921", ScriptedSilo.NoContent());
+        var actions = Create();
+        var unstarted = Lupin with { ShowsWatchedMark = true, UnstartedEpisodes = 10 };
+
+        Assert.Null(actions.EpisodesLeft(unstarted, actions.StateOf(unstarted)));
+        Assert.Equal(10, actions.EpisodesLeft(unstarted, actions.StateOf(unstarted), countsUnstarted: true));
+
+        await actions.ToggleWatchedAsync(unstarted);
+        Assert.Null(actions.EpisodesLeft(unstarted, actions.StateOf(unstarted), countsUnstarted: true));
     }
 
     [Fact]
@@ -483,12 +510,7 @@ public sealed class MediaCardActionsTests
         Assert.False(MediaCardActions.CanMarkNotInterested(own));
         Assert.False(MediaCardActions.CanPlayFromBeginning(own, state));
         Assert.False(MediaCardActions.CanResetProgress(own, state));
-        // An episode's own card in More Episodes keeps them, as the web's.
-        var episode = new MediaCard("episode-1", CatalogItemTypes.Episode, "Pilot") { PlayContentId = "episode-1", CurrentMark = CurrentMark.NowViewing };
-        Assert.True(MediaCardActions.CanPlay(episode));
-        Assert.True(MediaCardActions.CanMarkWatched(episode));
         Assert.Equal("Heat, This film", own.AccessibleName);
-        Assert.Equal("Pilot, Now Viewing", episode.AccessibleName);
     }
 
     [Fact]
@@ -498,7 +520,6 @@ public sealed class MediaCardActionsTests
         Assert.Equal(CurrentMark.None, Heat.CurrentMark);
         Assert.False(Heat.IsCurrent);
         Assert.Equal("Heat", Heat.AccessibleName);
-        Assert.True((Heat with { CurrentMark = CurrentMark.NowViewing }).IsCurrent);
         Assert.True((Heat with { CurrentMark = CurrentMark.ThisFilm }).IsCurrent);
     }
 }

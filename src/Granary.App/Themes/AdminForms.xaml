@@ -178,14 +178,16 @@
         <Setter Property="MinHeight" Value="36" />
         <Setter Property="CornerRadius" Value="10" />
         <Setter Property="FontSize" Value="14" />
-        <Setter Property="Padding" Value="12,7,12,6" />
+        <Setter Property="Padding" Value="12,7,12,7" />
+        <Setter Property="controls:FieldText.IsCentered" Value="True" />
     </Style>
 
     <Style x:Key="AdminPasswordBoxStyle" TargetType="PasswordBox">
         <Setter Property="MinHeight" Value="36" />
         <Setter Property="CornerRadius" Value="10" />
         <Setter Property="FontSize" Value="14" />
-        <Setter Property="Padding" Value="12,7,12,6" />
+        <Setter Property="Padding" Value="12,7,12,7" />
+        <Setter Property="controls:FieldText.IsCentered" Value="True" />
     </Style>
 
     <!-- The web's SelectTrigger: h-9 (36), rounded-md, text-sm, as wide as its choice (w-fit). -->

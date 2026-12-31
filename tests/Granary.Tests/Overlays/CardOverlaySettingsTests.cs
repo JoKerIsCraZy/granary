@@ -61,7 +61,7 @@ public sealed class CardOverlaySettingsTests
         await overlays.StartAsync();
 
         Assert.Equal(OverlayPresetId.Vibrant, overlays.Shown?.Preset);
-        Assert.Equal(new OverlayItemConfig(true, OverlayPosition.TopRight), overlays.Prefs.ItemOf("year"));
+        Assert.Equal(new OverlayItemConfig(true, OverlayPosition.RightEdge), overlays.Prefs.ItemOf("year"));
         Assert.False(overlays.HasOverride);
         Assert.True(overlays.CanEdit);
     }
@@ -328,6 +328,97 @@ public sealed class CardOverlaySettingsTests
     }
 
     [Fact]
+    public async Task TheSettingsPage_KeepsTheWebsNewerChoices_UntilTheViewerPicksAnother()
+    {
+        _harness.Answer(CapabilitiesPath, """{ "api_version": 1, "manifest_revision": 38 }""");
+        _harness.Answer(EffectivePath, """
+            { "items": [
+                { "key": "ui.card_overlays", "source": "profile",
+                  "value": { "version": 2, "preset": "neon", "style": { "size": 1.5 }, "order": [],
+                             "items": { "year": { "enabled": true, "position": "middle" } } } }
+              ], "revision": 3 }
+            """);
+        var overlays = Create();
+        await overlays.StartAsync();
+        using var page = new BadgeSettingsViewModel(overlays);
+        var year = page.Groups.SelectMany(g => g.Rows).Single(row => row.Id == "year");
+        Assert.DoesNotContain(page.Styles, style => style.IsSelected);
+
+        await year.PickColorCommand.ExecuteAsync("#ec4899");
+        var saved = Saved(PrefsPath);
+        Assert.Equal("neon", saved.GetProperty("preset").GetString());
+        Assert.Equal(1.5, saved.GetProperty("style").GetProperty("size").GetDouble());
+        Assert.Equal("middle", saved.GetProperty("items").GetProperty("year").GetProperty("position").GetString());
+
+        // Where Granary draws it now is a choice too, once the viewer picks it.
+        await year.PickPlaceCommand.ExecuteAsync("BottomLeft");
+        Assert.Equal("bottom-left", Saved(PrefsPath, 1).GetProperty("items").GetProperty("year").GetProperty("position").GetString());
+        await page.PickStyleCommand.ExecuteAsync(OverlayPresetId.Classic);
+        Assert.Equal("classic", Saved(PrefsPath, 2).GetProperty("preset").GetString());
+        Assert.True(page.Styles.Single(style => style.Id == OverlayPresetId.Classic).IsSelected);
+    }
+
+    [Fact]
+    public async Task ThePlateAndTheBand_AreOfferedByAServerThatHasThem()
+    {
+        var overlays = Create();
+        await overlays.StartAsync();
+        using var page = new BadgeSettingsViewModel(overlays);
+        Assert.DoesNotContain(page.Styles, style => style.Id is OverlayPresetId.Plate or OverlayPresetId.Band);
+
+        _harness.Answer(CapabilitiesPath, """{ "api_version": 1, "manifest_revision": 25 }""");
+        await overlays.RefreshAsync();
+        await page.PickStyleCommand.ExecuteAsync(OverlayPresetId.Band);
+
+        Assert.Equal(OverlayPreset.All.Select(preset => preset.Id), page.Styles.Select(style => style.Id));
+        Assert.Equal("band", Saved(PrefsPath).GetProperty("preset").GetString());
+    }
+
+    [Fact]
+    public async Task ABadgeOnASide_IsSavedThere_AndOnAnOlderServerAsTheCornerOverIt()
+    {
+        var overlays = Create();
+        await overlays.StartAsync();
+        using var page = new BadgeSettingsViewModel(overlays);
+        var year = page.Groups.SelectMany(g => g.Rows).Single(row => row.Id == "year");
+        Assert.True(year.IsRightEdge);
+
+        await year.PickPlaceCommand.ExecuteAsync("LeftEdge");
+        Assert.Equal("top-left", Saved(PrefsPath).GetProperty("items").GetProperty("year").GetProperty("position").GetString());
+
+        _harness.Answer(CapabilitiesPath, """{ "api_version": 1, "manifest_revision": 25 }""");
+        await overlays.RefreshAsync();
+        await year.PickPlaceCommand.ExecuteAsync("LeftEdge");
+        Assert.Equal("left-edge", Saved(PrefsPath, 1).GetProperty("items").GetProperty("year").GetProperty("position").GetString());
+        Assert.True(year.IsLeftEdge);
+    }
+
+    [Fact]
+    public async Task TheServersImages_ReachTheCards_ButNotTheStoredBadges()
+    {
+        const string Ref = "00000000000000000000000000000000000000000000000000000000000000aa.webp";
+        _harness.Answer(CapabilitiesPath, """{ "api_version": 1, "manifest_revision": 38 }""");
+        _harness.Answer(ConfigPath, $$"""
+            { "defaults": "", "enabled": true, "images": [
+                { "ref": "{{Ref}}", "name": "Logo", "url": "/api/v2/overlay-images/{{Ref}}", "width": 120, "height": 40 },
+                { "ref": "../x.webp", "name": "No", "url": "/x.webp", "width": 1, "height": 1 }
+            ] }
+            """);
+        var overlays = Create();
+        await overlays.StartAsync();
+
+        var image = Assert.Single(overlays.Shown!.Images).Value;
+        Assert.Equal((3.0, "/silo/api/v2/overlay-images/" + Ref), (image.AspectRatio, image.Url.AbsolutePath));
+        var shown = overlays.Shown;
+        await overlays.RefreshAsync();
+        Assert.Same(shown, overlays.Shown);
+
+        await overlays.SetPrefsAsync(overlays.Prefs with { Preset = OverlayPresetId.Pill });
+        Assert.Single(overlays.Shown!.Images);
+        Assert.DoesNotContain("overlay-images", _harness.Silo.SentTo(HttpMethod.Put, PrefsPath)[0].Body, StringComparison.Ordinal);
+    }
+
+    [Fact]
     public async Task TheSettingsPage_PicksACornerAndAColour_AndShowsTheChoice()
     {
         var overlays = Create();
@@ -335,7 +426,7 @@ public sealed class CardOverlaySettingsTests
         using var page = new BadgeSettingsViewModel(overlays);
         var year = page.Groups.SelectMany(g => g.Rows).Single(row => row.Id == "year");
 
-        await year.PickCornerCommand.ExecuteAsync("BottomRight");
+        await year.PickPlaceCommand.ExecuteAsync("BottomRight");
         await year.PickColorCommand.ExecuteAsync("#ec4899");
 
         Assert.True(year.IsBottomRight);

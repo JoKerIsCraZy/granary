@@ -68,7 +68,7 @@ windows and messages (`CursorShieldTests`); the page hands on what happens on th
 
 The panel shows the last presented picture unscaled, from its top-left corner, and mpv resizes its
 buffers a little after the panel on its own thread. After a jump in size (the player minimized to its
-bar or brought back, full screen, the Playing Next corner), `MpvVideoHost` therefore hides the picture
+bar or brought back, full screen, its place on the Playing Next screen), `MpvVideoHost` therefore hides the picture
 in the layout pass that gives the panel its new size, and passes the new size to mpv only once the desktop
 compositor has drawn that frame (`DwmFlush`, twice): the hidden panel and mpv's pictures reach the compositor
 separately, and a heavy frame could otherwise arrive after mpv's first picture at the new size. It shows the picture again once mpv has presented
@@ -574,6 +574,20 @@ differently; a text only Granary has keeps its English under a key of its own. A
 - **`Accept-Language`**: `ClientIdentityHandler` puts the language on screen on every request to a Silo server
   (docs/api-contract.md, 6.4).
 
+## Home Screen settings
+
+`HomeScreenViewModel` binds a visit to one server, account and profile. Leaving Settings or changing the profile
+discards its rows, candidates, previews and import plan. The view uses the editor's typed row models and the shared
+`SmartRuleEditor` for custom filters. `HomeRecipe` keeps unrecognised fields while changing the selected parameters.
+A normal write uses `HomeOverrides` to compare the complete settings list with the changed rows. It preserves
+override IDs and untouched server defaults. Home and library listeners receive a viewer-state change even if a
+write's reply was lost. The editor re-reads current values before allowing another edit.
+
+`HomeLayoutTransfer` parses bounded files, matches libraries, separates portable personal rows from server-specific
+overrides, and prepares a confirmation for the current visit. Files contain user-facing row names and filters.
+A file from a different server cannot patch that server's defaults by reusing an ID. The native file picker opens
+or saves local JSON only. The app never follows links in imported rows.
+
 ## Settings search
 
 The search box of the settings' sidebar (docs/ui-design.md, Settings) finds what the pages show without a list of its own,
@@ -640,6 +654,15 @@ where Silo's web keeps one by hand (lib/userSettingsNav.ts):
   Only a phone with the key (the code it scanned) gets further, and every frame after is sealed under that key; a
   phone on another server stays connected but sees and controls nothing.
 
+## Client diagnostics
+
+`AdminDiagnosticsViewModel` keeps the applied query with its cursor stack. The view owns the draft and file picker.
+`AdminPageModel` cancels the visit on a change of administrator, server or profile, including open report details.
+The settings snapshot contributes only its validator, matched to the displayed switch value. No log line contains
+the manifest, report or session IDs. A download stays on the authenticated proxy. Before replacing the selected
+file Granary checks the media type, gzip header, 64 MiB limit, supplied size and optional SHA-256. It never opens
+files from a report.
+
 ## Issue reports
 
 `IssueReporting` supplies the profile's reporting capability to the sidebar and the report dialog. The profile's
@@ -653,16 +676,115 @@ at a time and uses the same account and profile checks in `SiloHttp`. Leaving cl
 confirmation coming back after a profile change cannot send anything. After a reload, a targeted reply still belongs
 to the report selected by id. If that report disappeared, the draft goes with it.
 
+## A title's page
+
+`ItemPageViewModel` is the page of any title (`AppRoute.Item`). Each item on it is an `ItemDetailViewModel` of its own, which
+reads, shows and marks one movie, series, season or episode: `Main` (the movie or the series, whose sections and theme
+music are the page's), `Episode` (the chosen one, null while the hero shows the series), `Season` (the one whose episodes
+show) and every season opened before, so one picked again shows at once. `Hero` is `Episode`, else `Main`. A season's or an
+episode's link reads that item and its series before the page shows. Choosing one swaps these in place and gives the page's
+history entry the new link (`INavigationService.ReplaceParameter`), so Back and a restart of the page lead where the viewer
+was, with one entry for the series.
+
+- `Slides` is the shown range of the season (`SeriesNavigation.EpisodesPerRange`), one collection changed in place while
+  season and range stay (`EpisodeSlides`): a watched mark replaces a card, and the keyboard focus and the scroll position
+  of the others stay. `Repositioned` with `LeadingSlide` is the only thing that moves the row.
+- A season picked from the pills shows from the series' list at once and asks for its episodes only; its own item is read
+  when its panel opens (`ReadSeasonDetailsCommand`).
+- Only the shown season follows the viewer's state; the others are suspended until they show again.
+- The controls get their view models swapped, so every `x:Bind` through them is `Mode=OneWay`, commands included.
+
 ## Calendar airings
 
 The detail pages read the calendar (docs/api-contract.md 7.13) through `SeriesAirings`, one for the whole app: a season's
-grid and an episode's More Episodes place the episodes the season's listing lacks (`SeasonGaps`,
-`ItemDetailViewModel.Airings`), and the hero of a series', season's or episode's page names the series' next airing
+row places the episodes the season's listing lacks, on a server that does not list them itself (`SeasonGaps`,
+`ItemDetailViewModel.Airings`), and the hero of a series and of its episodes names the series' next airing
 (`NextAiring`, `ItemDetailViewModel.NextAiring`). A window's answer lists every series, so `KeptAnswers` keeps it by
 server, profile, zone and window for 5 minutes and every page waiting for a window shares its one request. The hero reads
 today's two windows, which every season asks too, and `CalendarNow` gives each reader the same moment, zone and day, so
 they ask the same windows: while the answers are kept, a series, its season and an episode ask each of today's windows
 once between them. The page's load waits for neither.
+
+## Missing and upcoming episodes
+
+- Both sources, the server's list and the calendar, give `UnavailableEpisode`s. `UnavailableEpisodeCards` makes the row's
+  entries of them, folding included, from what the season lists at that moment, so a listing read again or a run unfolded
+  only makes them anew; `EpisodeSlides` then changes the cards that differ.
+- What a missing one offers is one `SeasonRequest` for each season, which every card of the season shows.
+  `SeasonRequests`, one for the whole app, hands out the same for every page of the profile and holds a series only weakly:
+  the page keeps it, and a request on its way does, so a page opened again meanwhile does not send it twice.
+- The grey pictures are decoded at the size shown and changed off the UI thread (`GrayArtwork`, `UnavailableArtView`), as
+  the spoiler blur is (`SpoilerArtwork`).
+## Live TV
+
+`LiveTvApi` (docs/api-contract.md, 7.21) is read by a page and by services that outlive it, all in `Core/LiveTv`:
+
+- `LiveTvFeature` holds whether the profile has Live TV. The sidebar offers the entry from it, and a read the server turned
+  down because its TV is off makes it ask again. A server that could not be asked is asked again after a minute.
+- `LiveTvClock` keeps how far the server's clock is off this PC's. Everything that says what is on, how long it has left
+  or what follows asks it, so a PC whose clock is wrong shows the right program.
+- `LiveTvTimeZone` is the profile's zone (`tv.timezone`), this PC's until it picks one. `TvZone` writes times in it.
+- `LiveTvChanges` carries the news of the events stream (docs/api-contract.md, 12) to the page.
+- `LiveTvChoices` keeps how each profile left the page: the layout, favorites, and the collection or group, in
+  `live-tv.json` in the data directory, by "server id/profile id". The program type and the search are not kept.
+
+`LiveTvViewModel` is the page, in parts by area: its state and header, the filters, the lists, and the viewer's marks.
+What a list shows is an `OnNowList`, one for the page or one per shelf:
+
+- It reads a page of channels by its offset, as far as the viewer comes. A lineup can have thousands of channels and is
+  never read through; the counts come from the lists' lengths.
+- Its cards stay. A page that is read again gives each card its new program in place, so nothing jumps, and pictures of
+  the same program are not loaded again.
+- Only pages on screen are read again: when the first program on them ends (at most every 20 seconds, since clips can be
+  seconds long), when the lineup's revision is another, or, for a search, every minute. One off screen waits until it is
+  back. A failed refresh keeps the cards and waits longer each time; a failed first or next page says so and offers Try again.
+- Between reads the cards count by themselves, every 20 seconds. A program that ran out before the answer came shows no
+  time and no bar rather than a full one.
+
+A favorite turns on every card of the channel at once and turns back if the server refuses. After a write of its own the page
+forgets the revision it held, since the write moved it, and reads the lineup once. `ProgramDetailsViewModel` walks the
+programs it read by the clock (`TvProgramTimes.PlayingAt`) and asks the server again only when that list has run out.
+
+`ContinueChannelViewModel` follows the channel watched last (`LastTvChannel`, the setting `tv.last_channel`) in the same way,
+with a read of its own, since that channel need not be in any list. The player lies over the page, which stays: the
+page hears from `LastTvChannel.Changed` that another channel was watched.
+
+In the App, `OnNowChannels` and `OnNowShelf` tell their list which cards are on screen (`OnNowList.SetShown`) and have the next
+page read as the end comes near. A channel without a color of its own takes one from its logo (`LogoPalette` in Core counts the
+pixels `LogoPalettes` decodes), as the web does. The details lie over the page as `IPageOverlay`, which the window closes
+first on every way back.
+
+### Watching a channel
+
+`ChannelOpener` is the way in: it asks a viewer in a Watch Party to leave it, then opens the player with `PlayRequest.Channel`.
+The player's `ChannelWatchViewModel` follows the channel (`Core/LiveTv/Watch`), and `PlayerViewModel` plays what it is told:
+
+- `ChannelTuner` asks the server what the channel plays, and again when that ends. One question is out at a time, and an answer
+  counts only for the channel it was asked for. It turns errors into waits, so the viewer sees one state (`ChannelTune`).
+- A **scheduled** channel answers with a file of the library and the place in it. It is an ordinary playback
+  (`PlayRequest.OnChannel`) that leaves nothing in the history. `PlayerViewModel` keeps it from running ahead of the channel (`SeekLimitSeconds`).
+- A **live** channel answers that it needs a session. `LiveSessionController` starts one, keeps it with heartbeats, hands the
+  source's one stream over when the viewer changes the channel, tries again after a source fails, and stops it when the
+  viewer leaves. The server ends a session by itself 45 seconds after it last heard of the player.
+- `LiveChannelPlayback` plays the session's HLS stream. The stream's address is itself the right to watch it: mpv gets a loopback
+  address from `MediaProxy` (`MediaRouteScope.SecretDirectory`), and `LogRedactor` takes the address out of any line. mpv
+  seeks a live stream only in what it has cached, so `LiveTimeline` joins that to what the server still keeps, and going
+  further back loads the stream again at that place.
+- `ChannelLineup` reads the channels around the one that plays, for channel up and down, never the whole lineup.
+
+The list of channels beside the picture is a `ChannelTrayViewModel`, made when it opens and gone when it closes. Its rows are a
+`ChannelListWindow`: a stretch of a list that can be thousands long, opened at a channel, a number or an end, read on at both
+ends and let go of at the far one. A row knows its place in the whole list, so `PlacedRowsLayout` in the App lays it out there:
+pages read before the first row held move nothing on screen, and the scroll bar is true. WinUI's own scroll anchoring is off for
+it; the list says itself where the view goes (`Moved`, `Shifted`).
+
+The logo over a scheduled channel's picture is worked out in Core: `ScreenLogos` knows from the position in the program whether it
+is up, and where it stands in a player of any size. `ChannelWatchViewModel` adds the visit to the channel, the controls and the
+profile's setting (`LiveTvScreenLogos`), and `ChannelScreenLogoView` only draws. The picture's shape comes from mpv with the
+engine's snapshots (`PlaybackSnapshot.PictureAspect`).
+
+`ChannelWatchViewModel.Cover` says why there is no picture, and null once there is one. `ILiveSessionServer` stands between the
+controller and the API, so its waits and retries are tested with a clock and no server.
 
 ## Artwork
 
@@ -692,7 +814,8 @@ minute (its renewed URL is), and the bitmap then tries the URL itself.
   when it cannot be had), never a bitmap still filling: an avatar's address is signed anew every 15 minutes and read
   again every 5, and the picture shown stays until the new one is ready, with only the newest load counting
   (`AvatarPicture`). It shows its letter at once when there is no picture. The presets a server offers today are PNG
-  (`/profile-avatars/farm-<id>.png`) and decode as any picture. An older server's own presets are SVG
+  (`/api/v2/profile-avatars/farm-<id>.<revision>.png` with a signature, before that `/profile-avatars/farm-<id>.png`) and
+  decode as any picture. An older server's own presets are SVG
   (`/profile-avatars/<id>.svg`), which the bitmap decoder cannot read. A preset from any other host is not fetched at
   all (`ProfileItemViewModel.From`): an older server's generated presets came from a third-party service, and Granary
   asks only the Silo server, so such a profile shows its initials. The server's own SVG presets alone are drawn as SVG,
@@ -744,22 +867,29 @@ also walks all live XAML that .NET holds (the reference tracker), so its pause g
   recycle pool and the pool to the repeater, so the walk from a Granary control at the root took in the whole repeater.
   Placeholders never come back once their titles arrive, so each grid kept a pool of skeletons, and each of them walked
   the grid's thousands of references: 1.15 of 1.6 million references per collection. Guarded by `TemplateRootTests`.
-- The watch status in a card's top right corner (`MediaCard.ShowsWatchedMark`, `EpisodesLeft`) is two fixed elements every
-  card has, the watched mark and the count's pill, of which `ShowState` shows one or none. They are the corner's first
-  children, so that the status has the corner itself as on the web; the profile's badges for that corner are put in after
-  them (`ShowBadges` fills from `WatchStatusParts` on) and the card's own status ("NEW") stays last. What they show is
-  Core's: the mark by the card's session state (`MediaCardActions.StateOf`), the count by `MediaCardActions.EpisodesLeft`,
+- The watch status in a card's top right corner (`MediaCard.ShowsWatchedMark`, `EpisodesLeft`) is the watched mark or the
+  count's pill, each made when a card first needs it (`x:Load`) and sized by Core's `WatchStatusLook` with the artwork
+  (`MediaCardView.WatchStatus.cs`). They stand outside the badges' scaled layers, so that the status has the corner itself as
+  on the web; the card's own status ("NEW") stands under it. What they show is
+  Core's: the mark by the card's session state (`MediaCardActions.StateOf`), the count by `MediaCardActions.EpisodesLeft`
+  (with `UnstartedCountSetting` on, also of a series or season not started, `MediaCard.UnstartedEpisodes`),
   which leaves out every card of a title the session marked watched or unwatched from a card (kept by content id beside
   the session's changes, also for a mark that failed, and dropped with them when the session or profile changes). A
   change that fails goes back to what the session had set before it, or to none: a state kept for it would stand over
   every later read of the title.
-- More Episodes' Now Viewing mark (`MediaCard.IsCurrent`) costs the other cards nothing: its ring (the artwork's hairline
-  in the accent and one more pixel inside it, so the artwork keeps its layout) and its pill are made (`x:Load`) for the
-  first marked card only, and its ping is one composition animation that stops while the card is unloaded or parked for
-  reuse (the row's `ElementClearing`). The row centres that card once its list is laid out and the scroller's range
-  reaches it (`RowCentring`), following layout for at most 20 passes, so a row that stays hidden stops listening. A
-  movie's This film mark in its box set's row (`MediaCard.CurrentMark`) is made the same way, by its own `x:Load` element,
-  and does not ping.
+- A card's badges are two `CardBadgeLayer` panels, one for the foot, which fades under the pointer. Core decides everything
+  that needs no text measured: which badges show and what they say (`CardBadges`), a style's sizes and colours with the
+  profile's own changes in it (`OverlayPreset`), how a badge fits beside the watch status (`TopBadgeFit`) and where the
+  foot's rows and a band's marks go (`BadgeLayout`). The layer makes its views (`CardBadgeViews`) in its own measure, once
+  per layout however often a recycled card's badges, status and size changed before it, and keeps a view whose badge draws
+  the same but for its word. Shadows are plain borders and copies of the word, not compositor blurs: a grid shows them by
+  the hundred while it scrolls.
+- The marks of a page's own title cost the other cards nothing: a movie's This film in its box set's row
+  (`MediaCard.CurrentMark`) and the ring of a series page's current episode (`MediaCardView.IsCurrentEpisode`, which the
+  row sets as it makes a card and when the episode changes) are made (`x:Load`) for the first marked card only. The rows go
+  to that card once their list is laid out and the scroller's range reaches it (`RowCentring`: in the middle of the box
+  set's row, one card before it at the start of the episodes'), following layout for at most 20 passes, so a row that
+  stays hidden stops listening.
 - A Continue Watching card's New Season pill (`MediaCard.CaptionBadge`) costs the other cards nothing: its line, a caption
   text of its own with the pill after it, is made (`x:Load`) for the first card that has one and stands in for the plain
   caption while it shows; a recycled card without one shows the plain caption again.
@@ -1011,7 +1141,7 @@ A title plays through one `ServerPlayback` (Granary.Core) per start of the playe
   a picked, turned away (Esc) or settled intro is not offered again in that playback. Recap, credits and preview
   get a pill on the same `ask` rules whatever the intro mode, as Silo's apps time them: 10 s with their own clock, then
   back without a timer with the controls; a pick or Esc resolves the part. The part's pill waits behind the intro's with
-  its clock standing, and `PlayerViewModel` stands both clocks while the next episode's card or screen covers them or a
+  its clock standing, and `PlayerViewModel` stands both clocks while the Playing Next screen covers them or a
   room's guest cannot seek. They skip themselves once where `playback.auto_skip_recap` or `auto_skip_credits` say so,
   as Apple's client does, which resolves them too. The settings are read as their own batch; an unknown mode neither prompts nor skips.
   Each part carries where its kind came from (`MarkerProvenance`, from the watch detail's or a save's singular range,
@@ -1029,12 +1159,13 @@ A title plays through one `ServerPlayback` (Granary.Core) per start of the playe
   over what is not marked.
 - **Next episode** (10.7): the playback names its episode (series, season, number); `UpNextSource` reads the
   current season's episodes, and when none is later, those of the lowest later season that is not specials, and the
-  smallest (season, episode) after this one plays next. `NextUpFlow` decides what shows: the card when playback
-  crosses the credits' start (else the length less `playback.next_up_prompt_seconds`), the screen 30 s before the
-  end (the web's post-roll), and at the end a 10 s countdown, when `playback.auto_play_next` is on, the viewer did
-  not turn the prompt away (Cancel, Keep watching, a pause or seek during the card), and fewer episodes in a row started
+  smallest (season, episode) after this one plays next. `NextUpFlow` decides what shows: the Playing Next screen (the
+  web's post-roll) when playback crosses the length less `playback.next_up_prompt_seconds`, never from a credits marker,
+  and at the end a 10 s countdown, when `playback.auto_play_next` is on, the viewer did not turn the prompt away (Keep
+  watching), and fewer episodes in a row started
   by themselves than Settings' Still watching prompt allows (`AutoPlayStreak`, Android's pass-out gate; 3 by default,
-  Unlimited never holds back), and the sleep timer does not hold it (`NextUpFlow.Hold`). The next episode starts as a new playback
+  Unlimited never holds back), and the sleep timer does not hold it (`NextUpFlow.Hold`). With `playback.next_up_enabled`
+  off, read in a batch of its own at each start, an episode ends as a movie does; a shuffle keeps its screen. The next episode starts as a new playback
   from 0; the saved track preferences carry the picks over. The transport's previous and next episode buttons start
   theirs from the resume point, as the web player does for the viewer, and exactly there, never rewound, as Android
   changes episode (`PlayRequest.ResumeWithoutRewind`); the previous one is the largest episode before
@@ -1084,11 +1215,11 @@ A title plays through one `ServerPlayback` (Granary.Core) per start of the playe
   and a hold the timer left after the end lets go (`NextUpFlow.Hold(false)` then starts the countdown). A tick reads the
   latest bar the player was told of, so one that waits behind a change from another thread does not run out.
 - **Player buttons** (`PlayerBar`, `PlayerButtonsLayout`, `PlayerViewModel.Buttons.cs`; Granary's own, Silo's clients
-  have no such editor): which of the eleven buttons on the right of the bar may show, and in which order, for each server
+  have no such editor): which of the eleven buttons on the right of the bar and in its More menu may show, and in which order, for each server
   and profile on this PC (`player-buttons.json`, by "server id/profile id", as `SidebarLayout` keeps the sidebar; the
   server keeps nothing). A `PlayerBar` is immutable: every `PlayerButton` in the profile's order and the hidden ones. A
   profile's order names buttons by id (`volume`, `sleep_timer`, `audio`, `subtitles`, `chapters`, `settings`,
-  `edit_markers`, `playback_info`, `mini_view`, `fill`, `full_screen`); an id this Granary does not know is left out, and a
+  `fill`, `playback_info`, `edit_markers`, `mini_view`, `full_screen`); an id this Granary does not know is left out, and a
   button the order lacks, one an update added, takes its own place, after the one before it in the bar's own order, and
   shows. The order is written only when it is not the bar's own. A file that cannot be read shows today's bar and is
   kept as `player-buttons.json.bak` before the next write; when that copy fails, nothing writes over the file in that
@@ -1105,8 +1236,10 @@ A title plays through one `ServerPlayback` (Granary.Core) per start of the playe
   so work already queued there, such as the title's end, finds a hidden Sleep timer off; one from another thread is
   posted, and does nothing once the player is disposed. The player keeps the latest bar it was told of as well, on the
   telling thread, and a sleep tick reads that, so one queued ahead of a hide from another thread does not run out. Each change carries its own bar, so hidden and shown again before
-  the UI thread gets to them still end the timer. Another profile acting raises `Changed` too. The page arranges its
-  buttons in `PlayerBar.Order` (`PlayerPage.ArrangeBarButtons`) and shows each one while the bar does and, for one that
+  the UI thread gets to them still end the timer. Another profile acting raises `Changed` too. `PlayerBar.Rail` says what stands
+  in the bar and `More` what the menu holds, both in that order: Fill screen, Playback info, Edit markers and Mini view are
+  always More's, and in the compact layout the volume, the sleep timer, Audio and Chapters too (`IsInMore`). The page
+  arranges its buttons and rows so (`PlayerPage.ArrangeBarButtons`) and shows each one while the bar does and, for one that
   needs something, while there is that (`ShowsButton`); a menu goes with its hidden button. A hidden button is off: the
   page asks `PlayerBar.AllowsKey` before a key of one (`PlayerKey`: M, the volume keys, C, the chapter keys, P and F;
   the minimized bar keeps its own Mute and the volume keys; a double click on the picture is no key of the Full screen
@@ -1115,10 +1248,15 @@ A title plays through one `ServerPlayback` (Granary.Core) per start of the playe
   keys, opening Playback info, filling, opening the marker panel). Hidden, Playback info closes and Fill screen ends,
   as the Sleep timer does; an open marker panel stays with its draft. F11 is the window's (`MainWindow.FullScreen.cs`)
   and always works.
+- **The shape of the controls** is a pure function of the player's width (`PlayerHudLayout.For`, the web's breakpoints): what
+  is labelled, whether the volume slider stands beside Mute, the compact layout, and whether the seek bar is cut at chapters. The
+  page takes a new one from its `SizeChanged` and binds its parts (`PlayerPage.Hud.cs`); widths of the same step are equal,
+  so dragging the window's edge changes nothing in between. `SeekBarSegments` cuts the track for the seek bar, whose layers
+  keep their elements and set only what a tick changed (`SeekBar.Track.cs`).
 - **Chapters** (11.3): the playing file's `chapters` from the watch detail (mpv reads none through a remux or a
   transcode), in order, empty ones left out, pictures resolved against the server, each with its `thumbnail_thumbhash`
   for the blur behind the picture; they make the Chapters menu, the
-  seek bar's ticks and the chapter named in its bubble, and Ctrl+Left and Ctrl+Right go to their starts (`ChapterJump`,
+  seek bar's cuts and the chapter named in its bubble, and Ctrl+Left and Ctrl+Right go to their starts (`ChapterJump`,
   a pure function of the chapters and the position).
 - **Repeated seek steps** (`PlayerViewModel.Seeking`) follow Apple's `queueSkipDebounce` and Android TV's quick
   skip accumulator. On a stream the arrow keys and large gamepad jumps preview one source-time target. The last
@@ -1135,9 +1273,9 @@ A title plays through one `ServerPlayback` (Granary.Core) per start of the playe
 - **Settings pages** (6.6): `ProfileSettings` reads the page's keys in one batch, key by key when an older server
   refuses one it does not know (422), and leaves those out. A save writes the profile's value and, when the value
   shown came from this device's row (`source: profile_device`), clears that row, which would otherwise keep shadowing
-  it; a reset clears both. "No limit" and "No preference" are resets, not stored values. Playback reads
-  `playback.auto_play_next_preview` in a batch of its own; with it the next episode is offered from the preview teaser
-  that runs into the credits (`MarkerSettings.AutoplayStart`, the web's resolveAutoplayMarker).
+  it; a reset clears both. "No limit" and "Original language" are resets, not stored values. Show Next Up is
+  two settings in one choice (`PlaybackSettingsViewModel.NextUp`, the web's `nextUpPicker.ts`): Off writes
+  `playback.next_up_enabled` alone and keeps the stored time; a time writes `playback.next_up_prompt_seconds` and turns it on.
 - **Test speed** (`connection_speed_v1`; the server's buffering-quality design, Connection speed test):
   `ConnectionSpeedTest` runs the accurate test only, never the automatic quick one, and sends no estimate on starts.
   It asks the advertised `bandwidth_probe_url` (resolved against the server) for `size=1000000000` through `SiloHttp`,
@@ -1310,10 +1448,15 @@ SiloHttp ─▶ ClientIdentityHandler ─▶ AuthenticationHandler ─▶ Socket
 - `ShellViewModel` navigates on state changes. Pages change the session; they do not navigate after
   sign-in themselves. A start that cannot reach the server opens the remembered profile's downloads instead of Home
   (Downloads, "Offline start").
+- Admin → Logs ties the server, administrator and profile to one visit in `AdminLogsViewModel`. The stream
+  keeps 100 distinct entries, batching appends over 75 ms. A new filter, history request or closed visit cancels
+  the old receive loop. The detail sheet closes on access loss. Server messages, attributes and tickets remain
+  out of Granary's own logs.
 - Admin → Insights uses the existing Activity view for live streams. `InsightReportsViewModel` owns the page's
   administrator, available filters and current report. Changing tabs cancels ongoing reads. Each response is checked
   against the page's account and profile before it reaches the view. `InsightPresentation` turns typed API results
   into cards, ordered sections, chart series and rows. `AdminInsightsView` lays them out with native WinUI controls.
+  A cell of more than one line is an `InsightCell` in the row's `Stacked` (the playback history, the Downloads tab).
   The Problems tab has its own `AdminInsightsViewModel` for the three cursor trails, group filters and session dialog.
   Each history dialog owns its cursor. Closing the dialog or opening another detail cancels the previous read.
   Refreshing the subtitle queue cancels pending pages. A failed continuation leaves its cursor available for retry.
@@ -1321,10 +1464,16 @@ SiloHttp ─▶ ClientIdentityHandler ─▶ AuthenticationHandler ─▶ Socket
   Only the table or cards preference is saved to disk. Log excerpts are held in memory while their stream is selected.
   The dashboard layout is read and updated as the original admin. A pin keeps unknown layout fields and requires
   a fresh version. Granary reads the result again before showing it as placed.
+- Admin → Downloads has one `AdminDownloadsViewModel` per visit. It binds the five server views to the acting administrator and uses separate cursors for devices and their nested copies. A filter or command invalidates the associated selection. Reference checks reject confirmations from a previous result or visit. The running queue follows `ServerActivity` readings for the same attempt, with a periodic full read while open. The queue badge uses the server counts even beyond the first 200 jobs. A disconnected command may have applied in part, so the view reloads authoritative data before offering another selection. Local downloads are separate.
 - Admin → Requests uses `AdminRequestsApi` and an `AdminRequestsViewModel` per visit. The administrator, active
   profile and server are fixed on entry. Each filter change cancels the last read and resets the cursor trail. The
   queue can still load without counts or user names. A decision targets a row from the current page and disables
   competing changes until the page is read again. A lost response triggers a read without replaying the POST.
+- Admin → Devices binds each request to an `AdminActor`. `AdminDevicesViewModel` keeps the account summary
+  until a filter needs the whole list. `DeviceFleet` uses the platform median and the age of each customization
+  to find outliers. Device IDs are unique only within the owning account. `DeviceSettingDefinition` projects
+  Silo’s revision 39 device-scoped settings and value types. Canonical values supersede the legacy array on
+  device details. Successful writes immediately replace the edited value, including partial resets.
 - Admin → Users and its Invitations tab act as the account and profile they were opened as (`AdminActor`, taken by
   `AdminActors.Of` when the list, an account's page or the tab opens; their dialogs and the sessions panel are handed the
   page's), as the web captures its admin authority. Every call of `AdminUsersApi` and `AdminInvitationsApi`, and the
@@ -1333,6 +1482,13 @@ SiloHttp ─▶ ClientIdentityHandler ─▶ AuthenticationHandler ─▶ Socket
   `AdminFailures.IsExpected` and word it as a refusal. A reset or invitation link is shown only in its dialog, without text
   selection, leaves it only through `SecretClipboard` (off the clipboard's history and roaming) and is forgotten when the
   dialog closes.
+- Admin → Libraries creates one `AdminLibrariesViewModel` per visit. The active actor owns all reads, scans,
+  folder browsing and changes. Losing the profile or admin access closes open dialogs and clears the results.
+  Scan updates come from the existing activity channel. Metadata refreshes use a separate cursor and job ID.
+  The library form edits a private `LibraryDraft`. A create can carry provider priorities. An update sends the
+  chain only after a successful library update and only if the administrator changed it. The local provider stays
+  first. A failed second write leaves the saved library visible and reports the remaining error.
+  Each catalog action uses the current row, library and result set. Another search invalidates earlier candidates.
 
 ### Signing in with a provider
 
@@ -1374,6 +1530,33 @@ A provider (OIDC) sign-in runs in the default browser and comes back through Sil
   `NativeSignInCallback`, `CompleteOAuthLoginRequest` and `BrowserSignIn` print without their secrets, and `LogRedactor`
   masks `code`, `state`, `app_state`, `code_verifier` and `link_ticket` values. A redirect read by the wrong process is worth
   nothing without the verifier.
+
+## Reading
+
+`ReaderViewModel` owns a single visit. It chooses an explicit file, the saved version, EPUB or the first
+readable version in that order. Only a movement by the reader queues progress. Position and settings share
+a short debounce and a serialized flush on file changes or exit. A failed initial progress read disables
+position writes. Leaving the active account or profile clears the document, annotations and pending edits.
+Android page numbers, Android reflow locations and the web's fraction form are understood. For positions that
+name a node in another renderer's document, the server's book fraction is the fallback.
+
+`ReaderBook` reads ZIP members and RAR comics from memory. It never extracts a server path onto disk.
+Member sizes, expanded text, XML depth and chapter counts have limits. The XML reader ignores DTDs and has
+no external resolver. It follows an EPUB spine and navigation labels or FictionBook sections. A new tree
+keeps a small set of formatting tags, encoded text, numbered local images and internal chapter links.
+Author styles, scripts, frames and external references are discarded. This changes some publisher layouts.
+Documents that require DRM, scripts or malformed HTML are outside this reader.
+
+`ReaderPage` supplies the native controls. Only text layout uses the system WebView2 runtime, in an InPrivate
+controller separate from trailers. The app answers a fixed local document address, the bundled
+`Views/Reader/Surface.js` and image ids from the current book. Requests default to a local 404. A content
+security policy, navigation checks and denied permissions also prevent external resource loads. Only messages
+from the fixed origin and current chapter affect navigation. The reader never sends the server URL or the
+profile's credentials to the web view.
+
+Windows.Data.Pdf renders PDFs on demand. Comics use indexed page images. Only the most recent render can
+replace the sheet. The reader releases its display request, speech synthesizer, audio player, browser and
+file streams when leaving or switching books. A local copy is written only after the user picks a destination.
 
 ## Trailers
 
@@ -1437,7 +1620,7 @@ breaks YouTube's terms.
 
 A Silo server's plugins can bring pages of their own, which Silo's web lists under "Apps" in its sidebar. Granary lists
 them the same way and opens them in a WebView2 (`PluginAppPage` in the App, `PluginAppViewModel` and
-`Granary.Core.Plugins` in Core; docs/api-contract.md, 7.21). Silo's Android and Apple apps show no plugin pages, and Silo
+`Granary.Core.Plugins` in Core; docs/api-contract.md, 7.22). Silo's Android and Apple apps show no plugin pages, and Silo
 means them for browsers (silo-server `docs/architecture/plugin-content.md`): here Granary follows the web alone.
 
 - **The list.** `PluginApps` (a singleton) keeps the pages for viewers. `MainWindow` asks it to refresh on every navigation;
@@ -1673,6 +1856,14 @@ panel follow it. It joins or opens the room over HTTP and keeps the room socket 
   starts is waited for by nobody, so it catches everything too, and `WatchPartyFeature` drops an answer read for the
   server and profile before.
 
+## Scheduled tasks
+
+`AdminTasksViewModel` keeps visible tasks separate from the activity indicator's internal workers. Its page reads
+the list or the open task every 30 seconds, every 3 during a run. It keeps row identities across updates, suspends
+polling during edits and cancels the visit on exit. Each command carries the opening account and profile and makes a
+single attempt. Schedule edits require a strong ETag from a separate read. A conflict preserves the draft and requires
+the administrator to review and accept a new revision before submitting again.
+
 ## Server activity
 
 The administrator's activity indicator (docs/ui-design.md, "Activity indicator") is made of three parts.
@@ -1680,7 +1871,9 @@ The administrator's activity indicator (docs/ui-design.md, "Activity indicator")
 - **`RealtimeEvents`** (Core) holds the one events connection. For an account whose role is `admin` it wants the
   administrator's channels too (the lane asks for those the server's `hello` offers) and hands every frame, and the connection's state (`EventsConnection`: connecting, live,
   disconnected), on to `ServerActivity`. Not for a profile that switched its indicator off (`ActivityIndicatorSetting`,
-  below): that is a following without the activity, as an account that is no administrator is. The lane takes frames
+  below). With it off, visiting Admin → Libraries still asks for the `scans` channel alone alongside the viewer
+  channels. The last library visit releases it, without opening a second lane or persisting an indicator preference.
+  Without a complete snapshot the page blocks starts; it can stop known scans in a partial snapshot. The lane takes frames
   up to 1 MiB whole and cuts a larger one to its head
   (`EventsFrame.IsCut`), so a `sessions` frame with every running stream never costs the connection Home and the
   notification count live on (docs/api-contract.md, 12). A frame that is only a cue to read a list again (every

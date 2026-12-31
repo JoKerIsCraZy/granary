@@ -46,23 +46,28 @@ public sealed partial class AdminInsightsView
         CornerRadius = new CornerRadius(20),
     };
 
+    private static Border Banner(string text)
+    {
+        var notice = new Grid { ColumnSpacing = 10 };
+        notice.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+        notice.ColumnDefinitions.Add(new ColumnDefinition());
+        notice.Children.Add(new FontIcon { Glyph = "\uE946", FontSize = 14, Foreground = Brush("Muted") });
+        var message = Label(text);
+        Grid.SetColumn(message, 1);
+        notice.Children.Add(message);
+        var banner = Panel(notice, 12);
+        banner.BorderBrush = Brush("Border");
+        banner.BorderThickness = new Thickness(1);
+        return banner;
+    }
+
     private void Draw(StackPanel metrics, StackPanel body, InsightReport report)
     {
         metrics.Children.Clear();
         body.Children.Clear();
         if (!string.IsNullOrEmpty(report.Notice))
         {
-            var notice = new Grid { ColumnSpacing = 10 };
-            notice.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-            notice.ColumnDefinitions.Add(new ColumnDefinition());
-            notice.Children.Add(new FontIcon { Glyph = "\uE946", FontSize = 14, Foreground = Brush("Muted") });
-            var message = Label(report.Notice);
-            Grid.SetColumn(message, 1);
-            notice.Children.Add(message);
-            var banner = Panel(notice, 12);
-            banner.BorderBrush = Brush("Border");
-            banner.BorderThickness = new Thickness(1);
-            metrics.Children.Add(banner);
+            metrics.Children.Add(Banner(report.Notice));
         }
         if (report.Cards.Length > 0)
         {
@@ -86,6 +91,11 @@ public sealed partial class AdminInsightsView
         for (int i = 0; i < report.Sections.Length; i++)
         {
             var section = report.Sections[i];
+            if (section.Downloads)
+            {
+                // Its panel shows it; see ShowDownloads.
+                continue;
+            }
             if (section.People && section.Headers is { } headers)
             {
                 AccountsTable.Children.Clear();
@@ -322,6 +332,10 @@ public sealed partial class AdminInsightsView
                 var retry = ActionLink(AppText.Get("common.retry"));
                 retry.Click += async (_, _) => await OpenAsync(title, link);
                 content.Children.Add(retry);
+            }
+            else
+            {
+                AddDirectFilter(content, title, history);
             }
             content.Children.Add(metrics);
             content.Children.Add(sections);

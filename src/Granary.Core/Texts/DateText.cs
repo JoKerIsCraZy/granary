@@ -39,6 +39,9 @@ public static class DateText
     /// <summary>"Thu, Nov 5", "Do., 5. Nov.": <c>{ weekday: "short", month: "short", day: "numeric" }</c>.</summary>
     public const string WeekdayMonthDay = "MMMEd";
 
+    /// <summary>"Thursday, November 5", "Donnerstag, 5. November": <c>{ weekday: "long", month: "long", day: "numeric" }</c>.</summary>
+    public const string LongWeekdayMonthDay = "MMMMEEEEd";
+
     /// <summary>"Thursday": <c>{ weekday: "long" }</c>.</summary>
     public const string Weekday = "EEEE";
 
@@ -194,6 +197,7 @@ public static class DateText
             MonthDay or LongMonthDay => "M",
             // .NET has no pattern with the weekday and the day alone: the short weekday before the month and day's.
             WeekdayMonthDay => "ddd, " + locale.Culture.DateTimeFormat.MonthDayPattern,
+            LongWeekdayMonthDay => "dddd, " + locale.Culture.DateTimeFormat.MonthDayPattern,
             LongDay => "D",
             HourMinuteSecond => hour switch { 'H' => "HH:mm:ss", 'h' => "h:mm:ss tt", _ => "T" },
             Hour => (hour ?? locale.HourCycle) == 'h' ? "h tt" : "%H",

@@ -38,6 +38,10 @@ public sealed partial class PlayerViewModel
     [ObservableProperty]
     public partial bool IsFillingScreen { get; private set; }
 
+    /// <summary>The picture's width over its height; 0 while that is not known.</summary>
+    [ObservableProperty]
+    public partial double PictureAspect { get; private set; }
+
     /// <summary>The picture's area in pixels, as the page lays it out; the playback info shows it.</summary>
     public void SetPictureSize(int width, int height) => _pictureSize = (width, height);
 

@@ -65,7 +65,7 @@ public sealed partial class SeekBar
             bool active = marker.Kind == EditKind;
             double start = Math.Min(marker.StartSeconds, Duration) / Duration * width;
             double end = Math.Min(marker.EndSeconds, Duration) / Duration * width;
-            double height = active ? 10 : 8;
+            double height = active ? 12 : 10;
             EditRegions.Children.Add(new Border
             {
                 HorizontalAlignment = HorizontalAlignment.Left,
@@ -74,7 +74,7 @@ public sealed partial class SeekBar
                 Width = Math.Max(height, end - start),
                 Margin = new Thickness(start, 0, 0, 0),
                 CornerRadius = new CornerRadius(height / 2),
-                Background = new SolidColorBrush(EditTint(marker.Kind)),
+                Background = MarkerTint(marker.Kind, 0xBF),
                 BorderBrush = active ? new SolidColorBrush(Color.FromArgb(0xCC, 0xFF, 0xFF, 0xFF)) : null,
                 BorderThickness = new Thickness(active ? 1 : 0),
             });
@@ -91,13 +91,6 @@ public sealed partial class SeekBar
         handle.Visibility = Visibility.Visible;
         Canvas.SetLeft(handle, x - HandleHitSize / 2);
         Canvas.SetTop(handle, -HandleHitSize / 2);
-    }
-
-    // The web's editing tints: the part's colour at 70 %, credits at 75 %.
-    private static Color EditTint(string kind)
-    {
-        var dot = Look(kind).Dot;
-        return Color.FromArgb(kind == Core.Api.Playback.WatchMarkerKinds.Credits ? (byte)0xBF : (byte)0xB3, dot.R, dot.G, dot.B);
     }
 
     private void OnHandlePressed(object sender, PointerRoutedEventArgs e)
@@ -170,17 +163,18 @@ public sealed partial class SeekBar
         double x = Math.Min(seconds, Duration) / Duration * Track.ActualWidth;
         TipPicture.Visibility = Visibility.Collapsed;
         TipChapter.Visibility = Visibility.Collapsed;
-        TipRegion.Visibility = Visibility.Visible;
-        TipRegionDot.Fill = new SolidColorBrush(Look(kind).Dot);
+        TipRegion.Visibility = Visibility.Collapsed;
+        HoverLine.Visibility = Visibility.Collapsed;
+        TipEdge.Visibility = Visibility.Visible;
         // "Intro Start": the web's "intro start", each word with a capital as its CSS shows it (capitalize).
-        TipRegionName.Text = AppText.Language.Culture.TextInfo.ToTitleCase(
+        TipEdge.Text = AppText.Language.Culture.TextInfo.ToTitleCase(
             AppText.Get("web.player.seekBar.markerEdge", ("kind", kind), ("edge", edge == MarkerEdge.Start ? "start" : "end")));
-        TipRegionRange.Text = "";
+        TipText.HorizontalAlignment = HorizontalAlignment.Center;
         TipText.Text = MarkerEditorViewModel.Time(seconds);
         TipLines.HorizontalAlignment = HorizontalAlignment.Center;
         Tip.Width = double.NaN;
         ShowRegionHighlight(null);
-        PlaceTip(x);
+        PlaceTip(x, hasCaret: false);
     }
 
     private bool IsHandle(object? source)

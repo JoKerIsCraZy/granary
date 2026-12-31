@@ -34,7 +34,10 @@ public sealed record MediaCard(string Id, string Type, string Title)
     /// </summary>
     public bool PlainSubtitle { get; init; }
 
-    /// <summary>An episode's poster card: the episode's own title under the series', "Safe Harbor", as on the web.</summary>
+    /// <summary>
+    /// A line of its own right under the title: on an episode's poster card the episode's title under the series', "Safe Harbor",
+    /// and on another profile's shared collection whose it is, "by Mara", as on the web.
+    /// </summary>
     public string? EpisodeTitle { get; init; }
 
     /// <summary>A third line: "18 min left", "Next Episode" on landscape cards; a watchlist title's status on its poster card.</summary>
@@ -51,6 +54,12 @@ public sealed record MediaCard(string Id, string Type, string Title)
 
     /// <summary>What screen readers hear for <see cref="CaptionBadge"/> in the card's name: "new season".</summary>
     public string? CaptionBadgeName { get; init; }
+
+    /// <summary>
+    /// "Shared" in a pill under the lines of the profile's own collection that other profiles see too, as on the web. Null on
+    /// every other card.
+    /// </summary>
+    public string? SharedTag { get; init; }
 
     public Uri? ImageUrl { get; init; }
 
@@ -75,7 +84,7 @@ public sealed record MediaCard(string Id, string Type, string Title)
     /// </summary>
     public Overlays.OverlayData? Overlay { get; init; }
 
-    /// <summary>A badge of the card's own, outside the profile's set: "NEW", a request's "APPROVED", "SHARED".</summary>
+    /// <summary>A badge of the card's own, outside the profile's set: "NEW", a request's "APPROVED".</summary>
     public string? StatusBadge { get; init; }
 
     /// <summary>Watched share between 0 and 1, or null without progress.</summary>
@@ -85,9 +94,9 @@ public sealed record MediaCard(string Id, string Type, string Title)
     public bool IsWatched { get; init; }
 
     /// <summary>
-    /// Whether the artwork's top right corner shows the watch status (the web's CardWatchStatus): the watched mark, or
-    /// <see cref="EpisodesLeft"/>. Every poster of a matched title and a season's has it, a wide card does not; an
-    /// episode's still has the mark, which is Granary's own.
+    /// Whether the artwork's top right corner shows the watch status (the web's WatchStatusBadge): the watched mark, or
+    /// <see cref="EpisodesLeft"/>. Every poster of a matched title and a season's has it; a wide card and an episode's still
+    /// have the mark alone.
     /// </summary>
     public bool ShowsWatchedMark { get; init; }
 
@@ -97,6 +106,12 @@ public sealed record MediaCard(string Id, string Type, string Title)
     /// which leaves it out once the session marked the title from a card.
     /// </summary>
     public int? EpisodesLeft { get; init; }
+
+    /// <summary>
+    /// The episodes of a series or season the viewer has not started. They are counted in the same corner, only for a profile
+    /// that asked for it (<see cref="Overlays.UnstartedCountSetting"/>).
+    /// </summary>
+    public int? UnstartedEpisodes { get; init; }
 
     public bool IsFavorite { get; init; }
 
@@ -115,8 +130,8 @@ public sealed record MediaCard(string Id, string Type, string Title)
     public Api.Requests.MediaRequestCreate? RequestOffer { get; init; }
 
     /// <summary>
-    /// How the card marks the title its page is about, among its siblings: an episode's own card in its season's More
-    /// Episodes, and a movie's own in its box set's row. <see cref="CurrentMark.None"/> on every other card.
+    /// How the card marks the title its page is about, among its siblings: a movie's own in its box set's row.
+    /// <see cref="CurrentMark.None"/> on every other card.
     /// </summary>
     public CurrentMark CurrentMark { get; init; }
 
@@ -162,16 +177,11 @@ public sealed record MediaCard(string Id, string Type, string Title)
             : new[]
             {
                 BoxSetFilms is { } films ? AppText.Get("web.detail.boxSet.cardLabel", ("title", Title), ("films", films)) : Title,
-                EpisodeTitle, Subtitle, CaptionBadgeName, CurrentName,
+                EpisodeTitle, Subtitle, SharedTag, CaptionBadgeName, CurrentName,
             })
             .Where(text => !string.IsNullOrWhiteSpace(text)));
 
-    private string? CurrentName => CurrentMark switch
-    {
-        CurrentMark.NowViewing => AppText.Get("web.detail.episodes.nowViewing"),
-        CurrentMark.ThisFilm => AppText.Get("web.detail.boxSet.thisFilm"),
-        _ => null,
-    };
+    private string? CurrentName => CurrentMark == CurrentMark.ThisFilm ? AppText.Get("web.detail.boxSet.thisFilm") : null;
 }
 
 /// <summary>How a card marks the title its page is about (<see cref="MediaCard.IsCurrent"/>).</summary>
@@ -179,9 +189,6 @@ public enum CurrentMark
 {
     /// <summary>Not the page's own title: no mark.</summary>
     None,
-
-    /// <summary>An episode among its season's: an accent ring and "Now Viewing" top left, as the web's <c>EpisodeCarousel</c>.</summary>
-    NowViewing,
 
     /// <summary>
     /// A movie among its box set's films: a light ring and "This film" at the poster's foot, as the web's <c>MovieBoxSetRow</c>.

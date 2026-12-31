@@ -9,6 +9,7 @@
     x:Class="Granary.App.Views.Admin.AdminUsersView"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:Granary.App.Controls"
     xmlns:local="using:Granary.App.Views.Admin"
     xmlns:admin="using:Granary.Core.ViewModels.Admin"
     xmlns:t="using:Granary.Core.Texts"
@@ -28,54 +29,47 @@
                 The web's PageHeader: title and subtitle; on the right (gap-2) the "Public signups on →" badge linking to the
                 web's sign-in settings, Access Groups (outline, size sm) leading to the web's page, and + Add User (size sm).
             -->
-            <Grid ColumnSpacing="16">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="Auto" />
-                </Grid.ColumnDefinitions>
-                <StackPanel Spacing="6">
-                    <TextBlock Text="{x:Bind t:AppText.Get('web.admin.users.list.title')}" Style="{StaticResource SiloSettingsPageTitleStyle}"
-                               AutomationProperties.HeadingLevel="Level1" />
-                    <TextBlock Text="{x:Bind t:AppText.Get('web.admin.users.list.subtitle')}" Style="{StaticResource SiloSettingsMutedTextStyle}" TextWrapping="Wrap" />
-                </StackPanel>
-                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
-                    <HyperlinkButton Padding="0" VerticalAlignment="Center" Click="OnSignupsClick" Visibility="{x:Bind ViewModel.SignupsKnown, Mode=OneWay}"
-                                     AutomationProperties.Name="{x:Bind SignupsText(ViewModel.SignupsOn), Mode=OneWay}">
-                        <Grid>
-                            <!-- On: the web's outline badge in emerald. -->
-                            <Border Style="{StaticResource AdminWebBadgeStyle}" Background="{StaticResource AdminEmeraldFillBrush}" BorderBrush="{StaticResource AdminEmeraldBorderBrush}"
-                                    Visibility="{x:Bind ViewModel.SignupsOn, Mode=OneWay}">
-                                <StackPanel Orientation="Horizontal" Spacing="4">
-                                    <TextBlock Text="{x:Bind t:AppText.Get('web.admin.users.list.signupsOn')}" Style="{StaticResource AdminWebBadgeTextStyle}"
-                                               Foreground="{StaticResource AdminEmeraldBrush}" />
-                                    <FontIcon Glyph="&#xE72A;" FontSize="10" VerticalAlignment="Center" Foreground="{StaticResource AdminEmeraldBrush}" />
-                                </StackPanel>
-                            </Border>
-                            <!-- Off: its secondary badge. -->
-                            <Border Style="{StaticResource AdminWebBadgeStyle}" Background="{StaticResource AdminAccentBrush}" BorderBrush="{StaticResource AdminAccentBrush}"
-                                    Visibility="{x:Bind local:AdminUsersView.Hidden(ViewModel.SignupsOn), Mode=OneWay}">
-                                <StackPanel Orientation="Horizontal" Spacing="4">
-                                    <TextBlock Text="{x:Bind t:AppText.Get('web.admin.users.list.signupsOff')}" Style="{StaticResource AdminWebBadgeTextStyle}"
-                                               Foreground="{StaticResource AdminSecondaryForegroundBrush}" />
-                                    <FontIcon Glyph="&#xE72A;" FontSize="10" VerticalAlignment="Center" Foreground="{StaticResource AdminSecondaryForegroundBrush}" />
-                                </StackPanel>
-                            </Border>
-                        </Grid>
-                    </HyperlinkButton>
-                    <Button Style="{StaticResource AdminSmallOutlineButtonStyle}" Click="OnAccessGroupsClick">
-                        <StackPanel Orientation="Horizontal" Spacing="4">
-                            <FontIcon Glyph="&#xE9E9;" FontSize="14" />
-                            <TextBlock Text="{x:Bind t:AppText.Get('web.admin.users.list.accessGroupsLink')}" />
-                        </StackPanel>
-                    </Button>
-                    <Button Style="{StaticResource AdminSmallPrimaryButtonStyle}" Click="OnAddUserClick" IsEnabled="{x:Bind ViewModel.IsAvailable, Mode=OneWay}">
-                        <StackPanel Orientation="Horizontal" Spacing="4">
-                            <FontIcon Glyph="&#xE710;" FontSize="14" />
-                            <TextBlock Text="{x:Bind t:AppText.Get('web.admin.users.list.addUser')}" />
-                        </StackPanel>
-                    </Button>
-                </StackPanel>
-            </Grid>
+            <controls:PageHeader Margin="0,0,0,8" Title="{x:Bind t:AppText.Get('web.admin.users.list.title')}" Subtitle="{x:Bind t:AppText.Get('web.admin.users.list.subtitle')}">
+                <controls:PageHeader.Actions>
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <HyperlinkButton Padding="0" VerticalAlignment="Center" Click="OnSignupsClick" Visibility="{x:Bind ViewModel.SignupsKnown, Mode=OneWay}"
+                                         AutomationProperties.Name="{x:Bind SignupsText(ViewModel.SignupsOn), Mode=OneWay}">
+                            <Grid>
+                                <!-- On: the web's outline badge in emerald. -->
+                                <Border Style="{StaticResource AdminWebBadgeStyle}" Background="{StaticResource AdminEmeraldFillBrush}" BorderBrush="{StaticResource AdminEmeraldBorderBrush}"
+                                        Visibility="{x:Bind ViewModel.SignupsOn, Mode=OneWay}">
+                                    <StackPanel Orientation="Horizontal" Spacing="4">
+                                        <TextBlock Text="{x:Bind t:AppText.Get('web.admin.users.list.signupsOn')}" Style="{StaticResource AdminWebBadgeTextStyle}"
+                                                   Foreground="{StaticResource AdminEmeraldBrush}" />
+                                        <FontIcon Glyph="&#xE72A;" FontSize="10" VerticalAlignment="Center" Foreground="{StaticResource AdminEmeraldBrush}" />
+                                    </StackPanel>
+                                </Border>
+                                <!-- Off: its secondary badge. -->
+                                <Border Style="{StaticResource AdminWebBadgeStyle}" Background="{StaticResource AdminAccentBrush}" BorderBrush="{StaticResource AdminAccentBrush}"
+                                        Visibility="{x:Bind local:AdminUsersView.Hidden(ViewModel.SignupsOn), Mode=OneWay}">
+                                    <StackPanel Orientation="Horizontal" Spacing="4">
+                                        <TextBlock Text="{x:Bind t:AppText.Get('web.admin.users.list.signupsOff')}" Style="{StaticResource AdminWebBadgeTextStyle}"
+                                                   Foreground="{StaticResource AdminSecondaryForegroundBrush}" />
+                                        <FontIcon Glyph="&#xE72A;" FontSize="10" VerticalAlignment="Center" Foreground="{StaticResource AdminSecondaryForegroundBrush}" />
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
+                        </HyperlinkButton>
+                        <Button Style="{StaticResource AdminSmallOutlineButtonStyle}" Click="OnAccessGroupsClick">
+                            <StackPanel Orientation="Horizontal" Spacing="4">
+                                <FontIcon Glyph="&#xE9E9;" FontSize="14" />
+                                <TextBlock Text="{x:Bind t:AppText.Get('web.admin.users.list.accessGroupsLink')}" />
+                            </StackPanel>
+                        </Button>
+                        <Button Style="{StaticResource AdminSmallPrimaryButtonStyle}" Click="OnAddUserClick" IsEnabled="{x:Bind ViewModel.IsAvailable, Mode=OneWay}">
+                            <StackPanel Orientation="Horizontal" Spacing="4">
+                                <FontIcon Glyph="&#xE710;" FontSize="14" />
+                                <TextBlock Text="{x:Bind t:AppText.Get('web.admin.users.list.addUser')}" />
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </controls:PageHeader.Actions>
+            </controls:PageHeader>
 
             <TextBlock x:Name="ActionError" Style="{StaticResource AdminErrorTextStyle}" Visibility="Collapsed" />
             <StackPanel Orientation="Horizontal" Spacing="10" Visibility="{x:Bind ViewModel.LoadFailed, Mode=OneWay}">

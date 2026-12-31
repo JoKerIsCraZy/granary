@@ -9,7 +9,10 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:controls="using:Granary.App.Controls">
 
-    <SolidColorBrush x:Key="SiloSettingsHairlineBrush" Color="#14FFFFFF" />
+    <!-- Fields have the select's look. -->
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="ms-appx:///Themes/SiloField.xaml" />
+    </ResourceDictionary.MergedDictionaries>
 
     <!-- Selects: the web's 36 px trigger on the page, a faint outline that brightens under the pointer. -->
     <SolidColorBrush x:Key="ComboBoxBackground" Color="#FF0E0E10" />
@@ -54,17 +57,6 @@
     <StaticResource x:Key="ToggleSwitchKnobFillOn" ResourceKey="SiloOnPrimaryBrush" />
     <StaticResource x:Key="ToggleSwitchKnobFillOnPointerOver" ResourceKey="SiloOnPrimaryBrush" />
     <StaticResource x:Key="ToggleSwitchKnobFillOnPressed" ResourceKey="SiloOnPrimaryBrush" />
-
-    <!-- Number fields (opacity): the select's look. -->
-    <SolidColorBrush x:Key="TextControlBackground" Color="#FF0E0E10" />
-    <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="#FF0E0E10" />
-    <SolidColorBrush x:Key="TextControlBackgroundFocused" Color="#FF0E0E10" />
-    <SolidColorBrush x:Key="TextControlBorderBrush" Color="#FF28282E" />
-    <SolidColorBrush x:Key="TextControlBorderBrushPointerOver" Color="#FF3A3A42" />
-    <StaticResource x:Key="TextControlBorderBrushFocused" ResourceKey="SiloPrimaryBrush" />
-    <SolidColorBrush x:Key="TextControlForeground" Color="#FFE8E8EC" />
-    <SolidColorBrush x:Key="TextControlForegroundPointerOver" Color="#FFE8E8EC" />
-    <SolidColorBrush x:Key="TextControlForegroundFocused" Color="#FFE8E8EC" />
 
     <!-- The settings' own sidebar: the page open is white 6 % with text and a mark in the accent, as on the web. -->
     <!-- A disabled button (Reset with nothing to reset) keeps the page's background. -->
@@ -189,13 +181,6 @@
         <Setter Property="Padding" Value="16" />
         <Setter Property="MaxWidth" Value="360" />
         <Setter Property="RequestedTheme" Value="Dark" />
-    </Style>
-
-    <Style x:Key="SiloSettingsPageTitleStyle" TargetType="TextBlock">
-        <Setter Property="FontFamily" Value="{StaticResource SiloFontBold}" />
-        <Setter Property="FontWeight" Value="Bold" />
-        <Setter Property="FontSize" Value="32" />
-        <Setter Property="Foreground" Value="{StaticResource SiloForegroundBrush}" />
     </Style>
 
     <Style x:Key="SiloSettingsMutedTextStyle" TargetType="TextBlock">

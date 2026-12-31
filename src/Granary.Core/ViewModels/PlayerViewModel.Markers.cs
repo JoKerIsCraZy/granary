@@ -90,6 +90,7 @@ public sealed partial class PlayerViewModel
     {
         _markerPrompts.FollowControls(value);
         ShowSkipPrompt();
+        Channel?.ControlsShown(value);
     }
 
     // A new playback starts with nothing resolved; the controls stay as they are.
@@ -130,7 +131,6 @@ public sealed partial class PlayerViewModel
         }
         Markers = markers;
         _markerPrompts.Reset(markers, RoomMarkers(playback.Preferences.Markers), SkipOrigin);
-        TakeCredits(markers);
         ShowSkipPrompt();
     }
 
@@ -155,9 +155,9 @@ public sealed partial class PlayerViewModel
             ShowSkipPrompt();
             return;
         }
-        // Under the next episode's card or screen, and for a room's guest, the pills are hidden and their time stands, as
+        // Under the Playing Next screen, and for a room's guest, the pills are hidden and their time stands, as
         // in Silo's apps; a pill that falls due meanwhile starts its full time when it shows.
-        bool covered = _nextUp.View != NextUpView.None || !CanSeekInRoom;
+        bool covered = _nextUp.IsShown || !CanSeekInRoom;
         var activity = state.IsPaused || covered ? MarkerActivity.Paused : IsBuffering ? MarkerActivity.Stalled : MarkerActivity.Playing;
         if (_markerPrompts.Update(SkipOrigin, activity, now) is { } target)
         {
@@ -167,14 +167,15 @@ public sealed partial class PlayerViewModel
         ShowSkipPrompt();
     }
 
-    private bool FollowsMarkers => _playback is not null && CanSeek && Phase == PlayerPhase.Playing;
+    // Not on a channel: it plays its programs whole.
+    private bool FollowsMarkers => _playback is not null && !IsChannel && CanSeek && Phase == PlayerPhase.Playing;
 
     // The texts first: whoever sees the pill appear reads them. The card and the screen of the next episode take its place,
     // and a room's guest, who cannot seek, has none. While playback cannot go on (a reconnect, a new plan, the end) none
     // shows, also when a read of the markers comes meanwhile; a pause is no such time.
     private void ShowSkipPrompt()
     {
-        if (_markerPrompts.Prompt is not { } prompt || _nextUp.View != NextUpView.None || !CanSeekInRoom || !FollowsMarkers)
+        if (_markerPrompts.Prompt is not { } prompt || _nextUp.IsShown || !CanSeekInRoom || !FollowsMarkers)
         {
             HasSkipPrompt = false;
             // After the pill: the page reads a change of it as a pill that shows becoming another.

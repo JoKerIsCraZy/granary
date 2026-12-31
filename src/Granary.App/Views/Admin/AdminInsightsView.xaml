@@ -20,45 +20,34 @@
         </ResourceDictionary>
     </UserControl.Resources>
     <StackPanel Spacing="24" Padding="0,0,0,24">
-        <Grid ColumnSpacing="16" Margin="0,0,0,4" SizeChanged="OnHeadingSizeChanged">
-            <Grid.RowDefinitions>
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="Auto" />
-            </Grid.RowDefinitions>
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="Auto" />
-            </Grid.ColumnDefinitions>
-            <StackPanel x:Name="HeadingCopy" Spacing="6">
-                <TextBlock Text="{x:Bind t:AppText.Get('web.admin.insights.title')}" Style="{StaticResource SiloSettingsPageTitleStyle}"
-                           AutomationProperties.HeadingLevel="Level1" />
-                <TextBlock Text="{x:Bind t:AppText.Get('web.admin.insights.subtitle')}" Style="{StaticResource SiloSettingsMutedTextStyle}" TextWrapping="Wrap" />
-            </StackPanel>
-            <controls:WrapPanel x:Name="HeadingActions" Grid.Column="1" VerticalAlignment="Center" HorizontalSpacing="8" VerticalSpacing="8">
-                <Button Style="{StaticResource SiloSettingsGhostButtonStyle}" Click="OnHistory"
-                        AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.insights.action.history')}">
-                    <StackPanel Orientation="Horizontal" Spacing="6">
-                        <FontIcon Glyph="&#xE81C;" FontSize="14" />
-                        <TextBlock Text="{x:Bind t:AppText.Get('web.admin.insights.action.history')}" FontSize="13" />
-                    </StackPanel>
-                </Button>
-                <Button x:Name="Reset" Style="{StaticResource SiloSettingsGhostButtonStyle}" Click="OnReset" Visibility="Collapsed"
-                        AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.insights.filter.reset')}">
-                    <StackPanel Orientation="Horizontal" Spacing="6">
-                        <FontIcon Glyph="&#xE7A7;" FontSize="14" />
-                        <TextBlock Text="{x:Bind t:AppText.Get('web.admin.insights.filter.reset')}" FontSize="13" />
-                    </StackPanel>
-                </Button>
-                <Button x:Name="Refresh" Style="{StaticResource SiloSettingsOutlineButtonStyle}" MinWidth="120" Click="OnRefresh"
-                        AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.insights.filter.refresh')}">
-                    <StackPanel Orientation="Horizontal" Spacing="6">
-                        <FontIcon x:Name="RefreshGlyph" Glyph="&#xE72C;" FontSize="14" />
-                        <ProgressRing x:Name="Refreshing" IsActive="False" Width="15" Height="15" Visibility="Collapsed" />
-                        <TextBlock x:Name="RefreshText" Text="{x:Bind t:AppText.Get('web.admin.insights.filter.refresh')}" FontSize="13" />
-                    </StackPanel>
-                </Button>
-            </controls:WrapPanel>
-        </Grid>
+        <controls:PageHeader Margin="0,0,0,8" Title="{x:Bind t:AppText.Get('web.admin.insights.title')}" Subtitle="{x:Bind t:AppText.Get('web.admin.insights.subtitle')}">
+            <controls:PageHeader.Actions>
+                <controls:WrapPanel HorizontalSpacing="8" VerticalSpacing="8">
+                    <Button Style="{StaticResource SiloSettingsGhostButtonStyle}" Click="OnHistory"
+                            AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.insights.action.history')}">
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <FontIcon Glyph="&#xE81C;" FontSize="14" />
+                            <TextBlock Text="{x:Bind t:AppText.Get('web.admin.insights.action.history')}" FontSize="13" />
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="Reset" Style="{StaticResource SiloSettingsGhostButtonStyle}" Click="OnReset" Visibility="Collapsed"
+                            AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.insights.filter.reset')}">
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <FontIcon Glyph="&#xE7A7;" FontSize="14" />
+                            <TextBlock Text="{x:Bind t:AppText.Get('web.admin.insights.filter.reset')}" FontSize="13" />
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="Refresh" Style="{StaticResource SiloSettingsOutlineButtonStyle}" MinWidth="120" Click="OnRefresh"
+                            AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.insights.filter.refresh')}">
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <FontIcon x:Name="RefreshGlyph" Glyph="&#xE72C;" FontSize="14" />
+                            <ProgressRing x:Name="Refreshing" IsActive="False" Width="15" Height="15" Visibility="Collapsed" />
+                            <TextBlock x:Name="RefreshText" Text="{x:Bind t:AppText.Get('web.admin.insights.filter.refresh')}" FontSize="13" />
+                        </StackPanel>
+                    </Button>
+                </controls:WrapPanel>
+            </controls:PageHeader.Actions>
+        </controls:PageHeader>
         <Border BorderThickness="0,0,0,1" BorderBrush="{StaticResource SiloBorderBrush}" Padding="0,0,0,4">
             <!-- The web scrolls its strip sideways. A mouse has no easy way to do that here, so tabs without room start a second line. -->
             <controls:WrapPanel HorizontalSpacing="8" VerticalSpacing="4">
@@ -86,6 +75,9 @@
                 <RadioButton x:Name="BandwidthTab" Tag="Bandwidth" GroupName="InsightsTabs" Checked="OnTabChecked"
                              Style="{StaticResource AdminLineTabStyle}"
                              Content="{x:Bind t:AppText.Get('web.admin.insights.tabs.bandwidth')}" />
+                <RadioButton x:Name="DownloadsTab" Tag="Downloads" GroupName="InsightsTabs" Checked="OnTabChecked"
+                             Style="{StaticResource AdminLineTabStyle}" Visibility="Collapsed"
+                             Content="{x:Bind t:AppText.Get('web.admin.insights.tabs.downloads')}" />
                 <RadioButton x:Name="AiTab" Tag="Ai" GroupName="InsightsTabs" Checked="OnTabChecked"
                              Style="{StaticResource AdminLineTabStyle}"
                              Content="{x:Bind t:AppText.Get('web.admin.insights.tabs.ai')}" />
@@ -99,9 +91,9 @@
                                         AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.insights.filter.rangeLabel')}" />
                 </Border>
                 <StackPanel x:Name="Dates" Orientation="Horizontal" Spacing="8" Visibility="Collapsed">
-                    <CalendarDatePicker x:Name="From" Width="145" AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.insights.filter.fromDate')}" />
+                    <CalendarDatePicker x:Name="From" Width="172" AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.insights.filter.fromDate')}" />
                     <TextBlock Text="–" VerticalAlignment="Center" />
-                    <CalendarDatePicker x:Name="To" Width="145" AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.insights.filter.toDate')}" />
+                    <CalendarDatePicker x:Name="To" Width="172" AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.insights.filter.toDate')}" />
                 </StackPanel>
                 <ComboBox x:Name="Libraries" Style="{StaticResource InsightSelect}" AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.insights.filter.allLibraries')}" />
                 <ComboBox x:Name="Accounts" Style="{StaticResource InsightSelect}" AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.insights.filter.allAccounts')}" />
@@ -122,17 +114,17 @@
                         <Button x:Name="PreviousJobs" Click="OnMoreJobs" Style="{StaticResource SiloSettingsGhostButtonStyle}"
                                 Content="{x:Bind t:AppText.Get('common.back')}" Visibility="Collapsed" />
                         <Button x:Name="MoreJobs" Click="OnMoreJobs" Style="{StaticResource SiloSettingsGhostButtonStyle}"
-                                Content="{x:Bind t:AppText.Get('granary.admin.subtitleJobs.more')}" Visibility="Collapsed" />
+                                Content="{x:Bind t:AppText.Get('web.admin.subtitleJobs.more')}" Visibility="Collapsed" />
                     </StackPanel>
                     <Grid ColumnSpacing="12">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
-                        <TextBlock Text="{x:Bind t:AppText.Get('granary.admin.subtitleJobs.recent')}" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold"
+                        <TextBlock Text="{x:Bind t:AppText.Get('web.admin.subtitleJobs.recent')}" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold"
                                    VerticalAlignment="Center" FontSize="14" TextWrapping="Wrap" />
                         <ComboBox x:Name="Period" Grid.Column="1" Style="{StaticResource InsightSelect}"
-                                  AutomationProperties.Name="{x:Bind t:AppText.Get('granary.admin.subtitleJobs.period')}" />
+                                  AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.subtitleJobs.period')}" />
                     </Grid>
                     <ContentControl x:Name="RecentJobs" IsTabStop="False" HorizontalContentAlignment="Stretch" />
                 </StackPanel>
@@ -167,6 +159,30 @@
                     <StackPanel x:Name="AccountsTable" />
                     <Button x:Name="More" Style="{StaticResource SiloSettingsOutlineButtonStyle}" Visibility="Collapsed" Click="OnMore"
                             HorizontalAlignment="Center" Content="{x:Bind t:AppText.Get('web.admin.insights.people.loadMore')}" />
+                </StackPanel>
+            </Border>
+            <!-- The web's DownloadsTab.tsx. The heading, the view and Load more stay as the rows change, so the focus stays with them. -->
+            <Border x:Name="DownloadsPanel" CornerRadius="20" Background="{StaticResource SiloSurfaceRaisedBrush}"
+                    Padding="24" Visibility="Collapsed">
+                <StackPanel Spacing="20">
+                    <Grid ColumnSpacing="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Spacing="2">
+                            <TextBlock Text="{x:Bind t:AppText.Get('web.admin.insights.downloads.title')}" FontFamily="{StaticResource SiloFontBold}"
+                                       FontWeight="Bold" FontSize="14" Foreground="{StaticResource SiloForegroundBrush}" TextWrapping="Wrap"
+                                       AutomationProperties.HeadingLevel="Level2" />
+                            <TextBlock Text="{x:Bind t:AppText.Get('web.admin.insights.downloads.subtitle')}" FontSize="12"
+                                       Foreground="{StaticResource SiloMutedBrush}" TextWrapping="Wrap" />
+                        </StackPanel>
+                        <controls:WrapPanel x:Name="DownloadsOptions" Grid.Column="1" VerticalAlignment="Top" />
+                    </Grid>
+                    <ContentControl x:Name="DownloadsNote" IsTabStop="False" HorizontalContentAlignment="Stretch" Visibility="Collapsed" />
+                    <StackPanel x:Name="DownloadsTable" />
+                    <Button x:Name="MoreDownloads" Style="{StaticResource SiloSettingsOutlineButtonStyle}" Visibility="Collapsed" Click="OnMore"
+                            HorizontalAlignment="Center" />
                 </StackPanel>
             </Border>
             <StackPanel x:Name="Sections" Spacing="20" />

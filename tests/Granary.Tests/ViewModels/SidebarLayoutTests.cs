@@ -16,7 +16,7 @@ namespace Granary.Tests.ViewModels;
 public sealed class SidebarLayoutTests : IDisposable
 {
     private static readonly ServerEntry Server = new("srv1", new Uri("https://silo.test"), "Elena's Silo", null, default, default, null);
-    private static readonly string[] Discover = ["ForYou", "Requests", "Calendar", "Notifications"];
+    private static readonly string[] Discover = ["ForYou", "Requests", "Calendar", "LiveTv", "Notifications"];
     private readonly string _directory = Path.Combine(Path.GetTempPath(), "granary-tests", Guid.NewGuid().ToString("N"));
     private readonly FakeSessionManager _session = new();
     private readonly LogSink _logs = new();
@@ -61,7 +61,7 @@ public sealed class SidebarLayoutTests : IDisposable
         var again = Create();
 
         Assert.True(again.IsHidden("List:history"));
-        Assert.Equal(["ForYou", "Calendar", "Requests", "Notifications"], again.Arrange(SidebarSection.Discover, Discover));
+        Assert.Equal(["ForYou", "Calendar", "Requests", "LiveTv", "Notifications"], again.Arrange(SidebarSection.Discover, Discover));
         Assert.True(again.IsCustomized);
     }
 
@@ -168,7 +168,7 @@ public sealed class SidebarLayoutTests : IDisposable
         settings.Groups[2].Rows.Single(row => row.Label == "History").IsShown = false;
         await layout.Saving;
 
-        Assert.Equal(["For You", "Calendar", "Requests", "Notifications"], settings.Groups[1].Rows.Select(row => row.Label));
+        Assert.Equal(["For You", "Calendar", "Requests", "Live", "Notifications"], settings.Groups[1].Rows.Select(row => row.Label));
         Assert.Same(calendar, settings.Groups[1].Rows[1]);
         Assert.True(layout.IsHidden("List:history"));
         Assert.True(settings.IsCustomized);
@@ -191,7 +191,7 @@ public sealed class SidebarLayoutTests : IDisposable
         gate.SetResult();
         await layout.Saving;
 
-        Assert.Equal(["ForYou", "Notifications", "Requests", "Calendar"], Create().Arrange(SidebarSection.Discover, Discover));
+        Assert.Equal(["ForYou", "Requests", "Notifications", "Calendar", "LiveTv"], Create().Arrange(SidebarSection.Discover, Discover));
     }
 
     [Fact]
@@ -312,7 +312,7 @@ public sealed class SidebarLayoutTests : IDisposable
         var http = new SiloHttp(new HttpClient(handler));
         _session.Account = new Account("1", "elena", "", "admin", [], true, false, null);
         var libraries = new VisibleLibraries(new CatalogApi(http), new SettingsApi(http), _logs.For<VisibleLibraries>());
-        return new SidebarViewModel(_session, new ProfilesApi(http), libraries, new RecordingNavigation(), new ImmediateDispatcher(),
-            new ManualTimeProvider(), _logs.For<SidebarViewModel>());
+        return new SidebarViewModel(_session, new InMemoryServerRegistry(), new ProfilesApi(http), libraries, new RecordingNavigation(),
+            new ImmediateDispatcher(), new ManualTimeProvider(), _logs.For<SidebarViewModel>());
     }
 }

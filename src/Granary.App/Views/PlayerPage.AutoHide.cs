@@ -30,10 +30,8 @@ public sealed partial class PlayerPage
     // one is laid where the picture is by then (KeepShield).
     private static readonly TimeSpan CursorLookInterval = TimeSpan.FromMilliseconds(250);
 
-    private const float ChromeSlide = 8;
-
-    // Between the skip pill and the seek bar's row, while the controls show.
-    private const double SkipPromptGap = 12;
+    // Between the skip pill and the dock, while the controls show.
+    private const double SkipPromptGap = 8;
 
     private DispatcherQueueTimer _hideTimer = null!;
     private DispatcherQueueTimer _cursorTimer = null!;
@@ -67,7 +65,7 @@ public sealed partial class PlayerPage
         SizeChanged += (_, _) =>
         {
             LiftSubtitles();
-            SizeNextUpStill();
+            ArrangeNextUp();
             KeepShield();
         };
         _hideTimer = DispatcherQueue.CreateTimer();
@@ -185,10 +183,11 @@ public sealed partial class PlayerPage
         IsDocked = IsDocked,
         IsMiniView = IsMiniView,
         IsPointerOverWindow = countsMouseOverMiniView && IsMiniView && IsPointerOverWindow(),
-        IsPlaying = ViewModel.IsPlaying,
+        // A channel's cover has no picture for the controls to stand in the way of.
+        IsPlaying = ViewModel.IsPlaying && !ViewModel.IsCovered,
         IsPaused = ViewModel.IsPaused,
         IsBuffering = ViewModel.IsBuffering,
-        IsDraggingSeekBar = SeekBar.IsDragging,
+        IsDraggingSeekBar = SeekBar.IsDragging || LiveTimeline.IsDragging,
         HasOpenMenu = HasOpenMenu(),
         HasKeyboardFocus = HasKeyboardFocusInControls(),
         MovesThroughControls = _movesThroughControls,
@@ -224,10 +223,10 @@ public sealed partial class PlayerPage
         _areControlsVisible = visible;
         _movesThroughControls &= visible;
         TopChrome.Opacity = BottomChrome.Opacity = MiniChrome.Opacity = visible ? 1 : 0;
-        TopChrome.IsHitTestVisible = BottomChrome.IsHitTestVisible = MiniChrome.IsHitTestVisible = visible;
+        // Beside the channel list they only show: a click there closes it.
+        TopChrome.IsHitTestVisible = BottomChrome.IsHitTestVisible = visible && _channelTray is null;
+        MiniChrome.IsHitTestVisible = visible;
         ShowPartyPanel(visible);
-        TopChrome.Translation = visible ? Vector3.Zero : new Vector3(0, -ChromeSlide, 0);
-        BottomChrome.Translation = visible ? Vector3.Zero : new Vector3(0, ChromeSlide, 0);
         ShowCornerButton();
         LiftSubtitles();
         PlaceSkipPrompt();
@@ -262,20 +261,19 @@ public sealed partial class PlayerPage
         CornerFullScreenButton.IsHitTestVisible = shown;
     }
 
-    // The skip pill and the next episode's card sit 28 px off the corner, and above the bar while it shows; the plan
-    // change's mark with them.
+    // The skip pill sits in the corner, and above the bar while it shows; the plan change's mark with it.
     private void PlaceSkipPrompt()
     {
         double above = _areControlsVisible && BottomBar.ActualHeight > 0 ? BottomBar.ActualHeight + SkipPromptGap - SkipPrompt.Margin.Bottom : 0;
-        SkipPrompt.Translation = NextUpCard.Translation = new Vector3(0, -(float)Math.Max(0, above), 0);
+        SkipPrompt.Translation = new Vector3(0, -(float)Math.Max(0, above), 0);
         PlacePlanChangeMark(Math.Max(0, above));
     }
 
     // Subtitles at the bottom move above the controls while they show, and back down when they fade. The bar's
     // picture has no controls over it.
     private void LiftSubtitles() =>
-        ViewModel.LiftSubtitles(!IsDocked && _areControlsVisible && ActualHeight > 0 && BottomBar.ActualHeight > 0
-            ? BottomBar.ActualHeight / ActualHeight
+        ViewModel.LiftSubtitles(!IsDocked && _areControlsVisible && PictureHeight > 0 && BottomBar.ActualHeight > 0
+            ? BottomBar.ActualHeight / PictureHeight
             : 0);
 
     private void OnPagePointerMoved(object sender, PointerRoutedEventArgs e) => PointerSeen(e.Pointer.PointerDeviceType);

@@ -12,6 +12,7 @@ public static class SidebarGlyphs
         "ForYou" => "\uE734",
         "Requests" => "\uE724",
         "Calendar" => "\uE787",
+        "LiveTv" => "\uE7F4",
         "Notifications" => "\uEA8F",
         "List:favorites" => "\uEB51",
         "List:watchlist" => "\uE8FD",
