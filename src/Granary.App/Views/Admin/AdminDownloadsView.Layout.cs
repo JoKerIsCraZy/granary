@@ -197,7 +197,7 @@ public sealed partial class AdminDownloadsView
             });
             _search = new TextBox
             {
-                Text = Query.Search ?? "", PlaceholderText = prompt, Width = 240, MaxLength = 200,
+                Text = Query.Search ?? "", PlaceholderText = prompt, Width = AdminSearchBox.WidthFor(prompt), MaxLength = 200,
                 Style = (Style)Resources["AdminTextBoxStyle"],
             };
             AutomationProperties.SetName(_search, prompt);

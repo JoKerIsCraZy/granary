@@ -2273,7 +2273,8 @@ commands on Activity, decide requests, handle issues and manage accounts, invita
   either alone; 11 px, wrapping), and a bar 4 px high on a 128 px track of the delivered share of the source, shown while
   both rates are known: amber (the web's warning) while a transcode encodes to a limit, green (success) otherwise. On the
   right Terminate (which asks first) beside a menu of Pause or Resume and Message… (a player that takes live commands)
-  and Stop, "Session active 5:00" as the web's row says it, the position and its bar. Details (an expander that stays open across reads): container,
+  and Stop, "Session active 5:00" as the web's row says it, the position and its bar. In a narrow window the rate and the
+  actions go under the title and its lines (`SettingsRowPanel`). Details (an expander that stays open across reads): container,
   video, audio, Bitrate (the delivered rate, with the web's outlined "limit 4.0 Mbps" tag while a transcode has one),
   route, client with its build, and the address with Look up, which opens IP Lookup on that address and scrolls to it, as
   the web's. "No active streams" or "No streams match your filters" when nothing shows. The page's subtitle stays
@@ -2281,7 +2282,8 @@ commands on Activity, decide requests, handle issues and manage accounts, invita
   paused streams) is not taken yet.
 - **Logs** follows Silo's `AdminLogs.tsx`. The stream indicator sits beside the title, above a shared playback
   filter, a session summary and the Application and Audit tabs. Each has its own filters and table. As the window
-  narrows, some columns move into the end sheet where all fields and the full message remain selectable.
+  narrows, some columns move into the end sheet where all fields and the full message remain selectable. The short ids of
+  Session, Playback and Request get a column only once it shows them whole.
   Browse history pauses the stream. A filter or tab change returns to live results.
 - **Insights** follows the web's `pages/admin-insights/AdminInsights.tsx`. The title, subtitle, History, Reset and Refresh
   sit above the underlined tabs, which start a second line in a narrow window. Activity opens first. Up to eight streams default to
@@ -2369,7 +2371,8 @@ commands on Activity, decide requests, handle issues and manage accounts, invita
   Status (Active, or a red Disabled), Created and Last Active ("2d ago", "Never"; the full time in a tooltip), and the
   row's Edit and Delete where the viewer may (`AdminAccountRules`, the web's `lib/accountOwner.ts`: never the Owner's or
   one's own Delete). Each heading but Group sorts, and again turns its order round; dates start newest first, the never
-  seen last. Below, 25, 50 or 100 rows a page: "Showing 1-25 of 140", the page size, Previous and Next. "No users match
+  seen last. The table is never narrower than 960 px: a narrow window scrolls it sideways (`SidewaysTable`), as the web's
+  `components/ui/table.tsx` does, and so do Invitations (1000 px), Invite Codes (840) and Diagnostics (1000). Below, 25, 50 or 100 rows a page: "Showing 1-25 of 140", the page size, Previous and Next. "No users match
   your search or filter." when nothing is left. Not taken: the web's View as and an account's playback history.
   - **The admin dialogs** are dressed as the web's `DialogContent` (`AdminDialogs`): 24 px padding, 12 px corners, a
     hairline, the page's #141417, 512 px wide (672 for Add User). The title (18 px semibold), its line (14 px muted) and

@@ -33,8 +33,10 @@ public sealed partial class AdminLibrariesView
         if (_wide)
         {
             TextBlock HeadingFor(string column) => Label(T($"column.{column}"), 12, true, true);
+            var actions = HeadingFor("actions");
+            actions.HorizontalAlignment = HorizontalAlignment.Right;
             table.Children.Add(Line(LibraryColumns(HeadingFor("library"), HeadingFor("status"),
-                HeadingFor("lastScanned"), HeadingFor("actions")), top: false));
+                HeadingFor("lastScanned"), actions), top: false));
         }
         for (int i = 0; i < ViewModel.Libraries.Count; i++)
         {

@@ -127,7 +127,7 @@ public sealed partial class AdminLibrariesView
         }
         string prompt = query.Area == "unmatched-items" ? T(query.Ignored ? "unmatched.searchIgnored" : "unmatched.searchAwaiting")
             : HealthText(query.Area, "filterPlaceholder");
-        var search = new TextBox { PlaceholderText = prompt, Width = _wide ? 450 : 260, Text = query.Search ?? "" };
+        var search = new TextBox { PlaceholderText = prompt, Width = AdminSearchBox.WidthFor(prompt), Text = query.Search ?? "" };
         AutomationProperties.SetName(search, prompt);
         _healthSearch = search;
         search.TextChanged += (sender, _) =>
