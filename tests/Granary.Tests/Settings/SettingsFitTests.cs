@@ -25,4 +25,10 @@ public sealed class SettingsFitTests
     [InlineData(447, 110, 320, false)]
     public void ARowsControlStandsBesideItsText_WhileTheTextKeepsRoom(double width, double text, double control, bool beside) =>
         Assert.Equal(beside, SettingsFit.IsRowBeside(width, text, control));
+
+    [Theory]
+    [InlineData(604, true)]
+    [InlineData(603, false)]
+    public void ARowWithABoxToTypeIn_KeepsTheBoxWhole(double width, bool beside) =>
+        Assert.Equal(beside, SettingsFit.IsRowBeside(width, text: 400, control: 320, least: 260));
 }

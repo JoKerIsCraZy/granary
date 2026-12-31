@@ -35,14 +35,14 @@
                         <!-- Its actions beside its name, or under it in a narrow page. -->
                         <controls:SettingsRowPanel Grid.Column="1">
                             <StackPanel VerticalAlignment="Center" Spacing="3">
-                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                <controls:WrapPanel HorizontalSpacing="8" VerticalSpacing="4">
                                     <TextBlock Text="{x:Bind Name}" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" FontSize="15"
                                                Foreground="{StaticResource SiloForegroundBrush}" TextTrimming="CharacterEllipsis" />
                                     <Border Visibility="{x:Bind IsCurrent}" Padding="8,1" CornerRadius="9" BorderThickness="1"
                                             BorderBrush="{StaticResource SiloSettingsHairlineBrush}" VerticalAlignment="Center">
                                         <TextBlock Text="{x:Bind t:AppText.Get('granary.settings.sessions.thisDevice')}" FontSize="11" Foreground="{StaticResource SiloForegroundBrush}" />
                                     </Border>
-                                </StackPanel>
+                                </controls:WrapPanel>
                                 <!-- The web's "<status>Last seen 3 hr ago</status> · Signed in …": its runs are built in code. -->
                                 <TextBlock FontSize="13" Foreground="{StaticResource SiloMutedBrush}" TextTrimming="CharacterEllipsis"
                                            DataContextChanged="OnSessionStatusContextChanged" />
@@ -115,7 +115,8 @@
                         <FontIcon Glyph="{x:Bind views:DevicesSettingsView.DeviceGlyph(Kind), Mode=OneWay}" FontSize="16"
                                   Foreground="{StaticResource SiloForegroundBrush}" />
                     </Border>
-                    <controls:SettingsRowPanel Grid.Column="1">
+                    <!-- The name's box is 260 px wide. -->
+                    <controls:SettingsRowPanel Grid.Column="1" LeastTextWidth="260">
                         <StackPanel VerticalAlignment="Center" Spacing="3">
                             <TextBlock Text="{x:Bind Name, Mode=OneWay}" Visibility="{x:Bind IsNotRenaming, Mode=OneWay}" FontFamily="{StaticResource SiloFontSemiBold}"
                                        FontWeight="SemiBold" FontSize="15" Foreground="{StaticResource SiloForegroundBrush}" TextWrapping="Wrap" />

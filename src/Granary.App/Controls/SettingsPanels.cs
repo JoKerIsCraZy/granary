@@ -57,13 +57,16 @@ public sealed partial class SettingsRowPanel : Panel
     /// <summary>The control stands beside the text, as last measured, and not under it.</summary>
     public bool IsBeside { get; private set; }
 
+    /// <summary>What the text keeps beside its control, where it holds something that gets no narrower.</summary>
+    public double LeastTextWidth { get; set; } = SettingsFit.LeastTextWidth;
+
     protected override Size MeasureOverride(Size availableSize)
     {
         var (text, control) = (Children[0], Children[1]);
         control.Measure(new Size(availableSize.Width, double.PositiveInfinity));
         text.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
         var wanted = control.DesiredSize;
-        IsBeside = SettingsFit.IsRowBeside(availableSize.Width, text.DesiredSize.Width, wanted.Width);
+        IsBeside = SettingsFit.IsRowBeside(availableSize.Width, text.DesiredSize.Width, wanted.Width, LeastTextWidth);
         if (IsBeside)
         {
             double taken = wanted.Width + SettingsFit.RowColumnGap;

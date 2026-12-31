@@ -33,6 +33,7 @@ public static class SettingsFit
     /// <param name="width">The row's width.</param>
     /// <param name="text">The width of the row's text on one line; a short one needs no more.</param>
     /// <param name="control">The control's width.</param>
-    public static bool IsRowBeside(double width, double text, double control) =>
-        width - RowColumnGap - control >= Math.Min(text, LeastTextWidth);
+    /// <param name="least">What the text keeps in this row, such as a box to type in that gets no narrower.</param>
+    public static bool IsRowBeside(double width, double text, double control, double least = LeastTextWidth) =>
+        width - RowColumnGap - control >= Math.Min(text, least);
 }
