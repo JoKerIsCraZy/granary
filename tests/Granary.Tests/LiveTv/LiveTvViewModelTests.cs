@@ -174,6 +174,31 @@ public sealed class LiveTvViewModelTests : IDisposable
     }
 
     [Fact]
+    public async Task AnAnswerAskedForBeforeAStarWasSaved_LeavesTheStarBe()
+    {
+        _harness.Fill(3);
+        _harness.Library.Silo.On(HttpMethod.Put, "api/v2/tv/favorites/c2", ScriptedSilo.NoContent());
+        var page = await _harness.OpenAsync();
+        string before = TvPayloads.OnNowPage(_harness.Channels.Select(entry => entry.Json), _harness.Now, 0, 3, _harness.Revision);
+        var late = new TaskCompletionSource();
+        _harness.Instead.Enqueue(async () =>
+        {
+            await late.Task;
+            return await ScriptedSilo.Json(HttpStatusCode.OK, before)();
+        });
+        _harness.Changes.Report(new(null, IsSchedule: true));
+        _harness.Clock.Advance(OnNowList.MinGap);
+
+        var saving = page.List!.Cards[1].ToggleFavoriteCommand.ExecuteAsync(null);
+        await saving;
+        late.SetResult();
+        await LiveTvHarness.SettleAsync(page);
+
+        Assert.Empty(_harness.Instead);
+        Assert.Equal([false, true, false], page.List.Cards.Select(card => card.IsFavorite));
+    }
+
+    [Fact]
     public async Task AStarTheServerRefuses_TurnsBack_AndSaysSo()
     {
         _harness.Fill(3);
@@ -242,6 +267,34 @@ public sealed class LiveTvViewModelTests : IDisposable
         dialog.Rows[1].IsShown = true;
         await dialog.Rows[1].Setting;
         Assert.True(dialog is { HasError: true } && !dialog.Rows[1].IsShown && dialog.Rows[1].CanChange);
+    }
+
+    [Fact]
+    public async Task ACollectionHiddenForOneProfile_StaysTheNextOnesFilter()
+    {
+        _harness.Fill(3);
+        Collect(1, ("col-1", "News", ["c1", "c2"]));
+        var saved = new TaskCompletionSource();
+        _harness.Library.Silo.On(HttpMethod.Put, "api/v2/tv/hidden-collections/col-1", async () =>
+        {
+            await saved.Task;
+            return await ScriptedSilo.NoContent()();
+        });
+        var page = await _harness.OpenAsync();
+        _harness.CollectionList = TvPayloads.Collections(1, ("col-1", "News", 2, false));
+        var dialog = page.NewCollections();
+        await dialog.LoadCommand.ExecuteAsync(null);
+        dialog.Rows[0].IsShown = false;
+        page.Deactivate();
+
+        _harness.Library.Session.ProfileId = "8";
+        await page.ActivateAsync();
+        await LiveTvHarness.SettleAsync(page);
+        page.NewPicker().Choose(page.NewPicker().Entries.Single(entry => entry.CollectionId == "col-1"));
+        saved.SetResult();
+        await dialog.Rows[0].Setting;
+
+        Assert.Equal("col-1", page.CollectionId);
     }
 
     [Fact]
