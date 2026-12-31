@@ -30,6 +30,9 @@ release's section is what its update says it changes (docs/release.md).
 
 ### Changed
 
+- **Half stars:** drag sideways across a title's stars to rate in half stars, as on Silo's web app. With a keyboard or a
+  remote, press OK on a star again for its half and once more to remove the rating.
+- **A–Z bar:** the letters beside a library stand straight on the page, without a panel behind them, as on Silo's web app.
 - **Watched check on cards:** its size follows the picture, as on Silo's web app, so it no longer covers a small poster or
   gets lost on a large one, and so does the number of episodes left. A watched title in Continue Watching shows the check too.
 - The player asks for settings, title details and playback capabilities in parallel when starting a stream.
@@ -46,6 +49,9 @@ release's section is what its update says it changes (docs/release.md).
 
 ### Fixed
 
+- **Star ratings** are right again on a Silo server since mid-November 2026, whose ratings go from 1 to 10. Five stars
+  were saved as two and a half, and a rating of three stars or more showed as none. If you rated titles in Granary
+  since your server's update, check them: they were saved at half their stars.
 - **Search and other text fields:** the text stands in the middle of its box, no longer too high.
 - **Next title:** a title no longer stays unopened when the one before ends or fails at the very moment it starts.
 - Closing a download after a read error in the credits keeps your place and no longer marks the title watched.

@@ -20797,6 +20797,12 @@
       "value": "Bewertung"
     }
   ],
+  "web.item.rating.remove": [
+    {
+      "type": 0,
+      "value": "Bewertung entfernen"
+    }
+  ],
   "web.item.rating.stars": [
     {
       "type": 6,
