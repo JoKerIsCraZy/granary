@@ -37042,6 +37042,12 @@
       "value": "end"
     }
   ],
+  "web.tv.cell.unavailable": [
+    {
+      "type": 0,
+      "value": "لا شيء مجدول"
+    }
+  ],
   "web.tv.channel.addFavorite": [
     {
       "type": 0,
@@ -37336,6 +37342,12 @@
       "value": "كل الفئات"
     }
   ],
+  "web.tv.groups.browse": [
+    {
+      "type": 0,
+      "value": "التصفح حسب الفئة"
+    }
+  ],
   "web.tv.groups.empty.body": [
     {
       "type": 0,
@@ -37358,6 +37370,18 @@
     {
       "type": 0,
       "value": "لا توجد قنوات مطابقة"
+    }
+  ],
+  "web.tv.groups.find": [
+    {
+      "type": 0,
+      "value": "البحث عن فئة"
+    }
+  ],
+  "web.tv.groups.none": [
+    {
+      "type": 0,
+      "value": "لا توجد فئة بهذا الاسم"
     }
   ],
   "web.tv.groups.remove": [
@@ -38364,6 +38388,24 @@
       "value": "القناة التالية"
     }
   ],
+  "web.tv.player.channels": [
+    {
+      "type": 0,
+      "value": "القنوات"
+    }
+  ],
+  "web.tv.player.find.label": [
+    {
+      "type": 0,
+      "value": "البحث عن قناة"
+    }
+  ],
+  "web.tv.player.find.placeholder": [
+    {
+      "type": 0,
+      "value": "رقم القناة أو البرنامج"
+    }
+  ],
   "web.tv.player.goLive": [
     {
       "type": 0,
@@ -38374,6 +38416,12 @@
     {
       "type": 0,
       "value": "مباشر"
+    }
+  ],
+  "web.tv.player.nextChannelsFailed": [
+    {
+      "type": 0,
+      "value": "تعذّر تحميل القنوات التالية."
     }
   ],
   "web.tv.player.nothingPlaying.between": [
@@ -38406,6 +38454,12 @@
     {
       "type": 1,
       "value": "channel"
+    }
+  ],
+  "web.tv.player.previousChannelsFailed": [
+    {
+      "type": 0,
+      "value": "تعذّر تحميل القنوات السابقة."
     }
   ],
   "web.tv.player.startFailed.nextProgram": [
@@ -38670,6 +38724,12 @@
     {
       "type": 0,
       "value": "إغلاق"
+    }
+  ],
+  "web.ui.loading": [
+    {
+      "type": 0,
+      "value": "جارٍ التحميل..."
     }
   ],
   "web.ui.pagination.compact": [

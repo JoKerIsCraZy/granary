@@ -62,7 +62,7 @@ internal sealed class WatchHarness : IDisposable
 
     public bool RefusesFavorites { get; set; }
 
-    public ChannelWatchViewModel Create() => new(Tv.Library.Session, Tv.Api, Tv.Feature, Tv.Changes, Tv.ServerClock, Tv.TimeZone, Last,
+    public ChannelWatchViewModel Create() => new(Tv.Library.Session, Tv.Api, Tv.Feature, Tv.Changes, Tv.ServerClock, Tv.TimeZone, Last, Tv.Choices,
         new PlaybackPreferencesReader(new Granary.Core.Api.Settings.SettingsApi(Tv.Library.Silo.Http), Tv.Library.Logs.For<PlaybackPreferencesReader>()),
         Parts, Stops, Recovery, new ImmediateDispatcher(), Clock, Tv.Library.Logs.For<ChannelWatchViewModel>());
 

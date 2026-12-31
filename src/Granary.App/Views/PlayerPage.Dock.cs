@@ -53,6 +53,8 @@ public sealed partial class PlayerPage
     {
         RegisterPropertyChangedCallback(IsDockedProperty, (_, _) => OnDockedChanged());
         RegisterPropertyChangedCallback(IsMiniViewProperty, (_, _) => IsCompact = IsMiniView || IsDocked);
+        // There is no room for the channels in the mini view.
+        RegisterPropertyChangedCallback(IsCompactProperty, (_, _) => CloseChannelList());
     }
 
     private void OnDockedChanged()

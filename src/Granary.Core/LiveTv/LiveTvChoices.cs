@@ -17,7 +17,9 @@ public enum OnNowLayout
 /// <summary>How a profile left Live TV; each part is null until the viewer chose it.</summary>
 /// <param name="CollectionId">The collection the page was narrowed to. A collection and a group are one pick.</param>
 /// <param name="Group">The group it was narrowed to, by its name; it goes with the favorites.</param>
-public sealed record LiveTvChoice(OnNowLayout? Layout = null, string? CollectionId = null, bool FavoritesOnly = false, string? Group = null)
+/// <param name="ListsByGroup">The player's channel list was last browsed by group: it opens on the playing channel's.</param>
+public sealed record LiveTvChoice(OnNowLayout? Layout = null, string? CollectionId = null, bool FavoritesOnly = false, string? Group = null,
+    bool ListsByGroup = false)
 {
     public static LiveTvChoice None { get; } = new();
 }

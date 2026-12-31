@@ -45,6 +45,23 @@ public sealed class LiveTvApi(SiloHttp http)
         return http.GetAsync(server, "api/v2/tv/on-now" + query, SiloAuth.Profile, LiveTvJsonContext.Default.TvOnNowPage, cancellationToken);
     }
 
+    /// <summary>As <see cref="ListOnNowAsync"/>, opened at <paramref name="place"/>. 404 when the list has not got the channel named.</summary>
+    public Task<TvOnNowPage> OpenOnNowAsync(Uri server, TvFilter filter, TvListPlace place, int limit, ImageParameters images,
+        CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(filter);
+        ArgumentOutOfRangeException.ThrowIfNegative(place.Offset);
+        CheckLimit(limit, MaxOnNowPage);
+        string query = Filtered(filter)
+            .Add("around", place.Around)
+            .Add("from_number", place.FromNumber)
+            .Add("offset", place.Offset > 0 ? place.Offset : null)
+            .Add("limit", limit)
+            .Add(images)
+            .ToString();
+        return http.GetAsync(server, "api/v2/tv/on-now" + query, SiloAuth.Profile, LiveTvJsonContext.Default.TvOnNowPage, cancellationToken);
+    }
+
     /// <summary>What one channel shows now and the programs that follow; also for a channel no list has. 404 outside the profile's lineup.</summary>
     public Task<TvOnNowPage> GetChannelOnNowAsync(Uri server, string channelId, ImageParameters images, CancellationToken cancellationToken = default)
     {

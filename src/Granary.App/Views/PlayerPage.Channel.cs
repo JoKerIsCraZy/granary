@@ -40,6 +40,7 @@ public sealed partial class PlayerPage
         {
             channel.PropertyChanged += OnChannelPropertyChanged;
         }
+        ShowChannelList();
         ArrangeHud();
         ShowCaptionSwitch();
         ShowLiveSkips();
@@ -68,6 +69,9 @@ public sealed partial class PlayerPage
             case nameof(ChannelWatchViewModel.Cover):
                 ShowCovered();
                 break;
+            case nameof(ChannelWatchViewModel.List):
+                ShowChannelList();
+                break;
         }
     }
 
@@ -87,7 +91,7 @@ public sealed partial class PlayerPage
             DispatcherQueue.TryEnqueue(() =>
             {
                 // A viewer going through the channels keeps the focus on the bar's buttons.
-                if (IsLoaded && !HasFocusInControls())
+                if (IsLoaded && !IsPanelOpen && !HasFocusInControls())
                 {
                     ChannelCover.FocusRetry(_lastInputWasKey ? FocusState.Keyboard : FocusState.Programmatic);
                 }
@@ -154,8 +158,8 @@ public sealed partial class PlayerPage
         }
     }
 
-    // The web's keys on a channel: Page Up and Page Down (a remote's channel keys) for the channels beside, L and End for live, and
-    // on a live one Left and Right for its skips.
+    // The web's keys on a channel: Page Up and Page Down (a remote's channel keys) for the channels beside, L and End for live, on a
+    // live one Left and Right for its skips, and a digit for the list of channels, at that number.
     private bool TakesChannelKey(VirtualKey key, bool isRepeat)
     {
         if (ViewModel.Channel is not { } channel)
@@ -180,7 +184,7 @@ public sealed partial class PlayerPage
                 }
                 return true;
             default:
-                return false;
+                return !IsCompact && !isRepeat && ChannelTray.DigitOf(key) is { } digit && channel.OpenListAt(digit);
         }
     }
 

@@ -721,6 +721,12 @@ The player's `ChannelWatchViewModel` follows the channel (`Core/LiveTv/Watch`), 
   further back loads the stream again at that place.
 - `ChannelLineup` reads the channels around the one that plays, for channel up and down, never the whole lineup.
 
+The list of channels beside the picture is a `ChannelTrayViewModel`, made when it opens and gone when it closes. Its rows are a
+`ChannelListWindow`: a stretch of a list that can be thousands long, opened at a channel, a number or an end, read on at both
+ends and let go of at the far one. A row knows its place in the whole list, so `PlacedRowsLayout` in the App lays it out there:
+pages read before the first row held move nothing on screen, and the scroll bar is true. WinUI's own scroll anchoring is off for
+it; the list says itself where the view goes (`Moved`, `Shifted`).
+
 `ChannelWatchViewModel.Cover` says why there is no picture, and null once there is one. `ILiveSessionServer` stands between the
 controller and the API, so its waits and retries are tested with a clock and no server.
 

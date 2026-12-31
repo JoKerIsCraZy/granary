@@ -2490,8 +2490,9 @@ for the window that the app, the player and a trailer share; `AppWindow`'s full-
   - At the bottom left, over the seek bar, the channel (`ChannelHeader`): its number and name, the program (20 px) with LIVE or NEW,
     its times with the zone, the episode and the time left, and "Next 9:00 PM Title". The transport stands at the left
     edge of the row of buttons, without the title.
-  - At the top right a glass bar (`ChannelBar`): the star, and the channel before and after. Holding one goes on through the
-    channels and tunes the one it stops at. There is no Minimize, since a channel does not play on as the bar.
+  - At the top right a glass bar (`ChannelBar`): the star, the channel before and after, and **Channels**, whose word goes below
+    768 px. Holding an arrow goes on through the channels and tunes the one it stops at. There is no Minimize, since a channel does
+    not play on as the bar.
   - **Seek bar**: on a scheduled channel the program's own, up to where the channel is now; a line marks that place, and the viewer
     can go back in the program, not ahead of the channel. On a live one (`LiveTimelineBar`) the bar is as long as the server
     keeps the picture, its right end is live, and what can be reached is lighter. "12s behind" stands at its left while the
@@ -2502,6 +2503,27 @@ for the window that the app, the player and a trailer share; `AppWindow`'s full-
   - A live channel with one track of captions has a button that turns them on and off instead of the subtitle menu. Speed, sleep at
     the end of the episode, Add Subtitles, AI subtitles, the marker editor, the next episode and Report an issue are not there, nor
     are the delays and the appearance of the subtitles on a live one.
+  - **Channels** (`ChannelTray`, `PlayerPage.ChannelList.cs`, the web's `ChannelTray.tsx`) opens the list of channels beside the
+    picture, which gets smaller and plays on. The list takes 48 % of the window, from 320 to 672 px; in an upright one 40 %, up
+    to 416 px; and below 768 px it lies under the picture (`ChannelListPlace`). Its ground is the player's panel.
+    - Over the list: Channels (16 px semibold), a number being typed in a chip, a round close button, and the search, which
+      looks through every channel's name, number and programs, also those of the next 24 hours.
+    - The groups: All channels, Favorites with a star, the collections, the group last picked, and "Groups" with the sources' own,
+      which opens a list to pick from in the channels' place (`LiveTvPickerPanel`). From 1200 px on they are a 208 px column at
+      the left, below that pills over the list, in two lines or, in a low window, in one that scrolls. The chosen one is light.
+      The list opens on every channel, or on the playing one's group when it was last browsed by group.
+    - A row (`ChannelTrayRow`, 64 px): the number, the logo (44 px, 32 in a narrow list), the channel with its star and the time
+      left, the program with LIVE or NEW, and a 2 px bar in the channel's color. A row the search found by a later program
+      shows that one with its time. The channel that plays has a light ground, a bar at its left and sound waves. A
+      click tunes the channel and closes the list.
+    - The list opens with the playing channel in the middle and reads more as it scrolls: 60 channels at a time, up to 480 held.
+      The scroll bar is as long as the whole list, and pulled past what is held, the list reads there. A page that could not be read
+      says so with Try again at that end; the rows held stay.
+    - Up and Down, Page Up and Down, Home and End go along the rows, OK tunes. Digits go to that number, letters start a
+      search, Backspace takes a digit back. Left goes to the groups, which the arrows choose at once, and Up from the first row
+      to what stands above. A digit typed while watching opens the list at that number. Back, the close button and a click
+      on the picture close it, and the focus returns to where it was; Back in the picker closes only that. A game controller does
+      the same.
   - Keys: Page Up and Page Down, and a remote's Channel up and down (which come as WM_APPCOMMAND), change the channel; L and End go
     to live; on a live channel Left and Right skip in what can be reached, by the profile's skip times.
   - Nothing of it reaches Continue Watching or the history. The channel watched for five seconds is the one the Live page

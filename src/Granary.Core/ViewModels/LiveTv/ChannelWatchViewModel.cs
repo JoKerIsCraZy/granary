@@ -34,6 +34,7 @@ public sealed partial class ChannelWatchViewModel : ObservableObject, IDisposabl
     private readonly LiveTvClock _clock;
     private readonly LiveTvTimeZone _timeZone;
     private readonly LastTvChannel _lastChannel;
+    private readonly LiveTvChoices _choices;
     private readonly PlaybackPreferencesReader _preferencesReader;
     private readonly IChannelParts _parts;
     private readonly PlaybackStops _stops;
@@ -62,8 +63,8 @@ public sealed partial class ChannelWatchViewModel : ObservableObject, IDisposabl
     private bool _isRestored;
 
     public ChannelWatchViewModel(ISessionManager session, LiveTvApi api, LiveTvFeature feature, LiveTvChanges changes, LiveTvClock clock,
-        LiveTvTimeZone timeZone, LastTvChannel lastChannel, PlaybackPreferencesReader preferences, IChannelParts parts, PlaybackStops stops,
-        ServerRecovery recovery, IUiDispatcher dispatcher, TimeProvider time, ILogger<ChannelWatchViewModel> logger)
+        LiveTvTimeZone timeZone, LastTvChannel lastChannel, LiveTvChoices choices, PlaybackPreferencesReader preferences, IChannelParts parts,
+        PlaybackStops stops, ServerRecovery recovery, IUiDispatcher dispatcher, TimeProvider time, ILogger<ChannelWatchViewModel> logger)
     {
         _session = session;
         _api = api;
@@ -72,6 +73,7 @@ public sealed partial class ChannelWatchViewModel : ObservableObject, IDisposabl
         _clock = clock;
         _timeZone = timeZone;
         _lastChannel = lastChannel;
+        _choices = choices;
         _preferencesReader = preferences;
         _parts = parts;
         _stops = stops;
@@ -170,6 +172,7 @@ public sealed partial class ChannelWatchViewModel : ObservableObject, IDisposabl
         {
             timer.Dispose();
         }
+        CloseList();
         LetGoOfPicture();
         _tuner?.Dispose();
         _lineup?.Dispose();
@@ -216,6 +219,7 @@ public sealed partial class ChannelWatchViewModel : ObservableObject, IDisposabl
             ForgetRefusedStep();
         }
         _arrival = by;
+        CloseList();
         StopPicture();
         _remember.Clear();
         _failure = null;

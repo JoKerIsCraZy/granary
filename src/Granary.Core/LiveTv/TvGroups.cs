@@ -1,5 +1,6 @@
 using System.Text;
 using System.Text.RegularExpressions;
+using Granary.Core.Api.LiveTv;
 
 namespace Granary.Core.LiveTv;
 
@@ -28,6 +29,29 @@ public static partial class TvGroups
         string[] words = Key(typed).ToLowerInvariant().Split(' ', StringSplitOptions.RemoveEmptyEntries);
         return words.Length == 0 ? entries
             : [.. entries.Where(entry => Key(name(entry)).ToLowerInvariant() is var text && words.All(word => text.Contains(word, StringComparison.Ordinal)))];
+    }
+
+    /// <summary>
+    /// Every group of the lineup, which can be thousands, a page at a time through <paramref name="read"/>. A cursor that does not
+    /// move on ends the reading.
+    /// </summary>
+    public static async Task<IReadOnlyList<TvGroup>> ReadAllAsync(Func<string?, Task<TvGroupPage>> read)
+    {
+        ArgumentNullException.ThrowIfNull(read);
+        var groups = new List<TvGroup>();
+        var seen = new HashSet<string>(StringComparer.Ordinal);
+        string? cursor = null;
+        while (true)
+        {
+            var page = await read(cursor);
+            int before = groups.Count;
+            groups.AddRange(page.Items.Where(group => seen.Add(Key(group.Name))));
+            if (page.Page is not { HasMore: true, NextCursor: { Length: > 0 } next } || next == cursor || groups.Count == before)
+            {
+                return groups;
+            }
+            cursor = next;
+        }
     }
 
     [GeneratedRegex(@"\s+")]

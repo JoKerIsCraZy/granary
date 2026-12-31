@@ -193,6 +193,14 @@ public sealed partial class PlayerPage
         {
             return;
         }
+        if (_channelTray is { } tray)
+        {
+            if (!tray.MoveFocus(way))
+            {
+                PadControls.Move(way, tray);
+            }
+            return;
+        }
         DependencyObject scope = AddSubtitlesPanel.Visibility == Visibility.Visible ? AddSubtitlesPanel
             : SubtitleAi.IsVisible ? AiPanel
             : ViewModel.IsAppearanceOpen ? AppearancePanel
@@ -223,7 +231,11 @@ public sealed partial class PlayerPage
     // intro pill is turned away, and at last the player closes. The window has closed an open menu before this.
     private void GoBackByPad()
     {
-        if (AddSubtitlesPanel.Visibility == Visibility.Visible)
+        if (_channelTray is { } tray)
+        {
+            tray.GoBack();
+        }
+        else if (AddSubtitlesPanel.Visibility == Visibility.Visible)
         {
             CloseAddSubtitles();
         }

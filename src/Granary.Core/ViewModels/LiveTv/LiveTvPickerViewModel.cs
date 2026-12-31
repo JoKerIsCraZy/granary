@@ -25,10 +25,13 @@ public sealed partial class LiveTvPickerViewModel : ObservableObject
     private readonly string? _collection;
     private readonly string? _group;
     private readonly Action<LiveTvPickerEntry> _choose;
+    private readonly bool _isOfGroups;
 
+    /// <param name="isOfGroups">Only the groups are to pick from, as in the player's channel list: the words are of groups alone.</param>
     internal LiveTvPickerViewModel(IReadOnlyList<TvCollection> collections, IReadOnlyList<TvGroup> groups, string? collection, string? group,
-        Action<LiveTvPickerEntry> choose)
+        Action<LiveTvPickerEntry> choose, bool isOfGroups = false)
     {
+        _isOfGroups = isOfGroups;
         _collections = collections;
         _groups = groups;
         _collection = collection;
@@ -40,13 +43,13 @@ public sealed partial class LiveTvPickerViewModel : ObservableObject
     // With no group in the lineup, the words are of collections alone.
     private bool HasGroups => _groups.Count > 0;
 
-    public string Title => AppText.Get(HasGroups ? "web.tv.picker.title" : "web.tv.picker.collections");
+    public string Title => AppText.Get(_isOfGroups ? "web.tv.groups.title" : HasGroups ? "web.tv.picker.title" : "web.tv.picker.collections");
 
     /// <summary>"Find a collection or group", in the box.</summary>
-    public string FindText => AppText.Get(HasGroups ? "web.tv.picker.find" : "web.tv.picker.findCollection");
+    public string FindText => AppText.Get(_isOfGroups ? "web.tv.groups.find" : HasGroups ? "web.tv.picker.find" : "web.tv.picker.findCollection");
 
     /// <summary>"No collection or group has that name".</summary>
-    public string NoneText => AppText.Get(HasGroups ? "web.tv.picker.none" : "web.tv.picker.noCollection");
+    public string NoneText => AppText.Get(_isOfGroups ? "web.tv.groups.none" : HasGroups ? "web.tv.picker.none" : "web.tv.picker.noCollection");
 
     [ObservableProperty]
     public partial string Typed { get; set; } = "";
@@ -84,7 +87,7 @@ public sealed partial class LiveTvPickerViewModel : ObservableObject
         var groups = TvGroups.Matching(_groups, Typed, group => group.Name);
         // Each kind under its heading when both are listed.
         bool headed = collections.Count > 0 && groups.Count > 0;
-        string all = AppText.Get("web.tv.picker.all");
+        string all = AppText.Get(_isOfGroups ? "web.tv.groups.all" : "web.tv.picker.all");
         var entries = new List<LiveTvPickerEntry> { new(all, "", all, IsHeading: false, IsChosen: _collection is null && _group is null) };
         if (headed)
         {

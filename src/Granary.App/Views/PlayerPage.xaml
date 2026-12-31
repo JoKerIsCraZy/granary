@@ -23,6 +23,15 @@
     </Page.Resources>
 
     <Grid x:Name="Root" Background="Black">
+        <!-- Everything of the player stands in the first cell; the others are the channel list's while it is open. -->
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition x:Name="ListColumn" Width="0" />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition x:Name="ListRow" Height="0" />
+        </Grid.RowDefinitions>
         <!-- The picture; on the Playing Next screen it plays on small in the top left corner (PlayerPage.NextUp.cs). -->
         <Border x:Name="VideoFrame">
             <Border.OpacityTransition>
@@ -100,7 +109,8 @@
                 </Button>
             </StackPanel>
             <live:ChannelBar x:Name="ChannelBar" Watch="{x:Bind ViewModel.Channel, Mode=OneWay}" IsCovered="{x:Bind ViewModel.IsCovered, Mode=OneWay}"
-                             IsTight="{x:Bind Hud.IsTight, Mode=OneWay}" Margin="{x:Bind ChannelBarMargin(Hud.IsTight), Mode=OneWay}"
+                             IsTight="{x:Bind Hud.IsTight, Mode=OneWay}" IsNarrow="{x:Bind Hud.IsNarrow, Mode=OneWay}"
+                             Margin="{x:Bind ChannelBarMargin(Hud.IsTight), Mode=OneWay}"
                              HorizontalAlignment="Right" VerticalAlignment="Top" Visibility="{x:Bind ViewModel.IsChannel, Mode=OneWay}" />
         </Grid>
 
@@ -1361,7 +1371,10 @@
             own Close sits below it. The window's Close is left out here: the player's own ✕ Exit sits right under it, and
             two crosses, one quitting Granary and one only leaving the player, would be mistaken for each other.
         -->
-        <Button x:Name="CornerFullScreenButton" Canvas.ZIndex="4" Style="{StaticResource SiloTitleBarButtonStyle}" HorizontalAlignment="Right"
+        <!-- The list of channels, while it is open (PlayerPage.ChannelList.cs). -->
+        <Border x:Name="ListHost" Canvas.ZIndex="3" Visibility="Collapsed" />
+
+        <Button x:Name="CornerFullScreenButton" Grid.ColumnSpan="2" Canvas.ZIndex="4" Style="{StaticResource SiloTitleBarButtonStyle}" HorizontalAlignment="Right"
                 VerticalAlignment="Top" Click="OnFullScreenClick" Visibility="{x:Bind ShowsInWindow(IsFullScreen, IsCompact), Mode=OneWay}"
                 AutomationProperties.Name="{x:Bind t:AppText.Get('granary.shell.exitFullScreen')}" AutomationProperties.AcceleratorKey="F11"
                 ToolTipService.ToolTip="{x:Bind t:AppText.Get('granary.shell.exitFullScreenTooltip')}">

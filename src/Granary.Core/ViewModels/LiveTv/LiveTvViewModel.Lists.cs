@@ -363,24 +363,8 @@ public sealed partial class LiveTvViewModel
         return collections;
     }
 
-    // Every group: a lineup can have thousands. A cursor that expired, or that does not move on, ends the reading.
-    private async Task<IReadOnlyList<TvGroup>?> ReadGroupsAsync(Uri server, CancellationToken token)
-    {
-        var groups = new List<TvGroup>();
-        var seen = new HashSet<string>(StringComparer.Ordinal);
-        string? cursor = null;
-        while (true)
-        {
-            var page = await WatchedAsync(_api.ListGroupsAsync(server, cursor, token));
-            int before = groups.Count;
-            groups.AddRange(page.Items.Where(group => seen.Add(TvGroups.Key(group.Name))));
-            if (page.Page is not { HasMore: true, NextCursor: { Length: > 0 } next } || next == cursor || groups.Count == before)
-            {
-                return groups;
-            }
-            cursor = next;
-        }
-    }
+    private async Task<IReadOnlyList<TvGroup>?> ReadGroupsAsync(Uri server, CancellationToken token) =>
+        await TvGroups.ReadAllAsync(cursor => WatchedAsync(_api.ListGroupsAsync(server, cursor, token)));
 
     private async Task<T?> QuietlyAsync<T>(Task<T?> read)
     {

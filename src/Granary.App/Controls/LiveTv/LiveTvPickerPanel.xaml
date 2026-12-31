@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
     The collections and groups to pick one from, as the web's GroupPicker.tsx: a box that narrows the list while the viewer types,
-    and under it every channel, the collections and the groups, the one in use marked.
+    and under it every channel, the collections and the groups, the one in use marked. In a dialog of the Live page, or in the
+    player's channel list (ChannelTray), then in the player's colors.
 -->
 <UserControl
     x:Class="Granary.App.Controls.LiveTv.LiveTvPickerPanel"
@@ -11,16 +12,28 @@
     xmlns:tv="using:Granary.App.Controls.LiveTv"
     xmlns:vm="using:Granary.Core.ViewModels.LiveTv"
     IsTabStop="False">
+    <UserControl.Resources>
+        <DataTemplate x:Key="PageRow" x:DataType="vm:LiveTvPickerEntry">
+            <Grid>
+                <tv:LiveTvPickerRow Entry="{x:Bind}" />
+            </Grid>
+        </DataTemplate>
+        <DataTemplate x:Key="PictureRow" x:DataType="vm:LiveTvPickerEntry">
+            <Grid>
+                <tv:LiveTvPickerRow IsOverPicture="True" Entry="{x:Bind}" />
+            </Grid>
+        </DataTemplate>
+    </UserControl.Resources>
 
     <Grid RowSpacing="8">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
+            <RowDefinition x:Name="ChoicesRow" Height="Auto" />
         </Grid.RowDefinitions>
         <Grid>
             <controls:SearchField x:Name="Box" Height="40" CornerRadius="20" Padding="38,0,14,0" controls:FieldText.IsCentered="True" FontSize="14" PlaceholderText="{x:Bind ViewModel.FindText}"
                                   AutomationProperties.Name="{x:Bind ViewModel.FindText}" TextChanged="OnTyped" PreviewKeyDown="OnBoxKeyDown" />
-            <FontIcon Glyph="&#xE721;" FontSize="14" Margin="15,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" Foreground="{StaticResource SiloMutedBrush}"
+            <FontIcon Glyph="&#xE721;" FontSize="14" Margin="15,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" Foreground="{x:Bind QuietInk}"
                       IsHitTestVisible="False" AutomationProperties.AccessibilityView="Raw" />
         </Grid>
         <ListView x:Name="Choices" Grid.Row="1" ItemsSource="{x:Bind ViewModel.Entries, Mode=OneWay}" SelectionMode="None" IsItemClickEnabled="True"
@@ -39,27 +52,8 @@
                     <Setter Property="Height" Value="44" />
                 </Style>
             </ListView.ItemContainerStyle>
-            <ListView.ItemTemplate>
-                <DataTemplate x:DataType="vm:LiveTvPickerEntry">
-                    <Grid>
-                        <TextBlock Text="{x:Bind tv:LiveTvPickerPanel.Upper(Name)}" Visibility="{x:Bind IsHeading}" FontSize="12" CharacterSpacing="25" VerticalAlignment="Bottom"
-                                   Margin="0,0,0,6" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" Foreground="{StaticResource SiloMutedBrush}" />
-                        <Grid ColumnSpacing="8" Visibility="{x:Bind IsChoice}">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="16" />
-                                <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="Auto" />
-                            </Grid.ColumnDefinitions>
-                            <FontIcon Glyph="&#xE73E;" FontSize="14" Foreground="{StaticResource SiloForegroundBrush}" Visibility="{x:Bind IsChosen}" />
-                            <TextBlock Grid.Column="1" Text="{x:Bind Name}" FontSize="14" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
-                                       FontFamily="{x:Bind tv:LiveTvPickerPanel.Font(IsChosen)}" Foreground="{StaticResource SiloForegroundBrush}" />
-                            <TextBlock Grid.Column="2" Text="{x:Bind CountText}" FontSize="12" VerticalAlignment="Center" Foreground="{StaticResource SiloMutedBrush}" />
-                        </Grid>
-                    </Grid>
-                </DataTemplate>
-            </ListView.ItemTemplate>
         </ListView>
         <TextBlock Grid.Row="1" Text="{x:Bind ViewModel.NoneText}" Visibility="{x:Bind ViewModel.HasNoMatch, Mode=OneWay}" Margin="12,68,12,0" FontSize="14"
-                   Foreground="{StaticResource SiloMutedBrush}" TextAlignment="Center" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+                   Foreground="{x:Bind QuietInk}" TextAlignment="Center" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
     </Grid>
 </UserControl>

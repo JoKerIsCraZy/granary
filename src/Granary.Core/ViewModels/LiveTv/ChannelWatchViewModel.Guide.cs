@@ -131,6 +131,7 @@ public sealed partial class ChannelWatchViewModel
         PlayerTitle = slot is null ? ChannelName : AppText.Get("web.tv.player.title", ("channel", ChannelName), ("program", Hud.Heading));
         NowPlaying = tuned is null || Channel is null ? ""
             : AppText.Get("web.tv.player.nowPlaying", ("channel", ChannelName), ("program", Hud.Heading));
+        HasChannels = _lineup is { HasChannels: true };
         CanGoUp = UpChannel is not null;
         CanGoDown = DownChannel is not null;
         var following = playing.Upcoming.Count > 0 && playing.Upcoming[0] is { Program.IsUnlisted: false } first

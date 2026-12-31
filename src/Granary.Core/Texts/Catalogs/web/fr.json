@@ -32476,6 +32476,12 @@
       "value": "end"
     }
   ],
+  "web.tv.cell.unavailable": [
+    {
+      "type": 0,
+      "value": "Aucun programme prévu"
+    }
+  ],
   "web.tv.channel.addFavorite": [
     {
       "type": 0,
@@ -32770,6 +32776,12 @@
       "value": "Tous les groupes"
     }
   ],
+  "web.tv.groups.browse": [
+    {
+      "type": 0,
+      "value": "Parcourir par groupe"
+    }
+  ],
   "web.tv.groups.empty.body": [
     {
       "type": 0,
@@ -32792,6 +32804,18 @@
     {
       "type": 0,
       "value": "Aucune chaîne ne correspond"
+    }
+  ],
+  "web.tv.groups.find": [
+    {
+      "type": 0,
+      "value": "Rechercher un groupe"
+    }
+  ],
+  "web.tv.groups.none": [
+    {
+      "type": 0,
+      "value": "Aucun groupe ne porte ce nom"
     }
   ],
   "web.tv.groups.remove": [
@@ -33614,6 +33638,24 @@
       "value": "Chaîne suivante"
     }
   ],
+  "web.tv.player.channels": [
+    {
+      "type": 0,
+      "value": "Chaînes"
+    }
+  ],
+  "web.tv.player.find.label": [
+    {
+      "type": 0,
+      "value": "Rechercher une chaîne"
+    }
+  ],
+  "web.tv.player.find.placeholder": [
+    {
+      "type": 0,
+      "value": "Numéro de chaîne ou programme"
+    }
+  ],
   "web.tv.player.goLive": [
     {
       "type": 0,
@@ -33624,6 +33666,12 @@
     {
       "type": 0,
       "value": "En direct"
+    }
+  ],
+  "web.tv.player.nextChannelsFailed": [
+    {
+      "type": 0,
+      "value": "Impossible de charger les chaînes suivantes."
     }
   ],
   "web.tv.player.nothingPlaying.between": [
@@ -33656,6 +33704,12 @@
     {
       "type": 1,
       "value": "channel"
+    }
+  ],
+  "web.tv.player.previousChannelsFailed": [
+    {
+      "type": 0,
+      "value": "Impossible de charger les chaînes précédentes."
     }
   ],
   "web.tv.player.startFailed.nextProgram": [
@@ -33920,6 +33974,12 @@
     {
       "type": 0,
       "value": "Fermer"
+    }
+  ],
+  "web.ui.loading": [
+    {
+      "type": 0,
+      "value": "Chargement…"
     }
   ],
   "web.ui.pagination.compact": [

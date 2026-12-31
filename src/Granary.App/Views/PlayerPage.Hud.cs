@@ -49,8 +49,11 @@ public sealed partial class PlayerPage
     // At the size the page has, when what plays asks for other controls.
     private void ArrangeHud() => ArrangeHud(new Size(ActualWidth, ActualHeight));
 
-    private void ArrangeHud(Size size)
+    private void ArrangeHud(Size page)
     {
+        var size = PlaceChannelList(page);
+        // The web's 16vw.
+        ChannelBar.WidestWord = page.Width * 0.16;
         TopScrim.Height = Math.Min(size.Height, Math.Max(TopScrimMin, size.Height * TopScrimShare));
         BottomScrim.Height = Math.Min(size.Height, Math.Max(BottomScrimMin, size.Height * BottomScrimShare));
         var hud = PlayerHudLayout.For(size.Width, ViewModel.IsLiveChannel);
@@ -62,6 +65,7 @@ public sealed partial class PlayerPage
             ApplyHud();
         }
         DockRow.PictureMiddle = size.Height / 2 - DockPadding(hud.IsTight).Bottom;
+        LiftSubtitles();
     }
 
     private void ApplyHud()
