@@ -274,18 +274,35 @@ public static class AdminText
         return session.ProfileName is { Length: > 0 } name ? name : session.ProfileId;
     }
 
-    /// <summary>The client: its label, else its name and version.</summary>
+    /// <summary>
+    /// The client, as the web's getSessionClientLabel: one that names itself with its version and build, else the label the
+    /// server made from its user agent.
+    /// </summary>
     public static string Client(AdminPlaybackSession session)
     {
         ArgumentNullException.ThrowIfNull(session);
-        if (session.ClientLabel?.Trim() is { Length: > 0 } label)
-        {
-            return label;
-        }
-        string name = session.ClientName?.Trim() ?? "";
-        string version = session.ClientVersion?.Trim() ?? "";
-        return name.Length > 0 && version.Length > 0 ? $"{name} {version}" : name;
+        return string.IsNullOrWhiteSpace(session.ClientName)
+            ? session.ClientLabel?.Trim() ?? ""
+            : Client(session.ClientName, session.ClientVersion, session.ClientBuild);
     }
+
+    /// <summary>A client's name with its version and build, "Silo for iOS 1.3.0 (31)" (the web's formatClientVersion).</summary>
+    public static string Client(string? name, string? version, string? build) =>
+        $"{name?.Trim()} {AppVersion(version, build)}".Trim();
+
+    /// <summary>
+    /// An app's version with its build, "1.3.0 (31)" (the web's lib/appVersion.ts): the version alone when the build says
+    /// the same or is missing, "(31)" for a build alone, and empty with neither.
+    /// </summary>
+    public static string AppVersion(string? version, string? build)
+    {
+        string v = version?.Trim() ?? "";
+        string b = build?.Trim() ?? "";
+        return b.Length == 0 || b == v ? v : v.Length > 0 ? $"{v} ({b})" : $"({b})";
+    }
+
+    /// <summary>The session's media travels over a direct connection between the device and the server.</summary>
+    public static bool IsSiloDirect(string? mediaTransport) => mediaTransport == "direct";
 
     /// <summary>The first letter of a name, for an avatar.</summary>
     public static string Initial(string name) =>

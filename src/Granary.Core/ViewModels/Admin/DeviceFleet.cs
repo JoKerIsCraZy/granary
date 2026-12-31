@@ -24,8 +24,7 @@ public sealed record RegisteredDevice(DeviceRegistration Device, int Median, Dat
     public string Owner => DeviceFleet.UserLabel(Device.Username, Device.Email, Device.UserId);
     public string Platform => DeviceFleet.Platform(Device.DevicePlatform);
     public string PlatformName => AppText.Get($"web.common.devicePlatform.kind.{Platform}");
-    public string Version => string.IsNullOrWhiteSpace(Device.ClientBuild) ? Device.ClientVersion ?? ""
-        : string.IsNullOrWhiteSpace(Device.ClientVersion) ? Device.ClientBuild : $"{Device.ClientVersion} ({Device.ClientBuild})";
+    public string Version => AdminText.AppVersion(Device.ClientVersion, Device.ClientBuild);
     public string LastUpdate => Device.LastUpdated is { } time
         ? (Now - time).TotalDays >= 30 ? DateText.MediumDate(time.LocalDateTime) : DeviceText.DeviceLastSeen(time, Now)
         : AdminText.None;

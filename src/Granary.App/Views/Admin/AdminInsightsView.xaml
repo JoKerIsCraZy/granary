@@ -75,6 +75,9 @@
                 <RadioButton x:Name="BandwidthTab" Tag="Bandwidth" GroupName="InsightsTabs" Checked="OnTabChecked"
                              Style="{StaticResource AdminLineTabStyle}"
                              Content="{x:Bind t:AppText.Get('web.admin.insights.tabs.bandwidth')}" />
+                <RadioButton x:Name="DownloadsTab" Tag="Downloads" GroupName="InsightsTabs" Checked="OnTabChecked"
+                             Style="{StaticResource AdminLineTabStyle}" Visibility="Collapsed"
+                             Content="{x:Bind t:AppText.Get('web.admin.insights.tabs.downloads')}" />
                 <RadioButton x:Name="AiTab" Tag="Ai" GroupName="InsightsTabs" Checked="OnTabChecked"
                              Style="{StaticResource AdminLineTabStyle}"
                              Content="{x:Bind t:AppText.Get('web.admin.insights.tabs.ai')}" />
@@ -156,6 +159,30 @@
                     <StackPanel x:Name="AccountsTable" />
                     <Button x:Name="More" Style="{StaticResource SiloSettingsOutlineButtonStyle}" Visibility="Collapsed" Click="OnMore"
                             HorizontalAlignment="Center" Content="{x:Bind t:AppText.Get('web.admin.insights.people.loadMore')}" />
+                </StackPanel>
+            </Border>
+            <!-- The web's DownloadsTab.tsx. The heading, the view and Load more stay as the rows change, so the focus stays with them. -->
+            <Border x:Name="DownloadsPanel" CornerRadius="20" Background="{StaticResource SiloSurfaceRaisedBrush}"
+                    Padding="24" Visibility="Collapsed">
+                <StackPanel Spacing="20">
+                    <Grid ColumnSpacing="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Spacing="2">
+                            <TextBlock Text="{x:Bind t:AppText.Get('web.admin.insights.downloads.title')}" FontFamily="{StaticResource SiloFontBold}"
+                                       FontWeight="Bold" FontSize="14" Foreground="{StaticResource SiloForegroundBrush}" TextWrapping="Wrap"
+                                       AutomationProperties.HeadingLevel="Level2" />
+                            <TextBlock Text="{x:Bind t:AppText.Get('web.admin.insights.downloads.subtitle')}" FontSize="12"
+                                       Foreground="{StaticResource SiloMutedBrush}" TextWrapping="Wrap" />
+                        </StackPanel>
+                        <controls:WrapPanel x:Name="DownloadsOptions" Grid.Column="1" VerticalAlignment="Top" />
+                    </Grid>
+                    <ContentControl x:Name="DownloadsNote" IsTabStop="False" HorizontalContentAlignment="Stretch" Visibility="Collapsed" />
+                    <StackPanel x:Name="DownloadsTable" />
+                    <Button x:Name="MoreDownloads" Style="{StaticResource SiloSettingsOutlineButtonStyle}" Visibility="Collapsed" Click="OnMore"
+                            HorizontalAlignment="Center" />
                 </StackPanel>
             </Border>
             <StackPanel x:Name="Sections" Spacing="20" />

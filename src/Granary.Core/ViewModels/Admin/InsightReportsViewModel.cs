@@ -16,6 +16,7 @@ public sealed partial class InsightReportsViewModel(ISessionManager session, Ins
     private AdminActor? _actor;
     private InsightRequest? _request;
     private int _offset;
+    private string? _downloadsCursor;
     private string? _historyCursor;
     private InsightHistoryFilter? _historyFilter;
     private string? _jobsCursor;
@@ -27,6 +28,9 @@ public sealed partial class InsightReportsViewModel(ISessionManager session, Ins
     public DateTimeOffset Today => time.GetLocalNow();
     public string Zone => CalendarText.IanaZone(time.LocalTimeZone, time.GetUtcNow()) ?? "UTC";
     public bool HasProblems { get; private set; }
+
+    /// <summary>The server records the files it sends outside a playback session: the Downloads tab shows.</summary>
+    public bool HasDownloads { get; private set; }
     public IReadOnlyList<AdminLibrary> Libraries { get; private set; } = [];
     public IReadOnlyList<AdminUser> Users { get; private set; } = [];
     public InsightReport Report { get; private set; } = InsightReport.Empty;
@@ -59,7 +63,7 @@ public sealed partial class InsightReportsViewModel(ISessionManager session, Ins
         _layoutRead++;
         Users = [];
         Libraries = [];
-        HasProblems = false;
+        HasProblems = HasDownloads = false;
     }
 
     public void ClearReport()
@@ -75,6 +79,7 @@ public sealed partial class InsightReportsViewModel(ISessionManager session, Ins
         CanContinue = false;
         Error = "";
         _offset = 0;
+        _downloadsCursor = null;
     }
 
     public async Task OptionsAsync()
@@ -85,7 +90,12 @@ public sealed partial class InsightReportsViewModel(ISessionManager session, Ins
         }
         var token = _page.Token;
         await Task.WhenAll(ReadAsync(capabilities.CapabilitiesAsync(actor, token),
-                c => HasProblems = c.Available && c.Allowed != false && c.Problems),
+                c =>
+                {
+                    bool allowed = c.Available && c.Allowed != false;
+                    HasProblems = allowed && c.Problems;
+                    HasDownloads = allowed && c.Downloads;
+                }),
             ReadAsync(admin.ListLibrariesAsync(actor, token), list => Libraries = list.Items),
             ReadAsync(users.ListAllAsync(actor, token), list => Users = list));
 
@@ -132,9 +142,13 @@ public sealed partial class InsightReportsViewModel(ISessionManager session, Ins
         try
         {
             var tab = request.Tab;
-            var query = request.Filters.Query(refresh, account: tab != InsightTab.People, utc: tab is InsightTab.Ai or InsightTab.Bandwidth);
+            // The server never caches the downloads, so their read has no refresh flag, and they belong to no library.
+            bool sent = tab == InsightTab.Downloads;
+            var query = request.Filters.Query(refresh && !sent, account: tab != InsightTab.People,
+                utc: tab is InsightTab.Ai or InsightTab.Bandwidth, library: !sent);
             var zone = request.Filters.DisplayZone(time);
             InsightPeople? people = null;
+            InsightDownloads? downloads = null;
             InsightReport next = tab switch
             {
                 InsightTab.Playback => InsightPresentation.Playback(await api.PlaybackAsync(actor, query, token), zone, request.Filters),
@@ -146,6 +160,11 @@ public sealed partial class InsightReportsViewModel(ISessionManager session, Ins
                         .Add("search", request.Search?.Trim()).Add("limit", 50).Add("offset", _offset), token), zone, request.Filters, time.GetUtcNow()),
                 InsightTab.Devices => InsightPresentation.Devices(await api.DevicesAsync(actor, query.Add("min_sessions", request.MinimumSessions), token), zone, request.Filters),
                 InsightTab.Bandwidth => InsightPresentation.Bandwidth(await api.BandwidthAsync(actor, query, token), zone),
+                InsightTab.Downloads => InsightPresentation.Downloads(downloads = await api.DownloadsAsync(actor,
+                    query.AddFlag("active", request.Downloads == InsightDownloadsView.Active)
+                        .AddFlag("at_playback_speed", request.Downloads == InsightDownloadsView.PlaybackSpeed)
+                        .Add("limit", 50).Add("cursor", _downloadsCursor), token), zone,
+                    isFiltered: request.Downloads != InsightDownloadsView.All || request.Filters.UserId is not null),
                 InsightTab.Ai => InsightPresentation.Ai(await api.AiAsync(actor, query, token)),
                 _ => InsightReport.Empty,
             };
@@ -168,6 +187,15 @@ public sealed partial class InsightReportsViewModel(ISessionManager session, Ins
                 }
                 _offset += count;
                 CanContinue = count > 0 && _offset < people.TotalAccounts;
+            }
+            if (downloads is not null)
+            {
+                if (_downloadsCursor is not null)
+                {
+                    next = next with { Sections = [next.Sections[0] with { Rows = [.. Report.Sections[0].Rows, .. next.Sections[0].Rows] }] };
+                }
+                _downloadsCursor = Next(downloads.Page, _downloadsCursor);
+                CanContinue = _downloadsCursor is not null;
             }
             Report = next;
         }

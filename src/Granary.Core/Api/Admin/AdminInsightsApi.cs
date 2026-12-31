@@ -20,7 +20,7 @@ public sealed class AdminInsightsApi(SiloHttp http)
             actor.AccountId, actor.ProfileId, AdminJsonContext.Default.AdminProblemSession, cancellationToken);
 }
 
-public sealed record AdminInsightsCapabilities(bool Available, bool Problems, bool ProblemsPage, bool? Allowed);
+public sealed record AdminInsightsCapabilities(bool Available, bool Problems, bool ProblemsPage, bool? Allowed, bool Downloads = false);
 
 /// <summary>Shared shape of the capped Problems read and the paged read. Only the latter supplies the timeline.</summary>
 public sealed record AdminProblemsReport
@@ -66,14 +66,16 @@ public sealed record AdminProblemGroup(string Key, long Sessions, long PicturedS
 public sealed record AdminProblem(string Kind, string? SessionId, string? MediaItemId, string? Title, string? SeriesTitle, int? SeasonNumber,
     int? EpisodeNumber, string? UserName, string? ProfileName, string? ClientName, string? DevicePlatform, string? DeviceModel,
     string? PlayMethod, DateTimeOffset? StartedAt, DateTimeOffset? EndedAt, long PlayedMs, long StallTotalMs,
-    string? EndReason, string? FailureClassification);
+    string? EndReason, string? FailureClassification, string? ClientVersion = null, string? ClientBuild = null);
 
 public sealed record AdminRefusal(string Kind, string? MediaItemId, string? Title, string? UserName, string? ProfileName, string? ClientName,
-    string? DevicePlatform, string? DeviceModel, string? Reason, long Count, DateTimeOffset? LastAt);
+    string? DevicePlatform, string? DeviceModel, string? Reason, long Count, DateTimeOffset? LastAt,
+    string? ClientVersion = null, string? ClientBuild = null);
 
 public sealed record AdminProblemSession(string SessionId, string? MediaTitle, string? Username, string? ProfileName,
     string? ClientName, string? ClientVersion, string? DevicePlatform, string? LibraryName, DateTimeOffset? StartedAt,
     DateTimeOffset? EndedAt, double? PlayedSeconds, double? PausedSeconds, double? EndPositionSeconds, string? EndReason,
     string? PlayMethod, string? SourceVideoCodec, string? SourceResolution, string? SourceAudioCodec, string? SourceContainer,
     string? TargetVideoCodec, string? TargetResolution, string? TargetAudioCodec, string? OutputContainer,
-    string? VideoDecision, string? AudioDecision, IReadOnlyList<string>? AdaptationReasons);
+    string? VideoDecision, string? AudioDecision, IReadOnlyList<string>? AdaptationReasons, string? ClientBuild = null,
+    string? MediaTransport = null);

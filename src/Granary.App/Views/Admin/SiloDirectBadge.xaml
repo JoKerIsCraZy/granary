@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl
+    x:Class="Granary.App.Views.Admin.SiloDirectBadge"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:t="using:Granary.Core.Texts"
+    IsTabStop="False" VerticalAlignment="Center" HorizontalAlignment="Left"
+    ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.player.routeBadge.siloDirectTitle')}">
+    <Border Padding="6,1" CornerRadius="4" BorderThickness="1" BorderBrush="{StaticResource SiloPrimaryTint20Brush}"
+            Background="{StaticResource SiloPrimaryTint10Brush}">
+        <TextBlock Text="{x:Bind t:AppText.Get('web.player.routeBadge.siloDirect')}" FontFamily="{StaticResource SiloFontSemiBold}"
+                   FontWeight="SemiBold" FontSize="10" Foreground="{StaticResource SiloPrimaryBrush}" />
+    </Border>
+</UserControl>

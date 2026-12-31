@@ -118,7 +118,8 @@ public sealed partial class AdminInsightsViewModel
         Add(row.Kind, row.Evidence);
         Add(AppText.Get("web.admin.history.detail.field.account"), entry.Username);
         Add(AppText.Get("web.admin.history.detail.field.profile"), entry.ProfileName);
-        Add(AppText.Get("web.admin.history.detail.field.client"), Join(entry.ClientName, entry.ClientVersion, entry.DevicePlatform));
+        Add(AppText.Get("web.admin.history.detail.field.client"), Join(AdminText.Client(entry.ClientName, entry.ClientVersion, entry.ClientBuild),
+            entry.DevicePlatform));
         Add(AppText.Get("web.admin.history.detail.field.library"), entry.LibraryName);
         Add(AppText.Get("web.admin.history.detail.field.started"), Timestamp(entry.StartedAt, _reportZone));
         Add(AppText.Get("web.admin.history.detail.field.ended"), Timestamp(entry.EndedAt, _reportZone));
@@ -134,7 +135,8 @@ public sealed partial class AdminInsightsViewModel
             "terminated" => AppText.Get("web.admin.history.endReason.terminated"),
             _ => entry.EndReason,
         });
-        Add(AppText.Get("web.admin.history.column.method"), row.Method);
+        Add(AppText.Get("web.admin.history.column.method"), Join(row.Method,
+            AdminText.IsSiloDirect(entry.MediaTransport) ? AppText.Get("web.player.routeBadge.siloDirect") : null));
         Add(AppText.Get("web.admin.history.detail.column.source"), Join(entry.SourceContainer, entry.SourceVideoCodec,
             entry.SourceResolution, entry.SourceAudioCodec));
         Add(AppText.Get("web.admin.history.detail.column.delivered"), Join(entry.OutputContainer, entry.TargetVideoCodec,
