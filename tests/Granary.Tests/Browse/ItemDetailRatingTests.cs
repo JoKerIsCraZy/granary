@@ -7,8 +7,8 @@ using static Granary.Tests.Browse.ItemDetailPayloads;
 namespace Granary.Tests.Browse;
 
 /// <summary>
-/// The profile's stars for a movie or series, as the web's <c>StarRating</c> sets them (docs/api-contract.md, 7.11): a
-/// star sets that rating, the current star clears it, and a refused write puts the rating back.
+/// The profile's rating of a movie or series, 1 to 10 as Silo keeps it (docs/api-contract.md, 7.11): a rating is sent, 0
+/// clears it, and a refused write puts the rating back. What a click on the stars makes of it is <c>RatingScoreTests</c>'.
 /// </summary>
 /// <remarks>A click's command ends once the title's writes are all done, so a test releases a held write before it waits.</remarks>
 public sealed class ItemDetailRatingTests
@@ -17,21 +17,24 @@ public sealed class ItemDetailRatingTests
 
     private static string Rating(string id) => "api/v2/ratings/" + id;
 
-    private static string Rated(string payload, int stars) =>
-        payload.Replace("\"user_state\":", $"\"user_rating\": {stars},\n  \"user_state\":", StringComparison.Ordinal);
+    private static string Rated(string payload, int score) =>
+        payload.Replace("\"user_state\":", $"\"user_rating\": {score},\n  \"user_state\":", StringComparison.Ordinal);
 
-    private ItemDetailFixture RatedMovie(int stars) =>
-        _fixture.Get(ItemPath(MovieId), Ok(Rated(Movie, stars))).Get(SimilarPath(MovieId), Ok(MovieSimilar));
+    private ItemDetailFixture RatedMovie(int score) =>
+        _fixture.Get(ItemPath(MovieId), Ok(Rated(Movie, score))).Get(SimilarPath(MovieId), Ok(MovieSimilar));
 
     private IReadOnlyList<SentRequest> Writes => [.. _fixture.Silo.Sent.Where(r => r.Method != HttpMethod.Get)];
 
-    [Fact]
-    public async Task TheStars_ComeWithTheTitle()
+    [Theory]
+    [InlineData(1)]
+    [InlineData(7)]
+    [InlineData(10)]
+    public async Task TheRating_ComesWithTheTitle(int score)
     {
-        var detail = await RatedMovie(4).LoadAsync(MovieId);
+        var detail = await RatedMovie(score).LoadAsync(MovieId);
 
         Assert.True(detail.CanRate);
-        Assert.Equal(4, detail.UserRating);
+        Assert.Equal(score, detail.UserRating);
         // No read of its own: the title's answer carries the rating, as the web reads it.
         Assert.DoesNotContain(_fixture.Silo.Sent, r => r.Uri.AbsolutePath.Contains("/ratings", StringComparison.Ordinal));
     }
@@ -46,19 +49,19 @@ public sealed class ItemDetailRatingTests
     }
 
     [Fact]
-    public async Task AStar_SetsTheRating()
+    public async Task ARating_IsSent()
     {
         _fixture.Movie().Silo.On(HttpMethod.Put, Rating(MovieId), ScriptedSilo.NoContent());
         var detail = await _fixture.LoadAsync(MovieId);
 
-        await detail.RateCommand.ExecuteAsync(3);
+        await detail.RateCommand.ExecuteAsync(7);
 
-        Assert.Equal(3, detail.UserRating);
+        Assert.Equal(7, detail.UserRating);
         Assert.False(detail.HasActionError);
         var sent = Assert.Single(Writes);
         Assert.Equal(HttpMethod.Put, sent.Method);
         Assert.Equal("/silo/api/v2/ratings/movie-tmdb-1001", sent.Uri.AbsolutePath);
-        Assert.Equal("""{"rating":3}""", sent.Body);
+        Assert.Equal("""{"rating":7}""", sent.Body);
         Assert.Equal(Granary.Core.Api.SiloAuth.Profile, sent.Auth);
         // Made for the profile the page shows: a click still waiting when the profile changes is never sent as the next one.
         Assert.Equal("7", sent.AsProfile);
@@ -67,7 +70,7 @@ public sealed class ItemDetailRatingTests
     }
 
     [Fact]
-    public async Task AnotherStar_ChangesTheRating()
+    public async Task AnotherRating_ReplacesIt()
     {
         RatedMovie(4).Silo.On(HttpMethod.Put, Rating(MovieId), ScriptedSilo.NoContent());
         var detail = await _fixture.LoadAsync(MovieId);
@@ -79,12 +82,23 @@ public sealed class ItemDetailRatingTests
     }
 
     [Fact]
-    public async Task TheCurrentStar_ClearsTheRating()
+    public async Task TheRatingItHasAlready_IsNotSentAgain()
+    {
+        var detail = await RatedMovie(4).LoadAsync(MovieId);
+
+        await detail.RateCommand.ExecuteAsync(4);
+
+        Assert.Equal(4, detail.UserRating);
+        Assert.Empty(Writes);
+    }
+
+    [Fact]
+    public async Task Zero_ClearsTheRating()
     {
         RatedMovie(4).Silo.On(HttpMethod.Delete, Rating(MovieId), ScriptedSilo.NoContent());
         var detail = await _fixture.LoadAsync(MovieId);
 
-        await detail.RateCommand.ExecuteAsync(4);
+        await detail.RateCommand.ExecuteAsync(0);
 
         Assert.Equal(0, detail.UserRating);
         var sent = Assert.Single(Writes);
@@ -131,7 +145,7 @@ public sealed class ItemDetailRatingTests
         RatedMovie(4).Silo.On(HttpMethod.Delete, Rating(MovieId), ScriptedSilo.NetworkError());
         var detail = await _fixture.LoadAsync(MovieId);
 
-        await detail.RateCommand.ExecuteAsync(4);
+        await detail.RateCommand.ExecuteAsync(0);
 
         Assert.Equal(4, detail.UserRating);
         Assert.Equal("Failed to update rating. Check the connection and try again.", detail.ActionError);
@@ -178,7 +192,7 @@ public sealed class ItemDetailRatingTests
         _fixture.Movie().Silo.On(HttpMethod.Put, Rating(MovieId), held).On(HttpMethod.Delete, Rating(MovieId), ScriptedSilo.NoContent());
         var detail = await _fixture.LoadAsync(MovieId);
 
-        Task[] clicks = [detail.RateCommand.ExecuteAsync(3), detail.RateCommand.ExecuteAsync(3)];
+        Task[] clicks = [detail.RateCommand.ExecuteAsync(3), detail.RateCommand.ExecuteAsync(0)];
         Assert.Equal(0, detail.UserRating);
         gate.SetResult(NoContentResponse());
         await Task.WhenAll(clicks);
@@ -194,7 +208,7 @@ public sealed class ItemDetailRatingTests
         _fixture.Movie().Silo.On(HttpMethod.Put, Rating(MovieId), held);
         var detail = await _fixture.LoadAsync(MovieId);
 
-        Task[] clicks = [detail.RateCommand.ExecuteAsync(3), detail.RateCommand.ExecuteAsync(3), detail.RateCommand.ExecuteAsync(3)];
+        Task[] clicks = [detail.RateCommand.ExecuteAsync(3), detail.RateCommand.ExecuteAsync(0), detail.RateCommand.ExecuteAsync(3)];
         gate.SetResult(NoContentResponse());
         await Task.WhenAll(clicks);
 
@@ -513,14 +527,13 @@ public sealed class ItemDetailRatingTests
     }
 
     [Theory]
-    [InlineData(0)]
-    [InlineData(6)]
+    [InlineData(11)]
     [InlineData(-1)]
-    public async Task StarsOutsideOneToFive_AreIgnored(int stars)
+    public async Task ARatingOffTheScale_IsIgnored(int score)
     {
         var detail = await RatedMovie(4).LoadAsync(MovieId);
 
-        await detail.RateCommand.ExecuteAsync(stars);
+        await detail.RateCommand.ExecuteAsync(score);
 
         Assert.Equal(4, detail.UserRating);
         Assert.Empty(Writes);

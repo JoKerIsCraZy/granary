@@ -121,6 +121,15 @@ classes in `tests/Granary.Tests/Fakes`.
   `Visibility` generates broken code (`Controls/AddSubtitlesPanel.xaml.cs`). Do not put an `x:Bind` function inside
   a `Run` (use separate `TextBlock`s), and do not pass an indexer into a function (`Fn(List[0].X)`): both break the
   XAML compiler.
+- **x:Bind and shared objects:** `x:Bind` calls a static function once for all places on a page that pass the same constants and
+  gives them the one result. An icon's `Geometry` cannot belong to two elements, so the page throws as it opens: let a small
+  control draw its own.
+- **Attached properties in XAML** need a `public` class. One of an `internal` class compiles, then the page throws "Failed to
+  assign to property".
+- **`Application.Current.Resources["Name"]`** finds what `App.xaml` merges, not what a page merges for itself, such as
+  `Themes/SiloSettings.xaml`. Before removing or renaming a style, search the whole app for it (`ResourceNameTests`).
+- **WebView2 events:** the `sender` is a new wrapper each time and never equal to the `CoreWebView2` kept from
+  `EnsureCoreWebView2Async`. Compare the kept object with itself, not with the sender.
 - **UserControls made in code** do not get the page's merged dictionaries. Merge `Themes/SiloSettings.xaml`
   into their resources, as `Views/Admin/AdminDashboardView.xaml` does, or their `StaticResource` lookups fail
   at runtime.

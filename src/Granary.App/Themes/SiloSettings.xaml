@@ -9,8 +9,6 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:controls="using:Granary.App.Controls">
 
-    <SolidColorBrush x:Key="SiloSettingsHairlineBrush" Color="#14FFFFFF" />
-
     <!-- Selects: the web's 36 px trigger on the page, a faint outline that brightens under the pointer. -->
     <SolidColorBrush x:Key="ComboBoxBackground" Color="#FF0E0E10" />
     <SolidColorBrush x:Key="ComboBoxBackgroundPointerOver" Color="#FF141417" />

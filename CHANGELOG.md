@@ -8,16 +8,23 @@ release's section is what its update says it changes (docs/release.md).
 
 ### Added
 
+- **Admin → Scheduled Tasks** shows the next run, progress and history of each task. Start or stop a run, inspect
+  the metadata refresh queue and edit a schedule without overwriting another administrator's changes.
 - **Admin → Insights** opens with live streams and subtitle jobs. Explore playback, problems, titles, libraries,
   viewers, devices, bandwidth and AI usage by time range, with details for individual viewers, titles and problem sessions.
   Switch between stream cards and a sortable table, inspect a chart, follow a title back to its viewers or pin
   a report to the dashboard. Library coverage uses a 0–100% scale. Problem reports follow the selected time zone.
 - **Auto read-ahead** in Settings → Playback → This PC sizes the buffer for the stream and your connection.
   The default is still 384 MB. Your mpv.conf takes precedence.
+- **Admin → Devices** groups the server’s devices by user, platform or last update. Inspect connection limits
+  and overrides, compare settings with profile defaults and change or reset them for one device.
 - **Playback Info** explains why your server is transcoding when the plan gives a clear reason. Choose Copy to preview
   a technical summary without titles, addresses, file paths or personal identifiers, then Copy to put it on the clipboard.
+- **Admin → Diagnostics** lists client reports, including reports retained while uploads are disabled. Filter the
+  list, inspect a manifest, follow a playback session, save a bundle or confirm deletion.
 - **Report an issue** from the player's settings while streaming a movie or episode. The report includes the version
   playing and the time you opened the form, so the admins can find the problem.
+- **Admin → Downloads** shows prepared storage across the server and its nodes, the preparation queue, cached files, device copies and clean-up history. You can edit node storage, manage jobs, release disk space or revoke downloads for a specific device and profile.
 - **Shuffle** plays movies and episodes from a library, series, season or collection. Pick Another changes what
   plays next. Stop shuffling takes you back to the page you started from.
 - **AI subtitles** in the player's subtitle menu, where your Silo server offers them. Translate a subtitle or generate
@@ -27,11 +34,20 @@ release's section is what its update says it changes (docs/release.md).
   and follow the work. Catalog Health helps you correct unmatched titles, ambiguous folders and stale provider IDs.
 - **Admin → Requests** lets you review requests for films and series, approve them, decline with a reason,
   or retry a failed delivery. Open a request to see its history and delivery targets.
+- **Settings → Home Screen** lets each profile choose the rows on Home and its library pages. Add rows,
+  reorder or hide them, change the hero and choose how Next Up works. Export a layout or preview one before importing it.
 - **Issues** lets you follow problems you reported, reply to an administrator, mark a fix or reopen a report.
   Administrators can search the queue, reply to one reporter or everyone and resolve or dismiss an issue.
 
 ### Changed
 
+- **Half stars:** drag sideways across a title's stars to rate in half stars, as on Silo's web app. With a keyboard or a
+  remote, press OK on a star again for its half and once more to remove the rating.
+- **A–Z bar:** the letters beside a library stand straight on the page, without a panel behind them, as on Silo's web app.
+- **Watched check on cards:** its size follows the picture, as on Silo's web app, so it no longer covers a small poster or
+  gets lost on a large one, and so does the number of episodes left. A watched title in Continue Watching shows the check too.
+- **Settings → Language & Subtitles** names the spoken language you have not chosen "Original language", as Silo does now:
+  a title plays in the language it was made in. An older server plays the file's default track instead.
 - The player asks for settings, title details and playback capabilities in parallel when starting a stream.
 - Rapid arrow presses and repeated gamepad bumper jumps without chapters preview the destination and seek once.
 - Posters and backdrops show as soon as they are downloaded, before they are saved for the next start. A slow or busy
@@ -46,6 +62,11 @@ release's section is what its update says it changes (docs/release.md).
 
 ### Fixed
 
+- **Star ratings** are right again on a Silo server since mid-November 2026, whose ratings go from 1 to 10. Five stars
+  were saved as two and a half, and a rating of three stars or more showed as none. If you rated titles in Granary
+  since your server's update, check them: they were saved at half their stars.
+- **Card badges:** changing a badge in Granary no longer removes what you set for badges in Silo's web app and Granary
+  does not have yet: places at the side edges, the Plate and Band styles, your own look, uploaded images and newer badges.
 - **Search and other text fields:** the text stands in the middle of its box, no longer too high.
 - **Next title:** a title no longer stays unopened when the one before ends or fails at the very moment it starts.
 - Closing a download after a read error in the credits keeps your place and no longer marks the title watched.
