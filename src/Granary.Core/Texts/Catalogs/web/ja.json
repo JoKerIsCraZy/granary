@@ -944,7 +944,7 @@
   "settingsManifest.catalog.hide_unwatched_episode_images.description": [
     {
       "type": 0,
-      "value": "エピソードのサムネイルを視聴を始めるまでぼかし、画像からストーリーがわからないようにします。"
+      "value": "エピソードのサムネイルを視聴を始めるまでぼかします。"
     }
   ],
   "settingsManifest.catalog.hide_unwatched_episode_images.label": [
@@ -998,7 +998,7 @@
   "settingsManifest.playback.audio_language.unsetLabel": [
     {
       "type": 0,
-      "value": "指定なし"
+      "value": "元の言語"
     }
   ],
   "settingsManifest.playback.auto_play_next.label": [
@@ -1308,7 +1308,7 @@
   "upNext.playNow": [
     {
       "type": 0,
-      "value": "次のエピソードを再生"
+      "value": "次を再生"
     }
   ],
   "upNext.shuffleContinueFailed": [
@@ -12044,7 +12044,7 @@
   "web.admin.tasks.task.database_maintenance.description": [
     {
       "type": 0,
-      "value": "期限切れのアクティビティログとポリシーログ、タスク履歴、Autoscanイベント、ログインセッション、デバイスのサインインリクエスト、OAuthサインインフロー、検索インデックスイベント、通知を削除し、今後のログパーティションを準備します"
+      "value": "期限切れのアクティビティログとポリシーログ、タスク履歴、Autoscanイベント、スキャン実行、ログインセッション、デバイスのサインインリクエスト、OAuthサインインフロー、検索インデックスイベント、通知を削除し、今後のログパーティションを準備します"
     }
   ],
   "web.admin.tasks.task.database_maintenance.name": [
@@ -12188,7 +12188,7 @@
   "web.admin.tasks.task.reconcile_requests.description": [
     {
       "type": 0,
-      "value": "承認済みおよび処理中のメディアリクエストをRadarr、Sonarr、Siloのカタログと照合します"
+      "value": "承認済みおよび処理中のメディアリクエストを、リクエストプラグインとSiloのカタログと照合します"
     }
   ],
   "web.admin.tasks.task.reconcile_requests.name": [
@@ -12260,7 +12260,7 @@
   "web.admin.tasks.task.refresh_request_downloads.description": [
     {
       "type": 0,
-      "value": "Radarr、Sonarr、またはほかのリクエストプラグインがダウンロード中のメディアリクエストについて、ダウンロードの進捗を更新します"
+      "value": "リクエストプラグインがダウンロード中のメディアリクエストについて、ダウンロードの進捗を更新します"
     }
   ],
   "web.admin.tasks.task.refresh_request_downloads.name": [
@@ -21247,6 +21247,12 @@
     {
       "type": 0,
       "value": "評価"
+    }
+  ],
+  "web.item.rating.remove": [
+    {
+      "type": 0,
+      "value": "評価を削除"
     }
   ],
   "web.item.rating.stars": [

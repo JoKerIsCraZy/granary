@@ -944,7 +944,7 @@
   "settingsManifest.catalog.hide_unwatched_episode_images.description": [
     {
       "type": 0,
-      "value": "تمويه الصورة المصغّرة للحلقة حتى تبدأ مشاهدتها، كي لا تكشف الصورة أحداث القصة."
+      "value": "تمويه الصورة المصغّرة للحلقة حتى تبدأ مشاهدتها."
     }
   ],
   "settingsManifest.catalog.hide_unwatched_episode_images.label": [
@@ -998,7 +998,7 @@
   "settingsManifest.playback.audio_language.unsetLabel": [
     {
       "type": 0,
-      "value": "بلا تفضيل"
+      "value": "اللغة الأصلية"
     }
   ],
   "settingsManifest.playback.auto_play_next.label": [
@@ -1308,7 +1308,7 @@
   "upNext.playNow": [
     {
       "type": 0,
-      "value": "تشغيل الحلقة التالية"
+      "value": "تشغيل التالي"
     }
   ],
   "upNext.shuffleContinueFailed": [
@@ -15549,7 +15549,7 @@
   "web.admin.tasks.task.database_maintenance.description": [
     {
       "type": 0,
-      "value": "يحذف سجلات النشاط والسياسات المنتهية الصلاحية، وسجل المهام، وأحداث Autoscan، وجلسات تسجيل الدخول، وطلبات تسجيل الدخول من الأجهزة، وتدفقات تسجيل الدخول عبر OAuth، وأحداث فهرس البحث، والإشعارات، ويجهّز تقسيمات السجل القادمة"
+      "value": "يحذف سجلات النشاط والسياسات المنتهية الصلاحية، وسجل المهام، وأحداث Autoscan، وعمليات الفحص، وجلسات تسجيل الدخول، وطلبات تسجيل الدخول من الأجهزة، وتدفقات تسجيل الدخول عبر OAuth، وأحداث فهرس البحث، والإشعارات، ويجهّز تقسيمات السجل القادمة"
     }
   ],
   "web.admin.tasks.task.database_maintenance.name": [
@@ -15693,7 +15693,7 @@
   "web.admin.tasks.task.reconcile_requests.description": [
     {
       "type": 0,
-      "value": "يطابق طلبات الوسائط المعتمدة والنشطة مع Radarr وSonarr وكتالوج Silo"
+      "value": "يطابق طلبات الوسائط المعتمدة والنشطة مع المكونات الإضافية للطلبات وكتالوج Silo"
     }
   ],
   "web.admin.tasks.task.reconcile_requests.name": [
@@ -15765,7 +15765,7 @@
   "web.admin.tasks.task.refresh_request_downloads.description": [
     {
       "type": 0,
-      "value": "يحدّث تقدم تنزيل طلبات الوسائط التي ينزّلها Radarr أو Sonarr أو مكون إضافي آخر للطلبات"
+      "value": "يحدّث تقدم التنزيل لطلبات الوسائط التي ينزّلها مكون إضافي للطلبات"
     }
   ],
   "web.admin.tasks.task.refresh_request_downloads.name": [
@@ -27393,6 +27393,12 @@
     {
       "type": 0,
       "value": "التقييم"
+    }
+  ],
+  "web.item.rating.remove": [
+    {
+      "type": 0,
+      "value": "إزالة التقييم"
     }
   ],
   "web.item.rating.stars": [

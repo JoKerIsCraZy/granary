@@ -944,7 +944,7 @@
   "settingsManifest.catalog.hide_unwatched_episode_images.description": [
     {
       "type": 0,
-      "value": "Blur an episode's thumbnail until you start watching it, so the image does not give away the story."
+      "value": "Blur an episode's thumbnail until you start watching it."
     }
   ],
   "settingsManifest.catalog.hide_unwatched_episode_images.label": [
@@ -998,7 +998,7 @@
   "settingsManifest.playback.audio_language.unsetLabel": [
     {
       "type": 0,
-      "value": "No preference"
+      "value": "Original language"
     }
   ],
   "settingsManifest.playback.auto_play_next.label": [
@@ -5434,25 +5434,25 @@
   "web.admin.insights.ai.feature.embeddings": [
     {
       "type": 0,
-      "value": "Recommendations & search"
+      "value": "Recommendations & Search"
     }
   ],
   "web.admin.insights.ai.feature.metadataTranslation": [
     {
       "type": 0,
-      "value": "Metadata translation"
+      "value": "Metadata Translation"
     }
   ],
   "web.admin.insights.ai.feature.subtitleTranslation": [
     {
       "type": 0,
-      "value": "Subtitle translation"
+      "value": "Subtitle Translation"
     }
   ],
   "web.admin.insights.ai.feature.transcription": [
     {
       "type": 0,
-      "value": "Subtitle transcription"
+      "value": "Subtitle Transcription"
     }
   ],
   "web.admin.insights.ai.feature.unattributed": [
@@ -12788,7 +12788,7 @@
   "web.admin.tasks.task.database_maintenance.description": [
     {
       "type": 0,
-      "value": "Prunes expired activity and policy logs, task history, autoscan events, login sessions, device sign-in requests, OAuth sign-in flows, search index events, and notifications, and prepares upcoming log partitions"
+      "value": "Prunes expired activity and policy logs, task history, autoscan events, scan runs, login sessions, device sign-in requests, OAuth sign-in flows, search index events, and notifications, and prepares upcoming log partitions"
     }
   ],
   "web.admin.tasks.task.database_maintenance.name": [
@@ -12932,7 +12932,7 @@
   "web.admin.tasks.task.reconcile_requests.description": [
     {
       "type": 0,
-      "value": "Checks approved and active media requests against Radarr, Sonarr, and the Silo catalog"
+      "value": "Checks approved and active media requests against request plugins and the Silo catalog"
     }
   ],
   "web.admin.tasks.task.reconcile_requests.name": [
@@ -13004,7 +13004,7 @@
   "web.admin.tasks.task.refresh_request_downloads.description": [
     {
       "type": 0,
-      "value": "Refreshes the download progress of media requests that Radarr, Sonarr, or another request plugin is downloading"
+      "value": "Refreshes download progress for media requests that a request plugin is downloading"
     }
   ],
   "web.admin.tasks.task.refresh_request_downloads.name": [
@@ -22705,6 +22705,12 @@
     {
       "type": 0,
       "value": "Rating"
+    }
+  ],
+  "web.item.rating.remove": [
+    {
+      "type": 0,
+      "value": "Remove rating"
     }
   ],
   "web.item.rating.stars": [

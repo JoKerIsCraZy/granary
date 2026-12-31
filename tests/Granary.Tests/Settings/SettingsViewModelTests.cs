@@ -756,7 +756,23 @@ public sealed class SettingsViewModelTests : IDisposable
         await page.LoadAsync(TestContext.Current.CancellationToken);
 
         Assert.Same(page.SelectedSpokenLanguage, page.SpokenLanguageChoices.Single(c => c.Value == "pt-AO"));
-        Assert.Equal("No preference", page.SpokenLanguageChoices[0].Label);
+        Assert.Equal("Original language", page.SpokenLanguageChoices[0].Label);
+        Assert.Empty(_settings.Writes);
+    }
+
+    [Theory]
+    [InlineData("x-silo-original")]
+    [InlineData("original")]
+    public async Task AStoredOriginalLanguage_IsTheRowOfThatName(string stored)
+    {
+        _settings.Set(SettingKeys.AudioLanguage, $"\"{stored}\"");
+        var page = Language();
+        int languages = page.SpokenLanguageChoices.Count;
+
+        await page.LoadAsync(TestContext.Current.CancellationToken);
+
+        Assert.Same(page.SpokenLanguageChoices[0], page.SelectedSpokenLanguage);
+        Assert.Equal(languages, page.SpokenLanguageChoices.Count);
         Assert.Empty(_settings.Writes);
     }
 

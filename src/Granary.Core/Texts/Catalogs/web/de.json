@@ -952,7 +952,7 @@
   "settingsManifest.catalog.hide_unwatched_episode_images.description": [
     {
       "type": 0,
-      "value": "Zeichnet das Vorschaubild einer Folge weich, bis du sie zu schauen beginnst, damit das Bild nichts von der Handlung verrät."
+      "value": "Zeichnet das Vorschaubild einer Folge weich, bis du sie zu schauen beginnst."
     }
   ],
   "settingsManifest.catalog.hide_unwatched_episode_images.label": [
@@ -1006,7 +1006,7 @@
   "settingsManifest.playback.audio_language.unsetLabel": [
     {
       "type": 0,
-      "value": "Keine Vorgabe"
+      "value": "Originalsprache"
     }
   ],
   "settingsManifest.playback.auto_play_next.label": [
@@ -1320,7 +1320,7 @@
   "upNext.playNow": [
     {
       "type": 0,
-      "value": "Nächste Folge abspielen"
+      "value": "Nächstes abspielen"
     }
   ],
   "upNext.shuffleContinueFailed": [
@@ -12824,7 +12824,7 @@
   "web.admin.tasks.task.database_maintenance.description": [
     {
       "type": 0,
-      "value": "Entfernt abgelaufene Aktivitäts- und Richtlinienprotokolle, Aufgabenverlauf, Autoscan-Ereignisse, Anmeldesitzungen, Geräte-Anmeldeanfragen, OAuth-Anmeldevorgänge, Suchindex-Ereignisse und Benachrichtigungen und bereitet anstehende Protokollpartitionen vor"
+      "value": "Entfernt abgelaufene Aktivitäts- und Richtlinienprotokolle, Aufgabenverlauf, Autoscan-Ereignisse, Scan-Durchläufe, Anmeldesitzungen, Geräte-Anmeldeanfragen, OAuth-Anmeldevorgänge, Suchindex-Ereignisse und Benachrichtigungen und bereitet anstehende Protokollpartitionen vor"
     }
   ],
   "web.admin.tasks.task.database_maintenance.name": [
@@ -12968,7 +12968,7 @@
   "web.admin.tasks.task.reconcile_requests.description": [
     {
       "type": 0,
-      "value": "Gleicht genehmigte und aktive Medienanfragen mit Radarr, Sonarr und dem Silo-Katalog ab"
+      "value": "Gleicht genehmigte und aktive Medienanfragen mit Anfrage-Plugins und dem Silo-Katalog ab"
     }
   ],
   "web.admin.tasks.task.reconcile_requests.name": [
@@ -13040,7 +13040,7 @@
   "web.admin.tasks.task.refresh_request_downloads.description": [
     {
       "type": 0,
-      "value": "Aktualisiert den Download-Fortschritt von Medienanfragen, die Radarr, Sonarr oder ein anderes Anfrage-Plugin herunterlädt"
+      "value": "Aktualisiert den Download-Fortschritt von Medienanfragen, die ein Anfrage-Plugin herunterlädt"
     }
   ],
   "web.admin.tasks.task.refresh_request_downloads.name": [
@@ -22709,6 +22709,12 @@
     {
       "type": 0,
       "value": "Bewertung"
+    }
+  ],
+  "web.item.rating.remove": [
+    {
+      "type": 0,
+      "value": "Bewertung entfernen"
     }
   ],
   "web.item.rating.stars": [

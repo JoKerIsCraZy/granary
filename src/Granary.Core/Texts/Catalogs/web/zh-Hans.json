@@ -944,7 +944,7 @@
   "settingsManifest.catalog.hide_unwatched_episode_images.description": [
     {
       "type": 0,
-      "value": "在你开始观看前模糊显示该集的缩略图，以免图片剧透。"
+      "value": "在你开始观看前模糊该集的缩略图。"
     }
   ],
   "settingsManifest.catalog.hide_unwatched_episode_images.label": [
@@ -998,7 +998,7 @@
   "settingsManifest.playback.audio_language.unsetLabel": [
     {
       "type": 0,
-      "value": "无偏好"
+      "value": "原始语言"
     }
   ],
   "settingsManifest.playback.auto_play_next.label": [
@@ -12036,7 +12036,7 @@
   "web.admin.tasks.task.database_maintenance.description": [
     {
       "type": 0,
-      "value": "清理已过期的活动和策略日志、任务历史、Autoscan事件、登录会话、设备登录请求、OAuth登录流程、搜索索引事件和通知，并准备即将使用的日志分区"
+      "value": "清理已过期的活动和策略日志、任务历史、Autoscan事件、扫描运行记录、登录会话、设备登录请求、OAuth登录流程、搜索索引事件和通知，并准备即将使用的日志分区"
     }
   ],
   "web.admin.tasks.task.database_maintenance.name": [
@@ -12180,7 +12180,7 @@
   "web.admin.tasks.task.reconcile_requests.description": [
     {
       "type": 0,
-      "value": "对照Radarr、Sonarr和Silo目录检查已批准和进行中的媒体请求"
+      "value": "对照请求插件和Silo目录检查已批准和进行中的媒体请求"
     }
   ],
   "web.admin.tasks.task.reconcile_requests.name": [
@@ -12252,7 +12252,7 @@
   "web.admin.tasks.task.refresh_request_downloads.description": [
     {
       "type": 0,
-      "value": "刷新Radarr、Sonarr或其他请求插件正在下载的媒体请求的下载进度"
+      "value": "刷新请求插件正在下载的媒体请求的下载进度"
     }
   ],
   "web.admin.tasks.task.refresh_request_downloads.name": [
@@ -21379,6 +21379,12 @@
     {
       "type": 0,
       "value": "评分"
+    }
+  ],
+  "web.item.rating.remove": [
+    {
+      "type": 0,
+      "value": "移除评分"
     }
   ],
   "web.item.rating.stars": [

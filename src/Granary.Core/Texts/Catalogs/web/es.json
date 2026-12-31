@@ -944,7 +944,7 @@
   "settingsManifest.catalog.hide_unwatched_episode_images.description": [
     {
       "type": 0,
-      "value": "Difumina la miniatura de un episodio hasta que empieces a verlo, para que la imagen no revele la historia."
+      "value": "Difumina la miniatura de un episodio hasta que empieces a verlo."
     }
   ],
   "settingsManifest.catalog.hide_unwatched_episode_images.label": [
@@ -998,7 +998,7 @@
   "settingsManifest.playback.audio_language.unsetLabel": [
     {
       "type": 0,
-      "value": "Sin preferencia"
+      "value": "Idioma original"
     }
   ],
   "settingsManifest.playback.auto_play_next.label": [
@@ -13588,7 +13588,7 @@
   "web.admin.tasks.task.database_maintenance.description": [
     {
       "type": 0,
-      "value": "Elimina registros de actividad y de políticas caducados, historial de tareas, eventos de Autoscan, sesiones de inicio de sesión, solicitudes de inicio de sesión de dispositivos, flujos de inicio de sesión OAuth, eventos del índice de búsqueda y notificaciones, y prepara las próximas particiones de registro"
+      "value": "Elimina registros de actividad y de políticas caducados, historial de tareas, eventos de Autoscan, ejecuciones de análisis, sesiones de inicio de sesión, solicitudes de inicio de sesión de dispositivos, flujos de inicio de sesión OAuth, eventos del índice de búsqueda y notificaciones, y prepara las próximas particiones de registro"
     }
   ],
   "web.admin.tasks.task.database_maintenance.name": [
@@ -13732,7 +13732,7 @@
   "web.admin.tasks.task.reconcile_requests.description": [
     {
       "type": 0,
-      "value": "Comprueba las solicitudes de contenido aprobadas y activas con Radarr, Sonarr y el catálogo de Silo"
+      "value": "Comprueba las solicitudes de contenido aprobadas y activas con los complementos de solicitudes y el catálogo de Silo"
     }
   ],
   "web.admin.tasks.task.reconcile_requests.name": [
@@ -13804,7 +13804,7 @@
   "web.admin.tasks.task.refresh_request_downloads.description": [
     {
       "type": 0,
-      "value": "Actualiza el progreso de descarga de las solicitudes de contenido que Radarr, Sonarr u otro complemento de solicitudes está descargando"
+      "value": "Actualiza el progreso de descarga de las solicitudes de contenido que está descargando un complemento de solicitudes"
     }
   ],
   "web.admin.tasks.task.refresh_request_downloads.name": [
@@ -23990,6 +23990,12 @@
     {
       "type": 0,
       "value": "Calificación"
+    }
+  ],
+  "web.item.rating.remove": [
+    {
+      "type": 0,
+      "value": "Quitar calificación"
     }
   ],
   "web.item.rating.stars": [

@@ -944,7 +944,7 @@
   "settingsManifest.catalog.hide_unwatched_episode_images.description": [
     {
       "type": 0,
-      "value": "Desfoca a miniatura de um episódio até você começar a assistir, para que a imagem não revele a história."
+      "value": "Desfoca a miniatura de um episódio até você começar a assistir."
     }
   ],
   "settingsManifest.catalog.hide_unwatched_episode_images.label": [
@@ -998,7 +998,7 @@
   "settingsManifest.playback.audio_language.unsetLabel": [
     {
       "type": 0,
-      "value": "Sem preferência"
+      "value": "Idioma original"
     }
   ],
   "settingsManifest.playback.auto_play_next.label": [
@@ -1308,7 +1308,7 @@
   "upNext.playNow": [
     {
       "type": 0,
-      "value": "Ver próximo episódio"
+      "value": "Reproduzir o próximo"
     }
   ],
   "upNext.shuffleContinueFailed": [
@@ -13608,7 +13608,7 @@
   "web.admin.tasks.task.database_maintenance.description": [
     {
       "type": 0,
-      "value": "Remove logs de atividades e de políticas expirados, histórico de tarefas, eventos do Autoscan, sessões de login, solicitações de login de dispositivos, fluxos de login OAuth, eventos do índice de pesquisa e notificações, e prepara as próximas partições de log"
+      "value": "Remove logs de atividades e de políticas expirados, histórico de tarefas, eventos do Autoscan, execuções de verificação, sessões de login, solicitações de login de dispositivos, fluxos de login OAuth, eventos do índice de pesquisa e notificações, e prepara as próximas partições de log"
     }
   ],
   "web.admin.tasks.task.database_maintenance.name": [
@@ -13752,7 +13752,7 @@
   "web.admin.tasks.task.reconcile_requests.description": [
     {
       "type": 0,
-      "value": "Verifica as solicitações de mídia aprovadas e ativas em relação ao Radarr, ao Sonarr e ao catálogo do Silo"
+      "value": "Verifica as solicitações de mídia aprovadas e ativas em relação aos plugins de solicitações e ao catálogo do Silo"
     }
   ],
   "web.admin.tasks.task.reconcile_requests.name": [
@@ -13824,7 +13824,7 @@
   "web.admin.tasks.task.refresh_request_downloads.description": [
     {
       "type": 0,
-      "value": "Atualiza o progresso de download das solicitações de mídia que o Radarr, o Sonarr ou outro plugin de solicitações está baixando"
+      "value": "Atualiza o progresso de download das solicitações de mídia que um plugin de solicitações está baixando"
     }
   ],
   "web.admin.tasks.task.refresh_request_downloads.name": [
@@ -23990,6 +23990,12 @@
     {
       "type": 0,
       "value": "Avaliação"
+    }
+  ],
+  "web.item.rating.remove": [
+    {
+      "type": 0,
+      "value": "Remover avaliação"
     }
   ],
   "web.item.rating.stars": [

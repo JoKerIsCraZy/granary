@@ -944,7 +944,7 @@
   "settingsManifest.catalog.hide_unwatched_episode_images.description": [
     {
       "type": 0,
-      "value": "Floute la miniature d’un épisode jusqu’à ce que vous commenciez à le regarder, pour que l’image ne dévoile pas l’intrigue."
+      "value": "Floute la miniature d’un épisode jusqu’à ce que vous commenciez à le regarder."
     }
   ],
   "settingsManifest.catalog.hide_unwatched_episode_images.label": [
@@ -998,7 +998,7 @@
   "settingsManifest.playback.audio_language.unsetLabel": [
     {
       "type": 0,
-      "value": "Aucune préférence"
+      "value": "Langue originale"
     }
   ],
   "settingsManifest.playback.auto_play_next.label": [
@@ -1308,7 +1308,7 @@
   "upNext.playNow": [
     {
       "type": 0,
-      "value": "Lire l’épisode suivant"
+      "value": "Lire la suite"
     }
   ],
   "upNext.shuffleContinueFailed": [
@@ -13592,7 +13592,7 @@
   "web.admin.tasks.task.database_maintenance.description": [
     {
       "type": 0,
-      "value": "Supprime les journaux d’activité et de stratégie expirés, l’historique des tâches, les événements Autoscan, les sessions de connexion, les demandes de connexion d’appareil, les flux de connexion OAuth, les événements de l’index de recherche et les notifications, et prépare les prochaines partitions de journal"
+      "value": "Supprime les journaux d’activité et de stratégie expirés, l’historique des tâches, les événements Autoscan, les exécutions d’analyse, les sessions de connexion, les demandes de connexion d’appareil, les flux de connexion OAuth, les événements de l’index de recherche et les notifications, et prépare les prochaines partitions de journal"
     }
   ],
   "web.admin.tasks.task.database_maintenance.name": [
@@ -13736,7 +13736,7 @@
   "web.admin.tasks.task.reconcile_requests.description": [
     {
       "type": 0,
-      "value": "Vérifie les demandes de contenu approuvées et actives auprès de Radarr, de Sonarr et du catalogue Silo"
+      "value": "Vérifie les demandes de contenu approuvées et actives auprès des extensions de demandes et du catalogue Silo"
     }
   ],
   "web.admin.tasks.task.reconcile_requests.name": [
@@ -13808,7 +13808,7 @@
   "web.admin.tasks.task.refresh_request_downloads.description": [
     {
       "type": 0,
-      "value": "Actualise la progression du téléchargement des demandes de contenu que Radarr, Sonarr ou une autre extension de demandes télécharge"
+      "value": "Actualise la progression du téléchargement des demandes de contenu qu’une extension de demandes est en train de télécharger"
     }
   ],
   "web.admin.tasks.task.refresh_request_downloads.name": [
@@ -24052,6 +24052,12 @@
     {
       "type": 0,
       "value": "Note"
+    }
+  ],
+  "web.item.rating.remove": [
+    {
+      "type": 0,
+      "value": "Retirer la note"
     }
   ],
   "web.item.rating.stars": [
