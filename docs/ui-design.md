@@ -3068,6 +3068,15 @@ so text in Plus Jakarta Sans sat too high, most of all in a field stretched to t
 password, search and number boxes; a field style with a key takes their place and sets it itself. Paddings are the same above
 and below. Fields of several lines start at the top (`FieldTextTests`).
 
+### Scroll bars in the sidebars
+
+The web's sidebars show their scroll bar only under the mouse (`.sidebar-scroll` in `app.css`). WinUI's bars go by time: one
+stays for seconds after the mouse has left, and goes under a mouse that rests. `controls:HoverScrollBar.IsEnabled` ties the
+bar of the app's sidebar, Settings' and Admin's to the mouse: it shows while the mouse is over the sidebar, fades out in the
+web's 200 ms as it leaves, and stays while it is dragged (`HoverScrollBarTests`). It has WinUI's look, and it always shows with
+Windows' "Always show scrollbars" on, which it follows as it changes. Pages keep Windows' bars, as the web's pages keep the
+browser's.
+
 ## Accounts and permissions
 
 The web client was inspected with an admin account, which shows more (file paths under "Media
