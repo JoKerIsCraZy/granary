@@ -40,11 +40,11 @@
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
-                        <PathIcon Width="14" Height="14" Margin="0,0,6,0" Data="{x:Bind controls:HudIcons.Draw('AudioLines', 14)}"
+                        <controls:HudIcon Shape="AudioLines" Size="14" Margin="0,0,6,0"
                                   Foreground="{StaticResource SiloHudLampBrush}" Visibility="{x:Bind Row.IsCurrent, Mode=OneWay}" />
                         <TextBlock Grid.Column="1" Text="{x:Bind Row.Channel.Name, Mode=OneWay}" FontSize="12" LineHeight="16" TextTrimming="CharacterEllipsis"
                                    FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" Foreground="{StaticResource SiloHudAshBrush}" />
-                        <PathIcon Grid.Column="2" Width="14" Height="14" Margin="6,0,0,0" Data="{x:Bind controls:HudIcons.Draw('StarFilled', 14)}"
+                        <controls:HudIcon Shape="StarFilled" Size="14" Grid.Column="2" Margin="6,0,0,0"
                                   Foreground="{StaticResource SiloWarningBrush}" Visibility="{x:Bind Row.IsFavorite, Mode=OneWay}" />
                     </Grid>
                     <TextBlock Grid.Column="1" Text="{x:Bind Row.Text.TimeLeft, Mode=OneWay}" FontSize="12" LineHeight="16" Typography.NumeralAlignment="Tabular"
@@ -76,7 +76,7 @@
                         <ColumnDefinition Width="*" />
                         <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
-                    <PathIcon Width="16" Height="16" Data="{x:Bind controls:HudIcons.Draw('CalendarClock', 16)}" Foreground="{StaticResource SiloHudPaperBrush}" />
+                    <controls:HudIcon Shape="CalendarClock" Size="16" Foreground="{StaticResource SiloHudPaperBrush}" />
                     <TextBlock Grid.Column="1" Text="{x:Bind Row.Text.LaterTitle, Mode=OneWay}" FontSize="14" LineHeight="20" TextTrimming="CharacterEllipsis"
                                FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" Foreground="{StaticResource SiloHudPaperBrush}" />
                     <TextBlock Grid.Column="2" Text="{x:Bind Row.Text.LaterTime, Mode=OneWay}" FontSize="14" LineHeight="20" Typography.NumeralAlignment="Tabular"
