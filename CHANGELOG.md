@@ -68,9 +68,10 @@ release's section is what its update says it changes (docs/release.md).
   unless a shuffle goes on.
 - **Episode counts on unstarted shows:** a new switch under Settings → Navigation & Cards → Badges shows how many episodes
   a series or season has on its poster before you start it. It is off by default.
-- **Card badges** go on the sides of a poster too, and come in Silo's two new styles, Plate and Edge band. Your own size,
-  colours and images, set in Silo's web app, now show in Granary. New badges: resolution, HDR and audio in one, and how much
-  of a series or season your library has.
+- **Card badges** go on the sides of a poster too, and come in Silo's two new styles, Plate and Edge band. Settings →
+  Navigation & Cards has Silo's new choices: size, shape, letters, shadow, colours and border for all badges, and the images
+  your server's admin uploaded in place of a badge or its icon. A sample poster beside them shows each change. New badges: resolution,
+  HDR and audio in one, and how much of a series or season your library has.
 - **Change server** in the profile menu, under Switch Profile, opens Settings → Servers. It shows once more than one
   server is saved.
 
@@ -146,6 +147,8 @@ release's section is what its update says it changes (docs/release.md).
   since your server's update, check them: they were saved at half their stars.
 - **Card badges:** changing a badge in Granary no longer removes what you set for badges in Silo's web app: your own look,
   uploaded images and badges newer than Granary.
+- **Card badges:** when your badges cannot be read, the keyboard can no longer change them and save the server's badges
+  over your own.
 - **Search and other text fields:** the text stands in the middle of its box, no longer too high.
 - **Sidebars:** the scroll bar shows only while the mouse is over the sidebar, as on Silo's web. It used to stay for
   seconds after the mouse had left.

@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The server's uploaded images on one badge, in its Adjust panel, as the web's BadgeImagesControl.tsx. -->
+<UserControl
+    x:Class="Granary.App.Controls.BadgeImagesPanel"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:Granary.App.Controls"
+    xmlns:settings="using:Granary.Core.ViewModels.Settings"
+    xmlns:t="using:Granary.Core.Texts">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="ms-appx:///Themes/SiloSettings.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <!-- An image: its picture and its name, cut where the list is too narrow. -->
+            <DataTemplate x:Key="ImageChoiceTemplate" x:DataType="settings:BadgeImageChoice">
+                <Grid ColumnSpacing="0" ToolTipService.ToolTip="{x:Bind Name}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Image Source="{x:Bind controls:BadgeSettingsLook.Picture(Url)}" Height="16" MaxWidth="48" Margin="0,0,8,0" Stretch="Uniform" VerticalAlignment="Center"
+                           Visibility="{x:Bind HasPicture}" AutomationProperties.AccessibilityView="Raw" />
+                    <TextBlock Grid.Column="1" Text="{x:Bind Name}" FontSize="14" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                </Grid>
+            </DataTemplate>
+
+            <Style x:Key="ImageSelectStyle" TargetType="ComboBox">
+                <Setter Property="HorizontalAlignment" Value="Stretch" />
+                <Setter Property="MinWidth" Value="0" />
+                <Setter Property="MinHeight" Value="36" />
+                <Setter Property="CornerRadius" Value="8" />
+                <Setter Property="ItemTemplate" Value="{StaticResource ImageChoiceTemplate}" />
+            </Style>
+
+            <Style x:Key="ImagesLabelStyle" TargetType="TextBlock">
+                <Setter Property="FontFamily" Value="{StaticResource SiloFontMedium}" />
+                <Setter Property="FontWeight" Value="Medium" />
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="Foreground" Value="{StaticResource SiloForegroundBrush}" />
+            </Style>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <StackPanel Spacing="12" Visibility="{x:Bind Images.IsShown, Mode=OneWay, FallbackValue=Collapsed}">
+        <StackPanel Spacing="6">
+            <TextBlock Text="{x:Bind t:AppText.Get('web.settings.overlays.images.iconImage')}" Style="{StaticResource ImagesLabelStyle}" />
+            <ComboBox Style="{StaticResource ImageSelectStyle}" ItemsSource="{x:Bind Images.Icon.Choices, Mode=OneWay}"
+                      SelectedItem="{x:Bind Images.Icon.Selected, Mode=TwoWay}" AutomationProperties.Name="{x:Bind Images.Icon.Label, Mode=OneWay}" />
+        </StackPanel>
+
+        <StackPanel Spacing="6" Visibility="{x:Bind Images.TakesValues, Mode=OneWay, FallbackValue=Collapsed}">
+            <TextBlock Text="{x:Bind t:AppText.Get('web.settings.overlays.images.valueImages')}" Style="{StaticResource ImagesLabelStyle}" />
+            <TextBlock Text="{x:Bind t:AppText.Get('web.settings.overlays.images.valueImagesHelp')}" Style="{StaticResource SiloSettingsMutedTextStyle}" />
+            <ItemsControl ItemsSource="{x:Bind Images.Values, Mode=OneWay}" IsTabStop="False" AutomationProperties.Name="{x:Bind t:AppText.Get('web.settings.overlays.images.valueImages')}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="settings:BadgeValueImageViewModel">
+                        <Grid ColumnSpacing="8" Margin="0,0,0,6">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="80" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="{x:Bind Value}" FontSize="14" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"
+                                       Foreground="{StaticResource SiloForegroundBrush}" ToolTipService.ToolTip="{x:Bind Value}" />
+                            <ComboBox Grid.Column="1" Style="{StaticResource ImageSelectStyle}" ItemsSource="{x:Bind Image.Choices, Mode=OneWay}"
+                                      SelectedItem="{x:Bind Image.Selected, Mode=TwoWay}" AutomationProperties.Name="{x:Bind Image.Label}" />
+                            <Button Grid.Column="2" Style="{StaticResource SiloSettingsGhostButtonStyle}" Width="36" Height="36" Padding="0" VerticalAlignment="Center"
+                                    Command="{x:Bind RemoveCommand}" AutomationProperties.Name="{x:Bind RemoveLabel}" ToolTipService.ToolTip="{x:Bind RemoveLabel}">
+                                <FontIcon Glyph="&#xE711;" FontSize="12" />
+                            </Button>
+                        </Grid>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <Grid ColumnSpacing="8" Visibility="{x:Bind Images.CanAddMore, Mode=OneWay}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="96" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <!-- The badge's usual values open under it, as the web's datalist. -->
+                <AutoSuggestBox Text="{x:Bind Images.NewValue, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" ItemsSource="{x:Bind Images.Suggestions, Mode=OneWay}"
+                                MinWidth="0" MinHeight="36" VerticalAlignment="Center" TextChanged="OnValueChanged" GotFocus="OnValueFocused"
+                                PlaceholderText="{x:Bind t:AppText.Get('web.settings.overlays.images.value')}"
+                                AutomationProperties.Name="{x:Bind t:AppText.Get('web.settings.overlays.images.value')}" />
+                <ComboBox Grid.Column="1" Style="{StaticResource ImageSelectStyle}" ItemsSource="{x:Bind Images.NewImage.Choices, Mode=OneWay}"
+                          SelectedItem="{x:Bind Images.NewImage.Selected, Mode=TwoWay}" AutomationProperties.Name="{x:Bind Images.NewImage.Label, Mode=OneWay}" />
+                <Button Grid.Column="2" Style="{StaticResource SiloSettingsGhostButtonStyle}" Width="36" Height="36" Padding="0" VerticalAlignment="Center"
+                        Command="{x:Bind Images.AddCommand, Mode=OneWay}" AutomationProperties.Name="{x:Bind t:AppText.Get('web.settings.overlays.images.addValueImage')}"
+                        ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.settings.overlays.images.addValueImage')}">
+                    <FontIcon Glyph="&#xE710;" FontSize="12" />
+                </Button>
+            </Grid>
+        </StackPanel>
+    </StackPanel>
+</UserControl>

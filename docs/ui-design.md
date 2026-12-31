@@ -1982,8 +1982,8 @@ entry is chosen, and a controller's bumpers, which go from the chosen entry, do 
   with Save Appearance and Discard Changes, Reset back to the default; Text (size, family, colour swatches, opacity, outline and its colour), Background & Position (style,
   opacity and colour for the box, position); Timing (the profile's subtitle offset in 100 ms steps, Reset).
 - **Navigation & Cards** (`InterfaceSettingsView` on `PosterSettingsViewModel`, `BadgeSettingsViewModel`,
-  `TitlePreviewSettingsViewModel`, `ActivityIndicatorSettingsViewModel`, `ControllerSettingsViewModel` and
-  `SidebarSettingsViewModel`, the web's page of that name): Posters first, with Reset beside the title while the desktop
+  `BadgePreviewViewModel`, `TitlePreviewSettingsViewModel`, `ActivityIndicatorSettingsViewModel`,
+  `ControllerSettingsViewModel` and `SidebarSettingsViewModel`, the web's page of that name): Posters first, with Reset beside the title while the desktop
   apps have their own choice: Size
   (Compact, Standard, Large) and "Under each poster" (Title and details, Title only, Nothing) as the web's choice buttons
   (`SiloSettingsChoiceButtonStyle`: 32 px, outlined, the chosen one filled in the accent). A change shows on every row
@@ -1994,16 +1994,32 @@ entry is chosen, and a controller's bumpers, which go from the chosen entry, do 
   under it "Episode counts on unstarted shows", which stays while badges are off: without its switch until the profile's
   choice is read, "Couldn't load this setting. Refresh the page to try again." when it cannot be, and no row on a server
   from before the setting; while badges are on, Style as 112 px tiles, in more rows where one is too narrow, each with its "4K" on
-  a dark slate (the chosen one outlined and tinted in the accent; Plate and Edge band only on a server that takes them), then
-  the categories as a flat accordion (Media Info, Ratings & Certifications, Content Metadata, Status &
+  a dark slate (the chosen one outlined and tinted in the accent; Plate and Edge band only on a server that takes them). Under
+  the tiles, on such a server, the profile's own look on top of the style (`BadgeLookPanel` on `BadgeLookViewModel`, the web's
+  `OverlayLookControls`): Size, a slider from 75% to 200% with its percent on the right, saved once it rests for 0.4 s;
+  Shape, Weight, Letters and Shadow as choice buttons; Fill and Text as "Style default" (a 28 px pill) and 28 px colours,
+  the see-through ones over a checkerboard, the chosen one in a 2 px ring of the accent; Border as choice buttons. "Style
+  default", first in each, takes a change back, and "Reset to style defaults" (outline) all of them, while there is one.
+  Then the categories as a flat accordion (Media Info, Ratings & Certifications, Content Metadata, Status &
   Awards), each header saying "None on" or "2 of 5 on" with a chevron, its rows flush with it between hairlines: name,
   description, a muted italic hint (hidden by a combined badge, or, for Show Status, data still to
   come), Adjust while on, and the switch. Adjust opens a popover (`SiloSettingsPopoverStyle`): Position, the place on an
   80 × 120 poster: three corners and the two sides, the chosen one filled with the accent and the others outlined, the
-  watch status a dashed circle top right; Color as Default and the web's twelve swatches, and Show icon for a badge that has
-  one. Badges the server
+  watch status a dashed circle top right (an older server is offered no sides); Color as Default and the web's twelve swatches, Show icon for a badge that has
+  one, and, while the server has uploaded images or the badge still names one, the images (`BadgeImagesPanel` on
+  `BadgeImagesViewModel`): "Icon image", a select of "Built-in icon" and the images, each 16 px high before its name, and
+  "Images for values" for a badge that says one: a line per value with its select and a remove button, then a line to add
+  one, its box suggesting the badge's usual values as it takes the focus and as the viewer types. An image deleted on the
+  server stays as "Removed image" until another is picked. Under the group's description, on the left, a poster shows the
+  badges as they are set (`BadgePreviewPanel` on `BadgePreviewViewModel`, the web's `PosterCardPreview`): "Preview",
+  "Updates as you change things", Movie, Show and Requested as choice buttons (Requested where the server has that badge),
+  and in a bordered panel a made-up title's card, drawn as every card is, as wide as the profile's posters in a row, or as
+  the panel has room for. The web shows all samples side by side; the column here has room for one. The panel stays in sight while the group scrolls
+  (`StickyInScroll`, `StickyPlace`), 24 px under the top, down to the group's end. In a narrow window it stands above the settings and scrolls
+  with them. Badges the server
   cannot store (an older manifest) or whose rating it does not show (Rotten Tomatoes) are not offered; a server without
-  badge settings shows its own, and the page says so. Every change saves to the profile at once. Then Pages, Granary's
+  badge settings shows its own, and the page says so. Until the profile's own badges are read, and while they cannot be, the group is dimmed and takes no
+  mouse or keyboard, as a change would save the server's badges over them. Every change saves to the profile at once. Then Pages, Granary's
   own group since Silo's clients have no such settings (`TitlePreviewSettingsViewModel` on `BrowseHeroSetting`): "The top
   of Home, For You and Discover, for this profile on this PC.", with Title preview at the top ("Home, For You and
   Discover open with a large picture of the title you point at. Off, they start with the rows."), on by default, and

@@ -88,9 +88,18 @@ public sealed class WatchlistTitleStatusTests
     {
         var title = Title(status: status);
 
-        Assert.Equal(new WatchlistTitleStatus(badge, caption, true, false, WatchlistTitleRank.Attention), Of(title));
+        Assert.Equal(new WatchlistTitleStatus(badge, caption, true, false, WatchlistTitleRank.Attention) { Icon = "alert" }, Of(title));
         Assert.True(WatchlistTitleStatus.NeedsAttention(title));
     }
+
+    [Theory]
+    [InlineData("pending", null, "clock")]
+    [InlineData("pending", "2026-12-18", "calendar")]
+    [InlineData("approved", null, "hourglass")]
+    [InlineData("approved", "2026-12-18", "calendar")]
+    [InlineData("queued", null, "download")]
+    public void TheBadge_HasTheIconOfWhatTheTitleWaitsFor(string status, string? releaseDate, string icon) =>
+        Assert.Equal(icon, Of(Title(new RequestMediaState { Status = status }, releaseDate: releaseDate)).Icon);
 
     [Fact]
     public void AStatusThisClientDoesNotKnow_ReadsAsActive()

@@ -262,6 +262,92 @@ public sealed class CardOverlaySettingsTests
     }
 
     [Fact]
+    public async Task BadgesThatCouldNotBeRead_AreNotSavedOver()
+    {
+        _harness.Silo.On(HttpMethod.Get, EffectivePath, ScriptedSilo.Problem(503, "unavailable"));
+        var overlays = Create();
+        await overlays.StartAsync();
+
+        await overlays.SetPrefsAsync(overlays.Prefs with { Preset = OverlayPresetId.Square });
+        await overlays.SetEnabledAsync(false);
+
+        Assert.Empty(_harness.Silo.SentTo(HttpMethod.Put, PrefsPath));
+        Assert.Empty(_harness.Silo.SentTo(HttpMethod.Put, EnabledPath));
+        Assert.Equal(OverlayPresetId.Vibrant, overlays.Prefs.Preset);
+        Assert.True(overlays.IsEnabled);
+        Assert.False(overlays.HasOverride);
+    }
+
+    [Fact]
+    public async Task AnotherProfilesBadges_CannotBeChanged_UntilTheyAreRead()
+    {
+        var overlays = Create();
+        await overlays.StartAsync();
+        var release = new TaskCompletionSource();
+        _harness.Answer(EffectivePath, LibraryHarness.Held(release, ProfilesOwn));
+
+        _harness.Session.ProfileId = "8";
+        _harness.Session.RaiseChanged();
+        var reading = overlays.Working;
+        Assert.False(overlays.CanEdit);
+        await overlays.SetPrefsAsync(overlays.Prefs with { Preset = OverlayPresetId.Square });
+        await overlays.SetEnabledAsync(false);
+        release.SetResult();
+        await reading;
+
+        Assert.Empty(_harness.Silo.SentTo(HttpMethod.Put, PrefsPath));
+        Assert.Empty(_harness.Silo.SentTo(HttpMethod.Put, EnabledPath));
+        Assert.Equal(OverlayPresetId.Pill, overlays.Shown?.Preset);
+        Assert.True(overlays.CanEdit);
+    }
+
+    [Fact]
+    public async Task BackOnAProfileBeforeTheOtherWasRead_ItsBadgesCanBeChanged_EvenWhenTheyCannotBeReadAgain()
+    {
+        _harness.Answer(EffectivePath, ProfilesOwn);
+        var overlays = Create();
+        await overlays.StartAsync();
+        string? first = _harness.Session.ProfileId;
+        var release = new TaskCompletionSource();
+        _harness.Answer(EffectivePath, LibraryHarness.Held(release, """{ "items": [], "revision": 1 }"""));
+        _harness.Session.ProfileId = "8";
+        _harness.Session.RaiseChanged();
+        var other = overlays.Working;
+        _harness.Silo.On(HttpMethod.Get, EffectivePath, ScriptedSilo.Problem(503, "unavailable"));
+
+        _harness.Session.ProfileId = first;
+        _harness.Session.RaiseChanged();
+        await overlays.Working;
+        release.SetResult();
+        await other;
+
+        Assert.Equal(OverlayPresetId.Pill, overlays.Prefs.Preset);
+        Assert.True(overlays.CanEdit);
+    }
+
+    [Fact]
+    public async Task AfterAnotherProfileThatCouldNotBeRead_TheServersBadges_AreNotTakenForTheFirstOnes()
+    {
+        _harness.Answer(EffectivePath, ProfilesOwn);
+        var overlays = Create();
+        await overlays.StartAsync();
+        string? first = _harness.Session.ProfileId;
+        _harness.Silo.On(HttpMethod.Get, EffectivePath, ScriptedSilo.Problem(503, "unavailable"));
+        foreach (string? profile in new[] { "8", first })
+        {
+            _harness.Session.ProfileId = profile;
+            _harness.Session.RaiseChanged();
+            await overlays.Working;
+        }
+
+        await overlays.SetPrefsAsync(overlays.Prefs with { Preset = OverlayPresetId.Square });
+
+        Assert.Equal(OverlayPresetId.Vibrant, overlays.Prefs.Preset);
+        Assert.False(overlays.CanEdit);
+        Assert.Empty(_harness.Silo.SentTo(HttpMethod.Put, PrefsPath));
+    }
+
+    [Fact]
     public async Task QuickChanges_AreSavedOneAfterAnother_TheLastOneLast()
     {
         var overlays = Create();
@@ -416,6 +502,26 @@ public sealed class CardOverlaySettingsTests
         await overlays.SetPrefsAsync(overlays.Prefs with { Preset = OverlayPresetId.Pill });
         Assert.Single(overlays.Shown!.Images);
         Assert.DoesNotContain("overlay-images", _harness.Silo.SentTo(HttpMethod.Put, PrefsPath)[0].Body, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task AnImageDeletedOnTheServer_LeavesTheCards_EvenWhenTheBadgesCannotBeRead()
+    {
+        const string Ref = "00000000000000000000000000000000000000000000000000000000000000aa.webp";
+        _harness.Answer(CapabilitiesPath, """{ "api_version": 1, "manifest_revision": 38 }""");
+        _harness.Answer(ConfigPath, $$"""
+            { "defaults": "", "enabled": true, "images": [
+                { "ref": "{{Ref}}", "name": "Logo", "url": "/api/v2/overlay-images/{{Ref}}", "width": 120, "height": 40 } ] }
+            """);
+        var overlays = Create();
+        await overlays.StartAsync();
+        Assert.Single(overlays.Shown!.Images);
+
+        _harness.Answer(ConfigPath, """{ "defaults": "", "enabled": true, "images": [] }""");
+        _harness.Silo.On(HttpMethod.Get, EffectivePath, ScriptedSilo.Problem(503, "unavailable"));
+        await overlays.RefreshAsync();
+
+        Assert.Empty(overlays.Shown!.Images);
     }
 
     [Fact]

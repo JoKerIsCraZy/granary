@@ -35,7 +35,8 @@ public sealed record OverlayStyle(double? Size = null, OverlayShape? Shape = nul
 
     private const int MostBorderWidth = 3;
 
-    private static readonly OverlayStyle None = new();
+    /// <summary>Nothing changed: the style as it is designed.</summary>
+    public static readonly OverlayStyle None = new();
 
     /// <summary>The fields the settings contract accepts, as the web's <c>parseOverlayStyle</c>: any other is left out, and nothing left is no style.</summary>
     public static OverlayStyle? Parse(JsonElement value)
@@ -68,6 +69,53 @@ public sealed record OverlayStyle(double? Size = null, OverlayShape? Shape = nul
             Text(value, "borderColor") is { } border && BadgeColor.FromHexWithAlpha(border) is not null ? border : null);
         return style == None ? null : style;
     }
+
+    /// <summary>
+    /// The style as the document holds it, from the <paramref name="stored"/> one: only the fields that differ from
+    /// <paramref name="before"/> are written, so what Granary could not read stays with the rest. Null when nothing is left.
+    /// </summary>
+    internal string? Stored(string? stored, OverlayStyle before)
+    {
+        if (Size != before.Size)
+        {
+            stored = KeptMembers.With(stored, "size", Size is { } size ? writer => writer.WriteNumberValue(size) : null);
+        }
+        if (Shape != before.Shape)
+        {
+            stored = WithText(stored, "shape", Shape?.ToString().ToLowerInvariant());
+        }
+        if (FontWeight != before.FontWeight)
+        {
+            stored = WithText(stored, "fontWeight", FontWeight?.ToString().ToLowerInvariant());
+        }
+        if (Uppercase != before.Uppercase)
+        {
+            stored = WithFlag(stored, "uppercase", Uppercase);
+        }
+        if (BorderWidth != before.BorderWidth)
+        {
+            stored = KeptMembers.With(stored, "borderWidth", BorderWidth is { } width ? writer => writer.WriteNumberValue(width) : null);
+        }
+        if (Shadow != before.Shadow)
+        {
+            stored = WithFlag(stored, "shadow", Shadow);
+        }
+        if (Background != before.Background)
+        {
+            stored = WithText(stored, "background", Background);
+        }
+        if (TextColor != before.TextColor)
+        {
+            stored = WithText(stored, "textColor", TextColor);
+        }
+        return BorderColor != before.BorderColor ? WithText(stored, "borderColor", BorderColor) : stored;
+    }
+
+    private static string? WithText(string? stored, string name, string? value) =>
+        KeptMembers.With(stored, name, value is null ? null : writer => writer.WriteStringValue(value));
+
+    private static string? WithFlag(string? stored, string name, bool? value) =>
+        KeptMembers.With(stored, name, value is { } flag ? writer => writer.WriteBooleanValue(flag) : null);
 
     private static double? Number(JsonElement value, string name) =>
         value.TryGetProperty(name, out var member) && member.ValueKind == JsonValueKind.Number && member.TryGetDouble(out double number) ? number : null;

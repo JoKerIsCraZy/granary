@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The profile's own look for every badge, on top of the style, as the web's OverlayLookControls.tsx. -->
+<UserControl
+    x:Class="Granary.App.Controls.BadgeLookPanel"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:Granary.App.Controls"
+    xmlns:settings="using:Granary.Core.ViewModels.Settings"
+    xmlns:t="using:Granary.Core.Texts">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="ms-appx:///Themes/SiloSettings.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <!--
+                A 28 px colour over a checkerboard, which a see-through one lets show; the chosen one has a ring in the accent a
+                pixel away. The ring's room lies over the gaps between the colours, so they stand 6 px apart as the web's.
+            -->
+            <DataTemplate x:Key="LookSwatchTemplate" x:DataType="settings:BadgeLookSwatch">
+                <Button Width="34" Height="34" MinWidth="0" MinHeight="0" Margin="-3" Padding="1" CornerRadius="17" Background="Transparent" BorderThickness="2"
+                        BorderBrush="{x:Bind controls:SettingsSwatches.AccentRing(Choice.IsSelected), Mode=OneWay}" Command="{x:Bind Choice.PickCommand}"
+                        AutomationProperties.Name="{x:Bind Choice.Label}" ToolTipService.ToolTip="{x:Bind Choice.Label}"
+                        AutomationProperties.ItemStatus="{x:Bind controls:SettingsSwatches.Status(Choice.IsSelected), Mode=OneWay}">
+                    <Grid Width="28" Height="28" CornerRadius="14" Background="White">
+                        <Path Fill="#FFCCCCCC" Data="F0 M4,0h4v28h-4z M12,0h4v28h-4z M20,0h4v28h-4z M0,4h28v4h-28z M0,12h28v4h-28z M0,20h28v4h-28z" />
+                        <Ellipse Fill="{x:Bind controls:SettingsSwatches.FillWithAlpha(Hex)}" Stroke="#9928282E" StrokeThickness="1" />
+                    </Grid>
+                </Button>
+            </DataTemplate>
+
+            <Style x:Key="LookLabelStyle" TargetType="TextBlock">
+                <Setter Property="FontFamily" Value="{StaticResource SiloFontMedium}" />
+                <Setter Property="FontWeight" Value="Medium" />
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="Foreground" Value="{StaticResource SiloForegroundBrush}" />
+            </Style>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <StackPanel Spacing="20">
+        <StackPanel Spacing="4">
+            <Grid>
+                <TextBlock Text="{x:Bind t:AppText.Get('web.settings.overlays.look.size')}" Style="{StaticResource LookLabelStyle}" />
+                <TextBlock Text="{x:Bind Look.SizeText, Mode=OneWay}" FontSize="12" HorizontalAlignment="Right" VerticalAlignment="Center"
+                           Foreground="{StaticResource SiloMutedBrush}" Typography.NumeralAlignment="Tabular" AutomationProperties.AccessibilityView="Raw" />
+            </Grid>
+            <Slider Minimum="{x:Bind settings:BadgeLookViewModel.LeastSize}" Maximum="{x:Bind settings:BadgeLookViewModel.MostSize}"
+                    StepFrequency="0.05" SmallChange="0.05" LargeChange="0.25" IsThumbToolTipEnabled="False"
+                    Value="{x:Bind Look.Size, Mode=TwoWay}" AutomationProperties.ItemStatus="{x:Bind Look.SizeText, Mode=OneWay}"
+                    AutomationProperties.Name="{x:Bind t:AppText.Get('web.settings.overlays.look.sizeLabel')}" />
+        </StackPanel>
+
+        <controls:SettingsChoices Label="{x:Bind t:AppText.Get('web.settings.overlays.look.shape')}" Choices="{x:Bind Look.Shapes, Mode=OneWay}" />
+        <controls:SettingsChoices Label="{x:Bind t:AppText.Get('web.settings.overlays.look.weight')}" Choices="{x:Bind Look.Weights, Mode=OneWay}" />
+        <controls:SettingsChoices Label="{x:Bind t:AppText.Get('web.settings.overlays.look.letters')}" Choices="{x:Bind Look.Letters, Mode=OneWay}" />
+        <controls:SettingsChoices Label="{x:Bind t:AppText.Get('web.settings.overlays.look.shadow')}" Choices="{x:Bind Look.Shadows, Mode=OneWay}" />
+
+        <StackPanel Spacing="8">
+            <TextBlock Text="{x:Bind t:AppText.Get('web.settings.overlays.look.fill')}" Style="{StaticResource LookLabelStyle}" />
+            <controls:WrapPanel HorizontalSpacing="6" VerticalSpacing="6">
+                <Button Content="{x:Bind Look.DefaultFill.Label, Mode=OneWay}" Height="28" MinHeight="0" Padding="10,0" CornerRadius="14" FontSize="12" Background="Transparent"
+                        BorderThickness="1" BorderBrush="{x:Bind controls:BadgeSettingsLook.ChoiceRing(Look.DefaultFill.IsSelected), Mode=OneWay}"
+                        Foreground="{x:Bind controls:SettingsSwatches.DefaultText(Look.DefaultFill.IsSelected), Mode=OneWay}"
+                        Command="{x:Bind Look.DefaultFill.PickCommand, Mode=OneWay}"
+                        AutomationProperties.HelpText="{x:Bind t:AppText.Get('web.settings.overlays.look.fill')}"
+                        AutomationProperties.ItemStatus="{x:Bind controls:SettingsSwatches.Status(Look.DefaultFill.IsSelected), Mode=OneWay}" />
+                <ItemsControl ItemsSource="{x:Bind Look.Fills, Mode=OneWay}" ItemTemplate="{StaticResource LookSwatchTemplate}" IsTabStop="False"
+                              AutomationProperties.Name="{x:Bind t:AppText.Get('web.settings.overlays.look.fill')}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Horizontal" Spacing="6" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                </ItemsControl>
+            </controls:WrapPanel>
+        </StackPanel>
+
+        <StackPanel Spacing="8">
+            <TextBlock Text="{x:Bind t:AppText.Get('web.settings.overlays.look.text')}" Style="{StaticResource LookLabelStyle}" />
+            <controls:WrapPanel HorizontalSpacing="6" VerticalSpacing="6">
+                <Button Content="{x:Bind Look.DefaultText.Label, Mode=OneWay}" Height="28" MinHeight="0" Padding="10,0" CornerRadius="14" FontSize="12" Background="Transparent"
+                        BorderThickness="1" BorderBrush="{x:Bind controls:BadgeSettingsLook.ChoiceRing(Look.DefaultText.IsSelected), Mode=OneWay}"
+                        Foreground="{x:Bind controls:SettingsSwatches.DefaultText(Look.DefaultText.IsSelected), Mode=OneWay}"
+                        Command="{x:Bind Look.DefaultText.PickCommand, Mode=OneWay}"
+                        AutomationProperties.HelpText="{x:Bind t:AppText.Get('web.settings.overlays.look.text')}"
+                        AutomationProperties.ItemStatus="{x:Bind controls:SettingsSwatches.Status(Look.DefaultText.IsSelected), Mode=OneWay}" />
+                <ItemsControl ItemsSource="{x:Bind Look.TextColors, Mode=OneWay}" ItemTemplate="{StaticResource LookSwatchTemplate}" IsTabStop="False"
+                              AutomationProperties.Name="{x:Bind t:AppText.Get('web.settings.overlays.look.text')}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Horizontal" Spacing="6" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                </ItemsControl>
+            </controls:WrapPanel>
+        </StackPanel>
+
+        <controls:SettingsChoices Label="{x:Bind t:AppText.Get('web.settings.overlays.look.border')}" Choices="{x:Bind Look.Borders, Mode=OneWay}" />
+
+        <Button Content="{x:Bind t:AppText.Get('web.settings.overlays.look.reset')}" Style="{StaticResource SiloSettingsOutlineButtonStyle}" MinHeight="32" Padding="12,0" FontSize="13"
+                Command="{x:Bind Look.ResetCommand, Mode=OneWay}" Visibility="{x:Bind Look.HasChanges, Mode=OneWay}" />
+    </StackPanel>
+</UserControl>

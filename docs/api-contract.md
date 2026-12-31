@@ -685,9 +685,11 @@ way, so a profile's badges look alike in both.
   (`OverlayStyle`). A field of another form is left out when drawing and written back as it came.
 - `image` is the reference of an uploaded image (64 hex digits and `.webp`) for the icon's place, `valueImages` up to 32 of
   them by the value they replace the whole badge for: the API's own (`2160p`, `DV HDR10`; joined by a space on a combined
-  badge). Granary draws both and does not set them yet.
+  badge). Only an administrator uploads and deletes images, on Silo's web; a profile picks from them. A field set back to
+  the style's own is left out, and an empty `style` or `valueImages` goes with its last member (`CardOverlayPrefs.WithStyle`,
+  `OverlayItemConfig.WithImage`).
 - A server below revision 25 refuses the edges, `plate`, `band`, `style` and images, so it is sent none of them, a side as the
-  corner over it, as the web's `overlayPrefsForServer`. While the revision is unknown they go only to a server whose own
+  corner over it, as the web's `overlayPrefsForServer`, and the settings page offers none of them there. While the revision is unknown they go only to a server whose own
   stored document has one.
 - Without a profile value, `GET /api/v2/settings/overlay-config` gives the server's: `{ defaults: JSON string | null,
   enabled, quick_actions_*, images?: [{ ref, name, url, width, height }] }`. The images are public and never change

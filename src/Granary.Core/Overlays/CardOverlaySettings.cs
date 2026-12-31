@@ -33,8 +33,10 @@ public sealed partial class CardOverlaySettings : ObservableObject
     private readonly ILogger<CardOverlaySettings> _logger;
     private bool _following;
     private (string? ServerId, string? ProfileId)? _loadedFor;
-    // The profile whose own values were last read: a failed read again keeps them rather than the server's defaults.
+    // The profile whose own values these are: a failed read again keeps them rather than the server's defaults.
     private (string? ServerId, string? ProfileId)? _readFor;
+    // The server stores badge choices, as that read found.
+    private bool _storesBadges;
     private string? _serverFor;
     private int _loads;
     // Counts the viewer's changes: a read that began before one does not put the old values back.
@@ -76,7 +78,10 @@ public sealed partial class CardOverlaySettings : ObservableObject
     [ObservableProperty]
     public partial bool HasOverride { get; private set; }
 
-    /// <summary>The server stores badge choices; an older one does not, and the settings only show its defaults.</summary>
+    /// <summary>
+    /// The profile's badges were read and the server stores a change of them. An older server does not, and the settings only
+    /// show its defaults; a change of badges that were not read would save those defaults over the profile's own.
+    /// </summary>
     [ObservableProperty]
     public partial bool CanEdit { get; private set; }
 
@@ -92,6 +97,12 @@ public sealed partial class CardOverlaySettings : ObservableObject
     /// settings revision is unknown, is offered the five styles before them.
     /// </summary>
     public bool SupportsStyles => CardOverlayPrefs.SupportsStyles(_manifestRevision);
+
+    /// <summary>The images an administrator uploaded, in the server's order, for a badge to show.</summary>
+    public IReadOnlyCollection<OverlayImage> Images => [.. _images.Values];
+
+    // Whose badges these are; a change the viewer made for one profile must not reach the next one.
+    internal (string? ServerId, string? ProfileId) Owner => (_session.ActiveServer?.Id, _session.ProfileId);
 
     /// <summary>The settings offer the badge: the server can store it and, for a rating, shows its source.</summary>
     public bool IsOffered(OverlayDef def)
@@ -119,10 +130,17 @@ public sealed partial class CardOverlaySettings : ObservableObject
         return Working = LoadIfNewAsync();
     }
 
-    /// <summary>Saves <paramref name="next"/> as the profile's badges: shown at once, put back as the server has it when refused.</summary>
+    /// <summary>
+    /// Saves <paramref name="next"/> as the profile's badges: shown at once, put back as the server has it when refused.
+    /// Nothing happens while they <see cref="CanEdit">cannot be edited</see>.
+    /// </summary>
     public Task SetPrefsAsync(CardOverlayPrefs next)
     {
         ArgumentNullException.ThrowIfNull(next);
+        if (!CanEdit || _readFor != Owner)
+        {
+            return Task.CompletedTask;
+        }
         var storable = next.ForServer(_manifestRevision, _storedIds, _storedStyles);
         if (HasOverride && storable.SameAs(Prefs.ForServer(_manifestRevision, _storedIds, _storedStyles)))
         {
@@ -136,9 +154,10 @@ public sealed partial class CardOverlaySettings : ObservableObject
         return Working = QueueSave(PrefsKey, storable.ToJson());
     }
 
+    /// <summary>Turns badges on or off for the profile, under the same condition as <see cref="SetPrefsAsync"/>.</summary>
     public Task SetEnabledAsync(bool enabled)
     {
-        if (enabled == IsEnabled)
+        if (enabled == IsEnabled || !CanEdit || _readFor != Owner)
         {
             return Task.CompletedTask;
         }
@@ -183,7 +202,7 @@ public sealed partial class CardOverlaySettings : ObservableObject
     private Task QueueSave(string key, JsonElement value)
     {
         int generation = _saveGenerations[key] = _saveGenerations.GetValueOrDefault(key) + 1;
-        var owner = (_session.ActiveServer?.Id, _session.ProfileId);
+        var owner = Owner;
         _savesQueued++;
         return _saves = SaveInTurnAsync(_saves, key, value, generation, owner);
     }
@@ -194,7 +213,7 @@ public sealed partial class CardOverlaySettings : ObservableObject
         try
         {
             bool latest = generation == _saveGenerations[key];
-            if (latest && owner == (_session.ActiveServer?.Id, _session.ProfileId))
+            if (latest && owner == Owner)
             {
                 await SaveAsync(key, value);
             }
@@ -230,7 +249,7 @@ public sealed partial class CardOverlaySettings : ObservableObject
 
     private Task LoadIfNewAsync()
     {
-        var key = (_session.ActiveServer?.Id, _session.ProfileId);
+        var key = Owner;
         if (_session is not { State: SessionState.Ready, ActiveServer: { } server } || _session.ProfileId is null)
         {
             _loadedFor = null;
@@ -241,7 +260,9 @@ public sealed partial class CardOverlaySettings : ObservableObject
         {
             return Task.CompletedTask;
         }
-        // Another profile's badges stay until this one's are known: the same server mostly shows the same.
+        // Another profile's badges stay until this one's are known: the same server mostly shows the same. They cannot be
+        // changed meanwhile, or this profile would get them as its own.
+        CanEdit = _readFor == key && _storesBadges;
         _loadedFor = key;
         return LoadAsync(server.BaseUri, key, ++_loads);
     }
@@ -301,7 +322,7 @@ public sealed partial class CardOverlaySettings : ObservableObject
         {
             _logger.LogInformation("The server's rating sources are unknown: {Failure}", ApiFailureText.Describe(ex));
         }
-        if (load != _loads || (_session.ActiveServer?.Id, _session.ProfileId) != key)
+        if (load != _loads || Owner != key)
         {
             return;
         }
@@ -319,7 +340,8 @@ public sealed partial class CardOverlaySettings : ObservableObject
                 return;
             }
             // Never read for this profile: the server's defaults stand in, and editing waits, as it would overwrite a
-            // choice not seen.
+            // choice not seen. They are nobody's own, nor those of the profile read before.
+            _readFor = null;
             CanEdit = false;
             HasOverride = false;
             if (edits == _edits)
@@ -329,7 +351,7 @@ public sealed partial class CardOverlaySettings : ObservableObject
             return;
         }
         _readFor = key;
-        CanEdit = knowsKeys;
+        CanEdit = _storesBadges = knowsKeys;
         if (edits != _edits)
         {
             // The viewer changed the badges while this read was on its way: theirs stand, and are on their way to the server.
@@ -353,6 +375,7 @@ public sealed partial class CardOverlaySettings : ObservableObject
             _serverFor = serverId;
             _manifestRevision = null;
             _images = CardOverlayPrefs.NoImages;
+            OnPropertyChanged(nameof(Images));
             ratingSources ??= new HashSet<string>();
         }
         if (revisionRead)
@@ -394,6 +417,9 @@ public sealed partial class CardOverlaySettings : ObservableObject
         if (images.Count != _images.Count || images.Any(image => _images.GetValueOrDefault(image.Key) != image.Value))
         {
             _images = images.Count > 0 ? images : CardOverlayPrefs.NoImages;
+            OnPropertyChanged(nameof(Images));
+            // At once, whatever becomes of the badges read with them: an image no longer listed is not asked for again.
+            Shown = IsEnabled ? Drawn(Prefs) : null;
         }
     }
 

@@ -94,6 +94,7 @@ internal static class RequestCards
                 ContentRating = string.IsNullOrEmpty(title.ContentRating) ? null : title.ContentRating,
                 Year = title.Year is > 0 ? title.Year : null,
                 RequestStatus = status.Badge,
+                RequestStatusIcon = status.Icon,
                 RequestStatusAttention = status.Attention,
             },
             InWatchlist = true,
