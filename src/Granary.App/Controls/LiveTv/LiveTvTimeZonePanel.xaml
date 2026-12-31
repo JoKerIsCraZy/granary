@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The zone Live TV shows its times in: this PC's, or one the profile names, as the web's TimeZoneDialog.tsx. -->
+<UserControl
+    x:Class="Granary.App.Controls.LiveTv.LiveTvTimeZonePanel"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:t="using:Granary.Core.Texts"
+    IsTabStop="False">
+
+    <StackPanel Spacing="16">
+        <TextBlock Text="{x:Bind ViewModel.Description}" FontSize="14" LineHeight="20" TextWrapping="Wrap" Foreground="{StaticResource SiloMutedBrush}" />
+        <TextBlock Text="{x:Bind ViewModel.Error, Mode=OneWay}" Visibility="{x:Bind ViewModel.HasError, Mode=OneWay}" FontSize="14" LineHeight="20" TextWrapping="Wrap"
+                   Foreground="{StaticResource SiloDestructiveBrush}" AutomationProperties.LiveSetting="Assertive" />
+        <RadioButton GroupName="LiveTvTimeZone" IsChecked="{x:Bind Checked(ViewModel.FollowsDevice), Mode=TwoWay, BindBack=SetFollowsDevice}">
+            <StackPanel>
+                <TextBlock Text="{x:Bind t:AppText.Get('web.tv.timeZone.device')}" FontSize="14" LineHeight="20" TextWrapping="Wrap" FontFamily="{StaticResource SiloFontMedium}"
+                           FontWeight="Medium" Foreground="{StaticResource SiloForegroundBrush}" />
+                <TextBlock Text="{x:Bind ViewModel.DeviceName}" FontSize="14" LineHeight="20" TextWrapping="Wrap" Foreground="{StaticResource SiloMutedBrush}" />
+            </StackPanel>
+        </RadioButton>
+        <StackPanel Spacing="8">
+            <RadioButton GroupName="LiveTvTimeZone" IsChecked="{x:Bind Checked(ViewModel.NamesZone), Mode=TwoWay, BindBack=SetNamesZone}">
+                <TextBlock Text="{x:Bind t:AppText.Get('web.tv.timeZone.specific')}" FontSize="14" LineHeight="20" TextWrapping="Wrap" FontFamily="{StaticResource SiloFontMedium}"
+                           FontWeight="Medium" Foreground="{StaticResource SiloForegroundBrush}" />
+            </RadioButton>
+            <AutoSuggestBox x:Name="ZoneBox" Margin="28,0,0,0" ItemsSource="{x:Bind ViewModel.Matches, Mode=OneWay}" DisplayMemberPath="Label" TextMemberPath="Label" QueryIcon="Find"
+                            MaxSuggestionListHeight="260" GotFocus="OnZoneFocused" LostFocus="OnZoneLeft" TextChanged="OnZoneTyped" SuggestionChosen="OnZoneChosen"
+                            QuerySubmitted="OnZoneSubmitted" AutomationProperties.Name="{x:Bind t:AppText.Get('web.tv.timeZone.specific')}" />
+        </StackPanel>
+    </StackPanel>
+</UserControl>

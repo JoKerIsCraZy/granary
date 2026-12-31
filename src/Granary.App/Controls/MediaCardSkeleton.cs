@@ -1,9 +1,7 @@
-using Microsoft.UI.Composition;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Automation.Peers;
 using Microsoft.UI.Xaml.Controls;
-using Microsoft.UI.Xaml.Hosting;
 using Microsoft.UI.Xaml.Media;
 using Windows.Foundation;
 
@@ -15,7 +13,6 @@ namespace Granary.App.Controls;
 /// </summary>
 public sealed partial class MediaCardSkeleton : Grid
 {
-    private static readonly TimeSpan PulseDuration = TimeSpan.FromSeconds(2);
     private const double TitleGap = 8;
 
     private readonly Border _art;
@@ -35,7 +32,7 @@ public sealed partial class MediaCardSkeleton : Grid
         Children.Add(_art);
         Children.Add(_title);
         AutomationProperties.SetAccessibilityView(this, AccessibilityView.Raw);
-        Loaded += (_, _) => Pulse();
+        Loaded += (_, _) => SkeletonPulse.Start(this);
     }
 
     // Sized by the width it is measured at, as MediaCardView: sized from SizeChanged, a skeleton the repeater parked at 0×0
@@ -60,18 +57,5 @@ public sealed partial class MediaCardSkeleton : Grid
             _title.Visibility = value ? Visibility.Visible : Visibility.Collapsed;
             RowSpacing = value ? TitleGap : 0;
         }
-    }
-
-    // On the compositor, so a screen of skeletons costs the UI thread nothing.
-    private void Pulse()
-    {
-        var visual = ElementCompositionPreview.GetElementVisual(this);
-        var pulse = visual.Compositor.CreateScalarKeyFrameAnimation();
-        pulse.InsertKeyFrame(0f, 1f);
-        pulse.InsertKeyFrame(0.5f, 0.5f);
-        pulse.InsertKeyFrame(1f, 1f);
-        pulse.Duration = PulseDuration;
-        pulse.IterationBehavior = AnimationIterationBehavior.Forever;
-        visual.StartAnimation("Opacity", pulse);
     }
 }

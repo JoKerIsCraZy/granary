@@ -104,6 +104,10 @@ public sealed partial class LiveTvCollectionsViewModel : ObservableObject
             Message = AppText.Get("web.tv.collections.empty");
             State = Rows.Count == 0 ? LibraryLoadState.Empty : LibraryLoadState.Ready;
         }
+        catch (OperationCanceledException) when (token.IsCancellationRequested)
+        {
+            // The dialog was closed.
+        }
         catch (Exception ex) when (LibraryErrors.IsExpected(ex))
         {
             _logger.LogWarning(ex, "Could not read the channel collections");

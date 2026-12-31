@@ -28596,6 +28596,12 @@
       "value": "channel"
     }
   ],
+  "web.tv.collections.description": [
+    {
+      "type": 0,
+      "value": "关闭某个合集，即可将其频道从你的节目指南中移除。收藏的频道会保留。"
+    }
+  ],
   "web.tv.collections.empty": [
     {
       "type": 0,
@@ -28630,10 +28636,28 @@
       "value": "无法加载合集。"
     }
   ],
+  "web.tv.collections.manage": [
+    {
+      "type": 0,
+      "value": "管理合集"
+    }
+  ],
   "web.tv.collections.saveFailed": [
     {
       "type": 0,
       "value": "无法更新合集。"
+    }
+  ],
+  "web.tv.collections.title": [
+    {
+      "type": 0,
+      "value": "合集"
+    }
+  ],
+  "web.tv.collections.undo": [
+    {
+      "type": 0,
+      "value": "撤销"
     }
   ],
   "web.tv.collections.undoFailed": [
@@ -28720,10 +28744,40 @@
       "value": "随后播出"
     }
   ],
+  "web.tv.detail.credits": [
+    {
+      "type": 0,
+      "value": "演职人员"
+    }
+  ],
+  "web.tv.detail.less": [
+    {
+      "type": 0,
+      "value": "收起"
+    }
+  ],
   "web.tv.detail.live": [
     {
       "type": 0,
       "value": "直播"
+    }
+  ],
+  "web.tv.detail.more": [
+    {
+      "type": 0,
+      "value": "更多"
+    }
+  ],
+  "web.tv.detail.onNow": [
+    {
+      "type": 0,
+      "value": "正在播出"
+    }
+  ],
+  "web.tv.detail.openInLibrary": [
+    {
+      "type": 0,
+      "value": "在媒体库中打开"
     }
   ],
   "web.tv.detail.premiere": [
@@ -28740,6 +28794,12 @@
     {
       "type": 1,
       "value": "rating"
+    }
+  ],
+  "web.tv.detail.title": [
+    {
+      "type": 0,
+      "value": "节目详情"
     }
   ],
   "web.tv.detail.upNext": [
@@ -28802,6 +28862,12 @@
     {
       "type": 0,
       "value": "分组"
+    }
+  ],
+  "web.tv.guide.all": [
+    {
+      "type": 0,
+      "value": "全部"
     }
   ],
   "web.tv.guide.channelCount": [
@@ -28867,6 +28933,18 @@
       "value": "收藏"
     }
   ],
+  "web.tv.guide.filterLabel": [
+    {
+      "type": 0,
+      "value": "显示的频道"
+    }
+  ],
+  "web.tv.guide.hideCollection": [
+    {
+      "type": 0,
+      "value": "隐藏合集"
+    }
+  ],
   "web.tv.guide.tomorrow": [
     {
       "type": 0,
@@ -28927,6 +29005,12 @@
       "value": "无法播放"
     }
   ],
+  "web.tv.onNow.details": [
+    {
+      "type": 0,
+      "value": "详情"
+    }
+  ],
   "web.tv.onNow.detailsOf": [
     {
       "type": 1,
@@ -28937,16 +29021,64 @@
       "value": "的详情"
     }
   ],
+  "web.tv.onNow.layout.cards": [
+    {
+      "type": 0,
+      "value": "卡片"
+    }
+  ],
+  "web.tv.onNow.layout.label": [
+    {
+      "type": 0,
+      "value": "布局"
+    }
+  ],
+  "web.tv.onNow.layout.list": [
+    {
+      "type": 0,
+      "value": "列表"
+    }
+  ],
+  "web.tv.onNow.layout.shelves": [
+    {
+      "type": 0,
+      "value": "分栏"
+    }
+  ],
   "web.tv.onNow.loadFailed": [
     {
       "type": 0,
       "value": "无法加载正在播出的节目。"
     }
   ],
+  "web.tv.onNow.loading": [
+    {
+      "type": 0,
+      "value": "正在加载正在播出的节目……"
+    }
+  ],
   "web.tv.onNow.new": [
     {
       "type": 0,
       "value": "新"
+    }
+  ],
+  "web.tv.onNow.nothingNext": [
+    {
+      "type": 0,
+      "value": "之后暂无节目安排"
+    }
+  ],
+  "web.tv.onNow.offAir": [
+    {
+      "type": 0,
+      "value": "停播"
+    }
+  ],
+  "web.tv.onNow.otherChannels": [
+    {
+      "type": 0,
+      "value": "其他频道"
     }
   ],
   "web.tv.onNow.reason.noProgram": [
@@ -29000,6 +29132,12 @@
       },
       "offset": 0,
       "pluralType": "cardinal"
+    }
+  ],
+  "web.tv.onNow.upNext": [
+    {
+      "type": 0,
+      "value": "即将播放"
     }
   ],
   "web.tv.picker.all": [
@@ -29072,6 +29210,12 @@
       "value": "time"
     }
   ],
+  "web.tv.search.checkingPrograms": [
+    {
+      "type": 0,
+      "value": "正在检查节目标题……"
+    }
+  ],
   "web.tv.search.clear": [
     {
       "type": 0,
@@ -29088,6 +29232,30 @@
     {
       "type": 0,
       "value": "没有与搜索匹配的频道"
+    }
+  ],
+  "web.tv.search.label": [
+    {
+      "type": 0,
+      "value": "搜索频道和节目"
+    }
+  ],
+  "web.tv.search.placeholder": [
+    {
+      "type": 0,
+      "value": "搜索频道或节目"
+    }
+  ],
+  "web.tv.search.refused.body": [
+    {
+      "type": 0,
+      "value": "请试试更短的名称或更少的词语。"
+    }
+  ],
+  "web.tv.search.refused.title": [
+    {
+      "type": 0,
+      "value": "Silo无法搜索该内容"
     }
   ],
   "web.tv.timeZone.button": [
@@ -29118,6 +29286,12 @@
       "value": "时间所使用的时区。"
     }
   ],
+  "web.tv.timeZone.device": [
+    {
+      "type": 0,
+      "value": "使用此设备的时区"
+    }
+  ],
   "web.tv.timeZone.refused": [
     {
       "type": 0,
@@ -29144,6 +29318,18 @@
     {
       "type": 0,
       "value": "无法保存时区。"
+    }
+  ],
+  "web.tv.timeZone.specific": [
+    {
+      "type": 0,
+      "value": "选择时区"
+    }
+  ],
+  "web.tv.timeZone.title": [
+    {
+      "type": 0,
+      "value": "时区"
     }
   ],
   "web.tv.title": [
@@ -29184,6 +29370,22 @@
     {
       "type": 1,
       "value": "type"
+    }
+  ],
+  "web.tv.unavailable.body": [
+    {
+      "type": 0,
+      "value": "此服务器已关闭该功能，或此个人资料没有频道。"
+    }
+  ],
+  "web.tv.unavailable.title": [
+    {
+      "type": 1,
+      "value": "label"
+    },
+    {
+      "type": 0,
+      "value": "不可用"
     }
   ],
   "web.ui.close": [

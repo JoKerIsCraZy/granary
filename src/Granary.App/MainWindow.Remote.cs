@@ -1,5 +1,6 @@
 using System.Runtime.CompilerServices;
 using Granary.App.Controls;
+using Granary.App.Controls.LiveTv;
 using Granary.App.Interop;
 using Granary.App.Views;
 using Granary.Core.Abstractions;
@@ -237,7 +238,12 @@ public sealed partial class MainWindow
     }
 
     // The Menu key on a card opens the card's menu, as its ⋮ does.
-    private bool ShowsCardMenu() => FocusedElement() is Button { Content: MediaCardView card } && card.ShowMenuFromKey();
+    private bool ShowsCardMenu() => FocusedElement() switch
+    {
+        Button { Content: MediaCardView card } => card.ShowMenuFromKey(),
+        Button { Content: ITvCard card } => card.ShowMenuFromKey(),
+        _ => false,
+    };
 
     private bool Back(BackKey key, object? source = null)
     {
@@ -246,7 +252,7 @@ public sealed partial class MainWindow
         {
             return false;
         }
-        if (CloseTrailer())
+        if (CloseLayer())
         {
             return true;
         }
@@ -363,8 +369,8 @@ public sealed partial class MainWindow
         };
     }
 
-    // A card button: a poster or episode card of a list, or an episode on a title's page.
-    private static bool IsCard(DependencyObject? element) => element is Button { Content: MediaCardView or DetailEpisodeCard };
+    // A card button: a poster or episode card of a list, an episode on a title's page, or a channel of Live TV.
+    private static bool IsCard(DependencyObject? element) => element is Button { Content: MediaCardView or DetailEpisodeCard or ITvCard };
 
     // The title a card button shows; a placeholder still loading shows none.
     private static MediaCard? CardOf(DependencyObject? element) => element switch

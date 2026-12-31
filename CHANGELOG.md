@@ -8,6 +8,10 @@ release's section is what its update says it changes (docs/release.md).
 
 ### Added
 
+- **Live** in the sidebar shows what the channels of your Silo server's Live TV have on now, as cards, as shelves by collection
+  or as a list. Search by channel or program, filter by program type, collection or group, mark favorites and hide
+  collections you don't need. Click a channel for the program's details and what comes next. Times can follow your PC or a
+  time zone you pick. Watching a channel and the full guide follow later.
 - **Admin → Insights** opens with live streams and subtitle jobs. Explore playback, problems, titles, libraries,
   viewers, devices, bandwidth and AI usage by time range, with details for individual viewers, titles and problem sessions.
   Switch between stream cards and a sortable table, inspect a chart, follow a title back to its viewers or pin

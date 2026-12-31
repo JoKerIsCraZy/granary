@@ -1598,7 +1598,7 @@
   "granary.settings.sidebar.serverLogoDescription": "Shows the logo your Silo server's admin set in place of the server's name. A server without one shows its name.",
   "@granary.settings.sidebar.serverLogoDescription": { "description": "Settings → Navigation & Cards → Sidebar: under Server logo." },
   "granary.settings.sidebar.serverOfferNote": "Shows while your server offers it.",
-  "@granary.settings.sidebar.serverOfferNote": { "description": "Settings → Navigation & Cards → Sidebar: under the entries Requests, Notifications and Watch Party, which show only while the server has them." },
+  "@granary.settings.sidebar.serverOfferNote": { "description": "Settings → Navigation & Cards → Sidebar: under the entries Requests, Live TV, Notifications and Watch Party, which show only while the server has them." },
   "granary.settings.sidebar.title": "Sidebar",
   "@granary.settings.sidebar.title": { "description": "Settings → Navigation & Cards: the group that chooses what Granary's sidebar shows and in which order." },
   "granary.settings.spoilers.loadFailedTitle": "Couldn't load spoiler settings from the server.",

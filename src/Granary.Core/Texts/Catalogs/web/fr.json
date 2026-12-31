@@ -32315,6 +32315,12 @@
       "value": " des favoris"
     }
   ],
+  "web.tv.collections.description": [
+    {
+      "type": 0,
+      "value": "Désactivez une collection pour retirer ses chaînes de votre guide. Les chaînes favorites restent."
+    }
+  ],
   "web.tv.collections.empty": [
     {
       "type": 0,
@@ -32353,10 +32359,28 @@
       "value": "Impossible de charger les collections."
     }
   ],
+  "web.tv.collections.manage": [
+    {
+      "type": 0,
+      "value": "Gérer les collections"
+    }
+  ],
   "web.tv.collections.saveFailed": [
     {
       "type": 0,
       "value": "Impossible de mettre à jour la collection."
+    }
+  ],
+  "web.tv.collections.title": [
+    {
+      "type": 0,
+      "value": "Collections"
+    }
+  ],
+  "web.tv.collections.undo": [
+    {
+      "type": 0,
+      "value": "Annuler"
     }
   ],
   "web.tv.collections.undoFailed": [
@@ -32443,10 +32467,40 @@
       "value": "channel"
     }
   ],
+  "web.tv.detail.credits": [
+    {
+      "type": 0,
+      "value": "Distribution et équipe"
+    }
+  ],
+  "web.tv.detail.less": [
+    {
+      "type": 0,
+      "value": "Moins"
+    }
+  ],
   "web.tv.detail.live": [
     {
       "type": 0,
       "value": "En direct"
+    }
+  ],
+  "web.tv.detail.more": [
+    {
+      "type": 0,
+      "value": "Plus"
+    }
+  ],
+  "web.tv.detail.onNow": [
+    {
+      "type": 0,
+      "value": "En cours"
+    }
+  ],
+  "web.tv.detail.openInLibrary": [
+    {
+      "type": 0,
+      "value": "Ouvrir dans la bibliothèque"
     }
   ],
   "web.tv.detail.premiere": [
@@ -32463,6 +32517,12 @@
     {
       "type": 1,
       "value": "rating"
+    }
+  ],
+  "web.tv.detail.title": [
+    {
+      "type": 0,
+      "value": "Détails du programme"
     }
   ],
   "web.tv.detail.upNext": [
@@ -32525,6 +32585,12 @@
     {
       "type": 0,
       "value": "Groupes"
+    }
+  ],
+  "web.tv.guide.all": [
+    {
+      "type": 0,
+      "value": "Toutes"
     }
   ],
   "web.tv.guide.channelCount": [
@@ -32612,6 +32678,18 @@
       "value": "Favoris"
     }
   ],
+  "web.tv.guide.filterLabel": [
+    {
+      "type": 0,
+      "value": "Chaînes affichées"
+    }
+  ],
+  "web.tv.guide.hideCollection": [
+    {
+      "type": 0,
+      "value": "Masquer la collection"
+    }
+  ],
   "web.tv.guide.tomorrow": [
     {
       "type": 0,
@@ -32672,6 +32750,12 @@
       "value": "Lecture impossible"
     }
   ],
+  "web.tv.onNow.details": [
+    {
+      "type": 0,
+      "value": "Détails"
+    }
+  ],
   "web.tv.onNow.detailsOf": [
     {
       "type": 0,
@@ -32682,16 +32766,64 @@
       "value": "title"
     }
   ],
+  "web.tv.onNow.layout.cards": [
+    {
+      "type": 0,
+      "value": "Cartes"
+    }
+  ],
+  "web.tv.onNow.layout.label": [
+    {
+      "type": 0,
+      "value": "Disposition"
+    }
+  ],
+  "web.tv.onNow.layout.list": [
+    {
+      "type": 0,
+      "value": "Liste"
+    }
+  ],
+  "web.tv.onNow.layout.shelves": [
+    {
+      "type": 0,
+      "value": "Rangées"
+    }
+  ],
   "web.tv.onNow.loadFailed": [
     {
       "type": 0,
       "value": "Impossible de charger les programmes en cours."
     }
   ],
+  "web.tv.onNow.loading": [
+    {
+      "type": 0,
+      "value": "Chargement des programmes en cours…"
+    }
+  ],
   "web.tv.onNow.new": [
     {
       "type": 0,
       "value": "Inédit"
+    }
+  ],
+  "web.tv.onNow.nothingNext": [
+    {
+      "type": 0,
+      "value": "Rien de programmé ensuite"
+    }
+  ],
+  "web.tv.onNow.offAir": [
+    {
+      "type": 0,
+      "value": "Hors antenne"
+    }
+  ],
+  "web.tv.onNow.otherChannels": [
+    {
+      "type": 0,
+      "value": "Autres chaînes"
     }
   ],
   "web.tv.onNow.reason.noProgram": [
@@ -32781,6 +32913,12 @@
       "pluralType": "cardinal"
     }
   ],
+  "web.tv.onNow.upNext": [
+    {
+      "type": 0,
+      "value": "À suivre"
+    }
+  ],
   "web.tv.picker.all": [
     {
       "type": 0,
@@ -32851,6 +32989,12 @@
       "value": "time"
     }
   ],
+  "web.tv.search.checkingPrograms": [
+    {
+      "type": 0,
+      "value": "Vérification des titres des programmes…"
+    }
+  ],
   "web.tv.search.clear": [
     {
       "type": 0,
@@ -32867,6 +33011,30 @@
     {
       "type": 0,
       "value": "Aucune chaîne ne correspond à votre recherche"
+    }
+  ],
+  "web.tv.search.label": [
+    {
+      "type": 0,
+      "value": "Rechercher des chaînes et des programmes"
+    }
+  ],
+  "web.tv.search.placeholder": [
+    {
+      "type": 0,
+      "value": "Rechercher des chaînes ou des programmes"
+    }
+  ],
+  "web.tv.search.refused.body": [
+    {
+      "type": 0,
+      "value": "Essayez un nom plus court ou moins de mots."
+    }
+  ],
+  "web.tv.search.refused.title": [
+    {
+      "type": 0,
+      "value": "Silo ne peut pas lancer cette recherche"
     }
   ],
   "web.tv.timeZone.button": [
@@ -32891,6 +33059,12 @@
     {
       "type": 0,
       "value": " s’affichent pour ce profil."
+    }
+  ],
+  "web.tv.timeZone.device": [
+    {
+      "type": 0,
+      "value": "Utiliser le fuseau horaire de cet appareil"
     }
   ],
   "web.tv.timeZone.refused": [
@@ -32919,6 +33093,18 @@
     {
       "type": 0,
       "value": "Impossible d’enregistrer le fuseau horaire."
+    }
+  ],
+  "web.tv.timeZone.specific": [
+    {
+      "type": 0,
+      "value": "Choisir un fuseau horaire"
+    }
+  ],
+  "web.tv.timeZone.title": [
+    {
+      "type": 0,
+      "value": "Fuseau horaire"
     }
   ],
   "web.tv.title": [
@@ -32959,6 +33145,22 @@
     {
       "type": 1,
       "value": "type"
+    }
+  ],
+  "web.tv.unavailable.body": [
+    {
+      "type": 0,
+      "value": "Cette fonctionnalité est désactivée sur ce serveur, ou ce profil n’a aucune chaîne."
+    }
+  ],
+  "web.tv.unavailable.title": [
+    {
+      "type": 1,
+      "value": "label"
+    },
+    {
+      "type": 0,
+      "value": " n’est pas disponible"
     }
   ],
   "web.ui.close": [

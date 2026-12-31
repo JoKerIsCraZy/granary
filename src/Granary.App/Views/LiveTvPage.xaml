@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Live TV: what every channel of the profile shows now, as the web's pages/tv/LiveTV.tsx with its On Now view. The header has the
+    day, the time and the zone they are in, and a search; under it the filters and how the channels are listed; then the channels,
+    as cards, as shelves by collection or as rows. A program's details come in from the right (ProgramSheet).
+-->
+<Page
+    x:Class="Granary.App.Views.LiveTvPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:Granary.App.Controls"
+    xmlns:tv="using:Granary.App.Controls.LiveTv"
+    xmlns:vm="using:Granary.Core.ViewModels.LiveTv"
+    xmlns:t="using:Granary.Core.Texts"
+    NavigationCacheMode="Enabled"
+    Background="{StaticResource SiloBackgroundBrush}">
+
+    <Page.Resources>
+        <!-- The web's chip: rounded-full px-3 py-2 13 px semibold; its fill says whether it is in use. -->
+        <Style x:Key="LiveTvChipStyle" TargetType="Button" BasedOn="{StaticResource SiloTvButtonStyle}">
+            <Setter Property="Padding" Value="12,0" />
+            <Setter Property="MinHeight" Value="36" />
+        </Style>
+        <!-- The web's small ghost button, and one of the three layouts. -->
+        <Style x:Key="LiveTvGhostButtonStyle" TargetType="Button" BasedOn="{StaticResource SiloTvButtonStyle}">
+            <Setter Property="Padding" Value="10,0" />
+            <Setter Property="MinHeight" Value="32" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Foreground" Value="{StaticResource SiloForegroundBrush}" />
+        </Style>
+        <Style x:Key="LiveTvLayoutButtonStyle" TargetType="Button" BasedOn="{StaticResource SiloTvButtonStyle}">
+            <Setter Property="Padding" Value="10,0" />
+            <Setter Property="MinHeight" Value="36" />
+        </Style>
+    </Page.Resources>
+
+    <Page.KeyboardAccelerators>
+        <KeyboardAccelerator Modifiers="Control" Key="F" Invoked="OnFocusSearchAccelerator" />
+    </Page.KeyboardAccelerators>
+
+    <Grid>
+        <ScrollViewer x:Name="Scroller" XYFocusKeyboardNavigation="Enabled">
+            <StackPanel x:Name="Body" Padding="48,32,48,48" Spacing="12" SizeChanged="OnBodySizeChanged">
+                <Grid ColumnSpacing="16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <StackPanel VerticalAlignment="Center" Spacing="4">
+                        <TextBlock Text="{x:Bind t:AppText.Get('web.tv.title')}" FontSize="30" LineHeight="36" CharacterSpacing="-25" FontFamily="{StaticResource SiloFontBold}" FontWeight="Bold"
+                                   Foreground="{StaticResource SiloForegroundBrush}" AutomationProperties.HeadingLevel="Level1" />
+                        <StackPanel Orientation="Horizontal" Visibility="{x:Bind ViewModel.ShowsControls, Mode=OneWay}">
+                            <TextBlock Text="{x:Bind ViewModel.DayAndTime, Mode=OneWay}" FontSize="14" VerticalAlignment="Center" FontFamily="{StaticResource SiloFontMedium}" FontWeight="Medium"
+                                       Foreground="{StaticResource SiloForegroundBrush}" />
+                            <TextBlock Text="{x:Bind ViewModel.ChannelCountText, Mode=OneWay}" FontSize="14" VerticalAlignment="Center" Foreground="{StaticResource SiloMutedBrush}" />
+                            <!-- The zone in a few letters: its whole name would wrap the header. -->
+                            <Border Margin="8,0,0,0" CornerRadius="13" BorderThickness="1" BorderBrush="{StaticResource SiloBorderBrush}">
+                                <Button Style="{StaticResource SiloTvButtonStyle}" Background="{StaticResource SiloSurfaceRaisedBrush}" Foreground="{StaticResource SiloForegroundBrush}"
+                                        FontSize="12" MinHeight="24" Padding="10,0" CharacterSpacing="25" Content="{x:Bind ViewModel.ZoneText, Mode=OneWay}" Click="OnZoneClick"
+                                        AutomationProperties.Name="{x:Bind ViewModel.ZoneLabel, Mode=OneWay}" ToolTipService.ToolTip="{x:Bind ViewModel.ZoneLabel, Mode=OneWay}" />
+                            </Border>
+                        </StackPanel>
+                    </StackPanel>
+                    <Grid x:Name="SearchArea" Grid.Column="1" Width="320" VerticalAlignment="Center" Visibility="{x:Bind ViewModel.ShowsControls, Mode=OneWay}">
+                        <controls:SearchField x:Name="SearchBox" Height="40" CornerRadius="20" Padding="38,0" controls:FieldText.IsCentered="True" FontSize="14" MaxLength="200"
+                                              Text="{x:Bind ViewModel.Search, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                              PlaceholderText="{x:Bind t:AppText.Get('web.tv.search.placeholder')}" ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.tv.search.placeholder')}"
+                                              AutomationProperties.Name="{x:Bind t:AppText.Get('web.tv.search.label')}" KeyDown="OnSearchBoxKeyDown" />
+                        <FontIcon Glyph="&#xE721;" FontSize="14" Margin="14,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" Foreground="{StaticResource SiloMutedBrush}"
+                                  IsHitTestVisible="False" AutomationProperties.AccessibilityView="Raw" />
+                        <Button Style="{StaticResource SiloTvButtonStyle}" Width="24" Height="24" Margin="0,0,9,0" HorizontalAlignment="Right" IsTabStop="False" Click="OnClearSearchClick"
+                                Foreground="{StaticResource SiloMutedBrush}" Visibility="{x:Bind ViewModel.HasSearch, Mode=OneWay}"
+                                AutomationProperties.Name="{x:Bind t:AppText.Get('web.tv.search.clear')}" ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.tv.search.clear')}">
+                            <FontIcon Glyph="&#xE711;" FontSize="12" />
+                        </Button>
+                    </Grid>
+                </Grid>
+
+                <Grid ColumnSpacing="8" Visibility="{x:Bind ViewModel.ShowsControls, Mode=OneWay}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <controls:WrapPanel HorizontalSpacing="6" VerticalSpacing="6" VerticalAlignment="Center" AutomationProperties.Name="{x:Bind t:AppText.Get('web.tv.guide.filterLabel')}">
+                        <Button x:Name="AllChip" Style="{StaticResource LiveTvChipStyle}" Command="{x:Bind ViewModel.ShowAllCommand}" Background="{x:Bind Fill(ViewModel.ShowsAll), Mode=OneWay}"
+                                Foreground="{x:Bind Ink(ViewModel.ShowsAll), Mode=OneWay}" AutomationProperties.Name="{x:Bind Counted('web.tv.guide.all', ViewModel.ChannelCount), Mode=OneWay}"
+                                AutomationProperties.ItemStatus="{x:Bind Status(ViewModel.ShowsAll), Mode=OneWay}">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <TextBlock Text="{x:Bind t:AppText.Get('web.tv.guide.all')}" />
+                                <TextBlock Text="{x:Bind Count(ViewModel.ChannelCount), Mode=OneWay}" Visibility="{x:Bind HasCount(ViewModel.ChannelCount), Mode=OneWay}" FontSize="12"
+                                           FontFamily="{StaticResource SiloFontMedium}" FontWeight="Medium" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
+                        <Button Style="{StaticResource LiveTvChipStyle}" Command="{x:Bind ViewModel.ShowFavoritesCommand}" Background="{x:Bind Fill(ViewModel.FavoritesOnly), Mode=OneWay}"
+                                Foreground="{x:Bind Ink(ViewModel.FavoritesOnly), Mode=OneWay}" AutomationProperties.Name="{x:Bind Counted('web.tv.guide.favorites', ViewModel.FavoriteCount), Mode=OneWay}"
+                                AutomationProperties.ItemStatus="{x:Bind Status(ViewModel.FavoritesOnly), Mode=OneWay}">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <FontIcon Glyph="{x:Bind Star(ViewModel.FavoritesOnly), Mode=OneWay}" FontSize="14" />
+                                <TextBlock Text="{x:Bind t:AppText.Get('web.tv.guide.favorites')}" />
+                                <TextBlock Text="{x:Bind Count(ViewModel.FavoriteCount), Mode=OneWay}" Visibility="{x:Bind HasCount(ViewModel.FavoriteCount), Mode=OneWay}" FontSize="12"
+                                           FontFamily="{StaticResource SiloFontMedium}" FontWeight="Medium" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
+                    </controls:WrapPanel>
+
+                    <controls:WrapPanel x:Name="Tools" Grid.Column="1" HorizontalSpacing="8" VerticalSpacing="6" VerticalAlignment="Center">
+                        <Button Style="{StaticResource LiveTvChipStyle}" Background="{x:Bind Fill(ViewModel.HasKind), Mode=OneWay}" Foreground="{x:Bind Ink(ViewModel.HasKind), Mode=OneWay}"
+                                Click="OnKindClick" AutomationProperties.Name="{x:Bind ViewModel.KindLabel, Mode=OneWay}" ToolTipService.ToolTip="{x:Bind ViewModel.KindLabel, Mode=OneWay}">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <FontIcon Glyph="&#xE8EC;" FontSize="14" />
+                                <TextBlock Text="{x:Bind ViewModel.KindText, Mode=OneWay}" />
+                            </StackPanel>
+                        </Button>
+                        <!-- The name opens the picker again; the cross takes the collection or the group off. -->
+                        <Border CornerRadius="18" Background="{StaticResource SiloPrimaryBrush}" Visibility="{x:Bind ViewModel.HasChosen, Mode=OneWay}">
+                            <StackPanel Orientation="Horizontal">
+                                <Button Style="{StaticResource LiveTvChipStyle}" Padding="12,0,6,0" Foreground="{StaticResource SiloOnPrimaryBrush}" Click="OnPickerClick"
+                                        AutomationProperties.Name="{x:Bind ViewModel.ChosenName, Mode=OneWay}">
+                                    <StackPanel Orientation="Horizontal" Spacing="6">
+                                        <FontIcon Glyph="&#xE71C;" FontSize="14" />
+                                        <TextBlock Text="{x:Bind ViewModel.ChosenName, Mode=OneWay}" MaxWidth="190" TextTrimming="CharacterEllipsis" />
+                                    </StackPanel>
+                                </Button>
+                                <Button Style="{StaticResource LiveTvChipStyle}" Padding="4,0,10,0" Foreground="{StaticResource SiloOnPrimaryBrush}" Command="{x:Bind ViewModel.RemoveChosenCommand}"
+                                        AutomationProperties.Name="{x:Bind ViewModel.RemoveLabel, Mode=OneWay}" ToolTipService.ToolTip="{x:Bind ViewModel.RemoveLabel, Mode=OneWay}">
+                                    <FontIcon Glyph="&#xE711;" FontSize="11" />
+                                </Button>
+                            </StackPanel>
+                        </Border>
+                        <Button Style="{StaticResource LiveTvChipStyle}" Background="{StaticResource SiloSurfaceRaisedBrush}" Foreground="{StaticResource SiloMutedBrush}" Click="OnPickerClick"
+                                Visibility="{x:Bind ViewModel.OffersPicker, Mode=OneWay}" AutomationProperties.Name="{x:Bind ViewModel.PickerTitle, Mode=OneWay}"
+                                ToolTipService.ToolTip="{x:Bind ViewModel.PickerTitle, Mode=OneWay}">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <FontIcon Glyph="&#xE71C;" FontSize="14" />
+                                <TextBlock x:Name="PickerText" Text="{x:Bind ViewModel.PickerTitle, Mode=OneWay}" />
+                            </StackPanel>
+                        </Button>
+                        <Button Style="{StaticResource LiveTvGhostButtonStyle}" Command="{x:Bind ViewModel.HideCollectionCommand}" Visibility="{x:Bind ViewModel.CanHideCollection, Mode=OneWay}"
+                                AutomationProperties.Name="{x:Bind t:AppText.Get('web.tv.guide.hideCollection')}" ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.tv.guide.hideCollection')}">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <FontIcon Glyph="&#xED1A;" FontSize="16" />
+                                <TextBlock x:Name="HideText" Text="{x:Bind t:AppText.Get('web.tv.guide.hideCollection')}" />
+                            </StackPanel>
+                        </Button>
+                        <Button Style="{StaticResource LiveTvGhostButtonStyle}" Click="OnManageCollectionsClick" AutomationProperties.Name="{x:Bind t:AppText.Get('web.tv.collections.manage')}"
+                                ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.tv.collections.manage')}">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <FontIcon Glyph="&#xE8B7;" FontSize="16" />
+                                <TextBlock x:Name="ManageText" Text="{x:Bind t:AppText.Get('web.tv.collections.manage')}" />
+                            </StackPanel>
+                        </Button>
+                        <Border CornerRadius="21" BorderThickness="1" BorderBrush="{StaticResource SiloBorderBrush}" Background="{StaticResource SiloSurfaceRaisedBrush}" Padding="2">
+                            <StackPanel Orientation="Horizontal" AutomationProperties.Name="{x:Bind t:AppText.Get('web.tv.onNow.layout.label')}">
+                                <Button Style="{StaticResource LiveTvLayoutButtonStyle}" Click="OnCardsClick" Background="{x:Bind LayoutFill(ViewModel.IsCards), Mode=OneWay}"
+                                        Foreground="{x:Bind Ink(ViewModel.IsCards), Mode=OneWay}" AutomationProperties.ItemStatus="{x:Bind Status(ViewModel.IsCards), Mode=OneWay}"
+                                        AutomationProperties.Name="{x:Bind t:AppText.Get('web.tv.onNow.layout.cards')}" ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.tv.onNow.layout.cards')}">
+                                    <StackPanel Orientation="Horizontal" Spacing="6">
+                                        <FontIcon Glyph="&#xF0E2;" FontSize="16" />
+                                        <TextBlock x:Name="CardsText" Text="{x:Bind t:AppText.Get('web.tv.onNow.layout.cards')}" />
+                                    </StackPanel>
+                                </Button>
+                                <Button Style="{StaticResource LiveTvLayoutButtonStyle}" Click="OnShelvesClick" Background="{x:Bind LayoutFill(ViewModel.IsShelves), Mode=OneWay}"
+                                        Foreground="{x:Bind Ink(ViewModel.IsShelves), Mode=OneWay}" AutomationProperties.ItemStatus="{x:Bind Status(ViewModel.IsShelves), Mode=OneWay}"
+                                        AutomationProperties.Name="{x:Bind t:AppText.Get('web.tv.onNow.layout.shelves')}" ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.tv.onNow.layout.shelves')}">
+                                    <StackPanel Orientation="Horizontal" Spacing="6">
+                                        <FontIcon Glyph="&#xE7C4;" FontSize="16" />
+                                        <TextBlock x:Name="ShelvesText" Text="{x:Bind t:AppText.Get('web.tv.onNow.layout.shelves')}" />
+                                    </StackPanel>
+                                </Button>
+                                <Button Style="{StaticResource LiveTvLayoutButtonStyle}" Click="OnListClick" Background="{x:Bind LayoutFill(ViewModel.IsList), Mode=OneWay}"
+                                        Foreground="{x:Bind Ink(ViewModel.IsList), Mode=OneWay}" AutomationProperties.ItemStatus="{x:Bind Status(ViewModel.IsList), Mode=OneWay}"
+                                        AutomationProperties.Name="{x:Bind t:AppText.Get('web.tv.onNow.layout.list')}" ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.tv.onNow.layout.list')}">
+                                    <StackPanel Orientation="Horizontal" Spacing="6">
+                                        <FontIcon Glyph="&#xE8FD;" FontSize="16" />
+                                        <TextBlock x:Name="ListText" Text="{x:Bind t:AppText.Get('web.tv.onNow.layout.list')}" />
+                                    </StackPanel>
+                                </Button>
+                            </StackPanel>
+                        </Border>
+                    </controls:WrapPanel>
+                </Grid>
+
+                <!-- "News is hidden" with Undo, or what could not be saved: the web says it in a toast. -->
+                <Border Visibility="{x:Bind ViewModel.HasNotice, Mode=OneWay}" CornerRadius="12" BorderThickness="1" BorderBrush="{StaticResource SiloBorderBrush}"
+                        Background="{StaticResource SiloSurfaceRaisedBrush}" Padding="16,8,8,8">
+                    <Grid ColumnSpacing="8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="{x:Bind ViewModel.Notice, Mode=OneWay}" FontSize="14" LineHeight="20" TextWrapping="Wrap" FontFamily="{StaticResource SiloFontMedium}" FontWeight="Medium"
+                                       Foreground="{x:Bind NoticeBrush(ViewModel.NoticeFailed), Mode=OneWay}" />
+                            <TextBlock Text="{x:Bind ViewModel.NoticeHint, Mode=OneWay}" Visibility="{x:Bind HasText(ViewModel.NoticeHint), Mode=OneWay}" FontSize="13" LineHeight="18"
+                                       TextWrapping="Wrap" Foreground="{StaticResource SiloMutedBrush}" />
+                        </StackPanel>
+                        <Button Grid.Column="1" Style="{StaticResource LiveTvGhostButtonStyle}" Content="{x:Bind t:AppText.Get('web.tv.collections.undo')}" Command="{x:Bind ViewModel.UndoCommand}"
+                                Visibility="{x:Bind ViewModel.CanUndo, Mode=OneWay}" VerticalAlignment="Center" />
+                        <Button Grid.Column="2" Style="{StaticResource SiloTvButtonStyle}" Width="32" Height="32" Command="{x:Bind ViewModel.DismissNoticeCommand}" VerticalAlignment="Center"
+                                AutomationProperties.Name="{x:Bind t:AppText.Get('granary.notice.dismiss')}" ToolTipService.ToolTip="{x:Bind t:AppText.Get('granary.notice.dismiss')}">
+                            <FontIcon Glyph="&#xE711;" FontSize="12" />
+                        </Button>
+                    </Grid>
+                </Border>
+
+                <TextBlock Text="{x:Bind t:AppText.Get('web.tv.search.checkingPrograms')}" Visibility="{x:Bind ViewModel.IsSearchPartial, Mode=OneWay}" FontSize="14" LineHeight="20"
+                           Foreground="{StaticResource SiloMutedBrush}" />
+
+                <Grid>
+                    <tv:TvMessage Visibility="{x:Bind ViewModel.IsUnavailable, Mode=OneWay}" Title="{x:Bind UnavailableTitle}" Text="{x:Bind t:AppText.Get('web.tv.unavailable.body')}" />
+                    <tv:TvMessage Visibility="{x:Bind Fails(ViewModel.HasError, ViewModel.IsSearchRefused), Mode=OneWay}" Text="{x:Bind ViewModel.Message, Mode=OneWay}"
+                                  Action="{x:Bind t:AppText.Get('common.tryAgain')}" Command="{x:Bind ViewModel.RetryCommand}" />
+                    <tv:TvMessage Visibility="{x:Bind ViewModel.IsSearchRefused, Mode=OneWay}" Title="{x:Bind t:AppText.Get('web.tv.search.refused.title')}"
+                                  Text="{x:Bind t:AppText.Get('web.tv.search.refused.body')}" Action="{x:Bind t:AppText.Get('web.tv.search.clear')}" Command="{x:Bind ViewModel.ClearSearchCommand}" />
+                    <tv:TvMessage Visibility="{x:Bind ViewModel.IsEmpty, Mode=OneWay}" Title="{x:Bind ViewModel.EmptyTitle, Mode=OneWay}" Text="{x:Bind ViewModel.EmptyText, Mode=OneWay}"
+                                  Action="{x:Bind ViewModel.EmptyAction, Mode=OneWay}" Command="{x:Bind ViewModel.LeaveEmptyCommand}" />
+                    <StackPanel>
+                        <ItemsRepeater ItemsSource="{x:Bind ViewModel.Shelves}" Visibility="{x:Bind ViewModel.IsShelved, Mode=OneWay}" VerticalCacheLength="0.5">
+                            <ItemsRepeater.Layout>
+                                <StackLayout Spacing="32" />
+                            </ItemsRepeater.Layout>
+                            <ItemsRepeater.ItemTemplate>
+                                <DataTemplate x:DataType="vm:OnNowShelfViewModel">
+                                    <Grid>
+                                        <tv:OnNowShelf Shelf="{x:Bind}" />
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsRepeater.ItemTemplate>
+                        </ItemsRepeater>
+                        <tv:OnNowShelfTitle Margin="0,32,0,12" Visibility="{x:Bind ViewModel.ShowsOtherShelf, Mode=OneWay}" Title="{x:Bind t:AppText.Get('web.tv.onNow.otherChannels')}"
+                                            Count="{x:Bind ViewModel.OtherCountText, Mode=OneWay}" />
+                        <tv:OnNowChannels Visibility="{x:Bind ShowsChannels(ViewModel.State, ViewModel.ShowsOtherShelf, ViewModel.IsShelved), Mode=OneWay}"
+                                          List="{x:Bind ViewModel.List, Mode=OneWay}" IsRows="{x:Bind ViewModel.IsList, Mode=OneWay}" />
+                    </StackPanel>
+                </Grid>
+            </StackPanel>
+        </ScrollViewer>
+
+        <tv:ProgramSheet x:Name="Sheet" Details="{x:Bind ViewModel.Details, Mode=OneWay}" CloseCommand="{x:Bind ViewModel.CloseDetailsCommand}" FocusLost="OnSheetFocusLost" />
+    </Grid>
+</Page>

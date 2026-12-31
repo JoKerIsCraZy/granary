@@ -694,6 +694,11 @@ A favorite turns on every card of the channel at once and turns back if the serv
 forgets the revision it held, since the write moved it, and reads the lineup once. `ProgramDetailsViewModel` walks the
 programs it read by the clock (`TvProgramTimes.PlayingAt`) and asks the server again only when that list has run out.
 
+In the App, `OnNowChannels` and `OnNowShelf` tell their list which cards are on screen (`OnNowList.SetShown`) and have the next
+page read as the end comes near. A channel without a color of its own takes one from its logo (`LogoPalette` in Core counts the
+pixels `LogoPalettes` decodes), as the web does. The details lie over the page as `IPageOverlay`, which the window closes
+first on every way back.
+
 ## Artwork
 
 `ArtworkLoader` (Granary.Core) loads every catalog image the app shows; the controls only decode its

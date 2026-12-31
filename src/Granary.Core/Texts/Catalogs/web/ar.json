@@ -36872,6 +36872,12 @@
       "value": " من المفضلة"
     }
   ],
+  "web.tv.collections.description": [
+    {
+      "type": 0,
+      "value": "أوقف مجموعة لإزالة قنواتها من دليلك. تبقى القنوات المفضلة."
+    }
+  ],
   "web.tv.collections.empty": [
     {
       "type": 0,
@@ -36910,10 +36916,28 @@
       "value": "تعذّر تحميل المجموعات."
     }
   ],
+  "web.tv.collections.manage": [
+    {
+      "type": 0,
+      "value": "إدارة المجموعات"
+    }
+  ],
   "web.tv.collections.saveFailed": [
     {
       "type": 0,
       "value": "تعذّر تحديث المجموعة."
+    }
+  ],
+  "web.tv.collections.title": [
+    {
+      "type": 0,
+      "value": "المجموعات"
+    }
+  ],
+  "web.tv.collections.undo": [
+    {
+      "type": 0,
+      "value": "تراجع"
     }
   ],
   "web.tv.collections.undoFailed": [
@@ -37000,10 +37024,40 @@
       "value": "channel"
     }
   ],
+  "web.tv.detail.credits": [
+    {
+      "type": 0,
+      "value": "طاقم العمل"
+    }
+  ],
+  "web.tv.detail.less": [
+    {
+      "type": 0,
+      "value": "أقل"
+    }
+  ],
   "web.tv.detail.live": [
     {
       "type": 0,
       "value": "مباشر"
+    }
+  ],
+  "web.tv.detail.more": [
+    {
+      "type": 0,
+      "value": "المزيد"
+    }
+  ],
+  "web.tv.detail.onNow": [
+    {
+      "type": 0,
+      "value": "يُعرض الآن"
+    }
+  ],
+  "web.tv.detail.openInLibrary": [
+    {
+      "type": 0,
+      "value": "الفتح في المكتبة"
     }
   ],
   "web.tv.detail.premiere": [
@@ -37020,6 +37074,12 @@
     {
       "type": 1,
       "value": "rating"
+    }
+  ],
+  "web.tv.detail.title": [
+    {
+      "type": 0,
+      "value": "تفاصيل البرنامج"
     }
   ],
   "web.tv.detail.upNext": [
@@ -37086,6 +37146,12 @@
     {
       "type": 0,
       "value": "الفئات"
+    }
+  ],
+  "web.tv.guide.all": [
+    {
+      "type": 0,
+      "value": "الكل"
     }
   ],
   "web.tv.guide.channelCount": [
@@ -37197,6 +37263,18 @@
       "value": "المفضلة"
     }
   ],
+  "web.tv.guide.filterLabel": [
+    {
+      "type": 0,
+      "value": "القنوات المعروضة"
+    }
+  ],
+  "web.tv.guide.hideCollection": [
+    {
+      "type": 0,
+      "value": "إخفاء المجموعة"
+    }
+  ],
   "web.tv.guide.tomorrow": [
     {
       "type": 0,
@@ -37257,6 +37335,12 @@
       "value": "يتعذّر التشغيل"
     }
   ],
+  "web.tv.onNow.details": [
+    {
+      "type": 0,
+      "value": "التفاصيل"
+    }
+  ],
   "web.tv.onNow.detailsOf": [
     {
       "type": 0,
@@ -37267,16 +37351,64 @@
       "value": "title"
     }
   ],
+  "web.tv.onNow.layout.cards": [
+    {
+      "type": 0,
+      "value": "بطاقات"
+    }
+  ],
+  "web.tv.onNow.layout.label": [
+    {
+      "type": 0,
+      "value": "التخطيط"
+    }
+  ],
+  "web.tv.onNow.layout.list": [
+    {
+      "type": 0,
+      "value": "قائمة"
+    }
+  ],
+  "web.tv.onNow.layout.shelves": [
+    {
+      "type": 0,
+      "value": "رفوف"
+    }
+  ],
   "web.tv.onNow.loadFailed": [
     {
       "type": 0,
       "value": "تعذّر تحميل ما يُعرض الآن."
     }
   ],
+  "web.tv.onNow.loading": [
+    {
+      "type": 0,
+      "value": "جارٍ تحميل ما يُعرض الآن…"
+    }
+  ],
   "web.tv.onNow.new": [
     {
       "type": 0,
       "value": "جديد"
+    }
+  ],
+  "web.tv.onNow.nothingNext": [
+    {
+      "type": 0,
+      "value": "لا شيء مجدول بعد ذلك"
+    }
+  ],
+  "web.tv.onNow.offAir": [
+    {
+      "type": 0,
+      "value": "خارج البث"
+    }
+  ],
+  "web.tv.onNow.otherChannels": [
+    {
+      "type": 0,
+      "value": "قنوات أخرى"
     }
   ],
   "web.tv.onNow.reason.noProgram": [
@@ -37402,6 +37534,12 @@
       "pluralType": "cardinal"
     }
   ],
+  "web.tv.onNow.upNext": [
+    {
+      "type": 0,
+      "value": "التالي"
+    }
+  ],
   "web.tv.picker.all": [
     {
       "type": 0,
@@ -37472,6 +37610,12 @@
       "value": "time"
     }
   ],
+  "web.tv.search.checkingPrograms": [
+    {
+      "type": 0,
+      "value": "جارٍ التحقق من عناوين البرامج…"
+    }
+  ],
   "web.tv.search.clear": [
     {
       "type": 0,
@@ -37488,6 +37632,30 @@
     {
       "type": 0,
       "value": "لا توجد قنوات تطابق بحثك"
+    }
+  ],
+  "web.tv.search.label": [
+    {
+      "type": 0,
+      "value": "البحث في القنوات والبرامج"
+    }
+  ],
+  "web.tv.search.placeholder": [
+    {
+      "type": 0,
+      "value": "ابحث في القنوات أو البرامج"
+    }
+  ],
+  "web.tv.search.refused.body": [
+    {
+      "type": 0,
+      "value": "جرّب اسمًا أقصر أو كلمات أقل."
+    }
+  ],
+  "web.tv.search.refused.title": [
+    {
+      "type": 0,
+      "value": "يتعذّر على Silo البحث عن ذلك"
     }
   ],
   "web.tv.timeZone.button": [
@@ -37512,6 +37680,12 @@
     {
       "type": 0,
       "value": " لهذا الملف الشخصي."
+    }
+  ],
+  "web.tv.timeZone.device": [
+    {
+      "type": 0,
+      "value": "استخدام المنطقة الزمنية لهذا الجهاز"
     }
   ],
   "web.tv.timeZone.refused": [
@@ -37540,6 +37714,18 @@
     {
       "type": 0,
       "value": "تعذّر حفظ المنطقة الزمنية."
+    }
+  ],
+  "web.tv.timeZone.specific": [
+    {
+      "type": 0,
+      "value": "اختيار منطقة زمنية"
+    }
+  ],
+  "web.tv.timeZone.title": [
+    {
+      "type": 0,
+      "value": "المنطقة الزمنية"
     }
   ],
   "web.tv.title": [
@@ -37580,6 +37766,22 @@
     {
       "type": 1,
       "value": "type"
+    }
+  ],
+  "web.tv.unavailable.body": [
+    {
+      "type": 0,
+      "value": "الميزة معطّلة على هذا الخادم، أو لا توجد قنوات لهذا الملف الشخصي."
+    }
+  ],
+  "web.tv.unavailable.title": [
+    {
+      "type": 1,
+      "value": "label"
+    },
+    {
+      "type": 0,
+      "value": " غير متاح"
     }
   ],
   "web.ui.close": [

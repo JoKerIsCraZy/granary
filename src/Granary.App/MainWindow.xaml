@@ -175,6 +175,12 @@
                         <FontIcon Glyph="&#xE787;" />
                     </NavigationViewItem.Icon>
                 </NavigationViewItem>
+                <!-- Only while the server has Live TV for the profile. -->
+                <NavigationViewItem Content="{x:Bind t:AppText.Get('web.tv.title')}" Tag="LiveTv">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE7F4;" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
                 <!--
                     Hidden when the server has no inbox for the profile; the unread count beside it in the accent, as the web's
                     primary (components/AppSidebar.tsx), its number in the label drawn on the accent.

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    One shelf of On Now, as the web's ShelfCards.tsx: its name and how many channels it holds, "See all" for a longer one, and
+    its first cards side by side, which scroll on to the window's edge.
+-->
+<UserControl
+    x:Class="Granary.App.Controls.LiveTv.OnNowShelf"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:Granary.App.Controls"
+    xmlns:tv="using:Granary.App.Controls.LiveTv"
+    xmlns:vm="using:Granary.Core.ViewModels.LiveTv"
+    xmlns:t="using:Granary.Core.Texts"
+    IsTabStop="False">
+
+    <StackPanel Spacing="12">
+        <Grid ColumnSpacing="8" MinHeight="36">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <tv:OnNowShelfTitle Title="{x:Bind Shelf.Name, Mode=OneWay}" Count="{x:Bind Shelf.CountText, Mode=OneWay}" VerticalAlignment="Center" />
+            <Button Grid.Column="1" Style="{StaticResource SiloTvButtonStyle}" FontSize="14" Foreground="{StaticResource SiloMutedBrush}" Padding="6,4" VerticalAlignment="Center"
+                    controls:Pill.IsEnabled="False" CornerRadius="6" Content="{x:Bind Shelf.SeeAllText, Mode=OneWay}" Command="{x:Bind Shelf.SeeAllCommand, Mode=OneWay}"
+                    Visibility="{x:Bind Shelf.HasMoreThanShown, Mode=OneWay}" AutomationProperties.Name="{x:Bind Shelf.SeeAllLabel, Mode=OneWay}" />
+            <!-- For the mouse: touch and touchpads scroll the row itself, and the arrow keys go through its cards. -->
+            <StackPanel x:Name="Arrows" Grid.Column="2" Orientation="Horizontal" Spacing="4" Visibility="Collapsed">
+                <Button x:Name="PreviousButton" Style="{StaticResource SiloTvButtonStyle}" Width="36" Height="36" IsTabStop="False" Click="OnPreviousClick"
+                        AutomationProperties.Name="{x:Bind t:AppText.Get('web.common.ui.carousel.scrollLeft')}">
+                    <FontIcon Glyph="&#xE76B;" FontSize="14" />
+                </Button>
+                <Button x:Name="NextButton" Style="{StaticResource SiloTvButtonStyle}" Width="36" Height="36" IsTabStop="False" Click="OnNextClick"
+                        AutomationProperties.Name="{x:Bind t:AppText.Get('web.common.ui.carousel.scrollRight')}">
+                    <FontIcon Glyph="&#xE76C;" FontSize="14" />
+                </Button>
+            </StackPanel>
+        </Grid>
+
+        <Grid x:Name="Track">
+            <ScrollView x:Name="Scroller" ContentOrientation="Horizontal" HorizontalScrollMode="Enabled" HorizontalScrollBarVisibility="Hidden"
+                        VerticalScrollMode="Disabled" VerticalScrollBarVisibility="Hidden" ViewChanged="OnViewChanged" SizeChanged="OnScrollerSizeChanged"
+                        ExtentChanged="OnExtentChanged" controls:WheelScrollsPage.IsEnabled="True">
+                <ItemsRepeater x:Name="Items" HorizontalCacheLength="1">
+                    <ItemsRepeater.Layout>
+                        <StackLayout Orientation="Horizontal" Spacing="20" />
+                    </ItemsRepeater.Layout>
+                    <ItemsRepeater.ItemTemplate>
+                        <DataTemplate x:DataType="vm:OnNowCardViewModel">
+                            <Button Style="{StaticResource SiloCardButtonStyle}" Width="296" VerticalAlignment="Top" Command="{x:Bind ShowDetailsCommand}"
+                                    AutomationProperties.Name="{x:Bind Label, Mode=OneWay}">
+                                <tv:OnNowCard Card="{x:Bind}" />
+                            </Button>
+                        </DataTemplate>
+                    </ItemsRepeater.ItemTemplate>
+                </ItemsRepeater>
+            </ScrollView>
+            <!-- As many places as cards will come, four at most. -->
+            <StackPanel x:Name="Places" Orientation="Horizontal" Spacing="20" Visibility="Collapsed" />
+        </Grid>
+        <tv:TvMessage x:Name="Failure" Action="{x:Bind t:AppText.Get('common.tryAgain')}" Visibility="Collapsed" />
+    </StackPanel>
+</UserControl>

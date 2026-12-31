@@ -245,6 +245,25 @@ public sealed class LiveTvViewModelTests : IDisposable
     }
 
     [Fact]
+    public async Task ACollectionsDialogClosedWhileItReads_JustStops()
+    {
+        _harness.Fill(3);
+        var page = await _harness.OpenAsync();
+        _harness.Library.Silo.OnUrl(HttpMethod.Get, LiveTvHarness.Collections, async (_, token) =>
+        {
+            await Task.Delay(Timeout.Infinite, token);
+            return new HttpResponseMessage();
+        });
+        var dialog = page.NewCollections();
+
+        var loading = dialog.LoadCommand.ExecuteAsync(null);
+        dialog.LoadCommand.Cancel();
+        await loading;
+
+        Assert.True(dialog is { IsLoading: true, HasMessage: false });
+    }
+
+    [Fact]
     public async Task AServerWhoseTvIsOff_SaysSo_AndThePageComesBackWithIt()
     {
         _harness.Fill(3);
