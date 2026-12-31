@@ -41,6 +41,7 @@ Licenses as declared in each package's `.nuspec`:
 | DiscordRichPresence | 1.6.1.70 | MIT, © Lachee (<https://github.com/Lachee/discord-rpc-csharp>) | App (the Discord status, docs/architecture.md); `DiscordRPC.dll` ships with every build |
 | Newtonsoft.Json | 13.0.1 | MIT, © James Newton-King (<https://github.com/JamesNK/Newtonsoft.Json>) | App, through DiscordRichPresence, which writes Discord's messages with it; `Newtonsoft.Json.dll` ships with every build |
 | QRCoder | 1.8.1 | MIT | App (QR code for device sign-in) |
+| SharpCompress | 0.50.12 | MIT, © Adam Hathcock | Core (in-memory CBR comic pages) |
 | Velopack | 1.2.161 | MIT | App (setup and updates, docs/release.md); its setup, updater and launcher (`Setup.exe`, `Update.exe`) ship with every release |
 | Microsoft.Extensions.DependencyInjection(.Abstractions), .Http, .Logging(.Abstractions) | 10.0.13 | MIT | Core, Player, App |
 | System.Security.Cryptography.ProtectedData | 10.0.13 | MIT | Core |
@@ -74,6 +75,32 @@ contributors grant it for their code in [PLATFORM-EXCEPTION.md](PLATFORM-EXCEPTI
 Silo's own permission, in the `PLATFORM-EXCEPTION.md` of each Silo repository: Silo Media L.L.C. grants it for the code
 it holds copyright in, and Silo's contributors for their contributions, as that file sets out (see Silo below). Granary's
 Corresponding Source therefore need not include the Windows App SDK's source.
+
+## SharpCompress
+
+<https://github.com/adamhathcock/sharpcompress>
+
+The MIT License (MIT)
+
+Copyright (c) 2014  Adam Hathcock
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
 
 ## Plus Jakarta Sans (bundled font)
 
@@ -139,7 +166,7 @@ translations, as Silo publishes them for its web client. They are not translatio
 | | |
 |---|---|
 | Source | `web/src/locales/<tag>.json` of <https://github.com/Silo-Server/silo-server> |
-| Commit | `35f5e022f817f3d57bc22e9a087c0c7a1d62f508` (2026-12-13), with each file's SHA-256 pinned in `texts.lock.json` |
+| Commit | `df1ec5d0ae8096d87f31bf7dc199907afc815bb7` (2026-12-30), with each file's SHA-256 pinned in `texts.lock.json` |
 | Languages | `en`, `de`, `es`, `fr`, `pt-BR`, `ja`, `zh-Hans`, `ar` |
 | Changes | Trimmed to the keys Granary uses (`src/Granary.Core/Texts/Catalogs/web-keys.txt`); each message is unchanged |
 | Copyright | Copyright (C) 2026 Silo Media L.L.C. and contributors |

@@ -210,7 +210,7 @@ public sealed partial class LanguageSettingsViewModel : ObservableObject
                 _sources[key] = value.Source;
             }
             EffectiveSetting? Get(string key) => values.GetValueOrDefault(key);
-            (SpokenLanguageChoices, var spoken) = Language(SpokenLanguageChoices, SettingValues.Text(Get(SettingKeys.AudioLanguage)));
+            (SpokenLanguageChoices, var spoken) = Language(SpokenLanguageChoices, SpokenTag(SettingValues.Text(Get(SettingKeys.AudioLanguage))));
             SelectedSpokenLanguage = spoken;
             (SubtitleLanguageChoices, var subtitle) = Language(SubtitleLanguageChoices, SettingValues.Text(Get(SettingKeys.SubtitleLanguage)));
             SelectedSubtitleLanguage = subtitle;
@@ -233,6 +233,10 @@ public sealed partial class LanguageSettingsViewModel : ObservableObject
         }
     }
 
+    // Each title's original language has names of its own in older choices and Jellyfin's; it is what no choice means (the
+    // settings manifest's revision 35), so they show as that row, as on the web.
+    private static string? SpokenTag(string? tag) => tag?.ToLowerInvariant() is "x-silo-original" or "original" ? null : tag;
+
     // A tag the list does not have (another client's) joins it, so the select shows it as itself.
     private static (IReadOnlyList<SettingChoice> Choices, SettingChoice Selected) Language(IReadOnlyList<SettingChoice> choices, string? tag)
     {
@@ -248,7 +252,7 @@ public sealed partial class LanguageSettingsViewModel : ObservableObject
         return ([choices[0], .. choices.Skip(1).Append(added).OrderBy(c => c.Label, StringComparer.CurrentCulture)], added);
     }
 
-    // "No preference" and "None" clear the profile's value (and this device's), so the setting inherits again.
+    // "Original language" and "None" clear the profile's value (and this device's), so the setting inherits again.
     partial void OnSelectedSpokenLanguageChanged(SettingChoice? value)
     {
         if (value is not null)
