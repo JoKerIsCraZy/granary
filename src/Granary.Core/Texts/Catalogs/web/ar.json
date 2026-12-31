@@ -2611,6 +2611,982 @@
       }
     }
   ],
+  "web.admin.common.deviceConnections.bufferingAction.accepted": [
+    {
+      "type": 0,
+      "value": "خُفّضت عند الطلب"
+    }
+  ],
+  "web.admin.common.deviceConnections.bufferingAction.cantLower": [
+    {
+      "type": 0,
+      "value": "تعذّر التخفيض"
+    }
+  ],
+  "web.admin.common.deviceConnections.bufferingAction.ignored": [
+    {
+      "type": 0,
+      "value": "رُصد تخزين مؤقت، والتخفيض معطّل"
+    }
+  ],
+  "web.admin.common.deviceConnections.bufferingAction.kept": [
+    {
+      "type": 0,
+      "value": "أُبقيت الجودة عند الطلب"
+    }
+  ],
+  "web.admin.common.deviceConnections.bufferingAction.lowered": [
+    {
+      "type": 0,
+      "value": "خُفّضت تلقائيًا"
+    }
+  ],
+  "web.admin.common.deviceConnections.bufferingAction.none": [
+    {
+      "type": 0,
+      "value": "لا إجراء للتخزين المؤقت"
+    }
+  ],
+  "web.admin.common.deviceConnections.bufferingAction.restored": [
+    {
+      "type": 0,
+      "value": "استُعيدت الجودة"
+    }
+  ],
+  "web.admin.common.deviceConnections.bufferingAction.timedOut": [
+    {
+      "type": 0,
+      "value": "لم يُرد على المطالبة"
+    }
+  ],
+  "web.admin.common.deviceConnections.bufferingSeconds": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "zero": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " ثانية من التخزين المؤقت"
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " ثانية من التخزين المؤقت"
+            }
+          ]
+        },
+        "two": {
+          "value": [
+            {
+              "type": 0,
+              "value": "ثانيتان من التخزين المؤقت"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " ثوانٍ من التخزين المؤقت"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " ثانيةً من التخزين المؤقت"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " ثانية من التخزين المؤقت"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.deviceConnections.clearLimit": [
+    {
+      "type": 0,
+      "value": "مسح الحد"
+    }
+  ],
+  "web.admin.common.deviceConnections.direct": [
+    {
+      "type": 0,
+      "value": "مباشر"
+    }
+  ],
+  "web.admin.common.deviceConnections.latestPlayback": [
+    {
+      "type": 0,
+      "value": "آخر تشغيل: "
+    },
+    {
+      "type": 1,
+      "value": "summary"
+    }
+  ],
+  "web.admin.common.deviceConnections.learnedLimit": [
+    {
+      "type": 0,
+      "value": "محدود بـ "
+    },
+    {
+      "type": 1,
+      "value": "rate"
+    },
+    {
+      "type": 0,
+      "value": " بعد التخزين المؤقت · حتى "
+    },
+    {
+      "type": 1,
+      "value": "until"
+    }
+  ],
+  "web.admin.common.deviceConnections.local": [
+    {
+      "type": 0,
+      "value": "الشبكة المحلية"
+    }
+  ],
+  "web.admin.common.deviceConnections.playbackSample": [
+    {
+      "type": 0,
+      "value": "أسرع من "
+    },
+    {
+      "type": 1,
+      "value": "rate"
+    },
+    {
+      "type": 0,
+      "value": " · رُصد أثناء التشغيل "
+    },
+    {
+      "type": 1,
+      "value": "seen"
+    }
+  ],
+  "web.admin.common.deviceConnections.probe": [
+    {
+      "type": 5,
+      "value": "lower_bound",
+      "options": {
+        "yes": {
+          "value": [
+            {
+              "type": 0,
+              "value": "أسرع من "
+            },
+            {
+              "type": 1,
+              "value": "rate"
+            },
+            {
+              "type": 0,
+              "value": " عبر "
+            },
+            {
+              "type": 1,
+              "value": "transport"
+            },
+            {
+              "type": 0,
+              "value": " · تم القياس "
+            },
+            {
+              "type": 1,
+              "value": "measured"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "rate"
+            },
+            {
+              "type": 0,
+              "value": " عبر "
+            },
+            {
+              "type": 1,
+              "value": "transport"
+            },
+            {
+              "type": 0,
+              "value": " · تم القياس "
+            },
+            {
+              "type": 1,
+              "value": "measured"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "web.admin.common.deviceConnections.provider": [
+    {
+      "type": 0,
+      "value": "الوصول إلى الشبكة: "
+    },
+    {
+      "type": 1,
+      "value": "provider"
+    }
+  ],
+  "web.admin.common.deviceConnections.remote": [
+    {
+      "type": 0,
+      "value": "اتصال عن بُعد"
+    }
+  ],
+  "web.admin.common.deviceConnections.stalls": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "zero": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " توقف"
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " توقف"
+            }
+          ]
+        },
+        "two": {
+          "value": [
+            {
+              "type": 0,
+              "value": "توقفان"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " توقفات"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " توقفًا"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " توقف"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.deviceConnections.title": [
+    {
+      "type": 0,
+      "value": "الاتصالات"
+    }
+  ],
+  "web.admin.common.deviceConnections.transport.cellular": [
+    {
+      "type": 0,
+      "value": "بيانات الجوّال"
+    }
+  ],
+  "web.admin.common.deviceConnections.transport.ethernet": [
+    {
+      "type": 0,
+      "value": "إيثرنت"
+    }
+  ],
+  "web.admin.common.deviceConnections.transport.otherNetwork": [
+    {
+      "type": 0,
+      "value": "شبكة أخرى"
+    }
+  ],
+  "web.admin.common.deviceConnections.transport.wifi": [
+    {
+      "type": 0,
+      "value": "Wi-Fi"
+    }
+  ],
+  "web.admin.common.deviceOverrides.anomaly.extreme": [
+    {
+      "type": 0,
+      "value": "بعيد عن القيمة الافتراضية ("
+    },
+    {
+      "type": 1,
+      "value": "value"
+    },
+    {
+      "type": 0,
+      "value": " مقابل "
+    },
+    {
+      "type": 1,
+      "value": "default_value"
+    },
+    {
+      "type": 0,
+      "value": ") — على الأرجح حل مؤقت لم يُتراجع عنه."
+    }
+  ],
+  "web.admin.common.deviceOverrides.anomaly.stale": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "zero": {
+          "value": [
+            {
+              "type": 0,
+              "value": "لم يُرصد الجهاز منذ "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " يوم — قد يكون هذا التجاوز قديمًا."
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "لم يُرصد الجهاز منذ "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " يوم — قد يكون هذا التجاوز قديمًا."
+            }
+          ]
+        },
+        "two": {
+          "value": [
+            {
+              "type": 0,
+              "value": "لم يُرصد الجهاز منذ يومين — قد يكون هذا التجاوز قديمًا."
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 0,
+              "value": "لم يُرصد الجهاز منذ "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " أيام — قد يكون هذا التجاوز قديمًا."
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "لم يُرصد الجهاز منذ "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " يومًا — قد يكون هذا التجاوز قديمًا."
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "لم يُرصد الجهاز منذ "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " يوم — قد يكون هذا التجاوز قديمًا."
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.deviceOverrides.badge.conflict": [
+    {
+      "type": 0,
+      "value": "تعارض"
+    }
+  ],
+  "web.admin.common.deviceOverrides.badge.default": [
+    {
+      "type": 0,
+      "value": "افتراضي"
+    }
+  ],
+  "web.admin.common.deviceOverrides.badge.extreme": [
+    {
+      "type": 0,
+      "value": "متطرف"
+    }
+  ],
+  "web.admin.common.deviceOverrides.badge.profile": [
+    {
+      "type": 0,
+      "value": "الملف الشخصي"
+    }
+  ],
+  "web.admin.common.deviceOverrides.badge.stale": [
+    {
+      "type": 0,
+      "value": "قديم"
+    }
+  ],
+  "web.admin.common.deviceOverrides.changeToOverride": [
+    {
+      "type": 0,
+      "value": "غيّر القيمة لإضافة تجاوز"
+    }
+  ],
+  "web.admin.common.deviceOverrides.conflict.dvFallbackWithoutHdr": [
+    {
+      "type": 0,
+      "value": "يتعارض مع تعطيل HDR — لا ينطبق البديل إلا عند تفعيل HDR."
+    }
+  ],
+  "web.admin.common.deviceOverrides.conflict.hdrWithDvFallback": [
+    {
+      "type": 0,
+      "value": "يتعارض مع تجاوز بديل HDR10 لـ Profile 7 أعلاه."
+    }
+  ],
+  "web.admin.common.deviceOverrides.conflict.skipCreditsWithoutAutoPlay": [
+    {
+      "type": 0,
+      "value": "تخطي شارة النهاية مع تعطيل التشغيل التلقائي للتالي ينقل المشغل إلى شاشة فارغة."
+    }
+  ],
+  "web.admin.common.deviceOverrides.edit.customize": [
+    {
+      "type": 0,
+      "value": "تخصيص"
+    }
+  ],
+  "web.admin.common.deviceOverrides.edit.json": [
+    {
+      "type": 0,
+      "value": "تعديل JSON"
+    }
+  ],
+  "web.admin.common.deviceOverrides.override.notSetTitle": [
+    {
+      "type": 0,
+      "value": "غير متجاوز على هذا الجهاز ("
+    },
+    {
+      "type": 1,
+      "value": "source"
+    },
+    {
+      "type": 0,
+      "value": ")"
+    }
+  ],
+  "web.admin.common.deviceOverrides.override.setLabel": [
+    {
+      "type": 0,
+      "value": "متجاوز"
+    }
+  ],
+  "web.admin.common.deviceOverrides.override.setTitle": [
+    {
+      "type": 0,
+      "value": "تم تعيين تجاوز على هذا الجهاز"
+    }
+  ],
+  "web.admin.common.deviceOverrides.reset": [
+    {
+      "type": 0,
+      "value": "إعادة تعيين"
+    }
+  ],
+  "web.admin.common.deviceOverrides.source.appDefault": [
+    {
+      "type": 0,
+      "value": "القيمة الافتراضية للتطبيق"
+    }
+  ],
+  "web.admin.common.deviceOverrides.source.orVaries": [
+    {
+      "type": 5,
+      "value": "scope",
+      "options": {
+        "app_family": {
+          "value": [
+            {
+              "type": 1,
+              "value": "source"
+            },
+            {
+              "type": 0,
+              "value": "، أو إعداد عائلة التطبيقات حيثما ينطبق"
+            }
+          ]
+        },
+        "device": {
+          "value": [
+            {
+              "type": 1,
+              "value": "source"
+            },
+            {
+              "type": 0,
+              "value": "، أو إعداد الجهاز حيثما ينطبق"
+            }
+          ]
+        },
+        "library": {
+          "value": [
+            {
+              "type": 1,
+              "value": "source"
+            },
+            {
+              "type": 0,
+              "value": "، أو إعداد المكتبة حيثما ينطبق"
+            }
+          ]
+        },
+        "series": {
+          "value": [
+            {
+              "type": 1,
+              "value": "source"
+            },
+            {
+              "type": 0,
+              "value": "، أو إعداد المسلسل حيثما ينطبق"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "source"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "web.admin.common.deviceOverrides.source.profile": [
+    {
+      "type": 0,
+      "value": "من الملف الشخصي لـ "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    }
+  ],
+  "web.admin.common.deviceOverrides.summary.inherited": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "zero": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " موروث"
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " موروث"
+            }
+          ]
+        },
+        "two": {
+          "value": [
+            {
+              "type": 0,
+              "value": "موروثان"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " موروثة"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " موروثًا"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " موروث"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.deviceOverrides.summary.overrides": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "zero": {
+          "value": [
+            {
+              "type": 8,
+              "value": "b",
+              "children": [
+                {
+                  "type": 1,
+                  "value": "count_text"
+                }
+              ]
+            },
+            {
+              "type": 0,
+              "value": " تجاوز"
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 8,
+              "value": "b",
+              "children": [
+                {
+                  "type": 1,
+                  "value": "count_text"
+                }
+              ]
+            },
+            {
+              "type": 0,
+              "value": " تجاوز"
+            }
+          ]
+        },
+        "two": {
+          "value": [
+            {
+              "type": 8,
+              "value": "b",
+              "children": [
+                {
+                  "type": 0,
+                  "value": "تجاوزان"
+                }
+              ]
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 8,
+              "value": "b",
+              "children": [
+                {
+                  "type": 1,
+                  "value": "count_text"
+                }
+              ]
+            },
+            {
+              "type": 0,
+              "value": " تجاوزات"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 8,
+              "value": "b",
+              "children": [
+                {
+                  "type": 1,
+                  "value": "count_text"
+                }
+              ]
+            },
+            {
+              "type": 0,
+              "value": " تجاوزًا"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 8,
+              "value": "b",
+              "children": [
+                {
+                  "type": 1,
+                  "value": "count_text"
+                }
+              ]
+            },
+            {
+              "type": 0,
+              "value": " تجاوز"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.deviceOverrides.summary.resetAll": [
+    {
+      "type": 0,
+      "value": "إعادة تعيين كل التجاوزات"
+    }
+  ],
+  "web.admin.common.deviceOverrides.summary.suspect": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "zero": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " مريب"
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " مريب"
+            }
+          ]
+        },
+        "two": {
+          "value": [
+            {
+              "type": 0,
+              "value": "مريبان"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " مريبة"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " مريبًا"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " مريب"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.deviceOverrides.summary.suspectTitle": [
+    {
+      "type": 0,
+      "value": "يبدو تجاوز واحد أو أكثر في هذا الملف الشخصي مريبًا — راجع الصفوف المميزة أدناه."
+    }
+  ],
+  "web.admin.common.deviceOverrides.tabs.label": [
+    {
+      "type": 0,
+      "value": "الملفات الشخصية على هذا الجهاز"
+    }
+  ],
+  "web.admin.common.deviceOverrides.tabs.unnamed": [
+    {
+      "type": 0,
+      "value": "بلا اسم"
+    }
+  ],
+  "web.admin.common.deviceOverrides.value.default": [
+    {
+      "type": 0,
+      "value": "الافتراضي "
+    },
+    {
+      "type": 1,
+      "value": "value"
+    }
+  ],
   "web.admin.common.diagnosticsSection.countError": [
     {
       "type": 0,
@@ -7013,6 +7989,30 @@
       },
       "offset": 0,
       "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.users.deviceOverrideReset": [
+    {
+      "type": 0,
+      "value": "أُعيد تعيين الإعداد المخصص للجهاز"
+    }
+  ],
+  "web.admin.common.users.deviceOverrideResetFailed": [
+    {
+      "type": 0,
+      "value": "تعذّرت إعادة تعيين الإعداد المخصص"
+    }
+  ],
+  "web.admin.common.users.deviceOverrideSaveFailed": [
+    {
+      "type": 0,
+      "value": "تعذّر حفظ الإعداد المخصص للجهاز"
+    }
+  ],
+  "web.admin.common.users.deviceOverrideUpdated": [
+    {
+      "type": 0,
+      "value": "حُدّث الإعداد المخصص للجهاز"
     }
   ],
   "web.admin.dashboard.chart.columnReading": [
@@ -18244,6 +19244,686 @@
       "value": "تعذّرت قراءة بعض المسارات. شغّل فحصًا آخر بعد توفر وحدة التخزين."
     }
   ],
+  "web.admin.logs.app.empty": [
+    {
+      "type": 0,
+      "value": "لا توجد سجلات تطبيق تطابق عوامل التصفية الحالية."
+    }
+  ],
+  "web.admin.logs.app.loadError": [
+    {
+      "type": 0,
+      "value": "تعذّر تحميل سجلات التطبيق."
+    }
+  ],
+  "web.admin.logs.audit.actor": [
+    {
+      "type": 0,
+      "value": "#"
+    },
+    {
+      "type": 1,
+      "value": "user"
+    }
+  ],
+  "web.admin.logs.audit.change": [
+    {
+      "type": 8,
+      "value": "name",
+      "children": [
+        {
+          "type": 1,
+          "value": "field"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": ": "
+    },
+    {
+      "type": 1,
+      "value": "summary"
+    }
+  ],
+  "web.admin.logs.audit.empty": [
+    {
+      "type": 0,
+      "value": "لا توجد سجلات تدقيق تطابق عوامل التصفية الحالية."
+    }
+  ],
+  "web.admin.logs.audit.httpRequest": [
+    {
+      "type": 0,
+      "value": "طلب HTTP"
+    }
+  ],
+  "web.admin.logs.audit.impersonatedActor": [
+    {
+      "type": 0,
+      "value": "#"
+    },
+    {
+      "type": 1,
+      "value": "impersonator"
+    },
+    {
+      "type": 0,
+      "value": " (بصفة #"
+    },
+    {
+      "type": 1,
+      "value": "user"
+    },
+    {
+      "type": 0,
+      "value": ")"
+    }
+  ],
+  "web.admin.logs.audit.loadError": [
+    {
+      "type": 0,
+      "value": "تعذّر تحميل سجلات التدقيق."
+    }
+  ],
+  "web.admin.logs.audit.target": [
+    {
+      "type": 1,
+      "value": "type"
+    },
+    {
+      "type": 0,
+      "value": " #"
+    },
+    {
+      "type": 1,
+      "value": "id"
+    }
+  ],
+  "web.admin.logs.audit.targetApiKey": [
+    {
+      "type": 0,
+      "value": "مفتاح API"
+    }
+  ],
+  "web.admin.logs.auditValue.absent": [
+    {
+      "type": 0,
+      "value": "غير موجود"
+    }
+  ],
+  "web.admin.logs.auditValue.allAssignable": [
+    {
+      "type": 0,
+      "value": "كل الأذونات القابلة للتعيين"
+    }
+  ],
+  "web.admin.logs.auditValue.allLibraries": [
+    {
+      "type": 0,
+      "value": "كل المكتبات"
+    }
+  ],
+  "web.admin.logs.auditValue.changed": [
+    {
+      "type": 0,
+      "value": "تم التغيير"
+    }
+  ],
+  "web.admin.logs.auditValue.fullAccess": [
+    {
+      "type": 0,
+      "value": "وصول كامل"
+    }
+  ],
+  "web.admin.logs.auditValue.inherit": [
+    {
+      "type": 0,
+      "value": "وراثة"
+    }
+  ],
+  "web.admin.logs.auditValue.none": [
+    {
+      "type": 0,
+      "value": "لا شيء"
+    }
+  ],
+  "web.admin.logs.auditValue.pinCleared": [
+    {
+      "type": 0,
+      "value": "تم المسح"
+    }
+  ],
+  "web.admin.logs.auditValue.pinNotSet": [
+    {
+      "type": 0,
+      "value": "غير معيّن"
+    }
+  ],
+  "web.admin.logs.auditValue.pinSet": [
+    {
+      "type": 0,
+      "value": "معيّن"
+    }
+  ],
+  "web.admin.logs.auditValue.transition": [
+    {
+      "type": 1,
+      "value": "before"
+    },
+    {
+      "type": 0,
+      "value": " → "
+    },
+    {
+      "type": 1,
+      "value": "after"
+    }
+  ],
+  "web.admin.logs.auditValue.unset": [
+    {
+      "type": 0,
+      "value": "بلا قيمة"
+    }
+  ],
+  "web.admin.logs.columns.actionChanges": [
+    {
+      "type": 0,
+      "value": "الإجراء / التغييرات"
+    }
+  ],
+  "web.admin.logs.columns.actor": [
+    {
+      "type": 0,
+      "value": "المنفّذ"
+    }
+  ],
+  "web.admin.logs.columns.client": [
+    {
+      "type": 0,
+      "value": "العميل"
+    }
+  ],
+  "web.admin.logs.columns.component": [
+    {
+      "type": 0,
+      "value": "المكوّن"
+    }
+  ],
+  "web.admin.logs.columns.duration": [
+    {
+      "type": 0,
+      "value": "المدة"
+    }
+  ],
+  "web.admin.logs.columns.level": [
+    {
+      "type": 0,
+      "value": "المستوى"
+    }
+  ],
+  "web.admin.logs.columns.message": [
+    {
+      "type": 0,
+      "value": "الرسالة"
+    }
+  ],
+  "web.admin.logs.columns.method": [
+    {
+      "type": 0,
+      "value": "الطريقة"
+    }
+  ],
+  "web.admin.logs.columns.path": [
+    {
+      "type": 0,
+      "value": "المسار"
+    }
+  ],
+  "web.admin.logs.columns.playback": [
+    {
+      "type": 0,
+      "value": "التشغيل"
+    }
+  ],
+  "web.admin.logs.columns.request": [
+    {
+      "type": 0,
+      "value": "الطلب"
+    }
+  ],
+  "web.admin.logs.columns.session": [
+    {
+      "type": 0,
+      "value": "الجلسة"
+    }
+  ],
+  "web.admin.logs.columns.status": [
+    {
+      "type": 0,
+      "value": "الحالة"
+    }
+  ],
+  "web.admin.logs.columns.target": [
+    {
+      "type": 0,
+      "value": "الهدف"
+    }
+  ],
+  "web.admin.logs.columns.time": [
+    {
+      "type": 0,
+      "value": "الوقت"
+    }
+  ],
+  "web.admin.logs.connection.connecting": [
+    {
+      "type": 0,
+      "value": "جارٍ الاتصال..."
+    }
+  ],
+  "web.admin.logs.connection.disconnected": [
+    {
+      "type": 0,
+      "value": "غير متصل"
+    }
+  ],
+  "web.admin.logs.connection.live": [
+    {
+      "type": 0,
+      "value": "مباشر"
+    }
+  ],
+  "web.admin.logs.detail.attributes": [
+    {
+      "type": 0,
+      "value": "السمات"
+    }
+  ],
+  "web.admin.logs.detail.clientIp": [
+    {
+      "type": 0,
+      "value": "عنوان IP للعميل"
+    }
+  ],
+  "web.admin.logs.detail.duration": [
+    {
+      "type": 0,
+      "value": "المدة"
+    }
+  ],
+  "web.admin.logs.detail.method": [
+    {
+      "type": 0,
+      "value": "الطريقة"
+    }
+  ],
+  "web.admin.logs.detail.node": [
+    {
+      "type": 0,
+      "value": "العقدة"
+    }
+  ],
+  "web.admin.logs.detail.path": [
+    {
+      "type": 0,
+      "value": "المسار"
+    }
+  ],
+  "web.admin.logs.detail.playbackSession": [
+    {
+      "type": 0,
+      "value": "جلسة التشغيل"
+    }
+  ],
+  "web.admin.logs.detail.requestId": [
+    {
+      "type": 0,
+      "value": "معرّف الطلب"
+    }
+  ],
+  "web.admin.logs.detail.sessionId": [
+    {
+      "type": 0,
+      "value": "معرّف الجلسة"
+    }
+  ],
+  "web.admin.logs.detail.status": [
+    {
+      "type": 0,
+      "value": "الحالة"
+    }
+  ],
+  "web.admin.logs.detail.userId": [
+    {
+      "type": 0,
+      "value": "معرّف المستخدم"
+    }
+  ],
+  "web.admin.logs.detail.viewPlaybackSessionLogs": [
+    {
+      "type": 0,
+      "value": "عرض سجلات جلسة التشغيل ذات الصلة"
+    }
+  ],
+  "web.admin.logs.durationMs": [
+    {
+      "type": 1,
+      "value": "value"
+    },
+    {
+      "type": 0,
+      "value": " ms"
+    }
+  ],
+  "web.admin.logs.ffmpeg.filter": [
+    {
+      "type": 0,
+      "value": "تصفية ffmpeg"
+    }
+  ],
+  "web.admin.logs.ffmpeg.open": [
+    {
+      "type": 0,
+      "value": "فتح سجلات ffmpeg"
+    }
+  ],
+  "web.admin.logs.ffmpeg.showingOnly": [
+    {
+      "type": 0,
+      "value": "عرض ffmpeg فقط"
+    }
+  ],
+  "web.admin.logs.filters.allComponents": [
+    {
+      "type": 0,
+      "value": "كل المكوّنات"
+    }
+  ],
+  "web.admin.logs.filters.allLevels": [
+    {
+      "type": 0,
+      "value": "كل المستويات"
+    }
+  ],
+  "web.admin.logs.filters.auditAction": [
+    {
+      "type": 0,
+      "value": "إجراء التدقيق"
+    }
+  ],
+  "web.admin.logs.filters.auditActionPlaceholder": [
+    {
+      "type": 0,
+      "value": "الإجراء، مثل user.updated"
+    }
+  ],
+  "web.admin.logs.filters.auditActor": [
+    {
+      "type": 0,
+      "value": "حساب منفّذ التدقيق"
+    }
+  ],
+  "web.admin.logs.filters.auditActorPlaceholder": [
+    {
+      "type": 0,
+      "value": "معرّف حساب المنفّذ"
+    }
+  ],
+  "web.admin.logs.filters.auditTargetId": [
+    {
+      "type": 0,
+      "value": "معرّف هدف التدقيق"
+    }
+  ],
+  "web.admin.logs.filters.auditTargetIdPlaceholder": [
+    {
+      "type": 0,
+      "value": "معرّف الهدف"
+    }
+  ],
+  "web.admin.logs.filters.auditTargetType": [
+    {
+      "type": 0,
+      "value": "نوع هدف التدقيق"
+    }
+  ],
+  "web.admin.logs.filters.auditTargetTypePlaceholder": [
+    {
+      "type": 0,
+      "value": "نوع الهدف، مثل user"
+    }
+  ],
+  "web.admin.logs.filters.clientIp": [
+    {
+      "type": 0,
+      "value": "عنوان IP للعميل"
+    }
+  ],
+  "web.admin.logs.filters.component": [
+    {
+      "type": 0,
+      "value": "المكوّن"
+    }
+  ],
+  "web.admin.logs.filters.level": [
+    {
+      "type": 0,
+      "value": "المستوى"
+    }
+  ],
+  "web.admin.logs.filters.messageContains": [
+    {
+      "type": 0,
+      "value": "الرسالة تحتوي على..."
+    }
+  ],
+  "web.admin.logs.filters.method": [
+    {
+      "type": 0,
+      "value": "الطريقة"
+    }
+  ],
+  "web.admin.logs.filters.playbackSessionChip": [
+    {
+      "type": 0,
+      "value": "جلسة التشغيل "
+    },
+    {
+      "type": 1,
+      "value": "id"
+    }
+  ],
+  "web.admin.logs.filters.playbackSessionId": [
+    {
+      "type": 0,
+      "value": "معرّف جلسة التشغيل"
+    }
+  ],
+  "web.admin.logs.filters.requestId": [
+    {
+      "type": 0,
+      "value": "معرّف الطلب"
+    }
+  ],
+  "web.admin.logs.history.browse": [
+    {
+      "type": 0,
+      "value": "تصفح سجل السجلات"
+    }
+  ],
+  "web.admin.logs.history.loadError": [
+    {
+      "type": 0,
+      "value": "تعذّر تحميل سجل السجلات."
+    }
+  ],
+  "web.admin.logs.history.newer": [
+    {
+      "type": 0,
+      "value": "الأحدث"
+    }
+  ],
+  "web.admin.logs.history.older": [
+    {
+      "type": 0,
+      "value": "الأقدم"
+    }
+  ],
+  "web.admin.logs.history.page": [
+    {
+      "type": 0,
+      "value": "الصفحة "
+    },
+    {
+      "type": 1,
+      "value": "page"
+    }
+  ],
+  "web.admin.logs.history.retry": [
+    {
+      "type": 0,
+      "value": "إعادة تحميل سجل السجلات"
+    }
+  ],
+  "web.admin.logs.history.returnToLive": [
+    {
+      "type": 0,
+      "value": "العودة إلى السجلات المباشرة"
+    }
+  ],
+  "web.admin.logs.level.debug": [
+    {
+      "type": 0,
+      "value": "تصحيح الأخطاء"
+    }
+  ],
+  "web.admin.logs.level.error": [
+    {
+      "type": 0,
+      "value": "خطأ"
+    }
+  ],
+  "web.admin.logs.level.info": [
+    {
+      "type": 0,
+      "value": "معلومات"
+    }
+  ],
+  "web.admin.logs.level.warn": [
+    {
+      "type": 0,
+      "value": "تحذير"
+    }
+  ],
+  "web.admin.logs.loading": [
+    {
+      "type": 0,
+      "value": "جارٍ تحميل السجلات..."
+    }
+  ],
+  "web.admin.logs.page.historicalResults": [
+    {
+      "type": 0,
+      "value": "نتائج سابقة"
+    }
+  ],
+  "web.admin.logs.page.reconnect": [
+    {
+      "type": 0,
+      "value": "إعادة الاتصال"
+    }
+  ],
+  "web.admin.logs.page.streamLabel": [
+    {
+      "type": 0,
+      "value": "البث"
+    }
+  ],
+  "web.admin.logs.page.subtitle": [
+    {
+      "type": 0,
+      "value": "ابحث في سجلات التطبيق ومسارات تدقيق الطلبات دون مغادرة واجهة الإدارة."
+    }
+  ],
+  "web.admin.logs.page.title": [
+    {
+      "type": 0,
+      "value": "السجلات"
+    }
+  ],
+  "web.admin.logs.stream.disconnected": [
+    {
+      "type": 0,
+      "value": "انقطع بث السجلات."
+    }
+  ],
+  "web.admin.logs.stream.openFailed": [
+    {
+      "type": 0,
+      "value": "تعذّر فتح بث السجلات."
+    }
+  ],
+  "web.admin.logs.stream.selectProfile": [
+    {
+      "type": 0,
+      "value": "اختر ملفًا شخصيًا لمسؤول لبث السجلات."
+    }
+  ],
+  "web.admin.logs.summary.applicationLogs": [
+    {
+      "type": 0,
+      "value": "سجلات التطبيق"
+    }
+  ],
+  "web.admin.logs.summary.auditLogs": [
+    {
+      "type": 0,
+      "value": "سجلات التدقيق"
+    }
+  ],
+  "web.admin.logs.summary.ffmpegLogs": [
+    {
+      "type": 0,
+      "value": "سجلات FFmpeg"
+    }
+  ],
+  "web.admin.logs.summary.firstSeen": [
+    {
+      "type": 0,
+      "value": "أول ظهور"
+    }
+  ],
+  "web.admin.logs.summary.lastSeen": [
+    {
+      "type": 0,
+      "value": "آخر ظهور"
+    }
+  ],
+  "web.admin.logs.summary.nodesSeen": [
+    {
+      "type": 0,
+      "value": "العقد المرصودة"
+    }
+  ],
+  "web.admin.logs.summary.playbackSession": [
+    {
+      "type": 0,
+      "value": "جلسة التشغيل"
+    }
+  ],
+  "web.admin.logs.tabs.application": [
+    {
+      "type": 0,
+      "value": "التطبيق"
+    }
+  ],
+  "web.admin.logs.tabs.audit": [
+    {
+      "type": 0,
+      "value": "التدقيق"
+    }
+  ],
   "web.admin.requests.action.approve": [
     {
       "type": 0,
@@ -20214,6 +21894,12 @@
     {
       "type": 0,
       "value": "المكتبات"
+    }
+  ],
+  "web.admin.shell.nav.page.logs.label": [
+    {
+      "type": 0,
+      "value": "السجلات"
     }
   ],
   "web.admin.shell.nav.page.requests.label": [
