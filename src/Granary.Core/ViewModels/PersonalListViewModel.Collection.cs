@@ -16,6 +16,7 @@ public sealed partial class PersonalListViewModel
 {
     private string? _collectionVersion;
     private bool _collectionShared;
+    private int _collectionReads;
 
     /// <summary>The collection shown is the profile's own: ⋯ Delete… is there.</summary>
     [ObservableProperty]
@@ -76,19 +77,25 @@ public sealed partial class PersonalListViewModel
         }
     }
 
-    // Whose collection it is, and the version a delete sends back: read for a personal collection, once per showing.
+    // What the page shows of the collection besides its titles, on every visit. A personal one says whose it is and carries
+    // the version a delete sends back.
     private async Task ReadCollectionAsync(CollectionRouteParameter collection)
     {
+        int visit = ++_collectionReads;
         _collectionVersion = null;
-        if (collection.Source != CatalogSources.UserCollection || _collections is null
-            || _session is not { State: SessionState.Ready, ActiveServer: { } server })
+        if (_collections is null || _session is not { State: SessionState.Ready, ActiveServer: { } server })
         {
+            return;
+        }
+        if (collection.Source != CatalogSources.UserCollection)
+        {
+            await ReadServerCollectionAsync(collection, visit, server.BaseUri);
             return;
         }
         try
         {
             var read = await _collections.GetAsync(server.BaseUri, collection.CollectionId);
-            if (_collection != collection)
+            if (!IsShowing(collection, visit))
             {
                 return;
             }
@@ -96,6 +103,20 @@ public sealed partial class PersonalListViewModel
             _collectionShared = read.Value.IsShared;
             IsOwnCollection = read.Value.CreatorProfileId == _session.ProfileId;
             CanEditCollection = IsOwnCollection && (read.Value.IsManual || read.Value.IsSmart);
+            if (!string.IsNullOrWhiteSpace(read.Value.Name))
+            {
+                Title = read.Value.Name;
+            }
+            CollectionDescription = read.Value.Description.Trim();
+            if (IsOwnCollection)
+            {
+                // Read under another profile, it was somebody else's.
+                CollectionByline = [];
+            }
+            else
+            {
+                await ShowOwnerAsync(collection, visit, read.Value.CreatorProfileId, server.BaseUri);
+            }
         }
         catch (Exception ex) when (LibraryErrors.IsExpected(ex))
         {
@@ -103,4 +124,7 @@ public sealed partial class PersonalListViewModel
             _logger.LogWarning(ex, "Could not read whose collection this is");
         }
     }
+
+    // An answer that comes after a later visit's read began is older than what that one shows.
+    private bool IsShowing(CollectionRouteParameter collection, int visit) => _collection == collection && _collectionReads == visit;
 }

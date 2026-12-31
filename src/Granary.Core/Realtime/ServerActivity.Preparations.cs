@@ -4,8 +4,7 @@ namespace Granary.Core.Realtime;
 
 // The queue that prepares offline downloads, as the web keeps it (hooks/queries/admin/downloadPreparations.ts and
 // RealtimeEventsProvider.tsx): the list is read once the server gave the channel and on every event but two. A progress
-// reading patches its running job in place, and download_storage.changed is news of the storage views, which Granary
-// does not show.
+// reading patches its running job in place, while download_storage.changed concerns the storage views, not the indicator.
 public sealed partial class ServerActivity
 {
     /// <summary>

@@ -86,24 +86,17 @@
     </UserControl.Resources>
 
     <StackPanel HorizontalAlignment="Stretch" Spacing="0">
-        <Grid ColumnSpacing="24">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="Auto" />
-            </Grid.ColumnDefinitions>
-            <StackPanel Spacing="8">
-                <TextBlock Text="{x:Bind t:AppText.Get('web.settings.profiles.title')}" Style="{StaticResource SiloSettingsPageTitleStyle}" AutomationProperties.HeadingLevel="Level1" />
-                <TextBlock Style="{StaticResource SiloSettingsMutedTextStyle}" FontSize="14" TextWrapping="Wrap"
-                           Text="{x:Bind t:AppText.Get('web.settings.profiles.subtitle')}" />
-            </StackPanel>
-            <Button x:Name="NewProfileButton" Grid.Column="1" VerticalAlignment="Top" Margin="0,4,0,0" Style="{StaticResource SiloSettingsOutlineButtonStyle}"
-                    Click="OnNewProfileClick" AutomationProperties.Name="{x:Bind t:AppText.Get('web.settings.profiles.newProfile')}" Visibility="{x:Bind ViewModel.CanAdd, Mode=OneWay}" IsEnabled="{x:Bind ViewModel.ShowsList, Mode=OneWay}">
-                <StackPanel Orientation="Horizontal" Spacing="8">
-                    <FontIcon Glyph="&#xE710;" FontSize="12" />
-                    <TextBlock Text="{x:Bind t:AppText.Get('web.settings.profiles.newProfile')}" />
-                </StackPanel>
-            </Button>
-        </Grid>
+        <controls:PageHeader Title="{x:Bind t:AppText.Get('web.settings.profiles.title')}" Subtitle="{x:Bind t:AppText.Get('web.settings.profiles.subtitle')}">
+            <controls:PageHeader.Actions>
+                <Button x:Name="NewProfileButton" Style="{StaticResource SiloSettingsOutlineButtonStyle}"
+                        Click="OnNewProfileClick" AutomationProperties.Name="{x:Bind t:AppText.Get('web.settings.profiles.newProfile')}" Visibility="{x:Bind ViewModel.CanAdd, Mode=OneWay}" IsEnabled="{x:Bind ViewModel.ShowsList, Mode=OneWay}">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <FontIcon Glyph="&#xE710;" FontSize="12" />
+                        <TextBlock Text="{x:Bind t:AppText.Get('web.settings.profiles.newProfile')}" />
+                    </StackPanel>
+                </Button>
+            </controls:PageHeader.Actions>
+        </controls:PageHeader>
 
         <TextBlock Margin="0,16,0,0" Text="{x:Bind ViewModel.LimitText, Mode=OneWay}" Style="{StaticResource SiloSettingsMutedTextStyle}" TextWrapping="Wrap"
                    Visibility="{x:Bind controls:SettingsText.Shows(ViewModel.LimitText), Mode=OneWay}" />

@@ -18,6 +18,8 @@ namespace Granary.App.Controls;
 /// <summary>The hero of <see cref="Views.ItemDetailPage"/>; it shows and acts on <see cref="ViewModel"/>.</summary>
 public sealed partial class DetailHero : UserControl
 {
+    private string ActionGlyph(bool book) => book ? "\uE8F1" : "\uF5B0";
+
     public static readonly DependencyProperty ViewModelProperty =
         DependencyProperty.Register(nameof(ViewModel), typeof(ItemDetailViewModel), typeof(DetailHero), new PropertyMetadata(null, OnViewModelChanged));
 

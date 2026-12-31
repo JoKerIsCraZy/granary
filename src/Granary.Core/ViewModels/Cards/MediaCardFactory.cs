@@ -149,6 +149,10 @@ public static class MediaCardFactory
             IsWatched = played,
             ShowsWatchedMark = true,
             EpisodesLeft = EpisodesLeft(played, watched, season.UserData?.UnplayedCount ?? 0),
+            // All a season's poster can say in a badge, as the web's overlayDataFromSeason.
+            Overlay = season.Availability is { } availability
+                ? new Overlays.OverlayData { AvailabilityHave = availability.Have, AvailabilityTotal = availability.Total }
+                : null,
             PlayContentId = season.PlayContentId,
         };
     }
@@ -243,6 +247,8 @@ public static class MediaCardFactory
         Studio = item.Studios.FirstOrDefault(s => !string.IsNullOrWhiteSpace(s))?.Trim(),
         Network = item.Networks.FirstOrDefault(n => !string.IsNullOrWhiteSpace(n))?.Trim(),
         ShowStatus = string.IsNullOrEmpty(item.ShowStatus) ? null : item.ShowStatus,
+        AvailabilityHave = item.Availability?.Have,
+        AvailabilityTotal = item.Availability?.Total,
     };
 
     private static Overlays.OverlayData OverlayOf(CatalogItemOverlay? summary) => new()

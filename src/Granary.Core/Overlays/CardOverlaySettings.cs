@@ -3,6 +3,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using Granary.Core.Abstractions;
 using Granary.Core.Api;
 using Granary.Core.Api.Catalog;
+using Granary.Core.Api.Images;
 using Granary.Core.Api.Settings;
 using Granary.Core.Auth;
 using Granary.Core.ViewModels;
@@ -40,6 +41,10 @@ public sealed partial class CardOverlaySettings : ObservableObject
     private int _edits;
     private int? _manifestRevision;
     private IReadOnlySet<string> _storedIds = new HashSet<string>();
+    private bool _storedStyles;
+    // The images the server lists for badges, and the badges cards were last given with them.
+    private IReadOnlyDictionary<string, OverlayImage> _images = CardOverlayPrefs.NoImages;
+    private (CardOverlayPrefs Prefs, CardOverlayPrefs Drawn)? _drawn;
     // The saves, one after another; a later change of the same setting carries the earlier ones.
     private Task _saves = Task.CompletedTask;
     private readonly Dictionary<string, int> _saveGenerations = new(StringComparer.Ordinal);
@@ -82,6 +87,12 @@ public sealed partial class CardOverlaySettings : ObservableObject
     /// <summary>The read or save in flight, for tests.</summary>
     internal Task Working { get; private set; } = Task.CompletedTask;
 
+    /// <summary>
+    /// The server takes the edge band and plate styles, as the web's <c>supportsOverlayStyles</c>; an older one, or one whose
+    /// settings revision is unknown, is offered the five styles before them.
+    /// </summary>
+    public bool SupportsStyles => CardOverlayPrefs.SupportsStyles(_manifestRevision);
+
     /// <summary>The settings offer the badge: the server can store it and, for a rating, shows its source.</summary>
     public bool IsOffered(OverlayDef def)
     {
@@ -112,15 +123,15 @@ public sealed partial class CardOverlaySettings : ObservableObject
     public Task SetPrefsAsync(CardOverlayPrefs next)
     {
         ArgumentNullException.ThrowIfNull(next);
-        var storable = next.ForServer(_manifestRevision, _storedIds);
-        if (HasOverride && storable.SameAs(Prefs.ForServer(_manifestRevision, _storedIds)))
+        var storable = next.ForServer(_manifestRevision, _storedIds, _storedStyles);
+        if (HasOverride && storable.SameAs(Prefs.ForServer(_manifestRevision, _storedIds, _storedStyles)))
         {
             return Task.CompletedTask;
         }
         _edits++;
         Prefs = next;
         HasOverride = true;
-        Shown = IsEnabled ? next : null;
+        Shown = IsEnabled ? Drawn(next) : null;
         _storedIds = storable.Items.Keys.ToHashSet(StringComparer.Ordinal);
         return Working = QueueSave(PrefsKey, storable.ToJson());
     }
@@ -134,7 +145,7 @@ public sealed partial class CardOverlaySettings : ObservableObject
         _edits++;
         IsEnabled = enabled;
         HasOverride = true;
-        Shown = enabled ? Prefs : null;
+        Shown = enabled ? Drawn(Prefs) : null;
         return Working = QueueSave(EnabledKey, enabled ? True : False);
     }
 
@@ -295,6 +306,10 @@ public sealed partial class CardOverlaySettings : ObservableObject
             return;
         }
         ShowServer(key.ServerId, revisionRead, revision, ratingSources);
+        if (config is not null)
+        {
+            ListImages(server, config.Images ?? []);
+        }
         if (readFailed)
         {
             // The next refresh, or the next profile, reads again; until then what shows stays.
@@ -324,6 +339,7 @@ public sealed partial class CardOverlaySettings : ObservableObject
         var prefs = stored is not null ? CardOverlayPrefs.Parse(stored) : CardOverlayPrefs.ParseText(config?.Defaults);
         bool enabled = effective?.Find(EnabledKey) is { ValueKind: JsonValueKind.True or JsonValueKind.False } choice ? choice.GetBoolean() : config?.Enabled != false;
         _storedIds = CardOverlayPrefs.StoredIds(stored);
+        _storedStyles = CardOverlayPrefs.StoresStyles(stored);
         HasOverride = effective?.Items.Any(item => item.Key is PrefsKey or EnabledKey && item.Source == SettingScopes.Profile) == true;
         Show(prefs, enabled);
     }
@@ -331,15 +347,22 @@ public sealed partial class CardOverlaySettings : ObservableObject
     // What the server can store and which ratings it shows; a lost answer keeps what is known of the same server.
     private void ShowServer(string? serverId, bool revisionRead, int? revision, IReadOnlySet<string>? ratingSources)
     {
+        int? known = _manifestRevision;
         if (serverId != _serverFor)
         {
             _serverFor = serverId;
             _manifestRevision = null;
+            _images = CardOverlayPrefs.NoImages;
             ratingSources ??= new HashSet<string>();
         }
         if (revisionRead)
         {
             _manifestRevision = revision;
+        }
+        if (_manifestRevision != known)
+        {
+            // Which badges and styles are offered goes by it.
+            OnPropertyChanged(nameof(SupportsStyles));
         }
         if (ratingSources is not null && !ratingSources.SetEquals(ShownRatingSources))
         {
@@ -355,7 +378,36 @@ public sealed partial class CardOverlaySettings : ObservableObject
             Prefs = prefs;
         }
         IsEnabled = enabled;
-        Shown = enabled ? Prefs : null;
+        Shown = enabled ? Drawn(Prefs) : null;
+    }
+
+    private void ListImages(Uri server, IReadOnlyList<OverlayConfigImage> listed)
+    {
+        var images = new Dictionary<string, OverlayImage>(StringComparer.Ordinal);
+        foreach (var image in listed)
+        {
+            if (OverlayImage.IsRef(image?.Ref) && ArtworkUrl.Resolve(server, image!.Url) is { } url)
+            {
+                images[image.Ref!] = new OverlayImage(image.Ref!, image.Name ?? "", url, image.Width, image.Height);
+            }
+        }
+        if (images.Count != _images.Count || images.Any(image => _images.GetValueOrDefault(image.Key) != image.Value))
+        {
+            _images = images.Count > 0 ? images : CardOverlayPrefs.NoImages;
+        }
+    }
+
+    // What cards draw: the badges with the server's images. The same badges and images give the same object, so the cards on
+    // screen keep theirs.
+    private CardOverlayPrefs Drawn(CardOverlayPrefs prefs)
+    {
+        if (_drawn is { } last && ReferenceEquals(last.Prefs, prefs) && ReferenceEquals(last.Drawn.Images, _images))
+        {
+            return last.Drawn;
+        }
+        var drawn = ReferenceEquals(prefs.Images, _images) ? prefs : prefs with { Images = _images };
+        _drawn = (prefs, drawn);
+        return drawn;
     }
 
     // Changed can come from a background thread (a sign-out by the authentication handler).
