@@ -152,7 +152,7 @@ public sealed partial class ItemDetailViewModel
 
     private void ShowPrePlay(CatalogItemDetail item)
     {
-        _prePlayItem = item.Versions.Count > 0 ? item : null;
+        _prePlayItem = item.Versions.Count > 0 && !IsReadable ? item : null;
         _picks = PrePlayPicks.None;
         _keptAudio = new KeptAudio(null, _audioPicks);
         _keptSubtitle = new KeptSubtitle(SubtitlePickMode.Auto, null, false, _subtitlePicks);

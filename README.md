@@ -52,6 +52,9 @@ screenshots were taken on.</sub>
 - **Browsing:** Home with its rows, each library as rows, a poster grid with an A–Z bar, or collections,
   title pages for movies, series, seasons and episodes, Search including people, For You, and a Calendar of
   airings. Shuffle plays random picks from a library, series, season or collection.
+- **Reading** opens EPUB, FictionBook (FB2 or FBZ), PDF, CBZ and CBR files, and Kindle books when the server
+  converts them to EPUB. The reader follows the active profile's position, notes and settings. Text chapters
+  support search, highlighting, reading profiles and read-aloud. PDFs and comics use a zoomable page view.
 - **Your lists:** Favorites, Watchlist and History (with Select to remove watch data), your own collections
   and the server's, and the Notifications inbox with which series notify you, Mute per series and the
   preferences.

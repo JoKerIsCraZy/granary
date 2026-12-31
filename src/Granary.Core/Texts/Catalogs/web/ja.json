@@ -16417,6 +16417,54 @@
       "value": "ステレオ"
     }
   ],
+  "web.common.format.manga.chapter": [
+    {
+      "type": 0,
+      "value": "第"
+    },
+    {
+      "type": 1,
+      "value": "number"
+    },
+    {
+      "type": 0,
+      "value": "話"
+    }
+  ],
+  "web.common.format.manga.chapterFallback": [
+    {
+      "type": 0,
+      "value": "チャプター"
+    }
+  ],
+  "web.common.format.manga.volume": [
+    {
+      "type": 0,
+      "value": "第"
+    },
+    {
+      "type": 1,
+      "value": "number"
+    },
+    {
+      "type": 0,
+      "value": "巻"
+    }
+  ],
+  "web.common.format.manga.volumeChapter": [
+    {
+      "type": 1,
+      "value": "volume"
+    },
+    {
+      "type": 0,
+      "value": "・"
+    },
+    {
+      "type": 1,
+      "value": "chapter"
+    }
+  ],
   "web.common.format.runtime.hoursMinutes": [
     {
       "type": 1,
@@ -17135,6 +17183,12 @@
       },
       "offset": 0,
       "pluralType": "cardinal"
+    }
+  ],
+  "web.detail.books.read": [
+    {
+      "type": 0,
+      "value": "読む"
     }
   ],
   "web.detail.boxSet.cardLabel": [
@@ -22972,6 +23026,657 @@
     {
       "type": 0,
       "value": "0＝無制限"
+    }
+  ],
+  "web.reader.document.fallbackTitle": [
+    {
+      "type": 0,
+      "value": "ドキュメント"
+    }
+  ],
+  "web.reader.endOfBook.nextChapter": [
+    {
+      "type": 0,
+      "value": "次へ："
+    },
+    {
+      "type": 1,
+      "value": "chapter"
+    }
+  ],
+  "web.reader.error.fileEmpty": [
+    {
+      "type": 0,
+      "value": "ファイルが空です"
+    }
+  ],
+  "web.reader.error.fileIdentifier": [
+    {
+      "type": 0,
+      "value": "リーダーはこのファイルIDを扱えません。"
+    }
+  ],
+  "web.reader.error.openFailed": [
+    {
+      "type": 0,
+      "value": "電子書籍を開けませんでした"
+    }
+  ],
+  "web.reader.error.tooLarge": [
+    {
+      "type": 0,
+      "value": "このファイルは大きすぎるため、ブラウザーで開けません。代わりにダウンロードしてください。"
+    }
+  ],
+  "web.reader.error.unsupportedFormat": [
+    {
+      "type": 0,
+      "value": "サポートされていない書籍形式です"
+    }
+  ],
+  "web.reader.error.unsupportedOrCorrupted": [
+    {
+      "type": 0,
+      "value": "サポートされていないか、破損した書籍ファイルです"
+    }
+  ],
+  "web.reader.fileOption.unnamed": [
+    {
+      "type": 0,
+      "value": "ファイル"
+    },
+    {
+      "type": 1,
+      "value": "id"
+    }
+  ],
+  "web.reader.flow.paginated": [
+    {
+      "type": 0,
+      "value": "ページ送り"
+    }
+  ],
+  "web.reader.flow.scrolled": [
+    {
+      "type": 0,
+      "value": "スクロール"
+    }
+  ],
+  "web.reader.font.bookDefault": [
+    {
+      "type": 0,
+      "value": "書籍の既定"
+    }
+  ],
+  "web.reader.font.custom": [
+    {
+      "type": 0,
+      "value": "カスタム"
+    }
+  ],
+  "web.reader.font.monospace": [
+    {
+      "type": 0,
+      "value": "等幅"
+    }
+  ],
+  "web.reader.font.systemSans": [
+    {
+      "type": 0,
+      "value": "システムのゴシック体"
+    }
+  ],
+  "web.reader.font.systemSerif": [
+    {
+      "type": 0,
+      "value": "システムの明朝体"
+    }
+  ],
+  "web.reader.loading": [
+    {
+      "type": 0,
+      "value": "リーダーを読み込み中…"
+    }
+  ],
+  "web.reader.notes.delete": [
+    {
+      "type": 0,
+      "value": "注釈を削除"
+    }
+  ],
+  "web.reader.notes.empty": [
+    {
+      "type": 0,
+      "value": "注釈はまだありません。"
+    }
+  ],
+  "web.reader.notes.kind": [
+    {
+      "type": 5,
+      "value": "kind",
+      "options": {
+        "highlight": {
+          "value": [
+            {
+              "type": 0,
+              "value": "ハイライト"
+            }
+          ]
+        },
+        "note": {
+          "value": [
+            {
+              "type": 0,
+              "value": "メモ"
+            }
+          ]
+        },
+        "bookmark": {
+          "value": [
+            {
+              "type": 0,
+              "value": "ブックマーク"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "kind"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "web.reader.page.noFiles": [
+    {
+      "type": 0,
+      "value": "電子書籍のファイルが見つかりません。"
+    }
+  ],
+  "web.reader.page.notFound": [
+    {
+      "type": 0,
+      "value": "電子書籍が見つかりません。"
+    }
+  ],
+  "web.reader.page.unsupportedFormat": [
+    {
+      "type": 0,
+      "value": "サポートされていない電子書籍の形式です。"
+    }
+  ],
+  "web.reader.profile.accessible": [
+    {
+      "type": 0,
+      "value": "見やすさ重視"
+    }
+  ],
+  "web.reader.profile.accessibleDescription": [
+    {
+      "type": 0,
+      "value": "大きめのゴシック体"
+    }
+  ],
+  "web.reader.profile.comfortable": [
+    {
+      "type": 0,
+      "value": "ゆったり"
+    }
+  ],
+  "web.reader.profile.comfortableDescription": [
+    {
+      "type": 0,
+      "value": "明朝体、広めの行間"
+    }
+  ],
+  "web.reader.profile.compact": [
+    {
+      "type": 0,
+      "value": "コンパクト"
+    }
+  ],
+  "web.reader.profile.compactDescription": [
+    {
+      "type": 0,
+      "value": "1ページあたりの文字数を増やす"
+    }
+  ],
+  "web.reader.ruler.dragHint": [
+    {
+      "type": 0,
+      "value": "ドラッグしてリーディングルーラーを移動"
+    }
+  ],
+  "web.reader.ruler.position": [
+    {
+      "type": 0,
+      "value": "リーディングルーラーの位置"
+    }
+  ],
+  "web.reader.ruler.valueText": [
+    {
+      "type": 1,
+      "value": "percent"
+    },
+    {
+      "type": 0,
+      "value": "%"
+    }
+  ],
+  "web.reader.search.input": [
+    {
+      "type": 0,
+      "value": "検索するテキスト"
+    }
+  ],
+  "web.reader.search.run": [
+    {
+      "type": 0,
+      "value": "検索を実行"
+    }
+  ],
+  "web.reader.search.truncated": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "最初の"
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": "件の一致を表示しています。"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.reader.settings.brightness": [
+    {
+      "type": 0,
+      "value": "明るさ"
+    }
+  ],
+  "web.reader.settings.flow": [
+    {
+      "type": 0,
+      "value": "表示方式"
+    }
+  ],
+  "web.reader.settings.font": [
+    {
+      "type": 0,
+      "value": "フォント"
+    }
+  ],
+  "web.reader.settings.fontFamily": [
+    {
+      "type": 0,
+      "value": "フォントファミリー"
+    }
+  ],
+  "web.reader.settings.fontSize": [
+    {
+      "type": 0,
+      "value": "文字サイズ"
+    }
+  ],
+  "web.reader.settings.hyphenation": [
+    {
+      "type": 0,
+      "value": "ハイフネーション"
+    }
+  ],
+  "web.reader.settings.keepAwake": [
+    {
+      "type": 0,
+      "value": "画面をスリープさせない"
+    }
+  ],
+  "web.reader.settings.lineHeight": [
+    {
+      "type": 0,
+      "value": "行間"
+    }
+  ],
+  "web.reader.settings.margin": [
+    {
+      "type": 0,
+      "value": "余白"
+    }
+  ],
+  "web.reader.settings.pauseSpeech": [
+    {
+      "type": 0,
+      "value": "読み上げを一時停止"
+    }
+  ],
+  "web.reader.settings.profile": [
+    {
+      "type": 0,
+      "value": "読書プロフィール"
+    }
+  ],
+  "web.reader.settings.readAloud": [
+    {
+      "type": 0,
+      "value": "読み上げ"
+    }
+  ],
+  "web.reader.settings.readingRuler": [
+    {
+      "type": 0,
+      "value": "リーディングルーラー"
+    }
+  ],
+  "web.reader.settings.reset": [
+    {
+      "type": 0,
+      "value": "リセット"
+    }
+  ],
+  "web.reader.settings.resetAria": [
+    {
+      "type": 0,
+      "value": "リーダーの設定をリセット"
+    }
+  ],
+  "web.reader.settings.resumeSpeech": [
+    {
+      "type": 0,
+      "value": "読み上げを再開"
+    }
+  ],
+  "web.reader.settings.rightToLeft": [
+    {
+      "type": 0,
+      "value": "右から左へ"
+    }
+  ],
+  "web.reader.settings.rulerPosition": [
+    {
+      "type": 0,
+      "value": "ルーラーの位置"
+    }
+  ],
+  "web.reader.settings.speak": [
+    {
+      "type": 0,
+      "value": "読み上げ"
+    }
+  ],
+  "web.reader.settings.speakAria": [
+    {
+      "type": 0,
+      "value": "テキストを読み上げ"
+    }
+  ],
+  "web.reader.settings.speechRate": [
+    {
+      "type": 0,
+      "value": "読み上げ速度"
+    }
+  ],
+  "web.reader.settings.spread": [
+    {
+      "type": 0,
+      "value": "見開き"
+    }
+  ],
+  "web.reader.settings.stopSpeech": [
+    {
+      "type": 0,
+      "value": "読み上げを停止"
+    }
+  ],
+  "web.reader.settings.theme": [
+    {
+      "type": 0,
+      "value": "テーマ"
+    }
+  ],
+  "web.reader.settings.typography": [
+    {
+      "type": 0,
+      "value": "文字組み"
+    }
+  ],
+  "web.reader.settings.voice": [
+    {
+      "type": 0,
+      "value": "音声"
+    }
+  ],
+  "web.reader.settings.voiceDefault": [
+    {
+      "type": 0,
+      "value": "デフォルト"
+    }
+  ],
+  "web.reader.settings.width": [
+    {
+      "type": 0,
+      "value": "幅"
+    }
+  ],
+  "web.reader.settings.writingMode": [
+    {
+      "type": 0,
+      "value": "書字方向"
+    }
+  ],
+  "web.reader.spread.auto": [
+    {
+      "type": 0,
+      "value": "自動"
+    }
+  ],
+  "web.reader.spread.single": [
+    {
+      "type": 0,
+      "value": "単ページ"
+    }
+  ],
+  "web.reader.sync.annotationsFailed": [
+    {
+      "type": 0,
+      "value": "注釈を同期できませんでした。選択範囲と保存済みのメモは保持されています。新しいメモはもう一度お試しください。既存のメモを変更する前にページを再読み込みしてください。"
+    }
+  ],
+  "web.reader.sync.settingsFailed": [
+    {
+      "type": 0,
+      "value": "リーダーの設定はこのデバイスに保存されていますが、同期できませんでした。書籍を開き直すと、サーバーの設定を再読み込みします。"
+    }
+  ],
+  "web.reader.tabs.contents": [
+    {
+      "type": 0,
+      "value": "目次"
+    }
+  ],
+  "web.reader.tabs.contentsAria": [
+    {
+      "type": 0,
+      "value": "目次"
+    }
+  ],
+  "web.reader.tabs.notes": [
+    {
+      "type": 0,
+      "value": "メモ"
+    }
+  ],
+  "web.reader.tabs.notesAria": [
+    {
+      "type": 0,
+      "value": "注釈とブックマーク"
+    }
+  ],
+  "web.reader.tabs.search": [
+    {
+      "type": 0,
+      "value": "検索"
+    }
+  ],
+  "web.reader.tabs.searchAria": [
+    {
+      "type": 0,
+      "value": "本を検索"
+    }
+  ],
+  "web.reader.tabs.settings": [
+    {
+      "type": 0,
+      "value": "設定"
+    }
+  ],
+  "web.reader.tabs.settingsAria": [
+    {
+      "type": 0,
+      "value": "リーダーの設定"
+    }
+  ],
+  "web.reader.theme.dark": [
+    {
+      "type": 0,
+      "value": "ダーク"
+    }
+  ],
+  "web.reader.theme.light": [
+    {
+      "type": 0,
+      "value": "ライト"
+    }
+  ],
+  "web.reader.theme.sepia": [
+    {
+      "type": 0,
+      "value": "セピア"
+    }
+  ],
+  "web.reader.toc.empty": [
+    {
+      "type": 0,
+      "value": "目次が見つかりません。"
+    }
+  ],
+  "web.reader.toolbar.addBookmark": [
+    {
+      "type": 0,
+      "value": "ブックマークを追加"
+    }
+  ],
+  "web.reader.toolbar.back": [
+    {
+      "type": 0,
+      "value": "戻る"
+    }
+  ],
+  "web.reader.toolbar.closePanel": [
+    {
+      "type": 0,
+      "value": "リーダーパネルを閉じる"
+    }
+  ],
+  "web.reader.toolbar.downloadFile": [
+    {
+      "type": 0,
+      "value": "ファイル"
+    }
+  ],
+  "web.reader.toolbar.fileSelect": [
+    {
+      "type": 0,
+      "value": "リーダーのファイル"
+    }
+  ],
+  "web.reader.toolbar.highlight": [
+    {
+      "type": 0,
+      "value": "ハイライト"
+    }
+  ],
+  "web.reader.toolbar.highlightSelection": [
+    {
+      "type": 0,
+      "value": "選択範囲をハイライト"
+    }
+  ],
+  "web.reader.toolbar.nextChapterTitle": [
+    {
+      "type": 0,
+      "value": "次へ："
+    },
+    {
+      "type": 1,
+      "value": "chapter"
+    }
+  ],
+  "web.reader.toolbar.nextPage": [
+    {
+      "type": 0,
+      "value": "次のページ"
+    }
+  ],
+  "web.reader.toolbar.openPanel": [
+    {
+      "type": 0,
+      "value": "リーダーパネルを開く"
+    }
+  ],
+  "web.reader.toolbar.previousPage": [
+    {
+      "type": 0,
+      "value": "前のページ"
+    }
+  ],
+  "web.reader.toolbar.progress": [
+    {
+      "type": 0,
+      "value": "読書の進捗"
+    }
+  ],
+  "web.reader.toolbar.rulerTitle": [
+    {
+      "type": 0,
+      "value": "リーディングルーラー"
+    }
+  ],
+  "web.reader.toolbar.toggleRuler": [
+    {
+      "type": 0,
+      "value": "リーディングルーラーの表示を切り替え"
+    }
+  ],
+  "web.reader.writingMode.auto": [
+    {
+      "type": 0,
+      "value": "自動"
+    }
+  ],
+  "web.reader.writingMode.horizontal": [
+    {
+      "type": 0,
+      "value": "横書き"
+    }
+  ],
+  "web.reader.writingMode.vertical": [
+    {
+      "type": 0,
+      "value": "縦書き"
     }
   ],
   "web.recommendations.emptyBody": [

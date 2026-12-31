@@ -20,6 +20,8 @@ release's section is what its update says it changes (docs/release.md).
   playing and the time you opened the form, so the admins can find the problem.
 - **Shuffle** plays movies and episodes from a library, series, season or collection. Pick Another changes what
   plays next. Stop shuffling takes you back to the page you started from.
+- **E-book reader** opens books and comics from their title pages. Resume across Silo clients, add bookmarks
+  and notes, and use search, highlighting, typography controls and Windows voices for reflowable text.
 - **AI subtitles** in the player's subtitle menu, where your Silo server offers them. Translate a subtitle or generate
   one from audio in the spoken language or another language. Keep watching while Silo works, then the new subtitle
   shows on the video.

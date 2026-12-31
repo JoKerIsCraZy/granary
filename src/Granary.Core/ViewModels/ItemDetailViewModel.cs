@@ -177,8 +177,10 @@ public sealed partial class ItemDetailViewModel : ObservableObject
 
     /// <summary>The item type (open set, <see cref="CatalogItemTypes"/>).</summary>
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(WatchedLabel))]
+    [NotifyPropertyChangedFor(nameof(WatchedLabel), nameof(IsReadable))]
     public partial string Type { get; private set; } = "";
+
+    public bool IsReadable => Type is CatalogItemTypes.Ebook or CatalogItemTypes.Manga;
 
     /// <summary>The item's own title, also the page's heading for screen readers when a logo stands in for it.</summary>
     [ObservableProperty]
@@ -496,6 +498,11 @@ public sealed partial class ItemDetailViewModel : ObservableObject
     {
         if (PlayTargetId is { } target)
         {
+            if (IsReadable)
+            {
+                _navigation.NavigateTo(AppRoute.Reader, target);
+                return;
+            }
             _navigation.NavigateTo(AppRoute.Player, PlayRequest.Resume(target, ChoiceFor(target)));
         }
     }

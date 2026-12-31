@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="Granary.App.Views.ReaderPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:t="using:Granary.Core.Texts"
+    Background="{StaticResource SiloBackgroundBrush}"
+    SizeChanged="OnSizeChanged" KeyDown="OnKeyDown">
+    <Page.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="ms-appx:///Themes/SiloSettings.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <Style x:Key="ReaderIcon" TargetType="Button" BasedOn="{StaticResource SiloSettingsGhostButtonStyle}">
+                <Setter Property="Padding" Value="0" />
+                <Setter Property="Width" Value="32" />
+                <Setter Property="Height" Value="32" />
+                <Setter Property="MinWidth" Value="0" />
+                <Setter Property="MinHeight" Value="0" />
+            </Style>
+            <Style x:Key="ReaderTab" TargetType="Button" BasedOn="{StaticResource SiloSettingsGhostButtonStyle}">
+                <Setter Property="Padding" Value="2,4" />
+                <Setter Property="MinHeight" Value="40" />
+                <Setter Property="MinWidth" Value="0" />
+                <Setter Property="HorizontalAlignment" Value="Stretch" />
+                <Setter Property="HorizontalContentAlignment" Value="Center" />
+            </Style>
+            <Style x:Key="ReaderSmall" TargetType="TextBlock">
+                <Setter Property="Foreground" Value="{StaticResource SiloMutedBrush}" />
+                <Setter Property="FontSize" Value="12" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+            </Style>
+        </ResourceDictionary>
+    </Page.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="56" />
+            <RowDefinition Height="40" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <!-- EbookReader.tsx places the progress scrubber directly under the action strip. -->
+        <Grid Padding="14,0" ColumnSpacing="12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+                    <Button x:Name="Leave" Style="{StaticResource ReaderIcon}" Click="OnLeave"
+                            AutomationProperties.Name="{x:Bind t:AppText.Get('web.reader.toolbar.back')}"
+                            ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.reader.toolbar.back')}">
+                        <FontIcon Glyph="&#xE72B;" FontSize="16" />
+                    </Button>
+            <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="1">
+                <TextBlock Text="{x:Bind ViewModel.Title, Mode=OneWay}" FontFamily="{StaticResource SiloFontSemiBold}"
+                           FontWeight="SemiBold" FontSize="14" TextTrimming="CharacterEllipsis" />
+                <TextBlock x:Name="FileFormat" Style="{StaticResource ReaderSmall}" />
+            </StackPanel>
+            <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Spacing="8">
+                <Button x:Name="Advance" Visibility="Collapsed" Style="{StaticResource SiloSettingsGhostButtonStyle}" Click="OnAdvance">
+                    <StackPanel Orientation="Horizontal" Spacing="4">
+                        <TextBlock x:Name="Upcoming" MaxWidth="144" Style="{StaticResource ReaderSmall}" />
+                        <FontIcon Glyph="&#xE76C;" FontSize="14" />
+                    </StackPanel>
+                </Button>
+                <TextBlock x:Name="TopPercent" MinWidth="44" TextAlignment="Center" Style="{StaticResource ReaderSmall}" />
+                <ComboBox x:Name="Files" Visibility="Collapsed" MaxWidth="176" FontSize="12" Height="34"
+                          SelectionChanged="OnFile" AutomationProperties.Name="{x:Bind t:AppText.Get('web.reader.toolbar.fileSelect')}" />
+                <StackPanel x:Name="Actions" Orientation="Horizontal" Spacing="4">
+                    <Button x:Name="Highlight" Style="{StaticResource ReaderIcon}" Click="OnHighlight" Visibility="Collapsed"
+                            AutomationProperties.Name="{x:Bind t:AppText.Get('web.reader.toolbar.highlightSelection')}"
+                            ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.reader.toolbar.highlightSelection')}">
+                        <FontIcon Glyph="&#xE7E6;" FontSize="16" />
+                    </Button>
+                    <Button x:Name="Bookmark" Style="{StaticResource ReaderIcon}" Click="OnBookmark"
+                            AutomationProperties.Name="{x:Bind t:AppText.Get('web.reader.toolbar.addBookmark')}"
+                            ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.reader.toolbar.addBookmark')}">
+                        <FontIcon Glyph="&#xE8A4;" FontSize="16" />
+                    </Button>
+                    <Button x:Name="Ruler" Style="{StaticResource ReaderIcon}" Click="OnRuler"
+                            AutomationProperties.Name="{x:Bind t:AppText.Get('web.reader.toolbar.toggleRuler')}"
+                            ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.reader.toolbar.toggleRuler')}">
+                        <FontIcon Glyph="&#xED5E;" FontSize="16" />
+                    </Button>
+                    <Button x:Name="PanelToggle" Style="{StaticResource ReaderIcon}" Click="OnTogglePanel">
+                        <FontIcon x:Name="PanelGlyph" Glyph="&#xE8A0;" FontSize="16" />
+                    </Button>
+                    <Button x:Name="Previous" Style="{StaticResource ReaderIcon}" Click="OnPrevious"
+                            AutomationProperties.Name="{x:Bind t:AppText.Get('web.reader.toolbar.previousPage')}"
+                            ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.reader.toolbar.previousPage')}">
+                        <FontIcon Glyph="&#xE76B;" FontSize="16" />
+                    </Button>
+                    <Button x:Name="Next" Style="{StaticResource ReaderIcon}" Click="OnNext"
+                            AutomationProperties.Name="{x:Bind t:AppText.Get('web.reader.toolbar.nextPage')}"
+                            ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.reader.toolbar.nextPage')}">
+                        <FontIcon Glyph="&#xE76C;" FontSize="16" />
+                    </Button>
+                </StackPanel>
+                <Button x:Name="SaveFile" Style="{StaticResource SiloSettingsOutlineButtonStyle}" Height="32" MinHeight="0"
+                        IsEnabled="False" Click="OnSaveFile" Padding="10,3" AutomationProperties.Name="{x:Bind t:AppText.Get('web.reader.toolbar.downloadFile')}">
+                    <StackPanel Orientation="Horizontal" Spacing="7">
+                        <FontIcon Glyph="&#xE896;" FontSize="15" />
+                        <TextBlock x:Name="FileLabel" FontSize="13" Text="{x:Bind t:AppText.Get('web.reader.toolbar.downloadFile')}" />
+                    </StackPanel>
+                </Button>
+            </StackPanel>
+        </Grid>
+        <Grid Grid.Row="1" Padding="16,0" BorderBrush="{StaticResource SiloSettingsHairlineBrush}" BorderThickness="0,1,0,1" ColumnSpacing="12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <FontIcon Glyph="&#xE8F1;" Foreground="{StaticResource SiloMutedBrush}" FontSize="16" />
+            <Slider x:Name="Scrub" Grid.Column="1" Minimum="0" Maximum="1000" StepFrequency="1" SmallChange="5" LargeChange="50"
+                    IsThumbToolTipEnabled="False" VerticalAlignment="Center" IsEnabled="False"
+                    ValueChanged="OnScrub" AutomationProperties.Name="{x:Bind t:AppText.Get('web.reader.toolbar.progress')}" />
+            <TextBlock x:Name="Percent" Grid.Column="2" Style="{StaticResource ReaderSmall}" TextAlignment="End" MinWidth="44" />
+        </Grid>
+        <InfoBar x:Name="Notice" Grid.Row="2" IsOpen="False" Severity="Warning" />
+        <Grid Grid.Row="3">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <Grid x:Name="Viewport" SizeChanged="OnViewportSize">
+                <Grid x:Name="TextHost" />
+                <ScrollViewer x:Name="Picture" Visibility="Collapsed" ZoomMode="Enabled" MinZoomFactor="1" MaxZoomFactor="5"
+                              HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto"
+                              HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch">
+                    <Image x:Name="Sheet" Stretch="Uniform" />
+                </ScrollViewer>
+                <Grid x:Name="Band" VerticalAlignment="Top" Visibility="Collapsed">
+                    <Border Background="#26FEF08A" BorderBrush="#B3FACC15" BorderThickness="0,1" IsHitTestVisible="False" />
+                    <Button x:Name="Grip" Margin="0,0,8,0" Width="24" Height="44" Padding="0" Background="#E6FACC15" Foreground="#422006"
+                            HorizontalAlignment="Right" ManipulationMode="TranslateY" ManipulationDelta="OnDragRuler" KeyDown="OnRulerKey"
+                            AutomationProperties.Name="{x:Bind t:AppText.Get('web.reader.ruler.position')}"
+                            ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.reader.ruler.dragHint')}">
+                        <FontIcon Glyph="&#xE76F;" FontSize="12" />
+                    </Button>
+                </Grid>
+                <StackPanel x:Name="StatusStack" HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="14" MaxWidth="440" Padding="20">
+                    <ProgressRing x:Name="Spinner" IsActive="True" Width="30" Height="30" />
+                    <TextBlock x:Name="Message" Text="{x:Bind t:AppText.Get('web.reader.loading')}" TextAlignment="Center" TextWrapping="Wrap" />
+                    <Button x:Name="Retry" Visibility="Collapsed" HorizontalAlignment="Center" Click="OnRetry"
+                            Style="{StaticResource SiloSettingsOutlineButtonStyle}" Content="{x:Bind t:AppText.Get('common.retry')}" />
+                </StackPanel>
+            </Grid>
+            <Border x:Name="Side" Grid.Column="1" BorderThickness="1,0,0,0" BorderBrush="{StaticResource SiloBorderBrush}"
+                    Width="320" HorizontalAlignment="Right" Background="{StaticResource SiloBackgroundBrush}">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <Grid ColumnSpacing="4" Padding="8,6" BorderBrush="{StaticResource SiloBorderBrush}" BorderThickness="0,0,0,1">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Button x:Name="ContentsTab" Grid.Column="0" Style="{StaticResource ReaderTab}" Click="OnTab"
+                                AutomationProperties.Name="{x:Bind t:AppText.Get('web.reader.tabs.contentsAria')}">
+                            <StackPanel Spacing="2">
+                                <FontIcon FontSize="14" Glyph="&#xE8FD;" />
+                                <TextBlock Text="{x:Bind t:AppText.Get('web.reader.tabs.contents')}" TextWrapping="Wrap"
+                                           TextAlignment="Center" FontSize="11" LineHeight="12" />
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="SearchTab" Grid.Column="1" Style="{StaticResource ReaderTab}" Click="OnTab"
+                                AutomationProperties.Name="{x:Bind t:AppText.Get('web.reader.tabs.searchAria')}">
+                            <StackPanel Spacing="2">
+                                <FontIcon FontSize="14" Glyph="&#xE721;" />
+                                <TextBlock Text="{x:Bind t:AppText.Get('web.reader.tabs.search')}" TextWrapping="Wrap"
+                                           TextAlignment="Center" FontSize="11" LineHeight="12" />
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="NotesTab" Grid.Column="2" Style="{StaticResource ReaderTab}" Click="OnTab"
+                                AutomationProperties.Name="{x:Bind t:AppText.Get('web.reader.tabs.notesAria')}">
+                            <StackPanel Spacing="2">
+                                <FontIcon FontSize="14" Glyph="&#xE70B;" />
+                                <TextBlock Text="{x:Bind t:AppText.Get('web.reader.tabs.notes')}" TextWrapping="Wrap"
+                                           TextAlignment="Center" FontSize="11" LineHeight="12" />
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="SettingsTab" Grid.Column="3" Style="{StaticResource ReaderTab}" Click="OnTab"
+                                AutomationProperties.Name="{x:Bind t:AppText.Get('web.reader.tabs.settingsAria')}">
+                            <StackPanel Spacing="2">
+                                <FontIcon FontSize="14" Glyph="&#xE713;" />
+                                <TextBlock Text="{x:Bind t:AppText.Get('web.reader.tabs.settings')}" TextWrapping="Wrap"
+                                           TextAlignment="Center" FontSize="11" LineHeight="12" />
+                            </StackPanel>
+                        </Button>
+                    </Grid>
+                    <ScrollViewer Grid.Row="1" x:Name="PanelScroll" HorizontalScrollMode="Disabled" HorizontalScrollBarVisibility="Disabled">
+                        <StackPanel x:Name="PanelBody" Padding="12" Spacing="10" />
+                    </ScrollViewer>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</Page>

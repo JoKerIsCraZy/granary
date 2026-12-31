@@ -106,6 +106,10 @@ public static class DetailFacts
     public static DetailPlayAction PlayAction(CatalogItemDetail item, WatchRollup? watch, string? firstEpisodeId = null)
     {
         ArgumentNullException.ThrowIfNull(item);
+        if (item.Type is CatalogItemTypes.Ebook or CatalogItemTypes.Manga)
+        {
+            return new DetailPlayAction(AppText.Get("web.detail.books.read"), Blank(item.ContentId));
+        }
         if (item.Type is CatalogItemTypes.Series or CatalogItemTypes.Season)
         {
             string? next = Blank(item.PlayContentId);

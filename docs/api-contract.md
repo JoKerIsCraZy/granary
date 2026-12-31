@@ -1142,6 +1142,28 @@ server's order, sorted by kind: `content_id`, `kind` (`trailer`, `teaser`, `feat
 `type: "extra"` with the parent's year and art, and `series_id` and `series_title` only for a series' extra. Granary plays
 it as Silo's apps do, from its start (`PlayRequest.FromStart`), and as it is no episode nothing plays next after it.
 
+### 7.6b Books and comics
+
+The ebook feature follows Silo's `docs/ebooks-api.md`. All paths start with `/api/v2/`. Each request
+uses the server, account and profile that opened the book. Silo labels this interface beta.
+
+- `GET capabilities/ebooks` must allow the reader and advertise `reader_files`. Ordered progress, guarded config,
+  annotations and Kindle conversion have independent flags. `GET catalog/items/{id}` supplies the versions. A
+  manga series has separate ebook ids in `manga.chapters`. Each chapter has its own position and annotations.
+- `GET ebooks/{id}/files/{file_id}/read` returns private bytes. File ids stay strings. A conversion failure
+  header means the reply contains the original Kindle file, which Granary cannot typeset. Empty, partial or
+  larger than 512 MiB replies are refused, including when no length was advertised.
+- `GET` and `PUT ebooks/{id}/progress` wrap the response in `progress`, absent for a first visit. A write
+  sends `file_id`, `location`, the fraction in `progress` and the UTC millisecond time of the movement in
+  `updated_at`. The server can return a newer event from another device. Its position never moves the open book.
+- `GET ebooks/{id}/reader-config` returns a configuration object and ETag. Each PUT updates the local copy's
+  `config.settings` and sends the complete object with `If-Match`. A conflict or uncertain reply stops writes
+  to this configuration for the rest of the visit.
+- `GET ebooks/{id}/annotations?limit=50` follows `page.next_cursor` while `has_more` is true. POST uses
+  a client UUID, retained for a retry of the same note. PATCH and DELETE on `annotations/{annotation_id}`
+  require the displayed annotation's ETag. A note edit sends only `note`. A highlight records the selected
+  text, fraction, format, file, chapter and offset. It is redrawn only when the saved text matches.
+
 ### 7.7 Series → seasons → episodes
 
 - `GET /api/v2/catalog/series/{id}/seasons` → `{ "items": Season[] }`; `Season`: `content_id`,

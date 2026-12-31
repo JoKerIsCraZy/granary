@@ -266,7 +266,11 @@ public sealed class MediaCardActions
     /// <summary>Starts what the card's Play stands for (a series' next episode), where the viewer left off.</summary>
     public void Play(MediaCard card)
     {
-        if (card.PlayContentId is { Length: > 0 } contentId)
+        if (card.Type is CatalogItemTypes.Ebook or CatalogItemTypes.Manga)
+        {
+            _navigation.NavigateTo(AppRoute.Reader, card.Id);
+        }
+        else if (card.PlayContentId is { Length: > 0 } contentId)
         {
             _navigation.NavigateTo(AppRoute.Player, PlayRequest.Resume(contentId));
         }
