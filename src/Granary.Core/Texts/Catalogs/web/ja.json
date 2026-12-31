@@ -1217,6 +1217,120 @@
       "value": "デバイスに合わせる"
     }
   ],
+  "settingsManifest.ui.high_contrast.description": [
+    {
+      "type": 0,
+      "value": "インターフェース全体のコントラストを高めます。"
+    }
+  ],
+  "settingsManifest.ui.high_contrast.label": [
+    {
+      "type": 0,
+      "value": "ハイコントラスト"
+    }
+  ],
+  "settingsManifest.ui.library_page_state.description": [
+    {
+      "type": 0,
+      "value": "ライブラリごとに保存された閲覧状態です。"
+    }
+  ],
+  "settingsManifest.ui.library_page_state.label": [
+    {
+      "type": 0,
+      "value": "ライブラリの表示状態を記憶"
+    }
+  ],
+  "settingsManifest.ui.next_up_mode.description": [
+    {
+      "type": 0,
+      "value": "次のエピソードを視聴を続けるの行に含めるか、専用の行に表示するかを選択します。"
+    }
+  ],
+  "settingsManifest.ui.next_up_mode.label": [
+    {
+      "type": 0,
+      "value": "次のエピソード"
+    }
+  ],
+  "settingsManifest.ui.next_up_mode.option.combined": [
+    {
+      "type": 0,
+      "value": "視聴を続けるに含める"
+    }
+  ],
+  "settingsManifest.ui.next_up_mode.option.separate": [
+    {
+      "type": 0,
+      "value": "別の行"
+    }
+  ],
+  "settingsManifest.ui.remember_library_page_state.description": [
+    {
+      "type": 0,
+      "value": "ライブラリを再度開いたときに、前回の位置に戻ります。"
+    }
+  ],
+  "settingsManifest.ui.remember_library_page_state.label": [
+    {
+      "type": 0,
+      "value": "ライブラリの表示を記憶"
+    }
+  ],
+  "settingsManifest.ui.text_scale.description": [
+    {
+      "type": 0,
+      "value": "インターフェース全体の文字サイズです。"
+    }
+  ],
+  "settingsManifest.ui.text_scale.label": [
+    {
+      "type": 0,
+      "value": "文字サイズ"
+    }
+  ],
+  "settingsManifest.ui.text_scale.option.default": [
+    {
+      "type": 0,
+      "value": "デフォルト"
+    }
+  ],
+  "settingsManifest.ui.text_scale.option.large": [
+    {
+      "type": 0,
+      "value": "大"
+    }
+  ],
+  "settingsManifest.ui.text_scale.option.x_large": [
+    {
+      "type": 0,
+      "value": "特大"
+    }
+  ],
+  "settingsManifest.ui.text_weight.description": [
+    {
+      "type": 0,
+      "value": "読みやすくするため、インターフェースの文字を太くします。"
+    }
+  ],
+  "settingsManifest.ui.text_weight.label": [
+    {
+      "type": 0,
+      "value": "文字の太さ"
+    }
+  ],
+  "settingsManifest.ui.text_weight.option.default": [
+    {
+      "type": 0,
+      "value": "デフォルト"
+    }
+  ],
+  "settingsManifest.ui.text_weight.option.strong": [
+    {
+      "type": 0,
+      "value": "太字"
+    }
+  ],
   "settingsManifest.ui.theme_music_enabled.description": [
     {
       "type": 0,
@@ -23394,6 +23508,18 @@
       "value": "コレクションを削除しました"
     }
   ],
+  "web.common.toast.homeRows.reset": [
+    {
+      "type": 0,
+      "value": "サーバーの行にリセットしました。"
+    }
+  ],
+  "web.common.toast.homeRows.resetFailed": [
+    {
+      "type": 0,
+      "value": "行をリセットできませんでした"
+    }
+  ],
   "web.common.toast.profiles.avatarRemoveFailed": [
     {
       "type": 0,
@@ -24735,16 +24861,1377 @@
       "value": "title"
     }
   ],
+  "web.home.addRow.addFailed": [
+    {
+      "type": 0,
+      "value": "この行を追加できませんでした"
+    }
+  ],
+  "web.home.addRow.addRow": [
+    {
+      "type": 0,
+      "value": "行を追加"
+    }
+  ],
+  "web.home.addRow.addTitle": [
+    {
+      "type": 1,
+      "value": "page"
+    },
+    {
+      "type": 0,
+      "value": "に行を追加"
+    }
+  ],
+  "web.home.addRow.addToPages": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": "ページに追加"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.home.addRow.allRows": [
+    {
+      "type": 0,
+      "value": "すべての行"
+    }
+  ],
+  "web.home.addRow.catalogFailed": [
+    {
+      "type": 0,
+      "value": "行の種類を読み込めませんでした。閉じてもう一度お試しください。"
+    }
+  ],
+  "web.home.addRow.catalogLoading": [
+    {
+      "type": 0,
+      "value": "行の種類を読み込み中…"
+    }
+  ],
+  "web.home.addRow.changeDescription": [
+    {
+      "type": 0,
+      "value": "別の種類の行を選択します。設定は初期状態に戻りますが、名前と「その他のオプション」はそのまま残ります。"
+    }
+  ],
+  "web.home.addRow.changeTitle": [
+    {
+      "type": 0,
+      "value": "この行の表示内容を変更"
+    }
+  ],
+  "web.home.addRow.changedElsewhere": [
+    {
+      "type": 0,
+      "value": "他の場所で変更されました："
+    },
+    {
+      "type": 1,
+      "value": "fields"
+    }
+  ],
+  "web.home.addRow.collection.failed": [
+    {
+      "type": 0,
+      "value": "コレクションを読み込めませんでした。閉じてもう一度お試しください。"
+    }
+  ],
+  "web.home.addRow.collection.filterAll": [
+    {
+      "type": 0,
+      "value": "すべて"
+    }
+  ],
+  "web.home.addRow.collection.filterManual": [
+    {
+      "type": 0,
+      "value": "手動"
+    }
+  ],
+  "web.home.addRow.collection.filterSmart": [
+    {
+      "type": 0,
+      "value": "スマート"
+    }
+  ],
+  "web.home.addRow.collection.filterSynced": [
+    {
+      "type": 0,
+      "value": "同期リスト"
+    }
+  ],
+  "web.home.addRow.collection.label": [
+    {
+      "type": 0,
+      "value": "コレクション"
+    }
+  ],
+  "web.home.addRow.collection.library": [
+    {
+      "type": 0,
+      "value": "ライブラリ"
+    }
+  ],
+  "web.home.addRow.collection.loading": [
+    {
+      "type": 0,
+      "value": "コレクションを読み込み中…"
+    }
+  ],
+  "web.home.addRow.collection.metaOnPage": [
+    {
+      "type": 1,
+      "value": "meta"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 1,
+      "value": "page"
+    },
+    {
+      "type": 0,
+      "value": "に表示中"
+    }
+  ],
+  "web.home.addRow.collection.missing": [
+    {
+      "type": 0,
+      "value": "この行のコレクションはこのリストにありません。別のコレクションを選択するまで、行は現在のコレクションを使い続けます。"
+    }
+  ],
+  "web.home.addRow.collection.noMatch": [
+    {
+      "type": 0,
+      "value": "「"
+    },
+    {
+      "type": 1,
+      "value": "query"
+    },
+    {
+      "type": 0,
+      "value": "」に一致するコレクションはありません。"
+    }
+  ],
+  "web.home.addRow.collection.none": [
+    {
+      "type": 0,
+      "value": "コレクションはまだありません。先にコレクションで作成してください。"
+    }
+  ],
+  "web.home.addRow.collection.noneInLibrary": [
+    {
+      "type": 0,
+      "value": "このライブラリにはこの種類のコレクションはありません。"
+    }
+  ],
+  "web.home.addRow.collection.noneOfType": [
+    {
+      "type": 0,
+      "value": "この種類のコレクションはありません。"
+    }
+  ],
+  "web.home.addRow.collection.search": [
+    {
+      "type": 0,
+      "value": "コレクションを検索"
+    }
+  ],
+  "web.home.addRow.collection.searchPlaceholder": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件のコレクションを検索"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.home.addRow.collection.type": [
+    {
+      "type": 0,
+      "value": "コレクションの種類"
+    }
+  ],
+  "web.home.addRow.collectionDescription": [
+    {
+      "type": 0,
+      "value": "コレクションの1つを行として表示します。コレクションの作成や変更は"
+    },
+    {
+      "type": 8,
+      "value": "link",
+      "children": [
+        {
+          "type": 0,
+          "value": "コレクション"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": "で行えます。"
+    }
+  ],
+  "web.home.addRow.collections.add": [
+    {
+      "type": 0,
+      "value": "追加"
+    }
+  ],
+  "web.home.addRow.collections.addLabel": [
+    {
+      "type": 0,
+      "value": "コレクションを追加"
+    }
+  ],
+  "web.home.addRow.collections.added": [
+    {
+      "type": 0,
+      "value": "追加済み"
+    }
+  ],
+  "web.home.addRow.collections.chosenLabel": [
+    {
+      "type": 0,
+      "value": "この行のコレクション"
+    }
+  ],
+  "web.home.addRow.collections.count": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件のコレクション（この順に表示）"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.home.addRow.collections.drag.canceled": [
+    {
+      "type": 1,
+      "value": "collection"
+    },
+    {
+      "type": 0,
+      "value": "の移動をキャンセルしました。"
+    }
+  ],
+  "web.home.addRow.collections.drag.dropped": [
+    {
+      "type": 1,
+      "value": "collection"
+    },
+    {
+      "type": 0,
+      "value": "をドロップしました。"
+    }
+  ],
+  "web.home.addRow.collections.drag.droppedAt": [
+    {
+      "type": 1,
+      "value": "collection"
+    },
+    {
+      "type": 0,
+      "value": "を"
+    },
+    {
+      "type": 1,
+      "value": "total"
+    },
+    {
+      "type": 0,
+      "value": "件中"
+    },
+    {
+      "type": 1,
+      "value": "position"
+    },
+    {
+      "type": 0,
+      "value": "番目にドロップしました。"
+    }
+  ],
+  "web.home.addRow.collections.drag.instructions": [
+    {
+      "type": 0,
+      "value": "コレクションを移動するには、ハンドルにフォーカスしてSpaceまたはEnterを押します。上下の矢印キーで移動し、SpaceまたはEnterでドロップ、Escapeでキャンセルします。"
+    }
+  ],
+  "web.home.addRow.collections.drag.over": [
+    {
+      "type": 1,
+      "value": "collection"
+    },
+    {
+      "type": 0,
+      "value": "は現在"
+    },
+    {
+      "type": 1,
+      "value": "total"
+    },
+    {
+      "type": 0,
+      "value": "件中"
+    },
+    {
+      "type": 1,
+      "value": "position"
+    },
+    {
+      "type": 0,
+      "value": "番目です。"
+    }
+  ],
+  "web.home.addRow.collections.drag.pickedUp": [
+    {
+      "type": 1,
+      "value": "collection"
+    },
+    {
+      "type": 0,
+      "value": "を持ち上げました。"
+    },
+    {
+      "type": 1,
+      "value": "total"
+    },
+    {
+      "type": 0,
+      "value": "件中"
+    },
+    {
+      "type": 1,
+      "value": "position"
+    },
+    {
+      "type": 0,
+      "value": "番目です。"
+    }
+  ],
+  "web.home.addRow.collections.dragHandle": [
+    {
+      "type": 1,
+      "value": "collection"
+    },
+    {
+      "type": 0,
+      "value": "を並べ替え"
+    }
+  ],
+  "web.home.addRow.collections.empty": [
+    {
+      "type": 0,
+      "value": "下から1つ以上のコレクションを追加してください。"
+    }
+  ],
+  "web.home.addRow.collections.limit": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "1つの行に追加できるコレクションは"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件までです。"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.home.addRow.collections.moveDown": [
+    {
+      "type": 1,
+      "value": "collection"
+    },
+    {
+      "type": 0,
+      "value": "を下に移動"
+    }
+  ],
+  "web.home.addRow.collections.moveUp": [
+    {
+      "type": 1,
+      "value": "collection"
+    },
+    {
+      "type": 0,
+      "value": "を上に移動"
+    }
+  ],
+  "web.home.addRow.collections.remove": [
+    {
+      "type": 1,
+      "value": "collection"
+    },
+    {
+      "type": 0,
+      "value": "を外す"
+    }
+  ],
+  "web.home.addRow.collections.unavailable": [
+    {
+      "type": 0,
+      "value": "利用できなくなりました"
+    }
+  ],
+  "web.home.addRow.collections.yours": [
+    {
+      "type": 0,
+      "value": "自分"
+    }
+  ],
+  "web.home.addRow.conflict": [
+    {
+      "type": 0,
+      "value": "この行は開いた後に変更されました。変更内容は保持されています。行を再読み込みして変更点を確認してから、もう一度保存してください。"
+    }
+  ],
+  "web.home.addRow.curated.add": [
+    {
+      "type": 0,
+      "value": "追加"
+    }
+  ],
+  "web.home.addRow.curated.addTitle": [
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": "を追加"
+    }
+  ],
+  "web.home.addRow.curated.added": [
+    {
+      "type": 0,
+      "value": "追加済み"
+    }
+  ],
+  "web.home.addRow.curated.empty": [
+    {
+      "type": 0,
+      "value": "上で検索して、タイトルを1つ以上追加してください。"
+    }
+  ],
+  "web.home.addRow.curated.inOrder": [
+    {
+      "type": 1,
+      "value": "titles"
+    },
+    {
+      "type": 0,
+      "value": "（この順序で表示）"
+    }
+  ],
+  "web.home.addRow.curated.isAdded": [
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": "は追加済みです"
+    }
+  ],
+  "web.home.addRow.curated.moveDown": [
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": "を下へ移動"
+    }
+  ],
+  "web.home.addRow.curated.moveUp": [
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": "を上へ移動"
+    }
+  ],
+  "web.home.addRow.curated.noMatch": [
+    {
+      "type": 0,
+      "value": "一致するタイトルはありません。"
+    }
+  ],
+  "web.home.addRow.curated.remove": [
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": "を外す"
+    }
+  ],
+  "web.home.addRow.curated.resultMeta": [
+    {
+      "type": 1,
+      "value": "year"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 1,
+      "value": "type"
+    }
+  ],
+  "web.home.addRow.curated.results": [
+    {
+      "type": 0,
+      "value": "検索結果"
+    }
+  ],
+  "web.home.addRow.curated.search": [
+    {
+      "type": 0,
+      "value": "追加するタイトルを検索"
+    }
+  ],
+  "web.home.addRow.curated.searchFailed": [
+    {
+      "type": 0,
+      "value": "検索できませんでした。もう一度お試しください。"
+    }
+  ],
+  "web.home.addRow.curated.searchPlaceholder": [
+    {
+      "type": 0,
+      "value": "ライブラリを検索"
+    }
+  ],
+  "web.home.addRow.curated.searching": [
+    {
+      "type": 0,
+      "value": "検索中…"
+    }
+  ],
+  "web.home.addRow.curated.title": [
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": "（"
+    },
+    {
+      "type": 1,
+      "value": "year"
+    },
+    {
+      "type": 0,
+      "value": "）"
+    }
+  ],
+  "web.home.addRow.curated.titles": [
+    {
+      "type": 0,
+      "value": "タイトル"
+    }
+  ],
+  "web.home.addRow.customFilterDescription": [
+    {
+      "type": 0,
+      "value": "表示したいタイトルの条件を指定します。新しく一致したタイトルは自動的に表示されます。"
+    }
+  ],
+  "web.home.addRow.deleteRow": [
+    {
+      "type": 0,
+      "value": "行を削除…"
+    }
+  ],
+  "web.home.addRow.editDescription": [
+    {
+      "type": 0,
+      "value": "変更は"
+    },
+    {
+      "type": 1,
+      "value": "page"
+    },
+    {
+      "type": 0,
+      "value": "のすべてのユーザーに適用されます。この行を変更したプロフィールでは、そのプロフィールの変更が維持されます。"
+    }
+  ],
+  "web.home.addRow.editDescriptionProfile": [
+    {
+      "type": 0,
+      "value": "変更はこのプロフィールにのみ適用されます。"
+    }
+  ],
+  "web.home.addRow.editRow": [
+    {
+      "type": 0,
+      "value": "行を編集"
+    }
+  ],
+  "web.home.addRow.footerFormStep": [
+    {
+      "type": 1,
+      "value": "page"
+    },
+    {
+      "type": 0,
+      "value": "の一番下に追加されます"
+    }
+  ],
+  "web.home.addRow.footerFormStepCopies": [
+    {
+      "type": 0,
+      "value": "各ページの一番下に追加されます"
+    }
+  ],
+  "web.home.addRow.footerPickStep": [
+    {
+      "type": 0,
+      "value": "新しい行は"
+    },
+    {
+      "type": 1,
+      "value": "page"
+    },
+    {
+      "type": 0,
+      "value": "の一番下に追加されます"
+    }
+  ],
+  "web.home.addRow.form.nameFollows": [
+    {
+      "type": 0,
+      "value": "独自の名前を入力するまで、"
+    },
+    {
+      "type": 1,
+      "value": "variant"
+    },
+    {
+      "type": 0,
+      "value": "に合わせて変わります。"
+    }
+  ],
+  "web.home.addRow.form.nameFromCollection": [
+    {
+      "type": 0,
+      "value": "最初はコレクションの名前になります。"
+    }
+  ],
+  "web.home.addRow.form.rowName": [
+    {
+      "type": 0,
+      "value": "行の名前"
+    }
+  ],
   "web.home.addRow.libraries": [
     {
       "type": 0,
       "value": "ライブラリ"
     }
   ],
+  "web.home.addRow.livePreview": [
+    {
+      "type": 0,
+      "value": "ライブプレビュー"
+    }
+  ],
+  "web.home.addRow.livePreviewAdd": [
+    {
+      "type": 0,
+      "value": "ライブラリからのライブプレビュー"
+    }
+  ],
+  "web.home.addRow.more.appsHint": [
+    {
+      "type": 0,
+      "value": "アプリにもこの行が表示されます。"
+    }
+  ],
+  "web.home.addRow.more.hero": [
+    {
+      "type": 0,
+      "value": "ヒーローバナー"
+    }
+  ],
+  "web.home.addRow.more.heroBanner": [
+    {
+      "type": 0,
+      "value": "ヒーローバナー"
+    }
+  ],
+  "web.home.addRow.more.heroHint": [
+    {
+      "type": 0,
+      "value": "Webではこの行がバナーとして表示されます。アプリでは通常の行として表示されます。"
+    }
+  ],
+  "web.home.addRow.more.heroHintWeb": [
+    {
+      "type": 0,
+      "value": "Webではこの行がバナーとして表示されます。"
+    }
+  ],
+  "web.home.addRow.more.heroWebOnly": [
+    {
+      "type": 0,
+      "value": "Webのみヒーローバナー"
+    }
+  ],
+  "web.home.addRow.more.itemLimit": [
+    {
+      "type": 0,
+      "value": "タイトル数"
+    }
+  ],
+  "web.home.addRow.more.itemLimitHint": [
+    {
+      "type": 0,
+      "value": "行に表示するタイトルの最大数です。"
+    }
+  ],
+  "web.home.addRow.more.notHero": [
+    {
+      "type": 0,
+      "value": "ヒーローバナーなし"
+    }
+  ],
+  "web.home.addRow.more.showInApps": [
+    {
+      "type": 0,
+      "value": "アプリにも表示"
+    }
+  ],
+  "web.home.addRow.more.summary": [
+    {
+      "type": 5,
+      "value": "has_summary",
+      "options": {
+        "yes": {
+          "value": [
+            {
+              "type": 1,
+              "value": "summary"
+            },
+            {
+              "type": 8,
+              "value": "dot",
+              "children": [
+                {
+                  "type": 0,
+                  "value": "·"
+                }
+              ]
+            }
+          ]
+        },
+        "other": {
+          "value": []
+        }
+      }
+    },
+    {
+      "type": 1,
+      "value": "titles"
+    },
+    {
+      "type": 5,
+      "value": "has_hero",
+      "options": {
+        "yes": {
+          "value": [
+            {
+              "type": 8,
+              "value": "dot",
+              "children": [
+                {
+                  "type": 0,
+                  "value": "·"
+                }
+              ]
+            },
+            {
+              "type": 1,
+              "value": "hero"
+            }
+          ]
+        },
+        "other": {
+          "value": []
+        }
+      }
+    }
+  ],
+  "web.home.addRow.more.title": [
+    {
+      "type": 0,
+      "value": "その他のオプション"
+    }
+  ],
+  "web.home.addRow.more.webOnlyHint": [
+    {
+      "type": 0,
+      "value": "この行はWebにのみ表示されます。アプリには表示されません。"
+    }
+  ],
+  "web.home.addRow.onPage": [
+    {
+      "type": 1,
+      "value": "page"
+    },
+    {
+      "type": 0,
+      "value": "に表示中"
+    }
+  ],
+  "web.home.addRow.order": [
+    {
+      "type": 0,
+      "value": "並び順"
+    }
+  ],
+  "web.home.addRow.params.allLibraries": [
+    {
+      "type": 0,
+      "value": "すべてのライブラリ"
+    }
+  ],
+  "web.home.addRow.params.autoRotate": [
+    {
+      "type": 0,
+      "value": "新しいテーマを自動で選択"
+    }
+  ],
+  "web.home.addRow.params.everyDay": [
+    {
+      "type": 0,
+      "value": "毎日"
+    }
+  ],
+  "web.home.addRow.params.everyMonth": [
+    {
+      "type": 0,
+      "value": "毎月"
+    }
+  ],
+  "web.home.addRow.params.everyWeek": [
+    {
+      "type": 0,
+      "value": "毎週"
+    }
+  ],
+  "web.home.addRow.params.from": [
+    {
+      "type": 0,
+      "value": "対象"
+    }
+  ],
+  "web.home.addRow.params.fromHint": [
+    {
+      "type": 0,
+      "value": "行のタイトルを取得するライブラリです。"
+    }
+  ],
+  "web.home.addRow.params.genre": [
+    {
+      "type": 0,
+      "value": "ジャンル（任意）"
+    }
+  ],
+  "web.home.addRow.params.genreHint": [
+    {
+      "type": 0,
+      "value": "空欄にすると、各視聴者が最もよく観るジャンルに合わせます。"
+    }
+  ],
+  "web.home.addRow.params.howOften": [
+    {
+      "type": 0,
+      "value": "頻度"
+    }
+  ],
+  "web.home.addRow.params.lookBack": [
+    {
+      "type": 0,
+      "value": "対象期間（日）"
+    }
+  ],
+  "web.home.addRow.params.lookBackHint": [
+    {
+      "type": 0,
+      "value": "新しいシーズンが追加されてからの期間です。"
+    }
+  ],
+  "web.home.addRow.params.maxMinutes": [
+    {
+      "type": 0,
+      "value": "最長の再生時間（分）"
+    }
+  ],
+  "web.home.addRow.params.maxMinutesHint": [
+    {
+      "type": 0,
+      "value": "再生時間がこの値以下の映画が対象になります。"
+    }
+  ],
+  "web.home.addRow.params.mediaAudiobooks": [
+    {
+      "type": 0,
+      "value": "オーディオブック"
+    }
+  ],
+  "web.home.addRow.params.mediaEverything": [
+    {
+      "type": 0,
+      "value": "すべて"
+    }
+  ],
+  "web.home.addRow.params.mediaMovies": [
+    {
+      "type": 0,
+      "value": "映画"
+    }
+  ],
+  "web.home.addRow.params.mediaShows": [
+    {
+      "type": 0,
+      "value": "シリーズ"
+    }
+  ],
   "web.home.addRow.params.mediaType": [
     {
       "type": 0,
       "value": "メディアの種類"
+    }
+  ],
+  "web.home.addRow.params.milestone": [
+    {
+      "type": 0,
+      "value": "節目（年）"
+    }
+  ],
+  "web.home.addRow.params.milestoneHint": [
+    {
+      "type": 0,
+      "value": "この数の倍数にあたる周年のみ表示します。1にするとすべての周年を表示します。"
+    }
+  ],
+  "web.home.addRow.params.orderAddedAsc": [
+    {
+      "type": 0,
+      "value": "追加日が古い順"
+    }
+  ],
+  "web.home.addRow.params.orderAddedDesc": [
+    {
+      "type": 0,
+      "value": "追加日が新しい順"
+    }
+  ],
+  "web.home.addRow.params.orderImdbDesc": [
+    {
+      "type": 0,
+      "value": "IMDb評価が高い順"
+    }
+  ],
+  "web.home.addRow.params.orderList": [
+    {
+      "type": 0,
+      "value": "リストの順序"
+    }
+  ],
+  "web.home.addRow.params.orderReleaseAsc": [
+    {
+      "type": 0,
+      "value": "公開日が古い順"
+    }
+  ],
+  "web.home.addRow.params.orderReleaseDesc": [
+    {
+      "type": 0,
+      "value": "公開日が新しい順"
+    }
+  ],
+  "web.home.addRow.params.orderTitleAsc": [
+    {
+      "type": 0,
+      "value": "A〜Z"
+    }
+  ],
+  "web.home.addRow.params.orderTitleDesc": [
+    {
+      "type": 0,
+      "value": "Z〜A"
+    }
+  ],
+  "web.home.addRow.params.subject": [
+    {
+      "type": 0,
+      "value": "テーマ"
+    }
+  ],
+  "web.home.addRow.params.subjectEra": [
+    {
+      "type": 0,
+      "value": "例：1990年代"
+    }
+  ],
+  "web.home.addRow.params.subjectPerson": [
+    {
+      "type": 0,
+      "value": "例：クリストファー・ノーラン"
+    }
+  ],
+  "web.home.addRow.params.trendingShow": [
+    {
+      "type": 0,
+      "value": "表示"
+    }
+  ],
+  "web.home.addRow.personalSentence": [
+    {
+      "type": 1,
+      "value": "sentence"
+    },
+    {
+      "type": 0,
+      "value": "視聴者ごとに内容が異なります。"
+    }
+  ],
+  "web.home.addRow.pickDescription": [
+    {
+      "type": 0,
+      "value": "行に表示する内容を選んでください。次の画面でプレビューを確認し、名前を付けられます。"
+    }
+  ],
+  "web.home.addRow.pickDescriptionPhone": [
+    {
+      "type": 0,
+      "value": "表示する内容を選んでください。"
+    },
+    {
+      "type": 1,
+      "value": "page"
+    },
+    {
+      "type": 0,
+      "value": "の一番下に追加されます。"
+    }
+  ],
+  "web.home.addRow.picker.alreadyOn": [
+    {
+      "type": 1,
+      "value": "page"
+    },
+    {
+      "type": 0,
+      "value": "に追加済みです。"
+    }
+  ],
+  "web.home.addRow.picker.clearSearch": [
+    {
+      "type": 0,
+      "value": "検索をクリア"
+    }
+  ],
+  "web.home.addRow.picker.groupCount": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 8,
+              "value": "hidden",
+              "children": [
+                {
+                  "type": 0,
+                  "value": "種類"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.home.addRow.picker.kinds": [
+    {
+      "type": 0,
+      "value": "行の種類"
+    }
+  ],
+  "web.home.addRow.picker.noMatch": [
+    {
+      "type": 0,
+      "value": "「"
+    },
+    {
+      "type": 1,
+      "value": "query"
+    },
+    {
+      "type": 0,
+      "value": "」に一致する行はありません。"
+    }
+  ],
+  "web.home.addRow.picker.onPageNote": [
+    {
+      "type": 8,
+      "value": "b",
+      "children": [
+        {
+          "type": 1,
+          "value": "page"
+        },
+        {
+          "type": 0,
+          "value": "に追加済み"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": "と表示された行は、すでにこのページにあります。別の設定で再度追加することもできます。"
+    }
+  ],
+  "web.home.addRow.preview.count": [
+    {
+      "type": 5,
+      "value": "refreshing",
+      "options": {
+        "yes": {
+          "value": [
+            {
+              "type": 8,
+              "value": "hidden",
+              "children": [
+                {
+                  "type": 0,
+                  "value": "更新中："
+                }
+              ]
+            }
+          ]
+        },
+        "other": {
+          "value": []
+        }
+      }
+    },
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 8,
+              "value": "b",
+              "children": [
+                {
+                  "type": 1,
+                  "value": "total"
+                }
+              ]
+            },
+            {
+              "type": 0,
+              "value": "件のタイトルが一致"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    },
+    {
+      "type": 8,
+      "value": "dot",
+      "children": [
+        {
+          "type": 0,
+          "value": "·"
+        }
+      ]
+    },
+    {
+      "type": 1,
+      "value": "shown"
+    },
+    {
+      "type": 0,
+      "value": "件を表示"
+    }
+  ],
+  "web.home.addRow.preview.empty": [
+    {
+      "type": 0,
+      "value": "現在一致するタイトルはありません。一致するタイトルができるまで、この行は空のままです。"
+    }
+  ],
+  "web.home.addRow.preview.failed": [
+    {
+      "type": 0,
+      "value": "プレビューを読み込めませんでした。行は保存できます。"
+    }
+  ],
+  "web.home.addRow.preview.label": [
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": "のプレビュー"
+    }
+  ],
+  "web.home.addRow.preview.labelUntitled": [
+    {
+      "type": 0,
+      "value": "この行のプレビュー"
+    }
+  ],
+  "web.home.addRow.preview.looksFor": [
+    {
+      "type": 0,
+      "value": "検索条件："
+    },
+    {
+      "type": 1,
+      "value": "rule"
+    }
+  ],
+  "web.home.addRow.preview.rejected": [
+    {
+      "type": 0,
+      "value": "プレビューでこの行を表示できません："
+    },
+    {
+      "type": 1,
+      "value": "reason"
+    }
+  ],
+  "web.home.addRow.preview.untitled": [
+    {
+      "type": 0,
+      "value": "無題の行"
+    }
+  ],
+  "web.home.addRow.previewAfterAdd": [
+    {
+      "type": 0,
+      "value": "追加すると"
+    },
+    {
+      "type": 1,
+      "value": "page"
+    },
+    {
+      "type": 0,
+      "value": "に表示されます。"
+    }
+  ],
+  "web.home.addRow.previewAfterSave": [
+    {
+      "type": 0,
+      "value": "保存すると変更内容が"
+    },
+    {
+      "type": 1,
+      "value": "page"
+    },
+    {
+      "type": 0,
+      "value": "に反映されます。"
+    }
+  ],
+  "web.home.addRow.previewUnavailable": [
+    {
+      "type": 0,
+      "value": "このサーバーではプレビューを利用できません。"
+    }
+  ],
+  "web.home.addRow.reloadFailed": [
+    {
+      "type": 0,
+      "value": "この行を再読み込みできませんでした"
+    }
+  ],
+  "web.home.addRow.reloadRow": [
+    {
+      "type": 0,
+      "value": "行を再読み込み"
     }
   ],
   "web.home.addRow.rules.addAndGroup": [
@@ -24763,6 +26250,22 @@
     {
       "type": 0,
       "value": "ルールを追加"
+    }
+  ],
+  "web.home.addRow.rules.allLibraries": [
+    {
+      "type": 0,
+      "value": "すべてのライブラリ"
+    }
+  ],
+  "web.home.addRow.rules.group": [
+    {
+      "type": 0,
+      "value": "グループ"
+    },
+    {
+      "type": 1,
+      "value": "number"
     }
   ],
   "web.home.addRow.rules.groupMatchLabel": [
@@ -24859,6 +26362,18 @@
       "value": "ルールはまだありません。ルールを追加して、含める作品を選択してください。"
     }
   ],
+  "web.home.addRow.rules.noRulesRow": [
+    {
+      "type": 0,
+      "value": "ルールがまだないため、この行にはこれらのライブラリのすべてのタイトルが表示されます。"
+    }
+  ],
+  "web.home.addRow.rules.orderHint": [
+    {
+      "type": 0,
+      "value": "一致したタイトルのうち、どれを先に表示するかを指定します。"
+    }
+  ],
   "web.home.addRow.rules.removeGroup": [
     {
       "type": 0,
@@ -24871,6 +26386,16 @@
     {
       "type": 0,
       "value": "を削除"
+    }
+  ],
+  "web.home.addRow.rules.rule": [
+    {
+      "type": 0,
+      "value": "ルール"
+    },
+    {
+      "type": 1,
+      "value": "number"
     }
   ],
   "web.home.addRow.rules.scopeAll": [
@@ -25158,6 +26683,316 @@
       }
     }
   ],
+  "web.home.addRow.rules.whatCollectionShows": [
+    {
+      "type": 0,
+      "value": "コレクションに表示する内容"
+    }
+  ],
+  "web.home.addRow.rules.whatRowShows": [
+    {
+      "type": 0,
+      "value": "行に表示する内容"
+    }
+  ],
+  "web.home.addRow.save": [
+    {
+      "type": 0,
+      "value": "保存"
+    }
+  ],
+  "web.home.addRow.saveFailed": [
+    {
+      "type": 0,
+      "value": "この行を保存できませんでした"
+    }
+  ],
+  "web.home.addRow.searchRows": [
+    {
+      "type": 0,
+      "value": "行を検索"
+    }
+  ],
+  "web.home.addRow.searchRowsPlaceholder": [
+    {
+      "type": 0,
+      "value": "検索（例：トレンド、4K、ジブリ、クリスマス）"
+    }
+  ],
+  "web.home.addRow.seasonal.addHoliday": [
+    {
+      "type": 0,
+      "value": "祝日を追加"
+    }
+  ],
+  "web.home.addRow.seasonal.datePlaceholder": [
+    {
+      "type": 0,
+      "value": "MM-DD"
+    }
+  ],
+  "web.home.addRow.seasonal.dateRange": [
+    {
+      "type": 8,
+      "value": "start",
+      "children": []
+    },
+    {
+      "type": 8,
+      "value": "w",
+      "children": [
+        {
+          "type": 0,
+          "value": "〜"
+        }
+      ]
+    },
+    {
+      "type": 8,
+      "value": "end",
+      "children": []
+    }
+  ],
+  "web.home.addRow.seasonal.ends": [
+    {
+      "type": 1,
+      "value": "holiday"
+    },
+    {
+      "type": 0,
+      "value": "の終了日（MM-DD）"
+    }
+  ],
+  "web.home.addRow.seasonal.everyYear": [
+    {
+      "type": 0,
+      "value": "毎年この期間に表示されます。"
+    }
+  ],
+  "web.home.addRow.seasonal.failed": [
+    {
+      "type": 0,
+      "value": "祝日を読み込めませんでした。閉じてもう一度お試しください。"
+    }
+  ],
+  "web.home.addRow.seasonal.holidayName": [
+    {
+      "type": 0,
+      "value": "祝日"
+    },
+    {
+      "type": 1,
+      "value": "number"
+    },
+    {
+      "type": 0,
+      "value": "の名前"
+    }
+  ],
+  "web.home.addRow.seasonal.holidayNamePlaceholder": [
+    {
+      "type": 0,
+      "value": "名前（例：独立記念日）"
+    }
+  ],
+  "web.home.addRow.seasonal.holidayNumber": [
+    {
+      "type": 0,
+      "value": "祝日"
+    },
+    {
+      "type": 1,
+      "value": "number"
+    }
+  ],
+  "web.home.addRow.seasonal.holidays": [
+    {
+      "type": 0,
+      "value": "祝日"
+    }
+  ],
+  "web.home.addRow.seasonal.inSeason": [
+    {
+      "type": 8,
+      "value": "w",
+      "children": [
+        {
+          "type": 0,
+          "value": "期間"
+        }
+      ]
+    },
+    {
+      "type": 8,
+      "value": "dates",
+      "children": [
+        {
+          "type": 8,
+          "value": "start",
+          "children": []
+        },
+        {
+          "type": 8,
+          "value": "w",
+          "children": [
+            {
+              "type": 0,
+              "value": "〜"
+            }
+          ]
+        },
+        {
+          "type": 8,
+          "value": "end",
+          "children": []
+        }
+      ]
+    }
+  ],
+  "web.home.addRow.seasonal.inSeasonNote": [
+    {
+      "type": 0,
+      "value": "この行には期間中の祝日が表示され、該当する祝日がないときは非表示になります。"
+    }
+  ],
+  "web.home.addRow.seasonal.listLabel": [
+    {
+      "type": 1,
+      "value": "holiday"
+    },
+    {
+      "type": 0,
+      "value": "のMDBListリスト"
+    }
+  ],
+  "web.home.addRow.seasonal.loading": [
+    {
+      "type": 0,
+      "value": "祝日を読み込み中…"
+    }
+  ],
+  "web.home.addRow.seasonal.nameInSeason": [
+    {
+      "type": 0,
+      "value": "期間中の名前（デフォルト：「"
+    },
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": "」）"
+    }
+  ],
+  "web.home.addRow.seasonal.pickOne": [
+    {
+      "type": 0,
+      "value": "祝日を1つ以上選ぶか、独自の祝日を追加してください。"
+    }
+  ],
+  "web.home.addRow.seasonal.picksFrom": [
+    {
+      "type": 0,
+      "value": "選出元"
+    }
+  ],
+  "web.home.addRow.seasonal.removeHoliday": [
+    {
+      "type": 1,
+      "value": "holiday"
+    },
+    {
+      "type": 0,
+      "value": "を削除"
+    }
+  ],
+  "web.home.addRow.seasonal.rowNameDuring": [
+    {
+      "type": 1,
+      "value": "holiday"
+    },
+    {
+      "type": 0,
+      "value": "期間中の行の名前"
+    }
+  ],
+  "web.home.addRow.seasonal.sourceLists": [
+    {
+      "type": 0,
+      "value": "リストのみ"
+    }
+  ],
+  "web.home.addRow.seasonal.sourceListsHint": [
+    {
+      "type": 0,
+      "value": "リストにあるタイトルのうち、所有しているものだけを人気順に表示します。"
+    }
+  ],
+  "web.home.addRow.seasonal.sourceRecommendations": [
+    {
+      "type": 0,
+      "value": "Siloのおすすめ"
+    }
+  ],
+  "web.home.addRow.seasonal.sourceRecommendationsHint": [
+    {
+      "type": 0,
+      "value": "リストにあるタイトルのうち所有しているものを人気順に表示し、続けてライブラリ内の似たタイトルを表示します。"
+    }
+  ],
+  "web.home.addRow.seasonal.starts": [
+    {
+      "type": 1,
+      "value": "holiday"
+    },
+    {
+      "type": 0,
+      "value": "の開始日（MM-DD）"
+    }
+  ],
+  "web.home.addRow.seasonal.usualDates": [
+    {
+      "type": 0,
+      "value": "空欄にすると通常の期間（"
+    },
+    {
+      "type": 1,
+      "value": "when"
+    },
+    {
+      "type": 0,
+      "value": "）になります。"
+    }
+  ],
+  "web.home.addRow.seasonal.vibe": [
+    {
+      "type": 0,
+      "value": "雰囲気"
+    }
+  ],
+  "web.home.addRow.seasonal.vibeFor": [
+    {
+      "type": 1,
+      "value": "holiday"
+    },
+    {
+      "type": 0,
+      "value": "の雰囲気"
+    }
+  ],
+  "web.home.addRow.seasonal.yourHolidays": [
+    {
+      "type": 0,
+      "value": "独自の祝日"
+    }
+  ],
+  "web.home.addRow.seasonal.yourHolidaysIntro": [
+    {
+      "type": 0,
+      "value": "公開されている任意のMDBListリストを使って、独自の祝日を追加できます。シーズン中は組み込みの祝日より前に表示されます。"
+    }
+  ],
   "web.home.continueWatching.episodeLabelWithTitle": [
     {
       "type": 0,
@@ -25318,6 +27153,433 @@
       "value": "number"
     }
   ],
+  "web.home.layout.addedRowsHeading": [
+    {
+      "type": 0,
+      "value": "このエクスポート以降に追加されたサーバーの行を非表示："
+    }
+  ],
+  "web.home.layout.addsFromOtherServer": [
+    {
+      "type": 0,
+      "value": "このレイアウトは別のサーバーのものです。そのサーバー独自のセクションが"
+    },
+    {
+      "type": 8,
+      "value": "strong",
+      "children": [
+        {
+          "type": 1,
+          "value": "pages"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": "に追加され、以前ここで追加したセクションは置き換えられます。このサーバーのセクションに加えた変更はそのまま残ります。"
+    }
+  ],
+  "web.home.layout.baselineUnmatched": [
+    {
+      "type": 0,
+      "value": "このファイルのエクスポート後にこのサーバーの行が変更されたため、非表示にする行を下で選択してください。"
+    }
+  ],
+  "web.home.layout.checking": [
+    {
+      "type": 0,
+      "value": "このサーバーに合わせてレイアウトを確認しています…"
+    }
+  ],
+  "web.home.layout.chooseFile": [
+    {
+      "type": 0,
+      "value": "ファイルを選択…"
+    }
+  ],
+  "web.home.layout.description": [
+    {
+      "type": 0,
+      "value": "別のプロフィールまたは別のSiloサーバーからエクスポートしたレイアウトを読み込みます。保存する前に変更内容を確認できます。"
+    }
+  ],
+  "web.home.layout.fileLabel": [
+    {
+      "type": 0,
+      "value": "レイアウトファイル"
+    }
+  ],
+  "web.home.layout.hideWatchedFailed": [
+    {
+      "type": 0,
+      "value": "視聴済みを非表示（"
+    },
+    {
+      "type": 1,
+      "value": "error"
+    },
+    {
+      "type": 0,
+      "value": "）"
+    }
+  ],
+  "web.home.layout.hideWatchedOff": [
+    {
+      "type": 0,
+      "value": "「視聴済みを非表示」をオフにします。"
+    }
+  ],
+  "web.home.layout.hideWatchedOn": [
+    {
+      "type": 0,
+      "value": "「視聴済みを非表示」をオンにします。"
+    }
+  ],
+  "web.home.layout.hidesOnlyOn": [
+    {
+      "type": 8,
+      "value": "strong",
+      "children": [
+        {
+          "type": 1,
+          "value": "pages"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": "で選択した行を非表示にします。そこにあるほかの行は変更されません。"
+    }
+  ],
+  "web.home.layout.import": [
+    {
+      "type": 0,
+      "value": "インポート"
+    }
+  ],
+  "web.home.layout.imported": [
+    {
+      "type": 0,
+      "value": "ホームのレイアウトをインポートしました"
+    }
+  ],
+  "web.home.layout.importing": [
+    {
+      "type": 0,
+      "value": "インポート中…"
+    }
+  ],
+  "web.home.layout.noLibraryMatches": [
+    {
+      "type": 0,
+      "value": "次のライブラリに一致するものがこのサーバーにありません："
+    },
+    {
+      "type": 1,
+      "value": "libraries"
+    },
+    {
+      "type": 0,
+      "value": "。"
+    }
+  ],
+  "web.home.layout.nothingApplies": [
+    {
+      "type": 0,
+      "value": "このファイルには、このサーバーのこのプロフィールに適用できる内容がありません。"
+    }
+  ],
+  "web.home.layout.pageFailed": [
+    {
+      "type": 1,
+      "value": "page"
+    },
+    {
+      "type": 0,
+      "value": "（"
+    },
+    {
+      "type": 1,
+      "value": "error"
+    },
+    {
+      "type": 0,
+      "value": "）"
+    }
+  ],
+  "web.home.layout.partlyFailed": [
+    {
+      "type": 0,
+      "value": "一部をインポートできませんでした："
+    },
+    {
+      "type": 1,
+      "value": "failures"
+    }
+  ],
+  "web.home.layout.pastePlaceholder": [
+    {
+      "type": 0,
+      "value": "またはエクスポートしたJSONをここに貼り付け"
+    }
+  ],
+  "web.home.layout.profileChanged": [
+    {
+      "type": 0,
+      "value": "使用中のプロフィールが変更されました。このダイアログを閉じて、もう一度インポートしてください。"
+    }
+  ],
+  "web.home.layout.readFailed": [
+    {
+      "type": 0,
+      "value": "ファイルを読み込めませんでした"
+    }
+  ],
+  "web.home.layout.replacesOn": [
+    {
+      "type": 0,
+      "value": "このプロフィールの"
+    },
+    {
+      "type": 8,
+      "value": "strong",
+      "children": [
+        {
+          "type": 1,
+          "value": "pages"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": "のレイアウトを置き換えます。"
+    }
+  ],
+  "web.home.layout.rowWithPage": [
+    {
+      "type": 1,
+      "value": "section"
+    },
+    {
+      "type": 0,
+      "value": "（"
+    },
+    {
+      "type": 1,
+      "value": "page"
+    },
+    {
+      "type": 0,
+      "value": "）"
+    }
+  ],
+  "web.home.layout.serverDetailsFailed": [
+    {
+      "type": 0,
+      "value": "このサーバーの詳細を読み込めませんでした。ダイアログを閉じて、もう一度お試しください。"
+    }
+  ],
+  "web.home.layout.skippedHeading": [
+    {
+      "type": 0,
+      "value": "次のセクションはスキップされます："
+    }
+  ],
+  "web.home.layout.skippedSection": [
+    {
+      "type": 1,
+      "value": "section"
+    },
+    {
+      "type": 0,
+      "value": "（"
+    },
+    {
+      "type": 1,
+      "value": "page"
+    },
+    {
+      "type": 0,
+      "value": "）："
+    },
+    {
+      "type": 1,
+      "value": "reason"
+    }
+  ],
+  "web.home.layout.skippedServerChanges": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "別のサーバーの管理者が定義したセクションへの"
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": "件の変更は、ここでは適用されません。"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.home.layout.title": [
+    {
+      "type": 0,
+      "value": "ホームのレイアウトをインポート"
+    }
+  ],
+  "web.home.layout.tooLarge": [
+    {
+      "type": 0,
+      "value": "このファイルはホームのレイアウトのエクスポートとしては大きすぎます。"
+    }
+  ],
+  "web.home.layout.transfer.damaged": [
+    {
+      "type": 0,
+      "value": "このホームのレイアウトのエクスポートは不完全か、破損しています。"
+    }
+  ],
+  "web.home.layout.transfer.exportFailed": [
+    {
+      "type": 0,
+      "value": "ホームのレイアウトをエクスポートできませんでした："
+    },
+    {
+      "type": 1,
+      "value": "reason"
+    }
+  ],
+  "web.home.layout.transfer.exported": [
+    {
+      "type": 0,
+      "value": "ホームのレイアウトをエクスポートしました"
+    }
+  ],
+  "web.home.layout.transfer.invalidJson": [
+    {
+      "type": 0,
+      "value": "有効なJSONではありません。"
+    }
+  ],
+  "web.home.layout.transfer.librariesFailed": [
+    {
+      "type": 0,
+      "value": "このプロフィールに表示するライブラリを読み込めなかったため、エクスポートできません。ページを再読み込みして、もう一度お試しください。"
+    }
+  ],
+  "web.home.layout.transfer.libraryFallback": [
+    {
+      "type": 0,
+      "value": "ライブラリ"
+    },
+    {
+      "type": 1,
+      "value": "id"
+    }
+  ],
+  "web.home.layout.transfer.newerVersion": [
+    {
+      "type": 0,
+      "value": "このエクスポートは新しいバージョンのSiloで作成されています。"
+    }
+  ],
+  "web.home.layout.transfer.noProfile": [
+    {
+      "type": 0,
+      "value": "ホームのレイアウトをエクスポートする前にプロフィールを選択してください。"
+    }
+  ],
+  "web.home.layout.transfer.notExport": [
+    {
+      "type": 0,
+      "value": "Siloのホームのレイアウトのエクスポートではありません。"
+    }
+  ],
+  "web.home.layout.transfer.pageTooLarge": [
+    {
+      "type": 0,
+      "value": "このページの保存済みセクション変更が"
+    },
+    {
+      "type": 1,
+      "value": "max"
+    },
+    {
+      "type": 0,
+      "value": "件を超えます"
+    }
+  ],
+  "web.home.layout.transfer.preferencesFailed": [
+    {
+      "type": 0,
+      "value": "このプロフィールのホームの設定を読み込めなかったため、エクスポートが不完全になります。ページを再読み込みして、もう一度お試しください。"
+    }
+  ],
+  "web.home.layout.transfer.requestFailed": [
+    {
+      "type": 0,
+      "value": "リクエストに失敗しました"
+    }
+  ],
+  "web.home.layout.transfer.skip.collection": [
+    {
+      "type": 0,
+      "value": "このプロフィールがここで表示できないコレクションを使用しています"
+    }
+  ],
+  "web.home.layout.transfer.skip.customDisabled": [
+    {
+      "type": 0,
+      "value": "この種類の行を追加できるのは管理者だけです"
+    }
+  ],
+  "web.home.layout.transfer.skip.library": [
+    {
+      "type": 0,
+      "value": "このプロフィールがここで持っていないライブラリを使用しています"
+    }
+  ],
+  "web.home.layout.transfer.skip.profile": [
+    {
+      "type": 0,
+      "value": "このアカウント外のプロフィールをフォローしています"
+    }
+  ],
+  "web.home.layout.transfer.skip.unknownRecipe": [
+    {
+      "type": 0,
+      "value": "このサーバーはこの種類のセクションに対応していません"
+    }
+  ],
+  "web.home.layout.transfer.tooLargeToExport": [
+    {
+      "type": 0,
+      "value": "このホームのレイアウトは大きすぎてエクスポートできません。カスタムセクションをいくつか削除して、もう一度お試しください。"
+    }
+  ],
+  "web.home.layout.transfer.untitledSection": [
+    {
+      "type": 0,
+      "value": "無題のセクション"
+    }
+  ],
+  "web.home.layout.unlistedRowsHeading": [
+    {
+      "type": 0,
+      "value": "このファイルにないサーバーの行を非表示："
+    }
+  ],
   "web.home.page.loadFailedBody": [
     {
       "type": 0,
@@ -25334,6 +27596,1418 @@
     {
       "type": 0,
       "value": "ホーム"
+    }
+  ],
+  "web.home.preferences.adminHeading": [
+    {
+      "type": 0,
+      "value": "すべてのプロフィールの次のエピソードの既定値"
+    }
+  ],
+  "web.home.preferences.adminHelp": [
+    {
+      "type": 0,
+      "value": "「設定」>「ホーム画面」で独自に選択していないプロフィールに、すべてのページで適用されます。プロフィール独自の選択が常に優先されます。"
+    }
+  ],
+  "web.home.preferences.adminSaved": [
+    {
+      "type": 0,
+      "value": "プロフィールの既定値を保存しました"
+    }
+  ],
+  "web.home.preferences.hideWatchedHelp": [
+    {
+      "type": 0,
+      "value": "視聴し終えたタイトルを通常の行から外します。ヒーローバナーと視聴履歴の行には引き続き表示されます。"
+    }
+  ],
+  "web.home.preferences.hideWatchedLabel": [
+    {
+      "type": 0,
+      "value": "視聴済みのアイテムを非表示"
+    }
+  ],
+  "web.home.preferences.inherited": [
+    {
+      "type": 0,
+      "value": "サーバーの既定値（"
+    },
+    {
+      "type": 1,
+      "value": "value"
+    },
+    {
+      "type": 0,
+      "value": "）を使用しています。"
+    }
+  ],
+  "web.home.preferences.newReleasesFirstHelp": [
+    {
+      "type": 0,
+      "value": "最新話まで視聴したシリーズに新しいエピソードやシーズンが追加されると、視聴を続けると次のエピソードの先頭に移動します。"
+    }
+  ],
+  "web.home.preferences.newReleasesFirstLabel": [
+    {
+      "type": 0,
+      "value": "新しいエピソードを先頭に表示"
+    }
+  ],
+  "web.home.preferences.nextUpHelp": [
+    {
+      "type": 0,
+      "value": "視聴中のシリーズの次のエピソードを視聴を続けるに含めるか、専用の行に表示します。"
+    }
+  ],
+  "web.home.preferences.nextUpLabel": [
+    {
+      "type": 0,
+      "value": "次のエピソード"
+    }
+  ],
+  "web.home.preferences.useServerDefault": [
+    {
+      "type": 0,
+      "value": "サーバーの既定値を使用"
+    }
+  ],
+  "web.home.preferences.valueOff": [
+    {
+      "type": 0,
+      "value": "オフ"
+    }
+  ],
+  "web.home.preferences.valueOn": [
+    {
+      "type": 0,
+      "value": "オン"
+    }
+  ],
+  "web.home.rows.deleteMany.confirm": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": "行を削除"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.home.rows.deleteMany.description": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "選択した行は全員の"
+            },
+            {
+              "type": 1,
+              "value": "page"
+            },
+            {
+              "type": 0,
+              "value": "から削除されます。Siloがいずれかの行専用にコレクションを作成していた場合、他で使われていなければそのコレクションも削除されます。"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.home.rows.deleteMany.title": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": "行を削除しますか？"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.home.rows.describe.pageNameLibrary": [
+    {
+      "type": 1,
+      "value": "label"
+    },
+    {
+      "type": 0,
+      "value": "ページ"
+    }
+  ],
+  "web.home.rows.describe.renamedFrom": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "から名前を変更"
+    }
+  ],
+  "web.home.rows.describe.switchProfile": [
+    {
+      "type": 1,
+      "value": "row"
+    },
+    {
+      "type": 0,
+      "value": "を"
+    },
+    {
+      "type": 5,
+      "value": "page_kind",
+      "options": {
+        "home": {
+          "value": [
+            {
+              "type": 0,
+              "value": "ホーム"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "page"
+            },
+            {
+              "type": 0,
+              "value": "ページ"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": 0,
+      "value": "に表示"
+    }
+  ],
+  "web.home.rows.draft.addCollection": [
+    {
+      "type": 0,
+      "value": "コレクションを追加すると行が表示されます。"
+    }
+  ],
+  "web.home.rows.draft.addTitles": [
+    {
+      "type": 0,
+      "value": "タイトルを追加するとここに表示されます。"
+    }
+  ],
+  "web.home.rows.draft.pickCollection": [
+    {
+      "type": 0,
+      "value": "コレクションを選ぶと、ここにタイトルが表示されます。"
+    }
+  ],
+  "web.home.rows.draft.rowChanged": [
+    {
+      "type": 0,
+      "value": "開いた後にこの行が変更されました。"
+    }
+  ],
+  "web.home.rows.draft.saveFailed": [
+    {
+      "type": 0,
+      "value": "行を保存できませんでした"
+    }
+  ],
+  "web.home.rows.draft.saveFailedDetail": [
+    {
+      "type": 0,
+      "value": "行を保存できませんでした："
+    },
+    {
+      "type": 1,
+      "value": "detail"
+    }
+  ],
+  "web.home.rows.draft.whatItShows": [
+    {
+      "type": 0,
+      "value": "表示内容"
+    }
+  ],
+  "web.home.rows.groups.collections": [
+    {
+      "type": 0,
+      "value": "コレクションとスマート行"
+    }
+  ],
+  "web.home.rows.groups.collectionsBlurb": [
+    {
+      "type": 0,
+      "value": "コレクション、またはルールで作成するスマート行"
+    }
+  ],
+  "web.home.rows.groups.keep": [
+    {
+      "type": 0,
+      "value": "視聴中"
+    }
+  ],
+  "web.home.rows.groups.keepBlurb": [
+    {
+      "type": 0,
+      "value": "視聴者ごとに途中から再開"
+    }
+  ],
+  "web.home.rows.groups.moods": [
+    {
+      "type": 0,
+      "value": "ムードとテーマ"
+    }
+  ],
+  "web.home.rows.groups.moodsBlurb": [
+    {
+      "type": 0,
+      "value": "テーマ別に用意された作品"
+    }
+  ],
+  "web.home.rows.groups.new": [
+    {
+      "type": 0,
+      "value": "新着"
+    }
+  ],
+  "web.home.rows.groups.newBlurb": [
+    {
+      "type": 0,
+      "value": "ライブラリに追加されたばかりの作品"
+    }
+  ],
+  "web.home.rows.groups.picked": [
+    {
+      "type": 0,
+      "value": "おすすめ"
+    }
+  ],
+  "web.home.rows.groups.pickedBlurb": [
+    {
+      "type": 0,
+      "value": "視聴者ごとに異なる内容"
+    }
+  ],
+  "web.home.rows.groups.popular": [
+    {
+      "type": 0,
+      "value": "人気"
+    }
+  ],
+  "web.home.rows.groups.popularBlurb": [
+    {
+      "type": 0,
+      "value": "このサーバーや世界中で視聴されている作品"
+    }
+  ],
+  "web.home.rows.kindSentences.adminCuratedList": [
+    {
+      "type": 0,
+      "value": "厳選された作品。"
+    }
+  ],
+  "web.home.rows.kindSentences.anniversaries": [
+    {
+      "type": 0,
+      "value": "今月、公開の節目を迎える作品。"
+    }
+  ],
+  "web.home.rows.kindSentences.awardWinners": [
+    {
+      "type": 0,
+      "value": "受賞作品。"
+    }
+  ],
+  "web.home.rows.kindSentences.becauseYouWatched": [
+    {
+      "type": 0,
+      "value": "各視聴者が最後に見終えた作品に似た作品。"
+    }
+  ],
+  "web.home.rows.kindSentences.collection": [
+    {
+      "type": 0,
+      "value": "コレクションを1つ表示します。"
+    }
+  ],
+  "web.home.rows.kindSentences.collectionPosters": [
+    {
+      "type": 0,
+      "value": "複数のコレクションをポスターで表示します。各ポスターからそのコレクションを開けます。"
+    }
+  ],
+  "web.home.rows.kindSentences.continueWatching": [
+    {
+      "type": 0,
+      "value": "各視聴者が途中まで見た作品の続き。"
+    }
+  ],
+  "web.home.rows.kindSentences.criticallyAcclaimed": [
+    {
+      "type": 0,
+      "value": "TMDBで評価8.0以上、投票数500以上。毎日新しい作品を選びます。"
+    }
+  ],
+  "web.home.rows.kindSentences.customFilter": [
+    {
+      "type": 0,
+      "value": "スマートコレクションに似ていますが、行のみを作成します。ジャンルや年代などのルールでタイトルを選びます。"
+    }
+  ],
+  "web.home.rows.kindSentences.editorialSpotlight": [
+    {
+      "type": 0,
+      "value": "監督、俳優、スタジオ、年代を1つずつ特集。"
+    }
+  ],
+  "web.home.rows.kindSentences.favorites": [
+    {
+      "type": 0,
+      "value": "各視聴者のお気に入り。"
+    }
+  ],
+  "web.home.rows.kindSentences.forgottenFavorites": [
+    {
+      "type": 0,
+      "value": "TMDBで評価7.0以上、投票数100以上で、過去1年間視聴されていない作品。毎日新しい作品を選びます。"
+    }
+  ],
+  "web.home.rows.kindSentences.formatShowcase": [
+    {
+      "type": 0,
+      "value": "最高画質の作品。"
+    }
+  ],
+  "web.home.rows.kindSentences.genre": [
+    {
+      "type": 0,
+      "value": "選んだジャンルの作品。"
+    }
+  ],
+  "web.home.rows.kindSentences.genreRoulette": [
+    {
+      "type": 0,
+      "value": "毎週異なるジャンルから、TMDBで評価6.0以上、投票数100以上の作品。"
+    }
+  ],
+  "web.home.rows.kindSentences.hiddenGems": [
+    {
+      "type": 0,
+      "value": "TMDBで評価7.5以上、投票数100以上で、視聴回数が2回以下の作品。毎日新しい作品を選びます。"
+    }
+  ],
+  "web.home.rows.kindSentences.moodCollection": [
+    {
+      "type": 0,
+      "value": "気分に合ったジャンルで、TMDBの評価が高い作品。毎日新しい作品を選びます。"
+    }
+  ],
+  "web.home.rows.kindSentences.mostWatched": [
+    {
+      "type": 0,
+      "value": "このサーバーで最も多く視聴された作品。"
+    }
+  ],
+  "web.home.rows.kindSentences.newToLibrary": [
+    {
+      "type": 0,
+      "value": "過去30日間に追加されたすべての作品。"
+    }
+  ],
+  "web.home.rows.kindSentences.nextInSeries": [
+    {
+      "type": 0,
+      "value": "本（ベータ）：各視聴者が読み終えたシリーズの次の本。"
+    }
+  ],
+  "web.home.rows.kindSentences.nextUp": [
+    {
+      "type": 0,
+      "value": "視聴者が見ている各シリーズの次のエピソード。"
+    }
+  ],
+  "web.home.rows.kindSentences.profileActivityFeed": [
+    {
+      "type": 0,
+      "value": "家族の他のプロフィールが最近再生した作品。"
+    }
+  ],
+  "web.home.rows.kindSentences.random": [
+    {
+      "type": 0,
+      "value": "ライブラリからランダムに選んだ作品。"
+    }
+  ],
+  "web.home.rows.kindSentences.recentlyAdded": [
+    {
+      "type": 0,
+      "value": "ライブラリに最近追加された作品。"
+    }
+  ],
+  "web.home.rows.kindSentences.recentlyReleased": [
+    {
+      "type": 0,
+      "value": "公開日の新しい順に並べた作品。"
+    }
+  ],
+  "web.home.rows.kindSentences.recentlyRequested": [
+    {
+      "type": 0,
+      "value": "全員のリクエストのうち、現在ライブラリにある作品。"
+    }
+  ],
+  "web.home.rows.kindSentences.recommendedForYou": [
+    {
+      "type": 0,
+      "value": "各視聴者の視聴履歴から選んだ作品。"
+    }
+  ],
+  "web.home.rows.kindSentences.requestedByYou": [
+    {
+      "type": 0,
+      "value": "各視聴者がリクエストして、現在ライブラリにある作品。"
+    }
+  ],
+  "web.home.rows.kindSentences.returningShows": [
+    {
+      "type": 0,
+      "value": "視聴者が見たシリーズのうち、新しいシーズンがあるもの。"
+    }
+  ],
+  "web.home.rows.kindSentences.seasonalThemed": [
+    {
+      "type": 0,
+      "value": "季節に合わせて表示されるホリデーの定番作品。"
+    }
+  ],
+  "web.home.rows.kindSentences.shortWatches": [
+    {
+      "type": 0,
+      "value": "95分以下の映画で、TMDBで評価6.0以上、投票数100以上の作品。毎日新しい作品を選びます。"
+    }
+  ],
+  "web.home.rows.kindSentences.similarUsersLiked": [
+    {
+      "type": 0,
+      "value": "好みが似た視聴者が気に入った作品。"
+    }
+  ],
+  "web.home.rows.kindSentences.tasteMatch": [
+    {
+      "type": 0,
+      "value": "視聴者ごとに毎日新しく選ぶ作品。"
+    }
+  ],
+  "web.home.rows.kindSentences.trendingDiscover": [
+    {
+      "type": 0,
+      "value": "TMDBで人気の作品のうち、ライブラリにあるもの。"
+    }
+  ],
+  "web.home.rows.kindSentences.trendingOnServer": [
+    {
+      "type": 0,
+      "value": "最近このサーバーで最も再生された作品。"
+    }
+  ],
+  "web.home.rows.kindSentences.unknown": [
+    {
+      "type": 0,
+      "value": "作品の行。"
+    }
+  ],
+  "web.home.rows.kindSentences.watchlist": [
+    {
+      "type": 0,
+      "value": "各視聴者が後で見るために保存した作品。"
+    }
+  ],
+  "web.home.rows.kinds.adminCuratedList": [
+    {
+      "type": 0,
+      "value": "編集部のおすすめ"
+    }
+  ],
+  "web.home.rows.kinds.anniversaries": [
+    {
+      "type": 0,
+      "value": "記念日"
+    }
+  ],
+  "web.home.rows.kinds.awardWinners": [
+    {
+      "type": 0,
+      "value": "受賞作品（提供終了）"
+    }
+  ],
+  "web.home.rows.kinds.becauseYouWatched": [
+    {
+      "type": 0,
+      "value": "視聴した作品に基づく"
+    }
+  ],
+  "web.home.rows.kinds.collection": [
+    {
+      "type": 0,
+      "value": "コレクション"
+    }
+  ],
+  "web.home.rows.kinds.collectionPosters": [
+    {
+      "type": 0,
+      "value": "コレクションの行"
+    }
+  ],
+  "web.home.rows.kinds.continueWatching": [
+    {
+      "type": 0,
+      "value": "視聴を続ける"
+    }
+  ],
+  "web.home.rows.kinds.criticallyAcclaimed": [
+    {
+      "type": 0,
+      "value": "高評価の作品"
+    }
+  ],
+  "web.home.rows.kinds.customFilter": [
+    {
+      "type": 0,
+      "value": "スマート行"
+    }
+  ],
+  "web.home.rows.kinds.editorialSpotlight": [
+    {
+      "type": 0,
+      "value": "スポットライト"
+    }
+  ],
+  "web.home.rows.kinds.favorites": [
+    {
+      "type": 0,
+      "value": "お気に入り"
+    }
+  ],
+  "web.home.rows.kinds.forgottenFavorites": [
+    {
+      "type": 0,
+      "value": "忘れられた名作"
+    }
+  ],
+  "web.home.rows.kinds.formatShowcase": [
+    {
+      "type": 0,
+      "value": "4K・HDRショーケース"
+    }
+  ],
+  "web.home.rows.kinds.genre": [
+    {
+      "type": 0,
+      "value": "ジャンル（提供終了）"
+    }
+  ],
+  "web.home.rows.kinds.genreRoulette": [
+    {
+      "type": 0,
+      "value": "ジャンルルーレット"
+    }
+  ],
+  "web.home.rows.kinds.hiddenGems": [
+    {
+      "type": 0,
+      "value": "隠れた名作"
+    }
+  ],
+  "web.home.rows.kinds.moodCollection": [
+    {
+      "type": 0,
+      "value": "気分で選ぶ"
+    }
+  ],
+  "web.home.rows.kinds.mostWatched": [
+    {
+      "type": 0,
+      "value": "最も視聴された作品"
+    }
+  ],
+  "web.home.rows.kinds.newToLibrary": [
+    {
+      "type": 0,
+      "value": "今月の新着"
+    }
+  ],
+  "web.home.rows.kinds.nextInSeries": [
+    {
+      "type": 0,
+      "value": "シリーズの次の作品"
+    }
+  ],
+  "web.home.rows.kinds.nextUp": [
+    {
+      "type": 0,
+      "value": "次のエピソード"
+    }
+  ],
+  "web.home.rows.kinds.profileActivityFeed": [
+    {
+      "type": 0,
+      "value": "他のプロフィールが視聴した作品"
+    }
+  ],
+  "web.home.rows.kinds.random": [
+    {
+      "type": 0,
+      "value": "おまかせ"
+    }
+  ],
+  "web.home.rows.kinds.recentlyAdded": [
+    {
+      "type": 0,
+      "value": "最近追加された作品"
+    }
+  ],
+  "web.home.rows.kinds.recentlyReleased": [
+    {
+      "type": 0,
+      "value": "新作"
+    }
+  ],
+  "web.home.rows.kinds.recentlyRequested": [
+    {
+      "type": 0,
+      "value": "最近のリクエスト"
+    }
+  ],
+  "web.home.rows.kinds.recommendedForYou": [
+    {
+      "type": 0,
+      "value": "おすすめ作品"
+    }
+  ],
+  "web.home.rows.kinds.requestedByYou": [
+    {
+      "type": 0,
+      "value": "自分のリクエスト"
+    }
+  ],
+  "web.home.rows.kinds.retiredAward": [
+    {
+      "type": 5,
+      "value": "award",
+      "options": {
+        "oscar": {
+          "value": [
+            {
+              "type": 0,
+              "value": "アカデミー賞受賞作品（提供終了）"
+            }
+          ]
+        },
+        "emmy": {
+          "value": [
+            {
+              "type": 0,
+              "value": "エミー賞受賞作品（提供終了）"
+            }
+          ]
+        },
+        "cannes": {
+          "value": [
+            {
+              "type": 0,
+              "value": "カンヌ選出作品（提供終了）"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "受賞作品（提供終了）"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "web.home.rows.kinds.returningShows": [
+    {
+      "type": 0,
+      "value": "新シーズンのあるシリーズ"
+    }
+  ],
+  "web.home.rows.kinds.seasonalThemed": [
+    {
+      "type": 0,
+      "value": "季節のおすすめ"
+    }
+  ],
+  "web.home.rows.kinds.shortWatches": [
+    {
+      "type": 0,
+      "value": "手軽に見られる作品"
+    }
+  ],
+  "web.home.rows.kinds.similarUsersLiked": [
+    {
+      "type": 0,
+      "value": "好みが似たプロフィールが楽しんだ作品"
+    }
+  ],
+  "web.home.rows.kinds.tasteMatch": [
+    {
+      "type": 0,
+      "value": "今日のおすすめ"
+    }
+  ],
+  "web.home.rows.kinds.trendingDiscover": [
+    {
+      "type": 0,
+      "value": "世界のトレンド"
+    }
+  ],
+  "web.home.rows.kinds.trendingOnServer": [
+    {
+      "type": 0,
+      "value": "このサーバーのトレンド"
+    }
+  ],
+  "web.home.rows.kinds.unknown": [
+    {
+      "type": 0,
+      "value": "行"
+    }
+  ],
+  "web.home.rows.kinds.watchlist": [
+    {
+      "type": 0,
+      "value": "ウォッチリスト"
+    }
+  ],
+  "web.home.rows.line.heroBanner": [
+    {
+      "type": 0,
+      "value": "ヒーローバナー"
+    }
+  ],
+  "web.home.rows.line.heroBannerWebOnly": [
+    {
+      "type": 0,
+      "value": "ヒーローバナー・Webのみ"
+    }
+  ],
+  "web.home.rows.line.server": [
+    {
+      "type": 0,
+      "value": "サーバー"
+    }
+  ],
+  "web.home.rows.line.webOnlyHero": [
+    {
+      "type": 0,
+      "value": "Webのみのヒーロー"
+    }
+  ],
+  "web.home.rows.line.yours": [
+    {
+      "type": 0,
+      "value": "自分用"
+    }
+  ],
+  "web.home.rows.notes.libraryPage": [
+    {
+      "type": 0,
+      "value": "これらの行は"
+    },
+    {
+      "type": 1,
+      "value": "library"
+    },
+    {
+      "type": 0,
+      "value": "の全作品グリッドの上に表示されます。"
+    }
+  ],
+  "web.home.rows.page.actionsRegion": [
+    {
+      "type": 0,
+      "value": "ページの操作"
+    }
+  ],
+  "web.home.rows.page.addRow": [
+    {
+      "type": 0,
+      "value": "行を追加"
+    }
+  ],
+  "web.home.rows.page.empty": [
+    {
+      "type": 1,
+      "value": "page"
+    },
+    {
+      "type": 0,
+      "value": "にはまだ行がありません。"
+    }
+  ],
+  "web.home.rows.page.listLabel": [
+    {
+      "type": 1,
+      "value": "page"
+    },
+    {
+      "type": 0,
+      "value": "の行"
+    }
+  ],
+  "web.home.rows.page.loadFailed": [
+    {
+      "type": 0,
+      "value": "これらの行を読み込めませんでした。"
+    }
+  ],
+  "web.home.rows.page.loading": [
+    {
+      "type": 0,
+      "value": "行を読み込み中…"
+    }
+  ],
+  "web.home.rows.page.moveToBottom": [
+    {
+      "type": 0,
+      "value": "一番下へ移動"
+    }
+  ],
+  "web.home.rows.page.moveToTop": [
+    {
+      "type": 0,
+      "value": "一番上へ移動"
+    }
+  ],
+  "web.home.rows.page.pageSwitcher": [
+    {
+      "type": 0,
+      "value": "ページ"
+    }
+  ],
+  "web.home.rows.page.rowMenu": [
+    {
+      "type": 1,
+      "value": "row"
+    },
+    {
+      "type": 0,
+      "value": "のその他の操作"
+    }
+  ],
+  "web.home.rows.page.summaryAdmin": [
+    {
+      "type": 6,
+      "value": "row_count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": "行"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 1,
+      "value": "shown_count"
+    },
+    {
+      "type": 0,
+      "value": "行オン"
+    }
+  ],
+  "web.home.rows.page.summaryProfile": [
+    {
+      "type": 6,
+      "value": "row_count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": "行"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 1,
+      "value": "shown_count"
+    },
+    {
+      "type": 0,
+      "value": "行を表示"
+    }
+  ],
+  "web.home.rows.pages.home": [
+    {
+      "type": 0,
+      "value": "ホーム"
+    }
+  ],
+  "web.home.rows.profilePage.removeDescription": [
+    {
+      "type": 0,
+      "value": "この行は"
+    },
+    {
+      "type": 5,
+      "value": "page_kind",
+      "options": {
+        "home": {
+          "value": [
+            {
+              "type": 0,
+              "value": "ホーム"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "page"
+            },
+            {
+              "type": 0,
+              "value": "ページ"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": 0,
+      "value": "に表示されなくなります。残したまま一時的に非表示にするには、代わりにスイッチをオフにしてください。「その他」の「リセット」で元に戻せます。"
+    }
+  ],
+  "web.home.rows.profilePage.removeDescriptionOwn": [
+    {
+      "type": 0,
+      "value": "追加した行が"
+    },
+    {
+      "type": 5,
+      "value": "page_kind",
+      "options": {
+        "home": {
+          "value": [
+            {
+              "type": 0,
+              "value": "ホーム"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "page"
+            },
+            {
+              "type": 0,
+              "value": "ページ"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": 0,
+      "value": "から削除されます。"
+    }
+  ],
+  "web.home.rows.profilePage.removeTitle": [
+    {
+      "type": 1,
+      "value": "row"
+    },
+    {
+      "type": 0,
+      "value": "を"
+    },
+    {
+      "type": 5,
+      "value": "page_kind",
+      "options": {
+        "home": {
+          "value": [
+            {
+              "type": 0,
+              "value": "ホーム"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "page"
+            },
+            {
+              "type": 0,
+              "value": "ページ"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": 0,
+      "value": "から外しますか？"
+    }
+  ],
+  "web.home.rows.profilePage.resetDescription": [
+    {
+      "type": 5,
+      "value": "page_kind",
+      "options": {
+        "home": {
+          "value": [
+            {
+              "type": 0,
+              "value": "ホーム"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "page"
+            },
+            {
+              "type": 0,
+              "value": "ページ"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": 0,
+      "value": "は、サーバーが全員に表示している行に戻ります。"
+    }
+  ],
+  "web.home.rows.profilePage.resetTitle": [
+    {
+      "type": 5,
+      "value": "page_kind",
+      "options": {
+        "home": {
+          "value": [
+            {
+              "type": 0,
+              "value": "ホーム"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "page"
+            },
+            {
+              "type": 0,
+              "value": "ページ"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": 0,
+      "value": "をサーバーの行にリセットしますか？"
+    }
+  ],
+  "web.home.rows.remove.confirm": [
+    {
+      "type": 0,
+      "value": "行を外す"
+    }
+  ],
+  "web.home.rows.remove.onlyThisProfile": [
+    {
+      "type": 0,
+      "value": "変更されるのはこのプロフィールのみです。"
+    }
+  ],
+  "web.home.rows.reset.added": [
+    {
+      "type": 0,
+      "value": "追加した行（"
+    },
+    {
+      "type": 1,
+      "value": "rows"
+    },
+    {
+      "type": 0,
+      "value": "）は削除されます。"
+    }
+  ],
+  "web.home.rows.reset.changed": [
+    {
+      "type": 0,
+      "value": "名前を変更した行や変更した行は、サーバーの設定に戻ります。"
+    }
+  ],
+  "web.home.rows.reset.confirm": [
+    {
+      "type": 0,
+      "value": "リセット"
+    }
+  ],
+  "web.home.rows.reset.hidden": [
+    {
+      "type": 0,
+      "value": "非表示にした行や外した行は、サーバーの順序で元に戻ります。"
+    }
+  ],
+  "web.home.rows.reset.otherPages": [
+    {
+      "type": 0,
+      "value": "ほかのページやほかのプロフィールは変更されません。"
+    }
+  ],
+  "web.home.rows.sections.audiobooks": [
+    {
+      "type": 0,
+      "value": "オーディオブック"
+    }
+  ],
+  "web.home.rows.sections.delete": [
+    {
+      "type": 1,
+      "value": "section"
+    },
+    {
+      "type": 0,
+      "value": "を削除"
+    }
+  ],
+  "web.home.rows.sections.drag": [
+    {
+      "type": 1,
+      "value": "section"
+    },
+    {
+      "type": 0,
+      "value": "をドラッグ"
+    }
+  ],
+  "web.home.rows.sections.ebooks": [
+    {
+      "type": 0,
+      "value": "電子書籍"
+    }
+  ],
+  "web.home.rows.sections.edit": [
+    {
+      "type": 1,
+      "value": "section"
+    },
+    {
+      "type": 0,
+      "value": "を編集"
+    }
+  ],
+  "web.home.rows.sections.empty": [
+    {
+      "type": 0,
+      "value": "セクションが設定されていません。"
+    }
+  ],
+  "web.home.rows.sections.episodes": [
+    {
+      "type": 0,
+      "value": "エピソード"
+    }
+  ],
+  "web.home.rows.sections.featured": [
+    {
+      "type": 0,
+      "value": "注目"
+    }
+  ],
+  "web.home.rows.sections.hidden": [
+    {
+      "type": 0,
+      "value": "非表示"
+    }
+  ],
+  "web.home.rows.sections.hide": [
+    {
+      "type": 1,
+      "value": "section"
+    },
+    {
+      "type": 0,
+      "value": "を非表示"
+    }
+  ],
+  "web.home.rows.sections.kindAndLimit": [
+    {
+      "type": 6,
+      "value": "item_count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "kind"
+            },
+            {
+              "type": 0,
+              "value": " · "
+            },
+            {
+              "type": 1,
+              "value": "items"
+            },
+            {
+              "type": 0,
+              "value": "件"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.home.rows.sections.listening": [
+    {
+      "type": 0,
+      "value": "聴取中"
+    }
+  ],
+  "web.home.rows.sections.movies": [
+    {
+      "type": 0,
+      "value": "映画"
+    }
+  ],
+  "web.home.rows.sections.off": [
+    {
+      "type": 0,
+      "value": "オフ"
+    }
+  ],
+  "web.home.rows.sections.on": [
+    {
+      "type": 0,
+      "value": "オン"
+    }
+  ],
+  "web.home.rows.sections.reading": [
+    {
+      "type": 0,
+      "value": "読書中"
+    }
+  ],
+  "web.home.rows.sections.series": [
+    {
+      "type": 0,
+      "value": "シリーズ"
+    }
+  ],
+  "web.home.rows.sections.show": [
+    {
+      "type": 1,
+      "value": "section"
+    },
+    {
+      "type": 0,
+      "value": "を表示"
+    }
+  ],
+  "web.home.rows.sections.visible": [
+    {
+      "type": 0,
+      "value": "表示"
+    }
+  ],
+  "web.home.rows.sections.watching": [
+    {
+      "type": 0,
+      "value": "視聴中"
+    }
+  ],
+  "web.home.rows.select.delete": [
+    {
+      "type": 0,
+      "value": "削除…"
+    }
+  ],
+  "web.home.rows.select.turnOff": [
+    {
+      "type": 0,
+      "value": "オフにする"
+    }
+  ],
+  "web.home.rows.select.turnOn": [
+    {
+      "type": 0,
+      "value": "オンにする"
     }
   ],
   "web.home.sectionRow.seriesType": [
@@ -31403,6 +35077,146 @@
     {
       "type": 0,
       "value": "昨日"
+    }
+  ],
+  "web.settings.homeScreen.deleteRow": [
+    {
+      "type": 0,
+      "value": "行を削除…"
+    }
+  ],
+  "web.settings.homeScreen.editRow": [
+    {
+      "type": 0,
+      "value": "行を編集…"
+    }
+  ],
+  "web.settings.homeScreen.export": [
+    {
+      "type": 0,
+      "value": "レイアウトをエクスポート"
+    }
+  ],
+  "web.settings.homeScreen.exportHelp": [
+    {
+      "type": 0,
+      "value": "すべてのページの行をファイルに保存します。"
+    }
+  ],
+  "web.settings.homeScreen.exporting": [
+    {
+      "type": 0,
+      "value": "レイアウトをエクスポート中…"
+    }
+  ],
+  "web.settings.homeScreen.import": [
+    {
+      "type": 0,
+      "value": "レイアウトをインポート…"
+    }
+  ],
+  "web.settings.homeScreen.importHelp": [
+    {
+      "type": 0,
+      "value": "ここまたは別のサーバーで保存したレイアウトを読み込みます。"
+    }
+  ],
+  "web.settings.homeScreen.openRowFailed": [
+    {
+      "type": 0,
+      "value": "この行を開けませんでした"
+    }
+  ],
+  "web.settings.homeScreen.overridesFailed": [
+    {
+      "type": 0,
+      "value": "保存した変更を読み込めなかったため、現在このページは変更できません。"
+    }
+  ],
+  "web.settings.homeScreen.overridesLoading": [
+    {
+      "type": 0,
+      "value": "保存した変更を読み込み中…"
+    }
+  ],
+  "web.settings.homeScreen.reloadRows": [
+    {
+      "type": 0,
+      "value": "行を再読み込み"
+    }
+  ],
+  "web.settings.homeScreen.removeFromPage": [
+    {
+      "type": 1,
+      "value": "page"
+    },
+    {
+      "type": 0,
+      "value": "から外す…"
+    }
+  ],
+  "web.settings.homeScreen.resetHelp": [
+    {
+      "type": 0,
+      "value": "非表示の行と元の名前を戻し、追加した行を削除します。"
+    }
+  ],
+  "web.settings.homeScreen.resetHome": [
+    {
+      "type": 0,
+      "value": "ホームをサーバーの行にリセット…"
+    }
+  ],
+  "web.settings.homeScreen.resetLibrary": [
+    {
+      "type": 1,
+      "value": "page"
+    },
+    {
+      "type": 0,
+      "value": "ページをサーバーの行にリセット…"
+    }
+  ],
+  "web.settings.homeScreen.resetPreferenceFailed": [
+    {
+      "type": 0,
+      "value": "ホームの設定をリセットできませんでした"
+    }
+  ],
+  "web.settings.homeScreen.saveFailed": [
+    {
+      "type": 0,
+      "value": "ホームの設定を保存できませんでした"
+    }
+  ],
+  "web.settings.homeScreen.stopHero": [
+    {
+      "type": 0,
+      "value": "ヒーローバナーへの使用をやめる"
+    }
+  ],
+  "web.settings.homeScreen.subtitle": [
+    {
+      "type": 0,
+      "value": "表示する行とその順序を選択します。変更されるのはこのプロフィールのみで、変更は自動的に保存されます。"
+    }
+  ],
+  "web.settings.homeScreen.title": [
+    {
+      "type": 0,
+      "value": "ホーム画面"
+    }
+  ],
+  "web.settings.homeScreen.useHero": [
+    {
+      "type": 0,
+      "value": "ヒーローバナーとして使用"
+    }
+  ],
+  "web.settings.homeScreen.useOriginalName": [
+    {
+      "type": 0,
+      "value": "元の名前を使用"
     }
   ],
   "web.settings.interface.loadFailedDescription": [

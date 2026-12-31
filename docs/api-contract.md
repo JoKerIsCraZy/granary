@@ -937,6 +937,26 @@ backdrop cards with a progress bar
 (`silo-android/shared/.../apiv2/HomeSectionsV2Api.kt:32-58`,
 `silo-android/shared/.../viewmodel/HomeSectionHydrator.kt:22-52`).
 
+#### 7.1.1 Edit Home for this profile
+
+The editor uses the current profile on every read and write. Paths below start with `/api/v2/`.
+
+- Read `user/libraries`, `home/capabilities` and `profile/sections/flags`. For each page read the complete row list
+  from `profile/sections/settings` and the saved overrides from `profile/sections`. Both take the same scope and
+  library ID. The editor checks the IDs and refuses incomplete pages.
+- `PUT profile/sections` sends overrides for the changed page. With `scoped_override_replace`, old and new IDs in
+  `listed_ids` scope edits to the rows the profile saw. Other servers receive a whole-page replacement including
+  unlisted saved overrides and tombstones, without `listed_ids`. A removed server row gets a tombstone. A deleted
+  personal row leaves the list. Changing or resetting Next Up reloads the page before more edits are accepted.
+  A confirmed reset uses DELETE. `sections/recipes`, `sections/seasonal-themes`, `collections` and
+  `library/{id}/collections` supply the choices. Previews read the saved home or library row's items.
+- When `tv/capabilities` allows Home rows, read `tv/home-rows?editing=true`. Keep its own strong ETag for the TV
+  PUT. Its slots use an anchor to a regular row. TV groups and collections have their own selectors. A layout
+  file contains profile section overrides and the Hide watched items preference, outside the TV API.
+- Home preferences use the effective settings and profile value routes (6.6). Layout files use Silo's version 1
+  format, server identity and optional `profile/sections/baseline` tokens. An import re-reads the overrides for each
+  affected page and reports failures by page. It does not replay successful pages after a partial failure.
+
 ### 7.2 Cards: `CatalogItem`
 
 Required: `content_id`, `type`, `title`, `status`, `genres[]`, `keywords[]`. `type` is documented as

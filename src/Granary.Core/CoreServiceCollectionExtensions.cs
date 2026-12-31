@@ -8,6 +8,7 @@ using Granary.Core.Api.Catalog;
 using Granary.Core.Api.Discovery;
 using Granary.Core.Api.Downloads;
 using Granary.Core.Api.Events;
+using Granary.Core.Api.Home;
 using Granary.Core.Api.Images;
 using Granary.Core.Api.Notifications;
 using Granary.Core.Api.Playback;
@@ -284,6 +285,8 @@ public static class CoreServiceCollectionExtensions
         services.AddSingleton<RemoteIndicatorViewModel>();
         services.AddTransient<PlaybackSettingsViewModel>();
         services.AddTransient<LanguageSettingsViewModel>();
+        services.AddSingleton<HomeScreenApi>();
+        services.AddTransient<HomeScreenViewModel>();
         services.AddSingleton<AdminSidebarViewModel>();
         services.AddSingleton<ServerActivityViewModel>();
         services.AddTransient<AdminDashboardViewModel>();
