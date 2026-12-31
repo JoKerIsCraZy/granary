@@ -492,11 +492,17 @@ View models build `MediaCard`s with the texts already worded; the controls only 
   every ✕, and after one is removed focus goes to the next badge's ✕, else the one before, else Filters; a double click's
   second click, or a held Enter's repeat, on the ✕ that moved into place removes nothing more. There is no
   Clear filters button beside the bar: the flyout's Clear and the ✕s remove filters.
-- Collections (`CollectionsPage`, the web's `pages/Collections.tsx`): "Your collections" with its count ("Manual ·
-  4 titles", a SHARED badge on one other profiles see), "Shared with me" by owner ("by Mara"), and "Server
-  collections" with a pill per library (All first) and Load more, which the end of the grid presses by itself. A
+- Collections (`CollectionsPage`, the web's `pages/Collections.tsx`): one wall of posters across the
+  page: the profile's own ("Manual · 4 titles" under the name, and a sky "Shared" tag on one other profiles see), then the
+  ones other profiles share ("by Mara" above that line), then the server's ("24 titles"). Pills above it (`PillSwitcher`,
+  the web's: 34 px, the chosen one in the accent, the others outlined, each with its count) say what the wall shows: All,
+  Mine, Shared, Server and, with several libraries, one for each behind a divider; there is no count where a collection
+  could be counted twice. They go when there are only the profile's own. Pills without room start a second line, where the
+  web scrolls its strip sideways. Load more, which the end of the wall presses by itself, reads one library's rest at a
+  time. Eight skeleton cards hold the wall while it loads; with nothing to show, one line says so. The web's drag to
+  reorder the profile's own is left out. A
   collection opens on the list page with its name and "Collection Order"; the sidebar keeps Collections picked. The
-  New collection in the accent at the title (and, with none yet, the dashed card) opens the web's picker ("New collection", what
+  New collection in the accent at the title opens the web's picker ("New collection", what
   decides what's in it, a card each for Manual and Smart with "Good for …"; synced lists are left out), and the card the
   collection editor (`CollectionEditorPage`, the web's `CollectionEditor` for a personal collection): "‹ Collections", the tags
   (Manual, Shared, Not created yet), the name and "3 titles", Open and ⋯ Delete… once it exists; then cards for Name,

@@ -33147,6 +33147,18 @@
       "value": "يناسب"
     }
   ],
+  "web.collections.page.emptyAll": [
+    {
+      "type": 0,
+      "value": "لا توجد مجموعات بعد."
+    }
+  ],
+  "web.collections.page.emptyMine": [
+    {
+      "type": 0,
+      "value": "لم تُنشئ أي مجموعات بعد."
+    }
+  ],
   "web.collections.page.filterAll": [
     {
       "type": 0,
@@ -33157,6 +33169,24 @@
     {
       "type": 0,
       "value": "عرض"
+    }
+  ],
+  "web.collections.page.filterMine": [
+    {
+      "type": 0,
+      "value": "مجموعاتي"
+    }
+  ],
+  "web.collections.page.filterServer": [
+    {
+      "type": 0,
+      "value": "الخادم"
+    }
+  ],
+  "web.collections.page.filterShared": [
+    {
+      "type": 0,
+      "value": "مشتركة"
     }
   ],
   "web.collections.page.loadMore": [
@@ -33201,6 +33231,22 @@
     {
       "type": 0,
       "value": "المجموعات"
+    }
+  ],
+  "web.collections.page.wallAll": [
+    {
+      "type": 0,
+      "value": "كل المجموعات"
+    }
+  ],
+  "web.collections.page.wallLibrary": [
+    {
+      "type": 0,
+      "value": "مجموعات "
+    },
+    {
+      "type": 1,
+      "value": "library"
     }
   ],
   "web.collections.page.wallMine": [
