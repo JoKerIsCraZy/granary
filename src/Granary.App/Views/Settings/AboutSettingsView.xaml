@@ -52,7 +52,7 @@
             <Image Source="ms-appx:///Assets/Logo/granary-mark.svg" Width="64" Height="64" AutomationProperties.AccessibilityView="Raw" />
             <StackPanel VerticalAlignment="Center" Spacing="2">
                 <!-- The app's name: not a text. -->
-                <TextBlock Text="Granary" Style="{StaticResource SiloSettingsPageTitleStyle}" AutomationProperties.HeadingLevel="Level1" />
+                <TextBlock Text="Granary" Style="{StaticResource SiloPageTitleTextStyle}" AutomationProperties.HeadingLevel="Level1" />
                 <TextBlock Text="{x:Bind ViewModel.VersionText}" Style="{StaticResource SiloSettingsMutedTextStyle}" FontSize="14" IsTextSelectionEnabled="True" />
             </StackPanel>
         </StackPanel>
