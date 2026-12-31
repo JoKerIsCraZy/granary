@@ -72,6 +72,16 @@ public sealed partial class ResourceNameTests
         Assert.Equal(["src/Granary.App/Views/A.Rows.cs: PageTitle", "src/Granary.App/Views/B.xaml.cs: PageTitle"], files.MissingInCode(code));
     }
 
+    [Fact]
+    public void ANameWithASmallLetter_IsAResourceWhereADictionaryHasIt()
+    {
+        var markup = Sample("<Grid />");
+        markup["src/Granary.App/Themes/Pages.xaml"] = markup["src/Granary.App/Themes/Pages.xaml"].Replace("PageTitle", "pageTitle", StringComparison.Ordinal);
+        var code = new Dictionary<string, string> { ["src/Granary.App/Views/B.xaml.cs"] = """Application.Current.Resources[on == "open" ? "Accent" : "pageTitle"];""" };
+
+        Assert.Equal(["src/Granary.App/Views/B.xaml.cs: pageTitle"], new Dictionaries(markup).MissingInCode(code));
+    }
+
     // xUnit shortens the names of a list that should be empty.
     private static void AssertNone(List<string> missing) => Assert.True(missing.Count == 0, string.Join(Environment.NewLine, missing));
 
@@ -103,7 +113,7 @@ public sealed partial class ResourceNameTests
     private static partial Regex Helper();
 
     // A whole name; "SiloFont" + weight is put together as the page runs and not checked.
-    [GeneratedRegex("\"([A-Z]\\w*)\"(?!\\s*\\+)")]
+    [GeneratedRegex("\"([A-Za-z]\\w*)\"(?!\\s*\\+)")]
     private static partial Regex Quoted();
 
     // The app's markup by path.
@@ -134,10 +144,13 @@ public sealed partial class ResourceNameTests
                let helpers = type.SelectMany(file => Helper().Matches(file.Value)).Select(match => match.Groups[1].Value).Distinct().ToArray()
                from file in type
                from name in Asked(file.Value, helpers).Distinct()
-               where !_app.Contains(name)
+               where IsResource(name) && !_app.Contains(name)
                orderby file.Key, name
                select $"{file.Key}: {name}",
         ];
+
+        // A lookup's brackets can hold other words, as in state == "open" ? … : …; the app writes its resources with a capital.
+        private bool IsResource(string name) => char.IsUpper(name[0]) || _files.Values.Any(file => file.Names.Contains(name));
 
         private static IEnumerable<string> Asked(string code, string[] helpers)
         {
