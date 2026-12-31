@@ -37,6 +37,11 @@ public sealed partial class EpisodesSection : UserControl
     // The card to go to, the passes waited for it, and whether layout is followed for it.
     private int? _slideToLead;
     private int _leadingPasses;
+    private bool _isLed;
+
+    // How missing episodes were folded or unfolded, and that the card gone to takes the focus the same way.
+    private FocusState _pressedBy;
+    private FocusState? _focusToGive;
     private bool _followsLayout;
 
     public EpisodesSection()
@@ -104,6 +109,7 @@ public sealed partial class EpisodesSection : UserControl
         _isFollowing = true;
         page.PropertyChanged += OnPageChanged;
         page.Repositioned += OnRepositioned;
+        page.Refolded += OnRefolded;
         // What the page did before the section followed it.
         ShowState();
         ShowPanel();
@@ -120,6 +126,7 @@ public sealed partial class EpisodesSection : UserControl
         _isFollowing = false;
         page.PropertyChanged -= OnPageChanged;
         page.Repositioned -= OnRepositioned;
+        page.Refolded -= OnRefolded;
     }
 
     private void OnPageChanged(object? sender, PropertyChangedEventArgs e)
@@ -137,6 +144,9 @@ public sealed partial class EpisodesSection : UserControl
                 break;
             case nameof(ItemPageViewModel.Range):
                 UpdateArrows();
+                break;
+            case nameof(ItemPageViewModel.SlideCount):
+                ShowPlaces();
                 break;
         }
     }
@@ -225,6 +235,19 @@ public sealed partial class EpisodesSection : UserControl
         pick();
     }
 
+    // The pressed button goes with its card. Its focus follows once the row has the cards that take their place.
+    private void OnUnfoldPressed(object? sender, FocusState state)
+    {
+        _pressedBy = state;
+        ViewModel?.UnfoldCommand.Execute(((MissingStackCard)sender!).Stack);
+    }
+
+    private void OnFoldPressed(object? sender, FocusState state)
+    {
+        _pressedBy = state;
+        ViewModel?.FoldCommand.Execute(((DetailEpisodePlaceholderCard)sender!).Placeholder?.Run);
+    }
+
     private void OnRangeClick(object sender, RoutedEventArgs e) => ShowPicker(RangeButton, searches: false);
 
     private void OnSearchClick(object sender, RoutedEventArgs e) => ShowPicker(SearchButton, searches: true);
@@ -290,6 +313,18 @@ public sealed partial class EpisodesSection : UserControl
         }
     }
 
+    // The cards that stay as the season gets more or fewer: "5 of 25" by now.
+    private void ShowPlaces()
+    {
+        foreach (var card in Cards())
+        {
+            if (Items.GetElementIndex(card) is >= 0 and var index)
+            {
+                ShowPlace(card, index);
+            }
+        }
+    }
+
     private void ShowCurrent()
     {
         foreach (var card in Cards())
@@ -338,10 +373,15 @@ public sealed partial class EpisodesSection : UserControl
 
     private void OnRepositioned(object? sender, EventArgs e) => LeadWith(((ItemPageViewModel)sender!).LeadingSlide);
 
+    // A mouse press on "Show all" leaves no focus of its own.
+    private void OnRefolded(object? sender, EventArgs e) => _focusToGive = _pressedBy == FocusState.Unfocused ? FocusState.Pointer : _pressedBy;
+
     private void LeadWith(int slide)
     {
         _slideToLead = slide;
         _leadingPasses = 0;
+        _isLed = false;
+        _focusToGive = null;
         FollowLayout();
         // A row already laid out may have no layout to come.
         InvalidateArrange();
@@ -375,12 +415,22 @@ public sealed partial class EpisodesSection : UserControl
             return;
         }
         bool lastTry = ++_leadingPasses >= LeadingPasses;
-        if (RowBleed.Lead(Scroller, Items, slide, lastTry) || lastTry)
+        _isLed = _isLed || RowBleed.Lead(Scroller, Items, slide, lastTry) || lastTry;
+        if (_isLed && (_focusToGive is not { } state || GiveFocus(slide, state) || lastTry))
         {
             _slideToLead = null;
+            _focusToGive = null;
             FollowLayout();
         }
     }
+
+    // False while the card is not made yet: the row was scrolled to it only now.
+    private bool GiveFocus(int slide, FocusState state) => Items.TryGetElement(slide) is Grid { Children: [var card, ..] } && card switch
+    {
+        MissingStackCard stack => stack.FocusFront(state),
+        DetailEpisodePlaceholderCard place => place.FocusFold(state),
+        _ => false,
+    };
 
     // The marked card's place in the range, while it is in it.
     private int? CurrentIndex()

@@ -81,10 +81,13 @@ public static class DetailText
     {
         ArgumentNullException.ThrowIfNull(episode);
         return episode.RangeEnd is { } end
-            ? AppText.Get("web.detail.episodeRangeCode", ("season", TwoDigits(episode.SeasonNumber)), ("start", TwoDigits(episode.EpisodeNumber)),
-                ("end", TwoDigits(end)))
+            ? EpisodeRangeCode(episode.SeasonNumber, episode.EpisodeNumber, end)
             : EpisodeCode(episode.SeasonNumber, episode.EpisodeNumber);
     }
+
+    /// <summary>"S01E04–E07" for the episodes from <paramref name="first"/> to <paramref name="last"/>.</summary>
+    public static string EpisodeRangeCode(int season, int first, int last) => AppText.Get("web.detail.episodeRangeCode",
+        ("season", TwoDigits(season)), ("start", TwoDigits(first)), ("end", TwoDigits(last)));
 
     /// <summary>"S12E15–E16 · Finale": a row's code and its first episode's own title, if it has one.</summary>
     public static string RowTitle(Episode episode)

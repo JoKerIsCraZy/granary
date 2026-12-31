@@ -1,12 +1,13 @@
 namespace Granary.Core.Artwork;
 
-/// <summary>A blurred still as a bitmap takes it: premultiplied blue, green, red and alpha.</summary>
+/// <summary>A picture's pixels as a bitmap takes them, once blurred or made grey: premultiplied blue, green, red and alpha.</summary>
 public sealed record BlurredPicture(int Width, int Height, byte[] Bgra);
 
 /// <summary>
 /// The latest blurred stills (<see cref="SpoilerBlur"/>), by picture and the width they were blurred for, so a row scrolled
 /// back and forth, or a card made again, does not fetch, decode and blur them again. A picture is known by its URL without
-/// its signature (<see cref="ArtworkCacheKey"/>), which the server renews; widths within 16 px share a blur.
+/// its signature (<see cref="ArtworkCacheKey"/>), which the server renews; widths within 16 px share a blur. The grey pictures
+/// of the episodes a library lacks are kept the same way.
 /// </summary>
 public sealed class BlurredStills(int capacity = BlurredStills.DefaultCapacity)
 {

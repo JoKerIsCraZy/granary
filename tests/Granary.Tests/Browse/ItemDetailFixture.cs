@@ -128,6 +128,12 @@ internal sealed class ItemDetailFixture
     /// <summary>The reads of a listed episode's multi-episode file the places are checked with; none unless a test sets them.</summary>
     public EpisodeSpans? Spans { get; set; }
 
+    /// <summary>Whether the server lists a season's missing and upcoming episodes itself; none unless a test sets it.</summary>
+    public UnavailableEpisodesSupport? Unavailable { get; set; }
+
+    /// <summary>What can be requested for a season's missing episodes; none unless a test sets them.</summary>
+    public SeasonRequests? SeasonRequests { get; set; }
+
     /// <summary>The box set reads a movie's row comes from; none unless a test sets them, so the row stays out.</summary>
     public BoxSetsApi? BoxSets { get; set; }
 
@@ -176,7 +182,9 @@ internal sealed class ItemDetailFixture
         downloadOffers: DownloadOffers,
         itemCollections: ItemCollections,
         profiles: Profiles,
-        shuffles: Shuffles);
+        shuffles: Shuffles,
+        unavailable: Unavailable,
+        seasonRequests: SeasonRequests);
 
     /// <summary>
     /// The page once loaded, the places of a season's missing and upcoming episodes and the series' next airing included,

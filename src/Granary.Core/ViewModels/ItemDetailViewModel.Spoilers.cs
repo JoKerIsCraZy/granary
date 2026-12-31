@@ -47,6 +47,7 @@ public sealed partial class ItemDetailViewModel
         set
         {
             field = value;
+            ReadMissingRequest();
             if (!value)
             {
                 RefreshIfStale();
@@ -71,6 +72,7 @@ public sealed partial class ItemDetailViewModel
         _changes?.Changed += OnViewerStateChanged;
         ShowSpoilers();
         FollowTitlePage();
+        ReadMissingRequest();
     }
 
     /// <summary>
@@ -87,6 +89,7 @@ public sealed partial class ItemDetailViewModel
             return;
         }
         _isActive = false;
+        ReadMissingRequest();
         LeaveTitlePage();
         _spoilers?.PropertyChanged -= OnSpoilersChanged;
         _changes?.Changed -= OnViewerStateChanged;
@@ -153,7 +156,7 @@ public sealed partial class ItemDetailViewModel
 
     private void OnSpoilersChanged(object? sender, PropertyChangedEventArgs e)
     {
-        if (e.PropertyName == nameof(EpisodeSpoilerSettings.Shown))
+        if (e.PropertyName is nameof(EpisodeSpoilerSettings.Shown) or nameof(EpisodeSpoilerSettings.State))
         {
             OnUiThread(() =>
             {

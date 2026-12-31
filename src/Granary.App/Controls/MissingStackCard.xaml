@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    More than three missing episodes in a row as one card, as the web's MissingStackCard: a full-size card in front, the
+    bottoms of two narrower ones behind it. Pressing it, or "Show all" under it, shows the run's cards in its place.
+-->
+<UserControl
+    x:Class="Granary.App.Controls.MissingStackCard"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:Granary.App.Controls"
+    xmlns:detail="using:Granary.Core.ViewModels.Detail"
+    xmlns:t="using:Granary.Core.Texts"
+    IsTabStop="False">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="ms-appx:///Themes/UnavailableEpisodes.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <!-- With the 8 px of the cards behind, as far under the picture as the other cards' titles. -->
+    <Grid RowSpacing="3">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Grid>
+            <Border x:Name="Last" CornerRadius="16" BorderThickness="1" BorderBrush="#40F59E0B" Background="#66451A03" />
+            <Border x:Name="Middle" CornerRadius="16" BorderThickness="1" BorderBrush="#73F59E0B" Background="#99451A03" />
+            <Grid x:Name="Box" Margin="0,0,0,8" VerticalAlignment="Top">
+                <Border CornerRadius="16" Background="{StaticResource SiloBackgroundBrush}" />
+                <Grid CornerRadius="14" Margin="2">
+                    <controls:UnavailableArtView x:Name="Art" />
+                </Grid>
+                <Border x:Name="Frame" CornerRadius="16" BorderThickness="2" BorderBrush="{StaticResource MissingAmber60Brush}" />
+                <Button x:Name="Front" Style="{StaticResource SiloCardButtonStyle}" VerticalAlignment="Stretch" VerticalContentAlignment="Stretch"
+                        CornerRadius="16" FocusVisualMargin="-4" Click="OnUnfoldClick">
+                    <StackPanel x:Name="Pills" Spacing="6" VerticalAlignment="Center">
+                        <Grid Style="{StaticResource UnavailablePillStyle}" Background="{StaticResource MissingAmberBrush}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <FontIcon Glyph="&#xE783;" FontSize="13" Foreground="Black" AutomationProperties.AccessibilityView="Raw" />
+                            <TextBlock x:Name="CountText" Grid.Column="1" Foreground="Black" Style="{StaticResource UnavailablePillTextStyle}" />
+                        </Grid>
+                        <Border x:Name="AiredBox" Background="#CC0E0E10" Padding="8,2" Margin="8,0" HorizontalAlignment="Center" controls:Pill.IsEnabled="True">
+                            <TextBlock x:Name="AiredText" Style="{StaticResource SiloCaptionTextStyle}" FontSize="11" Foreground="{StaticResource SiloForegroundBrush}"
+                                       AutomationProperties.AccessibilityView="Raw" />
+                        </Border>
+                    </StackPanel>
+                </Button>
+                <controls:MissingRequestChip x:Name="Chip" Margin="10" PressChanged="OnChipPressChanged" />
+            </Grid>
+        </Grid>
+
+        <StackPanel Grid.Row="1" Spacing="4" Padding="2,0">
+            <TextBlock x:Name="CaptionText" Style="{StaticResource SiloCardTitleTextStyle}" Foreground="{StaticResource SiloMutedBrush}"
+                       AutomationProperties.AccessibilityView="Raw" />
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <Border Style="{StaticResource UnavailableTagStyle}" BorderBrush="{StaticResource MissingAmber70Brush}">
+                    <TextBlock Text="{x:Bind detail:DetailMissingStack.Tag}" Style="{StaticResource UnavailableTagTextStyle}" Foreground="{StaticResource SiloWarningBrush}" />
+                </Border>
+                <!-- For the mouse: the card itself does the same. -->
+                <Button Style="{StaticResource UnavailableLinkStyle}" Foreground="{StaticResource SiloMutedBrush}" BorderBrush="#14FFFFFF" IsTabStop="False"
+                        FontFamily="{StaticResource SiloFontRegular}" Click="OnUnfoldClick" AutomationProperties.AccessibilityView="Raw">
+                    <StackPanel Orientation="Horizontal" Spacing="4">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <FontIcon Glyph="&#xE76B;" FontSize="9" />
+                            <FontIcon Glyph="&#xE76C;" FontSize="9" />
+                        </StackPanel>
+                        <TextBlock Text="{x:Bind t:AppText.Get('web.detail.missing.showAll')}" />
+                    </StackPanel>
+                </Button>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</UserControl>

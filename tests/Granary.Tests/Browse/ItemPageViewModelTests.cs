@@ -424,6 +424,43 @@ public sealed class ItemPageViewModelTests
     }
 
     [Fact]
+    public async Task TheRow_GoesBackToTheCurrentEpisode_OnlyWhenThatOneMoved()
+    {
+        LongSeason(20, "e8");
+        var page = await _fixture.LoadPageAsync(SeriesId);
+        page.Activate();
+        int moves = 0;
+        page.Repositioned += (_, _) => moves++;
+        List<int> counts = [];
+        page.PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName == nameof(ItemPageViewModel.SlideCount))
+            {
+                counts.Add(page.SlideCount);
+            }
+        };
+
+        // A new episode at the season's end.
+        await ReadAgainAsync(Long(21));
+        Assert.Equal((21, 0), (page.Slides.Count, moves));
+
+        // The first one is gone: every card moved one place.
+        await ReadAgainAsync(Long(21).Replace(Long(1)["{ \"items\": [".Length..^"] }".Length] + ", ", "", StringComparison.Ordinal));
+        Assert.Equal((20, 1), (page.Slides.Count, moves));
+        Assert.Equal([21, 20], counts);
+
+        async Task ReadAgainAsync(string episodes)
+        {
+            _fixture.Get(SeasonItemEpisodesPath("season-1"), Ok(episodes));
+            _fixture.Stops.Track(Task.CompletedTask);
+            _fixture.Clock.Advance(ItemDetailViewModel.RefreshDelay);
+            await page.Main.Refreshing;
+            await page.Season!.Refreshing;
+            await page.Season.Placing;
+        }
+    }
+
+    [Fact]
     public async Task ThePicker_ListsTheRanges_AndFindsEpisodes()
     {
         LongSeason(120, "e73", watched: 72);

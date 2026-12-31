@@ -50,6 +50,12 @@ public sealed partial class ItemPageViewModel
     /// <summary>The row goes to <see cref="LeadingSlide"/>: another season, range or episode was picked, or cards came before the current one.</summary>
     public event EventHandler? Repositioned;
 
+    /// <summary>
+    /// A run of missing episodes was unfolded or folded, after <see cref="Repositioned"/>: the card at <see cref="LeadingSlide"/>
+    /// takes the focus, as the one that had it is gone.
+    /// </summary>
+    public event EventHandler? Refolded;
+
     [ObservableProperty]
     public partial EpisodesState EpisodesState { get; private set; }
 
@@ -76,7 +82,7 @@ public sealed partial class ItemPageViewModel
     [ObservableProperty]
     public partial bool IsSeasonPanelOpen { get; private set; }
 
-    /// <summary>The shown range's episodes and the places of missing ones. It changes in place while the season and the range stay.</summary>
+    /// <summary>The shown range's episodes and the cards of missing and upcoming ones. It changes in place while the season and the range stay.</summary>
     [ObservableProperty]
     public partial ObservableCollection<DetailEpisodeEntry> Slides { get; private set; } = [];
 
@@ -209,6 +215,45 @@ public sealed partial class ItemPageViewModel
         }
         _browsed = (range, atEnd ? SeriesNavigation.EpisodesPerRange - 1 : 0);
         ShowSlides(repositions: true);
+    }
+
+    /// <summary>A stack's press: its missing episodes in its place, from the first one.</summary>
+    [RelayCommand]
+    private void Unfold(DetailMissingStack? stack)
+    {
+        if (stack is not null)
+        {
+            Refold(stack.First, folds: false, entry => entry is DetailEpisodePlaceholder { Run: { } run } && run.First == stack.First);
+        }
+    }
+
+    /// <summary>Fold, on the first or last card of an unfolded run: one card again.</summary>
+    [RelayCommand]
+    private void Fold(MissingRun? run)
+    {
+        if (run is not null)
+        {
+            Refold(run.First, folds: true, entry => entry is DetailMissingStack stack && stack.First == run.First);
+        }
+    }
+
+    // The other end of a long run may be in another range: the row goes to the card that takes the pressed one's place.
+    private void Refold(int first, bool folds, Func<DetailEpisodeEntry, bool> takesItsPlace)
+    {
+        if (Season is not { } season)
+        {
+            return;
+        }
+        // The row stays where it is while its cards change.
+        _browsed ??= (Range, LeadingSlide);
+        season.FoldMissing(first, folds);
+        if (Entries.Select((entry, index) => (entry, index)).FirstOrDefault(slide => takesItsPlace(slide.entry)) is not { entry: not null } target)
+        {
+            return;
+        }
+        _browsed = (target.index / SeriesNavigation.EpisodesPerRange, target.index % SeriesNavigation.EpisodesPerRange);
+        ShowSlides(repositions: true);
+        Refolded?.Invoke(this, EventArgs.Empty);
     }
 
     /// <summary>"…": the season's panel, whose details are read as it opens.</summary>
@@ -388,10 +433,13 @@ public sealed partial class ItemPageViewModel
         {
             last.PropertyChanged -= OnSeasonChanged;
             last.IsSuspended = true;
+            // A season shown again starts folded.
+            last.FoldEveryMissing();
         }
         Season = item;
         if (item is not null)
         {
+            item.SeriesPoster = Main.Poster;
             item.PropertyChanged += OnSeasonChanged;
             item.IsSuspended = false;
         }
@@ -470,16 +518,17 @@ public sealed partial class ItemPageViewModel
         string? currentId = SeriesNavigation.RowOf(Rows, SelectedId ?? TargetId)?.ContentId;
         int current = IndexOf(entries, currentId);
         int lastRange = SeriesNavigation.LastRange(entries.Count);
-        var (item, count) = _shown;
+        var (item, last) = _shown;
         bool isAnother = !ReferenceEquals(item, Season);
-        repositions |= isAnother || (count != entries.Count && _browsed is null);
+        bool hasOthers = last.Count != entries.Count;
+        repositions |= isAnother || (hasOthers && _browsed is null && (last.Count == 0 || IndexOf(last, currentId) != current));
         int range = _browsed is { } browsed ? Math.Min(browsed.Range, lastRange)
             : repositions ? Math.Max(0, current) / SeriesNavigation.EpisodesPerRange
             : Math.Min(Range, lastRange);
         int start = range * SeriesNavigation.EpisodesPerRange;
         List<DetailEpisodeEntry> slides = [.. entries.Skip(start).Take(SeriesNavigation.EpisodesPerRange)];
         bool isAnotherRange = isAnother || range != Range;
-        _shown = (Season, entries.Count);
+        _shown = (Season, entries);
         Range = range;
         if (isAnotherRange)
         {
@@ -488,6 +537,10 @@ public sealed partial class ItemPageViewModel
         else
         {
             EpisodeSlides.Show(Slides, slides);
+        }
+        if (hasOthers)
+        {
+            OnPropertyChanged(nameof(SlideCount));
         }
         CurrentSlideId = currentId;
         HasRanges = lastRange > 0;
@@ -504,8 +557,8 @@ public sealed partial class ItemPageViewModel
         }
     }
 
-    // What the row showed last: a season's item and how many entries it had.
-    private (ItemDetailViewModel? Season, int Count) _shown;
+    // What the row showed last: a season's item and its entries.
+    private (ItemDetailViewModel? Season, IReadOnlyList<DetailEpisodeEntry> Entries) _shown = (null, []);
 
     // A card shown already comes into view, one card before it.
     private void Reveal(string rowId)

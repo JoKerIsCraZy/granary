@@ -272,6 +272,7 @@ public sealed partial class ItemPageViewModel : ObservableObject
         item.DisplayScale = DisplayScale;
         item.PlaysThemes = playsThemes;
         item.OpensEpisode = OpenEpisode;
+        item.SaysError = message => Hero.ShowError(message);
         if (_isActive)
         {
             item.Activate();

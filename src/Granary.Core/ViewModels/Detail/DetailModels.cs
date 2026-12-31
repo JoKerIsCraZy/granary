@@ -94,21 +94,77 @@ public sealed record DetailEpisode(MediaCard Card, string? Overview, int Episode
 }
 
 /// <summary>
-/// The place of an episode the library does not have, among a season's episodes: missing between those it has or aired
-/// after its last, or still to air. Nothing to open, play or mark; not a keyboard stop.
+/// The pictures of a card for an episode without a file, the first that loads: its own still, else its season's poster, else its
+/// series'.
 /// </summary>
-/// <param name="Title">"S01E05 · Title" as the calendar names it, else "Episode 5".</param>
-/// <param name="Detail">Its air date where an episode card has its date and runtime: "Oct 23, 2026", "Airs Thu, Nov 19".</param>
-/// <param name="AccessibleName">"Episode 5, missing", "Episode 11, airs November 19".</param>
-public sealed record DetailEpisodePlaceholder(int EpisodeNumber, bool IsMissing, string Title, string? Detail, string AccessibleName)
-    : DetailEpisodeEntry
+public sealed record UnavailableArt(Uri? Still, Uri? SeasonPoster, Uri? SeriesPoster)
+{
+    public static UnavailableArt None { get; } = new(null, null, null);
+}
+
+/// <summary>A run of missing episodes the viewer unfolded, by its first one's number.</summary>
+public sealed record MissingRun(int First, int Count)
+{
+    /// <summary>"Fold 5 missing episodes", for screen readers.</summary>
+    public string FoldName => $"{AppText.Get("web.detail.missing.fold")} {AppText.Get("web.detail.missing.stackCount", ("count", Count))}";
+}
+
+/// <summary>
+/// The card of an episode the library has no file for, among a season's episodes: missing when it aired, else upcoming. Nothing
+/// to open, play or mark; a missing one may offer to ask for its season (<see cref="Request"/>).
+/// </summary>
+/// <param name="Title">"S01E05 · Title", or "Episode 5" for one only its number tells of.</param>
+public sealed record DetailEpisodePlaceholder(int EpisodeNumber, bool IsMissing, string Title) : DetailEpisodeEntry
 {
     public override int FirstNumber => EpisodeNumber;
 
     public override int LastNumber => EpisodeNumber;
 
-    /// <summary>The pill on a missing episode's place, upper-cased as the card badges.</summary>
-    public static string MissingBadge => AppText.Upper(AppText.Get("granary.detail.missing"));
+    /// <summary>"Aired Sep 15, 2026", "Airs – Nov 19, 2026" or "Airs today"; empty for a missing one whose date nobody names.</summary>
+    public string Pill { get; init; } = "";
+
+    /// <summary>"tomorrow" or "in 8 days", for one still to air.</summary>
+    public string Relative { get; init; } = "";
+
+    /// <summary>"S01E05 · Title, missing, aired Sep 15, 2026".</summary>
+    public string AccessibleName { get; init; } = "";
+
+    public UnavailableArt Art { get; init; } = UnavailableArt.None;
+
+    /// <summary>What a missing episode offers; null for one still to air, and where nothing can be asked for.</summary>
+    public SeasonRequest? Request { get; init; }
+
+    /// <summary>The unfolded run whose first or last card this is, which folds it again; null for every other card.</summary>
+    public MissingRun? Run { get; init; }
+
+    /// <summary>"MISSING" or "UPCOMING", in capitals as the web's CSS shows it.</summary>
+    public string Tag => AppText.Upper(AppText.Get(IsMissing ? "web.detail.missing.tag" : "web.detail.upcoming.tag"));
+}
+
+/// <summary>More than three missing episodes in a row as one card, which unfolds into theirs.</summary>
+public sealed record DetailMissingStack(int First, int Last, int Count) : DetailEpisodeEntry
+{
+    public override int FirstNumber => First;
+
+    public override int LastNumber => Last;
+
+    /// <summary>"5 missing episodes".</summary>
+    public string Pill => AppText.Get("web.detail.missing.stackCount", ("count", Count));
+
+    /// <summary>"Aired Sep 1, 2026 – Sep 29, 2026"; empty when nobody names their dates.</summary>
+    public string Aired { get; init; } = "";
+
+    /// <summary>"S01E04–E08".</summary>
+    public string Caption { get; init; } = "";
+
+    /// <summary>"5 missing episodes, S01E04 to S01E08. Show all."</summary>
+    public string AccessibleName { get; init; } = "";
+
+    public UnavailableArt Art { get; init; } = UnavailableArt.None;
+
+    public SeasonRequest? Request { get; init; }
+
+    public static string Tag => AppText.Upper(AppText.Get("web.detail.missing.tag"));
 }
 
 /// <summary>A part of the Info dialog: "Details", "Cast", "Crew", "File".</summary>

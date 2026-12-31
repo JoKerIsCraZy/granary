@@ -12,8 +12,9 @@ using static Granary.Tests.Browse.SeasonListing;
 namespace Granary.Tests.Browse;
 
 /// <summary>
-/// A season's grid places the episodes its listing lacks: missing between those it has or aired after its last, and those
-/// still to air, named by the calendar. The clock stands on Thursday, 1 October 2026, at noon in UTC.
+/// On a server that does not list them itself (<see cref="ItemDetailUnavailableEpisodesTests"/>), a season's row places the
+/// episodes its listing lacks: missing between those it has or aired after its last, and those still to air, named by the
+/// calendar. The clock stands on Thursday, 1 October 2026, at noon in UTC.
 /// </summary>
 public sealed class ItemDetailMissingEpisodesTests
 {
@@ -62,8 +63,8 @@ public sealed class ItemDetailMissingEpisodesTests
         Assert.Equal(["S03E01 · Chapter 1", "S03E02 · Chapter 2", "S03E03 · The Heist", "S03E04 · Chapter 4", "S03E05 · Chapter 5"], Titles(detail));
         var missing = Assert.Single(detail.EpisodeGrid.OfType<DetailEpisodePlaceholder>());
         Assert.True(missing.IsMissing);
-        Assert.Equal("Sep 15, 2026", missing.Detail);
-        Assert.Equal("Episode 3, missing", missing.AccessibleName);
+        Assert.Equal("Aired Sep 15, 2026", missing.Pill);
+        Assert.Equal("S03E03 · The Heist, missing, aired Sep 15, 2026", missing.AccessibleName);
         Assert.Equal(4, detail.Episodes.Count);
         // The gap's window, a day wider at each end, and the days after the last episode up to yesterday are one request;
         // then today's two.
@@ -81,7 +82,7 @@ public sealed class ItemDetailMissingEpisodesTests
         var missing = Assert.Single(detail.EpisodeGrid.OfType<DetailEpisodePlaceholder>());
         Assert.Equal("Episode 3", missing.Title);
         Assert.True(missing.IsMissing);
-        Assert.Null(missing.Detail);
+        Assert.Empty(missing.Pill);
         Assert.Equal("Episode 3, missing", missing.AccessibleName);
         Assert.Equal(missing, detail.EpisodeGrid[2]);
     }
@@ -97,7 +98,7 @@ public sealed class ItemDetailMissingEpisodesTests
 
         var missing = Assert.Single(detail.EpisodeGrid.OfType<DetailEpisodePlaceholder>());
         Assert.Equal("Episode 3", missing.Title);
-        Assert.Null(missing.Detail);
+        Assert.Empty(missing.Pill);
         Assert.Equal([("2026-09-22", "2026-09-30"), .. TodaysWindows], Windows());
     }
 
@@ -113,7 +114,7 @@ public sealed class ItemDetailMissingEpisodesTests
 
         var missing = Assert.Single(detail.EpisodeGrid.OfType<DetailEpisodePlaceholder>());
         Assert.Equal("S03E05 · Late Night", missing.Title);
-        Assert.Equal("Aug 9, 2026", missing.Detail);
+        Assert.Equal("Aired Aug 9, 2026", missing.Pill);
         Assert.Contains(("2026-07-31", "2026-08-09"), Windows());
     }
 
@@ -128,8 +129,9 @@ public sealed class ItemDetailMissingEpisodesTests
 
         var upcoming = Assert.Single(detail.EpisodeGrid.OfType<DetailEpisodePlaceholder>());
         Assert.False(upcoming.IsMissing);
-        Assert.Equal("Airs Tue, Oct 6", upcoming.Detail);
-        Assert.Equal("Episode 2, airs October 6", upcoming.AccessibleName);
+        Assert.Equal("Airs – Oct 6, 2026", upcoming.Pill);
+        Assert.Equal("in 5 days", upcoming.Relative);
+        Assert.Equal("S03E02 · Chapter 2, airs Oct 6, 2026", upcoming.AccessibleName);
         Assert.Equal(upcoming, detail.EpisodeGrid[1]);
     }
 
@@ -148,8 +150,7 @@ public sealed class ItemDetailMissingEpisodesTests
             Titles(detail));
         var places = detail.EpisodeGrid.OfType<DetailEpisodePlaceholder>().ToList();
         Assert.Equal([true, true, false], places.Select(p => p.IsMissing));
-        Assert.Equal(["Sep 27, 2026", "Oct 1, 2026", "Airs Thu, Oct 1"], places.Select(p => p.Detail));
-        Assert.Equal(["Episode 4, missing", "Episode 5, missing", "Episode 6, airs October 1"], places.Select(p => p.AccessibleName));
+        Assert.Equal(["Aired Sep 27, 2026", "Aired Oct 1, 2026", "Airs today"], places.Select(p => p.Pill));
         Assert.Equal([("2026-09-20", "2026-09-30"), .. TodaysWindows], Windows());
     }
 
@@ -182,8 +183,8 @@ public sealed class ItemDetailMissingEpisodesTests
         Assert.Equal(["S03E01 · Chapter 1", "S03E02 · Chapter 2", "S03E03 · Chapter 3", "S03E04 · Chapter 4"], Titles(detail));
         var upcoming = detail.EpisodeGrid.OfType<DetailEpisodePlaceholder>().ToList();
         Assert.All(upcoming, place => Assert.False(place.IsMissing));
-        Assert.Equal(["Airs Thu, Oct 8", "Airs Thu, Nov 19"], upcoming.Select(p => p.Detail));
-        Assert.Equal(["Episode 3, airs October 8", "Episode 4, airs November 19"], upcoming.Select(p => p.AccessibleName));
+        Assert.Equal(["Airs – Oct 8, 2026", "Airs – Nov 19, 2026"], upcoming.Select(p => p.Pill));
+        Assert.Equal(["in 7 days", "in 49 days"], upcoming.Select(p => p.Relative));
     }
 
     [Fact]
@@ -592,15 +593,14 @@ public sealed class ItemDetailMissingEpisodesTests
         var grid = detail.EpisodeGrid;
         var place = Assert.Single(grid.OfType<DetailEpisodePlaceholder>());
 
-        // Play, the watched toggles, the spoiler blur and opening a card work on Episodes, which holds only the listing's; a
-        // place has no card, id or image for them to take.
+        // Play, the watched toggles, the spoiler blur and opening a card work on Episodes, which holds only the listing's.
         Assert.Equal(EpisodeId, detail.PlayTargetId);
         Assert.Equal([EpisodeIdOf(1), EpisodeIdOf(2), EpisodeIdOf(4)], detail.Episodes.Select(e => e.Id));
         await detail.ToggleWatchedCommand.ExecuteAsync(null);
 
         Assert.All(detail.Episodes, episode => Assert.True(episode.Card.IsWatched));
         // The place stays as it was.
-        Assert.Same(place, detail.EpisodeGrid[2]);
+        Assert.Equal(place, detail.EpisodeGrid[2]);
         Assert.Single(_fixture.Silo.SentTo(HttpMethod.Post, "api/v2/watched/" + Season3Id));
     }
 

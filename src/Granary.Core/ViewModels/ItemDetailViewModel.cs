@@ -65,6 +65,8 @@ public sealed partial class ItemDetailViewModel : ObservableObject
     private readonly RatingWrites? _ratings;
     private readonly SeriesAirings? _airings;
     private readonly EpisodeSpans? _spans;
+    private readonly UnavailableEpisodesSupport? _unavailable;
+    private readonly SeasonRequests? _seasonRequests;
     private readonly BoxSetsApi? _boxSets;
     private readonly BoxSetLibraries? _boxSetLibraries;
     private readonly DownloadActions? _downloads;
@@ -111,7 +113,9 @@ public sealed partial class ItemDetailViewModel : ObservableObject
         DownloadOfferReader? downloadOffers = null,
         ItemCollectionsApi? itemCollections = null,
         Api.Profiles.ProfilesApi? profiles = null,
-        LibraryPageApi? shuffles = null)
+        LibraryPageApi? shuffles = null,
+        UnavailableEpisodesSupport? unavailable = null,
+        SeasonRequests? seasonRequests = null)
     {
         _session = session;
         _catalog = catalog;
@@ -130,6 +134,8 @@ public sealed partial class ItemDetailViewModel : ObservableObject
         _ratings = ratings;
         _airings = airings;
         _spans = spans;
+        _unavailable = unavailable;
+        _seasonRequests = seasonRequests;
         _boxSets = boxSets;
         _boxSetLibraries = boxSetLibraries;
         _downloads = downloads;
@@ -554,7 +560,9 @@ public sealed partial class ItemDetailViewModel : ObservableObject
         Episodes = [];
         StopPlacing();
         _places = [];
+        _unfolded.Clear();
         _placedAt = null;
+        MissingRequest = null;
         EpisodeGrid = [];
         StopNextAiring();
         NextAiringText = "";
