@@ -73,6 +73,8 @@ namespace Granary.Core.Api;
 [JsonSerializable(typeof(CatalogItemDetail))]
 [JsonSerializable(typeof(CatalogRating))]
 [JsonSerializable(typeof(RatingsCapability))]
+[JsonSerializable(typeof(UnavailableEpisodesCapability))]
+[JsonSerializable(typeof(SeasonRequestState))]
 [JsonSerializable(typeof(RatingSet))]
 [JsonSerializable(typeof(CastCredit))]
 [JsonSerializable(typeof(CrewCredit))]

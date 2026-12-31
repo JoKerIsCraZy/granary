@@ -10,7 +10,8 @@ namespace Granary.Core.ViewModels.LiveTv;
 /// <summary>What the viewer marks: favorite channels and hidden collections, and what the page says about it.</summary>
 public sealed partial class LiveTvViewModel
 {
-    private readonly HashSet<string> _savingFavorites = new(StringComparer.Ordinal);
+    // Of the profile that turned the star: another one can turn its own meanwhile.
+    private readonly HashSet<((string? ServerId, string? ProfileId) Of, string ChannelId)> _savingFavorites = [];
     // The stars saved while the page is open, counted, each channel's last one with its count: a read asked for before a save may
     // answer after it, with the star as it was.
     private readonly Dictionary<string, (bool IsFavorite, int Count)> _savedStars = new(StringComparer.Ordinal);
@@ -37,7 +38,7 @@ public sealed partial class LiveTvViewModel
     /// <summary>The page is narrowed to a collection, which the profile can hide from its lists.</summary>
     public bool CanHideCollection => ActiveCollection is not null;
 
-    bool IOnNowHost.IsSavingFavorite(string channelId) => _savingFavorites.Contains(channelId);
+    bool IOnNowHost.IsSavingFavorite(string channelId) => _savingFavorites.Contains((Key(), channelId));
 
     [RelayCommand]
     private void DismissNotice() => ShowNotice("");
@@ -45,11 +46,11 @@ public sealed partial class LiveTvViewModel
     // The star turns at once, on every card of the channel, and turns back if the server refuses.
     async Task IOnNowHost.SetFavoriteAsync(string channelId, bool favorite)
     {
-        if (_server is not { } server || _session.ProfileId is not { } profile || !_savingFavorites.Add(channelId))
+        var key = Key();
+        if (_server is not { } server || _session.ProfileId is not { } profile || !_savingFavorites.Add((key, channelId)))
         {
             return;
         }
-        var key = Key();
         Turn(channelId, favorite);
         try
         {
@@ -67,7 +68,7 @@ public sealed partial class LiveTvViewModel
         }
         finally
         {
-            _savingFavorites.Remove(channelId);
+            _savingFavorites.Remove((key, channelId));
         }
         if (Key() == key)
         {

@@ -55,11 +55,18 @@ public static class DetailText
             ? DateText.MediumDate(date.ToDateTime(TimeOnly.MinValue))
             : null;
 
-    /// <summary>"S03E01 · Chapter 1", or the code alone for an episode without a title.</summary>
-    public static string EpisodeTitle(int season, int episode, string? title)
+    /// <summary>"S03E01 · Chapter 1", or the code alone for an episode without a title of its own.</summary>
+    public static string EpisodeTitle(int season, int episode, string? title) =>
+        OwnTitle(episode, title) is { } own ? $"{EpisodeCode(season, episode)} · {own}" : EpisodeCode(season, episode);
+
+    /// <summary>
+    /// An episode's own title, null when it has none or only the English "Episode 5" the server gives one without a title:
+    /// its code says as much (the web's episodeOwnTitle).
+    /// </summary>
+    public static string? OwnTitle(int episode, string? title)
     {
-        string code = EpisodeCode(season, episode);
-        return string.IsNullOrWhiteSpace(title) ? code : $"{code} · {title.Trim()}";
+        string? own = title?.Trim();
+        return string.IsNullOrEmpty(own) || own == string.Create(CultureInfo.InvariantCulture, $"Episode {episode}") ? null : own;
     }
 
     /// <summary>"S03E01", in the web's words (<c>web.detail.episodeCode</c>): two digits each, Latin in every language, as the cards write it.</summary>
@@ -74,9 +81,19 @@ public static class DetailText
     {
         ArgumentNullException.ThrowIfNull(episode);
         return episode.RangeEnd is { } end
-            ? AppText.Get("web.detail.episodeRangeCode", ("season", TwoDigits(episode.SeasonNumber)), ("start", TwoDigits(episode.EpisodeNumber)),
-                ("end", TwoDigits(end)))
+            ? EpisodeRangeCode(episode.SeasonNumber, episode.EpisodeNumber, end)
             : EpisodeCode(episode.SeasonNumber, episode.EpisodeNumber);
+    }
+
+    /// <summary>"S01E04–E07" for the episodes from <paramref name="first"/> to <paramref name="last"/>.</summary>
+    public static string EpisodeRangeCode(int season, int first, int last) => AppText.Get("web.detail.episodeRangeCode",
+        ("season", TwoDigits(season)), ("start", TwoDigits(first)), ("end", TwoDigits(last)));
+
+    /// <summary>"S12E15–E16 · Finale": a row's code and its first episode's own title, if it has one.</summary>
+    public static string RowTitle(Episode episode)
+    {
+        ArgumentNullException.ThrowIfNull(episode);
+        return OwnTitle(episode.EpisodeNumber, episode.Title) is { } own ? $"{EpisodeCode(episode)} · {own}" : EpisodeCode(episode);
     }
 
     /// <summary>"2 episodes" for a row whose video holds several (the web's EpisodeRangeBadge); null for a single episode.</summary>
@@ -94,28 +111,13 @@ public static class DetailText
         ? AppText.Get("web.detail.seasons.specials")
         : AppText.Get("web.detail.seasons.numbered", ("season", seasonNumber));
 
-    /// <summary>A season's own name when it says more than its number ("Staffel 3"), else <see cref="SeasonLabel"/> (web: getSeasonDisplayTitle).</summary>
-    public static string SeasonDisplayTitle(int seasonNumber, string? title, bool isSpecials = false)
-    {
-        if (isSpecials || seasonNumber == 0)
-        {
-            return AppText.Get("web.detail.seasons.specials");
-        }
-        return IsOwnSeasonName(seasonNumber, title) ? title!.Trim() : SeasonLabel(seasonNumber);
-    }
-
     /// <summary>
-    /// Whether a season's title from the server is a name of its own ("Staffel 3", "The Return"): not empty, and not the
-    /// English "Season 3" or "Specials" the server gives a season without one, which shows in the language on screen
-    /// instead. The web's getSeasonDisplayTitle compares with the English the same way.
+    /// A season's name on screen, always by its number: titles are metadata anyone may edit, and viewers know a season by its
+    /// number (the web's getSeasonDisplayTitle).
     /// </summary>
-    public static bool IsOwnSeasonName(int seasonNumber, string? title)
+    public static string SeasonDisplayTitle(Season season)
     {
-        if (string.IsNullOrWhiteSpace(title))
-        {
-            return false;
-        }
-        string unnamed = seasonNumber == 0 ? "Specials" : string.Create(CultureInfo.InvariantCulture, $"Season {seasonNumber}");
-        return !string.Equals(title.Trim(), unnamed, StringComparison.Ordinal);
+        ArgumentNullException.ThrowIfNull(season);
+        return SeasonLabel(season.IsSpecials == true ? 0 : season.SeasonNumber);
     }
 }

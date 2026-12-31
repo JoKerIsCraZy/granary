@@ -676,17 +676,45 @@ at a time and uses the same account and profile checks in `SiloHttp`. Leaving cl
 confirmation coming back after a profile change cannot send anything. After a reload, a targeted reply still belongs
 to the report selected by id. If that report disappeared, the draft goes with it.
 
+## A title's page
+
+`ItemPageViewModel` is the page of any title (`AppRoute.Item`). Each item on it is an `ItemDetailViewModel` of its own, which
+reads, shows and marks one movie, series, season or episode: `Main` (the movie or the series, whose sections and theme
+music are the page's), `Episode` (the chosen one, null while the hero shows the series), `Season` (the one whose episodes
+show) and every season opened before, so one picked again shows at once. `Hero` is `Episode`, else `Main`. A season's or an
+episode's link reads that item and its series before the page shows. Choosing one swaps these in place and gives the page's
+history entry the new link (`INavigationService.ReplaceParameter`), so Back and a restart of the page lead where the viewer
+was, with one entry for the series.
+
+- `Slides` is the shown range of the season (`SeriesNavigation.EpisodesPerRange`), one collection changed in place while
+  season and range stay (`EpisodeSlides`): a watched mark replaces a card, and the keyboard focus and the scroll position
+  of the others stay. `Repositioned` with `LeadingSlide` is the only thing that moves the row.
+- A season picked from the pills shows from the series' list at once and asks for its episodes only; its own item is read
+  when its panel opens (`ReadSeasonDetailsCommand`).
+- Only the shown season follows the viewer's state; the others are suspended until they show again.
+- The controls get their view models swapped, so every `x:Bind` through them is `Mode=OneWay`, commands included.
+
 ## Calendar airings
 
 The detail pages read the calendar (docs/api-contract.md 7.13) through `SeriesAirings`, one for the whole app: a season's
-grid and an episode's More Episodes place the episodes the season's listing lacks (`SeasonGaps`,
-`ItemDetailViewModel.Airings`), and the hero of a series', season's or episode's page names the series' next airing
+row places the episodes the season's listing lacks, on a server that does not list them itself (`SeasonGaps`,
+`ItemDetailViewModel.Airings`), and the hero of a series and of its episodes names the series' next airing
 (`NextAiring`, `ItemDetailViewModel.NextAiring`). A window's answer lists every series, so `KeptAnswers` keeps it by
 server, profile, zone and window for 5 minutes and every page waiting for a window shares its one request. The hero reads
 today's two windows, which every season asks too, and `CalendarNow` gives each reader the same moment, zone and day, so
 they ask the same windows: while the answers are kept, a series, its season and an episode ask each of today's windows
 once between them. The page's load waits for neither.
 
+## Missing and upcoming episodes
+
+- Both sources, the server's list and the calendar, give `UnavailableEpisode`s. `UnavailableEpisodeCards` makes the row's
+  entries of them, folding included, from what the season lists at that moment, so a listing read again or a run unfolded
+  only makes them anew; `EpisodeSlides` then changes the cards that differ.
+- What a missing one offers is one `SeasonRequest` for each season, which every card of the season shows.
+  `SeasonRequests`, one for the whole app, hands out the same for every page of the profile and holds a series only weakly:
+  the page keeps it, and a request on its way does, so a page opened again meanwhile does not send it twice.
+- The grey pictures are decoded at the size shown and changed off the UI thread (`GrayArtwork`, `UnavailableArtView`), as
+  the spoiler blur is (`SpoilerArtwork`).
 ## Live TV
 
 `LiveTvApi` (docs/api-contract.md, 7.21) is read by a page and by services that outlive it, all in `Core/LiveTv`:
@@ -851,13 +879,12 @@ also walks all live XAML that .NET holds (the reference tracker), so its pause g
   per layout however often a recycled card's badges, status and size changed before it, and keeps a view whose badge draws
   the same but for its word. Shadows are plain borders and copies of the word, not compositor blurs: a grid shows them by
   the hundred while it scrolls.
-- More Episodes' Now Viewing mark (`MediaCard.IsCurrent`) costs the other cards nothing: its ring (the artwork's hairline
-  in the accent and one more pixel inside it, so the artwork keeps its layout) and its pill are made (`x:Load`) for the
-  first marked card only, and its ping is one composition animation that stops while the card is unloaded or parked for
-  reuse (the row's `ElementClearing`). The row centres that card once its list is laid out and the scroller's range
-  reaches it (`RowCentring`), following layout for at most 20 passes, so a row that stays hidden stops listening. A
-  movie's This film mark in its box set's row (`MediaCard.CurrentMark`) is made the same way, by its own `x:Load` element,
-  and does not ping.
+- The marks of a page's own title cost the other cards nothing: a movie's This film in its box set's row
+  (`MediaCard.CurrentMark`) and the ring of a series page's current episode (`MediaCardView.IsCurrentEpisode`, which the
+  row sets as it makes a card and when the episode changes) are made (`x:Load`) for the first marked card only. The rows go
+  to that card once their list is laid out and the scroller's range reaches it (`RowCentring`: in the middle of the box
+  set's row, one card before it at the start of the episodes'), following layout for at most 20 passes, so a row that
+  stays hidden stops listening.
 - A Continue Watching card's New Season pill (`MediaCard.CaptionBadge`) costs the other cards nothing: its line, a caption
   text of its own with the pill after it, is made (`x:Load`) for the first card that has one and stands in for the plain
   caption while it shows; a recycled card without one shows the plain caption again.

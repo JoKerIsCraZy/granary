@@ -165,17 +165,7 @@ public sealed class ItemDetailSpoilerTests
     }
 
     [Fact]
-    public async Task MoreEpisodes_BlursUnwatchedStills_TheEpisodeItselfToo_AndLeavesTheirDescriptionsOut()
-    {
-        var detail = await UnwatchedEpisodeAsync();
-
-        Assert.Equal([true, true, false], detail.MoreEpisodes.Select(c => c.BlursImage));
-        Assert.Equal([true, false, false], detail.MoreEpisodes.Select(c => c.IsCurrent));
-        Assert.All(detail.MoreEpisodes, c => Assert.Null(c.Caption));
-    }
-
-    [Fact]
-    public async Task MarkingTheEpisodeWatched_ShowsItsDescription_AndLiftsItsBlur()
+    public async Task MarkingTheEpisodeWatched_ShowsItsDescription()
     {
         var detail = await UnwatchedEpisodeAsync();
         _fixture.Silo.On(HttpMethod.Post, "api/v2/watched/" + EpisodeId, () => Task.FromResult(NoContentResponse()));
@@ -184,7 +174,6 @@ public sealed class ItemDetailSpoilerTests
 
         Assert.True(detail.IsWatched);
         Assert.False(detail.IsOverviewHidden);
-        Assert.False(Assert.Single(detail.MoreEpisodes, c => c.IsCurrent).BlursImage);
     }
 
     [Fact]
@@ -194,14 +183,10 @@ public sealed class ItemDetailSpoilerTests
         detail.Activate();
 
         await _fixture.Spoilers!.SetHidesImagesAsync(false);
-
-        Assert.All(detail.MoreEpisodes, c => Assert.False(c.BlursImage));
         Assert.True(detail.IsOverviewHidden);
 
         await _fixture.Spoilers.SetHidesOverviewsAsync(false);
-
         Assert.False(detail.IsOverviewHidden);
-        Assert.Equal("A heist goes wrong.", detail.MoreEpisodes[1].Caption);
     }
 
     [Fact]
@@ -238,11 +223,11 @@ public sealed class ItemDetailSpoilerTests
     }
 
     [Fact]
-    public async Task AWatchStateChangeElsewhere_OnAnEpisodesPage_ShowsItsDescription_AndLiftsItsBlur()
+    public async Task AWatchStateChangeElsewhere_OnAnEpisodesPage_ShowsItsDescription()
     {
         var detail = await UnwatchedEpisodeAsync();
         // What the server has once the episode was watched on another device.
-        _fixture.Get(ItemPath(EpisodeId), Ok(Episode)).Get(SeriesEpisodesPath(SeriesId, 3), Ok(SpoilerSeason));
+        _fixture.Get(ItemPath(EpisodeId), Ok(Episode));
         detail.Activate();
 
         _fixture.Changes.Report();
@@ -251,7 +236,6 @@ public sealed class ItemDetailSpoilerTests
 
         Assert.True(detail.IsWatched);
         Assert.False(detail.IsOverviewHidden);
-        Assert.Equal([false, true, false], detail.MoreEpisodes.Select(c => c.BlursImage));
     }
 
     [Fact]

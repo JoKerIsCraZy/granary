@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    What a missing episode offers, in its card's corner, as the web's MissingRequestChip: Request, Requested, or Notify me for
+    someone else's request. One button for all three: one that has nothing more to do keeps the focus, so a remote does not lose
+    its place in the row.
+-->
+<UserControl
+    x:Class="Granary.App.Controls.MissingRequestChip"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:Granary.App.Controls"
+    HorizontalAlignment="Right"
+    VerticalAlignment="Bottom"
+    IsTabStop="False">
+
+    <Button x:Name="Act" Command="{x:Bind Request.ActCommand, Mode=OneWay}" Visibility="{x:Bind ShowsChip(Request.Kind), Mode=OneWay}"
+            IsTabStop="{x:Bind TakesPress(Request.Kind), Mode=OneWay}" AllowFocusWhenDisabled="True" MinHeight="24" Padding="10,4"
+            Foreground="{x:Bind ChipBrush(Request.Kind), Mode=OneWay}" Opacity="{x:Bind ChipOpacity(Request.IsPending), Mode=OneWay}"
+            Background="#E60E0E10" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" FontSize="12" controls:Pill.IsEnabled="True"
+            FocusVisualMargin="-3" UseSystemFocusVisuals="True" AutomationProperties.Name="{x:Bind Request.Label, Mode=OneWay}"
+            AutomationProperties.HelpText="{x:Bind Request.Hint, Mode=OneWay}">
+        <Button.Template>
+            <ControlTemplate TargetType="Button">
+                <Grid x:Name="Root" Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding CornerRadius}">
+                    <VisualStateManager.VisualStateGroups>
+                        <VisualStateGroup x:Name="CommonStates">
+                            <VisualState x:Name="Normal" />
+                            <VisualState x:Name="PointerOver">
+                                <VisualState.Setters>
+                                    <Setter Target="Root.Background" Value="{StaticResource SiloPrimaryBrush}" />
+                                    <Setter Target="Content.Foreground" Value="{StaticResource SiloOnPrimaryBrush}" />
+                                </VisualState.Setters>
+                            </VisualState>
+                            <VisualState x:Name="Pressed">
+                                <VisualState.Setters>
+                                    <Setter Target="Root.Background" Value="{StaticResource SiloPrimaryBrush}" />
+                                    <Setter Target="Content.Foreground" Value="{StaticResource SiloOnPrimaryBrush}" />
+                                    <Setter Target="Content.Opacity" Value="0.7" />
+                                </VisualState.Setters>
+                            </VisualState>
+                            <VisualState x:Name="Disabled" />
+                        </VisualStateGroup>
+                    </VisualStateManager.VisualStateGroups>
+                    <ContentPresenter x:Name="Content" Padding="{TemplateBinding Padding}" VerticalContentAlignment="Center"
+                                      Foreground="{TemplateBinding Foreground}" FontFamily="{TemplateBinding FontFamily}"
+                                      FontWeight="{TemplateBinding FontWeight}" FontSize="{TemplateBinding FontSize}"
+                                      AutomationProperties.AccessibilityView="Raw" Content="{TemplateBinding Content}" />
+                </Grid>
+            </ControlTemplate>
+        </Button.Template>
+        <StackPanel Orientation="Horizontal" Spacing="4">
+            <FontIcon Glyph="{x:Bind ChipGlyph(Request.Kind, Request.IsFollowing), Mode=OneWay}" FontSize="12" VerticalAlignment="Center"
+                      Visibility="{x:Bind ShowsGlyph(Request.IsPending), Mode=OneWay}" />
+            <ProgressRing Width="12" Height="12" MinWidth="12" MinHeight="12" IsActive="{x:Bind Request.IsPending, Mode=OneWay}"
+                          Foreground="{StaticResource SiloForegroundBrush}" Visibility="{x:Bind Shows(Request.IsPending), Mode=OneWay}" />
+            <TextBlock Text="{x:Bind Request.Label, Mode=OneWay}" VerticalAlignment="Center" />
+        </StackPanel>
+    </Button>
+</UserControl>

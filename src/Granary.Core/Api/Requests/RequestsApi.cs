@@ -127,13 +127,24 @@ public sealed class RequestsApi(SiloHttp http)
             SiloJsonContext.Default.MediaRequest, cancellationToken);
     }
 
+    /// <summary>
+    /// Sends the request a season's page was offered (<see cref="Catalog.SeasonRequestState.Request"/>), as the server gave it.
+    /// Never retried, as <see cref="CreateAsync"/>. 409 when the season or its series changed since the offer.
+    /// </summary>
+    public Task<MediaRequest> CreateOfferedAsync(Uri server, JsonElement offer, CancellationToken cancellationToken = default) =>
+        http.PostAsync(server, "api/v2/requests", SiloAuth.Profile, offer, SiloJsonContext.Default.JsonElement,
+            SiloJsonContext.Default.MediaRequest, cancellationToken);
+
     /// <summary>One request, which the account made or an admin may see.</summary>
     public Task<MediaRequest> GetAsync(Uri server, string id, CancellationToken cancellationToken = default) =>
         http.GetAsync(server, $"api/v2/requests/{Segment(id)}", SiloAuth.Profile, SiloJsonContext.Default.MediaRequest, cancellationToken);
 
     /// <summary>Asks to hear (PUT) or stops hearing (DELETE) when someone else's request for a title lands.</summary>
-    public Task SetFollowAsync(Uri server, string mediaType, long tmdbId, bool follow, CancellationToken cancellationToken = default) =>
-        http.SendAsync(follow ? HttpMethod.Put : HttpMethod.Delete, server, $"api/v2/requests/follows/{TitlePath(mediaType, tmdbId)}",
+    /// <param name="seasonId">The season whose page asks: 409 when it no longer belongs to the title. None from a title's page.</param>
+    public Task SetFollowAsync(Uri server, string mediaType, long tmdbId, bool follow, string? seasonId = null,
+        CancellationToken cancellationToken = default) =>
+        http.SendAsync(follow ? HttpMethod.Put : HttpMethod.Delete, server,
+            $"api/v2/requests/follows/{TitlePath(mediaType, tmdbId)}{new QueryBuilder().Add("catalog_season_id", seasonId)}",
             SiloAuth.Profile, cancellationToken);
 
     /// <summary>Puts a title from TMDB on the watchlist; the answer says whether that also requested it.</summary>
