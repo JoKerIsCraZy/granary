@@ -634,9 +634,102 @@ web.admin.dashboard.widgets.users.title
 web.admin.dashboard.widgets.users.user
 
 web.admin.devices.groupBy.platform
+web.admin.diagnostics.banner.disabled
+web.admin.diagnostics.banner.storageUnavailable
+web.admin.diagnostics.columns.bundle
+web.admin.diagnostics.columns.platform
+web.admin.diagnostics.columns.received
+web.admin.diagnostics.columns.shortId
+web.admin.diagnostics.columns.state
+web.admin.diagnostics.columns.summary
+web.admin.diagnostics.columns.type
+web.admin.diagnostics.columns.user
+web.admin.diagnostics.delete.confirm
+web.admin.diagnostics.delete.description
+web.admin.diagnostics.delete.title
+web.admin.diagnostics.detail.app
+web.admin.diagnostics.detail.appVersionWithBuild
+web.admin.diagnostics.detail.captured
+web.admin.diagnostics.detail.compressed
+web.admin.diagnostics.detail.crashSummary
+web.admin.diagnostics.detail.delete
+web.admin.diagnostics.detail.device
+web.admin.diagnostics.detail.download
+web.admin.diagnostics.detail.downloadFailed
+web.admin.diagnostics.detail.formFactor
+web.admin.diagnostics.detail.manifestJson
+web.admin.diagnostics.detail.noPlaybackSessions
+web.admin.diagnostics.detail.onlyReadyDownloadable
+web.admin.diagnostics.detail.os
+web.admin.diagnostics.detail.playbackSessions
+web.admin.diagnostics.detail.preparing
+web.admin.diagnostics.detail.profile
+web.admin.diagnostics.detail.received
+web.admin.diagnostics.detail.reportId
+web.admin.diagnostics.detail.state
+web.admin.diagnostics.detail.uncompressed
+web.admin.diagnostics.detail.user
+web.admin.diagnostics.empty.filtered
+web.admin.diagnostics.empty.title
+web.admin.diagnostics.empty.unfiltered
+web.admin.diagnostics.filters.allPlatforms
 web.admin.diagnostics.filters.allTypes
 # More of the activity indicator's words: a download being prepared, as the web's
 # pages/adminDownloadPreparationPresentation.ts words it, as above under web.admin.common.serverActivity.connecting.
+web.admin.diagnostics.filters.apply
+web.admin.diagnostics.filters.clear
+web.admin.diagnostics.filters.clearLabel
+web.admin.diagnostics.filters.from
+web.admin.diagnostics.filters.invalidUserId
+web.admin.diagnostics.filters.platform
+web.admin.diagnostics.filters.reportType
+web.admin.diagnostics.filters.shortId
+web.admin.diagnostics.filters.shortIdPlaceholder
+web.admin.diagnostics.filters.to
+web.admin.diagnostics.filters.type.abnormalExit
+web.admin.diagnostics.filters.type.anr
+web.admin.diagnostics.filters.type.crash
+web.admin.diagnostics.filters.type.hang
+web.admin.diagnostics.filters.type.manual
+web.admin.diagnostics.filters.type.nativeCrash
+web.admin.diagnostics.filters.user
+web.admin.diagnostics.filters.userAny
+web.admin.diagnostics.hooks.diagnostics.deleteFailed
+web.admin.diagnostics.hooks.diagnostics.deleteSelectProfile
+web.admin.diagnostics.hooks.diagnostics.reportDeleted
+web.admin.diagnostics.hooks.diagnostics.uploadsDisabled
+web.admin.diagnostics.hooks.diagnostics.uploadsEnabled
+web.admin.diagnostics.list.loadError
+web.admin.diagnostics.list.loading
+web.admin.diagnostics.page.clientUploads
+web.admin.diagnostics.page.loading
+web.admin.diagnostics.page.retention
+web.admin.diagnostics.page.retentionDays
+web.admin.diagnostics.page.subtitle
+web.admin.diagnostics.page.title
+web.admin.diagnostics.pagination.next
+web.admin.diagnostics.pagination.page
+web.admin.diagnostics.pagination.pageWithMore
+web.admin.diagnostics.pagination.previous
+web.admin.diagnostics.pagination.refreshing
+web.admin.diagnostics.reportType.abnormalExit
+web.admin.diagnostics.reportType.anr
+web.admin.diagnostics.reportType.crash
+web.admin.diagnostics.reportType.hang
+web.admin.diagnostics.reportType.manual
+web.admin.diagnostics.reportType.nativeCrash
+web.admin.diagnostics.row.openLabel
+web.admin.diagnostics.row.version
+web.admin.diagnostics.row.versionWithBuild
+web.admin.diagnostics.sheet.description
+web.admin.diagnostics.sheet.descriptionFallback
+web.admin.diagnostics.sheet.loadError
+web.admin.diagnostics.sheet.loading
+web.admin.diagnostics.sheet.titleFallback
+web.admin.diagnostics.state.failed
+web.admin.diagnostics.state.ready
+web.admin.diagnostics.state.receiving
+web.admin.diagnostics.userRef
 web.admin.downloads.preparation.compactEpisodeTitle
 web.admin.downloads.preparation.episodeCode
 web.admin.downloads.preparation.fileFallback
@@ -653,6 +746,7 @@ web.admin.downloads.preparation.worker.localServer
 web.admin.downloads.preparation.worker.node
 web.admin.downloads.preparation.worker.nodeWithId
 
+web.admin.errors.diagnosticFormatUnexpected
 web.admin.errors.requestPageIncomplete
 web.admin.history.column.client
 web.admin.history.column.ended
@@ -1343,6 +1437,7 @@ web.admin.settings.hooks.inviteCodes.updateFailed
 # InvitationList.tsx, CreateInvitationForm.tsx, InvitationDisplay.tsx, invitationRules.ts):
 # src/Granary.App/Views/Admin/AdminInvitationsView.xaml(.cs) and src/Granary.Core/ViewModels/Admin (AdminInvitationRow,
 # AdminInvitationsViewModel, AdminNewInvitationViewModel).
+web.admin.settings.hooks.settings.conflict.title
 web.admin.settings.invitations.capabilitiesFailed
 web.admin.settings.invitations.claimLink.copy
 web.admin.settings.invitations.copied
@@ -1482,6 +1577,7 @@ web.admin.settings.inviteCodes.usageCount
 web.admin.shell.mobileHeader.eyebrow
 web.admin.shell.nav.page.activity.label
 web.admin.shell.nav.page.dashboard.label
+web.admin.shell.nav.page.diagnostics.label
 web.admin.shell.nav.page.insights.label
 # The admin sidebar's Manage section and its Users page (lib/adminNavigation.ts): src/Granary.App/Views/AdminPage.xaml(.cs).
 web.admin.shell.nav.page.issues.label

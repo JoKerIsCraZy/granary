@@ -4589,10 +4589,676 @@
       "value": "Plataforma"
     }
   ],
+  "web.admin.diagnostics.banner.disabled": [
+    {
+      "type": 0,
+      "value": "Las subidas de diagnósticos de clientes están desactivadas. Usa el interruptor “Subidas de clientes” de arriba para activarlas. Es posible que abajo sigan disponibles los informes de cuando la función estaba activada."
+    }
+  ],
+  "web.admin.diagnostics.banner.storageUnavailable": [
+    {
+      "type": 0,
+      "value": "El almacenamiento de diagnósticos de clientes no está disponible en este momento. Es posible que abajo sigan disponibles los metadatos de los informes existentes."
+    }
+  ],
+  "web.admin.diagnostics.columns.bundle": [
+    {
+      "type": 0,
+      "value": "Paquete"
+    }
+  ],
+  "web.admin.diagnostics.columns.platform": [
+    {
+      "type": 0,
+      "value": "Plataforma"
+    }
+  ],
+  "web.admin.diagnostics.columns.received": [
+    {
+      "type": 0,
+      "value": "Recibido"
+    }
+  ],
+  "web.admin.diagnostics.columns.shortId": [
+    {
+      "type": 0,
+      "value": "ID corto"
+    }
+  ],
+  "web.admin.diagnostics.columns.state": [
+    {
+      "type": 0,
+      "value": "Estado"
+    }
+  ],
+  "web.admin.diagnostics.columns.summary": [
+    {
+      "type": 0,
+      "value": "Resumen"
+    }
+  ],
+  "web.admin.diagnostics.columns.type": [
+    {
+      "type": 0,
+      "value": "Tipo"
+    }
+  ],
+  "web.admin.diagnostics.columns.user": [
+    {
+      "type": 0,
+      "value": "Usuario"
+    }
+  ],
+  "web.admin.diagnostics.delete.confirm": [
+    {
+      "type": 0,
+      "value": "Eliminar informe"
+    }
+  ],
+  "web.admin.diagnostics.delete.description": [
+    {
+      "type": 0,
+      "value": "Esto elimina de forma permanente el informe "
+    },
+    {
+      "type": 1,
+      "value": "id"
+    },
+    {
+      "type": 0,
+      "value": " y su paquete subido."
+    }
+  ],
+  "web.admin.diagnostics.delete.title": [
+    {
+      "type": 0,
+      "value": "¿Eliminar el informe de diagnóstico?"
+    }
+  ],
+  "web.admin.diagnostics.detail.app": [
+    {
+      "type": 0,
+      "value": "App"
+    }
+  ],
+  "web.admin.diagnostics.detail.appVersionWithBuild": [
+    {
+      "type": 1,
+      "value": "version"
+    },
+    {
+      "type": 0,
+      "value": " ("
+    },
+    {
+      "type": 1,
+      "value": "build"
+    },
+    {
+      "type": 0,
+      "value": ")"
+    }
+  ],
+  "web.admin.diagnostics.detail.captured": [
+    {
+      "type": 0,
+      "value": "Capturado"
+    }
+  ],
+  "web.admin.diagnostics.detail.compressed": [
+    {
+      "type": 0,
+      "value": "Comprimido"
+    }
+  ],
+  "web.admin.diagnostics.detail.crashSummary": [
+    {
+      "type": 0,
+      "value": "Resumen del fallo"
+    }
+  ],
+  "web.admin.diagnostics.detail.delete": [
+    {
+      "type": 0,
+      "value": "Eliminar"
+    }
+  ],
+  "web.admin.diagnostics.detail.device": [
+    {
+      "type": 0,
+      "value": "Dispositivo"
+    }
+  ],
+  "web.admin.diagnostics.detail.download": [
+    {
+      "type": 0,
+      "value": "Descargar paquete"
+    }
+  ],
+  "web.admin.diagnostics.detail.downloadFailed": [
+    {
+      "type": 0,
+      "value": "No se pudo descargar el informe de diagnóstico"
+    }
+  ],
+  "web.admin.diagnostics.detail.formFactor": [
+    {
+      "type": 0,
+      "value": "Tipo de dispositivo"
+    }
+  ],
+  "web.admin.diagnostics.detail.manifestJson": [
+    {
+      "type": 0,
+      "value": "JSON completo del manifiesto"
+    }
+  ],
+  "web.admin.diagnostics.detail.noPlaybackSessions": [
+    {
+      "type": 0,
+      "value": "No se adjuntaron sesiones de reproducción."
+    }
+  ],
+  "web.admin.diagnostics.detail.onlyReadyDownloadable": [
+    {
+      "type": 0,
+      "value": "Solo se pueden descargar los informes listos."
+    }
+  ],
+  "web.admin.diagnostics.detail.os": [
+    {
+      "type": 0,
+      "value": "SO"
+    }
+  ],
+  "web.admin.diagnostics.detail.playbackSessions": [
+    {
+      "type": 0,
+      "value": "Sesiones de reproducción"
+    }
+  ],
+  "web.admin.diagnostics.detail.preparing": [
+    {
+      "type": 0,
+      "value": "Preparando..."
+    }
+  ],
+  "web.admin.diagnostics.detail.profile": [
+    {
+      "type": 0,
+      "value": "Perfil"
+    }
+  ],
+  "web.admin.diagnostics.detail.received": [
+    {
+      "type": 0,
+      "value": "Recibido"
+    }
+  ],
+  "web.admin.diagnostics.detail.reportId": [
+    {
+      "type": 0,
+      "value": "ID del informe"
+    }
+  ],
+  "web.admin.diagnostics.detail.state": [
+    {
+      "type": 0,
+      "value": "Estado"
+    }
+  ],
+  "web.admin.diagnostics.detail.uncompressed": [
+    {
+      "type": 0,
+      "value": "Sin comprimir"
+    }
+  ],
+  "web.admin.diagnostics.detail.user": [
+    {
+      "type": 0,
+      "value": "Usuario"
+    }
+  ],
+  "web.admin.diagnostics.empty.filtered": [
+    {
+      "type": 0,
+      "value": "Ningún informe coincide con estos filtros. Los clientes crean informes desde su opción Diagnóstico."
+    }
+  ],
+  "web.admin.diagnostics.empty.title": [
+    {
+      "type": 0,
+      "value": "No hay informes de diagnóstico"
+    }
+  ],
+  "web.admin.diagnostics.empty.unfiltered": [
+    {
+      "type": 0,
+      "value": "Los usuarios pueden activar el diagnóstico en la configuración del cliente y luego enviar un informe de fallo o manual."
+    }
+  ],
+  "web.admin.diagnostics.filters.allPlatforms": [
+    {
+      "type": 0,
+      "value": "Todas las plataformas"
+    }
+  ],
   "web.admin.diagnostics.filters.allTypes": [
     {
       "type": 0,
       "value": "Todos los tipos"
+    }
+  ],
+  "web.admin.diagnostics.filters.apply": [
+    {
+      "type": 0,
+      "value": "Aplicar"
+    }
+  ],
+  "web.admin.diagnostics.filters.clear": [
+    {
+      "type": 0,
+      "value": "Borrar"
+    }
+  ],
+  "web.admin.diagnostics.filters.clearLabel": [
+    {
+      "type": 0,
+      "value": "Borrar los filtros de informes de diagnóstico"
+    }
+  ],
+  "web.admin.diagnostics.filters.from": [
+    {
+      "type": 0,
+      "value": "Desde"
+    }
+  ],
+  "web.admin.diagnostics.filters.invalidUserId": [
+    {
+      "type": 0,
+      "value": "El ID de usuario debe ser un número entero positivo."
+    }
+  ],
+  "web.admin.diagnostics.filters.platform": [
+    {
+      "type": 0,
+      "value": "Plataforma"
+    }
+  ],
+  "web.admin.diagnostics.filters.reportType": [
+    {
+      "type": 0,
+      "value": "Tipo de informe"
+    }
+  ],
+  "web.admin.diagnostics.filters.shortId": [
+    {
+      "type": 0,
+      "value": "ID corto"
+    }
+  ],
+  "web.admin.diagnostics.filters.shortIdPlaceholder": [
+    {
+      "type": 0,
+      "value": "ID exacto"
+    }
+  ],
+  "web.admin.diagnostics.filters.to": [
+    {
+      "type": 0,
+      "value": "Hasta"
+    }
+  ],
+  "web.admin.diagnostics.filters.type.abnormalExit": [
+    {
+      "type": 0,
+      "value": "Salida anómala"
+    }
+  ],
+  "web.admin.diagnostics.filters.type.anr": [
+    {
+      "type": 0,
+      "value": "ANR"
+    }
+  ],
+  "web.admin.diagnostics.filters.type.crash": [
+    {
+      "type": 0,
+      "value": "Fallo"
+    }
+  ],
+  "web.admin.diagnostics.filters.type.hang": [
+    {
+      "type": 0,
+      "value": "Bloqueo"
+    }
+  ],
+  "web.admin.diagnostics.filters.type.manual": [
+    {
+      "type": 0,
+      "value": "Manual"
+    }
+  ],
+  "web.admin.diagnostics.filters.type.nativeCrash": [
+    {
+      "type": 0,
+      "value": "Fallo nativo"
+    }
+  ],
+  "web.admin.diagnostics.filters.user": [
+    {
+      "type": 0,
+      "value": "Usuario"
+    }
+  ],
+  "web.admin.diagnostics.filters.userAny": [
+    {
+      "type": 0,
+      "value": "Cualquiera"
+    }
+  ],
+  "web.admin.diagnostics.hooks.diagnostics.deleteFailed": [
+    {
+      "type": 0,
+      "value": "No se pudo eliminar el informe de diagnóstico"
+    }
+  ],
+  "web.admin.diagnostics.hooks.diagnostics.deleteSelectProfile": [
+    {
+      "type": 0,
+      "value": "Selecciona un perfil de administrador antes de eliminar."
+    }
+  ],
+  "web.admin.diagnostics.hooks.diagnostics.reportDeleted": [
+    {
+      "type": 0,
+      "value": "Informe de diagnóstico eliminado"
+    }
+  ],
+  "web.admin.diagnostics.hooks.diagnostics.uploadsDisabled": [
+    {
+      "type": 0,
+      "value": "Subidas de diagnósticos de clientes desactivadas"
+    }
+  ],
+  "web.admin.diagnostics.hooks.diagnostics.uploadsEnabled": [
+    {
+      "type": 0,
+      "value": "Subidas de diagnósticos de clientes activadas"
+    }
+  ],
+  "web.admin.diagnostics.list.loadError": [
+    {
+      "type": 0,
+      "value": "No se pudieron cargar los informes de diagnóstico."
+    }
+  ],
+  "web.admin.diagnostics.list.loading": [
+    {
+      "type": 0,
+      "value": "Cargando informes de diagnóstico..."
+    }
+  ],
+  "web.admin.diagnostics.page.clientUploads": [
+    {
+      "type": 0,
+      "value": "Subidas de clientes"
+    }
+  ],
+  "web.admin.diagnostics.page.loading": [
+    {
+      "type": 0,
+      "value": "Cargando..."
+    }
+  ],
+  "web.admin.diagnostics.page.retention": [
+    {
+      "type": 0,
+      "value": "Retención"
+    }
+  ],
+  "web.admin.diagnostics.page.retentionDays": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " día"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " de días"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " días"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.diagnostics.page.subtitle": [
+    {
+      "type": 0,
+      "value": "Revisa los informes de fallos de los clientes, el contexto del dispositivo y las sesiones de reproducción relacionadas."
+    }
+  ],
+  "web.admin.diagnostics.page.title": [
+    {
+      "type": 0,
+      "value": "Diagnóstico de clientes"
+    }
+  ],
+  "web.admin.diagnostics.pagination.next": [
+    {
+      "type": 0,
+      "value": "Siguiente"
+    }
+  ],
+  "web.admin.diagnostics.pagination.page": [
+    {
+      "type": 0,
+      "value": "Página "
+    },
+    {
+      "type": 1,
+      "value": "page"
+    }
+  ],
+  "web.admin.diagnostics.pagination.pageWithMore": [
+    {
+      "type": 0,
+      "value": "Página "
+    },
+    {
+      "type": 1,
+      "value": "page"
+    },
+    {
+      "type": 0,
+      "value": " · Más informes"
+    }
+  ],
+  "web.admin.diagnostics.pagination.previous": [
+    {
+      "type": 0,
+      "value": "Anterior"
+    }
+  ],
+  "web.admin.diagnostics.pagination.refreshing": [
+    {
+      "type": 0,
+      "value": "Actualizando..."
+    }
+  ],
+  "web.admin.diagnostics.reportType.abnormalExit": [
+    {
+      "type": 0,
+      "value": "Salida anómala"
+    }
+  ],
+  "web.admin.diagnostics.reportType.anr": [
+    {
+      "type": 0,
+      "value": "ANR"
+    }
+  ],
+  "web.admin.diagnostics.reportType.crash": [
+    {
+      "type": 0,
+      "value": "Fallo"
+    }
+  ],
+  "web.admin.diagnostics.reportType.hang": [
+    {
+      "type": 0,
+      "value": "Bloqueo"
+    }
+  ],
+  "web.admin.diagnostics.reportType.manual": [
+    {
+      "type": 0,
+      "value": "Manual"
+    }
+  ],
+  "web.admin.diagnostics.reportType.nativeCrash": [
+    {
+      "type": 0,
+      "value": "Fallo nativo"
+    }
+  ],
+  "web.admin.diagnostics.row.openLabel": [
+    {
+      "type": 0,
+      "value": "Abrir el informe de diagnóstico "
+    },
+    {
+      "type": 1,
+      "value": "id"
+    }
+  ],
+  "web.admin.diagnostics.row.version": [
+    {
+      "type": 0,
+      "value": "v"
+    },
+    {
+      "type": 1,
+      "value": "version"
+    }
+  ],
+  "web.admin.diagnostics.row.versionWithBuild": [
+    {
+      "type": 0,
+      "value": "v"
+    },
+    {
+      "type": 1,
+      "value": "version"
+    },
+    {
+      "type": 0,
+      "value": " ("
+    },
+    {
+      "type": 1,
+      "value": "build"
+    },
+    {
+      "type": 0,
+      "value": ")"
+    }
+  ],
+  "web.admin.diagnostics.sheet.description": [
+    {
+      "type": 1,
+      "value": "type"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 1,
+      "value": "received"
+    }
+  ],
+  "web.admin.diagnostics.sheet.descriptionFallback": [
+    {
+      "type": 0,
+      "value": "Detalles del informe de diagnóstico del cliente"
+    }
+  ],
+  "web.admin.diagnostics.sheet.loadError": [
+    {
+      "type": 0,
+      "value": "No se pudieron cargar los detalles del informe."
+    }
+  ],
+  "web.admin.diagnostics.sheet.loading": [
+    {
+      "type": 0,
+      "value": "Cargando detalles del informe..."
+    }
+  ],
+  "web.admin.diagnostics.sheet.titleFallback": [
+    {
+      "type": 0,
+      "value": "Informe"
+    }
+  ],
+  "web.admin.diagnostics.state.failed": [
+    {
+      "type": 0,
+      "value": "Error"
+    }
+  ],
+  "web.admin.diagnostics.state.ready": [
+    {
+      "type": 0,
+      "value": "Listo"
+    }
+  ],
+  "web.admin.diagnostics.state.receiving": [
+    {
+      "type": 0,
+      "value": "Recibiendo"
+    }
+  ],
+  "web.admin.diagnostics.userRef": [
+    {
+      "type": 0,
+      "value": "#"
+    },
+    {
+      "type": 1,
+      "value": "id"
     }
   ],
   "web.admin.downloads.preparation.compactEpisodeTitle": [
@@ -4892,6 +5558,12 @@
     {
       "type": 1,
       "value": "id"
+    }
+  ],
+  "web.admin.errors.diagnosticFormatUnexpected": [
+    {
+      "type": 0,
+      "value": "El servidor devolvió un informe de diagnóstico con un formato inesperado."
     }
   ],
   "web.admin.errors.requestPageIncomplete": [
@@ -11247,6 +11919,12 @@
       "value": "No se pudo actualizar el código de invitación"
     }
   ],
+  "web.admin.settings.hooks.settings.conflict.title": [
+    {
+      "type": 0,
+      "value": "La configuración cambió en otro lugar"
+    }
+  ],
   "web.admin.settings.invitations.capabilitiesFailed": [
     {
       "type": 0,
@@ -12233,6 +12911,12 @@
     {
       "type": 0,
       "value": "Panel"
+    }
+  ],
+  "web.admin.shell.nav.page.diagnostics.label": [
+    {
+      "type": 0,
+      "value": "Diagnóstico"
     }
   ],
   "web.admin.shell.nav.page.insights.label": [

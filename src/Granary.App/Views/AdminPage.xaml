@@ -72,6 +72,12 @@
                                     </Border>
                                 </Grid>
                             </ListViewItem>
+                            <ListViewItem Tag="diagnostics" AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.shell.nav.page.diagnostics.label')}">
+                                <StackPanel Orientation="Horizontal" Spacing="12">
+                                    <FontIcon Glyph="&#xE9D9;" FontSize="14" />
+                                    <TextBlock Text="{x:Bind t:AppText.Get('web.admin.shell.nav.page.diagnostics.label')}" FontSize="14" />
+                                </StackPanel>
+                            </ListViewItem>
                             <ListViewItem Tag="insights" AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.shell.nav.page.insights.label')}">
                                 <StackPanel Orientation="Horizontal" Spacing="12">
                                     <FontIcon Glyph="&#xE9D2;" FontSize="14" />

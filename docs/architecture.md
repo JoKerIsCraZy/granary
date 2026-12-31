@@ -640,6 +640,15 @@ where Silo's web keeps one by hand (lib/userSettingsNav.ts):
   Only a phone with the key (the code it scanned) gets further, and every frame after is sealed under that key; a
   phone on another server stays connected but sees and controls nothing.
 
+## Client diagnostics
+
+`AdminDiagnosticsViewModel` keeps the applied query with its cursor stack. The view owns the draft and file picker.
+`AdminPageModel` cancels the visit on a change of administrator, server or profile, including open report details.
+The settings snapshot contributes only its validator, matched to the displayed switch value. No log line contains
+the manifest, report or session IDs. A download stays on the authenticated proxy. Before replacing the selected
+file Granary checks the media type, gzip header, 64 MiB limit, supplied size and optional SHA-256. It never opens
+files from a report.
+
 ## Issue reports
 
 `IssueReporting` supplies the profile's reporting capability to the sidebar and the report dialog. The profile's

@@ -147,6 +147,12 @@ public sealed partial class AdminPage : Page, IDockSpace, IPadSections
                     Show(_insights);
                     await _insights.ActivateAsync();
                     break;
+                case AdminPages.Diagnostics:
+                    var diagnostics = new AdminDiagnosticsView();
+                    diagnostics.SessionRequested += (_, id) => OpenPlaybackLog(diagnostics.ViewModel.Server, id);
+                    Show(diagnostics);
+                    await diagnostics.ActivateAsync();
+                    break;
                 case AdminPages.Issues:
                     _issues = new AdminIssuesView(Issues, () => PageScroller.ChangeView(null, 0, null, disableAnimation: true));
                     Show(_issues);
@@ -195,6 +201,10 @@ public sealed partial class AdminPage : Page, IDockSpace, IPadSections
         _navigation++;
         _requests?.Deactivate();
         _requests = null;
+        if (PageHost.Content is AdminDiagnosticsView diagnostics)
+        {
+            diagnostics.Deactivate();
+        }
         _dashboard?.Deactivate();
         _activity?.Deactivate();
         _insights?.Deactivate();
