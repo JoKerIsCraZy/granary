@@ -1,3 +1,4 @@
+using System.Text;
 using System.Text.Json;
 
 namespace Granary.Core.Overlays;
@@ -13,16 +14,44 @@ public enum OverlayPresetId
 }
 
 /// <summary>One badge's choice: shown or not, in which corner, its colour ("#f5c518") and whether it shows its icon.</summary>
-public sealed record OverlayItemConfig(bool Enabled, OverlayPosition Position, string? AccentColor = null, bool? ShowIcon = null);
+public sealed record OverlayItemConfig(bool Enabled, OverlayPosition Position, string? AccentColor = null, bool? ShowIcon = null)
+{
+    /// <summary>
+    /// The stored place when Granary has none of that name ("left-edge"), written back until the viewer picks a corner;
+    /// <see cref="Position"/> is where Granary draws the badge meanwhile.
+    /// </summary>
+    public string? StoredPosition { get; init; }
+
+    /// <summary>What else the badge's entry holds, such as its uploaded images: a JSON object as text, written back as it came.</summary>
+    public string? Kept { get; init; }
+}
 
 /// <summary>
 /// The profile's badges, as the web stores them in <c>ui.card_overlays</c> (<c>lib/overlays/schema.ts</c>, version 2): a
 /// style, an order, and every badge's choice. Reading takes the stored object, the legacy JSON string, a version-1 flat
-/// map, or anything malformed, and always ends with every badge set; writing keeps another client's choices for ids the
-/// web passes through.
+/// map, or anything malformed, and always ends with every badge set. A version-2 document keeps what Granary does not draw
+/// (badges, places, a style and members of a newer web), since a save replaces the whole document and would take those
+/// choices away on every client (silo-server <c>docs/architecture/card-overlays.md</c>).
 /// </summary>
 public sealed record CardOverlayPrefs(OverlayPresetId Preset, IReadOnlyList<string> Order, IReadOnlyDictionary<string, OverlayItemConfig> Items)
 {
+    // The settings manifest whose schema first takes the edges, the presets plate and band, the style and uploaded images.
+    private const int StylesManifest = 25;
+
+    private static readonly IReadOnlyDictionary<string, string> NoItems = new Dictionary<string, string>();
+
+    /// <summary>
+    /// The stored preset when Granary has none of that name ("band"), written back until the viewer picks a style; the badges
+    /// are drawn as <see cref="Preset"/> meanwhile.
+    /// </summary>
+    public string? StoredPreset { get; init; }
+
+    /// <summary>The document's other members, such as its <c>style</c>: a JSON object as text, written back as it came.</summary>
+    public string? Kept { get; init; }
+
+    /// <summary>The entries of badges Granary does not know, as JSON text by id, written back as they came.</summary>
+    public IReadOnlyDictionary<string, string> KeptItems { get; init; } = NoItems;
+
     /// <summary>Every badge as it starts, in the classic style: what a profile without a choice and a server without defaults shows.</summary>
     public static CardOverlayPrefs Default { get; } = new(OverlayPresetId.Classic, [], BuildItems(null));
 
@@ -57,15 +86,28 @@ public sealed record CardOverlayPrefs(OverlayPresetId Preset, IReadOnlyList<stri
 
     /// <summary>
     /// What a server can store: it refuses the whole document over one id it does not know, so ids newer than its settings
-    /// manifest go (or, while its revision is unknown, every id it has not stored itself).
+    /// manifest go (or, while its revision is unknown, every id it has not stored itself). A server known to be older than the
+    /// edges and styles gets the document without them, as the web's <c>overlayPrefsForServer</c>.
     /// </summary>
     public CardOverlayPrefs ForServer(int? manifestRevision, IReadOnlySet<string> storedIds)
     {
         bool Supported(string id) => IsSupportedBy(id, manifestRevision, storedIds);
+        var items = Items.Where(pair => Supported(pair.Key));
+        if (manifestRevision is not < StylesManifest)
+        {
+            return this with
+            {
+                Order = [.. Order.Where(Supported)],
+                Items = items.ToDictionary(pair => pair.Key, pair => pair.Value, StringComparer.Ordinal),
+            };
+        }
         return this with
         {
-            Order = [.. Order.Where(Supported)],
-            Items = Items.Where(pair => Supported(pair.Key)).ToDictionary(pair => pair.Key, pair => pair.Value, StringComparer.Ordinal),
+            StoredPreset = null,
+            Kept = null,
+            KeptItems = NoItems,
+            Order = [.. Order.Where(id => OverlayRegistry.IsKnown(id) && Supported(id))],
+            Items = items.ToDictionary(pair => pair.Key, pair => pair.Value with { StoredPosition = null, Kept = null }, StringComparer.Ordinal),
         };
     }
 
@@ -105,14 +147,24 @@ public sealed record CardOverlayPrefs(OverlayPresetId Preset, IReadOnlyList<stri
             // Version 1: a flat map of id to { enabled, position }.
             return new(OverlayPresetId.Classic, [], BuildItems(value));
         }
-        var preset = value.TryGetProperty("preset", out var p) && p.ValueKind == JsonValueKind.String && PresetOf(p.GetString()) is { } known
-            ? known
-            : OverlayPresetId.Classic;
-        IReadOnlyList<string> order = value.TryGetProperty("order", out var o) && o.ValueKind == JsonValueKind.Array
-            ? [.. o.EnumerateArray().Where(e => e.ValueKind == JsonValueKind.String).Select(e => e.GetString()!).Where(OverlayRegistry.IsKnown)]
-            : [];
+        string? stored = value.TryGetProperty("preset", out var p) && p.ValueKind == JsonValueKind.String ? p.GetString() : null;
+        var preset = PresetOf(stored);
         var items = value.TryGetProperty("items", out var i) && i.ValueKind == JsonValueKind.Object ? i : (JsonElement?)null;
-        return new(preset, order, BuildItems(items));
+        IReadOnlyDictionary<string, string> kept = items?.EnumerateObject()
+            .Where(entry => entry.Value.ValueKind == JsonValueKind.Object && !OverlayRegistry.IsKnown(entry.Name))
+            .GroupBy(entry => entry.Name, StringComparer.Ordinal)
+            .ToDictionary(entries => entries.Key, entries => entries.Last().Value.GetRawText(), StringComparer.Ordinal) ?? NoItems;
+        // A newer web ranks its badges too; a name without an entry is no badge.
+        IReadOnlyList<string> order = value.TryGetProperty("order", out var o) && o.ValueKind == JsonValueKind.Array
+            ? [.. o.EnumerateArray().Where(e => e.ValueKind == JsonValueKind.String).Select(e => e.GetString()!)
+                .Where(id => OverlayRegistry.IsKnown(id) || kept.ContainsKey(id))]
+            : [];
+        return new(preset ?? OverlayPresetId.Classic, order, BuildItems(items))
+        {
+            StoredPreset = preset is null ? stored : null,
+            Kept = Others(value, DocumentMembers),
+            KeptItems = kept,
+        };
     }
 
     /// <summary>A document as JSON text, as the server's defaults come; <see cref="Default"/> for none or anything malformed.</summary>
@@ -156,7 +208,7 @@ public sealed record CardOverlayPrefs(OverlayPresetId Preset, IReadOnlyList<stri
         return items.ValueKind == JsonValueKind.Object ? items.EnumerateObject().Select(prop => prop.Name).ToHashSet(StringComparer.Ordinal) : new HashSet<string>();
     }
 
-    /// <summary>The document as the web writes it: <c>{ "version": 2, "preset", "order", "items" }</c>.</summary>
+    /// <summary>The document as the web writes it: <c>{ "version": 2, "preset", "order", "items" }</c>, with everything kept of the one read.</summary>
     public JsonElement ToJson()
     {
         using var stream = new MemoryStream();
@@ -164,7 +216,8 @@ public sealed record CardOverlayPrefs(OverlayPresetId Preset, IReadOnlyList<stri
         {
             writer.WriteStartObject();
             writer.WriteNumber("version", 2);
-            writer.WriteString("preset", PresetName(Preset));
+            writer.WriteString("preset", StoredPreset ?? PresetName(Preset));
+            WriteOthers(writer, Kept);
             writer.WriteStartArray("order");
             foreach (string id in Order)
             {
@@ -176,7 +229,7 @@ public sealed record CardOverlayPrefs(OverlayPresetId Preset, IReadOnlyList<stri
             {
                 writer.WriteStartObject(id);
                 writer.WriteBoolean("enabled", item.Enabled);
-                writer.WriteString("position", PositionName(item.Position));
+                writer.WriteString("position", item.StoredPosition ?? PositionName(item.Position));
                 if (item.AccentColor is { } accent)
                 {
                     writer.WriteString("accentColor", accent);
@@ -185,13 +238,57 @@ public sealed record CardOverlayPrefs(OverlayPresetId Preset, IReadOnlyList<stri
                 {
                     writer.WriteBoolean("showIcon", showIcon);
                 }
+                WriteOthers(writer, item.Kept);
                 writer.WriteEndObject();
+            }
+            foreach (var (id, entry) in KeptItems)
+            {
+                writer.WritePropertyName(id);
+                writer.WriteRawValue(entry);
             }
             writer.WriteEndObject();
             writer.WriteEndObject();
         }
         using var document = JsonDocument.Parse(stream.ToArray());
         return document.RootElement.Clone();
+    }
+
+    // The members this type reads itself.
+    private static readonly string[] DocumentMembers = ["version", "preset", "order", "items"];
+    private static readonly string[] ItemMembers = ["enabled", "position", "accentColor", "showIcon"];
+
+    // The members of an object not read here, as an object's JSON; null for none.
+    private static string? Others(JsonElement value, string[] read)
+    {
+        var others = value.EnumerateObject().Where(member => !read.Contains(member.Name)).ToList();
+        if (others.Count == 0)
+        {
+            return null;
+        }
+        using var stream = new MemoryStream();
+        using (var writer = new Utf8JsonWriter(stream))
+        {
+            writer.WriteStartObject();
+            foreach (var member in others)
+            {
+                member.WriteTo(writer);
+            }
+            writer.WriteEndObject();
+        }
+        return Encoding.UTF8.GetString(stream.ToArray());
+    }
+
+    private static void WriteOthers(Utf8JsonWriter writer, string? kept)
+    {
+        if (kept is null)
+        {
+            return;
+        }
+        using var document = JsonDocument.Parse(kept);
+        foreach (var member in document.RootElement.EnumerateObject())
+        {
+            member.WriteTo(writer);
+        }
     }
 
     public static string PresetName(OverlayPresetId preset) => preset.ToString().ToLowerInvariant();
@@ -247,13 +344,20 @@ public sealed record CardOverlayPrefs(OverlayPresetId Preset, IReadOnlyList<stri
         return items;
     }
 
-    private static OverlayItemConfig Patch(OverlayItemConfig item, JsonElement entry) => new(
-        entry.TryGetProperty("enabled", out var enabled) && enabled.ValueKind is JsonValueKind.True or JsonValueKind.False ? enabled.GetBoolean() : item.Enabled,
-        entry.TryGetProperty("position", out var position) && position.ValueKind == JsonValueKind.String && PositionOf(position.GetString()) is { } p
-            ? p
-            : item.Position,
-        entry.TryGetProperty("accentColor", out var accent) && accent.ValueKind == JsonValueKind.String && IsHex(accent.GetString()) ? accent.GetString() : null,
-        entry.TryGetProperty("showIcon", out var icon) && icon.ValueKind is JsonValueKind.True or JsonValueKind.False ? icon.GetBoolean() : null);
+    private static OverlayItemConfig Patch(OverlayItemConfig item, JsonElement entry)
+    {
+        string? stored = entry.TryGetProperty("position", out var place) && place.ValueKind == JsonValueKind.String ? place.GetString() : null;
+        var position = PositionOf(stored);
+        return new(
+            entry.TryGetProperty("enabled", out var enabled) && enabled.ValueKind is JsonValueKind.True or JsonValueKind.False ? enabled.GetBoolean() : item.Enabled,
+            position ?? item.Position,
+            entry.TryGetProperty("accentColor", out var accent) && accent.ValueKind == JsonValueKind.String && IsHex(accent.GetString()) ? accent.GetString() : null,
+            entry.TryGetProperty("showIcon", out var icon) && icon.ValueKind is JsonValueKind.True or JsonValueKind.False ? icon.GetBoolean() : null)
+        {
+            StoredPosition = position is null ? stored : null,
+            Kept = Others(entry, ItemMembers),
+        };
+    }
 
     private static bool IsHex(string? value) => value is ['#', .. var digits] && digits.Length == 6 && digits.All(char.IsAsciiHexDigit);
 }

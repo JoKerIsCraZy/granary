@@ -668,7 +668,11 @@ way, so a profile's badges look alike in both.
 - `ui.card_overlays` is the document `{ "version": 2, "preset": "classic|minimal|vibrant|pill|square", "order": [ids],
   "items": { id: { enabled, position: "top-left|top-right|bottom-left|bottom-right", accentColor?, showIcon? } } }`.
   Older values are a JSON string of it, or version 1: a flat map of id to `{ enabled, position }`. Read every form;
-  write the object. Keep ids you do not draw (`imdb_top_250`, `rt_certified_fresh`): another client chose them.
+  write the object. A save replaces the whole document, so keep everything you do not draw, on every level: another
+  client chose it. Granary writes back ids, places, a preset and members it does not know as they came
+  (`CardOverlayPrefs.Kept`, `KeptItems`, `StoredPreset`, `OverlayItemConfig.StoredPosition`), a place until the viewer
+  picks a corner and a preset until they pick a style. A server known to be below revision 25 refuses the edges, `plate`,
+  `band`, `style` and images, so it is sent none of them, as the web's `overlayPrefsForServer`.
 - Without a profile value, `GET /api/v2/settings/overlay-config` gives the server's: `{ defaults: JSON string | null,
   enabled, quick_actions_* }`. Reset deletes both keys (`DELETE /api/v2/settings/values/{key}?scope=profile`); a copy
   of the server's values would freeze the profile at them.
