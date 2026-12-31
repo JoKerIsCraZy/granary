@@ -944,7 +944,7 @@
   "settingsManifest.catalog.hide_unwatched_episode_images.description": [
     {
       "type": 0,
-      "value": "Difumina la miniatura de un episodio hasta que empieces a verlo, para que la imagen no revele la historia."
+      "value": "Difumina la miniatura de un episodio hasta que empieces a verlo."
     }
   ],
   "settingsManifest.catalog.hide_unwatched_episode_images.label": [
@@ -998,7 +998,7 @@
   "settingsManifest.playback.audio_language.unsetLabel": [
     {
       "type": 0,
-      "value": "Sin preferencia"
+      "value": "Idioma original"
     }
   ],
   "settingsManifest.playback.auto_play_next.label": [
