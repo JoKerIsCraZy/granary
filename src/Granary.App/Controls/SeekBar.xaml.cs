@@ -134,7 +134,7 @@ public sealed partial class SeekBar : UserControl
         {
             return;
         }
-        double target = Math.Clamp(seconds, 0, Duration);
+        double target = Math.Clamp(seconds, 0, LastSeconds);
         HoldTarget(target);
         SeekRequested?.Invoke(this, target);
     }
@@ -161,7 +161,7 @@ public sealed partial class SeekBar : UserControl
     /// </summary>
     internal void ShowTarget(double? seconds)
     {
-        _targetSeconds = seconds is { } target && CanSeek ? Math.Clamp(target, 0, Duration) : null;
+        _targetSeconds = seconds is { } target && CanSeek ? Math.Clamp(target, 0, LastSeconds) : null;
         if (_targetSeconds is { } shown)
         {
             ShowTip(shown, shown / Duration * Track.ActualWidth);
@@ -348,7 +348,7 @@ public sealed partial class SeekBar : UserControl
     private double SecondsAt(double x)
     {
         double width = Track.ActualWidth;
-        return width > 0 && Duration > 0 ? Math.Clamp(x / width, 0, 1) * Duration : 0;
+        return width > 0 && Duration > 0 ? Math.Min(LastSeconds, Math.Clamp(x / width, 0, 1) * Duration) : 0;
     }
 
     private void CancelDrag()
@@ -384,6 +384,8 @@ public sealed partial class SeekBar : UserControl
             HideTip();
             return;
         }
+        // Past a channel's place the pointer means that place.
+        x = Math.Min(x, At(LastSeconds, Track.ActualWidth));
         _tip = (seconds, x);
         TipEdge.Visibility = Visibility.Collapsed;
         TipText.HorizontalAlignment = HorizontalAlignment.Left;
@@ -437,5 +439,6 @@ public sealed partial class SeekBar : UserControl
         PlaceBuffered(width);
         PlaceRegions(width);
         PlaceEditRegions(width);
+        PlaceEdge(width);
     }
 }

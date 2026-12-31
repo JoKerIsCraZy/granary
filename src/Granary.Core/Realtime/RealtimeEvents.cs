@@ -1,6 +1,7 @@
 using System.ComponentModel;
 using Granary.Core.Abstractions;
 using Granary.Core.Auth;
+using Granary.Core.LiveTv;
 using Granary.Core.Playback;
 using Granary.Core.Servers;
 using Granary.Core.ViewModels;
@@ -21,7 +22,8 @@ namespace Granary.Core.Realtime;
 /// own; signed out there is none. An administrator account's connection also asks for the administrator's channels
 /// (<see cref="EventsChannels.Admin"/>), and all its frames go on to <see cref="ServerActivity"/>, which makes the
 /// activity indicator of them; not while the profile has the indicator switched off (<see cref="ActivityIndicatorSetting"/>):
-/// its connection then asks for everyone's channels, plus scans only while an admin visits Libraries.
+/// its connection then asks for everyone's channels, plus scans only while an admin visits Libraries. News of Live TV goes on to
+/// <see cref="LiveTvChanges"/> at once.
 /// </summary>
 /// <remarks>
 /// The stream does not say which device made a change, so this app's own come back too. A change of the profile's state
@@ -53,8 +55,12 @@ public sealed class RealtimeEvents : IDisposable
     private const string UserStateChanged = "user_state.changed";
     private const string NotificationCreated = "notification.created";
     private const string ProgressChange = "progress";
+    private const string TvGuideChanged = "tv.guide_changed";
+    private const string TvCollectionsChanged = "tv.collections_changed";
+    private const string TvSessionEnded = "tv.session_ended";
 
-    private static readonly string[] Channels = [EventsChannels.Catalog, EventsChannels.UserState, EventsChannels.Notifications];
+    private static readonly string[] Channels =
+        [EventsChannels.Catalog, EventsChannels.UserState, EventsChannels.Notifications, EventsChannels.Tv];
 
     // An account that is an administrator asks for these too. Whether this profile acts as one is the server's to say:
     // it turns them down otherwise and keeps the connection.
@@ -78,6 +84,7 @@ public sealed class RealtimeEvents : IDisposable
     private readonly ILogger<RealtimeEvents> _logger;
     private readonly ActivityIndicatorSetting? _indicator;
     private readonly ServerRecovery? _recovery;
+    private readonly LiveTvChanges? _tv;
     private readonly ITimer _settle;
     private readonly ITimer _progress;
     private readonly ITimer _count;
@@ -102,7 +109,7 @@ public sealed class RealtimeEvents : IDisposable
 
     public RealtimeEvents(ISessionManager session, Func<EventsLane> lanes, ViewerStateChanges changes, PlaybackStops stops, NotificationBadge badge,
         ServerActivity activity, IUiDispatcher dispatcher, TimeProvider time, ILogger<RealtimeEvents> logger, ActivityIndicatorSetting? indicator = null,
-        ServerRecovery? recovery = null)
+        ServerRecovery? recovery = null, LiveTvChanges? tv = null)
     {
         _session = session;
         _lanes = lanes;
@@ -115,6 +122,7 @@ public sealed class RealtimeEvents : IDisposable
         _logger = logger;
         _indicator = indicator;
         _recovery = recovery;
+        _tv = tv;
         _settle = time.CreateTimer(_ => OnSettled(), null, Timeout.InfiniteTimeSpan, Timeout.InfiniteTimeSpan);
         _progress = time.CreateTimer(_ => OnProgressWindowClosed(), null, Timeout.InfiniteTimeSpan, Timeout.InfiniteTimeSpan);
         _count = time.CreateTimer(_ => OnNotificationsSettled(), null, Timeout.InfiniteTimeSpan, Timeout.InfiniteTimeSpan);
@@ -213,12 +221,29 @@ public sealed class RealtimeEvents : IDisposable
             {
                 NotificationArrived?.Invoke(this, EventArgs.Empty);
             }
+            if (followed && frame.Channel == EventsChannels.Tv && TvChangeOf(frame) is { } change)
+            {
+                _tv?.Report(change);
+            }
+            if (followed && frame is { Type: EventsFrameTypes.Event, Channel: EventsChannels.Tv, Event: TvSessionEnded }
+                && frame.Text("session_id") is { Length: > 0 } session)
+            {
+                _tv?.ReportEnd(new LiveSessionEnd(session, frame.Text("reason") ?? ""));
+            }
         }
         finally
         {
             Interlocked.Increment(ref _handled);
         }
     }
+
+    // The snapshot may follow news sent while nobody listened, so it counts for the programs too.
+    private static LiveTvChange? TvChangeOf(EventsFrame frame) => (frame.Type, frame.Event) switch
+    {
+        (EventsFrameTypes.Snapshot, _) or (EventsFrameTypes.Event, TvGuideChanged) => new LiveTvChange(frame.Text("lineup_revision"), IsSchedule: true),
+        (EventsFrameTypes.Event, TvCollectionsChanged) => new LiveTvChange(frame.Text("lineup_revision"), IsSchedule: false),
+        _ => null,
+    };
 
     // How the followed lane's connection stands: one that ended without subscribing means the server could not be reached.
     private void Connection(EventsConnection connection, EventsLane from)

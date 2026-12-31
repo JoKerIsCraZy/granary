@@ -131,7 +131,7 @@ public sealed partial class AdminInsightsView
                 {
                     Content = AppText.Get("common.cancel"), Tag = id, Style = (Style)Resources["SiloSettingsGhostButtonStyle"],
                 };
-                AutomationProperties.SetName(stop, AppText.Get("granary.admin.subtitleJobs.cancel", ("title", row.Label)));
+                AutomationProperties.SetName(stop, AppText.Get("web.admin.subtitleJobs.cancel", ("title", row.Label)));
                 stop.Click += OnCancelJob;
                 Grid.SetColumn(stop, 1);
                 line.Children.Add(stop);
@@ -143,7 +143,7 @@ public sealed partial class AdminInsightsView
 
     private void JobError(string key)
     {
-        JobsError.Text = AppText.Get($"granary.admin.subtitleJobs.{key}");
+        JobsError.Text = AppText.Get($"web.admin.subtitleJobs.{key}");
         JobsError.Visibility = Visibility.Visible;
     }
 

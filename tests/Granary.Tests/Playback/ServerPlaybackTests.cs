@@ -363,6 +363,16 @@ public sealed class ServerPlaybackTests
     }
 
     [Fact]
+    public async Task AServerThatAsksToWaitBeforeTheStart_IsTakenAtItsWord()
+    {
+        _fixture.Silo.On(HttpMethod.Get, "api/v2/playback/capabilities", ScriptedSilo.Problem(429, "rate_limited", TimeSpan.FromSeconds(60)));
+
+        var playback = await _fixture.StartAsync(PlayRequest.At(MovieId, 0));
+
+        Assert.Equal((ServerPlaybackPhase.Failed, true, TimeSpan.FromSeconds(60)), (playback.Status.Phase, playback.Status.CanRetry, playback.Status.RetryAfter));
+    }
+
+    [Fact]
     public async Task TheSameRequestRetried_StartsAtThatPositionAgain()
     {
         _fixture.Silo.On(HttpMethod.Post, StartPath, Created(PlaybackPayloads.TerminalDecision), Created(PlaybackPayloads.StartOpaqueIds));

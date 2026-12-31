@@ -69,7 +69,7 @@ internal sealed partial class PlayerDockRow : Panel
         double height = Math.Max(Title.DesiredSize.Height, Rail.DesiredSize.Height);
         if (!_hud.IsTransportOverPicture)
         {
-            height = Math.Max(height, Math.Max(Transport.DesiredSize.Height, _hud.IsCompact ? CompactHeight : 0));
+            height = Math.Max(height, Math.Max(Transport.DesiredSize.Height, _hud is { IsCompact: true, IsLive: false } ? CompactHeight : 0));
         }
         return new Size(availableSize.Width, height);
     }
@@ -80,7 +80,8 @@ internal sealed partial class PlayerDockRow : Panel
         double titleWidth = TitleWidth(width);
         double transport = Transport.DesiredSize.Width;
         double rail = Rail.DesiredSize.Width;
-        double transportLeft = _hud.IsTransportOverPicture ? (width - transport) / 2
+        double transportLeft = _hud.IsLive ? 0
+            : _hud.IsTransportOverPicture ? (width - transport) / 2
             : _hud.IsCompact ? PlayerHudLayout.CompactTransportLeft(width, transport, rail, CompactGap)
             : titleWidth + FullGap;
         double transportTop = (finalSize.Height - Transport.DesiredSize.Height) / 2;
@@ -99,6 +100,11 @@ internal sealed partial class PlayerDockRow : Panel
 
     private double TitleWidth(double width)
     {
+        if (_hud.IsLive)
+        {
+            // The channel and what is on it stand above the timeline.
+            return 0;
+        }
         double transport = Transport.DesiredSize.Width;
         double rail = Rail.DesiredSize.Width;
         if (_hud.IsTransportOverPicture)

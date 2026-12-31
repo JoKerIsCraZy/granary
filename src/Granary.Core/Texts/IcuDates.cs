@@ -46,6 +46,28 @@ internal static partial class IcuDates
         }
     }
 
+    /// <summary>
+    /// What <paramref name="locale"/> calls the time zone <paramref name="zone"/> (an IANA id) at <paramref name="at"/>, by an
+    /// ICU zone pattern: <c>vvvv</c> is Intl's <c>longGeneric</c> ("Central European Time"), <c>zzzz</c> its <c>long</c>, <c>z</c>
+    /// its <c>short</c> ("CET"). Null where ICU cannot be used.
+    /// </summary>
+    public static string? ZoneName(string locale, string zone, DateTimeOffset at, string pattern)
+    {
+        if (_unavailable)
+        {
+            return null;
+        }
+        try
+        {
+            return FormatIn(locale, pattern, zone, at.ToUnixTimeMilliseconds());
+        }
+        catch (Exception ex) when (ex is DllNotFoundException or EntryPointNotFoundException or BadImageFormatException)
+        {
+            _unavailable = true;
+            return null;
+        }
+    }
+
     private static string? BestPattern(string locale, string skeleton, int options)
     {
         int status = 0;
@@ -69,17 +91,19 @@ internal static partial class IcuDates
     }
 
     // The wall clock read as UTC and written in UTC: the day and hour it shows stay as they are.
-    private static string? FormatWith(string locale, string pattern, DateTime wallClock)
+    private static string? FormatWith(string locale, string pattern, DateTime wallClock) => FormatIn(locale, pattern, Utc,
+        (DateTime.SpecifyKind(wallClock, DateTimeKind.Utc) - DateTime.UnixEpoch).TotalMilliseconds);
+
+    private static string? FormatIn(string locale, string pattern, string zone, double milliseconds)
     {
         int status = 0;
-        nint format = OpenFormat(PatternStyle, PatternStyle, locale, Utc, Utc.Length, pattern, pattern.Length, ref status);
+        nint format = OpenFormat(PatternStyle, PatternStyle, locale, zone, zone.Length, pattern, pattern.Length, ref status);
         if (format == 0 || status > 0)
         {
             return null;
         }
         try
         {
-            double milliseconds = (DateTime.SpecifyKind(wallClock, DateTimeKind.Utc) - DateTime.UnixEpoch).TotalMilliseconds;
             char[] buffer = new char[Capacity];
             int length = FormatDate(format, milliseconds, buffer, buffer.Length, 0, ref status);
             if (status == BufferOverflow)

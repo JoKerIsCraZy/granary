@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    The way back to the channel this PC watched last, above the lineup, as the web's ContinueWatching.tsx: what it shows now, over
+    that program's picture, which dissolves into the panel on the reading side and at the foot. Resume is the page's one filled
+    button.
+-->
+<UserControl
+    x:Class="Granary.App.Controls.LiveTv.ContinueChannel"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:Granary.App.Controls"
+    xmlns:tv="using:Granary.App.Controls.LiveTv"
+    xmlns:t="using:Granary.Core.Texts"
+    IsTabStop="False">
+
+    <Grid x:Name="Panel" CornerRadius="16" Background="{StaticResource SiloSurfaceRaisedBrush}" SizeChanged="OnSizeChanged"
+          AutomationProperties.Name="{x:Bind t:AppText.Get('web.tv.continue.label')}" AutomationProperties.LandmarkType="Custom"
+          AutomationProperties.LocalizedLandmarkType="{x:Bind t:AppText.Get('web.tv.continue.label')}">
+        <Grid x:Name="Picture" HorizontalAlignment="Right" VerticalAlignment="Top" IsHitTestVisible="False" Visibility="{x:Bind Continue.Card.Text.HasProgram, Mode=OneWay}">
+            <tv:TvProgramArtwork x:Name="Artwork" Artwork="{x:Bind Continue.Card.Artwork, Mode=OneWay}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+            <Border>
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                        <GradientStop Color="#FF1C1C20" Offset="0" />
+                        <GradientStop x:Name="ShadeMiddle" Color="#CC1C1C20" Offset="0.5" />
+                        <GradientStop x:Name="ShadeEnd" Color="#591C1C20" Offset="1" />
+                    </LinearGradientBrush>
+                </Border.Background>
+            </Border>
+            <Border>
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,1" EndPoint="0,0">
+                        <GradientStop Color="#D91C1C20" Offset="0" />
+                        <GradientStop Color="#001C1C20" Offset="1" />
+                    </LinearGradientBrush>
+                </Border.Background>
+            </Border>
+        </Grid>
+
+        <!-- At the top, so the picture behind it never holds the panel higher than its words. -->
+        <Grid x:Name="Body" VerticalAlignment="Top" Padding="24" ColumnSpacing="32" RowSpacing="16" SizeChanged="OnSizeChanged">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <StackPanel x:Name="Words" Spacing="8" HorizontalAlignment="Left">
+                <controls:WrapPanel HorizontalSpacing="8" VerticalSpacing="6">
+                    <Border Background="#FF232328" CornerRadius="10" Padding="10,4">
+                        <TextBlock Text="{x:Bind Upper('web.tv.continue.label')}" FontSize="11" LineHeight="12" LineStackingStrategy="BlockLineHeight" CharacterSpacing="25"
+                                   FontFamily="{StaticResource SiloFontBold}" FontWeight="Bold" Foreground="#FFD0D0D6" />
+                    </Border>
+                    <Grid ColumnSpacing="8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <tv:TvChannelBadge Size="24" Channel="{x:Bind Continue.Card.Channel, Mode=OneWay}" />
+                        <TextBlock Grid.Column="1" Text="{x:Bind Continue.Card.Channel.Label, Mode=OneWay}" MaxWidth="360" FontSize="14" LineHeight="20" VerticalAlignment="Center"
+                                   TextTrimming="CharacterEllipsis" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold"
+                                   Foreground="{StaticResource SiloForegroundBrush}" />
+                    </Grid>
+                    <TextBlock Text="{x:Bind Continue.Card.Text.TimeRange, Mode=OneWay}" Visibility="{x:Bind Continue.Card.Text.HasProgram, Mode=OneWay}" FontSize="14" LineHeight="20"
+                               Margin="0,2,0,0" Foreground="{StaticResource SiloMutedBrush}" />
+                </controls:WrapPanel>
+
+                <StackPanel Spacing="2">
+                    <RichTextBlock x:Name="Heading" IsTextSelectionEnabled="False" IsTabStop="False" TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis"
+                                   LineHeight="30" LineStackingStrategy="BlockLineHeight" CharacterSpacing="-25" FontSize="{x:Bind HeadingSize(Continue.Card.Text.IsUnlisted), Mode=OneWay}"
+                                   FontFamily="{StaticResource SiloFontExtraBold}" FontWeight="ExtraBold" AutomationProperties.HeadingLevel="Level2"
+                                   Foreground="{x:Bind HeadingBrush(Continue.Card.Text.IsUnlisted), Mode=OneWay}">
+                        <Paragraph>
+                            <Run Text="{x:Bind Continue.Card.Text.Heading, Mode=OneWay}" />
+                            <InlineUIContainer>
+                                <tv:TvProgramBadge IsOverPicture="True" Mark="{x:Bind Continue.Card.Text.Mark, Mode=OneWay}" Margin="4,0,0,0">
+                                    <tv:TvProgramBadge.RenderTransform>
+                                        <TranslateTransform Y="1" />
+                                    </tv:TvProgramBadge.RenderTransform>
+                                </tv:TvProgramBadge>
+                            </InlineUIContainer>
+                        </Paragraph>
+                    </RichTextBlock>
+                    <TextBlock Text="{x:Bind Continue.Card.Text.SecondLine, Mode=OneWay}" Visibility="{x:Bind Continue.Card.Text.HasSecondLine, Mode=OneWay}" FontSize="14" LineHeight="20"
+                               TextTrimming="CharacterEllipsis" FontFamily="{StaticResource SiloFontMedium}" FontWeight="Medium" Foreground="{StaticResource SiloMutedBrush}" />
+                </StackPanel>
+
+                <!-- Nothing the profile may play is on: what follows is still worth saying. -->
+                <Grid ColumnSpacing="6" Visibility="{x:Bind SaysNext(Continue.Card.Text), Mode=OneWay}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="{x:Bind t:AppText.Get('web.tv.onNow.upNext')}" FontSize="14" LineHeight="20" Foreground="{StaticResource SiloMutedBrush}" />
+                    <TextBlock Grid.Column="1" Text="{x:Bind Continue.Card.Text.NextTime, Mode=OneWay}" FontSize="14" LineHeight="20" Foreground="{StaticResource SiloMutedBrush}" />
+                    <TextBlock Grid.Column="2" Text="{x:Bind Continue.Card.Text.NextHeading, Mode=OneWay}" FontSize="14" LineHeight="20" TextTrimming="CharacterEllipsis"
+                               FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" Foreground="{StaticResource SiloForegroundBrush}" />
+                </Grid>
+
+                <TextBlock Text="{x:Bind Continue.Overview, Mode=OneWay}" Visibility="{x:Bind Continue.HasOverview, Mode=OneWay}" MaxWidth="576" HorizontalAlignment="Left" FontSize="14"
+                           LineHeight="23" MaxLines="2" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" Foreground="#FFD0D0D6" />
+
+                <Grid Width="384" HorizontalAlignment="Left" ColumnSpacing="12" Margin="0,4,0,0" Visibility="{x:Bind Continue.Card.Text.ShowsProgress, Mode=OneWay}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <tv:TvProgressBar IsRound="True" Background="#4DA4A4AE" VerticalAlignment="Center" Position="{x:Bind Continue.Card.Position, Mode=OneWay}"
+                                      Fill="{x:Bind Accent(Continue.Card.Channel), Mode=OneWay}" />
+                    <TextBlock Grid.Column="1" Text="{x:Bind Continue.Card.Text.TimeLeft, Mode=OneWay}" FontSize="12" LineHeight="16" FontFamily="{StaticResource SiloFontMedium}"
+                               FontWeight="Medium" Foreground="{StaticResource SiloMutedBrush}" />
+                </Grid>
+            </StackPanel>
+
+            <StackPanel x:Name="Actions" Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Bottom">
+                <Button Style="{StaticResource SiloTvButtonStyle}" FontSize="14" MinHeight="36" Padding="12,0" Background="{StaticResource SiloPrimaryBrush}"
+                        Foreground="{StaticResource SiloOnPrimaryBrush}" Command="{x:Bind Continue.Card.WatchCommand, Mode=OneWay}"
+                        AutomationProperties.Name="{x:Bind Continue.ResumeLabel, Mode=OneWay}">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <FontIcon Glyph="&#xF5B0;" FontSize="15" />
+                        <TextBlock Text="{x:Bind t:AppText.Get('web.tv.continue.resume')}" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Button>
+                <Button Style="{StaticResource SiloTvButtonStyle}" FontSize="14" MinHeight="36" Padding="16,0" Background="#FF232328"
+                        Content="{x:Bind t:AppText.Get('web.tv.onNow.details')}" Command="{x:Bind Continue.Card.ShowDetailsCommand, Mode=OneWay}"
+                        Visibility="{x:Bind Continue.Card.Text.HasProgram, Mode=OneWay}" AutomationProperties.Name="{x:Bind Continue.Card.DetailsLabel, Mode=OneWay}" />
+            </StackPanel>
+        </Grid>
+    </Grid>
+</UserControl>

@@ -42,6 +42,17 @@ release's section is what its update says it changes (docs/release.md).
   reorder or hide them, change the hero and choose how Next Up works. Export a layout or preview one before importing it.
 - **Issues** lets you follow problems you reported, reply to an administrator, mark a fix or reopen a report.
   Administrators can search the queue, reply to one reporter or everyone and resolve or dismiss an issue.
+- **Live** in the sidebar shows what the channels of your Silo server's Live TV have on now, as cards, as shelves by collection
+  or as a list. Search by channel or program, filter by program type, collection or group, mark favorites and hide
+  collections you don't need. Details tells you about the program and what comes next. Times can follow your PC or a
+  time zone you pick. The full guide follows later.
+- **Watch a channel** by clicking it, whether it is a live stream or made of your library's titles. Pause live TV or go back
+  in it as far as your server keeps it, and return with **LIVE**. Page Up and Page Down, or your remote's channel keys, change
+  the channel. The Live page offers the channel you watched last. Channels leave your history and Continue Watching alone.
+- **Channels** in the player lists what every channel has on now while yours plays on beside it. Browse by favorites,
+  collection or group, search by channel or program, or type a channel's number.
+- Channels made of your library's titles show their **logo over the picture** when your Silo server has one set up for them, in the
+  corner and at the times chosen there.
 - **Show Next Up** in Settings → Playback can be turned off. An episode then plays to its end, and the player closes
   unless a shuffle goes on.
 - **Episode counts on unstarted shows:** a new switch under Settings → Navigation & Cards → Badges shows how many episodes
@@ -87,6 +98,15 @@ release's section is what its update says it changes (docs/release.md).
 - **Playing Next** looks like Silo's new screen. In a wide window the episode that ends keeps playing large on the left, and
   the next one stands beside it with its still, its description and an Auto-play switch. It says whether the next episode
   starts on its own, and On Deck shows each title's episode and the time left.
+- **Series pages** follow Silo's web: pick a season from the pills under the series and go through its episodes in one row,
+  with the episode to play next marked. Picking an episode shows it at the top of the same page, with "← Back to" the
+  series. A season of more than 50 episodes comes in ranges, with a search by number, title or date ("/"). "…" opens the
+  season's own details, with Mark Season Watched, Download season, its cast and its crew. Season cards, season pages and
+  More Episodes are gone.
+- **Missing and upcoming episodes** look as in Silo's web: with a picture, an amber frame and the date for a missing one, and
+  "Airs – …" with the days left for one still to air, specials included. More than three missing in a row are one card that
+  opens in place. Where your server allows it, a missing episode has Request for its season, or Notify me when someone else
+  already asked. An older server shows the cards without Request, by its calendar.
 - **Card badges:** the top right corner of a poster belongs to the watched check. A badge you had there is now on the right
   side. Long badges beside the check stay readable instead of ending in "…".
 - **Profile pictures:** the profile editor offers every picture your Silo server has, 72 today instead of 40, and pictures
@@ -101,6 +121,7 @@ release's section is what its update says it changes (docs/release.md).
 
 ### Fixed
 
+- **A title's buttons** go on a second line in a narrow window. The stars and "…" were cut off at its edge.
 - **Star ratings** are right again on a Silo server since mid-November 2026, whose ratings go from 1 to 10. Five stars
   were saved as two and a half, and a rating of three stars or more showed as none. If you rated titles in Granary
   since your server's update, check them: they were saved at half their stars.

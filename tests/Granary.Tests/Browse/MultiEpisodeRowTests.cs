@@ -75,10 +75,8 @@ public sealed class MultiEpisodeRowTests
         Assert.Equal((5, 6), (gap.First, gap.Last));
 
         // A place the calendar named for episode 3 stays out: the second row plays it.
-        IReadOnlyList<DetailEpisodePlaceholder> places =
-            [new(3, IsMissing: true, "E3", null, "three"), new(5, IsMissing: true, "E5", null, "five")];
-        var entries = SeasonGaps.Among<object>(listed, [.. listed], places, place => place);
-        Assert.Equal(["e1", "e2", "e4", "five", "e7"], entries.Select(e => e is Episode row ? row.ContentId : ((DetailEpisodePlaceholder)e).AccessibleName));
+        var places = SeasonGaps.Unlisted(listed, [new(3, IsMissing: true, "three"), new(5, IsMissing: true, "five")]);
+        Assert.Equal("five", Assert.Single(places).Title);
     }
 
     [Fact]
@@ -96,16 +94,15 @@ public sealed class MultiEpisodeRowTests
     [Fact]
     public async Task TheFirstEpisodesPage_NamesTheWholeRange_AndHasATabForEachDescription()
     {
-        _fixture.Episode().Get(SeriesEpisodesPath(SeriesId, 3), Ok(RangeRows));
+        var page = await PageAsync(EpisodeId, RangeRows);
 
-        var detail = await _fixture.LoadAsync(EpisodeId);
-
-        Assert.Equal("Episodes 1–2", detail.Breadcrumbs[^1].Label);
+        var detail = page.Hero;
+        Assert.Equal("S03E01–E02 · Chapter 1", detail.DisplayTitle);
         Assert.Equal("S3 E1–E2 · 2 episodes · 52m · Oct 23, 2026", detail.MetaLine);
         Assert.Null(detail.PartOf);
-        Assert.Equal(["S03E01–E02 · Chapter 1", "S03E03 · Chapter 3"], detail.MoreEpisodes.Select(c => c.Title));
-        Assert.Equal("2 episodes", detail.MoreEpisodes[0].Subtitle);
-        Assert.Equal(2, detail.MoreEpisodesRow.Count);
+        var cards = page.Slides.Cast<DetailEpisode>().Select(e => e.Card).ToList();
+        Assert.Equal(["S03E01–E02 · Chapter 1", "S03E03 · Chapter 3"], cards.Select(c => c.Title));
+        Assert.Equal("2 episodes", cards[0].Subtitle);
 
         Assert.True(detail.HasOverviewParts);
         Assert.Equal(["E01 · Chapter 1", "E02 · Chapter 2"], detail.OverviewParts.Select(p => p.Label));
@@ -122,11 +119,10 @@ public sealed class MultiEpisodeRowTests
     [Fact]
     public async Task EpisodesDescribedAlike_ShareOneDescription()
     {
-        _fixture.Episode().Get(SeriesEpisodesPath(SeriesId, 3), Ok(RangeRows.Replace("He meets Claire.", " Assane returns to Paris. ", StringComparison.Ordinal)));
+        var page = await PageAsync(EpisodeId, RangeRows.Replace("He meets Claire.", " Assane returns to Paris. ", StringComparison.Ordinal));
 
-        var detail = await _fixture.LoadAsync(EpisodeId);
-
-        Assert.Equal("Episodes 1–2", detail.Breadcrumbs[^1].Label);
+        var detail = page.Hero;
+        Assert.Equal("S03E01–E02 · Chapter 1", detail.DisplayTitle);
         Assert.False(detail.HasOverviewParts);
         Assert.Empty(detail.OverviewParts);
         Assert.Equal("Assane returns to Paris.", detail.Overview);
@@ -138,30 +134,41 @@ public sealed class MultiEpisodeRowTests
         string second = ItemDetailPayloads.Episode.Replace(EpisodeId, Episode2Id, StringComparison.Ordinal)
             .Replace("\"episode_number\": 1", "\"episode_number\": 2", StringComparison.Ordinal)
             .Replace("\"title\": \"Chapter 1\"", "\"title\": \"Chapter 2\"", StringComparison.Ordinal);
-        _fixture.Episode().Get(ItemPath(Episode2Id), Ok(second)).Get(SeriesEpisodesPath(SeriesId, 3), Ok(RangeRows));
+        _fixture.Get(ItemPath(Episode2Id), Ok(second));
 
-        var detail = await _fixture.LoadAsync(Episode2Id);
+        var page = await PageAsync(Episode2Id, RangeRows);
 
-        Assert.Equal(new DetailCrumb("Part of S03E01–E02 · Chapter 1", EpisodeId, IsFirst: true), detail.PartOf);
+        var detail = page.Hero;
+        Assert.Equal(new DetailLink("Part of S03E01–E02 · Chapter 1", EpisodeId), detail.PartOf);
         Assert.True(detail.HasPartOf);
-        Assert.Equal("Episode 2", detail.Breadcrumbs[^1].Label);
+        Assert.Equal("S03E02 · Chapter 2", detail.DisplayTitle);
         Assert.Equal("S3 E2 · 52m · Oct 23, 2026", detail.MetaLine);
         Assert.False(detail.HasOverviewParts);
-        // The row whose video plays this episode is the one marked in More Episodes, and no other.
-        Assert.Equal(EpisodeId, Assert.Single(detail.MoreEpisodes, c => c.IsCurrent).Id);
+        // The row whose video plays this episode is the one marked.
+        Assert.Equal(EpisodeId, page.CurrentSlideId);
 
-        detail.OpenCrumbCommand.Execute(detail.PartOf);
-        Assert.Equal(EpisodeId, _fixture.Navigation.Navigations[^1].Parameter as string);
+        detail.OpenPartOfCommand.Execute(null);
+        await page.Choosing;
+
+        Assert.Equal("S03E01–E02 · Chapter 1", page.Hero.DisplayTitle);
+        Assert.Empty(_fixture.Navigation.Navigations);
+        Assert.Equal(EpisodeId, _fixture.Navigation.Replacements[^1]);
+    }
+
+    // The series' page on one of its episodes, season 3 listed as these rows.
+    private Task<ItemPageViewModel> PageAsync(string id, string rows)
+    {
+        _fixture.Series().Episode().Get(SeasonItemEpisodesPath(Season3Id), Ok(rows));
+        return _fixture.LoadPageAsync(id);
     }
 
     // The page of the row's first episode, not watched, for a profile that hides unwatched episodes' descriptions.
     private async Task<ItemDetailViewModel> UnwatchedRowPageAsync(string rows)
     {
         _fixture.Spoilers = await SpoilerSwitches.StartedAsync(images: true, overviews: true);
-        _fixture.Get(ItemPath(EpisodeId), Ok(ItemDetailPayloads.Episode.Replace("\"played\": true", "\"played\": false", StringComparison.Ordinal)))
-            .Get(SeasonsPath(SeriesId), Ok(SeriesSeasons))
-            .Get(SeriesEpisodesPath(SeriesId, 3), Ok(rows));
-        return await _fixture.LoadAsync(EpisodeId);
+        _fixture.Series().Get(ItemPath(EpisodeId), Ok(ItemDetailPayloads.Episode.Replace("\"played\": true", "\"played\": false", StringComparison.Ordinal)))
+            .Get(SeasonItemEpisodesPath(Season3Id), Ok(rows));
+        return (await _fixture.LoadPageAsync(EpisodeId)).Hero;
     }
 
     private static bool InfoHasOverview(ItemDetailViewModel detail) =>
@@ -215,9 +222,9 @@ public sealed class MultiEpisodeRowTests
     [Fact]
     public async Task ASeasonListedWithoutRanges_ShowsItsEpisodePageAsBefore()
     {
-        var detail = await _fixture.Episode().LoadAsync(EpisodeId);
+        var detail = (await PageAsync(EpisodeId, SeasonEpisodes)).Hero;
 
-        Assert.Equal("Episode 1", detail.Breadcrumbs[^1].Label);
+        Assert.Equal("S03E01 · Chapter 1", detail.DisplayTitle);
         Assert.Equal("S3 E1 · 52m · Oct 23, 2026", detail.MetaLine);
         Assert.Null(detail.PartOf);
         Assert.False(detail.HasPartOf);

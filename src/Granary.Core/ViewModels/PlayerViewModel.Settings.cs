@@ -60,11 +60,16 @@ public sealed partial class PlayerViewModel
         _playback?.SelectVersion(fileId);
     }
 
+    /// <summary>
+    /// The viewer has a speed to choose. A Watch Party plays at the room's, with the room's corrections, and a TV channel at
+    /// its own.
+    /// </summary>
+    public bool CanSetSpeed => !IsWatchParty && !IsChannel;
+
     /// <summary>The viewer's speed: at once, and kept for this device.</summary>
     public void SetSpeed(double speed)
     {
-        // A Watch Party plays at the room's speed, with the room's corrections.
-        if (IsWatchParty)
+        if (!CanSetSpeed)
         {
             return;
         }
@@ -85,8 +90,8 @@ public sealed partial class PlayerViewModel
         if (_playback is { } playback)
         {
             QualityOptions = QualityOption.For(playback.Qualities, playback.QualityPreference, playback.ActiveQuality, playback.IsBandwidthLimited);
-            // A Watch Party plays one file for everyone, as the web player keeps it.
-            VersionOptions = IsWatchParty ? [] : VersionOption.For(playback.Versions, playback.PlayingFileId, playback.RequestedFileId);
+            // A Watch Party plays one file for everyone, as the web player keeps it, and a channel plays its own.
+            VersionOptions = IsWatchParty || IsChannel ? [] : VersionOption.For(playback.Versions, playback.PlayingFileId, playback.RequestedFileId);
             Speed = playback.Speed;
             // The server's answer to the setting is in once the title is prepared. Without the setting, the title has no
             // delay, not even another server's in the hidden row.
@@ -112,5 +117,6 @@ public sealed partial class PlayerViewModel
         SettingsLabel = !HasQualityOptions ? ""
             : IsChangingPlan ? "…"
             : QualityOptions.FirstOrDefault(o => o.IsSelected)?.Label ?? AppText.Get("web.player.quality.title");
+        ShowButtons();
     }
 }

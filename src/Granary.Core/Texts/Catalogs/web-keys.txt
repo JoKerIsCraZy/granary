@@ -68,6 +68,17 @@ common.save
 common.signOut
 common.tryAgain
 
+# The series page's seasons and episodes, in the words of the web's EpisodeCarousel.tsx, SeasonPicker.tsx, EpisodePicker.tsx,
+# SeasonDetails.tsx and EpisodeContent.tsx (pages/ItemDetail): src/Granary.App/Controls/EpisodesSection.xaml(.cs),
+# EpisodePickerPanel.xaml(.cs) and SeasonDetailsPanel.xaml, src/Granary.Core/ViewModels/ItemPageViewModel*.cs and
+# src/Granary.Core/ViewModels/Detail/SeriesNavigation.cs.
+detail.error.loadEpisodes
+
+# Two refusals a live channel's start can meet, in the web's general error words (components/tv/liveRefusalText.ts):
+# src/Granary.Core/LiveTv/Watch/LiveText.cs.
+error.permission_denied
+error.tv_source_refused
+
 # The titles Silo writes for Home and library rows, sent as title_key with title_args (library, title, genre, genres):
 # Section.TitleKey and Section.TitleArgs in src/Granary.Core/Api/Catalog/HomeModels.cs. For You's rows and Requests'
 # Discover rows (discover…) carry them too: RecommendationRow in RecommendationModels.cs and DiscoverSection in
@@ -391,6 +402,12 @@ signIn.withProvider
 
 # More of the player's words, as above under bufferingQuality.autoLimited.
 subtitleSearch.hearingImpaired
+# Live TV's words that every Silo client shares: src/Granary.Core/ViewModels/LiveTv.
+tv.guide.noListings
+tv.live.refused.limit.conversion_limit
+tv.live.refused.limit.conversion_off
+tv.live.switchFailed
+tv.search.upcoming
 upNext.endOfPlayback
 upNext.headingFinished
 upNext.onDeck
@@ -412,6 +429,7 @@ watchParty.end.confirm
 watchParty.options.everyoneVotes
 watchParty.page.start
 watchParty.seat.host
+watchParty.soloGuard.confirm
 watchParty.strip.guest
 watchParty.strip.manager
 watchParty.theHost
@@ -2878,6 +2896,31 @@ web.admin.shell.sidebar.build.loading
 web.admin.shell.sidebar.liveSessions
 web.admin.shell.sidebar.navigation
 
+# The AI subtitle jobs of Admin → Insights → Activity: src/Granary.App/Views/Admin/AdminInsightsView.xaml(.cs) and
+# src/Granary.Core/ViewModels/Admin/InsightPresentation.Live.cs.
+web.admin.subtitleJobs.auto
+web.admin.subtitleJobs.both
+web.admin.subtitleJobs.cancel
+web.admin.subtitleJobs.cancelError
+web.admin.subtitleJobs.completed
+web.admin.subtitleJobs.day
+web.admin.subtitleJobs.empty
+web.admin.subtitleJobs.failed
+web.admin.subtitleJobs.file
+web.admin.subtitleJobs.historyError
+web.admin.subtitleJobs.languages
+web.admin.subtitleJobs.loadError
+web.admin.subtitleJobs.month
+web.admin.subtitleJobs.more
+web.admin.subtitleJobs.period
+web.admin.subtitleJobs.recent
+web.admin.subtitleJobs.requester
+web.admin.subtitleJobs.title
+web.admin.subtitleJobs.transcribe
+web.admin.subtitleJobs.translate
+web.admin.subtitleJobs.unknownRequester
+web.admin.subtitleJobs.week
+
 web.admin.tasks.actions.runNow
 web.admin.tasks.category.library
 web.admin.tasks.category.metadata
@@ -4117,6 +4160,9 @@ web.detail.actions.markSeriesWatched
 web.detail.actions.markUnwatched
 web.detail.actions.markWatched
 
+# More of the series page's words, as above under detail.error.loadEpisodes.
+web.detail.actions.more
+
 # More of a title's page's words, as above under web.common.toast.subtitles.resetPreferenceFailed.
 web.detail.actions.moreActions
 web.detail.actions.play
@@ -4161,13 +4207,18 @@ web.detail.boxSet.watchedFraction
 web.detail.boxSet.watchedOf
 
 # More of a title's page's words, as above under web.common.toast.subtitles.resetPreferenceFailed.
-web.detail.breadcrumb.label
 web.detail.carousel.scrollLeft
 web.detail.carousel.scrollRight
 web.detail.castCrew.cast
 web.detail.castCrew.creator
 web.detail.castCrew.crew
 web.detail.castCrew.director
+
+# More of the series page's words, as above under detail.error.loadEpisodes.
+web.detail.castCrew.directors
+web.detail.castCrew.producers
+
+# More of a title's page's words, as above under web.common.toast.subtitles.resetPreferenceFailed.
 web.detail.castCrew.writer
 web.detail.castCrew.writers
 
@@ -4181,16 +4232,14 @@ web.detail.episodeRangeCode
 
 # More of a title's page's words, as above under web.common.toast.subtitles.resetPreferenceFailed.
 web.detail.episodes.heading
-web.detail.episodes.moreEpisodes
 
-# More of the box set's and person's pages' words, as above under web.detail.boxSet.loadFailedBody.
-web.detail.episodes.nowViewing
+# More of the series page's words, as above under detail.error.loadEpisodes.
+web.detail.episodes.numberRange
 
 # More of a title's page's words, as above under web.common.toast.subtitles.resetPreferenceFailed.
 web.detail.episodes.numbered
 
 # More of a row of several episodes' words, as above under web.detail.episodeRangeCode.
-web.detail.episodes.numberedRange
 web.detail.episodes.partCode
 web.detail.episodes.partOf
 web.detail.episodes.partsHeading
@@ -4240,6 +4289,26 @@ web.detail.mediaInfo.row.hearingImpaired
 web.detail.mediaInfo.row.resolution
 web.detail.mediaInfo.video
 
+# The cards of a season's missing and upcoming episodes, in the words of the web's
+# pages/ItemDetail/components/UnavailableEpisodeCards.tsx: src/Granary.Core/ViewModels/Detail/UnavailableEpisodes.cs,
+# SeasonRequests.cs and DetailModels.cs, and src/Granary.App/Controls/MissingStackCard.xaml.
+web.detail.missing.aired
+web.detail.missing.cardLabel
+web.detail.missing.fold
+web.detail.missing.notifyHint
+web.detail.missing.notifyMe
+web.detail.missing.notifying
+web.detail.missing.request
+web.detail.missing.requestHint
+web.detail.missing.requested
+web.detail.missing.requesting
+web.detail.missing.showAll
+web.detail.missing.stackAired
+web.detail.missing.stackCount
+web.detail.missing.stackLabel
+web.detail.missing.stopNotifyHint
+web.detail.missing.tag
+
 # More of a TMDB title's page's words, as above under requests.error.create.
 web.detail.overview.createdBy
 web.detail.overview.directedBy
@@ -4279,12 +4348,20 @@ web.detail.request.requestSeries
 web.detail.request.requested
 web.detail.request.stopNotifying
 
-# More of the box set's and person's pages' words, as above under web.detail.boxSet.loadFailedBody.
-web.detail.seasons.episodeCount
+# More of the series page's words, as above under detail.error.loadEpisodes.
+web.detail.seasons.backToSeries
 
 # More of a title's page's words, as above under web.common.toast.subtitles.resetPreferenceFailed.
 web.detail.seasons.heading
+
+# More of the series page's words, as above under detail.error.loadEpisodes.
+web.detail.seasons.navigationRegion
+
+# More of a title's page's words, as above under web.common.toast.subtitles.resetPreferenceFailed.
 web.detail.seasons.noEpisodes
+
+# More of the series page's words, as above under detail.error.loadEpisodes.
+web.detail.seasons.notFound
 
 # More of the box set's and person's pages' words, as above under web.detail.boxSet.loadFailedBody.
 web.detail.seasons.numbered
@@ -4292,7 +4369,6 @@ web.detail.seasons.seasonFallback
 
 # More of a title's page's words, as above under web.common.toast.subtitles.resetPreferenceFailed.
 web.detail.seasons.specials
-web.detail.seasons.totalCount
 
 # More of the box set's and person's pages' words, as above under web.detail.boxSet.loadFailedBody.
 web.detail.seasons.watchedProgress
@@ -4303,6 +4379,12 @@ web.detail.sections.alsoIn
 # More of a title's page's words, as above under web.common.toast.subtitles.resetPreferenceFailed.
 web.detail.sections.cast
 web.detail.sections.castAndCrew
+
+# More of the series page's words, as above under detail.error.loadEpisodes.
+web.detail.separator.dot
+web.detail.separator.list
+
+# More of a title's page's words, as above under web.common.toast.subtitles.resetPreferenceFailed.
 web.detail.subtitles.button
 web.detail.subtitles.forcedMarker
 web.detail.subtitles.off
@@ -4314,6 +4396,16 @@ web.detail.tracks.autoSummary
 web.detail.trailers.heading
 web.detail.trailers.official
 web.detail.trailers.playerDescription
+
+# More of the missing and upcoming episodes' words, as above under web.detail.missing.aired.
+web.detail.upcoming.airs
+web.detail.upcoming.airsToday
+web.detail.upcoming.cardLabel
+web.detail.upcoming.inDays
+web.detail.upcoming.tag
+web.detail.upcoming.tomorrow
+
+# More of a title's page's words, as above under web.common.toast.subtitles.resetPreferenceFailed.
 web.detail.versions.fileIdFallback
 web.detail.versions.numbered
 web.detail.versions.versionButton
@@ -5285,6 +5377,7 @@ web.player.quality.versionRequested
 
 # More of Watch Together's words, as above under watchParty.button.imReady.
 web.player.room.inviteNotReady
+web.player.room.leave
 web.player.room.noticeTitle
 web.player.room.onlyHostCanControl
 web.player.room.onlyHostCanSeek
@@ -5808,6 +5901,11 @@ web.search.clear
 # src/Granary.App/Views/SearchPage.xaml.
 web.search.label
 web.search.noMatches
+
+# More of the series page's words, as above under detail.error.loadEpisodes.
+web.search.placeholder
+
+# More of the search box's words, as above under web.search.label.
 web.search.placeholderProminent
 
 # Search's overview and views, as the web's pages/SearchResults.tsx: src/Granary.App/Views/SearchPage.xaml.
@@ -6453,6 +6551,7 @@ web.subtitles.menu.syncedResult
 web.subtitles.menu.syncing
 web.subtitles.menu.timing
 web.subtitles.menu.timingForbidden
+web.subtitles.menu.tracksLabel
 web.subtitles.menu.translateWithAi
 web.subtitles.menu.triggerWithValue
 web.subtitles.quotaWindow.day
@@ -6550,8 +6649,200 @@ web.subtitles.upload.upload
 web.subtitles.upload.uploadFailed
 web.subtitles.upload.uploading
 
+# Live TV, in the words of the web's pages/tv and components/tv: src/Granary.Core/LiveTv and ViewModels/LiveTv, LiveTvPage.
+web.tv.block.seconds
+web.tv.cell.timeRange
+web.tv.cell.unavailable
+web.tv.channel.addFavorite
+web.tv.channel.removeFavorite
+web.tv.channel.watch
+web.tv.collections.description
+web.tv.collections.empty
+web.tv.collections.hidden
+web.tv.collections.hiddenToast
+web.tv.collections.hiddenToastHint
+web.tv.collections.loadFailed
+web.tv.collections.manage
+web.tv.collections.saveFailed
+web.tv.collections.title
+web.tv.collections.undo
+web.tv.collections.undoFailed
+web.tv.continue.label
+web.tv.continue.resume
+web.tv.credit.actor
+web.tv.credit.adapter
+web.tv.credit.commentator
+web.tv.credit.composer
+web.tv.credit.director
+web.tv.credit.editor
+web.tv.credit.guest
+web.tv.credit.presenter
+web.tv.credit.producer
+web.tv.credit.writer
+web.tv.detail.afterThis
+web.tv.detail.credits
+web.tv.detail.less
+web.tv.detail.live
+web.tv.detail.more
+web.tv.detail.onNow
+web.tv.detail.openInLibrary
+web.tv.detail.premiere
+web.tv.detail.starRating
+web.tv.detail.title
+web.tv.detail.upNext
+web.tv.detail.watch
+web.tv.detail.watchNow
+web.tv.favorite.saveFailed
+web.tv.groups.all
+web.tv.groups.browse
+web.tv.groups.empty.body
+web.tv.groups.empty.title
+web.tv.groups.emptyWith.body
+web.tv.groups.emptyWith.title
+web.tv.groups.find
+web.tv.groups.none
+web.tv.groups.remove
+web.tv.groups.title
+web.tv.guide.all
+web.tv.guide.channelCount
+web.tv.guide.empty.body
+web.tv.guide.empty.title
+web.tv.guide.emptyCollection.body
+web.tv.guide.emptyCollection.title
+web.tv.guide.emptyFavorites.body
+web.tv.guide.emptyFavorites.title
+web.tv.guide.favorites
+web.tv.guide.filterLabel
+web.tv.guide.hideCollection
+web.tv.guide.tomorrow
+web.tv.kind.documentary
+web.tv.kind.kids
+web.tv.kind.movie
+web.tv.kind.music
+web.tv.kind.news
+web.tv.kind.series
+web.tv.kind.shopping
+web.tv.kind.sports
+web.tv.lastTuned.resume
+web.tv.live.atLive
+web.tv.live.behind
+web.tv.live.behindMinutes
+web.tv.live.captions.off
+web.tv.live.captions.on
+web.tv.live.cover.connecting
+web.tv.live.cover.loading
+web.tv.live.ended.access
+web.tv.live.ended.expired
+web.tv.live.ended.interrupted
+web.tv.live.ended.outranked
+web.tv.live.ended.repeatingClip
+web.tv.live.ended.replaced
+web.tv.live.ended.signedOut
+web.tv.live.ended.sourceChanged
+web.tv.live.ended.stopped
+web.tv.live.ended.stoppedByAdmin
+web.tv.live.ended.title
+web.tv.live.leftWindow
+web.tv.live.pausedNoWindow
+web.tv.live.pausedPastWindow
+web.tv.live.reconnecting
+web.tv.live.refused.disabled.body
+web.tv.live.refused.disabled.title
+web.tv.live.refused.error.body
+web.tv.live.refused.error.title
+web.tv.live.refused.limit.account
+web.tv.live.refused.limit.server
+web.tv.live.refused.limit.source
+web.tv.live.refused.limit.title
+web.tv.live.refused.limit.unknown
+web.tv.live.refused.repeatingClip.title
+web.tv.live.refused.unavailable.body
+web.tv.live.refused.unavailable.gaveUp
+web.tv.live.refused.unavailable.title
+web.tv.live.refused.unavailable.wait
+web.tv.live.refused.unreachable.body
+web.tv.live.refused.unreachable.title
+web.tv.live.refused.unsupported.body
+web.tv.live.refused.unsupported.title
+web.tv.live.restarted
+web.tv.live.retry
+web.tv.live.rewind
+web.tv.live.starting.long
+web.tv.live.unplayable
+web.tv.onNow.details
+web.tv.onNow.detailsOf
+web.tv.onNow.layout.cards
+web.tv.onNow.layout.label
+web.tv.onNow.layout.list
+web.tv.onNow.layout.shelves
+web.tv.onNow.loadFailed
+web.tv.onNow.loading
+web.tv.onNow.new
+web.tv.onNow.nothingNext
+web.tv.onNow.offAir
+web.tv.onNow.otherChannels
+web.tv.onNow.reason.noProgram
+web.tv.onNow.seeAll
+web.tv.onNow.seeAllIn
+web.tv.onNow.upNext
+web.tv.picker.all
+web.tv.picker.collections
+web.tv.picker.find
+web.tv.picker.findCollection
+web.tv.picker.noCollection
+web.tv.picker.none
+web.tv.picker.title
+web.tv.player.channelDown
+web.tv.player.channelGone.body
+web.tv.player.channelGone.title
+web.tv.player.channelUp
+web.tv.player.channels
+web.tv.player.find.label
+web.tv.player.find.placeholder
+web.tv.player.goLive
+web.tv.player.live
+web.tv.player.nextChannelsFailed
+web.tv.player.nothingPlaying.between
+web.tv.player.nothingPlaying.body
+web.tv.player.nothingPlaying.title
+web.tv.player.nowPlaying
+web.tv.player.previousChannelsFailed
+web.tv.player.startFailed.nextProgram
+web.tv.player.startFailed.only4K
+web.tv.player.startFailed.retrying
+web.tv.player.startFailed.title
+web.tv.player.title
+web.tv.player.tuning
+web.tv.player.unreachable.body
+web.tv.player.unreachable.title
+web.tv.program.titleYear
+web.tv.progress.timeLeft
+web.tv.search.checkingPrograms
+web.tv.search.clear
+web.tv.search.empty.body
+web.tv.search.empty.title
+web.tv.search.label
+web.tv.search.placeholder
+web.tv.search.refused.body
+web.tv.search.refused.title
+web.tv.timeZone.button
+web.tv.timeZone.description
+web.tv.timeZone.device
+web.tv.timeZone.refused
+web.tv.timeZone.saveFailed
+web.tv.timeZone.specific
+web.tv.timeZone.title
+web.tv.title
+web.tv.typeFilter.all
+web.tv.typeFilter.empty.body
+web.tv.typeFilter.empty.title
+web.tv.typeFilter.label
+web.tv.typeFilter.named
+web.tv.unavailable.body
+web.tv.unavailable.title
 # More of a title's page's words, as above under web.common.toast.subtitles.resetPreferenceFailed.
 web.ui.close
+web.ui.loading
 
 web.ui.pagination.compact
 web.ui.pagination.first

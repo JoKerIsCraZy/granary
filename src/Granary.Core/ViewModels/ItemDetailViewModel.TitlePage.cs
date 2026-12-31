@@ -66,17 +66,36 @@ public sealed partial class ItemDetailViewModel
         StopTitleHold();
     }
 
-    // As the web's useThemeMusic: no themes while the page loads, which pauses the one playing; the item's once it is in, the
-    // set its season or series resolved to for a season or episode; none for a title that failed.
+    /// <summary>
+    /// The page plays this item's themes: a movie's or a series'. A season or an episode shown with its series leaves them to
+    /// it, so a theme goes on while the viewer goes from one episode to the next.
+    /// </summary>
+    internal bool PlaysThemes
+    {
+        get;
+        set
+        {
+            field = value;
+            if (!value)
+            {
+                _themeMusic?.Hide(_themePage);
+            }
+            ShowThemes();
+        }
+    } = true;
+
+    // As the web's useThemeMusic: no themes while the page loads, which pauses the one playing, the series of a season or an
+    // episode included; the item's once it is in; none for a title that failed.
     private void ShowThemes()
     {
-        if (!_isActive || _themeMusic is null)
+        if (!_isActive || !PlaysThemes || _themeMusic is null)
         {
             return;
         }
         _themeMusic.Show(_themePage, State switch
         {
             ItemDetailState.Loading => null,
+            ItemDetailState.Ready when _item is { Type: CatalogItemTypes.Season or CatalogItemTypes.Episode, SeriesId.Length: > 0 } => null,
             ItemDetailState.Ready => _item?.Themes ?? NoThemes,
             _ => NoThemes,
         });

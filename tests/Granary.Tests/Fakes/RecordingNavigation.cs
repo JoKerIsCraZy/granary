@@ -58,6 +58,11 @@ internal sealed class RecordingNavigation : INavigationService
         Current = route;
     }
 
+    /// <summary>What the page shown was changed to in place, in order.</summary>
+    public List<object?> Replacements { get; } = [];
+
+    public void ReplaceParameter(object? parameter) => Replacements.Add(parameter);
+
     public void GoBack()
     {
         BackCount++;

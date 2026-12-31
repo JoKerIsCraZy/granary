@@ -11,6 +11,7 @@ using Granary.Core.Api.Ebooks;
 using Granary.Core.Api.Events;
 using Granary.Core.Api.Home;
 using Granary.Core.Api.Images;
+using Granary.Core.Api.LiveTv;
 using Granary.Core.Api.Notifications;
 using Granary.Core.Api.Playback;
 using Granary.Core.Settings;
@@ -27,6 +28,8 @@ using Granary.Core.Auth.External;
 using Granary.Core.Controller;
 using Granary.Core.Downloads;
 using Granary.Core.Http;
+using Granary.Core.LiveTv;
+using Granary.Core.LiveTv.Watch;
 using Granary.Core.Overlays;
 using Granary.Core.Playback;
 using Granary.Core.Playback.Themes;
@@ -255,6 +258,7 @@ public static class CoreServiceCollectionExtensions
         services.AddSingleton<NotificationBadge>();
         services.AddTransient<NotificationsViewModel>();
         services.AddSingleton<RequestsFeature>();
+        AddLiveTv(services);
         services.AddSingleton<WatchPartyFeature>();
         services.AddTransient<Granary.Core.ViewModels.WatchParty.WatchPartyHubViewModel>();
         services.AddTransient<Granary.Core.ViewModels.WatchParty.WatchPartyRoomViewModel>();
@@ -271,13 +275,19 @@ public static class CoreServiceCollectionExtensions
         services.AddTransient<PlayerViewModel>();
         services.AddTransient<Granary.Core.ViewModels.Player.AddSubtitlesViewModel>();
         services.AddTransient<Granary.Core.ViewModels.Player.SubtitleAiViewModel>();
+        // A title's page, and the items it shows: a series, its seasons and the chosen episode are each read by one.
         services.AddTransient<ItemDetailViewModel>();
+        services.AddSingleton<Func<ItemDetailViewModel>>(sp => () => sp.GetRequiredService<ItemDetailViewModel>());
+        services.AddTransient<ItemPageViewModel>();
         services.AddTransient<ReaderViewModel>();
         services.AddTransient<BoxSetViewModel>();
         // One writer per title's stars for the whole app, so a title's page opened again joins the writes still on their way.
         services.AddSingleton<ViewModels.Detail.RatingWrites>();
-        // The calendar's airings a season's grid places missing and upcoming episodes by, and the double episodes' files it
-        // checks them with, kept for a few minutes across pages.
+        // Whether the server lists a season's missing and upcoming episodes, and what can be requested for them.
+        services.AddSingleton<ViewModels.Detail.UnavailableEpisodesSupport>();
+        services.AddSingleton<ViewModels.Detail.SeasonRequests>();
+        // For a server that does not list them: the calendar's airings a season's row places them by, and the double episodes'
+        // files it checks them with, kept for a few minutes across pages.
         services.AddSingleton<ViewModels.Detail.SeriesAirings>();
         services.AddSingleton<ViewModels.Detail.EpisodeSpans>();
         // One trailer at a time, over the whole window: the title's page opens it, the window shows it.
@@ -374,6 +384,30 @@ public static class CoreServiceCollectionExtensions
             var preferences = sp.GetRequiredService<IPlaybackDevicePreferences>();
             return new AutoPlayStreak(() => preferences.PassoutThreshold);
         });
+    }
+
+    // Live TV (docs/api-contract.md, 7.21). The clock, the zone and the page's choices are the profile's for the whole app.
+    private static void AddLiveTv(IServiceCollection services)
+    {
+        services.AddTransient<LiveTvApi>();
+        services.AddSingleton<LiveTvClock>();
+        services.AddSingleton<LiveTvChanges>();
+        services.AddSingleton<LiveTvFeature>();
+        services.AddSingleton<LiveTvTimeZone>();
+        services.AddSingleton<LiveTvScreenLogos>();
+        services.AddSingleton(sp => new LiveTvChoices(LiveTvChoices.DefaultPath, sp.GetRequiredService<ISessionManager>(),
+            sp.GetRequiredService<ILogger<LiveTvChoices>>()));
+        services.AddTransient<ViewModels.LiveTv.LiveTvViewModel>();
+        // Watching a channel. The address of a live stream is the right to it: its requests are not logged.
+        services.AddSingleton<LastTvChannel>();
+        services.AddSingleton<ChannelOpener>();
+        services.AddSingleton<LiveHevcMarks>();
+        services.AddHttpClient(LivePlaylistReader.HttpClientName, client => client.Timeout = TimeSpan.FromSeconds(10)).RemoveAllLoggers();
+        services.AddTransient<LivePlaylistReader>();
+        services.AddTransient<IChannelParts, ChannelParts>();
+        // Made and disposed by the player: one resolved from the container would live as long as the app.
+        services.AddSingleton<Func<ViewModels.LiveTv.ChannelWatchViewModel>>(sp =>
+            () => ActivatorUtilities.CreateInstance<ViewModels.LiveTv.ChannelWatchViewModel>(sp));
     }
 
     // The server's events for the signed-in profile (docs/api-contract.md, 12): one connection for as long as the app runs.

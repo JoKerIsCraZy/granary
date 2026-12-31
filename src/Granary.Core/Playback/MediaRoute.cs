@@ -14,6 +14,12 @@ public enum MediaRouteScope
 
     /// <summary>Also what lies beside it: an HLS playlist's variants and segments.</summary>
     Directory,
+
+    /// <summary>
+    /// As <see cref="Directory"/>, for a stream whose path is itself the right to it, as a live channel's: neither the player's
+    /// URL nor a log line carries that path, only what follows the stream's folder.
+    /// </summary>
+    SecretDirectory,
 }
 
 /// <summary>The headers for upstream requests; <paramref name="rejected"/>: the server refused the last ones.</summary>
@@ -108,7 +114,7 @@ internal sealed class MediaRoute : IMediaRoute
         _pathAndQuery = path < 0 ? "/" : text[path..];
         string pathOnly = _pathAndQuery.Split('?', 2)[0];
         _allowedPrefix = scope == MediaRouteScope.File ? _pathAndQuery : pathOnly[..(pathOnly.LastIndexOf('/') + 1)];
-        LocalUrl = new Uri(localRoot + _pathAndQuery, Verbatim);
+        LocalUrl = new Uri(localRoot + (scope == MediaRouteScope.SecretDirectory ? "/" + _pathAndQuery[_allowedPrefix.Length..] : _pathAndQuery), Verbatim);
     }
 
     public string Id { get; }
@@ -131,10 +137,23 @@ internal sealed class MediaRoute : IMediaRoute
         {
             return pathAndQuery == _pathAndQuery ? new Uri(_origin + _pathAndQuery, Verbatim) : null;
         }
+        if (Scope == MediaRouteScope.SecretDirectory)
+        {
+            string beside = pathAndQuery[1..];
+            return IsPlainRelative(beside.Split('?', 2)[0]) ? new Uri(_origin + _allowedPrefix + beside, Verbatim) : null;
+        }
         string path = pathAndQuery.Split('?', 2)[0];
         return path.StartsWith(_allowedPrefix, StringComparison.Ordinal) && IsPlainRelative(path[_allowedPrefix.Length..])
             ? new Uri(_origin + pathAndQuery, Verbatim)
             : null;
+    }
+
+    // What a log line may say of an address: never the path of a stream that it opens.
+    private string PathOf(Uri upstream)
+    {
+        string path = upstream.AbsolutePath;
+        return Scope != MediaRouteScope.SecretDirectory ? path
+            : path.StartsWith(_allowedPrefix, StringComparison.Ordinal) ? "…/" + path[_allowedPrefix.Length..] : "…";
     }
 
     internal async Task ForwardAsync(HttpListenerContext context, Uri upstream, HttpMessageInvoker client, ILogger logger)
@@ -206,14 +225,14 @@ internal sealed class MediaRoute : IMediaRoute
         catch (MediaAuthorizationException ex)
         {
             // No token for now is a busy server, not a refusal; mpv then reports a lost connection, not a 401.
-            logger.LogInformation("No media headers for {Path}: {Failure}", upstream.AbsolutePath, ex.Failure);
+            logger.LogInformation("No media headers for {Path}: {Failure}", PathOf(upstream), ex.Failure);
             context.Response.StatusCode = ex.Failure == MediaAuthorizationFailure.Unavailable
                 ? (int)HttpStatusCode.ServiceUnavailable
                 : (int)HttpStatusCode.Unauthorized;
             return;
         }
         using var response = answer;
-        logger.LogDebug("Media {Method} {Path}: {Status}", head ? "HEAD" : "GET", upstream.AbsolutePath, (int)response.StatusCode);
+        logger.LogDebug("Media {Method} {Path}: {Status}", head ? "HEAD" : "GET", PathOf(upstream), (int)response.StatusCode);
         // A direct play body the server breaks off goes on from its next byte, asked as the first was.
         using var resume = head ? null : UpstreamResume.For(response, Resend, superseded, _time, logger);
         await RelayAsync(response, context.Response, head, watch, resume, token).ConfigureAwait(false);
@@ -268,7 +287,7 @@ internal sealed class MediaRoute : IMediaRoute
             }
             if (answer.StatusCode == HttpStatusCode.Unauthorized && refused is null)
             {
-                logger.LogInformation("The server refused the media headers for {Path}; renewing them", request.RequestUri!.AbsolutePath);
+                logger.LogInformation("The server refused the media headers for {Path}; renewing them", PathOf(request.RequestUri!));
                 answer.Dispose();
                 refused = credentials;
                 continue;

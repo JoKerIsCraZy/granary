@@ -651,6 +651,9 @@ Profile and device settings live on the server (manifest
 | `player.audio_sync_ms` | profile_device only | `0` (−5000 to 5000 ms) | this device's audio delay, positive for later sound (mpv's `audio-delay`, as Android's `DelayAudioProcessor` pads the start with silence); read at each start in a batch of its own, so a server that refuses the key (`422`) keeps the other playback settings and has no audio delay (no Sound in Settings, no row in the player); edited under Settings → Playback → Sound and in the player's settings menu, saved once it settles, bound to the profile it was made for |
 | `player.sleep_timer_default_minutes` | profile_device only (a `profile` write is refused) | `30` (0 to 240; 0 none) | the duration the sleep timer's menu opens on; read in a batch of its own, a started duration saved back |
 | `player.resume_rewind_seconds`, `player.passout_threshold` | **client_local** (never on the server) | `7`, `3` | resume rewind ([10.5](#105-resume); 0 to 30 s, Granary's default 0), auto-advance streak limit |
+| `tv.timezone` | profile | `UTC` | The zone Live TV shows its times in; the default is nobody's choice (7.21) |
+| `tv.last_channel` | profile_device | – | The channel watched last on this PC (7.21) |
+| `tv.on_screen_logos` | profile, profile_device | `true` | The player draws channels' logos over the picture; none until the server has said so (7.21) |
 | `ui.next_up_mode`, `ui.disabled_library_ids`, `ui.library_order` | profile | `combined`, –, – | Home row behaviour, hidden libraries, library order |
 | `ui.card_overlays`, `ui.card_overlays_enabled` | profile | server defaults, `true` | card badges ([6.6.1](#661-card-badges)) |
 | `ui.card_unstarted_episode_counts` | profile | `false` | the poster of a series or season not started counts its episodes ([6.6.1](#661-card-badges)); since revision 34, so read in a request of its own, and a server that refuses it (`422`) shows no count and no switch |
@@ -1236,6 +1239,24 @@ uses the server, account and profile that opened the book. Silo labels this inte
   gone loses its membership, and with it its place in the listing, in the same scan, and comes back as it was when the
   file returns within the scanner's removal grace (24 h by default; `silo-server/docs/architecture/missing-files.md`).
   Specials are season 0.
+- The episodes without a file, for a season's row (`silo-server/docs/catalog-api.md`, "Upcoming and missing episodes"; the web's
+  `useUnavailableEpisodeCards.tsx`):
+  - `GET /api/v2/capabilities/unavailable-episodes` → `{ "state": "available|disabled" }`; an administrator can turn it off,
+    and an older server answers `404`. Asked again after a minute, and forgotten with a change of server, profile or session
+    (`UnavailableEpisodesSupport`). `404` goes by the calendar instead (7.13); `disabled` and any other failure show none.
+  - `GET /api/v2/catalog/items/{season_id}/unavailable-episodes[?library_id=]` (image params) → `{ "items": Episode[] }`,
+    those with an air date only, specials too. Granary splits them by the viewer's day (today or later is upcoming), leaves
+    out one the listing has by now, and takes `still_url` only when `still_is_episode_still` is not `false`.
+  - `GET /api/v2/catalog/items/{season_id}/request-state` → `{ "state": "requestable|requested|none", "season_number",
+    "request"?, "requested_by_viewer"?, "following"?, "tmdb_id"? }`, from the server's own data. Read each time a season
+    with a missing episode shows, also when it shows again; one about another `season_number` offers nothing. `request` is
+    the body of `POST /api/v2/requests` (7.15) for this season and goes back unchanged, `catalog_season_id` and fields
+    Granary does not know included. `requested` that is not the viewer's own, with a `tmdb_id`, offers to follow it; without
+    `requested_by_viewer` it reads as plain "Requested".
+  - After a request, whatever became of it, no season of the series offers anything until it was read again
+    (`SeriesRequests`): the ones on screen at once, the others when they show. No answer from before the request counts.
+    A request refused with a `4xx` other than 401, 403, 408, 409 or 429 is not offered again for the same season and body.
+    A Notify me that fails keeps its pill as it was until a read answers.
 - A double episode (S01E05-E06 in one file) is one file linked to its first episode, with the range in that file's
   `multi_episode_start` and `multi_episode_end` (item detail and versions, 7.6). The current server gives each later
   episode of the range a membership of its own (`internal/catalog/multi_episode_files.go`), so the listing has E05 and
@@ -1382,16 +1403,15 @@ tracks ([8.8.1](#881-initial-track-selection-before-start)) → `POST /api/v2/pl
   window whose series is in a library the profile may see, whether the episode has a file or not; no specials (season
   0); a `season_premiere` only for a season whose first episode has no air date. A double episode's later episode is a
   row of its own. `filter` absent is `all`, no restriction; `library_id` keeps one library's series.
-- A season's grid and an episode's More Episodes (`ItemDetailViewModel.Airings.cs`, `SeasonGaps`, Granary's own; no Silo
-  client does this) place the episodes the season's listing lacks by the calendar, asked with no `filter` and the viewer's zone, and matched by `series_id`,
+- On a server that does not list a season's episodes without a file itself (7.7), its row on the series' page
+  (`ItemDetailViewModel.Airings.cs`, `SeasonGaps`, Granary's own) places them by the calendar, asked with no `filter` and the viewer's zone, and matched by `series_id`,
   season and episode number. Its windows, at most 4 requests a page: today's next 62 days as two, always; then, the
   latest first, each gap's between listed episodes, from one neighbour's `air_date` to the other's when they are at most
   31 days apart (a day more at each end where that still fits, as the listing's source dates can be a day off the
   viewer's), and the 31 days after the last listed episode's air date, up to yesterday. Windows that fit in 31 days
   together are one request. Without an IANA name for the viewer's zone the server reckons in UTC, and the windows do too.
-  A season with no listed episode asks today's two windows only. Specials ask nothing. An episode's page asks the
-  windows of its season's listing (`GET /api/v2/catalog/series/{id}/seasons/{n}/episodes`), the same as the season's
-  page, so the two share their answers.
+  A season with no listed episode asks today's two windows only. Specials ask nothing. An episode in the
+  hero asks nothing more: the season is the page's.
 - An episode is missing once aired and upcoming before (by `air_at`, else by the day it is listed under), and dated by
   the viewer's day. One aired more than 31 days after the last listed one is not found. A gap of at most 10 numbers shows
   every number, by number alone where the calendar names none; a wider one, more likely numbering or a stray number,
@@ -1402,9 +1422,9 @@ tracks ([8.8.1](#881-initial-track-selection-before-start)) → `POST /api/v2/pl
   `multi_episode_start`/`multi_episode_end`, so a double episode an older server lists by its first number only is never
   a gap. One that cannot be read keeps the places it checks out.
 - The hero's next airing (`ItemDetailViewModel.NextAiring.cs`, `NextAiring`, Granary's own; the choice and the words are
-  Apple's `AutoDownloadSchedule` and `AutoDownloadRules` for a monitored series): a series', season's or episode's page
-  reads today's two windows, the season grid's own keys, for the series. It takes `episode` events and `season_premiere`
-  ones, a premiere standing for the season's episode 1 (the grid places nothing by those); not season 0. The next is the
+  Apple's `AutoDownloadSchedule` and `AutoDownloadRules` for a monitored series): the hero of a series and of its
+  episodes reads today's two windows, the season's own keys, for the series. It takes `episode` events and `season_premiere`
+  ones, a premiere standing for the season's episode 1 (the row places nothing by those); not season 0. The next is the
   first with `air_at` after now, or with only a date (`local_air_date`, else `air_date`) from the day after that date
   on, ordered by moment (a date alone is its day's start in the zone the days are reckoned in), then season and episode.
   Nothing in the 62 days, or a failed request, shows nothing.
@@ -1412,7 +1432,7 @@ tracks ([8.8.1](#881-initial-track-selection-before-start)) → `POST /api/v2/pl
   by series for 5 minutes (`SeriesAirings`) and shared by every page waiting for it; an episode's files are kept as long
   (`EpisodeSpans`). A request goes out as whichever profile acts then, so an answer that came while another profile acts
   is not kept, and a change of server, profile or session forgets them all. A request that takes 30 s is given up. The
-  page's load does not wait for any of it. A failed calendar request leaves the season, or More Episodes, as listed,
+  page's load does not wait for any of it. A failed calendar request leaves the season as listed,
   with a warning in the log.
 - The monitored series' schedule (`MonitorSchedule`, as Apple's `AutoDownloadSchedule`) asks the next 30 days with
   `filter=everything` and the viewer's zone, and each monitored series' item (7.6) for its title and poster, bound to the
@@ -1483,7 +1503,10 @@ tracks ([8.8.1](#881-initial-track-selection-before-start)) → `POST /api/v2/pl
   "backdrop_path"?, "seasons"? }` → `201` with the request. Not idempotent: never retried. Without `seasons` the server
   picks a series' aired seasons still missing, or the whole series when none aired. `GET /api/v2/requests/{id}` → one
   request (`requested_by_user_id` says whose; only the owner may cancel).
-- Follows: `PUT`/`DELETE /api/v2/requests/follows/{media_type}/{tmdb_id}` (hear when someone else's request lands).
+  A season's page sends the body it was offered (7.7), whose `catalog_season_id` makes the server check that the season
+  still belongs to the title (`409` when not).
+- Follows: `PUT`/`DELETE /api/v2/requests/follows/{media_type}/{tmdb_id}[?catalog_season_id=]` (hear when someone else's
+  request lands; with the season whose page asks, `409` when it no longer belongs to the title).
 - Watchlist of TMDB titles (while `requests_enabled` and `watchlist_titles_supported`): `PUT
   /api/v2/watchlist/titles/{media_type}/{tmdb_id}` (no body) → `{ "item_id"?, "request": RequestMediaState }`, which says
   whether the add also requested the title (`watchlist_requests`); `DELETE` → `204`. `GET
@@ -1996,6 +2019,99 @@ bound to its server, account and profile. Disabled reporting (including `409 cap
   `If-Match` with the detail response's `ETag`. A 412 triggers a fresh read and leaves the decision to the administrator.
   Replies, comments and notes are limited to 2000 characters.
 
+### 7.21 Live TV
+
+`silo-server/docs/tv-api.md`; the shapes and the examples Granary's tests use are the server's `contracts/api/v2/fixtures/
+tv_*.json`. Every call carries the profile headers. While the server's TV is off, each of them but the capability answers
+409 `capability_disabled`; Granary then reads the capability again and says that there is no Live TV. A server from before
+Live TV answers 404.
+
+- `GET /api/v2/tv/capabilities` → `{ "state": "available" | "disabled" | "not_configured" | "unsupported", "allowed",
+  "supported_modes": ["scheduled", "live"], "timeshift_window_seconds", "home_rows", … }`. The profile has Live TV when the
+  state is `available` and `allowed` is true. Read on sign-in and profile switch, and again when the events stream says that
+  the programs changed (12).
+- `GET /api/v2/tv/on-now[?collection_id=][&favorites_only=true][&group=][&program_kind=][&q=][&uncollected=true]
+  [&offset= | &around= | &from_number=]&limit=1..100` with the image widths (7.10) → `{ "items": OnNow[], "page",
+  "lineup_revision", "server_time", "timezone", "utc_offsets", "position": { "offset", "total" }, "search_revision"?,
+  "search_partial"? }`, in the lineup's order.
+  `OnNow` is `{ "channel", "now"?, "reason"?, "next"?, "upcoming"? }`; `now` and `next` are `{ "program", "summary"? }`, and
+  `reason` says why there is no `now`. `channel_id=…&upcoming=0..5` reads one channel with the programs that follow, also
+  a channel no list has.
+  - `channel`: `id`, `number`, `name`, `mode` (`scheduled`: made of the library's titles; `live`: a stream), `color` (one
+    of the server's names), `logo_url`, `logo_tone`, `group`, `favorite`, `listed`, `unplayable`, and in a search `matched
+    { "by": "channel" | "program" | "upcoming", "program_title", "program_start_at", … }`.
+  - `program`: `id`, `start_at`, `end_at`, `title`, `subtitle`, `season_number`, `episode_number`, `year`, `kind`,
+    `categories`, `rating`, `star_rating`, `is_live`, `is_new`, `is_premiere`, `image_url`, `media_item_id`, and
+    `listing: "none"` for time its guide has nothing for. `summary` is the library's title: `type`, `title`,
+    `series_title`, `runtime`, `genres`, `content_rating`, an `overview` cut to about 280 characters, and its pictures.
+  - `server_time` is the clock "on now" is told by: Granary keeps the difference to this PC's (`LiveTvClock`). Pages are
+    asked for by `offset`, since cursors last five minutes only. Another `lineup_revision` than the one held means that the
+    profile's channels changed.
+  - `around=<channel id>` answers the page with that channel in its middle, and 404 when the list has not got it;
+    `from_number=5.1` the page from the first channel with that number or a higher one, not together with `collection_id` or
+    `q`. Only one of the three places can be named. `position.offset` says where the page starts, and the server may cut
+    one short. Pages belong together only with the same `lineup_revision` and, in a search, the same `search_revision`: the
+    player's channel list (`ChannelListWindow`) reads its rows again otherwise.
+  - `q` takes 200 characters and finds a channel by its name and number, by what it shows and by what it shows in the next
+    24 hours. `search_partial` says that the index is still being built. Words the server cannot search for are refused with
+    `validation_failed`.
+- `GET /api/v2/tv/channels` takes the same filters, without programs. Granary asks for `limit=1` and reads
+  `position.total`: how many channels the profile has, and how many are favorites.
+- `GET /api/v2/tv/collections[?include_hidden=true]` → `{ "items": [{ "id", "name", "channel_ids", "channel_count",
+  "hidden" }], "lineup_revision", "uncollected_count" }`. `GET /api/v2/tv/groups?limit=1000[&cursor=]` → `{ "items":
+  [{ "name", "channel_count" }], "page", … }`: a source's own names for sets of its channels, which can be thousands.
+- `GET /api/v2/tv/programs/{id}` → the program with `description` and `credits [{ "role", "name" }]`, which no list carries.
+- `PUT` / `DELETE /api/v2/tv/favorites/{channel_id}` and `/api/v2/tv/hidden-collections/{collection_id}` → `204`. Hiding is
+  the profile's own mark on its lists; what it may watch stays the same.
+- `logo_url` of a live channel (`/api/v2/tv/channel-logos/…`) and a program's `image_url` (`/api/v2/tv/program-images/…`)
+  are fetched by the server itself: they take the drawn width as `w` (a program's 320, 640 or 1280) and may answer 503 while
+  the server still fetches them. Granary tries again after 3, 6 and 12 seconds.
+- The profile's setting `tv.timezone` (6) is the IANA zone the times are shown in. Its default, `UTC`, is nobody's choice:
+  while `source` is `default`, Granary shows this PC's zone, as the web does the browser's.
+
+**Watching a channel** (`LiveTv/Watch`, `ViewModels/LiveTv/ChannelWatchViewModel*.cs`):
+
+- `POST /api/v2/tv/channels/{id}/tune` (no body) → what to play now, by `status`:
+  - `on_air`: a scheduled channel. `file_id`, `media_item_id`, `start_position_seconds` at `server_time`, `slot_end_at`,
+    `program`. It plays with an ordinary `POST /playback/start` (8.4) for that `file_id`, at `start_position_seconds` plus the
+    time since, with `"origin": "tv"` and `"progress_persistence": "client"`: nothing of it reaches the profile's history.
+    `origin` without the other is refused with `422`. Tuned again at `slot_end_at`. `allow_alternate_versions` is left out, so the
+    server may play another version of the title when this PC cannot take the one asked for. Every version ends with the slot: in one
+    of another length the channel is that much further on or back, by the two files' `duration_seconds` in the watch detail, and a shorter
+    one that would have to begin later starts at 0 and stays that far ahead. A replan that changes the version moves the
+    position the same way: the new stream starts at the plan's `player_start_seconds`, not where the last version was. A new
+    attempt names `file_id` again, with the position it has in that file.
+  - `session_required`: a live channel, with its `program` when the guide has one. It needs a session (below).
+  - `unavailable`: nothing is on; `retry_after_seconds` says when to ask again.
+  - `404`: the channel is not in the profile's lineup.
+- `GET /api/v2/tv/channels?around={id}&limit=` → a stretch of the lineup around a channel, for channel up and down; `404` for a
+  channel no list has. `?offset=&limit=1` reads its first and its last channel.
+- `POST /api/v2/tv/channels/{id}/session` `{ "installation_id", "player_instance_id", "attempt_id", "client_capabilities",
+  "replace_session_id"? }` → `201` a session. The body is strict. `player_instance_id` is one per player, `attempt_id` one per
+  start: a start whose answer was lost is sent again unchanged. `replace_session_id` names the session with the picture, which
+  ends once the new one is ready, so a source with one stream can change channel. `client_capabilities` says that the player
+  takes the source's own HEVC, only while the capability has `live_hevc` and the GPU decodes 10-bit HEVC; otherwise it is empty.
+  Granary asks for neither `direct` nor `quick_start`.
+  - Refusals by problem type: `tv_stream_limit_reached` (its error's code says which limit), `tv_unsupported_source`,
+    `tv_source_refused`, `tv_stream_stopped`, `permission_denied`, `capability_disabled`, and `dependency_unavailable`, which is
+    tried again after 5, 15, 30 and 60 seconds, or later when `Retry-After` says so, for ten minutes.
+- `GET /api/v2/tv/sessions/{id}` → `{ "id", "channel_id", "state": "starting" | "ready" | "reconnecting" | "ended",
+  "master_url", "heartbeat_interval_seconds", "timeshift_window_seconds", "window_start"?, "live_offset_seconds"?, "playback"?,
+  "refusal"?, "end_reason"? }`. Read every second while it starts, for 45 seconds at most.
+- `POST /api/v2/tv/sessions/{id}/heartbeat` `{ "is_paused" }` every `heartbeat_interval_seconds`; `410 tv_session_ended` once
+  it is over. With `live_stall_reports` it also carries `stall_count` and `stalled_ms`. `DELETE /api/v2/tv/sessions/{id}` stops
+  it, which frees its stream.
+- `master_url` is an HLS playlist whose path is itself the right to the stream: no header goes along, it is only taken from the
+  signed-in server's own address, mpv gets a loopback address without it, and no log line has it.
+- `tv.last_channel` (`profile_device`) is the channel watched last on this PC, saved after five seconds on it. The server keeps
+  the id unchecked: when it is gone, the first channel takes its place.
+- A scheduled channel can carry `on_screen_logo` with `on_screen_logo_url`: `{ "enabled", "corner": "top_left" | "top_right" |
+  "bottom_left" | "bottom_right", "anchor": "picture" | "screen", "style": "color" | "white", "width_percent",
+  "margin_x_percent", "margin_y_percent", "opacity_percent", "every_seconds", "show_seconds", "avoid_credits",
+  "show_on_tune" }`. The player draws it (`ScreenLogos`); it is never in the stream. Each period of `every_seconds`, counted in
+  the file, has one showing of `show_seconds`; 0 keeps the logo up. Granary draws none for a value it does not know, and none
+  while `tv.on_screen_logos` (6) is off or could not be read.
+
 ## 8. Playback protocol v3
 
 The server decides **how** a file is delivered; the client reports honestly what it can play and
@@ -2087,7 +2203,8 @@ audio-language layer at start reads the legacy `X-Device-ID` header instead (see
 | `bandwidth_estimate_source` | no | `probe` or `observed_rebuffer`; requires `bandwidth_estimate_kbps` and `buffering_quality_v1` |
 | `observed_throughput_kbps`, `learned_limit` | no | only with `buffering_quality_v1` (else `422`); `learned_limit` is `ignore` or `clear` |
 | `metered` | no | deprecated and ignored |
-| `progress_persistence` | no | `server` (default) |
+| `origin` | no | `tv` for a scheduled channel's program (7.21); then `progress_persistence` has to be `client` |
+| `progress_persistence` | no | `server` (default); `client` for a scheduled channel's program |
 | `client_capabilities` | yes | below |
 | `client_playback_context` | yes | below |
 
@@ -3187,7 +3304,7 @@ after `access_changed`). Sources: `silo-server/docs/realtime-api.md:23-106`,
 Granary (`Realtime/EventsLane`, `Realtime/RealtimeEvents`): one connection per signed-in profile, opened
 with the window and replaced on a profile or server switch, none while signed out. A profile-bound
 ticket (bearer and profile headers, no body), the protocol and `silo.ticket.<ticket>` offered, `subscribe`
-to `catalog`, `user_state`, `notifications` after `hello`, and for an administrator account also to `sessions`,
+to `catalog`, `user_state`, `notifications`, `tv` after `hello`, and for an administrator account also to `sessions`,
 `tasks`, `scans` and `download_preparations` (12.3), unless the profile switched its activity indicator off. While off,
 only the Libraries page requests the extra `scans` channel during its visit. The
 server writes `hello` first, before it reads anything, with
@@ -3226,6 +3343,10 @@ What it does:
   when the app reports (its own reload covers it); a waiting catalog or access change still reloads.
 - Any `notifications` event or snapshot: the sidebar's unread count is read again after 1 s of quiet
   (`GET /notifications/unread-count`), rather than counted locally.
+- `tv`: the snapshot (`{ "lineup_revision" }`), `tv.guide_changed` and `tv.collections_changed` go on to Live TV at once
+  (`LiveTvChanges`). The first two read the capability again, for the sidebar entry and the page; the page on screen
+  compares the revision with the one it holds and reads what is out of date. A server without Live TV rejects the channel.
+  `tv.session_ended` (`{ "session_id", "channel_id", "reason" }`) tells the player that its live channel is over.
 - Left out: `user_settings` (card badges and other profile settings are read on sign-in and profile
   switch), the web's toasts for new notifications, the open inbox's own list (only the count follows),
   the request lists, the channels `jobs`, `settings` and `history_import`, the playback sessions' lifecycle

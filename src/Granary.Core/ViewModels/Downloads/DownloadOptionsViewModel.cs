@@ -446,7 +446,7 @@ public sealed partial class DownloadOptionsViewModel : ObservableObject
                 HasOffer = true;
                 return title.Versions.FirstOrDefault(v => v.FileId == title.Request.MediaFileId) ?? title.Versions.FirstOrDefault();
             case SeasonDownloadOffer season:
-                Title = TitleWithName($"{season.Request.SeriesTitle} · {SeasonName(season.Request.SeasonNumber, season.SeasonTitle)}");
+                Title = TitleWithName($"{season.Request.SeriesTitle} · {SeasonName(season.Request.SeasonNumber)}");
                 Versions = [];
                 HasOffer = true;
                 return null;

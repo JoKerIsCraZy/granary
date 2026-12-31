@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    The picture of an episode the library has no file for, faint and without colours, as the web's UnavailableArt: its own still
+    over the whole card, else a poster in the middle over a blurred copy of itself, else a calendar.
+-->
+<UserControl
+    x:Class="Granary.App.Controls.UnavailableArtView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    IsTabStop="False"
+    IsHitTestVisible="False"
+    AutomationProperties.AccessibilityView="Raw">
+
+    <Grid>
+        <Grid x:Name="Blank" Background="{StaticResource SiloSurfaceRaisedBrush}" Visibility="Collapsed">
+            <FontIcon Glyph="&#xE787;" FontSize="30" Opacity="0.4" Foreground="{StaticResource SiloMutedBrush}" AutomationProperties.AccessibilityView="Raw" />
+        </Grid>
+        <Grid x:Name="Pictures">
+            <!-- A quarter larger than the card, so the blur's soft edge stays outside it. -->
+            <Image x:Name="Behind" Stretch="UniformToFill" HorizontalAlignment="Center" VerticalAlignment="Center" RenderTransformOrigin="0.5,0.5"
+                   AutomationProperties.AccessibilityView="Raw">
+                <Image.RenderTransform>
+                    <ScaleTransform ScaleX="1.25" ScaleY="1.25" />
+                </Image.RenderTransform>
+            </Image>
+            <Image x:Name="Picture" HorizontalAlignment="Center" VerticalAlignment="Center" AutomationProperties.AccessibilityView="Raw" />
+        </Grid>
+    </Grid>
+</UserControl>
