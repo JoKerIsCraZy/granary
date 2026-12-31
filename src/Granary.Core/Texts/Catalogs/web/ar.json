@@ -659,6 +659,16 @@
       "value": "تخطي الملخص"
     }
   ],
+  "player.scrubber.endsAt": [
+    {
+      "type": 0,
+      "value": "ينتهي "
+    },
+    {
+      "type": 1,
+      "value": "time"
+    }
+  ],
   "profiles.farm.alpaca": [
     {
       "type": 0,
@@ -26340,6 +26350,12 @@
       "value": "الصوت"
     }
   ],
+  "web.player.audioMenu.onlyOneTrack": [
+    {
+      "type": 0,
+      "value": "مسار صوتي واحد فقط"
+    }
+  ],
   "web.player.audioMenu.trackFallback": [
     {
       "type": 0,
@@ -26354,6 +26370,16 @@
     {
       "type": 0,
       "value": "المسارات الصوتية"
+    }
+  ],
+  "web.player.audioMenu.triggerWithTrack": [
+    {
+      "type": 0,
+      "value": "المسارات الصوتية، "
+    },
+    {
+      "type": 1,
+      "value": "track"
     }
   ],
   "web.player.bar.pause": [
@@ -26768,6 +26794,26 @@
       "value": "الفصول"
     }
   ],
+  "web.player.chaptersMenu.nowPlaying": [
+    {
+      "type": 1,
+      "value": "time"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 8,
+      "value": "now",
+      "children": [
+        {
+          "type": 0,
+          "value": "قيد التشغيل الآن"
+        }
+      ]
+    }
+  ],
   "web.player.chaptersMenu.trigger": [
     {
       "type": 0,
@@ -26784,6 +26830,18 @@
     {
       "type": 0,
       "value": "ملء الشاشة بالصورة"
+    }
+  ],
+  "web.player.controls.more": [
+    {
+      "type": 0,
+      "value": "المزيد"
+    }
+  ],
+  "web.player.controls.moreOptions": [
+    {
+      "type": 0,
+      "value": "مزيد من خيارات المشغّل"
     }
   ],
   "web.player.controls.nextEpisode": [
@@ -26814,6 +26872,26 @@
     {
       "type": 0,
       "value": "الحلقة السابقة"
+    }
+  ],
+  "web.player.controls.remainingTime": [
+    {
+      "type": 0,
+      "value": "−"
+    },
+    {
+      "type": 1,
+      "value": "time"
+    }
+  ],
+  "web.player.controls.remainingTimeLabel": [
+    {
+      "type": 0,
+      "value": "المتبقي "
+    },
+    {
+      "type": 1,
+      "value": "time"
     }
   ],
   "web.player.controls.skipBack": [
@@ -27368,6 +27446,18 @@
       "value": "محدد"
     }
   ],
+  "web.player.quality.sourceFile": [
+    {
+      "type": 0,
+      "value": "ملف المصدر"
+    }
+  ],
+  "web.player.quality.streamingQuality": [
+    {
+      "type": 0,
+      "value": "جودة البث"
+    }
+  ],
   "web.player.quality.title": [
     {
       "type": 0,
@@ -27524,6 +27614,20 @@
           ]
         }
       }
+    }
+  ],
+  "web.player.seekBar.markerRange": [
+    {
+      "type": 1,
+      "value": "start"
+    },
+    {
+      "type": 0,
+      "value": "-"
+    },
+    {
+      "type": 1,
+      "value": "end"
     }
   ],
   "web.player.seekBar.positionMinutes": [
@@ -35416,6 +35520,12 @@
       "value": "إنشاء ترجمة باستخدام الذكاء الاصطناعي…"
     }
   ],
+  "web.subtitles.menu.heading": [
+    {
+      "type": 0,
+      "value": "الترجمة"
+    }
+  ],
   "web.subtitles.menu.noMatch": [
     {
       "type": 0,
@@ -35514,6 +35624,16 @@
     {
       "type": 0,
       "value": "الترجمة باستخدام الذكاء الاصطناعي…"
+    }
+  ],
+  "web.subtitles.menu.triggerWithValue": [
+    {
+      "type": 0,
+      "value": "الترجمة، "
+    },
+    {
+      "type": 1,
+      "value": "value"
     }
   ],
   "web.subtitles.quotaWindow.day": [

@@ -77,14 +77,14 @@ public sealed partial class PlayerPage : Page
         VideoHost.VideoOutput = App.Services.GetRequiredService<ICompositionVideoOutput>();
         InitializeInput();
         InitializeAutoHide();
-        InitializeSkipPrompt();
         InitializePlanChange();
         InitializeSubtitlePanels();
         InitializeDock();
         InitializeNotices();
         InitializePartyPanel();
         InitializeDiagnosis();
-        ArrangeBarButtons();
+        InitializeVolume();
+        InitializeHud();
         RegisterPropertyChangedCallback(IsMiniViewProperty, (_, _) =>
         {
             ShowNextUpScreen();
@@ -352,8 +352,8 @@ public sealed partial class PlayerPage : Page
                 break;
             case nameof(PlayerViewModel.HasSkipPrompt):
             case nameof(PlayerViewModel.HasSyncNotice) when !ViewModel.HasSyncNotice:
-                // A pill or the sync card that had the keyboard is gone. A pill that goes with focus still on it gives it to the picture at once, before XAML could hand it on to a button of the
-                // hidden bar.
+                // A pill or the sync card that had the keyboard is gone. A pill that goes with focus still on it gives it to the
+                // picture at once, before XAML could hand it on to a button of the hidden bar.
                 if (FocusedPrompt() is not null && !ViewModel.HasSkipPrompt)
                 {
                     Focus(FocusState.Programmatic);
@@ -471,28 +471,6 @@ public sealed partial class PlayerPage : Page
     // The seek bar's handles while the markers are edited: the chosen kind's.
     public string? EditKindOf(bool isEditing, string activeKind) => isEditing ? activeKind : null;
 
-    // As the web's 1fr auto 1fr row: the right column is never narrower than its buttons. In a narrow window the
-    // transport moves left, rather than the buttons being cut off.
-    private void OnRightControlsLayoutUpdated(object? sender, object e)
-    {
-        // Every layout pass of the window comes here: no allocations.
-        double width = 0;
-        int shown = 0;
-        foreach (var child in RightControls.Children)
-        {
-            if (child.Visibility == Visibility.Visible)
-            {
-                width += child.DesiredSize.Width;
-                shown++;
-            }
-        }
-        width += Math.Max(0, shown - 1) * RightControls.Spacing;
-        if (Math.Abs(RightColumn.MinWidth - width) > 0.5)
-        {
-            RightColumn.MinWidth = width;
-        }
-    }
-
     // Settings → Playback → Player buttons changed the bar: the buttons take its order, a menu goes with its button, and
     // focus that was on a button that went stays in the page.
     private void ShowBar()
@@ -513,48 +491,6 @@ public sealed partial class PlayerPage : Page
         }
         KeepFocusInPage();
     }
-
-    // Each button's elements in the bar's order, moved only where that differs from the order shown. Tab and a remote's
-    // arrows follow it.
-    private void ArrangeBarButtons()
-    {
-        var children = RightControls.Children;
-        // The phone remote's icon leads the bar's right side; the buttons Settings orders come after it.
-        int index = children.IndexOf(RemoteButton) + 1;
-        foreach (var button in ViewModel.Bar.Order)
-        {
-            foreach (var element in ElementsOf(button))
-            {
-                int at = children.IndexOf(element);
-                // Each button's elements are the bar's own children; one that is not stays out of the order.
-                Debug.Assert(at >= 0, "A bar button's element is not in RightControls");
-                if (at < 0)
-                {
-                    continue;
-                }
-                if (at != index)
-                {
-                    children.Move((uint)at, (uint)index);
-                }
-                index++;
-            }
-        }
-    }
-
-    private UIElement[] ElementsOf(PlayerButton button) => button switch
-    {
-        PlayerButton.Volume => [MuteButton, VolumeSlider],
-        PlayerButton.SleepTimer => [SleepTimerSlot],
-        PlayerButton.Audio => [AudioButton],
-        PlayerButton.Subtitles => [SubtitleSlot],
-        PlayerButton.Chapters => [ChaptersButton],
-        PlayerButton.Settings => [SettingsButton],
-        PlayerButton.EditMarkers => [EditMarkersSlot],
-        PlayerButton.PlaybackInfo => [PlaybackInfoSlot],
-        PlayerButton.MiniView => [MiniViewButton],
-        PlayerButton.Fill => [FillSlot],
-        _ => [FullScreenButton],
-    };
 
     private void OnFullScreenClick(object sender, RoutedEventArgs e) => ToggleFullScreen();
 
@@ -590,11 +526,11 @@ public sealed partial class PlayerPage : Page
 
     private async void OnReportClick(object sender, RoutedEventArgs e)
     {
-        SettingsMenu.Hide();
-        if (XamlRoot is { } root && ViewModel.Bar.Settings)
+        MoreMenu.Hide();
+        if (XamlRoot is { } root)
         {
             await ReportProblemPanel.ShowAsync(root, Report);
-            KeepFocusInPage(SettingsButton);
+            KeepFocusInPage(MoreButton);
         }
     }
 
@@ -709,7 +645,7 @@ public sealed partial class PlayerPage : Page
     }
 
     // Instance methods because x:Bind function bindings call them on the page.
-    // Segoe Fluent Icons: PlaySolid, PauseBold; Volume1 to Volume3, Mute; FullScreen, BackToWindow.
+    // The mini view's and the minimized bar's, in Segoe Fluent Icons: PlaySolid, PauseBold; Volume1 to Volume3, Mute.
     public string PlayPauseGlyph(bool isPaused) => isPaused ? "" : "";
 
     // The play triangle's weight sits left of its box; nudged so it looks centred in the disc.
@@ -730,17 +666,10 @@ public sealed partial class PlayerPage : Page
 
     public string MuteToolTip(bool isMuted) => isMuted ? AppText.Get("web.player.volume.unmuteShortcut") : AppText.Get("web.player.volume.muteShortcut");
 
-    public double VolumeOpacity(bool isMuted) => isMuted ? 0.45 : 1;
-
-    public string FullScreenGlyph(bool isFullScreen) => isFullScreen ? "" : "";
-
     public string FullScreenName(bool isFullScreen) => isFullScreen ? AppText.Get("granary.player.exitFullScreen") : AppText.Get("granary.player.fullScreen");
 
     public string FullScreenToolTip(bool isFullScreen) =>
         isFullScreen ? AppText.Get("granary.player.exitFullScreenTooltip") : AppText.Get("granary.player.fullScreenTooltip");
-
-    // A utility button that is on is white; off, the rail's 78 %.
-    public Brush UtilityForeground(bool isOn) => new SolidColorBrush(isOn ? Microsoft.UI.Colors.White : Windows.UI.Color.FromArgb(0xC7, 0xFF, 0xFF, 0xFF));
 
     public string OnStatus(bool isOn) => isOn ? AppText.Get("granary.player.on") : "";
 
@@ -760,9 +689,6 @@ public sealed partial class PlayerPage : Page
             ? TimesText(position, duration, showsTimeLeft)
             : AppText.Get("granary.player.dockTimesName", ("times", TimesText(position, duration, showsTimeLeft)), ("time", endsAtClock));
 
-    // Upper case on screen only: screen readers get the line as written, so "S1 · E1" is not spelled out.
-    public string MetaText(string subtitle) => AppText.Upper(subtitle);
-
     // The meta line whole on hover, as the web's TitleBlock titles it: episode, chapter and end clock, dot separated.
     public string? MetaLineTip(string subtitle, string chapter, string endsAt) =>
         string.Join(" · ", new[] { subtitle, chapter, endsAt }.Where(part => part.Length > 0)) is { Length: > 0 } tip ? tip : null;
@@ -775,12 +701,20 @@ public sealed partial class PlayerPage : Page
         ShowsInWindow(phase is PlayerPhase.Playing or PlayerPhase.Ended && !isNextUpScreenShown, isCompact);
 
     // Preparing at once; later a picture that stands still, once it has (PlayerViewModel.IsWaiting). The bar has no room
-    // for the mark: its picture shows the wait, and the loading loop does not run unseen.
+    // for the ring: its picture shows the wait, and the ring does not turn unseen.
     public bool ShowsSpinner(PlayerPhase phase, bool isWaiting, bool isDocked) =>
         !isDocked && (phase == PlayerPhase.Preparing || (phase == PlayerPhase.Playing && isWaiting));
 
     public Visibility SpinnerVisibility(PlayerPhase phase, bool isWaiting, bool isDocked) =>
         ShowsSpinner(phase, isWaiting, isDocked) ? Visibility.Visible : Visibility.Collapsed;
+
+    // On black while the title loads; larger and on a disc of its own over the picture later.
+    public Visibility ShowsLoadingRing(PlayerPhase phase) => Not(phase != PlayerPhase.Preparing);
+
+    public Visibility ShowsBufferingRing(PlayerPhase phase) => Not(phase == PlayerPhase.Preparing);
+
+    // Under Minimize and Exit, and clear of the dock.
+    public Thickness PlaybackInfoMargin(bool isTight) => new(TopBarPadding(isTight).Left, TopBarPadding(isTight).Top + 56, 0, 160);
 
     // A new stream loads during a plan change; the corner mark names the change itself.
     public string SpinnerName(PlayerPhase phase, bool isChangingPlan) =>

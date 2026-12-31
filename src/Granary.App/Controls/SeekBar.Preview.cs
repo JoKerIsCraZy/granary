@@ -9,15 +9,15 @@ namespace Granary.App.Controls;
 
 // The bubble's picture, as Silo's web player shows it: the trickplay thumbnail of the time under the pointer; while its
 // sheet loads, or without previews, the picture of the marked part or of the chapter there, or a placeholder. With a
-// picture the bubble is 176 px wide and its lines sit left; with none it only shows the time. A download's kept previews
+// picture the bubble is 192 px wide and its lines sit left; with none it only shows the time. A download's kept previews
 // (PlayerTrickplay.SheetFiles) are read from their files.
 public sealed partial class SeekBar
 {
     public static readonly DependencyProperty TrickplayProperty = DependencyProperty.Register(nameof(Trickplay),
         typeof(PlayerTrickplay), typeof(SeekBar), new PropertyMetadata(null, (sender, _) => ((SeekBar)sender).OnTrickplayChanged()));
 
-    // The web's w-44, inside the bubble's 1 px edge.
-    private const double PictureWidth = 174;
+    // The web's w-48, inside the bubble's 1 px edge.
+    private const double PictureWidth = 190;
 
     // A few sheets stay decoded: scrubbing back and forth crosses the same ones.
     private const int KeptSheets = 3;

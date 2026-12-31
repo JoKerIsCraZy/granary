@@ -72,7 +72,7 @@ public sealed class PlayerButtonsLayoutTests : IDisposable
         var again = Create();
 
         Assert.False(again.Current.Shows(PlayerButton.PlaybackInfo));
-        Assert.Equal([PlayerButton.MiniView, PlayerButton.FullScreen, PlayerButton.Fill], again.Current.Order.TakeLast(3));
+        Assert.Equal([PlayerButton.EditMarkers, PlayerButton.FullScreen, PlayerButton.MiniView], again.Current.Order.TakeLast(3));
         Assert.True(again.IsCustomized);
     }
 
@@ -273,6 +273,9 @@ public sealed class PlayerButtonsLayoutTests : IDisposable
         Assert.False(layout.Current.PlaybackInfo);
         Assert.True(settings.IsCustomized);
         Assert.Equal("Speed, audio delay, version and quality.", settings.Rows.Single(row => row.Button == PlayerButton.Settings).Note);
+        Assert.Equal("In the player's More menu.", settings.Rows.Single(row => row.Button == PlayerButton.Fill).Note);
+        Assert.Equal("In the player's More menu. Shows when your account may edit markers.",
+            settings.Rows.Single(row => row.Button == PlayerButton.EditMarkers).Note);
     }
 
     [Fact]
@@ -340,7 +343,7 @@ public sealed class PlayerButtonsLayoutTests : IDisposable
         gate.SetResult();
         await layout.Saving;
 
-        PlayerButton[] expected = [PlayerButton.PlaybackInfo, PlayerButton.FullScreen, PlayerButton.MiniView, PlayerButton.Fill];
+        PlayerButton[] expected = [PlayerButton.PlaybackInfo, PlayerButton.FullScreen, PlayerButton.EditMarkers, PlayerButton.MiniView];
         Assert.Equal(expected, layout.Current.Order.TakeLast(4));
         Assert.Equal(expected, Create().Current.Order.TakeLast(4));
         Assert.Same(fullScreen, settings.Rows[^3]);

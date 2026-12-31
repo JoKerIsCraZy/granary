@@ -1,19 +1,18 @@
 using Granary.Core.Playback;
 using Microsoft.UI.Xaml;
-using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
 using Windows.UI;
 
 namespace Granary.App.Controls;
 
 // What the player holds of the stream as the web's web/src/player/components/SeekBar.tsx draws a video's buffered
-// ranges: a white 30 % stretch of the track for each, under the marked parts and the played part.
+// ranges: a white 42 % stretch of the track for each, under the played part and the marked parts.
 public sealed partial class SeekBar
 {
     public static readonly DependencyProperty BufferedProperty = DependencyProperty.Register(nameof(Buffered),
         typeof(BufferedRanges), typeof(SeekBar), new PropertyMetadata(BufferedRanges.None, (sender, _) => ((SeekBar)sender).OnBufferedChanged()));
 
-    private readonly SolidColorBrush _bufferedBrush = new(Color.FromArgb(0x4D, 0xFF, 0xFF, 0xFF));
+    private readonly SolidColorBrush _bufferedBrush = new(Color.FromArgb(0x6B, 0xFF, 0xFF, 0xFF));
 
     // What the parts were last placed for. Render runs with every position tick, which leaves the ranges where they are.
     private (BufferedRanges? Ranges, double Duration, double Width) _bufferedPlaced;
@@ -25,44 +24,17 @@ public sealed partial class SeekBar
         set => SetValue(BufferedProperty, value);
     }
 
-    // The parts stay and move with the ranges; one is added only for more ranges than ever before, and those over hide.
-    private void OnBufferedChanged()
-    {
-        int count = Buffered?.Count ?? 0;
-        while (BufferedParts.Children.Count < count)
-        {
-            BufferedParts.Children.Add(new Border
-            {
-                HorizontalAlignment = HorizontalAlignment.Left,
-                CornerRadius = new CornerRadius(1.5),
-                Background = _bufferedBrush,
-            });
-        }
-        PlaceBuffered(Track.ActualWidth);
-    }
+    private void OnBufferedChanged() => PlaceBuffered(Track.ActualWidth);
 
     private void PlaceBuffered(double width)
     {
-        var (placedRanges, placedDuration, placedWidth) = _bufferedPlaced;
-        if (ReferenceEquals(Buffered, placedRanges) && Duration == placedDuration && width == placedWidth)
+        if (ReferenceEquals(Buffered, _bufferedPlaced.Ranges) && Duration == _bufferedPlaced.Duration && width == _bufferedPlaced.Width)
         {
             return;
         }
         _bufferedPlaced = (Buffered, Duration, width);
         var ranges = Buffered ?? BufferedRanges.None;
-        var parts = BufferedParts.Children;
-        for (int i = 0; i < parts.Count; i++)
-        {
-            var part = (Border)parts[i];
-            bool shows = i < ranges.Count && Duration > 0 && width > 0;
-            part.Visibility = shows ? Visibility.Visible : Visibility.Collapsed;
-            if (shows)
-            {
-                double start = Math.Clamp(ranges[i].StartSeconds / Duration, 0, 1) * width;
-                double end = Math.Clamp(ranges[i].EndSeconds / Duration, 0, 1) * width;
-                part.Margin = new Thickness(start, 0, 0, 0);
-                part.Width = Math.Max(0, end - start);
-            }
-        }
+        _buffered.Place(_segments, Enumerable.Range(0, ranges.Count).Select(i =>
+            (At(ranges[i].StartSeconds, width), At(ranges[i].EndSeconds, width), (Brush)_bufferedBrush)));
     }
 }
