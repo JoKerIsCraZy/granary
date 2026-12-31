@@ -654,6 +654,15 @@ where Silo's web keeps one by hand (lib/userSettingsNav.ts):
   Only a phone with the key (the code it scanned) gets further, and every frame after is sealed under that key; a
   phone on another server stays connected but sees and controls nothing.
 
+## Client diagnostics
+
+`AdminDiagnosticsViewModel` keeps the applied query with its cursor stack. The view owns the draft and file picker.
+`AdminPageModel` cancels the visit on a change of administrator, server or profile, including open report details.
+The settings snapshot contributes only its validator, matched to the displayed switch value. No log line contains
+the manifest, report or session IDs. A download stays on the authenticated proxy. Before replacing the selected
+file Granary checks the media type, gzip header, 64 MiB limit, supplied size and optional SHA-256. It never opens
+files from a report.
+
 ## Issue reports
 
 `IssueReporting` supplies the profile's reporting capability to the sidebar and the report dialog. The profile's
@@ -758,10 +767,10 @@ also walks all live XAML that .NET holds (the reference tracker), so its pause g
   recycle pool and the pool to the repeater, so the walk from a Granary control at the root took in the whole repeater.
   Placeholders never come back once their titles arrive, so each grid kept a pool of skeletons, and each of them walked
   the grid's thousands of references: 1.15 of 1.6 million references per collection. Guarded by `TemplateRootTests`.
-- The watch status in a card's top right corner (`MediaCard.ShowsWatchedMark`, `EpisodesLeft`) is two fixed elements every
-  card has, the watched mark and the count's pill, of which `ShowState` shows one or none. They are the corner's first
-  children, so that the status has the corner itself as on the web; the profile's badges for that corner are put in after
-  them (`ShowBadges` fills from `WatchStatusParts` on) and the card's own status ("NEW") stays last. What they show is
+- The watch status in a card's top right corner (`MediaCard.ShowsWatchedMark`, `EpisodesLeft`) is the watched mark or the
+  count's pill, each made when a card first needs it (`x:Load`) and sized by Core's `WatchStatusLook` with the artwork
+  (`MediaCardView.WatchStatus.cs`). They stand outside the badges' scaled layer, so that the status has the corner itself as
+  on the web; the profile's badges for that corner start under it, and the card's own status ("NEW") stays last. What they show is
   Core's: the mark by the card's session state (`MediaCardActions.StateOf`), the count by `MediaCardActions.EpisodesLeft`,
   which leaves out every card of a title the session marked watched or unwatched from a card (kept by content id beside
   the session's changes, also for a mark that failed, and dropped with them when the session or profile changes). A
@@ -1149,7 +1158,7 @@ A title plays through one `ServerPlayback` (Granary.Core) per start of the playe
 - **Settings pages** (6.6): `ProfileSettings` reads the page's keys in one batch, key by key when an older server
   refuses one it does not know (422), and leaves those out. A save writes the profile's value and, when the value
   shown came from this device's row (`source: profile_device`), clears that row, which would otherwise keep shadowing
-  it; a reset clears both. "No limit" and "No preference" are resets, not stored values. Playback reads
+  it; a reset clears both. "No limit" and "Original language" are resets, not stored values. Playback reads
   `playback.auto_play_next_preview` in a batch of its own; with it the next episode is offered from the preview teaser
   that runs into the credits (`MarkerSettings.AutoplayStart`, the web's resolveAutoplayMarker).
 - **Test speed** (`connection_speed_v1`; the server's buffering-quality design, Connection speed test):
@@ -1642,6 +1651,14 @@ panel follow it. It joins or opens the room over HTTP and keeps the room socket 
   in the sheet, a failed step after it only logged once the room stands. The read of the server's rooms an attach
   starts is waited for by nobody, so it catches everything too, and `WatchPartyFeature` drops an answer read for the
   server and profile before.
+
+## Scheduled tasks
+
+`AdminTasksViewModel` keeps visible tasks separate from the activity indicator's internal workers. Its page reads
+the list or the open task every 30 seconds, every 3 during a run. It keeps row identities across updates, suspends
+polling during edits and cancels the visit on exit. Each command carries the opening account and profile and makes a
+single attempt. Schedule edits require a strong ETag from a separate read. A conflict preserves the draft and requires
+the administrator to review and accept a new revision before submitting again.
 
 ## Server activity
 

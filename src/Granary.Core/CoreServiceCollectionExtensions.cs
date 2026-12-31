@@ -290,6 +290,8 @@ public static class CoreServiceCollectionExtensions
         services.AddSingleton<AdminSidebarViewModel>();
         services.AddSingleton<ServerActivityViewModel>();
         services.AddTransient<AdminDashboardViewModel>();
+        services.AddTransient<AdminTasksApi>();
+        services.AddTransient<AdminTasksViewModel>();
         services.AddTransient<AdminActivityViewModel>();
         services.AddTransient<AdminInsightsViewModel>();
         services.AddTransient<InsightReportsViewModel>();
@@ -297,6 +299,8 @@ public static class CoreServiceCollectionExtensions
         services.AddTransient<AdminNewUserViewModel>();
         services.AddTransient<AdminRequestsViewModel>();
         services.AddTransient<AdminUserDeleteViewModel>();
+        services.AddTransient<AdminDiagnosticsApi>();
+        services.AddTransient<AdminDiagnosticsViewModel>();
         services.AddTransient<AdminUserDetailViewModel>();
         services.AddTransient<AdminPasswordResetViewModel>();
         services.AddTransient<AdminUserSessionsViewModel>();
