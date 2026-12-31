@@ -9,6 +9,7 @@ using Granary.Core.Api.Profiles;
 using Granary.Core.Auth;
 using Granary.Core.Downloads;
 using Granary.Core.Playback;
+using Granary.Core.Servers;
 using Granary.Core.Texts;
 using Microsoft.Extensions.Logging;
 
@@ -41,6 +42,7 @@ public sealed partial class SidebarViewModel : ObservableObject, IDisposable
     private static readonly TimeSpan AudioDelayWait = TimeSpan.FromSeconds(2);
 
     private readonly ISessionManager _session;
+    private readonly IServerRegistry _servers;
     private readonly ProfilesApi _profiles;
     private readonly VisibleLibraries _libraries;
     private readonly INavigationService _navigation;
@@ -57,6 +59,7 @@ public sealed partial class SidebarViewModel : ObservableObject, IDisposable
 
     public SidebarViewModel(
         ISessionManager session,
+        IServerRegistry servers,
         ProfilesApi profiles,
         VisibleLibraries libraries,
         INavigationService navigation,
@@ -67,6 +70,7 @@ public sealed partial class SidebarViewModel : ObservableObject, IDisposable
         DownloadSignOut? downloads = null)
     {
         _session = session;
+        _servers = servers;
         _profiles = profiles;
         _libraries = libraries;
         _navigation = navigation;
@@ -76,6 +80,8 @@ public sealed partial class SidebarViewModel : ObservableObject, IDisposable
         _audioDelay = audioDelay;
         _downloads = downloads;
         _session.Changed += OnSessionChanged;
+        _servers.Changed += OnServersChanged;
+        ShowOtherServers();
     }
 
     [ObservableProperty]
@@ -126,10 +132,16 @@ public sealed partial class SidebarViewModel : ObservableObject, IDisposable
     [ObservableProperty]
     public partial bool IsAdmin { get; private set; }
 
+    /// <summary>More than one server is saved: the profile menu offers Change server, which one server alone has no use for.</summary>
+    [ObservableProperty]
+    public partial bool HasOtherServers { get; private set; }
+
     /// <summary>Loads what the current session shows; does nothing when that is already shown.</summary>
     public async Task RefreshAsync(CancellationToken cancellationToken = default)
     {
         IsAdmin = _session is { State: SessionState.Ready, Account.IsAdmin: true };
+        // The registry does not announce the list it reads at the start; the session restored from it does.
+        ShowOtherServers();
         if (_session.Account?.Username != _accountShown)
         {
             // The account renamed elsewhere, its server and profile the same (SessionManager.RefreshAccountAsync): its name
@@ -322,10 +334,15 @@ public sealed partial class SidebarViewModel : ObservableObject, IDisposable
     public void Dispose()
     {
         _session.Changed -= OnSessionChanged;
+        _servers.Changed -= OnServersChanged;
         _readAgain?.Dispose();
     }
 
     private void OnSessionChanged(object? sender, EventArgs e) => _dispatcher.Post(() => _ = RefreshSafelyAsync());
+
+    private void OnServersChanged(object? sender, EventArgs e) => _dispatcher.Post(ShowOtherServers);
+
+    private void ShowOtherServers() => HasOtherServers = _servers.Servers.Count > 1;
 
     private async Task RefreshSafelyAsync()
     {

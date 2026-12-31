@@ -33365,6 +33365,18 @@
       "value": "Good for"
     }
   ],
+  "web.collections.page.emptyAll": [
+    {
+      "type": 0,
+      "value": "There are no collections yet."
+    }
+  ],
+  "web.collections.page.emptyMine": [
+    {
+      "type": 0,
+      "value": "You haven't made any collections yet."
+    }
+  ],
   "web.collections.page.filterAll": [
     {
       "type": 0,
@@ -33375,6 +33387,24 @@
     {
       "type": 0,
       "value": "Show"
+    }
+  ],
+  "web.collections.page.filterMine": [
+    {
+      "type": 0,
+      "value": "Mine"
+    }
+  ],
+  "web.collections.page.filterServer": [
+    {
+      "type": 0,
+      "value": "Server"
+    }
+  ],
+  "web.collections.page.filterShared": [
+    {
+      "type": 0,
+      "value": "Shared"
     }
   ],
   "web.collections.page.loadMore": [
@@ -33419,6 +33449,22 @@
     {
       "type": 0,
       "value": "Collections"
+    }
+  ],
+  "web.collections.page.wallAll": [
+    {
+      "type": 0,
+      "value": "All collections"
+    }
+  ],
+  "web.collections.page.wallLibrary": [
+    {
+      "type": 1,
+      "value": "library"
+    },
+    {
+      "type": 0,
+      "value": " collections"
     }
   ],
   "web.collections.page.wallMine": [
