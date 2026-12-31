@@ -25,24 +25,19 @@
     </UserControl.Resources>
 
     <StackPanel Spacing="20">
-        <Grid ColumnSpacing="16">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="Auto" />
-            </Grid.ColumnDefinitions>
-            <StackPanel Spacing="4">
-                <TextBlock Style="{StaticResource SiloSettingsPageTitleStyle}" TextWrapping="Wrap" Text="{x:Bind t:AppText.Get('web.admin.diagnostics.page.title')}" />
-                <TextBlock Style="{StaticResource SiloSettingsMutedTextStyle}" TextWrapping="Wrap" Text="{x:Bind t:AppText.Get('web.admin.diagnostics.page.subtitle')}" />
-            </StackPanel>
-            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="20" VerticalAlignment="Center">
-                <ToggleSwitch x:Name="Uploads" IsEnabled="{x:Bind ViewModel.CanToggle, Mode=OneWay}"
-                              Toggled="OnUploads" OnContent="" OffContent="" />
-                <StackPanel VerticalAlignment="Center" Spacing="4">
-                    <TextBlock Style="{StaticResource FilterLabel}" CharacterSpacing="200" Text="{x:Bind local:AdminDiagnosticsView.Upper('web.admin.diagnostics.page.retention')}" />
-                    <TextBlock Text="{x:Bind ViewModel.Retention, Mode=OneWay}" HorizontalAlignment="Right" />
+        <controls:PageHeader Margin="0,0,0,12" Title="{x:Bind t:AppText.Get('web.admin.diagnostics.page.title')}"
+                             Subtitle="{x:Bind t:AppText.Get('web.admin.diagnostics.page.subtitle')}">
+            <controls:PageHeader.Actions>
+                <StackPanel Orientation="Horizontal" Spacing="20">
+                    <ToggleSwitch x:Name="Uploads" IsEnabled="{x:Bind ViewModel.CanToggle, Mode=OneWay}"
+                                  Toggled="OnUploads" OnContent="" OffContent="" />
+                    <StackPanel VerticalAlignment="Center" Spacing="4">
+                        <TextBlock Style="{StaticResource FilterLabel}" CharacterSpacing="200" Text="{x:Bind local:AdminDiagnosticsView.Upper('web.admin.diagnostics.page.retention')}" />
+                        <TextBlock Text="{x:Bind ViewModel.Retention, Mode=OneWay}" HorizontalAlignment="Right" />
+                    </StackPanel>
                 </StackPanel>
-            </StackPanel>
-        </Grid>
+            </controls:PageHeader.Actions>
+        </controls:PageHeader>
         <InfoBar IsOpen="{x:Bind ViewModel.HasBanner, Mode=OneWay}" IsClosable="False" Severity="Informational" Message="{x:Bind ViewModel.Banner, Mode=OneWay}" />
         <InfoBar IsOpen="{x:Bind ViewModel.HasMessage, Mode=OneWay}" IsClosable="False" Severity="{x:Bind local:AdminDiagnosticsView.Severity(ViewModel.IsError), Mode=OneWay}"
                  Message="{x:Bind ViewModel.Message, Mode=OneWay}" />

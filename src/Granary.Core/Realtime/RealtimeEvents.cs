@@ -22,7 +22,7 @@ namespace Granary.Core.Realtime;
 /// own; signed out there is none. An administrator account's connection also asks for the administrator's channels
 /// (<see cref="EventsChannels.Admin"/>), and all its frames go on to <see cref="ServerActivity"/>, which makes the
 /// activity indicator of them; not while the profile has the indicator switched off (<see cref="ActivityIndicatorSetting"/>):
-/// its connection then asks for what everyone's asks for, and the activity follows nothing. News of Live TV goes on to
+/// its connection then asks for everyone's channels, plus scans only while an admin visits Libraries. News of Live TV goes on to
 /// <see cref="LiveTvChanges"/> at once.
 /// </summary>
 /// <remarks>
@@ -63,6 +63,8 @@ public sealed class RealtimeEvents : IDisposable
 
     // An account that is an administrator asks for these too. Whether this profile acts as one is the server's to say:
     // it turns them down otherwise and keeps the connection.
+    private static readonly string[] LibraryChannels = [.. Channels, EventsChannels.Scans];
+    private readonly HashSet<LibraryVisit> _libraryVisits = [];
     private static readonly string[] AdminChannels = [.. Channels, .. EventsChannels.Admin];
 
     // Set while this class reports, so its own reports are not taken for the app's.
@@ -321,6 +323,50 @@ public sealed class RealtimeEvents : IDisposable
         }
     }
 
+    // Silo has no HTTP read for active scans. Use the same lane as the indicator, only while this profile needs it.
+    public IDisposable FollowLibraryScans()
+    {
+        LibraryVisit visit;
+        lock (_gate)
+        {
+            visit = new(this, _session.ActiveServer?.Id, _session.ProfileId);
+            _libraryVisits.Add(visit);
+        }
+        Follow();
+        return visit;
+    }
+
+    private sealed class LibraryVisit(RealtimeEvents owner, string? server, string? profile) : IDisposable
+    {
+        public bool Matches(string serverId, string profileId) => server == serverId && profile == profileId;
+
+        public void Dispose()
+        {
+            lock (owner._gate)
+            {
+                if (!owner._libraryVisits.Remove(this))
+                {
+                    return;
+                }
+            }
+            owner.Follow();
+        }
+    }
+
+    // All three lists are static. Following compares their references so additional visits don't restart the lane.
+    private string[] RequestedChannels(string serverId, string profileId)
+    {
+        if (_session.Account?.IsAdmin != true)
+        {
+            return Channels;
+        }
+        if (_indicator?.IsShownFor(serverId, profileId) != false)
+        {
+            return AdminChannels;
+        }
+        return _libraryVisits.Any(visit => visit.Matches(serverId, profileId)) ? LibraryChannels : Channels;
+    }
+
     private void OnSessionChanged(object? sender, EventArgs e) => Follow();
 
     // The indicator switched on or off in Settings: the connection asks for other channels.
@@ -368,7 +414,7 @@ public sealed class RealtimeEvents : IDisposable
             }
             var following = _session is { State: SessionState.Ready, ActiveServer: { } server, ProfileId: { Length: > 0 } profileId }
                 ? new Following(server.Id, profileId, server.BaseUri,
-                    _session.Account?.IsAdmin == true && _indicator?.IsShownFor(server.Id, profileId) != false)
+                    RequestedChannels(server.Id, profileId))
                 : null;
             if (following == _following)
             {
@@ -381,7 +427,7 @@ public sealed class RealtimeEvents : IDisposable
             // account made or unmade an administrator): what waits to be reported still counts, and so does a server the
             // last connection could not reach. Another viewer starts over: the session's change sends what waits.
             bool isSameViewer = following is not null && _following is not null
-                && following with { FollowsActivity = _following.FollowsActivity } == _following;
+                && following with { Requested = _following.Requested } == _following;
             _following = following;
             if (isSameViewer)
             {
@@ -393,14 +439,18 @@ public sealed class RealtimeEvents : IDisposable
                 _unreachable = false;
             }
             // The activity starts over on the same change the lane is replaced on, and drops what the old one still sends.
-            long feed = _activity.Follow(following is { FollowsActivity: true } ? following.BaseUri : null);
+            long feed = _activity.Follow(following is not null && following.Requested != Channels ? following.BaseUri : null);
             if (following is not null)
             {
                 var next = _lanes();
                 _lane = next;
                 _logger.LogInformation("Following the server's events for the profile");
-                next.Follow(following.BaseUri, following.FollowsActivity ? AdminChannels : Channels, frame =>
+                next.Follow(following.BaseUri, following.Requested, frame =>
                 {
+                    if (following.Requested == LibraryChannels && frame.Type == EventsFrameTypes.Subscribed)
+                    {
+                        frame = frame with { Accepted = frame.Accepted.Where(c => c == EventsChannels.Scans).ToArray() };
+                    }
                     _activity.Handle(feed, frame);
                     Handle(frame, following.ProfileId, next);
                 }, connection =>
@@ -533,5 +583,5 @@ public sealed class RealtimeEvents : IDisposable
 
     // An account made or unmade an administrator, or a profile that switched its indicator, is another following: its
     // connection asks for other channels.
-    private sealed record Following(string ServerId, string ProfileId, Uri BaseUri, bool FollowsActivity);
+    private sealed record Following(string ServerId, string ProfileId, Uri BaseUri, string[] Requested);
 }

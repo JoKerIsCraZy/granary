@@ -7,6 +7,7 @@ using Granary.Core.Api.Auth;
 using Granary.Core.Api.Catalog;
 using Granary.Core.Api.Discovery;
 using Granary.Core.Api.Downloads;
+using Granary.Core.Api.Ebooks;
 using Granary.Core.Api.Events;
 using Granary.Core.Api.Home;
 using Granary.Core.Api.Images;
@@ -40,6 +41,7 @@ using Granary.Core.Updates;
 using Granary.Core.ViewModels;
 using Granary.Core.ViewModels.Admin;
 using Granary.Core.ViewModels.Cards;
+using Granary.Core.ViewModels.Reader;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Logging;
@@ -114,6 +116,7 @@ public static class CoreServiceCollectionExtensions
         services.AddSingleton<ViewModels.Detail.BoxSetLibraries>();
         services.AddTransient<RecommendationsApi>();
         services.AddTransient<CalendarApi>();
+        services.AddTransient<EbookApi>();
         services.AddTransient<NotificationsApi>();
         services.AddTransient<RequestsApi>();
         services.AddTransient<BrandingApi>();
@@ -271,6 +274,7 @@ public static class CoreServiceCollectionExtensions
         services.AddTransient<Granary.Core.ViewModels.Player.AddSubtitlesViewModel>();
         services.AddTransient<Granary.Core.ViewModels.Player.SubtitleAiViewModel>();
         services.AddTransient<ItemDetailViewModel>();
+        services.AddTransient<ReaderViewModel>();
         services.AddTransient<BoxSetViewModel>();
         // One writer per title's stars for the whole app, so a title's page opened again joins the writes still on their way.
         services.AddSingleton<ViewModels.Detail.RatingWrites>();
@@ -297,8 +301,12 @@ public static class CoreServiceCollectionExtensions
         services.AddTransient<AdminTasksViewModel>();
         services.AddTransient<AdminActivityViewModel>();
         services.AddTransient<AdminInsightsViewModel>();
+        services.AddTransient<AdminLogsApi>();
+        services.AddTransient<AdminLogsViewModel>();
         services.AddTransient<InsightReportsViewModel>();
         services.AddTransient<AdminUsersViewModel>();
+        services.AddTransient<AdminLibrariesApi>();
+        services.AddTransient<AdminLibrariesViewModel>();
         services.AddTransient<AdminNewUserViewModel>();
         services.AddTransient<AdminRequestsViewModel>();
         services.AddTransient<AdminUserDeleteViewModel>();
@@ -308,8 +316,12 @@ public static class CoreServiceCollectionExtensions
         services.AddTransient<AdminPasswordResetViewModel>();
         services.AddTransient<AdminUserSessionsViewModel>();
         services.AddTransient<AdminInvitationsViewModel>();
+        services.AddTransient<AdminDevicesApi>();
+        services.AddTransient<AdminDevicesViewModel>();
         services.AddTransient<AdminNewInvitationViewModel>();
         services.AddTransient<AdminInviteCodesViewModel>();
+        services.AddTransient<AdminDownloadsApi>();
+        services.AddTransient<AdminDownloadsViewModel>();
         return services;
     }
 

@@ -31,17 +31,16 @@ public sealed class PersonalListViewModelTests
     private string LastQuery => _harness.Queries(CatalogPath)[^1];
 
     [Theory]
-    [InlineData("favorites", "Favorites", "Movies and shows you've marked as favorites.", "List Order")]
-    [InlineData("watchlist", "Watchlist", "Things you've saved to watch later.", "List Order")]
-    [InlineData("history", "History", "Everything you've recently watched.", "Watch History")]
-    public async Task AList_ShowsInItsOwnOrder(string source, string title, string description, string order)
+    [InlineData("favorites", "Favorites", "List Order")]
+    [InlineData("watchlist", "Watchlist", "List Order")]
+    [InlineData("history", "History", "Watch History")]
+    public async Task AList_ShowsInItsOwnOrder(string source, string title, string order)
     {
         var list = Create();
 
         await list.ActivateAsync(source);
 
         Assert.Equal(title, list.Title);
-        Assert.Equal(description, list.Description);
         Assert.Equal(order, list.SortLabel);
         Assert.False(list.IsOrderShown);
         Assert.StartsWith($"source={source}&limit=60&", LastQuery, StringComparison.Ordinal);
@@ -105,7 +104,6 @@ public sealed class PersonalListViewModelTests
         await list.ShowCollectionAsync(new CollectionRouteParameter(CatalogSources.LibraryCollection, "s1", "Oscar Winners", "1"));
 
         Assert.Equal("Oscar Winners", list.Title);
-        Assert.Equal("Refine the archive by type, era, rating, or genre.", list.Description);
         Assert.Equal("Collection Order", list.SortLabel);
         Assert.StartsWith("source=library_collection&library_id=1&collection_id=s1&limit=60&", LastQuery, StringComparison.Ordinal);
 

@@ -897,6 +897,8 @@ public sealed class RemoteReceiverTests : IAsyncDisposable
         var (first, firstServing) = await _harness.HelloAsync(deviceId: "phone-1");
         var (second, _) = await _harness.HelloAsync(deviceId: "phone-2");
         await first.NextAsync("state");
+        // Listed once it has its state; until then the list below can be empty.
+        await second.NextAsync("state");
 
         await Receiver.DisconnectAsync(1);
 
