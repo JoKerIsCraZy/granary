@@ -9,6 +9,7 @@ using Granary.Core.Api.Discovery;
 using Granary.Core.Api.Downloads;
 using Granary.Core.Api.Events;
 using Granary.Core.Api.Images;
+using Granary.Core.Api.LiveTv;
 using Granary.Core.Api.Notifications;
 using Granary.Core.Api.Playback;
 using Granary.Core.Settings;
@@ -25,6 +26,7 @@ using Granary.Core.Auth.External;
 using Granary.Core.Controller;
 using Granary.Core.Downloads;
 using Granary.Core.Http;
+using Granary.Core.LiveTv;
 using Granary.Core.Overlays;
 using Granary.Core.Playback;
 using Granary.Core.Playback.Themes;
@@ -250,6 +252,7 @@ public static class CoreServiceCollectionExtensions
         services.AddSingleton<NotificationBadge>();
         services.AddTransient<NotificationsViewModel>();
         services.AddSingleton<RequestsFeature>();
+        AddLiveTv(services);
         services.AddSingleton<WatchPartyFeature>();
         services.AddTransient<Granary.Core.ViewModels.WatchParty.WatchPartyHubViewModel>();
         services.AddTransient<Granary.Core.ViewModels.WatchParty.WatchPartyRoomViewModel>();
@@ -354,6 +357,19 @@ public static class CoreServiceCollectionExtensions
             var preferences = sp.GetRequiredService<IPlaybackDevicePreferences>();
             return new AutoPlayStreak(() => preferences.PassoutThreshold);
         });
+    }
+
+    // Live TV (docs/api-contract.md, 7.21). The clock, the zone and the page's choices are the profile's for the whole app.
+    private static void AddLiveTv(IServiceCollection services)
+    {
+        services.AddTransient<LiveTvApi>();
+        services.AddSingleton<LiveTvClock>();
+        services.AddSingleton<LiveTvChanges>();
+        services.AddSingleton<LiveTvFeature>();
+        services.AddSingleton<LiveTvTimeZone>();
+        services.AddSingleton(sp => new LiveTvChoices(LiveTvChoices.DefaultPath, sp.GetRequiredService<ISessionManager>(),
+            sp.GetRequiredService<ILogger<LiveTvChoices>>()));
+        services.AddTransient<ViewModels.LiveTv.LiveTvViewModel>();
     }
 
     // The server's events for the signed-in profile (docs/api-contract.md, 12): one connection for as long as the app runs.

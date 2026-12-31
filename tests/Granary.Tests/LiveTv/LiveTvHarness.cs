@@ -1,0 +1,186 @@
+using System.Net;
+using System.Web;
+using Granary.Core.Api.Images;
+using Granary.Core.Api.LiveTv;
+using Granary.Core.LiveTv;
+using Granary.Core.ViewModels.LiveTv;
+using Granary.Tests.Browse;
+using Granary.Tests.Fakes;
+using Granary.Tests.Profiles;
+using Granary.Tests.Settings;
+
+namespace Granary.Tests.LiveTv;
+
+/// <summary>
+/// A ready session on a server with Live TV. <see cref="Channels"/> is the lineup: every read of what is on now answers from it,
+/// filtered as the server does, so a test changes the lineup and sees what the page makes of it.
+/// </summary>
+internal sealed class LiveTvHarness : IDisposable
+{
+    public const string Capabilities = "api/v2/tv/capabilities";
+    public const string OnNow = "api/v2/tv/on-now";
+    public const string ChannelsPath = "api/v2/tv/channels";
+    public const string Collections = "api/v2/tv/collections";
+    public const string Groups = "api/v2/tv/groups";
+
+    private readonly string _folder = Directory.CreateTempSubdirectory("granary-live-tv-").FullName;
+
+    public LiveTvHarness()
+    {
+        Library.Answer(Capabilities, TvPayloads.Available);
+        Library.Silo.OnUrl(HttpMethod.Get, Collections, (_, _) => Named(CollectionList));
+        Library.Silo.OnUrl(HttpMethod.Get, Groups, (_, _) => Named(GroupList));
+        Library.Silo.OnUrl(HttpMethod.Get, OnNow, (url, token) => AnswerAsync(url, token));
+        Library.Silo.OnUrl(HttpMethod.Get, ChannelsPath, (url, _) => ScriptedSilo.Json(HttpStatusCode.OK, TvPayloads.Count(Matching(url).Count, Revision))());
+        Settings.Set(LiveTvTimeZone.Key, "\"UTC\"");
+        Changes = new LiveTvChanges(new ImmediateDispatcher());
+        Api = new LiveTvApi(Library.Silo.Http);
+        Feature = new LiveTvFeature(Library.Session, Api, Changes, Clock, Library.Logs.For<LiveTvFeature>());
+        TimeZone = new LiveTvTimeZone(Settings, Library.Logs.For<LiveTvTimeZone>());
+        Choices = NewChoices();
+        ServerClock = new LiveTvClock(Clock);
+    }
+
+    public LibraryHarness Library { get; } = new();
+
+    public ManualTimeProvider Clock => Library.Clock;
+
+    public DateTimeOffset Now => Clock.GetUtcNow();
+
+    public FakeProfileSettings Settings { get; } = new();
+
+    public LiveTvApi Api { get; }
+
+    public LiveTvChanges Changes { get; }
+
+    public LiveTvFeature Feature { get; }
+
+    public LiveTvTimeZone TimeZone { get; }
+
+    public LiveTvChoices Choices { get; }
+
+    public LiveTvClock ServerClock { get; }
+
+    /// <summary>The lineup's channels, as items of what is on now.</summary>
+    public List<Entry> Channels { get; } = [];
+
+    /// <summary>Which channels each collection holds.</summary>
+    public Dictionary<string, string[]> Members { get; } = [];
+
+    public string Revision { get; set; } = TvPayloads.Revision;
+
+    public string CollectionList { get; set; } = TvPayloads.Collections(0);
+
+    public string GroupList { get; set; } = TvPayloads.NoGroups;
+
+    /// <summary>While set, reads of what is on now wait for it.</summary>
+    public TaskCompletionSource? Gate { get; set; }
+
+    /// <summary>What reads of what is on now answer instead, one after the other.</summary>
+    public Queue<Func<Task<HttpResponseMessage>>> Instead { get; } = [];
+
+    /// <summary>More members of every answer, a partial search say.</summary>
+    public string More { get; set; } = "";
+
+    public string ChoicesPath => Path.Combine(_folder, "live-tv.json");
+
+    public LiveTvChoices NewChoices() => new(ChoicesPath, Library.Session, Library.Logs.For<LiveTvChoices>());
+
+    public LiveTvViewModel Create() => new(Library.Session, Api, Feature, Changes, ServerClock, TimeZone, Choices,
+        new ImageParameterCache(new ImagesApi(Library.Silo.Http), Library.Logs.For<ImageParameterCache>()), Library.Navigation, Clock,
+        Library.Logs.For<LiveTvViewModel>());
+
+    /// <summary>The page, open, with everything it reads at first read.</summary>
+    public async Task<LiveTvViewModel> OpenAsync()
+    {
+        var page = Create();
+        await page.ActivateAsync();
+        await SettleAsync(page);
+        return page;
+    }
+
+    /// <summary>Waits for the lists' reads under way.</summary>
+    public static async Task SettleAsync(LiveTvViewModel page)
+    {
+        await page.Reloading;
+        foreach (var list in page.Shelves.Select(shelf => shelf.List).Append(page.List).OfType<OnNowList>().ToList())
+        {
+            await list.Reading;
+        }
+    }
+
+    /// <summary>Channels c1, c2, … each with an hour's program that started ten minutes ago.</summary>
+    public void Fill(int count)
+    {
+        for (int number = 1; number <= count; number++)
+        {
+            Channels.Add(new Entry($"c{number}", On(number)));
+        }
+    }
+
+    public string On(int number, bool favorite = false, int endsInMinutes = 50) => TvPayloads.Item(
+        TvPayloads.Channel($"c{number}", $"Channel {number}", $"{number}", favorite),
+        TvPayloads.Program($"p{number}", $"Program {number}", Now.AddMinutes(-10), Now.AddMinutes(endsInMinutes)),
+        TvPayloads.Program($"n{number}", $"Next {number}", Now.AddMinutes(endsInMinutes), Now.AddMinutes(endsInMinutes + 30)));
+
+    /// <summary>The queries of the reads of what is on now, without the pictures' widths.</summary>
+    public List<string> Asked() => [.. Library.Queries(OnNow).Select(query => string.Join('&', query.Split('&').Where(part => !part.Contains("_width"))))];
+
+    public void Dispose()
+    {
+        // A save still on its way would write into the folder as it goes.
+        Choices.Saving.Wait(TimeSpan.FromSeconds(10));
+        Directory.Delete(_folder, recursive: true);
+    }
+
+    // Every list of one lineup names the same revision.
+    private Task<HttpResponseMessage> Named(string list) => ScriptedSilo.Json(HttpStatusCode.OK, list.Replace(TvPayloads.Revision, Revision))();
+
+    private async Task<HttpResponseMessage> AnswerAsync(Uri url, CancellationToken token)
+    {
+        if (Gate is { } gate)
+        {
+            await gate.Task.WaitAsync(token);
+        }
+        if (Instead.TryDequeue(out var instead))
+        {
+            return await instead();
+        }
+        var query = HttpUtility.ParseQueryString(url.Query);
+        var matching = Matching(url);
+        int offset = int.TryParse(query["offset"], out int o) ? o : 0;
+        int limit = int.TryParse(query["limit"], out int l) ? l : 50;
+        return await ScriptedSilo.Json(HttpStatusCode.OK, TvPayloads.OnNowPage(matching.Skip(offset).Take(limit).Select(entry => entry.Json), Now, offset,
+            matching.Count, Revision, More))();
+    }
+
+    private List<Entry> Matching(Uri url)
+    {
+        var query = HttpUtility.ParseQueryString(url.Query);
+        IEnumerable<Entry> all = Channels;
+        if (query["channel_id"] is { } id)
+        {
+            all = all.Where(entry => entry.Id == id);
+        }
+        if (query["favorites_only"] == "true")
+        {
+            all = all.Where(entry => entry.Json.Contains("\"favorite\": true"));
+        }
+        if (query["collection_id"] is { } collection)
+        {
+            all = all.Where(entry => Members.GetValueOrDefault(collection, []).Contains(entry.Id));
+        }
+        if (query["uncollected"] == "true")
+        {
+            all = all.Where(entry => !Members.Values.Any(members => members.Contains(entry.Id)));
+        }
+        if (query["q"] is { } search)
+        {
+            all = all.Where(entry => entry.Json.Contains(search, StringComparison.OrdinalIgnoreCase));
+        }
+        return [.. all];
+    }
+
+    /// <summary>One channel with what it shows.</summary>
+    internal sealed record Entry(string Id, string Json);
+}

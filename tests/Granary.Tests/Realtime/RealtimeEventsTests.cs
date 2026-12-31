@@ -2,6 +2,7 @@ using System.Net;
 using Granary.Core.Api.Events;
 using Granary.Core.Api.Notifications;
 using Granary.Core.Auth;
+using Granary.Core.LiveTv;
 using Granary.Core.Playback;
 using Granary.Core.Realtime;
 using Granary.Core.Servers;
@@ -26,6 +27,7 @@ public sealed class RealtimeEventsTests : IAsyncDisposable
     private readonly PlaybackStops _stops = new();
     private readonly RealtimeEvents _events;
     private readonly ServerRecovery _recovery;
+    private readonly List<LiveTvChange> _tv = [];
     private int _recoveries;
 
     public RealtimeEventsTests()
@@ -38,8 +40,10 @@ public sealed class RealtimeEventsTests : IAsyncDisposable
         var notifications = new NotificationsApi(_harness.Silo.Http);
         _badge = new NotificationBadge(_harness.Session, notifications, _harness.Clock, _harness.Logs.For<NotificationBadge>());
         var activity = new ServerActivity(new Granary.Core.Api.Admin.AdminApi(_harness.Silo.Http), _harness.Clock, _harness.Logs.For<ServerActivity>());
+        var tv = new LiveTvChanges(new ImmediateDispatcher());
+        tv.Changed += (_, change) => _tv.Add(change);
         _events = new RealtimeEvents(_harness.Session, Lane, _harness.ViewerState, _stops, _badge, activity, new ImmediateDispatcher(),
-            _harness.Clock, _harness.Logs.For<RealtimeEvents>(), recovery: _recovery);
+            _harness.Clock, _harness.Logs.For<RealtimeEvents>(), recovery: _recovery, tv: tv);
     }
 
     private int Recoveries => Volatile.Read(ref _recoveries);
@@ -214,6 +218,20 @@ public sealed class RealtimeEventsTests : IAsyncDisposable
         _harness.Clock.Advance(RealtimeEvents.SettleDelay);
 
         Assert.Equal([false, false, false], catalogOnly);
+    }
+
+    [Fact]
+    public async Task LiveTvsNews_GoesOnAtOnce_WithTheLineupItNames()
+    {
+        var socket = await StartedAsync();
+
+        await PushedAsync(socket, """{ "type": "snapshot", "channel": "tv", "timestamp": "t", "data": { "lineup_revision": "a" } }""");
+        await PushedAsync(socket, """{ "type": "event", "channel": "tv", "event": "tv.guide_changed", "event_id": "t1", "timestamp": "t", "data": { "lineup_revision": "b" } }""");
+        await PushedAsync(socket, """{ "type": "event", "channel": "tv", "event": "tv.collections_changed", "event_id": "t2", "timestamp": "t", "data": { "lineup_revision": "c" } }""");
+        await PushedAsync(socket, """{ "type": "event", "channel": "tv", "event": "tv.something_else", "event_id": "t3", "timestamp": "t", "data": {} }""");
+
+        // Hiding a collection changes no program.
+        Assert.Equal([new("a", IsSchedule: true), new("b", IsSchedule: true), new("c", IsSchedule: false)], _tv);
     }
 
     [Fact]

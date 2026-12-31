@@ -295,6 +295,9 @@ signIn.withProvider
 
 # More of the player's words, as above under bufferingQuality.autoLimited.
 subtitleSearch.hearingImpaired
+# Live TV's words that every Silo client shares: src/Granary.Core/ViewModels/LiveTv.
+tv.guide.noListings
+tv.search.upcoming
 upNext.endOfPlayback
 upNext.headingFinished
 upNext.onDeck
@@ -4300,6 +4303,87 @@ web.subtitles.upload.upload
 web.subtitles.upload.uploadFailed
 web.subtitles.upload.uploading
 
+# Live TV, in the words of the web's pages/tv and components/tv: src/Granary.Core/LiveTv and ViewModels/LiveTv, LiveTvPage.
+web.tv.block.seconds
+web.tv.cell.timeRange
+web.tv.channel.addFavorite
+web.tv.channel.removeFavorite
+web.tv.collections.empty
+web.tv.collections.hidden
+web.tv.collections.hiddenToast
+web.tv.collections.hiddenToastHint
+web.tv.collections.loadFailed
+web.tv.collections.saveFailed
+web.tv.collections.undoFailed
+web.tv.credit.actor
+web.tv.credit.adapter
+web.tv.credit.commentator
+web.tv.credit.composer
+web.tv.credit.director
+web.tv.credit.editor
+web.tv.credit.guest
+web.tv.credit.presenter
+web.tv.credit.producer
+web.tv.credit.writer
+web.tv.detail.afterThis
+web.tv.detail.live
+web.tv.detail.premiere
+web.tv.detail.starRating
+web.tv.detail.upNext
+web.tv.favorite.saveFailed
+web.tv.groups.all
+web.tv.groups.empty.body
+web.tv.groups.empty.title
+web.tv.groups.emptyWith.body
+web.tv.groups.emptyWith.title
+web.tv.groups.remove
+web.tv.groups.title
+web.tv.guide.channelCount
+web.tv.guide.empty.body
+web.tv.guide.empty.title
+web.tv.guide.emptyCollection.body
+web.tv.guide.emptyCollection.title
+web.tv.guide.emptyFavorites.body
+web.tv.guide.emptyFavorites.title
+web.tv.guide.favorites
+web.tv.guide.tomorrow
+web.tv.kind.documentary
+web.tv.kind.kids
+web.tv.kind.movie
+web.tv.kind.music
+web.tv.kind.news
+web.tv.kind.series
+web.tv.kind.shopping
+web.tv.kind.sports
+web.tv.live.unplayable
+web.tv.onNow.detailsOf
+web.tv.onNow.loadFailed
+web.tv.onNow.new
+web.tv.onNow.reason.noProgram
+web.tv.onNow.seeAll
+web.tv.onNow.seeAllIn
+web.tv.picker.all
+web.tv.picker.collections
+web.tv.picker.find
+web.tv.picker.findCollection
+web.tv.picker.noCollection
+web.tv.picker.none
+web.tv.picker.title
+web.tv.program.titleYear
+web.tv.progress.timeLeft
+web.tv.search.clear
+web.tv.search.empty.body
+web.tv.search.empty.title
+web.tv.timeZone.button
+web.tv.timeZone.description
+web.tv.timeZone.refused
+web.tv.timeZone.saveFailed
+web.tv.title
+web.tv.typeFilter.all
+web.tv.typeFilter.empty.body
+web.tv.typeFilter.empty.title
+web.tv.typeFilter.label
+web.tv.typeFilter.named
 # More of a title's page's words, as above under web.common.toast.subtitles.resetPreferenceFailed.
 web.ui.close
 
