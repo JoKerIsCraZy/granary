@@ -3255,7 +3255,6 @@ web.player.quality.selected
 web.player.quality.sourceFile
 web.player.quality.streamingQuality
 web.player.quality.title
-web.player.quality.version
 web.player.quality.versionPlaying
 web.player.quality.versionRequested
 
