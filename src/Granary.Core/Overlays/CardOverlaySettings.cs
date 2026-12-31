@@ -42,8 +42,10 @@ public sealed partial class CardOverlaySettings : ObservableObject
     private (string? ServerId, string? ProfileId)? _readFor;
     private string? _serverFor;
     private int _loads;
-    // Counts the viewer's changes: a read that began before one does not put the old values back.
+    // Counts the viewer's changes, to the administrators' badges apart: a read that began before one does not put the old
+    // values back, and what it read of the other still counts.
     private int _edits;
+    private int _customEdits;
     private int? _manifestRevision;
     private IReadOnlySet<string> _storedIds = new HashSet<string>();
     private bool _storedStyles;
@@ -54,6 +56,8 @@ public sealed partial class CardOverlaySettings : ObservableObject
     // The profile whose changes to the administrators' badges are known, and whether it has any.
     private (string? ServerId, string? ProfileId)? _customReadFor;
     private bool _hasCustomChoice;
+    // Whether the profile chose the built-in badges, or whether they show, as far as last read.
+    private bool _hasBuiltInChoice;
     // The saves, one after another; a later change of the same setting carries the earlier ones.
     private Task _saves = Task.CompletedTask;
     private readonly Dictionary<string, int> _saveGenerations = new(StringComparer.Ordinal);
@@ -153,6 +157,7 @@ public sealed partial class CardOverlaySettings : ObservableObject
         }
         _edits++;
         Prefs = next;
+        _hasBuiltInChoice = true;
         HasOverride = true;
         Shown = IsEnabled ? Drawn(next) : null;
         _storedIds = storable.Items.Keys.ToHashSet(StringComparer.Ordinal);
@@ -166,7 +171,7 @@ public sealed partial class CardOverlaySettings : ObservableObject
         {
             return Task.CompletedTask;
         }
-        _edits++;
+        _customEdits++;
         Custom = next;
         _hasCustomChoice = true;
         HasOverride = true;
@@ -182,6 +187,7 @@ public sealed partial class CardOverlaySettings : ObservableObject
         }
         _edits++;
         IsEnabled = enabled;
+        _hasBuiltInChoice = true;
         HasOverride = true;
         Shown = enabled ? Drawn(Prefs) : null;
         return Working = QueueSave(EnabledKey, enabled ? True : False);
@@ -293,6 +299,7 @@ public sealed partial class CardOverlaySettings : ObservableObject
     private async Task LoadAsync(Uri server, (string? ServerId, string? ProfileId) key, int load)
     {
         int edits = _edits;
+        int customEdits = _customEdits;
         OverlayConfig? config = null;
         EffectiveSettings? effective = null;
         bool knowsKeys = true;
@@ -368,28 +375,30 @@ public sealed partial class CardOverlaySettings : ObservableObject
         {
             ListImages(server, config.Images ?? []);
         }
-        ShowCustom(key, config, custom, supportsCustom, keepsPrefs: edits != _edits);
+        ShowCustom(key, config, custom, supportsCustom, keepsPrefs: customEdits != _customEdits);
         if (readFailed)
         {
             // The next refresh, or the next profile, reads again; until then what shows stays.
             _loadedFor = null;
             if (_readFor == key)
             {
+                HasOverride = _hasBuiltInChoice || _hasCustomChoice;
                 Redraw();
                 return;
             }
             // Never read for this profile: the server's defaults stand in, and editing waits, as it would overwrite a
             // choice not seen.
             CanEdit = false;
-            HasOverride = _hasCustomChoice;
             if (edits == _edits)
             {
+                _hasBuiltInChoice = false;
                 Show(CardOverlayPrefs.ParseText(config?.Defaults), config?.Enabled != false);
             }
             else
             {
                 Redraw();
             }
+            HasOverride = _hasBuiltInChoice || _hasCustomChoice;
             return;
         }
         _readFor = key;
@@ -405,8 +414,8 @@ public sealed partial class CardOverlaySettings : ObservableObject
         bool enabled = effective?.Find(EnabledKey) is { ValueKind: JsonValueKind.True or JsonValueKind.False } choice ? choice.GetBoolean() : config?.Enabled != false;
         _storedIds = CardOverlayPrefs.StoredIds(stored);
         _storedStyles = CardOverlayPrefs.StoresStyles(stored);
-        HasOverride = effective?.Items.Any(item => item.Key is PrefsKey or EnabledKey && item.Source == SettingScopes.Profile) == true
-            || _hasCustomChoice;
+        _hasBuiltInChoice = effective?.Items.Any(item => item.Key is PrefsKey or EnabledKey && item.Source == SettingScopes.Profile) == true;
+        HasOverride = _hasBuiltInChoice || _hasCustomChoice;
         Show(prefs, enabled);
     }
 

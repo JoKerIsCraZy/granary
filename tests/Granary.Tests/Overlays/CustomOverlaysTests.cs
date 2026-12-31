@@ -21,6 +21,10 @@ public sealed class CustomOverlaysTests : IDisposable
     private const string CustomPath = "api/v2/settings/values/ui.custom_card_overlays";
     private const string Top = "custom:top-250";
     private const string Awards = "custom:awards";
+    private const string Supported = """{ "api_version": 1, "manifest_revision": 38, "supports_custom_overlays": true }""";
+    private const string OwnPreset = """
+        { "items": [ { "key": "ui.card_overlays", "source": "profile", "value": { "version": 2, "preset": "square", "order": [], "items": {} } } ], "revision": 4 }
+        """;
 
     private static readonly string Logo = new string('a', 64) + ".webp";
     private static readonly string Other = new string('b', 64) + ".webp";
@@ -39,7 +43,7 @@ public sealed class CustomOverlaysTests : IDisposable
               "default_position": "right-edge", "image": "{{Logo}}", "sort_order": 1 }
             """);
         Store(null);
-        _harness.Answer(CapabilitiesPath, """{ "api_version": 1, "manifest_revision": 38, "supports_custom_overlays": true }""");
+        _harness.Answer(CapabilitiesPath, Supported);
         _harness.Answer("api/v2/capabilities/ratings", """{ "state": "available", "sources": [] }""");
         foreach (string path in new[] { PrefsPath, EnabledPath, CustomPath })
         {
@@ -280,6 +284,68 @@ public sealed class CustomOverlaysTests : IDisposable
         await reset;
 
         Assert.DoesNotContain(_harness.Silo.Sent, request => request.Method == HttpMethod.Delete);
+    }
+
+    [Fact]
+    public async Task AChangeToABuiltInBadgeDuringARead_KeepsTheChangesReadToTheServersOnes()
+    {
+        var overlays = await StartAsync();
+        var release = new TaskCompletionSource();
+        _harness.Answer(CapabilitiesPath, LibraryHarness.Held(release, Supported));
+        Store($$"""{ "version": 1, "items": { "{{Top}}": { "enabled": false } } }""");
+
+        var reading = overlays.RefreshAsync();
+        var saving = overlays.SetPrefsAsync(overlays.Prefs with { Preset = OverlayPresetId.Square });
+        release.SetResult();
+        await Task.WhenAll(reading, saving);
+        await overlays.SetCustomAsync(Top, item => item with { Position = OverlayPosition.TopLeft });
+
+        Assert.Equal(OverlayPresetId.Square, overlays.Shown?.Preset);
+        Assert.False(SavedItem(Top).GetProperty("enabled").GetBoolean());
+    }
+
+    [Fact]
+    public async Task AChangeToAServersBadgeDuringARead_KeepsTheBuiltInOnesRead()
+    {
+        var overlays = await StartAsync();
+        var release = new TaskCompletionSource();
+        _harness.Answer(CapabilitiesPath, LibraryHarness.Held(release, Supported));
+        _harness.Answer(EffectivePath, OwnPreset);
+
+        var reading = overlays.RefreshAsync();
+        var saving = overlays.SetCustomAsync(Top, item => item with { Enabled = false });
+        release.SetResult();
+        await Task.WhenAll(reading, saving);
+
+        Assert.Equal(OverlayPresetId.Square, overlays.Shown?.Preset);
+        Assert.Null(Badge(overlays, On(Top)));
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task Reset_FollowsTheChangesRead_AlsoWhenTheBuiltInBadgesAreNot(bool hasOwnPreset)
+    {
+        if (hasOwnPreset)
+        {
+            _harness.Answer(EffectivePath, OwnPreset);
+        }
+        var overlays = await StartAsync();
+        Assert.Equal(hasOwnPreset, overlays.HasOverride);
+
+        // Another client changed one of the server's badges, then took the change back.
+        await ReadOnlyCustomAsync(overlays, """{ "key": "ui.custom_card_overlays", "source": "profile", "value": { "version": 1, "items": {} } }""");
+        Assert.True(overlays.HasOverride);
+        await ReadOnlyCustomAsync(overlays, """{ "key": "ui.custom_card_overlays", "source": "default", "value": null }""");
+        Assert.Equal(hasOwnPreset, overlays.HasOverride);
+    }
+
+    private Task ReadOnlyCustomAsync(CardOverlaySettings overlays, string item)
+    {
+        var custom = ScriptedSilo.Json(System.Net.HttpStatusCode.OK, $$"""{ "items": [ {{item}} ], "revision": 4 }""");
+        var failed = ScriptedSilo.Problem(503, "unavailable");
+        _harness.Silo.OnUrl(HttpMethod.Get, EffectivePath, (uri, _) => uri.Query.Contains("custom", StringComparison.Ordinal) ? custom() : failed());
+        return overlays.RefreshAsync();
     }
 
     [Fact]
