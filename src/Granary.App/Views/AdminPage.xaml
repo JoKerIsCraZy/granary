@@ -2,7 +2,7 @@
 <!--
     The server's administration, as Silo's web opens it for an administrator: the app's sidebar gives way to the admin area's
     own (260 px) with Back to App, the MONITOR and MANAGE pages and the server's build at its foot; the page on the right scrolls,
-    1400 px at most. Granary offers the Dashboard, Activity, Insights, Requests, Issues and Users.
+    1560 px at most. Granary offers the Dashboard, Activity, Insights, Requests, Issues and Users.
 -->
 <Page
     x:Class="Granary.App.Views.AdminPage"
@@ -165,15 +165,15 @@
             </Grid>
         </Border>
 
-        <!-- The page in a column of at most 1400 px, centred, as the settings' page is in theirs. -->
+        <!-- The page in a column of at most 1560 px, centred in a wider window, as the web's PageFrame. -->
         <ScrollViewer x:Name="PageScroller" Grid.Column="1" HorizontalScrollMode="Disabled" HorizontalScrollBarVisibility="Disabled">
-            <Grid>
+            <Grid Padding="40,56,40,64">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="1000*" MaxWidth="1400" />
+                    <ColumnDefinition Width="1000*" MaxWidth="1560" />
                     <ColumnDefinition Width="*" />
                 </Grid.ColumnDefinitions>
-                <ContentControl x:Name="PageHost" Grid.Column="1" Padding="40,40,40,64" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
+                <ContentControl x:Name="PageHost" Grid.Column="1" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
                                 IsTabStop="False" />
             </Grid>
         </ScrollViewer>
