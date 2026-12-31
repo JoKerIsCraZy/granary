@@ -81,8 +81,6 @@ public sealed partial class ProfileEditorViewModel : ObservableObject
         _storedQuality = profile?.MaxPlaybackQuality;
         AdvisoryAges = ProfileAccess.AdvisoryAges();
         PlaybackCeilings = ProfileAccess.PlaybackCeilings();
-        _categories = ProfileAvatarPresets.Categories(target.Server);
-        Categories = [.. _categories.Select(category => new SettingChoice(category.Id, category.Label))];
 
         _applyingKids = true;
         Name = profile?.Name ?? "";
@@ -96,8 +94,6 @@ public sealed partial class ProfileEditorViewModel : ObservableObject
         RequestsAllowed = profile?.MayRequest ?? true;
         _qualityChanged = false;
         _applyingKids = false;
-
-        InitializeAvatar();
     }
 
     /// <summary>The profile being changed; null for a new one.</summary>
