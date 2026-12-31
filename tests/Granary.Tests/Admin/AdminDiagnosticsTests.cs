@@ -190,7 +190,9 @@ public sealed class AdminDiagnosticsTests
     {
         _silo.Map(Single + "/download", _ =>
         {
-            var response = new HttpResponseMessage { Content = new ByteArrayContent(new byte[count]) };
+            // A valid signature lets each case isolate the other check, MIME type or advertised size.
+            byte[] signature = [0x1f, 0x8b, 0x08, 0x00];
+            var response = new HttpResponseMessage { Content = new ByteArrayContent(signature, 0, count) };
             response.Content.Headers.ContentType = new MediaTypeHeaderValue(mime);
             return response;
         });
