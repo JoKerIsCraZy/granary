@@ -132,6 +132,8 @@ public sealed partial class DetailActions : UserControl
 
     private static double PanelHeight(XamlRoot root) => Math.Max(240, root.Size.Height * InfoHeightShare - InfoChrome);
 
+    private string ActionGlyph(bool isBook) => isBook ? "\uE8F1" : "\uF5B0";
+
     // The web's StartPartySheet, in a dialog: it closes once the room opened (or the profile it was for is gone), or with
     // Cancel, which leaves focus where the menu was.
     private async void OnStartWatchPartyClick(object sender, RoutedEventArgs e)

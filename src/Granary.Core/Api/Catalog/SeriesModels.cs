@@ -28,6 +28,9 @@ public sealed record Season
     public string? PosterThumbhash { get; init; }
 
     public WatchRollup? UserData { get; init; }
+
+    /// <summary>The episodes in the library of those the season lists; sent only while the profile's badges include Availability.</summary>
+    public CatalogAvailability? Availability { get; init; }
 }
 
 /// <summary>The episodes of a season.</summary>

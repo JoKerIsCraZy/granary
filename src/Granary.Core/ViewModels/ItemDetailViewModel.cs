@@ -174,8 +174,10 @@ public sealed partial class ItemDetailViewModel : ObservableObject
 
     /// <summary>The item type (open set, <see cref="CatalogItemTypes"/>).</summary>
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(WatchedLabel), nameof(IsEpisode), nameof(ShowsTitleText))]
+    [NotifyPropertyChangedFor(nameof(WatchedLabel), nameof(IsEpisode), nameof(ShowsTitleText), nameof(IsReadable))]
     public partial string Type { get; private set; } = "";
+
+    public bool IsReadable => Type is CatalogItemTypes.Ebook or CatalogItemTypes.Manga;
 
     /// <summary>The item's own title, also the page's heading for screen readers when a logo stands in for it.</summary>
     [ObservableProperty]
@@ -496,6 +498,11 @@ public sealed partial class ItemDetailViewModel : ObservableObject
     {
         if (PlayTargetId is { } target)
         {
+            if (IsReadable)
+            {
+                _navigation.NavigateTo(AppRoute.Reader, target);
+                return;
+            }
             _navigation.NavigateTo(AppRoute.Player, PlayRequest.Resume(target, ChoiceFor(target)));
         }
     }
@@ -773,7 +780,7 @@ public sealed partial class ItemDetailViewModel : ObservableObject
         }
         var action = DetailFacts.PlayAction(item, _watch,
             item.Type == CatalogItemTypes.Season ? _episodes.FirstOrDefault(e => e.Files.Any(f => !f.Unreadable))?.ContentId : null,
-            _playTarget is { } target && target.Id == item.PlayContentId ? target.Code : null);
+            _playTarget is { } target && target.Id == item.PlayContentId ? target.Code : null, _contentId);
         PlayLabel = action.Label;
         PlayResumes = action.Resumes;
         PlayTargetId = action.TargetId;

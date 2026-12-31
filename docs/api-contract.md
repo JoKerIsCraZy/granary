@@ -665,28 +665,40 @@ Profile and device settings live on the server (manifest
 The web's card overlays (`web/src/lib/overlays`, `hooks/useOverlayPrefs.ts`), which Granary reads and edits the same
 way, so a profile's badges look alike in both.
 
-- `ui.card_overlays` is the document `{ "version": 2, "preset": "classic|minimal|vibrant|pill|square", "order": [ids],
-  "items": { id: { enabled, position: "top-left|top-right|bottom-left|bottom-right", accentColor?, showIcon? } } }`.
+- `ui.card_overlays` is the document `{ "version": 2, "preset": "classic|minimal|vibrant|pill|square|plate|band",
+  "style"?: { size?, shape?, fontWeight?, uppercase?, borderWidth?, shadow?, background?, textColor?, borderColor? },
+  "order": [ids], "items": { id: { enabled, position: "top-left|left-edge|right-edge|bottom-left|bottom-right",
+  accentColor?, showIcon?, image?, valueImages? } } }`.
   Older values are a JSON string of it, or version 1: a flat map of id to `{ enabled, position }`. Read every form;
   write the object. A save replaces the whole document, so keep everything you do not draw, on every level: another
   client chose it. Granary writes back ids, places, a preset and members it does not know as they came
   (`CardOverlayPrefs.Kept`, `KeptItems`, `StoredPreset`, `OverlayItemConfig.StoredPosition`), a place until the viewer
-  picks a corner and a preset until they pick a style. A server known to be below revision 25 refuses the edges, `plate`,
-  `band`, `style` and images, so it is sent none of them, as the web's `overlayPrefsForServer`.
+  picks another and a preset until they pick a style.
+- `style` is the profile's own on top of the preset: `size` 0.75–2, `shape` `pill|rounded|square`, `fontWeight`
+  `regular|semibold|extrabold`, `borderWidth` 0–3, `background` and `borderColor` `#RRGGBBAA`, `textColor` `#RRGGBB`
+  (`OverlayStyle`). A field of another form is left out when drawing and written back as it came.
+- `image` is the reference of an uploaded image (64 hex digits and `.webp`) for the icon's place, `valueImages` up to 32 of
+  them by the value they replace the whole badge for: the API's own (`2160p`, `DV HDR10`; joined by a space on a combined
+  badge). Granary draws both and does not set them yet.
+- A server below revision 25 refuses the edges, `plate`, `band`, `style` and images, so it is sent none of them, a side as the
+  corner over it, as the web's `overlayPrefsForServer`. While the revision is unknown they go only to a server whose own
+  stored document has one.
 - Without a profile value, `GET /api/v2/settings/overlay-config` gives the server's: `{ defaults: JSON string | null,
-  enabled, quick_actions_* }`. Reset deletes both keys (`DELETE /api/v2/settings/values/{key}?scope=profile`); a copy
+  enabled, quick_actions_*, images?: [{ ref, name, url, width, height }] }`. The images are public and never change
+  (`/api/v2/overlay-images/{ref}`); one no longer listed is not asked for. Reset deletes both keys (`DELETE /api/v2/settings/values/{key}?scope=profile`); a copy
   of the server's values would freeze the profile at them.
 - The server refuses the whole document over one id its settings manifest lacks. `GET
   /api/v2/settings/contract/capabilities` → `{ api_version: 1, manifest_revision }`: `advisory_age` came with revision
-  13, `request_status` with 15. While the revision is unknown, send only ids the server stored before.
+  13, `request_status` with 15, `resolution_hdr_audio` with 26, `availability` with 29. While the revision is unknown, send only ids the server stored before.
 - A server whose effective-settings read refuses the keys (`422`) predates them: show its defaults, offer no editing.
 - Since settings manifest revision 25 a poster's top right corner is the watch status's and no badge's (silo-server
   `docs/architecture/card-overlays.md`, the web's `CardWatchStatus`): a check on a watched title, the episodes left on a
   started series or season (`user_state.watched_count > 0` and `unplayed_count > 0`), nothing otherwise. It is not a
   setting: every poster draws it whether or not badges are on, a wide card never. Granary draws it so; a badge a stored
-  document places `top-right` stands under it. Of that revision Granary does not read yet: the rails `left-edge` and
-  `right-edge` (such a badge is drawn in its registry corner), the presets `plate` and `band`, `style`, and uploaded
-  badge images.
+  document places `top-right` moves to the right edge, as on the web.
+- `availability` reads a card's `availability { have, total }`: a series' complete seasons of those that have aired, a
+  season's episodes in the library of those it lists. The server sends it only while the profile's badges include it, so
+  cards read before it was turned on show it once their page is read again.
 - Rotten Tomatoes badges (`rating_rt`, `rating_rt_audience`) are offered only while `GET /api/v2/capabilities/ratings`
   lists their source (`rt_critic`, `rt_audience`); a server without the operation (`404`) shows none.
 
@@ -852,15 +864,24 @@ Settings → Profiles, and Add profile on the picker, create, change and delete 
   tokens. When the acting profile's own PIN changes, Granary checks the new PIN once (`verify-pin`) and selects the same
   profile with the new token, as the web's `onSaveSuccess` does for a newly set one; a removed PIN needs no token.
 - **Preset pictures** (silo-server `docs/images-api.md`, "Profile avatars"). A server that reports
-  `farm_avatars_supported` takes `preset:farm-<id>` and answers the same reference with `avatar_source: preset` and
-  `avatar_url` `/profile-avatars/farm-<id>.png`. The ids, by the web's categories (`lib/profile-avatars.ts`): Animals
-  `cow`, `hen`, `pig`, `sheep`, `horse`, `sheepdog`, `cat`, `duck`, `goat`, `donkey`, `rabbit`, `alpaca`; Farmers `bea`,
-  `otis`, `june`, `kit`, `dev`, `rosa`, `max`, `malik`, `hana`, `samir`, `lou`, `amina`, `tala`, `luis`, `mei`, `arun`;
-  Harvest `corn`, `pumpkin`, `apple`, `carrot`; Buildings `barn`, `silo`, `windmill`, `farmhouse`; Machines `tractor`,
-  `harvester`, `pickup`, `loader`. Such a server maps the presets from before (`dicebear:<style>:<seed>`, `avatar-1` …
-  `avatar-8`) to an animal by profile id, on reads and writes. Without the flag Granary offers no presets, as the web and
-  Silo's apps hide the picker; a profile's stored picture still shows from its `avatar_url` where that is on the server's
-  origin (its own drawings), and a generated one from elsewhere shows the initials.
+  `farm_avatars_supported` takes `preset:farm-<id>` and answers the same reference with `avatar_source: preset` and an
+  `avatar_url`: a signed link `/api/v2/profile-avatars/farm-<id>.<revision>.png?exp=…&sig=…` (the same for up to 72
+  hours, loaded without credentials and cached without its signature), on a server from before them
+  `/profile-avatars/farm-<id>.png`. `GET /api/v2/profiles/avatar-catalog?locale=<tag>` (`getAvatarCatalog`) lists what
+  the editor offers, 72 pictures today: `{ categories: [{ id, label, presets: [{ id, label, url, image_url? }] }] }`,
+  in the order to show them and named in the language asked for, read as the managing profile when the editor opens. A
+  picture loads from `image_url`; without one, or when it is not the server's own `/api/v2/profile-avatars/<id>.`
+  path, from `url`, which must be the public path. A catalog that is empty or has any part missing, doubled or
+  elsewhere is not used in parts. Then, on `404` (a server from before the catalog) and on any other failure Granary
+  offers the first forty with its own names, as the web does. Their ids, by the web's categories
+  (`lib/profile-avatars.ts`): Animals `cow`, `hen`, `pig`, `sheep`, `horse`, `sheepdog`, `cat`, `duck`, `goat`,
+  `donkey`, `rabbit`, `alpaca`; Farmers `bea`, `otis`, `june`, `kit`, `dev`, `rosa`, `max`, `malik`, `hana`, `samir`,
+  `lou`, `amina`, `tala`, `luis`, `mei`, `arun`; Harvest `corn`, `pumpkin`, `apple`, `carrot`; Buildings `barn`,
+  `silo`, `windmill`, `farmhouse`; Machines `tractor`, `harvester`, `pickup`, `loader`. Such a server maps the presets
+  from before (`dicebear:<style>:<seed>`, `avatar-1` … `avatar-8`) to an animal by profile id, on reads and writes.
+  Without the flag Granary offers no presets, as the web and Silo's apps hide the picker; a profile's stored picture
+  still shows from its `avatar_url` where that is on the server's origin (its own drawings), and a generated one from
+  elsewhere shows the initials.
 
 ## 7. Catalog
 
@@ -969,7 +990,8 @@ open string. Useful optional members: `series_id`, `series_title`, `season_numbe
 series/season card), `poster_is_episode_still`, `backdrop_is_episode_still` ([6.6.3](#663-episode-spoilers)),
 `user_state { played, is_favorite, in_watchlist, not_interested, watched_count?, unplayed_count? }` (the two counts
 only on a series or season the profile has not finished: episodes watched, and available episodes not watched; a poster's
-top right corner counts the latter once the former is above 0, [6.6.1](#661-card-badges)),
+top right corner counts the latter once the former is above 0, [6.6.1](#661-card-badges)), `availability { have, total }`
+(what the library has of a series or season, only with its badge on),
 `overlay_summary` (resolution, hdr, codecs, audio channels, …), `badges[]` (`new`; on a Continue Watching or Next Up
 episode `season_premiere`: the first episode of a season after the first, aired in the last 14 days,
 `internal/sections/fetcher.go` `recentSeasonPremiereBadges`), `rating_imdb`,
@@ -1004,6 +1026,10 @@ episode `season_premiere`: the first episode of a season after the first, aired 
   "collections": LibraryCollectionCard[] }] }`, each library cut to its first few; the rest come from that library's
   `GET /api/v2/library/{id}/collections` (`collections`, same order). A collection in several libraries opens without
   a library id, across all of them.
+- A collection's page reads its head besides the titles: a personal one's `name`, `description` and `creator_profile_id`
+  from `GET /api/v2/collections/{id}`; a server one's `description`, `backdrop_url` (presigned) and `backdrop_thumbhash`
+  from `collections` of `GET /api/v2/library/{id}/collections`, of the library it was opened in, else the first that
+  `GET /api/v2/collections/server` shows it under, else each library that list cuts short.
 - Shuffle uses the server's shuffle operations (10.8). The catalog rejects `sort=random` with `422`.
 
 ### 7.4 Browse: `GET /api/v2/catalog`
@@ -1165,6 +1191,29 @@ server's order, sorted by kind: `content_id`, `kind` (`trailer`, `teaser`, `feat
 `still_thumbhash?`. An extra's `content_id` is a watch target of its own: `GET /api/v2/watch/{id}` (7.8) answers
 `type: "extra"` with the parent's year and art, and `series_id` and `series_title` only for a series' extra. Granary plays
 it as Silo's apps do, from its start (`PlayRequest.FromStart`), and as it is no episode nothing plays next after it.
+
+### 7.6b Books and comics
+
+The ebook feature follows Silo's `docs/ebooks-api.md`. All paths start with `/api/v2/`. Each request
+uses the server, account and profile that opened the book. Silo labels this interface beta.
+
+- `GET capabilities/ebooks` must allow the reader and advertise `reader_files`. Ordered progress, guarded config,
+  annotations and Kindle conversion have independent flags. `GET catalog/items/{id}` supplies the versions. A
+  manga series has separate ebook ids in `manga.chapters`. Each chapter has its own position and annotations.
+- `GET ebooks/{id}/files/{file_id}/read` returns private bytes. File ids stay strings. A conversion failure
+  header means the reply contains the original Kindle file, which Granary cannot typeset. Empty, partial or
+  larger than 512 MiB replies are refused, including when no length was advertised. A minute without a new byte ends
+  a stalled file read. An unreadable or oversized comic page cannot silently change the numbering of later pages.
+- `GET` and `PUT ebooks/{id}/progress` wrap the response in `progress`, absent for a first visit. A write
+  sends `file_id`, `location`, the fraction in `progress` and the UTC millisecond time of the movement in
+  `updated_at`. The server can return a newer event from another device. Its position never moves the open book.
+- `GET ebooks/{id}/reader-config` returns a configuration object and ETag. Each PUT updates the local copy's
+  `config.settings` and sends the complete object with `If-Match`. A conflict or uncertain reply stops writes
+  to this configuration for the rest of the visit.
+- `GET ebooks/{id}/annotations?limit=50` follows `page.next_cursor` while `has_more` is true. POST uses
+  a client UUID, retained for a retry of the same note. PATCH and DELETE on `annotations/{annotation_id}`
+  require the displayed annotation's ETag. A note edit sends only `note`. A highlight records the selected
+  text, fraction, format, file, chapter and offset. It is redrawn only when the saved text matches.
 
 ### 7.7 Series → seasons → episodes
 
@@ -1494,6 +1543,10 @@ web's Dashboard, Activity and Insights. It sends Activity's commands, reads what
 - Playback history drill-downs carry the report's `started_after` and exclusive `started_before`, library, user and
   profile. A movie sets `media_item_id` and a show sets `series_id`. Device links may add `client_name`,
   `device_platform`, `source_video_codec`, `adaptation_reason`, `play_method` and `subtitle_burn_in`.
+- Logs streams `app` or `audit` via `/api/v2/admin/logs/ws`. A single POST to `/api/v2/admin/logs/ws-ticket`
+  supplies a short-lived ticket for the second subprotocol, after `silo.admin-logs.v2`. The URL holds filters
+  only. Reconnect requests a fresh ticket. History reads `GET /api/v2/admin/logs/{app|audit}` and its opaque
+  `page.next_cursor`. The bridge can send numeric IDs while HTTP sends strings.
 - Live Activity consumes the existing sessions channel and periodic reads. Opening the console requests
   `GET /api/v2/admin/logs/app` with `component=ffmpeg`, `playback_session_id` and `limit=12`.
 - `GET /api/v2/admin/dashboard/layout` returns the layout and its ETag. Adding a report uses
@@ -1514,6 +1567,13 @@ web's Dashboard, Activity and Insights. It sends Activity's commands, reads what
   "buckets": [{ "hour", "direct", "remux", "transcode" }] }`, only the buckets that saw a start; past two days the server
   groups by day. `GET /api/v2/admin/stats/top-activity?days=` → `{ "titles": [{ "media_item_id", "title", "plays",
   "total_seconds" }], "profiles": [{ "profile_id", "profile_name", "user_id", "username", "plays", "total_seconds" }] }`.
+- Devices reads `/api/v2/admin/devices/accounts?limit=100&summary=true` on entry. Further cursors omit the
+  summary. Open a group with `/api/v2/admin/users/{id}/devices`. Search, facets and other groupings read
+  `/api/v2/admin/devices?limit=200` to completion. A detail is keyed by `/api/v2/admin/devices/{user_id}/{device_id}`.
+  DELETE its `connections/{connection_id}/learned-limit` to reset only the learned cap.
+- Device overrides come from GET `/api/v2/admin/users/{id}/settings/values`. Compare the manifest revision from
+  `/api/v2/settings/contract/capabilities` with the key’s first revision. PUT a typed JSON value or DELETE at
+  `settings/values/{key}?scope=profile_device&profile_id=…&device_id=…`. Each write is a single attempt.
 - `GET /api/v2/admin/users?limit=200` → `{ "items": [{ "id", "username", "email", "role", "enabled", "is_owner",
   "created_at", "last_active_at" }], "page" }`. `GET /api/v2/libraries` answers an administrator with each library's
   `enabled`, `paths` and scan state.
@@ -1550,6 +1610,9 @@ web's Dashboard, Activity and Insights. It sends Activity's commands, reads what
   Without `include_hidden` the hidden workers are missing, also while they run. Granary reads `key`, `name`, `state` and
   `progress` for the activity indicator; `name` is the server's English, which the web shows too for a task it has no
   translation for. Source: `silo-server/internal/apiv2/admin_tasks.go`.
+- Admin → Downloads uses the same administrator and profile on every request. Relative to `/api/v2/admin/downloads/`, `GET storage` returns server and node measurements, the budget, retention and ceiling. `GET storage/files`, `devices`, `entries` and `storage/events` use 50-row cursors. Entries must match the requested user, profile and device. History uses `days=0` for all retained data. FFmpeg detail reads `GET /api/v2/admin/logs/app` with `component=ffmpeg`, a playback session ID and `limit=12`.
+- Single-attempt commands under that prefix include `POST preparations/{pause|resume|cancel}`, `storage/files/delete` (with explicit `include_in_use`), `storage/locations/{location}/cleanup` and `storage/locations/{location}/untracked/delete`. `POST revoke` takes either nonempty IDs or the full user/profile/device tuple and a monitor flag. Batches have at most 500 distinct IDs. The server reports per-ID outcomes for file and preparation actions.
+- Editing node storage reads `GET /api/v2/admin/nodes` and sends just the changed overrides to `PUT /api/v2/admin/nodes/{id}` with the strong configuration ETag. Null restores inheritance, a zero budget removes the cap, and custom GB values use decimal bytes. The reply must identify the same node and acknowledge its new version.
 - `GET /api/v2/admin/downloads/preparations?limit=200` (1 to 500) → `{ "counts": { "running", "queued", "retrying",
   "paused", "failed_recent" }, "items": [...] }`: the jobs that turn library files into offline downloads, running
   first, then those waiting to retry, the queue, the paused ones and the failures of the last 24 hours; the counts
@@ -1564,6 +1627,30 @@ web's Dashboard, Activity and Insights. It sends Activity's commands, reads what
   items, the id, state, format, titles and numbers, `output.video_codec` and `output.resolution`, the worker and the
   progress; its pause, resume and cancel are not used. Source:
   `silo-server/internal/apiv2/admin_download_preparations.go`.
+
+#### Library administration
+
+Silo Web's `api/v2/libraries.ts`, `pages/AdminLibraries.tsx` and `components/admin/libraries/` use the following
+routes under `/api/v2`. All are bound to the original server, administrator and profile. Writes use a single attempt.
+
+- `GET libraries` and `libraries/capabilities` supply the editable rows and feature flags. `libraries/realtime-monitoring`
+  and `admin/trickplay/libraries` supply badges. `POST libraries` excludes update-only flags. `PATCH libraries/{id}`
+  includes the episode order only when the user changes it. `POST libraries/reorder` sends all IDs and zero-based
+  positions. `DELETE libraries/{id}` schedules deletion. `PUT` and `DELETE libraries/{id}/poster` manage the poster.
+- `GET admin/filesystem/browse` accepts a path, name prefix and cursor. `GET libraries/provider-defaults` and
+  `GET/PUT libraries/{id}/providers` describe complete provider chains. `capabilities/metadata-ai`,
+  `capabilities/watch-companion` and `admin/ai/providers` govern the optional controls. A translation starts only
+  on an explicit action at `admin/libraries/{id}/metadata-translation`. Its jobs can be listed and cancelled.
+- `POST scan` and `scan/cancel` take a library ID. Scan All invokes `admin/tasks/scan_libraries/run`.
+  `POST libraries/{id}/refresh-metadata` uses quick or full mode. Read `admin/jobs?kind=library_refresh` for progress
+  and `admin/jobs/{id}` for older ongoing jobs off the first page. Use `POST library-jobs/{job_id}/cancel` to stop a cancellable job. Mount checks and guarded cleanup have distinct
+  `check-mount` and `confirm-empty-root-cleanup` actions on the library. Temporary job read failures are retried
+  on the next poll. Only a 404, 405 or 501 for the list suspends polling until a manual refresh.
+- Catalog Health reads `unmatched-items`, `unlinked-episode-files`, `metadata-match-queue`, `roots`, `skipped-roots`
+  and `stale-ids` under `libraries/`. It uses first-page totals, opaque cursors and library-scoped queue details and
+  retry. Ignore and restore use `PUT/DELETE libraries/unmatched-items/{id}/ignore`. Overrides use `libraries/roots/override`.
+  `POST admin/items/{id}/match/search` returns candidates for the current item. Only provider IDs from the chosen
+  result are sent to `match/apply`.
 
 ### 7.16a Accounts
 
@@ -3096,7 +3183,8 @@ Granary (`Realtime/EventsLane`, `Realtime/RealtimeEvents`): one connection per s
 with the window and replaced on a profile or server switch, none while signed out. A profile-bound
 ticket (bearer and profile headers, no body), the protocol and `silo.ticket.<ticket>` offered, `subscribe`
 to `catalog`, `user_state`, `notifications` after `hello`, and for an administrator account also to `sessions`,
-`tasks`, `scans` and `download_preparations` (12.3), unless the profile switched its activity indicator off. The
+`tasks`, `scans` and `download_preparations` (12.3), unless the profile switched its activity indicator off. While off,
+only the Libraries page requests the extra `scans` channel during its visit. The
 server writes `hello` first, before it reads anything, with
 `available_channels`: what this connection may subscribe to (`events_ws.go`, `allowedChannelsForClaims`). Granary asks
 only for the wanted channels that list names; a `hello` without the list, or with none of the wanted channels in it,
@@ -3296,8 +3384,8 @@ with 4001. Sources: `silo-server/internal/api/handlers/events_ws.go` (`allowedCh
 
 Granary (`Realtime/RealtimeEvents`, `Realtime/ServerActivity`) wants `sessions`, `tasks`, `scans` and
 `download_preparations` on every connection of an account whose role is `admin` (not for a profile that switched the
-indicator off in Settings, `Realtime/ActivityIndicatorSetting`: its connection asks for none of them and nothing below
-is read, and switching replaces the connection), asks for those of them the `hello`
+indicator off in Settings, `Realtime/ActivityIndicatorSetting`: its connection then asks only for `scans` during an
+Admin → Libraries visit, and switching replaces the connection), asks for those of them the `hello`
 offers (all of them when it offers nothing to go by, 12), and takes the `channels` of the `subscribed` answer as the
 only say on who is an acting administrator: the activity indicator and its reads exist for the accepted channels, and
 a profile the server does not take as one causes no request and, on a server that says so in its `hello`, no channel

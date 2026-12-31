@@ -24,6 +24,7 @@ public sealed class NavigationService : INavigationService
         [AppRoute.Search] = typeof(SearchPage),
         [AppRoute.Library] = typeof(LibraryPage),
         [AppRoute.Item] = typeof(ItemDetailPage),
+        [AppRoute.Reader] = typeof(ReaderPage),
         [AppRoute.Section] = typeof(SectionPage),
         [AppRoute.Settings] = typeof(SettingsPage),
         [AppRoute.List] = typeof(PersonalListPage),

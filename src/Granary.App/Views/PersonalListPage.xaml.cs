@@ -1,5 +1,6 @@
 using System.Globalization;
 using Granary.Core.Abstractions;
+using Granary.Core.Navigation;
 using Granary.Core.Texts;
 using Granary.Core.ViewModels;
 using Microsoft.Extensions.DependencyInjection;
@@ -25,6 +26,15 @@ public sealed partial class PersonalListPage : Page
         InitializeComponent();
         BuildMenus();
         ViewModel.Grid.Restarted += (_, _) => Scroller.ChangeView(null, 0, null, disableAnimation: true);
+        ViewModel.PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName == nameof(PersonalListViewModel.CollectionBackdrop))
+            {
+                SizeHero();
+            }
+        };
+        Scroller.SizeChanged += (_, _) => SizeHero();
+        Hero.SizeChanged += (_, e) => PlaceBackdrop(e.NewSize.Height);
     }
 
     public PersonalListViewModel ViewModel { get; }
@@ -51,6 +61,12 @@ public sealed partial class PersonalListPage : Page
         ViewModel.Deactivate();
         base.OnNavigatedFrom(e);
     }
+
+    private void SizeHero() => Hero.MinHeight = CollectionHeroLayout.MinHeight(Scroller.ActualHeight, ViewModel.CollectionBackdrop is not null);
+
+    // From the page's top, over the padding above the hero, to behind the menus under it.
+    private void PlaceBackdrop(double heroHeight) =>
+        Backdrop.Height = ((Thickness)Application.Current.Resources["SiloPagePadding"]).Top + heroHeight + CollectionHeroLayout.BackdropBelow;
 
     // Instance methods because x:Bind function bindings call them on the page.
     public bool Not(bool value) => !value;
@@ -96,12 +112,16 @@ public sealed partial class PersonalListPage : Page
     public string TitlesTabName(int count, bool needsAttention) =>
         AppText.Get("granary.watchlist.titlesTabName", ("count", count), ("attention", needsAttention ? "yes" : "no"));
 
-    public string CountText(int total) => AppText.Number(total);
+    /// <summary>
+    /// "18 results", as the web's under the title; a blank line until the count is known, and on the watchlist's second tab,
+    /// whose titles it does not count.
+    /// </summary>
+    public string CountLine(bool showsLibrary, bool ready, bool empty, int total) =>
+        showsLibrary && (ready || empty) ? AppText.Get("web.catalog.page.resultCount", ("count", total), ("shown", AppText.Number(total))) : " ";
 
-    // The web's count beside the list's name: the number big, its noun small and in capitals as its CSS shows it.
-    public string CountLabel(int total) => AppText.Upper(AppText.Get("web.catalog.page.resultNoun", ("count", total)));
-
-    public string CountName(int total) => AppText.Get("web.catalog.page.resultCount", ("count", total), ("shown", CountText(total)));
+    /// <summary>"36 titles" after a collection's menus; nothing until the count is known.</summary>
+    public string TitleCount(bool ready, bool empty, int total) =>
+        ready || empty ? AppText.Get("web.catalog.page.titleCount", ("count", total), ("shown", AppText.Number(total))) : "";
 
     public string ScopeName(string label) => AppText.Get("granary.lists.scopeName", ("scope", label));
 

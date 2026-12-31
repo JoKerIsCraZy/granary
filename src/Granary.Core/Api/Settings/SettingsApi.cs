@@ -33,7 +33,11 @@ public static class SettingScopes
 
 /// <summary><c>GET /api/v2/settings/overlay-config</c>: the server's card badge defaults, which a profile without a choice follows.</summary>
 /// <param name="Defaults">The administrator's badge document, as a JSON string; null when none is set.</param>
-public sealed record OverlayConfig(string? Defaults, bool Enabled);
+/// <param name="Images">The images administrators uploaded for badges; null from a server before them.</param>
+public sealed record OverlayConfig(string? Defaults, bool Enabled, IReadOnlyList<OverlayConfigImage>? Images = null);
+
+/// <param name="Ref">What a badge document names the image by; its <paramref name="Url"/> never changes what it shows.</param>
+public sealed record OverlayConfigImage(string? Ref, string? Name, string? Url, int Width, int Height);
 
 /// <summary><c>GET /api/v2/settings/contract/capabilities</c>: which settings the server knows.</summary>
 /// <param name="SupportsDeviceRename">A device can be given a name of the profile's own (<c>PATCH /api/v2/devices/{device_id}</c>).</param>

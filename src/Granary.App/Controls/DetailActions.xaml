@@ -80,7 +80,7 @@
             <Button x:Name="PlayButton" Style="{StaticResource HeroPrimaryButtonStyle}" Command="{x:Bind ViewModel.PlayCommand, Mode=OneWay}"
                     AutomationProperties.Name="{x:Bind ViewModel.PlayButtonText, Mode=OneWay}">
                 <StackPanel Orientation="Horizontal" Spacing="12">
-                    <FontIcon x:Name="PlayIcon" Glyph="&#xF5B0;" FontSize="20" />
+                    <FontIcon x:Name="PlayIcon" Glyph="{x:Bind ActionGlyph(ViewModel.IsReadable), Mode=OneWay}" FontSize="20" />
                     <TextBlock Text="{x:Bind ViewModel.PlayButtonText, Mode=OneWay}" />
                 </StackPanel>
             </Button>

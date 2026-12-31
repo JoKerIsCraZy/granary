@@ -59,6 +59,12 @@
       "value": "年"
     }
   ],
+  "collections.collection": [
+    {
+      "type": 0,
+      "value": "コレクション"
+    }
+  ],
   "common.back": [
     {
       "type": 0,
@@ -1001,16 +1007,58 @@
       "value": "視聴済みのダウンロードを保持"
     }
   ],
+  "settingsManifest.nav.primary_menu.description": [
+    {
+      "type": 0,
+      "value": "同じ種類のクライアントで共有される、表示する移動先とその順序です。"
+    }
+  ],
+  "settingsManifest.nav.primary_menu.label": [
+    {
+      "type": 0,
+      "value": "メインメニュー"
+    }
+  ],
+  "settingsManifest.playback.audio_language.description": [
+    {
+      "type": 0,
+      "value": "Siloが最初に再生する音声の言語を選択します。「元の言語」を選ぶと、各タイトルが制作された言語になります。"
+    }
+  ],
+  "settingsManifest.playback.audio_language.label": [
+    {
+      "type": 0,
+      "value": "優先する音声の言語"
+    }
+  ],
   "settingsManifest.playback.audio_language.unsetLabel": [
     {
       "type": 0,
       "value": "元の言語"
     }
   ],
+  "settingsManifest.playback.auto_play_next.description": [
+    {
+      "type": 0,
+      "value": "次のエピソードを自動的に続けて再生します。"
+    }
+  ],
   "settingsManifest.playback.auto_play_next.label": [
     {
       "type": 0,
       "value": "次のエピソードを自動再生"
+    }
+  ],
+  "settingsManifest.playback.auto_play_next_preview.description": [
+    {
+      "type": 0,
+      "value": "クレジットの再生中に次のエピソードのプレビューを表示します。"
+    }
+  ],
+  "settingsManifest.playback.auto_play_next_preview.label": [
+    {
+      "type": 0,
+      "value": "次のエピソードをプレビュー"
     }
   ],
   "settingsManifest.playback.auto_skip_credits.description": [
@@ -1023,6 +1071,24 @@
     {
       "type": 0,
       "value": "クレジットを自動スキップ"
+    }
+  ],
+  "settingsManifest.playback.auto_skip_intro.description": [
+    {
+      "type": 0,
+      "value": "Siloがイントロを検出できた場合、自動的にスキップします。"
+    }
+  ],
+  "settingsManifest.playback.auto_skip_intro.label": [
+    {
+      "type": 0,
+      "value": "イントロを自動スキップ"
+    }
+  ],
+  "settingsManifest.playback.auto_skip_recap.description": [
+    {
+      "type": 0,
+      "value": "Siloが「前回までのあらすじ」を検出できた場合、自動的にスキップします。"
     }
   ],
   "settingsManifest.playback.auto_skip_recap.label": [
@@ -1061,6 +1127,66 @@
       "value": "しない"
     }
   ],
+  "settingsManifest.playback.cellular_max_bitrate_kbps.description": [
+    {
+      "type": 0,
+      "value": "モバイルデータ通信などの従量制接続で再生に使うデータ量を制限します。"
+    }
+  ],
+  "settingsManifest.playback.cellular_max_bitrate_kbps.label": [
+    {
+      "type": 0,
+      "value": "モバイル通信の最大ビットレート"
+    }
+  ],
+  "settingsManifest.playback.cellular_preferred_quality.description": [
+    {
+      "type": 0,
+      "value": "モバイルデータ通信などの従量制接続で再生する解像度です。"
+    }
+  ],
+  "settingsManifest.playback.cellular_preferred_quality.label": [
+    {
+      "type": 0,
+      "value": "モバイル通信の画質"
+    }
+  ],
+  "settingsManifest.playback.cellular_preferred_quality.option.1080p": [
+    {
+      "type": 0,
+      "value": "1080p"
+    }
+  ],
+  "settingsManifest.playback.cellular_preferred_quality.option.2160p": [
+    {
+      "type": 0,
+      "value": "2160p / 4K"
+    }
+  ],
+  "settingsManifest.playback.cellular_preferred_quality.option.480p": [
+    {
+      "type": 0,
+      "value": "480p"
+    }
+  ],
+  "settingsManifest.playback.cellular_preferred_quality.option.720p": [
+    {
+      "type": 0,
+      "value": "720p"
+    }
+  ],
+  "settingsManifest.playback.cellular_preferred_quality.option.auto": [
+    {
+      "type": 0,
+      "value": "自動"
+    }
+  ],
+  "settingsManifest.playback.intro_skip_mode.description": [
+    {
+      "type": 0,
+      "value": "イントロが始まったときのSiloの動作です。何もしない、「イントロをスキップ」ボタンを表示する、またはスキップして元に戻す操作を表示する、から選びます。"
+    }
+  ],
   "settingsManifest.playback.intro_skip_mode.label": [
     {
       "type": 0,
@@ -1085,10 +1211,46 @@
       "value": "しない"
     }
   ],
+  "settingsManifest.playback.max_bitrate_kbps.description": [
+    {
+      "type": 0,
+      "value": "再生に使う帯域幅を制限します。制限なしの場合、Siloが選択した解像度に合わせて決めます。"
+    }
+  ],
   "settingsManifest.playback.max_bitrate_kbps.label": [
     {
       "type": 0,
       "value": "最大ビットレート"
+    }
+  ],
+  "settingsManifest.playback.next_up_enabled.description": [
+    {
+      "type": 0,
+      "value": "エピソードの終わり近くに次のエピソードのカードを表示します。"
+    }
+  ],
+  "settingsManifest.playback.next_up_enabled.label": [
+    {
+      "type": 0,
+      "value": "次のエピソードを表示"
+    }
+  ],
+  "settingsManifest.playback.next_up_prompt_seconds.description": [
+    {
+      "type": 0,
+      "value": "エピソードの終了の何秒前に次のエピソードの案内を表示するかを設定します。"
+    }
+  ],
+  "settingsManifest.playback.next_up_prompt_seconds.label": [
+    {
+      "type": 0,
+      "value": "次のエピソードの案内"
+    }
+  ],
+  "settingsManifest.playback.preferred_quality.description": [
+    {
+      "type": 0,
+      "value": "Siloが優先する画質を選択します。"
     }
   ],
   "settingsManifest.playback.preferred_quality.label": [
@@ -1127,6 +1289,18 @@
       "value": "自動"
     }
   ],
+  "settingsManifest.playback.preferred_quality.option.original": [
+    {
+      "type": 0,
+      "value": "オリジナル画質"
+    }
+  ],
+  "settingsManifest.playback.show_forced_subtitles.description": [
+    {
+      "type": 0,
+      "value": "字幕がオフのときでも、外国語のセリフの字幕を表示します。"
+    }
+  ],
   "settingsManifest.playback.show_forced_subtitles.label": [
     {
       "type": 0,
@@ -1157,10 +1331,58 @@
       "value": "マーカーのソースを表示"
     }
   ],
+  "settingsManifest.playback.subtitle_appearance.description": [
+    {
+      "type": 0,
+      "value": "再生中の字幕の表示方法です。"
+    }
+  ],
+  "settingsManifest.playback.subtitle_appearance.label": [
+    {
+      "type": 0,
+      "value": "字幕の外観"
+    }
+  ],
+  "settingsManifest.playback.subtitle_brightness.description": [
+    {
+      "type": 0,
+      "value": "SDR、HDR、Dolby Visionの再生ごとに字幕の明るさを設定します。"
+    }
+  ],
+  "settingsManifest.playback.subtitle_brightness.label": [
+    {
+      "type": 0,
+      "value": "字幕の明るさ"
+    }
+  ],
+  "settingsManifest.playback.subtitle_language.description": [
+    {
+      "type": 0,
+      "value": "Siloが最初に優先する字幕の言語を選択します。"
+    }
+  ],
+  "settingsManifest.playback.subtitle_language.label": [
+    {
+      "type": 0,
+      "value": "優先する字幕の言語"
+    }
+  ],
   "settingsManifest.playback.subtitle_language.unsetLabel": [
     {
       "type": 0,
       "value": "なし"
+    }
+  ],
+  "settingsManifest.playback.subtitle_mode.description": [
+    {
+      "type": 0,
+      "value": "Siloが字幕をオンにするタイミングです。"
+    }
+  ],
+  "settingsManifest.playback.subtitle_mode.label": [
+    {
+      "type": 0,
+      "value": "字幕"
     }
   ],
   "settingsManifest.playback.subtitle_mode.option.always": [
@@ -1193,10 +1415,94 @@
       "value": "音声同期のオフセット"
     }
   ],
+  "settingsManifest.player.dolby_vision_enabled.description": [
+    {
+      "type": 0,
+      "value": "このデバイスでDolby Visionの出力を許可します。"
+    }
+  ],
+  "settingsManifest.player.dolby_vision_enabled.label": [
+    {
+      "type": 0,
+      "value": "Dolby Vision"
+    }
+  ],
+  "settingsManifest.player.dv_profile7_hdr10_fallback.description": [
+    {
+      "type": 0,
+      "value": "このデバイスがProfile 7のソースをネイティブにデコードできない場合、HDR10として再生します。"
+    }
+  ],
+  "settingsManifest.player.dv_profile7_hdr10_fallback.label": [
+    {
+      "type": 0,
+      "value": "Dolby Vision Profile 7のフォールバック"
+    }
+  ],
+  "settingsManifest.player.hdr_enabled.description": [
+    {
+      "type": 0,
+      "value": "このデバイスでHDRの出力を許可します。"
+    }
+  ],
+  "settingsManifest.player.hdr_enabled.label": [
+    {
+      "type": 0,
+      "value": "HDR"
+    }
+  ],
+  "settingsManifest.player.match_frame_rate.description": [
+    {
+      "type": 0,
+      "value": "再生中のコンテンツに合わせてディスプレイのリフレッシュレートを切り替えます。"
+    }
+  ],
+  "settingsManifest.player.match_frame_rate.label": [
+    {
+      "type": 0,
+      "value": "コンテンツのフレームレートに合わせる"
+    }
+  ],
+  "settingsManifest.player.orientation_mode.description": [
+    {
+      "type": 0,
+      "value": "プレーヤーをデバイスの向きに合わせて回転させるかどうかを設定します。"
+    }
+  ],
+  "settingsManifest.player.orientation_mode.label": [
+    {
+      "type": 0,
+      "value": "画面の向き"
+    }
+  ],
+  "settingsManifest.player.orientation_mode.option.landscapeLocked": [
+    {
+      "type": 0,
+      "value": "横向き"
+    }
+  ],
+  "settingsManifest.player.orientation_mode.option.rotateFreely": [
+    {
+      "type": 0,
+      "value": "自由に回転"
+    }
+  ],
   "settingsManifest.player.passout_threshold.label": [
     {
       "type": 0,
       "value": "視聴継続の確認"
+    }
+  ],
+  "settingsManifest.player.playback_speed.description": [
+    {
+      "type": 0,
+      "value": "このデバイスでのデフォルトの再生速度です。"
+    }
+  ],
+  "settingsManifest.player.playback_speed.label": [
+    {
+      "type": 0,
+      "value": "再生速度"
     }
   ],
   "settingsManifest.player.resume_rewind_seconds.description": [
@@ -1211,10 +1517,100 @@
       "value": "再開時に巻き戻す"
     }
   ],
+  "settingsManifest.player.seek_cache_enabled.description": [
+    {
+      "type": 0,
+      "value": "最近再生したセグメントをバッファに保持し、シークを高速化します。"
+    }
+  ],
+  "settingsManifest.player.seek_cache_enabled.label": [
+    {
+      "type": 0,
+      "value": "シークキャッシュ"
+    }
+  ],
+  "settingsManifest.player.sleep_timer_default_minutes.description": [
+    {
+      "type": 0,
+      "value": "スリープタイマーをオンにしたときの初期時間です。0にするとオフのままになります。"
+    }
+  ],
+  "settingsManifest.player.sleep_timer_default_minutes.label": [
+    {
+      "type": 0,
+      "value": "スリープタイマーのデフォルト"
+    }
+  ],
+  "settingsManifest.player.subtitle_sync_ms.description": [
+    {
+      "type": 0,
+      "value": "このプロフィールの字幕を早めたり遅らせたりします。デバイスごとに独自のオフセットを保持できます。"
+    }
+  ],
+  "settingsManifest.player.subtitle_sync_ms.label": [
+    {
+      "type": 0,
+      "value": "字幕の同期オフセット"
+    }
+  ],
+  "settingsManifest.player.video_gravity.description": [
+    {
+      "type": 0,
+      "value": "このデバイスで動画を画面にどう表示するかを設定します。"
+    }
+  ],
+  "settingsManifest.player.video_gravity.label": [
+    {
+      "type": 0,
+      "value": "動画のサイズ"
+    }
+  ],
+  "settingsManifest.player.video_gravity.option.fill": [
+    {
+      "type": 0,
+      "value": "全画面"
+    }
+  ],
+  "settingsManifest.player.video_gravity.option.fit": [
+    {
+      "type": 0,
+      "value": "フィット"
+    }
+  ],
+  "settingsManifest.player.video_gravity.option.stretch": [
+    {
+      "type": 0,
+      "value": "引き伸ばし"
+    }
+  ],
   "settingsManifest.ui.app_language.description": [
     {
       "type": 0,
       "value": "アプリのメニュー、ボタン、メッセージの言語です。音声、字幕、メタデータの言語とは別に設定します。"
+    }
+  ],
+  "settingsManifest.ui.app_language.label": [
+    {
+      "type": 0,
+      "value": "アプリの言語"
+    }
+  ],
+  "settingsManifest.ui.app_language.unsetLabel": [
+    {
+      "type": 0,
+      "value": "デバイスに合わせる"
+    }
+  ],
+  "settingsManifest.ui.card_presentation.description": [
+    {
+      "type": 0,
+      "value": "メディアカードに使用するポスターのサイズです。"
+    }
+  ],
+  "settingsManifest.ui.card_presentation.label": [
+    {
+      "type": 0,
+      "value": "メディアカード"
     }
   ],
   "settingsManifest.ui.date_format.option.auto": [
@@ -1365,6 +1761,12 @@
     {
       "type": 0,
       "value": "デバイスに合わせる"
+    }
+  ],
+  "settingsManifest.ui.title_art.description": [
+    {
+      "type": 0,
+      "value": "タイトルのロゴアートワークがある場合、詳細ページで名前の代わりに使用します。オフの場合、名前は常にテキストで表示されます。"
     }
   ],
   "settingsManifest.ui.title_art.label": [
@@ -2463,6 +2865,628 @@
       }
     }
   ],
+  "web.admin.common.deviceConnections.bufferingAction.accepted": [
+    {
+      "type": 0,
+      "value": "確認後に画質を下げた"
+    }
+  ],
+  "web.admin.common.deviceConnections.bufferingAction.cantLower": [
+    {
+      "type": 0,
+      "value": "画質を下げられなかった"
+    }
+  ],
+  "web.admin.common.deviceConnections.bufferingAction.ignored": [
+    {
+      "type": 0,
+      "value": "バッファリングあり、自動調整オフ"
+    }
+  ],
+  "web.admin.common.deviceConnections.bufferingAction.kept": [
+    {
+      "type": 0,
+      "value": "確認後に画質を維持"
+    }
+  ],
+  "web.admin.common.deviceConnections.bufferingAction.lowered": [
+    {
+      "type": 0,
+      "value": "画質を自動で下げた"
+    }
+  ],
+  "web.admin.common.deviceConnections.bufferingAction.none": [
+    {
+      "type": 0,
+      "value": "バッファリング対応なし"
+    }
+  ],
+  "web.admin.common.deviceConnections.bufferingAction.restored": [
+    {
+      "type": 0,
+      "value": "画質を回復"
+    }
+  ],
+  "web.admin.common.deviceConnections.bufferingAction.timedOut": [
+    {
+      "type": 0,
+      "value": "確認に応答なし"
+    }
+  ],
+  "web.admin.common.deviceConnections.bufferingSeconds": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "バッファリング"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "秒"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.deviceConnections.clearLimit": [
+    {
+      "type": 0,
+      "value": "制限をクリア"
+    }
+  ],
+  "web.admin.common.deviceConnections.direct": [
+    {
+      "type": 0,
+      "value": "ダイレクト"
+    }
+  ],
+  "web.admin.common.deviceConnections.latestPlayback": [
+    {
+      "type": 0,
+      "value": "最新の再生："
+    },
+    {
+      "type": 1,
+      "value": "summary"
+    }
+  ],
+  "web.admin.common.deviceConnections.learnedLimit": [
+    {
+      "type": 0,
+      "value": "バッファリング後に"
+    },
+    {
+      "type": 1,
+      "value": "rate"
+    },
+    {
+      "type": 0,
+      "value": "に制限 · "
+    },
+    {
+      "type": 1,
+      "value": "until"
+    },
+    {
+      "type": 0,
+      "value": "まで"
+    }
+  ],
+  "web.admin.common.deviceConnections.local": [
+    {
+      "type": 0,
+      "value": "ローカルネットワーク"
+    }
+  ],
+  "web.admin.common.deviceConnections.playbackSample": [
+    {
+      "type": 1,
+      "value": "rate"
+    },
+    {
+      "type": 0,
+      "value": "より高速 · 再生中に確認 "
+    },
+    {
+      "type": 1,
+      "value": "seen"
+    }
+  ],
+  "web.admin.common.deviceConnections.probe": [
+    {
+      "type": 5,
+      "value": "lower_bound",
+      "options": {
+        "yes": {
+          "value": [
+            {
+              "type": 1,
+              "value": "transport"
+            },
+            {
+              "type": 0,
+              "value": "で"
+            },
+            {
+              "type": 1,
+              "value": "rate"
+            },
+            {
+              "type": 0,
+              "value": "より高速 · 測定 "
+            },
+            {
+              "type": 1,
+              "value": "measured"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "transport"
+            },
+            {
+              "type": 0,
+              "value": "で"
+            },
+            {
+              "type": 1,
+              "value": "rate"
+            },
+            {
+              "type": 0,
+              "value": " · 測定 "
+            },
+            {
+              "type": 1,
+              "value": "measured"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "web.admin.common.deviceConnections.provider": [
+    {
+      "type": 0,
+      "value": "ネットワークアクセス："
+    },
+    {
+      "type": 1,
+      "value": "provider"
+    }
+  ],
+  "web.admin.common.deviceConnections.remote": [
+    {
+      "type": 0,
+      "value": "リモート接続"
+    }
+  ],
+  "web.admin.common.deviceConnections.stalls": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "停止"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "回"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.deviceConnections.title": [
+    {
+      "type": 0,
+      "value": "接続"
+    }
+  ],
+  "web.admin.common.deviceConnections.transport.cellular": [
+    {
+      "type": 0,
+      "value": "モバイルデータ通信"
+    }
+  ],
+  "web.admin.common.deviceConnections.transport.ethernet": [
+    {
+      "type": 0,
+      "value": "イーサネット"
+    }
+  ],
+  "web.admin.common.deviceConnections.transport.otherNetwork": [
+    {
+      "type": 0,
+      "value": "その他のネットワーク"
+    }
+  ],
+  "web.admin.common.deviceConnections.transport.wifi": [
+    {
+      "type": 0,
+      "value": "Wi-Fi"
+    }
+  ],
+  "web.admin.common.deviceOverrides.anomaly.extreme": [
+    {
+      "type": 0,
+      "value": "デフォルトから大きく離れています（"
+    },
+    {
+      "type": 1,
+      "value": "value"
+    },
+    {
+      "type": 0,
+      "value": "、デフォルトは"
+    },
+    {
+      "type": 1,
+      "value": "default_value"
+    },
+    {
+      "type": 0,
+      "value": "）。元に戻し忘れた回避策の可能性があります。"
+    }
+  ],
+  "web.admin.common.deviceOverrides.anomaly.stale": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "デバイスが"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "日間確認されていません。このオーバーライドは不要になっている可能性があります。"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.deviceOverrides.badge.conflict": [
+    {
+      "type": 0,
+      "value": "競合"
+    }
+  ],
+  "web.admin.common.deviceOverrides.badge.default": [
+    {
+      "type": 0,
+      "value": "デフォルト"
+    }
+  ],
+  "web.admin.common.deviceOverrides.badge.extreme": [
+    {
+      "type": 0,
+      "value": "極端"
+    }
+  ],
+  "web.admin.common.deviceOverrides.badge.profile": [
+    {
+      "type": 0,
+      "value": "プロフィール"
+    }
+  ],
+  "web.admin.common.deviceOverrides.badge.stale": [
+    {
+      "type": 0,
+      "value": "古い"
+    }
+  ],
+  "web.admin.common.deviceOverrides.changeToOverride": [
+    {
+      "type": 0,
+      "value": "変更するとオーバーライドを追加"
+    }
+  ],
+  "web.admin.common.deviceOverrides.conflict.dvFallbackWithoutHdr": [
+    {
+      "type": 0,
+      "value": "HDRのオフと競合しています。このフォールバックはHDRがオンの場合にのみ適用されます。"
+    }
+  ],
+  "web.admin.common.deviceOverrides.conflict.hdrWithDvFallback": [
+    {
+      "type": 0,
+      "value": "上のProfile 7 HDR10フォールバックのオーバーライドと競合しています。"
+    }
+  ],
+  "web.admin.common.deviceOverrides.conflict.skipCreditsWithoutAutoPlay": [
+    {
+      "type": 0,
+      "value": "次のエピソードの自動再生がオフの状態でクレジットをスキップすると、プレーヤーに空白の画面が表示されます。"
+    }
+  ],
+  "web.admin.common.deviceOverrides.edit.customize": [
+    {
+      "type": 0,
+      "value": "カスタマイズ"
+    }
+  ],
+  "web.admin.common.deviceOverrides.edit.json": [
+    {
+      "type": 0,
+      "value": "JSONを編集"
+    }
+  ],
+  "web.admin.common.deviceOverrides.override.notSetTitle": [
+    {
+      "type": 0,
+      "value": "このデバイスではオーバーライドされていません（"
+    },
+    {
+      "type": 1,
+      "value": "source"
+    },
+    {
+      "type": 0,
+      "value": "）"
+    }
+  ],
+  "web.admin.common.deviceOverrides.override.setLabel": [
+    {
+      "type": 0,
+      "value": "オーバーライド済み"
+    }
+  ],
+  "web.admin.common.deviceOverrides.override.setTitle": [
+    {
+      "type": 0,
+      "value": "このデバイスにオーバーライドが設定されています"
+    }
+  ],
+  "web.admin.common.deviceOverrides.reset": [
+    {
+      "type": 0,
+      "value": "リセット"
+    }
+  ],
+  "web.admin.common.deviceOverrides.source.appDefault": [
+    {
+      "type": 0,
+      "value": "アプリのデフォルト"
+    }
+  ],
+  "web.admin.common.deviceOverrides.source.orVaries": [
+    {
+      "type": 5,
+      "value": "scope",
+      "options": {
+        "app_family": {
+          "value": [
+            {
+              "type": 1,
+              "value": "source"
+            },
+            {
+              "type": 0,
+              "value": "、または該当する場合はアプリファミリーの設定"
+            }
+          ]
+        },
+        "device": {
+          "value": [
+            {
+              "type": 1,
+              "value": "source"
+            },
+            {
+              "type": 0,
+              "value": "、または該当する場合はデバイスの設定"
+            }
+          ]
+        },
+        "library": {
+          "value": [
+            {
+              "type": 1,
+              "value": "source"
+            },
+            {
+              "type": 0,
+              "value": "、または該当する場合はライブラリの設定"
+            }
+          ]
+        },
+        "series": {
+          "value": [
+            {
+              "type": 1,
+              "value": "source"
+            },
+            {
+              "type": 0,
+              "value": "、または該当する場合はシリーズの設定"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "source"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "web.admin.common.deviceOverrides.source.profile": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "のプロフィールから"
+    }
+  ],
+  "web.admin.common.deviceOverrides.summary.inherited": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "継承"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.deviceOverrides.summary.overrides": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "オーバーライド"
+            },
+            {
+              "type": 8,
+              "value": "b",
+              "children": [
+                {
+                  "type": 1,
+                  "value": "count_text"
+                }
+              ]
+            },
+            {
+              "type": 0,
+              "value": "件"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.deviceOverrides.summary.resetAll": [
+    {
+      "type": 0,
+      "value": "すべてのオーバーライドをリセット"
+    }
+  ],
+  "web.admin.common.deviceOverrides.summary.suspect": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "要確認"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.deviceOverrides.summary.suspectTitle": [
+    {
+      "type": 0,
+      "value": "このプロフィールに疑わしいオーバーライドがあります。下の強調表示された行を確認してください。"
+    }
+  ],
+  "web.admin.common.deviceOverrides.tabs.label": [
+    {
+      "type": 0,
+      "value": "このデバイスのプロフィール"
+    }
+  ],
+  "web.admin.common.deviceOverrides.tabs.unnamed": [
+    {
+      "type": 0,
+      "value": "名前なし"
+    }
+  ],
+  "web.admin.common.deviceOverrides.value.default": [
+    {
+      "type": 0,
+      "value": "デフォルト"
+    },
+    {
+      "type": 1,
+      "value": "value"
+    }
+  ],
+  "web.admin.common.diagnosticsSection.countError": [
+    {
+      "type": 0,
+      "value": "件数の読み込みエラー"
+    }
+  ],
+  "web.admin.common.diagnosticsSection.countNotLoaded": [
+    {
+      "type": 0,
+      "value": "件数は未読み込み"
+    }
+  ],
   "web.admin.common.downloadAccess.conversionOff": [
     {
       "type": 0,
@@ -2501,6 +3525,1858 @@
     {
       "type": 0,
       "value": "でオンにしてください。"
+    }
+  ],
+  "web.admin.common.folderBrowser.absolutePath": [
+    {
+      "type": 0,
+      "value": "/で始まる絶対パスを使用してください。"
+    }
+  ],
+  "web.admin.common.folderBrowser.addFolders": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "個のフォルダを追加"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.folderBrowser.alreadyAdded": [
+    {
+      "type": 0,
+      "value": "追加済み"
+    }
+  ],
+  "web.admin.common.folderBrowser.alreadyListed": [
+    {
+      "type": 0,
+      "value": "このフォルダはすでにライブラリに登録されています。"
+    }
+  ],
+  "web.admin.common.folderBrowser.browse": [
+    {
+      "type": 0,
+      "value": "参照"
+    }
+  ],
+  "web.admin.common.folderBrowser.browseFailed": [
+    {
+      "type": 0,
+      "value": "フォルダを参照できませんでした"
+    }
+  ],
+  "web.admin.common.folderBrowser.currentFolder": [
+    {
+      "type": 0,
+      "value": "現在のフォルダ"
+    }
+  ],
+  "web.admin.common.folderBrowser.deselect": [
+    {
+      "type": 0,
+      "value": "選択解除"
+    }
+  ],
+  "web.admin.common.folderBrowser.empty": [
+    {
+      "type": 0,
+      "value": "サブフォルダがありません。"
+    }
+  ],
+  "web.admin.common.folderBrowser.loadMore": [
+    {
+      "type": 0,
+      "value": "さらにフォルダを読み込む"
+    }
+  ],
+  "web.admin.common.folderBrowser.restart": [
+    {
+      "type": 0,
+      "value": "フォルダ一覧を再読み込み"
+    }
+  ],
+  "web.admin.common.folderBrowser.select": [
+    {
+      "type": 0,
+      "value": "選択"
+    }
+  ],
+  "web.admin.common.folderBrowser.selectHint": [
+    {
+      "type": 0,
+      "value": "フォルダを選択するか、現在のフォルダを使用"
+    }
+  ],
+  "web.admin.common.folderBrowser.selectedCount": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "個のフォルダを選択中"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.folderBrowser.title": [
+    {
+      "type": 0,
+      "value": "ライブラリのフォルダを参照"
+    }
+  ],
+  "web.admin.common.folderBrowser.up": [
+    {
+      "type": 0,
+      "value": "上へ"
+    }
+  ],
+  "web.admin.common.folderBrowser.useCurrent": [
+    {
+      "type": 0,
+      "value": "現在のフォルダを使用"
+    }
+  ],
+  "web.admin.common.jobHistory.empty": [
+    {
+      "type": 0,
+      "value": "ジョブはまだありません。"
+    }
+  ],
+  "web.admin.common.jobHistory.finished": [
+    {
+      "type": 0,
+      "value": "完了："
+    },
+    {
+      "type": 1,
+      "value": "date"
+    }
+  ],
+  "web.admin.common.jobHistory.jobType.backupRestore": [
+    {
+      "type": 0,
+      "value": "バックアップの復元"
+    }
+  ],
+  "web.admin.common.jobHistory.jobType.catalogExport": [
+    {
+      "type": 0,
+      "value": "カタログのエクスポート"
+    }
+  ],
+  "web.admin.common.jobHistory.jobType.catalogImport": [
+    {
+      "type": 0,
+      "value": "カタログのインポート"
+    }
+  ],
+  "web.admin.common.jobHistory.jobType.deleteLibrary": [
+    {
+      "type": 0,
+      "value": "ライブラリの削除"
+    }
+  ],
+  "web.admin.common.jobHistory.jobType.imageCacheCleanup": [
+    {
+      "type": 0,
+      "value": "画像キャッシュのクリーンアップ"
+    }
+  ],
+  "web.admin.common.jobHistory.jobType.itemRefresh": [
+    {
+      "type": 0,
+      "value": "アイテムの更新"
+    }
+  ],
+  "web.admin.common.jobHistory.jobType.libraryRefresh": [
+    {
+      "type": 0,
+      "value": "ライブラリの更新"
+    }
+  ],
+  "web.admin.common.jobHistory.jobType.storageTransition": [
+    {
+      "type": 0,
+      "value": "ストレージの移行"
+    }
+  ],
+  "web.admin.common.jobHistory.jobType.templateBundleApply": [
+    {
+      "type": 0,
+      "value": "テンプレートバンドルの適用"
+    }
+  ],
+  "web.admin.common.jobHistory.progress": [
+    {
+      "type": 0,
+      "value": "進行状況："
+    },
+    {
+      "type": 1,
+      "value": "progress"
+    }
+  ],
+  "web.admin.common.jobHistory.refresh": [
+    {
+      "type": 0,
+      "value": "ジョブ履歴を更新"
+    }
+  ],
+  "web.admin.common.jobHistory.refreshing": [
+    {
+      "type": 0,
+      "value": "更新中"
+    }
+  ],
+  "web.admin.common.jobHistory.result.cachedObjects": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "キャッシュオブジェクト"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.jobHistory.result.cleanupCanceled": [
+    {
+      "type": 1,
+      "value": "objects"
+    },
+    {
+      "type": 0,
+      "value": "を削除した後にキャンセルされました。"
+    },
+    {
+      "type": 1,
+      "value": "prefixes"
+    },
+    {
+      "type": 0,
+      "value": "は完全にクリーンアップ済み"
+    }
+  ],
+  "web.admin.common.jobHistory.result.cleanupDone": [
+    {
+      "type": 1,
+      "value": "prefixes"
+    },
+    {
+      "type": 0,
+      "value": "にわたって"
+    },
+    {
+      "type": 1,
+      "value": "objects"
+    },
+    {
+      "type": 0,
+      "value": "を削除しました"
+    }
+  ],
+  "web.admin.common.jobHistory.result.cleanupQueued": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "個のディレクトリのキャッシュクリーンアップをキューに追加"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.jobHistory.result.deleted": [
+    {
+      "type": 0,
+      "value": "削除："
+    },
+    {
+      "type": 1,
+      "value": "parts"
+    }
+  ],
+  "web.admin.common.jobHistory.result.deletedEmpty": [
+    {
+      "type": 0,
+      "value": "削除済み（空）"
+    }
+  ],
+  "web.admin.common.jobHistory.result.exported": [
+    {
+      "type": 0,
+      "value": "エクスポート："
+    },
+    {
+      "type": 1,
+      "value": "items"
+    },
+    {
+      "type": 0,
+      "value": "、"
+    },
+    {
+      "type": 1,
+      "value": "files"
+    }
+  ],
+  "web.admin.common.jobHistory.result.files": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "ファイル"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.jobHistory.result.imported": [
+    {
+      "type": 0,
+      "value": "インポート："
+    },
+    {
+      "type": 1,
+      "value": "items"
+    },
+    {
+      "type": 0,
+      "value": "、"
+    },
+    {
+      "type": 1,
+      "value": "files"
+    }
+  ],
+  "web.admin.common.jobHistory.result.items": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "アイテム"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.jobHistory.result.nothingToRefresh": [
+    {
+      "type": 0,
+      "value": "更新するライブラリアイテムがありません"
+    }
+  ],
+  "web.admin.common.jobHistory.result.prefixes": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "プレフィックス"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.jobHistory.result.refreshSummary": [
+    {
+      "type": 0,
+      "value": "合計"
+    },
+    {
+      "type": 1,
+      "value": "total"
+    },
+    {
+      "type": 0,
+      "value": "、直接"
+    },
+    {
+      "type": 1,
+      "value": "with_ids"
+    },
+    {
+      "type": 0,
+      "value": "、未一致"
+    },
+    {
+      "type": 1,
+      "value": "without_ids"
+    },
+    {
+      "type": 0,
+      "value": "、直接 成功"
+    },
+    {
+      "type": 1,
+      "value": "refreshed_ok"
+    },
+    {
+      "type": 0,
+      "value": "/失敗"
+    },
+    {
+      "type": 1,
+      "value": "refreshed_failed"
+    },
+    {
+      "type": 0,
+      "value": "、パイプライン 成功"
+    },
+    {
+      "type": 1,
+      "value": "pipeline_ok"
+    },
+    {
+      "type": 0,
+      "value": "/失敗"
+    },
+    {
+      "type": 1,
+      "value": "pipeline_failed"
+    }
+  ],
+  "web.admin.common.jobHistory.subtitle": [
+    {
+      "type": 0,
+      "value": "すべての種類の最近のバックグラウンドジョブ。"
+    }
+  ],
+  "web.admin.common.jobHistory.target.allLibraries": [
+    {
+      "type": 0,
+      "value": "すべてのライブラリ"
+    }
+  ],
+  "web.admin.common.jobHistory.target.catalogSeed": [
+    {
+      "type": 0,
+      "value": "カタログシード"
+    }
+  ],
+  "web.admin.common.jobHistory.target.library": [
+    {
+      "type": 0,
+      "value": "「"
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "」"
+    }
+  ],
+  "web.admin.common.jobHistory.target.libraryCount": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件のライブラリ"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.jobHistory.target.libraryNumber": [
+    {
+      "type": 0,
+      "value": "ライブラリ#"
+    },
+    {
+      "type": 1,
+      "value": "id"
+    }
+  ],
+  "web.admin.common.jobHistory.title": [
+    {
+      "type": 0,
+      "value": "ジョブ履歴"
+    }
+  ],
+  "web.admin.common.libraryEditor.advanced.chapterThumbnails": [
+    {
+      "type": 0,
+      "value": "チャプターのサムネイルを生成"
+    }
+  ],
+  "web.admin.common.libraryEditor.advanced.chapterThumbnailsDescription": [
+    {
+      "type": 0,
+      "value": "チャプターのプレビュー画像をアートワークストレージ（ローカルディスクまたはS3）に保存します。サムネイルがなくても、チャプターマーカーとチャプターメニューは使用できます。"
+    }
+  ],
+  "web.admin.common.libraryEditor.advanced.chapterThumbnailsUnavailable": [
+    {
+      "type": 0,
+      "value": "有効にするには、アートワークストレージが利用可能である必要があります。「ストレージとデータベース」の設定で確認してください。"
+    }
+  ],
+  "web.admin.common.libraryEditor.advanced.creditsDescription": [
+    {
+      "type": 0,
+      "value": "このライブラリの映画で、埋め込みチャプターと終盤の映像からエンドクレジットを探します。クレジットのマーカーが付かない映画や、開始位置が遅れる映画もあります。サーバー設定で「クレジットを検出」をオンにする必要があります。"
+    }
+  ],
+  "web.admin.common.libraryEditor.advanced.creditsTitle": [
+    {
+      "type": 0,
+      "value": "クレジットのマーカーを検出（ベストエフォート）"
+    }
+  ],
+  "web.admin.common.libraryEditor.advanced.introCreditsDescription": [
+    {
+      "type": 0,
+      "value": "このライブラリのエピソードに対して、バックグラウンドで音声解析を実行します。埋め込みのイントロとクレジットのチャプターがある場合はそれを使用します。検出するマーカーは、サーバー設定の「イントロを検出」と「クレジットを検出」で選択します。"
+    }
+  ],
+  "web.admin.common.libraryEditor.advanced.introCreditsMixedDescription": [
+    {
+      "type": 0,
+      "value": "このライブラリのエピソードに対して、バックグラウンドで音声解析を実行します。埋め込みのイントロとクレジットのチャプターがある場合はそれを使用します。映画はエンドクレジットのみをベストエフォートで検出します。検出するマーカーは、サーバー設定の「イントロを検出」と「クレジットを検出」で選択します。"
+    }
+  ],
+  "web.admin.common.libraryEditor.advanced.introCreditsTitle": [
+    {
+      "type": 0,
+      "value": "イントロとクレジットのマーカーを検出"
+    }
+  ],
+  "web.admin.common.libraryEditor.advanced.trickplay": [
+    {
+      "type": 0,
+      "value": "シークプレビューを生成"
+    }
+  ],
+  "web.admin.common.libraryEditor.advanced.trickplayDescription": [
+    {
+      "type": 0,
+      "value": "シーク中にプレーヤーに表示されるサムネイルを、設定済みの公開アセットストレージに作成します。ファイルはバックグラウンドで低い優先度で処理されます。オフにすると、このライブラリのプレビューは削除されます。"
+    }
+  ],
+  "web.admin.common.libraryEditor.advanced.trickplayGenerate": [
+    {
+      "type": 0,
+      "value": "不足しているプレビューをFFmpegで生成"
+    }
+  ],
+  "web.admin.common.libraryEditor.advanced.trickplayGenerateDescription": [
+    {
+      "type": 0,
+      "value": "メディアファイルの横にある既存の.trickplayと.bifのサイドカーファイルが優先して使用されます。オフにすると、サイドカーファイルの取り込みのみを行い、FFmpegでの生成はスキップします。"
+    }
+  ],
+  "web.admin.common.libraryEditor.advanced.trickplayUnavailable": [
+    {
+      "type": 0,
+      "value": "有効にするには、公開アセットストレージが必要です。"
+    }
+  ],
+  "web.admin.common.libraryEditor.boxSets.description": [
+    {
+      "type": 0,
+      "value": "TMDBで同じコレクションに含まれる映画（『ハリー・ポッター』シリーズなど）を、このライブラリ内で1つのボックスセットにまとめます。ファイルと視聴履歴はそのまま保持されます。"
+    }
+  ],
+  "web.admin.common.libraryEditor.boxSets.inSearch": [
+    {
+      "type": 0,
+      "value": "検索でボックスセットを表示"
+    }
+  ],
+  "web.admin.common.libraryEditor.boxSets.inSearchHelp": [
+    {
+      "type": 0,
+      "value": "一致するボックスセットを検索結果の先頭に表示し、その後に含まれる映画を表示します。"
+    }
+  ],
+  "web.admin.common.libraryEditor.boxSets.lookupNote": [
+    {
+      "type": 0,
+      "value": "ボックスセットは、Siloが映画のコレクションを照会した後に表示されます。照会は保存後にバックグラウンドで実行されます。"
+    }
+  ],
+  "web.admin.common.libraryEditor.boxSets.minMovies": [
+    {
+      "type": 0,
+      "value": "ボックスセットの最小映画数"
+    }
+  ],
+  "web.admin.common.libraryEditor.boxSets.minMoviesHelp": [
+    {
+      "type": 0,
+      "value": "ボックスセットにするには、このライブラリにその映画が少なくともこの数だけ必要です。足りない場合、映画は個別に表示されます。"
+    }
+  ],
+  "web.admin.common.libraryEditor.boxSets.title": [
+    {
+      "type": 0,
+      "value": "ボックスセット"
+    }
+  ],
+  "web.admin.common.libraryEditor.contentLevel.audiobook": [
+    {
+      "type": 0,
+      "value": "オーディオブック"
+    }
+  ],
+  "web.admin.common.libraryEditor.contentLevel.ebook": [
+    {
+      "type": 0,
+      "value": "電子書籍"
+    }
+  ],
+  "web.admin.common.libraryEditor.contentLevel.episode": [
+    {
+      "type": 0,
+      "value": "エピソード"
+    }
+  ],
+  "web.admin.common.libraryEditor.contentLevel.manga": [
+    {
+      "type": 0,
+      "value": "マンガ"
+    }
+  ],
+  "web.admin.common.libraryEditor.contentLevel.movie": [
+    {
+      "type": 0,
+      "value": "映画"
+    }
+  ],
+  "web.admin.common.libraryEditor.contentLevel.podcast": [
+    {
+      "type": 0,
+      "value": "ポッドキャスト"
+    }
+  ],
+  "web.admin.common.libraryEditor.contentLevel.podcastEpisode": [
+    {
+      "type": 0,
+      "value": "ポッドキャストのエピソード"
+    }
+  ],
+  "web.admin.common.libraryEditor.contentLevel.season": [
+    {
+      "type": 0,
+      "value": "シーズン"
+    }
+  ],
+  "web.admin.common.libraryEditor.contentLevel.series": [
+    {
+      "type": 0,
+      "value": "シリーズ"
+    }
+  ],
+  "web.admin.common.libraryEditor.dialog.addDescription": [
+    {
+      "type": 0,
+      "value": "サーバー上のフォルダから新しいライブラリを設定します。"
+    }
+  ],
+  "web.admin.common.libraryEditor.dialog.addTitle": [
+    {
+      "type": 0,
+      "value": "ライブラリを追加"
+    }
+  ],
+  "web.admin.common.libraryEditor.dialog.create": [
+    {
+      "type": 0,
+      "value": "ライブラリを作成"
+    }
+  ],
+  "web.admin.common.libraryEditor.dialog.creating": [
+    {
+      "type": 0,
+      "value": "作成中…"
+    }
+  ],
+  "web.admin.common.libraryEditor.dialog.editDescription": [
+    {
+      "type": 0,
+      "value": "「"
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "」のスキャンと照合の方法を設定します。"
+    }
+  ],
+  "web.admin.common.libraryEditor.dialog.editTitle": [
+    {
+      "type": 0,
+      "value": "ライブラリを編集"
+    }
+  ],
+  "web.admin.common.libraryEditor.dialog.saveChanges": [
+    {
+      "type": 0,
+      "value": "変更を保存"
+    }
+  ],
+  "web.admin.common.libraryEditor.dialog.saving": [
+    {
+      "type": 0,
+      "value": "保存中…"
+    }
+  ],
+  "web.admin.common.libraryEditor.errors.nameRequired": [
+    {
+      "type": 0,
+      "value": "ライブラリの名前を入力してください。"
+    }
+  ],
+  "web.admin.common.libraryEditor.errors.pathsRequired": [
+    {
+      "type": 0,
+      "value": "スキャンするフォルダを1つ以上追加してください。"
+    }
+  ],
+  "web.admin.common.libraryEditor.folders.addPath": [
+    {
+      "type": 0,
+      "value": "パスを追加"
+    }
+  ],
+  "web.admin.common.libraryEditor.folders.browse": [
+    {
+      "type": 0,
+      "value": "参照"
+    }
+  ],
+  "web.admin.common.libraryEditor.folders.remove": [
+    {
+      "type": 0,
+      "value": "フォルダを外す"
+    }
+  ],
+  "web.admin.common.libraryEditor.form.saving": [
+    {
+      "type": 0,
+      "value": "保存中…"
+    }
+  ],
+  "web.admin.common.libraryEditor.general.enabled": [
+    {
+      "type": 0,
+      "value": "有効"
+    }
+  ],
+  "web.admin.common.libraryEditor.general.enabledDescription": [
+    {
+      "type": 0,
+      "value": "無効なライブラリはブラウズに表示されず、スキャンの対象外になります。"
+    }
+  ],
+  "web.admin.common.libraryEditor.general.name": [
+    {
+      "type": 0,
+      "value": "名前"
+    }
+  ],
+  "web.admin.common.libraryEditor.general.namePlaceholder": [
+    {
+      "type": 0,
+      "value": "例：映画"
+    }
+  ],
+  "web.admin.common.libraryEditor.general.type": [
+    {
+      "type": 0,
+      "value": "種類"
+    }
+  ],
+  "web.admin.common.libraryEditor.general.typeChangeWarning": [
+    {
+      "type": 0,
+      "value": "既存のライブラリの種類を変更すると、アイテムを再照合するためにフルスキャンが必要になる場合があります。"
+    }
+  ],
+  "web.admin.common.libraryEditor.general.typeGroup": [
+    {
+      "type": 0,
+      "value": "ライブラリの種類"
+    }
+  ],
+  "web.admin.common.libraryEditor.matcher.ambiguous": [
+    {
+      "type": 0,
+      "value": "上位の結果のスコアが近すぎるため、自動で1つを選べませんでした。"
+    }
+  ],
+  "web.admin.common.libraryEditor.matcher.awaitingMatch": [
+    {
+      "type": 0,
+      "value": "初回照合待ち"
+    }
+  ],
+  "web.admin.common.libraryEditor.matcher.awaitingMatchFor": [
+    {
+      "type": 0,
+      "value": "初回照合待ち："
+    },
+    {
+      "type": 1,
+      "value": "identity"
+    }
+  ],
+  "web.admin.common.libraryEditor.matcher.belowFloor": [
+    {
+      "type": 0,
+      "value": "最低スコアに達した対象の結果がありません。"
+    }
+  ],
+  "web.admin.common.libraryEditor.matcher.description": [
+    {
+      "type": 0,
+      "value": "プロバイダーとの照合がまだ必要な、保留中および保留解除待ちのアイテムです。"
+    }
+  ],
+  "web.admin.common.libraryEditor.matcher.library": [
+    {
+      "type": 0,
+      "value": "ライブラリ"
+    }
+  ],
+  "web.admin.common.libraryEditor.matcher.libraryFallback": [
+    {
+      "type": 0,
+      "value": "ライブラリ"
+    },
+    {
+      "type": 1,
+      "value": "id"
+    }
+  ],
+  "web.admin.common.libraryEditor.matcher.loneCandidate": [
+    {
+      "type": 0,
+      "value": "結果が1件のみで他に裏付けがない場合は、より高いスコアが必要です。"
+    }
+  ],
+  "web.admin.common.libraryEditor.matcher.matchedTitle": [
+    {
+      "type": 0,
+      "value": "「"
+    },
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": "」に一致"
+    }
+  ],
+  "web.admin.common.libraryEditor.matcher.next": [
+    {
+      "type": 0,
+      "value": "次へ"
+    }
+  ],
+  "web.admin.common.libraryEditor.matcher.noDetails": [
+    {
+      "type": 0,
+      "value": "キュー内のアイテムの詳細はありません。"
+    }
+  ],
+  "web.admin.common.libraryEditor.matcher.page": [
+    {
+      "type": 1,
+      "value": "page"
+    },
+    {
+      "type": 0,
+      "value": "ページ"
+    }
+  ],
+  "web.admin.common.libraryEditor.matcher.parked": [
+    {
+      "type": 0,
+      "value": "保留"
+    }
+  ],
+  "web.admin.common.libraryEditor.matcher.pending": [
+    {
+      "type": 0,
+      "value": "待機中"
+    }
+  ],
+  "web.admin.common.libraryEditor.matcher.previous": [
+    {
+      "type": 0,
+      "value": "前へ"
+    }
+  ],
+  "web.admin.common.libraryEditor.matcher.retryNow": [
+    {
+      "type": 0,
+      "value": "今すぐ再試行"
+    }
+  ],
+  "web.admin.common.libraryEditor.matcher.runtimeMismatch": [
+    {
+      "type": 0,
+      "value": "映画の上映時間が動画ファイルの長さと大きく異なります。"
+    }
+  ],
+  "web.admin.common.libraryEditor.matcher.score": [
+    {
+      "type": 0,
+      "value": "スコア"
+    },
+    {
+      "type": 1,
+      "value": "score"
+    }
+  ],
+  "web.admin.common.libraryEditor.matcher.scoreOfBar": [
+    {
+      "type": 0,
+      "value": "スコア"
+    },
+    {
+      "type": 1,
+      "value": "score"
+    },
+    {
+      "type": 0,
+      "value": " / "
+    },
+    {
+      "type": 1,
+      "value": "bar"
+    }
+  ],
+  "web.admin.common.libraryEditor.matcher.stateParked": [
+    {
+      "type": 0,
+      "value": "保留"
+    }
+  ],
+  "web.admin.common.libraryEditor.matcher.statePending": [
+    {
+      "type": 0,
+      "value": "待機中"
+    }
+  ],
+  "web.admin.common.libraryEditor.matcher.title": [
+    {
+      "type": 0,
+      "value": "メタデータ照合"
+    }
+  ],
+  "web.admin.common.libraryEditor.matcher.trustedIdMissing": [
+    {
+      "type": 0,
+      "value": "このアイテムに設定されたプロバイダーIDを持つ結果がありません。"
+    }
+  ],
+  "web.admin.common.libraryEditor.matcher.via": [
+    {
+      "type": 0,
+      "value": "検索元："
+    },
+    {
+      "type": 1,
+      "value": "sources"
+    }
+  ],
+  "web.admin.common.libraryEditor.matcher.yearMismatch": [
+    {
+      "type": 0,
+      "value": "最上位の結果の年が、アイテムの年と2年以上離れています。"
+    }
+  ],
+  "web.admin.common.libraryEditor.metadata.autoTranslate": [
+    {
+      "type": 0,
+      "value": "説明を自動翻訳"
+    }
+  ],
+  "web.admin.common.libraryEditor.metadata.autoTranslateHelp": [
+    {
+      "type": 0,
+      "value": "プロバイダーにこのライブラリの言語の翻訳がない場合、更新のたびにAIで説明を翻訳します。管理設定 → AIでAIによる説明の翻訳を有効にする必要があります。"
+    }
+  ],
+  "web.admin.common.libraryEditor.metadata.episodeOrder": [
+    {
+      "type": 0,
+      "value": "エピソードの順序"
+    }
+  ],
+  "web.admin.common.libraryEditor.metadata.episodeOrderChange": [
+    {
+      "type": 0,
+      "value": "新しい順序を保存すると、ライブラリのシリーズが更新され、エピソード番号が振り直されます。視聴履歴は各エピソードに引き継がれます。"
+    }
+  ],
+  "web.admin.common.libraryEditor.metadata.episodeOrderFallback": [
+    {
+      "type": 1,
+      "value": "provider"
+    },
+    {
+      "type": 0,
+      "value": "にシリーズのエピソードがない場合、Siloは代わりに"
+    },
+    {
+      "type": 1,
+      "value": "other"
+    },
+    {
+      "type": 0,
+      "value": "の順序を使用します。"
+    }
+  ],
+  "web.admin.common.libraryEditor.metadata.episodeOrderHelp": [
+    {
+      "type": 0,
+      "value": "このライブラリのシリーズが、どのプロバイダーのシーズンとエピソード番号に従うかを選択します。ファイル名はこの順序に基づいて読み取られます。"
+    }
+  ],
+  "web.admin.common.libraryEditor.metadata.episodeOrderNoFallback": [
+    {
+      "type": 1,
+      "value": "other"
+    },
+    {
+      "type": 0,
+      "value": "はエピソードでオフになっているため、"
+    },
+    {
+      "type": 1,
+      "value": "provider"
+    },
+    {
+      "type": 0,
+      "value": "が認識しないシリーズはファイル名の番号のままになります。"
+    }
+  ],
+  "web.admin.common.libraryEditor.metadata.episodeOrderOverride": [
+    {
+      "type": 0,
+      "value": "各シリーズのページの「管理 → エピソードの順序」で、シリーズごとに変更できます。"
+    }
+  ],
+  "web.admin.common.libraryEditor.metadata.language": [
+    {
+      "type": 0,
+      "value": "メタデータの言語"
+    }
+  ],
+  "web.admin.common.libraryEditor.metadata.languageHelp": [
+    {
+      "type": 0,
+      "value": "プロバイダーから取得するタイトル、あらすじ、アートワークの優先言語です。"
+    }
+  ],
+  "web.admin.common.libraryEditor.metadata.loadingProviders": [
+    {
+      "type": 0,
+      "value": "プロバイダーを読み込み中…"
+    }
+  ],
+  "web.admin.common.libraryEditor.metadata.localMetadata": [
+    {
+      "type": 0,
+      "value": "ローカルメタデータ（NFO＋アートワーク）"
+    }
+  ],
+  "web.admin.common.libraryEditor.metadata.localMetadataDescription": [
+    {
+      "type": 0,
+      "value": "メディアと同じ場所に保存された.nfoファイルとアートワークを読み込みます。すべてのレベルで最初に実行されるため、その値はリモートプロバイダーより優先されます。アイテムの編集時にロックしたフィールドは、両方より優先されます。"
+    }
+  ],
+  "web.admin.common.libraryEditor.metadata.noProviders": [
+    {
+      "type": 0,
+      "value": "メタデータプロバイダーのプラグインがインストールされていません。アートワークと説明を取得するには、管理 → プラグインからインストールしてください。"
+    }
+  ],
+  "web.admin.common.libraryEditor.metadata.noRemoteProviders": [
+    {
+      "type": 0,
+      "value": "リモートのメタデータプロバイダーのプラグインがインストールされていません。アートワークと説明を取得するには、管理 → プラグインからインストールしてください。"
+    }
+  ],
+  "web.admin.common.libraryEditor.metadata.providerPriority": [
+    {
+      "type": 0,
+      "value": "プロバイダーの優先順位"
+    }
+  ],
+  "web.admin.common.libraryEditor.metadata.providerPriorityHelp": [
+    {
+      "type": 0,
+      "value": "ローカルメタデータは常に最初に使用されます。リモートプロバイダーは上から順に照会され、不足している情報を補います。そのレベルでプロバイダーを使用しない場合は、チェックを外してください。"
+    }
+  ],
+  "web.admin.common.libraryEditor.metadata.trailerKinds": [
+    {
+      "type": 0,
+      "value": "予告編と特典映像の種類"
+    }
+  ],
+  "web.admin.common.libraryEditor.metadata.trailerKindsGroup": [
+    {
+      "type": 0,
+      "value": "予告編と特典映像の種類"
+    }
+  ],
+  "web.admin.common.libraryEditor.metadata.trailerKindsHelp": [
+    {
+      "type": 0,
+      "value": "更新時にメタデータプロバイダーから取得する動画の種類です。すべてのチェックを外すと、このライブラリのリモート予告編が無効になります。"
+    }
+  ],
+  "web.admin.common.libraryEditor.monitoring.description": [
+    {
+      "type": 0,
+      "value": "ファイルが変更されたときに、このライブラリを自動でスキャンします。"
+    }
+  ],
+  "web.admin.common.libraryEditor.monitoring.serverOff": [
+    {
+      "type": 0,
+      "value": "リアルタイム監視はサーバー全体でオフになっています。"
+    },
+    {
+      "type": 8,
+      "value": "link",
+      "children": [
+        {
+          "type": 0,
+          "value": "設定 → ライブラリとメタデータ"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": "でオンにしてください。"
+    }
+  ],
+  "web.admin.common.libraryEditor.monitoring.title": [
+    {
+      "type": 0,
+      "value": "リアルタイム監視"
+    }
+  ],
+  "web.admin.common.libraryEditor.monitoringBadge.label": [
+    {
+      "type": 0,
+      "value": "監視："
+    },
+    {
+      "type": 1,
+      "value": "state"
+    }
+  ],
+  "web.admin.common.libraryEditor.monitoringBadge.srDetail": [
+    {
+      "type": 0,
+      "value": "。"
+    },
+    {
+      "type": 1,
+      "value": "detail"
+    }
+  ],
+  "web.admin.common.libraryEditor.monitoringBadge.title": [
+    {
+      "type": 0,
+      "value": "リアルタイム監視："
+    },
+    {
+      "type": 1,
+      "value": "state"
+    }
+  ],
+  "web.admin.common.libraryEditor.monitoringState.error": [
+    {
+      "type": 0,
+      "value": "エラー"
+    }
+  ],
+  "web.admin.common.libraryEditor.monitoringState.libraryDisabled": [
+    {
+      "type": 0,
+      "value": "ライブラリが無効"
+    }
+  ],
+  "web.admin.common.libraryEditor.monitoringState.limitReached": [
+    {
+      "type": 0,
+      "value": "監視上限に到達"
+    }
+  ],
+  "web.admin.common.libraryEditor.monitoringState.monitoring": [
+    {
+      "type": 0,
+      "value": "監視中"
+    }
+  ],
+  "web.admin.common.libraryEditor.monitoringState.monitoringOff": [
+    {
+      "type": 0,
+      "value": "オフ"
+    }
+  ],
+  "web.admin.common.libraryEditor.monitoringState.notReporting": [
+    {
+      "type": 0,
+      "value": "報告なし"
+    }
+  ],
+  "web.admin.common.libraryEditor.monitoringState.rootUnavailable": [
+    {
+      "type": 0,
+      "value": "フォルダー利用不可"
+    }
+  ],
+  "web.admin.common.libraryEditor.monitoringState.serverDisabled": [
+    {
+      "type": 0,
+      "value": "サーバー全体でオフ"
+    }
+  ],
+  "web.admin.common.libraryEditor.monitoringState.starting": [
+    {
+      "type": 0,
+      "value": "開始中"
+    }
+  ],
+  "web.admin.common.libraryEditor.monitoringState.unsupportedFilesystem": [
+    {
+      "type": 0,
+      "value": "非対応のファイルシステム"
+    }
+  ],
+  "web.admin.common.libraryEditor.monitoringState.unsupportedPlatform": [
+    {
+      "type": 0,
+      "value": "非対応のプラットフォーム"
+    }
+  ],
+  "web.admin.common.libraryEditor.monitoringStatus.folders": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "個のフォルダーを監視中"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.libraryEditor.monitoringStatus.foldersWithBackend": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "個のフォルダーを監視中（"
+            },
+            {
+              "type": 1,
+              "value": "backend"
+            },
+            {
+              "type": 0,
+              "value": "）"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.libraryEditor.monitoringStatus.line": [
+    {
+      "type": 0,
+      "value": "状態："
+    },
+    {
+      "type": 1,
+      "value": "status"
+    }
+  ],
+  "web.admin.common.libraryEditor.monitoringStatus.withDetail": [
+    {
+      "type": 1,
+      "value": "summary"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 1,
+      "value": "detail"
+    }
+  ],
+  "web.admin.common.libraryEditor.poster.alt": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "のポスター"
+    }
+  ],
+  "web.admin.common.libraryEditor.poster.label": [
+    {
+      "type": 0,
+      "value": "ポスター"
+    }
+  ],
+  "web.admin.common.libraryEditor.poster.remove": [
+    {
+      "type": 0,
+      "value": "ポスターを削除"
+    }
+  ],
+  "web.admin.common.libraryEditor.poster.replace": [
+    {
+      "type": 0,
+      "value": "置き換え"
+    }
+  ],
+  "web.admin.common.libraryEditor.poster.upload": [
+    {
+      "type": 0,
+      "value": "アップロード"
+    }
+  ],
+  "web.admin.common.libraryEditor.refresh.allDescription": [
+    {
+      "type": 0,
+      "value": "タイトル、アートワーク、シーズン、エピソードを含め、すべてのアイテムをプロバイダーから再取得します。大きなライブラリでは数時間かかることがあります。ロックされたフィールドとアートワークはそのまま保持されます。"
+    }
+  ],
+  "web.admin.common.libraryEditor.refresh.allTitle": [
+    {
+      "type": 0,
+      "value": "すべてのメタデータを更新"
+    }
+  ],
+  "web.admin.common.libraryEditor.refresh.description": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "のどの範囲をメタデータプロバイダーから更新するか選択してください。"
+    }
+  ],
+  "web.admin.common.libraryEditor.refresh.descriptionUnnamed": [
+    {
+      "type": 0,
+      "value": "このライブラリのどの範囲をメタデータプロバイダーから更新するか選択してください。"
+    }
+  ],
+  "web.admin.common.libraryEditor.refresh.missingDescription": [
+    {
+      "type": 0,
+      "value": "一度も更新されていない、概要やアートワークがない、または前回の更新に失敗した、照合済みのアイテムを更新します。"
+    }
+  ],
+  "web.admin.common.libraryEditor.refresh.missingTitle": [
+    {
+      "type": 0,
+      "value": "不足しているメタデータを更新"
+    }
+  ],
+  "web.admin.common.libraryEditor.refresh.title": [
+    {
+      "type": 0,
+      "value": "ライブラリのメタデータを更新"
+    }
+  ],
+  "web.admin.common.libraryEditor.section.advanced": [
+    {
+      "type": 0,
+      "value": "詳細"
+    }
+  ],
+  "web.admin.common.libraryEditor.section.advancedDescription": [
+    {
+      "type": 0,
+      "value": "このライブラリのオプションのバックグラウンド処理です。"
+    }
+  ],
+  "web.admin.common.libraryEditor.section.folders": [
+    {
+      "type": 0,
+      "value": "フォルダー"
+    }
+  ],
+  "web.admin.common.libraryEditor.section.foldersDescription": [
+    {
+      "type": 0,
+      "value": "Siloはこれらのフォルダーをスキャンしてメディアを探し、変更を監視します。"
+    }
+  ],
+  "web.admin.common.libraryEditor.section.general": [
+    {
+      "type": 0,
+      "value": "一般"
+    }
+  ],
+  "web.admin.common.libraryEditor.section.generalDescription": [
+    {
+      "type": 0,
+      "value": "このライブラリの名前を付け、含まれるメディアの種類を選択してください。"
+    }
+  ],
+  "web.admin.common.libraryEditor.section.metadata": [
+    {
+      "type": 0,
+      "value": "メタデータ"
+    }
+  ],
+  "web.admin.common.libraryEditor.section.metadataDescription": [
+    {
+      "type": 0,
+      "value": "アートワークと説明の取得元と言語を設定します。"
+    }
+  ],
+  "web.admin.common.libraryEditor.translate.description": [
+    {
+      "type": 0,
+      "value": "このライブラリの概要とキャッチコピーのうち、選択した言語にないものを、シーズンとエピソードの概要も含めてすべて翻訳します。その言語の説明がすでにある場合は保持されます。翻訳しない場合、視聴者には閲覧時に翻訳が表示されます。"
+    }
+  ],
+  "web.admin.common.libraryEditor.translate.failed": [
+    {
+      "type": 0,
+      "value": "ライブラリの翻訳に失敗しました。"
+    }
+  ],
+  "web.admin.common.libraryEditor.translate.finished": [
+    {
+      "type": 0,
+      "value": "ライブラリの翻訳が完了しました。"
+    }
+  ],
+  "web.admin.common.libraryEditor.translate.language": [
+    {
+      "type": 0,
+      "value": "言語"
+    }
+  ],
+  "web.admin.common.libraryEditor.translate.pickLanguage": [
+    {
+      "type": 0,
+      "value": "先に翻訳先の言語を選択してください。"
+    }
+  ],
+  "web.admin.common.libraryEditor.translate.queued": [
+    {
+      "type": 0,
+      "value": "キュー登録済み"
+    }
+  ],
+  "web.admin.common.libraryEditor.translate.selectLanguage": [
+    {
+      "type": 0,
+      "value": "選択…"
+    }
+  ],
+  "web.admin.common.libraryEditor.translate.starting": [
+    {
+      "type": 0,
+      "value": "開始中…"
+    }
+  ],
+  "web.admin.common.libraryEditor.translate.statusWithLanguage": [
+    {
+      "type": 1,
+      "value": "language"
+    },
+    {
+      "type": 0,
+      "value": "："
+    },
+    {
+      "type": 1,
+      "value": "status"
+    }
+  ],
+  "web.admin.common.libraryEditor.translate.statusWithPercent": [
+    {
+      "type": 1,
+      "value": "status"
+    },
+    {
+      "type": 0,
+      "value": "（"
+    },
+    {
+      "type": 1,
+      "value": "percent"
+    },
+    {
+      "type": 0,
+      "value": "%）"
+    }
+  ],
+  "web.admin.common.libraryEditor.translate.stop": [
+    {
+      "type": 0,
+      "value": "停止"
+    }
+  ],
+  "web.admin.common.libraryEditor.translate.title": [
+    {
+      "type": 0,
+      "value": "ライブラリの説明を翻訳"
+    }
+  ],
+  "web.admin.common.libraryEditor.translate.translate": [
+    {
+      "type": 0,
+      "value": "翻訳"
+    }
+  ],
+  "web.admin.common.libraryEditor.type.audiobooks": [
+    {
+      "type": 0,
+      "value": "オーディオブック"
+    }
+  ],
+  "web.admin.common.libraryEditor.type.ebooks": [
+    {
+      "type": 0,
+      "value": "電子書籍"
+    }
+  ],
+  "web.admin.common.libraryEditor.type.manga": [
+    {
+      "type": 0,
+      "value": "マンガ"
+    }
+  ],
+  "web.admin.common.libraryEditor.type.mixed": [
+    {
+      "type": 0,
+      "value": "混在"
+    }
+  ],
+  "web.admin.common.libraryEditor.type.movies": [
+    {
+      "type": 0,
+      "value": "映画"
+    }
+  ],
+  "web.admin.common.libraryEditor.type.podcasts": [
+    {
+      "type": 0,
+      "value": "ポッドキャスト"
+    }
+  ],
+  "web.admin.common.libraryEditor.type.series": [
+    {
+      "type": 0,
+      "value": "シリーズ"
+    }
+  ],
+  "web.admin.common.scans.entireLibrary": [
+    {
+      "type": 0,
+      "value": "ライブラリ全体"
+    }
+  ],
+  "web.admin.common.scans.mode.file": [
+    {
+      "type": 0,
+      "value": "単一ファイルのスキャン"
+    }
+  ],
+  "web.admin.common.scans.mode.library": [
+    {
+      "type": 0,
+      "value": "ライブラリ全体のスキャン"
+    }
+  ],
+  "web.admin.common.scans.mode.subtree": [
+    {
+      "type": 0,
+      "value": "サブツリーのスキャン"
+    }
+  ],
+  "web.admin.common.scans.processingFiles": [
+    {
+      "type": 0,
+      "value": "ファイルを処理中"
+    }
+  ],
+  "web.admin.common.scans.progress": [
+    {
+      "type": 1,
+      "value": "message"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 1,
+      "value": "processed"
+    },
+    {
+      "type": 0,
+      "value": " / "
+    },
+    {
+      "type": 1,
+      "value": "total"
+    },
+    {
+      "type": 0,
+      "value": "（"
+    },
+    {
+      "type": 1,
+      "value": "percent"
+    },
+    {
+      "type": 0,
+      "value": "%）"
+    }
+  ],
+  "web.admin.common.scans.started": [
+    {
+      "type": 0,
+      "value": "開始済み"
+    }
+  ],
+  "web.admin.common.scans.startedDaysAgo": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "日前に開始"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.scans.startedHoursAgo": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": "時間前に開始"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.scans.startedJustNow": [
+    {
+      "type": 0,
+      "value": "たった今開始"
+    }
+  ],
+  "web.admin.common.scans.startedMinutesAgo": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": "分前に開始"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.scans.trigger.autoscan": [
+    {
+      "type": 0,
+      "value": "Autoscan"
+    }
+  ],
+  "web.admin.common.scans.trigger.created": [
+    {
+      "type": 0,
+      "value": "作成"
+    }
+  ],
+  "web.admin.common.scans.trigger.fileChange": [
+    {
+      "type": 0,
+      "value": "ファイルの変更"
+    }
+  ],
+  "web.admin.common.scans.trigger.manual": [
+    {
+      "type": 0,
+      "value": "手動"
+    }
+  ],
+  "web.admin.common.scans.trigger.scheduled": [
+    {
+      "type": 0,
+      "value": "スケジュール"
+    }
+  ],
+  "web.admin.common.scans.trigger.updated": [
+    {
+      "type": 0,
+      "value": "更新"
     }
   ],
   "web.admin.common.serverActivity.connecting": [
@@ -2997,6 +5873,206 @@
     {
       "type": 0,
       "value": "実行中"
+    }
+  ],
+  "web.admin.common.trickplay.badge.awaitingSidecarCount": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "サイドカー待ち"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.trickplay.badge.detail": [
+    {
+      "type": 0,
+      "value": "シークプレビュー："
+    },
+    {
+      "type": 1,
+      "value": "details"
+    }
+  ],
+  "web.admin.common.trickplay.badge.failedCount": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "失敗"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.trickplay.badge.percent": [
+    {
+      "type": 0,
+      "value": "プレビュー"
+    },
+    {
+      "type": 1,
+      "value": "percent"
+    },
+    {
+      "type": 0,
+      "value": "%"
+    }
+  ],
+  "web.admin.common.trickplay.badge.ready": [
+    {
+      "type": 0,
+      "value": "プレビュー準備完了"
+    }
+  ],
+  "web.admin.common.trickplay.badge.readyCount": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "準備完了"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.trickplay.badge.runningCount": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "処理中"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.trickplay.badge.sidecarsOnly": [
+    {
+      "type": 0,
+      "value": "サイドカーのみ"
+    }
+  ],
+  "web.admin.common.trickplay.badge.srDetail": [
+    {
+      "type": 0,
+      "value": "。"
+    },
+    {
+      "type": 1,
+      "value": "detail"
+    }
+  ],
+  "web.admin.common.trickplay.badge.waitingCount": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "待機中"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.users.deviceOverrideReset": [
+    {
+      "type": 0,
+      "value": "デバイスのオーバーライドをリセットしました"
+    }
+  ],
+  "web.admin.common.users.deviceOverrideResetFailed": [
+    {
+      "type": 0,
+      "value": "オーバーライドをリセットできませんでした"
+    }
+  ],
+  "web.admin.common.users.deviceOverrideSaveFailed": [
+    {
+      "type": 0,
+      "value": "デバイスのオーバーライドを保存できませんでした"
+    }
+  ],
+  "web.admin.common.users.deviceOverrideUpdated": [
+    {
+      "type": 0,
+      "value": "デバイスのオーバーライドを更新しました"
     }
   ],
   "web.admin.dashboard.chart.columnReading": [
@@ -4075,6 +7151,490 @@
     {
       "type": 0,
       "value": "ユーザー"
+    }
+  ],
+  "web.admin.devices.anomaly.detailJoin": [
+    {
+      "type": 1,
+      "value": "first"
+    },
+    {
+      "type": 1,
+      "value": "second"
+    }
+  ],
+  "web.admin.devices.anomaly.detailMedian": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "オーバーライドが"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件あります。"
+            },
+            {
+              "type": 1,
+              "value": "platform"
+            },
+            {
+              "type": 0,
+              "value": "の中央値"
+            },
+            {
+              "type": 1,
+              "value": "median"
+            },
+            {
+              "type": 0,
+              "value": "の"
+            },
+            {
+              "type": 1,
+              "value": "ratio"
+            },
+            {
+              "type": 0,
+              "value": "倍です。"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.devices.anomaly.detailStale": [
+    {
+      "type": 6,
+      "value": "days",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "最終アクティビティは"
+            },
+            {
+              "type": 1,
+              "value": "days_text"
+            },
+            {
+              "type": 0,
+              "value": "日前です。オーバーライドが現在のデバイスの使い方を反映していない可能性があります。"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.devices.anomaly.detailTypical": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "オーバーライドが"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件あります。一般的な"
+            },
+            {
+              "type": 1,
+              "value": "platform"
+            },
+            {
+              "type": 0,
+              "value": "デバイスを大きく上回っています。"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.devices.anomaly.summaryCount": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "オーバーライド"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.devices.anomaly.summaryRatio": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "オーバーライド"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件 · "
+            },
+            {
+              "type": 1,
+              "value": "platform"
+            },
+            {
+              "type": 0,
+              "value": "中央値の"
+            },
+            {
+              "type": 1,
+              "value": "ratio"
+            },
+            {
+              "type": 0,
+              "value": "倍"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.devices.anomaly.summarySeparator": [
+    {
+      "type": 1,
+      "value": "first"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 1,
+      "value": "second"
+    }
+  ],
+  "web.admin.devices.anomaly.summaryStale": [
+    {
+      "type": 1,
+      "value": "days"
+    },
+    {
+      "type": 0,
+      "value": "日間未更新"
+    }
+  ],
+  "web.admin.devices.detail.anomalyBadge": [
+    {
+      "type": 0,
+      "value": "異常"
+    }
+  ],
+  "web.admin.devices.detail.emptyBody": [
+    {
+      "type": 0,
+      "value": "一覧からデバイスを選ぶと、プロフィールごとのオーバーライドの確認、コントロールの調整、個別キーのリセットができます。"
+    }
+  ],
+  "web.admin.devices.detail.emptyTitle": [
+    {
+      "type": 0,
+      "value": "デバイスを選択"
+    }
+  ],
+  "web.admin.devices.detail.loadErrorBody": [
+    {
+      "type": 0,
+      "value": "ページを再読み込みして、もう一度お試しください。"
+    }
+  ],
+  "web.admin.devices.detail.loadErrorTitle": [
+    {
+      "type": 0,
+      "value": "このデバイスの設定を読み込めませんでした"
+    }
+  ],
+  "web.admin.devices.detail.noProfilesBody": [
+    {
+      "type": 0,
+      "value": "デバイスは存在しますが、オーバーライドを作成するためのプロフィール情報が不足しています。"
+    }
+  ],
+  "web.admin.devices.detail.noProfilesTitle": [
+    {
+      "type": 0,
+      "value": "登録済みのプロフィールがありません"
+    }
+  ],
+  "web.admin.devices.detail.notFoundBody": [
+    {
+      "type": 0,
+      "value": "デバイスが削除されたか、オーバーライドがクリアされた可能性があります。"
+    }
+  ],
+  "web.admin.devices.detail.notFoundTitle": [
+    {
+      "type": 0,
+      "value": "デバイスが見つかりません"
+    }
+  ],
+  "web.admin.devices.detail.openUser": [
+    {
+      "type": 0,
+      "value": "ユーザーを開く"
+    }
+  ],
+  "web.admin.devices.detail.updated": [
+    {
+      "type": 1,
+      "value": "time"
+    },
+    {
+      "type": 0,
+      "value": "に更新"
+    }
+  ],
+  "web.admin.devices.empty.clearFilters": [
+    {
+      "type": 0,
+      "value": "フィルターをクリア"
+    }
+  ],
+  "web.admin.devices.empty.noDevicesBody": [
+    {
+      "type": 0,
+      "value": "クライアントが固定のデバイスIDで接続すると、ここにデバイスが表示されます。"
+    }
+  ],
+  "web.admin.devices.empty.noDevicesTitle": [
+    {
+      "type": 0,
+      "value": "まだデバイスがありません"
+    }
+  ],
+  "web.admin.devices.empty.noMatchBody": [
+    {
+      "type": 0,
+      "value": "別の検索語を試すか、フィルターをいくつかクリアしてください。"
+    }
+  ],
+  "web.admin.devices.empty.noMatchTitle": [
+    {
+      "type": 0,
+      "value": "フィルターに一致するデバイスがありません"
+    }
+  ],
+  "web.admin.devices.filters.anomalies": [
+    {
+      "type": 0,
+      "value": "異常"
+    }
+  ],
+  "web.admin.devices.filters.clear": [
+    {
+      "type": 0,
+      "value": "クリア"
+    }
+  ],
+  "web.admin.devices.filters.dormant": [
+    {
+      "type": 0,
+      "value": "30日以上休止"
+    }
+  ],
+  "web.admin.devices.filters.hdr": [
+    {
+      "type": 0,
+      "value": "HDR対応"
+    }
+  ],
+  "web.admin.devices.filters.heavyCustomizers": [
+    {
+      "type": 0,
+      "value": "多数のカスタマイズ"
+    }
+  ],
+  "web.admin.devices.filters.lastSeen": [
+    {
+      "type": 0,
+      "value": "最終確認"
+    }
+  ],
+  "web.admin.devices.filters.overrideCount": [
+    {
+      "type": 0,
+      "value": "オーバーライド数"
+    }
+  ],
+  "web.admin.devices.filters.overrideNone": [
+    {
+      "type": 0,
+      "value": "なし"
+    }
+  ],
+  "web.admin.devices.filters.platform": [
+    {
+      "type": 0,
+      "value": "プラットフォーム"
+    }
+  ],
+  "web.admin.devices.filters.recency24h": [
+    {
+      "type": 0,
+      "value": "24時間未満"
+    }
+  ],
+  "web.admin.devices.filters.recency30d": [
+    {
+      "type": 0,
+      "value": "30日未満"
+    }
+  ],
+  "web.admin.devices.filters.recency7d": [
+    {
+      "type": 0,
+      "value": "7日未満"
+    }
+  ],
+  "web.admin.devices.filters.recencyOlder": [
+    {
+      "type": 0,
+      "value": "30日超"
+    }
+  ],
+  "web.admin.devices.filters.recent": [
+    {
+      "type": 0,
+      "value": "7日以内に更新"
+    }
+  ],
+  "web.admin.devices.filters.savedViews": [
+    {
+      "type": 0,
+      "value": "保存済みビュー"
+    }
+  ],
+  "web.admin.devices.group.last24h": [
+    {
+      "type": 0,
+      "value": "過去24時間"
+    }
+  ],
+  "web.admin.devices.group.meta": [
+    {
+      "type": 1,
+      "value": "devices"
+    },
+    {
+      "type": 0,
+      "value": "台 · "
+    },
+    {
+      "type": 1,
+      "value": "profiles"
+    },
+    {
+      "type": 0,
+      "value": "プロフィール · "
+    },
+    {
+      "type": 1,
+      "value": "overrides"
+    },
+    {
+      "type": 0,
+      "value": "キー"
+    }
+  ],
+  "web.admin.devices.group.older": [
+    {
+      "type": 0,
+      "value": "30日より前"
+    }
+  ],
+  "web.admin.devices.group.open": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "を開く"
+    }
+  ],
+  "web.admin.devices.group.thisMonth": [
+    {
+      "type": 0,
+      "value": "今月"
+    }
+  ],
+  "web.admin.devices.group.thisWeek": [
+    {
+      "type": 0,
+      "value": "今週"
+    }
+  ],
+  "web.admin.devices.group.userFallback": [
+    {
+      "type": 0,
+      "value": "ユーザー"
+    },
+    {
+      "type": 1,
+      "value": "id"
+    }
+  ],
+  "web.admin.devices.groupBy.activity": [
+    {
+      "type": 0,
+      "value": "アクティビティ"
+    }
+  ],
+  "web.admin.devices.groupBy.label": [
+    {
+      "type": 0,
+      "value": "グループ化"
     }
   ],
   "web.admin.devices.groupBy.platform": [
@@ -6948,6 +10508,252 @@
       "value": "code"
     }
   ],
+  "web.admin.downloads.preparation.details.audio": [
+    {
+      "type": 0,
+      "value": "音声"
+    }
+  ],
+  "web.admin.downloads.preparation.details.chip": [
+    {
+      "type": 0,
+      "value": "準備"
+    }
+  ],
+  "web.admin.downloads.preparation.details.container": [
+    {
+      "type": 0,
+      "value": "コンテナ"
+    }
+  ],
+  "web.admin.downloads.preparation.details.encoded": [
+    {
+      "type": 0,
+      "value": "エンコード済み"
+    }
+  ],
+  "web.admin.downloads.preparation.details.encodedOf": [
+    {
+      "type": 1,
+      "value": "encoded"
+    },
+    {
+      "type": 0,
+      "value": " / "
+    },
+    {
+      "type": 1,
+      "value": "duration"
+    }
+  ],
+  "web.admin.downloads.preparation.details.encodedOfPercent": [
+    {
+      "type": 1,
+      "value": "encoded"
+    },
+    {
+      "type": 0,
+      "value": " / "
+    },
+    {
+      "type": 1,
+      "value": "duration"
+    },
+    {
+      "type": 0,
+      "value": "（"
+    },
+    {
+      "type": 1,
+      "value": "percent"
+    },
+    {
+      "type": 0,
+      "value": "%）"
+    }
+  ],
+  "web.admin.downloads.preparation.details.error": [
+    {
+      "type": 0,
+      "value": "エラー"
+    }
+  ],
+  "web.admin.downloads.preparation.details.heading": [
+    {
+      "type": 0,
+      "value": "ジョブの詳細"
+    }
+  ],
+  "web.admin.downloads.preparation.details.headingWithFfmpeg": [
+    {
+      "type": 0,
+      "value": "ジョブの詳細とFFmpegの出力"
+    }
+  ],
+  "web.admin.downloads.preparation.details.hideFfmpeg": [
+    {
+      "type": 0,
+      "value": "FFmpegを非表示"
+    }
+  ],
+  "web.admin.downloads.preparation.details.job": [
+    {
+      "type": 0,
+      "value": "ジョブ"
+    }
+  ],
+  "web.admin.downloads.preparation.details.lastTry": [
+    {
+      "type": 0,
+      "value": "最終試行"
+    }
+  ],
+  "web.admin.downloads.preparation.details.noWaiting": [
+    {
+      "type": 0,
+      "value": "待機中のダウンロードはありません"
+    }
+  ],
+  "web.admin.downloads.preparation.details.notAssignedYet": [
+    {
+      "type": 0,
+      "value": "未割り当て"
+    }
+  ],
+  "web.admin.downloads.preparation.details.output": [
+    {
+      "type": 0,
+      "value": "出力"
+    }
+  ],
+  "web.admin.downloads.preparation.details.requestedBy": [
+    {
+      "type": 0,
+      "value": "リクエスト元"
+    }
+  ],
+  "web.admin.downloads.preparation.details.requesterProfile": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "・"
+    },
+    {
+      "type": 1,
+      "value": "profile"
+    }
+  ],
+  "web.admin.downloads.preparation.details.requesterWaiting": [
+    {
+      "type": 0,
+      "value": "待機中"
+    }
+  ],
+  "web.admin.downloads.preparation.details.size": [
+    {
+      "type": 0,
+      "value": "サイズ"
+    }
+  ],
+  "web.admin.downloads.preparation.details.source": [
+    {
+      "type": 0,
+      "value": "ソース"
+    }
+  ],
+  "web.admin.downloads.preparation.details.speed": [
+    {
+      "type": 0,
+      "value": "速度"
+    }
+  ],
+  "web.admin.downloads.preparation.details.speedRealtime": [
+    {
+      "type": 0,
+      "value": "リアルタイムの"
+    },
+    {
+      "type": 1,
+      "value": "speed"
+    }
+  ],
+  "web.admin.downloads.preparation.details.started": [
+    {
+      "type": 0,
+      "value": "開始"
+    }
+  ],
+  "web.admin.downloads.preparation.details.startedAgo": [
+    {
+      "type": 1,
+      "value": "time"
+    },
+    {
+      "type": 0,
+      "value": "・"
+    },
+    {
+      "type": 1,
+      "value": "elapsed"
+    },
+    {
+      "type": 0,
+      "value": "前"
+    }
+  ],
+  "web.admin.downloads.preparation.details.status": [
+    {
+      "type": 0,
+      "value": "ステータス"
+    }
+  ],
+  "web.admin.downloads.preparation.details.toneMap": [
+    {
+      "type": 0,
+      "value": "トーンマッピング"
+    }
+  ],
+  "web.admin.downloads.preparation.details.video": [
+    {
+      "type": 0,
+      "value": "映像"
+    }
+  ],
+  "web.admin.downloads.preparation.details.viewLogs": [
+    {
+      "type": 0,
+      "value": "ログを表示"
+    }
+  ],
+  "web.admin.downloads.preparation.details.worker": [
+    {
+      "type": 0,
+      "value": "ワーカー"
+    }
+  ],
+  "web.admin.downloads.preparation.details.workerValue": [
+    {
+      "type": 1,
+      "value": "kind"
+    },
+    {
+      "type": 0,
+      "value": " "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    }
+  ],
+  "web.admin.downloads.preparation.empty": [
+    {
+      "type": 0,
+      "value": "準備中のダウンロードはありません"
+    }
+  ],
   "web.admin.downloads.preparation.episodeCode": [
     {
       "type": 0,
@@ -6966,6 +10772,30 @@
       "value": "episode"
     }
   ],
+  "web.admin.downloads.preparation.ffmpeg.empty": [
+    {
+      "type": 0,
+      "value": "このジョブのFFmpegの出力はまだありません。出力は試行の開始後に表示されます。古いバージョンを実行しているワーカーは出力を送信しません。"
+    }
+  ],
+  "web.admin.downloads.preparation.ffmpeg.event": [
+    {
+      "type": 0,
+      "value": "イベント"
+    }
+  ],
+  "web.admin.downloads.preparation.ffmpeg.loading": [
+    {
+      "type": 0,
+      "value": "FFmpegの出力を読み込み中…"
+    }
+  ],
+  "web.admin.downloads.preparation.ffmpeg.refreshing": [
+    {
+      "type": 0,
+      "value": "更新中…"
+    }
+  ],
   "web.admin.downloads.preparation.fileFallback": [
     {
       "type": 0,
@@ -6974,6 +10804,30 @@
     {
       "type": 1,
       "value": "id"
+    }
+  ],
+  "web.admin.downloads.preparation.filter.clear": [
+    {
+      "type": 0,
+      "value": "フィルターをクリア"
+    }
+  ],
+  "web.admin.downloads.preparation.filter.clearAll": [
+    {
+      "type": 0,
+      "value": "フィルターをクリア"
+    }
+  ],
+  "web.admin.downloads.preparation.filter.label": [
+    {
+      "type": 0,
+      "value": "ダウンロード準備を絞り込み"
+    }
+  ],
+  "web.admin.downloads.preparation.filter.placeholder": [
+    {
+      "type": 0,
+      "value": "タイトル、ユーザー、デバイス、ワーカーで絞り込み…"
     }
   ],
   "web.admin.downloads.preparation.kind.remux": [
@@ -6996,6 +10850,215 @@
     {
       "type": 1,
       "value": "target"
+    }
+  ],
+  "web.admin.downloads.preparation.listingFirst": [
+    {
+      "type": 6,
+      "value": "total",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "total_text"
+            },
+            {
+              "type": 0,
+              "value": "件のジョブのうち最初の"
+            },
+            {
+              "type": 1,
+              "value": "shown"
+            },
+            {
+              "type": 0,
+              "value": "件を表示しています。実行中のジョブは常に先頭に表示されます。"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.loading": [
+    {
+      "type": 0,
+      "value": "ダウンロード準備を読み込み中…"
+    }
+  ],
+  "web.admin.downloads.preparation.noMatches": [
+    {
+      "type": 0,
+      "value": "フィルターに一致するジョブはありません"
+    }
+  ],
+  "web.admin.downloads.preparation.notAssigned": [
+    {
+      "type": 0,
+      "value": "未割り当て"
+    }
+  ],
+  "web.admin.downloads.preparation.output.hdrToSdr": [
+    {
+      "type": 0,
+      "value": "HDR → SDR"
+    }
+  ],
+  "web.admin.downloads.preparation.output.remux": [
+    {
+      "type": 1,
+      "value": "container"
+    },
+    {
+      "type": 0,
+      "value": "・ストリームをコピー"
+    }
+  ],
+  "web.admin.downloads.preparation.output.videoCopied": [
+    {
+      "type": 0,
+      "value": "映像をコピー"
+    }
+  ],
+  "web.admin.downloads.preparation.progress.afterAttempts": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": "回試行後"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.progress.attempt": [
+    {
+      "type": 1,
+      "value": "max"
+    },
+    {
+      "type": 0,
+      "value": "回中"
+    },
+    {
+      "type": 1,
+      "value": "attempt"
+    },
+    {
+      "type": 0,
+      "value": "回目の試行 "
+    },
+    {
+      "type": 1,
+      "value": "retry_in"
+    }
+  ],
+  "web.admin.downloads.preparation.progress.failed": [
+    {
+      "type": 0,
+      "value": "失敗"
+    }
+  ],
+  "web.admin.downloads.preparation.progress.label": [
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": "の進行状況"
+    }
+  ],
+  "web.admin.downloads.preparation.progress.noReports": [
+    {
+      "type": 0,
+      "value": "このワーカーは進行状況を報告しません"
+    }
+  ],
+  "web.admin.downloads.preparation.progress.paused": [
+    {
+      "type": 0,
+      "value": "一時停止中"
+    }
+  ],
+  "web.admin.downloads.preparation.progress.percent": [
+    {
+      "type": 1,
+      "value": "percent"
+    },
+    {
+      "type": 0,
+      "value": "%"
+    }
+  ],
+  "web.admin.downloads.preparation.progress.queuedNext": [
+    {
+      "type": 0,
+      "value": "キュー待ち・次に開始"
+    }
+  ],
+  "web.admin.downloads.preparation.progress.queuedPosition": [
+    {
+      "type": 0,
+      "value": "キュー待ち・"
+    },
+    {
+      "type": 1,
+      "value": "position"
+    },
+    {
+      "type": 0,
+      "value": "番目"
+    }
+  ],
+  "web.admin.downloads.preparation.progress.queuedWaiting": [
+    {
+      "type": 0,
+      "value": "キュー待ち・待機中"
+    }
+  ],
+  "web.admin.downloads.preparation.progress.runningElapsed": [
+    {
+      "type": 1,
+      "value": "label"
+    },
+    {
+      "type": 0,
+      "value": "・"
+    },
+    {
+      "type": 1,
+      "value": "elapsed"
+    }
+  ],
+  "web.admin.downloads.preparation.progress.waitingFirstReport": [
+    {
+      "type": 0,
+      "value": "最初の進行状況の報告を待っています"
+    }
+  ],
+  "web.admin.downloads.preparation.progress.waitingToRetry": [
+    {
+      "type": 0,
+      "value": "再試行待ち"
+    }
+  ],
+  "web.admin.downloads.preparation.progress.wontStart": [
+    {
+      "type": 0,
+      "value": "再開するまで開始されません"
     }
   ],
   "web.admin.downloads.preparation.remaining.hours": [
@@ -7089,6 +11152,215 @@
       "value": "残り1分未満"
     }
   ],
+  "web.admin.downloads.preparation.requester.unnamedDevice": [
+    {
+      "type": 0,
+      "value": "名前のないデバイス"
+    }
+  ],
+  "web.admin.downloads.preparation.requester.userFallback": [
+    {
+      "type": 0,
+      "value": "ユーザー#"
+    },
+    {
+      "type": 1,
+      "value": "id"
+    }
+  ],
+  "web.admin.downloads.preparation.requester.webDownload": [
+    {
+      "type": 0,
+      "value": "Webダウンロード"
+    }
+  ],
+  "web.admin.downloads.preparation.requesters.deviceMore": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "device"
+            },
+            {
+              "type": 0,
+              "value": "・他"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.requesters.none": [
+    {
+      "type": 0,
+      "value": "待機中のダウンロードはありません"
+    }
+  ],
+  "web.admin.downloads.preparation.retryIn.minutes": [
+    {
+      "type": 6,
+      "value": "minutes",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "minutes_text"
+            },
+            {
+              "type": 0,
+              "value": "分後"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.retryIn.now": [
+    {
+      "type": 0,
+      "value": "今すぐ"
+    }
+  ],
+  "web.admin.downloads.preparation.retryIn.seconds": [
+    {
+      "type": 6,
+      "value": "seconds",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": "秒後"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.row.cancelLabel": [
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": "をキャンセル"
+    }
+  ],
+  "web.admin.downloads.preparation.row.cancelTitle": [
+    {
+      "type": 0,
+      "value": "キャンセル"
+    }
+  ],
+  "web.admin.downloads.preparation.row.details": [
+    {
+      "type": 0,
+      "value": "詳細"
+    }
+  ],
+  "web.admin.downloads.preparation.row.detailsLabel": [
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": "の詳細"
+    }
+  ],
+  "web.admin.downloads.preparation.row.pauseLabel": [
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": "を一時停止"
+    }
+  ],
+  "web.admin.downloads.preparation.row.pauseRunningTitle": [
+    {
+      "type": 0,
+      "value": "一時停止：エンコードを停止します。再開すると最初からやり直します"
+    }
+  ],
+  "web.admin.downloads.preparation.row.pauseWaitingTitle": [
+    {
+      "type": 0,
+      "value": "一時停止：開始せずにキュー内の順番を維持します"
+    }
+  ],
+  "web.admin.downloads.preparation.row.removeLabel": [
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": "を削除"
+    }
+  ],
+  "web.admin.downloads.preparation.row.removeTitle": [
+    {
+      "type": 0,
+      "value": "この失敗したジョブを削除"
+    }
+  ],
+  "web.admin.downloads.preparation.row.resumeLabel": [
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": "を再開"
+    }
+  ],
+  "web.admin.downloads.preparation.row.resumeTitle": [
+    {
+      "type": 0,
+      "value": "再開"
+    }
+  ],
+  "web.admin.downloads.preparation.row.select": [
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": "を選択"
+    }
+  ],
+  "web.admin.downloads.preparation.row.working": [
+    {
+      "type": 0,
+      "value": "処理中"
+    }
+  ],
   "web.admin.downloads.preparation.running.encoding": [
     {
       "type": 0,
@@ -7099,6 +11371,563 @@
     {
       "type": 0,
       "value": "Remux中"
+    }
+  ],
+  "web.admin.downloads.preparation.selection.cancelCount": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件をキャンセル"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.selection.clear": [
+    {
+      "type": 0,
+      "value": "選択を解除"
+    }
+  ],
+  "web.admin.downloads.preparation.selection.count": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件選択中"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.selection.pause": [
+    {
+      "type": 0,
+      "value": "一時停止"
+    }
+  ],
+  "web.admin.downloads.preparation.selection.pauseCount": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件を一時停止"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.selection.resume": [
+    {
+      "type": 0,
+      "value": "再開"
+    }
+  ],
+  "web.admin.downloads.preparation.selection.resumeCount": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件を再開"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.selection.toolbarLabel": [
+    {
+      "type": 0,
+      "value": "選択した準備ジョブ"
+    }
+  ],
+  "web.admin.downloads.preparation.showing": [
+    {
+      "type": 6,
+      "value": "total",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "total_text"
+            },
+            {
+              "type": 0,
+              "value": "件中"
+            },
+            {
+              "type": 1,
+              "value": "shown"
+            },
+            {
+              "type": 0,
+              "value": "件のジョブを表示"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.sourceAudio.tracks": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": "トラック・"
+            },
+            {
+              "type": 1,
+              "value": "codecs"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.state.failed": [
+    {
+      "type": 0,
+      "value": "失敗（24時間）"
+    }
+  ],
+  "web.admin.downloads.preparation.state.paused": [
+    {
+      "type": 0,
+      "value": "一時停止中"
+    }
+  ],
+  "web.admin.downloads.preparation.state.queued": [
+    {
+      "type": 0,
+      "value": "キュー待ち"
+    }
+  ],
+  "web.admin.downloads.preparation.state.retrying": [
+    {
+      "type": 0,
+      "value": "再試行待ち"
+    }
+  ],
+  "web.admin.downloads.preparation.state.running": [
+    {
+      "type": 0,
+      "value": "エンコード中"
+    }
+  ],
+  "web.admin.downloads.preparation.stateBarLabel": [
+    {
+      "type": 0,
+      "value": "ダウンロード準備の状態"
+    }
+  ],
+  "web.admin.downloads.preparation.stateHeading": [
+    {
+      "type": 0,
+      "value": "状態"
+    }
+  ],
+  "web.admin.downloads.preparation.status.failed": [
+    {
+      "type": 0,
+      "value": "失敗"
+    }
+  ],
+  "web.admin.downloads.preparation.status.failedAgo": [
+    {
+      "type": 0,
+      "value": "失敗（"
+    },
+    {
+      "type": 1,
+      "value": "ago"
+    },
+    {
+      "type": 0,
+      "value": "）"
+    }
+  ],
+  "web.admin.downloads.preparation.status.paused": [
+    {
+      "type": 0,
+      "value": "一時停止中"
+    }
+  ],
+  "web.admin.downloads.preparation.status.pausedAgo": [
+    {
+      "type": 0,
+      "value": "一時停止（"
+    },
+    {
+      "type": 1,
+      "value": "ago"
+    },
+    {
+      "type": 0,
+      "value": "）"
+    }
+  ],
+  "web.admin.downloads.preparation.status.queued": [
+    {
+      "type": 0,
+      "value": "キュー待ち"
+    }
+  ],
+  "web.admin.downloads.preparation.status.queuedPosition": [
+    {
+      "type": 0,
+      "value": "キュー待ち・"
+    },
+    {
+      "type": 1,
+      "value": "position"
+    },
+    {
+      "type": 0,
+      "value": "番目"
+    }
+  ],
+  "web.admin.downloads.preparation.status.retrying": [
+    {
+      "type": 1,
+      "value": "retry_in"
+    },
+    {
+      "type": 0,
+      "value": "再試行・"
+    },
+    {
+      "type": 1,
+      "value": "max"
+    },
+    {
+      "type": 0,
+      "value": "回中"
+    },
+    {
+      "type": 1,
+      "value": "attempt"
+    },
+    {
+      "type": 0,
+      "value": "回目"
+    }
+  ],
+  "web.admin.downloads.preparation.status.running": [
+    {
+      "type": 1,
+      "value": "label"
+    },
+    {
+      "type": 0,
+      "value": "・"
+    },
+    {
+      "type": 1,
+      "value": "max"
+    },
+    {
+      "type": 0,
+      "value": "回中"
+    },
+    {
+      "type": 1,
+      "value": "attempt"
+    },
+    {
+      "type": 0,
+      "value": "回目"
+    }
+  ],
+  "web.admin.downloads.preparation.subtitle.episode": [
+    {
+      "type": 1,
+      "value": "code"
+    },
+    {
+      "type": 0,
+      "value": "・"
+    },
+    {
+      "type": 1,
+      "value": "series"
+    }
+  ],
+  "web.admin.downloads.preparation.subtitle.movie": [
+    {
+      "type": 0,
+      "value": "映画"
+    }
+  ],
+  "web.admin.downloads.preparation.summary.alreadyFinished": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件のジョブはすでに完了またはキャンセルされていました。"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.summary.alreadyPaused": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件のジョブはすでに一時停止されていました。"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.summary.canceled": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件のジョブをキャンセルしました。"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.summary.notPaused": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件のジョブは一時停止されていませんでした。"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.summary.nothingChanged": [
+    {
+      "type": 0,
+      "value": "変更はありません。"
+    }
+  ],
+  "web.admin.downloads.preparation.summary.paused": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件のジョブを一時停止しました。"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.summary.resumed": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件のジョブを再開しました。"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.summary.skippedFailed": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "失敗した"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件のジョブをスキップしました。"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.table.clearSelection": [
+    {
+      "type": 0,
+      "value": "選択を解除"
+    }
+  ],
+  "web.admin.downloads.preparation.table.selectAll": [
+    {
+      "type": 0,
+      "value": "表示中のジョブをすべて選択"
+    }
+  ],
+  "web.admin.downloads.preparation.toneMap.hardware": [
+    {
+      "type": 0,
+      "value": "HDR → SDR（ハードウェア）"
+    }
+  ],
+  "web.admin.downloads.preparation.toneMap.software": [
+    {
+      "type": 0,
+      "value": "HDR → SDR（ソフトウェア）"
+    }
+  ],
+  "web.admin.downloads.preparation.toneMap.unnamed": [
+    {
+      "type": 0,
+      "value": "HDR → SDR"
+    }
+  ],
+  "web.admin.downloads.preparation.unavailable": [
+    {
+      "type": 0,
+      "value": "このサーバーではダウンロード準備を利用できません。"
+    }
+  ],
+  "web.admin.downloads.preparation.videoOutput.copied": [
+    {
+      "type": 0,
+      "value": "コピー"
+    }
+  ],
+  "web.admin.downloads.preparation.videoOutput.upTo": [
+    {
+      "type": 0,
+      "value": "最大"
+    },
+    {
+      "type": 1,
+      "value": "bitrate"
     }
   ],
   "web.admin.downloads.preparation.worker.localServer": [
@@ -9251,6 +14080,12 @@
     {
       "type": 0,
       "value": "リクエストのページが不完全です。再読み込みしてもう一度お試しください。"
+    }
+  ],
+  "web.admin.errors.settingsPageInvalid": [
+    {
+      "type": 0,
+      "value": "設定のページが無効です。設定を再読み込みしてください。"
     }
   ],
   "web.admin.history.column.client": [
@@ -13908,6 +18743,2509 @@
       "value": "トラッカー非対応"
     }
   ],
+  "web.admin.libraries.activeWork.cancelRefresh": [
+    {
+      "type": 0,
+      "value": "メタデータの更新をキャンセル"
+    }
+  ],
+  "web.admin.libraries.activeWork.cancelScans": [
+    {
+      "type": 0,
+      "value": "ライブラリのスキャンをキャンセル"
+    }
+  ],
+  "web.admin.libraries.activeWork.metadata": [
+    {
+      "type": 0,
+      "value": "メタデータ"
+    }
+  ],
+  "web.admin.libraries.activeWork.refreshQueued": [
+    {
+      "type": 0,
+      "value": "メタデータの更新待ち"
+    }
+  ],
+  "web.admin.libraries.activeWork.scan": [
+    {
+      "type": 0,
+      "value": "スキャン"
+    }
+  ],
+  "web.admin.libraries.activeWork.showAll": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "すべて表示（"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件）"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.activity.emptyDescription": [
+    {
+      "type": 0,
+      "value": "実行中のスキャンとメタデータの更新がここに表示されます。"
+    }
+  ],
+  "web.admin.libraries.activity.emptyTitle": [
+    {
+      "type": 0,
+      "value": "実行中のスキャンや更新はありません"
+    }
+  ],
+  "web.admin.libraries.activity.filterAll": [
+    {
+      "type": 0,
+      "value": "すべて（"
+    },
+    {
+      "type": 1,
+      "value": "count"
+    },
+    {
+      "type": 0,
+      "value": "）"
+    }
+  ],
+  "web.admin.libraries.activity.hideQueue": [
+    {
+      "type": 0,
+      "value": "キューを非表示"
+    }
+  ],
+  "web.admin.libraries.activity.moreLibraries": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "他"
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": "ライブラリ"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.activity.refreshSectionTitle": [
+    {
+      "type": 0,
+      "value": "メタデータの更新"
+    }
+  ],
+  "web.admin.libraries.activity.refreshingMetadata": [
+    {
+      "type": 0,
+      "value": "メタデータを更新中"
+    }
+  ],
+  "web.admin.libraries.activity.viewQueue": [
+    {
+      "type": 0,
+      "value": "キューを表示"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.confidence.high": [
+    {
+      "type": 0,
+      "value": "高"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.confidence.low": [
+    {
+      "type": 0,
+      "value": "低"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.confidence.medium": [
+    {
+      "type": 0,
+      "value": "中"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.description": [
+    {
+      "type": 0,
+      "value": "表示はされますが、自動のメタデータ照合の対象にならないスキャナーのルートです。"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.empty": [
+    {
+      "type": 0,
+      "value": "このライブラリに曖昧なルートはありません。"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.evidence.ancestorPromotions": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "親フォルダーの昇格"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.evidence.folderIds": [
+    {
+      "type": 0,
+      "value": "フォルダーIDあり"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.evidence.movieFiles": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "映画形式のファイル"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.evidence.noFolderIds": [
+    {
+      "type": 0,
+      "value": "フォルダーIDなし"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.evidence.seasonFiles": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "シーズン構成のファイル"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.evidence.wrapperCollapses": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "ラッパーフォルダーの折りたたみ"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.filterPlaceholder": [
+    {
+      "type": 0,
+      "value": "パス、タイトル、サンプルファイルで絞り込み…"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.loadFailed": [
+    {
+      "type": 0,
+      "value": "このライブラリの曖昧なルートを読み込めませんでした。"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.loading": [
+    {
+      "type": 0,
+      "value": "このライブラリの曖昧なルートを読み込んでいます。"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.noMatches": [
+    {
+      "type": 0,
+      "value": "絞り込み条件に一致する曖昧なルートはありません。"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.override": [
+    {
+      "type": 0,
+      "value": "上書き"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.resolve": [
+    {
+      "type": 0,
+      "value": "解決"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.resolveTitle": [
+    {
+      "type": 0,
+      "value": "一致したアイテムを開きます。誤って統合されたファイルを分けるには、「バージョンを分割」操作を使用してください"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.selectLibrary": [
+    {
+      "type": 0,
+      "value": "ライブラリを選択"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.showing": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "曖昧なルート"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件中"
+            },
+            {
+              "type": 1,
+              "value": "shown"
+            },
+            {
+              "type": 0,
+              "value": "件を表示"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.title": [
+    {
+      "type": 0,
+      "value": "曖昧なルート"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.unknownType": [
+    {
+      "type": 0,
+      "value": "不明"
+    }
+  ],
+  "web.admin.libraries.column.actions": [
+    {
+      "type": 0,
+      "value": "操作"
+    }
+  ],
+  "web.admin.libraries.column.confidence": [
+    {
+      "type": 0,
+      "value": "信頼度"
+    }
+  ],
+  "web.admin.libraries.column.files": [
+    {
+      "type": 0,
+      "value": "ファイル"
+    }
+  ],
+  "web.admin.libraries.column.firstSeen": [
+    {
+      "type": 0,
+      "value": "初回検出"
+    }
+  ],
+  "web.admin.libraries.column.item": [
+    {
+      "type": 0,
+      "value": "アイテム"
+    }
+  ],
+  "web.admin.libraries.column.lastScanned": [
+    {
+      "type": 0,
+      "value": "最終スキャン"
+    }
+  ],
+  "web.admin.libraries.column.lastSeen": [
+    {
+      "type": 0,
+      "value": "最終検出"
+    }
+  ],
+  "web.admin.libraries.column.library": [
+    {
+      "type": 0,
+      "value": "ライブラリ"
+    }
+  ],
+  "web.admin.libraries.column.name": [
+    {
+      "type": 0,
+      "value": "名前"
+    }
+  ],
+  "web.admin.libraries.column.paths": [
+    {
+      "type": 0,
+      "value": "パス"
+    }
+  ],
+  "web.admin.libraries.column.provider": [
+    {
+      "type": 0,
+      "value": "プロバイダー"
+    }
+  ],
+  "web.admin.libraries.column.providerId": [
+    {
+      "type": 0,
+      "value": "プロバイダーID"
+    }
+  ],
+  "web.admin.libraries.column.reason": [
+    {
+      "type": 0,
+      "value": "理由"
+    }
+  ],
+  "web.admin.libraries.column.root": [
+    {
+      "type": 0,
+      "value": "ルート"
+    }
+  ],
+  "web.admin.libraries.column.status": [
+    {
+      "type": 0,
+      "value": "ステータス"
+    }
+  ],
+  "web.admin.libraries.column.title": [
+    {
+      "type": 0,
+      "value": "タイトル"
+    }
+  ],
+  "web.admin.libraries.column.type": [
+    {
+      "type": 0,
+      "value": "種類"
+    }
+  ],
+  "web.admin.libraries.column.year": [
+    {
+      "type": 0,
+      "value": "年"
+    }
+  ],
+  "web.admin.libraries.deleteDialog.confirm": [
+    {
+      "type": 0,
+      "value": "削除"
+    }
+  ],
+  "web.admin.libraries.deleteDialog.description": [
+    {
+      "type": 0,
+      "value": "ライブラリ「"
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "」を削除しますか？この操作は元に戻せません。"
+    }
+  ],
+  "web.admin.libraries.deleteDialog.title": [
+    {
+      "type": 0,
+      "value": "ライブラリを削除"
+    }
+  ],
+  "web.admin.libraries.emptyRootDialog.confirm": [
+    {
+      "type": 0,
+      "value": "確認"
+    }
+  ],
+  "web.admin.libraries.emptyRootDialog.description": [
+    {
+      "type": 0,
+      "value": "「"
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "」の次回のスキャンで、アクセスできるのに空のままのルートからアイテムを削除しますか？アクセスできないルートは引き続き保護されます。"
+    }
+  ],
+  "web.admin.libraries.emptyRootDialog.title": [
+    {
+      "type": 0,
+      "value": "空のルートのクリーンアップを確認"
+    }
+  ],
+  "web.admin.libraries.health.inspect": [
+    {
+      "type": 0,
+      "value": "確認"
+    }
+  ],
+  "web.admin.libraries.health.matcherEmpty": [
+    {
+      "type": 0,
+      "value": "メタデータマッチャーのキューで待機中のアイテムはありません。"
+    }
+  ],
+  "web.admin.libraries.health.skippedEmpty": [
+    {
+      "type": 0,
+      "value": "スキップされたルートの記録はありません。"
+    }
+  ],
+  "web.admin.libraries.health.staleEmpty": [
+    {
+      "type": 0,
+      "value": "無効な外部IDの記録はありません。"
+    }
+  ],
+  "web.admin.libraries.list.confirmCleanupTitle": [
+    {
+      "type": 0,
+      "value": "見つからないルートや空のルートのクリーンアップを確認"
+    }
+  ],
+  "web.admin.libraries.list.delete": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "を削除"
+    }
+  ],
+  "web.admin.libraries.list.disabled": [
+    {
+      "type": 0,
+      "value": "無効"
+    }
+  ],
+  "web.admin.libraries.list.dragToReorder": [
+    {
+      "type": 0,
+      "value": "ドラッグして並べ替え"
+    }
+  ],
+  "web.admin.libraries.list.edit": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "を編集"
+    }
+  ],
+  "web.admin.libraries.list.editAction": [
+    {
+      "type": 0,
+      "value": "編集"
+    }
+  ],
+  "web.admin.libraries.list.empty": [
+    {
+      "type": 0,
+      "value": "ライブラリはまだ設定されていません。"
+    }
+  ],
+  "web.admin.libraries.list.emptyRootGuarded": [
+    {
+      "type": 0,
+      "value": "空のルートを保護中"
+    }
+  ],
+  "web.admin.libraries.list.enabled": [
+    {
+      "type": 0,
+      "value": "有効"
+    }
+  ],
+  "web.admin.libraries.list.folderCount": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": "フォルダー"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.list.hidePaths": [
+    {
+      "type": 0,
+      "value": "パスを非表示"
+    }
+  ],
+  "web.admin.libraries.list.idle": [
+    {
+      "type": 0,
+      "value": "待機中"
+    }
+  ],
+  "web.admin.libraries.list.moreActions": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "のその他の操作"
+    }
+  ],
+  "web.admin.libraries.list.moveDown": [
+    {
+      "type": 0,
+      "value": "下へ移動"
+    }
+  ],
+  "web.admin.libraries.list.moveUp": [
+    {
+      "type": 0,
+      "value": "上へ移動"
+    }
+  ],
+  "web.admin.libraries.list.neverScanned": [
+    {
+      "type": 0,
+      "value": "なし"
+    }
+  ],
+  "web.admin.libraries.list.partialScan": [
+    {
+      "type": 0,
+      "value": "部分的なスキャン"
+    }
+  ],
+  "web.admin.libraries.list.refreshMetadataDescription": [
+    {
+      "type": 0,
+      "value": "不足しているメタデータを補完、またはすべて置き換え"
+    }
+  ],
+  "web.admin.libraries.list.rescanMetadata": [
+    {
+      "type": 0,
+      "value": "メタデータを再スキャン"
+    }
+  ],
+  "web.admin.libraries.list.rootUnreachable": [
+    {
+      "type": 0,
+      "value": "ルートにアクセス不可"
+    }
+  ],
+  "web.admin.libraries.list.scanAction": [
+    {
+      "type": 0,
+      "value": "スキャン"
+    }
+  ],
+  "web.admin.libraries.list.scanLibrary": [
+    {
+      "type": 0,
+      "value": "ライブラリをスキャン"
+    }
+  ],
+  "web.admin.libraries.list.showPaths": [
+    {
+      "type": 0,
+      "value": "パスを表示"
+    }
+  ],
+  "web.admin.libraries.list.stopAction": [
+    {
+      "type": 0,
+      "value": "停止"
+    }
+  ],
+  "web.admin.libraries.list.stopRefresh": [
+    {
+      "type": 0,
+      "value": "メタデータの更新を停止"
+    }
+  ],
+  "web.admin.libraries.list.stopScans": [
+    {
+      "type": 0,
+      "value": "ライブラリのスキャンを停止"
+    }
+  ],
+  "web.admin.libraries.list.verifyMounts": [
+    {
+      "type": 0,
+      "value": "マウントを確認"
+    }
+  ],
+  "web.admin.libraries.list.verifyMountsDescription": [
+    {
+      "type": 0,
+      "value": "すべてのライブラリフォルダーにアクセスできるか確認"
+    }
+  ],
+  "web.admin.libraries.list.viewScansFor": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "の実行中のスキャンを表示"
+    }
+  ],
+  "web.admin.libraries.list.warningAt": [
+    {
+      "type": 0,
+      "value": "警告："
+    },
+    {
+      "type": 1,
+      "value": "time"
+    }
+  ],
+  "web.admin.libraries.loadMore": [
+    {
+      "type": 0,
+      "value": "さらに読み込む"
+    }
+  ],
+  "web.admin.libraries.loadingMore": [
+    {
+      "type": 0,
+      "value": "読み込み中…"
+    }
+  ],
+  "web.admin.libraries.match": [
+    {
+      "type": 0,
+      "value": "照合"
+    }
+  ],
+  "web.admin.libraries.mountCheck.failure": [
+    {
+      "type": 1,
+      "value": "summary"
+    },
+    {
+      "type": 0,
+      "value": "："
+    },
+    {
+      "type": 1,
+      "value": "path"
+    }
+  ],
+  "web.admin.libraries.mountCheck.failureWithError": [
+    {
+      "type": 1,
+      "value": "summary"
+    },
+    {
+      "type": 0,
+      "value": "："
+    },
+    {
+      "type": 1,
+      "value": "path"
+    },
+    {
+      "type": 0,
+      "value": "（"
+    },
+    {
+      "type": 1,
+      "value": "error"
+    },
+    {
+      "type": 0,
+      "value": "）"
+    }
+  ],
+  "web.admin.libraries.page.addLibrary": [
+    {
+      "type": 0,
+      "value": "ライブラリを追加"
+    }
+  ],
+  "web.admin.libraries.page.catalogMaintenance": [
+    {
+      "type": 0,
+      "value": "カタログのメンテナンス"
+    }
+  ],
+  "web.admin.libraries.page.loadOlderRefreshJobs": [
+    {
+      "type": 0,
+      "value": "以前の更新ジョブを読み込む"
+    }
+  ],
+  "web.admin.libraries.page.loading": [
+    {
+      "type": 0,
+      "value": "ライブラリを読み込み中…"
+    }
+  ],
+  "web.admin.libraries.page.scanAll": [
+    {
+      "type": 0,
+      "value": "すべてのライブラリをスキャン"
+    }
+  ],
+  "web.admin.libraries.page.subtitle": [
+    {
+      "type": 0,
+      "value": "メディアフォルダーの管理、スキャンの監視、照合の問題の解決を行います。"
+    }
+  ],
+  "web.admin.libraries.page.title": [
+    {
+      "type": 0,
+      "value": "ライブラリ"
+    }
+  ],
+  "web.admin.libraries.pagination.first": [
+    {
+      "type": 0,
+      "value": "最初のページ"
+    }
+  ],
+  "web.admin.libraries.pagination.last": [
+    {
+      "type": 0,
+      "value": "最後のページ"
+    }
+  ],
+  "web.admin.libraries.pagination.next": [
+    {
+      "type": 0,
+      "value": "次のページ"
+    }
+  ],
+  "web.admin.libraries.pagination.previous": [
+    {
+      "type": 0,
+      "value": "前のページ"
+    }
+  ],
+  "web.admin.libraries.pagination.range": [
+    {
+      "type": 1,
+      "value": "total"
+    },
+    {
+      "type": 0,
+      "value": "件中"
+    },
+    {
+      "type": 1,
+      "value": "start"
+    },
+    {
+      "type": 0,
+      "value": "–"
+    },
+    {
+      "type": 1,
+      "value": "end"
+    },
+    {
+      "type": 0,
+      "value": "件"
+    }
+  ],
+  "web.admin.libraries.rootOverride.auto": [
+    {
+      "type": 0,
+      "value": "自動"
+    }
+  ],
+  "web.admin.libraries.rootOverride.description": [
+    {
+      "type": 8,
+      "value": "code",
+      "children": [
+        {
+          "type": 1,
+          "value": "path"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": "の推定される識別情報を強制します。"
+    }
+  ],
+  "web.admin.libraries.rootOverride.imdbId": [
+    {
+      "type": 0,
+      "value": "IMDb ID"
+    }
+  ],
+  "web.admin.libraries.rootOverride.movie": [
+    {
+      "type": 0,
+      "value": "映画"
+    }
+  ],
+  "web.admin.libraries.rootOverride.note": [
+    {
+      "type": 0,
+      "value": "メモ"
+    }
+  ],
+  "web.admin.libraries.rootOverride.notePlaceholder": [
+    {
+      "type": 0,
+      "value": "この上書きを設定する理由"
+    }
+  ],
+  "web.admin.libraries.rootOverride.remove": [
+    {
+      "type": 0,
+      "value": "上書きを削除"
+    }
+  ],
+  "web.admin.libraries.rootOverride.save": [
+    {
+      "type": 0,
+      "value": "上書きを保存"
+    }
+  ],
+  "web.admin.libraries.rootOverride.series": [
+    {
+      "type": 0,
+      "value": "シリーズ"
+    }
+  ],
+  "web.admin.libraries.rootOverride.title": [
+    {
+      "type": 0,
+      "value": "ルートの上書き"
+    }
+  ],
+  "web.admin.libraries.rootOverride.titleLabel": [
+    {
+      "type": 0,
+      "value": "タイトル"
+    }
+  ],
+  "web.admin.libraries.rootOverride.titlePlaceholder": [
+    {
+      "type": 0,
+      "value": "強制するタイトル"
+    }
+  ],
+  "web.admin.libraries.rootOverride.tmdbId": [
+    {
+      "type": 0,
+      "value": "TMDB ID"
+    }
+  ],
+  "web.admin.libraries.rootOverride.tvdbId": [
+    {
+      "type": 0,
+      "value": "TVDB ID"
+    }
+  ],
+  "web.admin.libraries.rootOverride.type": [
+    {
+      "type": 0,
+      "value": "種類"
+    }
+  ],
+  "web.admin.libraries.rootOverride.year": [
+    {
+      "type": 0,
+      "value": "年"
+    }
+  ],
+  "web.admin.libraries.scanQueue.libraryFallback": [
+    {
+      "type": 0,
+      "value": "ライブラリ#"
+    },
+    {
+      "type": 1,
+      "value": "id"
+    }
+  ],
+  "web.admin.libraries.scanQueue.more": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "他"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.scanQueue.moreQueued": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "他"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件がキュー内"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.scanQueue.showLess": [
+    {
+      "type": 0,
+      "value": "表示を減らす"
+    }
+  ],
+  "web.admin.libraries.scanQueue.title": [
+    {
+      "type": 0,
+      "value": "スキャンキュー"
+    }
+  ],
+  "web.admin.libraries.scanQueue.trigger": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件のスキャン"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.scanQueue.waiting": [
+    {
+      "type": 0,
+      "value": "空き待ち"
+    }
+  ],
+  "web.admin.libraries.scans.queued": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件待機中"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.scans.running": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件実行中"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.skippedRoots.description": [
+    {
+      "type": 0,
+      "value": "フォルダー名（映画の場合はファイル名も）にプロバイダーIDが含まれていないルートです。"
+    }
+  ],
+  "web.admin.libraries.skippedRoots.filesAffected": [
+    {
+      "type": 0,
+      "value": "影響を受けるファイル"
+    }
+  ],
+  "web.admin.libraries.skippedRoots.filterPlaceholder": [
+    {
+      "type": 0,
+      "value": "パス、ライブラリ、理由で絞り込み…"
+    }
+  ],
+  "web.admin.libraries.skippedRoots.loading": [
+    {
+      "type": 0,
+      "value": "読み込み中…"
+    }
+  ],
+  "web.admin.libraries.skippedRoots.rootPath": [
+    {
+      "type": 0,
+      "value": "ルートパス"
+    }
+  ],
+  "web.admin.libraries.skippedRoots.sampleFile": [
+    {
+      "type": 0,
+      "value": "サンプルファイル"
+    }
+  ],
+  "web.admin.libraries.skippedRoots.title": [
+    {
+      "type": 0,
+      "value": "トラブルシューティング"
+    }
+  ],
+  "web.admin.libraries.staleIds.description": [
+    {
+      "type": 0,
+      "value": "プロバイダーIDが解決できなくなっています。再マッチするまでメタデータの更新は失敗します。最近検出されたものから表示しています。"
+    }
+  ],
+  "web.admin.libraries.staleIds.filterPlaceholder": [
+    {
+      "type": 0,
+      "value": "タイトル、プロバイダー、IDで絞り込み…"
+    }
+  ],
+  "web.admin.libraries.staleIds.showing": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件の無効なIDを表示中"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.staleIds.tableLabel": [
+    {
+      "type": 0,
+      "value": "無効な外部ID"
+    }
+  ],
+  "web.admin.libraries.staleIds.title": [
+    {
+      "type": 0,
+      "value": "無効な外部ID"
+    }
+  ],
+  "web.admin.libraries.tabs.activeCount": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": "件実行中"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.tabs.activity": [
+    {
+      "type": 0,
+      "value": "スキャンアクティビティ"
+    }
+  ],
+  "web.admin.libraries.tabs.health": [
+    {
+      "type": 0,
+      "value": "カタログの状態"
+    }
+  ],
+  "web.admin.libraries.tabs.libraries": [
+    {
+      "type": 0,
+      "value": "ライブラリ"
+    }
+  ],
+  "web.admin.libraries.toast.cancelJobFailed": [
+    {
+      "type": 0,
+      "value": "ジョブをキャンセルできませんでした"
+    }
+  ],
+  "web.admin.libraries.toast.cancellationRequested": [
+    {
+      "type": 0,
+      "value": "キャンセルをリクエストしました"
+    }
+  ],
+  "web.admin.libraries.toast.cleanupConfirmFailed": [
+    {
+      "type": 0,
+      "value": "クリーンアップを確定できませんでした"
+    }
+  ],
+  "web.admin.libraries.toast.cleanupConfirmed": [
+    {
+      "type": 0,
+      "value": "次回の空ルートスキャンでの削除を確定しました"
+    }
+  ],
+  "web.admin.libraries.toast.deleteFailed": [
+    {
+      "type": 0,
+      "value": "削除できませんでした"
+    }
+  ],
+  "web.admin.libraries.toast.deletionStarted": [
+    {
+      "type": 0,
+      "value": "ライブラリの削除を開始しました"
+    }
+  ],
+  "web.admin.libraries.toast.exportLinkSaved": [
+    {
+      "type": 0,
+      "value": "7日間有効なダウンロードリンクを保存しました"
+    }
+  ],
+  "web.admin.libraries.toast.exportPublishFailed": [
+    {
+      "type": 0,
+      "value": "カタログのエクスポートを公開できませんでした"
+    }
+  ],
+  "web.admin.libraries.toast.exportQueueFailed": [
+    {
+      "type": 0,
+      "value": "カタログのエクスポートをキューに追加できませんでした"
+    }
+  ],
+  "web.admin.libraries.toast.exportQueued": [
+    {
+      "type": 0,
+      "value": "カタログのエクスポートをキューに追加しました"
+    }
+  ],
+  "web.admin.libraries.toast.fullRefreshQueued": [
+    {
+      "type": 0,
+      "value": "メタデータの完全更新をキューに追加しました"
+    }
+  ],
+  "web.admin.libraries.toast.ignoreFailed": [
+    {
+      "type": 0,
+      "value": "項目を無視できませんでした"
+    }
+  ],
+  "web.admin.libraries.toast.ignored": [
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": "を無視しました"
+    }
+  ],
+  "web.admin.libraries.toast.ignoredDescription": [
+    {
+      "type": 0,
+      "value": "Siloは今後この項目をマッチしません。無視済みビューから復元できます。"
+    }
+  ],
+  "web.admin.libraries.toast.importFailed": [
+    {
+      "type": 0,
+      "value": "カタログシードをインポートできませんでした"
+    }
+  ],
+  "web.admin.libraries.toast.importQueued": [
+    {
+      "type": 0,
+      "value": "カタログのインポートをキューに追加しました"
+    }
+  ],
+  "web.admin.libraries.toast.imported": [
+    {
+      "type": 0,
+      "value": "カタログをインポートしました："
+    },
+    {
+      "type": 1,
+      "value": "items"
+    },
+    {
+      "type": 0,
+      "value": "、"
+    },
+    {
+      "type": 1,
+      "value": "files"
+    }
+  ],
+  "web.admin.libraries.toast.importedFiles": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件のファイル"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.toast.importedItems": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件の項目"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.toast.libraryCreated": [
+    {
+      "type": 0,
+      "value": "ライブラリを作成しました"
+    }
+  ],
+  "web.admin.libraries.toast.libraryUpdated": [
+    {
+      "type": 0,
+      "value": "ライブラリを更新しました"
+    }
+  ],
+  "web.admin.libraries.toast.matcherBacklogFailed": [
+    {
+      "type": 0,
+      "value": "メタデータマッチャーのバックログを再構築できませんでした"
+    }
+  ],
+  "web.admin.libraries.toast.matcherBacklogQueued": [
+    {
+      "type": 0,
+      "value": "メタデータマッチャーのバックログをキューに追加しました"
+    }
+  ],
+  "web.admin.libraries.toast.mountCheckFailed": [
+    {
+      "type": 0,
+      "value": "マウントチェックに失敗しました"
+    }
+  ],
+  "web.admin.libraries.toast.mountCheckPassed": [
+    {
+      "type": 0,
+      "value": "マウントチェックに合格しました"
+    }
+  ],
+  "web.admin.libraries.toast.mountCheckUnreachable": [
+    {
+      "type": 0,
+      "value": "マウントチェックで到達できないルートが見つかりました"
+    }
+  ],
+  "web.admin.libraries.toast.posterRemoveFailed": [
+    {
+      "type": 0,
+      "value": "ポスターを削除できませんでした"
+    }
+  ],
+  "web.admin.libraries.toast.posterRemoved": [
+    {
+      "type": 0,
+      "value": "ライブラリのポスターを削除しました"
+    }
+  ],
+  "web.admin.libraries.toast.posterUpdated": [
+    {
+      "type": 0,
+      "value": "ライブラリのポスターを更新しました"
+    }
+  ],
+  "web.admin.libraries.toast.posterUploadFailed": [
+    {
+      "type": 0,
+      "value": "ポスターをアップロードできませんでした"
+    }
+  ],
+  "web.admin.libraries.toast.providerChainFailed": [
+    {
+      "type": 0,
+      "value": "プロバイダーチェーンを更新できませんでした"
+    }
+  ],
+  "web.admin.libraries.toast.providerChainUpdated": [
+    {
+      "type": 0,
+      "value": "プロバイダーチェーンを更新しました"
+    }
+  ],
+  "web.admin.libraries.toast.refreshFailed": [
+    {
+      "type": 0,
+      "value": "更新に失敗しました"
+    }
+  ],
+  "web.admin.libraries.toast.refreshQueued": [
+    {
+      "type": 0,
+      "value": "メタデータの更新をキューに追加しました"
+    }
+  ],
+  "web.admin.libraries.toast.reorderFailed": [
+    {
+      "type": 0,
+      "value": "ライブラリを並べ替えできませんでした"
+    }
+  ],
+  "web.admin.libraries.toast.restoreFailed": [
+    {
+      "type": 0,
+      "value": "項目を復元できませんでした"
+    }
+  ],
+  "web.admin.libraries.toast.restored": [
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": "を復元しました"
+    }
+  ],
+  "web.admin.libraries.toast.restoredDescription": [
+    {
+      "type": 0,
+      "value": "未マッチのリストに戻りました。Siloが再度マッチを試みます。"
+    }
+  ],
+  "web.admin.libraries.toast.rootOverrideRemoveFailed": [
+    {
+      "type": 0,
+      "value": "ルートのオーバーライドを削除できませんでした"
+    }
+  ],
+  "web.admin.libraries.toast.rootOverrideRemoved": [
+    {
+      "type": 0,
+      "value": "ルートのオーバーライドを削除しました"
+    }
+  ],
+  "web.admin.libraries.toast.rootOverrideSaveFailed": [
+    {
+      "type": 0,
+      "value": "ルートのオーバーライドを保存できませんでした"
+    }
+  ],
+  "web.admin.libraries.toast.rootOverrideSaved": [
+    {
+      "type": 0,
+      "value": "ルートのオーバーライドを保存しました"
+    }
+  ],
+  "web.admin.libraries.toast.saveFailed": [
+    {
+      "type": 0,
+      "value": "保存できませんでした"
+    }
+  ],
+  "web.admin.libraries.toast.scanAllStarted": [
+    {
+      "type": 0,
+      "value": "すべてのライブラリで完全取り込みスキャンを開始しました"
+    }
+  ],
+  "web.admin.libraries.toast.scanFailed": [
+    {
+      "type": 0,
+      "value": "スキャンに失敗しました"
+    }
+  ],
+  "web.admin.libraries.toast.undo": [
+    {
+      "type": 0,
+      "value": "元に戻す"
+    }
+  ],
+  "web.admin.libraries.toast.undoFailed": [
+    {
+      "type": 0,
+      "value": "元に戻せませんでした"
+    }
+  ],
+  "web.admin.libraries.unmatched.description": [
+    {
+      "type": 0,
+      "value": "どのメタデータプロバイダーにもマッチしなかった項目です。"
+    }
+  ],
+  "web.admin.libraries.unmatched.emptyAwaiting": [
+    {
+      "type": 0,
+      "value": "マッチ待ちの項目はありません。"
+    }
+  ],
+  "web.admin.libraries.unmatched.emptyAwaitingSearch": [
+    {
+      "type": 0,
+      "value": "検索に一致する未マッチの項目はありません。"
+    }
+  ],
+  "web.admin.libraries.unmatched.emptyIgnored": [
+    {
+      "type": 0,
+      "value": "無視済みの項目はありません。"
+    }
+  ],
+  "web.admin.libraries.unmatched.emptyIgnoredSearch": [
+    {
+      "type": 0,
+      "value": "検索に一致する無視済みの項目はありません。"
+    }
+  ],
+  "web.admin.libraries.unmatched.ignore": [
+    {
+      "type": 0,
+      "value": "無視"
+    }
+  ],
+  "web.admin.libraries.unmatched.ignoreLabel": [
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": "を無視"
+    }
+  ],
+  "web.admin.libraries.unmatched.ignoreTitle": [
+    {
+      "type": 0,
+      "value": "この項目を意図的に未マッチとしてマークします。Siloはマッチを試みるのをやめ、無視済みビューに移動します"
+    }
+  ],
+  "web.admin.libraries.unmatched.restore": [
+    {
+      "type": 0,
+      "value": "復元"
+    }
+  ],
+  "web.admin.libraries.unmatched.restoreLabel": [
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": "を復元"
+    }
+  ],
+  "web.admin.libraries.unmatched.restoreTitle": [
+    {
+      "type": 0,
+      "value": "この項目を未マッチのリストに戻し、Siloが再度マッチを試みるようにします"
+    }
+  ],
+  "web.admin.libraries.unmatched.searchAwaiting": [
+    {
+      "type": 0,
+      "value": "未マッチの項目をタイトル、ライブラリ、種類で検索…"
+    }
+  ],
+  "web.admin.libraries.unmatched.searchIgnored": [
+    {
+      "type": 0,
+      "value": "無視済みの項目をタイトル、ライブラリ、種類で検索…"
+    }
+  ],
+  "web.admin.libraries.unmatched.status.ambiguous": [
+    {
+      "type": 0,
+      "value": "曖昧"
+    }
+  ],
+  "web.admin.libraries.unmatched.status.pending": [
+    {
+      "type": 0,
+      "value": "照合待ち"
+    }
+  ],
+  "web.admin.libraries.unmatched.status.unmatched": [
+    {
+      "type": 0,
+      "value": "未照合"
+    }
+  ],
+  "web.admin.libraries.unmatched.title": [
+    {
+      "type": 0,
+      "value": "未マッチの項目"
+    }
+  ],
+  "web.admin.libraries.unmatched.viewAwaiting": [
+    {
+      "type": 0,
+      "value": "マッチ待ち"
+    }
+  ],
+  "web.admin.libraries.unmatched.viewIgnored": [
+    {
+      "type": 0,
+      "value": "無視済み"
+    }
+  ],
+  "web.admin.libraries.unmatched.viewLabel": [
+    {
+      "type": 0,
+      "value": "未マッチ項目のビュー"
+    }
+  ],
+  "web.admin.libraries.unmatched.year": [
+    {
+      "type": 0,
+      "value": "（"
+    },
+    {
+      "type": 1,
+      "value": "year"
+    },
+    {
+      "type": 0,
+      "value": "）"
+    }
+  ],
+  "web.admin.libraries.warning.checkMount": [
+    {
+      "type": 0,
+      "value": "マウントを確認"
+    }
+  ],
+  "web.admin.libraries.warning.checkMountTitle": [
+    {
+      "type": 0,
+      "value": "マウントを確認"
+    }
+  ],
+  "web.admin.libraries.warning.confirmCleanup": [
+    {
+      "type": 0,
+      "value": "クリーンアップを確定"
+    }
+  ],
+  "web.admin.libraries.warning.deadRoot": [
+    {
+      "type": 0,
+      "value": "1つ以上のライブラリルートに到達できないか、マウントされているもののファイルが返されませんでした。これらのファイルは非表示になっていますが、ルートが復旧するかクリーンアップが確定されるまで何も削除されません。"
+    }
+  ],
+  "web.admin.libraries.warning.deadRootHint": [
+    {
+      "type": 0,
+      "value": "ストレージの復旧後にもう一度スキャンするか、「マウントを確認」で接続を確認してください。"
+    }
+  ],
+  "web.admin.libraries.warning.emptyRoot": [
+    {
+      "type": 0,
+      "value": "スキャンでこのライブラリのメディアファイルが0件でした。誤って削除しないよう、クリーンアップを一時停止しました。"
+    }
+  ],
+  "web.admin.libraries.warning.emptyRootHint": [
+    {
+      "type": 0,
+      "value": "ストレージの復旧後にもう一度スキャンするか、次回の空ルートスキャンの前に削除を確定してください。"
+    }
+  ],
+  "web.admin.libraries.warning.partialScanHint": [
+    {
+      "type": 0,
+      "value": "一部のパスを読み取れませんでした。ストレージが利用可能になってからもう一度スキャンしてください。"
+    }
+  ],
+  "web.admin.logs.app.empty": [
+    {
+      "type": 0,
+      "value": "現在のフィルターに一致するアプリケーションログはありません。"
+    }
+  ],
+  "web.admin.logs.app.loadError": [
+    {
+      "type": 0,
+      "value": "アプリケーションログを読み込めませんでした。"
+    }
+  ],
+  "web.admin.logs.audit.actor": [
+    {
+      "type": 0,
+      "value": "#"
+    },
+    {
+      "type": 1,
+      "value": "user"
+    }
+  ],
+  "web.admin.logs.audit.change": [
+    {
+      "type": 8,
+      "value": "name",
+      "children": [
+        {
+          "type": 1,
+          "value": "field"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": "："
+    },
+    {
+      "type": 1,
+      "value": "summary"
+    }
+  ],
+  "web.admin.logs.audit.empty": [
+    {
+      "type": 0,
+      "value": "現在のフィルターに一致する監査ログはありません。"
+    }
+  ],
+  "web.admin.logs.audit.httpRequest": [
+    {
+      "type": 0,
+      "value": "HTTPリクエスト"
+    }
+  ],
+  "web.admin.logs.audit.impersonatedActor": [
+    {
+      "type": 0,
+      "value": "#"
+    },
+    {
+      "type": 1,
+      "value": "impersonator"
+    },
+    {
+      "type": 0,
+      "value": "（#"
+    },
+    {
+      "type": 1,
+      "value": "user"
+    },
+    {
+      "type": 0,
+      "value": "として）"
+    }
+  ],
+  "web.admin.logs.audit.loadError": [
+    {
+      "type": 0,
+      "value": "監査ログを読み込めませんでした。"
+    }
+  ],
+  "web.admin.logs.audit.target": [
+    {
+      "type": 1,
+      "value": "type"
+    },
+    {
+      "type": 0,
+      "value": " #"
+    },
+    {
+      "type": 1,
+      "value": "id"
+    }
+  ],
+  "web.admin.logs.audit.targetApiKey": [
+    {
+      "type": 0,
+      "value": "APIキー"
+    }
+  ],
+  "web.admin.logs.auditValue.absent": [
+    {
+      "type": 0,
+      "value": "なし"
+    }
+  ],
+  "web.admin.logs.auditValue.allAssignable": [
+    {
+      "type": 0,
+      "value": "割り当て可能なすべて"
+    }
+  ],
+  "web.admin.logs.auditValue.allLibraries": [
+    {
+      "type": 0,
+      "value": "すべてのライブラリ"
+    }
+  ],
+  "web.admin.logs.auditValue.changed": [
+    {
+      "type": 0,
+      "value": "変更済み"
+    }
+  ],
+  "web.admin.logs.auditValue.fullAccess": [
+    {
+      "type": 0,
+      "value": "フルアクセス"
+    }
+  ],
+  "web.admin.logs.auditValue.inherit": [
+    {
+      "type": 0,
+      "value": "継承"
+    }
+  ],
+  "web.admin.logs.auditValue.none": [
+    {
+      "type": 0,
+      "value": "空"
+    }
+  ],
+  "web.admin.logs.auditValue.pinCleared": [
+    {
+      "type": 0,
+      "value": "クリア済み"
+    }
+  ],
+  "web.admin.logs.auditValue.pinNotSet": [
+    {
+      "type": 0,
+      "value": "未設定"
+    }
+  ],
+  "web.admin.logs.auditValue.pinSet": [
+    {
+      "type": 0,
+      "value": "設定済み"
+    }
+  ],
+  "web.admin.logs.auditValue.transition": [
+    {
+      "type": 1,
+      "value": "before"
+    },
+    {
+      "type": 0,
+      "value": " → "
+    },
+    {
+      "type": 1,
+      "value": "after"
+    }
+  ],
+  "web.admin.logs.auditValue.unset": [
+    {
+      "type": 0,
+      "value": "値なし"
+    }
+  ],
+  "web.admin.logs.columns.actionChanges": [
+    {
+      "type": 0,
+      "value": "操作／変更"
+    }
+  ],
+  "web.admin.logs.columns.actor": [
+    {
+      "type": 0,
+      "value": "実行者"
+    }
+  ],
+  "web.admin.logs.columns.client": [
+    {
+      "type": 0,
+      "value": "クライアント"
+    }
+  ],
+  "web.admin.logs.columns.component": [
+    {
+      "type": 0,
+      "value": "コンポーネント"
+    }
+  ],
+  "web.admin.logs.columns.duration": [
+    {
+      "type": 0,
+      "value": "所要時間"
+    }
+  ],
+  "web.admin.logs.columns.level": [
+    {
+      "type": 0,
+      "value": "レベル"
+    }
+  ],
+  "web.admin.logs.columns.message": [
+    {
+      "type": 0,
+      "value": "メッセージ"
+    }
+  ],
+  "web.admin.logs.columns.method": [
+    {
+      "type": 0,
+      "value": "メソッド"
+    }
+  ],
+  "web.admin.logs.columns.path": [
+    {
+      "type": 0,
+      "value": "パス"
+    }
+  ],
+  "web.admin.logs.columns.playback": [
+    {
+      "type": 0,
+      "value": "再生"
+    }
+  ],
+  "web.admin.logs.columns.request": [
+    {
+      "type": 0,
+      "value": "リクエスト"
+    }
+  ],
+  "web.admin.logs.columns.session": [
+    {
+      "type": 0,
+      "value": "セッション"
+    }
+  ],
+  "web.admin.logs.columns.status": [
+    {
+      "type": 0,
+      "value": "ステータス"
+    }
+  ],
+  "web.admin.logs.columns.target": [
+    {
+      "type": 0,
+      "value": "対象"
+    }
+  ],
+  "web.admin.logs.columns.time": [
+    {
+      "type": 0,
+      "value": "時刻"
+    }
+  ],
+  "web.admin.logs.connection.connecting": [
+    {
+      "type": 0,
+      "value": "接続中…"
+    }
+  ],
+  "web.admin.logs.connection.disconnected": [
+    {
+      "type": 0,
+      "value": "切断"
+    }
+  ],
+  "web.admin.logs.connection.live": [
+    {
+      "type": 0,
+      "value": "ライブ"
+    }
+  ],
+  "web.admin.logs.detail.attributes": [
+    {
+      "type": 0,
+      "value": "属性"
+    }
+  ],
+  "web.admin.logs.detail.clientIp": [
+    {
+      "type": 0,
+      "value": "クライアントIP"
+    }
+  ],
+  "web.admin.logs.detail.duration": [
+    {
+      "type": 0,
+      "value": "所要時間"
+    }
+  ],
+  "web.admin.logs.detail.method": [
+    {
+      "type": 0,
+      "value": "メソッド"
+    }
+  ],
+  "web.admin.logs.detail.node": [
+    {
+      "type": 0,
+      "value": "ノード"
+    }
+  ],
+  "web.admin.logs.detail.path": [
+    {
+      "type": 0,
+      "value": "パス"
+    }
+  ],
+  "web.admin.logs.detail.playbackSession": [
+    {
+      "type": 0,
+      "value": "再生セッション"
+    }
+  ],
+  "web.admin.logs.detail.requestId": [
+    {
+      "type": 0,
+      "value": "リクエストID"
+    }
+  ],
+  "web.admin.logs.detail.sessionId": [
+    {
+      "type": 0,
+      "value": "セッションID"
+    }
+  ],
+  "web.admin.logs.detail.status": [
+    {
+      "type": 0,
+      "value": "ステータス"
+    }
+  ],
+  "web.admin.logs.detail.userId": [
+    {
+      "type": 0,
+      "value": "ユーザーID"
+    }
+  ],
+  "web.admin.logs.detail.viewPlaybackSessionLogs": [
+    {
+      "type": 0,
+      "value": "関連する再生セッションのログを表示"
+    }
+  ],
+  "web.admin.logs.durationMs": [
+    {
+      "type": 1,
+      "value": "value"
+    },
+    {
+      "type": 0,
+      "value": "ミリ秒"
+    }
+  ],
+  "web.admin.logs.ffmpeg.filter": [
+    {
+      "type": 0,
+      "value": "FFmpegで絞り込む"
+    }
+  ],
+  "web.admin.logs.ffmpeg.open": [
+    {
+      "type": 0,
+      "value": "FFmpegのログを開く"
+    }
+  ],
+  "web.admin.logs.ffmpeg.showingOnly": [
+    {
+      "type": 0,
+      "value": "FFmpegのみ表示中"
+    }
+  ],
+  "web.admin.logs.filters.allComponents": [
+    {
+      "type": 0,
+      "value": "すべてのコンポーネント"
+    }
+  ],
+  "web.admin.logs.filters.allLevels": [
+    {
+      "type": 0,
+      "value": "すべてのレベル"
+    }
+  ],
+  "web.admin.logs.filters.auditAction": [
+    {
+      "type": 0,
+      "value": "監査の操作"
+    }
+  ],
+  "web.admin.logs.filters.auditActionPlaceholder": [
+    {
+      "type": 0,
+      "value": "操作（例：user.updated）"
+    }
+  ],
+  "web.admin.logs.filters.auditActor": [
+    {
+      "type": 0,
+      "value": "監査の実行者アカウント"
+    }
+  ],
+  "web.admin.logs.filters.auditActorPlaceholder": [
+    {
+      "type": 0,
+      "value": "実行者のアカウントID"
+    }
+  ],
+  "web.admin.logs.filters.auditTargetId": [
+    {
+      "type": 0,
+      "value": "監査の対象ID"
+    }
+  ],
+  "web.admin.logs.filters.auditTargetIdPlaceholder": [
+    {
+      "type": 0,
+      "value": "対象ID"
+    }
+  ],
+  "web.admin.logs.filters.auditTargetType": [
+    {
+      "type": 0,
+      "value": "監査の対象タイプ"
+    }
+  ],
+  "web.admin.logs.filters.auditTargetTypePlaceholder": [
+    {
+      "type": 0,
+      "value": "対象タイプ（例：user）"
+    }
+  ],
+  "web.admin.logs.filters.clientIp": [
+    {
+      "type": 0,
+      "value": "クライアントIP"
+    }
+  ],
+  "web.admin.logs.filters.component": [
+    {
+      "type": 0,
+      "value": "コンポーネント"
+    }
+  ],
+  "web.admin.logs.filters.level": [
+    {
+      "type": 0,
+      "value": "レベル"
+    }
+  ],
+  "web.admin.logs.filters.messageContains": [
+    {
+      "type": 0,
+      "value": "メッセージに含む…"
+    }
+  ],
+  "web.admin.logs.filters.method": [
+    {
+      "type": 0,
+      "value": "メソッド"
+    }
+  ],
+  "web.admin.logs.filters.playbackSessionChip": [
+    {
+      "type": 0,
+      "value": "再生セッション"
+    },
+    {
+      "type": 1,
+      "value": "id"
+    }
+  ],
+  "web.admin.logs.filters.playbackSessionId": [
+    {
+      "type": 0,
+      "value": "再生セッションID"
+    }
+  ],
+  "web.admin.logs.filters.requestId": [
+    {
+      "type": 0,
+      "value": "リクエストID"
+    }
+  ],
+  "web.admin.logs.history.browse": [
+    {
+      "type": 0,
+      "value": "ログ履歴を参照"
+    }
+  ],
+  "web.admin.logs.history.loadError": [
+    {
+      "type": 0,
+      "value": "ログ履歴を読み込めませんでした。"
+    }
+  ],
+  "web.admin.logs.history.newer": [
+    {
+      "type": 0,
+      "value": "新しい順へ"
+    }
+  ],
+  "web.admin.logs.history.older": [
+    {
+      "type": 0,
+      "value": "古い順へ"
+    }
+  ],
+  "web.admin.logs.history.page": [
+    {
+      "type": 1,
+      "value": "page"
+    },
+    {
+      "type": 0,
+      "value": "ページ"
+    }
+  ],
+  "web.admin.logs.history.retry": [
+    {
+      "type": 0,
+      "value": "ログ履歴を再試行"
+    }
+  ],
+  "web.admin.logs.history.returnToLive": [
+    {
+      "type": 0,
+      "value": "ライブログに戻る"
+    }
+  ],
+  "web.admin.logs.level.debug": [
+    {
+      "type": 0,
+      "value": "debug"
+    }
+  ],
+  "web.admin.logs.level.error": [
+    {
+      "type": 0,
+      "value": "error"
+    }
+  ],
+  "web.admin.logs.level.info": [
+    {
+      "type": 0,
+      "value": "info"
+    }
+  ],
+  "web.admin.logs.level.warn": [
+    {
+      "type": 0,
+      "value": "warn"
+    }
+  ],
+  "web.admin.logs.loading": [
+    {
+      "type": 0,
+      "value": "ログを読み込み中…"
+    }
+  ],
+  "web.admin.logs.page.historicalResults": [
+    {
+      "type": 0,
+      "value": "過去の結果"
+    }
+  ],
+  "web.admin.logs.page.reconnect": [
+    {
+      "type": 0,
+      "value": "再接続"
+    }
+  ],
+  "web.admin.logs.page.streamLabel": [
+    {
+      "type": 0,
+      "value": "ストリーム"
+    }
+  ],
+  "web.admin.logs.page.subtitle": [
+    {
+      "type": 0,
+      "value": "管理画面から離れずに、アプリケーションログとリクエストの監査証跡を検索できます。"
+    }
+  ],
+  "web.admin.logs.page.title": [
+    {
+      "type": 0,
+      "value": "ログ"
+    }
+  ],
+  "web.admin.logs.stream.disconnected": [
+    {
+      "type": 0,
+      "value": "ログストリームが切断されました。"
+    }
+  ],
+  "web.admin.logs.stream.openFailed": [
+    {
+      "type": 0,
+      "value": "ログストリームを開けませんでした。"
+    }
+  ],
+  "web.admin.logs.stream.selectProfile": [
+    {
+      "type": 0,
+      "value": "ログをストリーミングするには、管理者プロフィールを選択してください。"
+    }
+  ],
+  "web.admin.logs.summary.applicationLogs": [
+    {
+      "type": 0,
+      "value": "アプリケーションログ"
+    }
+  ],
+  "web.admin.logs.summary.auditLogs": [
+    {
+      "type": 0,
+      "value": "監査ログ"
+    }
+  ],
+  "web.admin.logs.summary.ffmpegLogs": [
+    {
+      "type": 0,
+      "value": "FFmpegログ"
+    }
+  ],
+  "web.admin.logs.summary.firstSeen": [
+    {
+      "type": 0,
+      "value": "初回記録"
+    }
+  ],
+  "web.admin.logs.summary.lastSeen": [
+    {
+      "type": 0,
+      "value": "最終記録"
+    }
+  ],
+  "web.admin.logs.summary.nodesSeen": [
+    {
+      "type": 0,
+      "value": "記録したノード"
+    }
+  ],
+  "web.admin.logs.summary.playbackSession": [
+    {
+      "type": 0,
+      "value": "再生セッション"
+    }
+  ],
+  "web.admin.logs.tabs.application": [
+    {
+      "type": 0,
+      "value": "アプリケーション"
+    }
+  ],
+  "web.admin.logs.tabs.audit": [
+    {
+      "type": 0,
+      "value": "監査"
+    }
+  ],
   "web.admin.requests.action.approve": [
     {
       "type": 0,
@@ -15892,6 +23230,18 @@
     {
       "type": 0,
       "value": "問題報告"
+    }
+  ],
+  "web.admin.shell.nav.page.libraries.label": [
+    {
+      "type": 0,
+      "value": "ライブラリ"
+    }
+  ],
+  "web.admin.shell.nav.page.logs.label": [
+    {
+      "type": 0,
+      "value": "ログ"
     }
   ],
   "web.admin.shell.nav.page.requests.label": [
@@ -20137,6 +27487,12 @@
       "value": "id"
     }
   ],
+  "web.catalog.filters.loadingCount": [
+    {
+      "type": 0,
+      "value": "件数を読み込み中"
+    }
+  ],
   "web.catalog.filters.locked": [
     {
       "type": 0,
@@ -20340,12 +27696,6 @@
       "value": "カタログの結果を読み込めませんでした。"
     }
   ],
-  "web.catalog.page.catalogSubtitle": [
-    {
-      "type": 0,
-      "value": "種類、年代、評価、ジャンルでアーカイブを絞り込みます。"
-    }
-  ],
   "web.catalog.page.clearSelection": [
     {
       "type": 0,
@@ -20364,12 +27714,6 @@
       "value": "お気に入り"
     }
   ],
-  "web.catalog.page.favoritesSubtitle": [
-    {
-      "type": 0,
-      "value": "お気に入りに登録した映画とシリーズです。"
-    }
-  ],
   "web.catalog.page.history": [
     {
       "type": 0,
@@ -20386,12 +27730,6 @@
     {
       "type": 0,
       "value": "視聴履歴"
-    }
-  ],
-  "web.catalog.page.historySubtitle": [
-    {
-      "type": 0,
-      "value": "最近視聴したものすべてです。"
     }
   ],
   "web.catalog.page.people": [
@@ -20432,24 +27770,6 @@
             {
               "type": 0,
               "value": "件の結果"
-            }
-          ]
-        }
-      },
-      "offset": 0,
-      "pluralType": "cardinal"
-    }
-  ],
-  "web.catalog.page.resultNoun": [
-    {
-      "type": 6,
-      "value": "count",
-      "options": {
-        "other": {
-          "value": [
-            {
-              "type": 0,
-              "value": "件"
             }
           ]
         }
@@ -20562,12 +27882,6 @@
     {
       "type": 0,
       "value": "ウォッチリスト"
-    }
-  ],
-  "web.catalog.page.watchlistSubtitle": [
-    {
-      "type": 0,
-      "value": "後で見るために保存した作品です。"
     }
   ],
   "web.catalog.rules.amount": [
@@ -22796,6 +30110,18 @@
       "value": "おすすめ："
     }
   ],
+  "web.collections.page.emptyAll": [
+    {
+      "type": 0,
+      "value": "コレクションはまだありません。"
+    }
+  ],
+  "web.collections.page.emptyMine": [
+    {
+      "type": 0,
+      "value": "まだコレクションを作成していません。"
+    }
+  ],
   "web.collections.page.filterAll": [
     {
       "type": 0,
@@ -22806,6 +30132,24 @@
     {
       "type": 0,
       "value": "表示"
+    }
+  ],
+  "web.collections.page.filterMine": [
+    {
+      "type": 0,
+      "value": "自分"
+    }
+  ],
+  "web.collections.page.filterServer": [
+    {
+      "type": 0,
+      "value": "サーバー"
+    }
+  ],
+  "web.collections.page.filterShared": [
+    {
+      "type": 0,
+      "value": "共有"
     }
   ],
   "web.collections.page.loadMore": [
@@ -22848,6 +30192,22 @@
       "value": "コレクション"
     }
   ],
+  "web.collections.page.wallAll": [
+    {
+      "type": 0,
+      "value": "すべてのコレクション"
+    }
+  ],
+  "web.collections.page.wallLibrary": [
+    {
+      "type": 1,
+      "value": "library"
+    },
+    {
+      "type": 0,
+      "value": "のコレクション"
+    }
+  ],
   "web.collections.page.wallMine": [
     {
       "type": 0,
@@ -22864,6 +30224,36 @@
     {
       "type": 0,
       "value": "自分に共有されたコレクション"
+    }
+  ],
+  "web.collections.pageActions.byline": [
+    {
+      "type": 0,
+      "value": "作成者："
+    },
+    {
+      "type": 8,
+      "value": "name",
+      "children": [
+        {
+          "type": 1,
+          "value": "owner"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 8,
+      "value": "readOnly",
+      "children": [
+        {
+          "type": 0,
+          "value": "読み取り専用"
+        }
+      ]
     }
   ],
   "web.collections.pageActions.deleteTitle": [
@@ -23168,6 +30558,12 @@
       "value": "その他"
     }
   ],
+  "web.common.devicePlatform.unknown": [
+    {
+      "type": 0,
+      "value": "不明なプラットフォーム"
+    }
+  ],
   "web.common.format.bitrate.kbps": [
     {
       "type": 1,
@@ -23214,6 +30610,54 @@
     {
       "type": 0,
       "value": "ステレオ"
+    }
+  ],
+  "web.common.format.manga.chapter": [
+    {
+      "type": 0,
+      "value": "第"
+    },
+    {
+      "type": 1,
+      "value": "number"
+    },
+    {
+      "type": 0,
+      "value": "話"
+    }
+  ],
+  "web.common.format.manga.chapterFallback": [
+    {
+      "type": 0,
+      "value": "チャプター"
+    }
+  ],
+  "web.common.format.manga.volume": [
+    {
+      "type": 0,
+      "value": "第"
+    },
+    {
+      "type": 1,
+      "value": "number"
+    },
+    {
+      "type": 0,
+      "value": "巻"
+    }
+  ],
+  "web.common.format.manga.volumeChapter": [
+    {
+      "type": 1,
+      "value": "volume"
+    },
+    {
+      "type": 0,
+      "value": "・"
+    },
+    {
+      "type": 1,
+      "value": "chapter"
     }
   ],
   "web.common.format.runtime.hoursMinutes": [
@@ -23356,6 +30800,16 @@
       "value": " TB"
     }
   ],
+  "web.common.format.size.tib": [
+    {
+      "type": 1,
+      "value": "size"
+    },
+    {
+      "type": 0,
+      "value": " TiB"
+    }
+  ],
   "web.common.libraryType.audiobooks": [
     {
       "type": 0,
@@ -23434,6 +30888,36 @@
     {
       "type": 0,
       "value": "リクエストを送信しました"
+    }
+  ],
+  "web.common.scans.cancelFailed": [
+    {
+      "type": 0,
+      "value": "スキャンをキャンセルできませんでした"
+    }
+  ],
+  "web.common.scans.cancelRequested": [
+    {
+      "type": 0,
+      "value": "スキャンのキャンセルをリクエストしました"
+    }
+  ],
+  "web.common.scans.fullIngestStarted": [
+    {
+      "type": 0,
+      "value": "フル取り込みスキャンを開始しました"
+    }
+  ],
+  "web.common.scans.scanFailed": [
+    {
+      "type": 0,
+      "value": "スキャンに失敗しました"
+    }
+  ],
+  "web.common.scans.selectAdminProfile": [
+    {
+      "type": 0,
+      "value": "スキャンする前に管理者プロフィールを選択してください。"
     }
   ],
   "web.common.sort.bitrate": [
@@ -23952,6 +31436,12 @@
       },
       "offset": 0,
       "pluralType": "cardinal"
+    }
+  ],
+  "web.detail.books.read": [
+    {
+      "type": 0,
+      "value": "読む"
     }
   ],
   "web.detail.boxSet.cardLabel": [
@@ -24495,6 +31985,18 @@
     {
       "type": 0,
       "value": "監督："
+    }
+  ],
+  "web.detail.overview.less": [
+    {
+      "type": 0,
+      "value": "閉じる"
+    }
+  ],
+  "web.detail.overview.more": [
+    {
+      "type": 0,
+      "value": "もっと見る"
     }
   ],
   "web.detail.overview.revealHidden": [
@@ -29746,6 +37248,12 @@
       "value": "を再生"
     }
   ],
+  "web.item.card.rtAudience": [
+    {
+      "type": 0,
+      "value": "RT観客スコア"
+    }
+  ],
   "web.item.card.watched": [
     {
       "type": 0,
@@ -29822,6 +37330,201 @@
     {
       "type": 0,
       "value": "JPEG、PNG、WebPのいずれかの画像を選択してください"
+    }
+  ],
+  "web.item.match.addProviderId": [
+    {
+      "type": 0,
+      "value": "プロバイダーIDを追加"
+    }
+  ],
+  "web.item.match.applyMatch": [
+    {
+      "type": 0,
+      "value": "マッチを適用"
+    }
+  ],
+  "web.item.match.copiedRootPath": [
+    {
+      "type": 0,
+      "value": "ルートパスをコピーしました"
+    }
+  ],
+  "web.item.match.copyFolderPathFor": [
+    {
+      "type": 0,
+      "value": "フォルダーパス"
+    },
+    {
+      "type": 1,
+      "value": "path"
+    },
+    {
+      "type": 0,
+      "value": "をコピー"
+    }
+  ],
+  "web.item.match.copyFullPath": [
+    {
+      "type": 0,
+      "value": "フルパスをコピー"
+    }
+  ],
+  "web.item.match.copyRootPath": [
+    {
+      "type": 0,
+      "value": "ルートパスをコピー"
+    }
+  ],
+  "web.item.match.copyRootPathFor": [
+    {
+      "type": 0,
+      "value": "ルートパス"
+    },
+    {
+      "type": 1,
+      "value": "path"
+    },
+    {
+      "type": 0,
+      "value": "をコピー"
+    }
+  ],
+  "web.item.match.loadingLocalMedia": [
+    {
+      "type": 0,
+      "value": "ローカルメディアを読み込み中…"
+    }
+  ],
+  "web.item.match.localMedia": [
+    {
+      "type": 0,
+      "value": "ローカルメディア"
+    }
+  ],
+  "web.item.match.matchReasons": [
+    {
+      "type": 0,
+      "value": "マッチの理由："
+    },
+    {
+      "type": 1,
+      "value": "reasons"
+    }
+  ],
+  "web.item.match.matchedAlias": [
+    {
+      "type": 0,
+      "value": "一致した別名："
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
+  "web.item.match.nativeTitle": [
+    {
+      "type": 0,
+      "value": "原語タイトル："
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
+  "web.item.match.noFilePaths": [
+    {
+      "type": 0,
+      "value": "この項目にはファイルパスがありません。"
+    }
+  ],
+  "web.item.match.noFolderPaths": [
+    {
+      "type": 0,
+      "value": "この項目にはフォルダーパスがありません。"
+    }
+  ],
+  "web.item.match.originalTitle": [
+    {
+      "type": 0,
+      "value": "原題："
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
+  "web.item.match.provider": [
+    {
+      "type": 0,
+      "value": "プロバイダー"
+    }
+  ],
+  "web.item.match.providerId": [
+    {
+      "type": 0,
+      "value": "プロバイダーID"
+    }
+  ],
+  "web.item.match.providerIds": [
+    {
+      "type": 0,
+      "value": "プロバイダーID"
+    }
+  ],
+  "web.item.match.removeProviderId": [
+    {
+      "type": 0,
+      "value": "プロバイダーIDを削除"
+    }
+  ],
+  "web.item.match.results": [
+    {
+      "type": 0,
+      "value": "結果"
+    }
+  ],
+  "web.item.match.rootPath": [
+    {
+      "type": 0,
+      "value": "ルートパス"
+    }
+  ],
+  "web.item.match.score": [
+    {
+      "type": 0,
+      "value": "スコア"
+    },
+    {
+      "type": 1,
+      "value": "score"
+    }
+  ],
+  "web.item.match.sourcesAgree": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": "件のソースが一致"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.item.match.truncated": [
+    {
+      "type": 0,
+      "value": "最初の500件を表示しています。結果を絞り込むには、タイトル、年、またはプロバイダーIDを調整してください。"
     }
   ],
   "web.item.menu.addToFavorites": [
@@ -33337,6 +41040,657 @@
       "value": "0＝無制限"
     }
   ],
+  "web.reader.document.fallbackTitle": [
+    {
+      "type": 0,
+      "value": "ドキュメント"
+    }
+  ],
+  "web.reader.endOfBook.nextChapter": [
+    {
+      "type": 0,
+      "value": "次へ："
+    },
+    {
+      "type": 1,
+      "value": "chapter"
+    }
+  ],
+  "web.reader.error.fileEmpty": [
+    {
+      "type": 0,
+      "value": "ファイルが空です"
+    }
+  ],
+  "web.reader.error.fileIdentifier": [
+    {
+      "type": 0,
+      "value": "リーダーはこのファイルIDを扱えません。"
+    }
+  ],
+  "web.reader.error.openFailed": [
+    {
+      "type": 0,
+      "value": "電子書籍を開けませんでした"
+    }
+  ],
+  "web.reader.error.tooLarge": [
+    {
+      "type": 0,
+      "value": "このファイルは大きすぎるため、ブラウザーで開けません。代わりにダウンロードしてください。"
+    }
+  ],
+  "web.reader.error.unsupportedFormat": [
+    {
+      "type": 0,
+      "value": "サポートされていない電子書籍の形式です"
+    }
+  ],
+  "web.reader.error.unsupportedOrCorrupted": [
+    {
+      "type": 0,
+      "value": "サポートされていないか、破損した電子書籍ファイルです"
+    }
+  ],
+  "web.reader.fileOption.unnamed": [
+    {
+      "type": 0,
+      "value": "ファイル"
+    },
+    {
+      "type": 1,
+      "value": "id"
+    }
+  ],
+  "web.reader.flow.paginated": [
+    {
+      "type": 0,
+      "value": "ページ送り"
+    }
+  ],
+  "web.reader.flow.scrolled": [
+    {
+      "type": 0,
+      "value": "スクロール"
+    }
+  ],
+  "web.reader.font.bookDefault": [
+    {
+      "type": 0,
+      "value": "書籍の既定"
+    }
+  ],
+  "web.reader.font.custom": [
+    {
+      "type": 0,
+      "value": "カスタム"
+    }
+  ],
+  "web.reader.font.monospace": [
+    {
+      "type": 0,
+      "value": "等幅"
+    }
+  ],
+  "web.reader.font.systemSans": [
+    {
+      "type": 0,
+      "value": "システムのゴシック体"
+    }
+  ],
+  "web.reader.font.systemSerif": [
+    {
+      "type": 0,
+      "value": "システムの明朝体"
+    }
+  ],
+  "web.reader.loading": [
+    {
+      "type": 0,
+      "value": "リーダーを読み込み中…"
+    }
+  ],
+  "web.reader.notes.delete": [
+    {
+      "type": 0,
+      "value": "注釈を削除"
+    }
+  ],
+  "web.reader.notes.empty": [
+    {
+      "type": 0,
+      "value": "注釈はまだありません。"
+    }
+  ],
+  "web.reader.notes.kind": [
+    {
+      "type": 5,
+      "value": "kind",
+      "options": {
+        "highlight": {
+          "value": [
+            {
+              "type": 0,
+              "value": "ハイライト"
+            }
+          ]
+        },
+        "note": {
+          "value": [
+            {
+              "type": 0,
+              "value": "メモ"
+            }
+          ]
+        },
+        "bookmark": {
+          "value": [
+            {
+              "type": 0,
+              "value": "ブックマーク"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "kind"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "web.reader.page.noFiles": [
+    {
+      "type": 0,
+      "value": "電子書籍のファイルが見つかりません。"
+    }
+  ],
+  "web.reader.page.notFound": [
+    {
+      "type": 0,
+      "value": "電子書籍が見つかりません。"
+    }
+  ],
+  "web.reader.page.unsupportedFormat": [
+    {
+      "type": 0,
+      "value": "サポートされていない電子書籍の形式です。"
+    }
+  ],
+  "web.reader.profile.accessible": [
+    {
+      "type": 0,
+      "value": "見やすさ重視"
+    }
+  ],
+  "web.reader.profile.accessibleDescription": [
+    {
+      "type": 0,
+      "value": "大きめのゴシック体"
+    }
+  ],
+  "web.reader.profile.comfortable": [
+    {
+      "type": 0,
+      "value": "ゆったり"
+    }
+  ],
+  "web.reader.profile.comfortableDescription": [
+    {
+      "type": 0,
+      "value": "明朝体、広めの行間"
+    }
+  ],
+  "web.reader.profile.compact": [
+    {
+      "type": 0,
+      "value": "コンパクト"
+    }
+  ],
+  "web.reader.profile.compactDescription": [
+    {
+      "type": 0,
+      "value": "1ページあたりの文字数を増やす"
+    }
+  ],
+  "web.reader.ruler.dragHint": [
+    {
+      "type": 0,
+      "value": "ドラッグしてリーディングルーラーを移動"
+    }
+  ],
+  "web.reader.ruler.position": [
+    {
+      "type": 0,
+      "value": "リーディングルーラーの位置"
+    }
+  ],
+  "web.reader.ruler.valueText": [
+    {
+      "type": 1,
+      "value": "percent"
+    },
+    {
+      "type": 0,
+      "value": "%"
+    }
+  ],
+  "web.reader.search.input": [
+    {
+      "type": 0,
+      "value": "検索するテキスト"
+    }
+  ],
+  "web.reader.search.run": [
+    {
+      "type": 0,
+      "value": "検索を実行"
+    }
+  ],
+  "web.reader.search.truncated": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "最初の"
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": "件の一致を表示しています。"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.reader.settings.brightness": [
+    {
+      "type": 0,
+      "value": "明るさ"
+    }
+  ],
+  "web.reader.settings.flow": [
+    {
+      "type": 0,
+      "value": "表示方式"
+    }
+  ],
+  "web.reader.settings.font": [
+    {
+      "type": 0,
+      "value": "フォント"
+    }
+  ],
+  "web.reader.settings.fontFamily": [
+    {
+      "type": 0,
+      "value": "フォントファミリー"
+    }
+  ],
+  "web.reader.settings.fontSize": [
+    {
+      "type": 0,
+      "value": "文字サイズ"
+    }
+  ],
+  "web.reader.settings.hyphenation": [
+    {
+      "type": 0,
+      "value": "ハイフネーション"
+    }
+  ],
+  "web.reader.settings.keepAwake": [
+    {
+      "type": 0,
+      "value": "画面をスリープさせない"
+    }
+  ],
+  "web.reader.settings.lineHeight": [
+    {
+      "type": 0,
+      "value": "行間"
+    }
+  ],
+  "web.reader.settings.margin": [
+    {
+      "type": 0,
+      "value": "余白"
+    }
+  ],
+  "web.reader.settings.pauseSpeech": [
+    {
+      "type": 0,
+      "value": "読み上げを一時停止"
+    }
+  ],
+  "web.reader.settings.profile": [
+    {
+      "type": 0,
+      "value": "読書プロフィール"
+    }
+  ],
+  "web.reader.settings.readAloud": [
+    {
+      "type": 0,
+      "value": "読み上げ"
+    }
+  ],
+  "web.reader.settings.readingRuler": [
+    {
+      "type": 0,
+      "value": "リーディングルーラー"
+    }
+  ],
+  "web.reader.settings.reset": [
+    {
+      "type": 0,
+      "value": "リセット"
+    }
+  ],
+  "web.reader.settings.resetAria": [
+    {
+      "type": 0,
+      "value": "リーダーの設定をリセット"
+    }
+  ],
+  "web.reader.settings.resumeSpeech": [
+    {
+      "type": 0,
+      "value": "読み上げを再開"
+    }
+  ],
+  "web.reader.settings.rightToLeft": [
+    {
+      "type": 0,
+      "value": "右から左へ"
+    }
+  ],
+  "web.reader.settings.rulerPosition": [
+    {
+      "type": 0,
+      "value": "ルーラーの位置"
+    }
+  ],
+  "web.reader.settings.speak": [
+    {
+      "type": 0,
+      "value": "読み上げ"
+    }
+  ],
+  "web.reader.settings.speakAria": [
+    {
+      "type": 0,
+      "value": "テキストを読み上げ"
+    }
+  ],
+  "web.reader.settings.speechRate": [
+    {
+      "type": 0,
+      "value": "読み上げ速度"
+    }
+  ],
+  "web.reader.settings.spread": [
+    {
+      "type": 0,
+      "value": "見開き"
+    }
+  ],
+  "web.reader.settings.stopSpeech": [
+    {
+      "type": 0,
+      "value": "読み上げを停止"
+    }
+  ],
+  "web.reader.settings.theme": [
+    {
+      "type": 0,
+      "value": "テーマ"
+    }
+  ],
+  "web.reader.settings.typography": [
+    {
+      "type": 0,
+      "value": "文字組み"
+    }
+  ],
+  "web.reader.settings.voice": [
+    {
+      "type": 0,
+      "value": "音声"
+    }
+  ],
+  "web.reader.settings.voiceDefault": [
+    {
+      "type": 0,
+      "value": "デフォルト"
+    }
+  ],
+  "web.reader.settings.width": [
+    {
+      "type": 0,
+      "value": "幅"
+    }
+  ],
+  "web.reader.settings.writingMode": [
+    {
+      "type": 0,
+      "value": "書字方向"
+    }
+  ],
+  "web.reader.spread.auto": [
+    {
+      "type": 0,
+      "value": "自動"
+    }
+  ],
+  "web.reader.spread.single": [
+    {
+      "type": 0,
+      "value": "単ページ"
+    }
+  ],
+  "web.reader.sync.annotationsFailed": [
+    {
+      "type": 0,
+      "value": "注釈を同期できませんでした。選択範囲と保存済みのメモは保持されています。新しいメモはもう一度お試しください。既存のメモを変更する前にページを再読み込みしてください。"
+    }
+  ],
+  "web.reader.sync.settingsFailed": [
+    {
+      "type": 0,
+      "value": "リーダーの設定はこのデバイスに保存されていますが、同期できませんでした。書籍を開き直すと、サーバーの設定を再読み込みします。"
+    }
+  ],
+  "web.reader.tabs.contents": [
+    {
+      "type": 0,
+      "value": "目次"
+    }
+  ],
+  "web.reader.tabs.contentsAria": [
+    {
+      "type": 0,
+      "value": "目次"
+    }
+  ],
+  "web.reader.tabs.notes": [
+    {
+      "type": 0,
+      "value": "メモ"
+    }
+  ],
+  "web.reader.tabs.notesAria": [
+    {
+      "type": 0,
+      "value": "注釈とブックマーク"
+    }
+  ],
+  "web.reader.tabs.search": [
+    {
+      "type": 0,
+      "value": "検索"
+    }
+  ],
+  "web.reader.tabs.searchAria": [
+    {
+      "type": 0,
+      "value": "本を検索"
+    }
+  ],
+  "web.reader.tabs.settings": [
+    {
+      "type": 0,
+      "value": "設定"
+    }
+  ],
+  "web.reader.tabs.settingsAria": [
+    {
+      "type": 0,
+      "value": "リーダーの設定"
+    }
+  ],
+  "web.reader.theme.dark": [
+    {
+      "type": 0,
+      "value": "ダーク"
+    }
+  ],
+  "web.reader.theme.light": [
+    {
+      "type": 0,
+      "value": "ライト"
+    }
+  ],
+  "web.reader.theme.sepia": [
+    {
+      "type": 0,
+      "value": "セピア"
+    }
+  ],
+  "web.reader.toc.empty": [
+    {
+      "type": 0,
+      "value": "目次が見つかりません。"
+    }
+  ],
+  "web.reader.toolbar.addBookmark": [
+    {
+      "type": 0,
+      "value": "ブックマークを追加"
+    }
+  ],
+  "web.reader.toolbar.back": [
+    {
+      "type": 0,
+      "value": "戻る"
+    }
+  ],
+  "web.reader.toolbar.closePanel": [
+    {
+      "type": 0,
+      "value": "リーダーパネルを閉じる"
+    }
+  ],
+  "web.reader.toolbar.downloadFile": [
+    {
+      "type": 0,
+      "value": "ファイル"
+    }
+  ],
+  "web.reader.toolbar.fileSelect": [
+    {
+      "type": 0,
+      "value": "リーダーのファイル"
+    }
+  ],
+  "web.reader.toolbar.highlight": [
+    {
+      "type": 0,
+      "value": "ハイライト"
+    }
+  ],
+  "web.reader.toolbar.highlightSelection": [
+    {
+      "type": 0,
+      "value": "選択範囲をハイライト"
+    }
+  ],
+  "web.reader.toolbar.nextChapterTitle": [
+    {
+      "type": 0,
+      "value": "次へ："
+    },
+    {
+      "type": 1,
+      "value": "chapter"
+    }
+  ],
+  "web.reader.toolbar.nextPage": [
+    {
+      "type": 0,
+      "value": "次のページ"
+    }
+  ],
+  "web.reader.toolbar.openPanel": [
+    {
+      "type": 0,
+      "value": "リーダーパネルを開く"
+    }
+  ],
+  "web.reader.toolbar.previousPage": [
+    {
+      "type": 0,
+      "value": "前のページ"
+    }
+  ],
+  "web.reader.toolbar.progress": [
+    {
+      "type": 0,
+      "value": "読書の進捗"
+    }
+  ],
+  "web.reader.toolbar.rulerTitle": [
+    {
+      "type": 0,
+      "value": "リーディングルーラー"
+    }
+  ],
+  "web.reader.toolbar.toggleRuler": [
+    {
+      "type": 0,
+      "value": "リーディングルーラーの表示を切り替え"
+    }
+  ],
+  "web.reader.writingMode.auto": [
+    {
+      "type": 0,
+      "value": "自動"
+    }
+  ],
+  "web.reader.writingMode.horizontal": [
+    {
+      "type": 0,
+      "value": "横書き"
+    }
+  ],
+  "web.reader.writingMode.vertical": [
+    {
+      "type": 0,
+      "value": "縦書き"
+    }
+  ],
   "web.recommendations.emptyBody": [
     {
       "type": 0,
@@ -34761,6 +43115,12 @@
       "value": "位置"
     }
   ],
+  "web.settings.cardOverlay.positionHint": [
+    {
+      "type": 0,
+      "value": "角または辺を選んでください。同じ位置のバッジは重ねて表示されます。右上の角には視聴済みかどうかが表示されます。"
+    }
+  ],
   "web.settings.cardOverlay.resetBadges": [
     {
       "type": 0,
@@ -35453,6 +43813,38 @@
       "value": "音声チャンネル"
     }
   ],
+  "web.settings.overlays.badge.availability.description": [
+    {
+      "type": 0,
+      "value": "シリーズでは全エピソードが揃ったシーズン、シーズンではライブラリにあるエピソード"
+    }
+  ],
+  "web.settings.overlays.badge.availability.label": [
+    {
+      "type": 0,
+      "value": "収録状況"
+    }
+  ],
+  "web.settings.overlays.badge.availability.value.complete": [
+    {
+      "type": 0,
+      "value": "コンプリート"
+    }
+  ],
+  "web.settings.overlays.badge.availability.value.fraction": [
+    {
+      "type": 1,
+      "value": "have"
+    },
+    {
+      "type": 0,
+      "value": "/"
+    },
+    {
+      "type": 1,
+      "value": "total"
+    }
+  ],
   "web.settings.overlays.badge.container.description": [
     {
       "type": 0,
@@ -35513,6 +43905,12 @@
       "value": "多言語音声"
     }
   ],
+  "web.settings.overlays.badge.multiAudio.value": [
+    {
+      "type": 0,
+      "value": "複数音声"
+    }
+  ],
   "web.settings.overlays.badge.multiSub.description": [
     {
       "type": 0,
@@ -35523,6 +43921,12 @@
     {
       "type": 0,
       "value": "字幕あり"
+    }
+  ],
+  "web.settings.overlays.badge.multiSub.value": [
+    {
+      "type": 0,
+      "value": "CC"
     }
   ],
   "web.settings.overlays.badge.network.description": [
@@ -35645,6 +44049,24 @@
       "value": "解像度＋HDR"
     }
   ],
+  "web.settings.overlays.badge.resolutionHdrAudio.description": [
+    {
+      "type": 0,
+      "value": "解像度、ダイナミックレンジ、音声コーデックをまとめた1つのバッジ（例：「4K DV Atmos」「1080p TrueHD」）"
+    }
+  ],
+  "web.settings.overlays.badge.resolutionHdrAudio.label": [
+    {
+      "type": 0,
+      "value": "解像度＋HDR＋音声（統合）"
+    }
+  ],
+  "web.settings.overlays.badge.resolutionHdrAudio.shortLabel": [
+    {
+      "type": 0,
+      "value": "解像度＋HDR＋音声"
+    }
+  ],
   "web.settings.overlays.badge.runtime.description": [
     {
       "type": 0,
@@ -35673,6 +44095,30 @@
     {
       "type": 0,
       "value": "シリーズの状況"
+    }
+  ],
+  "web.settings.overlays.badge.showStatus.value.cancelled": [
+    {
+      "type": 0,
+      "value": "打ち切り"
+    }
+  ],
+  "web.settings.overlays.badge.showStatus.value.ended": [
+    {
+      "type": 0,
+      "value": "完結"
+    }
+  ],
+  "web.settings.overlays.badge.showStatus.value.returning": [
+    {
+      "type": 0,
+      "value": "継続中"
+    }
+  ],
+  "web.settings.overlays.badge.showStatus.value.upcoming": [
+    {
+      "type": 0,
+      "value": "近日公開"
     }
   ],
   "web.settings.overlays.badge.studio.description": [
@@ -35777,10 +44223,34 @@
       "value": "右下"
     }
   ],
+  "web.settings.overlays.position.leftEdge": [
+    {
+      "type": 0,
+      "value": "左端"
+    }
+  ],
+  "web.settings.overlays.position.rightEdge": [
+    {
+      "type": 0,
+      "value": "右端"
+    }
+  ],
   "web.settings.overlays.position.topLeft": [
     {
       "type": 0,
       "value": "左上"
+    }
+  ],
+  "web.settings.overlays.preset.band.description": [
+    {
+      "type": 0,
+      "value": "各辺のバッジを、柔らかい半透明の背景の上に1本の帯としてまとめて表示します。"
+    }
+  ],
+  "web.settings.overlays.preset.band.label": [
+    {
+      "type": 0,
+      "value": "エッジバンド"
     }
   ],
   "web.settings.overlays.preset.classic.description": [
@@ -35817,6 +44287,18 @@
     {
       "type": 0,
       "value": "ピル"
+    }
+  ],
+  "web.settings.overlays.preset.plate.description": [
+    {
+      "type": 0,
+      "value": "太字の大きなダークプレート。評価の先頭には色付きのソースチップが付きます。"
+    }
+  ],
+  "web.settings.overlays.preset.plate.label": [
+    {
+      "type": 0,
+      "value": "プレート"
     }
   ],
   "web.settings.overlays.preset.square.label": [

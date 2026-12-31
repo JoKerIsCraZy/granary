@@ -34,7 +34,10 @@ public sealed record MediaCard(string Id, string Type, string Title)
     /// </summary>
     public bool PlainSubtitle { get; init; }
 
-    /// <summary>An episode's poster card: the episode's own title under the series', "Safe Harbor", as on the web.</summary>
+    /// <summary>
+    /// A line of its own right under the title: on an episode's poster card the episode's title under the series', "Safe Harbor",
+    /// and on another profile's shared collection whose it is, "by Mara", as on the web.
+    /// </summary>
     public string? EpisodeTitle { get; init; }
 
     /// <summary>A third line: "18 min left", "Next Episode" on landscape cards; a watchlist title's status on its poster card.</summary>
@@ -51,6 +54,12 @@ public sealed record MediaCard(string Id, string Type, string Title)
 
     /// <summary>What screen readers hear for <see cref="CaptionBadge"/> in the card's name: "new season".</summary>
     public string? CaptionBadgeName { get; init; }
+
+    /// <summary>
+    /// "Shared" in a pill under the lines of the profile's own collection that other profiles see too, as on the web. Null on
+    /// every other card.
+    /// </summary>
+    public string? SharedTag { get; init; }
 
     public Uri? ImageUrl { get; init; }
 
@@ -75,7 +84,7 @@ public sealed record MediaCard(string Id, string Type, string Title)
     /// </summary>
     public Overlays.OverlayData? Overlay { get; init; }
 
-    /// <summary>A badge of the card's own, outside the profile's set: "NEW", a request's "APPROVED", "SHARED".</summary>
+    /// <summary>A badge of the card's own, outside the profile's set: "NEW", a request's "APPROVED".</summary>
     public string? StatusBadge { get; init; }
 
     /// <summary>Watched share between 0 and 1, or null without progress.</summary>
@@ -162,7 +171,7 @@ public sealed record MediaCard(string Id, string Type, string Title)
             : new[]
             {
                 BoxSetFilms is { } films ? AppText.Get("web.detail.boxSet.cardLabel", ("title", Title), ("films", films)) : Title,
-                EpisodeTitle, Subtitle, CaptionBadgeName, CurrentName,
+                EpisodeTitle, Subtitle, SharedTag, CaptionBadgeName, CurrentName,
             })
             .Where(text => !string.IsNullOrWhiteSpace(text)));
 
