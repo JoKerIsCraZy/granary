@@ -41,7 +41,7 @@
                        VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
         </StackPanel>
 
-        <InfoBar IsOpen="{x:Bind local:AdminUserDetailView.HasText(ViewModel.Notice), Mode=OneWay}" Message="{x:Bind ViewModel.Notice, Mode=OneWay}"
+        <InfoBar x:Name="NoticeBar" IsOpen="{x:Bind local:AdminUserDetailView.HasText(ViewModel.Notice), Mode=OneWay}" Visibility="{x:Bind NoticeBar.IsOpen, Mode=OneWay}" Message="{x:Bind ViewModel.Notice, Mode=OneWay}"
                  Severity="{x:Bind local:AdminActivityView.NoticeSeverity(ViewModel.NoticeIsError), Mode=OneWay}" IsClosable="False" />
         <TextBlock Text="{x:Bind t:AppText.Get('web.admin.users.list.unavailable')}" Style="{StaticResource SiloSettingsMutedTextStyle}"
                    Visibility="{x:Bind local:AdminUserDetailView.Unavailable(ViewModel.Capabilities), Mode=OneWay}" />
@@ -84,19 +84,19 @@
                     <controls:WrapPanel HorizontalSpacing="8" VerticalSpacing="6">
                         <TextBlock Text="{x:Bind local:AdminUserDetailView.NameOf(ViewModel.Header), Mode=OneWay}" Style="{StaticResource SiloPageTitleTextStyle}" TextWrapping="NoWrap"
                                    AutomationProperties.HeadingLevel="Level1" TextTrimming="CharacterEllipsis" />
-                        <Border Style="{StaticResource AdminBadgeStyle}" Background="{x:Bind local:AdminUserDetailView.RoleBackground(ViewModel.Header), Mode=OneWay}"
+                        <Border Style="{StaticResource AdminWebBadgeStyle}" Background="{x:Bind local:AdminUserDetailView.RoleBackground(ViewModel.Header), Mode=OneWay}"
                                 BorderBrush="{x:Bind local:AdminUserDetailView.RoleBackground(ViewModel.Header), Mode=OneWay}">
-                            <TextBlock Text="{x:Bind local:AdminUserDetailView.RoleOf(ViewModel.Header), Mode=OneWay}" Style="{StaticResource AdminBadgeTextStyle}"
+                            <TextBlock Text="{x:Bind local:AdminUserDetailView.RoleOf(ViewModel.Header), Mode=OneWay}" Style="{StaticResource AdminWebBadgeTextStyle}"
                                        Foreground="{x:Bind local:AdminUserDetailView.RoleForeground(ViewModel.Header), Mode=OneWay}" />
                         </Border>
-                        <Border Style="{StaticResource AdminBadgeStyle}" BorderBrush="{x:Bind local:AdminUserDetailView.StatusBorder(ViewModel.Header), Mode=OneWay}"
+                        <Border Style="{StaticResource AdminWebBadgeStyle}" BorderBrush="{x:Bind local:AdminUserDetailView.StatusBorder(ViewModel.Header), Mode=OneWay}"
                                 Background="{x:Bind local:AdminUserDetailView.StatusBackground(ViewModel.Header), Mode=OneWay}">
-                            <TextBlock Text="{x:Bind local:AdminUserDetailView.StatusOf(ViewModel.Header), Mode=OneWay}" Style="{StaticResource AdminBadgeTextStyle}"
+                            <TextBlock Text="{x:Bind local:AdminUserDetailView.StatusOf(ViewModel.Header), Mode=OneWay}" Style="{StaticResource AdminWebBadgeTextStyle}"
                                        Foreground="{StaticResource SiloForegroundBrush}" />
                         </Border>
-                        <Border Style="{StaticResource AdminBadgeStyle}" BorderBrush="#4DF59E0B" Background="#1AF59E0B"
+                        <Border Style="{StaticResource AdminWebBadgeStyle}" BorderBrush="#4DF59E0B" Background="#1AF59E0B"
                                 Visibility="{x:Bind local:AdminUserDetailView.Temporary(ViewModel.Header), Mode=OneWay}">
-                            <TextBlock Text="{x:Bind t:AppText.Get('web.admin.users.detail.header.temporaryPassword')}" Style="{StaticResource AdminBadgeTextStyle}"
+                            <TextBlock Text="{x:Bind t:AppText.Get('web.admin.users.detail.header.temporaryPassword')}" Style="{StaticResource AdminWebBadgeTextStyle}"
                                        Foreground="#FFFCD34D" />
                         </Border>
                     </controls:WrapPanel>

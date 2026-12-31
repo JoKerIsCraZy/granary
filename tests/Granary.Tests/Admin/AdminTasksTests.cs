@@ -32,6 +32,22 @@ public sealed class AdminTasksTests
         return response;
     }
 
+    [Theory]
+    [InlineData("completed", false, false)]
+    [InlineData("failed", true, false)]
+    [InlineData("cancelled", false, true)]
+    public void ARun_SaysHowItEnded(string status, bool failed, bool cancelled)
+    {
+        var row = new AdminTaskRow(new AdminTask
+        {
+            Key = "scan_libraries",
+            State = "idle",
+            LastExecution = new TaskExecution("1", "scan_libraries", null, null, 0, status, null, null, null, null),
+        }, DateTimeOffset.UnixEpoch);
+
+        Assert.Equal((failed, cancelled), (row.Failed, row.Cancelled));
+    }
+
     private async Task<AdminTasksViewModel> OpenAsync()
     {
         var vm = new AdminTasksViewModel(_session, new AdminTasksApi(_silo.Http), new ManualTimeProvider());

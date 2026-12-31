@@ -105,7 +105,7 @@
             </controls:WrapPanel>
         </Border>
         <ProgressBar x:Name="RefreshingReport" Visibility="Collapsed" Height="2" Margin="0,-14,0,-12" IsIndeterminate="False" />
-        <InfoBar x:Name="PinFeedback" IsOpen="False" />
+        <InfoBar x:Name="PinFeedback" IsOpen="False" Visibility="{x:Bind PinFeedback.IsOpen, Mode=OneWay}" />
         <TextBlock x:Name="Error" Style="{StaticResource AdminErrorTextStyle}" Visibility="Collapsed" />
         <StackPanel x:Name="Live" Spacing="20">
             <TextBlock x:Name="JobsError" Style="{StaticResource AdminErrorTextStyle}" Visibility="Collapsed"

@@ -199,17 +199,17 @@
                                                     <TextBlock Text="{x:Bind Username}" FontFamily="{StaticResource SiloFontMedium}" FontSize="13" TextTrimming="CharacterEllipsis" />
                                                 </HyperlinkButton>
                                                 <TextBlock Grid.Column="1" Text="{x:Bind Email}" Style="{StaticResource AdminCellStyle}" IsTextSelectionEnabled="True" />
-                                                <Border Grid.Column="2" Style="{StaticResource AdminBadgeStyle}" Background="{x:Bind local:AdminUsersView.RoleBackground(IsAdmin)}"
+                                                <Border Grid.Column="2" Style="{StaticResource AdminWebBadgeStyle}" Background="{x:Bind local:AdminUsersView.RoleBackground(IsAdmin)}"
                                                         BorderBrush="{x:Bind local:AdminUsersView.RoleBackground(IsAdmin)}">
-                                                    <TextBlock Text="{x:Bind RoleText}" Style="{StaticResource AdminBadgeTextStyle}"
+                                                    <TextBlock Text="{x:Bind RoleText}" Style="{StaticResource AdminWebBadgeTextStyle}"
                                                                Foreground="{x:Bind local:AdminUsersView.RoleForeground(IsAdmin)}" />
                                                 </Border>
                                                 <TextBlock Grid.Column="3" Text="{x:Bind GroupText}"
                                                            Style="{StaticResource AdminCellStyle}" Foreground="{x:Bind local:AdminUsersView.GroupForeground(HasGroup)}" />
-                                                <Border Grid.Column="4" Style="{StaticResource AdminBadgeStyle}"
+                                                <Border Grid.Column="4" Style="{StaticResource AdminWebBadgeStyle}"
                                                         BorderBrush="{x:Bind local:AdminDashboardView.StatusBorder(IsEnabled)}"
                                                         Background="{x:Bind local:AdminDashboardView.StatusBackground(IsEnabled)}">
-                                                    <TextBlock Text="{x:Bind StatusText}" Style="{StaticResource AdminBadgeTextStyle}" Foreground="{StaticResource SiloForegroundBrush}" />
+                                                    <TextBlock Text="{x:Bind StatusText}" Style="{StaticResource AdminWebBadgeTextStyle}" Foreground="{StaticResource SiloForegroundBrush}" />
                                                 </Border>
                                                 <TextBlock Grid.Column="5" Text="{x:Bind CreatedText}" Style="{StaticResource AdminCellStyle}" ToolTipService.ToolTip="{x:Bind CreatedTitle}" />
                                                 <TextBlock Grid.Column="6" Text="{x:Bind LastActiveText}" Style="{StaticResource AdminCellStyle}"

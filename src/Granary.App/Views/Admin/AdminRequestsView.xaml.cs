@@ -1,4 +1,5 @@
 using System.ComponentModel;
+using Granary.App.Controls;
 using Granary.Core.Api.Admin;
 using Granary.Core.Texts;
 using Granary.Core.ViewModels.Admin;
@@ -7,6 +8,8 @@ using Microsoft.Extensions.Logging;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Media;
+using Windows.UI;
 
 namespace Granary.App.Views.Admin;
 
@@ -28,6 +31,20 @@ public sealed partial class AdminRequestsView : UserControl
     public AdminRequestsViewModel ViewModel { get; }
 
     public static string Count(int count) => AdminText.Count(count);
+
+    /// <summary>A tab's count stands out while it asks for someone: requests that wait in the accent, failed ones in red.</summary>
+    public static Brush CountFill(string tab, int count) =>
+        CountTone(tab, count) is { } tone ? WebBadge.Fill(tone) : new SolidColorBrush(Color.FromArgb(0x1A, 0xE8, 0xE8, 0xEC));
+
+    public static Brush CountText(string tab, int count) =>
+        CountTone(tab, count) is { } tone ? WebBadge.Text(tone) : (Brush)Application.Current.Resources["SiloForegroundBrush"];
+
+    private static BadgeTone? CountTone(string tab, int count) => (tab, count) switch
+    {
+        ("Pending", > 0) => BadgeTone.Primary,
+        ("Failed", > 0) => BadgeTone.Destructive,
+        _ => null,
+    };
 
     /// <summary>"Needs approval 3" for a screen reader, which reads neither text of a tab that holds its label and its count.</summary>
     public static string TabName(string label, int count, bool hasCounts) =>

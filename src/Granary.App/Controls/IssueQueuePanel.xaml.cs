@@ -54,7 +54,18 @@ public sealed partial class IssueQueuePanel : UserControl
         _ => "SiloMutedBrush",
     }];
 
-    public Brush DetailBrush(string status) => StatusBrush(status);
+    public Brush StatusFill(string status) => WebBadge.Fill(Tone(status));
+
+    public Brush StatusBorder(string status) => WebBadge.Border(Tone(status));
+
+    public Brush StatusText(string status) => WebBadge.Text(Tone(status));
+
+    private static BadgeTone Tone(string status) => status switch
+    {
+        "open" => BadgeTone.Primary,
+        "resolved" => BadgeTone.Secondary,
+        _ => BadgeTone.Outline,
+    };
 
     public Visibility Unless(bool value) => value ? Visibility.Collapsed : Visibility.Visible;
 

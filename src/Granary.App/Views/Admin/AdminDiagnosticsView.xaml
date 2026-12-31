@@ -38,8 +38,8 @@
                 </StackPanel>
             </controls:PageHeader.Actions>
         </controls:PageHeader>
-        <InfoBar IsOpen="{x:Bind ViewModel.HasBanner, Mode=OneWay}" IsClosable="False" Severity="Informational" Message="{x:Bind ViewModel.Banner, Mode=OneWay}" />
-        <InfoBar IsOpen="{x:Bind ViewModel.HasMessage, Mode=OneWay}" IsClosable="False" Severity="{x:Bind local:AdminDiagnosticsView.Severity(ViewModel.IsError), Mode=OneWay}"
+        <InfoBar IsOpen="{x:Bind ViewModel.HasBanner, Mode=OneWay}" Visibility="{x:Bind ViewModel.HasBanner, Mode=OneWay}" IsClosable="False" Severity="Informational" Message="{x:Bind ViewModel.Banner, Mode=OneWay}" />
+        <InfoBar IsOpen="{x:Bind ViewModel.HasMessage, Mode=OneWay}" Visibility="{x:Bind ViewModel.HasMessage, Mode=OneWay}" IsClosable="False" Severity="{x:Bind local:AdminDiagnosticsView.Severity(ViewModel.IsError), Mode=OneWay}"
                  Message="{x:Bind ViewModel.Message, Mode=OneWay}" />
         <Border CornerRadius="16" Padding="16" Background="#FF18181B">
             <StackPanel Spacing="12">
@@ -134,14 +134,14 @@
                                                 <TextBlock Text="{x:Bind Platform}" FontSize="13" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" />
                                                 <TextBlock Text="{x:Bind Version}" Style="{StaticResource AdminMutedCellStyle}" TextTrimming="CharacterEllipsis" />
                                             </StackPanel>
-                                            <Border Grid.Column="4" CornerRadius="12" BorderThickness="1" BorderBrush="{StaticResource SiloBorderBrush}" Padding="7,3" VerticalAlignment="Center"
-                                                    HorizontalAlignment="Left" Background="Transparent">
-                                                <TextBlock Text="{x:Bind Kind}" FontSize="13" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" />
+                                            <Border Grid.Column="4" Style="{StaticResource AdminWebBadgeStyle}" BorderBrush="{StaticResource SiloBorderBrush}">
+                                                <TextBlock Text="{x:Bind Kind}" Style="{StaticResource AdminWebBadgeTextStyle}" TextTrimming="CharacterEllipsis" />
                                             </Border>
                                             <TextBlock Grid.Column="5" VerticalAlignment="Center" Text="{x:Bind Summary}" FontSize="13" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" />
-                                            <Border Grid.Column="6" CornerRadius="12" BorderThickness="1" BorderBrush="{StaticResource SiloBorderBrush}" Padding="7,3" VerticalAlignment="Center"
-                                                    HorizontalAlignment="Left" Background="{x:Bind local:AdminDiagnosticsView.StateFill(Ready)}">
-                                                <TextBlock Text="{x:Bind State}" FontSize="13" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" />
+                                            <Border Grid.Column="6" Style="{StaticResource AdminWebBadgeStyle}" Background="{x:Bind local:AdminDiagnosticsView.StateFill(Report)}"
+                                                    BorderBrush="{x:Bind local:AdminDiagnosticsView.StateBorder(Report)}">
+                                                <TextBlock Text="{x:Bind State}" Style="{StaticResource AdminWebBadgeTextStyle}" TextTrimming="CharacterEllipsis"
+                                                           Foreground="{x:Bind local:AdminDiagnosticsView.StateText(Report)}" />
                                             </Border>
                                             <TextBlock Grid.Column="7" VerticalAlignment="Center" Text="{x:Bind Bundle}" FontSize="12" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" FontFamily="Consolas" HorizontalAlignment="Right" />
                                         </Grid>

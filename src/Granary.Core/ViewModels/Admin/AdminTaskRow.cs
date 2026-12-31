@@ -60,6 +60,7 @@ public sealed class AdminTaskRow : ObservableObject
     public bool HasStatus => Idle && Task.LastExecution is not null;
     public string Status => Task.LastExecution is { } last ? TaskWords.Status(last) : "";
     public bool Failed => Task.LastExecution is { } last && TaskWords.Failed(last);
+    public bool Cancelled => Task.LastExecution is { Status: "cancelled" };
     public bool Overdue => Idle && Task.NextRunAt < _now;
     public string Schedule => Task.ManualOnly ? AppText.Get("web.admin.tasks.detail.manualOnly") : TaskWords.Schedule(Task.Triggers);
 
