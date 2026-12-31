@@ -343,6 +343,22 @@ public sealed class LiveTvViewModelTests : IDisposable
     }
 
     [Fact]
+    public async Task TvSwitchedOffWhileThePageIsAway_IsSaidWhenItIsBack()
+    {
+        _harness.Fill(3);
+        var page = await _harness.OpenAsync();
+        page.Deactivate();
+        _harness.Library.Answer(LiveTvHarness.Capabilities, ScriptedSilo.Problem(404, "not_found"));
+        _harness.Changes.Report(new("x", IsSchedule: true));
+        await _harness.Feature.Rereading;
+
+        await page.ActivateAsync();
+
+        Assert.Equal(LibraryLoadState.Unavailable, page.State);
+        Assert.Single(_harness.Asked());
+    }
+
+    [Fact]
     public async Task TheServersClock_SaysWhatIsOn()
     {
         // This PC is two hours behind the server.
@@ -381,6 +397,101 @@ public sealed class LiveTvViewModelTests : IDisposable
         await LiveTvHarness.SettleAsync(page);
 
         Assert.True(page is { ShowsAll: true, State: LibraryLoadState.Ready });
+    }
+
+    [Fact]
+    public async Task ASearchNotYetMade_StaysWithTheProfileThatTypedIt()
+    {
+        _harness.Fill(3);
+        var page = await _harness.OpenAsync();
+        page.Search = "Channel 2";
+        page.Deactivate();
+
+        _harness.Library.Session.ProfileId = "8";
+        await page.ActivateAsync();
+        _harness.Clock.Advance(LiveTvViewModel.SearchDelay);
+        await LiveTvHarness.SettleAsync(page);
+
+        Assert.Equal(("", 3), (page.Search, page.List!.Cards.Count));
+    }
+
+    [Fact]
+    public async Task WhatOneProfileHid_AnotherCannotUndo()
+    {
+        _harness.Fill(3);
+        Collect(1, ("col-1", "News", ["c1", "c2"]));
+        _harness.Library.Silo.On(HttpMethod.Put, "api/v2/tv/hidden-collections/col-1", ScriptedSilo.NoContent());
+        var page = await _harness.OpenAsync();
+        page.NewPicker().Choose(page.NewPicker().Entries.Single(entry => entry.CollectionId == "col-1"));
+        await page.HideCollectionCommand.ExecuteAsync(null);
+        Assert.True(page.CanUndo);
+        page.Deactivate();
+
+        _harness.Library.Session.ProfileId = "8";
+        await page.ActivateAsync();
+        await page.UndoCommand.ExecuteAsync(null);
+
+        Assert.True(page is { CanUndo: false, HasNotice: false });
+        Assert.Empty(_harness.Library.Silo.SentTo(HttpMethod.Delete, "api/v2/tv/hidden-collections/col-1"));
+    }
+
+    [Fact]
+    public async Task ACollectionThatCannotBeHidden_DoesNotUndoALaterChoice()
+    {
+        _harness.Fill(3);
+        Collect(1, ("col-1", "News", ["c1", "c2"]));
+        var answer = new TaskCompletionSource<HttpResponseMessage>();
+        _harness.Library.Silo.On(HttpMethod.Put, "api/v2/tv/hidden-collections/col-1", () => answer.Task);
+        var page = await _harness.OpenAsync();
+        page.NewPicker().Choose(page.NewPicker().Entries.Single(entry => entry.CollectionId == "col-1"));
+
+        var hiding = page.HideCollectionCommand.ExecuteAsync(null);
+        page.ShowFavoritesCommand.Execute(null);
+        page.ShowAllCommand.Execute(null);
+        answer.SetResult(await ScriptedSilo.Problem(500, "internal_error")());
+        await hiding;
+
+        Assert.True(page is { ShowsAll: true, NoticeFailed: true });
+    }
+
+    [Fact]
+    public async Task APageLeftWhileItOpens_ListsNothingUntilItIsBack()
+    {
+        _harness.Fill(3);
+        var answer = new TaskCompletionSource<HttpResponseMessage>();
+        _harness.Library.Silo.On(HttpMethod.Get, LiveTvHarness.Capabilities, () => answer.Task);
+        var page = _harness.Create();
+        var opening = page.ActivateAsync();
+        page.Deactivate();
+        answer.SetResult(await ScriptedSilo.Json(HttpStatusCode.OK, TvPayloads.Available)());
+        await opening;
+        Assert.Empty(_harness.Asked());
+
+        await page.ActivateAsync();
+        await LiveTvHarness.SettleAsync(page);
+
+        Assert.Equal(3, page.List!.Cards.Count);
+    }
+
+    [Fact]
+    public async Task CountsThatComeLate_DoNotReplaceNewerOnes()
+    {
+        _harness.Fill(3);
+        var page = await _harness.OpenAsync();
+        var late = new TaskCompletionSource<HttpResponseMessage>();
+        int asked = 0;
+        var newer = ScriptedSilo.Json(HttpStatusCode.OK, TvPayloads.Collections(1, ("col-1", "News", 2, false)));
+        _harness.Library.Silo.OnUrl(HttpMethod.Get, LiveTvHarness.Collections, (_, _) => asked++ == 0 ? late.Task : newer());
+        page.Deactivate();
+        var older = page.ActivateAsync();
+        page.Deactivate();
+        await page.ActivateAsync();
+        Assert.True(page.OffersPicker);
+
+        late.SetResult(await ScriptedSilo.Json(HttpStatusCode.OK, TvPayloads.Collections(3))());
+        await older;
+
+        Assert.True(page.OffersPicker);
     }
 
     private void Collect(int uncollected, params (string Id, string Name, string[] Channels)[] collections)

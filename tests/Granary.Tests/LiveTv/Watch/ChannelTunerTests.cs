@@ -88,6 +88,23 @@ public sealed class ChannelTunerTests : IDisposable
     }
 
     [Fact]
+    public void AQuestionThatFailedNearTheSlotsEnd_DoesNotHoldUpTheNextProgram()
+    {
+        _tuner.Start("c1");
+        string play = Assert.IsType<ChannelTune.OnAir>(_tuner.State).PlayKey;
+        _clock.Advance(TimeSpan.FromMinutes(10) - TimeSpan.FromSeconds(40));
+        _answer = _ => throw new HttpRequestException("no route");
+        _tuner.Verify();
+        _clock.Advance(TimeSpan.FromSeconds(36));
+        _tuner.ProgramEnded(play);
+
+        _answer = _ => Task.FromResult(Tv.OnAir(Now, Show("p2", 10)));
+        _clock.Advance(TimeSpan.FromSeconds(4) + OnAirTune.SlotEndSlack);
+
+        Assert.Equal("p2", Assert.IsType<ChannelTune.OnAir>(_tuner.State).Tune.Program.Id);
+    }
+
+    [Fact]
     public void AnAnswerForAChannelTheViewerLeft_CountsForNothing()
     {
         var late = new TaskCompletionSource<TvTune>();

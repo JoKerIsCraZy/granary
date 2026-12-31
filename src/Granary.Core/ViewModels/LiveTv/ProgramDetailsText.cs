@@ -129,15 +129,21 @@ public sealed record ProgramDetailsText
     }
 
     /// <summary>
-    /// The next programs, to the minute, or all to the second when two of them start inside one minute: no time is said twice.
+    /// The next programs, to the minute, or all to the second when two of them start inside one minute, or with the zone when the
+    /// clocks go back between them: no time is said twice.
     /// </summary>
     public static IReadOnlyList<TvUpNext> UpNextOf(IReadOnlyList<TvSlot> upcoming, TvZone zone)
     {
         ArgumentNullException.ThrowIfNull(upcoming);
         ArgumentNullException.ThrowIfNull(zone);
         var next = upcoming.Where(slot => !slot.Program.IsUnlisted).Take(MostUpNext).ToList();
-        bool seconds = next.Select(slot => zone.Time(slot.Program.StartAt)).Distinct(StringComparer.Ordinal).Count() < next.Count;
-        return [.. next.Select(slot => new TvUpNext(zone.Time(slot.Program.StartAt, seconds), TvText.Heading(slot)))];
+        Func<DateTimeOffset, string>[] ways =
+        [
+            at => zone.Time(at), at => zone.Time(at, seconds: true), at => $"{zone.Time(at)} {zone.Abbreviation(at)}",
+            at => $"{zone.Time(at, seconds: true)} {zone.Abbreviation(at)}",
+        ];
+        var time = ways.FirstOrDefault(way => next.Select(slot => way(slot.Program.StartAt)).Distinct(StringComparer.Ordinal).Count() == next.Count, ways[^1]);
+        return [.. next.Select(slot => new TvUpNext(time(slot.Program.StartAt), TvText.Heading(slot)))];
     }
 
     /// <summary>Each role once, in the order the guide first names it, with its names in the guide's order.</summary>

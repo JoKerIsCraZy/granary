@@ -14,31 +14,39 @@ internal static class LogoPalettes
 {
     private const int MostKept = 1000;
 
-    private static readonly Dictionary<string, Task<LogoPalette>> Known = new(StringComparer.Ordinal);
+    private static readonly Dictionary<string, Task<LogoPalette?>> Known = new(StringComparer.Ordinal);
 
     private static ILogger Logger => field ??= App.Services.GetRequiredService<ILoggerFactory>().CreateLogger(typeof(LogoPalettes));
 
     /// <summary>The logo's palette; <see cref="LogoPalette.None"/> for one whose pixels cannot be read.</summary>
-    public static Task<LogoPalette> GetAsync(Uri logo)
+    /// <param name="shown">The address the logo came from: another try than the first when the server was still fetching it.</param>
+    public static async Task<LogoPalette> GetAsync(Uri logo, Uri shown)
     {
         string key = ArtworkCacheKey.From(logo);
-        if (!Known.TryGetValue(key, out var palette))
+        if (!Known.TryGetValue(key, out var reading))
         {
             if (Known.Count >= MostKept)
             {
                 Known.Clear();
             }
-            Known[key] = palette = ReadAsync(logo);
+            Known[key] = reading = ReadAsync(shown);
         }
-        return palette;
+        if (await reading is { } palette)
+        {
+            return palette;
+        }
+        // The next tile with the logo asks again.
+        Known.Remove(key);
+        return LogoPalette.None;
     }
 
-    private static async Task<LogoPalette> ReadAsync(Uri logo)
+    // Null when the logo did not come.
+    private static async Task<LogoPalette?> ReadAsync(Uri shown)
     {
         try
         {
-            using var stream = await Artwork.StreamAsync(logo, CancellationToken.None);
-            return stream is null ? LogoPalette.None : await Task.Run(async () =>
+            using var stream = await Artwork.StreamAsync(shown, CancellationToken.None);
+            return stream is null ? null : await Task.Run(async () =>
             {
                 var decoder = await BitmapDecoder.CreateAsync(stream);
                 var transform = new BitmapTransform

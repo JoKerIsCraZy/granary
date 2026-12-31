@@ -31,6 +31,7 @@ public sealed class ChannelLineup(LiveTvApi api, Uri server, IUiDispatcher dispa
     private string? _anchor;
     private bool _answered;
     private int _failures;
+    private int _endFailures;
     private int _reads;
     private TvChannel? _first;
     private TvChannel? _last;
@@ -95,6 +96,7 @@ public sealed class ChannelLineup(LiveTvApi api, Uri server, IUiDispatcher dispa
         }
         _channelId = channelId;
         IsUnlisted = false;
+        _endFailures = 0;
         Follow();
         Changed?.Invoke(this, EventArgs.Empty);
     }
@@ -106,7 +108,7 @@ public sealed class ChannelLineup(LiveTvApi api, Uri server, IUiDispatcher dispa
         {
             _lineup++;
             ForgetEnds();
-            _failures = 0;
+            _failures = _endFailures = 0;
             ReadAround(_channelId);
         }
     }
@@ -228,6 +230,7 @@ public sealed class ChannelLineup(LiveTvApi api, Uri server, IUiDispatcher dispa
         {
             _first = channel;
             _asksFirst = channel is not null;
+            FollowLaterIf(channel is null);
             Changed?.Invoke(this, EventArgs.Empty);
         }
     }
@@ -247,7 +250,18 @@ public sealed class ChannelLineup(LiveTvApi api, Uri server, IUiDispatcher dispa
         {
             _last = channel;
             _lastOf = channel is null ? -1 : total;
+            FollowLaterIf(channel is null);
             Changed?.Invoke(this, EventArgs.Empty);
+        }
+    }
+
+    // At an end of the lineup a key has nowhere to go until the other end is read. A read around the channel that waits to be
+    // tried again follows by itself.
+    private void FollowLaterIf(bool hasFailed)
+    {
+        if (hasFailed && !_retry.IsWaiting && _endFailures < Retry.Length)
+        {
+            _retry.Set(Retry[_endFailures++], Follow);
         }
     }
 

@@ -156,7 +156,9 @@ public sealed class MediaProxyTests : IDisposable
 
         using var master = await _player.GetAsync(route.LocalUrl, Cancellation);
         using var segment = await _player.GetAsync(folder + "v1/seg_9.ts?x=1", Cancellation);
-        using var outside = await _player.GetAsync(folder + "%2e%2e/other/master.m3u8", Cancellation);
+        // As written: a string would be tidied to an address that is not the route's any more.
+        using var outside = await _player.GetAsync(new Uri(folder + "%2e%2e/other/master.m3u8",
+            new UriCreationOptions { DangerousDisablePathAndQueryCanonicalization = true }), Cancellation);
 
         Assert.Equal((HttpStatusCode.OK, HttpStatusCode.OK, HttpStatusCode.NotFound), (master.StatusCode, segment.StatusCode, outside.StatusCode));
         Assert.Equal(["/silo/api/v2/tv/live/s/grant-7/master.m3u8", "/silo/api/v2/tv/live/s/grant-7/v1/seg_9.ts?x=1"],

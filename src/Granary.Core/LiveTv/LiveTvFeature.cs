@@ -82,7 +82,8 @@ public sealed partial class LiveTvFeature : ObservableObject
             // Another profile: nothing of the last one's applies.
             Forget();
         }
-        if (!force && (_readFor == key || (_failed is { } failed && failed.Key == key && _time.GetUtcNow() - failed.At < RetryAfter)))
+        // A read that failed after one that did not leaves the older answer, which is asked for again all the same.
+        if (!force && (_failed is { } failed && failed.Key == key ? _time.GetUtcNow() - failed.At < RetryAfter : _readFor == key))
         {
             return;
         }

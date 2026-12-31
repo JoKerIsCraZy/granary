@@ -24,6 +24,9 @@ public sealed partial class LiveTvViewModel
     private string? _revision;
     // Moves with the revision: what was asked for before it is an answer about the last one.
     private int _lineupStamp;
+    // Counts the reads of the counts and collections, and the last one shown: an older one that comes in later is not.
+    private int _lineupReads;
+    private int _lineupShown;
     private Task? _reloading;
     private bool _reloadAgain;
 
@@ -84,7 +87,7 @@ public sealed partial class LiveTvViewModel
     // Shows what the filters, the layout and the lineup ask for; what is shown already stays as it is.
     private void Arrange()
     {
-        if (!_feature.IsAvailable || _server is null || _restoring)
+        if (!_feature.IsAvailable || _server is null || _restoring || !IsOnScreen)
         {
             return;
         }
@@ -323,15 +326,18 @@ public sealed partial class LiveTvViewModel
         {
             return;
         }
+        int read = ++_lineupReads;
         var channels = QuietlyAsync(CountAsync(server, TvFilter.All, token));
         var favorites = QuietlyAsync(CountAsync(server, new TvFilter(FavoritesOnly: true), token));
         var collections = QuietlyAsync(ReadCollectionsAsync(server, token));
         var groups = QuietlyAsync(ReadGroupsAsync(server, token));
         await Task.WhenAll(channels, favorites, collections, groups);
-        if (token.IsCancellationRequested)
+        // One that began later is in already: these answers are older.
+        if (token.IsCancellationRequested || read < _lineupShown)
         {
             return;
         }
+        _lineupShown = read;
         ChannelCount = await channels ?? ChannelCount;
         FavoriteCount = await favorites ?? FavoriteCount;
         ChannelCountText = ChannelCount is { } count ? TvText.Separator + AppText.Get("web.tv.guide.channelCount", ("count", count)) : "";

@@ -11,6 +11,10 @@ public sealed partial class LiveChannelPlayback
 
     private List<SubtitleInventoryItem> _captions = [];
     private bool _wantsCaptions;
+    // The captions the viewer picked: found again after another load, or when they were gone for a moment.
+    private SubtitleInventoryItem? _picked;
+    // The engine starts every load without captions.
+    private bool _isNewLoad;
 
     public event EventHandler<ServerPlaybackStatus>? StatusChanged;
 
@@ -43,6 +47,7 @@ public sealed partial class LiveChannelPlayback
     public void SelectSubtitle(string? trackId)
     {
         _wantsCaptions = trackId is not null;
+        _picked = _captions.FirstOrDefault(c => c.TrackId == trackId);
         ShowCaptions(trackId);
         TracksChanged?.Invoke(this, EventArgs.Empty);
     }
@@ -65,17 +70,25 @@ public sealed partial class LiveChannelPlayback
                 Delivery = SubtitleDeliveries.Sidecar,
             }),
         ];
-        if (captions.SequenceEqual(_captions))
-        {
-            return;
-        }
+        string? wanted = _wantsCaptions ? Wanted(captions)?.TrackId : null;
+        bool isChanged = wanted != SubtitleTrack || !captions.SequenceEqual(_captions);
         _captions = captions;
-        if (_wantsCaptions && !captions.Any(c => c.TrackId == SubtitleTrack))
+        if (_isNewLoad || wanted != SubtitleTrack)
         {
-            ShowCaptions(captions.FirstOrDefault()?.TrackId);
+            _isNewLoad = false;
+            ShowCaptions(wanted);
         }
-        TracksChanged?.Invoke(this, EventArgs.Empty);
+        if (isChanged)
+        {
+            TracksChanged?.Invoke(this, EventArgs.Empty);
+        }
     }
+
+    // The ones the viewer picked, else others in their language, else the first.
+    private SubtitleInventoryItem? Wanted(List<SubtitleInventoryItem> captions) =>
+        captions.FirstOrDefault(c => c.TrackId == _picked?.TrackId && c.Language == _picked.Language)
+        ?? captions.FirstOrDefault(c => _picked?.Language is { Length: > 0 } language && c.Language == language)
+        ?? captions.FirstOrDefault();
 
     private void ShowCaptions(string? trackId)
     {
@@ -83,10 +96,10 @@ public sealed partial class LiveChannelPlayback
         _engine.SetSubtitleStream(SubtitleTrack is { } shown ? int.Parse(shown.AsSpan(StreamPrefix.Length), CultureInfo.InvariantCulture) : 0);
     }
 
+    // The list stays as it was until the new load's is read, so the menu does not empty for a moment.
     private void ForgetTracks()
     {
-        _captions = [];
-        SubtitleTrack = null;
+        _isNewLoad = true;
         _tracksAt = double.NegativeInfinity;
     }
 

@@ -80,6 +80,19 @@ public sealed class ChannelLineupTests : IDisposable
     }
 
     [Fact]
+    public void AnEndThatCannotBeRead_IsAskedForAgain()
+    {
+        _channels.FailsAtPlaces = true;
+        _lineup.From("c30");
+        Assert.Equal((null, "c29"), (_lineup.Up?.Id, _lineup.Down?.Id));
+
+        _channels.FailsAtPlaces = false;
+        _clock.Advance(TimeSpan.FromSeconds(2));
+
+        Assert.Equal("c1", _lineup.Up?.Id);
+    }
+
+    [Fact]
     public async Task TheLastChannel_IsKeptPerDevice_AndSavedOnlyWhenItChanges()
     {
         var token = TestContext.Current.CancellationToken;
@@ -104,8 +117,22 @@ internal sealed class TvLineup
     public TvLineup(ScriptedSilo silo, int count)
     {
         Count = count;
-        silo.OnUrl(HttpMethod.Get, LiveTvHarness.ChannelsPath, (url, _) => Answer(url)());
+        silo.OnUrl(HttpMethod.Get, LiveTvHarness.ChannelsPath, async (url, token) =>
+        {
+            var answer = Answer(url);
+            if (Gate is { } gate)
+            {
+                await gate.Task.WaitAsync(token);
+            }
+            return await answer();
+        });
     }
+
+    /// <summary>While set, the reads wait for it.</summary>
+    public TaskCompletionSource? Gate { get; set; }
+
+    /// <summary>The reads of a channel by its place fail; those around a channel do not.</summary>
+    public bool FailsAtPlaces { get; set; }
 
     public int Count { get; set; }
 
@@ -116,11 +143,11 @@ internal sealed class TvLineup
     private Func<Task<HttpResponseMessage>> Answer(Uri url)
     {
         Asked.Add(url.Query);
-        if (Fails)
+        var query = System.Web.HttpUtility.ParseQueryString(url.Query);
+        if (Fails || (FailsAtPlaces && query["around"] is null))
         {
             return ScriptedSilo.Problem(500, "internal_error");
         }
-        var query = System.Web.HttpUtility.ParseQueryString(url.Query);
         int limit = int.Parse(query["limit"]!, System.Globalization.CultureInfo.InvariantCulture);
         int offset = int.TryParse(query["offset"], out int asked) ? asked : 0;
         if (query["around"] is { } around)

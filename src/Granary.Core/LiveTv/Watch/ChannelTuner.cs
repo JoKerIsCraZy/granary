@@ -125,6 +125,11 @@ public sealed class ChannelTuner(Func<string, CancellationToken, Task<TvTune>> t
         }
         if (over - now <= BetweenGrace)
         {
+            // A question that failed can have put the next one off past the slot's end.
+            if (_dueAt is not { } next || next > over)
+            {
+                AskAt(over);
+            }
             return;
         }
         AskAt(over);

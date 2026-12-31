@@ -17,7 +17,8 @@
             </Grid.ColumnDefinitions>
             <FontIcon Glyph="&#xE73E;" FontSize="14" Foreground="{x:Bind Ink}" Visibility="{x:Bind Entry.IsChosen, Mode=OneWay}" />
             <TextBlock Grid.Column="1" Text="{x:Bind Entry.Name, Mode=OneWay}" FontSize="14" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
-                       FontFamily="{x:Bind Font(Entry.IsChosen), Mode=OneWay}" Foreground="{x:Bind Ink}" />
+                       FontFamily="{x:Bind Font(Entry.IsChosen), Mode=OneWay}" FontWeight="{x:Bind Weight(Entry.IsChosen), Mode=OneWay}"
+                       Foreground="{x:Bind Ink}" />
             <TextBlock Grid.Column="2" Text="{x:Bind Entry.CountText, Mode=OneWay}" FontSize="12" VerticalAlignment="Center" Foreground="{x:Bind QuietInk}" />
         </Grid>
     </Grid>

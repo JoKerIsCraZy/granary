@@ -229,6 +229,11 @@ public sealed partial class ChannelWatchViewModel : ObservableObject, IDisposabl
         ChannelId = channelId;
         Channel = Known(channelId);
         _lineup!.From(_refusedStep is { } step && step.From == channelId ? step.To : channelId);
+        // Presses that waited for the lineup go on from here, and a refusal goes back: only the channel the viewer ends on is tuned.
+        if (channelId != ChannelId)
+        {
+            return;
+        }
         _tuner!.Start(channelId);
         if (channelId == ChannelId)
         {

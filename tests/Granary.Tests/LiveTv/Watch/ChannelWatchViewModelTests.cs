@@ -105,9 +105,44 @@ public sealed class ChannelWatchViewModelTests : IDisposable
         _tv.Server.OnStart = (channel, _) => Task.FromResult(Tv.Session("s1", channel, "starting"));
         _tv.Server.OnRead = id => Task.FromResult(Tv.Session(id, "c3", "starting"));
         Open("c3");
-        string? connecting = Watch.Cover?.Status;
+        string connecting = Assert.IsType<ChannelCover>(Watch.Cover).Status;
+        Assert.NotEmpty(connecting);
         _tv.Clock.Advance(ChannelWatchViewModel.LongStart);
-        Assert.NotEqual(connecting, Watch.Cover?.Status);
+        string longer = Assert.IsType<ChannelCover>(Watch.Cover).Status;
+        Assert.NotEmpty(longer);
+        Assert.NotEqual(connecting, longer);
+    }
+
+    [Fact]
+    public void PressesMadeWhileTheLineupIsRead_TuneOnlyTheChannelTheyEndOn()
+    {
+        _tv.Lineup.Gate = new TaskCompletionSource();
+        Open("c3");
+        Watch.Step(isUp: true);
+        Watch.Step(isUp: true);
+        Assert.Equal("c3", Watch.ChannelId);
+
+        _tv.Lineup.Gate.SetResult();
+
+        Assert.Equal(("c5", "c5"), (Watch.ChannelId, _tv.Tuned[^1]));
+        Assert.DoesNotContain("c4", _tv.Tuned);
+        Assert.Equal("c5", _tv.Server.Starts[^1].Channel);
+    }
+
+    [Fact]
+    public void AStreamThatHasNoWayToThePlayer_IsTriedAgain()
+    {
+        _tv.Parts.Proxy.Fails = true;
+        Open("c3");
+        Assert.NotNull(Watch.Cover);
+        int tried = _tv.Parts.Lives.Count;
+
+        _tv.Parts.Proxy.Fails = false;
+        _tv.Clock.Advance(TimeSpan.FromSeconds(30));
+
+        Assert.True(_tv.Parts.Lives.Count > tried);
+        _tv.ShowLivePicture();
+        Assert.True(Watch.HasPicture);
     }
 
     [Fact]

@@ -33,7 +33,8 @@ public sealed partial class ProgramDetailsViewModel : ObservableObject
     private bool _again;
     private CancellationTokenSource? _run;
 
-    internal ProgramDetailsViewModel(TvOnNowItem item, IOnNowHost host, LiveTvApi api, TimeProvider time, INavigationService navigation, ILogger logger)
+    /// <param name="isFavorite">As the card shows it: a star just turned may still be on its way to the server.</param>
+    internal ProgramDetailsViewModel(TvOnNowItem item, bool isFavorite, IOnNowHost host, LiveTvApi api, TimeProvider time, INavigationService navigation, ILogger logger)
     {
         _host = host;
         _api = api;
@@ -44,13 +45,13 @@ public sealed partial class ProgramDetailsViewModel : ObservableObject
         _slot = item.Now ?? throw new ArgumentException("A channel that shows nothing has no details.", nameof(item));
         Channel = TvChannelLook.Of(item.Channel, host.Server);
         Artwork = TvArtworkLook.Of(Channel, _slot, host.Server);
-        IsFavorite = item.Channel.Favorite;
+        IsFavorite = isFavorite;
         Text = ProgramDetailsText.Of(item.Channel, _slot, host.Now, host.Zone);
         Show();
     }
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(WatchLabel))]
+    [NotifyPropertyChangedFor(nameof(WatchLabel), nameof(FavoriteLabel))]
     public partial TvChannelLook Channel { get; private set; }
 
     [ObservableProperty]
@@ -204,11 +205,14 @@ public sealed partial class ProgramDetailsViewModel : ObservableObject
         {
             var answer = await _host.ReadChannelAsync(_item.Channel.Id, isWide: false, token);
             token.ThrowIfCancellationRequested();
-            // One that names nothing on air is of the moment the program ended: what is shown stays.
-            if (answer.Items is [{ Now.Program.IsUnlisted: false } item, ..])
+            if (answer.Items is [{ } item, ..])
             {
                 _item = item;
-                _slot = item.Now;
+                // One that names nothing on air is of the moment the program ended: the program shown stays.
+                if (item.Now is { Program.IsUnlisted: false } now)
+                {
+                    _slot = now;
+                }
                 Channel = TvChannelLook.Of(item.Channel, _host.Server);
                 if (!_host.IsSavingFavorite(item.Channel.Id))
                 {

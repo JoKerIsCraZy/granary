@@ -189,8 +189,15 @@ internal sealed class FakeMediaProxy : IMediaProxy
 {
     public List<FakeMediaRoute> Routes { get; } = [];
 
+    /// <summary>As when nothing can listen on this PC.</summary>
+    public bool Fails { get; set; }
+
     public IMediaRoute Open(Uri upstream, MediaRouteScope scope, MediaCredentialSource credentials, MediaCredentials? initial = null)
     {
+        if (Fails)
+        {
+            throw new InvalidOperationException("No listener");
+        }
         var route = new FakeMediaRoute(new Uri($"http://127.0.0.1:1/route{Routes.Count + 1}/stream"), upstream, scope, credentials, initial);
         Routes.Add(route);
         return route;

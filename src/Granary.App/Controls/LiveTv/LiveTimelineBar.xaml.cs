@@ -35,6 +35,8 @@ public sealed partial class LiveTimelineBar : UserControl
     // Seconds behind live under the pointer: while it is over the bar, and while it holds it.
     private double? _hover;
     private double? _drag;
+    // The pointer that holds the thumb; the others move nothing.
+    private uint _holder;
 
     public LiveTimelineBar()
     {
@@ -82,6 +84,7 @@ public sealed partial class LiveTimelineBar : UserControl
         }
         e.Handled = true;
         Focus(FocusState.Pointer);
+        _holder = e.Pointer.PointerId;
         _drag = BehindAt(point.Position.X);
         Render();
     }
@@ -89,7 +92,7 @@ public sealed partial class LiveTimelineBar : UserControl
     protected override void OnPointerMoved(PointerRoutedEventArgs e)
     {
         base.OnPointerMoved(e);
-        if (!Timeline.IsSeekable)
+        if (!Timeline.IsSeekable || (_drag is not null && e.Pointer.PointerId != _holder))
         {
             return;
         }
@@ -108,7 +111,7 @@ public sealed partial class LiveTimelineBar : UserControl
         base.OnPointerReleased(e);
         var point = e.GetCurrentPoint(Track);
         // Another mouse button let go during the drag does not end it.
-        if (_drag is null || point.Properties.PointerUpdateKind is PointerUpdateKind.RightButtonReleased
+        if (_drag is null || e.Pointer.PointerId != _holder || point.Properties.PointerUpdateKind is PointerUpdateKind.RightButtonReleased
             or PointerUpdateKind.MiddleButtonReleased or PointerUpdateKind.XButton1Released or PointerUpdateKind.XButton2Released)
         {
             return;
@@ -131,13 +134,21 @@ public sealed partial class LiveTimelineBar : UserControl
     protected override void OnPointerCaptureLost(PointerRoutedEventArgs e)
     {
         base.OnPointerCaptureLost(e);
-        LetGo(null);
+        Lost(e.Pointer);
     }
 
     protected override void OnPointerCanceled(PointerRoutedEventArgs e)
     {
         base.OnPointerCanceled(e);
-        LetGo(null);
+        Lost(e.Pointer);
+    }
+
+    private void Lost(Pointer pointer)
+    {
+        if (pointer.PointerId == _holder)
+        {
+            LetGo(null);
+        }
     }
 
     protected override void OnKeyDown(KeyRoutedEventArgs e)
