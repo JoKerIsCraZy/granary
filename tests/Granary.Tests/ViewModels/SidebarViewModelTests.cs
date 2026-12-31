@@ -16,6 +16,7 @@ public sealed class SidebarViewModelTests
 {
     private static readonly ServerEntry Server = new("srv1", new Uri("https://silo.test"), "Elena's Silo", null, default, default, null);
     private readonly FakeSessionManager _session = new();
+    private readonly InMemoryServerRegistry _servers = new();
     private readonly RecordingNavigation _navigation = new();
     private readonly LogSink _logs = new();
     private readonly List<string> _requests = [];
@@ -54,7 +55,7 @@ public sealed class SidebarViewModelTests
         });
         var http = new SiloHttp(new HttpClient(handler));
         var libraries = new VisibleLibraries(new CatalogApi(http), new SettingsApi(http), _logs.For<VisibleLibraries>());
-        return new SidebarViewModel(_session, new ProfilesApi(http), libraries, _navigation, new ImmediateDispatcher(), _clock,
+        return new SidebarViewModel(_session, _servers, new ProfilesApi(http), libraries, _navigation, new ImmediateDispatcher(), _clock,
             _logs.For<SidebarViewModel>(), audioDelay);
     }
 
@@ -500,6 +501,36 @@ public sealed class SidebarViewModelTests
         Assert.Equal(new[] { "clear-profile", "sign-out:active" }, _session.Calls);
         // The servers are in Settings → Servers now.
         Assert.Equal((AppRoute.Settings, (object?)"servers"), _navigation.Navigations[^1]);
+    }
+
+    [Fact]
+    public async Task ChangeServer_IsOfferedOnlyWithMoreThanOneSavedServer()
+    {
+        using var sidebar = Create();
+        Assert.False(sidebar.HasOtherServers);
+
+        await _servers.AddOrUpdateAsync(new Uri("https://silo.test"), "Elena's Silo", null, TestContext.Current.CancellationToken);
+        Assert.False(sidebar.HasOtherServers);
+
+        var second = await _servers.AddOrUpdateAsync(new Uri("https://nas.test"), "NAS", null, TestContext.Current.CancellationToken);
+        Assert.True(sidebar.HasOtherServers);
+
+        await _servers.RemoveAsync(second.Id, TestContext.Current.CancellationToken);
+        Assert.False(sidebar.HasOtherServers);
+    }
+
+    [Fact]
+    public async Task ServersReadAfterTheSidebarWasMade_OfferChangeServerOnceTheSessionIsReady()
+    {
+        using var sidebar = Create();
+        // The registry says nothing when it reads its file at the start; the session does once it is restored.
+        _servers.Add(Server);
+        _servers.Add(Server with { Id = "srv2", BaseUri = new Uri("https://nas.test"), Name = "NAS" });
+        Ready();
+
+        await sidebar.RefreshAsync(TestContext.Current.CancellationToken);
+
+        Assert.True(sidebar.HasOtherServers);
     }
 
     [Fact]

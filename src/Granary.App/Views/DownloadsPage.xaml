@@ -28,14 +28,9 @@
     </Page.Resources>
 
     <ScrollViewer x:Name="Scroller" XYFocusKeyboardNavigation="Enabled">
-        <StackPanel Padding="48,32,48,48" Spacing="24">
-            <StackPanel Spacing="6">
-                <TextBlock Text="{x:Bind t:AppText.Get('granary.downloads.title')}" Style="{StaticResource SiloDisplayTextStyle}"
-                           AutomationProperties.HeadingLevel="Level1" />
-                <!-- "12.0 GB used · 200.0 GB free"; only the space used while the drive's free space is not known. -->
-                <TextBlock Text="{x:Bind ViewModel.SpaceText, Mode=OneWay}" Style="{StaticResource SiloBodyTextStyle}"
-                           Foreground="{StaticResource SiloMutedBrush}" />
-            </StackPanel>
+        <StackPanel Padding="{StaticResource SiloPagePadding}" Spacing="24">
+            <!-- "12.0 GB used · 200.0 GB free"; only the space used while the drive's free space is not known. -->
+            <controls:PageHeader Title="{x:Bind t:AppText.Get('granary.downloads.title')}" Subtitle="{x:Bind ViewModel.SpaceText, Mode=OneWay}" />
 
             <!--
                 Granary started without its server and opened this page instead of Home (Core's OfflineStart). Retry asks the

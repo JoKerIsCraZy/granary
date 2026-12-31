@@ -14,14 +14,9 @@
     NavigationCacheMode="Enabled">
 
     <ScrollViewer x:Name="Scroller" XYFocusKeyboardNavigation="Enabled">
-        <StackPanel Padding="48,32,48,48" Spacing="24">
-            <StackPanel Spacing="6">
-                <TextBlock Text="{x:Bind ViewModel.Title, Mode=OneWay}" Style="{StaticResource SiloDisplayTextStyle}" TextTrimming="CharacterEllipsis"
-                           AutomationProperties.HeadingLevel="Level1" />
-                <!-- "3 episodes · 12.0 GB". -->
-                <TextBlock Text="{x:Bind ViewModel.Summary, Mode=OneWay}" Style="{StaticResource SiloBodyTextStyle}"
-                           Foreground="{StaticResource SiloMutedBrush}" />
-            </StackPanel>
+        <StackPanel Padding="{StaticResource SiloPagePadding}" Spacing="24">
+            <!-- "3 episodes · 12.0 GB". -->
+            <controls:PageHeader Title="{x:Bind ViewModel.Title, Mode=OneWay}" Subtitle="{x:Bind ViewModel.Summary, Mode=OneWay}" />
 
             <!-- Each season with its episodes. Every template's root is a plain Grid (AGENTS.md, ItemsRepeater templates). -->
             <ItemsRepeater x:Name="SeasonsRepeater" ItemsSource="{x:Bind ViewModel.Seasons}" ElementClearing="OnSeasonClearing">

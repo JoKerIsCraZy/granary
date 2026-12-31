@@ -15,8 +15,8 @@ namespace Granary.App.Controls;
 /// Cards in a grid that fills the width. <see cref="LoadMoreCommand"/> runs when a card near the end is
 /// realized, so a paged list grows while the user scrolls. A list loaded by window instead gets what is in view
 /// through <see cref="ViewportCommand"/> (a <see cref="GridViewport"/>), and <see cref="ScrollToIndex"/> brings a
-/// card's row to the top. The cards' artwork is prefetched as they arrive. Once an episode's poster is among them, every
-/// card keeps the line of its episode title: the grid sizes all cards by its first one. A list of <see cref="LiveCard"/>s
+/// card's row to the top. The cards' artwork is prefetched as they arrive. Once an episode's poster or a shared collection is among them,
+/// every card keeps the line it has more: the grid sizes all cards by its first one. A list of <see cref="LiveCard"/>s
 /// (the Downloads page) has each card follow its changes in place, so it keeps its place and the focus.
 /// </summary>
 public sealed partial class MediaGrid : UserControl, ICardMenuHost
@@ -294,7 +294,7 @@ public sealed partial class MediaGrid : UserControl, ICardMenuHost
         {
             _followed.CollectionChanged += OnItemsChanged;
         }
-        ReserveEpisodeLine(HasEpisodeTitle(items as IEnumerable));
+        ReserveEpisodeLine(HasExtraLine(items as IEnumerable));
     }
 
     // The kept line stays while the page is away: a cached page coming back keeps its rows, and Back its place.
@@ -312,16 +312,16 @@ public sealed partial class MediaGrid : UserControl, ICardMenuHost
     {
         if (e.Action == NotifyCollectionChangedAction.Reset)
         {
-            ReserveEpisodeLine(HasEpisodeTitle(sender as IEnumerable));
+            ReserveEpisodeLine(HasExtraLine(sender as IEnumerable));
         }
-        else if (!_reservesEpisodeLine && HasEpisodeTitle(e.NewItems))
+        else if (!_reservesEpisodeLine && HasExtraLine(e.NewItems))
         {
             ReserveEpisodeLine(true);
         }
     }
 
-    private static bool HasEpisodeTitle(IEnumerable? cards) =>
-        cards?.OfType<MediaCard>().Any(card => !string.IsNullOrEmpty(card.EpisodeTitle)) == true;
+    private static bool HasExtraLine(IEnumerable? cards) =>
+        cards?.OfType<MediaCard>().Any(card => !string.IsNullOrEmpty(card.EpisodeTitle) || !string.IsNullOrEmpty(card.SharedTag)) == true;
 
     private void ReserveEpisodeLine(bool reserve)
     {

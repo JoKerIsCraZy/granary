@@ -2623,7 +2623,6 @@ web.catalog.mediaType.movies
 web.catalog.mediaType.moviesAndSeries
 web.catalog.mediaType.series
 web.catalog.page.catalogFailed
-web.catalog.page.catalogSubtitle
 
 # More of the personal lists' words, as above under web.catalog.history.dialogBody.
 web.catalog.page.clearSelection
@@ -2633,11 +2632,9 @@ web.catalog.page.doneSelecting
 
 # More of the personal lists' words, as above under web.catalog.history.dialogBody.
 web.catalog.page.favorites
-web.catalog.page.favoritesSubtitle
 web.catalog.page.history
 web.catalog.page.historyBody
 web.catalog.page.historyHeading
-web.catalog.page.historySubtitle
 
 # More of Search's words, as above under web.catalog.mediaType.movies.
 web.catalog.page.people
@@ -2650,7 +2647,6 @@ web.catalog.page.peopleFailed
 web.catalog.page.removeConfirm
 web.catalog.page.removeSelected
 web.catalog.page.resultCount
-web.catalog.page.resultNoun
 web.catalog.page.resultsFor
 
 # Search's states, as above under web.catalog.page.peopleFailed.
@@ -2678,7 +2674,6 @@ web.catalog.page.titleCount
 
 # More of the personal lists' words, as above under web.catalog.history.dialogBody.
 web.catalog.page.watchlist
-web.catalog.page.watchlistSubtitle
 
 # More of the collection editor's words, as above under catalog.sort.author.
 web.catalog.rules.amount
@@ -3007,14 +3002,21 @@ web.collections.manual.undo
 # More of the Collections page's words, as above under web.collections.admin.editCollection.
 web.collections.metaLine.titleCount
 web.collections.newPicker.goodFor
+web.collections.page.emptyAll
+web.collections.page.emptyMine
 web.collections.page.filterAll
 web.collections.page.filterLabel
+web.collections.page.filterMine
+web.collections.page.filterServer
+web.collections.page.filterShared
 web.collections.page.loadMore
 web.collections.page.stopSharing
 web.collections.page.stopSharingTitle
 web.collections.page.subtitle
 web.collections.page.subtitleShared
 web.collections.page.title
+web.collections.page.wallAll
+web.collections.page.wallLibrary
 web.collections.page.wallMine
 web.collections.page.wallServer
 web.collections.page.wallShared

@@ -24616,12 +24616,6 @@
       "value": "Impossible de charger les résultats du catalogue."
     }
   ],
-  "web.catalog.page.catalogSubtitle": [
-    {
-      "type": 0,
-      "value": "Affinez les archives par type, époque, note ou genre."
-    }
-  ],
   "web.catalog.page.clearSelection": [
     {
       "type": 0,
@@ -24640,12 +24634,6 @@
       "value": "Favoris"
     }
   ],
-  "web.catalog.page.favoritesSubtitle": [
-    {
-      "type": 0,
-      "value": "Les films et séries que vous avez ajoutés à vos favoris."
-    }
-  ],
   "web.catalog.page.history": [
     {
       "type": 0,
@@ -24662,12 +24650,6 @@
     {
       "type": 0,
       "value": "Historique de visionnage"
-    }
-  ],
-  "web.catalog.page.historySubtitle": [
-    {
-      "type": 0,
-      "value": "Tout ce que vous avez regardé récemment."
     }
   ],
   "web.catalog.page.people": [
@@ -24732,40 +24714,6 @@
             {
               "type": 0,
               "value": " résultats"
-            }
-          ]
-        }
-      },
-      "offset": 0,
-      "pluralType": "cardinal"
-    }
-  ],
-  "web.catalog.page.resultNoun": [
-    {
-      "type": 6,
-      "value": "count",
-      "options": {
-        "one": {
-          "value": [
-            {
-              "type": 0,
-              "value": "résultat"
-            }
-          ]
-        },
-        "many": {
-          "value": [
-            {
-              "type": 0,
-              "value": "de résultats"
-            }
-          ]
-        },
-        "other": {
-          "value": [
-            {
-              "type": 0,
-              "value": "résultats"
             }
           ]
         }
@@ -24902,12 +24850,6 @@
     {
       "type": 0,
       "value": "Liste à voir"
-    }
-  ],
-  "web.catalog.page.watchlistSubtitle": [
-    {
-      "type": 0,
-      "value": "Ce que vous avez enregistré pour regarder plus tard."
     }
   ],
   "web.catalog.rules.amount": [
@@ -27336,6 +27278,18 @@
       "value": "Idéal pour"
     }
   ],
+  "web.collections.page.emptyAll": [
+    {
+      "type": 0,
+      "value": "Aucune collection pour l’instant."
+    }
+  ],
+  "web.collections.page.emptyMine": [
+    {
+      "type": 0,
+      "value": "Vous n’avez encore créé aucune collection."
+    }
+  ],
   "web.collections.page.filterAll": [
     {
       "type": 0,
@@ -27346,6 +27300,24 @@
     {
       "type": 0,
       "value": "Afficher"
+    }
+  ],
+  "web.collections.page.filterMine": [
+    {
+      "type": 0,
+      "value": "Les miennes"
+    }
+  ],
+  "web.collections.page.filterServer": [
+    {
+      "type": 0,
+      "value": "Serveur"
+    }
+  ],
+  "web.collections.page.filterShared": [
+    {
+      "type": 0,
+      "value": "Partagées"
     }
   ],
   "web.collections.page.loadMore": [
@@ -27390,6 +27362,22 @@
     {
       "type": 0,
       "value": "Collections"
+    }
+  ],
+  "web.collections.page.wallAll": [
+    {
+      "type": 0,
+      "value": "Toutes les collections"
+    }
+  ],
+  "web.collections.page.wallLibrary": [
+    {
+      "type": 0,
+      "value": "Collections de "
+    },
+    {
+      "type": 1,
+      "value": "library"
     }
   ],
   "web.collections.page.wallMine": [
