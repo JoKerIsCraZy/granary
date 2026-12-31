@@ -255,7 +255,8 @@ public sealed partial class AdminDashboardViewModel
             session.IsPaused,
             ArtworkUrl.Resolve(server, session.PosterUrl),
             string.IsNullOrEmpty(session.ContentId) ? null : session.ContentId,
-            OpenTitleCommand))];
+            OpenTitleCommand,
+            AdminText.IsSiloDirect(session.MediaTransport)))];
         Recent = [.. items.Take(RecentShown).Select(session => new AdminActivityRow(
             AdminText.Username(session),
             AdminText.Profile(session),

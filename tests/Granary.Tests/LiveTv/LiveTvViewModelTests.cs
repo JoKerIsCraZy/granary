@@ -354,32 +354,40 @@ public sealed class LiveTvViewModelTests : IDisposable
     public async Task AChangeWhileThePageFirstReads_IsNotCoveredByTheAnswersFromBeforeIt()
     {
         _harness.Fill(3);
-        var first = new TaskCompletionSource();
-        _harness.Gate = first;
-        // What is asked before the change is answered after it, as it was.
-        _harness.Library.Silo.OnUrl(HttpMethod.Get, LiveTvHarness.ChannelsPath, (_, _) => AnswerAsync(3 + (_harness.Revision == "next" ? 1 : 0)));
-        _harness.Library.Silo.OnUrl(HttpMethod.Get, LiveTvHarness.Collections, async (_, _) =>
+        var before = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var asked = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        _harness.Gate = before;
+        // What is asked before the change is answered long after it, as it was; what is asked since, at once.
+        _harness.Library.Silo.OnUrl(HttpMethod.Get, LiveTvHarness.ChannelsPath, (_, _) => AnswerAsync(revision => TvPayloads.Count(revision == "next" ? 4 : 3, revision)));
+        _harness.Library.Silo.OnUrl(HttpMethod.Get, LiveTvHarness.Collections, (_, _) =>
         {
-            string list = _harness.CollectionList.Replace(TvPayloads.Revision, _harness.Revision);
-            await first.Task;
-            return await ScriptedSilo.Json(HttpStatusCode.OK, list)();
+            var answer = AnswerAsync(revision => _harness.CollectionList.Replace(TvPayloads.Revision, revision));
+            asked.TrySetResult();
+            return answer;
         });
         var page = _harness.Create();
         var opening = page.ActivateAsync();
+        await asked.Task;
 
         _harness.Revision = "next";
         _harness.Changes.Report(new("next", IsSchedule: false));
-        first.SetResult();
+        await page.Reloading;
+        int? shown = page.ChannelCount;
+        before.SetResult();
         await opening;
         await LiveTvHarness.SettleAsync(page);
 
+        Assert.Equal(4, shown);
         Assert.Equal(4, page.ChannelCount);
 
-        async Task<HttpResponseMessage> AnswerAsync(int count)
+        async Task<HttpResponseMessage> AnswerAsync(Func<string, string> answer)
         {
             string revision = _harness.Revision;
-            await first.Task;
-            return await ScriptedSilo.Json(HttpStatusCode.OK, TvPayloads.Count(count, revision))();
+            if (revision != "next")
+            {
+                await before.Task;
+            }
+            return await ScriptedSilo.Json(HttpStatusCode.OK, answer(revision))();
         }
     }
 

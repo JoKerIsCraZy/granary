@@ -143,8 +143,12 @@
                                                  Visibility="{x:Bind HasClientIp, Mode=OneWay}" Content="{x:Bind local:AdminActivityView.AddressLine(ClientIp, Location), Mode=OneWay}" />
                             </StackPanel>
                             <StackPanel Grid.Column="1" Spacing="3">
-                                <TextBlock Text="{x:Bind MethodLabel, Mode=OneWay}" FontSize="12" TextTrimming="CharacterEllipsis" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold"
-                                           Foreground="{x:Bind local:AdminDashboardView.MethodBrush(Method), Mode=OneWay}" />
+                                <controls:WrapPanel HorizontalSpacing="6" VerticalSpacing="2">
+                                    <TextBlock Text="{x:Bind MethodLabel, Mode=OneWay}" FontSize="12" TextTrimming="CharacterEllipsis"
+                                               FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold"
+                                               Foreground="{x:Bind local:AdminDashboardView.MethodBrush(Method), Mode=OneWay}" />
+                                    <local:SiloDirectBadge Visibility="{x:Bind IsSiloDirect, Mode=OneWay}" />
+                                </controls:WrapPanel>
                                 <TextBlock Text="{x:Bind VideoLine, Mode=OneWay}" Style="{StaticResource LiveSecondary}" ToolTipService.ToolTip="{x:Bind VideoLine, Mode=OneWay}" />
                                 <TextBlock Text="{x:Bind AudioLine, Mode=OneWay}" Style="{StaticResource LiveSecondary}" ToolTipService.ToolTip="{x:Bind AudioLine, Mode=OneWay}" />
                                 <TextBlock Text="{x:Bind Bitrate, Mode=OneWay}" FontSize="12" />
@@ -193,8 +197,12 @@
                                          Visibility="{x:Bind HasClientIp, Mode=OneWay}" Content="{x:Bind local:AdminActivityView.AddressLine(ClientIp, Location), Mode=OneWay}" />
                     </StackPanel>
                     <StackPanel Grid.Column="2" Spacing="2" VerticalAlignment="Center">
-                        <TextBlock Text="{x:Bind MethodLabel, Mode=OneWay}" FontSize="12" TextTrimming="CharacterEllipsis" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold"
-                                   Foreground="{x:Bind local:AdminDashboardView.MethodBrush(Method), Mode=OneWay}" />
+                        <controls:WrapPanel HorizontalSpacing="6" VerticalSpacing="2">
+                            <TextBlock Text="{x:Bind MethodLabel, Mode=OneWay}" FontSize="12" TextTrimming="CharacterEllipsis"
+                                       FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold"
+                                       Foreground="{x:Bind local:AdminDashboardView.MethodBrush(Method), Mode=OneWay}" />
+                            <local:SiloDirectBadge Visibility="{x:Bind IsSiloDirect, Mode=OneWay}" />
+                        </controls:WrapPanel>
                         <TextBlock Text="{x:Bind VideoLine, Mode=OneWay}" Style="{StaticResource LiveSecondary}" ToolTipService.ToolTip="{x:Bind VideoLine, Mode=OneWay}" />
                         <TextBlock Text="{x:Bind AudioLine, Mode=OneWay}" Style="{StaticResource LiveSecondary}" ToolTipService.ToolTip="{x:Bind AudioLine, Mode=OneWay}" />
                     </StackPanel>
@@ -336,6 +344,15 @@
                               IsChecked="{x:Bind ViewModel.IsMoviesOnly, Mode=OneWay}" Command="{x:Bind ViewModel.ToggleMoviesCommand}" />
                 <ToggleButton Content="{x:Bind t:AppText.Get('web.admin.activity.filter.series')}" Style="{StaticResource ActivityChipStyle}"
                               IsChecked="{x:Bind ViewModel.IsSeriesOnly, Mode=OneWay}" Command="{x:Bind ViewModel.ToggleSeriesCommand}" />
+                <ToggleButton Style="{StaticResource ActivityChipStyle}" Visibility="{x:Bind ViewModel.HasSiloDirectChoice, Mode=OneWay}"
+                              IsChecked="{x:Bind ViewModel.SiloDirectOnly, Mode=OneWay}" Command="{x:Bind ViewModel.ToggleSiloDirectCommand}"
+                              ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.player.routeBadge.siloDirectTitle')}"
+                              AutomationProperties.Name="{x:Bind t:AppText.Get('web.player.routeBadge.siloDirect')}">
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <TextBlock Text="{x:Bind t:AppText.Get('web.player.routeBadge.siloDirect')}" />
+                        <TextBlock Text="{x:Bind ViewModel.SiloDirectCount, Mode=OneWay}" Foreground="{StaticResource SiloMutedBrush}" />
+                    </StackPanel>
+                </ToggleButton>
                 <HyperlinkButton Content="{x:Bind t:AppText.Get('web.admin.activity.filter.clear')}" FontSize="11" Command="{x:Bind ViewModel.ClearFiltersCommand}"
                                  Visibility="{x:Bind ViewModel.HasFilters, Mode=OneWay}" Foreground="{StaticResource SiloMutedBrush}" />
                 <ItemsControl ItemsSource="{x:Bind ViewModel.Methods, Mode=OneWay}" IsTabStop="False">
@@ -450,6 +467,7 @@
                     <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
                 <AutoSuggestBox Text="{x:Bind ViewModel.SearchText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" QueryIcon="Find"
                                 PlaceholderText="{x:Bind t:AppText.Get('web.admin.activity.filter.placeholder')}"
@@ -458,7 +476,16 @@
                               IsChecked="{x:Bind ViewModel.IsMoviesOnly, Mode=OneWay}" Command="{x:Bind ViewModel.ToggleMoviesCommand}" />
                 <ToggleButton Grid.Column="2" Content="{x:Bind t:AppText.Get('web.admin.activity.filter.series')}" Style="{StaticResource ActivityChipStyle}"
                               IsChecked="{x:Bind ViewModel.IsSeriesOnly, Mode=OneWay}" Command="{x:Bind ViewModel.ToggleSeriesCommand}" />
-                <HyperlinkButton Grid.Column="3" Content="{x:Bind t:AppText.Get('web.admin.activity.filter.clear')}" FontSize="11" Command="{x:Bind ViewModel.ClearFiltersCommand}"
+                <ToggleButton Grid.Column="3" Style="{StaticResource ActivityChipStyle}" Visibility="{x:Bind ViewModel.HasSiloDirectChoice, Mode=OneWay}"
+                              IsChecked="{x:Bind ViewModel.SiloDirectOnly, Mode=OneWay}" Command="{x:Bind ViewModel.ToggleSiloDirectCommand}"
+                              ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.player.routeBadge.siloDirectTitle')}"
+                              AutomationProperties.Name="{x:Bind t:AppText.Get('web.player.routeBadge.siloDirect')}">
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <TextBlock Text="{x:Bind t:AppText.Get('web.player.routeBadge.siloDirect')}" />
+                        <TextBlock Text="{x:Bind ViewModel.SiloDirectCount, Mode=OneWay}" Foreground="{StaticResource SiloMutedBrush}" />
+                    </StackPanel>
+                </ToggleButton>
+                <HyperlinkButton Grid.Column="4" Content="{x:Bind t:AppText.Get('web.admin.activity.filter.clear')}" FontSize="11" Command="{x:Bind ViewModel.ClearFiltersCommand}"
                                  Visibility="{x:Bind ViewModel.HasFilters, Mode=OneWay}" Foreground="{StaticResource SiloMutedBrush}" />
             </Grid>
         </StackPanel>
@@ -567,6 +594,7 @@
                                             <TextBlock Text="{x:Bind MethodLabel, Mode=OneWay}" FontFamily="{StaticResource SiloFontSemiBold}" FontSize="10"
                                                        Foreground="{x:Bind local:AdminDashboardView.MethodBrush(Method), Mode=OneWay}" />
                                         </Border>
+                                        <local:SiloDirectBadge Visibility="{x:Bind IsSiloDirect, Mode=OneWay}" />
                                         <TextBlock Text="{x:Bind Client, Mode=OneWay}" Visibility="{x:Bind HasClient, Mode=OneWay}" FontSize="10"
                                                    Foreground="{StaticResource SiloMutedBrush}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" MaxWidth="180" />
                                     </StackPanel>

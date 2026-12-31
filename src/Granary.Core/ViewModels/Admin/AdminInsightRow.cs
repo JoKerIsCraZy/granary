@@ -5,8 +5,9 @@ using Granary.Core.Texts;
 namespace Granary.Core.ViewModels.Admin;
 
 /// <summary>A closed session or a group of refused attempts, as the web's admin-insights/ProblemsLists.tsx.</summary>
+/// <param name="Version">The client's version with its build, under its name; empty when the server sent neither.</param>
 public sealed record AdminInsightRow(string? SessionId, string When, string Kind, int Series, string Title, string Subtitle,
-    string Who, string Profile, string Client, string Device, string Method, string Evidence, string Count)
+    string Who, string Profile, string Client, string Device, string Method, string Evidence, string Count, string Version = "")
 {
     public bool CanOpen => SessionId is { Length: > 0 };
 
@@ -37,13 +38,15 @@ public sealed record AdminInsightRow(string? SessionId, string When, string Kind
         return new(row.SessionId, Timestamp(row.StartedAt, zone), Label(row.Kind), ColorIndex(row.Kind), title, subtitle,
             row.UserName ?? AdminText.None, row.ProfileName == row.UserName ? "" : row.ProfileName ?? "",
             DisplayName(row.ClientName), DeviceName(row.DeviceModel, row.DevicePlatform),
-            string.IsNullOrEmpty(row.PlayMethod) ? AdminText.None : AdminPlayMethod.Label(row.PlayMethod), evidence, "");
+            string.IsNullOrEmpty(row.PlayMethod) ? AdminText.None : AdminPlayMethod.Label(row.PlayMethod), evidence, "",
+            AdminText.AppVersion(row.ClientVersion, row.ClientBuild));
     }
 
     internal static AdminInsightRow Of(AdminRefusal row, TimeZoneInfo zone) =>
         new(null, Timestamp(row.LastAt, zone), Label(row.Kind), ColorIndex(row.Kind), TitleOf(row.Title, row.MediaItemId), "",
             row.UserName ?? AdminText.None, row.ProfileName == row.UserName ? "" : row.ProfileName ?? "",
-            DisplayName(row.ClientName), DeviceName(row.DeviceModel, row.DevicePlatform), "", Reason(row.Reason), AdminText.Count(row.Count));
+            DisplayName(row.ClientName), DeviceName(row.DeviceModel, row.DevicePlatform), "", Reason(row.Reason), AdminText.Count(row.Count),
+            AdminText.AppVersion(row.ClientVersion, row.ClientBuild));
 
     internal static string Reason(string? code)
     {

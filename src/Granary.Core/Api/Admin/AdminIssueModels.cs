@@ -56,6 +56,8 @@ public sealed record AdminIssuePlayback
 
     public string? ClientVersion { get; init; }
 
+    public string? ClientBuild { get; init; }
+
     public string? DevicePlatform { get; init; }
 
     public IReadOnlyList<string> AdaptationReasons { get; init => field = value ?? []; } = [];

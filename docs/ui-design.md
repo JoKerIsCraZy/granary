@@ -955,7 +955,9 @@ View models build `MediaCard`s with the texts already worded; the controls only 
     row holds the buttons, which scroll up under the header with the rows: the Play pill in the accent and the glass More Info pill
     (44 px, 14 px bold, a play and an info icon) 48 px in and 26 px above the first row (64 px under a Full hero); on the right, level with them,
     "01 —— 05" (11 px monospaced, tracked, white at 68 %, the slide's number white), a 144 × 2 px rail that fills over
-    the slide's 8 s, and a 28 px pause button ("Pause slideshow" / "Play slideshow"). The arrows ("Previous slide",
+    the slide's 8 s, and a 28 px pause button ("Pause slideshow" / "Play slideshow"). Where the buttons leave them less
+    room, as in a narrow window, the rail is 80 px, then goes, then the counter; the pause button always stays
+    (`BannerIndicatorFit`). The arrows ("Previous slide",
     "Next slide": the 36 px glass discs of PageBack) stand 8 px in from the page's sides, half way down the banner, and
     show while the pointer or keyboard focus is on the banner, as the web's on a wide window. The arrows, the counter, the
     rail and the pause button show only with two slides or more. A click on an arrow or the pause button leaves focus
@@ -1752,7 +1754,9 @@ across the groups and scrolls the one it reaches into view. Pages scroll on the 
 at most 1560 px that is centred in a wider window, as the web's `PageFrame` and `PageColumn` (columns, not MaxWidth on the
 host, which pushed a page of short lines off the right edge; Devices takes the whole frame): the page header, then sections between hairlines (`SettingsGroup`), their title
 (15 px semibold) and description (13 px muted) in a 256 px column and their rows (`SettingsRow`: label 14 px medium,
-description 13 px muted, the control on the right, hairlines between rows). Selects are 220 px and 36 px high on the
+description 13 px muted, the control on the right, hairlines between rows). Where a page gives a section less than 832 px,
+the title stands above the rows, and a control whose text would keep less than 200 px goes under it (`SettingsFit`); the
+rows of Profiles and Devices do the same with their actions, and choices go on a second line. Selects are 220 px and 36 px high on the
 page background with a faint outline, in the accent when focused; switches are only their 40 px track, in the accent when on
 (Themes/SiloSettings.xaml). Every value is the profile's and saves at once; a refused save puts the control back and
 says why above the sections.
@@ -1826,7 +1830,10 @@ entry is chosen, and a controller's bumpers, which go from the chosen entry, do 
   person, or the provider that supplied the marker.", both switches off by default and left out on a server from before
   settings contract 24, as on the web; auto-skip recaps and credits), Next episode ("Show Next Up": Off, At end,
   or 10 or 30 seconds, 1 or 2 minutes before end, and a time another client stored; Off only where the server knows
-  `playback.next_up_enabled`, settings contract 33; then auto-play),
+  `playback.next_up_enabled`, settings contract 33; then auto-play), Live (`LiveTvSettingsViewModel`, the web's
+  `LiveBufferSetting.tsx`; only for a profile that has Live TV, on a server that knows the settings: "Live TV buffer" with
+  "Server default (Automatic)", Automatic, 5 and 10 seconds extra, and an amount another client stored, for a profile that has live
+  channels; and the switch for channels' logos over the picture, which a channel that plays follows at once),
   Seek controls (rewind and fast-forward intervals).
 - **Player buttons** (`PlayerButtonsSettingsViewModel` on `PlayerButtonsLayout`; Granary's own, Silo's clients have no
   such editor): which buttons the right of the player's bar shows, and in which order, laid out as Navigation & Cards →
@@ -2266,8 +2273,10 @@ commands on Activity, decide requests, handle issues and manage accounts, invita
   expander): an address, Lookup or Enter, the accounts seen there over 30 days (User, First Seen, Last Seen, Requests),
   Load more. PLAYBACK METHOD: one bar of the methods' shares and their legend, each a toggle that filters (the others
   dim); BY ROUTING NODE with more than one node. The filter box ("Filter by user, media, client, or node..."), Movies,
-  Series, Clear filters, "Showing 1 of 2 streams". A card a stream, newest first: poster, title, "S1E3 · Dark", the
-  account, profile, method tag and client; then the web's two conversion lines (12 px), the video's behind lucide's Film
+  Series, Silo Direct with its count (only while a stream uses it or the filter is on), Clear filters, "Showing 1 of 2
+  streams". A card a stream, newest first: poster, title, "S1E3 · Dark", the account, profile, method tag, the Silo Direct
+  badge (`SiloDirectBadge`: 10 px on a tint of the primary colour, its meaning in the tooltip; also in Insights' cards and
+  table and on the Dashboard's Now Playing) and client, "Silo for iOS 1.3.0 (31)"; then the web's two conversion lines (12 px), the video's behind lucide's Film
   and the audio's behind AudioLines: an untouched stream's source alone, muted ("HEVC 2160p", "TrueHD 7.1"), a converted
   one's "HEVC 2160p → H.264 1080p" in the text colour, and after a video transcode its encoder in a small outlined chip
   ("HW QSV", "SW"); a line too long for the column is cut with an ellipsis, the chip staying beside it. As on the web,
@@ -2309,6 +2318,15 @@ commands on Activity, decide requests, handle issues and manage accounts, invita
     titles and clients scoped to a profile or the whole household. A title links back to its viewers, the media
     page and the history of the movie or series. History labels each session by its start time. Closing a dialog
     discards pending results. A library row narrows the current report.
+  - Every app shows its build beside its version, "1.3.0 (31)", unless the build says the same: in the live streams, the
+    history, Problems (a line of its own under the client), app versions, Devices and Issues. The history dialog has a
+    Silo Direct button that reads only those sessions, and the badge under their method.
+  - Downloads (`DownloadsTab.tsx`) appears on supporting servers, after Bandwidth: every file the server sent outside a
+    playback session. All, Active or Playback speed (with a note that this is a hint, not proof) sit beside the
+    heading. The table has the start over how long it took or "Active", the file over its episode and kind of request,
+    the account over its address, the app over its version and user agent, what was sent over the number of requests,
+    and the speed as a multiple of the file's own with an amber "At playback speed" badge. Longer lines are cut and
+    show whole in a tooltip. Load more keeps the focus. Account and timezone apply, the library does not.
   - Devices shows client and codec compatibility, transcoding, resolution, app versions and track use. Bandwidth and
     AI use server-wide daily series with source, provider, model and feature breakdowns.
   - On servers with a versioned dashboard layout, Add to dashboard appends a supported report widget. The link

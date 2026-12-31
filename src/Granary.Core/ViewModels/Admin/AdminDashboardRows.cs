@@ -44,6 +44,7 @@ public sealed record AdminHealthCell(AdminHealthKind Kind, string Label, string 
 /// <param name="Method">One of <see cref="AdminPlayMethod"/>'s methods; <see cref="MethodLabel"/> words it.</param>
 /// <param name="ContentId">The title it opens; null when the server sent none.</param>
 /// <param name="OpenCommand">Takes <see cref="ContentId"/>.</param>
+/// <param name="IsSiloDirect">The Silo Direct badge shows after the method.</param>
 public sealed record AdminStreamCard(
     string Title,
     string Subtitle,
@@ -55,7 +56,8 @@ public sealed record AdminStreamCard(
     bool IsPaused,
     Uri? PosterUrl,
     string? ContentId,
-    ICommand OpenCommand)
+    ICommand OpenCommand,
+    bool IsSiloDirect = false)
 {
     public string MethodLabel => AdminPlayMethod.Label(Method);
 

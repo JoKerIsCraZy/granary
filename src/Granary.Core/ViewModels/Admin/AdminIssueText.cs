@@ -145,7 +145,7 @@ internal static class AdminIssueText
     {
         Add(facts, "web.admin.issues.playback.session", playback.SessionId);
         Add(facts, "web.admin.issues.playback.playMethod", playback.PlayMethod);
-        Add(facts, "web.admin.issues.playback.client", $"{playback.ClientName} {playback.ClientVersion}".Trim());
+        Add(facts, "web.admin.issues.playback.client", AdminText.Client(playback.ClientName, playback.ClientVersion, playback.ClientBuild));
         Add(facts, "web.admin.issues.playback.platform", playback.DevicePlatform);
         Add(facts, "web.admin.issues.playback.adaptation", string.Join(", ", playback.AdaptationReasons));
         Add(facts, "web.admin.issues.playback.planId", playback.PlanId);

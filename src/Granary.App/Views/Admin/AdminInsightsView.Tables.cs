@@ -50,22 +50,25 @@ public sealed partial class AdminInsightsView
     private static Border Badge(string text)
     {
         bool jellyfin = text == AppText.Get("web.player.jellyfinSession.label");
+        bool direct = text == AppText.Get("web.player.routeBadge.siloDirect");
+        bool active = text == Text("downloads.active");
         var color = jellyfin ? new SolidColorBrush(Color.FromArgb(255, 170, 92, 195))
-            : Brush(text == Text("people.liveBadge") ? "Success" : "Muted");
+            : Brush(text == Text("people.liveBadge") ? "Success" : text == Text("downloads.atPlaybackSpeed") ? "Warning"
+                : direct ? "Primary" : active ? "Foreground" : "Muted");
         var label = Label(text, 10, "SemiBold");
         label.Foreground = color;
         var badge = new Border
         {
             Child = label,
             Padding = new Thickness(6, 2, 6, 2),
-            Background = Tint(color, 32),
-            BorderBrush = Tint(color, 60),
+            Background = active ? null : Tint(color, 32),
+            BorderBrush = active ? Brush("Border") : Tint(color, 60),
             BorderThickness = new Thickness(1),
             CornerRadius = new CornerRadius(5),
         };
-        if (jellyfin)
+        if (jellyfin || direct)
         {
-            ToolTipService.SetToolTip(badge, AppText.Get("web.player.jellyfinSession.title"));
+            ToolTipService.SetToolTip(badge, AppText.Get(jellyfin ? "web.player.jellyfinSession.title" : "web.player.routeBadge.siloDirectTitle"));
         }
         return badge;
     }
@@ -200,6 +203,10 @@ public sealed partial class AdminInsightsView
         if (section.ShareColumn == i && row.Share is { } share)
         {
             return ShareBar(row.Cells[i], share);
+        }
+        if (row.Stacked?.ElementAtOrDefault(i) is { } lines)
+        {
+            return StackedCell(lines, HorizontalAlignment.Right);
         }
         var label = Label(row.Cells[i], 12, "Regular", "Foreground");
         label.TextAlignment = TextAlignment.End;

@@ -237,6 +237,9 @@ profiles.farm.windmill
 # src/Granary.Core/ViewModels.
 requests.error.create
 requests.error.follow
+settings.liveBuffer.automatic
+settings.liveBuffer.extra
+settings.liveBuffer.serverDefault
 settings.nextUp.atEnd
 settings.nextUp.minutesBeforeEnd
 settings.nextUp.secondsBeforeEnd
@@ -358,6 +361,10 @@ settingsManifest.player.video_gravity.label
 settingsManifest.player.video_gravity.option.fill
 settingsManifest.player.video_gravity.option.fit
 settingsManifest.player.video_gravity.option.stretch
+settingsManifest.tv.live_buffer_seconds.description
+settingsManifest.tv.live_buffer_seconds.label
+settingsManifest.tv.on_screen_logos.description
+settingsManifest.tv.on_screen_logos.label
 settingsManifest.ui.app_language.description
 settingsManifest.ui.app_language.label
 settingsManifest.ui.app_language.unsetLabel
@@ -1751,6 +1758,7 @@ web.admin.history.detail.section.reasons
 web.admin.history.detail.title
 web.admin.history.duration.hoursMinutes
 web.admin.history.duration.minutesSeconds
+web.admin.history.duration.none
 web.admin.history.duration.seconds
 web.admin.history.endReason.aborted
 web.admin.history.endReason.expired
@@ -1958,6 +1966,32 @@ web.admin.insights.devices.versions.sessionsColumn
 web.admin.insights.devices.versions.subtitle
 web.admin.insights.devices.versions.title
 web.admin.insights.devices.versions.versionColumn
+web.admin.insights.downloads.active
+web.admin.insights.downloads.atPlaybackSpeed
+web.admin.insights.downloads.column.account
+web.admin.insights.downloads.column.app
+web.admin.insights.downloads.column.file
+web.admin.insights.downloads.column.sent
+web.admin.insights.downloads.column.speed
+web.admin.insights.downloads.column.started
+web.admin.insights.downloads.empty
+web.admin.insights.downloads.emptyFiltered
+web.admin.insights.downloads.kind.direct_download
+web.admin.insights.downloads.kind.jellyfin_download
+web.admin.insights.downloads.kind.managed_download
+web.admin.insights.downloads.kind.otherRequest
+web.admin.insights.downloads.kind.proxy_download
+web.admin.insights.downloads.pace
+web.admin.insights.downloads.playbackSpeedNote
+web.admin.insights.downloads.requests
+web.admin.insights.downloads.sentOfSize
+web.admin.insights.downloads.subtitle
+web.admin.insights.downloads.title
+web.admin.insights.downloads.unknownApp
+web.admin.insights.downloads.view.active
+web.admin.insights.downloads.view.all
+web.admin.insights.downloads.view.label
+web.admin.insights.downloads.view.playbackSpeed
 web.admin.insights.episodeCount
 web.admin.insights.filter.allAccounts
 web.admin.insights.filter.allLibraries
@@ -2130,6 +2164,7 @@ web.admin.insights.tabs.activity
 web.admin.insights.tabs.ai
 web.admin.insights.tabs.bandwidth
 web.admin.insights.tabs.devices
+web.admin.insights.tabs.downloads
 web.admin.insights.tabs.library
 web.admin.insights.tabs.people
 web.admin.insights.tabs.problems
@@ -5383,6 +5418,8 @@ web.player.room.reconnecting
 # as above under web.admin.activity.bitrate.limit.
 web.player.routeBadge.local
 web.player.routeBadge.remote
+web.player.routeBadge.siloDirect
+web.player.routeBadge.siloDirectTitle
 
 # More of the player's words, as above under bufferingQuality.autoLimited.
 web.player.seekBar.dragMarkerEnd

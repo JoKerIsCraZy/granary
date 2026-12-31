@@ -207,11 +207,7 @@
 
         <!-- Posters, as the web's PosterSettings: Reset beside the title, so laid out by hand as Badges. -->
         <Border Padding="0,32" BorderThickness="0,1,0,0" BorderBrush="{StaticResource SiloSettingsHairlineBrush}">
-            <Grid ColumnSpacing="48">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="256" />
-                    <ColumnDefinition Width="*" />
-                </Grid.ColumnDefinitions>
+            <controls:SettingsGroupPanel>
                 <StackPanel Spacing="6">
                     <Grid>
                         <TextBlock Text="{x:Bind t:AppText.Get('web.settings.interface.postersTitle')}" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" FontSize="15"
@@ -229,7 +225,7 @@
                                Text="{x:Bind t:AppText.Get('granary.settings.posters.description')}" />
                 </StackPanel>
 
-                <StackPanel Grid.Column="1" Spacing="24">
+                <StackPanel Spacing="24">
                     <TextBlock Text="{x:Bind t:AppText.Get('web.settings.interface.loading')}" Style="{StaticResource SiloSettingsMutedTextStyle}" FontSize="14"
                                Visibility="{x:Bind Posters.IsLoading, Mode=OneWay}" />
                     <!-- Why the choices cannot show: the read failed, or the server predates them. -->
@@ -263,7 +259,7 @@
                                           IsEnabled="{x:Bind Posters.CanEdit, Mode=OneWay}" AutomationProperties.Name="{x:Bind t:AppText.Get('web.settings.interface.posterSize')}">
                                 <ItemsControl.ItemsPanel>
                                     <ItemsPanelTemplate>
-                                        <StackPanel Orientation="Horizontal" Spacing="8" />
+                                        <controls:WrapPanel HorizontalSpacing="8" VerticalSpacing="8" />
                                     </ItemsPanelTemplate>
                                 </ItemsControl.ItemsPanel>
                             </ItemsControl>
@@ -276,14 +272,14 @@
                                           IsEnabled="{x:Bind Posters.CanEdit, Mode=OneWay}" AutomationProperties.Name="{x:Bind t:AppText.Get('granary.settings.posters.caption')}">
                                 <ItemsControl.ItemsPanel>
                                     <ItemsPanelTemplate>
-                                        <StackPanel Orientation="Horizontal" Spacing="8" />
+                                        <controls:WrapPanel HorizontalSpacing="8" VerticalSpacing="8" />
                                     </ItemsPanelTemplate>
                                 </ItemsControl.ItemsPanel>
                             </ItemsControl>
                         </StackPanel>
                     </StackPanel>
                 </StackPanel>
-            </Grid>
+            </controls:SettingsGroupPanel>
         </Border>
 
         <InfoBar IsOpen="{x:Bind controls:SettingsText.Not(ViewModel.CanEdit), Mode=OneWay}" Severity="Informational" IsClosable="False"
@@ -291,11 +287,7 @@
 
         <!-- Reset sits beside the title, so the group is laid out by hand. -->
         <Border Padding="0,32" BorderThickness="0,1,0,0" BorderBrush="{StaticResource SiloSettingsHairlineBrush}">
-            <Grid ColumnSpacing="48">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="256" />
-                    <ColumnDefinition Width="*" />
-                </Grid.ColumnDefinitions>
+            <controls:SettingsGroupPanel>
                 <StackPanel Spacing="6">
                     <Grid>
                         <TextBlock Text="{x:Bind t:AppText.Get('web.settings.cardOverlay.badgesTitle')}" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" FontSize="15"
@@ -311,7 +303,7 @@
                     <TextBlock Text="{x:Bind t:AppText.Get('web.settings.cardOverlay.badgesDescription')}" Style="{StaticResource SiloSettingsMutedTextStyle}" />
                 </StackPanel>
 
-                <StackPanel Grid.Column="1" Spacing="24">
+                <StackPanel Spacing="24">
                     <StackPanel>
                         <controls:SettingsRow Style="{StaticResource SiloSettingsFirstRowStyle}" Label="{x:Bind t:AppText.Get('web.settings.cardOverlay.showBadges')}"
                                               Opacity="{x:Bind controls:SettingsText.Dim(ViewModel.CanEdit), Mode=OneWay}">
@@ -402,7 +394,7 @@
                         </ItemsControl>
                     </StackPanel>
                 </StackPanel>
-            </Grid>
+            </controls:SettingsGroupPanel>
         </Border>
 
         <!--
@@ -423,7 +415,7 @@
                                   AutomationProperties.Name="{x:Bind t:AppText.Get('granary.settings.heroSize.label')}">
                         <ItemsControl.ItemsPanel>
                             <ItemsPanelTemplate>
-                                <StackPanel Orientation="Horizontal" Spacing="8" />
+                                <controls:WrapPanel HorizontalSpacing="8" VerticalSpacing="8" />
                             </ItemsPanelTemplate>
                         </ItemsControl.ItemsPanel>
                     </ItemsControl>
@@ -459,11 +451,7 @@
 
         <!-- The sidebar: Reset beside the title, so laid out by hand as Badges. -->
         <Border Padding="0,32" BorderThickness="0,1,0,0" BorderBrush="{StaticResource SiloSettingsHairlineBrush}">
-            <Grid ColumnSpacing="48">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="256" />
-                    <ColumnDefinition Width="*" />
-                </Grid.ColumnDefinitions>
+            <controls:SettingsGroupPanel>
                 <StackPanel Spacing="6">
                     <Grid>
                         <TextBlock Text="{x:Bind t:AppText.Get('granary.settings.sidebar.title')}" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" FontSize="15"
@@ -480,7 +468,7 @@
                     <TextBlock Style="{StaticResource SiloSettingsMutedTextStyle}"
                                Text="{x:Bind t:AppText.Get('granary.settings.sidebar.description')}" />
                 </StackPanel>
-                <StackPanel Grid.Column="1" Spacing="24">
+                <StackPanel Spacing="24">
                     <controls:SettingsRow Style="{StaticResource SiloSettingsFirstRowStyle}" Label="{x:Bind t:AppText.Get('granary.settings.sidebar.serverLogo')}"
                                           Description="{x:Bind t:AppText.Get('granary.settings.sidebar.serverLogoDescription')}">
                         <ToggleSwitch Style="{StaticResource SiloSettingsSwitchStyle}" IsOn="{x:Bind Sidebar.ShowsServerLogo, Mode=TwoWay}"
@@ -499,7 +487,7 @@
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>
                 </StackPanel>
-            </Grid>
+            </controls:SettingsGroupPanel>
         </Border>
     </StackPanel>
 </UserControl>

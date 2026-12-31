@@ -653,7 +653,8 @@ Profile and device settings live on the server (manifest
 | `player.resume_rewind_seconds`, `player.passout_threshold` | **client_local** (never on the server) | `7`, `3` | resume rewind ([10.5](#105-resume); 0 to 30 s, Granary's default 0), auto-advance streak limit |
 | `tv.timezone` | profile | `UTC` | The zone Live TV shows its times in; the default is nobody's choice (7.21) |
 | `tv.last_channel` | profile_device | – | The channel watched last on this PC (7.21) |
-| `tv.on_screen_logos` | profile, profile_device | `true` | The player draws channels' logos over the picture; none until the server has said so (7.21) |
+| `tv.on_screen_logos` | profile, profile_device | `true` | The player draws channels' logos over the picture; none until the server has said so (7.21); edited under Settings → Playback → Live, where the server knows it |
+| `tv.live_buffer_seconds` | profile, profile_device | the administrator's | Seconds a live channel starts further behind live than the server's own distance, 0 for Automatic; the server applies it as the channel is opened. Edited under Settings → Playback → Live, where `supported_modes` has `live` and `live_buffer_default_seconds` says what the server's default is |
 | `ui.next_up_mode`, `ui.disabled_library_ids`, `ui.library_order` | profile | `combined`, –, – | Home row behaviour, hidden libraries, library order |
 | `ui.card_overlays`, `ui.card_overlays_enabled` | profile | server defaults, `true` | card badges ([6.6.1](#661-card-badges)) |
 | `ui.card_unstarted_episode_counts` | profile | `false` | the poster of a series or season not started counts its episodes ([6.6.1](#661-card-badges)); since revision 34, so read in a request of its own, and a server that refuses it (`422`) shows no count and no switch |
@@ -1546,7 +1547,8 @@ web's Dashboard, Activity and Insights. It sends Activity's commands, reads what
   path `GET {id}` includes the original client manifest, `GET {id}/download` returns the raw gzip bundle and
   `DELETE {id}` removes a confirmed report and its bundle. Uploads can be disabled while reports remain readable.
 - Insights reads `GET /api/v2/admin/insights/capabilities`. The Problems tab needs `available`, `problems` and no
-  refusal in `allowed`. Filter choices use the existing library and admin user lists. Live streams use Activity's API.
+  refusal in `allowed`; the Downloads tab needs `downloads` in place of `problems`. Filter choices use the existing
+  library and admin user lists. Live streams use Activity's API.
 - Reports use GET under `/api/v2/admin/insights/`. All take `range` (7d, 30d, 90d, 1y, all or custom), `tz` (IANA),
   inclusive `from_date` and `to_date` for custom windows, and `refresh=true` for manual refresh. Send `library_id`
   and `user_id` where selected. The web's People tab omits `user_id`. Server-wide `bandwidth` and `ai` omit both.
@@ -1562,6 +1564,16 @@ web's Dashboard, Activity and Insights. It sends Activity's commands, reads what
     count towards problems. The older endpoint flags truncated lists. The paged report takes `include_total=true`,
     optional `problem_kind` and `refusal_kind`, and separate `*_limit` (10/25/50/100) and `*_cursor` for groups,
     problems and refusals. An expired cursor or a page lost to retention restarts the report.
+- The Downloads tab reads `GET /api/v2/admin/media-transfers` → `{ "items": AdminMediaTransfer[], "page" }`, the files
+  sent outside a playback session, newest first: `limit=50`, `cursor`, the reports' `range`, `tz`, `from_date` and
+  `to_date`, optional `user_id`, and one of `active=true` and `at_playback_speed=true`. No `library_id`, and no `refresh`:
+  the server never caches it. Granary reads `kind` (`direct_download`, `managed_download`, `jellyfin_download`,
+  `proxy_download`, `other`, or a later one), `active`, `at_playback_speed`, `bytes_sent`, `file_size` (null when unknown or
+  for a converted copy), `playback_pace` (null when unknown), `request_count`, `started_at`, `last_byte_at`, the title
+  (`media_title`, `series_title`, else `media_file_id`), `username`, `client_ip`, `client_name`, `client_version` and
+  `user_agent`.
+- Sessions, refusals, `devices`' `client_versions`, playback history and an issue's `playback_context` carry
+  `client_build` beside `client_version`, both optional.
 - `GET /api/v2/admin/playback-history` uses `limit=50` and the next `cursor`. A problem opens
   `GET /api/v2/admin/playback-history/{session_id}`. When `GET /api/v2/admin/subtitle-jobs/capabilities` reports
   available and allowed, read `GET /api/v2/admin/subtitle-jobs` with `limit=10` and optional `cursor`. Expanding
@@ -1569,7 +1581,8 @@ web's Dashboard, Activity and Insights. It sends Activity's commands, reads what
   `POST /api/v2/admin/subtitle-jobs/{job_id}/cancel` on a pending or running job. The ID stays a string.
 - Playback history drill-downs carry the report's `started_after` and exclusive `started_before`, library, user and
   profile. A movie sets `media_item_id` and a show sets `series_id`. Device links may add `client_name`,
-  `device_platform`, `source_video_codec`, `adaptation_reason`, `play_method` and `subtitle_burn_in`.
+  `device_platform`, `source_video_codec`, `adaptation_reason`, `play_method` and `subtitle_burn_in`. The history's Silo
+  Direct button sends `media_transport=direct`.
 - Logs streams `app` or `audit` via `/api/v2/admin/logs/ws`. A single POST to `/api/v2/admin/logs/ws-ticket`
   supplies a short-lived ticket for the second subprotocol, after `silo.admin-logs.v2`. The URL holds filters
   only. Reconnect requests a fresh ticket. History reads `GET /api/v2/admin/logs/{app|audit}` and its opaque
@@ -1597,7 +1610,8 @@ web's Dashboard, Activity and Insights. It sends Activity's commands, reads what
 - Devices reads `/api/v2/admin/devices/accounts?limit=100&summary=true` on entry. Further cursors omit the
   summary. Open a group with `/api/v2/admin/users/{id}/devices`. Search, facets and other groupings read
   `/api/v2/admin/devices?limit=200` to completion. A detail is keyed by `/api/v2/admin/devices/{user_id}/{device_id}`.
-  DELETE its `connections/{connection_id}/learned-limit` to reset only the learned cap.
+  Only the detail has `connections`; both lists leave them out. DELETE its
+  `connections/{connection_id}/learned-limit` to reset only the learned cap.
 - Device overrides come from GET `/api/v2/admin/users/{id}/settings/values`. Compare the manifest revision from
   `/api/v2/settings/contract/capabilities` with the key’s first revision. PUT a typed JSON value or DELETE at
   `settings/values/{key}?scope=profile_device&profile_id=…&device_id=…`. Each write is a single attempt.
@@ -1613,8 +1627,10 @@ web's Dashboard, Activity and Insights. It sends Activity's commands, reads what
   file's, and when it knows none of them `target_bitrate_kbps`, then `source_bitrate_kbps`; `target_bitrate_kbps`, the
   ceiling a transcode encodes to, null without one; `source_bitrate_kbps`, the file's; each null when unknown),
   `transcode_hw_accel`, where (`position_seconds`, `file_duration`, `is_paused`, `started_at`), the client
-  (`client_label`, `client_label_full`, `client_name`, `client_version`, `client_ip`), the route (`routing_execution`,
+  (`client_label`, `client_label_full`, `client_name`, `client_version`, `client_build`, `client_ip`; one that sends a
+  `client_name` is named by it, its version and its build, any other by `client_label`), the route (`routing_execution`,
   `routing_egress` and their node names and ids; older servers only `reporting_node` and `node_display_name`),
+  `media_transport` (`direct` while the media travels over Silo Direct; absent on older servers),
   `stream_location`, and `has_playback_control` (the player takes pause, resume and messages).
 - Commands: `POST /api/v2/admin/sessions/{id}/pause|resume|stop|message` with `{ "command_id" (a UUID), "sequence",
   "message"? }` → `202` (or `200` replaying a retry) `{ "command_id", "delivery" ("dispatched", or "fallback_scheduled":
