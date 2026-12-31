@@ -27,7 +27,10 @@ public sealed class LiveChannelPlaybackTests
     [Fact]
     public async Task AStream_IsLoadedThroughTheProxy_WithNoHeaderAndWithItsAddressKeptSecret()
     {
+        // What the title before was played at.
+        Engine.SetSpeed(2);
         var live = await StartAsync();
+        Assert.Equal(1, Engine.Speed);
         var route = Assert.Single(_parts.Proxy.Routes);
         Assert.Equal(("/api/v2/tv/live/s/token-s1/master.m3u8", MediaRouteScope.SecretDirectory), (route.Upstream.AbsolutePath, route.Scope));
         Assert.Empty((await route.Credentials(false, TestContext.Current.CancellationToken)).Headers);

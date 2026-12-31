@@ -1,5 +1,7 @@
+using System.Net;
 using Granary.Core.Api.Playback;
 using Granary.Core.Playback;
+using Granary.Tests.Profiles;
 
 namespace Granary.Tests.Playback;
 
@@ -63,6 +65,21 @@ public sealed class PlaybackStartPositionTests
 
         await _fixture.StartAsync();
         Assert.False(_fixture.Body(HttpMethod.Post, ServerPlaybackFixture.StartPath, 1).TryGetProperty("origin", out _));
+    }
+
+    [Fact]
+    public async Task AChannelsProgram_StartedASecondTime_StartsWhereTheChannelIsByThen()
+    {
+        double live = 600;
+        _fixture.Silo.On(HttpMethod.Post, ServerPlaybackFixture.StartPath, () =>
+        {
+            live = 605;
+            return ScriptedSilo.Problem(409, "installation_changed")();
+        }, ScriptedSilo.Json(HttpStatusCode.Created, PlaybackPayloads.StartOpaqueIds));
+
+        await _fixture.StartAsync(PlayRequest.OnChannel(ServerPlaybackFixture.MovieId, new ChannelProgram("file-of-the-channel", () => live)));
+
+        Assert.Equal(605, _fixture.Body(HttpMethod.Post, ServerPlaybackFixture.StartPath, 1).GetProperty("start_position").GetDouble());
     }
 
     [Fact]

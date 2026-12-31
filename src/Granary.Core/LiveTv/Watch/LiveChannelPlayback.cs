@@ -146,6 +146,8 @@ public sealed partial class LiveChannelPlayback : IServerPlayback
         _engine.SetSubtitleLook(Preferences.Subtitles);
         _engine.SetSubtitleBrightness(Preferences.SubtitleBrightness ?? SubtitleBrightness.Default);
         _engine.SetSubtitleDelay(0);
+        // The title before may have played faster.
+        _engine.SetSpeed(1);
         _engine.SetPaused(false);
         LoadLive();
         ReadPlaylist();

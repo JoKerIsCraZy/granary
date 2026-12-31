@@ -325,11 +325,14 @@ public sealed partial class ServerPlayback : IServerPlayback
         {
             startup.Requested = _time.GetTimestamp();
         }
-        await StartAttemptAsync(_starter.StartPosition(_context.Watch, request, _context.Version.DurationSeconds), cancellationToken);
+        // A channel goes on while the server is asked: each try starts where it is then.
+        await StartAttemptAsync(From(), request.Program is null ? null : From, cancellationToken);
+
+        double? From() => _starter.StartPosition(_context.Watch, request, _context.Version.DurationSeconds);
     }
 
     // A new attempt: a fresh attempt id and, from the server, a fresh session.
-    private async Task StartAttemptAsync(double? startPosition, CancellationToken cancellationToken = default)
+    private async Task StartAttemptAsync(double? startPosition, Func<double?>? later = null, CancellationToken cancellationToken = default)
     {
         // A failure while the server answers (the old session ended for the pause, say) moves the generation on.
         int generation = _generation;
@@ -352,6 +355,7 @@ public sealed partial class ServerPlayback : IServerPlayback
                 _logger.LogInformation("The server's playback installation changed; starting again");
                 if (await RefreshCapabilitiesAsync(cancellationToken) && !Superseded(generation))
                 {
+                    startPosition = later?.Invoke() ?? startPosition;
                     continue;
                 }
                 return;
