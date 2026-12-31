@@ -8,13 +8,8 @@ release's section is what its update says it changes (docs/release.md).
 
 ### Added
 
-- **Live** in the sidebar shows what the channels of your Silo server's Live TV have on now, as cards, as shelves by collection
-  or as a list. Search by channel or program, filter by program type, collection or group, mark favorites and hide
-  collections you don't need. Details tells you about the program and what comes next. Times can follow your PC or a
-  time zone you pick. The full guide follows later.
-- **Watch a channel** by clicking it, whether it is a live stream or made of your library's titles. Pause live TV or go back
-  in it as far as your server keeps it, and return with **LIVE**. Page Up and Page Down, or your remote's channel keys, change
-  the channel. The Live page offers the channel you watched last. Channels leave your history and Continue Watching alone.
+- **Admin → Scheduled Tasks** shows the next run, progress and history of each task. Start or stop a run, inspect
+  the metadata refresh queue and edit a schedule without overwriting another administrator's changes.
 - **Admin → Insights** opens with live streams and subtitle jobs. Explore playback, problems, titles, libraries,
   viewers, devices, bandwidth and AI usage by time range, with details for individual viewers, titles and problem sessions.
   Switch between stream cards and a sortable table, inspect a chart, follow a title back to its viewers or pin
@@ -23,6 +18,8 @@ release's section is what its update says it changes (docs/release.md).
   The default is still 384 MB. Your mpv.conf takes precedence.
 - **Playback Info** explains why your server is transcoding when the plan gives a clear reason. Choose Copy to preview
   a technical summary without titles, addresses, file paths or personal identifiers, then Copy to put it on the clipboard.
+- **Admin → Diagnostics** lists client reports, including reports retained while uploads are disabled. Filter the
+  list, inspect a manifest, follow a playback session, save a bundle or confirm deletion.
 - **Report an issue** from the player's More menu while streaming a movie or episode. The report includes the version
   playing and the time you opened the form, so the admins can find the problem.
 - **Shuffle** plays movies and episodes from a library, series, season or collection. Pick Another changes what
@@ -32,23 +29,26 @@ release's section is what its update says it changes (docs/release.md).
   shows on the video.
 - **Admin → Requests** lets you review requests for films and series, approve them, decline with a reason,
   or retry a failed delivery. Open a request to see its history and delivery targets.
+- **Settings → Home Screen** lets each profile choose the rows on Home and its library pages. Add rows,
+  reorder or hide them, change the hero and choose how Next Up works. Export a layout or preview one before importing it.
 - **Issues** lets you follow problems you reported, reply to an administrator, mark a fix or reopen a report.
   Administrators can search the queue, reply to one reporter or everyone and resolve or dismiss an issue.
 - **Show Next Up** in Settings → Playback can be turned off. An episode then plays to its end and the player closes.
+- **Live** in the sidebar shows what the channels of your Silo server's Live TV have on now, as cards, as shelves by collection
+  or as a list. Search by channel or program, filter by program type, collection or group, mark favorites and hide
+  collections you don't need. Details tells you about the program and what comes next. Times can follow your PC or a
+  time zone you pick. The full guide follows later.
+- **Watch a channel** by clicking it, whether it is a live stream or made of your library's titles. Pause live TV or go back
+  in it as far as your server keeps it, and return with **LIVE**. Page Up and Page Down, or your remote's channel keys, change
+  the channel. The Live page offers the channel you watched last. Channels leave your history and Continue Watching alone.
 
 ### Changed
 
-- **The player's controls** look like Silo's new web player: larger buttons in groups, the title and times on the left, and
-  labels beside Audio, Subtitles, Chapters and quality in a wide window. Exit sits beside Minimize, top left. Fill screen,
-  Playback info, Edit markers, Mini view and Report an issue moved into a **More** menu. In a narrow window the volume,
-  the sleep timer, Audio and Chapters go there too. The buttons still follow Settings → Playback → Player buttons.
-- **The seek bar** is cut where chapters start, shows what has played in your accent colour and always shows where you are.
-  Intro, recap, credits and preview have Silo's new colours.
-- **The player's menus** are wider and easier to read. Playback speed is a row of buttons, and subtitle and audio delay sit
-  on one line. The mouse wheel over the volume changes it.
-- **Playing Next** opens when Show Next Up says: 10 seconds to 2 minutes before an episode's end, or only at the end. The
-  small Up Next card at the credits is gone, as on Silo's web app. So is the setting "start next at preview", which no Silo
-  app follows any more.
+- **Half stars:** drag sideways across a title's stars to rate in half stars, as on Silo's web app. With a keyboard or a
+  remote, press OK on a star again for its half and once more to remove the rating.
+- **A–Z bar:** the letters beside a library stand straight on the page, without a panel behind them, as on Silo's web app.
+- **Watched check on cards:** its size follows the picture, as on Silo's web app, so it no longer covers a small poster or
+  gets lost on a large one, and so does the number of episodes left. A watched title in Continue Watching shows the check too.
 - **Settings → Language & Subtitles** names the spoken language you have not chosen "Original language", as Silo does now:
   a title plays in the language it was made in. An older server plays the file's default track instead.
 - The player asks for settings, title details and playback capabilities in parallel when starting a stream.
@@ -62,9 +62,25 @@ release's section is what its update says it changes (docs/release.md).
   compiled while they run. The download is about 20 MB larger for it.
 - The player gets ready in the background once you have looked at a title for a second, so the first Play after a start
   rarely makes the window pause.
+- **The player's controls** look like Silo's new web player: larger buttons in groups, the title and times on the left, and
+  labels beside Audio, Subtitles, Chapters and quality in a wide window. Exit sits beside Minimize, top left. Fill screen,
+  Playback info, Edit markers, Mini view and Report an issue moved into a **More** menu. In a narrow window the volume,
+  the sleep timer, Audio and Chapters go there too. The buttons still follow Settings → Playback → Player buttons.
+- **The seek bar** is cut where chapters start, shows what has played in your accent colour and always shows where you are.
+  Intro, recap, credits and preview have Silo's new colours.
+- **The player's menus** are wider and easier to read. Playback speed is a row of buttons, and subtitle and audio delay sit
+  on one line. The mouse wheel over the volume changes it.
+- **Playing Next** opens when Show Next Up says: 10 seconds to 2 minutes before an episode's end, or only at the end. The
+  small Up Next card at the credits is gone, as on Silo's web app. So is the setting "start next at preview", which no Silo
+  app follows any more.
 
 ### Fixed
 
+- **Star ratings** are right again on a Silo server since mid-November 2026, whose ratings go from 1 to 10. Five stars
+  were saved as two and a half, and a rating of three stars or more showed as none. If you rated titles in Granary
+  since your server's update, check them: they were saved at half their stars.
+- **Card badges:** changing a badge in Granary no longer removes what you set for badges in Silo's web app and Granary
+  does not have yet: places at the side edges, the Plate and Band styles, your own look, uploaded images and newer badges.
 - **Search and other text fields:** the text stands in the middle of its box, no longer too high.
 - **Next title:** a title no longer stays unopened when the one before ends or fails at the very moment it starts.
 - Closing a download after a read error in the credits keeps your place and no longer marks the title watched.

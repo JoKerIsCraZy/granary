@@ -5,8 +5,12 @@ public static class AdminPages
 {
     public const string Dashboard = "dashboard";
 
+    public const string Tasks = "tasks";
+
     /// <summary>The playback sessions running now.</summary>
     public const string Activity = "activity";
+
+    public const string Diagnostics = "diagnostics";
 
     public const string Insights = "insights";
 
