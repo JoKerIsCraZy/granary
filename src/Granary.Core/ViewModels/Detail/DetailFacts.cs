@@ -6,7 +6,7 @@ using Granary.Core.ViewModels.Cards;
 namespace Granary.Core.ViewModels.Detail;
 
 /// <summary>
-/// The detail page's texts per item type: the title, breadcrumbs, the meta line, the file's line, the Info dialog and
+/// The detail page's texts per item type: the title, the meta line, the file's line, the Info dialog and
 /// the labels of the primary actions, worded like Silo's web client (web/src/pages/ItemDetail/*Content.tsx) where it
 /// has them.
 /// </summary>
@@ -35,11 +35,27 @@ public static class DetailFacts
         };
     }
 
-    /// <summary>A season's own name under the series title ("Staffel 3") when it says more than "Season 3".</summary>
-    public static string? Subtitle(CatalogItemDetail item)
+    /// <summary>What a series' list says about a season, as the season's own item: all of it but its cast and crew.</summary>
+    public static CatalogItemDetail SeasonItem(Season season, CatalogItemDetail series, string seriesId)
     {
-        ArgumentNullException.ThrowIfNull(item);
-        return item.Type == CatalogItemTypes.Season && DetailText.IsOwnSeasonName(item.SeasonNumber ?? 0, item.Title) ? item.Title.Trim() : null;
+        ArgumentNullException.ThrowIfNull(season);
+        ArgumentNullException.ThrowIfNull(series);
+        return new CatalogItemDetail
+        {
+            ContentId = season.ContentId,
+            Type = CatalogItemTypes.Season,
+            Title = season.Title,
+            SeriesId = seriesId,
+            SeriesTitle = series.Title,
+            SeasonNumber = season.SeasonNumber,
+            EpisodeCount = season.EpisodeCount,
+            AirDate = season.AirDate,
+            Overview = season.Overview,
+            PosterUrl = season.PosterUrl,
+            PosterThumbhash = season.PosterThumbhash,
+            PlayContentId = season.PlayContentId,
+            UserData = season.UserData,
+        };
     }
 
     /// <summary>The runtime in minutes: the played (or first) file's duration, else the metadata runtime (web: selectedMediaSummary).</summary>
@@ -63,72 +79,45 @@ public static class DetailFacts
     }
 
     /// <summary>
-    /// Season: series › "Season 3". Episode: series › season › "Episode 1", where the season links once
-    /// <paramref name="season"/> (from the series' season list) is known; "Episodes 1–2" for the first episode of a row
-    /// whose video plays up to <paramref name="rangeEnd"/>.
+    /// The primary button. A movie or episode resumes when it has a resume point. A series resumes an episode in
+    /// progress, plays the next one when partly watched, and otherwise starts at the beginning, naming the episode
+    /// once <paramref name="targetCode"/> is known: "Resume S02E05" (web: resolveLeafPrimaryAction,
+    /// resolveSeriesPrimaryAction: "Start From Episode 1" without it, or "Browse Series" with nothing to play). A
+    /// season's panel plays its first episode with a file, "Play First Episode" (web: SeasonDetails.tsx); an
+    /// episode's button is "Play Episode".
     /// </summary>
-    public static IReadOnlyList<DetailCrumb> Breadcrumbs(CatalogItemDetail item, Season? season = null, int? rangeEnd = null)
-    {
-        ArgumentNullException.ThrowIfNull(item);
-        if (item.Type is not (CatalogItemTypes.Season or CatalogItemTypes.Episode))
-        {
-            return [];
-        }
-        string seriesTitle = string.IsNullOrWhiteSpace(item.SeriesTitle) ? AppText.Get("web.detail.hero.typeSeries") : item.SeriesTitle.Trim();
-        var crumbs = new List<DetailCrumb> { new(seriesTitle, Blank(item.SeriesId), IsFirst: true) };
-        if (item.Type == CatalogItemTypes.Season)
-        {
-            crumbs.Add(new DetailCrumb(DetailText.SeasonLabel(item.SeasonNumber ?? 0), null, IsFirst: false));
-            return crumbs;
-        }
-        if (item.SeasonNumber is { } number)
-        {
-            string label = season is null
-                ? DetailText.SeasonLabel(number)
-                : DetailText.SeasonDisplayTitle(season.SeasonNumber, season.Title, season.IsSpecials == true);
-            crumbs.Add(new DetailCrumb(label, Blank(season?.ContentId), IsFirst: false));
-        }
-        if (item.EpisodeNumber is { } episode)
-        {
-            crumbs.Add(new DetailCrumb(rangeEnd is { } end && end > episode
-                ? AppText.Get("web.detail.episodes.numberedRange", ("start", episode), ("end", end))
-                : AppText.Get("web.detail.episodes.numbered", ("episode", episode)), null, IsFirst: false));
-        }
-        return crumbs;
-    }
-
-    /// <summary>
-    /// The primary button. A movie or episode resumes when it has a resume point. A series or season resumes
-    /// an episode in progress, plays the next one when partly watched, and otherwise starts at the beginning
-    /// (web: resolveLeafPrimaryAction, resolveSeriesPrimaryAction: "Start From Episode 1", or "Browse Series"
-    /// with nothing to play; the season's "Play First Episode"; an episode's "Play Episode").
-    /// </summary>
-    public static DetailPlayAction PlayAction(CatalogItemDetail item, WatchRollup? watch, string? firstEpisodeId = null,
+    public static DetailPlayAction PlayAction(CatalogItemDetail item, WatchRollup? watch, string? firstEpisodeId = null, string? targetCode = null,
         string? resolvedContentId = null)
     {
         ArgumentNullException.ThrowIfNull(item);
+        if (item.Type == CatalogItemTypes.Season)
+        {
+            return new DetailPlayAction(AppText.Get("web.detail.actions.playFirstEpisode"), Blank(firstEpisodeId));
+        }
         if (item.Type is CatalogItemTypes.Ebook or CatalogItemTypes.Manga)
         {
             return new DetailPlayAction(AppText.Get("web.detail.books.read"), Blank(item.ContentId) ?? Blank(resolvedContentId));
         }
-        if (item.Type is CatalogItemTypes.Series or CatalogItemTypes.Season)
+        if (item.Type == CatalogItemTypes.Series)
         {
             string? next = Blank(item.PlayContentId);
-            if (next is not null && (watch is { InProgressCount: > 0 } || watch?.IsInProgress == true))
+            if (next is null)
             {
-                return new DetailPlayAction(AppText.Get("web.detail.actions.resume"), next, Resumes: true);
+                return new DetailPlayAction(AppText.Get("web.detail.actions.browseSeries"), null);
             }
-            if (next is not null && watch is { WatchedCount: > 0, Played: false })
+            if (watch is { InProgressCount: > 0 } || watch?.IsInProgress == true)
             {
-                return new DetailPlayAction(AppText.Get("web.detail.actions.playNext"), next);
+                return new DetailPlayAction(WithTarget("web.detail.actions.resume"), next, Resumes: true);
             }
-            if (item.Type == CatalogItemTypes.Season)
+            if (watch is { WatchedCount: > 0, Played: false })
             {
-                return new DetailPlayAction(AppText.Get("web.detail.actions.playFirstEpisode"), Blank(firstEpisodeId) ?? next);
+                return new DetailPlayAction(WithTarget("web.detail.actions.playNext"), next);
             }
-            return next is null
-                ? new DetailPlayAction(AppText.Get("web.detail.actions.browseSeries"), null)
-                : new DetailPlayAction(AppText.Get("web.detail.actions.startFromFirstEpisode", ("episode", 1)), next);
+            return new DetailPlayAction(Blank(targetCode) is null
+                ? AppText.Get("web.detail.actions.startFromFirstEpisode", ("episode", 1))
+                : WithTarget("web.detail.actions.play"), next);
+
+            string WithTarget(string key) => Blank(targetCode) is { } code ? $"{AppText.Get(key)} {code}" : AppText.Get(key);
         }
         string target = Blank(item.PlayContentId) ?? item.ContentId;
         // Watched items store position 0, so any position is a live resume point, a rewatch included.

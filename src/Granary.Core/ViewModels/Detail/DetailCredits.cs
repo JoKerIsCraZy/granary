@@ -18,14 +18,14 @@ public static class DetailCredits
 
     /// <summary>
     /// The director (two at most) or every creator of a series, then up to three writers who are not already shown, then
-    /// the cast in billing order. A season shows its cast only. Groups without cards are left out, and the first group
-    /// that is left has no label.
+    /// the cast in billing order. A season and an episode show their cast only, their crew listed under it
+    /// (<see cref="Jobs"/>). Groups without cards are left out, and the first group that is left has no label.
     /// </summary>
     public static IReadOnlyList<DetailCreditGroup> Groups(CatalogItemDetail item, Uri serverBase)
     {
         ArgumentNullException.ThrowIfNull(item);
         var groups = new List<(string Label, IReadOnlyList<DetailPerson> People)>();
-        if (item.Type != CatalogItemTypes.Season)
+        if (item.Type is not (CatalogItemTypes.Season or CatalogItemTypes.Episode))
         {
             var (leadJob, leadCredits) = Lead(item);
             bool creators = leadJob == Creator;
@@ -49,6 +49,20 @@ public static class DetailCredits
         return [.. groups
             .Where(g => g.People.Count > 0)
             .Select((g, i) => new DetailCreditGroup(i == 0 ? null : g.Label, g.People))];
+    }
+
+    /// <summary>The Crew list: the directors, writers and producers, each person once in a job, as the web's CrewList.tsx.</summary>
+    public static IReadOnlyList<DetailCrewJob> Jobs(CatalogItemDetail item)
+    {
+        ArgumentNullException.ThrowIfNull(item);
+        (string Job, string Label)[] jobs = [(Director, "web.detail.castCrew.directors"), ("Writer", "web.detail.castCrew.writers"),
+            ("Producer", "web.detail.castCrew.producers")];
+        return [.. jobs
+            .Select(job => new DetailCrewJob(AppText.Get(job.Label), [.. item.Crew
+                .Where(c => c is not null && c.Job == job.Job && !string.IsNullOrWhiteSpace(c.Name))
+                .DistinctBy(c => c.Name.Trim(), StringComparer.Ordinal)
+                .Select((c, i) => new DetailCrewName(c.Name.Trim(), Blank(c.PersonId), i == 0 ? "" : AppText.Get("web.detail.separator.list")))]))
+            .Where(job => job.People.Count > 0)];
     }
 
     /// <summary>The row as laid out: each group's cards, after a separator for every group with a label.</summary>

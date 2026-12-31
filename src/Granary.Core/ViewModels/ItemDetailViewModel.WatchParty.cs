@@ -68,7 +68,7 @@ public sealed partial class ItemDetailViewModel
         CatalogItemTypes.Series => item.SeasonCount is > 0 and var count
             ? AppText.Get("web.watchTogether.startSheet.seriesSeasons", ("count", count), ("count_text", AppText.Number(count)))
             : AppText.Get("web.watchTogether.common.series"),
-        CatalogItemTypes.Season => item.Title,
+        CatalogItemTypes.Season => item.SeasonNumber is { } number ? DetailText.SeasonLabel(number) : item.Title,
         _ => item.Year?.ToString(CultureInfo.InvariantCulture) ?? "",
     };
 

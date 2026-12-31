@@ -55,20 +55,28 @@ internal static class RowBleed
     /// has taken in too little of the row to reach the card; on the <paramref name="lastTry"/> it scrolls as near as it
     /// can then.
     /// </summary>
-    public static bool Centre(ScrollView scroller, ItemsRepeater items, int index, bool lastTry)
+    public static bool Centre(ScrollView scroller, ItemsRepeater items, int index, bool lastTry) =>
+        ScrollAt(scroller, items, index, lastTry, RowCentring.For);
+
+    /// <summary>As <see cref="Centre"/>, with the card at the view's start (<see cref="RowCentring.Leading"/>).</summary>
+    public static bool Lead(ScrollView scroller, ItemsRepeater items, int index, bool lastTry) =>
+        ScrollAt(scroller, items, index, lastTry, RowCentring.Leading);
+
+    private static bool ScrollAt(ScrollView scroller, ItemsRepeater items, int index, bool lastTry,
+        Func<int, int, double, double, double, double, double, double, RowCentring> place)
     {
         if (scroller.ViewportWidth <= 0 || items.Layout is not StackLayout { Orientation: Orientation.Horizontal } layout
             || items.ItemsSourceView is not { Count: > 0 } source || CardWidth(items) is not { } width)
         {
             return false;
         }
-        var centring = RowCentring.For(index, source.Count, width, layout.Spacing, items.Margin.Left, items.Margin.Right,
+        var target = place(index, source.Count, width, layout.Spacing, items.Margin.Left, items.Margin.Right,
             scroller.ViewportWidth, scroller.ScrollableWidth);
-        if (!centring.IsSettled && !lastTry)
+        if (!target.IsSettled && !lastTry)
         {
             return false;
         }
-        scroller.ScrollTo(centring.Offset, 0, new ScrollingScrollOptions(ScrollingAnimationMode.Disabled));
+        scroller.ScrollTo(target.Offset, 0, new ScrollingScrollOptions(ScrollingAnimationMode.Disabled));
         return true;
     }
 
@@ -83,6 +91,14 @@ internal static class RowBleed
             }
         }
         return null;
+    }
+
+    /// <summary>The bleed of a row whose arrows stand elsewhere, with room above its cards too for a ring round one.</summary>
+    public static void Apply(double bleed, FrameworkElement track, FrameworkElement scroller, FrameworkElement content, double roomAbove)
+    {
+        track.Margin = new Thickness(0, 0, -bleed, 0);
+        scroller.Margin = new Thickness(-FocusRoom, -roomAbove, 0, -FocusRoomBelow);
+        content.Margin = new Thickness(FocusRoom, roomAbove, bleed, FocusRoomBelow);
     }
 
     public static void Apply(double bleed, FrameworkElement track, FrameworkElement scroller, FrameworkElement? content, Button previous, Button next)

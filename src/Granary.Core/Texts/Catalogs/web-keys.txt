@@ -68,6 +68,12 @@ common.save
 common.signOut
 common.tryAgain
 
+# The series page's seasons and episodes, in the words of the web's EpisodeCarousel.tsx, SeasonPicker.tsx, EpisodePicker.tsx,
+# SeasonDetails.tsx and EpisodeContent.tsx (pages/ItemDetail): src/Granary.App/Controls/EpisodesSection.xaml(.cs),
+# EpisodePickerPanel.xaml(.cs) and SeasonDetailsPanel.xaml, src/Granary.Core/ViewModels/ItemPageViewModel*.cs and
+# src/Granary.Core/ViewModels/Detail/SeriesNavigation.cs.
+detail.error.loadEpisodes
+
 # The titles Silo writes for Home and library rows, sent as title_key with title_args (library, title, genre, genres):
 # Section.TitleKey and Section.TitleArgs in src/Granary.Core/Api/Catalog/HomeModels.cs. For You's rows and Requests'
 # Discover rows (discover…) carry them too: RecommendationRow in RecommendationModels.cs and DiscoverSection in
@@ -2881,6 +2887,31 @@ web.admin.shell.sidebar.build.loading
 web.admin.shell.sidebar.liveSessions
 web.admin.shell.sidebar.navigation
 
+# The AI subtitle jobs of Admin → Insights → Activity: src/Granary.App/Views/Admin/AdminInsightsView.xaml(.cs) and
+# src/Granary.Core/ViewModels/Admin/InsightPresentation.Live.cs.
+web.admin.subtitleJobs.auto
+web.admin.subtitleJobs.both
+web.admin.subtitleJobs.cancel
+web.admin.subtitleJobs.cancelError
+web.admin.subtitleJobs.completed
+web.admin.subtitleJobs.day
+web.admin.subtitleJobs.empty
+web.admin.subtitleJobs.failed
+web.admin.subtitleJobs.file
+web.admin.subtitleJobs.historyError
+web.admin.subtitleJobs.languages
+web.admin.subtitleJobs.loadError
+web.admin.subtitleJobs.month
+web.admin.subtitleJobs.more
+web.admin.subtitleJobs.period
+web.admin.subtitleJobs.recent
+web.admin.subtitleJobs.requester
+web.admin.subtitleJobs.title
+web.admin.subtitleJobs.transcribe
+web.admin.subtitleJobs.translate
+web.admin.subtitleJobs.unknownRequester
+web.admin.subtitleJobs.week
+
 web.admin.tasks.actions.runNow
 web.admin.tasks.category.library
 web.admin.tasks.category.metadata
@@ -4114,6 +4145,9 @@ web.detail.actions.markSeriesWatched
 web.detail.actions.markUnwatched
 web.detail.actions.markWatched
 
+# More of the series page's words, as above under detail.error.loadEpisodes.
+web.detail.actions.more
+
 # More of a title's page's words, as above under web.common.toast.subtitles.resetPreferenceFailed.
 web.detail.actions.moreActions
 web.detail.actions.play
@@ -4158,13 +4192,18 @@ web.detail.boxSet.watchedFraction
 web.detail.boxSet.watchedOf
 
 # More of a title's page's words, as above under web.common.toast.subtitles.resetPreferenceFailed.
-web.detail.breadcrumb.label
 web.detail.carousel.scrollLeft
 web.detail.carousel.scrollRight
 web.detail.castCrew.cast
 web.detail.castCrew.creator
 web.detail.castCrew.crew
 web.detail.castCrew.director
+
+# More of the series page's words, as above under detail.error.loadEpisodes.
+web.detail.castCrew.directors
+web.detail.castCrew.producers
+
+# More of a title's page's words, as above under web.common.toast.subtitles.resetPreferenceFailed.
 web.detail.castCrew.writer
 web.detail.castCrew.writers
 
@@ -4178,16 +4217,14 @@ web.detail.episodeRangeCode
 
 # More of a title's page's words, as above under web.common.toast.subtitles.resetPreferenceFailed.
 web.detail.episodes.heading
-web.detail.episodes.moreEpisodes
 
-# More of the box set's and person's pages' words, as above under web.detail.boxSet.loadFailedBody.
-web.detail.episodes.nowViewing
+# More of the series page's words, as above under detail.error.loadEpisodes.
+web.detail.episodes.numberRange
 
 # More of a title's page's words, as above under web.common.toast.subtitles.resetPreferenceFailed.
 web.detail.episodes.numbered
 
 # More of a row of several episodes' words, as above under web.detail.episodeRangeCode.
-web.detail.episodes.numberedRange
 web.detail.episodes.partCode
 web.detail.episodes.partOf
 web.detail.episodes.partsHeading
@@ -4237,6 +4274,26 @@ web.detail.mediaInfo.row.hearingImpaired
 web.detail.mediaInfo.row.resolution
 web.detail.mediaInfo.video
 
+# The cards of a season's missing and upcoming episodes, in the words of the web's
+# pages/ItemDetail/components/UnavailableEpisodeCards.tsx: src/Granary.Core/ViewModels/Detail/UnavailableEpisodes.cs,
+# SeasonRequests.cs and DetailModels.cs, and src/Granary.App/Controls/MissingStackCard.xaml.
+web.detail.missing.aired
+web.detail.missing.cardLabel
+web.detail.missing.fold
+web.detail.missing.notifyHint
+web.detail.missing.notifyMe
+web.detail.missing.notifying
+web.detail.missing.request
+web.detail.missing.requestHint
+web.detail.missing.requested
+web.detail.missing.requesting
+web.detail.missing.showAll
+web.detail.missing.stackAired
+web.detail.missing.stackCount
+web.detail.missing.stackLabel
+web.detail.missing.stopNotifyHint
+web.detail.missing.tag
+
 # More of a TMDB title's page's words, as above under requests.error.create.
 web.detail.overview.createdBy
 web.detail.overview.directedBy
@@ -4276,12 +4333,20 @@ web.detail.request.requestSeries
 web.detail.request.requested
 web.detail.request.stopNotifying
 
-# More of the box set's and person's pages' words, as above under web.detail.boxSet.loadFailedBody.
-web.detail.seasons.episodeCount
+# More of the series page's words, as above under detail.error.loadEpisodes.
+web.detail.seasons.backToSeries
 
 # More of a title's page's words, as above under web.common.toast.subtitles.resetPreferenceFailed.
 web.detail.seasons.heading
+
+# More of the series page's words, as above under detail.error.loadEpisodes.
+web.detail.seasons.navigationRegion
+
+# More of a title's page's words, as above under web.common.toast.subtitles.resetPreferenceFailed.
 web.detail.seasons.noEpisodes
+
+# More of the series page's words, as above under detail.error.loadEpisodes.
+web.detail.seasons.notFound
 
 # More of the box set's and person's pages' words, as above under web.detail.boxSet.loadFailedBody.
 web.detail.seasons.numbered
@@ -4289,7 +4354,6 @@ web.detail.seasons.seasonFallback
 
 # More of a title's page's words, as above under web.common.toast.subtitles.resetPreferenceFailed.
 web.detail.seasons.specials
-web.detail.seasons.totalCount
 
 # More of the box set's and person's pages' words, as above under web.detail.boxSet.loadFailedBody.
 web.detail.seasons.watchedProgress
@@ -4300,6 +4364,12 @@ web.detail.sections.alsoIn
 # More of a title's page's words, as above under web.common.toast.subtitles.resetPreferenceFailed.
 web.detail.sections.cast
 web.detail.sections.castAndCrew
+
+# More of the series page's words, as above under detail.error.loadEpisodes.
+web.detail.separator.dot
+web.detail.separator.list
+
+# More of a title's page's words, as above under web.common.toast.subtitles.resetPreferenceFailed.
 web.detail.subtitles.button
 web.detail.subtitles.forcedMarker
 web.detail.subtitles.off
@@ -4311,6 +4381,16 @@ web.detail.tracks.autoSummary
 web.detail.trailers.heading
 web.detail.trailers.official
 web.detail.trailers.playerDescription
+
+# More of the missing and upcoming episodes' words, as above under web.detail.missing.aired.
+web.detail.upcoming.airs
+web.detail.upcoming.airsToday
+web.detail.upcoming.cardLabel
+web.detail.upcoming.inDays
+web.detail.upcoming.tag
+web.detail.upcoming.tomorrow
+
+# More of a title's page's words, as above under web.common.toast.subtitles.resetPreferenceFailed.
 web.detail.versions.fileIdFallback
 web.detail.versions.numbered
 web.detail.versions.versionButton
@@ -5805,6 +5885,11 @@ web.search.clear
 # src/Granary.App/Views/SearchPage.xaml.
 web.search.label
 web.search.noMatches
+
+# More of the series page's words, as above under detail.error.loadEpisodes.
+web.search.placeholder
+
+# More of the search box's words, as above under web.search.label.
 web.search.placeholderProminent
 
 # Search's overview and views, as the web's pages/SearchResults.tsx: src/Granary.App/Views/SearchPage.xaml.

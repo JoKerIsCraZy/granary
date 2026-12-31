@@ -90,6 +90,15 @@ release's section is what its update says it changes (docs/release.md).
 - **Playing Next** looks like Silo's new screen. In a wide window the episode that ends keeps playing large on the left, and
   the next one stands beside it with its still, its description and an Auto-play switch. It says whether the next episode
   starts on its own, and On Deck shows each title's episode and the time left.
+- **Series pages** follow Silo's web: pick a season from the pills under the series and go through its episodes in one row,
+  with the episode to play next marked. Picking an episode shows it at the top of the same page, with "← Back to" the
+  series. A season of more than 50 episodes comes in ranges, with a search by number, title or date ("/"). "…" opens the
+  season's own details, with Mark Season Watched, Download season, its cast and its crew. Season cards, season pages and
+  More Episodes are gone.
+- **Missing and upcoming episodes** look as in Silo's web: with a picture, an amber frame and the date for a missing one, and
+  "Airs – …" with the days left for one still to air, specials included. More than three missing in a row are one card that
+  opens in place. Where your server allows it, a missing episode has Request for its season, or Notify me when someone else
+  already asked. An older server shows the cards without Request, by its calendar.
 - **Card badges:** the top right corner of a poster belongs to the watched check. A badge you had there is now on the right
   side. Long badges beside the check stay readable instead of ending in "…".
 - **Profile pictures:** the profile editor offers every picture your Silo server has, 72 today instead of 40, and pictures
