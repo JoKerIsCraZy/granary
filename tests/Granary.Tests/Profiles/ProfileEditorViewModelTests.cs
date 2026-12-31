@@ -555,6 +555,22 @@ public sealed class ProfileEditorViewModelTests
         Assert.Equal(("p-owner", "1"), (read.AsProfile, read.AsAccount));
     }
 
+    // A link to another file than the picture's own is not followed, wherever it says it starts.
+    [Theory]
+    [InlineData("/api/v2/profile-avatars/farm-cow.a1.png?exp=1&sig=a", "api/v2/profile-avatars/farm-cow.a1.png?exp=1&sig=a")]
+    [InlineData("/api/v2/profile-avatars/farm-cow.a1/../../../admin/logs?exp=1", "profile-avatars/farm-cow.png")]
+    [InlineData("/api/v2/profile-avatars/farm-hen.a1.png?exp=1&sig=a", "profile-avatars/farm-cow.png")]
+    [InlineData("/api/v2/profile-avatars/farm-cow.a1.png#x", "profile-avatars/farm-cow.png")]
+    public void APresetsLink_IsItsOwnPictureOrNotTaken(string link, string taken)
+    {
+        var catalog = new AvatarCatalog
+        {
+            Categories = [new AvatarCatalogCategory("animals", "Animals", [new AvatarCatalogPreset("farm-cow", "Cow", "/profile-avatars/farm-cow.png", link)])],
+        };
+        var preset = Assert.Single(Assert.Single(ProfileAvatarPresets.From(catalog, new Uri("https://nas.example/silo/"))).Presets);
+        Assert.Equal(new Uri("https://nas.example/silo/" + taken), preset.PreviewUrl);
+    }
+
     [Fact]
     public async Task AStoredPreset_IsNamedOnceTheCatalogListsIt()
     {

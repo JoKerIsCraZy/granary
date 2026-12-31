@@ -39,6 +39,10 @@ public static partial class ProfileAvatarPresets
     [GeneratedRegex(@"\Afarm-[a-z0-9]+(?:-[a-z0-9]+)*\z")]
     private static partial Regex PresetId { get; }
 
+    // The whole path: one that goes on after the file's name leads elsewhere.
+    [GeneratedRegex(@"\A/api/v2/profile-avatars/(?<id>[a-z0-9-]+)(?:\.[a-z0-9]+)+(?:\?[^#]*)?\z")]
+    private static partial Regex SignedPicture { get; }
+
     /// <summary>
     /// The categories a server's catalog lists, in its order and words. One with anything missing, doubled or served from
     /// elsewhere is not taken in parts: the bundled ones show instead, as the web's <c>avatarCategories</c>.
@@ -74,7 +78,7 @@ public static partial class ProfileAvatarPresets
 
     // The signed link; a server without one has only the public path, and any other address is not followed.
     private static string PicturePath(AvatarCatalogPreset preset, string id) =>
-        preset.ImageUrl is { } signed && signed.StartsWith($"/api/v2/profile-avatars/{id}.", StringComparison.Ordinal) ? signed : PublicPath(id);
+        preset.ImageUrl is { } signed && SignedPicture.Match(signed) is { Success: true } match && match.Groups["id"].Value == id ? signed : PublicPath(id);
 
     private static string PublicPath(string id) => $"/profile-avatars/{id}.png";
 
