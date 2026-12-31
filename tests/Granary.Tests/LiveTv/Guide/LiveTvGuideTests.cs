@@ -244,6 +244,23 @@ public sealed class LiveTvGuideTests : IDisposable
         Assert.Equal(before, Reads().Count);
     }
 
+    [Fact]
+    public async Task WatchOnTheCardAtTheMouse_PutsItAway()
+    {
+        _harness.Fill(3);
+        var page = await OpenAsync();
+        var hover = page.Guide!.Hover;
+        hover.Over(new GuideSelection("c2", page.Guide.Grid.RowAt(1)!.CellAt(_harness.Now)!.Key));
+        _harness.Clock.Advance(GuideHoverViewModel.OpenAfter);
+        hover.Over(null);
+        hover.Hold();
+
+        await hover.Card!.WatchCommand.ExecuteAsync(null);
+
+        Assert.Null(hover.Card);
+        Assert.Equal(AppRoute.Player, _harness.Library.Navigation.Navigations[^1].Route);
+    }
+
     // Friday, 18:04, in a window with two hours of lanes and five rows.
     private async Task<LiveTvViewModel> OpenAsync()
     {

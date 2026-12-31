@@ -191,7 +191,8 @@ public sealed partial class LiveTvPage : Page, IPageOverlay, IWantsRoom
 
     private void OnFocusSearchAccelerator(KeyboardAccelerator sender, KeyboardAcceleratorInvokedEventArgs args)
     {
-        if (ViewModel is { ShowsControls: true, Details: null })
+        // The details lie over the search box, those of the guide too.
+        if (ViewModel is { ShowsControls: true, Details: null } && !GuideSheet.IsOpen)
         {
             args.Handled = true;
             SearchBox.Focus(FocusState.Keyboard);

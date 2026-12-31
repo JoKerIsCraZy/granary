@@ -224,7 +224,12 @@ public sealed partial class LiveTvViewModel : ObservableObject, IOnNowHost
     }
 
     // The details do not wait on the page for the viewer's return; closed first, the focus is back on their card when it is noted.
-    Task IOnNowHost.WatchAsync(string channelId) => _opener.OpenAsync(channelId, CloseDetails);
+    // The card at the mouse is above everything in the window, the player too.
+    Task IOnNowHost.WatchAsync(string channelId) => _opener.OpenAsync(channelId, () =>
+    {
+        CloseDetails();
+        Guide?.Hover.Pressed();
+    });
 
     async Task<TvOnNowPage> IOnNowHost.ReadAsync(TvFilter filter, int offset, int limit, CancellationToken cancellationToken)
     {
