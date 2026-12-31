@@ -70,12 +70,28 @@ public sealed class AdminTasksTests
     }
 
     [Fact]
-    public async Task AProfileChangeStopsActionsEvenBeforeThePageCloses()
+    public async Task SigningOutStopsActionsEvenBeforeThePageCloses()
     {
         var vm = await OpenAsync();
         _session.Account = null;
         await vm.ChangeRunAsync(vm.Groups[0].Rows[0]);
         Assert.Single(_silo.Requests);
+    }
+
+    [Fact]
+    public async Task SwitchingOnlyTheProfileStopsActionsOnAPreviouslyLoadedTask()
+    {
+        var vm = await OpenAsync();
+        var row = Assert.Single(Assert.Single(vm.Groups).Rows);
+        var admin = _session.Account;
+        Assert.NotNull(admin);
+        Assert.Equal("7", _session.ProfileId);
+
+        _session.ProfileId = "8";
+        await vm.ChangeRunAsync(row);
+
+        Assert.Same(admin, _session.Account);
+        Assert.Equal(HttpMethod.Get, Assert.Single(_silo.Requests).Method);
     }
 
     [Fact]
