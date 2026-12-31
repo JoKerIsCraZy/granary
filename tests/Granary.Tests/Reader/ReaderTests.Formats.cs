@@ -119,6 +119,22 @@ public sealed partial class ReaderTests
     }
 
     [Fact]
+    public void EpubReadsNamedXhtmlEntitiesWithoutLoadingAnExternalDtd()
+    {
+        using var book = ReaderBook.Open("epub", Epub("""
+            <p>Tea&nbsp;&amp; coffee &mdash; &ldquo;yes&rdquo;.</p>
+            <p>&lt;maps&gt; &amp;copy; <![CDATA[&nbsp;]]></p>
+            """), Token);
+        Assert.Contains("Tea\u00A0& coffee — “yes”.", book.Chapters[1].Text);
+        Assert.Contains("<maps> &copy; &nbsp;", book.Chapters[1].Text);
+        Assert.Contains("&lt;maps&gt;", book.Chapters[1].Html);
+    }
+
+    [Fact]
+    public void UndeclaredCustomEntitiesStillFailClosed() =>
+        Assert.Throws<InvalidDataException>(() => ReaderBook.Open("epub", Epub("<p>&publisherResource;</p>"), Token));
+
+    [Fact]
     public void ABookCannotInjectMarkupOrReferToTheNetworkOrFilesystem()
     {
         using var book = ReaderBook.Open("epub", Epub("""
@@ -150,6 +166,71 @@ public sealed partial class ReaderTests
         Assert.Equal(["Opening", "Last"], book.Chapters.Select(c => c.Title));
         Assert.Empty(book.Search("Metadata", Token));
         Assert.Equal(2, book.Search("chapter", Token).Count);
+    }
+
+    [Theory]
+    [InlineData("fb2")]
+    [InlineData("fbz")]
+    public void FictionBookReadsWindows1251AndKeepsTheBodyPreamble(string format)
+    {
+        const string xml = """
+            <?xml version="1.0" encoding="windows-1251"?>
+            <FictionBook><description>Hidden</description><body><title><p>Книга</p></title>
+            <epigraph><p>Opening quotation</p></epigraph><section><p>История</p></section></body></FictionBook>
+            """;
+        var bytes = CodePagesEncodingProvider.Instance.GetEncoding(1251)!.GetBytes(xml);
+        if (format == "fbz")
+        {
+            using var stream = new MemoryStream();
+            using (var zip = new ZipArchive(stream, ZipArchiveMode.Create, leaveOpen: true))
+            {
+                using var entry = zip.CreateEntry("novel.fb2").Open();
+                entry.Write(bytes);
+            }
+            bytes = stream.ToArray();
+        }
+
+        using var book = ReaderBook.Open(format, bytes, Token);
+        var content = string.Concat(book.Chapters.Select(chapter => chapter.Text));
+        Assert.DoesNotContain("Hidden", content);
+        Assert.Contains("Книга", content);
+        Assert.Contains("История", content);
+        Assert.True(content.IndexOf("Opening quotation", StringComparison.Ordinal) < content.IndexOf("История", StringComparison.Ordinal));
+        Assert.Single(book.Search("Opening quotation", Token));
+    }
+
+    [Fact]
+    public void TheHtmlParserConsumesOnlyTheExtraLineBreakInPre()
+    {
+        using var book = ReaderBook.Open("epub", Epub("<pre>\nCode</pre><p>Second</p>"), Token);
+        Assert.StartsWith("<pre>\n\nCode", book.Chapters[1].Html);
+        Assert.StartsWith("\nCode", book.Chapters[1].Text);
+        Assert.Equal(1, Assert.Single(book.Search("Code", Token)).Offset);
+    }
+
+    [Fact]
+    public void AComicWithAnOversizedIntermediatePageCannotSilentlyRenumberLaterPages()
+    {
+        using var bytes = new MemoryStream();
+        using (var archive = new ZipArchive(bytes, ZipArchiveMode.Create, leaveOpen: true))
+        {
+            using (var first = archive.CreateEntry("1.jpg").Open())
+            {
+                first.WriteByte(1);
+            }
+            using (var middle = archive.CreateEntry("2.jpg", CompressionLevel.Fastest).Open())
+            {
+                byte[] block = new byte[65536];
+                for (int i = 0; i < 512; ++i)
+                {
+                    middle.Write(block);
+                }
+                middle.WriteByte(1);
+            }
+            using var last = archive.CreateEntry("3.jpg").Open();
+            last.WriteByte(3);
+        }
+        Assert.Throws<InvalidDataException>(() => ReaderBook.Open("cbz", bytes.ToArray(), Token));
     }
 
     [Fact]

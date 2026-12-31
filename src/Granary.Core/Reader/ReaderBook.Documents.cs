@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Net;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Xml;
 using System.Xml.Linq;
 using Granary.Core.Texts;
@@ -9,6 +10,9 @@ namespace Granary.Core.Reader;
 
 public sealed partial class ReaderBook
 {
+    // FictionBook documents often declare a legacy encoding such as Windows-1251.
+    static ReaderBook() => Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
+
     private static string? Attribute(XElement node, string key) => node.Attributes().FirstOrDefault(a => a.Name.LocalName == key)?.Value;
     private static IEnumerable<XElement> Elements(XContainer node, string name) => node.Descendants().Where(n => n.Name.LocalName == name);
 
@@ -55,14 +59,47 @@ public sealed partial class ReaderBook
         _remaining -= bytes.Length;
         var options = new XmlReaderSettings
         {
+            CloseInput = true,
             DtdProcessing = DtdProcessing.Ignore,
             XmlResolver = null,
             MaxCharactersInDocument = DocumentBytes,
             MaxCharactersFromEntities = 1024,
         };
-        using var stream = new MemoryStream(bytes, writable: false);
+        try
+        {
+            return ReadXml(() => XmlReader.Create(new MemoryStream(bytes, writable: false), options), ct);
+        }
+        catch (XmlException) when (Format == "epub" && bytes.AsSpan().Contains((byte)'&'))
+        {
+            // Older XHTML chapters use named characters from an external DTD. Keep DTDs disabled.
+            ct.ThrowIfCancellationRequested();
+            using var source = new StreamReader(new MemoryStream(bytes, writable: false), new UTF8Encoding(false, true));
+            string document = source.ReadToEnd();
+            string fixedText = XhtmlEntity().Replace(document, match =>
+            {
+                if (match.ValueSpan[0] != '&')
+                {
+                    return match.Value;
+                }
+                string value = WebUtility.HtmlDecode(match.Value);
+                // Leave XML's own entities and unknown names to the XML reader.
+                return value.Length == 1 && value[0] > 127 ? value : match.Value;
+            });
+            if (document == fixedText)
+            {
+                throw;
+            }
+            return ReadXml(() => XmlReader.Create(new StringReader(fixedText), options), ct);
+        }
+    }
+
+    [GeneratedRegex(@"<!\[CDATA\[.*?\]\]>|<!--.*?-->|&[A-Za-z][A-Za-z0-9]{1,30};", RegexOptions.Singleline, 2000)]
+    private static partial Regex XhtmlEntity();
+
+    private static XDocument ReadXml(Func<XmlReader> open, CancellationToken ct)
+    {
         // Limit depth and object count before constructing the tree.
-        using (var scan = XmlReader.Create(stream, options))
+        using (var scan = open())
         {
             int count = 0;
             while (scan.Read())
@@ -74,8 +111,7 @@ public sealed partial class ReaderBook
                 }
             }
         }
-        stream.Position = 0;
-        using var reader = XmlReader.Create(stream, options);
+        using var reader = open();
         return XDocument.Load(reader, LoadOptions.PreserveWhitespace);
     }
 
@@ -184,6 +220,8 @@ public sealed partial class ReaderBook
         foreach (var body in book.Root.Elements().Where(n => n.Name.LocalName == "body"))
         {
             var sections = body.Elements().Where(n => n.Name.LocalName == "section").ToList();
+            // Keep body-level titles, art and epigraphs with the first section so chapter indices stay stable.
+            var preamble = sections.Count == 0 ? null : body.Elements().TakeWhile(n => n.Name.LocalName != "section");
             if (sections.Count == 0)
             {
                 sections.Add(body);
@@ -191,12 +229,14 @@ public sealed partial class ReaderBook
             foreach (var section in sections)
             {
                 string? title = section.Elements().FirstOrDefault(n => n.Name.LocalName == "title")?.Value;
-                AddChapter(section, title, "", null, ct);
+                AddChapter(section, title, "", null, ct, preamble);
+                preamble = null;
             }
         }
     }
 
-    private void AddChapter(XElement body, string? title, string path, Dictionary<string, int>? targets, CancellationToken ct)
+    private void AddChapter(XElement body, string? title, string path, Dictionary<string, int>? targets, CancellationToken ct,
+        IEnumerable<XElement>? preamble = null)
     {
         if (_chapters.Count >= ChapterLimit)
         {
@@ -204,6 +244,10 @@ public sealed partial class ReaderBook
         }
         var html = new StringBuilder();
         var text = new StringBuilder();
+        foreach (var element in preamble ?? [])
+        {
+            Write(element);
+        }
         Write(body);
         if (string.IsNullOrWhiteSpace(title))
         {
@@ -266,6 +310,11 @@ public sealed partial class ReaderBook
             else if (tag is not null)
             {
                 html.Append('<').Append(tag).Append('>');
+                if (tag == "pre")
+                {
+                    // HTML drops the first LF in a pre. Give it a sacrificial LF to keep source offsets intact.
+                    html.Append('\n');
+                }
             }
             foreach (var child in element.Nodes())
             {

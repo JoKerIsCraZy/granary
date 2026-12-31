@@ -105,7 +105,11 @@ public sealed partial class ReaderBook : IDisposable
                 foreach (var key in _members.Keys.Where(IsImage).Order(natural))
                 {
                     ct.ThrowIfCancellationRequested();
-                    RegisterImage(key);
+                    if (RegisterImage(key) is null)
+                    {
+                        // Skipping a page would invalidate all saved positions after it.
+                        throw new InvalidDataException();
+                    }
                 }
                 if (_images.Count == 0)
                 {
