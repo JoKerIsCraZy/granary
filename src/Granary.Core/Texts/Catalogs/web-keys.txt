@@ -2943,6 +2943,7 @@ web.item.menu.tryAgain
 
 # More of a title's page's words, as above under web.common.toast.subtitles.resetPreferenceFailed.
 web.item.rating.label
+web.item.rating.remove
 web.item.rating.stars
 
 # More of the player's words, as above under bufferingQuality.autoLimited.
