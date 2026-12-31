@@ -129,6 +129,13 @@ public sealed partial class PlayerPage
             e.Handled = true;
             return;
         }
+        // The seek bar would take End for the end of the file; on a channel it is the way to live, there too.
+        if (e.Key == VirtualKey.End && ViewModel.IsChannel && AcceptsShortcut()
+            && (SeekBar.FocusState != FocusState.Unfocused || DockSeekBar.FocusState != FocusState.Unfocused))
+        {
+            e.Handled = TakesChannelKey(e.Key, e.KeyStatus.WasKeyDown);
+            return;
+        }
         bool okOnPicture = e.Key == VirtualKey.Enter && !HasFocusInControls() && !HasShownButtonFocus();
         if (okOnPicture && !IsDocked && !ShowsNextUpScreen && AcceptsShortcut())
         {

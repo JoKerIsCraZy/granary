@@ -2647,7 +2647,8 @@ the previous page. An unsupported, encrypted or damaged file offers a retry and 
   plays the library's titles one after the other, a live one a stream. What differs:
   - At the bottom left, over the seek bar, the channel (`ChannelHeader`): its number and name, the program (20 px) with LIVE or NEW,
     its times with the zone, the episode and the time left, and "Next 9:00 PM Title". The transport stands at the left
-    edge of the row of buttons, without the title.
+    edge of the row of buttons, without the title. On a live channel below 560 px the volume and the sleep timer are in More, so
+    the row keeps its place for the rest.
   - At the top right a glass bar (`ChannelBar`): the star, and the channel before and after. Holding one goes on through the
     channels and tunes the one it stops at. There is no Minimize, since a channel does not play on as the bar.
   - **Seek bar**: on a scheduled channel the program's own, up to where the channel is now; a line marks that place, and the viewer

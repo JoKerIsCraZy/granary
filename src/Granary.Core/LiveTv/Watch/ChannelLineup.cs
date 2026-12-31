@@ -104,7 +104,8 @@ public sealed class ChannelLineup(LiveTvApi api, Uri server, IUiDispatcher dispa
     /// <summary>The profile's channels changed: what is held stays until the new stretch is in.</summary>
     public void ReadAgain()
     {
-        if (_channelId is not null)
+        // The answer to a tune can name another lineup after the viewer has left.
+        if (!_isClosed && _channelId is not null)
         {
             _lineup++;
             ForgetEnds();
