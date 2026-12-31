@@ -13,11 +13,10 @@
     NavigationCacheMode="Enabled">
 
     <ScrollViewer x:Name="Scroller" XYFocusKeyboardNavigation="Enabled">
-        <StackPanel Padding="48,32,48,48" Spacing="24">
+        <StackPanel Padding="{StaticResource SiloPagePadding}" Spacing="24">
             <!-- No line under the name: a row's page cannot be filtered, so the web gives it no invitation to
                  (pages/Catalog.tsx, defaultCatalogSubtitle). -->
-            <TextBlock Text="{x:Bind ViewModel.Title, Mode=OneWay}" Style="{StaticResource SiloDisplayTextStyle}"
-                       AutomationProperties.HeadingLevel="Level1" />
+            <controls:PageHeader Title="{x:Bind ViewModel.Title, Mode=OneWay}" />
 
             <Border Padding="16" CornerRadius="8" Background="{StaticResource SiloSurfaceBrush}" BorderBrush="{StaticResource SiloBorderBrush}"
                     BorderThickness="1">

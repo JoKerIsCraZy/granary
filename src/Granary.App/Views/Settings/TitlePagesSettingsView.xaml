@@ -13,9 +13,8 @@
     </UserControl.Resources>
 
     <StackPanel>
-        <TextBlock Text="{x:Bind t:AppText.Get('web.settings.titlePages.title')}" Style="{StaticResource SiloSettingsPageTitleStyle}" AutomationProperties.HeadingLevel="Level1" />
-        <TextBlock Margin="0,8,0,32" Style="{StaticResource SiloSettingsMutedTextStyle}" FontSize="14"
-                   Text="{x:Bind t:AppText.Get('web.settings.titlePages.subtitle')}" />
+        <controls:PageHeader Margin="0,0,0,32" Title="{x:Bind t:AppText.Get('web.settings.titlePages.title')}"
+                             Subtitle="{x:Bind t:AppText.Get('web.settings.titlePages.subtitle')}" />
         <InfoBar IsOpen="{x:Bind controls:SettingsText.Has(ViewModel.ErrorMessage), Mode=OneWay}" Severity="Error" IsClosable="False"
                  Message="{x:Bind ViewModel.ErrorMessage, Mode=OneWay}" Margin="0,0,0,16" />
 

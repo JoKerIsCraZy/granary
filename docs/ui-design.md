@@ -34,7 +34,8 @@ face of the file it names, so use the `SiloFont<Weight>` resources together with
 | Style | Font | Use |
 |---|---|---|
 | `SiloDisplayTextStyle` | 56 / ExtraBold / tight | Title fallback on detail pages (when there is no logo), Search's empty page ("Search", 60 px) |
-| `SiloPageTitleTextStyle` | 32 / Bold | Page titles |
+| `SiloPageTitleTextStyle` | 32 / Bold, −0.035 em | Page titles (`PageHeader`) |
+| `SiloPageSubtitleTextStyle` | 14 / Regular, line height 23, muted, 620 px at most | The line under a page title |
 | `SiloRowTitleTextStyle` | 20 / SemiBold | Row titles ("Continue Watching") |
 | `SiloBodyTextStyle` | 15 / Regular, line height 26 | Overviews |
 | `SiloCardTitleTextStyle` | 14 / SemiBold, one line | Card titles |
@@ -58,7 +59,7 @@ skips), `SiloPlayerIconButtonStyle` (bare icon: mute, full screen) and `SiloPlay
 ## Components (`src/Granary.App/Controls`)
 
 - `MediaCardView` draws one `MediaCard` (`Granary.Core.ViewModels.Cards`): 2:3 poster or 16:9
-  landscape artwork with radius 16, the profile's badges in the four corners, the card's own status ("NEW", "APPROVED")
+  landscape artwork with radius 16, the profile's badges in three corners and on both sides, the card's own status ("NEW", "APPROVED")
   top right, a 3 px progress bar in the accent, then title, subtitle and an optional caption. The top right corner itself
   is the watch status's, as the web's `WatchStatusBadge` (silo-server `docs/architecture/card-overlays.md`): on the poster
   of a matched title (library grids and rows, Home's rows, search, a person's titles, a box set's films, More Like This;
@@ -71,8 +72,8 @@ skips), `SiloPlayerIconButtonStyle` (bare icon: mute, full screen) and `SiloPlay
   the mark alone, never a count. Its sizes follow the artwork within bounds (`WatchStatusLook`), whatever the badges'
   scale: the mark 16–20 px on a poster (11 % of its width) and 18–24 px on a wide card (12.5 % of its height), the check
   70 % of it; the pill 20–24 px high (14 % of the width) with 11–13 px digits (8.5 %); 5–9 px from the edges (4.5 % of the
-  shorter side); all of it larger with Windows' text size, up to 1.35 times. The badges top left end 3 px before it. A
-  badge the profile placed top right stands under it, then the card's own status. A mark set from a card's menu shows at once and takes the title's count away on every card of it,
+  shorter side); all of it larger with Windows' text size, up to 1.35 times. The badges top left end 3 px before it, and
+  the card's own status stands under it. A mark set from a card's menu shows at once and takes the title's count away on every card of it,
   whether the server answered or not: the mark changes every episode there, and a stale "N left" must not stand beside
   the new state (as the Android app zeroes both counts on such a mark). A card does not say when it was read, so the
   title counts again with the next session or profile, not before. In a row or grid
@@ -85,13 +86,28 @@ skips), `SiloPlayerIconButtonStyle` (bare icon: mute, full screen) and `SiloPlay
   one of the caption's details, so the title-only and no-caption choices hide it with the time left. Poster cards never
   show it, as the web's `SectionItemCard` and catalog pages; the player's On Deck shows Continue Watching's own cards, so
   it says it there too. The badges are
-  the web's CardOverlays (`Granary.Core.Overlays`): which ones, their corner, colour, icon and style come from the
-  profile's `ui.card_overlays` (or the server's defaults), at most three a corner (`CardBadges`), drawn by
-  `CardBadgeViews` in the five styles (Minimal, Classic, Vibrant, Pill, Square; colours mixed as CSS `color-mix`). An
-  edge's two corners share its width only when they must (`BadgeEdge`, the web's `justify-between`), a label then ending
-  in "…". A poster lays them out at the web's 185 px and scales them, insets and all, to its width; a wide card keeps
-  them. Over a progress bar the bottom row stands at twice its inset, at least 14 px up, clear of it. Icons are Segoe Fluent glyphs; HDR10, Atmos and AV1
-  are heavy words, as Silo writes them. Cards show no badges until the profile's are known, so no defaults flash.
+  the web's CardOverlays (`Granary.Core.Overlays`): which ones, their place, colour, icon, images and style come from the
+  profile's `ui.card_overlays` (or the server's defaults), at most three a corner and four a side (`CardBadges`), laid out by
+  `CardBadgeLayer` and drawn by `CardBadgeViews` in the seven styles (Minimal, Classic, Vibrant, Pill, Square, Plate, Edge
+  band; colours mixed as CSS `color-mix`), with the profile's own size, corners, weight, letters, border, shadow and colours
+  on top (`OverlayPreset.With`, the web's `applyOverlayStyle`). A poster lays them out at the web's 185 px and scales them,
+  insets and all, to its width; a wide card keeps them; their text follows Windows' text size up to 1.35 times.
+  - The sides' badges stand in the middle of the height, at most 60 % of the width, as tabs flush with the edge (square
+    there, no border on it); Minimal's keep the corners' 8 px.
+  - At the foot a badge shares its width only with the one level with it, the shorter corner lined up with the foot; a pair
+    too wide takes two lines (`BadgeLayout.BottomRows`). Over a progress bar they stand at twice the inset, at least 14 px
+    up, clear of it.
+  - Top left, beside the watch status or the card's own, a badge too long gets less padding, then letters condensed to 80 %
+    at the least, then a combined badge its parts on lines of their own and a rating its source over its score, and only
+    then an ellipsis (`TopBadgeFit`). A score standing alone is never cut.
+  - Edge band is one strip along the top and one along the foot, the marks apart by thin dividers over a scrim; a mark
+    without room for the whole of it is left out. Plate leads a rating with its source as a chip in the badge's colour.
+  - An uploaded image stands in the icon's place, or for one value in the whole badge's; one that does not load leaves the
+    badge as it is without it.
+  - Icons are Segoe Fluent glyphs, Dolby Vision's half disc and the check drawn as the web's; HDR10, Atmos and AV1 are heavy
+    words, as Silo writes them.
+
+  Cards show no badges until the profile's are known, so no defaults flash.
   Without artwork, or when it fails (expired signature), the title stands in. An episode's poster
   reads as the web's grid card (`lib/episodeCardLabels.ts`): the series ("Tracker"), the episode's own title
   ("Safe Harbor"), then "S04E01". The play disc, the card's buttons and its menu are made on first need (the pointer,
@@ -188,8 +204,7 @@ skips), `SiloPlayerIconButtonStyle` (bare icon: mute, full screen) and `SiloPlay
   height after arrange shrinks every row and throws the scroll position off. For the same reason, once an episode's
   poster with its extra line is among the cards, every card keeps that line free at its foot, as the web's grid grows
   its rows to the tallest card.
-- A row in full (`SectionPage`, the web's catalog page for a section): the row's name, with no line under it (the web
-  shows its "Refine the archive by type, era, rating, or genre." on pages that can be filtered, which a row's cannot),
+- A row in full (`SectionPage`, the web's catalog page for a section): the row's name, with no line under it,
   its panel "Filters are locked to this source.", and the cards as posters, Continue Watching too. No count: a section's total is only a lower bound.
 - Cards are buttons (`SiloCardButtonStyle`): Tab and Enter work, screen readers read
   `MediaCard.AccessibleName`. Card commands take the `MediaCard` as parameter. The links under a card are for the mouse,
@@ -270,7 +285,8 @@ View models build `MediaCard`s with the texts already worded; the controls only 
   account's, else "?") in bold 12 px on the accent, in the colour labels have on it. The avatar's middle is on the other
   icons' line and the name on the other labels'. Its menu starts with the web's label: the 40 px avatar (a 14 px
   letter), the name in 14 px semibold and, when the account's name is another, that in 11 px muted under it; then Switch
-  Profile and Logout, in the web's words (the servers are in Settings → Servers). The label takes no focus or click and
+  Profile and Logout, in the web's words. Between them, while more than one server is saved, Change server (the apps'
+  words) opens Settings → Servers, with that page's icon; the web's menu has no such entry. The label takes no focus or click and
   is no menu item for a screen reader; the entry stays "Elena menu". Another profile shows its letter at once, then its
   picture; a picture changed elsewhere shows when the sidebar reads the profile again, five minutes at most; a picture
   whose address the server signed anew stays until the new one is decoded. While a sign-out runs, which can take about
@@ -278,12 +294,22 @@ View models build `MediaCard`s with the texts already worded; the controls only 
   right and takes no clicks, as Granary's busy buttons do ("Signing in…"); one that failed says "Couldn't sign out. Try
   again." in red under the name until the next Logout or another profile shows. The web's menu has neither. Favorites, Watchlist and History
   are one page (`PersonalListPage`, the web's `pages/Catalog.tsx` for those
-  sources): the list's name, what it holds and its count, the media menu (All Media, Movies & Series, Movies, Series,
+  sources): the list's name with "18 results" under it (the line stays blank until the count is known, so the grid does not
+  move) and Shuffle beside it, the media menu (All Media, Movies & Series, Movies, Series,
   Episodes), the list's own order ("List Order", History's "Watch History") or one of six sorts (Title, Date Added,
   Release Date, Year, Duration, IMDb Rating), Filters (the library page's `CatalogFiltersButton`, every section of it,
   their options read for the list with `GET /api/v2/catalog/filters?source=…`, and the applied ones as badges under the
   bar as on the library page; another list starts unfiltered, and filters that leave nothing say "No items match your
-  current filters." with Clear filters), and the posters by window. A collection's page has the same Filters.
+  current filters." with Clear filters), and the posters by window. A collection's page has the same Filters, and a head of
+  its own (`CollectionHero`, the web's `CollectionPageHero`): "COLLECTION" in tracked capitals, the name in 60 px extra bold
+  (48 below 1024 px of window, 36 below 640, there without the word and with the buttons under the text), "by Mara ·
+  Read-only" on another profile's, the description in three lines with its line breaks and More/Less, and at the right,
+  level with its foot, Shuffle in the accent, Edit and a round ⋯ in glass. A server collection with a backdrop shows it
+  behind the head and the menus (`CollectionBackdrop`): from the page's top, edge to edge, its upper part, a tenth darker
+  and gone into the page at the foot and the left; the head is then 30 % of the page high, between 208 and 352 px, its text
+  at the foot. "36 titles" stands after the menus, a small ring until it is known. The description and backdrop come from the
+  Collections tab of the library it was opened in, else of one that lists it. The web's Add to my Home and the backdrop's slow
+  pan are left out.
   A title taken off the watchlist from a card, on the Watchlist or in another row while it shows, leaves the grid at
   once and the count goes down, as the apps' watchlist screens drop it; titles still to load after it are read again
   at their new places. One the server refuses comes back in its place, with the web's "Failed to update your watchlist"
@@ -325,8 +351,8 @@ View models build `MediaCard`s with the texts already worded; the controls only 
   the pane moves over the empty page, and the new page fades in (160 ms) once the pane stands, instead of the old page
   squeezing while the pane moved and the new one sliding in after it.
 - Downloads (`DownloadsPage`, Granary's own after the list pages, since the web has no such page; the apps' words): the
-  active profile's downloads on this PC. The padding of the list pages (48, 32, 48, 48); "Downloads" in the display style
-  and under it, muted, the space they use and the space left on the drive of the downloads folder ("12.0 GB used · 200.0 GB
+  active profile's downloads on this PC. The page header: "Downloads"
+  and under it the space they use and the space left on the drive of the downloads folder ("12.0 GB used · 200.0 GB
   free"; only the space used while the drive does not answer within 5 s). With none, the watchlist tab's dashed box: the
   download icon, "No downloads yet" and "Choose Download in a film's or episode's ⋯ menu to keep it on this PC and watch it
   without your Silo server.". While the profile has watched downloads that are whole on this PC, an outline
@@ -421,8 +447,8 @@ View models build `MediaCard`s with the texts already worded; the controls only 
   episodes keep the page from saying "No downloads yet". A waiting episode's own Download, on its card or its season's
   page, says "Queued" and opens this page, and its season's Download season leaves it out.
 - A series' downloads (`DownloadedSeriesPage`, `AppRoute.DownloadedSeries`, opened from its card on the Downloads page, as
-  the Apple app opens a series' downloads on a screen of their own): the page's padding, the series' name in the display
-  style and under it, muted, "3 episodes · 12.0 GB"; then each season under its row title ("Season 1", by number;
+  the Apple app opens a series' downloads on a screen of their own): the page header with the series' name
+  and "3 episodes · 12.0 GB" under it; then each season under its row title ("Season 1", by number;
   "Specials" last) with its episodes in a grid of 16:9 stills (`MediaGrid`'s landscape cards, as a season's page shows
   them, from the stills on this PC), each named "S01E05 · Chapter Five" as a season's page names it, with its size and
   status and the Downloads page's click and menu. The still of an episode the profile has neither watched nor started is
@@ -467,7 +493,7 @@ View models build `MediaCard`s with the texts already worded; the controls only 
   opens by title.
 - Shuffle sits beside the library tabs for movie, TV and mixed libraries. Open a collection on the Collections tab
   and the button moves to its heading and plays from that collection. A personal, shared or server collection's own
-  page has Shuffle beside its title, ahead of Edit and ⋯ where those show. A series with more than one episode and
+  page has Shuffle in its head, ahead of Edit and ⋯ where those show. A series with more than one episode and
   a season with two or more playable episodes have Shuffle first in ⋮, as in the web's `ActionBar`. Only the scopes
   the server offers this profile show the action. It plays the first pick immediately. Leaving the player returns
   to the page underneath.
@@ -492,11 +518,17 @@ View models build `MediaCard`s with the texts already worded; the controls only 
   every ✕, and after one is removed focus goes to the next badge's ✕, else the one before, else Filters; a double click's
   second click, or a held Enter's repeat, on the ✕ that moved into place removes nothing more. There is no
   Clear filters button beside the bar: the flyout's Clear and the ✕s remove filters.
-- Collections (`CollectionsPage`, the web's `pages/Collections.tsx`): "Your collections" with its count ("Manual ·
-  4 titles", a SHARED badge on one other profiles see), "Shared with me" by owner ("by Mara"), and "Server
-  collections" with a pill per library (All first) and Load more, which the end of the grid presses by itself. A
+- Collections (`CollectionsPage`, the web's `pages/Collections.tsx`): one wall of posters across the
+  page: the profile's own ("Manual · 4 titles" under the name, and a sky "Shared" tag on one other profiles see), then the
+  ones other profiles share ("by Mara" above that line), then the server's ("24 titles"). Pills above it (`PillSwitcher`,
+  the web's: 34 px, the chosen one in the accent, the others outlined, each with its count) say what the wall shows: All,
+  Mine, Shared, Server and, with several libraries, one for each behind a divider; there is no count where a collection
+  could be counted twice. They go when there are only the profile's own. Pills without room start a second line, where the
+  web scrolls its strip sideways. Load more, which the end of the wall presses by itself, reads one library's rest at a
+  time. Eight skeleton cards hold the wall while it loads; with nothing to show, one line says so. The web's drag to
+  reorder the profile's own is left out. A
   collection opens on the list page with its name and "Collection Order"; the sidebar keeps Collections picked. The
-  New collection in the accent at the title (and, with none yet, the dashed card) opens the web's picker ("New collection", what
+  New collection in the accent at the title opens the web's picker ("New collection", what
   decides what's in it, a card each for Manual and Smart with "Good for …"; synced lists are left out), and the card the
   collection editor (`CollectionEditorPage`, the web's `CollectionEditor` for a personal collection): "‹ Collections", the tags
   (Manual, Shared, Not created yet), the name and "3 titles", Open and ⋯ Delete… once it exists; then cards for Name,
@@ -533,7 +565,7 @@ View models build `MediaCard`s with the texts already worded; the controls only 
   under its compact header with them; the hero's name is not read as a heading, so the page's "For You" stays first. Its
   cards are library titles, so they carry the same logo, backdrop and details as Home's; one without a logo shows its
   name in large type, one without a backdrop only the page's fade. With Title preview at the top off (Settings →
-  Navigation & Cards → Pages) there is no hero: the title starts 24 px down, as on the web (`pt-6`).
+  Navigation & Cards → Pages) there is no hero: the title starts 56 px down, as on every page.
 - Calendar (`CalendarPage`): Granary's own week grid, **the user's choice over the web's look** (the web's
   `pages/Calendar.tsx` lists a row per day; the user found it and the earlier copy of it ugly and picked this design
   from a mockup), so here, unlike the other pages, the web does not decide the look. The behaviour and the texts stay the
@@ -611,9 +643,9 @@ View models build `MediaCard`s with the texts already worded; the controls only 
     that it is not available.
   - The page keeps the layout, favorites and the collection or group for each profile on this PC, as the web does in its
     browser. The web's Full Guide is not here yet.
-- Notifications (`NotificationsPage`, the web's `pages/Notifications.tsx`): one centred column of the web's width with
-  the bell and title, Mark all read while anything is unread, Preferences (a flyout with the master switch and
-  Favorites, Watchlist, Continue Watching, Next Up, read each time it opens and saved at once), All and "Unread (3)",
+- Notifications (`NotificationsPage`, the web's `pages/Notifications.tsx`): the title with
+  Mark all read while anything is unread and Preferences beside it (a flyout with the master switch and
+  Favorites, Watchlist, Continue Watching, Next Up, read each time it opens and saved at once), then a column of the web's 1024 px at the page's margin: All and "Unread (3)",
   then the entries: poster, a dot in the accent and a lighter background while unread, title, "5m ago", what happened
   ("S4E2 — Blind Rooster"), the reasons as pills, a check button to mark it read; 25 at a time with Load more. An entry
   opens its episode, series or issue report and is read from then. The sidebar hides the entry when the server has no inbox and
@@ -625,7 +657,7 @@ View models build `MediaCard`s with the texts already worded; the controls only 
   the foot comes into view. Mute and Unmute sit at a row's right; "Muted Dark" with Undo stands above the lists, where
   the web shows a toast, and the lists are read again, dimmed until they come.
 - Issues (`IssuesPage`, the web's `pages/Issues.tsx` and `IssueDetail.tsx`) shows the profile's own reports in a
-  centred column up to 896 px wide. The flag and title sit over All, Open, Resolved and Dismissed. The list shows
+  column up to 896 px wide at the page's margin. The title, with Refresh beside it, sits over All, Open, Resolved and Dismissed. The list shows
   each title, season or episode, category, date and status. Four blank rows hold its place while it loads. Load more
   adds another 25. An issue notification goes straight to the report it names.
   - A report opens in place. All issues leads back to the list. The report shows its title link, status and category
@@ -642,7 +674,7 @@ View models build `MediaCard`s with the texts already worded; the controls only 
   stands in the card badge's words ("2026 · Movie · Available", and "Pending" once a card's Request went through); the
   backdrop is TMDB's. The name is not read as a heading, so the page's "Requests" stays first. The title and the tabs
   scroll up under its compact header with the rows; Yours shows no hero, and neither does Discover with Title preview at
-  the top off (Settings → Navigation & Cards → Pages): the title then starts 24 px down, as on the web (`pt-6`), on both
+  the top off (Settings → Navigation & Cards → Pages): the title then starts 56 px down, as on every page, on both
   tabs. Another profile's Discover starts without one. Yours, up to the web's
   1024 px: "What the statuses mean", then Needs attention, On the way, In your library, Cancelled with their counts,
   each request a row with its poster, title and state badge (the web's variants, none in the accent: Failed destructive,
@@ -740,8 +772,16 @@ View models build `MediaCard`s with the texts already worded; the controls only 
   one in 400 ms, its blur first, decoded as wide as its box needs; the first result pointed at shows at once, later ones
   after 150 ms of rest, as on Home. Nothing shows until a result is pointed at, and each new search starts without one,
   as does every visit but Back. The pictures are let go while Search is not shown.
-- Pages: 48 px side margins, 32 px top; rows 40 px apart. Home, For You and Requests without a hero start 24 px down, as
-  the web's, which lays these pages out with their own `pt-6`.
+- Pages: 48 px side margins, 56 px top (`SiloPagePadding`, the web's `pt-14`); rows 40 px apart. Home, For You and Requests
+  without a hero start at the same height.
+- A plain page opens with one header (`Controls/PageHeader`, the web's `components/page/PageHeader.tsx`), so moving between
+  pages never moves the title: the title (32 px bold, letters −0.035 em), 8 px under it one muted line (14 px, 72
+  characters wide at most) and the page's buttons at the right, level with the title. Buttons that don't fit beside the
+  title with 24 px between them go 12 px under it, still at the right (`PageHeaderLayout`). The gap below is the page's. It
+  is on For You, Requests, Notifications, Issues, Favorites, Watchlist, History, Collections, a row
+  in full, Downloads, a series' downloads, Servers, every settings page but About and the admin area's pages but a user's.
+  Left out: the Calendar (Granary's own look), a collection's page (`CollectionHero`), Search, libraries, title pages, and a studio's or genre's titles, whose
+  header is a tile as on the web.
 - Home's hero (`BrowseHero`, `BrowseHeroViewModel`, also on For You and Requests): while Home has no hero banner (below),
   the title of the card the pointer or the keyboard is on, in any row, at the top of the page, a deliberate departure from
   the web's Home, which then shows nothing there; with one, the banner's slides, as on the web. A page lays its rows under
@@ -862,7 +902,7 @@ View models build `MediaCard`s with the texts already worded; the controls only 
     to 45 px, the details move up under it, the overview fades and the backdrop shortens to the header. It follows the
     scroll on the compositor (`BrowseHeroLayout`; its numbers are a property set's, never text in the user's culture). A
     wheel (not a tilt or Ctrl with it) or a touch or pen drag over the header scrolls the rows. Without a hero (the title
-    preview off, loading, empty, an error) the rows start 24 px down, at the side margins of other pages.
+    preview off, loading, empty, an error) the rows start 56 px down, at the side margins of other pages.
 - Home's hero banner (`FeaturedBannerViewModel`, `FeaturedBannerControls`; the web's `components/HeroBanner.tsx`), shown
   in the hero above:
   - Which row: the first Home row the server marks as the hero (`featured`, docs/api-contract.md 7.1), as on the web
@@ -1627,8 +1667,9 @@ darker, a hairline at its edge): "← Back to App", "Settings", the current prof
 search box (below), then the pages by group: PLAYBACK (the profile's), APPEARANCE (Navigation & Cards, Home Screen, Title Pages, Accessibility), ACCOUNT (Profiles, for the household's primary profile only; Devices) and APP (Servers, Downloads, About). The page open is white 6 % with text and a
 mark in the accent. As on the web, the head stays and the groups scroll below it in a window too short for them all, so
 Downloads and About stay reachable; an arrow key or a controller's D-pad or bumper moves the focus from page to page
-across the groups and scrolls the one it reaches into view. Pages scroll on the right in a centred column of at most 1120 px, padded 50 px (a column, not MaxWidth on the
-host, which pushed a page of short lines off the right edge): the title (32 px bold) and its line, then sections between hairlines (`SettingsGroup`), their title
+across the groups and scrolls the one it reaches into view. Pages scroll on the right, 48 px from the sides and 56 px down, in a column of at most 1120 px at the start of a frame of
+at most 1560 px that is centred in a wider window, as the web's `PageFrame` and `PageColumn` (columns, not MaxWidth on the
+host, which pushed a page of short lines off the right edge; Devices takes the whole frame): the page header, then sections between hairlines (`SettingsGroup`), their title
 (15 px semibold) and description (13 px muted) in a 256 px column and their rows (`SettingsRow`: label 14 px medium,
 description 13 px muted, the control on the right, hairlines between rows). Selects are 220 px and 36 px high on the
 page background with a faint outline, in the accent when focused; switches are only their 40 px track, in the accent when on
@@ -1861,12 +1902,13 @@ entry is chosen, and a controller's bumpers, which go from the chosen entry, do 
   server shows the web's panel instead of the buttons ("Couldn't load your poster settings", "Your server needs an
   update"), and a value of this PC's own its notice with "Use synced desktop settings". Then Badges,
   with Reset beside the title while the profile has its own (asks first: "Reset badges?"). "Show badges on posters";
-  while on, Style as five 112 px tiles, each with its "4K" on a dark slate (the chosen one outlined and tinted in the
-  accent), then the categories as a flat accordion (Media Info, Ratings & Certifications, Content Metadata, Status &
+  while on, Style as 112 px tiles, in more rows where one is too narrow, each with its "4K" on a dark slate (the chosen
+  one outlined and tinted in the accent; Plate and Edge band only on a server that takes them), then the categories as a flat accordion (Media Info, Ratings & Certifications, Content Metadata, Status &
   Awards), each header saying "None on" or "2 of 5 on" with a chevron, its rows flush with it between hairlines: name,
-  description, a muted italic hint (hidden by the combined Resolution + HDR badge, or, for Show Status, data still to
-  come), Adjust while on, and the switch. Adjust opens a popover (`SiloSettingsPopoverStyle`): Position, the corner on an
-  80 × 120 poster with four buttons, Color as Default and the web's twelve swatches, and Show icon for a badge that has
+  description, a muted italic hint (hidden by a combined badge, or, for Show Status, data still to
+  come), Adjust while on, and the switch. Adjust opens a popover (`SiloSettingsPopoverStyle`): Position, the place on an
+  80 × 120 poster: three corners and the two sides, the chosen one filled with the accent and the others outlined, the
+  watch status a dashed circle top right; Color as Default and the web's twelve swatches, and Show icon for a badge that has
   one. Badges the server
   cannot store (an older manifest) or whose rating it does not show (Rotten Tomatoes) are not offered; a server without
   badge settings shows its own, and the page says so. Every change saves to the profile at once. Then Pages, Granary's
@@ -1965,11 +2007,14 @@ entry is chosen, and a controller's bumpers, which go from the chosen entry, do 
   or "Custom upload selected"), beside it Name (64 characters) and the PIN box ("PIN (optional)", "New PIN" for a
   profile with one, "4 digits"; digits only) with Remove PIN / Keep existing PIN as a link for a profile with a PIN.
   Preset avatars, where the server takes Silo's farm pictures (`farm_avatars_supported`): "Select an avatar or leave it
-  blank to show initials." (gone while an image of its own is the picture), the five categories as pills (Animals,
-  Farmers, Harvest, Buildings, Machines; the web's small buttons), open on the stored picture's category, then that
-  category's 56 px pictures; a press picks one or puts it back. A server that does not take them shows no presets, as
-  the web and Silo's apps. A stored picture that is none of the forty (an older server's, or one added since) shows in
-  the preview as it is, without a line under the name, and stays until another is picked. Where the server keeps uploads, Custom
+  blank to show initials." (gone while an image of its own is the picture), the server's categories as pills (the web's
+  small buttons) in its order and words, open on the stored picture's category, then that category's 72 px pictures, eight
+  to a row, each with its name as the tooltip; a press picks one or puts it back. The one picked has a 2 px ring in the
+  accent, 2 px off the picture, and a check in a 20 px disc at its bottom end; the pointer shows the ring at half. The
+  section shows once the server listed the pictures, as on the web; a server from before the list offers the first forty
+  (Animals, Farmers, Harvest, Buildings, Machines). A server that does not take them shows no presets, as
+  the web and Silo's apps. A stored picture that is none of those listed (an older server's) shows in
+  the preview as it is, over "Profile avatar", and stays until another is picked. Where the server keeps uploads, Custom
   upload with Choose image (JPEG, PNG or WebP; a file over 10 MB or of another kind says why and is not kept), Remove
   selected file and Delete image; elsewhere the web's "Custom uploads are unavailable" box. **Access**: Kids profile
   (seeds PG, limited libraries and no requests, leaving what was set by hand; off takes every limit away), Maximum
@@ -2092,7 +2137,7 @@ Activity (the web's "2 live" in red beside it while streams run) and Insights, M
 topic Granary has, with its Users, Invitations and Invite Codes tabs), and BUILD at its foot ("1715 · 13ad7a74", "dev build", "load failed"); as in Settings, the head and
 BUILD stay and the pages between them scroll in a window too short for them. Request integration settings open in Silo web. The pages switch inside
 the area, not in the app's history, so Back to App leaves it in one step. Pages scroll in a centred column of at most
-1400 px, padded 40 px; cards are the surface with a hairline and 16 px corners. Administrators can send
+1560 px, 40 px from the sides and 56 px down, each under the page header; cards are the surface with a hairline and 16 px corners. Administrators can send
 commands on Activity, decide requests, handle issues and manage accounts, invitations and invite codes.
 
 - **Words**: the web's admin pages', by their keys, so they come in the language on screen: the area's sidebar, the
@@ -2154,6 +2199,10 @@ commands on Activity, decide requests, handle issues and manage accounts, invita
   the web's. "No active streams" or "No streams match your filters" when nothing shows. The page's subtitle stays
   "2 active streams across 1 node": the web's summary line after it (video transcodes, the bandwidth out, remote and
   paused streams) is not taken yet.
+- **Logs** follows Silo's `AdminLogs.tsx`. The stream indicator sits beside the title, above a shared playback
+  filter, a session summary and the Application and Audit tabs. Each has its own filters and table. As the window
+  narrows, some columns move into the end sheet where all fields and the full message remain selectable.
+  Browse history pauses the stream. A filter or tab change returns to live results.
 - **Insights** follows the web's `pages/admin-insights/AdminInsights.tsx`. The title, subtitle, History, Reset and Refresh
   sit above the underlined tabs, which start a second line in a narrow window. Activity opens first. Up to eight streams default to
   cards, larger groups to a table. An explicit layout choice sticks on this device. Both layouts show the connection
@@ -2182,12 +2231,27 @@ commands on Activity, decide requests, handle issues and manage accounts, invita
     for an existing widget goes to the native Dashboard. Granary shows the pinned reports below its regular cards.
     Refresh reloads both sets of cards and stays busy until both finish. Returning to a fresh dashboard still
     reads the saved layout so a newly pinned chart appears straight away.
+- **Libraries** (`AdminLibrariesView`, following Silo's `AdminLibraries.tsx`) has a sortable list, Scan Activity and
+  Catalog Health. Desktop rows have a type icon, name, folder link, status badges, last scan, scan or stop,
+  edit and an overflow menu. Narrow windows use cards. Drag the grip or move by one position from the menu.
+  A scan reads files. A separate dialog offers missing-only or full metadata refresh. Check Mount reports each
+  root. Cleanup needs a current guard warning and confirmation. Deletion requires the library name.
+  - The editor separates General, Folders, Metadata and Advanced. The folder picker browses the server, including
+    multiple selections. The poster picker reads a local JPEG, PNG or WebP up to 10 MiB. The form explains AI
+    access and offers only settings applicable to the media type. Save and Cancel stay below the scrolling form.
+  - Activity groups scans by library, lists pending paths and shows metadata refresh history. A measured scan
+    uses the number of processed files divided by the total. An unknown total uses an indeterminate bar.
+  - If the server saves a match, override or ignore decision but the list fails to reload, the dialog closes.
+    A warning asks for a refresh. The previous row is no longer actionable.
+  - Health tiles open the unmatched list, unlinked episodes when supported, matcher backlog, ambiguous roots,
+    skipped roots and stale IDs. Match shows provider candidates for an explicit selection before applying one.
 - **Requests** (`AdminRequestsView`, following Silo's `admin-requests/RequestQueue.tsx`) opens on Needs approval
   when any requests await a decision. Otherwise it starts on In progress. Failed and Done have their own tabs.
   Counts cover the whole queue. Search by title, filter by media type or select a requester to see just their requests.
   Open a row for its history, progress and delivery targets. A pending request offers Approve and Decline. The dialog
   for declining or cancelling accepts an optional reason. A failed delivery offers Retry or Close. A reload keeps the
   chosen filters and reflects decisions already made by another administrator. Settings opens Silo web.
+- **Downloads** (`AdminDownloadsView`) follows Silo's `AdminDownloads.tsx` and `admin-downloads/`. The storage page starts with five totals, actionable warnings and one card per location. The disk meter fits in-use, cached and untracked files into the measured directory, then shows other data and free space. A separate bar measures the configured budget. The preparation tab shows queue states, workers, progress, requesters, actions and the last 12 FFmpeg lines. Prepared files, device copies and history use filters and paged tables that become labelled cards in narrow windows. A device action names the profile and offers to pause monitors. Individual revocations never pause monitors. Including files still in use requires opting in. Server-wide settings and the full filtered FFmpeg log open on the server.
 - **Issues** (`AdminIssuesView` on `AdminIssuesViewModel`, the web's `pages/admin-issues`) has the open count beside it
   in MANAGE for an acting administrator. The queue opens on Open, with counts on all three status tabs. Pick a
   category or search after a 300 ms pause. Each row has the poster, report count, latest description and tracker
@@ -2198,6 +2262,11 @@ commands on Activity, decide requests, handle issues and manage accounts, invita
   - The timeline names who can see each message and shows its relay status. Reply on a card selects just that
     reporter. The editor can also address everyone. Resolve and Dismiss ask for an optional note to reporters.
     Closed issues offer Reopen. Delete asks first. If the issue changed meanwhile, the detail reloads for review.
+- **Devices** follows Silo’s `pages/AdminDevices.tsx`. A fleet summary, override density and grouping controls
+  sit above saved views and filters, the device groups and a detail panel. On narrow windows the panels stack.
+  Ctrl+F focuses search. Ctrl+K opens the available admin destinations. The profile tabs show which settings
+  override the profile and which they inherit. A preview accompanies the subtitle appearance and brightness
+  editors. Resetting one key and resetting a profile both require confirmation.
 - **Users** (`AdminUsersView` on `AdminUsersViewModel`, the web's `pages/AdminUsers.tsx`): "Users", its line, and on
   the right the web's badge "Public signups on →" (emerald outline) or "Public signups off →" (secondary), shown once the
   settings are read, Access Groups (outline, small) and + Add User (small). The badge and Access Groups open those pages
@@ -2338,12 +2407,10 @@ by `MainWindow.Activity.cs`.
   its `bg-red-500`, which the web's Tailwind 4 draws as #FB2C36, about 3.8:1 as on the web. A red dot of the same red
   at its foot once the events stream has had no connection for 4 s. Its name for a screen reader: "Server activity:
   3 active", or "Server activity" when idle.
-- **Where it lies.** It floats: what scrolls up passes under it. A page whose own controls reach into its corner at
-  rest keeps them clear of it (`ActivityIndicatorPlace`: 20 px from the edge, 36 wide, 8 px of room): the
-  Notifications page's "Mark all read" and "Preferences" end where its room begins while it shows, in a window
-  whose column reaches that far (under 864 px of page). Nothing else does, by its markup: the admin area's pages
-  begin 40 px down with their first row's actions centred beside a two-line heading, the settings' pages 48 px down,
-  both below the button, and Home's banner has its arrows half way down and its counter at its foot.
+- **Where it lies.** It floats: what scrolls up passes under it. While it shows, a page header's buttons end where its
+  room begins (`ActivityIndicatorPlace`: 20 px from the edge, 36 wide, 18 px of room, the web's
+  `clear-activity-button`), on a page whose header reaches that far. Home's banner has its arrows half way down and its
+  counter at its foot.
 - **When it shows.** As the web: on the admin area's pages always; on every other page only while something is going
   on, or while its panel is open. Also, without a count, while there may be scans nobody knows of (see Scans): with
   none of them known there is nothing to count, but hiding the button would say that nothing is going on. Never over
@@ -2475,6 +2542,27 @@ for the window that the app, the player and a trailer share; `AppWindow`'s full-
   in full screen. While a trailer fills the screen the title bar's buttons are away (YouTube's button and Esc leave it);
   F11 there leaves full screen for both. F11 works with the keyboard in the trailer's page or YouTube's player too: the
   page hands it to the window (`TrailerPage.CloseKeysScript`), once per press and at most twice a second.
+
+## E-book reader
+
+Read on an ebook or manga detail page opens the reader in place of the library navigation. The top 56 px
+strip follows Silo's `EbookReader.tsx`. Back, title, format and the version selector share the row with
+selection highlighting, bookmark, ruler, panel, page controls and a File button for saving a copy.
+The 40 px progress strip underneath remains available with the panel closed.
+
+The 320 px panel has Contents, Search, Notes and Settings tabs. It docks on the right at 1024 px and above
+and overlays narrower pages. Comics start with it closed. Contents lists the book sections or series
+chapters. Page images have a page number control and zoom. While the next page loads, a bookmark still
+refers to the visible page. Image brightness ranges from 70% to 100% and text brightness from 70% to 125%.
+Text search returns up to 1000 matches.
+Selecting text enables highlighting. Bookmarks and notes use the current position. A saved annotation can be
+edited or deleted only with its version. The page can follow the next chapter of a manga series.
+
+Text uses light, sepia or dark paper. Choose a reading profile or adjust font, size, spacing, width, brightness,
+direction, writing mode, spread and scrolling. The reading ruler can be dragged or moved with Up and Down.
+Windows voices can read a selection or the remaining chapter. PDF and comic pages are images, without text
+search or speech. Page Up and Page Down turn pages. Left and Right follow reading direction. Back returns to
+the previous page. An unsupported, encrypted or damaged file offers a retry and alternate versions when available.
 
 ## Player
 
@@ -3172,6 +3260,15 @@ so text in Plus Jakarta Sans sat too high, most of all in a field stretched to t
 `controls:FieldText.IsCentered` centres the text and its placeholder. App-wide styles in `Themes/Silo.xaml` set it for text,
 password, search and number boxes; a field style with a key takes their place and sets it itself. Paddings are the same above
 and below. Fields of several lines start at the top (`FieldTextTests`).
+
+### Scroll bars in the sidebars
+
+The web's sidebars show their scroll bar only under the mouse (`.sidebar-scroll` in `app.css`). WinUI's bars go by time: one
+stays for seconds after the mouse has left, and goes under a mouse that rests. `controls:HoverScrollBar.IsEnabled` ties the
+bar of the app's sidebar, Settings' and Admin's to the mouse: it shows while the mouse is over the sidebar, fades out in the
+web's 200 ms as it leaves, and stays while it is dragged (`HoverScrollBarTests`). It has WinUI's look, and it always shows with
+Windows' "Always show scrollbars" on, which it follows as it changes. Pages keep Windows' bars, as the web's pages keep the
+browser's.
 
 ## Accounts and permissions
 
