@@ -169,6 +169,9 @@ public sealed class CardOverlayPrefsTests
         Assert.Equal(9, style.GetProperty("borderWidth").GetInt32());
         var last = prefs.WithStyle(_ => OverlayStyle.None);
         Assert.Null(last.Style);
+        // Something is left that Reset can take back.
+        Assert.True(last.HasStyle);
+        Assert.False(last.WithoutStyle().HasStyle);
         Assert.Equal("""{"borderWidth":9}""", Compact(Saved(last).GetProperty("style")));
         Assert.False(Saved(last.WithoutStyle()).TryGetProperty("style", out _));
     }
