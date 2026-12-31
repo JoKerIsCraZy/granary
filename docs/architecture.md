@@ -1362,6 +1362,13 @@ SiloHttp ─▶ ClientIdentityHandler ─▶ AuthenticationHandler ─▶ Socket
   `AdminFailures.IsExpected` and word it as a refusal. A reset or invitation link is shown only in its dialog, without text
   selection, leaves it only through `SecretClipboard` (off the clipboard's history and roaming) and is forgotten when the
   dialog closes.
+- Admin → Libraries creates one `AdminLibrariesViewModel` per visit. The active actor owns all reads, scans,
+  folder browsing and changes. Losing the profile or admin access closes open dialogs and clears the results.
+  Scan updates come from the existing activity channel. Metadata refreshes use a separate cursor and job ID.
+  The library form edits a private `LibraryDraft`. A create can carry provider priorities. An update sends the
+  chain only after a successful library update and only if the administrator changed it. The local provider stays
+  first. A failed second write leaves the saved library visible and reports the remaining error.
+  Each catalog action uses the current row, library and result set. Another search invalidates earlier candidates.
 
 ### Signing in with a provider
 
@@ -1673,7 +1680,9 @@ The administrator's activity indicator (docs/ui-design.md, "Activity indicator")
 - **`RealtimeEvents`** (Core) holds the one events connection. For an account whose role is `admin` it wants the
   administrator's channels too (the lane asks for those the server's `hello` offers) and hands every frame, and the connection's state (`EventsConnection`: connecting, live,
   disconnected), on to `ServerActivity`. Not for a profile that switched its indicator off (`ActivityIndicatorSetting`,
-  below): that is a following without the activity, as an account that is no administrator is. The lane takes frames
+  below). With it off, visiting Admin → Libraries still asks for the `scans` channel alone alongside the viewer
+  channels. The last library visit releases it, without opening a second lane or persisting an indicator preference.
+  Without a complete snapshot the page blocks starts; it can stop known scans in a partial snapshot. The lane takes frames
   up to 1 MiB whole and cuts a larger one to its head
   (`EventsFrame.IsCut`), so a `sessions` frame with every running stream never costs the connection Home and the
   notification count live on (docs/api-contract.md, 12). A frame that is only a cue to read a list again (every

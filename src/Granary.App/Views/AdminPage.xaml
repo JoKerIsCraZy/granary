@@ -91,6 +91,12 @@
                         <!-- An acting administrator can follow a report here even when reporting is switched off. -->
                         <ListView x:Name="ManagePages" SelectionMode="Single" SelectionChanged="OnPageSelected" IsItemClickEnabled="False"
                                   AutomationProperties.Name="{x:Bind ManageHeading}">
+                            <ListViewItem Tag="libraries" AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.shell.nav.page.libraries.label')}">
+                                <StackPanel Orientation="Horizontal" Spacing="12">
+                                    <FontIcon Glyph="&#xE8F1;" FontSize="14" />
+                                    <TextBlock Text="{x:Bind t:AppText.Get('web.admin.shell.nav.page.libraries.label')}" FontSize="14" />
+                                </StackPanel>
+                            </ListViewItem>
                             <ListViewItem Tag="requests" AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.shell.nav.page.requests.label')}">
                                 <StackPanel Orientation="Horizontal" Spacing="12">
                                     <FontIcon Glyph="&#xE724;" FontSize="14" />

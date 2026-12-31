@@ -3523,6 +3523,1894 @@
       "value": "中开启。"
     }
   ],
+  "web.admin.common.folderBrowser.absolutePath": [
+    {
+      "type": 0,
+      "value": "请使用以/开头的绝对路径。"
+    }
+  ],
+  "web.admin.common.folderBrowser.addFolders": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "添加"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "个文件夹"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.folderBrowser.alreadyAdded": [
+    {
+      "type": 0,
+      "value": "已添加"
+    }
+  ],
+  "web.admin.common.folderBrowser.alreadyListed": [
+    {
+      "type": 0,
+      "value": "此文件夹已在媒体库中。"
+    }
+  ],
+  "web.admin.common.folderBrowser.browse": [
+    {
+      "type": 0,
+      "value": "浏览"
+    }
+  ],
+  "web.admin.common.folderBrowser.browseFailed": [
+    {
+      "type": 0,
+      "value": "无法浏览文件夹"
+    }
+  ],
+  "web.admin.common.folderBrowser.currentFolder": [
+    {
+      "type": 0,
+      "value": "当前文件夹"
+    }
+  ],
+  "web.admin.common.folderBrowser.deselect": [
+    {
+      "type": 0,
+      "value": "取消选择"
+    }
+  ],
+  "web.admin.common.folderBrowser.empty": [
+    {
+      "type": 0,
+      "value": "此处没有子文件夹。"
+    }
+  ],
+  "web.admin.common.folderBrowser.loadMore": [
+    {
+      "type": 0,
+      "value": "加载更多文件夹"
+    }
+  ],
+  "web.admin.common.folderBrowser.restart": [
+    {
+      "type": 0,
+      "value": "重新列出文件夹"
+    }
+  ],
+  "web.admin.common.folderBrowser.select": [
+    {
+      "type": 0,
+      "value": "选择"
+    }
+  ],
+  "web.admin.common.folderBrowser.selectHint": [
+    {
+      "type": 0,
+      "value": "选择文件夹或使用当前文件夹"
+    }
+  ],
+  "web.admin.common.folderBrowser.selectedCount": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "已选择"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "个文件夹"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.folderBrowser.title": [
+    {
+      "type": 0,
+      "value": "浏览媒体库文件夹"
+    }
+  ],
+  "web.admin.common.folderBrowser.up": [
+    {
+      "type": 0,
+      "value": "上一级"
+    }
+  ],
+  "web.admin.common.folderBrowser.useCurrent": [
+    {
+      "type": 0,
+      "value": "使用当前文件夹"
+    }
+  ],
+  "web.admin.common.jobHistory.empty": [
+    {
+      "type": 0,
+      "value": "暂无作业。"
+    }
+  ],
+  "web.admin.common.jobHistory.finished": [
+    {
+      "type": 0,
+      "value": "完成时间："
+    },
+    {
+      "type": 1,
+      "value": "date"
+    }
+  ],
+  "web.admin.common.jobHistory.jobType.backupRestore": [
+    {
+      "type": 0,
+      "value": "备份恢复"
+    }
+  ],
+  "web.admin.common.jobHistory.jobType.catalogExport": [
+    {
+      "type": 0,
+      "value": "目录导出"
+    }
+  ],
+  "web.admin.common.jobHistory.jobType.catalogImport": [
+    {
+      "type": 0,
+      "value": "目录导入"
+    }
+  ],
+  "web.admin.common.jobHistory.jobType.deleteLibrary": [
+    {
+      "type": 0,
+      "value": "媒体库删除"
+    }
+  ],
+  "web.admin.common.jobHistory.jobType.imageCacheCleanup": [
+    {
+      "type": 0,
+      "value": "图片缓存清理"
+    }
+  ],
+  "web.admin.common.jobHistory.jobType.itemRefresh": [
+    {
+      "type": 0,
+      "value": "项目刷新"
+    }
+  ],
+  "web.admin.common.jobHistory.jobType.libraryRefresh": [
+    {
+      "type": 0,
+      "value": "媒体库刷新"
+    }
+  ],
+  "web.admin.common.jobHistory.jobType.storageTransition": [
+    {
+      "type": 0,
+      "value": "存储迁移"
+    }
+  ],
+  "web.admin.common.jobHistory.jobType.templateBundleApply": [
+    {
+      "type": 0,
+      "value": "应用模板包"
+    }
+  ],
+  "web.admin.common.jobHistory.progress": [
+    {
+      "type": 0,
+      "value": "进度："
+    },
+    {
+      "type": 1,
+      "value": "progress"
+    }
+  ],
+  "web.admin.common.jobHistory.refresh": [
+    {
+      "type": 0,
+      "value": "刷新作业历史"
+    }
+  ],
+  "web.admin.common.jobHistory.refreshing": [
+    {
+      "type": 0,
+      "value": "正在刷新"
+    }
+  ],
+  "web.admin.common.jobHistory.result.cachedObjects": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "个缓存对象"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.jobHistory.result.cleanupCanceled": [
+    {
+      "type": 0,
+      "value": "删除"
+    },
+    {
+      "type": 1,
+      "value": "objects"
+    },
+    {
+      "type": 0,
+      "value": "后已取消；"
+    },
+    {
+      "type": 1,
+      "value": "prefixes"
+    },
+    {
+      "type": 0,
+      "value": "已完全清理"
+    }
+  ],
+  "web.admin.common.jobHistory.result.cleanupDone": [
+    {
+      "type": 0,
+      "value": "已在"
+    },
+    {
+      "type": 1,
+      "value": "prefixes"
+    },
+    {
+      "type": 0,
+      "value": "中删除"
+    },
+    {
+      "type": 1,
+      "value": "objects"
+    }
+  ],
+  "web.admin.common.jobHistory.result.cleanupQueued": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "已将"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "个目录的缓存清理加入队列"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.jobHistory.result.deleted": [
+    {
+      "type": 0,
+      "value": "已删除"
+    },
+    {
+      "type": 1,
+      "value": "parts"
+    }
+  ],
+  "web.admin.common.jobHistory.result.deletedEmpty": [
+    {
+      "type": 0,
+      "value": "已删除（空）"
+    }
+  ],
+  "web.admin.common.jobHistory.result.exported": [
+    {
+      "type": 0,
+      "value": "已导出"
+    },
+    {
+      "type": 1,
+      "value": "items"
+    },
+    {
+      "type": 0,
+      "value": "，"
+    },
+    {
+      "type": 1,
+      "value": "files"
+    }
+  ],
+  "web.admin.common.jobHistory.result.files": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "个文件"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.jobHistory.result.imported": [
+    {
+      "type": 0,
+      "value": "已导入"
+    },
+    {
+      "type": 1,
+      "value": "items"
+    },
+    {
+      "type": 0,
+      "value": "，"
+    },
+    {
+      "type": 1,
+      "value": "files"
+    }
+  ],
+  "web.admin.common.jobHistory.result.items": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "个项目"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.jobHistory.result.nothingToRefresh": [
+    {
+      "type": 0,
+      "value": "没有需要刷新的媒体库项目"
+    }
+  ],
+  "web.admin.common.jobHistory.result.prefixes": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "个前缀"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.jobHistory.result.refreshSummary": [
+    {
+      "type": 0,
+      "value": "共"
+    },
+    {
+      "type": 1,
+      "value": "total"
+    },
+    {
+      "type": 0,
+      "value": "项，"
+    },
+    {
+      "type": 1,
+      "value": "with_ids"
+    },
+    {
+      "type": 0,
+      "value": "项直接刷新，"
+    },
+    {
+      "type": 1,
+      "value": "without_ids"
+    },
+    {
+      "type": 0,
+      "value": "项未匹配，直接刷新"
+    },
+    {
+      "type": 1,
+      "value": "refreshed_ok"
+    },
+    {
+      "type": 0,
+      "value": "项成功/"
+    },
+    {
+      "type": 1,
+      "value": "refreshed_failed"
+    },
+    {
+      "type": 0,
+      "value": "项失败，管道"
+    },
+    {
+      "type": 1,
+      "value": "pipeline_ok"
+    },
+    {
+      "type": 0,
+      "value": "项成功/"
+    },
+    {
+      "type": 1,
+      "value": "pipeline_failed"
+    },
+    {
+      "type": 0,
+      "value": "项失败"
+    }
+  ],
+  "web.admin.common.jobHistory.subtitle": [
+    {
+      "type": 0,
+      "value": "所有类型的近期后台作业。"
+    }
+  ],
+  "web.admin.common.jobHistory.target.allLibraries": [
+    {
+      "type": 0,
+      "value": "所有媒体库"
+    }
+  ],
+  "web.admin.common.jobHistory.target.catalogSeed": [
+    {
+      "type": 0,
+      "value": "目录种子"
+    }
+  ],
+  "web.admin.common.jobHistory.target.library": [
+    {
+      "type": 0,
+      "value": "“"
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "”"
+    }
+  ],
+  "web.admin.common.jobHistory.target.libraryCount": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "个媒体库"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.jobHistory.target.libraryNumber": [
+    {
+      "type": 0,
+      "value": "媒体库#"
+    },
+    {
+      "type": 1,
+      "value": "id"
+    }
+  ],
+  "web.admin.common.jobHistory.title": [
+    {
+      "type": 0,
+      "value": "作业历史"
+    }
+  ],
+  "web.admin.common.libraryEditor.advanced.chapterThumbnails": [
+    {
+      "type": 0,
+      "value": "生成章节缩略图"
+    }
+  ],
+  "web.admin.common.libraryEditor.advanced.chapterThumbnailsDescription": [
+    {
+      "type": 0,
+      "value": "将章节预览图存储在图片存储（本地磁盘或S3）中。没有缩略图时，章节标记和章节菜单仍可正常使用。"
+    }
+  ],
+  "web.admin.common.libraryEditor.advanced.chapterThumbnailsUnavailable": [
+    {
+      "type": 0,
+      "value": "必须先确保图片存储可用，才能开启此项。请在存储与数据库设置中检查。"
+    }
+  ],
+  "web.admin.common.libraryEditor.advanced.creditsDescription": [
+    {
+      "type": 0,
+      "value": "根据内嵌章节和接近结尾的画面，查找此媒体库中电影的片尾字幕。部分电影可能没有片尾字幕标记，或标记开始得较晚。需要在服务器设置中开启检测片尾字幕。"
+    }
+  ],
+  "web.admin.common.libraryEditor.advanced.creditsTitle": [
+    {
+      "type": 0,
+      "value": "检测片尾字幕标记（尽力而为）"
+    }
+  ],
+  "web.admin.common.libraryEditor.advanced.introCreditsDescription": [
+    {
+      "type": 0,
+      "value": "在后台对此媒体库中的集进行音频分析。如有内嵌的片头和片尾字幕章节，将直接使用。服务器设置中的检测片头和检测片尾字幕决定查找哪些标记。"
+    }
+  ],
+  "web.admin.common.libraryEditor.advanced.introCreditsMixedDescription": [
+    {
+      "type": 0,
+      "value": "在后台对此媒体库中的集进行音频分析。如有内嵌的片头和片尾字幕章节，将直接使用。电影仅检测片尾字幕，且为尽力而为。服务器设置中的检测片头和检测片尾字幕决定查找哪些标记。"
+    }
+  ],
+  "web.admin.common.libraryEditor.advanced.introCreditsTitle": [
+    {
+      "type": 0,
+      "value": "检测片头和片尾字幕标记"
+    }
+  ],
+  "web.admin.common.libraryEditor.advanced.trickplay": [
+    {
+      "type": 0,
+      "value": "生成拖动预览"
+    }
+  ],
+  "web.admin.common.libraryEditor.advanced.trickplayDescription": [
+    {
+      "type": 0,
+      "value": "在已配置的公共资源存储中生成播放器拖动进度时显示的缩略图。文件会在后台以低优先级处理。关闭此项会删除此媒体库的预览。"
+    }
+  ],
+  "web.admin.common.libraryEditor.advanced.trickplayGenerate": [
+    {
+      "type": 0,
+      "value": "使用FFmpeg生成缺失的预览"
+    }
+  ],
+  "web.admin.common.libraryEditor.advanced.trickplayGenerateDescription": [
+    {
+      "type": 0,
+      "value": "优先使用媒体文件旁现有的.trickplay和.bif附属文件。关闭此项则仅导入附属文件，跳过FFmpeg生成。"
+    }
+  ],
+  "web.admin.common.libraryEditor.advanced.trickplayUnavailable": [
+    {
+      "type": 0,
+      "value": "需要先设置公共资源存储，才能开启此项。"
+    }
+  ],
+  "web.admin.common.libraryEditor.boxSets.description": [
+    {
+      "type": 0,
+      "value": "将TMDB列在同一合集中的电影（例如哈利·波特系列）归入此媒体库中的一个系列电影。你的文件和观看记录保持不变。"
+    }
+  ],
+  "web.admin.common.libraryEditor.boxSets.inSearch": [
+    {
+      "type": 0,
+      "value": "在搜索中显示系列电影"
+    }
+  ],
+  "web.admin.common.libraryEditor.boxSets.inSearchHelp": [
+    {
+      "type": 0,
+      "value": "在搜索结果中先列出匹配的系列电影，再列出其中的电影。"
+    }
+  ],
+  "web.admin.common.libraryEditor.boxSets.lookupNote": [
+    {
+      "type": 0,
+      "value": "Silo查询到你的电影所属合集后，系列电影才会显示。查询会在你保存后在后台进行。"
+    }
+  ],
+  "web.admin.common.libraryEditor.boxSets.minMovies": [
+    {
+      "type": 0,
+      "value": "系列电影的最少电影数"
+    }
+  ],
+  "web.admin.common.libraryEditor.boxSets.minMoviesHelp": [
+    {
+      "type": 0,
+      "value": "此媒体库中至少需要有这么多部同一系列电影的电影。数量不足时，这些电影将单独显示。"
+    }
+  ],
+  "web.admin.common.libraryEditor.boxSets.title": [
+    {
+      "type": 0,
+      "value": "系列电影"
+    }
+  ],
+  "web.admin.common.libraryEditor.contentLevel.audiobook": [
+    {
+      "type": 0,
+      "value": "有声书"
+    }
+  ],
+  "web.admin.common.libraryEditor.contentLevel.ebook": [
+    {
+      "type": 0,
+      "value": "电子书"
+    }
+  ],
+  "web.admin.common.libraryEditor.contentLevel.episode": [
+    {
+      "type": 0,
+      "value": "集"
+    }
+  ],
+  "web.admin.common.libraryEditor.contentLevel.manga": [
+    {
+      "type": 0,
+      "value": "漫画"
+    }
+  ],
+  "web.admin.common.libraryEditor.contentLevel.movie": [
+    {
+      "type": 0,
+      "value": "电影"
+    }
+  ],
+  "web.admin.common.libraryEditor.contentLevel.podcast": [
+    {
+      "type": 0,
+      "value": "播客"
+    }
+  ],
+  "web.admin.common.libraryEditor.contentLevel.podcastEpisode": [
+    {
+      "type": 0,
+      "value": "播客单集"
+    }
+  ],
+  "web.admin.common.libraryEditor.contentLevel.season": [
+    {
+      "type": 0,
+      "value": "季"
+    }
+  ],
+  "web.admin.common.libraryEditor.contentLevel.series": [
+    {
+      "type": 0,
+      "value": "剧集"
+    }
+  ],
+  "web.admin.common.libraryEditor.dialog.addDescription": [
+    {
+      "type": 0,
+      "value": "使用服务器上的文件夹设置新的媒体库。"
+    }
+  ],
+  "web.admin.common.libraryEditor.dialog.addTitle": [
+    {
+      "type": 0,
+      "value": "添加媒体库"
+    }
+  ],
+  "web.admin.common.libraryEditor.dialog.create": [
+    {
+      "type": 0,
+      "value": "创建媒体库"
+    }
+  ],
+  "web.admin.common.libraryEditor.dialog.creating": [
+    {
+      "type": 0,
+      "value": "正在创建……"
+    }
+  ],
+  "web.admin.common.libraryEditor.dialog.editDescription": [
+    {
+      "type": 0,
+      "value": "配置“"
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "”的扫描和匹配方式。"
+    }
+  ],
+  "web.admin.common.libraryEditor.dialog.editTitle": [
+    {
+      "type": 0,
+      "value": "编辑媒体库"
+    }
+  ],
+  "web.admin.common.libraryEditor.dialog.saveChanges": [
+    {
+      "type": 0,
+      "value": "保存更改"
+    }
+  ],
+  "web.admin.common.libraryEditor.dialog.saving": [
+    {
+      "type": 0,
+      "value": "正在保存……"
+    }
+  ],
+  "web.admin.common.libraryEditor.errors.nameRequired": [
+    {
+      "type": 0,
+      "value": "请为此媒体库命名。"
+    }
+  ],
+  "web.admin.common.libraryEditor.errors.pathsRequired": [
+    {
+      "type": 0,
+      "value": "请至少添加一个要扫描的文件夹。"
+    }
+  ],
+  "web.admin.common.libraryEditor.folders.addPath": [
+    {
+      "type": 0,
+      "value": "添加路径"
+    }
+  ],
+  "web.admin.common.libraryEditor.folders.browse": [
+    {
+      "type": 0,
+      "value": "浏览"
+    }
+  ],
+  "web.admin.common.libraryEditor.folders.remove": [
+    {
+      "type": 0,
+      "value": "移除文件夹"
+    }
+  ],
+  "web.admin.common.libraryEditor.form.saving": [
+    {
+      "type": 0,
+      "value": "正在保存……"
+    }
+  ],
+  "web.admin.common.libraryEditor.general.enabled": [
+    {
+      "type": 0,
+      "value": "已启用"
+    }
+  ],
+  "web.admin.common.libraryEditor.general.enabledDescription": [
+    {
+      "type": 0,
+      "value": "已停用的媒体库不会在浏览中显示，扫描时也会跳过。"
+    }
+  ],
+  "web.admin.common.libraryEditor.general.name": [
+    {
+      "type": 0,
+      "value": "名称"
+    }
+  ],
+  "web.admin.common.libraryEditor.general.namePlaceholder": [
+    {
+      "type": 0,
+      "value": "例如：电影"
+    }
+  ],
+  "web.admin.common.libraryEditor.general.type": [
+    {
+      "type": 0,
+      "value": "类型"
+    }
+  ],
+  "web.admin.common.libraryEditor.general.typeChangeWarning": [
+    {
+      "type": 0,
+      "value": "更改现有媒体库的类型可能需要完整重新扫描以重新匹配项目。"
+    }
+  ],
+  "web.admin.common.libraryEditor.general.typeGroup": [
+    {
+      "type": 0,
+      "value": "媒体库类型"
+    }
+  ],
+  "web.admin.common.libraryEditor.matcher.ambiguous": [
+    {
+      "type": 0,
+      "value": "排名靠前的结果得分过于接近，无法自动选择。"
+    }
+  ],
+  "web.admin.common.libraryEditor.matcher.awaitingMatch": [
+    {
+      "type": 0,
+      "value": "等待首次匹配"
+    }
+  ],
+  "web.admin.common.libraryEditor.matcher.awaitingMatchFor": [
+    {
+      "type": 0,
+      "value": "等待首次匹配："
+    },
+    {
+      "type": 1,
+      "value": "identity"
+    }
+  ],
+  "web.admin.common.libraryEditor.matcher.belowFloor": [
+    {
+      "type": 0,
+      "value": "没有符合条件的结果达到最低得分。"
+    }
+  ],
+  "web.admin.common.libraryEditor.matcher.description": [
+    {
+      "type": 0,
+      "value": "仍需匹配提供商的待处理和已搁置项目。"
+    }
+  ],
+  "web.admin.common.libraryEditor.matcher.library": [
+    {
+      "type": 0,
+      "value": "媒体库"
+    }
+  ],
+  "web.admin.common.libraryEditor.matcher.libraryFallback": [
+    {
+      "type": 0,
+      "value": "媒体库"
+    },
+    {
+      "type": 1,
+      "value": "id"
+    }
+  ],
+  "web.admin.common.libraryEditor.matcher.loneCandidate": [
+    {
+      "type": 0,
+      "value": "只有一个结果且无其他依据确认时，需要更高的得分。"
+    }
+  ],
+  "web.admin.common.libraryEditor.matcher.matchedTitle": [
+    {
+      "type": 0,
+      "value": "匹配“"
+    },
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": "”"
+    }
+  ],
+  "web.admin.common.libraryEditor.matcher.next": [
+    {
+      "type": 0,
+      "value": "下一页"
+    }
+  ],
+  "web.admin.common.libraryEditor.matcher.noDetails": [
+    {
+      "type": 0,
+      "value": "没有队列项目详情。"
+    }
+  ],
+  "web.admin.common.libraryEditor.matcher.page": [
+    {
+      "type": 0,
+      "value": "第"
+    },
+    {
+      "type": 1,
+      "value": "page"
+    },
+    {
+      "type": 0,
+      "value": "页"
+    }
+  ],
+  "web.admin.common.libraryEditor.matcher.parked": [
+    {
+      "type": 0,
+      "value": "已搁置"
+    }
+  ],
+  "web.admin.common.libraryEditor.matcher.pending": [
+    {
+      "type": 0,
+      "value": "待处理"
+    }
+  ],
+  "web.admin.common.libraryEditor.matcher.previous": [
+    {
+      "type": 0,
+      "value": "上一页"
+    }
+  ],
+  "web.admin.common.libraryEditor.matcher.retryNow": [
+    {
+      "type": 0,
+      "value": "立即重试"
+    }
+  ],
+  "web.admin.common.libraryEditor.matcher.runtimeMismatch": [
+    {
+      "type": 0,
+      "value": "电影的片长与视频文件的时长相差过大。"
+    }
+  ],
+  "web.admin.common.libraryEditor.matcher.score": [
+    {
+      "type": 0,
+      "value": "得分"
+    },
+    {
+      "type": 1,
+      "value": "score"
+    }
+  ],
+  "web.admin.common.libraryEditor.matcher.scoreOfBar": [
+    {
+      "type": 0,
+      "value": "得分"
+    },
+    {
+      "type": 1,
+      "value": "score"
+    },
+    {
+      "type": 0,
+      "value": "/"
+    },
+    {
+      "type": 1,
+      "value": "bar"
+    }
+  ],
+  "web.admin.common.libraryEditor.matcher.stateParked": [
+    {
+      "type": 0,
+      "value": "已搁置"
+    }
+  ],
+  "web.admin.common.libraryEditor.matcher.statePending": [
+    {
+      "type": 0,
+      "value": "待处理"
+    }
+  ],
+  "web.admin.common.libraryEditor.matcher.title": [
+    {
+      "type": 0,
+      "value": "元数据匹配器"
+    }
+  ],
+  "web.admin.common.libraryEditor.matcher.trustedIdMissing": [
+    {
+      "type": 0,
+      "value": "没有结果带有此项目设置的提供商ID。"
+    }
+  ],
+  "web.admin.common.libraryEditor.matcher.via": [
+    {
+      "type": 0,
+      "value": "来源："
+    },
+    {
+      "type": 1,
+      "value": "sources"
+    }
+  ],
+  "web.admin.common.libraryEditor.matcher.yearMismatch": [
+    {
+      "type": 0,
+      "value": "最佳结果的年份与项目年份相差超过2年。"
+    }
+  ],
+  "web.admin.common.libraryEditor.metadata.autoTranslate": [
+    {
+      "type": 0,
+      "value": "自动翻译简介"
+    }
+  ],
+  "web.admin.common.libraryEditor.metadata.autoTranslateHelp": [
+    {
+      "type": 0,
+      "value": "当提供商没有此媒体库语言的翻译时，在每次刷新后使用AI翻译简介。需要在管理设置 → AI中开启AI简介翻译。"
+    }
+  ],
+  "web.admin.common.libraryEditor.metadata.episodeOrder": [
+    {
+      "type": 0,
+      "value": "分集顺序"
+    }
+  ],
+  "web.admin.common.libraryEditor.metadata.episodeOrderChange": [
+    {
+      "type": 0,
+      "value": "保存新顺序会刷新此媒体库的剧集，并为其集重新编号。观看记录会随每一集保留。"
+    }
+  ],
+  "web.admin.common.libraryEditor.metadata.episodeOrderFallback": [
+    {
+      "type": 0,
+      "value": "当"
+    },
+    {
+      "type": 1,
+      "value": "provider"
+    },
+    {
+      "type": 0,
+      "value": "没有某部剧集的集信息时，Silo会改用"
+    },
+    {
+      "type": 1,
+      "value": "other"
+    },
+    {
+      "type": 0,
+      "value": "的顺序。"
+    }
+  ],
+  "web.admin.common.libraryEditor.metadata.episodeOrderHelp": [
+    {
+      "type": 0,
+      "value": "此媒体库的剧集遵循哪个提供商的季和集编号。文件名也按此顺序解析。"
+    }
+  ],
+  "web.admin.common.libraryEditor.metadata.episodeOrderNoFallback": [
+    {
+      "type": 1,
+      "value": "other"
+    },
+    {
+      "type": 0,
+      "value": "已关闭集元数据，因此"
+    },
+    {
+      "type": 1,
+      "value": "provider"
+    },
+    {
+      "type": 0,
+      "value": "无法识别的剧集将保留其文件名中的编号。"
+    }
+  ],
+  "web.admin.common.libraryEditor.metadata.episodeOrderOverride": [
+    {
+      "type": 0,
+      "value": "任何剧集都可以在其页面中覆盖此设置：管理→分集顺序。"
+    }
+  ],
+  "web.admin.common.libraryEditor.metadata.language": [
+    {
+      "type": 0,
+      "value": "元数据语言"
+    }
+  ],
+  "web.admin.common.libraryEditor.metadata.languageHelp": [
+    {
+      "type": 0,
+      "value": "从提供商获取的标题、简介和图片的首选语言。"
+    }
+  ],
+  "web.admin.common.libraryEditor.metadata.loadingProviders": [
+    {
+      "type": 0,
+      "value": "正在加载提供商……"
+    }
+  ],
+  "web.admin.common.libraryEditor.metadata.localMetadata": [
+    {
+      "type": 0,
+      "value": "本地元数据（NFO + 图片）"
+    }
+  ],
+  "web.admin.common.libraryEditor.metadata.localMetadataDescription": [
+    {
+      "type": 0,
+      "value": "读取保存在媒体旁的.nfo文件和图片。它在每个层级都最先运行，因此其值优先于远程提供商；你在编辑项目时锁定的字段优先于两者。"
+    }
+  ],
+  "web.admin.common.libraryEditor.metadata.noProviders": [
+    {
+      "type": 0,
+      "value": "未安装元数据提供商插件。请在管理 → 插件中安装一个，以获取图片和简介。"
+    }
+  ],
+  "web.admin.common.libraryEditor.metadata.noRemoteProviders": [
+    {
+      "type": 0,
+      "value": "未安装远程元数据提供商插件。请在管理 → 插件中安装一个，以获取图片和简介。"
+    }
+  ],
+  "web.admin.common.libraryEditor.metadata.providerPriority": [
+    {
+      "type": 0,
+      "value": "提供商优先级"
+    }
+  ],
+  "web.admin.common.libraryEditor.metadata.providerPriorityHelp": [
+    {
+      "type": 0,
+      "value": "本地元数据始终最先使用。远程提供商按从上到下的顺序查询，并补充仍缺失的内容。取消勾选某个提供商即可在该层级跳过它。"
+    }
+  ],
+  "web.admin.common.libraryEditor.metadata.trailerKinds": [
+    {
+      "type": 0,
+      "value": "预告片和花絮类型"
+    }
+  ],
+  "web.admin.common.libraryEditor.metadata.trailerKindsGroup": [
+    {
+      "type": 0,
+      "value": "预告片和花絮类型"
+    }
+  ],
+  "web.admin.common.libraryEditor.metadata.trailerKindsHelp": [
+    {
+      "type": 0,
+      "value": "刷新时从元数据提供商获取的视频类型。全部取消勾选即可为此媒体库停用远程预告片。"
+    }
+  ],
+  "web.admin.common.libraryEditor.monitoring.description": [
+    {
+      "type": 0,
+      "value": "此媒体库的文件发生变化时自动扫描。"
+    }
+  ],
+  "web.admin.common.libraryEditor.monitoring.serverOff": [
+    {
+      "type": 0,
+      "value": "实时监控已在整个服务器上关闭。请在"
+    },
+    {
+      "type": 8,
+      "value": "link",
+      "children": [
+        {
+          "type": 0,
+          "value": "设置 → 媒体库与元数据"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": "中开启。"
+    }
+  ],
+  "web.admin.common.libraryEditor.monitoring.title": [
+    {
+      "type": 0,
+      "value": "实时监控"
+    }
+  ],
+  "web.admin.common.libraryEditor.monitoringBadge.label": [
+    {
+      "type": 0,
+      "value": "监控："
+    },
+    {
+      "type": 1,
+      "value": "state"
+    }
+  ],
+  "web.admin.common.libraryEditor.monitoringBadge.srDetail": [
+    {
+      "type": 0,
+      "value": "。"
+    },
+    {
+      "type": 1,
+      "value": "detail"
+    }
+  ],
+  "web.admin.common.libraryEditor.monitoringBadge.title": [
+    {
+      "type": 0,
+      "value": "实时监控："
+    },
+    {
+      "type": 1,
+      "value": "state"
+    }
+  ],
+  "web.admin.common.libraryEditor.monitoringState.error": [
+    {
+      "type": 0,
+      "value": "错误"
+    }
+  ],
+  "web.admin.common.libraryEditor.monitoringState.libraryDisabled": [
+    {
+      "type": 0,
+      "value": "媒体库已停用"
+    }
+  ],
+  "web.admin.common.libraryEditor.monitoringState.limitReached": [
+    {
+      "type": 0,
+      "value": "已达到监视上限"
+    }
+  ],
+  "web.admin.common.libraryEditor.monitoringState.monitoring": [
+    {
+      "type": 0,
+      "value": "监控中"
+    }
+  ],
+  "web.admin.common.libraryEditor.monitoringState.monitoringOff": [
+    {
+      "type": 0,
+      "value": "关闭"
+    }
+  ],
+  "web.admin.common.libraryEditor.monitoringState.notReporting": [
+    {
+      "type": 0,
+      "value": "未报告"
+    }
+  ],
+  "web.admin.common.libraryEditor.monitoringState.rootUnavailable": [
+    {
+      "type": 0,
+      "value": "文件夹不可用"
+    }
+  ],
+  "web.admin.common.libraryEditor.monitoringState.serverDisabled": [
+    {
+      "type": 0,
+      "value": "已在整个服务器关闭"
+    }
+  ],
+  "web.admin.common.libraryEditor.monitoringState.starting": [
+    {
+      "type": 0,
+      "value": "正在启动"
+    }
+  ],
+  "web.admin.common.libraryEditor.monitoringState.unsupportedFilesystem": [
+    {
+      "type": 0,
+      "value": "不支持的文件系统"
+    }
+  ],
+  "web.admin.common.libraryEditor.monitoringState.unsupportedPlatform": [
+    {
+      "type": 0,
+      "value": "不支持的平台"
+    }
+  ],
+  "web.admin.common.libraryEditor.monitoringStatus.folders": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "正在监控"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "个文件夹"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.libraryEditor.monitoringStatus.foldersWithBackend": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "正在监控"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "个文件夹（"
+            },
+            {
+              "type": 1,
+              "value": "backend"
+            },
+            {
+              "type": 0,
+              "value": "）"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.libraryEditor.monitoringStatus.line": [
+    {
+      "type": 0,
+      "value": "状态："
+    },
+    {
+      "type": 1,
+      "value": "status"
+    }
+  ],
+  "web.admin.common.libraryEditor.monitoringStatus.withDetail": [
+    {
+      "type": 1,
+      "value": "summary"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 1,
+      "value": "detail"
+    }
+  ],
+  "web.admin.common.libraryEditor.poster.alt": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "海报"
+    }
+  ],
+  "web.admin.common.libraryEditor.poster.label": [
+    {
+      "type": 0,
+      "value": "海报"
+    }
+  ],
+  "web.admin.common.libraryEditor.poster.remove": [
+    {
+      "type": 0,
+      "value": "移除海报"
+    }
+  ],
+  "web.admin.common.libraryEditor.poster.replace": [
+    {
+      "type": 0,
+      "value": "替换"
+    }
+  ],
+  "web.admin.common.libraryEditor.poster.upload": [
+    {
+      "type": 0,
+      "value": "上传"
+    }
+  ],
+  "web.admin.common.libraryEditor.refresh.allDescription": [
+    {
+      "type": 0,
+      "value": "从提供商重新获取每个项目，包括标题、图片、季和集。大型媒体库可能需要数小时。已锁定的字段和图片保持不变。"
+    }
+  ],
+  "web.admin.common.libraryEditor.refresh.allTitle": [
+    {
+      "type": 0,
+      "value": "刷新所有元数据"
+    }
+  ],
+  "web.admin.common.libraryEditor.refresh.description": [
+    {
+      "type": 0,
+      "value": "选择要从元数据提供商刷新"
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "的哪些内容。"
+    }
+  ],
+  "web.admin.common.libraryEditor.refresh.descriptionUnnamed": [
+    {
+      "type": 0,
+      "value": "选择要从元数据提供商刷新此媒体库的哪些内容。"
+    }
+  ],
+  "web.admin.common.libraryEditor.refresh.missingDescription": [
+    {
+      "type": 0,
+      "value": "刷新从未刷新过、缺少简介或图片，或上次刷新失败的已匹配项目。"
+    }
+  ],
+  "web.admin.common.libraryEditor.refresh.missingTitle": [
+    {
+      "type": 0,
+      "value": "刷新缺失的元数据"
+    }
+  ],
+  "web.admin.common.libraryEditor.refresh.title": [
+    {
+      "type": 0,
+      "value": "刷新媒体库元数据"
+    }
+  ],
+  "web.admin.common.libraryEditor.section.advanced": [
+    {
+      "type": 0,
+      "value": "高级"
+    }
+  ],
+  "web.admin.common.libraryEditor.section.advancedDescription": [
+    {
+      "type": 0,
+      "value": "此媒体库的可选后台处理。"
+    }
+  ],
+  "web.admin.common.libraryEditor.section.folders": [
+    {
+      "type": 0,
+      "value": "文件夹"
+    }
+  ],
+  "web.admin.common.libraryEditor.section.foldersDescription": [
+    {
+      "type": 0,
+      "value": "Silo会扫描这些文件夹中的媒体，并监控其变化。"
+    }
+  ],
+  "web.admin.common.libraryEditor.section.general": [
+    {
+      "type": 0,
+      "value": "常规"
+    }
+  ],
+  "web.admin.common.libraryEditor.section.generalDescription": [
+    {
+      "type": 0,
+      "value": "为此媒体库命名，并选择其包含的媒体类型。"
+    }
+  ],
+  "web.admin.common.libraryEditor.section.metadata": [
+    {
+      "type": 0,
+      "value": "元数据"
+    }
+  ],
+  "web.admin.common.libraryEditor.section.metadataDescription": [
+    {
+      "type": 0,
+      "value": "控制图片和简介的来源及语言。"
+    }
+  ],
+  "web.admin.common.libraryEditor.translate.description": [
+    {
+      "type": 0,
+      "value": "翻译此媒体库中所选语言缺失的每条简介和标语，包括季和集的简介。已有该语言的简介会保留。否则，观看者会在浏览时获得翻译。"
+    }
+  ],
+  "web.admin.common.libraryEditor.translate.failed": [
+    {
+      "type": 0,
+      "value": "媒体库翻译失败。"
+    }
+  ],
+  "web.admin.common.libraryEditor.translate.finished": [
+    {
+      "type": 0,
+      "value": "媒体库翻译已完成。"
+    }
+  ],
+  "web.admin.common.libraryEditor.translate.language": [
+    {
+      "type": 0,
+      "value": "语言"
+    }
+  ],
+  "web.admin.common.libraryEditor.translate.pickLanguage": [
+    {
+      "type": 0,
+      "value": "请先选择目标语言。"
+    }
+  ],
+  "web.admin.common.libraryEditor.translate.queued": [
+    {
+      "type": 0,
+      "value": "已排队"
+    }
+  ],
+  "web.admin.common.libraryEditor.translate.selectLanguage": [
+    {
+      "type": 0,
+      "value": "选择……"
+    }
+  ],
+  "web.admin.common.libraryEditor.translate.starting": [
+    {
+      "type": 0,
+      "value": "正在启动……"
+    }
+  ],
+  "web.admin.common.libraryEditor.translate.statusWithLanguage": [
+    {
+      "type": 1,
+      "value": "language"
+    },
+    {
+      "type": 0,
+      "value": "："
+    },
+    {
+      "type": 1,
+      "value": "status"
+    }
+  ],
+  "web.admin.common.libraryEditor.translate.statusWithPercent": [
+    {
+      "type": 1,
+      "value": "status"
+    },
+    {
+      "type": 0,
+      "value": "（"
+    },
+    {
+      "type": 1,
+      "value": "percent"
+    },
+    {
+      "type": 0,
+      "value": "%）"
+    }
+  ],
+  "web.admin.common.libraryEditor.translate.stop": [
+    {
+      "type": 0,
+      "value": "停止"
+    }
+  ],
+  "web.admin.common.libraryEditor.translate.title": [
+    {
+      "type": 0,
+      "value": "翻译媒体库简介"
+    }
+  ],
+  "web.admin.common.libraryEditor.translate.translate": [
+    {
+      "type": 0,
+      "value": "翻译"
+    }
+  ],
+  "web.admin.common.libraryEditor.type.audiobooks": [
+    {
+      "type": 0,
+      "value": "有声书"
+    }
+  ],
+  "web.admin.common.libraryEditor.type.ebooks": [
+    {
+      "type": 0,
+      "value": "电子书"
+    }
+  ],
+  "web.admin.common.libraryEditor.type.manga": [
+    {
+      "type": 0,
+      "value": "漫画"
+    }
+  ],
+  "web.admin.common.libraryEditor.type.mixed": [
+    {
+      "type": 0,
+      "value": "混合"
+    }
+  ],
+  "web.admin.common.libraryEditor.type.movies": [
+    {
+      "type": 0,
+      "value": "电影"
+    }
+  ],
+  "web.admin.common.libraryEditor.type.podcasts": [
+    {
+      "type": 0,
+      "value": "播客"
+    }
+  ],
+  "web.admin.common.libraryEditor.type.series": [
+    {
+      "type": 0,
+      "value": "剧集"
+    }
+  ],
+  "web.admin.common.scans.entireLibrary": [
+    {
+      "type": 0,
+      "value": "整个媒体库"
+    }
+  ],
+  "web.admin.common.scans.mode.file": [
+    {
+      "type": 0,
+      "value": "单文件扫描"
+    }
+  ],
+  "web.admin.common.scans.mode.library": [
+    {
+      "type": 0,
+      "value": "完整媒体库扫描"
+    }
+  ],
+  "web.admin.common.scans.mode.subtree": [
+    {
+      "type": 0,
+      "value": "子文件夹扫描"
+    }
+  ],
+  "web.admin.common.scans.processingFiles": [
+    {
+      "type": 0,
+      "value": "正在处理文件"
+    }
+  ],
+  "web.admin.common.scans.progress": [
+    {
+      "type": 1,
+      "value": "message"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 1,
+      "value": "processed"
+    },
+    {
+      "type": 0,
+      "value": " / "
+    },
+    {
+      "type": 1,
+      "value": "total"
+    },
+    {
+      "type": 0,
+      "value": "（"
+    },
+    {
+      "type": 1,
+      "value": "percent"
+    },
+    {
+      "type": 0,
+      "value": "%）"
+    }
+  ],
+  "web.admin.common.scans.started": [
+    {
+      "type": 0,
+      "value": "已开始"
+    }
+  ],
+  "web.admin.common.scans.startedDaysAgo": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "天前开始"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.scans.startedHoursAgo": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": "小时前开始"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.scans.startedJustNow": [
+    {
+      "type": 0,
+      "value": "刚刚开始"
+    }
+  ],
+  "web.admin.common.scans.startedMinutesAgo": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": "分钟前开始"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.scans.trigger.autoscan": [
+    {
+      "type": 0,
+      "value": "Autoscan"
+    }
+  ],
+  "web.admin.common.scans.trigger.created": [
+    {
+      "type": 0,
+      "value": "已创建"
+    }
+  ],
+  "web.admin.common.scans.trigger.fileChange": [
+    {
+      "type": 0,
+      "value": "文件更改"
+    }
+  ],
+  "web.admin.common.scans.trigger.manual": [
+    {
+      "type": 0,
+      "value": "手动"
+    }
+  ],
+  "web.admin.common.scans.trigger.scheduled": [
+    {
+      "type": 0,
+      "value": "计划"
+    }
+  ],
+  "web.admin.common.scans.trigger.updated": [
+    {
+      "type": 0,
+      "value": "已更新"
+    }
+  ],
   "web.admin.common.serverActivity.connecting": [
     {
       "type": 0,
@@ -16971,6 +18859,2505 @@
       "value": "跟踪器不支持"
     }
   ],
+  "web.admin.libraries.activeWork.cancelRefresh": [
+    {
+      "type": 0,
+      "value": "取消元数据刷新"
+    }
+  ],
+  "web.admin.libraries.activeWork.cancelScans": [
+    {
+      "type": 0,
+      "value": "取消媒体库扫描"
+    }
+  ],
+  "web.admin.libraries.activeWork.metadata": [
+    {
+      "type": 0,
+      "value": "元数据"
+    }
+  ],
+  "web.admin.libraries.activeWork.refreshQueued": [
+    {
+      "type": 0,
+      "value": "元数据刷新已加入队列"
+    }
+  ],
+  "web.admin.libraries.activeWork.scan": [
+    {
+      "type": 0,
+      "value": "扫描"
+    }
+  ],
+  "web.admin.libraries.activeWork.showAll": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "显示全部"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "项"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.activity.emptyDescription": [
+    {
+      "type": 0,
+      "value": "扫描和元数据刷新运行时会显示在这里。"
+    }
+  ],
+  "web.admin.libraries.activity.emptyTitle": [
+    {
+      "type": 0,
+      "value": "没有进行中的扫描或刷新"
+    }
+  ],
+  "web.admin.libraries.activity.filterAll": [
+    {
+      "type": 0,
+      "value": "全部（"
+    },
+    {
+      "type": 1,
+      "value": "count"
+    },
+    {
+      "type": 0,
+      "value": "）"
+    }
+  ],
+  "web.admin.libraries.activity.hideQueue": [
+    {
+      "type": 0,
+      "value": "隐藏队列"
+    }
+  ],
+  "web.admin.libraries.activity.moreLibraries": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "另有"
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": "个媒体库"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.activity.refreshSectionTitle": [
+    {
+      "type": 0,
+      "value": "元数据刷新"
+    }
+  ],
+  "web.admin.libraries.activity.refreshingMetadata": [
+    {
+      "type": 0,
+      "value": "正在刷新元数据"
+    }
+  ],
+  "web.admin.libraries.activity.viewQueue": [
+    {
+      "type": 0,
+      "value": "查看队列"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.confidence.high": [
+    {
+      "type": 0,
+      "value": "高"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.confidence.low": [
+    {
+      "type": 0,
+      "value": "低"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.confidence.medium": [
+    {
+      "type": 0,
+      "value": "中"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.description": [
+    {
+      "type": 0,
+      "value": "这些扫描根目录仍会显示，但不会进入无人值守的元数据匹配。"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.empty": [
+    {
+      "type": 0,
+      "value": "此媒体库没有存疑根目录。"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.evidence.ancestorPromotions": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "次上级文件夹提升"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.evidence.folderIds": [
+    {
+      "type": 0,
+      "value": "文件夹含ID"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.evidence.movieFiles": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "个电影形式的文件"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.evidence.noFolderIds": [
+    {
+      "type": 0,
+      "value": "文件夹无ID"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.evidence.seasonFiles": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "个按季组织的文件"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.evidence.wrapperCollapses": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "次包装文件夹折叠"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.filterPlaceholder": [
+    {
+      "type": 0,
+      "value": "按路径、标题或示例文件筛选……"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.loadFailed": [
+    {
+      "type": 0,
+      "value": "无法加载此媒体库的存疑根目录。"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.loading": [
+    {
+      "type": 0,
+      "value": "正在加载此媒体库的存疑根目录。"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.noMatches": [
+    {
+      "type": 0,
+      "value": "没有符合筛选条件的存疑根目录。"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.override": [
+    {
+      "type": 0,
+      "value": "覆盖"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.resolve": [
+    {
+      "type": 0,
+      "value": "解决"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.resolveTitle": [
+    {
+      "type": 0,
+      "value": "打开匹配的项目，使用其拆分版本操作分开错误合并的文件"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.selectLibrary": [
+    {
+      "type": 0,
+      "value": "选择媒体库"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.showing": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "显示"
+            },
+            {
+              "type": 1,
+              "value": "shown"
+            },
+            {
+              "type": 0,
+              "value": "/"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "个存疑根目录"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.title": [
+    {
+      "type": 0,
+      "value": "存疑根目录"
+    }
+  ],
+  "web.admin.libraries.ambiguousRoots.unknownType": [
+    {
+      "type": 0,
+      "value": "未知"
+    }
+  ],
+  "web.admin.libraries.column.actions": [
+    {
+      "type": 0,
+      "value": "操作"
+    }
+  ],
+  "web.admin.libraries.column.confidence": [
+    {
+      "type": 0,
+      "value": "置信度"
+    }
+  ],
+  "web.admin.libraries.column.files": [
+    {
+      "type": 0,
+      "value": "文件"
+    }
+  ],
+  "web.admin.libraries.column.firstSeen": [
+    {
+      "type": 0,
+      "value": "首次发现"
+    }
+  ],
+  "web.admin.libraries.column.item": [
+    {
+      "type": 0,
+      "value": "项目"
+    }
+  ],
+  "web.admin.libraries.column.lastScanned": [
+    {
+      "type": 0,
+      "value": "上次扫描"
+    }
+  ],
+  "web.admin.libraries.column.lastSeen": [
+    {
+      "type": 0,
+      "value": "上次发现"
+    }
+  ],
+  "web.admin.libraries.column.library": [
+    {
+      "type": 0,
+      "value": "媒体库"
+    }
+  ],
+  "web.admin.libraries.column.name": [
+    {
+      "type": 0,
+      "value": "名称"
+    }
+  ],
+  "web.admin.libraries.column.paths": [
+    {
+      "type": 0,
+      "value": "路径"
+    }
+  ],
+  "web.admin.libraries.column.provider": [
+    {
+      "type": 0,
+      "value": "提供商"
+    }
+  ],
+  "web.admin.libraries.column.providerId": [
+    {
+      "type": 0,
+      "value": "提供商ID"
+    }
+  ],
+  "web.admin.libraries.column.reason": [
+    {
+      "type": 0,
+      "value": "原因"
+    }
+  ],
+  "web.admin.libraries.column.root": [
+    {
+      "type": 0,
+      "value": "根目录"
+    }
+  ],
+  "web.admin.libraries.column.status": [
+    {
+      "type": 0,
+      "value": "状态"
+    }
+  ],
+  "web.admin.libraries.column.title": [
+    {
+      "type": 0,
+      "value": "标题"
+    }
+  ],
+  "web.admin.libraries.column.type": [
+    {
+      "type": 0,
+      "value": "类型"
+    }
+  ],
+  "web.admin.libraries.column.year": [
+    {
+      "type": 0,
+      "value": "年份"
+    }
+  ],
+  "web.admin.libraries.deleteDialog.confirm": [
+    {
+      "type": 0,
+      "value": "删除"
+    }
+  ],
+  "web.admin.libraries.deleteDialog.description": [
+    {
+      "type": 0,
+      "value": "要删除媒体库“"
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "”吗？此操作无法撤销。"
+    }
+  ],
+  "web.admin.libraries.deleteDialog.title": [
+    {
+      "type": 0,
+      "value": "删除媒体库"
+    }
+  ],
+  "web.admin.libraries.emptyRootDialog.confirm": [
+    {
+      "type": 0,
+      "value": "确认"
+    }
+  ],
+  "web.admin.libraries.emptyRootDialog.description": [
+    {
+      "type": 0,
+      "value": "下次扫描“"
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "”时，是否移除可访问但仍为空的根目录中的项目？无法访问的根目录仍受保护。"
+    }
+  ],
+  "web.admin.libraries.emptyRootDialog.title": [
+    {
+      "type": 0,
+      "value": "确认清理空根目录"
+    }
+  ],
+  "web.admin.libraries.health.inspect": [
+    {
+      "type": 0,
+      "value": "检查"
+    }
+  ],
+  "web.admin.libraries.health.matcherEmpty": [
+    {
+      "type": 0,
+      "value": "元数据匹配队列中没有等待的项目。"
+    }
+  ],
+  "web.admin.libraries.health.skippedEmpty": [
+    {
+      "type": 0,
+      "value": "没有已跳过的根目录记录。"
+    }
+  ],
+  "web.admin.libraries.health.staleEmpty": [
+    {
+      "type": 0,
+      "value": "没有失效的外部ID记录。"
+    }
+  ],
+  "web.admin.libraries.list.confirmCleanupTitle": [
+    {
+      "type": 0,
+      "value": "确认清理缺失或为空的根目录"
+    }
+  ],
+  "web.admin.libraries.list.delete": [
+    {
+      "type": 0,
+      "value": "删除"
+    },
+    {
+      "type": 1,
+      "value": "name"
+    }
+  ],
+  "web.admin.libraries.list.disabled": [
+    {
+      "type": 0,
+      "value": "已禁用"
+    }
+  ],
+  "web.admin.libraries.list.dragToReorder": [
+    {
+      "type": 0,
+      "value": "拖动以重新排序"
+    }
+  ],
+  "web.admin.libraries.list.edit": [
+    {
+      "type": 0,
+      "value": "编辑"
+    },
+    {
+      "type": 1,
+      "value": "name"
+    }
+  ],
+  "web.admin.libraries.list.editAction": [
+    {
+      "type": 0,
+      "value": "编辑"
+    }
+  ],
+  "web.admin.libraries.list.empty": [
+    {
+      "type": 0,
+      "value": "尚未配置媒体库。"
+    }
+  ],
+  "web.admin.libraries.list.emptyRootGuarded": [
+    {
+      "type": 0,
+      "value": "空根目录已保护"
+    }
+  ],
+  "web.admin.libraries.list.enabled": [
+    {
+      "type": 0,
+      "value": "已启用"
+    }
+  ],
+  "web.admin.libraries.list.folderCount": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": "个文件夹"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.list.hidePaths": [
+    {
+      "type": 0,
+      "value": "隐藏路径"
+    }
+  ],
+  "web.admin.libraries.list.idle": [
+    {
+      "type": 0,
+      "value": "空闲"
+    }
+  ],
+  "web.admin.libraries.list.moreActions": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "的更多操作"
+    }
+  ],
+  "web.admin.libraries.list.moveDown": [
+    {
+      "type": 0,
+      "value": "下移"
+    }
+  ],
+  "web.admin.libraries.list.moveUp": [
+    {
+      "type": 0,
+      "value": "上移"
+    }
+  ],
+  "web.admin.libraries.list.neverScanned": [
+    {
+      "type": 0,
+      "value": "从未"
+    }
+  ],
+  "web.admin.libraries.list.partialScan": [
+    {
+      "type": 0,
+      "value": "部分扫描"
+    }
+  ],
+  "web.admin.libraries.list.refreshMetadataDescription": [
+    {
+      "type": 0,
+      "value": "补全缺失的元数据或替换全部元数据"
+    }
+  ],
+  "web.admin.libraries.list.rescanMetadata": [
+    {
+      "type": 0,
+      "value": "重新扫描元数据"
+    }
+  ],
+  "web.admin.libraries.list.rootUnreachable": [
+    {
+      "type": 0,
+      "value": "根目录无法访问"
+    }
+  ],
+  "web.admin.libraries.list.scanAction": [
+    {
+      "type": 0,
+      "value": "扫描"
+    }
+  ],
+  "web.admin.libraries.list.scanLibrary": [
+    {
+      "type": 0,
+      "value": "扫描媒体库"
+    }
+  ],
+  "web.admin.libraries.list.showPaths": [
+    {
+      "type": 0,
+      "value": "显示路径"
+    }
+  ],
+  "web.admin.libraries.list.stopAction": [
+    {
+      "type": 0,
+      "value": "停止"
+    }
+  ],
+  "web.admin.libraries.list.stopRefresh": [
+    {
+      "type": 0,
+      "value": "停止元数据刷新"
+    }
+  ],
+  "web.admin.libraries.list.stopScans": [
+    {
+      "type": 0,
+      "value": "停止媒体库扫描"
+    }
+  ],
+  "web.admin.libraries.list.verifyMounts": [
+    {
+      "type": 0,
+      "value": "验证挂载"
+    }
+  ],
+  "web.admin.libraries.list.verifyMountsDescription": [
+    {
+      "type": 0,
+      "value": "检查所有媒体库文件夹是否可访问"
+    }
+  ],
+  "web.admin.libraries.list.viewScansFor": [
+    {
+      "type": 0,
+      "value": "查看"
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "进行中的扫描"
+    }
+  ],
+  "web.admin.libraries.list.warningAt": [
+    {
+      "type": 0,
+      "value": "警告："
+    },
+    {
+      "type": 1,
+      "value": "time"
+    }
+  ],
+  "web.admin.libraries.loadMore": [
+    {
+      "type": 0,
+      "value": "加载更多"
+    }
+  ],
+  "web.admin.libraries.loadingMore": [
+    {
+      "type": 0,
+      "value": "正在加载……"
+    }
+  ],
+  "web.admin.libraries.match": [
+    {
+      "type": 0,
+      "value": "匹配"
+    }
+  ],
+  "web.admin.libraries.mountCheck.failure": [
+    {
+      "type": 1,
+      "value": "summary"
+    },
+    {
+      "type": 0,
+      "value": "："
+    },
+    {
+      "type": 1,
+      "value": "path"
+    }
+  ],
+  "web.admin.libraries.mountCheck.failureWithError": [
+    {
+      "type": 1,
+      "value": "summary"
+    },
+    {
+      "type": 0,
+      "value": "："
+    },
+    {
+      "type": 1,
+      "value": "path"
+    },
+    {
+      "type": 0,
+      "value": "（"
+    },
+    {
+      "type": 1,
+      "value": "error"
+    },
+    {
+      "type": 0,
+      "value": "）"
+    }
+  ],
+  "web.admin.libraries.page.addLibrary": [
+    {
+      "type": 0,
+      "value": "添加媒体库"
+    }
+  ],
+  "web.admin.libraries.page.catalogMaintenance": [
+    {
+      "type": 0,
+      "value": "目录维护"
+    }
+  ],
+  "web.admin.libraries.page.loadOlderRefreshJobs": [
+    {
+      "type": 0,
+      "value": "加载更早的刷新作业"
+    }
+  ],
+  "web.admin.libraries.page.loading": [
+    {
+      "type": 0,
+      "value": "正在加载媒体库……"
+    }
+  ],
+  "web.admin.libraries.page.scanAll": [
+    {
+      "type": 0,
+      "value": "扫描所有媒体库"
+    }
+  ],
+  "web.admin.libraries.page.subtitle": [
+    {
+      "type": 0,
+      "value": "管理媒体文件夹、监控扫描并解决匹配问题。"
+    }
+  ],
+  "web.admin.libraries.page.title": [
+    {
+      "type": 0,
+      "value": "媒体库"
+    }
+  ],
+  "web.admin.libraries.pagination.first": [
+    {
+      "type": 0,
+      "value": "第一页"
+    }
+  ],
+  "web.admin.libraries.pagination.last": [
+    {
+      "type": 0,
+      "value": "最后一页"
+    }
+  ],
+  "web.admin.libraries.pagination.next": [
+    {
+      "type": 0,
+      "value": "下一页"
+    }
+  ],
+  "web.admin.libraries.pagination.previous": [
+    {
+      "type": 0,
+      "value": "上一页"
+    }
+  ],
+  "web.admin.libraries.pagination.range": [
+    {
+      "type": 1,
+      "value": "start"
+    },
+    {
+      "type": 0,
+      "value": "–"
+    },
+    {
+      "type": 1,
+      "value": "end"
+    },
+    {
+      "type": 0,
+      "value": "，共"
+    },
+    {
+      "type": 1,
+      "value": "total"
+    }
+  ],
+  "web.admin.libraries.rootOverride.auto": [
+    {
+      "type": 0,
+      "value": "自动"
+    }
+  ],
+  "web.admin.libraries.rootOverride.description": [
+    {
+      "type": 0,
+      "value": "强制指定"
+    },
+    {
+      "type": 8,
+      "value": "code",
+      "children": [
+        {
+          "type": 1,
+          "value": "path"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": "的识别结果。"
+    }
+  ],
+  "web.admin.libraries.rootOverride.imdbId": [
+    {
+      "type": 0,
+      "value": "IMDb ID"
+    }
+  ],
+  "web.admin.libraries.rootOverride.movie": [
+    {
+      "type": 0,
+      "value": "电影"
+    }
+  ],
+  "web.admin.libraries.rootOverride.note": [
+    {
+      "type": 0,
+      "value": "备注"
+    }
+  ],
+  "web.admin.libraries.rootOverride.notePlaceholder": [
+    {
+      "type": 0,
+      "value": "设置此覆盖的原因"
+    }
+  ],
+  "web.admin.libraries.rootOverride.remove": [
+    {
+      "type": 0,
+      "value": "移除覆盖"
+    }
+  ],
+  "web.admin.libraries.rootOverride.save": [
+    {
+      "type": 0,
+      "value": "保存覆盖"
+    }
+  ],
+  "web.admin.libraries.rootOverride.series": [
+    {
+      "type": 0,
+      "value": "剧集"
+    }
+  ],
+  "web.admin.libraries.rootOverride.title": [
+    {
+      "type": 0,
+      "value": "根目录覆盖"
+    }
+  ],
+  "web.admin.libraries.rootOverride.titleLabel": [
+    {
+      "type": 0,
+      "value": "标题"
+    }
+  ],
+  "web.admin.libraries.rootOverride.titlePlaceholder": [
+    {
+      "type": 0,
+      "value": "强制标题"
+    }
+  ],
+  "web.admin.libraries.rootOverride.tmdbId": [
+    {
+      "type": 0,
+      "value": "TMDB ID"
+    }
+  ],
+  "web.admin.libraries.rootOverride.tvdbId": [
+    {
+      "type": 0,
+      "value": "TVDB ID"
+    }
+  ],
+  "web.admin.libraries.rootOverride.type": [
+    {
+      "type": 0,
+      "value": "类型"
+    }
+  ],
+  "web.admin.libraries.rootOverride.year": [
+    {
+      "type": 0,
+      "value": "年份"
+    }
+  ],
+  "web.admin.libraries.scanQueue.libraryFallback": [
+    {
+      "type": 0,
+      "value": "媒体库#"
+    },
+    {
+      "type": 1,
+      "value": "id"
+    }
+  ],
+  "web.admin.libraries.scanQueue.more": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "另有"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "项"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.scanQueue.moreQueued": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "另有"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "项排队中"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.scanQueue.showLess": [
+    {
+      "type": 0,
+      "value": "收起"
+    }
+  ],
+  "web.admin.libraries.scanQueue.title": [
+    {
+      "type": 0,
+      "value": "扫描队列"
+    }
+  ],
+  "web.admin.libraries.scanQueue.trigger": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "项扫描"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.scanQueue.waiting": [
+    {
+      "type": 0,
+      "value": "等待可用容量"
+    }
+  ],
+  "web.admin.libraries.scans.queued": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "项排队中"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.scans.running": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "项运行中"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.skippedRoots.description": [
+    {
+      "type": 0,
+      "value": "文件夹名称中（对于电影，还包括文件名中）没有提供商ID的根目录。"
+    }
+  ],
+  "web.admin.libraries.skippedRoots.filesAffected": [
+    {
+      "type": 0,
+      "value": "受影响的文件"
+    }
+  ],
+  "web.admin.libraries.skippedRoots.filterPlaceholder": [
+    {
+      "type": 0,
+      "value": "按路径、媒体库或原因筛选……"
+    }
+  ],
+  "web.admin.libraries.skippedRoots.loading": [
+    {
+      "type": 0,
+      "value": "正在加载……"
+    }
+  ],
+  "web.admin.libraries.skippedRoots.rootPath": [
+    {
+      "type": 0,
+      "value": "根目录路径"
+    }
+  ],
+  "web.admin.libraries.skippedRoots.sampleFile": [
+    {
+      "type": 0,
+      "value": "示例文件"
+    }
+  ],
+  "web.admin.libraries.skippedRoots.title": [
+    {
+      "type": 0,
+      "value": "故障排除"
+    }
+  ],
+  "web.admin.libraries.staleIds.description": [
+    {
+      "type": 0,
+      "value": "这些提供商ID已无法解析；在重新匹配之前，元数据刷新将会失败。按最近发现时间排序。"
+    }
+  ],
+  "web.admin.libraries.staleIds.filterPlaceholder": [
+    {
+      "type": 0,
+      "value": "按标题、提供商或ID筛选……"
+    }
+  ],
+  "web.admin.libraries.staleIds.showing": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "正在显示"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "个失效ID"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.staleIds.tableLabel": [
+    {
+      "type": 0,
+      "value": "失效的外部ID"
+    }
+  ],
+  "web.admin.libraries.staleIds.title": [
+    {
+      "type": 0,
+      "value": "失效的外部ID"
+    }
+  ],
+  "web.admin.libraries.tabs.activeCount": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": "项进行中"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.tabs.activity": [
+    {
+      "type": 0,
+      "value": "扫描活动"
+    }
+  ],
+  "web.admin.libraries.tabs.health": [
+    {
+      "type": 0,
+      "value": "目录健康"
+    }
+  ],
+  "web.admin.libraries.tabs.libraries": [
+    {
+      "type": 0,
+      "value": "媒体库"
+    }
+  ],
+  "web.admin.libraries.toast.cancelJobFailed": [
+    {
+      "type": 0,
+      "value": "无法取消作业"
+    }
+  ],
+  "web.admin.libraries.toast.cancellationRequested": [
+    {
+      "type": 0,
+      "value": "已请求取消"
+    }
+  ],
+  "web.admin.libraries.toast.cleanupConfirmFailed": [
+    {
+      "type": 0,
+      "value": "无法确认清理"
+    }
+  ],
+  "web.admin.libraries.toast.cleanupConfirmed": [
+    {
+      "type": 0,
+      "value": "已确认在下次空根目录扫描时删除"
+    }
+  ],
+  "web.admin.libraries.toast.deleteFailed": [
+    {
+      "type": 0,
+      "value": "无法删除"
+    }
+  ],
+  "web.admin.libraries.toast.deletionStarted": [
+    {
+      "type": 0,
+      "value": "已开始删除媒体库"
+    }
+  ],
+  "web.admin.libraries.toast.exportLinkSaved": [
+    {
+      "type": 0,
+      "value": "已保存7天有效的下载链接"
+    }
+  ],
+  "web.admin.libraries.toast.exportPublishFailed": [
+    {
+      "type": 0,
+      "value": "无法发布目录导出"
+    }
+  ],
+  "web.admin.libraries.toast.exportQueueFailed": [
+    {
+      "type": 0,
+      "value": "无法将目录导出加入队列"
+    }
+  ],
+  "web.admin.libraries.toast.exportQueued": [
+    {
+      "type": 0,
+      "value": "目录导出已加入队列"
+    }
+  ],
+  "web.admin.libraries.toast.fullRefreshQueued": [
+    {
+      "type": 0,
+      "value": "完整元数据刷新已加入队列"
+    }
+  ],
+  "web.admin.libraries.toast.ignoreFailed": [
+    {
+      "type": 0,
+      "value": "无法忽略项目"
+    }
+  ],
+  "web.admin.libraries.toast.ignored": [
+    {
+      "type": 0,
+      "value": "已忽略"
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
+  "web.admin.libraries.toast.ignoredDescription": [
+    {
+      "type": 0,
+      "value": "Silo不会再尝试匹配它。你可以在已忽略视图中恢复它。"
+    }
+  ],
+  "web.admin.libraries.toast.importFailed": [
+    {
+      "type": 0,
+      "value": "无法导入目录种子"
+    }
+  ],
+  "web.admin.libraries.toast.importQueued": [
+    {
+      "type": 0,
+      "value": "目录导入已加入队列"
+    }
+  ],
+  "web.admin.libraries.toast.imported": [
+    {
+      "type": 0,
+      "value": "目录已导入："
+    },
+    {
+      "type": 1,
+      "value": "items"
+    },
+    {
+      "type": 0,
+      "value": "，"
+    },
+    {
+      "type": 1,
+      "value": "files"
+    }
+  ],
+  "web.admin.libraries.toast.importedFiles": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "个文件"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.toast.importedItems": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "个项目"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.libraries.toast.libraryCreated": [
+    {
+      "type": 0,
+      "value": "已创建媒体库"
+    }
+  ],
+  "web.admin.libraries.toast.libraryUpdated": [
+    {
+      "type": 0,
+      "value": "已更新媒体库"
+    }
+  ],
+  "web.admin.libraries.toast.matcherBacklogFailed": [
+    {
+      "type": 0,
+      "value": "无法重建元数据匹配积压队列"
+    }
+  ],
+  "web.admin.libraries.toast.matcherBacklogQueued": [
+    {
+      "type": 0,
+      "value": "元数据匹配积压已加入队列"
+    }
+  ],
+  "web.admin.libraries.toast.mountCheckFailed": [
+    {
+      "type": 0,
+      "value": "挂载检查失败"
+    }
+  ],
+  "web.admin.libraries.toast.mountCheckPassed": [
+    {
+      "type": 0,
+      "value": "挂载检查通过"
+    }
+  ],
+  "web.admin.libraries.toast.mountCheckUnreachable": [
+    {
+      "type": 0,
+      "value": "挂载检查发现无法访问的根目录"
+    }
+  ],
+  "web.admin.libraries.toast.posterRemoveFailed": [
+    {
+      "type": 0,
+      "value": "无法移除海报"
+    }
+  ],
+  "web.admin.libraries.toast.posterRemoved": [
+    {
+      "type": 0,
+      "value": "已移除媒体库海报"
+    }
+  ],
+  "web.admin.libraries.toast.posterUpdated": [
+    {
+      "type": 0,
+      "value": "已更新媒体库海报"
+    }
+  ],
+  "web.admin.libraries.toast.posterUploadFailed": [
+    {
+      "type": 0,
+      "value": "无法上传海报"
+    }
+  ],
+  "web.admin.libraries.toast.providerChainFailed": [
+    {
+      "type": 0,
+      "value": "无法更新提供商链"
+    }
+  ],
+  "web.admin.libraries.toast.providerChainUpdated": [
+    {
+      "type": 0,
+      "value": "已更新提供商链"
+    }
+  ],
+  "web.admin.libraries.toast.refreshFailed": [
+    {
+      "type": 0,
+      "value": "刷新失败"
+    }
+  ],
+  "web.admin.libraries.toast.refreshQueued": [
+    {
+      "type": 0,
+      "value": "元数据刷新已加入队列"
+    }
+  ],
+  "web.admin.libraries.toast.reorderFailed": [
+    {
+      "type": 0,
+      "value": "无法重新排序媒体库"
+    }
+  ],
+  "web.admin.libraries.toast.restoreFailed": [
+    {
+      "type": 0,
+      "value": "无法恢复项目"
+    }
+  ],
+  "web.admin.libraries.toast.restored": [
+    {
+      "type": 0,
+      "value": "已恢复"
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
+  "web.admin.libraries.toast.restoredDescription": [
+    {
+      "type": 0,
+      "value": "它已回到未匹配列表，Silo将再次尝试匹配它。"
+    }
+  ],
+  "web.admin.libraries.toast.rootOverrideRemoveFailed": [
+    {
+      "type": 0,
+      "value": "无法移除根目录覆盖设置"
+    }
+  ],
+  "web.admin.libraries.toast.rootOverrideRemoved": [
+    {
+      "type": 0,
+      "value": "已移除根目录覆盖设置"
+    }
+  ],
+  "web.admin.libraries.toast.rootOverrideSaveFailed": [
+    {
+      "type": 0,
+      "value": "无法保存根目录覆盖设置"
+    }
+  ],
+  "web.admin.libraries.toast.rootOverrideSaved": [
+    {
+      "type": 0,
+      "value": "已保存根目录覆盖设置"
+    }
+  ],
+  "web.admin.libraries.toast.saveFailed": [
+    {
+      "type": 0,
+      "value": "无法保存"
+    }
+  ],
+  "web.admin.libraries.toast.scanAllStarted": [
+    {
+      "type": 0,
+      "value": "已开始对所有媒体库进行完整导入扫描"
+    }
+  ],
+  "web.admin.libraries.toast.scanFailed": [
+    {
+      "type": 0,
+      "value": "扫描失败"
+    }
+  ],
+  "web.admin.libraries.toast.undo": [
+    {
+      "type": 0,
+      "value": "撤销"
+    }
+  ],
+  "web.admin.libraries.toast.undoFailed": [
+    {
+      "type": 0,
+      "value": "无法撤销"
+    }
+  ],
+  "web.admin.libraries.unmatched.description": [
+    {
+      "type": 0,
+      "value": "无法与任何元数据提供商匹配的项目。"
+    }
+  ],
+  "web.admin.libraries.unmatched.emptyAwaiting": [
+    {
+      "type": 0,
+      "value": "没有等待匹配的项目。"
+    }
+  ],
+  "web.admin.libraries.unmatched.emptyAwaitingSearch": [
+    {
+      "type": 0,
+      "value": "没有与你的搜索相符的未匹配项目。"
+    }
+  ],
+  "web.admin.libraries.unmatched.emptyIgnored": [
+    {
+      "type": 0,
+      "value": "没有已忽略的项目。"
+    }
+  ],
+  "web.admin.libraries.unmatched.emptyIgnoredSearch": [
+    {
+      "type": 0,
+      "value": "没有与你的搜索相符的已忽略项目。"
+    }
+  ],
+  "web.admin.libraries.unmatched.ignore": [
+    {
+      "type": 0,
+      "value": "忽略"
+    }
+  ],
+  "web.admin.libraries.unmatched.ignoreLabel": [
+    {
+      "type": 0,
+      "value": "忽略"
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
+  "web.admin.libraries.unmatched.ignoreTitle": [
+    {
+      "type": 0,
+      "value": "将此项目标记为有意不匹配：Silo将停止尝试匹配，并将其移至已忽略视图"
+    }
+  ],
+  "web.admin.libraries.unmatched.restore": [
+    {
+      "type": 0,
+      "value": "恢复"
+    }
+  ],
+  "web.admin.libraries.unmatched.restoreLabel": [
+    {
+      "type": 0,
+      "value": "恢复"
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
+  "web.admin.libraries.unmatched.restoreTitle": [
+    {
+      "type": 0,
+      "value": "将此项目放回未匹配列表，让Silo再次尝试匹配"
+    }
+  ],
+  "web.admin.libraries.unmatched.searchAwaiting": [
+    {
+      "type": 0,
+      "value": "按标题、媒体库或类型搜索所有未匹配项目……"
+    }
+  ],
+  "web.admin.libraries.unmatched.searchIgnored": [
+    {
+      "type": 0,
+      "value": "按标题、媒体库或类型搜索已忽略项目……"
+    }
+  ],
+  "web.admin.libraries.unmatched.status.ambiguous": [
+    {
+      "type": 0,
+      "value": "存疑"
+    }
+  ],
+  "web.admin.libraries.unmatched.status.pending": [
+    {
+      "type": 0,
+      "value": "待匹配"
+    }
+  ],
+  "web.admin.libraries.unmatched.status.unmatched": [
+    {
+      "type": 0,
+      "value": "未匹配"
+    }
+  ],
+  "web.admin.libraries.unmatched.title": [
+    {
+      "type": 0,
+      "value": "未匹配项目"
+    }
+  ],
+  "web.admin.libraries.unmatched.viewAwaiting": [
+    {
+      "type": 0,
+      "value": "等待匹配"
+    }
+  ],
+  "web.admin.libraries.unmatched.viewIgnored": [
+    {
+      "type": 0,
+      "value": "已忽略"
+    }
+  ],
+  "web.admin.libraries.unmatched.viewLabel": [
+    {
+      "type": 0,
+      "value": "未匹配项目视图"
+    }
+  ],
+  "web.admin.libraries.unmatched.year": [
+    {
+      "type": 0,
+      "value": "（"
+    },
+    {
+      "type": 1,
+      "value": "year"
+    },
+    {
+      "type": 0,
+      "value": "）"
+    }
+  ],
+  "web.admin.libraries.warning.checkMount": [
+    {
+      "type": 0,
+      "value": "检查挂载"
+    }
+  ],
+  "web.admin.libraries.warning.checkMountTitle": [
+    {
+      "type": 0,
+      "value": "检查挂载"
+    }
+  ],
+  "web.admin.libraries.warning.confirmCleanup": [
+    {
+      "type": 0,
+      "value": "确认清理"
+    }
+  ],
+  "web.admin.libraries.warning.deadRoot": [
+    {
+      "type": 0,
+      "value": "一个或多个媒体库根目录无法访问，或已挂载但未返回任何文件。其中的文件已隐藏，但在根目录恢复或确认清理之前，不会删除任何内容。"
+    }
+  ],
+  "web.admin.libraries.warning.deadRootHint": [
+    {
+      "type": 0,
+      "value": "存储恢复后请再次扫描，或使用检查挂载来验证连接。"
+    }
+  ],
+  "web.admin.libraries.warning.emptyRoot": [
+    {
+      "type": 0,
+      "value": "扫描在此媒体库中找到0个媒体文件。为避免误删，清理已暂停。"
+    }
+  ],
+  "web.admin.libraries.warning.emptyRootHint": [
+    {
+      "type": 0,
+      "value": "存储恢复后请再次扫描，或在下次空根目录扫描前确认删除。"
+    }
+  ],
+  "web.admin.libraries.warning.partialScanHint": [
+    {
+      "type": 0,
+      "value": "部分路径无法读取。存储可用后请再次扫描。"
+    }
+  ],
+  "web.admin.logs.app.empty": [
+    {
+      "type": 0,
+      "value": "没有符合当前筛选条件的应用日志。"
+    }
+  ],
+  "web.admin.logs.app.loadError": [
+    {
+      "type": 0,
+      "value": "无法加载应用日志。"
+    }
+  ],
+  "web.admin.logs.audit.actor": [
+    {
+      "type": 0,
+      "value": "#"
+    },
+    {
+      "type": 1,
+      "value": "user"
+    }
+  ],
+  "web.admin.logs.audit.change": [
+    {
+      "type": 8,
+      "value": "name",
+      "children": [
+        {
+          "type": 1,
+          "value": "field"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": "："
+    },
+    {
+      "type": 1,
+      "value": "summary"
+    }
+  ],
+  "web.admin.logs.audit.empty": [
+    {
+      "type": 0,
+      "value": "没有符合当前筛选条件的审计日志。"
+    }
+  ],
+  "web.admin.logs.audit.httpRequest": [
+    {
+      "type": 0,
+      "value": "HTTP请求"
+    }
+  ],
+  "web.admin.logs.audit.impersonatedActor": [
+    {
+      "type": 0,
+      "value": "#"
+    },
+    {
+      "type": 1,
+      "value": "impersonator"
+    },
+    {
+      "type": 0,
+      "value": "（以#"
+    },
+    {
+      "type": 1,
+      "value": "user"
+    },
+    {
+      "type": 0,
+      "value": "身份）"
+    }
+  ],
+  "web.admin.logs.audit.loadError": [
+    {
+      "type": 0,
+      "value": "无法加载审计日志。"
+    }
+  ],
+  "web.admin.logs.audit.target": [
+    {
+      "type": 1,
+      "value": "type"
+    },
+    {
+      "type": 0,
+      "value": " #"
+    },
+    {
+      "type": 1,
+      "value": "id"
+    }
+  ],
+  "web.admin.logs.audit.targetApiKey": [
+    {
+      "type": 0,
+      "value": "API密钥"
+    }
+  ],
+  "web.admin.logs.auditValue.absent": [
+    {
+      "type": 0,
+      "value": "无记录"
+    }
+  ],
+  "web.admin.logs.auditValue.allAssignable": [
+    {
+      "type": 0,
+      "value": "所有可分配权限"
+    }
+  ],
+  "web.admin.logs.auditValue.allLibraries": [
+    {
+      "type": 0,
+      "value": "所有媒体库"
+    }
+  ],
+  "web.admin.logs.auditValue.changed": [
+    {
+      "type": 0,
+      "value": "已更改"
+    }
+  ],
+  "web.admin.logs.auditValue.fullAccess": [
+    {
+      "type": 0,
+      "value": "完全访问"
+    }
+  ],
+  "web.admin.logs.auditValue.inherit": [
+    {
+      "type": 0,
+      "value": "继承"
+    }
+  ],
+  "web.admin.logs.auditValue.none": [
+    {
+      "type": 0,
+      "value": "无"
+    }
+  ],
+  "web.admin.logs.auditValue.pinCleared": [
+    {
+      "type": 0,
+      "value": "已清除"
+    }
+  ],
+  "web.admin.logs.auditValue.pinNotSet": [
+    {
+      "type": 0,
+      "value": "未设置"
+    }
+  ],
+  "web.admin.logs.auditValue.pinSet": [
+    {
+      "type": 0,
+      "value": "已设置"
+    }
+  ],
+  "web.admin.logs.auditValue.transition": [
+    {
+      "type": 1,
+      "value": "before"
+    },
+    {
+      "type": 0,
+      "value": " → "
+    },
+    {
+      "type": 1,
+      "value": "after"
+    }
+  ],
+  "web.admin.logs.auditValue.unset": [
+    {
+      "type": 0,
+      "value": "未设置"
+    }
+  ],
+  "web.admin.logs.columns.actionChanges": [
+    {
+      "type": 0,
+      "value": "操作/更改"
+    }
+  ],
+  "web.admin.logs.columns.actor": [
+    {
+      "type": 0,
+      "value": "操作者"
+    }
+  ],
+  "web.admin.logs.columns.client": [
+    {
+      "type": 0,
+      "value": "客户端"
+    }
+  ],
+  "web.admin.logs.columns.component": [
+    {
+      "type": 0,
+      "value": "组件"
+    }
+  ],
+  "web.admin.logs.columns.duration": [
+    {
+      "type": 0,
+      "value": "耗时"
+    }
+  ],
+  "web.admin.logs.columns.level": [
+    {
+      "type": 0,
+      "value": "级别"
+    }
+  ],
+  "web.admin.logs.columns.message": [
+    {
+      "type": 0,
+      "value": "消息"
+    }
+  ],
+  "web.admin.logs.columns.method": [
+    {
+      "type": 0,
+      "value": "方法"
+    }
+  ],
+  "web.admin.logs.columns.path": [
+    {
+      "type": 0,
+      "value": "路径"
+    }
+  ],
+  "web.admin.logs.columns.playback": [
+    {
+      "type": 0,
+      "value": "播放"
+    }
+  ],
+  "web.admin.logs.columns.request": [
+    {
+      "type": 0,
+      "value": "请求"
+    }
+  ],
+  "web.admin.logs.columns.session": [
+    {
+      "type": 0,
+      "value": "会话"
+    }
+  ],
+  "web.admin.logs.columns.status": [
+    {
+      "type": 0,
+      "value": "状态"
+    }
+  ],
+  "web.admin.logs.columns.target": [
+    {
+      "type": 0,
+      "value": "目标"
+    }
+  ],
+  "web.admin.logs.columns.time": [
+    {
+      "type": 0,
+      "value": "时间"
+    }
+  ],
+  "web.admin.logs.connection.connecting": [
+    {
+      "type": 0,
+      "value": "正在连接……"
+    }
+  ],
+  "web.admin.logs.connection.disconnected": [
+    {
+      "type": 0,
+      "value": "已断开连接"
+    }
+  ],
+  "web.admin.logs.connection.live": [
+    {
+      "type": 0,
+      "value": "实时"
+    }
+  ],
+  "web.admin.logs.detail.attributes": [
+    {
+      "type": 0,
+      "value": "属性"
+    }
+  ],
+  "web.admin.logs.detail.clientIp": [
+    {
+      "type": 0,
+      "value": "客户端IP"
+    }
+  ],
+  "web.admin.logs.detail.duration": [
+    {
+      "type": 0,
+      "value": "耗时"
+    }
+  ],
+  "web.admin.logs.detail.method": [
+    {
+      "type": 0,
+      "value": "方法"
+    }
+  ],
+  "web.admin.logs.detail.node": [
+    {
+      "type": 0,
+      "value": "节点"
+    }
+  ],
+  "web.admin.logs.detail.path": [
+    {
+      "type": 0,
+      "value": "路径"
+    }
+  ],
+  "web.admin.logs.detail.playbackSession": [
+    {
+      "type": 0,
+      "value": "播放会话"
+    }
+  ],
+  "web.admin.logs.detail.requestId": [
+    {
+      "type": 0,
+      "value": "请求ID"
+    }
+  ],
+  "web.admin.logs.detail.sessionId": [
+    {
+      "type": 0,
+      "value": "会话ID"
+    }
+  ],
+  "web.admin.logs.detail.status": [
+    {
+      "type": 0,
+      "value": "状态"
+    }
+  ],
+  "web.admin.logs.detail.userId": [
+    {
+      "type": 0,
+      "value": "用户ID"
+    }
+  ],
+  "web.admin.logs.detail.viewPlaybackSessionLogs": [
+    {
+      "type": 0,
+      "value": "查看相关播放会话日志"
+    }
+  ],
+  "web.admin.logs.durationMs": [
+    {
+      "type": 1,
+      "value": "value"
+    },
+    {
+      "type": 0,
+      "value": "毫秒"
+    }
+  ],
+  "web.admin.logs.ffmpeg.filter": [
+    {
+      "type": 0,
+      "value": "筛选FFmpeg"
+    }
+  ],
+  "web.admin.logs.ffmpeg.open": [
+    {
+      "type": 0,
+      "value": "打开FFmpeg日志"
+    }
+  ],
+  "web.admin.logs.ffmpeg.showingOnly": [
+    {
+      "type": 0,
+      "value": "仅显示FFmpeg"
+    }
+  ],
+  "web.admin.logs.filters.allComponents": [
+    {
+      "type": 0,
+      "value": "所有组件"
+    }
+  ],
+  "web.admin.logs.filters.allLevels": [
+    {
+      "type": 0,
+      "value": "所有级别"
+    }
+  ],
+  "web.admin.logs.filters.auditAction": [
+    {
+      "type": 0,
+      "value": "审计操作"
+    }
+  ],
+  "web.admin.logs.filters.auditActionPlaceholder": [
+    {
+      "type": 0,
+      "value": "操作，例如user.updated"
+    }
+  ],
+  "web.admin.logs.filters.auditActor": [
+    {
+      "type": 0,
+      "value": "审计操作者账户"
+    }
+  ],
+  "web.admin.logs.filters.auditActorPlaceholder": [
+    {
+      "type": 0,
+      "value": "操作者账户ID"
+    }
+  ],
+  "web.admin.logs.filters.auditTargetId": [
+    {
+      "type": 0,
+      "value": "审计目标ID"
+    }
+  ],
+  "web.admin.logs.filters.auditTargetIdPlaceholder": [
+    {
+      "type": 0,
+      "value": "目标ID"
+    }
+  ],
+  "web.admin.logs.filters.auditTargetType": [
+    {
+      "type": 0,
+      "value": "审计目标类型"
+    }
+  ],
+  "web.admin.logs.filters.auditTargetTypePlaceholder": [
+    {
+      "type": 0,
+      "value": "目标类型，例如user"
+    }
+  ],
+  "web.admin.logs.filters.clientIp": [
+    {
+      "type": 0,
+      "value": "客户端IP"
+    }
+  ],
+  "web.admin.logs.filters.component": [
+    {
+      "type": 0,
+      "value": "组件"
+    }
+  ],
+  "web.admin.logs.filters.level": [
+    {
+      "type": 0,
+      "value": "级别"
+    }
+  ],
+  "web.admin.logs.filters.messageContains": [
+    {
+      "type": 0,
+      "value": "消息包含……"
+    }
+  ],
+  "web.admin.logs.filters.method": [
+    {
+      "type": 0,
+      "value": "方法"
+    }
+  ],
+  "web.admin.logs.filters.playbackSessionChip": [
+    {
+      "type": 0,
+      "value": "播放会话"
+    },
+    {
+      "type": 1,
+      "value": "id"
+    }
+  ],
+  "web.admin.logs.filters.playbackSessionId": [
+    {
+      "type": 0,
+      "value": "播放会话ID"
+    }
+  ],
+  "web.admin.logs.filters.requestId": [
+    {
+      "type": 0,
+      "value": "请求ID"
+    }
+  ],
+  "web.admin.logs.history.browse": [
+    {
+      "type": 0,
+      "value": "浏览历史日志"
+    }
+  ],
+  "web.admin.logs.history.loadError": [
+    {
+      "type": 0,
+      "value": "无法加载历史日志。"
+    }
+  ],
+  "web.admin.logs.history.newer": [
+    {
+      "type": 0,
+      "value": "较新"
+    }
+  ],
+  "web.admin.logs.history.older": [
+    {
+      "type": 0,
+      "value": "较早"
+    }
+  ],
+  "web.admin.logs.history.page": [
+    {
+      "type": 0,
+      "value": "第"
+    },
+    {
+      "type": 1,
+      "value": "page"
+    },
+    {
+      "type": 0,
+      "value": "页"
+    }
+  ],
+  "web.admin.logs.history.retry": [
+    {
+      "type": 0,
+      "value": "重新加载历史日志"
+    }
+  ],
+  "web.admin.logs.history.returnToLive": [
+    {
+      "type": 0,
+      "value": "返回实时日志"
+    }
+  ],
+  "web.admin.logs.level.debug": [
+    {
+      "type": 0,
+      "value": "调试"
+    }
+  ],
+  "web.admin.logs.level.error": [
+    {
+      "type": 0,
+      "value": "错误"
+    }
+  ],
+  "web.admin.logs.level.info": [
+    {
+      "type": 0,
+      "value": "信息"
+    }
+  ],
+  "web.admin.logs.level.warn": [
+    {
+      "type": 0,
+      "value": "警告"
+    }
+  ],
+  "web.admin.logs.loading": [
+    {
+      "type": 0,
+      "value": "正在加载日志……"
+    }
+  ],
+  "web.admin.logs.page.historicalResults": [
+    {
+      "type": 0,
+      "value": "历史结果"
+    }
+  ],
+  "web.admin.logs.page.reconnect": [
+    {
+      "type": 0,
+      "value": "重新连接"
+    }
+  ],
+  "web.admin.logs.page.streamLabel": [
+    {
+      "type": 0,
+      "value": "日志流"
+    }
+  ],
+  "web.admin.logs.page.subtitle": [
+    {
+      "type": 0,
+      "value": "无需离开管理界面即可搜索应用日志和请求审计记录。"
+    }
+  ],
+  "web.admin.logs.page.title": [
+    {
+      "type": 0,
+      "value": "日志"
+    }
+  ],
+  "web.admin.logs.stream.disconnected": [
+    {
+      "type": 0,
+      "value": "日志流已断开连接。"
+    }
+  ],
+  "web.admin.logs.stream.openFailed": [
+    {
+      "type": 0,
+      "value": "无法打开日志流。"
+    }
+  ],
+  "web.admin.logs.stream.selectProfile": [
+    {
+      "type": 0,
+      "value": "请选择管理员个人资料以查看实时日志。"
+    }
+  ],
+  "web.admin.logs.summary.applicationLogs": [
+    {
+      "type": 0,
+      "value": "应用日志"
+    }
+  ],
+  "web.admin.logs.summary.auditLogs": [
+    {
+      "type": 0,
+      "value": "审计日志"
+    }
+  ],
+  "web.admin.logs.summary.ffmpegLogs": [
+    {
+      "type": 0,
+      "value": "FFmpeg日志"
+    }
+  ],
+  "web.admin.logs.summary.firstSeen": [
+    {
+      "type": 0,
+      "value": "首次出现"
+    }
+  ],
+  "web.admin.logs.summary.lastSeen": [
+    {
+      "type": 0,
+      "value": "最后出现"
+    }
+  ],
+  "web.admin.logs.summary.nodesSeen": [
+    {
+      "type": 0,
+      "value": "涉及节点"
+    }
+  ],
+  "web.admin.logs.summary.playbackSession": [
+    {
+      "type": 0,
+      "value": "播放会话"
+    }
+  ],
+  "web.admin.logs.tabs.application": [
+    {
+      "type": 0,
+      "value": "应用"
+    }
+  ],
+  "web.admin.logs.tabs.audit": [
+    {
+      "type": 0,
+      "value": "审计"
+    }
+  ],
   "web.admin.requests.action.approve": [
     {
       "type": 0,
@@ -18967,6 +23354,18 @@
     {
       "type": 0,
       "value": "问题"
+    }
+  ],
+  "web.admin.shell.nav.page.libraries.label": [
+    {
+      "type": 0,
+      "value": "媒体库"
+    }
+  ],
+  "web.admin.shell.nav.page.logs.label": [
+    {
+      "type": 0,
+      "value": "日志"
     }
   ],
   "web.admin.shell.nav.page.requests.label": [
@@ -26631,6 +31030,36 @@
       "value": "请求已提交"
     }
   ],
+  "web.common.scans.cancelFailed": [
+    {
+      "type": 0,
+      "value": "无法取消扫描"
+    }
+  ],
+  "web.common.scans.cancelRequested": [
+    {
+      "type": 0,
+      "value": "已请求取消扫描"
+    }
+  ],
+  "web.common.scans.fullIngestStarted": [
+    {
+      "type": 0,
+      "value": "完整导入扫描已开始"
+    }
+  ],
+  "web.common.scans.scanFailed": [
+    {
+      "type": 0,
+      "value": "扫描失败"
+    }
+  ],
+  "web.common.scans.selectAdminProfile": [
+    {
+      "type": 0,
+      "value": "请先选择管理员个人资料再扫描。"
+    }
+  ],
   "web.common.sort.bitrate": [
     {
       "type": 0,
@@ -33139,6 +37568,193 @@
     {
       "type": 0,
       "value": "请选择JPEG、PNG或WebP图片"
+    }
+  ],
+  "web.item.match.addProviderId": [
+    {
+      "type": 0,
+      "value": "添加提供商ID"
+    }
+  ],
+  "web.item.match.applyMatch": [
+    {
+      "type": 0,
+      "value": "应用匹配"
+    }
+  ],
+  "web.item.match.copiedRootPath": [
+    {
+      "type": 0,
+      "value": "已复制根路径"
+    }
+  ],
+  "web.item.match.copyFolderPathFor": [
+    {
+      "type": 0,
+      "value": "复制文件夹路径"
+    },
+    {
+      "type": 1,
+      "value": "path"
+    }
+  ],
+  "web.item.match.copyFullPath": [
+    {
+      "type": 0,
+      "value": "复制完整路径"
+    }
+  ],
+  "web.item.match.copyRootPath": [
+    {
+      "type": 0,
+      "value": "复制根路径"
+    }
+  ],
+  "web.item.match.copyRootPathFor": [
+    {
+      "type": 0,
+      "value": "复制根路径"
+    },
+    {
+      "type": 1,
+      "value": "path"
+    }
+  ],
+  "web.item.match.loadingLocalMedia": [
+    {
+      "type": 0,
+      "value": "正在加载本地媒体……"
+    }
+  ],
+  "web.item.match.localMedia": [
+    {
+      "type": 0,
+      "value": "本地媒体"
+    }
+  ],
+  "web.item.match.matchReasons": [
+    {
+      "type": 0,
+      "value": "匹配原因："
+    },
+    {
+      "type": 1,
+      "value": "reasons"
+    }
+  ],
+  "web.item.match.matchedAlias": [
+    {
+      "type": 0,
+      "value": "匹配的别名："
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
+  "web.item.match.nativeTitle": [
+    {
+      "type": 0,
+      "value": "原语言标题："
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
+  "web.item.match.noFilePaths": [
+    {
+      "type": 0,
+      "value": "此项目没有可用的文件路径。"
+    }
+  ],
+  "web.item.match.noFolderPaths": [
+    {
+      "type": 0,
+      "value": "此项目没有可用的文件夹路径。"
+    }
+  ],
+  "web.item.match.originalTitle": [
+    {
+      "type": 0,
+      "value": "原标题："
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
+  "web.item.match.provider": [
+    {
+      "type": 0,
+      "value": "提供商"
+    }
+  ],
+  "web.item.match.providerId": [
+    {
+      "type": 0,
+      "value": "提供商ID"
+    }
+  ],
+  "web.item.match.providerIds": [
+    {
+      "type": 0,
+      "value": "提供商ID"
+    }
+  ],
+  "web.item.match.removeProviderId": [
+    {
+      "type": 0,
+      "value": "移除提供商ID"
+    }
+  ],
+  "web.item.match.results": [
+    {
+      "type": 0,
+      "value": "结果"
+    }
+  ],
+  "web.item.match.rootPath": [
+    {
+      "type": 0,
+      "value": "根路径"
+    }
+  ],
+  "web.item.match.score": [
+    {
+      "type": 0,
+      "value": "得分"
+    },
+    {
+      "type": 1,
+      "value": "score"
+    }
+  ],
+  "web.item.match.sourcesAgree": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": "个来源一致"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.item.match.truncated": [
+    {
+      "type": 0,
+      "value": "仅显示前500个匹配结果。请细化标题、年份或提供商ID以缩小结果范围。"
     }
   ],
   "web.item.menu.addToFavorites": [

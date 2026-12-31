@@ -17,6 +17,8 @@ public static class AdminPages
     /// <summary>The media request queue and its decisions.</summary>
     public const string Requests = "requests";
 
+    public const string Libraries = "libraries";
+
     /// <summary>Problems reported by viewers.</summary>
     public const string Issues = "issues";
 

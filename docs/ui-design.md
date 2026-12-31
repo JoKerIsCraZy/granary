@@ -2150,6 +2150,20 @@ commands on Activity, decide requests, handle issues and manage accounts, invita
     for an existing widget goes to the native Dashboard. Granary shows the pinned reports below its regular cards.
     Refresh reloads both sets of cards and stays busy until both finish. Returning to a fresh dashboard still
     reads the saved layout so a newly pinned chart appears straight away.
+- **Libraries** (`AdminLibrariesView`, following Silo's `AdminLibraries.tsx`) has a sortable list, Scan Activity and
+  Catalog Health. Desktop rows have a type icon, name, folder link, status badges, last scan, scan or stop,
+  edit and an overflow menu. Narrow windows use cards. Drag the grip or move by one position from the menu.
+  A scan reads files. A separate dialog offers missing-only or full metadata refresh. Check Mount reports each
+  root. Cleanup needs a current guard warning and confirmation. Deletion requires the library name.
+  - The editor separates General, Folders, Metadata and Advanced. The folder picker browses the server, including
+    multiple selections. The poster picker reads a local JPEG, PNG or WebP up to 10 MiB. The form explains AI
+    access and offers only settings applicable to the media type. Save and Cancel stay below the scrolling form.
+  - Activity groups scans by library, lists pending paths and shows metadata refresh history. A measured scan
+    uses the number of processed files divided by the total. An unknown total uses an indeterminate bar.
+  - If the server saves a match, override or ignore decision but the list fails to reload, the dialog closes.
+    A warning asks for a refresh. The previous row is no longer actionable.
+  - Health tiles open the unmatched list, unlinked episodes when supported, matcher backlog, ambiguous roots,
+    skipped roots and stale IDs. Match shows provider candidates for an explicit selection before applying one.
 - **Requests** (`AdminRequestsView`, following Silo's `admin-requests/RequestQueue.tsx`) opens on Needs approval
   when any requests await a decision. Otherwise it starts on In progress. Failed and Done have their own tabs.
   Counts cover the whole queue. Search by title, filter by media type or select a requester to see just their requests.
