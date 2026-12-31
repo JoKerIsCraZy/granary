@@ -382,6 +382,83 @@ public sealed class AdminDownloadsTests
     }
 
     [Fact]
+    public void OnDiskRequiresACompleteFreshMeasurement()
+    {
+        var row = new StorageLocation { CachedBytes = 120, Usage = new DiskReading { Bytes = 100, PartialBytes = 5, OtherBytes = 2 } };
+        Assert.Null(DownloadStorageText.MeasuredTotal([]));
+        Assert.Null(DownloadStorageText.MeasuredTotal([row, row with { Usage = null }]));
+        Assert.Null(DownloadStorageText.MeasuredTotal([row with { Usage = row.Usage with { Stale = true } }]));
+        Assert.Null(DownloadStorageText.MeasuredTotal([row with { Usage = row.Usage with { Error = "offline" } }]));
+        Assert.Equal(214m, DownloadStorageText.MeasuredTotal([row, row]));
+        Assert.Equal(0m, DownloadStorageText.MeasuredTotal([row with { Usage = new DiskReading() }]));
+    }
+
+    [Fact]
+    public async Task ExplicitRefreshUsesTheUncommittedSearchAndKeepsOtherFilters()
+    {
+        var vm = await OpenAsync();
+        await vm.OpenAsync(new("files", Search: "old", Kind: "cached"));
+        await vm.RefreshSearchAsync("  D & E  ");
+        Assert.Equal("D & E", vm.Query.Search);
+        var request = _server.To(Files).Last();
+        Assert.Equal(("D & E", "cached"), (request.Query("q"), request.Query("state")));
+        Assert.Null(request.Query("cursor"));
+    }
+
+    [Fact]
+    public async Task LostDeleteResponseDropsSelectionAndReadsTheServerAgain()
+    {
+        var vm = await OpenAsync("files");
+        vm.SelectAll(true);
+        _server.Map(Files + "/delete", _ => throw new IOException("lost response"));
+        _server.Map(Files, """{"items":[],"page":{"has_more":false}}""");
+        await vm.DeleteFilesAsync(vm.SelectedFiles, false);
+        Assert.True(vm.IsError);
+        Assert.Empty(vm.Chosen);
+        Assert.Empty(vm.Files);
+        Assert.Single(_server.To(Files + "/delete"));
+        Assert.Equal(2, _server.To(Files).Count);
+    }
+
+    [Fact]
+    public async Task ProgressKeepsTheConfirmedAttemptAndItsLogsAddressable()
+    {
+        const string logs = "api/v2/admin/logs/app";
+        _server.Map(logs, """{"items":[{"message":"same attempt"}]}""");
+        _server.Map(Queue + "/cancel", """{"results":[{"id":"1","outcome":"applied"}]}""");
+        var vm = await OpenAsync("preparation");
+        var row = vm.Jobs.Items[0];
+        Assert.True(vm.ApplyProgress(new() { Items = [row with
+        {
+            Progress = new(23, 100, 2) { UpdatedAt = DateTimeOffset.UnixEpoch },
+        }] }));
+        Assert.NotSame(row, vm.Resolve(row));
+        Assert.Same(vm.Jobs.Items[0], vm.Resolve(row));
+        await vm.LogsAsync(row);
+        Assert.Equal("same attempt", Assert.Single(vm.LogLines));
+        await vm.ActionAsync("cancel", [row]);
+        Assert.Single(_server.To(Queue + "/cancel"));
+    }
+
+    [Fact]
+    public async Task AnotherAttemptOrVisitCannotReuseAConfirmation()
+    {
+        var vm = await OpenAsync("preparation");
+        var first = vm.Jobs.Items[0];
+        _server.Map(Queue, """{"items":[{"id":"1","state":"running","started_at":"2026-04-01T12:00:00Z"}],"counts":{}}""");
+        await vm.RefreshQueueAsync();
+        Assert.Null(vm.Resolve(first));
+        await vm.ActionAsync("cancel", [first]);
+        var latest = Assert.Single(vm.Jobs.Items);
+        await vm.ActivateAsync();
+        await vm.OpenAsync(new("preparation"));
+        Assert.Single(vm.Jobs.Items);
+        Assert.Null(vm.Resolve(latest));
+        await vm.ActionAsync("cancel", [latest]);
+        Assert.Empty(_server.To(Queue + "/cancel"));
+    }
+
+    [Fact]
     public async Task ForbiddenQueueDoesNotLeaveSensitiveStorageInThePage()
     {
         _server.Map(Queue, _ => BrowseFakeSilo.Problem(403, "forbidden"));

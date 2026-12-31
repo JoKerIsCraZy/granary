@@ -111,6 +111,8 @@ public sealed record StorageAccount(string Id, string Username);
 // Reuse the indicator's queue and event records. A progress update replaces only the reading on its own job.
 public sealed partial record AdminDownloadPreparation
 {
+    // Assigned by the admin page after decoding, never sent to the server. Copies retain their visit.
+    internal object? VisitIdentity { get; init; }
     public string? MediaType { get; init; }
     public string? EpisodeName { get; init; }
     public int? QueuePosition { get; init; }

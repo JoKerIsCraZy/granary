@@ -17,7 +17,7 @@ public sealed partial class AdminDownloadsViewModel
         {
             outcome = await change(actor, token);
         }
-        catch (Exception ex) when (Optional(ex) && Live(token))
+        catch (Exception ex) when ((Optional(ex) || ex is IOException) && Live(token))
         {
             // A batch may have succeeded before a disconnect. Re-read authoritative rows before another selection.
             outcome = new(LibraryErrors.Describe(ex), true);
@@ -57,8 +57,10 @@ public sealed partial class AdminDownloadsViewModel
         {
             return Task.CompletedTask;
         }
-        var selected = jobs.ToHashSet(ReferenceEqualityComparer.Instance);
-        var targets = VisibleJobs.Where(j => selected.Contains(j) && DownloadPreparationText.Can(action, j)).Select(j => j.Id).ToArray();
+        var selected = jobs.Where(j => ReferenceEquals(j.VisitIdentity, _visitIdentity))
+            .Select(j => (j.Id, j.StartedAt)).ToHashSet();
+        var targets = VisibleJobs.Where(j => selected.Contains((j.Id, j.StartedAt)) && DownloadPreparationText.Can(action, j))
+            .Select(j => j.Id).ToArray();
         if (targets.Length == 0)
         {
             return Task.CompletedTask;

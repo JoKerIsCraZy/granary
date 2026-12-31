@@ -14,6 +14,7 @@ public sealed partial class AdminDownloadsViewModel(ISessionManager session, IUi
     private readonly HashSet<string> _cursors = new(StringComparer.Ordinal);
     private readonly HashSet<string> _entryCursors = new(StringComparer.Ordinal);
     private readonly HashSet<string> _chosen = new(StringComparer.Ordinal);
+    private object _visitIdentity = new();
     private string? _next;
     private string? _nextEntry;
 
@@ -39,6 +40,7 @@ public sealed partial class AdminDownloadsViewModel(ISessionManager session, IUi
 
     protected override void Clear()
     {
+        _visitIdentity = new();
         Query = new("storage");
         Storage = null;
         Jobs = new();
@@ -122,7 +124,7 @@ public sealed partial class AdminDownloadsViewModel(ISessionManager session, IUi
         {
             throw new JsonException();
         }
-        Jobs = jobs;
+        Jobs = jobs with { Items = jobs.Items.Select(j => j with { VisitIdentity = _visitIdentity }).ToArray() };
         QueueKnown = true;
         if (Query.Tab == "preparation")
         {
@@ -144,6 +146,20 @@ public sealed partial class AdminDownloadsViewModel(ISessionManager session, IUi
             await LoadPageAsync(actor, token);
         }
     });
+
+    public Task RefreshSearchAsync(string? search) => ExecuteAsync(async (actor, token) =>
+    {
+        if (search is not null)
+        {
+            Query = Query with { Search = search.Trim() };
+        }
+        await ReadAsync(actor, token);
+    });
+
+    public AdminDownloadPreparation? Resolve(AdminDownloadPreparation snapshot) =>
+        ReferenceEquals(snapshot.VisitIdentity, _visitIdentity) && Query.Tab == "preparation"
+            ? Jobs.Items.FirstOrDefault(job => job.Id == snapshot.Id && job.StartedAt == snapshot.StartedAt)
+            : null;
 
     public Task RefreshQueueAsync() => ExecuteAsync(ReadQueueAsync);
 
@@ -293,7 +309,7 @@ public sealed partial class AdminDownloadsViewModel(ISessionManager session, IUi
     public Task LogsAsync(AdminDownloadPreparation job) => ExecuteAsync(async (actor, token) =>
     {
         LogLines = [];
-        if (Query.Tab != "preparation" || !Jobs.Items.Any(j => ReferenceEquals(j, job)) || !Id(job.LogSessionId))
+        if (!Id(job.LogSessionId) || Resolve(job)?.LogSessionId != job.LogSessionId)
         {
             return;
         }

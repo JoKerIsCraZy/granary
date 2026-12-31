@@ -29,7 +29,7 @@ public sealed partial class AdminDownloadsView
         var preparing = storage.PreparingJobs > 0 ? Action(Count("storage.stats.preparingNow", storage.PreparingJobs),
             () => OpenAsync(new("preparation")), style: "AdminGhostButtonStyle") : null;
         Summary.Children.Add(Tiles(_columns == 5 ? 5 : Math.Min(3, _columns),
-            Stat(T("storage.stats.onDisk"), Size(locations.Sum(l => l.Usage is { } disk ? DirectorySize(disk) : 0)),
+            Stat(T("storage.stats.onDisk"), MeasuredTotal(locations) is decimal total ? Size(total) : "—",
                 T("storage.stats.onDiskDetail", ("locations", Count("storage.stats.locationCount", locations.Count)),
                     ("files", T("storage.fileCount", ("count", files), ("count_text", NumberText.Grouped((double)files)))))),
             Stat(T("storage.stats.inUse"), Size(locations.Sum(l => (decimal)l.InUseBytes)), T("storage.stats.inUseDetail")),

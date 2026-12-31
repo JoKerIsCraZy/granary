@@ -17,6 +17,8 @@ namespace Granary.App.Views.Admin;
 /// <summary>The five server download tabs share a single vertical scroller with the surrounding admin area.</summary>
 public sealed partial class AdminDownloadsView : UserControl
 {
+    private sealed record JobFocus(string Id, string Action);
+    private readonly Dictionary<JobFocus, Control> _jobControls = [];
     private readonly ServerActivity _activity = App.Services.GetRequiredService<ServerActivity>();
     private readonly TimeProvider _time = App.Services.GetRequiredService<TimeProvider>();
     private readonly DispatcherQueueTimer _clock;
@@ -81,6 +83,7 @@ public sealed partial class AdminDownloadsView : UserControl
         _pending = false;
         _builtTab = null;
         _bars.Clear();
+        _jobControls.Clear();
         Summary.Children.Clear();
         Filters.Children.Clear();
         Tools.Children.Clear();
@@ -185,8 +188,10 @@ public sealed partial class AdminDownloadsView : UserControl
         {
             return;
         }
+        _delay.Stop();
+        _pending = false;
         _builtTab = null;
-        await ViewModel.RefreshAsync();
+        await ViewModel.RefreshSearchAsync(_search?.Text);
     }
 
     private async void OnMore(object sender, RoutedEventArgs args) => await ViewModel.MoreAsync();
@@ -221,6 +226,10 @@ public sealed partial class AdminDownloadsView : UserControl
         _building = true;
         try
         {
+            var focused = XamlRoot is { } root ? Microsoft.UI.Xaml.Input.FocusManager.GetFocusedElement(root) as Control : null;
+            var key = focused?.Tag as JobFocus;
+            var focusState = focused?.FocusState ?? FocusState.Unfocused;
+            _jobControls.Clear();
             SelectTab();
             _bars.Clear();
             Summary.Children.Clear();
@@ -244,6 +253,26 @@ public sealed partial class AdminDownloadsView : UserControl
             Summary.Visibility = Show(Summary.Children.Count > 0);
             Filters.Visibility = Show(Filters.Children.Count > 0);
             LoadMore.Visibility = Show(ViewModel.HasMore);
+            if (key is not null && focusState != FocusState.Unfocused)
+            {
+                var target = _jobControls.GetValueOrDefault(key) ?? _jobControls.GetValueOrDefault(new(key.Id, "select"));
+                if (target is not null && !target.Focus(focusState))
+                {
+                    // A templated checkbox can receive focus only once it has entered the visual tree.
+                    var fallback = Microsoft.UI.Xaml.Input.FocusManager.GetFocusedElement(XamlRoot);
+                    target.Loaded += Restore;
+
+                    void Restore(object sender, RoutedEventArgs args)
+                    {
+                        target.Loaded -= Restore;
+                        if (_active && _dialog is null && target.XamlRoot is { } current &&
+                            ReferenceEquals(Microsoft.UI.Xaml.Input.FocusManager.GetFocusedElement(current), fallback))
+                        {
+                            target.Focus(focusState);
+                        }
+                    }
+                }
+            }
         }
         finally
         {

@@ -114,6 +114,7 @@ public sealed partial class AdminDownloadsView
                 {
                     ToolTipService.SetToolTip(action, T($"preparation.row.{hint}Title"));
                 }
+                Register(job.Id, key, action);
                 actions.Children.Add(action);
             }
             Add(T("preparation.row.details"), "details", () => DetailsAsync(job));
@@ -134,15 +135,24 @@ public sealed partial class AdminDownloadsView
                 int extra = job.Requesters.Count - 1;
                 requester = T("preparation.requesters.deviceMore", ("device", requester), ("count", extra), ("count_text", AppText.Number(extra)));
             }
-            Row(table, Check(job.Id, T("preparation.row.select", ("title", title)), true), Lines(title, subtitle),
+            var select = Check(job.Id, T("preparation.row.select", ("title", title)), true);
+            Register(job.Id, "select", select);
+            Row(table, select, Lines(title, subtitle),
                 Label(Output(job), 12), Label(Worker(job)), progress, Lines(requester, first?.Username), actions);
         }
         UpdateBars();
     }
 
+    private void Register(string id, string action, Control control)
+    {
+        var key = new JobFocus(id, action);
+        control.Tag = key;
+        _jobControls[key] = control;
+    }
+
     // The activity channel can replace a job's reading without replacing the row's controls.
     private AdminDownloadPreparation Current(AdminDownloadPreparation job) =>
-        ViewModel.Jobs.Items.FirstOrDefault(row => row.Id == job.Id && row.StartedAt == job.StartedAt && row.State == job.State) ?? job;
+        ViewModel.Resolve(job) ?? job;
 
     private void UpdateBars()
     {
@@ -259,10 +269,11 @@ public sealed partial class AdminDownloadsView
         {
             await ViewModel.LogsAsync(job);
         }
-        if (!ViewModel.Ready || !ViewModel.Jobs.Items.Any(j => ReferenceEquals(j, job)))
+        if (!ViewModel.Ready || ViewModel.Resolve(job) is not { } current || current.LogSessionId != job.LogSessionId)
         {
             return;
         }
+        job = current;
         var panel = new StackPanel { Spacing = 12 };
         panel.Children.Add(Lines(Title(job), Dot(T("preparation.details.job"), job.Id, Worker(job))));
         var source = job.Source;

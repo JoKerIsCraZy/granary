@@ -37,6 +37,20 @@ public static class DownloadStorageText
 
     public static string Count(string name, long value) => Get($"web.admin.downloads.{name}", ("count", value), ("count_text", Number(value)));
     public static decimal DirectorySize(DiskReading disk) => (decimal)disk.Bytes + disk.PartialBytes + disk.OtherBytes;
+    public static decimal? MeasuredTotal(IReadOnlyList<StorageLocation> locations)
+    {
+        decimal total = 0;
+        foreach (var location in locations)
+        {
+            if (location.Usage is not { Stale: false } disk || !string.IsNullOrWhiteSpace(disk.Error))
+            {
+                return null;
+            }
+            total += DirectorySize(disk);
+        }
+        return locations.Count == 0 ? null : total;
+    }
+
     public static decimal Prepared(StorageLocation row) => (decimal)row.CachedBytes + row.InUseBytes;
     public static double? Fill(StorageLocation row) => row.Usage is { FsTotalBytes: > 0 } disk
         ? Math.Clamp(disk.FsUsedBytes * 100d / disk.FsTotalBytes, 0, 100) : null;
