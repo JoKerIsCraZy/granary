@@ -240,11 +240,21 @@ public sealed partial class ServerPlayback
     // The session is gone: a new attempt at the viewer's position, with the same file.
     private async Task RestartAsync(double? position = null)
     {
-        double at = position ?? SourcePosition;
+        double at = InAskedFile(position ?? SourcePosition);
         _logger.LogInformation("Starting a new attempt at {Position:F1} s", at);
         StopTimers();
         _starting = Guarded(() => StartAttemptAsync(at));
         await _starting;
+    }
+
+    // A new attempt asks for the channel's own file, and the server moves its position to the version it plays: a position in
+    // another version goes back to the channel's file first, or it would be moved twice.
+    private double InAskedFile(double position)
+    {
+        var context = _context!;
+        return context.IsChannelProgram && PlayingVersion is { DurationSeconds: > 0 } playing && context.Version.DurationSeconds > 0
+            ? Math.Max(0, position + context.Version.DurationSeconds - playing.DurationSeconds)
+            : position;
     }
 
     // A new attempt after the session refused to go on, with fresh capabilities if the server was reinstalled.
