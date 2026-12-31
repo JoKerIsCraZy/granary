@@ -1217,6 +1217,30 @@
       "value": "Igual que el dispositivo"
     }
   ],
+  "settingsManifest.ui.high_contrast.description": [
+    {
+      "type": 0,
+      "value": "Aumenta el contraste en toda la interfaz."
+    }
+  ],
+  "settingsManifest.ui.high_contrast.label": [
+    {
+      "type": 0,
+      "value": "Alto contraste"
+    }
+  ],
+  "settingsManifest.ui.library_page_state.description": [
+    {
+      "type": 0,
+      "value": "Estado de navegación guardado para cada biblioteca."
+    }
+  ],
+  "settingsManifest.ui.library_page_state.label": [
+    {
+      "type": 0,
+      "value": "Vista de biblioteca recordada"
+    }
+  ],
   "settingsManifest.ui.next_up_mode.description": [
     {
       "type": 0,
@@ -1239,6 +1263,72 @@
     {
       "type": 0,
       "value": "Fila aparte"
+    }
+  ],
+  "settingsManifest.ui.remember_library_page_state.description": [
+    {
+      "type": 0,
+      "value": "Vuelve a donde lo dejaste al abrir de nuevo una biblioteca."
+    }
+  ],
+  "settingsManifest.ui.remember_library_page_state.label": [
+    {
+      "type": 0,
+      "value": "Recordar la vista de la biblioteca"
+    }
+  ],
+  "settingsManifest.ui.text_scale.description": [
+    {
+      "type": 0,
+      "value": "Tamaño general del texto de la interfaz."
+    }
+  ],
+  "settingsManifest.ui.text_scale.label": [
+    {
+      "type": 0,
+      "value": "Tamaño del texto"
+    }
+  ],
+  "settingsManifest.ui.text_scale.option.default": [
+    {
+      "type": 0,
+      "value": "Predeterminado"
+    }
+  ],
+  "settingsManifest.ui.text_scale.option.large": [
+    {
+      "type": 0,
+      "value": "Grande"
+    }
+  ],
+  "settingsManifest.ui.text_scale.option.x_large": [
+    {
+      "type": 0,
+      "value": "Muy grande"
+    }
+  ],
+  "settingsManifest.ui.text_weight.description": [
+    {
+      "type": 0,
+      "value": "Usa un texto de interfaz más grueso para facilitar la lectura."
+    }
+  ],
+  "settingsManifest.ui.text_weight.label": [
+    {
+      "type": 0,
+      "value": "Grosor del texto"
+    }
+  ],
+  "settingsManifest.ui.text_weight.option.default": [
+    {
+      "type": 0,
+      "value": "Predeterminado"
+    }
+  ],
+  "settingsManifest.ui.text_weight.option.strong": [
+    {
+      "type": 0,
+      "value": "Más grueso"
     }
   ],
   "settingsManifest.ui.theme_music_enabled.description": [

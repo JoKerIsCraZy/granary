@@ -1225,6 +1225,30 @@
       "value": "Wie Gerät"
     }
   ],
+  "settingsManifest.ui.high_contrast.description": [
+    {
+      "type": 0,
+      "value": "Den Kontrast in der gesamten Oberfläche erhöhen."
+    }
+  ],
+  "settingsManifest.ui.high_contrast.label": [
+    {
+      "type": 0,
+      "value": "Hoher Kontrast"
+    }
+  ],
+  "settingsManifest.ui.library_page_state.description": [
+    {
+      "type": 0,
+      "value": "Gespeicherte Ansicht für jede Mediathek."
+    }
+  ],
+  "settingsManifest.ui.library_page_state.label": [
+    {
+      "type": 0,
+      "value": "Gemerkte Mediatheksansicht"
+    }
+  ],
   "settingsManifest.ui.next_up_mode.description": [
     {
       "type": 0,
@@ -1247,6 +1271,72 @@
     {
       "type": 0,
       "value": "Eigene Reihe"
+    }
+  ],
+  "settingsManifest.ui.remember_library_page_state.description": [
+    {
+      "type": 0,
+      "value": "Kehre beim erneuten Öffnen einer Mediathek dorthin zurück, wo du aufgehört hast."
+    }
+  ],
+  "settingsManifest.ui.remember_library_page_state.label": [
+    {
+      "type": 0,
+      "value": "Mediathek-Ansicht merken"
+    }
+  ],
+  "settingsManifest.ui.text_scale.description": [
+    {
+      "type": 0,
+      "value": "Allgemeine Textgröße der Oberfläche."
+    }
+  ],
+  "settingsManifest.ui.text_scale.label": [
+    {
+      "type": 0,
+      "value": "Textgröße"
+    }
+  ],
+  "settingsManifest.ui.text_scale.option.default": [
+    {
+      "type": 0,
+      "value": "Standard"
+    }
+  ],
+  "settingsManifest.ui.text_scale.option.large": [
+    {
+      "type": 0,
+      "value": "Groß"
+    }
+  ],
+  "settingsManifest.ui.text_scale.option.x_large": [
+    {
+      "type": 0,
+      "value": "Sehr groß"
+    }
+  ],
+  "settingsManifest.ui.text_weight.description": [
+    {
+      "type": 0,
+      "value": "Kräftigeren Text in der Oberfläche für bessere Lesbarkeit verwenden."
+    }
+  ],
+  "settingsManifest.ui.text_weight.label": [
+    {
+      "type": 0,
+      "value": "Schriftstärke"
+    }
+  ],
+  "settingsManifest.ui.text_weight.option.default": [
+    {
+      "type": 0,
+      "value": "Standard"
+    }
+  ],
+  "settingsManifest.ui.text_weight.option.strong": [
+    {
+      "type": 0,
+      "value": "Fetter"
     }
   ],
   "settingsManifest.ui.theme_music_enabled.description": [

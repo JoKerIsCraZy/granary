@@ -1217,6 +1217,30 @@
       "value": "デバイスに合わせる"
     }
   ],
+  "settingsManifest.ui.high_contrast.description": [
+    {
+      "type": 0,
+      "value": "インターフェース全体のコントラストを高めます。"
+    }
+  ],
+  "settingsManifest.ui.high_contrast.label": [
+    {
+      "type": 0,
+      "value": "ハイコントラスト"
+    }
+  ],
+  "settingsManifest.ui.library_page_state.description": [
+    {
+      "type": 0,
+      "value": "ライブラリごとに保存された閲覧状態です。"
+    }
+  ],
+  "settingsManifest.ui.library_page_state.label": [
+    {
+      "type": 0,
+      "value": "ライブラリの表示状態を記憶"
+    }
+  ],
   "settingsManifest.ui.next_up_mode.description": [
     {
       "type": 0,
@@ -1239,6 +1263,72 @@
     {
       "type": 0,
       "value": "別の行"
+    }
+  ],
+  "settingsManifest.ui.remember_library_page_state.description": [
+    {
+      "type": 0,
+      "value": "ライブラリを再度開いたときに、前回の位置に戻ります。"
+    }
+  ],
+  "settingsManifest.ui.remember_library_page_state.label": [
+    {
+      "type": 0,
+      "value": "ライブラリの表示を記憶"
+    }
+  ],
+  "settingsManifest.ui.text_scale.description": [
+    {
+      "type": 0,
+      "value": "インターフェース全体の文字サイズです。"
+    }
+  ],
+  "settingsManifest.ui.text_scale.label": [
+    {
+      "type": 0,
+      "value": "文字サイズ"
+    }
+  ],
+  "settingsManifest.ui.text_scale.option.default": [
+    {
+      "type": 0,
+      "value": "デフォルト"
+    }
+  ],
+  "settingsManifest.ui.text_scale.option.large": [
+    {
+      "type": 0,
+      "value": "大"
+    }
+  ],
+  "settingsManifest.ui.text_scale.option.x_large": [
+    {
+      "type": 0,
+      "value": "特大"
+    }
+  ],
+  "settingsManifest.ui.text_weight.description": [
+    {
+      "type": 0,
+      "value": "読みやすくするため、インターフェースの文字を太くします。"
+    }
+  ],
+  "settingsManifest.ui.text_weight.label": [
+    {
+      "type": 0,
+      "value": "文字の太さ"
+    }
+  ],
+  "settingsManifest.ui.text_weight.option.default": [
+    {
+      "type": 0,
+      "value": "デフォルト"
+    }
+  ],
+  "settingsManifest.ui.text_weight.option.strong": [
+    {
+      "type": 0,
+      "value": "太字"
     }
   ],
   "settingsManifest.ui.theme_music_enabled.description": [
