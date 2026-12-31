@@ -311,8 +311,8 @@ public sealed partial class AdminDevicesViewModel(ISessionManager session, IUiDi
             }
             Forget(row.Key);
             _values.Add(saved);
-            UpdateCounts(row.Overridden ? 0 : 1);
             Notify(AppText.Get("web.admin.common.users.deviceOverrideUpdated"));
+            await UpdateCountsAsync(actor, token);
         }, AppText.Get("web.admin.common.users.deviceOverrideSaveFailed"));
     }
 
@@ -346,9 +346,9 @@ public sealed partial class AdminDevicesViewModel(ISessionManager session, IUiDi
         finally
         {
             // Silo has one delete per key. Keep successful removals even if a later delete failed.
-            if (Live(token))
+            if (removed > 0 && Live(token))
             {
-                UpdateCounts(-removed);
+                await UpdateCountsAsync(actor, token);
             }
         }
     }, AppText.Get("web.admin.common.users.deviceOverrideResetFailed"));
@@ -358,7 +358,7 @@ public sealed partial class AdminDevicesViewModel(ISessionManager session, IUiDi
 
     private static bool Same(DeviceRegistration a, DeviceRegistration b) => a.UserId == b.UserId && a.DeviceId == b.DeviceId;
 
-    private void UpdateCounts(int delta)
+    private async Task UpdateCountsAsync(AdminActor actor, CancellationToken token)
     {
         if (Selected is not { } previous)
         {
@@ -376,20 +376,50 @@ public sealed partial class AdminDevicesViewModel(ISessionManager session, IUiDi
         {
             _loaded[updated.UserId] = cached.Select(r => Same(r, updated) ? updated : r).ToArray();
         }
-        if (_summary is { } summary)
+        ReadProfile();
+
+        // The platform median, stale flags and account totals all depend on this update. Compute them together
+        // when the whole roster is in memory. For a partial roster re-read the visible account pages with a new
+        // summary, keeping the expanded rows and the current profile open.
+        if (_fleet is null && _summary is { } previousSummary && previousSummary.Accounts == _loaded.Count &&
+            previousSummary.Devices == _loaded.Values.Sum(devices => (long)devices.Count))
         {
-            var density = summary.OverrideCounts.GroupBy(c => c.Overrides).ToDictionary(g => g.Key, g => g.First().Devices);
-            density[previous.OverrideCount] = Math.Max(0, density.GetValueOrDefault(previous.OverrideCount) - 1);
-            density[count] = density.GetValueOrDefault(count) + 1;
-            _summary = summary with { OverrideCounts = density.Select(pair => new DeviceOverrideCount(pair.Key, pair.Value)).ToArray() };
-            int i = _accounts.FindIndex(a => a.UserId == updated.UserId);
-            if (i >= 0)
+            _fleet = _loaded.Values.SelectMany(devices => devices).ToArray();
+        }
+        if (_fleet is not null)
+        {
+            _summary = null;
+            Present();
+            return;
+        }
+
+        int visiblePages = Math.Max(1, _cursors.Count + (_next is null ? 1 : 0));
+        _accounts.Clear();
+        _cursors.Clear();
+        _next = null;
+        _summary = null;
+        try
+        {
+            for (int i = 0; i < visiblePages && Live(token); i++)
             {
-                _accounts[i] = _accounts[i] with { OverrideCount = Math.Max(0, _accounts[i].OverrideCount + delta) };
+                await PageAsync(actor, token);
+                if (_next is null)
+                {
+                    break;
+                }
             }
         }
-        ReadProfile();
-        Present();
+        catch (Exception ex) when (LibraryErrors.IsExpected(ex) && ex is not SiloApiException { Status: 401 or 403 } && Live(token))
+        {
+            // The command succeeded. Never imply the write should be retried because its follow-up GET failed.
+            if (_summary is null)
+            {
+                Groups = [];
+                More = false;
+                Totals = Facets = DeviceFleet.Totals([]);
+            }
+            Notify(AppText.Get("web.admin.devices.detail.loadErrorTitle"), error: true);
+        }
     }
 
     public Task ResetLimitAsync(DeviceLink link) => Selected is { } device && link.LearnedLimit is not null &&

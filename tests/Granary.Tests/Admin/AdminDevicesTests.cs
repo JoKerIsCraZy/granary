@@ -171,6 +171,77 @@ public sealed class AdminDevicesTests
     }
 
     [Fact]
+    public async Task LoadedGroupExpandsAndCollapsesWithoutAnotherLoad()
+    {
+        var vm = await OpenAsync();
+        int redraws = 0;
+        vm.PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName == nameof(vm.Groups) && vm.Ready)
+            {
+                redraws++;
+            }
+        };
+        await vm.ToggleAsync(Assert.Single(vm.Groups));
+        Assert.False(Assert.Single(vm.Groups).Expanded);
+        await vm.ToggleAsync(Assert.Single(vm.Groups));
+        Assert.True(Assert.Single(vm.Groups).Expanded);
+        Assert.Equal(2, redraws);
+        Assert.Single(_server.To(User + "/devices"));
+    }
+
+    [Fact]
+    public async Task FailedFirstResetDoesNotUpdateActivity()
+    {
+        var vm = await OpenAsync();
+        var selected = vm.Selected!;
+        _server.Map(Settings + "/player.hdr_enabled", _ => BrowseFakeSilo.Problem(400, "invalid_request"));
+        await vm.ResetProfileAsync(selected, "p1");
+        Assert.True(vm.IsError);
+        Assert.Same(selected, vm.Selected);
+        Assert.Single(vm.Overrides);
+        Assert.Single(_server.To(Accounts));
+    }
+
+    [Fact]
+    public async Task PartialRosterRefreshesServerCountsWithoutClosingTheProfile()
+    {
+        string twoOwners = AccountPage.Replace("\"accounts\":1", "\"accounts\":2", StringComparison.Ordinal);
+        _server.Map(Accounts, twoOwners);
+        var vm = Create();
+        await vm.ActivateAsync();
+        await vm.ToggleAsync(Assert.Single(vm.Groups));
+        await vm.SelectAsync(Assert.Single(Assert.Single(vm.Groups).Devices));
+        _server.Map(Accounts, twoOwners.Replace("\"week\":1", "\"week\":0", StringComparison.Ordinal)
+            .Replace("\"day\":0", "\"day\":1", StringComparison.Ordinal)
+            .Replace("\"median_overrides\":1", "\"median_overrides\":2", StringComparison.Ordinal)
+            .Replace("\"flagged_devices\":0", "\"flagged_devices\":1", StringComparison.Ordinal)
+            .Replace("\"flagged_count\":0", "\"flagged_count\":1", StringComparison.Ordinal));
+        _server.Map(Settings + "/player.hdr_enabled", _ => BrowseFakeSilo.NoContent());
+        await vm.ResetProfileAsync(vm.Selected!, "p1");
+        Assert.Equal(2, _server.To(Accounts).Count());
+        Assert.Equal(1, vm.Totals.Count("anomalies"));
+        Assert.Equal(1, vm.Totals.Count("recency24h"));
+        var group = Assert.Single(vm.Groups);
+        Assert.True(group.Expanded);
+        Assert.Equal(1, group.Anomalies);
+        Assert.Equal(2, Assert.Single(group.Devices).Median);
+        Assert.Equal("p1", vm.ProfileId);
+        Assert.Empty(vm.Overrides);
+    }
+
+    [Theory]
+    [InlineData("Android TV")]
+    [InlineData("android_tv")]
+    [InlineData("android-tv")]
+    [InlineData("AndroidTV")]
+    public void TelevisionSpellingsAgreeForFiltersAndSettings(string value)
+    {
+        Assert.Equal("tv", DeviceFleet.Platform(value));
+        Assert.Equal("android_tv", DeviceSettingDefinition.ManifestPlatform(value));
+    }
+
+    [Fact]
     public async Task ChangingProfileInvalidatesAnOpenSettingDialog()
     {
         var vm = await OpenAsync();

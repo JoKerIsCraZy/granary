@@ -57,7 +57,7 @@ public sealed partial record DeviceSettingDefinition(string Key, int Revision, s
             return "web";
         }
         if (p.Contains("android-tv", StringComparison.Ordinal) || p.Contains("android_tv", StringComparison.Ordinal)
-            || p.Contains("android tv", StringComparison.Ordinal))
+            || p.Contains("android tv", StringComparison.Ordinal) || p.Contains("androidtv", StringComparison.Ordinal))
         {
             return "android_tv";
         }

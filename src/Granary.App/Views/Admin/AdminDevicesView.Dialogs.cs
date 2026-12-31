@@ -1,4 +1,5 @@
 using Granary.App.Controls;
+using Granary.Core.Api.Admin;
 using Granary.Core.Playback;
 using Granary.Core.Texts;
 using Granary.Core.ViewModels.Admin;
@@ -14,6 +15,18 @@ public sealed partial class AdminDevicesView
 {
     private Task<bool> ConfirmAsync(string title, string key) =>
         DialogAsync(title, Label(Text(key + ".description")), Text(key + ".confirm"), AdminDialogs.Default);
+
+    private Task<bool> ConfirmAsync(DeviceLink link, DateTimeOffset now)
+    {
+        string action = AppText.Get("web.admin.common.deviceConnections.clearLimit");
+        var details = new StackPanel { Spacing = 6 };
+        details.Children.Add(Label(DeviceConnectionText.Title(link.Connection), strong: true));
+        foreach (string line in DeviceConnectionText.Lines(link, now))
+        {
+            details.Children.Add(Label(line, muted: true));
+        }
+        return DialogAsync(action, details, action, AdminDialogs.Default);
+    }
 
     private async Task<bool> DialogAsync(string title, UIElement body, string primary, double width, Func<bool>? valid = null)
     {

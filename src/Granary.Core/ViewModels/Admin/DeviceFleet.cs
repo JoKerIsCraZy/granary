@@ -94,7 +94,7 @@ public static partial class DeviceFleet
     public static readonly IReadOnlyList<string> Ranges = ["overrideNone", "1-2", "3-5", "6+"];
     public static readonly IReadOnlyList<string> Views = ["anomalies", "recent", "hdr", "heavyCustomizers", "dormant"];
 
-    [GeneratedRegex(@"tvos|apple tv|android ?tv|roku|fire ?tv|webos|tizen|\btv\b", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
+    [GeneratedRegex(@"tvos|apple tv|android[ _-]?tv|roku|fire ?tv|webos|tizen|\btv\b", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
     private static partial Regex Television();
 
     public static string Platform(string? value)

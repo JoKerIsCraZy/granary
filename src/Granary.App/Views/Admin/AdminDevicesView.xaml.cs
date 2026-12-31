@@ -113,6 +113,11 @@ public sealed partial class AdminDevicesView : UserControl
             Stats.Children.Clear();
             Histogram.Children.Clear();
         }
+        // Local expand/collapse publishes Groups without a busy transition. Async loads redraw once at Ready.
+        if (args.PropertyName == nameof(ViewModel.Groups) && _active && ViewModel.Ready)
+        {
+            DrawDirectory();
+        }
         if (args.PropertyName == nameof(ViewModel.Ready) && ViewModel.Ready)
         {
             if (_pending && !_delay.IsRunning)

@@ -85,7 +85,7 @@ public sealed partial class AdminDevicesView
                 var remove = ActionButton(AppText.Get("web.admin.common.deviceConnections.clearLimit"), style: "AdminSmallOutlineButtonStyle");
                 remove.Click += async (_, _) =>
                 {
-                    if (ViewModel.Ready)
+                    if (ViewModel.Ready && await ConfirmAsync(link, now))
                     {
                         await ViewModel.ResetLimitAsync(link);
                     }
