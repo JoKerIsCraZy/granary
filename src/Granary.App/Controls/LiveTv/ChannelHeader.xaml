@@ -26,10 +26,10 @@
                     <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="*" />
                 </Grid.ColumnDefinitions>
-                <TextBlock Text="{x:Bind Watch.Look.Number, Mode=OneWay}" Visibility="{x:Bind Watch.Look.HasNumber, Mode=OneWay}" Margin="0,0,8,0"
+                <TextBlock Text="{x:Bind Watch.Look.Number, Mode=OneWay}" Visibility="{x:Bind Watch.Look.HasNumber, Mode=OneWay, FallbackValue=Collapsed}" Margin="0,0,8,0"
                            Style="{StaticResource SiloHudMetaTextStyle}" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold"
                            Foreground="{StaticResource SiloHudPaperBrush}" Typography.NumeralAlignment="Tabular" />
-                <TextBlock Grid.Column="1" Text="{x:Bind Watch.Look.Name, Mode=OneWay}" Style="{StaticResource SiloHudMetaTextStyle}"
+                <TextBlock Grid.Column="1" Text="{x:Bind Watch.Look.Name, Mode=OneWay, FallbackValue=''}" Style="{StaticResource SiloHudMetaTextStyle}"
                            FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" Foreground="{StaticResource SiloHudAshBrush}" />
             </Grid>
             <Grid HorizontalAlignment="Left" ColumnSpacing="8" Visibility="{x:Bind Watch.Hud.HasProgram, Mode=OneWay}">

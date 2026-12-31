@@ -29,8 +29,14 @@ public sealed partial class LiveTimelineBar : UserControl
     // The bubble's middle stays this far from the bar's ends.
     private const double TipInset = 32;
 
+    // A change by more seconds than this is a step, not a paused picture falling behind.
+    private const double LeastStep = 2;
+
     private static readonly Vector3 HeldTrackScale = new(1, 1.5f, 1);
     private static readonly Vector3 HoverThumbScale = new(1.1f, 1.1f, 1);
+
+    // The place a screen reader was told last.
+    private double _value;
 
     // Seconds behind live under the pointer: while it is over the bar, and while it holds it.
     private double? _hover;
@@ -206,6 +212,14 @@ public sealed partial class LiveTimelineBar : UserControl
             _hover = _drag = null;
         }
         Render();
+        double value = -Math.Round(ShownBehind);
+        double previous = _value;
+        _value = value;
+        // Paused, the picture falls behind by the second: only a step is news.
+        if (Math.Abs(value - previous) > LeastStep && FrameworkElementAutomationPeer.FromElement(this) is LiveTimelineBarAutomationPeer peer)
+        {
+            peer.RaiseValueChanged(previous, value);
+        }
     }
 
     private double BehindAt(double x)

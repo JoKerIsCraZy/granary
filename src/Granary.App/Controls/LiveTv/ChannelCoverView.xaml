@@ -19,7 +19,7 @@
     <Grid Background="Black">
         <!-- The channel's cover. -->
         <Grid Visibility="{x:Bind Not(Watch.Cover.IsCard), Mode=OneWay}">
-            <Border Background="{x:Bind Ground(Watch.Look), Mode=OneWay}" />
+            <Border Background="{x:Bind Ground(Watch.Look), Mode=OneWay, FallbackValue=Transparent}" />
             <ScrollViewer VerticalScrollBarVisibility="Hidden" VerticalScrollMode="Auto" IsTabStop="False">
                 <StackPanel Padding="24,80,24,48" Spacing="24" HorizontalAlignment="Center" VerticalAlignment="Center">
                     <StackPanel Spacing="16">
@@ -29,10 +29,10 @@
                                 <ColumnDefinition Width="Auto" />
                                 <ColumnDefinition Width="*" />
                             </Grid.ColumnDefinitions>
-                            <TextBlock Text="{x:Bind Watch.Look.Number, Mode=OneWay}" Visibility="{x:Bind Watch.Look.HasNumber, Mode=OneWay}"
+                            <TextBlock Text="{x:Bind Watch.Look.Number, Mode=OneWay}" Visibility="{x:Bind Watch.Look.HasNumber, Mode=OneWay, FallbackValue=Collapsed}"
                                        FontSize="{x:Bind NameSize(IsTight), Mode=OneWay}" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold"
                                        Foreground="{StaticResource SiloHudAshBrush}" Typography.NumeralAlignment="Tabular" />
-                            <TextBlock Grid.Column="1" Text="{x:Bind Watch.Look.Name, Mode=OneWay}" TextTrimming="CharacterEllipsis" CharacterSpacing="-25"
+                            <TextBlock Grid.Column="1" Text="{x:Bind Watch.Look.Name, Mode=OneWay, FallbackValue=''}" TextTrimming="CharacterEllipsis" CharacterSpacing="-25"
                                        FontSize="{x:Bind NameSize(IsTight), Mode=OneWay}" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold"
                                        Foreground="{StaticResource SiloHudPaperBrush}" />
                         </Grid>
