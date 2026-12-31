@@ -607,7 +607,8 @@ View models build `MediaCard`s with the texts already worded; the controls only 
   counts; at the right the program type (a menu of eight kinds, each beside its color), Collections and groups (a dialog; the
   chosen one takes the chip's place with a cross to take it off), Hide collection while one is chosen, Manage collections (a
   dialog with a switch for each) and the layout: Cards, Shelves or List. Below 1024 px the last ones show their pictures
-  alone, below 820 px they take a line of their own, below 620 px the search does too. Hiding a collection says so in a box over
+  alone, below 820 px they take a line of their own. The search and the two buttons go under the title where they do not fit
+  beside it in the viewer's language (`LiveTvHeaderFit`), and below 512 px each takes a whole line. Hiding a collection says so in a box over
   the channels, with Undo.
   - **Continue watching** (`ContinueChannel`, the web's `ContinueWatching.tsx`), above the channels, except in a search or with a
     program type: the channel this PC watched last, in a panel (radius 16, #1C1C20) with the program's picture over its right

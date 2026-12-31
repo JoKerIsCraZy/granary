@@ -53,7 +53,7 @@
     <Grid>
         <ScrollViewer x:Name="Scroller" XYFocusKeyboardNavigation="Enabled" SizeChanged="OnScrollerSizeChanged">
             <StackPanel x:Name="Body" Padding="48,32,48,48" Spacing="12" SizeChanged="OnBodySizeChanged">
-                <Grid ColumnSpacing="16">
+                <Grid ColumnSpacing="16" SizeChanged="OnHeaderSizeChanged">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*" />
                         <ColumnDefinition Width="Auto" />
@@ -65,23 +65,27 @@
                     <StackPanel VerticalAlignment="Center" Spacing="4">
                         <TextBlock Text="{x:Bind t:AppText.Get('web.tv.title')}" FontSize="30" LineHeight="36" CharacterSpacing="-25" FontFamily="{StaticResource SiloFontBold}" FontWeight="Bold"
                                    Foreground="{StaticResource SiloForegroundBrush}" AutomationProperties.HeadingLevel="Level1" />
-                        <StackPanel Orientation="Horizontal" Visibility="{x:Bind ViewModel.ShowsControls, Mode=OneWay}">
-                            <TextBlock Text="{x:Bind ViewModel.DayAndTime, Mode=OneWay}" FontSize="14" VerticalAlignment="Center" FontFamily="{StaticResource SiloFontMedium}" FontWeight="Medium"
+                        <StackPanel x:Name="DayLine" Orientation="Horizontal" Visibility="{x:Bind ViewModel.ShowsControls, Mode=OneWay}">
+                            <TextBlock Text="{x:Bind ViewModel.DayAndTime, Mode=OneWay}" SizeChanged="OnHeaderSizeChanged" FontSize="14" VerticalAlignment="Center" FontFamily="{StaticResource SiloFontMedium}" FontWeight="Medium"
                                        Foreground="{StaticResource SiloForegroundBrush}" />
-                            <TextBlock Text="{x:Bind ViewModel.ChannelCountText, Mode=OneWay}" FontSize="14" VerticalAlignment="Center" Foreground="{StaticResource SiloMutedBrush}" />
+                            <TextBlock Text="{x:Bind ViewModel.ChannelCountText, Mode=OneWay}" SizeChanged="OnHeaderSizeChanged" FontSize="14" VerticalAlignment="Center" Foreground="{StaticResource SiloMutedBrush}" />
                             <!-- The zone in a few letters: its whole name would wrap the header. -->
-                            <Border Margin="8,0,0,0" CornerRadius="13" BorderThickness="1" BorderBrush="{StaticResource SiloBorderBrush}">
+                            <Border Margin="8,0,0,0" SizeChanged="OnHeaderSizeChanged" CornerRadius="13" BorderThickness="1" BorderBrush="{StaticResource SiloBorderBrush}">
                                 <Button Style="{StaticResource SiloTvButtonStyle}" Background="{StaticResource SiloSurfaceRaisedBrush}" Foreground="{StaticResource SiloForegroundBrush}"
                                         FontSize="12" MinHeight="24" Padding="10,0" CharacterSpacing="25" Content="{x:Bind ViewModel.ZoneText, Mode=OneWay}" Click="OnZoneClick"
                                         AutomationProperties.Name="{x:Bind ViewModel.ZoneLabel, Mode=OneWay}" ToolTipService.ToolTip="{x:Bind ViewModel.ZoneLabel, Mode=OneWay}" />
                             </Border>
                         </StackPanel>
                     </StackPanel>
-                    <Grid x:Name="SearchArea" Grid.Column="1" ColumnSpacing="8" VerticalAlignment="Center" Visibility="{x:Bind ViewModel.ShowsControls, Mode=OneWay}">
+                    <Grid x:Name="SearchArea" Grid.Column="1" VerticalAlignment="Center" Visibility="{x:Bind ViewModel.ShowsControls, Mode=OneWay}">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition x:Name="SearchColumn" Width="320" />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
                         <Grid>
                             <controls:SearchField x:Name="SearchBox" Height="40" CornerRadius="20" Padding="38,0" controls:FieldText.IsCentered="True" FontSize="14" MaxLength="200"
                                                   Text="{x:Bind ViewModel.Search, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
@@ -95,25 +99,30 @@
                                 <FontIcon Glyph="&#xE711;" FontSize="12" />
                             </Button>
                         </Grid>
-                        <Border Grid.Column="1" CornerRadius="21" BorderThickness="1" BorderBrush="{StaticResource SiloBorderBrush}" Background="{StaticResource SiloSurfaceRaisedBrush}" Padding="4">
-                            <StackPanel Orientation="Horizontal" AutomationProperties.Name="{x:Bind t:AppText.Get('web.tv.view.label')}">
-                                <Button Style="{StaticResource LiveTvViewButtonStyle}" Click="OnFullGuideClick" Background="{x:Bind LayoutFill(ViewModel.IsFullGuide), Mode=OneWay}"
+                        <Border x:Name="ViewSwitch" Grid.Column="1" CornerRadius="21" BorderThickness="1" BorderBrush="{StaticResource SiloBorderBrush}" Background="{StaticResource SiloSurfaceRaisedBrush}" Padding="4">
+                            <!-- On a line of their own the two share its width. -->
+                            <Grid AutomationProperties.Name="{x:Bind t:AppText.Get('web.tv.view.label')}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition x:Name="FullGuideColumn" Width="Auto" />
+                                    <ColumnDefinition x:Name="OnNowColumn" Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <Button HorizontalAlignment="Stretch" Style="{StaticResource LiveTvViewButtonStyle}" Click="OnFullGuideClick" Background="{x:Bind LayoutFill(ViewModel.IsFullGuide), Mode=OneWay}"
                                         Foreground="{x:Bind Ink(ViewModel.IsFullGuide), Mode=OneWay}" AutomationProperties.ItemStatus="{x:Bind Status(ViewModel.IsFullGuide), Mode=OneWay}"
                                         AutomationProperties.Name="{x:Bind t:AppText.Get('web.tv.view.fullGuide')}">
                                     <StackPanel Orientation="Horizontal" Spacing="6">
                                         <controls:HudIcon Shape="Rows3" Size="16" />
-                                        <TextBlock Text="{x:Bind t:AppText.Get('web.tv.view.fullGuide')}" />
+                                        <TextBlock x:Name="FullGuideText" Text="{x:Bind t:AppText.Get('web.tv.view.fullGuide')}" SizeChanged="OnHeaderSizeChanged" />
                                     </StackPanel>
                                 </Button>
-                                <Button Style="{StaticResource LiveTvViewButtonStyle}" Click="OnOnNowClick" Background="{x:Bind LayoutFill(ViewModel.IsOnNow), Mode=OneWay}"
+                                <Button Grid.Column="1" HorizontalAlignment="Stretch" Style="{StaticResource LiveTvViewButtonStyle}" Click="OnOnNowClick" Background="{x:Bind LayoutFill(ViewModel.IsOnNow), Mode=OneWay}"
                                         Foreground="{x:Bind Ink(ViewModel.IsOnNow), Mode=OneWay}" AutomationProperties.ItemStatus="{x:Bind Status(ViewModel.IsOnNow), Mode=OneWay}"
                                         AutomationProperties.Name="{x:Bind t:AppText.Get('web.tv.view.onNow')}">
                                     <StackPanel Orientation="Horizontal" Spacing="6">
                                         <controls:HudIcon Shape="LayoutGrid" Size="16" />
-                                        <TextBlock Text="{x:Bind t:AppText.Get('web.tv.view.onNow')}" />
+                                        <TextBlock x:Name="OnNowText" Text="{x:Bind t:AppText.Get('web.tv.view.onNow')}" SizeChanged="OnHeaderSizeChanged" />
                                     </StackPanel>
                                 </Button>
-                            </StackPanel>
+                            </Grid>
                         </Border>
                     </Grid>
                 </Grid>
