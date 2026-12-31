@@ -77,7 +77,12 @@
                                   AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.logs.filters.level')}" />
                         <AutoSuggestBox x:Name="ComponentInput" Width="213" TextChanged="OnComponent"
                                         PlaceholderText="{x:Bind t:AppText.Get('web.admin.logs.filters.allComponents')}"
-                                        AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.logs.filters.component')}" />
+                                        AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.logs.filters.component')}">
+                            <AutoSuggestBox.Resources>
+                                <!-- As high as the fields beside it (AdminTextBoxStyle). -->
+                                <x:Double x:Key="TextControlThemeMinHeight">36</x:Double>
+                            </AutoSuggestBox.Resources>
+                        </AutoSuggestBox>
                         <Button x:Name="FilterEncoder" Style="{StaticResource AdminSmallOutlineButtonStyle}" Click="OnEncoder" />
                     </controls:WrapPanel>
                     <controls:WrapPanel x:Name="AuditFilters" HorizontalSpacing="8" VerticalSpacing="8" Visibility="Collapsed">
