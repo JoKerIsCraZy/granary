@@ -106,7 +106,13 @@ public sealed record MarkerSettings(string IntroSkipMode, bool AutoSkipCredits, 
     public const string Ask = "ask";
     public const string Always = "always";
 
+    private const int MaxPromptSeconds = 120;
+
     public static MarkerSettings Default { get; } = new(Ask, false, false, true, 30);
+
+    /// <summary>What a stored <c>playback.next_up_prompt_seconds</c> means: whole seconds up to two minutes, else the default.</summary>
+    public static int PromptSeconds(double? stored) =>
+        stored is >= 0 and <= MaxPromptSeconds ? (int)Math.Round(stored.Value) : Default.NextUpPromptSeconds;
 
     /// <summary>
     /// <c>playback.next_up_enabled</c>: off, an episode plays to its end and the player closes, whatever

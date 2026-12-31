@@ -33,7 +33,8 @@ release's section is what its update says it changes (docs/release.md).
   reorder or hide them, change the hero and choose how Next Up works. Export a layout or preview one before importing it.
 - **Issues** lets you follow problems you reported, reply to an administrator, mark a fix or reopen a report.
   Administrators can search the queue, reply to one reporter or everyone and resolve or dismiss an issue.
-- **Show Next Up** in Settings → Playback can be turned off. An episode then plays to its end and the player closes.
+- **Show Next Up** in Settings → Playback can be turned off. An episode then plays to its end, and the player closes
+  unless a shuffle goes on.
 
 ### Changed
 

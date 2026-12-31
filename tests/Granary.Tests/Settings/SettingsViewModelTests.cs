@@ -680,6 +680,67 @@ public sealed class SettingsViewModelTests : IDisposable
         Assert.Equal(["save playback.next_up_prompt_seconds 10", "save playback.next_up_enabled true"], _settings.Writes[1..]);
     }
 
+    // The time was saved and turning it on was refused: going back to "1 minute" would show a time the server no longer has.
+    [Fact]
+    public async Task ShowNextUp_HalfSaved_ShowsWhatTheServerHasNow()
+    {
+        _settings.Set(SettingKeys.NextUpEnabled, "true");
+        _settings.Set(SettingKeys.NextUpPromptSeconds, "60");
+        Capabilities();
+        var page = Playback();
+        await page.LoadAsync(TestContext.Current.CancellationToken);
+
+        _settings.RefusesOnly = "next_up_enabled";
+        _settings.Set(SettingKeys.NextUpPromptSeconds, "10");
+        page.SelectedNextUp = page.NextUpChoices[2];
+
+        Assert.Equal("10 seconds before end", page.SelectedNextUp?.Label);
+        Assert.NotEqual("", page.ErrorMessage);
+
+        // A later choice stays, whatever a read on its way answers.
+        _settings.ReadGate = new TaskCompletionSource();
+        page.SelectedNextUp = page.NextUpChoices[3];
+        _settings.RefusesOnly = null;
+        page.SelectedNextUp = page.NextUpChoices[0];
+        _settings.ReadGate.SetResult();
+        Assert.Equal("Off", page.SelectedNextUp?.Label);
+    }
+
+    [Fact]
+    public async Task ShowNextUp_IsSavedForTheProfileThatChoseIt_Only()
+    {
+        _settings.Set(SettingKeys.NextUpEnabled, "true");
+        _settings.Set(SettingKeys.NextUpPromptSeconds, "60");
+        Capabilities();
+        var page = Playback();
+        await page.LoadAsync(TestContext.Current.CancellationToken);
+
+        _settings.Gate = new TaskCompletionSource();
+        page.SelectedNextUp = page.NextUpChoices[2];
+        page.AutoPlayNext = false;
+        _settings.Owner = ("srv1", "1", "8");
+        _settings.Gate.SetResult();
+
+        Assert.Equal(["save playback.next_up_prompt_seconds 10"], _settings.Writes);
+    }
+
+    // The player reads a time over two minutes as the default, so the page shows that one.
+    [Theory]
+    [InlineData("300", "30 seconds before end")]
+    [InlineData("-5", "30 seconds before end")]
+    [InlineData("44.6", "45 seconds before end")]
+    public async Task ShowNextUp_ShowsTheTimeThatApplies(string stored, string label)
+    {
+        _settings.Set(SettingKeys.NextUpEnabled, "true");
+        _settings.Set(SettingKeys.NextUpPromptSeconds, stored);
+        Capabilities();
+        var page = Playback();
+
+        await page.LoadAsync(TestContext.Current.CancellationToken);
+
+        Assert.Equal(label, page.SelectedNextUp?.Label);
+    }
+
     [Fact]
     public async Task ShowNextUp_Off_WinsOverTheStoredTime_AndEachDevicesOwnValueIsCleared()
     {
