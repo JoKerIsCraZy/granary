@@ -371,4 +371,22 @@ public sealed class CustomOverlaysTests : IDisposable
         Assert.Equal([new(Top, null, 3), new(Awards, "Oscar")], MediaCardFactory.OverlayOf(item).CustomOverlays);
         Assert.Empty(MediaCardFactory.OverlayOf(item with { CustomOverlays = null! }).CustomOverlays);
     }
+
+    // A row read again keeps the cards that are equal, so an unchanged title must give an equal card.
+    [Fact]
+    public void ATitleReadAgain_IsTheSameCard_UntilItsBadgesChange()
+    {
+        static MediaCard Read(string overlays) => MediaCardFactory.ForSection("recently_added", JsonSerializer.Deserialize($$"""
+            { "content_id": "m1", "type": "movie", "title": "Film", "custom_overlays": [ {{overlays}} ] }
+            """, Granary.Core.Api.SiloJsonContext.Default.CatalogItem)!, new Uri("https://nas.example/silo"));
+        const string rank = """{ "id": "custom:top-250", "rank": 3 }""";
+        const string award = """{ "id": "custom:awards", "value": "Oscar" }""";
+        var card = Read(rank);
+
+        Assert.Equal(card, Read(rank));
+        Assert.Equal(card.GetHashCode(), Read(rank).GetHashCode());
+        Assert.NotEqual(card, Read("""{ "id": "custom:top-250", "rank": 4 }"""));
+        Assert.NotEqual(card, Read(""));
+        Assert.NotEqual(Read($"{rank}, {award}"), Read($"{award}, {rank}"));
+    }
 }
