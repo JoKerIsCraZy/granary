@@ -102,6 +102,11 @@ public abstract record CatalogItemBase
     /// <summary>Airing state of a series.</summary>
     public string? ShowStatus { get; init; }
 
+    /// <summary>
+    /// How much of a series or season the library has; sent only while the profile's badges include Availability.
+    /// </summary>
+    public CatalogAvailability? Availability { get; init; }
+
     public DateTimeOffset? AddedAt { get; init; }
 
     public IReadOnlyList<string> Studios { get; init => field = value ?? []; } = [];
@@ -120,6 +125,11 @@ public sealed record CatalogItemUserState(bool Played, bool IsFavorite, bool InW
     /// <summary>Episodes here the profile has not watched; sent for a series or season it has not finished.</summary>
     public int? UnplayedCount { get; init; }
 }
+
+/// <summary>How much of a title the library has.</summary>
+/// <param name="Have">Of a series its complete seasons, of a season its episodes in the library.</param>
+/// <param name="Total">The seasons that have aired, the episodes the season lists.</param>
+public sealed record CatalogAvailability(int Have, int Total);
 
 /// <summary>Display strings for a card's technical badges, for example <c>4K</c>, <c>Dolby Vision</c>, <c>7.1</c>.</summary>
 public sealed record CatalogItemOverlay

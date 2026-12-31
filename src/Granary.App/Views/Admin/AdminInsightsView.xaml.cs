@@ -212,16 +212,6 @@ public sealed partial class AdminInsightsView : UserControl
         return new(_tab, filters, sort, Search.Text, _ascending, index == 0 ? 5 : 1);
     }
 
-    private void OnHeadingSizeChanged(object sender, SizeChangedEventArgs e)
-    {
-        bool wrap = e.NewSize.Width < 790;
-        Grid.SetRow(HeadingActions, wrap ? 1 : 0);
-        Grid.SetColumn(HeadingActions, wrap ? 0 : 1);
-        Grid.SetColumnSpan(HeadingActions, wrap ? 2 : 1);
-        Grid.SetColumnSpan(HeadingCopy, wrap ? 2 : 1);
-        HeadingActions.Margin = new Thickness(0, wrap ? 12 : 0, 0, 0);
-    }
-
     private void UpdateHeader()
     {
         bool live = _tab == InsightTab.Activity;

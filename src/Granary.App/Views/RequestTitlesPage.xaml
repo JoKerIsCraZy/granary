@@ -14,7 +14,7 @@
     NavigationCacheMode="Enabled">
 
     <ScrollViewer x:Name="Scroller" XYFocusKeyboardNavigation="Enabled">
-        <StackPanel Padding="48,32,48,48" Spacing="24">
+        <StackPanel Padding="{StaticResource SiloPagePadding}" Spacing="24">
             <Grid ColumnSpacing="16" RowSpacing="12">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto" />
@@ -40,9 +40,9 @@
                 </Border>
 
                 <StackPanel Grid.Column="1" Spacing="4" VerticalAlignment="Center">
-                    <TextBlock Text="{x:Bind ViewModel.Title, Mode=OneWay}" Style="{StaticResource SiloDisplayTextStyle}" TextTrimming="CharacterEllipsis"
+                    <TextBlock Text="{x:Bind ViewModel.Title, Mode=OneWay}" Style="{StaticResource SiloPageTitleTextStyle}" TextTrimming="CharacterEllipsis"
                                AutomationProperties.HeadingLevel="Level1" />
-                    <TextBlock Text="{x:Bind ViewModel.Subtitle, Mode=OneWay}" Style="{StaticResource SiloBodyTextStyle}" Foreground="{StaticResource SiloMutedBrush}"
+                    <TextBlock Text="{x:Bind ViewModel.Subtitle, Mode=OneWay}" Style="{StaticResource SiloPageSubtitleTextStyle}" HorizontalAlignment="Left"
                                Visibility="{x:Bind views:RequestTitlesPage.HasText(ViewModel.Subtitle), Mode=OneWay}" />
                 </StackPanel>
 

@@ -94,7 +94,10 @@
                                 <TextBlock Text="{x:Bind Label}" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" FontSize="14"
                                            Foreground="{StaticResource SiloForegroundBrush}" />
 
-                                <!-- The corner on a small poster, as the web's: four buttons, the chosen one in the accent. -->
+                                <!--
+                                    The place on a small poster, as the web's: three corners and the two sides, the chosen one filled with the
+                                    accent, the others outlined.
+                                -->
                                 <Grid ColumnSpacing="16">
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="Auto" />
@@ -102,35 +105,49 @@
                                     </Grid.ColumnDefinitions>
                                     <Grid Width="80" Height="120" CornerRadius="6" Background="#14FFFFFF" BorderThickness="1" BorderBrush="#1FFFFFFF"
                                           AutomationProperties.Name="{x:Bind t:AppText.Get('web.settings.cardOverlay.position')}">
-                                        <Button Width="28" Height="16" Padding="0" Margin="4" CornerRadius="3" BorderThickness="0"
-                                                HorizontalAlignment="Left" VerticalAlignment="Top"
-                                                Background="{x:Bind controls:BadgeSettingsLook.CornerFill(IsTopLeft), Mode=OneWay}"
-                                                Command="{x:Bind PickCornerCommand}" CommandParameter="TopLeft"
+                                        <!-- The watch status's corner. -->
+                                        <Ellipse Width="14" Height="14" Margin="4" HorizontalAlignment="Right" VerticalAlignment="Top"
+                                                 Stroke="#FF6A6A74" StrokeThickness="1" StrokeDashArray="3,2" />
+                                        <Button Width="28" Height="16" Margin="4" HorizontalAlignment="Left" VerticalAlignment="Top" Padding="0" CornerRadius="8" BorderThickness="1"
+                                                Background="{x:Bind controls:BadgeSettingsLook.PlaceFill(IsTopLeft), Mode=OneWay}"
+                                                BorderBrush="{x:Bind controls:BadgeSettingsLook.PlaceRing(IsTopLeft), Mode=OneWay}"
+                                                Command="{x:Bind PickPlaceCommand}" CommandParameter="TopLeft"
+                                                AutomationProperties.ItemStatus="{x:Bind controls:SettingsSwatches.Status(IsTopLeft), Mode=OneWay}"
                                                 AutomationProperties.Name="{x:Bind t:AppText.Get('web.settings.overlays.position.topLeft')}"
                                                 ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.settings.overlays.position.topLeft')}" />
-                                        <Button Width="28" Height="16" Padding="0" Margin="4" CornerRadius="3" BorderThickness="0"
-                                                HorizontalAlignment="Right" VerticalAlignment="Top"
-                                                Background="{x:Bind controls:BadgeSettingsLook.CornerFill(IsTopRight), Mode=OneWay}"
-                                                Command="{x:Bind PickCornerCommand}" CommandParameter="TopRight"
-                                                AutomationProperties.Name="{x:Bind t:AppText.Get('granary.settings.badges.topRight')}"
-                                                ToolTipService.ToolTip="{x:Bind t:AppText.Get('granary.settings.badges.topRight')}" />
-                                        <Button Width="28" Height="16" Padding="0" Margin="4" CornerRadius="3" BorderThickness="0"
-                                                HorizontalAlignment="Left" VerticalAlignment="Bottom"
-                                                Background="{x:Bind controls:BadgeSettingsLook.CornerFill(IsBottomLeft), Mode=OneWay}"
-                                                Command="{x:Bind PickCornerCommand}" CommandParameter="BottomLeft"
+                                        <Button Width="12" Height="28" MinWidth="0" HorizontalAlignment="Left" VerticalAlignment="Center" Padding="0" CornerRadius="0,8,8,0" BorderThickness="1"
+                                                Background="{x:Bind controls:BadgeSettingsLook.PlaceFill(IsLeftEdge), Mode=OneWay}"
+                                                BorderBrush="{x:Bind controls:BadgeSettingsLook.PlaceRing(IsLeftEdge), Mode=OneWay}"
+                                                Command="{x:Bind PickPlaceCommand}" CommandParameter="LeftEdge"
+                                                AutomationProperties.ItemStatus="{x:Bind controls:SettingsSwatches.Status(IsLeftEdge), Mode=OneWay}"
+                                                AutomationProperties.Name="{x:Bind t:AppText.Get('web.settings.overlays.position.leftEdge')}"
+                                                ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.settings.overlays.position.leftEdge')}" />
+                                        <Button Width="12" Height="28" MinWidth="0" HorizontalAlignment="Right" VerticalAlignment="Center" Padding="0" CornerRadius="8,0,0,8" BorderThickness="1"
+                                                Background="{x:Bind controls:BadgeSettingsLook.PlaceFill(IsRightEdge), Mode=OneWay}"
+                                                BorderBrush="{x:Bind controls:BadgeSettingsLook.PlaceRing(IsRightEdge), Mode=OneWay}"
+                                                Command="{x:Bind PickPlaceCommand}" CommandParameter="RightEdge"
+                                                AutomationProperties.ItemStatus="{x:Bind controls:SettingsSwatches.Status(IsRightEdge), Mode=OneWay}"
+                                                AutomationProperties.Name="{x:Bind t:AppText.Get('web.settings.overlays.position.rightEdge')}"
+                                                ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.settings.overlays.position.rightEdge')}" />
+                                        <Button Width="28" Height="16" Margin="4" HorizontalAlignment="Left" VerticalAlignment="Bottom" Padding="0" CornerRadius="8" BorderThickness="1"
+                                                Background="{x:Bind controls:BadgeSettingsLook.PlaceFill(IsBottomLeft), Mode=OneWay}"
+                                                BorderBrush="{x:Bind controls:BadgeSettingsLook.PlaceRing(IsBottomLeft), Mode=OneWay}"
+                                                Command="{x:Bind PickPlaceCommand}" CommandParameter="BottomLeft"
+                                                AutomationProperties.ItemStatus="{x:Bind controls:SettingsSwatches.Status(IsBottomLeft), Mode=OneWay}"
                                                 AutomationProperties.Name="{x:Bind t:AppText.Get('web.settings.overlays.position.bottomLeft')}"
                                                 ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.settings.overlays.position.bottomLeft')}" />
-                                        <Button Width="28" Height="16" Padding="0" Margin="4" CornerRadius="3" BorderThickness="0"
-                                                HorizontalAlignment="Right" VerticalAlignment="Bottom"
-                                                Background="{x:Bind controls:BadgeSettingsLook.CornerFill(IsBottomRight), Mode=OneWay}"
-                                                Command="{x:Bind PickCornerCommand}" CommandParameter="BottomRight"
+                                        <Button Width="28" Height="16" Margin="4" HorizontalAlignment="Right" VerticalAlignment="Bottom" Padding="0" CornerRadius="8" BorderThickness="1"
+                                                Background="{x:Bind controls:BadgeSettingsLook.PlaceFill(IsBottomRight), Mode=OneWay}"
+                                                BorderBrush="{x:Bind controls:BadgeSettingsLook.PlaceRing(IsBottomRight), Mode=OneWay}"
+                                                Command="{x:Bind PickPlaceCommand}" CommandParameter="BottomRight"
+                                                AutomationProperties.ItemStatus="{x:Bind controls:SettingsSwatches.Status(IsBottomRight), Mode=OneWay}"
                                                 AutomationProperties.Name="{x:Bind t:AppText.Get('web.settings.overlays.position.bottomRight')}"
                                                 ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.settings.overlays.position.bottomRight')}" />
                                     </Grid>
                                     <StackPanel Grid.Column="1" Spacing="4">
                                         <TextBlock Text="{x:Bind t:AppText.Get('web.settings.cardOverlay.position')}" FontFamily="{StaticResource SiloFontMedium}" FontWeight="Medium" FontSize="14"
                                                    Foreground="{StaticResource SiloForegroundBrush}" />
-                                        <TextBlock Text="{x:Bind t:AppText.Get('granary.settings.badges.cornerHint')}" Style="{StaticResource SiloSettingsMutedTextStyle}" />
+                                        <TextBlock Text="{x:Bind t:AppText.Get('web.settings.cardOverlay.positionHint')}" Style="{StaticResource SiloSettingsMutedTextStyle}" />
                                     </StackPanel>
                                 </Grid>
 
@@ -185,9 +202,8 @@
     </UserControl.Resources>
 
     <StackPanel>
-        <TextBlock Text="{x:Bind t:AppText.Get('web.settings.interface.title')}" Style="{StaticResource SiloSettingsPageTitleStyle}" AutomationProperties.HeadingLevel="Level1" />
-        <TextBlock Margin="0,8,0,32" Style="{StaticResource SiloSettingsMutedTextStyle}" FontSize="14"
-                   Text="{x:Bind t:AppText.Get('granary.settings.interface.lead')}" />
+        <controls:PageHeader Margin="0,0,0,32" Title="{x:Bind t:AppText.Get('web.settings.interface.title')}"
+                             Subtitle="{x:Bind t:AppText.Get('granary.settings.interface.lead')}" />
 
         <!-- Posters, as the web's PosterSettings: Reset beside the title, so laid out by hand as Badges. -->
         <Border Padding="0,32" BorderThickness="0,1,0,0" BorderBrush="{StaticResource SiloSettingsHairlineBrush}">
@@ -309,13 +325,13 @@
                             <ItemsControl ItemsSource="{x:Bind ViewModel.Styles, Mode=OneWay}" IsTabStop="False" AutomationProperties.Name="{x:Bind t:AppText.Get('web.settings.overlays.look.style')}">
                                 <ItemsControl.ItemsPanel>
                                     <ItemsPanelTemplate>
-                                        <StackPanel Orientation="Horizontal" Spacing="8" />
+                                        <VariableSizedWrapGrid Orientation="Horizontal" />
                                     </ItemsPanelTemplate>
                                 </ItemsControl.ItemsPanel>
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate x:DataType="settings:BadgeStyleChoice">
-                                        <!-- A tile with the style's "4K" on a dark slate, as the web's picker. -->
-                                        <Button Width="112" Padding="8" CornerRadius="12" BorderThickness="1"
+                                        <!-- A tile with the style's "4K" on a dark slate, as the web's picker; in more rows where one is too narrow. -->
+                                        <Button Width="112" Margin="0,0,8,8" Padding="8" CornerRadius="12" BorderThickness="1"
                                                 Background="{x:Bind controls:BadgeSettingsLook.TileFill(IsSelected)}"
                                                 BorderBrush="{x:Bind controls:BadgeSettingsLook.TileRing(IsSelected)}"
                                                 Command="{x:Bind Pick}" CommandParameter="{x:Bind Id}" HorizontalContentAlignment="Stretch"

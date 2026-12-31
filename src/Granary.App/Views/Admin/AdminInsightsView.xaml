@@ -20,45 +20,34 @@
         </ResourceDictionary>
     </UserControl.Resources>
     <StackPanel Spacing="24" Padding="0,0,0,24">
-        <Grid ColumnSpacing="16" Margin="0,0,0,4" SizeChanged="OnHeadingSizeChanged">
-            <Grid.RowDefinitions>
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="Auto" />
-            </Grid.RowDefinitions>
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="Auto" />
-            </Grid.ColumnDefinitions>
-            <StackPanel x:Name="HeadingCopy" Spacing="6">
-                <TextBlock Text="{x:Bind t:AppText.Get('web.admin.insights.title')}" Style="{StaticResource SiloSettingsPageTitleStyle}"
-                           AutomationProperties.HeadingLevel="Level1" />
-                <TextBlock Text="{x:Bind t:AppText.Get('web.admin.insights.subtitle')}" Style="{StaticResource SiloSettingsMutedTextStyle}" TextWrapping="Wrap" />
-            </StackPanel>
-            <controls:WrapPanel x:Name="HeadingActions" Grid.Column="1" VerticalAlignment="Center" HorizontalSpacing="8" VerticalSpacing="8">
-                <Button Style="{StaticResource SiloSettingsGhostButtonStyle}" Click="OnHistory"
-                        AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.insights.action.history')}">
-                    <StackPanel Orientation="Horizontal" Spacing="6">
-                        <FontIcon Glyph="&#xE81C;" FontSize="14" />
-                        <TextBlock Text="{x:Bind t:AppText.Get('web.admin.insights.action.history')}" FontSize="13" />
-                    </StackPanel>
-                </Button>
-                <Button x:Name="Reset" Style="{StaticResource SiloSettingsGhostButtonStyle}" Click="OnReset" Visibility="Collapsed"
-                        AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.insights.filter.reset')}">
-                    <StackPanel Orientation="Horizontal" Spacing="6">
-                        <FontIcon Glyph="&#xE7A7;" FontSize="14" />
-                        <TextBlock Text="{x:Bind t:AppText.Get('web.admin.insights.filter.reset')}" FontSize="13" />
-                    </StackPanel>
-                </Button>
-                <Button x:Name="Refresh" Style="{StaticResource SiloSettingsOutlineButtonStyle}" MinWidth="120" Click="OnRefresh"
-                        AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.insights.filter.refresh')}">
-                    <StackPanel Orientation="Horizontal" Spacing="6">
-                        <FontIcon x:Name="RefreshGlyph" Glyph="&#xE72C;" FontSize="14" />
-                        <ProgressRing x:Name="Refreshing" IsActive="False" Width="15" Height="15" Visibility="Collapsed" />
-                        <TextBlock x:Name="RefreshText" Text="{x:Bind t:AppText.Get('web.admin.insights.filter.refresh')}" FontSize="13" />
-                    </StackPanel>
-                </Button>
-            </controls:WrapPanel>
-        </Grid>
+        <controls:PageHeader Margin="0,0,0,8" Title="{x:Bind t:AppText.Get('web.admin.insights.title')}" Subtitle="{x:Bind t:AppText.Get('web.admin.insights.subtitle')}">
+            <controls:PageHeader.Actions>
+                <controls:WrapPanel HorizontalSpacing="8" VerticalSpacing="8">
+                    <Button Style="{StaticResource SiloSettingsGhostButtonStyle}" Click="OnHistory"
+                            AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.insights.action.history')}">
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <FontIcon Glyph="&#xE81C;" FontSize="14" />
+                            <TextBlock Text="{x:Bind t:AppText.Get('web.admin.insights.action.history')}" FontSize="13" />
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="Reset" Style="{StaticResource SiloSettingsGhostButtonStyle}" Click="OnReset" Visibility="Collapsed"
+                            AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.insights.filter.reset')}">
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <FontIcon Glyph="&#xE7A7;" FontSize="14" />
+                            <TextBlock Text="{x:Bind t:AppText.Get('web.admin.insights.filter.reset')}" FontSize="13" />
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="Refresh" Style="{StaticResource SiloSettingsOutlineButtonStyle}" MinWidth="120" Click="OnRefresh"
+                            AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.insights.filter.refresh')}">
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <FontIcon x:Name="RefreshGlyph" Glyph="&#xE72C;" FontSize="14" />
+                            <ProgressRing x:Name="Refreshing" IsActive="False" Width="15" Height="15" Visibility="Collapsed" />
+                            <TextBlock x:Name="RefreshText" Text="{x:Bind t:AppText.Get('web.admin.insights.filter.refresh')}" FontSize="13" />
+                        </StackPanel>
+                    </Button>
+                </controls:WrapPanel>
+            </controls:PageHeader.Actions>
+        </controls:PageHeader>
         <Border BorderThickness="0,0,0,1" BorderBrush="{StaticResource SiloBorderBrush}" Padding="0,0,0,4">
             <!-- The web scrolls its strip sideways. A mouse has no easy way to do that here, so tabs without room start a second line. -->
             <controls:WrapPanel HorizontalSpacing="8" VerticalSpacing="4">
