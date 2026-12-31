@@ -26,7 +26,9 @@ public sealed partial class LiveTvPage : Page, IPageOverlay, IWantsRoom
     private const double WidthForLabels = 1024;
     private const double WidthForPicker = 640;
     private const double WidthForOneLine = 820;
-    private const double WidthForSearchBeside = 860;
+
+    // A view without its text: the button's padding, the icon and the gap after it.
+    private const double ViewChrome = 24 + 16 + 6;
 
     // Under the channels; the guide goes down to the web's gutter.
     private const double RoomBelow = 48;
@@ -133,15 +135,48 @@ public sealed partial class LiveTvPage : Page, IPageOverlay, IWantsRoom
 
     private void OnScrollerSizeChanged(object sender, SizeChangedEventArgs e) => FillWindow();
 
-    // Labels go first as the page narrows, then the filters take a second line, then the search.
+    // The header or one of its texts got another size: what stands under it moves, and it may fit otherwise.
+    private void OnHeaderSizeChanged(object sender, SizeChangedEventArgs e)
+    {
+        PlaceHeader();
+        FillWindow();
+    }
+
+    private double PageWidth => Body.ActualWidth - Body.Padding.Left - Body.Padding.Right;
+
+    // The search and the views stand beside the title, under it, or each on a line of its own, by the room their texts leave.
+    private void PlaceHeader()
+    {
+        if (PageWidth <= 0 || FullGuideText.DesiredSize.Width == 0)
+        {
+            // Not laid out yet, or a page without its controls.
+            return;
+        }
+        // A horizontal StackPanel measures its texts without a limit, so these are their whole widths also while they are cut.
+        double fullGuide = FullGuideText.DesiredSize.Width + ViewChrome;
+        double onNow = OnNowText.DesiredSize.Width + ViewChrome;
+        double around = ViewSwitch.Padding.Left + ViewSwitch.Padding.Right + ViewSwitch.BorderThickness.Left + ViewSwitch.BorderThickness.Right;
+        double title = DayLine.Children.Sum(part => part.DesiredSize.Width);
+        var fit = LiveTvHeaderFit.At(PageWidth, title, fullGuide + onNow + around);
+        PlaceBeside(SearchArea, fit.IsBesideTitle);
+        SearchArea.HorizontalAlignment = fit.IsBesideTitle ? HorizontalAlignment.Right : fit.IsOneLine ? HorizontalAlignment.Left : HorizontalAlignment.Stretch;
+        SearchArea.ColumnSpacing = fit.IsOneLine ? LiveTvHeaderFit.Gap : 0;
+        SearchArea.RowSpacing = fit.IsOneLine ? 0 : LiveTvHeaderFit.Gap;
+        SearchColumn.Width = fit.IsOneLine ? new GridLength(fit.SearchWidth) : new GridLength(1, GridUnitType.Star);
+        Grid.SetRow(ViewSwitch, fit.IsOneLine ? 0 : 1);
+        Grid.SetColumn(ViewSwitch, fit.IsOneLine ? 1 : 0);
+        FullGuideColumn.Width = fit.IsOneLine ? GridLength.Auto : new GridLength(fullGuide, GridUnitType.Star);
+        OnNowColumn.Width = fit.IsOneLine ? GridLength.Auto : new GridLength(onNow, GridUnitType.Star);
+    }
+
+    // Labels go first as the page narrows, then the filters take a second line; the header goes by its texts.
     private void OnBodySizeChanged(object sender, SizeChangedEventArgs e)
     {
-        double width = e.NewSize.Width - Body.Padding.Left - Body.Padding.Right;
+        double width = PageWidth;
         var labels = width >= WidthForLabels ? Visibility.Visible : Visibility.Collapsed;
         HideText.Visibility = ManageText.Visibility = CardsText.Visibility = ShelvesText.Visibility = ListText.Visibility = labels;
         PickerText.Visibility = width >= WidthForPicker ? Visibility.Visible : Visibility.Collapsed;
-        SearchColumn.Width = new GridLength(width >= WidthForLabels ? 320 : 240);
-        PlaceBeside(SearchArea, width >= WidthForSearchBeside);
+        PlaceHeader();
         PlaceBeside(Tools, width >= WidthForOneLine);
         FillWindow();
     }
