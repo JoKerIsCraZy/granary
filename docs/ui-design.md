@@ -208,9 +208,9 @@ skips), `SiloPlayerIconButtonStyle` (bare icon: mute, full screen) and `SiloPlay
   nearest grid above it (`ICardMenuHost`; none in a `MediaRow`), asked as the menu opens: a collection's own.
   Right-click, Shift+F10, the menu key and a controller's Menu open the same menu. The web's admin entries (play
   history, metadata) are not there yet.
-- Page-specific pieces: `PersonCard` (search people, opening the person's page), `AlphabetJumpBar` (library A–Z: "#" and A–Z on a
-  26 px round panel, letters without titles at 35 %, the top row's letter in the accent with its label; a letter
-  scrolls the grid to its first title, as the web's `LetterBar`),
+- Page-specific pieces: `PersonCard` (search people, opening the person's page), `AlphabetJumpBar` (library A–Z: "#" and A–Z
+  straight on the page, 26 px wide without a panel behind them, letters without titles at 35 %, the top row's letter in the
+  accent with its label; a letter scrolls the grid to its first title, as the web's `LetterBar`),
   `DetailHero`, `DetailShelf`, `DetailEpisodeCard`, `DetailEpisodePlaceholderCard`, `DetailExtrasSection`, `DetailExtraCard`,
   `DetailInfoPanel`, `DetailTrailerCard`, `PersonCreditCard`
   (detail pages; a card with a person opens their page, one without, as a TMDB title's cast, is only a card),

@@ -32,6 +32,7 @@ release's section is what its update says it changes (docs/release.md).
 
 - **Half stars:** drag sideways across a title's stars to rate in half stars, as on Silo's web app. With a keyboard or a
   remote, press OK on a star again for its half and once more to remove the rating.
+- **A–Z bar:** the letters beside a library stand straight on the page, without a panel behind them, as on Silo's web app.
 - The player asks for settings, title details and playback capabilities in parallel when starting a stream.
 - Rapid arrow presses and repeated gamepad bumper jumps without chapters preview the destination and seek once.
 - Posters and backdrops show as soon as they are downloaded, before they are saved for the next start. A slow or busy
