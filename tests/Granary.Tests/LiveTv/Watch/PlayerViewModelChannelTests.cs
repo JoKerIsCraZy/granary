@@ -5,6 +5,7 @@ using Granary.Core.Playback;
 using Granary.Core.ViewModels;
 using Granary.Core.ViewModels.Player;
 using Granary.Tests.Fakes;
+using Granary.Tests.Profiles;
 
 namespace Granary.Tests.LiveTv.Watch;
 
@@ -103,6 +104,20 @@ public sealed class PlayerViewModelChannelTests : IDisposable
         _tv.ShowLivePicture();
         Assert.Equal((PlayerPhase.Playing, "4 Channel 4 · Program 4"), (_player.Phase, _player.Title));
         Assert.False(_player.HasLeft);
+    }
+
+    [Fact]
+    public async Task AChannelWithNothingOn_GivesThePlayerItsName()
+    {
+        _tv.Scheduled.Add("c3");
+        _tv.Tunes["c4"] = ScriptedSilo.Json(System.Net.HttpStatusCode.OK,
+            """{"status": "unavailable", "server_time": "2026-10-01T12:00:00Z", "reason": "no_program", "retry_after_seconds": 60}""");
+        await _player.StartAsync(PlayRequest.Channel("c3"));
+        _tv.Parts.Program.Raise(new ServerPlaybackStatus(ServerPlaybackPhase.Playing));
+
+        _player.Channel!.ChannelUpCommand.Execute(null);
+
+        Assert.StartsWith("4 Channel 4", _player.Title);
     }
 
     [Fact]

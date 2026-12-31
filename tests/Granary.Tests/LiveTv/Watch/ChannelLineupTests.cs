@@ -109,6 +109,43 @@ public sealed class ChannelLineupTests : IDisposable
         settings.Owner = ("srv1", "1", "8");
         Assert.Equal("c4", await last.ReadAsync(token));
     }
+
+    [Fact]
+    public async Task ALastChannelThatWasNotSaved_IsSavedTheNextTime()
+    {
+        var token = TestContext.Current.CancellationToken;
+        var settings = new FakeProfileSettings { Refuses = true };
+        var last = new LastTvChannel(settings, new LogSink().For<LastTvChannel>());
+        await last.SaveAsync("c1", token);
+
+        settings.Refuses = false;
+        await last.SaveAsync("c1", token);
+        await last.SaveAsync("c1", token);
+
+        Assert.Equal(2, settings.Writes.Count);
+    }
+
+    [Fact]
+    public async Task TheLastChannel_IsSavedAfterTheOneBefore_AndOnlyForItsProfile()
+    {
+        var token = TestContext.Current.CancellationToken;
+        var settings = new FakeProfileSettings { Gate = new TaskCompletionSource() };
+        var last = new LastTvChannel(settings, new LogSink().For<LastTvChannel>());
+        Task[] saves = [last.SaveAsync("c1", token), last.SaveAsync("c2", token), last.SaveAsync("c3", token)];
+        Assert.Equal(["save tv.last_channel \"c1\" on the device"], settings.Writes);
+
+        settings.Gate.SetResult();
+        await Task.WhenAll(saves);
+        // The one in between was left again before its turn.
+        Assert.Equal(["save tv.last_channel \"c1\" on the device", "save tv.last_channel \"c3\" on the device"], settings.Writes);
+
+        settings.Gate = new TaskCompletionSource();
+        saves = [last.SaveAsync("c4", token), last.SaveAsync("c5", token)];
+        settings.Owner = ("srv1", "1", "8");
+        settings.Gate.SetResult();
+        await Task.WhenAll(saves);
+        Assert.Equal("save tv.last_channel \"c4\" on the device", settings.Writes[^1]);
+    }
 }
 
 /// <summary>Channels c1, c2, … of a lineup, answered around a channel or at a place as the server does.</summary>

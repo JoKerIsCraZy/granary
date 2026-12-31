@@ -17,6 +17,9 @@ public sealed class LastTvChannel(IProfileSettings settings, ILogger<LastTvChann
 
     private (string? Server, string? Account, string? Profile)? _savedFor;
     private string? _saved;
+    // The server has not got what is remembered here.
+    private bool _hasFailed;
+    private Task _saving = Task.CompletedTask;
 
     /// <summary>Another channel is watched now. Raised where <see cref="SaveAsync"/> is called.</summary>
     public event EventHandler? Changed;
@@ -46,23 +49,36 @@ public sealed class LastTvChannel(IProfileSettings settings, ILogger<LastTvChann
         }
     }
 
-    /// <summary>Keeps <paramref name="channelId"/>. A save that fails is only logged: the next channel tries again.</summary>
+    /// <summary>Keeps <paramref name="channelId"/>. A save that fails is only logged: the next one tries again, also of the same channel.</summary>
     public async Task SaveAsync(string channelId, CancellationToken cancellationToken = default)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(channelId);
         var owner = settings.Owner;
-        if (owner.Profile is null || (_savedFor == owner && _saved == channelId))
+        if (owner.Profile is null || (_savedFor == owner && _saved == channelId && !_hasFailed))
         {
             return;
         }
-        (_savedFor, _saved) = (owner, channelId);
+        (_savedFor, _saved, _hasFailed) = (owner, channelId, false);
         Changed?.Invoke(this, EventArgs.Empty);
+        await (_saving = SaveAfterAsync(_saving, owner, channelId, cancellationToken));
+    }
+
+    // One after the other, so that a slow save of the channel before does not land on this one.
+    private async Task SaveAfterAsync(Task before, (string? Server, string? Account, string? Profile) owner, string channelId, CancellationToken cancellationToken)
+    {
+        await before.ConfigureAwait(ConfigureAwaitOptions.ContinueOnCapturedContext | ConfigureAwaitOptions.SuppressThrowing);
+        if (settings.Owner != owner || _saved != channelId)
+        {
+            // Another profile's by now, or a later channel is waiting to be saved.
+            return;
+        }
         try
         {
             await settings.SaveOnDeviceAsync(Key, SettingValues.Json(channelId), cancellationToken);
         }
         catch (Exception ex) when (LibraryErrors.IsExpected(ex) || ex is ProfileChangedException or InvalidOperationException)
         {
+            _hasFailed |= _savedFor == owner && _saved == channelId;
             logger.LogWarning(ex, "Could not save the last channel");
         }
     }

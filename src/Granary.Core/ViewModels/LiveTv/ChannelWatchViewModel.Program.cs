@@ -46,7 +46,7 @@ public sealed partial class ChannelWatchViewModel
     {
         if (_tuner!.State is not ChannelTune.OnAir onAir)
         {
-            _failure = null;
+            // What failed is kept: the wait counts also when the channel is on air again before it is over.
             _startWait.Clear();
             StopProgram();
             return;
@@ -57,11 +57,13 @@ public sealed partial class ChannelWatchViewModel
             return;
         }
         StopProgram();
-        if (_failure is not { } failure)
+        bool mayTry = _failure is not { } failed || failed.IsPassing || failed.PlayKey != onAir.PlayKey;
+        if (_failure is not { } failure || (mayTry && failure.NotBefore <= Now))
         {
+            _failure = null;
             StartProgram(onAir);
         }
-        else if (failure.IsPassing || failure.PlayKey != onAir.PlayKey)
+        else if (mayTry)
         {
             // Neither the same program nor the next one is tried sooner than the wait.
             _startWait.Set(failure.NotBefore - Now, () =>

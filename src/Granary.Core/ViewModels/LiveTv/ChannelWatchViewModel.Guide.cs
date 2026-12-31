@@ -22,6 +22,8 @@ public sealed partial class ChannelWatchViewModel
     private TvOnNowItem? _onNow;
     private int _onNowReads;
     private DateTimeOffset _onNowAt;
+    // The last read failed in a way that can pass.
+    private bool _isOnNowMissing;
 
     private static ChannelCover Tuning => new(AppText.Get("web.tv.player.tuning"));
 
@@ -76,9 +78,9 @@ public sealed partial class ChannelWatchViewModel
         _ => null,
     };
 
-    // Little is left of what the channel said it would show.
-    private bool IsRunningOut => ChannelId.Length > 0 && _onNow is not null && Now - _onNowAt > ReadAgainAfter
-        && TvProgramTimes.PlayingAt(_onNow, _clock.Now).Upcoming.Count < 2;
+    // Little is left of what the channel said it would show, or it could not be asked. One that is gone answers the same again.
+    private bool IsRunningOut => ChannelId.Length > 0 && Now - _onNowAt > ReadAgainAfter
+        && (_onNow is null ? _isOnNowMissing : TvProgramTimes.PlayingAt(_onNow, _clock.Now).Upcoming.Count < 2);
 
     partial void OnChannelChanged(TvChannel? value)
     {
@@ -98,6 +100,7 @@ public sealed partial class ChannelWatchViewModel
         string channelId = ChannelId;
         int read = ++_onNowReads;
         _onNowAt = Now;
+        _isOnNowMissing = false;
         try
         {
             var page = await _api.GetChannelOnNowAsync(_server, channelId, ImageParameters.None, _closing.Token);
@@ -114,6 +117,7 @@ public sealed partial class ChannelWatchViewModel
             // The channel plays without it: only what follows is not said.
             if (!_isClosed && ex is not SiloApiException { Status: 404 })
             {
+                _isOnNowMissing |= read == _onNowReads;
                 _logger.LogWarning(ex, "Could not read what follows on the channel");
             }
         }
