@@ -310,7 +310,22 @@
                                Foreground="{StaticResource SiloPrimaryBrush}" AutomationProperties.AccessibilityView="Raw" />
                 </Border>
             </Grid>
-            <!-- The episode title's line kept free at the foot, so a title's year stays right under it (ReservesEpisodeLine). -->
+            <!--
+                "Shared" on the profile's own collection that other profiles see too (MediaCard.SharedTag), as the web's sky tag:
+                people beside it, 11 px semibold in sky on a tint of it. Its margin takes back what the pill is higher than a
+                caption line, whose place it takes in the grid's rows. Made for the first card that has one.
+            -->
+            <Border x:Name="SharedTag" x:Load="False" HorizontalAlignment="Left" Padding="8,1" Margin="0,-1,0,-2" BorderThickness="1"
+                    CornerRadius="{StaticResource SiloPillCornerRadius}" controls:Pill.IsEnabled="True"
+                    Background="#2600A6F4" BorderBrush="#6600A6F4">
+                <StackPanel Orientation="Horizontal" Spacing="4">
+                    <FontIcon Glyph="&#xE716;" FontSize="11" Foreground="#FF74D4FF" VerticalAlignment="Center" />
+                    <!-- The card's name says it already. -->
+                    <TextBlock x:Name="SharedTagText" FontSize="11" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" Foreground="#FF74D4FF"
+                               VerticalAlignment="Center" AutomationProperties.AccessibilityView="Raw" />
+                </StackPanel>
+            </Border>
+            <!-- The episode title's or the Shared tag's line kept free at the foot, so a title's year stays right under it (ReservesEpisodeLine). -->
             <TextBlock x:Name="EpisodeLineSpacer" Style="{StaticResource SiloCaptionTextStyle}" Text="&#160;" Visibility="Collapsed"
                        AutomationProperties.AccessibilityView="Raw" />
         </StackPanel>

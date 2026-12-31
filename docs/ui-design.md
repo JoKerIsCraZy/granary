@@ -269,7 +269,8 @@ View models build `MediaCard`s with the texts already worded; the controls only 
   account's, else "?") in bold 12 px on the accent, in the colour labels have on it. The avatar's middle is on the other
   icons' line and the name on the other labels'. Its menu starts with the web's label: the 40 px avatar (a 14 px
   letter), the name in 14 px semibold and, when the account's name is another, that in 11 px muted under it; then Switch
-  Profile and Logout, in the web's words (the servers are in Settings → Servers). The label takes no focus or click and
+  Profile and Logout, in the web's words. Between them, while more than one server is saved, Change server (the apps'
+  words) opens Settings → Servers, with that page's icon; the web's menu has no such entry. The label takes no focus or click and
   is no menu item for a screen reader; the entry stays "Elena menu". Another profile shows its letter at once, then its
   picture; a picture changed elsewhere shows when the sidebar reads the profile again, five minutes at most; a picture
   whose address the server signed anew stays until the new one is decoded. While a sign-out runs, which can take about
@@ -492,11 +493,17 @@ View models build `MediaCard`s with the texts already worded; the controls only 
   every ✕, and after one is removed focus goes to the next badge's ✕, else the one before, else Filters; a double click's
   second click, or a held Enter's repeat, on the ✕ that moved into place removes nothing more. There is no
   Clear filters button beside the bar: the flyout's Clear and the ✕s remove filters.
-- Collections (`CollectionsPage`, the web's `pages/Collections.tsx`): "Your collections" with its count ("Manual ·
-  4 titles", a SHARED badge on one other profiles see), "Shared with me" by owner ("by Mara"), and "Server
-  collections" with a pill per library (All first) and Load more, which the end of the grid presses by itself. A
+- Collections (`CollectionsPage`, the web's `pages/Collections.tsx`): one wall of posters across the
+  page: the profile's own ("Manual · 4 titles" under the name, and a sky "Shared" tag on one other profiles see), then the
+  ones other profiles share ("by Mara" above that line), then the server's ("24 titles"). Pills above it (`PillSwitcher`,
+  the web's: 34 px, the chosen one in the accent, the others outlined, each with its count) say what the wall shows: All,
+  Mine, Shared, Server and, with several libraries, one for each behind a divider; there is no count where a collection
+  could be counted twice. They go when there are only the profile's own. Pills without room start a second line, where the
+  web scrolls its strip sideways. Load more, which the end of the wall presses by itself, reads one library's rest at a
+  time. Eight skeleton cards hold the wall while it loads; with nothing to show, one line says so. The web's drag to
+  reorder the profile's own is left out. A
   collection opens on the list page with its name and "Collection Order"; the sidebar keeps Collections picked. The
-  New collection in the accent at the title (and, with none yet, the dashed card) opens the web's picker ("New collection", what
+  New collection in the accent at the title opens the web's picker ("New collection", what
   decides what's in it, a card each for Manual and Smart with "Good for …"; synced lists are left out), and the card the
   collection editor (`CollectionEditorPage`, the web's `CollectionEditor` for a personal collection): "‹ Collections", the tags
   (Manual, Shared, Not created yet), the name and "3 titles", Open and ⋯ Delete… once it exists; then cards for Name,
@@ -3067,6 +3074,15 @@ so text in Plus Jakarta Sans sat too high, most of all in a field stretched to t
 `controls:FieldText.IsCentered` centres the text and its placeholder. App-wide styles in `Themes/Silo.xaml` set it for text,
 password, search and number boxes; a field style with a key takes their place and sets it itself. Paddings are the same above
 and below. Fields of several lines start at the top (`FieldTextTests`).
+
+### Scroll bars in the sidebars
+
+The web's sidebars show their scroll bar only under the mouse (`.sidebar-scroll` in `app.css`). WinUI's bars go by time: one
+stays for seconds after the mouse has left, and goes under a mouse that rests. `controls:HoverScrollBar.IsEnabled` ties the
+bar of the app's sidebar, Settings' and Admin's to the mouse: it shows while the mouse is over the sidebar, fades out in the
+web's 200 ms as it leaves, and stays while it is dragged (`HoverScrollBarTests`). It has WinUI's look, and it always shows with
+Windows' "Always show scrollbars" on, which it follows as it changes. Pages keep Windows' bars, as the web's pages keep the
+browser's.
 
 ## Accounts and permissions
 
