@@ -32,6 +32,9 @@ public sealed partial class LiveTvSettingsViewModel : ObservableObject
     private readonly SettingSaves _saves;
     private readonly HashSet<string> _onDevice = [];
 
+    // How often each setting was chosen here: only its last choice puts the control back.
+    private readonly Dictionary<string, int> _choices = [];
+
     // What the server holds, as far as this page knows: a refused save goes back to it.
     private SettingChoice? _savedBuffer;
     private bool _savedLogos = true;
@@ -146,7 +149,7 @@ public sealed partial class LiveTvSettingsViewModel : ObservableObject
                 : _settings.SaveAsync(BufferKey, SettingValues.Json(int.Parse(value.Value, CultureInfo.InvariantCulture)), _onDevice.Contains(BufferKey), CancellationToken.None),
             BufferKey,
             () => _savedBuffer = value,
-            () => SelectedBuffer = SelectedBuffer == value ? _savedBuffer : SelectedBuffer);
+            () => SelectedBuffer = _savedBuffer);
     }
 
     partial void OnShowsScreenLogosChanged(bool value)
@@ -159,14 +162,15 @@ public sealed partial class LiveTvSettingsViewModel : ObservableObject
             () => _logos.ChooseAsync(value, _onDevice.Contains(LiveTvScreenLogos.Key), CancellationToken.None),
             LiveTvScreenLogos.Key,
             () => _savedLogos = value,
-            () => ShowsScreenLogos = ShowsScreenLogos == value ? _savedLogos : ShowsScreenLogos);
+            () => ShowsScreenLogos = _savedLogos);
     }
 
-    // Saved after the saves before it; a refusal puts the control back, unless the viewer has moved it on since.
+    // Saved after the saves before it; a refusal puts the control back, unless the viewer has chosen again since, even the same.
     private Task SaveAsync(Func<Task> write, string key, Action saved, Action putBack)
     {
         ErrorMessage = "";
         var owner = _settings.Owner;
+        int choice = _choices[key] = _choices.GetValueOrDefault(key) + 1;
         return _saves.RunAsync(
             // Another profile acting by the time its turn comes: the choice was not that one's.
             () => _settings.Owner == owner ? write() : Task.CompletedTask,
@@ -183,6 +187,10 @@ public sealed partial class LiveTvSettingsViewModel : ObservableObject
                     return;
                 }
                 ErrorMessage = AppText.Get("web.settings.playback.saveFailed");
+                if (_choices[key] != choice)
+                {
+                    return;
+                }
                 _applying = true;
                 putBack();
                 _applying = false;

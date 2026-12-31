@@ -77,6 +77,31 @@ public sealed class LiveTvSettingsViewModelTests : IDisposable
         Assert.Equal(("5", ""), (page.SelectedBuffer?.Value, page.ErrorMessage));
     }
 
+    [Fact]
+    public async Task ARefusedSave_LeavesAChoiceMadeSince_AlsoTheSameOne()
+    {
+        var page = await OpenAsync();
+        var first = new TaskCompletionSource();
+        var others = new TaskCompletionSource();
+        _tv.Settings.Gate = first;
+        page.SelectedBuffer = page.BufferChoices[2];
+        page.SelectedBuffer = page.BufferChoices[3];
+        page.SelectedBuffer = page.BufferChoices[2];
+        page.ShowsScreenLogos = false;
+        page.ShowsScreenLogos = true;
+        page.ShowsScreenLogos = false;
+
+        _tv.Settings.Gate = others;
+        _tv.Settings.Refuses = true;
+        first.SetResult();
+        Assert.Equal(("5", "Failed to save playback setting"), (page.SelectedBuffer?.Value, page.ErrorMessage));
+
+        _tv.Settings.Refuses = false;
+        others.SetResult();
+        Assert.Equal(("5", false), (page.SelectedBuffer?.Value, page.ShowsScreenLogos));
+        Assert.Equal(6, _tv.Settings.Writes.Count);
+    }
+
     [Theory]
     [InlineData("""["scheduled"]""", "5", true)]
     [InlineData("""["scheduled", "live"]""", "null", true)]
