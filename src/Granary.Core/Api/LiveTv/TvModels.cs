@@ -178,6 +178,12 @@ public sealed record TvFilter(
     public static TvFilter All { get; } = new();
 }
 
+/// <summary>Where a list of channels is opened: its start, unless one of these says otherwise.</summary>
+/// <param name="Around">With this channel near the middle of the page.</param>
+/// <param name="FromNumber">At the first channel with this number or a later one; only in the whole lineup.</param>
+/// <param name="Offset">At this place, from 0.</param>
+public readonly record struct TvListPlace(string? Around = null, string? FromNumber = null, int Offset = 0);
+
 /// <summary>What a program is, for the guide's colors and the page's type filter, in the web's order (its <c>lib/tv/programKind.ts</c>).</summary>
 public static class TvProgramKinds
 {

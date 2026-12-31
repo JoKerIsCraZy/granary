@@ -52,6 +52,22 @@ public sealed class LiveTvApiTests
     }
 
     [Fact]
+    public async Task AList_OpensAtAChannelANumberOrAPlace()
+    {
+        _silo.On(HttpMethod.Get, "api/v2/tv/on-now", ScriptedSilo.Json(HttpStatusCode.OK, TvPayloads.OnNow));
+
+        foreach (var place in new[] { new TvListPlace(Around: "ch-000"), new TvListPlace(FromNumber: "5.1"), new TvListPlace(Offset: 80), default })
+        {
+            await Api.OpenOnNowAsync(ScriptedSilo.Base, new TvFilter(FavoritesOnly: true), place, 80, ImageParameters.None, Token);
+        }
+
+        Assert.Equal(
+            ["?favorites_only=true&around=ch-000&limit=80", "?favorites_only=true&from_number=5.1&limit=80", "?favorites_only=true&offset=80&limit=80",
+                "?favorites_only=true&limit=80"],
+            _silo.Sent.Select(sent => sent.Uri.Query));
+    }
+
+    [Fact]
     public async Task ASearch_IsCutToWhatTheServerTakes()
     {
         _silo.On(HttpMethod.Get, "api/v2/tv/channels", ScriptedSilo.Json(HttpStatusCode.OK, TvPayloads.Count(0)));

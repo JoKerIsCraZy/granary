@@ -73,6 +73,11 @@ public sealed partial class PlayerPage
         if (!e.Handled && e.GetCurrentPoint(this).Properties.PointerUpdateKind == PointerUpdateKind.LeftButtonPressed)
         {
             e.Handled = true;
+            if (_channelTray is not null)
+            {
+                // The list keeps the focus until the click closes it.
+                return;
+            }
             Focus(FocusState.Pointer);
         }
     }
@@ -102,7 +107,7 @@ public sealed partial class PlayerPage
     private void OnPagePreviewKeyDown(object sender, KeyRoutedEventArgs e)
     {
         _lastInputWasKey = true;
-        if (e.Key != VirtualKey.Escape)
+        if (e.Key != VirtualKey.Escape || _channelTray is not null)
         {
             // Only Esc, Esc is the way out that keeps full screen for the next title (PlayerFullScreen).
             _fullScreen.ForgetEscape();
@@ -533,6 +538,10 @@ public sealed partial class PlayerPage
     // A click or a tap on the picture, from WinUI or from the cursor's shield while that lies over it.
     private void SurfaceTapped(PointerDeviceType device)
     {
+        if (CloseChannelList())
+        {
+            return;
+        }
         if (device == PointerDeviceType.Touch)
         {
             // On touch a tap shows or hides the controls, as in the web player; the buttons play and pause.

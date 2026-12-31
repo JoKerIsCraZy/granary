@@ -1,17 +1,14 @@
-using Granary.Core.Texts;
 using Granary.Core.ViewModels.LiveTv;
-using Microsoft.UI.Text;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 using Windows.System;
-using Windows.UI.Text;
 
 namespace Granary.App.Controls.LiveTv;
 
-/// <summary>The content of the picker's dialog (<see cref="LiveTvDialogs"/>).</summary>
+/// <summary>The content of the picker's dialog (<see cref="LiveTvDialogs"/>), and of the player's channel list while a group is picked.</summary>
 public sealed partial class LiveTvPickerPanel : UserControl
 {
     private const double RowHeight = 44;
@@ -20,13 +17,25 @@ public sealed partial class LiveTvPickerPanel : UserControl
     private readonly Action _done;
 
     /// <param name="done">Closes the dialog: something was picked.</param>
-    public LiveTvPickerPanel(LiveTvPickerViewModel viewModel, Action done)
+    /// <param name="isOverPicture">It stands in the player: in its colors, and as tall as its place.</param>
+    public LiveTvPickerPanel(LiveTvPickerViewModel viewModel, Action done, bool isOverPicture = false)
     {
         ViewModel = viewModel;
         _done = done;
+        QuietInk = (Brush)Application.Current.Resources[isOverPicture ? "SiloHudAshBrush" : "SiloMutedBrush"];
         InitializeComponent();
-        // The dialog keeps its height while typing narrows the list.
-        Choices.Height = Math.Min(MostHeight, viewModel.Entries.Count * RowHeight);
+        Choices.ItemTemplate = (DataTemplate)Resources[isOverPicture ? "PictureRow" : "PageRow"];
+        if (isOverPicture)
+        {
+            ChoicesRow.Height = new GridLength(1, GridUnitType.Star);
+        }
+        else
+        {
+            // In the player, the box has the colors of the channel list around it.
+            Resources.MergedDictionaries.Add(new ResourceDictionary { Source = new Uri("ms-appx:///Themes/SiloField.xaml") });
+            // The dialog keeps its height while typing narrows the list.
+            Choices.Height = Math.Min(MostHeight, viewModel.Entries.Count * RowHeight);
+        }
         Loaded += (_, _) =>
         {
             Box.Focus(FocusState.Programmatic);
@@ -39,12 +48,10 @@ public sealed partial class LiveTvPickerPanel : UserControl
 
     public LiveTvPickerViewModel ViewModel { get; }
 
-    // Static helpers because x:Bind function bindings in a template call them.
-    public static string Upper(string text) => AppText.Upper(text);
+    public Brush QuietInk { get; }
 
-    public static FontFamily Font(bool isChosen) => (FontFamily)Application.Current.Resources[isChosen ? "SiloFontSemiBold" : "SiloFontRegular"];
-
-    public static FontWeight Weight(bool isChosen) => isChosen ? FontWeights.SemiBold : FontWeights.Normal;
+    /// <summary>Focus to the box, on the way down from what stands above.</summary>
+    public void FocusBox() => Box.Focus(FocusState.Keyboard);
 
     private void OnTyped(object sender, TextChangedEventArgs e) => ViewModel.Typed = Box.Text;
 

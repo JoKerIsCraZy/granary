@@ -16,6 +16,12 @@ public sealed partial class ChannelBar : UserControl
     public static readonly DependencyProperty IsTightProperty = DependencyProperty.Register(nameof(IsTight), typeof(bool), typeof(ChannelBar),
         new PropertyMetadata(false));
 
+    public static readonly DependencyProperty IsNarrowProperty = DependencyProperty.Register(nameof(IsNarrow), typeof(bool), typeof(ChannelBar),
+        new PropertyMetadata(false));
+
+    public static readonly DependencyProperty WidestWordProperty = DependencyProperty.Register(nameof(WidestWord), typeof(double), typeof(ChannelBar),
+        new PropertyMetadata(double.PositiveInfinity));
+
     // What the player's other icons have while there is nothing for them to do.
     private const double DimmedOpacity = 0.42;
 
@@ -40,11 +46,27 @@ public sealed partial class ChannelBar : UserControl
         set => SetValue(IsTightProperty, value);
     }
 
+    /// <summary>There is no room for a word beside an icon.</summary>
+    public bool IsNarrow
+    {
+        get => (bool)GetValue(IsNarrowProperty);
+        set => SetValue(IsNarrowProperty, value);
+    }
+
+    /// <summary>How wide a word beside an icon may be.</summary>
+    public double WidestWord
+    {
+        get => (double)GetValue(WidestWordProperty);
+        set => SetValue(WidestWordProperty, value);
+    }
+
     /// <summary>Puts a remote's focus on the bar: on the way to the next channel.</summary>
     public bool FocusUp(FocusState state) => UpButton.Focus(state);
 
     // The functions the markup binds are instance methods, as x:Bind calls them on the control.
     public double Gap(bool isTight) => isTight ? 2 : 4;
+
+    public Thickness WordPadding(bool isNarrow) => isNarrow ? new(0) : new(14, 0, 14, 0);
 
     public double Dimmed(bool can) => can ? 1 : DimmedOpacity;
 

@@ -57080,6 +57080,12 @@
       "value": "end"
     }
   ],
+  "web.tv.cell.unavailable": [
+    {
+      "type": 0,
+      "value": "Nada programado"
+    }
+  ],
   "web.tv.channel.addFavorite": [
     {
       "type": 0,
@@ -57370,6 +57376,12 @@
       "value": "Todos los grupos"
     }
   ],
+  "web.tv.groups.browse": [
+    {
+      "type": 0,
+      "value": "Explorar por grupo"
+    }
+  ],
   "web.tv.groups.empty.body": [
     {
       "type": 0,
@@ -57392,6 +57404,18 @@
     {
       "type": 0,
       "value": "Ningún canal coincide"
+    }
+  ],
+  "web.tv.groups.find": [
+    {
+      "type": 0,
+      "value": "Buscar un grupo"
+    }
+  ],
+  "web.tv.groups.none": [
+    {
+      "type": 0,
+      "value": "Ningún grupo tiene ese nombre"
     }
   ],
   "web.tv.groups.remove": [
@@ -58210,6 +58234,24 @@
       "value": "Canal siguiente"
     }
   ],
+  "web.tv.player.channels": [
+    {
+      "type": 0,
+      "value": "Canales"
+    }
+  ],
+  "web.tv.player.find.label": [
+    {
+      "type": 0,
+      "value": "Buscar un canal"
+    }
+  ],
+  "web.tv.player.find.placeholder": [
+    {
+      "type": 0,
+      "value": "Número de canal o programa"
+    }
+  ],
   "web.tv.player.goLive": [
     {
       "type": 0,
@@ -58220,6 +58262,12 @@
     {
       "type": 0,
       "value": "En directo"
+    }
+  ],
+  "web.tv.player.nextChannelsFailed": [
+    {
+      "type": 0,
+      "value": "No se pudieron cargar los canales siguientes."
     }
   ],
   "web.tv.player.nothingPlaying.between": [
@@ -58252,6 +58300,12 @@
     {
       "type": 1,
       "value": "channel"
+    }
+  ],
+  "web.tv.player.previousChannelsFailed": [
+    {
+      "type": 0,
+      "value": "No se pudieron cargar los canales anteriores."
     }
   ],
   "web.tv.player.startFailed.nextProgram": [
@@ -58516,6 +58570,12 @@
     {
       "type": 0,
       "value": "Cerrar"
+    }
+  ],
+  "web.ui.loading": [
+    {
+      "type": 0,
+      "value": "Cargando..."
     }
   ],
   "web.ui.pagination.compact": [

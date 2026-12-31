@@ -6591,6 +6591,7 @@ web.subtitles.upload.uploading
 # Live TV, in the words of the web's pages/tv and components/tv: src/Granary.Core/LiveTv and ViewModels/LiveTv, LiveTvPage.
 web.tv.block.seconds
 web.tv.cell.timeRange
+web.tv.cell.unavailable
 web.tv.channel.addFavorite
 web.tv.channel.removeFavorite
 web.tv.channel.watch
@@ -6632,10 +6633,13 @@ web.tv.detail.watch
 web.tv.detail.watchNow
 web.tv.favorite.saveFailed
 web.tv.groups.all
+web.tv.groups.browse
 web.tv.groups.empty.body
 web.tv.groups.empty.title
 web.tv.groups.emptyWith.body
 web.tv.groups.emptyWith.title
+web.tv.groups.find
+web.tv.groups.none
 web.tv.groups.remove
 web.tv.groups.title
 web.tv.guide.all
@@ -6731,12 +6735,17 @@ web.tv.player.channelDown
 web.tv.player.channelGone.body
 web.tv.player.channelGone.title
 web.tv.player.channelUp
+web.tv.player.channels
+web.tv.player.find.label
+web.tv.player.find.placeholder
 web.tv.player.goLive
 web.tv.player.live
+web.tv.player.nextChannelsFailed
 web.tv.player.nothingPlaying.between
 web.tv.player.nothingPlaying.body
 web.tv.player.nothingPlaying.title
 web.tv.player.nowPlaying
+web.tv.player.previousChannelsFailed
 web.tv.player.startFailed.nextProgram
 web.tv.player.startFailed.only4K
 web.tv.player.startFailed.retrying
@@ -6772,6 +6781,7 @@ web.tv.unavailable.body
 web.tv.unavailable.title
 # More of a title's page's words, as above under web.common.toast.subtitles.resetPreferenceFailed.
 web.ui.close
+web.ui.loading
 
 web.ui.pagination.compact
 web.ui.pagination.first

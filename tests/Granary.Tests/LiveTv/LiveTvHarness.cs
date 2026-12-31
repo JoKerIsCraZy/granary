@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Net;
 using System.Web;
 using Granary.Core.Api.Images;
@@ -154,6 +155,21 @@ internal sealed class LiveTvHarness : IDisposable
         var matching = Matching(url);
         int offset = int.TryParse(query["offset"], out int o) ? o : 0;
         int limit = int.TryParse(query["limit"], out int l) ? l : 50;
+        if (query["around"] is { } around)
+        {
+            int at = matching.FindIndex(entry => entry.Id == around);
+            if (at < 0)
+            {
+                return await ScriptedSilo.Problem(404, "not_found")();
+            }
+            offset = Math.Clamp(at - (limit / 2), 0, Math.Max(0, matching.Count - limit));
+        }
+        if (query["from_number"] is { } number)
+        {
+            // The channels are numbered in their order.
+            int at = matching.FindIndex(entry => int.Parse(entry.Id.AsSpan(1), CultureInfo.InvariantCulture) >= double.Parse(number, CultureInfo.InvariantCulture));
+            offset = at < 0 ? Math.Max(0, matching.Count - 1) : at;
+        }
         return await ScriptedSilo.Json(HttpStatusCode.OK, TvPayloads.OnNowPage(matching.Skip(offset).Take(limit).Select(entry => entry.Json), Now, offset,
             matching.Count, Revision, More))();
     }
@@ -173,6 +189,10 @@ internal sealed class LiveTvHarness : IDisposable
         if (query["collection_id"] is { } collection)
         {
             all = all.Where(entry => Members.GetValueOrDefault(collection, []).Contains(entry.Id));
+        }
+        if (query["group"] is { } group)
+        {
+            all = all.Where(entry => entry.Json.Contains($"\"group\": \"{group}\""));
         }
         if (query["uncollected"] == "true")
         {

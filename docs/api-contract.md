@@ -2027,9 +2027,10 @@ Live TV answers 404.
   "supported_modes": ["scheduled", "live"], "timeshift_window_seconds", "home_rows", … }`. The profile has Live TV when the
   state is `available` and `allowed` is true. Read on sign-in and profile switch, and again when the events stream says that
   the programs changed (12).
-- `GET /api/v2/tv/on-now[?collection_id=][&favorites_only=true][&group=][&program_kind=][&q=][&uncollected=true][&offset=]
-  &limit=1..100` with the image widths (7.10) → `{ "items": OnNow[], "page", "lineup_revision", "server_time", "timezone",
-  "utc_offsets", "position": { "offset", "total" }, "search_revision"?, "search_partial"? }`, in the lineup's order.
+- `GET /api/v2/tv/on-now[?collection_id=][&favorites_only=true][&group=][&program_kind=][&q=][&uncollected=true]
+  [&offset= | &around= | &from_number=]&limit=1..100` with the image widths (7.10) → `{ "items": OnNow[], "page",
+  "lineup_revision", "server_time", "timezone", "utc_offsets", "position": { "offset", "total" }, "search_revision"?,
+  "search_partial"? }`, in the lineup's order.
   `OnNow` is `{ "channel", "now"?, "reason"?, "next"?, "upcoming"? }`; `now` and `next` are `{ "program", "summary"? }`, and
   `reason` says why there is no `now`. `channel_id=…&upcoming=0..5` reads one channel with the programs that follow, also
   a channel no list has.
@@ -2043,6 +2044,11 @@ Live TV answers 404.
   - `server_time` is the clock "on now" is told by: Granary keeps the difference to this PC's (`LiveTvClock`). Pages are
     asked for by `offset`, since cursors last five minutes only. Another `lineup_revision` than the one held means that the
     profile's channels changed.
+  - `around=<channel id>` answers the page with that channel in its middle, and 404 when the list has not got it;
+    `from_number=5.1` the page from the first channel with that number or a higher one, not together with `collection_id` or
+    `q`. Only one of the three places can be named. `position.offset` says where the page starts, and the server may cut
+    one short. Pages belong together only with the same `lineup_revision` and, in a search, the same `search_revision`: the
+    player's channel list (`ChannelListWindow`) reads its rows again otherwise.
   - `q` takes 200 characters and finds a channel by its name and number, by what it shows and by what it shows in the next
     24 hours. `search_partial` says that the index is still being built. Words the server cannot search for are refused with
     `validation_failed`.

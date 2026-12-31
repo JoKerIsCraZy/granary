@@ -48577,6 +48577,12 @@
       "value": "end"
     }
   ],
+  "web.tv.cell.unavailable": [
+    {
+      "type": 0,
+      "value": "无节目安排"
+    }
+  ],
   "web.tv.channel.addFavorite": [
     {
       "type": 0,
@@ -48863,6 +48869,12 @@
       "value": "所有分组"
     }
   ],
+  "web.tv.groups.browse": [
+    {
+      "type": 0,
+      "value": "按分组浏览"
+    }
+  ],
   "web.tv.groups.empty.body": [
     {
       "type": 0,
@@ -48885,6 +48897,18 @@
     {
       "type": 0,
       "value": "没有匹配的频道"
+    }
+  ],
+  "web.tv.groups.find": [
+    {
+      "type": 0,
+      "value": "查找分组"
+    }
+  ],
+  "web.tv.groups.none": [
+    {
+      "type": 0,
+      "value": "没有该名称的分组"
     }
   ],
   "web.tv.groups.remove": [
@@ -49579,6 +49603,24 @@
       "value": "下一个频道"
     }
   ],
+  "web.tv.player.channels": [
+    {
+      "type": 0,
+      "value": "频道"
+    }
+  ],
+  "web.tv.player.find.label": [
+    {
+      "type": 0,
+      "value": "查找频道"
+    }
+  ],
+  "web.tv.player.find.placeholder": [
+    {
+      "type": 0,
+      "value": "频道编号或节目"
+    }
+  ],
   "web.tv.player.goLive": [
     {
       "type": 0,
@@ -49589,6 +49631,12 @@
     {
       "type": 0,
       "value": "直播"
+    }
+  ],
+  "web.tv.player.nextChannelsFailed": [
+    {
+      "type": 0,
+      "value": "无法加载后面的频道。"
     }
   ],
   "web.tv.player.nothingPlaying.between": [
@@ -49621,6 +49669,12 @@
     {
       "type": 1,
       "value": "program"
+    }
+  ],
+  "web.tv.player.previousChannelsFailed": [
+    {
+      "type": 0,
+      "value": "无法加载前面的频道。"
     }
   ],
   "web.tv.player.startFailed.nextProgram": [
@@ -49889,6 +49943,12 @@
     {
       "type": 0,
       "value": "关闭"
+    }
+  ],
+  "web.ui.loading": [
+    {
+      "type": 0,
+      "value": "正在加载……"
     }
   ],
   "web.ui.pagination.compact": [

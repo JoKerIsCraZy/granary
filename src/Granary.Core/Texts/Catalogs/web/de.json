@@ -52596,6 +52596,12 @@
       "value": "end"
     }
   ],
+  "web.tv.cell.unavailable": [
+    {
+      "type": 0,
+      "value": "Keine Sendung geplant"
+    }
+  ],
   "web.tv.channel.addFavorite": [
     {
       "type": 1,
@@ -52874,6 +52880,12 @@
       "value": "Alle Gruppen"
     }
   ],
+  "web.tv.groups.browse": [
+    {
+      "type": 0,
+      "value": "Nach Gruppe durchsuchen"
+    }
+  ],
   "web.tv.groups.empty.body": [
     {
       "type": 0,
@@ -52896,6 +52908,18 @@
     {
       "type": 0,
       "value": "Keine passenden Sender"
+    }
+  ],
+  "web.tv.groups.find": [
+    {
+      "type": 0,
+      "value": "Gruppe suchen"
+    }
+  ],
+  "web.tv.groups.none": [
+    {
+      "type": 0,
+      "value": "Keine Gruppe mit diesem Namen"
     }
   ],
   "web.tv.groups.remove": [
@@ -53660,6 +53684,24 @@
       "value": "Nächster Sender"
     }
   ],
+  "web.tv.player.channels": [
+    {
+      "type": 0,
+      "value": "Sender"
+    }
+  ],
+  "web.tv.player.find.label": [
+    {
+      "type": 0,
+      "value": "Sender suchen"
+    }
+  ],
+  "web.tv.player.find.placeholder": [
+    {
+      "type": 0,
+      "value": "Sendernummer oder Sendung"
+    }
+  ],
   "web.tv.player.goLive": [
     {
       "type": 0,
@@ -53670,6 +53712,12 @@
     {
       "type": 0,
       "value": "Live"
+    }
+  ],
+  "web.tv.player.nextChannelsFailed": [
+    {
+      "type": 0,
+      "value": "Die nächsten Sender konnten nicht geladen werden."
     }
   ],
   "web.tv.player.nothingPlaying.between": [
@@ -53702,6 +53750,12 @@
     {
       "type": 1,
       "value": "channel"
+    }
+  ],
+  "web.tv.player.previousChannelsFailed": [
+    {
+      "type": 0,
+      "value": "Die vorherigen Sender konnten nicht geladen werden."
     }
   ],
   "web.tv.player.startFailed.nextProgram": [
@@ -53966,6 +54020,12 @@
     {
       "type": 0,
       "value": "Schließen"
+    }
+  ],
+  "web.ui.loading": [
+    {
+      "type": 0,
+      "value": "Wird geladen…"
     }
   ],
   "web.ui.pagination.compact": [

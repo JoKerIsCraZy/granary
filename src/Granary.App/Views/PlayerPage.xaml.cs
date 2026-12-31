@@ -239,6 +239,7 @@ public sealed partial class PlayerPage : Page
         _modes.Changed -= OnWindowModeChanged;
         StopNextUpStillWidth();
         StopChannel();
+        _channelTray?.Close();
         ViewModel.CancelStep();
         ViewModel.StepCommitted -= OnStepCommitted;
         ViewModel.PropertyChanged -= OnViewModelPropertyChanged;
@@ -407,8 +408,15 @@ public sealed partial class PlayerPage : Page
         {
             return;
         }
-        if (FocusManager.GetFocusedElement(root) is DependencyObject focused && IsWithin(focused, this) && IsShown(focused))
+        // While the channel list is open the focus stays in it.
+        DependencyObject room = _channelTray is { } tray ? tray : this;
+        if (FocusManager.GetFocusedElement(root) is DependencyObject focused && IsWithin(focused, room) && IsShown(focused))
         {
+            return;
+        }
+        if (_channelTray is not null)
+        {
+            _channelTray.FocusList();
             return;
         }
         if (opener is not null && IsShown(opener) && opener.Focus(_lastInputWasKey ? FocusState.Keyboard : FocusState.Programmatic))

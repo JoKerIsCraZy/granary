@@ -48101,6 +48101,12 @@
       "value": "end"
     }
   ],
+  "web.tv.cell.unavailable": [
+    {
+      "type": 0,
+      "value": "番組なし"
+    }
+  ],
   "web.tv.channel.addFavorite": [
     {
       "type": 1,
@@ -48379,6 +48385,12 @@
       "value": "すべてのグループ"
     }
   ],
+  "web.tv.groups.browse": [
+    {
+      "type": 0,
+      "value": "グループで探す"
+    }
+  ],
   "web.tv.groups.empty.body": [
     {
       "type": 0,
@@ -48401,6 +48413,18 @@
     {
       "type": 0,
       "value": "一致するチャンネルはありません"
+    }
+  ],
+  "web.tv.groups.find": [
+    {
+      "type": 0,
+      "value": "グループを検索"
+    }
+  ],
+  "web.tv.groups.none": [
+    {
+      "type": 0,
+      "value": "その名前のグループはありません"
     }
   ],
   "web.tv.groups.remove": [
@@ -49087,6 +49111,24 @@
       "value": "次のチャンネル"
     }
   ],
+  "web.tv.player.channels": [
+    {
+      "type": 0,
+      "value": "チャンネル"
+    }
+  ],
+  "web.tv.player.find.label": [
+    {
+      "type": 0,
+      "value": "チャンネルを検索"
+    }
+  ],
+  "web.tv.player.find.placeholder": [
+    {
+      "type": 0,
+      "value": "チャンネル番号または番組"
+    }
+  ],
   "web.tv.player.goLive": [
     {
       "type": 0,
@@ -49097,6 +49139,12 @@
     {
       "type": 0,
       "value": "ライブ"
+    }
+  ],
+  "web.tv.player.nextChannelsFailed": [
+    {
+      "type": 0,
+      "value": "次のチャンネルを読み込めませんでした。"
     }
   ],
   "web.tv.player.nothingPlaying.between": [
@@ -49129,6 +49177,12 @@
     {
       "type": 1,
       "value": "program"
+    }
+  ],
+  "web.tv.player.previousChannelsFailed": [
+    {
+      "type": 0,
+      "value": "前のチャンネルを読み込めませんでした。"
     }
   ],
   "web.tv.player.startFailed.nextProgram": [
@@ -49393,6 +49447,12 @@
     {
       "type": 0,
       "value": "閉じる"
+    }
+  ],
+  "web.ui.loading": [
+    {
+      "type": 0,
+      "value": "読み込み中..."
     }
   ],
   "web.ui.pagination.compact": [
