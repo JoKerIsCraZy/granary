@@ -427,7 +427,14 @@ public sealed partial class ServerPlayback : IServerPlayback
         {
             _planPlayed = false;
         }
+        // Another version of a channel's program ends with its slot as well, so the server moves the position along with it.
+        bool isMoved = _context!.IsChannelProgram && _plan is { } before && before.EffectiveMediaFileId != plan.EffectiveMediaFileId;
         _plan = plan;
+        if (isMoved)
+        {
+            // Where the viewer is from here on, also for a replan before this stream is loaded.
+            _playerPosition = plan.Timeline.PlayerStartSeconds;
+        }
         TakeTracks(plan);
         TakeAddedSubtitle(plan);
         FollowSubtitleSync(plan);
@@ -468,7 +475,7 @@ public sealed partial class ServerPlayback : IServerPlayback
         }
         SendRouteEvent(RouteEvents.PlanSelected);
         var timeline = plan.Timeline;
-        double start = restorePosition is { } position && timeline.SeekRestoration == SeekRestorations.PlayerPosition
+        double start = !isMoved && restorePosition is { } position && timeline.SeekRestoration == SeekRestorations.PlayerPosition
             ? timeline.ToPlayer(position)
             : timeline.PlayerStartSeconds;
         await LoadAsync(start, rejected: false);
