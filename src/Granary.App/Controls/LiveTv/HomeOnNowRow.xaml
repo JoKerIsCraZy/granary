@@ -50,16 +50,16 @@
                 </ItemsRepeater>
             </ScrollView>
             <!-- As high as cards, so what follows stays where it is when they come. -->
-            <StackPanel x:Name="Places" Orientation="Horizontal" Spacing="20" MinHeight="271" Visibility="Collapsed" />
+            <StackPanel x:Name="Places" Orientation="Horizontal" Spacing="20" MinHeight="303" Visibility="Collapsed" />
 
             <!-- Mouse users get arrows, as Home's other rows: touch and touchpads scroll directly, the arrow keys go through the cards. -->
             <Button x:Name="PreviousButton" Style="{StaticResource SiloIconButtonStyle}" HorizontalAlignment="Left" VerticalAlignment="Center"
-                    Margin="-18,0,0,105" Visibility="Collapsed" Click="OnPreviousClick" IsTabStop="False"
+                    Margin="-18,0,0,136" Visibility="Collapsed" Click="OnPreviousClick" IsTabStop="False"
                     AutomationProperties.Name="{x:Bind t:AppText.Get('web.catalog.carousel.scrollLeft')}">
                 <FontIcon Glyph="&#xE76B;" FontSize="14" />
             </Button>
             <Button x:Name="NextButton" Style="{StaticResource SiloIconButtonStyle}" HorizontalAlignment="Right" VerticalAlignment="Center"
-                    Margin="0,0,-18,105" Visibility="Collapsed" Click="OnNextClick" IsTabStop="False"
+                    Margin="0,0,-18,136" Visibility="Collapsed" Click="OnNextClick" IsTabStop="False"
                     AutomationProperties.Name="{x:Bind t:AppText.Get('web.catalog.carousel.scrollRight')}">
                 <FontIcon Glyph="&#xE76C;" FontSize="14" />
             </Button>
