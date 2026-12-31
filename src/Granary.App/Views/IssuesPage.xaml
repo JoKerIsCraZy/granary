@@ -7,13 +7,13 @@
     xmlns:t="using:Granary.Core.Texts">
 
     <ScrollViewer x:Name="Scroller" HorizontalScrollMode="Disabled" HorizontalScrollBarVisibility="Disabled" XYFocusKeyboardNavigation="Enabled">
-        <Grid>
+        <!-- A column of the web's max-w-4xl at the page's own margin, as every page's content starts there. -->
+        <Grid Padding="{StaticResource SiloPagePadding}">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="1000*" MaxWidth="896" />
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
-            <StackPanel Grid.Column="1" Padding="24,32,24,64" Spacing="20">
+            <StackPanel Spacing="20">
                 <ContentControl x:Name="QueueHost" HorizontalContentAlignment="Stretch" IsTabStop="False" />
                 <ContentControl Visibility="{x:Bind ViewModel.HasDetail, Mode=OneWay}" IsEnabled="{x:Bind ViewModel.IsIdle, Mode=OneWay}"
                                 HorizontalContentAlignment="Stretch" IsTabStop="False">

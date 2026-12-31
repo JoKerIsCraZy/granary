@@ -11,35 +11,24 @@
         <ResourceDictionary Source="ms-appx:///Themes/AdminForms.xaml" />
     </UserControl.Resources>
     <StackPanel Spacing="16" SizeChanged="OnWidth">
-        <Grid RowSpacing="12" ColumnSpacing="16">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="Auto" />
-            </Grid.ColumnDefinitions>
-            <Grid.RowDefinitions>
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="Auto" />
-            </Grid.RowDefinitions>
-            <StackPanel x:Name="Heading" Spacing="6">
-                <TextBlock Style="{StaticResource SiloSettingsPageTitleStyle}" Text="{x:Bind t:AppText.Get('web.settings.homeScreen.title')}"
-                           AutomationProperties.HeadingLevel="Level1" />
-                <TextBlock Style="{StaticResource SiloSettingsMutedTextStyle}" FontSize="14" TextWrapping="Wrap"
-                           Text="{x:Bind t:AppText.Get('web.settings.homeScreen.subtitle')}" />
-            </StackPanel>
-            <StackPanel x:Name="Actions" Orientation="Horizontal" Grid.Column="1" Spacing="8" VerticalAlignment="Center">
-                <Button x:Name="More" Style="{StaticResource AdminOutlineButtonStyle}" IsEnabled="{x:Bind ViewModel.Ready, Mode=OneWay}"
-                        AutomationProperties.Name="{x:Bind t:AppText.Get('web.home.rows.page.actionsRegion')}">
-                    <FontIcon Glyph="&#xE712;" FontSize="14" />
-                </Button>
-                <Button x:Name="Add" Style="{StaticResource AdminPrimaryButtonStyle}" Click="OnAdd" IsEnabled="False"
-                        AutomationProperties.Name="{x:Bind t:AppText.Get('web.home.rows.page.addRow')}">
-                    <StackPanel Orientation="Horizontal" Spacing="8">
-                        <FontIcon Glyph="&#xE710;" FontSize="14" />
-                        <TextBlock Text="{x:Bind t:AppText.Get('web.home.rows.page.addRow')}" />
-                    </StackPanel>
-                </Button>
-            </StackPanel>
-        </Grid>
+        <controls:PageHeader Margin="0,0,0,16" Title="{x:Bind t:AppText.Get('web.settings.homeScreen.title')}"
+                             Subtitle="{x:Bind t:AppText.Get('web.settings.homeScreen.subtitle')}">
+            <controls:PageHeader.Actions>
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Button x:Name="More" Style="{StaticResource AdminOutlineButtonStyle}" IsEnabled="{x:Bind ViewModel.Ready, Mode=OneWay}"
+                            AutomationProperties.Name="{x:Bind t:AppText.Get('web.home.rows.page.actionsRegion')}">
+                        <FontIcon Glyph="&#xE712;" FontSize="14" />
+                    </Button>
+                    <Button x:Name="Add" Style="{StaticResource AdminPrimaryButtonStyle}" Click="OnAdd" IsEnabled="False"
+                            AutomationProperties.Name="{x:Bind t:AppText.Get('web.home.rows.page.addRow')}">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <FontIcon Glyph="&#xE710;" FontSize="14" />
+                            <TextBlock Text="{x:Bind t:AppText.Get('web.home.rows.page.addRow')}" />
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+            </controls:PageHeader.Actions>
+        </controls:PageHeader>
         <ProgressBar IsIndeterminate="{x:Bind ViewModel.Busy, Mode=OneWay}" Height="2" />
         <InfoBar IsOpen="{x:Bind ViewModel.HasMessage, Mode=OneWay}" IsClosable="False"
                  Severity="{x:Bind Severity(ViewModel.IsError), Mode=OneWay}" Message="{x:Bind ViewModel.Message, Mode=OneWay}" />

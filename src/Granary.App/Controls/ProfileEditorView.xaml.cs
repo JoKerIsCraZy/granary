@@ -83,9 +83,10 @@ public sealed partial class ProfileEditorView : UserControl
         dialog.Opened += (_, _) => view.NameBox.Focus(FocusState.Programmatic);
         // Cancel and Escape wait for a save that runs, so what it saved is handled; only a close from outside does not.
         dialog.Closing += (_, args) => args.Cancel = editor.IsSaving && !close.IsCancellationRequested;
-        // The libraries' read stops with the dialog, so nothing goes out as the editor's profile once it is closed.
+        // The reads stop with the dialog, so nothing goes out as the editor's profile once it is closed.
         using var open = CancellationTokenSource.CreateLinkedTokenSource(close);
         _ = editor.LoadLibrariesAsync(open.Token);
+        _ = editor.LoadPresetsAsync(open.Token);
         using var closing = close.Register(dialog.Hide);
         try
         {
@@ -174,12 +175,13 @@ public sealed partial class ProfileEditorView : UserControl
         }
     }
 
-    // Each picture is announced by its name.
+    // Each picture is announced by its name, which is its tooltip too, as on the web.
     private void OnPresetContainerContentChanging(ListViewBase sender, ContainerContentChangingEventArgs args)
     {
         if (args.Item is ProfileAvatarPreset preset)
         {
             AutomationProperties.SetName(args.ItemContainer, preset.Label);
+            ToolTipService.SetToolTip(args.ItemContainer, preset.Label);
         }
     }
 

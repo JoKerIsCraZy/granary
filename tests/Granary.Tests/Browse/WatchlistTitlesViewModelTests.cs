@@ -2,6 +2,7 @@ using System.Net;
 using Granary.Core.Abstractions;
 using Granary.Core.Api.Catalog;
 using Granary.Core.Api.Images;
+using Granary.Core.Api.Profiles;
 using Granary.Core.Api.Requests;
 using Granary.Core.Playback;
 using Granary.Core.ViewModels;
@@ -53,7 +54,8 @@ public sealed class WatchlistTitlesViewModelTests
         changes,
         new CollectionsApi(harness.Silo.Http),
         confirmation ?? new FakeConfirmation(),
-        shuffles: new LibraryPageApi(harness.Silo.Http));
+        libraryPages: new LibraryPageApi(harness.Silo.Http),
+        profiles: new ProfilesApi(harness.Silo.Http));
 
     private WatchlistTitlesViewModel Create() => CreateTitles(_harness, _harness.ViewerState);
 

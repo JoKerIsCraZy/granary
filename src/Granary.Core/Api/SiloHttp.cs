@@ -417,6 +417,18 @@ public sealed class SiloHttp(HttpClient http)
         await EnsureSuccessAsync(response, cancellationToken).ConfigureAwait(false);
     }
 
+    /// <summary>A single guarded write that must acknowledge the stored version.</summary>
+    internal async Task<Versioned<TResponse>> SendOnceVersionedAsAccountProfileAsync<TResponse>(HttpMethod method, Uri server, string path,
+        string accountId, string profileId, string version, HttpContent content, JsonTypeInfo<TResponse> responseType,
+        CancellationToken cancellationToken)
+    {
+        using var request = CreateAsAccountProfile(method, server, path, profileId, accountId);
+        request.Options.Set(SiloRequestOptions.SingleAttempt, true);
+        request.Content = content;
+        IfMatch(request, version);
+        return await SendVersionedAsync(request, responseType, requireVersion: true, cancellationToken).ConfigureAwait(false);
+    }
+
     /// <summary>As the <c>SendIfMatchAsProfileAsync</c> that answers JSON, bound to account <paramref name="accountId"/> as well.</summary>
     public async Task<TResponse> SendIfMatchAsAccountProfileAsync<TRequest, TResponse>(HttpMethod method, Uri server, string path, string accountId,
         string profileId, string version, TRequest body, JsonTypeInfo<TRequest> requestType, JsonTypeInfo<TResponse> responseType,
