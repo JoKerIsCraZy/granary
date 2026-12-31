@@ -38,7 +38,7 @@ public sealed record OverlayItemConfig(bool Enabled, OverlayPosition Position, s
     public OverlayItemConfig WithImage(string? reference) => reference == Image ? this : this with
     {
         Image = reference,
-        Kept = KeptMembers.With(Kept, "image", reference is null ? null : (writer, _) => writer.WriteStringValue(reference)),
+        Kept = KeptMembers.With(Kept, "image", reference is null ? null : writer => writer.WriteStringValue(reference)),
     };
 
     /// <summary>The badge with an image that stands for the whole of it while it says <paramref name="value"/>, or none for it.</summary>
@@ -59,18 +59,12 @@ public sealed record OverlayItemConfig(bool Enabled, OverlayPosition Position, s
         {
             images.Insert(known >= 0 ? known : images.Count, new(value, reference));
         }
+        // Only this value's entry changes: one Granary could not read stays as it was stored.
+        string? stored = KeptMembers.With(KeptMembers.ObjectOf(Kept, "valueImages"), value, reference is null ? null : writer => writer.WriteStringValue(reference));
         return this with
         {
             ValueImages = images.Count > 0 ? images.ToDictionary(StringComparer.Ordinal) : null,
-            Kept = KeptMembers.With(Kept, "valueImages", images.Count == 0 ? null : (writer, _) =>
-            {
-                writer.WriteStartObject();
-                foreach (var (name, image) in images)
-                {
-                    writer.WriteString(name, image);
-                }
-                writer.WriteEndObject();
-            }),
+            Kept = KeptMembers.WithObject(Kept, "valueImages", stored),
         };
     }
 }
@@ -136,16 +130,18 @@ public sealed record CardOverlayPrefs(OverlayPresetId Preset, IReadOnlyList<stri
 
     /// <summary>
     /// The badges with the profile's own changes to their style as <paramref name="change"/> leaves them; none left is no style.
-    /// What the stored style holds besides them stays while there is one.
+    /// What the stored style holds besides them, or in a field Granary could not read, stays.
     /// </summary>
     public CardOverlayPrefs WithStyle(Func<OverlayStyle, OverlayStyle> change)
     {
         ArgumentNullException.ThrowIfNull(change);
         var before = Style ?? OverlayStyle.None;
         var next = change(before);
-        return next == before ? this
-            : next == OverlayStyle.None ? WithoutStyle()
-            : this with { Style = next, Kept = KeptMembers.With(Kept, "style", next.Write) };
+        return next == before ? this : this with
+        {
+            Style = next == OverlayStyle.None ? null : next,
+            Kept = KeptMembers.WithObject(Kept, "style", next.Stored(KeptMembers.ObjectOf(Kept, "style"), before)),
+        };
     }
 
     /// <summary>The badges in <see cref="Preset"/> as it is.</summary>
@@ -310,7 +306,8 @@ public sealed record CardOverlayPrefs(OverlayPresetId Preset, IReadOnlyList<stri
             return false;
         }
         return value.TryGetProperty("style", out _)
-            || (value.TryGetProperty("preset", out var preset) && preset.ValueKind == JsonValueKind.String && preset.GetString() is "plate" or "band")
+            || (value.TryGetProperty("preset", out var preset) && preset.ValueKind == JsonValueKind.String
+                && preset.GetString() is not ("minimal" or "classic" or "vibrant" or "pill" or "square"))
             || (ItemsOf(value)?.EnumerateObject().Any(entry => entry.Value.ValueKind == JsonValueKind.Object
                 && (entry.Value.TryGetProperty("image", out _) || entry.Value.TryGetProperty("valueImages", out _)
                     || (entry.Value.TryGetProperty("position", out var place) && place.ValueKind == JsonValueKind.String

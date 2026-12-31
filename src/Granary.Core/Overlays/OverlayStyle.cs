@@ -38,9 +38,6 @@ public sealed record OverlayStyle(double? Size = null, OverlayShape? Shape = nul
     /// <summary>Nothing changed: the style as it is designed.</summary>
     public static readonly OverlayStyle None = new();
 
-    private static readonly string[] Members =
-        ["size", "shape", "fontWeight", "uppercase", "borderWidth", "shadow", "background", "textColor", "borderColor"];
-
     /// <summary>The fields the settings contract accepts, as the web's <c>parseOverlayStyle</c>: any other is left out, and nothing left is no style.</summary>
     public static OverlayStyle? Parse(JsonElement value)
     {
@@ -73,52 +70,52 @@ public sealed record OverlayStyle(double? Size = null, OverlayShape? Shape = nul
         return style == None ? null : style;
     }
 
-    // The style as the document holds it, with what the stored one has besides.
-    internal void Write(Utf8JsonWriter writer, JsonElement? stored)
+    /// <summary>
+    /// The style as the document holds it, from the <paramref name="stored"/> one: only the fields that differ from
+    /// <paramref name="before"/> are written, so what Granary could not read stays with the rest. Null when nothing is left.
+    /// </summary>
+    internal string? Stored(string? stored, OverlayStyle before)
     {
-        writer.WriteStartObject();
-        if (Size is { } size)
+        if (Size != before.Size)
         {
-            writer.WriteNumber("size", size);
+            stored = KeptMembers.With(stored, "size", Size is { } size ? writer => writer.WriteNumberValue(size) : null);
         }
-        if (Shape is { } shape)
+        if (Shape != before.Shape)
         {
-            writer.WriteString("shape", shape.ToString().ToLowerInvariant());
+            stored = WithText(stored, "shape", Shape?.ToString().ToLowerInvariant());
         }
-        if (FontWeight is { } weight)
+        if (FontWeight != before.FontWeight)
         {
-            writer.WriteString("fontWeight", weight.ToString().ToLowerInvariant());
+            stored = WithText(stored, "fontWeight", FontWeight?.ToString().ToLowerInvariant());
         }
-        if (Uppercase is { } uppercase)
+        if (Uppercase != before.Uppercase)
         {
-            writer.WriteBoolean("uppercase", uppercase);
+            stored = WithFlag(stored, "uppercase", Uppercase);
         }
-        if (BorderWidth is { } width)
+        if (BorderWidth != before.BorderWidth)
         {
-            writer.WriteNumber("borderWidth", width);
+            stored = KeptMembers.With(stored, "borderWidth", BorderWidth is { } width ? writer => writer.WriteNumberValue(width) : null);
         }
-        if (Shadow is { } shadow)
+        if (Shadow != before.Shadow)
         {
-            writer.WriteBoolean("shadow", shadow);
+            stored = WithFlag(stored, "shadow", Shadow);
         }
-        if (Background is { } background)
+        if (Background != before.Background)
         {
-            writer.WriteString("background", background);
+            stored = WithText(stored, "background", Background);
         }
-        if (TextColor is { } text)
+        if (TextColor != before.TextColor)
         {
-            writer.WriteString("textColor", text);
+            stored = WithText(stored, "textColor", TextColor);
         }
-        if (BorderColor is { } border)
-        {
-            writer.WriteString("borderColor", border);
-        }
-        if (stored is { ValueKind: JsonValueKind.Object } before)
-        {
-            KeptMembers.Write(writer, KeptMembers.Of(before, Members));
-        }
-        writer.WriteEndObject();
+        return BorderColor != before.BorderColor ? WithText(stored, "borderColor", BorderColor) : stored;
     }
+
+    private static string? WithText(string? stored, string name, string? value) =>
+        KeptMembers.With(stored, name, value is null ? null : writer => writer.WriteStringValue(value));
+
+    private static string? WithFlag(string? stored, string name, bool? value) =>
+        KeptMembers.With(stored, name, value is { } flag ? writer => writer.WriteBooleanValue(flag) : null);
 
     private static double? Number(JsonElement value, string name) =>
         value.TryGetProperty(name, out var member) && member.ValueKind == JsonValueKind.Number && member.TryGetDouble(out double number) ? number : null;

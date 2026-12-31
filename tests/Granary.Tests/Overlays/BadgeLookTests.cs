@@ -109,7 +109,7 @@ public sealed class BadgeLookTests : IDisposable
 
         await PickAsync(look.Fills[0].Choice);
 
-        Assert.Equal("""{"background":"#000000B3","textColor":"#f5c518"}""", Saved.GetProperty("style").GetRawText());
+        Assert.Equal("""{"textColor":"#f5c518","background":"#000000B3"}""", Saved.GetProperty("style").GetRawText());
     }
 
     [Fact]
@@ -177,7 +177,7 @@ public sealed class BadgeLookTests : IDisposable
 
         await PickAsync(look.Shadows[2]);
 
-        Assert.Equal("""{"size":1.2,"shadow":false,"glow":true}""", Saved.GetProperty("style").GetRawText());
+        Assert.Equal("""{"size":1.2,"glow":true,"shadow":false}""", Saved.GetProperty("style").GetRawText());
     }
 
     [Fact]

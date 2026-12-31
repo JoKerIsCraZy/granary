@@ -100,9 +100,9 @@ internal static class CardBadgeViews
     /// <param name="imageLost">Told the reference of an image that could not be shown.</param>
     public static BadgeView Reuse(BadgeView? shown, CardBadge badge, BadgeForm form, Action<string> imageLost)
     {
-        // A badge fitted to its room is sized for its word.
+        // A badge fitted to its room is sized for its word, and an image in the badge's place is named by it.
         var look = new BadgeLook(form, badge.IconId, badge.Accent, badge.Image?.Ref, badge.ValueImage?.Ref, badge.Chip, badge.Text.Length > 0,
-            badge.IsScoreOnly, form.Fit is { Kind: BadgeFitKind.Single, ScaleX: 1, TextRoom: null } ? null : badge.Text);
+            badge.IsScoreOnly, badge.ValueImage is null && form.Fit is { Kind: BadgeFitKind.Single, ScaleX: 1, TextRoom: null } ? null : badge.Text);
         if (shown is null || shown.Look != look)
         {
             return new Maker(badge, form, imageLost).Make(look);

@@ -37,10 +37,10 @@ internal static class KeptMembers
     }
 
     /// <summary>
-    /// The kept members with <paramref name="name"/> as <paramref name="write"/> writes it, from the value stored until now, or
-    /// without it for a null <paramref name="write"/>.
+    /// The kept members with <paramref name="name"/> as <paramref name="write"/> writes it, or without it for a null
+    /// <paramref name="write"/>; null when none is left.
     /// </summary>
-    public static string? With(string? kept, string name, Action<Utf8JsonWriter, JsonElement?>? write)
+    public static string? With(string? kept, string name, Action<Utf8JsonWriter>? write)
     {
         using var document = kept is null ? null : JsonDocument.Parse(kept);
         var members = document?.RootElement.EnumerateObject().ToList() ?? [];
@@ -58,9 +58,24 @@ internal static class KeptMembers
             if (write is not null)
             {
                 writer.WritePropertyName(name);
-                write(writer, members.Where(member => member.Name == name).Select(member => (JsonElement?)member.Value).LastOrDefault());
+                write(writer);
             }
         });
+    }
+
+    /// <summary>As the other, with <paramref name="name"/> as an object, given as text.</summary>
+    public static string? WithObject(string? kept, string name, string? members) =>
+        With(kept, name, members is null ? null : writer => writer.WriteRawValue(members));
+
+    /// <summary>The object stored under <paramref name="name"/>, as text; null when there is none.</summary>
+    public static string? ObjectOf(string? kept, string name)
+    {
+        if (kept is null)
+        {
+            return null;
+        }
+        using var document = JsonDocument.Parse(kept);
+        return document.RootElement.TryGetProperty(name, out var value) && value.ValueKind == JsonValueKind.Object ? value.GetRawText() : null;
     }
 
     private static string Text(Action<Utf8JsonWriter> write)
