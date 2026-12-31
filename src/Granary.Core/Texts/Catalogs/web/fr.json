@@ -10803,6 +10803,248 @@
       "value": "code"
     }
   ],
+  "web.admin.downloads.preparation.details.audio": [
+    {
+      "type": 0,
+      "value": "Audio"
+    }
+  ],
+  "web.admin.downloads.preparation.details.chip": [
+    {
+      "type": 0,
+      "value": "Préparation"
+    }
+  ],
+  "web.admin.downloads.preparation.details.container": [
+    {
+      "type": 0,
+      "value": "Conteneur"
+    }
+  ],
+  "web.admin.downloads.preparation.details.encoded": [
+    {
+      "type": 0,
+      "value": "Encodé"
+    }
+  ],
+  "web.admin.downloads.preparation.details.encodedOf": [
+    {
+      "type": 1,
+      "value": "encoded"
+    },
+    {
+      "type": 0,
+      "value": " sur "
+    },
+    {
+      "type": 1,
+      "value": "duration"
+    }
+  ],
+  "web.admin.downloads.preparation.details.encodedOfPercent": [
+    {
+      "type": 1,
+      "value": "encoded"
+    },
+    {
+      "type": 0,
+      "value": " sur "
+    },
+    {
+      "type": 1,
+      "value": "duration"
+    },
+    {
+      "type": 0,
+      "value": " ("
+    },
+    {
+      "type": 1,
+      "value": "percent"
+    },
+    {
+      "type": 0,
+      "value": " %)"
+    }
+  ],
+  "web.admin.downloads.preparation.details.error": [
+    {
+      "type": 0,
+      "value": "Erreur"
+    }
+  ],
+  "web.admin.downloads.preparation.details.heading": [
+    {
+      "type": 0,
+      "value": "Détails du travail"
+    }
+  ],
+  "web.admin.downloads.preparation.details.headingWithFfmpeg": [
+    {
+      "type": 0,
+      "value": "Détails du travail et sortie FFmpeg"
+    }
+  ],
+  "web.admin.downloads.preparation.details.hideFfmpeg": [
+    {
+      "type": 0,
+      "value": "Masquer FFmpeg"
+    }
+  ],
+  "web.admin.downloads.preparation.details.job": [
+    {
+      "type": 0,
+      "value": "Travail"
+    }
+  ],
+  "web.admin.downloads.preparation.details.lastTry": [
+    {
+      "type": 0,
+      "value": "Dernière tentative"
+    }
+  ],
+  "web.admin.downloads.preparation.details.noWaiting": [
+    {
+      "type": 0,
+      "value": "Aucun téléchargement en attente"
+    }
+  ],
+  "web.admin.downloads.preparation.details.notAssignedYet": [
+    {
+      "type": 0,
+      "value": "Pas encore attribué"
+    }
+  ],
+  "web.admin.downloads.preparation.details.output": [
+    {
+      "type": 0,
+      "value": "Sortie"
+    }
+  ],
+  "web.admin.downloads.preparation.details.requestedBy": [
+    {
+      "type": 0,
+      "value": "Demandé par"
+    }
+  ],
+  "web.admin.downloads.preparation.details.requesterProfile": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 1,
+      "value": "profile"
+    }
+  ],
+  "web.admin.downloads.preparation.details.requesterWaiting": [
+    {
+      "type": 0,
+      "value": "En attente"
+    }
+  ],
+  "web.admin.downloads.preparation.details.size": [
+    {
+      "type": 0,
+      "value": "Taille"
+    }
+  ],
+  "web.admin.downloads.preparation.details.source": [
+    {
+      "type": 0,
+      "value": "Source"
+    }
+  ],
+  "web.admin.downloads.preparation.details.speed": [
+    {
+      "type": 0,
+      "value": "Vitesse"
+    }
+  ],
+  "web.admin.downloads.preparation.details.speedRealtime": [
+    {
+      "type": 1,
+      "value": "speed"
+    },
+    {
+      "type": 0,
+      "value": " le temps réel"
+    }
+  ],
+  "web.admin.downloads.preparation.details.started": [
+    {
+      "type": 0,
+      "value": "Démarré"
+    }
+  ],
+  "web.admin.downloads.preparation.details.startedAgo": [
+    {
+      "type": 1,
+      "value": "time"
+    },
+    {
+      "type": 0,
+      "value": " · il y a "
+    },
+    {
+      "type": 1,
+      "value": "elapsed"
+    }
+  ],
+  "web.admin.downloads.preparation.details.status": [
+    {
+      "type": 0,
+      "value": "Statut"
+    }
+  ],
+  "web.admin.downloads.preparation.details.toneMap": [
+    {
+      "type": 0,
+      "value": "Mappage des tons"
+    }
+  ],
+  "web.admin.downloads.preparation.details.video": [
+    {
+      "type": 0,
+      "value": "Vidéo"
+    }
+  ],
+  "web.admin.downloads.preparation.details.viewLogs": [
+    {
+      "type": 0,
+      "value": "Afficher les journaux"
+    }
+  ],
+  "web.admin.downloads.preparation.details.worker": [
+    {
+      "type": 0,
+      "value": "Worker"
+    }
+  ],
+  "web.admin.downloads.preparation.details.workerValue": [
+    {
+      "type": 1,
+      "value": "kind"
+    },
+    {
+      "type": 0,
+      "value": " "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    }
+  ],
+  "web.admin.downloads.preparation.empty": [
+    {
+      "type": 0,
+      "value": "Aucun téléchargement en préparation"
+    }
+  ],
   "web.admin.downloads.preparation.episodeCode": [
     {
       "type": 0,
@@ -10821,6 +11063,30 @@
       "value": "episode"
     }
   ],
+  "web.admin.downloads.preparation.ffmpeg.empty": [
+    {
+      "type": 0,
+      "value": "Aucune sortie FFmpeg pour ce travail pour l’instant. La sortie apparaît dès qu’une tentative commence ; les workers qui exécutent une version plus ancienne ne l’envoient pas."
+    }
+  ],
+  "web.admin.downloads.preparation.ffmpeg.event": [
+    {
+      "type": 0,
+      "value": "événement"
+    }
+  ],
+  "web.admin.downloads.preparation.ffmpeg.loading": [
+    {
+      "type": 0,
+      "value": "Chargement de la sortie FFmpeg…"
+    }
+  ],
+  "web.admin.downloads.preparation.ffmpeg.refreshing": [
+    {
+      "type": 0,
+      "value": "Actualisation…"
+    }
+  ],
   "web.admin.downloads.preparation.fileFallback": [
     {
       "type": 0,
@@ -10829,6 +11095,30 @@
     {
       "type": 1,
       "value": "id"
+    }
+  ],
+  "web.admin.downloads.preparation.filter.clear": [
+    {
+      "type": 0,
+      "value": "Effacer le filtre"
+    }
+  ],
+  "web.admin.downloads.preparation.filter.clearAll": [
+    {
+      "type": 0,
+      "value": "Effacer les filtres"
+    }
+  ],
+  "web.admin.downloads.preparation.filter.label": [
+    {
+      "type": 0,
+      "value": "Filtrer la préparation des téléchargements"
+    }
+  ],
+  "web.admin.downloads.preparation.filter.placeholder": [
+    {
+      "type": 0,
+      "value": "Filtrer par titre, utilisateur, appareil ou worker…"
     }
   ],
   "web.admin.downloads.preparation.kind.remux": [
@@ -10851,6 +11141,301 @@
     {
       "type": 1,
       "value": "target"
+    }
+  ],
+  "web.admin.downloads.preparation.listingFirst": [
+    {
+      "type": 6,
+      "value": "total",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Affichage des "
+            },
+            {
+              "type": 1,
+              "value": "shown"
+            },
+            {
+              "type": 0,
+              "value": " premiers sur "
+            },
+            {
+              "type": 1,
+              "value": "total_text"
+            },
+            {
+              "type": 0,
+              "value": " travail. Les travaux en cours sont toujours affichés en premier."
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Affichage des "
+            },
+            {
+              "type": 1,
+              "value": "shown"
+            },
+            {
+              "type": 0,
+              "value": " premiers sur "
+            },
+            {
+              "type": 1,
+              "value": "total_text"
+            },
+            {
+              "type": 0,
+              "value": " de travaux. Les travaux en cours sont toujours affichés en premier."
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Affichage des "
+            },
+            {
+              "type": 1,
+              "value": "shown"
+            },
+            {
+              "type": 0,
+              "value": " premiers sur "
+            },
+            {
+              "type": 1,
+              "value": "total_text"
+            },
+            {
+              "type": 0,
+              "value": " travaux. Les travaux en cours sont toujours affichés en premier."
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.loading": [
+    {
+      "type": 0,
+      "value": "Chargement de la préparation des téléchargements…"
+    }
+  ],
+  "web.admin.downloads.preparation.noMatches": [
+    {
+      "type": 0,
+      "value": "Aucun travail ne correspond à vos filtres"
+    }
+  ],
+  "web.admin.downloads.preparation.notAssigned": [
+    {
+      "type": 0,
+      "value": "Non attribué"
+    }
+  ],
+  "web.admin.downloads.preparation.output.hdrToSdr": [
+    {
+      "type": 0,
+      "value": "HDR → SDR"
+    }
+  ],
+  "web.admin.downloads.preparation.output.remux": [
+    {
+      "type": 1,
+      "value": "container"
+    },
+    {
+      "type": 0,
+      "value": " · flux copiés"
+    }
+  ],
+  "web.admin.downloads.preparation.output.videoCopied": [
+    {
+      "type": 0,
+      "value": "vidéo copiée"
+    }
+  ],
+  "web.admin.downloads.preparation.progress.afterAttempts": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Après "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " tentative"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Après "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " de tentatives"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Après "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " tentatives"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.progress.attempt": [
+    {
+      "type": 0,
+      "value": "Tentative "
+    },
+    {
+      "type": 1,
+      "value": "attempt"
+    },
+    {
+      "type": 0,
+      "value": " sur "
+    },
+    {
+      "type": 1,
+      "value": "max"
+    },
+    {
+      "type": 0,
+      "value": " "
+    },
+    {
+      "type": 1,
+      "value": "retry_in"
+    }
+  ],
+  "web.admin.downloads.preparation.progress.failed": [
+    {
+      "type": 0,
+      "value": "Échec"
+    }
+  ],
+  "web.admin.downloads.preparation.progress.label": [
+    {
+      "type": 0,
+      "value": "Progression de "
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
+  "web.admin.downloads.preparation.progress.noReports": [
+    {
+      "type": 0,
+      "value": "Ce worker ne signale pas sa progression"
+    }
+  ],
+  "web.admin.downloads.preparation.progress.paused": [
+    {
+      "type": 0,
+      "value": "En pause"
+    }
+  ],
+  "web.admin.downloads.preparation.progress.percent": [
+    {
+      "type": 1,
+      "value": "percent"
+    },
+    {
+      "type": 0,
+      "value": " %"
+    }
+  ],
+  "web.admin.downloads.preparation.progress.queuedNext": [
+    {
+      "type": 0,
+      "value": "En file d’attente · prochain"
+    }
+  ],
+  "web.admin.downloads.preparation.progress.queuedPosition": [
+    {
+      "type": 0,
+      "value": "En file d’attente · position "
+    },
+    {
+      "type": 1,
+      "value": "position"
+    }
+  ],
+  "web.admin.downloads.preparation.progress.queuedWaiting": [
+    {
+      "type": 0,
+      "value": "En file d’attente · en attente"
+    }
+  ],
+  "web.admin.downloads.preparation.progress.runningElapsed": [
+    {
+      "type": 1,
+      "value": "label"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 1,
+      "value": "elapsed"
+    }
+  ],
+  "web.admin.downloads.preparation.progress.waitingFirstReport": [
+    {
+      "type": 0,
+      "value": "En attente du premier rapport de progression"
+    }
+  ],
+  "web.admin.downloads.preparation.progress.waitingToRetry": [
+    {
+      "type": 0,
+      "value": "En attente d’une nouvelle tentative"
+    }
+  ],
+  "web.admin.downloads.preparation.progress.wontStart": [
+    {
+      "type": 0,
+      "value": "Ne démarrera pas avant la reprise"
     }
   ],
   "web.admin.downloads.preparation.remaining.hours": [
@@ -11054,6 +11639,325 @@
       "value": "il reste moins de 1 min"
     }
   ],
+  "web.admin.downloads.preparation.requester.unnamedDevice": [
+    {
+      "type": 0,
+      "value": "Appareil sans nom"
+    }
+  ],
+  "web.admin.downloads.preparation.requester.userFallback": [
+    {
+      "type": 0,
+      "value": "Utilisateur n° "
+    },
+    {
+      "type": 1,
+      "value": "id"
+    }
+  ],
+  "web.admin.downloads.preparation.requester.webDownload": [
+    {
+      "type": 0,
+      "value": "Téléchargement web"
+    }
+  ],
+  "web.admin.downloads.preparation.requesters.deviceMore": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "device"
+            },
+            {
+              "type": 0,
+              "value": " · +"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " autre"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 1,
+              "value": "device"
+            },
+            {
+              "type": 0,
+              "value": " · +"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " autres"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "device"
+            },
+            {
+              "type": 0,
+              "value": " · +"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " autres"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.requesters.none": [
+    {
+      "type": 0,
+      "value": "Aucun téléchargement en attente"
+    }
+  ],
+  "web.admin.downloads.preparation.retryIn.minutes": [
+    {
+      "type": 6,
+      "value": "minutes",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "dans "
+            },
+            {
+              "type": 1,
+              "value": "minutes_text"
+            },
+            {
+              "type": 0,
+              "value": " min"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "dans "
+            },
+            {
+              "type": 1,
+              "value": "minutes_text"
+            },
+            {
+              "type": 0,
+              "value": " min"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "dans "
+            },
+            {
+              "type": 1,
+              "value": "minutes_text"
+            },
+            {
+              "type": 0,
+              "value": " min"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.retryIn.now": [
+    {
+      "type": 0,
+      "value": "maintenant"
+    }
+  ],
+  "web.admin.downloads.preparation.retryIn.seconds": [
+    {
+      "type": 6,
+      "value": "seconds",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "dans "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " s"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "dans "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " s"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "dans "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " s"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.row.cancelLabel": [
+    {
+      "type": 0,
+      "value": "Annuler "
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
+  "web.admin.downloads.preparation.row.cancelTitle": [
+    {
+      "type": 0,
+      "value": "Annuler"
+    }
+  ],
+  "web.admin.downloads.preparation.row.details": [
+    {
+      "type": 0,
+      "value": "Détails"
+    }
+  ],
+  "web.admin.downloads.preparation.row.detailsLabel": [
+    {
+      "type": 0,
+      "value": "Détails de "
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
+  "web.admin.downloads.preparation.row.pauseLabel": [
+    {
+      "type": 0,
+      "value": "Mettre en pause "
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
+  "web.admin.downloads.preparation.row.pauseRunningTitle": [
+    {
+      "type": 0,
+      "value": "Mettre en pause : arrête l’encodage, qui recommence depuis le début à la reprise"
+    }
+  ],
+  "web.admin.downloads.preparation.row.pauseWaitingTitle": [
+    {
+      "type": 0,
+      "value": "Mettre en pause : conserve sa place dans la file d’attente sans démarrer"
+    }
+  ],
+  "web.admin.downloads.preparation.row.removeLabel": [
+    {
+      "type": 0,
+      "value": "Retirer "
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
+  "web.admin.downloads.preparation.row.removeTitle": [
+    {
+      "type": 0,
+      "value": "Retirer ce travail échoué"
+    }
+  ],
+  "web.admin.downloads.preparation.row.resumeLabel": [
+    {
+      "type": 0,
+      "value": "Reprendre "
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
+  "web.admin.downloads.preparation.row.resumeTitle": [
+    {
+      "type": 0,
+      "value": "Reprendre"
+    }
+  ],
+  "web.admin.downloads.preparation.row.select": [
+    {
+      "type": 0,
+      "value": "Sélectionner "
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
+  "web.admin.downloads.preparation.row.working": [
+    {
+      "type": 0,
+      "value": "Traitement en cours"
+    }
+  ],
   "web.admin.downloads.preparation.running.encoding": [
     {
       "type": 0,
@@ -11064,6 +11968,889 @@
     {
       "type": 0,
       "value": "Remux en cours"
+    }
+  ],
+  "web.admin.downloads.preparation.selection.cancelCount": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Annuler "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Annuler "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Annuler "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.selection.clear": [
+    {
+      "type": 0,
+      "value": "Effacer la sélection"
+    }
+  ],
+  "web.admin.downloads.preparation.selection.count": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " sélectionné"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " sélectionnés"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " sélectionnés"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.selection.pause": [
+    {
+      "type": 0,
+      "value": "Mettre en pause"
+    }
+  ],
+  "web.admin.downloads.preparation.selection.pauseCount": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Mettre en pause "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Mettre en pause "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Mettre en pause "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.selection.resume": [
+    {
+      "type": 0,
+      "value": "Reprendre"
+    }
+  ],
+  "web.admin.downloads.preparation.selection.resumeCount": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Reprendre "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Reprendre "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Reprendre "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.selection.toolbarLabel": [
+    {
+      "type": 0,
+      "value": "Travaux de préparation sélectionnés"
+    }
+  ],
+  "web.admin.downloads.preparation.showing": [
+    {
+      "type": 6,
+      "value": "total",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Affichage de "
+            },
+            {
+              "type": 1,
+              "value": "shown"
+            },
+            {
+              "type": 0,
+              "value": " sur "
+            },
+            {
+              "type": 1,
+              "value": "total_text"
+            },
+            {
+              "type": 0,
+              "value": " travail"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Affichage de "
+            },
+            {
+              "type": 1,
+              "value": "shown"
+            },
+            {
+              "type": 0,
+              "value": " sur "
+            },
+            {
+              "type": 1,
+              "value": "total_text"
+            },
+            {
+              "type": 0,
+              "value": " de travaux"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "Affichage de "
+            },
+            {
+              "type": 1,
+              "value": "shown"
+            },
+            {
+              "type": 0,
+              "value": " sur "
+            },
+            {
+              "type": 1,
+              "value": "total_text"
+            },
+            {
+              "type": 0,
+              "value": " travaux"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.sourceAudio.tracks": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " piste · "
+            },
+            {
+              "type": 1,
+              "value": "codecs"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " de pistes · "
+            },
+            {
+              "type": 1,
+              "value": "codecs"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " pistes · "
+            },
+            {
+              "type": 1,
+              "value": "codecs"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.state.failed": [
+    {
+      "type": 0,
+      "value": "Échoués (24 h)"
+    }
+  ],
+  "web.admin.downloads.preparation.state.paused": [
+    {
+      "type": 0,
+      "value": "En pause"
+    }
+  ],
+  "web.admin.downloads.preparation.state.queued": [
+    {
+      "type": 0,
+      "value": "En file d’attente"
+    }
+  ],
+  "web.admin.downloads.preparation.state.retrying": [
+    {
+      "type": 0,
+      "value": "Nouvelle tentative"
+    }
+  ],
+  "web.admin.downloads.preparation.state.running": [
+    {
+      "type": 0,
+      "value": "Encodage"
+    }
+  ],
+  "web.admin.downloads.preparation.stateBarLabel": [
+    {
+      "type": 0,
+      "value": "États de la préparation des téléchargements"
+    }
+  ],
+  "web.admin.downloads.preparation.stateHeading": [
+    {
+      "type": 0,
+      "value": "État"
+    }
+  ],
+  "web.admin.downloads.preparation.status.failed": [
+    {
+      "type": 0,
+      "value": "Échoué"
+    }
+  ],
+  "web.admin.downloads.preparation.status.failedAgo": [
+    {
+      "type": 0,
+      "value": "Échoué "
+    },
+    {
+      "type": 1,
+      "value": "ago"
+    }
+  ],
+  "web.admin.downloads.preparation.status.paused": [
+    {
+      "type": 0,
+      "value": "En pause"
+    }
+  ],
+  "web.admin.downloads.preparation.status.pausedAgo": [
+    {
+      "type": 0,
+      "value": "Mis en pause "
+    },
+    {
+      "type": 1,
+      "value": "ago"
+    }
+  ],
+  "web.admin.downloads.preparation.status.queued": [
+    {
+      "type": 0,
+      "value": "En file d’attente"
+    }
+  ],
+  "web.admin.downloads.preparation.status.queuedPosition": [
+    {
+      "type": 0,
+      "value": "En file d’attente · position "
+    },
+    {
+      "type": 1,
+      "value": "position"
+    }
+  ],
+  "web.admin.downloads.preparation.status.retrying": [
+    {
+      "type": 0,
+      "value": "Nouvelle tentative "
+    },
+    {
+      "type": 1,
+      "value": "retry_in"
+    },
+    {
+      "type": 0,
+      "value": " · tentative "
+    },
+    {
+      "type": 1,
+      "value": "attempt"
+    },
+    {
+      "type": 0,
+      "value": " sur "
+    },
+    {
+      "type": 1,
+      "value": "max"
+    }
+  ],
+  "web.admin.downloads.preparation.status.running": [
+    {
+      "type": 1,
+      "value": "label"
+    },
+    {
+      "type": 0,
+      "value": " · tentative "
+    },
+    {
+      "type": 1,
+      "value": "attempt"
+    },
+    {
+      "type": 0,
+      "value": " sur "
+    },
+    {
+      "type": 1,
+      "value": "max"
+    }
+  ],
+  "web.admin.downloads.preparation.subtitle.episode": [
+    {
+      "type": 1,
+      "value": "code"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 1,
+      "value": "series"
+    }
+  ],
+  "web.admin.downloads.preparation.subtitle.movie": [
+    {
+      "type": 0,
+      "value": "Film"
+    }
+  ],
+  "web.admin.downloads.preparation.summary.alreadyFinished": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " travail était déjà terminé ou annulé."
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " de travaux étaient déjà terminés ou annulés."
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " travaux étaient déjà terminés ou annulés."
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.summary.alreadyPaused": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " travail était déjà en pause."
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " de travaux étaient déjà en pause."
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " travaux étaient déjà en pause."
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.summary.canceled": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " travail annulé."
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " de travaux annulés."
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " travaux annulés."
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.summary.notPaused": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " travail n’était pas en pause."
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " de travaux n’étaient pas en pause."
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " travaux n’étaient pas en pause."
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.summary.nothingChanged": [
+    {
+      "type": 0,
+      "value": "Aucun changement."
+    }
+  ],
+  "web.admin.downloads.preparation.summary.paused": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " travail mis en pause."
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " de travaux mis en pause."
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " travaux mis en pause."
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.summary.resumed": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " travail repris."
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " de travaux repris."
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " travaux repris."
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.summary.skippedFailed": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " travail échoué ignoré."
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " de travaux échoués ignorés."
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " travaux échoués ignorés."
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.table.clearSelection": [
+    {
+      "type": 0,
+      "value": "Effacer la sélection"
+    }
+  ],
+  "web.admin.downloads.preparation.table.selectAll": [
+    {
+      "type": 0,
+      "value": "Sélectionner tous les travaux affichés"
+    }
+  ],
+  "web.admin.downloads.preparation.toneMap.hardware": [
+    {
+      "type": 0,
+      "value": "HDR → SDR (matériel)"
+    }
+  ],
+  "web.admin.downloads.preparation.toneMap.software": [
+    {
+      "type": 0,
+      "value": "HDR → SDR (logiciel)"
+    }
+  ],
+  "web.admin.downloads.preparation.toneMap.unnamed": [
+    {
+      "type": 0,
+      "value": "HDR → SDR"
+    }
+  ],
+  "web.admin.downloads.preparation.unavailable": [
+    {
+      "type": 0,
+      "value": "La préparation des téléchargements n’est pas disponible sur ce serveur."
+    }
+  ],
+  "web.admin.downloads.preparation.videoOutput.copied": [
+    {
+      "type": 0,
+      "value": "Copiée"
+    }
+  ],
+  "web.admin.downloads.preparation.videoOutput.upTo": [
+    {
+      "type": 0,
+      "value": "jusqu’à "
+    },
+    {
+      "type": 1,
+      "value": "bitrate"
     }
   ],
   "web.admin.downloads.preparation.worker.localServer": [
@@ -30232,6 +32019,16 @@
     {
       "type": 0,
       "value": " To"
+    }
+  ],
+  "web.common.format.size.tib": [
+    {
+      "type": 1,
+      "value": "size"
+    },
+    {
+      "type": 0,
+      "value": " Tio"
     }
   ],
   "web.common.libraryType.audiobooks": [

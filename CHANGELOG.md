@@ -24,6 +24,7 @@ release's section is what its update says it changes (docs/release.md).
   list, inspect a manifest, follow a playback session, save a bundle or confirm deletion.
 - **Report an issue** from the player's settings while streaming a movie or episode. The report includes the version
   playing and the time you opened the form, so the admins can find the problem.
+- **Admin → Downloads** shows prepared storage across the server and its nodes, the preparation queue, cached files, device copies and clean-up history. You can edit node storage, manage jobs, release disk space or revoke downloads for a specific device and profile.
 - **Shuffle** plays movies and episodes from a library, series, season or collection. Pick Another changes what
   plays next. Stop shuffling takes you back to the page you started from.
 - **AI subtitles** in the player's subtitle menu, where your Silo server offers them. Translate a subtitle or generate

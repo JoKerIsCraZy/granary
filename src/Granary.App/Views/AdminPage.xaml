@@ -125,6 +125,12 @@
                                     <TextBlock Text="{x:Bind t:AppText.Get('web.admin.shell.nav.page.users.label')}" FontSize="14" />
                                 </StackPanel>
                             </ListViewItem>
+                            <ListViewItem Tag="downloads" AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.shell.nav.page.downloads.label')}">
+                                <StackPanel Orientation="Horizontal" Spacing="12">
+                                    <FontIcon Glyph="&#xE896;" FontSize="14" />
+                                    <TextBlock Text="{x:Bind t:AppText.Get('web.admin.shell.nav.page.downloads.label')}" FontSize="14" />
+                                </StackPanel>
+                            </ListViewItem>
                         </ListView>
                         <TextBlock Text="{x:Bind ConfigureHeading}" Margin="8,16,0,6" FontFamily="{StaticResource SiloFontSemiBold}"
                                    FontWeight="SemiBold" FontSize="11" CharacterSpacing="150" Foreground="{StaticResource SiloMutedBrush}"

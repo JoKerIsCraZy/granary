@@ -13757,6 +13757,248 @@
       "value": "code"
     }
   ],
+  "web.admin.downloads.preparation.details.audio": [
+    {
+      "type": 0,
+      "value": "الصوت"
+    }
+  ],
+  "web.admin.downloads.preparation.details.chip": [
+    {
+      "type": 0,
+      "value": "التجهيز"
+    }
+  ],
+  "web.admin.downloads.preparation.details.container": [
+    {
+      "type": 0,
+      "value": "الحاوية"
+    }
+  ],
+  "web.admin.downloads.preparation.details.encoded": [
+    {
+      "type": 0,
+      "value": "المرمَّز"
+    }
+  ],
+  "web.admin.downloads.preparation.details.encodedOf": [
+    {
+      "type": 1,
+      "value": "encoded"
+    },
+    {
+      "type": 0,
+      "value": " من "
+    },
+    {
+      "type": 1,
+      "value": "duration"
+    }
+  ],
+  "web.admin.downloads.preparation.details.encodedOfPercent": [
+    {
+      "type": 1,
+      "value": "encoded"
+    },
+    {
+      "type": 0,
+      "value": " من "
+    },
+    {
+      "type": 1,
+      "value": "duration"
+    },
+    {
+      "type": 0,
+      "value": " ("
+    },
+    {
+      "type": 1,
+      "value": "percent"
+    },
+    {
+      "type": 0,
+      "value": "%)"
+    }
+  ],
+  "web.admin.downloads.preparation.details.error": [
+    {
+      "type": 0,
+      "value": "الخطأ"
+    }
+  ],
+  "web.admin.downloads.preparation.details.heading": [
+    {
+      "type": 0,
+      "value": "تفاصيل العملية"
+    }
+  ],
+  "web.admin.downloads.preparation.details.headingWithFfmpeg": [
+    {
+      "type": 0,
+      "value": "تفاصيل العملية ومخرجات FFmpeg"
+    }
+  ],
+  "web.admin.downloads.preparation.details.hideFfmpeg": [
+    {
+      "type": 0,
+      "value": "إخفاء FFmpeg"
+    }
+  ],
+  "web.admin.downloads.preparation.details.job": [
+    {
+      "type": 0,
+      "value": "العملية"
+    }
+  ],
+  "web.admin.downloads.preparation.details.lastTry": [
+    {
+      "type": 0,
+      "value": "آخر محاولة"
+    }
+  ],
+  "web.admin.downloads.preparation.details.noWaiting": [
+    {
+      "type": 0,
+      "value": "لا توجد تنزيلات منتظرة"
+    }
+  ],
+  "web.admin.downloads.preparation.details.notAssignedYet": [
+    {
+      "type": 0,
+      "value": "لم تُسنَد بعد"
+    }
+  ],
+  "web.admin.downloads.preparation.details.output": [
+    {
+      "type": 0,
+      "value": "المخرجات"
+    }
+  ],
+  "web.admin.downloads.preparation.details.requestedBy": [
+    {
+      "type": 0,
+      "value": "مطلوب من"
+    }
+  ],
+  "web.admin.downloads.preparation.details.requesterProfile": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 1,
+      "value": "profile"
+    }
+  ],
+  "web.admin.downloads.preparation.details.requesterWaiting": [
+    {
+      "type": 0,
+      "value": "في الانتظار"
+    }
+  ],
+  "web.admin.downloads.preparation.details.size": [
+    {
+      "type": 0,
+      "value": "الحجم"
+    }
+  ],
+  "web.admin.downloads.preparation.details.source": [
+    {
+      "type": 0,
+      "value": "المصدر"
+    }
+  ],
+  "web.admin.downloads.preparation.details.speed": [
+    {
+      "type": 0,
+      "value": "السرعة"
+    }
+  ],
+  "web.admin.downloads.preparation.details.speedRealtime": [
+    {
+      "type": 1,
+      "value": "speed"
+    },
+    {
+      "type": 0,
+      "value": " من الوقت الفعلي"
+    }
+  ],
+  "web.admin.downloads.preparation.details.started": [
+    {
+      "type": 0,
+      "value": "البدء"
+    }
+  ],
+  "web.admin.downloads.preparation.details.startedAgo": [
+    {
+      "type": 1,
+      "value": "time"
+    },
+    {
+      "type": 0,
+      "value": " · منذ "
+    },
+    {
+      "type": 1,
+      "value": "elapsed"
+    }
+  ],
+  "web.admin.downloads.preparation.details.status": [
+    {
+      "type": 0,
+      "value": "الحالة"
+    }
+  ],
+  "web.admin.downloads.preparation.details.toneMap": [
+    {
+      "type": 0,
+      "value": "تعيين النغمات"
+    }
+  ],
+  "web.admin.downloads.preparation.details.video": [
+    {
+      "type": 0,
+      "value": "الفيديو"
+    }
+  ],
+  "web.admin.downloads.preparation.details.viewLogs": [
+    {
+      "type": 0,
+      "value": "عرض السجلات"
+    }
+  ],
+  "web.admin.downloads.preparation.details.worker": [
+    {
+      "type": 0,
+      "value": "العامل"
+    }
+  ],
+  "web.admin.downloads.preparation.details.workerValue": [
+    {
+      "type": 1,
+      "value": "kind"
+    },
+    {
+      "type": 0,
+      "value": " "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    }
+  ],
+  "web.admin.downloads.preparation.empty": [
+    {
+      "type": 0,
+      "value": "لا توجد تنزيلات قيد التجهيز"
+    }
+  ],
   "web.admin.downloads.preparation.episodeCode": [
     {
       "type": 0,
@@ -13775,6 +14017,30 @@
       "value": "episode"
     }
   ],
+  "web.admin.downloads.preparation.ffmpeg.empty": [
+    {
+      "type": 0,
+      "value": "لا توجد مخرجات FFmpeg لهذه العملية بعد. تظهر المخرجات عند بدء محاولة؛ ولا يرسلها العاملون الذين يشغّلون إصدارًا أقدم."
+    }
+  ],
+  "web.admin.downloads.preparation.ffmpeg.event": [
+    {
+      "type": 0,
+      "value": "حدث"
+    }
+  ],
+  "web.admin.downloads.preparation.ffmpeg.loading": [
+    {
+      "type": 0,
+      "value": "جارٍ تحميل مخرجات FFmpeg…"
+    }
+  ],
+  "web.admin.downloads.preparation.ffmpeg.refreshing": [
+    {
+      "type": 0,
+      "value": "جارٍ التحديث…"
+    }
+  ],
   "web.admin.downloads.preparation.fileFallback": [
     {
       "type": 0,
@@ -13783,6 +14049,30 @@
     {
       "type": 1,
       "value": "id"
+    }
+  ],
+  "web.admin.downloads.preparation.filter.clear": [
+    {
+      "type": 0,
+      "value": "مسح عامل التصفية"
+    }
+  ],
+  "web.admin.downloads.preparation.filter.clearAll": [
+    {
+      "type": 0,
+      "value": "مسح عوامل التصفية"
+    }
+  ],
+  "web.admin.downloads.preparation.filter.label": [
+    {
+      "type": 0,
+      "value": "تصفية تجهيز التنزيلات"
+    }
+  ],
+  "web.admin.downloads.preparation.filter.placeholder": [
+    {
+      "type": 0,
+      "value": "التصفية حسب العنوان أو المستخدم أو الجهاز أو العامل..."
     }
   ],
   "web.admin.downloads.preparation.kind.remux": [
@@ -13805,6 +14095,396 @@
     {
       "type": 1,
       "value": "target"
+    }
+  ],
+  "web.admin.downloads.preparation.listingFirst": [
+    {
+      "type": 6,
+      "value": "total",
+      "options": {
+        "zero": {
+          "value": [
+            {
+              "type": 0,
+              "value": "عرض أول "
+            },
+            {
+              "type": 1,
+              "value": "shown"
+            },
+            {
+              "type": 0,
+              "value": " من أصل "
+            },
+            {
+              "type": 1,
+              "value": "total_text"
+            },
+            {
+              "type": 0,
+              "value": " عملية. تُعرض العمليات الجارية أولًا دائمًا."
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "عرض أول "
+            },
+            {
+              "type": 1,
+              "value": "shown"
+            },
+            {
+              "type": 0,
+              "value": " من أصل "
+            },
+            {
+              "type": 1,
+              "value": "total_text"
+            },
+            {
+              "type": 0,
+              "value": " عملية. تُعرض العمليات الجارية أولًا دائمًا."
+            }
+          ]
+        },
+        "two": {
+          "value": [
+            {
+              "type": 0,
+              "value": "عرض أول "
+            },
+            {
+              "type": 1,
+              "value": "shown"
+            },
+            {
+              "type": 0,
+              "value": " من أصل عمليتين. تُعرض العمليات الجارية أولًا دائمًا."
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 0,
+              "value": "عرض أول "
+            },
+            {
+              "type": 1,
+              "value": "shown"
+            },
+            {
+              "type": 0,
+              "value": " من أصل "
+            },
+            {
+              "type": 1,
+              "value": "total_text"
+            },
+            {
+              "type": 0,
+              "value": " عمليات. تُعرض العمليات الجارية أولًا دائمًا."
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "عرض أول "
+            },
+            {
+              "type": 1,
+              "value": "shown"
+            },
+            {
+              "type": 0,
+              "value": " من أصل "
+            },
+            {
+              "type": 1,
+              "value": "total_text"
+            },
+            {
+              "type": 0,
+              "value": " عملية. تُعرض العمليات الجارية أولًا دائمًا."
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "عرض أول "
+            },
+            {
+              "type": 1,
+              "value": "shown"
+            },
+            {
+              "type": 0,
+              "value": " من أصل "
+            },
+            {
+              "type": 1,
+              "value": "total_text"
+            },
+            {
+              "type": 0,
+              "value": " عملية. تُعرض العمليات الجارية أولًا دائمًا."
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.loading": [
+    {
+      "type": 0,
+      "value": "جارٍ تحميل تجهيز التنزيلات…"
+    }
+  ],
+  "web.admin.downloads.preparation.noMatches": [
+    {
+      "type": 0,
+      "value": "لا توجد عمليات تطابق عوامل التصفية"
+    }
+  ],
+  "web.admin.downloads.preparation.notAssigned": [
+    {
+      "type": 0,
+      "value": "غير مُسندة"
+    }
+  ],
+  "web.admin.downloads.preparation.output.hdrToSdr": [
+    {
+      "type": 0,
+      "value": "HDR → SDR"
+    }
+  ],
+  "web.admin.downloads.preparation.output.remux": [
+    {
+      "type": 1,
+      "value": "container"
+    },
+    {
+      "type": 0,
+      "value": " · المسارات منسوخة"
+    }
+  ],
+  "web.admin.downloads.preparation.output.videoCopied": [
+    {
+      "type": 0,
+      "value": "الفيديو منسوخ"
+    }
+  ],
+  "web.admin.downloads.preparation.progress.afterAttempts": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "zero": {
+          "value": [
+            {
+              "type": 0,
+              "value": "بعد "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " محاولة"
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "بعد محاولة واحدة"
+            }
+          ]
+        },
+        "two": {
+          "value": [
+            {
+              "type": 0,
+              "value": "بعد محاولتين"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 0,
+              "value": "بعد "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " محاولات"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "بعد "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " محاولةً"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "بعد "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " محاولة"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.progress.attempt": [
+    {
+      "type": 0,
+      "value": "المحاولة "
+    },
+    {
+      "type": 1,
+      "value": "attempt"
+    },
+    {
+      "type": 0,
+      "value": " من "
+    },
+    {
+      "type": 1,
+      "value": "max"
+    },
+    {
+      "type": 0,
+      "value": " "
+    },
+    {
+      "type": 1,
+      "value": "retry_in"
+    }
+  ],
+  "web.admin.downloads.preparation.progress.failed": [
+    {
+      "type": 0,
+      "value": "فشلت"
+    }
+  ],
+  "web.admin.downloads.preparation.progress.label": [
+    {
+      "type": 0,
+      "value": "تقدّم "
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
+  "web.admin.downloads.preparation.progress.noReports": [
+    {
+      "type": 0,
+      "value": "لا يُبلغ هذا العامل عن التقدّم"
+    }
+  ],
+  "web.admin.downloads.preparation.progress.paused": [
+    {
+      "type": 0,
+      "value": "متوقفة مؤقتًا"
+    }
+  ],
+  "web.admin.downloads.preparation.progress.percent": [
+    {
+      "type": 1,
+      "value": "percent"
+    },
+    {
+      "type": 0,
+      "value": "%"
+    }
+  ],
+  "web.admin.downloads.preparation.progress.queuedNext": [
+    {
+      "type": 0,
+      "value": "في قائمة الانتظار · التالية في الدور"
+    }
+  ],
+  "web.admin.downloads.preparation.progress.queuedPosition": [
+    {
+      "type": 0,
+      "value": "في قائمة الانتظار · الترتيب "
+    },
+    {
+      "type": 1,
+      "value": "position"
+    }
+  ],
+  "web.admin.downloads.preparation.progress.queuedWaiting": [
+    {
+      "type": 0,
+      "value": "في قائمة الانتظار · بانتظار الدور"
+    }
+  ],
+  "web.admin.downloads.preparation.progress.runningElapsed": [
+    {
+      "type": 1,
+      "value": "label"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 1,
+      "value": "elapsed"
+    }
+  ],
+  "web.admin.downloads.preparation.progress.waitingFirstReport": [
+    {
+      "type": 0,
+      "value": "بانتظار أول تقرير عن التقدّم"
+    }
+  ],
+  "web.admin.downloads.preparation.progress.waitingToRetry": [
+    {
+      "type": 0,
+      "value": "بانتظار إعادة المحاولة"
+    }
+  ],
+  "web.admin.downloads.preparation.progress.wontStart": [
+    {
+      "type": 0,
+      "value": "لن تبدأ حتى تُستأنف"
     }
   ],
   "web.admin.downloads.preparation.remaining.hours": [
@@ -14173,6 +14853,466 @@
       "value": "يتبقى أقل من 1 د"
     }
   ],
+  "web.admin.downloads.preparation.requester.unnamedDevice": [
+    {
+      "type": 0,
+      "value": "جهاز بلا اسم"
+    }
+  ],
+  "web.admin.downloads.preparation.requester.userFallback": [
+    {
+      "type": 0,
+      "value": "المستخدم #"
+    },
+    {
+      "type": 1,
+      "value": "id"
+    }
+  ],
+  "web.admin.downloads.preparation.requester.webDownload": [
+    {
+      "type": 0,
+      "value": "تنزيل عبر الويب"
+    }
+  ],
+  "web.admin.downloads.preparation.requesters.deviceMore": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "zero": {
+          "value": [
+            {
+              "type": 1,
+              "value": "device"
+            },
+            {
+              "type": 0,
+              "value": " · و"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " شخص آخر"
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 1,
+              "value": "device"
+            },
+            {
+              "type": 0,
+              "value": " · وشخص آخر"
+            }
+          ]
+        },
+        "two": {
+          "value": [
+            {
+              "type": 1,
+              "value": "device"
+            },
+            {
+              "type": 0,
+              "value": " · وشخصان آخران"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 1,
+              "value": "device"
+            },
+            {
+              "type": 0,
+              "value": " · و"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " أشخاص آخرين"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 1,
+              "value": "device"
+            },
+            {
+              "type": 0,
+              "value": " · و"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " شخصًا آخر"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "device"
+            },
+            {
+              "type": 0,
+              "value": " · و"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " شخص آخر"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.requesters.none": [
+    {
+      "type": 0,
+      "value": "لا توجد تنزيلات منتظرة"
+    }
+  ],
+  "web.admin.downloads.preparation.retryIn.minutes": [
+    {
+      "type": 6,
+      "value": "minutes",
+      "options": {
+        "zero": {
+          "value": [
+            {
+              "type": 0,
+              "value": "خلال "
+            },
+            {
+              "type": 1,
+              "value": "minutes_text"
+            },
+            {
+              "type": 0,
+              "value": " د"
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "خلال "
+            },
+            {
+              "type": 1,
+              "value": "minutes_text"
+            },
+            {
+              "type": 0,
+              "value": " د"
+            }
+          ]
+        },
+        "two": {
+          "value": [
+            {
+              "type": 0,
+              "value": "خلال "
+            },
+            {
+              "type": 1,
+              "value": "minutes_text"
+            },
+            {
+              "type": 0,
+              "value": " د"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 0,
+              "value": "خلال "
+            },
+            {
+              "type": 1,
+              "value": "minutes_text"
+            },
+            {
+              "type": 0,
+              "value": " د"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "خلال "
+            },
+            {
+              "type": 1,
+              "value": "minutes_text"
+            },
+            {
+              "type": 0,
+              "value": " د"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "خلال "
+            },
+            {
+              "type": 1,
+              "value": "minutes_text"
+            },
+            {
+              "type": 0,
+              "value": " د"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.retryIn.now": [
+    {
+      "type": 0,
+      "value": "الآن"
+    }
+  ],
+  "web.admin.downloads.preparation.retryIn.seconds": [
+    {
+      "type": 6,
+      "value": "seconds",
+      "options": {
+        "zero": {
+          "value": [
+            {
+              "type": 0,
+              "value": "خلال "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " ث"
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "خلال "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " ث"
+            }
+          ]
+        },
+        "two": {
+          "value": [
+            {
+              "type": 0,
+              "value": "خلال "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " ث"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 0,
+              "value": "خلال "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " ث"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "خلال "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " ث"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "خلال "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " ث"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.row.cancelLabel": [
+    {
+      "type": 0,
+      "value": "إلغاء "
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
+  "web.admin.downloads.preparation.row.cancelTitle": [
+    {
+      "type": 0,
+      "value": "إلغاء"
+    }
+  ],
+  "web.admin.downloads.preparation.row.details": [
+    {
+      "type": 0,
+      "value": "التفاصيل"
+    }
+  ],
+  "web.admin.downloads.preparation.row.detailsLabel": [
+    {
+      "type": 0,
+      "value": "تفاصيل "
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
+  "web.admin.downloads.preparation.row.pauseLabel": [
+    {
+      "type": 0,
+      "value": "إيقاف "
+    },
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": " مؤقتًا"
+    }
+  ],
+  "web.admin.downloads.preparation.row.pauseRunningTitle": [
+    {
+      "type": 0,
+      "value": "إيقاف مؤقت: يوقف الترميز، ويبدأ من جديد عند الاستئناف"
+    }
+  ],
+  "web.admin.downloads.preparation.row.pauseWaitingTitle": [
+    {
+      "type": 0,
+      "value": "إيقاف مؤقت: تحتفظ العملية بمكانها في قائمة الانتظار دون أن تبدأ"
+    }
+  ],
+  "web.admin.downloads.preparation.row.removeLabel": [
+    {
+      "type": 0,
+      "value": "إزالة "
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
+  "web.admin.downloads.preparation.row.removeTitle": [
+    {
+      "type": 0,
+      "value": "إزالة هذه العملية الفاشلة"
+    }
+  ],
+  "web.admin.downloads.preparation.row.resumeLabel": [
+    {
+      "type": 0,
+      "value": "استئناف "
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
+  "web.admin.downloads.preparation.row.resumeTitle": [
+    {
+      "type": 0,
+      "value": "استئناف"
+    }
+  ],
+  "web.admin.downloads.preparation.row.select": [
+    {
+      "type": 0,
+      "value": "تحديد "
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
+  "web.admin.downloads.preparation.row.working": [
+    {
+      "type": 0,
+      "value": "جارٍ التنفيذ"
+    }
+  ],
   "web.admin.downloads.preparation.running.encoding": [
     {
       "type": 0,
@@ -14183,6 +15323,1524 @@
     {
       "type": 0,
       "value": "جارٍ إجراء Remux"
+    }
+  ],
+  "web.admin.downloads.preparation.selection.cancelCount": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "zero": {
+          "value": [
+            {
+              "type": 0,
+              "value": "إلغاء "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "إلغاء "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            }
+          ]
+        },
+        "two": {
+          "value": [
+            {
+              "type": 0,
+              "value": "إلغاء "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 0,
+              "value": "إلغاء "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "إلغاء "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "إلغاء "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.selection.clear": [
+    {
+      "type": 0,
+      "value": "مسح التحديد"
+    }
+  ],
+  "web.admin.downloads.preparation.selection.count": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "zero": {
+          "value": [
+            {
+              "type": 0,
+              "value": "تم تحديد "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "تم تحديد "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            }
+          ]
+        },
+        "two": {
+          "value": [
+            {
+              "type": 0,
+              "value": "تم تحديد "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 0,
+              "value": "تم تحديد "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "تم تحديد "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "تم تحديد "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.selection.pause": [
+    {
+      "type": 0,
+      "value": "إيقاف مؤقت"
+    }
+  ],
+  "web.admin.downloads.preparation.selection.pauseCount": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "zero": {
+          "value": [
+            {
+              "type": 0,
+              "value": "إيقاف "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " مؤقتًا"
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "إيقاف "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " مؤقتًا"
+            }
+          ]
+        },
+        "two": {
+          "value": [
+            {
+              "type": 0,
+              "value": "إيقاف "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " مؤقتًا"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 0,
+              "value": "إيقاف "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " مؤقتًا"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "إيقاف "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " مؤقتًا"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "إيقاف "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " مؤقتًا"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.selection.resume": [
+    {
+      "type": 0,
+      "value": "استئناف"
+    }
+  ],
+  "web.admin.downloads.preparation.selection.resumeCount": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "zero": {
+          "value": [
+            {
+              "type": 0,
+              "value": "استئناف "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "استئناف "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            }
+          ]
+        },
+        "two": {
+          "value": [
+            {
+              "type": 0,
+              "value": "استئناف "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 0,
+              "value": "استئناف "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "استئناف "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "استئناف "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.selection.toolbarLabel": [
+    {
+      "type": 0,
+      "value": "عمليات التجهيز المحددة"
+    }
+  ],
+  "web.admin.downloads.preparation.showing": [
+    {
+      "type": 6,
+      "value": "total",
+      "options": {
+        "zero": {
+          "value": [
+            {
+              "type": 0,
+              "value": "عرض "
+            },
+            {
+              "type": 1,
+              "value": "shown"
+            },
+            {
+              "type": 0,
+              "value": " من أصل "
+            },
+            {
+              "type": 1,
+              "value": "total_text"
+            },
+            {
+              "type": 0,
+              "value": " عملية"
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "عرض "
+            },
+            {
+              "type": 1,
+              "value": "shown"
+            },
+            {
+              "type": 0,
+              "value": " من أصل "
+            },
+            {
+              "type": 1,
+              "value": "total_text"
+            },
+            {
+              "type": 0,
+              "value": " عملية"
+            }
+          ]
+        },
+        "two": {
+          "value": [
+            {
+              "type": 0,
+              "value": "عرض "
+            },
+            {
+              "type": 1,
+              "value": "shown"
+            },
+            {
+              "type": 0,
+              "value": " من أصل عمليتين"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 0,
+              "value": "عرض "
+            },
+            {
+              "type": 1,
+              "value": "shown"
+            },
+            {
+              "type": 0,
+              "value": " من أصل "
+            },
+            {
+              "type": 1,
+              "value": "total_text"
+            },
+            {
+              "type": 0,
+              "value": " عمليات"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "عرض "
+            },
+            {
+              "type": 1,
+              "value": "shown"
+            },
+            {
+              "type": 0,
+              "value": " من أصل "
+            },
+            {
+              "type": 1,
+              "value": "total_text"
+            },
+            {
+              "type": 0,
+              "value": " عملية"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "عرض "
+            },
+            {
+              "type": 1,
+              "value": "shown"
+            },
+            {
+              "type": 0,
+              "value": " من أصل "
+            },
+            {
+              "type": 1,
+              "value": "total_text"
+            },
+            {
+              "type": 0,
+              "value": " عملية"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.sourceAudio.tracks": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "zero": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " مسار · "
+            },
+            {
+              "type": 1,
+              "value": "codecs"
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "مسار واحد · "
+            },
+            {
+              "type": 1,
+              "value": "codecs"
+            }
+          ]
+        },
+        "two": {
+          "value": [
+            {
+              "type": 0,
+              "value": "مساران · "
+            },
+            {
+              "type": 1,
+              "value": "codecs"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " مسارات · "
+            },
+            {
+              "type": 1,
+              "value": "codecs"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " مسارًا · "
+            },
+            {
+              "type": 1,
+              "value": "codecs"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " مسار · "
+            },
+            {
+              "type": 1,
+              "value": "codecs"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.state.failed": [
+    {
+      "type": 0,
+      "value": "فاشلة (24 س)"
+    }
+  ],
+  "web.admin.downloads.preparation.state.paused": [
+    {
+      "type": 0,
+      "value": "متوقفة مؤقتًا"
+    }
+  ],
+  "web.admin.downloads.preparation.state.queued": [
+    {
+      "type": 0,
+      "value": "في قائمة الانتظار"
+    }
+  ],
+  "web.admin.downloads.preparation.state.retrying": [
+    {
+      "type": 0,
+      "value": "قيد إعادة المحاولة"
+    }
+  ],
+  "web.admin.downloads.preparation.state.running": [
+    {
+      "type": 0,
+      "value": "جارٍ الترميز"
+    }
+  ],
+  "web.admin.downloads.preparation.stateBarLabel": [
+    {
+      "type": 0,
+      "value": "حالات تجهيز التنزيلات"
+    }
+  ],
+  "web.admin.downloads.preparation.stateHeading": [
+    {
+      "type": 0,
+      "value": "الحالة"
+    }
+  ],
+  "web.admin.downloads.preparation.status.failed": [
+    {
+      "type": 0,
+      "value": "فشلت"
+    }
+  ],
+  "web.admin.downloads.preparation.status.failedAgo": [
+    {
+      "type": 0,
+      "value": "فشلت "
+    },
+    {
+      "type": 1,
+      "value": "ago"
+    }
+  ],
+  "web.admin.downloads.preparation.status.paused": [
+    {
+      "type": 0,
+      "value": "متوقفة مؤقتًا"
+    }
+  ],
+  "web.admin.downloads.preparation.status.pausedAgo": [
+    {
+      "type": 0,
+      "value": "توقفت مؤقتًا "
+    },
+    {
+      "type": 1,
+      "value": "ago"
+    }
+  ],
+  "web.admin.downloads.preparation.status.queued": [
+    {
+      "type": 0,
+      "value": "في قائمة الانتظار"
+    }
+  ],
+  "web.admin.downloads.preparation.status.queuedPosition": [
+    {
+      "type": 0,
+      "value": "في قائمة الانتظار · الترتيب "
+    },
+    {
+      "type": 1,
+      "value": "position"
+    }
+  ],
+  "web.admin.downloads.preparation.status.retrying": [
+    {
+      "type": 0,
+      "value": "إعادة المحاولة "
+    },
+    {
+      "type": 1,
+      "value": "retry_in"
+    },
+    {
+      "type": 0,
+      "value": " · المحاولة "
+    },
+    {
+      "type": 1,
+      "value": "attempt"
+    },
+    {
+      "type": 0,
+      "value": " من "
+    },
+    {
+      "type": 1,
+      "value": "max"
+    }
+  ],
+  "web.admin.downloads.preparation.status.running": [
+    {
+      "type": 1,
+      "value": "label"
+    },
+    {
+      "type": 0,
+      "value": " · المحاولة "
+    },
+    {
+      "type": 1,
+      "value": "attempt"
+    },
+    {
+      "type": 0,
+      "value": " من "
+    },
+    {
+      "type": 1,
+      "value": "max"
+    }
+  ],
+  "web.admin.downloads.preparation.subtitle.episode": [
+    {
+      "type": 1,
+      "value": "code"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 1,
+      "value": "series"
+    }
+  ],
+  "web.admin.downloads.preparation.subtitle.movie": [
+    {
+      "type": 0,
+      "value": "فيلم"
+    }
+  ],
+  "web.admin.downloads.preparation.summary.alreadyFinished": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "zero": {
+          "value": [
+            {
+              "type": 0,
+              "value": "كانت "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " عملية قد انتهت أو أُلغيت بالفعل."
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "كانت "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " عملية قد انتهت أو أُلغيت بالفعل."
+            }
+          ]
+        },
+        "two": {
+          "value": [
+            {
+              "type": 0,
+              "value": "كانت عمليتان قد انتهتا أو أُلغيتا بالفعل."
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 0,
+              "value": "كانت "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " عمليات قد انتهت أو أُلغيت بالفعل."
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "كانت "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " عملية قد انتهت أو أُلغيت بالفعل."
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "كانت "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " عملية قد انتهت أو أُلغيت بالفعل."
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.summary.alreadyPaused": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "zero": {
+          "value": [
+            {
+              "type": 0,
+              "value": "كانت "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " عملية متوقفة مؤقتًا بالفعل."
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "كانت "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " عملية متوقفة مؤقتًا بالفعل."
+            }
+          ]
+        },
+        "two": {
+          "value": [
+            {
+              "type": 0,
+              "value": "كانت عمليتان متوقفتين مؤقتًا بالفعل."
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 0,
+              "value": "كانت "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " عمليات متوقفة مؤقتًا بالفعل."
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "كانت "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " عملية متوقفة مؤقتًا بالفعل."
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "كانت "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " عملية متوقفة مؤقتًا بالفعل."
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.summary.canceled": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "zero": {
+          "value": [
+            {
+              "type": 0,
+              "value": "تم إلغاء "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " عملية."
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "تم إلغاء "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " عملية."
+            }
+          ]
+        },
+        "two": {
+          "value": [
+            {
+              "type": 0,
+              "value": "تم إلغاء عمليتين."
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 0,
+              "value": "تم إلغاء "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " عمليات."
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "تم إلغاء "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " عملية."
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "تم إلغاء "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " عملية."
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.summary.notPaused": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "zero": {
+          "value": [
+            {
+              "type": 0,
+              "value": "لم تكن "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " عملية متوقفة مؤقتًا."
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "لم تكن "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " عملية متوقفة مؤقتًا."
+            }
+          ]
+        },
+        "two": {
+          "value": [
+            {
+              "type": 0,
+              "value": "لم تكن عمليتان متوقفتين مؤقتًا."
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 0,
+              "value": "لم تكن "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " عمليات متوقفة مؤقتًا."
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "لم تكن "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " عملية متوقفة مؤقتًا."
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "لم تكن "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " عملية متوقفة مؤقتًا."
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.summary.nothingChanged": [
+    {
+      "type": 0,
+      "value": "لم يتغير شيء."
+    }
+  ],
+  "web.admin.downloads.preparation.summary.paused": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "zero": {
+          "value": [
+            {
+              "type": 0,
+              "value": "تم إيقاف "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " عملية مؤقتًا."
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "تم إيقاف "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " عملية مؤقتًا."
+            }
+          ]
+        },
+        "two": {
+          "value": [
+            {
+              "type": 0,
+              "value": "تم إيقاف عمليتين مؤقتًا."
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 0,
+              "value": "تم إيقاف "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " عمليات مؤقتًا."
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "تم إيقاف "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " عملية مؤقتًا."
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "تم إيقاف "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " عملية مؤقتًا."
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.summary.resumed": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "zero": {
+          "value": [
+            {
+              "type": 0,
+              "value": "تم استئناف "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " عملية."
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "تم استئناف "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " عملية."
+            }
+          ]
+        },
+        "two": {
+          "value": [
+            {
+              "type": 0,
+              "value": "تم استئناف عمليتين."
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 0,
+              "value": "تم استئناف "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " عمليات."
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "تم استئناف "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " عملية."
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "تم استئناف "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " عملية."
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.summary.skippedFailed": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "zero": {
+          "value": [
+            {
+              "type": 0,
+              "value": "تم تخطي "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " عملية فاشلة."
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "تم تخطي "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " عملية فاشلة."
+            }
+          ]
+        },
+        "two": {
+          "value": [
+            {
+              "type": 0,
+              "value": "تم تخطي عمليتين فاشلتين."
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 0,
+              "value": "تم تخطي "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " عمليات فاشلة."
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 0,
+              "value": "تم تخطي "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " عملية فاشلة."
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "تم تخطي "
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": " عملية فاشلة."
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.table.clearSelection": [
+    {
+      "type": 0,
+      "value": "مسح التحديد"
+    }
+  ],
+  "web.admin.downloads.preparation.table.selectAll": [
+    {
+      "type": 0,
+      "value": "تحديد كل العمليات المعروضة"
+    }
+  ],
+  "web.admin.downloads.preparation.toneMap.hardware": [
+    {
+      "type": 0,
+      "value": "HDR → SDR (بالعتاد)"
+    }
+  ],
+  "web.admin.downloads.preparation.toneMap.software": [
+    {
+      "type": 0,
+      "value": "HDR → SDR (بالبرمجيات)"
+    }
+  ],
+  "web.admin.downloads.preparation.toneMap.unnamed": [
+    {
+      "type": 0,
+      "value": "HDR → SDR"
+    }
+  ],
+  "web.admin.downloads.preparation.unavailable": [
+    {
+      "type": 0,
+      "value": "تجهيز التنزيلات غير متاح على هذا الخادم."
+    }
+  ],
+  "web.admin.downloads.preparation.videoOutput.copied": [
+    {
+      "type": 0,
+      "value": "منسوخ"
+    }
+  ],
+  "web.admin.downloads.preparation.videoOutput.upTo": [
+    {
+      "type": 0,
+      "value": "حتى "
+    },
+    {
+      "type": 1,
+      "value": "bitrate"
     }
   ],
   "web.admin.downloads.preparation.worker.localServer": [
@@ -36983,6 +39641,16 @@
     {
       "type": 0,
       "value": " TB"
+    }
+  ],
+  "web.common.format.size.tib": [
+    {
+      "type": 1,
+      "value": "size"
+    },
+    {
+      "type": 0,
+      "value": " TiB"
     }
   ],
   "web.common.libraryType.audiobooks": [

@@ -309,6 +309,8 @@ public static class CoreServiceCollectionExtensions
         services.AddTransient<AdminDevicesViewModel>();
         services.AddTransient<AdminNewInvitationViewModel>();
         services.AddTransient<AdminInviteCodesViewModel>();
+        services.AddTransient<AdminDownloadsApi>();
+        services.AddTransient<AdminDownloadsViewModel>();
         return services;
     }
 

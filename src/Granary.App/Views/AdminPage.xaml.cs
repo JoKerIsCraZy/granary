@@ -192,6 +192,11 @@ public sealed partial class AdminPage : Page, IDockSpace, IPadSections
                     Show(_requests);
                     await _requests.ActivateAsync();
                     break;
+                case AdminPages.Downloads:
+                    var downloads = new AdminDownloadsView();
+                    Show(downloads);
+                    await downloads.ActivateAsync();
+                    break;
                 default:
                     _dashboard ??= CreateDashboard();
                     Show(_dashboard);
@@ -230,6 +235,10 @@ public sealed partial class AdminPage : Page, IDockSpace, IPadSections
             tasks.Deactivate();
         }
         _insights?.Deactivate();
+        if (PageHost.Content is AdminDownloadsView downloads)
+        {
+            downloads.Deactivate();
+        }
         _issues?.Release();
         _issues = null;
         _users?.Deactivate();

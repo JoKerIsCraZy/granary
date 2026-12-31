@@ -8644,6 +8644,252 @@
       "value": "code"
     }
   ],
+  "web.admin.downloads.preparation.details.audio": [
+    {
+      "type": 0,
+      "value": "音声"
+    }
+  ],
+  "web.admin.downloads.preparation.details.chip": [
+    {
+      "type": 0,
+      "value": "準備"
+    }
+  ],
+  "web.admin.downloads.preparation.details.container": [
+    {
+      "type": 0,
+      "value": "コンテナ"
+    }
+  ],
+  "web.admin.downloads.preparation.details.encoded": [
+    {
+      "type": 0,
+      "value": "エンコード済み"
+    }
+  ],
+  "web.admin.downloads.preparation.details.encodedOf": [
+    {
+      "type": 1,
+      "value": "encoded"
+    },
+    {
+      "type": 0,
+      "value": " / "
+    },
+    {
+      "type": 1,
+      "value": "duration"
+    }
+  ],
+  "web.admin.downloads.preparation.details.encodedOfPercent": [
+    {
+      "type": 1,
+      "value": "encoded"
+    },
+    {
+      "type": 0,
+      "value": " / "
+    },
+    {
+      "type": 1,
+      "value": "duration"
+    },
+    {
+      "type": 0,
+      "value": "（"
+    },
+    {
+      "type": 1,
+      "value": "percent"
+    },
+    {
+      "type": 0,
+      "value": "%）"
+    }
+  ],
+  "web.admin.downloads.preparation.details.error": [
+    {
+      "type": 0,
+      "value": "エラー"
+    }
+  ],
+  "web.admin.downloads.preparation.details.heading": [
+    {
+      "type": 0,
+      "value": "ジョブの詳細"
+    }
+  ],
+  "web.admin.downloads.preparation.details.headingWithFfmpeg": [
+    {
+      "type": 0,
+      "value": "ジョブの詳細とFFmpegの出力"
+    }
+  ],
+  "web.admin.downloads.preparation.details.hideFfmpeg": [
+    {
+      "type": 0,
+      "value": "FFmpegを非表示"
+    }
+  ],
+  "web.admin.downloads.preparation.details.job": [
+    {
+      "type": 0,
+      "value": "ジョブ"
+    }
+  ],
+  "web.admin.downloads.preparation.details.lastTry": [
+    {
+      "type": 0,
+      "value": "最終試行"
+    }
+  ],
+  "web.admin.downloads.preparation.details.noWaiting": [
+    {
+      "type": 0,
+      "value": "待機中のダウンロードはありません"
+    }
+  ],
+  "web.admin.downloads.preparation.details.notAssignedYet": [
+    {
+      "type": 0,
+      "value": "未割り当て"
+    }
+  ],
+  "web.admin.downloads.preparation.details.output": [
+    {
+      "type": 0,
+      "value": "出力"
+    }
+  ],
+  "web.admin.downloads.preparation.details.requestedBy": [
+    {
+      "type": 0,
+      "value": "リクエスト元"
+    }
+  ],
+  "web.admin.downloads.preparation.details.requesterProfile": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "・"
+    },
+    {
+      "type": 1,
+      "value": "profile"
+    }
+  ],
+  "web.admin.downloads.preparation.details.requesterWaiting": [
+    {
+      "type": 0,
+      "value": "待機中"
+    }
+  ],
+  "web.admin.downloads.preparation.details.size": [
+    {
+      "type": 0,
+      "value": "サイズ"
+    }
+  ],
+  "web.admin.downloads.preparation.details.source": [
+    {
+      "type": 0,
+      "value": "ソース"
+    }
+  ],
+  "web.admin.downloads.preparation.details.speed": [
+    {
+      "type": 0,
+      "value": "速度"
+    }
+  ],
+  "web.admin.downloads.preparation.details.speedRealtime": [
+    {
+      "type": 0,
+      "value": "リアルタイムの"
+    },
+    {
+      "type": 1,
+      "value": "speed"
+    }
+  ],
+  "web.admin.downloads.preparation.details.started": [
+    {
+      "type": 0,
+      "value": "開始"
+    }
+  ],
+  "web.admin.downloads.preparation.details.startedAgo": [
+    {
+      "type": 1,
+      "value": "time"
+    },
+    {
+      "type": 0,
+      "value": "・"
+    },
+    {
+      "type": 1,
+      "value": "elapsed"
+    },
+    {
+      "type": 0,
+      "value": "前"
+    }
+  ],
+  "web.admin.downloads.preparation.details.status": [
+    {
+      "type": 0,
+      "value": "ステータス"
+    }
+  ],
+  "web.admin.downloads.preparation.details.toneMap": [
+    {
+      "type": 0,
+      "value": "トーンマッピング"
+    }
+  ],
+  "web.admin.downloads.preparation.details.video": [
+    {
+      "type": 0,
+      "value": "映像"
+    }
+  ],
+  "web.admin.downloads.preparation.details.viewLogs": [
+    {
+      "type": 0,
+      "value": "ログを表示"
+    }
+  ],
+  "web.admin.downloads.preparation.details.worker": [
+    {
+      "type": 0,
+      "value": "ワーカー"
+    }
+  ],
+  "web.admin.downloads.preparation.details.workerValue": [
+    {
+      "type": 1,
+      "value": "kind"
+    },
+    {
+      "type": 0,
+      "value": " "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    }
+  ],
+  "web.admin.downloads.preparation.empty": [
+    {
+      "type": 0,
+      "value": "準備中のダウンロードはありません"
+    }
+  ],
   "web.admin.downloads.preparation.episodeCode": [
     {
       "type": 0,
@@ -8662,6 +8908,30 @@
       "value": "episode"
     }
   ],
+  "web.admin.downloads.preparation.ffmpeg.empty": [
+    {
+      "type": 0,
+      "value": "このジョブのFFmpegの出力はまだありません。出力は試行の開始後に表示されます。古いバージョンを実行しているワーカーは出力を送信しません。"
+    }
+  ],
+  "web.admin.downloads.preparation.ffmpeg.event": [
+    {
+      "type": 0,
+      "value": "イベント"
+    }
+  ],
+  "web.admin.downloads.preparation.ffmpeg.loading": [
+    {
+      "type": 0,
+      "value": "FFmpegの出力を読み込み中…"
+    }
+  ],
+  "web.admin.downloads.preparation.ffmpeg.refreshing": [
+    {
+      "type": 0,
+      "value": "更新中…"
+    }
+  ],
   "web.admin.downloads.preparation.fileFallback": [
     {
       "type": 0,
@@ -8670,6 +8940,30 @@
     {
       "type": 1,
       "value": "id"
+    }
+  ],
+  "web.admin.downloads.preparation.filter.clear": [
+    {
+      "type": 0,
+      "value": "フィルターをクリア"
+    }
+  ],
+  "web.admin.downloads.preparation.filter.clearAll": [
+    {
+      "type": 0,
+      "value": "フィルターをクリア"
+    }
+  ],
+  "web.admin.downloads.preparation.filter.label": [
+    {
+      "type": 0,
+      "value": "ダウンロード準備を絞り込み"
+    }
+  ],
+  "web.admin.downloads.preparation.filter.placeholder": [
+    {
+      "type": 0,
+      "value": "タイトル、ユーザー、デバイス、ワーカーで絞り込み…"
     }
   ],
   "web.admin.downloads.preparation.kind.remux": [
@@ -8692,6 +8986,215 @@
     {
       "type": 1,
       "value": "target"
+    }
+  ],
+  "web.admin.downloads.preparation.listingFirst": [
+    {
+      "type": 6,
+      "value": "total",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "total_text"
+            },
+            {
+              "type": 0,
+              "value": "件のジョブのうち最初の"
+            },
+            {
+              "type": 1,
+              "value": "shown"
+            },
+            {
+              "type": 0,
+              "value": "件を表示しています。実行中のジョブは常に先頭に表示されます。"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.loading": [
+    {
+      "type": 0,
+      "value": "ダウンロード準備を読み込み中…"
+    }
+  ],
+  "web.admin.downloads.preparation.noMatches": [
+    {
+      "type": 0,
+      "value": "フィルターに一致するジョブはありません"
+    }
+  ],
+  "web.admin.downloads.preparation.notAssigned": [
+    {
+      "type": 0,
+      "value": "未割り当て"
+    }
+  ],
+  "web.admin.downloads.preparation.output.hdrToSdr": [
+    {
+      "type": 0,
+      "value": "HDR → SDR"
+    }
+  ],
+  "web.admin.downloads.preparation.output.remux": [
+    {
+      "type": 1,
+      "value": "container"
+    },
+    {
+      "type": 0,
+      "value": "・ストリームをコピー"
+    }
+  ],
+  "web.admin.downloads.preparation.output.videoCopied": [
+    {
+      "type": 0,
+      "value": "映像をコピー"
+    }
+  ],
+  "web.admin.downloads.preparation.progress.afterAttempts": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": "回試行後"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.progress.attempt": [
+    {
+      "type": 1,
+      "value": "max"
+    },
+    {
+      "type": 0,
+      "value": "回中"
+    },
+    {
+      "type": 1,
+      "value": "attempt"
+    },
+    {
+      "type": 0,
+      "value": "回目の試行 "
+    },
+    {
+      "type": 1,
+      "value": "retry_in"
+    }
+  ],
+  "web.admin.downloads.preparation.progress.failed": [
+    {
+      "type": 0,
+      "value": "失敗"
+    }
+  ],
+  "web.admin.downloads.preparation.progress.label": [
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": "の進行状況"
+    }
+  ],
+  "web.admin.downloads.preparation.progress.noReports": [
+    {
+      "type": 0,
+      "value": "このワーカーは進行状況を報告しません"
+    }
+  ],
+  "web.admin.downloads.preparation.progress.paused": [
+    {
+      "type": 0,
+      "value": "一時停止中"
+    }
+  ],
+  "web.admin.downloads.preparation.progress.percent": [
+    {
+      "type": 1,
+      "value": "percent"
+    },
+    {
+      "type": 0,
+      "value": "%"
+    }
+  ],
+  "web.admin.downloads.preparation.progress.queuedNext": [
+    {
+      "type": 0,
+      "value": "キュー待ち・次に開始"
+    }
+  ],
+  "web.admin.downloads.preparation.progress.queuedPosition": [
+    {
+      "type": 0,
+      "value": "キュー待ち・"
+    },
+    {
+      "type": 1,
+      "value": "position"
+    },
+    {
+      "type": 0,
+      "value": "番目"
+    }
+  ],
+  "web.admin.downloads.preparation.progress.queuedWaiting": [
+    {
+      "type": 0,
+      "value": "キュー待ち・待機中"
+    }
+  ],
+  "web.admin.downloads.preparation.progress.runningElapsed": [
+    {
+      "type": 1,
+      "value": "label"
+    },
+    {
+      "type": 0,
+      "value": "・"
+    },
+    {
+      "type": 1,
+      "value": "elapsed"
+    }
+  ],
+  "web.admin.downloads.preparation.progress.waitingFirstReport": [
+    {
+      "type": 0,
+      "value": "最初の進行状況の報告を待っています"
+    }
+  ],
+  "web.admin.downloads.preparation.progress.waitingToRetry": [
+    {
+      "type": 0,
+      "value": "再試行待ち"
+    }
+  ],
+  "web.admin.downloads.preparation.progress.wontStart": [
+    {
+      "type": 0,
+      "value": "再開するまで開始されません"
     }
   ],
   "web.admin.downloads.preparation.remaining.hours": [
@@ -8785,6 +9288,215 @@
       "value": "残り1分未満"
     }
   ],
+  "web.admin.downloads.preparation.requester.unnamedDevice": [
+    {
+      "type": 0,
+      "value": "名前のないデバイス"
+    }
+  ],
+  "web.admin.downloads.preparation.requester.userFallback": [
+    {
+      "type": 0,
+      "value": "ユーザー#"
+    },
+    {
+      "type": 1,
+      "value": "id"
+    }
+  ],
+  "web.admin.downloads.preparation.requester.webDownload": [
+    {
+      "type": 0,
+      "value": "Webダウンロード"
+    }
+  ],
+  "web.admin.downloads.preparation.requesters.deviceMore": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "device"
+            },
+            {
+              "type": 0,
+              "value": "・他"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.requesters.none": [
+    {
+      "type": 0,
+      "value": "待機中のダウンロードはありません"
+    }
+  ],
+  "web.admin.downloads.preparation.retryIn.minutes": [
+    {
+      "type": 6,
+      "value": "minutes",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "minutes_text"
+            },
+            {
+              "type": 0,
+              "value": "分後"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.retryIn.now": [
+    {
+      "type": 0,
+      "value": "今すぐ"
+    }
+  ],
+  "web.admin.downloads.preparation.retryIn.seconds": [
+    {
+      "type": 6,
+      "value": "seconds",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": "秒後"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.row.cancelLabel": [
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": "をキャンセル"
+    }
+  ],
+  "web.admin.downloads.preparation.row.cancelTitle": [
+    {
+      "type": 0,
+      "value": "キャンセル"
+    }
+  ],
+  "web.admin.downloads.preparation.row.details": [
+    {
+      "type": 0,
+      "value": "詳細"
+    }
+  ],
+  "web.admin.downloads.preparation.row.detailsLabel": [
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": "の詳細"
+    }
+  ],
+  "web.admin.downloads.preparation.row.pauseLabel": [
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": "を一時停止"
+    }
+  ],
+  "web.admin.downloads.preparation.row.pauseRunningTitle": [
+    {
+      "type": 0,
+      "value": "一時停止：エンコードを停止します。再開すると最初からやり直します"
+    }
+  ],
+  "web.admin.downloads.preparation.row.pauseWaitingTitle": [
+    {
+      "type": 0,
+      "value": "一時停止：開始せずにキュー内の順番を維持します"
+    }
+  ],
+  "web.admin.downloads.preparation.row.removeLabel": [
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": "を削除"
+    }
+  ],
+  "web.admin.downloads.preparation.row.removeTitle": [
+    {
+      "type": 0,
+      "value": "この失敗したジョブを削除"
+    }
+  ],
+  "web.admin.downloads.preparation.row.resumeLabel": [
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": "を再開"
+    }
+  ],
+  "web.admin.downloads.preparation.row.resumeTitle": [
+    {
+      "type": 0,
+      "value": "再開"
+    }
+  ],
+  "web.admin.downloads.preparation.row.select": [
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": "を選択"
+    }
+  ],
+  "web.admin.downloads.preparation.row.working": [
+    {
+      "type": 0,
+      "value": "処理中"
+    }
+  ],
   "web.admin.downloads.preparation.running.encoding": [
     {
       "type": 0,
@@ -8795,6 +9507,563 @@
     {
       "type": 0,
       "value": "Remux中"
+    }
+  ],
+  "web.admin.downloads.preparation.selection.cancelCount": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件をキャンセル"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.selection.clear": [
+    {
+      "type": 0,
+      "value": "選択を解除"
+    }
+  ],
+  "web.admin.downloads.preparation.selection.count": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件選択中"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.selection.pause": [
+    {
+      "type": 0,
+      "value": "一時停止"
+    }
+  ],
+  "web.admin.downloads.preparation.selection.pauseCount": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件を一時停止"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.selection.resume": [
+    {
+      "type": 0,
+      "value": "再開"
+    }
+  ],
+  "web.admin.downloads.preparation.selection.resumeCount": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件を再開"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.selection.toolbarLabel": [
+    {
+      "type": 0,
+      "value": "選択した準備ジョブ"
+    }
+  ],
+  "web.admin.downloads.preparation.showing": [
+    {
+      "type": 6,
+      "value": "total",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "total_text"
+            },
+            {
+              "type": 0,
+              "value": "件中"
+            },
+            {
+              "type": 1,
+              "value": "shown"
+            },
+            {
+              "type": 0,
+              "value": "件のジョブを表示"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.sourceAudio.tracks": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": "トラック・"
+            },
+            {
+              "type": 1,
+              "value": "codecs"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.state.failed": [
+    {
+      "type": 0,
+      "value": "失敗（24時間）"
+    }
+  ],
+  "web.admin.downloads.preparation.state.paused": [
+    {
+      "type": 0,
+      "value": "一時停止中"
+    }
+  ],
+  "web.admin.downloads.preparation.state.queued": [
+    {
+      "type": 0,
+      "value": "キュー待ち"
+    }
+  ],
+  "web.admin.downloads.preparation.state.retrying": [
+    {
+      "type": 0,
+      "value": "再試行待ち"
+    }
+  ],
+  "web.admin.downloads.preparation.state.running": [
+    {
+      "type": 0,
+      "value": "エンコード中"
+    }
+  ],
+  "web.admin.downloads.preparation.stateBarLabel": [
+    {
+      "type": 0,
+      "value": "ダウンロード準備の状態"
+    }
+  ],
+  "web.admin.downloads.preparation.stateHeading": [
+    {
+      "type": 0,
+      "value": "状態"
+    }
+  ],
+  "web.admin.downloads.preparation.status.failed": [
+    {
+      "type": 0,
+      "value": "失敗"
+    }
+  ],
+  "web.admin.downloads.preparation.status.failedAgo": [
+    {
+      "type": 0,
+      "value": "失敗（"
+    },
+    {
+      "type": 1,
+      "value": "ago"
+    },
+    {
+      "type": 0,
+      "value": "）"
+    }
+  ],
+  "web.admin.downloads.preparation.status.paused": [
+    {
+      "type": 0,
+      "value": "一時停止中"
+    }
+  ],
+  "web.admin.downloads.preparation.status.pausedAgo": [
+    {
+      "type": 0,
+      "value": "一時停止（"
+    },
+    {
+      "type": 1,
+      "value": "ago"
+    },
+    {
+      "type": 0,
+      "value": "）"
+    }
+  ],
+  "web.admin.downloads.preparation.status.queued": [
+    {
+      "type": 0,
+      "value": "キュー待ち"
+    }
+  ],
+  "web.admin.downloads.preparation.status.queuedPosition": [
+    {
+      "type": 0,
+      "value": "キュー待ち・"
+    },
+    {
+      "type": 1,
+      "value": "position"
+    },
+    {
+      "type": 0,
+      "value": "番目"
+    }
+  ],
+  "web.admin.downloads.preparation.status.retrying": [
+    {
+      "type": 1,
+      "value": "retry_in"
+    },
+    {
+      "type": 0,
+      "value": "再試行・"
+    },
+    {
+      "type": 1,
+      "value": "max"
+    },
+    {
+      "type": 0,
+      "value": "回中"
+    },
+    {
+      "type": 1,
+      "value": "attempt"
+    },
+    {
+      "type": 0,
+      "value": "回目"
+    }
+  ],
+  "web.admin.downloads.preparation.status.running": [
+    {
+      "type": 1,
+      "value": "label"
+    },
+    {
+      "type": 0,
+      "value": "・"
+    },
+    {
+      "type": 1,
+      "value": "max"
+    },
+    {
+      "type": 0,
+      "value": "回中"
+    },
+    {
+      "type": 1,
+      "value": "attempt"
+    },
+    {
+      "type": 0,
+      "value": "回目"
+    }
+  ],
+  "web.admin.downloads.preparation.subtitle.episode": [
+    {
+      "type": 1,
+      "value": "code"
+    },
+    {
+      "type": 0,
+      "value": "・"
+    },
+    {
+      "type": 1,
+      "value": "series"
+    }
+  ],
+  "web.admin.downloads.preparation.subtitle.movie": [
+    {
+      "type": 0,
+      "value": "映画"
+    }
+  ],
+  "web.admin.downloads.preparation.summary.alreadyFinished": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件のジョブはすでに完了またはキャンセルされていました。"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.summary.alreadyPaused": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件のジョブはすでに一時停止されていました。"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.summary.canceled": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件のジョブをキャンセルしました。"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.summary.notPaused": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件のジョブは一時停止されていませんでした。"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.summary.nothingChanged": [
+    {
+      "type": 0,
+      "value": "変更はありません。"
+    }
+  ],
+  "web.admin.downloads.preparation.summary.paused": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件のジョブを一時停止しました。"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.summary.resumed": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件のジョブを再開しました。"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.summary.skippedFailed": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "失敗した"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件のジョブをスキップしました。"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.table.clearSelection": [
+    {
+      "type": 0,
+      "value": "選択を解除"
+    }
+  ],
+  "web.admin.downloads.preparation.table.selectAll": [
+    {
+      "type": 0,
+      "value": "表示中のジョブをすべて選択"
+    }
+  ],
+  "web.admin.downloads.preparation.toneMap.hardware": [
+    {
+      "type": 0,
+      "value": "HDR → SDR（ハードウェア）"
+    }
+  ],
+  "web.admin.downloads.preparation.toneMap.software": [
+    {
+      "type": 0,
+      "value": "HDR → SDR（ソフトウェア）"
+    }
+  ],
+  "web.admin.downloads.preparation.toneMap.unnamed": [
+    {
+      "type": 0,
+      "value": "HDR → SDR"
+    }
+  ],
+  "web.admin.downloads.preparation.unavailable": [
+    {
+      "type": 0,
+      "value": "このサーバーではダウンロード準備を利用できません。"
+    }
+  ],
+  "web.admin.downloads.preparation.videoOutput.copied": [
+    {
+      "type": 0,
+      "value": "コピー"
+    }
+  ],
+  "web.admin.downloads.preparation.videoOutput.upTo": [
+    {
+      "type": 0,
+      "value": "最大"
+    },
+    {
+      "type": 1,
+      "value": "bitrate"
     }
   ],
   "web.admin.downloads.preparation.worker.localServer": [
@@ -25066,6 +26335,16 @@
     {
       "type": 0,
       "value": " TB"
+    }
+  ],
+  "web.common.format.size.tib": [
+    {
+      "type": 1,
+      "value": "size"
+    },
+    {
+      "type": 0,
+      "value": " TiB"
     }
   ],
   "web.common.libraryType.audiobooks": [

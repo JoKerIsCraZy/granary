@@ -8688,6 +8688,248 @@
       "value": "code"
     }
   ],
+  "web.admin.downloads.preparation.details.audio": [
+    {
+      "type": 0,
+      "value": "音频"
+    }
+  ],
+  "web.admin.downloads.preparation.details.chip": [
+    {
+      "type": 0,
+      "value": "准备"
+    }
+  ],
+  "web.admin.downloads.preparation.details.container": [
+    {
+      "type": 0,
+      "value": "容器"
+    }
+  ],
+  "web.admin.downloads.preparation.details.encoded": [
+    {
+      "type": 0,
+      "value": "已编码"
+    }
+  ],
+  "web.admin.downloads.preparation.details.encodedOf": [
+    {
+      "type": 1,
+      "value": "encoded"
+    },
+    {
+      "type": 0,
+      "value": "/"
+    },
+    {
+      "type": 1,
+      "value": "duration"
+    }
+  ],
+  "web.admin.downloads.preparation.details.encodedOfPercent": [
+    {
+      "type": 1,
+      "value": "encoded"
+    },
+    {
+      "type": 0,
+      "value": "/"
+    },
+    {
+      "type": 1,
+      "value": "duration"
+    },
+    {
+      "type": 0,
+      "value": "（"
+    },
+    {
+      "type": 1,
+      "value": "percent"
+    },
+    {
+      "type": 0,
+      "value": "%）"
+    }
+  ],
+  "web.admin.downloads.preparation.details.error": [
+    {
+      "type": 0,
+      "value": "错误"
+    }
+  ],
+  "web.admin.downloads.preparation.details.heading": [
+    {
+      "type": 0,
+      "value": "作业详情"
+    }
+  ],
+  "web.admin.downloads.preparation.details.headingWithFfmpeg": [
+    {
+      "type": 0,
+      "value": "作业详情和FFmpeg输出"
+    }
+  ],
+  "web.admin.downloads.preparation.details.hideFfmpeg": [
+    {
+      "type": 0,
+      "value": "隐藏FFmpeg"
+    }
+  ],
+  "web.admin.downloads.preparation.details.job": [
+    {
+      "type": 0,
+      "value": "作业"
+    }
+  ],
+  "web.admin.downloads.preparation.details.lastTry": [
+    {
+      "type": 0,
+      "value": "上次尝试"
+    }
+  ],
+  "web.admin.downloads.preparation.details.noWaiting": [
+    {
+      "type": 0,
+      "value": "没有等待中的下载"
+    }
+  ],
+  "web.admin.downloads.preparation.details.notAssignedYet": [
+    {
+      "type": 0,
+      "value": "尚未分配"
+    }
+  ],
+  "web.admin.downloads.preparation.details.output": [
+    {
+      "type": 0,
+      "value": "输出"
+    }
+  ],
+  "web.admin.downloads.preparation.details.requestedBy": [
+    {
+      "type": 0,
+      "value": "请求者"
+    }
+  ],
+  "web.admin.downloads.preparation.details.requesterProfile": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 1,
+      "value": "profile"
+    }
+  ],
+  "web.admin.downloads.preparation.details.requesterWaiting": [
+    {
+      "type": 0,
+      "value": "等待中"
+    }
+  ],
+  "web.admin.downloads.preparation.details.size": [
+    {
+      "type": 0,
+      "value": "大小"
+    }
+  ],
+  "web.admin.downloads.preparation.details.source": [
+    {
+      "type": 0,
+      "value": "来源"
+    }
+  ],
+  "web.admin.downloads.preparation.details.speed": [
+    {
+      "type": 0,
+      "value": "速度"
+    }
+  ],
+  "web.admin.downloads.preparation.details.speedRealtime": [
+    {
+      "type": 1,
+      "value": "speed"
+    },
+    {
+      "type": 0,
+      "value": "实时速度"
+    }
+  ],
+  "web.admin.downloads.preparation.details.started": [
+    {
+      "type": 0,
+      "value": "开始时间"
+    }
+  ],
+  "web.admin.downloads.preparation.details.startedAgo": [
+    {
+      "type": 1,
+      "value": "time"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 1,
+      "value": "elapsed"
+    },
+    {
+      "type": 0,
+      "value": "前"
+    }
+  ],
+  "web.admin.downloads.preparation.details.status": [
+    {
+      "type": 0,
+      "value": "状态"
+    }
+  ],
+  "web.admin.downloads.preparation.details.toneMap": [
+    {
+      "type": 0,
+      "value": "色调映射"
+    }
+  ],
+  "web.admin.downloads.preparation.details.video": [
+    {
+      "type": 0,
+      "value": "视频"
+    }
+  ],
+  "web.admin.downloads.preparation.details.viewLogs": [
+    {
+      "type": 0,
+      "value": "查看日志"
+    }
+  ],
+  "web.admin.downloads.preparation.details.worker": [
+    {
+      "type": 0,
+      "value": "工作节点"
+    }
+  ],
+  "web.admin.downloads.preparation.details.workerValue": [
+    {
+      "type": 1,
+      "value": "kind"
+    },
+    {
+      "type": 1,
+      "value": "name"
+    }
+  ],
+  "web.admin.downloads.preparation.empty": [
+    {
+      "type": 0,
+      "value": "没有正在准备的下载"
+    }
+  ],
   "web.admin.downloads.preparation.episodeCode": [
     {
       "type": 0,
@@ -8706,6 +8948,30 @@
       "value": "episode"
     }
   ],
+  "web.admin.downloads.preparation.ffmpeg.empty": [
+    {
+      "type": 0,
+      "value": "此作业暂无FFmpeg输出。尝试开始后才会显示输出；运行旧版本的工作节点不会发送输出。"
+    }
+  ],
+  "web.admin.downloads.preparation.ffmpeg.event": [
+    {
+      "type": 0,
+      "value": "事件"
+    }
+  ],
+  "web.admin.downloads.preparation.ffmpeg.loading": [
+    {
+      "type": 0,
+      "value": "正在加载FFmpeg输出……"
+    }
+  ],
+  "web.admin.downloads.preparation.ffmpeg.refreshing": [
+    {
+      "type": 0,
+      "value": "正在刷新……"
+    }
+  ],
   "web.admin.downloads.preparation.fileFallback": [
     {
       "type": 0,
@@ -8714,6 +8980,30 @@
     {
       "type": 1,
       "value": "id"
+    }
+  ],
+  "web.admin.downloads.preparation.filter.clear": [
+    {
+      "type": 0,
+      "value": "清除筛选"
+    }
+  ],
+  "web.admin.downloads.preparation.filter.clearAll": [
+    {
+      "type": 0,
+      "value": "清除所有筛选"
+    }
+  ],
+  "web.admin.downloads.preparation.filter.label": [
+    {
+      "type": 0,
+      "value": "筛选下载准备"
+    }
+  ],
+  "web.admin.downloads.preparation.filter.placeholder": [
+    {
+      "type": 0,
+      "value": "按标题、用户、设备或工作节点筛选……"
     }
   ],
   "web.admin.downloads.preparation.kind.remux": [
@@ -8736,6 +9026,227 @@
     {
       "type": 1,
       "value": "target"
+    }
+  ],
+  "web.admin.downloads.preparation.listingFirst": [
+    {
+      "type": 6,
+      "value": "total",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "仅列出"
+            },
+            {
+              "type": 1,
+              "value": "total_text"
+            },
+            {
+              "type": 0,
+              "value": "个作业中的前"
+            },
+            {
+              "type": 1,
+              "value": "shown"
+            },
+            {
+              "type": 0,
+              "value": "个。运行中的作业始终排在最前。"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.loading": [
+    {
+      "type": 0,
+      "value": "正在加载下载准备……"
+    }
+  ],
+  "web.admin.downloads.preparation.noMatches": [
+    {
+      "type": 0,
+      "value": "没有符合筛选条件的作业"
+    }
+  ],
+  "web.admin.downloads.preparation.notAssigned": [
+    {
+      "type": 0,
+      "value": "未分配"
+    }
+  ],
+  "web.admin.downloads.preparation.output.hdrToSdr": [
+    {
+      "type": 0,
+      "value": "HDR → SDR"
+    }
+  ],
+  "web.admin.downloads.preparation.output.remux": [
+    {
+      "type": 1,
+      "value": "container"
+    },
+    {
+      "type": 0,
+      "value": " · 直接复制流"
+    }
+  ],
+  "web.admin.downloads.preparation.output.videoCopied": [
+    {
+      "type": 0,
+      "value": "视频直接复制"
+    }
+  ],
+  "web.admin.downloads.preparation.progress.afterAttempts": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "尝试"
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": "次后"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.progress.attempt": [
+    {
+      "type": 0,
+      "value": "第"
+    },
+    {
+      "type": 1,
+      "value": "attempt"
+    },
+    {
+      "type": 0,
+      "value": "次尝试（共"
+    },
+    {
+      "type": 1,
+      "value": "max"
+    },
+    {
+      "type": 0,
+      "value": "次）"
+    },
+    {
+      "type": 1,
+      "value": "retry_in"
+    }
+  ],
+  "web.admin.downloads.preparation.progress.failed": [
+    {
+      "type": 0,
+      "value": "失败"
+    }
+  ],
+  "web.admin.downloads.preparation.progress.label": [
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": "进度"
+    }
+  ],
+  "web.admin.downloads.preparation.progress.noReports": [
+    {
+      "type": 0,
+      "value": "此工作节点不报告进度"
+    }
+  ],
+  "web.admin.downloads.preparation.progress.paused": [
+    {
+      "type": 0,
+      "value": "已暂停"
+    }
+  ],
+  "web.admin.downloads.preparation.progress.percent": [
+    {
+      "type": 1,
+      "value": "percent"
+    },
+    {
+      "type": 0,
+      "value": "%"
+    }
+  ],
+  "web.admin.downloads.preparation.progress.queuedNext": [
+    {
+      "type": 0,
+      "value": "已排队 · 下一个"
+    }
+  ],
+  "web.admin.downloads.preparation.progress.queuedPosition": [
+    {
+      "type": 0,
+      "value": "已排队 · 第"
+    },
+    {
+      "type": 1,
+      "value": "position"
+    },
+    {
+      "type": 0,
+      "value": "位"
+    }
+  ],
+  "web.admin.downloads.preparation.progress.queuedWaiting": [
+    {
+      "type": 0,
+      "value": "已排队 · 等待中"
+    }
+  ],
+  "web.admin.downloads.preparation.progress.runningElapsed": [
+    {
+      "type": 1,
+      "value": "label"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 1,
+      "value": "elapsed"
+    }
+  ],
+  "web.admin.downloads.preparation.progress.waitingFirstReport": [
+    {
+      "type": 0,
+      "value": "正在等待首次进度报告"
+    }
+  ],
+  "web.admin.downloads.preparation.progress.waitingToRetry": [
+    {
+      "type": 0,
+      "value": "等待重试"
+    }
+  ],
+  "web.admin.downloads.preparation.progress.wontStart": [
+    {
+      "type": 0,
+      "value": "恢复前不会开始"
     }
   ],
   "web.admin.downloads.preparation.remaining.hours": [
@@ -8829,6 +9340,215 @@
       "value": "剩余不到1分钟"
     }
   ],
+  "web.admin.downloads.preparation.requester.unnamedDevice": [
+    {
+      "type": 0,
+      "value": "未命名设备"
+    }
+  ],
+  "web.admin.downloads.preparation.requester.userFallback": [
+    {
+      "type": 0,
+      "value": "用户#"
+    },
+    {
+      "type": 1,
+      "value": "id"
+    }
+  ],
+  "web.admin.downloads.preparation.requester.webDownload": [
+    {
+      "type": 0,
+      "value": "网页下载"
+    }
+  ],
+  "web.admin.downloads.preparation.requesters.deviceMore": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "device"
+            },
+            {
+              "type": 0,
+              "value": " · 另有"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "个"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.requesters.none": [
+    {
+      "type": 0,
+      "value": "没有等待中的下载"
+    }
+  ],
+  "web.admin.downloads.preparation.retryIn.minutes": [
+    {
+      "type": 6,
+      "value": "minutes",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "minutes_text"
+            },
+            {
+              "type": 0,
+              "value": "分钟后"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.retryIn.now": [
+    {
+      "type": 0,
+      "value": "立即"
+    }
+  ],
+  "web.admin.downloads.preparation.retryIn.seconds": [
+    {
+      "type": 6,
+      "value": "seconds",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": "秒后"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.row.cancelLabel": [
+    {
+      "type": 0,
+      "value": "取消"
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
+  "web.admin.downloads.preparation.row.cancelTitle": [
+    {
+      "type": 0,
+      "value": "取消"
+    }
+  ],
+  "web.admin.downloads.preparation.row.details": [
+    {
+      "type": 0,
+      "value": "详情"
+    }
+  ],
+  "web.admin.downloads.preparation.row.detailsLabel": [
+    {
+      "type": 1,
+      "value": "title"
+    },
+    {
+      "type": 0,
+      "value": "的详情"
+    }
+  ],
+  "web.admin.downloads.preparation.row.pauseLabel": [
+    {
+      "type": 0,
+      "value": "暂停"
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
+  "web.admin.downloads.preparation.row.pauseRunningTitle": [
+    {
+      "type": 0,
+      "value": "暂停：停止编码，恢复后将从头开始"
+    }
+  ],
+  "web.admin.downloads.preparation.row.pauseWaitingTitle": [
+    {
+      "type": 0,
+      "value": "暂停：保留在队列中的位置，但不会开始"
+    }
+  ],
+  "web.admin.downloads.preparation.row.removeLabel": [
+    {
+      "type": 0,
+      "value": "移除"
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
+  "web.admin.downloads.preparation.row.removeTitle": [
+    {
+      "type": 0,
+      "value": "移除此失败的作业"
+    }
+  ],
+  "web.admin.downloads.preparation.row.resumeLabel": [
+    {
+      "type": 0,
+      "value": "恢复"
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
+  "web.admin.downloads.preparation.row.resumeTitle": [
+    {
+      "type": 0,
+      "value": "恢复"
+    }
+  ],
+  "web.admin.downloads.preparation.row.select": [
+    {
+      "type": 0,
+      "value": "选择"
+    },
+    {
+      "type": 1,
+      "value": "title"
+    }
+  ],
+  "web.admin.downloads.preparation.row.working": [
+    {
+      "type": 0,
+      "value": "正在处理"
+    }
+  ],
   "web.admin.downloads.preparation.running.encoding": [
     {
       "type": 0,
@@ -8839,6 +9559,587 @@
     {
       "type": 0,
       "value": "正在Remux"
+    }
+  ],
+  "web.admin.downloads.preparation.selection.cancelCount": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "取消"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "项"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.selection.clear": [
+    {
+      "type": 0,
+      "value": "清除选择"
+    }
+  ],
+  "web.admin.downloads.preparation.selection.count": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "已选择"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "项"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.selection.pause": [
+    {
+      "type": 0,
+      "value": "暂停"
+    }
+  ],
+  "web.admin.downloads.preparation.selection.pauseCount": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "暂停"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "项"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.selection.resume": [
+    {
+      "type": 0,
+      "value": "恢复"
+    }
+  ],
+  "web.admin.downloads.preparation.selection.resumeCount": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "恢复"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "项"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.selection.toolbarLabel": [
+    {
+      "type": 0,
+      "value": "已选择的准备作业"
+    }
+  ],
+  "web.admin.downloads.preparation.showing": [
+    {
+      "type": 6,
+      "value": "total",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "显示"
+            },
+            {
+              "type": 1,
+              "value": "total_text"
+            },
+            {
+              "type": 0,
+              "value": "个作业中的"
+            },
+            {
+              "type": 1,
+              "value": "shown"
+            },
+            {
+              "type": 0,
+              "value": "个"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.sourceAudio.tracks": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": "条音轨 · "
+            },
+            {
+              "type": 1,
+              "value": "codecs"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.state.failed": [
+    {
+      "type": 0,
+      "value": "失败（24小时）"
+    }
+  ],
+  "web.admin.downloads.preparation.state.paused": [
+    {
+      "type": 0,
+      "value": "已暂停"
+    }
+  ],
+  "web.admin.downloads.preparation.state.queued": [
+    {
+      "type": 0,
+      "value": "已排队"
+    }
+  ],
+  "web.admin.downloads.preparation.state.retrying": [
+    {
+      "type": 0,
+      "value": "正在重试"
+    }
+  ],
+  "web.admin.downloads.preparation.state.running": [
+    {
+      "type": 0,
+      "value": "正在编码"
+    }
+  ],
+  "web.admin.downloads.preparation.stateBarLabel": [
+    {
+      "type": 0,
+      "value": "下载准备状态"
+    }
+  ],
+  "web.admin.downloads.preparation.stateHeading": [
+    {
+      "type": 0,
+      "value": "状态"
+    }
+  ],
+  "web.admin.downloads.preparation.status.failed": [
+    {
+      "type": 0,
+      "value": "失败"
+    }
+  ],
+  "web.admin.downloads.preparation.status.failedAgo": [
+    {
+      "type": 1,
+      "value": "ago"
+    },
+    {
+      "type": 0,
+      "value": "失败"
+    }
+  ],
+  "web.admin.downloads.preparation.status.paused": [
+    {
+      "type": 0,
+      "value": "已暂停"
+    }
+  ],
+  "web.admin.downloads.preparation.status.pausedAgo": [
+    {
+      "type": 1,
+      "value": "ago"
+    },
+    {
+      "type": 0,
+      "value": "暂停"
+    }
+  ],
+  "web.admin.downloads.preparation.status.queued": [
+    {
+      "type": 0,
+      "value": "已排队"
+    }
+  ],
+  "web.admin.downloads.preparation.status.queuedPosition": [
+    {
+      "type": 0,
+      "value": "已排队 · 第"
+    },
+    {
+      "type": 1,
+      "value": "position"
+    },
+    {
+      "type": 0,
+      "value": "位"
+    }
+  ],
+  "web.admin.downloads.preparation.status.retrying": [
+    {
+      "type": 1,
+      "value": "retry_in"
+    },
+    {
+      "type": 0,
+      "value": "重试 · 第"
+    },
+    {
+      "type": 1,
+      "value": "attempt"
+    },
+    {
+      "type": 0,
+      "value": "次尝试（共"
+    },
+    {
+      "type": 1,
+      "value": "max"
+    },
+    {
+      "type": 0,
+      "value": "次）"
+    }
+  ],
+  "web.admin.downloads.preparation.status.running": [
+    {
+      "type": 1,
+      "value": "label"
+    },
+    {
+      "type": 0,
+      "value": " · 第"
+    },
+    {
+      "type": 1,
+      "value": "attempt"
+    },
+    {
+      "type": 0,
+      "value": "次尝试（共"
+    },
+    {
+      "type": 1,
+      "value": "max"
+    },
+    {
+      "type": 0,
+      "value": "次）"
+    }
+  ],
+  "web.admin.downloads.preparation.subtitle.episode": [
+    {
+      "type": 1,
+      "value": "code"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 1,
+      "value": "series"
+    }
+  ],
+  "web.admin.downloads.preparation.subtitle.movie": [
+    {
+      "type": 0,
+      "value": "电影"
+    }
+  ],
+  "web.admin.downloads.preparation.summary.alreadyFinished": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "个作业已完成或已被取消。"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.summary.alreadyPaused": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "个作业已处于暂停状态。"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.summary.canceled": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "已取消"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "个作业。"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.summary.notPaused": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "个作业未处于暂停状态。"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.summary.nothingChanged": [
+    {
+      "type": 0,
+      "value": "没有任何更改。"
+    }
+  ],
+  "web.admin.downloads.preparation.summary.paused": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "已暂停"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "个作业。"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.summary.resumed": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "已恢复"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "个作业。"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.summary.skippedFailed": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "已跳过"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "个失败的作业。"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.downloads.preparation.table.clearSelection": [
+    {
+      "type": 0,
+      "value": "清除选择"
+    }
+  ],
+  "web.admin.downloads.preparation.table.selectAll": [
+    {
+      "type": 0,
+      "value": "选择所有显示的作业"
+    }
+  ],
+  "web.admin.downloads.preparation.toneMap.hardware": [
+    {
+      "type": 0,
+      "value": "HDR → SDR（硬件）"
+    }
+  ],
+  "web.admin.downloads.preparation.toneMap.software": [
+    {
+      "type": 0,
+      "value": "HDR → SDR（软件）"
+    }
+  ],
+  "web.admin.downloads.preparation.toneMap.unnamed": [
+    {
+      "type": 0,
+      "value": "HDR → SDR"
+    }
+  ],
+  "web.admin.downloads.preparation.unavailable": [
+    {
+      "type": 0,
+      "value": "此服务器不支持下载准备。"
+    }
+  ],
+  "web.admin.downloads.preparation.videoOutput.copied": [
+    {
+      "type": 0,
+      "value": "直接复制"
+    }
+  ],
+  "web.admin.downloads.preparation.videoOutput.upTo": [
+    {
+      "type": 0,
+      "value": "最高"
+    },
+    {
+      "type": 1,
+      "value": "bitrate"
     }
   ],
   "web.admin.downloads.preparation.worker.localServer": [
@@ -25238,6 +26539,16 @@
     {
       "type": 0,
       "value": " TB"
+    }
+  ],
+  "web.common.format.size.tib": [
+    {
+      "type": 1,
+      "value": "size"
+    },
+    {
+      "type": 0,
+      "value": " TiB"
     }
   ],
   "web.common.libraryType.audiobooks": [
