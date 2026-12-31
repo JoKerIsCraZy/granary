@@ -33,8 +33,10 @@ public sealed partial class CardOverlaySettings : ObservableObject
     private readonly ILogger<CardOverlaySettings> _logger;
     private bool _following;
     private (string? ServerId, string? ProfileId)? _loadedFor;
-    // The profile whose own values were last read: a failed read again keeps them rather than the server's defaults.
+    // The profile whose own values these are: a failed read again keeps them rather than the server's defaults.
     private (string? ServerId, string? ProfileId)? _readFor;
+    // The server stores badge choices, as that read found.
+    private bool _storesBadges;
     private string? _serverFor;
     private int _loads;
     // Counts the viewer's changes: a read that began before one does not put the old values back.
@@ -260,10 +262,7 @@ public sealed partial class CardOverlaySettings : ObservableObject
         }
         // Another profile's badges stay until this one's are known: the same server mostly shows the same. They cannot be
         // changed meanwhile, or this profile would get them as its own.
-        if (_readFor != key)
-        {
-            CanEdit = false;
-        }
+        CanEdit = _readFor == key && _storesBadges;
         _loadedFor = key;
         return LoadAsync(server.BaseUri, key, ++_loads);
     }
@@ -341,7 +340,8 @@ public sealed partial class CardOverlaySettings : ObservableObject
                 return;
             }
             // Never read for this profile: the server's defaults stand in, and editing waits, as it would overwrite a
-            // choice not seen.
+            // choice not seen. They are nobody's own, nor those of the profile read before.
+            _readFor = null;
             CanEdit = false;
             HasOverride = false;
             if (edits == _edits)
@@ -351,7 +351,7 @@ public sealed partial class CardOverlaySettings : ObservableObject
             return;
         }
         _readFor = key;
-        CanEdit = knowsKeys;
+        CanEdit = _storesBadges = knowsKeys;
         if (edits != _edits)
         {
             // The viewer changed the badges while this read was on its way: theirs stand, and are on their way to the server.
