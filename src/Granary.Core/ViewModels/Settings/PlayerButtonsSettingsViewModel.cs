@@ -115,10 +115,13 @@ public sealed partial class PlayerButtonRowViewModel : ObservableObject
         PlayerButton.Subtitles => AppText.Get("granary.settings.playerButtons.subtitlesNote"),
         PlayerButton.Chapters => AppText.Get("granary.settings.playerButtons.chaptersNote"),
         PlayerButton.Settings => AppText.Get("granary.settings.playerButtons.settingsNote"),
-        PlayerButton.EditMarkers => AppText.Get("granary.settings.playerButtons.editMarkersNote"),
+        PlayerButton.EditMarkers => $"{InMore} {AppText.Get("granary.settings.playerButtons.editMarkersNote")}",
         PlayerButton.FullScreen => AppText.Get("granary.settings.playerButtons.fullScreenNote"),
-        _ => null,
+        _ => PlayerBar.IsInMore(Button, isCompact: false) ? InMore : null,
     };
+
+    // Where to look for a button that stands in the More menu.
+    private static string InMore => AppText.Get("granary.settings.playerButtons.moreNote");
 
     [ObservableProperty]
     public partial bool IsShown { get; set; }

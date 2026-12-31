@@ -27,9 +27,9 @@ public sealed class PlaybackPreferencesTests
 
         Assert.Equal(
             [
-                "?keys=playback.auto_play_next_preview",
                 "?keys=playback.intro_skip_mode&keys=playback.auto_skip_credits&keys=playback.auto_skip_recap&keys=playback.auto_play_next"
                     + "&keys=playback.next_up_prompt_seconds",
+                "?keys=playback.next_up_enabled",
                 "?keys=playback.preferred_quality&keys=playback.max_bitrate_kbps&keys=player.video_skip_back_seconds&keys=player.video_skip_forward_seconds"
                     + "&keys=player.playback_speed",
                 "?keys=playback.show_marker_confidence&keys=playback.show_marker_source",
@@ -251,6 +251,31 @@ public sealed class PlaybackPreferencesTests
         var preferences = await Create().ReadAsync(ScriptedSilo.Base, Token);
 
         Assert.Equal(new MarkerSettings(MarkerSettings.Always, true, true, false, 45), preferences.Markers);
+    }
+
+    [Theory]
+    [InlineData("false", false)]
+    [InlineData("true", true)]
+    public async Task Read_TakesWhetherTheNextEpisodeIsOffered(string value, bool expected)
+    {
+        _silo.On(HttpMethod.Get, EffectivePath, ScriptedSilo.Json(HttpStatusCode.OK,
+            $$"""{ "items": [ { "key": "playback.next_up_enabled", "value": {{value}}, "source": "profile" } ], "revision": 33 }"""));
+
+        Assert.Equal(expected, (await Create().ReadAsync(ScriptedSilo.Base, Token)).Markers.NextUpEnabled);
+    }
+
+    [Fact]
+    public async Task Read_ServerFromBeforeTheNextUpSwitch_OffersTheNextEpisode_AndKeepsTheOtherSettings()
+    {
+        _silo.OnUrl(HttpMethod.Get, EffectivePath, (uri, _) => uri.Query.Contains("next_up_enabled", StringComparison.Ordinal)
+            ? ScriptedSilo.Problem(422, "validation_failed")()
+            : ScriptedSilo.Json(HttpStatusCode.OK,
+                """{ "items": [ { "key": "playback.next_up_prompt_seconds", "value": 60, "source": "profile" } ], "revision": 32 }""")());
+
+        var markers = (await Create().ReadAsync(ScriptedSilo.Base, Token)).Markers;
+
+        Assert.True(markers.NextUpEnabled);
+        Assert.Equal(60, markers.NextUpPromptSeconds);
     }
 
     [Fact]

@@ -293,6 +293,36 @@ public sealed class MediaCardFactoryTests
         Assert.Equal(left, card.EpisodesLeft);
     }
 
+    // The web's unstartedEpisodeCount: every episode of a series not started, and only when the server says none was watched.
+    [Theory]
+    [InlineData(false, 0, 10, 10)]
+    [InlineData(false, 2, 8, null)]
+    [InlineData(false, 0, 0, null)]
+    [InlineData(false, null, 10, null)]
+    [InlineData(true, 0, 10, null)]
+    public void ASeriesNotStarted_KnowsItsEpisodes(bool played, int? watched, int? unplayed, int? episodes)
+    {
+        var series = Movie() with
+        {
+            Type = CatalogItemTypes.Series, Status = "matched",
+            UserState = new CatalogItemUserState(played, false, false, false) { WatchedCount = watched, UnplayedCount = unplayed },
+        };
+
+        Assert.Equal(episodes, MediaCardFactory.Poster(series, Server).UnstartedEpisodes);
+        // A wide card counts no episodes.
+        Assert.Null(MediaCardFactory.Landscape(series, Server).UnstartedEpisodes);
+    }
+
+    [Fact]
+    public void ASeasonNotStarted_KnowsItsEpisodes_OnThePosterOfItsPanel()
+    {
+        var season = new CatalogItemDetail { ContentId = "s-1-1", Type = CatalogItemTypes.Season, SeasonNumber = 1 };
+
+        Assert.Equal(10, MediaCardFactory.SeasonPoster(season, new WatchRollup { UnplayedCount = 10 }, Server).UnstartedEpisodes);
+        Assert.Null(MediaCardFactory.SeasonPoster(season, new WatchRollup { WatchedCount = 2, UnplayedCount = 8 }, Server).UnstartedEpisodes);
+        Assert.Null(MediaCardFactory.SeasonPoster(season, null, Server).UnstartedEpisodes);
+    }
+
     // As the web's ItemCard and SectionItemCard: a title still being matched has its own chip, a manga its own counts.
     [Theory]
     [InlineData(CatalogItemTypes.Series, "pending")]

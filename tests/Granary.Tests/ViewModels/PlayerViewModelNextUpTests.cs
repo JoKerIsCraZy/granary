@@ -12,7 +12,7 @@ using Granary.Tests.Settings;
 
 namespace Granary.Tests.ViewModels;
 
-/// <summary>The next episode in the player page: the card, the screen, the countdown, and a movie's end.</summary>
+/// <summary>The next episode in the player page: the screen, the countdown, and a movie's end.</summary>
 public sealed class PlayerViewModelNextUpTests
 {
     private const double Length = 2100;
@@ -120,7 +120,7 @@ public sealed class PlayerViewModelNextUpTests
         await viewModel.PlayNextEpisodeCommand.ExecuteAsync(null);
         Assert.Equal(PlayRequest.ResumeWithoutRewind("episode-1-4").OnlyFor("srv1", "7"), Playback.Started);
         viewModel = await PlayingAsync(Ted, request: phones);
-        PlayTo(2045);
+        PlayTo(2071);
         viewModel.PlayNextNowCommand.Execute(null);
         Assert.Equal(PlayRequest.FromStart("episode-1-4").OnlyFor("srv1", "7"), Playback.Started);
     }
@@ -179,37 +179,49 @@ public sealed class PlayerViewModelNextUpTests
     }
 
     [Fact]
-    public async Task TheCardsWords_FollowTheLanguageOnScreen()
+    public async Task TheScreensWords_FollowTheLanguageShown()
     {
         using var german = AppText.Use(TextLanguage.Load("de"));
         var viewModel = await PlayingAsync(Ted);
 
-        PlayTo(2045);
+        PlayTo(2071);
 
-        // The web's "Als Nächstes in 55 Sek.", in capitals as the card shows it.
-        Assert.Equal("ALS NÄCHSTES IN 55 SEK.", viewModel.NextUpCardHeading);
-        Assert.Equal("S1:F4 — Schrei der Verlorenen", viewModel.NextUpEpisodeText);
+        Assert.Equal("S1:F4", viewModel.NextUpCode);
         Assert.Equal("ALS NÄCHSTES", viewModel.NextUpScreenLabel);
     }
 
     [Fact]
-    public async Task TheCredits_BringTheCard_AndPlayNowStartsTheNextEpisodeFromItsStart()
+    public async Task PlayNow_StartsTheNextEpisodeFromItsStart()
     {
         var viewModel = await PlayingAsync(Ted);
-        PlayTo(2030);
-        Assert.False(viewModel.IsNextUpCardShown);
+        // Credits do not bring the screen: only the viewer's time before the end does.
+        PlayTo(2069);
+        Assert.False(viewModel.IsNextUpScreenShown);
 
-        PlayTo(2045);
-
-        Assert.True(viewModel.IsNextUpCardShown);
-        Assert.Equal("UP NEXT IN 55S", viewModel.NextUpCardHeading);
-        Assert.Equal("S1:E4 — Schrei der Verlorenen", viewModel.NextUpEpisodeText);
+        PlayTo(2071);
+        Assert.True(viewModel.IsNextUpScreenShown);
 
         viewModel.PlayNextNowCommand.Execute(null);
 
         Assert.Equal(PlayRequest.FromStart("episode-1-4"), Playback.Started);
         Assert.Equal(1, _playbacks[0].Stops);
-        Assert.False(viewModel.IsNextUpCardShown);
+        Assert.False(viewModel.IsNextUpScreenShown);
+    }
+
+    [Fact]
+    public async Task WithShowNextUpOff_AnEpisodesEndLeavesThePlayer_AndNextStaysOnTheBar()
+    {
+        var viewModel = await PlayingAsync(Ted, MarkerSettings.Default with { NextUpEnabled = false });
+        PlayTo(2099);
+        Assert.False(viewModel.IsNextUpScreenShown);
+        Assert.True(viewModel.HasNextEpisode);
+
+        Playback.Raise(new ServerPlaybackStatus(ServerPlaybackPhase.Ended));
+
+        Assert.False(viewModel.IsNextUpScreenShown);
+        Assert.Equal(1, _navigation.PlayerLeaves);
+        _time.Advance(TimeSpan.FromSeconds(30));
+        Assert.Single(_playbacks);
     }
 
     [Fact]
@@ -221,13 +233,46 @@ public sealed class PlayerViewModelNextUpTests
         PlayTo(2071);
 
         Assert.True(viewModel.IsNextUpScreenShown);
-        Assert.False(viewModel.IsNextUpCardShown);
         Assert.Equal("ted", viewModel.NextUpSeriesTitle);
         Assert.Equal("S1:E4", viewModel.NextUpCode);
-        Assert.Equal("January 11, 2024 • 37m", viewModel.NextUpMeta);
+        Assert.Equal("UP NEXT", viewModel.NextUpScreenLabel);
+        Assert.Equal("January 11, 2024", viewModel.NextUpAirDate);
+        Assert.Equal("37m", viewModel.NextUpRuntime);
         Assert.Equal("series-ted", _source.OnDeckExcept);
         Assert.Equal("Alles Routine", Assert.Single(viewModel.OnDeck).Title);
         Assert.False(viewModel.IsNextUpCountingDown);
+        Assert.True(viewModel.StartsAfterCredits);
+        Assert.True(viewModel.IsAutoPlayOn);
+    }
+
+    [Fact]
+    public async Task AnEpisodeWithoutATitleOfItsOwn_ShowsOnlyItsCode()
+    {
+        _source.NextOne = Next with { Title = "Episode 4" };
+        var viewModel = await PlayingAsync(Ted);
+
+        PlayTo(2071);
+
+        Assert.Equal("S1:E4", viewModel.NextUpCode);
+        Assert.Empty(viewModel.NextUpTitle);
+        Assert.Equal("Episode 4", viewModel.NextUpName);
+    }
+
+    [Fact]
+    public async Task TheScreen_SaysNothingOfAStart_WhenTheNextEpisodeWaitsForTheViewer()
+    {
+        var viewModel = await PlayingAsync(Ted, MarkerSettings.Default with { AutoPlayNext = false });
+
+        PlayTo(2071);
+
+        Assert.True(viewModel.IsNextUpScreenShown);
+        Assert.False(viewModel.StartsAfterCredits);
+        Assert.False(viewModel.IsAutoPlayOn);
+
+        viewModel.ToggleAutoPlayCommand.Execute(null);
+
+        Assert.True(viewModel.StartsAfterCredits);
+        Assert.True(viewModel.IsAutoPlayOn);
     }
 
     [Fact]
@@ -238,7 +283,8 @@ public sealed class PlayerViewModelNextUpTests
 
         Playback.Raise(new ServerPlaybackStatus(ServerPlaybackPhase.Ended));
         Assert.True(viewModel.IsNextUpCountingDown);
-        Assert.Equal("10s", viewModel.NextUpSecondsText);
+        Assert.False(viewModel.StartsAfterCredits);
+        Assert.Equal("Starts in 10s", viewModel.NextUpCountdownText);
         var ended = Playback;
 
         _time.Advance(TimeSpan.FromSeconds(10.1));
@@ -281,14 +327,14 @@ public sealed class PlayerViewModelNextUpTests
     }
 
     [Fact]
-    public async Task TheCreditsPillsTime_StandsWhileTheCardCoversIt()
+    public async Task TheCreditsPillsTime_StandsWhileTheScreenCoversIt()
     {
-        var viewModel = await PlayingAsync(Ted);
+        var viewModel = await PlayingAsync(Ted, MarkerSettings.Default with { NextUpPromptSeconds = 60 });
         PlayTo(2045);
-        Assert.True(viewModel.IsNextUpCardShown);
+        Assert.True(viewModel.IsNextUpScreenShown);
 
         PlayTo(2065);
-        viewModel.CancelNextUpCommand.Execute(null);
+        viewModel.KeepWatchingCommand.Execute(null);
         PlayTo(2066);
 
         Assert.True(viewModel.HasSkipPrompt);
@@ -297,15 +343,15 @@ public sealed class PlayerViewModelNextUpTests
     }
 
     [Fact]
-    public async Task TheSkipPill_GivesWayToTheCard()
+    public async Task TheSkipPill_GivesWayToTheScreen()
     {
-        var viewModel = await PlayingAsync(Ted);
+        var viewModel = await PlayingAsync(Ted, MarkerSettings.Default with { NextUpPromptSeconds = 60 });
 
         PlayTo(2045);
 
-        Assert.True(viewModel.IsNextUpCardShown);
+        Assert.True(viewModel.IsNextUpScreenShown);
         Assert.False(viewModel.HasSkipPrompt);
-        viewModel.CancelNextUpCommand.Execute(null);
+        viewModel.KeepWatchingCommand.Execute(null);
         PlayTo(2046);
         Assert.True(viewModel.HasSkipPrompt);
         Assert.Equal("Skip Credits", viewModel.SkipLabel);
@@ -335,7 +381,7 @@ public sealed class PlayerViewModelNextUpTests
         _streak.RecordAutomatic();
         PlayTo(2099);
         Playback.Raise(new ServerPlaybackStatus(ServerPlaybackPhase.Ended));
-        Assert.Equal("PLAYING NEXT", viewModel.NextUpScreenLabel);
+        Assert.Equal("UP NEXT", viewModel.NextUpScreenLabel);
         _time.Advance(TimeSpan.FromSeconds(10.1));
         var waiting = Playback;
 

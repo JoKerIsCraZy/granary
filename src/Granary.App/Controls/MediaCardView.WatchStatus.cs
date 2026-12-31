@@ -1,3 +1,4 @@
+using Granary.Core.Overlays;
 using Granary.Core.Texts;
 using Granary.Core.ViewModels.Cards;
 using Microsoft.UI.Xaml;
@@ -8,7 +9,8 @@ using Windows.UI.ViewManagement;
 namespace Granary.App.Controls;
 
 // The watch status in the artwork's top right corner, as the web's WatchStatusBadge: the check of a watched title, on a poster
-// and a wide card, or on a poster the episodes a started series or season has left (docs/ui-design.md).
+// and a wide card, or on a poster the episodes a started series or season has left, and those of one not started when the profile asks for them
+// (docs/ui-design.md).
 public sealed partial class MediaCardView
 {
     // The check's share of its disc, as the web's.
@@ -35,7 +37,7 @@ public sealed partial class MediaCardView
     {
         // The count stands in the check's place until the series or season is watched; a mark from a card takes the title's
         // count away for the session (MediaCardActions.EpisodesLeft).
-        int left = card is null ? 0 : _actions.EpisodesLeft(card, state) ?? 0;
+        int left = card is null ? 0 : _actions.EpisodesLeft(card, state, _unstarted.IsOn) ?? 0;
         var status = card?.ShowsWatchedMark == true && state.IsWatched ? WatchStatus.Watched
             : left > 0 ? WatchStatus.EpisodesLeft
             : WatchStatus.None;
@@ -61,6 +63,21 @@ public sealed partial class MediaCardView
             AutomationProperties.SetName(LeftMark, AppText.Get("web.common.overlays.episodesLeft", ("count", left), ("count_text", count)));
         }
         _episodesLeft = left;
+    }
+
+    // The profile turned the counts on shows not started on or off: only their posters change.
+    private void OnUnstartedCountsChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName == nameof(UnstartedCountSetting.IsOn))
+        {
+            DispatcherQueue.TryEnqueue(() =>
+            {
+                if (Card?.UnstartedEpisodes is not null)
+                {
+                    ShowState();
+                }
+            });
+        }
     }
 
     // Sizes the status for artwork of this inner width; returns the space it takes in the corner, its insets included, and

@@ -127,6 +127,7 @@ public static class CoreServiceCollectionExtensions
         services.AddTransient<AdminRequestsApi>();
         services.AddSingleton<ServerAccent>();
         services.AddSingleton<CardOverlaySettings>();
+        services.AddSingleton<UnstartedCountSetting>();
         services.AddSingleton<CardPresentationSettings>();
         services.AddSingleton<EpisodeSpoilerSettings>();
         services.AddSingleton<TitlePageSettings>();

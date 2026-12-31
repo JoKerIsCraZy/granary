@@ -3,6 +3,7 @@ using Granary.Core.Abstractions;
 using Granary.Core.ViewModels;
 using Granary.Core.ViewModels.Cards;
 using Granary.Core.ViewModels.Detail;
+using Granary.Tests.Catalog;
 using static Granary.Tests.Browse.ItemDetailFixture;
 using static Granary.Tests.Browse.ItemDetailPayloads;
 
@@ -582,6 +583,51 @@ public sealed class ItemPageViewModelTests
 
         page.SelectSeasonCommand.Execute(page.SeasonPills[2]);
         Assert.False(page.IsSeasonPanelOpen);
+    }
+
+    [Fact]
+    public async Task TheSeasonsPanel_OpenedBeforeItsSeasonIsShown_ReadsItsDetailsOnceItIs()
+    {
+        var (held, sizes) = ItemDetailFixture.Held();
+        _fixture.Series().Season().Get("api/v2/images/capabilities", Ok(CatalogPayloads.ImageCapabilities), held);
+        var page = _fixture.CreatePage();
+        var loading = page.LoadCommand.ExecuteAsync(SeriesId);
+        Assert.NotNull(page.Season);
+
+        page.ToggleSeasonPanelCommand.Execute(null);
+        Assert.True(page.IsSeasonPanelOpen);
+        Assert.False(page.Season.ShowsSeasonDetails);
+        Assert.True(page.Season.IsLoadingSeasonDetails);
+        sizes.SetResult(await Ok(CatalogPayloads.ImageCapabilities)());
+        await loading;
+        await (page.Season.ReadSeasonDetailsCommand.ExecutionTask ?? Task.CompletedTask);
+
+        Assert.True(page.Season.ShowsSeasonDetails);
+        Assert.False(page.Season.IsLoadingSeasonDetails);
+        Assert.Equal("Assane faces his most personal heist yet.", page.Season.Overview);
+        Assert.Single(_fixture.Silo.SentTo(HttpMethod.Get, ItemPath(Season3Id)));
+    }
+
+    [Fact]
+    public async Task TheSeasonsPanel_CountsWhatIsLeft_AfterAnEpisodeWasWatchedElsewhere()
+    {
+        static string Watched(int count) => Season.Replace("\"watched_count\": 0, \"unplayed_count\": 8", $"\"watched_count\": {count}, \"unplayed_count\": {8 - count}",
+            StringComparison.Ordinal);
+        _fixture.Series().Season().Get(ItemPath(Season3Id), Ok(Watched(2)), Ok(Watched(3)));
+        var page = await _fixture.LoadPageAsync(SeriesId);
+        page.Activate();
+        page.ToggleSeasonPanelCommand.Execute(null);
+        await (page.Season!.ReadSeasonDetailsCommand.ExecutionTask ?? Task.CompletedTask);
+        Assert.Equal(6, page.Season.SeasonPoster?.EpisodesLeft);
+        var changed = new List<string?>();
+        page.Season.PropertyChanged += (_, e) => changed.Add(e.PropertyName);
+
+        _fixture.Stops.Track(Task.CompletedTask);
+        _fixture.Clock.Advance(ItemDetailViewModel.RefreshDelay);
+        await page.Season.Refreshing;
+
+        Assert.Equal(5, page.Season.SeasonPoster?.EpisodesLeft);
+        Assert.Contains(nameof(ItemDetailViewModel.SeasonPoster), changed);
     }
 
     [Fact]

@@ -66,6 +66,7 @@ public sealed class PlayerViewModelServerTests
 
         Playback.RaiseTracks([new WatchAudioTrack { Language = "eng" }, new WatchAudioTrack { Language = "ger" }], selected: 1);
         Assert.True(viewModel.CanChooseAudio);
+        Assert.Equal("German", viewModel.AudioLabel);
         Assert.Equal([false, true], viewModel.AudioTracks.Select(row => row.IsSelected));
     }
 
@@ -78,8 +79,10 @@ public sealed class PlayerViewModelServerTests
         // Off alone: the menu still adds subtitles.
         Assert.True(viewModel.HasSubtitleMenu);
         Assert.Equal([true], viewModel.SubtitleTracks.Select(row => row.IsSelected));
+        Assert.Equal("Off", viewModel.SubtitleLabel);
 
         Playback.RaiseSubtitles([new SubtitleInventoryItem { TrackId = "file:1:subtitle:0", Source = "embedded", Language = "eng" }], "file:1:subtitle:0");
+        Assert.Equal("English", viewModel.SubtitleLabel);
         viewModel.SelectSubtitle(null);
 
         Assert.True(viewModel.IsSubtitleOn);

@@ -156,6 +156,7 @@ public partial class App : Application
         _ = accent.StartAsync();
         // The profile's card badges, read with every sign-in and profile switch.
         _ = Services.GetRequiredService<CardOverlaySettings>().StartAsync();
+        _ = Services.GetRequiredService<UnstartedCountSetting>().StartAsync();
         // The profile's poster size and caption, likewise.
         _ = Services.GetRequiredService<CardPresentationSettings>().StartAsync();
         // The profile's spoiler switches, likewise.

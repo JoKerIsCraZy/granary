@@ -373,10 +373,12 @@ public sealed partial class PlayerPage
             PlayerButton.Subtitles => (SubtitleButton, SubtitleMenu),
             _ => (SettingsButton, SettingsMenu),
         };
+        // In the compact layout Audio has no button in the bar: its menu opens from More.
+        var opener = PlayerBar.IsInMore(shown, Hud.IsCompact) ? MoreButton : button;
         _movesThroughControls = true;
         RestartHideTimer();
-        button.Focus(FocusState.Keyboard);
-        menu.ShowAt(button);
+        opener.Focus(FocusState.Keyboard);
+        menu.ShowAt(opener);
     }
 
     // A remote's OK showed the controls (on the picture, or on the bar's picture): focus on Play/Pause, and the arrows

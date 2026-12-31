@@ -4,6 +4,7 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Automation.Peers;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
+using Microsoft.UI.Xaml.Media;
 using Windows.Foundation;
 using Windows.System;
 using Windows.UI.Core;
@@ -27,15 +28,24 @@ public sealed partial class SeekBar : UserControl
     public static readonly DependencyProperty ForwardStepSecondsProperty = Register(nameof(ForwardStepSeconds), 30.0);
 
     private const double NudgeSeconds = 5;
-    private const double ThumbRadius = 7;
-    private const double TipGap = 12;
+
+    // Half of the thumb with its ring.
+    private const double ThumbRadius = 11;
+
+    // From the middle of the track to the caret's tip, and to the bubble above the caret.
+    private const double CaretGap = 12;
+    private const double TipGap = 17;
+
+    // The padding either side of the track, which the bubble may use.
+    private const double TrackInset = 6;
 
     // A seek shows in the position only once the player got there; until then the bar keeps the target
     // instead of jumping back to where playback was.
     private const long PendingHoldMilliseconds = 2000;
     private const double PendingToleranceSeconds = 1.5;
 
-    private static readonly Vector3 ActiveTrackScale = new(1, 5f / 3, 1);
+    private static readonly Vector3 ActiveTrackScale = new(1, 1.5f, 1);
+    private static readonly Vector3 ActiveThumbScale = new(1.1f, 1.1f, 1);
 
     private readonly DispatcherQueueTimer _pendingTimer;
     private bool _isPointerOver;
@@ -47,6 +57,10 @@ public sealed partial class SeekBar : UserControl
     public SeekBar()
     {
         InitializeComponent();
+        _base = new TrackLayer(BaseParts);
+        _buffered = new TrackLayer(BufferedParts);
+        _played = new TrackLayer(PlayedParts);
+        _regions = new TrackLayer(Regions);
         InitializeEditing();
         // Shows the position again once a held target expires, also when the position does not move (paused,
         // or the seek was refused).
@@ -234,10 +248,7 @@ public sealed partial class SeekBar : UserControl
         // Cleared first: releasing the capture raises PointerCaptureLost, which cancels a drag.
         _dragSeconds = null;
         ReleasePointerCapture(e.Pointer);
-        if (!_isPointerOver)
-        {
-            HideTip();
-        }
+        ShowTipAfterDrag();
         RequestSeek(seconds);
     }
 
@@ -308,6 +319,9 @@ public sealed partial class SeekBar : UserControl
         DependencyProperty.Register(name, typeof(double), typeof(SeekBar),
             new PropertyMetadata(defaultValue, (sender, _) => ((SeekBar)sender).OnTimelineChanged()));
 
+    // The accent colour of the player, which follows the server's while the app runs.
+    private static Brush LampBrush => (Brush)Application.Current.Resources["SiloHudLampBrush"];
+
     private static bool IsDown(VirtualKey key) =>
         InputKeyboardSource.GetKeyStateForCurrentThread(key).HasFlag(CoreVirtualKeyStates.Down);
 
@@ -346,11 +360,21 @@ public sealed partial class SeekBar : UserControl
         // Cleared before the release, which raises PointerCaptureLost and so comes back here.
         _dragSeconds = null;
         ReleasePointerCaptures();
-        if (!_isPointerOver)
+        ShowTipAfterDrag();
+        Render();
+    }
+
+    // The pointer still over the bar points at a place again: its line and the marked part under it come back.
+    private void ShowTipAfterDrag()
+    {
+        if (_isPointerOver && _tip is { } tip)
+        {
+            ShowTip(tip.Seconds, tip.X);
+        }
+        else
         {
             HideTip();
         }
-        Render();
     }
 
     private void ShowTip(double seconds, double x)
@@ -361,6 +385,8 @@ public sealed partial class SeekBar : UserControl
             return;
         }
         _tip = (seconds, x);
+        TipEdge.Visibility = Visibility.Collapsed;
+        TipText.HorizontalAlignment = HorizontalAlignment.Left;
         TipText.Text = PlayerTime.Format(seconds, Duration);
         var marker = ShowTipRegion(seconds);
         var chapter = ShowTipChapter(seconds);
@@ -368,41 +394,48 @@ public sealed partial class SeekBar : UserControl
         TipLines.HorizontalAlignment = hasPicture ? HorizontalAlignment.Stretch : HorizontalAlignment.Center;
         Tip.Width = hasPicture ? PictureWidth + 2 : double.NaN;
         ShowRegionHighlight(_dragSeconds is null ? marker : null);
-        PlaceTip(x);
+        // The place under the pointer; a drag and a controller's target move the thumb itself there.
+        bool showsLine = _isPointerOver && _dragSeconds is null && _targetSeconds is null;
+        HoverLine.Visibility = showsLine ? Visibility.Visible : Visibility.Collapsed;
+        HoverLine.Translation = new Vector3((float)(Math.Clamp(x, 0, Track.ActualWidth) - HoverLine.Width / 2), 0, 0);
+        PlaceTip(x, hasCaret: true);
     }
 
-    private void PlaceTip(double x)
+    private void PlaceTip(double x, bool hasCaret)
     {
         Tip.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
         double width = Tip.DesiredSize.Width;
-        double left = Math.Clamp(x - width / 2, 0, Math.Max(0, Track.ActualWidth - width));
+        double left = Math.Clamp(x - width / 2, -TrackInset, Math.Max(-TrackInset, Track.ActualWidth + TrackInset - width));
         Canvas.SetLeft(Tip, left);
-        Canvas.SetTop(Tip, -(Tip.DesiredSize.Height + TipGap));
+        Canvas.SetTop(Tip, -(Tip.DesiredSize.Height + (hasCaret ? TipGap : CaretGap)));
         Canvas.SetLeft(TipCaret, left + width / 2 - TipCaret.Width / 2);
+        // A pixel into the bubble, over its edge.
         Canvas.SetTop(TipCaret, -TipGap - 1);
-        Tip.Opacity = TipCaret.Opacity = 1;
+        Tip.Opacity = 1;
+        TipCaret.Opacity = hasCaret ? 1 : 0;
     }
 
     private void HideTip()
     {
         _tip = null;
         Tip.Opacity = TipCaret.Opacity = 0;
+        HoverLine.Visibility = Visibility.Collapsed;
         ShowRegionHighlight(null);
     }
 
     private void Render()
     {
         double width = Track.ActualWidth;
-        double fraction = Duration > 0 ? Math.Clamp(DisplayedSeconds / Duration, 0, 1) : 0;
-        Progress.Width = fraction * width;
-        Thumb.Translation = new Vector3((float)(fraction * width - ThumbRadius), 0, 0);
-        bool isActive = CanSeek && (_isPointerOver || IsDragging || _targetSeconds is not null || FocusState == FocusState.Keyboard);
-        Thumb.Opacity = isActive ? 1 : 0;
+        double played = At(DisplayedSeconds, width);
+        PlaceSegments(width);
+        _played.Place(_segments, [(0, played, LampBrush)]);
+        Thumb.Translation = new Vector3((float)(played - ThumbRadius), 0, 0);
+        bool isActive = CanSeek && (_isPointerOver || IsDragging || IsEditingMarkers || _targetSeconds is not null || FocusState == FocusState.Keyboard);
+        Thumb.Scale = CanSeek && _isPointerOver ? ActiveThumbScale : Vector3.One;
         Track.Scale = isActive ? ActiveTrackScale : Vector3.One;
-        Track.Opacity = IsEnabled ? 1 : 0.5;
+        Track.Opacity = Thumb.Opacity = IsEnabled ? 1 : 0.5;
         PlaceBuffered(width);
         PlaceRegions(width);
         PlaceEditRegions(width);
-        PlaceChapterTicks(width);
     }
 }

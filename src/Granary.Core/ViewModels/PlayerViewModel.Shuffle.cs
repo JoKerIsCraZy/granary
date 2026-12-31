@@ -115,13 +115,13 @@ public sealed partial class PlayerViewModel
         }
     }
 
-    private void FollowShufflePrompt(NextUpView view)
+    private void FollowShufflePrompt(bool isShown)
     {
-        if (_shuffle is null || _shufflePrompt == (view != NextUpView.None))
+        if (_shuffle is null || _shufflePrompt == isShown)
         {
             return;
         }
-        _shufflePrompt = view != NextUpView.None;
+        _shufflePrompt = isShown;
         if (_shufflePrompt)
         {
             UpdatingShuffle = ChangeShuffleAsync(ShuffleChange.Refresh);
