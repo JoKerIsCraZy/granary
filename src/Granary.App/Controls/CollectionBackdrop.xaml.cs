@@ -47,8 +47,8 @@ public sealed partial class CollectionBackdrop : UserControl
         {
             _layer.Clear();
         }
-        // Read again on a visit, the address is signed anew: the same picture stays.
-        else if (_layer.Title?.Pictures != title.Pictures)
+        // Read again on a visit, the address is signed anew: the same picture stays. One can have its blur alone.
+        else if (_layer.Title?.Pictures != title.Pictures || _layer.Title?.BackdropThumbhash != title.BackdropThumbhash)
         {
             _layer.Fill(title, BrowseHeroLayout.BackdropDecodeWidth(ActualWidth, ActualHeight), folded: false);
         }

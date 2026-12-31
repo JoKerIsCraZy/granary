@@ -146,6 +146,54 @@ public sealed class PersonalListCollectionTests
         Assert.Equal(1, _harness.Count(LibraryHarness.CatalogPath));
     }
 
+    // Another profile's name over the profile's own collection would say the wrong thing about who can change it.
+    [Fact]
+    public async Task ACollectionThatIsTheProfilesOwnAfterAll_LosesItsByline()
+    {
+        _harness.Silo.On(HttpMethod.Get, CollectionPath,
+            Versioned(Own.Replace("\"creator_profile_id\": \"7\"", "\"creator_profile_id\": \"8\"", StringComparison.Ordinal), "\"r1\""), Versioned(Own, "\"r2\""));
+        _harness.Answer("api/v2/profiles", CollectionPayloads.Profiles);
+        var list = await ShownAsync(Rainy);
+        Assert.NotEmpty(list.CollectionByline);
+
+        await list.ShowCollectionAsync(Rainy);
+
+        Assert.True(list.IsOwnCollection);
+        Assert.Empty(list.CollectionByline);
+    }
+
+    [Fact]
+    public async Task AnAnswerAfterALaterVisits_IsNotShown()
+    {
+        var late = new TaskCompletionSource<HttpResponseMessage>();
+        _harness.Silo.On(HttpMethod.Get, CollectionPath, () => late.Task,
+            Versioned(Own.Replace("Rainy days", "Wet days", StringComparison.Ordinal), "\"r2\""));
+        _harness.Answer(WatchlistTitlesViewModelTests.StatusPath, """{ "requests_enabled": false }""");
+        var list = WatchlistTitlesViewModelTests.CreateList(_harness, new ViewerStateChanges(new PlaybackStops()), _confirmation);
+        var first = list.ShowCollectionAsync(Rainy);
+        await list.ShowCollectionAsync(Rainy);
+        Assert.Equal("Wet days", list.Title);
+
+        late.SetResult(await Versioned(Own, "\"r1\"")());
+        await first;
+
+        Assert.Equal("Wet days", list.Title);
+    }
+
+    [Fact]
+    public async Task ACollectionItsLibraryNoLongerLists_LosesItsDescriptionAndBackdrop()
+    {
+        _harness.Silo.On(HttpMethod.Get, "api/v2/library/1/collections", ScriptedSilo.Json(HttpStatusCode.OK, FilmeTab), ScriptedSilo.Json(HttpStatusCode.OK, CollectionPayloads.SerienTab));
+        var route = new CollectionRouteParameter(CatalogSources.LibraryCollection, "s1", "Oscar Winners", "1");
+        var list = await ShownAsync(route);
+        Assert.NotNull(list.CollectionBackdrop);
+
+        await list.ShowCollectionAsync(route);
+
+        Assert.Null(list.CollectionBackdrop);
+        Assert.Equal("", list.CollectionDescription);
+    }
+
     [Fact]
     public async Task AServerCollection_ShowsTheDescriptionAndBackdropOfItsLibrarysTab()
     {

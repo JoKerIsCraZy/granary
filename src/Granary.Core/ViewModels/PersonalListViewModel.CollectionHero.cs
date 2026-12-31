@@ -36,14 +36,14 @@ public sealed partial class PersonalListViewModel
     }
 
     // Without the profiles' names the line stays away: it is only there to name one.
-    private async Task ShowOwnerAsync(CollectionRouteParameter collection, string owner, Uri server)
+    private async Task ShowOwnerAsync(CollectionRouteParameter collection, int visit, string owner, Uri server)
     {
         if (_profiles is null)
         {
             return;
         }
         var profiles = await _profiles.ListAsync(server);
-        if (_collection == collection)
+        if (IsShowing(collection, visit))
         {
             string name = profiles.Items.FirstOrDefault(p => p.Id == owner)?.Name ?? AppText.Get("web.collections.personalOwnership.anotherProfile");
             CollectionByline = AppText.Runs("web.collections.pageActions.byline", ("owner", name));
@@ -52,7 +52,7 @@ public sealed partial class PersonalListViewModel
 
     // A server collection's page reads its description and backdrop from a library's Collections tab, as the web does: the
     // library it was opened in, else one that lists it.
-    private async Task ReadServerCollectionAsync(CollectionRouteParameter collection, Uri server)
+    private async Task ReadServerCollectionAsync(CollectionRouteParameter collection, int visit, Uri server)
     {
         if (_libraryPages is null)
         {
@@ -65,12 +65,12 @@ public sealed partial class PersonalListViewModel
                 : LibrariesListing(collection.CollectionId, await _collections!.ListServerAsync(server));
             foreach (string library in libraries)
             {
-                if (_collection != collection)
+                var tab = await _libraryPages.GetCollectionsAsync(server, library);
+                if (!IsShowing(collection, visit))
                 {
                     return;
                 }
-                var tab = await _libraryPages.GetCollectionsAsync(server, library);
-                if (_collection == collection && tab.Collections.FirstOrDefault(c => c.Id == collection.CollectionId) is { } found)
+                if (tab.Collections.FirstOrDefault(c => c.Id == collection.CollectionId) is { } found)
                 {
                     CollectionDescription = found.Description?.Trim() ?? "";
                     var backdrop = ArtworkUrl.Resolve(server, found.BackdropUrl);
@@ -79,6 +79,12 @@ public sealed partial class PersonalListViewModel
                         : new BrowseHeroTitle(found.Id, found.Title, "", Overview: null, LogoUrl: null, backdrop, found.BackdropThumbhash);
                     return;
                 }
+            }
+            if (IsShowing(collection, visit))
+            {
+                // No library lists it any more: what an earlier visit showed is gone too.
+                CollectionDescription = "";
+                CollectionBackdrop = null;
             }
         }
         catch (Exception ex) when (LibraryErrors.IsExpected(ex))
