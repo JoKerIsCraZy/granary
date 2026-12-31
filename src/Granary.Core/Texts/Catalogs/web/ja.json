@@ -995,16 +995,58 @@
       "value": "視聴済みのダウンロードを保持"
     }
   ],
+  "settingsManifest.nav.primary_menu.description": [
+    {
+      "type": 0,
+      "value": "同じ種類のクライアントで共有される、表示する移動先とその順序です。"
+    }
+  ],
+  "settingsManifest.nav.primary_menu.label": [
+    {
+      "type": 0,
+      "value": "メインメニュー"
+    }
+  ],
+  "settingsManifest.playback.audio_language.description": [
+    {
+      "type": 0,
+      "value": "Siloが最初に優先する音声の言語を選択します。"
+    }
+  ],
+  "settingsManifest.playback.audio_language.label": [
+    {
+      "type": 0,
+      "value": "優先する音声の言語"
+    }
+  ],
   "settingsManifest.playback.audio_language.unsetLabel": [
     {
       "type": 0,
       "value": "指定なし"
     }
   ],
+  "settingsManifest.playback.auto_play_next.description": [
+    {
+      "type": 0,
+      "value": "次のエピソードを自動的に続けて再生します。"
+    }
+  ],
   "settingsManifest.playback.auto_play_next.label": [
     {
       "type": 0,
       "value": "次のエピソードを自動再生"
+    }
+  ],
+  "settingsManifest.playback.auto_play_next_preview.description": [
+    {
+      "type": 0,
+      "value": "クレジットの再生中に次のエピソードのプレビューを表示します。"
+    }
+  ],
+  "settingsManifest.playback.auto_play_next_preview.label": [
+    {
+      "type": 0,
+      "value": "次のエピソードをプレビュー"
     }
   ],
   "settingsManifest.playback.auto_skip_credits.description": [
@@ -1017,6 +1059,24 @@
     {
       "type": 0,
       "value": "クレジットを自動スキップ"
+    }
+  ],
+  "settingsManifest.playback.auto_skip_intro.description": [
+    {
+      "type": 0,
+      "value": "Siloがイントロを検出できた場合、自動的にスキップします。"
+    }
+  ],
+  "settingsManifest.playback.auto_skip_intro.label": [
+    {
+      "type": 0,
+      "value": "イントロを自動スキップ"
+    }
+  ],
+  "settingsManifest.playback.auto_skip_recap.description": [
+    {
+      "type": 0,
+      "value": "Siloが「前回までのあらすじ」を検出できた場合、自動的にスキップします。"
     }
   ],
   "settingsManifest.playback.auto_skip_recap.label": [
@@ -1055,6 +1115,66 @@
       "value": "しない"
     }
   ],
+  "settingsManifest.playback.cellular_max_bitrate_kbps.description": [
+    {
+      "type": 0,
+      "value": "モバイルデータ通信などの従量制接続で再生に使うデータ量を制限します。"
+    }
+  ],
+  "settingsManifest.playback.cellular_max_bitrate_kbps.label": [
+    {
+      "type": 0,
+      "value": "モバイル通信の最大ビットレート"
+    }
+  ],
+  "settingsManifest.playback.cellular_preferred_quality.description": [
+    {
+      "type": 0,
+      "value": "モバイルデータ通信などの従量制接続で再生する解像度です。"
+    }
+  ],
+  "settingsManifest.playback.cellular_preferred_quality.label": [
+    {
+      "type": 0,
+      "value": "モバイル通信の画質"
+    }
+  ],
+  "settingsManifest.playback.cellular_preferred_quality.option.1080p": [
+    {
+      "type": 0,
+      "value": "1080p"
+    }
+  ],
+  "settingsManifest.playback.cellular_preferred_quality.option.2160p": [
+    {
+      "type": 0,
+      "value": "2160p / 4K"
+    }
+  ],
+  "settingsManifest.playback.cellular_preferred_quality.option.480p": [
+    {
+      "type": 0,
+      "value": "480p"
+    }
+  ],
+  "settingsManifest.playback.cellular_preferred_quality.option.720p": [
+    {
+      "type": 0,
+      "value": "720p"
+    }
+  ],
+  "settingsManifest.playback.cellular_preferred_quality.option.auto": [
+    {
+      "type": 0,
+      "value": "自動"
+    }
+  ],
+  "settingsManifest.playback.intro_skip_mode.description": [
+    {
+      "type": 0,
+      "value": "イントロが始まったときのSiloの動作です。何もしない、「イントロをスキップ」ボタンを表示する、またはスキップして元に戻す操作を表示する、から選びます。"
+    }
+  ],
   "settingsManifest.playback.intro_skip_mode.label": [
     {
       "type": 0,
@@ -1079,10 +1199,46 @@
       "value": "しない"
     }
   ],
+  "settingsManifest.playback.max_bitrate_kbps.description": [
+    {
+      "type": 0,
+      "value": "再生に使う帯域幅を制限します。制限なしの場合、Siloが選択した解像度に合わせて決めます。"
+    }
+  ],
   "settingsManifest.playback.max_bitrate_kbps.label": [
     {
       "type": 0,
       "value": "最大ビットレート"
+    }
+  ],
+  "settingsManifest.playback.next_up_enabled.description": [
+    {
+      "type": 0,
+      "value": "エピソードの終わり近くに次のエピソードのカードを表示します。"
+    }
+  ],
+  "settingsManifest.playback.next_up_enabled.label": [
+    {
+      "type": 0,
+      "value": "次のエピソードを表示"
+    }
+  ],
+  "settingsManifest.playback.next_up_prompt_seconds.description": [
+    {
+      "type": 0,
+      "value": "エピソードの終了の何秒前に次のエピソードの案内を表示するかを設定します。"
+    }
+  ],
+  "settingsManifest.playback.next_up_prompt_seconds.label": [
+    {
+      "type": 0,
+      "value": "次のエピソードの案内"
+    }
+  ],
+  "settingsManifest.playback.preferred_quality.description": [
+    {
+      "type": 0,
+      "value": "Siloが優先する画質を選択します。"
     }
   ],
   "settingsManifest.playback.preferred_quality.label": [
@@ -1121,6 +1277,18 @@
       "value": "自動"
     }
   ],
+  "settingsManifest.playback.preferred_quality.option.original": [
+    {
+      "type": 0,
+      "value": "オリジナル画質"
+    }
+  ],
+  "settingsManifest.playback.show_forced_subtitles.description": [
+    {
+      "type": 0,
+      "value": "字幕がオフのときでも、外国語のセリフの字幕を表示します。"
+    }
+  ],
   "settingsManifest.playback.show_forced_subtitles.label": [
     {
       "type": 0,
@@ -1151,10 +1319,58 @@
       "value": "マーカーのソースを表示"
     }
   ],
+  "settingsManifest.playback.subtitle_appearance.description": [
+    {
+      "type": 0,
+      "value": "再生中の字幕の表示方法です。"
+    }
+  ],
+  "settingsManifest.playback.subtitle_appearance.label": [
+    {
+      "type": 0,
+      "value": "字幕の外観"
+    }
+  ],
+  "settingsManifest.playback.subtitle_brightness.description": [
+    {
+      "type": 0,
+      "value": "SDR、HDR、Dolby Visionの再生ごとに字幕の明るさを設定します。"
+    }
+  ],
+  "settingsManifest.playback.subtitle_brightness.label": [
+    {
+      "type": 0,
+      "value": "字幕の明るさ"
+    }
+  ],
+  "settingsManifest.playback.subtitle_language.description": [
+    {
+      "type": 0,
+      "value": "Siloが最初に優先する字幕の言語を選択します。"
+    }
+  ],
+  "settingsManifest.playback.subtitle_language.label": [
+    {
+      "type": 0,
+      "value": "優先する字幕の言語"
+    }
+  ],
   "settingsManifest.playback.subtitle_language.unsetLabel": [
     {
       "type": 0,
       "value": "なし"
+    }
+  ],
+  "settingsManifest.playback.subtitle_mode.description": [
+    {
+      "type": 0,
+      "value": "Siloが字幕をオンにするタイミングです。"
+    }
+  ],
+  "settingsManifest.playback.subtitle_mode.label": [
+    {
+      "type": 0,
+      "value": "字幕"
     }
   ],
   "settingsManifest.playback.subtitle_mode.option.always": [
@@ -1187,10 +1403,94 @@
       "value": "音声同期のオフセット"
     }
   ],
+  "settingsManifest.player.dolby_vision_enabled.description": [
+    {
+      "type": 0,
+      "value": "このデバイスでDolby Visionの出力を許可します。"
+    }
+  ],
+  "settingsManifest.player.dolby_vision_enabled.label": [
+    {
+      "type": 0,
+      "value": "Dolby Vision"
+    }
+  ],
+  "settingsManifest.player.dv_profile7_hdr10_fallback.description": [
+    {
+      "type": 0,
+      "value": "このデバイスがProfile 7のソースをネイティブにデコードできない場合、HDR10として再生します。"
+    }
+  ],
+  "settingsManifest.player.dv_profile7_hdr10_fallback.label": [
+    {
+      "type": 0,
+      "value": "Dolby Vision Profile 7のフォールバック"
+    }
+  ],
+  "settingsManifest.player.hdr_enabled.description": [
+    {
+      "type": 0,
+      "value": "このデバイスでHDRの出力を許可します。"
+    }
+  ],
+  "settingsManifest.player.hdr_enabled.label": [
+    {
+      "type": 0,
+      "value": "HDR"
+    }
+  ],
+  "settingsManifest.player.match_frame_rate.description": [
+    {
+      "type": 0,
+      "value": "再生中のコンテンツに合わせてディスプレイのリフレッシュレートを切り替えます。"
+    }
+  ],
+  "settingsManifest.player.match_frame_rate.label": [
+    {
+      "type": 0,
+      "value": "コンテンツのフレームレートに合わせる"
+    }
+  ],
+  "settingsManifest.player.orientation_mode.description": [
+    {
+      "type": 0,
+      "value": "プレーヤーをデバイスの向きに合わせて回転させるかどうかを設定します。"
+    }
+  ],
+  "settingsManifest.player.orientation_mode.label": [
+    {
+      "type": 0,
+      "value": "画面の向き"
+    }
+  ],
+  "settingsManifest.player.orientation_mode.option.landscapeLocked": [
+    {
+      "type": 0,
+      "value": "横向き"
+    }
+  ],
+  "settingsManifest.player.orientation_mode.option.rotateFreely": [
+    {
+      "type": 0,
+      "value": "自由に回転"
+    }
+  ],
   "settingsManifest.player.passout_threshold.label": [
     {
       "type": 0,
       "value": "視聴継続の確認"
+    }
+  ],
+  "settingsManifest.player.playback_speed.description": [
+    {
+      "type": 0,
+      "value": "このデバイスでのデフォルトの再生速度です。"
+    }
+  ],
+  "settingsManifest.player.playback_speed.label": [
+    {
+      "type": 0,
+      "value": "再生速度"
     }
   ],
   "settingsManifest.player.resume_rewind_seconds.description": [
@@ -1205,16 +1505,196 @@
       "value": "再開時に巻き戻す"
     }
   ],
+  "settingsManifest.player.seek_cache_enabled.description": [
+    {
+      "type": 0,
+      "value": "最近再生したセグメントをバッファに保持し、シークを高速化します。"
+    }
+  ],
+  "settingsManifest.player.seek_cache_enabled.label": [
+    {
+      "type": 0,
+      "value": "シークキャッシュ"
+    }
+  ],
+  "settingsManifest.player.sleep_timer_default_minutes.description": [
+    {
+      "type": 0,
+      "value": "スリープタイマーをオンにしたときの初期時間です。0にするとオフのままになります。"
+    }
+  ],
+  "settingsManifest.player.sleep_timer_default_minutes.label": [
+    {
+      "type": 0,
+      "value": "スリープタイマーのデフォルト"
+    }
+  ],
+  "settingsManifest.player.subtitle_sync_ms.description": [
+    {
+      "type": 0,
+      "value": "このプロフィールの字幕を早めたり遅らせたりします。デバイスごとに独自のオフセットを保持できます。"
+    }
+  ],
+  "settingsManifest.player.subtitle_sync_ms.label": [
+    {
+      "type": 0,
+      "value": "字幕の同期オフセット"
+    }
+  ],
+  "settingsManifest.player.video_gravity.description": [
+    {
+      "type": 0,
+      "value": "このデバイスで動画を画面にどう表示するかを設定します。"
+    }
+  ],
+  "settingsManifest.player.video_gravity.label": [
+    {
+      "type": 0,
+      "value": "動画のサイズ"
+    }
+  ],
+  "settingsManifest.player.video_gravity.option.fill": [
+    {
+      "type": 0,
+      "value": "全画面"
+    }
+  ],
+  "settingsManifest.player.video_gravity.option.fit": [
+    {
+      "type": 0,
+      "value": "フィット"
+    }
+  ],
+  "settingsManifest.player.video_gravity.option.stretch": [
+    {
+      "type": 0,
+      "value": "引き伸ばし"
+    }
+  ],
   "settingsManifest.ui.app_language.description": [
     {
       "type": 0,
       "value": "アプリのメニュー、ボタン、メッセージの言語です。音声、字幕、メタデータの言語とは別に設定します。"
     }
   ],
+  "settingsManifest.ui.app_language.label": [
+    {
+      "type": 0,
+      "value": "アプリの言語"
+    }
+  ],
+  "settingsManifest.ui.app_language.unsetLabel": [
+    {
+      "type": 0,
+      "value": "デバイスに合わせる"
+    }
+  ],
+  "settingsManifest.ui.card_presentation.description": [
+    {
+      "type": 0,
+      "value": "メディアカードに使用するポスターのサイズです。"
+    }
+  ],
+  "settingsManifest.ui.card_presentation.label": [
+    {
+      "type": 0,
+      "value": "メディアカード"
+    }
+  ],
   "settingsManifest.ui.date_format.option.auto": [
     {
       "type": 0,
       "value": "デバイスに合わせる"
+    }
+  ],
+  "settingsManifest.ui.high_contrast.description": [
+    {
+      "type": 0,
+      "value": "インターフェース全体のコントラストを高めます。"
+    }
+  ],
+  "settingsManifest.ui.high_contrast.label": [
+    {
+      "type": 0,
+      "value": "ハイコントラスト"
+    }
+  ],
+  "settingsManifest.ui.library_page_state.description": [
+    {
+      "type": 0,
+      "value": "ライブラリごとに保存された閲覧状態です。"
+    }
+  ],
+  "settingsManifest.ui.library_page_state.label": [
+    {
+      "type": 0,
+      "value": "ライブラリの表示状態を記憶"
+    }
+  ],
+  "settingsManifest.ui.remember_library_page_state.description": [
+    {
+      "type": 0,
+      "value": "ライブラリを再度開いたときに、前回の位置に戻ります。"
+    }
+  ],
+  "settingsManifest.ui.remember_library_page_state.label": [
+    {
+      "type": 0,
+      "value": "ライブラリの表示を記憶"
+    }
+  ],
+  "settingsManifest.ui.text_scale.description": [
+    {
+      "type": 0,
+      "value": "インターフェース全体の文字サイズです。"
+    }
+  ],
+  "settingsManifest.ui.text_scale.label": [
+    {
+      "type": 0,
+      "value": "文字サイズ"
+    }
+  ],
+  "settingsManifest.ui.text_scale.option.default": [
+    {
+      "type": 0,
+      "value": "デフォルト"
+    }
+  ],
+  "settingsManifest.ui.text_scale.option.large": [
+    {
+      "type": 0,
+      "value": "大"
+    }
+  ],
+  "settingsManifest.ui.text_scale.option.x_large": [
+    {
+      "type": 0,
+      "value": "特大"
+    }
+  ],
+  "settingsManifest.ui.text_weight.description": [
+    {
+      "type": 0,
+      "value": "読みやすくするため、インターフェースの文字を太くします。"
+    }
+  ],
+  "settingsManifest.ui.text_weight.label": [
+    {
+      "type": 0,
+      "value": "文字の太さ"
+    }
+  ],
+  "settingsManifest.ui.text_weight.option.default": [
+    {
+      "type": 0,
+      "value": "デフォルト"
+    }
+  ],
+  "settingsManifest.ui.text_weight.option.strong": [
+    {
+      "type": 0,
+      "value": "太字"
     }
   ],
   "settingsManifest.ui.theme_music_enabled.description": [
@@ -1245,6 +1725,12 @@
     {
       "type": 0,
       "value": "デバイスに合わせる"
+    }
+  ],
+  "settingsManifest.ui.title_art.description": [
+    {
+      "type": 0,
+      "value": "タイトルのロゴアートワークがある場合、詳細ページで名前の代わりに使用します。オフの場合、名前は常にテキストで表示されます。"
     }
   ],
   "settingsManifest.ui.title_art.label": [
@@ -2343,6 +2829,616 @@
       }
     }
   ],
+  "web.admin.common.deviceConnections.bufferingAction.accepted": [
+    {
+      "type": 0,
+      "value": "確認後に画質を下げた"
+    }
+  ],
+  "web.admin.common.deviceConnections.bufferingAction.cantLower": [
+    {
+      "type": 0,
+      "value": "画質を下げられなかった"
+    }
+  ],
+  "web.admin.common.deviceConnections.bufferingAction.ignored": [
+    {
+      "type": 0,
+      "value": "バッファリングあり、自動調整オフ"
+    }
+  ],
+  "web.admin.common.deviceConnections.bufferingAction.kept": [
+    {
+      "type": 0,
+      "value": "確認後に画質を維持"
+    }
+  ],
+  "web.admin.common.deviceConnections.bufferingAction.lowered": [
+    {
+      "type": 0,
+      "value": "画質を自動で下げた"
+    }
+  ],
+  "web.admin.common.deviceConnections.bufferingAction.none": [
+    {
+      "type": 0,
+      "value": "バッファリング対応なし"
+    }
+  ],
+  "web.admin.common.deviceConnections.bufferingAction.restored": [
+    {
+      "type": 0,
+      "value": "画質を回復"
+    }
+  ],
+  "web.admin.common.deviceConnections.bufferingAction.timedOut": [
+    {
+      "type": 0,
+      "value": "確認に応答なし"
+    }
+  ],
+  "web.admin.common.deviceConnections.bufferingSeconds": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "バッファリング"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "秒"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.deviceConnections.clearLimit": [
+    {
+      "type": 0,
+      "value": "制限をクリア"
+    }
+  ],
+  "web.admin.common.deviceConnections.direct": [
+    {
+      "type": 0,
+      "value": "ダイレクト"
+    }
+  ],
+  "web.admin.common.deviceConnections.latestPlayback": [
+    {
+      "type": 0,
+      "value": "最新の再生："
+    },
+    {
+      "type": 1,
+      "value": "summary"
+    }
+  ],
+  "web.admin.common.deviceConnections.learnedLimit": [
+    {
+      "type": 0,
+      "value": "バッファリング後に"
+    },
+    {
+      "type": 1,
+      "value": "rate"
+    },
+    {
+      "type": 0,
+      "value": "に制限 · "
+    },
+    {
+      "type": 1,
+      "value": "until"
+    },
+    {
+      "type": 0,
+      "value": "まで"
+    }
+  ],
+  "web.admin.common.deviceConnections.local": [
+    {
+      "type": 0,
+      "value": "ローカルネットワーク"
+    }
+  ],
+  "web.admin.common.deviceConnections.playbackSample": [
+    {
+      "type": 1,
+      "value": "rate"
+    },
+    {
+      "type": 0,
+      "value": "より高速 · 再生中に確認 "
+    },
+    {
+      "type": 1,
+      "value": "seen"
+    }
+  ],
+  "web.admin.common.deviceConnections.probe": [
+    {
+      "type": 5,
+      "value": "lower_bound",
+      "options": {
+        "yes": {
+          "value": [
+            {
+              "type": 1,
+              "value": "transport"
+            },
+            {
+              "type": 0,
+              "value": "で"
+            },
+            {
+              "type": 1,
+              "value": "rate"
+            },
+            {
+              "type": 0,
+              "value": "より高速 · 測定 "
+            },
+            {
+              "type": 1,
+              "value": "measured"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "transport"
+            },
+            {
+              "type": 0,
+              "value": "で"
+            },
+            {
+              "type": 1,
+              "value": "rate"
+            },
+            {
+              "type": 0,
+              "value": " · 測定 "
+            },
+            {
+              "type": 1,
+              "value": "measured"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "web.admin.common.deviceConnections.provider": [
+    {
+      "type": 0,
+      "value": "ネットワークアクセス："
+    },
+    {
+      "type": 1,
+      "value": "provider"
+    }
+  ],
+  "web.admin.common.deviceConnections.remote": [
+    {
+      "type": 0,
+      "value": "リモート接続"
+    }
+  ],
+  "web.admin.common.deviceConnections.stalls": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "停止"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "回"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.deviceConnections.title": [
+    {
+      "type": 0,
+      "value": "接続"
+    }
+  ],
+  "web.admin.common.deviceConnections.transport.cellular": [
+    {
+      "type": 0,
+      "value": "モバイルデータ通信"
+    }
+  ],
+  "web.admin.common.deviceConnections.transport.ethernet": [
+    {
+      "type": 0,
+      "value": "イーサネット"
+    }
+  ],
+  "web.admin.common.deviceConnections.transport.otherNetwork": [
+    {
+      "type": 0,
+      "value": "その他のネットワーク"
+    }
+  ],
+  "web.admin.common.deviceConnections.transport.wifi": [
+    {
+      "type": 0,
+      "value": "Wi-Fi"
+    }
+  ],
+  "web.admin.common.deviceOverrides.anomaly.extreme": [
+    {
+      "type": 0,
+      "value": "デフォルトから大きく離れています（"
+    },
+    {
+      "type": 1,
+      "value": "value"
+    },
+    {
+      "type": 0,
+      "value": "、デフォルトは"
+    },
+    {
+      "type": 1,
+      "value": "default_value"
+    },
+    {
+      "type": 0,
+      "value": "）。元に戻し忘れた回避策の可能性があります。"
+    }
+  ],
+  "web.admin.common.deviceOverrides.anomaly.stale": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "デバイスが"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "日間確認されていません。このオーバーライドは不要になっている可能性があります。"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.deviceOverrides.badge.conflict": [
+    {
+      "type": 0,
+      "value": "競合"
+    }
+  ],
+  "web.admin.common.deviceOverrides.badge.default": [
+    {
+      "type": 0,
+      "value": "デフォルト"
+    }
+  ],
+  "web.admin.common.deviceOverrides.badge.extreme": [
+    {
+      "type": 0,
+      "value": "極端"
+    }
+  ],
+  "web.admin.common.deviceOverrides.badge.profile": [
+    {
+      "type": 0,
+      "value": "プロフィール"
+    }
+  ],
+  "web.admin.common.deviceOverrides.badge.stale": [
+    {
+      "type": 0,
+      "value": "古い"
+    }
+  ],
+  "web.admin.common.deviceOverrides.changeToOverride": [
+    {
+      "type": 0,
+      "value": "変更するとオーバーライドを追加"
+    }
+  ],
+  "web.admin.common.deviceOverrides.conflict.dvFallbackWithoutHdr": [
+    {
+      "type": 0,
+      "value": "HDRのオフと競合しています。このフォールバックはHDRがオンの場合にのみ適用されます。"
+    }
+  ],
+  "web.admin.common.deviceOverrides.conflict.hdrWithDvFallback": [
+    {
+      "type": 0,
+      "value": "上のProfile 7 HDR10フォールバックのオーバーライドと競合しています。"
+    }
+  ],
+  "web.admin.common.deviceOverrides.conflict.skipCreditsWithoutAutoPlay": [
+    {
+      "type": 0,
+      "value": "次のエピソードの自動再生がオフの状態でクレジットをスキップすると、プレーヤーに空白の画面が表示されます。"
+    }
+  ],
+  "web.admin.common.deviceOverrides.edit.customize": [
+    {
+      "type": 0,
+      "value": "カスタマイズ"
+    }
+  ],
+  "web.admin.common.deviceOverrides.edit.json": [
+    {
+      "type": 0,
+      "value": "JSONを編集"
+    }
+  ],
+  "web.admin.common.deviceOverrides.override.notSetTitle": [
+    {
+      "type": 0,
+      "value": "このデバイスではオーバーライドされていません（"
+    },
+    {
+      "type": 1,
+      "value": "source"
+    },
+    {
+      "type": 0,
+      "value": "）"
+    }
+  ],
+  "web.admin.common.deviceOverrides.override.setLabel": [
+    {
+      "type": 0,
+      "value": "オーバーライド済み"
+    }
+  ],
+  "web.admin.common.deviceOverrides.override.setTitle": [
+    {
+      "type": 0,
+      "value": "このデバイスにオーバーライドが設定されています"
+    }
+  ],
+  "web.admin.common.deviceOverrides.reset": [
+    {
+      "type": 0,
+      "value": "リセット"
+    }
+  ],
+  "web.admin.common.deviceOverrides.source.appDefault": [
+    {
+      "type": 0,
+      "value": "アプリのデフォルト"
+    }
+  ],
+  "web.admin.common.deviceOverrides.source.orVaries": [
+    {
+      "type": 5,
+      "value": "scope",
+      "options": {
+        "app_family": {
+          "value": [
+            {
+              "type": 1,
+              "value": "source"
+            },
+            {
+              "type": 0,
+              "value": "、または該当する場合はアプリファミリーの設定"
+            }
+          ]
+        },
+        "device": {
+          "value": [
+            {
+              "type": 1,
+              "value": "source"
+            },
+            {
+              "type": 0,
+              "value": "、または該当する場合はデバイスの設定"
+            }
+          ]
+        },
+        "library": {
+          "value": [
+            {
+              "type": 1,
+              "value": "source"
+            },
+            {
+              "type": 0,
+              "value": "、または該当する場合はライブラリの設定"
+            }
+          ]
+        },
+        "series": {
+          "value": [
+            {
+              "type": 1,
+              "value": "source"
+            },
+            {
+              "type": 0,
+              "value": "、または該当する場合はシリーズの設定"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "source"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "web.admin.common.deviceOverrides.source.profile": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "のプロフィールから"
+    }
+  ],
+  "web.admin.common.deviceOverrides.summary.inherited": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "継承"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.deviceOverrides.summary.overrides": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "オーバーライド"
+            },
+            {
+              "type": 8,
+              "value": "b",
+              "children": [
+                {
+                  "type": 1,
+                  "value": "count_text"
+                }
+              ]
+            },
+            {
+              "type": 0,
+              "value": "件"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.deviceOverrides.summary.resetAll": [
+    {
+      "type": 0,
+      "value": "すべてのオーバーライドをリセット"
+    }
+  ],
+  "web.admin.common.deviceOverrides.summary.suspect": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "要確認"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.common.deviceOverrides.summary.suspectTitle": [
+    {
+      "type": 0,
+      "value": "このプロフィールに疑わしいオーバーライドがあります。下の強調表示された行を確認してください。"
+    }
+  ],
+  "web.admin.common.deviceOverrides.tabs.label": [
+    {
+      "type": 0,
+      "value": "このデバイスのプロフィール"
+    }
+  ],
+  "web.admin.common.deviceOverrides.tabs.unnamed": [
+    {
+      "type": 0,
+      "value": "名前なし"
+    }
+  ],
+  "web.admin.common.deviceOverrides.value.default": [
+    {
+      "type": 0,
+      "value": "デフォルト"
+    },
+    {
+      "type": 1,
+      "value": "value"
+    }
+  ],
   "web.admin.common.downloadAccess.conversionOff": [
     {
       "type": 0,
@@ -2859,6 +3955,30 @@
     {
       "type": 0,
       "value": "実行中"
+    }
+  ],
+  "web.admin.common.users.deviceOverrideReset": [
+    {
+      "type": 0,
+      "value": "デバイスのオーバーライドをリセットしました"
+    }
+  ],
+  "web.admin.common.users.deviceOverrideResetFailed": [
+    {
+      "type": 0,
+      "value": "オーバーライドをリセットできませんでした"
+    }
+  ],
+  "web.admin.common.users.deviceOverrideSaveFailed": [
+    {
+      "type": 0,
+      "value": "デバイスのオーバーライドを保存できませんでした"
+    }
+  ],
+  "web.admin.common.users.deviceOverrideUpdated": [
+    {
+      "type": 0,
+      "value": "デバイスのオーバーライドを更新しました"
     }
   ],
   "web.admin.dashboard.chart.columnReading": [
@@ -3939,10 +5059,910 @@
       "value": "ユーザー"
     }
   ],
+  "web.admin.devices.anomaly.detailJoin": [
+    {
+      "type": 1,
+      "value": "first"
+    },
+    {
+      "type": 1,
+      "value": "second"
+    }
+  ],
+  "web.admin.devices.anomaly.detailMedian": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "オーバーライドが"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件あります。"
+            },
+            {
+              "type": 1,
+              "value": "platform"
+            },
+            {
+              "type": 0,
+              "value": "の中央値"
+            },
+            {
+              "type": 1,
+              "value": "median"
+            },
+            {
+              "type": 0,
+              "value": "の"
+            },
+            {
+              "type": 1,
+              "value": "ratio"
+            },
+            {
+              "type": 0,
+              "value": "倍です。"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.devices.anomaly.detailStale": [
+    {
+      "type": 6,
+      "value": "days",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "最終アクティビティは"
+            },
+            {
+              "type": 1,
+              "value": "days_text"
+            },
+            {
+              "type": 0,
+              "value": "日前です。オーバーライドが現在のデバイスの使い方を反映していない可能性があります。"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.devices.anomaly.detailTypical": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "オーバーライドが"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件あります。一般的な"
+            },
+            {
+              "type": 1,
+              "value": "platform"
+            },
+            {
+              "type": 0,
+              "value": "デバイスを大きく上回っています。"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.devices.anomaly.summaryCount": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "オーバーライド"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.devices.anomaly.summaryRatio": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "オーバーライド"
+            },
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件 · "
+            },
+            {
+              "type": 1,
+              "value": "platform"
+            },
+            {
+              "type": 0,
+              "value": "中央値の"
+            },
+            {
+              "type": 1,
+              "value": "ratio"
+            },
+            {
+              "type": 0,
+              "value": "倍"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.devices.anomaly.summarySeparator": [
+    {
+      "type": 1,
+      "value": "first"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 1,
+      "value": "second"
+    }
+  ],
+  "web.admin.devices.anomaly.summaryStale": [
+    {
+      "type": 1,
+      "value": "days"
+    },
+    {
+      "type": 0,
+      "value": "日間未更新"
+    }
+  ],
+  "web.admin.devices.detail.anomalyBadge": [
+    {
+      "type": 0,
+      "value": "異常"
+    }
+  ],
+  "web.admin.devices.detail.emptyBody": [
+    {
+      "type": 0,
+      "value": "一覧からデバイスを選ぶと、プロフィールごとのオーバーライドの確認、コントロールの調整、個別キーのリセットができます。"
+    }
+  ],
+  "web.admin.devices.detail.emptyTitle": [
+    {
+      "type": 0,
+      "value": "デバイスを選択"
+    }
+  ],
+  "web.admin.devices.detail.loadErrorBody": [
+    {
+      "type": 0,
+      "value": "ページを再読み込みして、もう一度お試しください。"
+    }
+  ],
+  "web.admin.devices.detail.loadErrorTitle": [
+    {
+      "type": 0,
+      "value": "このデバイスの設定を読み込めませんでした"
+    }
+  ],
+  "web.admin.devices.detail.noProfilesBody": [
+    {
+      "type": 0,
+      "value": "デバイスは存在しますが、オーバーライドを作成するためのプロフィール情報が不足しています。"
+    }
+  ],
+  "web.admin.devices.detail.noProfilesTitle": [
+    {
+      "type": 0,
+      "value": "登録済みのプロフィールがありません"
+    }
+  ],
+  "web.admin.devices.detail.notFoundBody": [
+    {
+      "type": 0,
+      "value": "デバイスが削除されたか、オーバーライドがクリアされた可能性があります。"
+    }
+  ],
+  "web.admin.devices.detail.notFoundTitle": [
+    {
+      "type": 0,
+      "value": "デバイスが見つかりません"
+    }
+  ],
+  "web.admin.devices.detail.openUser": [
+    {
+      "type": 0,
+      "value": "ユーザーを開く"
+    }
+  ],
+  "web.admin.devices.detail.updated": [
+    {
+      "type": 1,
+      "value": "time"
+    },
+    {
+      "type": 0,
+      "value": "に更新"
+    }
+  ],
+  "web.admin.devices.empty.clearFilters": [
+    {
+      "type": 0,
+      "value": "フィルターをクリア"
+    }
+  ],
+  "web.admin.devices.empty.noDevicesBody": [
+    {
+      "type": 0,
+      "value": "クライアントが固定のデバイスIDで接続すると、ここにデバイスが表示されます。"
+    }
+  ],
+  "web.admin.devices.empty.noDevicesTitle": [
+    {
+      "type": 0,
+      "value": "まだデバイスがありません"
+    }
+  ],
+  "web.admin.devices.empty.noMatchBody": [
+    {
+      "type": 0,
+      "value": "別の検索語を試すか、フィルターをいくつかクリアしてください。"
+    }
+  ],
+  "web.admin.devices.empty.noMatchTitle": [
+    {
+      "type": 0,
+      "value": "フィルターに一致するデバイスがありません"
+    }
+  ],
+  "web.admin.devices.filters.anomalies": [
+    {
+      "type": 0,
+      "value": "異常"
+    }
+  ],
+  "web.admin.devices.filters.clear": [
+    {
+      "type": 0,
+      "value": "クリア"
+    }
+  ],
+  "web.admin.devices.filters.dormant": [
+    {
+      "type": 0,
+      "value": "30日以上休止"
+    }
+  ],
+  "web.admin.devices.filters.hdr": [
+    {
+      "type": 0,
+      "value": "HDR対応"
+    }
+  ],
+  "web.admin.devices.filters.heavyCustomizers": [
+    {
+      "type": 0,
+      "value": "多数のカスタマイズ"
+    }
+  ],
+  "web.admin.devices.filters.lastSeen": [
+    {
+      "type": 0,
+      "value": "最終確認"
+    }
+  ],
+  "web.admin.devices.filters.overrideCount": [
+    {
+      "type": 0,
+      "value": "オーバーライド数"
+    }
+  ],
+  "web.admin.devices.filters.overrideNone": [
+    {
+      "type": 0,
+      "value": "なし"
+    }
+  ],
+  "web.admin.devices.filters.platform": [
+    {
+      "type": 0,
+      "value": "プラットフォーム"
+    }
+  ],
+  "web.admin.devices.filters.recency24h": [
+    {
+      "type": 0,
+      "value": "24時間未満"
+    }
+  ],
+  "web.admin.devices.filters.recency30d": [
+    {
+      "type": 0,
+      "value": "30日未満"
+    }
+  ],
+  "web.admin.devices.filters.recency7d": [
+    {
+      "type": 0,
+      "value": "7日未満"
+    }
+  ],
+  "web.admin.devices.filters.recencyOlder": [
+    {
+      "type": 0,
+      "value": "30日超"
+    }
+  ],
+  "web.admin.devices.filters.recent": [
+    {
+      "type": 0,
+      "value": "7日以内に更新"
+    }
+  ],
+  "web.admin.devices.filters.savedViews": [
+    {
+      "type": 0,
+      "value": "保存済みビュー"
+    }
+  ],
+  "web.admin.devices.group.last24h": [
+    {
+      "type": 0,
+      "value": "過去24時間"
+    }
+  ],
+  "web.admin.devices.group.meta": [
+    {
+      "type": 1,
+      "value": "devices"
+    },
+    {
+      "type": 0,
+      "value": "台 · "
+    },
+    {
+      "type": 1,
+      "value": "profiles"
+    },
+    {
+      "type": 0,
+      "value": "プロフィール · "
+    },
+    {
+      "type": 1,
+      "value": "overrides"
+    },
+    {
+      "type": 0,
+      "value": "キー"
+    }
+  ],
+  "web.admin.devices.group.older": [
+    {
+      "type": 0,
+      "value": "30日より前"
+    }
+  ],
+  "web.admin.devices.group.open": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "を開く"
+    }
+  ],
+  "web.admin.devices.group.thisMonth": [
+    {
+      "type": 0,
+      "value": "今月"
+    }
+  ],
+  "web.admin.devices.group.thisWeek": [
+    {
+      "type": 0,
+      "value": "今週"
+    }
+  ],
+  "web.admin.devices.group.userFallback": [
+    {
+      "type": 0,
+      "value": "ユーザー"
+    },
+    {
+      "type": 1,
+      "value": "id"
+    }
+  ],
+  "web.admin.devices.groupBy.activity": [
+    {
+      "type": 0,
+      "value": "アクティビティ"
+    }
+  ],
+  "web.admin.devices.groupBy.label": [
+    {
+      "type": 0,
+      "value": "グループ化"
+    }
+  ],
   "web.admin.devices.groupBy.platform": [
     {
       "type": 0,
       "value": "プラットフォーム"
+    }
+  ],
+  "web.admin.devices.groupBy.user": [
+    {
+      "type": 0,
+      "value": "ユーザー"
+    }
+  ],
+  "web.admin.devices.jsonEditor.help": [
+    {
+      "type": 0,
+      "value": "未加工の値を編集します。無効なJSONもそのまま保存され、クライアントが既定値に戻る原因になることがあります。"
+    }
+  ],
+  "web.admin.devices.jsonEditor.save": [
+    {
+      "type": 0,
+      "value": "オーバーライドを保存"
+    }
+  ],
+  "web.admin.devices.jsonEditor.titleFallback": [
+    {
+      "type": 0,
+      "value": "JSON"
+    }
+  ],
+  "web.admin.devices.list.clearAll": [
+    {
+      "type": 0,
+      "value": "すべてクリア"
+    }
+  ],
+  "web.admin.devices.list.count": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "台のデバイス"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.devices.list.countOfTotal": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 8,
+              "value": "muted",
+              "children": [
+                {
+                  "type": 0,
+                  "value": "/"
+                },
+                {
+                  "type": 1,
+                  "value": "total"
+                }
+              ]
+            },
+            {
+              "type": 0,
+              "value": "台のデバイス"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.devices.readout.acrossProfiles": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 1,
+              "value": "count_text"
+            },
+            {
+              "type": 0,
+              "value": "件のプロフィール"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.devices.readout.aligned": [
+    {
+      "type": 1,
+      "value": "platform"
+    },
+    {
+      "type": 0,
+      "value": "全体と一致"
+    }
+  ],
+  "web.admin.devices.readout.lastUpdate": [
+    {
+      "type": 0,
+      "value": "最終更新"
+    }
+  ],
+  "web.admin.devices.readout.moreProfiles": [
+    {
+      "type": 0,
+      "value": "他"
+    },
+    {
+      "type": 1,
+      "value": "count"
+    },
+    {
+      "type": 0,
+      "value": "件"
+    }
+  ],
+  "web.admin.devices.readout.overrides": [
+    {
+      "type": 0,
+      "value": "オーバーライド"
+    }
+  ],
+  "web.admin.devices.readout.profilesTouched": [
+    {
+      "type": 0,
+      "value": "使用したプロフィール"
+    }
+  ],
+  "web.admin.devices.readout.status": [
+    {
+      "type": 0,
+      "value": "ステータス"
+    }
+  ],
+  "web.admin.devices.readout.statusAnomaly": [
+    {
+      "type": 0,
+      "value": "異常"
+    }
+  ],
+  "web.admin.devices.readout.statusNormal": [
+    {
+      "type": 0,
+      "value": "正常"
+    }
+  ],
+  "web.admin.devices.resetProfile.confirm": [
+    {
+      "type": 0,
+      "value": "すべてリセット"
+    }
+  ],
+  "web.admin.devices.resetProfile.description": [
+    {
+      "type": 0,
+      "value": "このデバイスでのこのプロフィールのオーバーライドがすべてクリアされます。"
+    }
+  ],
+  "web.admin.devices.resetProfile.title": [
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "のオーバーライドをリセットしますか？"
+    }
+  ],
+  "web.admin.devices.resetProfile.titleFallback": [
+    {
+      "type": 0,
+      "value": "プロフィールをリセット"
+    }
+  ],
+  "web.admin.devices.resetSetting.confirm": [
+    {
+      "type": 0,
+      "value": "オーバーライドをリセット"
+    }
+  ],
+  "web.admin.devices.resetSetting.description": [
+    {
+      "type": 0,
+      "value": "オーバーライドが削除され、デバイスはプロフィールの既定値に戻ります。"
+    }
+  ],
+  "web.admin.devices.resetSetting.title": [
+    {
+      "type": 0,
+      "value": "このオーバーライドをリセットしますか？"
+    }
+  ],
+  "web.admin.devices.row.anomalyAriaLabel": [
+    {
+      "type": 0,
+      "value": "異常"
+    }
+  ],
+  "web.admin.devices.row.anomalyTitle": [
+    {
+      "type": 0,
+      "value": "異常：オーバーライドの傾向が同じプラットフォームのデバイスと異なるか、デバイスが休止しています"
+    }
+  ],
+  "web.admin.devices.scope.allDevices": [
+    {
+      "type": 0,
+      "value": "すべてのデバイス"
+    }
+  ],
+  "web.admin.devices.scope.withOverrides": [
+    {
+      "type": 0,
+      "value": "オーバーライドのあるデバイス"
+    }
+  ],
+  "web.admin.devices.search.clear": [
+    {
+      "type": 0,
+      "value": "検索をクリア"
+    }
+  ],
+  "web.admin.devices.search.placeholder": [
+    {
+      "type": 0,
+      "value": "デバイス・ユーザー・IDを検索…"
+    }
+  ],
+  "web.admin.devices.separator": [
+    {
+      "type": 0,
+      "value": "·"
+    }
+  ],
+  "web.admin.devices.settingsScope.allSettings": [
+    {
+      "type": 0,
+      "value": "すべての設定"
+    }
+  ],
+  "web.admin.devices.settingsScope.noOverrides": [
+    {
+      "type": 0,
+      "value": "このデバイスにはまだオーバーライドがないため、すべてのデバイス設定を表示しています"
+    }
+  ],
+  "web.admin.devices.settingsScope.noProfile": [
+    {
+      "type": 0,
+      "value": "このデバイスにはまだ登録済みのプロフィールがありません"
+    }
+  ],
+  "web.admin.devices.settingsScope.overrides": [
+    {
+      "type": 0,
+      "value": "オーバーライド"
+    }
+  ],
+  "web.admin.devices.stats.anomalies": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "異常"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.devices.stats.density": [
+    {
+      "type": 0,
+      "value": "密度"
+    }
+  ],
+  "web.admin.devices.stats.devices": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "デバイス"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.devices.stats.overrides": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "オーバーライド"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.devices.stats.profiles": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "プロフィール"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.devices.stats.users": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "ユーザー"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.admin.devices.subtitle": [
+    {
+      "type": 0,
+      "value": "全デバイスのプロフィールごとの再生オーバーライドを確認、調整、リセットします。ユーザー、プラットフォーム、オーバーライドの傾向で絞り込めます。"
+    },
+    {
+      "type": 8,
+      "value": "kbd",
+      "children": [
+        {
+          "type": 1,
+          "value": "shortcut"
+        }
+      ]
+    },
+    {
+      "type": 0,
+      "value": "を押すと別の管理ページに移動できます。"
+    }
+  ],
+  "web.admin.devices.subtitleBrightnessTitle": [
+    {
+      "type": 0,
+      "value": "字幕の明るさ"
+    }
+  ],
+  "web.admin.devices.title": [
+    {
+      "type": 0,
+      "value": "デバイス"
+    }
+  ],
+  "web.admin.devices.unnamedDevice": [
+    {
+      "type": 0,
+      "value": "名前のないデバイス"
     }
   ],
   "web.admin.diagnostics.filters.allTypes": [
@@ -4140,10 +6160,22 @@
       "value": "id"
     }
   ],
+  "web.admin.errors.devicesTooMany": [
+    {
+      "type": 0,
+      "value": "表示できるデバイスの数を超えています。一覧を再読み込みしてください。"
+    }
+  ],
   "web.admin.errors.requestPageIncomplete": [
     {
       "type": 0,
       "value": "リクエストのページが不完全です。再読み込みしてもう一度お試しください。"
+    }
+  ],
+  "web.admin.errors.settingsPageInvalid": [
+    {
+      "type": 0,
+      "value": "設定のページが無効です。設定を再読み込みしてください。"
     }
   ],
   "web.admin.history.column.client": [
@@ -10751,6 +12783,12 @@
       "value": "ダッシュボード"
     }
   ],
+  "web.admin.shell.nav.page.devices.label": [
+    {
+      "type": 0,
+      "value": "デバイス"
+    }
+  ],
   "web.admin.shell.nav.page.insights.label": [
     {
       "type": 0,
@@ -16367,6 +18405,12 @@
     {
       "type": 0,
       "value": "その他"
+    }
+  ],
+  "web.common.devicePlatform.unknown": [
+    {
+      "type": 0,
+      "value": "不明なプラットフォーム"
     }
   ],
   "web.common.format.bitrate.kbps": [

@@ -298,6 +298,8 @@ public static class CoreServiceCollectionExtensions
         services.AddTransient<AdminPasswordResetViewModel>();
         services.AddTransient<AdminUserSessionsViewModel>();
         services.AddTransient<AdminInvitationsViewModel>();
+        services.AddTransient<AdminDevicesApi>();
+        services.AddTransient<AdminDevicesViewModel>();
         services.AddTransient<AdminNewInvitationViewModel>();
         services.AddTransient<AdminInviteCodesViewModel>();
         return services;

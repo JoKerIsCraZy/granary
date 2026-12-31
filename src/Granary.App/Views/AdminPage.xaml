@@ -106,6 +106,12 @@
                                     </Border>
                                 </Grid>
                             </ListViewItem>
+                            <ListViewItem Tag="devices" AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.shell.nav.page.devices.label')}">
+                                <StackPanel Orientation="Horizontal" Spacing="12">
+                                    <FontIcon Glyph="&#xE772;" FontSize="14" />
+                                    <TextBlock Text="{x:Bind t:AppText.Get('web.admin.shell.nav.page.devices.label')}" FontSize="14" />
+                                </StackPanel>
+                            </ListViewItem>
                             <ListViewItem Tag="users" Tapped="OnUsersTapped" AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.shell.nav.page.users.label')}">
                                 <StackPanel Orientation="Horizontal" Spacing="12">
                                     <FontIcon Glyph="&#xE716;" FontSize="14" />

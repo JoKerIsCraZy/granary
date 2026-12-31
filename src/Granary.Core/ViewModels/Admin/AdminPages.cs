@@ -19,6 +19,8 @@ public static class AdminPages
     /// <summary>The accounts, their invitations and invite codes.</summary>
     public const string Users = "users";
 
+    public const string Devices = "devices";
+
     /// <summary>Users on its Invitations tab, as the web's <c>/admin/users?tab=invitations</c>.</summary>
     public const string Invitations = "invitations";
 
