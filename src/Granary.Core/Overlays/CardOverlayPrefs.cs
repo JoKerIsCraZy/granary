@@ -11,18 +11,28 @@ public enum OverlayPresetId
     Vibrant,
     Pill,
     Square,
+    Plate,
+    Band,
 }
 
-/// <summary>One badge's choice: shown or not, in which corner, its colour ("#f5c518") and whether it shows its icon.</summary>
+/// <summary>One badge's choice: shown or not, where, its colour ("#f5c518") and whether it shows its icon.</summary>
 public sealed record OverlayItemConfig(bool Enabled, OverlayPosition Position, string? AccentColor = null, bool? ShowIcon = null)
 {
     /// <summary>
-    /// The stored place when Granary has none of that name ("left-edge"), written back until the viewer picks a corner;
-    /// <see cref="Position"/> is where Granary draws the badge meanwhile.
+    /// The place to store when it is not <see cref="Position"/>'s own name: one Granary does not know, written back until the
+    /// viewer picks another (Granary draws the badge in <see cref="Position"/> meanwhile), or the one an older server takes.
     /// </summary>
     public string? StoredPosition { get; init; }
 
-    /// <summary>What else the badge's entry holds, such as its uploaded images: a JSON object as text, written back as it came.</summary>
+    /// <summary>The uploaded image in the badge's icon's place, by reference (<see cref="OverlayImage.Ref"/>).</summary>
+    public string? Image { get; init; }
+
+    /// <summary>The uploaded images that replace the whole badge, by the value they stand for (<see cref="OverlayDef.GetValueKey"/>).</summary>
+    public IReadOnlyDictionary<string, string>? ValueImages { get; init; }
+
+    /// <summary>
+    /// What else the badge's entry holds, and its images as they were stored: a JSON object as text, written back as it came.
+    /// </summary>
     public string? Kept { get; init; }
 }
 
@@ -38,15 +48,31 @@ public sealed record CardOverlayPrefs(OverlayPresetId Preset, IReadOnlyList<stri
     // The settings manifest whose schema first takes the edges, the presets plate and band, the style and uploaded images.
     private const int StylesManifest = 25;
 
+    // As many images for values as the settings contract takes on one badge, and as long a value.
+    private const int MostValueImages = 32;
+    private const int LongestValue = 64;
+
     private static readonly IReadOnlyDictionary<string, string> NoItems = new Dictionary<string, string>();
+    internal static readonly IReadOnlyDictionary<string, OverlayImage> NoImages = new Dictionary<string, OverlayImage>();
 
     /// <summary>
-    /// The stored preset when Granary has none of that name ("band"), written back until the viewer picks a style; the badges
-    /// are drawn as <see cref="Preset"/> meanwhile.
+    /// The stored preset when Granary has none of that name, written back until the viewer picks a style; the badges are drawn
+    /// as <see cref="Preset"/> meanwhile.
     /// </summary>
     public string? StoredPreset { get; init; }
 
-    /// <summary>The document's other members, such as its <c>style</c>: a JSON object as text, written back as it came.</summary>
+    /// <summary>The profile's changes on top of <see cref="Preset"/>; null for none.</summary>
+    public OverlayStyle? Style { get; init; }
+
+    /// <summary>
+    /// The images the server lists, by reference, for the cards to draw (<see cref="CardOverlaySettings.Shown"/>); no part of
+    /// the stored document.
+    /// </summary>
+    public IReadOnlyDictionary<string, OverlayImage> Images { get; init; } = NoImages;
+
+    /// <summary>
+    /// The document's other members, and its <c>style</c> as it was stored: a JSON object as text, written back as it came.
+    /// </summary>
     public string? Kept { get; init; }
 
     /// <summary>The entries of badges Granary does not know, as JSON text by id, written back as they came.</summary>
@@ -55,7 +81,7 @@ public sealed record CardOverlayPrefs(OverlayPresetId Preset, IReadOnlyList<stri
     /// <summary>Every badge as it starts, in the classic style: what a profile without a choice and a server without defaults shows.</summary>
     public static CardOverlayPrefs Default { get; } = new(OverlayPresetId.Classic, [], BuildItems(null));
 
-    private static readonly OverlayItemConfig PassthroughBase = new(false, OverlayPosition.TopRight);
+    private static readonly OverlayItemConfig PassthroughBase = new(false, OverlayPosition.RightEdge);
 
     public OverlayItemConfig ItemOf(string id) => Items.TryGetValue(id, out var item) ? item
         : OverlayRegistry.Find(id) is { } def ? new(def.DefaultEnabled, def.DefaultPosition) : PassthroughBase;
@@ -67,15 +93,18 @@ public sealed record CardOverlayPrefs(OverlayPresetId Preset, IReadOnlyList<stri
     }
 
     /// <summary>
-    /// Whether another badge already says what <paramref name="id"/> would: the combined Resolution + HDR badge stands in for
-    /// the separate ones, which come back when it goes.
+    /// The combined badge that already says what <paramref name="id"/> would and stands in for it, the widest first; null when
+    /// the badge shows. The separate ones come back when the combined one goes.
     /// </summary>
-    public bool IsSuppressed(string id) => id is "resolution" or "hdr" && ItemOf("resolution_hdr").Enabled;
+    public string? SuppressedBy(string id) =>
+        id is "resolution" or "hdr" or "audio" or "resolution_hdr" && ItemOf("resolution_hdr_audio").Enabled ? "resolution_hdr_audio"
+        : id is "resolution" or "hdr" && ItemOf("resolution_hdr").Enabled ? "resolution_hdr"
+        : null;
 
-    /// <summary>The shown badges of a corner, in the profile's order, unranked ones after in the registry's.</summary>
+    /// <summary>The shown badges of a place, in the profile's order, unranked ones after in the registry's.</summary>
     public IReadOnlyList<OverlayDef> OrderedFor(OverlayPosition position)
     {
-        var shown = OverlayRegistry.All.Where(def => ItemOf(def.Id) is { Enabled: true } item && item.Position == position && !IsSuppressed(def.Id));
+        var shown = OverlayRegistry.All.Where(def => ItemOf(def.Id) is { Enabled: true } item && item.Position == position && SuppressedBy(def.Id) is null);
         if (Order.Count == 0)
         {
             return [.. shown];
@@ -86,14 +115,15 @@ public sealed record CardOverlayPrefs(OverlayPresetId Preset, IReadOnlyList<stri
 
     /// <summary>
     /// What a server can store: it refuses the whole document over one id it does not know, so ids newer than its settings
-    /// manifest go (or, while its revision is unknown, every id it has not stored itself). A server known to be older than the
-    /// edges and styles gets the document without them, as the web's <c>overlayPrefsForServer</c>.
+    /// manifest go (or, while its revision is unknown, every id it has not stored itself). A server from before the edges and
+    /// styles gets the document without them, a side as the corner over it, as the web's <c>overlayPrefsForServer</c>.
     /// </summary>
-    public CardOverlayPrefs ForServer(int? manifestRevision, IReadOnlySet<string> storedIds)
+    /// <param name="storedStyles">The server's own document has an edge or a style (<see cref="StoresStyles"/>), so it takes them.</param>
+    public CardOverlayPrefs ForServer(int? manifestRevision, IReadOnlySet<string> storedIds, bool storedStyles = false)
     {
         bool Supported(string id) => IsSupportedBy(id, manifestRevision, storedIds);
         var items = Items.Where(pair => Supported(pair.Key));
-        if (manifestRevision is not < StylesManifest)
+        if (manifestRevision is null ? storedStyles : SupportsStyles(manifestRevision))
         {
             return this with
             {
@@ -103,17 +133,35 @@ public sealed record CardOverlayPrefs(OverlayPresetId Preset, IReadOnlyList<stri
         }
         return this with
         {
+            Preset = Preset is OverlayPresetId.Plate or OverlayPresetId.Band ? OverlayPresetId.Classic : Preset,
             StoredPreset = null,
+            Style = null,
             Kept = null,
             KeptItems = NoItems,
             Order = [.. Order.Where(id => OverlayRegistry.IsKnown(id) && Supported(id))],
-            Items = items.ToDictionary(pair => pair.Key, pair => pair.Value with { StoredPosition = null, Kept = null }, StringComparer.Ordinal),
+            Items = items.ToDictionary(pair => pair.Key, pair => ForOlderServer(pair.Value), StringComparer.Ordinal),
         };
     }
+
+    private static OverlayItemConfig ForOlderServer(OverlayItemConfig item) => item with
+    {
+        StoredPosition = item.Position switch
+        {
+            OverlayPosition.LeftEdge => "top-left",
+            OverlayPosition.RightEdge => "top-right",
+            _ => null,
+        },
+        Image = null,
+        ValueImages = null,
+        Kept = null,
+    };
 
     /// <summary>The same choices, whatever holds them: the record itself compares its lists and items by reference.</summary>
     public bool SameAs(CardOverlayPrefs other) =>
         other is not null && (ReferenceEquals(this, other) || ToJson().GetRawText() == other.ToJson().GetRawText());
+
+    /// <summary>The server's settings manifest is known to have the edges, the presets plate and band, the style and images.</summary>
+    public static bool SupportsStyles(int? manifestRevision) => manifestRevision >= StylesManifest;
 
     /// <summary>The server can store the id: its settings manifest has it, or, while that is unknown, it stored it before.</summary>
     public static bool IsSupportedBy(string id, int? manifestRevision, IReadOnlySet<string> storedIds) =>
@@ -162,6 +210,7 @@ public sealed record CardOverlayPrefs(OverlayPresetId Preset, IReadOnlyList<stri
         return new(preset ?? OverlayPresetId.Classic, order, BuildItems(items))
         {
             StoredPreset = preset is null ? stored : null,
+            Style = value.TryGetProperty("style", out var style) ? OverlayStyle.Parse(style) : null,
             Kept = Others(value, DocumentMembers),
             KeptItems = kept,
         };
@@ -186,26 +235,54 @@ public sealed record CardOverlayPrefs(OverlayPresetId Preset, IReadOnlyList<stri
     }
 
     /// <summary>The ids a stored value holds, before reading fills in the rest; the server accepted every one of them.</summary>
-    public static IReadOnlySet<string> StoredIds(JsonElement? raw)
+    public static IReadOnlySet<string> StoredIds(JsonElement? raw) =>
+        StoredObject(raw) is { } value && ItemsOf(value) is { } items
+            ? items.EnumerateObject().Select(prop => prop.Name).ToHashSet(StringComparer.Ordinal)
+            : new HashSet<string>();
+
+    /// <summary>
+    /// A stored value has an edge, a newer preset, a style or an image: the server accepted it, so it takes them even while its
+    /// settings revision is unknown.
+    /// </summary>
+    public static bool StoresStyles(JsonElement? raw)
     {
-        if (raw is not { ValueKind: JsonValueKind.Object } value)
+        if (StoredObject(raw) is not { } value || !LooksLikeVersion2(value))
         {
-            if (raw is { ValueKind: JsonValueKind.String } text)
-            {
-                try
-                {
-                    using var document = JsonDocument.Parse(text.GetString() ?? "");
-                    return StoredIds(document.RootElement.Clone());
-                }
-                catch (JsonException)
-                {
-                    return new HashSet<string>();
-                }
-            }
-            return new HashSet<string>();
+            return false;
         }
-        var items = LooksLikeVersion2(value) ? value.TryGetProperty("items", out var i) ? i : default : value;
-        return items.ValueKind == JsonValueKind.Object ? items.EnumerateObject().Select(prop => prop.Name).ToHashSet(StringComparer.Ordinal) : new HashSet<string>();
+        return value.TryGetProperty("style", out _)
+            || (value.TryGetProperty("preset", out var preset) && preset.ValueKind == JsonValueKind.String && preset.GetString() is "plate" or "band")
+            || (ItemsOf(value)?.EnumerateObject().Any(entry => entry.Value.ValueKind == JsonValueKind.Object
+                && (entry.Value.TryGetProperty("image", out _) || entry.Value.TryGetProperty("valueImages", out _)
+                    || (entry.Value.TryGetProperty("position", out var place) && place.ValueKind == JsonValueKind.String
+                        && place.GetString() is "left-edge" or "right-edge"))) == true);
+    }
+
+    // The stored value as an object, also from the legacy string; null for anything else.
+    private static JsonElement? StoredObject(JsonElement? raw)
+    {
+        if (raw is not { ValueKind: JsonValueKind.String } text)
+        {
+            return raw is { ValueKind: JsonValueKind.Object } value ? value : null;
+        }
+        try
+        {
+            using var document = JsonDocument.Parse(text.GetString() ?? "");
+            return document.RootElement.ValueKind == JsonValueKind.Object ? document.RootElement.Clone() : null;
+        }
+        catch (JsonException)
+        {
+            return null;
+        }
+    }
+
+    private static JsonElement? ItemsOf(JsonElement value)
+    {
+        if (!LooksLikeVersion2(value))
+        {
+            return value;
+        }
+        return value.TryGetProperty("items", out var items) && items.ValueKind == JsonValueKind.Object ? items : null;
     }
 
     /// <summary>The document as the web writes it: <c>{ "version": 2, "preset", "order", "items" }</c>, with everything kept of the one read.</summary>
@@ -296,7 +373,8 @@ public sealed record CardOverlayPrefs(OverlayPresetId Preset, IReadOnlyList<stri
     public static string PositionName(OverlayPosition position) => position switch
     {
         OverlayPosition.TopLeft => "top-left",
-        OverlayPosition.TopRight => "top-right",
+        OverlayPosition.LeftEdge => "left-edge",
+        OverlayPosition.RightEdge => "right-edge",
         OverlayPosition.BottomLeft => "bottom-left",
         _ => "bottom-right",
     };
@@ -308,13 +386,17 @@ public sealed record CardOverlayPrefs(OverlayPresetId Preset, IReadOnlyList<stri
         "vibrant" => OverlayPresetId.Vibrant,
         "pill" => OverlayPresetId.Pill,
         "square" => OverlayPresetId.Square,
+        "plate" => OverlayPresetId.Plate,
+        "band" => OverlayPresetId.Band,
         _ => null,
     };
 
+    // A badge stored top right, from before that corner showed the watch status, moves to the edge on the same side.
     private static OverlayPosition? PositionOf(string? name) => name switch
     {
         "top-left" => OverlayPosition.TopLeft,
-        "top-right" => OverlayPosition.TopRight,
+        "left-edge" => OverlayPosition.LeftEdge,
+        "right-edge" or "top-right" => OverlayPosition.RightEdge,
         "bottom-left" => OverlayPosition.BottomLeft,
         "bottom-right" => OverlayPosition.BottomRight,
         _ => null,
@@ -355,8 +437,27 @@ public sealed record CardOverlayPrefs(OverlayPresetId Preset, IReadOnlyList<stri
             entry.TryGetProperty("showIcon", out var icon) && icon.ValueKind is JsonValueKind.True or JsonValueKind.False ? icon.GetBoolean() : null)
         {
             StoredPosition = position is null ? stored : null,
+            Image = entry.TryGetProperty("image", out var image) && image.ValueKind == JsonValueKind.String && OverlayImage.IsRef(image.GetString())
+                ? image.GetString()
+                : null,
+            ValueImages = ValueImagesOf(entry),
             Kept = Others(entry, ItemMembers),
         };
+    }
+
+    private static Dictionary<string, string>? ValueImagesOf(JsonElement entry)
+    {
+        if (!entry.TryGetProperty("valueImages", out var images) || images.ValueKind != JsonValueKind.Object)
+        {
+            return null;
+        }
+        var valid = images.EnumerateObject()
+            .Where(image => image.Name.EnumerateRunes().Count() is > 0 and <= LongestValue
+                && image.Value.ValueKind == JsonValueKind.String && OverlayImage.IsRef(image.Value.GetString()))
+            .Take(MostValueImages)
+            .GroupBy(image => image.Name, StringComparer.Ordinal)
+            .ToDictionary(same => same.Key, same => same.Last().Value.GetString()!, StringComparer.Ordinal);
+        return valid.Count > 0 ? valid : null;
     }
 
     private static bool IsHex(string? value) => value is ['#', .. var digits] && digits.Length == 6 && digits.All(char.IsAsciiHexDigit);

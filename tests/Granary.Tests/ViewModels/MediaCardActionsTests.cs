@@ -213,6 +213,19 @@ public sealed class MediaCardActionsTests
         Assert.Equal(PlayRequest.Resume("episode-tvdb-375921-1-1"), parameter);
     }
 
+    [Theory]
+    [InlineData(CatalogItemTypes.Ebook)]
+    [InlineData(CatalogItemTypes.Manga)]
+    public void ABookIsItsOwnPlayTargetAndOpensInTheReader(string type)
+    {
+        var card = new MediaCard("book", type, "A book");
+        var actions = Create();
+        Assert.True(MediaCardActions.CanPlay(card));
+        actions.Play(card);
+        Assert.Equal((AppRoute.Reader, (object?)"book"), Assert.Single(_navigation.Navigations));
+        Assert.False(MediaCardActions.CanPlay(card with { Id = " " }));
+    }
+
     [Fact]
     public void ACardWithoutAPlayTarget_StartsNothing()
     {

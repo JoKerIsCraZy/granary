@@ -7,6 +7,7 @@
     xmlns:vm="using:Granary.Core.ViewModels.Admin"
     xmlns:local="using:Granary.App.Views.Admin"
     xmlns:t="using:Granary.Core.Texts"
+    xmlns:controls="using:Granary.App.Controls"
     AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.tasks.page.title')}">
     <UserControl.Resources>
         <ResourceDictionary>
@@ -79,27 +80,23 @@
         </ResourceDictionary>
     </UserControl.Resources>
     <StackPanel Spacing="20">
-        <Grid ColumnSpacing="12">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="Auto" />
-            </Grid.ColumnDefinitions>
-            <StackPanel Spacing="6" Visibility="{x:Bind ViewModel.IsList, Mode=OneWay}">
-                <TextBlock Style="{StaticResource SiloSettingsPageTitleStyle}" Text="{x:Bind t:AppText.Get('web.admin.tasks.page.title')}" />
-                <TextBlock Style="{StaticResource SiloSettingsMutedTextStyle}" TextWrapping="Wrap" Text="{x:Bind t:AppText.Get('web.admin.tasks.page.subtitle')}" />
-            </StackPanel>
-            <StackPanel Spacing="6" Visibility="{x:Bind ViewModel.IsDetail, Mode=OneWay}">
-                <Button Style="{StaticResource AdminGhostButtonStyle}" Click="OnBack" Padding="0,4"
-                        Content="{x:Bind t:AppText.Get('web.admin.tasks.detail.breadcrumb.tasks')}" />
-                <TextBlock Style="{StaticResource SiloSettingsPageTitleStyle}" Text="{x:Bind ViewModel.Selected.Title, Mode=OneWay}" TextWrapping="Wrap" />
-                <TextBlock Style="{StaticResource SiloSettingsMutedTextStyle}" TextWrapping="Wrap" Text="{x:Bind ViewModel.Selected.Description, Mode=OneWay}" />
-            </StackPanel>
-            <Button Grid.Column="1" Click="OnRefresh" Style="{StaticResource AdminSmallOutlineButtonStyle}" VerticalAlignment="Top"
-                    Visibility="{x:Bind ViewModel.IsList, Mode=OneWay}" Content="{x:Bind t:AppText.Get('web.admin.dashboard.page.refresh')}" />
-            <Button Grid.Column="1" Style="{StaticResource AdminPrimaryButtonStyle}" Click="OnRun" Tag="{x:Bind ViewModel.Selected, Mode=OneWay}"
-                    IsEnabled="{x:Bind ViewModel.Selected.CanRunOrStop, Mode=OneWay}" Visibility="{x:Bind ViewModel.IsDetail, Mode=OneWay}"
-                    Content="{x:Bind ViewModel.Selected.Action, Mode=OneWay}" />
-        </Grid>
+        <controls:PageHeader Margin="0,0,0,12" Title="{x:Bind t:AppText.Get('web.admin.tasks.page.title')}"
+                             Subtitle="{x:Bind t:AppText.Get('web.admin.tasks.page.subtitle')}" Visibility="{x:Bind ViewModel.IsList, Mode=OneWay}">
+            <controls:PageHeader.Actions>
+                <Button Click="OnRefresh" Style="{StaticResource AdminSmallOutlineButtonStyle}"
+                        Content="{x:Bind t:AppText.Get('web.admin.dashboard.page.refresh')}" />
+            </controls:PageHeader.Actions>
+        </controls:PageHeader>
+        <StackPanel Margin="0,0,0,12" Spacing="4" Visibility="{x:Bind ViewModel.IsDetail, Mode=OneWay}">
+            <Button Style="{StaticResource AdminGhostButtonStyle}" Click="OnBack" Padding="0,4"
+                    Content="{x:Bind t:AppText.Get('web.admin.tasks.detail.breadcrumb.tasks')}" />
+            <controls:PageHeader Title="{x:Bind ViewModel.Selected.Title, Mode=OneWay}" Subtitle="{x:Bind ViewModel.Selected.Description, Mode=OneWay}">
+                <controls:PageHeader.Actions>
+                    <Button Style="{StaticResource AdminPrimaryButtonStyle}" Click="OnRun" Tag="{x:Bind ViewModel.Selected, Mode=OneWay}"
+                            IsEnabled="{x:Bind ViewModel.Selected.CanRunOrStop, Mode=OneWay}" Content="{x:Bind ViewModel.Selected.Action, Mode=OneWay}" />
+                </controls:PageHeader.Actions>
+            </controls:PageHeader>
+        </StackPanel>
         <InfoBar IsOpen="{x:Bind ViewModel.HasMessage, Mode=OneWay}" IsClosable="False"
                  Severity="{x:Bind local:AdminTasksView.Severity(ViewModel.IsError), Mode=OneWay}" Message="{x:Bind ViewModel.Message, Mode=OneWay}" />
         <ProgressRing IsActive="{x:Bind ViewModel.Busy, Mode=OneWay}" Visibility="{x:Bind ViewModel.Busy, Mode=OneWay}"

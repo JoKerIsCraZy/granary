@@ -99,295 +99,289 @@
         </DataTemplate>
     </Page.Resources>
 
-    <!-- One column of the web's max-w-3xl in the middle; the page sets its width as the window changes. -->
+    <!-- The header across the page, then one column of the web's max-w-5xl at its start; the page sets its width as the window changes. -->
     <ScrollViewer x:Name="Scroller" XYFocusKeyboardNavigation="Enabled" SizeChanged="OnScrollerSizeChanged" ViewChanged="OnScrollerViewChanged">
-        <StackPanel x:Name="Column" Padding="16,32,16,48" Spacing="16" HorizontalAlignment="Center" SizeChanged="OnColumnSizeChanged">
-            <Grid ColumnSpacing="12">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="Auto" />
-                </Grid.ColumnDefinitions>
-                <StackPanel Orientation="Horizontal" Spacing="10">
-                    <FontIcon Glyph="&#xEA8F;" FontSize="22" Foreground="{StaticResource SiloForegroundBrush}" />
-                    <TextBlock Text="{x:Bind t:AppText.Get('web.notifications.inbox.title')}" FontSize="24" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold"
-                               Foreground="{StaticResource SiloForegroundBrush}" VerticalAlignment="Center" AutomationProperties.HeadingLevel="Level1" />
-                </StackPanel>
-                <!-- Kept clear of the administrator's activity indicator, which floats over the page's top right corner (KeepActionsClear). -->
-                <StackPanel x:Name="HeaderActions" Grid.Column="1" Orientation="Horizontal" Spacing="8">
-                    <Button Style="{StaticResource SiloSecondaryButtonStyle}" Command="{x:Bind ViewModel.MarkAllReadCommand}"
-                            Visibility="{x:Bind ViewModel.ShowsMarkAllRead, Mode=OneWay}">
-                        <StackPanel Orientation="Horizontal" Spacing="6">
-                            <FontIcon Glyph="&#xE73E;" FontSize="14" />
-                            <TextBlock Text="{x:Bind t:AppText.Get('web.notifications.inbox.markAllRead')}" />
-                        </StackPanel>
-                    </Button>
-                    <Button x:Name="PreferencesButton" Style="{StaticResource SiloSecondaryButtonStyle}"
-                            AutomationProperties.Name="{x:Bind t:AppText.Get('web.notifications.preferences.open')}">
-                        <StackPanel Orientation="Horizontal" Spacing="6">
-                            <FontIcon Glyph="&#xE713;" FontSize="14" />
-                            <TextBlock Text="{x:Bind t:AppText.Get('web.notifications.preferences.open')}" />
-                        </StackPanel>
-                        <Button.Flyout>
-                            <Flyout x:Name="PreferencesFlyout" Placement="BottomEdgeAlignedRight" Opening="OnPreferencesOpening">
-                                <StackPanel Width="300" Spacing="14">
-                                    <ProgressRing IsActive="{x:Bind ViewModel.Preferences.IsLoading, Mode=OneWay}"
-                                                  Visibility="{x:Bind ViewModel.Preferences.IsLoading, Mode=OneWay}" Width="24" Height="24"
-                                                  AutomationProperties.Name="{x:Bind t:AppText.Get('granary.notifications.preferencesLoading')}" />
-                                <StackPanel Spacing="10" Visibility="{x:Bind ViewModel.Preferences.HasError, Mode=OneWay}">
-                                    <TextBlock Text="{x:Bind t:AppText.Get('web.notifications.preferences.loadFailed')}" Style="{StaticResource SiloBodyTextStyle}" Foreground="{StaticResource SiloMutedBrush}" />
-                                    <Button Content="{x:Bind t:AppText.Get('common.retry')}" Style="{StaticResource SiloSecondaryButtonStyle}" Command="{x:Bind ViewModel.Preferences.LoadCommand}" />
-                                </StackPanel>
-                                <StackPanel Spacing="12" Visibility="{x:Bind ViewModel.Preferences.IsReady, Mode=OneWay}">
-                                    <Grid>
-                                        <StackPanel>
-                                            <TextBlock Text="{x:Bind t:AppText.Get('web.notifications.preferences.enabled')}" Style="{StaticResource PreferenceLabelStyle}" />
-                                            <TextBlock Text="{x:Bind t:AppText.Get('web.notifications.preferences.enabledDescription')}" Style="{StaticResource SiloCaptionTextStyle}" />
-                                        </StackPanel>
-                                        <ToggleSwitch HorizontalAlignment="Right" MinWidth="0" OnContent="" OffContent=""
-                                                      IsOn="{x:Bind ViewModel.Preferences.Enabled, Mode=TwoWay}"
-                                                      AutomationProperties.Name="{x:Bind t:AppText.Get('web.notifications.preferences.enabled')}" />
-                                    </Grid>
-                                    <Border Height="1" Background="{StaticResource SiloBorderBrush}" />
-                                    <StackPanel Spacing="12" Opacity="{x:Bind views:NotificationsPage.SwitchOpacity(ViewModel.Preferences.Enabled), Mode=OneWay}">
-                                        <Grid>
-                                            <StackPanel>
-                                                <TextBlock Text="{x:Bind t:AppText.Get('web.notifications.preferences.favorites')}" Style="{StaticResource PreferenceLabelStyle}" />
-                                                <TextBlock Text="{x:Bind t:AppText.Get('web.notifications.preferences.favoritesDescription')}" Style="{StaticResource SiloCaptionTextStyle}" />
-                                            </StackPanel>
-                                            <ToggleSwitch HorizontalAlignment="Right" MinWidth="0" OnContent="" OffContent=""
-                                                          IsEnabled="{x:Bind ViewModel.Preferences.Enabled, Mode=OneWay}"
-                                                          IsOn="{x:Bind ViewModel.Preferences.NotifyFavorites, Mode=TwoWay}"
-                                                          AutomationProperties.Name="{x:Bind t:AppText.Get('web.notifications.preferences.favorites')}" />
-                                        </Grid>
-                                        <Grid>
-                                            <StackPanel>
-                                                <TextBlock Text="{x:Bind t:AppText.Get('web.notifications.preferences.watchlist')}" Style="{StaticResource PreferenceLabelStyle}" />
-                                                <TextBlock Text="{x:Bind t:AppText.Get('web.notifications.preferences.watchlistDescription')}" Style="{StaticResource SiloCaptionTextStyle}" />
-                                            </StackPanel>
-                                            <ToggleSwitch HorizontalAlignment="Right" MinWidth="0" OnContent="" OffContent=""
-                                                          IsEnabled="{x:Bind ViewModel.Preferences.Enabled, Mode=OneWay}"
-                                                          IsOn="{x:Bind ViewModel.Preferences.NotifyWatchlist, Mode=TwoWay}"
-                                                          AutomationProperties.Name="{x:Bind t:AppText.Get('web.notifications.preferences.watchlist')}" />
-                                        </Grid>
-                                        <Grid>
-                                            <StackPanel>
-                                                <TextBlock Text="{x:Bind t:AppText.Get('web.notifications.preferences.continueWatching')}" Style="{StaticResource PreferenceLabelStyle}" />
-                                                <TextBlock Text="{x:Bind t:AppText.Get('web.notifications.preferences.continueWatchingDescription')}" Style="{StaticResource SiloCaptionTextStyle}" />
-                                            </StackPanel>
-                                            <ToggleSwitch HorizontalAlignment="Right" MinWidth="0" OnContent="" OffContent=""
-                                                          IsEnabled="{x:Bind ViewModel.Preferences.Enabled, Mode=OneWay}"
-                                                          IsOn="{x:Bind ViewModel.Preferences.NotifyContinueWatching, Mode=TwoWay}"
-                                                          AutomationProperties.Name="{x:Bind t:AppText.Get('web.notifications.preferences.continueWatching')}" />
-                                        </Grid>
-                                        <Grid>
-                                            <StackPanel>
-                                                <TextBlock Text="{x:Bind t:AppText.Get('web.notifications.preferences.nextUp')}" Style="{StaticResource PreferenceLabelStyle}" />
-                                                <TextBlock Text="{x:Bind t:AppText.Get('web.notifications.preferences.nextUpDescription')}" Style="{StaticResource SiloCaptionTextStyle}" />
-                                            </StackPanel>
-                                            <ToggleSwitch HorizontalAlignment="Right" MinWidth="0" OnContent="" OffContent=""
-                                                          IsEnabled="{x:Bind ViewModel.Preferences.Enabled, Mode=OneWay}"
-                                                          IsOn="{x:Bind ViewModel.Preferences.NotifyNextUp, Mode=TwoWay}"
-                                                          AutomationProperties.Name="{x:Bind t:AppText.Get('web.notifications.preferences.nextUp')}" />
-                                        </Grid>
-                                    </StackPanel>
-                                    <TextBlock Text="{x:Bind ViewModel.Preferences.SaveError, Mode=OneWay}" Style="{StaticResource SiloCaptionTextStyle}"
-                                               Foreground="{StaticResource SiloDestructiveBrush}" />
-                                    <StackPanel Spacing="12" Visibility="{x:Bind ViewModel.IsSeriesAvailable, Mode=OneWay}">
-                                        <Border Height="1" Background="{StaticResource SiloBorderBrush}" />
-                                        <HyperlinkButton Content="{x:Bind t:AppText.Get('web.notifications.preferences.seeSeries')}" Padding="0" FontSize="14"
-                                                         Foreground="{StaticResource SiloPrimaryBrush}" Click="OnSeeSeriesClick" />
-                                    </StackPanel>
-                                </StackPanel>
+        <StackPanel Padding="{StaticResource SiloPagePadding}" Spacing="24">
+            <controls:PageHeader Title="{x:Bind t:AppText.Get('web.notifications.inbox.title')}">
+                <controls:PageHeader.Actions>
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Button Style="{StaticResource SiloSecondaryButtonStyle}" Command="{x:Bind ViewModel.MarkAllReadCommand}"
+                                Visibility="{x:Bind ViewModel.ShowsMarkAllRead, Mode=OneWay}">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <FontIcon Glyph="&#xE73E;" FontSize="14" />
+                                <TextBlock Text="{x:Bind t:AppText.Get('web.notifications.inbox.markAllRead')}" />
                             </StackPanel>
-                        </Flyout>
-                    </Button.Flyout>
-                </Button>
-                </StackPanel>
-            </Grid>
-
-            <controls:PillChoices ItemsSource="{x:Bind ViewModel.Filters, Mode=OneWay}" SelectedItem="{x:Bind ViewModel.SelectedFilter, Mode=TwoWay}"
-                                  AutomationProperties.Name="{x:Bind t:AppText.Get('granary.notifications.filtersName')}" />
-
-            <StackPanel Spacing="16" Visibility="{x:Bind ViewModel.IsInboxView, Mode=OneWay}">
-                <TextBlock Text="{x:Bind ViewModel.MarkAllError, Mode=OneWay}" Style="{StaticResource SiloBodyTextStyle}" Foreground="{StaticResource SiloDestructiveBrush}"
-                           TextWrapping="Wrap" Visibility="{x:Bind ViewModel.HasMarkAllFailed, Mode=OneWay}" />
-                <TextBlock Text="{x:Bind ViewModel.Notice, Mode=OneWay}" Style="{StaticResource SiloCaptionTextStyle}"
-                           Visibility="{x:Bind ViewModel.HasNotice, Mode=OneWay}" />
-
-                <ProgressRing IsActive="{x:Bind ViewModel.IsLoading, Mode=OneWay}" Visibility="{x:Bind ViewModel.IsLoading, Mode=OneWay}"
-                              Width="32" Height="32" Margin="0,48" HorizontalAlignment="Center" AutomationProperties.Name="{x:Bind t:AppText.Get('granary.notifications.loading')}" />
-                <StackPanel Visibility="{x:Bind ViewModel.HasError, Mode=OneWay}" Spacing="12" Margin="0,24" HorizontalAlignment="Center">
-                    <TextBlock Text="{x:Bind InboxLoadFailed}" Style="{StaticResource SiloBodyTextStyle}" HorizontalAlignment="Center" />
-                    <Button Content="{x:Bind InboxReload}" Style="{StaticResource SiloSecondaryButtonStyle}" HorizontalAlignment="Center"
-                            Command="{x:Bind ViewModel.LoadCommand}" />
-                </StackPanel>
-                <StackPanel Visibility="{x:Bind ViewModel.IsEmpty, Mode=OneWay}" Spacing="10" Margin="0,64" HorizontalAlignment="Center">
-                    <FontIcon Glyph="&#xE7ED;" FontSize="40" Foreground="{StaticResource SiloMutedBrush}" Opacity="0.5" HorizontalAlignment="Center" />
-                    <TextBlock Text="{x:Bind ViewModel.EmptyTitle, Mode=OneWay}" Style="{StaticResource SiloBodyTextStyle}" Foreground="{StaticResource SiloMutedBrush}"
-                               HorizontalAlignment="Center" />
-                    <TextBlock MaxWidth="380" Style="{StaticResource SiloCaptionTextStyle}" TextAlignment="Center" TextWrapping="Wrap" HorizontalAlignment="Center"
-                               Text="{x:Bind t:AppText.Get('web.notifications.inbox.emptyHint')}" />
-                    <HyperlinkButton Content="{x:Bind t:AppText.Get('web.notifications.inbox.seeSeriesCanNotify')}" FontSize="13" HorizontalAlignment="Center" Foreground="{StaticResource SiloPrimaryBrush}"
-                                     Command="{x:Bind ViewModel.ShowSeriesCommand}" Visibility="{x:Bind ViewModel.IsSeriesAvailable, Mode=OneWay}" />
-                </StackPanel>
-
-                <ItemsRepeater ItemsSource="{x:Bind ViewModel.Rows}">
-                    <ItemsRepeater.Layout>
-                        <StackLayout Spacing="4" />
-                    </ItemsRepeater.Layout>
-                    <ItemsRepeater.ItemTemplate>
-                        <DataTemplate x:DataType="vm:NotificationRowViewModel">
-                            <Grid>
-                                <Button HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Padding="12" CornerRadius="12" BorderThickness="0"
-                                        Background="{x:Bind views:NotificationsPage.RowBackground(IsUnread), Mode=OneWay}"
-                                        Command="{x:Bind OpenCommand}" CommandParameter="{x:Bind}" IsEnabled="{x:Bind CanOpen}"
-                                        AutomationProperties.Name="{x:Bind AccessibleName, Mode=OneWay}">
-                                    <Grid ColumnSpacing="12">
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="Auto" />
-                                            <ColumnDefinition Width="*" />
-                                        </Grid.ColumnDefinitions>
-                                        <Border Width="44" Height="64" CornerRadius="6" Background="#1AFFFFFF" VerticalAlignment="Top">
-                                            <Image Source="{x:Bind views:NotificationsPage.Poster(PosterUrl)}" Stretch="UniformToFill" />
-                                        </Border>
-                                        <StackPanel Grid.Column="1" Spacing="2">
-                                            <!-- Margins, not column spacing: a read entry's title starts where its text does. -->
+                        </Button>
+                        <Button x:Name="PreferencesButton" Style="{StaticResource SiloSecondaryButtonStyle}"
+                                AutomationProperties.Name="{x:Bind t:AppText.Get('web.notifications.preferences.open')}">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <FontIcon Glyph="&#xE713;" FontSize="14" />
+                                <TextBlock Text="{x:Bind t:AppText.Get('web.notifications.preferences.open')}" />
+                            </StackPanel>
+                            <Button.Flyout>
+                                <Flyout x:Name="PreferencesFlyout" Placement="BottomEdgeAlignedRight" Opening="OnPreferencesOpening">
+                                    <StackPanel Width="300" Spacing="14">
+                                        <ProgressRing IsActive="{x:Bind ViewModel.Preferences.IsLoading, Mode=OneWay}"
+                                                      Visibility="{x:Bind ViewModel.Preferences.IsLoading, Mode=OneWay}" Width="24" Height="24"
+                                                      AutomationProperties.Name="{x:Bind t:AppText.Get('granary.notifications.preferencesLoading')}" />
+                                    <StackPanel Spacing="10" Visibility="{x:Bind ViewModel.Preferences.HasError, Mode=OneWay}">
+                                        <TextBlock Text="{x:Bind t:AppText.Get('web.notifications.preferences.loadFailed')}" Style="{StaticResource SiloBodyTextStyle}" Foreground="{StaticResource SiloMutedBrush}" />
+                                        <Button Content="{x:Bind t:AppText.Get('common.retry')}" Style="{StaticResource SiloSecondaryButtonStyle}" Command="{x:Bind ViewModel.Preferences.LoadCommand}" />
+                                    </StackPanel>
+                                    <StackPanel Spacing="12" Visibility="{x:Bind ViewModel.Preferences.IsReady, Mode=OneWay}">
+                                        <Grid>
+                                            <StackPanel>
+                                                <TextBlock Text="{x:Bind t:AppText.Get('web.notifications.preferences.enabled')}" Style="{StaticResource PreferenceLabelStyle}" />
+                                                <TextBlock Text="{x:Bind t:AppText.Get('web.notifications.preferences.enabledDescription')}" Style="{StaticResource SiloCaptionTextStyle}" />
+                                            </StackPanel>
+                                            <ToggleSwitch HorizontalAlignment="Right" MinWidth="0" OnContent="" OffContent=""
+                                                          IsOn="{x:Bind ViewModel.Preferences.Enabled, Mode=TwoWay}"
+                                                          AutomationProperties.Name="{x:Bind t:AppText.Get('web.notifications.preferences.enabled')}" />
+                                        </Grid>
+                                        <Border Height="1" Background="{StaticResource SiloBorderBrush}" />
+                                        <StackPanel Spacing="12" Opacity="{x:Bind views:NotificationsPage.SwitchOpacity(ViewModel.Preferences.Enabled), Mode=OneWay}">
                                             <Grid>
-                                                <Grid.ColumnDefinitions>
-                                                    <ColumnDefinition Width="Auto" />
-                                                    <ColumnDefinition Width="*" />
-                                                    <ColumnDefinition Width="Auto" />
-                                                </Grid.ColumnDefinitions>
-                                                <Ellipse Width="8" Height="8" Margin="0,0,8,0" Fill="{StaticResource SiloPrimaryBrush}" VerticalAlignment="Center"
-                                                         Visibility="{x:Bind IsUnread, Mode=OneWay}" />
-                                                <TextBlock Grid.Column="1" Text="{x:Bind Title}" FontSize="14" TextTrimming="CharacterEllipsis"
-                                                           FontFamily="{x:Bind views:NotificationsPage.TitleFont(IsUnread), Mode=OneWay}"
-                                                           Foreground="{StaticResource SiloForegroundBrush}" />
-                                                <TextBlock Grid.Column="2" Text="{x:Bind When}" Margin="8,0,0,0" Style="{StaticResource SiloCaptionTextStyle}" VerticalAlignment="Center" />
+                                                <StackPanel>
+                                                    <TextBlock Text="{x:Bind t:AppText.Get('web.notifications.preferences.favorites')}" Style="{StaticResource PreferenceLabelStyle}" />
+                                                    <TextBlock Text="{x:Bind t:AppText.Get('web.notifications.preferences.favoritesDescription')}" Style="{StaticResource SiloCaptionTextStyle}" />
+                                                </StackPanel>
+                                                <ToggleSwitch HorizontalAlignment="Right" MinWidth="0" OnContent="" OffContent=""
+                                                              IsEnabled="{x:Bind ViewModel.Preferences.Enabled, Mode=OneWay}"
+                                                              IsOn="{x:Bind ViewModel.Preferences.NotifyFavorites, Mode=TwoWay}"
+                                                              AutomationProperties.Name="{x:Bind t:AppText.Get('web.notifications.preferences.favorites')}" />
                                             </Grid>
-                                            <TextBlock Text="{x:Bind Description}" FontSize="14" Foreground="{StaticResource SiloMutedBrush}" TextTrimming="CharacterEllipsis" />
-                                            <ItemsRepeater ItemsSource="{x:Bind Reasons}" Margin="0,4,0,0" Visibility="{x:Bind HasReasons}">
-                                                <ItemsRepeater.Layout>
-                                                    <controls:WrapLayout HorizontalSpacing="4" VerticalSpacing="4" />
-                                                </ItemsRepeater.Layout>
-                                                <ItemsRepeater.ItemTemplate>
-                                                    <DataTemplate x:DataType="x:String">
-                                                        <Border Padding="8,2,8,3" CornerRadius="9" Background="#1FFFFFFF">
-                                                            <TextBlock Text="{x:Bind}" FontSize="10" FontFamily="{StaticResource SiloFontMedium}" FontWeight="Medium"
-                                                                       Foreground="{StaticResource SiloMutedBrush}" />
-                                                        </Border>
-                                                    </DataTemplate>
-                                                </ItemsRepeater.ItemTemplate>
-                                            </ItemsRepeater>
+                                            <Grid>
+                                                <StackPanel>
+                                                    <TextBlock Text="{x:Bind t:AppText.Get('web.notifications.preferences.watchlist')}" Style="{StaticResource PreferenceLabelStyle}" />
+                                                    <TextBlock Text="{x:Bind t:AppText.Get('web.notifications.preferences.watchlistDescription')}" Style="{StaticResource SiloCaptionTextStyle}" />
+                                                </StackPanel>
+                                                <ToggleSwitch HorizontalAlignment="Right" MinWidth="0" OnContent="" OffContent=""
+                                                              IsEnabled="{x:Bind ViewModel.Preferences.Enabled, Mode=OneWay}"
+                                                              IsOn="{x:Bind ViewModel.Preferences.NotifyWatchlist, Mode=TwoWay}"
+                                                              AutomationProperties.Name="{x:Bind t:AppText.Get('web.notifications.preferences.watchlist')}" />
+                                            </Grid>
+                                            <Grid>
+                                                <StackPanel>
+                                                    <TextBlock Text="{x:Bind t:AppText.Get('web.notifications.preferences.continueWatching')}" Style="{StaticResource PreferenceLabelStyle}" />
+                                                    <TextBlock Text="{x:Bind t:AppText.Get('web.notifications.preferences.continueWatchingDescription')}" Style="{StaticResource SiloCaptionTextStyle}" />
+                                                </StackPanel>
+                                                <ToggleSwitch HorizontalAlignment="Right" MinWidth="0" OnContent="" OffContent=""
+                                                              IsEnabled="{x:Bind ViewModel.Preferences.Enabled, Mode=OneWay}"
+                                                              IsOn="{x:Bind ViewModel.Preferences.NotifyContinueWatching, Mode=TwoWay}"
+                                                              AutomationProperties.Name="{x:Bind t:AppText.Get('web.notifications.preferences.continueWatching')}" />
+                                            </Grid>
+                                            <Grid>
+                                                <StackPanel>
+                                                    <TextBlock Text="{x:Bind t:AppText.Get('web.notifications.preferences.nextUp')}" Style="{StaticResource PreferenceLabelStyle}" />
+                                                    <TextBlock Text="{x:Bind t:AppText.Get('web.notifications.preferences.nextUpDescription')}" Style="{StaticResource SiloCaptionTextStyle}" />
+                                                </StackPanel>
+                                                <ToggleSwitch HorizontalAlignment="Right" MinWidth="0" OnContent="" OffContent=""
+                                                              IsEnabled="{x:Bind ViewModel.Preferences.Enabled, Mode=OneWay}"
+                                                              IsOn="{x:Bind ViewModel.Preferences.NotifyNextUp, Mode=TwoWay}"
+                                                              AutomationProperties.Name="{x:Bind t:AppText.Get('web.notifications.preferences.nextUp')}" />
+                                            </Grid>
                                         </StackPanel>
-                                    </Grid>
-                                </Button>
-                                <Button Style="{StaticResource SiloIconButtonStyle}" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,8,8"
-                                        Command="{x:Bind MarkReadCommand}" CommandParameter="{x:Bind}" Visibility="{x:Bind IsUnread, Mode=OneWay}"
-                                        AutomationProperties.Name="{x:Bind t:AppText.Get('web.notifications.inbox.markRead')}"
-                                        ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.notifications.inbox.markRead')}">
-                                    <FontIcon Glyph="&#xE73E;" FontSize="12" />
-                                </Button>
-                            </Grid>
-                        </DataTemplate>
-                    </ItemsRepeater.ItemTemplate>
-                </ItemsRepeater>
-
-                <Button Content="{x:Bind t:AppText.Get('web.notifications.inbox.loadMore')}" Style="{StaticResource SiloSecondaryButtonStyle}" HorizontalAlignment="Center" Margin="0,8,0,0"
-                        Command="{x:Bind ViewModel.LoadMoreCommand}" Visibility="{x:Bind ViewModel.CanLoadMore, Mode=OneWay}" />
-            </StackPanel>
-
-            <!-- The Series view: the series that notify, then those that won't, as the web's NotifiedSeriesList. -->
-            <StackPanel Spacing="12" Visibility="{x:Bind ViewModel.IsSeriesView, Mode=OneWay}">
-                <!-- The web's intro, its Preferences a link that opens them: filled in code from the message. -->
-                <TextBlock x:Name="SeriesIntro" FontSize="14" Foreground="{StaticResource SiloMutedBrush}" TextWrapping="Wrap" Margin="12,0" />
-
-                <Grid ColumnSpacing="8" Margin="12,0">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="Auto" />
-                        <ColumnDefinition Width="Auto" />
-                    </Grid.ColumnDefinitions>
-                    <TextBox Text="{x:Bind ViewModel.Series.Search, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PlaceholderText="{x:Bind t:AppText.Get('web.notifications.series.search')}"
-                             AutomationProperties.Name="{x:Bind t:AppText.Get('web.notifications.series.search')}" MinHeight="36" Padding="34,7,8,7" VerticalContentAlignment="Center" CornerRadius="8" />
-                    <FontIcon Glyph="&#xE721;" FontSize="14" Margin="12,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center"
-                              Foreground="{StaticResource SiloMutedBrush}" IsHitTestVisible="False" />
-                    <DropDownButton Grid.Column="1" Style="{StaticResource SeriesMenuButtonStyle}" Content="{x:Bind ViewModel.Series.Reason.Label, Mode=OneWay}"
-                                    AutomationProperties.Name="{x:Bind t:AppText.Get('web.notifications.series.filterByReason')}">
-                        <DropDownButton.Flyout>
-                            <MenuFlyout x:Name="ReasonMenu" Placement="BottomEdgeAlignedRight" Opening="OnReasonMenuOpening" />
-                        </DropDownButton.Flyout>
-                    </DropDownButton>
-                    <DropDownButton Grid.Column="2" Style="{StaticResource SeriesMenuButtonStyle}" Content="{x:Bind ViewModel.Series.Sort.Label, Mode=OneWay}"
-                                    AutomationProperties.Name="{x:Bind t:AppText.Get('web.notifications.series.sort')}">
-                        <DropDownButton.Flyout>
-                            <MenuFlyout x:Name="SeriesSortMenu" Placement="BottomEdgeAlignedRight" Opening="OnSeriesSortMenuOpening" />
-                        </DropDownButton.Flyout>
-                    </DropDownButton>
-                </Grid>
-
-                <!-- "Muted Dark" with Undo, as the web's toast; or a mute that failed. -->
-                <Grid ColumnSpacing="8" Margin="12,0" Visibility="{x:Bind ViewModel.Series.HasNotice, Mode=OneWay}">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="Auto" />
-                        <ColumnDefinition Width="Auto" />
-                    </Grid.ColumnDefinitions>
-                    <TextBlock Text="{x:Bind ViewModel.Series.Notice, Mode=OneWay}" FontSize="14" TextWrapping="Wrap" VerticalAlignment="Center"
-                               Foreground="{x:Bind NoticeBrush(ViewModel.Series.NoticeFailed), Mode=OneWay}" />
-                    <Button Grid.Column="1" Content="{x:Bind t:AppText.Get('web.notifications.queries.undo')}" Style="{StaticResource SeriesSmallButtonStyle}" Command="{x:Bind ViewModel.Series.UndoCommand}"
-                            Visibility="{x:Bind ViewModel.Series.CanUndo, Mode=OneWay}" />
-                    <Button Grid.Column="2" Style="{StaticResource SiloIconButtonStyle}" Command="{x:Bind ViewModel.Series.DismissNoticeCommand}"
-                            AutomationProperties.Name="{x:Bind t:AppText.Get('granary.notice.dismiss')}" ToolTipService.ToolTip="{x:Bind t:AppText.Get('granary.notice.dismiss')}">
-                        <FontIcon Glyph="&#xE711;" FontSize="12" />
+                                        <TextBlock Text="{x:Bind ViewModel.Preferences.SaveError, Mode=OneWay}" Style="{StaticResource SiloCaptionTextStyle}"
+                                                   Foreground="{StaticResource SiloDestructiveBrush}" />
+                                        <StackPanel Spacing="12" Visibility="{x:Bind ViewModel.IsSeriesAvailable, Mode=OneWay}">
+                                            <Border Height="1" Background="{StaticResource SiloBorderBrush}" />
+                                            <HyperlinkButton Content="{x:Bind t:AppText.Get('web.notifications.preferences.seeSeries')}" Padding="0" FontSize="14"
+                                                             Foreground="{StaticResource SiloPrimaryBrush}" Click="OnSeeSeriesClick" />
+                                        </StackPanel>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Flyout>
+                        </Button.Flyout>
                     </Button>
-                </Grid>
+                    </StackPanel>
+                </controls:PageHeader.Actions>
+            </controls:PageHeader>
 
-                <ProgressRing IsActive="{x:Bind ViewModel.Series.IsLoading, Mode=OneWay}" Visibility="{x:Bind ViewModel.Series.IsLoading, Mode=OneWay}"
-                              Width="32" Height="32" Margin="0,48" HorizontalAlignment="Center" AutomationProperties.Name="{x:Bind t:AppText.Get('granary.notifications.seriesLoading')}" />
-                <StackPanel Visibility="{x:Bind ViewModel.Series.HasError, Mode=OneWay}" Orientation="Horizontal" Spacing="12" Margin="12,0">
-                    <TextBlock Text="{x:Bind SeriesLoadFailed}" FontSize="14" Foreground="{StaticResource SiloForegroundBrush}" VerticalAlignment="Center" />
-                    <Button Content="{x:Bind SeriesRetry}" Style="{StaticResource SeriesSmallButtonStyle}" Command="{x:Bind ViewModel.Series.LoadCommand}" />
-                </StackPanel>
-                <TextBlock Text="{x:Bind t:AppText.Get('web.notifications.series.noMatch')}" FontSize="14" Foreground="{StaticResource SiloMutedBrush}"
-                           HorizontalAlignment="Center" Margin="0,64" Visibility="{x:Bind ViewModel.Series.IsFilteredEmpty, Mode=OneWay}" />
-                <StackPanel Visibility="{x:Bind ViewModel.Series.IsBareEmpty, Mode=OneWay}" Spacing="10" Margin="0,80" HorizontalAlignment="Center">
-                    <FontIcon Glyph="&#xE7ED;" FontSize="40" Foreground="{StaticResource SiloMutedBrush}" Opacity="0.5" HorizontalAlignment="Center" />
-                    <TextBlock Text="{x:Bind t:AppText.Get('web.notifications.series.empty')}" FontSize="14" Foreground="{StaticResource SiloMutedBrush}" HorizontalAlignment="Center" />
-                    <TextBlock MaxWidth="380" Style="{StaticResource SiloCaptionTextStyle}" TextAlignment="Center" TextWrapping="Wrap" HorizontalAlignment="Center"
-                               Text="{x:Bind t:AppText.Get('web.notifications.series.emptyHint')}" />
-                </StackPanel>
+            <StackPanel x:Name="Column" Spacing="16" HorizontalAlignment="Left" SizeChanged="OnColumnSizeChanged">
+                <controls:PillChoices ItemsSource="{x:Bind ViewModel.Filters, Mode=OneWay}" SelectedItem="{x:Bind ViewModel.SelectedFilter, Mode=TwoWay}"
+                                      AutomationProperties.Name="{x:Bind t:AppText.Get('granary.notifications.filtersName')}" />
 
-                <!-- Other filters or a mute being read: the lists stay, dimmed, until the new ones come. -->
-                <StackPanel Visibility="{x:Bind ViewModel.Series.IsReady, Mode=OneWay}" Opacity="{x:Bind Dimmed(ViewModel.Series.IsRefreshing), Mode=OneWay}">
-                    <ItemsRepeater ItemsSource="{x:Bind ViewModel.Series.Notifying}" ItemTemplate="{StaticResource NotifiedSeriesRowTemplate}">
+                <StackPanel Spacing="16" Visibility="{x:Bind ViewModel.IsInboxView, Mode=OneWay}">
+                    <TextBlock Text="{x:Bind ViewModel.MarkAllError, Mode=OneWay}" Style="{StaticResource SiloBodyTextStyle}" Foreground="{StaticResource SiloDestructiveBrush}"
+                               TextWrapping="Wrap" Visibility="{x:Bind ViewModel.HasMarkAllFailed, Mode=OneWay}" />
+                    <TextBlock Text="{x:Bind ViewModel.Notice, Mode=OneWay}" Style="{StaticResource SiloCaptionTextStyle}"
+                               Visibility="{x:Bind ViewModel.HasNotice, Mode=OneWay}" />
+
+                    <ProgressRing IsActive="{x:Bind ViewModel.IsLoading, Mode=OneWay}" Visibility="{x:Bind ViewModel.IsLoading, Mode=OneWay}"
+                                  Width="32" Height="32" Margin="0,48" HorizontalAlignment="Center" AutomationProperties.Name="{x:Bind t:AppText.Get('granary.notifications.loading')}" />
+                    <StackPanel Visibility="{x:Bind ViewModel.HasError, Mode=OneWay}" Spacing="12" Margin="0,24" HorizontalAlignment="Center">
+                        <TextBlock Text="{x:Bind InboxLoadFailed}" Style="{StaticResource SiloBodyTextStyle}" HorizontalAlignment="Center" />
+                        <Button Content="{x:Bind InboxReload}" Style="{StaticResource SiloSecondaryButtonStyle}" HorizontalAlignment="Center"
+                                Command="{x:Bind ViewModel.LoadCommand}" />
+                    </StackPanel>
+                    <StackPanel Visibility="{x:Bind ViewModel.IsEmpty, Mode=OneWay}" Spacing="10" Margin="0,64" HorizontalAlignment="Center">
+                        <FontIcon Glyph="&#xE7ED;" FontSize="40" Foreground="{StaticResource SiloMutedBrush}" Opacity="0.5" HorizontalAlignment="Center" />
+                        <TextBlock Text="{x:Bind ViewModel.EmptyTitle, Mode=OneWay}" Style="{StaticResource SiloBodyTextStyle}" Foreground="{StaticResource SiloMutedBrush}"
+                                   HorizontalAlignment="Center" />
+                        <TextBlock MaxWidth="380" Style="{StaticResource SiloCaptionTextStyle}" TextAlignment="Center" TextWrapping="Wrap" HorizontalAlignment="Center"
+                                   Text="{x:Bind t:AppText.Get('web.notifications.inbox.emptyHint')}" />
+                        <HyperlinkButton Content="{x:Bind t:AppText.Get('web.notifications.inbox.seeSeriesCanNotify')}" FontSize="13" HorizontalAlignment="Center" Foreground="{StaticResource SiloPrimaryBrush}"
+                                         Command="{x:Bind ViewModel.ShowSeriesCommand}" Visibility="{x:Bind ViewModel.IsSeriesAvailable, Mode=OneWay}" />
+                    </StackPanel>
+
+                    <ItemsRepeater ItemsSource="{x:Bind ViewModel.Rows}">
                         <ItemsRepeater.Layout>
                             <StackLayout Spacing="4" />
                         </ItemsRepeater.Layout>
+                        <ItemsRepeater.ItemTemplate>
+                            <DataTemplate x:DataType="vm:NotificationRowViewModel">
+                                <Grid>
+                                    <Button HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Padding="12" CornerRadius="12" BorderThickness="0"
+                                            Background="{x:Bind views:NotificationsPage.RowBackground(IsUnread), Mode=OneWay}"
+                                            Command="{x:Bind OpenCommand}" CommandParameter="{x:Bind}" IsEnabled="{x:Bind CanOpen}"
+                                            AutomationProperties.Name="{x:Bind AccessibleName, Mode=OneWay}">
+                                        <Grid ColumnSpacing="12">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <Border Width="44" Height="64" CornerRadius="6" Background="#1AFFFFFF" VerticalAlignment="Top">
+                                                <Image Source="{x:Bind views:NotificationsPage.Poster(PosterUrl)}" Stretch="UniformToFill" />
+                                            </Border>
+                                            <StackPanel Grid.Column="1" Spacing="2">
+                                                <!-- Margins, not column spacing: a read entry's title starts where its text does. -->
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="Auto" />
+                                                        <ColumnDefinition Width="*" />
+                                                        <ColumnDefinition Width="Auto" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <Ellipse Width="8" Height="8" Margin="0,0,8,0" Fill="{StaticResource SiloPrimaryBrush}" VerticalAlignment="Center"
+                                                             Visibility="{x:Bind IsUnread, Mode=OneWay}" />
+                                                    <TextBlock Grid.Column="1" Text="{x:Bind Title}" FontSize="14" TextTrimming="CharacterEllipsis"
+                                                               FontFamily="{x:Bind views:NotificationsPage.TitleFont(IsUnread), Mode=OneWay}"
+                                                               Foreground="{StaticResource SiloForegroundBrush}" />
+                                                    <TextBlock Grid.Column="2" Text="{x:Bind When}" Margin="8,0,0,0" Style="{StaticResource SiloCaptionTextStyle}" VerticalAlignment="Center" />
+                                                </Grid>
+                                                <TextBlock Text="{x:Bind Description}" FontSize="14" Foreground="{StaticResource SiloMutedBrush}" TextTrimming="CharacterEllipsis" />
+                                                <ItemsRepeater ItemsSource="{x:Bind Reasons}" Margin="0,4,0,0" Visibility="{x:Bind HasReasons}">
+                                                    <ItemsRepeater.Layout>
+                                                        <controls:WrapLayout HorizontalSpacing="4" VerticalSpacing="4" />
+                                                    </ItemsRepeater.Layout>
+                                                    <ItemsRepeater.ItemTemplate>
+                                                        <DataTemplate x:DataType="x:String">
+                                                            <Border Padding="8,2,8,3" CornerRadius="9" Background="#1FFFFFFF">
+                                                                <TextBlock Text="{x:Bind}" FontSize="10" FontFamily="{StaticResource SiloFontMedium}" FontWeight="Medium"
+                                                                           Foreground="{StaticResource SiloMutedBrush}" />
+                                                            </Border>
+                                                        </DataTemplate>
+                                                    </ItemsRepeater.ItemTemplate>
+                                                </ItemsRepeater>
+                                            </StackPanel>
+                                        </Grid>
+                                    </Button>
+                                    <Button Style="{StaticResource SiloIconButtonStyle}" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,8,8"
+                                            Command="{x:Bind MarkReadCommand}" CommandParameter="{x:Bind}" Visibility="{x:Bind IsUnread, Mode=OneWay}"
+                                            AutomationProperties.Name="{x:Bind t:AppText.Get('web.notifications.inbox.markRead')}"
+                                            ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.notifications.inbox.markRead')}">
+                                        <FontIcon Glyph="&#xE73E;" FontSize="12" />
+                                    </Button>
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsRepeater.ItemTemplate>
                     </ItemsRepeater>
-                    <StackPanel Visibility="{x:Bind ViewModel.Series.ShowsSilenced, Mode=OneWay}" Margin="0,24,0,0" Spacing="4">
-                        <Grid ColumnSpacing="8" Margin="12,0,0,0">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="Auto" />
-                                <ColumnDefinition Width="*" />
-                            </Grid.ColumnDefinitions>
-                            <TextBlock Text="{x:Bind t:AppText.Get('web.notifications.series.wontNotify')}" FontSize="12" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold"
-                                       Foreground="{StaticResource SiloMutedBrush}" AutomationProperties.HeadingLevel="Level2" />
-                            <Border Grid.Column="1" Height="1" Background="{StaticResource SiloBorderBrush}" VerticalAlignment="Center" />
-                        </Grid>
-                        <ItemsRepeater ItemsSource="{x:Bind ViewModel.Series.Silenced}" ItemTemplate="{StaticResource NotifiedSeriesRowTemplate}">
+
+                    <Button Content="{x:Bind t:AppText.Get('web.notifications.inbox.loadMore')}" Style="{StaticResource SiloSecondaryButtonStyle}" HorizontalAlignment="Center" Margin="0,8,0,0"
+                            Command="{x:Bind ViewModel.LoadMoreCommand}" Visibility="{x:Bind ViewModel.CanLoadMore, Mode=OneWay}" />
+                </StackPanel>
+
+                <!-- The Series view: the series that notify, then those that won't, as the web's NotifiedSeriesList. -->
+                <StackPanel Spacing="12" Visibility="{x:Bind ViewModel.IsSeriesView, Mode=OneWay}">
+                    <!-- The web's intro, its Preferences a link that opens them: filled in code from the message. -->
+                    <TextBlock x:Name="SeriesIntro" FontSize="14" Foreground="{StaticResource SiloMutedBrush}" TextWrapping="Wrap" Margin="12,0" />
+
+                    <Grid ColumnSpacing="8" Margin="12,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBox Text="{x:Bind ViewModel.Series.Search, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PlaceholderText="{x:Bind t:AppText.Get('web.notifications.series.search')}"
+                                 AutomationProperties.Name="{x:Bind t:AppText.Get('web.notifications.series.search')}" MinHeight="36" Padding="34,7,8,7" VerticalContentAlignment="Center" CornerRadius="8" />
+                        <FontIcon Glyph="&#xE721;" FontSize="14" Margin="12,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center"
+                                  Foreground="{StaticResource SiloMutedBrush}" IsHitTestVisible="False" />
+                        <DropDownButton Grid.Column="1" Style="{StaticResource SeriesMenuButtonStyle}" Content="{x:Bind ViewModel.Series.Reason.Label, Mode=OneWay}"
+                                        AutomationProperties.Name="{x:Bind t:AppText.Get('web.notifications.series.filterByReason')}">
+                            <DropDownButton.Flyout>
+                                <MenuFlyout x:Name="ReasonMenu" Placement="BottomEdgeAlignedRight" Opening="OnReasonMenuOpening" />
+                            </DropDownButton.Flyout>
+                        </DropDownButton>
+                        <DropDownButton Grid.Column="2" Style="{StaticResource SeriesMenuButtonStyle}" Content="{x:Bind ViewModel.Series.Sort.Label, Mode=OneWay}"
+                                        AutomationProperties.Name="{x:Bind t:AppText.Get('web.notifications.series.sort')}">
+                            <DropDownButton.Flyout>
+                                <MenuFlyout x:Name="SeriesSortMenu" Placement="BottomEdgeAlignedRight" Opening="OnSeriesSortMenuOpening" />
+                            </DropDownButton.Flyout>
+                        </DropDownButton>
+                    </Grid>
+
+                    <!-- "Muted Dark" with Undo, as the web's toast; or a mute that failed. -->
+                    <Grid ColumnSpacing="8" Margin="12,0" Visibility="{x:Bind ViewModel.Series.HasNotice, Mode=OneWay}">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="{x:Bind ViewModel.Series.Notice, Mode=OneWay}" FontSize="14" TextWrapping="Wrap" VerticalAlignment="Center"
+                                   Foreground="{x:Bind NoticeBrush(ViewModel.Series.NoticeFailed), Mode=OneWay}" />
+                        <Button Grid.Column="1" Content="{x:Bind t:AppText.Get('web.notifications.queries.undo')}" Style="{StaticResource SeriesSmallButtonStyle}" Command="{x:Bind ViewModel.Series.UndoCommand}"
+                                Visibility="{x:Bind ViewModel.Series.CanUndo, Mode=OneWay}" />
+                        <Button Grid.Column="2" Style="{StaticResource SiloIconButtonStyle}" Command="{x:Bind ViewModel.Series.DismissNoticeCommand}"
+                                AutomationProperties.Name="{x:Bind t:AppText.Get('granary.notice.dismiss')}" ToolTipService.ToolTip="{x:Bind t:AppText.Get('granary.notice.dismiss')}">
+                            <FontIcon Glyph="&#xE711;" FontSize="12" />
+                        </Button>
+                    </Grid>
+
+                    <ProgressRing IsActive="{x:Bind ViewModel.Series.IsLoading, Mode=OneWay}" Visibility="{x:Bind ViewModel.Series.IsLoading, Mode=OneWay}"
+                                  Width="32" Height="32" Margin="0,48" HorizontalAlignment="Center" AutomationProperties.Name="{x:Bind t:AppText.Get('granary.notifications.seriesLoading')}" />
+                    <StackPanel Visibility="{x:Bind ViewModel.Series.HasError, Mode=OneWay}" Orientation="Horizontal" Spacing="12" Margin="12,0">
+                        <TextBlock Text="{x:Bind SeriesLoadFailed}" FontSize="14" Foreground="{StaticResource SiloForegroundBrush}" VerticalAlignment="Center" />
+                        <Button Content="{x:Bind SeriesRetry}" Style="{StaticResource SeriesSmallButtonStyle}" Command="{x:Bind ViewModel.Series.LoadCommand}" />
+                    </StackPanel>
+                    <TextBlock Text="{x:Bind t:AppText.Get('web.notifications.series.noMatch')}" FontSize="14" Foreground="{StaticResource SiloMutedBrush}"
+                               HorizontalAlignment="Center" Margin="0,64" Visibility="{x:Bind ViewModel.Series.IsFilteredEmpty, Mode=OneWay}" />
+                    <StackPanel Visibility="{x:Bind ViewModel.Series.IsBareEmpty, Mode=OneWay}" Spacing="10" Margin="0,80" HorizontalAlignment="Center">
+                        <FontIcon Glyph="&#xE7ED;" FontSize="40" Foreground="{StaticResource SiloMutedBrush}" Opacity="0.5" HorizontalAlignment="Center" />
+                        <TextBlock Text="{x:Bind t:AppText.Get('web.notifications.series.empty')}" FontSize="14" Foreground="{StaticResource SiloMutedBrush}" HorizontalAlignment="Center" />
+                        <TextBlock MaxWidth="380" Style="{StaticResource SiloCaptionTextStyle}" TextAlignment="Center" TextWrapping="Wrap" HorizontalAlignment="Center"
+                                   Text="{x:Bind t:AppText.Get('web.notifications.series.emptyHint')}" />
+                    </StackPanel>
+
+                    <!-- Other filters or a mute being read: the lists stay, dimmed, until the new ones come. -->
+                    <StackPanel Visibility="{x:Bind ViewModel.Series.IsReady, Mode=OneWay}" Opacity="{x:Bind Dimmed(ViewModel.Series.IsRefreshing), Mode=OneWay}">
+                        <ItemsRepeater ItemsSource="{x:Bind ViewModel.Series.Notifying}" ItemTemplate="{StaticResource NotifiedSeriesRowTemplate}">
                             <ItemsRepeater.Layout>
                                 <StackLayout Spacing="4" />
                             </ItemsRepeater.Layout>
                         </ItemsRepeater>
-                    </StackPanel>
-                    <ProgressRing IsActive="{x:Bind ViewModel.Series.IsLoadingMore, Mode=OneWay}" Visibility="{x:Bind ViewModel.Series.IsLoadingMore, Mode=OneWay}"
-                                  Width="24" Height="24" Margin="0,16" HorizontalAlignment="Center" AutomationProperties.Name="{x:Bind t:AppText.Get('web.common.ui.loadMore.loading')}" />
-                    <StackPanel Visibility="{x:Bind ViewModel.Series.HasLoadMoreError, Mode=OneWay}" Spacing="12" Margin="0,24" HorizontalAlignment="Center">
-                        <TextBlock Text="{x:Bind ViewModel.Series.LoadMoreError, Mode=OneWay}" FontSize="14" Foreground="{StaticResource SiloMutedBrush}"
-                                   HorizontalAlignment="Center" />
-                        <Button Content="{x:Bind t:AppText.Get('common.tryAgain')}" Style="{StaticResource SeriesSmallButtonStyle}" HorizontalAlignment="Center"
-                                Command="{x:Bind ViewModel.Series.LoadMoreCommand}" />
+                        <StackPanel Visibility="{x:Bind ViewModel.Series.ShowsSilenced, Mode=OneWay}" Margin="0,24,0,0" Spacing="4">
+                            <Grid ColumnSpacing="8" Margin="12,0,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="{x:Bind t:AppText.Get('web.notifications.series.wontNotify')}" FontSize="12" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold"
+                                           Foreground="{StaticResource SiloMutedBrush}" AutomationProperties.HeadingLevel="Level2" />
+                                <Border Grid.Column="1" Height="1" Background="{StaticResource SiloBorderBrush}" VerticalAlignment="Center" />
+                            </Grid>
+                            <ItemsRepeater ItemsSource="{x:Bind ViewModel.Series.Silenced}" ItemTemplate="{StaticResource NotifiedSeriesRowTemplate}">
+                                <ItemsRepeater.Layout>
+                                    <StackLayout Spacing="4" />
+                                </ItemsRepeater.Layout>
+                            </ItemsRepeater>
+                        </StackPanel>
+                        <ProgressRing IsActive="{x:Bind ViewModel.Series.IsLoadingMore, Mode=OneWay}" Visibility="{x:Bind ViewModel.Series.IsLoadingMore, Mode=OneWay}"
+                                      Width="24" Height="24" Margin="0,16" HorizontalAlignment="Center" AutomationProperties.Name="{x:Bind t:AppText.Get('web.common.ui.loadMore.loading')}" />
+                        <StackPanel Visibility="{x:Bind ViewModel.Series.HasLoadMoreError, Mode=OneWay}" Spacing="12" Margin="0,24" HorizontalAlignment="Center">
+                            <TextBlock Text="{x:Bind ViewModel.Series.LoadMoreError, Mode=OneWay}" FontSize="14" Foreground="{StaticResource SiloMutedBrush}"
+                                       HorizontalAlignment="Center" />
+                            <Button Content="{x:Bind t:AppText.Get('common.tryAgain')}" Style="{StaticResource SeriesSmallButtonStyle}" HorizontalAlignment="Center"
+                                    Command="{x:Bind ViewModel.Series.LoadMoreCommand}" />
+                        </StackPanel>
                     </StackPanel>
                 </StackPanel>
             </StackPanel>

@@ -62,6 +62,7 @@ public sealed class ShuffleEntryTests
     {
         _harness.Silo.On(HttpMethod.Post, "api/v2/shuffles", ScriptedSilo.Json(HttpStatusCode.Created, LibraryPayloads.Shuffle));
         _harness.Answer("api/v2/collections/19", ScriptedSilo.Problem(404, "not_found"));
+        _harness.Answer("api/v2/collections/server", """{ "libraries": [] }""");
         var page = WatchlistTitlesViewModelTests.CreateList(_harness, _harness.ViewerState);
         await page.ShowCollectionAsync(new CollectionRouteParameter(kind, "19", "Rainy days"));
 

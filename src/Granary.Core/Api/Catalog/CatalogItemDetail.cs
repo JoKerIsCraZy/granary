@@ -9,6 +9,8 @@ namespace Granary.Core.Api.Catalog;
 /// </summary>
 public sealed record CatalogItemDetail : CatalogItemBase
 {
+    public MangaDetail? Manga { get; init; }
+
     public string? OriginalTitle { get; init; }
 
     /// <summary>The item's TMDB id, digits as a string; absent for an item TMDB does not know (the Discord status's link and poster).</summary>
@@ -202,3 +204,7 @@ public sealed record ItemVideo(string Kind, string Site, string SiteKey, bool Is
 
 /// <summary>A local extra. Its <see cref="FileId"/> is an integer on the wire, unlike other ids (docs/api-contract.md, 7.9).</summary>
 public sealed record ItemExtra(string ContentId, string Kind, string? Title, long? DurationSeconds, long? FileId, string? StillUrl, string? StillThumbhash);
+
+/// <summary>Manga chapters are separate ebook content ids in the order supplied by Silo.</summary>
+public sealed record MangaDetail(IReadOnlyList<MangaChapter> Chapters);
+public sealed record MangaChapter(string ContentId, string Title, double? ChapterIndex, string? Volume, bool Read, double? Progress);
