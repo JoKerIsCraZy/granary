@@ -1675,6 +1675,18 @@
       "value": "媒体卡片"
     }
   ],
+  "settingsManifest.ui.card_unstarted_episode_counts.description": [
+    {
+      "type": 0,
+      "value": "在你开始观看前，在剧集或季的海报上显示其集数。"
+    }
+  ],
+  "settingsManifest.ui.card_unstarted_episode_counts.label": [
+    {
+      "type": 0,
+      "value": "未开始剧集的集数"
+    }
+  ],
   "settingsManifest.ui.date_format.option.auto": [
     {
       "type": 0,
@@ -43566,6 +43578,12 @@
       "value": "要重置徽章吗？"
     }
   ],
+  "web.settings.cardOverlay.saveFailed": [
+    {
+      "type": 0,
+      "value": "无法保存此设置项"
+    }
+  ],
   "web.settings.cardOverlay.showBadges": [
     {
       "type": 0,
@@ -43614,6 +43632,12 @@
     {
       "type": 0,
       "value": "徽章时隐藏。"
+    }
+  ],
+  "web.settings.cardOverlay.unstartedCountsLoadFailed": [
+    {
+      "type": 0,
+      "value": "无法加载此设置项。请刷新页面重试。"
     }
   ],
   "web.settings.currentProfileLink.caption": [

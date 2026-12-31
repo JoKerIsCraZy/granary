@@ -1711,6 +1711,18 @@
       "value": "Cartes de médias"
     }
   ],
+  "settingsManifest.ui.card_unstarted_episode_counts.description": [
+    {
+      "type": 0,
+      "value": "Affiche le nombre d’épisodes d’une série ou d’une saison sur son affiche avant que vous commenciez à la regarder."
+    }
+  ],
+  "settingsManifest.ui.card_unstarted_episode_counts.label": [
+    {
+      "type": 0,
+      "value": "Nombre d’épisodes des séries non commencées"
+    }
+  ],
   "settingsManifest.ui.date_format.option.auto": [
     {
       "type": 0,
@@ -51220,6 +51232,12 @@
       "value": "Réinitialiser les badges ?"
     }
   ],
+  "web.settings.cardOverlay.saveFailed": [
+    {
+      "type": 0,
+      "value": "Impossible d’enregistrer ce paramètre"
+    }
+  ],
   "web.settings.cardOverlay.showBadges": [
     {
       "type": 0,
@@ -51268,6 +51286,12 @@
     {
       "type": 0,
       "value": " est activé."
+    }
+  ],
+  "web.settings.cardOverlay.unstartedCountsLoadFailed": [
+    {
+      "type": 0,
+      "value": "Impossible de charger ce paramètre. Actualisez la page pour réessayer."
     }
   ],
   "web.settings.currentProfileLink.caption": [

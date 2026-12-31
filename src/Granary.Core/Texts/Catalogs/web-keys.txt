@@ -351,6 +351,8 @@ settingsManifest.ui.app_language.label
 settingsManifest.ui.app_language.unsetLabel
 settingsManifest.ui.card_presentation.description
 settingsManifest.ui.card_presentation.label
+settingsManifest.ui.card_unstarted_episode_counts.description
+settingsManifest.ui.card_unstarted_episode_counts.label
 settingsManifest.ui.date_format.option.auto
 settingsManifest.ui.high_contrast.description
 settingsManifest.ui.high_contrast.label
@@ -5858,11 +5860,13 @@ web.settings.cardOverlay.positionHint
 web.settings.cardOverlay.resetBadges
 web.settings.cardOverlay.resetBadgesConfirmDescription
 web.settings.cardOverlay.resetBadgesConfirmTitle
+web.settings.cardOverlay.saveFailed
 web.settings.cardOverlay.showBadges
 web.settings.cardOverlay.showIcon
 web.settings.cardOverlay.someOn
 web.settings.cardOverlay.style
 web.settings.cardOverlay.suppressedHint
+web.settings.cardOverlay.unstartedCountsLoadFailed
 web.settings.currentProfileLink.caption
 web.settings.device.changedCount
 web.settings.device.empty

@@ -67,8 +67,10 @@ skips), `SiloPlayerIconButtonStyle` (bare icon: mute, full screen) and `SiloPlay
   emerald circle (`#10B981`, white 35 % edge) with a black check (white on that green is under 3:1), and a series or
   season that is started but not finished the episodes left in its place (`user_state.watched_count` and
   `unplayed_count`, a season's from its rollup: a pill, black 65 % with a white 20 % edge, the number Bold;
-  read as "4 episodes left"); one not begun has neither, so a library of new shows is not covered in numbers. It is no
-  setting and shows whether or not badges are on; a wide card (Continue Watching, Next Up) and an episode's still have
+  read as "4 episodes left"); one not begun has neither, so a library of new shows is not covered in numbers, unless the
+  profile turned on "Episode counts on unstarted shows" (Settings → Navigation & Cards → Badges;
+  `ui.card_unstarted_episode_counts`), which shows all its episodes in the same pill. The status shows whether or not
+  badges are on; a wide card (Continue Watching, Next Up) and an episode's still have
   the mark alone, never a count. Its sizes follow the artwork within bounds (`WatchStatusLook`), whatever the badges'
   scale: the mark 16–20 px on a poster (11 % of its width) and 18–24 px on a wide card (12.5 % of its height), the check
   70 % of it; the pill 20–24 px high (14 % of the width) with 11–13 px digits (8.5 %); 5–9 px from the edges (4.5 % of the
@@ -1855,8 +1857,11 @@ entry is chosen, and a controller's bumpers, which go from the chosen entry, do 
   server shows the web's panel instead of the buttons ("Couldn't load your poster settings", "Your server needs an
   update"), and a value of this PC's own its notice with "Use synced desktop settings". Then Badges,
   with Reset beside the title while the profile has its own (asks first: "Reset badges?"). "Show badges on posters";
-  while on, Style as 112 px tiles, in more rows where one is too narrow, each with its "4K" on a dark slate (the chosen
-  one outlined and tinted in the accent; Plate and Edge band only on a server that takes them), then the categories as a flat accordion (Media Info, Ratings & Certifications, Content Metadata, Status &
+  under it "Episode counts on unstarted shows", which stays while badges are off: without its switch until the profile's
+  choice is read, "Couldn't load this setting. Refresh the page to try again." when it cannot be, and no row on a server
+  from before the setting; while badges are on, Style as 112 px tiles, in more rows where one is too narrow, each with its "4K" on
+  a dark slate (the chosen one outlined and tinted in the accent; Plate and Edge band only on a server that takes them), then
+  the categories as a flat accordion (Media Info, Ratings & Certifications, Content Metadata, Status &
   Awards), each header saying "None on" or "2 of 5 on" with a chevron, its rows flush with it between hairlines: name,
   description, a muted italic hint (hidden by a combined badge, or, for Show Status, data still to
   come), Adjust while on, and the switch. Adjust opens a popover (`SiloSettingsPopoverStyle`): Position, the place on an
