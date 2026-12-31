@@ -64,13 +64,13 @@
                 </Border>
             </Grid>
             <!-- Narrower than the time column: how long is left leads the second line, over a bar of its own. -->
-            <Grid ColumnSpacing="6">
+            <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="*" />
                 </Grid.ColumnDefinitions>
                 <Grid x:Name="NarrowLeft" Visibility="Collapsed">
-                    <TextBlock Text="{x:Bind Card.Text.TimeLeft, Mode=OneWay}" Visibility="{x:Bind Card.Text.HasTimeLeft, Mode=OneWay}" FontSize="12" LineHeight="16"
+                    <TextBlock Margin="0,0,6,0" Text="{x:Bind Card.Text.TimeLeft, Mode=OneWay}" Visibility="{x:Bind Card.Text.HasTimeLeft, Mode=OneWay}" FontSize="12" LineHeight="16"
                                FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" Foreground="{StaticResource SiloForegroundBrush}" />
                 </Grid>
                 <TextBlock Grid.Column="1" Text="{x:Bind Card.Text.SecondLine, Mode=OneWay}" Visibility="{x:Bind Card.Text.HasSecondLine, Mode=OneWay}"

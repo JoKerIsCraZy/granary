@@ -16,22 +16,27 @@
     Background="{StaticResource SiloBackgroundBrush}">
 
     <Page.Resources>
-        <!-- The web's chip: rounded-full px-3 py-2 13 px semibold; its fill says whether it is in use. -->
-        <Style x:Key="LiveTvChipStyle" TargetType="Button" BasedOn="{StaticResource SiloTvButtonStyle}">
-            <Setter Property="Padding" Value="12,0" />
-            <Setter Property="MinHeight" Value="36" />
-        </Style>
-        <!-- The web's small ghost button, and one of the three layouts. -->
-        <Style x:Key="LiveTvGhostButtonStyle" TargetType="Button" BasedOn="{StaticResource SiloTvButtonStyle}">
-            <Setter Property="Padding" Value="10,0" />
-            <Setter Property="MinHeight" Value="32" />
-            <Setter Property="FontSize" Value="14" />
-            <Setter Property="Foreground" Value="{StaticResource SiloForegroundBrush}" />
-        </Style>
-        <Style x:Key="LiveTvLayoutButtonStyle" TargetType="Button" BasedOn="{StaticResource SiloTvButtonStyle}">
-            <Setter Property="Padding" Value="10,0" />
-            <Setter Property="MinHeight" Value="36" />
-        </Style>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="ms-appx:///Themes/SiloField.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <!-- The web's chip: rounded-full px-3 py-2 13 px semibold; its fill says whether it is in use. -->
+            <Style x:Key="LiveTvChipStyle" TargetType="Button" BasedOn="{StaticResource SiloTvButtonStyle}">
+                <Setter Property="Padding" Value="12,0" />
+                <Setter Property="MinHeight" Value="36" />
+            </Style>
+            <!-- The web's small ghost button, and one of the three layouts. -->
+            <Style x:Key="LiveTvGhostButtonStyle" TargetType="Button" BasedOn="{StaticResource SiloTvButtonStyle}">
+                <Setter Property="Padding" Value="10,0" />
+                <Setter Property="MinHeight" Value="32" />
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="Foreground" Value="{StaticResource SiloForegroundBrush}" />
+            </Style>
+            <Style x:Key="LiveTvLayoutButtonStyle" TargetType="Button" BasedOn="{StaticResource SiloTvButtonStyle}">
+                <Setter Property="Padding" Value="10,0" />
+                <Setter Property="MinHeight" Value="36" />
+            </Style>
+        </ResourceDictionary>
     </Page.Resources>
 
     <Page.KeyboardAccelerators>
