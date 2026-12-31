@@ -24443,12 +24443,6 @@
       "value": "Could not load catalog results."
     }
   ],
-  "web.catalog.page.catalogSubtitle": [
-    {
-      "type": 0,
-      "value": "Refine the archive by type, era, rating, or genre."
-    }
-  ],
   "web.catalog.page.clearSelection": [
     {
       "type": 0,
@@ -24467,12 +24461,6 @@
       "value": "Favorites"
     }
   ],
-  "web.catalog.page.favoritesSubtitle": [
-    {
-      "type": 0,
-      "value": "Movies and shows you've marked as favorites."
-    }
-  ],
   "web.catalog.page.history": [
     {
       "type": 0,
@@ -24489,12 +24477,6 @@
     {
       "type": 0,
       "value": "Watch History"
-    }
-  ],
-  "web.catalog.page.historySubtitle": [
-    {
-      "type": 0,
-      "value": "Everything you've recently watched."
     }
   ],
   "web.catalog.page.people": [
@@ -24547,32 +24529,6 @@
             {
               "type": 0,
               "value": " results"
-            }
-          ]
-        }
-      },
-      "offset": 0,
-      "pluralType": "cardinal"
-    }
-  ],
-  "web.catalog.page.resultNoun": [
-    {
-      "type": 6,
-      "value": "count",
-      "options": {
-        "one": {
-          "value": [
-            {
-              "type": 0,
-              "value": "result"
-            }
-          ]
-        },
-        "other": {
-          "value": [
-            {
-              "type": 0,
-              "value": "results"
             }
           ]
         }
@@ -24697,12 +24653,6 @@
     {
       "type": 0,
       "value": "Watchlist"
-    }
-  ],
-  "web.catalog.page.watchlistSubtitle": [
-    {
-      "type": 0,
-      "value": "Things you've saved to watch later."
     }
   ],
   "web.catalog.rules.amount": [

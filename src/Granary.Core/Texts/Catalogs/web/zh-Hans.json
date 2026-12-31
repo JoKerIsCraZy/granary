@@ -22186,12 +22186,6 @@
       "value": "无法加载目录结果。"
     }
   ],
-  "web.catalog.page.catalogSubtitle": [
-    {
-      "type": 0,
-      "value": "按类型、年代、评分或类别筛选片库。"
-    }
-  ],
   "web.catalog.page.clearSelection": [
     {
       "type": 0,
@@ -22210,12 +22204,6 @@
       "value": "收藏"
     }
   ],
-  "web.catalog.page.favoritesSubtitle": [
-    {
-      "type": 0,
-      "value": "你收藏的电影和剧集。"
-    }
-  ],
   "web.catalog.page.history": [
     {
       "type": 0,
@@ -22232,12 +22220,6 @@
     {
       "type": 0,
       "value": "观看记录"
-    }
-  ],
-  "web.catalog.page.historySubtitle": [
-    {
-      "type": 0,
-      "value": "你最近观看的所有内容。"
     }
   ],
   "web.catalog.page.people": [
@@ -22275,24 +22257,6 @@
               "type": 1,
               "value": "shown"
             },
-            {
-              "type": 0,
-              "value": "个结果"
-            }
-          ]
-        }
-      },
-      "offset": 0,
-      "pluralType": "cardinal"
-    }
-  ],
-  "web.catalog.page.resultNoun": [
-    {
-      "type": 6,
-      "value": "count",
-      "options": {
-        "other": {
-          "value": [
             {
               "type": 0,
               "value": "个结果"
@@ -22412,12 +22376,6 @@
     {
       "type": 0,
       "value": "待看清单"
-    }
-  ],
-  "web.catalog.page.watchlistSubtitle": [
-    {
-      "type": 0,
-      "value": "你保存以便稍后观看的内容。"
     }
   ],
   "web.catalog.rules.amount": [
