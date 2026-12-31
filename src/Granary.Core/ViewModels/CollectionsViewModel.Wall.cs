@@ -76,7 +76,7 @@ public sealed partial class CollectionsViewModel
         {
             return;
         }
-        if (_personal.Contains(card.Id))
+        if (card.Type == CollectionCards.PersonalType)
         {
             _navigation.NavigateTo(AppRoute.Collection, new CollectionRouteParameter(CatalogSources.UserCollection, card.Id, card.Title));
         }
@@ -196,17 +196,19 @@ public sealed partial class CollectionsViewModel
         {
             Wall.Clear();
         }
-        var wanted = cards.Select(card => card.Id).ToHashSet(StringComparer.Ordinal);
+        // By type too: a personal collection and a server's can have the same id.
+        static (string Type, string Id) KeyOf(MediaCard card) => (card.Type, card.Id);
+        var wanted = cards.Select(KeyOf).ToHashSet();
         for (int i = Wall.Count - 1; i >= 0; i--)
         {
-            if (!wanted.Contains(Wall[i].Id))
+            if (!wanted.Contains(KeyOf(Wall[i])))
             {
                 Wall.RemoveAt(i);
             }
         }
         for (int i = 0; i < cards.Count; i++)
         {
-            if (i >= Wall.Count || Wall[i].Id != cards[i].Id)
+            if (i >= Wall.Count || KeyOf(Wall[i]) != KeyOf(cards[i]))
             {
                 Wall.Insert(i, cards[i]);
             }

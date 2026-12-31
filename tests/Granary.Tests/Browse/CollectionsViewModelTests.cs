@@ -184,6 +184,25 @@ public sealed class CollectionsViewModelTests
             Assert.Single(_harness.Navigation.Navigations));
     }
 
+    // The server keeps personal and library collections apart, so nothing stops both from having one id.
+    [Fact]
+    public async Task AServerCollectionWithAnOwnOnesId_IsACardOfItsOwn_WithoutItsMenu()
+    {
+        _harness.Answer(ServerPath, CollectionPayloads.Server.Replace("\"id\": \"s1\"", "\"id\": \"u1\"", StringComparison.Ordinal));
+        var page = await LoadedAsync();
+        var winners = page.Wall.Single(c => c.Title == "Oscar Winners");
+
+        page.OpenCommand.Execute(winners);
+
+        Assert.Equal((AppRoute.Collection, (object?)new CollectionRouteParameter(CatalogSources.LibraryCollection, "u1", "Oscar Winners", "1")),
+            Assert.Single(_harness.Navigation.Navigations));
+        Assert.Empty(page.EntriesFor(winners));
+        Pick(page, "Server");
+        Assert.Equal(["Oscar Winners", "Bond", "Anime"], Titles(page.Wall));
+        Pick(page, "All");
+        Assert.Equal(["Rainy days", "Oscar Winners"], page.Wall.Where(c => c.Id == "u1").Select(c => c.Title));
+    }
+
     [Fact]
     public async Task ServerCollections_ShowEveryLibrarysFirstFew_EachOnce()
     {

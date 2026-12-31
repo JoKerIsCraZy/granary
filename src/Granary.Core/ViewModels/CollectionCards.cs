@@ -8,6 +8,9 @@ namespace Granary.Core.ViewModels;
 /// <summary>The Collections page's poster cards, worded as the web's <c>CollectionMetaLine</c>: "Manual · 4 titles".</summary>
 internal static class CollectionCards
 {
+    /// <summary>The <see cref="MediaCard.Type"/> of a personal collection's card. A server's collection can have the same id.</summary>
+    public const string PersonalType = "personal_collection";
+
     public static MediaCard Of(LibraryCollectionCard collection, Uri server) =>
         new(collection.Id, LibraryCollectionsViewModel.CardType, collection.Title)
         {
@@ -32,7 +35,7 @@ internal static class CollectionCards
             PersonalCollectionTypes.SyncFailed => $"{meta} · {AppText.Get("web.collections.list.syncFailed")}",
             _ => meta,
         };
-        return new MediaCard(collection.Id, LibraryCollectionsViewModel.CardType, collection.Name)
+        return new MediaCard(collection.Id, PersonalType, collection.Name)
         {
             Shape = MediaCardShape.Poster,
             EpisodeTitle = owner is null ? null : AppText.Get("web.collections.posterCard.byOwner", ("owner", owner)),

@@ -27,8 +27,6 @@ public sealed partial class CollectionsViewModel : ObservableObject
     // The profile's own collections, in its order, and the ones other profiles share with it.
     private readonly List<MediaCard> _own = [];
     private readonly List<MediaCard> _shared = [];
-    // The ids of both: they open as personal collections.
-    private readonly HashSet<string> _personal = new(StringComparer.Ordinal);
     private (string? ServerId, string? ProfileId)? _loadedFor;
     private CancellationTokenSource _run = new();
 
@@ -104,7 +102,6 @@ public sealed partial class CollectionsViewModel : ObservableObject
         var token = _run.Token;
         _own.Clear();
         _shared.Clear();
-        _personal.Clear();
         _ownCollections.Clear();
         Notice = "";
         Server.Clear();
@@ -209,7 +206,6 @@ public sealed partial class CollectionsViewModel : ObservableObject
             string name = profiles.FirstOrDefault(p => p.Id == owned.Key)?.Name ?? AppText.Get("web.collections.personalOwnership.anotherProfile");
             _shared.AddRange(owned.Select(c => CollectionCards.Of(c, server, name)));
         }
-        _personal.UnionWith(valid.Select(c => c.Id));
     }
 
     private (string? ServerId, string? ProfileId) Key() => (_session.ActiveServer?.Id, _session.ProfileId);

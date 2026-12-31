@@ -30,7 +30,7 @@ public sealed partial class CollectionsViewModel : ICardMenuSource
     public IReadOnlyList<CardMenuEntry> EntriesFor(MediaCard card)
     {
         ArgumentNullException.ThrowIfNull(card);
-        if (!_ownCollections.TryGetValue(card.Id, out var collection))
+        if (OwnOf(card) is not { } collection)
         {
             return [];
         }
@@ -49,9 +49,9 @@ public sealed partial class CollectionsViewModel : ICardMenuSource
     [RelayCommand]
     private void EditCollection(MediaCard? card)
     {
-        if (card is not null && _ownCollections.TryGetValue(card.Id, out var collection) && (collection.IsManual || collection.IsSmart))
+        if (OwnOf(card) is { } collection && (collection.IsManual || collection.IsSmart))
         {
-            _navigation.NavigateTo(AppRoute.CollectionEditor, new CollectionEditorRouteParameter(card.Id));
+            _navigation.NavigateTo(AppRoute.CollectionEditor, new CollectionEditorRouteParameter(collection.Id));
         }
     }
 
@@ -59,7 +59,7 @@ public sealed partial class CollectionsViewModel : ICardMenuSource
     [RelayCommand]
     private async Task ToggleSharingAsync(MediaCard? card)
     {
-        if (card is null || !_ownCollections.TryGetValue(card.Id, out var collection)
+        if (OwnOf(card) is not { } collection
             || _session is not { State: SessionState.Ready, ActiveServer: { } server })
         {
             return;
@@ -91,7 +91,7 @@ public sealed partial class CollectionsViewModel : ICardMenuSource
     [RelayCommand]
     private async Task DeleteCollectionAsync(MediaCard? card)
     {
-        if (card is null || !_ownCollections.TryGetValue(card.Id, out var collection)
+        if (OwnOf(card) is not { } collection
             || _session is not { State: SessionState.Ready, ActiveServer: { } server })
         {
             return;
@@ -120,6 +120,10 @@ public sealed partial class CollectionsViewModel : ICardMenuSource
 
     [RelayCommand]
     private void DismissNotice() => Notice = "";
+
+    // The profile's own collection behind a card; none for a shared or server one, whatever its id.
+    private PersonalCollection? OwnOf(MediaCard? card) =>
+        card?.Type == CollectionCards.PersonalType ? _ownCollections.GetValueOrDefault(card.Id) : null;
 
     private void Replace(PersonalCollection collection, Uri server)
     {
