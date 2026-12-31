@@ -30,6 +30,8 @@ release's section is what its update says it changes (docs/release.md).
 
 ### Changed
 
+- **Half stars:** drag sideways across a title's stars to rate in half stars, as on Silo's web app. With a keyboard or a
+  remote, press OK on a star again for its half and once more to remove the rating.
 - The player asks for settings, title details and playback capabilities in parallel when starting a stream.
 - Rapid arrow presses and repeated gamepad bumper jumps without chapters preview the destination and seek once.
 - Posters and backdrops show as soon as they are downloaded, before they are saved for the next start. A slow or busy
@@ -44,6 +46,9 @@ release's section is what its update says it changes (docs/release.md).
 
 ### Fixed
 
+- **Star ratings** are right again on a Silo server since mid-November 2026, whose ratings go from 1 to 10. Five stars
+  were saved as two and a half, and a rating of three stars or more showed as none. If you rated titles in Granary
+  since your server's update, check them: they were saved at half their stars.
 - **Search and other text fields:** the text stands in the middle of its box, no longer too high.
 - **Next title:** a title no longer stays unopened when the one before ends or fails at the very moment it starts.
 - Closing a download after a read error in the credits keeps your place and no longer marks the title watched.
