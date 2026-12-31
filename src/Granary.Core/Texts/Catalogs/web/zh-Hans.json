@@ -947,6 +947,74 @@
       "value": "无法更新通知"
     }
   ],
+  "settings.nextUp.atEnd": [
+    {
+      "type": 0,
+      "value": "结束时"
+    }
+  ],
+  "settings.nextUp.minutesBeforeEnd": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "结束前"
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": "分钟"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "settings.nextUp.secondsBeforeEnd": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "结束前"
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": "秒"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "settings.nextUp.title": [
+    {
+      "type": 0,
+      "value": "显示接下来"
+    }
+  ],
+  "settings.off": [
+    {
+      "type": 0,
+      "value": "关闭"
+    }
+  ],
   "settingsManifest.catalog.hide_unwatched_episode_images.description": [
     {
       "type": 0,
@@ -40030,53 +40098,6 @@
       "value": "最小化播放器"
     }
   ],
-  "web.player.nextEpisode.countdown": [
-    {
-      "type": 6,
-      "value": "count",
-      "options": {
-        "other": {
-          "value": [
-            {
-              "type": 7
-            },
-            {
-              "type": 0,
-              "value": "秒后播放下一集"
-            }
-          ]
-        }
-      },
-      "offset": 0,
-      "pluralType": "cardinal"
-    }
-  ],
-  "web.player.nextEpisode.episodeLine": [
-    {
-      "type": 0,
-      "value": "第"
-    },
-    {
-      "type": 1,
-      "value": "season"
-    },
-    {
-      "type": 0,
-      "value": "季第"
-    },
-    {
-      "type": 1,
-      "value": "episode"
-    },
-    {
-      "type": 0,
-      "value": "集——"
-    },
-    {
-      "type": 1,
-      "value": "title"
-    }
-  ],
   "web.player.quality.auto": [
     {
       "type": 0,
@@ -44905,18 +44926,6 @@
     {
       "type": 0,
       "value": "无法保存最大码率"
-    }
-  ],
-  "web.settings.playback.nextEpisode.previewDescription": [
-    {
-      "type": 0,
-      "value": "当前一集播放到下一集预告时即开始播放下一集，而不必等到片尾字幕结束。"
-    }
-  ],
-  "web.settings.playback.nextEpisode.previewLabel": [
-    {
-      "type": 0,
-      "value": "在预告处播放下一集"
     }
   ],
   "web.settings.playback.nextEpisode.title": [

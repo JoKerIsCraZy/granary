@@ -947,6 +947,164 @@
       "value": "فشل تحديث الإشعار"
     }
   ],
+  "settings.nextUp.atEnd": [
+    {
+      "type": 0,
+      "value": "عند النهاية"
+    }
+  ],
+  "settings.nextUp.minutesBeforeEnd": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "zero": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " دقائق قبل النهاية"
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "دقيقة واحدة قبل النهاية"
+            }
+          ]
+        },
+        "two": {
+          "value": [
+            {
+              "type": 0,
+              "value": "دقيقتان قبل النهاية"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " دقائق قبل النهاية"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " دقيقة قبل النهاية"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " دقيقة قبل النهاية"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "settings.nextUp.secondsBeforeEnd": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "zero": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " ثانية قبل النهاية"
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "ثانية واحدة قبل النهاية"
+            }
+          ]
+        },
+        "two": {
+          "value": [
+            {
+              "type": 0,
+              "value": "ثانيتان قبل النهاية"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " ثوانٍ قبل النهاية"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " ثانية قبل النهاية"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " ثانية قبل النهاية"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "settings.nextUp.title": [
+    {
+      "type": 0,
+      "value": "عرض الحلقات التالية"
+    }
+  ],
+  "settings.off": [
+    {
+      "type": 0,
+      "value": "معطّل"
+    }
+  ],
   "settingsManifest.catalog.hide_unwatched_episode_images.description": [
     {
       "type": 0,
@@ -56947,132 +57105,6 @@
       "value": "تصغير المشغّل"
     }
   ],
-  "web.player.nextEpisode.countdown": [
-    {
-      "type": 6,
-      "value": "count",
-      "options": {
-        "zero": {
-          "value": [
-            {
-              "type": 0,
-              "value": "التالي خلال "
-            },
-            {
-              "type": 7
-            },
-            {
-              "type": 0,
-              "value": " ث"
-            }
-          ]
-        },
-        "one": {
-          "value": [
-            {
-              "type": 0,
-              "value": "التالي خلال "
-            },
-            {
-              "type": 7
-            },
-            {
-              "type": 0,
-              "value": " ث"
-            }
-          ]
-        },
-        "two": {
-          "value": [
-            {
-              "type": 0,
-              "value": "التالي خلال "
-            },
-            {
-              "type": 7
-            },
-            {
-              "type": 0,
-              "value": " ث"
-            }
-          ]
-        },
-        "few": {
-          "value": [
-            {
-              "type": 0,
-              "value": "التالي خلال "
-            },
-            {
-              "type": 7
-            },
-            {
-              "type": 0,
-              "value": " ث"
-            }
-          ]
-        },
-        "many": {
-          "value": [
-            {
-              "type": 0,
-              "value": "التالي خلال "
-            },
-            {
-              "type": 7
-            },
-            {
-              "type": 0,
-              "value": " ث"
-            }
-          ]
-        },
-        "other": {
-          "value": [
-            {
-              "type": 0,
-              "value": "التالي خلال "
-            },
-            {
-              "type": 7
-            },
-            {
-              "type": 0,
-              "value": " ث"
-            }
-          ]
-        }
-      },
-      "offset": 0,
-      "pluralType": "cardinal"
-    }
-  ],
-  "web.player.nextEpisode.episodeLine": [
-    {
-      "type": 0,
-      "value": "م"
-    },
-    {
-      "type": 1,
-      "value": "season"
-    },
-    {
-      "type": 0,
-      "value": ":ح"
-    },
-    {
-      "type": 1,
-      "value": "episode"
-    },
-    {
-      "type": 0,
-      "value": " — "
-    },
-    {
-      "type": 1,
-      "value": "title"
-    }
-  ],
   "web.player.quality.auto": [
     {
       "type": 0,
@@ -63288,18 +63320,6 @@
     {
       "type": 0,
       "value": "تعذّر حفظ الحد الأقصى لمعدل البت"
-    }
-  ],
-  "web.settings.playback.nextEpisode.previewDescription": [
-    {
-      "type": 0,
-      "value": "بدء الحلقة التالية عندما تصل الحلقة الحالية إلى المقطع التشويقي للحلقة التالية، بدلًا من انتظار شارة النهاية."
-    }
-  ],
-  "web.settings.playback.nextEpisode.previewLabel": [
-    {
-      "type": 0,
-      "value": "بدء التالية عند المقطع التشويقي"
     }
   ],
   "web.settings.playback.nextEpisode.title": [

@@ -16,7 +16,7 @@ namespace Granary.Core.Downloads;
 public sealed class DownloadUpNext(UpNextSource server, DownloadStore store, ISessionManager session, TimeProvider time) : IUpNextSource
 {
     /// <summary>
-    /// How long the server may take before the downloads answer in its place: the next-up card comes with the credits, and a
+    /// How long the server may take before the downloads answer in its place: the Playing Next screen comes before the end, and a
     /// connection that hangs would hold it past them.
     /// </summary>
     public static readonly TimeSpan ServerBudget = TimeSpan.FromSeconds(5);

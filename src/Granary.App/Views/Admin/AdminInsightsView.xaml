@@ -88,9 +88,9 @@
                                         AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.insights.filter.rangeLabel')}" />
                 </Border>
                 <StackPanel x:Name="Dates" Orientation="Horizontal" Spacing="8" Visibility="Collapsed">
-                    <CalendarDatePicker x:Name="From" Width="145" AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.insights.filter.fromDate')}" />
+                    <CalendarDatePicker x:Name="From" Width="172" AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.insights.filter.fromDate')}" />
                     <TextBlock Text="–" VerticalAlignment="Center" />
-                    <CalendarDatePicker x:Name="To" Width="145" AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.insights.filter.toDate')}" />
+                    <CalendarDatePicker x:Name="To" Width="172" AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.insights.filter.toDate')}" />
                 </StackPanel>
                 <ComboBox x:Name="Libraries" Style="{StaticResource InsightSelect}" AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.insights.filter.allLibraries')}" />
                 <ComboBox x:Name="Accounts" Style="{StaticResource InsightSelect}" AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.insights.filter.allAccounts')}" />

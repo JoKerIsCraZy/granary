@@ -1083,36 +1083,9 @@
             </Button>
         </StackPanel>
 
-        <!-- The web's NextEpisodeOverlay at the credits: where the skip pill sits, and above the bar with it. -->
-        <Border x:Name="NextUpCard" Margin="0,0,28,28" MinWidth="260" Padding="16" CornerRadius="8" Background="#CC000000"
-                HorizontalAlignment="Right" VerticalAlignment="Bottom" Visibility="{x:Bind ShowsInWindow(ViewModel.IsNextUpCardShown, IsCompact), Mode=OneWay}">
-            <Border.TranslationTransition>
-                <Vector3Transition Duration="0:0:0.3" />
-            </Border.TranslationTransition>
-            <StackPanel Spacing="8">
-                <TextBlock Text="{x:Bind ViewModel.ShuffleLabel, Mode=OneWay}" MaxWidth="320" TextTrimming="CharacterEllipsis"
-                           FontSize="12" Foreground="#CCFFFFFF" Visibility="{x:Bind Shows(ViewModel.ShuffleLabel), Mode=OneWay}" />
-                <TextBlock Text="{x:Bind ViewModel.NextUpCardHeading, Mode=OneWay}" FontSize="12" CharacterSpacing="50" Foreground="#99FFFFFF" />
-                <TextBlock Text="{x:Bind ViewModel.NextUpEpisodeText, Mode=OneWay}" MaxWidth="320" TextWrapping="Wrap" FontFamily="{StaticResource SiloFontMedium}"
-                           FontWeight="Medium" FontSize="14" Foreground="{StaticResource SiloPlayerForegroundBrush}" />
-                <TextBlock Text="{x:Bind ViewModel.ShuffleError, Mode=OneWay}" TextWrapping="Wrap" MaxWidth="320" FontSize="13"
-                           Foreground="#E6FFFFFF" Visibility="{x:Bind Shows(ViewModel.ShuffleError), Mode=OneWay}" AutomationProperties.LiveSetting="Polite" />
-                <Grid Margin="0,4,0,0" ColumnSpacing="8">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="Auto" />
-                    </Grid.ColumnDefinitions>
-                    <Button x:Name="NextUpPlayButton" Content="{x:Bind t:AppText.Get('upNext.playNow')}" Style="{StaticResource SiloPlayerCardButtonStyle}" HorizontalAlignment="Stretch"
-                            Command="{x:Bind ViewModel.PlayNextNowCommand}" />
-                    <Button Grid.Column="1" Content="{x:Bind t:AppText.Get('common.cancel')}" Style="{StaticResource SiloPlayerCardOutlineButtonStyle}"
-                            Command="{x:Bind ViewModel.CancelNextUpCommand}" />
-                </Grid>
-            </StackPanel>
-        </Border>
-
         <!--
             Granary's own: while the stream is planned anew (a quality, file or track switch, a seek it cannot reach), its mark
-            turns in the skip pill's corner until the new stream plays, above the pill or the card (PlayerPage.PlanChange.cs).
+            turns in the skip pill's corner until the new stream plays, above the pill (PlayerPage.PlanChange.cs).
         -->
         <Grid x:Name="PlanChangeMark" Width="44" Height="44" Margin="0,0,28,28" HorizontalAlignment="Right" VerticalAlignment="Bottom"
               IsHitTestVisible="False" Visibility="{x:Bind ShowsInWindow(ViewModel.IsChangingPlan, IsCompact), Mode=OneWay}">

@@ -7,7 +7,7 @@ using Microsoft.UI.Xaml;
 namespace Granary.App.Views;
 
 // While the stream is planned anew (PlayerViewModel.PlanChange): Granary's mark turns at the bottom right, where the skip
-// pill sits, above the pill or the next episode's card when one shows and above the bar while the controls show. The
+// pill sits, above the pill when it shows and above the bar while the controls show. The
 // settings button says "…" meanwhile; on a narrow page it shows only its gear, as the web's below its sm breakpoint
 // (player/components/QualityMenu.tsx).
 public sealed partial class PlayerPage
@@ -32,7 +32,6 @@ public sealed partial class PlayerPage
     {
         SizeChanged += (_, e) => IsNarrow = e.NewSize.Width < NarrowWidth;
         SkipPrompt.SizeChanged += (_, _) => PlaceSkipPrompt();
-        NextUpCard.SizeChanged += (_, _) => PlaceSkipPrompt();
         // The view model is the page's own and goes with it.
         ViewModel.PropertyChanged += OnPlanChangePropertyChanged;
     }
@@ -46,21 +45,18 @@ public sealed partial class PlayerPage
                 // the mini view and the bar, which hide the mark, as the skip pill's caption is: the picture stops there too.
                 Announcer.Announce(this, ViewModel.PlanChangeAnnouncement, "PlanChange");
                 break;
-            case nameof(PlayerViewModel.HasSkipPrompt) or nameof(PlayerViewModel.IsNextUpCardShown):
+            case nameof(PlayerViewModel.HasSkipPrompt):
                 PlaceSkipPrompt();
                 break;
         }
     }
 
-    // As far up as the pill (lift), and above the pill or the card when one shows: they share the corner.
+    // As far up as the pill (lift), and above the pill when it shows: they share the corner.
     private void PlacePlanChangeMark(double lift)
     {
-        double under = Math.Max(Stacked(SkipPrompt, ViewModel.HasSkipPrompt), Stacked(NextUpCard, ViewModel.IsNextUpCardShown));
+        double under = ViewModel.HasSkipPrompt && SkipPrompt.ActualHeight > 0 ? SkipPrompt.ActualHeight + PlanChangeMarkGap : 0;
         PlanChangeMark.Translation = new Vector3(0, -(float)(lift + under), 0);
     }
-
-    private static double Stacked(FrameworkElement element, bool isShown) =>
-        isShown && element.ActualHeight > 0 ? element.ActualHeight + PlanChangeMarkGap : 0;
 
     // Instance methods because x:Bind function bindings call them on the page.
     public Visibility ShowsSettingsLabel(string label, bool isNarrow) =>
