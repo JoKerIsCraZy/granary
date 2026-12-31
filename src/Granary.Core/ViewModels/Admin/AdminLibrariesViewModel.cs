@@ -20,6 +20,9 @@ public sealed partial class AdminLibrariesViewModel(ISessionManager session, IUi
     private IReadOnlyList<LibraryPreviews> _previews = [];
 
     public IReadOnlyList<ManagedLibrary> Libraries { get; private set; } = [];
+    private IReadOnlyList<AdminScanRun> _lastKnown = [];
+    public bool DirectoryStale { get; private set; }
+    public bool ScansComplete { get; private set; }
     public IReadOnlyList<AdminScanRun> Scans { get; private set; } = [];
     public IReadOnlyList<LibraryJob> Jobs { get; private set; } = [];
     public LibrarySupport? Support { get; private set; }
@@ -80,6 +83,9 @@ public sealed partial class AdminLibrariesViewModel(ISessionManager session, IUi
         MonitoringEnabled = null;
         Mount = null;
         Scans = [];
+        ScansComplete = false;
+        DirectoryStale = false;
+        _lastKnown = [];
         ClearEditor();
         ClearHealth();
     }
@@ -109,6 +115,7 @@ public sealed partial class AdminLibrariesViewModel(ISessionManager session, IUi
             throw new JsonException();
         }
         Libraries = result.Items.OrderBy(l => l.SortOrder).ToArray();
+        DirectoryStale = false;
         Mount = null;
     }
 
@@ -152,13 +159,19 @@ public sealed partial class AdminLibrariesViewModel(ISessionManager session, IUi
         ClearEditor();
     }
 
-    public void ApplyScans(IEnumerable<AdminScanRun>? latest)
+    public void ApplyScans(IEnumerable<AdminScanRun>? latest, bool mayBeMore = false)
     {
         if (!Active || Server is null)
         {
             return;
         }
+        ScansComplete = latest is not null && !mayBeMore;
         Scans = (latest ?? []).Where(scan => scan is { IsActive: true }).ToArray();
+        if (latest is not null)
+        {
+            DirectoryStale |= _lastKnown.Any(scan => !Scans.Any(row => row.Id == scan.Id));
+            _lastKnown = Scans;
+        }
     }
 
     private void SetJobs(LibraryPageResult<LibraryJob> page, bool first)
@@ -222,7 +235,7 @@ public sealed partial class AdminLibrariesViewModel(ISessionManager session, IUi
         }, Text("reorderFailed"));
     }
 
-    public Task ScanAllAsync() => ExecuteAsync(async (a, token) =>
+    public Task ScanAllAsync() => !ScansComplete ? Task.CompletedTask : ExecuteAsync(async (a, token) =>
     {
         var task = await api.ScanAllAsync(a, token);
         if (task.Key != "scan_libraries")
@@ -237,7 +250,7 @@ public sealed partial class AdminLibrariesViewModel(ISessionManager session, IUi
 
     public Task ScanAsync(ManagedLibrary row, bool cancel)
     {
-        if (!Listed(row) || cancel != ScansFor(row.Id).Any())
+        if (!Listed(row) || (!cancel && !ScansComplete) || cancel != ScansFor(row.Id).Any())
         {
             return Task.CompletedTask;
         }

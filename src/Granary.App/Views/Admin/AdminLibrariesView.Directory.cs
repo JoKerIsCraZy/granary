@@ -91,7 +91,8 @@ public sealed partial class AdminLibrariesView
         var date = Label(row.LastScannedAt.HasValue ? Date(row.LastScannedAt) : T("list.neverScanned"), 12, true);
         var controls = Strip();
         var scan = Named(Action(T(scans.Length == 0 ? "list.scanAction" : "list.stopAction"),
-            () => ViewModel.ScanAsync(row, scans.Length != 0)), T(scans.Length == 0 ? "list.scanLibrary" : "list.stopScans"));
+            () => ScanAsync(row, scans.Length != 0)), T(scans.Length == 0 ? "list.scanLibrary" : "list.stopScans"));
+        scan.IsEnabled = scans.Length != 0 || ViewModel.ScansComplete;
         if (scans.Length != 0)
         {
             scan.Foreground = Color(255, 99, 99);

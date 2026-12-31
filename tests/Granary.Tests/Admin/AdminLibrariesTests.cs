@@ -67,6 +67,52 @@ public sealed class AdminLibrariesTests
     }
 
     [Fact]
+    public async Task UnknownAndTruncatedScanSnapshotsNeverEnableDuplicateStarts()
+    {
+        var vm = await OpenAsync();
+        vm.ApplyScans(null);
+        Assert.False(vm.ScansComplete);
+        await vm.ScanAsync(vm.Libraries[0], cancel: false);
+        await vm.ScanAllAsync();
+        vm.ApplyScans([new() { Id = "r", LibraryId = 2, Status = "running" }], mayBeMore: true);
+        await vm.ScanAsync(vm.Libraries[0], cancel: false);
+        await vm.ScanAllAsync();
+        Assert.Empty(_server.To(Scan));
+        Assert.Empty(_server.To(ScanAll));
+        Assert.Single(vm.ScansFor("2"));
+        vm.ApplyScans([]);
+        Assert.True(vm.ScansComplete);
+    }
+
+    [Fact]
+    public async Task ScanEndRemainsPendingUntilTheDirectoryIsRead()
+    {
+        var vm = await OpenAsync();
+        vm.ApplyScans([new() { Id = "r", LibraryId = 1, Status = "running" }]);
+        vm.ApplyScans(null);
+        Assert.False(vm.DirectoryStale);
+        vm.ApplyScans([]);
+        vm.ApplyScans([]);
+        Assert.True(vm.DirectoryStale);
+        await vm.RefreshAsync();
+        Assert.False(vm.DirectoryStale);
+        Assert.Equal(2, _server.To(Root).Count());
+    }
+
+    [Fact]
+    public void NoteOnlyOverridesDoNotAcquireAnyInferredFields()
+    {
+        var item = new CatalogIssue
+        {
+            InferredType = "movie", Title = "Cinema", Year = 2010, TmdbId = "42", TvdbId = "32", ImdbId = "tt77",
+        };
+        var inferred = AdminLibrariesViewModel.OverrideDraft(item);
+        Assert.Equal(new LibraryRootOverride("movie", "Cinema", 2010, "42", "32", "tt77"), inferred);
+        var active = new LibraryRootOverride(Note: "only the note");
+        Assert.Equal(active, AdminLibrariesViewModel.OverrideDraft(item with { ActiveOverride = active }));
+    }
+
+    [Fact]
     public async Task ScanStartStopAndScanAllHaveDistinctRoutesAndDoNotReplay()
     {
         _server.Map(Scan, r =>
@@ -85,6 +131,7 @@ public sealed class AdminLibrariesTests
             return BrowseFakeSilo.Json("""{"key":"scan_libraries","state":"running"}""");
         });
         var vm = await OpenAsync();
+        vm.ApplyScans([]);
         await vm.ScanAsync(vm.Libraries[0], cancel: false);
         Assert.False(vm.IsError);
         Assert.Equal("""{"library_id":"1"}""", Assert.Single(_server.To(Scan)).Body);

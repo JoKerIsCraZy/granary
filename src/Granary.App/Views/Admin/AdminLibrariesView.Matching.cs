@@ -23,17 +23,17 @@ public sealed partial class AdminLibrariesView
 
     private async Task OverrideDialogAsync(CatalogIssue item)
     {
-        var edit = item.ActiveOverride;
-        string? current = edit?.ForcedType ?? item.InferredType;
+        var edit = AdminLibrariesViewModel.OverrideDraft(item);
+        string? current = edit.ForcedType;
         var type = Choices([("", T("rootOverride.auto")), ("movie", T("rootOverride.movie")), ("series", T("rootOverride.series"))],
             current is "movie" or "series" ? current : "", T("rootOverride.type"));
         type.Header = T("rootOverride.type");
-        var title = Field(T("rootOverride.titleLabel"), edit?.ForcedTitle ?? item.Title, T("rootOverride.titlePlaceholder"));
-        var year = YearField(edit?.ForcedYear ?? item.Year, T("rootOverride.year"));
-        var tmdb = Field(T("rootOverride.tmdbId"), edit?.ForcedTmdbId ?? item.TmdbId);
-        var tvdb = Field(T("rootOverride.tvdbId"), edit?.ForcedTvdbId ?? item.TvdbId);
-        var imdb = Field(T("rootOverride.imdbId"), edit?.ForcedImdbId ?? item.ImdbId);
-        var note = Field(T("rootOverride.note"), edit?.Note, T("rootOverride.notePlaceholder"));
+        var title = Field(T("rootOverride.titleLabel"), edit.ForcedTitle, T("rootOverride.titlePlaceholder"));
+        var year = YearField(edit.ForcedYear ?? 0, T("rootOverride.year"));
+        var tmdb = Field(T("rootOverride.tmdbId"), edit.ForcedTmdbId);
+        var tvdb = Field(T("rootOverride.tvdbId"), edit.ForcedTvdbId);
+        var imdb = Field(T("rootOverride.imdbId"), edit.ForcedImdbId);
+        var note = Field(T("rootOverride.note"), edit.Note, T("rootOverride.notePlaceholder"));
         var form = Stack(Label(T("rootOverride.description", ("path", item.RootPath)), muted: true),
             Columns((2, type), (1, year)), title, Columns((1, tmdb), (1, tvdb), (1, imdb)), note);
         await DialogAsync(T("rootOverride.title"), form, T("rootOverride.save"), submit: async () =>

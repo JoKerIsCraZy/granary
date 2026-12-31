@@ -14,6 +14,7 @@ namespace Granary.App.Views.Admin;
 
 public sealed partial class AdminLibrariesView
 {
+    private readonly List<ComboBox> _healthFilters = [];
     private string? _healthArea;
     private TextBox? _healthSearch;
     private bool _searchPending;
@@ -59,6 +60,7 @@ public sealed partial class AdminLibrariesView
         _healthSearch = null;
         HealthControls.Children.Clear();
         _healthCounts.Clear();
+        _healthFilters.Clear();
         _healthArea = query.Area;
         var tiles = Strip(10);
         var areas = new[] { "unmatched-items", "unlinked-episode-files", "metadata-match-queue", "roots", "skipped-roots", "stale-ids" };
@@ -105,6 +107,7 @@ public sealed partial class AdminLibrariesView
                     await SelectHealthAsync(new("unmatched-items", Ignored: mode == "ignored"));
                 }
             };
+            _healthFilters.Add(view);
             fields.Children.Add(view);
         }
         if (query.Area == "roots")
@@ -119,6 +122,7 @@ public sealed partial class AdminLibrariesView
                     await SelectHealthAsync(new("roots", LibraryId: id));
                 }
             };
+            _healthFilters.Add(select);
             fields.Children.Add(select);
         }
         string prompt = query.Area == "unmatched-items" ? T(query.Ignored ? "unmatched.searchIgnored" : "unmatched.searchAwaiting")

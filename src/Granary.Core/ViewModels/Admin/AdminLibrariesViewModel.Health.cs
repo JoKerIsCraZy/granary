@@ -21,6 +21,9 @@ public sealed partial class AdminLibrariesViewModel
         _ => _counts.TryGetValue(area, out long count) ? count : null,
     };
 
+    public static LibraryRootOverride OverrideDraft(CatalogIssue item) => item.ActiveOverride ??
+        new(item.InferredType, item.Title, item.Year > 0 ? item.Year : null, item.TmdbId, item.TvdbId, item.ImdbId);
+
     public Task OpenHealthAsync(LibraryHealthQuery? query = null) => ExecuteAsync(async (a, token) =>
     {
         _counts.Clear();

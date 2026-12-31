@@ -64,7 +64,7 @@ public sealed partial class AdminLibrariesView
         bool VisibleId(string? id) => _activityFilter is null || _activityFilter == id;
         var scans = ViewModel.Scans.Where(s => VisibleId(ScanId(s))).ToArray();
         var jobs = ViewModel.Jobs.Where(j => VisibleId(j.Owner) && AdminLibrariesViewModel.Running(j)).ToArray();
-        if (scans.Length == 0 && jobs.Length == 0)
+        if (ViewModel.ScansComplete && scans.Length == 0 && jobs.Length == 0)
         {
             Rows.Children.Add(Card(Lines(T("activity.emptyTitle"), T("activity.emptyDescription")), 26));
         }
@@ -75,7 +75,7 @@ public sealed partial class AdminLibrariesView
                 Count("scans.queued", group.Count(s => !s.IsRunning))));
             var card = new StackPanel { Spacing = 12 };
             card.Children.Add(library is null ? header : Pair(header, Named(Action(T("list.stopAction"),
-                () => ViewModel.ScanAsync(library, true)), T("activeWork.cancelScans"))));
+                () => ScanAsync(library, true)), T("activeWork.cancelScans"))));
             foreach (var scan in group.Where(s => s.IsRunning))
             {
                 double? percent = AdminLibrariesViewModel.Percent(scan);

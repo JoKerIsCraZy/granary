@@ -20,7 +20,9 @@ public sealed partial class AdminLibrariesView : UserControl
     private readonly TimeProvider _time = App.Services.GetRequiredService<TimeProvider>();
     private readonly DispatcherQueueTimer _poll;
     private readonly DispatcherQueueTimer _delay;
+    private IDisposable? _scanVisit;
     private IReadOnlyList<AdminScanRun>? _latest;
+    private DateTimeOffset _retryDirectory;
     private DateTimeOffset _lastRead;
     private ContentDialog? _dialog;
     private bool _active;
@@ -54,8 +56,8 @@ public sealed partial class AdminLibrariesView : UserControl
         {
             return;
         }
-        _latest = _activity.State.Scans;
-        ViewModel.ApplyScans(_latest);
+        _scanVisit ??= App.Services.GetRequiredService<RealtimeEvents>().FollowLibraryScans();
+        ReadScans();
         Draw();
         _poll.Start();
     }
@@ -74,7 +76,12 @@ public sealed partial class AdminLibrariesView : UserControl
         _poll.Stop();
         _delay.Stop();
         _dialog?.Hide();
+        _scanVisit?.Dispose();
+        _scanVisit = null;
         _latest = null;
+        _healthFilters.Clear();
+        _retryDirectory = default;
+        ScanAll.IsEnabled = false;
         _drag = null;
         _paths.Clear();
         _healthSearch = null;
@@ -93,6 +100,14 @@ public sealed partial class AdminLibrariesView : UserControl
         if (args.PropertyName == nameof(ViewModel.Active) && !ViewModel.Active)
         {
             Stop();
+        }
+        if (args.PropertyName == nameof(ViewModel.Ready))
+        {
+            ScanAll.IsEnabled = ViewModel.Ready && ViewModel.ScansComplete;
+            foreach (var filter in _healthFilters)
+            {
+                filter.IsEnabled = ViewModel.Ready;
+            }
         }
         if (args.PropertyName == nameof(ViewModel.Ready) && ViewModel.Ready && _dialog is null)
         {
@@ -120,14 +135,8 @@ public sealed partial class AdminLibrariesView : UserControl
             }
             return;
         }
-        var scans = _activity.State.Scans;
-        bool changed = !ReferenceEquals(_latest, scans);
-        bool finished = changed && _latest is not null && scans is not null &&
-            _latest.Any(s => s.IsActive && !scans.Any(row => row.Id == s.Id && row.IsActive));
-        if (changed)
+        if (ReadScans())
         {
-            _latest = scans;
-            ViewModel.ApplyScans(scans);
             if (_tab != "health")
             {
                 Draw();
@@ -141,10 +150,15 @@ public sealed partial class AdminLibrariesView : UserControl
         {
             return;
         }
-        if (finished)
+        if (ViewModel.DirectoryStale && now >= _retryDirectory)
         {
+            _retryDirectory = now.AddSeconds(30);
             _lastRead = now;
             await ViewModel.RefreshAsync();
+            if (!ViewModel.DirectoryStale)
+            {
+                _retryDirectory = default;
+            }
         }
         else if (now - _lastRead >= TimeSpan.FromSeconds(ViewModel.Jobs.Any(AdminLibrariesViewModel.Running) ? 5 : 60))
         {
@@ -170,6 +184,7 @@ public sealed partial class AdminLibrariesView : UserControl
 
     private void UpdateTabs()
     {
+        ScanAll.IsEnabled = ViewModel.Ready && ViewModel.ScansComplete;
         long active = ViewModel.ActiveCount;
         long health = (ViewModel.Unmatched ?? 0) + (ViewModel.MatcherCount ?? 0);
         LibrariesTab.Content = TabLabel("libraries", AdminText.Count(ViewModel.Libraries.Count));
@@ -208,6 +223,7 @@ public sealed partial class AdminLibrariesView : UserControl
     {
         _delay.Stop();
         _searchPending = false;
+        _healthFilters.Clear();
         _activityFilter = libraryId;
         _tab = tab;
         _healthArea = null;
@@ -216,6 +232,11 @@ public sealed partial class AdminLibrariesView : UserControl
         if (tab == "health")
         {
             await ViewModel.OpenHealthAsync();
+        }
+        else if (ViewModel.DirectoryStale)
+        {
+            _lastRead = _time.GetUtcNow();
+            await ViewModel.RefreshAsync();
         }
         else
         {
@@ -240,7 +261,38 @@ public sealed partial class AdminLibrariesView : UserControl
         }
     }
 
-    private async void OnScanAll(object sender, RoutedEventArgs args) => await ViewModel.ScanAllAsync();
+    private bool ReadScans()
+    {
+        var state = _activity.State;
+        var scans = state.Connection == EventsConnection.Live ? state.Scans : null;
+        bool complete = scans is not null && !state.ScansMayBeMore;
+        if (ReferenceEquals(_latest, scans) && ViewModel.ScansComplete == complete)
+        {
+            return false;
+        }
+        _latest = scans;
+        ViewModel.ApplyScans(scans, state.ScansMayBeMore);
+        return true;
+    }
+
+    private Task ScanAsync(ManagedLibrary row, bool cancel)
+    {
+        if (ReadScans())
+        {
+            Draw();
+        }
+        return ViewModel.ScanAsync(row, cancel);
+    }
+
+    private async void OnScanAll(object sender, RoutedEventArgs args)
+    {
+        if (ReadScans())
+        {
+            Draw();
+        }
+        await ViewModel.ScanAllAsync();
+    }
+
     private async void OnCreate(object sender, RoutedEventArgs args) => await EditAsync(null, "general");
 
     private void Draw()
@@ -255,6 +307,10 @@ public sealed partial class AdminLibrariesView : UserControl
             Rows.Children.Clear();
             UpdateTabs();
             HealthControls.Visibility = Visible(_tab == "health");
+            if (_tab != "health" && !ViewModel.ScansComplete)
+            {
+                Rows.Children.Add(Card(Label(AppText.Get("granary.serverActivity.scansMayBeRunning"), muted: true)));
+            }
             switch (_tab)
             {
                 case "libraries": DrawLibraries(); break;

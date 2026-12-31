@@ -1643,7 +1643,9 @@ The administrator's activity indicator (docs/ui-design.md, "Activity indicator")
 - **`RealtimeEvents`** (Core) holds the one events connection. For an account whose role is `admin` it wants the
   administrator's channels too (the lane asks for those the server's `hello` offers) and hands every frame, and the connection's state (`EventsConnection`: connecting, live,
   disconnected), on to `ServerActivity`. Not for a profile that switched its indicator off (`ActivityIndicatorSetting`,
-  below): that is a following without the activity, as an account that is no administrator is. The lane takes frames
+  below). With it off, visiting Admin → Libraries still asks for the `scans` channel alone alongside the viewer
+  channels. The last library visit releases it, without opening a second lane or persisting an indicator preference.
+  Without a complete snapshot the page blocks starts; it can stop known scans in a partial snapshot. The lane takes frames
   up to 1 MiB whole and cuts a larger one to its head
   (`EventsFrame.IsCut`), so a `sessions` frame with every running stream never costs the connection Home and the
   notification count live on (docs/api-contract.md, 12). A frame that is only a cue to read a list again (every
