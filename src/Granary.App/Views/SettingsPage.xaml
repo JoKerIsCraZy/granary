@@ -124,6 +124,13 @@
                                     <TextBlock Text="{x:Bind t:AppText.Get('web.settings.interface.title')}" FontSize="14" />
                                 </StackPanel>
                             </ListViewItem>
+                            <ListViewItem Tag="home-screen" AutomationProperties.Name="{x:Bind t:AppText.Get('web.settings.homeScreen.title')}"
+                                          controls:SearchKeywords.Terms="home, customize, rows, hide watched items, next up, continue watching, hero banner, libraries, layout, import, export">
+                                <StackPanel Orientation="Horizontal" Spacing="12">
+                                    <FontIcon Glyph="&#xE80F;" FontSize="14" />
+                                    <TextBlock Text="{x:Bind t:AppText.Get('web.settings.homeScreen.title')}" FontSize="14" />
+                                </StackPanel>
+                            </ListViewItem>
                             <ListViewItem Tag="title-pages" AutomationProperties.Name="{x:Bind t:AppText.Get('web.settings.titlePages.title')}"
                                           controls:SearchKeywords.Terms="title art, logo, clearlogo, theme music, detail page, spoilers, blur, unwatched, advisory age, age rating">
                                 <StackPanel Orientation="Horizontal" Spacing="12">

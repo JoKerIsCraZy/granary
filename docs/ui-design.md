@@ -61,16 +61,19 @@ skips), `SiloPlayerIconButtonStyle` (bare icon: mute, full screen) and `SiloPlay
 - `MediaCardView` draws one `MediaCard` (`Granary.Core.ViewModels.Cards`): 2:3 poster or 16:9
   landscape artwork with radius 16, the profile's badges in the four corners, the card's own status ("NEW", "APPROVED")
   top right, a 3 px progress bar in the accent, then title, subtitle and an optional caption. The top right corner itself
-  is the watch status's, as the web's `CardWatchStatus` (silo-server `docs/architecture/card-overlays.md`): on the poster
+  is the watch status's, as the web's `WatchStatusBadge` (silo-server `docs/architecture/card-overlays.md`): on the poster
   of a matched title (library grids and rows, Home's rows, search, a person's titles, a box set's films, More Like This;
-  not a manga's, whose card has its own counts) and on a season's poster, a watched one has the watched mark, a 22 px
+  not a manga's, whose card has its own counts) and on a season's poster, a watched one has the watched mark, an
   emerald circle (`#10B981`, white 35 % edge) with a black check (white on that green is under 3:1), and a series or
   season that is started but not finished the episodes left in its place (`user_state.watched_count` and
-  `unplayed_count`, a season's from its rollup: a 22 px pill, black 65 % with a white 20 % edge, the number 11 px Bold;
+  `unplayed_count`, a season's from its rollup: a pill, black 65 % with a white 20 % edge, the number Bold;
   read as "4 episodes left"); one not begun has neither, so a library of new shows is not covered in numbers. It is no
-  setting and shows whether or not badges are on; a wide card never has it, an episode's still has the mark alone
-  (Granary's own: the web marks an episode in its lines). A badge the profile placed top right stands under it, then the
-  card's own status. A mark set from a card's menu shows at once and takes the title's count away on every card of it,
+  setting and shows whether or not badges are on; a wide card (Continue Watching, Next Up) and an episode's still have
+  the mark alone, never a count. Its sizes follow the artwork within bounds (`WatchStatusLook`), whatever the badges'
+  scale: the mark 16–20 px on a poster (11 % of its width) and 18–24 px on a wide card (12.5 % of its height), the check
+  70 % of it; the pill 20–24 px high (14 % of the width) with 11–13 px digits (8.5 %); 5–9 px from the edges (4.5 % of the
+  shorter side); all of it larger with Windows' text size, up to 1.35 times. The badges top left end 3 px before it. A
+  badge the profile placed top right stands under it, then the card's own status. A mark set from a card's menu shows at once and takes the title's count away on every card of it,
   whether the server answered or not: the mark changes every episode there, and a stale "N left" must not stand beside
   the new state (as the Android app zeroes both counts on such a mark). A card does not say when it was read, so the
   title counts again with the next session or profile, not before. In a row or grid
@@ -88,7 +91,7 @@ skips), `SiloPlayerIconButtonStyle` (bare icon: mute, full screen) and `SiloPlay
   `CardBadgeViews` in the five styles (Minimal, Classic, Vibrant, Pill, Square; colours mixed as CSS `color-mix`). An
   edge's two corners share its width only when they must (`BadgeEdge`, the web's `justify-between`), a label then ending
   in "…". A poster lays them out at the web's 185 px and scales them, insets and all, to its width; a wide card keeps
-  them. Over a progress bar the bottom row rises 8 px clear of it. Icons are Segoe Fluent glyphs; HDR10, Atmos and AV1
+  them. Over a progress bar the bottom row stands at twice its inset, at least 14 px up, clear of it. Icons are Segoe Fluent glyphs; HDR10, Atmos and AV1
   are heavy words, as Silo writes them. Cards show no badges until the profile's are known, so no defaults flash.
   Without artwork, or when it fails (expired signature), the title stands in. An episode's poster
   reads as the web's grid card (`lib/episodeCardLabels.ts`): the series ("Tracker"), the episode's own title
@@ -208,9 +211,9 @@ skips), `SiloPlayerIconButtonStyle` (bare icon: mute, full screen) and `SiloPlay
   nearest grid above it (`ICardMenuHost`; none in a `MediaRow`), asked as the menu opens: a collection's own.
   Right-click, Shift+F10, the menu key and a controller's Menu open the same menu. The web's admin entries (play
   history, metadata) are not there yet.
-- Page-specific pieces: `PersonCard` (search people, opening the person's page), `AlphabetJumpBar` (library A–Z: "#" and A–Z on a
-  26 px round panel, letters without titles at 35 %, the top row's letter in the accent with its label; a letter
-  scrolls the grid to its first title, as the web's `LetterBar`),
+- Page-specific pieces: `PersonCard` (search people, opening the person's page), `AlphabetJumpBar` (library A–Z: "#" and A–Z
+  straight on the page, 26 px wide without a panel behind them, letters without titles at 35 %, the top row's letter in the
+  accent with its label; a letter scrolls the grid to its first title, as the web's `LetterBar`),
   `DetailHero`, `DetailShelf`, `DetailEpisodeCard`, `DetailEpisodePlaceholderCard`, `DetailExtrasSection`, `DetailExtraCard`,
   `DetailInfoPanel`, `DetailTrailerCard`, `PersonCreditCard`
   (detail pages; a card with a person opens their page, one without, as a TMDB title's cast, is only a card),
@@ -1068,18 +1071,23 @@ View models build `MediaCard`s with the texts already worded; the controls only 
     again." (the dialog then shows the monitor as it is now), "This series is no longer monitored.", or "Granary couldn't
     confirm the monitoring change. Check this series again once you're back online."
   - The stars, the web's `StarRating` after the heart (ActionBar.tsx), on movies and series only, as on the web: five
-    20 px stars (16 below 1400 px) 2 apart in a dark pill as high as the buttons (82 % of the surface colour, a 30 %
-    border, a faint light along its top). The profile's rating is yellow and filled (`#FACC15`), the other stars a
-    muted outline at 50 %; the star under the pointer previews its value instead, until a click shows what it made. A
-    click on a star sets that rating, a click on the current star clears it; the stars change at once and go back when the
+    20 px stars (16 below 1400 px) 6 apart, filled by halves, in a dark pill as high as the buttons (82 % of the surface
+    colour, a 30 % border, a faint light along its top). The profile's rating, 1 to 10 on Silo, is yellow and filled
+    (`#FACC15`; 7 is three and a half stars), the other stars a muted outline at 65 %; the star under the pointer previews
+    its value instead, until a click shows what it made and the pointer leaves the star. A click or a tap fills the whole
+    star; on the star that is set it clears the rating, and the pointer there leaves only the stars' yellow outlines, with
+    "Remove rating" as the tooltip. A sideways drag of 6 px or more sets half stars and rates when it ends, also past the
+    pill's ends (`RatingScore`). The stars change at once and go back when the
     server refuses, with the web's "Failed to update rating" and the reason in the toggles' words in the hero's error bar
     ("Failed to update rating (error 500). Try again."). A title's page opened again while its stars are still being
     sent shows the newest click and follows it to its end; opened as they end, it shows what they left rather than an
-    answer read before. No tooltips, as on the web; screen readers get the group
-    "Rating" of radio buttons "1 star" to "5 stars", "3 of 5", the rating's selected. One Tab stop, landing on the
+    answer read before. Screen readers get the group
+    "Rating" of radio buttons "1 star" to "5 stars", "3 of 5", with the star the rating ends in selected and named for the
+    rating, such as "3.5 stars" (the web has a radio button for each half). One Tab stop, landing on the
     rating's star (the first without one), as the web's roving tab stop. Unlike the web, where each arrow changes the
     rating, the arrows only move between the stars, so a remote crossing the action bar rates nothing: the star they reach
-    previews its value, and OK (Enter, Space or a gamepad's A) rates. A held OK rates once.
+    previews its value, and OK (Enter, Space or a gamepad's A) takes the whole star, OK again its half, once more no
+    rating, so half stars need no mouse. A held OK rates once.
   - A movie's or episode's stream pickers under the buttons, the web's `VersionDropdown`, `AudioTracksPopover` and
     `SubtitlesPopover` (ActionBar.tsx): dark pills 38 high (34 below 1400 px), 10 apart, each an icon, its label
     ("Version", "Audio", "Subs"), what is chosen in 13 px muted text and a chevron. "Version 2160p · HEVC · HDR10 · DTS"
@@ -1364,7 +1372,7 @@ View models build `MediaCard`s with the texts already worded; the controls only 
     leave Enter, a remote's OK, unhandled. A held OK checks once. A dialog's keys do not reach the window, so the Watch
     Party start sheet's How to pick cards do the same themselves (`StartPartyPanel`).
   - A title's stars are five buttons, not radio buttons, so the arrows pass them as any other button and rate nothing:
-    the star they reach previews its value, OK rates (or clears the current star), and a held OK rates once. Left from
+    the star they reach previews its value, OK takes it whole, then half, then clears, and a held OK rates once. Left from
     the first star goes to the heart, Right from the last to ⋮.
   - The Menu key on a card opens the card's menu, as its ⋮ does.
   - With the player minimized, Down from the page's bottom goes to the bar's picture, OK on it brings the player back
@@ -1578,7 +1586,7 @@ has the web's lock in a 32 px disc (surface, hairline) at the bottom end.
 
 Opened from the sidebar's Settings; as on Silo's web the app's sidebar gives way to the settings' own (260 px, a shade
 darker, a hairline at its edge): "← Back to App", "Settings", the current profile (its initial in a 32 px disc), the
-search box (below), then the pages by group: PLAYBACK (the profile's), APPEARANCE (Navigation & Cards, Title Pages, Accessibility), ACCOUNT (Profiles, for the household's primary profile only; Devices) and APP (Servers, Downloads, About). The page open is white 6 % with text and a
+search box (below), then the pages by group: PLAYBACK (the profile's), APPEARANCE (Navigation & Cards, Home Screen, Title Pages, Accessibility), ACCOUNT (Profiles, for the household's primary profile only; Devices) and APP (Servers, Downloads, About). The page open is white 6 % with text and a
 mark in the accent. As on the web, the head stays and the groups scroll below it in a window too short for them all, so
 Downloads and About stay reachable; an arrow key or a controller's D-pad or bumper moves the focus from page to page
 across the groups and scrolls the one it reaches into view. Pages scroll on the right, 48 px from the sides and 56 px down, in a column of at most 1120 px at the start of a frame of
@@ -1589,6 +1597,17 @@ description 13 px muted, the control on the right, hairlines between rows). Sele
 page background with a faint outline, in the accent when focused; switches are only their 40 px track, in the accent when on
 (Themes/SiloSettings.xaml). Every value is the profile's and saves at once; a refused save puts the control back and
 says why above the sections.
+
+**Home Screen** under Appearance follows Silo's HomeRowsPage. A page switcher and shown count sit above the row
+card. Each line has a drag handle, icon, title, origin, hero badge where applicable, visibility switch and menu.
+Focus the handle, press Space, use Up or Down and press Space again. The menu also moves one position or all the
+way to either end. Selection supports up to 100 rows. Removing a row and resetting a page require confirmation.
+
+Add row opens a searchable picker grouped by the kinds offered by the server. An editor shows the fields for that
+kind, title count and hero choice. The list can preview a saved row. Next Up, new episodes first and Hide watched
+items apply to the profile. The More menu contains export and import. Review the affected pages, skipped rows and
+new server defaults before confirming import. Editing an On Now slot configures the server layout only. Live TV
+playback is outside this page.
 
 **Search** (`SettingsSearchViewModel`, `SettingsPage.Search.cs`), as the web's settings sidebar (SettingsSearchInput.tsx,
 settingsSearch.ts): a 44 px box rounded 12 px, a 16 px muted magnifier at its start and "Search settings" as its hint and
@@ -1789,9 +1808,9 @@ entry is chosen, and a controller's bumpers, which go from the chosen entry, do 
   connection) there is no button: the description says "Speed tests are skipped on cellular, and the Cellular quality
   settings apply." or "Speed tests are skipped on metered networks.", and the Auto budget line goes. Leaving Settings
   stops a test that still runs.
-- **Language & Subtitles**: spoken and subtitle language ("No preference" / "None" clear the value), subtitle behaviour,
-  forced subtitles; a 16:9 preview of the look, edited as a draft with Save Appearance and Discard Changes, Reset back to
-  the default; Text (size, family, colour swatches, opacity, outline and its colour), Background & Position (style,
+- **Language & Subtitles**: spoken and subtitle language ("Original language" / "None" clear the value; a stored
+  `x-silo-original` shows as the first), subtitle behaviour, forced subtitles; a 16:9 preview of the look, edited as a draft
+  with Save Appearance and Discard Changes, Reset back to the default; Text (size, family, colour swatches, opacity, outline and its colour), Background & Position (style,
   opacity and colour for the box, position); Timing (the profile's subtitle offset in 100 ms steps, Reset).
 - **Navigation & Cards** (`InterfaceSettingsView` on `PosterSettingsViewModel`, `BadgeSettingsViewModel`,
   `TitlePreviewSettingsViewModel`, `ActivityIndicatorSettingsViewModel`, `ControllerSettingsViewModel` and
@@ -1845,7 +1864,7 @@ entry is chosen, and a controller's bumpers, which go from the chosen entry, do 
   music while browsing movie and show detail pages.") and "Loop theme music" ("Repeat theme music while the detail page
   stays open."), saved to the profile, this PC's own value cleared with it. Then Spoilers ("Applies to
   episodes you have not started, on every device that uses this profile.") with "Blur unwatched episode images" ("Blur an
-  episode's thumbnail until you start watching it, so the image does not give away the story.") and "Hide unwatched episode
+  episode's thumbnail until you start watching it.") and "Hide unwatched episode
   descriptions" ("Hide an episode's description until you start watching it."). Each switch saves to the profile at once and
   shows on every page that shows episodes: a season's episode grid, More Episodes and an episode's own page, Continue
   Watching and Next Up on Home and in a library, Home's banner and hero, and the player's Playing Next screen. A
@@ -2046,6 +2065,11 @@ commands on Activity, decide requests, handle issues and manage accounts, invita
   hears where the web has none (the address box, the filter box, a user's row, a method that filters). Dates, times,
   sizes and rates are written as the web writes them in the format locale (docs/architecture.md, "Texts"), their units
   as the web writes them in every language.
+- **Scheduled Tasks** in Configure follows the web's `AdminTasks.tsx` and `AdminTaskDetail.tsx`. Each category has a
+  rounded panel with a row per task, its timing, outcome and Run Now or Stop. Progress replaces the timing during a
+  run. A title opens its description, saved schedule, history and, for metadata refresh, queue health. Interval,
+  daily, weekly and startup triggers have separate fields. A conflicting edit shows the current schedule beside
+  the draft before another save. Manual tasks have no editor.
 - **Dashboard** (`AdminDashboardView` on `AdminDashboardViewModel`, the web's default arrangement without Customize or
   Scan): "Dashboard" and its line, "Updated less than 1 minute ago" and Refresh ("Refreshing..."); read again once a
   minute while shown. Six tiles (Active Streams, Egress now, Profiles · 24h, Total Movies, Total Shows, Storage: label and
@@ -2064,6 +2088,10 @@ commands on Activity, decide requests, handle issues and manage accounts, invita
   grey dot) and Users (the eight
   most recently active: initial, name, an "owner" or "admin" badge, the email, "Last active", Active or a red Disabled).
   Recent Activity: "alex (Kids) started watching Dark", "5m ago · Granary 0.3.0". Each card says its own failure in red.
+- **Diagnostics** follows Silo Web's `AdminDiagnostics.tsx`. The client uploads switch and retention period sit
+  beside the title. The six filters wrap above an eight-column list. Opening a row places the detail sheet at
+  the right edge. The sheet includes device information, crash summary, links to correlated logs, report sizes
+  and the original JSON manifest. Only ready reports offer a download. Deletion requires a second confirmation.
 - **Activity** (`AdminActivityView` on `AdminActivityViewModel`, the web's Activity): "Activity", "2 active streams across
   1 node", the live badge, Refresh, and "AUTO REFRESH · Every 10 s" where the web says its realtime state (Granary
   reads the streams again every ten seconds). A notice bar for what a command or Refresh answered. IP Lookup (an
