@@ -339,6 +339,42 @@ public sealed class HomeOnNowTests : IDisposable
     }
 
     [Fact]
+    public async Task AStarTurnedOnLiveTv_ShowsBackOnHome()
+    {
+        _live.Library.Silo.On(HttpMethod.Put, "api/v2/tv/favorites/c3", ScriptedSilo.NoContent());
+        var home = await OpenAsync();
+        await NearAsync(Live(home));
+        _live.Clock.Advance(OnNowList.StaleGap);
+        home.Deactivate();
+
+        var page = await _live.OpenAsync();
+        _live.Channels[2] = new("c3", _live.On(3, favorite: true));
+        await page.List!.Cards[2].ToggleFavoriteCommand.ExecuteAsync(null);
+        page.Deactivate();
+        await home.ActivateAsync();
+        await home.OnNow!.Loading;
+        await Live(home).List!.Reading;
+
+        Assert.Equal(["c1", "c2", "c3"], Live(home).List!.Cards.Select(card => card.Channel.Id));
+    }
+
+    [Fact]
+    public async Task ACollectionThatWentWhileHomeWasAway_TakesItsRowWithIt()
+    {
+        _live.Library.Answer(HomeRows, Rows(Row("r1"), Row("r2", source: "collection", collection: "n1")));
+        _live.Members["n1"] = ["c1", "c3"];
+        var home = await OpenAsync();
+        home.Deactivate();
+
+        _live.Library.Answer(HomeRows, Rows(Row("r1")));
+        _live.Changes.Report(new("another", IsSchedule: false));
+        await home.ActivateAsync();
+        await home.OnNow!.Loading;
+
+        Assert.Equal(["r1"], home.OnNow.Rows.Select(row => row.Id));
+    }
+
+    [Fact]
     public async Task AnotherLineup_BringsOtherRows_AndKeepsTheOnesThatStay()
     {
         var home = await OpenAsync();

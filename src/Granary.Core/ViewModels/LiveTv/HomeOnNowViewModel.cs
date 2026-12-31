@@ -43,6 +43,8 @@ public sealed partial class HomeOnNowViewModel : ObservableObject, IOnNowHost
     private DateTimeOffset? _readAt;
     private ServerEntry? _server;
     private string? _revision;
+    // The changes there had been when Home went off screen (LiveTvChanges.Count).
+    private int _heard;
 
     public HomeOnNowViewModel(ISessionManager session, LiveTvApi api, LiveTvFeature feature, LiveTvChanges changes, LiveTvClock clock, LiveTvTimeZone timeZone,
         LiveTvChoices choices, ChannelOpener opener, ImageParameterCache images, INavigationService navigation, TimeProvider time, ILogger<HomeOnNowViewModel> logger)
@@ -95,6 +97,12 @@ public sealed partial class HomeOnNowViewModel : ObservableObject, IOnNowHost
     public void Activate()
     {
         Deactivate();
+        if (_changes.Count != _heard && _shownFor == Key() && _readAt is not null)
+        {
+            // Home heard of none of them: a star turned on Live TV, say, or a collection that is gone and its row with it.
+            InvalidateAll();
+            Reload();
+        }
         _changes.Changed += OnChanged;
         _feature.PropertyChanged += OnFeatureChanged;
         _timeZone.PropertyChanged += OnZoneChanged;
@@ -110,6 +118,10 @@ public sealed partial class HomeOnNowViewModel : ObservableObject, IOnNowHost
     /// <summary>Home goes off screen: nothing more is read until it is back.</summary>
     public void Deactivate()
     {
+        if (_ticking is not null)
+        {
+            _heard = _changes.Count;
+        }
         _changes.Changed -= OnChanged;
         _feature.PropertyChanged -= OnFeatureChanged;
         _timeZone.PropertyChanged -= OnZoneChanged;
@@ -324,6 +336,7 @@ public sealed partial class HomeOnNowViewModel : ObservableObject, IOnNowHost
         if (Key() == key)
         {
             _stars.Note(channelId, favorite);
+            _changes.NoteOwn();
             Turn(channelId, favorite);
             // A row of favorites gains the channel, or loses it.
             InvalidateAll();

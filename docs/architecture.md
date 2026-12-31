@@ -724,7 +724,7 @@ once between them. The page's load waits for neither.
 - `LiveTvClock` keeps how far the server's clock is off this PC's. Everything that says what is on, how long it has left
   or what follows asks it, so a PC whose clock is wrong shows the right program.
 - `LiveTvTimeZone` is the profile's zone (`tv.timezone`), this PC's until it picks one. `TvZone` writes times in it.
-- `LiveTvChanges` carries the news of the events stream (docs/api-contract.md, 12) to the page. It counts them, and the viewer's
+- `LiveTvChanges` carries the news of the events stream (docs/api-contract.md, 12) to the page and to Home. It counts them, and the viewer's
   own stars and hidden collections: a page that was off screen heard of none, and reads what it shows again when the count moved.
 - `LiveTvChoices` keeps how each profile left the page: the view, the layout, favorites, the collection or group, and the guide's
   colors, row height, panel and column width, in `live-tv.json` in the data directory, by "server id/profile id". The program type
