@@ -29,8 +29,11 @@ public sealed partial class AdminDevicesView
                 Margin = new Thickness(4, 95, 4, 95),
             };
             hint.Children.Add(new FontIcon { Glyph = "\uE772", FontSize = 28, Foreground = Paint("SiloMutedBrush") });
-            hint.Children.Add(Label(Text($"detail.{key}Title"), 16, strong: true));
-            hint.Children.Add(Label(Text($"detail.{key}Body"), muted: true));
+            foreach (var line in new[] { Label(Text($"detail.{key}Title"), 16, strong: true), Label(Text($"detail.{key}Body"), muted: true) })
+            {
+                line.TextAlignment = TextAlignment.Center;
+                hint.Children.Add(line);
+            }
             body.Add(hint);
             return;
         }

@@ -70,7 +70,12 @@ public sealed partial class AdminDevicesView
                 }
                 else
                 {
-                    var check = new CheckBox { Content = name, FontSize = 12, MinWidth = 0, MinHeight = 30 };
+                    var check = new CheckBox
+                    {
+                        Content = name, FontSize = 12, MinWidth = 0, MinHeight = 30,
+                        // WinUI's own padding hangs the text from the top of the box, for a larger font.
+                        Padding = new Thickness(8, 0, 0, 0), VerticalContentAlignment = VerticalAlignment.Center,
+                    };
                     _checks[key] = check;
                     check.Click += (_, _) =>
                     {
