@@ -22,6 +22,8 @@ public sealed partial class ReaderPage
         return copy.ToArray();
     });
     private WebView2? _web;
+    // An event's sender is never this object: WebView2 wraps its browser anew for each event. The handlers go by this one,
+    // and CloseText takes them off before it is let go.
     private CoreWebView2? _core;
     private CoreWebView2Environment? _environment;
     private bool _connected;
@@ -80,7 +82,7 @@ public sealed partial class ReaderPage
 
     private void BrowserFailed(CoreWebView2 sender, CoreWebView2ProcessFailedEventArgs args)
     {
-        if (ReferenceEquals(sender, _core))
+        if (_core is not null)
         {
             Failed(T("error.openFailed"));
         }
@@ -88,7 +90,7 @@ public sealed partial class ReaderPage
 
     private void NavigationComplete(CoreWebView2 sender, CoreWebView2NavigationCompletedEventArgs args)
     {
-        if (ReferenceEquals(sender, _core) && !args.IsSuccess)
+        if (_core is not null && !args.IsSuccess)
         {
             Failed(T("error.openFailed"));
         }
@@ -116,14 +118,14 @@ public sealed partial class ReaderPage
 
     private async void ResourceRequested(CoreWebView2 sender, CoreWebView2WebResourceRequestedEventArgs args)
     {
-        if (_environment is not { } environment || _vm.Book is not { IsText: true } book || _render is null)
+        if (_core is not { } core || _environment is not { } environment || _vm.Book is not { IsText: true } book || _render is null)
         {
             return;
         }
         var ct = _render.Token;
         // Deny by default, even for a bad image or a request racing a file switch.
         args.Response = environment.CreateWebResourceResponse(null, 404, "Not Found", "Cache-Control: no-store");
-        if (sender != _core || args.Request.Method != "GET")
+        if (args.Request.Method != "GET")
         {
             return;
         }
@@ -142,7 +144,7 @@ public sealed partial class ReaderPage
             try
             {
                 var bytes = await Task.Run(() => book.PageImage(number, ct), ct);
-                if (!ct.IsCancellationRequested && _core == sender && ImageType(bytes) is { } type)
+                if (!ct.IsCancellationRequested && ReferenceEquals(_core, core) && ImageType(bytes) is { } type)
                 {
                     Serve(bytes, "Content-Type: " + type + AssetHeaders);
                 }
@@ -192,7 +194,7 @@ public sealed partial class ReaderPage
 
     private void Received(CoreWebView2 sender, CoreWebView2WebMessageReceivedEventArgs args)
     {
-        if (sender != _core || args.Source != ReaderSurface.Url || !_vm.Ready || _vm.Book is not { IsText: true } book)
+        if (_core is not { } core || args.Source != ReaderSurface.Url || !_vm.Ready || _vm.Book is not { IsText: true } book)
         {
             return;
         }
@@ -226,7 +228,7 @@ public sealed partial class ReaderPage
                 case "back":
                     DispatcherQueue.TryEnqueue(() =>
                     {
-                        if (_core == sender)
+                        if (ReferenceEquals(_core, core))
                         {
                             Back();
                         }
