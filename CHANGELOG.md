@@ -28,9 +28,10 @@ release's section is what its update says it changes (docs/release.md).
 - **Issues** lets you follow problems you reported, reply to an administrator, mark a fix or reopen a report.
   Administrators can search the queue, reply to one reporter or everyone and resolve or dismiss an issue.
 
-- **Card badges** go on the sides of a poster too, and come in Silo's two new styles, Plate and Edge band. Your own size,
-  colours and images, set in Silo's web app, now show in Granary. New badges: resolution, HDR and audio in one, and how much
-  of a series or season your library has.
+- **Card badges** go on the sides of a poster too, and come in Silo's two new styles, Plate and Edge band. Settings →
+  Navigation & Cards has Silo's new choices: size, shape, letters, shadow, colours and border for all badges, and the images
+  your server's admin uploaded in place of a badge or its icon. A sample poster beside them shows each change. New badges: resolution,
+  HDR and audio in one, and how much of a series or season your library has.
 
 ### Changed
 

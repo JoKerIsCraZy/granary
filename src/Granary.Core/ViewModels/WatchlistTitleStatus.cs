@@ -26,6 +26,9 @@ internal sealed record WatchlistTitleStatus(string Badge, string Caption, bool A
 {
     private static readonly CultureInfo English = CultureInfo.InvariantCulture;
 
+    /// <summary>The badge's icon (the web's icon ids), where the profile shows it.</summary>
+    public string? Icon { get; init; }
+
     public static WatchlistTitleStatus Of(WatchlistTitle title, DateTimeOffset now, TimeZoneInfo zone)
     {
         ArgumentNullException.ThrowIfNull(title);
@@ -33,10 +36,10 @@ internal sealed record WatchlistTitleStatus(string Badge, string Caption, bool A
         {
             case WatchlistTitleStatuses.NeedsReview:
                 return new(AppText.Get("web.library.watchlist.statusNeedsAttention"), AppText.Get("web.library.watchlist.statusListedTwice"),
-                    true, false, WatchlistTitleRank.Attention);
+                    true, false, WatchlistTitleRank.Attention) { Icon = "alert" };
             case WatchlistTitleStatuses.Removed:
                 return new(AppText.Get("web.library.watchlist.statusNotOnTmdb"), AppText.Get("web.library.watchlist.statusNoLongerListed"),
-                    true, false, WatchlistTitleRank.Attention);
+                    true, false, WatchlistTitleRank.Attention) { Icon = "alert" };
         }
 
         var request = title.Request;
@@ -52,7 +55,7 @@ internal sealed record WatchlistTitleStatus(string Badge, string Caption, bool A
             string badge = download.Phase == "downloading" && RequestText.DownloadPercent(download) is { } percent
                 ? AppText.Get("web.library.watchlist.statusDownloading", ("percent", percent))
                 : caption.Split(" · ")[0];
-            return new(badge, caption, false, false, WatchlistTitleRank.Downloading);
+            return new(badge, caption, false, false, WatchlistTitleRank.Downloading) { Icon = "download" };
         }
 
         switch (RequestText.DisplayState(request.Status, null, request.State))
@@ -69,19 +72,19 @@ internal sealed record WatchlistTitleStatus(string Badge, string Caption, bool A
                 return new(notRequested, caption, false, request.Requestable, WatchlistTitleRank.NotRequested);
             case RequestStates.Processing:
                 string processing = AppText.Get("web.requests.status.processing");
-                return new(processing, processing, false, false, WatchlistTitleRank.Downloading);
+                return new(processing, processing, false, false, WatchlistTitleRank.Downloading) { Icon = "download" };
             case RequestStates.Pending:
                 return releasing is null
                     ? new(AppText.Get("web.library.watchlist.statusAwaitingApproval"), AppText.Get("web.library.watchlist.statusAwaitingApproval"),
-                        false, false, WatchlistTitleRank.AwaitingApproval)
+                        false, false, WatchlistTitleRank.AwaitingApproval) { Icon = "clock" }
                     : new(releasing, AppText.Get("web.library.watchlist.statusOutAwaitingApproval", ("date", releaseDay)),
-                        false, false, WatchlistTitleRank.Dated);
+                        false, false, WatchlistTitleRank.Dated) { Icon = "calendar" };
             case RequestStates.Approved:
                 return releasing is null
                     ? new(AppText.Get("web.requests.status.approved"), AppText.Get("web.library.watchlist.statusApprovedWaiting"),
-                        false, false, WatchlistTitleRank.Dated)
+                        false, false, WatchlistTitleRank.Dated) { Icon = "hourglass" }
                     : new(releasing, AppText.Get("web.library.watchlist.statusOutApproved", ("date", releaseDay)),
-                        false, false, WatchlistTitleRank.Dated);
+                        false, false, WatchlistTitleRank.Dated) { Icon = "calendar" };
             case { } state:
                 string label = RequestText.StateLabel(state);
                 return new(label, label, false, false, WatchlistTitleRank.Dated);

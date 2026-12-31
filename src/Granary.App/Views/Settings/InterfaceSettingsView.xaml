@@ -116,6 +116,7 @@
                                                 AutomationProperties.Name="{x:Bind t:AppText.Get('web.settings.overlays.position.topLeft')}"
                                                 ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.settings.overlays.position.topLeft')}" />
                                         <Button Width="12" Height="28" MinWidth="0" HorizontalAlignment="Left" VerticalAlignment="Center" Padding="0" CornerRadius="0,8,8,0" BorderThickness="1"
+                                                Visibility="{x:Bind OffersSides, Mode=OneWay}"
                                                 Background="{x:Bind controls:BadgeSettingsLook.PlaceFill(IsLeftEdge), Mode=OneWay}"
                                                 BorderBrush="{x:Bind controls:BadgeSettingsLook.PlaceRing(IsLeftEdge), Mode=OneWay}"
                                                 Command="{x:Bind PickPlaceCommand}" CommandParameter="LeftEdge"
@@ -123,6 +124,7 @@
                                                 AutomationProperties.Name="{x:Bind t:AppText.Get('web.settings.overlays.position.leftEdge')}"
                                                 ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.settings.overlays.position.leftEdge')}" />
                                         <Button Width="12" Height="28" MinWidth="0" HorizontalAlignment="Right" VerticalAlignment="Center" Padding="0" CornerRadius="8,0,0,8" BorderThickness="1"
+                                                Visibility="{x:Bind OffersSides, Mode=OneWay}"
                                                 Background="{x:Bind controls:BadgeSettingsLook.PlaceFill(IsRightEdge), Mode=OneWay}"
                                                 BorderBrush="{x:Bind controls:BadgeSettingsLook.PlaceRing(IsRightEdge), Mode=OneWay}"
                                                 Command="{x:Bind PickPlaceCommand}" CommandParameter="RightEdge"
@@ -190,6 +192,8 @@
                                         </ToggleSwitch.Resources>
                                     </ToggleSwitch>
                                 </Grid>
+
+                                <controls:BadgeImagesPanel Images="{x:Bind Images}" Visibility="{x:Bind Images.IsShown, Mode=OneWay}" />
                             </StackPanel>
                         </Flyout>
                     </Button.Flyout>
@@ -290,9 +294,9 @@
         <InfoBar IsOpen="{x:Bind controls:SettingsText.Not(ViewModel.CanEdit), Mode=OneWay}" Severity="Informational" IsClosable="False"
                  Message="{x:Bind t:AppText.Get('granary.settings.badges.serverOnly')}" Margin="0,0,0,16" />
 
-        <!-- Reset sits beside the title, so the group is laid out by hand. -->
+        <!-- Reset sits beside the title, so the group is laid out by hand; under it a poster shows the badges as they are set. -->
         <Border Padding="0,32" BorderThickness="0,1,0,0" BorderBrush="{StaticResource SiloSettingsHairlineBrush}">
-            <Grid ColumnSpacing="48">
+            <Grid x:Name="BadgesGroup" ColumnSpacing="48">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="256" />
                     <ColumnDefinition Width="*" />
@@ -310,6 +314,7 @@
                         </Button>
                     </Grid>
                     <TextBlock Text="{x:Bind t:AppText.Get('web.settings.cardOverlay.badgesDescription')}" Style="{StaticResource SiloSettingsMutedTextStyle}" />
+                    <controls:BadgePreviewPanel x:Name="PreviewPanel" Preview="{x:Bind Preview}" Margin="0,24,0,0" />
                 </StackPanel>
 
                 <StackPanel Grid.Column="1" Spacing="24" IsHitTestVisible="{x:Bind ViewModel.CanEdit, Mode=OneWay}"
@@ -321,7 +326,7 @@
 
                     <StackPanel Spacing="24" Visibility="{x:Bind ViewModel.IsEnabled, Mode=OneWay}">
                         <StackPanel Spacing="12">
-                            <TextBlock Text="{x:Bind t:AppText.Get('web.settings.cardOverlay.style')}" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" FontSize="13"
+                            <TextBlock Text="{x:Bind t:AppText.Get('web.settings.cardOverlay.style')}" controls:SearchKeywords.Terms="badge size, badge shape, badge colour, badge border, badge shadow, capitals" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" FontSize="13"
                                        Foreground="{StaticResource SiloMutedBrush}" AutomationProperties.HeadingLevel="Level3" />
                             <ItemsControl ItemsSource="{x:Bind ViewModel.Styles, Mode=OneWay}" IsTabStop="False" AutomationProperties.Name="{x:Bind t:AppText.Get('web.settings.overlays.look.style')}">
                                 <ItemsControl.ItemsPanel>
@@ -357,6 +362,8 @@
                                 </ItemsControl.ItemTemplate>
                             </ItemsControl>
                         </StackPanel>
+
+                        <controls:BadgeLookPanel Look="{x:Bind ViewModel.Look}" Visibility="{x:Bind ViewModel.Look.IsSupported, Mode=OneWay}" />
 
                         <!--
                             Folded by category, each saying how many are on, so the page stays short: a flat accordion as the

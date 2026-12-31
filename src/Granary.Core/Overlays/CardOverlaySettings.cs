@@ -93,6 +93,12 @@ public sealed partial class CardOverlaySettings : ObservableObject
     /// </summary>
     public bool SupportsStyles => CardOverlayPrefs.SupportsStyles(_manifestRevision);
 
+    /// <summary>The images an administrator uploaded, in the server's order, for a badge to show.</summary>
+    public IReadOnlyCollection<OverlayImage> Images => [.. _images.Values];
+
+    // Whose badges these are; a change the viewer made for one profile must not reach the next one.
+    internal (string? ServerId, string? ProfileId) Owner => (_session.ActiveServer?.Id, _session.ProfileId);
+
     /// <summary>The settings offer the badge: the server can store it and, for a rating, shows its source.</summary>
     public bool IsOffered(OverlayDef def)
     {
@@ -183,7 +189,7 @@ public sealed partial class CardOverlaySettings : ObservableObject
     private Task QueueSave(string key, JsonElement value)
     {
         int generation = _saveGenerations[key] = _saveGenerations.GetValueOrDefault(key) + 1;
-        var owner = (_session.ActiveServer?.Id, _session.ProfileId);
+        var owner = Owner;
         _savesQueued++;
         return _saves = SaveInTurnAsync(_saves, key, value, generation, owner);
     }
@@ -194,7 +200,7 @@ public sealed partial class CardOverlaySettings : ObservableObject
         try
         {
             bool latest = generation == _saveGenerations[key];
-            if (latest && owner == (_session.ActiveServer?.Id, _session.ProfileId))
+            if (latest && owner == Owner)
             {
                 await SaveAsync(key, value);
             }
@@ -230,7 +236,7 @@ public sealed partial class CardOverlaySettings : ObservableObject
 
     private Task LoadIfNewAsync()
     {
-        var key = (_session.ActiveServer?.Id, _session.ProfileId);
+        var key = Owner;
         if (_session is not { State: SessionState.Ready, ActiveServer: { } server } || _session.ProfileId is null)
         {
             _loadedFor = null;
@@ -301,7 +307,7 @@ public sealed partial class CardOverlaySettings : ObservableObject
         {
             _logger.LogInformation("The server's rating sources are unknown: {Failure}", ApiFailureText.Describe(ex));
         }
-        if (load != _loads || (_session.ActiveServer?.Id, _session.ProfileId) != key)
+        if (load != _loads || Owner != key)
         {
             return;
         }
@@ -353,6 +359,7 @@ public sealed partial class CardOverlaySettings : ObservableObject
             _serverFor = serverId;
             _manifestRevision = null;
             _images = CardOverlayPrefs.NoImages;
+            OnPropertyChanged(nameof(Images));
             ratingSources ??= new HashSet<string>();
         }
         if (revisionRead)
@@ -394,6 +401,9 @@ public sealed partial class CardOverlaySettings : ObservableObject
         if (images.Count != _images.Count || images.Any(image => _images.GetValueOrDefault(image.Key) != image.Value))
         {
             _images = images.Count > 0 ? images : CardOverlayPrefs.NoImages;
+            OnPropertyChanged(nameof(Images));
+            // At once, whatever becomes of the badges read with them: an image no longer listed is not asked for again.
+            Shown = IsEnabled ? Drawn(Prefs) : null;
         }
     }
 

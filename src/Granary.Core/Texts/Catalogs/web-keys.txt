@@ -2422,8 +2422,14 @@ web.common.libraryType.podcasts
 web.common.libraryType.series
 
 # More of a card's words, as above under web.calendar.event.badge.seasonPremiere: the episodes a started season's
-# poster has left (web/src/components/overlays/CardWatchStatus.tsx).
+# poster has left (web/src/components/overlays/CardWatchStatus.tsx), and the sample poster beside the badge settings
+# (pages/settings/PosterCardPreview.tsx): src/Granary.Core/ViewModels/Settings/BadgePreviewViewModel.cs.
 web.common.overlays.episodesLeft
+web.common.overlays.previewSample
+web.common.overlays.previewVariant.movie
+web.common.overlays.previewVariant.requested
+web.common.overlays.previewVariant.show
+web.common.overlays.sampleDownloading
 
 # More of the Requests words, as above under requests.error.create.
 # More of a TMDB title's page's words, as above under requests.error.create.
@@ -3714,7 +3720,8 @@ web.settings.account.password.requirements
 # src/Granary.App/Views/SettingsPage.xaml(.cs), as the web's UserSettingsSidebar and lib/userSettingsNav.ts, with its group
 # names upper-cased at display as its CSS does; Navigation & Cards (src/Granary.App/Views/Settings/InterfaceSettingsView.xaml,
 # src/Granary.App/Controls/BadgeSettingsLook.cs, and in src/Granary.Core/ViewModels/Settings PosterSettingsViewModel.cs,
-# BadgeSettingsViewModel.cs and BadgeSettingsText.cs, the badges, styles and colours as the web's lib/overlays names them);
+# BadgeSettingsViewModel.cs, BadgeSettingsText.cs, BadgeLookViewModel.cs, BadgeImagesViewModel.cs and
+# BadgePreviewViewModel.cs, the badges, styles and colours as the web's lib/overlays names them);
 # Title Pages (TitlePagesSettingsView.xaml and TitlePagesSettingsViewModel.cs), as TitlePagesSettings.tsx and
 # TitleArtSettingsGroup.tsx, its Spoilers panel in the words of the Navigation & Cards one; Language & Subtitles
 # (LanguageSettingsView.xaml, LanguageSettingsViewModel.cs, SubtitleAppearanceEditor.cs, which the player's Appearance
@@ -3780,6 +3787,14 @@ web.settings.interface.posterReset
 web.settings.interface.posterSize
 web.settings.interface.posterStandard
 web.settings.interface.postersTitle
+web.settings.interface.preview.caption
+web.settings.interface.preview.movieMeta
+web.settings.interface.preview.movieTitle
+web.settings.interface.preview.requestedMeta
+web.settings.interface.preview.requestedTitle
+web.settings.interface.preview.showMeta
+web.settings.interface.preview.showTitle
+web.settings.interface.preview.title
 web.settings.interface.title
 web.settings.interface.unsupportedTitle
 web.settings.limitField.unlimited
@@ -3870,7 +3885,53 @@ web.settings.overlays.category.ribbons.description
 web.settings.overlays.category.ribbons.title
 web.settings.overlays.category.tech.description
 web.settings.overlays.category.tech.title
+web.settings.overlays.images.addValueImage
+web.settings.overlays.images.builtInIcon
+web.settings.overlays.images.iconImage
+web.settings.overlays.images.iconImageLabel
+web.settings.overlays.images.imageFor
+web.settings.overlays.images.newValueImage
+web.settings.overlays.images.noImage
+web.settings.overlays.images.pickImage
+web.settings.overlays.images.removeFor
+web.settings.overlays.images.removed
+web.settings.overlays.images.value
+web.settings.overlays.images.valueImages
+web.settings.overlays.images.valueImagesHelp
+web.settings.overlays.look.border
+web.settings.overlays.look.border.none
+web.settings.overlays.look.border.strong
+web.settings.overlays.look.border.subtle
+web.settings.overlays.look.fill
+web.settings.overlays.look.fill.black
+web.settings.overlays.look.fill.dark
+web.settings.overlays.look.fill.light
+web.settings.overlays.look.fill.none
+web.settings.overlays.look.fill.slate
+web.settings.overlays.look.letters
+web.settings.overlays.look.letters.asWritten
+web.settings.overlays.look.letters.capitals
+web.settings.overlays.look.reset
+web.settings.overlays.look.shadow
+web.settings.overlays.look.shadow.off
+web.settings.overlays.look.shadow.on
+web.settings.overlays.look.shape
+web.settings.overlays.look.shape.pill
+web.settings.overlays.look.shape.rounded
+web.settings.overlays.look.shape.square
+web.settings.overlays.look.size
+web.settings.overlays.look.sizeLabel
 web.settings.overlays.look.style
+web.settings.overlays.look.styleDefault
+web.settings.overlays.look.text
+web.settings.overlays.look.textColor.black
+web.settings.overlays.look.textColor.gold
+web.settings.overlays.look.textColor.silver
+web.settings.overlays.look.textColor.white
+web.settings.overlays.look.weight
+web.settings.overlays.look.weight.extrabold
+web.settings.overlays.look.weight.regular
+web.settings.overlays.look.weight.semibold
 web.settings.overlays.position.bottomLeft
 web.settings.overlays.position.bottomRight
 web.settings.overlays.position.leftEdge

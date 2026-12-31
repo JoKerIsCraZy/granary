@@ -114,6 +114,7 @@ public sealed record OverlayData
 /// <param name="SourceMark">A rating's source as its badge names it, "IMDb".</param>
 /// <param name="GetScore">A rating's score without its source, "7.8".</param>
 /// <param name="GetLines">A combined badge's parts, each its own line where one is too long beside the watch status.</param>
+/// <param name="ValueSuggestions">The usual values of <see cref="GetValueKey"/>, offered when an image for one is added.</param>
 public sealed record OverlayDef(
     string Id,
     OverlayCategory Category,
@@ -133,7 +134,8 @@ public sealed record OverlayDef(
     Func<OverlayData, string?>? GetValueKey = null,
     Func<string>? SourceMark = null,
     Func<OverlayData, string?>? GetScore = null,
-    Func<OverlayData, IReadOnlyList<string>>? GetLines = null);
+    Func<OverlayData, IReadOnlyList<string>>? GetLines = null,
+    IReadOnlyList<string>? ValueSuggestions = null);
 
 /// <summary>Every badge Granary knows, in the web's order; the settings list them so and the corners stack them so.</summary>
 public static class OverlayRegistry
@@ -150,9 +152,11 @@ public static class OverlayRegistry
     [
         // Media Info
         new("resolution", OverlayCategory.Tech, "Resolution", "Video resolution (4K, 1080p, 720p, etc.)", OverlayPosition.TopLeft, true,
-            d => PrettyResolution(d.Resolution), IconId: "monitor", IconCapable: true, GetValueKey: d => Blank(d.Resolution)),
+            d => PrettyResolution(d.Resolution), IconId: "monitor", IconCapable: true, GetValueKey: d => Blank(d.Resolution),
+            ValueSuggestions: ["2160p", "1080p", "720p", "480p"]),
         new("hdr", OverlayCategory.Tech, "HDR / Dolby Vision", "Dynamic range format (HDR10, DV, HLG)", OverlayPosition.TopLeft, true,
-            d => Blank(d.Hdr), IconCapable: true, GetIcon: d => HdrIcon(d.Hdr), GetValueKey: d => Blank(d.Hdr)),
+            d => Blank(d.Hdr), IconCapable: true, GetIcon: d => HdrIcon(d.Hdr), GetValueKey: d => Blank(d.Hdr),
+            ValueSuggestions: ["DV", "DV HDR10", "DV HDR10+", "HDR10", "HDR10+", "HLG", "HDR"]),
         new("resolution_hdr", OverlayCategory.Tech, "Resolution + HDR (combined)",
             "Single badge combining resolution and dynamic range (e.g. \"4K DV\", \"1080p HDR\")", OverlayPosition.TopLeft, false,
             d => Joined(ResolutionHdrLines(d)), IconCapable: true, GetIcon: DolbyVisionIcon,
@@ -162,18 +166,20 @@ public static class OverlayRegistry
             d => Joined(ResolutionHdrAudioLines(d)), IconCapable: true, IntroducedInManifest: 26, GetIcon: DolbyVisionIcon,
             GetValueKey: d => Joined([d.Resolution, d.Hdr, d.Audio]), GetLines: ResolutionHdrAudioLines),
         new("audio", OverlayCategory.Tech, "Audio Codec", "Audio codec (Atmos, DTS-HD, TrueHD, etc.)", OverlayPosition.TopLeft, true,
-            d => Blank(d.Audio), IconCapable: true, GetIcon: d => AudioIcon(d.Audio), GetValueKey: d => Blank(d.Audio)),
+            d => Blank(d.Audio), IconCapable: true, GetIcon: d => AudioIcon(d.Audio), GetValueKey: d => Blank(d.Audio),
+            ValueSuggestions: ["Atmos", "TrueHD", "DTS-HD", "DTS", "EAC3", "AC3", "AAC", "FLAC"]),
         new("audio_channels", OverlayCategory.Tech, "Audio Channels", "Channel layout (Stereo, 5.1, 7.1)", OverlayPosition.TopLeft, false,
             d => Blank(d.AudioChannels), IconId: "volume", IconCapable: true, GetValueKey: d => Blank(d.AudioChannels)),
         new("video_codec", OverlayCategory.Tech, "Video Codec", "Video codec (H.264, H.265, AV1)", OverlayPosition.TopLeft, false,
             d => Blank(d.VideoCodec), IconId: "film", IconCapable: true, GetIcon: d => VideoCodecIcon(d.VideoCodec),
-            GetValueKey: d => Blank(d.VideoCodec)),
+            GetValueKey: d => Blank(d.VideoCodec), ValueSuggestions: ["H.265", "H.264", "AV1", "VP9"]),
         new("container", OverlayCategory.Tech, "Container", "File container (MKV, MP4, etc.)", OverlayPosition.BottomLeft, false,
             d => Blank(d.Container), GetValueKey: d => Blank(d.Container)),
         new("aspect_ratio", OverlayCategory.Tech, "Aspect Ratio", "Display aspect ratio (16:9, 2.39:1, etc.)", OverlayPosition.BottomRight, false,
             d => Blank(d.AspectRatio), IconId: "layout", IconCapable: true, GetValueKey: d => Blank(d.AspectRatio)),
         new("release_type", OverlayCategory.Tech, "Release Type", "Source format (REMUX, BluRay, WEB-DL, etc.)", OverlayPosition.BottomLeft, true,
-            d => Blank(d.ReleaseType), GetValueKey: d => Blank(d.ReleaseType)),
+            d => Blank(d.ReleaseType), GetValueKey: d => Blank(d.ReleaseType),
+            ValueSuggestions: ["REMUX", "BluRay", "WEB-DL", "WEBRip", "HDTV", "DVD"]),
         new("edition", OverlayCategory.Tech, "Edition", "Edition label from the best available media version", OverlayPosition.BottomLeft, false,
             d => Blank(d.Edition), GetValueKey: d => Blank(d.Edition)),
         new("multi_audio", OverlayCategory.Tech, "Multi-Audio", "Shown when the file has audio in 2+ languages", OverlayPosition.BottomRight, false,
@@ -209,7 +215,8 @@ public static class OverlayRegistry
         // Status & Awards
         new("show_status", OverlayCategory.Ribbons, "Show Status", "Series lifecycle: Returning, Ended, Cancelled", OverlayPosition.RightEdge, false,
             d => ShowStatus(d.ShowStatus), IconId: "tv", IconCapable: true,
-            AvailabilityNote: "Populated by metadata plugins (TMDB/TVDB updates pending)", GetValueKey: d => ShowStatusKey(d.ShowStatus)),
+            AvailabilityNote: "Populated by metadata plugins (TMDB/TVDB updates pending)", GetValueKey: d => ShowStatusKey(d.ShowStatus),
+            ValueSuggestions: ["Returning", "Ended", "Cancelled", "Upcoming"]),
         new("request_status", OverlayCategory.Ribbons, "Request Status",
             "Where a watchlist title the library doesn't have yet stands: downloading, release date, awaiting approval",
             OverlayPosition.TopLeft, true, d => Blank(d.RequestStatus), IconCapable: true, IntroducedInManifest: 15,

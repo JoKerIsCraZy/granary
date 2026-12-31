@@ -34,6 +34,9 @@ public static class BadgeSettingsLook
 
     public static Brush DefaultRing(bool isSelected) => isSelected ? Accent() : new SolidColorBrush(Color.FromArgb(0x33, 0xFF, 0xFF, 0xFF));
 
+    // An uploaded image in a list to pick from, 16 px high as the web's.
+    public static ImageSource? Picture(Uri url) => Artwork.LoadAtHeight(url, 16);
+
     public static string AdjustName(string label) => AppText.Get("web.settings.cardOverlay.adjustLabel", ("badge", label));
 
     public static string MoveUpName(string label) => AppText.Get("web.settings.interface.moveUp", ("label", label));

@@ -35,7 +35,11 @@ public sealed record OverlayStyle(double? Size = null, OverlayShape? Shape = nul
 
     private const int MostBorderWidth = 3;
 
-    private static readonly OverlayStyle None = new();
+    /// <summary>Nothing changed: the style as it is designed.</summary>
+    public static readonly OverlayStyle None = new();
+
+    private static readonly string[] Members =
+        ["size", "shape", "fontWeight", "uppercase", "borderWidth", "shadow", "background", "textColor", "borderColor"];
 
     /// <summary>The fields the settings contract accepts, as the web's <c>parseOverlayStyle</c>: any other is left out, and nothing left is no style.</summary>
     public static OverlayStyle? Parse(JsonElement value)
@@ -67,6 +71,53 @@ public sealed record OverlayStyle(double? Size = null, OverlayShape? Shape = nul
             Text(value, "textColor") is { } text && BadgeColor.FromHex(text) is not null ? text : null,
             Text(value, "borderColor") is { } border && BadgeColor.FromHexWithAlpha(border) is not null ? border : null);
         return style == None ? null : style;
+    }
+
+    // The style as the document holds it, with what the stored one has besides.
+    internal void Write(Utf8JsonWriter writer, JsonElement? stored)
+    {
+        writer.WriteStartObject();
+        if (Size is { } size)
+        {
+            writer.WriteNumber("size", size);
+        }
+        if (Shape is { } shape)
+        {
+            writer.WriteString("shape", shape.ToString().ToLowerInvariant());
+        }
+        if (FontWeight is { } weight)
+        {
+            writer.WriteString("fontWeight", weight.ToString().ToLowerInvariant());
+        }
+        if (Uppercase is { } uppercase)
+        {
+            writer.WriteBoolean("uppercase", uppercase);
+        }
+        if (BorderWidth is { } width)
+        {
+            writer.WriteNumber("borderWidth", width);
+        }
+        if (Shadow is { } shadow)
+        {
+            writer.WriteBoolean("shadow", shadow);
+        }
+        if (Background is { } background)
+        {
+            writer.WriteString("background", background);
+        }
+        if (TextColor is { } text)
+        {
+            writer.WriteString("textColor", text);
+        }
+        if (BorderColor is { } border)
+        {
+            writer.WriteString("borderColor", border);
+        }
+        if (stored is { ValueKind: JsonValueKind.Object } before)
+        {
+            KeptMembers.Write(writer, KeptMembers.Of(before, Members));
+        }
+        writer.WriteEndObject();
     }
 
     private static double? Number(JsonElement value, string name) =>

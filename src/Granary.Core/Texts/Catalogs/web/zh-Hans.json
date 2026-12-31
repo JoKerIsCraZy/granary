@@ -16673,6 +16673,44 @@
       "pluralType": "cardinal"
     }
   ],
+  "web.common.overlays.previewSample": [
+    {
+      "type": 0,
+      "value": "预览示例"
+    }
+  ],
+  "web.common.overlays.previewVariant.movie": [
+    {
+      "type": 0,
+      "value": "电影"
+    }
+  ],
+  "web.common.overlays.previewVariant.requested": [
+    {
+      "type": 0,
+      "value": "已请求"
+    }
+  ],
+  "web.common.overlays.previewVariant.show": [
+    {
+      "type": 0,
+      "value": "剧集"
+    }
+  ],
+  "web.common.overlays.sampleDownloading": [
+    {
+      "type": 0,
+      "value": "正在下载"
+    },
+    {
+      "type": 1,
+      "value": "percent"
+    },
+    {
+      "type": 0,
+      "value": "%"
+    }
+  ],
   "web.common.requests.toast.cancelFailed": [
     {
       "type": 0,
@@ -24912,6 +24950,54 @@
       "value": "海报"
     }
   ],
+  "web.settings.interface.preview.caption": [
+    {
+      "type": 0,
+      "value": "随你的更改实时更新"
+    }
+  ],
+  "web.settings.interface.preview.movieMeta": [
+    {
+      "type": 0,
+      "value": "2024 · 2小时28分钟"
+    }
+  ],
+  "web.settings.interface.preview.movieTitle": [
+    {
+      "type": 0,
+      "value": "北境微光"
+    }
+  ],
+  "web.settings.interface.preview.requestedMeta": [
+    {
+      "type": 0,
+      "value": "2026 · 已请求"
+    }
+  ],
+  "web.settings.interface.preview.requestedTitle": [
+    {
+      "type": 0,
+      "value": "玻璃港湾"
+    }
+  ],
+  "web.settings.interface.preview.showMeta": [
+    {
+      "type": 0,
+      "value": "2024 · 剧集"
+    }
+  ],
+  "web.settings.interface.preview.showTitle": [
+    {
+      "type": 0,
+      "value": "漫长海岸"
+    }
+  ],
+  "web.settings.interface.preview.title": [
+    {
+      "type": 0,
+      "value": "预览"
+    }
+  ],
   "web.settings.interface.title": [
     {
       "type": 0,
@@ -25460,10 +25546,302 @@
       "value": "媒体信息"
     }
   ],
+  "web.settings.overlays.images.addValueImage": [
+    {
+      "type": 0,
+      "value": "添加该值的图片"
+    }
+  ],
+  "web.settings.overlays.images.builtInIcon": [
+    {
+      "type": 0,
+      "value": "内置图标"
+    }
+  ],
+  "web.settings.overlays.images.iconImage": [
+    {
+      "type": 0,
+      "value": "图标图片"
+    }
+  ],
+  "web.settings.overlays.images.iconImageLabel": [
+    {
+      "type": 1,
+      "value": "badge"
+    },
+    {
+      "type": 0,
+      "value": "图标图片"
+    }
+  ],
+  "web.settings.overlays.images.imageFor": [
+    {
+      "type": 1,
+      "value": "value"
+    },
+    {
+      "type": 0,
+      "value": "的图片"
+    }
+  ],
+  "web.settings.overlays.images.newValueImage": [
+    {
+      "type": 0,
+      "value": "新值的图片"
+    }
+  ],
+  "web.settings.overlays.images.noImage": [
+    {
+      "type": 0,
+      "value": "无图片"
+    }
+  ],
+  "web.settings.overlays.images.pickImage": [
+    {
+      "type": 0,
+      "value": "选择图片"
+    }
+  ],
+  "web.settings.overlays.images.removeFor": [
+    {
+      "type": 0,
+      "value": "移除"
+    },
+    {
+      "type": 1,
+      "value": "value"
+    },
+    {
+      "type": 0,
+      "value": "的图片"
+    }
+  ],
+  "web.settings.overlays.images.removed": [
+    {
+      "type": 0,
+      "value": "已移除的图片"
+    }
+  ],
+  "web.settings.overlays.images.value": [
+    {
+      "type": 0,
+      "value": "值"
+    }
+  ],
+  "web.settings.overlays.images.valueImages": [
+    {
+      "type": 0,
+      "value": "按值设置图片"
+    }
+  ],
+  "web.settings.overlays.images.valueImagesHelp": [
+    {
+      "type": 0,
+      "value": "徽章显示该值时，替换整个徽章。"
+    }
+  ],
+  "web.settings.overlays.look.border": [
+    {
+      "type": 0,
+      "value": "边框"
+    }
+  ],
+  "web.settings.overlays.look.border.none": [
+    {
+      "type": 0,
+      "value": "无"
+    }
+  ],
+  "web.settings.overlays.look.border.strong": [
+    {
+      "type": 0,
+      "value": "粗"
+    }
+  ],
+  "web.settings.overlays.look.border.subtle": [
+    {
+      "type": 0,
+      "value": "细"
+    }
+  ],
+  "web.settings.overlays.look.fill": [
+    {
+      "type": 0,
+      "value": "填充"
+    }
+  ],
+  "web.settings.overlays.look.fill.black": [
+    {
+      "type": 0,
+      "value": "黑色"
+    }
+  ],
+  "web.settings.overlays.look.fill.dark": [
+    {
+      "type": 0,
+      "value": "深色"
+    }
+  ],
+  "web.settings.overlays.look.fill.light": [
+    {
+      "type": 0,
+      "value": "浅色"
+    }
+  ],
+  "web.settings.overlays.look.fill.none": [
+    {
+      "type": 0,
+      "value": "无"
+    }
+  ],
+  "web.settings.overlays.look.fill.slate": [
+    {
+      "type": 0,
+      "value": "石板灰"
+    }
+  ],
+  "web.settings.overlays.look.letters": [
+    {
+      "type": 0,
+      "value": "大小写"
+    }
+  ],
+  "web.settings.overlays.look.letters.asWritten": [
+    {
+      "type": 0,
+      "value": "保持原样"
+    }
+  ],
+  "web.settings.overlays.look.letters.capitals": [
+    {
+      "type": 0,
+      "value": "全部大写"
+    }
+  ],
+  "web.settings.overlays.look.reset": [
+    {
+      "type": 0,
+      "value": "重置为样式默认值"
+    }
+  ],
+  "web.settings.overlays.look.shadow": [
+    {
+      "type": 0,
+      "value": "阴影"
+    }
+  ],
+  "web.settings.overlays.look.shadow.off": [
+    {
+      "type": 0,
+      "value": "无阴影"
+    }
+  ],
+  "web.settings.overlays.look.shadow.on": [
+    {
+      "type": 0,
+      "value": "阴影"
+    }
+  ],
+  "web.settings.overlays.look.shape": [
+    {
+      "type": 0,
+      "value": "形状"
+    }
+  ],
+  "web.settings.overlays.look.shape.pill": [
+    {
+      "type": 0,
+      "value": "胶囊"
+    }
+  ],
+  "web.settings.overlays.look.shape.rounded": [
+    {
+      "type": 0,
+      "value": "圆角"
+    }
+  ],
+  "web.settings.overlays.look.shape.square": [
+    {
+      "type": 0,
+      "value": "直角"
+    }
+  ],
+  "web.settings.overlays.look.size": [
+    {
+      "type": 0,
+      "value": "大小"
+    }
+  ],
+  "web.settings.overlays.look.sizeLabel": [
+    {
+      "type": 0,
+      "value": "标记大小"
+    }
+  ],
   "web.settings.overlays.look.style": [
     {
       "type": 0,
       "value": "标记样式"
+    }
+  ],
+  "web.settings.overlays.look.styleDefault": [
+    {
+      "type": 0,
+      "value": "样式默认值"
+    }
+  ],
+  "web.settings.overlays.look.text": [
+    {
+      "type": 0,
+      "value": "文字"
+    }
+  ],
+  "web.settings.overlays.look.textColor.black": [
+    {
+      "type": 0,
+      "value": "黑色"
+    }
+  ],
+  "web.settings.overlays.look.textColor.gold": [
+    {
+      "type": 0,
+      "value": "金色"
+    }
+  ],
+  "web.settings.overlays.look.textColor.silver": [
+    {
+      "type": 0,
+      "value": "银色"
+    }
+  ],
+  "web.settings.overlays.look.textColor.white": [
+    {
+      "type": 0,
+      "value": "白色"
+    }
+  ],
+  "web.settings.overlays.look.weight": [
+    {
+      "type": 0,
+      "value": "字重"
+    }
+  ],
+  "web.settings.overlays.look.weight.extrabold": [
+    {
+      "type": 0,
+      "value": "特粗"
+    }
+  ],
+  "web.settings.overlays.look.weight.regular": [
+    {
+      "type": 0,
+      "value": "常规"
+    }
+  ],
+  "web.settings.overlays.look.weight.semibold": [
+    {
+      "type": 0,
+      "value": "半粗"
     }
   ],
   "web.settings.overlays.position.bottomLeft": [

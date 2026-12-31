@@ -18710,6 +18710,44 @@
       "pluralType": "cardinal"
     }
   ],
+  "web.common.overlays.previewSample": [
+    {
+      "type": 0,
+      "value": "Muestra de la vista previa"
+    }
+  ],
+  "web.common.overlays.previewVariant.movie": [
+    {
+      "type": 0,
+      "value": "Película"
+    }
+  ],
+  "web.common.overlays.previewVariant.requested": [
+    {
+      "type": 0,
+      "value": "Solicitado"
+    }
+  ],
+  "web.common.overlays.previewVariant.show": [
+    {
+      "type": 0,
+      "value": "Serie"
+    }
+  ],
+  "web.common.overlays.sampleDownloading": [
+    {
+      "type": 0,
+      "value": "Descargando "
+    },
+    {
+      "type": 1,
+      "value": "percent"
+    },
+    {
+      "type": 0,
+      "value": " %"
+    }
+  ],
   "web.common.requests.toast.cancelFailed": [
     {
       "type": 0,
@@ -28017,6 +28055,54 @@
       "value": "Pósteres"
     }
   ],
+  "web.settings.interface.preview.caption": [
+    {
+      "type": 0,
+      "value": "Se actualiza a medida que cambias cosas"
+    }
+  ],
+  "web.settings.interface.preview.movieMeta": [
+    {
+      "type": 0,
+      "value": "2024 · 2 h 28 min"
+    }
+  ],
+  "web.settings.interface.preview.movieTitle": [
+    {
+      "type": 0,
+      "value": "Luces del norte"
+    }
+  ],
+  "web.settings.interface.preview.requestedMeta": [
+    {
+      "type": 0,
+      "value": "2026 · Solicitada"
+    }
+  ],
+  "web.settings.interface.preview.requestedTitle": [
+    {
+      "type": 0,
+      "value": "Puerto de cristal"
+    }
+  ],
+  "web.settings.interface.preview.showMeta": [
+    {
+      "type": 0,
+      "value": "2024 · Serie"
+    }
+  ],
+  "web.settings.interface.preview.showTitle": [
+    {
+      "type": 0,
+      "value": "La costa larga"
+    }
+  ],
+  "web.settings.interface.preview.title": [
+    {
+      "type": 0,
+      "value": "Vista previa"
+    }
+  ],
   "web.settings.interface.title": [
     {
       "type": 0,
@@ -28565,10 +28651,298 @@
       "value": "Información multimedia"
     }
   ],
+  "web.settings.overlays.images.addValueImage": [
+    {
+      "type": 0,
+      "value": "Añadir la imagen del valor"
+    }
+  ],
+  "web.settings.overlays.images.builtInIcon": [
+    {
+      "type": 0,
+      "value": "Icono integrado"
+    }
+  ],
+  "web.settings.overlays.images.iconImage": [
+    {
+      "type": 0,
+      "value": "Imagen del icono"
+    }
+  ],
+  "web.settings.overlays.images.iconImageLabel": [
+    {
+      "type": 0,
+      "value": "Imagen del icono de "
+    },
+    {
+      "type": 1,
+      "value": "badge"
+    }
+  ],
+  "web.settings.overlays.images.imageFor": [
+    {
+      "type": 0,
+      "value": "Imagen para "
+    },
+    {
+      "type": 1,
+      "value": "value"
+    }
+  ],
+  "web.settings.overlays.images.newValueImage": [
+    {
+      "type": 0,
+      "value": "Imagen para el nuevo valor"
+    }
+  ],
+  "web.settings.overlays.images.noImage": [
+    {
+      "type": 0,
+      "value": "Sin imagen"
+    }
+  ],
+  "web.settings.overlays.images.pickImage": [
+    {
+      "type": 0,
+      "value": "Elegir una imagen"
+    }
+  ],
+  "web.settings.overlays.images.removeFor": [
+    {
+      "type": 0,
+      "value": "Quitar la imagen de "
+    },
+    {
+      "type": 1,
+      "value": "value"
+    }
+  ],
+  "web.settings.overlays.images.removed": [
+    {
+      "type": 0,
+      "value": "Imagen eliminada"
+    }
+  ],
+  "web.settings.overlays.images.value": [
+    {
+      "type": 0,
+      "value": "Valor"
+    }
+  ],
+  "web.settings.overlays.images.valueImages": [
+    {
+      "type": 0,
+      "value": "Imágenes para valores"
+    }
+  ],
+  "web.settings.overlays.images.valueImagesHelp": [
+    {
+      "type": 0,
+      "value": "Reemplaza toda la insignia mientras muestra ese valor."
+    }
+  ],
+  "web.settings.overlays.look.border": [
+    {
+      "type": 0,
+      "value": "Borde"
+    }
+  ],
+  "web.settings.overlays.look.border.none": [
+    {
+      "type": 0,
+      "value": "Ninguno"
+    }
+  ],
+  "web.settings.overlays.look.border.strong": [
+    {
+      "type": 0,
+      "value": "Marcado"
+    }
+  ],
+  "web.settings.overlays.look.border.subtle": [
+    {
+      "type": 0,
+      "value": "Sutil"
+    }
+  ],
+  "web.settings.overlays.look.fill": [
+    {
+      "type": 0,
+      "value": "Relleno"
+    }
+  ],
+  "web.settings.overlays.look.fill.black": [
+    {
+      "type": 0,
+      "value": "Negro"
+    }
+  ],
+  "web.settings.overlays.look.fill.dark": [
+    {
+      "type": 0,
+      "value": "Oscuro"
+    }
+  ],
+  "web.settings.overlays.look.fill.light": [
+    {
+      "type": 0,
+      "value": "Claro"
+    }
+  ],
+  "web.settings.overlays.look.fill.none": [
+    {
+      "type": 0,
+      "value": "Ninguno"
+    }
+  ],
+  "web.settings.overlays.look.fill.slate": [
+    {
+      "type": 0,
+      "value": "Pizarra"
+    }
+  ],
+  "web.settings.overlays.look.letters": [
+    {
+      "type": 0,
+      "value": "Letras"
+    }
+  ],
+  "web.settings.overlays.look.letters.asWritten": [
+    {
+      "type": 0,
+      "value": "Tal como está escrito"
+    }
+  ],
+  "web.settings.overlays.look.letters.capitals": [
+    {
+      "type": 0,
+      "value": "Mayúsculas"
+    }
+  ],
+  "web.settings.overlays.look.reset": [
+    {
+      "type": 0,
+      "value": "Restablecer valores predeterminados del estilo"
+    }
+  ],
+  "web.settings.overlays.look.shadow": [
+    {
+      "type": 0,
+      "value": "Sombra"
+    }
+  ],
+  "web.settings.overlays.look.shadow.off": [
+    {
+      "type": 0,
+      "value": "Sin sombra"
+    }
+  ],
+  "web.settings.overlays.look.shadow.on": [
+    {
+      "type": 0,
+      "value": "Sombra"
+    }
+  ],
+  "web.settings.overlays.look.shape": [
+    {
+      "type": 0,
+      "value": "Forma"
+    }
+  ],
+  "web.settings.overlays.look.shape.pill": [
+    {
+      "type": 0,
+      "value": "Píldora"
+    }
+  ],
+  "web.settings.overlays.look.shape.rounded": [
+    {
+      "type": 0,
+      "value": "Redondeada"
+    }
+  ],
+  "web.settings.overlays.look.shape.square": [
+    {
+      "type": 0,
+      "value": "Cuadrada"
+    }
+  ],
+  "web.settings.overlays.look.size": [
+    {
+      "type": 0,
+      "value": "Tamaño"
+    }
+  ],
+  "web.settings.overlays.look.sizeLabel": [
+    {
+      "type": 0,
+      "value": "Tamaño de la insignia"
+    }
+  ],
   "web.settings.overlays.look.style": [
     {
       "type": 0,
       "value": "Estilo de insignia"
+    }
+  ],
+  "web.settings.overlays.look.styleDefault": [
+    {
+      "type": 0,
+      "value": "Predeterminado del estilo"
+    }
+  ],
+  "web.settings.overlays.look.text": [
+    {
+      "type": 0,
+      "value": "Texto"
+    }
+  ],
+  "web.settings.overlays.look.textColor.black": [
+    {
+      "type": 0,
+      "value": "Negro"
+    }
+  ],
+  "web.settings.overlays.look.textColor.gold": [
+    {
+      "type": 0,
+      "value": "Dorado"
+    }
+  ],
+  "web.settings.overlays.look.textColor.silver": [
+    {
+      "type": 0,
+      "value": "Plateado"
+    }
+  ],
+  "web.settings.overlays.look.textColor.white": [
+    {
+      "type": 0,
+      "value": "Blanco"
+    }
+  ],
+  "web.settings.overlays.look.weight": [
+    {
+      "type": 0,
+      "value": "Grosor"
+    }
+  ],
+  "web.settings.overlays.look.weight.extrabold": [
+    {
+      "type": 0,
+      "value": "Extranegrita"
+    }
+  ],
+  "web.settings.overlays.look.weight.regular": [
+    {
+      "type": 0,
+      "value": "Normal"
+    }
+  ],
+  "web.settings.overlays.look.weight.semibold": [
+    {
+      "type": 0,
+      "value": "Seminegrita"
     }
   ],
   "web.settings.overlays.position.bottomLeft": [

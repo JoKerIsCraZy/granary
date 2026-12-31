@@ -324,7 +324,7 @@ public sealed partial class LanguageSettingsView : UserControl
 
 /// <summary>
 /// Settings → Navigation &amp; Cards; it reads the profile's poster settings and badges when it is shown, and lets go of them,
-/// of the title preview, of the activity indicator's switch, of the game controller's and of the sidebar as the page leaves.
+/// of the badges' poster, of the title preview, of the activity indicator's switch, of the game controller's and of the sidebar as the page leaves.
 /// </summary>
 public sealed partial class InterfaceSettingsView : UserControl, IDisposable
 {
@@ -332,17 +332,22 @@ public sealed partial class InterfaceSettingsView : UserControl, IDisposable
     {
         Posters = ActivatorUtilities.CreateInstance<PosterSettingsViewModel>(App.Services);
         ViewModel = ActivatorUtilities.CreateInstance<BadgeSettingsViewModel>(App.Services);
+        Preview = ActivatorUtilities.CreateInstance<BadgePreviewViewModel>(App.Services);
         Sidebar = ActivatorUtilities.CreateInstance<SidebarSettingsViewModel>(App.Services);
         TitlePreview = ActivatorUtilities.CreateInstance<TitlePreviewSettingsViewModel>(App.Services);
         ActivityIndicator = ActivatorUtilities.CreateInstance<ActivityIndicatorSettingsViewModel>(App.Services);
         Controller = ActivatorUtilities.CreateInstance<ControllerSettingsViewModel>(App.Services);
         InitializeComponent();
+        PreviewPanel.KeepInSight(BadgesGroup);
         Loaded += OnFirstLoaded;
     }
 
     public PosterSettingsViewModel Posters { get; }
 
     public BadgeSettingsViewModel ViewModel { get; }
+
+    /// <summary>The poster beside the badges, which shows them as they are set.</summary>
+    public BadgePreviewViewModel Preview { get; }
 
     public SidebarSettingsViewModel Sidebar { get; }
 
@@ -362,6 +367,7 @@ public sealed partial class InterfaceSettingsView : UserControl, IDisposable
     {
         Posters.Dispose();
         ViewModel.Dispose();
+        Preview.Dispose();
         Sidebar.Dispose();
         TitlePreview.Dispose();
         ActivityIndicator.Dispose();

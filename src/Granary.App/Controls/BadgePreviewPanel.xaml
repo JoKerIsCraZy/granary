@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A made-up poster beside the badge settings that shows them as they are set, as the web's PosterCardPreview.tsx. -->
+<UserControl
+    x:Class="Granary.App.Controls.BadgePreviewPanel"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:Granary.App.Controls"
+    xmlns:t="using:Granary.Core.Texts">
+
+    <StackPanel>
+        <TextBlock Text="{x:Bind t:AppText.Get('web.settings.interface.preview.title')}" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" FontSize="14"
+                   Foreground="{StaticResource SiloForegroundBrush}" AutomationProperties.HeadingLevel="Level3" />
+        <TextBlock Text="{x:Bind t:AppText.Get('web.settings.interface.preview.caption')}" Margin="0,2,0,12" FontSize="13" TextWrapping="Wrap"
+                   Foreground="{StaticResource SiloMutedBrush}" />
+        <!-- They stay where they are while the poster follows the scroll: what follows takes no clicks. -->
+        <controls:SettingsChoices Label="{x:Bind t:AppText.Get('web.common.overlays.previewSample')}" ShowsLabel="False" Choices="{x:Bind Preview.Samples, Mode=OneWay}" />
+        <Border x:Name="Panel" Margin="0,12,0,0" Padding="16" CornerRadius="16" BorderThickness="1" BorderBrush="{StaticResource SiloBorderBrush}"
+                Background="{StaticResource SiloSurfaceBrush}" IsHitTestVisible="False">
+            <controls:MediaCardView x:Name="Poster" Card="{x:Bind Preview.Card, Mode=OneWay}" HorizontalAlignment="Center" />
+        </Border>
+    </StackPanel>
+</UserControl>

@@ -419,6 +419,26 @@ public sealed class CardOverlaySettingsTests
     }
 
     [Fact]
+    public async Task AnImageDeletedOnTheServer_LeavesTheCards_EvenWhenTheBadgesCannotBeRead()
+    {
+        const string Ref = "00000000000000000000000000000000000000000000000000000000000000aa.webp";
+        _harness.Answer(CapabilitiesPath, """{ "api_version": 1, "manifest_revision": 38 }""");
+        _harness.Answer(ConfigPath, $$"""
+            { "defaults": "", "enabled": true, "images": [
+                { "ref": "{{Ref}}", "name": "Logo", "url": "/api/v2/overlay-images/{{Ref}}", "width": 120, "height": 40 } ] }
+            """);
+        var overlays = Create();
+        await overlays.StartAsync();
+        Assert.Single(overlays.Shown!.Images);
+
+        _harness.Answer(ConfigPath, """{ "defaults": "", "enabled": true, "images": [] }""");
+        _harness.Silo.On(HttpMethod.Get, EffectivePath, ScriptedSilo.Problem(503, "unavailable"));
+        await overlays.RefreshAsync();
+
+        Assert.Empty(overlays.Shown!.Images);
+    }
+
+    [Fact]
     public async Task TheSettingsPage_PicksACornerAndAColour_AndShowsTheChoice()
     {
         var overlays = Create();
