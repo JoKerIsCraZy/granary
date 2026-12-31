@@ -244,6 +244,89 @@ public sealed class LiveTvGuideTests : IDisposable
         Assert.Equal(before, Reads().Count);
     }
 
+    [Fact]
+    public async Task BehindOnNow_TheGuideReadsNothing_AlsoAfterAnotherPage()
+    {
+        _harness.Fill(3);
+        var page = await OpenAsync();
+        page.SetViewCommand.Execute(LiveTvView.OnNow);
+        await LiveTvHarness.SettleAsync(page);
+        int before = Reads().Count;
+
+        _harness.Clock.Advance(TimeSpan.FromHours(1));
+        await LiveTvHarness.SettleAsync(page);
+        Assert.Equal(before, Reads().Count);
+
+        page.Deactivate();
+        await page.ActivateAsync();
+        _harness.Clock.Advance(TimeSpan.FromHours(1));
+        await LiveTvHarness.SettleAsync(page);
+        Assert.Equal(before, Reads().Count);
+
+        page.SetViewCommand.Execute(LiveTvView.FullGuide);
+        await LiveTvHarness.SettleAsync(page);
+        Assert.True(Reads().Count > before);
+        Assert.Equal("20:00 on c1", page.Guide!.Panel!.Text.Heading);
+    }
+
+    [Fact]
+    public async Task ItsDetailsOverThePage_DoNotStayOverOnNow()
+    {
+        _harness.Fill(3);
+        var page = await OpenAsync();
+        page.Guide!.SetRoomy(false);
+        page.Guide.ShowDetailsCommand.Execute(null);
+        Assert.NotNull(page.Guide.Sheet);
+
+        page.SetViewCommand.Execute(LiveTvView.OnNow);
+
+        Assert.Null(page.Guide.Sheet);
+    }
+
+    [Fact]
+    public async Task WhatChangedWhileThePageWasAway_IsReadOnTheWayBack_AlsoLaterPrograms()
+    {
+        _harness.Fill(3);
+        var page = await OpenAsync();
+        // Tomorrow morning: nothing there is on now.
+        for (int step = 0; step < 4; step++)
+        {
+            page.Guide!.LaterCommand.Execute(null);
+        }
+        _harness.Clock.Advance(TimeSpan.FromSeconds(5));
+        await LiveTvHarness.SettleAsync(page);
+        int before = Reads().Count;
+
+        page.Deactivate();
+        await page.ActivateAsync();
+        await LiveTvHarness.SettleAsync(page);
+        Assert.Equal(before, Reads().Count);
+
+        page.Deactivate();
+        _harness.Changes.Report(new(_harness.Revision, IsSchedule: true));
+        await page.ActivateAsync();
+        await LiveTvHarness.SettleAsync(page);
+        Assert.Equal(before + 1, Reads().Count);
+        Assert.StartsWith("start=2026-10-03T", Reads()[^1]);
+    }
+
+    [Fact]
+    public async Task WatchOnTheCardAtTheMouse_PutsItAway()
+    {
+        _harness.Fill(3);
+        var page = await OpenAsync();
+        var hover = page.Guide!.Hover;
+        hover.Over(new GuideSelection("c2", page.Guide.Grid.RowAt(1)!.CellAt(_harness.Now)!.Key));
+        _harness.Clock.Advance(GuideHoverViewModel.OpenAfter);
+        hover.Over(null);
+        hover.Hold();
+
+        await hover.Card!.WatchCommand.ExecuteAsync(null);
+
+        Assert.Null(hover.Card);
+        Assert.Equal(AppRoute.Player, _harness.Library.Navigation.Navigations[^1].Route);
+    }
+
     // Friday, 18:04, in a window with two hours of lanes and five rows.
     private async Task<LiveTvViewModel> OpenAsync()
     {

@@ -345,6 +345,46 @@ public sealed class GuideViewModelTests : IDisposable, IOnNowHost
     }
 
     [Fact]
+    public async Task OpenedAtAProgram_TheChannelWatchedLast_DoesNotTakeItsPlaceWhenItComesLate()
+    {
+        _harness.Settings.Set(LastTvChannel.Key, "\"c3\"");
+        _harness.Settings.ReadGate = new TaskCompletionSource();
+        _guide = NewGuide();
+        Guide.OpenAt("c120", Now.AddHours(30));
+        Guide.Show(TvFilter.All);
+
+        _harness.Settings.ReadGate.SetResult();
+        await SettleAsync();
+        Guide.Grid.Resize(Width, Height);
+        await SettleAsync();
+
+        Assert.Equal(["c120"], _source.Sought);
+        Assert.Equal(((118, 122), "00:00 on c120"), (Guide.Grid.Rows, Guide.Panel!.Text.Heading));
+    }
+
+    [Fact]
+    public async Task OpenedAtAProgram_WithATypeChosen_ItsRowIsFoundAmongThatTypes()
+    {
+        await OpenAsync();
+        var news = new TvFilter(Kind: "news");
+        Guide.Show(news);
+        await SettleAsync();
+        Assert.Equal(0, Guide.Grid.Rows.First);
+
+        Guide.OpenAt("c120", Now.AddHours(30));
+        Guide.Show(news);
+        await SettleAsync();
+
+        Assert.Equal(["c120"], _source.Sought);
+        Assert.Equal(((118, 122), "00:00 on c120"), (Guide.Grid.Rows, Guide.Panel!.Text.Heading));
+
+        // The next type is a list of its own, from its top.
+        Guide.Show(new TvFilter(Kind: "sports"));
+        await SettleAsync();
+        Assert.Equal((1, 0), (_source.Sought.Count, Guide.Grid.Rows.First));
+    }
+
+    [Fact]
     public async Task ARunOfShortPrograms_AsksItsChannelWhatPlays_WhileItIsOn()
     {
         _source.Runs.Add("c0");

@@ -97,6 +97,7 @@ public sealed partial class LiveTvViewModel
             ArrangeGuide();
             return;
         }
+        Guide?.Hide();
         Layout = _pickedLayout ?? (_isLineupKnown ? (ChannelCount ?? 0) > LongLineup ? OnNowLayout.Shelves : OnNowLayout.Cards : null);
         // Shelves are for the whole lineup: a filter or a search already narrows it.
         bool shelving = Layout is null or OnNowLayout.Shelves && !IsNarrowed;

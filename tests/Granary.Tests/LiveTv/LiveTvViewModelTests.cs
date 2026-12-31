@@ -429,6 +429,28 @@ public sealed class LiveTvViewModelTests : IDisposable
     }
 
     [Fact]
+    public async Task AChangeWhileThePageWasAway_IsReadOnTheWayBack_AndOnlyThen()
+    {
+        _harness.Fill(3);
+        var page = await _harness.OpenAsync();
+        _harness.Clock.Advance(OnNowList.StaleGap);
+
+        page.Deactivate();
+        await page.ActivateAsync();
+        await LiveTvHarness.SettleAsync(page);
+        Assert.Single(_harness.Asked());
+
+        page.Deactivate();
+        _harness.Channels[0] = new("c1", _harness.On(1, favorite: true));
+        _harness.Changes.Report(new(_harness.Revision, IsSchedule: true));
+        await page.ActivateAsync();
+        await LiveTvHarness.SettleAsync(page);
+
+        Assert.Equal(2, _harness.Asked().Count);
+        Assert.True(page.List!.Cards[0].IsFavorite);
+    }
+
+    [Fact]
     public async Task TvSwitchedOffWhileThePageIsAway_IsSaidWhenItIsBack()
     {
         _harness.Fill(3);

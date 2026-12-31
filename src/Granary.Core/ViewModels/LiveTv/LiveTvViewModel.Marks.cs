@@ -171,6 +171,7 @@ public sealed partial class LiveTvViewModel
     // the old one.
     private Task ReloadAfterOwnWriteAsync()
     {
+        _changes.NoteOwn();
         _revision = null;
         _lineupStamp++;
         foreach (var list in Lists())

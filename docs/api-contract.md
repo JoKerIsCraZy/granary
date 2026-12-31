@@ -2054,9 +2054,10 @@ Live TV answers 404.
     24 hours. `search_partial` says that the index is still being built. Words the server cannot search for are refused with
     `validation_failed`.
 - `GET /api/v2/tv/guide?start=&end=&include=summary[&offset= | &cursor=]&limit=1..50` with the filters of `on-now` but
-  `program_kind`, and the image widths → `{ "items": [{ "channel", "cells": [{ "start_at", "end_at", "status", "program"?,
+  `uncollected`, and the image widths → `{ "items": [{ "channel", "cells": [{ "start_at", "end_at", "status", "program"?,
   "block"? }] }], "summaries"?, "start", "end", "page", "position", "lineup_revision", "server_time", "search_revision"?,
-  "search_partial"? }`: what a stretch of the lineup shows in that time.
+  "search_partial"? }`: what a stretch of the lineup shows in that time. `program_kind` keeps the channels whose program on
+  now is of that kind, whatever time is asked for.
   - `status` is `program`, `block` (a run of short programs as one entry, `{ "start_at", "end_at", "program_count" }`) or
     `unavailable`. A cell is cut to the time asked for; its program has its own times. `summaries` has the library's titles by
     `media_item_id`.
