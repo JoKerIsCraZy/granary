@@ -276,7 +276,6 @@
   "granary.home.onNow.pickGroup": "Gruppe",
   "granary.home.onNow.source": "Sender",
   "granary.home.onNow.tvOff": "Live-TV ist aus oder für dieses Profil nicht verfügbar, daher ist diese Reihe leer.",
-  "granary.home.onNow.unavailable": "Nicht mehr verfügbar",
   "granary.library.backToCollections": "Zurück zu den Sammlungen",
   "granary.library.collectionEmpty": "Diese Sammlung enthält keine Titel, die dieses Profil sehen kann.",
   "granary.library.collectionTitles": "{count, plural, one {{count_text} Titel} other {{count_text} Titel}}",

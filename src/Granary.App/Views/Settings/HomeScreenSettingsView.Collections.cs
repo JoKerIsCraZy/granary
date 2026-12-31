@@ -144,6 +144,10 @@ public sealed partial class HomeScreenSettingsView
         AutomationProperties.SetName(search, Form("curated.search"));
         void Render()
         {
+            foreach (var item in ViewModel.Titles)
+            {
+                names[item.ContentId] = item.Title;
+            }
             rows.Children.Clear();
             foreach (string id in ids)
             {
@@ -153,7 +157,6 @@ public sealed partial class HomeScreenSettingsView
             found.Children.Clear();
             foreach (var item in ViewModel.Titles)
             {
-                names[item.ContentId] = item.Title;
                 var add = ButtonFor(Form("curated.add"), () =>
                 {
                     if (!ids.Contains(item.ContentId))

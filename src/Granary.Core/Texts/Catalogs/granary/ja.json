@@ -276,7 +276,6 @@
   "granary.home.onNow.pickGroup": "グループ",
   "granary.home.onNow.source": "チャンネル",
   "granary.home.onNow.tvOff": "ライブがオフになっているか、このプロフィールでは利用できないため、この行には何も表示されません。",
-  "granary.home.onNow.unavailable": "利用できなくなりました",
   "granary.library.backToCollections": "コレクションに戻る",
   "granary.library.collectionEmpty": "このコレクションには、このプロフィールで表示できるタイトルがありません。",
   "granary.library.collectionTitles": "{count, plural, other {{count_text}タイトル}}",

@@ -24,7 +24,7 @@ public sealed partial class HomeScreenSettingsView
         {
             return;
         }
-        var presets = ViewModel.Presets.ToList();
+        List<RowPreset> presets = ViewModel.CanAdd ? ViewModel.Presets.ToList() : [];
         if (ViewModel.HasLive)
         {
             presets.Add(TvPreset());
@@ -224,7 +224,7 @@ public sealed partial class HomeScreenSettingsView
         var caption = row is null ? Form("addTitle", ("page", PageLabel)) : Form("editRow");
         await DialogAsync(caption, content, Form(row is null ? "addRow" : "save"), 732, async () =>
         {
-            if (!double.IsFinite(limit.Value) || string.IsNullOrWhiteSpace(title.Text) ||
+            if (visit != _visit || (row is null && !live && !ViewModel.CanAdd) || !double.IsFinite(limit.Value) || string.IsNullOrWhiteSpace(title.Text) ||
                 form.Validators.Any(validate => !validate()) || !ViewModel.CanEdit)
             {
                 return false;

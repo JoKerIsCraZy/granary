@@ -276,7 +276,6 @@
   "granary.home.onNow.pickGroup": "Grupo",
   "granary.home.onNow.source": "Canales",
   "granary.home.onNow.tvOff": "La TV en directo está desactivada o no está disponible para este perfil, así que esta fila está vacía.",
-  "granary.home.onNow.unavailable": "Ya no está disponible",
   "granary.library.backToCollections": "Volver a las colecciones",
   "granary.library.collectionEmpty": "Esta colección no tiene títulos que este perfil pueda ver.",
   "granary.library.collectionTitles": "{count, plural, one {{count_text} título} many {{count_text} de títulos} other {{count_text} títulos}}",

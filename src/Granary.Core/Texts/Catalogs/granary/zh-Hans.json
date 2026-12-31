@@ -276,7 +276,6 @@
   "granary.home.onNow.pickGroup": "分组",
   "granary.home.onNow.source": "频道",
   "granary.home.onNow.tvOff": "直播已关闭或此个人资料无法使用，因此此行为空。",
-  "granary.home.onNow.unavailable": "已不可用",
   "granary.library.backToCollections": "返回合集",
   "granary.library.collectionEmpty": "此合集中没有此个人资料可以查看的作品。",
   "granary.library.collectionTitles": "{count, plural, other {{count_text}部作品}}",

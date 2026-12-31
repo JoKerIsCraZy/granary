@@ -108,11 +108,26 @@ public sealed class HomeRecipe(JsonElement? initial)
         }
     }
 
+    /// <summary>Family movie night has no holiday editor. A title change must leave its hidden holidays intact.</summary>
+    public void SetCustomHolidays(JsonArray holidays, bool familyOnly)
+    {
+        if (!familyOnly)
+        {
+            Set("custom_holidays", holidays.Count == 0 ? null : holidays);
+        }
+    }
+
     public SmartQuery Query
     {
         get
         {
             var query = SmartQuery.Read(Config);
+            query = query with { Limit = null };
+            if (SmartSort.NormalizeField(String("sort")) is { } sortField)
+            {
+                string order = String("order") is ("asc" or "desc") and var explicitOrder ? explicitOrder : SmartSort.DefaultOrder(sortField);
+                query = query with { Sort = new SmartSort(sortField, order) };
+            }
             string? scope = query.MediaScope ?? String("filter_type");
             return query with { LibraryIds = LibraryIds, MediaScope = scope is not null && SmartQuery.MediaScopes.Contains(scope) ? scope : null };
         }
@@ -120,7 +135,7 @@ public sealed class HomeRecipe(JsonElement? initial)
 
     public void SetRules(SmartQuery rules)
     {
-        foreach (string key in new[] { "filter_type", "filter_library_id", "filter_library_ids", "order", "media_scope" })
+        foreach (string key in new[] { "filter_type", "filter_library_id", "filter_library_ids", "order", "media_scope", "limit" })
         {
             _config.Remove(key);
         }

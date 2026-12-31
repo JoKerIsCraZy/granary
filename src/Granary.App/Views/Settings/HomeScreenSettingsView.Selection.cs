@@ -57,8 +57,9 @@ public sealed partial class HomeScreenSettingsView
 
     private async Task ToggleSelectedAsync(bool show)
     {
+        int visit = _visit;
         await ViewModel.ToggleAsync(Selected(), show);
-        if (!ViewModel.IsError)
+        if (visit == _visit && !ViewModel.IsError)
         {
             Done();
         }
@@ -70,6 +71,7 @@ public sealed partial class HomeScreenSettingsView
         {
             return;
         }
+        int visit = _visit;
         int count = targets.Length;
         var row = targets[0];
         string title = count == 1
@@ -88,10 +90,10 @@ public sealed partial class HomeScreenSettingsView
             }
         }
         body.Children.Add(Text(Rows("remove.onlyThisProfile"), muted: true));
-        if (await DialogAsync(title, body, count == 1 ? Rows("remove.confirm") : Rows("deleteMany.confirm", ("count", count)), destructive: true))
+        if (await DialogAsync(title, body, count == 1 ? Rows("remove.confirm") : Rows("deleteMany.confirm", ("count", count)), destructive: true) && visit == _visit)
         {
             await ViewModel.RemoveAsync(targets);
-            if (!ViewModel.IsError)
+            if (visit == _visit && !ViewModel.IsError)
             {
                 Done();
             }
@@ -100,6 +102,7 @@ public sealed partial class HomeScreenSettingsView
 
     private async Task ResetAsync()
     {
+        int visit = _visit;
         var body = Stack(Text(Rows("profilePage.resetDescription", ("page_kind", PageKind), ("page", PageLabel)), 14),
             Text(Rows("reset.hidden")), Text(Rows("reset.changed")));
         var added = ViewModel.Rows.Where(r => r.IsCustom).Select(r => r.DisplayTitle).ToArray();
@@ -109,10 +112,13 @@ public sealed partial class HomeScreenSettingsView
         }
         body.Children.Add(Text(Rows("reset.otherPages"), muted: true));
         if (await DialogAsync(Rows("profilePage.resetTitle", ("page_kind", PageKind), ("page", PageLabel)), body,
-            Rows("reset.confirm"), destructive: true))
+            Rows("reset.confirm"), destructive: true) && visit == _visit)
         {
             await ViewModel.ResetAsync();
-            Done();
+            if (visit == _visit && !ViewModel.IsError)
+            {
+                Done();
+            }
         }
     }
 }

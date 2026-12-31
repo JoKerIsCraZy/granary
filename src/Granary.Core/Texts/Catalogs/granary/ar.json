@@ -276,7 +276,6 @@
   "granary.home.onNow.pickGroup": "الفئة",
   "granary.home.onNow.source": "القنوات",
   "granary.home.onNow.tvOff": "البث المباشر معطّل أو غير متاح لهذا الملف الشخصي، لذا هذا الصف فارغ.",
-  "granary.home.onNow.unavailable": "لم تعد متاحة",
   "granary.library.backToCollections": "العودة إلى المجموعات",
   "granary.library.collectionEmpty": "لا تحتوي هذه المجموعة على عناوين يمكن لهذا الملف الشخصي رؤيتها.",
   "granary.library.collectionTitles": "{count, plural, zero {لا عناوين} one {عنوان واحد} two {عنوانان} few {{count_text} عناوين} many {{count_text} عنوانًا} other {{count_text} عنوان}}",

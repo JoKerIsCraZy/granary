@@ -45,7 +45,7 @@ public sealed partial class HomeScreenSettingsView
         labels.Spacing = 4;
         if (!row.Available)
         {
-            labels.Children.Add(Text(Tv("unavailable"), 12, muted: true));
+            labels.Children.Add(Text(AppText.Get("web.home.addRow.collections.unavailable"), 12, muted: true));
         }
         else if (row.HasRename)
         {

@@ -209,7 +209,7 @@ public sealed partial class HomeScreenSettingsView
             recipe.SetStrings("enabled_themes", enabled);
             recipe.Set("theme", "");
             recipe.Set("mode", "");
-            recipe.Set("custom_holidays", holidays.Count == 0 ? null : holidays);
+            recipe.SetCustomHolidays(holidays, familyOnly);
             recipe.Set("theme_dates", windows.Count == 0 ? null : windows);
             recipe.Set("theme_titles", labels.Count == 0 ? null : labels);
             recipe.Set("vibes", moods.Count == 0 ? null : moods);

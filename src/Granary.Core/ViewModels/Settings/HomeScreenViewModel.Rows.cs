@@ -76,10 +76,6 @@ public sealed partial class HomeScreenViewModel
             return Task.CompletedTask;
         }
         int max = Rows.Where(r => !r.IsLive).Select(r => r.Position).DefaultIfEmpty(-1).Max();
-        if (max == int.MaxValue || Rows.Count(r => !r.IsLive) >= 500)
-        {
-            return Task.CompletedTask;
-        }
         return UpsertAsync(new HomeSection
         {
             Id = Guid.NewGuid().ToString(), Title = edit.Title.Trim(), SectionType = preset.Type, Position = max + 1,
@@ -110,14 +106,18 @@ public sealed partial class HomeScreenViewModel
 
         return ChangeAsync(async (actor, token) =>
         {
+            var body = sectionsChanged ? HomeOverrides.Build(Rows, updated, _stored, _flags?.ScopedOverrideReplace == true) : null;
+            if (body is { Overrides.Count: > 500 })
+            {
+                throw new JsonException();
+            }
             // An On Now move must pass its validator before a regular profile row is reordered too.
             if (liveChanged)
             {
                 await api.ReplaceLiveAsync(actor, _tvVersion!, live, token);
             }
-            if (sectionsChanged && Live(token))
+            if (body is not null && Live(token))
             {
-                var body = HomeOverrides.Build(Rows, updated, _stored);
                 await api.ReplaceAsync(actor, LibraryId, body, token);
             }
         });

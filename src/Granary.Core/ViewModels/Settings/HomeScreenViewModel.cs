@@ -45,7 +45,8 @@ public sealed partial class HomeScreenViewModel(ISessionManager session, IUiDisp
     public bool Ready => Active && !Busy;
     public bool HasMessage => Message.Length != 0;
     public bool CanEdit => Ready && _loaded;
-    public bool CanAdd => CanEdit && _flags?.AllowProfileCustomSections != false;
+    public bool CanAdd => CanEdit && _flags?.AllowProfileCustomSections != false &&
+        Rows.Count(r => !r.IsLive) < 500 && !Rows.Any(r => !r.IsLive && r.Position == int.MaxValue);
     public bool CanTransfer => Ready && _librariesLoaded;
     public bool HasPreferences => _preferences is not null;
     public bool HasLive => _tvVersion is not null;
@@ -373,6 +374,15 @@ public sealed partial class HomeScreenViewModel(ISessionManager session, IUiDisp
             }
             changes.Report();
             _preferences = null;
+            if (key == HomeScreenApi.NextUp)
+            {
+                // Combined / separate changes which server rows exist. This also applies after a reset or a lost reply.
+                await ReadPageAsync(actor, ct);
+                if (!Live(ct))
+                {
+                    return;
+                }
+            }
             var result = await api.PreferencesAsync(actor, ct);
             if (!Live(ct))
             {

@@ -7,7 +7,7 @@ namespace Granary.Core.ViewModels.Settings;
 internal static class HomeOverrides
 {
     internal static PageWrite Build(IReadOnlyList<HomeSection> original, IReadOnlyList<HomeSection> updated,
-        IReadOnlyList<RowOverride> stored)
+        IReadOnlyList<RowOverride> stored, bool scoped)
     {
         var before = original.Where(s => !s.IsLive).ToArray();
         var after = updated.Where(s => !s.IsLive).ToArray();
@@ -59,8 +59,14 @@ internal static class HomeOverrides
         {
             writes.Add(new() { Id = OverrideId(bySection.GetValueOrDefault(removed.Id)), SectionId = removed.Id, Removed = true });
         }
-        // A removed personal row is listed but has no override. The server keeps overrides the editor has never seen.
-        return new(writes, before.Concat(after).Select(row => row.Id).Distinct(StringComparer.Ordinal).ToArray());
+        // Deleted personal rows stay in the listed set but have no override. Before scoped replacement, Silo
+        // replaces the entire page and rejects listed_ids. Carry every unlisted override and tombstone forward.
+        var listed = before.Concat(after).Select(row => row.Id).ToHashSet(StringComparer.Ordinal);
+        if (!scoped)
+        {
+            writes.AddRange(stored.Where(row => !listed.Contains(string.IsNullOrEmpty(row.SectionId) ? row.Id! : row.SectionId)));
+        }
+        return new(writes, scoped ? listed.ToArray() : null);
 
         bool MovedNewRow()
         {

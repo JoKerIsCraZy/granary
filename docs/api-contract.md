@@ -940,8 +940,10 @@ The editor uses the current profile on every read and write. Paths below start w
 - Read `user/libraries`, `home/capabilities` and `profile/sections/flags`. For each page read the complete row list
   from `profile/sections/settings` and the saved overrides from `profile/sections`. Both take the same scope and
   library ID. The editor checks the IDs and refuses incomplete pages.
-- `PUT profile/sections` sends overrides for the changed page. Old and new IDs in `listed_ids` scope normal edits
-  to rows the profile saw. A removed server row gets a tombstone. A deleted personal row leaves the list.
+- `PUT profile/sections` sends overrides for the changed page. With `scoped_override_replace`, old and new IDs in
+  `listed_ids` scope edits to the rows the profile saw. Other servers receive a whole-page replacement including
+  unlisted saved overrides and tombstones, without `listed_ids`. A removed server row gets a tombstone. A deleted
+  personal row leaves the list. Changing or resetting Next Up reloads the page before more edits are accepted.
   A confirmed reset uses DELETE. `sections/recipes`, `sections/seasonal-themes`, `collections` and
   `library/{id}/collections` supply the choices. Previews read the saved home or library row's items.
 - When `tv/capabilities` allows Home rows, read `tv/home-rows?editing=true`. Keep its own strong ETag for the TV
