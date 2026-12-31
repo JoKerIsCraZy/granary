@@ -1610,7 +1610,8 @@ web's Dashboard, Activity and Insights. It sends Activity's commands, reads what
 - Devices reads `/api/v2/admin/devices/accounts?limit=100&summary=true` on entry. Further cursors omit the
   summary. Open a group with `/api/v2/admin/users/{id}/devices`. Search, facets and other groupings read
   `/api/v2/admin/devices?limit=200` to completion. A detail is keyed by `/api/v2/admin/devices/{user_id}/{device_id}`.
-  DELETE its `connections/{connection_id}/learned-limit` to reset only the learned cap.
+  Only the detail has `connections`; both lists leave them out. DELETE its
+  `connections/{connection_id}/learned-limit` to reset only the learned cap.
 - Device overrides come from GET `/api/v2/admin/users/{id}/settings/values`. Compare the manifest revision from
   `/api/v2/settings/contract/capabilities` with the key’s first revision. PUT a typed JSON value or DELETE at
   `settings/values/{key}?scope=profile_device&profile_id=…&device_id=…`. Each write is a single attempt.
