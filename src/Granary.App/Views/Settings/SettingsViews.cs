@@ -28,6 +28,7 @@ public sealed partial class PlaybackSettingsView : UserControl, IDisposable
         Mpv = ActivatorUtilities.CreateInstance<MpvSettingsViewModel>(App.Services);
         AudioDelay = ActivatorUtilities.CreateInstance<AudioDelaySettingsViewModel>(App.Services);
         PlayerButtons = ActivatorUtilities.CreateInstance<PlayerButtonsSettingsViewModel>(App.Services);
+        LiveTv = ActivatorUtilities.CreateInstance<LiveTvSettingsViewModel>(App.Services);
         InitializeComponent();
         // Once: the page keeps the view, and coming back to it must not overwrite what is shown.
         Loaded += OnFirstLoaded;
@@ -48,7 +49,7 @@ public sealed partial class PlaybackSettingsView : UserControl, IDisposable
     private async void OnFirstLoaded(object sender, RoutedEventArgs e)
     {
         Loaded -= OnFirstLoaded;
-        await SettingsViewLoad.RunAsync(_ => Task.WhenAll(ViewModel.LoadAsync(), Mpv.LoadPresetsAsync(), AudioDelay.LoadAsync()));
+        await SettingsViewLoad.RunAsync(_ => Task.WhenAll(ViewModel.LoadAsync(), Mpv.LoadPresetsAsync(), AudioDelay.LoadAsync(), LiveTv.LoadAsync()));
     }
 
     public PlaybackSettingsViewModel ViewModel { get; }
@@ -61,6 +62,9 @@ public sealed partial class PlaybackSettingsView : UserControl, IDisposable
 
     /// <summary>The player's buttons for this profile on this PC, under Player buttons.</summary>
     public PlayerButtonsSettingsViewModel PlayerButtons { get; }
+
+    /// <summary>How channels play, for a profile that has Live TV.</summary>
+    public LiveTvSettingsViewModel LiveTv { get; }
 
     /// <summary>Edit was pressed: the page shows the mpv.conf editor in this view's place.</summary>
     public event EventHandler? EditMpvConfigRequested;
@@ -88,6 +92,9 @@ public sealed partial class PlaybackSettingsView : UserControl, IDisposable
         }
         EditMpvConfigButton.Loaded += OnLoaded;
     }
+
+    // Without the buffer above it the logos' row is the group's first, and has no line over it.
+    public Style LogosRowStyle(bool showsBuffer) => (Style)Resources[showsBuffer ? "SiloSettingsRowStyle" : "SiloSettingsFirstRowStyle"];
 
     private void OnEditMpvConfigClick(object sender, RoutedEventArgs e) => EditMpvConfigRequested?.Invoke(this, EventArgs.Empty);
 

@@ -50,4 +50,21 @@ public sealed partial class LiveTvScreenLogos(IProfileSettings settings, ILogger
             logger.LogWarning(ex, "Could not read whether channel logos show over the picture");
         }
     }
+
+    /// <summary>
+    /// Saves the profile's choice, which a channel that plays follows at once; with <paramref name="clearDevice"/> the value this
+    /// device kept for itself goes with it. Throws what the save failed with; nothing changes then.
+    /// </summary>
+    public async Task ChooseAsync(bool areShown, bool clearDevice, CancellationToken cancellationToken = default)
+    {
+        var owner = settings.Owner;
+        await settings.SaveAsync(Key, SettingValues.Json(areShown), clearDevice, cancellationToken);
+        if (settings.Owner == owner)
+        {
+            // A read that began before the save must not put the old choice back.
+            _reads++;
+            _readFor = owner;
+            AreShown = areShown;
+        }
+    }
 }

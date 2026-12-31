@@ -975,6 +975,93 @@
       "value": "فشل تحديث الإشعار"
     }
   ],
+  "settings.liveBuffer.automatic": [
+    {
+      "type": 0,
+      "value": "تلقائي"
+    }
+  ],
+  "settings.liveBuffer.extra": [
+    {
+      "type": 6,
+      "value": "seconds",
+      "options": {
+        "zero": {
+          "value": [
+            {
+              "type": 0,
+              "value": "لا ثوانٍ إضافية"
+            }
+          ]
+        },
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "ثانية إضافية واحدة"
+            }
+          ]
+        },
+        "two": {
+          "value": [
+            {
+              "type": 0,
+              "value": "ثانيتان إضافيتان"
+            }
+          ]
+        },
+        "few": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " ثوانٍ إضافية"
+            }
+          ]
+        },
+        "many": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " ثانية إضافية"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " ثانية إضافية"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "settings.liveBuffer.serverDefault": [
+    {
+      "type": 0,
+      "value": "الإعداد الافتراضي للخادم ("
+    },
+    {
+      "type": 1,
+      "value": "value"
+    },
+    {
+      "type": 0,
+      "value": ")"
+    }
+  ],
   "settings.nextUp.atEnd": [
     {
       "type": 0,
@@ -1761,6 +1848,30 @@
     {
       "type": 0,
       "value": "تمديد"
+    }
+  ],
+  "settingsManifest.tv.live_buffer_seconds.description": [
+    {
+      "type": 0,
+      "value": "أضف تخزينًا مؤقتًا إضافيًا ليقلّ توقف التشغيل على القنوات غير المستقرة. تستغرق القنوات وقتًا أطول لتُفتح، ويتأخر تشغيلها أكثر عن البث المباشر."
+    }
+  ],
+  "settingsManifest.tv.live_buffer_seconds.label": [
+    {
+      "type": 0,
+      "value": "التخزين المؤقت للتلفزيون المباشر"
+    }
+  ],
+  "settingsManifest.tv.on_screen_logos.description": [
+    {
+      "type": 0,
+      "value": "عرض شعار القناة في زاوية الصورة. عطّله إن كنت قلقًا من احتراق الشاشة."
+    }
+  ],
+  "settingsManifest.tv.on_screen_logos.label": [
+    {
+      "type": 0,
+      "value": "شعارات القنوات على الشاشة"
     }
   ],
   "settingsManifest.ui.app_language.description": [

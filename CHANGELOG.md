@@ -53,6 +53,8 @@ release's section is what its update says it changes (docs/release.md).
   collection or group, search by channel or program, or type a channel's number.
 - Channels made of your library's titles show their **logo over the picture** when your Silo server has one set up for them, in the
   corner and at the times chosen there.
+- **Settings → Playback → Live** sets the extra buffer that live channels start with, for a connection that stalls, and whether
+  channels' logos show over the picture.
 - **Show Next Up** in Settings → Playback can be turned off. An episode then plays to its end, and the player closes
   unless a shuffle goes on.
 - **Episode counts on unstarted shows:** a new switch under Settings → Navigation & Cards → Badges shows how many episodes
