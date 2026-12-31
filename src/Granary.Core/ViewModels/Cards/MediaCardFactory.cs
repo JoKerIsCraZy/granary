@@ -57,12 +57,18 @@ public static class MediaCardFactory
             EpisodesLeft = hasWatchStatus
                 ? EpisodesLeft(item.UserState?.Played == true, item.UserState?.WatchedCount ?? 0, item.UserState?.UnplayedCount ?? 0)
                 : null,
+            UnstartedEpisodes = hasWatchStatus
+                ? UnstartedEpisodes(item.UserState?.Played == true, item.UserState?.WatchedCount, item.UserState?.UnplayedCount ?? 0)
+                : null,
         }, item);
     }
 
     // The web's remainingEpisodes: the episodes a started, unfinished series or season has left. An untouched one has
-    // none: its count would be on every new show.
+    // none: its count would be on every new show, unless the profile asks for it (UnstartedEpisodes).
     private static int? EpisodesLeft(bool played, int watched, int left) => !played && watched > 0 && left > 0 ? left : null;
+
+    // The web's unstartedEpisodeCount: the episodes of a series or season not started.
+    private static int? UnstartedEpisodes(bool played, int? watched, int left) => !played && watched == 0 && left > 0 ? left : null;
 
     /// <summary>
     /// "ted" / "Season 1 Episode 1 • Schulanfang" / "18 min left", as on the web's Continue Watching row. The first episode of
@@ -149,6 +155,7 @@ public static class MediaCardFactory
             IsWatched = played,
             ShowsWatchedMark = true,
             EpisodesLeft = EpisodesLeft(played, watched, season.UserData?.UnplayedCount ?? 0),
+            UnstartedEpisodes = UnstartedEpisodes(played, watched, season.UserData?.UnplayedCount ?? 0),
             // All a season's poster can say in a badge, as the web's overlayDataFromSeason.
             Overlay = season.Availability is { } availability
                 ? new Overlays.OverlayData { AvailabilityHave = availability.Have, AvailabilityTotal = availability.Total }
