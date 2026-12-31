@@ -341,4 +341,23 @@ public sealed class AdminDevicesTests
     [InlineData("playback.preferred_quality", "fake")]
     public void InvalidTypedValuesAreRejected(string key, string input) =>
         Assert.False(DeviceSettingDefinition.Find(key)!.TryValue(input, out _));
+
+    [Theory]
+    [InlineData("Roku")]
+    [InlineData("")]
+    public async Task UnknownClientHasOnlyPortableControlsAndResetOnlyUnsupportedOverrides(string name)
+    {
+        _server.Map(Detail, Device.Replace("Android TV", name, StringComparison.Ordinal));
+        var vm = await OpenAsync();
+        Assert.Contains(vm.Settings, s => s.Key == "playback.auto_play_next" && s.Definition is not null);
+        Assert.DoesNotContain(vm.Settings, s => s.Key is "playback.cellular_max_bitrate_kbps" or "player.orientation_mode");
+        var legacy = Assert.Single(vm.Overrides);
+        Assert.Null(legacy.Definition);
+        await vm.SaveAsync(legacy, "false");
+        Assert.DoesNotContain(_server.Requests, r => r.Method == HttpMethod.Put);
+        _server.Map(Settings + "/player.hdr_enabled", _ => BrowseFakeSilo.NoContent());
+        await vm.ResetAsync(legacy);
+        Assert.Empty(vm.Overrides);
+        Assert.Single(_server.Requests, r => r.Method == HttpMethod.Delete);
+    }
 }

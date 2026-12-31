@@ -134,13 +134,15 @@ public sealed record DeviceSettingRow(string Key, string ProfileId, DeviceSettin
         var own = stored.Where(s => s.ProfileId == profile.ProfileId).ToArray();
         var overrides = own.Where(s => s.Scope == "profile_device" && s.DeviceId == device.DeviceId)
             .DistinctBy(s => s.Key).ToDictionary(s => s.Key, StringComparer.Ordinal);
-        var keys = DeviceSettingDefinition.All.Where(d => d.Revision <= revision &&
-            (platform is null || d.Platforms is null || d.Platforms.Contains(platform, StringComparer.Ordinal))).Select(d => d.Key)
-            .Concat(overrides.Keys).Distinct(StringComparer.Ordinal);
+        bool Supported(DeviceSettingDefinition definition) => definition.Revision <= revision &&
+            (definition.Platforms is null || (platform is not null && definition.Platforms.Contains(platform, StringComparer.Ordinal)));
+
+        var keys = DeviceSettingDefinition.All.Where(Supported).Select(d => d.Key).Concat(overrides.Keys).Distinct(StringComparer.Ordinal);
         return keys.Select(key =>
         {
             var definition = DeviceSettingDefinition.Find(key);
-            if (definition?.Revision > revision)
+            // Keep stored values visible for removal, even when an older or unknown client cannot edit them.
+            if (definition is not null && !Supported(definition))
             {
                 definition = null;
             }
