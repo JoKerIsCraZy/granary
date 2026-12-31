@@ -32,61 +32,43 @@
     </Page.Resources>
 
     <ScrollViewer x:Name="Scroller" XYFocusKeyboardNavigation="Enabled">
-        <StackPanel Padding="48,32,48,48" Spacing="24">
-            <Grid ColumnSpacing="12">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="Auto" />
-                    <ColumnDefinition Width="Auto" />
-                </Grid.ColumnDefinitions>
-                <StackPanel Spacing="6">
-                    <TextBlock Text="{x:Bind ViewModel.Title, Mode=OneWay}" Style="{StaticResource SiloDisplayTextStyle}"
-                               AutomationProperties.HeadingLevel="Level1" />
-                    <TextBlock Text="{x:Bind ViewModel.Description, Mode=OneWay}" Style="{StaticResource SiloBodyTextStyle}"
-                               Foreground="{StaticResource SiloMutedBrush}" TextWrapping="Wrap" />
-                </StackPanel>
-                <!-- As the web's CollectionPageHero: Shuffle, then Edit and ⋯ Delete… for the profile's own. -->
-                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Top">
-                    <Button Style="{StaticResource HistoryButtonStyle}" Command="{x:Bind ViewModel.Shuffle.StartCommand}"
-                            Visibility="{x:Bind ViewModel.Shuffle.IsAvailable, Mode=OneWay}" AutomationProperties.Name="{x:Bind t:AppText.Get('web.catalog.page.shuffle')}">
-                        <StackPanel Orientation="Horizontal" Spacing="8">
-                            <FontIcon Glyph="&#xE8B1;" FontSize="13" />
-                            <TextBlock Text="{x:Bind t:AppText.Get('web.catalog.page.shuffle')}" />
-                        </StackPanel>
-                    </Button>
-                    <Button Style="{StaticResource HistoryButtonStyle}" Command="{x:Bind ViewModel.EditCollectionCommand}"
-                            Visibility="{x:Bind ViewModel.CanEditCollection, Mode=OneWay}" AutomationProperties.Name="{x:Bind t:AppText.Get('web.collections.pageActions.edit')}">
-                        <StackPanel Orientation="Horizontal" Spacing="8">
-                            <FontIcon Glyph="&#xE70F;" FontSize="13" />
-                            <TextBlock Text="{x:Bind t:AppText.Get('web.collections.pageActions.edit')}" />
-                        </StackPanel>
-                    </Button>
-                    <Button Style="{StaticResource SiloIconButtonStyle}" Visibility="{x:Bind ViewModel.IsOwnCollection, Mode=OneWay}"
-                            AutomationProperties.Name="{x:Bind t:AppText.Get('web.collections.actions.moreActions')}"
-                            ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.collections.actions.moreActions')}">
-                        <FontIcon Glyph="&#xE712;" FontSize="16" />
-                        <Button.Flyout>
-                            <MenuFlyout Placement="BottomEdgeAlignedRight">
-                                <MenuFlyoutItem Text="{x:Bind t:AppText.Get('web.collections.actions.delete')}" Command="{x:Bind ViewModel.DeleteCollectionCommand}">
-                                    <MenuFlyoutItem.Icon>
-                                        <FontIcon Glyph="&#xE74D;" />
-                                    </MenuFlyoutItem.Icon>
-                                </MenuFlyoutItem>
-                            </MenuFlyout>
-                        </Button.Flyout>
-                    </Button>
-                </StackPanel>
-                <!-- "18 RESULTS" behind a hairline, as on the web. -->
-                <Border Grid.Column="2" VerticalAlignment="Bottom" BorderBrush="{StaticResource SiloBorderBrush}" BorderThickness="1,0,0,0"
-                        Padding="14,0,0,0" Visibility="{x:Bind Both(ViewModel.Grid.IsReady, ViewModel.ShowsLibrary), Mode=OneWay}">
-                    <StackPanel Orientation="Horizontal" Spacing="8" AutomationProperties.Name="{x:Bind CountName(ViewModel.Grid.Total), Mode=OneWay}">
-                        <TextBlock Text="{x:Bind CountText(ViewModel.Grid.Total), Mode=OneWay}" FontSize="30" FontWeight="Light"
-                                   Foreground="{StaticResource SiloForegroundBrush}" AutomationProperties.AccessibilityView="Raw" />
-                        <TextBlock Text="{x:Bind CountLabel(ViewModel.Grid.Total), Mode=OneWay}" Style="{StaticResource SiloOverlineTextStyle}"
-                                   VerticalAlignment="Bottom" Margin="0,0,0,6" AutomationProperties.AccessibilityView="Raw" />
+        <StackPanel Padding="{StaticResource SiloPagePadding}" Spacing="24">
+            <!-- "18 results" under the title, its line kept free until the count is known, so the grid does not move. -->
+            <controls:PageHeader Title="{x:Bind ViewModel.Title, Mode=OneWay}" Subtitle="{x:Bind CountLine(ViewModel.Grid.IsReady, ViewModel.Grid.IsEmpty, ViewModel.Grid.Total), Mode=OneWay}">
+                <controls:PageHeader.Actions>
+                    <!-- As the web's CollectionPageHero: Shuffle, then Edit and ⋯ Delete… for the profile's own. -->
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Button Style="{StaticResource HistoryButtonStyle}" Command="{x:Bind ViewModel.Shuffle.StartCommand}"
+                                Visibility="{x:Bind ViewModel.Shuffle.IsAvailable, Mode=OneWay}" AutomationProperties.Name="{x:Bind t:AppText.Get('web.catalog.page.shuffle')}">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <FontIcon Glyph="&#xE8B1;" FontSize="13" />
+                                <TextBlock Text="{x:Bind t:AppText.Get('web.catalog.page.shuffle')}" />
+                            </StackPanel>
+                        </Button>
+                        <Button Style="{StaticResource HistoryButtonStyle}" Command="{x:Bind ViewModel.EditCollectionCommand}"
+                                Visibility="{x:Bind ViewModel.CanEditCollection, Mode=OneWay}" AutomationProperties.Name="{x:Bind t:AppText.Get('web.collections.pageActions.edit')}">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <FontIcon Glyph="&#xE70F;" FontSize="13" />
+                                <TextBlock Text="{x:Bind t:AppText.Get('web.collections.pageActions.edit')}" />
+                            </StackPanel>
+                        </Button>
+                        <Button Style="{StaticResource SiloIconButtonStyle}" Visibility="{x:Bind ViewModel.IsOwnCollection, Mode=OneWay}"
+                                AutomationProperties.Name="{x:Bind t:AppText.Get('web.collections.actions.moreActions')}"
+                                ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.collections.actions.moreActions')}">
+                            <FontIcon Glyph="&#xE712;" FontSize="16" />
+                            <Button.Flyout>
+                                <MenuFlyout Placement="BottomEdgeAlignedRight">
+                                    <MenuFlyoutItem Text="{x:Bind t:AppText.Get('web.collections.actions.delete')}" Command="{x:Bind ViewModel.DeleteCollectionCommand}">
+                                        <MenuFlyoutItem.Icon>
+                                            <FontIcon Glyph="&#xE74D;" />
+                                        </MenuFlyoutItem.Icon>
+                                    </MenuFlyoutItem>
+                                </MenuFlyout>
+                            </Button.Flyout>
+                        </Button>
                     </StackPanel>
-                </Border>
-            </Grid>
+                </controls:PageHeader.Actions>
+            </controls:PageHeader>
 
             <TextBlock Text="{x:Bind ViewModel.CollectionNotice, Mode=OneWay}" Visibility="{x:Bind ViewModel.HasCollectionNotice, Mode=OneWay}"
                        Foreground="{StaticResource SiloDestructiveBrush}" FontSize="13" TextWrapping="Wrap" />

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    The heading every plain page opens with, as the web's components/page/PageHeader.tsx: the title (32 px bold), one line on
+    what the page is for 8 px under it, and the page's buttons at the right, level with the title. One size and one place on
+    every page, so moving between pages never moves the title.
+-->
+<UserControl
+    x:Class="Granary.App.Controls.PageHeader"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:Granary.App.Controls"
+    IsTabStop="False">
+
+    <controls:PageHeaderPanel x:Name="Row">
+        <StackPanel Spacing="8">
+            <TextBlock Text="{x:Bind Title, Mode=OneWay}" Style="{StaticResource SiloPageTitleTextStyle}" AutomationProperties.HeadingLevel="Level1" />
+            <!-- 72 characters wide at most, as the web's; a blank line holds its place until its text is known. -->
+            <TextBlock Text="{x:Bind Subtitle, Mode=OneWay}" Style="{StaticResource SiloPageSubtitleTextStyle}" HorizontalAlignment="Left"
+                       Visibility="{x:Bind Shows(Subtitle), Mode=OneWay}" />
+        </StackPanel>
+        <ContentPresenter Content="{x:Bind Actions, Mode=OneWay}" VerticalAlignment="Top" />
+    </controls:PageHeaderPanel>
+</UserControl>

@@ -22,6 +22,7 @@ namespace Granary.App.Views;
 public sealed partial class SettingsPage : Page, IDockSpace, ILeaveGuard, IPadSections
 {
     private const string PlaybackPage = "playback";
+    private const double ColumnWidth = 1120;
 
     // Each page by its tag: its view, made when it is first opened, and the name of the view's markup, which the search reads.
     private static readonly Dictionary<string, (string Markup, Func<UIElement> Make)> PageViews = new(StringComparer.Ordinal)
@@ -179,6 +180,8 @@ public sealed partial class SettingsPage : Page, IDockSpace, ILeaveGuard, IPadSe
             _views[page] = view;
         }
         _shownPage = page;
+        // Devices takes the whole frame for its lists, as the web's.
+        PageColumn.MaxWidth = page == "devices" ? double.PositiveInfinity : ColumnWidth;
         PageHost.Content = view;
         PageScroller.ChangeView(null, 0, null, disableAnimation: true);
     }

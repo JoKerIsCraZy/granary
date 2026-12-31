@@ -49,19 +49,13 @@ public sealed partial class PersonalListViewModel : ObservableObject
 
     // The lists in the web's catalog page's words (pages/Catalog.tsx, components/catalog/CatalogFiltersPanel.tsx), read when
     // shown; null for another source.
-    private static (string Title, string Description, string OrderLabel)? ListOf(string source) => source switch
+    private static (string Title, string OrderLabel)? ListOf(string source) => source switch
     {
-        CatalogSources.Favorites => (AppText.Get("web.catalog.page.favorites"), AppText.Get("web.catalog.page.favoritesSubtitle"),
-            AppText.Get("web.catalog.sort.listOrder")),
-        CatalogSources.Watchlist => (AppText.Get("web.catalog.page.watchlist"), AppText.Get("web.catalog.page.watchlistSubtitle"),
-            AppText.Get("web.catalog.sort.listOrder")),
-        CatalogSources.History => (AppText.Get("web.catalog.page.history"), AppText.Get("web.catalog.page.historySubtitle"),
-            AppText.Get("web.catalog.sort.watchHistory")),
+        CatalogSources.Favorites => (AppText.Get("web.catalog.page.favorites"), AppText.Get("web.catalog.sort.listOrder")),
+        CatalogSources.Watchlist => (AppText.Get("web.catalog.page.watchlist"), AppText.Get("web.catalog.sort.listOrder")),
+        CatalogSources.History => (AppText.Get("web.catalog.page.history"), AppText.Get("web.catalog.sort.watchHistory")),
         _ => null,
     };
-
-    // The web's catalog page says the same over every other source.
-    private static string CollectionDescription => AppText.Get("web.catalog.page.catalogSubtitle");
 
     private static string CollectionOrder => AppText.Get("web.catalog.sort.collectionOrder");
 
@@ -155,9 +149,6 @@ public sealed partial class PersonalListViewModel : ObservableObject
     public partial string Title { get; private set; } = "";
 
     [ObservableProperty]
-    public partial string Description { get; private set; } = "";
-
-    [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(ScopeLabel))]
     public partial ListMediaScope Scope { get; private set; } = ListMediaScope.All[0];
 
@@ -202,7 +193,7 @@ public sealed partial class PersonalListViewModel : ObservableObject
         }
         if (source != Source || _collection is not null)
         {
-            Show(source, list.Title, list.Description, collection: null);
+            Show(source, list.Title, collection: null);
         }
         if (source == CatalogSources.Watchlist)
         {
@@ -228,7 +219,7 @@ public sealed partial class PersonalListViewModel : ObservableObject
         Task owner = Task.CompletedTask;
         if (collection != _collection)
         {
-            Show(collection.Source, collection.Title, CollectionDescription, collection);
+            Show(collection.Source, collection.Title, collection);
             owner = ReadCollectionAsync(collection);
         }
         Titles.Deactivate();
@@ -241,7 +232,7 @@ public sealed partial class PersonalListViewModel : ObservableObject
         Shuffle.SetScope(Grid.IsReady && _collection is { Source: CatalogSources.LibraryCollection or CatalogSources.UserCollection } collection
             ? new LibraryShuffleScope(collection.Source, collection.CollectionId) : null);
 
-    private void Show(string source, string title, string description, CollectionRouteParameter? collection)
+    private void Show(string source, string title, CollectionRouteParameter? collection)
     {
         StopFollowingCards();
         Shuffle.Reset();
@@ -252,7 +243,6 @@ public sealed partial class PersonalListViewModel : ObservableObject
         LeaveHistory();
         IsTitlesTab = false;
         Title = title;
-        Description = description;
         Scope = ListMediaScope.All[0];
         Sort = null;
         IsDescending = false;

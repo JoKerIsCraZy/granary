@@ -30,6 +30,9 @@ release's section is what its update says it changes (docs/release.md).
 
 ### Changed
 
+- Every page now opens with the same heading, as on Silo's web: the title at one size and height, one line under it and the
+  page's buttons at the right. Favorites, Watchlist, History and collections show their count under the title.
+  Notifications, issues and settings start at the page's left margin instead of being centred. The Calendar stays as it was.
 - The player asks for settings, title details and playback capabilities in parallel when starting a stream.
 - Rapid arrow presses and repeated gamepad bumper jumps without chapters preview the destination and seek once.
 - Posters and backdrops show as soon as they are downloaded, before they are saved for the next start. A slow or busy
