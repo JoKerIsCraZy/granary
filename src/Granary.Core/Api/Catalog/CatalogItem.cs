@@ -81,6 +81,9 @@ public abstract record CatalogItemBase
     /// <summary>Technical badges of the best file.</summary>
     public CatalogItemOverlay? OverlaySummary { get; init; }
 
+    /// <summary>The badges administrators made that are on the title; absent for none.</summary>
+    public IReadOnlyList<CatalogItemCustomOverlay> CustomOverlays { get; init => field = value ?? []; } = [];
+
     /// <summary>Section-specific badges (new, returning, …).</summary>
     public IReadOnlyList<string> Badges { get; init => field = value ?? []; } = [];
 
@@ -158,6 +161,12 @@ public sealed record CatalogItemOverlay
     /// <summary>At least one subtitle track.</summary>
     public bool MultiSub { get; init; }
 }
+
+/// <summary>A badge an administrator made, on this title; <c>getOverlayConfig</c> says how it looks.</summary>
+/// <param name="Id"><c>custom:&lt;slug&gt;</c>.</param>
+/// <param name="Value">What it says on this title, "Best Picture".</param>
+/// <param name="Rank">The title's place in the list, from 1.</param>
+public sealed record CatalogItemCustomOverlay(string? Id, string? Value = null, int? Rank = null);
 
 /// <summary>A bounded or cursor-paged list of cards (<c>CatalogItemCollection</c>).</summary>
 public sealed record CatalogItemCollection(IReadOnlyList<CatalogItem> Items, PageInfo? Page);

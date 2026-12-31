@@ -28603,6 +28603,12 @@
       "value": "Año"
     }
   ],
+  "web.settings.overlays.category.custom.title": [
+    {
+      "type": 0,
+      "value": "Personalizadas"
+    }
+  ],
   "web.settings.overlays.category.metadata.description": [
     {
       "type": 0,

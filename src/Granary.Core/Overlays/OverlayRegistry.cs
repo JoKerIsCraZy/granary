@@ -1,4 +1,5 @@
 using System.Globalization;
+using Granary.Core.Api.Catalog;
 using Granary.Core.Texts;
 
 namespace Granary.Core.Overlays;
@@ -90,6 +91,9 @@ public sealed record OverlayData
 
     /// <summary>What there is of it: the seasons that have aired, the episodes the season lists.</summary>
     public int? AvailabilityTotal { get; init; }
+
+    /// <summary>The badges administrators made that are on the title (<see cref="CustomBadge"/>).</summary>
+    public IReadOnlyList<CatalogItemCustomOverlay> CustomOverlays { get; init; } = [];
 
     /// <summary>A watchlist title's request state: "Downloading 43%", "Out Dec 18".</summary>
     public string? RequestStatus { get; init; }

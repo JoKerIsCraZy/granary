@@ -1819,7 +1819,7 @@ entry is chosen, and a controller's bumpers, which go from the chosen entry, do 
   the see-through ones over a checkerboard, the chosen one in a 2 px ring of the accent; Border as choice buttons. "Style
   default", first in each, takes a change back, and "Reset to style defaults" (outline) all of them, while there is one.
   Then the categories as a flat accordion (Media Info, Ratings & Certifications, Content Metadata, Status &
-  Awards), each header saying "None on" or "2 of 5 on" with a chevron, its rows flush with it between hairlines: name,
+  Awards, and last Custom, the badges the server's administrators made, while there are any), each header saying "None on" or "2 of 5 on" with a chevron, its rows flush with it between hairlines: name,
   description, a muted italic hint (hidden by a combined badge, or, for Show Status, data still to
   come), Adjust while on, and the switch. Adjust opens a popover (`SiloSettingsPopoverStyle`): Position, the place on an
   80 × 120 poster: three corners and the two sides, the chosen one filled with the accent and the others outlined, the

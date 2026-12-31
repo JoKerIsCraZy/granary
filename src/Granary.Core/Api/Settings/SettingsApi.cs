@@ -34,15 +34,25 @@ public static class SettingScopes
 /// <summary><c>GET /api/v2/settings/overlay-config</c>: the server's card badge defaults, which a profile without a choice follows.</summary>
 /// <param name="Defaults">The administrator's badge document, as a JSON string; null when none is set.</param>
 /// <param name="Images">The images administrators uploaded for badges; null from a server before them.</param>
-public sealed record OverlayConfig(string? Defaults, bool Enabled, IReadOnlyList<OverlayConfigImage>? Images = null);
+/// <param name="CustomOverlays">The badges administrators made, in display order; null from a server before them.</param>
+public sealed record OverlayConfig(string? Defaults, bool Enabled, IReadOnlyList<OverlayConfigImage>? Images = null,
+    IReadOnlyList<OverlayConfigCustom>? CustomOverlays = null);
 
 /// <param name="Ref">What a badge document names the image by; its <paramref name="Url"/> never changes what it shows.</param>
 public sealed record OverlayConfigImage(string? Ref, string? Name, string? Url, int Width, int Height);
 
+/// <summary>A badge an administrator made: what it says and how it looks unless a profile changes it.</summary>
+/// <param name="LabelMode"><c>static</c>, or <c>rank</c> for a title's place in the list.</param>
+/// <param name="Image">An uploaded image's <c>ref</c>, beside the label.</param>
+/// <param name="ValueImages">Uploaded images' <c>ref</c> by the value they stand for in place of the badge.</param>
+public sealed record OverlayConfigCustom(string? Id, string? Name, string? Description, string? Label, string? LabelMode, bool DefaultEnabled,
+    string? DefaultPosition, string? DefaultAccent, string? Image, IReadOnlyDictionary<string, string>? ValueImages, int SortOrder);
+
 /// <summary><c>GET /api/v2/settings/contract/capabilities</c>: which settings the server knows.</summary>
 /// <param name="SupportsDeviceRename">A device can be given a name of the profile's own (<c>PATCH /api/v2/devices/{device_id}</c>).</param>
+/// <param name="SupportsCustomOverlays">Administrators can make badges of their own, and a profile can change them.</param>
 public sealed record SettingsContractCapabilities(int ApiVersion, int ManifestRevision, IReadOnlyList<string>? ClientFamilies,
-    bool SupportsDeviceRename = false);
+    bool SupportsDeviceRename = false, bool SupportsCustomOverlays = false);
 
 /// <summary>The profile and device settings stored on the server (docs/api-contract.md, 6.6).</summary>
 public sealed class SettingsApi(SiloHttp http)

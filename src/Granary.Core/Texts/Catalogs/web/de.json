@@ -27061,6 +27061,12 @@
       "value": "Jahr"
     }
   ],
+  "web.settings.overlays.category.custom.title": [
+    {
+      "type": 0,
+      "value": "Eigene"
+    }
+  ],
   "web.settings.overlays.category.metadata.description": [
     {
       "type": 0,

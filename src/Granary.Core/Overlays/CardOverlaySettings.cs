@@ -16,12 +16,17 @@ namespace Granary.Core.Overlays;
 /// where, in which colour and style) and <c>ui.card_overlays_enabled</c> (badges at all), each the profile's own choice or,
 /// without one, the server's defaults (<c>GET /api/v2/settings/overlay-config</c>). Read for every profile; a change saves at
 /// once to the profile, so the web and Granary show the same badges. Cards show nothing until the choice is known, so no
-/// default badges flash before the profile's.
+/// default badges flash before the profile's. The badges administrators made come with the server's defaults, and the
+/// profile's changes to them under a key of their own, <c>ui.custom_card_overlays</c>.
 /// </summary>
 public sealed partial class CardOverlaySettings : ObservableObject
 {
     public const string PrefsKey = "ui.card_overlays";
     public const string EnabledKey = "ui.card_overlays_enabled";
+    public const string CustomKey = "ui.custom_card_overlays";
+
+    // The settings manifest that first has CustomKey; asking an older server for it fails the whole read.
+    private const int CustomManifest = 38;
 
     private static readonly JsonElement True = JsonDocument.Parse("true").RootElement.Clone();
     private static readonly JsonElement False = JsonDocument.Parse("false").RootElement.Clone();
@@ -44,7 +49,11 @@ public sealed partial class CardOverlaySettings : ObservableObject
     private bool _storedStyles;
     // The images the server lists for badges, and the badges cards were last given with them.
     private IReadOnlyDictionary<string, OverlayImage> _images = CardOverlayPrefs.NoImages;
-    private (CardOverlayPrefs Prefs, CardOverlayPrefs Drawn)? _drawn;
+    private (CardOverlayPrefs Prefs, CustomOverlays Custom, CardOverlayPrefs Drawn)? _drawn;
+    private bool _supportsCustom;
+    // The profile whose changes to the administrators' badges are known, and whether it has any.
+    private (string? ServerId, string? ProfileId)? _customReadFor;
+    private bool _hasCustomChoice;
     // The saves, one after another; a later change of the same setting carries the earlier ones.
     private Task _saves = Task.CompletedTask;
     private readonly Dictionary<string, int> _saveGenerations = new(StringComparer.Ordinal);
@@ -79,6 +88,14 @@ public sealed partial class CardOverlaySettings : ObservableObject
     /// <summary>The server stores badge choices; an older one does not, and the settings only show its defaults.</summary>
     [ObservableProperty]
     public partial bool CanEdit { get; private set; }
+
+    /// <summary>The badges administrators made on the server, with the profile's changes to them.</summary>
+    [ObservableProperty]
+    public partial CustomOverlays Custom { get; private set; } = CustomOverlays.None;
+
+    /// <summary>The settings offer the administrators' badges: the server stores a profile's changes to them, and they are known.</summary>
+    [ObservableProperty]
+    public partial bool OffersCustom { get; private set; }
 
     /// <summary>The rating sources the server shows; a rating badge of another source is not offered.</summary>
     [ObservableProperty]
@@ -142,6 +159,21 @@ public sealed partial class CardOverlaySettings : ObservableObject
         return Working = QueueSave(PrefsKey, storable.ToJson());
     }
 
+    /// <summary>Saves the profile's change to a badge an administrator made, apart from the built-in ones.</summary>
+    public Task SetCustomAsync(string id, Func<OverlayItemConfig, OverlayItemConfig> change)
+    {
+        if (!OffersCustom || _customReadFor != Owner || Custom.With(id, change) is var next && ReferenceEquals(next, Custom))
+        {
+            return Task.CompletedTask;
+        }
+        _edits++;
+        Custom = next;
+        _hasCustomChoice = true;
+        HasOverride = true;
+        Shown = IsEnabled ? Drawn(Prefs) : null;
+        return Working = QueueSave(CustomKey, next.Prefs.ToJson());
+    }
+
     public Task SetEnabledAsync(bool enabled)
     {
         if (enabled == IsEnabled)
@@ -155,7 +187,7 @@ public sealed partial class CardOverlaySettings : ObservableObject
         return Working = QueueSave(EnabledKey, enabled ? True : False);
     }
 
-    /// <summary>Drops the profile's choice, both of the badges and of showing them; the server's defaults apply again.</summary>
+    /// <summary>Drops the profile's choice, of the badges, the administrators' ones and of showing them; the server's defaults apply again.</summary>
     public Task ResetAsync() => Working = ResetCoreAsync();
 
     private async Task ResetCoreAsync()
@@ -166,7 +198,7 @@ public sealed partial class CardOverlaySettings : ObservableObject
         {
             return;
         }
-        foreach (string key in new[] { PrefsKey, EnabledKey })
+        foreach (string key in _supportsCustom ? new[] { PrefsKey, EnabledKey, CustomKey } : [PrefsKey, EnabledKey])
         {
             try
             {
@@ -261,6 +293,8 @@ public sealed partial class CardOverlaySettings : ObservableObject
         bool readFailed = false;
         int? revision = null;
         bool revisionRead = false;
+        bool supportsCustom = _supportsCustom && key.ServerId == _serverFor;
+        EffectiveSettings? custom = null;
         IReadOnlySet<string>? ratingSources = null;
         try
         {
@@ -289,10 +323,22 @@ public sealed partial class CardOverlaySettings : ObservableObject
             var capabilities = await _settings.GetCapabilitiesAsync(server);
             revision = capabilities.ApiVersion == SettingsApi.ApiVersion ? capabilities.ManifestRevision : null;
             revisionRead = true;
+            supportsCustom = capabilities.SupportsCustomOverlays && revision >= CustomManifest;
         }
         catch (Exception ex) when (ApiFailureText.IsRequestFailure(ex))
         {
             _logger.LogInformation("The server's settings revision is unknown: {Failure}", ApiFailureText.Describe(ex));
+        }
+        if (supportsCustom)
+        {
+            try
+            {
+                custom = await _settings.GetEffectiveAsync(server, [CustomKey]);
+            }
+            catch (Exception ex) when (ApiFailureText.IsRequestFailure(ex))
+            {
+                _logger.LogWarning("Reading the profile's changes to the server's own badges failed: {Failure}", ApiFailureText.Describe(ex));
+            }
         }
         try
         {
@@ -316,21 +362,27 @@ public sealed partial class CardOverlaySettings : ObservableObject
         {
             ListImages(server, config.Images ?? []);
         }
+        ShowCustom(key, config, custom, supportsCustom, keepsPrefs: edits != _edits);
         if (readFailed)
         {
             // The next refresh, or the next profile, reads again; until then what shows stays.
             _loadedFor = null;
             if (_readFor == key)
             {
+                Redraw();
                 return;
             }
             // Never read for this profile: the server's defaults stand in, and editing waits, as it would overwrite a
             // choice not seen.
             CanEdit = false;
-            HasOverride = false;
+            HasOverride = _hasCustomChoice;
             if (edits == _edits)
             {
                 Show(CardOverlayPrefs.ParseText(config?.Defaults), config?.Enabled != false);
+            }
+            else
+            {
+                Redraw();
             }
             return;
         }
@@ -339,6 +391,7 @@ public sealed partial class CardOverlaySettings : ObservableObject
         if (edits != _edits)
         {
             // The viewer changed the badges while this read was on its way: theirs stand, and are on their way to the server.
+            Redraw();
             return;
         }
         var stored = effective?.Find(PrefsKey) is { ValueKind: not JsonValueKind.Null } value ? value : (JsonElement?)null;
@@ -346,7 +399,8 @@ public sealed partial class CardOverlaySettings : ObservableObject
         bool enabled = effective?.Find(EnabledKey) is { ValueKind: JsonValueKind.True or JsonValueKind.False } choice ? choice.GetBoolean() : config?.Enabled != false;
         _storedIds = CardOverlayPrefs.StoredIds(stored);
         _storedStyles = CardOverlayPrefs.StoresStyles(stored);
-        HasOverride = effective?.Items.Any(item => item.Key is PrefsKey or EnabledKey && item.Source == SettingScopes.Profile) == true;
+        HasOverride = effective?.Items.Any(item => item.Key is PrefsKey or EnabledKey && item.Source == SettingScopes.Profile) == true
+            || _hasCustomChoice;
         Show(prefs, enabled);
     }
 
@@ -360,6 +414,8 @@ public sealed partial class CardOverlaySettings : ObservableObject
             _manifestRevision = null;
             _images = CardOverlayPrefs.NoImages;
             OnPropertyChanged(nameof(Images));
+            OffersCustom = false;
+            Custom = CustomOverlays.None;
             ratingSources ??= new HashSet<string>();
         }
         if (revisionRead)
@@ -402,21 +458,64 @@ public sealed partial class CardOverlaySettings : ObservableObject
         {
             _images = images.Count > 0 ? images : CardOverlayPrefs.NoImages;
             OnPropertyChanged(nameof(Images));
-            // At once, whatever becomes of the badges read with them: an image no longer listed is not asked for again.
-            Shown = IsEnabled ? Drawn(Prefs) : null;
         }
     }
 
-    // What cards draw: the badges with the server's images. The same badges and images give the same object, so the cards on
+    // The administrators' badges with the profile's changes. Changes that could not be read are the last known of the same
+    // profile, or none; the settings then do not offer the badges, as a save would overwrite what was not seen.
+    private void ShowCustom((string? ServerId, string? ProfileId) key, OverlayConfig? config, EffectiveSettings? read, bool supported, bool keepsPrefs)
+    {
+        _supportsCustom = supported;
+        var prefs = _customReadFor == key ? Custom.Prefs : CustomOverlayPrefs.None;
+        if (read is not null)
+        {
+            if (!keepsPrefs || _customReadFor != key)
+            {
+                prefs = CustomOverlayPrefs.Parse(read.Find(CustomKey));
+                _hasCustomChoice = read.Items.Any(item => item.Key == CustomKey && item.Source == SettingScopes.Profile);
+            }
+            _customReadFor = key;
+        }
+        else if (_customReadFor != key)
+        {
+            _customReadFor = null;
+            _hasCustomChoice = false;
+        }
+        IReadOnlyList<CustomOverlayDef> definitions = config is null ? Custom.Definitions
+            : [.. (config.CustomOverlays ?? []).Select(CustomOverlayDef.Of).OfType<CustomOverlayDef>().DistinctBy(def => def.Id)];
+        // The same badges read again are not new ones: the cards and the settings' rows keep theirs.
+        if (CustomOverlays.Same(definitions, Custom.Definitions))
+        {
+            definitions = Custom.Definitions;
+        }
+        var custom = new CustomOverlays(definitions, prefs);
+        if (!custom.SameAs(Custom))
+        {
+            Custom = custom;
+        }
+        OffersCustom = supported && _customReadFor == key && definitions.Count > 0;
+    }
+
+    // The server's images and own badges reach the cards whatever becomes of the badges read with them: an image no longer
+    // listed is not asked for again.
+    private void Redraw()
+    {
+        if (Shown is not null)
+        {
+            Shown = Drawn(Prefs);
+        }
+    }
+
+    // What cards draw: the badges with the server's images and own badges. The same ones give the same object, so the cards on
     // screen keep theirs.
     private CardOverlayPrefs Drawn(CardOverlayPrefs prefs)
     {
-        if (_drawn is { } last && ReferenceEquals(last.Prefs, prefs) && ReferenceEquals(last.Drawn.Images, _images))
+        if (_drawn is { } last && ReferenceEquals(last.Prefs, prefs) && ReferenceEquals(last.Custom, Custom) && ReferenceEquals(last.Drawn.Images, _images))
         {
             return last.Drawn;
         }
-        var drawn = ReferenceEquals(prefs.Images, _images) ? prefs : prefs with { Images = _images };
-        _drawn = (prefs, drawn);
+        var drawn = prefs with { Images = _images, Custom = Custom.Drawn(_images) };
+        _drawn = (prefs, Custom, drawn);
         return drawn;
     }
 

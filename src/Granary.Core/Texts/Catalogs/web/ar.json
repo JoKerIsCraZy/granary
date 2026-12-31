@@ -32513,6 +32513,12 @@
       "value": "السنة"
     }
   ],
+  "web.settings.overlays.category.custom.title": [
+    {
+      "type": 0,
+      "value": "مخصّصة"
+    }
+  ],
   "web.settings.overlays.category.metadata.description": [
     {
       "type": 0,

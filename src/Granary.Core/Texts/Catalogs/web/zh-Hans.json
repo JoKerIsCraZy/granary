@@ -25498,6 +25498,12 @@
       "value": "年份"
     }
   ],
+  "web.settings.overlays.category.custom.title": [
+    {
+      "type": 0,
+      "value": "自定义"
+    }
+  ],
   "web.settings.overlays.category.metadata.description": [
     {
       "type": 0,

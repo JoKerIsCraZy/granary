@@ -16,9 +16,8 @@ public sealed record BadgeColorChoice(string Hex, string Label, bool IsSelected,
 /// <summary>
 /// Settings → Navigation &amp; Cards → Badges, as Silo's web has it (pages/settings/CardOverlaySettings.tsx): badges on or
 /// off, their style and the profile's own changes to it, and per badge whether it shows, its place, colour, icon and images,
-/// folded by category. Every change saves
-/// to the profile at once (<see cref="CardOverlaySettings"/>), so the web shows the same badges; Reset returns the profile
-/// to the server's.
+/// folded by category, the badges administrators made last. Every change saves to the profile at once
+/// (<see cref="CardOverlaySettings"/>), so the web shows the same badges; Reset returns the profile to the server's.
 /// </summary>
 public sealed partial class BadgeSettingsViewModel : ObservableObject, IDisposable
 {
@@ -35,6 +34,9 @@ public sealed partial class BadgeSettingsViewModel : ObservableObject, IDisposab
     private readonly CardOverlaySettings _settings;
     private readonly Dictionary<string, BadgeRowViewModel> _rows = new(StringComparer.Ordinal);
     private string _offeredKey = "";
+    // The administrators' badges the rows are for, and their rows; another list gets new ones.
+    private IReadOnlyList<CustomOverlayDef> _customDefs = [];
+    private IReadOnlyList<BadgeRowViewModel> _customRows = [];
 
     public BadgeSettingsViewModel(CardOverlaySettings settings, TimeProvider? time = null)
     {
@@ -62,7 +64,7 @@ public sealed partial class BadgeSettingsViewModel : ObservableObject, IDisposab
     /// <summary>The profile's own changes to the style, under the styles.</summary>
     public BadgeLookViewModel Look { get; }
 
-    /// <summary>The categories with at least one badge the server offers.</summary>
+    /// <summary>The categories with at least one badge the server offers, then the administrators' own.</summary>
     [ObservableProperty]
     public partial IReadOnlyList<BadgeGroupViewModel> Groups { get; private set; } = [];
 
@@ -92,6 +94,12 @@ public sealed partial class BadgeSettingsViewModel : ObservableObject, IDisposab
         return next == prefs.ItemOf(id) ? Task.CompletedTask : _settings.SetPrefsAsync(prefs.With(id, next));
     }
 
+    private Task UpdateCustomAsync(string id, Func<OverlayItemConfig, OverlayItemConfig> change)
+    {
+        _ = Look.SaveSizeAsync();
+        return _settings.SetCustomAsync(id, change);
+    }
+
     public void Dispose()
     {
         _ = Look.SaveSizeAsync();
@@ -112,7 +120,7 @@ public sealed partial class BadgeSettingsViewModel : ObservableObject, IDisposab
                 OnPropertyChanged(nameof(HasOverride));
                 break;
             case nameof(CardOverlaySettings.Prefs) or nameof(CardOverlaySettings.ShownRatingSources) or nameof(CardOverlaySettings.SupportsStyles)
-                or nameof(CardOverlaySettings.Images):
+                or nameof(CardOverlaySettings.Images) or nameof(CardOverlaySettings.Custom) or nameof(CardOverlaySettings.OffersCustom):
                 Show();
                 break;
         }
@@ -130,26 +138,57 @@ public sealed partial class BadgeSettingsViewModel : ObservableObject, IDisposab
 
         var offered = OverlayRegistry.All.Where(_settings.IsOffered).ToList();
         string offeredKey = string.Join(",", offered.Select(def => def.Id));
+        bool prefersIcons = OverlayPreset.Of(prefs.Preset).PreferIcon;
         foreach (var def in offered)
         {
             if (!_rows.TryGetValue(def.Id, out var row))
             {
-                _rows[def.Id] = row = new BadgeRowViewModel(this, def);
+                _rows[def.Id] = row = new BadgeRowViewModel(def, BadgeSettingsText.Label(def.Id), BadgeSettingsText.Description(def.Id),
+                    change => UpdateAsync(def.Id, change));
             }
-            row.Show(prefs, images, _settings.SupportsStyles);
+            var item = prefs.ItemOf(def.Id);
+            string? hint = item.Enabled && prefs.SuppressedBy(def.Id) is { } combined ? BadgeSettingsText.SuppressedHint(combined)
+                : BadgeSettingsText.AvailabilityNote(def.Id);
+            row.Show(item, hint, prefersIcons, images, _settings.SupportsStyles);
         }
-        if (offeredKey != _offeredKey)
+        bool isRelisted = ShowCustom(images);
+        if (offeredKey != _offeredKey || isRelisted)
         {
             _offeredKey = offeredKey;
+            var opened = Groups.Where(group => group.IsExpanded).Select(group => group.Title).ToHashSet(StringComparer.Ordinal);
             Groups = [.. Categories
                 .Select(category => new BadgeGroupViewModel(BadgeSettingsText.CategoryTitle(category), BadgeSettingsText.CategoryDescription(category),
                     [.. offered.Where(def => def.Category == category).Select(def => _rows[def.Id])]))
+                .Append(new BadgeGroupViewModel(AppText.Get("web.settings.overlays.category.custom.title"), "", _customRows))
                 .Where(group => group.Rows.Count > 0)];
+            foreach (var group in Groups)
+            {
+                group.IsExpanded = opened.Contains(group.Title);
+            }
         }
         foreach (var group in Groups)
         {
             group.Count();
         }
+    }
+
+    // The administrators' badges, in the server's order; true when they are other ones than before.
+    private bool ShowCustom(IReadOnlyCollection<OverlayImage> images)
+    {
+        var defs = _settings.OffersCustom ? _settings.Custom.Definitions : [];
+        bool isRelisted = !defs.SequenceEqual(_customDefs, ReferenceEqualityComparer.Instance);
+        if (isRelisted)
+        {
+            _customDefs = defs;
+            _customRows = [.. defs.Select(def => new BadgeRowViewModel(
+                new OverlayDef(def.Id, OverlayCategory.Ribbons, def.Name, def.Description ?? "", def.Item.Position, def.Item.Enabled, _ => null, GetValueKey: _ => null),
+                def.Name, def.Description ?? "", change => UpdateCustomAsync(def.Id, change)))];
+        }
+        foreach (var (def, row) in _customDefs.Zip(_customRows))
+        {
+            row.Show(_settings.Custom.ItemOf(def), hint: null, prefersIcon: false, images, _settings.SupportsStyles);
+        }
+        return isRelisted;
     }
 }
 
@@ -191,23 +230,27 @@ public sealed partial class BadgeRowViewModel : ObservableObject
         "#f5c518", "#fa320a", "#f97316", "#f59e0b", "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#8b5cf6", "#ec4899", "#64748b", "#ffffff",
     ];
 
-    private readonly BadgeSettingsViewModel _owner;
     private readonly OverlayDef _def;
+    private readonly Func<Func<OverlayItemConfig, OverlayItemConfig>, Task> _update;
     // Set while the row shows the saved badges, so showing them saves nothing.
     private bool _showing;
 
-    internal BadgeRowViewModel(BadgeSettingsViewModel owner, OverlayDef def)
+    /// <param name="update">Saves a change on top of the badge as it is now.</param>
+    internal BadgeRowViewModel(OverlayDef def, string label, string description, Func<Func<OverlayItemConfig, OverlayItemConfig>, Task> update)
     {
-        _owner = owner;
         _def = def;
-        Images = new BadgeImagesViewModel(def, Label, change => _ = _owner.UpdateAsync(Id, change));
+        _update = update;
+        Label = label;
+        Description = description;
+        Images = new BadgeImagesViewModel(def, label, change => _ = update(change));
     }
 
     public string Id => _def.Id;
 
-    public string Label => BadgeSettingsText.Label(Id);
+    public string Label { get; }
 
-    public string Description => BadgeSettingsText.Description(Id);
+    /// <summary>What the badge says; empty for an administrator's without a description.</summary>
+    public string Description { get; }
 
     public bool CanShowIcon => _def.IconCapable;
 
@@ -254,27 +297,26 @@ public sealed partial class BadgeRowViewModel : ObservableObject
     [RelayCommand]
     private Task PickPlaceAsync(string place) =>
         Enum.TryParse<OverlayPosition>(place, out var position) && Enum.IsDefined(position)
-            ? _owner.UpdateAsync(Id, item => item with { Position = position, StoredPosition = null })
+            ? _update(item => item with { Position = position, StoredPosition = null })
             : Task.CompletedTask;
 
     /// <summary>Picks a palette colour; null goes back to the default.</summary>
     [RelayCommand]
-    private Task PickColorAsync(string? hex) => _owner.UpdateAsync(Id, item => item with { AccentColor = hex });
+    private Task PickColorAsync(string? hex) => _update(item => item with { AccentColor = hex });
 
-    internal void Show(CardOverlayPrefs prefs, IReadOnlyCollection<OverlayImage> images, bool supportsStyles)
+    internal void Show(OverlayItemConfig item, string? hint, bool prefersIcon, IReadOnlyCollection<OverlayImage> images, bool supportsStyles)
     {
-        var item = prefs.ItemOf(Id);
         _showing = true;
         try
         {
             IsEnabled = item.Enabled;
-            ShowIcon = _def.IconCapable && (item.ShowIcon ?? OverlayPreset.Of(prefs.Preset).PreferIcon);
+            ShowIcon = _def.IconCapable && (item.ShowIcon ?? prefersIcon);
         }
         finally
         {
             _showing = false;
         }
-        Hint = item.Enabled && prefs.SuppressedBy(Id) is { } combined ? BadgeSettingsText.SuppressedHint(combined) : BadgeSettingsText.AvailabilityNote(Id);
+        Hint = hint;
         Position = item.Position;
         string? color = item.AccentColor?.ToLowerInvariant();
         Swatches = [.. Palette.Select(hex => new BadgeColorChoice(hex, BadgeSettingsText.ColorName(hex), hex == color, PickColorCommand))];
@@ -287,7 +329,7 @@ public sealed partial class BadgeRowViewModel : ObservableObject
     {
         if (!_showing)
         {
-            _ = _owner.UpdateAsync(Id, item => item with { Enabled = value });
+            _ = _update(item => item with { Enabled = value });
         }
     }
 
@@ -295,7 +337,7 @@ public sealed partial class BadgeRowViewModel : ObservableObject
     {
         if (!_showing)
         {
-            _ = _owner.UpdateAsync(Id, item => item with { ShowIcon = value });
+            _ = _update(item => item with { ShowIcon = value });
         }
     }
 }

@@ -78,7 +78,8 @@
                 <StackPanel Spacing="4" VerticalAlignment="Center">
                     <TextBlock Text="{x:Bind Label}" FontFamily="{StaticResource SiloFontMedium}" FontWeight="Medium" FontSize="14"
                                TextWrapping="Wrap" Foreground="{StaticResource SiloForegroundBrush}" />
-                    <TextBlock Text="{x:Bind Description}" Style="{StaticResource SiloSettingsMutedTextStyle}" />
+                    <TextBlock Text="{x:Bind Description}" Style="{StaticResource SiloSettingsMutedTextStyle}"
+                               Visibility="{x:Bind controls:SettingsText.Shows(Description)}" />
                     <TextBlock Text="{x:Bind Hint, Mode=OneWay}" Style="{StaticResource SiloSettingsMutedTextStyle}" FontSize="12" FontStyle="Italic"
                                Opacity="0.8" Visibility="{x:Bind controls:SettingsText.Shows(Hint), Mode=OneWay}" />
                 </StackPanel>
