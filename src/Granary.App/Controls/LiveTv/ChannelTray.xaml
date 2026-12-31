@@ -78,7 +78,7 @@
                 </Border>
                 <Button x:Name="CloseButton" Grid.Column="2" Style="{StaticResource SiloHudIconButtonStyle}" Command="{x:Bind ViewModel.CloseCommand}"
                         AutomationProperties.Name="{x:Bind t:AppText.Get('web.ui.close')}" ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.ui.close')}">
-                    <PathIcon Width="22" Height="22" Data="{x:Bind controls:HudIcons.Draw('Close', 22)}" />
+                    <controls:HudIcon Shape="Close" Size="22" />
                 </Button>
             </Grid>
 

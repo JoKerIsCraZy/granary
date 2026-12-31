@@ -41,7 +41,7 @@
                     Command="{x:Bind Watch.OpenListCommand, Mode=OneWay}" Visibility="{x:Bind Watch.HasChannels, Mode=OneWay}"
                     AutomationProperties.Name="{x:Bind t:AppText.Get('web.tv.player.channels')}" ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.tv.player.channels')}">
                 <StackPanel Orientation="Horizontal" Spacing="8">
-                    <PathIcon Width="22" Height="22" Data="{x:Bind controls:HudIcons.Draw('Chapters', 22)}" />
+                    <controls:HudIcon Shape="Chapters" Size="22" />
                     <TextBlock Text="{x:Bind t:AppText.Get('web.tv.player.channels')}" FontSize="14" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold"
                                VerticalAlignment="Center" TextTrimming="CharacterEllipsis" MaxWidth="{x:Bind WidestWord, Mode=OneWay}"
                                Visibility="{x:Bind Not(IsNarrow), Mode=OneWay}" />
