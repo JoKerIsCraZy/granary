@@ -18,24 +18,14 @@
         <KeyboardAccelerator Key="F" Modifiers="Control" Invoked="OnFind" />
     </UserControl.KeyboardAccelerators>
     <StackPanel Spacing="20" SizeChanged="OnWidth">
-        <Grid ColumnSpacing="16" RowSpacing="8">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="Auto" />
-            </Grid.ColumnDefinitions>
-            <Grid.RowDefinitions>
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="Auto" />
-            </Grid.RowDefinitions>
-            <StackPanel x:Name="Heading" Spacing="4">
-                <TextBlock Style="{StaticResource SiloSettingsPageTitleStyle}" Text="{x:Bind t:AppText.Get('web.admin.devices.title')}" />
-                <TextBlock Style="{StaticResource SiloSettingsMutedTextStyle}" TextWrapping="Wrap" Text="{x:Bind Subtitle}" />
-            </StackPanel>
-            <TextBox x:Name="SearchInput" Grid.Column="1" HorizontalAlignment="Stretch" VerticalAlignment="Center"
-                     Style="{StaticResource AdminTextBoxStyle}" TextChanged="OnSearch" Width="340"
-                     PlaceholderText="{x:Bind t:AppText.Get('web.admin.devices.search.placeholder')}"
-                     AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.devices.search.placeholder')}" />
-        </Grid>
+        <controls:PageHeader Margin="0,0,0,12" Title="{x:Bind t:AppText.Get('web.admin.devices.title')}"
+                             Subtitle="{x:Bind Subtitle}">
+            <controls:PageHeader.Actions>
+                <TextBox x:Name="SearchInput" Style="{StaticResource AdminTextBoxStyle}" TextChanged="OnSearch" Width="340"
+                         PlaceholderText="{x:Bind t:AppText.Get('web.admin.devices.search.placeholder')}"
+                         AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.devices.search.placeholder')}" />
+            </controls:PageHeader.Actions>
+        </controls:PageHeader>
         <InfoBar IsClosable="False" IsOpen="{x:Bind ViewModel.HasMessage, Mode=OneWay}" Message="{x:Bind ViewModel.Message, Mode=OneWay}"
                  Severity="{x:Bind Severity(ViewModel.IsError), Mode=OneWay}">
             <InfoBar.ActionButton>
