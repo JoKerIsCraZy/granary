@@ -8,6 +8,8 @@ release's section is what its update says it changes (docs/release.md).
 
 ### Added
 
+- **Admin → Scheduled Tasks** shows the next run, progress and history of each task. Start or stop a run, inspect
+  the metadata refresh queue and edit a schedule without overwriting another administrator's changes.
 - **Admin → Insights** opens with live streams and subtitle jobs. Explore playback, problems, titles, libraries,
   viewers, devices, bandwidth and AI usage by time range, with details for individual viewers, titles and problem sessions.
   Switch between stream cards and a sortable table, inspect a chart, follow a title back to its viewers or pin

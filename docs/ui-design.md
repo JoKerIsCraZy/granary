@@ -2044,6 +2044,11 @@ commands on Activity, decide requests, handle issues and manage accounts, invita
   hears where the web has none (the address box, the filter box, a user's row, a method that filters). Dates, times,
   sizes and rates are written as the web writes them in the format locale (docs/architecture.md, "Texts"), their units
   as the web writes them in every language.
+- **Scheduled Tasks** in Configure follows the web's `AdminTasks.tsx` and `AdminTaskDetail.tsx`. Each category has a
+  rounded panel with a row per task, its timing, outcome and Run Now or Stop. Progress replaces the timing during a
+  run. A title opens its description, saved schedule, history and, for metadata refresh, queue health. Interval,
+  daily, weekly and startup triggers have separate fields. A conflicting edit shows the current schedule beside
+  the draft before another save. Manual tasks have no editor.
 - **Dashboard** (`AdminDashboardView` on `AdminDashboardViewModel`, the web's default arrangement without Customize or
   Scan): "Dashboard" and its line, "Updated less than 1 minute ago" and Refresh ("Refreshing..."); read again once a
   minute while shown. Six tiles (Active Streams, Egress now, Profiles · 24h, Total Movies, Total Shows, Storage: label and

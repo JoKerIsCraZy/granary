@@ -1629,6 +1629,14 @@ panel follow it. It joins or opens the room over HTTP and keeps the room socket 
   starts is waited for by nobody, so it catches everything too, and `WatchPartyFeature` drops an answer read for the
   server and profile before.
 
+## Scheduled tasks
+
+`AdminTasksViewModel` keeps visible tasks separate from the activity indicator's internal workers. Its page reads
+the list or the open task every 30 seconds, every 3 during a run. It keeps row identities across updates, suspends
+polling during edits and cancels the visit on exit. Each command carries the opening account and profile and makes a
+single attempt. Schedule edits require a strong ETag from a separate read. A conflict preserves the draft and requires
+the administrator to review and accept a new revision before submitting again.
+
 ## Server activity
 
 The administrator's activity indicator (docs/ui-design.md, "Activity indicator") is made of three parts.
