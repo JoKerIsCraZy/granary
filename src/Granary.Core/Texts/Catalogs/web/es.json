@@ -1721,6 +1721,18 @@
       "value": "Tarjetas multimedia"
     }
   ],
+  "settingsManifest.ui.card_unstarted_episode_counts.description": [
+    {
+      "type": 0,
+      "value": "Muestra en el póster de una serie o temporada cuántos episodios tiene antes de que empieces a verla."
+    }
+  ],
+  "settingsManifest.ui.card_unstarted_episode_counts.label": [
+    {
+      "type": 0,
+      "value": "Número de episodios en series sin empezar"
+    }
+  ],
   "settingsManifest.ui.date_format.option.auto": [
     {
       "type": 0,
@@ -51349,6 +51361,12 @@
       "value": "¿Restablecer etiquetas?"
     }
   ],
+  "web.settings.cardOverlay.saveFailed": [
+    {
+      "type": 0,
+      "value": "No se pudo guardar este ajuste"
+    }
+  ],
   "web.settings.cardOverlay.showBadges": [
     {
       "type": 0,
@@ -51397,6 +51415,12 @@
     {
       "type": 0,
       "value": " esté activa."
+    }
+  ],
+  "web.settings.cardOverlay.unstartedCountsLoadFailed": [
+    {
+      "type": 0,
+      "value": "No se pudo cargar este ajuste. Actualiza la página para volver a intentarlo."
     }
   ],
   "web.settings.currentProfileLink.caption": [
