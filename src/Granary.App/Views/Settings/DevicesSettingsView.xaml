@@ -27,42 +27,45 @@
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="Auto" />
                             <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="Auto" />
-                            <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
                         <Border Width="36" Height="36" CornerRadius="10" BorderThickness="1" BorderBrush="{StaticResource SiloSettingsHairlineBrush}"
                                 VerticalAlignment="Center" AutomationProperties.AccessibilityView="Raw">
                             <FontIcon Glyph="{x:Bind views:DevicesSettingsView.SessionGlyph(Kind)}" FontSize="15" Foreground="{StaticResource SiloMutedBrush}" />
                         </Border>
-                        <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="3">
-                            <StackPanel Orientation="Horizontal" Spacing="8">
-                                <TextBlock Text="{x:Bind Name}" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" FontSize="15"
-                                           Foreground="{StaticResource SiloForegroundBrush}" TextTrimming="CharacterEllipsis" />
-                                <Border Visibility="{x:Bind IsCurrent}" Padding="8,1" CornerRadius="9" BorderThickness="1"
-                                        BorderBrush="{StaticResource SiloSettingsHairlineBrush}" VerticalAlignment="Center">
-                                    <TextBlock Text="{x:Bind t:AppText.Get('granary.settings.sessions.thisDevice')}" FontSize="11" Foreground="{StaticResource SiloForegroundBrush}" />
-                                </Border>
+                        <!-- Its actions beside its name, or under it in a narrow page. -->
+                        <controls:SettingsRowPanel Grid.Column="1">
+                            <StackPanel VerticalAlignment="Center" Spacing="3">
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <TextBlock Text="{x:Bind Name}" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" FontSize="15"
+                                               Foreground="{StaticResource SiloForegroundBrush}" TextTrimming="CharacterEllipsis" />
+                                    <Border Visibility="{x:Bind IsCurrent}" Padding="8,1" CornerRadius="9" BorderThickness="1"
+                                            BorderBrush="{StaticResource SiloSettingsHairlineBrush}" VerticalAlignment="Center">
+                                        <TextBlock Text="{x:Bind t:AppText.Get('granary.settings.sessions.thisDevice')}" FontSize="11" Foreground="{StaticResource SiloForegroundBrush}" />
+                                    </Border>
+                                </StackPanel>
+                                <!-- The web's "<status>Last seen 3 hr ago</status> · Signed in …": its runs are built in code. -->
+                                <TextBlock FontSize="13" Foreground="{StaticResource SiloMutedBrush}" TextTrimming="CharacterEllipsis"
+                                           DataContextChanged="OnSessionStatusContextChanged" />
                             </StackPanel>
-                            <!-- The web's "<status>Last seen 3 hr ago</status> · Signed in …": its runs are built in code. -->
-                            <TextBlock FontSize="13" Foreground="{StaticResource SiloMutedBrush}" TextTrimming="CharacterEllipsis"
-                                       DataContextChanged="OnSessionStatusContextChanged" />
-                        </StackPanel>
-                        <Button Grid.Column="2" VerticalAlignment="Center" Style="{StaticResource SiloSettingsOutlineButtonStyle}" Tag="{x:Bind}"
-                                Click="OnSignOutClick" AutomationProperties.Name="{x:Bind SignOutName}"
-                                IsEnabled="{x:Bind controls:SettingsText.Not(IsBusy), Mode=OneWay}">
-                            <StackPanel Orientation="Horizontal" Spacing="8">
-                                <FontIcon Glyph="&#xF3B1;" FontSize="12" Visibility="{x:Bind IsCurrent}" />
-                                <TextBlock Text="{x:Bind SignOutLabel}" />
+                            <StackPanel Orientation="Horizontal" Spacing="16" VerticalAlignment="Center">
+                                <Button VerticalAlignment="Center" Style="{StaticResource SiloSettingsOutlineButtonStyle}" Tag="{x:Bind}"
+                                        Click="OnSignOutClick" AutomationProperties.Name="{x:Bind SignOutName}"
+                                        IsEnabled="{x:Bind controls:SettingsText.Not(IsBusy), Mode=OneWay}">
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <FontIcon Glyph="&#xF3B1;" FontSize="12" Visibility="{x:Bind IsCurrent}" />
+                                        <TextBlock Text="{x:Bind SignOutLabel}" />
+                                    </StackPanel>
+                                </Button>
+                                <Button VerticalAlignment="Center" Background="Transparent" BorderThickness="0" Padding="10,6"
+                                        Command="{x:Bind ToggleDetailsCommand}" AutomationProperties.Name="{x:Bind DetailsName}">
+                                    <StackPanel Orientation="Horizontal" Spacing="6">
+                                        <TextBlock Text="{x:Bind t:AppText.Get('web.settings.sessions.row.details')}" FontSize="13" Foreground="{StaticResource SiloMutedBrush}" />
+                                        <FontIcon Glyph="{x:Bind views:DevicesSettingsView.Chevron(IsExpanded), Mode=OneWay}" FontSize="10"
+                                                  Foreground="{StaticResource SiloMutedBrush}" />
+                                    </StackPanel>
+                                </Button>
                             </StackPanel>
-                        </Button>
-                        <Button Grid.Column="3" VerticalAlignment="Center" Background="Transparent" BorderThickness="0" Padding="10,6"
-                                Command="{x:Bind ToggleDetailsCommand}" AutomationProperties.Name="{x:Bind DetailsName}">
-                            <StackPanel Orientation="Horizontal" Spacing="6">
-                                <TextBlock Text="{x:Bind t:AppText.Get('web.settings.sessions.row.details')}" FontSize="13" Foreground="{StaticResource SiloMutedBrush}" />
-                                <FontIcon Glyph="{x:Bind views:DevicesSettingsView.Chevron(IsExpanded), Mode=OneWay}" FontSize="10"
-                                          Foreground="{StaticResource SiloMutedBrush}" />
-                            </StackPanel>
-                        </Button>
+                        </controls:SettingsRowPanel>
                     </Grid>
                     <Grid Margin="52,14,0,0" ColumnSpacing="32" RowSpacing="12" Visibility="{x:Bind IsExpanded, Mode=OneWay}"
                           BorderBrush="{StaticResource SiloSettingsHairlineBrush}" BorderThickness="0,1,0,0" Padding="0,12,0,0">
@@ -106,48 +109,49 @@
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto" />
                         <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
                     <Border Width="40" Height="40" CornerRadius="12" Background="#FF2A2A30" VerticalAlignment="Center"
                             AutomationProperties.AccessibilityView="Raw">
                         <FontIcon Glyph="{x:Bind views:DevicesSettingsView.DeviceGlyph(Kind), Mode=OneWay}" FontSize="16"
                                   Foreground="{StaticResource SiloForegroundBrush}" />
                     </Border>
-                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="3">
-                        <TextBlock Text="{x:Bind Name, Mode=OneWay}" Visibility="{x:Bind IsNotRenaming, Mode=OneWay}" FontFamily="{StaticResource SiloFontSemiBold}"
-                                   FontWeight="SemiBold" FontSize="15" Foreground="{StaticResource SiloForegroundBrush}" TextWrapping="Wrap" />
-                        <StackPanel Orientation="Horizontal" Spacing="8" Visibility="{x:Bind IsRenaming, Mode=OneWay}">
-                            <TextBox Text="{x:Bind EditName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="260" MaxLength="120"
-                                     PlaceholderText="{x:Bind Device.DeviceName, Mode=OneWay}" AutomationProperties.Name="{x:Bind t:AppText.Get('web.settings.device.nameLabel')}" />
-                            <Button Content="{x:Bind t:AppText.Get('common.save')}" Style="{StaticResource SiloSettingsOutlineButtonStyle}" Tag="{x:Bind}" Click="OnSaveRenameClick"
-                                    IsEnabled="{x:Bind controls:SettingsText.Not(IsBusy), Mode=OneWay}" />
-                            <Button Content="{x:Bind t:AppText.Get('common.cancel')}" Style="{StaticResource SiloSettingsOutlineButtonStyle}" Command="{x:Bind CancelRenameCommand}"
-                                    IsEnabled="{x:Bind controls:SettingsText.Not(IsBusy), Mode=OneWay}" />
+                    <controls:SettingsRowPanel Grid.Column="1">
+                        <StackPanel VerticalAlignment="Center" Spacing="3">
+                            <TextBlock Text="{x:Bind Name, Mode=OneWay}" Visibility="{x:Bind IsNotRenaming, Mode=OneWay}" FontFamily="{StaticResource SiloFontSemiBold}"
+                                       FontWeight="SemiBold" FontSize="15" Foreground="{StaticResource SiloForegroundBrush}" TextWrapping="Wrap" />
+                            <controls:WrapPanel HorizontalSpacing="8" VerticalSpacing="8" Visibility="{x:Bind IsRenaming, Mode=OneWay}">
+                                <TextBox Text="{x:Bind EditName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="260" MaxLength="120"
+                                         PlaceholderText="{x:Bind Device.DeviceName, Mode=OneWay}" AutomationProperties.Name="{x:Bind t:AppText.Get('web.settings.device.nameLabel')}" />
+                                <Button Content="{x:Bind t:AppText.Get('common.save')}" Style="{StaticResource SiloSettingsOutlineButtonStyle}" Tag="{x:Bind}" Click="OnSaveRenameClick"
+                                        IsEnabled="{x:Bind controls:SettingsText.Not(IsBusy), Mode=OneWay}" />
+                                <Button Content="{x:Bind t:AppText.Get('common.cancel')}" Style="{StaticResource SiloSettingsOutlineButtonStyle}" Command="{x:Bind CancelRenameCommand}"
+                                        IsEnabled="{x:Bind controls:SettingsText.Not(IsBusy), Mode=OneWay}" />
+                            </controls:WrapPanel>
+                            <TextBlock Text="{x:Bind ReportedName, Mode=OneWay}" Visibility="{x:Bind HasReportedName, Mode=OneWay}" FontSize="13"
+                                       Foreground="{StaticResource SiloMutedBrush}" TextWrapping="Wrap" />
+                            <TextBlock Text="{x:Bind Line, Mode=OneWay}" FontSize="13" Foreground="{StaticResource SiloMutedBrush}" TextWrapping="Wrap" />
                         </StackPanel>
-                        <TextBlock Text="{x:Bind ReportedName, Mode=OneWay}" Visibility="{x:Bind HasReportedName, Mode=OneWay}" FontSize="13"
-                                   Foreground="{StaticResource SiloMutedBrush}" TextWrapping="Wrap" />
-                        <TextBlock Text="{x:Bind Line, Mode=OneWay}" FontSize="13" Foreground="{StaticResource SiloMutedBrush}" TextWrapping="Wrap" />
-                    </StackPanel>
-                    <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
-                        <Button Style="{StaticResource SiloSettingsOutlineButtonStyle}" Visibility="{x:Bind ShowsRename, Mode=OneWay}"
-                                Command="{x:Bind StartRenameCommand}" AutomationProperties.Name="{x:Bind RenameName, Mode=OneWay}">
-                            <StackPanel Orientation="Horizontal" Spacing="8">
-                                <FontIcon Glyph="&#xE70F;" FontSize="12" />
-                                <TextBlock Text="{x:Bind t:AppText.Get('web.settings.device.rename')}" />
-                            </StackPanel>
-                        </Button>
-                        <Button Content="{x:Bind t:AppText.Get('web.settings.device.useProfileSettings')}" Style="{StaticResource SiloSettingsOutlineButtonStyle}" Tag="{x:Bind}"
-                                Visibility="{x:Bind CanUseProfileSettings, Mode=OneWay}" Click="OnUseProfileSettingsClick"
-                                IsEnabled="{x:Bind controls:SettingsText.Not(IsBusy), Mode=OneWay}" />
-                        <Button Style="{StaticResource SiloSettingsOutlineButtonStyle}" Tag="{x:Bind}" Visibility="{x:Bind CanForget}"
-                                Click="OnForgetClick" AutomationProperties.Name="{x:Bind ForgetName, Mode=OneWay}"
-                                IsEnabled="{x:Bind controls:SettingsText.Not(IsBusy), Mode=OneWay}">
-                            <StackPanel Orientation="Horizontal" Spacing="8">
-                                <FontIcon Glyph="&#xE74D;" FontSize="12" />
-                                <TextBlock Text="{x:Bind t:AppText.Get('web.settings.device.forget')}" />
-                            </StackPanel>
-                        </Button>
-                    </StackPanel>
+                        <controls:WrapPanel HorizontalSpacing="8" VerticalSpacing="8" VerticalAlignment="Center">
+                            <Button Style="{StaticResource SiloSettingsOutlineButtonStyle}" Visibility="{x:Bind ShowsRename, Mode=OneWay}"
+                                    Command="{x:Bind StartRenameCommand}" AutomationProperties.Name="{x:Bind RenameName, Mode=OneWay}">
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <FontIcon Glyph="&#xE70F;" FontSize="12" />
+                                    <TextBlock Text="{x:Bind t:AppText.Get('web.settings.device.rename')}" />
+                                </StackPanel>
+                            </Button>
+                            <Button Content="{x:Bind t:AppText.Get('web.settings.device.useProfileSettings')}" Style="{StaticResource SiloSettingsOutlineButtonStyle}" Tag="{x:Bind}"
+                                    Visibility="{x:Bind CanUseProfileSettings, Mode=OneWay}" Click="OnUseProfileSettingsClick"
+                                    IsEnabled="{x:Bind controls:SettingsText.Not(IsBusy), Mode=OneWay}" />
+                            <Button Style="{StaticResource SiloSettingsOutlineButtonStyle}" Tag="{x:Bind}" Visibility="{x:Bind CanForget}"
+                                    Click="OnForgetClick" AutomationProperties.Name="{x:Bind ForgetName, Mode=OneWay}"
+                                    IsEnabled="{x:Bind controls:SettingsText.Not(IsBusy), Mode=OneWay}">
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <FontIcon Glyph="&#xE74D;" FontSize="12" />
+                                    <TextBlock Text="{x:Bind t:AppText.Get('web.settings.device.forget')}" />
+                                </StackPanel>
+                            </Button>
+                        </controls:WrapPanel>
+                    </controls:SettingsRowPanel>
                 </Grid>
             </DataTemplate>
         </ResourceDictionary>

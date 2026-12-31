@@ -127,6 +127,9 @@ release's section is what its update says it changes (docs/release.md).
 ### Fixed
 
 - **A title's buttons** go on a second line in a narrow window. The stars and "…" were cut off at its edge.
+- **Settings** can be read in a narrow window. A section's title goes above its settings, and a control under its text
+  where both don't fit side by side. Texts were squeezed to one letter per line, and some choices were cut off.
+- **Home's featured banner:** the slide counter no longer covers **More Info** in a narrow window.
 - **Star ratings** are right again on a Silo server since mid-November 2026, whose ratings go from 1 to 10. Five stars
   were saved as two and a half, and a rating of three stars or more showed as none. If you rated titles in Granary
   since your server's update, check them: they were saved at half their stars.

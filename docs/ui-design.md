@@ -923,7 +923,9 @@ View models build `MediaCard`s with the texts already worded; the controls only 
     row holds the buttons, which scroll up under the header with the rows: the Play pill in the accent and the glass More Info pill
     (44 px, 14 px bold, a play and an info icon) 48 px in and 26 px above the first row (64 px under a Full hero); on the right, level with them,
     "01 —— 05" (11 px monospaced, tracked, white at 68 %, the slide's number white), a 144 × 2 px rail that fills over
-    the slide's 8 s, and a 28 px pause button ("Pause slideshow" / "Play slideshow"). The arrows ("Previous slide",
+    the slide's 8 s, and a 28 px pause button ("Pause slideshow" / "Play slideshow"). Where the buttons leave them less
+    room, as in a narrow window, the rail is 80 px, then goes, then the counter; the pause button always stays
+    (`BannerIndicatorFit`). The arrows ("Previous slide",
     "Next slide": the 36 px glass discs of PageBack) stand 8 px in from the page's sides, half way down the banner, and
     show while the pointer or keyboard focus is on the banner, as the web's on a wide window. The arrows, the counter, the
     rail and the pause button show only with two slides or more. A click on an arrow or the pause button leaves focus
@@ -1707,7 +1709,9 @@ across the groups and scrolls the one it reaches into view. Pages scroll on the 
 at most 1560 px that is centred in a wider window, as the web's `PageFrame` and `PageColumn` (columns, not MaxWidth on the
 host, which pushed a page of short lines off the right edge; Devices takes the whole frame): the page header, then sections between hairlines (`SettingsGroup`), their title
 (15 px semibold) and description (13 px muted) in a 256 px column and their rows (`SettingsRow`: label 14 px medium,
-description 13 px muted, the control on the right, hairlines between rows). Selects are 220 px and 36 px high on the
+description 13 px muted, the control on the right, hairlines between rows). Where a page gives a section less than 832 px,
+the title stands above the rows, and a control whose text would keep less than 200 px goes under it (`SettingsFit`); the
+rows of Profiles and Devices do the same with their actions, and choices go on a second line. Selects are 220 px and 36 px high on the
 page background with a faint outline, in the accent when focused; switches are only their 40 px track, in the accent when on
 (Themes/SiloSettings.xaml). Every value is the profile's and saves at once; a refused save puts the control back and
 says why above the sections.

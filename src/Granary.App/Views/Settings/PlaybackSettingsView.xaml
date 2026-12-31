@@ -200,11 +200,7 @@
             so a remote's Up and Down go along each column.
         -->
         <Border Padding="0,32" BorderThickness="0,1,0,0" BorderBrush="{StaticResource SiloSettingsHairlineBrush}">
-            <Grid ColumnSpacing="48">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="256" />
-                    <ColumnDefinition Width="*" />
-                </Grid.ColumnDefinitions>
+            <controls:SettingsGroupPanel>
                 <StackPanel Spacing="6">
                     <Grid>
                         <TextBlock Text="{x:Bind t:AppText.Get('granary.settings.playerButtons.title')}" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" FontSize="15"
@@ -221,7 +217,7 @@
                     <TextBlock Style="{StaticResource SiloSettingsMutedTextStyle}"
                                Text="{x:Bind t:AppText.Get('granary.settings.playerButtons.description')}" />
                 </StackPanel>
-                <ItemsControl x:Name="PlayerButtonRows" Grid.Column="1" ItemsSource="{x:Bind PlayerButtons.Rows}" IsTabStop="False"
+                <ItemsControl x:Name="PlayerButtonRows" ItemsSource="{x:Bind PlayerButtons.Rows}" IsTabStop="False"
                               BorderThickness="0,0,0,1" BorderBrush="{StaticResource SiloSettingsHairlineBrush}">
                     <ItemsControl.ItemTemplate>
                         <!-- One button: its icon and name, earlier or later in the bar, and its switch. -->
@@ -259,7 +255,7 @@
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
-            </Grid>
+            </controls:SettingsGroupPanel>
         </Border>
 
         <!--

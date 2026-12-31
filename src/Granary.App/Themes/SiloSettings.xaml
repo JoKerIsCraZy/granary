@@ -200,19 +200,15 @@
                 <ControlTemplate TargetType="controls:SettingsGroup">
                     <Border Padding="{TemplateBinding Padding}" BorderThickness="{TemplateBinding BorderThickness}"
                             BorderBrush="{TemplateBinding BorderBrush}">
-                        <Grid ColumnSpacing="48">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="256" />
-                                <ColumnDefinition Width="*" />
-                            </Grid.ColumnDefinitions>
+                        <controls:SettingsGroupPanel>
                             <StackPanel Spacing="6">
                                 <TextBlock Text="{TemplateBinding Title}" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold"
                                            FontSize="15" Foreground="{StaticResource SiloForegroundBrush}" AutomationProperties.HeadingLevel="Level2" />
                                 <TextBlock Text="{TemplateBinding Description}" Style="{StaticResource SiloSettingsMutedTextStyle}"
                                            Visibility="{TemplateBinding DescriptionVisibility}" />
                             </StackPanel>
-                            <ContentPresenter Grid.Column="1" Content="{TemplateBinding Content}" HorizontalContentAlignment="Stretch" />
-                        </Grid>
+                            <ContentPresenter Content="{TemplateBinding Content}" HorizontalContentAlignment="Stretch" />
+                        </controls:SettingsGroupPanel>
                     </Border>
                 </ControlTemplate>
             </Setter.Value>
@@ -231,21 +227,17 @@
                 <ControlTemplate TargetType="controls:SettingsRow">
                     <Border Padding="{TemplateBinding Padding}" BorderThickness="{TemplateBinding BorderThickness}"
                             BorderBrush="{TemplateBinding BorderBrush}">
-                        <Grid ColumnSpacing="24">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="Auto" />
-                            </Grid.ColumnDefinitions>
+                        <controls:SettingsRowPanel>
                             <StackPanel VerticalAlignment="Center" Spacing="4">
                                 <TextBlock Text="{TemplateBinding Label}" FontFamily="{StaticResource SiloFontMedium}" FontWeight="Medium" FontSize="14"
                                            TextWrapping="Wrap" Foreground="{StaticResource SiloForegroundBrush}" />
                                 <TextBlock Text="{TemplateBinding Description}" Style="{StaticResource SiloSettingsMutedTextStyle}"
                                            Visibility="{TemplateBinding DescriptionVisibility}" />
                             </StackPanel>
-                            <ContentPresenter Grid.Column="1" Content="{TemplateBinding Content}"
+                            <ContentPresenter Content="{TemplateBinding Content}"
                                               HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
                                               VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
-                        </Grid>
+                        </controls:SettingsRowPanel>
                     </Border>
                 </ControlTemplate>
             </Setter.Value>
