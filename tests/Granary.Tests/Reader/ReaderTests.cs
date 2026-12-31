@@ -56,7 +56,7 @@ public sealed partial class ReaderTests
         return reply;
     }
 
-    private ReaderViewModel NewReader() => new(_session, new ImmediateDispatcher(), _server.Catalog, new EbookApi(_server.Http), _time);
+    private ReaderViewModel NewReader() => new(_session, new ImmediateDispatcher(), _server.Catalog, new EbookApi(_server.Http, _time), _time);
 
     private async Task<ReaderViewModel> OpenAsync(string? fileId = null)
     {
@@ -80,6 +80,73 @@ public sealed partial class ReaderTests
         Assert.False(vm.StartOverCommand.CanExecute(null));
         vm.PlayCommand.Execute(null);
         Assert.Equal((AppRoute.Reader, (object?)"book"), Assert.Single(f.Navigation.Navigations));
+    }
+
+    [Fact]
+    public async Task ReadUsesTheRequestedIdentityWhenDetailsHaveNoContentId()
+    {
+        var f = new ItemDetailFixture();
+        string incomplete = Item.Replace("\"content_id\":\"book\",", "", StringComparison.Ordinal);
+        var vm = await f.Get(Info, ItemDetailFixture.Ok(incomplete))
+            .Get(ItemDetailFixture.SimilarPath("book"), ItemDetailFixture.Ok("""{"items":[]}""")).LoadAsync("book");
+        Assert.True(vm.PlayCommand.CanExecute(null));
+        vm.PlayCommand.Execute(null);
+        Assert.Equal((AppRoute.Reader, (object?)"book"), Assert.Single(f.Navigation.Navigations));
+
+        _server.Map(Info, incomplete);
+        var reader = await OpenAsync();
+        Assert.Equal("book", reader.ContentId);
+        Assert.Single(_server.To(Read));
+        await reader.CloseAsync();
+    }
+
+    [Fact]
+    public async Task AnExplicitlyDifferentBookCannotSupplyTheRequestedFiles()
+    {
+        _server.Map(Info, Item.Replace("\"content_id\":\"book\"", "\"content_id\":\"other\"", StringComparison.Ordinal));
+        var vm = NewReader();
+        await vm.OpenAsync("book");
+        Assert.False(vm.Ready);
+        Assert.NotEmpty(vm.Error);
+        Assert.Empty(_server.To(Read));
+        await vm.CloseAsync();
+    }
+
+    [Fact]
+    public async Task AFileBodyThatStopsArrivingReleasesTheReaderAndAllowsRetry()
+    {
+        var body = new StallingFile();
+        _server.Map(Read, _ => new HttpResponseMessage(HttpStatusCode.OK) { Content = new StreamContent(body) });
+        var vm = NewReader();
+        var load = vm.OpenAsync("book");
+        await body.Stalled.Task.WaitAsync(Token);
+        _time.Advance(TimeSpan.FromSeconds(59));
+        Assert.False(load.IsCompleted);
+        _time.Advance(TimeSpan.FromSeconds(1));
+        await load.WaitAsync(Token);
+        Assert.False(vm.Busy);
+        Assert.NotEmpty(vm.Error);
+        Assert.False(vm.Ready);
+        _server.Map(Read, _ => new HttpResponseMessage(HttpStatusCode.OK) { Content = new ByteArrayContent(Epub()) });
+        await vm.OpenAsync("book");
+        Assert.True(vm.Ready);
+        await vm.CloseAsync();
+    }
+
+    private sealed class StallingFile() : MemoryStream("PK"u8.ToArray())
+    {
+        public TaskCompletionSource Stalled { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
+
+        public override async ValueTask<int> ReadAsync(Memory<byte> buffer, CancellationToken cancellationToken = default)
+        {
+            int n = await base.ReadAsync(buffer, cancellationToken);
+            if (n == 0)
+            {
+                Stalled.TrySetResult();
+                await Task.Delay(Timeout.Infinite, cancellationToken);
+            }
+            return n;
+        }
     }
 
     [Fact]

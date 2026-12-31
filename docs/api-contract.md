@@ -1152,7 +1152,8 @@ uses the server, account and profile that opened the book. Silo labels this inte
   manga series has separate ebook ids in `manga.chapters`. Each chapter has its own position and annotations.
 - `GET ebooks/{id}/files/{file_id}/read` returns private bytes. File ids stay strings. A conversion failure
   header means the reply contains the original Kindle file, which Granary cannot typeset. Empty, partial or
-  larger than 512 MiB replies are refused, including when no length was advertised.
+  larger than 512 MiB replies are refused, including when no length was advertised. A minute without a new byte ends
+  a stalled file read. An unreadable or oversized comic page cannot silently change the numbering of later pages.
 - `GET` and `PUT ebooks/{id}/progress` wrap the response in `progress`, absent for a first visit. A write
   sends `file_id`, `location`, the fraction in `progress` and the UTC millisecond time of the movement in
   `updated_at`. The server can return a newer event from another device. Its position never moves the open book.

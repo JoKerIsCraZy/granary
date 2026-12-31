@@ -9,8 +9,9 @@ using Granary.Core.Reader;
 namespace Granary.Core.Api.Ebooks;
 
 /// <summary>The signed-in reader uses the v2 routes under the original server base. No URL contains a credential.</summary>
-public sealed class EbookApi(SiloHttp http)
+public sealed class EbookApi(SiloHttp http, TimeProvider clock)
 {
+    private static readonly TimeSpan StallTimeout = TimeSpan.FromSeconds(60);
     internal const int MaximumBytes = 512 * 1024 * 1024;
     private static EbookJson Json => EbookJson.Default;
     private static string Segment(string id) => string.IsNullOrWhiteSpace(id) || id is "." or ".." ? throw new JsonException() : Uri.EscapeDataString(id);
@@ -104,12 +105,24 @@ public sealed class EbookApi(SiloHttp http)
         {
             throw new ReaderFileException(tooLarge: true);
         }
-        await using var stream = await response.Content.ReadAsStreamAsync(ct).ConfigureAwait(false);
-        byte[] bytes = await ReadFileAsync(stream, length, ct).ConfigureAwait(false);
+        byte[] bytes;
+        using (var stall = new CancellationTokenSource(StallTimeout, clock))
+        using (var linked = CancellationTokenSource.CreateLinkedTokenSource(ct, stall.Token))
+        {
+            try
+            {
+                await using var stream = await response.Content.ReadAsStreamAsync(linked.Token).ConfigureAwait(false);
+                bytes = await ReadFileAsync(stream, length, stall, linked.Token).ConfigureAwait(false);
+            }
+            catch (OperationCanceledException) when (stall.IsCancellationRequested && !ct.IsCancellationRequested)
+            {
+                throw new HttpRequestException(HttpRequestError.ResponseEnded, "The book stopped arriving.");
+            }
+        }
         return await Task.Run(() => ReaderBook.Open(file.NeedsConversion ? "epub" : file.Format, bytes, ct), ct).ConfigureAwait(false);
     }
 
-    private static async Task<byte[]> ReadFileAsync(Stream stream, long? length, CancellationToken ct)
+    private static async Task<byte[]> ReadFileAsync(Stream stream, long? length, CancellationTokenSource stall, CancellationToken ct)
     {
         // Count the streamed bytes too. A proxy can omit Content-Length or return a different representation.
         using var copy = new MemoryStream((int)Math.Min(length ?? 0, 4 * 1024 * 1024));
@@ -123,6 +136,7 @@ public sealed class EbookApi(SiloHttp http)
                 {
                     throw new ReaderFileException(tooLarge: true);
                 }
+                stall.CancelAfter(StallTimeout);
                 copy.Write(chunk, 0, read);
             }
             if (copy.Length == 0)

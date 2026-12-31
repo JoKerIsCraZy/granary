@@ -826,7 +826,8 @@ public sealed partial class ItemDetailViewModel : ObservableObject
         {
             return;
         }
-        var action = DetailFacts.PlayAction(item, _watch, item.Type == CatalogItemTypes.Season ? _episodes.FirstOrDefault()?.ContentId : null);
+        var action = DetailFacts.PlayAction(item, _watch, item.Type == CatalogItemTypes.Season ? _episodes.FirstOrDefault()?.ContentId : null,
+            resolvedContentId: _contentId);
         PlayLabel = action.Label;
         PlayResumes = action.Resumes;
         PlayTargetId = action.TargetId;

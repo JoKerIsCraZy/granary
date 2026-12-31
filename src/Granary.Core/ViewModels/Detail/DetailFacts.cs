@@ -103,12 +103,13 @@ public static class DetailFacts
     /// (web: resolveLeafPrimaryAction, resolveSeriesPrimaryAction: "Start From Episode 1", or "Browse Series"
     /// with nothing to play; the season's "Play First Episode"; an episode's "Play Episode").
     /// </summary>
-    public static DetailPlayAction PlayAction(CatalogItemDetail item, WatchRollup? watch, string? firstEpisodeId = null)
+    public static DetailPlayAction PlayAction(CatalogItemDetail item, WatchRollup? watch, string? firstEpisodeId = null,
+        string? resolvedContentId = null)
     {
         ArgumentNullException.ThrowIfNull(item);
         if (item.Type is CatalogItemTypes.Ebook or CatalogItemTypes.Manga)
         {
-            return new DetailPlayAction(AppText.Get("web.detail.books.read"), Blank(item.ContentId));
+            return new DetailPlayAction(AppText.Get("web.detail.books.read"), Blank(item.ContentId) ?? Blank(resolvedContentId));
         }
         if (item.Type is CatalogItemTypes.Series or CatalogItemTypes.Season)
         {

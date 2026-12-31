@@ -183,7 +183,9 @@ public sealed class MediaCardActions
             : null;
     }
 
-    public static bool CanPlay(MediaCard card) => card.PlayContentId is { Length: > 0 } && !IsOwnFilm(card);
+    public static bool CanPlay(MediaCard card) => !IsOwnFilm(card) && (card.Type is CatalogItemTypes.Ebook or CatalogItemTypes.Manga
+        ? !string.IsNullOrWhiteSpace(card.Id)
+        : card.PlayContentId is { Length: > 0 });
 
     public static bool CanMarkWatched(MediaCard card) => DetailFacts.IsVideo(card.Type) && !IsOwnFilm(card);
 
@@ -268,7 +270,10 @@ public sealed class MediaCardActions
     {
         if (card.Type is CatalogItemTypes.Ebook or CatalogItemTypes.Manga)
         {
-            _navigation.NavigateTo(AppRoute.Reader, card.Id);
+            if (CanPlay(card))
+            {
+                _navigation.NavigateTo(AppRoute.Reader, card.Id);
+            }
         }
         else if (card.PlayContentId is { Length: > 0 } contentId)
         {

@@ -166,6 +166,11 @@ public sealed partial class ReaderViewModel(ISessionManager session, IUiDispatch
     private async Task<CatalogItemDetail> ItemAsync(EbookViewer viewer, CancellationToken ct)
     {
         var item = await catalog.GetItemAsAccountProfileAsync(viewer.Server, viewer.AccountId, viewer.ProfileId, viewer.ContentId, ct);
+        // ItemDetailViewModel also falls back to the requested id when the server leaves it out.
+        if (string.IsNullOrWhiteSpace(item.ContentId))
+        {
+            return item with { ContentId = viewer.ContentId };
+        }
         return item.ContentId == viewer.ContentId ? item : throw new JsonException();
     }
 
