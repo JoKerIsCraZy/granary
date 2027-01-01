@@ -32,43 +32,45 @@ Licenses as declared in each package's `.nuspec`:
 
 | Package | Version | License | Used by |
 |---|---|---|---|
-| Microsoft.WindowsAppSDK.WinUI | 2.3.9 | Microsoft Software License Terms (`license.txt` in the package) | App (WinUI 3 and its XAML compiler); its runtime files are redistributed because the app is self-contained |
-| Microsoft.WindowsAppSDK.InteractiveExperiences | 2.1.9 | Microsoft Software License Terms (`license.txt` in the package) | App (composition, input, windowing, the DispatcherQueue); its runtime files are redistributed |
-| Microsoft.WindowsAppSDK.Foundation | 2.3.12 | Microsoft Software License Terms (`license.txt` in the package) | App (MRT Core resources, file pickers, the self-contained start-up); its runtime files are redistributed |
-| Microsoft.WindowsAppSDK.Base | 2.0.4 | Microsoft Software License Terms (`license.txt` in the package) | Build only: the MSBuild files of the self-contained build; nothing of it ships |
+| Microsoft.WindowsAppSDK.WinUI | 2.7.2 | Microsoft Software License Terms (`license.txt` in the package) | App (WinUI 3 and its XAML compiler); its runtime files are redistributed because the app is self-contained |
+| Microsoft.WindowsAppSDK.InteractiveExperiences | 2.7.2 | Microsoft Software License Terms (`license.txt` in the package) | App (composition, input, windowing, the DispatcherQueue); its runtime files are redistributed |
+| Microsoft.WindowsAppSDK.Foundation | 2.7.2 | Microsoft Software License Terms (`license.txt` in the package) | App (MRT Core resources, file pickers, the self-contained start-up); its runtime files are redistributed |
+| Microsoft.WindowsAppSDK.Base | 2.7.2 | Microsoft Software License Terms (`license.txt` in the package) | Build only: the MSBuild files of the self-contained build; nothing of it ships |
 | Microsoft.Web.WebView2 | 1.0.3719.77 | BSD-3-Clause, © Microsoft Corporation (`LICENSE.txt` in the package; its `NOTICE.txt` lists the components it holds) | App (trailers and plugins' pages, docs/architecture.md); comes with Microsoft.WindowsAppSDK.WinUI rather than as a package reference of Granary's. `WebView2Loader.dll` and `Microsoft.Web.WebView2.Core*.dll` ship with every build |
 | CommunityToolkit.Mvvm | 8.4.2 | MIT | Core |
 | DiscordRichPresence | 1.6.1.70 | MIT, © Lachee (<https://github.com/Lachee/discord-rpc-csharp>) | App (the Discord status, docs/architecture.md); `DiscordRPC.dll` ships with every build |
 | Newtonsoft.Json | 13.0.1 | MIT, © James Newton-King (<https://github.com/JamesNK/Newtonsoft.Json>) | App, through DiscordRichPresence, which writes Discord's messages with it; `Newtonsoft.Json.dll` ships with every build |
-| QRCoder | 1.8.1 | MIT | App (QR code for device sign-in) |
+| QRCoder | 1.10.0 | MIT, © Raffael Herrmann, Shane Krueger (<https://github.com/Shane32/QRCoder>) | App (QR codes for device sign-in and Connect a Phone) |
+| System.Drawing.Common | 8.0.34 | MIT, © .NET Foundation and Contributors (<https://github.com/dotnet/winforms>) | App, through QRCoder; `System.Drawing.Common.dll` ships with every build |
+| Microsoft.Win32.SystemEvents | 8.0.0 | MIT, © .NET Foundation and Contributors (<https://github.com/dotnet/runtime>) | App, through System.Drawing.Common; `Microsoft.Win32.SystemEvents.dll` ships with every build |
 | SharpCompress | 0.50.12 | MIT, © Adam Hathcock | Core (in-memory CBR comic pages) |
 | Velopack | 1.2.161 | MIT | App (setup and updates, docs/release.md); its setup, updater and launcher (`Setup.exe`, `Update.exe`) ship with every release |
-| Microsoft.Extensions.DependencyInjection(.Abstractions), .Http, .Logging(.Abstractions) | 10.0.13 | MIT | Core, Player, App |
-| System.Security.Cryptography.ProtectedData | 10.0.13 | MIT | Core |
-| xunit.v3 | 4.0.2 | Apache-2.0 | Tests only |
+| Microsoft.Extensions.DependencyInjection(.Abstractions), .Http, .Logging(.Abstractions), and through them .Configuration, .Diagnostics, .Options, .Primitives and System.Diagnostics.DiagnosticSource | 11.0.1 | MIT | Core, Player, App |
+| System.Security.Cryptography.ProtectedData | 11.0.1 | MIT | Core |
+| xunit.v3 | 4.0.4 | Apache-2.0 | Tests only |
 | Microsoft.Testing.Extensions.CodeCoverage | 18.12.0 | Microsoft .NET Library License (`License.txt`) | Tests only, not distributed |
-| Vortice.Direct3D11, Vortice.DXGI | 3.8.3 | MIT | Tests and spike only, not distributed |
+| Vortice.Direct3D11, Vortice.DXGI | 3.9.0 | MIT | Tests and spike only, not distributed |
 
 The WebView2 runtime that trailers and plugins' pages show in is not shipped: Granary uses the Evergreen runtime that
 comes with Windows, as part of the operating system. Where it is missing, a trailer offers "Open on YouTube" and a
 plugin's page does not open. Only the SDK's loader and projection
 above ship with Granary.
 
-The four `Microsoft.WindowsAppSDK.*` packages are parts of the Windows App SDK 2.5.1, at the versions its metapackage
+The four `Microsoft.WindowsAppSDK.*` packages are parts of the Windows App SDK 2.7.2, at the versions its metapackage
 `Microsoft.WindowsAppSDK` pins. Granary references them instead of the metapackage, so the other parts do not ship: AI
 (`Microsoft.Windows.AI.*`, `Microsoft.Graphics.Imaging`), ML (DirectML, ONNX Runtime), DWriteCore, Widgets, Search, and
 the Runtime package of framework-dependent apps. Each part's `license.txt` is the same text, the Microsoft Software
 License Terms for the Windows App SDK; it allows redistributing the files the packages place beside the app, also in a
 self-contained app. Microsoft publishes the source of each release under MIT: WinUI's at
-<https://github.com/microsoft/microsoft-ui-xaml> (tag `winui3/release/<version>`, here `winui3/release/2.5.1`) and
-Foundation's at <https://github.com/microsoft/WindowsAppSDK> (tag `v<version>`, here `v2.5.1`). WinUI's own build files
-at that tag (`src/eng/Version.Details.xml`, `src/eng/productmetadata.props`) take some binaries in prebuilt from outside
+<https://github.com/microsoft/microsoft-ui-xaml> (tag `winui3/release/<version>`, here `winui3/release/2.7.2`) and
+Foundation's at <https://github.com/microsoft/WindowsAppSDK> (tag `v<version>`, here `v2.7.2`). WinUI's own build files
+at that tag (`src/eng/versions.props`, `src/eng/productmetadata.props`) take some binaries in prebuilt from outside
 that source, and they ship with Granary too: all of InteractiveExperiences (`CoreMessagingXP.dll`, `dcompi.dll`,
 `dwmcorei.dll`, `DwmSceneI.dll`, `marshal.dll`, `Microsoft.DirectManipulation.dll`, `Microsoft.Graphics.Display.dll`,
 `Microsoft.InputStateManager.dll`, `Microsoft.Internal.FrameworkUdk.dll`, `Microsoft.UI.Composition.OSSupport.dll`,
 `Microsoft.UI.Designer.dll`, `Microsoft.UI.dll`, `Microsoft.UI.Input.dll`, `Microsoft.UI.Windowing.Core.dll`,
 `Microsoft.UI.Windowing.dll`, `wuceffectsi.dll`), and WinUI's `Microsoft.UI.Xaml.Internal.dll` and `WinUIEdit.dll`,
-which come from a package those files call closed source (`Microsoft.Internal.WinUIDetails`).
+which those files take from a package of Microsoft's own, `Microsoft.Internal.WinUIDetails`.
 
 Licensing: the Windows App SDK is a Platform Library in the sense of the platform library exception, an additional
 permission under section 7 of the AGPL that lets Granary combine its code with it and ship the result. Granary's
@@ -76,6 +78,21 @@ contributors grant it for their code in [PLATFORM-EXCEPTION.md](PLATFORM-EXCEPTI
 Silo's own permission, in the `PLATFORM-EXCEPTION.md` of each Silo repository: Silo Media L.L.C. grants it for the code
 it holds copyright in, and Silo's contributors for their contributions, as that file sets out (see Silo below). Granary's
 Corresponding Source therefore need not include the Windows App SDK's source.
+
+## .NET runtime and the Windows projection
+
+Granary is self-contained, so these ship with every build without being package references of its own. The .NET SDK that
+builds a release picks their exact versions: `Granary.deps.json` beside the app names them.
+
+| Component | Version | License | Used by |
+|---|---|---|---|
+| .NET runtime and its libraries (`Microsoft.NETCore.App`) | 10.0, the patch in `Granary.deps.json` | MIT, © .NET Foundation and Contributors (<https://github.com/dotnet/runtime>; its `THIRD-PARTY-NOTICES.TXT` lists the components it holds), but for `coreclr.dll` and `Microsoft.DiaSymReader.Native.amd64.dll`: [.NET Library License](https://dotnet.microsoft.com/dotnet_library_license.htm) | Core, Player, App |
+| Windows SDK projection (`Microsoft.Windows.SDK.NET.Ref`) | 10.0.22621, the revision in `Granary.deps.json` | [Windows SDK License](https://aka.ms/WinSDKLicenseURL), © Microsoft Corporation; its `WinRT.Runtime.dll` is C#/WinRT (<https://github.com/microsoft/CsWinRT>, MIT) | App (Windows' own APIs); `Microsoft.Windows.SDK.NET.dll` and `WinRT.Runtime.dll` ship |
+
+Which files of .NET on Windows are not under MIT is in Microsoft's
+[license information](https://github.com/dotnet/core/blob/main/license-information-windows.md). Like the Windows App SDK
+above, those files and the projection are Platform Libraries in the sense of
+[PLATFORM-EXCEPTION.md](PLATFORM-EXCEPTION.md).
 
 ## SharpCompress
 
