@@ -27,7 +27,7 @@ Granary is built with C# / .NET 10, WinUI 3 (Windows App SDK) and libmpv. It pla
 Direct Play, so the server rarely has to transcode. Its look follows Silo's web app and its behaviour follows
 Silo's Android and Apple apps.
 
-**Status:** early development (version 0.4.0).
+**Status:** early development. New versions come often; the [changelog](CHANGELOG.md) says what each one brings.
 
 ## Screenshots
 
@@ -52,6 +52,8 @@ screenshots were taken on.</sub>
 - **Browsing:** Home with its rows, each library as rows, a poster grid with an A–Z bar, or collections,
   title pages for movies, series, seasons and episodes, Search including people, For You, and a Calendar of
   airings. Shuffle plays random picks from a library, series, season or collection.
+- **Live TV:** watch, pause and rewind your server's channels, with a full guide, favorite channels, a channel list in
+  the player and On Now rows on Home.
 - **Reading** opens EPUB, FictionBook (FB2 or FBZ), PDF, CBZ and CBR files, and Kindle books when the server
   converts them to EPUB. The reader follows the active profile's position, notes and settings. Text chapters
   support search, highlighting, reading profiles and read-aloud. PDFs and comics use a zoomable page view.
