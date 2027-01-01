@@ -52089,6 +52089,12 @@
       "value": "Go back"
     }
   ],
+  "web.shell.scrollToTop.label": [
+    {
+      "type": 0,
+      "value": "Scroll to top"
+    }
+  ],
   "web.shell.sidebar.admin": [
     {
       "type": 0,

@@ -56368,6 +56368,12 @@
       "value": "Volver"
     }
   ],
+  "web.shell.scrollToTop.label": [
+    {
+      "type": 0,
+      "value": "Volver arriba"
+    }
+  ],
   "web.shell.sidebar.admin": [
     {
       "type": 0,

@@ -51994,6 +51994,12 @@
       "value": "Zurück"
     }
   ],
+  "web.shell.scrollToTop.label": [
+    {
+      "type": 0,
+      "value": "Nach oben scrollen"
+    }
+  ],
   "web.shell.sidebar.admin": [
     {
       "type": 0,

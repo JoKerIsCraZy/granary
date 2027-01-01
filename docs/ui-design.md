@@ -232,6 +232,9 @@ skips), `SiloPlayerIconButtonStyle` (bare icon: mute, full screen) and `SiloPlay
 - Page-specific pieces: `PersonCard` (search people, opening the person's page), `AlphabetJumpBar` (library A–Z: "#" and A–Z
   straight on the page, 26 px wide without a panel behind them, letters without titles at 35 %, the top row's letter in the
   accent with its label; a letter scrolls the grid to its first title, as the web's `LetterBar`),
+  `ScrollToTopButton` (a library's three tabs: the web's 36 px button with an arrow up at the bottom right, past 600 px, on a
+  ground of its own since posters can lie under it; the A–Z bar ends above it. It glides up from at most three pages down and
+  jumps from further, and a keyboard's focus goes on to the top of the page),
   `DetailHero`, `DetailActions`, `DetailShelf`, `EpisodesSection` with `SeasonPicker`, `EpisodePickerPanel` and
   `SeasonDetailsPanel`, `DetailEpisodeCard`, `DetailEpisodePlaceholderCard`, `MissingStackCard`, `DetailExtrasSection`, `DetailExtraCard`,
   `DetailInfoPanel`, `DetailTrailerCard`, `PeopleShelf`, `PersonCreditCard`, `CrewList`

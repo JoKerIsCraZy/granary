@@ -56275,6 +56275,12 @@
       "value": "Voltar"
     }
   ],
+  "web.shell.scrollToTop.label": [
+    {
+      "type": 0,
+      "value": "Voltar ao topo"
+    }
+  ],
   "web.shell.sidebar.admin": [
     {
       "type": 0,

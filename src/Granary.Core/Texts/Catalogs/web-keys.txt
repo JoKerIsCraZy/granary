@@ -6534,11 +6534,12 @@ web.settings.value.noLimit
 web.settings.watchProviders.auth.copyCode
 
 # The shell, in the words of the web's sidebar (components/AppSidebar.tsx), with its section names upper-cased at
-# display as its CSS does, and its page back button (PageBack): src/Granary.App/MainWindow.xaml(.cs),
-# src/Granary.App/Controls/SidebarSectionHeader.xaml.cs, and the entries' names in
+# display as its CSS does, its page back button (PageBack) and its ScrollToTopButton: src/Granary.App/MainWindow.xaml(.cs),
+# src/Granary.App/Controls/SidebarSectionHeader.xaml.cs, src/Granary.App/Controls/ScrollToTopButton.xaml, and the entries' names in
 # src/Granary.Core/ViewModels/SidebarLayout.cs, which Settings' sidebar editor shows too.
 web.settings.webhooks.detail.copy
 web.shell.pageBack.goBack
+web.shell.scrollToTop.label
 web.shell.sidebar.admin
 web.shell.sidebar.apps
 web.shell.sidebar.calendar

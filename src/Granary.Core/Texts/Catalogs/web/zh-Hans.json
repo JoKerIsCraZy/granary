@@ -48033,6 +48033,12 @@
       "value": "返回"
     }
   ],
+  "web.shell.scrollToTop.label": [
+    {
+      "type": 0,
+      "value": "回到顶部"
+    }
+  ],
   "web.shell.sidebar.admin": [
     {
       "type": 0,

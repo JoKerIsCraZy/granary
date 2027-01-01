@@ -67509,6 +67509,12 @@
       "value": "رجوع"
     }
   ],
+  "web.shell.scrollToTop.label": [
+    {
+      "type": 0,
+      "value": "التمرير إلى الأعلى"
+    }
+  ],
   "web.shell.sidebar.admin": [
     {
       "type": 0,

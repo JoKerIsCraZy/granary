@@ -47585,6 +47585,12 @@
       "value": "戻る"
     }
   ],
+  "web.shell.scrollToTop.label": [
+    {
+      "type": 0,
+      "value": "トップへスクロール"
+    }
+  ],
   "web.shell.sidebar.admin": [
     {
       "type": 0,

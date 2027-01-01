@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    The web's ScrollToTopButton: a small outlined button with an arrow up, at the page's bottom right once it is scrolled down.
+    Unlike the web's it has a ground of its own, since posters can lie under it.
+-->
+<UserControl
+    x:Class="Granary.App.Controls.ScrollToTopButton"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:Granary.App.Controls"
+    xmlns:t="using:Granary.Core.Texts">
+
+    <!-- A click leaves the focus where it is: the button goes as the page reaches the top. -->
+    <Button x:Name="Up" Width="36" Height="36" Padding="0" CornerRadius="10" Style="{StaticResource SiloGhostButtonStyle}"
+            Background="{StaticResource SiloSurfaceRaisedBrush}" BorderBrush="{StaticResource SiloBorderBrush}"
+            Visibility="Collapsed" AllowFocusOnInteraction="False" Click="OnClick"
+            AutomationProperties.Name="{x:Bind t:AppText.Get('web.shell.scrollToTop.label')}"
+            ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.shell.scrollToTop.label')}">
+        <controls:HudIcon Shape="ArrowUp" Size="16" />
+    </Button>
+</UserControl>
