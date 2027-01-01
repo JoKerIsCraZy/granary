@@ -294,16 +294,15 @@ public sealed class MediaProxyTests : IDisposable
         var cancelled = new TaskCompletionSource();
         _answer = async (_, cancellationToken) =>
         {
-            using var registration = cancellationToken.Register(() => cancelled.TrySetResult());
             asked.TrySetResult();
-            await Task.Delay(Timeout.Infinite, cancellationToken);
+            await SilentServer.WaitAsync(() => cancelled.TrySetResult(), cancellationToken);
             return Text(HttpStatusCode.OK, "too late");
         };
         using var route = Open(Stream);
         var request = _player.GetAsync(route.LocalUrl, Cancellation);
         await _time.WaitForTimerAsync(Cancellation);
         // The minute begins before the request goes out: one that ended first would never reach the server.
-        await asked.Task.WaitAsync(Cancellation);
+        await asked.Task.WaitAsync(TimeSpan.FromSeconds(5), Cancellation);
 
         _time.Advance(TimeSpan.FromSeconds(60));
 
@@ -493,8 +492,7 @@ public sealed class MediaProxyTests : IDisposable
                 _sent = true;
                 return Encoding.UTF8.GetBytes(first, buffer.Span);
             }
-            using var registration = cancellationToken.Register(() => Cancelled.TrySetResult());
-            await Task.Delay(Timeout.Infinite, cancellationToken);
+            await SilentServer.WaitAsync(() => Cancelled.TrySetResult(), cancellationToken);
             return 0;
         }
 
