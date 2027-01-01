@@ -364,7 +364,10 @@
             </NavigationView.FooterMenuItems>
 
             <!-- The arrows move focus across every page, as a TV remote's do (MainWindow.Remote.cs). -->
-            <Frame x:Name="ContentFrame" XYFocusKeyboardNavigation="Enabled" />
+            <Grid x:Name="Stage" XYFocusKeyboardNavigation="Enabled">
+                <!-- Home and the library lie over it, hidden while another page shows (Views/PageStop.cs). -->
+                <Frame x:Name="ContentFrame" />
+            </Grid>
         </NavigationView>
 
         <!--

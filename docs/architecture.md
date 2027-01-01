@@ -942,6 +942,12 @@ also walks all live XAML that .NET holds (the reference tracker), so its pause g
   card leads back to it (pool, card, repeater, pool), so a title left while one waited kept its whole page for good: 8 of 12
   film pages, each of which made every later collection longer. The repeater keeps the cards as its children, and a weak
   reference finds the same native element even after .NET's object for it was collected.
+- Home and the library stay in the window while another page shows (`PageStop`). A frame takes the page that is left out of
+  the window and puts it back on Back, and WinUI then loads and lays out each of its cards anew, which was most of the wait:
+  0.19 to 0.24 s to a library on a 3,840 px window, 0.07 to 0.1 s without it. So the frame goes to an empty page in their place, a
+  stop, which shows and hides the page beside the frame. The stop is what the back stack and the page cache know;
+  `MainWindow.ShownPage` is the page the viewer sees. Nothing on a hidden page is unloaded: what a control stops in
+  `Unloaded`, such as loading pictures ahead, it also stops when `PageShows` tells it, and a page's own work in `Leave`.
 - A page the frame does not keep and that shows a view model of the whole app, as Settings does with the sidebar's, calls
   `Bindings.StopTracking()` in `OnNavigatedFrom`. The bindings' listener stays with that view model and holds whatever else
   the page shows; Settings' search leads back to its page, so every Settings page opened stayed in memory (`LeftPageTests`).

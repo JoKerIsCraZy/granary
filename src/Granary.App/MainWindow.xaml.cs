@@ -18,6 +18,7 @@ using Microsoft.UI.Xaml.Controls.Primitives;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Media.Animation;
+using Microsoft.UI.Xaml.Navigation;
 using Microsoft.UI.Composition;
 using Microsoft.UI.Xaml.Hosting;
 using Microsoft.UI.Dispatching;
@@ -125,6 +126,7 @@ public sealed partial class MainWindow : Window
         StyleCaptionButtons();
         InitializeFullScreen();
         InitializeWordmark();
+        ContentFrame.Navigated += KeepInWindow;
         InitializeRemote();
         InitializeController();
         InitializeActivity();
@@ -514,7 +516,7 @@ public sealed partial class MainWindow : Window
     private async Task StartupReadyAsync(Task started)
     {
         await Task.WhenAny(started);
-        if (ContentFrame.Content is IStartupContent page)
+        if (ShownPage is IStartupContent page)
         {
             await Task.WhenAny(page.Ready);
         }
@@ -537,13 +539,31 @@ public sealed partial class MainWindow : Window
     // Between a title's page (the rail) and any other (the open pane) the sidebar changes its width, and the content with
     // it: with the frame's own transition the old page squeezed or stretched while the pane moved, and the new one jumped in
     // after it. Without one the new page is there in the next frame, at its full width, and only the pane moves beside it.
+    // Home and the library are there at once; the frame would only move their empty stop.
     private NavigationTransitionInfo? TransitionFor(AppRoute target)
     {
+        if (target is AppRoute.Home or AppRoute.Library)
+        {
+            return new SuppressNavigationTransitionInfo();
+        }
         bool fromPane = _navigation.Current is { } current && ShowsPane(current);
         return Shell.IsSignedIn && fromPane && ShowsPane(target) && IsRailNext(target) != _isRail
             ? new SuppressNavigationTransitionInfo()
             : null;
     }
+
+    // Home and the library lie over the frame from their first visit on. Not put there by their stop: as the first page opens,
+    // the frame does not know its parent yet.
+    private void KeepInWindow(object sender, NavigationEventArgs e)
+    {
+        if (e.Content is PageStop stop && !Stage.Children.Contains(stop.Kept))
+        {
+            Stage.Children.Add(stop.Kept);
+        }
+    }
+
+    /// <summary>The page the viewer sees: the frame's, or the one kept in the window that its stop stands for.</summary>
+    private object? ShownPage => ContentFrame.Content is PageStop stop ? stop.Kept : ContentFrame.Content;
 
     private static bool ShowsPane(AppRoute route) => route is not (AppRoute.Player or AppRoute.Settings or AppRoute.Admin or AppRoute.Reader);
 
@@ -704,7 +724,7 @@ public sealed partial class MainWindow : Window
         _collections.Use();
         // A trailer belongs to the page it was opened from.
         Trailers.Close();
-        FollowRoomPage(ContentFrame.Content as IWantsRoom);
+        FollowRoomPage(ShownPage as IWantsRoom);
         ShowChrome(route);
         ShowDockSpace();
         SelectItem(route, _navigation.CurrentParameter);

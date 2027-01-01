@@ -15,14 +15,14 @@ public sealed class NavigationService : INavigationService
 {
     private static readonly Dictionary<AppRoute, Type> Pages = new()
     {
-        [AppRoute.Home] = typeof(HomePage),
+        [AppRoute.Home] = typeof(HomeStop),
         [AppRoute.Servers] = typeof(ServersPage),
         [AppRoute.AddServer] = typeof(AddServerPage),
         [AppRoute.SignIn] = typeof(SignInPage),
         [AppRoute.ProfilePicker] = typeof(ProfilePickerPage),
         [AppRoute.ChangePassword] = typeof(ChangePasswordPage),
         [AppRoute.Search] = typeof(SearchPage),
-        [AppRoute.Library] = typeof(LibraryPage),
+        [AppRoute.Library] = typeof(LibraryStop),
         [AppRoute.Item] = typeof(ItemDetailPage),
         [AppRoute.Reader] = typeof(ReaderPage),
         [AppRoute.Section] = typeof(SectionPage),
@@ -137,11 +137,11 @@ public sealed class NavigationService : INavigationService
         {
             Navigate(route, parameter);
         }
-        var home = _frame.BackStack.FirstOrDefault(e => e.SourcePageType == typeof(HomePage));
+        var home = _frame.BackStack.FirstOrDefault(e => e.SourcePageType == typeof(HomeStop));
         _frame.BackStack.Clear();
         if (route != AppRoute.Home)
         {
-            _frame.BackStack.Add(home ?? new PageStackEntry(typeof(HomePage), null, null));
+            _frame.BackStack.Add(home ?? new PageStackEntry(typeof(HomeStop), null, null));
         }
         _sectionDepth = _frame.BackStack.Count;
         Arrived(route, parameter);

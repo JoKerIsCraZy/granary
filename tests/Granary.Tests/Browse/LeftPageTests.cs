@@ -28,7 +28,9 @@ public sealed partial class LeftPageTests
             string name = Path.GetFileNameWithoutExtension(markup);
             string code = string.Concat(RepositoryFiles.Under("src/Granary.App/Views", "*.cs")
                 .Where(file => Path.GetFileName(file).StartsWith($"{name}.", StringComparison.Ordinal)).Select(File.ReadAllText));
-            if (BindsTo(File.ReadAllText(markup), code, lasting) && !code.Contains("Bindings.StopTracking();", StringComparison.Ordinal))
+            // Nor is one the window keeps (Views/PageStop.cs) ever left for good.
+            if (!code.Contains("IKeptPage", StringComparison.Ordinal) && BindsTo(File.ReadAllText(markup), code, lasting)
+                && !code.Contains("Bindings.StopTracking();", StringComparison.Ordinal))
             {
                 found.Add(name);
             }

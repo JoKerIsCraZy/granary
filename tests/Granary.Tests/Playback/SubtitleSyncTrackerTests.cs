@@ -267,8 +267,7 @@ public sealed class SubtitleSyncTrackerTests : IDisposable
             string path = request.RequestUri!.AbsolutePath;
             if (request.Method == HttpMethod.Post)
             {
-                using var registration = cancellationToken.Register(() => hung.TrySetResult(true));
-                await Task.Delay(Timeout.Infinite, cancellationToken);
+                await SilentServer.WaitAsync(() => hung.TrySetResult(true), cancellationToken);
             }
             string json = path.EndsWith("/status", StringComparison.Ordinal) ? Status() : List(State(Stored));
             return new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent(json, Encoding.UTF8, "application/json") };

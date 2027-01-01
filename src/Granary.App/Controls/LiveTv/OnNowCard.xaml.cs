@@ -36,6 +36,15 @@ public sealed partial class OnNowCard : UserControl, ITvCard
         ShowPlay();
         Loaded += OnLoaded;
         Unloaded += OnUnloaded;
+        // Its details open another page under the pointer, so the card never hears it leave.
+        _ = new PageShows(this, shows =>
+        {
+            if (!shows)
+            {
+                _isHovered = false;
+                ShowPlay();
+            }
+        });
     }
 
     public OnNowCardViewModel? Card

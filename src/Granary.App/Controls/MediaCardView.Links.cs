@@ -72,6 +72,7 @@ public sealed partial class MediaCardView
     private void ShowPointer(PointerRoutedEventArgs e, bool entered)
     {
         _isPointerOn = true;
+        Pointed.SetTarget(this);
         Point at = default;
         var pointer = CardPointer.Artwork;
         if (_caption != CardCaption.Artwork)

@@ -50,12 +50,14 @@ public sealed partial class MediaRow : UserControl
 
     private readonly CardArtworkPrefetch _prefetch = new();
     private readonly CardLook _look;
+    private readonly PageShows _pageShows;
     private bool _isPointerInside;
 
     public MediaRow()
     {
         InitializeComponent();
         _look = new CardLook(this);
+        _pageShows = new PageShows(this, _ => FollowItems());
         ApplyBleed();
         Loaded += (_, _) =>
         {
@@ -218,7 +220,7 @@ public sealed partial class MediaRow : UserControl
     {
         if (IsLoaded)
         {
-            _prefetch.Follow(ItemsSource);
+            _prefetch.Follow(_pageShows.IsTrue ? ItemsSource : null);
         }
     }
 

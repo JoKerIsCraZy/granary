@@ -88,7 +88,7 @@ public sealed partial class MainWindow
         }
         DependencyObject? scope = AreaOf(focused) switch
         {
-            FocusArea.Content => ContentFrame,
+            FocusArea.Content => Stage,
             FocusArea.Sidebar => Navigation,
             // The way back and the title bar's buttons lie outside both.
             _ => Root.XamlRoot?.Content,
@@ -107,7 +107,7 @@ public sealed partial class MainWindow
     // Nothing has focus (a tab's cards went with it, a click on the page's ground): the pad starts on the page's first card.
     private void PlacePadFocus()
     {
-        if (ContentFrame.Content is not Page page || FocusFirst(page) is null)
+        if (ShownPage is not Page page || FocusFirst(page) is null)
         {
             FocusSidebarEntry();
         }
@@ -166,7 +166,7 @@ public sealed partial class MainWindow
     // stops at the ends. A page without any has its row of cards paged instead.
     private void StepPadTab(int by)
     {
-        if (ContentFrame.Content is not Page page)
+        if (ShownPage is not Page page)
         {
             return;
         }
@@ -313,7 +313,7 @@ public sealed partial class MainWindow
         OpenPopup() is { Child: { } child } && IsWithin(focused, child) ? child
         : AreaOf(focused) switch
         {
-            FocusArea.Content => ContentFrame,
+            FocusArea.Content => Stage,
             FocusArea.Sidebar => Navigation,
             _ => null,
         };
@@ -359,7 +359,7 @@ public sealed partial class MainWindow
                 return null;
             }
         }
-        DependencyObject? within = popup ?? ContentFrame.Content as DependencyObject;
+        DependencyObject? within = popup ?? ShownPage as DependencyObject;
         var found = FindAncestorOrSelf<ScrollViewer>(focused, viewer => viewer.ScrollableHeight > 0 && (popup is null || IsWithin(viewer, popup)))
             ?? (within is null ? null : FirstScroller(within));
         _padScroller = found is null ? null : new(found);
