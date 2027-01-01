@@ -55,6 +55,9 @@ public sealed partial class ScrollToTopButton : UserControl
 
     private void OnViewChanged(object? sender, ScrollViewerViewChangedEventArgs e) => Show(e.IsIntermediate);
 
+    // It stayed only for the focus it had: a page that is near its top by now has no use for it.
+    private void OnFocusLeft(object sender, RoutedEventArgs e) => Show(isMoving: false);
+
     private void Show(bool isMoving)
     {
         bool isDown = Scroller?.VerticalOffset > ShownPast;
