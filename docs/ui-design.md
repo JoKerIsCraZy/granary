@@ -3277,7 +3277,8 @@ the previous page. An unsupported, encrypted or damaged file offers a retry and 
       wide, its texts at the left. The web's handle to size the video is not here.
     - Below that the episode plays in a 320 px window top left, and the column, up to 820 px wide, stands in the middle with
       its texts centred.
-    - The video says "Still playing · click to return" at its foot; a click on it returns to it. It fades out at the end.
+    - The video says "Still playing · click to return" at its foot; a click on it returns to it, and the end then
+      waits for the viewer, unless they press Skip Credits or Skip Preview. It fades out at the end.
   - The column, top to bottom: "UP NEXT", or "STILL WATCHING?" where the Still watching prompt holds the countdown back
     (12 px semibold, wide spacing, the lamp); the still, as wide as the column and up to 30 % of the page high, 300 px at most, cut
     above and below beyond that ("No preview available" without one; asked of the server as wide as it can be drawn, as the

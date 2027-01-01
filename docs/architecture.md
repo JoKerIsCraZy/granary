@@ -1258,7 +1258,7 @@ A title plays through one `ServerPlayback` (Granary.Core) per start of the playe
   `playback.auto_play_next_preview` on, the start of the end credits (`EndCredits`, the server's own rule, read from the
   markers known at that moment; not when the credits skip themselves), and at the end a 10 s countdown, when
   `playback.auto_play_next` is on, the viewer did not turn the prompt away (Keep
-  watching), and fewer episodes in a row started
+  watching; Skip Credits or Skip Preview pressed after it takes that back, `NextUpFlow.SkipCredits`), and fewer episodes in a row started
   by themselves than Settings' Still watching prompt allows (`AutoPlayStreak`, Android's pass-out gate; 3 by default,
   Unlimited never holds back), and the sleep timer does not hold it (`NextUpFlow.Hold`). With `playback.next_up_enabled`
   off, read in a batch of its own at each start, an episode ends as a movie does; a shuffle keeps its screen. The next episode starts as a new playback
@@ -1381,7 +1381,8 @@ A title plays through one `ServerPlayback` (Granary.Core) per start of the playe
   three settings in one choice (`PlaybackSettingsViewModel.NextUp`, after the web's `nextUpPicker.ts`): Off writes
   `playback.next_up_enabled` alone and keeps the others; "When credits start" writes `playback.auto_play_next_preview` and
   turns it on, and keeps the stored time; a time writes `playback.next_up_prompt_seconds`, takes the credits' start back and
-  turns it on. Each is written only where the server knows it, and after a failed write all three are read again.
+  turns it on. The time is always written, the other two only where the server knows them, and after a failed write all three
+  are read again.
 - **Test speed** (`connection_speed_v1`; the server's buffering-quality design, Connection speed test):
   `ConnectionSpeedTest` runs the accurate test only, never the automatic quick one, and sends no estimate on starts.
   It asks the advertised `bandwidth_probe_url` (resolved against the server) for `size=1000000000` through `SiloHttp`,

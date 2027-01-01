@@ -287,6 +287,44 @@ public sealed class NextUpFlowTests
     }
 
     [Fact]
+    public void KeepWatching_ThenSkippingTheCredits_KeepsTheScreenAwayUntilTheEnd_WhichThenCountsDown()
+    {
+        _credits = 2000;
+        Episode(AtCredits);
+        Play(1995, 2005);
+        _flow.Dismiss(_now);
+
+        // What is left after the credits still plays without the screen.
+        _flow.SkipCredits();
+        _flow.Sought();
+        Play(2090, 2099.75);
+        Assert.False(_flow.IsShown);
+
+        _flow.End(_now);
+        Assert.True(_flow.IsShown);
+        Assert.Equal(10, _flow.Seconds);
+        Assert.Equal(NextUpStep.PlayNext, After(10));
+    }
+
+    [Theory]
+    [InlineData("auto-play off")]
+    [InlineData("gated")]
+    [InlineData("sleep")]
+    public void SkippingTheCredits_LetsGoOfNothingButKeepWatching(string hold)
+    {
+        Episode(MarkerSettings.Default with { AutoPlayNext = hold != "auto-play off" }, gated: hold == "gated");
+        _flow.Hold(hold == "sleep", _now);
+        Play(2065, 2075);
+        _flow.Dismiss(_now);
+
+        _flow.SkipCredits();
+        _flow.End(_now);
+
+        Assert.True(_flow.IsShown);
+        Assert.False(_flow.IsCountingDown);
+    }
+
+    [Fact]
     public void AShortSkipAcrossThePoint_ShowsNothing()
     {
         Episode();

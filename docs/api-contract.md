@@ -3181,7 +3181,8 @@ same way:
 3. **Countdown**: only if `playback.auto_play_next` (default true) and the unattended-advance streak
    is below `player.passout_threshold` (client_local, default 3, 0 = off; in Granary, `passout_threshold` in
    `playback-device.json`, set under Settings → Playback → This PC). It runs 10 s from the end of the file. "Play now"
-   resets the streak; going back to the video hides the prompt until the end, which then waits.
+   resets the streak; going back to the video hides the prompt until the end, which then waits,
+   unless the viewer skips the credits (or a preview) after that: they go on, so the end counts down, as in the Apple app.
 4. **Advance**: stop the current session (DELETE with the final sample), then `GET /watch/{next}`
    and a new start with a fresh `playback_attempt_id`, explicit `start_position: 0` and no resume
    rewind. Carry the audio/subtitle choice over by language, forced flag and codec (never by index),

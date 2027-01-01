@@ -368,6 +368,43 @@ public sealed class PlayerViewModelNextUpTests
     }
 
     [Fact]
+    public async Task KeepWatching_ThenSkipCredits_TheEndCountsDown()
+    {
+        var viewModel = await PlayingAsync(Ted, AtCredits);
+        PlayTo(2041);
+        viewModel.KeepWatchingCommand.Execute(null);
+        PlayTo(2042);
+        Assert.Equal("Skip Credits", viewModel.SkipLabel);
+
+        viewModel.SkipCommand.Execute(null);
+        Playback.Raise(new ServerPlaybackStatus(ServerPlaybackPhase.Ended));
+
+        Assert.True(viewModel.IsNextUpScreenShown);
+        Assert.True(viewModel.IsNextUpCountingDown);
+        Assert.Equal("Starts in 10s", viewModel.NextUpCountdownText);
+    }
+
+    [Fact]
+    public async Task KeepWatching_ThenSkipIntro_TheEndStillWaits()
+    {
+        var viewModel = await PlayingAsync(Ted, AtCredits);
+        Playback.RaiseMarkers([new PlaybackMarker(WatchMarkerKinds.Intro, 30, 90), Credits]);
+        PlayTo(2041);
+        viewModel.KeepWatchingCommand.Execute(null);
+
+        // Back to the start for another look.
+        viewModel.SeekTo(25);
+        _position = 25;
+        PlayTo(31);
+        Assert.Equal("Skip Intro", viewModel.SkipLabel);
+        viewModel.SkipCommand.Execute(null);
+        Playback.Raise(new ServerPlaybackStatus(ServerPlaybackPhase.Ended));
+
+        Assert.True(viewModel.IsNextUpScreenShown);
+        Assert.False(viewModel.IsNextUpCountingDown);
+    }
+
+    [Fact]
     public async Task TheAutoPlaySwitch_IsSaved_AndStopsTheCountdown()
     {
         var viewModel = await PlayingAsync(Ted);
