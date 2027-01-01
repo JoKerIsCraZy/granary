@@ -17,7 +17,7 @@
     <!--
       The Windows App SDK parts Granary uses, not the Microsoft.WindowsAppSDK metapackage: the app is self-contained, so
       every part referenced ships with it (docs/architecture.md, "Windows App SDK"). The versions are the ones
-      Microsoft.WindowsAppSDK 2.5.1 pins in its .nuspec; update them together, to one release's set.
+      Microsoft.WindowsAppSDK 2.7.2 pins in its .nuspec; update them together, to one release's set.
     -->
     <PackageVersion Include="Microsoft.WindowsAppSDK.Base" Version="2.7.2" />
     <PackageVersion Include="Microsoft.WindowsAppSDK.Foundation" Version="2.7.2" />
