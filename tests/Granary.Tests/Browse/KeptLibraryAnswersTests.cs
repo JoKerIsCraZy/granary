@@ -31,11 +31,13 @@ public sealed class KeptLibraryAnswersTests
     {
         _harness.KeepAnswers();
         await _harness.OpenLibraryTabAsync();
+        int asked = _harness.Silo.Sent.Count;
         var again = _harness.Create();
 
         var opening = again.ActivateAsync("1");
         var tab = again.SelectTabCommand.ExecuteAsync(LibraryTab.Library);
 
+        Assert.Equal(asked, _harness.Silo.Sent.Count);
         Assert.True(opening.IsCompletedSuccessfully);
         Assert.True(tab.IsCompletedSuccessfully);
         Assert.Equal(LibraryLoadState.Ready, again.Browse.Grid.State);
@@ -134,6 +136,40 @@ public sealed class KeptLibraryAnswersTests
         await _harness.Create().ActivateAsync("1");
 
         Assert.Equal(3, _harness.Count("api/v2/user/libraries"));
+    }
+
+    [Fact]
+    public async Task AListAskedForBeforeRetry_IsNotKeptAfterIt()
+    {
+        var kept = _harness.KeepAnswers();
+        var release = new TaskCompletionSource();
+        _harness.Answer("api/v2/user/libraries", LibraryHarness.Held(release, LibraryPayloads.Libraries),
+            ScriptedSilo.Json(HttpStatusCode.OK, LibraryPayloads.Libraries));
+        var reading = _harness.Libraries().ListAsync(ScriptedSilo.Server.BaseUri, TestContext.Current.CancellationToken);
+
+        kept.Forget();
+        release.SetResult();
+        await reading;
+
+        Assert.Null(kept.Libraries(ScriptedSilo.Server.BaseUri));
+    }
+
+    [Fact]
+    public async Task AnOlderList_DoesNotReplaceANewerOne()
+    {
+        var kept = _harness.KeepAnswers();
+        var release = new TaskCompletionSource();
+        _harness.Answer("api/v2/user/libraries", LibraryHarness.Held(release, """{ "items": [] }"""),
+            ScriptedSilo.Json(HttpStatusCode.OK, LibraryPayloads.Libraries));
+        var libraries = _harness.Libraries();
+        var token = TestContext.Current.CancellationToken;
+        var older = libraries.ListAsync(ScriptedSilo.Server.BaseUri, token);
+        await libraries.ListAsync(ScriptedSilo.Server.BaseUri, token);
+
+        release.SetResult();
+        await older;
+
+        Assert.NotEmpty(kept.Libraries(ScriptedSilo.Server.BaseUri)!.Items);
     }
 
     [Fact]

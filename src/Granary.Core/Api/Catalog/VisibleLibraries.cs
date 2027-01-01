@@ -24,7 +24,7 @@ public sealed class VisibleLibraries(CatalogApi catalog, SettingsApi settings, I
     /// </summary>
     public async Task<VisibleLibraryList> ListAsync(Uri server, CancellationToken cancellationToken = default)
     {
-        var asked = kept?.ListingFor(server);
+        var asked = kept?.StartList(server);
         var preferences = ReadPreferencesAsync(server, cancellationToken);
         var libraries = catalog.ListLibrariesAsync(server, cancellationToken);
         await Task.WhenAll(preferences, libraries).ConfigureAwait(false);

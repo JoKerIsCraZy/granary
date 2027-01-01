@@ -82,7 +82,7 @@ public sealed class LibraryAheadTests
     public async Task ALibraryThePointerRestsOn_IsGotReady()
     {
         _harness.KeepAnswers();
-        var pointed = Ahead().PointAtAsync("1", 1);
+        var pointed = Ahead().PointAtAsync(PointedBy.Pointer, "1", 1);
         Assert.Empty(_harness.Silo.Sent);
 
         _harness.Clock.Advance(LibraryAhead.Rest);
@@ -96,10 +96,10 @@ public sealed class LibraryAheadTests
     {
         _harness.KeepAnswers();
         var ahead = Ahead();
-        var passed = ahead.PointAtAsync("1", 1);
-        var left = ahead.PointAtAsync("2", 1);
-        ahead.PointAway("1");
-        ahead.PointAway("2");
+        var passed = ahead.PointAtAsync(PointedBy.Pointer, "1", 1);
+        var left = ahead.PointAtAsync(PointedBy.Pointer, "2", 1);
+        ahead.PointAway(PointedBy.Pointer, "1");
+        ahead.PointAway(PointedBy.Pointer, "2");
 
         _harness.Clock.Advance(LibraryAhead.Rest);
         await Task.WhenAll(passed, left);
@@ -112,16 +112,67 @@ public sealed class LibraryAheadTests
     {
         _harness.KeepAnswers();
         var ahead = Ahead();
-        var passed = ahead.PointAtAsync("1", 1);
-        var next = ahead.PointAtAsync("2", 1);
+        var passed = ahead.PointAtAsync(PointedBy.Pointer, "1", 1);
+        var next = ahead.PointAtAsync(PointedBy.Pointer, "2", 1);
         // The row left says so after the row entered did.
-        ahead.PointAway("1");
+        ahead.PointAway(PointedBy.Pointer, "1");
 
         _harness.Clock.Advance(LibraryAhead.Rest);
         await Task.WhenAll(passed, next);
 
         Assert.Equal(0, _harness.Count("api/v2/library/1/sections"));
         Assert.Equal(1, _harness.Count("api/v2/library/2/sections"));
+    }
+
+    [Fact]
+    public async Task ALibraryWithTheFocus_IsGotReady_ThoughThePointerPassesAnother()
+    {
+        _harness.KeepAnswers();
+        var ahead = Ahead();
+        var focused = ahead.PointAtAsync(PointedBy.Focus, "1", 1);
+        var passed = ahead.PointAtAsync(PointedBy.Pointer, "2", 1);
+        ahead.PointAway(PointedBy.Pointer, "2");
+
+        _harness.Clock.Advance(LibraryAhead.Rest);
+        await Task.WhenAll(focused, passed);
+
+        Assert.Equal(1, _harness.Count("api/v2/library/1/sections"));
+        Assert.Equal(0, _harness.Count("api/v2/library/2/sections"));
+    }
+
+    [Fact]
+    public async Task TwoShortVisits_AreNotOneLongOne()
+    {
+        _harness.KeepAnswers();
+        var ahead = Ahead();
+        var first = ahead.PointAtAsync(PointedBy.Pointer, "1", 1);
+        ahead.PointAway(PointedBy.Pointer, "1");
+        _harness.Clock.Advance(LibraryAhead.Rest - TimeSpan.FromMilliseconds(10));
+        var second = ahead.PointAtAsync(PointedBy.Pointer, "1", 1);
+
+        _harness.Clock.Advance(TimeSpan.FromMilliseconds(10));
+        await first;
+
+        Assert.Empty(_harness.Silo.Sent);
+        ahead.PointAway(PointedBy.Pointer, "1");
+        _harness.Clock.Advance(LibraryAhead.Rest);
+        await second;
+        Assert.Empty(_harness.Silo.Sent);
+    }
+
+    [Fact]
+    public async Task APageThatCannotBeMade_IsTriedAgain()
+    {
+        _harness.KeepAnswers();
+        bool fails = true;
+        var ahead = new LibraryAhead(() => fails ? throw new InvalidOperationException() : _harness.Create(), _artwork, _harness.Clock,
+            _harness.Logs.For<LibraryAhead>());
+        await ahead.PrepareAsync("1", 1);
+        fails = false;
+
+        await ahead.PrepareAsync("1", 1);
+
+        Assert.Equal(1, _harness.Count("api/v2/library/1/sections"));
     }
 
     private LibraryAhead Ahead() => new(_harness.Create, _artwork, _harness.Clock, _harness.Logs.For<LibraryAhead>());

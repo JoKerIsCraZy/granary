@@ -296,13 +296,7 @@ public sealed partial class ReaderViewModel(ISessionManager session, IUiDispatch
         }
         if (ReferenceEquals(visit, _visit))
         {
-            bool readOn = _readOn;
             Clear();
-            if (readOn)
-            {
-                // Continue Reading and the progress on the cards. Once for the visit, not with every save.
-                changes?.Report();
-            }
         }
     }
 
@@ -315,6 +309,7 @@ public sealed partial class ReaderViewModel(ISessionManager session, IUiDispatch
         _capability = null;
         visit?.Cancel();
         visit?.Dispose();
+        bool readOn = _readOn;
         ResetSync();
         DropBook();
         Series = [];
@@ -323,5 +318,10 @@ public sealed partial class ReaderViewModel(ISessionManager session, IUiDispatch
         Title = "";
         Busy = false;
         Warning = "";
+        if (readOn)
+        {
+            // Continue Reading and the progress on the cards. Once for the visit, however it ended, not with every save.
+            changes?.Report();
+        }
     }
 }

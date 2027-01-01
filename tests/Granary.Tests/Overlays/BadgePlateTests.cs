@@ -119,6 +119,28 @@ public sealed class BadgePlateTests
     }
 
     [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void ATabsShadow_IsThatOfAWiderTab(bool isLeftTab)
+    {
+        var preset = OverlayPreset.Of(OverlayPresetId.Plate) with { CornerRadius = 10 };
+        var plate = BadgePlate.Of(preset, preset.Colors(null), 60, 20, 0, 0, isLeftTab, !isLeftTab, 1)!.Value;
+        var wide = plate with { Width = plate.Width + 20 };
+
+        for (int y = 0; y < plate.PixelHeight; y++)
+        {
+            for (int x = 0; x < plate.RightEnd; x++)
+            {
+                Assert.Equal(Pixel(wide, wide.PixelWidth - 1 - x, y), Pixel(plate, plate.PixelWidth - 1 - x, y));
+            }
+            for (int x = 0; x < plate.LeftEnd; x++)
+            {
+                Assert.Equal(Pixel(wide, x, y), Pixel(plate, x, y));
+            }
+        }
+    }
+
+    [Theory]
     [InlineData(1)]
     [InlineData(1.5)]
     [InlineData(2.25)]

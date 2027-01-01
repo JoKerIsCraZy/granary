@@ -275,10 +275,10 @@ public sealed partial class MainWindow : Window
                 Icon = new FontIcon { Glyph = LibraryGlyph(library.Type) },
             };
             // The viewer is about to open it.
-            item.PointerEntered += (_, _) => _ = Ahead.PointAtAsync(library.Id, Scale);
-            item.PointerExited += (_, _) => Ahead.PointAway(library.Id);
-            item.GotFocus += (_, _) => _ = Ahead.PointAtAsync(library.Id, Scale);
-            item.LostFocus += (_, _) => Ahead.PointAway(library.Id);
+            item.PointerEntered += (_, _) => _ = Ahead.PointAtAsync(PointedBy.Pointer, library.Id, Scale);
+            item.PointerExited += (_, _) => Ahead.PointAway(PointedBy.Pointer, library.Id);
+            item.GotFocus += (_, _) => _ = Ahead.PointAtAsync(PointedBy.Focus, library.Id, Scale);
+            item.LostFocus += (_, _) => Ahead.PointAway(PointedBy.Focus, library.Id);
             items.Insert(index++, item);
         }
         ArrangeSections();
@@ -482,16 +482,14 @@ public sealed partial class MainWindow : Window
     {
         await ready;
         await LibrariesReadAsync();
-        await Ahead.PrepareAsync(Sidebar.Libraries.Take(LibraryAhead.AtStart).Select(library => library.Id), Scale);
+        // In the order the sidebar shows them, which the viewer may have changed.
+        var shown = Navigation.MenuItems.OfType<NavigationViewItem>().Where(IsLibraryItem).Select(item => ((string)item.Tag)[LibraryTagPrefix.Length..]);
+        await Ahead.PrepareAsync(shown.Take(LibraryAhead.AtStart).ToList(), Scale);
     }
 
     // The sidebar reads its libraries by itself, and at a first start only once someone signed in.
     private async Task LibrariesReadAsync()
     {
-        if (Sidebar.AreLibrariesLoaded)
-        {
-            return;
-        }
         var read = new TaskCompletionSource();
         void OnChanged(object? sender, PropertyChangedEventArgs e)
         {
@@ -501,7 +499,10 @@ public sealed partial class MainWindow : Window
             }
         }
         Sidebar.PropertyChanged += OnChanged;
-        await read.Task;
+        if (!Sidebar.AreLibrariesLoaded)
+        {
+            await read.Task;
+        }
         Sidebar.PropertyChanged -= OnChanged;
     }
 

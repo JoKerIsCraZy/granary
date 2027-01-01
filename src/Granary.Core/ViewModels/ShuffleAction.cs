@@ -55,7 +55,7 @@ public sealed partial class ShuffleAction(ISessionManager session, LibraryPageAp
             {
                 var answer = kept is null
                     ? await api.GetShuffleCapabilityAsync(server.BaseUri, profileId, cancellationToken)
-                    : await kept.AskAsync(server.BaseUri, "shuffle", stop => api.GetShuffleCapabilityAsync(server.BaseUri, profileId, stop), cancellationToken);
+                    : await kept.AskAsync(server.BaseUri, "shuffle " + profileId, stop => api.GetShuffleCapabilityAsync(server.BaseUri, profileId, stop), cancellationToken);
                 if (load != _load || cancellationToken.IsCancellationRequested || !IsCurrent(server.Id, server.BaseUri, profileId))
                 {
                     return;

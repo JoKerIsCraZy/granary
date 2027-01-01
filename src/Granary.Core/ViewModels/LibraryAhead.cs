@@ -23,24 +23,26 @@ public sealed class LibraryAhead(Func<LibraryViewModel> open, IArtworkPrefetcher
     private const int RowPictures = 18;
 
     private readonly HashSet<string> _running = new(StringComparer.Ordinal);
-    private string? _pointedAt;
+    // Where the pointer is and where the focus is, each since it came there.
+    private readonly Dictionary<PointedBy, Visit> _visits = [];
 
-    /// <summary>The pointer or the focus came to a library: it is read once they have stayed for <see cref="Rest"/>.</summary>
-    public async Task PointAtAsync(string libraryId, double displayScale)
+    /// <summary>The pointer or the focus came to a library: it is read once that has stayed for <see cref="Rest"/>.</summary>
+    public async Task PointAtAsync(PointedBy by, string libraryId, double displayScale)
     {
-        _pointedAt = libraryId;
+        var visit = _visits[by] = new Visit(libraryId);
         await Task.Delay(Rest, time);
-        if (_pointedAt == libraryId)
+        if (ReferenceEquals(_visits.GetValueOrDefault(by), visit))
         {
             await PrepareAsync(libraryId, displayScale);
         }
     }
 
-    public void PointAway(string libraryId)
+    /// <summary>It left the library; for another one that may have been said already.</summary>
+    public void PointAway(PointedBy by, string libraryId)
     {
-        if (_pointedAt == libraryId)
+        if (_visits.GetValueOrDefault(by)?.LibraryId == libraryId)
         {
-            _pointedAt = null;
+            _visits.Remove(by);
         }
     }
 
@@ -60,9 +62,10 @@ public sealed class LibraryAhead(Func<LibraryViewModel> open, IArtworkPrefetcher
         {
             return;
         }
-        var page = open();
+        LibraryViewModel? page = null;
         try
         {
+            page = open();
             page.DisplayScale = displayScale;
             await page.ActivateAsync(libraryId);
             var cards = page.Recommended.Rows.SelectMany(row => row.Cards.Take(RowPictures))
@@ -76,8 +79,20 @@ public sealed class LibraryAhead(Func<LibraryViewModel> open, IArtworkPrefetcher
         }
         finally
         {
-            page.Deactivate();
+            page?.Deactivate();
             _running.Remove(libraryId);
         }
     }
+
+    private sealed class Visit(string libraryId)
+    {
+        public string LibraryId => libraryId;
+    }
+}
+
+/// <summary>What came to an entry of the sidebar: the mouse can rest on one while the keyboard is on another.</summary>
+public enum PointedBy
+{
+    Pointer,
+    Focus,
 }

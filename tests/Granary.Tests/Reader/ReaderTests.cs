@@ -226,6 +226,21 @@ public sealed partial class ReaderTests
     }
 
     [Fact]
+    public async Task ReadingOnCountsAlsoWhenTheReaderIsRefusedBeforeItCloses()
+    {
+        var vm = await OpenAsync();
+        vm.Move(.64);
+        await vm.FlushAsync();
+        _server.Map(Config, _ => BrowseFakeSilo.Problem(403, "denied"));
+        vm.ChangeSettings(vm.Settings with { FontSize = 140 });
+
+        await vm.FlushAsync();
+        await vm.CloseAsync();
+
+        Assert.Equal(1, _changes.Version);
+    }
+
+    [Fact]
     public async Task ABookOnlyLookedAtLeavesTheRowsAlone()
     {
         var vm = await OpenAsync();

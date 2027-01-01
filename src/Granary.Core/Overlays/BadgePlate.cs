@@ -144,10 +144,19 @@ public readonly record struct BadgePlate(int Width, int Height, double LeftRadiu
         // To the edge, negative inside.
         public double Distance(double x, double y)
         {
-            double radius = x < (Left + Right) / 2 ? LeftX : RightX;
-            double across = Math.Max(Left + radius - x, x - (Right - radius));
+            // The corner this point is at, as Holds takes it; 0 between the two.
+            bool isLeft = x < Left + LeftX;
+            double radius = isLeft ? LeftX : x > Right - RightX ? RightX : 0;
+            double across = isLeft ? Left + radius - x : x - (Right - radius);
             double down = Math.Max(Top + radius - y, y - (Bottom - radius));
-            return Math.Sqrt(Math.Max(across, 0) * Math.Max(across, 0) + Math.Max(down, 0) * Math.Max(down, 0)) + Math.Min(Math.Max(across, down), 0) - radius;
+            if (radius <= 0 || across <= 0 || down <= 0)
+            {
+                // A straight side, or a square corner.
+                across = Math.Max(Left - x, x - Right);
+                down = Math.Max(Top - y, y - Bottom);
+                radius = 0;
+            }
+            return across > 0 && down > 0 ? Math.Sqrt(across * across + down * down) - radius : Math.Max(across, down);
         }
     }
 

@@ -296,6 +296,12 @@ public sealed partial class LibraryGridViewModel(ILibraryCatalog catalog, ILogge
                 // A newer listing replaced this one; its state is not this one's to set.
                 return;
             }
+            if (ex is SiloApiException { Code: ProblemCodes.InvalidCursor } && !_restartedForCursor)
+            {
+                // A short first page that was kept, whose cursor no longer counts.
+                await StartOverAsync(server, listing);
+                return;
+            }
             logger.LogWarning(ex, "Could not load the first page of a library grid");
             ErrorMessage = LibraryErrors.Describe(ex);
             State = LibraryLoadState.Error;
@@ -425,12 +431,7 @@ public sealed partial class LibraryGridViewModel(ILibraryCatalog catalog, ILogge
             }
             if (startOver)
             {
-                // The listing changed under its window cursor: start over from page one, once.
-                logger.LogInformation("A catalog cursor was refused; the listing starts over");
-                _restartedForCursor = true;
-                catalog.Forget();
-                ListingChanged?.Invoke(this, EventArgs.Empty);
-                await BeginAsync(server, listing);
+                await StartOverAsync(server, listing);
             }
         }
         catch (Exception ex)
@@ -444,6 +445,16 @@ public sealed partial class LibraryGridViewModel(ILibraryCatalog catalog, ILogge
                 }
             }
         }
+    }
+
+    // The listing changed under its cursor: from page one again, once, and not from what was kept of it.
+    private Task StartOverAsync(Uri server, CatalogQuery listing)
+    {
+        logger.LogInformation("A catalog cursor was refused; the listing starts over");
+        _restartedForCursor = true;
+        catalog.Forget();
+        ListingChanged?.Invoke(this, EventArgs.Empty);
+        return BeginAsync(server, listing);
     }
 
     private void Fail(PageLoad load, Exception ex)

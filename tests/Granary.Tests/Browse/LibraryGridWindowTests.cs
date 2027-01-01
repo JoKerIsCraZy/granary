@@ -183,6 +183,21 @@ public sealed class LibraryGridWindowTests
     }
 
     [Fact]
+    public async Task ARefusedCursorOfAShortFirstPage_StartsTheListingOver_Once()
+    {
+        var listing = new Listing(300);
+        listing.ShortAt(0, 40);
+        listing.FailOnce(40, ScriptedSilo.Problem(400, ProblemCodes.InvalidCursor));
+        var grid = new LibraryGridViewModel(Kept(listing), _logs.For<LibraryGridViewModel>());
+
+        await grid.StartAsync(ScriptedSilo.Base, Query);
+
+        Assert.True(grid.IsReady);
+        // Not the kept page with the refused cursor.
+        Assert.Equal(2, listing.Queries.Count(q => q == FirstQuery));
+    }
+
+    [Fact]
     public async Task AShortPage_WithMoreToFollow_IsCompletedFromItsOwnCursor()
     {
         var listing = new Listing(1000);
@@ -399,7 +414,7 @@ public sealed class LibraryGridWindowTests
 
     private static KeptLibraryAnswers Kept(Listing listing) =>
         new(Catalog(listing), new FakeSessionManager { State = SessionState.Ready, ActiveServer = ScriptedSilo.Server, ProfileId = "7" },
-            new ViewerStateChanges(new PlaybackStops()), TimeProvider.System);
+            new ViewerStateChanges(new PlaybackStops()), new ManualTimeProvider());
 
     private static CatalogApi Catalog(Listing listing) => new(new SiloHttp(new HttpClient(new Handler(listing.RespondAsync))));
 
