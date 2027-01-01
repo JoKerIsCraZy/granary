@@ -211,6 +211,8 @@ public sealed partial class AdminDevicesView
             {
                 var number = Label(AdminText.Count(group.Anomalies), 11);
                 number.Foreground = Paint("SiloDestructiveBrush");
+                // What the icon says is counted, for a screen reader.
+                AutomationProperties.SetName(number, number.Text + " " + AppText.Get("web.admin.devices.stats.anomalies", "count", group.Anomalies));
                 actions.Children.Add(AdminIcon.Line("AlertTriangle", number, 10, Paint("SiloDestructiveBrush"), 4));
             }
             if (group.UserId is { } id)
