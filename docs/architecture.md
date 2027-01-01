@@ -764,6 +764,9 @@ page hears from `LastTvChannel.Changed` that another channel was watched.
   search and the panel, `GuideHoverViewModel` the timing of the hover card.
 - `GuideGridView` in the App draws only what is on screen, with elements it uses again, on canvases it moves itself: WinUI's
   scrolling goes one way at a time and cannot hold a column and a ruler still.
+- Time without listings is one cell, up to all sixteen days wide. `GuideHatch` says which piece of its slanting lines is drawn: a
+  little more than the screen, moved by whole steps of the pattern as the grid scrolls and drawn anew only for another size. The
+  lines are `HatchPattern`'s, since text over a gradient that repeats fades (AGENTS.md).
 - A page that needs the window's width says so with `IWantsRoom`, and `MainWindow` shows the sidebar as the rail meanwhile.
 - `LiveTvGuideRouteParameter` opens the page on the guide at a channel and a time: from the player's Full guide button, and from a
   later program that the player's channel list found. The player becomes the bar first (`PlayerViewModel.MinimizeAsked`). A channel

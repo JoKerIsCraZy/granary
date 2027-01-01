@@ -32,7 +32,7 @@ public sealed partial class GuideGridView : UserControl
     public GuideGridView()
     {
         InitializeComponent();
-        Tail.Background = GuideCellLook.Hatch;
+        Tail.Child = GuideCellLook.NewHatch();
         AddHandler(PointerPressedEvent, new Microsoft.UI.Xaml.Input.PointerEventHandler(OnPressed), handledEventsToo: true);
         AddHandler(PointerMovedEvent, new Microsoft.UI.Xaml.Input.PointerEventHandler(OnMoved), handledEventsToo: true);
         AddHandler(PointerReleasedEvent, new Microsoft.UI.Xaml.Input.PointerEventHandler(OnReleased), handledEventsToo: true);

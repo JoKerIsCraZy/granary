@@ -213,6 +213,8 @@ public sealed partial class GuideGridView
             grid.Selected is { } picked && picked.CellKey == cell.Key, guide.OnlyKind is { } only && TvProgramKinds.Known(cell.Program?.Kind) != only, guide.ColorBy, texts));
         // Its text starts after what the column of channels covers, and never moves for a cell that is off the screen.
         view.Cut(grid.Left > left && grid.Left < right ? grid.Left - left : 0, Math.Clamp(right - grid.Left - grid.LanesWidth, 0, width));
+        var hatch = GuideHatch.Of(left, right, grid.Left, grid.LanesWidth);
+        view.PlaceHatch(hatch.Left - left - 1, hatch.Width);
         view.SetElapsed(isOn ? (now - cell.Start) / (cell.End - cell.Start) : 0);
         Canvas.SetLeft(view, left + 1);
         Canvas.SetTop(view, (index * grid.RowHeight) + inset);
@@ -243,6 +245,8 @@ public sealed partial class GuideGridView
         NowLine.Height = StartLine.Height = Tail.Height = height;
         NowLine.Visibility = now >= 0 && now < grid.LanesSpanWidth ? Visibility.Visible : Visibility.Collapsed;
         Canvas.SetLeft(NowLine, now);
+        // Its lines are not drawn before it is on screen: the schedule's end is two weeks away.
+        Tail.Visibility = grid.LanesSpanWidth < grid.Left + grid.LanesWidth ? Visibility.Visible : Visibility.Collapsed;
         Canvas.SetLeft(Tail, grid.LanesSpanWidth);
         int days = 0;
         foreach (var tick in Ticks(grid).Where(tick => tick.IsDay))

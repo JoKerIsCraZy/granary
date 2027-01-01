@@ -2,9 +2,9 @@ using Granary.Core.Api.LiveTv;
 using Granary.Core.LiveTv;
 using Granary.Core.LiveTv.Guide;
 using Granary.Core.Texts;
+using Granary.Core.ViewModels.LiveTv.Guide;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Media;
-using Windows.Foundation;
 using Windows.UI;
 
 namespace Granary.App.Controls.LiveTv.Guide;
@@ -41,12 +41,6 @@ internal sealed record GuideCellLook(Color Ground, Color Hover, Color Edge, Colo
     private static readonly Color SurfaceRaised = TvLook.Border;
     private static readonly Color Clear = Color.FromArgb(0, 0, 0, 0);
 
-    // Seven of eight parts clear, the eighth a line, at a slant: the web's repeating gradient.
-    private static LinearGradientBrush? _hatch;
-
-    /// <summary>The stripes of time that nothing is known of. One brush for all.</summary>
-    public static Brush Hatch => _hatch ??= NewHatch();
-
     private static Color Primary => ((SolidColorBrush)Application.Current.Resources["SiloPrimaryBrush"]).Color;
 
     /// <param name="isPointedAt">The mouse or the focus is on it, or it is the picked one: it does not step back.</param>
@@ -74,6 +68,9 @@ internal sealed record GuideCellLook(Color Ground, Color Hover, Color Edge, Colo
             : look;
     }
 
+    /// <summary>The slanting lines of time that nothing is known of.</summary>
+    public static HatchPattern NewHatch() => new() { Stroke = TvLook.Solid(TvLook.Border), From = GuideHatch.From, To = GuideHatch.To, Period = GuideHatch.Period };
+
     private static GuideCellLook Program(GuideCellFace face, GuideCellLook plain, Color elapsed)
     {
         var look = face.IsOn ? plain with { Ground = SurfaceRaised, Hover = SurfaceRaised, Edge = TvLook.WithAlpha(elapsed, OnEdge) } : plain;
@@ -89,19 +86,5 @@ internal sealed record GuideCellLook(Color Ground, Color Hover, Color Edge, Colo
             Ground = TvLook.Mix(color, face.IsOn ? KindOnShare : KindShare, Surface),
             Hover = TvLook.Mix(color, face.IsOn ? KindOnHoverShare : KindHoverShare, Surface),
         };
-    }
-
-    private static LinearGradientBrush NewHatch()
-    {
-        var clear = TvLook.WithAlpha(TvLook.Border, 0);
-        var brush = new LinearGradientBrush
-        {
-            MappingMode = BrushMappingMode.Absolute, SpreadMethod = GradientSpreadMethod.Repeat, StartPoint = new Point(0, 0), EndPoint = new Point(5.66, 5.66),
-        };
-        brush.GradientStops.Add(new GradientStop { Color = clear, Offset = 0 });
-        brush.GradientStops.Add(new GradientStop { Color = clear, Offset = 0.875 });
-        brush.GradientStops.Add(new GradientStop { Color = TvLook.Border, Offset = 0.875 });
-        brush.GradientStops.Add(new GradientStop { Color = TvLook.Border, Offset = 1 });
-        return brush;
     }
 }

@@ -1,10 +1,12 @@
+using System.Globalization;
+using System.Text.RegularExpressions;
 using System.Xml.Linq;
 using Granary.Core.Artwork;
 
 namespace Granary.Tests.Artwork;
 
 /// <summary>The slanting lines over what is not there, where CSS's <c>repeating-linear-gradient(135deg, …)</c> has them.</summary>
-public sealed class HatchLinesTests
+public sealed partial class HatchLinesTests
 {
     // An upcoming episode's 2 of 10 px, and the last of 10 px on a channel's card with nothing on.
     [Theory]
@@ -41,6 +43,32 @@ public sealed class HatchLinesTests
         Assert.Empty(HatchLines.Of(width, height, 0, 2, 10));
     }
 
+    // One shape read from text, rather than an object for each line: the guide draws thousands of them.
+    [Theory]
+    [InlineData("en-US")]
+    [InlineData("de-DE")]
+    public void AsAShape_TheLinesAreTheSame_InEveryLanguage(string language)
+    {
+        var lines = HatchLines.Of(271.5, 152.7, 9, 10, 10);
+        var before = CultureInfo.CurrentCulture;
+        string shape;
+        try
+        {
+            CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo(language);
+            shape = HatchLines.ToShape(lines);
+        }
+        finally
+        {
+            CultureInfo.CurrentCulture = before;
+        }
+
+        Assert.Matches("^(M[-0-9.]+,[-0-9.]+L[-0-9.]+,[-0-9.]+)+$", shape);
+        var numbers = Number().Matches(shape).Select(number => double.Parse(number.Value, CultureInfo.InvariantCulture)).ToList();
+        var expected = lines.SelectMany(line => new[] { line.X1, line.Y1, line.X2, line.Y2 }).ToList();
+        Assert.Equal(expected.Count, numbers.Count);
+        Assert.All(expected.Zip(numbers), pair => Assert.Equal(pair.First, pair.Second, 0.001));
+    }
+
     [Theory]
     [InlineData(double.NegativeInfinity, 2, 10)]
     [InlineData(double.NaN, 2, 10)]
@@ -70,6 +98,23 @@ public sealed class HatchLinesTests
 
         Assert.Empty(found);
     }
+
+    [Fact]
+    public void NoCode_RepeatsAGradient()
+    {
+        var found = RepositoryFiles.Under("src/Granary.App", "*.cs")
+            .Where(file => Repeat().IsMatch(File.ReadAllText(file)))
+            .Select(RepositoryFiles.Relative)
+            .ToList();
+
+        Assert.Empty(found);
+    }
+
+    [GeneratedRegex(@"GradientSpreadMethod\.(Repeat|Reflect)")]
+    private static partial Regex Repeat();
+
+    [GeneratedRegex("-?[0-9.]+")]
+    private static partial Regex Number();
 
     private static bool Covers(HatchLine line, double x, double y, double thickness)
     {
