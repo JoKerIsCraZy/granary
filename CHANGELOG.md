@@ -6,6 +6,10 @@ release's section is what its update says it changes (docs/release.md).
 
 ## [Unreleased]
 
+### Changed
+
+- **Calendar:** on ultrawide windows the week stays in the middle with smaller posters.
+
 ### Fixed
 
 - **Admin → Libraries:** switching between the sections of the library editor no longer closes Granary.

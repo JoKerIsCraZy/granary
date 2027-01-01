@@ -583,7 +583,8 @@ View models build `MediaCard`s with the texts already worded; the controls only 
 - Calendar (`CalendarPage`): Granary's own week grid, **the user's choice over the web's look** (the web's
   `pages/Calendar.tsx` lists a row per day; the user found it and the earlier copy of it ugly and picked this design
   from a mockup), so here, unlike the other pages, the web does not decide the look. The behaviour and the texts stay the
-  web's. On the page's background (#0E0E10): the title "Calendar" (32 px ExtraBold) with the week's summary under it
+  web's. The page is at most 1900 px wide and stands in the middle of a wider window, where a column's poster would else be
+  700 px high. On the page's background (#0E0E10): the title "Calendar" (32 px ExtraBold) with the week's summary under it
   ("9 episodes this week · 2 premieres · 1 finale", muted 14 px; movies counted apart, "2 movies this week" when there
   are no episodes; premieres are a series' first episodes, the cards that say PREMIERE, not NEW SEASON), and on the right
   the presets Following, Trending, All as pills in a dark pill-shaped track (the chosen one light with dark text) and

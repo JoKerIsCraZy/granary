@@ -15,6 +15,7 @@
     xmlns:views="using:Granary.App.Views"
     xmlns:vm="using:Granary.Core.ViewModels"
     xmlns:t="using:Granary.Core.Texts"
+    Background="{StaticResource SiloBackgroundBrush}"
     NavigationCacheMode="Enabled">
 
     <Page.Resources>
@@ -94,7 +95,8 @@
         </DataTemplate>
     </Page.Resources>
 
-    <Grid Background="{StaticResource SiloBackgroundBrush}" Padding="40,32,40,24" RowSpacing="20">
+    <!-- At most 1900 px wide between its margins, in the middle: on an ultrawide window the posters grew with the columns. -->
+    <Grid MaxWidth="1980" Padding="40,32,40,24" RowSpacing="20">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
