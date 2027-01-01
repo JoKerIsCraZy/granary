@@ -44,11 +44,15 @@ public sealed class AutoPlayStreak(Func<int> threshold)
 /// The way to the next episode, Silo's web player's look with the apps' rules (docs/api-contract.md, 10.7):
 /// <list type="bullet">
 /// <item>Crossing <c>playback.next_up_prompt_seconds</c> before the end going forward shows the "Playing Next" screen, the
-/// video small in a corner; 0 only at the end. The credits do not move that point, and resuming or seeking past it does
-/// not show the screen, as in Android's <c>NextUpPrompt</c>.</item>
+/// video small in a corner; 0 only at the end. Resuming or seeking past that point does not show the screen, as in
+/// Android's <c>NextUpPrompt</c>.</item>
+/// <item><c>playback.auto_play_next_preview</c> on: the start of the end credits shows it instead, and the seconds count only
+/// after that start, for a viewer who sought past it. Without a credits marker, or when the credits skip themselves
+/// (<c>playback.auto_skip_credits</c>), the seconds alone count.</item>
 /// <item>At the end the screen counts down 10 s and plays the next episode, when auto-play is on, the viewer has not gone
-/// back to the video (<see cref="Dismiss"/>), and neither <see cref="AutoPlayStreak"/> nor the sleep timer
-/// (<see cref="Hold"/>) holds it back. A movie's end leaves the player outside a shuffle.</item>
+/// back to the video (<see cref="Dismiss"/>; skipping its credits then, <see cref="SkipCredits"/>, lets it count again), and
+/// neither <see cref="AutoPlayStreak"/> nor the sleep timer (<see cref="Hold"/>) holds it back. A movie's end leaves the
+/// player outside a shuffle.</item>
 /// <item><c>playback.next_up_enabled</c> off: an episode plays to its end without a screen, and that leaves the player as a
 /// movie's does. A shuffle keeps its screen.</item>
 /// </list>
@@ -65,7 +69,10 @@ public sealed class NextUpFlow
     private bool _gated;
     private double? _lastPosition;
     private bool _armed;
+
+    // Keep watching: the screen stays away until the end (dismissed), and the end waits for the viewer (declined).
     private bool _dismissed;
+    private bool _declined;
     private bool _shuffleFailed;
     private bool _held;
     private bool _ended;
@@ -99,7 +106,7 @@ public sealed class NextUpFlow
     /// The pass-out gate is what keeps the next episode from starting by itself here, so the screen says so rather than
     /// seem to have stopped. Not when auto-play is off or the viewer turned the prompt away: those are the viewer's own.
     /// </summary>
-    public bool IsAskingStillWatching => _gated && _settings.AutoPlayNext && !_dismissed && !_shuffleFailed;
+    public bool IsAskingStillWatching => _gated && _settings.AutoPlayNext && !_declined && !_shuffleFailed;
 
     /// <summary>A new playback: an episode or not, the profile's settings, and whether the pass-out gate holds.</summary>
     public void Start(bool isEpisode, MarkerSettings settings, bool gated, bool isShuffle = false)
@@ -109,7 +116,7 @@ public sealed class NextUpFlow
         _settings = settings;
         _gated = gated;
         _lastPosition = null;
-        _armed = _dismissed = _shuffleFailed = _held = _ended = false;
+        _armed = _dismissed = _declined = _shuffleFailed = _held = _ended = false;
         _countdownEnds = null;
         Next = null;
         Show(TimeSpan.Zero);
@@ -132,18 +139,25 @@ public sealed class NextUpFlow
         Show(now);
     }
 
-    /// <summary>Follows playback in the title's seconds.</summary>
-    public void Update(double position, double duration, TimeSpan now)
+    /// <summary>
+    /// Follows playback in the title's seconds. <paramref name="creditsStart"/> is where its end credits start
+    /// (<see cref="EndCredits"/>), null while none are known: they can be found while it plays.
+    /// </summary>
+    public void Update(double position, double duration, TimeSpan now, double? creditsStart = null)
     {
         if (_ended)
         {
             return;
         }
-        double point = duration - _settings.NextUpPromptSeconds;
-        if (_lastPosition is { } last && position > last && position - last <= PlayingStep
-            && _settings.NextUpPromptSeconds > 0 && point > 0 && last < point && position >= point)
+        if (_lastPosition is { } last && position > last && position - last <= PlayingStep)
         {
-            _armed = true;
+            double? credits = _settings is { NextUpAtCredits: true, AutoSkipCredits: false } ? creditsStart : null;
+            double point = duration - _settings.NextUpPromptSeconds;
+            // A point before the credits' start says nothing then: the start does.
+            bool hasPoint = _settings.NextUpPromptSeconds > 0 && point > 0 && !(point < credits);
+            _armed |= (credits is { } start && Crosses(start)) || (hasPoint && Crosses(point));
+
+            bool Crosses(double at) => last < at && position >= at;
         }
         _lastPosition = position;
         Show(now);
@@ -197,10 +211,16 @@ public sealed class NextUpFlow
     /// <summary>Keep watching on the screen: no prompt until the end, and no countdown at it.</summary>
     public void Dismiss(TimeSpan now)
     {
-        _dismissed = true;
+        _dismissed = _declined = true;
         _countdownEnds = null;
         Show(now);
     }
+
+    /// <summary>
+    /// The viewer skipped the end credits: after <see cref="Dismiss"/> they go on after all, so the end counts down again, as
+    /// in the Apple app. The screen itself stays away until then, for what may still come after the credits.
+    /// </summary>
+    public void SkipCredits() => _declined = false;
 
     /// <summary>
     /// The sleep timer keeps the next episode from starting by itself (End of episode, or a timer that ran out at the end):
@@ -232,13 +252,13 @@ public sealed class NextUpFlow
         }
         else if (_ended)
         {
-            _gated = _dismissed = _shuffleFailed = _held = false;
+            _gated = _dismissed = _declined = _shuffleFailed = _held = false;
             StartCountdown(now);
         }
         Show(now);
     }
 
-    private bool CanCountDown => _settings.AutoPlayNext && !_gated && !_dismissed && !_shuffleFailed && !_held;
+    private bool CanCountDown => _settings.AutoPlayNext && !_gated && !_declined && !_shuffleFailed && !_held;
 
     private void StartCountdown(TimeSpan now)
     {

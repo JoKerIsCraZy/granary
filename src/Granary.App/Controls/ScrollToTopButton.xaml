@@ -13,7 +13,7 @@
     <!-- A click leaves the focus where it is: the button goes as the page reaches the top. -->
     <Button x:Name="Up" Width="36" Height="36" Padding="0" CornerRadius="10" Style="{StaticResource SiloGhostButtonStyle}"
             Background="{StaticResource SiloSurfaceRaisedBrush}" BorderBrush="{StaticResource SiloBorderBrush}"
-            Visibility="Collapsed" AllowFocusOnInteraction="False" Click="OnClick"
+            Visibility="Collapsed" AllowFocusOnInteraction="False" Click="OnClick" LostFocus="OnFocusLeft"
             AutomationProperties.Name="{x:Bind t:AppText.Get('web.shell.scrollToTop.label')}"
             ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.shell.scrollToTop.label')}">
         <controls:HudIcon Shape="ArrowUp" Size="16" />

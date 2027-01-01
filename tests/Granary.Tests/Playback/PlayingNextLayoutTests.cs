@@ -43,6 +43,31 @@ public sealed class PlayingNextLayoutTests
     }
 
     [Theory]
+    [InlineData(3440, 1440)]
+    [InlineData(1920, 1080)]
+    [InlineData(1024, 768)]
+    public void OnceTheEpisodeHasEnded_TheColumnStandsInTheMiddle_AsItWas(double width, double height)
+    {
+        var playing = PlayingNextLayout.For(width, height);
+
+        var ended = PlayingNextLayout.For(width, height, hasEnded: true);
+
+        Assert.Equal(ended.ColumnStart, ended.ColumnEnd);
+        Assert.Equal(width, ended.ColumnStart + ended.ColumnWidth + ended.ColumnEnd, 2);
+        // It slides there as it is: nothing in it is laid out anew, and the episode fades out where it stood.
+        Assert.True(ended.IsBeside);
+        Assert.Equal(
+            (playing.ColumnWidth, playing.StillHeight, playing.DeckCardWidth, playing.VideoWidth),
+            (ended.ColumnWidth, ended.StillHeight, ended.DeckCardWidth, ended.VideoWidth));
+    }
+
+    [Fact]
+    public void ANarrowerPlayer_StaysAsItIsAtTheEnd()
+    {
+        Assert.Equal(PlayingNextLayout.For(1023, 700), PlayingNextLayout.For(1023, 700, hasEnded: true));
+    }
+
+    [Theory]
     [InlineData(800, 3)]
     [InlineData(700, 2)]
     public void OnDeck_ShowsWholeCards(double width, int cards)

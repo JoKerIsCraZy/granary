@@ -745,6 +745,7 @@
   "granary.settings.playback.discord": "Afficher la lecture en cours dans Discord",
   "granary.settings.playback.discordDescription": "Votre statut Discord affiche le titre, l’épisode et le temps restant pendant la lecture dans Granary. Nécessite l’application Discord sur ce PC.",
   "granary.settings.playback.loadFailed": "Impossible de charger les paramètres de lecture. {reason}",
+  "granary.settings.playback.nextUpAtCredits": "Au début du générique",
   "granary.settings.playback.readAhead": "Mémoire tampon de lecture anticipée",
   "granary.settings.playback.readAheadAuto": "Automatique (débit et connexion)",
   "granary.settings.playback.readAheadDefault": "Par défaut ({size} Mo)",

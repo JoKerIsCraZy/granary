@@ -29,8 +29,8 @@ public sealed partial class PlaybackSettingsViewModel : ObservableObject, IDispo
     [
         SettingKeys.PreferredQuality, SettingKeys.MaxBitrateKbps, SettingKeys.BufferingQualityMode, SettingKeys.IntroSkipMode,
         SettingKeys.ShowMarkerConfidence, SettingKeys.ShowMarkerSource, SettingKeys.AutoSkipRecap, SettingKeys.AutoSkipCredits,
-        SettingKeys.NextUpEnabled, SettingKeys.NextUpPromptSeconds, SettingKeys.AutoPlayNext, SettingKeys.SkipBackSeconds,
-        SettingKeys.SkipForwardSeconds,
+        SettingKeys.NextUpEnabled, SettingKeys.NextUpAtCredits, SettingKeys.NextUpPromptSeconds, SettingKeys.AutoPlayNext,
+        SettingKeys.SkipBackSeconds, SettingKeys.SkipForwardSeconds,
     ];
 
     // The ladder of the web's bitrate select (lib/bitrateOptions.ts), within the setting's 100 to 200000 kbps.
@@ -377,7 +377,7 @@ public sealed partial class PlaybackSettingsViewModel : ObservableObject, IDispo
             ShowMarkerSource = SettingValues.Bool(Get(SettingKeys.ShowMarkerSource)) ?? false;
             AutoSkipRecaps = SettingValues.Bool(Get(SettingKeys.AutoSkipRecap)) ?? false;
             AutoSkipCredits = SettingValues.Bool(Get(SettingKeys.AutoSkipCredits)) ?? false;
-            ApplyNextUp(Get(SettingKeys.NextUpEnabled), Get(SettingKeys.NextUpPromptSeconds));
+            ApplyNextUp(values);
             AutoPlayNext = SettingValues.Bool(Get(SettingKeys.AutoPlayNext)) ?? true;
             SelectedRewind = Choice(SkipChoices, Seconds(Get(SettingKeys.SkipBackSeconds)), "10");
             SelectedFastForward = Choice(SkipChoices, Seconds(Get(SettingKeys.SkipForwardSeconds)), "30");

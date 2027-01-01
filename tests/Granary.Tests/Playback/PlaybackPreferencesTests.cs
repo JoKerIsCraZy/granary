@@ -27,6 +27,7 @@ public sealed class PlaybackPreferencesTests
 
         Assert.Equal(
             [
+                "?keys=playback.auto_play_next_preview",
                 "?keys=playback.intro_skip_mode&keys=playback.auto_skip_credits&keys=playback.auto_skip_recap&keys=playback.auto_play_next"
                     + "&keys=playback.next_up_prompt_seconds",
                 "?keys=playback.next_up_enabled",
@@ -262,6 +263,33 @@ public sealed class PlaybackPreferencesTests
             $$"""{ "items": [ { "key": "playback.next_up_enabled", "value": {{value}}, "source": "profile" } ], "revision": 33 }"""));
 
         Assert.Equal(expected, (await Create().ReadAsync(ScriptedSilo.Base, Token)).Markers.NextUpEnabled);
+    }
+
+    [Theory]
+    [InlineData("false", false)]
+    [InlineData("true", true)]
+    [InlineData("\"yes\"", false)]
+    public async Task Read_TakesWhetherTheNextEpisodeIsOfferedAsTheCreditsStart(string value, bool expected)
+    {
+        _silo.On(HttpMethod.Get, EffectivePath, ScriptedSilo.Json(HttpStatusCode.OK,
+            $$"""{ "items": [ { "key": "playback.auto_play_next_preview", "value": {{value}}, "source": "profile" } ], "revision": 33 }"""));
+
+        Assert.Equal(expected, (await Create().ReadAsync(ScriptedSilo.Base, Token)).Markers.NextUpAtCredits);
+    }
+
+    [Fact]
+    public async Task Read_AServerThatRefusesThePreviewAtTheCredits_KeepsTheOtherSettings()
+    {
+        _silo.OnUrl(HttpMethod.Get, EffectivePath, (uri, _) => uri.Query.Contains("auto_play_next_preview", StringComparison.Ordinal)
+            ? ScriptedSilo.Problem(422, "validation_failed")()
+            : ScriptedSilo.Json(HttpStatusCode.OK,
+                """{ "items": [ { "key": "playback.next_up_prompt_seconds", "value": 60 }, { "key": "playback.next_up_enabled", "value": false } ], "revision": 33 }""")());
+
+        var markers = (await Create().ReadAsync(ScriptedSilo.Base, Token)).Markers;
+
+        Assert.False(markers.NextUpAtCredits);
+        Assert.False(markers.NextUpEnabled);
+        Assert.Equal(60, markers.NextUpPromptSeconds);
     }
 
     [Fact]

@@ -1,5 +1,6 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Granary.Core.Api.Playback;
 using Granary.Core.Playback;
 
 namespace Granary.Core.ViewModels;
@@ -78,8 +79,13 @@ public sealed partial class PlayerViewModel
     [RelayCommand]
     private void Skip()
     {
-        if (_markerPrompts.Select(SkipOrigin) is { } target)
+        double origin = SkipOrigin;
+        if (_markerPrompts.Select(origin) is { } target)
         {
+            if (Markers.Any(m => m.Kind is WatchMarkerKinds.Credits or WatchMarkerKinds.Preview && m.Contains(origin)))
+            {
+                _nextUp.SkipCredits();
+            }
             SeekTo(target);
         }
         ShowSkipPrompt();

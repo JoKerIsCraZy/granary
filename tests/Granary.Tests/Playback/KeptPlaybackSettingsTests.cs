@@ -24,6 +24,7 @@ public sealed class KeptPlaybackSettingsTests : IAsyncDisposable
             { "key": "player.subtitle_sync_ms", "value": 250, "source": "profile" },
             { "key": "playback.subtitle_appearance", "value": { "fontSize": "xlarge", "fontColor": "#ffff00" }, "source": "profile" },
             { "key": "playback.intro_skip_mode", "value": "always", "source": "profile" },
+            { "key": "playback.auto_play_next_preview", "value": true, "source": "profile" },
             { "key": "player.sleep_timer_default_minutes", "value": 90, "source": "profile_device" }
           ], "revision": 7 }
         """;
@@ -75,6 +76,7 @@ public sealed class KeptPlaybackSettingsTests : IAsyncDisposable
             (read.Speed, read.SkipForwardSeconds, read.SubtitleDelayMs, read.Subtitles.FontSize, read.Subtitles.FontColor, read.Markers.IntroSkipMode,
                 read.SleepTimerMinutes));
         Assert.False(read.SubtitleDelayOnDevice);
+        Assert.True(read.Markers.NextUpAtCredits);
     }
 
     [Fact]

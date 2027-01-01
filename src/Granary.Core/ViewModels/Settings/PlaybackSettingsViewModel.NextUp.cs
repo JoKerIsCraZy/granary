@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Text.Json;
 using CommunityToolkit.Mvvm.ComponentModel;
 using Granary.Core.Api;
 using Granary.Core.Api.Settings;
@@ -9,21 +10,28 @@ using Microsoft.Extensions.Logging;
 
 namespace Granary.Core.ViewModels.Settings;
 
-// Show Next Up, two settings as one choice, as the web's nextUpPicker.ts: Off, or how long before an episode's end the next
-// one is offered. Off keeps the stored time; a time turns Next Up on again.
+// Show Next Up, three settings as one choice, after the web's nextUpPicker.ts: Off, as the credits start (Granary's own, for the
+// contract's playback.auto_play_next_preview), or how long before an episode's end the next one is offered. Off and the credits
+// keep the stored time; everything but Off turns Next Up on again.
 public sealed partial class PlaybackSettingsViewModel
 {
     private const string NextUpOff = "off";
+    private const string NextUpAtCredits = "credits";
+
+    private static readonly string[] NextUpKeys = [SettingKeys.NextUpEnabled, SettingKeys.NextUpAtCredits, SettingKeys.NextUpPromptSeconds];
 
     private static readonly int[] NextUpSeconds = [0, 10, 30, 60, 120];
 
     // The server knows playback.next_up_enabled (settings contract 33). Without it Off is not offered, nor the key written.
     private bool _offersNextUpOff;
 
+    // The same for playback.auto_play_next_preview and the credits' start.
+    private bool _offersNextUpAtCredits;
+
     // Counts the viewer's choices: what is read after a failed one does not put a later one back.
     private int _nextUpPicks;
 
-    /// <summary>"Off" where the server knows it, "At end", "10 seconds before end" and so on to two minutes.</summary>
+    /// <summary>"Off" and "When credits start" where the server knows them, "At end", "10 seconds before end" and so on to two minutes.</summary>
     [ObservableProperty]
     public partial IReadOnlyList<SettingChoice> NextUpChoices { get; private set; } = [];
 
@@ -31,14 +39,24 @@ public sealed partial class PlaybackSettingsViewModel
     public partial SettingChoice? SelectedNextUp { get; set; }
 
     // Another client can store a time that is none of the choices: it joins them, so it reads as itself.
-    private void ApplyNextUp(EffectiveSetting? enabled, EffectiveSetting? seconds)
+    private void ApplyNextUp(IReadOnlyDictionary<string, EffectiveSetting> values)
     {
+        var enabled = values.GetValueOrDefault(SettingKeys.NextUpEnabled);
+        var atCredits = values.GetValueOrDefault(SettingKeys.NextUpAtCredits);
         _offersNextUpOff = enabled is not null;
+        _offersNextUpAtCredits = atCredits is not null;
         // As playback reads it, so the choice shown is the time that applies.
-        int stored = MarkerSettings.PromptSeconds(SettingValues.Number(seconds));
+        int stored = MarkerSettings.PromptSeconds(SettingValues.Number(values.GetValueOrDefault(SettingKeys.NextUpPromptSeconds)));
         SettingChoice[] off = _offersNextUpOff ? [new(NextUpOff, AppText.Get("settings.off"))] : [];
-        NextUpChoices = [.. off, .. NextUpSeconds.Append(stored).Distinct().Order().Select(s => new SettingChoice(SettingValues.Invariant(s), NextUpText(s)))];
-        string selected = SettingValues.Bool(enabled) == false ? NextUpOff : SettingValues.Invariant(stored);
+        SettingChoice[] credits = _offersNextUpAtCredits ? [new(NextUpAtCredits, AppText.Get("granary.settings.playback.nextUpAtCredits"))] : [];
+        NextUpChoices =
+        [
+            .. off, .. credits,
+            .. NextUpSeconds.Append(stored).Distinct().Order().Select(s => new SettingChoice(SettingValues.Invariant(s), NextUpText(s))),
+        ];
+        string selected = SettingValues.Bool(enabled) == false ? NextUpOff
+            : SettingValues.Bool(atCredits) == true ? NextUpAtCredits
+            : SettingValues.Invariant(stored);
         SelectedNextUp = NextUpChoices.First(c => c.Value == selected);
     }
 
@@ -52,27 +70,50 @@ public sealed partial class PlaybackSettingsViewModel
         {
             return;
         }
-        _ = SaveNextUpAsync(value, ++_nextUpPicks, _offersNextUpOff);
+        _ = SaveNextUpAsync(value, ++_nextUpPicks);
     }
 
-    private async Task SaveNextUpAsync(SettingChoice choice, int pick, bool offersOff)
+    // What a choice stores, in the order it is saved: turning Next Up on comes last, once what it shows is saved.
+    private List<(string Key, JsonElement Value)> NextUpWrites(SettingChoice choice)
     {
+        if (choice.Value == NextUpOff)
+        {
+            return [(SettingKeys.NextUpEnabled, SettingValues.Json(false))];
+        }
+        bool atCredits = choice.Value == NextUpAtCredits;
+        List<(string Key, JsonElement Value)> writes = [];
+        if (!atCredits)
+        {
+            writes.Add((SettingKeys.NextUpPromptSeconds, SettingValues.Json(int.Parse(choice.Value, CultureInfo.InvariantCulture))));
+        }
+        if (_offersNextUpAtCredits)
+        {
+            writes.Add((SettingKeys.NextUpAtCredits, SettingValues.Json(atCredits)));
+        }
+        if (_offersNextUpOff)
+        {
+            writes.Add((SettingKeys.NextUpEnabled, SettingValues.Json(true)));
+        }
+        return writes;
+    }
+
+    private async Task SaveNextUpAsync(SettingChoice choice, int pick)
+    {
+        var writes = NextUpWrites(choice);
         var owner = _settings.Owner;
         bool failed = false;
         await Save(SettingKeys.NextUpEnabled, choice, () => SelectedNextUp, v => SelectedNextUp = v, AppText.Get("web.settings.playback.saveFailed"), async () =>
         {
             try
             {
-                if (choice.Value == NextUpOff)
+                foreach (var (key, value) in writes)
                 {
-                    await SaveValueAsync(SettingKeys.NextUpEnabled, SettingValues.Json(false));
-                    return;
-                }
-                await SaveValueAsync(SettingKeys.NextUpPromptSeconds, SettingValues.Json(int.Parse(choice.Value, CultureInfo.InvariantCulture)));
-                // Another profile can act by now: the second half is not its choice.
-                if (offersOff && _settings.Owner == owner)
-                {
-                    await SaveValueAsync(SettingKeys.NextUpEnabled, SettingValues.Json(true));
+                    // Another profile can act by now: what is left is not its choice.
+                    if (_settings.Owner != owner)
+                    {
+                        return;
+                    }
+                    await SaveValueAsync(key, value);
                 }
             }
             catch
@@ -87,7 +128,7 @@ public sealed partial class PlaybackSettingsViewModel
         }
     }
 
-    // Of the two settings one may be saved: the choice shows what the server has now, not what it had before.
+    // Of the settings some may be saved: the choice shows what the server has now, not what it had before.
     private async Task ReadNextUpAgainAsync((string? Server, string? Account, string? Profile) owner, int pick)
     {
         if (pick != _nextUpPicks || owner != _settings.Owner)
@@ -97,7 +138,7 @@ public sealed partial class PlaybackSettingsViewModel
         IReadOnlyDictionary<string, EffectiveSetting> values;
         try
         {
-            values = await _settings.ReadAsync([SettingKeys.NextUpEnabled, SettingKeys.NextUpPromptSeconds], CancellationToken.None);
+            values = await _settings.ReadAsync(NextUpKeys, CancellationToken.None);
         }
         catch (Exception ex) when (ApiFailureText.IsRequestFailure(ex) || ex is ProfileChangedException or InvalidOperationException)
         {
@@ -116,7 +157,7 @@ public sealed partial class PlaybackSettingsViewModel
             {
                 _sources[key] = value.Source;
             }
-            ApplyNextUp(values.GetValueOrDefault(SettingKeys.NextUpEnabled), values.GetValueOrDefault(SettingKeys.NextUpPromptSeconds));
+            ApplyNextUp(values);
             _confirmed[SettingKeys.NextUpEnabled] = SelectedNextUp;
         }
         finally

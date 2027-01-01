@@ -745,6 +745,7 @@
   "granary.settings.playback.discord": "Mostrar lo que se reproduce en Discord",
   "granary.settings.playback.discordDescription": "Tu estado de Discord muestra el título, el episodio y el tiempo restante mientras Granary reproduce. Requiere la app de Discord en este equipo.",
   "granary.settings.playback.loadFailed": "No se pudo cargar la configuración de reproducción. {reason}",
+  "granary.settings.playback.nextUpAtCredits": "Al empezar los créditos",
   "granary.settings.playback.readAhead": "Búfer de lectura anticipada",
   "granary.settings.playback.readAheadAuto": "Automático (tasa de bits y conexión)",
   "granary.settings.playback.readAheadDefault": "Predeterminado ({size} MB)",

@@ -10,8 +10,11 @@ public sealed class NextUpFlowTests
 
     private static readonly NextEpisode Next = new("episode-1-4", 1, 4, "Schrei der Verlorenen");
 
+    private static readonly MarkerSettings AtCredits = MarkerSettings.Default with { NextUpAtCredits = true };
+
     private readonly NextUpFlow _flow = new();
     private TimeSpan _now;
+    private double? _credits;
 
     private NextUpFlow Episode(MarkerSettings? settings = null, bool gated = false)
     {
@@ -26,7 +29,7 @@ public sealed class NextUpFlowTests
         for (double position = from; position <= to; position += 0.25)
         {
             _now += TimeSpan.FromSeconds(0.25);
-            _flow.Update(position, Length, _now);
+            _flow.Update(position, Length, _now, _credits);
         }
     }
 
@@ -62,6 +65,139 @@ public sealed class NextUpFlowTests
 
         Play(point - 0.25, point);
         Assert.True(_flow.IsShown);
+    }
+
+    [Fact]
+    public void AtCredits_TheScreenComesAsTheyStart_AndCountsDownAtTheEndAsUsual()
+    {
+        _credits = 2000;
+        Episode(AtCredits);
+
+        Play(1990, 1999.75);
+        Assert.False(_flow.IsShown);
+
+        Play(1999.75, 2000);
+        Assert.True(_flow.IsShown);
+        Assert.False(_flow.IsCountingDown);
+        Assert.True(_flow.WillCountDown);
+
+        Play(2000.25, 2099.75);
+        _flow.End(_now);
+        Assert.Equal(NextUpFlow.CountdownSeconds, _flow.Seconds);
+    }
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(120)]
+    public void AtCredits_TheStoredTimeDoesNotBringTheScreenBeforeThem(int seconds)
+    {
+        _credits = 2040;
+        Episode(AtCredits with { NextUpPromptSeconds = seconds });
+
+        Play(1970, 2039.75);
+        Assert.False(_flow.IsShown);
+
+        Play(2039.75, 2040);
+        Assert.True(_flow.IsShown);
+    }
+
+    [Fact]
+    public void AtCredits_ATitleWithoutTheirMarker_KeepsTheStoredTime()
+    {
+        Episode(AtCredits);
+
+        Play(2035, 2069.75);
+        Assert.False(_flow.IsShown);
+
+        Play(2069.75, 2070);
+        Assert.True(_flow.IsShown);
+    }
+
+    [Fact]
+    public void AtCredits_ResumingOrSeekingPastTheirStart_LeavesTheStoredTime()
+    {
+        _credits = 2000;
+        Episode(AtCredits);
+
+        Play(2010, 2069.75);
+        Assert.False(_flow.IsShown);
+        Play(2069.75, 2070);
+        Assert.True(_flow.IsShown);
+
+        Episode(AtCredits);
+        Play(1000, 1001);
+        Play(2001, 2010);
+        Assert.False(_flow.IsShown);
+
+        // Back to before them, they start again.
+        _flow.Sought();
+        Play(1995, 2000);
+        Assert.True(_flow.IsShown);
+    }
+
+    [Fact]
+    public void AtCredits_MarkersFoundWhileItPlays_Count()
+    {
+        Episode(AtCredits);
+        Play(1980, 1990);
+
+        _credits = 2000;
+        Play(1990.25, 1999.75);
+        Assert.False(_flow.IsShown);
+
+        Play(1999.75, 2000);
+        Assert.True(_flow.IsShown);
+    }
+
+    [Fact]
+    public void AtCredits_KeepWatching_HoldsPastTheStoredTimeToo()
+    {
+        _credits = 2000;
+        Episode(AtCredits);
+        Play(1995, 2005);
+
+        _flow.Dismiss(_now);
+        Play(2005.25, 2099.75);
+        Assert.False(_flow.IsShown);
+
+        _flow.End(_now);
+        Assert.True(_flow.IsShown);
+        Assert.False(_flow.IsCountingDown);
+    }
+
+    [Fact]
+    public void AtCredits_WithCreditsSkippedByThemselves_TheSkipWins_AndTheStoredTimeApplies()
+    {
+        _credits = 2000;
+        Episode(AtCredits with { AutoSkipCredits = true });
+
+        Play(1995, 2069.75);
+        Assert.False(_flow.IsShown);
+
+        Play(2069.75, 2070);
+        Assert.True(_flow.IsShown);
+    }
+
+    [Fact]
+    public void WithATimeChosen_TheCreditsDoNotBringTheScreen()
+    {
+        _credits = 2000;
+        Episode();
+
+        Play(1995, 2069.75);
+        Assert.False(_flow.IsShown);
+    }
+
+    [Fact]
+    public void AtCredits_WithShowNextUpOff_TheyBringNoScreen()
+    {
+        _credits = 2000;
+        Episode(AtCredits with { NextUpEnabled = false });
+
+        Play(1995, 2099.75);
+
+        Assert.False(_flow.IsShown);
+        Assert.Equal(NextUpStep.Leave, _flow.End(_now));
     }
 
     [Fact]
@@ -148,6 +284,44 @@ public sealed class NextUpFlowTests
         Assert.True(_flow.IsShown);
         Assert.False(_flow.IsCountingDown);
         Assert.Equal(NextUpStep.None, After(30));
+    }
+
+    [Fact]
+    public void KeepWatching_ThenSkippingTheCredits_KeepsTheScreenAwayUntilTheEnd_WhichThenCountsDown()
+    {
+        _credits = 2000;
+        Episode(AtCredits);
+        Play(1995, 2005);
+        _flow.Dismiss(_now);
+
+        // What is left after the credits still plays without the screen.
+        _flow.SkipCredits();
+        _flow.Sought();
+        Play(2090, 2099.75);
+        Assert.False(_flow.IsShown);
+
+        _flow.End(_now);
+        Assert.True(_flow.IsShown);
+        Assert.Equal(10, _flow.Seconds);
+        Assert.Equal(NextUpStep.PlayNext, After(10));
+    }
+
+    [Theory]
+    [InlineData("auto-play off")]
+    [InlineData("gated")]
+    [InlineData("sleep")]
+    public void SkippingTheCredits_LetsGoOfNothingButKeepWatching(string hold)
+    {
+        Episode(MarkerSettings.Default with { AutoPlayNext = hold != "auto-play off" }, gated: hold == "gated");
+        _flow.Hold(hold == "sleep", _now);
+        Play(2065, 2075);
+        _flow.Dismiss(_now);
+
+        _flow.SkipCredits();
+        _flow.End(_now);
+
+        Assert.True(_flow.IsShown);
+        Assert.False(_flow.IsCountingDown);
     }
 
     [Fact]

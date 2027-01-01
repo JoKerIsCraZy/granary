@@ -3,15 +3,19 @@ using Granary.App.Controls;
 using Granary.Core.Playback;
 using Granary.Core.ViewModels;
 using Granary.Core.ViewModels.Cards;
+using Microsoft.UI.Composition;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Hosting;
 using Microsoft.UI.Xaml.Media;
 using Windows.UI;
+using Windows.UI.ViewManagement;
 
 namespace Granary.App.Views;
 
 // The Playing Next screen (docs/ui-design.md, Player): the video moves to the left of what comes next, or into the top left
-// corner of a narrow player, above the screen, and fades out once the episode has ended (PlayingNextLayout).
+// corner of a narrow player, above the screen, and fades out once the episode has ended; the column beside it then slides to the
+// middle (PlayingNextLayout).
 public sealed partial class PlayerPage
 {
     public static readonly DependencyProperty NextUpLayoutProperty = DependencyProperty.Register(nameof(NextUpLayout), typeof(PlayingNextLayout),
@@ -19,6 +23,11 @@ public sealed partial class PlayerPage
 
     // The large video's distance from the left edge.
     private const double MiniPlayerStart = 48;
+
+    // The column's way to the middle. It sets off while the picture still fades (VideoFrame's 0.5 s) and comes to where that stood
+    // once it is gone: a fading picture covers what lies under it.
+    private static readonly TimeSpan ColumnWait = TimeSpan.FromMilliseconds(350);
+    private static readonly TimeSpan ColumnSlide = TimeSpan.FromMilliseconds(600);
 
     private static readonly SolidColorBrush MiniPlayerEdge = new(Color.FromArgb(0x1A, 0xFF, 0xFF, 0xFF));
 
@@ -54,7 +63,23 @@ public sealed partial class PlayerPage
         {
             KeepFocusInPage();
         }
-        FadeMiniPlayer();
+        if (ShowsNextUpScreen && HasEnded)
+        {
+            HideVideoAtOnce();
+        }
+        else
+        {
+            FadeMiniPlayer();
+        }
+    }
+
+    // The screen opens at the end: the column is in the middle already, and the picture would fade out across it.
+    private void HideVideoAtOnce()
+    {
+        var fade = VideoFrame.OpacityTransition;
+        VideoFrame.OpacityTransition = null;
+        VideoFrame.Opacity = 0;
+        VideoFrame.OpacityTransition = fade;
     }
 
     // A shuffle can finish or find a new pick while its prompt is still open. Enter follows the action now shown.
@@ -66,8 +91,40 @@ public sealed partial class PlayerPage
         }
     });
 
-    private void FadeMiniPlayer() =>
-        VideoFrame.Opacity = ShowsNextUpScreen && ViewModel.Phase == PlayerPhase.Ended ? 0 : 1;
+    private void FadeMiniPlayer() => VideoFrame.Opacity = ShowsNextUpScreen && HasEnded ? 0 : 1;
+
+    private bool HasEnded => ViewModel.Phase == PlayerPhase.Ended;
+
+    // The episode ended, or plays again. With the screen open its picture fades out and the column takes the middle; a screen that
+    // opens at the end has it there from the start.
+    private void FollowNextUpEnd()
+    {
+        FadeMiniPlayer();
+        double from = NextUpLayout.ColumnStart;
+        ArrangeNextUp();
+        if (ShowsNextUpScreen && HasEnded && new UISettings().AnimationsEnabled)
+        {
+            SlideNextUpColumn(from - NextUpLayout.ColumnStart);
+        }
+    }
+
+    // The column already stands in its new place, so a click lands where it will be; only its picture comes from the old one.
+    private void SlideNextUpColumn(double distance)
+    {
+        if (distance == 0)
+        {
+            return;
+        }
+        ElementCompositionPreview.SetIsTranslationEnabled(NextUpColumn, true);
+        var visual = ElementCompositionPreview.GetElementVisual(NextUpColumn);
+        var slide = visual.Compositor.CreateScalarKeyFrameAnimation();
+        slide.InsertKeyFrame(0, (float)distance);
+        slide.InsertKeyFrame(1, 0, visual.Compositor.CreateCubicBezierEasingFunction(new Vector2(0.4f, 0), new Vector2(0.2f, 1)));
+        slide.DelayTime = ColumnWait;
+        slide.DelayBehavior = AnimationDelayBehavior.SetInitialValueBeforeDelay;
+        slide.Duration = ColumnSlide;
+        visual.StartAnimation("Translation.X", slide);
+    }
 
     // The window whose scale the still's width follows while the page shows.
     private XamlRoot? _stillRoot;
@@ -111,7 +168,7 @@ public sealed partial class PlayerPage
     {
         if (ShowsNextUpScreen && ActualWidth > 0)
         {
-            NextUpLayout = PlayingNextLayout.For(ActualWidth, ActualHeight);
+            NextUpLayout = PlayingNextLayout.For(ActualWidth, ActualHeight, HasEnded);
         }
     }
 

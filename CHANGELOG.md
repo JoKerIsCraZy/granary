@@ -9,12 +9,14 @@ release's section is what its update says it changes (docs/release.md).
 ### Added
 
 - **Libraries:** a button at the bottom right takes you back to the top.
+- **Show Next Up** can open as soon as the credits start (Settings → Playback).
 
 ### Changed
 
 - **Calendar:** on ultrawide windows the week stays in the middle with smaller posters.
 - **Libraries** open faster: Granary reads them ahead, and the badges on the posters draw in half the time.
 - **Going back** to Home or a library shows it at once.
+- **Playing Next** slides to the middle once the episode has ended.
 - **Settings → About** shows only the changes in this version and the one before it.
 - **Search** shows the titles it found without waiting for people and box sets, and another season of a series shows at once.
 
@@ -24,7 +26,8 @@ release's section is what its update says it changes (docs/release.md).
 - **Scrolling** right after a page opened no longer stops for a moment, and Granary no longer gets slower the more often you
   open Settings.
 - **Player:** a click on the picture also counts while the mouse moves, the ring that counts down to the next episode moves
-  smoothly, and the seek bar's line and preview no longer stay after the mouse left.
+  smoothly, the seek bar's line and preview no longer stay after the mouse left, and after a return from Playing Next, Skip
+  Credits counts down to the next episode again.
 - **Seasons:** the arrows beside a long series' seasons stop at the first and the last one.
 
 ## [0.7.0] - 2027-01-01

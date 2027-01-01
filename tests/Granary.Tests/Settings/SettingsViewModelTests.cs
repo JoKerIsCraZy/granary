@@ -680,6 +680,121 @@ public sealed class SettingsViewModelTests : IDisposable
         Assert.Equal(["save playback.next_up_prompt_seconds 10", "save playback.next_up_enabled true"], _settings.Writes[1..]);
     }
 
+    [Fact]
+    public async Task ShowNextUp_OffersTheCreditsStart_WhichLeavesTheStoredTime_AndATimeTakesItBack()
+    {
+        _settings.Set(SettingKeys.NextUpEnabled, "true", "default");
+        _settings.Set(SettingKeys.NextUpAtCredits, "false", "default");
+        _settings.Set(SettingKeys.NextUpPromptSeconds, "60");
+        Capabilities();
+        var page = Playback();
+        await page.LoadAsync(TestContext.Current.CancellationToken);
+
+        Assert.Equal(["Off", "When credits start", "At end", "10 seconds before end", "30 seconds before end", "1 minute before end", "2 minutes before end"],
+            page.NextUpChoices.Select(c => c.Label));
+        Assert.Equal("1 minute before end", page.SelectedNextUp?.Label);
+
+        page.SelectedNextUp = page.NextUpChoices[1];
+        Assert.Equal(["save playback.auto_play_next_preview true", "save playback.next_up_enabled true"], _settings.Writes);
+
+        page.SelectedNextUp = page.NextUpChoices[3];
+        Assert.Equal(
+            ["save playback.next_up_prompt_seconds 10", "save playback.auto_play_next_preview false", "save playback.next_up_enabled true"],
+            _settings.Writes[2..]);
+
+        page.SelectedNextUp = page.NextUpChoices[0];
+        Assert.Equal(["save playback.next_up_enabled false"], _settings.Writes[5..]);
+    }
+
+    [Theory]
+    [InlineData("true", "When credits start")]
+    [InlineData("false", "Off")]
+    public async Task ShowNextUp_ShowsAStoredCreditsStart_UnlessItIsOff(string enabled, string label)
+    {
+        _settings.Set(SettingKeys.NextUpEnabled, enabled);
+        _settings.Set(SettingKeys.NextUpAtCredits, "true");
+        _settings.Set(SettingKeys.NextUpPromptSeconds, "60");
+        Capabilities();
+        var page = Playback();
+
+        await page.LoadAsync(TestContext.Current.CancellationToken);
+
+        Assert.Equal(label, page.SelectedNextUp?.Label);
+        Assert.Empty(_settings.Writes);
+    }
+
+    [Fact]
+    public async Task ShowNextUp_AtCredits_OnAServerWithoutTheSwitch_WritesOnlyIt()
+    {
+        _settings.Set(SettingKeys.NextUpAtCredits, "false", "profile_device");
+        _settings.Set(SettingKeys.NextUpPromptSeconds, "30");
+        Capabilities();
+        var page = Playback();
+        await page.LoadAsync(TestContext.Current.CancellationToken);
+
+        Assert.Equal("When credits start", page.NextUpChoices[0].Label);
+        page.SelectedNextUp = page.NextUpChoices[0];
+
+        Assert.Equal(["save playback.auto_play_next_preview true clearing the device"], _settings.Writes);
+    }
+
+    // The time was saved and the credits' start was not taken back: that one still applies, so it is what shows.
+    [Fact]
+    public async Task ShowNextUp_ATimeThatCouldNotTakeTheCreditsBack_StillShowsThem()
+    {
+        _settings.Set(SettingKeys.NextUpEnabled, "true");
+        _settings.Set(SettingKeys.NextUpAtCredits, "true");
+        _settings.Set(SettingKeys.NextUpPromptSeconds, "60");
+        Capabilities();
+        var page = Playback();
+        await page.LoadAsync(TestContext.Current.CancellationToken);
+
+        _settings.RefusesOnly = "auto_play_next_preview";
+        _settings.Set(SettingKeys.NextUpPromptSeconds, "10");
+        page.SelectedNextUp = page.NextUpChoices.Single(c => c.Label == "10 seconds before end");
+
+        Assert.Equal(["save playback.next_up_prompt_seconds 10", "save playback.auto_play_next_preview false"], _settings.Writes);
+        Assert.Equal("When credits start", page.SelectedNextUp?.Label);
+        Assert.NotEqual("", page.ErrorMessage);
+    }
+
+    // Turning it on was refused after the credits' start was saved: it stays Off, as the server has it.
+    [Fact]
+    public async Task ShowNextUp_AtCredits_HalfSaved_ShowsWhatTheServerHasNow()
+    {
+        _settings.Set(SettingKeys.NextUpEnabled, "false");
+        _settings.Set(SettingKeys.NextUpAtCredits, "false");
+        _settings.Set(SettingKeys.NextUpPromptSeconds, "60");
+        Capabilities();
+        var page = Playback();
+        await page.LoadAsync(TestContext.Current.CancellationToken);
+
+        _settings.RefusesOnly = "next_up_enabled";
+        _settings.Set(SettingKeys.NextUpAtCredits, "true");
+        page.SelectedNextUp = page.NextUpChoices[1];
+
+        Assert.Equal("Off", page.SelectedNextUp?.Label);
+        Assert.NotEqual("", page.ErrorMessage);
+    }
+
+    [Fact]
+    public async Task ShowNextUp_ATime_IsSavedForTheProfileThatChoseIt_Only_InEachPart()
+    {
+        _settings.Set(SettingKeys.NextUpEnabled, "true");
+        _settings.Set(SettingKeys.NextUpAtCredits, "true");
+        _settings.Set(SettingKeys.NextUpPromptSeconds, "60");
+        Capabilities();
+        var page = Playback();
+        await page.LoadAsync(TestContext.Current.CancellationToken);
+
+        _settings.Gate = new TaskCompletionSource();
+        page.SelectedNextUp = page.NextUpChoices[2];
+        _settings.Owner = ("srv1", "1", "8");
+        _settings.Gate.SetResult();
+
+        Assert.Equal(["save playback.next_up_prompt_seconds 0"], _settings.Writes);
+    }
+
     // The time was saved and turning it on was refused: going back to "1 minute" would show a time the server no longer has.
     [Fact]
     public async Task ShowNextUp_HalfSaved_ShowsWhatTheServerHasNow()

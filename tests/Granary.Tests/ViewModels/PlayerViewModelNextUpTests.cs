@@ -17,6 +17,7 @@ public sealed class PlayerViewModelNextUpTests
 {
     private const double Length = 2100;
     private static readonly PlaybackMarker Credits = new(WatchMarkerKinds.Credits, 2040, 2100);
+    private static readonly MarkerSettings AtCredits = MarkerSettings.Default with { NextUpAtCredits = true };
     private static readonly PlayingEpisode Ted = new("episode-1-3", "series-ted", "ted", 1, 3);
     private static readonly NextEpisode Next = new("episode-1-4", 1, 4, "Schrei der Verlorenen")
     {
@@ -209,6 +210,62 @@ public sealed class PlayerViewModelNextUpTests
     }
 
     [Fact]
+    public async Task AtCredits_TheScreenComesWithTheLastOnesOfTheFile_WhateverTheStoredTime()
+    {
+        var viewModel = await PlayingAsync(Ted, AtCredits);
+        // The file's own opening, and the first of two episodes in one file: neither ends it.
+        Playback.RaiseMarkers([new(WatchMarkerKinds.Credits, 60, 90), new(WatchMarkerKinds.Credits, 1700, 1730), Credits]);
+
+        PlayTo(1705);
+        _position = 2030;
+        PlayTo(2039);
+        Assert.False(viewModel.IsNextUpScreenShown);
+
+        PlayTo(2041);
+        Assert.True(viewModel.IsNextUpScreenShown);
+        Assert.True(viewModel.StartsAfterCredits);
+        // Skip Credits gives way to the screen, as ever.
+        Assert.False(viewModel.HasSkipPrompt);
+    }
+
+    [Fact]
+    public async Task AtCredits_MarkersThatComeWhileItPlays_BringTheScreen()
+    {
+        var viewModel = await PlayingAsync(Ted, AtCredits);
+        Playback.RaiseMarkers([]);
+        PlayTo(2035);
+
+        Playback.RaiseMarkers([Credits]);
+        PlayTo(2041);
+
+        Assert.True(viewModel.IsNextUpScreenShown);
+    }
+
+    [Fact]
+    public async Task AtCredits_AnEpisodeWithoutTheirMarker_ShowsTheScreenAtTheStoredTime()
+    {
+        var viewModel = await PlayingAsync(Ted, AtCredits);
+        Playback.RaiseMarkers([]);
+
+        PlayTo(2069);
+        Assert.False(viewModel.IsNextUpScreenShown);
+
+        PlayTo(2071);
+        Assert.True(viewModel.IsNextUpScreenShown);
+    }
+
+    [Fact]
+    public async Task AtCredits_CreditsThatSkipThemselves_BringNoScreen()
+    {
+        var viewModel = await PlayingAsync(Ted, AtCredits with { AutoSkipCredits = true });
+        PlayTo(2039.75);
+
+        PlayTo(2040.5);
+
+        Assert.False(viewModel.IsNextUpScreenShown);
+    }
+
+    [Fact]
     public async Task WithShowNextUpOff_AnEpisodesEndLeavesThePlayer_AndNextStaysOnTheBar()
     {
         var viewModel = await PlayingAsync(Ted, MarkerSettings.Default with { NextUpEnabled = false });
@@ -304,6 +361,43 @@ public sealed class PlayerViewModelNextUpTests
         Assert.False(viewModel.IsNextUpScreenShown);
 
         PlayTo(2099);
+        Playback.Raise(new ServerPlaybackStatus(ServerPlaybackPhase.Ended));
+
+        Assert.True(viewModel.IsNextUpScreenShown);
+        Assert.False(viewModel.IsNextUpCountingDown);
+    }
+
+    [Fact]
+    public async Task KeepWatching_ThenSkipCredits_TheEndCountsDown()
+    {
+        var viewModel = await PlayingAsync(Ted, AtCredits);
+        PlayTo(2041);
+        viewModel.KeepWatchingCommand.Execute(null);
+        PlayTo(2042);
+        Assert.Equal("Skip Credits", viewModel.SkipLabel);
+
+        viewModel.SkipCommand.Execute(null);
+        Playback.Raise(new ServerPlaybackStatus(ServerPlaybackPhase.Ended));
+
+        Assert.True(viewModel.IsNextUpScreenShown);
+        Assert.True(viewModel.IsNextUpCountingDown);
+        Assert.Equal("Starts in 10s", viewModel.NextUpCountdownText);
+    }
+
+    [Fact]
+    public async Task KeepWatching_ThenSkipIntro_TheEndStillWaits()
+    {
+        var viewModel = await PlayingAsync(Ted, AtCredits);
+        Playback.RaiseMarkers([new PlaybackMarker(WatchMarkerKinds.Intro, 30, 90), Credits]);
+        PlayTo(2041);
+        viewModel.KeepWatchingCommand.Execute(null);
+
+        // Back to the start for another look.
+        viewModel.SeekTo(25);
+        _position = 25;
+        PlayTo(31);
+        Assert.Equal("Skip Intro", viewModel.SkipLabel);
+        viewModel.SkipCommand.Execute(null);
         Playback.Raise(new ServerPlaybackStatus(ServerPlaybackPhase.Ended));
 
         Assert.True(viewModel.IsNextUpScreenShown);

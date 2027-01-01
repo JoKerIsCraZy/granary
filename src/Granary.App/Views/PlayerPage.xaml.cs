@@ -305,7 +305,7 @@ public sealed partial class PlayerPage : Page
             case nameof(PlayerViewModel.Phase):
                 ShowSkipIntervals();
                 ShowControls();
-                FadeMiniPlayer();
+                FollowNextUpEnd();
                 if (ViewModel.IsFailed)
                 {
                     OnFailed();

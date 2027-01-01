@@ -242,9 +242,11 @@ public sealed partial class PlayerViewModel
 
     private void FollowNextUp()
     {
-        if (_playback is not null && CanSeek && Phase == PlayerPhase.Playing)
+        if (_playback is { } playback && CanSeek && Phase == PlayerPhase.Playing)
         {
-            _nextUp.Update(PositionSeconds, DurationSeconds, Now);
+            // Read anew each time: markers can be found, or edited, while the title plays.
+            double? credits = EndCredits.Start(Markers.Select(m => (m.Kind, m.StartSeconds)), DurationSeconds, playback.Episode is not null);
+            _nextUp.Update(PositionSeconds, DurationSeconds, Now, credits);
             ShowNextUp();
         }
     }
