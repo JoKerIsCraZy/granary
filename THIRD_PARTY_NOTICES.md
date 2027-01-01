@@ -70,7 +70,7 @@ that source, and they ship with Granary too: all of InteractiveExperiences (`Cor
 `Microsoft.InputStateManager.dll`, `Microsoft.Internal.FrameworkUdk.dll`, `Microsoft.UI.Composition.OSSupport.dll`,
 `Microsoft.UI.Designer.dll`, `Microsoft.UI.dll`, `Microsoft.UI.Input.dll`, `Microsoft.UI.Windowing.Core.dll`,
 `Microsoft.UI.Windowing.dll`, `wuceffectsi.dll`), and WinUI's `Microsoft.UI.Xaml.Internal.dll` and `WinUIEdit.dll`,
-which come from the package `Microsoft.Internal.WinUIDetails`. WinUI's build files at 2.5.1 call it closed source.
+which those files take from a package of Microsoft's own, `Microsoft.Internal.WinUIDetails`.
 
 Licensing: the Windows App SDK is a Platform Library in the sense of the platform library exception, an additional
 permission under section 7 of the AGPL that lets Granary combine its code with it and ship the result. Granary's
@@ -82,12 +82,12 @@ Corresponding Source therefore need not include the Windows App SDK's source.
 ## .NET runtime and the Windows projection
 
 Granary is self-contained, so these ship with every build without being package references of its own. The .NET SDK that
-builds a release picks their versions, and `Granary.deps.json` beside the app names them.
+builds a release picks their exact versions: `Granary.deps.json` beside the app names them.
 
 | Component | Version | License | Used by |
 |---|---|---|---|
-| .NET runtime and its libraries (`Microsoft.NETCore.App`) | 10.0.13 | MIT, © .NET Foundation and Contributors (<https://github.com/dotnet/runtime>; its `THIRD-PARTY-NOTICES.TXT` lists the components it holds), but for `coreclr.dll` and `Microsoft.DiaSymReader.Native.amd64.dll`: [.NET Library License](https://dotnet.microsoft.com/dotnet_library_license.htm) | Core, Player, App |
-| Windows SDK projection (`Microsoft.Windows.SDK.NET.Ref`) | 10.0.22621.57 | [Windows SDK License](https://aka.ms/WinSDKLicenseURL), © Microsoft Corporation; its `WinRT.Runtime.dll` is C#/WinRT (<https://github.com/microsoft/CsWinRT>, MIT) | App (Windows' own APIs); `Microsoft.Windows.SDK.NET.dll` and `WinRT.Runtime.dll` ship |
+| .NET runtime and its libraries (`Microsoft.NETCore.App`) | 10.0, the patch in `Granary.deps.json` | MIT, © .NET Foundation and Contributors (<https://github.com/dotnet/runtime>; its `THIRD-PARTY-NOTICES.TXT` lists the components it holds), but for `coreclr.dll` and `Microsoft.DiaSymReader.Native.amd64.dll`: [.NET Library License](https://dotnet.microsoft.com/dotnet_library_license.htm) | Core, Player, App |
+| Windows SDK projection (`Microsoft.Windows.SDK.NET.Ref`) | 10.0.22621, the revision in `Granary.deps.json` | [Windows SDK License](https://aka.ms/WinSDKLicenseURL), © Microsoft Corporation; its `WinRT.Runtime.dll` is C#/WinRT (<https://github.com/microsoft/CsWinRT>, MIT) | App (Windows' own APIs); `Microsoft.Windows.SDK.NET.dll` and `WinRT.Runtime.dll` ship |
 
 Which files of .NET on Windows are not under MIT is in Microsoft's
 [license information](https://github.com/dotnet/core/blob/main/license-information-windows.md). Like the Windows App SDK
