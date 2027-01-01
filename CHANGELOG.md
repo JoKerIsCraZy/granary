@@ -36,8 +36,7 @@ release's section is what its update says it changes (docs/release.md).
 
 ### Fixed
 
-- **Star ratings** are right again on Silo servers since mid-November 2026. Check titles you rated in Granary since that
-  update: they were saved at half their stars.
+- **Star ratings** are right again. Check titles you rated since mid-November 2026: some were saved at half their stars.
 - **Narrow windows:** title pages, Settings, Admin and Home's banner are no longer cut off.
 - **Card badges:** a change in Granary no longer removes what you set in Silo's web app.
 - **Downloads** keep your place after an error, on Retry and when your phone starts them.
