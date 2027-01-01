@@ -33,6 +33,7 @@
             </Grid>
         </DataTemplate>
         <controls:HomeRowTemplateSelector x:Key="RowTemplates" Titles="{StaticResource TitlesTemplate}" OnNow="{StaticResource OnNowTemplate}" />
+        <controls:ElementPool x:Key="RowPool" ItemTemplateSelector="{StaticResource RowTemplates}" />
     </Page.Resources>
 
     <Grid>
@@ -55,7 +56,7 @@
                         Rows are made half a screen past the view, as a grid's cards (MediaGrid). Each brings the 40 px under it
                         along instead of the layout: an On Now row with nothing to draw takes no room at all. The last one's go.
                     -->
-                    <ItemsRepeater ItemsSource="{x:Bind ViewModel.Places, Mode=OneWay}" ItemTemplate="{StaticResource RowTemplates}" VerticalCacheLength="1"
+                    <ItemsRepeater ItemsSource="{x:Bind ViewModel.Places, Mode=OneWay}" ItemTemplate="{StaticResource RowPool}" VerticalCacheLength="1"
                                    Margin="0,0,0,-40" ElementPrepared="OnRowPrepared" ElementClearing="OnRowClearing">
                         <ItemsRepeater.Layout>
                             <StackLayout />

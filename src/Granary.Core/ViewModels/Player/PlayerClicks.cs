@@ -3,16 +3,41 @@ namespace Granary.Core.ViewModels.Player;
 /// <summary>
 /// Tells a double click on the player's picture from two clicks, whichever way they reach the page
 /// (PlayerPage.Input.cs). WinUI tells a double click only when it saw both clicks. With the cursor hidden the first one
-/// goes to the cursor's shield, which shows the cursor and leaves, and WinUI reports the second as a click of its own:
-/// a double click would then pause where it should go full screen.
+/// goes to the cursor's shield, which shows the cursor and leaves, and the page sees only the second pressed and let go, a
+/// click of its own: a double click would then pause where it should go full screen.
 /// </summary>
 public sealed class PlayerClicks(TimeProvider time)
 {
     private Click? _first;
+    private uint? _pressed;
 
     // A pair this class told: not acted on yet, or acted on at a time, after which WinUI may still report the same pair.
     private bool _isPairTold;
     private long? _pairTakenAt;
+
+    /// <summary>The left button, or a pen, went down on the picture.</summary>
+    public void Press(uint pointer) => _pressed = pointer;
+
+    /// <summary>
+    /// It went up over the picture: true when it also went down there, which makes a click, as in the web's player. WinUI's
+    /// own tap is none once the mouse moved a few pixels between the two, so a click made while reaching for the picture did
+    /// nothing.
+    /// </summary>
+    public bool Release(uint pointer)
+    {
+        bool isClick = _pressed == pointer;
+        Drop(pointer);
+        return isClick;
+    }
+
+    /// <summary>The press was taken away, by another window for one: its release is no click.</summary>
+    public void Drop(uint pointer)
+    {
+        if (_pressed == pointer)
+        {
+            _pressed = null;
+        }
+    }
 
     /// <summary>
     /// A click on the picture at <paramref name="x"/>, <paramref name="y"/> on the screen. True when it is the second of a

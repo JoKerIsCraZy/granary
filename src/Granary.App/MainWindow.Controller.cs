@@ -191,6 +191,7 @@ public sealed partial class MainWindow
 
     private void TakePad(PadAction action)
     {
+        _collections.Use();
         // Scrolling and a seek's preview are no presses: focus stays as it shows, and a page waiting to place it goes on.
         bool isPress = action.Kind is not (PadActionKind.Scroll or PadActionKind.SeekPreview or PadActionKind.SeekCancel);
         if (isPress)

@@ -356,9 +356,9 @@ View models build `MediaCard`s with the texts already worded; the controls only 
   web's PageBack, a 36 px glass disc with a chevron at its top left; the sidebar's own pages have none, and neither
   has a Watch Party room, whose way out is Leave. Back (Alt+Left, the mouse's back button) still leads from them to
   Home.
-  Between a title's page and any other the sidebar changes its width with the page; the old page then goes at once,
-  the pane moves over the empty page, and the new page fades in (160 ms) once the pane stands, instead of the old page
-  squeezing while the pane moved and the new one sliding in after it.
+  Between a title's page and any other the sidebar changes its width with the page; the new page is then there at once, at
+  its full width and without the frame's slide, and only the pane moves beside it. Hidden until the pane stood, the page
+  stayed empty for half a second on every way back.
 - A plugin's page (`PluginAppPage`), from the sidebar's Apps: the page alone, from the sidebar to the window's edges, as the
   web hands it the whole tab. A 40 px ring in the middle until it shows; one that does not open says "Unable to open the
   plugin. Please try again." in muted text there, over Retry. Its links to other sites open in the browser; its links
@@ -583,7 +583,8 @@ View models build `MediaCard`s with the texts already worded; the controls only 
 - Calendar (`CalendarPage`): Granary's own week grid, **the user's choice over the web's look** (the web's
   `pages/Calendar.tsx` lists a row per day; the user found it and the earlier copy of it ugly and picked this design
   from a mockup), so here, unlike the other pages, the web does not decide the look. The behaviour and the texts stay the
-  web's. On the page's background (#0E0E10): the title "Calendar" (32 px ExtraBold) with the week's summary under it
+  web's. The page is at most 1900 px wide and stands in the middle of a wider window, where a column's poster would else be
+  700 px high. On the page's background (#0E0E10): the title "Calendar" (32 px ExtraBold) with the week's summary under it
   ("9 episodes this week · 2 premieres · 1 finale", muted 14 px; movies counted apart, "2 movies this week" when there
   are no episodes; premieres are a series' first episodes, the cards that say PREMIERE, not NEW SEASON), and on the right
   the presets Following, Trending, All as pills in a dark pill-shaped track (the chosen one light with dark text) and
@@ -3341,7 +3342,7 @@ the previous page. An unsupported, encrypted or damaged file offers a retry and 
   - a press of a mouse button shows the cursor and the controls too, whichever button, and the shield goes with its
     release; only the left one clicks;
   - a double click is told from its two clicks (`PlayerClicks`, within Windows' double-click time): the first shows the
-    cursor and takes the shield away, so WinUI sees only the second and reports a click;
+    cursor and takes the shield away, so the page sees only the second pressed and let go, a click of its own;
   - the click or tap goes to what WinUI had under the pointer as the press began, before the controls came up: the
     picture, which plays, pauses or goes full screen as ever, or a button (the skip pill),
     which is pressed as a screen reader presses it; anything else gets no click, the viewer having aimed at what they
@@ -3356,7 +3357,8 @@ the previous page. An unsupported, encrypted or damaged file offers a retry and 
   pen) and how far the mouse went while the cursor showed.
 
 - **Mouse**: a click on the picture plays or pauses (after 250 ms, so a double click does not), a double
-  click toggles full screen. On touch a tap shows or hides the controls.
+  click toggles full screen. Press and release make the click, however far the mouse moves between them, as in the web's
+  player; WinUI's own tap is lost after a few pixels. On touch a tap shows or hides the controls.
 - **Keyboard** (the web player's map, docs/api-contract.md 13.5): Space and K play/pause, F full screen (the window's,
   as F11, which works everywhere),
   P the mini view, Esc turns away an intro pill, else closes the marker panel, else leaves full screen or the mini

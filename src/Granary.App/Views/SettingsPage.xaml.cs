@@ -118,6 +118,8 @@ public sealed partial class SettingsPage : Page, IDockSpace, ILeaveGuard, IPadSe
             view.Dispose();
         }
         _views.Clear();
+        // The sidebar outlives the page too, and through the bindings it would keep the page's search, which leads back here.
+        Bindings.StopTracking();
     }
 
     private async void OnPageSelected(object sender, SelectionChangedEventArgs e)

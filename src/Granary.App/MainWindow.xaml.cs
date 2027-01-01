@@ -36,20 +36,15 @@ public sealed partial class MainWindow : Window
     // The web's delay before the rail opens under the pointer, so passing over it opens nothing.
     private static readonly TimeSpan RailHoverDelay = TimeSpan.FromMilliseconds(150);
 
-    // A page whose sidebar changes width shows once the pane stands, or after this at the latest, and fades in this fast.
-    private static readonly TimeSpan RevealFallback = TimeSpan.FromMilliseconds(450);
-    private static readonly TimeSpan RevealFade = TimeSpan.FromMilliseconds(160);
-
     private readonly NavigationService _navigation;
     private readonly Granary.Core.Issues.IssueReporting _issues;
     private readonly PlaybackWarmUp _warmUp;
     private readonly IUiDispatcher _dispatcher;
     private readonly PlaybackStops _stops;
     private readonly Granary.Core.WatchParty.WatchPartySession _room;
+    private readonly QuietCollections _collections;
     private readonly ILogger<MainWindow> _logger;
     private readonly DispatcherQueueTimer _railHover;
-    private readonly DispatcherQueueTimer _reveal;
-    private bool _revealPending;
     private bool _closeAfterStops;
     private bool _isRail;
     private readonly Granary.Core.LiveTv.LiveTvChoices _liveTvChoices;
@@ -67,8 +62,9 @@ public sealed partial class MainWindow : Window
     public MainWindow(NavigationService navigation, ShellViewModel shell, SidebarViewModel sidebar, SidebarSections sections,
         SidebarLayout layout, NotificationBadge notifications, RequestsFeature requests, PlaybackStops stops, AppUpdatesViewModel updates,
         Granary.Core.WatchParty.WatchPartyFeature watchParty, Granary.Core.WatchParty.WatchPartySession room,
-        Granary.Core.ViewModels.Detail.TrailerOverlayViewModel trailers, WindowModeService modes, ILogger<MainWindow> logger,
-        Granary.Core.Theme.ServerAccent brand, Granary.Core.ViewModels.Admin.ServerActivityViewModel activity,
+        Granary.Core.ViewModels.Detail.TrailerOverlayViewModel trailers, WindowModeService modes, QuietCollections collections,
+        ILogger<MainWindow> logger, Granary.Core.Theme.ServerAccent brand,
+        Granary.Core.ViewModels.Admin.ServerActivityViewModel activity,
         Granary.Core.Downloads.DownloadsFeature downloads, Granary.Core.ViewModels.Downloads.DownloadActivity downloadActivity,
         Granary.Core.ViewModels.Downloads.DownloadNotices downloadNotices, IUiDispatcher dispatcher,
         Granary.Core.ViewModels.RemoteIndicatorViewModel remote, Granary.Core.Remote.RemoteReceiver receiver,
@@ -88,6 +84,7 @@ public sealed partial class MainWindow : Window
         _dispatcher = dispatcher;
         _stops = stops;
         _room = room;
+        _collections = collections;
         _logger = logger;
         Shell = shell;
         Sidebar = sidebar;
@@ -109,10 +106,6 @@ public sealed partial class MainWindow : Window
         _railHover.Interval = RailHoverDelay;
         _railHover.IsRepeating = false;
         _railHover.Tick += (_, _) => OpenRail();
-        _reveal = DispatcherQueue.CreateTimer();
-        _reveal.Interval = RevealFallback;
-        _reveal.IsRepeating = false;
-        _reveal.Tick += (_, _) => RevealPage();
         Navigation.Loaded += (_, _) =>
         {
             FollowRailPointer();
@@ -501,37 +494,17 @@ public sealed partial class MainWindow : Window
     }
 
     // Between a title's page (the rail) and any other (the open pane) the sidebar changes its width, and the content with
-    // it: the old page squeezed or stretched while the pane moved, and the new one jumped in after it. Instead the old page
-    // goes at once, the pane moves over the empty page, and the new page fades in once the pane stands (OnPaneSettled).
+    // it: with the frame's own transition the old page squeezed or stretched while the pane moved, and the new one jumped in
+    // after it. Without one the new page is there in the next frame, at its full width, and only the pane moves beside it.
     private NavigationTransitionInfo? TransitionFor(AppRoute target)
     {
         bool fromPane = _navigation.Current is { } current && ShowsPane(current);
-        if (!Shell.IsSignedIn || !fromPane || !ShowsPane(target) || IsRailNext(target) == _isRail)
-        {
-            return null;
-        }
-        _revealPending = true;
-        ContentFrame.OpacityTransition = null;
-        ContentFrame.Opacity = 0;
-        _reveal.Start();
-        return new SuppressNavigationTransitionInfo();
+        return Shell.IsSignedIn && fromPane && ShowsPane(target) && IsRailNext(target) != _isRail
+            ? new SuppressNavigationTransitionInfo()
+            : null;
     }
 
     private static bool ShowsPane(AppRoute route) => route is not (AppRoute.Player or AppRoute.Settings or AppRoute.Admin or AppRoute.Reader);
-
-    private void OnPaneSettled(NavigationView sender, object args) => RevealPage();
-
-    private void RevealPage()
-    {
-        _reveal.Stop();
-        if (!_revealPending)
-        {
-            return;
-        }
-        _revealPending = false;
-        ContentFrame.OpacityTransition = new ScalarTransition { Duration = RevealFade };
-        ContentFrame.Opacity = 1;
-    }
 
     // Opening or closing the pane, by the window or by the rail's pointer or a click beside it, turns the headers between
     // fold buttons and dividers, the folded sections' entries between hidden and shown, and the top between the server's
@@ -687,6 +660,7 @@ public sealed partial class MainWindow : Window
 
     private void OnNavigated(object? sender, AppRoute route)
     {
+        _collections.Use();
         // A trailer belongs to the page it was opened from.
         Trailers.Close();
         FollowRoomPage(ContentFrame.Content as IWantsRoom);
@@ -779,11 +753,6 @@ public sealed partial class MainWindow : Window
         if (wasOpen != open)
         {
             Navigation.IsPaneOpen = open;
-        }
-        if (_revealPending && wasOpen == Navigation.IsPaneOpen)
-        {
-            // The pane was already where it goes (the rail had opened under the mouse): nothing to wait for.
-            DispatcherQueue.TryEnqueue(DispatcherQueuePriority.Low, RevealPage);
         }
         Grid.SetRow(Navigation, isPlayer ? 0 : 1);
         Grid.SetRowSpan(Navigation, isPlayer ? 2 : 1);

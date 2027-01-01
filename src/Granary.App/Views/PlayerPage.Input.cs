@@ -1,4 +1,5 @@
 using Granary.App.Controls;
+using Granary.App.Controls.LiveTv;
 using Granary.Core.Playback;
 using Granary.Core.ViewModels;
 using Granary.Core.ViewModels.Player;
@@ -8,6 +9,7 @@ using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Controls.Primitives;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
+using Windows.Foundation;
 using Windows.System;
 using Windows.UI.Core;
 using DispatcherQueueTimer = Microsoft.UI.Dispatching.DispatcherQueueTimer;
@@ -33,6 +35,7 @@ public sealed partial class PlayerPage
 
     // Tells a double click also when its first click went to the cursor's shield and only the second to WinUI.
     private readonly PlayerClicks _clicks = new(TimeProvider.System);
+    private Point _pressedAt;
 
     // Whether the viewer last pressed a key rather than a mouse button: focus given back to a button shows then.
     private bool _lastInputWasKey;
@@ -531,9 +534,52 @@ public sealed partial class PlayerPage
     private bool HasOpenMenu() =>
         XamlRoot is { } root && VisualTreeHelper.GetOpenPopupsForXamlRoot(root).Any(popup => popup.Child is not ToolTip);
 
-    private void OnSurfaceTapped(object sender, TappedRoutedEventArgs e) => SurfaceTapped(e.PointerDeviceType);
+    // A finger's tap is WinUI's, which tells it from a drag. The mouse's and the pen's clicks are told from the press and
+    // the release (PlayerClicks): WinUI's tap is lost once the mouse moves a few pixels between them.
+    private void OnSurfaceTapped(object sender, TappedRoutedEventArgs e)
+    {
+        if (e.PointerDeviceType == PointerDeviceType.Touch)
+        {
+            SurfaceTapped(e.PointerDeviceType);
+        }
+    }
 
-    private void OnSurfaceDoubleTapped(object sender, DoubleTappedRoutedEventArgs e) => SurfaceDoubleTapped(e.PointerDeviceType);
+    private void OnSurfacePressed(object sender, PointerRoutedEventArgs e)
+    {
+        if (e.Pointer.PointerDeviceType != PointerDeviceType.Touch
+            && e.GetCurrentPoint(Surface).Properties.PointerUpdateKind == PointerUpdateKind.LeftButtonPressed)
+        {
+            _clicks.Press(e.Pointer.PointerId);
+            _pressedAt = e.GetCurrentPoint(Surface).Position;
+            // The release comes here too when the controls have come up under the pointer meanwhile.
+            Surface.CapturePointer(e.Pointer);
+        }
+    }
+
+    private void OnSurfaceReleased(object sender, PointerRoutedEventArgs e)
+    {
+        var point = e.GetCurrentPoint(Surface);
+        if (point.Properties.PointerUpdateKind != PointerUpdateKind.LeftButtonReleased)
+        {
+            return;
+        }
+        bool isClick = _clicks.Release(e.Pointer.PointerId);
+        Surface.ReleasePointerCapture(e.Pointer);
+        if (isClick && point.Position is { X: >= 0, Y: >= 0 } at && at.X <= Surface.ActualWidth && at.Y <= Surface.ActualHeight
+            && !IsDraggedOntoControl(at))
+        {
+            SurfaceTapped(e.Pointer.PointerDeviceType);
+        }
+    }
+
+    // Let go on a button, a slider or the seek bar after a drag there; one that came up under a mouse that stood still takes
+    // no click away.
+    private bool IsDraggedOntoControl(Point at) =>
+        Math.Max(Math.Abs(at.X - _pressedAt.X), Math.Abs(at.Y - _pressedAt.Y)) > DoubleClickReach
+        && VisualTreeHelper.FindElementsInHostCoordinates(Surface.TransformToVisual(null).TransformPoint(at), this)
+            .Any(element => element is ButtonBase or RangeBase or Controls.SeekBar or LiveTimelineBar);
+
+    private void OnSurfacePressLost(object sender, PointerRoutedEventArgs e) => _clicks.Drop(e.Pointer.PointerId);
 
     // A click or a tap on the picture, from WinUI or from the cursor's shield while that lies over it.
     private void SurfaceTapped(PointerDeviceType device)
@@ -548,8 +594,7 @@ public sealed partial class PlayerPage
             ToggleControls();
             return;
         }
-        // The second click of a double click that WinUI reports as a click of its own: it never saw the first, which went
-        // to the cursor's shield and took the shield away.
+        // The second click of a double click, also when the first went to the cursor's shield and took the shield away.
         if (ScreenPointer() is { } at
             && _clicks.IsSecond(at.X, at.Y, SystemDoubleClickTime(), DoubleClickReach * (XamlRoot?.RasterizationScale ?? 1)))
         {
@@ -563,7 +608,7 @@ public sealed partial class PlayerPage
 
     private void SurfaceDoubleTapped(PointerDeviceType device)
     {
-        // Not a second time for one pair: WinUI may tell a double click the page already told from its two clicks.
+        // Not a second time for one pair: the shield may tell a double click the page already told from its two clicks.
         if (device == PointerDeviceType.Touch || !_clicks.TakesDouble(SystemDoubleClickTime()))
         {
             return;

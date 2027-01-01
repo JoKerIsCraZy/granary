@@ -18,6 +18,35 @@ public sealed class PlayerClicksTests
     public PlayerClicksTests() => _clicks = new PlayerClicks(_time);
 
     [Fact]
+    public void AButtonPressedAndReleasedOnThePicture_IsAClick()
+    {
+        // However long it took and however far the mouse went meanwhile: only the press and the release count.
+        _clicks.Press(1);
+
+        Assert.True(_clicks.Release(1));
+        Assert.False(_clicks.Release(1));
+    }
+
+    [Fact]
+    public void AReleaseWithoutItsPress_IsNoClick()
+    {
+        Assert.False(_clicks.Release(1));
+
+        _clicks.Press(1);
+        Assert.False(_clicks.Release(2));
+        Assert.True(_clicks.Release(1));
+    }
+
+    [Fact]
+    public void APressThatWasTakenAway_IsNoClick()
+    {
+        _clicks.Press(1);
+        _clicks.Drop(1);
+
+        Assert.False(_clicks.Release(1));
+    }
+
+    [Fact]
     public void AClick_IsNoSecondOne()
     {
         Assert.False(_clicks.IsSecond(100, 100, Within, Reach));

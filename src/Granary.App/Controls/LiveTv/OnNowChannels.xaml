@@ -42,17 +42,19 @@
                 <tv:TvSkeleton IsRow="True" />
             </Grid>
         </DataTemplate>
+        <controls:ElementPool x:Key="CardPool" ItemTemplate="{StaticResource CardTemplate}" />
+        <controls:ElementPool x:Key="RowPool" ItemTemplate="{StaticResource RowTemplate}" />
     </UserControl.Resources>
 
     <StackPanel Spacing="24">
         <Grid>
-            <ItemsRepeater x:Name="Cards" ItemTemplate="{StaticResource CardTemplate}" VerticalCacheLength="1" ElementPrepared="OnCardPrepared"
+            <ItemsRepeater x:Name="Cards" ItemTemplate="{StaticResource CardPool}" VerticalCacheLength="1" ElementPrepared="OnCardPrepared"
                            EffectiveViewportChanged="OnEffectiveViewportChanged" SizeChanged="OnItemsSizeChanged">
                 <ItemsRepeater.Layout>
                     <UniformGridLayout MinItemWidth="232" MinColumnSpacing="20" MinRowSpacing="28" ItemsStretch="Fill" ItemsJustification="Start" />
                 </ItemsRepeater.Layout>
             </ItemsRepeater>
-            <ItemsRepeater x:Name="Rows" ItemTemplate="{StaticResource RowTemplate}" VerticalCacheLength="1" ElementPrepared="OnRowPrepared"
+            <ItemsRepeater x:Name="Rows" ItemTemplate="{StaticResource RowPool}" VerticalCacheLength="1" ElementPrepared="OnRowPrepared"
                            ElementIndexChanged="OnRowIndexChanged" EffectiveViewportChanged="OnEffectiveViewportChanged" SizeChanged="OnItemsSizeChanged">
                 <ItemsRepeater.Layout>
                     <StackLayout />

@@ -10,6 +10,17 @@
     PointerEntered="OnPointerEntered"
     PointerExited="OnPointerExited">
 
+    <UserControl.Resources>
+        <DataTemplate x:Key="CardTemplate" x:DataType="cards:MediaCard">
+            <Button Style="{StaticResource SiloCardButtonStyle}" VerticalAlignment="Top"
+                    Click="OnCardClick" PointerEntered="OnCardPointerEntered" GotFocus="OnCardGotFocus"
+                    AutomationProperties.Name="{x:Bind AccessibleName}">
+                <controls:MediaCardView Card="{x:Bind}" />
+            </Button>
+        </DataTemplate>
+        <controls:ElementPool x:Key="CardPool" ItemTemplate="{StaticResource CardTemplate}" />
+    </UserControl.Resources>
+
     <Grid RowSpacing="14">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
@@ -46,20 +57,12 @@
                         controls:WheelScrollsPage.IsEnabled="True">
                 <!-- A card's width follows the profile's poster size at the window's breakpoint (MediaRow.OnElementPrepared). Cards are made
                      half a row's width past each end, not a whole one (MediaGrid). -->
-                <ItemsRepeater x:Name="Items" ItemsSource="{x:Bind ItemsSource, Mode=OneWay}" ElementPrepared="OnElementPrepared"
+                <ItemsRepeater x:Name="Items" ItemsSource="{x:Bind ItemsSource, Mode=OneWay}" ItemTemplate="{StaticResource CardPool}"
+                               ElementPrepared="OnElementPrepared"
                                GettingFocus="OnItemsGettingFocus" HorizontalCacheLength="1">
                     <ItemsRepeater.Layout>
                         <StackLayout Orientation="Horizontal" Spacing="20" />
                     </ItemsRepeater.Layout>
-                    <ItemsRepeater.ItemTemplate>
-                        <DataTemplate x:DataType="cards:MediaCard">
-                            <Button Style="{StaticResource SiloCardButtonStyle}" VerticalAlignment="Top"
-                                    Click="OnCardClick" PointerEntered="OnCardPointerEntered" GotFocus="OnCardGotFocus"
-                                    AutomationProperties.Name="{x:Bind AccessibleName}">
-                                <controls:MediaCardView Card="{x:Bind}" />
-                            </Button>
-                        </DataTemplate>
-                    </ItemsRepeater.ItemTemplate>
                 </ItemsRepeater>
             </ScrollView>
 

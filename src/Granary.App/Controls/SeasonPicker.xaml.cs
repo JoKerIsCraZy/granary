@@ -88,9 +88,13 @@ public sealed partial class SeasonPicker : UserControl
 
     private void OnViewChanged(ScrollView sender, object args) => UpdateChevrons();
 
-    private void OnPreviousClick(object sender, RoutedEventArgs e) => Scroller.ScrollBy(-Scroller.ViewportWidth * PageShare, 0);
+    private void OnPreviousClick(object sender, RoutedEventArgs e) => Page(-1);
 
-    private void OnNextClick(object sender, RoutedEventArgs e) => Scroller.ScrollBy(Scroller.ViewportWidth * PageShare, 0);
+    private void OnNextClick(object sender, RoutedEventArgs e) => Page(1);
+
+    // Only as far as there are seasons: past its ends the strip shows an empty gap and springs back.
+    private void Page(int direction) =>
+        Scroller.ScrollTo(Math.Clamp(Scroller.HorizontalOffset + direction * Scroller.ViewportWidth * PageShare, 0, Scroller.ScrollableWidth), 0);
 
     // By the whole control's width, which showing the chevrons does not change.
     private void UpdateChevrons()
