@@ -66,8 +66,12 @@ public sealed record PlaybackPreferences(string Quality, int? MaxBitrateKbps, do
 /// kept on this PC for the profile (<see cref="KeptPlaybackSettings"/>), and <see cref="ReadOrKeptAsync"/> falls back on
 /// what was kept, for a download played without the server.
 /// </summary>
-public sealed class PlaybackPreferencesReader(SettingsApi settings, ILogger<PlaybackPreferencesReader> logger, KeptPlaybackSettings? kept = null)
+public sealed class PlaybackPreferencesReader(SettingsApi settings, ILogger<PlaybackPreferencesReader> logger, KeptPlaybackSettings? kept = null,
+    TimeProvider? time = null)
 {
+    /// <summary>How long a start waits for the sleep timer's duration once it has everything else: only the timer's menu opens on it.</summary>
+    public static readonly TimeSpan SleepTimerGrace = TimeSpan.FromMilliseconds(150);
+
     internal static readonly string[] Keys =
     [
         "playback.preferred_quality",
@@ -136,6 +140,7 @@ public sealed class PlaybackPreferencesReader(SettingsApi settings, ILogger<Play
 
     private async Task<PlaybackPreferences> ReadAsync(Uri server, bool orKept, CancellationToken cancellationToken)
     {
+        string? owner = kept?.Owner();
         var subtitles = ReadBatchAsync(server, SubtitleKeys, "Subtitle", orKept, cancellationToken);
         var brightness = ReadBatchAsync(server, BrightnessKeys, "Subtitle brightness", orKept, cancellationToken);
         var markers = ReadBatchAsync(server, MarkerKeys, "Marker", orKept, cancellationToken);
@@ -184,13 +189,27 @@ public sealed class PlaybackPreferencesReader(SettingsApi settings, ILogger<Play
                 },
             };
         }
-        if (await sleepTimer.ConfigureAwait(false) is { } sleepValues
+        var (delayMs, delayRefused) = await audioDelay.ConfigureAwait(false);
+        if (await SoonOrKeptAsync(sleepTimer, owner, SleepTimerKeys, SleepTimerGrace).ConfigureAwait(false) is { } sleepValues
             && Number(sleepValues.Find(SleepTimerKeys[0])) is { } minutes && minutes is >= 0 and <= MaxSleepTimerMinutes)
         {
             preferences = preferences with { SleepTimerMinutes = (int)Math.Round(minutes) };
         }
-        var (delayMs, delayRefused) = await audioDelay.ConfigureAwait(false);
         return preferences with { AudioDelayMs = delayMs, AudioDelayRefused = delayRefused };
+    }
+
+    // A batch the start does not wait for longer than this: the one last kept on this PC then, or the defaults. The server's
+    // answer is kept as it comes, for the next play. The read ends with its own cancellation, which ReadOrKeptAsync answers.
+    private async Task<EffectiveSettings?> SoonOrKeptAsync(Task<EffectiveSettings?> read, string? owner, string[] keys, TimeSpan within)
+    {
+        try
+        {
+            return await read.WaitAsync(within, time ?? TimeProvider.System).ConfigureAwait(false);
+        }
+        catch (TimeoutException)
+        {
+            return owner is null ? null : kept!.Find(owner, keys);
+        }
     }
 
     // One batch as the server answers it, kept for the acting profile; with orKept, the one last kept when the server

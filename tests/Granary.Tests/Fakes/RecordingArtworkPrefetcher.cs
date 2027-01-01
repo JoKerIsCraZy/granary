@@ -10,8 +10,12 @@ internal sealed class RecordingArtworkPrefetcher : IArtworkPrefetcher
 
     public IReadOnlyList<Uri> Urls => [.. _urls];
 
+    /// <summary>What the last batch would stop for.</summary>
+    public CancellationToken LastToken { get; private set; }
+
     public void Prefetch(IEnumerable<Uri> urls, CancellationToken cancellationToken = default)
     {
+        LastToken = cancellationToken;
         foreach (var url in urls)
         {
             _urls.Enqueue(url);

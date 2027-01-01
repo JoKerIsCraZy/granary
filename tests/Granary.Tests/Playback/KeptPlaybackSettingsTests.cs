@@ -91,6 +91,37 @@ public sealed class KeptPlaybackSettingsTests : IAsyncDisposable
         Assert.Contains("last read on this PC", _logs.All, StringComparison.Ordinal);
     }
 
+    [Theory]
+    [InlineData(true, 90)]
+    [InlineData(false, PlaybackPreferences.DefaultSleepTimerMinutes)]
+    public async Task APlay_DoesNotWaitForASlowSleepTimerDuration(bool readBefore, int minutes)
+    {
+        var kept = Open();
+        if (readBefore)
+        {
+            ServerAnswers();
+            await Reader(kept).ReadAsync(ScriptedSilo.Base, Token);
+        }
+        var late = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        _silo.OnUrl(HttpMethod.Get, EffectivePath, (url, _) => url.Query.Contains("sleep_timer", StringComparison.Ordinal)
+            ? Late() : ScriptedSilo.Json(HttpStatusCode.OK, Answered)());
+
+        var reading = new PlaybackPreferencesReader(new SettingsApi(_silo.Http), _logs.For<PlaybackPreferencesReader>(), kept, _time)
+            .ReadAsync(ScriptedSilo.Base, Token);
+        await _time.WaitUntilAsync(() => _time.NextDue == PlaybackPreferencesReader.SleepTimerGrace, Token);
+        _time.Advance(PlaybackPreferencesReader.SleepTimerGrace);
+        var read = await reading;
+
+        Assert.Equal((1.5, minutes), (read.Speed, read.SleepTimerMinutes));
+        late.SetResult();
+
+        async Task<HttpResponseMessage> Late()
+        {
+            await late.Task;
+            return await ScriptedSilo.Json(HttpStatusCode.OK, Answered)();
+        }
+    }
+
     [Fact]
     public async Task TheyAreStillThere_AfterGranaryStartedAgain()
     {

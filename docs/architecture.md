@@ -884,8 +884,9 @@ minute (its renewed URL is), and the bitmap then tries the URL itself.
   downloading again, and an image forgotten meanwhile (`Invalidate`) loses its file as soon as it is there. A prefetch
   worker does wait for the file before it takes the next image: the disk sets the pace of a long queue.
 - Prefetch: rows and grids queue the artwork of their cards as they arrive (`CardArtworkPrefetch`), and a
-  series page queues the episode stills of every season, the season to play first. Four workers fetch
-  them beside the downloads for images on screen, so a long queue never delays those.
+  series page queues the episode stills of every season, the season to play first, until the page is left. Four workers
+  fetch them beside the downloads for images on screen, so a long queue never delays those. The episodes read for the
+  stills show when their season is picked, unless the viewer's state changed since (`ItemDetailViewModel.TakeReadAhead`).
 
 ### Cards
 
@@ -1296,7 +1297,8 @@ A title plays through one `ServerPlayback` (Granary.Core) per start of the playe
   auto-play off) for whatever plays when the end comes, and ends with that end; once a title has ended the menu does not
   offer it. The page hands the menu its rows as it opens and keeps them while it is open (as `DetailHero`'s pickers), so a
   change under it cannot take the focus out. The menu opens on this device's
-  `player.sleep_timer_default_minutes` (read with the playback's settings, in a batch of its own); a duration started is
+  `player.sleep_timer_default_minutes` (read with the playback's settings, in a batch of its own; a start waits 150 ms
+  for it at most, then takes the one last kept on this PC, or 30); a duration started is
   saved there, as Android keeps the last one (`ServerPlayback.SetSleepTimerDefault`, `profile_device`). Player buttons
   can hide the button (below): `PlayerViewModel.ShowsSleepTimer` goes false, a running timer ends as Turn off ends it,
   and a hold the timer left after the end lets go (`NextUpFlow.Hold(false)` then starts the countdown). A tick reads the

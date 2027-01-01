@@ -353,7 +353,13 @@ public partial class App : Application
         services.AddSingleton<WindowsAppNotifications>();
         services.AddSingleton<IAppNotifications>(sp => sp.GetRequiredService<WindowsAppNotifications>());
         // Title pages' theme music, through Windows' own media player beside mpv.
-        services.AddSingleton<IThemeAudioOutput, WindowsThemeAudio>();
+#if DEBUG
+        // A developer's test run (--no-activate) stays silent as well: Core's own output plays nothing.
+        if (!DeveloperSwitches().Contains("--no-activate"))
+#endif
+        {
+            services.AddSingleton<IThemeAudioOutput, WindowsThemeAudio>();
+        }
         // The free space where downloads go, as Windows counts it, network shares included; Core's own count knows only drives.
         services.AddSingleton<IDiskSpace, WindowsDiskSpace>();
         // Readable file names (Settings → Downloads): Windows' hard links, which take no space.
