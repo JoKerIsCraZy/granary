@@ -416,18 +416,17 @@ public sealed partial class SearchViewModel : ObservableObject
                 ShowBoxSets(null, []);
                 ForgetPeople();
                 ShowResults(text, titles, failure);
+                // Each as it comes, whichever is first.
+                await Task.WhenAll(
+                    JoinAsync(people, found => ShowPeople(text, found), cancellationToken),
+                    JoinAsync(boxSets, found => ShowBoxSets(server.BaseUri, found), cancellationToken));
             }
-            var foundBoxSets = await boxSets;
-            if (showsTitlesFirst)
+            else
             {
+                var found = await people;
+                var foundBoxSets = await boxSets;
                 cancellationToken.ThrowIfCancellationRequested();
-                ShowBoxSets(server.BaseUri, foundBoxSets);
-            }
-            var found = await people;
-            cancellationToken.ThrowIfCancellationRequested();
-            ShowPeople(text, found);
-            if (!showsTitlesFirst)
-            {
+                ShowPeople(text, found);
                 ShowBoxSets(server.BaseUri, foundBoxSets);
                 ShowResults(text, titles, failure);
             }
@@ -444,6 +443,13 @@ public sealed partial class SearchViewModel : ObservableObject
                 SetSearchingTitles(false);
             }
         }
+    }
+
+    private static async Task JoinAsync<T>(Task<T> read, Action<T> show, CancellationToken cancellationToken)
+    {
+        var found = await read;
+        cancellationToken.ThrowIfCancellationRequested();
+        show(found);
     }
 
     // Whether all of them ended within the time.

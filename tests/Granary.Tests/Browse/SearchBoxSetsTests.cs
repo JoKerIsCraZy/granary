@@ -1,5 +1,6 @@
 using Granary.Core.Abstractions;
 using Granary.Core.ViewModels;
+using Granary.Tests.Auth;
 using Granary.Tests.Fakes;
 using static Granary.Tests.Browse.BrowsePayloads;
 
@@ -254,6 +255,38 @@ public sealed class SearchBoxSetsTests
         await searching;
 
         Assert.Equal(["For lantern"], search.People.Select(p => p.Name));
+    }
+
+    [Fact]
+    public async Task People_JoinTheTitles_BeforeASlowerBoxSetSearch()
+    {
+        var people = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var boxSets = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        _silo.Map(CapabilitiesPath, SearchCapabilities(people: true, boxSets: true));
+        _silo.Map(PeoplePath, async (_, _) =>
+        {
+            await people.Task;
+            return BrowseFakeSilo.Json("""{ "items": [ { "id": "1", "name": "Ada" } ] }""");
+        });
+        _silo.Map(BoxSetsPath, async (_, _) =>
+        {
+            await boxSets.Task;
+            return BrowseFakeSilo.Json(BoxSetPayloads.SearchList);
+        });
+        var search = Create();
+        var shown = ResultsShown(search);
+        var searching = search.ActivateAsync("masterplan");
+        await TitlesWaitForTheOthersAsync();
+        _time.Advance(SearchViewModel.OthersGrace);
+        await shown;
+
+        people.SetResult();
+
+        await AuthPipeline.Eventually(() => search.People.Count == 1);
+        Assert.Empty(search.BoxSets);
+        boxSets.SetResult();
+        await searching;
+        Assert.Equal(2, search.BoxSets.Count);
     }
 
     [Fact]

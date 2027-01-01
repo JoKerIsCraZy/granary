@@ -140,6 +140,7 @@ public sealed class PlaybackPreferencesReader(SettingsApi settings, ILogger<Play
 
     private async Task<PlaybackPreferences> ReadAsync(Uri server, bool orKept, CancellationToken cancellationToken)
     {
+        string? owner = kept?.Owner();
         var subtitles = ReadBatchAsync(server, SubtitleKeys, "Subtitle", orKept, cancellationToken);
         var brightness = ReadBatchAsync(server, BrightnessKeys, "Subtitle brightness", orKept, cancellationToken);
         var markers = ReadBatchAsync(server, MarkerKeys, "Marker", orKept, cancellationToken);
@@ -189,7 +190,7 @@ public sealed class PlaybackPreferencesReader(SettingsApi settings, ILogger<Play
             };
         }
         var (delayMs, delayRefused) = await audioDelay.ConfigureAwait(false);
-        if (await SoonOrKeptAsync(sleepTimer, SleepTimerKeys, SleepTimerGrace).ConfigureAwait(false) is { } sleepValues
+        if (await SoonOrKeptAsync(sleepTimer, owner, SleepTimerKeys, SleepTimerGrace).ConfigureAwait(false) is { } sleepValues
             && Number(sleepValues.Find(SleepTimerKeys[0])) is { } minutes && minutes is >= 0 and <= MaxSleepTimerMinutes)
         {
             preferences = preferences with { SleepTimerMinutes = (int)Math.Round(minutes) };
@@ -198,8 +199,8 @@ public sealed class PlaybackPreferencesReader(SettingsApi settings, ILogger<Play
     }
 
     // A batch the start does not wait for longer than this: the one last kept on this PC then, or the defaults. The server's
-    // answer is kept as it comes, for the next play.
-    private async Task<EffectiveSettings?> SoonOrKeptAsync(Task<EffectiveSettings?> read, string[] keys, TimeSpan within)
+    // answer is kept as it comes, for the next play. The read ends with its own cancellation, which ReadOrKeptAsync answers.
+    private async Task<EffectiveSettings?> SoonOrKeptAsync(Task<EffectiveSettings?> read, string? owner, string[] keys, TimeSpan within)
     {
         try
         {
@@ -207,7 +208,7 @@ public sealed class PlaybackPreferencesReader(SettingsApi settings, ILogger<Play
         }
         catch (TimeoutException)
         {
-            return kept?.Owner() is { } owner ? kept.Find(owner, keys) : null;
+            return owner is null ? null : kept!.Find(owner, keys);
         }
     }
 

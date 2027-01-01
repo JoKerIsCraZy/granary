@@ -428,6 +428,7 @@ public sealed class MpvConfigNextTitleTests : IDisposable
         long load = engine.Load(MediaSource.Local(TempWav(0.5)));
 
         // The id and the state of the new load are there while the disk has not answered yet.
+        Assert.False(wasRead.IsSet);
         Assert.Equal(load, engine.Current.LoadId);
         Assert.False(engine.Current.IsLoaded);
         Assert.Null(engine.Option("path"));
