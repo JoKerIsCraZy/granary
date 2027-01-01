@@ -144,6 +144,9 @@ classes in `tests/Granary.Tests/Fakes`.
   element a repeater makes to its template, the template to its recycle pool and the pool to the repeater, so every full
   collection's walk from a Granary control at the root took in the whole repeater: a pool of skeletons made over a
   million references, and full collections took seconds (`TemplateRootTests`, docs/architecture.md "Cards").
+- **An element kept and placed again:** once the panel around it was cleared away with what was around that, its `Parent` says
+  null while it still belongs to the panel, and adding it to another one throws (0x800F1000), which ends the app from an
+  event handler. Give what is drawn again a panel of its own (`AdminMarkupTests`).
 - **Timers:** a `DispatcherQueueTimer`'s Tick goes through `WeakTick.Subscribe` with a static lambda. The timer is not a
   XAML object, so a handler holding its control is a cycle the collector cannot see through, and the page stays in
   memory for good (`TimerTickTests`).
