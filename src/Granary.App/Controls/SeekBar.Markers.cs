@@ -47,6 +47,7 @@ public sealed partial class SeekBar
         _regionBrushes = [.. (Markers ?? []).Select(marker => MarkerTint(marker.Kind, 0x73))];
         _regionsPlaced = default;
         Render();
+        ShowTipAgain();
     }
 
     private void PlaceRegions(double width)

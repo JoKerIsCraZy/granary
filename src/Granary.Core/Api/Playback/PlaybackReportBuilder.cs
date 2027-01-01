@@ -27,6 +27,8 @@ public static class PlaybackReportBuilder
     /// <item><c>paused_timeout_v1</c>: a session the server ended for staying paused too long leaves the player with its own
     /// notice (<see cref="ProblemCodes.PlaybackSessionPausedTimeout"/>), as Silo's apps send it on every video start. Sticky
     /// for the attempt.</item>
+    /// <item><c>marker_thumbnails_v1</c>: the control socket brings a marked part's picture once the server took it, as the web
+    /// player asks for it. Sticky for the attempt.</item>
     /// </list>
     /// The server needs no other client feature for a valid start. <see cref="Build"/> adds
     /// <c>authorized_media_origins_v1</c> where the server offers it: the stream may then come from a proxy node,
@@ -38,7 +40,7 @@ public static class PlaybackReportBuilder
     public static IReadOnlyList<string> ClientFeatures { get; } =
         [
             PlaybackFeatures.PlaybackPlanV3, PlaybackFeatures.HeaderAuthenticatedMediaV1, PlaybackFeatures.EmbeddedSubtitlesV1,
-            PlaybackFeatures.PausedTimeoutV1,
+            PlaybackFeatures.PausedTimeoutV1, PlaybackFeatures.MarkerThumbnailsV1,
         ];
 
     /// <summary>

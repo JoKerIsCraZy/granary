@@ -1,3 +1,4 @@
+using System.Text.Json;
 using Granary.Core.Api.Playback;
 using Granary.Core.Texts;
 
@@ -43,7 +44,7 @@ public sealed partial class ServerPlayback
         }
         string sessionId = progress.SessionId;
         _controlLane.Follow(context.Server.BaseUri, sessionId, context.InstallationId, command => OnControlCommandAsync(sessionId, command),
-            controlEvent => OnControlEvent(sessionId, controlEvent), () => OnPausedTimeout(sessionId));
+            controlEvent => OnControlEvent(sessionId, controlEvent), () => OnPausedTimeout(sessionId), () => OnControlLaneOpened(sessionId));
     }
 
     // The lane's ticket learned that the server ended the session for staying paused too long: leave, if it still plays.
@@ -61,6 +62,30 @@ public sealed partial class ServerPlayback
         {
             _ = lane.StopAsync();
         }
+    }
+
+    // From the lane's thread to the UI thread: only the session that plays; each event names the file it is about.
+    private void OnControlEvent(string sessionId, PlaybackControlEvent controlEvent)
+    {
+        Action<JsonElement>? take = controlEvent.Name switch
+        {
+            PlaybackControlEvents.SubtitleSyncUpdated => OnSubtitleSyncUpdated,
+            PlaybackControlEvents.SubtitleTimingChanged => OnSubtitleTimingChanged,
+            PlaybackControlEvents.ChapterThumbnailReady => OnChapterPicture,
+            PlaybackControlEvents.MarkerThumbnailReady => OnMarkerPicture,
+            _ => null,
+        };
+        if (take is null || controlEvent.Payload.ValueKind != JsonValueKind.Object)
+        {
+            return;
+        }
+        _dispatcher.Post(() =>
+        {
+            if (!_stopping && _progress?.SessionId == sessionId)
+            {
+                take(controlEvent.Payload);
+            }
+        });
     }
 
     // From the lane's thread to the UI thread, where the player's state lives.

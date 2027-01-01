@@ -211,15 +211,16 @@ public sealed class PlaybackStarter(
     }
 
     /// <summary>
-    /// The marked parts of file <paramref name="fileId"/>, read again with the file named so that the server fills the
-    /// markers it finds on demand (docs/api-contract.md, 11.1); null when the answer does not list the file.
+    /// The watch detail's file <paramref name="fileId"/>, read again with the file named so that the server fills the
+    /// markers it finds on demand (docs/api-contract.md, 11.1), and with the chapter pictures it has by now (11.3); null
+    /// when the answer does not list the file.
     /// </summary>
-    public async Task<IReadOnlyList<PlaybackMarker>?> ReadMarkersAsync(PlaybackContext context, string fileId, CancellationToken cancellationToken)
+    public async Task<WatchFileVersion?> ReadVersionAsync(PlaybackContext context, string fileId, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(context);
         string contentId = context.ContentId.Length > 0 ? context.ContentId : context.Watch.ContentId;
         var detail = await watch.GetWatchAsync(context.Server.BaseUri, contentId, fileId, cancellationToken: cancellationToken).ConfigureAwait(false);
-        return detail.Versions.FirstOrDefault(v => v.FileId == fileId) is { } version ? PlaybackMarker.Of(version, context.Server.BaseUri) : null;
+        return detail.Versions.FirstOrDefault(v => v.FileId == fileId);
     }
 
     /// <summary>The seek-bar previews of <paramref name="fileId"/>; null when they cannot be shown, 404 when there are none.</summary>

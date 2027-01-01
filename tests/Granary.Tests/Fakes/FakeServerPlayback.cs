@@ -191,6 +191,15 @@ internal sealed class FakeServerPlayback : IServerPlayback
         TracksChanged?.Invoke(this, EventArgs.Empty);
     }
 
+    public event EventHandler? ChaptersChanged;
+
+    /// <summary>The server took pictures of the playing file's chapters.</summary>
+    public void RaiseChapterPictures(IReadOnlyList<PlaybackChapter> chapters)
+    {
+        Chapters = chapters;
+        ChaptersChanged?.Invoke(this, EventArgs.Empty);
+    }
+
     public IReadOnlyList<AvailableQuality> Qualities { get; set; } = [];
 
     public string QualityPreference { get; set; } = "auto";

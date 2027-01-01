@@ -74,6 +74,12 @@ public static class PlaybackFeatures
     /// </summary>
     public const string PausedTimeoutV1 = "paused_timeout_v1";
 
+    /// <summary>
+    /// The control socket brings a marked part's picture once the server took it (<c>marker_thumbnail_ready</c>). Sticky for the
+    /// attempt.
+    /// </summary>
+    public const string MarkerThumbnailsV1 = "marker_thumbnails_v1";
+
     // Features with client-side duties the client does not take on; named so code can say what it leaves out.
     public const string PlanInvalidatedV1 = "plan_invalidated_v1";
     public const string BufferingQualityV1 = "buffering_quality_v1";

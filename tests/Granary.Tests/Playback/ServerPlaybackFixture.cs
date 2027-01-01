@@ -73,6 +73,9 @@ internal sealed class ServerPlaybackFixture
     /// <summary>The playback follows subtitle sync (<see cref="ServerPlayback.SubtitleSync"/>); off, it asks the server nothing about it.</summary>
     public bool SyncsSubtitles { get; set; }
 
+    /// <summary>The pictures the playback fetches into the artwork cache.</summary>
+    public RecordingArtworkPrefetcher Artwork { get; } = new();
+
     /// <summary>The detail page's track choices on their way to the server, which the start waits for; none by default.</summary>
     public TrackChoiceWrites? TrackChoices { get; set; }
 
@@ -119,7 +122,8 @@ internal sealed class ServerPlaybackFixture
             new ServerPlaybackOptions(new PlaybackRetryPolicy(TimeSpan.Zero, TimeSpan.Zero, TimeSpan.FromSeconds(5))),
             ControlLane is { } lane ? () => lane : null,
             SyncsSubtitles ? new SubtitleSyncApi(Silo.Http) : null,
-            AudioDelay);
+            AudioDelay,
+            Artwork);
         playback.StatusChanged += (_, status) => Statuses.Add(status);
         return playback;
     }

@@ -621,31 +621,31 @@
                                         <ScrollViewer MaxHeight="448" HorizontalScrollMode="Disabled" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
                                             <ItemsControl x:Name="ChapterRows" ItemsSource="{x:Bind ViewModel.Chapters, Mode=OneWay}" IsTabStop="False">
                                                 <ItemsControl.ItemTemplate>
-                                                    <DataTemplate x:DataType="player:ChapterOption">
+                                                    <DataTemplate x:DataType="player:ChapterRow">
                                                         <Button Height="64" Padding="10,6" Style="{StaticResource SiloHudMenuItemStyle}" Click="OnChapterClick"
-                                                                AutomationProperties.Name="{x:Bind controls:PlayerMenus.ChapterName(Title, StartSeconds)}"
-                                                                AutomationProperties.ItemStatus="{x:Bind controls:PlayerMenus.ChapterStatus(IsCurrent)}">
+                                                                AutomationProperties.Name="{x:Bind controls:PlayerMenus.ChapterName(Option.Title, Option.StartSeconds), Mode=OneWay}"
+                                                                AutomationProperties.ItemStatus="{x:Bind controls:PlayerMenus.ChapterStatus(Option.IsCurrent), Mode=OneWay}">
                                                             <Grid ColumnSpacing="14">
                                                                 <Grid.ColumnDefinitions>
                                                                     <ColumnDefinition Width="Auto" />
                                                                     <ColumnDefinition Width="*" />
                                                                 </Grid.ColumnDefinitions>
-                                                                <TextBlock Width="28" Text="{x:Bind Number}" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" FontSize="13" TextAlignment="Center"
-                                                                           VerticalAlignment="Center" Typography.NumeralAlignment="Tabular" Foreground="{x:Bind controls:PlayerMenus.ChapterNumberBrush(IsCurrent)}"
-                                                                           Visibility="{x:Bind controls:PlayerMenus.Shows(Number)}" />
-                                                                <Grid Width="88" Height="49.5" CornerRadius="6" Background="#14FFFFFF" Visibility="{x:Bind controls:PlayerMenus.ShowsPicture(Number)}">
-                                                                    <Image Source="{x:Bind controls:PlayerMenus.ChapterBlur(Thumbhash)}" Stretch="UniformToFill" />
-                                                                    <Image Source="{x:Bind controls:PlayerMenus.ChapterThumbnail(Thumbnail)}" Stretch="UniformToFill" />
-                                                                    <Border CornerRadius="6" BorderBrush="{x:Bind controls:PlayerMenus.ChapterEdge(IsCurrent)}"
-                                                                            BorderThickness="{x:Bind controls:PlayerMenus.ChapterEdgeWidth(IsCurrent)}" />
+                                                                <TextBlock Width="28" Text="{x:Bind Option.Number, Mode=OneWay}" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" FontSize="13" TextAlignment="Center"
+                                                                           VerticalAlignment="Center" Typography.NumeralAlignment="Tabular" Foreground="{x:Bind controls:PlayerMenus.ChapterNumberBrush(Option.IsCurrent), Mode=OneWay}"
+                                                                           Visibility="{x:Bind controls:PlayerMenus.Shows(Option.Number), Mode=OneWay}" />
+                                                                <Grid Width="88" Height="49.5" CornerRadius="6" Background="#14FFFFFF" Visibility="{x:Bind controls:PlayerMenus.ShowsPicture(Option.Number), Mode=OneWay}">
+                                                                    <Image Source="{x:Bind controls:PlayerMenus.ChapterBlur(Option.Thumbhash), Mode=OneWay}" Stretch="UniformToFill" />
+                                                                    <Image Source="{x:Bind controls:PlayerMenus.ChapterThumbnail(Option.Thumbnail), Mode=OneWay}" Stretch="UniformToFill" />
+                                                                    <Border CornerRadius="6" BorderBrush="{x:Bind controls:PlayerMenus.ChapterEdge(Option.IsCurrent), Mode=OneWay}"
+                                                                            BorderThickness="{x:Bind controls:PlayerMenus.ChapterEdgeWidth(Option.IsCurrent), Mode=OneWay}" />
                                                                 </Grid>
                                                                 <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
-                                                                    <TextBlock Text="{x:Bind Title}" FontFamily="{x:Bind controls:PlayerMenus.RowFont(IsCurrent)}" TextTrimming="CharacterEllipsis" />
+                                                                    <TextBlock Text="{x:Bind Option.Title, Mode=OneWay}" FontFamily="{x:Bind controls:PlayerMenus.RowFont(Option.IsCurrent), Mode=OneWay}" TextTrimming="CharacterEllipsis" />
                                                                     <StackPanel Orientation="Horizontal" Spacing="4">
-                                                                        <TextBlock Text="{x:Bind controls:PlayerMenus.ChapterStart(StartSeconds, IsCurrent)}" Style="{StaticResource SiloHudMenuSecondaryTextStyle}"
+                                                                        <TextBlock Text="{x:Bind controls:PlayerMenus.ChapterStart(Option.StartSeconds, Option.IsCurrent), Mode=OneWay}" Style="{StaticResource SiloHudMenuSecondaryTextStyle}"
                                                                                    Typography.NumeralAlignment="Tabular" />
-                                                                        <TextBlock Text="{x:Bind controls:PlayerMenus.ChapterNow(IsCurrent)}" Style="{StaticResource SiloHudMenuSecondaryTextStyle}"
-                                                                                   Foreground="{StaticResource SiloHudLampBrush}" Visibility="{x:Bind IsCurrent}" />
+                                                                        <TextBlock Text="{x:Bind controls:PlayerMenus.ChapterNow(Option.IsCurrent), Mode=OneWay}" Style="{StaticResource SiloHudMenuSecondaryTextStyle}"
+                                                                                   Foreground="{StaticResource SiloHudLampBrush}" Visibility="{x:Bind Option.IsCurrent, Mode=OneWay}" />
                                                                     </StackPanel>
                                                                 </StackPanel>
                                                             </Grid>

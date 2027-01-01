@@ -2933,7 +2933,7 @@ the previous page. An unsupported, encrypted or damaged file offers a retry and 
   track with its name (its title, else the embedded title, else language, codec and channels, else "Track 2" by its
   place, as the web), under it the language, codec and details on one line (12 px, grey), and DEFAULT on the file's own.
   A pick closes it. Beside the icon, where labels show, the playing track's language and channels.
-- **Chapters menu** (`ChapterOption`, after the web's `ChaptersMenu`): shown when the playing file has chapters;
+- **Chapters menu** (`ChapterRow`, after the web's `ChaptersMenu`): shown when the playing file has chapters;
   seven rows of 64 px, then it scrolls. A row per chapter: its picture (88 by 50, radius 6, over the
   picture's blur, and the placeholder without either; a download's chapters show the blur, and the picture while the
   server answers and lists the same chapter), or its number where no chapter of the title has a picture; the title (14 px;

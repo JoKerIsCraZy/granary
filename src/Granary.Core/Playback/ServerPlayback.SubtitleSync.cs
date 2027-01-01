@@ -34,44 +34,38 @@ public sealed partial class ServerPlayback
         }
     }
 
-    // From the lane's thread to the UI thread: only the session that plays, and only its file's subtitles.
-    private void OnControlEvent(string sessionId, PlaybackControlEvent controlEvent)
+    private void OnSubtitleTimingChanged(JsonElement payload)
     {
-        if (SubtitleSync is null || controlEvent.Name is not (PlaybackControlEvents.SubtitleSyncUpdated or PlaybackControlEvents.SubtitleTimingChanged))
+        if (SyncOf(payload) is { } sync && SyncKey(payload) is { } key)
+        {
+            sync.OnTimingChanged(key);
+        }
+    }
+
+    private void OnSubtitleSyncUpdated(JsonElement payload)
+    {
+        if (SyncOf(payload) is not { } sync || SyncKey(payload) is not { } key)
         {
             return;
         }
-        _dispatcher.Post(() =>
+        try
         {
-            if (_stopping || _progress?.SessionId != sessionId || SubtitleSync is not { FileId: { } fileId } sync)
+            if (payload.TryGetProperty("timing", out var timing) && payload.TryGetProperty("job", out var job)
+                && timing.Deserialize(SubtitleSyncJsonContext.Default.SubtitleTiming) is { } parsedTiming
+                && job.Deserialize(SubtitleSyncJsonContext.Default.SubtitleSyncJob) is { Id.Length: > 0, Status.Length: > 0 } parsedJob)
             {
-                return;
+                sync.OnSyncUpdated(key, parsedTiming, parsedJob);
             }
-            var payload = controlEvent.Payload;
-            if (payload.ValueKind != JsonValueKind.Object || Id(payload, "file_id") != fileId || SyncKey(payload) is not { } key)
-            {
-                return;
-            }
-            if (controlEvent.Name == PlaybackControlEvents.SubtitleTimingChanged)
-            {
-                sync.OnTimingChanged(key);
-                return;
-            }
-            try
-            {
-                if (payload.TryGetProperty("timing", out var timing) && payload.TryGetProperty("job", out var job)
-                    && timing.Deserialize(SubtitleSyncJsonContext.Default.SubtitleTiming) is { } parsedTiming
-                    && job.Deserialize(SubtitleSyncJsonContext.Default.SubtitleSyncJob) is { Id.Length: > 0, Status.Length: > 0 } parsedJob)
-                {
-                    sync.OnSyncUpdated(key, parsedTiming, parsedJob);
-                }
-            }
-            catch (JsonException)
-            {
-                _logger.LogDebug("A subtitle sync event could not be read");
-            }
-        });
+        }
+        catch (JsonException)
+        {
+            _logger.LogDebug("A subtitle sync event could not be read");
+        }
     }
+
+    // The sync state an event is about: the playing file's only.
+    private SubtitleSyncTracker? SyncOf(JsonElement payload) =>
+        SubtitleSync is { FileId: { } fileId } sync && Id(payload, "file_id") == fileId ? sync : null;
 
     // A track read before the change reads again when picked; the one that shows reads again now, as its URL serves the new
     // timing. A burned-in subtitle is in the picture and keeps its timing until the next plan.

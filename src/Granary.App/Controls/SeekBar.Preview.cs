@@ -174,7 +174,8 @@ public sealed partial class SeekBar
     // A picture that arrives while the bubble shows takes its place at once.
     private void ShowTipAgain()
     {
-        if (_tip is { } tip && Tip.Opacity > 0)
+        // While a marker's end is dragged, the bubble is that end's (ShowEdgeTip).
+        if (_edgeDrag is null && _tip is { } tip && Tip.Opacity > 0)
         {
             ShowTip(tip.Seconds, tip.X);
         }

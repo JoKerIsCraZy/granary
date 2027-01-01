@@ -2,6 +2,7 @@ using Granary.Core.Abstractions;
 using Granary.Core.Api.Playback;
 using Granary.Core.Playback;
 using Granary.Core.ViewModels;
+using Granary.Core.ViewModels.Player;
 using Granary.Tests.Fakes;
 
 namespace Granary.Tests.ViewModels;
@@ -54,16 +55,55 @@ public sealed class PlayerViewModelMarkerTests
 
         Assert.True(viewModel.HasChapters);
         Assert.Equal(2, viewModel.ChapterMarks.Count);
-        Assert.Equal([true, false], viewModel.Chapters.Select(c => c.IsCurrent));
+        Assert.Equal([true, false], viewModel.Chapters.Select(c => c.Option.IsCurrent));
         var rows = viewModel.Chapters;
         At(31);
         Assert.Same(rows, viewModel.Chapters);
 
         At(601);
-        Assert.Equal([false, true], viewModel.Chapters.Select(c => c.IsCurrent));
+        Assert.Equal([false, true], viewModel.Chapters.Select(c => c.Option.IsCurrent));
 
         viewModel.SeekToChapter(0);
         Assert.Equal([0], Playback.Seeks);
+    }
+
+    [Fact]
+    public async Task AChaptersPicture_ThatComesWhileItPlays_ShowsOnItsRow_WhichStays()
+    {
+        var viewModel = await PlayingAsync();
+        var first = new Uri("https://images.example.test/1.webp");
+        var second = new Uri("https://images.example.test/2.webp");
+        Playback.RaiseChapters([new PlaybackChapter("Opening", 0, 600, first), new PlaybackChapter("Heist", 600, 2700, null)]);
+        At(30);
+        var rows = viewModel.Chapters;
+        var (opening, heist) = (rows[0], rows[1]);
+        var changed = new List<ChapterRow>();
+        foreach (var row in rows)
+        {
+            row.PropertyChanged += (sender, _) => changed.Add((ChapterRow)sender!);
+        }
+
+        Playback.RaiseChapterPictures([new PlaybackChapter("Opening", 0, 600, first), new PlaybackChapter("Heist", 600, 2700, second)]);
+
+        Assert.Equal([first, second], viewModel.ChapterMarks.Select(c => c.ThumbnailUrl));
+        Assert.Same(rows, viewModel.Chapters);
+        Assert.Equal([opening, heist], viewModel.Chapters);
+        Assert.Equal([heist], changed);
+        Assert.Equal(second, heist.Option.Thumbnail);
+    }
+
+    [Fact]
+    public async Task AMarkedPartsPicture_ThatComesWhileItPlays_ReachesTheSeekBar_AndKeepsThePill()
+    {
+        var viewModel = await PlayingAsync();
+        At(Intro.StartSeconds + 1);
+        Assert.True(viewModel.HasSkipPrompt);
+        var picture = new Uri("https://images.example.test/intro.webp");
+
+        Playback.RaiseMarkers([Intro with { ThumbnailUrl = picture }, Credits]);
+
+        Assert.Equal(picture, viewModel.SeekBarMarkers[0].ThumbnailUrl);
+        Assert.True(viewModel.HasSkipPrompt);
     }
 
     // As the web's findActiveChapterIndex: from its start up to its end, nothing before the first or in a gap.

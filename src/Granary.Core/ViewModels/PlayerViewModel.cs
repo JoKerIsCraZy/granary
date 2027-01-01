@@ -328,6 +328,7 @@ public sealed partial class PlayerViewModel : ObservableObject, IDisposable
         playback.StatusChanged += OnPlaybackStatusChanged;
         playback.TracksChanged += OnTracksChanged;
         playback.MarkersChanged += OnMarkersChanged;
+        playback.ChaptersChanged += OnChaptersChanged;
         playback.TrickplayChanged += OnTrickplayChanged;
         playback.NoticeRaised += OnNoticeRaised;
         playback.PlanChangeChanged += OnPlaybackPlanChanged;
@@ -593,6 +594,7 @@ public sealed partial class PlayerViewModel : ObservableObject, IDisposable
         playback.StatusChanged -= OnPlaybackStatusChanged;
         playback.TracksChanged -= OnTracksChanged;
         playback.MarkersChanged -= OnMarkersChanged;
+        playback.ChaptersChanged -= OnChaptersChanged;
         playback.TrickplayChanged -= OnTrickplayChanged;
         playback.NoticeRaised -= OnNoticeRaised;
         playback.PlanChangeChanged -= OnPlaybackPlanChanged;

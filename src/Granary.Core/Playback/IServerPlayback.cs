@@ -161,7 +161,7 @@ public interface IServerPlayback : IAsyncDisposable
     /// </summary>
     IReadOnlyList<PlaybackMarker> Markers { get; }
 
-    /// <summary>Raised on the UI thread when the server named markers of the playing file it had not named before.</summary>
+    /// <summary>Raised on the UI thread when the server named markers of the playing file it had not named before, or has a new picture of one.</summary>
     event EventHandler? MarkersChanged;
 
     /// <summary>
@@ -173,6 +173,9 @@ public interface IServerPlayback : IAsyncDisposable
 
     /// <summary>The chapters of the file that plays, in source seconds (11.3); empty without.</summary>
     IReadOnlyList<PlaybackChapter> Chapters { get; }
+
+    /// <summary>Raised on the UI thread when the server has more of the playing file's chapters: a picture it took meanwhile.</summary>
+    event EventHandler? ChaptersChanged;
 
     /// <summary>Seek-bar previews of the file that plays (11.4); null without, or until they are read.</summary>
     PlayerTrickplay? Trickplay { get; }

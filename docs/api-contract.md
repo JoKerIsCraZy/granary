@@ -3248,7 +3248,10 @@ way, its `source`, `provider` and `confidence` included: a marker a person set i
 
 During playback, the per-session control socket can push `markers_updated` (see
 [8.9](#89-control-socket-optional)); Android re-reads `getWatchState(file_id)` after a reconnect or a
-replan to another file.
+replan to another file. `marker_thumbnail_ready` (`{ session_id, file_id, kind, start_seconds, end_seconds,
+thumbnail_url, thumbnail_thumbhash?, thumbnail_capture_seconds }`) brings a segment's picture once the server took it, only
+to an attempt whose start listed `marker_thumbnails_v1` in `client_features` (`chapter_thumbnail_notifier.go`), as
+Granary's does.
 
 ### 11.2 Intro-skip mode
 
@@ -3310,6 +3313,13 @@ Chapters exist only in version metadata: `WatchFileVersion.chapters[]` in `getWa
 (`silo-server/internal/apiv2/watch.go:168-176`). mpv reads container chapters itself on direct play,
 but not through HLS remux or transcode routes, so the client should use the server list.
 
+The server takes the pictures when a file plays (`playback_v3.go`, `QueuePriorityFileAtPosition`), so a file nobody
+watched before starts without them. Each one then comes over the control socket as `chapter_thumbnail_ready`
+(`{ session_id, file_id, chapter_index, thumbnail_url, thumbnail_thumbhash? }`, `file_id` a number, `chapter_index` the
+chapter's `index`), as the web player takes it (`WatchPage.tsx`, `patchChapterThumbnail`). Such an address, and a marker
+picture's (11.1), is signed for 15 minutes (30 at most). The server sends a picture only while the socket is open and never
+again, so Granary reads the watch detail again when the socket opens while pictures are missing.
+
 ### 11.4 Trickplay (optional)
 
 When a version has `trickplay_available: true`:
@@ -3321,6 +3331,10 @@ path (resolve it against the server as for other artwork, [7.10](#710-images)) o
 presigned S3 URL. Refetch after `expires_at`. Thumbnail `i` is on sheet
 `i / (cols·rows)`, column `i % cols`, row `(i % (cols·rows)) / cols`
 (`silo-server/internal/apiv2/watch_trickplay.go:60-110`). Android does not implement trickplay.
+
+The server makes previews in the background, newest files first; its task looks for new files every 15 minutes
+(`queue_seek_previews.go`), and no event says when a file has them. Granary therefore asks again every 5 minutes while
+the playing file has none, which the web player does not.
 
 A download (14) reads the previews of its manifest's `media_file_id` with the same request while the server answers and
 the watch detail lists that file with `trickplay_available`, bound to the download's account and profile as its watch
@@ -3443,8 +3457,9 @@ handshake (v2)"), the web's `player/hooks/usePlaybackRealtime.ts` and `player/re
 - Commands: `pause`, `unpause`, `play_pause`, `seek` (`position` | `position_seconds` | `seconds`), `set_volume`
   (`volume` | `level`, 0 to 1), `stop`, `terminate`, `display_message` (`title`?, `message`), `server_restarting`,
   `server_shutting_down`; also `play_media`, `set_audio_track`, `set_subtitle_track`, `plan_invalidated`, which
-  Granary does not announce. Events (`type: "event"`: `markers_updated`, `subtitle_ready`, …) Granary follows `subtitle_sync_updated` and `subtitle_timing_changed` (9.8)
-  and ignores the rest.
+  Granary does not announce. Of the events (`type: "event"`: `markers_updated`, `subtitle_ready`, …) Granary follows
+  `subtitle_sync_updated` and `subtitle_timing_changed` (9.8), `chapter_thumbnail_ready` (11.3) and
+  `marker_thumbnail_ready` (11.1), and ignores the rest.
 - Granary (`PlaybackControlLane`): a lane per session that plays, a fresh ticket per connection, back after 0.5, 1, 2,
   5, 10, then 30 s; none on a server that answers the ticket with 404, 501 or 503, and none after an administrator's
   terminate. A ticket refused with 410 `playback_session_paused_timeout` ends the lane and the playback with the
@@ -3744,6 +3759,7 @@ HDR with libplacebo. An honest, conservative first report:
   56e23561a): the server then ends a session paused past `playback.paused_session_timeout_minutes` with
   `410 playback_session_paused_timeout` on progress, replan and the control ticket (protocol v3 §6.3, silo-server
   dde5ed21c), and Granary leaves with that notice rather than the administrator's. Attempt-sticky; replans repeat it.
+- `marker_thumbnails_v1` on every start, as the web sends it: the control socket then brings marker pictures (11.1).
 - HDR facts come from the monitor the window is on (the DXGI output with the largest intersection
   with the window, read with `IDXGIOutput6::GetDesc1`; re-probe when `IDXGIFactory1::IsCurrent`
   turns false). `ColorSpace == DXGI_COLOR_SPACE_RGB_FULL_G2084_NONE_P2020` means HDR10/PQ output is

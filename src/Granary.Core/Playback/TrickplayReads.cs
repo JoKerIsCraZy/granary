@@ -8,8 +8,9 @@ namespace Granary.Core.Playback;
 /// <summary>
 /// The reads of one file's seek-bar previews (docs/api-contract.md, 11.4), as the web player keeps them: read once, and
 /// again 5 minutes before their addresses expire, or a minute after a failure that may pass. A stream's
-/// (<see cref="ServerPlayback"/>) and a download's while the server answers (<c>LocalPlayback</c>) share them. Disposing
-/// ends them: a read on its way is called off, is not taken and starts no other.
+/// (<see cref="ServerPlayback"/>) and a download's while the server answers (<c>LocalPlayback</c>) share them. A stream's
+/// go on asking while the server has none: it makes them in the background, perhaps while the file plays. Disposing ends
+/// them: a read on its way is called off, is not taken and starts no other.
 /// </summary>
 public sealed class TrickplayReads : IDisposable
 {
@@ -19,11 +20,15 @@ public sealed class TrickplayReads : IDisposable
     /// <summary>The soonest read again, and the wait after a failure that may pass.</summary>
     public static readonly TimeSpan Retry = TimeSpan.FromMinutes(1);
 
+    /// <summary>How long after the server had none a stream asks again; the server queues new files every 15 minutes.</summary>
+    public static readonly TimeSpan WhileNone = TimeSpan.FromMinutes(5);
+
     private readonly Func<CancellationToken, Task<PlayerTrickplay?>> _read;
     private readonly Action<PlayerTrickplay> _take;
     private readonly IUiDispatcher _dispatcher;
     private readonly TimeProvider _time;
     private readonly ILogger _logger;
+    private readonly TimeSpan? _whileNone;
 
     // Calls off the read on its way once the reads end: nobody needs its answer.
     private readonly CancellationTokenSource _cancel = new();
@@ -32,18 +37,31 @@ public sealed class TrickplayReads : IDisposable
 
     /// <param name="read">Reads the previews; null when they cannot be shown.</param>
     /// <param name="take">Gets each read's previews, on the UI thread.</param>
+    /// <param name="whileNone">How long after the server had none, or none that can be shown, to ask again; null to leave it at that.</param>
     public TrickplayReads(Func<CancellationToken, Task<PlayerTrickplay?>> read, Action<PlayerTrickplay> take, IUiDispatcher dispatcher,
-        TimeProvider time, ILogger logger)
+        TimeProvider time, ILogger logger, TimeSpan? whileNone = null)
     {
         _read = read;
         _take = take;
         _dispatcher = dispatcher;
         _time = time;
         _logger = logger;
+        _whileNone = whileNone;
     }
 
     /// <summary>The first read; those after it follow by themselves.</summary>
-    public void Start() => _ = ReadAsync();
+    /// <param name="available">Whether the watch detail lists previews: without them the first read waits as after a 404.</param>
+    public void Start(bool available = true)
+    {
+        if (available)
+        {
+            _ = ReadAsync();
+        }
+        else
+        {
+            ReadAgain(_whileNone);
+        }
+    }
 
     public void Dispose()
     {
@@ -70,7 +88,7 @@ public sealed class TrickplayReads : IDisposable
         try
         {
             trickplay = await _read(cancellationToken).ConfigureAwait(false);
-            again = trickplay is null ? null : Max(trickplay.ExpiresAt - _time.GetUtcNow() - RefreshMargin, Retry);
+            again = trickplay is null ? _whileNone : Max(trickplay.ExpiresAt - _time.GetUtcNow() - RefreshMargin, Retry);
         }
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
         {
@@ -79,8 +97,8 @@ public sealed class TrickplayReads : IDisposable
         }
         catch (SiloApiException ex) when (ex.Status == 404)
         {
-            // The file has no previews after all.
-            again = null;
+            // The file has no previews, or none yet.
+            again = _whileNone;
         }
         catch (ProfileChangedException)
         {
@@ -119,8 +137,13 @@ public sealed class TrickplayReads : IDisposable
                 return;
             }
         }
+        ReadAgain(again);
+    }
+
+    private void ReadAgain(TimeSpan? after)
+    {
         _refresh?.Dispose();
-        _refresh = again is { } wait
+        _refresh = after is { } wait
             ? _time.CreateTimer(_ => _dispatcher.Post(() =>
             {
                 if (!_ended)

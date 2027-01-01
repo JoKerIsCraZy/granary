@@ -5,6 +5,7 @@ using Granary.Core.Api;
 using Granary.Core.Api.Playback;
 using Granary.Core.Api.Settings;
 using Granary.Core.Api.Subtitles;
+using Granary.Core.Artwork;
 using Granary.Core.Texts;
 using Granary.Core.ViewModels;
 using Microsoft.Extensions.Logging;
@@ -121,8 +122,10 @@ public sealed partial class ServerPlayback : IServerPlayback
         ServerPlaybackOptions? options = null,
         Func<PlaybackControlLane>? controlLanes = null,
         SubtitleSyncApi? subtitleSync = null,
-        AudioDelay? audioDelay = null)
+        AudioDelay? audioDelay = null,
+        IArtworkPrefetcher? artwork = null)
     {
+        _artwork = artwork;
         _starter = starter;
         _api = api;
         _preferences = preferences;

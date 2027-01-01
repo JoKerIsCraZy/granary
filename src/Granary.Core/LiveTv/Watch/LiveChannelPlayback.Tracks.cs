@@ -155,6 +155,12 @@ public sealed partial class LiveChannelPlayback
 
     public IReadOnlyList<PlaybackChapter> Chapters => [];
 
+    event EventHandler? IServerPlayback.ChaptersChanged
+    {
+        add { }
+        remove { }
+    }
+
     public PlayerTrickplay? Trickplay => null;
 
     event EventHandler? IServerPlayback.TrickplayChanged

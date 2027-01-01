@@ -180,6 +180,22 @@ public sealed class ServerPlaybackMarkerTests
     }
 
     [Fact]
+    public async Task ASaveThatLeavesAPartAlone_KeepsItsPicture()
+    {
+        _fixture.Silo.On(HttpMethod.Put, "api/v2/markers/files/42", Ok("""
+            { "file_id": "42", "intro": { "start_seconds": 0, "end_seconds": 90 }, "credits": {}, "recap": {}, "preview": {},
+              "marker_segments": [ { "kind": "intro", "start_seconds": 0, "end_seconds": 90 } ] }
+            """));
+        var playback = await _fixture.PlayingAsync();
+        var picture = Assert.Single(playback.Markers).ThumbnailUrl;
+        Assert.NotNull(picture);
+
+        await playback.SaveMarkersAsync(new Dictionary<string, WatchMarker?> { [WatchMarkerKinds.Credits] = null }, TestContext.Current.CancellationToken);
+
+        Assert.Equal(picture, Assert.Single(playback.Markers).ThumbnailUrl);
+    }
+
+    [Fact]
     public async Task ARefusedSave_Throws_AndKeepsTheMarkers()
     {
         _fixture.Silo.On(HttpMethod.Put, "api/v2/markers/files/42", ScriptedSilo.Problem(403, "forbidden"));
