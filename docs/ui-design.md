@@ -356,9 +356,9 @@ View models build `MediaCard`s with the texts already worded; the controls only 
   web's PageBack, a 36 px glass disc with a chevron at its top left; the sidebar's own pages have none, and neither
   has a Watch Party room, whose way out is Leave. Back (Alt+Left, the mouse's back button) still leads from them to
   Home.
-  Between a title's page and any other the sidebar changes its width with the page; the old page then goes at once,
-  the pane moves over the empty page, and the new page fades in (160 ms) once the pane stands, instead of the old page
-  squeezing while the pane moved and the new one sliding in after it.
+  Between a title's page and any other the sidebar changes its width with the page; the new page is then there at once, at
+  its full width and without the frame's slide, and only the pane moves beside it. Hidden until the pane stood, the page
+  stayed empty for half a second on every way back.
 - A plugin's page (`PluginAppPage`), from the sidebar's Apps: the page alone, from the sidebar to the window's edges, as the
   web hands it the whole tab. A 40 px ring in the middle until it shows; one that does not open says "Unable to open the
   plugin. Please try again." in muted text there, over Retry. Its links to other sites open in the browser; its links

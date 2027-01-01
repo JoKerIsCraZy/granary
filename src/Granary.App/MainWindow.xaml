@@ -77,8 +77,6 @@
             IsPaneVisible="False"
             PaneOpening="OnPaneOpening"
             PaneClosing="OnPaneClosing"
-            PaneOpened="OnPaneSettled"
-            PaneClosed="OnPaneSettled"
             ItemInvoked="OnItemInvoked">
             <NavigationView.PaneCustomContent>
                 <!--
