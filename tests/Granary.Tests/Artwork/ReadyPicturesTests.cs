@@ -115,4 +115,8 @@ public sealed class ReadyPicturesTests
     [InlineData(99, false)]
     public void APicture_ServesCardsUpToATenthWider_AndDownToHalfAsWide(double width, bool serves) =>
         Assert.Equal(serves, Ready("one", 200).Serves(width));
+
+    [Fact]
+    public void ANegativeBudget_IsRefused() =>
+        Assert.Throws<ArgumentOutOfRangeException>(() => new ReadyPictures<object>(-1));
 }

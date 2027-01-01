@@ -44,6 +44,9 @@ public sealed class ReadyPictures<TPicture>(long capacityBytes)
 {
     private readonly Dictionary<(string Identity, bool IsWide), LinkedListNode<Entry>> _entries = [];
     private readonly LinkedList<Entry> _recent = new();
+    private readonly long _capacity = capacityBytes >= 0
+        ? capacityBytes
+        : throw new ArgumentOutOfRangeException(nameof(capacityBytes), capacityBytes, "A budget of memory is not negative.");
     private long _size;
 
     /// <summary>The picture of <paramref name="url"/>, whatever its size (<see cref="ReadyPicture{TPicture}.Serves"/>), or null.</summary>
@@ -70,7 +73,7 @@ public sealed class ReadyPictures<TPicture>(long capacityBytes)
         }
         _entries[key] = _recent.AddFirst(new Entry(key, ready, bytes));
         _size += bytes;
-        while (_size > capacityBytes)
+        while (_size > _capacity)
         {
             Remove(_recent.Last!);
         }

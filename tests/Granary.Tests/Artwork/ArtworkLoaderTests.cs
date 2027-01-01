@@ -200,6 +200,7 @@ public sealed class ArtworkLoaderTests : IAsyncDisposable
     [InlineData("library-posters/7.webp", null)]
     [InlineData("library-posters/7.webp", "max-age=14400")]
     [InlineData("movies/949/poster/w342.ab12.webp", "no-store")]
+    [InlineData("movies/949/poster/w342.ab12.webp", "no-store, immutable")]
     public async Task AnImageThatCanBeReplaced_OrMayNotBeStored_StaysOffTheDisk(string key, string? cacheControl)
     {
         _server.CacheControl = cacheControl;

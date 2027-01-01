@@ -376,11 +376,12 @@ public sealed class ArtworkLoader : IArtworkPrefetcher, IDisposable
         return new Download(data, IsImmutable(url, response.Headers.CacheControl));
     }
 
-    // The server says so, or the name does and nothing speaks against it: object storage hands out what was stored before Silo
+    // The server says so, or the name does, and nothing speaks against it: object storage hands out what was stored before Silo
     // Server 0.24 without a word on caching, and those posters were downloaded again after every start.
     private static bool IsImmutable(Uri url, CacheControlHeaderValue? caching) =>
-        caching?.Extensions.Any(e => string.Equals(e.Name, "immutable", StringComparison.OrdinalIgnoreCase)) == true
-        || (caching is not ({ NoCache: true } or { NoStore: true }) && ArtworkCacheKey.IsRevisioned(url));
+        caching is not ({ NoCache: true } or { NoStore: true })
+        && (caching?.Extensions.Any(e => string.Equals(e.Name, "immutable", StringComparison.OrdinalIgnoreCase)) == true
+            || ArtworkCacheKey.IsRevisioned(url));
 
     // Object storage may label images generically; anything else (an HTML error page, JSON) is no image.
     private static bool IsImageType(string? mediaType) =>

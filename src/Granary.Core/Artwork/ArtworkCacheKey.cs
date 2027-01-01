@@ -43,6 +43,10 @@ public static class ArtworkCacheKey
     public static bool IsRevisioned(Uri url)
     {
         ArgumentNullException.ThrowIfNull(url);
+        if (!url.IsAbsoluteUri)
+        {
+            return false;
+        }
         string[] segments = url.AbsolutePath.Split('/');
         if (segments.Length < 2 || !ImageTypes.Contains(segments[^2]))
         {
@@ -54,7 +58,7 @@ public static class ArtworkCacheKey
     }
 
     /// <summary>What an image is known by: its address without the signature when it can never change, else the whole address.</summary>
-    public static string IdentityOf(Uri url) => IsRevisioned(url) ? From(url) : url.AbsoluteUri;
+    public static string IdentityOf(Uri url) => IsRevisioned(url) ? From(url) : url.IsAbsoluteUri ? url.AbsoluteUri : url.OriginalString;
 
     private static bool IsSize(string variant) =>
         variant == "original" || (variant.Length > 1 && variant[0] == 'w' && variant.AsSpan(1).IndexOfAnyExceptInRange('0', '9') < 0);

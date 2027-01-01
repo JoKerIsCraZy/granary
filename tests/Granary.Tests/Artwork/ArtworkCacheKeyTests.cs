@@ -84,4 +84,13 @@ public sealed class ArtworkCacheKeyTests
     {
         Assert.Throws<ArgumentException>(() => ArtworkCacheKey.From(new Uri("/api/v2/artwork/k.webp", UriKind.Relative)));
     }
+
+    [Fact]
+    public void AnAddressWithoutAServer_IsNotRevisioned_AndKnownAsItIs()
+    {
+        var url = new Uri("movies/949/poster/w342.ab12.webp", UriKind.Relative);
+
+        Assert.False(ArtworkCacheKey.IsRevisioned(url));
+        Assert.Equal("movies/949/poster/w342.ab12.webp", ArtworkCacheKey.IdentityOf(url));
+    }
 }

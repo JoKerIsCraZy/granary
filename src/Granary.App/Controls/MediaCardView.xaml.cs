@@ -1210,7 +1210,7 @@ public sealed partial class MediaCardView : UserControl
                 OnLocalArtworkFailed);
             return;
         }
-        if (_artworkUrl is not { } url)
+        if (_artworkUrl is not { IsAbsoluteUri: true } url)
         {
             return;
         }
