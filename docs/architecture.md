@@ -1296,8 +1296,10 @@ A title plays through one `ServerPlayback` (Granary.Core) per start of the playe
   never becomes a progress report. The gamepad's D-pad and triggers already preview and commit once, so their
   existing timing stays in effect. Watch Parties, downloads and direct files keep their own seek paths.
 - **Chapter and marker pictures** (11.3, 11.1): the server takes them once a file plays. Those made by the first frame
-  come with the read that follows it, each later one with a control lane event (`ServerPlayback.Pictures.cs`). A read
-  keeps the pictures already here, whose signed addresses are others with every read. The Chapters menu keeps its
+  come with the read that follows it, each later one with a control lane event (`ServerPlayback.Pictures.cs`), which is
+  fetched into the artwork cache at once: its address expires long before some are shown. When the lane opens again while
+  pictures are missing, the file is read again, as nothing sends those it missed. A read's addresses replace older ones, and
+  a picture it does not have yet stays. The Chapters menu keeps its
   rows (`ChapterRow`) and only changes what they show, so the focus stays, and an open bubble shows the new picture at once.
 - **Seek-bar previews** (11.4): for a file with `trickplay_available`, the manifest is read after its first frame and
   again 5 minutes before its sheets expire (a minute after a transient failure). A stream whose file has none, or gets a

@@ -32,7 +32,7 @@ public sealed partial class ServerPlayback
         // The answer is the file's markers as they are now: the skip pills and the seek bar take them at once.
         var before = Markers;
         _markerSaves++;
-        _readMarkers = (fileId, PlaybackMarker.Of(saved.AsVersion(fileId), context.Server.BaseUri));
+        _readMarkers = (fileId, WithKnownPictures(PlaybackMarker.Of(saved.AsVersion(fileId), context.Server.BaseUri)));
         _logger.LogInformation("Saved {Count} marker change(s) for the playing file", changes.Count);
         if (!before.SequenceEqual(Markers))
         {
@@ -52,52 +52,58 @@ public sealed partial class ServerPlayback
         {
             return;
         }
-        _ = ReadAsync(version.FileId);
+        _ = ReadVersionAsync(context, version.FileId);
+    }
 
-        async Task ReadAsync(string fileId)
+    // A picture the server sent while an answer was on its way is not in that answer: the same part keeps it.
+    private IReadOnlyList<PlaybackMarker> WithKnownPictures(IReadOnlyList<PlaybackMarker> markers)
+    {
+        var known = Markers;
+        return [.. markers.Select(m => m.ThumbnailUrl is null ? m with { ThumbnailUrl = known.FirstOrDefault(k => k == m)?.ThumbnailUrl } : m)];
+    }
+
+    // The file's markers and chapters as the server has them now.
+    private async Task ReadVersionAsync(PlaybackContext context, string fileId)
+    {
+        int saves = _markerSaves;
+        WatchFileVersion? version;
+        try
         {
-            int saves = _markerSaves;
-            WatchFileVersion? version;
-            try
-            {
-                version = await _starter.ReadVersionAsync(context, fileId, CancellationToken.None);
-            }
-            catch (Exception ex) when (ApiFailureText.IsRequestFailure(ex))
-            {
-                _logger.LogInformation("The markers of the playing file could not be read again: {Failure}", ApiFailureText.Describe(ex));
-                return;
-            }
-            catch (Exception ex)
-            {
-                // Nobody waits for this read: what it did not expect is logged, and playback goes on.
-                _logger.LogError(ex, "Reading the markers of the playing file failed unexpectedly");
-                return;
-            }
-            if (version is null)
-            {
-                return;
-            }
-            _dispatcher.Post(() =>
-            {
-                if (_stopping)
-                {
-                    return;
-                }
-                TakeChapters(version);
-                if (saves != _markerSaves)
-                {
-                    return;
-                }
-                var before = Markers;
-                // A picture the server sent while this read was on its way is not in it.
-                _readMarkers = (fileId, [.. PlaybackMarker.Of(version, context.Server.BaseUri)
-                    .Select(m => m.ThumbnailUrl is null ? m with { ThumbnailUrl = before.FirstOrDefault(b => b == m)?.ThumbnailUrl } : m)]);
-                // A renewed picture counts too: the seek bar shows it, and the signed address of the one before expires.
-                if (!before.SequenceEqual(Markers) || !before.Select(m => m.ThumbnailUrl).SequenceEqual(Markers.Select(m => m.ThumbnailUrl)))
-                {
-                    MarkersChanged?.Invoke(this, EventArgs.Empty);
-                }
-            });
+            version = await _starter.ReadVersionAsync(context, fileId, CancellationToken.None);
         }
+        catch (Exception ex) when (ApiFailureText.IsRequestFailure(ex))
+        {
+            _logger.LogInformation("The markers of the playing file could not be read again: {Failure}", ApiFailureText.Describe(ex));
+            return;
+        }
+        catch (Exception ex)
+        {
+            // Nobody waits for this read: what it did not expect is logged, and playback goes on.
+            _logger.LogError(ex, "Reading the markers of the playing file failed unexpectedly");
+            return;
+        }
+        if (version is null)
+        {
+            return;
+        }
+        _dispatcher.Post(() =>
+        {
+            if (_stopping)
+            {
+                return;
+            }
+            TakeChapters(version);
+            if (saves != _markerSaves || PlayingVersion?.FileId != fileId)
+            {
+                return;
+            }
+            var before = Markers;
+            _readMarkers = (fileId, WithKnownPictures(PlaybackMarker.Of(version, context.Server.BaseUri)));
+            // A renewed picture counts too: the seek bar shows it, and the signed address of the one before expires.
+            if (!before.SequenceEqual(Markers) || !before.Select(m => m.ThumbnailUrl).SequenceEqual(Markers.Select(m => m.ThumbnailUrl)))
+            {
+                MarkersChanged?.Invoke(this, EventArgs.Empty);
+            }
+        });
     }
 }

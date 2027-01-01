@@ -44,7 +44,11 @@ public sealed class ServerPlaybackPictureTests
         $$"""{ "session_id": "{{session}}", "file_id": {{fileId}}, "chapter_index": {{chapter}}, "thumbnail_url": "{{url}}", "thumbnail_thumbhash": "sent" }""",
         session);
 
-    private async Task<ServerPlayback> WithLaneAsync()
+    private static string IntroPicture => Event("marker_thumbnail_ready", $$"""
+        { "session_id": "{{Session}}", "file_id": 42, "kind": "intro", "start_seconds": 0, "end_seconds": 90, "thumbnail_url": "/api/v2/artwork/intro" }
+        """);
+
+    private async Task<ServerPlayback> WithLaneAsync(bool untilFirstFrame = false)
     {
         _fixture.Silo.On(HttpMethod.Post, TicketPath, ScriptedSilo.Json(HttpStatusCode.OK,
             """{ "ticket": "t0k3n", "expires_in": 30, "max_connection_seconds": 14400, "protocol": "silo.playback-control.v2" }"""));
@@ -54,10 +58,18 @@ public sealed class ServerPlaybackPictureTests
             _sockets.Add(socket);
             return socket;
         }, _fixture.Time, _fixture.Logs.For<PlaybackControlLane>());
-        var playback = await _fixture.PlayingAsync();
+        var playback = await _fixture.StartAsync();
         await Until(() => _sockets.Count == 1 && _sockets[0].Sent.Count == 1, "the lane's hello");
+        if (!untilFirstFrame)
+        {
+            _fixture.Engine.RaiseState(Frame(12.5));
+            await Until(() => Reads == 2, "the read after the first frame");
+        }
         return playback;
     }
+
+    // How often the file's watch detail was asked for: once to start, once after the first frame.
+    private int Reads => _fixture.Silo.SentTo(HttpMethod.Get, WatchPath).Count;
 
     [Fact]
     public async Task AChaptersPicture_MadeWhileTheFilePlays_IsTakenAtOnce()
@@ -74,6 +86,8 @@ public sealed class ServerPlaybackPictureTests
             [new PlaybackChapter("Opening", 0, 300, null), new PlaybackChapter("Heist", 300, 900, On("/api/v2/artwork/heist?exp=1&sig=a"), "sent")],
             playback.Chapters);
         Assert.Single(_sockets[0].Sent);
+        // Its address is good for a quarter of an hour only, so the picture itself is fetched now.
+        Assert.Equal([On("/api/v2/artwork/heist?exp=1&sig=a")], _fixture.Artwork.Urls);
     }
 
     [Fact]
@@ -94,6 +108,7 @@ public sealed class ServerPlaybackPictureTests
 
         Assert.Equal(1, changes);
         Assert.Equal([null, On("/api/v2/artwork/heist")], playback.Chapters.Select(c => c.ThumbnailUrl));
+        Assert.DoesNotContain(On("/api/v2/artwork/a"), _fixture.Artwork.Urls);
     }
 
     [Fact]
@@ -112,23 +127,41 @@ public sealed class ServerPlaybackPictureTests
     }
 
     [Fact]
-    public async Task AReadOnItsWay_KeepsThePictureThatCameMeanwhile_AndTheAddressesAlreadyShown()
+    public async Task AReadOnItsWay_KeepsThePicturesThatCameMeanwhile_AndBringsTheNewestAddresses()
     {
         var reread = new TaskCompletionSource();
-        _fixture.Silo.On(HttpMethod.Get, WatchPath, Ok(WithChapters(openingPicture: "/api/v2/artwork/opening?sig=old")),
-            After(reread.Task, Ok(WithChapters(openingPicture: "/api/v2/artwork/opening?sig=new"))));
-        await using var playback = await WithLaneAsync();
+        string read = WithChapters(openingPicture: "/api/v2/artwork/opening?sig=new").Replace("https://images.example.test/intro.webp", "", StringComparison.Ordinal);
+        _fixture.Silo.On(HttpMethod.Get, WatchPath, Ok(WithChapters(openingPicture: "/api/v2/artwork/opening?sig=old")), After(reread.Task, Ok(read)));
+        await using var playback = await WithLaneAsync(untilFirstFrame: true);
         int changes = 0;
         playback.ChaptersChanged += (_, _) => changes++;
         _sockets[0].Push(ChapterPicture(2, "/api/v2/artwork/heist"));
-        await Until(() => changes == 1, "the picture is taken");
-
-        reread.SetResult();
-        await Until(() => _fixture.Silo.SentTo(HttpMethod.Get, WatchPath).Count == 2, "the file is read again");
-        await Task.Delay(50, TestContext.Current.CancellationToken);
-
+        _sockets[0].Push(IntroPicture);
+        await Until(() => playback.Markers[0].ThumbnailUrl == On("/api/v2/artwork/intro"), "the pictures are taken");
         Assert.Equal(1, changes);
-        Assert.Equal([On("/api/v2/artwork/opening?sig=old"), On("/api/v2/artwork/heist")], playback.Chapters.Select(c => c.ThumbnailUrl));
+
+        _fixture.Engine.RaiseState(Frame(12.5));
+        reread.SetResult();
+        await Until(() => changes == 2, "the read is taken");
+
+        Assert.Equal([On("/api/v2/artwork/opening?sig=new"), On("/api/v2/artwork/heist")], playback.Chapters.Select(c => c.ThumbnailUrl));
+        Assert.Equal(On("/api/v2/artwork/intro"), Assert.Single(playback.Markers).ThumbnailUrl);
+    }
+
+    [Fact]
+    public async Task PicturesMadeWhileTheLaneWasGone_AreReadOnceItIsBack()
+    {
+        _fixture.Silo.On(HttpMethod.Get, WatchPath, Ok(WithChapters()), Ok(WithChapters()),
+            Ok(WithChapters(openingPicture: "/api/v2/artwork/opening", heistPicture: "/api/v2/artwork/heist")));
+        await using var playback = await WithLaneAsync();
+
+        await LoseTheLaneAsync(1);
+        await Until(() => playback.Chapters.All(c => c.ThumbnailUrl is not null), "the pictures are read");
+        Assert.Equal(3, Reads);
+
+        // Nothing is missing any more, so the next time asks for nothing.
+        await LoseTheLaneAsync(2);
+        Assert.Equal(3, Reads);
     }
 
     [Fact]
@@ -144,13 +177,15 @@ public sealed class ServerPlaybackPictureTests
         _sockets[0].Push(Event("marker_thumbnail_ready", $$"""
             { "session_id": "{{Session}}", "file_id": 42, "kind": "credits", "start_seconds": 0, "end_seconds": 90, "thumbnail_url": "/api/v2/artwork/no" }
             """));
-        _sockets[0].Push(Event("marker_thumbnail_ready", $$"""
-            { "session_id": "{{Session}}", "file_id": 42, "kind": "intro", "start_seconds": 0, "end_seconds": 90, "thumbnail_url": "/api/v2/artwork/intro" }
-            """));
+        _sockets[0].Push(IntroPicture);
         await Until(() => changes > 0, "the picture is taken");
 
         Assert.Equal(1, changes);
         Assert.Equal(On("/api/v2/artwork/intro"), Assert.Single(playback.Markers).ThumbnailUrl);
+        Assert.Equal([On("/api/v2/artwork/intro")], _fixture.Artwork.Urls);
+        // The server sends these only to a start that asked for them.
+        Assert.Contains("marker_thumbnails_v1",
+            _fixture.Body(HttpMethod.Post, StartPath).GetProperty("client_features").EnumerateArray().Select(f => f.GetString()));
     }
 
     [Fact]
@@ -194,6 +229,20 @@ public sealed class ServerPlaybackPictureTests
         await _fixture.AdvanceAsync(TrickplayReads.WhileNone * 3);
 
         Assert.Empty(_fixture.Silo.SentTo(HttpMethod.Get, TrickplayPath));
+    }
+
+    // The server closes the lane, and a new one says hello: its wait starts on another thread, so the clock moves until it did.
+    private async Task LoseTheLaneAsync(int times)
+    {
+        _sockets[^1].Close();
+        await Until(() =>
+        {
+            if (_sockets.Count <= times)
+            {
+                _fixture.Time.Advance(TimeSpan.FromSeconds(1));
+            }
+            return _sockets.Count > times && _sockets[times].Sent.Count == 1;
+        }, "the lane is back");
     }
 
     // The wait starts only once the answer before it is taken, which happens on another thread: the clock moves until it did.

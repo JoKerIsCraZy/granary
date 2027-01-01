@@ -35,12 +35,9 @@ public sealed class TrickplayReads : IDisposable
     private ITimer? _refresh;
     private bool _ended;
 
-    // Whether the server has previews, as far as is known: the watch detail's word at first, then the last read's.
-    private bool _available;
-
     /// <param name="read">Reads the previews; null when they cannot be shown.</param>
     /// <param name="take">Gets each read's previews, on the UI thread.</param>
-    /// <param name="whileNone">How long after the server had none to ask again; null to leave it at that.</param>
+    /// <param name="whileNone">How long after the server had none, or none that can be shown, to ask again; null to leave it at that.</param>
     public TrickplayReads(Func<CancellationToken, Task<PlayerTrickplay?>> read, Action<PlayerTrickplay> take, IUiDispatcher dispatcher,
         TimeProvider time, ILogger logger, TimeSpan? whileNone = null)
     {
@@ -56,7 +53,6 @@ public sealed class TrickplayReads : IDisposable
     /// <param name="available">Whether the watch detail lists previews: without them the first read waits as after a 404.</param>
     public void Start(bool available = true)
     {
-        _available = available;
         if (available)
         {
             _ = ReadAsync();
@@ -89,12 +85,10 @@ public sealed class TrickplayReads : IDisposable
         var cancellationToken = _cancel.Token;
         TimeSpan? again;
         PlayerTrickplay? trickplay = null;
-        bool available = _available;
         try
         {
             trickplay = await _read(cancellationToken).ConfigureAwait(false);
-            available = true;
-            again = trickplay is null ? null : Max(trickplay.ExpiresAt - _time.GetUtcNow() - RefreshMargin, Retry);
+            again = trickplay is null ? _whileNone : Max(trickplay.ExpiresAt - _time.GetUtcNow() - RefreshMargin, Retry);
         }
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
         {
@@ -104,7 +98,6 @@ public sealed class TrickplayReads : IDisposable
         catch (SiloApiException ex) when (ex.Status == 404)
         {
             // The file has no previews, or none yet.
-            available = false;
             again = _whileNone;
         }
         catch (ProfileChangedException)
@@ -116,7 +109,7 @@ public sealed class TrickplayReads : IDisposable
         catch (Exception ex) when (ApiFailureText.IsRequestFailure(ex))
         {
             _logger.LogInformation("The seek-bar previews could not be read: {Failure}", ApiFailureText.Describe(ex));
-            again = !PlaybackProgress.IsTransient(ex) ? null : available ? Retry : _whileNone;
+            again = PlaybackProgress.IsTransient(ex) ? Retry : null;
         }
         catch (Exception ex)
         {
@@ -124,18 +117,17 @@ public sealed class TrickplayReads : IDisposable
             _logger.LogError(ex, "Reading the seek-bar previews failed unexpectedly");
             again = null;
         }
-        _dispatcher.Post(() => Take(trickplay, available, again));
+        _dispatcher.Post(() => Take(trickplay, again));
 
         static TimeSpan Max(TimeSpan a, TimeSpan b) => a > b ? a : b;
     }
 
-    private void Take(PlayerTrickplay? trickplay, bool available, TimeSpan? again)
+    private void Take(PlayerTrickplay? trickplay, TimeSpan? again)
     {
         if (_ended)
         {
             return;
         }
-        _available = available;
         if (trickplay is not null)
         {
             _take(trickplay);

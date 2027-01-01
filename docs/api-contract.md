@@ -3249,7 +3249,9 @@ way, its `source`, `provider` and `confidence` included: a marker a person set i
 During playback, the per-session control socket can push `markers_updated` (see
 [8.9](#89-control-socket-optional)); Android re-reads `getWatchState(file_id)` after a reconnect or a
 replan to another file. `marker_thumbnail_ready` (`{ session_id, file_id, kind, start_seconds, end_seconds,
-thumbnail_url, thumbnail_thumbhash?, thumbnail_capture_seconds }`) brings a segment's picture once the server took it.
+thumbnail_url, thumbnail_thumbhash?, thumbnail_capture_seconds }`) brings a segment's picture once the server took it, only
+to an attempt whose start listed `marker_thumbnails_v1` in `client_features` (`chapter_thumbnail_notifier.go`), as
+Granary's does.
 
 ### 11.2 Intro-skip mode
 
@@ -3314,7 +3316,9 @@ but not through HLS remux or transcode routes, so the client should use the serv
 The server takes the pictures when a file plays (`playback_v3.go`, `QueuePriorityFileAtPosition`), so a file nobody
 watched before starts without them. Each one then comes over the control socket as `chapter_thumbnail_ready`
 (`{ session_id, file_id, chapter_index, thumbnail_url, thumbnail_thumbhash? }`, `file_id` a number, `chapter_index` the
-chapter's `index`), as the web player takes it (`WatchPage.tsx`, `patchChapterThumbnail`).
+chapter's `index`), as the web player takes it (`WatchPage.tsx`, `patchChapterThumbnail`). Such an address, and a marker
+picture's (11.1), is signed for 15 minutes (30 at most). The server sends a picture only while the socket is open and never
+again, so Granary reads the watch detail again when the socket opens while pictures are missing.
 
 ### 11.4 Trickplay (optional)
 
@@ -3755,6 +3759,7 @@ HDR with libplacebo. An honest, conservative first report:
   56e23561a): the server then ends a session paused past `playback.paused_session_timeout_minutes` with
   `410 playback_session_paused_timeout` on progress, replan and the control ticket (protocol v3 §6.3, silo-server
   dde5ed21c), and Granary leaves with that notice rather than the administrator's. Attempt-sticky; replans repeat it.
+- `marker_thumbnails_v1` on every start, as the web sends it: the control socket then brings marker pictures (11.1).
 - HDR facts come from the monitor the window is on (the DXGI output with the largest intersection
   with the window, read with `IDXGIOutput6::GetDesc1`; re-probe when `IDXGIFactory1::IsCurrent`
   turns false). `ColorSpace == DXGI_COLOR_SPACE_RGB_FULL_G2084_NONE_P2020` means HDR10/PQ output is

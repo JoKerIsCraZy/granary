@@ -1,6 +1,7 @@
 using System.Text.Json;
 using Granary.Core.Api.Images;
 using Granary.Core.Api.Playback;
+using Granary.Core.Artwork;
 
 namespace Granary.Core.Playback;
 
@@ -11,6 +12,8 @@ public sealed partial class ServerPlayback
 {
     // By file: what was read or sent since the watch detail the title started with.
     private readonly Dictionary<string, IReadOnlyList<WatchChapter>> _readChapters = [];
+
+    private readonly IArtworkPrefetcher? _artwork;
 
     public event EventHandler? ChaptersChanged;
 
@@ -23,8 +26,7 @@ public sealed partial class ServerPlayback
 
     private IReadOnlyList<WatchChapter> ChaptersOf(WatchFileVersion version) => _readChapters.GetValueOrDefault(version.FileId) ?? version.Chapters;
 
-    // A read of the playing file. A picture already here stays as it is: its signed address is another with every read, and
-    // one sent while the read was on its way is not in it.
+    // A read of the playing file. Its addresses are the newest; a picture sent while it was on its way is not in it and stays.
     private void TakeChapters(WatchFileVersion read)
     {
         if (PlayingVersion is not { } version || version.FileId != read.FileId)
@@ -33,7 +35,8 @@ public sealed partial class ServerPlayback
         }
         var known = ChaptersOf(version);
         KeepChapters(version, [.. read.Chapters.Select(chapter =>
-            known.FirstOrDefault(k => k.Index == chapter.Index && k.StartSeconds.Equals(chapter.StartSeconds)) is { ThumbnailUrl: not null } had
+            chapter.ThumbnailUrl is null
+            && known.FirstOrDefault(k => k.Index == chapter.Index && k.StartSeconds.Equals(chapter.StartSeconds)) is { ThumbnailUrl: not null } had
                 ? chapter with { ThumbnailUrl = had.ThumbnailUrl, ThumbnailThumbhash = had.ThumbnailThumbhash }
                 : chapter)]);
     }
@@ -48,21 +51,33 @@ public sealed partial class ServerPlayback
         }
     }
 
+    // The lane is open (again). The server sends a picture only to an open lane and never twice, so what it took while there was
+    // none is read, as Silo's Android app reads the file again then. Before the first frame, the read after it does that.
+    private void OnControlLaneOpened(string sessionId) => _dispatcher.Post(() =>
+    {
+        if (!_stopping && _progress?.SessionId == sessionId && _context is { } context && PlayingVersion is { } version
+            && _markersAsked.Contains(version.FileId) && (Chapters.Any(c => c.ThumbnailUrl is null) || Markers.Any(m => m.ThumbnailUrl is null)))
+        {
+            _ = ReadVersionAsync(context, version.FileId);
+        }
+    });
+
     private void OnChapterPicture(JsonElement payload)
     {
-        if (PictureOfPlayingFile(payload) is not var (version, url) || !payload.TryGetProperty("chapter_index", out var value)
+        if (PictureOfPlayingFile(payload) is not var (version, url, picture) || !payload.TryGetProperty("chapter_index", out var value)
             || value.ValueKind != JsonValueKind.Number || !value.TryGetInt32(out int index))
         {
             return;
         }
         string? thumbhash = Text(payload, "thumbnail_thumbhash");
+        Fetch(picture);
         KeepChapters(version, [.. ChaptersOf(version).Select(chapter =>
             chapter.Index == index ? chapter with { ThumbnailUrl = url, ThumbnailThumbhash = thumbhash } : chapter)]);
     }
 
     private void OnMarkerPicture(JsonElement payload)
     {
-        if (PictureOfPlayingFile(payload) is not var (version, url) || Text(payload, "kind") is not { } kind
+        if (PictureOfPlayingFile(payload) is not var (version, _, picture) || Text(payload, "kind") is not { } kind
             || Seconds(payload, "start_seconds") is not { } start || Seconds(payload, "end_seconds") is not { } end)
         {
             return;
@@ -74,16 +89,20 @@ public sealed partial class ServerPlayback
         {
             return;
         }
-        var picture = ArtworkUrl.Resolve(_context!.Server.BaseUri, url);
+        Fetch(picture);
         _readMarkers = (version.FileId, [.. markers.Select(m => part.IsSamePart(m) ? m with { ThumbnailUrl = picture } : m)]);
         MarkersChanged?.Invoke(this, EventArgs.Empty);
     }
 
+    // The address in an event is good for a quarter of an hour, and the picture may first be shown long after that: it is
+    // fetched into the artwork cache now.
+    private void Fetch(Uri picture) => _artwork?.Prefetch([picture]);
+
     // The playing file and the picture's address, when the event is about that file and the address can be shown.
-    private (WatchFileVersion Version, string Url)? PictureOfPlayingFile(JsonElement payload) =>
+    private (WatchFileVersion Version, string Url, Uri Picture)? PictureOfPlayingFile(JsonElement payload) =>
         _context is { } context && PlayingVersion is { } version && Id(payload, "file_id") == version.FileId
-        && Text(payload, "thumbnail_url") is { } url && ArtworkUrl.Resolve(context.Server.BaseUri, url) is not null
-            ? (version, url)
+        && Text(payload, "thumbnail_url") is { } url && ArtworkUrl.Resolve(context.Server.BaseUri, url) is { } picture
+            ? (version, url, picture)
             : null;
 
     private static string? Text(JsonElement payload, string name) =>

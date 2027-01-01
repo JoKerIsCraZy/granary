@@ -44,7 +44,7 @@ public sealed partial class ServerPlayback
         }
         string sessionId = progress.SessionId;
         _controlLane.Follow(context.Server.BaseUri, sessionId, context.InstallationId, command => OnControlCommandAsync(sessionId, command),
-            controlEvent => OnControlEvent(sessionId, controlEvent), () => OnPausedTimeout(sessionId));
+            controlEvent => OnControlEvent(sessionId, controlEvent), () => OnPausedTimeout(sessionId), () => OnControlLaneOpened(sessionId));
     }
 
     // The lane's ticket learned that the server ended the session for staying paused too long: leave, if it still plays.

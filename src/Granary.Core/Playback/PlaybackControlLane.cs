@@ -59,10 +59,10 @@ public sealed class PlaybackControlLane : IAsyncDisposable
     /// <summary>
     /// Keeps the lane of <paramref name="sessionId"/>, ending the one of an earlier session. <paramref name="onEvent"/> gets the
     /// server's events, on the lane's thread; <paramref name="onPausedTimeout"/> is told, there too, when the server ended the
-    /// session for staying paused too long.
+    /// session for staying paused too long; <paramref name="onOpened"/>, there too, at each connection.
     /// </summary>
     public void Follow(Uri server, string sessionId, string installationId, Func<PlaybackControlCommand, Task<PlaybackControlReply>> onCommand,
-        Action<PlaybackControlEvent>? onEvent = null, Action? onPausedTimeout = null)
+        Action<PlaybackControlEvent>? onEvent = null, Action? onPausedTimeout = null, Action? onOpened = null)
     {
         ArgumentNullException.ThrowIfNull(server);
         ArgumentException.ThrowIfNullOrWhiteSpace(sessionId);
@@ -74,7 +74,7 @@ public sealed class PlaybackControlLane : IAsyncDisposable
         Cancel();
         SessionId = sessionId;
         _run = new CancellationTokenSource();
-        Running = RunAsync(server, sessionId, installationId, onCommand, onEvent, onPausedTimeout, _run.Token);
+        Running = RunAsync(server, sessionId, installationId, onCommand, onEvent, onPausedTimeout, onOpened, _run.Token);
     }
 
     /// <summary>Ends the lane and waits until its connection closed. Never throws: whatever ended the run was logged.</summary>
@@ -107,7 +107,7 @@ public sealed class PlaybackControlLane : IAsyncDisposable
     }
 
     private async Task RunAsync(Uri server, string sessionId, string installationId, Func<PlaybackControlCommand, Task<PlaybackControlReply>> onCommand,
-        Action<PlaybackControlEvent>? onEvent, Action? onPausedTimeout, CancellationToken cancellationToken)
+        Action<PlaybackControlEvent>? onEvent, Action? onPausedTimeout, Action? onOpened, CancellationToken cancellationToken)
     {
         int attempt = 0;
         while (!cancellationToken.IsCancellationRequested)
@@ -116,8 +116,11 @@ public sealed class PlaybackControlLane : IAsyncDisposable
             DateTimeOffset? openedAt = null;
             try
             {
-                ending = await ConnectOnceAsync(server, sessionId, installationId, onCommand, onEvent, () => openedAt = _time.GetUtcNow(), cancellationToken)
-                    .ConfigureAwait(false);
+                ending = await ConnectOnceAsync(server, sessionId, installationId, onCommand, onEvent, () =>
+                {
+                    openedAt = _time.GetUtcNow();
+                    onOpened?.Invoke();
+                }, cancellationToken).ConfigureAwait(false);
             }
             catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
             {
@@ -189,8 +192,8 @@ public sealed class PlaybackControlLane : IAsyncDisposable
         {
             throw new InvalidDataException("The server chose another protocol.");
         }
-        opened();
         await socket.SendAsync(PlaybackControlFrames.Hello(sessionId), cancellationToken).ConfigureAwait(false);
+        opened();
         using var lifetime = new CancellationTokenSource(TimeSpan.FromSeconds(ticket.MaxConnectionSeconds), _time);
         using var connection = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken, lifetime.Token);
         var seen = new HashSet<string>(StringComparer.Ordinal);
