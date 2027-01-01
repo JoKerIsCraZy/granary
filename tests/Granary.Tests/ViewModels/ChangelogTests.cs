@@ -103,6 +103,18 @@ public sealed class ChangelogTests
     }
 
     [Fact]
+    public void About_ShowsOnlyThisVersionAndTheOneBefore()
+    {
+        const string Three = "## [Unreleased]\n\n## [0.3.0] - 2026-11-08\n- C.\n\n## [0.2.1] - 2026-11-05\n- B.\n\n## [0.2.0] - 2026-11-04\n- A.\n";
+        var updates = new AppUpdatesViewModel(new NoAppUpdater(), new InMemoryUpdatePreferences(), new ManualTimeProvider(),
+            new LogSink().For<AppUpdatesViewModel>());
+
+        var about = new AboutViewModel(new FakeAppInfo(Three), updates);
+
+        Assert.Equal(["0.3.0", "0.2.1"], about.Releases.Select(release => release.Version));
+    }
+
+    [Fact]
     public async Task WithAutomaticUpdatesOff_AboutLinksTheAvailableReleasesPage_AndShowsNoNotesBeforeItIsVerified()
     {
         var updates = new AppUpdatesViewModel(new ReadyUpdater(), new InMemoryUpdatePreferences(isAutomatic: false), new ManualTimeProvider(),

@@ -12,13 +12,16 @@ namespace Granary.Core.ViewModels;
 /// </summary>
 public sealed partial class AboutViewModel : ObservableObject
 {
+    // This version's changes and those of the one before it; the older ones are in the repository's changelog.
+    private const int ReleasesShown = 2;
+
     private readonly IAppInfo _app;
 
     public AboutViewModel(IAppInfo app, AppUpdatesViewModel updates)
     {
         _app = app;
         Updates = updates;
-        Releases = Changelog.Parse(app.ReadChangelog());
+        Releases = [.. Changelog.Parse(app.ReadChangelog()).Take(ReleasesShown)];
         Updates.PropertyChanged += OnUpdatesChanged;
     }
 
@@ -27,7 +30,7 @@ public sealed partial class AboutViewModel : ObservableObject
     /// <summary>"Version 0.2.0".</summary>
     public string VersionText => AppText.Get("granary.settings.about.version", ("version", _app.Version));
 
-    /// <summary>The changelog shipped with the app, newest first.</summary>
+    /// <summary>The newest releases of the changelog shipped with the app: this version, then the one before it.</summary>
     public IReadOnlyList<ChangelogRelease> Releases { get; }
 
     public bool HasChangelog => Releases.Count > 0;

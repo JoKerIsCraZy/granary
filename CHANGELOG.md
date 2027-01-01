@@ -1,7 +1,7 @@
 # Changelog
 
 All notable changes to Granary are listed here, newest first, as [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
-writes them. Granary follows [Semantic Versioning](https://semver.org/). The app shows this file in Settings → About, and a
+writes them. Granary follows [Semantic Versioning](https://semver.org/). The app shows the two newest sections in Settings → About, and a
 release's section is what its update says it changes (docs/release.md).
 
 ## [Unreleased]
@@ -11,6 +11,7 @@ release's section is what its update says it changes (docs/release.md).
 - **Calendar:** on ultrawide windows the week stays in the middle with smaller posters.
 - **Libraries** open faster: Granary reads them ahead, and the badges on the posters draw in half the time.
 - **Going back** to Home or a library shows it at once.
+- **Settings → About** shows only the changes in this version and the one before it.
 - **Search** shows the titles it found without waiting for people and box sets, and another season of a series shows at once.
 
 ### Fixed

@@ -553,7 +553,7 @@
   "granary.settings.about.viewLicense": "عرض الترخيص",
   "granary.settings.about.viewNotices": "عرض إشعارات الجهات الخارجية",
   "granary.settings.about.whatsNew": "الجديد",
-  "granary.settings.about.whatsNewDescription": "التغييرات في كل إصدار من Granary، الأحدث أولًا.",
+  "granary.settings.about.whatsNewDescription": "التغييرات في هذا الإصدار من Granary والإصدار الذي قبله.",
   "granary.settings.accessibility.appLanguageDeviceClearFailed": "تم الحفظ، لكن هذا الكمبيوتر لا يزال يستخدم لغته الخاصة. حاول مرة أخرى.",
   "granary.settings.accessibility.appLanguageLoadFailed": "تعذّر تحميل لغة التطبيق. حاول مرة أخرى.",
   "granary.settings.accessibility.appLanguageUnavailable": "هذه اللغة غير متاحة في Granary بعد، لذا يتبع Granary لغة جهازك.",

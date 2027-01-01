@@ -71,7 +71,7 @@ compiles so, CI publishes the app as a release does.
   (`FeedVersion`: "0.3.0", or "0.3.0-beta.1" with a label of at most 32 characters). Any other counts as a failed
   check: nothing is shown, linked or downloaded, and the log does not repeat it.
 - What a release changes comes from CHANGELOG.md ([Keep a Changelog](https://keepachangelog.com)): the app ships the
-  file and shows it in Settings → About, and `pack-release.ps1` hands the version's section to `vpk pack
+  file and shows its two newest sections in Settings → About, and `pack-release.ps1` hands the version's section to `vpk pack
   --releaseNotes`, so a downloaded update says what's new in it before the restart. Those notes are read from the
   verified package's nuspec, which the signature covers, never from the unsigned feed.
 

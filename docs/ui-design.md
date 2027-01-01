@@ -2249,7 +2249,7 @@ entry is chosen, and a controller's bumpers, which go from the chosen entry, do 
   switch is used afterwards; a download that fails reads "Couldn't download Granary 0.3.0. Check the connection and
   try again." with Download and install still offered. An update downloaded before the switch was turned off is held
   back: it shows as available, Download and install readies it without a second download, and turning the switch on
-  again readies it with the notice. What's new: CHANGELOG.md as shipped, a release per heading ("0.2.0 · Oct 27,
+  again readies it with the notice. What's new: this version and the one before it from CHANGELOG.md as shipped, a release per heading ("0.2.0 · Oct 27,
   2026"), its groups in small muted capitals and bulleted items. License and source: the license row names the AGPL with its platform
   library exception, which has a row of its own; View opens LICENSE, PLATFORM-EXCEPTION.md (shipped beside LICENSE)
   and THIRD_PARTY_NOTICES.md in Notepad, Open the repository. Troubleshooting: the data and logs folders in Explorer.
