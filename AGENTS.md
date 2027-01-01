@@ -128,6 +128,8 @@ classes in `tests/Granary.Tests/Fakes`.
   assign to property".
 - **`Application.Current.Resources["Name"]`** finds what `App.xaml` merges, not what a page merges for itself, such as
   `Themes/SiloSettings.xaml`. Before removing or renaming a style, search the whole app for it (`ResourceNameTests`).
+- **A gradient that repeats** (`SpreadMethod="Repeat"`) has WinUI draw everything that lies over it at half its strength. Draw
+  slanting lines with `HatchPattern` (`HatchLinesTests`).
 - **WebView2 events:** the `sender` is a new wrapper each time and never equal to the `CoreWebView2` kept from
   `EnsureCoreWebView2Async`. Compare the kept object with itself, not with the sender.
 - **UserControls made in code** do not get the page's merged dictionaries. Merge `Themes/SiloSettings.xaml`
@@ -172,7 +174,8 @@ classes in `tests/Granary.Tests/Fakes`.
   - the body explains the behaviour, not the diff
 - Update the docs the change touches in the same commit: api-contract, ui-design, architecture, release.
 - Add user-visible changes to `CHANGELOG.md` under `[Unreleased]`. A release's update notes come from it
-  (docs/release.md).
+  (docs/release.md), so keep it short: one line per change, in a user's words, and how it works goes into the docs. Extend
+  the line an area already has instead of adding another, and put small fixes together in one.
 
 ## Branding
 

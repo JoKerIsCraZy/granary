@@ -8,166 +8,40 @@ release's section is what its update says it changes (docs/release.md).
 
 ### Added
 
-- **Apps:** when your Silo server has plugins with pages of their own, such as Movie Night, the sidebar lists them under
-  Apps, as Silo's web does. A page opens right in Granary, and a title started from it plays in Granary's player.
-- **Admin → Scheduled Tasks** shows the next run, progress and history of each task. Start or stop a run, inspect
-  the metadata refresh queue and edit a schedule without overwriting another administrator's changes.
-- **Admin → Insights** opens with live streams and subtitle jobs. Explore playback, problems, titles, libraries,
-  viewers, devices, bandwidth and AI usage by time range, with details for individual viewers, titles and problem sessions.
-  Switch between stream cards and a sortable table, inspect a chart, follow a title back to its viewers or pin
-  a report to the dashboard. Library coverage uses a 0–100% scale. Problem reports follow the selected time zone.
-- **Admin → Insights → Downloads** lists the files your Silo server sent outside a playback session: who asked, with which
-  app, how much was sent and how fast. Playback speed finds apps that stream through the download feature.
-- **Silo Direct** has a badge wherever admins see a stream or its history, and a filter that shows only those streams.
-- App versions in the admin pages show the build too, such as “1.3.0 (31)”.
-- **Admin → Logs** shows application events and audit changes as they arrive. Follow a playback session into
-  its FFmpeg logs or browse earlier results with the same filters.
-- **Auto read-ahead** in Settings → Playback → This PC sizes the buffer for the stream and your connection.
-  The default is still 384 MB. Your mpv.conf takes precedence.
-- **Admin → Devices** groups the server’s devices by user, platform or last update. Inspect connection limits
-  and overrides, compare settings with profile defaults and change or reset them for one device.
-- **Playback Info** explains why your server is transcoding when the plan gives a clear reason. Choose Copy to preview
-  a technical summary without titles, addresses, file paths or personal identifiers, then Copy to put it on the clipboard.
-- **Admin → Diagnostics** lists client reports, including reports retained while uploads are disabled. Filter the
-  list, inspect a manifest, follow a playback session, save a bundle or confirm deletion.
-- **Report an issue** from the player's More menu while streaming a movie or episode. The report includes the version
-  playing and the time you opened the form, so the admins can find the problem.
-- **Admin → Downloads** shows prepared storage across the server and its nodes, the preparation queue, cached files, device copies and clean-up history. You can edit node storage, manage jobs, release disk space or revoke downloads for a specific device and profile.
-- **Shuffle** plays movies and episodes from a library, series, season or collection. Pick Another changes what
-  plays next. Stop shuffling takes you back to the page you started from.
-- **E-book reader** opens books and comics from their title pages. Resume across Silo clients, add bookmarks
-  and notes, and use search, highlighting, typography controls and Windows voices for reflowable text.
-- **AI subtitles** in the player's subtitle menu, where your Silo server offers them. Translate a subtitle or generate
-  one from audio in the spoken language or another language. Keep watching while Silo works, then the new subtitle
-  shows on the video.
-- **Admin → Libraries** lets you add and edit libraries, check their server folders, scan one or all of them
-  and follow the work. Catalog Health helps you correct unmatched titles, ambiguous folders and stale provider IDs.
-- **Admin → Requests** lets you review requests for films and series, approve them, decline with a reason,
-  or retry a failed delivery. Open a request to see its history and delivery targets.
-- **Settings → Home Screen** lets each profile choose the rows on Home and its library pages. Add rows,
-  reorder or hide them, change the hero and choose how Next Up works. Export a layout or preview one before importing it.
-- **Issues** lets you follow problems you reported, reply to an administrator, mark a fix or reopen a report.
-  Administrators can search the queue, reply to one reporter or everyone and resolve or dismiss an issue.
-- **Live** in the sidebar shows what the channels of your Silo server's Live TV have on now, as cards, as shelves by collection
-  or as a list. Search by channel or program, filter by program type, collection or group, mark favorites and hide
-  collections you don't need. Details tells you about the program and what comes next. Times can follow your PC or a
-  time zone you pick.
-- **Full guide** on the Live page shows every channel's schedule in a grid, from two days ago to two weeks ahead. Jump to a time,
-  color programs by type or channel, make the rows compact, and pick a program for its details. The player's new **Full guide**
-  button opens it while your channel plays on at the bottom of the window.
-- **Watch a channel** by clicking it, whether it is a live stream or made of your library's titles. Pause live TV or go back
-  in it as far as your server keeps it, and return with **LIVE**. Page Up and Page Down, or your remote's channel keys, change
-  the channel. The Live page offers the channel you watched last. Channels leave your history and Continue Watching alone.
-- **Channels** in the player lists what every channel has on now while yours plays on beside it. Browse by favorites,
-  collection or group, search by channel or program, or type a channel's number.
-- **On Now on Home:** rows with what your favorite channels, a collection or a group have on now show among Home's rows, where
-  your Silo server or your own Home Screen settings put them. Click a card to watch, or See all to open the Live page.
-- Channels made of your library's titles show their **logo over the picture** when your Silo server has one set up for them, in the
-  corner and at the times chosen there.
-- **Settings → Playback → Live** sets the extra buffer that live channels start with, for a connection that stalls, and whether
-  channels' logos show over the picture.
-- **Show Next Up** in Settings → Playback can be turned off. An episode then plays to its end, and the player closes
-  unless a shuffle goes on.
-- **Episode counts on unstarted shows:** a new switch under Settings → Navigation & Cards → Badges shows how many episodes
-  a series or season has on its poster before you start it. It is off by default.
-- **Card badges** go on the sides of a poster too, and come in Silo's two new styles, Plate and Edge band. Settings →
-  Navigation & Cards has Silo's new choices: size, shape, letters, shadow, colours and border for all badges, and the images
-  your server's admin uploaded in place of a badge or its icon. A sample poster beside them shows each change. New badges: resolution,
-  HDR and audio in one, and how much of a series or season your library has.
-- **Badges your server's admin made**, such as "Top 250 #14", show on posters. Turn each on or off, move it, or give it another
-  colour or image in Settings → Navigation & Cards.
-- **Change server** in the profile menu, under Switch Profile, opens Settings → Servers. It shows once more than one
-  server is saved.
+- **Live TV:** watch, pause and rewind channels, with a channel list in the player, a full guide and On Now rows on Home.
+- **E-book reader** for books and comics, with bookmarks, notes, search and Windows voices.
+- **Shuffle** for a library, series, season or collection.
+- **AI subtitles:** translate a subtitle or make one from the audio, where your Silo server offers it.
+- **Apps:** plugins with pages of their own, such as Movie Night, open from the sidebar.
+- **Issues:** report a problem from the player and follow it. Administrators can answer and resolve it.
+- **Settings → Home Screen:** choose, sort and hide the rows on Home and your library pages.
+- **Card badges:** new styles, places and badges, your server's own ones, and episode counts on shows you haven't started.
+- **Playback Info** says why your server is transcoding and copies a summary without personal details.
+- **Settings → Playback:** Auto read-ahead, and a switch that turns Next Up off.
+- **Change server** in the profile menu, once more than one server is saved.
+- **Admin** now covers insights, libraries, requests, devices, downloads, logs, diagnostics and scheduled tasks.
 
 ### Changed
 
-- **Half stars:** drag sideways across a title's stars to rate in half stars, as on Silo's web app. With a keyboard or a
-  remote, press OK on a star again for its half and once more to remove the rating.
-- **A–Z bar:** the letters beside a library stand straight on the page, without a panel behind them, as on Silo's web app.
-- **Watched check on cards:** its size follows the picture, as on Silo's web app, so it no longer covers a small poster or
-  gets lost on a large one, and so does the number of episodes left. A watched title in Continue Watching shows the check too.
-- **Settings → Language & Subtitles** names the spoken language you have not chosen "Original language", as Silo does now:
-  a title plays in the language it was made in. An older server plays the file's default track instead.
-- The player asks for settings, title details and playback capabilities in parallel when starting a stream.
-- Rapid arrow presses and repeated gamepad bumper jumps without chapters preview the destination and seek once.
-- Posters and backdrops show as soon as they are downloaded, before they are saved for the next start. A slow or busy
-  drive no longer holds them back.
-- Pages ask your server over one shared HTTP/2 connection where it, or the proxy in front of it, offers one. The
-  connection stays open while you read a page, so the next click needs no new one.
-- Home asks your server for its rows sooner after a start or a sign-in.
-- Granary starts faster, and pages open faster the first time: releases now come compiled for your PC instead of being
-  compiled while they run. The download is about 20 MB larger for it.
-- The player gets ready in the background once you have looked at a title for a second, so the first Play after a start
-  rarely makes the window pause.
-- **Playing Next** opens when Show Next Up says: 10 seconds to 2 minutes before an episode's end, or only at the end. The
-  small Up Next card at the credits is gone, as on Silo's web app. So is the setting "start next at preview", which no Silo
-  app follows any more.
-- **The player's controls** look like Silo's new web player: larger buttons in groups, the title and times on the left, and
-  labels beside Audio, Subtitles, Chapters and quality in a wide window. Exit sits beside Minimize, top left. Fill screen,
-  Playback info, Edit markers, Mini view and Report an issue moved into a **More** menu. In a narrow window the volume,
-  the sleep timer, Audio and Chapters go there too. The buttons still follow Settings → Playback → Player buttons.
-- **The seek bar** is cut where chapters start, shows what has played in your accent colour and always shows where you are.
-  Intro, recap, credits and preview have Silo's new colours.
-- **The player's menus** are wider and easier to read. Playback speed is a row of buttons, and subtitle and audio delay sit
-  on one line. The mouse wheel over the volume changes it.
-- **Playing Next** looks like Silo's new screen. In a wide window the episode that ends keeps playing large on the left, and
-  the next one stands beside it with its still, its description and an Auto-play switch. It says whether the next episode
-  starts on its own, and On Deck shows each title's episode and the time left.
-- **Series pages** follow Silo's web: pick a season from the pills under the series and go through its episodes in one row,
-  with the episode to play next marked. Picking an episode shows it at the top of the same page, with "← Back to" the
-  series. A season of more than 50 episodes comes in ranges, with a search by number, title or date ("/"). "…" opens the
-  season's own details, with Mark Season Watched, Download season, its cast and its crew. Season cards, season pages and
-  More Episodes are gone.
-- **Missing and upcoming episodes** look as in Silo's web: with a picture, an amber frame and the date for a missing one, and
-  "Airs – …" with the days left for one still to air, specials included. More than three missing in a row are one card that
-  opens in place. Where your server allows it, a missing episode has Request for its season, or Notify me when someone else
-  already asked. An older server shows the cards without Request, by its calendar.
-- **Card badges:** the top right corner of a poster belongs to the watched check. A badge you had there is now on the right
-  side. Long badges beside the check stay readable instead of ending in "…".
-- **Profile pictures:** the profile editor offers every picture your Silo server has, 72 today instead of 40, and pictures
-  it adds later show without an update. The one you picked has a ring and a check, as on Silo's web app.
-- **Admin and Settings** look closer to Silo's web app: the same sidebar, font and badges, and a soft glow of your server's
-  accent color along the top of the admin pages.
-- Every page now opens with the same heading, as on Silo's web: the title at one size and height, one line under it and the
-  page's buttons at the right. Favorites, Watchlist and History show their count under the title.
-  Notifications, issues and settings start at the page's left margin instead of being centred. The Calendar stays as it was.
-- A collection's page opens as on Silo's web: its backdrop from edge to edge behind a large name, its description, whose it
-  is when another profile shares it, and Shuffle, Edit and ⋯ at the right. The count stands after the menus.
-- **Collections** is now one wall of posters across the page, as on Silo's web. Pills above it show all collections, yours,
-  the shared ones, the server's or one library's, each with its count.
+- **Series pages** follow Silo's web: seasons as pills, their episodes in one row, each episode on the same page.
+- **Missing and upcoming episodes** show their picture and date. Where your server allows it, you can request a missing one.
+- **The player** looks like Silo's new web player: larger buttons in groups, a More menu and chapters on the seek bar.
+- **Playing Next** has Silo's new screen and opens when you choose. The small Up Next card is gone.
+- **Half stars:** drag across a title's stars, or press OK on a star again.
+- **Silo's look** on more pages: Collections, Admin, Settings, page headings, the A–Z bar and the watched check.
+- **Profile pictures:** choose from every picture your Silo server has.
+- **Spoken language:** with none chosen, a title plays in its original language.
+- **Faster:** the start, pages, pictures and the first Play. The download is about 30 MB larger.
+- **Seeking** with quick presses shows a preview and jumps once.
 
 ### Fixed
 
-- **A title's buttons** go on a second line in a narrow window. The stars and "…" were cut off at its edge.
-- **Settings** can be read in a narrow window. A section's title goes above its settings, and a control under its text
-  where both don't fit side by side. Texts were squeezed to one letter per line, and some choices were cut off.
-- **Home's featured banner:** the slide counter no longer covers **More Info** in a narrow window.
-- **Admin pages** can be read in a narrow window. The tables of Users, Invitations, Invite Codes and Diagnostics scroll
-  sideways instead of cutting their headings, a stream in Activity shows its title and user again, and the search
-  boxes of Libraries and Downloads are as wide as their hint where the window has the room.
-- **Admin → Insights:** the columns of a table stand under their headings. Each row had widths of its own, most visibly
-  in the playback history.
-- **Admin → Libraries:** a dialog's X is as large as in the other dialogs.
-- **Star ratings** are right again on a Silo server since mid-November 2026, whose ratings go from 1 to 10. Five stars
-  were saved as two and a half, and a rating of three stars or more showed as none. If you rated titles in Granary
-  since your server's update, check them: they were saved at half their stars.
-- **Card badges:** changing a badge in Granary no longer removes what you set for badges in Silo's web app: your own look,
-  uploaded images and badges newer than Granary.
-- **Card badges:** when your badges cannot be read, the keyboard can no longer change them and save the server's badges
-  over your own.
-- **Search and other text fields:** the text stands in the middle of its box, no longer too high.
-- **Sidebars:** the scroll bar shows only while the mouse is over the sidebar, as on Silo's web. It used to stay for
-  seconds after the mouse had left.
-- **Next title:** a title no longer stays unopened when the one before ends or fails at the very moment it starts.
-- Closing a download after a read error in the credits keeps your place and no longer marks the title watched.
-- If your PC sends progress while a download opens, an older server reply can no longer take you back.
-- Downloads start at the position sent by your phone, without rewinding.
-- Retry continues where a download broke off, even if you originally chose Start over.
-- Switching titles while subtitle brightness changes are saving keeps the last change.
-- When a search expires while you scroll, the overview and the full results now show the same refreshed titles.
-- **Player controls** release focus when they fade after a click or tap. Holding Back keeps them hidden.
-- **Game controller** input held in a playback menu can no longer move the selection, scrub or change the volume
-  when you close it. A pending seek is cancelled when the stream becomes unavailable.
+- **Star ratings** are right again. Check titles you rated since mid-November 2026: some were saved at half their stars.
+- **Narrow windows:** title pages, Settings, Admin and Home's banner are no longer cut off.
+- **Card badges:** a change in Granary no longer removes what you set in Silo's web app.
+- **Downloads** keep your place after an error, on Retry and when your phone starts them.
+- **The player** no longer leaves the next title unopened or reacts to a controller button held while a menu closes.
+- Small fixes to text fields, sidebar scroll bars, admin tables and search.
 
 ## [0.6.5] - 2026-12-13
 

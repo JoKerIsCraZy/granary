@@ -22,16 +22,7 @@
 
             <!-- Nothing is on: a plain striped field, as the web's. -->
             <Grid Background="{StaticResource SiloSurfaceRaisedBrush}" Visibility="{x:Bind Card.Text.IsOffAir, Mode=OneWay}">
-                <Border>
-                    <Border.Background>
-                        <LinearGradientBrush MappingMode="Absolute" SpreadMethod="Repeat" StartPoint="0,0" EndPoint="7.07,7.07">
-                            <GradientStop Color="#0028282E" Offset="0" />
-                            <GradientStop Color="#0028282E" Offset="0.9" />
-                            <GradientStop Color="#FF28282E" Offset="0.9" />
-                            <GradientStop Color="#FF28282E" Offset="1" />
-                        </LinearGradientBrush>
-                    </Border.Background>
-                </Border>
+                <controls:HatchPattern Stroke="#FF28282E" From="9" To="10" Period="10" />
                 <FontIcon Glyph="&#xE733;" FontSize="28" Foreground="{StaticResource SiloMutedBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"
                           AutomationProperties.AccessibilityView="Raw" />
             </Grid>
