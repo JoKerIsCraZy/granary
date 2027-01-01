@@ -18,8 +18,8 @@ release's section is what its update says it changes (docs/release.md).
 - **Admin → Libraries:** switching between the sections of the library editor no longer closes Granary.
 - **Scrolling** right after a page opened no longer stops for a moment, and Granary no longer gets slower the more often you
   open Settings.
-- **Player:** a click on the picture also counts while the mouse moves, and the ring that counts down to the next episode
-  moves smoothly.
+- **Player:** a click on the picture also counts while the mouse moves, the ring that counts down to the next episode moves
+  smoothly, and the seek bar's line and preview no longer stay after the mouse left.
 - **Seasons:** the arrows beside a long series' seasons stop at the first and the last one.
 
 ## [0.7.0] - 2027-01-01

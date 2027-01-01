@@ -3209,7 +3209,10 @@ the previous page. An unsupported, encrypted or damaged file offers a retry and 
   192 px card (radius 12, a caret under it): the trickplay thumbnail of that time, or while its
   sheet loads and without previews the part's or the chapter's picture, or a faint film frame on a gradient; the
   lines sit left under it. A download shows the previews kept with it, also without a connection; one made before
-  they were kept gets them at its next refresh while the server answers. The part under the pointer gets a white 80 % ring. It seeks on click and when a drag is released, never while dragging or when the
+  they were kept gets them at its next refresh while the server answers. The part under the pointer gets a white 80 % ring.
+  WinUI does not always say that the mouse left, so while it counts as over the bar Windows is asked five times a second
+  where it is (`MouseWatch`, also for a channel's bar), and the line and the bubble go once it is elsewhere or the controls
+  hide. It seeks on click and when a drag is released, never while dragging or when the
   position moves on, and keeps the target until playback has caught up, so the bar does not jump back. Keys:
   Left and Right by the skip intervals, Shift for 5 s, Home, End. On a server stream, a sequence of Left or Right
   presses moves the preview immediately and seeks once, 200 ms after the last press. The same applies to the

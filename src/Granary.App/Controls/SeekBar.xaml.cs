@@ -48,6 +48,7 @@ public sealed partial class SeekBar : UserControl
     private static readonly Vector3 ActiveThumbScale = new(1.1f, 1.1f, 1);
 
     private readonly DispatcherQueueTimer _pendingTimer;
+    private readonly MouseWatch _mouse;
     private bool _isPointerOver;
     private double? _dragSeconds;
     private double? _targetSeconds;
@@ -62,6 +63,7 @@ public sealed partial class SeekBar : UserControl
         _played = new TrackLayer(PlayedParts);
         _regions = new TrackLayer(Regions);
         InitializeEditing();
+        _mouse = new MouseWatch(this, ForgetPointer);
         // Shows the position again once a held target expires, also when the position does not move (paused,
         // or the seek was refused).
         _pendingTimer = DispatcherQueue.CreateTimer();
@@ -175,12 +177,33 @@ public sealed partial class SeekBar : UserControl
         Render();
     }
 
+    /// <summary>
+    /// The pointer no longer counts as over the bar: it left, or the controls hid around it. The line and the bubble go with
+    /// it, unless a drag holds them, and come back as it moves over the bar again.
+    /// </summary>
+    internal void ForgetPointer()
+    {
+        _mouse.Stop();
+        _isPointerOver = false;
+        if (_dragSeconds is null && _edgeDrag is null && _targetSeconds is null)
+        {
+            HideTip();
+        }
+        Render();
+    }
+
     protected override AutomationPeer OnCreateAutomationPeer() => new SeekBarAutomationPeer(this);
 
     protected override void OnPointerEntered(PointerRoutedEventArgs e)
     {
         base.OnPointerEntered(e);
+        // Made up by WinUI for a mouse that rests where the bar came to be, as the controls came back after a key.
+        if (e.IsGenerated)
+        {
+            return;
+        }
         _isPointerOver = true;
+        _mouse.Start(e.Pointer);
         if (_edgeDrag is not null)
         {
             return;
@@ -193,7 +216,7 @@ public sealed partial class SeekBar : UserControl
     protected override void OnPointerMoved(PointerRoutedEventArgs e)
     {
         base.OnPointerMoved(e);
-        if (_edgeDrag is not null)
+        if (_edgeDrag is not null || e.IsGenerated)
         {
             return;
         }
@@ -204,18 +227,20 @@ public sealed partial class SeekBar : UserControl
             _dragSeconds = seconds;
             Render();
         }
+        else if (!_isPointerOver)
+        {
+            // Forgotten while it was over the bar. Not in a drag, which also hears of moves past the bar.
+            _isPointerOver = true;
+            _mouse.Start(e.Pointer);
+            Render();
+        }
         ShowTip(seconds, x);
     }
 
     protected override void OnPointerExited(PointerRoutedEventArgs e)
     {
         base.OnPointerExited(e);
-        _isPointerOver = false;
-        if (_dragSeconds is null && _edgeDrag is null)
-        {
-            HideTip();
-        }
-        Render();
+        ForgetPointer();
     }
 
     protected override void OnPointerPressed(PointerRoutedEventArgs e)
