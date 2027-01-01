@@ -1,3 +1,6 @@
+using System.Globalization;
+using System.Text;
+
 namespace Granary.Core.Artwork;
 
 /// <summary>A line of a hatching, from its lower left end to its upper right one.</summary>
@@ -30,5 +33,17 @@ public static class HatchLines
             lines.Add(new HatchLine(left, sum - left, right, sum - right));
         }
         return lines;
+    }
+
+    /// <summary>The lines as the path markup of one shape: an object for each line would be thousands in the guide.</summary>
+    public static string ToShape(IReadOnlyList<HatchLine> lines)
+    {
+        ArgumentNullException.ThrowIfNull(lines);
+        var shape = new StringBuilder();
+        foreach (var line in lines)
+        {
+            shape.Append(CultureInfo.InvariantCulture, $"M{line.X1:0.###},{line.Y1:0.###}L{line.X2:0.###},{line.Y2:0.###}");
+        }
+        return shape.ToString();
     }
 }

@@ -671,7 +671,8 @@ View models build `MediaCard`s with the texts already worded; the controls only 
     - A cell (`GuideCellView`, radius 8) has the title, the times and the episode, as much of it as fits, with LIVE or NEW, and a
       3 px edge of its kind's color at its start. What is on now is stronger, with a 2 px line for how far it is; what is over is
       quieter. The title stays in sight while its start is scrolled away. A run of short programs, which the server gives as one, is a dashed
-      cell with their number. Time without listings is hatched and says so. A program type picked in the filter dims the others.
+      cell with their number. Time without listings is hatched (a slanting line of 1 px every 8 px, which
+      stays in its place as the grid scrolls) and says so, its text as strong as elsewhere. A program type picked in the filter dims the others.
     - A click picks a program: the panel at the right (348 px, `ProgramPanel`) shows its details, and below 1200 px a bar under the
       grid shows its name with Watch and Details, which open the sheet On Now has. A double click watches the channel. The mouse on
       a cell's info mark opens a card (480 px) with the same details beside it, which stays while the mouse is on it. Any

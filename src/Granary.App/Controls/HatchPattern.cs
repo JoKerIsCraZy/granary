@@ -3,6 +3,7 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Automation.Peers;
 using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Markup;
 using Microsoft.UI.Xaml.Media;
 using Windows.Foundation;
 using Path = Microsoft.UI.Xaml.Shapes.Path;
@@ -61,12 +62,8 @@ public sealed partial class HatchPattern : Grid
 
     private void Draw(Size size)
     {
-        var shape = new GeometryGroup();
-        foreach (var line in HatchLines.Of(size.Width, size.Height, From, To, Period))
-        {
-            shape.Children.Add(new LineGeometry { StartPoint = new Point(line.X1, line.Y1), EndPoint = new Point(line.X2, line.Y2) });
-        }
+        var lines = HatchLines.Of(size.Width, size.Height, From, To, Period);
         _lines.StrokeThickness = To - From;
-        _lines.Data = shape;
+        _lines.Data = lines.Count == 0 ? null : (Geometry)XamlBindingHelper.ConvertValue(typeof(Geometry), HatchLines.ToShape(lines));
     }
 }

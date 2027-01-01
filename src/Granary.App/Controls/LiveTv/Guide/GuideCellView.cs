@@ -21,6 +21,7 @@ namespace Granary.App.Controls.LiveTv.Guide;
 public sealed partial class GuideCellView : UserControl
 {
     private const double Radius = 8;
+    private const double Edge = 1;
     private const double StartEdge = 3;
     private const double Ring = 2;
     private const double ElapsedHeight = 2;
@@ -34,7 +35,8 @@ public sealed partial class GuideCellView : UserControl
     private readonly GuideCellBody _body = new();
     private Border? _start;
     private Rectangle? _dashes;
-    private Border? _hatch;
+    private Canvas? _hatch;
+    private HatchPattern? _hatchLines;
     private Border? _elapsed;
     private Border? _ring;
     private Border? _info;
@@ -49,7 +51,7 @@ public sealed partial class GuideCellView : UserControl
 
     public GuideCellView()
     {
-        _ground = new Grid { CornerRadius = new CornerRadius(Radius), BorderThickness = new Thickness(1), Children = { _body } };
+        _ground = new Grid { CornerRadius = new CornerRadius(Radius), BorderThickness = new Thickness(Edge), Children = { _body } };
         _shell.Children.Add(_ground);
         Content = _shell;
         IsTabStop = false;
@@ -142,6 +144,19 @@ public sealed partial class GuideCellView : UserControl
         {
             _past = past;
             PlaceInfo();
+        }
+    }
+
+    /// <summary>Where the lines of time without listings are drawn: only around what is on screen of it.</summary>
+    /// <param name="left">Where they begin, from the cell's own start.</param>
+    internal void PlaceHatch(double left, double width)
+    {
+        if (_look is { IsHatched: true } && _face is { } face)
+        {
+            // What stands over at any side is cut by the ground. The width and the height are the same for most cells: then nothing is
+            // drawn anew.
+            (_hatchLines!.Width, _hatchLines.Height) = (width, face.Height);
+            Canvas.SetLeft(_hatchLines, left - Edge);
         }
     }
 
@@ -242,7 +257,8 @@ public sealed partial class GuideCellView : UserControl
             RadiusX = Radius, RadiusY = Radius, StrokeThickness = 1, StrokeDashArray = [4, 3], IsHitTestVisible = false,
         });
         _dashes?.Stroke = TvLook.Solid(look.Edge);
-        Part(ref _hatch, look.IsHatched, _ground, 0, () => new Border { Background = GuideCellLook.Hatch, IsHitTestVisible = false });
+        // In a canvas: a grid would cut off what is wider than the cell before it is moved into place.
+        Part(ref _hatch, look.IsHatched, _ground, 0, () => new Canvas { Children = { (_hatchLines = GuideCellLook.NewHatch()) }, IsHitTestVisible = false });
         Part(ref _start, look.Start is not null, _shell, 1, () => new Border { BorderThickness = new Thickness(StartEdge, 0, 0, 0), CornerRadius = new CornerRadius(Radius), IsHitTestVisible = false });
         if (look.Start is { } start)
         {
