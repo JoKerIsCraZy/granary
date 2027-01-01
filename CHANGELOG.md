@@ -6,6 +6,8 @@ release's section is what its update says it changes (docs/release.md).
 
 ## [Unreleased]
 
+## [0.7.0] - 2027-01-01
+
 ### Added
 
 - **Live TV:** watch, pause and rewind channels, with a channel list in the player, a full guide and On Now rows on Home.
