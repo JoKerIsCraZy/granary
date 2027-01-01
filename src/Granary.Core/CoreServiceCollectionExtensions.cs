@@ -249,7 +249,7 @@ public static class CoreServiceCollectionExtensions
         services.AddSingleton<KeptLibraryAnswers>();
         services.AddTransient<LibraryViewModel>();
         services.AddSingleton(sp => new LibraryAhead(sp.GetRequiredService<LibraryViewModel>, sp.GetRequiredService<IArtworkPrefetcher>(),
-            sp.GetRequiredService<ILogger<LibraryAhead>>()));
+            sp.GetRequiredService<TimeProvider>(), sp.GetRequiredService<ILogger<LibraryAhead>>()));
         services.AddTransient<PersonalListViewModel>();
         services.AddTransient<ViewModels.Collections.CollectionEditorViewModel>();
         services.AddTransient<ViewModels.Collections.AddToCollectionViewModel>();

@@ -1,6 +1,7 @@
 using System.Net;
 using Granary.Core.Api.Profiles;
 using Granary.Core.Auth;
+using Granary.Core.Playback;
 using Granary.Core.ViewModels.Profiles;
 using Granary.Core.ViewModels.Settings;
 using Granary.Tests.Fakes;
@@ -40,8 +41,10 @@ public sealed class ProfilesSettingsViewModelTests
 
     private static CancellationToken Ct => TestContext.Current.CancellationToken;
 
+    private readonly ViewerStateChanges _changes = new(new PlaybackStops());
+
     private ProfilesSettingsViewModel Create() =>
-        new(new ProfilesApi(_silo.Http), _session, _confirmation, new RecordingLogger<ProfilesSettingsViewModel>());
+        new(new ProfilesApi(_silo.Http), _session, _confirmation, new RecordingLogger<ProfilesSettingsViewModel>(), changes: _changes);
 
     [Fact]
     public async Task TheHousehold_ShowsEachProfilesBadgesAndLimits()
@@ -237,6 +240,8 @@ public sealed class ProfilesSettingsViewModelTests
         Assert.Equal("Profile created", page.Status);
         Assert.Equal(2, _silo.SentTo(HttpMethod.Get, ProfilesPath).Count);
         Assert.Empty(_session.Calls);
+        // What the profile may see can be another now: no page goes by what it read before.
+        Assert.Equal(1, _changes.Version);
     }
 
     [Fact]

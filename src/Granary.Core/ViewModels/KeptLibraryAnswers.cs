@@ -22,8 +22,9 @@ public sealed class KeptLibraryAnswers : ILibraryCatalog
     private readonly CatalogApi _catalog;
     private readonly ISessionManager _session;
     private readonly ViewerStateChanges _changes;
+    private readonly TimeProvider _time;
     private readonly KeptAnswers<Key, object> _answers;
-    // The sidebar's libraries: it reads them again when they change, and its entries are what opens a library.
+    // The sidebar's libraries, whose entries are what opens a library.
     private volatile Listed? _libraries;
 
     public KeptLibraryAnswers(CatalogApi catalog, ISessionManager session, ViewerStateChanges changes, TimeProvider time)
@@ -32,6 +33,7 @@ public sealed class KeptLibraryAnswers : ILibraryCatalog
         _catalog = catalog;
         _session = session;
         _changes = changes;
+        _time = time;
         // A request is sent as whichever profile acts when it goes out, and answers for what was so at that moment.
         _answers = new(time, KeepFor, GiveUpAfter,
             key => SeriesAirings.Acts(session, key.Server, key.Profile) && key.Version == changes.Version);
@@ -87,19 +89,19 @@ public sealed class KeptLibraryAnswers : ILibraryCatalog
         return (T)await _answers.GetAsync(key, async stop => await fetch(stop), cancellationToken);
     }
 
-    /// <summary>The profile's libraries as they were last read, by the sidebar or a page; null when they were not.</summary>
+    /// <summary>The profile's libraries as the sidebar or a page last read them; null when that is too long ago or something changed since.</summary>
     internal VisibleLibraryList? Libraries(Uri server) =>
-        _libraries is { } listed && listed.Server == server.AbsoluteUri && listed.Profile == _session.ProfileId ? listed.List : null;
+        _libraries is { } listed && listed.For == ListingFor(server) && _time.GetUtcNow() - listed.At < KeepFor ? listed.List : null;
 
-    /// <summary>The profile a list of libraries is read for, to keep it by.</summary>
-    internal string? Profile => _session.ProfileId;
+    /// <summary>What a list of libraries read now answers for, to keep it by.</summary>
+    internal ListedFor ListingFor(Uri server) => new(server.AbsoluteUri, _session.ProfileId, _changes.Version);
 
-    internal void Keep(Uri server, string? profileId, VisibleLibraryList libraries)
+    internal void Keep(Uri server, ListedFor asked, VisibleLibraryList libraries)
     {
-        // Without the profile's preferences hidden ones are among them.
-        if (libraries.PreferencesRead && SeriesAirings.Acts(_session, server.AbsoluteUri, profileId))
+        if (asked == ListingFor(server) && SeriesAirings.Acts(_session, asked.Server, asked.Profile))
         {
-            _libraries = new Listed(server.AbsoluteUri, profileId, libraries);
+            // Without the profile's preferences hidden ones are among them: nothing to go by, nor is the list before it.
+            _libraries = libraries.PreferencesRead ? new Listed(asked, _time.GetUtcNow(), libraries) : null;
         }
     }
 
@@ -114,5 +116,7 @@ public sealed class KeptLibraryAnswers : ILibraryCatalog
 
     private readonly record struct Key(string Server, string? Profile, long Version, string What);
 
-    private sealed record Listed(string Server, string? Profile, VisibleLibraryList List);
+    internal readonly record struct ListedFor(string Server, string? Profile, long Version);
+
+    private sealed record Listed(ListedFor For, DateTimeOffset At, VisibleLibraryList List);
 }

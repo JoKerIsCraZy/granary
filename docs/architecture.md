@@ -705,7 +705,7 @@ cursor. An answer asked for before such a change is not kept either. Titles far 
 asked for each time.
 
 `LibraryAhead` reads a library before it is opened: the sidebar's first four once the first page is ready, behind the intro,
-and the one the pointer or the focus comes to. It opens a `LibraryViewModel` nobody sees, so tab, sort and filters are the
+and the one the pointer or the focus rests on. It opens a `LibraryViewModel` nobody sees, so tab, sort and filters are the
 ones the page will ask for, and queues the first pictures.
 
 ## Calendar airings

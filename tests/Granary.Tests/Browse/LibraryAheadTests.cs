@@ -78,7 +78,53 @@ public sealed class LibraryAheadTests
         await first;
     }
 
-    private LibraryAhead Ahead() => new(_harness.Create, _artwork, _harness.Logs.For<LibraryAhead>());
+    [Fact]
+    public async Task ALibraryThePointerRestsOn_IsGotReady()
+    {
+        _harness.KeepAnswers();
+        var pointed = Ahead().PointAtAsync("1", 1);
+        Assert.Empty(_harness.Silo.Sent);
+
+        _harness.Clock.Advance(LibraryAhead.Rest);
+        await pointed;
+
+        Assert.Equal(1, _harness.Count("api/v2/library/1/sections"));
+    }
+
+    [Fact]
+    public async Task LibrariesThePointerOnlyPasses_AreLeftAlone()
+    {
+        _harness.KeepAnswers();
+        var ahead = Ahead();
+        var passed = ahead.PointAtAsync("1", 1);
+        var left = ahead.PointAtAsync("2", 1);
+        ahead.PointAway("1");
+        ahead.PointAway("2");
+
+        _harness.Clock.Advance(LibraryAhead.Rest);
+        await Task.WhenAll(passed, left);
+
+        Assert.Empty(_harness.Silo.Sent);
+    }
+
+    [Fact]
+    public async Task LeavingOneLibrary_ForTheNext_StillGetsThatOneReady()
+    {
+        _harness.KeepAnswers();
+        var ahead = Ahead();
+        var passed = ahead.PointAtAsync("1", 1);
+        var next = ahead.PointAtAsync("2", 1);
+        // The row left says so after the row entered did.
+        ahead.PointAway("1");
+
+        _harness.Clock.Advance(LibraryAhead.Rest);
+        await Task.WhenAll(passed, next);
+
+        Assert.Equal(0, _harness.Count("api/v2/library/1/sections"));
+        Assert.Equal(1, _harness.Count("api/v2/library/2/sections"));
+    }
+
+    private LibraryAhead Ahead() => new(_harness.Create, _artwork, _harness.Clock, _harness.Logs.For<LibraryAhead>());
 
     private static int ByText(Uri first, Uri second) => string.CompareOrdinal(first.AbsoluteUri, second.AbsoluteUri);
 }

@@ -5,6 +5,7 @@ using Granary.Core.Abstractions;
 using Granary.Core.Api;
 using Granary.Core.Api.Profiles;
 using Granary.Core.Auth;
+using Granary.Core.Playback;
 using Granary.Core.Servers;
 using Granary.Core.Texts;
 using Granary.Core.ViewModels.Profiles;
@@ -24,6 +25,7 @@ public sealed partial class ProfilesSettingsViewModel : ObservableObject
     private readonly ISessionManager _session;
     private readonly IConfirmation _confirmation;
     private readonly SidebarViewModel? _sidebar;
+    private readonly ViewerStateChanges? _changes;
     private readonly ILogger<ProfilesSettingsViewModel> _logger;
 
     // The server, account and acting profile the list was read for; a write goes out only while they still are.
@@ -31,13 +33,14 @@ public sealed partial class ProfilesSettingsViewModel : ObservableObject
     private int _load;
 
     public ProfilesSettingsViewModel(ProfilesApi profiles, ISessionManager session, IConfirmation confirmation, ILogger<ProfilesSettingsViewModel> logger,
-        SidebarViewModel? sidebar = null)
+        SidebarViewModel? sidebar = null, ViewerStateChanges? changes = null)
     {
         _profiles = profiles;
         _session = session;
         _confirmation = confirmation;
         _logger = logger;
         _sidebar = sidebar;
+        _changes = changes;
     }
 
     public ObservableCollection<ProfileSettingsRow> Profiles { get; } = [];
@@ -249,6 +252,8 @@ public sealed partial class ProfilesSettingsViewModel : ObservableObject
     /// <summary>The list and the sidebar read the household again, as the web refetches it after a write.</summary>
     private async Task AfterChangeAsync()
     {
+        // The acting profile may see other titles now.
+        _changes?.ReportCatalog();
         _sidebar?.ReadAgain();
         string status = Status;
         await LoadAsync();

@@ -10,16 +10,39 @@ namespace Granary.Core.ViewModels;
 /// included, and its answers stay with <see cref="KeptLibraryAnswers"/>, so one got ready a moment ago asks nothing again.
 /// UI thread only.
 /// </summary>
-public sealed class LibraryAhead(Func<LibraryViewModel> open, IArtworkPrefetcher artwork, ILogger<LibraryAhead> logger)
+public sealed class LibraryAhead(Func<LibraryViewModel> open, IArtworkPrefetcher artwork, TimeProvider time, ILogger<LibraryAhead> logger)
 {
     /// <summary>The libraries got ready as the app starts, the sidebar's first; the others wait for the pointer.</summary>
     public const int AtStart = 4;
+
+    /// <summary>How long the pointer rests on a library before it is read: one it only passes on its way is not.</summary>
+    public static readonly TimeSpan Rest = TimeSpan.FromMilliseconds(80);
 
     // What a large window shows of a listing, and of each row, as it opens.
     private const int GridPictures = 90;
     private const int RowPictures = 18;
 
     private readonly HashSet<string> _running = new(StringComparer.Ordinal);
+    private string? _pointedAt;
+
+    /// <summary>The pointer or the focus came to a library: it is read once they have stayed for <see cref="Rest"/>.</summary>
+    public async Task PointAtAsync(string libraryId, double displayScale)
+    {
+        _pointedAt = libraryId;
+        await Task.Delay(Rest, time);
+        if (_pointedAt == libraryId)
+        {
+            await PrepareAsync(libraryId, displayScale);
+        }
+    }
+
+    public void PointAway(string libraryId)
+    {
+        if (_pointedAt == libraryId)
+        {
+            _pointedAt = null;
+        }
+    }
 
     /// <summary>The libraries one after another, so that they never crowd out what the viewer waits for.</summary>
     public async Task PrepareAsync(IEnumerable<string> libraryIds, double displayScale)

@@ -24,7 +24,7 @@ public sealed class VisibleLibraries(CatalogApi catalog, SettingsApi settings, I
     /// </summary>
     public async Task<VisibleLibraryList> ListAsync(Uri server, CancellationToken cancellationToken = default)
     {
-        string? profile = kept?.Profile;
+        var asked = kept?.ListingFor(server);
         var preferences = ReadPreferencesAsync(server, cancellationToken);
         var libraries = catalog.ListLibrariesAsync(server, cancellationToken);
         await Task.WhenAll(preferences, libraries).ConfigureAwait(false);
@@ -33,7 +33,10 @@ public sealed class VisibleLibraries(CatalogApi catalog, SettingsApi settings, I
         var list = read is { } chosen
             ? new VisibleLibraryList(Arrange(items, chosen.Hidden, chosen.Order), PreferencesRead: true)
             : new VisibleLibraryList(Arrange(items, [], []), PreferencesRead: false);
-        kept?.Keep(server, profile, list);
+        if (asked is { } listing)
+        {
+            kept!.Keep(server, listing, list);
+        }
         return list;
     }
 

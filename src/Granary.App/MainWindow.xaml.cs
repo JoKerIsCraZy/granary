@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using Granary.App.Controls;
 using Granary.App.Services;
 using Granary.App.Views;
@@ -274,8 +275,10 @@ public sealed partial class MainWindow : Window
                 Icon = new FontIcon { Glyph = LibraryGlyph(library.Type) },
             };
             // The viewer is about to open it.
-            item.PointerEntered += (_, _) => _ = PrepareLibrariesAsync(library.Id);
-            item.GotFocus += (_, _) => _ = PrepareLibrariesAsync(library.Id);
+            item.PointerEntered += (_, _) => _ = Ahead.PointAtAsync(library.Id, Scale);
+            item.PointerExited += (_, _) => Ahead.PointAway(library.Id);
+            item.GotFocus += (_, _) => _ = Ahead.PointAtAsync(library.Id, Scale);
+            item.LostFocus += (_, _) => Ahead.PointAway(library.Id);
             items.Insert(index++, item);
         }
         ArrangeSections();
@@ -478,11 +481,33 @@ public sealed partial class MainWindow : Window
     private async Task PrepareLibrariesOnceAsync(Task ready)
     {
         await ready;
-        await PrepareLibrariesAsync([.. Sidebar.Libraries.Take(LibraryAhead.AtStart).Select(library => library.Id)]);
+        await LibrariesReadAsync();
+        await Ahead.PrepareAsync(Sidebar.Libraries.Take(LibraryAhead.AtStart).Select(library => library.Id), Scale);
     }
 
-    private Task PrepareLibrariesAsync(params string[] libraryIds) =>
-        App.Services.GetRequiredService<LibraryAhead>().PrepareAsync(libraryIds, Root.XamlRoot?.RasterizationScale ?? 1);
+    // The sidebar reads its libraries by itself, and at a first start only once someone signed in.
+    private async Task LibrariesReadAsync()
+    {
+        if (Sidebar.AreLibrariesLoaded)
+        {
+            return;
+        }
+        var read = new TaskCompletionSource();
+        void OnChanged(object? sender, PropertyChangedEventArgs e)
+        {
+            if (e.PropertyName == nameof(SidebarViewModel.AreLibrariesLoaded) && Sidebar.AreLibrariesLoaded)
+            {
+                read.TrySetResult();
+            }
+        }
+        Sidebar.PropertyChanged += OnChanged;
+        await read.Task;
+        Sidebar.PropertyChanged -= OnChanged;
+    }
+
+    private static LibraryAhead Ahead => App.Services.GetRequiredService<LibraryAhead>();
+
+    private double Scale => Root.XamlRoot?.RasterizationScale ?? 1;
 
     // The page's own load reports its failures; the start screen only waits for it, done or not.
     private async Task StartupReadyAsync(Task started)

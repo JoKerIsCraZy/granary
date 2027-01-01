@@ -62,6 +62,7 @@ public sealed class KeptLibraryAnswersTests
 
         Assert.Equal(2, _harness.Count(LibraryHarness.CatalogPath));
         Assert.Equal(2, _harness.Count("api/v2/library/1/sections"));
+        Assert.Equal(2, _harness.Count("api/v2/user/libraries"));
     }
 
     [Fact]
@@ -91,6 +92,7 @@ public sealed class KeptLibraryAnswersTests
         await _harness.OpenLibraryTabAsync();
 
         Assert.Equal(2, _harness.Count(LibraryHarness.CatalogPath));
+        Assert.Equal(2, _harness.Count("api/v2/user/libraries"));
     }
 
     [Fact]
@@ -104,6 +106,34 @@ public sealed class KeptLibraryAnswersTests
 
         Assert.Equal(2, _harness.Count(LibraryHarness.CatalogPath));
         Assert.Equal(2, _harness.Count("api/v2/user/libraries"));
+    }
+
+    [Fact]
+    public async Task ANewSignInOfTheSameProfile_ReadsEverythingAgain()
+    {
+        _harness.KeepAnswers();
+        await _harness.OpenLibraryTabAsync();
+
+        _harness.Session.RaiseChanged();
+        await _harness.OpenLibraryTabAsync();
+
+        Assert.Equal(2, _harness.Count(LibraryHarness.CatalogPath));
+        Assert.Equal(2, _harness.Count("api/v2/user/libraries"));
+    }
+
+    [Fact]
+    public async Task AListReadWithoutTheHiddenLibraries_ReplacesTheKeptOne()
+    {
+        _harness.KeepAnswers();
+        var libraries = _harness.Libraries();
+        var token = TestContext.Current.CancellationToken;
+        await libraries.ListAsync(ScriptedSilo.Server.BaseUri, token);
+        _harness.Answer(LibraryHarness.SettingsPath, ScriptedSilo.Json(HttpStatusCode.InternalServerError, "{}"));
+        await libraries.ListAsync(ScriptedSilo.Server.BaseUri, token);
+
+        await _harness.Create().ActivateAsync("1");
+
+        Assert.Equal(3, _harness.Count("api/v2/user/libraries"));
     }
 
     [Fact]
@@ -132,15 +162,22 @@ public sealed class KeptLibraryAnswersTests
     }
 
     [Fact]
-    public async Task TwoPagesAskingAtOnce_ShareOneRequest()
+    public async Task TwoPagesAskingAtOnce_ShareOneRequest_AlsoWhenTheFirstIsLeft()
     {
         var kept = _harness.KeepAnswers();
+        var release = new TaskCompletionSource();
+        _harness.Answer(LibraryHarness.CatalogPath, LibraryHarness.Held(release, LibraryPayloads.OnlyPage));
         var query = new CatalogQuery { Source = CatalogSources.Query, Limit = 60 };
-        var token = TestContext.Current.CancellationToken;
+        using var left = CancellationTokenSource.CreateLinkedTokenSource(TestContext.Current.CancellationToken);
+        var first = kept.BrowseAsync(ScriptedSilo.Server.BaseUri, query, left.Token);
+        var second = kept.BrowseAsync(ScriptedSilo.Server.BaseUri, query, TestContext.Current.CancellationToken);
 
-        var both = await Task.WhenAll(kept.BrowseAsync(ScriptedSilo.Server.BaseUri, query, token), kept.BrowseAsync(ScriptedSilo.Server.BaseUri, query, token));
+        await left.CancelAsync();
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => first);
+        Assert.False(second.IsCompleted);
+        release.SetResult();
 
-        Assert.Same(both[0], both[1]);
+        Assert.NotEmpty((await second).Items);
         Assert.Equal(1, _harness.Count(LibraryHarness.CatalogPath));
     }
 

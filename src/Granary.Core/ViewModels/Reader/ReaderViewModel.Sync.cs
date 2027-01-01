@@ -172,6 +172,7 @@ public sealed partial class ReaderViewModel
                 {
                     // The server may keep a newer position from another client. Do not turn its acknowledgement into a jump.
                     _saved = saved;
+                    _readOn = true;
                 }
             }
             catch (Exception ex) when (Expected(ex))
@@ -231,6 +232,7 @@ public sealed partial class ReaderViewModel
         _saved = null;
         _config = null;
         _canSaveProgress = false;
+        _readOn = false;
         _pendingNotes.Clear();
         CanAnnotate = false;
         SavingNote = false;

@@ -287,7 +287,7 @@ public sealed partial class LibraryGridViewModel(ILibraryCatalog catalog, ILogge
         try
         {
             first = await catalog.BrowseAsync(server, listing.WithCursor(null), token);
-            read = await CompleteAsync(server, listing, first, token);
+            read = await CompleteAsync(catalog.BrowseAsync, server, listing, first, token);
         }
         catch (Exception ex) when (LibraryErrors.IsExpected(ex))
         {
@@ -400,10 +400,8 @@ public sealed partial class LibraryGridViewModel(ILibraryCatalog catalog, ILogge
             : listing.AtPosition(_windowCursor, page * _pageSize);
         try
         {
-            var result = page < TopPages
-                ? await catalog.BrowseAsync(server, query, load.Token)
-                : await catalog.BrowseOnceAsync(server, query, load.Token);
-            var read = await CompleteAsync(server, listing, result, load.Token);
+            Func<Uri, CatalogQuery, CancellationToken, Task<CatalogBrowseCollection>> browse = page < TopPages ? catalog.BrowseAsync : catalog.BrowseOnceAsync;
+            var read = await CompleteAsync(browse, server, listing, await browse(server, query, load.Token), load.Token);
             lock (_gate)
             {
                 if (IsCurrent(page, load))
@@ -466,7 +464,8 @@ public sealed partial class LibraryGridViewModel(ILibraryCatalog catalog, ILogge
     /// A page may come back short with more to follow: its remaining places come from its own cursor, a few times at most.
     /// Titles beyond the page belong to the next one, which loads on its own.
     /// </summary>
-    private async Task<PageRead> CompleteAsync(Uri server, CatalogQuery listing, CatalogBrowseCollection result, CancellationToken cancellationToken)
+    private async Task<PageRead> CompleteAsync(Func<Uri, CatalogQuery, CancellationToken, Task<CatalogBrowseCollection>> browse, Uri server,
+        CatalogQuery listing, CatalogBrowseCollection result, CancellationToken cancellationToken)
     {
         if (result.Items.Count >= _pageSize || result.NextCursor is null)
         {
@@ -477,7 +476,7 @@ public sealed partial class LibraryGridViewModel(ILibraryCatalog catalog, ILogge
         string? next = result.NextCursor;
         for (int fill = 0; fill < MaxFills && next is not null && items.Count < _pageSize; fill++)
         {
-            var more = await catalog.BrowseAsync(server, listing.WithCursor(next) with { SkipTotal = true }, cancellationToken);
+            var more = await browse(server, listing.WithCursor(next) with { SkipTotal = true }, cancellationToken);
             int room = _pageSize - items.Count;
             items.AddRange(more.Items.Take(room));
             if (more.Items.Count > room)
