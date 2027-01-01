@@ -16,6 +16,7 @@ release's section is what its update says it changes (docs/release.md).
 - **Scrolling** right after a page opened no longer stops for a moment, and going back shows the page at once.
 - **Player:** a click on the picture also counts while the mouse moves, and the ring that counts down to the next episode
   moves smoothly.
+- **Seasons:** the arrows beside a long series' seasons stop at the first and the last one.
 
 ## [0.7.0] - 2027-01-01
 
