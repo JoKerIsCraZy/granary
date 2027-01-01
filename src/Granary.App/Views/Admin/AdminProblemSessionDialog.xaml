@@ -4,6 +4,7 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:admin="using:Granary.Core.ViewModels.Admin"
+    xmlns:controls="using:Granary.App.Controls"
     xmlns:t="using:Granary.Core.Texts">
     <ContentDialog.Resources>
         <ResourceDictionary>
@@ -36,7 +37,9 @@
             <StackPanel Spacing="6">
                 <ProgressRing Width="26" Height="26" IsActive="{x:Bind ViewModel.IsSessionLoading, Mode=OneWay}"
                               Visibility="{x:Bind ViewModel.IsSessionLoading, Mode=OneWay}" AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.history.detail.loading')}" />
-                <TextBlock Style="{StaticResource AdminErrorTextStyle}" Text="{x:Bind ViewModel.SessionError, Mode=OneWay}" Visibility="{x:Bind ViewModel.HasSessionError, Mode=OneWay}" />
+                <controls:IconLine Shape="AlertCircle" Size="16" IconBrush="{StaticResource SiloDestructiveBrush}" Visibility="{x:Bind ViewModel.HasSessionError, Mode=OneWay}">
+                    <TextBlock Style="{StaticResource AdminErrorTextStyle}" Text="{x:Bind ViewModel.SessionError, Mode=OneWay}" />
+                </controls:IconLine>
                 <Button Style="{StaticResource AdminSmallOutlineButtonStyle}" Command="{x:Bind ViewModel.RetrySessionCommand}"
                         Content="{x:Bind t:AppText.Get('common.retry')}" Visibility="{x:Bind ViewModel.HasSessionError, Mode=OneWay}" />
                 <ItemsControl ItemsSource="{x:Bind ViewModel.Details, Mode=OneWay}" IsTabStop="False">

@@ -36,7 +36,8 @@ public sealed partial class AdminDownloadsView
         {
             string name = DeviceName(row);
             bool open = ReferenceEquals(ViewModel.Expanded, row);
-            var toggle = Action((open ? "⌄  " : "›  ") + name, () => ViewModel.ExpandAsync(row), style: "AdminGhostButtonStyle");
+            var toggle = Action(name, () => ViewModel.ExpandAsync(row), style: "AdminGhostButtonStyle",
+                icon: open ? "ChevronDown" : "ChevronRight", iconSize: 16);
             toggle.Padding = new Thickness(0);
             toggle.MinHeight = 0;
             AutomationProperties.SetName(toggle, T(open ? "deviceCopies.hideEntries" : "deviceCopies.showEntries", ("device", name)));

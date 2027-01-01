@@ -47,7 +47,7 @@ public sealed partial class AdminDevicesView
         id.FontFamily = new FontFamily("Consolas");
         id.IsTextSelectionEnabled = true;
         title.Children.Add(id);
-        var user = ActionButton(Text("detail.openUser") + " ↗", style: "AdminSmallOutlineButtonStyle");
+        var user = AdminIcon.Put(ActionButton("", style: "AdminSmallOutlineButtonStyle"), "ArrowUpRight", Text("detail.openUser"), 12, trailing: true);
         user.Click += (_, _) => UserRequested?.Invoke(device.UserId);
         body.Add(Pair(title, user));
 
@@ -128,7 +128,7 @@ public sealed partial class AdminDevicesView
         {
             var reason = Label(row.Explanation, 12);
             reason.Foreground = Paint("SiloWarningBrush");
-            body.Add(reason);
+            body.Add(Warning(reason));
         }
 
         var tabs = new WrapPanel { HorizontalSpacing = 4 };
@@ -158,7 +158,7 @@ public sealed partial class AdminDevicesView
             summary += " · " + AppText.Get("web.admin.common.deviceOverrides.summary.inherited",
                 ("count", inherited), ("count_text", AppText.Number(inherited)));
         }
-        var reset = ActionButton(AppText.Get("web.admin.common.deviceOverrides.summary.resetAll"));
+        var reset = AdminIcon.Put(ActionButton(""), "RotateCcw", AppText.Get("web.admin.common.deviceOverrides.summary.resetAll"), 12, 4);
         reset.IsEnabled = overrides > 0;
         var selected = ViewModel.Profiles.First(p => p.ProfileId == ViewModel.ProfileId);
         reset.Click += async (_, _) =>
@@ -184,6 +184,13 @@ public sealed partial class AdminDevicesView
         }
     }
 
+    private static IconLine Warning(TextBlock text)
+    {
+        var line = AdminIcon.Line("AlertTriangle", text, 12, Paint("SiloWarningBrush"));
+        line.IconTop = 2;
+        return line;
+    }
+
     private UIElement SettingControl(DeviceSettingRow row)
     {
         var box = new StackPanel
@@ -203,7 +210,7 @@ public sealed partial class AdminDevicesView
         top.Children.Add(source);
         if (row.Overridden)
         {
-            var reset = ActionButton(AppText.Get("web.admin.common.deviceOverrides.reset"));
+            var reset = AdminIcon.Put(ActionButton(""), "RotateCcw", AppText.Get("web.admin.common.deviceOverrides.reset"), 12, 4);
             reset.Click += async (_, _) =>
             {
                 if (await ConfirmAsync(Text("resetSetting.title"), "resetSetting"))
@@ -225,7 +232,7 @@ public sealed partial class AdminDevicesView
         {
             var warning = Label(row.Warning, 12);
             warning.Foreground = Paint("SiloWarningBrush");
-            box.Children.Add(warning);
+            box.Children.Add(Warning(warning));
         }
         if (row.Definition is not { } definition)
         {

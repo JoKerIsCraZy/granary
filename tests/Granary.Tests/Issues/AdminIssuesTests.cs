@@ -137,6 +137,7 @@ public sealed class AdminIssuesTests
         Assert.Contains("DE · SUBRIP · VTT", page.Reports[0].Playback.Select(f => f.Value));
         Assert.Contains("4", page.Reports[0].Observations.Select(f => f.Value));
         Assert.Contains("ended", page.Reports[0].PlaybackHeading, StringComparison.Ordinal);
+        Assert.Equal("Volume", page.Thread.CategoryIcon);
         Assert.Contains("Only Alex", page.Thread.Activity[0].Byline, StringComparison.Ordinal);
         Assert.Contains("Sending to tracker", page.Thread.Activity[0].Byline, StringComparison.Ordinal);
         Assert.Equal("Only Alex", page.Audiences[2]);

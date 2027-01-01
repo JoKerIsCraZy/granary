@@ -21,7 +21,8 @@ release's section is what its update says it changes (docs/release.md).
 - **Playback Info** says why your server is transcoding and copies a summary without personal details.
 - **Settings → Playback:** Auto read-ahead, and a switch that turns Next Up off.
 - **Change server** in the profile menu, once more than one server is saved.
-- **Admin** now covers insights, libraries, requests, devices, downloads, logs, diagnostics and scheduled tasks.
+- **Admin** now covers insights, libraries, requests, devices, downloads, logs, diagnostics and scheduled tasks,
+  with the icons and the folding sidebar of Silo's web.
 
 ### Changed
 

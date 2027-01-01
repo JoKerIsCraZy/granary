@@ -57,6 +57,7 @@ public sealed class MyIssuesTests
         Assert.Equal(shared, page.ShowsTrackerNotice);
         Assert.Contains("12:34", page.Thread.Facts.Select(f => f.Value));
         Assert.Equal("Try now.", Assert.Single(page.Thread.Activity).Body);
+        Assert.Empty(page.Thread.CategoryIcon);
         page.OpenTitleCommand.Execute(null);
         Assert.Equal((AppRoute.Item, "42"), Assert.Single(_fixture.Navigation.Navigations));
         page.Message = new string('x', 2001);

@@ -9,7 +9,7 @@ internal static partial class InsightPresentation
     [
         new("", [.. (history.Items ?? []).Select(s => HistoryRow(s, zone))], Headers: [AppText.Get("web.admin.history.column.media"), AppText.Get("web.admin.history.column.user"),
             AppText.Get("web.admin.history.column.client"), AppText.Get("web.admin.history.column.method"),
-            AppText.Get("web.admin.history.detail.field.started")], Wide: true),
+            AppText.Get("web.admin.history.detail.field.started")], Wide: true) { EmptyIcon = "History" },
     ], Title: Text("action.history"));
 
     private static InsightRow HistoryRow(InsightSession session, TimeZoneInfo zone)

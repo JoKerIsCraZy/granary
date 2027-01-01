@@ -140,6 +140,127 @@
         </Setter>
     </Style>
 
+    <!--
+        A topic's heading in the admin sidebar, as the web's SideNavTopic: a pill as a page's, a 14 px chevron at its end. The control
+        sets the chevron and the foreground, which is the page's text while open.
+    -->
+    <Style x:Key="SiloSideNavTopicStyle" TargetType="controls:SideNavTopic">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="Padding" Value="12,0" />
+        <Setter Property="MinHeight" Value="42" />
+        <Setter Property="FontFamily" Value="{StaticResource SiloFontMedium}" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="UseSystemFocusVisuals" Value="True" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="controls:SideNavTopic">
+                    <Grid x:Name="Root" Background="{TemplateBinding Background}">
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="CommonStates">
+                                <VisualState x:Name="Normal" />
+                                <VisualState x:Name="PointerOver">
+                                    <VisualState.Setters>
+                                        <Setter Target="Pill.Background" Value="{StaticResource ListViewItemBackgroundPointerOver}" />
+                                        <Setter Target="Text.Foreground" Value="{StaticResource SiloForegroundBrush}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="Pressed">
+                                    <VisualState.Setters>
+                                        <Setter Target="Pill.Background" Value="{StaticResource ListViewItemBackgroundSelected}" />
+                                        <Setter Target="Text.Foreground" Value="{StaticResource SiloForegroundBrush}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="Disabled" />
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+                        <Grid x:Name="Pill" Margin="12,1" Padding="{TemplateBinding Padding}" ColumnSpacing="10" CornerRadius="16"
+                              Background="Transparent" Control.IsTemplateFocusTarget="True">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <ContentPresenter x:Name="Text" Content="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}"
+                                              VerticalContentAlignment="Center" />
+                            <controls:HudIcon x:Name="Chevron" Grid.Column="1" Size="14" Foreground="{StaticResource SiloMutedBrush}"
+                                              VerticalAlignment="Center" />
+                        </Grid>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!--
+        A page under a topic, as the web's SideNavSubItem: no icon, 12.5 px, beside the line that runs down under the heading's icon.
+        The open one has the accent's mark on that line. The list stands at the line, so an item draws its own piece of it.
+    -->
+    <Style x:Key="SiloSideNavSubItemStyle" TargetType="ListViewItem" BasedOn="{StaticResource DefaultListViewItemStyle}">
+        <Setter Property="Foreground" Value="{StaticResource SiloMutedBrush}" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="Padding" Value="10,6" />
+        <Setter Property="MinHeight" Value="32" />
+        <Setter Property="FontFamily" Value="{StaticResource SiloFontRegular}" />
+        <Setter Property="FontSize" Value="12.5" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ListViewItem">
+                    <Grid x:Name="Root">
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="CommonStates">
+                                <VisualState x:Name="Normal" />
+                                <VisualState x:Name="PointerOver">
+                                    <VisualState.Setters>
+                                        <Setter Target="Pill.Background" Value="{StaticResource ListViewItemBackgroundPointerOver}" />
+                                        <Setter Target="Text.Foreground" Value="{StaticResource SiloForegroundBrush}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="Pressed">
+                                    <VisualState.Setters>
+                                        <Setter Target="Pill.Background" Value="{StaticResource ListViewItemBackgroundSelected}" />
+                                        <Setter Target="Text.Foreground" Value="{StaticResource SiloForegroundBrush}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="Selected">
+                                    <VisualState.Setters>
+                                        <Setter Target="Pill.Background" Value="{StaticResource ListViewItemBackgroundSelected}" />
+                                        <Setter Target="Text.Foreground" Value="{StaticResource SiloPrimaryBrush}" />
+                                        <Setter Target="Text.FontFamily" Value="{StaticResource SiloFontMedium}" />
+                                        <Setter Target="Mark.Opacity" Value="1" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="PointerOverSelected">
+                                    <VisualState.Setters>
+                                        <Setter Target="Pill.Background" Value="{StaticResource ListViewItemBackgroundSelectedPointerOver}" />
+                                        <Setter Target="Text.Foreground" Value="{StaticResource SiloPrimaryBrush}" />
+                                        <Setter Target="Text.FontFamily" Value="{StaticResource SiloFontMedium}" />
+                                        <Setter Target="Mark.Opacity" Value="1" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="PressedSelected">
+                                    <VisualState.Setters>
+                                        <Setter Target="Pill.Background" Value="{StaticResource ListViewItemBackgroundSelectedPressed}" />
+                                        <Setter Target="Text.Foreground" Value="{StaticResource SiloPrimaryBrush}" />
+                                        <Setter Target="Text.FontFamily" Value="{StaticResource SiloFontMedium}" />
+                                        <Setter Target="Mark.Opacity" Value="1" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+                        <Border Width="1" HorizontalAlignment="Left" Background="{StaticResource SiloSettingsHairlineBrush}" />
+                        <Border x:Name="Mark" Width="2" Height="16" HorizontalAlignment="Left" VerticalAlignment="Center" CornerRadius="1"
+                                Background="{StaticResource SiloPrimaryBrush}" Opacity="0" />
+                        <Grid x:Name="Pill" Margin="13,0,12,1" CornerRadius="12" Background="Transparent" Control.IsTemplateFocusTarget="True">
+                            <ContentPresenter x:Name="Text" Padding="{TemplateBinding Padding}" Content="{TemplateBinding Content}"
+                                              Foreground="{TemplateBinding Foreground}" VerticalContentAlignment="Center"
+                                              HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" />
+                        </Grid>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
     <!-- The item's icon in the web's 18 px column. -->
     <Style x:Key="SiloSideNavIconStyle" TargetType="FontIcon">
         <Setter Property="FontSize" Value="16" />

@@ -52,7 +52,7 @@ public sealed partial class AdminLibrariesView
 
     private FrameworkElement LibraryRow(ManagedLibrary row, int index)
     {
-        var grip = Named(Action("⠿", () => Task.CompletedTask, style: "AdminGhostButtonStyle"), T("list.dragToReorder"));
+        var grip = Named(Action("", () => Task.CompletedTask, style: "AdminGhostButtonStyle", icon: "GripVertical", iconSize: 16), T("list.dragToReorder"));
         Remember(grip, row, "move");
         grip.CanDrag = true;
         grip.Padding = new Thickness(3, 6, 3, 6);
@@ -68,15 +68,7 @@ public sealed partial class AdminLibrariesView
             args.Data.SetData("Granary.LibraryOrder", index.ToString(System.Globalization.CultureInfo.InvariantCulture));
         };
         grip.DropCompleted += (_, _) => _drag = null;
-        var icon = new FontIcon
-        {
-            Glyph = LibraryDraft.Canonical(row.Type) switch
-            {
-                "movies" => "\uE8B2", "series" => "\uE7F4", "ebooks" or "manga" => "\uE736",
-                "podcasts" or "audiobooks" => "\uE7F6", _ => "\uE8B7",
-            },
-            FontSize = 16, Foreground = Paint("SiloMutedBrush"),
-        };
+        var icon = AdminIcon.Draw(AdminIcons.LibraryType(row.Type), 16, Paint("SiloMutedBrush"));
         var type = Named(Card(icon, 7), LibraryDraft.TypeLabel(row.Type));
         type.VerticalAlignment = VerticalAlignment.Center;
         type.CornerRadius = new CornerRadius(8);
@@ -96,7 +88,8 @@ public sealed partial class AdminLibrariesView
         var date = Label(row.LastScannedAt.HasValue ? Date(row.LastScannedAt) : T("list.neverScanned"), 12, true);
         var controls = Strip();
         var scan = Named(Action(T(scans.Length == 0 ? "list.scanAction" : "list.stopAction"),
-            () => ScanAsync(row, scans.Length != 0)), T(scans.Length == 0 ? "list.scanLibrary" : "list.stopScans"));
+            () => ScanAsync(row, scans.Length != 0), icon: scans.Length == 0 ? "RefreshCw" : "SquareFilled",
+            iconSize: scans.Length == 0 ? 12 : 10), T(scans.Length == 0 ? "list.scanLibrary" : "list.stopScans"));
         scan.IsEnabled = scans.Length != 0 || ViewModel.ScansComplete;
         if (scans.Length != 0)
         {
@@ -182,7 +175,7 @@ public sealed partial class AdminLibrariesView
         }
         if (job is not null)
         {
-            badges.Children.Add(Badge(T(job.State == "running" ? "activity.refreshingMetadata" : "activeWork.refreshQueued"), Blue));
+            badges.Children.Add(Badge(T(job.State == "running" ? "activity.refreshingMetadata" : "activeWork.refreshQueued"), Blue, "DatabaseBackup"));
         }
         string? warning = row.ScanWarningCode switch
         {
@@ -194,7 +187,7 @@ public sealed partial class AdminLibrariesView
         }
         if (ViewModel.Monitor(row.Id) is { State: "error" or "limit_reached" or "root_unavailable" or "unsupported_filesystem" } monitor)
         {
-            var attention = Badge(Editor("monitoringBadge.label", ("state", MonitorState(monitor.State))), Amber);
+            var attention = Badge(Editor("monitoringBadge.label", ("state", MonitorState(monitor.State))), Amber, "AlertTriangle");
             ToolTipService.SetToolTip(attention, monitor.Detail ?? MonitorState(monitor.State));
             badges.Children.Add(attention);
         }
@@ -230,11 +223,15 @@ public sealed partial class AdminLibrariesView
 
     private Button MoreMenu(ManagedLibrary row, LibraryJob? job, int index)
     {
-        var button = Named(Action("•••", () => Task.CompletedTask, style: "AdminGhostButtonStyle"), T("list.moreActions", ("name", row.Name)));
+        var button = Named(Action("", () => Task.CompletedTask, style: "AdminGhostButtonStyle", icon: "More", iconSize: 16), T("list.moreActions", ("name", row.Name)));
         var menu = new MenuFlyout();
-        void Add(string text, Func<Task> run, bool enabled = true)
+        var destructive = Paint("SiloDestructiveBrush");
+        void Add(string text, string? icon, Func<Task> run, bool enabled = true, Brush? brush = null)
         {
-            var item = new MenuFlyoutItem { Text = text, IsEnabled = enabled };
+            var item = new MenuFlyoutItem
+            {
+                Text = text, IsEnabled = enabled, Icon = icon is null ? null : AdminIcon.Draw(icon, 16, brush),
+            };
             item.Click += async (_, _) =>
             {
                 if (_active && ViewModel.Ready && _dialog is null)
@@ -246,7 +243,7 @@ public sealed partial class AdminLibrariesView
         }
         if (row.Paths.Length > 1)
         {
-            Add(T(_paths.Contains(row.Id) ? "list.hidePaths" : "list.showPaths"), () =>
+            Add(T(_paths.Contains(row.Id) ? "list.hidePaths" : "list.showPaths"), null, () =>
             {
                 if (!_paths.Remove(row.Id))
                 {
@@ -258,24 +255,32 @@ public sealed partial class AdminLibrariesView
         }
         if (job is null)
         {
-            Add(T("list.rescanMetadata"), () => RefreshDialogAsync(row));
+            Add(T("list.rescanMetadata"), "DatabaseBackup", () => RefreshDialogAsync(row));
         }
         else
         {
-            Add(T("list.stopRefresh"), () => ViewModel.CancelAsync(job), job.Cancelable);
+            Add(T("list.stopRefresh"), "SquareFilled", () => ViewModel.CancelAsync(job), job.Cancelable, job.Cancelable ? destructive : null);
         }
-        Add(T("list.verifyMounts"), () => ViewModel.CheckMountAsync(row));
+        var (mount, mountBrush) = MountIcon(row);
+        Add(T("list.verifyMounts"), mount, () => ViewModel.CheckMountAsync(row), brush: mountBrush);
         if (row.CanClean)
         {
-            Add(T("warning.confirmCleanup"), () => CleanupAsync(row));
+            Add(T("warning.confirmCleanup"), "Trash", () => CleanupAsync(row), brush: destructive);
         }
         menu.Items.Add(new MenuFlyoutSeparator());
-        Add(T("list.moveUp"), () => ViewModel.MoveAsync(row, index - 1), index > 0);
-        Add(T("list.moveDown"), () => ViewModel.MoveAsync(row, index + 1), index + 1 < ViewModel.Libraries.Count);
+        Add(T("list.moveUp"), "ArrowUp", () => ViewModel.MoveAsync(row, index - 1), index > 0);
+        Add(T("list.moveDown"), "ArrowDown", () => ViewModel.MoveAsync(row, index + 1), index + 1 < ViewModel.Libraries.Count);
         menu.Items.Add(new MenuFlyoutSeparator());
-        Add(T("list.delete", ("name", row.Name)), () => DeleteAsync(row));
+        Add(T("list.delete", ("name", row.Name)), "Trash", () => DeleteAsync(row), brush: destructive);
         button.Flyout = menu;
         return button;
+    }
+
+    // The button that checks a library's folders keeps the last answer in its icon, as the web's MountCheckButtonIcon.
+    private (string Shape, Brush? Brush) MountIcon(ManagedLibrary row)
+    {
+        bool? healthy = ViewModel.Mount is { } check && check.LibraryId == row.Id ? check.Healthy : null;
+        return (AdminIcons.MountCheck(healthy), healthy is null ? null : healthy.Value ? Green : Paint("SiloDestructiveBrush"));
     }
 
     private void AddWarning(StackPanel body, ManagedLibrary row)
@@ -293,10 +298,13 @@ public sealed partial class AdminLibrariesView
             var header = Label(text ?? hint, 12, bold: true);
             header.Foreground = Amber;
             var buttons = Strip();
-            buttons.Children.Add(Action(T("warning.checkMount"), () => ViewModel.CheckMountAsync(row)));
+            var (mount, mountBrush) = MountIcon(row);
+            var verify = Action(T("warning.checkMount"), () => ViewModel.CheckMountAsync(row), icon: mount);
+            ((IconLine)verify.Content).IconBrush = mountBrush;
+            buttons.Children.Add(verify);
             if (row.CanClean)
             {
-                buttons.Children.Add(Action(T("warning.confirmCleanup"), () => CleanupAsync(row)));
+                buttons.Children.Add(Action(T("warning.confirmCleanup"), () => CleanupAsync(row), icon: "Trash"));
             }
             body.Children.Add(Card(Stack(header, Label(Join(hint, row.ScanWarningAt is { } date
                 ? T("list.warningAt", ("time", Date(date))) : null), 12, true), buttons), 12));
@@ -316,7 +324,7 @@ public sealed partial class AdminLibrariesView
     {
         var options = Stack(Label(Editor("refresh.description", ("name", row.Name)), muted: true));
         string? selected = null;
-        foreach (var (key, mode) in new[] { ("missing", "quick"), ("all", "full") })
+        foreach (var (key, mode, icon) in new[] { ("missing", "quick", "RefreshCw"), ("all", "full", "DatabaseBackup") })
         {
             var option = Action(Editor($"refresh.{key}Title"), () =>
             {
@@ -324,7 +332,11 @@ public sealed partial class AdminLibrariesView
                 _dialog?.Hide();
                 return Task.CompletedTask;
             });
-            option.Content = Lines(Editor($"refresh.{key}Title"), Editor($"refresh.{key}Description"));
+            var line = AdminIcon.Line(icon, Lines(Editor($"refresh.{key}Title"), Editor($"refresh.{key}Description")), 20,
+                Paint("SiloMutedBrush"), 12);
+            line.IconTop = 2;
+            option.Content = line;
+            AutomationProperties.SetName(option, Editor($"refresh.{key}Title"));
             option.HorizontalAlignment = HorizontalAlignment.Stretch;
             option.HorizontalContentAlignment = HorizontalAlignment.Stretch;
             option.Height = double.NaN;

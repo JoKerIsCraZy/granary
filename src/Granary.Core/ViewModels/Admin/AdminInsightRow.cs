@@ -130,5 +130,8 @@ public sealed record ProblemCard(string Title, string Value, string Subtitle, st
     public bool CanSelect => Kind is not null;
     public bool CanSelectExtra => ExtraKind is not null;
     public bool HasSubtitle => Subtitle.Length > 0;
+
+    /// <summary>The "i" after a subtitle the tooltip explains.</summary>
+    public string SubtitleIcon => Hint is null ? "" : "Info";
     public bool HasExtra => Extra.Length > 0;
 }

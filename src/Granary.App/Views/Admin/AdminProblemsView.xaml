@@ -116,7 +116,9 @@
 
     <StackPanel Spacing="14">
         <ProgressRing Width="24" Height="24" IsActive="{x:Bind ViewModel.IsLoading, Mode=OneWay}" Visibility="{x:Bind ViewModel.IsLoading, Mode=OneWay}" />
-        <TextBlock Text="{x:Bind ViewModel.ErrorText, Mode=OneWay}" Visibility="{x:Bind ViewModel.HasError, Mode=OneWay}" Style="{StaticResource AdminErrorTextStyle}" />
+        <controls:IconLine Shape="AlertCircle" Size="16" IconBrush="{StaticResource SiloDestructiveBrush}" Visibility="{x:Bind ViewModel.HasError, Mode=OneWay}">
+            <TextBlock Text="{x:Bind ViewModel.ErrorText, Mode=OneWay}" Style="{StaticResource AdminErrorTextStyle}" />
+        </controls:IconLine>
         <TextBlock Text="{x:Bind t:AppText.Get('web.admin.dashboard.widgets.statTile.unavailable')}"
                    Visibility="{x:Bind ViewModel.IsUnavailable, Mode=OneWay}" Style="{StaticResource AdminHintTextStyle}" />
         <StackPanel Spacing="20" Visibility="{x:Bind ViewModel.HasReport, Mode=OneWay}" IsHitTestVisible="{x:Bind ViewModel.CanRead, Mode=OneWay}">
@@ -159,9 +161,22 @@
                                         IsHitTestVisible="{x:Bind CanSelect}" IsTabStop="{x:Bind CanSelect}">
                                     <StackPanel Spacing="6">
                                         <TextBlock Text="{x:Bind Title}" Style="{StaticResource AdminHintTextStyle}" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" />
-                                        <TextBlock Text="{x:Bind Value}" FontSize="26" FontFamily="{StaticResource SiloFontBold}" FontWeight="Bold"
-                                                   Foreground="{x:Bind local:AdminProblemsView.NumberBrush(Warning)}" />
-                                        <TextBlock Text="{x:Bind Subtitle}" Visibility="{x:Bind HasSubtitle}" Style="{StaticResource AdminHintTextStyle}" />
+                                        <Grid ColumnSpacing="6">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Text="{x:Bind Value}" FontSize="26" FontFamily="{StaticResource SiloFontBold}" FontWeight="Bold"
+                                                       Foreground="{x:Bind local:AdminProblemsView.NumberBrush(Warning)}" />
+                                            <!-- A card with a list below leads to it, as the web's InsightKpiCard. Beside the number: beside the
+                                                 title it would wrap it in a narrow window. -->
+                                            <controls:HudIcon Grid.Column="1" Shape="ArrowDown" Size="14" VerticalAlignment="Center"
+                                                              Foreground="{StaticResource SiloMutedBrush}" Visibility="{x:Bind CanSelect}" />
+                                        </Grid>
+                                        <controls:IconLine Shape="{x:Bind SubtitleIcon}" Spacing="4" IsTrailing="True" Visibility="{x:Bind HasSubtitle}"
+                                                           IconBrush="{StaticResource SiloMutedBrush}">
+                                            <TextBlock Text="{x:Bind Subtitle}" Style="{StaticResource AdminHintTextStyle}" />
+                                        </controls:IconLine>
                                     </StackPanel>
                                 </Button>
                                 <ScrollViewer MaxHeight="140" VerticalScrollBarVisibility="Auto" Visibility="{x:Bind HasExtra}">

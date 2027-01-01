@@ -144,7 +144,7 @@ public sealed partial class AdminLibrariesView
                         updateOrder?.Invoke();
                     }
                 };
-                Button Move(int step) => Named(Action(step == -1 ? "↑" : "↓", () =>
+                Button Move(int step) => Named(Action("", () =>
                 {
                     var current = draft.Remotes(level);
                     if (index < current.Count)
@@ -154,7 +154,7 @@ public sealed partial class AdminLibrariesView
                     }
                     Render();
                     return Task.CompletedTask;
-                }, index + step >= 0 && index + step < remotes.Count, "AdminGhostButtonStyle"),
+                }, index + step >= 0 && index + step < remotes.Count, "AdminGhostButtonStyle", step == -1 ? "ArrowUp" : "ArrowDown", 12),
                     Join(name, T(step == -1 ? "list.moveUp" : "list.moveDown")));
                 entries.Children.Add(Columns((0, Label(AdminText.Count(i + 1), 12, true)), (1, toggle), (0, Move(-1)), (0, Move(1))));
             }
@@ -247,7 +247,10 @@ public sealed partial class AdminLibrariesView
         }, enabled: false);
         choices.SelectionChanged += (_, _) => start.IsEnabled = choices.SelectedItem is not null;
         commands = Pair(choices, start);
-        form.Content.Children.Add(Card(Stack(Lines(Editor("translate.title"), Editor("translate.description")), host), 12));
+        var heading = AdminIcon.Line("Languages", Lines(Editor("translate.title"), Editor("translate.description")), 16,
+            Paint("SiloMutedBrush"), 8);
+        heading.IconTop = 1;
+        form.Content.Children.Add(Card(Stack(heading, host), 12));
         _translationChanged = Render;
         Render();
 

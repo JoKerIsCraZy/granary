@@ -61,7 +61,9 @@ public sealed partial class AdminDevicesView
                 _counts[key] = count;
                 if (section == "savedViews")
                 {
-                    var button = ActionButton(Pair(Label(name, 12), count), name);
+                    var line = AdminIcon.Line(AdminIcons.DeviceView(key), Label(name, 12),
+                        brush: Paint(key == "anomalies" ? "SiloDestructiveBrush" : "SiloMutedBrush"), spacing: 8);
+                    var button = ActionButton(Pair(line, count), name);
                     button.HorizontalAlignment = HorizontalAlignment.Stretch;
                     button.HorizontalContentAlignment = HorizontalAlignment.Stretch;
                     button.Click += (_, _) => Queue(_filter with { View = _filter.View == key ? "" : key });
@@ -191,7 +193,7 @@ public sealed partial class AdminDevicesView
                 BorderBrush = Paint("SiloSettingsHairlineBrush"),
                 BorderThickness = new Thickness(0, 0, 0, 1),
             };
-            var name = Label((group.Expanded ? "⌄  " : "›  ") + group.Title, strong: true);
+            var name = AdminIcon.Line(group.Expanded ? "ChevronDown" : "ChevronRight", Label(group.Title, strong: true), 12, Paint("SiloMutedBrush"));
             var head = ActionButton(Pair(name, Label(group.Meta, 10, muted: true)), group.Title + " · " + group.Meta);
             head.HorizontalAlignment = head.HorizontalContentAlignment = HorizontalAlignment.Stretch;
             head.Click += async (_, _) =>
@@ -207,9 +209,11 @@ public sealed partial class AdminDevicesView
             var actions = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 4 };
             if (group.Anomalies > 0)
             {
-                var flag = Label("⚠ " + AdminText.Count(group.Anomalies), 11);
-                flag.Foreground = Paint("SiloDestructiveBrush");
-                actions.Children.Add(flag);
+                var number = Label(AdminText.Count(group.Anomalies), 11);
+                number.Foreground = Paint("SiloDestructiveBrush");
+                // What the icon says is counted, for a screen reader.
+                AutomationProperties.SetName(number, number.Text + " " + AppText.Get("web.admin.devices.stats.anomalies", "count", group.Anomalies));
+                actions.Children.Add(AdminIcon.Line("AlertTriangle", number, 10, Paint("SiloDestructiveBrush"), 4));
             }
             if (group.UserId is { } id)
             {

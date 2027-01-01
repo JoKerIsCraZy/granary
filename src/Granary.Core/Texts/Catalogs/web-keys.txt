@@ -2908,22 +2908,24 @@ web.admin.settings.inviteCodes.usageCount
 # The admin area's own sidebar, in the words of the web's AdminSidebar and admin navigation (components/AdminSidebar.tsx,
 # lib/adminNavigation.ts): src/Granary.App/Views/AdminPage.xaml and AdminSidebarViewModel.cs.
 web.admin.shell.mobileHeader.eyebrow
+web.admin.shell.nav.item.clientDiagnostics
+web.admin.shell.nav.item.serverLog
 web.admin.shell.nav.page.activity.label
 web.admin.shell.nav.page.dashboard.label
 web.admin.shell.nav.page.devices.label
-web.admin.shell.nav.page.diagnostics.label
 web.admin.shell.nav.page.downloads.label
 web.admin.shell.nav.page.insights.label
 # The admin sidebar's Manage section and its Users page (lib/adminNavigation.ts): src/Granary.App/Views/AdminPage.xaml(.cs).
 web.admin.shell.nav.page.issues.label
 web.admin.shell.nav.page.libraries.label
-web.admin.shell.nav.page.logs.label
 web.admin.shell.nav.page.requests.label
 web.admin.shell.nav.page.scheduledTasks.label
 web.admin.shell.nav.page.users.label
 web.admin.shell.nav.section.configure
 web.admin.shell.nav.section.manage
 web.admin.shell.nav.section.monitor
+web.admin.shell.nav.topic.logs
+web.admin.shell.nav.topic.users
 web.admin.shell.sidebar.backToApp
 web.admin.shell.sidebar.build.dev
 web.admin.shell.sidebar.build.heading

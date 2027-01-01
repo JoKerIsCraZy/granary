@@ -39,7 +39,9 @@ public sealed partial class AdminDownloadsView
         return stack;
     }
 
-    private Button Action(string label, Func<Task> click, bool enabled = true, string style = "AdminSmallOutlineButtonStyle")
+    // An icon without a label is all the button shows: its caller names it.
+    private Button Action(string label, Func<Task> click, bool enabled = true, string style = "AdminSmallOutlineButtonStyle",
+        string? icon = null, double iconSize = 14)
     {
         var button = new Button
         {
@@ -50,6 +52,14 @@ public sealed partial class AdminDownloadsView
             FontSize = 12,
             VerticalAlignment = VerticalAlignment.Center,
         };
+        if (icon is not null && label.Length > 0)
+        {
+            AdminIcon.Put(button, icon, label, iconSize, iconSize < 14 ? 4 : 6);
+        }
+        else if (icon is not null)
+        {
+            button.Content = AdminIcon.Draw(icon, iconSize);
+        }
         button.Click += async (_, _) =>
         {
             if (_active && ViewModel.Ready)

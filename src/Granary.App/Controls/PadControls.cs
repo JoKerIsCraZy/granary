@@ -157,24 +157,24 @@ internal static class PadControls
 
     /// <summary>
     /// Picks the row before or after the picked one and moves focus to it, through lists that share one pick (a page's own
-    /// sidebar, Settings' in four parts). It stops at the ends, and does nothing while no row is picked.
+    /// sidebar, Settings' in four parts). It stops at the ends, and does nothing while no row is picked. A list folded away
+    /// under its topic is gone through too: its page opens the topic (<see cref="SideNavTopic"/>).
     /// </summary>
     public static void StepRow(IReadOnlyList<ListView> lists, int by)
     {
         var rows = new List<(ListView List, ListViewItem Row)>();
         foreach (var list in lists)
         {
-            if (list.Visibility == Visibility.Visible)
-            {
-                rows.AddRange(list.Items.OfType<ListViewItem>()
-                    .Where(row => row is { Visibility: Visibility.Visible, IsEnabled: true })
-                    .Select(row => (list, row)));
-            }
+            rows.AddRange(list.Items.OfType<ListViewItem>()
+                .Where(row => row is { Visibility: Visibility.Visible, IsEnabled: true })
+                .Select(row => (list, row)));
         }
         int index = rows.FindIndex(entry => ReferenceEquals(entry.List.SelectedItem, entry.Row)) is var picked and >= 0 ? picked + by : -1;
         if (index >= 0 && index < rows.Count)
         {
             rows[index].List.SelectedItem = rows[index].Row;
+            // A list just unfolded has its rows only after a layout.
+            rows[index].List.UpdateLayout();
             rows[index].Row.Focus(FocusState.Keyboard);
         }
     }

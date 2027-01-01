@@ -14,6 +14,13 @@ public sealed partial class AdminLibrariesView
     private static string FolderText(string suffix, params (string Name, object? Value)[] values) =>
         AppText.Get($"web.admin.common.folderBrowser.{suffix}", values);
 
+    private static HudIcon FolderIcon(double opacity)
+    {
+        var icon = Centred(AdminIcon.Draw("FolderOpen", 16, Paint("SiloMutedBrush")));
+        icon.Opacity = opacity;
+        return icon;
+    }
+
     private void Folders(EditorForm form)
     {
         var draft = form.Draft;
@@ -40,24 +47,24 @@ public sealed partial class AdminLibrariesView
             }
             picker.Visibility = Visibility.Visible;
             return Browse("/");
-        }));
+        }, icon: "FolderSearch"));
         commands.Children.Add(Action(Editor("folders.addPath"), () =>
         {
             draft.Paths = [.. draft.Paths, ""];
             Paths();
-            if (rows.Children.LastOrDefault() is Grid last && last.Children[0] is TextBox path)
+            if (rows.Children.LastOrDefault() is Grid last && last.Children.OfType<TextBox>().FirstOrDefault() is { } path)
             {
                 path.Focus(FocusState.Programmatic);
             }
             return Task.CompletedTask;
-        }));
+        }, icon: "Plus"));
         fields.Add(commands);
         fields.Add(picker);
         picker.Children.Add(Lines(FolderText("title"), FolderText("selectHint")));
         picker.Children.Add(Columns((2, address), (1, prefix)));
         var tools = Strip();
         tools.Children.Add(Action(FolderText("browse"), () => Browse(address.Text, prefix.Text)));
-        tools.Children.Add(Action(FolderText("up"), () => Browse(ViewModel.Directory?.Parent is { Length: > 0 } parent ? parent : "/")));
+        tools.Children.Add(Action(FolderText("up"), () => Browse(ViewModel.Directory?.Parent is { Length: > 0 } parent ? parent : "/"), icon: "ArrowUp"));
         tools.Children.Add(Action(FolderText("useCurrent"), () =>
         {
             if (ViewModel.Directory?.Path is { Length: > 0 } path)
@@ -110,7 +117,7 @@ public sealed partial class AdminLibrariesView
                         Listing();
                     }
                 };
-                var remove = Named(Action("×", () =>
+                var remove = Named(Action("", () =>
                 {
                     draft.Paths = draft.Paths.Where((_, j) => j != index).ToArray();
                     Paths();
@@ -119,9 +126,9 @@ public sealed partial class AdminLibrariesView
                         Listing();
                     }
                     return Task.CompletedTask;
-                }, style: "AdminGhostButtonStyle"), Editor("folders.remove"));
+                }, style: "AdminGhostButtonStyle", icon: "Trash"), Editor("folders.remove"));
                 remove.Visibility = Visible(paths.Length > 1);
-                rows.Children.Add(Pair(text, remove));
+                rows.Children.Add(Columns((0, FolderIcon(0.6)), (1, text), (0, remove)));
             }
         }
 
@@ -218,7 +225,10 @@ public sealed partial class AdminLibrariesView
                     }
                     Selection();
                 };
-                var browse = Action(entry.Name ?? entry.Path, () => Browse(entry.Path), style: "AdminGhostButtonStyle");
+                string name = entry.Name ?? entry.Path;
+                var browse = Action(name, () => Browse(entry.Path), style: "AdminGhostButtonStyle");
+                browse.Content = AdminIcon.Line("FolderOpen", new TextBlock { Text = name }, 16, Paint("SiloMutedBrush"), 8);
+                AutomationProperties.SetName(browse, name);
                 browse.HorizontalContentAlignment = HorizontalAlignment.Left;
                 browse.HorizontalAlignment = HorizontalAlignment.Stretch;
                 listing.Children.Add(Pair(browse, check));

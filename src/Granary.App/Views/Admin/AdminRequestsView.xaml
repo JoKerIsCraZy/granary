@@ -111,9 +111,11 @@
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
-                <TextBox x:Name="Search" TextChanged="OnSearch" MaxLength="200" IsEnabled="{x:Bind ViewModel.CanFilter, Mode=OneWay}"
+                <TextBox x:Name="Search" TextChanged="OnSearch" MaxLength="200" IsEnabled="{x:Bind ViewModel.CanFilter, Mode=OneWay}" Padding="34,5,6,5"
                          PlaceholderText="{x:Bind t:AppText.Get('web.admin.requests.queue.searchPlaceholder')}"
                          AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.requests.queue.searchLabel')}" />
+                <controls:HudIcon Shape="Search" Size="14" Margin="12,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center"
+                                  Foreground="{StaticResource SiloMutedBrush}" IsHitTestVisible="False" />
                 <ComboBox x:Name="Media" Grid.Column="1" Style="{StaticResource AdminSelectStyle}" MinWidth="135" MaxWidth="200"
                           SelectionChanged="OnMedia" IsEnabled="{x:Bind ViewModel.CanFilter, Mode=OneWay}"
                           AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.requests.queue.mediaTypeLabel')}">
@@ -145,7 +147,11 @@
                                     <ColumnDefinition Width="*" />
                                 </Grid.ColumnDefinitions>
                                 <Border Width="62" Height="93" CornerRadius="7" VerticalAlignment="Top" Background="{StaticResource SiloBorderBrush}">
-                                    <Image Source="{x:Bind pages:RequestsPage.Poster(Poster)}" Stretch="UniformToFill" />
+                                    <Grid>
+                                        <controls:HudIcon Shape="Film" Size="16" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                          Foreground="{StaticResource SiloMutedBrush}" Visibility="{x:Bind local:AdminRequestsView.Without(Poster)}" />
+                                        <Image Source="{x:Bind pages:RequestsPage.Poster(Poster)}" Stretch="UniformToFill" />
+                                    </Grid>
                                 </Border>
                                 <StackPanel Grid.Column="1" Spacing="6">
                                     <controls:WrapPanel HorizontalSpacing="10" VerticalSpacing="4">
@@ -171,17 +177,33 @@
                                     <TextBlock Text="{x:Bind Note}" Visibility="{x:Bind HasNote}" Style="{StaticResource AdminHintTextStyle}" IsTextSelectionEnabled="True" />
                                     <controls:WrapPanel HorizontalSpacing="8" VerticalSpacing="6" Margin="0,4,0,0">
                                         <Button Style="{StaticResource AdminSmallPrimaryButtonStyle}" Tag="{x:Bind}" Click="OnApprove"
-                                                Visibility="{x:Bind CanApprove}" Content="{x:Bind ApproveLabel}"
-                                                AutomationProperties.Name="{x:Bind local:AdminRequestsView.ActionName(ApproveLabel, Title)}" />
+                                                Visibility="{x:Bind CanApprove}"
+                                                AutomationProperties.Name="{x:Bind local:AdminRequestsView.ActionName(ApproveLabel, Title)}">
+                                            <controls:IconLine Shape="Check" Size="16">
+                                                <TextBlock Text="{x:Bind ApproveLabel}" />
+                                            </controls:IconLine>
+                                        </Button>
                                         <Button Style="{StaticResource AdminSmallOutlineButtonStyle}" Tag="{x:Bind}" Click="OnDecline"
-                                                Visibility="{x:Bind CanDecline}" Content="{x:Bind DeclineLabel}"
-                                                AutomationProperties.Name="{x:Bind local:AdminRequestsView.ActionName(DeclineLabel, Title)}" />
+                                                Visibility="{x:Bind CanDecline}"
+                                                AutomationProperties.Name="{x:Bind local:AdminRequestsView.ActionName(DeclineLabel, Title)}">
+                                            <controls:IconLine Shape="Close" Size="16">
+                                                <TextBlock Text="{x:Bind DeclineLabel}" />
+                                            </controls:IconLine>
+                                        </Button>
                                         <Button Style="{StaticResource AdminSmallPrimaryButtonStyle}" Tag="{x:Bind}" Click="OnRetry"
-                                                Visibility="{x:Bind CanRetry}" Content="{x:Bind RetryLabel}"
-                                                AutomationProperties.Name="{x:Bind local:AdminRequestsView.ActionName(RetryLabel, Title)}" />
+                                                Visibility="{x:Bind CanRetry}"
+                                                AutomationProperties.Name="{x:Bind local:AdminRequestsView.ActionName(RetryLabel, Title)}">
+                                            <controls:IconLine Shape="RefreshCw" Size="16">
+                                                <TextBlock Text="{x:Bind RetryLabel}" />
+                                            </controls:IconLine>
+                                        </Button>
                                         <Button Style="{StaticResource AdminSmallOutlineButtonStyle}" Tag="{x:Bind}" Click="OnCancel"
-                                                Visibility="{x:Bind CanCancel}" Content="{x:Bind CancelLabel}"
-                                                AutomationProperties.Name="{x:Bind local:AdminRequestsView.ActionName(CancelLabel, Title)}" />
+                                                Visibility="{x:Bind CanCancel}"
+                                                AutomationProperties.Name="{x:Bind local:AdminRequestsView.ActionName(CancelLabel, Title)}">
+                                            <controls:IconLine Shape="Ban" Size="16">
+                                                <TextBlock Text="{x:Bind CancelLabel}" />
+                                            </controls:IconLine>
+                                        </Button>
                                         <Button Click="OnDetails" Style="{StaticResource AdminRowIconButtonStyle}" Tag="{x:Bind}"
                                                 AutomationProperties.Name="{x:Bind DetailLabel}" ToolTipService.ToolTip="{x:Bind DetailLabel}">
                                             <FontIcon Glyph="&#xE946;" FontSize="15" />

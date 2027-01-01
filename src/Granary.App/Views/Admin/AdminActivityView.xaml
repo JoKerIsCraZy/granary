@@ -149,9 +149,15 @@
                                                Foreground="{x:Bind local:AdminDashboardView.MethodBrush(Method), Mode=OneWay}" />
                                     <local:SiloDirectBadge Visibility="{x:Bind IsSiloDirect, Mode=OneWay}" />
                                 </controls:WrapPanel>
-                                <TextBlock Text="{x:Bind VideoLine, Mode=OneWay}" Style="{StaticResource LiveSecondary}" ToolTipService.ToolTip="{x:Bind VideoLine, Mode=OneWay}" />
-                                <TextBlock Text="{x:Bind AudioLine, Mode=OneWay}" Style="{StaticResource LiveSecondary}" ToolTipService.ToolTip="{x:Bind AudioLine, Mode=OneWay}" />
-                                <TextBlock Text="{x:Bind Bitrate, Mode=OneWay}" FontSize="12" />
+                                <controls:IconLine Shape="Film" Size="12" IconBrush="{StaticResource SiloMutedBrush}">
+                                    <TextBlock Text="{x:Bind VideoLine, Mode=OneWay}" Style="{StaticResource LiveSecondary}" ToolTipService.ToolTip="{x:Bind VideoLine, Mode=OneWay}" />
+                                </controls:IconLine>
+                                <controls:IconLine Shape="AudioLines" Size="12" IconBrush="{StaticResource SiloMutedBrush}">
+                                    <TextBlock Text="{x:Bind AudioLine, Mode=OneWay}" Style="{StaticResource LiveSecondary}" ToolTipService.ToolTip="{x:Bind AudioLine, Mode=OneWay}" />
+                                </controls:IconLine>
+                                <controls:IconLine Shape="Gauge" Size="12" IconBrush="{StaticResource SiloMutedBrush}" Visibility="{x:Bind HasBitrate, Mode=OneWay}">
+                                    <TextBlock Text="{x:Bind Bitrate, Mode=OneWay}" FontSize="12" TextTrimming="CharacterEllipsis" />
+                                </controls:IconLine>
                             </StackPanel>
                         </Grid>
                         <Grid ColumnSpacing="12">
@@ -160,10 +166,15 @@
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
                             <StackPanel Spacing="4">
-                                <TextBlock Text="{x:Bind Position, Mode=OneWay}" FontSize="11" TextTrimming="CharacterEllipsis" />
+                                <controls:IconLine Shape="{x:Bind admin:AdminIcons.PlayState(IsPaused), Mode=OneWay}" Size="12" IsTrailing="True"
+                                                   IconBrush="{x:Bind local:AdminActivityView.StateBrush(IsPaused), Mode=OneWay}">
+                                    <TextBlock Text="{x:Bind Position, Mode=OneWay}" FontSize="11" TextTrimming="CharacterEllipsis" />
+                                </controls:IconLine>
                                 <ProgressBar Value="{x:Bind local:AdminActivityView.Percent(Progress), Mode=OneWay}" Maximum="100"
                                              AutomationProperties.Name="{x:Bind t:AppText.Get('web.player.bar.positionLabel')}" />
-                                <TextBlock Text="{x:Bind ActiveText, Mode=OneWay}" Style="{StaticResource LiveSecondary}" />
+                                <controls:IconLine Shape="Clock" Size="12" Spacing="4" IconBrush="{StaticResource SiloMutedBrush}">
+                                    <TextBlock Text="{x:Bind ActiveText, Mode=OneWay}" Style="{StaticResource LiveSecondary}" />
+                                </controls:IconLine>
                             </StackPanel>
                             <ContentPresenter Grid.Column="1" VerticalAlignment="Center" Content="{x:Bind}" ContentTemplate="{StaticResource LiveActions}" />
                         </Grid>
@@ -203,16 +214,25 @@
                                        Foreground="{x:Bind local:AdminDashboardView.MethodBrush(Method), Mode=OneWay}" />
                             <local:SiloDirectBadge Visibility="{x:Bind IsSiloDirect, Mode=OneWay}" />
                         </controls:WrapPanel>
-                        <TextBlock Text="{x:Bind VideoLine, Mode=OneWay}" Style="{StaticResource LiveSecondary}" ToolTipService.ToolTip="{x:Bind VideoLine, Mode=OneWay}" />
-                        <TextBlock Text="{x:Bind AudioLine, Mode=OneWay}" Style="{StaticResource LiveSecondary}" ToolTipService.ToolTip="{x:Bind AudioLine, Mode=OneWay}" />
+                        <controls:IconLine Shape="Film" Size="12" IconBrush="{StaticResource SiloMutedBrush}">
+                            <TextBlock Text="{x:Bind VideoLine, Mode=OneWay}" Style="{StaticResource LiveSecondary}" ToolTipService.ToolTip="{x:Bind VideoLine, Mode=OneWay}" />
+                        </controls:IconLine>
+                        <controls:IconLine Shape="AudioLines" Size="12" IconBrush="{StaticResource SiloMutedBrush}">
+                            <TextBlock Text="{x:Bind AudioLine, Mode=OneWay}" Style="{StaticResource LiveSecondary}" ToolTipService.ToolTip="{x:Bind AudioLine, Mode=OneWay}" />
+                        </controls:IconLine>
                     </StackPanel>
                     <TextBlock Grid.Column="3" Text="{x:Bind Bitrate, Mode=OneWay}" FontSize="12" VerticalAlignment="Center" />
                     <TextBlock Grid.Column="4" Text="{x:Bind Route, Mode=OneWay}" Style="{StaticResource LiveSecondary}" TextWrapping="Wrap" VerticalAlignment="Center" />
                     <StackPanel Grid.Column="5" VerticalAlignment="Center" Spacing="5">
-                        <TextBlock Text="{x:Bind Position, Mode=OneWay}" FontSize="11" TextTrimming="CharacterEllipsis" />
+                        <controls:IconLine Shape="{x:Bind admin:AdminIcons.PlayState(IsPaused), Mode=OneWay}" Size="12" IsTrailing="True"
+                                           IconBrush="{x:Bind local:AdminActivityView.StateBrush(IsPaused), Mode=OneWay}">
+                            <TextBlock Text="{x:Bind Position, Mode=OneWay}" FontSize="11" TextTrimming="CharacterEllipsis" />
+                        </controls:IconLine>
                         <ProgressBar Value="{x:Bind local:AdminActivityView.Percent(Progress), Mode=OneWay}" Maximum="100"
                                      AutomationProperties.Name="{x:Bind t:AppText.Get('web.player.bar.positionLabel')}" />
-                        <TextBlock Text="{x:Bind ActiveText, Mode=OneWay}" Style="{StaticResource LiveSecondary}" />
+                        <controls:IconLine Shape="Clock" Size="12" Spacing="4" IconBrush="{StaticResource SiloMutedBrush}">
+                            <TextBlock Text="{x:Bind ActiveText, Mode=OneWay}" Style="{StaticResource LiveSecondary}" />
+                        </controls:IconLine>
                     </StackPanel>
                     <ContentPresenter Grid.Column="6" VerticalAlignment="Center" Content="{x:Bind}" ContentTemplate="{StaticResource LiveActions}" />
                 </Grid>
@@ -256,8 +276,13 @@
 
         <!-- Which accounts used an address over the last 30 days. -->
         <Border x:Name="IpLookupCard" Style="{StaticResource ActivityCardStyle}" Padding="0">
-            <Expander Header="{x:Bind t:AppText.Get('web.admin.activity.ipLookup.heading')}" IsExpanded="{x:Bind ViewModel.IsIpLookupOpen, Mode=TwoWay}"
+            <Expander AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.activity.ipLookup.heading')}" IsExpanded="{x:Bind ViewModel.IsIpLookupOpen, Mode=TwoWay}"
                       HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Background="Transparent" BorderThickness="0">
+                <Expander.Header>
+                    <controls:IconLine Shape="Globe" Spacing="8">
+                        <TextBlock Text="{x:Bind t:AppText.Get('web.admin.activity.ipLookup.heading')}" />
+                    </controls:IconLine>
+                </Expander.Header>
                 <StackPanel Spacing="12">
                     <Grid ColumnSpacing="8">
                         <Grid.ColumnDefinitions>
@@ -328,12 +353,24 @@
                 <TextBlock Text="{x:Bind ViewModel.LiveSummary, Mode=OneWay}" FontSize="12" FontFamily="{StaticResource SiloFontMedium}" FontWeight="Medium"
                            VerticalAlignment="Center" TextWrapping="Wrap" />
                 <Button Click="OnOpenLookup" Style="{StaticResource ActivityActionStyle}"
-                        Content="{x:Bind t:AppText.Get('web.admin.activity.ipLookup.heading')}" />
+                        AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.activity.ipLookup.heading')}">
+                    <controls:IconLine Shape="Globe">
+                        <TextBlock Text="{x:Bind t:AppText.Get('web.admin.activity.ipLookup.heading')}" />
+                    </controls:IconLine>
+                </Button>
                 <StackPanel Orientation="Horizontal" Spacing="4" AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.activity.view.label')}">
                     <ToggleButton x:Name="TableToggle" Style="{StaticResource ActivityChipStyle}" Click="OnLayout"
-                                  Content="{x:Bind t:AppText.Get('web.admin.activity.view.table')}" />
+                                  AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.activity.view.table')}">
+                        <controls:IconLine Shape="Rows3">
+                            <TextBlock Text="{x:Bind t:AppText.Get('web.admin.activity.view.table')}" />
+                        </controls:IconLine>
+                    </ToggleButton>
                     <ToggleButton x:Name="CardsToggle" Style="{StaticResource ActivityChipStyle}" Click="OnLayout"
-                                  Content="{x:Bind t:AppText.Get('web.admin.activity.view.cards')}" />
+                                  AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.activity.view.cards')}">
+                        <controls:IconLine Shape="LayoutGrid">
+                            <TextBlock Text="{x:Bind t:AppText.Get('web.admin.activity.view.cards')}" />
+                        </controls:IconLine>
+                    </ToggleButton>
                 </StackPanel>
             </controls:WrapPanel>
             <controls:WrapPanel HorizontalSpacing="8" VerticalSpacing="6" Visibility="{x:Bind ViewModel.HasStreams, Mode=OneWay}">
@@ -353,8 +390,12 @@
                         <TextBlock Text="{x:Bind ViewModel.SiloDirectCount, Mode=OneWay}" Foreground="{StaticResource SiloMutedBrush}" />
                     </StackPanel>
                 </ToggleButton>
-                <HyperlinkButton Content="{x:Bind t:AppText.Get('web.admin.activity.filter.clear')}" FontSize="11" Command="{x:Bind ViewModel.ClearFiltersCommand}"
-                                 Visibility="{x:Bind ViewModel.HasFilters, Mode=OneWay}" Foreground="{StaticResource SiloMutedBrush}" />
+                <HyperlinkButton AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.activity.filter.clear')}" FontSize="11" Command="{x:Bind ViewModel.ClearFiltersCommand}"
+                                 Visibility="{x:Bind ViewModel.HasFilters, Mode=OneWay}" Foreground="{StaticResource SiloMutedBrush}">
+                    <controls:IconLine Shape="Close" Size="12" Spacing="4">
+                        <TextBlock Text="{x:Bind t:AppText.Get('web.admin.activity.filter.clear')}" />
+                    </controls:IconLine>
+                </HyperlinkButton>
                 <ItemsControl ItemsSource="{x:Bind ViewModel.Methods, Mode=OneWay}" IsTabStop="False">
                     <ItemsControl.ItemsPanel>
                         <ItemsPanelTemplate>
@@ -485,15 +526,21 @@
                         <TextBlock Text="{x:Bind ViewModel.SiloDirectCount, Mode=OneWay}" Foreground="{StaticResource SiloMutedBrush}" />
                     </StackPanel>
                 </ToggleButton>
-                <HyperlinkButton Grid.Column="4" Content="{x:Bind t:AppText.Get('web.admin.activity.filter.clear')}" FontSize="11" Command="{x:Bind ViewModel.ClearFiltersCommand}"
-                                 Visibility="{x:Bind ViewModel.HasFilters, Mode=OneWay}" Foreground="{StaticResource SiloMutedBrush}" />
+                <HyperlinkButton Grid.Column="4" AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.activity.filter.clear')}" FontSize="11"
+                                 Command="{x:Bind ViewModel.ClearFiltersCommand}"
+                                 Visibility="{x:Bind ViewModel.HasFilters, Mode=OneWay}" Foreground="{StaticResource SiloMutedBrush}">
+                    <controls:IconLine Shape="Close" Size="12" Spacing="4">
+                        <TextBlock Text="{x:Bind t:AppText.Get('web.admin.activity.filter.clear')}" />
+                    </controls:IconLine>
+                </HyperlinkButton>
             </Grid>
         </StackPanel>
         <TextBlock Text="{x:Bind ViewModel.FilterStatusText, Mode=OneWay}" FontSize="11" Foreground="{StaticResource SiloMutedBrush}"
                    Visibility="{x:Bind local:AdminDashboardView.Shown(ViewModel.FilterStatusText), Mode=OneWay}" />
 
         <StackPanel Visibility="{x:Bind ViewModel.HasNoStreamsShown, Mode=OneWay}" Spacing="10" Margin="0,48" HorizontalAlignment="Center">
-            <FontIcon Glyph="&#xE768;" FontSize="28" Opacity="0.25" />
+            <!-- As the web's EmptyState: a funnel when the filters leave nothing, else the play mark. -->
+            <controls:HudIcon Shape="{x:Bind ViewModel.EmptyIcon, Mode=OneWay}" Size="32" Opacity="0.2" />
             <TextBlock Text="{x:Bind ViewModel.EmptyText, Mode=OneWay}" FontSize="13" Foreground="{StaticResource SiloMutedBrush}" />
         </StackPanel>
 
@@ -535,7 +582,12 @@
         <StackPanel x:Name="LiveDetail" Visibility="Collapsed" Spacing="10">
             <controls:WrapPanel HorizontalSpacing="8">
                 <Button Style="{StaticResource ActivityActionStyle}" Content="{x:Bind t:AppText.Get('web.ui.close')}" Click="OnCloseLiveDetail" />
-                <Button Style="{StaticResource ActivityActionStyle}" Content="{x:Bind t:AppText.Get('web.admin.activity.row.viewLogs')}" Click="OnViewLogs" />
+                <Button Style="{StaticResource ActivityActionStyle}" Click="OnViewLogs"
+                        AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.activity.row.viewLogs')}">
+                    <controls:IconLine Shape="FileText">
+                        <TextBlock Text="{x:Bind t:AppText.Get('web.admin.activity.row.viewLogs')}" />
+                    </controls:IconLine>
+                </Button>
             </controls:WrapPanel>
             <Border x:Name="ConsolePanel" Padding="12" Background="{StaticResource SiloSurfaceBrush}" CornerRadius="10" Visibility="Collapsed">
                 <ScrollViewer MaxHeight="240" HorizontalScrollMode="Auto" HorizontalScrollBarVisibility="Auto">
@@ -610,13 +662,7 @@
                                                     <ColumnDefinition Width="*" />
                                                     <ColumnDefinition Width="Auto" />
                                                 </Grid.ColumnDefinitions>
-                                                <Viewbox Width="12" Height="12" VerticalAlignment="Center" AutomationProperties.AccessibilityView="Raw">
-                                                    <Canvas Width="24" Height="24">
-                                                        <Path Stroke="{StaticResource SiloMutedBrush}" StrokeThickness="2" StrokeLineJoin="Round" StrokeStartLineCap="Round"
-                                                              StrokeEndLineCap="Round"
-                                                              Data="M5,3 H19 A2,2 0 0 1 21,5 V19 A2,2 0 0 1 19,21 H5 A2,2 0 0 1 3,19 V5 A2,2 0 0 1 5,3 Z M7,3 V21 M3,7.5 H7 M3,12 H21 M3,16.5 H7 M17,3 V21 M17,7.5 H21 M17,16.5 H21" />
-                                                    </Canvas>
-                                                </Viewbox>
+                                                <controls:HudIcon Shape="Film" Size="12" VerticalAlignment="Center" Foreground="{StaticResource SiloMutedBrush}" />
                                                 <TextBlock Grid.Column="1" Text="{x:Bind VideoLine, Mode=OneWay}" FontSize="12" TextTrimming="CharacterEllipsis"
                                                            VerticalAlignment="Center" Foreground="{x:Bind local:AdminActivityView.ConversionBrush(IsVideoConverted), Mode=OneWay}"
                                                            AutomationProperties.Name="{x:Bind local:AdminActivityView.VideoName(VideoLine), Mode=OneWay}" />
@@ -630,12 +676,7 @@
                                                     <ColumnDefinition Width="Auto" />
                                                     <ColumnDefinition Width="*" />
                                                 </Grid.ColumnDefinitions>
-                                                <Viewbox Width="12" Height="12" VerticalAlignment="Center" AutomationProperties.AccessibilityView="Raw">
-                                                    <Canvas Width="24" Height="24">
-                                                        <Path Stroke="{StaticResource SiloMutedBrush}" StrokeThickness="2" StrokeLineJoin="Round" StrokeStartLineCap="Round"
-                                                              StrokeEndLineCap="Round" Data="M2,10 V13 M6,6 V17 M10,3 V21 M14,8 V15 M18,5 V18 M22,10 V13" />
-                                                    </Canvas>
-                                                </Viewbox>
+                                                <controls:HudIcon Shape="AudioLines" Size="12" VerticalAlignment="Center" Foreground="{StaticResource SiloMutedBrush}" />
                                                 <TextBlock Grid.Column="1" Text="{x:Bind AudioLine, Mode=OneWay}" FontSize="12" TextTrimming="CharacterEllipsis"
                                                            VerticalAlignment="Center" Foreground="{x:Bind local:AdminActivityView.ConversionBrush(IsAudioConverted), Mode=OneWay}"
                                                            AutomationProperties.Name="{x:Bind local:AdminActivityView.AudioName(AudioLine), Mode=OneWay}" />
@@ -694,9 +735,13 @@
                                                 </Button.Flyout>
                                             </Button>
                                         </StackPanel>
-                                        <TextBlock HorizontalAlignment="Right" FontSize="11" Foreground="{StaticResource SiloMutedBrush}"
-                                                   Text="{x:Bind ActiveText, Mode=OneWay}" />
-                                        <TextBlock Text="{x:Bind Position, Mode=OneWay}" HorizontalAlignment="Right" FontSize="11" Foreground="{StaticResource SiloForegroundBrush}" />
+                                        <controls:IconLine Shape="Clock" Size="12" Spacing="4" HorizontalAlignment="Right" IconBrush="{StaticResource SiloMutedBrush}">
+                                            <TextBlock FontSize="11" Foreground="{StaticResource SiloMutedBrush}" Text="{x:Bind ActiveText, Mode=OneWay}" />
+                                        </controls:IconLine>
+                                        <controls:IconLine Shape="{x:Bind admin:AdminIcons.PlayState(IsPaused), Mode=OneWay}" Size="12" IsTrailing="True" HorizontalAlignment="Right"
+                                                           IconBrush="{x:Bind local:AdminActivityView.StateBrush(IsPaused), Mode=OneWay}">
+                                            <TextBlock Text="{x:Bind Position, Mode=OneWay}" FontSize="11" Foreground="{StaticResource SiloForegroundBrush}" />
+                                        </controls:IconLine>
                                         <ProgressBar Value="{x:Bind local:AdminActivityView.Percent(Progress), Mode=OneWay}" Maximum="100" Width="200" HorizontalAlignment="Right"
                                                      AutomationProperties.Name="{x:Bind t:AppText.Get('web.player.bar.positionLabel')}" />
                                     </StackPanel>

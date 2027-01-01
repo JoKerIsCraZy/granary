@@ -25,7 +25,7 @@ internal static class AdminIssueText
     internal static IssueThread Thread(AdminIssue issue, IReadOnlyList<AdminReportRow> reports) =>
         new(issue.Id, issue.Status, ReportProblemText.Category(issue.Category), IssueText.Title(issue.Target, includeYear: true),
             issue.Target?.ContentId, Facts(issue), "", issue.ResolutionNote ?? "",
-            [.. issue.Activity.Select(item => Activity(item, reports))]);
+            [.. issue.Activity.Select(item => Activity(item, reports))]) { CategoryIcon = AdminIcons.IssueCategory(issue.Category) };
 
     private static List<IssueFact> Facts(AdminIssue issue)
     {

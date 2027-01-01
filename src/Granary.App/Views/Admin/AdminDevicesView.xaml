@@ -31,9 +31,13 @@
         <controls:PageHeader Margin="0,0,0,12" Title="{x:Bind t:AppText.Get('web.admin.devices.title')}"
                              Subtitle="{x:Bind Subtitle}">
             <controls:PageHeader.Actions>
-                <TextBox x:Name="SearchInput" Style="{StaticResource AdminTextBoxStyle}" TextChanged="OnSearch" Width="340"
-                         PlaceholderText="{x:Bind t:AppText.Get('web.admin.devices.search.placeholder')}"
-                         AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.devices.search.placeholder')}" />
+                <Grid x:Name="SearchField" Width="340">
+                    <TextBox x:Name="SearchInput" Style="{StaticResource AdminTextBoxStyle}" Padding="36,7,12,7" TextChanged="OnSearch"
+                             PlaceholderText="{x:Bind t:AppText.Get('web.admin.devices.search.placeholder')}"
+                             AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.devices.search.placeholder')}" />
+                    <controls:HudIcon Shape="Search" Size="16" Margin="12,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center"
+                                      Foreground="{StaticResource SiloMutedBrush}" IsHitTestVisible="False" />
+                </Grid>
             </controls:PageHeader.Actions>
         </controls:PageHeader>
         <InfoBar IsClosable="False" IsOpen="{x:Bind ViewModel.HasMessage, Mode=OneWay}" Visibility="{x:Bind ViewModel.HasMessage, Mode=OneWay}" Message="{x:Bind ViewModel.Message, Mode=OneWay}"

@@ -46,10 +46,12 @@ public sealed partial class AdminDownloadsView
                 "untracked" => Action(T("storage.review"), () => ReviewAsync(warning.Location!), warning.Location?.Offline == false),
                 _ => Action(T("storage.warningAction.viewFiles"), () => OpenAsync(new("files", Location: warning.Location?.Key))),
             };
-            var detail = Lines(warning.Title, warning.Body);
+            var tone = warning.Action == "edit" ? Amber : Blue;
+            var detail = AdminIcon.Line(AdminIcons.StorageWarning(warning), Lines(warning.Title, warning.Body), 16, tone, 12);
+            detail.IconTop = 2;
             var strip = _columns >= 3 ? Columns([("", 1), ("", -176)], [detail, action]) : Tiles(1, detail, action);
             var card = Card(strip, _columns >= 3 ? 0 : 12);
-            card.BorderBrush = warning.Action == "edit" ? Amber : Blue;
+            card.BorderBrush = tone;
             Summary.Children.Add(card);
         }
         ContentRows.Children.Add(Tiles(_columns >= 4 ? 2 : 1, locations.Select(l => LocationCard(l, storage.DiskCeilingPercent)).ToArray()));
@@ -165,7 +167,7 @@ public sealed partial class AdminDownloadsView
             row.WaitingDownloads > 0 ? Count("storage.card.waiting", row.WaitingDownloads) : null,
             row.CleanupBacklog > 0 ? Count("storage.card.queued", row.CleanupBacklog) : null));
         var actions = new WrapPanel();
-        actions.Children.Add(Action(T("storage.card.cleanUp"), () => ViewModel.CleanAsync(row, false), !row.Offline));
+        actions.Children.Add(Action(T("storage.card.cleanUp"), () => ViewModel.CleanAsync(row, false), !row.Offline, icon: "RefreshCw"));
         if (row.UntrackedFiles > 0)
         {
             actions.Children.Add(Action(T("storage.review"), () => ReviewAsync(row), !row.Offline));

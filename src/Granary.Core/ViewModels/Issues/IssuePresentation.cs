@@ -30,6 +30,9 @@ public sealed record IssueThread(string Id, string Status, string Category, stri
 
     public string StatusLabel => IssueText.Status(Status);
 
+    /// <summary>The icon of its category; only the administrator's queue has one, as on the web.</summary>
+    public string CategoryIcon { get; init; } = "";
+
     public bool HasTitleLink => !string.IsNullOrEmpty(ContentId);
 
     public bool HasDescription => Description.Length != 0;

@@ -14,16 +14,16 @@ public sealed class AdminButtonNameTests
     [InlineData("src/Granary.App/Controls/IssueQueuePanel.xaml")]
     [InlineData("src/Granary.App/Views/Admin/AdminInsightsView.xaml")]
     [InlineData("src/Granary.App/Views/Admin/AdminRequestsView.xaml")]
-    public void AButtonThatHoldsAPanel_HasANameForScreenReaders(string path)
-    {
-        var unnamed = XDocument.Load(Path.Combine(RepositoryFiles.Root, path)).Descendants()
-            .Where(element => ButtonTypes.Contains(element.Name.LocalName) && HoldsAPanel(element)
-                && element.Attribute("AutomationProperties.Name") is null)
-            .Select(element => element.ToString().Split('\n')[0]);
+    public void AButtonThatHoldsAPanel_HasANameForScreenReaders(string path) =>
+        Assert.Empty(Unnamed(Path.Combine(RepositoryFiles.Root, path), "StackPanel", "Grid", "WrapPanel", "IconLine"));
 
-        Assert.Empty(unnamed);
-    }
+    [Fact]
+    public void AButtonWithAnIconBesideItsText_HasANameForScreenReaders_OnEveryAdminPage() =>
+        Assert.Empty(RepositoryFiles.Under("src/Granary.App/Views/Admin", "*.xaml").SelectMany(file => Unnamed(file, "IconLine")
+            .Select(button => RepositoryFiles.Relative(file) + ": " + button)));
 
-    private static bool HoldsAPanel(XElement button) =>
-        button.Elements().Any(child => child.Name.LocalName is "StackPanel" or "Grid" or "WrapPanel");
+    private static IEnumerable<string> Unnamed(string file, params string[] panels) => XDocument.Load(file).Descendants()
+        .Where(element => ButtonTypes.Contains(element.Name.LocalName) && element.Attribute("AutomationProperties.Name") is null
+            && element.Elements().Any(child => panels.Contains(child.Name.LocalName)))
+        .Select(element => element.ToString().Split('\n')[0]);
 }

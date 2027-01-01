@@ -26,7 +26,8 @@ public sealed partial class AdminDownloadsView
                 int inUse = files.Count(f => f.State == "in_use");
                 Tools.Children.Add(Label(Dot(Count("preparedFiles.selectedCount", n), Size(files.Sum(f => (decimal)f.Bytes)),
                     inUse > 0 ? Count("preparedFiles.selectedInUse", inUse) : null)));
-                Tools.Children.Add(Action(T("preparedFiles.delete"), () => DeleteAsync(files), style: "AdminDestructiveButtonStyle"));
+                Tools.Children.Add(Action(T("preparedFiles.delete"), () => DeleteAsync(files), style: "AdminDestructiveButtonStyle",
+                    icon: "Trash"));
                 if (!all)
                 {
                     Tools.Children.Add(Action(T("preparedFiles.clear"), () => ChooseAsync(false), style: "AdminGhostButtonStyle"));

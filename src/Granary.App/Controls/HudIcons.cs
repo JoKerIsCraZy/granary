@@ -4,11 +4,11 @@ using Microsoft.UI.Xaml.Media;
 namespace Granary.App.Controls;
 
 /// <summary>
-/// The icons of Silo's web player: Lucide's (THIRD_PARTY_NOTICES.md), each stroke turned into its filled outline on Lucide's
-/// 24 by 24 box, at the weight the web draws it. Markup takes one as a <see cref="HudIcon"/>, code with <see cref="Draw"/> for
-/// a <c>PathIcon</c>, which colours it with its foreground.
+/// The icons of Silo's web player and, in HudIcons.Admin.cs, of its admin pages: Lucide's (THIRD_PARTY_NOTICES.md), each
+/// stroke turned into its filled outline on Lucide's 24 by 24 box, at the weight the web draws it. Markup takes one as a
+/// <see cref="HudIcon"/>, code with <see cref="Draw"/> for a <c>PathIcon</c>, which colours it with its foreground.
 /// </summary>
-internal static class HudIcons
+internal static partial class HudIcons
 {
     private const double Box = 24;
 
@@ -446,7 +446,8 @@ internal static class HudIcons
     /// </summary>
     public static Geometry Draw(string name, double size)
     {
-        var shape = (Geometry)XamlBindingHelper.ConvertValue(typeof(Geometry), Outlines[name]);
+        var shape = (Geometry)XamlBindingHelper.ConvertValue(typeof(Geometry),
+            Outlines.TryGetValue(name, out var outline) ? outline : AdminOutlines[name]);
         shape.Transform = new ScaleTransform { ScaleX = size / Box, ScaleY = size / Box };
         return shape;
     }

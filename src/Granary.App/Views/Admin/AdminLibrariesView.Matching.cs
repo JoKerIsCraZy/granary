@@ -72,8 +72,9 @@ public sealed partial class AdminLibrariesView
         {
             AddId(null, null);
             return Task.CompletedTask;
-        }, style: "AdminGhostButtonStyle"));
-        commands.Children.Add(Action(AppText.Get("web.subtitles.search.search"), Search, style: "AdminSmallPrimaryButtonStyle"));
+        }, style: "AdminGhostButtonStyle", icon: "Plus", iconSize: 16));
+        commands.Children.Add(Action(AppText.Get("web.subtitles.search.search"), Search, style: "AdminSmallPrimaryButtonStyle",
+            icon: "Search", iconSize: 16));
         form.Children.Add(commands);
         form.Children.Add(results);
         await DialogAsync(T("match"), form, width: AdminDialogs.Wide, fixedBody: true);
@@ -84,7 +85,7 @@ public sealed partial class AdminLibrariesView
             var value = Field(AppText.Get("web.item.match.providerId"), id);
             key.MaxLength = value.MaxLength = 512;
             ids.Add((key, value));
-            var remove = Named(Action("×", () =>
+            var remove = Named(Action("", () =>
             {
                 ids.Remove((key, value));
                 if (key.Parent is Grid parent)
@@ -92,7 +93,7 @@ public sealed partial class AdminLibrariesView
                     providers.Children.Remove(parent);
                 }
                 return Task.CompletedTask;
-            }, style: "AdminGhostButtonStyle"), AppText.Get("web.item.match.removeProviderId"));
+            }, style: "AdminGhostButtonStyle", icon: "Close", iconSize: 16), AppText.Get("web.item.match.removeProviderId"));
             remove.VerticalAlignment = VerticalAlignment.Bottom;
             providers.Children.Add(Columns((1, key), (1, value), (0, remove)));
         }

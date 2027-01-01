@@ -19,6 +19,9 @@ public sealed partial record InsightSection
     /// <summary>The Downloads tab's table, whose heading and paging stay while its rows change.</summary>
     public bool Downloads { get; init; }
 
+    /// <summary>The icon over the sentence of a section without rows; most have none.</summary>
+    public string? EmptyIcon { get; init; }
+
     public double Maximum => FixedMaximum ?? Rows.Aggregate(0d, (peak, r) =>
         r.Amount is { } n && double.IsFinite(n) ? Math.Max(peak, n) : peak);
 

@@ -14,11 +14,12 @@ public sealed partial class AdminInsightsView
 {
     private readonly HashSet<string> _expandedUsers = [];
 
-    private HyperlinkButton ActionLink(string label, string? name = null)
+    private HyperlinkButton ActionLink(string label, string? name = null, string? icon = null)
     {
         var link = new HyperlinkButton
         {
-            Content = Label(label, 12, "Medium", "Foreground"),
+            Content = icon is null ? Label(label, 12, "Medium", "Foreground")
+                : AdminIcon.Line(icon, Label(label, 12, "Medium", "Foreground"), brush: Brush("Foreground")),
             HorizontalAlignment = HorizontalAlignment.Left,
             Padding = new Thickness(0),
             MinHeight = 24,
@@ -28,9 +29,9 @@ public sealed partial class AdminInsightsView
         return link;
     }
 
-    private HyperlinkButton HistoryLink(InsightHistoryFilter filter, string? text = null)
+    private HyperlinkButton HistoryLink(InsightHistoryFilter filter, string? text = null, string? icon = null)
     {
-        var link = ActionLink(text ?? Text("openHistory"));
+        var link = ActionLink(text ?? Text("openHistory"), icon: icon);
         link.Click += async (_, _) =>
         {
             if (!BusyReading)
@@ -227,11 +228,14 @@ public sealed partial class AdminInsightsView
             return label;
         }
         int index = column - 1;
-        string order = index == _sortIndex ? _ascending ? " ↑" : " ↓" : " ↕";
-        label.Text += order;
+        bool sorted = index == _sortIndex;
+        // The name still says the order, which the icon only shows.
+        string order = sorted ? _ascending ? " ↑" : " ↓" : " ↕";
+        var line = AdminIcon.Line(sorted ? _ascending ? "ArrowUp" : "ArrowDown" : "ArrowUpDown", label, 12, Brush(sorted ? "Primary" : "Muted"), 4);
+        line.IsTrailing = true;
         var button = new Button
         {
-            Content = label, Style = (Style)Resources["SiloSettingsGhostButtonStyle"],
+            Content = line, Style = (Style)Resources["SiloSettingsGhostButtonStyle"],
             Padding = new Thickness(0), HorizontalAlignment = HorizontalAlignment.Right, MinWidth = 0,
         };
         button.Click += async (_, _) =>
