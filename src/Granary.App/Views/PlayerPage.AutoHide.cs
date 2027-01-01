@@ -238,6 +238,9 @@ public sealed partial class PlayerPage
         }
         else
         {
+            // Controls that come back after a key show no place under a mouse nobody sees.
+            SeekBar.ForgetPointer();
+            LiveTimeline.ForgetPointer();
             // How far the mouse went while the cursor showed tells a hand (hundreds of pixels) from a knock (a few).
             double travelled = _cursor.Travelled;
             // The cursor hides only where Windows says where the pointer is: moves then count from there, never from a
