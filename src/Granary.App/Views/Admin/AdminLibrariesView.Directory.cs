@@ -259,7 +259,7 @@ public sealed partial class AdminLibrariesView
         }
         else
         {
-            Add(T("list.stopRefresh"), "SquareFilled", () => ViewModel.CancelAsync(job), job.Cancelable, destructive);
+            Add(T("list.stopRefresh"), "SquareFilled", () => ViewModel.CancelAsync(job), job.Cancelable, job.Cancelable ? destructive : null);
         }
         var (mount, mountBrush) = MountIcon(row);
         Add(T("list.verifyMounts"), mount, () => ViewModel.CheckMountAsync(row), brush: mountBrush);

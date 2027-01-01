@@ -31,7 +31,7 @@
         <controls:PageHeader Margin="0,0,0,12" Title="{x:Bind t:AppText.Get('web.admin.devices.title')}"
                              Subtitle="{x:Bind Subtitle}">
             <controls:PageHeader.Actions>
-                <Grid Width="340">
+                <Grid x:Name="SearchField" Width="340">
                     <TextBox x:Name="SearchInput" Style="{StaticResource AdminTextBoxStyle}" Padding="36,7,12,7" TextChanged="OnSearch"
                              PlaceholderText="{x:Bind t:AppText.Get('web.admin.devices.search.placeholder')}"
                              AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.devices.search.placeholder')}" />
