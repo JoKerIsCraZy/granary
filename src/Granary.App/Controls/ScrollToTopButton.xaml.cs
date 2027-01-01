@@ -64,8 +64,9 @@ public sealed partial class ScrollToTopButton : UserControl
         }
         if (!isDown && Up.FocusState != FocusState.Unfocused)
         {
-            // A keyboard's or controller's focus goes on to the top of the page, once that is reached.
-            if (isMoving)
+            // A keyboard's or controller's focus goes on to the top of the page, once that is reached: moved from further down,
+            // it would pull the page up with it.
+            if (isMoving || Scroller?.VerticalOffset > 0)
             {
                 return;
             }
