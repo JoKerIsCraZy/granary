@@ -912,6 +912,12 @@ also walks all live XAML that .NET holds (the reference tracker), so its pause g
   (`CardBadgeViews.Reuse`), brushes are shared per colour, styles and brushes are looked up once, and its size,
   badge placement, subtitle style and caption colour are set only when they differ from the card before. Each new
   WinRT object would add memory pressure toward a blocking full collection (see Decoding above).
+- A badge's shape (fill, border, corners, shadow) is a picture that every badge of that shape shares (`BadgePlate` in Core
+  draws it, `BadgePlates` keeps it), stretched between its two ends to the badge's width; its icon and word are text on it, in
+  a panel of their own (`BadgePanel`). A library shows four badges a card, and WinUI draws every border with round corners
+  anew: as a `Border` with a `Grid` in it, badges took two thirds of the time a page of cards needs. The picture is made for
+  the screen's own pixels, and the badge's size and place are rounded to them, so its edges are as sharp as a border's.
+  Measured with 90 cards, their artwork left out: given other titles 103 to 53 ms, made anew 350 to 230 ms.
 - Thumbhashes are decoded on the thread pool when a list arrives (`Thumbhashes.Warm`, from `CardArtworkPrefetch`);
   the UI thread only makes the 32 px bitmap, and keeps the latest 256.
 - Repeaters make cards half a screen past the view on each side (`VerticalCacheLength`/`HorizontalCacheLength` 1, Home's

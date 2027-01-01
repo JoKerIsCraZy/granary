@@ -107,7 +107,7 @@ public sealed partial class MediaCardView : UserControl
     private bool _swallowKeyRepeats;
     private bool _followsHostFocus;
     private bool _sizedLandscape;
-    private (double Width, double Height, bool Landscape, bool Lifted, WatchStatus Status, int Left, string Own, double TextScale) _placed;
+    private (double Width, double Height, bool Landscape, bool Lifted, WatchStatus Status, int Left, string Own, double TextScale, double PixelScale) _placed;
     // What the top right corner says of the title, and the episodes it counts.
     private WatchStatus _watchStatus;
     private int _episodesLeft;
@@ -753,7 +753,8 @@ public sealed partial class MediaCardView : UserControl
         }
         // A recycled card of the same size, progress and status keeps them where they are.
         double textScale = TextScale;
-        var placed = (width, height, _landscape, _lifted, _watchStatus, _episodesLeft, StatusText.Text, textScale);
+        double pixelScale = PixelScale;
+        var placed = (width, height, _landscape, _lifted, _watchStatus, _episodesLeft, StatusText.Text, textScale, pixelScale);
         if (placed == _placed)
         {
             return;
@@ -761,7 +762,7 @@ public sealed partial class MediaCardView : UserControl
         _placed = placed;
         double scale = _landscape ? 1 : width / OverlayPreset.ReferenceWidth;
         double inset = EdgeInset * scale;
-        var frame = new CardBadgeFrame(width, height, scale, PlaceWatchStatus(width), _lifted ? Math.Max(2 * inset, LeastInsetOverBar) : inset,
+        var frame = new CardBadgeFrame(width, height, scale, pixelScale, PlaceWatchStatus(width), _lifted ? Math.Max(2 * inset, LeastInsetOverBar) : inset,
             Math.Clamp(textScale, 1, CardBadgeViews.MostTextScale));
         UpperBadges.Place(frame);
         LowerBadges.Place(frame);
@@ -832,11 +833,18 @@ public sealed partial class MediaCardView : UserControl
         }
     }
 
+    private double PixelScale => XamlRoot?.RasterizationScale ?? 1;
+
     private void UpdateSize(double width)
     {
-        // Measured again at the same width, as every card is while its grid lays out, it is already sized.
+        // Measured again at the same width, as every card is while its grid lays out, it is already sized; on a screen of
+        // another scale its badges are not.
         if (width <= 0 || (width == _artWidth && _landscape == _sizedLandscape))
         {
+            if (width > 0 && PixelScale != _placed.PixelScale)
+            {
+                PlaceBadges();
+            }
             return;
         }
         _sizedLandscape = _landscape;

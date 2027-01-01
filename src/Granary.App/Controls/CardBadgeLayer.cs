@@ -9,10 +9,11 @@ namespace Granary.App.Controls;
 
 /// <summary>The artwork a card's badges stand on, in the card's pixels.</summary>
 /// <param name="Scale">The artwork's width over the web's 185 px poster; 1 on a wide card.</param>
+/// <param name="PixelScale">The screen's pixels in one of the card's.</param>
 /// <param name="Status">What the watch status takes of the top right corner, its insets included; nothing without one.</param>
 /// <param name="BottomInset">Of the bottom badges from the artwork's foot: more over a progress bar.</param>
 /// <param name="TextScale">Windows' text size, within the badges' limit.</param>
-internal readonly record struct CardBadgeFrame(double Width, double Height, double Scale, Size Status, double BottomInset, double TextScale);
+internal readonly record struct CardBadgeFrame(double Width, double Height, double Scale, double PixelScale, Size Status, double BottomInset, double TextScale);
 
 /// <summary>
 /// The profile's badges on a card's artwork, as the web's <c>CardOverlays</c>: laid out at its 185 px poster and scaled to the
@@ -103,9 +104,15 @@ public sealed class CardBadgeLayer : Panel
             _stale = false;
             ShowViews();
         }
-        foreach (var child in Children)
+        // Its own lists, not Children: reading those out of WinUI took as long as measuring them.
+        _scrim?.Measure(free);
+        foreach (var (badge, _) in _views)
         {
-            child.Measure(free);
+            badge.View.Measure(free);
+        }
+        foreach (var divider in _dividers)
+        {
+            divider.Measure(free);
         }
         return _frame.Width > 0 ? new Size(Width, Height) : default;
     }
@@ -124,7 +131,7 @@ public sealed class CardBadgeLayer : Panel
             {
                 if (isFitted)
                 {
-                    foreach (var (part, form) in CardBadgeViews.Fitted(badge, _preset, _frame.TextScale, topRoom))
+                    foreach (var (part, form) in CardBadgeViews.Fitted(badge, _preset, _frame.TextScale, Density, topRoom))
                     {
                         // Fitted to half a pixel, which must not end its word in an ellipsis.
                         Put(part, form, topRoom + 1);
@@ -142,7 +149,7 @@ public sealed class CardBadgeLayer : Panel
                 OverlayPosition.LeftEdge or OverlayPosition.RightEdge => width * RailShare,
                 _ => width - 2 * Inset,
             };
-            Put(badge, new BadgeForm(_preset, _frame.TextScale, rail, new BadgeFit(BadgeFitKind.Single)), room);
+            Put(badge, new BadgeForm(_preset, _frame.TextScale, Density, rail, new BadgeFit(BadgeFitKind.Single)), room);
         }
         while (_views.Count > at)
         {
@@ -174,6 +181,9 @@ public sealed class CardBadgeLayer : Panel
     }
 
     private int First => _scrim is null ? 0 : 1;
+
+    // The screen's pixels in one of the layer's.
+    private double Density => _frame.Scale * _frame.PixelScale;
 
     // A band's scrim, and a divider ahead of each of its marks but the first; both go with another style.
     private void ShowBand()
@@ -332,12 +342,15 @@ public sealed class CardBadgeLayer : Panel
 
     private static BadgeBox Box(FrameworkElement view) => new(0, 0, view.DesiredSize.Width, view.DesiredSize.Height);
 
-    private static void Put(FrameworkElement view, double x, double y, bool isShown = true)
+    // On whole pixels of the screen, as a badge's picture has them (BadgePanel).
+    private void Put(FrameworkElement view, double x, double y, bool isShown = true)
     {
         // A view a band left out may be reused where it shows.
         view.Opacity = isShown ? 1 : 0;
-        view.Arrange(new Rect(x, y, view.DesiredSize.Width, view.DesiredSize.Height));
+        view.Arrange(new Rect(Snapped(x), Snapped(y), view.DesiredSize.Width, view.DesiredSize.Height));
     }
+
+    private double Snapped(double place) => Math.Round(place * Density) / Density;
 
     private void OnImageLost(string reference) => ImageLost?.Invoke(this, reference);
 
