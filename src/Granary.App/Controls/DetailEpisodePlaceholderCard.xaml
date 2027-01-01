@@ -31,16 +31,7 @@
             <Grid CornerRadius="14" Margin="2">
                 <controls:UnavailableArtView x:Name="Art" />
                 <!-- Diagonal lines, 2 of every 10 px: the "not here yet" texture no aired card has. -->
-                <Rectangle x:Name="Hatching">
-                    <Rectangle.Fill>
-                        <LinearGradientBrush MappingMode="Absolute" SpreadMethod="Repeat" StartPoint="0,0" EndPoint="7.071,7.071">
-                            <GradientStop Offset="0" Color="#0FFFFFFF" />
-                            <GradientStop Offset="0.2" Color="#0FFFFFFF" />
-                            <GradientStop Offset="0.2" Color="#00FFFFFF" />
-                            <GradientStop Offset="1" Color="#00FFFFFF" />
-                        </LinearGradientBrush>
-                    </Rectangle.Fill>
-                </Rectangle>
+                <controls:HatchPattern x:Name="Hatching" Stroke="#0FFFFFFF" From="0" To="2" Period="10" />
             </Grid>
             <Rectangle x:Name="UpcomingFrame" RadiusX="16" RadiusY="16" Stroke="#4DFAFAFA" StrokeThickness="2" StrokeDashArray="3,2" />
             <Border x:Name="MissingFrame" CornerRadius="16" BorderThickness="2" BorderBrush="{StaticResource MissingAmber60Brush}" />
