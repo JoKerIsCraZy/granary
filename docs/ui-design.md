@@ -2253,11 +2253,18 @@ entry is chosen, and a controller's bumpers, which go from the chosen entry, do 
 
 For an administrator (`Account.IsAdmin`) the sidebar offers Admin above Settings, as the web's does. As Settings, the app's
 sidebar gives way to the area's own (`AdminPage`, 260 px): "← Back to App", "Admin", MONITOR with Dashboard,
-Activity (the web's "2 live" in red beside it while streams run), Insights, Logs and Diagnostics, MANAGE with Libraries, Requests,
-Issues, Users, Devices and Downloads, CONFIGURE with Scheduled Tasks, in the order of the web's topics, and BUILD at its foot
+Activity (the web's "2 live" in red beside it while streams run), Insights and Logs, MANAGE with Libraries, Requests,
+Issues, Users and Downloads, CONFIGURE with Scheduled Tasks, in the order of the web's topics, and BUILD at its foot
 ("1715 · 13ad7a74", "dev build", "load failed"). A page in it, as in Settings' (`SiloSideNavItemStyle`, the web's `SideNavItem`), is
 a pill 12 px in from the edges with an icon and 13 px medium text, muted until the pointer is on it; the open one is in the accent
-on a grey fill, with the accent's 3 px mark at the sidebar's edge. As in Settings, the head and
+on a grey fill, with the accent's 3 px mark at the sidebar's edge. Logs (Server Log, Client Diagnostics) and Users (Users, Devices)
+are topics (`SideNavTopic`, `AdminTopics`, the web's `SideNavTopic` and `useAdminNavTopics`), as every topic of the web with at least two
+of its pages in Granary; a page alone is an entry of its own. A topic's heading is a pill as a page's, with a 14 px chevron at its end,
+muted while folded; pressing it only opens or folds it. Its pages stand under it without icons, 12.5 px, along a hairline under the
+heading's icon, the open one in the accent with a 2 px mark on that line. The open page's topic is open, also when a link leads
+into one folded by hand. Any other opens beside it and folds again once a page outside the open one's topic opens, and each visit
+starts anew. An opened topic scrolls into view, focus on a page that folds away goes to the heading, and a controller's bumpers
+go through folded pages too, which opens their topic. A screen reader hears a heading expanded or collapsed. As in Settings, the head and
 BUILD stay and the pages between them scroll in a window too short for them. Request integration settings open in Silo web. The pages switch inside
 the area, not in the app's history, so Back to App leaves it in one step. Pages scroll in a centred column of at most
 1560 px, 40 px from the sides and 56 px down, on the web's glow of the accent along the top (`SiloPageGlowBrush` at 6 %, gone after

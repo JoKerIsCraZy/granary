@@ -29224,6 +29224,18 @@
       "value": "Admin"
     }
   ],
+  "web.admin.shell.nav.item.clientDiagnostics": [
+    {
+      "type": 0,
+      "value": "Diagnóstico de clientes"
+    }
+  ],
+  "web.admin.shell.nav.item.serverLog": [
+    {
+      "type": 0,
+      "value": "Log do servidor"
+    }
+  ],
   "web.admin.shell.nav.page.activity.label": [
     {
       "type": 0,
@@ -29240,12 +29252,6 @@
     {
       "type": 0,
       "value": "Dispositivos"
-    }
-  ],
-  "web.admin.shell.nav.page.diagnostics.label": [
-    {
-      "type": 0,
-      "value": "Diagnóstico"
     }
   ],
   "web.admin.shell.nav.page.downloads.label": [
@@ -29270,12 +29276,6 @@
     {
       "type": 0,
       "value": "Bibliotecas"
-    }
-  ],
-  "web.admin.shell.nav.page.logs.label": [
-    {
-      "type": 0,
-      "value": "Logs"
     }
   ],
   "web.admin.shell.nav.page.requests.label": [
@@ -29312,6 +29312,18 @@
     {
       "type": 0,
       "value": "Monitorar"
+    }
+  ],
+  "web.admin.shell.nav.topic.logs": [
+    {
+      "type": 0,
+      "value": "Logs"
+    }
+  ],
+  "web.admin.shell.nav.topic.users": [
+    {
+      "type": 0,
+      "value": "Usuários"
     }
   ],
   "web.admin.shell.sidebar.backToApp": [

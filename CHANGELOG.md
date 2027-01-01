@@ -8,7 +8,7 @@ release's section is what its update says it changes (docs/release.md).
 
 ### Changed
 
-- **Admin** has the icons of Silo's web on its pages.
+- **Admin** has the icons of Silo's web, and its sidebar folds Logs and Users as there.
 
 ## [0.7.0] - 2027-01-01
 

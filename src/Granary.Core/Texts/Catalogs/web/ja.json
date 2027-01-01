@@ -23619,6 +23619,18 @@
       "value": "管理"
     }
   ],
+  "web.admin.shell.nav.item.clientDiagnostics": [
+    {
+      "type": 0,
+      "value": "クライアント診断"
+    }
+  ],
+  "web.admin.shell.nav.item.serverLog": [
+    {
+      "type": 0,
+      "value": "サーバーログ"
+    }
+  ],
   "web.admin.shell.nav.page.activity.label": [
     {
       "type": 0,
@@ -23635,12 +23647,6 @@
     {
       "type": 0,
       "value": "デバイス"
-    }
-  ],
-  "web.admin.shell.nav.page.diagnostics.label": [
-    {
-      "type": 0,
-      "value": "診断"
     }
   ],
   "web.admin.shell.nav.page.downloads.label": [
@@ -23665,12 +23671,6 @@
     {
       "type": 0,
       "value": "ライブラリ"
-    }
-  ],
-  "web.admin.shell.nav.page.logs.label": [
-    {
-      "type": 0,
-      "value": "ログ"
     }
   ],
   "web.admin.shell.nav.page.requests.label": [
@@ -23707,6 +23707,18 @@
     {
       "type": 0,
       "value": "監視"
+    }
+  ],
+  "web.admin.shell.nav.topic.logs": [
+    {
+      "type": 0,
+      "value": "ログ"
+    }
+  ],
+  "web.admin.shell.nav.topic.users": [
+    {
+      "type": 0,
+      "value": "ユーザー"
     }
   ],
   "web.admin.shell.sidebar.backToApp": [

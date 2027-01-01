@@ -41,6 +41,9 @@ public sealed partial class AdminPage : Page, IDockSpace, IPadSections
 
     public AdminIssuesViewModel Issues { get; }
 
+    /// <summary>The sidebar's topics, and which are open. A page's own, so each visit starts with the open page's alone.</summary>
+    public AdminTopics Topics { get; } = new();
+
     /// <summary>The build and the live count at the sidebar's foot and beside Activity.</summary>
     public AdminSidebarViewModel Sidebar { get; }
 
@@ -101,6 +104,7 @@ public sealed partial class AdminPage : Page, IDockSpace, IPadSections
         }
         if (ReferenceEquals(list.SelectedItem, item))
         {
+            Topics.Arrive(tag);
             if (tag == AdminPages.Users)
             {
                 DeactivateAll();
@@ -111,8 +115,8 @@ public sealed partial class AdminPage : Page, IDockSpace, IPadSections
         list.SelectedItem = item;
     }
 
-    // The sidebar's sections are lists of their own that share one pick.
-    private ListView[] Lists => [Pages, ManagePages, ConfigurePages];
+    // The sidebar's sections and its topics are lists of their own that share one pick.
+    private ListView[] Lists => [Pages, LogPages, ManagePages, UserPages, MorePages, ConfigurePages];
 
     private async void OnPageSelected(object sender, SelectionChangedEventArgs e)
     {
@@ -125,6 +129,7 @@ public sealed partial class AdminPage : Page, IDockSpace, IPadSections
             list.SelectedItem = null;
         }
         DeactivateAll();
+        Topics.Arrive(page);
         Sidebar.LastPage = page;
         try
         {
@@ -284,7 +289,7 @@ public sealed partial class AdminPage : Page, IDockSpace, IPadSections
     // list, as the web's sidebar link does.
     private void OnUsersTapped(object sender, TappedRoutedEventArgs e)
     {
-        if (ReferenceEquals(ManagePages.SelectedItem, sender) && (_detail is not null || _users?.Tab is AdminPages.Invitations or AdminPages.InviteCodes))
+        if (ReferenceEquals(UserPages.SelectedItem, sender) && (_detail is not null || _users?.Tab is AdminPages.Invitations or AdminPages.InviteCodes))
         {
             Open(AdminPages.Users);
         }

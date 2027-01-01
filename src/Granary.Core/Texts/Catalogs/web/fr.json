@@ -29200,6 +29200,18 @@
       "value": "Administration"
     }
   ],
+  "web.admin.shell.nav.item.clientDiagnostics": [
+    {
+      "type": 0,
+      "value": "Diagnostics client"
+    }
+  ],
+  "web.admin.shell.nav.item.serverLog": [
+    {
+      "type": 0,
+      "value": "Journal du serveur"
+    }
+  ],
   "web.admin.shell.nav.page.activity.label": [
     {
       "type": 0,
@@ -29216,12 +29228,6 @@
     {
       "type": 0,
       "value": "Appareils"
-    }
-  ],
-  "web.admin.shell.nav.page.diagnostics.label": [
-    {
-      "type": 0,
-      "value": "Diagnostics"
     }
   ],
   "web.admin.shell.nav.page.downloads.label": [
@@ -29246,12 +29252,6 @@
     {
       "type": 0,
       "value": "Bibliothèques"
-    }
-  ],
-  "web.admin.shell.nav.page.logs.label": [
-    {
-      "type": 0,
-      "value": "Journaux"
     }
   ],
   "web.admin.shell.nav.page.requests.label": [
@@ -29288,6 +29288,18 @@
     {
       "type": 0,
       "value": "Surveiller"
+    }
+  ],
+  "web.admin.shell.nav.topic.logs": [
+    {
+      "type": 0,
+      "value": "Journaux"
+    }
+  ],
+  "web.admin.shell.nav.topic.users": [
+    {
+      "type": 0,
+      "value": "Utilisateurs"
     }
   ],
   "web.admin.shell.sidebar.backToApp": [

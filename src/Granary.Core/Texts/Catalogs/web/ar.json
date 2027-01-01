@@ -36869,6 +36869,18 @@
       "value": "الإدارة"
     }
   ],
+  "web.admin.shell.nav.item.clientDiagnostics": [
+    {
+      "type": 0,
+      "value": "تشخيصات العملاء"
+    }
+  ],
+  "web.admin.shell.nav.item.serverLog": [
+    {
+      "type": 0,
+      "value": "سجل الخادم"
+    }
+  ],
   "web.admin.shell.nav.page.activity.label": [
     {
       "type": 0,
@@ -36885,12 +36897,6 @@
     {
       "type": 0,
       "value": "الأجهزة"
-    }
-  ],
-  "web.admin.shell.nav.page.diagnostics.label": [
-    {
-      "type": 0,
-      "value": "التشخيصات"
     }
   ],
   "web.admin.shell.nav.page.downloads.label": [
@@ -36915,12 +36921,6 @@
     {
       "type": 0,
       "value": "المكتبات"
-    }
-  ],
-  "web.admin.shell.nav.page.logs.label": [
-    {
-      "type": 0,
-      "value": "السجلات"
     }
   ],
   "web.admin.shell.nav.page.requests.label": [
@@ -36957,6 +36957,18 @@
     {
       "type": 0,
       "value": "المراقبة"
+    }
+  ],
+  "web.admin.shell.nav.topic.logs": [
+    {
+      "type": 0,
+      "value": "السجلات"
+    }
+  ],
+  "web.admin.shell.nav.topic.users": [
+    {
+      "type": 0,
+      "value": "المستخدمون"
     }
   ],
   "web.admin.shell.sidebar.backToApp": [
