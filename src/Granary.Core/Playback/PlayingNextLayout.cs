@@ -3,7 +3,8 @@ namespace Granary.Core.Playback;
 /// <summary>
 /// Where things stand on the Playing Next screen at a size of the player, as the web's <c>PlayingNextScreen.tsx</c> and
 /// <c>--postroll-video-width</c> have them. From 1024 pixels on the finishing episode holds the left side and what comes next
-/// stands in a column beside it; a narrower player keeps the episode small in the corner over a column in the middle.
+/// stands in a column beside it; a narrower player keeps the episode small in the corner over a column in the middle. Once the
+/// episode has ended, and its picture is gone, the column beside it moves to the middle too, which the web leaves where it was.
 /// </summary>
 public sealed record PlayingNextLayout
 {
@@ -17,7 +18,7 @@ public sealed record PlayingNextLayout
     /// <summary>The widest the column gets: in the middle of a player just too narrow for the episode beside it.</summary>
     public const double WidestColumn = 820;
 
-    private PlayingNextLayout(double width, double height)
+    private PlayingNextLayout(double width, double height, bool hasEnded)
     {
         IsBeside = width >= BesideFrom;
         VideoWidth = IsBeside ? Math.Min(width * VideoShare, VideoLimit) : CornerVideo;
@@ -31,9 +32,16 @@ public sealed record PlayingNextLayout
         double cards = width >= 768 ? 3 : width >= 640 ? 2 : 4.0 / 3;
         DeckSpacing = gap;
         DeckCardWidth = Math.Max(0, Math.Floor((ColumnWidth + gap) / cards - gap));
+        if (IsBeside && hasEnded)
+        {
+            ColumnStart = ColumnEnd = (width - ColumnWidth) / 2;
+        }
     }
 
-    /// <summary>The finishing episode stands large beside the column, not in the corner over it.</summary>
+    /// <summary>
+    /// The finishing episode stands large beside the column, not in the corner over it. The column's texts read from its left
+    /// edge then, also once the episode has ended.
+    /// </summary>
     public bool IsBeside { get; }
 
     /// <summary>The finishing episode's width; it is 16:9.</summary>
@@ -54,6 +62,6 @@ public sealed record PlayingNextLayout
 
     public double DeckSpacing { get; }
 
-    /// <summary>The layout of a player <paramref name="width"/> by <paramref name="height"/> pixels.</summary>
-    public static PlayingNextLayout For(double width, double height) => new(width, height);
+    /// <summary>The layout of a player <paramref name="width"/> by <paramref name="height"/> pixels, while the episode plays or after its end.</summary>
+    public static PlayingNextLayout For(double width, double height, bool hasEnded = false) => new(width, height, hasEnded);
 }

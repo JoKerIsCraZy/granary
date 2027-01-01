@@ -3274,7 +3274,9 @@ the previous page. An unsupported, encrypted or damaged file offers a retry and 
     blurred at 15 % behind black 60 %. `PlayingNextLayout` places it:
     - From 1024 px on, the finishing episode stays large on the left: 48 px in, in the middle of the height, 44 % of the width
       and 832 px at most, 16:9, radius 16, a white 10 % edge. What comes next stands to its right, 48 px after it, up to 544 px
-      wide, its texts at the left. The web's handle to size the video is not here.
+      wide, its texts at the left. The web's handle to size the video is not here. Once the episode has ended, its picture
+      fades out (0.5 s) and the column slides to the middle as it is (0.6 s, from 0.35 s on; at once without Windows'
+      animations), where the web leaves it at the side; a screen that opens at the end has it in the middle from the start.
     - Below that the episode plays in a 320 px window top left, and the column, up to 820 px wide, stands in the middle with
       its texts centred.
     - The video says "Still playing · click to return" at its foot; a click on it returns to it, and the end then
