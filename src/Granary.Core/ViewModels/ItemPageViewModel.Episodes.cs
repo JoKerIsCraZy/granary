@@ -417,7 +417,7 @@ public sealed partial class ItemPageViewModel
     private async Task OpenSeasonAsync(ItemDetailViewModel item, Season season, CatalogItemDetail series)
     {
         var cancellationToken = _reads.Token;
-        var opened = await item.OpenSeasonAsync(season, series, Main.ContentId, cancellationToken);
+        var opened = await item.OpenSeasonAsync(season, series, Main.ContentId, Main.TakeReadAhead(season.ContentId), cancellationToken);
         // Its panel was opened before there was a season to read the details of.
         if (opened is not null && IsSeasonPanelOpen && ReferenceEquals(Season, item))
         {

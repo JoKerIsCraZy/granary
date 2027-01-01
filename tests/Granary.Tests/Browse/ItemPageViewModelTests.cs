@@ -283,6 +283,57 @@ public sealed class ItemPageViewModelTests
     }
 
     [Fact]
+    public async Task LeavingThePage_StopsTheStillsOnTheirWay()
+    {
+        var page = await _fixture.Series().LoadPageAsync(SeriesId);
+        page.Activate();
+        Assert.False(_fixture.Artwork.LastToken.IsCancellationRequested);
+
+        page.Deactivate();
+
+        Assert.True(_fixture.Artwork.LastToken.IsCancellationRequested);
+    }
+
+    [Fact]
+    public async Task ASeasonReadAhead_ShowsAtOnce_WithoutAskingAgain()
+    {
+        var page = await _fixture.Series().LoadPageAsync(SeriesId);
+        _fixture.Get(SeasonItemEpisodesPath("season-96677-1"), Busy());
+
+        page.SelectSeasonCommand.Execute(page.SeasonPills[2]);
+
+        Assert.Equal(["episode-tmdb-96677-1-1", "episode-tmdb-96677-1-2"], Ids(page));
+        await page.Choosing;
+        Assert.Equal(EpisodesState.Ready, page.EpisodesState);
+        Assert.Single(_fixture.Silo.SentTo(HttpMethod.Get, SeasonItemEpisodesPath("season-96677-1")));
+    }
+
+    [Fact]
+    public async Task ASeasonReadAhead_IsReadAgain_OnceTheViewersStateChanged()
+    {
+        var page = await _fixture.Series().LoadPageAsync(SeriesId);
+        _fixture.Changes.Report();
+
+        page.SelectSeasonCommand.Execute(page.SeasonPills[2]);
+        await page.Choosing;
+
+        Assert.Equal(["episode-tmdb-96677-1-1", "episode-tmdb-96677-1-2"], Ids(page));
+        Assert.Equal(2, _fixture.Silo.SentTo(HttpMethod.Get, SeasonItemEpisodesPath("season-96677-1")).Count());
+    }
+
+    [Fact]
+    public async Task ASeasonReadAhead_IsReadAgain_OnAPageOpenForLong()
+    {
+        var page = await _fixture.Series().LoadPageAsync(SeriesId);
+        _fixture.Clock.Advance(SeriesAirings.KeepFor);
+
+        page.SelectSeasonCommand.Execute(page.SeasonPills[2]);
+        await page.Choosing;
+
+        Assert.Equal(2, _fixture.Silo.SentTo(HttpMethod.Get, SeasonItemEpisodesPath("season-96677-1")).Count());
+    }
+
+    [Fact]
     public async Task FailedSeasons_SaySo_AndTryAgain()
     {
         _fixture.Series().Get(SeasonsPath(SeriesId), Busy(), Ok(SeriesSeasons));

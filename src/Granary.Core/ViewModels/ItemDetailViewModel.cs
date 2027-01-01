@@ -74,6 +74,12 @@ public sealed partial class ItemDetailViewModel : ObservableObject
     private readonly ItemCollectionsApi? _itemCollections;
     private readonly Api.Profiles.ProfilesApi? _profiles;
 
+    // A series' seasons whose episodes were read for their stills (PrefetchStillsAsync), by the season's id, with when and at
+    // which version of the viewer's state they were asked.
+    private readonly Dictionary<string, (long Version, DateTimeOffset At, EpisodeCollection Episodes)> _readAhead = new(StringComparer.Ordinal);
+    // This season's episodes as its series had read them ahead, for its first load.
+    private EpisodeCollection? _listedAhead;
+
     // A newer load makes the answers of older calls stale.
     private int _generation;
     private CatalogItemDetail? _item;
@@ -529,6 +535,8 @@ public sealed partial class ItemDetailViewModel : ObservableObject
         ItemId = id ?? "";
         _item = null;
         _contentId = "";
+        _readAhead.Clear();
+        _listedAhead = null;
         _serverBase = null;
         _watch = null;
         _episodes = [];
@@ -657,8 +665,9 @@ public sealed partial class ItemDetailViewModel : ObservableObject
     }
 
     /// <summary>
-    /// The stills of the seasons that do not show, so a season the viewer picks next shows its own at once. The lists load one
-    /// after another with the image sizes the page loaded with, so the stills are the ones the season asks for.
+    /// The episodes of the seasons that do not show, and their stills, so a season the viewer picks next shows at once
+    /// (<see cref="TakeReadAhead"/>). The lists load one after another with the image sizes the page loaded with, so the stills
+    /// are the ones the season asks for.
     /// </summary>
     internal async Task PrefetchStillsAsync(int shownSeason, CancellationToken cancellationToken)
     {
@@ -675,21 +684,37 @@ public sealed partial class ItemDetailViewModel : ObservableObject
             {
                 return;
             }
+            long version = _changes?.Version ?? 0;
             var episodes = await TryLoadAsync("episodes to prefetch",
                 () => _catalog.ListSeasonEpisodesAsync(server, season.ContentId, images: images, cancellationToken: cancellationToken), CancellationToken.None);
+            if (generation != _generation || cancellationToken.IsCancellationRequested)
+            {
+                return;
+            }
             if (episodes is null)
             {
                 continue;
             }
+            _readAhead[season.ContentId] = (version, _time.GetUtcNow(), episodes);
             List<Uri> stills = [.. episodes.Items.Select(e => ArtworkUrl.Resolve(server, e.StillUrl)).OfType<Uri>().Take(budget)];
             budget -= stills.Count;
-            _artwork.Prefetch(stills);
+            _artwork.Prefetch(stills, cancellationToken);
         }
     }
 
+    /// <summary>
+    /// A season's episodes as they were read ahead, once; null when they were not, when that is too long ago, or when what the
+    /// viewer watched may have changed since.
+    /// </summary>
+    internal EpisodeCollection? TakeReadAhead(string seasonId) =>
+        _readAhead.Remove(seasonId, out var read) && read.Version == (_changes?.Version ?? 0) && _time.GetUtcNow() - read.At < SeriesAirings.KeepFor
+            ? read.Episodes
+            : null;
+
     private async Task LoadSeasonEpisodesAsync(CatalogItemDetail item, Uri server, ImageParameters images, int generation, CancellationToken cancellationToken)
     {
-        var collection = await ListEpisodesAsync(server, item, images, cancellationToken);
+        var collection = _listedAhead ?? await ListEpisodesAsync(server, item, images, cancellationToken);
+        _listedAhead = null;
         if (generation != _generation)
         {
             return;

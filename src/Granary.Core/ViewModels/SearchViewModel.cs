@@ -43,6 +43,12 @@ public sealed partial class SearchViewModel : ObservableObject
     /// <summary>How long the titles wait for the box sets, as Android's search: box sets only add to them.</summary>
     public static readonly TimeSpan BoxSetGrace = TimeSpan.FromMilliseconds(1500);
 
+    /// <summary>
+    /// How long titles already found wait for the people and the box sets, so the page is usually laid out once; what comes
+    /// later joins them.
+    /// </summary>
+    public static readonly TimeSpan OthersGrace = TimeSpan.FromMilliseconds(150);
+
     private readonly ISessionManager _session;
     private readonly CatalogApi _catalog;
     private readonly ImageParameterCache _images;
@@ -202,9 +208,7 @@ public sealed partial class SearchViewModel : ObservableObject
         {
             return;
         }
-        _peopleFound = people is null ? null : (text, people);
-        People = people ?? [];
-        HasPeopleError = people is null;
+        ShowPeople(text, people);
         ShowResultsState();
     }
 
@@ -403,11 +407,30 @@ public sealed partial class SearchViewModel : ObservableObject
             {
                 failure = ex;
             }
-            var found = await people;
-            var foundBoxSets = await boxSets;
+            bool showsTitlesFirst = failure is null && titles is { Cards.Count: > 0 }
+                && !await AreInAsync([people, boxSets], OthersGrace, cancellationToken);
             cancellationToken.ThrowIfCancellationRequested();
-            ShowBoxSets(server.BaseUri, foundBoxSets);
-            ShowResults(text, titles, found, failure);
+            if (showsTitlesFirst)
+            {
+                // None of the last text's stay beside them.
+                ShowBoxSets(null, []);
+                ForgetPeople();
+                ShowResults(text, titles, failure);
+            }
+            var foundBoxSets = await boxSets;
+            if (showsTitlesFirst)
+            {
+                cancellationToken.ThrowIfCancellationRequested();
+                ShowBoxSets(server.BaseUri, foundBoxSets);
+            }
+            var found = await people;
+            cancellationToken.ThrowIfCancellationRequested();
+            ShowPeople(text, found);
+            if (!showsTitlesFirst)
+            {
+                ShowBoxSets(server.BaseUri, foundBoxSets);
+                ShowResults(text, titles, failure);
+            }
             await requests;
         }
         catch (Exception ex) when (cancellationToken.IsCancellationRequested && ApiFailureText.IsRequestFailure(ex))
@@ -421,6 +444,19 @@ public sealed partial class SearchViewModel : ObservableObject
                 SetSearchingTitles(false);
             }
         }
+    }
+
+    // Whether all of them ended within the time.
+    private async Task<bool> AreInAsync(Task[] reads, TimeSpan within, CancellationToken cancellationToken)
+    {
+        var all = Task.WhenAll(reads);
+        if (!all.IsCompleted)
+        {
+            using var wait = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+            await Task.WhenAny(all, Task.Delay(within, _time, wait.Token));
+            await wait.CancelAsync();
+        }
+        return all.IsCompleted;
     }
 
     /// <summary>
@@ -556,15 +592,26 @@ public sealed partial class SearchViewModel : ObservableObject
         }
     }
 
-    private void ShowResults(string text, BrowseCardPager? titles, IReadOnlyList<SearchPerson>? people, Exception? failure)
+    // Null is a lookup that failed; a server that cannot search people found none, and that is no failure.
+    private void ShowPeople(string text, IReadOnlyList<SearchPerson>? people)
+    {
+        _peopleFound = people is null ? null : (text, people);
+        People = people ?? [];
+        HasPeopleError = people is null;
+    }
+
+    private void ForgetPeople()
+    {
+        _peopleFound = null;
+        People = [];
+        HasPeopleError = false;
+    }
+
+    private void ShowResults(string text, BrowseCardPager? titles, Exception? failure)
     {
         _titles = titles;
         _titlesRun = _searchRun;
-        _peopleFound = people is null ? null : (text, people);
         ResultsQuery = text;
-        People = people ?? [];
-        // Null is a lookup that failed; a server that cannot search people found none, and that is no failure.
-        HasPeopleError = people is null;
         if (failure is not null || titles is null)
         {
             _logger.LogWarning("Searching titles failed: {Failure}", failure is null ? "no answer" : ApiFailureText.Describe(failure));
@@ -641,7 +688,7 @@ public sealed partial class SearchViewModel : ObservableObject
                 if (restarted)
                 {
                     // The overview is a snapshot of page one. Keep the other searches and replace that snapshot.
-                    ShowResults(ResultsQuery, listing, HasPeopleError ? null : People, failure: null);
+                    ShowResults(ResultsQuery, listing, failure: null);
                     return;
                 }
                 HasError = false;
@@ -674,8 +721,7 @@ public sealed partial class SearchViewModel : ObservableObject
         Requests.Clear();
         _resultsState = ("", false);
         ResultsQuery = "";
-        People = [];
-        HasPeopleError = false;
+        ForgetPeople();
         ShowBoxSets(null, []);
         Cards = [];
         _firstPage = ([], false);

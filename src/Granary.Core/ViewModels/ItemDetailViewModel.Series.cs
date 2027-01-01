@@ -64,12 +64,15 @@ public sealed partial class ItemDetailViewModel
     }
 
     /// <summary>
-    /// Shows a season out of its series' list; <see cref="LoadRestAsync"/> reads its episodes. Null when another load began.
+    /// Shows a season out of its series' list; <see cref="LoadRestAsync"/> reads its episodes, unless they are
+    /// <paramref name="episodes"/>, read ahead. Null when another load began.
     /// </summary>
-    internal async Task<OpenedItem?> OpenSeasonAsync(Season season, CatalogItemDetail series, string seriesId, CancellationToken cancellationToken)
+    internal async Task<OpenedItem?> OpenSeasonAsync(Season season, CatalogItemDetail series, string seriesId, EpisodeCollection? episodes,
+        CancellationToken cancellationToken)
     {
         int generation = ++_generation;
         Reset(season.ContentId);
+        _listedAhead = episodes;
         if (_session.ActiveServer is not { } server)
         {
             EpisodesFailed = true;

@@ -800,8 +800,10 @@ View models build `MediaCard`s with the texts already worded; the controls only 
 - Search's box sets (`SearchViewModel.BoxSets`, the web's `BoxSetSearchResults` as its catalog search shows it): at the
   top of the overview, "Box sets" as People's heading over the box set cards (`MediaCardView`) in the titles' own
   columns, up to five, best match first; each opens its box set's page. Only while the server has box
-  sets, and for Movies & Series and Movies, not Series. A search that fails or takes over 1.5 s shows none and never
-  holds the titles; a new text, another type or an empty box clears them.
+  sets, and for Movies & Series and Movies, not Series. A search that fails or takes over 1.5 s shows none; a new text,
+  another type or an empty box clears them.
+- Titles found show without the box sets and the people once those take over 150 ms more (`OthersGrace`), and both join
+  them as they come. A text without titles waits for both before it says that nothing was found.
 - Request to add (`SearchPage`, `RequestToAddViewModel`, the web's `RequestToAddSection` as its catalog search shows it):
   Search's request view, and the overview's answer while the library found nothing, while the server takes requests: the movies and series TMDB finds for a text of two characters
   or more that the library does not have, following the type menu. A heading like People's, "Nothing in your library

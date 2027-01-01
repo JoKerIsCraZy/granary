@@ -25,6 +25,23 @@ public sealed class SearchBoxSetsTests
         _silo.Map(SearchRequestToAddTests.StatusPath, """{ "requests_enabled": false }""");
     }
 
+    // The titles are in, and wait for the people and the box sets no longer than the grace.
+    private Task TitlesWaitForTheOthersAsync() =>
+        _time.WaitUntilAsync(() => _time.NextDue == SearchViewModel.OthersGrace, TestContext.Current.CancellationToken);
+
+    private static Task ResultsShown(SearchViewModel search)
+    {
+        var shown = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        search.PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName == nameof(SearchViewModel.IsSearching) && !search.IsSearching)
+            {
+                shown.TrySetResult();
+            }
+        };
+        return shown.Task.WaitAsync(TimeSpan.FromSeconds(10), TestContext.Current.CancellationToken);
+    }
+
     private SearchViewModel Create() => SearchRequestToAddTests.Create(_silo, BrowseFakeSilo.ReadySession(), _navigation, _time);
 
     [Fact]
@@ -174,6 +191,92 @@ public sealed class SearchBoxSetsTests
 
         Assert.Equal(2, search.BoxSets.Count);
         Assert.Equal(["movie-tmdb-1001"], search.Cards.Select(c => c.Id));
+    }
+
+    [Fact]
+    public async Task TitlesAlreadyFound_ShowBeforeASlowBoxSetSearch_WhichThenJoinsThem()
+    {
+        var answer = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        _silo.Map(BoxSetsPath, async (_, _) =>
+        {
+            await answer.Task;
+            return BrowseFakeSilo.Json(BoxSetPayloads.SearchList);
+        });
+        var search = Create();
+        var shown = ResultsShown(search);
+        var searching = search.ActivateAsync("masterplan");
+        await TitlesWaitForTheOthersAsync();
+        Assert.Empty(search.Cards);
+
+        _time.Advance(SearchViewModel.OthersGrace);
+        await shown;
+
+        Assert.Equal(["movie-tmdb-1001"], search.Cards.Select(c => c.Id));
+        Assert.False(search.IsSearching);
+        Assert.Empty(search.BoxSets);
+
+        answer.SetResult();
+        await searching;
+
+        Assert.Equal(2, search.BoxSets.Count);
+        Assert.Equal(["movie-tmdb-1001"], search.Cards.Select(c => c.Id));
+    }
+
+    [Fact]
+    public async Task SlowPeople_DoNotHoldTheTitles_AndNoneOfTheLastTextsStay()
+    {
+        var answer = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        _silo.Map(CapabilitiesPath, SearchCapabilities(people: true, boxSets: true));
+        _silo.Map(PeoplePath, async (request, _) =>
+        {
+            string? q = new BrowseRequest(request.Method, request.RequestUri!, null).Query("q");
+            if (q == "lantern")
+            {
+                await answer.Task;
+            }
+            return BrowseFakeSilo.Json($$"""{ "items": [ { "id": "{{q}}", "name": "For {{q}}" } ] }""");
+        });
+        var search = await SearchAsync("masterplan");
+        Assert.Equal(["For masterplan"], search.People.Select(p => p.Name));
+
+        var shown = ResultsShown(search);
+        search.Query = "lantern";
+        var searching = search.SearchNowCommand.ExecuteAsync(null);
+        await TitlesWaitForTheOthersAsync();
+        _time.Advance(SearchViewModel.OthersGrace);
+        await shown;
+
+        Assert.Equal("lantern", search.ResultsQuery);
+        Assert.Empty(search.People);
+        Assert.False(search.HasPeopleError);
+
+        answer.SetResult();
+        await searching;
+
+        Assert.Equal(["For lantern"], search.People.Select(p => p.Name));
+    }
+
+    [Fact]
+    public async Task ATextWithoutTitles_WaitsForTheOthers_BeforeItSaysNothingWasFound()
+    {
+        var answer = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        _silo.Map(CatalogPath, Page(null));
+        _silo.Map(BoxSetsPath, async (_, _) =>
+        {
+            await answer.Task;
+            return BrowseFakeSilo.Json(BoxSetPayloads.SearchList);
+        });
+        var search = Create();
+        var words = new List<string>();
+        search.PropertyChanged += (_, _) => words.Add(search.StatusText);
+        var searching = search.ActivateAsync("masterplan");
+
+        _time.Advance(SearchViewModel.OthersGrace);
+        answer.SetResult();
+        await searching;
+
+        Assert.Equal(2, search.BoxSets.Count);
+        Assert.DoesNotContain("No items found.", words);
     }
 
     [Fact]

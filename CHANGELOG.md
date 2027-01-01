@@ -10,6 +10,7 @@ release's section is what its update says it changes (docs/release.md).
 
 - **Calendar:** on ultrawide windows the week stays in the middle with smaller posters.
 - **Libraries** open faster: Granary reads them ahead, and the badges on the posters draw in half the time.
+- **Search** shows the titles it found without waiting for people and box sets, and another season of a series shows at once.
 
 ### Fixed
 
