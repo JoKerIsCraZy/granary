@@ -15,7 +15,7 @@ public sealed partial class PlayerViewModel
     public partial IReadOnlyList<PlaybackChapter> ChapterMarks { get; private set; } = [];
 
     [ObservableProperty]
-    public partial IReadOnlyList<ChapterOption> Chapters { get; private set; } = [];
+    public partial IReadOnlyList<ChapterRow> Chapters { get; private set; } = [];
 
     [ObservableProperty]
     public partial bool HasChapters { get; private set; }
@@ -52,7 +52,15 @@ public sealed partial class PlayerViewModel
         CurrentChapterTitle = "";
     }
 
-    // A plan can play another file, with chapters of its own.
+    private void OnChaptersChanged(object? sender, EventArgs e)
+    {
+        if (sender == _playback && _playback is { } playback)
+        {
+            TakeChapters(playback);
+        }
+    }
+
+    // A plan can play another file, with chapters of its own; the server can have a picture more.
     private void TakeChapters(IServerPlayback playback)
     {
         var chapters = playback.Chapters;
@@ -79,8 +87,22 @@ public sealed partial class PlayerViewModel
     private void ShowChapters(int current)
     {
         _currentChapter = current;
-        Chapters = ChapterOption.For(ChapterMarks, current);
+        ShowRows(ChapterOption.For(ChapterMarks, current));
         // A channel says what is on in the guide's words alone.
         CurrentChapterTitle = !IsChannel && ChapterMarks.Count > 1 && current >= 0 ? ChapterMarks[current].Title.Trim() : "";
+    }
+
+    // The rows stay and show what changed, so an open menu keeps its focus and its place.
+    private void ShowRows(IReadOnlyList<ChapterOption> options)
+    {
+        if (Chapters.Count != options.Count)
+        {
+            Chapters = [.. options.Select(option => new ChapterRow(option))];
+            return;
+        }
+        for (int index = 0; index < options.Count; index++)
+        {
+            Chapters[index].Option = options[index];
+        }
     }
 }

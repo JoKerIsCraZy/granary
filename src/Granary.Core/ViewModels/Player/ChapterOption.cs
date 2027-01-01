@@ -1,10 +1,21 @@
+using CommunityToolkit.Mvvm.ComponentModel;
 using Granary.Core.Playback;
 using Granary.Core.Texts;
 
 namespace Granary.Core.ViewModels.Player;
 
 /// <summary>
-/// A row of the web player's Chapters menu: the picture over its blur (<paramref name="Thumbhash"/>), the title and where it
+/// A row of the Chapters menu, which stays while what it shows changes: a new film's pictures come one by one while its menu
+/// may be open, and a row replaced under the focus would pass it on to the next one.
+/// </summary>
+public sealed partial class ChapterRow(ChapterOption option) : ObservableObject
+{
+    [ObservableProperty]
+    public partial ChapterOption Option { get; internal set; } = option;
+}
+
+/// <summary>
+/// What a row of the web player's Chapters menu shows: the picture over its blur (<paramref name="Thumbhash"/>), the title and where it
 /// starts; the one that plays is marked. Where no chapter has a picture, the rows show their <paramref name="Number"/>
 /// instead; it is empty otherwise.
 /// </summary>

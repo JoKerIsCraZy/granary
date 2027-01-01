@@ -129,6 +129,8 @@ public sealed partial class LocalPlayback : IServerPlayback
 
     public event EventHandler? MarkersChanged;
 
+    public event EventHandler? ChaptersChanged;
+
     public event EventHandler? PlanChangeChanged;
 
     public event EventHandler<string>? SubtitleTimingChanged;

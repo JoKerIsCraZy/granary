@@ -127,6 +127,11 @@ public sealed partial class PlayerViewModel
         var markers = playback.Markers;
         if (markers.SequenceEqual(Markers))
         {
+            // The same parts, perhaps with a picture more for the seek bar; the pills stay as they are.
+            if (!markers.Select(m => m.ThumbnailUrl).SequenceEqual(Markers.Select(m => m.ThumbnailUrl)))
+            {
+                Markers = markers;
+            }
             return;
         }
         Markers = markers;

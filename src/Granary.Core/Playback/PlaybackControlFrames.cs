@@ -57,6 +57,12 @@ public static class PlaybackControlEvents
 
     /// <summary>A sync job of one of the file's subtitles moved on: queued, a step of its progress, or how it ended.</summary>
     public const string SubtitleSyncUpdated = "subtitle_sync_updated";
+
+    /// <summary>The server took the picture of one of the file's chapters.</summary>
+    public const string ChapterThumbnailReady = "chapter_thumbnail_ready";
+
+    /// <summary>The server took the picture of one of the file's marked parts.</summary>
+    public const string MarkerThumbnailReady = "marker_thumbnail_ready";
 }
 
 /// <summary>The command names of the control socket (the web's <c>realtime-protocol.ts</c>).</summary>

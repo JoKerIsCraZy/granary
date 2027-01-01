@@ -16,13 +16,6 @@ public sealed partial class ServerPlayback
 
     public event EventHandler? MarkersChanged;
 
-    // The server's list: mpv reads none through remux or transcode routes (11.3).
-    public IReadOnlyList<PlaybackChapter> Chapters => PlayingVersion is { } version && _context is { } context
-        ? [.. version.Chapters.Where(c => c.EndSeconds > c.StartSeconds).OrderBy(c => c.StartSeconds)
-            .Select(c => new PlaybackChapter(c.Title, c.StartSeconds, c.EndSeconds, Api.Images.ArtworkUrl.Resolve(context.Server.BaseUri, c.ThumbnailUrl),
-                c.ThumbnailThumbhash))]
-        : [];
-
     public async Task SaveMarkersAsync(IReadOnlyDictionary<string, WatchMarker?> changes, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(changes);
@@ -52,7 +45,7 @@ public sealed partial class ServerPlayback
         : _readMarkers is { } read && read.FileId == version.FileId ? read.Markers : PlaybackMarker.Of(version, _context?.Server.BaseUri);
 
     // Once per file of this playback, after its first frame: the read never holds up the start, and nothing but the
-    // skip pills depends on it.
+    // skip pills and the chapters' pictures depends on it.
     private void ReadMarkers()
     {
         if (_context is not { } context || PlayingVersion is not { } version || !_markersAsked.Add(version.FileId))
@@ -64,10 +57,10 @@ public sealed partial class ServerPlayback
         async Task ReadAsync(string fileId)
         {
             int saves = _markerSaves;
-            IReadOnlyList<PlaybackMarker>? markers;
+            WatchFileVersion? version;
             try
             {
-                markers = await _starter.ReadMarkersAsync(context, fileId, CancellationToken.None);
+                version = await _starter.ReadVersionAsync(context, fileId, CancellationToken.None);
             }
             catch (Exception ex) when (ApiFailureText.IsRequestFailure(ex))
             {
@@ -80,18 +73,25 @@ public sealed partial class ServerPlayback
                 _logger.LogError(ex, "Reading the markers of the playing file failed unexpectedly");
                 return;
             }
-            if (markers is null)
+            if (version is null)
             {
                 return;
             }
             _dispatcher.Post(() =>
             {
-                if (_stopping || saves != _markerSaves)
+                if (_stopping)
+                {
+                    return;
+                }
+                TakeChapters(version);
+                if (saves != _markerSaves)
                 {
                     return;
                 }
                 var before = Markers;
-                _readMarkers = (fileId, markers);
+                // A picture the server sent while this read was on its way is not in it.
+                _readMarkers = (fileId, [.. PlaybackMarker.Of(version, context.Server.BaseUri)
+                    .Select(m => m.ThumbnailUrl is null ? m with { ThumbnailUrl = before.FirstOrDefault(b => b == m)?.ThumbnailUrl } : m)]);
                 // A renewed picture counts too: the seek bar shows it, and the signed address of the one before expires.
                 if (!before.SequenceEqual(Markers) || !before.Select(m => m.ThumbnailUrl).SequenceEqual(Markers.Select(m => m.ThumbnailUrl)))
                 {

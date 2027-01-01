@@ -1,7 +1,8 @@
 namespace Granary.Core.Playback;
 
 // Seek-bar previews of the playing file (docs/api-contract.md, 11.4), read once it plays and again before their
-// addresses expire, as the web player keeps them (TrickplayReads).
+// addresses expire, as the web player keeps them (TrickplayReads). A new file has none until the server made them, so they
+// are asked for while it plays, too; the web player shows those only once the title is opened again.
 public sealed partial class ServerPlayback
 {
     private PlayerTrickplay? _trickplay;
@@ -15,11 +16,10 @@ public sealed partial class ServerPlayback
 
     public PlayerTrickplay? Trickplay => _trickplay is { } trickplay && trickplay.FileId == PlayingVersion?.FileId ? trickplay : null;
 
-    // After the first frame of a file that has previews; another file reads its own.
+    // After a file's first frame; another file reads its own.
     private void ReadTrickplay()
     {
-        if (_stopping || _trickplayEnded || _context is null || PlayingVersion is not { TrickplayAvailable: true } version
-            || version.FileId == _trickplayFile)
+        if (_stopping || _trickplayEnded || _context is null || PlayingVersion is not { } version || version.FileId == _trickplayFile)
         {
             return;
         }
@@ -33,8 +33,8 @@ public sealed partial class ServerPlayback
         {
             _trickplay = trickplay;
             TrickplayChanged?.Invoke(this, EventArgs.Empty);
-        }, _dispatcher, _time, _logger);
-        _trickplayReads.Start();
+        }, _dispatcher, _time, _logger, TrickplayReads.WhileNone);
+        _trickplayReads.Start(version.TrickplayAvailable);
     }
 
     private void StopTrickplay()

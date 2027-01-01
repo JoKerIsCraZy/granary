@@ -43,6 +43,7 @@ release's section is what its update says it changes (docs/release.md).
 - **Card badges:** a change in Granary no longer removes what you set in Silo's web app.
 - **Downloads** keep your place after an error, on Retry and when your phone starts them.
 - **The player** no longer leaves the next title unopened or reacts to a controller button held while a menu closes.
+- **Seek bar:** pictures your server makes while a title plays now show without opening it again.
 - Small fixes to text fields, sidebar scroll bars, admin tables and search.
 
 ## [0.6.5] - 2026-12-13

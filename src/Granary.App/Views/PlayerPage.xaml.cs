@@ -603,14 +603,14 @@ public sealed partial class PlayerPage : Page
     }
 
     private void OnChaptersMenuOpened(object? sender, object e) =>
-        FocusRow(ChapterRows, Math.Max(0, ViewModel.Chapters.ToList().FindIndex(option => option.IsCurrent)));
+        FocusRow(ChapterRows, Math.Max(0, ViewModel.Chapters.ToList().FindIndex(row => row.Option.IsCurrent)));
 
     private void OnChapterClick(object sender, RoutedEventArgs e)
     {
-        if (sender is FrameworkElement { DataContext: ChapterOption option })
+        if (sender is FrameworkElement { DataContext: ChapterRow row })
         {
             ChaptersMenu.Hide();
-            ViewModel.SeekToChapter(option.StartSeconds);
+            ViewModel.SeekToChapter(row.Option.StartSeconds);
         }
     }
 
