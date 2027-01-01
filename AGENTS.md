@@ -174,7 +174,8 @@ classes in `tests/Granary.Tests/Fakes`.
   - the body explains the behaviour, not the diff
 - Update the docs the change touches in the same commit: api-contract, ui-design, architecture, release.
 - Add user-visible changes to `CHANGELOG.md` under `[Unreleased]`. A release's update notes come from it
-  (docs/release.md).
+  (docs/release.md), so keep it short: one line per change, in a user's words, and how it works goes into the docs. Extend
+  the line an area already has instead of adding another, and put small fixes together in one.
 
 ## Branding
 

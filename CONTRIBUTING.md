@@ -50,7 +50,7 @@ A pull request is ready for review when:
   - docs/api-contract.md for API use
   - docs/ui-design.md for screens
   - docs/architecture.md for structure
-  - CHANGELOG.md under `[Unreleased]` for anything a user would notice
+  - CHANGELOG.md under `[Unreleased]` for anything a user would notice, in one short line
 - **UI changes:** you opened every new or changed page in the running app, and the pull request shows a screenshot.
   Run the app with `GRANARY_DATA_DIR` set to an empty folder for checks, so your own servers and sign-ins
   stay out of it.
