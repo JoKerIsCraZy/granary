@@ -917,6 +917,13 @@ also walks all live XAML that .NET holds (the reference tracker), so its pause g
   gets its own element first, which then has nothing to change. Walk per collection 573 to 28 ms, references found
   912,927 to 38,928. One pool belongs to one repeater, and its properties are named as WinUI names them elsewhere
   (`ItemTemplate`): the XAML compiler writes empty accessors for one called `Template`.
+  The pool knows its elements by weak references only. WinUI holds the pool where the collector cannot see that a waiting
+  card leads back to it (pool, card, repeater, pool), so a title left while one waited kept its whole page for good: 8 of 12
+  film pages, each of which made every later collection longer. The repeater keeps the cards as its children, and a weak
+  reference finds the same native element even after .NET's object for it was collected.
+- A page the frame does not keep and that shows a view model of the whole app, as Settings does with the sidebar's, calls
+  `Bindings.StopTracking()` in `OnNavigatedFrom`. The bindings' listener stays with that view model and holds whatever else
+  the page shows; Settings' search leads back to its page, so every Settings page opened stayed in memory (`LeftPageTests`).
 - The watch status in a card's top right corner (`MediaCard.ShowsWatchedMark`, `EpisodesLeft`) is the watched mark or the
   count's pill, each made when a card first needs it (`x:Load`) and sized by Core's `WatchStatusLook` with the artwork
   (`MediaCardView.WatchStatus.cs`). They stand outside the badges' scaled layers, so that the status has the corner itself as

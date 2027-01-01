@@ -85,6 +85,21 @@ public sealed class TemplateRootTests
         Assert.Contains((string?)list.Attribute("ItemTemplate"), pools);
     }
 
+    /// <summary>
+    /// WinUI holds a repeater's pool for good while the repeater lives, and a card belongs to the repeater and so to the page:
+    /// a pool that held the cards waiting in it kept every page left while one waited.
+    /// </summary>
+    [Fact]
+    public void AnElementPool_HoldsNoElement()
+    {
+        string source = File.ReadAllText(RepositoryFiles.Under("src/Granary.App", "*.cs")
+            .Single(path => RepositoryFiles.Relative(path) == "src/Granary.App/Controls/ElementPool.cs"));
+        var fields = source.Split('\n').Where(line => line.Contains("private ", StringComparison.Ordinal) && line.Contains(" _", StringComparison.Ordinal)).ToList();
+
+        Assert.NotEmpty(fields);
+        Assert.DoesNotContain(fields, field => field.Replace("WeakReference<UIElement>", "", StringComparison.Ordinal).Contains("Element", StringComparison.Ordinal));
+    }
+
     // Each template whose root element is one of Granary's own types, as "line type".
     private static IEnumerable<string> GranaryRoots(XDocument document) =>
         from template in document.Descendants()

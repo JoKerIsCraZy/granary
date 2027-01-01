@@ -9,6 +9,10 @@ namespace Granary.App.Controls;
 /// does much the same for a template set on the repeater itself, but ties each element to the template, the template to a pool
 /// and the pool to the repeater: every full collection then walked the whole list once for each card it met, half a second to a
 /// second and a half after a library was scrolled. One pool belongs to one repeater.
+/// <para>
+/// The pool holds no element, only a way back to it: the repeater keeps them all as its children. WinUI holds the pool where the
+/// collector cannot see that an element leads back to it, so a page left while a card waited here stayed in memory for good.
+/// </para>
 /// </summary>
 public sealed partial class ElementPool : IElementFactory
 {
@@ -18,8 +22,8 @@ public sealed partial class ElementPool : IElementFactory
 
     // Each template with the numbers of its elements that wait for an item, the longest waiting first.
     private readonly List<(DataTemplate Template, List<int> Free)> _kinds = [];
-    // Each element made: its template, the item it shows or showed last, and the element itself while it waits.
-    private readonly List<(int Kind, object? Item, UIElement? Waiting)> _elements = [];
+    // Each element made: its template, the item it shows or showed last, and the way back to it.
+    private readonly List<(int Kind, object? Item, WeakReference<UIElement> Made)> _elements = [];
 
     /// <summary>Gets or sets the template of every item, where <see cref="ItemTemplateSelector"/> picks none.</summary>
     public DataTemplate? ItemTemplate { get; set; }
@@ -34,28 +38,29 @@ public sealed partial class ElementPool : IElementFactory
             ?? throw new InvalidOperationException("An ElementPool needs a template.");
         int kind = KindOf(template);
         var free = _kinds[kind].Free;
-        if (free.Count == 0)
+        while (free.Count > 0)
         {
-            var made = (UIElement)template.LoadContent();
-            made.SetValue(NumberProperty, _elements.Count);
-            _elements.Add((kind, item, null));
-            return made;
+            int at = Math.Max(0, free.FindIndex(number => ReferenceEquals(_elements[number].Item, item)));
+            int number = free[at];
+            free.RemoveAt(at);
+            var way = _elements[number].Made;
+            if (way.TryGetTarget(out var waiting))
+            {
+                _elements[number] = (kind, item, way);
+                return waiting;
+            }
         }
-        int at = Math.Max(0, free.FindIndex(number => ReferenceEquals(_elements[number].Item, item)));
-        int number = free[at];
-        free.RemoveAt(at);
-        var element = _elements[number].Waiting!;
-        _elements[number] = (kind, item, null);
-        return element;
+        var made = (UIElement)template.LoadContent();
+        made.SetValue(NumberProperty, _elements.Count);
+        _elements.Add((kind, item, new WeakReference<UIElement>(made)));
+        return made;
     }
 
     // The element stays the repeater's child, out of sight, as WinUI's own pool leaves it.
     public void RecycleElement(ElementFactoryRecycleArgs args)
     {
         int number = (int)args.Element.GetValue(NumberProperty);
-        var (kind, item, _) = _elements[number];
-        _elements[number] = (kind, item, args.Element);
-        _kinds[kind].Free.Add(number);
+        _kinds[_elements[number].Kind].Free.Add(number);
     }
 
     private int KindOf(DataTemplate template)
