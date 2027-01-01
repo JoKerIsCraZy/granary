@@ -3,8 +3,8 @@ namespace Granary.Core.ViewModels.Player;
 /// <summary>
 /// Tells a double click on the player's picture from two clicks, whichever way they reach the page
 /// (PlayerPage.Input.cs). WinUI tells a double click only when it saw both clicks. With the cursor hidden the first one
-/// goes to the cursor's shield, which shows the cursor and leaves, and WinUI reports the second as a click of its own:
-/// a double click would then pause where it should go full screen.
+/// goes to the cursor's shield, which shows the cursor and leaves, and the page sees only the second pressed and let go, a
+/// click of its own: a double click would then pause where it should go full screen.
 /// </summary>
 public sealed class PlayerClicks(TimeProvider time)
 {

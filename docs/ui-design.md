@@ -3342,7 +3342,7 @@ the previous page. An unsupported, encrypted or damaged file offers a retry and 
   - a press of a mouse button shows the cursor and the controls too, whichever button, and the shield goes with its
     release; only the left one clicks;
   - a double click is told from its two clicks (`PlayerClicks`, within Windows' double-click time): the first shows the
-    cursor and takes the shield away, so WinUI sees only the second and reports a click;
+    cursor and takes the shield away, so the page sees only the second pressed and let go, a click of its own;
   - the click or tap goes to what WinUI had under the pointer as the press began, before the controls came up: the
     picture, which plays, pauses or goes full screen as ever, or a button (the skip pill),
     which is pressed as a screen reader presses it; anything else gets no click, the viewer having aimed at what they

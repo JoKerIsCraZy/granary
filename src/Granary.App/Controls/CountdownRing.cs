@@ -23,6 +23,8 @@ public sealed partial class CountdownRing : Grid
     private const float Thickness = 3 * Extent / 48;
     // Further off than this, half a second of the countdown, the ring starts again from what is left: it was held, or is a new one.
     private const double Tolerance = 0.05;
+    // The compositor refuses a shorter animation: the countdown's last tick can leave less.
+    private static readonly TimeSpan ShortestRun = TimeSpan.FromMilliseconds(1);
     private const string Shown = nameof(CompositionGeometry.TrimEnd);
 
     public static readonly DependencyProperty LeftProperty = DependencyProperty.Register(
@@ -78,20 +80,21 @@ public sealed partial class CountdownRing : Grid
             _rest.TrimEnd = 0;
             return;
         }
+        // The server's accent, which can change while the ring runs.
+        _lamp.Color = ((SolidColorBrush)Application.Current.Resources["SiloHudLampBrush"]).Color;
         double shown = _from - Stopwatch.GetElapsedTime(_since).TotalSeconds / NextUpFlow.CountdownSeconds;
         if (_from > 0 && Math.Abs(shown - left) < Tolerance)
         {
             return;
         }
-        // The server's accent, which can change while a player stays open.
-        _lamp.Color = ((SolidColorBrush)Application.Current.Resources["SiloHudLampBrush"]).Color;
         _from = left;
         _since = Stopwatch.GetTimestamp();
         var compositor = _rest.Compositor;
         var run = compositor.CreateScalarKeyFrameAnimation();
         run.InsertKeyFrame(0, (float)left);
         run.InsertKeyFrame(1, 0, compositor.CreateLinearEasingFunction());
-        run.Duration = TimeSpan.FromSeconds(left * NextUpFlow.CountdownSeconds);
+        var duration = TimeSpan.FromSeconds(left * NextUpFlow.CountdownSeconds);
+        run.Duration = duration > ShortestRun ? duration : ShortestRun;
         _rest.StartAnimation(Shown, run);
     }
 }

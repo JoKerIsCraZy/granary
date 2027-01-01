@@ -1,4 +1,5 @@
 using Granary.App.Controls;
+using Granary.App.Controls.LiveTv;
 using Granary.Core.Playback;
 using Granary.Core.ViewModels;
 using Granary.Core.ViewModels.Player;
@@ -571,11 +572,12 @@ public sealed partial class PlayerPage
         }
     }
 
-    // Let go on a button or a slider after a drag there; one that came up under a mouse that stood still takes no click away.
+    // Let go on a button, a slider or the seek bar after a drag there; one that came up under a mouse that stood still takes
+    // no click away.
     private bool IsDraggedOntoControl(Point at) =>
         Math.Max(Math.Abs(at.X - _pressedAt.X), Math.Abs(at.Y - _pressedAt.Y)) > DoubleClickReach
         && VisualTreeHelper.FindElementsInHostCoordinates(Surface.TransformToVisual(null).TransformPoint(at), this)
-            .Any(element => element is ButtonBase or RangeBase);
+            .Any(element => element is ButtonBase or RangeBase or Controls.SeekBar or LiveTimelineBar);
 
     private void OnSurfacePressLost(object sender, PointerRoutedEventArgs e) => _clicks.Drop(e.Pointer.PointerId);
 
