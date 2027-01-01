@@ -60,6 +60,31 @@ public sealed class TemplateRootTests
         Assert.Empty(GranaryRoots(page));
     }
 
+    /// <summary>
+    /// The long lists of cards take their elements from an ElementPool. Their Buttons are held by .NET as well, and with the
+    /// template on the repeater itself each of them walked the whole list at every full collection.
+    /// </summary>
+    [Theory]
+    [InlineData("Controls/MediaGrid.xaml", "Items")]
+    [InlineData("Controls/MediaRow.xaml", "Items")]
+    [InlineData("Controls/EpisodesSection.xaml", "Items")]
+    [InlineData("Controls/PeopleShelf.xaml", null)]
+    [InlineData("Controls/LiveTv/OnNowChannels.xaml", "Cards")]
+    [InlineData("Controls/LiveTv/OnNowChannels.xaml", "Rows")]
+    [InlineData("Views/HomePage.xaml", null)]
+    public void AListOfCards_TakesItsElementsFromAPool(string file, string? name)
+    {
+        var page = XDocument.Load(RepositoryFiles.Under("src/Granary.App", "*.xaml").Single(path => RepositoryFiles.Relative(path) == $"src/Granary.App/{file}"));
+        XName nameAttribute = XName.Get("Name", "http://schemas.microsoft.com/winfx/2006/xaml");
+        XName keyAttribute = XName.Get("Key", "http://schemas.microsoft.com/winfx/2006/xaml");
+        var pools = page.Descendants().Where(element => element.Name.LocalName == "ElementPool")
+            .Select(pool => $"{{StaticResource {(string?)pool.Attribute(keyAttribute)}}}").ToList();
+        var list = Assert.Single(page.Descendants(),
+            element => element.Name.LocalName == "ItemsRepeater" && (name is null || (string?)element.Attribute(nameAttribute) == name));
+
+        Assert.Contains((string?)list.Attribute("ItemTemplate"), pools);
+    }
+
     // Each template whose root element is one of Granary's own types, as "line type".
     private static IEnumerable<string> GranaryRoots(XDocument document) =>
         from template in document.Descendants()

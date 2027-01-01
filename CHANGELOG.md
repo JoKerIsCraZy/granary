@@ -9,7 +9,7 @@ release's section is what its update says it changes (docs/release.md).
 ### Fixed
 
 - **Admin → Libraries:** switching between the sections of the library editor no longer closes Granary.
-- **Going back** shows the page at once.
+- **Scrolling** right after a page opened no longer stops for a moment, and going back shows the page at once.
 
 ## [0.7.0] - 2027-01-01
 

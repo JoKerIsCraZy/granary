@@ -909,6 +909,14 @@ also walks all live XAML that .NET holds (the reference tracker), so its pause g
   recycle pool and the pool to the repeater, so the walk from a Granary control at the root took in the whole repeater.
   Placeholders never come back once their titles arrive, so each grid kept a pool of skeletons, and each of them walked
   the grid's thousands of references: 1.15 of 1.6 million references per collection. Guarded by `TemplateRootTests`.
+- The lists of cards (`MediaGrid`, `MediaRow`, Home's rows, the episodes, the credits, Live TV's channels) take their
+  elements from an `ElementPool`, not from the template itself. A plain root was not enough for them: each card's `Button`
+  is held by .NET for as long as a handler ran on it, so after a library was scrolled 158 Buttons walked the whole grid of
+  4,291 objects each, and the collection after it held the window 0.8 to 1.7 s. The pool loads the template itself, which
+  leaves nothing on the element that leads back to the list, and keeps what the repeater lets go: an item that comes back
+  gets its own element first, which then has nothing to change. Walk per collection 573 to 28 ms, references found
+  912,927 to 38,928. One pool belongs to one repeater, and its properties are named as WinUI names them elsewhere
+  (`ItemTemplate`): the XAML compiler writes empty accessors for one called `Template`.
 - The watch status in a card's top right corner (`MediaCard.ShowsWatchedMark`, `EpisodesLeft`) is the watched mark or the
   count's pill, each made when a card first needs it (`x:Load`) and sized by Core's `WatchStatusLook` with the artwork
   (`MediaCardView.WatchStatus.cs`). They stand outside the badges' scaled layers, so that the status has the corner itself as
@@ -993,7 +1001,8 @@ also walks all live XAML that .NET holds (the reference tracker), so its pause g
   player page's too, follows the same rule, guarded by `TimerTickTests`.
 - The full collections XAML asks for come from WinUI itself: whenever the process's working set has grown 50 MB, and
   when XAML's own memory stops changing (`DisconnectUnusedReferenceSources`, microsoft-ui-xaml#12113); CsWinRT's memory
-  pressure (1,000 bytes per wrapper, CsWinRT#2594) starts more. An app cannot turn them off, so each one has to be cheap.
+  pressure (1,000 bytes per wrapper, CsWinRT#2594) starts more. Neither has a switch, so each one has to be cheap, and
+  those WinUI asks for wait for a quiet moment (below).
   Nearly all of a pause is the walk before the collection starts, and it grows with the XAML objects .NET holds: about
   25 per card (named parts, handlers), some 26,000 at a thousand cards.
 
@@ -1005,6 +1014,15 @@ memory 1.6 to 1.05 GB, and single gen2 pauses that XAML starts (DisconnectUnused
 5.5 s: the live cards of the cached pages are what each collection walks. With the plain template roots and the weak
 timer ticks, a minute of fast switches and scrolling, maximized on the ultrawide: UI thread silent over 0.7 s 8 times to
 4, the longest GC pause 2.8 to 1.9 s, GC pauses 20.8 to 13.3 s.
+
+WinUI's full collections run while the viewer does nothing (`QuietCollections`). A title's page grows the app by more than
+the 50 MB WinUI waits for, so the collection came right after the page opened and held the window while the viewer
+already scrolled it. `CollectionHost` stands where WinUI asks for one (`IReferenceTrackerHost`, a public interface of the
+Windows App SDK): a copy of .NET's own host that only notes the wish. `CollectionTiming` lets it run after three seconds
+without mouse, keys, controller or a new page, also while another window is in front; one that waited a minute, or was
+asked for eight times (400 MB), takes the next pause of 0.7 s. .NET has no public way to its host, so the copy is made
+through its internal `ReferenceTrackerHost`; without that, WinUI's collections run as they come and the log says so
+(`CollectionHostTests` fails first). The log names each one with the time it waited and took.
 
 A card's own changes (`MediaCardActions`) show at once and are kept by content id; `ChangeStarted` tells of each with
 the state before and after, and `ChangeAnswered` whether the server took it. The Watchlist follows both while it shows:

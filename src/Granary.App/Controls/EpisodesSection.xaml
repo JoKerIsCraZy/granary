@@ -49,6 +49,7 @@
         </DataTemplate>
         <controls:DetailEpisodeTemplateSelector x:Key="SlideTemplates" Episode="{StaticResource EpisodeTemplate}"
                                                 Placeholder="{StaticResource PlaceholderTemplate}" Stack="{StaticResource StackTemplate}" />
+        <controls:ElementPool x:Key="SlidePool" ItemTemplateSelector="{StaticResource SlideTemplates}" />
     </UserControl.Resources>
 
     <StackPanel>
@@ -144,7 +145,7 @@
             <ScrollView x:Name="Scroller" ContentOrientation="Horizontal" HorizontalScrollMode="Enabled" HorizontalScrollBarVisibility="Hidden"
                         VerticalScrollMode="Disabled" VerticalScrollBarVisibility="Hidden" ViewChanged="OnViewChanged" ExtentChanged="OnExtentChanged"
                         controls:WheelScrollsPage.IsEnabled="True">
-                <ItemsRepeater x:Name="Items" ItemsSource="{x:Bind ViewModel.Slides, Mode=OneWay}" ItemTemplate="{StaticResource SlideTemplates}"
+                <ItemsRepeater x:Name="Items" ItemsSource="{x:Bind ViewModel.Slides, Mode=OneWay}" ItemTemplate="{StaticResource SlidePool}"
                                ElementPrepared="OnElementPrepared" ElementIndexChanged="OnElementIndexChanged" GettingFocus="OnItemsGettingFocus"
                                HorizontalCacheLength="1">
                     <ItemsRepeater.Layout>

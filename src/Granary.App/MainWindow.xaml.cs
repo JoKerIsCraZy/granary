@@ -42,6 +42,7 @@ public sealed partial class MainWindow : Window
     private readonly IUiDispatcher _dispatcher;
     private readonly PlaybackStops _stops;
     private readonly Granary.Core.WatchParty.WatchPartySession _room;
+    private readonly QuietCollections _collections;
     private readonly ILogger<MainWindow> _logger;
     private readonly DispatcherQueueTimer _railHover;
     private bool _closeAfterStops;
@@ -61,8 +62,9 @@ public sealed partial class MainWindow : Window
     public MainWindow(NavigationService navigation, ShellViewModel shell, SidebarViewModel sidebar, SidebarSections sections,
         SidebarLayout layout, NotificationBadge notifications, RequestsFeature requests, PlaybackStops stops, AppUpdatesViewModel updates,
         Granary.Core.WatchParty.WatchPartyFeature watchParty, Granary.Core.WatchParty.WatchPartySession room,
-        Granary.Core.ViewModels.Detail.TrailerOverlayViewModel trailers, WindowModeService modes, ILogger<MainWindow> logger,
-        Granary.Core.Theme.ServerAccent brand, Granary.Core.ViewModels.Admin.ServerActivityViewModel activity,
+        Granary.Core.ViewModels.Detail.TrailerOverlayViewModel trailers, WindowModeService modes, QuietCollections collections,
+        ILogger<MainWindow> logger, Granary.Core.Theme.ServerAccent brand,
+        Granary.Core.ViewModels.Admin.ServerActivityViewModel activity,
         Granary.Core.Downloads.DownloadsFeature downloads, Granary.Core.ViewModels.Downloads.DownloadActivity downloadActivity,
         Granary.Core.ViewModels.Downloads.DownloadNotices downloadNotices, IUiDispatcher dispatcher,
         Granary.Core.ViewModels.RemoteIndicatorViewModel remote, Granary.Core.Remote.RemoteReceiver receiver,
@@ -82,6 +84,7 @@ public sealed partial class MainWindow : Window
         _dispatcher = dispatcher;
         _stops = stops;
         _room = room;
+        _collections = collections;
         _logger = logger;
         Shell = shell;
         Sidebar = sidebar;
@@ -657,6 +660,7 @@ public sealed partial class MainWindow : Window
 
     private void OnNavigated(object? sender, AppRoute route)
     {
+        _collections.Use();
         // A trailer belongs to the page it was opened from.
         Trailers.Close();
         FollowRoomPage(ContentFrame.Content as IWantsRoom);

@@ -46,11 +46,12 @@
         </DataTemplate>
         <controls:DetailCreditTemplateSelector x:Key="CreditTemplates" Person="{StaticResource PersonTemplate}"
                                                Separator="{StaticResource SeparatorTemplate}" />
+        <controls:ElementPool x:Key="CreditPool" ItemTemplateSelector="{StaticResource CreditTemplates}" />
     </UserControl.Resources>
 
     <controls:DetailShelf Title="{x:Bind Title, Mode=OneWay}" Bleed="{x:Bind Bleed, Mode=OneWay}" IsScrollerTabStop="True">
         <controls:DetailShelf.ShelfContent>
-            <ItemsRepeater ItemsSource="{x:Bind Credits, Mode=OneWay}" ItemTemplate="{StaticResource CreditTemplates}">
+            <ItemsRepeater ItemsSource="{x:Bind Credits, Mode=OneWay}" ItemTemplate="{StaticResource CreditPool}">
                 <ItemsRepeater.Layout>
                     <StackLayout Orientation="Horizontal" Spacing="12" />
                 </ItemsRepeater.Layout>

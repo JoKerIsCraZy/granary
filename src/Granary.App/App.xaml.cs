@@ -95,6 +95,7 @@ public partial class App : Application
         {
             notices.Act(click.Action, click.DownloadId);
         }
+        Services.GetRequiredService<QuietCollections>().Start(_window);
         var started = new TaskCompletionSource();
         _window.ShowStartup(started.Task);
         bool quiet = false;
@@ -344,6 +345,8 @@ public partial class App : Application
         services.AddSingleton<WindowsTaskbarToolbar>();
         services.AddSingleton<ITaskbarToolbar>(sp => sp.GetRequiredService<WindowsTaskbarToolbar>());
         services.AddSingleton<WindowsTaskbarProgress>();
+        // The full collections WinUI asks for wait for a quiet moment.
+        services.AddSingleton<QuietCollections>();
         // Keeps the display on while a title plays.
         services.AddSingleton<IKeepAwake, WindowsKeepAwake>();
         // Windows' notifications for downloads that finish or fail while Granary is not in front; the app registers them.

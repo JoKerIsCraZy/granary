@@ -143,7 +143,8 @@ classes in `tests/Granary.Tests/Fakes`.
 - **ItemsRepeater templates:** a Granary control is never a template's root; put it in a plain `Grid`. WinUI ties each
   element a repeater makes to its template, the template to its recycle pool and the pool to the repeater, so every full
   collection's walk from a Granary control at the root took in the whole repeater: a pool of skeletons made over a
-  million references, and full collections took seconds (`TemplateRootTests`, docs/architecture.md "Cards").
+  million references, and full collections took seconds (`TemplateRootTests`, docs/architecture.md "Cards"). A list of
+  cards, whose Buttons .NET holds too, takes its elements from an `ElementPool` instead (`Controls/ElementPool.cs`).
 - **An element kept and placed again:** once the panel around it was cleared away with what was around that, its `Parent` says
   null while it still belongs to the panel, and adding it to another one throws (0x800F1000), which ends the app from an
   event handler. Give what is drawn again a panel of its own (`AdminMarkupTests`).

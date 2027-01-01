@@ -69,6 +69,8 @@ public sealed partial class MainWindow
         Root.AddHandler(UIElement.KeyDownEvent, new KeyEventHandler(OnRootKeyDown), handledEventsToo: false);
         Root.AddHandler(UIElement.PreviewKeyDownEvent, new KeyEventHandler(OnRemotePreviewKeyDown), handledEventsToo: true);
         Root.AddHandler(UIElement.PointerPressedEvent, new PointerEventHandler((_, _) => NotePointerPress()), handledEventsToo: true);
+        // The wheel scrolls the window under the mouse, also one behind another.
+        Root.AddHandler(UIElement.PointerWheelChangedEvent, new PointerEventHandler((_, _) => _collections.Use()), handledEventsToo: true);
         FocusManager.GotFocus += OnFocusMoved;
         ContentFrame.Navigating += (_, e) =>
         {
