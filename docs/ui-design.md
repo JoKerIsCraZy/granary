@@ -632,7 +632,7 @@ View models build `MediaCard`s with the texts already worded; the controls only 
     white under the pointer and with the keyboard on the card, and a 4 px bar in the channel's color along its
     foot; under it the channel (logo tile, number, name) with Details, the title (16 px semibold, two lines) with LIVE or
     NEW, its second line, and "Next 9:00 PM Title". A card keeps the room of the lines it has not got, so a row's cards are as high as
-    one another. A channel with nothing on shows a striped field; one that cannot be played is dimmed and says so. Neither
+    one another. A channel with nothing on shows a striped field (`HatchPattern`); one that cannot be played is dimmed and says so. Neither
     has the play mark; a channel made of the library's titles says when pointed at that it starts by itself.
   - **Shelves** (`OnNowShelf`): the favorites and each collection, its name (18 px Bold) with its count, See all when there
     are more, two arrows, and 296 px cards that scroll out to the window's edge; after them "Other channels" with those in no
@@ -1328,8 +1328,8 @@ View models build `MediaCard`s with the texts already worded; the controls only 
     upcoming, an earlier one missing, by the viewer's day. Each is as large as an episode card, without colours in its
     picture: the episode's own still, unless the profile hides unwatched ones, else the season's poster, else the series',
     in the middle over a blurred copy of itself, else a calendar.
-    - Upcoming (`DetailEpisodePlaceholderCard`): the picture at a quarter, thin diagonal lines over it, a dashed 2 px frame, and
-      in the middle an accent pill "Airs – Nov 19, 2026" or "Airs today"; under it the title in muted italics, "UPCOMING"
+    - Upcoming (`DetailEpisodePlaceholderCard`): the picture at a quarter, thin diagonal lines over it (`HatchPattern`: a
+      repeating gradient would fade what lies over it), a dashed 2 px frame, and in the middle an accent pill "Airs – Nov 19, 2026" or "Airs today"; under it the title in muted italics, "UPCOMING"
       outlined in the accent, and "tomorrow" or "in 8 days".
     - Missing: the picture at two fifths in a 2 px amber frame (`#F59E0B` at 60 %), an amber pill "Aired Sep 15, 2026" (at the
       top once the picture is narrower than 224 px), under it the muted title and "MISSING" outlined in amber.

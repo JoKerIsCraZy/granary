@@ -19,6 +19,7 @@ public sealed partial class HatchPattern : Grid
         new PropertyMetadata(null, (sender, e) => ((HatchPattern)sender)._lines.Stroke = (Brush?)e.NewValue));
 
     private readonly Path _lines = new() { HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top };
+    private readonly RectangleGeometry _slot = new();
     private Size _drawn;
 
     public HatchPattern()
@@ -26,6 +27,7 @@ public sealed partial class HatchPattern : Grid
         IsHitTestVisible = false;
         AutomationProperties.SetAccessibilityView(this, AccessibilityView.Raw);
         Children.Add(_lines);
+        Clip = _slot;
     }
 
     public Brush? Stroke
@@ -42,8 +44,8 @@ public sealed partial class HatchPattern : Grid
 
     public double Period { get; set; } = 10;
 
-    // From the measure, as every card's parts (AGENTS.md, "Items of an ItemsRepeater"). It asks for no room of its own, and its
-    // slot cuts what stands over: a picture whose height is not known yet is no higher than wide.
+    // From the measure, as every card's parts (AGENTS.md, "Items of an ItemsRepeater"). It asks for no room of its own. A
+    // picture whose height is not known yet is no higher than wide, and the room it then gets cuts what stands over.
     protected override Size MeasureOverride(Size availableSize)
     {
         if (double.IsFinite(availableSize.Width) && availableSize.Width > 0)
@@ -57,6 +59,12 @@ public sealed partial class HatchPattern : Grid
         }
         base.MeasureOverride(availableSize);
         return default;
+    }
+
+    protected override Size ArrangeOverride(Size finalSize)
+    {
+        _slot.Rect = new Rect(0, 0, finalSize.Width, finalSize.Height);
+        return base.ArrangeOverride(finalSize);
     }
 
     private void Draw(Size size)
