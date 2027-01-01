@@ -188,4 +188,16 @@ public sealed class CardPresentationTests
         Assert.Equal(8, CardPresentation.Default.GridColumns((WindowBreakpoint)99));
         Assert.Equal(3, CardPresentation.Default.GridColumns((WindowBreakpoint)(-1)));
     }
+
+    [Fact]
+    public void AHiddenStill_AndADownloadsOwnFile_HaveNoSharpPictureFromTheServer()
+    {
+        var picture = new Uri("https://silo.test/api/v2/artwork/episodes/1/still/w400.ab12.webp");
+        var card = new MediaCard("1", "episode", "Pilot") { ImageUrl = picture };
+
+        Assert.Equal(picture, card.SharpImageUrl);
+        // A kept sharp picture would give away what the profile hides.
+        Assert.Null((card with { BlursImage = true }).SharpImageUrl);
+        Assert.Null((card with { LocalImagePath = @"C:\Downloads\still.webp" }).SharpImageUrl);
+    }
 }

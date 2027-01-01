@@ -42,10 +42,12 @@ public sealed class ArtworkCompositionTests : IDisposable
         services.AddSingleton(sp => new ArtworkDiskCache(_directory, 1024 * 1024, sp.GetRequiredService<ILogger<ArtworkDiskCache>>()));
         using var provider = services.BuildServiceProvider();
 
-        var artwork = await provider.GetRequiredService<ArtworkLoader>()
-            .GetAsync(new Uri("https://nas.example/api/v2/artwork/movies/1/poster/w342.ab.webp?exp=1&sig=s"), TestContext.Current.CancellationToken);
+        var loader = provider.GetRequiredService<ArtworkLoader>();
+        var artwork = await loader.GetAsync(new Uri("https://nas.example/api/v2/artwork/movies/1/poster/w342.ab.webp?exp=1&sig=s"), TestContext.Current.CancellationToken);
 
         Assert.NotNull(artwork);
+        // Its file is written after it was handed out, and may not be on its way as the folder goes.
+        await loader.WhenStored;
         var request = Assert.Single(network.Requests);
         Assert.Null(request.Headers.Authorization);
         Assert.DoesNotContain(request.Headers, h => h.Key.StartsWith("X-Silo-", StringComparison.OrdinalIgnoreCase) || h.Key.StartsWith("X-Profile-", StringComparison.OrdinalIgnoreCase));

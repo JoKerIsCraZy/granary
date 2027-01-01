@@ -38,7 +38,19 @@ public sealed partial class MainWindow
         Root.Loaded += (_, _) =>
         {
             // The caption buttons' width is in pixels: it is read again as the scale or the size changes.
-            Root.XamlRoot.Changed += (_, _) => PlaceWindowButtons();
+            // A driver that restarted: what was not on screen may come back empty.
+            Microsoft.UI.Xaml.Media.CompositionTarget.SurfaceContentsLost += (_, _) => Controls.Artwork.ForgetReady();
+            double scale = Root.XamlRoot.RasterizationScale;
+            Root.XamlRoot.Changed += (root, _) =>
+            {
+                PlaceWindowButtons();
+                // On a display of another scale the kept pictures would show too small or too large a decode.
+                if (scale != root.RasterizationScale)
+                {
+                    scale = root.RasterizationScale;
+                    Controls.Artwork.ForgetReady();
+                }
+            };
             PlaceWindowButtons();
         };
         // Dimmed with the caption buttons while another window is active.

@@ -53,9 +53,44 @@ public sealed class ArtworkCacheKeyTests
         Assert.NotEqual(ArtworkCacheKey.From(new Uri(one)), ArtworkCacheKey.From(new Uri(other)));
     }
 
+    [Theory]
+    [InlineData("https://nas.example/silo/api/v2/artwork/movies/949/poster/w500.ab12.webp?exp=1&sig=a")]
+    [InlineData("https://nas.example/api/v2/artwork/library-posters/7/poster/original.9f86d0.jpg?exp=1&sig=a")]
+    [InlineData("https://bucket.example/media/series/1/backdrop/original.ab12.webp?X-Amz-Date=1&X-Amz-Signature=a")]
+    [InlineData("https://cdn.example/series/1/still/w300.r1.ab12.webp?verify=1-abc")]
+    public void ASizeWithARevision_InAnImageTypesDirectory_NeverChanges(string url)
+    {
+        Assert.True(ArtworkCacheKey.IsRevisioned(new Uri(url)));
+        Assert.Equal(ArtworkCacheKey.From(new Uri(url)), ArtworkCacheKey.IdentityOf(new Uri(url)));
+    }
+
+    [Theory]
+    [InlineData("https://nas.example/api/v2/artwork/movies/949/poster/w500.webp?exp=1&sig=a")]
+    [InlineData("https://nas.example/api/v2/artwork/movies/949/poster/w500..webp?exp=1&sig=a")]
+    [InlineData("https://nas.example/api/v2/artwork/library-posters/7.webp?exp=1&sig=a")]
+    [InlineData("https://nas.example/api/v2/artwork/profile-avatars/7.ab12.webp?exp=1&sig=a")]
+    [InlineData("https://images.example/t/poster/heat.v2.jpg")]
+    [InlineData("https://images.example/t/poster/wide.v2.jpg")]
+    [InlineData("https://images.example/t/poster/w.v2.jpg")]
+    [InlineData("https://images.example/")]
+    public void AnyOtherImage_MayBeReplaced_AndIsKnownByItsWholeAddress(string url)
+    {
+        Assert.False(ArtworkCacheKey.IsRevisioned(new Uri(url)));
+        Assert.Equal(new Uri(url).AbsoluteUri, ArtworkCacheKey.IdentityOf(new Uri(url)));
+    }
+
     [Fact]
     public void From_RefusesRelativeUrls()
     {
         Assert.Throws<ArgumentException>(() => ArtworkCacheKey.From(new Uri("/api/v2/artwork/k.webp", UriKind.Relative)));
+    }
+
+    [Fact]
+    public void AnAddressWithoutAServer_IsNotRevisioned_AndKnownAsItIs()
+    {
+        var url = new Uri("movies/949/poster/w342.ab12.webp", UriKind.Relative);
+
+        Assert.False(ArtworkCacheKey.IsRevisioned(url));
+        Assert.Equal("movies/949/poster/w342.ab12.webp", ArtworkCacheKey.IdentityOf(url));
     }
 }

@@ -78,6 +78,9 @@ public sealed record MediaCard(string Id, string Type, string Title)
     /// </summary>
     public bool BlursImage { get; init; }
 
+    /// <summary>The server's picture where the card shows it as it is: none for a hidden still, nor for a download's own file.</summary>
+    public Uri? SharpImageUrl => BlursImage || LocalImagePath is { Length: > 0 } ? null : ImageUrl;
+
     /// <summary>
     /// What the card's badges can say (resolution, audio, ratings, show status, …); which of them it shows, where and how,
     /// is the profile's choice (<see cref="Overlays.CardOverlaySettings"/>). Null for a card without badges.
