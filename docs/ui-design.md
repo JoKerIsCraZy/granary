@@ -161,8 +161,9 @@ skips), `SiloPlayerIconButtonStyle` (bare icon: mute, full screen) and `SiloPlay
   `backdrop_thumbhash`, `still_thumbhash`) shows at once as a 32 px picture blurred over the box (`ThumbHash`,
   `Thumbhashes`), the title only without one; the artwork, decoded as large as its box shows it, fades in over it in
   300 ms, in 150 ms when it was in this PC's cache, or shows at once when it came within 100 ms. Artwork a card showed a moment ago is still
-  decoded and shows from the first frame, without the blur (docs/architecture.md, "Cards"). While a page or row scrolls faster than about three rows of posters
-  a second (`ScrollMotion`), cards hold their artwork back until it slows down or stops: decoding every poster that
+  decoded and shows from the first frame, without the blur (docs/architecture.md, "Cards"). While a page scrolls so fast that
+  more than about 150 posters pass each second (`ScrollMotion`, `ScrollPace`: 6,200 pixels a second in a window 1,600 wide,
+  2,800 in one 3,500 wide), cards hold their artwork back until it slows down or stops: decoding every poster that
   rushed past was half of what made a wide window stutter. The app collects garbage in `SustainedLowLatency` mode, so a
   full blocking collection does not land in a scroll.
   The still of an episode the profile has not started, while it hides those ([episode spoilers](api-contract.md#663-episode-spoilers),
