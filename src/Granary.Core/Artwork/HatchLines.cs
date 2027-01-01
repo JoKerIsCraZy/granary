@@ -12,12 +12,15 @@ public readonly record struct HatchLine(double X1, double Y1, double X2, double 
 /// </summary>
 public static class HatchLines
 {
-    /// <summary>The middles of the lines over a box; none for one without a size.</summary>
+    /// <summary>The middles of the lines over a box; none for one without a size, or where the lines are none.</summary>
     /// <param name="from">Where a line starts within each period, in pixels across the lines, counted from the top left corner.</param>
     /// <param name="to">Where it ends: a line is as thick as the two are apart.</param>
     public static IReadOnlyList<HatchLine> Of(double width, double height, double from, double to, double period)
     {
-        if (!double.IsFinite(width) || !double.IsFinite(height) || width <= 0 || height <= 0 || to <= from || period <= 0)
+        // Each is false for a number that is none. Lines less than a pixel apart are no pattern, and would be endless ones.
+        bool hasSize = double.IsFinite(width) && double.IsFinite(height) && width > 0 && height > 0;
+        bool hasLines = from >= 0 && to > from && period >= to && period >= 1 && double.IsFinite(period);
+        if (!hasSize || !hasLines)
         {
             return [];
         }

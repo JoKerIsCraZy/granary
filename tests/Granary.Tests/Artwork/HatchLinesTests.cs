@@ -69,6 +69,21 @@ public sealed partial class HatchLinesTests
         Assert.All(expected.Zip(numbers), pair => Assert.Equal(pair.First, pair.Second, 0.001));
     }
 
+    [Theory]
+    [InlineData(double.NegativeInfinity, 2, 10)]
+    [InlineData(double.NaN, 2, 10)]
+    [InlineData(-1, 1, 10)]
+    [InlineData(2, 2, 10)]
+    [InlineData(0, 12, 10)]
+    [InlineData(0, 1e-300, 1e-300)]
+    [InlineData(0, 2, double.NaN)]
+    [InlineData(0, 2, double.PositiveInfinity)]
+    [InlineData(0, double.PositiveInfinity, double.PositiveInfinity)]
+    public void LinesThatMakeNoPattern_AreNone(double from, double to, double period)
+    {
+        Assert.Empty(HatchLines.Of(348, 196, from, to, period));
+    }
+
     /// <summary>
     /// WinUI draws what lies over a gradient that repeats at half its strength: an upcoming episode's date could hardly be
     /// read. Markup uses <c>HatchPattern</c> instead.
