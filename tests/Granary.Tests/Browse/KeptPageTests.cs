@@ -15,12 +15,13 @@ public sealed partial class KeptPageTests
         var kept = Kept();
         string routes = File.ReadAllText(RepositoryFiles.Under("src/Granary.App/Services", "NavigationService.cs").Single());
 
-        Assert.Equal(["HomePage", "LibraryPage"], kept.Values.Order(StringComparer.Ordinal));
+        Assert.Equal(new() { ["HomeStop"] = "HomePage", ["LibraryStop"] = "LibraryPage" }, kept);
+        Assert.Contains("[AppRoute.Home] = typeof(HomeStop)", routes, StringComparison.Ordinal);
+        Assert.Contains("[AppRoute.Library] = typeof(LibraryStop)", routes, StringComparison.Ordinal);
         foreach (var (stop, page) in kept)
         {
             // The frame goes to the stop and keeps that one stop, so the page beside it is made once.
             Assert.DoesNotContain($"typeof({page})", routes, StringComparison.Ordinal);
-            Assert.Contains($"typeof({stop})", routes, StringComparison.Ordinal);
             Assert.Equal("Required", Markup(stop).Attribute("NavigationCacheMode")?.Value);
             string code = Code(page);
             Assert.Contains("IKeptPage", code, StringComparison.Ordinal);
@@ -33,8 +34,8 @@ public sealed partial class KeptPageTests
     [InlineData("protected override void OnNavigatedTo(NavigationEventArgs e)", true)]
     [InlineData("protected override async void OnNavigatedFrom(NavigationEventArgs e)", true)]
     [InlineData("var root = Frame?.XamlRoot;", true)]
-    [InlineData("public void Arrive(NavigationMode mode, object? parameter)", false)]
-    [InlineData("(Parent as FrameworkElement)?.XamlRoot", false)]
+    [InlineData("public void Arrive(NavigationMode mode, object? parameter, XamlRoot? window)", false)]
+    [InlineData("(window ?? XamlRoot)?.RasterizationScale", false)]
     public void WhatOnlyTheFrameGives_IsFound(string code, bool isFound) => Assert.Equal(isFound, FramesOwn().IsMatch(code));
 
     // Each stop with the page it stands for.

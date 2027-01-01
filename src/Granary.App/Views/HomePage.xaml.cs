@@ -51,15 +51,14 @@ public sealed partial class HomePage : Page, IKeptPage, IStartupContent
     /// <summary>A remote's Play with focus on the banner's buttons plays its slide, as on a card.</summary>
     public bool PlayBannerFromKey(DependencyObject focused) => BannerControls.PlayFromKey(focused);
 
-    public async void Arrive(NavigationMode mode, object? parameter)
+    public async void Arrive(NavigationMode mode, object? parameter, XamlRoot? window)
     {
         // Back keeps the scroll position, a new visit starts at the top.
         if (mode != NavigationMode.Back)
         {
             Scroller.ChangeView(null, 0, null, disableAnimation: true);
         }
-        // The window's root: the page's own is not there yet on its first visit.
-        var root = XamlRoot ?? (Parent as FrameworkElement)?.XamlRoot;
+        var root = window ?? XamlRoot;
         ViewModel.DisplayScale = root?.RasterizationScale ?? 1;
         ViewModel.Hero.Window = root is null ? default : (root.Size.Width, root.Size.Height);
         ViewModel.Banner.IsMotionReduced = !new UISettings().AnimationsEnabled;

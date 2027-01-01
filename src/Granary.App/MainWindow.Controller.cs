@@ -59,6 +59,8 @@ public sealed partial class MainWindow
         // The switch lives as long as the app, as the window does: nothing to let go of.
         _controllers = App.Services.GetRequiredService<ControllerSetting>();
         _controllers.PropertyChanged += OnControllerSettingChanged;
+        // The scroller looked up last may be on a page that is only hidden now.
+        ContentFrame.Navigated += (_, _) => _padScrollerFor = null;
         _pads = new GamepadReader(DispatcherQueue, _logger);
         _pads.Changed += (_, _) => FollowPads(forget: true);
         Activated += (_, e) =>

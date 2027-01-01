@@ -95,8 +95,8 @@ public sealed partial class MediaCardView : UserControl
     private bool _lifted;
     // Under the pointer: the hover layer shows.
     private bool _hovered;
-    // The card that showed it last, of all there are.
-    private static WeakReference<MediaCardView>? _pointed;
+    // The card a pointer was on last, of all there are.
+    private static readonly WeakReference<MediaCardView?> Pointed = new(null);
     // The pointer over the card may show Request: a mouse, or a touch or pen on a card that already had focus.
     private bool _pointerMayRequest;
     // Request has shown long enough for a pointer to take it (ArmTime).
@@ -922,10 +922,6 @@ public sealed partial class MediaCardView : UserControl
     private void ShowHoverLook(bool hovered)
     {
         _hovered = hovered;
-        if (hovered)
-        {
-            _pointed = new(this);
-        }
         ArtImage.Scale = hovered ? new Vector3(HoverScale, HoverScale, 1) : Vector3.One;
         LowerBadges.Opacity = hovered ? 0 : 1;
         if (HoverLayer is not null)
@@ -989,11 +985,11 @@ public sealed partial class MediaCardView : UserControl
     /// <summary>The page with the cards is hidden under the pointer (<see cref="Views.PageStop"/>): none of them stays hovered.</summary>
     public static void ForgetPointer()
     {
-        if (_pointed?.TryGetTarget(out var card) == true)
+        if (Pointed.TryGetTarget(out var card))
         {
             card.LosePointer();
         }
-        _pointed = null;
+        Pointed.SetTarget(null);
     }
 
     private void LosePointer()

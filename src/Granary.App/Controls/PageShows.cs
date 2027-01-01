@@ -23,7 +23,14 @@ internal sealed class PageShows
         _owner = owner;
         _changed = changed;
         owner.Loaded += (_, _) => Follow(KeptPageOf(owner));
-        owner.Unloaded += (_, _) => Follow(null);
+        owner.Unloaded += (_, _) =>
+        {
+            // WinUI can raise Unloaded while the control is in the tree again.
+            if (!owner.IsLoaded)
+            {
+                Follow(null);
+            }
+        };
     }
 
     /// <summary>False only on a kept page that is hidden.</summary>

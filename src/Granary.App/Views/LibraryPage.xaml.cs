@@ -46,10 +46,9 @@ public sealed partial class LibraryPage : Page, IKeptPage
 
     public LibraryViewModel ViewModel { get; }
 
-    public async void Arrive(NavigationMode mode, object? parameter)
+    public async void Arrive(NavigationMode mode, object? parameter, XamlRoot? window)
     {
-        // The window's root: the page's own is not there yet on its first visit.
-        ViewModel.DisplayScale = (XamlRoot ?? (Parent as FrameworkElement)?.XamlRoot)?.RasterizationScale ?? 1;
+        ViewModel.DisplayScale = (window ?? XamlRoot)?.RasterizationScale ?? 1;
         try
         {
             await ViewModel.ActivateAsync(parameter as string);

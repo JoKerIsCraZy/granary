@@ -298,7 +298,7 @@ public sealed partial class BrowseHero : UserControl
     }
 
     // The logo and the backdrop of the title shown. Only while the hero is in the window: a cached page shows its title
-    // again before it is back in the window (Resume from OnNavigatedTo), and a picture set then never raised ImageOpened,
+    // again before it is back in the window (Resume from OnNavigatedTo; Home stays in it), and a picture set then never raised ImageOpened,
     // so the logo and the backdrop stayed hidden behind the name and the blur. Loaded calls this again. Not while the page
     // is away either: a title that settles or reloads then would load into a page nothing lets go of. The same title
     // loaded again (its picture addresses are signed anew) keeps the pictures shown; one that comes while the pictures
