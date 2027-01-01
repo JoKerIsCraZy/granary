@@ -38,6 +38,8 @@ public sealed partial class LiveTimelineBar : UserControl
     // The place a screen reader was told last.
     private double _value;
 
+    private readonly MouseWatch _mouse;
+
     // Seconds behind live under the pointer: while it is over the bar, and while it holds it.
     private double? _hover;
     private double? _drag;
@@ -47,6 +49,7 @@ public sealed partial class LiveTimelineBar : UserControl
     public LiveTimelineBar()
     {
         InitializeComponent();
+        _mouse = new MouseWatch(this, ForgetPointer);
         SizeChanged += (_, _) => Render();
         OnTimelineChanged();
     }
@@ -77,6 +80,14 @@ public sealed partial class LiveTimelineBar : UserControl
         }
     }
 
+    /// <summary>The pointer no longer counts as over the bar: it left, or the controls hid around it.</summary>
+    internal void ForgetPointer()
+    {
+        _mouse.Stop();
+        _hover = null;
+        Render();
+    }
+
     protected override AutomationPeer OnCreateAutomationPeer() => new LiveTimelineBarAutomationPeer(this);
 
     protected override void OnPointerPressed(PointerRoutedEventArgs e)
@@ -98,16 +109,22 @@ public sealed partial class LiveTimelineBar : UserControl
     protected override void OnPointerMoved(PointerRoutedEventArgs e)
     {
         base.OnPointerMoved(e);
-        if (!Timeline.IsSeekable || (_drag is not null && e.Pointer.PointerId != _holder))
+        // Generated: WinUI's own, for a mouse that rests where the bar came to be (see SeekBar).
+        if (!Timeline.IsSeekable || e.IsGenerated || (_drag is not null && e.Pointer.PointerId != _holder))
         {
             return;
         }
         double behind = BehindAt(e.GetCurrentPoint(Track).Position.X);
-        // A finger has no hover: its bubble is the drag's.
-        _hover = e.Pointer.PointerDeviceType == PointerDeviceType.Touch ? null : behind;
         if (_drag is not null)
         {
+            // Not over the bar by this alone: a drag also hears of moves past it, and its bubble stayed once let go there.
             _drag = behind;
+        }
+        else
+        {
+            // A finger has no hover: its bubble is the drag's.
+            _hover = e.Pointer.PointerDeviceType == PointerDeviceType.Touch ? null : behind;
+            _mouse.Start(e.Pointer);
         }
         Render();
     }
@@ -124,6 +141,8 @@ public sealed partial class LiveTimelineBar : UserControl
         }
         e.Handled = true;
         double behind = BehindAt(point.Position.X);
+        // Still over the bar, the pointer points at the place it let go at.
+        _hover = _mouse.EndsOver(e) ? behind : null;
         // Cleared first: releasing the capture raises PointerCaptureLost, which drops a drag.
         LetGo(e.Pointer);
         RequestBehind(behind);
@@ -132,8 +151,7 @@ public sealed partial class LiveTimelineBar : UserControl
     protected override void OnPointerExited(PointerRoutedEventArgs e)
     {
         base.OnPointerExited(e);
-        _hover = null;
-        Render();
+        ForgetPointer();
     }
 
     // The capture can go without a release (another window took the input): that drag moves nothing.
@@ -244,7 +262,7 @@ public sealed partial class LiveTimelineBar : UserControl
         Played.Margin = new Thickness(from, 0, 0, 0);
         Played.Width = Math.Max(0, at - from);
         Thumb.Translation = new Vector3((float)(at - ThumbRadius), 0, 0);
-        Thumb.Scale = _hover is not null ? HoverThumbScale : Vector3.One;
+        Thumb.Scale = _hover is not null || IsDragging ? HoverThumbScale : Vector3.One;
         Track.Scale = IsDragging ? HeldTrackScale : Vector3.One;
         ShowTip(_drag ?? _hover);
 
