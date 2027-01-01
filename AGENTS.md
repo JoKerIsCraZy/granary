@@ -96,7 +96,7 @@ classes in `tests/Granary.Tests/Fakes`.
 - `--play <file>` plays a local file without a server. `--play-item <content id>` plays a title of the
   signed-in server. `--no-activate` (debug builds) shows the window behind every other window without activating it: use
   it for every test run on a PC someone is working at, or the new window takes their keyboard and covers their work
-  (`scripts/capture-window.ps1` still gets its picture). `--page <route> [parameter]` (debug builds) starts on that page,
+  (`scripts/capture-window.ps1` still gets its picture). Title pages play no theme music then. `--page <route> [parameter]` (debug builds) starts on that page,
   such as `--page Calendar`, `--page Item <content id>` or `--page Settings title-pages` (the names of `AppRoute`; only
   routes that take no parameter or a text one, and not the player): a click made by UI Automation brings the window
   forward, so a run that must stay in the background goes to its page this way. Seen to stay behind on Home and the
