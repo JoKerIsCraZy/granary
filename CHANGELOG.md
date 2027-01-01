@@ -6,6 +6,10 @@ release's section is what its update says it changes (docs/release.md).
 
 ## [Unreleased]
 
+### Fixed
+
+- **Admin → Libraries:** switching between the sections of the library editor no longer closes Granary.
+
 ## [0.7.0] - 2027-01-01
 
 ### Added

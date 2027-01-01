@@ -27,6 +27,32 @@ public sealed partial class AdminMarkupTests
         Assert.Contains("<ContentControl x:Name=\"PageHost\" FontFamily=\"{StaticResource SiloFontRegular}\"", markup, StringComparison.Ordinal);
     }
 
+    // An element whose panel was cleared away with what was around it says it has no parent, and still belongs to that panel:
+    // taken off "its parent" then, it stays there, and adding it to another panel ends the app. What is drawn again gets a
+    // panel of its own instead.
+    [Fact]
+    public void NoElementIsMovedByAskingForItsParent()
+    {
+        var found = RepositoryFiles.Under("src/Granary.App", "*.cs")
+            .Where(file => TakenOffItsParent().IsMatch(File.ReadAllText(file)))
+            .Select(RepositoryFiles.Relative)
+            .ToList();
+
+        Assert.Empty(found);
+    }
+
+    [Theory]
+    [InlineData("if (form.Content.Parent is Panel parent)\n{\n    parent.Children.Remove(form.Content);\n}", true)]
+    [InlineData("if (_menu.Parent is Grid old) { old.Children.Remove(_menu); }", true)]
+    [InlineData("if (key.Parent is Grid row)\n{\n    rows.Children.Remove(row);\n}", false)]
+    public void AnElementTakenOffItsParent_IsFound(string code, bool isFound)
+    {
+        Assert.Equal(isFound, TakenOffItsParent().IsMatch(code));
+    }
+
+    [GeneratedRegex(@"([\w.]+)\.Parent\s+is\s+\w+\s+(\w+)\s*\)\s*\{?\s*\2\.Children\.Remove\(\1\)")]
+    private static partial Regex TakenOffItsParent();
+
     [GeneratedRegex(@"<InfoBar\s[^>]*>")]
     private static partial Regex InfoBar();
 }

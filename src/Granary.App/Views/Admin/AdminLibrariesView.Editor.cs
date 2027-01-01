@@ -19,7 +19,8 @@ public sealed partial class AdminLibrariesView
     {
         public ManagedLibrary? Library { get; set; } = source;
         public LibraryDraft Draft { get; } = LibraryDraft.From(source);
-        public StackPanel Content { get; } = new() { Spacing = 15 };
+        /// <summary>The fields of the section shown; each section gets a panel of its own.</summary>
+        public StackPanel Content { get; set; } = new();
         public string Section { get; set; } = section;
         public bool IntroChanged { get; set; }
         public ContentDialog? Dialog { get; set; }
@@ -60,12 +61,9 @@ public sealed partial class AdminLibrariesView
             _translationChanged = null;
             form.Section = next;
             host.Children.Clear();
-            // Detach the same form body before moving it between the two responsive layouts.
-            if (form.Content.Parent is Panel parent)
-            {
-                parent.Children.Remove(form.Content);
-            }
-            form.Content.Children.Clear();
+            // A new panel, not the last section's emptied: that one still belongs to the grid just cleared away, though its
+            // Parent no longer says so, and adding it to another one ends the app.
+            form.Content = new StackPanel { Spacing = 15 };
             Panel nav = vertical ? new StackPanel { Spacing = 6 } : Strip();
             foreach (string tab in new[] { "general", "folders", "metadata", "advanced" })
             {
