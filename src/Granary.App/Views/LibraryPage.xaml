@@ -162,6 +162,11 @@
                         Command="{x:Bind ViewModel.RetryCommand}" />
             </StackPanel>
 
+            <!-- Over the tabs, and before them in the tab order, so it is not behind every card. -->
+            <controls:ScrollToTopButton Canvas.ZIndex="1" Margin="0,0,14,24" HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                                        Scroller="{x:Bind ScrollerOf(ViewModel.SelectedTab), Mode=OneWay}"
+                                        Visibility="{x:Bind ViewModel.IsReady, Mode=OneWay}" />
+
             <!-- Recommended: the library's rows. -->
             <ScrollViewer x:Name="RecommendedScroller" Visibility="{x:Bind ShowTab(ViewModel.IsReady, ViewModel.IsRecommendedTab), Mode=OneWay}">
                 <StackPanel Padding="48,24,48,40">
@@ -196,8 +201,9 @@
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
-                <!-- Before the grid in the tab order, so the letters are not behind every card. -->
-                <controls:AlphabetJumpBar Grid.Column="1" Margin="0,24,20,24" VerticalAlignment="Center"
+                <!-- Before the grid in the tab order, so the letters are not behind every card. It ends above the scroll-to-top
+                     button, as the web's. -->
+                <controls:AlphabetJumpBar Grid.Column="1" Margin="0,24,20,72" VerticalAlignment="Center"
                                           Index="{x:Bind ViewModel.Browse.Letters, Mode=OneWay}"
                                           ActiveLetter="{x:Bind ViewModel.Browse.ActiveLetter, Mode=OneWay}"
                                           LetterCommand="{x:Bind ViewModel.Browse.JumpToLetterCommand}"

@@ -553,7 +553,7 @@
   "granary.settings.about.viewLicense": "Afficher la licence",
   "granary.settings.about.viewNotices": "Afficher les avis de tiers",
   "granary.settings.about.whatsNew": "Nouveautés",
-  "granary.settings.about.whatsNewDescription": "Les modifications de chaque version de Granary, de la plus récente à la plus ancienne.",
+  "granary.settings.about.whatsNewDescription": "Les modifications de cette version de Granary et de la précédente.",
   "granary.settings.accessibility.appLanguageDeviceClearFailed": "Enregistré, mais ce PC utilise toujours sa propre langue. Réessayez.",
   "granary.settings.accessibility.appLanguageLoadFailed": "Impossible de charger la langue de votre application. Réessayez.",
   "granary.settings.accessibility.appLanguageUnavailable": "Cette langue n’est pas encore disponible dans Granary, Granary suit donc votre appareil.",

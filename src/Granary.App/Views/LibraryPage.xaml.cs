@@ -71,6 +71,13 @@ public sealed partial class LibraryPage : Page, IKeptPage
 
     public bool Not(bool value) => !value;
 
+    public ScrollViewer ScrollerOf(LibraryTab tab) => tab switch
+    {
+        LibraryTab.Library => LibraryScroller,
+        LibraryTab.Collections => CollectionsScroller,
+        _ => RecommendedScroller,
+    };
+
     public string HeadingName(string libraryName) => libraryName.Length > 0
         ? AppText.Get("granary.library.headingName", ("name", libraryName))
         : AppText.Get("web.library.page.titleFallback");

@@ -553,7 +553,7 @@
   "granary.settings.about.viewLicense": "Ver a licença",
   "granary.settings.about.viewNotices": "Ver os avisos de terceiros",
   "granary.settings.about.whatsNew": "Novidades",
-  "granary.settings.about.whatsNewDescription": "As alterações de cada versão do Granary, da mais recente para a mais antiga.",
+  "granary.settings.about.whatsNewDescription": "As alterações desta versão do Granary e da anterior.",
   "granary.settings.accessibility.appLanguageDeviceClearFailed": "Salvo, mas este computador ainda usa o próprio idioma. Tente novamente.",
   "granary.settings.accessibility.appLanguageLoadFailed": "Não foi possível carregar o idioma do seu app. Tente novamente.",
   "granary.settings.accessibility.appLanguageUnavailable": "Este idioma ainda não está disponível no Granary, então o Granary segue o seu dispositivo.",

@@ -56325,6 +56325,12 @@
       "value": "Retour"
     }
   ],
+  "web.shell.scrollToTop.label": [
+    {
+      "type": 0,
+      "value": "Remonter en haut"
+    }
+  ],
   "web.shell.sidebar.admin": [
     {
       "type": 0,

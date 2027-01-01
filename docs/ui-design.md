@@ -232,6 +232,9 @@ skips), `SiloPlayerIconButtonStyle` (bare icon: mute, full screen) and `SiloPlay
 - Page-specific pieces: `PersonCard` (search people, opening the person's page), `AlphabetJumpBar` (library A–Z: "#" and A–Z
   straight on the page, 26 px wide without a panel behind them, letters without titles at 35 %, the top row's letter in the
   accent with its label; a letter scrolls the grid to its first title, as the web's `LetterBar`),
+  `ScrollToTopButton` (a library's three tabs: the web's 36 px button with an arrow up at the bottom right, past 600 px, on a
+  ground of its own since posters can lie under it; the A–Z bar ends above it. It glides up from at most three pages down and
+  jumps from further, and a keyboard's focus goes on to the top of the page),
   `DetailHero`, `DetailActions`, `DetailShelf`, `EpisodesSection` with `SeasonPicker`, `EpisodePickerPanel` and
   `SeasonDetailsPanel`, `DetailEpisodeCard`, `DetailEpisodePlaceholderCard`, `MissingStackCard`, `DetailExtrasSection`, `DetailExtraCard`,
   `DetailInfoPanel`, `DetailTrailerCard`, `PeopleShelf`, `PersonCreditCard`, `CrewList`
@@ -2249,7 +2252,7 @@ entry is chosen, and a controller's bumpers, which go from the chosen entry, do 
   switch is used afterwards; a download that fails reads "Couldn't download Granary 0.3.0. Check the connection and
   try again." with Download and install still offered. An update downloaded before the switch was turned off is held
   back: it shows as available, Download and install readies it without a second download, and turning the switch on
-  again readies it with the notice. What's new: CHANGELOG.md as shipped, a release per heading ("0.2.0 · Oct 27,
+  again readies it with the notice. What's new: this version and the one before it from CHANGELOG.md as shipped, a release per heading ("0.2.0 · Oct 27,
   2026"), its groups in small muted capitals and bulleted items. License and source: the license row names the AGPL with its platform
   library exception, which has a row of its own; View opens LICENSE, PLATFORM-EXCEPTION.md (shipped beside LICENSE)
   and THIRD_PARTY_NOTICES.md in Notepad, Open the repository. Troubleshooting: the data and logs folders in Explorer.
