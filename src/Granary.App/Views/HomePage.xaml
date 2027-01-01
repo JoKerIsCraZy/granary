@@ -14,8 +14,7 @@
     xmlns:tv="using:Granary.App.Controls.LiveTv"
     xmlns:vm="using:Granary.Core.ViewModels"
     xmlns:live="using:Granary.Core.ViewModels.LiveTv"
-    xmlns:t="using:Granary.Core.Texts"
-    NavigationCacheMode="Enabled">
+    xmlns:t="using:Granary.Core.Texts">
 
     <Page.Resources>
         <!-- A plain Grid as each root, on purpose: see "ItemsRepeater templates" in AGENTS.md. -->

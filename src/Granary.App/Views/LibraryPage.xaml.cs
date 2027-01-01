@@ -11,8 +11,8 @@ using Microsoft.UI.Xaml.Navigation;
 
 namespace Granary.App.Views;
 
-/// <summary>One library; the parameter is its id. The page is cached: a visit of the same library keeps its state.</summary>
-public sealed partial class LibraryPage : Page
+/// <summary>One library; the parameter is its id. The page is kept: a visit of the same library keeps its state.</summary>
+public sealed partial class LibraryPage : Page, IKeptPage
 {
     private readonly Dictionary<LibrarySortOption, RadioMenuFlyoutItem> _sortItems = [];
     private bool _isSortMenuStale;
@@ -46,13 +46,13 @@ public sealed partial class LibraryPage : Page
 
     public LibraryViewModel ViewModel { get; }
 
-    protected override async void OnNavigatedTo(NavigationEventArgs e)
+    public async void Arrive(NavigationMode mode, object? parameter)
     {
-        base.OnNavigatedTo(e);
-        ViewModel.DisplayScale = Frame?.XamlRoot?.RasterizationScale ?? XamlRoot?.RasterizationScale ?? 1;
+        // The window's root: the page's own is not there yet on its first visit.
+        ViewModel.DisplayScale = (XamlRoot ?? (Parent as FrameworkElement)?.XamlRoot)?.RasterizationScale ?? 1;
         try
         {
-            await ViewModel.ActivateAsync(e.Parameter as string);
+            await ViewModel.ActivateAsync(parameter as string);
         }
         catch (Exception ex)
         {
@@ -61,11 +61,7 @@ public sealed partial class LibraryPage : Page
         }
     }
 
-    protected override void OnNavigatedFrom(NavigationEventArgs e)
-    {
-        ViewModel.Deactivate();
-        base.OnNavigatedFrom(e);
-    }
+    public void Leave() => ViewModel.Deactivate();
 
     // Instance methods because x:Bind function bindings call them on the page.
     public Visibility ShowTab(bool isReady, bool isSelected) => isReady && isSelected ? Visibility.Visible : Visibility.Collapsed;

@@ -207,7 +207,7 @@ public sealed partial class MainWindow
             return;
         }
         // The card at the mouse in the guide is no menu: the pad puts it away, as the keys do.
-        (ContentFrame.Content as LiveTvPage)?.ViewModel.Guide?.Hover.Pressed();
+        (ShownPage as LiveTvPage)?.ViewModel.Guide?.Hover.Pressed();
         // A menu, flyout or dialog has the pad until it closes, in the player too.
         if (OpenPopup() is { } popup && TakePadInPopup(action, popup))
         {

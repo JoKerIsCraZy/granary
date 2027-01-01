@@ -26,7 +26,7 @@ public sealed partial class MainWindow
             }
         };
         Activity.StreamsRequested += (_, _) => OpenAdminActivity();
-        ContentFrame.Navigated += (_, e) => FollowOverlay(e.Content as IPageOverlay);
+        ContentFrame.Navigated += (_, _) => FollowOverlay(ShownPage as IPageOverlay);
     }
 
     /// <summary>What the server does, for the indicator.</summary>
@@ -79,7 +79,7 @@ public sealed partial class MainWindow
     // from anywhere else the area opens on Activity, and Back returns to where it was opened from.
     private void OpenAdminActivity()
     {
-        if (_navigation.Current == AppRoute.Admin && ContentFrame.Content is AdminPage admin)
+        if (_navigation.Current == AppRoute.Admin && ShownPage is AdminPage admin)
         {
             admin.Open(AdminPages.Activity);
         }
@@ -124,7 +124,7 @@ public sealed partial class MainWindow
 
     private bool FocusPageFromActivity(FocusState state)
     {
-        if (ContentFrame.Content is not Page page)
+        if (ShownPage is not Page page)
         {
             return false;
         }

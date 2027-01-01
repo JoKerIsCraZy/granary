@@ -148,6 +148,10 @@ classes in `tests/Granary.Tests/Fakes`.
   `IElementFactory` of ours never holds an element, only a weak reference: WinUI hides the cycle, and the page stays.
 - **Pages left for good:** a page without `NavigationCacheMode` whose bindings follow a view model that lives as long as the
   app (`Sidebar` on Settings) calls `Bindings.StopTracking()` in `OnNavigatedFrom`, or it can stay in memory (`LeftPageTests`).
+- **Home and the library are never unloaded:** they stay in the window, hidden, and the frame shows an empty stop for them
+  (`Views/PageStop.cs`, docs/architecture.md "Cards"). They hear `Arrive` and `Leave`, not `OnNavigatedTo`, and have no
+  `Frame`. A control on them that stops something in `Unloaded` also asks `PageShows`; in the window, ask `ShownPage`, not
+  `ContentFrame.Content` (`KeptPageTests`).
 - **An element kept and placed again:** once the panel around it was cleared away with what was around that, its `Parent` says
   null while it still belongs to the panel, and adding it to another one throws (0x800F1000), which ends the app from an
   event handler. Give what is drawn again a panel of its own (`AdminMarkupTests`).

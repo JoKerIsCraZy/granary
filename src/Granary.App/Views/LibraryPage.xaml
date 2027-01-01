@@ -10,8 +10,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:controls="using:Granary.App.Controls"
     xmlns:vm="using:Granary.Core.ViewModels"
-    xmlns:t="using:Granary.Core.Texts"
-    NavigationCacheMode="Enabled">
+    xmlns:t="using:Granary.Core.Texts">
 
     <Page.Resources>
         <!--

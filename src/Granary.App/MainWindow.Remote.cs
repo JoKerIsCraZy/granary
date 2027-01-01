@@ -40,6 +40,7 @@ public sealed partial class MainWindow
     private readonly ConditionalWeakTable<Page, FocusMark> _pageFocus = [];
     private readonly ConditionalWeakTable<PageStackEntry, FocusMark> _entryFocus = [];
     private Page? _leaving;
+    private Type? _leftType;
     private PageStackEntry? _returning;
 
     // The open menus and dialogs whose keys the window follows, so the remote's Back closes them as Esc does.
@@ -77,7 +78,8 @@ public sealed partial class MainWindow
             var focused = FocusedElement();
             _openedByKey = IsOpenedByKey(focused);
             _openedFromSidebar = _openedByKey && AreaOf(focused) == FocusArea.Sidebar;
-            _leaving = ContentFrame.Content as Page;
+            _leaving = ShownPage as Page;
+            _leftType = ContentFrame.Content?.GetType();
             _returning = e.NavigationMode == NavigationMode.Back ? ContentFrame.BackStack.LastOrDefault() : null;
         };
         ContentFrame.Navigated += OnFrameNavigated;
@@ -319,7 +321,7 @@ public sealed partial class MainWindow
     // Right out of the sidebar goes back to where focus was on the page, else to its first element.
     private bool LeaveSidebar(bool repeat)
     {
-        if (repeat || AreaOf(FocusedElement()) != FocusArea.Sidebar || ContentFrame.Content is not Page page)
+        if (repeat || AreaOf(FocusedElement()) != FocusArea.Sidebar || ShownPage is not Page page)
         {
             return false;
         }
@@ -380,7 +382,7 @@ public sealed partial class MainWindow
             App.Services.GetRequiredService<MediaCardActions>().Play(card);
             return true;
         }
-        return focused is not null && ContentFrame.Content switch
+        return focused is not null && ShownPage switch
         {
             ItemDetailPage page => IsWithin(focused, page) && page.PlayFromKey(),
             BoxSetPage page => IsWithin(focused, page) && page.PlayFromKey(),
@@ -479,7 +481,7 @@ public sealed partial class MainWindow
         {
             return;
         }
-        if (ContentFrame.Content is Page page && IsWithin(element, page))
+        if (ShownPage is Page page && IsWithin(element, page))
         {
             _pageFocus.AddOrUpdate(page, FocusMark.Of(element));
             CenterRow(element);
@@ -502,7 +504,7 @@ public sealed partial class MainWindow
         var returning = _returning;
         _leaving = null;
         _returning = null;
-        if (e.Content is not Page page || !(back || opened) || (start && page is IOwnFocus))
+        if (ShownPage is not Page page || !(back || opened) || (start && page is IOwnFocus))
         {
             return;
         }
@@ -536,7 +538,7 @@ public sealed partial class MainWindow
     // since the start began. A start that outlasted the start screen does it when its page comes.
     private void PlaceStartFocus(InputMark since)
     {
-        if (ContentFrame.Content is not null || IsPlayerOpen)
+        if (ShownPage is not null || IsPlayerOpen)
         {
             FocusFirstPage(since);
             return;
@@ -552,7 +554,7 @@ public sealed partial class MainWindow
 
     private async void FocusFirstPage(InputMark since)
     {
-        if (ContentFrame.Content is not Page page || page is IOwnFocus || IsPlayerOpen || FocusedElement() is not null
+        if (ShownPage is not Page page || page is IOwnFocus || IsPlayerOpen || FocusedElement() is not null
             || ClickedSince(since))
         {
             return;
@@ -595,7 +597,7 @@ public sealed partial class MainWindow
         for (var waited = TimeSpan.Zero; waited < ArrivalPatience && held < HeldPolls; waited += ArrivalPoll)
         {
             await Task.Delay(ArrivalPoll);
-            if (!ReferenceEquals(ContentFrame.Content, page) || stops())
+            if (!ReferenceEquals(ShownPage, page) || stops())
             {
                 return;
             }
@@ -607,7 +609,7 @@ public sealed partial class MainWindow
             placed = place();
             held = 0;
         }
-        if (placed is null && ReferenceEquals(ContentFrame.Content, page) && !stops())
+        if (placed is null && ReferenceEquals(ShownPage, page) && !stops())
         {
             _ = fallback();
         }
@@ -624,7 +626,7 @@ public sealed partial class MainWindow
     private void RememberLeftPage(NavigationMode mode)
     {
         if (mode == NavigationMode.New && _leaving is { } left && ContentFrame.BackStack.LastOrDefault() is { } entry
-            && entry.SourcePageType == left.GetType() && _pageFocus.TryGetValue(left, out var mark))
+            && entry.SourcePageType == _leftType && _pageFocus.TryGetValue(left, out var mark))
         {
             _entryFocus.AddOrUpdate(entry, mark);
         }
@@ -656,7 +658,7 @@ public sealed partial class MainWindow
     // title returns to its card; it left for the sidebar's first entry. Shown after a key, quiet after a click.
     private void ReturnFocusToPage()
     {
-        if (ContentFrame.Content is not Page page)
+        if (ShownPage is not Page page)
         {
             return;
         }
@@ -668,7 +670,7 @@ public sealed partial class MainWindow
         {
             // Not when the player closed for another page (a section picked from the bar), opened again, or the viewer
             // pressed a key meanwhile.
-            if (IsPlayerFull || !ReferenceEquals(ContentFrame.Content, page) || _keysPressed != keys)
+            if (IsPlayerFull || !ReferenceEquals(ShownPage, page) || _keysPressed != keys)
             {
                 return;
             }
@@ -827,7 +829,7 @@ public sealed partial class MainWindow
 
     private FocusArea AreaOf(DependencyObject? element) =>
         element is null ? FocusArea.None
-        : IsWithin(element, ContentFrame) ? FocusArea.Content
+        : IsWithin(element, Stage) ? FocusArea.Content
         : IsWithin(element, Navigation) ? FocusArea.Sidebar
         : FocusArea.None;
 

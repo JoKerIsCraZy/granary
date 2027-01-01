@@ -61,6 +61,7 @@ public sealed partial class MediaGrid : UserControl, ICardMenuHost
 
     private readonly CardArtworkPrefetch _prefetch = new();
     private readonly CardLook _look;
+    private readonly PageShows _pageShows;
     private readonly DispatcherQueueTimer _viewportTimer;
     private ScrollViewer? _scroller;
     private Rect _effectiveViewport;
@@ -74,6 +75,7 @@ public sealed partial class MediaGrid : UserControl, ICardMenuHost
     {
         InitializeComponent();
         _look = new CardLook(this);
+        _pageShows = new PageShows(this, _ => PrefetchItems());
         _viewportTimer = DispatcherQueue.CreateTimer();
         _viewportTimer.Interval = ViewportInterval;
         _viewportTimer.IsRepeating = false;
@@ -281,10 +283,12 @@ public sealed partial class MediaGrid : UserControl, ICardMenuHost
     {
         if (IsLoaded)
         {
-            _prefetch.Follow(ItemsSource);
+            PrefetchItems();
             Follow(ItemsSource);
         }
     }
+
+    private void PrefetchItems() => _prefetch.Follow(_pageShows.IsTrue ? ItemsSource : null);
 
     private void Follow(object? items)
     {

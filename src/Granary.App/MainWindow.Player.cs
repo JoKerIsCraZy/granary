@@ -169,7 +169,7 @@ public sealed partial class MainWindow : IPlayerOverlay
         ShowDockNotice();
         ShowWindowButtons();
         // Played from the start (--play), nothing is under the player yet.
-        if (ContentFrame.Content is null)
+        if (ShownPage is null)
         {
             _navigation.ShowSection(AppRoute.Home);
         }
@@ -179,7 +179,7 @@ public sealed partial class MainWindow : IPlayerOverlay
             ReturnFocusToPage();
         }
         // The keyboard goes back to the page at once: the player's keys were its own.
-        if (FocusManager.FindFirstFocusableElement(ContentFrame) is UIElement first)
+        if (FocusManager.FindFirstFocusableElement(Stage) is UIElement first)
         {
             first.Focus(FocusState.Programmatic);
         }
@@ -237,14 +237,14 @@ public sealed partial class MainWindow : IPlayerOverlay
     private void ShowDockSpace()
     {
         double reserved = _player is { IsDocked: true } ? DockHeight + (2 * DockInset) : 0;
-        if (ContentFrame.Content is IDockSpace page)
+        if (ShownPage is IDockSpace page)
         {
-            ContentFrame.Margin = default;
+            Stage.Margin = default;
             page.ReserveBottom(reserved);
         }
         else
         {
-            ContentFrame.Margin = new Thickness(0, 0, 0, reserved);
+            Stage.Margin = new Thickness(0, 0, 0, reserved);
         }
     }
 

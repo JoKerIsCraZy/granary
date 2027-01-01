@@ -16,7 +16,7 @@ using Windows.UI.ViewManagement;
 
 namespace Granary.App.Views;
 
-public sealed partial class HomePage : Page, IStartupContent
+public sealed partial class HomePage : Page, IKeptPage, IStartupContent
 {
     // The pointer on the banner's own room: the hero's strip above the rows' scroller, or the buttons' room in it.
     private bool _pointerOnStrip;
@@ -51,16 +51,15 @@ public sealed partial class HomePage : Page, IStartupContent
     /// <summary>A remote's Play with focus on the banner's buttons plays its slide, as on a card.</summary>
     public bool PlayBannerFromKey(DependencyObject focused) => BannerControls.PlayFromKey(focused);
 
-    protected override async void OnNavigatedTo(NavigationEventArgs e)
+    public async void Arrive(NavigationMode mode, object? parameter)
     {
-        base.OnNavigatedTo(e);
-        // The page is cached: Back keeps the scroll position, a new visit starts at the top.
-        if (e.NavigationMode != NavigationMode.Back)
+        // Back keeps the scroll position, a new visit starts at the top.
+        if (mode != NavigationMode.Back)
         {
             Scroller.ChangeView(null, 0, null, disableAnimation: true);
         }
-        // The frame's root: the page's own is not there yet on its first visit.
-        var root = Frame?.XamlRoot ?? XamlRoot;
+        // The window's root: the page's own is not there yet on its first visit.
+        var root = XamlRoot ?? (Parent as FrameworkElement)?.XamlRoot;
         ViewModel.DisplayScale = root?.RasterizationScale ?? 1;
         ViewModel.Hero.Window = root is null ? default : (root.Size.Width, root.Size.Height);
         ViewModel.Banner.IsMotionReduced = !new UISettings().AnimationsEnabled;
@@ -79,16 +78,15 @@ public sealed partial class HomePage : Page, IStartupContent
         }
     }
 
-    protected override void OnNavigatedFrom(NavigationEventArgs e)
+    public void Leave()
     {
         // Nothing holds the banner of a page that is not shown; its pause button's pause stays for the next visit.
         _isShown = false;
         _pointerOnStrip = _pointerOnButtons = false;
         FollowEngagement();
         ViewModel.Deactivate();
-        // The page stays cached: its hero lets go of its pictures until it shows again.
+        // The page stays in the window: its hero lets go of its pictures until it shows again.
         Hero.Suspend();
-        base.OnNavigatedFrom(e);
     }
 
     // Instance methods because x:Bind function bindings call them on the page.

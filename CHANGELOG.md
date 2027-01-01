@@ -10,13 +10,14 @@ release's section is what its update says it changes (docs/release.md).
 
 - **Calendar:** on ultrawide windows the week stays in the middle with smaller posters.
 - **Libraries** open faster: Granary reads them ahead, and the badges on the posters draw in half the time.
+- **Going back** to Home or a library shows it at once.
 - **Search** shows the titles it found without waiting for people and box sets, and another season of a series shows at once.
 
 ### Fixed
 
 - **Admin → Libraries:** switching between the sections of the library editor no longer closes Granary.
-- **Scrolling** right after a page opened no longer stops for a moment, going back shows the page at once, and Granary no
-  longer gets slower the more often you open Settings.
+- **Scrolling** right after a page opened no longer stops for a moment, and Granary no longer gets slower the more often you
+  open Settings.
 - **Player:** a click on the picture also counts while the mouse moves, and the ring that counts down to the next episode
   moves smoothly.
 - **Seasons:** the arrows beside a long series' seasons stop at the first and the last one.

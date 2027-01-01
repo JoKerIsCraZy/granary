@@ -95,6 +95,8 @@ public sealed partial class MediaCardView : UserControl
     private bool _lifted;
     // Under the pointer: the hover layer shows.
     private bool _hovered;
+    // The card that showed it last, of all there are.
+    private static WeakReference<MediaCardView>? _pointed;
     // The pointer over the card may show Request: a mouse, or a touch or pen on a card that already had focus.
     private bool _pointerMayRequest;
     // Request has shown long enough for a pointer to take it (ArmTime).
@@ -920,6 +922,10 @@ public sealed partial class MediaCardView : UserControl
     private void ShowHoverLook(bool hovered)
     {
         _hovered = hovered;
+        if (hovered)
+        {
+            _pointed = new(this);
+        }
         ArtImage.Scale = hovered ? new Vector3(HoverScale, HoverScale, 1) : Vector3.One;
         LowerBadges.Opacity = hovered ? 0 : 1;
         if (HoverLayer is not null)
@@ -978,7 +984,19 @@ public sealed partial class MediaCardView : UserControl
         return null;
     }
 
-    private void OnPointerExited(object sender, PointerRoutedEventArgs e)
+    private void OnPointerExited(object sender, PointerRoutedEventArgs e) => LosePointer();
+
+    /// <summary>The page with the cards is hidden under the pointer (<see cref="Views.PageStop"/>): none of them stays hovered.</summary>
+    public static void ForgetPointer()
+    {
+        if (_pointed?.TryGetTarget(out var card) == true)
+        {
+            card.LosePointer();
+        }
+        _pointed = null;
+    }
+
+    private void LosePointer()
     {
         _isPointerOn = false;
         SetHovered(false);
@@ -1126,8 +1144,7 @@ public sealed partial class MediaCardView : UserControl
     {
         // A click that opens a title takes the page away under the pointer, so the card never hears it leave; a cached
         // page would show it hovered on the way back until the pointer crossed it again.
-        _isPointerOn = false;
-        SetHovered(false);
+        LosePointer();
         _actions.Changed -= OnStateChanged;
         _overlays.PropertyChanged -= OnOverlaysChanged;
         _unstarted.PropertyChanged -= OnUnstartedCountsChanged;
