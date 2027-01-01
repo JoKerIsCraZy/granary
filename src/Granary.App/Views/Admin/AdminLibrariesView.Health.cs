@@ -55,6 +55,10 @@ public sealed partial class AdminLibrariesView
         _ => T($"unmatched.{suffix}"),
     };
 
+    // The web's bg-red-500/10 and bg-amber-500/10.
+    private static SolidColorBrush Tint(string area) => new(area == "stale-ids"
+        ? Windows.UI.Color.FromArgb(26, 239, 68, 68) : Windows.UI.Color.FromArgb(26, 245, 158, 11));
+
     private void BuildHealthFilters(LibraryHealthQuery query)
     {
         _healthSearch = null;
@@ -81,7 +85,8 @@ public sealed partial class AdminLibrariesView
             tile.MinHeight = 82;
             tile.CornerRadius = new CornerRadius(12);
             tile.HorizontalContentAlignment = HorizontalAlignment.Stretch;
-            tile.Content = Stack(Label(title, 12, true, true), count);
+            var tint = area == "stale-ids" ? Color(248, 113, 113) : Amber;
+            tile.Content = Stack(Label(title, 12, true, true), Pair(count, IconBox(AdminIcons.HealthArea(area), tint, Tint(area))));
             if (area == query.Area)
             {
                 tile.BorderBrush = Amber;
@@ -273,12 +278,12 @@ public sealed partial class AdminLibrariesView
                 }
                 else
                 {
-                    actions.Children.Add(Action(T("match"), () => MatchDialogAsync(item)));
+                    actions.Children.Add(Action(T("match"), () => MatchDialogAsync(item), icon: "Search", iconSize: 12));
                     if (ViewModel.Query.Area == "unmatched-items" && ViewModel.Support?.IgnoreUnmatched == true)
                     {
                         string kind = ViewModel.Query.Ignored ? "restore" : "ignore";
                         actions.Children.Add(Named(Action(T($"unmatched.{kind}"), () => ViewModel.ToggleIgnoredAsync(item),
-                            style: "AdminGhostButtonStyle"), T($"unmatched.{kind}Label", ("title", title))));
+                            style: "AdminGhostButtonStyle", icon: kind == "restore" ? "Undo" : "EyeOff", iconSize: 12), T($"unmatched.{kind}Label", ("title", title))));
                     }
                 }
                 return actions;

@@ -32,7 +32,8 @@ public sealed partial class AdminInsightsView
                 return;
             }
             Jobs.Visibility = Visibility.Visible;
-            Jobs.Header = jobs.Title;
+            Jobs.Header = AdminIcon.Line("Captions", new TextBlock { Text = jobs.Title }, 16, Brush("Muted"), 10);
+            AutomationProperties.SetName(Jobs, jobs.Title);
             JobRows.Children.Clear();
             JobRows.Children.Add(JobList(jobs, false));
             PreviousJobs.Visibility = Show(_model.HasPreviousJobs);

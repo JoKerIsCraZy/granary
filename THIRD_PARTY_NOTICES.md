@@ -161,7 +161,8 @@ SOFTWARE.
 
 ## Lucide (icons)
 
-The player's icons (`src/Granary.App/Controls/HudIcons.cs`) are Lucide's, as in Silo's web player, each stroke turned into its outline.
+The icons of the player and the admin pages (`src/Granary.App/Controls/HudIcons.cs` and `HudIcons.Admin.cs`) are Lucide's, as in
+Silo's web, each stroke turned into its outline.
 
 | | |
 |---|---|

@@ -72,7 +72,12 @@
                     </StackPanel>
                     <StackPanel Spacing="8" Orientation="Horizontal" VerticalAlignment="Bottom">
                         <Button Style="{StaticResource AdminPrimaryButtonStyle}" Content="{x:Bind t:AppText.Get('web.admin.diagnostics.filters.apply')}" Click="OnApply" />
-                        <Button Style="{StaticResource AdminGhostButtonStyle}" Content="{x:Bind t:AppText.Get('web.admin.diagnostics.filters.clear')}" Click="OnClear" />
+                        <Button Style="{StaticResource AdminGhostButtonStyle}" Click="OnClear"
+                                AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.diagnostics.filters.clear')}">
+                            <controls:IconLine Shape="FilterX" Size="16" Spacing="8">
+                                <TextBlock Text="{x:Bind t:AppText.Get('web.admin.diagnostics.filters.clear')}" />
+                            </controls:IconLine>
+                        </Button>
                         <Button Style="{StaticResource AdminRowIconButtonStyle}" AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.dashboard.page.refresh')}" Click="OnRefresh">
                             <FontIcon Glyph="&#xE72C;" FontSize="14" />
                         </Button>

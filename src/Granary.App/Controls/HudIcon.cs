@@ -1,4 +1,6 @@
 using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Automation;
+using Microsoft.UI.Xaml.Automation.Peers;
 using Microsoft.UI.Xaml.Controls;
 
 namespace Granary.App.Controls;
@@ -15,6 +17,9 @@ public sealed partial class HudIcon : PathIcon
 
     public static readonly DependencyProperty SizeProperty = DependencyProperty.Register(nameof(Size), typeof(double),
         typeof(HudIcon), new PropertyMetadata(0d, (sender, _) => ((HudIcon)sender).Draw()));
+
+    /// <summary>A screen reader passes it by: what it stands for is said by the text beside it or its button's name.</summary>
+    public HudIcon() => AutomationProperties.SetAccessibilityView(this, AccessibilityView.Raw);
 
     /// <summary>The icon's name in <see cref="HudIcons"/>.</summary>
     public string Shape

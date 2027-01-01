@@ -13,13 +13,13 @@ namespace Granary.App.Views.Admin;
 
 public sealed partial class AdminDownloadsView
 {
-    private readonly Dictionary<string, (TextBlock Label, ProgressBar Bar)> _bars = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, (IconLine Line, TextBlock Label, ProgressBar Bar)> _bars = new(StringComparer.Ordinal);
 
     private void DrawPreparation()
     {
         if (!ViewModel.QueueKnown)
         {
-            ContentRows.Children.Add(Card(Label(T("preparation.unavailable"), muted: true)));
+            ContentRows.Children.Add(Card(AdminIcon.Empty("AlertTriangle", Label(T("preparation.unavailable"), muted: true))));
             return;
         }
         var list = ViewModel.Jobs;
@@ -75,7 +75,7 @@ public sealed partial class AdminDownloadsView
             {
                 _builtTab = null;
                 return OpenAsync(new("preparation"));
-            }));
+            }, icon: "Close", iconSize: 12));
         }
         var jobs = ViewModel.VisibleJobs;
         if (total > list.Items.Count || jobs.Count != list.Items.Count)
@@ -85,7 +85,9 @@ public sealed partial class AdminDownloadsView
         }
         if (jobs.Count == 0)
         {
-            ContentRows.Children.Add(Card(Label(T(list.Items.Count == 0 ? "preparation.empty" : "preparation.noMatches"), muted: true)));
+            bool none = list.Items.Count == 0;
+            ContentRows.Children.Add(Card(AdminIcon.Empty(none ? "HardDriveDownload" : "Filter",
+                Label(T(none ? "preparation.empty" : "preparation.noMatches"), muted: true))));
             return;
         }
         string Head(string field) => T("preparation.column." + field);
@@ -102,13 +104,15 @@ public sealed partial class AdminDownloadsView
             var label = Label("", 12);
             var bar = new ProgressBar { Height = 6, Minimum = 0, Maximum = 100 };
             AutomationProperties.SetName(bar, T("preparation.progress.label", ("title", title)));
-            progress.Children.Add(label);
+            var state = AdminIcon.Line("", label, 12);
+            state.IconTop = 2;
+            progress.Children.Add(state);
             progress.Children.Add(bar);
-            _bars[job.Id] = (label, bar);
+            _bars[job.Id] = (state, label, bar);
             var actions = new WrapPanel { HorizontalSpacing = 2, VerticalSpacing = 2 };
-            void Add(string text, string key, Func<Task> execute, string? hint = null)
+            void Add(string text, string key, Func<Task> execute, string? hint = null, string? icon = null)
             {
-                var action = Action(text, execute, style: "AdminGhostButtonStyle");
+                var action = Action(text, execute, style: "AdminGhostButtonStyle", icon: icon);
                 AutomationProperties.SetName(action, T($"preparation.row.{key}Label", ("title", title)));
                 if (hint is not null)
                 {
@@ -120,14 +124,14 @@ public sealed partial class AdminDownloadsView
             Add(T("preparation.row.details"), "details", () => DetailsAsync(job));
             if (Can("pause", job))
             {
-                Add("Ⅱ", "pause", () => ViewModel.ActionAsync("pause", [Current(job)]), job.IsRunning ? "pauseRunning" : "pauseWaiting");
+                Add("", "pause", () => ViewModel.ActionAsync("pause", [Current(job)]), job.IsRunning ? "pauseRunning" : "pauseWaiting", "PauseLine");
             }
             if (Can("resume", job))
             {
-                Add("▶", "resume", () => ViewModel.ActionAsync("resume", [Current(job)]), "resume");
+                Add("", "resume", () => ViewModel.ActionAsync("resume", [Current(job)]), "resume", "PlayLine");
             }
             bool failed = job.State == "failed";
-            Add("×", failed ? "remove" : "cancel", () => CancelAsync([Current(job)]), failed ? "remove" : "cancel");
+            Add("", failed ? "remove" : "cancel", () => CancelAsync([Current(job)]), failed ? "remove" : "cancel", "Close");
             var first = job.Requesters.FirstOrDefault();
             string requester = first is null ? T("preparation.requesters.none") : Device(first);
             if (job.Requesters.Count > 1)
@@ -162,6 +166,11 @@ public sealed partial class AdminDownloadsView
             {
                 continue;
             }
+            controls.Line.Shape = AdminIcons.Preparation(job.State);
+            controls.Line.IconBrush = Paint(job.State switch
+            {
+                "retrying" => "SiloWarningBrush", "failed" => "SiloDestructiveBrush", _ => "SiloMutedBrush",
+            });
             double? percent = DownloadPreparationText.Percent(job);
             controls.Bar.Visibility = Show(job.IsRunning && percent.HasValue);
             controls.Bar.Value = percent ?? 0;
@@ -236,7 +245,8 @@ public sealed partial class AdminDownloadsView
             }
             Tools.Children.Add(Action(Count($"preparation.selection.{kind}Count", n),
                 () => kind == "cancel" ? CancelAsync(ViewModel.SelectedJobs) : ViewModel.ActionAsync(kind, ViewModel.SelectedJobs),
-                style: kind == "cancel" ? "AdminDestructiveButtonStyle" : "AdminSmallOutlineButtonStyle"));
+                style: kind == "cancel" ? "AdminDestructiveButtonStyle" : "AdminSmallOutlineButtonStyle",
+                icon: kind switch { "pause" => "PauseLine", "resume" => "PlayLine", _ => "Close" }));
         }
         Tools.Children.Add(Action(T("preparation.selection.clear"), () => ChooseAsync(false), style: "AdminGhostButtonStyle"));
     }
@@ -300,7 +310,7 @@ public sealed partial class AdminDownloadsView
         }
         if (logs)
         {
-            panel.Children.Add(Label("FFmpeg", bold: true));
+            panel.Children.Add(AdminIcon.Line("Terminal", Label("FFmpeg", bold: true)));
             var terminal = Label(ViewModel.LogLines.Count == 0 ? T("preparation.ffmpeg.empty") : string.Join("\n", ViewModel.LogLines), 12);
             terminal.IsTextSelectionEnabled = true;
             terminal.FontFamily = new FontFamily("Consolas");

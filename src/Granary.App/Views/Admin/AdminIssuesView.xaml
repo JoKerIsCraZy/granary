@@ -6,6 +6,7 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:admin="using:Granary.Core.ViewModels.Admin"
+    xmlns:controls="using:Granary.App.Controls"
     xmlns:vm="using:Granary.Core.ViewModels.Issues"
     xmlns:t="using:Granary.Core.Texts"
     AutomationProperties.Name="{x:Bind ViewModel.Title}">
@@ -92,9 +93,13 @@
                                 </StackPanel>
                             </HyperlinkButton>
                         </StackPanel>
-                        <Button Content="{x:Bind t:AppText.Get('web.admin.issues.sheet.forward')}" Command="{x:Bind ForwardCommand}"
+                        <Button AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.issues.sheet.forward')}" Command="{x:Bind ForwardCommand}"
                                 Visibility="{x:Bind CanForward, Mode=OneWay}" IsEnabled="{x:Bind IsIdle, Mode=OneWay}"
-                                Style="{StaticResource AdminSmallOutlineButtonStyle}" />
+                                Style="{StaticResource AdminSmallOutlineButtonStyle}">
+                            <controls:IconLine Shape="Send" Size="16">
+                                <TextBlock Text="{x:Bind t:AppText.Get('web.admin.issues.sheet.forward')}" />
+                            </controls:IconLine>
+                        </Button>
                     </StackPanel>
                 </StackPanel>
             </DataTemplate>

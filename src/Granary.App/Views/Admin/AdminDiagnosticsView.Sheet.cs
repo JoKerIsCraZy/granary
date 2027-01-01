@@ -66,8 +66,10 @@ public sealed partial class AdminDiagnosticsView
 
         var links = new List<HyperlinkButton>();
         var actions = new WrapPanel();
-        var download = new Button { Style = (Style)Resources["AdminPrimaryButtonStyle"], IsEnabled = row.Ready, Content = Text("download") };
-        var delete = new Button { Style = (Style)Resources["AdminDestructiveButtonStyle"], Content = Text("delete") };
+        var download = new Button { Style = (Style)Resources["AdminPrimaryButtonStyle"], IsEnabled = row.Ready };
+        var delete = new Button { Style = (Style)Resources["AdminDestructiveButtonStyle"] };
+        AdminIcon.Put(download, "Download", Text("download"), 16, 8);
+        AdminIcon.Put(delete, "Trash", Text("delete"), 16, 8);
         var error = Line("", 13);
         error.Foreground = BrushFor("SiloDestructiveBrush");
         error.Visibility = Visibility.Collapsed;
@@ -103,7 +105,8 @@ public sealed partial class AdminDiagnosticsView
         }
         foreach (string session in row.PlaybackSessions.Where(id => !string.IsNullOrWhiteSpace(id)))
         {
-            var link = new HyperlinkButton { Content = session, FontFamily = new FontFamily("Consolas"), Padding = new Thickness(0) };
+            var link = new HyperlinkButton { FontFamily = new FontFamily("Consolas"), Padding = new Thickness(0) };
+            AdminIcon.Put(link, "ExternalLink", session, 12, trailing: true);
             link.Click += (_, _) =>
             {
                 if (_active && ReferenceEquals(ViewModel.Selected, row))

@@ -81,8 +81,10 @@
                         <ColumnDefinition Width="*" />
                         <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
-                    <TextBox x:Name="Search" MaxLength="200" PlaceholderText="{x:Bind t:AppText.Get('web.admin.issues.queue.searchPlaceholder')}"
+                    <TextBox x:Name="Search" MaxLength="200" Padding="34,5,6,5" PlaceholderText="{x:Bind t:AppText.Get('web.admin.issues.queue.searchPlaceholder')}"
                              AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.issues.queue.searchLabel')}" />
+                    <controls:HudIcon Shape="Search" Size="14" Margin="12,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center"
+                                      Foreground="{StaticResource SiloMutedBrush}" IsHitTestVisible="False" />
                     <ComboBox x:Name="Category" Grid.Column="1" MinWidth="144" MaxWidth="230"
                               AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.issues.queue.categoryLabel')}" />
                 </Grid>
@@ -169,7 +171,9 @@
                                Foreground="{x:Bind StatusText(ViewModel.Thread.Status), Mode=OneWay}" />
                 </Border>
                 <Border Style="{StaticResource IssueBadgeStyle}" BorderBrush="{StaticResource SiloBorderBrush}">
-                    <TextBlock Text="{x:Bind ViewModel.Thread.Category, Mode=OneWay}" FontFamily="{StaticResource SiloFontMedium}" FontWeight="Medium" FontSize="12" />
+                    <controls:IconLine Shape="{x:Bind ViewModel.Thread.CategoryIcon, Mode=OneWay}" Size="12" Spacing="4" IconOpacity="0.75">
+                        <TextBlock Text="{x:Bind ViewModel.Thread.Category, Mode=OneWay}" FontFamily="{StaticResource SiloFontMedium}" FontWeight="Medium" FontSize="12" />
+                    </controls:IconLine>
                 </Border>
             </StackPanel>
             <TextBlock Text="{x:Bind t:AppText.Get('web.issues.receipt.detail')}" Visibility="{x:Bind ViewModel.Thread.Receipt, Mode=OneWay}"

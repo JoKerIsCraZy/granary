@@ -6,6 +6,10 @@ release's section is what its update says it changes (docs/release.md).
 
 ## [Unreleased]
 
+### Changed
+
+- **Admin** has the icons of Silo's web on its pages.
+
 ## [0.7.0] - 2027-01-01
 
 ### Added

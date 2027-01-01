@@ -52,6 +52,9 @@ public sealed partial class AdminRequestsView : UserControl
 
     public static InfoBarSeverity Severity(bool failed) => failed ? InfoBarSeverity.Error : InfoBarSeverity.Success;
 
+    /// <summary>The film in a poster's place while the title has none.</summary>
+    public static Visibility Without(Uri? poster) => poster is null ? Visibility.Visible : Visibility.Collapsed;
+
     public static string ActionName(string action, string title) =>
         AppText.Get("web.admin.requests.action.ariaLabel", ("action", action), ("title", title));
 

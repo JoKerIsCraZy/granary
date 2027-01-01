@@ -104,8 +104,10 @@
                                TextWrapping="Wrap" IsTextSelectionEnabled="True" />
                     <Border Padding="12,10" CornerRadius="12" BorderThickness="1" BorderBrush="{StaticResource AdminInfoBorderBrush}"
                             Background="{StaticResource AdminInfoBackgroundBrush}" Visibility="{x:Bind local:AdminUserDetailView.ViewOnly(ViewModel.Header), Mode=OneWay}">
-                        <TextBlock Text="{x:Bind local:AdminUserDetailView.ViewOnlyText(ViewModel.Header), Mode=OneWay}" FontSize="13" TextWrapping="Wrap"
-                                   Foreground="{StaticResource SiloMutedBrush}" />
+                        <controls:IconLine Shape="Info" Size="16" Spacing="8" IconTop="1" IconBrush="{StaticResource AdminInfoIconBrush}">
+                            <TextBlock Text="{x:Bind local:AdminUserDetailView.ViewOnlyText(ViewModel.Header), Mode=OneWay}" FontSize="13" TextWrapping="Wrap"
+                                       Foreground="{StaticResource SiloMutedBrush}" />
+                        </controls:IconLine>
                     </Border>
                     <Border Padding="12,10" CornerRadius="12" BorderThickness="1" BorderBrush="#4DEF4444" Background="#1AEF4444"
                             Visibility="{x:Bind local:AdminUserDetailView.Disabled(ViewModel.Header), Mode=OneWay}">

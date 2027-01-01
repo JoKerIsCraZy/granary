@@ -38,8 +38,11 @@
                             <TextBlock Text="{x:Bind Title, Mode=OneWay}" FontSize="14" FontFamily="{StaticResource SiloFontMedium}" FontWeight="Medium" TextWrapping="Wrap" />
                         </Button>
                         <TextBlock Style="{StaticResource TaskNote}" Text="{x:Bind Summary, Mode=OneWay}" Visibility="{x:Bind Idle, Mode=OneWay}" />
-                        <TextBlock Style="{StaticResource TaskNote}" Text="{x:Bind t:AppText.Get('web.admin.tasks.row.overdue')}"
-                                   Visibility="{x:Bind Overdue, Mode=OneWay}" Foreground="{StaticResource SiloWarningBrush}" />
+                        <controls:IconLine Shape="AlertTriangle" Size="12" Spacing="4" IconBrush="{StaticResource SiloWarningBrush}"
+                                           Visibility="{x:Bind Overdue, Mode=OneWay}">
+                            <TextBlock Style="{StaticResource TaskNote}" Text="{x:Bind t:AppText.Get('web.admin.tasks.row.overdue')}"
+                                       Foreground="{StaticResource SiloWarningBrush}" />
+                        </controls:IconLine>
                         <StackPanel Spacing="4" Visibility="{x:Bind Active, Mode=OneWay}">
                             <ProgressBar Height="8" CornerRadius="4" Value="{x:Bind Progress, Mode=OneWay}"
                                          Foreground="{x:Bind local:AdminTasksView.Bar(Task.State), Mode=OneWay}"
@@ -137,7 +140,11 @@
                             <StackPanel Spacing="12">
                                 <StackPanel x:Name="TriggerRows" Spacing="12" />
                                 <Button x:Name="Add" Style="{StaticResource AdminSmallOutlineButtonStyle}" Click="OnAdd"
-                                        Content="{x:Bind t:AppText.Get('web.admin.tasks.detail.addTrigger')}" />
+                                        AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.tasks.detail.addTrigger')}">
+                                    <controls:IconLine Shape="Plus">
+                                        <TextBlock Text="{x:Bind t:AppText.Get('web.admin.tasks.detail.addTrigger')}" />
+                                    </controls:IconLine>
+                                </Button>
                                 <Button Visibility="{x:Bind ViewModel.NeedsReview, Mode=OneWay}" Style="{StaticResource AdminOutlineButtonStyle}"
                                         Click="OnReview" Content="{x:Bind t:AppText.Get('web.admin.tasks.detail.reviewSchedule')}" />
                                 <StackPanel Spacing="6" Visibility="{x:Bind ViewModel.HasCandidate, Mode=OneWay}">

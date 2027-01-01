@@ -128,6 +128,10 @@ public sealed partial class AdminActivityView : UserControl
 
     public static double Percent(double progress) => progress * 100;
 
+    /// <summary>The play mark beside a stream's position, and the pause mark in the web's warning colour.</summary>
+    public static Brush StateBrush(bool isPaused) =>
+        (Brush)Application.Current.Resources[isPaused ? "SiloWarningBrush" : "SiloForegroundBrush"];
+
     public static string PauseGlyph(bool isPaused) => isPaused ? "\uE768" : "\uE769";
 
     /// <summary>The page leaves for good: its bindings let go of the shared admin sidebar.</summary>

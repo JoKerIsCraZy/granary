@@ -37,7 +37,9 @@ public sealed partial class AdminLibrariesView
         return stack;
     }
 
-    private Button Action(string label, Func<Task> click, bool enabled = true, string style = "AdminSmallOutlineButtonStyle")
+    // An icon without a label is all the button shows: its caller names it.
+    private Button Action(string label, Func<Task> click, bool enabled = true, string style = "AdminSmallOutlineButtonStyle",
+        string? icon = null, double iconSize = 14)
     {
         var button = new Button
         {
@@ -48,6 +50,14 @@ public sealed partial class AdminLibrariesView
             FontSize = 12,
             VerticalAlignment = VerticalAlignment.Center,
         };
+        if (icon is not null && label.Length > 0)
+        {
+            AdminIcon.Put(button, icon, label, iconSize, iconSize < 14 ? 4 : 6);
+        }
+        else if (icon is not null)
+        {
+            button.Content = AdminIcon.Draw(icon, iconSize);
+        }
         button.Click += async (_, _) =>
         {
             if (_active && ViewModel.Ready)
@@ -74,7 +84,7 @@ public sealed partial class AdminLibrariesView
     private static string CloseText => AppText.Get("web.ui.close");
     private static string CancelText => AppText.Get("common.cancel");
 
-    private static Border Badge(string value, Brush? color = null)
+    private static Border Badge(string value, Brush? color = null, string icon = "")
     {
         var text = Label(value, 11, muted: true, bold: true);
         if (color is not null)
@@ -85,9 +95,26 @@ public sealed partial class AdminLibrariesView
         {
             BorderBrush = color ?? Paint("SiloSettingsHairlineBrush"), BorderThickness = new Thickness(1),
             CornerRadius = new CornerRadius(8), Padding = new Thickness(7, 2, 7, 2),
-            VerticalAlignment = VerticalAlignment.Center, Child = text,
+            VerticalAlignment = VerticalAlignment.Center, Child = AdminIcon.Line(icon, text, 12, text.Foreground, 4),
         };
     }
+
+    // The web's tinted square behind an icon that leads a tile or a card.
+    private static Border IconBox(string icon, Brush brush, Brush background, double side = 28, double size = 16) => new()
+    {
+        Width = side, Height = side, CornerRadius = new CornerRadius(8), Background = background,
+        VerticalAlignment = VerticalAlignment.Top, Child = Centred(AdminIcon.Draw(icon, size, brush)),
+    };
+
+    private static HudIcon Centred(HudIcon icon)
+    {
+        icon.HorizontalAlignment = HorizontalAlignment.Center;
+        icon.VerticalAlignment = VerticalAlignment.Center;
+        return icon;
+    }
+
+    private static Border TypeBox(ManagedLibrary? library) => IconBox(AdminIcons.LibraryType(library?.Type ?? ""),
+        Paint("SiloMutedBrush"), Color(35, 35, 40), 32);
 
     private static WrapPanel Strip(int spacing = 6) => new() { HorizontalSpacing = spacing, VerticalSpacing = spacing };
 

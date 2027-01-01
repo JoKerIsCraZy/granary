@@ -20,7 +20,7 @@ public sealed partial class AdminInsightsView
         var actions = new WrapPanel { HorizontalSpacing = 16, VerticalSpacing = 8 };
         if (scope.ItemId is { Length: > 0 } itemId)
         {
-            var item = ActionLink(AppText.Get("web.admin.history.detail.action.openMedia"));
+            var item = ActionLink(AppText.Get("web.admin.history.detail.action.openMedia"), icon: "ExternalLink");
             item.Click += (_, _) =>
             {
                 _detail?.Hide();
@@ -51,11 +51,11 @@ public sealed partial class AdminInsightsView
                 };
                 actions.Children.Add(profile);
             }
-            var account = ActionLink(Text("personDetail.action.openAccount"));
+            var account = ActionLink(Text("personDetail.action.openAccount"), icon: "UserRound");
             account.Click += (_, _) => RequestUser(user);
             actions.Children.Add(account);
         }
-        actions.Children.Add(HistoryLink(scope.History, Text("detail.action.history")));
+        actions.Children.Add(HistoryLink(scope.History, Text("detail.action.history"), "History"));
         content.Children.Add(actions);
         if (scope.Person is { } person && link.TitleId is not null)
         {

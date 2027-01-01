@@ -56,7 +56,7 @@ public sealed partial class AdminActivityViewModel : ObservableObject
     /// <summary>Loading until the first read ends; Empty when nothing plays; Error when the read failed.</summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(IsLoading), nameof(HasError), nameof(HasStreams), nameof(SubtitleText), nameof(EmptyText),
-        nameof(HasNoStreamsShown))]
+        nameof(EmptyIcon), nameof(HasNoStreamsShown))]
     public partial LibraryLoadState State { get; private set; }
 
     [ObservableProperty]
@@ -144,6 +144,9 @@ public sealed partial class AdminActivityViewModel : ObservableObject
 
     /// <summary>Nothing to list: "No active streams", or "No streams match your filters".</summary>
     public string EmptyText => AppText.Get(_rows.Count == 0 ? "web.admin.activity.page.noStreams" : "web.admin.activity.empty.noMatches");
+
+    /// <summary>The icon over <see cref="EmptyText"/>, as the web's.</summary>
+    public string EmptyIcon => _rows.Count == 0 ? "PlayLine" : "Filter";
 
     public bool HasNoStreamsShown => State is LibraryLoadState.Ready or LibraryLoadState.Empty && Streams.Count == 0;
 
@@ -399,6 +402,7 @@ public sealed partial class AdminActivityViewModel : ObservableObject
         }
         OnPropertyChanged(nameof(HasNoStreamsShown));
         OnPropertyChanged(nameof(EmptyText));
+        OnPropertyChanged(nameof(EmptyIcon));
         OnPropertyChanged(nameof(SubtitleText));
         OnPropertyChanged(nameof(LiveSummary));
     }

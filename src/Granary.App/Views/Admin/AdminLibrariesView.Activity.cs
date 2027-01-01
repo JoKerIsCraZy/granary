@@ -37,7 +37,8 @@ public sealed partial class AdminLibrariesView
                 ? "activity.refreshingMetadata" : "activeWork.refreshQueued")), () => OpenTabAsync("activity", job.Owner),
                 style: "AdminGhostButtonStyle"));
         }
-        Rows.Children.Add(Card(Columns((1, active), (0, Action(T("activity.viewQueue"), () => OpenTabAsync("activity")))), 12));
+        var queue = AdminIcon.Put(Action("", () => OpenTabAsync("activity")), "ArrowRight", T("activity.viewQueue"), 12, 4, trailing: true);
+        Rows.Children.Add(Card(Columns((1, active), (0, queue)), 12));
     }
 
     private void DrawActivity()
@@ -66,16 +67,18 @@ public sealed partial class AdminLibrariesView
         var jobs = ViewModel.Jobs.Where(j => VisibleId(j.Owner) && AdminLibrariesViewModel.Running(j)).ToArray();
         if (ViewModel.ScansComplete && scans.Length == 0 && jobs.Length == 0)
         {
-            Rows.Children.Add(Card(Lines(T("activity.emptyTitle"), T("activity.emptyDescription")), 26));
+            var muted = Paint("SiloMutedBrush");
+            Rows.Children.Add(Card(Columns((0, IconBox("CheckCircle", muted, Color(35, 35, 40), 40, 20)),
+                (1, Lines(T("activity.emptyTitle"), T("activity.emptyDescription")))), 26));
         }
         foreach (var group in scans.GroupBy(ScanId))
         {
             var library = ViewModel.Libraries.FirstOrDefault(row => row.Id == group.Key);
-            var header = Lines(LibraryName(group.Key), Join(Count("scans.running", group.Count(s => s.IsRunning)),
-                Count("scans.queued", group.Count(s => !s.IsRunning))));
+            var header = Columns((0, TypeBox(library)), (1, Lines(LibraryName(group.Key), Join(Count("scans.running",
+                group.Count(s => s.IsRunning)), Count("scans.queued", group.Count(s => !s.IsRunning))))));
             var card = new StackPanel { Spacing = 12 };
             card.Children.Add(library is null ? header : Pair(header, Named(Action(T("list.stopAction"),
-                () => ScanAsync(library, true)), T("activeWork.cancelScans"))));
+                () => ScanAsync(library, true), icon: "SquareFilled", iconSize: 10), T("activeWork.cancelScans"))));
             foreach (var scan in group.Where(s => s.IsRunning))
             {
                 double? percent = AdminLibrariesViewModel.Percent(scan);
@@ -95,8 +98,9 @@ public sealed partial class AdminLibrariesView
                 }
                 if (queued.Length > 3)
                 {
-                    card.Children.Add(Action(_allQueued ? T("scanQueue.showLess") : Count("scanQueue.more", queued.Length - 3),
-                        () => { _allQueued = !_allQueued; Draw(); return Task.CompletedTask; }, style: "AdminGhostButtonStyle"));
+                    card.Children.Add(AdminIcon.Put(Action("", () => { _allQueued = !_allQueued; Draw(); return Task.CompletedTask; },
+                        style: "AdminGhostButtonStyle"), _allQueued ? "ChevronUp" : "ChevronDown",
+                        _allQueued ? T("scanQueue.showLess") : Count("scanQueue.more", queued.Length - 3), 12, 4, trailing: true));
                 }
             }
             Rows.Children.Add(Card(card));

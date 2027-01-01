@@ -190,6 +190,10 @@ public sealed partial class AdminInsightsView
         if (section.Rows.Length == 0)
         {
             var empty = Label(section.Empty ?? Text("activity.volume.empty"));
+            if (section.EmptyIcon is { } icon)
+            {
+                return AdminIcon.Empty(icon, empty, 40, 0.5);
+            }
             empty.Margin = new Thickness(0, 24, 0, 24);
             empty.HorizontalAlignment = HorizontalAlignment.Center;
             return empty;

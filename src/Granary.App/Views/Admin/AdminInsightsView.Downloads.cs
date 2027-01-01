@@ -89,9 +89,10 @@ public sealed partial class AdminInsightsView
         var filter = history ?? new InsightHistoryFilter(null, null, null, null);
         var button = new ToggleButton
         {
-            Content = AppText.Get("web.player.routeBadge.siloDirect"), IsChecked = filter.SiloDirect, FontSize = 12,
+            IsChecked = filter.SiloDirect, FontSize = 12,
             HorizontalAlignment = HorizontalAlignment.Left,
         };
+        AdminIcon.Put(button, "Cable", AppText.Get("web.player.routeBadge.siloDirect"));
         string about = AppText.Get("web.player.routeBadge.siloDirectTitle");
         ToolTipService.SetToolTip(button, about);
         AutomationProperties.SetHelpText(button, about);

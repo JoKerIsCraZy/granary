@@ -2279,6 +2279,14 @@ host sets it.
   hears where the web has none (the address box, the filter box, a user's row, a method that filters). Dates, times,
   sizes and rates are written as the web writes them in the format locale (docs/architecture.md, "Texts"), their units
   as the web writes them in every language.
+- **Icons**: the pages have the web's, in its sizes and colours: `HudIcon`, and `IconLine` where one stands beside a text, in markup;
+  `AdminIcon` in the views built in code. Most are 12 to 16 px and muted or in the colour of their button's text; a warning is
+  amber, a failure red. They are on buttons (Scan, Stop, Match, Ignore, Approve, Forward), in search boxes, before badges and
+  notices, on a stream's lines, in the library editor's sections and type buttons (20 px over the name), in a 28 px tinted square
+  on a tile of Catalog Health, and pale over the sentence of an empty list (32 px at 20 %). `AdminIcons` in Core says which one a
+  state or a kind has. An icon stands at the middle of its text, or at the first line of a text that wraps; the text gets the room it
+  leaves and wraps or is cut there. A screen reader passes all of them by, and a button keeps its text as its name. Where
+  Granary already had a Segoe glyph in the same place (the Dashboard, menus, back links), that one stays.
 - **Scheduled Tasks** in Configure follows the web's `AdminTasks.tsx` and `AdminTaskDetail.tsx`. Each category has a
   rounded panel with a row per task, its timing, outcome and Run Now or Stop. Progress replaces the timing during a
   run. A title opens its description, saved schedule, history and, for metadata refresh, queue health. Interval,

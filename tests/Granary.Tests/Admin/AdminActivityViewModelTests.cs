@@ -170,6 +170,7 @@ public sealed class AdminActivityViewModelTests
         Assert.Empty(activity.Streams);
         Assert.True(activity.HasNoStreamsShown);
         Assert.Equal("No streams match your filters", activity.EmptyText);
+        Assert.Equal("Filter", activity.EmptyIcon);
 
         activity.SearchText = "dark";
         activity.ClearFiltersCommand.Execute(null);
@@ -304,6 +305,7 @@ public sealed class AdminActivityViewModelTests
         Assert.Equal(LibraryLoadState.Empty, activity.State);
         Assert.Equal("No active streams", activity.SubtitleText);
         Assert.Equal("No active streams", activity.EmptyText);
+        Assert.Equal("PlayLine", activity.EmptyIcon);
         Assert.True(activity.HasNoStreamsShown);
     }
 

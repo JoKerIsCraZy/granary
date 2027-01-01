@@ -74,13 +74,16 @@ public sealed partial class AdminLibrariesView
                     continue;
                 }
                 string caption = Editor($"section.{tab}");
+                string icon = AdminIcons.EditorSection(tab);
                 var choice = Action(caption, () => { Show(tab); return Task.CompletedTask; },
-                    style: tab == next ? "AdminSmallOutlineButtonStyle" : "AdminGhostButtonStyle");
+                    style: tab == next ? "AdminSmallOutlineButtonStyle" : "AdminGhostButtonStyle", icon: icon, iconSize: 16);
                 choice.HorizontalContentAlignment = HorizontalAlignment.Left;
                 if (vertical)
                 {
                     choice.Height = double.NaN;
-                    choice.Content = Lines(caption, Editor($"section.{tab}Description"));
+                    var line = AdminIcon.Line(icon, Lines(caption, Editor($"section.{tab}Description")), 16, spacing: 10);
+                    line.IconTop = 1;
+                    choice.Content = line;
                     choice.HorizontalAlignment = HorizontalAlignment.Stretch;
                     choice.HorizontalContentAlignment = HorizontalAlignment.Stretch;
                     choice.Padding = new Thickness(10);
@@ -169,7 +172,13 @@ public sealed partial class AdminLibrariesView
                 }
             }, style: chosen ? "AdminSmallPrimaryButtonStyle" : "AdminSmallOutlineButtonStyle");
             button.MinWidth = 104;
-            button.MinHeight = 40;
+            button.Height = double.NaN;
+            button.Padding = new Thickness(8, 12, 8, 12);
+            var above = AdminIcon.Draw(AdminIcons.LibraryType(kind), 20, chosen ? null : Paint("SiloMutedBrush"));
+            above.HorizontalAlignment = HorizontalAlignment.Center;
+            var typeName = new TextBlock { Text = LibraryDraft.TypeLabel(kind), HorizontalAlignment = HorizontalAlignment.Center };
+            button.Content = new StackPanel { Spacing = 6, Children = { above, typeName } };
+            AutomationProperties.SetName(button, typeName.Text);
             kinds.Children.Add(button);
         }
         fields.Add(kinds);
@@ -202,7 +211,8 @@ public sealed partial class AdminLibrariesView
         buttons.Children.Add(Action(Editor(hasPoster ? "poster.replace" : "poster.upload"), Pick));
         if (hasPoster)
         {
-            buttons.Children.Add(Action(Editor("poster.remove"), () => Save(null, null), style: "AdminGhostButtonStyle"));
+            buttons.Children.Add(Action(Editor("poster.remove"), () => Save(null, null), style: "AdminGhostButtonStyle",
+                icon: "Trash", iconSize: 12));
         }
         var controls = Stack(Label(Editor("poster.label"), bold: true), buttons, error);
         host.Children.Add(hasPoster ? Columns((0, preview), (1, controls)) : controls);

@@ -106,7 +106,9 @@
         </Border>
         <ProgressBar x:Name="RefreshingReport" Visibility="Collapsed" Height="2" Margin="0,-14,0,-12" IsIndeterminate="False" />
         <InfoBar x:Name="PinFeedback" IsOpen="False" Visibility="{x:Bind PinFeedback.IsOpen, Mode=OneWay}" />
-        <TextBlock x:Name="Error" Style="{StaticResource AdminErrorTextStyle}" Visibility="Collapsed" />
+        <controls:IconLine Shape="AlertCircle" Size="16" IconBrush="{StaticResource SiloDestructiveBrush}" Visibility="{x:Bind Error.Visibility, Mode=OneWay}">
+            <TextBlock x:Name="Error" Style="{StaticResource AdminErrorTextStyle}" Visibility="Collapsed" />
+        </controls:IconLine>
         <StackPanel x:Name="Live" Spacing="20">
             <TextBlock x:Name="JobsError" Style="{StaticResource AdminErrorTextStyle}" Visibility="Collapsed"
                        AutomationProperties.LiveSetting="Polite" />
@@ -154,9 +156,11 @@
                                 <ColumnDefinition Width="1000*" MaxWidth="320" />
                                 <ColumnDefinition Width="*" />
                             </Grid.ColumnDefinitions>
-                            <TextBox x:Name="Search" FontSize="12"
+                            <TextBox x:Name="Search" FontSize="12" Padding="34,5,6,5"
                                      PlaceholderText="{x:Bind t:AppText.Get('web.admin.insights.people.searchPlaceholder')}"
                                      AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.insights.people.searchPlaceholder')}" />
+                            <controls:HudIcon Shape="Search" Size="14" Margin="12,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center"
+                                              Foreground="{StaticResource SiloMutedBrush}" IsHitTestVisible="False" />
                         </Grid>
                         <controls:WrapPanel x:Name="PeopleOptions" Grid.Column="1" VerticalAlignment="Center" />
                     </Grid>
