@@ -861,7 +861,8 @@ minute (its renewed URL is), and the bitmap then tries the URL itself.
 
   Refused markup leaves the letter, as does markup Direct2D cannot read. The drawing's surface is the avatar's size
   (`RasterizePixelWidth`/`Height`), whatever size the markup declares. Every other picture goes to the bitmap decoder.
-- Disk: images the server marks `immutable`, in `cache\artwork` under the data directory, 512 MB, the
+- Disk: images the server marks `immutable`, or whose name holds a revision while nothing forbids keeping them
+  (`ArtworkCacheKey.IsRevisioned`; object storage says nothing on caching for what was stored before Silo Server 0.24), in `cache\artwork` under the data directory, 512 MB, the
   least recently used deleted first, in the background. File names are hashes of the URL without its
   signature. Temporary files of writes that never finished are swept on the first write of a run. A downloaded image is
   handed out first and written after that, so a slow disk (or a virus scanner that looks at each new file) never holds
@@ -881,8 +882,15 @@ also walks all live XAML that .NET holds (the reference tracker), so its pause g
 - A card shows a title in this order: the thumbhash's blur at once, its badges, its texts, then its artwork. While a
   scroller moves fast the artwork waits (`ScrollMotion`); a card just made also waits for its first measure, so the
   artwork is decoded at the height it shows (`DecodePixelHeight`), never a guess; a card whose width then changes by
-  more than a tenth (another poster size, a breakpoint, a row's card given its width) decodes it again. Artwork that
+  more than a tenth (another poster size, a breakpoint, a row's card given its width) decodes it again. Artwork
+  that took longer than 100 ms fades in over its blur, in 300 ms, or in 150 ms when it was in the cache (a hidden still always in 300 ms). Artwork that
   fails, also such a decode after the artwork showed, leaves the blur, or without one the title, in its place.
+- The artwork cards showed last stays decoded (`ReadyPictures`, 96 MB: about 350 posters at 100 %), so a library opened again shows its
+  posters sharp in its first frame, without the blur (`MediaCardView.Ready.cs`). A `BitmapImage` held on to draws at once in
+  another `Image`, also long after it left the screen, and raises no `ImageOpened` there. A kept picture serves cards up to a
+  tenth wider and down to half as wide; while a page scrolls fast it waits as any artwork does. All are let go when the
+  display's scale changes or the graphics card loses its surfaces. Measured switching between two libraries, 25 and 32 posters in view: sharp about 100 ms after the cards came and
+  then 300 ms of fading before, in the cards' first frame after.
 - A recycled card reuses what it has: badge views that draw the same badge only change their word
   (`CardBadgeViews.Reuse`), brushes are shared per colour, styles and brushes are looked up once, and its size,
   badge placement, subtitle style and caption colour are set only when they differ from the card before. Each new

@@ -14,6 +14,14 @@ internal static class Artwork
 {
     private static ArtworkLoader Loader => field ??= App.Services.GetRequiredService<ArtworkLoader>();
 
+    // Posters for about four screens of a wide window, at 272 KB each (213 × 320); four times as much on a display at 200 %.
+    private const long ReadyBytes = 96L * 1024 * 1024;
+
+    // UI thread only.
+    private static readonly ReadyPictures<BitmapImage> Ready = new(ReadyBytes);
+    // Counts the times they were let go, so artwork still decoding then is not kept after it.
+    private static int _readyRound;
+
     private static ILogger Logger => field ??= App.Services.GetRequiredService<ILoggerFactory>().CreateLogger(typeof(Artwork));
 
     /// <summary>
@@ -34,6 +42,47 @@ internal static class Artwork
         url is { IsAbsoluteUri: true }
             ? Filled(new BitmapImage { DecodePixelHeight = decodeHeight, DecodePixelType = DecodePixelType.Logical }, url, cancellationToken)
             : null;
+
+    /// <summary>
+    /// A card's artwork, as <see cref="Load(Uri?, int, CancellationToken)"/> for a wide card <paramref name="shownWidth"/> wide
+    /// and as <see cref="LoadAtHeight"/> for a poster; once decoded it is kept for the next card that shows it
+    /// (<see cref="FindReady"/>).
+    /// </summary>
+    public static CardArtwork LoadForCard(
+        Uri url, bool isWide, double shownWidth, int decodeSize, double scale, CancellationToken cancellationToken)
+    {
+        var bitmap = new BitmapImage { DecodePixelType = DecodePixelType.Logical };
+        if (isWide)
+        {
+            bitmap.DecodePixelWidth = decodeSize;
+        }
+        else
+        {
+            bitmap.DecodePixelHeight = decodeSize;
+        }
+        var artwork = new CardArtwork(bitmap);
+        int round = _readyRound;
+        Fill(bitmap, url, cancellationToken, artwork, () =>
+        {
+            if (round == _readyRound)
+            {
+                // A bitmap's own pixel size is the image's, not the decode's.
+                Ready.Add(url, isWide, new ReadyPicture<BitmapImage>(bitmap, shownWidth),
+                    DecodedPicture.Bytes(bitmap.PixelWidth, bitmap.PixelHeight, decodeSize, isWide, scale));
+            }
+        });
+        return artwork;
+    }
+
+    /// <summary>The artwork of <paramref name="url"/> a card showed a while ago, still decoded; null when it is not kept.</summary>
+    public static ReadyPicture<BitmapImage>? FindReady(Uri url, bool isWide) => Ready.Find(url, isWide);
+
+    /// <summary>Lets go of the kept artwork: it was decoded for another display scale, or the graphics card lost it.</summary>
+    public static void ForgetReady()
+    {
+        _readyRound++;
+        Ready.Clear();
+    }
 
     /// <summary>
     /// A picture of <paramref name="url"/> from the cache, decoded as wide as the view shows it, once it is decoded: for a view
@@ -116,11 +165,15 @@ internal static class Artwork
     }
 
     // async void: whatever escapes would end the app over one image.
-    private static async void Fill(BitmapImage bitmap, Uri url, CancellationToken cancellationToken)
+    private static async void Fill(
+        BitmapImage bitmap, Uri url, CancellationToken cancellationToken, CardArtwork? card = null, Action? decoded = null)
     {
         try
         {
-            await FillAsync(bitmap, url, cancellationToken);
+            if (await FillAsync(bitmap, url, card, cancellationToken))
+            {
+                decoded?.Invoke();
+            }
         }
         catch (Exception ex)
         {
@@ -128,13 +181,14 @@ internal static class Artwork
         }
     }
 
-    // Runs on the UI thread, which a bitmap needs: only the loader's own work and the copy leave it.
-    private static async Task FillAsync(BitmapImage bitmap, Uri url, CancellationToken cancellationToken)
+    // Runs on the UI thread, which a bitmap needs: only the loader's own work and the copy leave it. True once the cache's
+    // bytes are decoded.
+    private static async Task<bool> FillAsync(BitmapImage bitmap, Uri url, CardArtwork? card, CancellationToken cancellationToken)
     {
         InMemoryRandomAccessStream? stream = null;
         try
         {
-            stream = await CopyAsync(url, cancellationToken);
+            stream = await CopyAsync(url, cancellationToken, card);
         }
         catch (Exception ex)
         {
@@ -145,7 +199,7 @@ internal static class Artwork
         if (cancellationToken.IsCancellationRequested)
         {
             stream?.Dispose();
-            return;
+            return false;
         }
         if (stream is not null)
         {
@@ -154,7 +208,7 @@ internal static class Artwork
                 try
                 {
                     await bitmap.SetSourceAsync(stream);
-                    return;
+                    return true;
                 }
                 catch (Exception ex)
                 {
@@ -168,18 +222,20 @@ internal static class Artwork
         {
             bitmap.UriSource = url;
         }
+        return false;
     }
 
     // The image copied out of the cache into native memory, which the decoder reads; the lease ends with the copy, so the
     // image's chunks can go to the next one. The wait is not cancelled but checked afterwards: a recycled card would
     // otherwise throw an exception per image while the user scrolls, and the download goes on for the cache anyway.
-    private static async Task<InMemoryRandomAccessStream?> CopyAsync(Uri url, CancellationToken cancellationToken)
+    private static async Task<InMemoryRandomAccessStream?> CopyAsync(Uri url, CancellationToken cancellationToken, CardArtwork? card = null)
     {
         using var lease = await Loader.GetAsync(url, CancellationToken.None);
         if (lease is null || cancellationToken.IsCancellationRequested)
         {
             return null;
         }
+        card?.WasKept = lease.WasKept;
         // Off the UI thread: the stream is agile, and a write per chunk would each come back to it.
         return await Task.Run(() => NativeStreamAsync(lease.Bytes));
     }
@@ -236,4 +292,13 @@ internal static class Artwork
             throw;
         }
     }
+}
+
+/// <summary>A card's artwork on its way.</summary>
+internal sealed class CardArtwork(BitmapImage bitmap)
+{
+    public BitmapImage Bitmap { get; } = bitmap;
+
+    /// <summary>It came from this PC, known before <see cref="Bitmap"/> opens.</summary>
+    public bool WasKept { get; set; }
 }

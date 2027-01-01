@@ -179,6 +179,51 @@ public sealed class ArtworkLoaderTests : IAsyncDisposable
         Assert.Equal(2, _server.Requests);
     }
 
+    [Theory]
+    [InlineData(null)]
+    [InlineData("max-age=14400")]
+    public async Task AnImageWhoseNameNeverChanges_IsKeptOnDisk_ThoughTheStorageDoesNotSaySo(string? cacheControl)
+    {
+        // Object storage hands out what was stored before Silo Server 0.24 without a Cache-Control of its own.
+        _server.CacheControl = cacheControl;
+        var loader = Create();
+        await loader.GetAsync(Poster, Token);
+        await loader.WhenStored;
+
+        var renewed = await Create().GetAsync(RenewedPoster, Token);
+
+        Assert.Equal(PosterBytes, Read(renewed));
+        Assert.Equal(1, _server.Requests);
+    }
+
+    [Theory]
+    [InlineData("library-posters/7.webp", null)]
+    [InlineData("library-posters/7.webp", "max-age=14400")]
+    [InlineData("movies/949/poster/w342.ab12.webp", "no-store")]
+    public async Task AnImageThatCanBeReplaced_OrMayNotBeStored_StaysOffTheDisk(string key, string? cacheControl)
+    {
+        _server.CacheControl = cacheControl;
+        var image = new Uri($"https://nas.example/api/v2/artwork/{key}?exp=1&sig=a");
+        var loader = Create();
+        await loader.GetAsync(image, Token);
+        await loader.WhenStored;
+
+        await Create().GetAsync(image, Token);
+
+        Assert.Equal(2, _server.Requests);
+    }
+
+    [Fact]
+    public async Task ALease_TellsWhetherTheImageWasOnThisPc()
+    {
+        var loader = Create();
+
+        Assert.False((await loader.GetAsync(Poster, Token))!.WasKept);
+        Assert.True((await loader.GetAsync(Poster, Token))!.WasKept);
+        await loader.WhenStored;
+        Assert.True((await Create().GetAsync(Poster, Token))!.WasKept);
+    }
+
     [Fact]
     public async Task ImagesThatMayChange_AreAskedForAgain_UnderARenewedSignature()
     {
@@ -529,7 +574,7 @@ public sealed class ArtworkLoaderTests : IAsyncDisposable
 
         public string ContentType { get; set; } = "image/webp";
 
-        public string CacheControl { get; set; } = "private, max-age=3600, immutable";
+        public string? CacheControl { get; set; } = "private, max-age=3600, immutable";
 
         public bool SendsLength { get; set; } = true;
 
@@ -585,7 +630,7 @@ public sealed class ArtworkLoaderTests : IAsyncDisposable
                 : new StreamContent(new UnknownLengthStream(Body));
             content.Headers.ContentType = new MediaTypeHeaderValue(ContentType);
             var response = new HttpResponseMessage(Status) { Content = content, Version = request.Version };
-            response.Headers.CacheControl = CacheControlHeaderValue.Parse(CacheControl);
+            response.Headers.CacheControl = CacheControl is null ? null : CacheControlHeaderValue.Parse(CacheControl);
             return response;
         }
     }

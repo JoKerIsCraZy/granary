@@ -27,6 +27,9 @@ internal static class ScrollMotion
     private static TaskCompletionSource? _fast;
     private static double _speed;
 
+    /// <summary>A scroller moves fast right now.</summary>
+    public static bool IsFast => _fast is not null;
+
     /// <summary>Done at once unless a scroller moves fast, else once it slows down or stops.</summary>
     public static Task WhenSlowAsync() => _fast?.Task ?? Task.CompletedTask;
 

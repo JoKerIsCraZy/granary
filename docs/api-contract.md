@@ -1340,8 +1340,9 @@ tracks ([8.8.1](#881-initial-track-selection-before-start)) → `POST /api/v2/pl
   library poster, collection image) is replaced in place and gets a new URL every 15-minute bucket:
   keep its full URL as the cache identity and revalidate with its `ETag` (`If-None-Match` → `304`).
   Apple's model: `silo-apple/iosApp/iosApp/Components/Images/ArtworkCacheKey.swift:7-55`.
-  Granary (`Granary.Core.Artwork`) tells the two apart by the response, not the key's shape: an
-  `immutable` answer is cached under the URL without its authorization items, in memory and on disk;
+  Granary (`Granary.Core.Artwork`) goes by the response first: an `immutable` answer is cached under the URL without its
+  authorization items, in memory and on disk, and so is a revisioned key (`…/<image type>/<variant>.<rev>.<ext>`) whose
+  answer does not say `no-cache` or `no-store`: objects an S3 store took in before Silo Server 0.24 carry no `Cache-Control`;
   any other answer only in memory under its full URL, and is downloaded again (without `ETag`) once
   the URL changes.
 - Sizes: `image_size=small|medium|large|original` or per-slot pixel widths (`poster_width`,

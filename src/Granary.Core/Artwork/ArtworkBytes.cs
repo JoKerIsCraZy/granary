@@ -53,6 +53,9 @@ public sealed class ArtworkBytes
     /// </summary>
     public string? MediaType { get; internal set; }
 
+    /// <summary>Read back from the disk cache rather than downloaded. Set by the loader before the bytes are shared.</summary>
+    internal bool IsFromDisk { get; set; }
+
     public Stream OpenRead() => new ChunkStream(this);
 
     /// <summary>A copy of <paramref name="data"/>, held by its caller.</summary>

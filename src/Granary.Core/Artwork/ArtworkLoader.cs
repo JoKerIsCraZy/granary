@@ -1,4 +1,5 @@
 using System.Net;
+using System.Net.Http.Headers;
 using System.Threading.Channels;
 using Microsoft.Extensions.Logging;
 
@@ -11,7 +12,8 @@ namespace Granary.Core.Artwork;
 /// the thread pool, never on the thread of the caller (the UI thread).
 /// </summary>
 /// <remarks>
-/// An image the server marks <c>immutable</c> is kept under its <see cref="ArtworkCacheKey"/>, in memory and on
+/// An image the server marks <c>immutable</c>, or that its name says never changes
+/// (<see cref="ArtworkCacheKey.IsRevisioned"/>), is kept under its <see cref="ArtworkCacheKey"/>, in memory and on
 /// disk across starts, so a renewed signature finds it. Any other image can be replaced in place: it stays in
 /// memory only, under its full URL, which the server renews every 15 minutes.
 /// <para>
@@ -74,7 +76,7 @@ public sealed class ArtworkLoader : IArtworkPrefetcher, IDisposable
         string key = ArtworkCacheKey.From(url);
         if (_memory.TryHold(key, out var cached) || _memory.TryHold(url.AbsoluteUri, out cached))
         {
-            return Task.FromResult<ArtworkLease?>(new ArtworkLease(cached));
+            return Task.FromResult<ArtworkLease?>(new ArtworkLease(cached, wasKept: true));
         }
         return LendAsync(StartOrJoin(url, key, waiting: true), cancellationToken);
     }
@@ -84,7 +86,7 @@ public sealed class ArtworkLoader : IArtworkPrefetcher, IDisposable
     {
         try
         {
-            return await load.WaitAsync(cancellationToken).ConfigureAwait(false) is { } bytes ? new ArtworkLease(bytes) : null;
+            return await load.WaitAsync(cancellationToken).ConfigureAwait(false) is { } bytes ? new ArtworkLease(bytes, bytes.IsFromDisk) : null;
         }
         catch (OperationCanceledException)
         {
@@ -300,6 +302,7 @@ public sealed class ArtworkLoader : IArtworkPrefetcher, IDisposable
         // Only immutable images are on disk.
         if (await _disk.ReadAsync(key, _pool, cancellationToken).ConfigureAwait(false) is { } kept)
         {
+            kept.IsFromDisk = true;
             return new Loaded(kept, key, GoesToDisk: false);
         }
         Download? download;
@@ -370,9 +373,14 @@ public sealed class ArtworkLoader : IArtworkPrefetcher, IDisposable
             return null;
         }
         data.MediaType = response.Content.Headers.ContentType?.MediaType;
-        bool immutable = response.Headers.CacheControl?.Extensions.Any(e => string.Equals(e.Name, "immutable", StringComparison.OrdinalIgnoreCase)) == true;
-        return new Download(data, immutable);
+        return new Download(data, IsImmutable(url, response.Headers.CacheControl));
     }
+
+    // The server says so, or the name does and nothing speaks against it: object storage hands out what was stored before Silo
+    // Server 0.24 without a word on caching, and those posters were downloaded again after every start.
+    private static bool IsImmutable(Uri url, CacheControlHeaderValue? caching) =>
+        caching?.Extensions.Any(e => string.Equals(e.Name, "immutable", StringComparison.OrdinalIgnoreCase)) == true
+        || (caching is not ({ NoCache: true } or { NoStore: true }) && ArtworkCacheKey.IsRevisioned(url));
 
     // Object storage may label images generically; anything else (an HTML error page, JSON) is no image.
     private static bool IsImageType(string? mediaType) =>

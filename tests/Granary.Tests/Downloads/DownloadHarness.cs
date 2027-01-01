@@ -331,9 +331,9 @@ internal sealed class DownloadHarness : IAsyncDisposable
             {
                 System.IO.Directory.Delete(Directory, recursive: true);
             }
-            catch (IOException) when (tries < 20)
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException && tries < 20)
             {
-                // A part a cancelled transfer closes a moment later.
+                // A part a cancelled transfer closes a moment later, or a file just written that a virus scanner still reads.
                 await Task.Delay(25, Token);
             }
         }

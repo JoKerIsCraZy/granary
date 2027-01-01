@@ -13,6 +13,12 @@ public static class ArtworkCacheKey
 {
     private static readonly HashSet<string> SignatureParameters = new(StringComparer.OrdinalIgnoreCase) { "exp", "sig", "verify" };
 
+    // The directories Silo keeps images in (silo-server internal/artworkkey/artworkkey.go).
+    private static readonly HashSet<string> ImageTypes = new(StringComparer.Ordinal)
+    {
+        "poster", "backdrop", "still", "logo", "profile", "banner", "thumb", "clearart", "disc",
+    };
+
     public static string From(Uri url)
     {
         ArgumentNullException.ThrowIfNull(url);
@@ -28,6 +34,30 @@ public static class ArtworkCacheKey
             .ToList();
         return kept.Count == 0 ? path : path + "?" + string.Join('&', kept);
     }
+
+    /// <summary>
+    /// Whether the address names bytes that never change: a size (<c>original</c>, <c>w500</c>) with a revision, in a directory
+    /// named after an image type, as <c>…/poster/w500.ab12.webp</c>. Silo gives such a name to new bytes only, whoever serves
+    /// them; the same rule as the Apple app's <c>ArtworkCacheKey.isRevisionedLadderVariant</c>.
+    /// </summary>
+    public static bool IsRevisioned(Uri url)
+    {
+        ArgumentNullException.ThrowIfNull(url);
+        string[] segments = url.AbsolutePath.Split('/');
+        if (segments.Length < 2 || !ImageTypes.Contains(segments[^2]))
+        {
+            return false;
+        }
+        // The size, the revision, which may hold dots of its own, and the extension.
+        string[] parts = segments[^1].Split('.');
+        return parts.Length > 2 && parts[1..^1].Any(part => part.Length > 0) && IsSize(parts[0]);
+    }
+
+    /// <summary>What an image is known by: its address without the signature when it can never change, else the whole address.</summary>
+    public static string IdentityOf(Uri url) => IsRevisioned(url) ? From(url) : url.AbsoluteUri;
+
+    private static bool IsSize(string variant) =>
+        variant == "original" || (variant.Length > 1 && variant[0] == 'w' && variant.AsSpan(1).IndexOfAnyExceptInRange('0', '9') < 0);
 
     private static bool IsSignature(string pair)
     {

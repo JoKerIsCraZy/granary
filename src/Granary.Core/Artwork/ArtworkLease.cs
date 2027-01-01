@@ -9,7 +9,14 @@ public sealed class ArtworkLease : IDisposable
     private ArtworkBytes? _bytes;
 
     /// <summary>Takes over one hold on <paramref name="bytes"/>.</summary>
-    internal ArtworkLease(ArtworkBytes bytes) => _bytes = bytes;
+    internal ArtworkLease(ArtworkBytes bytes, bool wasKept = false)
+    {
+        _bytes = bytes;
+        WasKept = wasKept;
+    }
+
+    /// <summary>It was in memory or on disk already, so nobody waited for a download.</summary>
+    public bool WasKept { get; }
 
     public ArtworkBytes Bytes => Volatile.Read(ref _bytes) ?? throw new ObjectDisposedException(nameof(ArtworkLease));
 

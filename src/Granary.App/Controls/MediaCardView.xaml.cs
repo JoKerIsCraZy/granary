@@ -40,6 +40,8 @@ public sealed partial class MediaCardView : UserControl
     // Android's: artwork that comes this soon was never waited on and shows at once, later artwork fades in over its blur.
     private static readonly TimeSpan InstantReveal = TimeSpan.FromMilliseconds(100);
     private static readonly TimeSpan RevealDuration = TimeSpan.FromMilliseconds(300);
+    // Artwork from this PC's cache: the wait was the page being built, so the blur goes softly but soon.
+    private static readonly TimeSpan KeptRevealDuration = TimeSpan.FromMilliseconds(150);
 
     // Silo's web: the artwork grows 6 % under the pointer, over 300 ms. A poster gets a 40 px disc and 32 px buttons,
     // a wide card 44 and 36; the buttons sit just above a progress bar.
@@ -73,6 +75,8 @@ public sealed partial class MediaCardView : UserControl
     private Uri? _artworkUrl;
     private string? _artworkPath;
     private double _decodedWidth;
+    // The artwork on its way from the server or this PC, or the last one that came; null for a kept one and a download's file.
+    private CardArtwork? _loading;
     // The card shown, the card the artwork is for, and whether the artwork could not be shown.
     private MediaCard? _shown;
     private MediaCard? _pictured;
@@ -270,10 +274,16 @@ public sealed partial class MediaCardView : UserControl
         _artworkUrl = card?.ImageUrl;
         _artworkPath = card?.LocalImagePath is { Length: > 0 } path ? path : null;
         _decodedWidth = 0;
+        _ready = null;
+        _loading = null;
+        ShowSpoiler(card);
+        if (ShowReady())
+        {
+            return;
+        }
         ArtImage.OpacityTransition = null;
         ArtImage.Opacity = 0;
         ArtImage.Source = null;
-        ShowSpoiler(card);
         if (_artworkUrl is not null || _artworkPath is not null)
         {
             _artwork = new CancellationTokenSource();
@@ -1158,7 +1168,7 @@ public sealed partial class MediaCardView : UserControl
         _artworkShownAt = Stopwatch.GetTimestamp();
         await ScrollMotion.WhenSlowAsync();
         // A card of another shape than the last one it showed is not sized for this one yet either.
-        if ((_artWidth <= 0 || _landscape != _sizedLandscape) && !cancellationToken.IsCancellationRequested)
+        if (!IsSized && !cancellationToken.IsCancellationRequested)
         {
             _sized ??= new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
             try
@@ -1182,6 +1192,12 @@ public sealed partial class MediaCardView : UserControl
     // a wide card, blurred as well when it is hidden.
     private void LoadArtwork(CancellationToken cancellationToken)
     {
+        // Kept since the card first asked, or shown again after a fast scroll.
+        if (ShowReady())
+        {
+            return;
+        }
+        _ready = null;
         _decodedWidth = _artWidth;
         if (_artworkPath is { } path)
         {
@@ -1203,9 +1219,10 @@ public sealed partial class MediaCardView : UserControl
             _ = LoadSpoilerAsync(SpoilerArtwork.LoadAsync(url, _artWidth, cancellationToken), cancellationToken);
             return;
         }
-        ArtImage.Source = _landscape
-            ? Artwork.Load(url, DecodeSize(_artWidth, LandscapeWidth), cancellationToken)
-            : Artwork.LoadAtHeight(url, DecodeSize(_artWidth * 3 / 2, PosterHeight), cancellationToken);
+        _loading = Artwork.LoadForCard(url, _landscape, _artWidth,
+            _landscape ? DecodeSize(_artWidth, LandscapeWidth) : DecodeSize(_artWidth * 3 / 2, PosterHeight),
+            XamlRoot?.RasterizationScale ?? 1, cancellationToken);
+        ArtImage.Source = _loading.Bitmap;
     }
 
     // A card whose artwork is in, or on its way, and whose width then changed by more than a tenth (another poster size, a
@@ -1213,7 +1230,10 @@ public sealed partial class MediaCardView : UserControl
     // show it blurred, larger would hold memory for nothing. A smaller change, as a window resized by a few pixels, keeps it.
     private void RedecodeIfResized()
     {
-        if (_decodedWidth <= 0 || (_artworkUrl is null && _artworkPath is null) || Math.Abs(_artWidth - _decodedWidth) <= _decodedWidth * RedecodeChange)
+        bool fits = _ready is { } ready
+            ? ready.Serves(_artWidth)
+            : _decodedWidth <= 0 || Math.Abs(_artWidth - _decodedWidth) <= _decodedWidth * RedecodeChange;
+        if (fits || (_artworkUrl is null && _artworkPath is null))
         {
             return;
         }
@@ -1225,12 +1245,14 @@ public sealed partial class MediaCardView : UserControl
 
     private static int DecodeSize(double shown, double fallback) => (int)Math.Ceiling(shown > 0 ? shown : fallback);
 
-    // Artwork that came at once shows at once; artwork the viewer waited for fades in over its blur, as on Android.
+    // Artwork that came at once shows at once; artwork the viewer waited for fades in over its blur, as on Android, in half the
+    // time when it was on this PC.
     private void OnImageOpened(object sender, RoutedEventArgs e)
     {
         Placeholder.Visibility = Visibility.Collapsed;
         bool waited = Stopwatch.GetElapsedTime(_artworkShownAt) > InstantReveal;
-        ArtImage.OpacityTransition = waited ? new ScalarTransition { Duration = RevealDuration } : null;
+        var duration = _loading?.WasKept == true ? KeptRevealDuration : RevealDuration;
+        ArtImage.OpacityTransition = waited ? new ScalarTransition { Duration = duration } : null;
         ArtImage.Opacity = 1;
     }
 
