@@ -111,7 +111,7 @@ public sealed partial class LibraryFiltersViewModel(Func<Task> applied, ILogger 
     /// Reads the facet values of <paramref name="scope"/> for the chips, the files' audio and subtitle languages too. Those
     /// are the heavier read: when it fails, the rest is asked for without them.
     /// </summary>
-    public async Task LoadOptionsAsync(CatalogApi catalog, Uri server, CatalogQuery scope, CancellationToken cancellationToken)
+    public async Task LoadOptionsAsync(ILibraryCatalog catalog, Uri server, CatalogQuery scope, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(catalog);
         try

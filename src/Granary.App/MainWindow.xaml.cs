@@ -267,12 +267,16 @@ public sealed partial class MainWindow : Window
         int index = items.IndexOf(LibrariesHeader) + 1;
         foreach (var library in Sidebar.Libraries)
         {
-            items.Insert(index++, new NavigationViewItem
+            var item = new NavigationViewItem
             {
                 Content = library.Name,
                 Tag = LibraryTagPrefix + library.Id,
                 Icon = new FontIcon { Glyph = LibraryGlyph(library.Type) },
-            });
+            };
+            // The viewer is about to open it.
+            item.PointerEntered += (_, _) => _ = PrepareLibrariesAsync(library.Id);
+            item.GotFocus += (_, _) => _ = PrepareLibrariesAsync(library.Id);
+            items.Insert(index++, item);
         }
         ArrangeSections();
         ShowEntries();
@@ -446,6 +450,7 @@ public sealed partial class MainWindow : Window
         {
             var limit = Task.Delay(StartupLimit);
             var ready = StartupReadyAsync(started);
+            _ = PrepareLibrariesOnceAsync(ready);
             await SplashMark.PlayIntroAsync();
             if (!ready.IsCompleted && !limit.IsCompleted)
             {
@@ -468,6 +473,16 @@ public sealed partial class MainWindow : Window
         // Updates are looked for once the app shows, so the first page's requests go first.
         await Updates.RunAsync(_updatesRun.Token);
     }
+
+    // The first libraries load behind the intro, after the first page has all it asked for.
+    private async Task PrepareLibrariesOnceAsync(Task ready)
+    {
+        await ready;
+        await PrepareLibrariesAsync([.. Sidebar.Libraries.Take(LibraryAhead.AtStart).Select(library => library.Id)]);
+    }
+
+    private Task PrepareLibrariesAsync(params string[] libraryIds) =>
+        App.Services.GetRequiredService<LibraryAhead>().PrepareAsync(libraryIds, Root.XamlRoot?.RasterizationScale ?? 1);
 
     // The page's own load reports its failures; the start screen only waits for it, done or not.
     private async Task StartupReadyAsync(Task started)

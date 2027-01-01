@@ -9,6 +9,7 @@ release's section is what its update says it changes (docs/release.md).
 ### Changed
 
 - **Calendar:** on ultrawide windows the week stays in the middle with smaller posters.
+- **Libraries** open faster: Granary reads them ahead.
 
 ### Fixed
 

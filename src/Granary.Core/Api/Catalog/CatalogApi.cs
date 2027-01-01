@@ -8,8 +8,16 @@ namespace Granary.Core.Api.Catalog;
 /// acts for the selected profile. <c>images</c> comes from <see cref="ImageSizes.For"/>; leave it out for
 /// the server's default sizes.
 /// </summary>
-public sealed class CatalogApi(SiloHttp http)
+public sealed class CatalogApi(SiloHttp http) : ILibraryCatalog
 {
+    Task<CatalogBrowseCollection> ILibraryCatalog.BrowseOnceAsync(Uri server, CatalogQuery query, CancellationToken cancellationToken) =>
+        BrowseAsync(server, query, cancellationToken);
+
+    // Every read asks the server.
+    void ILibraryCatalog.Forget()
+    {
+    }
+
     /// <summary>Which rating sources the server shows; a server without ratings answers 404.</summary>
     public Task<RatingsCapability> GetRatingsCapabilityAsync(Uri server, CancellationToken cancellationToken = default) =>
         http.GetAsync(server, "api/v2/capabilities/ratings", SiloAuth.Profile, SiloJsonContext.Default.RatingsCapability, cancellationToken);

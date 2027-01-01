@@ -694,6 +694,20 @@ was, with one entry for the series.
 - Only the shown season follows the viewer's state; the others are suspended until they show again.
 - The controls get their view models swapped, so every `x:Bind` through them is `Mode=OneWay`, commands included.
 
+## Libraries
+
+A library page reads the catalog through `ILibraryCatalog`. `KeptLibraryAnswers`, one for the whole app, answers with what
+was read up to 5 minutes ago for the same server and profile: the titles at the top of a listing, the letters, the filters,
+the rows, the rating sources, Shuffle and the sidebar's list of libraries. A kept answer is there without a wait, so a
+library opened again shows its titles in its first frame and sends nothing. What was kept goes with the first change to the
+viewer's state or the catalog (`ViewerStateChanges.Version`), with the session, with Retry and when the server refuses a
+cursor. An answer asked for before such a change is not kept either. Titles far down a listing and listings by rules are
+asked for each time.
+
+`LibraryAhead` reads a library before it is opened: the sidebar's first four once the first page is ready, behind the intro,
+and the one the pointer or the focus comes to. It opens a `LibraryViewModel` nobody sees, so tab, sort and filters are the
+ones the page will ask for, and queues the first pictures.
+
 ## Calendar airings
 
 The detail pages read the calendar (docs/api-contract.md 7.13) through `SeriesAirings`, one for the whole app: a season's

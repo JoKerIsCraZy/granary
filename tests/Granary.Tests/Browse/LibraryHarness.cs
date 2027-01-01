@@ -72,6 +72,16 @@ internal sealed class LibraryHarness
     /// <summary>Where the libraries' last tabs are kept; none unless a test sets it.</summary>
     public LibraryTabs? Tabs { get; set; }
 
+    /// <summary>The app's kept answers, which every library page of this harness then shares; none unless a test keeps them.</summary>
+    public KeptLibraryAnswers? Kept { get; private set; }
+
+    // One for the app, as the kept answers are.
+    private ImageParameterCache? _images;
+
+    private ImageParameterCache NewImages() => new(new ImagesApi(Silo.Http), Logs.For<ImageParameterCache>());
+
+    public KeptLibraryAnswers KeepAnswers() => Kept ??= new KeptLibraryAnswers(new CatalogApi(Silo.Http), Session, ViewerState, Clock);
+
     /// <summary>The profile's spoiler switches; none unless a test sets them, so nothing is hidden.</summary>
     public EpisodeSpoilerSettings? Spoilers { get; set; }
 
@@ -91,21 +101,22 @@ internal sealed class LibraryHarness
     public List<string> QueryBodies() => [.. Silo.SentTo(HttpMethod.Post, QueryPath).Select(r => r.Body ?? "")];
 
     /// <summary>The libraries the profile browses, read through <see cref="Silo"/>.</summary>
-    public VisibleLibraries Libraries() => new(new CatalogApi(Silo.Http), new SettingsApi(Silo.Http), Logs.For<VisibleLibraries>());
+    public VisibleLibraries Libraries() => new(new CatalogApi(Silo.Http), new SettingsApi(Silo.Http), Logs.For<VisibleLibraries>(), Kept);
 
     public LibraryViewModel Create() => new(
         Session,
         new CatalogApi(Silo.Http),
         Libraries(),
         new LibraryPageApi(Silo.Http),
-        new ImageParameterCache(new ImagesApi(Silo.Http), Logs.For<ImageParameterCache>()),
+        Kept is null ? NewImages() : _images ??= NewImages(),
         Navigation,
         new ImmediateDispatcher(),
         Clock,
         Logs.For<LibraryViewModel>(),
         ViewerState,
         Tabs,
-        Spoilers);
+        Spoilers,
+        Kept);
 
     /// <summary>Library 1, shown on its Library tab with the first page loaded.</summary>
     public async Task<LibraryViewModel> OpenLibraryTabAsync(string libraryId = "1")

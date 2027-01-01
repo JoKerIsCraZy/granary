@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Text.Json;
 using Granary.Core.Api.Settings;
+using Granary.Core.ViewModels;
 using Microsoft.Extensions.Logging;
 
 namespace Granary.Core.Api.Catalog;
@@ -11,7 +12,7 @@ namespace Granary.Core.Api.Catalog;
 /// (<c>ui.library_order</c>) where it set one. The server leaves hidden libraries out itself only for a profile with a
 /// library limit. Preferences that cannot be read hide nothing, as on the web.
 /// </summary>
-public sealed class VisibleLibraries(CatalogApi catalog, SettingsApi settings, ILogger<VisibleLibraries> logger)
+public sealed class VisibleLibraries(CatalogApi catalog, SettingsApi settings, ILogger<VisibleLibraries> logger, KeptLibraryAnswers? kept = null)
 {
     public const string HiddenKey = "ui.disabled_library_ids";
 
@@ -23,14 +24,17 @@ public sealed class VisibleLibraries(CatalogApi catalog, SettingsApi settings, I
     /// </summary>
     public async Task<VisibleLibraryList> ListAsync(Uri server, CancellationToken cancellationToken = default)
     {
+        string? profile = kept?.Profile;
         var preferences = ReadPreferencesAsync(server, cancellationToken);
         var libraries = catalog.ListLibrariesAsync(server, cancellationToken);
         await Task.WhenAll(preferences, libraries).ConfigureAwait(false);
         var read = await preferences.ConfigureAwait(false);
         var items = (await libraries.ConfigureAwait(false)).Items;
-        return read is { } profile
-            ? new(Arrange(items, profile.Hidden, profile.Order), PreferencesRead: true)
-            : new(Arrange(items, [], []), PreferencesRead: false);
+        var list = read is { } chosen
+            ? new VisibleLibraryList(Arrange(items, chosen.Hidden, chosen.Order), PreferencesRead: true)
+            : new VisibleLibraryList(Arrange(items, [], []), PreferencesRead: false);
+        kept?.Keep(server, profile, list);
+        return list;
     }
 
     /// <summary>

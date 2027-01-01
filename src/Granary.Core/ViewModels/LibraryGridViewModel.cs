@@ -18,13 +18,16 @@ namespace Granary.Core.ViewModels;
 /// jump far down does not wait for the titles before it. The query carries the image parameters, which every page
 /// keeps because cursors are bound to them.
 /// </summary>
-public sealed partial class LibraryGridViewModel(CatalogApi catalog, ILogger logger) : ObservableObject
+public sealed partial class LibraryGridViewModel(ILibraryCatalog catalog, ILogger logger) : ObservableObject
 {
     /// <summary>Titles per page when the query names none, as the web client asks for.</summary>
     public const int DefaultPageSize = 60;
 
     // Pages loaded on either side of the ones in view, so a scroll finds its titles there.
     private const int BufferPages = 1;
+
+    // The pages a large window shows as the listing opens: kept for the next visit, where the catalog keeps answers.
+    private const int TopPages = 3;
 
     // A page that came back short with more to follow is completed from its own cursor, this many times at most.
     private const int MaxFills = 3;
@@ -397,7 +400,9 @@ public sealed partial class LibraryGridViewModel(CatalogApi catalog, ILogger log
             : listing.AtPosition(_windowCursor, page * _pageSize);
         try
         {
-            var result = await catalog.BrowseAsync(server, query, load.Token);
+            var result = page < TopPages
+                ? await catalog.BrowseAsync(server, query, load.Token)
+                : await catalog.BrowseOnceAsync(server, query, load.Token);
             var read = await CompleteAsync(server, listing, result, load.Token);
             lock (_gate)
             {
@@ -425,6 +430,7 @@ public sealed partial class LibraryGridViewModel(CatalogApi catalog, ILogger log
                 // The listing changed under its window cursor: start over from page one, once.
                 logger.LogInformation("A catalog cursor was refused; the listing starts over");
                 _restartedForCursor = true;
+                catalog.Forget();
                 ListingChanged?.Invoke(this, EventArgs.Empty);
                 await BeginAsync(server, listing);
             }

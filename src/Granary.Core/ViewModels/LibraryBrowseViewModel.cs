@@ -24,7 +24,7 @@ public sealed partial class LibraryBrowseViewModel : ObservableObject
 
     private static readonly IReadOnlySet<string> NoRatingSources = new HashSet<string>();
 
-    private readonly CatalogApi _catalog;
+    private readonly ILibraryCatalog _catalog;
     private readonly ImageParameterCache _images;
     private readonly ILogger _logger;
     private ServerEntry? _server;
@@ -41,7 +41,7 @@ public sealed partial class LibraryBrowseViewModel : ObservableObject
     private string? _ratingsServerId;
     private IReadOnlySet<string> _shownRatings = NoRatingSources;
 
-    public LibraryBrowseViewModel(CatalogApi catalog, ImageParameterCache images, ILogger logger)
+    public LibraryBrowseViewModel(ILibraryCatalog catalog, ImageParameterCache images, ILogger logger)
     {
         _catalog = catalog;
         _images = images;
