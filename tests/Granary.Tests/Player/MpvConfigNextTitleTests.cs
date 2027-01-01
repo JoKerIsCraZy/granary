@@ -414,12 +414,16 @@ public sealed class MpvConfigNextTitleTests : IDisposable
     public void ALoadOnASlowDisk_ReturnsAtOnce()
     {
         using var slowDisk = new ManualResetEventSlim(initialState: true);
+        using var wasRead = new ManualResetEventSlim();
         using var engine = CreateEngine("deband=yes\n", readConfig: path =>
         {
             slowDisk.Wait(Timeout);
-            return ReadFile(path);
+            string? text = ReadFile(path);
+            wasRead.Set();
+            return text;
         });
         slowDisk.Reset();
+        wasRead.Reset();
 
         long load = engine.Load(MediaSource.Local(TempWav(0.5)));
 
@@ -428,6 +432,8 @@ public sealed class MpvConfigNextTitleTests : IDisposable
         Assert.False(engine.Current.IsLoaded);
         Assert.Null(engine.Option("path"));
         slowDisk.Set();
+        // The file is deleted after the test, which fails while it is being read.
+        Assert.True(wasRead.Wait(Timeout, TestContext.Current.CancellationToken));
     }
 
     [Fact]
