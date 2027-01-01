@@ -53,6 +53,17 @@ internal sealed class InMemoryPlaybackDevicePreferences : IPlaybackDevicePrefere
         return Task.CompletedTask;
     }
 
+    public bool CountsDownAtCredits { get; set; }
+
+    public List<bool> SavedCountsDownAtCredits { get; } = [];
+
+    public Task SetCountsDownAtCreditsAsync(bool enabled)
+    {
+        CountsDownAtCredits = enabled;
+        SavedCountsDownAtCredits.Add(enabled);
+        return Task.CompletedTask;
+    }
+
     public int ResumeRewindSeconds { get; set; } = ResumeRewind.DefaultSeconds;
 
     public List<int> SavedResumeRewindSeconds { get; } = [];

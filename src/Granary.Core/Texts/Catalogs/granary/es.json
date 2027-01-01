@@ -742,6 +742,8 @@
   "granary.settings.phoneRemote.visibility": "Mientras esté activado, los dispositivos de esta red pueden ver el nombre de este equipo y la dirección de tu servidor.",
   "granary.settings.playback.audioSyncLoadFailed": "No se pudo cargar tu desfase de sincronización del audio. Vuelve a intentarlo.",
   "granary.settings.playback.audioSyncRetry": "Volver a cargar el desfase de sincronización del audio",
+  "granary.settings.playback.countdownAtCredits": "Cuenta regresiva durante los créditos",
+  "granary.settings.playback.countdownAtCreditsDescription": "El siguiente episodio empieza 10 segundos después de que comienzan los créditos, no cuando terminan. Para ver una escena después de los créditos, vuelve al video. Se guarda en este equipo, no en tu perfil.",
   "granary.settings.playback.discord": "Mostrar lo que se reproduce en Discord",
   "granary.settings.playback.discordDescription": "Tu estado de Discord muestra el título, el episodio y el tiempo restante mientras Granary reproduce. Requiere la app de Discord en este equipo.",
   "granary.settings.playback.loadFailed": "No se pudo cargar la configuración de reproducción. {reason}",

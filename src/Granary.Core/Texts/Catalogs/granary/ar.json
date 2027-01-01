@@ -742,6 +742,8 @@
   "granary.settings.phoneRemote.visibility": "أثناء تفعيل هذا الخيار، يمكن للأجهزة على هذه الشبكة رؤية اسم هذا الكمبيوتر وعنوان خادمك.",
   "granary.settings.playback.audioSyncLoadFailed": "تعذّر تحميل إزاحة مزامنة الصوت. حاول مرة أخرى.",
   "granary.settings.playback.audioSyncRetry": "إعادة محاولة تحميل إزاحة مزامنة الصوت",
+  "granary.settings.playback.countdownAtCredits": "العد التنازلي أثناء شارة النهاية",
+  "granary.settings.playback.countdownAtCreditsDescription": "تبدأ الحلقة التالية بعد 10 ثوانٍ من بدء شارة النهاية، وليس بعد انتهائها. لمشاهدة مشهد بعد شارة النهاية، عُد إلى الفيديو. محفوظ على هذا الكمبيوتر، وليس في ملفك الشخصي.",
   "granary.settings.playback.discord": "عرض ما يتم تشغيله في Discord",
   "granary.settings.playback.discordDescription": "تعرض حالتك في Discord العنوان والحلقة والوقت المتبقي أثناء التشغيل في Granary. يتطلب تطبيق Discord على هذا الكمبيوتر.",
   "granary.settings.playback.loadFailed": "تعذّر تحميل إعدادات التشغيل. {reason}",

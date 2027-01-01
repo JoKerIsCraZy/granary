@@ -742,6 +742,8 @@
   "granary.settings.phoneRemote.visibility": "Solange dies aktiviert ist, sehen Geräte in diesem Netzwerk den Namen dieses PCs und die Adresse deines Servers.",
   "granary.settings.playback.audioSyncLoadFailed": "Dein Audioversatz konnte nicht geladen werden. Versuche es erneut.",
   "granary.settings.playback.audioSyncRetry": "Laden des Audioversatzes erneut versuchen",
+  "granary.settings.playback.countdownAtCredits": "Countdown schon beim Abspann",
+  "granary.settings.playback.countdownAtCreditsDescription": "Die nächste Folge startet 10 Sekunden nach Beginn des Abspanns, nicht erst nach seinem Ende. Für eine Szene nach dem Abspann kehrst du zum Video zurück. Wird auf diesem PC gespeichert, nicht in deinem Profil.",
   "granary.settings.playback.discord": "In Discord anzeigen, was läuft",
   "granary.settings.playback.discordDescription": "Dein Discord-Status zeigt den Titel, die Folge und die verbleibende Zeit, während Granary abspielt. Erfordert die Discord-App auf diesem PC.",
   "granary.settings.playback.loadFailed": "Die Wiedergabeeinstellungen konnten nicht geladen werden. {reason}",

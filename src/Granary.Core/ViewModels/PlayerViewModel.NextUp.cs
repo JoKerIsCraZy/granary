@@ -13,7 +13,7 @@ using Granary.Core.ViewModels.Detail;
 namespace Granary.Core.ViewModels;
 
 // The next episode (docs/api-contract.md, 10.7; NextUpFlow): the "Playing Next" screen before the end with On Deck under
-// it, and the countdown at the end.
+// it, and the countdown at the end, or from the credits' start where this PC asks for it.
 public sealed partial class PlayerViewModel
 {
     // The countdown's ring moves this often.
@@ -196,7 +196,8 @@ public sealed partial class PlayerViewModel
             // The next file belongs to this pick. Only the last one gets a prompt.
             return;
         }
-        _nextUp.Start(episode is not null, playback.Preferences.Markers, _streak.IsGated, isShuffle: _shuffle is not null);
+        _nextUp.Start(episode is not null, playback.Preferences.Markers, _streak.IsGated, isShuffle: _shuffle is not null,
+            countsDownAtCredits: _devicePreferences?.CountsDownAtCredits == true);
         // The sleep timer's "End of episode" is for whatever plays when it comes.
         if (_sleepAtEnd)
         {
@@ -246,7 +247,7 @@ public sealed partial class PlayerViewModel
         {
             // Read anew each time: markers can be found, or edited, while the title plays.
             double? credits = EndCredits.Start(Markers.Select(m => (m.Kind, m.StartSeconds)), DurationSeconds, playback.Episode is not null);
-            _nextUp.Update(PositionSeconds, DurationSeconds, Now, credits);
+            _nextUp.Update(PositionSeconds, DurationSeconds, Now, credits, IsPaused);
             ShowNextUp();
         }
     }

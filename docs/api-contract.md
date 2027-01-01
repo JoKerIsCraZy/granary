@@ -3180,7 +3180,10 @@ same way:
    viewer who sought past it. Without such a marker, or with `playback.auto_skip_credits` on, the seconds alone count.
 3. **Countdown**: only if `playback.auto_play_next` (default true) and the unattended-advance streak
    is below `player.passout_threshold` (client_local, default 3, 0 = off; in Granary, `passout_threshold` in
-   `playback-device.json`, set under Settings → Playback → This PC). It runs 10 s from the end of the file. "Play now"
+   `playback-device.json`, set under Settings → Playback → This PC). It runs 10 s from the end of the file, or, with
+   Granary's own `counts_down_at_credits` in `playback-device.json` (off by default, no server key), from the start of the end
+   credits where that start opened the prompt: a pause stops it and playing on starts it again, and after a seek, or back in the
+   video, the credits play to the end. "Play now"
    resets the streak; going back to the video hides the prompt until the end, which then waits,
    unless the viewer skips the credits (or a preview) after that: they go on, so the end counts down, as in the Apple app.
 4. **Advance**: stop the current session (DELETE with the final sample), then `GET /watch/{next}`
