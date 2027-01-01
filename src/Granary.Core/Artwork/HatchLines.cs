@@ -16,7 +16,7 @@ public static class HatchLines
     {
         // Each is false for a number that is none. Lines less than a pixel apart are no pattern, and would be endless ones.
         bool hasSize = double.IsFinite(width) && double.IsFinite(height) && width > 0 && height > 0;
-        bool hasLines = from >= 0 && to > from && period >= to && period >= 1;
+        bool hasLines = from >= 0 && to > from && period >= to && period >= 1 && double.IsFinite(period);
         if (!hasSize || !hasLines)
         {
             return [];

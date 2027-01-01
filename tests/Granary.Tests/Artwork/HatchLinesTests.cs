@@ -49,6 +49,8 @@ public sealed class HatchLinesTests
     [InlineData(0, 12, 10)]
     [InlineData(0, 1e-300, 1e-300)]
     [InlineData(0, 2, double.NaN)]
+    [InlineData(0, 2, double.PositiveInfinity)]
+    [InlineData(0, double.PositiveInfinity, double.PositiveInfinity)]
     public void LinesThatMakeNoPattern_AreNone(double from, double to, double period)
     {
         Assert.Empty(HatchLines.Of(348, 196, from, to, period));
