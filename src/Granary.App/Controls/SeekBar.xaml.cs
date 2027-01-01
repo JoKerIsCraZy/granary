@@ -274,6 +274,7 @@ public sealed partial class SeekBar : UserControl
         double seconds = SecondsAt(point.Position.X);
         // Cleared first: releasing the capture raises PointerCaptureLost, which cancels a drag.
         _dragSeconds = null;
+        _isPointerOver = _mouse.EndsOver(e);
         ReleasePointerCapture(e.Pointer);
         ShowTipAfterDrag();
         RequestSeek(seconds);

@@ -142,7 +142,7 @@ public sealed partial class LiveTimelineBar : UserControl
         e.Handled = true;
         double behind = BehindAt(point.Position.X);
         // Still over the bar, the pointer points at the place it let go at.
-        _hover = _hover is null ? null : behind;
+        _hover = _mouse.EndsOver(e) ? behind : null;
         // Cleared first: releasing the capture raises PointerCaptureLost, which drops a drag.
         LetGo(e.Pointer);
         RequestBehind(behind);

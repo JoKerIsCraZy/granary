@@ -46,6 +46,26 @@ internal sealed class MouseWatch
 
     public void Stop() => _timer.Stop();
 
+    /// <summary>
+    /// Whether a drag ended over the control, where the pointer goes on pointing at a place. WinUI does not say it by itself:
+    /// the drag's moves and its end reach the control wherever the pointer is. A finger that let go points at nothing.
+    /// </summary>
+    public bool EndsOver(PointerRoutedEventArgs e)
+    {
+        var at = e.GetCurrentPoint(_over).Position;
+        bool isOver = e.Pointer.PointerDeviceType != PointerDeviceType.Touch
+            && at.X >= 0 && at.Y >= 0 && at.X < _over.ActualWidth && at.Y < _over.ActualHeight;
+        if (isOver)
+        {
+            Start(e.Pointer);
+        }
+        else
+        {
+            Stop();
+        }
+        return isOver;
+    }
+
     private void Look()
     {
         if (_over.IsLoaded && MousePlace.IsOver(_over) != false)
