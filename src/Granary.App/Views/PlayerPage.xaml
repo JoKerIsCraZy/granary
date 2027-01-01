@@ -41,7 +41,8 @@
         </Border>
 
         <!-- The picture: a click plays or pauses, a double click toggles full screen. -->
-        <Grid x:Name="Surface" Background="Transparent" Tapped="OnSurfaceTapped" DoubleTapped="OnSurfaceDoubleTapped"
+        <Grid x:Name="Surface" Background="Transparent" Tapped="OnSurfaceTapped" PointerPressed="OnSurfacePressed"
+              PointerReleased="OnSurfaceReleased" PointerCanceled="OnSurfacePressLost" PointerCaptureLost="OnSurfacePressLost"
               Visibility="{x:Bind ShowsUndocked(IsDocked), Mode=OneWay}" />
 
         <!-- A channel's logo over its picture, under everything else of the player (PlayerPage.Channel.cs). -->
@@ -1322,17 +1323,7 @@
                             <TextBlock Text="{x:Bind t:AppText.Get('web.player.upNext.startsAfterCredits')}" FontSize="14" LineHeight="20" TextWrapping="Wrap"
                                        Foreground="{StaticResource SiloHudAshBrush}" Visibility="{x:Bind ViewModel.StartsAfterCredits, Mode=OneWay}" />
                             <StackPanel Orientation="Horizontal" Spacing="10" Visibility="{x:Bind ViewModel.IsNextUpCountingDown, Mode=OneWay}">
-                                <!-- The web's ring: 48 units drawn at 40 px, 20 in radius and 3 thick, emptying with the countdown from the top. -->
-                                <Grid Width="35.8" Height="35.8" Margin="2">
-                                    <Ellipse Stroke="#1FFFFFFF" StrokeThickness="2.5" />
-                                    <Ellipse Stroke="{StaticResource SiloHudLampBrush}" StrokeThickness="2.5" StrokeDashArray="41.89 41.89"
-                                             StrokeDashCap="Round" StrokeDashOffset="{x:Bind RingOffset(ViewModel.NextUpCountdownLeft), Mode=OneWay}"
-                                             RenderTransformOrigin="0.5,0.5">
-                                        <Ellipse.RenderTransform>
-                                            <RotateTransform Angle="-90" />
-                                        </Ellipse.RenderTransform>
-                                    </Ellipse>
-                                </Grid>
+                                <controls:CountdownRing Left="{x:Bind ViewModel.NextUpCountdownLeft, Mode=OneWay}" />
                                 <TextBlock Text="{x:Bind ViewModel.NextUpCountdownText, Mode=OneWay}" VerticalAlignment="Center" FontFamily="{StaticResource SiloFontSemiBold}"
                                            FontWeight="SemiBold" FontSize="14" Typography.NumeralAlignment="Tabular" Foreground="{StaticResource SiloHudPaperBrush}" />
                             </StackPanel>

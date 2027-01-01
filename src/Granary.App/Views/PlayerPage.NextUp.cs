@@ -198,9 +198,6 @@ public sealed partial class PlayerPage
     }
 
     // Instance methods because x:Bind function bindings call them on the page.
-    // The ring's dash is its circumference (2π·20 px) in stroke widths of 3 px; the offset hides what has run out.
-    public double RingOffset(double left) => (1 - left) * 41.89;
-
     public Thickness NextUpColumnMargin(PlayingNextLayout layout) => new(layout.ColumnStart, 0, layout.ColumnEnd, 0);
 
     // Beside the video the column reads from its left edge, in the middle of the player from its middle.

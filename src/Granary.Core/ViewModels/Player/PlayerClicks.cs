@@ -9,10 +9,35 @@ namespace Granary.Core.ViewModels.Player;
 public sealed class PlayerClicks(TimeProvider time)
 {
     private Click? _first;
+    private uint? _pressed;
 
     // A pair this class told: not acted on yet, or acted on at a time, after which WinUI may still report the same pair.
     private bool _isPairTold;
     private long? _pairTakenAt;
+
+    /// <summary>The left button, or a pen, went down on the picture.</summary>
+    public void Press(uint pointer) => _pressed = pointer;
+
+    /// <summary>
+    /// It went up over the picture: true when it also went down there, which makes a click, as in the web's player. WinUI's
+    /// own tap is none once the mouse moved a few pixels between the two, so a click made while reaching for the picture did
+    /// nothing.
+    /// </summary>
+    public bool Release(uint pointer)
+    {
+        bool isClick = _pressed == pointer;
+        Drop(pointer);
+        return isClick;
+    }
+
+    /// <summary>The press was taken away, by another window for one: its release is no click.</summary>
+    public void Drop(uint pointer)
+    {
+        if (_pressed == pointer)
+        {
+            _pressed = null;
+        }
+    }
 
     /// <summary>
     /// A click on the picture at <paramref name="x"/>, <paramref name="y"/> on the screen. True when it is the second of a

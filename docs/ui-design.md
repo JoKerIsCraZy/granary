@@ -3356,7 +3356,8 @@ the previous page. An unsupported, encrypted or damaged file offers a retry and 
   pen) and how far the mouse went while the cursor showed.
 
 - **Mouse**: a click on the picture plays or pauses (after 250 ms, so a double click does not), a double
-  click toggles full screen. On touch a tap shows or hides the controls.
+  click toggles full screen. Press and release make the click, however far the mouse moves between them, as in the web's
+  player; WinUI's own tap is lost after a few pixels. On touch a tap shows or hides the controls.
 - **Keyboard** (the web player's map, docs/api-contract.md 13.5): Space and K play/pause, F full screen (the window's,
   as F11, which works everywhere),
   P the mini view, Esc turns away an intro pill, else closes the marker panel, else leaves full screen or the mini
