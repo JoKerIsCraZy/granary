@@ -53,6 +53,7 @@ public sealed partial class LibraryViewModel : ObservableObject
     private readonly ViewerStateChanges? _changes;
     private readonly EpisodeSpoilerSettings? _spoilers;
     private readonly LibraryTabs? _tabs;
+    private readonly KeptLibraryAnswers? _kept;
     private (string? ServerId, string? ProfileId, string? LibraryId)? _loaded;
     private DateTimeOffset _loadedAt;
     private long _rowsVersion;
@@ -74,7 +75,8 @@ public sealed partial class LibraryViewModel : ObservableObject
         ILogger<LibraryViewModel> logger,
         ViewerStateChanges? changes = null,
         LibraryTabs? tabs = null,
-        EpisodeSpoilerSettings? spoilers = null)
+        EpisodeSpoilerSettings? spoilers = null,
+        KeptLibraryAnswers? kept = null)
     {
         _session = session;
         _catalog = catalog;
@@ -87,13 +89,15 @@ public sealed partial class LibraryViewModel : ObservableObject
         _changes = changes;
         _tabs = tabs;
         _spoilers = spoilers;
-        Recommended = new LibraryRowsViewModel(catalog, navigation, logger, () => _spoilers?.Shown ?? EpisodeSpoilers.Off);
-        Browse = new LibraryBrowseViewModel(catalog, images, logger);
+        _kept = kept;
+        ILibraryCatalog titles = kept is null ? catalog : kept;
+        Recommended = new LibraryRowsViewModel(titles, navigation, logger, () => _spoilers?.Shown ?? EpisodeSpoilers.Off);
+        Browse = new LibraryBrowseViewModel(titles, images, logger);
         // The grid's sort and filters are remembered with the tab, per server, profile and library.
         Browse.Remember = state => _tabs is not null && _server is { } shown && _library is { } library
             ? _tabs.RememberBrowseAsync(shown.Id, _session.ProfileId, library.Id, state)
             : Task.CompletedTask;
-        Shuffle = new ShuffleAction(session, pages, navigation, logger, message => ShuffleMessage = message);
+        Shuffle = new ShuffleAction(session, pages, navigation, logger, message => ShuffleMessage = message, kept);
         Collections = new LibraryCollectionsViewModel(pages, catalog, images, logger);
         Collections.PropertyChanged += (_, e) =>
         {
@@ -236,7 +240,11 @@ public sealed partial class LibraryViewModel : ObservableObject
     }
 
     [RelayCommand]
-    private Task RetryAsync() => LoadAsync(LibraryId);
+    private Task RetryAsync()
+    {
+        _kept?.Forget();
+        return LoadAsync(LibraryId);
+    }
 
     /// <summary>Opens a title of a grid; takes its <see cref="MediaCard"/>.</summary>
     [RelayCommand]
@@ -272,13 +280,15 @@ public sealed partial class LibraryViewModel : ObservableObject
         State = LibraryLoadState.Loading;
         try
         {
-            var libraries = await _libraries.ListAsync(server.BaseUri, token);
+            // The sidebar's list, which led here; a library that is not on it may be a new one.
+            var library = _kept?.Libraries(server.BaseUri)?.Items.FirstOrDefault(l => l.Id == libraryId)
+                ?? (await _libraries.ListAsync(server.BaseUri, token)).Items.FirstOrDefault(l => l.Id == libraryId);
             if (token.IsCancellationRequested)
             {
                 return;
             }
             // One the profile hid is not there for it, as on the web, whatever link led here.
-            if (libraries.Items.FirstOrDefault(l => l.Id == libraryId) is not { } library)
+            if (library is null)
             {
                 State = LibraryLoadState.Unavailable;
                 return;

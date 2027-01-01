@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using Granary.App.Controls;
 using Granary.App.Services;
 using Granary.App.Views;
@@ -267,12 +268,18 @@ public sealed partial class MainWindow : Window
         int index = items.IndexOf(LibrariesHeader) + 1;
         foreach (var library in Sidebar.Libraries)
         {
-            items.Insert(index++, new NavigationViewItem
+            var item = new NavigationViewItem
             {
                 Content = library.Name,
                 Tag = LibraryTagPrefix + library.Id,
                 Icon = new FontIcon { Glyph = LibraryGlyph(library.Type) },
-            });
+            };
+            // The viewer is about to open it.
+            item.PointerEntered += (_, _) => _ = Ahead.PointAtAsync(PointedBy.Pointer, library.Id, Scale);
+            item.PointerExited += (_, _) => Ahead.PointAway(PointedBy.Pointer, library.Id);
+            item.GotFocus += (_, _) => _ = Ahead.PointAtAsync(PointedBy.Focus, library.Id, Scale);
+            item.LostFocus += (_, _) => Ahead.PointAway(PointedBy.Focus, library.Id);
+            items.Insert(index++, item);
         }
         ArrangeSections();
         ShowEntries();
@@ -446,6 +453,7 @@ public sealed partial class MainWindow : Window
         {
             var limit = Task.Delay(StartupLimit);
             var ready = StartupReadyAsync(started);
+            _ = PrepareLibrariesOnceAsync(ready);
             await SplashMark.PlayIntroAsync();
             if (!ready.IsCompleted && !limit.IsCompleted)
             {
@@ -468,6 +476,39 @@ public sealed partial class MainWindow : Window
         // Updates are looked for once the app shows, so the first page's requests go first.
         await Updates.RunAsync(_updatesRun.Token);
     }
+
+    // The first libraries load behind the intro, after the first page has all it asked for.
+    private async Task PrepareLibrariesOnceAsync(Task ready)
+    {
+        await ready;
+        await LibrariesReadAsync();
+        // In the order the sidebar shows them, which the viewer may have changed.
+        var shown = Navigation.MenuItems.OfType<NavigationViewItem>().Where(IsLibraryItem).Select(item => ((string)item.Tag)[LibraryTagPrefix.Length..]);
+        await Ahead.PrepareAsync(shown.Take(LibraryAhead.AtStart).ToList(), Scale);
+    }
+
+    // The sidebar reads its libraries by itself, and at a first start only once someone signed in.
+    private async Task LibrariesReadAsync()
+    {
+        var read = new TaskCompletionSource();
+        void OnChanged(object? sender, PropertyChangedEventArgs e)
+        {
+            if (e.PropertyName == nameof(SidebarViewModel.AreLibrariesLoaded) && Sidebar.AreLibrariesLoaded)
+            {
+                read.TrySetResult();
+            }
+        }
+        Sidebar.PropertyChanged += OnChanged;
+        if (!Sidebar.AreLibrariesLoaded)
+        {
+            await read.Task;
+        }
+        Sidebar.PropertyChanged -= OnChanged;
+    }
+
+    private static LibraryAhead Ahead => App.Services.GetRequiredService<LibraryAhead>();
+
+    private double Scale => Root.XamlRoot?.RasterizationScale ?? 1;
 
     // The page's own load reports its failures; the start screen only waits for it, done or not.
     private async Task StartupReadyAsync(Task started)

@@ -4,6 +4,7 @@ using Granary.Core.Abstractions;
 using Granary.Core.Api;
 using Granary.Core.Api.Auth;
 using Granary.Core.Api.Ebooks;
+using Granary.Core.Playback;
 using Granary.Core.ViewModels.Reader;
 using Granary.Tests.Browse;
 using Granary.Tests.Fakes;
@@ -56,7 +57,10 @@ public sealed partial class ReaderTests
         return reply;
     }
 
-    private ReaderViewModel NewReader() => new(_session, new ImmediateDispatcher(), _server.Catalog, new EbookApi(_server.Http, _time), _time);
+    private readonly ViewerStateChanges _changes = new(new PlaybackStops());
+
+    private ReaderViewModel NewReader() =>
+        new(_session, new ImmediateDispatcher(), _server.Catalog, new EbookApi(_server.Http, _time), _time, _changes);
 
     private async Task<ReaderViewModel> OpenAsync(string? fileId = null)
     {
@@ -206,6 +210,44 @@ public sealed partial class ReaderTests
         var closed = _server.To(Progress)[^1];
         using var flushed = JsonDocument.Parse(closed.Body!);
         Assert.Equal(_time.GetUtcNow(), flushed.RootElement.GetProperty("updated_at").GetDateTimeOffset());
+    }
+
+    [Fact]
+    public async Task ReadingOnMakesTheRowsStaleOnceTheBookCloses()
+    {
+        var vm = await OpenAsync();
+        vm.Move(.64);
+        await vm.FlushAsync();
+        Assert.Equal(0, _changes.Version);
+
+        await vm.CloseAsync();
+
+        Assert.Equal(1, _changes.Version);
+    }
+
+    [Fact]
+    public async Task ReadingOnCountsAlsoWhenTheReaderIsRefusedBeforeItCloses()
+    {
+        var vm = await OpenAsync();
+        vm.Move(.64);
+        await vm.FlushAsync();
+        _server.Map(Config, _ => BrowseFakeSilo.Problem(403, "denied"));
+        vm.ChangeSettings(vm.Settings with { FontSize = 140 });
+
+        await vm.FlushAsync();
+        await vm.CloseAsync();
+
+        Assert.Equal(1, _changes.Version);
+    }
+
+    [Fact]
+    public async Task ABookOnlyLookedAtLeavesTheRowsAlone()
+    {
+        var vm = await OpenAsync();
+
+        await vm.CloseAsync();
+
+        Assert.Equal(0, _changes.Version);
     }
 
     [Fact]

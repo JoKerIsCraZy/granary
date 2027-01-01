@@ -16,7 +16,7 @@ namespace Granary.Core.ViewModels;
 /// are fetched on their own, at most <see cref="MaxConcurrentHydrations"/> at once, as Android does. Continue Watching and Next
 /// Up blur an unwatched episode's still as the profile's <paramref name="spoilers"/> say (<see cref="ShowSpoilers"/>).
 /// </summary>
-public sealed partial class LibraryRowsViewModel(CatalogApi catalog, INavigationService navigation, ILogger logger, Func<EpisodeSpoilers>? spoilers = null)
+public sealed partial class LibraryRowsViewModel(ILibraryCatalog catalog, INavigationService navigation, ILogger logger, Func<EpisodeSpoilers>? spoilers = null)
     : ObservableObject
 {
     public const int MaxConcurrentHydrations = 4;

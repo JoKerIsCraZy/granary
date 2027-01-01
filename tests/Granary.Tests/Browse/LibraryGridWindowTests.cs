@@ -5,6 +5,8 @@ using System.Text;
 using System.Web;
 using Granary.Core.Api;
 using Granary.Core.Api.Catalog;
+using Granary.Core.Auth;
+using Granary.Core.Playback;
 using Granary.Core.ViewModels;
 using Granary.Core.ViewModels.Cards;
 using Granary.Tests.Auth;
@@ -181,6 +183,21 @@ public sealed class LibraryGridWindowTests
     }
 
     [Fact]
+    public async Task ARefusedCursorOfAShortFirstPage_StartsTheListingOver_Once()
+    {
+        var listing = new Listing(300);
+        listing.ShortAt(0, 40);
+        listing.FailOnce(40, ScriptedSilo.Problem(400, ProblemCodes.InvalidCursor));
+        var grid = new LibraryGridViewModel(Kept(listing), _logs.For<LibraryGridViewModel>());
+
+        await grid.StartAsync(ScriptedSilo.Base, Query);
+
+        Assert.True(grid.IsReady);
+        // Not the kept page with the refused cursor.
+        Assert.Equal(2, listing.Queries.Count(q => q == FirstQuery));
+    }
+
+    [Fact]
     public async Task AShortPage_WithMoreToFollow_IsCompletedFromItsOwnCursor()
     {
         var listing = new Listing(1000);
@@ -194,6 +211,38 @@ public sealed class LibraryGridWindowTests
         Assert.Contains(FirstQuery + "&cursor=n640&skip_total=true", listing.Queries);
         Assert.Equal("T0659", grid.Cards[659].Title);
         Assert.Equal("T0660", grid.Cards[660].Title);
+    }
+
+    [Fact]
+    public async Task FarDown_NothingIsKept_NotEvenTheRestOfAShortPage()
+    {
+        var listing = new Listing(1000);
+        listing.ShortAt(600, 40);
+        var kept = Kept(listing);
+        for (int visit = 0; visit < 2; visit++)
+        {
+            var grid = new LibraryGridViewModel(kept, _logs.For<LibraryGridViewModel>());
+            await grid.StartAsync(ScriptedSilo.Base, Query);
+            grid.ShowViewport(new GridViewport(600, 629, 604, IsAtEnd: false));
+            await AuthPipeline.Eventually(() => IsLoaded(grid, 540, 719));
+        }
+
+        Assert.Equal(1, listing.Queries.Count(query => query == FirstQuery));
+        Assert.Equal(2, listing.Queries.Count(query => query == FirstQuery + "&cursor=n640&skip_total=true"));
+    }
+
+    [Fact]
+    public async Task ARefusedCursor_StartsOverWithFreshAnswers()
+    {
+        var listing = new Listing(1000);
+        listing.FailOnce(540, ScriptedSilo.Problem(400, ProblemCodes.InvalidCursor));
+        var grid = new LibraryGridViewModel(Kept(listing), _logs.For<LibraryGridViewModel>());
+        await grid.StartAsync(ScriptedSilo.Base, Query);
+
+        grid.ShowViewport(new GridViewport(600, 629, 604, IsAtEnd: false));
+        await AuthPipeline.Eventually(() => listing.Queries.Count(query => query == FirstQuery) == 2);
+
+        Assert.Equal(2, listing.Queries.Count(query => query == FirstQuery));
     }
 
     [Fact]
@@ -361,8 +410,13 @@ public sealed class LibraryGridWindowTests
     private static bool IsLoaded(LibraryGridViewModel grid, int first, int last) =>
         grid.Cards.Count > last && Enumerable.Range(first, last - first + 1).All(i => !grid.Cards[i].IsPlaceholder);
 
-    private LibraryGridViewModel Grid(Listing listing) =>
-        new(new CatalogApi(new SiloHttp(new HttpClient(new Handler(listing.RespondAsync)))), _logs.For<LibraryGridViewModel>());
+    private LibraryGridViewModel Grid(Listing listing) => new(Catalog(listing), _logs.For<LibraryGridViewModel>());
+
+    private static KeptLibraryAnswers Kept(Listing listing) =>
+        new(Catalog(listing), new FakeSessionManager { State = SessionState.Ready, ActiveServer = ScriptedSilo.Server, ProfileId = "7" },
+            new ViewerStateChanges(new PlaybackStops()), new ManualTimeProvider());
+
+    private static CatalogApi Catalog(Listing listing) => new(new SiloHttp(new HttpClient(new Handler(listing.RespondAsync))));
 
     /// <summary>
     /// Numbered titles behind <c>GET /api/v2/catalog</c>, paged as the server pages them: by a page's cursor ("n" and

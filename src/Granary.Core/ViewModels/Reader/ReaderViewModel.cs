@@ -5,13 +5,15 @@ using Granary.Core.Api;
 using Granary.Core.Api.Catalog;
 using Granary.Core.Api.Ebooks;
 using Granary.Core.Auth;
+using Granary.Core.Playback;
 using Granary.Core.Reader;
 using Granary.Core.Texts;
 
 namespace Granary.Core.ViewModels.Reader;
 
 /// <summary>One reader visit. File changes keep the profile, while a change of profile clears the entire private document.</summary>
-public sealed partial class ReaderViewModel(ISessionManager session, IUiDispatcher ui, CatalogApi catalog, EbookApi api, TimeProvider clock)
+public sealed partial class ReaderViewModel(ISessionManager session, IUiDispatcher ui, CatalogApi catalog, EbookApi api, TimeProvider clock,
+    ViewerStateChanges? changes = null)
     : ObservableObject
 {
     private CancellationTokenSource? _visit;
@@ -19,6 +21,8 @@ public sealed partial class ReaderViewModel(ISessionManager session, IUiDispatch
     private EbookCapability? _capability;
     private EbookProgress? _saved;
     private bool _canSaveProgress;
+    // The server took a position the viewer moved to on this visit.
+    private bool _readOn;
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(Ready))]
@@ -305,6 +309,7 @@ public sealed partial class ReaderViewModel(ISessionManager session, IUiDispatch
         _capability = null;
         visit?.Cancel();
         visit?.Dispose();
+        bool readOn = _readOn;
         ResetSync();
         DropBook();
         Series = [];
@@ -313,5 +318,10 @@ public sealed partial class ReaderViewModel(ISessionManager session, IUiDispatch
         Title = "";
         Busy = false;
         Warning = "";
+        if (readOn)
+        {
+            // Continue Reading and the progress on the cards. Once for the visit, however it ended, not with every save.
+            changes?.Report();
+        }
     }
 }

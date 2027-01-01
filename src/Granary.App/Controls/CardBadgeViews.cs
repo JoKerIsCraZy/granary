@@ -22,8 +22,9 @@ internal enum BadgeRail
 
 /// <summary>How a badge is drawn apart from what it says.</summary>
 /// <param name="TextScale">Windows' text size, within the web's limit.</param>
+/// <param name="Density">The screen's pixels in one of the web's.</param>
 /// <param name="WordmarkScale">How far an icon that is a word shrinks to its room.</param>
-internal readonly record struct BadgeForm(OverlayPreset Preset, double TextScale, BadgeRail Rail, BadgeFit Fit, double WordmarkScale = 1);
+internal readonly record struct BadgeForm(OverlayPreset Preset, double TextScale, double Density, BadgeRail Rail, BadgeFit Fit, double WordmarkScale = 1);
 
 /// <summary>
 /// Draws a card badge in the profile's style, at the web's 185 px reference poster (its <c>OverlayBadge.tsx</c>): the fill,
@@ -46,6 +47,8 @@ internal static class CardBadgeViews
     private const double LucideStroke = 2;
     // Decoded a little larger than shown: a poster wider than the web's scales its badges up.
     private const double DecodeScale = 1.5;
+    // The style picker's badges, fine enough for any screen: they do not know theirs as they are made.
+    private const double SampleDensity = 2;
     // Widths kept before they are measured anew; a library says the same few words on every card.
     private const int MostWidths = 2000;
 
@@ -82,6 +85,8 @@ internal static class CardBadgeViews
         ["atmos"] = (40.0 / 12, 9.0 / 12, 56),
         ["av1"] = (24.0 / 12, 10.0 / 12, 0),
     };
+
+    private static readonly FontFamily GlyphFont = new("Segoe Fluent Icons,Segoe MDL2 Assets");
 
     // The web's marks are in the system's font, not the app's.
     private static readonly FontFamily SystemFont = new("Segoe UI");
@@ -122,8 +127,8 @@ internal static class CardBadgeViews
     /// A top left badge as it fits beside the watch status in <paramref name="room"/>: itself, perhaps tighter, the parts of a
     /// combined one each on its own line, or nothing (<see cref="TopBadgeFit"/>).
     /// </summary>
-    public static IEnumerable<(CardBadge Badge, BadgeForm Form)> Fitted(CardBadge badge, OverlayPreset preset, double textScale, double room,
-        bool isPart = false)
+    public static IEnumerable<(CardBadge Badge, BadgeForm Form)> Fitted(CardBadge badge, OverlayPreset preset, double textScale, double density,
+        double room, bool isPart = false)
     {
         var parts = PartsOf(badge, preset, textScale) with
         {
@@ -131,7 +136,7 @@ internal static class CardBadgeViews
             CanStackRating = !isPart && badge.Score is not null && (badge.Mark is not null || badge.Image is not null),
         };
         var fit = badge.ValueImage is not null ? new BadgeFit(BadgeFitKind.Single) : TopBadgeFit.Fit(parts, room);
-        var form = new BadgeForm(preset, textScale, BadgeRail.None, fit);
+        var form = new BadgeForm(preset, textScale, density, BadgeRail.None, fit);
         switch (fit.Kind)
         {
             case BadgeFitKind.Single when fit.ShrinksWordmark && parts.Text == 0:
@@ -143,7 +148,7 @@ internal static class CardBadgeViews
             case BadgeFitKind.Split:
                 for (int i = 0; i < badge.Lines.Count; i++)
                 {
-                    foreach (var part in Fitted(badge.Line(i), preset, textScale, room, isPart: true))
+                    foreach (var part in Fitted(badge.Line(i), preset, textScale, density, room, isPart: true))
                     {
                         yield return part;
                     }
@@ -165,7 +170,7 @@ internal static class CardBadgeViews
     public static FrameworkElement Sample(OverlayPresetId id)
     {
         var badge = new CardBadge("sample", "4K", OverlayPosition.TopLeft, null, id == OverlayPresetId.Vibrant ? "#f5c518" : null);
-        return Reuse(null, badge, new BadgeForm(OverlayPreset.Of(id), 1, BadgeRail.None, new BadgeFit(BadgeFitKind.Single)), _ => { }).View;
+        return Reuse(null, badge, new BadgeForm(OverlayPreset.Of(id), 1, SampleDensity, BadgeRail.None, new BadgeFit(BadgeFitKind.Single)), _ => { }).View;
     }
 
     public static SolidColorBrush Brush(BadgeColor color)
@@ -258,129 +263,43 @@ internal static class CardBadgeViews
         public BadgeView Make(BadgeLook look) =>
             new(badge.ValueImage is { } whole ? Picture(whole, _preset.ValueImageHeight, badge.Text) : Framed(), look, _labels, badge.Text);
 
-        private FrameworkElement Framed()
+        private BadgePanel Framed()
         {
             bool isStacked = form.Fit.Kind == BadgeFitKind.StackRating;
-            double gap = form.Fit.IsCompact || isStacked ? Math.Min(TopBadgeFit.CompactIconGap, _preset.IconGap) : _preset.IconGap;
-            var (content, height) = isStacked ? Stacked(gap) : InOneLine(gap);
-            double paddingX = form.Fit.IsCompact || isStacked ? Math.Min(TopBadgeFit.CompactPaddingX, _preset.PaddingX) : _preset.PaddingX;
+            bool isTight = form.Fit.IsCompact || isStacked;
+            double gap = isTight ? Math.Min(TopBadgeFit.CompactIconGap, _preset.IconGap) : _preset.IconGap;
             var (left, right) = SideBorders(badge, _preset, form.Rail);
-            // As the web, whose fill lies under the border too: a see-through white edge lightens it.
-            height += (_preset.PaddingY + _preset.BorderWidth) * 2;
-            double radius = Math.Min(_preset.CornerRadius ?? height, height / 2);
-            var frame = new Border
+            var panel = new BadgePanel(_preset, _colors, form.Rail, left, right, form.Density)
             {
-                Child = content,
-                Background = Brush(_colors.Fill),
-                BackgroundSizing = BackgroundSizing.OuterBorderEdge,
-                BorderBrush = EdgeBrush(left),
-                BorderThickness = new Thickness(left, _preset.BorderWidth, right, _preset.BorderWidth),
-                Padding = new Thickness(paddingX, _preset.PaddingY, paddingX, _preset.PaddingY),
-                CornerRadius = Corners(radius),
+                PaddingX = isTight ? Math.Min(TopBadgeFit.CompactPaddingX, _preset.PaddingX) : _preset.PaddingX,
+                Gap = gap,
                 UseLayoutRounding = false,
             };
-            return _preset.BoxShadow is { } shadow ? Raised(frame, shadow, radius) : frame;
-        }
-
-        private CornerRadius Corners(double radius) =>
-            new(form.Rail == BadgeRail.Left ? 0 : radius, form.Rail == BadgeRail.Right ? 0 : radius, form.Rail == BadgeRail.Right ? 0 : radius,
-                form.Rail == BadgeRail.Left ? 0 : radius);
-
-        // One colour all round; with both a mark on the left and a border of the profile's own, the mark's up to its width.
-        private Brush EdgeBrush(double left)
-        {
-            if (_colors.LeftBorder is not { } mark || form.Rail == BadgeRail.Left)
+            if (isStacked)
             {
-                return Brush(_colors.Border);
+                panel.Hold(Stacked(gap), [], wordsFill: false);
             }
-            if (_preset.BorderWidth == 0)
+            else
             {
-                return Brush(mark);
+                panel.Hold(Media(), badge.Text.Length > 0 ? [.. Label()] : [], wordsFill: !badge.IsScoreOnly && _condensed >= 1);
             }
-            var color = Brush(mark).Color;
-            var rest = Brush(_colors.Border).Color;
-            var brush = new LinearGradientBrush { MappingMode = BrushMappingMode.Absolute, StartPoint = new Point(0, 0), EndPoint = new Point(left * 2, 0) };
-            brush.GradientStops.Add(new GradientStop { Color = color, Offset = 0.5 });
-            brush.GradientStops.Add(new GradientStop { Color = rest, Offset = 0.5 });
-            return brush;
-        }
-
-        // The shadow as three rings round the badge, each as dark as the web's blur is in its middle: cards show badges by the
-        // hundred, and a blur of its own for each would have to be drawn again on every frame a grid scrolls.
-        private static Grid Raised(Border frame, BadgeShadow shadow, double radius)
-        {
-            const int Rings = 3;
-            double width = (shadow.Blur + shadow.Down) / Rings;
-            var raised = new Grid { UseLayoutRounding = false };
-            for (int i = 0; i < Rings; i++)
-            {
-                double outer = -shadow.Down + width * (i + 1);
-                raised.Children.Add(new Border
-                {
-                    Margin = new Thickness(-outer, shadow.Down - outer, -outer, -shadow.Down - outer),
-                    BorderThickness = new Thickness(width),
-                    BorderBrush = Brush(shadow.Color with { A = (byte)(shadow.Color.A * Falloff((outer - width / 2) / (shadow.Blur / 2))) }),
-                    CornerRadius = new CornerRadius(Math.Max(0, radius + outer)),
-                    UseLayoutRounding = false,
-                });
-            }
-            raised.Children.Add(frame);
-            return raised;
-        }
-
-        // How much of a blurred edge's darkness is left this many deviations outside it: a half on the edge itself.
-        private static double Falloff(double deviations) => 1 / (1 + Math.Exp(1.7 * deviations));
-
-        // The icon, image or chip, then the word, which takes the width left and ends in an ellipsis when that is short.
-        private (FrameworkElement Content, double Height) InOneLine(double gap)
-        {
-            var line = new Grid { ColumnSpacing = gap, VerticalAlignment = VerticalAlignment.Center, UseLayoutRounding = false };
-            double height = 0;
-            if (Media(out double mediaHeight) is { } media)
-            {
-                Add(GridLength.Auto, media);
-                height = mediaHeight;
-            }
-            if (badge.Text.Length > 0)
-            {
-                Add(badge.IsScoreOnly || _condensed < 1 ? GridLength.Auto : new GridLength(1, GridUnitType.Star), [.. Label()]);
-                height = Math.Max(height, Font);
-            }
-            return (line, height);
-
-            void Add(GridLength width, params UIElement[] parts)
-            {
-                int column = line.ColumnDefinitions.Count;
-                line.ColumnDefinitions.Add(new ColumnDefinition { Width = width });
-                foreach (var part in parts)
-                {
-                    Grid.SetColumn((FrameworkElement)part, column);
-                    line.Children.Add(part);
-                }
-            }
+            return panel;
         }
 
         // A rating's source over its score.
-        private (FrameworkElement Content, double Height) Stacked(double gap)
+        private StackPanel Stacked(double gap)
         {
             var lines = new StackPanel { Spacing = gap, UseLayoutRounding = false };
-            double height = Font;
-            FrameworkElement? source = Media(out double sourceHeight);
-            if (source is null && badge.Mark is { } mark)
-            {
-                source = InOneCell(Words(mark));
-                sourceHeight = Font;
-            }
+            var source = Media() ?? (badge.Mark is { } mark ? InOneCell(Words(mark)) : null);
             if (source is not null)
             {
                 source.HorizontalAlignment = HorizontalAlignment.Center;
                 lines.Children.Add(source);
-                height += gap + sourceHeight;
             }
             var score = InOneCell(Words(badge.Score!));
             score.HorizontalAlignment = HorizontalAlignment.Center;
             lines.Children.Add(score);
-            return (lines, height);
+            return lines;
         }
 
         private static Grid InOneCell(IEnumerable<TextBlock> words)
@@ -393,22 +312,11 @@ internal static class CardBadgeViews
             return cell;
         }
 
-        private FrameworkElement? Media(out double height)
-        {
-            height = IconSize;
-            if (badge.Image is { } image)
-            {
-                return Picture(image, IconSize, "");
-            }
-            if (badge.Chip is { } chip)
-            {
-                height = Font * (1 + ChipPaddingY * 2);
-                return Chip(chip);
-            }
-            var icon = badge.IconId is { } id ? Icon(id) : null;
-            height = icon is null ? 0 : height;
-            return icon;
-        }
+        private FrameworkElement? Media() =>
+            badge.Image is { } image ? Picture(image, IconSize, "")
+            : badge.Chip is { } chip ? Chip(chip)
+            : badge.IconId is { } id ? Icon(id)
+            : null;
 
         private Border Chip(string source)
         {
@@ -433,14 +341,18 @@ internal static class CardBadgeViews
             double size = IconSize;
             if (Glyphs.TryGetValue(icon, out string? glyph))
             {
-                return new FontIcon
+                // As a FontIcon draws it, without the two elements that makes around it.
+                var sign = new TextBlock
                 {
-                    Glyph = glyph,
+                    Text = glyph,
+                    FontFamily = GlyphFont,
                     FontSize = size,
                     Foreground = ink,
                     IsTextScaleFactorEnabled = false,
                     VerticalAlignment = VerticalAlignment.Center,
                 };
+                AutomationProperties.SetAccessibilityView(sign, AccessibilityView.Raw);
+                return sign;
             }
             if (Wordmarks.TryGetValue(icon, out var mark) && CardBadges.WordmarkOf(icon) is { } word)
             {

@@ -18,13 +18,16 @@ namespace Granary.Core.ViewModels;
 /// jump far down does not wait for the titles before it. The query carries the image parameters, which every page
 /// keeps because cursors are bound to them.
 /// </summary>
-public sealed partial class LibraryGridViewModel(CatalogApi catalog, ILogger logger) : ObservableObject
+public sealed partial class LibraryGridViewModel(ILibraryCatalog catalog, ILogger logger) : ObservableObject
 {
     /// <summary>Titles per page when the query names none, as the web client asks for.</summary>
     public const int DefaultPageSize = 60;
 
     // Pages loaded on either side of the ones in view, so a scroll finds its titles there.
     private const int BufferPages = 1;
+
+    // The pages a large window shows as the listing opens: kept for the next visit, where the catalog keeps answers.
+    private const int TopPages = 3;
 
     // A page that came back short with more to follow is completed from its own cursor, this many times at most.
     private const int MaxFills = 3;
@@ -284,13 +287,19 @@ public sealed partial class LibraryGridViewModel(CatalogApi catalog, ILogger log
         try
         {
             first = await catalog.BrowseAsync(server, listing.WithCursor(null), token);
-            read = await CompleteAsync(server, listing, first, token);
+            read = await CompleteAsync(catalog.BrowseAsync, server, listing, first, token);
         }
         catch (Exception ex) when (LibraryErrors.IsExpected(ex))
         {
             if (token.IsCancellationRequested)
             {
                 // A newer listing replaced this one; its state is not this one's to set.
+                return;
+            }
+            if (ex is SiloApiException { Code: ProblemCodes.InvalidCursor } && !_restartedForCursor)
+            {
+                // A short first page that was kept, whose cursor no longer counts.
+                await StartOverAsync(server, listing);
                 return;
             }
             logger.LogWarning(ex, "Could not load the first page of a library grid");
@@ -397,8 +406,8 @@ public sealed partial class LibraryGridViewModel(CatalogApi catalog, ILogger log
             : listing.AtPosition(_windowCursor, page * _pageSize);
         try
         {
-            var result = await catalog.BrowseAsync(server, query, load.Token);
-            var read = await CompleteAsync(server, listing, result, load.Token);
+            Func<Uri, CatalogQuery, CancellationToken, Task<CatalogBrowseCollection>> browse = page < TopPages ? catalog.BrowseAsync : catalog.BrowseOnceAsync;
+            var read = await CompleteAsync(browse, server, listing, await browse(server, query, load.Token), load.Token);
             lock (_gate)
             {
                 if (IsCurrent(page, load))
@@ -422,11 +431,7 @@ public sealed partial class LibraryGridViewModel(CatalogApi catalog, ILogger log
             }
             if (startOver)
             {
-                // The listing changed under its window cursor: start over from page one, once.
-                logger.LogInformation("A catalog cursor was refused; the listing starts over");
-                _restartedForCursor = true;
-                ListingChanged?.Invoke(this, EventArgs.Empty);
-                await BeginAsync(server, listing);
+                await StartOverAsync(server, listing);
             }
         }
         catch (Exception ex)
@@ -440,6 +445,16 @@ public sealed partial class LibraryGridViewModel(CatalogApi catalog, ILogger log
                 }
             }
         }
+    }
+
+    // The listing changed under its cursor: from page one again, once, and not from what was kept of it.
+    private Task StartOverAsync(Uri server, CatalogQuery listing)
+    {
+        logger.LogInformation("A catalog cursor was refused; the listing starts over");
+        _restartedForCursor = true;
+        catalog.Forget();
+        ListingChanged?.Invoke(this, EventArgs.Empty);
+        return BeginAsync(server, listing);
     }
 
     private void Fail(PageLoad load, Exception ex)
@@ -460,7 +475,8 @@ public sealed partial class LibraryGridViewModel(CatalogApi catalog, ILogger log
     /// A page may come back short with more to follow: its remaining places come from its own cursor, a few times at most.
     /// Titles beyond the page belong to the next one, which loads on its own.
     /// </summary>
-    private async Task<PageRead> CompleteAsync(Uri server, CatalogQuery listing, CatalogBrowseCollection result, CancellationToken cancellationToken)
+    private async Task<PageRead> CompleteAsync(Func<Uri, CatalogQuery, CancellationToken, Task<CatalogBrowseCollection>> browse, Uri server,
+        CatalogQuery listing, CatalogBrowseCollection result, CancellationToken cancellationToken)
     {
         if (result.Items.Count >= _pageSize || result.NextCursor is null)
         {
@@ -471,7 +487,7 @@ public sealed partial class LibraryGridViewModel(CatalogApi catalog, ILogger log
         string? next = result.NextCursor;
         for (int fill = 0; fill < MaxFills && next is not null && items.Count < _pageSize; fill++)
         {
-            var more = await catalog.BrowseAsync(server, listing.WithCursor(next) with { SkipTotal = true }, cancellationToken);
+            var more = await browse(server, listing.WithCursor(next) with { SkipTotal = true }, cancellationToken);
             int room = _pageSize - items.Count;
             items.AddRange(more.Items.Take(room));
             if (more.Items.Count > room)

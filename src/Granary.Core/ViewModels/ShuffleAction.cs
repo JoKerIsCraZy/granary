@@ -16,7 +16,7 @@ namespace Granary.Core.ViewModels;
 /// The server decides whether the profile may shuffle it, and which title plays first.
 /// </summary>
 public sealed partial class ShuffleAction(ISessionManager session, LibraryPageApi? api, INavigationService navigation,
-    ILogger logger, Action<string> showMessage) : ObservableObject
+    ILogger logger, Action<string> showMessage, KeptLibraryAnswers? kept = null) : ObservableObject
 {
     private LibraryShuffleScope? _scope;
     private (string Entry, Uri Server, string Profile)? _owner;
@@ -53,7 +53,9 @@ public sealed partial class ShuffleAction(ISessionManager session, LibraryPageAp
         {
             try
             {
-                var answer = await api.GetShuffleCapabilityAsync(server.BaseUri, profileId, cancellationToken);
+                var answer = kept is null
+                    ? await api.GetShuffleCapabilityAsync(server.BaseUri, profileId, cancellationToken)
+                    : await kept.AskAsync(server.BaseUri, "shuffle " + profileId, stop => api.GetShuffleCapabilityAsync(server.BaseUri, profileId, stop), cancellationToken);
                 if (load != _load || cancellationToken.IsCancellationRequested || !IsCurrent(server.Id, server.BaseUri, profileId))
                 {
                     return;

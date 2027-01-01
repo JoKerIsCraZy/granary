@@ -694,6 +694,20 @@ was, with one entry for the series.
 - Only the shown season follows the viewer's state; the others are suspended until they show again.
 - The controls get their view models swapped, so every `x:Bind` through them is `Mode=OneWay`, commands included.
 
+## Libraries
+
+A library page reads the catalog through `ILibraryCatalog`. `KeptLibraryAnswers`, one for the whole app, answers with what
+was read up to 5 minutes ago for the same server and profile: the titles at the top of a listing, the letters, the filters,
+the rows, the rating sources, Shuffle and the sidebar's list of libraries. A kept answer is there without a wait, so a
+library opened again shows its titles in its first frame and sends nothing. What was kept goes with the first change to the
+viewer's state or the catalog (`ViewerStateChanges.Version`), with the session, with Retry and when the server refuses a
+cursor. An answer asked for before such a change is not kept either. Titles far down a listing and listings by rules are
+asked for each time.
+
+`LibraryAhead` reads a library before it is opened: the sidebar's first four once the first page is ready, behind the intro,
+and the one the pointer or the focus rests on. It opens a `LibraryViewModel` nobody sees, so tab, sort and filters are the
+ones the page will ask for, and queues the first pictures.
+
 ## Calendar airings
 
 The detail pages read the calendar (docs/api-contract.md 7.13) through `SeriesAirings`, one for the whole app: a season's
@@ -898,6 +912,12 @@ also walks all live XAML that .NET holds (the reference tracker), so its pause g
   (`CardBadgeViews.Reuse`), brushes are shared per colour, styles and brushes are looked up once, and its size,
   badge placement, subtitle style and caption colour are set only when they differ from the card before. Each new
   WinRT object would add memory pressure toward a blocking full collection (see Decoding above).
+- A badge's shape (fill, border, corners, shadow) is a picture that every badge of that shape shares (`BadgePlate` in Core
+  draws it, `BadgePlates` keeps it), stretched between its two ends to the badge's width; its icon and word are text on it, in
+  a panel of their own (`BadgePanel`). A library shows four badges a card, and WinUI draws every border with round corners
+  anew: as a `Border` with a `Grid` in it, badges took two thirds of the time a page of cards needs. The picture is made for
+  the screen's own pixels, and the badge's size and place are rounded to them, so its edges are as sharp as a border's.
+  Measured with 90 cards, their artwork left out: given other titles 103 to 53 ms, made anew 350 to 230 ms.
 - Thumbhashes are decoded on the thread pool when a list arrives (`Thumbhashes.Warm`, from `CardArtworkPrefetch`);
   the UI thread only makes the 32 px bitmap, and keeps the latest 256.
 - Repeaters make cards half a screen past the view on each side (`VerticalCacheLength`/`HorizontalCacheLength` 1, Home's
