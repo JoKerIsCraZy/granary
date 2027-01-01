@@ -290,16 +290,20 @@ public sealed class MediaProxyTests : IDisposable
     [Fact]
     public async Task AServerThatNeverAnswers_IsCutOffAfterAMinute()
     {
+        var asked = new TaskCompletionSource();
         var cancelled = new TaskCompletionSource();
         _answer = async (_, cancellationToken) =>
         {
             using var registration = cancellationToken.Register(() => cancelled.TrySetResult());
+            asked.TrySetResult();
             await Task.Delay(Timeout.Infinite, cancellationToken);
             return Text(HttpStatusCode.OK, "too late");
         };
         using var route = Open(Stream);
         var request = _player.GetAsync(route.LocalUrl, Cancellation);
         await _time.WaitForTimerAsync(Cancellation);
+        // The minute begins before the request goes out: one that ended first would never reach the server.
+        await asked.Task.WaitAsync(Cancellation);
 
         _time.Advance(TimeSpan.FromSeconds(60));
 
