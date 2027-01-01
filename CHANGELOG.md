@@ -33,8 +33,8 @@ release's section is what its update says it changes (docs/release.md).
 - **Silo's look** on more pages: Collections, Admin, Settings, page headings, the A–Z bar and the watched check.
 - **Profile pictures:** choose from every picture your Silo server has.
 - **Spoken language:** with none chosen, a title plays in its original language.
-- **Faster:** the start, pages, pictures and the first Play. Posters you just saw are sharp at once. The download is about
-  30 MB larger.
+- **Faster:** the start, pages, pictures and the first Play. Posters you just saw are sharp at once, and posters stay
+  sharp while you scroll. The download is about 30 MB larger.
 - **Seeking** with quick presses shows a preview and jumps once.
 
 ### Fixed

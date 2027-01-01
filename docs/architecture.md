@@ -880,8 +880,11 @@ scrolled out is given the next title, so what a card does per title is what scro
 also walks all live XAML that .NET holds (the reference tracker), so its pause grows with the cards alive.
 
 - A card shows a title in this order: the thumbhash's blur at once, its badges, its texts, then its artwork. While a
-  scroller moves fast the artwork waits (`ScrollMotion`); a card just made also waits for its first measure, so the
-  artwork is decoded at the height it shows (`DecodePixelHeight`), never a guess; a card whose width then changes by
+  scroller moves fast the artwork waits (`ScrollMotion`); fast is told by the area of cards that passes each second
+  (`ScrollPace`), not by pixels: a wide window brings 18 posters with each row, one 1,600 wide 8. Measured at 2,400 pixels
+  a second in a window 3,840 wide and at 5,000 in one 1,900 wide: every poster sharp, where 32 % and 11 % were at the old
+  limit of 1,500, and no more long frames. At 4,000 in the wide one the artwork would bring three times the frames over
+  50 ms. A card just made also waits for its first measure, so the artwork is decoded at the height it shows (`DecodePixelHeight`), never a guess; a card whose width then changes by
   more than a tenth (another poster size, a breakpoint, a row's card given its width) decodes it again. Artwork
   that took longer than 100 ms fades in over its blur, in 300 ms, or in 150 ms when it was in the cache (a hidden still always in 300 ms). Artwork that
   fails, also such a decode after the artwork showed, leaves the blur, or without one the title, in its place.
