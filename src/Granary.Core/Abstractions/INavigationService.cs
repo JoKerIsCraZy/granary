@@ -96,6 +96,9 @@ public enum AppRoute
     /// <summary>This profile's reports, optionally at a report id from a notification.</summary>
     Issues,
 
+    /// <summary>A plugin's page from the sidebar's Apps; the parameter is its <c>PluginApp.Key</c>.</summary>
+    PluginApp,
+
     /// <summary>An ebook file or manga series. The parameter is the catalog content id.</summary>
     Reader,
 }

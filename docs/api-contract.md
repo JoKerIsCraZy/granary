@@ -2158,6 +2158,26 @@ Live TV answers 404.
   the file, has one showing of `show_seconds`; 0 keeps the logo up. Granary draws none for a value it does not know, and none
   while `tv.on_screen_logos` (6) is off or could not be read.
 
+### 7.22 Plugins' pages
+
+`silo-server/docs/architecture/plugin-content.md` and the web's `components/AppSidebar.tsx`, `lib/pluginRouteHref.ts` and
+`lib/buildPluginHref.ts` (Silo 878cd81). The sidebar's Apps; docs/architecture.md, "Plugin apps". The plugins' settings and
+their pages for administrators are not used.
+
+- `GET /api/v2/settings/plugins` (profile-scoped) → `{ "items": [{ "id", "plugin_id", "category"?, "routes": [{ "id", "path",
+  "navigable", "navigation_label", "navigation_kind": "user"|"admin", … }], … }] }`, the enabled plugins. A route with
+  `navigable` and the kind `user` is an app: its name is `navigation_label`, else the plugin's id. `category` is a path
+  ("Tools/Utilities"), whose first part groups the apps once there are two or more; a plugin without one counts as
+  "Other", last. Granary reads it again after 30 s, as the web does. A server without the call answers 404: no apps.
+- `POST /api/v2/auth/plugin-launch` (no body, as the profile the page was opened for) → `{ "expires_in": 300 }` with
+  `Set-Cookie: silo_plugin_access=…; Path=/api/v2/plugin-content; HttpOnly; SameSite=Lax`, and `Secure` over https. The
+  cookie lets the profile into the plugins' pages for five minutes; the server renews it with a page's requests once half
+  of that has passed. Granary sends the call before every page and gives the cookie to the page's browser, for the
+  server's own path in front if it has one. 403 `profile_verification_required` as everywhere (6.3).
+- `/api/v2/plugin-content/plugins/{id}{path}?theme=midnight-cinema`: the page, for the browser with that cookie. A trailing
+  `/*` of the path is left out, and `theme` is the web's own theme, which it hands every plugin page. The server answers a
+  page without its last slash with a 308 to the one with it.
+
 ## 8. Playback protocol v3
 
 The server decides **how** a file is delivered; the client reports honestly what it can play and

@@ -3,6 +3,7 @@ using Granary.App.Services;
 using Granary.App.Views;
 using Granary.Core.Abstractions;
 using Granary.Core.Playback;
+using Granary.Core.Plugins;
 using Granary.Core.Texts;
 using Granary.Core.ViewModels;
 using Microsoft.Extensions.DependencyInjection;
@@ -27,6 +28,7 @@ public sealed partial class MainWindow : Window
 {
     private const string LibraryTagPrefix = SidebarLayout.LibraryTagPrefix;
     private const string ListTagPrefix = "List:";
+    private const string AppTagPrefix = "PluginApp:";
 
     // How long a closing window waits for the player's stop; the stop itself keeps trying for longer.
     private static readonly TimeSpan StopBudget = TimeSpan.FromSeconds(4);
@@ -70,7 +72,7 @@ public sealed partial class MainWindow : Window
         Granary.Core.Downloads.DownloadsFeature downloads, Granary.Core.ViewModels.Downloads.DownloadActivity downloadActivity,
         Granary.Core.ViewModels.Downloads.DownloadNotices downloadNotices, IUiDispatcher dispatcher,
         Granary.Core.ViewModels.RemoteIndicatorViewModel remote, Granary.Core.Remote.RemoteReceiver receiver,
-        Granary.Core.Issues.IssueReporting issues, PlaybackWarmUp warmUp, Granary.Core.LiveTv.LiveTvFeature liveTv,
+        Granary.Core.Issues.IssueReporting issues, PluginApps apps, PlaybackWarmUp warmUp, Granary.Core.LiveTv.LiveTvFeature liveTv,
         Granary.Core.LiveTv.LiveTvChoices liveTvChoices)
     {
         _warmUp = warmUp;
@@ -94,6 +96,7 @@ public sealed partial class MainWindow : Window
         Notifications = notifications;
         Requests = requests;
         WatchParty = watchParty;
+        Apps = apps;
         LiveTv = liveTv;
         _liveTvChoices = liveTvChoices;
         Downloads = downloads;
@@ -178,6 +181,7 @@ public sealed partial class MainWindow : Window
                 ShowSections();
             }
         };
+        Apps.PropertyChanged += (_, _) => ShowApps();
         LiveTv.PropertyChanged += (_, e) =>
         {
             if (e.PropertyName == nameof(Granary.Core.LiveTv.LiveTvFeature.IsAvailable))
@@ -221,6 +225,8 @@ public sealed partial class MainWindow : Window
 
     public SidebarSection YourStuffSection => SidebarSection.YourStuff;
 
+    public SidebarSection AppsSection => SidebarSection.Apps;
+
     /// <summary>The sidebar's Notifications entry and its unread count.</summary>
     public NotificationBadge Notifications { get; }
 
@@ -229,6 +235,9 @@ public sealed partial class MainWindow : Window
 
     /// <summary>Whether the sidebar shows Watch Party.</summary>
     public Granary.Core.WatchParty.WatchPartyFeature WatchParty { get; }
+
+    /// <summary>The plugins' pages the sidebar lists under APPS.</summary>
+    public PluginApps Apps { get; }
 
     /// <summary>Whether the sidebar shows Live TV.</summary>
     public Granary.Core.LiveTv.LiveTvFeature LiveTv { get; }
@@ -273,6 +282,48 @@ public sealed partial class MainWindow : Window
             });
         }
         ArrangeSections();
+        ShowEntries();
+    }
+
+    // The plugins' pages follow the last header, in the web's groups (PluginAppGroup): the categories' names stand between
+    // them once there are two or more.
+    private void ShowApps()
+    {
+        var items = Navigation.MenuItems;
+        int start = items.IndexOf(AppsHeader) + 1;
+        while (items.Count > start)
+        {
+            items.RemoveAt(items.Count - 1);
+        }
+        foreach (var group in PluginAppGroup.Of(Apps.Links))
+        {
+            if (group.Title.Length > 0)
+            {
+                items.Add(new NavigationViewItemHeader
+                {
+                    Style = (Style)Application.Current.Resources["SiloNavigationSectionHeaderStyle"],
+                    Content = new SidebarSectionHeader { Label = group.Title, IsFoldable = false },
+                });
+            }
+            foreach (var app in group.Apps)
+            {
+                var entry = new NavigationViewItem
+                {
+                    Content = app.Label,
+                    Tag = AppTagPrefix + app.Key,
+                    Icon = new FontIcon { Glyph = SidebarGlyphs.PluginApp },
+                };
+                // As the web's: which plugin the page is of.
+                ToolTipService.SetToolTip(entry, app.PluginId);
+                items.Add(entry);
+            }
+        }
+        ShowEntries();
+    }
+
+    // Entries came or went: headers, folds and the entry of the page shown follow.
+    private void ShowEntries()
+    {
         ShowHeaders();
         ShowSections();
         if (_navigation.Current is { } route)
@@ -517,7 +568,7 @@ public sealed partial class MainWindow : Window
     // icon-only pane shows them all, as the web's rail does: it has no headers to open them by. Requests, Live TV and
     // Notifications show only while the server offers them, and an entry the profile hid not at all but while it is the
     // page shown; a section with nothing left to show loses its header too. Downloads shows while the server offers them or the
-    // profile has some on this PC.
+    // profile has some on this PC. A category's name among the apps folds with them.
     private void ShowSections() => ShowSections(Navigation.IsPaneOpen);
 
     private void ShowSections(bool open)
@@ -532,6 +583,10 @@ public sealed partial class MainWindow : Window
                 header = sectionHeader;
                 available[header] = false;
                 shown = Sections.IsExpanded(section) || !open;
+            }
+            else if (item is NavigationViewItemHeader category)
+            {
+                category.Visibility = shown ? Visibility.Visible : Visibility.Collapsed;
             }
             else if (item is NavigationViewItem entry)
             {
@@ -550,7 +605,8 @@ public sealed partial class MainWindow : Window
         }
     }
 
-    // Each section's entries in the profile's order (SidebarLayout), moved only when that differs from the order shown.
+    // Each section's entries in the profile's order (SidebarLayout), moved only when that differs from the order shown. The
+    // apps stay as the server lists them.
     private void ArrangeSections()
     {
         var items = Navigation.MenuItems;
@@ -597,6 +653,7 @@ public sealed partial class MainWindow : Window
         ReferenceEquals(header, LibrariesHeader) ? SidebarSection.Libraries
         : ReferenceEquals(header, DiscoverHeader) ? SidebarSection.Discover
         : ReferenceEquals(header, YourStuffHeader) ? SidebarSection.YourStuff
+        : ReferenceEquals(header, AppsHeader) ? SidebarSection.Apps
         : null;
 
     private bool IsOffered(NavigationViewItem item) => item.Tag switch
@@ -640,15 +697,15 @@ public sealed partial class MainWindow : Window
         _warmUp.Shown(route);
     }
 
-    // The unread count is read again on the way through the app, at most every half minute, as the web's sidebar does;
-    // whether the server takes requests, offers rooms or Live TV, or lets the profile download once per profile. Downloads also shows
-    // again whether the profile has any on this PC.
+    // The unread count and the plugins' apps are read again on the way through the app, at most every half minute, as the
+    // web's sidebar does; whether the server takes requests, offers rooms or Live TV, or lets the profile download once per
+    // profile. Downloads also shows again whether the profile has any on this PC.
     private async void RefreshNotifications()
     {
         try
         {
             await Task.WhenAll(Notifications.RefreshAsync(), Requests.RefreshAsync(), WatchParty.RefreshAsync(), LiveTv.RefreshAsync(),
-                RefreshDownloadsAsync(), _issues.GetAsync());
+                Apps.RefreshAsync(), RefreshDownloadsAsync(), _issues.GetAsync());
         }
         catch (Exception ex)
         {
@@ -691,7 +748,8 @@ public sealed partial class MainWindow : Window
         // is its way out.
         _showsPageBack = _navigation.CanGoBack && route is not (null or AppRoute.Player or AppRoute.Settings or AppRoute.Admin or AppRoute.Reader or AppRoute.Home
             or AppRoute.Search or AppRoute.Library or AppRoute.List or AppRoute.Collections or AppRoute.ForYou or AppRoute.Calendar
-            or AppRoute.LiveTv or AppRoute.Notifications or AppRoute.Issues or AppRoute.Requests or AppRoute.WatchParty or AppRoute.WatchPartyRoom or AppRoute.Downloads);
+            or AppRoute.LiveTv or AppRoute.Notifications or AppRoute.Issues or AppRoute.Requests or AppRoute.WatchParty or AppRoute.WatchPartyRoom or AppRoute.Downloads
+            or AppRoute.PluginApp);
         // Clear of the page's heading, which starts 48 px in: just right of the pane, a little further beside the rail, and
         // near the window's edge where there is no sidebar (signing in).
         bool paneShown = Shell.IsSignedIn && !hidesPane;
@@ -793,10 +851,16 @@ public sealed partial class MainWindow : Window
     // not by NavigationView's pane states, which lag behind after the player's minimal mode. LIBRARIES only with libraries.
     private void ShowHeaders() => ShowHeaders(Navigation.IsPaneOpen);
 
-    // Whether a header shows at all (LIBRARIES only with libraries) is ShowSections'.
+    // Whether a header shows at all (LIBRARIES only with libraries, APPS only with apps) is ShowSections'.
     private void ShowHeaders(bool open)
     {
-        LibrariesToggle.IsCompact = DiscoverToggle.IsCompact = YourStuffToggle.IsCompact = !open;
+        foreach (var header in Navigation.MenuItems.OfType<NavigationViewItemHeader>())
+        {
+            if (header.Content is SidebarSectionHeader section)
+            {
+                section.IsCompact = !open;
+            }
+        }
     }
 
     // The process ends with the window, and the player's stop carries where the viewer left off: the window goes
@@ -864,6 +928,9 @@ public sealed partial class MainWindow : Window
             case string tag when tag.StartsWith(ListTagPrefix, StringComparison.Ordinal):
                 _navigation.ShowSection(AppRoute.List, tag[ListTagPrefix.Length..]);
                 break;
+            case string tag when tag.StartsWith(AppTagPrefix, StringComparison.Ordinal):
+                _navigation.ShowSection(AppRoute.PluginApp, tag[AppTagPrefix.Length..]);
+                break;
             case string tag when Enum.TryParse<AppRoute>(tag, out var route)
                 && route is AppRoute.Home or AppRoute.Search or AppRoute.Collections or AppRoute.ForYou or AppRoute.Calendar or AppRoute.LiveTv
                     or AppRoute.Notifications or AppRoute.Issues or AppRoute.Requests or AppRoute.WatchParty or AppRoute.Downloads:
@@ -882,6 +949,7 @@ public sealed partial class MainWindow : Window
         {
             AppRoute.Library => LibraryTagPrefix + parameter,
             AppRoute.List => ListTagPrefix + parameter,
+            AppRoute.PluginApp => AppTagPrefix + parameter,
             // A collection opens from the Collections page, which stays picked.
             AppRoute.Collection => nameof(AppRoute.Collections),
             AppRoute.RecommendationSection => nameof(AppRoute.ForYou),

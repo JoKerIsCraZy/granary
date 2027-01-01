@@ -38159,6 +38159,12 @@
       "value": "Sélectionnez un profil administrateur avant de lancer l’analyse."
     }
   ],
+  "web.common.shell.pluginOpenFailed": [
+    {
+      "type": 0,
+      "value": "Impossible d’ouvrir l’extension. Réessayez."
+    }
+  ],
   "web.common.sort.bitrate": [
     {
       "type": 0,
@@ -56313,6 +56319,12 @@
       "value": "Administration"
     }
   ],
+  "web.shell.sidebar.apps": [
+    {
+      "type": 0,
+      "value": "Applications"
+    }
+  ],
   "web.shell.sidebar.calendar": [
     {
       "type": 0,
@@ -56397,6 +56409,12 @@
     {
       "type": 0,
       "value": "Notifications"
+    }
+  ],
+  "web.shell.sidebar.otherApps": [
+    {
+      "type": 0,
+      "value": "Autres"
     }
   ],
   "web.shell.sidebar.profileMenu": [

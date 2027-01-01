@@ -244,6 +244,7 @@ public sealed partial class SidebarLayout : ObservableObject
     {
         SidebarSection.Libraries => "libraries",
         SidebarSection.Discover => "discover",
+        SidebarSection.Apps => "apps",
         _ => "your_stuff",
     };
 

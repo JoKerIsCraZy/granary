@@ -256,6 +256,9 @@ public sealed partial class MainWindow
         _ => false,
     };
 
+    /// <summary>Esc pressed in a plugin's page, which keeps the keyboard from the window: what Esc does on any other page.</summary>
+    public void LeaveByEscape() => _ = Back(BackKey.Escape);
+
     private bool Back(BackKey key, object? source = null)
     {
         // The full player's Back keys are its own: one it lets pass (a panel or menu of its own is open) closes nothing more.

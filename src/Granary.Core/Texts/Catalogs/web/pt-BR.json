@@ -38097,6 +38097,12 @@
       "value": "Selecione um perfil de administrador antes de fazer a varredura."
     }
   ],
+  "web.common.shell.pluginOpenFailed": [
+    {
+      "type": 0,
+      "value": "Não foi possível abrir o plugin. Tente novamente."
+    }
+  ],
   "web.common.sort.bitrate": [
     {
       "type": 0,
@@ -56263,6 +56269,12 @@
       "value": "Administração"
     }
   ],
+  "web.shell.sidebar.apps": [
+    {
+      "type": 0,
+      "value": "Apps"
+    }
+  ],
   "web.shell.sidebar.calendar": [
     {
       "type": 0,
@@ -56347,6 +56359,12 @@
     {
       "type": 0,
       "value": "Notificações"
+    }
+  ],
+  "web.shell.sidebar.otherApps": [
+    {
+      "type": 0,
+      "value": "Outros"
     }
   ],
   "web.shell.sidebar.profileMenu": [

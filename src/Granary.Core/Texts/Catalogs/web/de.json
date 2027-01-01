@@ -34795,6 +34795,12 @@
       "value": "Wähle vor dem Scannen ein Administratorprofil."
     }
   ],
+  "web.common.shell.pluginOpenFailed": [
+    {
+      "type": 0,
+      "value": "Das Plugin konnte nicht geöffnet werden. Versuche es erneut."
+    }
+  ],
   "web.common.sort.bitrate": [
     {
       "type": 0,
@@ -51982,6 +51988,12 @@
       "value": "Admin"
     }
   ],
+  "web.shell.sidebar.apps": [
+    {
+      "type": 0,
+      "value": "Apps"
+    }
+  ],
   "web.shell.sidebar.calendar": [
     {
       "type": 0,
@@ -52066,6 +52078,12 @@
     {
       "type": 0,
       "value": "Benachrichtigungen"
+    }
+  ],
+  "web.shell.sidebar.otherApps": [
+    {
+      "type": 0,
+      "value": "Sonstige"
     }
   ],
   "web.shell.sidebar.profileMenu": [

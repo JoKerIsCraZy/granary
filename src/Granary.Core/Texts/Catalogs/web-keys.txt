@@ -4105,6 +4105,12 @@ web.common.scans.cancelRequested
 web.common.scans.fullIngestStarted
 web.common.scans.scanFailed
 web.common.scans.selectAdminProfile
+
+# A plugin's page in the sidebar's Apps that does not open, as the web's (lib/buildPluginHref.ts):
+# src/Granary.Core/ViewModels/PluginAppViewModel.cs.
+web.common.shell.pluginOpenFailed
+
+# More of a library page's words, as above under catalog.sort.added.
 web.common.sort.bitrate
 web.common.sort.contentRating
 web.common.sort.dateViewed
@@ -6532,6 +6538,7 @@ web.settings.watchProviders.auth.copyCode
 web.settings.webhooks.detail.copy
 web.shell.pageBack.goBack
 web.shell.sidebar.admin
+web.shell.sidebar.apps
 web.shell.sidebar.calendar
 web.shell.sidebar.collapse
 web.shell.sidebar.collections
@@ -6545,6 +6552,7 @@ web.shell.sidebar.home
 web.shell.sidebar.libraries
 web.shell.sidebar.logout
 web.shell.sidebar.notifications
+web.shell.sidebar.otherApps
 web.shell.sidebar.profileMenu
 web.shell.sidebar.requests
 web.shell.sidebar.search

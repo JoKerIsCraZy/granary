@@ -12,11 +12,12 @@ public enum SidebarSection
     Libraries,
     Discover,
     YourStuff,
+    Apps,
 }
 
 /// <summary>
-/// Which of the sidebar's sections are folded away. LIBRARIES, DISCOVER and YOUR STUFF open and close by their headers, as
-/// the web's LIBRARIES does, and stay so across starts: <c>sidebar.json</c> (<c>{ "collapsed": ["discover"] }</c>) is the
+/// Which of the sidebar's sections are folded away. LIBRARIES, DISCOVER, YOUR STUFF and APPS open and close by their
+/// headers, as the web's LIBRARIES does, and stay so across starts: <c>sidebar.json</c> (<c>{ "collapsed": ["discover"] }</c>) is the
 /// app's, not a profile's. A file that cannot be read leaves every section open; one that cannot be written is logged, and
 /// the sections still fold for this run.
 /// </summary>
@@ -49,10 +50,14 @@ public sealed partial class SidebarSections : ObservableObject
     [ObservableProperty]
     public partial bool IsYourStuffExpanded { get; private set; } = true;
 
+    [ObservableProperty]
+    public partial bool IsAppsExpanded { get; private set; } = true;
+
     public bool IsExpanded(SidebarSection section) => section switch
     {
         SidebarSection.Libraries => IsLibrariesExpanded,
         SidebarSection.Discover => IsDiscoverExpanded,
+        SidebarSection.Apps => IsAppsExpanded,
         _ => IsYourStuffExpanded,
     };
 
@@ -73,6 +78,9 @@ public sealed partial class SidebarSections : ObservableObject
                 break;
             case SidebarSection.Discover:
                 IsDiscoverExpanded = expanded;
+                break;
+            case SidebarSection.Apps:
+                IsAppsExpanded = expanded;
                 break;
             default:
                 IsYourStuffExpanded = expanded;
@@ -142,6 +150,7 @@ public sealed partial class SidebarSections : ObservableObject
     {
         SidebarSection.Libraries => "libraries",
         SidebarSection.Discover => "discover",
+        SidebarSection.Apps => "apps",
         _ => "your_stuff",
     };
 
@@ -150,6 +159,7 @@ public sealed partial class SidebarSections : ObservableObject
         "libraries" => SidebarSection.Libraries,
         "discover" => SidebarSection.Discover,
         "your_stuff" => SidebarSection.YourStuff,
+        "apps" => SidebarSection.Apps,
         _ => null,
     };
 }

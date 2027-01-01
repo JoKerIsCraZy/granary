@@ -36,7 +36,7 @@ Licenses as declared in each package's `.nuspec`:
 | Microsoft.WindowsAppSDK.InteractiveExperiences | 2.1.9 | Microsoft Software License Terms (`license.txt` in the package) | App (composition, input, windowing, the DispatcherQueue); its runtime files are redistributed |
 | Microsoft.WindowsAppSDK.Foundation | 2.3.12 | Microsoft Software License Terms (`license.txt` in the package) | App (MRT Core resources, file pickers, the self-contained start-up); its runtime files are redistributed |
 | Microsoft.WindowsAppSDK.Base | 2.0.4 | Microsoft Software License Terms (`license.txt` in the package) | Build only: the MSBuild files of the self-contained build; nothing of it ships |
-| Microsoft.Web.WebView2 | 1.0.3719.77 | BSD-3-Clause, © Microsoft Corporation (`LICENSE.txt` in the package; its `NOTICE.txt` lists the components it holds) | App (trailers, docs/architecture.md); comes with Microsoft.WindowsAppSDK.WinUI rather than as a package reference of Granary's. `WebView2Loader.dll` and `Microsoft.Web.WebView2.Core*.dll` ship with every build |
+| Microsoft.Web.WebView2 | 1.0.3719.77 | BSD-3-Clause, © Microsoft Corporation (`LICENSE.txt` in the package; its `NOTICE.txt` lists the components it holds) | App (trailers and plugins' pages, docs/architecture.md); comes with Microsoft.WindowsAppSDK.WinUI rather than as a package reference of Granary's. `WebView2Loader.dll` and `Microsoft.Web.WebView2.Core*.dll` ship with every build |
 | CommunityToolkit.Mvvm | 8.4.2 | MIT | Core |
 | DiscordRichPresence | 1.6.1.70 | MIT, © Lachee (<https://github.com/Lachee/discord-rpc-csharp>) | App (the Discord status, docs/architecture.md); `DiscordRPC.dll` ships with every build |
 | Newtonsoft.Json | 13.0.1 | MIT, © James Newton-King (<https://github.com/JamesNK/Newtonsoft.Json>) | App, through DiscordRichPresence, which writes Discord's messages with it; `Newtonsoft.Json.dll` ships with every build |
@@ -49,8 +49,9 @@ Licenses as declared in each package's `.nuspec`:
 | Microsoft.Testing.Extensions.CodeCoverage | 18.12.0 | Microsoft .NET Library License (`License.txt`) | Tests only, not distributed |
 | Vortice.Direct3D11, Vortice.DXGI | 3.8.3 | MIT | Tests and spike only, not distributed |
 
-The WebView2 runtime that trailers play in is not shipped: Granary uses the Evergreen runtime that comes with Windows,
-as part of the operating system, and offers "Open on YouTube" where it is missing. Only the SDK's loader and projection
+The WebView2 runtime that trailers and plugins' pages show in is not shipped: Granary uses the Evergreen runtime that
+comes with Windows, as part of the operating system. Where it is missing, a trailer offers "Open on YouTube" and a
+plugin's page does not open. Only the SDK's loader and projection
 above ship with Granary.
 
 The four `Microsoft.WindowsAppSDK.*` packages are parts of the Windows App SDK 2.5.1, at the versions its metapackage
