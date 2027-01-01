@@ -14,6 +14,10 @@ public sealed partial class ServerPlayback
     // Counts the viewer's saves: a read that was on its way before one names the markers as they were.
     private int _markerSaves;
 
+    // The reads of a playing file sent, and the newest one taken: an answer that took longer than a newer one's is not.
+    private int _versionReads;
+    private int _versionReadTaken;
+
     public event EventHandler? MarkersChanged;
 
     public async Task SaveMarkersAsync(IReadOnlyDictionary<string, WatchMarker?> changes, CancellationToken cancellationToken = default)
@@ -66,6 +70,7 @@ public sealed partial class ServerPlayback
     private async Task ReadVersionAsync(PlaybackContext context, string fileId)
     {
         int saves = _markerSaves;
+        int read = ++_versionReads;
         WatchFileVersion? version;
         try
         {
@@ -92,6 +97,12 @@ public sealed partial class ServerPlayback
             {
                 return;
             }
+            if (read < _versionReadTaken)
+            {
+                _logger.LogDebug("An older read of the playing file came after a newer one");
+                return;
+            }
+            _versionReadTaken = read;
             TakeChapters(version);
             if (saves != _markerSaves || PlayingVersion?.FileId != fileId)
             {

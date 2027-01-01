@@ -159,9 +159,28 @@ public sealed class ServerPlaybackPictureTests
         await Until(() => playback.Chapters.All(c => c.ThumbnailUrl is not null), "the pictures are read");
         Assert.Equal(3, Reads);
 
-        // Nothing is missing any more, so the next time asks for nothing.
+        // Nothing is missing any more, so the next time asks for nothing. The lane gets events only after it told that it is open.
         await LoseTheLaneAsync(2);
+        _sockets[2].Push(ChapterPicture(2, "/api/v2/artwork/heist?sig=sent"));
+        await Until(() => playback.Chapters[1].ThumbnailUrl == On("/api/v2/artwork/heist?sig=sent"), "an event on the new lane");
         Assert.Equal(3, Reads);
+    }
+
+    [Fact]
+    public async Task AReadThatTookLongerThanANewerOne_IsLeftOut()
+    {
+        var first = new TaskCompletionSource();
+        _fixture.Silo.On(HttpMethod.Get, WatchPath, Ok(WithChapters()),
+            After(first.Task, Ok(WithChapters(openingPicture: "/api/v2/artwork/opening?sig=old"))),
+            Ok(WithChapters(openingPicture: "/api/v2/artwork/opening?sig=new")));
+        await using var playback = await WithLaneAsync();
+        await LoseTheLaneAsync(1);
+        await Until(() => playback.Chapters[0].ThumbnailUrl == On("/api/v2/artwork/opening?sig=new"), "the newer read is taken");
+
+        first.SetResult();
+        await Until(() => _fixture.Logs.Lines.Any(l => l.Contains("older read", StringComparison.Ordinal)), "the older read came");
+
+        Assert.Equal(On("/api/v2/artwork/opening?sig=new"), playback.Chapters[0].ThumbnailUrl);
     }
 
     [Fact]
