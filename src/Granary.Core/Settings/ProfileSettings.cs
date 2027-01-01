@@ -18,6 +18,7 @@ public static class SettingKeys
     public const string AutoSkipRecap = "playback.auto_skip_recap";
     public const string AutoSkipCredits = "playback.auto_skip_credits";
     public const string NextUpEnabled = "playback.next_up_enabled";
+    public const string NextUpAtCredits = "playback.auto_play_next_preview";
     public const string NextUpPromptSeconds = "playback.next_up_prompt_seconds";
     public const string AutoPlayNext = "playback.auto_play_next";
     public const string SkipBackSeconds = "player.video_skip_back_seconds";
@@ -34,8 +35,8 @@ public static class SettingKeys
     private static readonly HashSet<string> DeviceOverridable =
     [
         PreferredQuality, MaxBitrateKbps, BufferingQualityMode, IntroSkipMode, ShowMarkerConfidence, ShowMarkerSource, AutoSkipRecap,
-        AutoSkipCredits, NextUpEnabled, NextUpPromptSeconds, AutoPlayNext, AudioLanguage, SubtitleLanguage, SubtitleMode,
-        ShowForcedSubtitles, SubtitleAppearance, SubtitleBrightness, SubtitleSyncMs,
+        AutoSkipCredits, NextUpEnabled, NextUpAtCredits, NextUpPromptSeconds, AutoPlayNext, AudioLanguage, SubtitleLanguage,
+        SubtitleMode, ShowForcedSubtitles, SubtitleAppearance, SubtitleBrightness, SubtitleSyncMs,
     ];
 
     public static bool IsDeviceOverridable(string key) => DeviceOverridable.Contains(key);

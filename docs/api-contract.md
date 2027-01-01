@@ -646,6 +646,7 @@ Profile and device settings live on the server (manifest
 | `playback.show_marker_confidence`, `playback.show_marker_source` | profile, profile_device (resolved device, profile, default) | `false`, `false` | the line above the skip pill: the marker's confidence and where it came from ([11.1](#111-where-markers-come-from)); since revision 24, so read at each start in a batch of their own, and a server that refuses them (`422`) leaves the line off and keeps the other marker settings; Settings → Playback shows their switches only where the server knows them |
 | `playback.auto_play_next`, `playback.next_up_prompt_seconds` | profile, profile_device | `true`, `30` | [10.7](#107-next-episode) |
 | `playback.next_up_enabled` | profile, profile_device | `true` | off, an episode plays to its end without the next one being offered ([10.7](#107-next-episode)); since revision 33, so read at each start in a batch of its own, and a server that refuses it (`422`) offers the next episode; Settings → Playback has Off only where the server knows it |
+| `playback.auto_play_next_preview` | profile, profile_device | `false` | on, the next episode is offered as the end credits start ([10.7](#107-next-episode)); since revision 1, read at each start in a batch of its own all the same, so a server that refuses it (`422`) costs no other setting; Settings → Playback has "When credits start" only where the server knows it |
 | `player.video_skip_back_seconds`, `player.video_skip_forward_seconds` | profile | `10`, `30` | skip buttons, arrow keys, media keys ([13.5](#135-system-media-controls-and-input)) |
 | `player.subtitle_sync_ms`, `player.playback_speed` | profile(_device) | – | player offsets and speed |
 | `player.audio_sync_ms` | profile_device only | `0` (−5000 to 5000 ms) | this device's audio delay, positive for later sound (mpv's `audio-delay`, as Android's `DelayAudioProcessor` pads the start with silence); read at each start in a batch of its own, so a server that refuses the key (`422`) keeps the other playback settings and has no audio delay (no Sound in Settings, no row in the player); edited under Settings → Playback → Sound and in the player's settings menu, saved once it settles, bound to the profile it was made for |
@@ -3173,7 +3174,10 @@ same way:
    going forward. A credits marker does not move it (silo-server `docs/settings-api.md`, "Next Up"; Android's
    `NextUpPrompt.kt`). Resuming or seeking past it does not trigger it. With `playback.next_up_enabled` false there is
    no prompt, countdown or advance, whatever `playback.auto_play_next` says: the player closes at the end. A shuffle
-   keeps its queue. `playback.auto_play_next_preview` has no effect in any client.
+   keeps its queue. `playback.auto_play_next_preview` ("Show a preview of the next episode while credits play.") has no
+   effect in Silo's own clients. In Granary it moves the prompt to the start of the end credits, the last credits marker in
+   the file's tail ([10.6](#106-completion-and-next-up)); the seconds then count only after that start, for a
+   viewer who sought past it. Without such a marker, or with `playback.auto_skip_credits` on, the seconds alone count.
 3. **Countdown**: only if `playback.auto_play_next` (default true) and the unattended-advance streak
    is below `player.passout_threshold` (client_local, default 3, 0 = off; in Granary, `passout_threshold` in
    `playback-device.json`, set under Settings → Playback → This PC). It runs 10 s from the end of the file. "Play now"
@@ -3269,7 +3273,8 @@ and `profile_device`, resolved `profile_device → profile → default`
   `header.X-Silo-Device-Id` (the server does not fall back to the profile value). The `device_id`
   query parameter is no substitute; it names *another* registered device of the profile.
 - Related keys: `playback.auto_skip_credits` (false), `playback.auto_skip_recap` (false),
-  `playback.auto_play_next` (true), `playback.next_up_prompt_seconds` (30, range 0–120).
+  `playback.auto_play_next` (true), `playback.next_up_prompt_seconds` (30, range 0–120),
+  `playback.auto_play_next_preview` (false).
 - The deprecated `playback.auto_skip_intro` (bool) is mirrored for one release; use it only when the
   settings contract revision is below 7.
 

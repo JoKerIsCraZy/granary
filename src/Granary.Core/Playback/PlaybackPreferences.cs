@@ -107,6 +107,9 @@ public sealed class PlaybackPreferencesReader(SettingsApi settings, ILogger<Play
     // batch with it, and the marker settings must not go with it.
     internal static readonly string[] NextUpKeys = ["playback.next_up_enabled"];
 
+    // Whether it is offered as the credits start, the same way: a server that refuses it offers it at the time alone.
+    internal static readonly string[] NextUpAtCreditsKeys = ["playback.auto_play_next_preview"];
+
     // The skip pill's line (settings contract 24), the same way: an older server leaves it off.
     internal static readonly string[] ProvenanceKeys = ["playback.show_marker_confidence", "playback.show_marker_source"];
 
@@ -145,6 +148,7 @@ public sealed class PlaybackPreferencesReader(SettingsApi settings, ILogger<Play
         var brightness = ReadBatchAsync(server, BrightnessKeys, "Subtitle brightness", orKept, cancellationToken);
         var markers = ReadBatchAsync(server, MarkerKeys, "Marker", orKept, cancellationToken);
         var nextUp = ReadBatchAsync(server, NextUpKeys, "Next Up", orKept, cancellationToken);
+        var nextUpAtCredits = ReadBatchAsync(server, NextUpAtCreditsKeys, "Next Up at the credits", orKept, cancellationToken);
         var provenance = ReadBatchAsync(server, ProvenanceKeys, "Marker provenance", orKept, cancellationToken);
         var sleepTimer = ReadBatchAsync(server, SleepTimerKeys, "Sleep timer", orKept, cancellationToken);
         var audioDelay = ReadAudioDelayAsync(server, orKept, cancellationToken);
@@ -176,6 +180,10 @@ public sealed class PlaybackPreferencesReader(SettingsApi settings, ILogger<Play
         if (await nextUp.ConfigureAwait(false) is { } nextUpValues && Bool(nextUpValues.Find(NextUpKeys[0])) is { } nextUpEnabled)
         {
             preferences = preferences with { Markers = preferences.Markers with { NextUpEnabled = nextUpEnabled } };
+        }
+        if (await nextUpAtCredits.ConfigureAwait(false) is { } atCreditsValues && Bool(atCreditsValues.Find(NextUpAtCreditsKeys[0])) is { } atCredits)
+        {
+            preferences = preferences with { Markers = preferences.Markers with { NextUpAtCredits = atCredits } };
         }
         if (await provenance.ConfigureAwait(false) is { } provenanceValues)
         {

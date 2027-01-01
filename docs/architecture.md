@@ -1254,8 +1254,10 @@ A title plays through one `ServerPlayback` (Granary.Core) per start of the playe
 - **Next episode** (10.7): the playback names its episode (series, season, number); `UpNextSource` reads the
   current season's episodes, and when none is later, those of the lowest later season that is not specials, and the
   smallest (season, episode) after this one plays next. `NextUpFlow` decides what shows: the Playing Next screen (the
-  web's post-roll) when playback crosses the length less `playback.next_up_prompt_seconds`, never from a credits marker,
-  and at the end a 10 s countdown, when `playback.auto_play_next` is on, the viewer did not turn the prompt away (Keep
+  web's post-roll) when playback crosses the length less `playback.next_up_prompt_seconds`, or, with
+  `playback.auto_play_next_preview` on, the start of the end credits (`EndCredits`, the server's own rule, read from the
+  markers known at that moment; not when the credits skip themselves), and at the end a 10 s countdown, when
+  `playback.auto_play_next` is on, the viewer did not turn the prompt away (Keep
   watching), and fewer episodes in a row started
   by themselves than Settings' Still watching prompt allows (`AutoPlayStreak`, Android's pass-out gate; 3 by default,
   Unlimited never holds back), and the sleep timer does not hold it (`NextUpFlow.Hold`). With `playback.next_up_enabled`
@@ -1376,8 +1378,10 @@ A title plays through one `ServerPlayback` (Granary.Core) per start of the playe
   refuses one it does not know (422), and leaves those out. A save writes the profile's value and, when the value
   shown came from this device's row (`source: profile_device`), clears that row, which would otherwise keep shadowing
   it; a reset clears both. "No limit" and "Original language" are resets, not stored values. Show Next Up is
-  two settings in one choice (`PlaybackSettingsViewModel.NextUp`, the web's `nextUpPicker.ts`): Off writes
-  `playback.next_up_enabled` alone and keeps the stored time; a time writes `playback.next_up_prompt_seconds` and turns it on.
+  three settings in one choice (`PlaybackSettingsViewModel.NextUp`, after the web's `nextUpPicker.ts`): Off writes
+  `playback.next_up_enabled` alone and keeps the others; "When credits start" writes `playback.auto_play_next_preview` and
+  turns it on, and keeps the stored time; a time writes `playback.next_up_prompt_seconds`, takes the credits' start back and
+  turns it on. Each is written only where the server knows it, and after a failed write all three are read again.
 - **Test speed** (`connection_speed_v1`; the server's buffering-quality design, Connection speed test):
   `ConnectionSpeedTest` runs the accurate test only, never the automatic quick one, and sends no estimate on starts.
   It asks the advertised `bandwidth_probe_url` (resolved against the server) for `size=1000000000` through `SiloHttp`,

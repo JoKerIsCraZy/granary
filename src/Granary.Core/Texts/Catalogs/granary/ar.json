@@ -745,6 +745,7 @@
   "granary.settings.playback.discord": "عرض ما يتم تشغيله في Discord",
   "granary.settings.playback.discordDescription": "تعرض حالتك في Discord العنوان والحلقة والوقت المتبقي أثناء التشغيل في Granary. يتطلب تطبيق Discord على هذا الكمبيوتر.",
   "granary.settings.playback.loadFailed": "تعذّر تحميل إعدادات التشغيل. {reason}",
+  "granary.settings.playback.nextUpAtCredits": "عند بدء شارة النهاية",
   "granary.settings.playback.readAhead": "التخزين المؤقت للقراءة المسبقة",
   "granary.settings.playback.readAheadAuto": "تلقائي (معدل البت والاتصال)",
   "granary.settings.playback.readAheadDefault": "الافتراضي ({size} MB)",

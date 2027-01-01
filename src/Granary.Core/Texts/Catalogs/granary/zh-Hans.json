@@ -745,6 +745,7 @@
   "granary.settings.playback.discord": "在Discord中显示正在播放的内容",
   "granary.settings.playback.discordDescription": "Granary播放时，你的Discord状态会显示作品、当前集和剩余时间。需要在这台电脑上安装Discord应用。",
   "granary.settings.playback.loadFailed": "无法加载播放设置。{reason}",
+  "granary.settings.playback.nextUpAtCredits": "片尾开始时",
   "granary.settings.playback.readAhead": "预读缓冲",
   "granary.settings.playback.readAheadAuto": "自动（根据码率和网络连接）",
   "granary.settings.playback.readAheadDefault": "默认（{size} MB）",

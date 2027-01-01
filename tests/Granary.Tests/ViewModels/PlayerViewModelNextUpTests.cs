@@ -17,6 +17,7 @@ public sealed class PlayerViewModelNextUpTests
 {
     private const double Length = 2100;
     private static readonly PlaybackMarker Credits = new(WatchMarkerKinds.Credits, 2040, 2100);
+    private static readonly MarkerSettings AtCredits = MarkerSettings.Default with { NextUpAtCredits = true };
     private static readonly PlayingEpisode Ted = new("episode-1-3", "series-ted", "ted", 1, 3);
     private static readonly NextEpisode Next = new("episode-1-4", 1, 4, "Schrei der Verlorenen")
     {
@@ -205,6 +206,62 @@ public sealed class PlayerViewModelNextUpTests
 
         Assert.Equal(PlayRequest.FromStart("episode-1-4"), Playback.Started);
         Assert.Equal(1, _playbacks[0].Stops);
+        Assert.False(viewModel.IsNextUpScreenShown);
+    }
+
+    [Fact]
+    public async Task AtCredits_TheScreenComesWithTheLastOnesOfTheFile_WhateverTheStoredTime()
+    {
+        var viewModel = await PlayingAsync(Ted, AtCredits);
+        // The file's own opening, and the first of two episodes in one file: neither ends it.
+        Playback.RaiseMarkers([new(WatchMarkerKinds.Credits, 60, 90), new(WatchMarkerKinds.Credits, 1700, 1730), Credits]);
+
+        PlayTo(1705);
+        _position = 2030;
+        PlayTo(2039);
+        Assert.False(viewModel.IsNextUpScreenShown);
+
+        PlayTo(2041);
+        Assert.True(viewModel.IsNextUpScreenShown);
+        Assert.True(viewModel.StartsAfterCredits);
+        // Skip Credits gives way to the screen, as ever.
+        Assert.False(viewModel.HasSkipPrompt);
+    }
+
+    [Fact]
+    public async Task AtCredits_MarkersThatComeWhileItPlays_BringTheScreen()
+    {
+        var viewModel = await PlayingAsync(Ted, AtCredits);
+        Playback.RaiseMarkers([]);
+        PlayTo(2035);
+
+        Playback.RaiseMarkers([Credits]);
+        PlayTo(2041);
+
+        Assert.True(viewModel.IsNextUpScreenShown);
+    }
+
+    [Fact]
+    public async Task AtCredits_AnEpisodeWithoutTheirMarker_ShowsTheScreenAtTheStoredTime()
+    {
+        var viewModel = await PlayingAsync(Ted, AtCredits);
+        Playback.RaiseMarkers([]);
+
+        PlayTo(2069);
+        Assert.False(viewModel.IsNextUpScreenShown);
+
+        PlayTo(2071);
+        Assert.True(viewModel.IsNextUpScreenShown);
+    }
+
+    [Fact]
+    public async Task AtCredits_CreditsThatSkipThemselves_BringNoScreen()
+    {
+        var viewModel = await PlayingAsync(Ted, AtCredits with { AutoSkipCredits = true });
+        PlayTo(2039.75);
+
+        PlayTo(2040.5);
+
         Assert.False(viewModel.IsNextUpScreenShown);
     }
 

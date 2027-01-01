@@ -1849,9 +1849,10 @@ entry is chosen, and a controller's bumpers, which go from the chosen entry, do 
   its own scale, so the percentage is only comparable within one source; turn the source line on to see which one it
   is.", and Show marker source, "Show where the skip came from above the Skip Intro button: Silo's own detection, a
   person, or the provider that supplied the marker.", both switches off by default and left out on a server from before
-  settings contract 24, as on the web; auto-skip recaps and credits), Next episode ("Show Next Up": Off, At end,
-  or 10 or 30 seconds, 1 or 2 minutes before end, and a time another client stored; Off only where the server knows
-  `playback.next_up_enabled`, settings contract 33; then auto-play), Live (`LiveTvSettingsViewModel`, the web's
+  settings contract 24, as on the web; auto-skip recaps and credits), Next episode ("Show Next Up": Off, When credits
+  start, At end, or 10 or 30 seconds, 1 or 2 minutes before end, and a time another client stored; Off only where the server
+  knows `playback.next_up_enabled`, settings contract 33, and When credits start, which is Granary's own, where it knows
+  `playback.auto_play_next_preview`; then auto-play), Live (`LiveTvSettingsViewModel`, the web's
   `LiveBufferSetting.tsx`; only for a profile that has Live TV, on a server that knows the settings: "Live TV buffer" with
   "Server default (Automatic)", Automatic, 5 and 10 seconds extra, and an amount another client stored, for a profile that has live
   channels; and the switch for channels' logos over the picture, which a channel that plays follows at once),
@@ -3264,8 +3265,10 @@ the previous page. An unsupported, encrypted or damaged file offers a retry and 
   "Switching audio", "Switching subtitles", "Seeking" or "Restarting playback" once per change, when it has lasted
   500 ms, in the mini view and the bar too.
 - **Next episode** (the web's PlayingNextScreen):
-  - As long before the end of an episode as Show Next Up says (30 s by default; "At end" only there), whatever its credits,
-    the Playing Next screen takes the page, its still blurred at 15 % behind black 60 %. `PlayingNextLayout` places it:
+  - As long before the end of an episode as Show Next Up says (30 s by default; "At end" only there), or, with "When credits
+    start", as its end credits start (the time before the end for an episode without a credits marker, for a viewer who
+    sought past their start, and when the credits skip themselves), the Playing Next screen takes the page, its still
+    blurred at 15 % behind black 60 %. `PlayingNextLayout` places it:
     - From 1024 px on, the finishing episode stays large on the left: 48 px in, in the middle of the height, 44 % of the width
       and 832 px at most, 16:9, radius 16, a white 10 % edge. What comes next stands to its right, 48 px after it, up to 544 px
       wide, its texts at the left. The web's handle to size the video is not here.

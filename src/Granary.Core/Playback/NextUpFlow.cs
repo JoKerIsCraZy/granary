@@ -44,8 +44,11 @@ public sealed class AutoPlayStreak(Func<int> threshold)
 /// The way to the next episode, Silo's web player's look with the apps' rules (docs/api-contract.md, 10.7):
 /// <list type="bullet">
 /// <item>Crossing <c>playback.next_up_prompt_seconds</c> before the end going forward shows the "Playing Next" screen, the
-/// video small in a corner; 0 only at the end. The credits do not move that point, and resuming or seeking past it does
-/// not show the screen, as in Android's <c>NextUpPrompt</c>.</item>
+/// video small in a corner; 0 only at the end. Resuming or seeking past that point does not show the screen, as in
+/// Android's <c>NextUpPrompt</c>.</item>
+/// <item><c>playback.auto_play_next_preview</c> on: the start of the end credits shows it instead, and the seconds count only
+/// after that start, for a viewer who sought past it. Without a credits marker, or when the credits skip themselves
+/// (<c>playback.auto_skip_credits</c>), the seconds alone count.</item>
 /// <item>At the end the screen counts down 10 s and plays the next episode, when auto-play is on, the viewer has not gone
 /// back to the video (<see cref="Dismiss"/>), and neither <see cref="AutoPlayStreak"/> nor the sleep timer
 /// (<see cref="Hold"/>) holds it back. A movie's end leaves the player outside a shuffle.</item>
@@ -132,18 +135,25 @@ public sealed class NextUpFlow
         Show(now);
     }
 
-    /// <summary>Follows playback in the title's seconds.</summary>
-    public void Update(double position, double duration, TimeSpan now)
+    /// <summary>
+    /// Follows playback in the title's seconds. <paramref name="creditsStart"/> is where its end credits start
+    /// (<see cref="EndCredits"/>), null while none are known: they can be found while it plays.
+    /// </summary>
+    public void Update(double position, double duration, TimeSpan now, double? creditsStart = null)
     {
         if (_ended)
         {
             return;
         }
-        double point = duration - _settings.NextUpPromptSeconds;
-        if (_lastPosition is { } last && position > last && position - last <= PlayingStep
-            && _settings.NextUpPromptSeconds > 0 && point > 0 && last < point && position >= point)
+        if (_lastPosition is { } last && position > last && position - last <= PlayingStep)
         {
-            _armed = true;
+            double? credits = _settings is { NextUpAtCredits: true, AutoSkipCredits: false } ? creditsStart : null;
+            double point = duration - _settings.NextUpPromptSeconds;
+            // A point before the credits' start says nothing then: the start does.
+            bool hasPoint = _settings.NextUpPromptSeconds > 0 && point > 0 && !(point < credits);
+            _armed |= (credits is { } start && Crosses(start)) || (hasPoint && Crosses(point));
+
+            bool Crosses(double at) => last < at && position >= at;
         }
         _lastPosition = position;
         Show(now);

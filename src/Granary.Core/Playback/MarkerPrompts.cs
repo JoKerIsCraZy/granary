@@ -120,6 +120,12 @@ public sealed record MarkerSettings(string IntroSkipMode, bool AutoSkipCredits, 
     /// </summary>
     public bool NextUpEnabled { get; init; } = true;
 
+    /// <summary>
+    /// <c>playback.auto_play_next_preview</c>: the next episode is offered as the end credits start;
+    /// <see cref="NextUpPromptSeconds"/> then counts only for a title without them, and after their start.
+    /// </summary>
+    public bool NextUpAtCredits { get; init; }
+
     /// <summary><c>playback.show_marker_confidence</c>: the skip pill says how confident the marker's source is.</summary>
     public bool ShowMarkerConfidence { get; init; }
 

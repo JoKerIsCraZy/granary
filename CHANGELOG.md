@@ -9,6 +9,7 @@ release's section is what its update says it changes (docs/release.md).
 ### Added
 
 - **Libraries:** a button at the bottom right takes you back to the top.
+- **Show Next Up** can open as soon as the credits start (Settings → Playback).
 
 ### Changed
 

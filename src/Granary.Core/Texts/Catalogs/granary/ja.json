@@ -745,6 +745,7 @@
   "granary.settings.playback.discord": "再生中のコンテンツをDiscordに表示",
   "granary.settings.playback.discordDescription": "Granaryで再生中、Discordのステータスにタイトル、エピソード、残り時間が表示されます。このPCにDiscordアプリが必要です。",
   "granary.settings.playback.loadFailed": "再生の設定を読み込めませんでした。{reason}",
+  "granary.settings.playback.nextUpAtCredits": "クレジット開始時",
   "granary.settings.playback.readAhead": "先読みバッファ",
   "granary.settings.playback.readAheadAuto": "自動（ビットレートと接続に応じて）",
   "granary.settings.playback.readAheadDefault": "デフォルト（{size}MB）",

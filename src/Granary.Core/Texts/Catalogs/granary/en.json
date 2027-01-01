@@ -1491,6 +1491,8 @@
   "@granary.settings.playback.discordDescription": { "description": "Settings → Playback → This PC: under Show what's playing in Discord." },
   "granary.settings.playback.loadFailed": "Could not load the playback settings. {reason}",
   "@granary.settings.playback.loadFailed": { "description": "Settings → Playback: above the groups when the profile's settings could not be read. {reason}: a short technical reason in English, such as 503 service_unavailable or timeout." },
+  "granary.settings.playback.nextUpAtCredits": "When credits start",
+  "@granary.settings.playback.nextUpAtCredits": { "description": "Settings → Playback, Show Next Up: a choice between Off and At end. The next episode is offered as soon as the end credits start." },
   "granary.settings.playback.readAhead": "Read-ahead buffer",
   "@granary.settings.playback.readAhead": { "description": "Settings → Playback → This PC: the choice of how much of a title the player reads ahead of the picture and keeps in memory." },
   "granary.settings.playback.readAheadAuto": "Auto (bitrate and connection)",
