@@ -1184,9 +1184,10 @@ series/season), `versions[]` (`FileVersion`: `file_id`, `resolution`, `codec_vid
 `multi_episode_end?` (a multi-episode file's first and last episode, see 7.7)), `playback_variants[]`,
 `subtitles[]`, `videos[]` (trailers), `extras[]`. `edition_raw` is an edition's label, not a file name: the scanner
 sets it only when it recognises an edition (the text of a `{edition-…}` tag in a folder or file name, or edition words
-it matches to an `edition_key`, `internal/naming/variants.go`), so the Info dialog may show it; `file_path` and
-`file_name` are administrator data and are never shown (the Version picker only reads the source a release name tells,
-"Remux" or "BluRay", from `file_name`, as the web's `extractSourceHint` does).
+it matches to an `edition_key`, `internal/naming/variants.go`), so the Info dialog may show it. `file_path` and
+`file_name` come only for a viewer who may see paths; only Media Info shows them, as the web's does, and the Info dialog
+never (the Version picker reads the source a release name tells, "Remux" or "BluRay", from `file_name`, as the web's
+`extractSourceHint` does).
 
 The detail page's Version, Audio and Subs pickers read the same members as watch detail (7.8), which the item carries
 too: `versions[].audio_tracks`, `subtitle_tracks`, `video_tracks` (same shapes), `effective_audio_track_index`,

@@ -116,10 +116,10 @@
                                  Value="{x:Bind ViewModel.UserRating, Mode=OneWay}" RateCommand="{x:Bind ViewModel.RateCommand, Mode=OneWay}" />
             <!--
                 Shuffle comes first on a series or season, as in the web's ActionBar. Movies and series have
-                the watchlist and collections. Download, the Watch Party and reporting follow when available.
+                the watchlist and collections. Download, the Watch Party, Media Info and reporting follow when available.
             -->
             <Button x:Name="MoreButton" Style="{StaticResource HeroIconButtonStyle}"
-                    Visibility="{x:Bind controls:DetailHero.Any(ViewModel.ShowsMoreMenu, Party.IsOffered, Report.IsOffered), Mode=OneWay}"
+                    Visibility="{x:Bind controls:DetailActions.ShowsMore(ViewModel.ShowsMoreMenu, Party.IsOffered, ViewModel.HasMediaInfo, Report.IsOffered), Mode=OneWay}"
                     AutomationProperties.Name="{x:Bind t:AppText.Get('web.detail.actions.moreActions')}"
                     ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.detail.actions.moreActions')}">
                 <FontIcon x:Name="MoreIcon" Glyph="&#xE712;" FontSize="19" RenderTransformOrigin="0.5,0.5">
@@ -170,8 +170,16 @@
                                 <FontIcon Glyph="&#xE716;" />
                             </MenuFlyoutItem.Icon>
                         </MenuFlyoutItem>
-                        <!-- The web's info group (ActionBar.tsx), last: Report an issue, while the server takes reports from this profile. -->
-                        <MenuFlyoutSeparator Visibility="{x:Bind controls:DetailHero.AfterAny(Report.IsOffered, ViewModel.ShowsMoreMenu, Party.IsOffered), Mode=OneWay}" />
+                        <!--
+                            The web's info group (ActionBar.tsx), last: Media Info on a movie or an episode with a file, and Report
+                            an issue while the server takes reports from this profile.
+                        -->
+                        <MenuFlyoutSeparator Visibility="{x:Bind controls:DetailActions.LineBeforeInfo(ViewModel.ShowsMoreMenu, Party.IsOffered, ViewModel.HasMediaInfo, Report.IsOffered), Mode=OneWay}" />
+                        <MenuFlyoutItem Text="{x:Bind t:AppText.Get('web.detail.mediaInfo.title')}" Click="OnMediaInfoClick" Visibility="{x:Bind ViewModel.HasMediaInfo, Mode=OneWay}">
+                            <MenuFlyoutItem.Icon>
+                                <FontIcon Glyph="&#xE946;" />
+                            </MenuFlyoutItem.Icon>
+                        </MenuFlyoutItem>
                         <MenuFlyoutItem Text="{x:Bind issues:ReportProblemViewModel.EntryLabel}" Click="OnReportClick" Visibility="{x:Bind Report.IsOffered, Mode=OneWay}">
                             <MenuFlyoutItem.Icon>
                                 <FontIcon Glyph="&#xE7C1;" />

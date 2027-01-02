@@ -1091,7 +1091,7 @@ View models build `MediaCard`s with the texts already worded; the controls only 
     1:02:33" for a movie or episode in the web's words: the saved point, which is also where playback starts unless
     Settings → Playback → This PC → Rewind on resume sets a lead-in), Play from Beginning (a round button),
     "Mark Watched", "Info", the heart, the stars and ⋮ (Watchlist, Add to Collection, Download and Delete download, then
-    Start a Watch Party below a line, then Report an issue below another). Pills 50 high with 17 px labels, round buttons 50, 12 apart; what
+    Start a Watch Party below a line, then Media Info and Report an issue below another). Pills 50 high with 17 px labels, round buttons 50, 12 apart; what
     has no room goes on a second line, as the web's `flex-wrap`. An episode has ⋮ with
     Download and Start a Watch Party, a season with Download season and Start a Watch Party, a series with Watchlist, Add
     to Collection, Download series and Start a Watch Party; ⋮ shows while any of its items does. Under a single file's
@@ -1110,6 +1110,12 @@ View models build `MediaCard`s with the texts already worded; the controls only 
     ("4 of 8 episodes"), all from one reading for each title shown: if any of its reads fails, the page keeps all it shows and the next change reads
     again. A change that comes while the page's own Mark Watched is on its way is read once that is done. A page left
     meanwhile reads it all when it opens again.
+  - Media Info (the web's `MediaInfoDialog.tsx`) is in ⋮ on a movie or an episode with a file: a dialog 672 wide with the
+    title's name under its own. One file shows its facts at once; several fold under their quality, the best first and the
+    picked one open, with the size and the source beneath ("38.9 GB · Remux"). The facts stand in boxes: General (container,
+    size, duration, bitrate, edition, when it was added, the path for a viewer the server tells it), then every video, audio
+    and subtitle track (`DetailMediaInfo` in Core, as `mediaSpecSections.ts`); what the scan did not find is left out. Info
+    beside it stays Granary's own summary of the title.
   - Report an issue (the web's `ActionBar.tsx` and `components/issues/ReportProblemDialog.tsx`, the flag icon) is last in ⋮
     on a movie, series, season or episode while the server takes reports from the profile (api-contract 7.20). It opens
     the web's dialog, 420 wide: "Report an issue", the title it is about ("Masterplan", "Lupin · Season 3", "Lupin ·

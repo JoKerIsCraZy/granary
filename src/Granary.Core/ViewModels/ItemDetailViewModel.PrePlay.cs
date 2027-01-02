@@ -157,11 +157,13 @@ public sealed partial class ItemDetailViewModel
         _keptAudio = new KeptAudio(null, _audioPicks);
         _keptSubtitle = new KeptSubtitle(SubtitlePickMode.Auto, null, false, _subtitlePicks);
         ShowPickers();
+        ShowMediaInfo();
     }
 
     private void ResetPrePlay()
     {
         _prePlayItem = null;
+        ShowMediaInfo();
         _picks = PrePlayPicks.None;
         _savesOnTheWay = 0;
         Pickers = PrePlayPickers.None;

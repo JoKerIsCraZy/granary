@@ -93,6 +93,14 @@ public sealed partial class DetailActions : UserControl
         set => SetValue(ViewModelProperty, value);
     }
 
+    // Static helpers because x:Bind function bindings call them. ⋯ shows for any of its groups: the page's own entries, the
+    // Watch Party's, and the info group of Media Info and Report an issue, which has a line before it after another group.
+    public static Visibility ShowsMore(bool page, bool party, bool mediaInfo, bool report) =>
+        page || party || mediaInfo || report ? Visibility.Visible : Visibility.Collapsed;
+
+    public static Visibility LineBeforeInfo(bool page, bool party, bool mediaInfo, bool report) =>
+        (page || party) && (mediaInfo || report) ? Visibility.Visible : Visibility.Collapsed;
+
     // Everything the hero leaves out: the full overview, ratings, cast and crew by job, and each file's facts.
     private async void OnInfoClick(object sender, RoutedEventArgs e)
     {
@@ -180,6 +188,19 @@ public sealed partial class DetailActions : UserControl
             Party.PropertyChanged -= CloseWhenDone;
             panel?.Detach();
             Party.Close();
+        }
+    }
+
+    // The files as they are now, read before the dialog opens. Focus goes back to the More button, where the menu was.
+    private async void OnMediaInfoClick(object sender, RoutedEventArgs e)
+    {
+        if (XamlRoot is { } root && ViewModel?.MediaInfo() is { } sheet)
+        {
+            await MediaInfoPanel.ShowAsync(root, sheet);
+            if (IsLoaded)
+            {
+                MoreButton.Focus(FocusState.Programmatic);
+            }
         }
     }
 
