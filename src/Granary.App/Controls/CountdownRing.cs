@@ -21,14 +21,17 @@ public sealed partial class CountdownRing : Grid
     private const float Extent = 40;
     private const float Radius = 20 * Extent / 48;
     private const float Thickness = 3 * Extent / 48;
-    // Further off than this, half a second of the countdown, the ring starts again from what is left: it was held, or is a new one.
-    private const double Tolerance = 0.05;
+    // Further off than this, in seconds of the countdown, the ring starts again from what is left: it was held, or is a new one.
+    private const double Tolerance = 0.5;
     // The compositor refuses a shorter animation: the countdown's last tick can leave less.
     private static readonly TimeSpan ShortestRun = TimeSpan.FromMilliseconds(1);
     private const string Shown = nameof(CompositionGeometry.TrimEnd);
 
     public static readonly DependencyProperty LeftProperty = DependencyProperty.Register(
         nameof(Left), typeof(double), typeof(CountdownRing), new PropertyMetadata(0d, (d, _) => ((CountdownRing)d).Follow()));
+
+    public static readonly DependencyProperty LengthProperty = DependencyProperty.Register(
+        nameof(Length), typeof(int), typeof(CountdownRing), new PropertyMetadata(NextUpFlow.DefaultCountdownSeconds));
 
     private readonly CompositionEllipseGeometry _rest;
     private readonly CompositionColorBrush _lamp;
@@ -54,6 +57,13 @@ public sealed partial class CountdownRing : Grid
     {
         get => (double)GetValue(LeftProperty);
         set => SetValue(LeftProperty, value);
+    }
+
+    /// <summary>Gets or sets how many seconds the whole countdown runs; set before <see cref="Left"/>.</summary>
+    public int Length
+    {
+        get => (int)GetValue(LengthProperty);
+        set => SetValue(LengthProperty, value);
     }
 
     private static CompositionSpriteShape Circle(Compositor compositor, CompositionBrush stroke, out CompositionEllipseGeometry circle)
@@ -82,8 +92,8 @@ public sealed partial class CountdownRing : Grid
         }
         // The server's accent, which can change while the ring runs.
         _lamp.Color = ((SolidColorBrush)Application.Current.Resources["SiloHudLampBrush"]).Color;
-        double shown = _from - Stopwatch.GetElapsedTime(_since).TotalSeconds / NextUpFlow.CountdownSeconds;
-        if (_from > 0 && Math.Abs(shown - left) < Tolerance)
+        double shown = _from - Stopwatch.GetElapsedTime(_since).TotalSeconds / Length;
+        if (_from > 0 && Math.Abs(shown - left) * Length < Tolerance)
         {
             return;
         }
@@ -93,7 +103,7 @@ public sealed partial class CountdownRing : Grid
         var run = compositor.CreateScalarKeyFrameAnimation();
         run.InsertKeyFrame(0, (float)left);
         run.InsertKeyFrame(1, 0, compositor.CreateLinearEasingFunction());
-        var duration = TimeSpan.FromSeconds(left * NextUpFlow.CountdownSeconds);
+        var duration = TimeSpan.FromSeconds(left * Length);
         run.Duration = duration > ShortestRun ? duration : ShortestRun;
         _rest.StartAnimation(Shown, run);
     }

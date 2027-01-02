@@ -1280,7 +1280,8 @@ A title plays through one `ServerPlayback` (Granary.Core) per start of the playe
   smallest (season, episode) after this one plays next. `NextUpFlow` decides what shows: the Playing Next screen (the
   web's post-roll) when playback crosses the length less `playback.next_up_prompt_seconds`, or, with
   `playback.auto_play_next_preview` on, the start of the end credits (`EndCredits`, the server's own rule, read from the
-  markers known at that moment; not when the credits skip themselves), and at the end a 10 s countdown, when
+  markers known at that moment; not when the credits skip themselves), and at the end a countdown (10 s, or
+  this PC's `next_up_countdown_seconds`), when
   `playback.auto_play_next` is on, the viewer did not turn the prompt away (Keep
   watching; Skip Credits or Skip Preview pressed after it takes that back, `NextUpFlow.SkipCredits`), and fewer episodes in a row started
   by themselves than Settings' Still watching prompt allows (`AutoPlayStreak`, Android's pass-out gate; 3 by default,

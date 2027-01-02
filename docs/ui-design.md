@@ -1859,7 +1859,8 @@ entry is chosen, and a controller's bumpers, which go from the chosen entry, do 
   knows `playback.next_up_enabled`, settings contract 33, and When credits start, which is Granary's own, where it knows
   `playback.auto_play_next_preview`; while that is chosen "Count down during the credits", a switch of Granary's own, off by
   default and kept on this PC (`counts_down_at_credits` in `playback-device.json`), which its description says; then
-  auto-play), Live (`LiveTvSettingsViewModel`, the web's
+  auto-play, and while that is on "Countdown length", 5, 10, 15, 20 or 30 seconds, Granary's own and kept on this PC as well
+  (`next_up_countdown_seconds`, 10 by default, as the web has it)), Live (`LiveTvSettingsViewModel`, the web's
   `LiveBufferSetting.tsx`; only for a profile that has Live TV, on a server that knows the settings: "Live TV buffer" with
   "Server default (Automatic)", Automatic, 5 and 10 seconds extra, and an amount another client stored, for a profile that has live
   channels; and the switch for channels' logos over the picture, which a channel that plays follows at once),
@@ -2857,7 +2858,9 @@ encrypted or damaged file offers a retry and alternate versions when available.
 - **Minimized** (the web's Minimize player, a 44 px glass disc with a chevron, top left beside Exit): the player becomes the bar
   at the bottom of the page, beside the sidebar, which goes on down to the window's edge; the page ends above the bar
   and the viewer browses on. Settings and Admin keep their own sidebar down to the window's edge too (`IDockSpace`):
-  only their page ends above the bar. Unlike the web's bar, the picture plays on in it: a 160 by 90 box at its left, a click on
+  only their page ends above the bar. The update notice keeps its 24 px inset above the same reserved space on every
+  page, so both Later and Restart now stay reachable. The full player still covers it.
+  Unlike the web's bar, the picture plays on in it: a 160 by 90 box at its left, a click on
   which brings the full player back, its only way there (under the pointer, or the keyboard, the whole picture greys
   and shows a chevron up). Then the title, the episode line and the times, with the full player's end clock after them
   ("0:23:07 / 2:29:27 · Ends 22:41", 12 px, muted, not upper case: a bar too narrow for both leaves the end clock out
@@ -3309,7 +3312,8 @@ encrypted or damaged file offers a retry and alternate versions when available.
     hides descriptions, and its still blurred while it hides images, as on cards).
   - Then Play Next Up, a paper pill 56 px high with the focus on it, and beside it what happens without a click: "Starts on its
     own when the credits end" while it will, and once the episode has ended a 40 px ring in the lamp with "Starts in 8s"
-    (10 s; screen readers hear it once, as it starts). With Settings' "Count down during the credits" the ring runs as soon as
+    (10 s, or Settings' "Countdown length"; screen readers hear it once, as it starts). With Settings' "Count
+    down during the credits" the ring runs as soon as
     the credits open the screen, beside the episode that plays on. A pause takes it away and playing on starts it anew; after a
     seek the line for the credits' end stands there again. The Auto-play switch under it is the profile's
     `playback.auto_play_next`.

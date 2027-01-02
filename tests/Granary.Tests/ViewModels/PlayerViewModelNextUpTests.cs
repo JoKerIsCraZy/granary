@@ -249,6 +249,26 @@ public sealed class PlayerViewModelNextUpTests
     }
 
     [Fact]
+    public async Task TheCountdownLengthOfThisPC_CountsFromTheNextTitle()
+    {
+        _device.CountsDownAtCredits = true;
+        _device.NextUpCountdownSeconds = 20;
+        var viewModel = await PlayingAsync(Ted, AtCredits);
+        // Changed while it plays: this title keeps the length it began with.
+        _device.NextUpCountdownSeconds = 5;
+
+        PlayTo(2040);
+        Assert.Equal("Starts in 20s", viewModel.NextUpCountdownText);
+        Assert.Equal(20, viewModel.NextUpCountdownLength);
+
+        PlayTo(2051);
+        Assert.Single(_playbacks);
+
+        PlayTo(2061);
+        Assert.Equal(2, _playbacks.Count);
+    }
+
+    [Fact]
     public async Task CountingDownAtCredits_WhilePaused_NothingStarts()
     {
         _device.CountsDownAtCredits = true;

@@ -103,6 +103,10 @@ public sealed partial class PlayerViewModel
     [ObservableProperty]
     public partial string NextUpCountdownText { get; private set; } = "";
 
+    /// <summary>How many seconds the whole countdown runs, for the ring.</summary>
+    [ObservableProperty]
+    public partial int NextUpCountdownLength { get; private set; } = NextUpFlow.DefaultCountdownSeconds;
+
     /// <summary>1 to 0 while the countdown runs, for the ring.</summary>
     [ObservableProperty]
     public partial double NextUpCountdownLeft { get; private set; }
@@ -197,7 +201,8 @@ public sealed partial class PlayerViewModel
             return;
         }
         _nextUp.Start(episode is not null, playback.Preferences.Markers, _streak.IsGated, isShuffle: _shuffle is not null,
-            countsDownAtCredits: _devicePreferences?.CountsDownAtCredits == true);
+            countsDownAtCredits: _devicePreferences?.CountsDownAtCredits == true,
+            countdownSeconds: _devicePreferences?.NextUpCountdownSeconds ?? NextUpFlow.DefaultCountdownSeconds);
         // The sleep timer's "End of episode" is for whatever plays when it comes.
         if (_sleepAtEnd)
         {
@@ -340,6 +345,8 @@ public sealed partial class PlayerViewModel
         StartsAfterCredits = _nextUp.WillCountDown && !IsChangingShuffle;
         NextUpCountdownText = _nextUp.Seconds is { } left ? AppText.Get("web.player.upNext.startsIn", ("count", left)) : "";
         IsNextUpCountingDown = isShown && _nextUp.IsCountingDown && !IsChangingShuffle;
+        // The length first: the ring starts from what is left.
+        NextUpCountdownLength = _nextUp.CountdownSeconds;
         NextUpCountdownLeft = _nextUp.CountdownLeft;
         IsAutoPlayOn = _nextUp.AutoPlayNext;
         AutoPlayText = _nextUp.AutoPlayNext ? AppText.Get("web.player.upNext.autoplayOn") : AppText.Get("web.player.upNext.autoplayOff");
