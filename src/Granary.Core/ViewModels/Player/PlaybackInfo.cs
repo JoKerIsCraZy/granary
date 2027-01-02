@@ -63,6 +63,10 @@ public static partial class PlaybackInfo
                 player.Add(new(AppText.Get("web.player.info.autoSwitchedFrom"), Join(" ", requested.Resolution.Trim(), CodecLabel(requested.CodecVideo, ""), VideoRangeLabel(requested))));
             }
         }
+        if (SoundOutput(stats) is { } sound)
+        {
+            player.Add(new(AppText.Get("granary.player.info.soundOutput"), sound));
+        }
         List<PlaybackInfoSection> sections =
         [
             new(AppText.Get("web.player.info.section.player"), player),
@@ -99,6 +103,10 @@ public static partial class PlaybackInfo
     /// the audio is a transcode here too.
     /// </summary>
     public static string PlayMethod(PlaybackPlan plan) => StreamMethods.Of(plan) is var method and not StreamMethod.None ? StreamMethods.Label(method) : None;
+
+    // Only while it goes out undecoded, so a viewer with a receiver sees that the passthrough took.
+    private static string? SoundOutput(PlaybackStats stats) =>
+        stats.PassthroughCodec is { Length: > 0 } codec ? AppText.Get("granary.player.info.soundPassthrough", ("codec", CodecLabel(codec))) : null;
 
     private static string StreamType(string protocol) => protocol switch
     {

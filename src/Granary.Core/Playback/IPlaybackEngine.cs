@@ -43,11 +43,14 @@ public sealed record EngineSubtitleTrack(int Stream, string? Language, string? T
     public bool IsDefault { get; init; }
 }
 
-/// <summary>What the player measures of the picture it shows, for the playback info; 0 and -1 where it cannot say.</summary>
+/// <summary>What the player measures of the picture and sound it plays, for the playback info; 0 and -1 where it cannot say.</summary>
 /// <param name="HardwareDecoder">mpv's <c>hwdec-current</c>: <c>d3d11va</c>, or <c>no</c> while decoding in software.</param>
 public sealed record PlaybackStats(int VideoWidth, int VideoHeight, long DroppedFrames, long DecoderDroppedFrames, string? HardwareDecoder)
 {
     public static PlaybackStats None { get; } = new(0, 0, -1, -1, null);
+
+    /// <summary>The codec that goes to the sound system undecoded, such as <c>eac3</c>; null while the sound is decoded here.</summary>
+    public string? PassthroughCodec { get; init; }
 }
 
 /// <summary>A consistent view of the player state at one moment.</summary>

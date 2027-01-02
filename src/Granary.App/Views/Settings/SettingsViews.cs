@@ -49,7 +49,8 @@ public sealed partial class PlaybackSettingsView : UserControl, IDisposable
     private async void OnFirstLoaded(object sender, RoutedEventArgs e)
     {
         Loaded -= OnFirstLoaded;
-        await SettingsViewLoad.RunAsync(_ => Task.WhenAll(ViewModel.LoadAsync(), Mpv.LoadPresetsAsync(), AudioDelay.LoadAsync(), LiveTv.LoadAsync()));
+        await SettingsViewLoad.RunAsync(_ => Task.WhenAll(ViewModel.LoadAsync(), ViewModel.LoadSoundDevicesAsync(), Mpv.LoadPresetsAsync(), AudioDelay.LoadAsync(),
+            LiveTv.LoadAsync()));
     }
 
     public PlaybackSettingsViewModel ViewModel { get; }

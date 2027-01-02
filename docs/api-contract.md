@@ -3711,8 +3711,8 @@ HDR with libplacebo. An honest, conservative first report:
   server only checks codec membership (both lists count the same) and bounds neither bit depth, frame rate
   nor (apart from `max_resolution`) size. Granary's downloads send `caps` with the flat lists only, which
   the server resolves as before (`silo-server/docs/downloads-api.md`, 4.1).
-- `audio_evidence: "declared"`, `codecs_audio` = everything FFmpeg decodes; no passthrough in the
-  MVP.
+- `audio_evidence: "declared"`, `codecs_audio` = everything FFmpeg decodes; no passthrough, not even
+  while Surround Passthrough is on: mpv decodes what the device refuses (docs/architecture.md, "Sound output").
 - `containers`: `mkv` (covers WebM), `mp4` (covers mov/m4v), `avi`, `ts`, `m2ts`, `ogg`, `flv`,
   `wmv`, plus other ffprobe format names mpv plays (the scanner falls back to the first ffprobe
   format name, e.g. `mpeg` for .mpg/.vob).

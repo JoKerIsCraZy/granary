@@ -287,6 +287,28 @@ after buffering. Metered and cellular links take precedence with 20 seconds and 
 limits are at most one sixteenth of the runtime's memory budget, capped at 1 GiB ahead and 128 MiB behind. These
 are upper limits on cached data. Playback can start before the buffer fills. No additional network probe runs.
 
+**Sound output** (`SoundOutput` in Core, `MpvSound` and `MpvPlaybackEngine.Sound.cs`; Settings → Playback → Sound, in
+`playback-device.json`). Not one of Granary's kept options either: each of the four options a mpv.conf names anywhere is left
+to it, one by one, and the log says so once. Without a choice, each holds mpv's default and nothing is set.
+
+- `sound_device` is `audio-device` by mpv's name for it (`wasapi/{…}`), with `sound_device_name` for Settings while it is not
+  connected; without one it is `auto`, Windows' default.
+- `speakers` is `audio-channels`: `auto-safe`, `stereo`, `5.1,stereo` or `7.1,5.1,stereo`. mpv takes the layout nearest the
+  title's, so stereo is not mixed up.
+- `exclusive_sound` is `audio-exclusive`. WASAPI cannot be asked for a device's layout then, and `auto-safe` comes to stereo.
+- `surround_passthrough` is `audio-spdif`: `ac3,eac3,truehd` for Dolby Only, with `dts` for DTS Core Only and `dts-hd` for
+  Automatic. mpv tries the device with each and decodes what it refuses. Passthrough always has the device to itself, and
+  the volume has no say over it. Silo's Android TV app, whose choices these are, starts on Automatic. Granary starts on Off,
+  as most PCs play on their own speakers. The server is told nothing of it: the recipe stays `declared` audio.
+
+The choices go to mpv as a title opens, and at once when one changes. mpv never leaves a device by itself, so Granary does:
+with the chosen one not in mpv's list, or not opening (mpv's log says so, or the title ends with `MPV_ERROR_AO_INIT_FAILED`),
+the title plays on Windows' default with no choice set, once per title, and the next one tries the choice again. At another
+speed than 1× nothing goes out undecoded, as in the Android app (`PlaybackSpeedAudioPolicy`). Here the title then stays
+decoded to its end: a Watch Party and a channel change the speed for moments, and a receiver goes silent for a second or two
+at each change of format. All of it runs off the UI thread, as opening a device takes its time. Settings asks for the list of
+devices with an mpv of its own (`MpvSoundDevices`), for just that long, so that the page does not start the player.
+
 **HDR output** (`HdrOutput`; Video, "HDR output"). Not one of Granary's kept options either, and found the same way: at
 the top, in a profile or in an include. A file that names `target-colorspace-hint`, `target-trc`, `target-prim`,
 `d3d11-output-csp` or `d3d11-output-format` has HDR output left to it as a whole: Granary turning the hint on beside the

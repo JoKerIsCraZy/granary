@@ -60,7 +60,7 @@ public sealed partial class PlaybackSettingsViewModel : ObservableObject, IDispo
         IProfileSettings settings, PlaybackApi playback, PlaybackConnectionApi connection, ConnectionSpeedTest speedTest, INetworkLink network,
         ISessionManager session, TimeProvider time, ILogger<PlaybackSettingsViewModel> logger, IPlaybackDevicePreferences devicePreferences,
         MpvConfigFolder mpvConfig, IFileLauncher files, IMpvConfigStatus mpvStatus, MpvConfigChanges mpvChanges,
-        Func<PhoneRemoteViewModel>? phoneRemote = null)
+        Func<PhoneRemoteViewModel>? phoneRemote = null, ISoundDevices? soundDevices = null)
     {
         PhoneRemote = phoneRemote?.Invoke();
         _settings = settings;
@@ -72,6 +72,7 @@ public sealed partial class PlaybackSettingsViewModel : ObservableObject, IDispo
         _time = time;
         _logger = logger;
         _devicePreferences = devicePreferences;
+        _soundDevices = soundDevices;
         _mpvConfig = mpvConfig;
         _files = files;
         _mpvStatus = mpvStatus;
@@ -86,6 +87,7 @@ public sealed partial class PlaybackSettingsViewModel : ObservableObject, IDispo
         ResumeRewindSeconds = devicePreferences.ResumeRewindSeconds;
         DiscordStatus = devicePreferences.DiscordStatus;
         CountsDownAtCredits = devicePreferences.CountsDownAtCredits;
+        ShowSound(devicePreferences.Sound);
         _saves = new SettingSaves(logger);
     }
 

@@ -27,6 +27,8 @@ public sealed partial class MpvPlaybackEngine : IPlaybackEngine, ICompositionVid
 
     private const string AudioDelayOption = "audio-delay";
 
+    private const string PassthroughPrefix = "spdif-";
+
     private readonly ILogger<MpvPlaybackEngine> _logger;
     private readonly MpvEngineOptions _options;
     private readonly IPlaybackDevicePreferences? _device;
@@ -62,7 +64,7 @@ public sealed partial class MpvPlaybackEngine : IPlaybackEngine, ICompositionVid
     private nint _swapChain;
 
     /// <param name="status">Where the engine says how the viewer's mpv.conf fared, for Settings.</param>
-    /// <param name="device">This PC's playback choices: the read-ahead buffer, read as each title opens. Without them, the default.</param>
+    /// <param name="device">This PC's playback choices: the read-ahead buffer, read as each title opens, and the sound output. Without them, the defaults.</param>
     public MpvPlaybackEngine(MpvEngineOptions options, ILogger<MpvPlaybackEngine> logger, TimeProvider? time = null, IMpvConfigStatus? status = null,
         IPlaybackDevicePreferences? device = null, INetworkLink? network = null)
         : this(options, logger, time, ReadConfigText, status, device)
@@ -93,6 +95,10 @@ public sealed partial class MpvPlaybackEngine : IPlaybackEngine, ICompositionVid
             _logger.LogInformation("libmpv {Version} initialized ({Output})", _mpv.GetString("mpv-version"), options.VideoOutput);
         }
         RefreshSwapChain();
+        if (_device is not null)
+        {
+            _device.SoundChanged += OnSoundChanged;
+        }
     }
 
     public PlaybackSnapshot Current
@@ -133,6 +139,7 @@ public sealed partial class MpvPlaybackEngine : IPlaybackEngine, ICompositionVid
             _pauseWaits = true;
             _pauseOnOpen = null;
             _loadAudio = source.AudioStream;
+            _switchedAudio = null;
             _lastReportedPosition = null;
             _rejected = false;
         }
@@ -230,8 +237,12 @@ public sealed partial class MpvPlaybackEngine : IPlaybackEngine, ICompositionVid
     public void SetMuted(bool muted) => SetGlobal(MuteOption, muted ? "yes" : "no");
 
     // A global option: it stays for the next file. mpv keeps the pitch (audio-pitch-correction).
-    public void SetSpeed(double speed) =>
-        SetGlobal("speed", Math.Clamp(speed, 0.25, 4).ToString("0.##", CultureInfo.InvariantCulture));
+    public void SetSpeed(double speed)
+    {
+        speed = Math.Clamp(speed, 0.25, 4);
+        SetGlobal("speed", speed.ToString("0.##", CultureInfo.InvariantCulture));
+        FollowSoundSpeed(speed);
+    }
 
     // panscan 1 scales the picture up until it fills the area on both sides, as object-fit: cover does on the web.
     public void SetFill(bool fill) => SetGlobal("panscan", fill ? "1" : "0");
@@ -250,13 +261,19 @@ public sealed partial class MpvPlaybackEngine : IPlaybackEngine, ICompositionVid
         }
     }
 
-    // width and height are the picture as decoded, the drops counted since the file was loaded.
+    // width and height are the picture as decoded, the drops counted since the file was loaded. mpv names an undecoded sound
+    // by its format, such as spdif-eac3.
     public PlaybackStats ReadStats() => new(
         (int)(_mpv.GetInt64("width") ?? 0),
         (int)(_mpv.GetInt64("height") ?? 0),
         _mpv.GetInt64("frame-drop-count") ?? -1,
         _mpv.GetInt64("decoder-frame-drop-count") ?? -1,
-        _mpv.GetString("hwdec-current"));
+        _mpv.GetString("hwdec-current"))
+    {
+        PassthroughCodec = _mpv.GetString("audio-out-params/format") is { } format && format.StartsWith(PassthroughPrefix, StringComparison.Ordinal)
+            ? format[PassthroughPrefix.Length..]
+            : null,
+    };
 
     // mpv takes any id and plays on without sound when the file lacks it: the switch took once that stream plays,
     // and one that did not puts the track before back.
@@ -270,6 +287,10 @@ public sealed partial class MpvPlaybackEngine : IPlaybackEngine, ICompositionVid
         string previous = _mpv.GetString("aid") ?? "auto";
         if (_mpv.SetProperty("aid", id) >= 0 && _mpv.GetString("current-tracks/audio/id") == id)
         {
+            lock (_gate)
+            {
+                _switchedAudio = _fileBefore ? null : stream;
+            }
             return true;
         }
         _mpv.SetProperty("aid", previous);
@@ -770,6 +791,10 @@ public sealed partial class MpvPlaybackEngine : IPlaybackEngine, ICompositionVid
         }
         if (reason is LibMpv.EndFileError or LibMpv.EndFileEof)
         {
+            if (reason == LibMpv.EndFileError && error == LibMpv.ErrorAudioOutput)
+            {
+                Interlocked.Exchange(ref _nextFallsBack, 1);
+            }
             // A stop is Granary's own (Stop), or the end of the file a new load replaces, whose load goes on.
             lock (_gate)
             {
@@ -798,6 +823,10 @@ public sealed partial class MpvPlaybackEngine : IPlaybackEngine, ICompositionVid
                 // Not of the file before, while a new title waits for its turn.
                 _rejected |= !_fileBefore;
             }
+        }
+        if (MpvSound.IsSilence(prefix, text))
+        {
+            OnSilence();
         }
         string safe = MpvLogClassifier.Redact(text);
         var logLevel = level switch
@@ -866,6 +895,10 @@ public sealed partial class MpvPlaybackEngine : IPlaybackEngine, ICompositionVid
     {
         // First: a read waiting on its timer must not reach mpv once it is gone.
         _bufferedReads.Dispose();
+        if (_device is not null)
+        {
+            _device.SoundChanged -= OnSoundChanged;
+        }
         lock (_hdrGate)
         {
             _hdrClosed = true;
