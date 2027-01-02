@@ -31,6 +31,24 @@ internal sealed class InMemoryPlaybackDevicePreferences : IPlaybackDevicePrefere
         return Task.CompletedTask;
     }
 
+    public SoundOutput Sound { get; set; } = SoundOutput.Default;
+
+    public List<SoundOutput> SavedSound { get; } = [];
+
+    public event EventHandler? SoundChanged;
+
+    public Task SetSoundAsync(SoundOutput sound)
+    {
+        bool changed = sound != Sound;
+        Sound = sound;
+        SavedSound.Add(sound);
+        if (changed)
+        {
+            SoundChanged?.Invoke(this, EventArgs.Empty);
+        }
+        return Task.CompletedTask;
+    }
+
     public bool TimeLeft { get; set; }
 
     public List<bool> SavedTimeLeft { get; } = [];

@@ -24,6 +24,15 @@ public interface IPlaybackDevicePreferences
     /// </summary>
     ReadAheadBuffer ReadAhead { get; }
 
+    /// <summary>
+    /// How titles sound on this PC (Settings → Playback → Sound); the viewer's mpv.conf wins over it.
+    /// <see cref="SoundOutput.Default"/> at first.
+    /// </summary>
+    SoundOutput Sound { get; }
+
+    /// <summary>Raised on the caller's thread when <see cref="Sound"/> changed, so a title that plays follows.</summary>
+    event EventHandler? SoundChanged;
+
     /// <summary>The player's time ends with the time left, not the duration: the viewer's last click on it; off by default.</summary>
     bool TimeLeft { get; }
 
@@ -88,6 +97,8 @@ public interface IPlaybackDevicePreferences
 
     Task SetReadAheadAsync(ReadAheadBuffer readAhead);
 
+    Task SetSoundAsync(SoundOutput sound);
+
     Task SetTimeLeftAsync(bool shown);
 
     Task SetPassoutThresholdAsync(int episodes);
@@ -134,11 +145,12 @@ public sealed record PlayerVolume(double Percent, bool IsMuted);
 /// <see cref="IPlaybackDevicePreferences"/> in <c>playback-device.json</c> in the data directory
 /// (<c>{ "decodes_in_software": true, "up_down": "volume", "read_ahead": "1gb", "time_left": true, "passout_threshold": 5,
 /// "resume_rewind_seconds": 7, "discord_status": true, "volume": 40, "muted": false, "player_full_screen": true,
-/// "phone_remote": true, "counts_down_at_credits": true }</c>).
+/// "phone_remote": true, "counts_down_at_credits": true, "sound_device": "wasapi/{…}", "sound_device_name": "Speakers",
+/// "speakers": "5.1", "surround_passthrough": "dolby_only", "exclusive_sound": true }</c>).
 /// Without the file, or with one that cannot be read, direct play needs the GPU, Up and Down show the controls and menus,
 /// the player reads ahead by the default buffer, the player's time shows the duration, the player waits after three episodes, counts down to the next one only at the end, a resume lands on the saved point,
-/// Discord's status stays as it is, the player keeps mpv's own volume and opens in a window, and no phone controls this
-/// PC, as by default; a value it does
+/// Discord's status stays as it is, the player keeps mpv's own volume and opens in a window, no phone controls this
+/// PC, and titles sound as <see cref="SoundOutput.Default"/> has it, as by default; a value it does
 /// not know, or one an older file lacks, is the default. A volume out of range is brought into it; one that is not a
 /// number, or a mute or full screen that is not true or false, is as if it were not there, and with only one of volume and
 /// mute the other is full or not muted. A choice that cannot be written is
@@ -160,6 +172,7 @@ public sealed class JsonPlaybackDevicePreferences : IPlaybackDevicePreferences
     private volatile bool _decodesInSoftware;
     private volatile PlayerUpDown _upDown;
     private volatile ReadAheadBuffer _readAhead;
+    private volatile SoundOutput _sound;
     private volatile bool _timeLeft;
     private volatile int _passoutThreshold;
     private volatile bool _countsDownAtCredits;
@@ -181,6 +194,15 @@ public sealed class JsonPlaybackDevicePreferences : IPlaybackDevicePreferences
         _decodesInSoftware = file?.DecodesInSoftware == true;
         _upDown = file?.UpDown == VolumeValue ? PlayerUpDown.Volume : PlayerUpDown.ControlsAndMenus;
         _readAhead = ReadAheadBuffers.FromName(file?.ReadAhead);
+        _sound = new SoundOutput
+        {
+            Device = file?.SoundDevice is { } id && !string.IsNullOrWhiteSpace(id)
+                ? new SoundDevice(id, string.IsNullOrWhiteSpace(file.SoundDeviceName) ? id : file.SoundDeviceName)
+                : null,
+            Speakers = SoundChoices.SpeakersFrom(file?.Speakers),
+            Passthrough = SoundChoices.PassthroughFrom(file?.SurroundPassthrough),
+            IsExclusive = file?.ExclusiveSound == true,
+        };
         _timeLeft = file?.TimeLeft == true;
         _passoutThreshold = file?.PassoutThreshold is { } episodes and >= 0 and <= AutoPlayStreak.MaxThreshold
             ? episodes
@@ -206,6 +228,10 @@ public sealed class JsonPlaybackDevicePreferences : IPlaybackDevicePreferences
     public PlayerUpDown UpDown => _upDown;
 
     public ReadAheadBuffer ReadAhead => _readAhead;
+
+    public SoundOutput Sound => _sound;
+
+    public event EventHandler? SoundChanged;
 
     public bool TimeLeft => _timeLeft;
 
@@ -266,6 +292,19 @@ public sealed class JsonPlaybackDevicePreferences : IPlaybackDevicePreferences
     {
         _readAhead = readAhead;
         return QueueSave();
+    }
+
+    public Task SetSoundAsync(SoundOutput sound)
+    {
+        ArgumentNullException.ThrowIfNull(sound);
+        bool changed = sound != _sound;
+        _sound = sound;
+        var save = QueueSave();
+        if (changed)
+        {
+            SoundChanged?.Invoke(this, EventArgs.Empty);
+        }
+        return save;
     }
 
     public Task SetTimeLeftAsync(bool shown)
@@ -367,11 +406,17 @@ public sealed class JsonPlaybackDevicePreferences : IPlaybackDevicePreferences
             Directory.CreateDirectory(Path.GetDirectoryName(_filePath)!);
             await using (var stream = File.Create(temp))
             {
+                var sound = _sound;
                 var file = new PlaybackDeviceFile(_decodesInSoftware, _upDown == PlayerUpDown.Volume ? VolumeValue : ControlsValue, _passoutThreshold)
                 {
                     TimeLeft = _timeLeft,
                     CountsDownAtCredits = _countsDownAtCredits,
                     ReadAhead = ReadAheadBuffers.Name(_readAhead),
+                    SoundDevice = sound.Device?.Id,
+                    SoundDeviceName = sound.Device?.Name,
+                    Speakers = SoundChoices.Name(sound.Speakers),
+                    SurroundPassthrough = SoundChoices.Name(sound.Passthrough),
+                    ExclusiveSound = sound.IsExclusive,
                     ResumeRewindSeconds = _resumeRewindSeconds,
                     DiscordStatus = _discordStatus,
                     PhoneRemote = _phoneRemote,
@@ -409,6 +454,25 @@ internal sealed record PlaybackDeviceFile(bool? DecodesInSoftware, string? UpDow
     // or a list typed into the file only loses this value, not the file's other choices.
     [JsonConverter(typeof(AnyTextConverter))]
     public string? ReadAhead { get; init; }
+
+    // The player's name for the chosen device and what Windows called it, for when it is not connected; neither on
+    // Windows' default. Read leniently, as all of the sound is: a value typed into the file that is not one only loses itself.
+    [JsonConverter(typeof(AnyTextConverter))]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? SoundDevice { get; init; }
+
+    [JsonConverter(typeof(AnyTextConverter))]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? SoundDeviceName { get; init; }
+
+    [JsonConverter(typeof(AnyTextConverter))]
+    public string? Speakers { get; init; }
+
+    [JsonConverter(typeof(AnyTextConverter))]
+    public string? SurroundPassthrough { get; init; }
+
+    [JsonConverter(typeof(AnyFlagConverter))]
+    public bool? ExclusiveSound { get; init; }
 
     // Missing from an older file: a resume then lands on the saved point, the default. Read leniently, so that 7.5,
     // "seven" or a list typed into the file only loses this value, not the file's other choices.

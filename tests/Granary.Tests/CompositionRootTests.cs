@@ -97,6 +97,37 @@ public sealed class CompositionRootTests
         Assert.NotNull(provider.GetRequiredService<Func<LocalMedia, LocalPlayback>>()(media));
     }
 
+    // Opening Settings → Playback on a PC that has played nothing yet: starting mpv would hold up the window.
+    [Fact]
+    public async Task ThePlaybackSettings_ListTheSoundDevices_WithoutStartingThePlayer()
+    {
+        var services = new ServiceCollection();
+        services.AddLogging();
+        services.AddSingleton<IUiDispatcher, ImmediateDispatcher>();
+        services.AddSingleton<INavigationService, RecordingNavigation>();
+        services.AddSingleton<IConfirmation, FakeConfirmation>();
+        services.AddSingleton<IFileLauncher, RecordingFileLauncher>();
+        services.AddGranaryCore();
+        services.AddGranaryPlayer(new MpvEngineOptions { VideoOutput = VideoOutputKind.None });
+        services.AddSingleton<ISecretStore, InMemorySecretStore>();
+        int started = 0;
+        services.AddSingleton<MpvPlaybackEngine>(_ =>
+        {
+            started++;
+            throw new InvalidOperationException("The player was started.");
+        });
+        using var provider = services.BuildServiceProvider();
+
+        using var playback = ActivatorUtilities.CreateInstance<PlaybackSettingsViewModel>(provider);
+
+        // Counted, as the page takes a list that cannot be read for an empty one.
+        await playback.LoadSoundDevicesAsync(TestContext.Current.CancellationToken);
+
+        Assert.NotNull(provider.GetService<ISoundDevices>());
+        Assert.NotEmpty(playback.SoundDeviceChoices);
+        Assert.Equal(0, started);
+    }
+
     [Fact]
     public void WithoutTheAppsDownloadDialog_TheServicesStillResolve()
     {

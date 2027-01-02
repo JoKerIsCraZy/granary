@@ -68,7 +68,7 @@ internal sealed class FakeProfileSettings : IProfileSettings
 }
 
 /// <summary>Settings → Playback and Language &amp; Subtitles.</summary>
-public sealed class SettingsViewModelTests : IDisposable
+public sealed partial class SettingsViewModelTests : IDisposable
 {
     private readonly FakeProfileSettings _settings = new();
     private readonly ScriptedSilo _silo = new();
@@ -92,11 +92,12 @@ public sealed class SettingsViewModelTests : IDisposable
         }
     }
 
-    private PlaybackSettingsViewModel Playback(IProfileSettings? settings = null, Func<PhoneRemoteViewModel>? phoneRemote = null) => new(
+    private PlaybackSettingsViewModel Playback(IProfileSettings? settings = null, Func<PhoneRemoteViewModel>? phoneRemote = null,
+        ISoundDevices? soundDevices = null) => new(
         settings ?? _settings, new PlaybackApi(_silo.Http), new PlaybackConnectionApi(_silo.Http),
         ConnectionSpeedTestTests.SpeedTest(_silo, _time, _network), _network,
         new FakeSessionManager { State = SessionState.Ready, ActiveServer = ScriptedSilo.Server, ProfileId = "7" }, _time,
-        new LogSink().For<PlaybackSettingsViewModel>(), _device, MpvFolder, _launcher, _mpvStatus, _mpvChanges, phoneRemote);
+        new LogSink().For<PlaybackSettingsViewModel>(), _device, MpvFolder, _launcher, _mpvStatus, _mpvChanges, phoneRemote, soundDevices);
 
     [Fact]
     public async Task ThePhoneRemoteRow_IsMadeForThePage_AndGoesWithIt()

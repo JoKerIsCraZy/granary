@@ -169,6 +169,7 @@ public sealed partial class MpvPlaybackEngine
         string perFileOptions = string.Join(",", PerFileOptions(source).Concat(MpvOwnOptions.PerFile(readAhead)).Concat(_perFile));
         // While the file before still counts as such, so none of its notices can make the new title HDR.
         ForgetHdrTitle();
+        OpenSound(loadId);
         // Each load leaves one entry, which stays once its file ended; none before the first and after a stop.
         long entryBefore = _mpv.GetInt64("playlist/0/id") ?? 0;
         lock (_gate)
@@ -318,7 +319,7 @@ public sealed partial class MpvPlaybackEngine
     private bool ReplaceMpv(Action start, string purpose)
     {
         var before = _mpv;
-        var (own, kept, perFile, fileReadAhead, fileHdr) = (_own, _kept, _perFile, _fileReadAhead, _fileHdr);
+        var (own, kept, perFile, fileReadAhead, fileHdr, fileSound) = (_own, _kept, _perFile, _fileReadAhead, _fileHdr, _fileSound);
         MpvConfigState status;
         bool stopped;
         lock (_gate)
@@ -343,7 +344,7 @@ public sealed partial class MpvPlaybackEngine
                 Close(_mpv);
             }
             _mpv = before;
-            (_own, _kept, _perFile, _fileReadAhead, _fileHdr) = (own, kept, perFile, fileReadAhead, fileHdr);
+            (_own, _kept, _perFile, _fileReadAhead, _fileHdr, _fileSound) = (own, kept, perFile, fileReadAhead, fileHdr, fileSound);
             Attach(before);
             // What changed meanwhile went to the new mpv.
             RestoreGlobals();
@@ -360,6 +361,8 @@ public sealed partial class MpvPlaybackEngine
         _swapChain = 0;
         before.Dispose();
         RestartHdr();
+        // The new one has mpv's own sound options until its title opens (OpenSound).
+        _soundSet.Clear();
         return true;
     }
 

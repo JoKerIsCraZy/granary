@@ -1836,12 +1836,17 @@ entry is chosen, and a controller's bumpers, which go from the chosen entry, do 
   next episode; mpv configuration, see below; Show what's playing in Discord, a switch, off by
   default ("Your Discord status shows the title, the episode and the time left while Granary plays. Needs the Discord app
   on this PC."), which a title that plays follows at once (the Discord status, under Player); and Control Granary from
-  your phone at the group's end, see below. Granary's own and kept on the PC, so nothing saves to the server), Player buttons (see below), Sound ("Audio on this device", as the web's device settings group it: Audio
+  your phone at the group's end, see below. Granary's own and kept on the PC, so nothing saves to the server), Player buttons (see below), Sound ("Audio on this device", as the web's device settings group it: four of Granary's own, kept on the PC and
+  followed at once by a title that plays (docs/architecture.md, "Sound output"): Output device, a select with Windows default
+  and the devices that are connected, where the chosen one stays listed while it is not; Speakers, a select with Automatic,
+  Stereo, 5.1 and 7.1; Surround Passthrough, the Android TV app's select with its words, Automatic, DTS Core Only, Dolby Only
+  and Off (the default, unlike there), what the chosen one does in 13 px muted under it, and, unless it is Off, that the volume
+  is set on the soundbar or receiver; and Exclusive mode, a switch, off by default. Then Audio
   sync offset, "Shift audio earlier or later to correct lip sync on this device.", a 160 px slider from −5000 to 5000 ms
   in the Android app's 50 ms steps with the value and its unit beside it, "-250 milliseconds" in 12 px muted, as the
   web's slider reads it out; off until this device's value was read; a read that failed shows "Couldn't load your audio
   sync offset. Try again." in 13 px muted in the slider's place with a Retry outline button, as the Devices page does,
-  and a server that does not know the setting (422) has no Sound group; a title that plays, in the mini player too,
+  and a server that does not know the setting (422) has no such row; a title that plays, in the mini player too,
   follows a change at once, and it is saved as this device's `player.audio_sync_ms` once it settles for a second, or as
   the app closes, or before Switch Profile and Logout; an `audio-delay` of your own mpv.conf stays while the offset is
   0 and nothing changed it in this run), Connection (the latest speed reading and what Auto plays without converting), Skipping (skip
@@ -3108,7 +3113,8 @@ the previous page. An unsupported, encrypted or damaged file offers a retry and 
 - **Playback info** (the web's PlaybackInfoPanel): a 320 px panel, top left under Minimize and Exit; "Playback Info" with a
   close button, then PLAYER (mpv, the play method: Direct Play, Direct Streaming or Transcode, as the settings gear's dot
   has it, so a remux that converts the audio is a Transcode; the stream's protocol and type, and the file asked for when
-  the server fell back to another), VIDEO INFO (the picture's area and the video in pixels, hardware or software
+  the server fell back to another; and "Sound output: Passthrough (DTS-HD)" only while the sound goes out undecoded, so a
+  viewer with a receiver sees it took), VIDEO INFO (the picture's area and the video in pixels, hardware or software
   decoding, frames dropped by the output and by the decoder), PLAYBACK STREAM INFO (the codecs the plan delivers: direct,
   copy or transcoded, as its transformations say; tone mapping to SDR encodes the video, and where a transformation
   Granary does not know may have touched a stream, its line names the codec alone) and CURRENT SOURCE FILE (container,
