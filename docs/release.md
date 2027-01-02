@@ -202,6 +202,28 @@ is lost if the secret or the repository is deleted.
 Locally, `./scripts/pack-release.ps1 -Version 0.2.0` builds the same files without publishing. Pass `-Repository`
 for a build that looks for updates, once `update-key.pub` holds the key.
 
+## Website
+
+<https://jokeriscrazy.github.io/granary/> comes from `site/`: two pages of plain HTML, one style sheet and two scripts,
+without a framework and without anything loaded from elsewhere (each page's Content-Security-Policy says so).
+
+- `scripts/build-site.mjs` needs only Node. It copies `site/` and fills in `{{version}}`, `{{date}}` and `{{changelog}}`
+  from `CHANGELOG.md`. Look at the result on your PC with
+  `node scripts/build-site.mjs <folder>` and a web server on that folder; opened as files, the pages miss
+  their font. Its tests are `node --test scripts/build-site.test.mjs`.
+- `.github/workflows/website.yml` builds and publishes it to GitHub Pages on a push to `main` that changes it or the
+  changelog, and once a day. It names the newest **published** release, so a version whose section is merged but not
+  released yet is not on the page. After a release, run the workflow by hand to have the new version there at once.
+- GitHub Pages has to be on, once: Settings → Pages → Source → GitHub Actions.
+- The download buttons lead to `releases/latest/download/…` and need no change for a release. The pictures in
+  `site/images` do not follow by themselves: replace them by hand when the app's look changes, each with its small copy.
+- `story.js` keeps one window in view while the page scrolls and moves it from step to step: `data-shot` names a step's
+  picture, `data-view` what the window shows of it (the middle's x and y, and the zoom), `data-place` where it stands
+  (`side`, `wide` or `full`), `data-opens` the point of the picture before from which this one opens, as the film does
+  from the Play button. With reduced motion, or without scripts, the steps show their own pictures, where they have one.
+- `site.js` makes the bar at the bottom from each section's `data-chapter` (its name) and `data-thumb` (the preview's
+  picture).
+
 ## Packing tools
 
 Every tool that touches a release is pinned by hash:
