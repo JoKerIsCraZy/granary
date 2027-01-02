@@ -90,6 +90,10 @@ public static partial class PlaybackInfo
             Add(AppText.Get("web.player.info.videoCodec"), KnownCodec(local.VideoCodec));
             Add(AppText.Get("web.player.info.audioCodec"), KnownCodec(local.AudioCodec));
         }
+        if (KnownCodec(stats.PassthroughCodec) is not null)
+        {
+            Add(AppText.Get("granary.player.info.soundOutput"), SoundOutput(stats));
+        }
         lines.Add("");
         lines.Add(AppText.Get("web.player.info.section.video"));
         Add(AppText.Get("web.player.info.videoResolution"), Dimensions(stats.VideoWidth, stats.VideoHeight));

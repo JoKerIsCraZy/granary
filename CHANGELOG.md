@@ -6,6 +6,11 @@ release's section is what its update says it changes (docs/release.md).
 
 ## [Unreleased]
 
+### Added
+
+- **Settings → Playback → Sound:** choose the output device, stereo, 5.1 or 7.1, surround passthrough for a receiver or
+  soundbar, and exclusive mode.
+
 ### Changed
 
 - **About Granary** is now directly below your profile in the main sidebar. Open it to check for updates or see what's new.

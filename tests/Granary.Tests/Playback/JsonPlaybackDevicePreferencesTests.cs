@@ -442,6 +442,84 @@ public sealed class JsonPlaybackDevicePreferencesTests : IDisposable
         Assert.Equal(PlayerUpDown.Volume, preferences.UpDown);
     }
 
+    [Fact]
+    public void AtFirst_TitlesSoundAsWithoutAnyChoice() => Assert.Equal(SoundOutput.Default, Create().Sound);
+
+    [Theory]
+    [InlineData(SpeakerLayout.Automatic, "automatic", SurroundPassthrough.Automatic, "automatic")]
+    [InlineData(SpeakerLayout.Stereo, "stereo", SurroundPassthrough.DtsCore, "dts_core")]
+    [InlineData(SpeakerLayout.Surround51, "5.1", SurroundPassthrough.DolbyOnly, "dolby_only")]
+    [InlineData(SpeakerLayout.Surround71, "7.1", SurroundPassthrough.Off, "off")]
+    public async Task TheSoundOutput_StaysOnThisPc_AtTheNextStart_WithTheOtherChoices(
+        SpeakerLayout speakers, string speakersName, SurroundPassthrough passthrough, string passthroughName)
+    {
+        var preferences = Create();
+        var sound = new SoundOutput
+        {
+            Device = new SoundDevice("wasapi/{receiver}", "Receiver (HDMI)"), Speakers = speakers, Passthrough = passthrough, IsExclusive = true,
+        };
+
+        await preferences.SetUpDownAsync(PlayerUpDown.Volume);
+        await preferences.SetSoundAsync(sound);
+
+        var again = Create();
+        Assert.Equal(sound, again.Sound);
+        Assert.Equal(PlayerUpDown.Volume, again.UpDown);
+        string file = await File.ReadAllTextAsync(FilePath, TestContext.Current.CancellationToken);
+        Assert.Contains($"\"speakers\": \"{speakersName}\"", file, StringComparison.Ordinal);
+        Assert.Contains($"\"surround_passthrough\": \"{passthroughName}\"", file, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task WindowsDefaultDevice_LeavesNoDeviceInTheFile()
+    {
+        var preferences = Create();
+
+        await preferences.SetSoundAsync(new SoundOutput { Device = new SoundDevice("wasapi/{receiver}", "Receiver (HDMI)") });
+        await preferences.SetSoundAsync(SoundOutput.Default);
+
+        Assert.Null(Create().Sound.Device);
+        Assert.DoesNotContain("sound_device", await File.ReadAllTextAsync(FilePath, TestContext.Current.CancellationToken), StringComparison.Ordinal);
+    }
+
+    [Theory]
+    [InlineData("{ \"up_down\": \"volume\" }")]
+    [InlineData("{ \"speakers\": \"9.1\", \"surround_passthrough\": \"everything\", \"exclusive_sound\": \"yes\", \"sound_device\": 3, \"up_down\": \"volume\" }")]
+    [InlineData("{ \"speakers\": 5.1, \"surround_passthrough\": [\"off\"], \"exclusive_sound\": 1, \"sound_device\": \" \", \"up_down\": \"volume\" }")]
+    public async Task AnOlderFile_OrASoundOutputGranaryDoesNotKnow_IsAsWithoutAnyChoice_AndKeepsTheOtherChoices(string file)
+    {
+        Directory.CreateDirectory(_directory);
+        await File.WriteAllTextAsync(FilePath, file, TestContext.Current.CancellationToken);
+
+        var preferences = Create();
+
+        Assert.Equal(SoundOutput.Default, preferences.Sound);
+        Assert.Equal(PlayerUpDown.Volume, preferences.UpDown);
+    }
+
+    [Fact]
+    public async Task ASoundDeviceWithoutItsName_IsCalledByItsId()
+    {
+        Directory.CreateDirectory(_directory);
+        await File.WriteAllTextAsync(FilePath, "{ \"sound_device\": \"wasapi/{receiver}\" }", TestContext.Current.CancellationToken);
+
+        Assert.Equal(new SoundDevice("wasapi/{receiver}", "wasapi/{receiver}"), Create().Sound.Device);
+    }
+
+    [Fact]
+    public async Task AnotherSoundOutput_SaysSo_ButTheSameOneAgainDoesNot()
+    {
+        var preferences = Create();
+        int changes = 0;
+        preferences.SoundChanged += (_, _) => changes++;
+
+        await preferences.SetSoundAsync(new SoundOutput { Speakers = SpeakerLayout.Surround51 });
+        await preferences.SetSoundAsync(new SoundOutput { Speakers = SpeakerLayout.Surround51 });
+        await preferences.SetSoundAsync(SoundOutput.Default);
+
+        Assert.Equal(2, changes);
+    }
+
     [Theory]
     [InlineData("{ \"up_down\": \"volume\" }", false)]
     [InlineData("{ \"up_down\": \"volume\", \"counts_down_at_credits\": true }", true)]

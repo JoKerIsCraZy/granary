@@ -259,36 +259,74 @@
         </Border>
 
         <!--
-            This device's player.audio_sync_ms, as the web's device settings show it (DeviceSettingGroups: the Sound group, a
-            slider with the value and its unit beside it), in the Android app's 50 ms steps. Positive plays the sound later.
-            The view model makes the steps: a slider stepping by itself would move a value another app stored off them. A read
-            that failed says so with Retry, as the Devices page does; a server that does not know the setting has no Sound.
+            The web's Sound group of a device's settings. Its rows but the last are Granary's own, kept on the PC (SoundOutput): a title that
+            plays follows each at once, and mpv.conf wins. Surround Passthrough has the Android TV app's choices and words, with what the
+            chosen one does under it.
         -->
-        <controls:SettingsGroup Title="{x:Bind t:AppText.Get('web.settings.deviceGroups.sound.title')}" Description="{x:Bind t:AppText.Get('web.settings.deviceGroups.sound.description')}"
-                                Visibility="{x:Bind AudioDelay.IsSupported, Mode=OneWay}">
-            <controls:SettingsRow Style="{StaticResource SiloSettingsFirstRowStyle}" Label="{x:Bind t:AppText.Get('settingsManifest.player.audio_sync_ms.label')}"
-                                  Description="{x:Bind t:AppText.Get('settingsManifest.player.audio_sync_ms.description')}"
-                                  controls:SearchKeywords.Terms="lip sync, sound delay, audio delay">
-                <Grid>
-                    <StackPanel Orientation="Horizontal" Spacing="16" VerticalAlignment="Center" Visibility="{x:Bind AudioDelay.HasLoadMessage, Mode=OneWay}">
-                        <TextBlock Text="{x:Bind AudioDelay.LoadMessage, Mode=OneWay}" Style="{StaticResource SiloSettingsMutedTextStyle}"
-                                   VerticalAlignment="Center" AutomationProperties.LiveSetting="Polite" />
-                        <Button Content="{x:Bind t:AppText.Get('common.retry')}" Style="{StaticResource SiloSettingsOutlineButtonStyle}" Command="{x:Bind AudioDelay.LoadCommand}"
-                                AutomationProperties.Name="{x:Bind t:AppText.Get('granary.settings.playback.audioSyncRetry')}" />
-                    </StackPanel>
-                    <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center" Visibility="{x:Bind AudioDelay.ShowsSlider, Mode=OneWay}">
-                        <Slider x:Name="AudioSyncSlider" Width="160" VerticalAlignment="Center" IsThumbToolTipEnabled="False"
-                                Minimum="{x:Bind settings:AudioDelaySettingsViewModel.Minimum}" Maximum="{x:Bind settings:AudioDelaySettingsViewModel.Maximum}"
-                                StepFrequency="1" SmallChange="50" LargeChange="500"
-                                Value="{x:Bind AudioDelay.Milliseconds, Mode=TwoWay}" IsEnabled="{x:Bind AudioDelay.IsLoaded, Mode=OneWay}"
-                                AutomationProperties.Name="{x:Bind t:AppText.Get('settingsManifest.player.audio_sync_ms.label')}"
-                                AutomationProperties.HelpText="{x:Bind t:AppText.Get('settingsManifest.player.audio_sync_ms.description')}" />
-                        <TextBlock MinWidth="112" Text="{x:Bind AudioDelay.ValueText, Mode=OneWay}" VerticalAlignment="Center" TextAlignment="Right"
-                                   FontFamily="{StaticResource SiloFontMedium}" FontWeight="Medium" FontSize="12" Foreground="{StaticResource SiloMutedBrush}"
-                                   Typography.NumeralAlignment="Tabular" AutomationProperties.AccessibilityView="Raw" />
-                    </StackPanel>
-                </Grid>
-            </controls:SettingsRow>
+        <controls:SettingsGroup Title="{x:Bind t:AppText.Get('web.settings.deviceGroups.sound.title')}" Description="{x:Bind t:AppText.Get('web.settings.deviceGroups.sound.description')}">
+            <StackPanel>
+                <controls:SettingsRow Style="{StaticResource SiloSettingsFirstRowStyle}" Label="{x:Bind t:AppText.Get('granary.settings.sound.device')}"
+                                      Description="{x:Bind t:AppText.Get('granary.settings.sound.deviceDescription')}"
+                                      controls:SearchKeywords.Terms="audio device, sound card, headphones, hdmi, receiver, soundbar, wasapi">
+                    <!-- Wider than the page's others, for Windows' names of devices: "Speakers (Realtek(R) Audio)". -->
+                    <ComboBox Style="{StaticResource SiloSettingsComboBoxStyle}" Width="300" ItemsSource="{x:Bind ViewModel.SoundDeviceChoices, Mode=OneWay}"
+                              SelectedItem="{x:Bind ViewModel.SelectedSoundDevice, Mode=TwoWay}"
+                              AutomationProperties.Name="{x:Bind t:AppText.Get('granary.settings.sound.device')}" />
+                </controls:SettingsRow>
+                <controls:SettingsRow Label="{x:Bind t:AppText.Get('granary.settings.sound.speakers')}"
+                                      Description="{x:Bind t:AppText.Get('granary.settings.sound.speakersDescription')}"
+                                      controls:SearchKeywords.Terms="channels, stereo, surround, 5.1, 7.1, downmix">
+                    <ComboBox Style="{StaticResource SiloSettingsComboBoxStyle}" ItemsSource="{x:Bind ViewModel.SpeakerChoices}"
+                              SelectedItem="{x:Bind ViewModel.SelectedSpeakers, Mode=TwoWay}"
+                              AutomationProperties.Name="{x:Bind t:AppText.Get('granary.settings.sound.speakers')}" />
+                </controls:SettingsRow>
+                <controls:SettingsRow Label="{x:Bind t:AppText.Get('granary.settings.sound.passthrough')}"
+                                      Description="{x:Bind t:AppText.Get('granary.settings.sound.passthroughDescription')}"
+                                      controls:SearchKeywords.Terms="bitstream, spdif, dolby, atmos, truehd, dts, dts-hd, ac3, eac3, receiver, soundbar">
+                    <ComboBox Style="{StaticResource SiloSettingsComboBoxStyle}" ItemsSource="{x:Bind ViewModel.PassthroughChoices}"
+                              SelectedItem="{x:Bind ViewModel.SelectedPassthrough, Mode=TwoWay}"
+                              AutomationProperties.Name="{x:Bind t:AppText.Get('granary.settings.sound.passthrough')}" />
+                </controls:SettingsRow>
+                <TextBlock Margin="0,12,0,0" Text="{x:Bind ViewModel.PassthroughDetail, Mode=OneWay}" Style="{StaticResource SiloSettingsMutedTextStyle}"
+                           AutomationProperties.LiveSetting="Polite" />
+                <TextBlock Margin="0,4,0,0" Text="{x:Bind ViewModel.PassthroughVolumeText, Mode=OneWay}" Style="{StaticResource SiloSettingsMutedTextStyle}"
+                           Visibility="{x:Bind controls:SettingsText.Shows(ViewModel.PassthroughVolumeText), Mode=OneWay}" />
+                <controls:SettingsRow Label="{x:Bind t:AppText.Get('granary.settings.sound.exclusive')}"
+                                      Description="{x:Bind t:AppText.Get('granary.settings.sound.exclusiveDescription')}"
+                                      controls:SearchKeywords.Terms="wasapi, bit perfect, mixer">
+                    <ToggleSwitch Style="{StaticResource SiloSettingsSwitchStyle}" IsOn="{x:Bind ViewModel.IsSoundExclusive, Mode=TwoWay}"
+                                  AutomationProperties.Name="{x:Bind t:AppText.Get('granary.settings.sound.exclusive')}" />
+                </controls:SettingsRow>
+                <!--
+                    This device's player.audio_sync_ms, as the web's device settings show it (DeviceSettingGroups: a slider with the value
+                    and its unit beside it), in the Android app's 50 ms steps. Positive plays the sound later. The view model makes the
+                    steps: a slider stepping by itself would move a value another app stored off them. A read that failed says so with
+                    Retry, as the Devices page does; a server that does not know the setting has no such row.
+                -->
+                <controls:SettingsRow Label="{x:Bind t:AppText.Get('settingsManifest.player.audio_sync_ms.label')}" Visibility="{x:Bind AudioDelay.IsSupported, Mode=OneWay}"
+                                      Description="{x:Bind t:AppText.Get('settingsManifest.player.audio_sync_ms.description')}"
+                                      controls:SearchKeywords.Terms="lip sync, sound delay, audio delay">
+                    <Grid>
+                        <StackPanel Orientation="Horizontal" Spacing="16" VerticalAlignment="Center" Visibility="{x:Bind AudioDelay.HasLoadMessage, Mode=OneWay}">
+                            <TextBlock Text="{x:Bind AudioDelay.LoadMessage, Mode=OneWay}" Style="{StaticResource SiloSettingsMutedTextStyle}"
+                                       VerticalAlignment="Center" AutomationProperties.LiveSetting="Polite" />
+                            <Button Content="{x:Bind t:AppText.Get('common.retry')}" Style="{StaticResource SiloSettingsOutlineButtonStyle}" Command="{x:Bind AudioDelay.LoadCommand}"
+                                    AutomationProperties.Name="{x:Bind t:AppText.Get('granary.settings.playback.audioSyncRetry')}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center" Visibility="{x:Bind AudioDelay.ShowsSlider, Mode=OneWay}">
+                            <Slider x:Name="AudioSyncSlider" Width="160" VerticalAlignment="Center" IsThumbToolTipEnabled="False"
+                                    Minimum="{x:Bind settings:AudioDelaySettingsViewModel.Minimum}" Maximum="{x:Bind settings:AudioDelaySettingsViewModel.Maximum}"
+                                    StepFrequency="1" SmallChange="50" LargeChange="500"
+                                    Value="{x:Bind AudioDelay.Milliseconds, Mode=TwoWay}" IsEnabled="{x:Bind AudioDelay.IsLoaded, Mode=OneWay}"
+                                    AutomationProperties.Name="{x:Bind t:AppText.Get('settingsManifest.player.audio_sync_ms.label')}"
+                                    AutomationProperties.HelpText="{x:Bind t:AppText.Get('settingsManifest.player.audio_sync_ms.description')}" />
+                            <TextBlock MinWidth="112" Text="{x:Bind AudioDelay.ValueText, Mode=OneWay}" VerticalAlignment="Center" TextAlignment="Right"
+                                       FontFamily="{StaticResource SiloFontMedium}" FontWeight="Medium" FontSize="12" Foreground="{StaticResource SiloMutedBrush}"
+                                       Typography.NumeralAlignment="Tabular" AutomationProperties.AccessibilityView="Raw" />
+                        </StackPanel>
+                    </Grid>
+                </controls:SettingsRow>
+            </StackPanel>
         </controls:SettingsGroup>
 
         <controls:SettingsGroup Title="{x:Bind t:AppText.Get('web.settings.playbackConnection.title')}" Visibility="{x:Bind ViewModel.ShowsConnection, Mode=OneWay}">

@@ -25,6 +25,7 @@ internal static partial class LibMpv
     public const int EventPropertyChange = 22;
 
     public const int ErrorUninitialized = -3;
+    public const int ErrorAudioOutput = -14;
 
     public const int EndFileEof = 0;
     public const int EndFileStop = 2;
