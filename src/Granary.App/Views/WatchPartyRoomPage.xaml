@@ -116,7 +116,7 @@
                     <Button Style="{StaticResource PillButtonStyle}" Click="OnCopyCodeClick" AutomationProperties.Name="{x:Bind views:WatchPartyRoomPage.CopyCodeName(ViewModel.Code), Mode=OneWay}"
                             ToolTipService.ToolTip="{x:Bind views:WatchPartyRoomPage.CopyCodeName(ViewModel.Code), Mode=OneWay}">
                         <StackPanel Orientation="Horizontal" Spacing="6">
-                            <TextBlock Text="{x:Bind ViewModel.Code, Mode=OneWay}" FontFamily="Consolas" FontWeight="SemiBold" CharacterSpacing="200" />
+                            <TextBlock Text="{x:Bind ViewModel.Code, Mode=OneWay}" FlowDirection="LeftToRight" FontFamily="Consolas" FontWeight="SemiBold" CharacterSpacing="200" />
                             <FontIcon Glyph="&#xE8C8;" FontSize="11" Foreground="{StaticResource SiloMutedBrush}" />
                         </StackPanel>
                     </Button>

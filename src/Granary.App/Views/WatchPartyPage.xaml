@@ -240,7 +240,7 @@
                                             <TextBlock Text="&#x00B7;" FontSize="12" Foreground="{StaticResource SiloMutedBrush}" />
                                             <TextBlock Text="{x:Bind Role}" FontSize="12" Foreground="{StaticResource SiloMutedBrush}" />
                                             <TextBlock Text="&#x00B7;" FontSize="12" Foreground="{StaticResource SiloMutedBrush}" />
-                                            <TextBlock Text="{x:Bind Code}" FontSize="12" FontFamily="Consolas" CharacterSpacing="150" Foreground="{StaticResource SiloMutedBrush}" />
+                                            <TextBlock Text="{x:Bind Code}" FlowDirection="LeftToRight" FontSize="12" FontFamily="Consolas" CharacterSpacing="150" Foreground="{StaticResource SiloMutedBrush}" />
                                         </StackPanel>
                                     </StackPanel>
                                     <Button Grid.Column="2" Content="{x:Bind t:AppText.Get('web.watchTogether.hub.rejoin')}" Style="{StaticResource SiloPrimaryButtonStyle}"

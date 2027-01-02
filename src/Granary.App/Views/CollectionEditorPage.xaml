@@ -71,7 +71,7 @@
                 <!-- ‹ Collections, the tags, the name, how many titles; Open and More once it exists. -->
                 <HyperlinkButton Padding="0" Foreground="{StaticResource SiloMutedBrush}" Command="{x:Bind BackToCollectionsCommand}">
                     <StackPanel Orientation="Horizontal" Spacing="4">
-                        <FontIcon Glyph="&#xE76B;" FontSize="11" />
+                        <FontIcon Glyph="&#xE76B;" MirroredWhenRightToLeft="True" FontSize="11" />
                         <TextBlock Text="{x:Bind t:AppText.Get('web.collections.editor.backToCollections')}" FontSize="13" />
                     </StackPanel>
                 </HyperlinkButton>

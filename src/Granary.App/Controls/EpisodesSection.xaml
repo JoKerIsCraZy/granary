@@ -119,12 +119,12 @@
                 </Button>
                 <!-- For the mouse, as every row's arrows: the keyboard moves from card to card. -->
                 <Button x:Name="PreviousButton" Style="{StaticResource ArrowStyle}" Visibility="Collapsed" IsTabStop="False" Click="OnPreviousClick"
-                        AutomationProperties.Name="{x:Bind t:AppText.Get('web.detail.carousel.scrollLeft')}">
-                    <FontIcon Glyph="&#xE76B;" FontSize="13" />
+                        AutomationProperties.Name="{x:Bind t:AppText.InReadingOrder('web.detail.carousel.scrollLeft', 'web.detail.carousel.scrollRight')}">
+                    <FontIcon Glyph="&#xE76B;" MirroredWhenRightToLeft="True" FontSize="13" />
                 </Button>
                 <Button x:Name="NextButton" Style="{StaticResource ArrowStyle}" Visibility="Collapsed" IsTabStop="False" Click="OnNextClick"
-                        AutomationProperties.Name="{x:Bind t:AppText.Get('web.detail.carousel.scrollRight')}">
-                    <FontIcon Glyph="&#xE76C;" FontSize="13" />
+                        AutomationProperties.Name="{x:Bind t:AppText.InReadingOrder('web.detail.carousel.scrollRight', 'web.detail.carousel.scrollLeft')}">
+                    <FontIcon Glyph="&#xE76C;" MirroredWhenRightToLeft="True" FontSize="13" />
                 </Button>
             </StackPanel>
         </Grid>
@@ -161,9 +161,9 @@
             <Grid>
                 <Button x:Name="PreviousRangeButton" Style="{StaticResource SiloGhostButtonStyle}" HorizontalAlignment="Left"
                         Command="{x:Bind ViewModel.ShowPreviousRangeCommand, Mode=OneWay}"
-                        AutomationProperties.Name="{x:Bind controls:EpisodesSection.RangeName(ViewModel.PreviousRangeLabel, 'web.detail.carousel.scrollLeft'), Mode=OneWay}">
+                        AutomationProperties.Name="{x:Bind controls:EpisodesSection.RangeName(ViewModel.PreviousRangeLabel, 'web.detail.carousel.scrollLeft', 'web.detail.carousel.scrollRight'), Mode=OneWay}">
                     <StackPanel Orientation="Horizontal" Spacing="6">
-                        <FontIcon Glyph="&#xE76B;" FontSize="11" />
+                        <FontIcon Glyph="&#xE76B;" MirroredWhenRightToLeft="True" FontSize="11" />
                         <TextBlock Text="{x:Bind ViewModel.PreviousRangeLabel, Mode=OneWay}" />
                     </StackPanel>
                 </Button>
@@ -176,10 +176,10 @@
                 </Button>
                 <Button x:Name="NextRangeButton" Style="{StaticResource SiloGhostButtonStyle}" HorizontalAlignment="Right"
                         Command="{x:Bind ViewModel.ShowNextRangeCommand, Mode=OneWay}"
-                        AutomationProperties.Name="{x:Bind controls:EpisodesSection.RangeName(ViewModel.NextRangeLabel, 'web.detail.carousel.scrollRight'), Mode=OneWay}">
+                        AutomationProperties.Name="{x:Bind controls:EpisodesSection.RangeName(ViewModel.NextRangeLabel, 'web.detail.carousel.scrollRight', 'web.detail.carousel.scrollLeft'), Mode=OneWay}">
                     <StackPanel Orientation="Horizontal" Spacing="6">
                         <TextBlock Text="{x:Bind ViewModel.NextRangeLabel, Mode=OneWay}" />
-                        <FontIcon Glyph="&#xE76C;" FontSize="11" />
+                        <FontIcon Glyph="&#xE76C;" MirroredWhenRightToLeft="True" FontSize="11" />
                     </StackPanel>
                 </Button>
             </Grid>

@@ -54,7 +54,7 @@
     <Grid>
         <Button x:Name="Toggle" Style="{StaticResource SectionToggleStyle}" Click="OnToggleClick">
             <StackPanel Orientation="Horizontal" Spacing="6">
-                <FontIcon x:Name="Chevron" Glyph="&#xE70D;" FontSize="8" VerticalAlignment="Center" />
+                <FontIcon x:Name="Chevron" MirroredWhenRightToLeft="True" Glyph="&#xE70D;" FontSize="8" VerticalAlignment="Center" />
                 <TextBlock x:Name="Text" FontFamily="{StaticResource SiloFontSemiBold}" FontWeight="SemiBold" FontSize="10" CharacterSpacing="220"
                            VerticalAlignment="Center" />
             </StackPanel>

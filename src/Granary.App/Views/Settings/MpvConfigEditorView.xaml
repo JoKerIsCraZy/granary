@@ -19,7 +19,7 @@
         <Button x:Name="BackButton" Style="{StaticResource SiloSettingsBackButtonStyle}" Padding="0,4" Click="OnCancelClick"
                 AutomationProperties.Name="{x:Bind t:AppText.Get('granary.settings.mpv.editor.back')}">
             <StackPanel Orientation="Horizontal" Spacing="8">
-                <FontIcon Glyph="&#xE72B;" FontSize="12" />
+                <FontIcon Glyph="&#xE72B;" MirroredWhenRightToLeft="True" FontSize="12" />
                 <TextBlock Text="{x:Bind t:AppText.Get('web.settings.playback.title')}" FontSize="14" />
             </StackPanel>
         </Button>

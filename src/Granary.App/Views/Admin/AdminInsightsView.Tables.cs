@@ -90,7 +90,7 @@ public sealed partial class AdminInsightsView
                 void Display(bool open)
                 {
                     children.Visibility = Show(open);
-                    toggle.Content = new FontIcon { Glyph = open ? "\uE70D" : "\uE76C", FontSize = 12 };
+                    toggle.Content = new FontIcon { Glyph = open ? "\uE70D" : "\uE76C", FontSize = 12, MirroredWhenRightToLeft = true };
                     AutomationProperties.SetName(toggle, AppText.Get(
                         open ? "web.admin.insights.people.collapseProfiles" : "web.admin.insights.people.expandProfiles",
                         ("account", row.Label)));

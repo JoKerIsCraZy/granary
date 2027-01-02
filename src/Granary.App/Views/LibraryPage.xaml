@@ -318,7 +318,7 @@
                             </Grid.ColumnDefinitions>
                             <Button x:Name="BackToCollectionsButton" Style="{StaticResource SiloIconButtonStyle}" Command="{x:Bind ViewModel.Collections.CloseCommand}"
                                     AutomationProperties.Name="{x:Bind t:AppText.Get('granary.library.backToCollections')}" ToolTipService.ToolTip="{x:Bind t:AppText.Get('granary.library.backToCollections')}">
-                                <FontIcon Glyph="&#xE72B;" FontSize="14" />
+                                <FontIcon Glyph="&#xE72B;" MirroredWhenRightToLeft="True" FontSize="14" />
                             </Button>
                             <TextBlock Grid.Column="1" Text="{x:Bind ViewModel.Collections.OpenCollectionTitle, Mode=OneWay}" Style="{StaticResource SiloPageTitleTextStyle}"
                                        VerticalAlignment="Center" AutomationProperties.HeadingLevel="Level2" />

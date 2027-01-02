@@ -66,11 +66,47 @@ public sealed class InterfaceLanguageTests
     }
 
     [Theory]
+    [InlineData("en", "Scroll left", "Scroll right")]
+    [InlineData("ar", "التمرير لليمين", "التمرير لليسار")]
+    [InlineData("he", "גלילה ימינה", "גלילה שמאלה")]
+    public void TheScreenReader_AnnouncesTheDirectionOfEachCarouselArrow(string tag, string previous, string next)
+    {
+        using var _ = AppText.Use(TextLanguage.Load(tag));
+
+        foreach (string group in new[] { "web.catalog", "web.detail", "web.common.ui" })
+        {
+            string left = $"{group}.carousel.scrollLeft";
+            string right = $"{group}.carousel.scrollRight";
+            Assert.Equal(previous, AppText.InReadingOrder(left, right));
+            Assert.Equal(next, AppText.InReadingOrder(right, left));
+        }
+    }
+
+    [Theory]
+    [InlineData("Controls/MediaRow.xaml")]
+    [InlineData("Controls/EpisodesSection.xaml")]
+    [InlineData("Controls/FeaturedBannerControls.xaml")]
+    [InlineData("Views/AdminPage.xaml")]
+    [InlineData("Views/SettingsPage.xaml")]
+    public void NavigationArrows_MirrorWithTheirButtons(string file)
+    {
+        var document = XDocument.Load(Path.Combine(RepositoryFiles.Root, "src", "Granary.App", file));
+        var arrows = document.Descendants().Where(node =>
+            (string?)node.Attribute("Glyph") is "\uE72B" or "\uE72A" or "\uE76B" or "\uE76C").ToList();
+
+        Assert.NotEmpty(arrows);
+        Assert.All(arrows, arrow => Assert.Equal("True", (string?)arrow.Attribute("MirroredWhenRightToLeft")));
+    }
+
+    [Theory]
     [InlineData("MainWindow.xaml", "Splash")]
     [InlineData("Controls/ConnectPhonePanel.xaml", "QrImage")]
     [InlineData("Controls/DeviceSignInPanel.xaml", "QrImage")]
     [InlineData("Views/Settings/MpvConfigEditorView.xaml", "Editor")]
     [InlineData("Views/PlayerPage.xaml", "VideoHost")]
+    [InlineData("Views/PlayerPage.xaml", "SeekBar")]
+    [InlineData("Views/PlayerPage.xaml", "VolumeSlider")]
+    [InlineData("Views/PlayerPage.xaml", "MoreVolumeSlider")]
     [InlineData("Views/PlayerPage.xaml", "DockSeekBar")]
     [InlineData("Views/PlayerPage.xaml", "Transport")]
     [InlineData("Views/AddServerPage.xaml", "AddressBox")]
@@ -80,7 +116,8 @@ public sealed class InterfaceLanguageTests
         var document = XDocument.Load(Path.Combine(RepositoryFiles.Root, "src", "Granary.App", file));
         var element = document.Descendants().Single(node => (string?)node.Attribute(xaml + "Name") == name);
 
-        Assert.Equal("LeftToRight", (string?)element.Attribute("FlowDirection"));
+        var direction = element.AncestorsAndSelf().Attributes("FlowDirection").FirstOrDefault();
+        Assert.Equal("LeftToRight", direction?.Value);
     }
 
     [Fact]

@@ -131,7 +131,7 @@
                         HorizontalAlignment="Left" Foreground="{StaticResource SiloMutedBrush}" Click="OnCreditsClick"
                         AutomationProperties.Name="{x:Bind t:AppText.Get('web.tv.detail.credits')}">
                     <StackPanel Orientation="Horizontal" Spacing="6">
-                        <FontIcon x:Name="CreditsArrow" Glyph="&#xE76C;" FontSize="9" VerticalAlignment="Center" />
+                        <FontIcon x:Name="CreditsArrow" Glyph="&#xE76C;" MirroredWhenRightToLeft="True" FontSize="9" VerticalAlignment="Center" />
                         <TextBlock Text="{x:Bind t:AppText.Get('web.tv.detail.credits')}" />
                     </StackPanel>
                 </Button>

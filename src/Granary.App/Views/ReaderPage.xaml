@@ -51,7 +51,7 @@
                     <Button x:Name="Leave" Style="{StaticResource ReaderIcon}" Click="OnLeave"
                             AutomationProperties.Name="{x:Bind t:AppText.Get('web.reader.toolbar.back')}"
                             ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.reader.toolbar.back')}">
-                        <FontIcon Glyph="&#xE72B;" FontSize="16" />
+                        <FontIcon Glyph="&#xE72B;" MirroredWhenRightToLeft="True" FontSize="16" />
                     </Button>
             <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="1">
                 <TextBlock Text="{x:Bind ViewModel.Title, Mode=OneWay}" FontFamily="{StaticResource SiloFontSemiBold}"
@@ -62,7 +62,7 @@
                 <Button x:Name="Advance" Visibility="Collapsed" Style="{StaticResource SiloSettingsGhostButtonStyle}" Click="OnAdvance">
                     <StackPanel Orientation="Horizontal" Spacing="4">
                         <TextBlock x:Name="Upcoming" MaxWidth="144" Style="{StaticResource ReaderSmall}" />
-                        <FontIcon Glyph="&#xE76C;" FontSize="14" />
+                        <FontIcon Glyph="&#xE76C;" MirroredWhenRightToLeft="True" FontSize="14" />
                     </StackPanel>
                 </Button>
                 <TextBlock x:Name="TopPercent" MinWidth="44" TextAlignment="Center" Style="{StaticResource ReaderSmall}" />
@@ -90,12 +90,12 @@
                     <Button x:Name="Previous" Style="{StaticResource ReaderIcon}" Click="OnPrevious"
                             AutomationProperties.Name="{x:Bind t:AppText.Get('web.reader.toolbar.previousPage')}"
                             ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.reader.toolbar.previousPage')}">
-                        <FontIcon Glyph="&#xE76B;" FontSize="16" />
+                        <FontIcon Glyph="&#xE76B;" MirroredWhenRightToLeft="True" FontSize="16" />
                     </Button>
                     <Button x:Name="Next" Style="{StaticResource ReaderIcon}" Click="OnNext"
                             AutomationProperties.Name="{x:Bind t:AppText.Get('web.reader.toolbar.nextPage')}"
                             ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.reader.toolbar.nextPage')}">
-                        <FontIcon Glyph="&#xE76C;" FontSize="16" />
+                        <FontIcon Glyph="&#xE76C;" MirroredWhenRightToLeft="True" FontSize="16" />
                     </Button>
                 </StackPanel>
                 <Button x:Name="SaveFile" Style="{StaticResource SiloSettingsOutlineButtonStyle}" Height="32" MinHeight="0"

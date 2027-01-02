@@ -36,7 +36,7 @@
         <StackPanel Orientation="Horizontal" Spacing="6" AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.users.detail.header.breadcrumb')}">
             <HyperlinkButton Padding="0" Click="OnUsersClick" Foreground="{StaticResource SiloMutedBrush}"
                              Content="{x:Bind t:AppText.Get('web.admin.users.detail.header.breadcrumbUsers')}" />
-            <FontIcon Glyph="&#xE76C;" FontSize="10" Foreground="{StaticResource SiloMutedBrush}" />
+            <FontIcon Glyph="&#xE76C;" MirroredWhenRightToLeft="True" FontSize="10" Foreground="{StaticResource SiloMutedBrush}" />
             <TextBlock Text="{x:Bind local:AdminUserDetailView.NameOf(ViewModel.Header), Mode=OneWay}" FontFamily="{StaticResource SiloFontMedium}" FontSize="13"
                        VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
         </StackPanel>

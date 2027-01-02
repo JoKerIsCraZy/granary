@@ -41,7 +41,7 @@
                                     <StackPanel Orientation="Horizontal" Spacing="4">
                                         <TextBlock Text="{x:Bind t:AppText.Get('web.admin.users.list.signupsOn')}" Style="{StaticResource AdminWebBadgeTextStyle}"
                                                    Foreground="{StaticResource AdminEmeraldBrush}" />
-                                        <FontIcon Glyph="&#xE72A;" FontSize="10" VerticalAlignment="Center" Foreground="{StaticResource AdminEmeraldBrush}" />
+                                        <FontIcon Glyph="&#xE72A;" MirroredWhenRightToLeft="True" FontSize="10" VerticalAlignment="Center" Foreground="{StaticResource AdminEmeraldBrush}" />
                                     </StackPanel>
                                 </Border>
                                 <!-- Off: its secondary badge. -->
@@ -50,7 +50,7 @@
                                     <StackPanel Orientation="Horizontal" Spacing="4">
                                         <TextBlock Text="{x:Bind t:AppText.Get('web.admin.users.list.signupsOff')}" Style="{StaticResource AdminWebBadgeTextStyle}"
                                                    Foreground="{StaticResource AdminSecondaryForegroundBrush}" />
-                                        <FontIcon Glyph="&#xE72A;" FontSize="10" VerticalAlignment="Center" Foreground="{StaticResource AdminSecondaryForegroundBrush}" />
+                                        <FontIcon Glyph="&#xE72A;" MirroredWhenRightToLeft="True" FontSize="10" VerticalAlignment="Center" Foreground="{StaticResource AdminSecondaryForegroundBrush}" />
                                     </StackPanel>
                                 </Border>
                             </Grid>

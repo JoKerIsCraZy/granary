@@ -289,7 +289,7 @@
                                                              AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.common.serverActivity.viewAll')}">
                                                 <StackPanel Orientation="Horizontal" Spacing="2">
                                                     <TextBlock Text="{x:Bind t:AppText.Get('web.admin.common.serverActivity.viewAll')}" />
-                                                    <FontIcon Glyph="&#xE76C;" FontSize="8" VerticalAlignment="Center" />
+                                                    <FontIcon Glyph="&#xE76C;" MirroredWhenRightToLeft="True" FontSize="8" VerticalAlignment="Center" />
                                                 </StackPanel>
                                             </HyperlinkButton>
                                         </Grid>

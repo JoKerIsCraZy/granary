@@ -144,12 +144,12 @@
                 <Button Style="{StaticResource SiloIconButtonStyle}" Width="36" Height="36" Background="#FF1C1C20" BorderThickness="0"
                         Command="{x:Bind ViewModel.PreviousWeekCommand}"
                         AutomationProperties.Name="{x:Bind t:AppText.Get('web.calendar.previousWeek')}" ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.calendar.previousWeek')}">
-                    <FontIcon Glyph="&#xE76B;" FontSize="12" />
+                    <FontIcon Glyph="&#xE76B;" MirroredWhenRightToLeft="True" FontSize="12" />
                 </Button>
                 <Button Style="{StaticResource SiloIconButtonStyle}" Width="36" Height="36" Background="#FF1C1C20" BorderThickness="0"
                         Command="{x:Bind ViewModel.NextWeekCommand}"
                         AutomationProperties.Name="{x:Bind t:AppText.Get('web.calendar.nextWeek')}" ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.calendar.nextWeek')}">
-                    <FontIcon Glyph="&#xE76C;" FontSize="12" />
+                    <FontIcon Glyph="&#xE76C;" MirroredWhenRightToLeft="True" FontSize="12" />
                 </Button>
                 <TextBlock Text="{x:Bind ViewModel.WeekLabel, Mode=OneWay}" Margin="6,0,0,0" FontSize="18" FontFamily="{StaticResource SiloFontBold}"
                            FontWeight="Bold" Typography.NumeralAlignment="Tabular" Foreground="{StaticResource SiloForegroundBrush}"

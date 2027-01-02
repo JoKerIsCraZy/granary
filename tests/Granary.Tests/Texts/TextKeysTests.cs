@@ -35,6 +35,12 @@ public sealed partial class TextKeysTests
         Assert.Equal([key], Keys(code));
     }
 
+    [Fact]
+    public void AnArrowNamesBothItsDirections()
+    {
+        Assert.Equal(["left", "right"], Keys("t:AppText.InReadingOrder('left', 'right')"));
+    }
+
     [Theory]
     [InlineData("AppText.Get(key)")]
     [InlineData("AppText.Get(section.TitleKey, \"genres\", genres)")]
@@ -50,11 +56,11 @@ public sealed partial class TextKeysTests
         from file in RepositoryFiles.Under("src", "*.cs").Concat(RepositoryFiles.Under("src", "*.xaml"))
         let code = File.ReadAllText(file)
         from Match match in KeyLiteral().Matches(WithoutComments(code))
-        select ($"{RepositoryFiles.Relative(file)}:{code.AsSpan(0, match.Index).Count('\n') + 1}", Key(match));
+        from Capture key in match.Groups["key"].Captures
+        select ($"{RepositoryFiles.Relative(file)}:{code.AsSpan(0, key.Index).Count('\n') + 1}", key.Value);
 
-    private static string[] Keys(string code) => [.. KeyLiteral().Matches(WithoutComments(code)).Select(Key)];
-
-    private static string Key(Match match) => match.Groups["cs"].Success ? match.Groups["cs"].Value : match.Groups["xaml"].Value;
+    private static string[] Keys(string code) =>
+        [.. KeyLiteral().Matches(WithoutComments(code)).SelectMany(match => match.Groups["key"].Captures.Select(key => key.Value))];
 
     // Comment lines and XAML comments become blank, so a match spans only code and keeps its line number.
     internal static string WithoutComments(string code)
@@ -64,8 +70,8 @@ public sealed partial class TextKeysTests
         return XamlComment().Replace(withoutLines, comment => new string('\n', comment.Value.Count('\n')));
     }
 
-    // The first argument of AppText.Get or AppText.Runs when it is a string literal: "…" in C#, '…' in an x:Bind.
-    [GeneratedRegex("""\bAppText\s*\.\s*(?:Get|Runs)\s*\(\s*(?:"(?<cs>[^"\\]+)"|'(?<xaml>[^'^]+)')""")]
+    // Get and Runs take a key first. InReadingOrder takes two keys in XAML, one per direction.
+    [GeneratedRegex("""\bAppText\s*\.\s*(?:(?:Get|Runs)\s*\(\s*(?:"(?<key>[^"\\]+)"|'(?<key>[^'^]+)')|InReadingOrder\s*\(\s*'(?<key>[^']+)'\s*,\s*'(?<key>[^']+)')""")]
     private static partial Regex KeyLiteral();
 
     [GeneratedRegex("<!--.*?-->", RegexOptions.Singleline)]

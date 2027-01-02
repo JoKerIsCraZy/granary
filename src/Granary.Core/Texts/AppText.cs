@@ -42,6 +42,10 @@ public static class AppText
     /// <summary>A text without values.</summary>
     public static string Get(string key) => Language.Get(key);
 
+    /// <summary>The label for a control whose physical direction follows the layout, such as a carousel arrow.</summary>
+    public static string InReadingOrder(string leftToRightKey, string rightToLeftKey) =>
+        Get(Language.IsRightToLeft ? rightToLeftKey : leftToRightKey);
+
     /// <summary>A text with one value, for XAML: x:Bind tells overloads apart only by their number of arguments.</summary>
     public static string Get(string key, string name, object? value) => Language.Get(key, [(name, value)]);
 

@@ -62,11 +62,11 @@
                             </Button>
                             <Button Style="{StaticResource AdminRowIconButtonStyle}" Tag="{x:Bind}" Click="OnPrevious" IsEnabled="{x:Bind HasPrevious}"
                                     AutomationProperties.Name="{x:Bind t:AppText.Get('web.ui.pagination.previous')}" ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.ui.pagination.previous')}">
-                                <FontIcon Glyph="&#xE76B;" FontSize="14" />
+                                <FontIcon Glyph="&#xE76B;" MirroredWhenRightToLeft="True" FontSize="14" />
                             </Button>
                             <Button Style="{StaticResource AdminRowIconButtonStyle}" Tag="{x:Bind}" Click="OnNext" IsEnabled="{x:Bind HasNext}"
                                     AutomationProperties.Name="{x:Bind t:AppText.Get('web.ui.pagination.next')}" ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.ui.pagination.next')}">
-                                <FontIcon Glyph="&#xE76C;" FontSize="14" />
+                                <FontIcon Glyph="&#xE76C;" MirroredWhenRightToLeft="True" FontSize="14" />
                             </Button>
                         </StackPanel>
                     </controls:WrapPanel>

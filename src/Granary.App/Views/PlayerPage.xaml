@@ -314,7 +314,7 @@
                             Mute and the volume, which the mouse wheel changes too. Without room beside Mute the slider rises above it
                             on a pill, under the pointer or focus (PlayerPage.Volume.cs). Muted, it shows none and keeps the level.
                         -->
-                        <Grid x:Name="VolumeSlot" Background="Transparent" Visibility="{x:Bind ShowsInRail(ViewModel.Bar.Volume, Hud.IsCompact), Mode=OneWay}"
+                        <Grid x:Name="VolumeSlot" FlowDirection="LeftToRight" Background="Transparent" Visibility="{x:Bind ShowsInRail(ViewModel.Bar.Volume, Hud.IsCompact), Mode=OneWay}"
                               PointerEntered="OnVolumePointerEntered" PointerExited="OnVolumePointerExited" PointerCanceled="OnVolumePointerExited"
                               PointerWheelChanged="OnVolumeWheel" GotFocus="OnVolumeFocusChanged" LostFocus="OnVolumeFocusChanged">
                             <Grid.ColumnDefinitions>
@@ -805,7 +805,8 @@
                                                 <ColumnDefinition Width="Auto" />
                                             </Grid.ColumnDefinitions>
                                             <TextBlock Text="{x:Bind t:AppText.Get('web.player.controls.volume')}" Style="{StaticResource SiloHudMenuLabelTextStyle}" AutomationProperties.AccessibilityView="Raw" />
-                                            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" Background="Transparent" PointerWheelChanged="OnVolumeWheel">
+                                            <StackPanel Grid.Column="1" Orientation="Horizontal" FlowDirection="LeftToRight" Spacing="8"
+                                                        Background="Transparent" PointerWheelChanged="OnVolumeWheel">
                                                 <Button Style="{StaticResource SiloHudIconButtonStyle}" Command="{x:Bind ViewModel.ToggleMuteCommand}"
                                                         AutomationProperties.Name="{x:Bind MuteName(ViewModel.IsMuted), Mode=OneWay}">
                                                     <Grid>
@@ -1096,7 +1097,7 @@
                                AutomationProperties.Name="{x:Bind ViewModel.Party.ConnectionText, Mode=OneWay}" />
                 </StackPanel>
                 <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,8,0,0">
-                    <TextBlock Text="{x:Bind ViewModel.Party.Code, Mode=OneWay}" FontFamily="Cascadia Mono, Consolas" FontSize="18" FontWeight="SemiBold"
+                    <TextBlock Text="{x:Bind ViewModel.Party.Code, Mode=OneWay}" FlowDirection="LeftToRight" FontFamily="Cascadia Mono, Consolas" FontSize="18" FontWeight="SemiBold"
                                CharacterSpacing="50" Foreground="White" VerticalAlignment="Bottom" />
                     <TextBlock Text="{x:Bind ViewModel.Party.ViewersText, Mode=OneWay}" FontSize="12" Foreground="#80FFFFFF" VerticalAlignment="Bottom" Margin="0,0,0,2" />
                 </StackPanel>
