@@ -33,7 +33,7 @@ public sealed partial class PlayerPage
     /// <summary>What a pad's reading means here right now.</summary>
     internal PadContext PadContext => new(
         PadMode.Player,
-        HasOpenMenu() || IsPanelOpen ? PadFocus.Menu
+        HasOpenMenu() || IsPanelOpen || HasFocusInCompanion() ? PadFocus.Menu
             : ShowsNextUpScreen || (HasShownButtonFocus() && FocusedPrompt() is null) || (_areControlsVisible && HasFocusInControls())
                 ? PadFocus.Controls
             : PadFocus.Picture,
@@ -204,6 +204,7 @@ public sealed partial class PlayerPage
         DependencyObject scope = AddSubtitlesPanel.Visibility == Visibility.Visible ? AddSubtitlesPanel
             : SubtitleAi.IsVisible ? AiPanel
             : ViewModel.IsAppearanceOpen ? AppearancePanel
+            : HasFocusInCompanion() ? CompanionPane
             : this;
         bool wasTabStop = VolumeSlider.IsTabStop;
         VolumeSlider.IsTabStop = false;
@@ -246,6 +247,10 @@ public sealed partial class PlayerPage
         else if (ViewModel.IsAppearanceOpen)
         {
             ViewModel.CloseAppearanceCommand.Execute(null);
+        }
+        else if (Companion.IsVisible)
+        {
+            CloseCompanion();
         }
         else if (ShowsNextUpScreen)
         {

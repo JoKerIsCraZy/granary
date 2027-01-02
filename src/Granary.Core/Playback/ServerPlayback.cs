@@ -88,6 +88,12 @@ public sealed partial class ServerPlayback : IServerPlayback
     private double _playerPosition;
     private bool _paused;
 
+    // What PauseChanged said last.
+    private bool _isPauseTold;
+
+    // The pauses of this playback so far (PlaybackPause.Number).
+    private int _pauses;
+
     // The load showed its first frame.
     private bool _started;
 
@@ -206,6 +212,12 @@ public sealed partial class ServerPlayback : IServerPlayback
     }
 
     public string? SessionId => _stopping ? null : _progress?.SessionId;
+
+    public string? AttemptId => SessionId is null || _context is { IsChannelProgram: true } ? null : _attemptId;
+
+    public event EventHandler<PlaybackPause>? PauseChanged;
+
+    public event EventHandler<AcceptedReport>? ReportAccepted;
 
     // Only the stream that reached its first frame. During a change the new session and file can already be known
     // while the player still shows the previous stream's time. None while the account is unknown: the report names the
@@ -626,15 +638,19 @@ public sealed partial class ServerPlayback : IServerPlayback
         {
             _playerPosition = state.Position.TotalSeconds;
         }
-        bool pauseChanged = _started && state.IsPaused != _paused;
         _paused = state.IsPaused;
         if (playing && !_started)
         {
             _started = true;
             OnStreamStarted(state);
         }
-        if (pauseChanged)
+        // One from before the first picture counts from there on; one that lasts through a reload is still the same.
+        if (_started && _paused != _isPauseTold)
         {
+            _isPauseTold = _paused;
+            // Numbered before its report goes out, so every report can name its pause.
+            _pauses += _paused ? 1 : 0;
+            PauseChanged?.Invoke(this, new PlaybackPause(_pauses, _paused));
             // The server learns about a pause only from a sample, and a paused session lives 30 minutes, not 45 s.
             SchedulePauseReport();
         }
@@ -761,21 +777,34 @@ public sealed partial class ServerPlayback : IServerPlayback
         OnLoadEnded(new PlaybackEnded(PlaybackEndReason.Error, "No picture within the start timeout.", loadId));
     }
 
-    private async Task ReportProgressAsync()
+    public async Task<AcceptedReport?> ReportNowAsync()
+    {
+        AcceptedReport? accepted = null;
+        await Guarded(async () => accepted = await ReportAsync());
+        return accepted;
+    }
+
+    private Task ReportProgressAsync() => ReportAsync();
+
+    private async Task<AcceptedReport?> ReportAsync()
     {
         if (_progress is not { } progress || _stopping || !_started)
         {
-            return;
+            return null;
         }
         int generation = _generation;
-        var outcome = await progress.ReportAsync(SourcePosition, _paused);
+        var report = new AcceptedReport(progress.SessionId, Math.Max(0, SourcePosition), _paused, _paused ? _pauses : 0);
+        var outcome = await progress.ReportAsync(report.Position, report.IsPaused);
         // An answer about a session already replaced (a new version, say) says nothing about the one playing now.
         if (Superseded(generation) || !ReferenceEquals(progress, _progress))
         {
-            return;
+            return null;
         }
         switch (outcome)
         {
+            case ProgressOutcome.Reported:
+                ReportAccepted?.Invoke(this, report);
+                return report;
             case ProgressOutcome.SessionGone:
                 // Expired or forgotten (a server restart): the viewer is still here, so start again where they are.
                 Recover(() => RestartAsync(), PlanChange.Restart);
@@ -796,6 +825,7 @@ public sealed partial class ServerPlayback : IServerPlayback
                 EndedByServer(pausedTooLong: true);
                 break;
         }
+        return null;
     }
 
     private async Task StopSessionsAsync(double position, bool paused)

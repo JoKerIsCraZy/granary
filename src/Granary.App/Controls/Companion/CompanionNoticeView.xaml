@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The web's Notice.tsx and the wait of RecapArrival.tsx: a line of status, and while a recap is written rows in its place. -->
+<UserControl
+    x:Class="Granary.App.Controls.Companion.CompanionNoticeView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    IsTabStop="False">
+
+    <UserControl.Resources>
+        <ResourceDictionary Source="ms-appx:///Themes/SiloHud.xaml" />
+    </UserControl.Resources>
+
+    <!-- Filled from code: an x:Bind function is not called again as its value goes, so a wait would stay beside what came of it. -->
+    <StackPanel x:Name="Lines" Visibility="Collapsed">
+        <StackPanel x:Name="Words" Padding="16,12">
+            <TextBlock x:Name="Status" FontFamily="{StaticResource SiloFontRegular}" FontSize="14" LineHeight="20" TextWrapping="Wrap"
+                       Foreground="{StaticResource SiloHudPaperBrush}" />
+            <TextBlock x:Name="Detail" Style="{StaticResource SiloCompanionNoteTextStyle}" />
+        </StackPanel>
+        <!-- Uneven, as sentences are; the bars pulse a little after one another. -->
+        <StackPanel x:Name="Rows" Padding="0,0,0,8" AutomationProperties.AccessibilityView="Raw" />
+    </StackPanel>
+</UserControl>

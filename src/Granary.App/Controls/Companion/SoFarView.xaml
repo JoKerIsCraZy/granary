@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "So far": what happened up to the point the viewer last paused at, as the web's SoFarTab.tsx. -->
+<UserControl
+    x:Class="Granary.App.Controls.Companion.SoFarView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:companion="using:Granary.App.Controls.Companion"
+    xmlns:controls="using:Granary.App.Controls"
+    IsTabStop="False">
+
+    <UserControl.Resources>
+        <ResourceDictionary Source="ms-appx:///Themes/SiloHud.xaml" />
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <TextBlock Text="{x:Bind ViewModel.Scope, Mode=OneWay}" Style="{StaticResource SiloCompanionScopeTextStyle}" />
+        <companion:FadingScroll Grid.Row="1">
+            <StackPanel>
+                <companion:CompanionLines Lines="{x:Bind ViewModel.Events, Mode=OneWay}" Shape="Play" />
+                <!-- Alone it holds the recap's place; under an earlier recap it only says that newer moments are on their way. -->
+                <companion:CompanionNoticeView Notice="{x:Bind ViewModel.Notice, Mode=OneWay}" HoldsRows="{x:Bind IsEmpty(ViewModel.Events), Mode=OneWay}" />
+            </StackPanel>
+        </companion:FadingScroll>
+        <Border Grid.Row="2" Style="{StaticResource SiloCompanionFooterStyle}" Visibility="{x:Bind Shows(ViewModel.Footer), Mode=OneWay}">
+            <StackPanel>
+                <companion:RecapTranslation ViewModel="{x:Bind ViewModel.Translation, Mode=OneWay}" />
+                <TextBlock Text="{x:Bind ViewModel.Footer, Mode=OneWay}" Style="{StaticResource SiloCompanionNoteTextStyle}" />
+                <TextBlock Text="{x:Bind ViewModel.GuestNote, Mode=OneWay}" Style="{StaticResource SiloCompanionNoteTextStyle}"
+                           Visibility="{x:Bind Shows(ViewModel.GuestNote), Mode=OneWay}" />
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

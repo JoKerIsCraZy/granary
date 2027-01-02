@@ -156,9 +156,10 @@ public sealed class PlayerButtonsLayoutTests : IDisposable
         var bar = Create().Current;
 
         Assert.Equal(PlayerButton.FullScreen, bar.Order[0]);
-        Assert.Equal([PlayerButton.Subtitles, PlayerButton.Chapters, PlayerButton.Settings],
-            bar.Order.SkipWhile(button => button != PlayerButton.Subtitles).Take(3));
+        Assert.Equal([PlayerButton.Subtitles, PlayerButton.Chapters, PlayerButton.Companion, PlayerButton.Settings],
+            bar.Order.SkipWhile(button => button != PlayerButton.Subtitles).Take(4));
         Assert.True(bar.Chapters);
+        Assert.True(bar.Companion);
         Assert.False(bar.Audio);
         Assert.Equal(PlayerBar.Buttons.Count, bar.Order.Count);
     }
@@ -410,7 +411,7 @@ public sealed class PlayerButtonsLayoutTests : IDisposable
 
         var again = Create().Current;
         Assert.False(again.Settings);
-        Assert.Equal(PlayerButton.Settings, again.Order[4]);
+        Assert.Equal(PlayerButton.Settings, again.Order[5]);
     }
 
     [Fact]

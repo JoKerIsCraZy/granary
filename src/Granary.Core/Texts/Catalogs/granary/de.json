@@ -789,6 +789,7 @@
   "granary.settings.sound.speakersDescription": "So viele Kanäle sendet Granary höchstens an das Gerät. „Automatisch“ richtet sich danach, wie das Gerät in Windows eingerichtet ist.",
   "granary.settings.playerButtons.audioNote": "Erscheint, wenn ein Titel Tonspuren hat.",
   "granary.settings.playerButtons.chaptersNote": "Erscheint, wenn ein Titel Kapitel hat.",
+  "granary.settings.playerButtons.companionNote": "Erscheint, wenn dein Silo-Server diese Funktion anbietet.",
   "granary.settings.playerButtons.description": "Welche Schaltflächen der Player rechts neben seiner Steuerung zeigt und in welcher Reihenfolge, für dieses Profil auf diesem PC. Manche erscheinen nur, wenn ein Titel das Nötige hat. Auch die Tasten einer ausgeblendeten Schaltfläche tun nichts, etwa C für Untertitel.",
   "granary.settings.playerButtons.editMarkersNote": "Erscheint, wenn dein Konto Marker bearbeiten darf.",
   "granary.settings.playerButtons.fullScreen": "Vollbild",

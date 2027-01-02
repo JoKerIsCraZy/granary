@@ -789,6 +789,7 @@
   "granary.settings.sound.speakersDescription": "Granary发送到设备的最大声道数。“自动”会遵循设备在Windows中的设置。",
   "granary.settings.playerButtons.audioNote": "作品有音轨时显示。",
   "granary.settings.playerButtons.chaptersNote": "作品有章节时显示。",
+  "granary.settings.playerButtons.companionNote": "你的 Silo 服务器提供此功能时显示。",
   "granary.settings.playerButtons.description": "播放器在控件右侧显示哪些按钮及其顺序，仅适用于这台电脑上的此个人资料。有些按钮仅在作品具备所需内容时显示。隐藏按钮的快捷键也会失效，例如字幕的C键。",
   "granary.settings.playerButtons.editMarkersNote": "你的账户可以编辑标记时显示。",
   "granary.settings.playerButtons.fullScreen": "全屏",

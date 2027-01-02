@@ -156,6 +156,7 @@ public sealed partial class PlayerPage
         PlayerButton.Audio => AudioSlot,
         PlayerButton.Subtitles => SubtitleButton,
         PlayerButton.Chapters => ChaptersButton,
+        PlayerButton.Companion => CompanionButton,
         PlayerButton.Settings => SettingsButton,
         PlayerButton.FullScreen => FullScreenButton,
         _ => throw new ArgumentOutOfRangeException(nameof(button), button, "Always in More"),

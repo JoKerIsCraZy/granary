@@ -134,6 +134,9 @@ public sealed class RealtimeEvents : IDisposable
     /// </summary>
     public event EventHandler? NotificationArrived;
 
+    /// <summary>What the account may see changed. Raised off the UI thread.</summary>
+    public event EventHandler? AccessChanged;
+
     /// <summary>Frames handled so far (for tests, which move the clock once one arrived).</summary>
     internal int Handled => Volatile.Read(ref _handled);
 
@@ -220,6 +223,10 @@ public sealed class RealtimeEvents : IDisposable
             if (followed && frame.Type == EventsFrameTypes.Event && frame.Channel == EventsChannels.Notifications && frame.Event == NotificationCreated)
             {
                 NotificationArrived?.Invoke(this, EventArgs.Empty);
+            }
+            if (followed && frame.Type == EventsFrameTypes.AccessChanged)
+            {
+                AccessChanged?.Invoke(this, EventArgs.Empty);
             }
             if (followed && frame.Channel == EventsChannels.Tv && TvChangeOf(frame) is { } change)
             {

@@ -46,6 +46,7 @@ public sealed partial class PlayerViewModel
         }
         BeginViewerSeek();
         double target = Math.Clamp(seconds, 0, DurationSeconds);
+        TellCompanion(target);
         if (target == _stepOrigin)
         {
             CancelStep();

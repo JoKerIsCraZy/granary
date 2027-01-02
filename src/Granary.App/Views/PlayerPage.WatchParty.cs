@@ -43,9 +43,10 @@ public sealed partial class PlayerPage
         }
     }
 
-    // A faded panel takes no keyboard focus, as it takes no clicks.
+    // A faded panel takes no keyboard focus, as it takes no clicks. The companion takes its place while it is open, as on the web.
     private void ShowPartyPanel(bool visible)
     {
+        visible &= !Companion.IsVisible;
         PartyPanel.Opacity = visible ? 1 : 0;
         PartyPanel.IsHitTestVisible = visible;
         PartyInviteButton.IsTabStop = PartyPolicyButton.IsTabStop = PartyStopButton.IsTabStop = PartyEndButton.IsTabStop = visible;

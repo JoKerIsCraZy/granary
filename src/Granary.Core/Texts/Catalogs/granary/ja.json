@@ -789,6 +789,7 @@
   "granary.settings.sound.speakersDescription": "Granaryがデバイスに送る最大チャンネル数です。「自動」はWindowsでのデバイスの設定に従います。",
   "granary.settings.playerButtons.audioNote": "タイトルに音声トラックがある場合に表示されます。",
   "granary.settings.playerButtons.chaptersNote": "タイトルにチャプターがある場合に表示されます。",
+  "granary.settings.playerButtons.companionNote": "Siloサーバーがこの機能を提供している場合に表示されます。",
   "granary.settings.playerButtons.description": "このPCのこのプロフィールで、プレーヤーのコントロールの右側に表示するボタンとその順序です。一部のボタンは、タイトルに必要な要素がある場合にのみ表示されます。非表示にしたボタンのキー（字幕のCなど）も無効になります。",
   "granary.settings.playerButtons.editMarkersNote": "アカウントにマーカーの編集が許可されている場合に表示されます。",
   "granary.settings.playerButtons.fullScreen": "全画面表示",

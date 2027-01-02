@@ -1917,12 +1917,12 @@ entry is chosen, and a controller's bumpers, which go from the chosen entry, do 
   each button in the bar's order: its icon (the player's own; Audio for the audio tracks' lines) dimmed while hidden,
   its name and, in 12 px muted, a note (Volume "Mute and the volume slider.", Sleep timer "Hiding it ends a timer that's
   running.", Audio tracks "Shows when a title has audio tracks.", Subtitles "Shows for titles from your Silo server.",
-  Chapters "Shows when a title has chapters.", Playback settings "Speed, audio delay, version and quality.", Edit markers
+  Chapters "Shows when a title has chapters.", Watch Companion "Shows when your Silo server offers it.", Playback settings "Speed, audio delay, version and quality.", Edit markers
   "In the player's More menu. Shows when your account may edit markers.", Fill screen, Playback info and Mini view "In the
   player's More menu.", Full screen "F11 still switches full screen."), Move up
   and Move down as 32 px ghost buttons (off at the ends, where they still take the keyboard, so a remote's Up and Down go
   along each column), and the switch. Today's bar, the default: Volume, Sleep timer,
-  Audio tracks, Subtitles, Chapters, Playback settings, Fill screen, Playback info, Edit markers, Mini view, Full screen,
+  Audio tracks, Subtitles, Chapters, Watch Companion, Playback settings, Fill screen, Playback info, Edit markers, Mini view, Full screen,
   all shown. The bar's order and More's are both this one; More stands where the first of its own buttons does. A move shows at once, while it is saved, so a held key or a remote's quick presses all count; it keeps the
   keyboard on its row, on the button pressed or, once the row is at the end, on the other one, so a remote can go on;
   after Reset it goes to the first row's switch. Without a profile acting a switch goes back.
@@ -2941,8 +2941,8 @@ the previous page. An unsupported, encrypted or damaged file offers a retry and 
     Play/Pause (a 60 px white disc, its icon dark), for an episode with a previous or next one flanked by previous and next
     episode discs (both slots kept while one has an episode, so Play stays in the middle; a movie has none).
   - The buttons at the right (`PlayerRail`): bare 44 px icons, a white 10 % disc under the pointer and while their menu is
-    open, in three groups with a hairline between them: the volume; the sleep timer, audio, subtitles and chapters; the
-    settings, More and full screen. While Silo's phone app controls this PC, a phone icon leads them, "Remote control active",
+    open, in three groups with a hairline between them: the volume; the sleep timer, audio, subtitles, chapters and the
+    Watch Companion (sparkles); the settings, More and full screen. While Silo's phone app controls this PC, a phone icon leads them, "Remote control active",
     with a menu of one item, Disconnect remote (see Phone remote). Settings → Playback → Player buttons shows and orders
     them (a hidden one is gone, and those after it close up). An order can part a group: a hairline then stands wherever one
     group ends and another begins. By default audio and subtitles stand side by side, where the web puts chapters between
@@ -3195,6 +3195,27 @@ the previous page. An unsupported, encrypted or damaged file offers a retry and 
   End Party and Cancel. One call at a time: the buttons wait while one is on its way. Invite and the policy say what they
   did as the player's notice in the web's toast words ("Invite copied. Room code ABCD1234", "Guests can now pause and
   resume"); Stop closes the player back to the room's lobby and End goes on to Watch Party, so they only say a failure.
+- **Watch Companion** (the web's `CompanionPanel`), from the sparkles button, which is there when the server offers it for
+  the title: a panel of 372 px at the right of the picture, 12 px from its edge, between the top bar and the controls (a
+  narrow window gives it its own width less 12 px on either side). It stays while the controls come and go and never pauses or
+  plays. The sync card, the skip pill and the Watch Party panel make room for it or wait. A 15 px heading and Close, a 12 px
+  note, the section, and the tabs as pills on a rail, the chosen one paper with black words; words without room scroll and
+  fade at the edge. It opens on Just said; with that alone there are no tabs, and a movie has no Previously on.
+  - **Previously on**: the episodes before this one in a few lines, each with its episode and time; a line opens to show the
+    subtitle it rests on, "Episode description" marks one without. Below them Earlier episodes, page by page with Back to
+    recap, and on a season's first episode last season, closed until it is opened. "Translated from German" with Show original
+    where the server translated it.
+  - **So far**: what happened up to the moment of the last pause that lasted 2 s, from 2:00 on; a line jumps there. The
+    server is asked to write it only while the section is on screen.
+  - **Just said**: the last lines before the moment the panel opened; a line plays again.
+  - **Ask**: a question of up to 300 characters, answered from what was said so far. Numbers in the answer lead to the sources
+    under it; one from this episode plays again, with "Back to 20:41" to return. One from an earlier episode is only read.
+  - While the server works, its words pulse, with grey rows in place of a recap to come. A guest of a Watch Party reads the
+    lines and cannot jump to them.
+  - Esc, Backspace (but in the question) and a remote's Back close it first, full screen or not, and the focus goes back to its
+    button. The arrows stay inside, Tab goes through it and on to the controls; Left and Right on the tabs choose. It closes as Playing Next opens, and waits while
+    the player is minimized or in the mini view.
+  - Not here yet: the web's card on pause, its "Previously on" at the start and its Catch Me Up on title pages.
 - **Previous, Play/Pause and Next in the taskbar preview** (`PlayerTaskbarToolbar`; Granary's own): hovering over
   Granary's taskbar button shows buttons under the window's preview, while the player has a title, from its load until
   the player is left (minimized to the bar, in the mini view and with the window minimized too). White at Windows'
@@ -3480,7 +3501,8 @@ the previous page. An unsupported, encrypted or damaged file offers a retry and 
   remote included. Volume hidden: M does nothing, and with Up and Down in the player set to Volume, so do Up and Down
   (also while the title loads or after it failed, where they otherwise always set it); the minimized bar keeps its own
   Mute, and there M and the volume keys still work. Subtitles hidden: C does nothing; a subtitle that shows stays.
-  Chapters hidden: Ctrl+Left and Ctrl+Right do nothing. Mini view hidden: P does nothing, so in the mini view P no
+  Chapters hidden: Ctrl+Left and Ctrl+Right do nothing. Watch Companion hidden: its panel closes, and the server is asked
+  nothing for it. Mini view hidden: P does nothing, so in the mini view P no
   longer leaves it; Esc and its own button still do. Full screen hidden: F does nothing; a double
   click on the picture and F11, the window's, still switch. Playback info hidden: its panel closes and does not
   open. Fill screen hidden: the whole picture shows again. Edit markers hidden: the marker panel does not open; one that
@@ -3506,7 +3528,7 @@ how it looks.
   a 192 px preview card with a 12 by 6 px caret.
 - **Differences**: Granary has no blur behind glass and panels, starts its top buttons below the title bar's strip, keeps
   a compact layout's menus above their button (the web pins them to the corner), and loads on black without the title's
-  backdrop. The web's touch sheets, its upright-phone layout, the Watch Companion and the buffering pill have no
+  backdrop. The web's touch sheets, its upright-phone layout and the buffering pill have no
   counterpart here.
 
 ### Pills

@@ -246,7 +246,7 @@ public sealed partial class PlayerPage
             // The cursor hides only where Windows says where the pointer is: moves then count from there, never from a
             // place the page saw it at earlier. Else it is left showing and looked at again.
             var rests = ScreenPointer();
-            bool isOverPicture = rests is not null && PointerInPage() is not null;
+            bool isOverPicture = rests is not null && PointerOverPicture() is not null;
             _cursor.ControlsHidden(isOverPicture: isOverPicture && BlankCursor.Instance is not null, restsAt: rests);
             ApplyCursor();
             _autoHideLog.LogDebug(
@@ -391,7 +391,7 @@ public sealed partial class PlayerPage
         }
         var rests = ScreenPointer();
         bool hidNow = !_areControlsVisible && _cursor.WaitsForPicture
-            && _cursor.LooksAgain(isOverPicture: BlankCursor.Instance is not null && rests is not null && PointerInPage() is not null, restsAt: rests);
+            && _cursor.LooksAgain(isOverPicture: BlankCursor.Instance is not null && rests is not null && PointerOverPicture() is not null, restsAt: rests);
         if (hidNow)
         {
             _autoHideLog.LogDebug("The cursor the player's controls left showing hid: {Occasion}", occasion);

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Silo's Watch Companion beside the picture, as the web's CompanionPanel.tsx: the section's name and Close, the section, and the tabs under it. -->
+<UserControl
+    x:Class="Granary.App.Controls.Companion.CompanionPanel"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:companion="using:Granary.App.Controls.Companion"
+    xmlns:controls="using:Granary.App.Controls"
+    xmlns:t="using:Granary.Core.Texts"
+    IsTabStop="False"
+    TabFocusNavigation="Local"
+    XYFocusKeyboardNavigation="Enabled"
+    LosingFocus="OnLosingFocus"
+    AutomationProperties.AutomationControlType="Pane"
+    AutomationProperties.Name="{x:Bind t:AppText.Get('web.player.companion.title')}">
+
+    <UserControl.Resources>
+        <ResourceDictionary Source="ms-appx:///Themes/SiloHud.xaml" />
+    </UserControl.Resources>
+
+    <Border Background="{StaticResource SiloHudPanelBrush}" BorderBrush="{StaticResource SiloHudHairlineBrush}" BorderThickness="1" CornerRadius="16" Padding="0,6">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <Grid Padding="0,0,8,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="{x:Bind ViewModel.Title, Mode=OneWay}" Style="{StaticResource SiloHudMenuHeaderTextStyle}" VerticalAlignment="Center"
+                           TextTrimming="CharacterEllipsis" />
+                <Button x:Name="CloseButton" Grid.Column="1" Style="{StaticResource SiloHudIconButtonStyle}" Command="{x:Bind ViewModel.CloseCommand, Mode=OneWay}"
+                        AutomationProperties.Name="{x:Bind t:AppText.Get('web.ui.close')}" ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.ui.close')}">
+                    <controls:HudIcon Shape="Close" Size="22" />
+                </Button>
+            </Grid>
+
+            <!-- One at a time, and none while the panel is closed: a section that comes back starts at its top. -->
+            <companion:PreviouslyView x:Name="PreviouslySection" Grid.Row="1" x:Load="{x:Bind IsOn(ViewModel.Tab, ViewModel.IsOpen, 'Previously'), Mode=OneWay}"
+                                      ViewModel="{x:Bind ViewModel.Previously, Mode=OneWay}" />
+            <companion:SoFarView x:Name="SoFarSection" Grid.Row="1" x:Load="{x:Bind IsOn(ViewModel.Tab, ViewModel.IsOpen, 'SoFar'), Mode=OneWay}"
+                                 ViewModel="{x:Bind ViewModel.SoFar, Mode=OneWay}" />
+            <companion:JustSaidView x:Name="JustSaidSection" Grid.Row="1" x:Load="{x:Bind IsOn(ViewModel.Tab, ViewModel.IsOpen, 'JustSaid'), Mode=OneWay}"
+                                    ViewModel="{x:Bind ViewModel.JustSaid, Mode=OneWay}" />
+            <companion:AskView x:Name="AskSection" Grid.Row="1" x:Load="{x:Bind IsOn(ViewModel.Tab, ViewModel.IsOpen, 'Ask'), Mode=OneWay}"
+                               ViewModel="{x:Bind ViewModel.Ask, Mode=OneWay}" />
+
+            <companion:CompanionTabs x:Name="Tabs" Grid.Row="2" Margin="12,8,12,4" ViewModel="{x:Bind ViewModel, Mode=OneWay}"
+                                     Visibility="{x:Bind ViewModel.HasTabs, Mode=OneWay, FallbackValue=Collapsed}" />
+        </Grid>
+    </Border>
+</UserControl>

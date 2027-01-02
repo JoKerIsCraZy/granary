@@ -102,6 +102,7 @@ public static class CoreServiceCollectionExtensions
         services.AddTransient<SubtitlesApi>();
         // A lost AI job receipt still holds the request when the player opens again.
         services.AddSingleton<SubtitleAiApi>();
+        services.AddSingleton<Granary.Core.Api.Companion.WatchCompanionApi>();
         services.AddTransient<SubtitleSyncApi>();
         services.AddTransient<MarkersApi>();
         services.AddTransient<AccountPermissions>();
@@ -282,6 +283,7 @@ public static class CoreServiceCollectionExtensions
         services.AddTransient<PlayerViewModel>();
         services.AddTransient<Granary.Core.ViewModels.Player.AddSubtitlesViewModel>();
         services.AddTransient<Granary.Core.ViewModels.Player.SubtitleAiViewModel>();
+        services.AddTransient<Granary.Core.ViewModels.Player.Companion.WatchCompanionViewModel>();
         // A title's page, and the items it shows: a series, its seasons and the chosen episode are each read by one.
         services.AddTransient<ItemDetailViewModel>();
         services.AddSingleton<Func<ItemDetailViewModel>>(sp => () => sp.GetRequiredService<ItemDetailViewModel>());

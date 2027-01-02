@@ -11,6 +11,7 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:controls="using:Granary.App.Controls"
+    xmlns:companion="using:Granary.App.Controls.Companion"
     xmlns:player="using:Granary.Core.ViewModels.Player"
     xmlns:live="using:Granary.App.Controls.LiveTv"
     xmlns:issues="using:Granary.Core.ViewModels.Issues"
@@ -658,6 +659,13 @@
                                     </StackPanel>
                                 </Flyout>
                             </Button.Flyout>
+                        </Button>
+                        <!-- Silo's Watch Companion, where the server offers it: opens and closes the panel beside the picture (PlayerPage.Companion.cs). -->
+                        <Button x:Name="CompanionButton" controls:PlayerRail.Section="1" Style="{StaticResource SiloHudIconButtonStyle}"
+                                Visibility="{x:Bind ShowsButton(Companion.IsOffered, ViewModel.Bar.Companion), Mode=OneWay}"
+                                Command="{x:Bind Companion.ToggleCommand}"
+                                AutomationProperties.Name="{x:Bind t:AppText.Get('web.player.companion.openButton')}" ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.player.companion.title')}">
+                            <controls:HudIcon Shape="Sparkles" Size="22" />
                         </Button>
                         <!--
                             The web player's settings (QualityMenu): the gear names the quality, and a speed other than 1x shows beside
@@ -1394,6 +1402,10 @@
             </Button.OpacityTransition>
             <FontIcon Glyph="&#xE73F;" FontSize="10" />
         </Button>
+
+        <!-- Silo's Watch Companion, made as it first opens and placed by PlayerPage.Companion.cs. -->
+        <companion:CompanionPanel x:Name="CompanionPane" x:Load="False" Canvas.ZIndex="2" HorizontalAlignment="Right" VerticalAlignment="Stretch"
+                                  ViewModel="{x:Bind Companion}" />
 
         <!-- The marker panel, bottom left above the controls; it can be moved by its header. -->
         <controls:MarkerEditPanel x:Name="MarkerPanel" Canvas.ZIndex="2" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="24,0,0,176"

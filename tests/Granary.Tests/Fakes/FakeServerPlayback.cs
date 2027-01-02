@@ -72,6 +72,30 @@ internal sealed class FakeServerPlayback : IServerPlayback
 
     public string? SessionId { get; set; } = "sess-1";
 
+    /// <summary>The attempt the Watch Companion asks in; null, as for a download, unless the test sets it.</summary>
+    public string? AttemptId { get; set; }
+
+    public event EventHandler<PlaybackPause>? PauseChanged;
+
+    public event EventHandler<AcceptedReport>? ReportAccepted;
+
+    public void RaisePause(int number, bool isPaused = true) => PauseChanged?.Invoke(this, new PlaybackPause(number, isPaused));
+
+    /// <summary>The server took a sample: of the pause <paramref name="pause"/>, or of playing for 0.</summary>
+    public void RaiseReport(double position, int pause = 0) =>
+        ReportAccepted?.Invoke(this, new AcceptedReport(SessionId ?? "", position, pause > 0, pause));
+
+    /// <summary>What <see cref="ReportNowAsync"/> answers; null is a report the server did not take.</summary>
+    public Func<Task<AcceptedReport?>> ReportNow { get; set; } = () => Task.FromResult<AcceptedReport?>(null);
+
+    public int ReportsAsked { get; private set; }
+
+    public Task<AcceptedReport?> ReportNowAsync()
+    {
+        ReportsAsked++;
+        return ReportNow();
+    }
+
     public PlaybackReportSource? ReportSource { get; set; }
 
     /// <summary>Whether a seek stays in the stream; the test sets it.</summary>

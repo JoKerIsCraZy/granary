@@ -789,6 +789,7 @@
   "granary.settings.sound.speakersDescription": "El máximo de canales que Granary envía al dispositivo. “Automático” sigue la configuración del dispositivo en Windows.",
   "granary.settings.playerButtons.audioNote": "Se muestra cuando un título tiene pistas de audio.",
   "granary.settings.playerButtons.chaptersNote": "Se muestra cuando un título tiene capítulos.",
+  "granary.settings.playerButtons.companionNote": "Se muestra cuando tu servidor de Silo ofrece esta función.",
   "granary.settings.playerButtons.description": "Qué botones muestra el reproductor a la derecha de sus controles, y en qué orden, para este perfil en este equipo. Algunos solo se muestran cuando un título tiene lo que necesitan. Las teclas de un botón oculto tampoco hacen nada, como C para Subtítulos.",
   "granary.settings.playerButtons.editMarkersNote": "Se muestra cuando tu cuenta puede editar marcadores.",
   "granary.settings.playerButtons.fullScreen": "Pantalla completa",

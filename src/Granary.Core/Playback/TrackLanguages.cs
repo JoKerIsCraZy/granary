@@ -39,6 +39,20 @@ public static class TrackLanguages
             : primary;
     }
 
+    /// <summary>
+    /// A track's language as the tag the server takes: "de" for <c>ger</c>, "pt-BR" for <c>por-BR</c>; null for one nobody
+    /// knows, which the server would refuse (web: canonicalLanguageWireValue).
+    /// </summary>
+    public static string? Tag(string? language)
+    {
+        if (Key(language) is not { } key || Culture(key) is null)
+        {
+            return null;
+        }
+        string[] rest = [.. language!.Trim().Replace('_', '-').Split('-').Skip(1)];
+        return rest.All(part => part.Length is >= 2 and <= 8 && part.All(char.IsAsciiLetterOrDigit)) ? string.Join('-', [key, .. rest]) : key;
+    }
+
     /// <summary>The neutral culture of a two- or three-letter language code (639-1, 639-2/T or 639-2/B); null when .NET has none.</summary>
     internal static CultureInfo? Culture(string primary)
     {

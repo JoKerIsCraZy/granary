@@ -6,6 +6,14 @@ namespace Granary.Core.Playback;
 /// <summary>Whose playback can be reported, and the session and version the viewer is watching.</summary>
 public sealed record PlaybackReportSource(IssueReporter Viewer, string SessionId, string FileId);
 
+/// <summary>A pause of the title, or its end. The pauses of a playback are numbered from 1, before the pause's own report is sent.</summary>
+public sealed record PlaybackPause(int Number, bool IsPaused);
+
+/// <summary>A sample the server took of the session that plays.</summary>
+/// <param name="Position">Seconds from the start of the title.</param>
+/// <param name="Pause">The pause it belongs to (<see cref="PlaybackPause.Number"/>); 0 while the title played.</param>
+public sealed record AcceptedReport(string SessionId, double Position, bool IsPaused, int Pause);
+
 public enum ServerPlaybackPhase
 {
     /// <summary>Asking the server for a plan and loading it.</summary>
@@ -243,6 +251,29 @@ public interface IServerPlayback : IAsyncDisposable
 
     /// <summary>The server's playback session that plays now; null before the first plan and after the stop.</summary>
     string? SessionId { get; }
+
+    /// <summary>
+    /// The attempt that plays, which the Watch Companion's requests name; null for a download and a live channel, which offer
+    /// no companion, and before the first plan.
+    /// </summary>
+    string? AttemptId => null;
+
+    /// <summary>Raised on the UI thread as the title pauses and plays on.</summary>
+    event EventHandler<PlaybackPause>? PauseChanged
+    {
+        add { }
+        remove { }
+    }
+
+    /// <summary>Raised on the UI thread with each sample the server took of the session that plays.</summary>
+    event EventHandler<AcceptedReport>? ReportAccepted
+    {
+        add { }
+        remove { }
+    }
+
+    /// <summary>Reports the position now rather than at the next turn; null when there is none to report or the server did not take it.</summary>
+    Task<AcceptedReport?> ReportNowAsync() => Task.FromResult<AcceptedReport?>(null);
 
     /// <summary>A server stream ready for an issue report. A download has no playback session.</summary>
     PlaybackReportSource? ReportSource => null;

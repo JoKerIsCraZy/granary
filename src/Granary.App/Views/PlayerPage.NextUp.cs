@@ -57,6 +57,7 @@ public sealed partial class PlayerPage
         ShowCornerButton();
         if (ShowsNextUpScreen)
         {
+            Companion.CloseCommand.Execute(null);
             FocusNextUpAction();
         }
         else

@@ -333,6 +333,7 @@ public sealed partial class PlayerViewModel : ObservableObject, IDisposable
         playback.NoticeRaised += OnNoticeRaised;
         playback.PlanChangeChanged += OnPlaybackPlanChanged;
         FollowSubtitleSync(playback);
+        FollowInCompanion();
     }
 
     // A title whose download is on this PC plays from it (DownloadPlaybacks); every other one, and a download whose folder
@@ -408,6 +409,7 @@ public sealed partial class PlayerViewModel : ObservableObject, IDisposable
     {
         CancelStep();
         BeginViewerSeek();
+        TellCompanion(seconds);
         Seek(seconds);
     }
 
@@ -591,6 +593,7 @@ public sealed partial class PlayerViewModel : ObservableObject, IDisposable
             return;
         }
         _playback = null;
+        _companion?.Stop();
         playback.StatusChanged -= OnPlaybackStatusChanged;
         playback.TracksChanged -= OnTracksChanged;
         playback.MarkersChanged -= OnMarkersChanged;
@@ -792,6 +795,7 @@ public sealed partial class PlayerViewModel : ObservableObject, IDisposable
         // During a plan change the spinner waits for the picture to stop.
         FollowWait();
         ShowEndsAt();
+        _companion?.FollowPlayer();
         if (state.HasStarted)
         {
             Channel?.PictureMoved(PositionSeconds, DurationSeconds, isPlaying: !state.IsPaused && !IsBuffering);

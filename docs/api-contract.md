@@ -2989,6 +2989,39 @@ authentication replay, local-route fallback or a retry queue. If the result is u
 request for the rest of the app run until the viewer explicitly discards it. Moving the playhead does not
 clear that hold. Retrying a job read only asks about the original job ID.
 
+### 9.10 Watch Companion
+
+The player's panel with what was just said, recaps of the story and questions about it. The web player
+(`web/src/player/companion`) is the reference; Silo's apps have none. All calls use the account and profile that started
+playback, and name the movie or episode (`{id}`) and the file that plays (`file_id`). A download, a local file and a channel
+have no playback attempt, and no companion.
+
+- `GET /api/v2/capabilities/watch-companion` gives `state` (`available`) and `allowed`, without which there is no button, and
+  `recaps` and `ask`, without which those sections are gone.
+- `GET /api/v2/watch/{id}/dialogue/lines?file_id&at&language` gives the last lines said before `at` (whole seconds), newest
+  first, in the language of the subtitles on screen, else the profile's: `state` (`ready`, `preparing`, `failed`,
+  `no_subtitles`), `lines` (`start_seconds`, `text`), `language`, and `fallback` when that is not the one asked for. No AI.
+- `GET /api/v2/watch/{id}/companion?file_id&open&at&app_language&original` says where the recaps stand and starts no work:
+  `previously`, `last_season` and, with `at`, `so_far`, each with a `state` (`not_started`, `preparing`, `ready`, `empty` with
+  a `reason`, `failed`, `off`), its `language` and, where it is not the app's, a `translation`; and `earlier_available`. Last
+  season's bullets come only with `open=last_season`, the text as written with `original=true`. An `empty` `previously` with
+  the reason `not_an_episode` is a movie. Read again every 3 s while something is `preparing`.
+- `GET /api/v2/watch/{id}/companion/earlier?file_id&cursor` pages the episodes before the recap's, newest first.
+- `POST /api/v2/watch/{id}/companion/recaps` with `file_id`, `kind` (`previously`, `last_season`, `so_far`),
+  `playback_attempt_id`, `app_language` and, for `so_far`, `at_seconds` has the server write a recap, or translate one it
+  holds. A 200 is the recap, a 202 one on its way. It can use the server's AI provider, so Granary asks for each recap once per
+  attempt and language, and for `so_far` once per 30 s of the title while its section is on screen. A server that is busy or out of reach is asked up to two
+  more times; another refusal is final.
+- `POST /api/v2/watch/{id}/companion/ask` with `file_id`, `playback_attempt_id`, `at_seconds` and `question` (3 to 300
+  characters) answers from the subtitles up to that place: `answer` in plain text with its sources as `[1]`, or null when they
+  do not say, `sources` (`n`, `file_id`, `season`, `episode`, `part`, `start_seconds`, `text`) and `coverage`. `preparing` with
+  `retry_after_seconds` means the file's subtitles are still read: the same question goes out again then. Anything else is sent
+  once and never by itself again. 429 is the hourly limit, 409 a library that is off, 422 a position the server does not know.
+
+The server judges `so_far` and a question by the position it last took for the attempt, so Granary sends a progress report
+first and asks for the position in it. Questions and answers are never logged. After `access_changed` (12) Granary drops every
+text it read and the answer, and reads the texts again.
+
 ## 10. Progress, resume, and completion
 
 All positions in this section are **source-timeline seconds** (see [8.6 Timeline](#86-timeline-model)).

@@ -13,6 +13,9 @@ public enum PlayerButton
     Subtitles,
     Chapters,
 
+    /// <summary>Silo's Watch Companion.</summary>
+    Companion,
+
     /// <summary>The gear: speed, audio delay, version and quality.</summary>
     Settings,
     EditMarkers,
@@ -64,6 +67,7 @@ public sealed class PlayerBar : IEquatable<PlayerBar>
         new(PlayerButton.Audio, "audio", "Audio tracks", "Shows when a title has audio tracks."),
         new(PlayerButton.Subtitles, "subtitles", "Subtitles", "Shows for titles from your Silo server."),
         new(PlayerButton.Chapters, "chapters", "Chapters", "Shows when a title has chapters."),
+        new(PlayerButton.Companion, "watch_companion", "Watch Companion", "Shows when your Silo server offers it."),
         new(PlayerButton.Settings, "settings", "Playback settings", "Speed, audio delay, version and quality."),
         new(PlayerButton.Fill, "fill", "Fill screen", null),
         new(PlayerButton.PlaybackInfo, "playback_info", "Playback info", null),
@@ -114,6 +118,8 @@ public sealed class PlayerBar : IEquatable<PlayerBar>
     public bool Subtitles => Shows(PlayerButton.Subtitles);
 
     public bool Chapters => Shows(PlayerButton.Chapters);
+
+    public bool Companion => Shows(PlayerButton.Companion);
 
     public bool Settings => Shows(PlayerButton.Settings);
 
@@ -208,7 +214,7 @@ public sealed class PlayerBar : IEquatable<PlayerBar>
     /// </summary>
     public PlayerBar ForChannel(bool isLive, bool hasSettings)
     {
-        List<PlayerButton> off = [PlayerButton.EditMarkers, PlayerButton.MiniView];
+        List<PlayerButton> off = [PlayerButton.Companion, PlayerButton.EditMarkers, PlayerButton.MiniView];
         if (isLive)
         {
             off.AddRange([PlayerButton.Audio, PlayerButton.Chapters, PlayerButton.PlaybackInfo, PlayerButton.Fill]);

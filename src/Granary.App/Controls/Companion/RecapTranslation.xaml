@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Under a recap in another language than it was written in, as the web's TranslationRow.tsx: which one, and a way to read the original. -->
+<UserControl
+    x:Class="Granary.App.Controls.Companion.RecapTranslation"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:companion="using:Granary.App.Controls.Companion"
+    xmlns:controls="using:Granary.App.Controls"
+    xmlns:vm="using:Granary.Core.ViewModels.Player.Companion"
+    IsTabStop="False">
+
+    <UserControl.Resources>
+        <ResourceDictionary Source="ms-appx:///Themes/SiloHud.xaml" />
+    </UserControl.Resources>
+
+    <StackPanel>
+        <Grid ColumnSpacing="12" Padding="0,0,0,4" Visibility="{x:Bind ShowsRow(ViewModel.Status, ViewModel.ToggleLabel), Mode=OneWay}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="{x:Bind ViewModel.Status, Mode=OneWay}" Style="{StaticResource SiloCompanionNoteTextStyle}" VerticalAlignment="Center"
+                       AutomationProperties.LiveSetting="Polite" />
+            <Button Grid.Column="1" Style="{StaticResource SiloCompanionLinkStyle}" Command="{x:Bind ViewModel.ToggleCommand, Mode=OneWay}"
+                    Visibility="{x:Bind Shows(ViewModel.ToggleLabel), Mode=OneWay}" AutomationProperties.Name="{x:Bind ViewModel.ToggleLabel, Mode=OneWay}">
+                <TextBlock Text="{x:Bind ViewModel.ToggleLabel, Mode=OneWay}" TextDecorations="Underline" />
+            </Button>
+        </Grid>
+        <TextBlock Text="{x:Bind ViewModel.Error, Mode=OneWay}" Style="{StaticResource SiloCompanionNoteTextStyle}" Padding="0,0,0,4"
+                   Visibility="{x:Bind Shows(ViewModel.Error), Mode=OneWay}" AutomationProperties.LiveSetting="Polite" />
+    </StackPanel>
+</UserControl>

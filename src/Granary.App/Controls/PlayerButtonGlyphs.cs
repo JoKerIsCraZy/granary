@@ -6,7 +6,7 @@ namespace Granary.App.Controls;
 public static class PlayerButtonGlyphs
 {
     /// <summary>
-    /// Segoe Fluent Icons: Volume3, QuietHours, Audio, CC, BulletedList, Settings, Tag, Info, the mini view's, Fill and
+    /// Segoe Fluent Icons: Volume3, QuietHours, Audio, CC, BulletedList, SpecialEffectSize, Settings, Tag, Info, the mini view's, Fill and
     /// FullScreen. The player draws audio as the web's AudioLines, which no font has: Audio stands in for it.
     /// </summary>
     public static string Of(PlayerButton button) => button switch
@@ -16,6 +16,7 @@ public static class PlayerButtonGlyphs
         PlayerButton.Audio => "",
         PlayerButton.Subtitles => "",
         PlayerButton.Chapters => "",
+        PlayerButton.Companion => "",
         PlayerButton.Settings => "",
         PlayerButton.EditMarkers => "",
         PlayerButton.PlaybackInfo => "",
