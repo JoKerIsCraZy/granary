@@ -1,6 +1,10 @@
 using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using Granary.Core.Api;
 using Granary.Core.Api.Catalog;
+using Granary.Core.Texts;
 using Granary.Core.ViewModels.Detail;
+using Microsoft.Extensions.Logging;
 
 namespace Granary.Core.ViewModels;
 
@@ -8,6 +12,28 @@ namespace Granary.Core.ViewModels;
 // parts of their own; a Watch Party, a report and a request for seasons have view models beside the page's.
 public sealed partial class ItemDetailViewModel
 {
+    private bool _isChangingInterest;
+
+    /// <summary>What the last entry did ("Request submitted"), until the next action; empty for none.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasActionNotice))]
+    public partial string ActionNotice { get; private set; } = "";
+
+    public bool HasActionNotice => ActionNotice.Length > 0;
+
+    /// <summary>"Not Interested" shows: a movie or a series whose state for this profile the server sent.</summary>
+    [ObservableProperty]
+    public partial bool CanMarkNotInterested { get; private set; }
+
+    /// <summary>The server leaves the title out of the profile's recommendations.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(NotInterestedLabel))]
+    public partial bool IsNotInterested { get; private set; }
+
+    public string NotInterestedLabel => IsNotInterested
+        ? AppText.Get("web.detail.actions.showInRecommendations")
+        : AppText.Get("web.detail.actions.notInterested");
+
     /// <summary>"Media Info" shows: a movie or an episode with a file.</summary>
     [ObservableProperty]
     public partial bool HasMediaInfo { get; private set; }
@@ -15,6 +41,60 @@ public sealed partial class ItemDetailViewModel
     /// <summary>What Media Info shows now, the file picked under the buttons open; null for a page without files.</summary>
     public MediaInfoSheet? MediaInfo() =>
         HasMediaInfo && _prePlayItem is { } item ? DetailMediaInfo.Sheet(item, Pickers.Version?.FileId) : null;
+
+    /// <summary>The message after an entry was closed.</summary>
+    public void DismissActionNotice() => ActionNotice = "";
+
+    /// <summary>Takes the title out of the profile's recommendations, or puts it back.</summary>
+    [RelayCommand(AllowConcurrentExecutions = true)]
+    private async Task ToggleNotInterestedAsync()
+    {
+        if (_serverBase is not { } server || !CanMarkNotInterested || _isChangingInterest)
+        {
+            return;
+        }
+        _isChangingInterest = true;
+        int generation = _generation;
+        bool marked = !IsNotInterested;
+        ClearActionMessages();
+        IsNotInterested = marked;
+        try
+        {
+            await _catalog.SetNotInterestedAsync(server, _contentId, marked);
+            ReportOwnChange();
+            if (generation == _generation)
+            {
+                // The web's toast (useNotInterested); the menu's entry itself takes it back.
+                ActionNotice = AppText.Get(marked ? "web.common.toast.notInterested.hidden" : "web.common.toast.notInterested.restored");
+            }
+        }
+        catch (Exception ex) when (ApiFailureText.IsRequestFailure(ex))
+        {
+            _logger.LogWarning("Changing the not interested mark of {ItemId} failed: {Failure}", _contentId, ApiFailureText.Describe(ex));
+            if (generation == _generation)
+            {
+                IsNotInterested = !marked;
+                ActionError = AppText.Get("web.common.toast.notInterested.updateFailed");
+            }
+        }
+        finally
+        {
+            _isChangingInterest = false;
+        }
+    }
+
+    // What the last action said goes with the next one.
+    private void ClearActionMessages()
+    {
+        ActionError = "";
+        ActionNotice = "";
+    }
+
+    private void ShowNotInterested(CatalogItemDetail item)
+    {
+        CanMarkNotInterested = item is { Type: CatalogItemTypes.Movie or CatalogItemTypes.Series, UserState: not null };
+        IsNotInterested = item.UserState?.NotInterested == true;
+    }
 
     private void ShowMediaInfo() => HasMediaInfo = _prePlayItem is { Type: CatalogItemTypes.Movie or CatalogItemTypes.Episode };
 }

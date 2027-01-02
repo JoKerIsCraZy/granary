@@ -112,6 +112,8 @@ public sealed partial class DetailHero : UserControl
 
     private void OnActionErrorClosed(InfoBar sender, object args) => ViewModel?.DismissActionError();
 
+    private void OnActionNoticeClosed(InfoBar sender, object args) => ViewModel?.DismissActionNotice();
+
     // The link goes with what it hid: keyboard focus moves on to Play, the next stop, rather than to nowhere.
     private void OnRevealOverviewClick(object sender, RoutedEventArgs e)
     {

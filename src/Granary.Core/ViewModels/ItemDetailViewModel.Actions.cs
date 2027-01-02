@@ -71,7 +71,7 @@ public sealed partial class ItemDetailViewModel
         int generation = _generation;
         bool watched = !IsWatched;
         var before = (Watch: _watch, IsWatched, Seasons: SeasonList, Episodes: _episodes);
-        ActionError = "";
+        ClearActionMessages();
         _watch = Marked(_watch, watched, item.Type is CatalogItemTypes.Movie or CatalogItemTypes.Episode);
         IsWatched = watched;
         SeasonList = SeasonList is { } seasons ? [.. seasons.Select(s => Marked(s, watched))] : null;
@@ -114,7 +114,7 @@ public sealed partial class ItemDetailViewModel
         _isChangingFavorite = true;
         int generation = _generation;
         bool favorite = !IsFavorite;
-        ActionError = "";
+        ClearActionMessages();
         IsFavorite = favorite;
         try
         {
@@ -146,7 +146,7 @@ public sealed partial class ItemDetailViewModel
         _isChangingWatchlist = true;
         int generation = _generation;
         bool add = !IsInWatchlist;
-        ActionError = "";
+        ClearActionMessages();
         IsInWatchlist = add;
         try
         {

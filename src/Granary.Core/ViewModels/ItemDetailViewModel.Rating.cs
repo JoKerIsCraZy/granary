@@ -39,7 +39,7 @@ public sealed partial class ItemDetailViewModel
         {
             return;
         }
-        ActionError = "";
+        ClearActionMessages();
         UserRating = score;
         ShowSettled(target, await ratings.RateAsync(target, score));
     }

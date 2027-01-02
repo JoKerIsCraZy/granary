@@ -193,7 +193,7 @@ public sealed partial class ItemDetailViewModel
         var asked = _picks;
         _trackSaves++;
         _savesOnTheWay++;
-        ActionError = "";
+        ClearActionMessages();
         var outcome = await writes.RunAsync(kind, (owner, cancellationToken) => write(api, owner, key, cancellationToken));
         if (generation != _generation)
         {

@@ -585,7 +585,7 @@ public sealed partial class ItemDetailViewModel : ObservableObject
         _watchStateStale = false;
         State = ItemDetailState.Loading;
         LoadErrorText = "";
-        ActionError = "";
+        ClearActionMessages();
         Overview = "";
         IsOverviewHidden = false;
         ResetEpisodeRange();
@@ -667,6 +667,7 @@ public sealed partial class ItemDetailViewModel : ObservableObject
         IsWatched = item.UserData?.Played ?? item.UserState?.Played ?? false;
         IsFavorite = item.UserState?.IsFavorite ?? false;
         IsInWatchlist = item.UserState?.InWatchlist ?? false;
+        ShowNotInterested(item);
         ShowRating(item, server, profileId, ratingMark);
         ShowPlayAction();
         ShowOverview();

@@ -163,6 +163,13 @@
                                 <FontIcon Glyph="&#xE74D;" />
                             </MenuFlyoutItem.Icon>
                         </MenuFlyoutItem>
+                        <!-- The web's thumbs-down, filled once the title is marked. -->
+                        <MenuFlyoutItem Text="{x:Bind ViewModel.NotInterestedLabel, Mode=OneWay}" Command="{x:Bind ViewModel.ToggleNotInterestedCommand, Mode=OneWay}"
+                                        Visibility="{x:Bind ViewModel.CanMarkNotInterested, Mode=OneWay}">
+                            <MenuFlyoutItem.Icon>
+                                <FontIcon Glyph="{x:Bind controls:DetailActions.InterestGlyph(ViewModel.IsNotInterested), Mode=OneWay}" />
+                            </MenuFlyoutItem.Icon>
+                        </MenuFlyoutItem>
                         <!-- The web's Watch Together group in its overflow menu (ActionBar.tsx), after the others. -->
                         <MenuFlyoutSeparator Visibility="{x:Bind controls:DetailHero.Both(ViewModel.ShowsMoreMenu, Party.IsOffered), Mode=OneWay}" />
                         <MenuFlyoutItem Text="{x:Bind t:AppText.Get('web.detail.actions.startWatchParty')}" Click="OnStartWatchPartyClick" Visibility="{x:Bind Party.IsOffered, Mode=OneWay}">

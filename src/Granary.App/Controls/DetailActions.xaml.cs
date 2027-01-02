@@ -101,6 +101,9 @@ public sealed partial class DetailActions : UserControl
     public static Visibility LineBeforeInfo(bool page, bool party, bool mediaInfo, bool report) =>
         (page || party) && (mediaInfo || report) ? Visibility.Visible : Visibility.Collapsed;
 
+    // Segoe Fluent Icons: Dislike, DislikeSolid.
+    public static string InterestGlyph(bool isNotInterested) => isNotInterested ? "\uF3C0" : "\uE8E0";
+
     // Everything the hero leaves out: the full overview, ratings, cast and crew by job, and each file's facts.
     private async void OnInfoClick(object sender, RoutedEventArgs e)
     {
