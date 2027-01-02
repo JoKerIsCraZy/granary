@@ -1,6 +1,7 @@
 using Granary.App.Services;
 using Granary.App.Views;
 using Granary.Core.Abstractions;
+using Granary.Core.Navigation;
 using Granary.Core.Playback;
 using Granary.Core.ViewModels;
 using Microsoft.UI.Xaml;
@@ -17,9 +18,6 @@ namespace Granary.App;
 // title replaces the one that plays.
 public sealed partial class MainWindow : IPlayerOverlay
 {
-    // The bar: its height and its distance from the window's edges.
-    private const double DockHeight = 100;
-    private const double DockInset = 8;
     private const double DockNoticeGap = 12;
 
     // The settings and the admin area bring their own sidebar, as wide as the app's (SettingsPage, AdminPage).
@@ -162,7 +160,7 @@ public sealed partial class MainWindow : IPlayerOverlay
         Grid.SetRow(PlayerHost, 1);
         Grid.SetRowSpan(PlayerHost, 1);
         PlayerHost.VerticalAlignment = VerticalAlignment.Bottom;
-        PlayerHost.Height = DockHeight;
+        PlayerHost.Height = PlayerDockLayout.Height;
         ShowDockSpace();
         ShowApp(true);
         PlaceDock(animate: false);
@@ -230,21 +228,23 @@ public sealed partial class MainWindow : IPlayerOverlay
 
     // Its left edge is the bar's, as the bar slides; its foot a little above the bar's top.
     private void PlaceDockNotice() =>
-        DockNotice.Margin = new Thickness(_dockLeft, 0, DockInset, DockHeight + DockInset + DockNoticeGap);
+        DockNotice.Margin = new Thickness(_dockLeft, 0, PlayerDockLayout.Inset, PlayerDockLayout.Height + PlayerDockLayout.Inset + DockNoticeGap);
 
     // The page ends above the bar, so nothing hides under it. Settings and Admin bring a sidebar of their own, which runs
     // to the window's foot beside the bar as the app's does: they keep their whole height and end their own page above it.
     private void ShowDockSpace()
     {
-        double reserved = _player is { IsDocked: true } ? DockHeight + (2 * DockInset) : 0;
+        var dock = new PlayerDockLayout(_player is { IsDocked: true });
+        // The notice is a sibling of the player, outside both Stage and pages that reserve their own space.
+        UpdateNotice.Margin = new Thickness(0, 0, PlayerDockLayout.UpdateInset, dock.UpdateBottom);
         if (ShownPage is IDockSpace page)
         {
             Stage.Margin = default;
-            page.ReserveBottom(reserved);
+            page.ReserveBottom(dock.Reserved);
         }
         else
         {
-            Stage.Margin = new Thickness(0, 0, 0, reserved);
+            Stage.Margin = new Thickness(0, 0, 0, dock.Reserved);
         }
     }
 
@@ -267,7 +267,7 @@ public sealed partial class MainWindow : IPlayerOverlay
             : Navigation.PaneDisplayMode is NavigationViewPaneDisplayMode.LeftCompact or NavigationViewPaneDisplayMode.Left
                 ? Navigation.CompactPaneLength
             : 0;
-        double target = left + DockInset;
+        double target = left + PlayerDockLayout.Inset;
         if (!animate || Math.Abs(target - _dockLeft) < 0.5)
         {
             StopDockSlide();
@@ -312,7 +312,7 @@ public sealed partial class MainWindow : IPlayerOverlay
     private void SetDockLeft(double left)
     {
         _dockLeft = left;
-        PlayerHost.Margin = new Thickness(left, 0, DockInset, DockInset);
+        PlayerHost.Margin = new Thickness(left, 0, PlayerDockLayout.Inset, PlayerDockLayout.Inset);
         PlaceDockNotice();
     }
 
