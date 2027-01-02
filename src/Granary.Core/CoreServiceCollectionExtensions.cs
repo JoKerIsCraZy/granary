@@ -295,6 +295,7 @@ public static class CoreServiceCollectionExtensions
         // Whether the server lists a season's missing and upcoming episodes, and what can be requested for them.
         services.AddSingleton<ViewModels.Detail.UnavailableEpisodesSupport>();
         services.AddSingleton<ViewModels.Detail.SeasonRequests>();
+        services.AddTransient<ViewModels.Detail.RequestMissingSeasonsViewModel>();
         // For a server that does not list them: the calendar's airings a season's row places them by, and the double episodes'
         // files it checks them with, kept for a few minutes across pages.
         services.AddSingleton<ViewModels.Detail.SeriesAirings>();

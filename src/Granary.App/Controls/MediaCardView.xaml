@@ -199,7 +199,7 @@
                     </FontIcon>
                     <Button.Flyout>
                         <!-- Silo's web card menu, in its order; also on right-click, Shift+F10 or the menu key. -->
-                        <MenuFlyout x:Name="MoreMenu" Placement="BottomEdgeAlignedRight" Opening="OnMoreOpening">
+                        <MenuFlyout x:Name="MoreMenu" Placement="BottomEdgeAlignedRight" Opening="OnMoreOpening" Closed="OnMoreClosed">
                             <MenuFlyoutItem x:Name="MenuPlayFromBeginning" Click="OnPlayFromBeginningClick" />
                             <MenuFlyoutItem x:Name="MenuWatched" Click="OnWatchedClick" />
                             <MenuFlyoutItem x:Name="MenuResetProgress" Click="OnResetProgressClick" />

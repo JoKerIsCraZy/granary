@@ -157,11 +157,13 @@ public sealed partial class ItemDetailViewModel
         _keptAudio = new KeptAudio(null, _audioPicks);
         _keptSubtitle = new KeptSubtitle(SubtitlePickMode.Auto, null, false, _subtitlePicks);
         ShowPickers();
+        ShowMediaInfo();
     }
 
     private void ResetPrePlay()
     {
         _prePlayItem = null;
+        ShowMediaInfo();
         _picks = PrePlayPicks.None;
         _savesOnTheWay = 0;
         Pickers = PrePlayPickers.None;
@@ -191,7 +193,7 @@ public sealed partial class ItemDetailViewModel
         var asked = _picks;
         _trackSaves++;
         _savesOnTheWay++;
-        ActionError = "";
+        ClearActionMessages();
         var outcome = await writes.RunAsync(kind, (owner, cancellationToken) => write(api, owner, key, cancellationToken));
         if (generation != _generation)
         {

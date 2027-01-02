@@ -4132,6 +4132,9 @@ web.common.toast.collections.deleteFailed
 web.common.toast.collections.deleted
 web.common.toast.homeRows.reset
 web.common.toast.homeRows.resetFailed
+web.common.toast.notInterested.hidden
+web.common.toast.notInterested.restored
+web.common.toast.notInterested.updateFailed
 web.common.toast.profiles.avatarRemoveFailed
 web.common.toast.profiles.avatarRemoved
 web.common.toast.profiles.avatarUpdated
@@ -4209,6 +4212,7 @@ web.detail.actions.more
 
 # More of a title's page's words, as above under web.common.toast.subtitles.resetPreferenceFailed.
 web.detail.actions.moreActions
+web.detail.actions.notInterested
 web.detail.actions.play
 web.detail.actions.playEpisode
 web.detail.actions.playFirstEpisode
@@ -4216,8 +4220,10 @@ web.detail.actions.playFromBeginning
 web.detail.actions.playNext
 web.detail.actions.removeFromFavorites
 web.detail.actions.removeFromWatchlist
+web.detail.actions.requestSeasons
 web.detail.actions.resume
 web.detail.actions.resumeAt
+web.detail.actions.showInRecommendations
 web.detail.actions.shuffle
 web.detail.actions.startFromFirstEpisode
 web.detail.actions.startWatchParty
@@ -4316,24 +4322,69 @@ web.detail.hero.typeMovie
 # More of a title's page's words, as above under web.common.toast.subtitles.resetPreferenceFailed.
 web.detail.hero.typeSeries
 web.detail.mediaInfo.audio
+web.detail.mediaInfo.bitDepth
 web.detail.mediaInfo.defaultBadge
+web.detail.mediaInfo.dolbyVisionCompatible
+web.detail.mediaInfo.dolbyVisionProfile
+web.detail.mediaInfo.dolbyVisionWithEl
+web.detail.mediaInfo.durationHms
+web.detail.mediaInfo.durationMs
+web.detail.mediaInfo.durationS
 web.detail.mediaInfo.embedded
 web.detail.mediaInfo.external
 web.detail.mediaInfo.forced
+web.detail.mediaInfo.frameRate
 web.detail.mediaInfo.hearingImpairedShort
+web.detail.mediaInfo.interlaced
 
 # More of a title's Download words, as above under web.detail.actions.download.
 web.detail.mediaInfo.noFiles
+web.detail.mediaInfo.progressive
+web.detail.mediaInfo.rangeCompatible
+web.detail.mediaInfo.row.added
+web.detail.mediaInfo.row.aspectRatio
+web.detail.mediaInfo.row.bitDepthLabel
 
 # More of a title's page's words, as above under web.common.toast.subtitles.resetPreferenceFailed.
 web.detail.mediaInfo.row.bitrate
+web.detail.mediaInfo.row.channels
+web.detail.mediaInfo.row.chromaSubsampling
+web.detail.mediaInfo.row.codec
+web.detail.mediaInfo.row.colorPrimaries
+web.detail.mediaInfo.row.colorSpace
+web.detail.mediaInfo.row.colorTransfer
 web.detail.mediaInfo.row.container
+web.detail.mediaInfo.row.defaultLabel
 web.detail.mediaInfo.row.duration
+web.detail.mediaInfo.row.dynamicRange
 web.detail.mediaInfo.row.edition
+web.detail.mediaInfo.row.file
+web.detail.mediaInfo.row.filePath
 web.detail.mediaInfo.row.fileSize
+web.detail.mediaInfo.row.forcedLabel
+web.detail.mediaInfo.row.format
+web.detail.mediaInfo.row.frameRateLabel
 web.detail.mediaInfo.row.hearingImpaired
+web.detail.mediaInfo.row.language
+web.detail.mediaInfo.row.layout
+web.detail.mediaInfo.row.level
+web.detail.mediaInfo.row.overallBitrate
+web.detail.mediaInfo.row.pixelFormat
+web.detail.mediaInfo.row.profile
+web.detail.mediaInfo.row.referenceFrames
 web.detail.mediaInfo.row.resolution
+web.detail.mediaInfo.row.sampleRate
+web.detail.mediaInfo.row.scan
+web.detail.mediaInfo.row.source
+web.detail.mediaInfo.row.titleLabel
+web.detail.mediaInfo.section.audioNumbered
+web.detail.mediaInfo.section.general
+web.detail.mediaInfo.section.subtitleNumbered
+web.detail.mediaInfo.section.videoNumbered
+web.detail.mediaInfo.subtitle
+web.detail.mediaInfo.title
 web.detail.mediaInfo.video
+web.detail.mediaInfo.yes
 
 # The cards of a season's missing and upcoming episodes, in the words of the web's
 # pages/ItemDetail/components/UnavailableEpisodeCards.tsx: src/Granary.Core/ViewModels/Detail/UnavailableEpisodes.cs,
@@ -5989,6 +6040,8 @@ web.requests.seasons.alreadyRequested
 web.requests.seasons.choose
 web.requests.seasons.inLibrary
 web.requests.seasons.latest
+web.requests.seasons.loadFailed
+web.requests.seasons.loading
 web.requests.seasons.noSeasons
 web.requests.seasons.noneAired
 web.requests.seasons.notAired

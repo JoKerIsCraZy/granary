@@ -115,11 +115,12 @@
             <controls:StarRating x:Name="RatingStars" Height="50" FontSize="20" Visibility="{x:Bind ViewModel.CanRate, Mode=OneWay}"
                                  Value="{x:Bind ViewModel.UserRating, Mode=OneWay}" RateCommand="{x:Bind ViewModel.RateCommand, Mode=OneWay}" />
             <!--
-                Shuffle comes first on a series or season, as in the web's ActionBar. Movies and series have
-                the watchlist and collections. Download, the Watch Party and reporting follow when available.
+                As in the web's ActionBar: the playback group first, Shuffle on a series or season and Mark Unwatched on a
+                movie or an episode stopped part way, then a line and the library's group. Movies and series have
+                the watchlist and collections. Download, the Watch Party, Media Info and reporting follow when available.
             -->
             <Button x:Name="MoreButton" Style="{StaticResource HeroIconButtonStyle}"
-                    Visibility="{x:Bind controls:DetailHero.Any(ViewModel.ShowsMoreMenu, Party.IsOffered, Report.IsOffered), Mode=OneWay}"
+                    Visibility="{x:Bind controls:DetailActions.ShowsMore(ViewModel.ShowsMoreMenu, Party.IsOffered, ViewModel.HasMediaInfo, Report.IsOffered), Mode=OneWay}"
                     AutomationProperties.Name="{x:Bind t:AppText.Get('web.detail.actions.moreActions')}"
                     ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.detail.actions.moreActions')}">
                 <FontIcon x:Name="MoreIcon" Glyph="&#xE712;" FontSize="19" RenderTransformOrigin="0.5,0.5">
@@ -135,6 +136,14 @@
                                 <FontIcon Glyph="&#xE8B1;" />
                             </MenuFlyoutItem.Icon>
                         </MenuFlyoutItem>
+                        <!-- Beside Mark Watched, which a title stopped part way keeps as its button. -->
+                        <MenuFlyoutItem Text="{x:Bind t:AppText.Get('web.detail.actions.markUnwatched')}" Command="{x:Bind ViewModel.MarkUnwatchedCommand, Mode=OneWay}"
+                                        Visibility="{x:Bind ViewModel.CanMarkUnwatched, Mode=OneWay}">
+                            <MenuFlyoutItem.Icon>
+                                <FontIcon Glyph="&#xE890;" />
+                            </MenuFlyoutItem.Icon>
+                        </MenuFlyoutItem>
+                        <MenuFlyoutSeparator Visibility="{x:Bind controls:DetailActions.LineAfterPlayback(ViewModel.Shuffle.IsAvailable, ViewModel.CanMarkUnwatched, ViewModel.CanFavorite, ViewModel.ShowsDownload), Mode=OneWay}" />
                         <MenuFlyoutItem Text="{x:Bind ViewModel.WatchlistLabel, Mode=OneWay}" Command="{x:Bind ViewModel.ToggleWatchlistCommand, Mode=OneWay}"
                                         Visibility="{x:Bind ViewModel.CanFavorite, Mode=OneWay}">
                             <MenuFlyoutItem.Icon>
@@ -163,6 +172,20 @@
                                 <FontIcon Glyph="&#xE74D;" />
                             </MenuFlyoutItem.Icon>
                         </MenuFlyoutItem>
+                        <!-- A series whose missing seasons the server can fetch one by one. -->
+                        <MenuFlyoutItem Text="{x:Bind t:AppText.Get('web.detail.actions.requestSeasons')}" Click="OnRequestSeasonsClick"
+                                        Visibility="{x:Bind Seasons.IsOffered, Mode=OneWay}">
+                            <MenuFlyoutItem.Icon>
+                                <FontIcon Glyph="&#xE724;" />
+                            </MenuFlyoutItem.Icon>
+                        </MenuFlyoutItem>
+                        <!-- The web's thumbs-down, filled once the title is marked. -->
+                        <MenuFlyoutItem Text="{x:Bind ViewModel.NotInterestedLabel, Mode=OneWay}" Command="{x:Bind ViewModel.ToggleNotInterestedCommand, Mode=OneWay}"
+                                        Visibility="{x:Bind ViewModel.CanMarkNotInterested, Mode=OneWay}">
+                            <MenuFlyoutItem.Icon>
+                                <FontIcon Glyph="{x:Bind controls:DetailActions.InterestGlyph(ViewModel.IsNotInterested), Mode=OneWay}" />
+                            </MenuFlyoutItem.Icon>
+                        </MenuFlyoutItem>
                         <!-- The web's Watch Together group in its overflow menu (ActionBar.tsx), after the others. -->
                         <MenuFlyoutSeparator Visibility="{x:Bind controls:DetailHero.Both(ViewModel.ShowsMoreMenu, Party.IsOffered), Mode=OneWay}" />
                         <MenuFlyoutItem Text="{x:Bind t:AppText.Get('web.detail.actions.startWatchParty')}" Click="OnStartWatchPartyClick" Visibility="{x:Bind Party.IsOffered, Mode=OneWay}">
@@ -170,8 +193,16 @@
                                 <FontIcon Glyph="&#xE716;" />
                             </MenuFlyoutItem.Icon>
                         </MenuFlyoutItem>
-                        <!-- The web's info group (ActionBar.tsx), last: Report an issue, while the server takes reports from this profile. -->
-                        <MenuFlyoutSeparator Visibility="{x:Bind controls:DetailHero.AfterAny(Report.IsOffered, ViewModel.ShowsMoreMenu, Party.IsOffered), Mode=OneWay}" />
+                        <!--
+                            The web's info group (ActionBar.tsx), last: Media Info on a movie or an episode with a file, and Report
+                            an issue while the server takes reports from this profile.
+                        -->
+                        <MenuFlyoutSeparator Visibility="{x:Bind controls:DetailActions.LineBeforeInfo(ViewModel.ShowsMoreMenu, Party.IsOffered, ViewModel.HasMediaInfo, Report.IsOffered), Mode=OneWay}" />
+                        <MenuFlyoutItem Text="{x:Bind t:AppText.Get('web.detail.mediaInfo.title')}" Click="OnMediaInfoClick" Visibility="{x:Bind ViewModel.HasMediaInfo, Mode=OneWay}">
+                            <MenuFlyoutItem.Icon>
+                                <FontIcon Glyph="&#xE946;" />
+                            </MenuFlyoutItem.Icon>
+                        </MenuFlyoutItem>
                         <MenuFlyoutItem Text="{x:Bind issues:ReportProblemViewModel.EntryLabel}" Click="OnReportClick" Visibility="{x:Bind Report.IsOffered, Mode=OneWay}">
                             <MenuFlyoutItem.Icon>
                                 <FontIcon Glyph="&#xE7C1;" />

@@ -312,17 +312,7 @@ public sealed partial class TitleViewModel : ObservableObject
             return;
         }
         // Not retried: a second POST after a lost answer would request the title twice.
-        await _requests.CreateAsync(server, new MediaRequestCreate
-        {
-            MediaType = detail.MediaType,
-            TmdbId = detail.TmdbId,
-            Title = detail.Title,
-            Year = detail.Year is > 0 ? detail.Year : null,
-            Overview = string.IsNullOrWhiteSpace(detail.Overview) ? null : detail.Overview,
-            PosterPath = string.IsNullOrWhiteSpace(detail.PosterPath) ? null : detail.PosterPath,
-            BackdropPath = string.IsNullOrWhiteSpace(detail.BackdropPath) ? null : detail.BackdropPath,
-            Seasons = seasons,
-        });
+        await _requests.CreateAsync(server, MediaRequestCreate.For(detail, seasons));
         Say(AppText.Get("web.common.requests.toast.submitted"));
     });
 

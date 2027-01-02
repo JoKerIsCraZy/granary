@@ -38309,6 +38309,24 @@
       "value": "No se pudieron restablecer tus filas"
     }
   ],
+  "web.common.toast.notInterested.hidden": [
+    {
+      "type": 0,
+      "value": "No te recomendaremos esto"
+    }
+  ],
+  "web.common.toast.notInterested.restored": [
+    {
+      "type": 0,
+      "value": "De nuevo en tus recomendaciones"
+    }
+  ],
+  "web.common.toast.notInterested.updateFailed": [
+    {
+      "type": 0,
+      "value": "No se pudo actualizar “No me interesa”"
+    }
+  ],
   "web.common.toast.profiles.avatarRemoveFailed": [
     {
       "type": 0,
@@ -38581,6 +38599,12 @@
       "value": "Más acciones"
     }
   ],
+  "web.detail.actions.notInterested": [
+    {
+      "type": 0,
+      "value": "No me interesa"
+    }
+  ],
   "web.detail.actions.play": [
     {
       "type": 0,
@@ -38623,6 +38647,12 @@
       "value": "Quitar de la lista para ver"
     }
   ],
+  "web.detail.actions.requestSeasons": [
+    {
+      "type": 0,
+      "value": "Solicitar temporadas"
+    }
+  ],
   "web.detail.actions.resume": [
     {
       "type": 0,
@@ -38637,6 +38667,12 @@
     {
       "type": 1,
       "value": "time"
+    }
+  ],
+  "web.detail.actions.showInRecommendations": [
+    {
+      "type": 0,
+      "value": "Mostrar en recomendaciones"
     }
   ],
   "web.detail.actions.shuffle": [
@@ -39320,10 +39356,104 @@
       "value": "Audio"
     }
   ],
+  "web.detail.mediaInfo.bitDepth": [
+    {
+      "type": 1,
+      "value": "depth"
+    },
+    {
+      "type": 0,
+      "value": " bits"
+    }
+  ],
   "web.detail.mediaInfo.defaultBadge": [
     {
       "type": 0,
       "value": "Predeterminada"
+    }
+  ],
+  "web.detail.mediaInfo.dolbyVisionCompatible": [
+    {
+      "type": 0,
+      "value": "Dolby Vision (compatible con "
+    },
+    {
+      "type": 1,
+      "value": "range"
+    },
+    {
+      "type": 0,
+      "value": ")"
+    }
+  ],
+  "web.detail.mediaInfo.dolbyVisionProfile": [
+    {
+      "type": 0,
+      "value": "Dolby Vision perfil "
+    },
+    {
+      "type": 1,
+      "value": "profile"
+    }
+  ],
+  "web.detail.mediaInfo.dolbyVisionWithEl": [
+    {
+      "type": 0,
+      "value": "Dolby Vision (con EL)"
+    }
+  ],
+  "web.detail.mediaInfo.durationHms": [
+    {
+      "type": 1,
+      "value": "hours"
+    },
+    {
+      "type": 0,
+      "value": " h "
+    },
+    {
+      "type": 1,
+      "value": "minutes"
+    },
+    {
+      "type": 0,
+      "value": " min "
+    },
+    {
+      "type": 1,
+      "value": "seconds"
+    },
+    {
+      "type": 0,
+      "value": " s"
+    }
+  ],
+  "web.detail.mediaInfo.durationMs": [
+    {
+      "type": 1,
+      "value": "minutes"
+    },
+    {
+      "type": 0,
+      "value": " min "
+    },
+    {
+      "type": 1,
+      "value": "seconds"
+    },
+    {
+      "type": 0,
+      "value": " s"
+    }
+  ],
+  "web.detail.mediaInfo.durationS": [
+    {
+      "type": 1,
+      "value": "seconds"
+    },
+    {
+      "type": 0,
+      "value": " s"
     }
   ],
   "web.detail.mediaInfo.embedded": [
@@ -39344,10 +39474,26 @@
       "value": "Forzados"
     }
   ],
+  "web.detail.mediaInfo.frameRate": [
+    {
+      "type": 1,
+      "value": "rate"
+    },
+    {
+      "type": 0,
+      "value": " fps"
+    }
+  ],
   "web.detail.mediaInfo.hearingImpairedShort": [
     {
       "type": 0,
       "value": "SDH"
+    }
+  ],
+  "web.detail.mediaInfo.interlaced": [
+    {
+      "type": 0,
+      "value": "Entrelazado"
     }
   ],
   "web.detail.mediaInfo.noFiles": [
@@ -39356,10 +39502,80 @@
       "value": "Este elemento no tiene archivos multimedia."
     }
   ],
+  "web.detail.mediaInfo.progressive": [
+    {
+      "type": 0,
+      "value": "Progresivo"
+    }
+  ],
+  "web.detail.mediaInfo.rangeCompatible": [
+    {
+      "type": 0,
+      "value": "compatible con "
+    },
+    {
+      "type": 1,
+      "value": "range"
+    }
+  ],
+  "web.detail.mediaInfo.row.added": [
+    {
+      "type": 0,
+      "value": "Añadido"
+    }
+  ],
+  "web.detail.mediaInfo.row.aspectRatio": [
+    {
+      "type": 0,
+      "value": "Relación de aspecto"
+    }
+  ],
+  "web.detail.mediaInfo.row.bitDepthLabel": [
+    {
+      "type": 0,
+      "value": "Profundidad de bits"
+    }
+  ],
   "web.detail.mediaInfo.row.bitrate": [
     {
       "type": 0,
       "value": "Tasa de bits"
+    }
+  ],
+  "web.detail.mediaInfo.row.channels": [
+    {
+      "type": 0,
+      "value": "Canales"
+    }
+  ],
+  "web.detail.mediaInfo.row.chromaSubsampling": [
+    {
+      "type": 0,
+      "value": "Submuestreo de croma"
+    }
+  ],
+  "web.detail.mediaInfo.row.codec": [
+    {
+      "type": 0,
+      "value": "Códec"
+    }
+  ],
+  "web.detail.mediaInfo.row.colorPrimaries": [
+    {
+      "type": 0,
+      "value": "Colores primarios"
+    }
+  ],
+  "web.detail.mediaInfo.row.colorSpace": [
+    {
+      "type": 0,
+      "value": "Espacio de color"
+    }
+  ],
+  "web.detail.mediaInfo.row.colorTransfer": [
+    {
+      "type": 0,
+      "value": "Transferencia de color"
     }
   ],
   "web.detail.mediaInfo.row.container": [
@@ -39368,10 +39584,22 @@
       "value": "Contenedor"
     }
   ],
+  "web.detail.mediaInfo.row.defaultLabel": [
+    {
+      "type": 0,
+      "value": "Predeterminada"
+    }
+  ],
   "web.detail.mediaInfo.row.duration": [
     {
       "type": 0,
       "value": "Duración"
+    }
+  ],
+  "web.detail.mediaInfo.row.dynamicRange": [
+    {
+      "type": 0,
+      "value": "Rango dinámico"
     }
   ],
   "web.detail.mediaInfo.row.edition": [
@@ -39380,10 +39608,40 @@
       "value": "Edición"
     }
   ],
+  "web.detail.mediaInfo.row.file": [
+    {
+      "type": 0,
+      "value": "Archivo"
+    }
+  ],
+  "web.detail.mediaInfo.row.filePath": [
+    {
+      "type": 0,
+      "value": "Ruta del archivo"
+    }
+  ],
   "web.detail.mediaInfo.row.fileSize": [
     {
       "type": 0,
       "value": "Tamaño del archivo"
+    }
+  ],
+  "web.detail.mediaInfo.row.forcedLabel": [
+    {
+      "type": 0,
+      "value": "Forzados"
+    }
+  ],
+  "web.detail.mediaInfo.row.format": [
+    {
+      "type": 0,
+      "value": "Formato"
+    }
+  ],
+  "web.detail.mediaInfo.row.frameRateLabel": [
+    {
+      "type": 0,
+      "value": "Velocidad de fotogramas"
     }
   ],
   "web.detail.mediaInfo.row.hearingImpaired": [
@@ -39392,16 +39650,136 @@
       "value": "Para personas con discapacidad auditiva"
     }
   ],
+  "web.detail.mediaInfo.row.language": [
+    {
+      "type": 0,
+      "value": "Idioma"
+    }
+  ],
+  "web.detail.mediaInfo.row.layout": [
+    {
+      "type": 0,
+      "value": "Disposición"
+    }
+  ],
+  "web.detail.mediaInfo.row.level": [
+    {
+      "type": 0,
+      "value": "Nivel"
+    }
+  ],
+  "web.detail.mediaInfo.row.overallBitrate": [
+    {
+      "type": 0,
+      "value": "Tasa de bits total"
+    }
+  ],
+  "web.detail.mediaInfo.row.pixelFormat": [
+    {
+      "type": 0,
+      "value": "Formato de píxel"
+    }
+  ],
+  "web.detail.mediaInfo.row.profile": [
+    {
+      "type": 0,
+      "value": "Perfil"
+    }
+  ],
+  "web.detail.mediaInfo.row.referenceFrames": [
+    {
+      "type": 0,
+      "value": "Fotogramas de referencia"
+    }
+  ],
   "web.detail.mediaInfo.row.resolution": [
     {
       "type": 0,
       "value": "Resolución"
     }
   ],
+  "web.detail.mediaInfo.row.sampleRate": [
+    {
+      "type": 0,
+      "value": "Frecuencia de muestreo"
+    }
+  ],
+  "web.detail.mediaInfo.row.scan": [
+    {
+      "type": 0,
+      "value": "Barrido"
+    }
+  ],
+  "web.detail.mediaInfo.row.source": [
+    {
+      "type": 0,
+      "value": "Origen"
+    }
+  ],
+  "web.detail.mediaInfo.row.titleLabel": [
+    {
+      "type": 0,
+      "value": "Título"
+    }
+  ],
+  "web.detail.mediaInfo.section.audioNumbered": [
+    {
+      "type": 0,
+      "value": "Audio "
+    },
+    {
+      "type": 1,
+      "value": "number"
+    }
+  ],
+  "web.detail.mediaInfo.section.general": [
+    {
+      "type": 0,
+      "value": "General"
+    }
+  ],
+  "web.detail.mediaInfo.section.subtitleNumbered": [
+    {
+      "type": 0,
+      "value": "Subtítulos "
+    },
+    {
+      "type": 1,
+      "value": "number"
+    }
+  ],
+  "web.detail.mediaInfo.section.videoNumbered": [
+    {
+      "type": 0,
+      "value": "Video "
+    },
+    {
+      "type": 1,
+      "value": "number"
+    }
+  ],
+  "web.detail.mediaInfo.subtitle": [
+    {
+      "type": 0,
+      "value": "Subtítulos"
+    }
+  ],
+  "web.detail.mediaInfo.title": [
+    {
+      "type": 0,
+      "value": "Información multimedia"
+    }
+  ],
   "web.detail.mediaInfo.video": [
     {
       "type": 0,
       "value": "Video"
+    }
+  ],
+  "web.detail.mediaInfo.yes": [
+    {
+      "type": 0,
+      "value": "Sí"
     }
   ],
   "web.detail.missing.aired": [
@@ -52704,6 +53082,18 @@
     {
       "type": 0,
       "value": "Última temporada"
+    }
+  ],
+  "web.requests.seasons.loadFailed": [
+    {
+      "type": 0,
+      "value": "No se pudieron cargar las temporadas de esta serie."
+    }
+  ],
+  "web.requests.seasons.loading": [
+    {
+      "type": 0,
+      "value": "Cargando temporadas…"
     }
   ],
   "web.requests.seasons.noSeasons": [

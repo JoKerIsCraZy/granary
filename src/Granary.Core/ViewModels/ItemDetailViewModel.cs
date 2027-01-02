@@ -585,7 +585,7 @@ public sealed partial class ItemDetailViewModel : ObservableObject
         _watchStateStale = false;
         State = ItemDetailState.Loading;
         LoadErrorText = "";
-        ActionError = "";
+        ClearActionMessages();
         Overview = "";
         IsOverviewHidden = false;
         ResetEpisodeRange();
@@ -664,9 +664,10 @@ public sealed partial class ItemDetailViewModel : ObservableObject
         Trailers = DetailTrailer.From(item.Videos);
         ShowsWatchedAction = DetailFacts.IsVideo(item.Type);
         CanFavorite = item.Type is CatalogItemTypes.Movie or CatalogItemTypes.Series;
-        IsWatched = item.UserData?.Played ?? item.UserState?.Played ?? false;
+        IsWatched = DetailFacts.IsWatched(item);
         IsFavorite = item.UserState?.IsFavorite ?? false;
         IsInWatchlist = item.UserState?.InWatchlist ?? false;
+        ShowNotInterested(item);
         ShowRating(item, server, profileId, ratingMark);
         ShowPlayAction();
         ShowOverview();
@@ -866,6 +867,7 @@ public sealed partial class ItemDetailViewModel : ObservableObject
         PlayResumes = action.Resumes;
         PlayTargetId = action.TargetId;
         PlayButtonText = DetailFacts.PlayButtonText(item, _watch, action);
+        CanMarkUnwatched = DetailFacts.IsPartlyWatched(item.Type, _watch);
     }
 
     private static string DescribeLoadFailure(Exception ex) => ex switch

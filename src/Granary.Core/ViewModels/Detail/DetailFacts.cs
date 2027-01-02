@@ -130,6 +130,20 @@ public static class DetailFacts
             : AppText.Get("web.detail.actions.play"), target);
     }
 
+    /// <summary>
+    /// A movie or an episode stopped part way, one watched before included: it can be marked watched, which records a play, and
+    /// unwatched, which drops the saved point (the web's <c>useDetailWatchedActions.ts</c>).
+    /// </summary>
+    public static bool IsPartlyWatched(string type, WatchRollup? watch) =>
+        type is CatalogItemTypes.Movie or CatalogItemTypes.Episode && watch?.PositionSeconds > 0;
+
+    /// <summary>The title counts as watched: played, and not begun again since.</summary>
+    public static bool IsWatched(CatalogItemDetail item)
+    {
+        ArgumentNullException.ThrowIfNull(item);
+        return (item.UserData?.Played ?? item.UserState?.Played ?? false) && !IsPartlyWatched(item.Type, item.UserData);
+    }
+
     /// <summary>The web's getWatchedActionLabel (pages/ItemDetail/watchedState.ts).</summary>
     public static string WatchedLabel(string type, bool isWatched) => type switch
     {

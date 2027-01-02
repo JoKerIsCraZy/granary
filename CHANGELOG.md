@@ -9,6 +9,7 @@ release's section is what its update says it changes (docs/release.md).
 ### Fixed
 
 - **Updates** stay above the minimized player so you can choose Later or Restart now without first stopping playback.
+- **Cards** keep their ⋮ button while its menu is open.
 
 ### Added
 
@@ -20,7 +21,8 @@ release's section is what its update says it changes (docs/release.md).
 
 ### Changed
 
-- **Title pages** show the cover, the studio, the facts in chips and who directed, created or wrote the title.
+- **Title pages** show the cover, the studio, the facts in chips and who directed, created or wrote the title. Their ⋮ menu has
+  Media Info, Not Interested, Request Seasons for a series and, for a title stopped part way, Mark Unwatched.
 - **Page backgrounds** now share the same soft glow in your server's accent, including Settings and Admin.
 - **About Granary** is now directly below your profile in the main sidebar. Open it to check for updates or see what's new.
 

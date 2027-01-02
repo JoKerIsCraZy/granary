@@ -1184,9 +1184,10 @@ series/season), `versions[]` (`FileVersion`: `file_id`, `resolution`, `codec_vid
 `multi_episode_end?` (a multi-episode file's first and last episode, see 7.7)), `playback_variants[]`,
 `subtitles[]`, `videos[]` (trailers), `extras[]`. `edition_raw` is an edition's label, not a file name: the scanner
 sets it only when it recognises an edition (the text of a `{edition-…}` tag in a folder or file name, or edition words
-it matches to an `edition_key`, `internal/naming/variants.go`), so the Info dialog may show it; `file_path` and
-`file_name` are administrator data and are never shown (the Version picker only reads the source a release name tells,
-"Remux" or "BluRay", from `file_name`, as the web's `extractSourceHint` does).
+it matches to an `edition_key`, `internal/naming/variants.go`), so the Info dialog may show it. `file_path` and
+`file_name` come only for a viewer who may see paths; only Media Info shows them, as the web's does, and the Info dialog
+never (the Version picker reads the source a release name tells, "Remux" or "BluRay", from `file_name`, as the web's
+`extractSourceHint` does).
 
 The detail page's Version, Audio and Subs pickers read the same members as watch detail (7.8), which the item carries
 too: `versions[].audio_tracks`, `subtitle_tracks`, `video_tracks` (same shapes), `effective_audio_track_index`,
@@ -1484,8 +1485,12 @@ tracks ([8.8.1](#881-initial-track-selection-before-start)) → `POST /api/v2/pl
 
 ### 7.15 Requests
 
-- `GET /api/v2/requests/status` → `{ "requests_enabled", "download_progress_supported", "follow_supported",
-  "season_requests_supported", "watchlist_requests", … }`; the web shows Requests only while `requests_enabled`.
+- `GET /api/v2/requests/status` → `{ "requests_enabled", "allowed", "download_progress_supported", "follow_supported",
+  "season_requests_supported", "missing_seasons_requestable", "watchlist_requests", … }`; the web shows Requests only while
+  `requests_enabled`. `missing_seasons_requestable`: a series in the library can be requested for the seasons it is missing. It is
+  false while a download server that takes series uses a request plugin that cannot fetch single seasons, and the page of a
+  library series offers Request Seasons only while it, `allowed` and `requests_enabled` are all true and the series has a
+  `tmdb_id` (the web's `useMissingSeasonsRequestable`).
 - `GET /api/v2/requests/mine?limit=1..50[&cursor=]` → `{ "items": MediaRequest[], "page" }`, newest first; the web walks
   pages up to 100. `MediaRequest`: `id`, `media_type` (`movie`, `series`), `tmdb_id`, `title`, `year`, `poster_path` (a
   TMDB path: `https://image.tmdb.org/t/p/{w154|w342}{path}`), `status`, `outcome`, `state` (the derived one the pages
