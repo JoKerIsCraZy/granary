@@ -352,4 +352,33 @@ public sealed class WatchCompanionViewModelTests : IDisposable
         _h.Companion.SelectCommand.Execute(CompanionTab.JustSaid);
         await Until(() => _h.Companion.JustSaid!.Lines.Count == 2, "the lines are back");
     }
+
+    [Fact]
+    public async Task AChangeOfAccess_DuringTheFirstRead_LeavesNothingOfItsAnswer()
+    {
+        var first = new TaskCompletionSource<HttpResponseMessage>();
+        int reads = 0;
+        _h.Silo.OnUrl(HttpMethod.Get, Recaps, (_, _) => ++reads == 1 ? first.Task
+            : Ok(Read("""{"state":"empty","reason":"no_earlier"}"""))());
+        await _h.PlayAsync();
+        await Until(() => reads == 1, "the recaps are being read");
+
+        _h.Companion.DropTexts();
+        await Until(() => reads == 2 && _h.Companion.HasTabs, "they are read again");
+        first.SetResult(await Ok(Read(ReadyPreviously))());
+
+        Assert.Empty(_h.Companion.Previously!.Bullets);
+        Assert.Equal("Nothing earlier in this season.", _h.Companion.Previously.Notice!.Text);
+    }
+
+    [Fact]
+    public async Task AChangeOfAccess_WithoutRecapsOnTheServer_ReadsNone()
+    {
+        _h.Silo.On(HttpMethod.Get, Capability, Ok("""{"state":"available","allowed":true,"recaps":false,"ask":false}"""));
+        await _h.PlayAsync();
+
+        _h.Companion.DropTexts();
+
+        Assert.Empty(_h.Queries(Recaps));
+    }
 }

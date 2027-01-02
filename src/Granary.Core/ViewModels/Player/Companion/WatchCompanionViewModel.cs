@@ -267,14 +267,11 @@ public sealed partial class WatchCompanionViewModel(WatchCompanionApi api, ISess
     {
         Ask?.Withdraw();
         JustSaid?.Reset(_onScreen == CompanionTab.JustSaid);
-        if (_recaps is not { Data: not null } recaps)
-        {
-            return;
-        }
-        recaps.Clear();
-        _ = recaps.RefreshAsync();
+        // A read on its way asked for the access before, so its answer goes too.
+        _recaps?.Clear();
         SoFar?.Reset();
         Previously?.Reset();
+        ReadRecaps();
     }
 
     private void OnStatusChanged(object? sender, ServerPlaybackStatus status)
@@ -421,13 +418,18 @@ public sealed partial class WatchCompanionViewModel(WatchCompanionApi api, ISess
 
     private void OnCapability()
     {
-        if (_capability?.Data is not { IsAvailable: true } capability)
+        if (_capability?.Data is not { IsAvailable: true })
         {
             return;
         }
         IsOffered = true;
-        // Both wait for the read: the library may be off for them, and the server would refuse what is asked there.
-        if (capability.Recaps || capability.Ask)
+        ReadRecaps();
+    }
+
+    // Recaps and questions both wait for the read: the library may be off for them, and the server would refuse what is asked there.
+    private void ReadRecaps()
+    {
+        if (_capability?.Data is { IsAvailable: true } capability && (capability.Recaps || capability.Ask))
         {
             _ = _recaps!.RefreshAsync();
         }
