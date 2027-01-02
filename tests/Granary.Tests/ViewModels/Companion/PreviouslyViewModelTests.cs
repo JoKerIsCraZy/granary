@@ -208,6 +208,24 @@ public sealed class PreviouslyViewModelTests : IDisposable
     }
 
     [Fact]
+    public async Task EarlierEpisodesThatCouldNotBeRead_CanBeAskedForAgain()
+    {
+        _h.RecapsOf = _ => Read(ReadyPreviously, earlier: true);
+        _h.Silo.On(HttpMethod.Get, Earlier, ScriptedSilo.Problem(403, "forbidden"),
+            Ok("""{ "items": [ { "episode": { "season": 2, "number": 1 }, "synopsis": "A storm." } ], "page": { "has_more": false } }"""));
+        await _h.PlayWithTabsAsync();
+        Show();
+
+        Previously.ShowEarlierCommand.Execute(null);
+        var earlier = Previously.Earlier!;
+        await Until(() => earlier.Notice is { IsBusy: false }, "the failure shows");
+        Assert.True(earlier.HasMore);
+        await earlier.LoadMoreCommand.ExecuteAsync(null);
+
+        Assert.Equal((1, false, null), (earlier.Rows.Count, earlier.HasMore, earlier.Notice));
+    }
+
+    [Fact]
     public async Task AnOpenGroupOfLastSeason_OffScreen_IsNotReadOn()
     {
         string state = "not_started";

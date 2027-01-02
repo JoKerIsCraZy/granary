@@ -88,6 +88,9 @@ public sealed partial class ServerPlayback : IServerPlayback
     private double _playerPosition;
     private bool _paused;
 
+    // What PauseChanged said last.
+    private bool _isPauseTold;
+
     // The pauses of this playback so far (PlaybackPause.Number).
     private int _pauses;
 
@@ -635,15 +638,16 @@ public sealed partial class ServerPlayback : IServerPlayback
         {
             _playerPosition = state.Position.TotalSeconds;
         }
-        bool pauseChanged = _started && state.IsPaused != _paused;
         _paused = state.IsPaused;
         if (playing && !_started)
         {
             _started = true;
             OnStreamStarted(state);
         }
-        if (pauseChanged)
+        // One from before the first picture counts from there on; one that lasts through a reload is still the same.
+        if (_started && _paused != _isPauseTold)
         {
+            _isPauseTold = _paused;
             // Numbered before its report goes out, so every report can name its pause.
             _pauses += _paused ? 1 : 0;
             PauseChanged?.Invoke(this, new PlaybackPause(_pauses, _paused));

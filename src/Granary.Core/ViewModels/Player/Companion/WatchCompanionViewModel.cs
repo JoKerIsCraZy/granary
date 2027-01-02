@@ -544,10 +544,6 @@ public sealed partial class WatchCompanionViewModel(WatchCompanionApi api, ISess
         CompanionTab? next = IsVisible ? Tab : null;
         if (next == _onScreen)
         {
-            if (next == CompanionTab.JustSaid)
-            {
-                ShowSaid();
-            }
             return;
         }
         var before = _onScreen;

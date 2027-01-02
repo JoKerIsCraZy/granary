@@ -16,7 +16,8 @@ namespace Granary.Tests.Profiles;
 /// </summary>
 internal sealed record SentRequest(HttpMethod Method, Uri Uri, string? Body, SiloAuth Auth, bool SavedAddressOnly = false, string? IfMatch = null,
     string? RoomToken = null, string? DeviceId = null, string? AsProfile = null, string? Range = null, string? IfRange = null,
-    string? IfNoneMatch = null, string? AsAccount = null, ManagingProfile? Lent = null, string? ContentType = null);
+    string? IfNoneMatch = null, string? AsAccount = null, ManagingProfile? Lent = null, string? ContentType = null,
+    bool SingleAttempt = false);
 
 /// <summary>
 /// A Silo server behind a reverse-proxy path prefix, scripted per method and URL. Each route answers
@@ -154,7 +155,7 @@ internal sealed class ScriptedSilo
         string? ifNoneMatch = headers.IfNoneMatch.Count == 0 ? null : headers.IfNoneMatch.ToString();
         var answer = Record(new SentRequest(request.Method, uri, body, request.GetAuth(), savedOnly, ifMatch, roomToken, deviceId, request.GetProfile(),
             headers.Range?.ToString(), headers.IfRange?.ToString(), ifNoneMatch, request.GetAccount(), request.GetLent(),
-            request.Content?.Headers.ContentType?.MediaType));
+            request.Content?.Headers.ContentType?.MediaType, request.IsSingleAttempt()));
         return await answer(cancellationToken);
     }
 

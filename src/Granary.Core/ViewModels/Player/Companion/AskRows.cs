@@ -26,8 +26,8 @@ public sealed partial record AskAnswerPiece(string Text, IReadOnlyList<int> Pins
 
     private static int Number(Match pin) => int.Parse(pin.Groups[1].ValueSpan, NumberStyles.None, CultureInfo.InvariantCulture);
 
-    // Four digits at most: a longer number is no source, and would not fit.
-    [GeneratedRegex(@"((?:\[[0-9]{1,4}\])+\p{P}*)", RegexOptions.CultureInvariant)]
+    // Four digits at most: a longer number is no source, and would not fit. A bracket after the punctuation opens the next one.
+    [GeneratedRegex(@"((?:\[[0-9]{1,4}\])+[\p{P}-[\[]]*)", RegexOptions.CultureInvariant)]
     private static partial Regex Citation();
 
     [GeneratedRegex(@"\[([0-9]{1,4})\]", RegexOptions.CultureInvariant)]

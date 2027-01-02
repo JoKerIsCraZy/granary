@@ -54,10 +54,10 @@ internal sealed class CompanionQuery<T>(Func<CancellationToken, Task<T>> fetch, 
     {
         try
         {
-            while (await ReadAsync(token) && Data is { } data && isPreparing(data))
+            while (await ReadAsync(token) is { } wait && Data is { } data && isPreparing(data))
             {
                 first.TrySetResult();
-                await Task.Delay(PollInterval, time, token);
+                await Task.Delay(wait, time, token);
             }
         }
         catch (Exception ex) when (token.IsCancellationRequested && CompanionRetry.IsExpected(ex))
@@ -70,8 +70,8 @@ internal sealed class CompanionQuery<T>(Func<CancellationToken, Task<T>> fetch, 
         }
     }
 
-    // False when the server refused: asking again would get the same answer.
-    private async Task<bool> ReadAsync(CancellationToken token)
+    // How long to wait before the next read; null when the server refused, as asking again would get the same answer.
+    private async Task<TimeSpan?> ReadAsync(CancellationToken token)
     {
         try
         {
@@ -81,13 +81,13 @@ internal sealed class CompanionQuery<T>(Func<CancellationToken, Task<T>> fetch, 
             HasFailed = false;
             ReadAt = read();
             changed();
-            return true;
+            return PollInterval;
         }
         catch (Exception ex) when (CompanionRetry.IsExpected(ex) && !token.IsCancellationRequested)
         {
             HasFailed = true;
             changed();
-            return PlaybackProgress.IsTransient(ex);
+            return PlaybackProgress.IsTransient(ex) ? CompanionRetry.Delay(ex, PollInterval) : null;
         }
     }
 }
@@ -96,9 +96,11 @@ internal sealed class CompanionQuery<T>(Func<CancellationToken, Task<T>> fetch, 
 internal static class CompanionRetry
 {
     private const int MaxRetries = 2;
-    private static readonly TimeSpan LongestDelay = TimeSpan.FromSeconds(30);
 
-    /// <summary>Sends up to two more times while the server is busy or out of reach, after its Retry-After or 1 s and 2 s.</summary>
+    // No timer waits for what a broken Retry-After can say.
+    private static readonly TimeSpan LongestDelay = TimeSpan.FromDays(1);
+
+    /// <summary>Sends up to two more times while the server is busy or out of reach, after 1 s and 2 s, or its Retry-After when that is longer.</summary>
     public static async Task<T> RunAsync<T>(Func<CancellationToken, Task<T>> send, TimeProvider time, CancellationToken token)
     {
         for (int attempt = 0; ; attempt++)
@@ -109,16 +111,17 @@ internal static class CompanionRetry
             }
             catch (Exception ex) when (attempt < MaxRetries && IsExpected(ex) && PlaybackProgress.IsTransient(ex) && !token.IsCancellationRequested)
             {
-                await Task.Delay(Delay(ex, attempt), time, token);
+                await Task.Delay(Delay(ex, TimeSpan.FromSeconds(1 << attempt)), time, token);
             }
         }
     }
 
     public static bool IsExpected(Exception ex) => LibraryErrors.IsExpected(ex) || ex is ProfileChangedException;
 
-    private static TimeSpan Delay(Exception ex, int attempt)
+    /// <summary><paramref name="fallback"/>, or longer when the server asked for it (the web's <c>v2RetryDelayMs</c>).</summary>
+    public static TimeSpan Delay(Exception ex, TimeSpan fallback)
     {
-        var delay = (ex as SiloApiException)?.RetryAfter ?? TimeSpan.FromSeconds(1 << attempt);
-        return delay < LongestDelay ? delay : LongestDelay;
+        var asked = (ex as SiloApiException)?.RetryAfter ?? fallback;
+        return asked > LongestDelay ? LongestDelay : asked > fallback ? asked : fallback;
     }
 }

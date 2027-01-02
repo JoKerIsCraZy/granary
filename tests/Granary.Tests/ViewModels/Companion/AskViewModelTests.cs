@@ -146,6 +146,14 @@ public sealed class AskViewModelTests : IDisposable
     }
 
     [Fact]
+    public async Task AQuestion_IsNotSentAgainOverTheSavedAddress_WhenTheHomeNetworkBreaksOff()
+    {
+        await AnswerAsync();
+
+        Assert.True(Assert.Single(_h.Silo.SentTo(HttpMethod.Post, Question)).SingleAttempt);
+    }
+
+    [Fact]
     public async Task WhileTheSubtitlesAreRead_TheSameQuestionGoesOutAgain_AboutTheSameMoment()
     {
         _h.Silo.On(HttpMethod.Post, Question, Ok("""{"state":"preparing","retry_after_seconds":5}"""), Ok(Answered));
@@ -310,6 +318,15 @@ public sealed class AskViewModelTests : IDisposable
 
         Assert.Equal(["He left", ".", " Then [a] note, <b>x</b>[12345]."], pieces.Select(p => p.Text));
         Assert.Equal([3, 1], pieces[1].Pins);
+    }
+
+    [Fact]
+    public void NumbersWithACommaBetweenThem_AreAllSources()
+    {
+        var pieces = AskAnswerPiece.Split("He left[1],[2].");
+
+        Assert.Equal(["He left", ",", "."], pieces.Select(p => p.Text));
+        Assert.Equal([1, 2], pieces.SelectMany(p => p.Pins));
     }
 
     [Fact]

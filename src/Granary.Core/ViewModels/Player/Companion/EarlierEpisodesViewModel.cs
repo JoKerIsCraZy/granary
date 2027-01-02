@@ -35,7 +35,7 @@ public sealed partial class EarlierEpisodesViewModel : ObservableObject
     [ObservableProperty]
     public partial IReadOnlyList<RecapBulletRow> Rows { get; private set; } = [];
 
-    /// <summary>More pages follow; the button also asks again for a later one that failed.</summary>
+    /// <summary>More pages follow; the button also asks again for one that failed.</summary>
     [ObservableProperty]
     public partial bool HasMore { get; private set; }
 
@@ -78,7 +78,7 @@ public sealed partial class EarlierEpisodesViewModel : ObservableObject
             : !_isRead ? CompanionNotice.Busy("web.player.companion.previously.earlierLoading")
             : _episodes.Count == 0 ? CompanionNotice.Of("web.player.companion.previously.earlierEmpty")
             : null;
-        HasMore = _cursor is not null;
+        HasMore = _hasFailed || _cursor is not null;
         // Rows of the pages before stay the ones on screen, opened as they were.
         IReadOnlyList<RecapBulletRow> rows = [.. _episodes.SelectMany(RowsOf)];
         Rows = [.. Rows, .. rows.Skip(Rows.Count)];

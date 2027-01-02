@@ -21,8 +21,8 @@ internal interface ICompanionPlayer
     bool CanSeek { get; }
 
     /// <summary>
-    /// Plays from <paramref name="seconds"/> to hear <paramref name="line"/>, which a marked part that skips itself then does
-    /// not pass over. False when the player cannot seek.
+    /// Goes to <paramref name="seconds"/> to hear <paramref name="line"/>, which a marked part that skips itself then does not
+    /// pass over. A paused title stays paused, as on the web. False when the player cannot seek.
     /// </summary>
     bool Replay(double seconds, double line);
 }

@@ -296,6 +296,21 @@ public sealed class WatchCompanionViewModelTests : IDisposable
     }
 
     [Fact]
+    public async Task LinesThatTakeLong_AreNotReadFromTheStart_WithEachReadOfTheRecaps()
+    {
+        var answer = new TaskCompletionSource<HttpResponseMessage>();
+        _h.Silo.On(HttpMethod.Get, Lines, () => answer.Task);
+        _h.RecapsOf = _ => Read("""{"state":"preparing"}""");
+        await _h.PlayWithTabsAsync();
+        Companion.ToggleCommand.Execute(null);
+
+        await _h.Clock.FireNextTimerAsync(TestContext.Current.CancellationToken);
+        await Until(() => _h.Queries(Recaps).Count == 2, "the recaps are read again");
+
+        Assert.Single(_h.Queries(Lines));
+    }
+
+    [Fact]
     public async Task AReplayedLine_InsideAnIntroThatSkipsItself_IsHeard()
     {
         _h.Playback.Preferences = PlaybackPreferences.Default with { Markers = MarkerSettings.Default with { IntroSkipMode = MarkerSettings.Always } };

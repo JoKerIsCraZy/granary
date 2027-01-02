@@ -1,10 +1,12 @@
 using System.Globalization;
+using System.Net.Http.Json;
 
 namespace Granary.Core.Api.Companion;
 
 /// <summary>
 /// Silo's Watch Companion (docs/api-contract.md, 9.10): the last lines said, the recaps and a question about the story. The
-/// reads start no work. A recap's and a question's POST can cost the server's AI provider, so nothing here sends one twice.
+/// reads start no work. A recap's and a question's POST can cost the server's AI provider, so nothing here sends one twice; only
+/// the recap's may go out again over the saved address, where the server finds the one it is writing.
 /// </summary>
 public sealed class WatchCompanionApi(SiloHttp http)
 {
@@ -47,9 +49,10 @@ public sealed class WatchCompanionApi(SiloHttp http)
         http.SendAsAccountProfileAsync(HttpMethod.Post, viewer.Server, $"{Root(contentId)}/companion/recaps", viewer.AccountId, viewer.ProfileId,
             request, Json.RecapRequest, Json.RecapSection, cancellationToken);
 
+    /// <summary>Each time it is received costs an answer, so a question whose connection broke off is not sent again.</summary>
     internal Task<AskResponse> AskAsync(CompanionViewer viewer, string contentId, AskRequest request, CancellationToken cancellationToken) =>
-        http.SendAsAccountProfileAsync(HttpMethod.Post, viewer.Server, $"{Root(contentId)}/companion/ask", viewer.AccountId, viewer.ProfileId,
-            request, Json.AskRequest, Json.AskResponse, cancellationToken);
+        http.SendOnceAsAccountProfileAsync(HttpMethod.Post, viewer.Server, $"{Root(contentId)}/companion/ask", viewer.AccountId, viewer.ProfileId,
+            Json.AskResponse, cancellationToken, JsonContent.Create(request, Json.AskRequest));
 
     private static string Root(CompanionFile file) => Root(file.ContentId);
 

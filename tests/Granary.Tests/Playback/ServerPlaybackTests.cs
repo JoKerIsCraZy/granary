@@ -618,6 +618,25 @@ public sealed class ServerPlaybackTests
     }
 
     [Fact]
+    public async Task APauseDuringTheLoad_HasItsNumberOnceThePictureIsThere()
+    {
+        var playback = await _fixture.StartAsync();
+        var heard = new List<PlaybackPause>();
+        var reports = new List<AcceptedReport>();
+        playback.PauseChanged += (_, pause) => heard.Add(pause);
+        playback.ReportAccepted += (_, report) => reports.Add(report);
+        _fixture.Engine.RaiseState(Frame(0, paused: true) with { HasStarted = false });
+        Assert.Empty(heard);
+
+        _fixture.Engine.RaiseState(Frame(0, paused: true));
+        await _fixture.AdvanceAsync(TimeSpan.FromSeconds(1));
+
+        Assert.Equal([new PlaybackPause(1, true)], heard);
+        Assert.All(reports, report => Assert.Equal((true, 1), (report.IsPaused, report.Pause)));
+        Assert.NotEmpty(reports);
+    }
+
+    [Fact]
     public async Task APositionAskedForNow_IsReported_OrNullWhenTheServerDidNotTakeIt()
     {
         var playback = await _fixture.PlayingAsync();

@@ -22,6 +22,8 @@ internal sealed class PausePoint(TimeProvider time, CancellationToken lifetime, 
     public void Begin(int number, double position)
     {
         _pause = new Pause(number, position);
+        // A Watch Party can move back from here before the server took the pause's report.
+        _playhead = _playhead with { Seen = Math.Max(_playhead.Seen, position) };
         _ = HoldAsync(number);
     }
 
