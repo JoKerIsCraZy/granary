@@ -215,7 +215,7 @@ public sealed partial class HomeScreenSettingsView
         _dialog = dialog;
         try
         {
-            await dialog.ShowAsync();
+            await dialog.ShowLocalizedAsync();
             return accepted && visit == _visit && ViewModel.Active;
         }
         finally

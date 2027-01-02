@@ -32,7 +32,7 @@ internal sealed class DialogConfirmation(IServiceProvider services) : IConfirmat
                 CloseButtonText = AppText.Get("common.cancel"),
                 DefaultButton = ContentDialogButton.Close,
             };
-            return await dialog.ShowAsync() == ContentDialogResult.Primary;
+            return await dialog.ShowLocalizedAsync() == ContentDialogResult.Primary;
         }
         catch (Exception ex) when (ex is InvalidOperationException or COMException)
         {

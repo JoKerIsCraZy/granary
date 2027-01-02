@@ -141,7 +141,7 @@ public sealed partial class TitlePage : Page, IArrivalFocus
                 CloseButtonText = AppText.Get("web.requests.cancel.keep"),
                 DefaultButton = ContentDialogButton.Close,
             };
-            if (await dialog.ShowAsync() == ContentDialogResult.Primary)
+            if (await dialog.ShowLocalizedAsync() == ContentDialogResult.Primary)
             {
                 await ViewModel.CancelCommand.ExecuteAsync(null);
             }

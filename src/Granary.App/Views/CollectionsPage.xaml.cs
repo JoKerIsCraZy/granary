@@ -57,7 +57,7 @@ public sealed partial class CollectionsPage : Page
                 kind = picked;
                 dialog.Hide();
             };
-            await dialog.ShowAsync();
+            await dialog.ShowLocalizedAsync();
             if (kind is not null)
             {
                 ViewModel.NewCollectionCommand.Execute(kind);

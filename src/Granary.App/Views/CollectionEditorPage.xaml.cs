@@ -101,7 +101,7 @@ public sealed partial class CollectionEditorPage : Page, ILeaveGuard
                 CloseButtonText = AppText.Get("common.cancel"),
                 DefaultButton = ContentDialogButton.Close,
             };
-            _released = await dialog.ShowAsync() == ContentDialogResult.Primary;
+            _released = await dialog.ShowLocalizedAsync() == ContentDialogResult.Primary;
             return _released;
         }
         catch (Exception ex)
@@ -136,7 +136,7 @@ public sealed partial class CollectionEditorPage : Page, ILeaveGuard
                 DefaultButton = ContentDialogButton.Close,
             };
             // A deleted collection has nothing left to lose: the editor lets go of it by itself.
-            if (await dialog.ShowAsync() == ContentDialogResult.Primary)
+            if (await dialog.ShowLocalizedAsync() == ContentDialogResult.Primary)
             {
                 await ViewModel.DeleteAsync();
             }

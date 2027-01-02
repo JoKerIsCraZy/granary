@@ -25,7 +25,7 @@ public sealed partial class AdminProblemSessionDialog : ContentDialog
         {
             if (ViewModel.HasReport)
             {
-                await ShowAsync();
+                await this.ShowLocalizedAsync();
             }
         }
         finally

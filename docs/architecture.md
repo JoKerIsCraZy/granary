@@ -537,9 +537,10 @@ differently; a text only Granary has keeps its English under a key of its own. A
   selects `zh-Hans`, `zh-TW` and `zh-HK` select `zh-Hant`). Older tags and ISO 639 codes such as `iw-IL` and
   `ger-CH` keep their regional formats. Norwegian `no` selects Bokmål (`nb`). English in the
   Windows list ends the search. Both profile and device pickers use Silo's language order and native names.
-- **Writing direction** follows the app language. The window sets `Language` and `FlowDirection` before navigating.
-  Arabic and Hebrew mirror the interface. The Windows caption area, intro, server address, video, timeline, transport
-  and embedded web content keep their own orientation.
+- **Writing direction** follows the app language. `InterfaceLanguage.ApplyTo` sets `Language` and `FlowDirection`
+  before the window navigates. Use `ShowLocalizedAsync()` for dialogs created outside the page. WinUI opens those
+  in a separate popup, outside the page's language scope. Arabic and Hebrew mirror the interface. The Windows
+  caption area, intro, server address, video, timeline, transport and embedded web content keep their own orientation.
 - **The profile's language** (`AppLanguageSetting`): `ui.app_language` is read for every profile, as the web's
   `LocaleProvider` reads it (the effective value, so this PC's own `profile_device` row wins), at sign-in, with every
   server or profile, and each time Settings → Accessibility shows; a read that a choice overtook is dropped and made again

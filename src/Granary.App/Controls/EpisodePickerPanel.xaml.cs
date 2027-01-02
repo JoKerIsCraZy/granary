@@ -61,7 +61,7 @@ public sealed partial class EpisodePickerPanel : UserControl
         dialog.Opened += (_, _) => panel.TakeFocus(searches);
         try
         {
-            await dialog.ShowAsync();
+            await dialog.ShowLocalizedAsync();
         }
         catch (Exception ex)
         {

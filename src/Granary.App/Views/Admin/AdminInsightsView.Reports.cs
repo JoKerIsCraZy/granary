@@ -406,7 +406,7 @@ public sealed partial class AdminInsightsView
             _detail.Closing += OnDialogClosing;
             try
             {
-                await _detail.ShowAsync();
+                await _detail.ShowLocalizedAsync();
             }
             finally
             {

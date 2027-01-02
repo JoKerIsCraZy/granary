@@ -39,6 +39,23 @@ public sealed class InterfaceLanguageTests
             StringComparison.Ordinal);
     }
 
+    [Fact]
+    public void DialogsCreatedOutsideThePage_UseTheAppLanguageWhenShown()
+    {
+        var missing = new List<string>();
+        foreach (string file in RepositoryFiles.Under("src/Granary.App", "*.cs"))
+        {
+            string source = File.ReadAllText(file).ReplaceLineEndings("\n");
+            if ((source.Contains("new ContentDialog", StringComparison.Ordinal)
+                || source.Contains(" : ContentDialog\n", StringComparison.Ordinal))
+                && !source.Contains(".ShowLocalizedAsync()", StringComparison.Ordinal))
+            {
+                missing.Add(RepositoryFiles.Relative(file));
+            }
+        }
+        Assert.Empty(missing);
+    }
+
     [Theory]
     [InlineData(1, "פרק אחד")]
     [InlineData(2, "שני פרקים")]

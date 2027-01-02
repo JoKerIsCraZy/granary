@@ -233,7 +233,7 @@ public sealed partial class AdminActivityView : UserControl
         };
         await Guard(async () =>
         {
-            if (await dialog.ShowAsync() == ContentDialogResult.Primary)
+            if (await dialog.ShowLocalizedAsync() == ContentDialogResult.Primary)
             {
                 await ViewModel.TerminateCommand.ExecuteAsync(row);
             }
@@ -277,7 +277,7 @@ public sealed partial class AdminActivityView : UserControl
         text.TextChanged += (_, _) => dialog.IsPrimaryButtonEnabled = text.Text.Trim().Length > 0;
         await Guard(async () =>
         {
-            if (await dialog.ShowAsync() == ContentDialogResult.Primary)
+            if (await dialog.ShowLocalizedAsync() == ContentDialogResult.Primary)
             {
                 await ViewModel.SendMessageAsync(row, text.Text);
             }

@@ -211,7 +211,7 @@ public sealed partial class AdminDiagnosticsView : UserControl
         _confirm = dialog;
         try
         {
-            if (await dialog.ShowAsync() == ContentDialogResult.Primary && _active && ReferenceEquals(ViewModel.Selected, row))
+            if (await dialog.ShowLocalizedAsync() == ContentDialogResult.Primary && _active && ReferenceEquals(ViewModel.Selected, row))
             {
                 await ViewModel.DeleteAsync(row);
                 if (ViewModel.Selected is null)

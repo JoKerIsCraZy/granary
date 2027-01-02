@@ -117,7 +117,7 @@ public sealed partial class DetailActions : UserControl
             dialog.Resources["ContentDialogMaxWidth"] = InfoWidth;
             dialog.Resources["ContentDialogMaxHeight"] = root.Size.Height * InfoHeightShare;
             root.Changed += Fit;
-            await dialog.ShowAsync();
+            await dialog.ShowLocalizedAsync();
         }
         catch (Exception ex)
         {
@@ -164,7 +164,7 @@ public sealed partial class DetailActions : UserControl
                 DefaultButton = ContentDialogButton.None,
             };
             AutomationProperties.SetName(dialog, AppText.Get("web.watchTogether.startSheet.title"));
-            await dialog.ShowAsync();
+            await dialog.ShowLocalizedAsync();
             if (!Party.IsDone && IsLoaded)
             {
                 MoreButton.Focus(focus);
@@ -214,7 +214,7 @@ public sealed partial class DetailActions : UserControl
                 CloseButtonText = AppText.Get("common.done"),
                 DefaultButton = ContentDialogButton.Close,
             };
-            var shown = dialog.ShowAsync();
+            var shown = dialog.ShowLocalizedAsync();
             try
             {
                 await collections.LoadAsync(item.ContentId, item.DisplayTitle);
