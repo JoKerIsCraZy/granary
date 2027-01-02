@@ -66,6 +66,21 @@ public sealed class InterfaceLanguageTests
     }
 
     [Theory]
+    [InlineData(1, "1 epizode", "1 stunda")]
+    [InlineData(2, "2 epizodes", "2 stundas")]
+    [InlineData(10, "10 epizožu", "10 stundu")]
+    [InlineData(11, "11 epizožu", "11 stundu")]
+    [InlineData(21, "21 epizode", "21 stunda")]
+    public void LatvianCounts_UseTheGenitivePluralForTensAndTeens(int count, string episodes, string hours)
+    {
+        var language = TextLanguage.Load("lv");
+
+        Assert.Equal(episodes, language.Get("granary.downloads.episodeCount", [("count", count), ("count_text", language.Number(count))]));
+        Assert.Equal(episodes, language.Get("granary.downloadOptions.episodes", [("count", count)]));
+        Assert.Equal(hours, language.Get("granary.player.spokenHours", [("hours", count)]));
+    }
+
+    [Theory]
     [InlineData("en", "Scroll left", "Scroll right")]
     [InlineData("ar", "التمرير لليمين", "التمرير لليسار")]
     [InlineData("he", "גלילה ימינה", "גלילה שמאלה")]
