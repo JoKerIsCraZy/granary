@@ -14,7 +14,7 @@ A unofficial native Windows client for [Silo Server](https://siloserver.org), th
 [![.NET 10](https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet&logoColor=white)](https://dotnet.microsoft.com)
 [![WinUI 3](https://img.shields.io/badge/WinUI-3-0078D4)](https://learn.microsoft.com/windows/apps/winui/winui3/)
 
-[Download](https://github.com/JoKeRIsCraZy/granary/releases/latest) · [Build from source](#building-from-source) · [Docs](#documentation) ·
+[Website](https://jokeriscrazy.github.io/granary/) · [Download](https://github.com/JoKeRIsCraZy/granary/releases/latest) · [Build from source](#building-from-source) · [Docs](#documentation) ·
 [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md)
 
 <sub>Granary is an independent project. It is not made, endorsed or supported by Silo Media L.L.C. "Silo" is a
