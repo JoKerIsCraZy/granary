@@ -21,7 +21,7 @@ internal sealed class DownloadHarness : IAsyncDisposable
 
     // The queue works on its own threads and flushes to the disk: beside the other tests a pass has taken over 5 seconds on
     // CI. A wait ends as soon as what it waits for is there, so this limit only keeps a broken run from hanging.
-    private static readonly TimeSpan HangLimit = TimeSpan.FromSeconds(30);
+    internal static readonly TimeSpan HangLimit = TimeSpan.FromSeconds(30);
 
     private readonly List<DownloadQueue> _queues = [];
 
