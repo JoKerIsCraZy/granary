@@ -3,6 +3,9 @@ namespace Granary.Core.Navigation;
 /// <summary>The sizes of a title page's head, as the web's <c>DetailHero</c>, <c>DetailTitle</c> and <c>detailLayout.css</c>.</summary>
 public static class DetailHeroLayout
 {
+    private const double LeastSeriesHeight = 384;
+    private const double MostHeight = 704;
+
     private const double WideTitle = 72;
     private const double NarrowTitle = 48;
     private const double EpisodeTitle = 36;
@@ -14,12 +17,13 @@ public static class DetailHeroLayout
 
     /// <summary>
     /// The least height of the head on a page <paramref name="pageHeight"/> high, its text at the bottom: 72 % of it for a
-    /// movie, and for a series and its episodes 58 %, between 384 and 704 px, so the episodes start on the first screen.
+    /// movie, and for a series and its episodes 58 %, but at least 384 px, so the episodes start on the first screen. Never
+    /// more than 704 px: the web stops only a series there, and on a tall window a movie's head was mostly empty.
     /// </summary>
     public static double MinHeight(double pageHeight, bool isSeries)
     {
         double height = double.IsFinite(pageHeight) ? Math.Max(0, pageHeight) : 0;
-        return isSeries ? Math.Clamp(height * 0.58, 384, 704) : height * 0.72;
+        return isSeries ? Math.Clamp(height * 0.58, LeastSeriesHeight, MostHeight) : Math.Min(height * 0.72, MostHeight);
     }
 
     /// <summary>
