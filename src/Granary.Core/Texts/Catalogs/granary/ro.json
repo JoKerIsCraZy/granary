@@ -622,7 +622,7 @@
   "granary.settings.downloads.storage": "Stocare",
   "granary.settings.downloads.used": "Spațiu folosit",
   "granary.settings.downloads.removeAll": "Eliminați toate descărcările",
-  "granary.settings.downloads.removeAllDescription": "Ștergeți de pe acest PC fișierele descărcate de acest profil. Nu se ștergeți nimic de pe serverul Silo.",
+  "granary.settings.downloads.removeAllDescription": "Ștergeți de pe acest PC fișierele descărcate de acest profil. Nu se șterge nimic de pe serverul Silo.",
   "granary.settings.downloads.removeAllConfirm": "Eliminați tot",
   "granary.settings.downloads.removeAllTitle": "Eliminați toate fișierele descărcate?",
   "granary.settings.downloads.removeAllMessage": "Copiile descărcate vor fi eliminate de pe acest PC. Nu se va șterge nimic de pe serverul Silo.",
