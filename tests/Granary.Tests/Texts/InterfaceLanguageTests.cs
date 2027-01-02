@@ -127,6 +127,8 @@ public sealed class InterfaceLanguageTests
     [InlineData("Views/PlayerPage.xaml", "SeekBar")]
     [InlineData("Views/PlayerPage.xaml", "VolumeSlider")]
     [InlineData("Views/PlayerPage.xaml", "MoreVolumeSlider")]
+    [InlineData("Controls/SpeedTrack.xaml", "Segments")]
+    [InlineData("Views/ReaderPage.xaml", "Sheet")]
     [InlineData("Views/PlayerPage.xaml", "DockSeekBar")]
     [InlineData("Views/PlayerPage.xaml", "Transport")]
     [InlineData("Views/AddServerPage.xaml", "AddressBox")]

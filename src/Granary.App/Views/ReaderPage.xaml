@@ -127,7 +127,7 @@
             </Grid.ColumnDefinitions>
             <Grid x:Name="Viewport" SizeChanged="OnViewportSize">
                 <Grid x:Name="TextHost" />
-                <ScrollViewer x:Name="Picture" Visibility="Collapsed" ZoomMode="Enabled" MinZoomFactor="1" MaxZoomFactor="5"
+                <ScrollViewer x:Name="Picture" FlowDirection="LeftToRight" Visibility="Collapsed" ZoomMode="Enabled" MinZoomFactor="1" MaxZoomFactor="5"
                               HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto"
                               HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch">
                     <Image x:Name="Sheet" Stretch="Uniform" />

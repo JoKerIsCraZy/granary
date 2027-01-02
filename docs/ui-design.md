@@ -2094,11 +2094,13 @@ entry is chosen, and a controller's bumpers, which go from the chosen entry, do 
   uses, saved for the active profile. Match device follows your PC's language." (the web says browser), with App
   language, a select of Match device, then all 39 web locales by their own names in Silo's order. Arabic and Hebrew
   mirror the interface after restart. The sidebar moves to the right and the arrow keys follow it. Back and next
-  arrows mirror too, with the screen reader announcing the direction of the carousel arrows. Video, playback controls,
-  QR codes, addresses, log paths, JSON and the mpv configuration keep their original direction. A stored tag outside
-  the list stays selected after Match device, so saving here never clears it. A tag like `zh-TW` uses Traditional
-  Chinese. Only a tag with no match shows "This language isn't available in Granary yet, so Granary follows your device." The select
-  stays off until the page reads the profile’s choice. It reads the setting again each time the page opens, including
+  arrows mirror too, with the screen reader announcing the direction of the carousel arrows. A sideways wheel tilt
+  and the right stick scroll towards the side they point to. The D-pad follows the focused slider's own direction.
+  Video, playback controls, book page images, QR codes, addresses, log paths, JSON and the mpv configuration keep
+  their original direction. A stored tag outside the list stays selected after Match device, so saving here never
+  clears it. A tag like `zh-TW` uses Traditional Chinese. Only a tag with no match shows "This language isn't
+  available in Granary yet, so Granary follows your device." The select stays off until the page reads the profile’s
+  choice. It reads the setting again each time the page opens, including
   when returning from another settings page. A choice saves at once for the profile, as the web's does, and
   this PC's own value is cleared after it; while it saves the select stays on and keeps the keyboard, and another choice
   goes back (one at a time, as on the web). Granary loads its texts as it starts, so while the next start would show

@@ -78,6 +78,11 @@ internal static class PadControls
         {
             return false;
         }
+        // Use the control's own direction. Volume keeps its physical layout even in a mirrored menu.
+        if (element is Slider slider)
+        {
+            sign = DirectionalInput.SliderStep(sign, isUpright, slider.FlowDirection == FlowDirection.RightToLeft, slider.IsDirectionReversed);
+        }
         range.SetValue(Math.Clamp(range.Value + (sign * range.SmallChange), range.Minimum, range.Maximum));
         return true;
     }
