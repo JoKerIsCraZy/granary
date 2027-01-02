@@ -6,6 +6,10 @@ release's section is what its update says it changes (docs/release.md).
 
 ## [Unreleased]
 
+### Fixed
+
+- **Updates** stay above the minimized player so you can choose Later or Restart now without first stopping playback.
+
 ### Added
 
 - **Settings → Playback → Sound:** choose the output device, stereo, 5.1 or 7.1, surround passthrough for a receiver or

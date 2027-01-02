@@ -2845,7 +2845,9 @@ the previous page. An unsupported, encrypted or damaged file offers a retry and 
 - **Minimized** (the web's Minimize player, a 44 px glass disc with a chevron, top left beside Exit): the player becomes the bar
   at the bottom of the page, beside the sidebar, which goes on down to the window's edge; the page ends above the bar
   and the viewer browses on. Settings and Admin keep their own sidebar down to the window's edge too (`IDockSpace`):
-  only their page ends above the bar. Unlike the web's bar, the picture plays on in it: a 160 by 90 box at its left, a click on
+  only their page ends above the bar. The update notice keeps its 24 px inset above the same reserved space on every
+  page, so both Later and Restart now stay reachable. The full player still covers it.
+  Unlike the web's bar, the picture plays on in it: a 160 by 90 box at its left, a click on
   which brings the full player back, its only way there (under the pointer, or the keyboard, the whole picture greys
   and shows a chevron up). Then the title, the episode line and the times, with the full player's end clock after them
   ("0:23:07 / 2:29:27 · Ends 22:41", 12 px, muted, not upper case: a bar too narrow for both leaves the end clock out
