@@ -6,6 +6,8 @@ release's section is what its update says it changes (docs/release.md).
 
 ## [Unreleased]
 
+## [0.7.1] - 2027-01-02
+
 ### Added
 
 - **Libraries:** a button at the bottom right takes you back to the top.
