@@ -211,7 +211,8 @@ public sealed partial class RequestMissingSeasonsViewModel(RequestsFeature featu
         catch (Exception ex) when (LibraryErrors.IsExpected(ex))
         {
             logger.LogWarning("The seasons of a series could not be read: {Failure}", ApiFailureText.Describe(ex));
-            HasLoadError = !cancellationToken.IsCancellationRequested;
+            // One closed meanwhile says nothing in the next one.
+            HasLoadError |= !cancellationToken.IsCancellationRequested;
         }
         finally
         {
