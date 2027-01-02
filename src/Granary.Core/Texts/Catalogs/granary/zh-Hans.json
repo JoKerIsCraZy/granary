@@ -712,7 +712,7 @@
   "granary.settings.mpv.status.stopped": "Granary已停止使用你的mpv.conf：{reason}。日志中有详细信息。",
   "granary.settings.mpv.unload": "卸载",
   "granary.settings.mpv.unloadName": "卸载预设",
-  "granary.settings.nav.about": "关于",
+  "granary.settings.nav.about": "关于 Granary",
   "granary.settings.nav.downloads": "下载",
   "granary.settings.nav.group.app": "应用",
   "granary.settings.pages.description": "首页、为你推荐和发现的顶部，仅适用于这台电脑上的此个人资料。",

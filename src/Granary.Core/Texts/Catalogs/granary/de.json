@@ -712,7 +712,7 @@
   "granary.settings.mpv.status.stopped": "Granary verwendet deine mpv.conf nicht mehr: {reason}. Details stehen im Protokoll.",
   "granary.settings.mpv.unload": "Entladen",
   "granary.settings.mpv.unloadName": "Voreinstellung entladen",
-  "granary.settings.nav.about": "Info",
+  "granary.settings.nav.about": "Über Granary",
   "granary.settings.nav.downloads": "Downloads",
   "granary.settings.nav.group.app": "App",
   "granary.settings.pages.description": "Der obere Bereich von Startseite, Für dich und Entdecken, für dieses Profil auf diesem PC.",

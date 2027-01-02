@@ -6,7 +6,7 @@ using Granary.Core.Diagnostics;
 namespace Granary.App.Services;
 
 /// <summary>
-/// What this build of Granary is (Settings → About): its version, the repository it was built for
+/// What this build of Granary is (About Granary): its version, the repository it was built for
 /// (<c>-p:GranaryUpdateRepository</c>, kept in the assembly's metadata), its changelog and licences next to the exe.
 /// </summary>
 internal sealed class BuildInfo : IAppInfo

@@ -46,12 +46,12 @@ compiles so, CI publishes the app as a release does.
   one or without the update signing key, a development build, or a copy not installed by the setup never looks (the
   log says why). It downloads and applies only a release that is verified as signed (see "Signed releases").
 - `AppUpdatesViewModel` (Core) looks once Granary has shown its first page, then every six hours while it runs, and at
-  once on Settings → About's Check for updates (one look at a time, whoever asks). A newer release is downloaded in
+  once when you choose Check for updates in About Granary (one check at a time). A newer release is downloaded in
   the background, its progress shown in About; then a notice at the bottom right offers "Restart now" (the window
   closes as usual, playback stops first, Velopack applies the update and starts Granary again) or "Later" (it is
   applied silently once Granary closes). A failed look is logged, shown in About, and tried again at the next one, and
   so is an update that could not be verified.
-- Settings → About → Automatic updates (on by default) turns that schedule off. The choice is the app's, not a
+- About Granary → Automatic updates (on by default) turns that schedule off. The choice is the app's, not a
   server's or a profile's, and is kept in `updates.json` in the data directory (`JsonUpdatePreferences`, so
   `GRANARY_DATA_DIR` moves it too). Without the file updates are automatic; a file that is there but cannot be read
   (cut short by a crash or a full disk) turns them off until they are switched on, since it may have said off. The
@@ -71,7 +71,7 @@ compiles so, CI publishes the app as a release does.
   (`FeedVersion`: "0.3.0", or "0.3.0-beta.1" with a label of at most 32 characters). Any other counts as a failed
   check: nothing is shown, linked or downloaded, and the log does not repeat it.
 - What a release changes comes from CHANGELOG.md ([Keep a Changelog](https://keepachangelog.com)): the app ships the
-  file and shows its two newest sections in Settings → About, and `pack-release.ps1` hands the version's section to `vpk pack
+  file and shows its two newest sections in About Granary, and `pack-release.ps1` hands the version's section to `vpk pack
   --releaseNotes`, so a downloaded update says what's new in it before the restart. Those notes are read from the
   verified package's nuspec, which the signature covers, never from the unsigned feed.
 
@@ -137,7 +137,7 @@ package rebuilt from deltas is zipped anew and never matches the signed hash. A 
 - The feed or the download differs from the list.
 - GitHub cannot be reached.
 
-Whatever the cause, nothing is applied. Settings → About says "The update to Granary 0.3.0 couldn't be verified, so it
+Whatever the cause, nothing is applied. About Granary says "The update to Granary 0.3.0 couldn't be verified, so it
 wasn't installed. Granary will try again later." The log says "Granary 0.3.0 is not installed:" and the reason. For a
 network failure it gives only the kind of failure (an HTTP status, an exception type), never an address, since a
 redirect can carry a token. A downloaded package that is not the signed one is deleted; if it cannot be, the log says

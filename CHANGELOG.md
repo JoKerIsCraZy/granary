@@ -1,10 +1,14 @@
 # Changelog
 
 All notable changes to Granary are listed here, newest first, as [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
-writes them. Granary follows [Semantic Versioning](https://semver.org/). The app shows the two newest sections in Settings → About, and a
+writes them. Granary follows [Semantic Versioning](https://semver.org/). The app shows the two newest sections in About Granary, and a
 release's section is what its update says it changes (docs/release.md).
 
 ## [Unreleased]
+
+### Changed
+
+- **About Granary** is now directly below your profile in the main sidebar. Open it to check for updates or see what's new.
 
 ## [0.7.1] - 2027-01-02
 

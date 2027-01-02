@@ -27,6 +27,7 @@ public sealed class NavigationService : INavigationService
         [AppRoute.Reader] = typeof(ReaderPage),
         [AppRoute.Section] = typeof(SectionPage),
         [AppRoute.Settings] = typeof(SettingsPage),
+        [AppRoute.About] = typeof(AboutPage),
         [AppRoute.List] = typeof(PersonalListPage),
         [AppRoute.Collections] = typeof(CollectionsPage),
         // A collection's titles show as a list does.

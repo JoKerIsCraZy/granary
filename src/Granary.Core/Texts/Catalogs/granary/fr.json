@@ -712,7 +712,7 @@
   "granary.settings.mpv.status.stopped": "Granary a cessé d’utiliser votre mpv.conf : {reason}. Le journal contient les détails.",
   "granary.settings.mpv.unload": "Décharger",
   "granary.settings.mpv.unloadName": "Décharger le préréglage",
-  "granary.settings.nav.about": "À propos",
+  "granary.settings.nav.about": "À propos de Granary",
   "granary.settings.nav.downloads": "Téléchargements",
   "granary.settings.nav.group.app": "Application",
   "granary.settings.pages.description": "Le haut de l’Accueil, de Pour vous et de Découvrir, pour ce profil sur ce PC.",

@@ -275,7 +275,7 @@ View models build `MediaCard`s with the texts already worded; the controls only 
   collapsed sidebar), cross-faded with the wordmark or name as the pane opens and closes; the top keeps its height, so the
   entries stay put. A server without a mark of its own shows Silo's mark there, unaltered at 26 px in the 36 px square, as
   the web's sidebar does (Assets/Brand/NOTICE.txt); with Server logo off the rail's top is empty, never the wordmark
-  squeezed. The profile's avatar at the bottom is 28 px in the open pane and 24 px in the rail, whose slot cut the
+  squeezed. The profile's avatar in the footer is 28 px in the open pane and 24 px in the rail, whose slot cut the
   larger one off. Then Home, Search (`Ctrl+K`), "LIBRARIES" with the libraries the profile browses (its hidden
   ones left out, in its library order: the web's Settings → Libraries), "DISCOVER" (For
   You, Requests while the server takes them, Calendar, Live while the profile has channels on the server's Live TV, Notifications with the
@@ -284,12 +284,12 @@ View models build `MediaCard`s with the texts already worded; the controls only 
   has downloads on this PC, with the count of its downloads coming or waiting in the accent as Notifications' count, and
   while one comes a 6 px dot in the accent before the count that slowly fades to a third and back every three seconds, and
   stands still while Windows' animation effects are off; the icon-only rail shows the count on the icon, without the
-  dot), Issues while the profile can report. Admin (an administrator's only, a shield), Settings and the profile at the bottom. In the icon's place the
-  profile's 28 px avatar, as the web's (`components/AppSidebar.tsx`), in the rail too: its picture (`avatar_url`,
+  dot), Issues while the profile can report. At the foot of the sidebar are Admin (an administrator's only, a shield),
+  Settings, the profile and then About Granary with an information icon. As on the web (`components/AppSidebar.tsx`),
+  the profile shows its avatar in place of an icon. The picture (`avatar_url`,
   through the artwork cache; an upload, or a preset the server offers: Silo's farm pictures, or an older server's own
-  SVG drawings; a preset from any other host is not fetched and shows the letter) in a circle,
-  filling it; without one, while it loads and after it failed, the first letter of the profile's name (else of the
-  account's, else "?") in bold 12 px on the accent, in the colour labels have on it. The avatar's middle is on the other
+  SVG drawings) fills the circle. While the picture loads, if it fails or if it comes from another host, the avatar
+  shows the first letter of the profile's name (then the account's, then "?") in bold 12 px on the accent. The avatar's middle is on the other
   icons' line and the name on the other labels'. Its menu starts with the web's label: the 40 px avatar (a 14 px
   letter), the name in 14 px semibold and, when the account's name is another, that in 11 px muted under it; then Switch
   Profile and Logout, in the web's words. Between them, while more than one server is saved, Change server (the apps'
@@ -349,7 +349,7 @@ View models build `MediaCard`s with the texts already worded; the controls only 
   the entry of the page on screen. Each profile can hide entries and order each section's own (Settings → Navigation &
   Cards → Sidebar; `SidebarLayout`, `sidebar-layout.json`, kept on this PC by server and profile: the server's
   `nav.primary_menu` is shared with the Mac app and knows neither Requests nor the profile's lists). Home, Search,
-  Settings and the profile always show; a hidden entry still shows while its page is on screen, and a section with nothing
+  Settings, the profile and About Granary always show. A hidden entry still shows while its page is on screen. A section with nothing
   left loses its header. A library added since the order was set comes after the ordered ones. The icon-only rail of a detail page shows every entry, as the web's rail does, since
   it has no headers to open them by: the headers become the web's short dividers (20 × 1 px, `#2E2E35`), centred in the
   headers' 40 px, so every entry keeps its height when the rail opens. A mouse resting on the rail for 150 ms opens it
@@ -833,7 +833,7 @@ View models build `MediaCard`s with the texts already worded; the controls only 
   characters wide at most) and the page's buttons at the right, level with the title. Buttons that don't fit beside the
   title with 24 px between them go 12 px under it, still at the right (`PageHeaderLayout`). The gap below is the page's. It
   is on For You, Requests, Notifications, Issues, Favorites, Watchlist, History, Collections, a row
-  in full, Downloads, a series' downloads, Servers, every settings page but About and the admin area's pages but a user's.
+  in full, Downloads, a series' downloads, Servers, every settings page and the admin area's pages but a user's.
   Left out: the Calendar (Granary's own look), a collection's page (`CollectionHero`), Search, libraries, title pages, and a studio's or genre's titles, whose
   header is a tile as on the web.
 - Home's hero (`BrowseHero`, `BrowseHeroViewModel`, also on For You and Requests): while Home has no hero banner (below),
@@ -1768,9 +1768,9 @@ has the web's lock in a 32 px disc (surface, hairline) at the bottom end.
 
 Opened from the sidebar's Settings; as on Silo's web the app's sidebar gives way to the settings' own (260 px, a shade
 darker, a hairline at its edge): "← Back to App", "Settings", the current profile (its initial in a 32 px disc), the
-search box (below), then the pages by group: PLAYBACK (the profile's), APPEARANCE (Navigation & Cards, Home Screen, Title Pages, Accessibility), ACCOUNT (Profiles, for the household's primary profile only; Devices) and APP (Servers, Downloads, About). The page open is white 6 % with text and a
+search box (below), then the pages by group: PLAYBACK (the profile's), APPEARANCE (Navigation & Cards, Home Screen, Title Pages, Accessibility), ACCOUNT (Profiles, for the household's primary profile only; Devices) and APP (Servers, Downloads). The page open is white 6 % with text and a
 mark in the accent. As on the web, the head stays and the groups scroll below it in a window too short for them all, so
-Downloads and About stay reachable; an arrow key or a controller's D-pad or bumper moves the focus from page to page
+Servers and Downloads stay reachable; an arrow key or a controller's D-pad or bumper moves the focus from page to page
 across the groups and scrolls the one it reaches into view. Pages scroll on the right, 48 px from the sides and 56 px down, in a column of at most 1120 px at the start of a frame of
 at most 1560 px that is centred in a wider window, as the web's `PageFrame` and `PageColumn` (columns, not MaxWidth on the
 host, which pushed a page of short lines off the right edge; Devices takes the whole frame): the page header, then sections between hairlines (`SettingsGroup`), their title
@@ -2239,7 +2239,13 @@ entry is chosen, and a controller's bumpers, which go from the chosen entry, do 
   all in red, which asks the Apple app's "Remove all downloaded files?" with Remove all and Cancel, then deletes each as
   Delete does; the episodes waiting for your Silo server's download limit go first, so none of them starts again. It is
   offered also while only such episodes are there (the first of a season refused), and removes them.
-- **About** (`AboutSettingsView` on `AboutViewModel`, as the apps' About with Version and Acknowledgements): Granary's
+
+## About Granary
+
+The entry directly below the profile opens its own page in the main sidebar. The profile menu still offers Switch profile,
+Change server when available and Sign out. The page uses the same scrolling column as Settings.
+
+- **About Granary** (`AboutPage` on `AboutViewModel`, as the apps' About with Version and Acknowledgements): Granary's
   mark (64 px), name and "Version 0.2.0", what it is and that it is not an official Silo app. Updates: the state in one
   line ("Granary is up to date.", "Downloading Granary 0.3.0… 43%", "Granary 0.3.0 is ready. It installs when you
   restart or close Granary.", "The update to Granary 0.3.0 couldn't be verified, so it wasn't installed. Granary will

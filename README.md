@@ -71,7 +71,8 @@ screenshots were taken on.</sub>
   and a bar the player minimizes to. An administrator's pause, stop and messages reach the player.
 - **Settings:** customize Home and library rows per profile, transfer a layout, choose Next Up and hide watched items.
   Settings also include playback, language and subtitles, card badges and the sidebar's entries per profile, the app's
-  language, servers, and About with Check for updates. Granary takes the server's accent colour.
+  language, servers and downloads. Granary takes the server's accent colour.
+- **About Granary** is just below your profile in the main sidebar. Check for updates, see what's new or open the logs.
 - **Library administration** lets administrators manage server folders, run scans and correct catalog matches.
 - **Languages:** English, Spanish, German, French, Brazilian Portuguese, Japanese and Simplified Chinese, in the
   translations of Silo's web and apps where they have the text, chosen per profile or from Windows' languages.
@@ -97,7 +98,7 @@ Profiles hide libraries the same way they do on the web. The full description of
 
 Granary ships as a per-user setup (no administrator rights) and as a portable zip. Both update
 themselves in the background with [Velopack](https://velopack.io), unless automatic updates are turned off in
-Settings → About. The packages are on the
+About Granary. The packages are on the
 [releases page](https://github.com/JoKeRIsCraZy/granary/releases/latest).
 [docs/release.md](docs/release.md) describes what a release contains and how updates work.
 
