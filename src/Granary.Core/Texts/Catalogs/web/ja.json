@@ -31639,6 +31639,24 @@
       "value": "行をリセットできませんでした"
     }
   ],
+  "web.common.toast.notInterested.hidden": [
+    {
+      "type": 0,
+      "value": "今後この作品はおすすめしません"
+    }
+  ],
+  "web.common.toast.notInterested.restored": [
+    {
+      "type": 0,
+      "value": "おすすめに再び表示されます"
+    }
+  ],
+  "web.common.toast.notInterested.updateFailed": [
+    {
+      "type": 0,
+      "value": "「興味なし」を更新できませんでした"
+    }
+  ],
   "web.common.toast.profiles.avatarRemoveFailed": [
     {
       "type": 0,
@@ -31899,6 +31917,12 @@
       "value": "その他の操作"
     }
   ],
+  "web.detail.actions.notInterested": [
+    {
+      "type": 0,
+      "value": "興味なし"
+    }
+  ],
   "web.detail.actions.play": [
     {
       "type": 0,
@@ -31941,6 +31965,12 @@
       "value": "ウォッチリストから外す"
     }
   ],
+  "web.detail.actions.requestSeasons": [
+    {
+      "type": 0,
+      "value": "シーズンをリクエスト"
+    }
+  ],
   "web.detail.actions.resume": [
     {
       "type": 0,
@@ -31955,6 +31985,12 @@
     {
       "type": 0,
       "value": "から再開"
+    }
+  ],
+  "web.detail.actions.showInRecommendations": [
+    {
+      "type": 0,
+      "value": "おすすめに表示"
     }
   ],
   "web.detail.actions.shuffle": [
@@ -32548,10 +32584,104 @@
       "value": "音声"
     }
   ],
+  "web.detail.mediaInfo.bitDepth": [
+    {
+      "type": 1,
+      "value": "depth"
+    },
+    {
+      "type": 0,
+      "value": "ビット"
+    }
+  ],
   "web.detail.mediaInfo.defaultBadge": [
     {
       "type": 0,
       "value": "デフォルト"
+    }
+  ],
+  "web.detail.mediaInfo.dolbyVisionCompatible": [
+    {
+      "type": 0,
+      "value": "Dolby Vision（"
+    },
+    {
+      "type": 1,
+      "value": "range"
+    },
+    {
+      "type": 0,
+      "value": "互換）"
+    }
+  ],
+  "web.detail.mediaInfo.dolbyVisionProfile": [
+    {
+      "type": 0,
+      "value": "Dolby Visionプロファイル"
+    },
+    {
+      "type": 1,
+      "value": "profile"
+    }
+  ],
+  "web.detail.mediaInfo.dolbyVisionWithEl": [
+    {
+      "type": 0,
+      "value": "Dolby Vision（EL付き）"
+    }
+  ],
+  "web.detail.mediaInfo.durationHms": [
+    {
+      "type": 1,
+      "value": "hours"
+    },
+    {
+      "type": 0,
+      "value": "時間"
+    },
+    {
+      "type": 1,
+      "value": "minutes"
+    },
+    {
+      "type": 0,
+      "value": "分"
+    },
+    {
+      "type": 1,
+      "value": "seconds"
+    },
+    {
+      "type": 0,
+      "value": "秒"
+    }
+  ],
+  "web.detail.mediaInfo.durationMs": [
+    {
+      "type": 1,
+      "value": "minutes"
+    },
+    {
+      "type": 0,
+      "value": "分"
+    },
+    {
+      "type": 1,
+      "value": "seconds"
+    },
+    {
+      "type": 0,
+      "value": "秒"
+    }
+  ],
+  "web.detail.mediaInfo.durationS": [
+    {
+      "type": 1,
+      "value": "seconds"
+    },
+    {
+      "type": 0,
+      "value": "秒"
     }
   ],
   "web.detail.mediaInfo.embedded": [
@@ -32572,10 +32702,26 @@
       "value": "強制"
     }
   ],
+  "web.detail.mediaInfo.frameRate": [
+    {
+      "type": 1,
+      "value": "rate"
+    },
+    {
+      "type": 0,
+      "value": " fps"
+    }
+  ],
   "web.detail.mediaInfo.hearingImpairedShort": [
     {
       "type": 0,
       "value": "SDH"
+    }
+  ],
+  "web.detail.mediaInfo.interlaced": [
+    {
+      "type": 0,
+      "value": "インターレース"
     }
   ],
   "web.detail.mediaInfo.noFiles": [
@@ -32584,10 +32730,80 @@
       "value": "このアイテムにはメディアファイルがありません。"
     }
   ],
+  "web.detail.mediaInfo.progressive": [
+    {
+      "type": 0,
+      "value": "プログレッシブ"
+    }
+  ],
+  "web.detail.mediaInfo.rangeCompatible": [
+    {
+      "type": 1,
+      "value": "range"
+    },
+    {
+      "type": 0,
+      "value": "互換"
+    }
+  ],
+  "web.detail.mediaInfo.row.added": [
+    {
+      "type": 0,
+      "value": "追加日"
+    }
+  ],
+  "web.detail.mediaInfo.row.aspectRatio": [
+    {
+      "type": 0,
+      "value": "アスペクト比"
+    }
+  ],
+  "web.detail.mediaInfo.row.bitDepthLabel": [
+    {
+      "type": 0,
+      "value": "ビット深度"
+    }
+  ],
   "web.detail.mediaInfo.row.bitrate": [
     {
       "type": 0,
       "value": "ビットレート"
+    }
+  ],
+  "web.detail.mediaInfo.row.channels": [
+    {
+      "type": 0,
+      "value": "チャンネル"
+    }
+  ],
+  "web.detail.mediaInfo.row.chromaSubsampling": [
+    {
+      "type": 0,
+      "value": "クロマサブサンプリング"
+    }
+  ],
+  "web.detail.mediaInfo.row.codec": [
+    {
+      "type": 0,
+      "value": "コーデック"
+    }
+  ],
+  "web.detail.mediaInfo.row.colorPrimaries": [
+    {
+      "type": 0,
+      "value": "色域"
+    }
+  ],
+  "web.detail.mediaInfo.row.colorSpace": [
+    {
+      "type": 0,
+      "value": "色空間"
+    }
+  ],
+  "web.detail.mediaInfo.row.colorTransfer": [
+    {
+      "type": 0,
+      "value": "伝達特性"
     }
   ],
   "web.detail.mediaInfo.row.container": [
@@ -32596,10 +32812,22 @@
       "value": "コンテナ"
     }
   ],
+  "web.detail.mediaInfo.row.defaultLabel": [
+    {
+      "type": 0,
+      "value": "デフォルト"
+    }
+  ],
   "web.detail.mediaInfo.row.duration": [
     {
       "type": 0,
       "value": "再生時間"
+    }
+  ],
+  "web.detail.mediaInfo.row.dynamicRange": [
+    {
+      "type": 0,
+      "value": "ダイナミックレンジ"
     }
   ],
   "web.detail.mediaInfo.row.edition": [
@@ -32608,10 +32836,40 @@
       "value": "エディション"
     }
   ],
+  "web.detail.mediaInfo.row.file": [
+    {
+      "type": 0,
+      "value": "ファイル"
+    }
+  ],
+  "web.detail.mediaInfo.row.filePath": [
+    {
+      "type": 0,
+      "value": "ファイルパス"
+    }
+  ],
   "web.detail.mediaInfo.row.fileSize": [
     {
       "type": 0,
       "value": "ファイルサイズ"
+    }
+  ],
+  "web.detail.mediaInfo.row.forcedLabel": [
+    {
+      "type": 0,
+      "value": "強制"
+    }
+  ],
+  "web.detail.mediaInfo.row.format": [
+    {
+      "type": 0,
+      "value": "形式"
+    }
+  ],
+  "web.detail.mediaInfo.row.frameRateLabel": [
+    {
+      "type": 0,
+      "value": "フレームレート"
     }
   ],
   "web.detail.mediaInfo.row.hearingImpaired": [
@@ -32620,16 +32878,136 @@
       "value": "聴覚障害者向け"
     }
   ],
+  "web.detail.mediaInfo.row.language": [
+    {
+      "type": 0,
+      "value": "言語"
+    }
+  ],
+  "web.detail.mediaInfo.row.layout": [
+    {
+      "type": 0,
+      "value": "レイアウト"
+    }
+  ],
+  "web.detail.mediaInfo.row.level": [
+    {
+      "type": 0,
+      "value": "レベル"
+    }
+  ],
+  "web.detail.mediaInfo.row.overallBitrate": [
+    {
+      "type": 0,
+      "value": "全体のビットレート"
+    }
+  ],
+  "web.detail.mediaInfo.row.pixelFormat": [
+    {
+      "type": 0,
+      "value": "ピクセル形式"
+    }
+  ],
+  "web.detail.mediaInfo.row.profile": [
+    {
+      "type": 0,
+      "value": "プロファイル"
+    }
+  ],
+  "web.detail.mediaInfo.row.referenceFrames": [
+    {
+      "type": 0,
+      "value": "参照フレーム"
+    }
+  ],
   "web.detail.mediaInfo.row.resolution": [
     {
       "type": 0,
       "value": "解像度"
     }
   ],
+  "web.detail.mediaInfo.row.sampleRate": [
+    {
+      "type": 0,
+      "value": "サンプルレート"
+    }
+  ],
+  "web.detail.mediaInfo.row.scan": [
+    {
+      "type": 0,
+      "value": "スキャン"
+    }
+  ],
+  "web.detail.mediaInfo.row.source": [
+    {
+      "type": 0,
+      "value": "ソース"
+    }
+  ],
+  "web.detail.mediaInfo.row.titleLabel": [
+    {
+      "type": 0,
+      "value": "タイトル"
+    }
+  ],
+  "web.detail.mediaInfo.section.audioNumbered": [
+    {
+      "type": 0,
+      "value": "音声"
+    },
+    {
+      "type": 1,
+      "value": "number"
+    }
+  ],
+  "web.detail.mediaInfo.section.general": [
+    {
+      "type": 0,
+      "value": "一般"
+    }
+  ],
+  "web.detail.mediaInfo.section.subtitleNumbered": [
+    {
+      "type": 0,
+      "value": "字幕"
+    },
+    {
+      "type": 1,
+      "value": "number"
+    }
+  ],
+  "web.detail.mediaInfo.section.videoNumbered": [
+    {
+      "type": 0,
+      "value": "映像"
+    },
+    {
+      "type": 1,
+      "value": "number"
+    }
+  ],
+  "web.detail.mediaInfo.subtitle": [
+    {
+      "type": 0,
+      "value": "字幕"
+    }
+  ],
+  "web.detail.mediaInfo.title": [
+    {
+      "type": 0,
+      "value": "メディア情報"
+    }
+  ],
   "web.detail.mediaInfo.video": [
     {
       "type": 0,
       "value": "映像"
+    }
+  ],
+  "web.detail.mediaInfo.yes": [
+    {
+      "type": 0,
+      "value": "はい"
     }
   ],
   "web.detail.missing.aired": [
@@ -43494,6 +43872,18 @@
     {
       "type": 0,
       "value": "最新シーズン"
+    }
+  ],
+  "web.requests.seasons.loadFailed": [
+    {
+      "type": 0,
+      "value": "このシリーズのシーズンを読み込めませんでした。"
+    }
+  ],
+  "web.requests.seasons.loading": [
+    {
+      "type": 0,
+      "value": "シーズンを読み込み中…"
     }
   ],
   "web.requests.seasons.noSeasons": [

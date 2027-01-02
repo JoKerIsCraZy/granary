@@ -31879,6 +31879,24 @@
       "value": "无法重置你的行"
     }
   ],
+  "web.common.toast.notInterested.hidden": [
+    {
+      "type": 0,
+      "value": "我们不会再推荐此内容"
+    }
+  ],
+  "web.common.toast.notInterested.restored": [
+    {
+      "type": 0,
+      "value": "已恢复到你的推荐中"
+    }
+  ],
+  "web.common.toast.notInterested.updateFailed": [
+    {
+      "type": 0,
+      "value": "无法更新“不感兴趣”"
+    }
+  ],
   "web.common.toast.profiles.avatarRemoveFailed": [
     {
       "type": 0,
@@ -32143,6 +32161,12 @@
       "value": "更多操作"
     }
   ],
+  "web.detail.actions.notInterested": [
+    {
+      "type": 0,
+      "value": "不感兴趣"
+    }
+  ],
   "web.detail.actions.play": [
     {
       "type": 0,
@@ -32185,6 +32209,12 @@
       "value": "从待看清单中移除"
     }
   ],
+  "web.detail.actions.requestSeasons": [
+    {
+      "type": 0,
+      "value": "请求季"
+    }
+  ],
   "web.detail.actions.resume": [
     {
       "type": 0,
@@ -32203,6 +32233,12 @@
     {
       "type": 0,
       "value": "继续"
+    }
+  ],
+  "web.detail.actions.showInRecommendations": [
+    {
+      "type": 0,
+      "value": "在推荐中显示"
     }
   ],
   "web.detail.actions.shuffle": [
@@ -32800,10 +32836,104 @@
       "value": "音频"
     }
   ],
+  "web.detail.mediaInfo.bitDepth": [
+    {
+      "type": 1,
+      "value": "depth"
+    },
+    {
+      "type": 0,
+      "value": "位"
+    }
+  ],
   "web.detail.mediaInfo.defaultBadge": [
     {
       "type": 0,
       "value": "默认"
+    }
+  ],
+  "web.detail.mediaInfo.dolbyVisionCompatible": [
+    {
+      "type": 0,
+      "value": "Dolby Vision（兼容"
+    },
+    {
+      "type": 1,
+      "value": "range"
+    },
+    {
+      "type": 0,
+      "value": "）"
+    }
+  ],
+  "web.detail.mediaInfo.dolbyVisionProfile": [
+    {
+      "type": 0,
+      "value": "Dolby Vision配置"
+    },
+    {
+      "type": 1,
+      "value": "profile"
+    }
+  ],
+  "web.detail.mediaInfo.dolbyVisionWithEl": [
+    {
+      "type": 0,
+      "value": "Dolby Vision（含EL）"
+    }
+  ],
+  "web.detail.mediaInfo.durationHms": [
+    {
+      "type": 1,
+      "value": "hours"
+    },
+    {
+      "type": 0,
+      "value": "小时"
+    },
+    {
+      "type": 1,
+      "value": "minutes"
+    },
+    {
+      "type": 0,
+      "value": "分钟"
+    },
+    {
+      "type": 1,
+      "value": "seconds"
+    },
+    {
+      "type": 0,
+      "value": "秒"
+    }
+  ],
+  "web.detail.mediaInfo.durationMs": [
+    {
+      "type": 1,
+      "value": "minutes"
+    },
+    {
+      "type": 0,
+      "value": "分钟"
+    },
+    {
+      "type": 1,
+      "value": "seconds"
+    },
+    {
+      "type": 0,
+      "value": "秒"
+    }
+  ],
+  "web.detail.mediaInfo.durationS": [
+    {
+      "type": 1,
+      "value": "seconds"
+    },
+    {
+      "type": 0,
+      "value": "秒"
     }
   ],
   "web.detail.mediaInfo.embedded": [
@@ -32824,10 +32954,26 @@
       "value": "强制"
     }
   ],
+  "web.detail.mediaInfo.frameRate": [
+    {
+      "type": 1,
+      "value": "rate"
+    },
+    {
+      "type": 0,
+      "value": " fps"
+    }
+  ],
   "web.detail.mediaInfo.hearingImpairedShort": [
     {
       "type": 0,
       "value": "听障"
+    }
+  ],
+  "web.detail.mediaInfo.interlaced": [
+    {
+      "type": 0,
+      "value": "隔行扫描"
     }
   ],
   "web.detail.mediaInfo.noFiles": [
@@ -32836,10 +32982,80 @@
       "value": "此项目没有媒体文件。"
     }
   ],
+  "web.detail.mediaInfo.progressive": [
+    {
+      "type": 0,
+      "value": "逐行扫描"
+    }
+  ],
+  "web.detail.mediaInfo.rangeCompatible": [
+    {
+      "type": 0,
+      "value": "兼容"
+    },
+    {
+      "type": 1,
+      "value": "range"
+    }
+  ],
+  "web.detail.mediaInfo.row.added": [
+    {
+      "type": 0,
+      "value": "添加时间"
+    }
+  ],
+  "web.detail.mediaInfo.row.aspectRatio": [
+    {
+      "type": 0,
+      "value": "宽高比"
+    }
+  ],
+  "web.detail.mediaInfo.row.bitDepthLabel": [
+    {
+      "type": 0,
+      "value": "位深"
+    }
+  ],
   "web.detail.mediaInfo.row.bitrate": [
     {
       "type": 0,
       "value": "码率"
+    }
+  ],
+  "web.detail.mediaInfo.row.channels": [
+    {
+      "type": 0,
+      "value": "声道"
+    }
+  ],
+  "web.detail.mediaInfo.row.chromaSubsampling": [
+    {
+      "type": 0,
+      "value": "色度抽样"
+    }
+  ],
+  "web.detail.mediaInfo.row.codec": [
+    {
+      "type": 0,
+      "value": "编解码器"
+    }
+  ],
+  "web.detail.mediaInfo.row.colorPrimaries": [
+    {
+      "type": 0,
+      "value": "色彩原色"
+    }
+  ],
+  "web.detail.mediaInfo.row.colorSpace": [
+    {
+      "type": 0,
+      "value": "色彩空间"
+    }
+  ],
+  "web.detail.mediaInfo.row.colorTransfer": [
+    {
+      "type": 0,
+      "value": "色彩传输"
     }
   ],
   "web.detail.mediaInfo.row.container": [
@@ -32848,10 +33064,22 @@
       "value": "容器"
     }
   ],
+  "web.detail.mediaInfo.row.defaultLabel": [
+    {
+      "type": 0,
+      "value": "默认"
+    }
+  ],
   "web.detail.mediaInfo.row.duration": [
     {
       "type": 0,
       "value": "时长"
+    }
+  ],
+  "web.detail.mediaInfo.row.dynamicRange": [
+    {
+      "type": 0,
+      "value": "动态范围"
     }
   ],
   "web.detail.mediaInfo.row.edition": [
@@ -32860,10 +33088,40 @@
       "value": "版本"
     }
   ],
+  "web.detail.mediaInfo.row.file": [
+    {
+      "type": 0,
+      "value": "文件"
+    }
+  ],
+  "web.detail.mediaInfo.row.filePath": [
+    {
+      "type": 0,
+      "value": "文件路径"
+    }
+  ],
   "web.detail.mediaInfo.row.fileSize": [
     {
       "type": 0,
       "value": "文件大小"
+    }
+  ],
+  "web.detail.mediaInfo.row.forcedLabel": [
+    {
+      "type": 0,
+      "value": "强制"
+    }
+  ],
+  "web.detail.mediaInfo.row.format": [
+    {
+      "type": 0,
+      "value": "格式"
+    }
+  ],
+  "web.detail.mediaInfo.row.frameRateLabel": [
+    {
+      "type": 0,
+      "value": "帧率"
     }
   ],
   "web.detail.mediaInfo.row.hearingImpaired": [
@@ -32872,16 +33130,136 @@
       "value": "听障人士"
     }
   ],
+  "web.detail.mediaInfo.row.language": [
+    {
+      "type": 0,
+      "value": "语言"
+    }
+  ],
+  "web.detail.mediaInfo.row.layout": [
+    {
+      "type": 0,
+      "value": "声道布局"
+    }
+  ],
+  "web.detail.mediaInfo.row.level": [
+    {
+      "type": 0,
+      "value": "级别"
+    }
+  ],
+  "web.detail.mediaInfo.row.overallBitrate": [
+    {
+      "type": 0,
+      "value": "总码率"
+    }
+  ],
+  "web.detail.mediaInfo.row.pixelFormat": [
+    {
+      "type": 0,
+      "value": "像素格式"
+    }
+  ],
+  "web.detail.mediaInfo.row.profile": [
+    {
+      "type": 0,
+      "value": "配置"
+    }
+  ],
+  "web.detail.mediaInfo.row.referenceFrames": [
+    {
+      "type": 0,
+      "value": "参考帧"
+    }
+  ],
   "web.detail.mediaInfo.row.resolution": [
     {
       "type": 0,
       "value": "分辨率"
     }
   ],
+  "web.detail.mediaInfo.row.sampleRate": [
+    {
+      "type": 0,
+      "value": "采样率"
+    }
+  ],
+  "web.detail.mediaInfo.row.scan": [
+    {
+      "type": 0,
+      "value": "扫描方式"
+    }
+  ],
+  "web.detail.mediaInfo.row.source": [
+    {
+      "type": 0,
+      "value": "来源"
+    }
+  ],
+  "web.detail.mediaInfo.row.titleLabel": [
+    {
+      "type": 0,
+      "value": "标题"
+    }
+  ],
+  "web.detail.mediaInfo.section.audioNumbered": [
+    {
+      "type": 0,
+      "value": "音频"
+    },
+    {
+      "type": 1,
+      "value": "number"
+    }
+  ],
+  "web.detail.mediaInfo.section.general": [
+    {
+      "type": 0,
+      "value": "概要"
+    }
+  ],
+  "web.detail.mediaInfo.section.subtitleNumbered": [
+    {
+      "type": 0,
+      "value": "字幕"
+    },
+    {
+      "type": 1,
+      "value": "number"
+    }
+  ],
+  "web.detail.mediaInfo.section.videoNumbered": [
+    {
+      "type": 0,
+      "value": "视频"
+    },
+    {
+      "type": 1,
+      "value": "number"
+    }
+  ],
+  "web.detail.mediaInfo.subtitle": [
+    {
+      "type": 0,
+      "value": "字幕"
+    }
+  ],
+  "web.detail.mediaInfo.title": [
+    {
+      "type": 0,
+      "value": "媒体信息"
+    }
+  ],
   "web.detail.mediaInfo.video": [
     {
       "type": 0,
       "value": "视频"
+    }
+  ],
+  "web.detail.mediaInfo.yes": [
+    {
+      "type": 0,
+      "value": "是"
     }
   ],
   "web.detail.missing.aired": [
@@ -43886,6 +44264,18 @@
     {
       "type": 0,
       "value": "最新一季"
+    }
+  ],
+  "web.requests.seasons.loadFailed": [
+    {
+      "type": 0,
+      "value": "无法加载此剧集的季。"
+    }
+  ],
+  "web.requests.seasons.loading": [
+    {
+      "type": 0,
+      "value": "正在加载季……"
     }
   ],
   "web.requests.seasons.noSeasons": [

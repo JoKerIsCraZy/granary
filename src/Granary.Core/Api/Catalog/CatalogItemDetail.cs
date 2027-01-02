@@ -140,7 +140,10 @@ public sealed record FileVersion
 {
     public string FileId { get; init => field = value ?? ""; } = "";
 
+    /// <summary>Absent, as <see cref="FilePath"/>, for a viewer who may not see paths.</summary>
     public string? FileName { get; init; }
+
+    public string? FilePath { get; init; }
 
     public string Resolution { get; init => field = value ?? ""; } = "";
 

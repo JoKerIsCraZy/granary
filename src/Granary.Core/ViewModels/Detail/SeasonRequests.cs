@@ -231,7 +231,7 @@ internal sealed class SeriesRequests(Uri server, string? profileId, CatalogApi c
     private bool Acts => SeriesAirings.Acts(session, server.AbsoluteUri, profileId);
 
     // No answer from before now counts any more. The seasons on screen are read at once, the others once they show.
-    private async Task ReadAgainAsync()
+    public async Task ReadAgainAsync()
     {
         foreach (var season in _seasons.Values)
         {
@@ -321,4 +321,9 @@ public sealed class SeasonRequests(CatalogApi catalog, RequestsApi requests, ISe
         }
         return series.Season(seasonId, seasonNumber);
     }
+
+    /// <summary>Seasons of the series were requested elsewhere: what its chips offer is asked about again.</summary>
+    internal Task ReadAgainAsync(Uri server, string? profileId, string seriesId) =>
+        _series.TryGetValue((server.AbsoluteUri, profileId, seriesId), out var known) && known.TryGetTarget(out var series)
+            ? series.ReadAgainAsync() : Task.CompletedTask;
 }

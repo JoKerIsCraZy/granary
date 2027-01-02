@@ -59,7 +59,9 @@ public sealed partial class ItemDetailViewModel
 
     /// <summary>Marks the item watched or unwatched; a series or season covers its episodes, and both clear the resume point.</summary>
     [RelayCommand(AllowConcurrentExecutions = true)]
-    private async Task ToggleWatchedAsync()
+    private Task ToggleWatchedAsync() => SetWatchedAsync(!IsWatched);
+
+    private async Task SetWatchedAsync(bool watched)
     {
         if (_item is not { } item || _serverBase is not { } server || !ShowsWatchedAction || _isChangingWatched)
         {
@@ -69,9 +71,8 @@ public sealed partial class ItemDetailViewModel
         _watchEdits++;
         DropRefreshOnItsWay();
         int generation = _generation;
-        bool watched = !IsWatched;
         var before = (Watch: _watch, IsWatched, Seasons: SeasonList, Episodes: _episodes);
-        ActionError = "";
+        ClearActionMessages();
         _watch = Marked(_watch, watched, item.Type is CatalogItemTypes.Movie or CatalogItemTypes.Episode);
         IsWatched = watched;
         SeasonList = SeasonList is { } seasons ? [.. seasons.Select(s => Marked(s, watched))] : null;
@@ -114,7 +115,7 @@ public sealed partial class ItemDetailViewModel
         _isChangingFavorite = true;
         int generation = _generation;
         bool favorite = !IsFavorite;
-        ActionError = "";
+        ClearActionMessages();
         IsFavorite = favorite;
         try
         {
@@ -146,7 +147,7 @@ public sealed partial class ItemDetailViewModel
         _isChangingWatchlist = true;
         int generation = _generation;
         bool add = !IsInWatchlist;
-        ActionError = "";
+        ClearActionMessages();
         IsInWatchlist = add;
         try
         {
@@ -168,8 +169,12 @@ public sealed partial class ItemDetailViewModel
         }
     }
 
-    /// <summary>Says over the page why another episode did not open.</summary>
-    internal void ShowError(string message) => ActionError = message;
+    /// <summary>Says under the buttons what failed elsewhere on the page: another episode that did not open, a request.</summary>
+    internal void ShowError(string message)
+    {
+        ClearActionMessages();
+        ActionError = message;
+    }
 
     private void Open(string? id)
     {

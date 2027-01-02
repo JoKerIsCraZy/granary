@@ -72,12 +72,6 @@ public sealed partial class DetailHero : UserControl
 
     public static Visibility ShowsUnless(bool shown, bool hidden) => shown && !hidden ? Visibility.Visible : Visibility.Collapsed;
 
-    // The More button shows for any of its groups: the library's, Watch Party, Report an issue.
-    public static Visibility Any(bool first, bool second, bool third) => first || second || third ? Visibility.Visible : Visibility.Collapsed;
-
-    // The line before Report an issue, when a group comes before it.
-    public static Visibility AfterAny(bool shown, bool first, bool second) => shown && (first || second) ? Visibility.Visible : Visibility.Collapsed;
-
     public static Visibility ShowsPoster(bool hasPoster, bool isOfSeries, bool isNarrow) =>
         hasPoster && !(isOfSeries && isNarrow) ? Visibility.Visible : Visibility.Collapsed;
 
@@ -117,6 +111,8 @@ public sealed partial class DetailHero : UserControl
     }
 
     private void OnActionErrorClosed(InfoBar sender, object args) => ViewModel?.DismissActionError();
+
+    private void OnActionNoticeClosed(InfoBar sender, object args) => ViewModel?.DismissActionNotice();
 
     // The link goes with what it hid: keyboard focus moves on to Play, the next stop, rather than to nowhere.
     private void OnRevealOverviewClick(object sender, RoutedEventArgs e)
