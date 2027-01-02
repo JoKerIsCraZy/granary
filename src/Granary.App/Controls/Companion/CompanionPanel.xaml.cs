@@ -26,6 +26,8 @@ public sealed partial class CompanionPanel : UserControl
     /// <summary>Moves the focus into the panel: to the chosen tab, or to Close where there is nothing to choose.</summary>
     public void FocusStart(FocusState state)
     {
+        // The panel was just made or shown: a tab takes the focus only once it is laid out.
+        UpdateLayout();
         if (ViewModel is not { HasTabs: true } || !Tabs.FocusChosen(state))
         {
             CloseButton.Focus(state);
