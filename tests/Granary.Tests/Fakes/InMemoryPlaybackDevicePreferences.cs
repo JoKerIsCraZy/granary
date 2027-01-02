@@ -82,6 +82,17 @@ internal sealed class InMemoryPlaybackDevicePreferences : IPlaybackDevicePrefere
         return Task.CompletedTask;
     }
 
+    public int NextUpCountdownSeconds { get; set; } = NextUpFlow.DefaultCountdownSeconds;
+
+    public List<int> SavedNextUpCountdownSeconds { get; } = [];
+
+    public Task SetNextUpCountdownSecondsAsync(int seconds)
+    {
+        NextUpCountdownSeconds = seconds;
+        SavedNextUpCountdownSeconds.Add(seconds);
+        return Task.CompletedTask;
+    }
+
     public int ResumeRewindSeconds { get; set; } = ResumeRewind.DefaultSeconds;
 
     public List<int> SavedResumeRewindSeconds { get; } = [];

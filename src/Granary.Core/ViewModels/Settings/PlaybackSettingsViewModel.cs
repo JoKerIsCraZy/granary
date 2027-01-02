@@ -87,6 +87,7 @@ public sealed partial class PlaybackSettingsViewModel : ObservableObject, IDispo
         ResumeRewindSeconds = devicePreferences.ResumeRewindSeconds;
         DiscordStatus = devicePreferences.DiscordStatus;
         CountsDownAtCredits = devicePreferences.CountsDownAtCredits;
+        SelectedCountdownLength = CountdownLengthChoices.First(c => c.Value == SettingValues.Invariant(devicePreferences.NextUpCountdownSeconds));
         ShowSound(devicePreferences.Sound);
         _saves = new SettingSaves(logger);
     }
@@ -116,9 +117,11 @@ public sealed partial class PlaybackSettingsViewModel : ObservableObject, IDispo
 
     public IReadOnlyList<SettingChoice> SkipChoices { get; } =
     [
-        .. new[] { 5, 10, 15, 30, 45, 60, 90 }.Select(s => new SettingChoice(SettingValues.Invariant(s),
-            AppText.Get("web.settings.playback.seek.seconds", ("count", s), ("count_text", AppText.Number(s))))),
+        .. new[] { 5, 10, 15, 30, 45, 60, 90 }.Select(s => new SettingChoice(SettingValues.Invariant(s), SecondsText(s))),
     ];
+
+    private static string SecondsText(int seconds) =>
+        AppText.Get("web.settings.playback.seek.seconds", ("count", seconds), ("count_text", AppText.Number(seconds)));
 
     [ObservableProperty]
     public partial bool IsLoading { get; private set; } = true;

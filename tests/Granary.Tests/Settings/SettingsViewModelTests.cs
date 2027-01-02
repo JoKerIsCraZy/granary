@@ -742,6 +742,34 @@ public sealed partial class SettingsViewModelTests : IDisposable
         Assert.Empty(_device.SavedCountsDownAtCredits);
     }
 
+    [Fact]
+    public async Task TheCountdownLength_OffersItsChoices_AndStaysOnThisPC()
+    {
+        Capabilities();
+        var page = Playback();
+        await page.LoadAsync(TestContext.Current.CancellationToken);
+
+        Assert.Equal(["5 seconds", "10 seconds", "15 seconds", "20 seconds", "30 seconds"], page.CountdownLengthChoices.Select(c => c.Label));
+        Assert.Equal("10 seconds", page.SelectedCountdownLength?.Label);
+
+        int writes = _settings.Writes.Count;
+        page.SelectedCountdownLength = page.CountdownLengthChoices[3];
+
+        Assert.Equal([20], _device.SavedNextUpCountdownSeconds);
+        Assert.Equal(writes, _settings.Writes.Count);
+    }
+
+    [Fact]
+    public void TheCountdownLength_ShowsWhatThisPcHolds_WithoutSavingIt()
+    {
+        _device.NextUpCountdownSeconds = 30;
+
+        var page = Playback();
+
+        Assert.Equal("30 seconds", page.SelectedCountdownLength?.Label);
+        Assert.Empty(_device.SavedNextUpCountdownSeconds);
+    }
+
     [Theory]
     [InlineData("true", "When credits start")]
     [InlineData("false", "Off")]

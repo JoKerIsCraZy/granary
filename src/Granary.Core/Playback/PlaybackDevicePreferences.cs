@@ -49,6 +49,12 @@ public interface IPlaybackDevicePreferences
     bool CountsDownAtCredits { get; }
 
     /// <summary>
+    /// How long the countdown to the next episode runs, one of <see cref="NextUpFlow.CountdownChoices"/>. Granary's own, so no
+    /// server knows it; 10 seconds by default, as Silo's web has it.
+    /// </summary>
+    int NextUpCountdownSeconds { get; }
+
+    /// <summary>
     /// How many seconds before the saved point a resume starts, 0 to 30 (<c>player.resume_rewind_seconds</c>, client-local
     /// in the contract); 0, the exact point, by default (<see cref="ResumeRewind.DefaultSeconds"/>).
     /// </summary>
@@ -105,6 +111,9 @@ public interface IPlaybackDevicePreferences
 
     Task SetCountsDownAtCreditsAsync(bool enabled);
 
+    /// <summary>Saves <see cref="NextUpCountdownSeconds"/>; a length that is no choice is the default.</summary>
+    Task SetNextUpCountdownSecondsAsync(int seconds);
+
     /// <summary>Saves <see cref="ResumeRewindSeconds"/>, brought into 0 to 30 first.</summary>
     Task SetResumeRewindSecondsAsync(int seconds);
 
@@ -145,10 +154,11 @@ public sealed record PlayerVolume(double Percent, bool IsMuted);
 /// <see cref="IPlaybackDevicePreferences"/> in <c>playback-device.json</c> in the data directory
 /// (<c>{ "decodes_in_software": true, "up_down": "volume", "read_ahead": "1gb", "time_left": true, "passout_threshold": 5,
 /// "resume_rewind_seconds": 7, "discord_status": true, "volume": 40, "muted": false, "player_full_screen": true,
-/// "phone_remote": true, "counts_down_at_credits": true, "sound_device": "wasapi/{…}", "sound_device_name": "Speakers",
-/// "speakers": "5.1", "surround_passthrough": "dolby_only", "exclusive_sound": true }</c>).
+/// "phone_remote": true, "counts_down_at_credits": true, "next_up_countdown_seconds": 20, "sound_device": "wasapi/{…}",
+/// "sound_device_name": "Speakers", "speakers": "5.1", "surround_passthrough": "dolby_only", "exclusive_sound": true }</c>).
 /// Without the file, or with one that cannot be read, direct play needs the GPU, Up and Down show the controls and menus,
-/// the player reads ahead by the default buffer, the player's time shows the duration, the player waits after three episodes, counts down to the next one only at the end, a resume lands on the saved point,
+/// the player reads ahead by the default buffer, the player's time shows the duration, the player waits after three
+/// episodes, counts down to the next one only at the end and for 10 seconds, a resume lands on the saved point,
 /// Discord's status stays as it is, the player keeps mpv's own volume and opens in a window, no phone controls this
 /// PC, and titles sound as <see cref="SoundOutput.Default"/> has it, as by default; a value it does
 /// not know, or one an older file lacks, is the default. A volume out of range is brought into it; one that is not a
@@ -176,6 +186,7 @@ public sealed class JsonPlaybackDevicePreferences : IPlaybackDevicePreferences
     private volatile bool _timeLeft;
     private volatile int _passoutThreshold;
     private volatile bool _countsDownAtCredits;
+    private volatile int _nextUpCountdownSeconds;
     private volatile int _resumeRewindSeconds;
     private volatile bool _discordStatus;
     private volatile bool _phoneRemote;
@@ -208,6 +219,7 @@ public sealed class JsonPlaybackDevicePreferences : IPlaybackDevicePreferences
             ? episodes
             : AutoPlayStreak.DefaultThreshold;
         _countsDownAtCredits = file?.CountsDownAtCredits == true;
+        _nextUpCountdownSeconds = CountdownLength(file?.NextUpCountdownSeconds);
         _resumeRewindSeconds = file?.ResumeRewindSeconds is { } seconds and >= 0 and <= ResumeRewind.MaxSeconds && double.IsInteger(seconds)
             ? (int)seconds
             : ResumeRewind.DefaultSeconds;
@@ -238,6 +250,8 @@ public sealed class JsonPlaybackDevicePreferences : IPlaybackDevicePreferences
     public int PassoutThreshold => _passoutThreshold;
 
     public bool CountsDownAtCredits => _countsDownAtCredits;
+
+    public int NextUpCountdownSeconds => _nextUpCountdownSeconds;
 
     public int ResumeRewindSeconds => _resumeRewindSeconds;
 
@@ -325,6 +339,12 @@ public sealed class JsonPlaybackDevicePreferences : IPlaybackDevicePreferences
         return QueueSave();
     }
 
+    public Task SetNextUpCountdownSecondsAsync(int seconds)
+    {
+        _nextUpCountdownSeconds = CountdownLength(seconds);
+        return QueueSave();
+    }
+
     public Task SetResumeRewindSecondsAsync(int seconds)
     {
         _resumeRewindSeconds = Math.Clamp(seconds, 0, ResumeRewind.MaxSeconds);
@@ -346,6 +366,9 @@ public sealed class JsonPlaybackDevicePreferences : IPlaybackDevicePreferences
 
     // mpv's volume runs to 100 here, as the player's slider does; a level that is no number is full, mpv's own.
     private static double VolumeLevel(double percent) => double.IsNaN(percent) ? FullVolume : Math.Clamp(percent, 0, FullVolume);
+
+    private static int CountdownLength(double? seconds) =>
+        NextUpFlow.CountdownChoices.FirstOrDefault(choice => choice == seconds, NextUpFlow.DefaultCountdownSeconds);
 
     public Task ForgetSleepTimerSwitchAsync()
     {
@@ -411,6 +434,7 @@ public sealed class JsonPlaybackDevicePreferences : IPlaybackDevicePreferences
                 {
                     TimeLeft = _timeLeft,
                     CountsDownAtCredits = _countsDownAtCredits,
+                    NextUpCountdownSeconds = _nextUpCountdownSeconds,
                     ReadAhead = ReadAheadBuffers.Name(_readAhead),
                     SoundDevice = sound.Device?.Id,
                     SoundDeviceName = sound.Device?.Name,
@@ -501,6 +525,10 @@ internal sealed record PlaybackDeviceFile(bool? DecodesInSoftware, string? UpDow
     // The same: missing or unreadable, the countdown runs only at the end.
     [JsonConverter(typeof(AnyFlagConverter))]
     public bool? CountsDownAtCredits { get; init; }
+
+    // The same: missing, unreadable or none of the choices, the countdown has its default length.
+    [JsonConverter(typeof(AnyNumberConverter))]
+    public double? NextUpCountdownSeconds { get; init; }
 
     // Only in a file that had it: Settings no longer sets it.
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]

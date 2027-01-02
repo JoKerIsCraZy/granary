@@ -1323,7 +1323,7 @@
                             <TextBlock Text="{x:Bind t:AppText.Get('web.player.upNext.startsAfterCredits')}" FontSize="14" LineHeight="20" TextWrapping="Wrap"
                                        Foreground="{StaticResource SiloHudAshBrush}" Visibility="{x:Bind ViewModel.StartsAfterCredits, Mode=OneWay}" />
                             <StackPanel Orientation="Horizontal" Spacing="10" Visibility="{x:Bind ViewModel.IsNextUpCountingDown, Mode=OneWay}">
-                                <controls:CountdownRing Left="{x:Bind ViewModel.NextUpCountdownLeft, Mode=OneWay}" />
+                                <controls:CountdownRing Length="{x:Bind ViewModel.NextUpCountdownLength, Mode=OneWay}" Left="{x:Bind ViewModel.NextUpCountdownLeft, Mode=OneWay}" />
                                 <TextBlock Text="{x:Bind ViewModel.NextUpCountdownText, Mode=OneWay}" VerticalAlignment="Center" FontFamily="{StaticResource SiloFontSemiBold}"
                                            FontWeight="SemiBold" FontSize="14" Typography.NumeralAlignment="Tabular" Foreground="{StaticResource SiloHudPaperBrush}" />
                             </StackPanel>

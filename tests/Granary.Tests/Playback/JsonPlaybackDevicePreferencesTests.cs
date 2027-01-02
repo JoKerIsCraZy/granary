@@ -132,9 +132,11 @@ public sealed class JsonPlaybackDevicePreferencesTests : IDisposable
         await preferences.SetPlayerFullScreenAsync(true);
         await preferences.SetPhoneRemoteAsync(true);
         await preferences.SetCountsDownAtCreditsAsync(true);
+        await preferences.SetNextUpCountdownSecondsAsync(20);
 
         var again = Create();
         Assert.True(again.CountsDownAtCredits);
+        Assert.Equal(20, again.NextUpCountdownSeconds);
         Assert.True(again.DecodesInSoftware);
         Assert.Equal(PlayerUpDown.Volume, again.UpDown);
         Assert.True(again.TimeLeft);
@@ -533,6 +535,36 @@ public sealed class JsonPlaybackDevicePreferencesTests : IDisposable
 
         Assert.Equal(expected, preferences.CountsDownAtCredits);
         Assert.Equal(PlayerUpDown.Volume, preferences.UpDown);
+    }
+
+    [Theory]
+    [InlineData("{ \"up_down\": \"volume\" }", 10)]
+    [InlineData("{ \"up_down\": \"volume\", \"next_up_countdown_seconds\": 30 }", 30)]
+    [InlineData("{ \"up_down\": \"volume\", \"next_up_countdown_seconds\": 12 }", 10)]
+    [InlineData("{ \"up_down\": \"volume\", \"next_up_countdown_seconds\": 0 }", 10)]
+    [InlineData("{ \"up_down\": \"volume\", \"next_up_countdown_seconds\": 1e300 }", 10)]
+    [InlineData("{ \"up_down\": \"volume\", \"next_up_countdown_seconds\": \"20\" }", 10)]
+    public async Task TheCountdownLength_IsTenSecondsUnlessTheFileHasAnotherChoice_AndKeepsTheOtherChoices(string file, int expected)
+    {
+        Directory.CreateDirectory(_directory);
+        await File.WriteAllTextAsync(FilePath, file, TestContext.Current.CancellationToken);
+
+        var preferences = Create();
+
+        Assert.Equal(expected, preferences.NextUpCountdownSeconds);
+        Assert.Equal(PlayerUpDown.Volume, preferences.UpDown);
+    }
+
+    [Fact]
+    public async Task ACountdownLengthThatIsNoChoice_IsSavedAsTheDefault()
+    {
+        var preferences = Create();
+        await preferences.SetNextUpCountdownSecondsAsync(20);
+
+        await preferences.SetNextUpCountdownSecondsAsync(7);
+
+        Assert.Equal(10, preferences.NextUpCountdownSeconds);
+        Assert.Equal(10, Create().NextUpCountdownSeconds);
     }
 
     [Fact]

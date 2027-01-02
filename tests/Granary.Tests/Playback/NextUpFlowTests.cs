@@ -16,9 +16,11 @@ public sealed class NextUpFlowTests
     private TimeSpan _now;
     private double? _credits;
 
-    private NextUpFlow Episode(MarkerSettings? settings = null, bool gated = false, bool countsDownAtCredits = false)
+    private NextUpFlow Episode(
+        MarkerSettings? settings = null, bool gated = false, bool countsDownAtCredits = false, int countdownSeconds = NextUpFlow.DefaultCountdownSeconds)
     {
-        _flow.Start(isEpisode: true, settings ?? MarkerSettings.Default, gated, countsDownAtCredits: countsDownAtCredits);
+        _flow.Start(
+            isEpisode: true, settings ?? MarkerSettings.Default, gated, countsDownAtCredits: countsDownAtCredits, countdownSeconds: countdownSeconds);
         _flow.TakeNext(Next, _now);
         return _flow;
     }
@@ -85,7 +87,7 @@ public sealed class NextUpFlowTests
 
         Play(2000.25, 2099.75);
         _flow.End(_now);
-        Assert.Equal(NextUpFlow.CountdownSeconds, _flow.Seconds);
+        Assert.Equal(NextUpFlow.DefaultCountdownSeconds, _flow.Seconds);
     }
 
     [Theory]
@@ -346,6 +348,39 @@ public sealed class NextUpFlowTests
         Assert.False(_flow.IsCountingDown);
     }
 
+    [Theory]
+    [InlineData(5)]
+    [InlineData(30)]
+    public void TheViewersCountdownLength_RunsAtTheEnd(int seconds)
+    {
+        Episode(countdownSeconds: seconds);
+
+        _flow.End(_now);
+        Assert.Equal(seconds, _flow.CountdownSeconds);
+        Assert.Equal(seconds, _flow.Seconds);
+        Assert.Equal(1, _flow.CountdownLeft);
+
+        Assert.Equal(NextUpStep.None, After(seconds / 2.0));
+        Assert.Equal(0.5, _flow.CountdownLeft, 6);
+        Assert.Equal(NextUpStep.PlayNext, After(seconds / 2.0));
+    }
+
+    [Fact]
+    public void CountingDownAtCredits_ACountdownLongerThanThem_RunsOnPastTheEnd()
+    {
+        _credits = 2080;
+        Episode(AtCredits, countsDownAtCredits: true, countdownSeconds: 30);
+
+        Play(2075, 2080);
+        Assert.Equal(30, _flow.Seconds);
+        Play(2080.25, 2100);
+        Assert.Equal(NextUpStep.None, _flow.End(_now));
+
+        // The 20 s of credits count: the end does not start it anew.
+        Assert.Equal(10, _flow.Seconds);
+        Assert.Equal(NextUpStep.PlayNext, After(10));
+    }
+
     [Fact]
     public void CountingDownAtCredits_ANextEpisodeFoundLate_GetsTheWholeCountdown()
     {
@@ -572,7 +607,7 @@ public sealed class NextUpFlowTests
 
         Assert.False(_flow.IsHeld);
         Assert.True(_flow.IsCountingDown);
-        Assert.Equal(NextUpStep.PlayNext, After(NextUpFlow.CountdownSeconds));
+        Assert.Equal(NextUpStep.PlayNext, After(NextUpFlow.DefaultCountdownSeconds));
     }
 
     [Fact]

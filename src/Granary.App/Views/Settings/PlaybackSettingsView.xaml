@@ -391,6 +391,14 @@
                                       Description="{x:Bind t:AppText.Get('web.settings.playback.autoPlayNext.description')}">
                     <ToggleSwitch Style="{StaticResource SiloSettingsSwitchStyle}" IsOn="{x:Bind ViewModel.AutoPlayNext, Mode=TwoWay}" />
                 </controls:SettingsRow>
+                <!-- Granary's own and kept on this PC, as the countdown at the credits; without auto-play nothing counts down. -->
+                <controls:SettingsRow Label="{x:Bind t:AppText.Get('granary.settings.playback.countdownLength')}"
+                                      Description="{x:Bind t:AppText.Get('granary.settings.playback.countdownLengthDescription')}"
+                                      Visibility="{x:Bind ViewModel.AutoPlayNext, Mode=OneWay}">
+                    <ComboBox Style="{StaticResource SiloSettingsComboBoxStyle}" ItemsSource="{x:Bind ViewModel.CountdownLengthChoices}"
+                              SelectedItem="{x:Bind ViewModel.SelectedCountdownLength, Mode=TwoWay}"
+                              AutomationProperties.Name="{x:Bind t:AppText.Get('granary.settings.playback.countdownLength')}" />
+                </controls:SettingsRow>
             </StackPanel>
         </controls:SettingsGroup>
 
