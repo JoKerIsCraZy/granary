@@ -49,11 +49,12 @@ public sealed class AutoPlayStreak(Func<int> threshold)
 /// <item><c>playback.auto_play_next_preview</c> on: the start of the end credits shows it instead, and the seconds count only
 /// after that start, for a viewer who sought past it. Without a credits marker, or when the credits skip themselves
 /// (<c>playback.auto_skip_credits</c>), the seconds alone count.</item>
-/// <item>With Granary's own countdown at the credits (<see cref="IPlaybackDevicePreferences.CountsDownAtCredits"/>) the 10 s
-/// run from that start, not from the end. A pause stops them and playing on starts them again; a viewer who seeks or goes back
+/// <item>With Granary's own countdown at the credits (<see cref="IPlaybackDevicePreferences.CountsDownAtCredits"/>) it
+/// runs from that start, not from the end. A pause stops it and playing on starts it again; a viewer who seeks or goes back
 /// to the video gets the rest of the title.</item>
-/// <item>At the end the screen counts down 10 s and plays the next episode, when auto-play is on, the viewer has not gone
-/// back to the video (<see cref="Dismiss"/>; skipping its credits then, <see cref="SkipCredits"/>, lets it count again), and
+/// <item>At the end the screen counts down, 10 s unless this PC has another length
+/// (<see cref="IPlaybackDevicePreferences.NextUpCountdownSeconds"/>), and plays the next episode, when auto-play is on, the
+/// viewer has not gone back to the video (<see cref="Dismiss"/>; skipping its credits then, <see cref="SkipCredits"/>, lets it count again), and
 /// neither <see cref="AutoPlayStreak"/> nor the sleep timer (<see cref="Hold"/>) holds it back. A movie's end leaves the
 /// player outside a shuffle.</item>
 /// <item><c>playback.next_up_enabled</c> off: an episode plays to its end without a screen, and that leaves the player as a
@@ -62,7 +63,11 @@ public sealed class AutoPlayStreak(Func<int> threshold)
 /// </summary>
 public sealed class NextUpFlow
 {
-    public const int CountdownSeconds = 10;
+    /// <summary>The countdown's length in Silo's web.</summary>
+    public const int DefaultCountdownSeconds = 10;
+
+    /// <summary>The lengths Settings offers, Granary's own.</summary>
+    public static readonly IReadOnlyList<int> CountdownChoices = [5, DefaultCountdownSeconds, 15, 20, 30];
 
     // Positions further apart than this come from a seek, not from playing on: a seek past a point does not cross it.
     private const double PlayingStep = 5;
@@ -95,6 +100,9 @@ public sealed class NextUpFlow
 
     public bool AutoPlayNext => _settings.AutoPlayNext;
 
+    /// <summary>How long this playback's countdown runs.</summary>
+    public int CountdownSeconds { get; private set; } = DefaultCountdownSeconds;
+
     /// <summary>What the countdown has left; null for none.</summary>
     public int? Seconds { get; private set; }
 
@@ -117,17 +125,21 @@ public sealed class NextUpFlow
     public bool IsAskingStillWatching => _gated && _settings.AutoPlayNext && !_declined && !_shuffleFailed;
 
     /// <summary>
-    /// A new playback: an episode or not, the profile's settings, whether the pass-out gate holds, and whether the countdown
-    /// runs from the credits' start where the screen opens there.
+    /// A new playback: an episode or not, the profile's settings, whether the pass-out gate holds, whether the countdown
+    /// runs from the credits' start where the screen opens there, and how long it runs.
     /// </summary>
-    public void Start(bool isEpisode, MarkerSettings settings, bool gated, bool isShuffle = false, bool countsDownAtCredits = false)
+    public void Start(
+        bool isEpisode, MarkerSettings settings, bool gated, bool isShuffle = false, bool countsDownAtCredits = false,
+        int countdownSeconds = DefaultCountdownSeconds)
     {
         ArgumentNullException.ThrowIfNull(settings);
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(countdownSeconds);
         _hasPostRoll = (isEpisode && settings.NextUpEnabled) || isShuffle;
         _settings = settings;
         _gated = gated;
         _lastPosition = null;
         _countsDownAtCredits = countsDownAtCredits;
+        CountdownSeconds = countdownSeconds;
         _armed = _dismissed = _declined = _shuffleFailed = _held = _ended = _inCredits = _paused = false;
         _countdownEnds = null;
         Next = null;

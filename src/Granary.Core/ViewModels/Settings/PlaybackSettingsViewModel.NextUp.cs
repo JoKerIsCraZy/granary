@@ -55,6 +55,24 @@ public sealed partial class PlaybackSettingsViewModel
         }
     }
 
+    /// <summary>"5 seconds" to "30 seconds", for the countdown to the next episode.</summary>
+    public IReadOnlyList<SettingChoice> CountdownLengthChoices { get; } =
+        [.. NextUpFlow.CountdownChoices.Select(s => new SettingChoice(SettingValues.Invariant(s), SecondsText(s)))];
+
+    /// <summary>How long the countdown runs (<see cref="IPlaybackDevicePreferences.NextUpCountdownSeconds"/>).</summary>
+    [ObservableProperty]
+    public partial SettingChoice? SelectedCountdownLength { get; set; }
+
+    partial void OnSelectedCountdownLengthChanged(SettingChoice? value)
+    {
+        if (int.TryParse(value?.Value, NumberStyles.None, CultureInfo.InvariantCulture, out int seconds)
+            && seconds != _devicePreferences.NextUpCountdownSeconds)
+        {
+            // Never fails, as this PC's other choices; it counts from the next title.
+            _ = _devicePreferences.SetNextUpCountdownSecondsAsync(seconds);
+        }
+    }
+
     // Another client can store a time that is none of the choices: it joins them, so it reads as itself.
     private void ApplyNextUp(IReadOnlyDictionary<string, EffectiveSetting> values)
     {

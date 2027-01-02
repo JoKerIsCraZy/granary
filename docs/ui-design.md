@@ -1859,7 +1859,8 @@ entry is chosen, and a controller's bumpers, which go from the chosen entry, do 
   knows `playback.next_up_enabled`, settings contract 33, and When credits start, which is Granary's own, where it knows
   `playback.auto_play_next_preview`; while that is chosen "Count down during the credits", a switch of Granary's own, off by
   default and kept on this PC (`counts_down_at_credits` in `playback-device.json`), which its description says; then
-  auto-play), Live (`LiveTvSettingsViewModel`, the web's
+  auto-play, and while that is on "Countdown length", 5, 10, 15, 20 or 30 seconds, Granary's own and kept on this PC as well
+  (`next_up_countdown_seconds`, 10 by default, as the web has it)), Live (`LiveTvSettingsViewModel`, the web's
   `LiveBufferSetting.tsx`; only for a profile that has Live TV, on a server that knows the settings: "Live TV buffer" with
   "Server default (Automatic)", Automatic, 5 and 10 seconds extra, and an amount another client stored, for a profile that has live
   channels; and the switch for channels' logos over the picture, which a channel that plays follows at once),
@@ -3305,7 +3306,8 @@ the previous page. An unsupported, encrypted or damaged file offers a retry and 
     hides descriptions, and its still blurred while it hides images, as on cards).
   - Then Play Next Up, a paper pill 56 px high with the focus on it, and beside it what happens without a click: "Starts on its
     own when the credits end" while it will, and once the episode has ended a 40 px ring in the lamp with "Starts in 8s"
-    (10 s; screen readers hear it once, as it starts). With Settings' "Count down during the credits" the ring runs as soon as
+    (10 s, or Settings' "Countdown length"; screen readers hear it once, as it starts). With Settings' "Count
+    down during the credits" the ring runs as soon as
     the credits open the screen, beside the episode that plays on. A pause takes it away and playing on starts it anew; after a
     seek the line for the credits' end stands there again. The Auto-play switch under it is the profile's
     `playback.auto_play_next`.
