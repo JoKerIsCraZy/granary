@@ -34,7 +34,8 @@
                     <ColumnDefinition Width="*" />
                 </Grid.ColumnDefinitions>
                 <TextBlock Text="{x:Bind Label}" FontSize="14" LineHeight="20" Foreground="{StaticResource SiloMutedBrush}" />
-                <TextBlock Grid.Column="1" Text="{x:Bind Value}" FontSize="14" LineHeight="20" TextAlignment="Right" TextWrapping="Wrap" />
+                <TextBlock Grid.Column="1" Text="{x:Bind Value}" FontSize="14" LineHeight="20" TextAlignment="Right" TextWrapping="Wrap"
+                           IsTextSelectionEnabled="{x:Bind IsSelectable}" />
             </Grid>
         </DataTemplate>
 
@@ -50,7 +51,8 @@
 
         <DataTemplate x:Key="VersionTemplate" x:DataType="detail:MediaInfoVersion">
             <Border BorderBrush="{StaticResource HairlineBrush}" BorderThickness="0,0,0,1">
-                <Expander HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" IsExpanded="{x:Bind IsOpen}" AutomationProperties.Name="{x:Bind Name}">
+                <Expander HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" IsExpanded="{x:Bind IsOpen}"
+                          AutomationProperties.Name="{x:Bind AccessibleName}">
                     <Expander.Header>
                         <StackPanel Spacing="2">
                             <TextBlock Text="{x:Bind Name}" FontFamily="{StaticResource SiloFontMedium}" FontWeight="Medium" FontSize="14" TextTrimming="CharacterEllipsis" />

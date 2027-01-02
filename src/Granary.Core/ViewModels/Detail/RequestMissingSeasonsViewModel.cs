@@ -21,8 +21,9 @@ public sealed partial class RequestMissingSeasonsViewModel(RequestsFeature featu
     private ItemDetailViewModel? _page;
     private CancellationTokenSource? _reading;
 
-    // What the open dialog is about.
-    private (Uri Server, string? ProfileId, string SeriesId)? _openedFor;
+    // What the open dialog is about, and which opening it is: a request still on its way from the dialog before is not this one's.
+    private (Uri Server, string? ProfileId, string SeriesId, int Opening)? _openedFor;
+    private int _openings;
     private RequestMediaDetail? _detail;
 
     /// <summary>The menu has the entry.</summary>
@@ -108,7 +109,7 @@ public sealed partial class RequestMissingSeasonsViewModel(RequestsFeature featu
         {
             return false;
         }
-        _openedFor = (server, session.ProfileId, page.ContentId);
+        _openedFor = (server, session.ProfileId, page.ContentId, ++_openings);
         _detail = null;
         Picker = null;
         Intro = AppText.Get("web.requests.seasons.choose", ("title", page.DisplayTitle));

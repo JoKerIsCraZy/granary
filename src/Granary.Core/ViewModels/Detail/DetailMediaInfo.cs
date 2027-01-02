@@ -11,6 +11,9 @@ namespace Granary.Core.ViewModels.Detail;
 public sealed record MediaInfoVersion(string Name, string Detail, IReadOnlyList<DetailInfoSection> Sections, bool IsOpen)
 {
     public bool HasDetail => Detail.Length > 0;
+
+    /// <summary>Both lines for a screen reader: two files of the same quality differ only in the second.</summary>
+    public string AccessibleName => HasDetail ? $"{Name}, {Detail}" : Name;
 }
 
 /// <summary>What "Media Info" in a movie's or an episode's More menu shows: each file's facts, the best resolution first.</summary>
@@ -30,6 +33,10 @@ public static class DetailMediaInfo
     // HEVC's level is its general_level_idc, thirty times the level; H.264's is ten times the level.
     private const double HevcLevelScale = 30;
     private const double AvcLevelScale = 10;
+
+    // The rows worth copying from.
+    private const string FilePathLabel = "web.detail.mediaInfo.row.filePath";
+    private const string FileNameLabel = "web.detail.mediaInfo.row.file";
 
     /// <summary>The dialog for <paramref name="item"/>, with the facts of <paramref name="selectedFileId"/> open.</summary>
     public static MediaInfoSheet Sheet(CatalogItemDetail item, string? selectedFileId)
@@ -172,7 +179,7 @@ public static class DetailMediaInfo
         ("web.detail.mediaInfo.row.overallBitrate", MediaText.Bitrate(version.Bitrate)),
         ("web.detail.mediaInfo.row.edition", version.EditionRaw),
         ("web.detail.mediaInfo.row.added", version.AddedAt is { } added ? DateText.DateTime(added.LocalDateTime, seconds: false, medium: true) : null),
-        ("web.detail.mediaInfo.row.filePath", version.FilePath));
+        (FilePathLabel, version.FilePath));
 
     private static DetailInfoSection Video(WatchVideoTrack track, int index, int count) => Section(
         count > 1 ? AppText.Get("web.detail.mediaInfo.section.videoNumbered", ("number", index + 1)) : AppText.Get("web.detail.mediaInfo.video"),
@@ -215,14 +222,14 @@ public static class DetailMediaInfo
         ("web.detail.mediaInfo.row.language", TrackText.LanguageName(track.Language)),
         ("web.detail.mediaInfo.row.format", track.Codec?.ToUpperInvariant()),
         ("web.detail.mediaInfo.row.source", AppText.Get(track.External ? "web.detail.mediaInfo.external" : "web.detail.mediaInfo.embedded")),
-        ("web.detail.mediaInfo.row.file", track.External ? track.FileName : null),
+        (FileNameLabel, track.External ? track.FileName : null),
         ("web.detail.mediaInfo.row.resolution", track.Resolution),
         ("web.detail.mediaInfo.row.forcedLabel", YesIf(track.Forced)),
         ("web.detail.mediaInfo.row.defaultLabel", YesIf(track.Default)),
         ("web.detail.mediaInfo.row.hearingImpaired", YesIf(track.HearingImpaired)));
 
     private static DetailInfoSection Section(string title, params (string Label, string? Value)[] rows) => new(title,
-        [.. rows.Where(r => !string.IsNullOrWhiteSpace(r.Value)).Select(r => new DetailInfoRow(AppText.Get(r.Label), r.Value!.Trim(), IsSelectable: false))]);
+        [.. rows.Where(r => !string.IsNullOrWhiteSpace(r.Value)).Select(r => new DetailInfoRow(AppText.Get(r.Label), r.Value!.Trim(), IsSelectable: r.Label is FilePathLabel or FileNameLabel))]);
 
     private static string? YesIf(bool flag) => flag ? AppText.Get("web.detail.mediaInfo.yes") : null;
 

@@ -160,6 +160,27 @@ public sealed class RequestMissingSeasonsTests
         Assert.Equal("", request.Error);
     }
 
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task ARequestOfTheDialogBefore_LeavesTheNextOneAlone(bool isTaken)
+    {
+        var (held, gate) = Held();
+        _fixture.Silo.On(HttpMethod.Post, RequestsPath, held);
+        var (page, request) = await OpenedAsync();
+        var sending = request.SubmitCommand.ExecuteAsync(null);
+        request.Close();
+        Assert.True(request.Open());
+        await request.Loading;
+
+        gate.SetResult(await (isTaken ? ScriptedSilo.Json(HttpStatusCode.Created, Created) : ScriptedSilo.Problem(500, "internal"))());
+        await sending;
+
+        Assert.Equal((false, ""), (request.IsDone, request.Error));
+        Assert.Equal(isTaken ? "" : "Failed to submit request", page.ActionError);
+        Assert.Equal(isTaken, page.HasActionNotice);
+    }
+
     [Fact]
     public async Task SeasonsThatCannotBeRead_SaySo_AndAreReadAgainNextTime()
     {

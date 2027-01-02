@@ -154,4 +154,19 @@ public sealed class DetailMediaInfoTests
         Assert.False(series.HasMediaInfo);
         Assert.Null(series.MediaInfo());
     }
+
+    [Fact]
+    public void OnlyWhereAFileIs_CanBeCopied()
+    {
+        var rows = DetailMediaInfo.Sections(Remux).SelectMany(s => s.Rows).Where(r => r.IsSelectable);
+
+        Assert.Equal([Remux.FilePath, "Night.Harbor.eng.srt"], rows.Select(r => r.Value));
+    }
+
+    [Fact]
+    public void AFilesName_TellsBothItsLines()
+    {
+        Assert.Equal("2160p · HEVC, 38.9 GB · Remux", new MediaInfoVersion("2160p · HEVC", "38.9 GB · Remux", [], IsOpen: false).AccessibleName);
+        Assert.Equal("2160p · HEVC", new MediaInfoVersion("2160p · HEVC", "", [], IsOpen: false).AccessibleName);
+    }
 }
