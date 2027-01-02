@@ -40,7 +40,7 @@ tests/Granary.Tests  net10.0-windows                 unit tests and libmpv integ
   (`web/src`), including its exact texts.
 - Comments name the source they follow, for example "as the web's `pages/Catalog.tsx`".
 - A text the web lacks is Granary's own (`granary.*` in `src/Granary.Core/Texts/Catalogs/granary/en.json`) and needs its
-  seven translations in the same commit: the apps' wording where they have the text, else Silo's terms per language
+  translations in every shipped language in the same commit: the apps' wording where they have the text, else Silo's terms per language
   (docs/release.md, "A text of Granary's own").
 - [docs/ui-design.md](docs/ui-design.md) describes every screen. Update it with the UI.
 
@@ -103,7 +103,7 @@ classes in `tests/Granary.Tests/Fakes`.
   Calendar; a page that takes the focus by itself as it opens (Add server) comes forward all the same, so watch
   `GetForegroundWindow` on a page not tried before. `--remote` (debug builds) shows a TV remote on screen that sends
   the keys a PC remote sends (`Debugging/RemoteWindow.cs`). `--language <tag>` (debug builds) shows Granary's texts in a
-  shipped language, such as `de`, enabled or not, to check converted texts.
+  shipped language, such as `de`, to check translated texts.
 - Drive the running app with UI Automation patterns, not simulated global mouse or keyboard input, which lands
   in whatever window is on top.
 - Never take actions on a real server that change someone's data, such as requests, watch state or settings,

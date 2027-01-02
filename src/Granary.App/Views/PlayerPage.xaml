@@ -4,7 +4,7 @@
     bar across the width, under it the title on the left, the transport in the middle and the buttons on the right. How they
     share the row follows the player's width (PlayerHudLayout). The controls fade out during playback. The page itself takes
     focus, so the keyboard map works without a control being focused; it has no focus visual of its own. Minimized, it is the
-    bar at the bottom of the window (DockBar), the picture playing on at its left (MainWindow.Player.cs).
+    bar at the bottom of the window (DockBar), the picture playing on at its start (MainWindow.Player.cs).
 -->
 <Page
     x:Class="Granary.App.Views.PlayerPage"
@@ -32,12 +32,12 @@
             <RowDefinition Height="*" />
             <RowDefinition x:Name="ListRow" Height="0" />
         </Grid.RowDefinitions>
-        <!-- The picture; on the Playing Next screen it plays on beside what comes next, or small in the corner (PlayerPage.NextUp.cs). -->
+        <!-- The frame follows its click targets in both layout directions. The video itself must keep its orientation. -->
         <Border x:Name="VideoFrame">
             <Border.OpacityTransition>
                 <ScalarTransition Duration="0:0:0.5" />
             </Border.OpacityTransition>
-            <controls:MpvVideoHost x:Name="VideoHost" SizeChanged="OnVideoHostSizeChanged" />
+            <controls:MpvVideoHost x:Name="VideoHost" FlowDirection="LeftToRight" SizeChanged="OnVideoHostSizeChanged" />
         </Border>
 
         <!-- The picture: a click plays or pauses, a double click toggles full screen. -->
@@ -145,7 +145,7 @@
                     A live channel's timeline, how far behind live the picture is, and the way back (the web's LiveControls.tsx).
                     The time keeps its place at live too, so the bar is one length throughout.
                 -->
-                <Grid Grid.Row="1" Margin="0,8,0,0" ColumnSpacing="8" Visibility="{x:Bind ViewModel.IsLiveChannel, Mode=OneWay}">
+                <Grid Grid.Row="1" FlowDirection="LeftToRight" Margin="0,8,0,0" ColumnSpacing="8" Visibility="{x:Bind ViewModel.IsLiveChannel, Mode=OneWay}">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*" />
                         <ColumnDefinition Width="Auto" />
@@ -165,7 +165,7 @@
                     In the compact layout the time that has played and the time left stand beside the bar; a channel's program
                     has the way to live there instead of the time left.
                 -->
-                <Grid Grid.Row="1" ColumnSpacing="{x:Bind TimesGap(Hud.IsCompact, Hud.IsTight, ViewModel.IsChannel), Mode=OneWay}"
+                <Grid Grid.Row="1" FlowDirection="LeftToRight" ColumnSpacing="{x:Bind TimesGap(Hud.IsCompact, Hud.IsTight, ViewModel.IsChannel), Mode=OneWay}"
                       Visibility="{x:Bind Not(ViewModel.IsLiveChannel), Mode=OneWay}">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto" />
@@ -247,7 +247,7 @@
                         Previous and next episode either side of the skips, as on the web: both slots stay while one has an
                         episode, so Play keeps the middle.
                     -->
-                    <StackPanel x:Name="Transport" Orientation="Horizontal" Spacing="{x:Bind TransportGap(Hud.IsCompact, Hud.IsTight, Hud.IsLive), Mode=OneWay}">
+                    <StackPanel x:Name="Transport" FlowDirection="LeftToRight" Orientation="Horizontal" Spacing="{x:Bind TransportGap(Hud.IsCompact, Hud.IsTight, Hud.IsLive), Mode=OneWay}">
                         <Grid Width="48" Visibility="{x:Bind ViewModel.ShowsEpisodeSlots, Mode=OneWay}">
                             <Button x:Name="PreviousEpisodeButton" Style="{StaticResource SiloHudTransportButtonStyle}"
                                     Command="{x:Bind ViewModel.PlayPreviousEpisodeCommand}" Visibility="{x:Bind ViewModel.HasPreviousEpisode, Mode=OneWay}"
@@ -314,7 +314,7 @@
                             Mute and the volume, which the mouse wheel changes too. Without room beside Mute the slider rises above it
                             on a pill, under the pointer or focus (PlayerPage.Volume.cs). Muted, it shows none and keeps the level.
                         -->
-                        <Grid x:Name="VolumeSlot" Background="Transparent" Visibility="{x:Bind ShowsInRail(ViewModel.Bar.Volume, Hud.IsCompact), Mode=OneWay}"
+                        <Grid x:Name="VolumeSlot" FlowDirection="LeftToRight" Background="Transparent" Visibility="{x:Bind ShowsInRail(ViewModel.Bar.Volume, Hud.IsCompact), Mode=OneWay}"
                               PointerEntered="OnVolumePointerEntered" PointerExited="OnVolumePointerExited" PointerCanceled="OnVolumePointerExited"
                               PointerWheelChanged="OnVolumeWheel" GotFocus="OnVolumeFocusChanged" LostFocus="OnVolumeFocusChanged">
                             <Grid.ColumnDefinitions>
@@ -805,7 +805,8 @@
                                                 <ColumnDefinition Width="Auto" />
                                             </Grid.ColumnDefinitions>
                                             <TextBlock Text="{x:Bind t:AppText.Get('web.player.controls.volume')}" Style="{StaticResource SiloHudMenuLabelTextStyle}" AutomationProperties.AccessibilityView="Raw" />
-                                            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" Background="Transparent" PointerWheelChanged="OnVolumeWheel">
+                                            <StackPanel Grid.Column="1" Orientation="Horizontal" FlowDirection="LeftToRight" Spacing="8"
+                                                        Background="Transparent" PointerWheelChanged="OnVolumeWheel">
                                                 <Button Style="{StaticResource SiloHudIconButtonStyle}" Command="{x:Bind ViewModel.ToggleMuteCommand}"
                                                         AutomationProperties.Name="{x:Bind MuteName(ViewModel.IsMuted), Mode=OneWay}">
                                                     <Grid>
@@ -1096,7 +1097,7 @@
                                AutomationProperties.Name="{x:Bind ViewModel.Party.ConnectionText, Mode=OneWay}" />
                 </StackPanel>
                 <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,8,0,0">
-                    <TextBlock Text="{x:Bind ViewModel.Party.Code, Mode=OneWay}" FontFamily="Cascadia Mono, Consolas" FontSize="18" FontWeight="SemiBold"
+                    <TextBlock Text="{x:Bind ViewModel.Party.Code, Mode=OneWay}" FlowDirection="LeftToRight" FontFamily="Cascadia Mono, Consolas" FontSize="18" FontWeight="SemiBold"
                                CharacterSpacing="50" Foreground="White" VerticalAlignment="Bottom" />
                     <TextBlock Text="{x:Bind ViewModel.Party.ViewersText, Mode=OneWay}" FontSize="12" Foreground="#80FFFFFF" VerticalAlignment="Bottom" Margin="0,0,0,2" />
                 </StackPanel>
@@ -1473,7 +1474,7 @@
                 </controls:FittingRow>
             </StackPanel>
 
-            <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+            <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center" FlowDirection="LeftToRight">
                 <Button Style="{StaticResource SiloPlayerIconButtonStyle}" Command="{x:Bind ViewModel.PlayPreviousEpisodeCommand}"
                         Visibility="{x:Bind ViewModel.HasPreviousEpisode, Mode=OneWay}" AutomationProperties.Name="{x:Bind t:AppText.Get('web.player.controls.previousEpisode')}"
                         ToolTipService.ToolTip="{x:Bind t:AppText.Get('web.player.controls.previousEpisode')}">
@@ -1527,11 +1528,11 @@
         </Grid>
 
         <!--
-            The bar's seek bar along its top edge right of the picture, the full player's own (thumb, picture and time under
+            The bar's seek bar along its top edge beside the picture, the full player's own (thumb, picture and time under
             the pointer, a seek on release, the arrow keys' steps). Outside the bar, whose rounded corners would cut off the
             bubble above it.
         -->
-        <controls:SeekBar x:Name="DockSeekBar" Canvas.ZIndex="4" VerticalAlignment="Top" Margin="178,-14,10,0"
+        <controls:SeekBar x:Name="DockSeekBar" FlowDirection="LeftToRight" Canvas.ZIndex="4" VerticalAlignment="Top" Margin="178,-14,10,0"
                           Visibility="{x:Bind ShowsDockSeekBar(IsDocked, ViewModel.IsChannel), Mode=OneWay}" AutomationProperties.Name="{x:Bind t:AppText.Get('web.player.seekBar.label')}"
                           Position="{x:Bind ViewModel.PositionSeconds, Mode=OneWay}"
                           Duration="{x:Bind ViewModel.DurationSeconds, Mode=OneWay}"

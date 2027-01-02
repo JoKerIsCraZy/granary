@@ -247,7 +247,7 @@ public sealed partial class AdminLibrariesView
         _dialog = dialog;
         try
         {
-            await dialog.ShowAsync();
+            await dialog.ShowLocalizedAsync();
             return confirmed && _active && ViewModel.Ready;
         }
         finally

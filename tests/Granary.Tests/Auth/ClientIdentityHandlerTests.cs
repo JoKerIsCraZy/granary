@@ -23,15 +23,16 @@ public sealed class ClientIdentityHandlerTests
         Assert.Equal(["en"], Languages(Sent()));
     }
 
-    [Fact]
-    public async Task TheLanguage_IsTheOneApplied()
+    [Theory]
+    [MemberData(nameof(WebCatalogFilesTests.Languages), MemberType = typeof(WebCatalogFilesTests))]
+    public async Task TheLanguage_IsTheOneApplied(string tag)
     {
-        using (AppText.Use(TextFixtures.Language("de")))
+        using (AppText.Use(TextLanguage.Load(tag)))
         {
             await SendAsync(toServer: true);
         }
 
-        Assert.Equal(["de"], Languages(Sent()));
+        Assert.Equal([tag], Languages(Sent()));
     }
 
     [Fact]

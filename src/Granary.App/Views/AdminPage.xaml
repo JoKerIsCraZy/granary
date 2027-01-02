@@ -34,7 +34,7 @@
                     <Button Style="{StaticResource SiloSettingsBackButtonStyle}" Padding="8,4" Click="OnBackClick"
                             AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.shell.sidebar.backToApp')}">
                         <StackPanel Orientation="Horizontal" Spacing="8">
-                            <FontIcon Glyph="&#xE72B;" FontSize="12" />
+                            <FontIcon Glyph="&#xE72B;" MirroredWhenRightToLeft="True" FontSize="12" />
                             <TextBlock Text="{x:Bind t:AppText.Get('web.admin.shell.sidebar.backToApp')}" FontSize="14" />
                         </StackPanel>
                     </Button>

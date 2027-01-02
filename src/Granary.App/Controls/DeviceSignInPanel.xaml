@@ -15,7 +15,7 @@
                 <Border CornerRadius="10" Background="White"
                         Visibility="{x:Bind ViewModel.HasCode, Mode=OneWay}"
                         Opacity="{x:Bind QrOpacity(ViewModel.IsOpened), Mode=OneWay}">
-                    <Image x:Name="QrImage" Stretch="Uniform"
+                    <Image x:Name="QrImage" FlowDirection="LeftToRight" Stretch="Uniform"
                            AutomationProperties.Name="{x:Bind t:AppText.Get('granary.signIn.device.qrImage')}" />
                 </Border>
             </Grid>
@@ -23,7 +23,7 @@
             <StackPanel Spacing="4" Visibility="{x:Bind ViewModel.HasCode, Mode=OneWay}">
                 <!-- "Or go to silo.example.org/activate and enter", the address brighter: its runs come from the code-behind (ShowGoTo). -->
                 <TextBlock x:Name="GoToText" Style="{StaticResource SiloAuthTextStyle}" TextAlignment="Center" />
-                <TextBlock Text="{x:Bind ViewModel.UserCode, Mode=OneWay}" IsTextSelectionEnabled="True" HorizontalAlignment="Center"
+                <TextBlock Text="{x:Bind ViewModel.UserCode, Mode=OneWay}" FlowDirection="LeftToRight" IsTextSelectionEnabled="True" HorizontalAlignment="Center"
                            FontFamily="Cascadia Mono, Consolas" FontSize="24" FontWeight="SemiBold" CharacterSpacing="120"
                            Foreground="{StaticResource SiloForegroundBrush}"
                            AutomationProperties.HelpText="{x:Bind t:AppText.Get('granary.signIn.device.code')}" />

@@ -69,8 +69,8 @@
                         FontFamily="{StaticResource SiloFontRegular}" Click="OnUnfoldClick" AutomationProperties.AccessibilityView="Raw">
                     <StackPanel Orientation="Horizontal" Spacing="4">
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                            <FontIcon Glyph="&#xE76B;" FontSize="9" />
-                            <FontIcon Glyph="&#xE76C;" FontSize="9" />
+                            <FontIcon Glyph="&#xE76B;" MirroredWhenRightToLeft="True" FontSize="9" />
+                            <FontIcon Glyph="&#xE76C;" MirroredWhenRightToLeft="True" FontSize="9" />
                         </StackPanel>
                         <TextBlock Text="{x:Bind t:AppText.Get('web.detail.missing.showAll')}" />
                     </StackPanel>

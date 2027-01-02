@@ -50,7 +50,7 @@ public sealed partial class ReportProblemPanel : UserControl
             };
             AutomationProperties.SetName(dialog, report.Title);
             report.PropertyChanged += CloseWhenDone;
-            await dialog.ShowAsync();
+            await dialog.ShowLocalizedAsync();
         }
         catch (Exception ex)
         {

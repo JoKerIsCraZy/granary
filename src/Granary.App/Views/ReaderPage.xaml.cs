@@ -44,6 +44,7 @@ public sealed partial class ReaderPage : Page, IArrivalFocus
     }
 
     public ReaderViewModel ViewModel => _vm;
+    public FlowDirection ReadingDirection(bool rtl) => rtl ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
     Control? IArrivalFocus.ArrivalFocus => Leave;
     private static Visibility Show(bool visible) => visible ? Visibility.Visible : Visibility.Collapsed;
     private static string T(string key) => AppText.Get($"web.reader.{key}");
@@ -408,8 +409,8 @@ public sealed partial class ReaderPage : Page, IArrivalFocus
                 break;
             case VirtualKey.PageUp: Turn(-1); break;
             case VirtualKey.PageDown: Turn(1); break;
-            case VirtualKey.Left: Turn(_vm.Settings.Rtl ? 1 : -1); break;
-            case VirtualKey.Right: Turn(_vm.Settings.Rtl ? -1 : 1); break;
+            case VirtualKey.Left: Turn(_vm.TurnsRightToLeft ? 1 : -1); break;
+            case VirtualKey.Right: Turn(_vm.TurnsRightToLeft ? -1 : 1); break;
             default: return;
         }
         e.Handled = true;

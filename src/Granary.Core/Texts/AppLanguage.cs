@@ -12,10 +12,10 @@ public static class AppLanguage
     public const string English = "en";
 
     // Where CLDR's likely subtags give Chinese the Traditional script (Intl.Locale.maximize, CLDR 48): there zh-XX is
-    // zh-Hant-XX, which Granary does not ship. UK, PZ and VD are old names of GB, PA and VN.
+    // zh-Hant-XX.
     private static readonly HashSet<string> TraditionalChineseRegions = new(StringComparer.OrdinalIgnoreCase)
     {
-        "AU", "BN", "GB", "GF", "HK", "ID", "MO", "PA", "PF", "PH", "SR", "TH", "TW", "US", "VN", "UK", "PZ", "VD",
+        "AU", "BN", "GB", "GF", "HK", "ID", "MO", "PA", "PF", "PH", "SR", "TH", "TW", "US", "VN",
     };
 
     // Language names a stored value may hold, as the web's canonicalLanguageTag reads them (lib/languageTags.ts).
@@ -42,9 +42,40 @@ public static class AppLanguage
         ("de", "Deutsch"),
         ("fr", "Français"),
         ("pt-BR", "Português (Brasil)"),
+        ("pt-PT", "Português (Portugal)"),
+        ("nl", "Nederlands"),
+        ("it", "Italiano"),
+        ("pl", "Polski"),
+        ("tr", "Türkçe"),
+        ("sv", "Svenska"),
+        ("da", "Dansk"),
+        ("nb", "Norsk bokmål"),
+        ("fi", "Suomi"),
+        ("cs", "Čeština"),
+        ("hr", "Hrvatski"),
+        ("hu", "Magyar"),
+        ("ro", "Română"),
+        ("sk", "Slovenčina"),
+        ("sl", "Slovenščina"),
+        ("ca", "Català"),
+        ("lt", "Lietuvių"),
+        ("lv", "Latviešu"),
+        ("et", "Eesti"),
+        ("id", "Bahasa Indonesia"),
+        ("ms", "Bahasa Melayu"),
+        ("vi", "Tiếng Việt"),
+        ("el", "Ελληνικά"),
+        ("bg", "Български"),
+        ("ru", "Русский"),
+        ("uk", "Українська"),
+        ("hi", "हिन्दी"),
+        ("th", "ไทย"),
         ("ja", "日本語"),
+        ("ko", "한국어"),
         ("zh-Hans", "简体中文"),
+        ("zh-Hant", "繁體中文"),
         ("ar", "العربية"),
+        ("he", "עברית"),
     ];
 
     /// <summary>The languages Silo's web ships and Granary has catalogs for, in the web's order (<c>SHIPPED_LANGUAGES</c>).</summary>
@@ -54,39 +85,43 @@ public static class AppLanguage
     public static string? Endonym(string tag) =>
         ShippedLanguages.FirstOrDefault(language => string.Equals(language.Tag, tag, StringComparison.Ordinal)).Endonym;
 
-    /// <summary>
-    /// The languages a user can get, as the web decides it (<c>hasCatalog</c>): each shipped language whose catalogs Granary
-    /// carries. Arabic is held back, as the web shows it right to left and Granary lays out only left to right; a debug
-    /// build still shows it with <c>--language ar</c>.
-    /// </summary>
-    public static IReadOnlyList<string> Enabled { get; } =
-        [.. Shipped.Where(tag => TextCatalog.Ships(tag) && !IsRightToLeft(tag))];
+    /// <summary>The picker offers a language once both its catalogs ship, in the web's order.</summary>
+    public static IReadOnlyList<string> Enabled { get; } = TextCatalog.AvailableLanguages(Shipped);
 
     /// <summary>
-    /// The shipped language a tag selects, or null: the one with the same language and script once both are filled in
-    /// with their likely script, so a regional tag gets its language (<c>es-MX</c> → <c>es</c>, <c>pt-PT</c> →
-    /// <c>pt-BR</c>) and Chinese follows its script (<c>zh-CN</c>, <c>zh-SG</c> → <c>zh-Hans</c>; <c>zh-TW</c> → none).
+    /// Match the language and likely script, preferring a matching region where available, as the web's
+    /// <c>matchShippedLanguage</c> does. Portuguese defaults to Brazil, Chinese follows the script and Norwegian
+    /// without a variety means Bokmål.
     /// </summary>
     public static string? Match(string? tag)
     {
-        if (string.IsNullOrEmpty(tag) || !TryParse(tag, out string language, out string? script, out string? region))
+        if (string.IsNullOrEmpty(tag) || Parse(tag, out string? script, out string? region) is not { } parts)
         {
             return null;
         }
-        string? likelyScript = script ?? LikelyScript(language, region);
-        return (language, likelyScript?.ToLowerInvariant()) switch
+        string language = parts[0] == "no" ? "nb" : parts[0];
+        if (language == "zh")
         {
-            ("en", "latn") => "en",
-            ("es", "latn") => "es",
-            ("de", "latn") => "de",
-            ("fr", "latn") => "fr",
-            ("pt", "latn") => "pt-BR",
-            ("ja", "jpan") => "ja",
-            ("zh", "hans") => "zh-Hans",
-            ("ar", "arab") => "ar",
-            _ => null,
-        };
+            script ??= region is not null && TraditionalChineseRegions.Contains(region) ? "Hant" : "Hans";
+            return script.ToLowerInvariant() switch
+            {
+                "hans" => "zh-Hans",
+                "hant" => "zh-Hant",
+                _ => null,
+            };
+        }
+        // Each remaining language ships in just one script. CLDR maximizes ms-CC to Arabic, not Latin.
+        string? shippedScript = ShippedScript(language);
+        if (shippedScript is null || (script is not null && !script.Equals(shippedScript, StringComparison.OrdinalIgnoreCase))
+            || (script is null && language == "ms" && region is "CC"))
+        {
+            return null;
+        }
+        return language == "pt" ? (region == "PT" ? "pt-PT" : "pt-BR") : language;
     }
+
+    /// <summary>The picker and startup match a profile's stored tag or language name the same way.</summary>
+    internal static string? MatchStored(string? stored) => Match(Canonical(stored));
 
     /// <summary>
     /// The language to show, highest precedence first: the profile's <c>ui.app_language</c> (<paramref name="stored"/>,
@@ -99,7 +134,7 @@ public static class AppLanguage
         bool IsEnabled(string? language) =>
             language == English || (language is not null && enabled.Contains(language, StringComparer.OrdinalIgnoreCase));
 
-        string? chosen = Match(Canonical(stored));
+        string? chosen = MatchStored(stored);
         if (IsEnabled(chosen))
         {
             return chosen!;
@@ -123,7 +158,7 @@ public static class AppLanguage
         }
         try
         {
-            return CultureInfo.GetCultureInfo(chosen.Replace('_', '-'));
+            return CultureInfo.GetCultureInfo(chosen);
         }
         catch (CultureNotFoundException)
         {
@@ -144,7 +179,7 @@ public static class AppLanguage
     }
 
     /// <summary>Whether a tag's language is written right to left, among the shipped ones (the web's <c>interfaceDirection</c>).</summary>
-    public static bool IsRightToLeft(string tag) => Match(tag) == "ar";
+    public static bool IsRightToLeft(string tag) => Match(tag) is "ar" or "he";
 
     // A stored value as the web reads it: trimmed, a language name taken for its tag, and only a two- or three-letter
     // language accepted.
@@ -155,36 +190,111 @@ public static class AppLanguage
             return null;
         }
         string trimmed = (LanguageNames.TryGetValue(stored.Trim(), out string? named) ? named : stored).Trim();
-        return TryParse(trimmed, out string language, out _, out _) && language.Length is 2 or 3 ? trimmed : null;
+        var parts = Parse(trimmed, out _, out _);
+        return parts is not null && parts[0].Length is 2 or 3 ? string.Join('-', parts) : null;
     }
 
-    private static string? LikelyScript(string language, string? region) => language switch
+    // The two- and three-letter aliases Intl.Locale maps to shipped languages (CLDR 48). Matching runs before
+    // the first window opens, so keep this independent of the installed cultures and avoid enumerating them.
+    private static string PrimaryLanguage(string code) => code switch
     {
-        "en" or "es" or "de" or "fr" or "pt" => "Latn",
+        "ara" or "arb" => "ar",
+        "bul" => "bg",
+        "cat" => "ca",
+        "ces" or "cze" => "cs",
+        "dan" => "da",
+        "deu" or "ger" => "de",
+        "ell" or "gre" => "el",
+        "eng" => "en",
+        "spa" => "es",
+        "ekk" or "est" => "et",
+        "fin" => "fi",
+        "fra" or "fre" => "fr",
+        "heb" or "iw" => "he",
+        "hin" => "hi",
+        "hrv" or "scr" => "hr",
+        "hun" => "hu",
+        "in" or "ind" => "id",
+        "ita" => "it",
+        "jpn" => "ja",
+        "kor" => "ko",
+        "lit" => "lt",
+        "lav" or "lvs" => "lv",
+        "may" or "msa" or "zsm" => "ms",
+        "nob" => "nb",
+        "dut" or "nld" => "nl",
+        "nor" => "no",
+        "pol" => "pl",
+        "por" => "pt",
+        "mo" or "mol" or "ron" or "rum" => "ro",
+        "rus" => "ru",
+        "slk" or "slo" => "sk",
+        "slv" => "sl",
+        "swe" => "sv",
+        "tha" => "th",
+        "tur" => "tr",
+        "ukr" => "uk",
+        "vie" => "vi",
+        "chi" or "cmn" or "zho" => "zh",
+        _ => code,
+    };
+
+    // Region aliases that affect which catalog Intl.Locale selects, including numeric region codes.
+    private static string Region(string code) => code switch
+    {
+        "620" => "PT",
+        "166" => "CC",
+        "036" => "AU",
+        "096" => "BN",
+        "826" or "UK" => "GB",
+        "254" => "GF",
+        "344" => "HK",
+        "360" => "ID",
+        "446" => "MO",
+        "591" or "PZ" => "PA",
+        "258" => "PF",
+        "608" => "PH",
+        "740" => "SR",
+        "764" => "TH",
+        "158" => "TW",
+        "840" => "US",
+        "704" or "VD" => "VN",
+        _ => code,
+    };
+
+    private static string? ShippedScript(string language) => language switch
+    {
+        "en" or "es" or "de" or "fr" or "pt" or "nl" or "it" or "pl" or "tr" or "sv" or "da" or "nb"
+            or "fi" or "cs" or "hr" or "hu" or "ro" or "sk" or "sl" or "ca" or "lt" or "lv" or "et"
+            or "id" or "ms" or "vi" => "Latn",
+        "bg" or "ru" or "uk" => "Cyrl",
+        "el" => "Grek",
+        "hi" => "Deva",
+        "th" => "Thai",
         "ja" => "Jpan",
+        "ko" => "Kore",
         "ar" => "Arab",
-        "zh" => region is not null && TraditionalChineseRegions.Contains(region) ? "Hant" : "Hans",
+        "he" => "Hebr",
         _ => null,
     };
 
     // A BCP 47 tag as Intl.Locale takes it ('_' read as '-'): a language, then an optional script and region, then
     // variants, extensions and private use, which matching ignores. A malformed tag selects nothing, as Intl.Locale
     // refuses it.
-    private static bool TryParse(string tag, out string language, out string? script, out string? region)
+    private static string[]? Parse(string tag, out string? script, out string? region)
     {
-        language = "";
         script = null;
         region = null;
         string[] parts = tag.Replace('_', '-').Split('-');
         if (parts.Any(part => part.Length is 0 or > 8 || !part.All(char.IsAsciiLetterOrDigit)))
         {
-            return false;
+            return null;
         }
         if (parts[0].Length is not (>= 2 and <= 3) and not (>= 5 and <= 8) || !parts[0].All(char.IsAsciiLetter))
         {
-            return false;
+            return null;
         }
-        language = parts[0].ToLowerInvariant();
+        parts[0] = PrimaryLanguage(parts[0].ToLowerInvariant());
         int next = 1;
         if (next < parts.Length && parts[next].Length == 4 && parts[next].All(char.IsAsciiLetter))
         {
@@ -192,9 +302,10 @@ public static class AppLanguage
         }
         if (next < parts.Length && IsRegion(parts[next]))
         {
-            region = parts[next++];
+            region = Region(parts[next].ToUpperInvariant());
+            parts[next++] = region;
         }
-        return IsWellFormedRest(parts.AsSpan(next));
+        return IsWellFormedRest(parts.AsSpan(next)) ? parts : null;
     }
 
     // What follows the region: variants, each once; then extensions, each a singleton that comes once with at least one

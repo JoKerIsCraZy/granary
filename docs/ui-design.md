@@ -2098,12 +2098,16 @@ entry is chosen, and a controller's bumpers, which go from the chosen entry, do 
   formats; Granary has its Language and Date & time groups, so the page's line is the settings manifest's own ("Language
   of the app's menus, buttons and messages. Separate from the audio, subtitle and metadata languages."). Language: "The language this app
   uses, saved for the active profile. Match device follows your PC's language." (the web says browser), with App
-  language, a select of Match device, then each language Granary offers by its own name, in the web's order: English,
-  Español, Deutsch, Français, Português (Brasil), 日本語, 简体中文. A language another Silo app chose that Granary does not
-  offer (Arabic, which needs a right-to-left layout, or one Silo does not ship) stays listed under its name, after Match
-  device, so saving here never clears it, with "This language isn't available in Granary yet, so Granary follows your
-  device." under the select. The select is off until the profile's choice is read, which the page reads again each time
-  it shows, coming back from another settings page too. A choice saves at once for the profile, as the web's does, and
+  language, a select of Match device, then all 39 web locales by their own names in Silo's order. Arabic and Hebrew
+  mirror the interface after restart. The sidebar moves to the right and the arrow keys follow it. Back and next
+  arrows mirror too, with the screen reader announcing the direction of the carousel arrows. A sideways wheel tilt
+  and the right stick scroll towards the side they point to. The D-pad follows the focused slider's own direction.
+  Video, playback controls, book page images, QR codes, addresses, log paths, JSON and the mpv configuration keep
+  their original direction. A stored tag outside the list stays selected after Match device, so saving here never
+  clears it. A tag like `zh-TW` uses Traditional Chinese. Only a tag with no match shows "This language isn't
+  available in Granary yet, so Granary follows your device." The select stays off until the page reads the profile’s
+  choice. It reads the setting again each time the page opens, including
+  when returning from another settings page. A choice saves at once for the profile, as the web's does, and
   this PC's own value is cleared after it; while it saves the select stays on and keeps the keyboard, and another choice
   goes back (one at a time, as on the web). Granary loads its texts as it starts, so while the next start would show
   another language, or other dates and numbers, than this run, "Applies after a restart." stands under the select (the
@@ -2747,8 +2751,10 @@ edited or deleted only with its version. The page can follow the next chapter of
 Text uses light, sepia or dark paper. Choose a reading profile or adjust font, size, spacing, width, brightness,
 direction, writing mode, spread and scrolling. The reading ruler can be dragged or moved with Up and Down.
 Windows voices can read a selection or the remaining chapter. PDF and comic pages are images, without text
-search or speech. Page Up and Page Down turn pages. Left and Right follow reading direction. Back returns to
-the previous page. An unsupported, encrypted or damaged file offers a retry and alternate versions when available.
+search or speech. Page Up and Page Down turn pages. Left and Right, the page arrows and the progress slider
+follow the book's reading direction, even when the interface reads the other way. Vertical text advances to the
+left. This writing mode leaves PDF and comic page turns alone. Back returns to the previous page. An unsupported,
+encrypted or damaged file offers a retry and alternate versions when available.
 
 ## Player
 

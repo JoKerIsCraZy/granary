@@ -12,6 +12,7 @@ release's section is what its update says it changes (docs/release.md).
 
 ### Added
 
+- **App language** now offers all 39 Silo Web language options, including right-to-left layouts for Arabic and Hebrew.
 - **Settings → Playback → Sound:** choose the output device, stereo, 5.1 or 7.1, surround passthrough for a receiver or
   soundbar, and exclusive mode.
 - **Countdown to the next episode:** choose how long it runs, from 5 to 30 seconds (Settings → Playback).

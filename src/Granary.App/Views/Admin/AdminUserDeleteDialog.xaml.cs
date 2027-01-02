@@ -43,7 +43,7 @@ public sealed partial class AdminUserDeleteDialog : ContentDialog
         AdminInlines.Fill(ConfirmLabel, "web.admin.users.deleteDialog.confirmLabel", ("username", ViewModel.Account?.Username ?? ""));
         AdminInlines.Fill(DisableHint, "web.admin.users.deleteDialog.disableHint");
         XamlRoot = root;
-        await ShowAsync();
+        await this.ShowLocalizedAsync();
         return Outcome;
     }
 

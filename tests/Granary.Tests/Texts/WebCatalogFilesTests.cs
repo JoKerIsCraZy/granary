@@ -1,5 +1,6 @@
 using System.Text;
 using System.Text.Json;
+using Granary.Core.Texts;
 
 namespace Granary.Tests.Texts;
 
@@ -13,7 +14,7 @@ public sealed class WebCatalogFilesTests
     private const string Catalogs = "src/Granary.Core/Texts/Catalogs";
 
     /// <summary>The languages Silo's web ships (silo-server <c>web/src/lib/appLocale.ts</c>, <c>SHIPPED_LANGUAGES</c>).</summary>
-    private static readonly string[] Tags = ["en", "de", "es", "fr", "pt-BR", "ja", "zh-Hans", "ar"];
+    private static readonly string[] Tags = [.. AppLanguage.Shipped];
 
     // The element types of a compiled FormatJS message.
     private const int Literal = 0;
@@ -82,9 +83,19 @@ public sealed class WebCatalogFilesTests
 
         Assert.StartsWith("{\n", text, StringComparison.Ordinal);
         Assert.EndsWith("\n}\n", text, StringComparison.Ordinal);
-        Assert.All(catalog.RootElement.EnumerateObject(),
-            member => Assert.Contains($"\n  \"{member.Name}\": ", text, StringComparison.Ordinal));
-        Assert.All(text.Split('\n'), line => Assert.Equal(0, (line.Length - line.TrimStart(' ').Length) % 2));
+        // Walk the keys in file order so each catalog is scanned just once for indentation.
+        int start = 0;
+        foreach (var member in catalog.RootElement.EnumerateObject())
+        {
+            string prefix = $"\n  \"{member.Name}\": ";
+            int index = text.IndexOf(prefix, start, StringComparison.Ordinal);
+            Assert.True(index >= 0, $"Expected two spaces before {member.Name}");
+            start = index + prefix.Length;
+        }
+        foreach (var line in text.AsSpan().EnumerateLines())
+        {
+            Assert.Equal(0, (line.Length - line.TrimStart(' ').Length) % 2);
+        }
     }
 
     [Theory]

@@ -309,7 +309,7 @@
                                      Visibility="{x:Bind ViewModel.ShowsAllLinkAtFirstRows, Mode=OneWay}" AutomationProperties.AutomationId="SearchShowAllFirst">
                         <StackPanel Orientation="Horizontal" Spacing="6">
                             <TextBlock Text="{x:Bind t:AppText.Get('web.search.results.showAll')}" />
-                            <FontIcon Glyph="&#xE72A;" FontSize="14" AutomationProperties.AccessibilityView="Raw" />
+                            <FontIcon Glyph="&#xE72A;" MirroredWhenRightToLeft="True" FontSize="14" AutomationProperties.AccessibilityView="Raw" />
                         </StackPanel>
                     </HyperlinkButton>
                 </Grid>
@@ -387,7 +387,7 @@
                                      Visibility="{x:Bind ViewModel.ShowsAllLinkAtMoreRows, Mode=OneWay}" AutomationProperties.AutomationId="SearchShowAllMore">
                         <StackPanel Orientation="Horizontal" Spacing="6">
                             <TextBlock Text="{x:Bind t:AppText.Get('web.search.results.showAll')}" />
-                            <FontIcon Glyph="&#xE72A;" FontSize="14" AutomationProperties.AccessibilityView="Raw" />
+                            <FontIcon Glyph="&#xE72A;" MirroredWhenRightToLeft="True" FontSize="14" AutomationProperties.AccessibilityView="Raw" />
                         </StackPanel>
                     </HyperlinkButton>
                 </Grid>

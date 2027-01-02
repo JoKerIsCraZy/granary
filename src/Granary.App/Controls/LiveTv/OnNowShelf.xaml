@@ -27,12 +27,12 @@
             <!-- For the mouse: touch and touchpads scroll the row itself, and the arrow keys go through its cards. -->
             <StackPanel x:Name="Arrows" Grid.Column="2" Orientation="Horizontal" Spacing="4" Visibility="Collapsed">
                 <Button x:Name="PreviousButton" Style="{StaticResource SiloTvButtonStyle}" Width="36" Height="36" IsTabStop="False" Click="OnPreviousClick"
-                        AutomationProperties.Name="{x:Bind t:AppText.Get('web.common.ui.carousel.scrollLeft')}">
-                    <FontIcon Glyph="&#xE76B;" FontSize="14" />
+                        AutomationProperties.Name="{x:Bind t:AppText.InReadingOrder('web.common.ui.carousel.scrollLeft', 'web.common.ui.carousel.scrollRight')}">
+                    <FontIcon Glyph="&#xE76B;" MirroredWhenRightToLeft="True" FontSize="14" />
                 </Button>
                 <Button x:Name="NextButton" Style="{StaticResource SiloTvButtonStyle}" Width="36" Height="36" IsTabStop="False" Click="OnNextClick"
-                        AutomationProperties.Name="{x:Bind t:AppText.Get('web.common.ui.carousel.scrollRight')}">
-                    <FontIcon Glyph="&#xE76C;" FontSize="14" />
+                        AutomationProperties.Name="{x:Bind t:AppText.InReadingOrder('web.common.ui.carousel.scrollRight', 'web.common.ui.carousel.scrollLeft')}">
+                    <FontIcon Glyph="&#xE76C;" MirroredWhenRightToLeft="True" FontSize="14" />
                 </Button>
             </StackPanel>
         </Grid>

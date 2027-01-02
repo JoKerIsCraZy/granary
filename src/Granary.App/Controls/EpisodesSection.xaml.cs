@@ -67,7 +67,8 @@ public sealed partial class EpisodesSection : UserControl
     }
 
     // Static because x:Bind passes it the empty label of a range that is not there, whose button is only an arrow then.
-    public static string RangeName(string label, string arrowKey) => label.Length > 0 ? label : AppText.Get(arrowKey);
+    public static string RangeName(string label, string leftToRightKey, string rightToLeftKey) =>
+        label.Length > 0 ? label : AppText.InReadingOrder(leftToRightKey, rightToLeftKey);
 
     // The page is followed while the section shows: a page left keeps no handler of it.
     private void OnLoaded(object sender, RoutedEventArgs e)

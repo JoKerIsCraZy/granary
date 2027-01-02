@@ -79,10 +79,10 @@ public sealed partial class AccessibilitySettingsViewModel : ObservableObject, I
     public bool LoadFailed => _setting.State == AppLanguageState.Unavailable;
 
     /// <summary>
-    /// Under the select when the profile's language is one Granary does not offer, as the web's note for a language it lacks;
-    /// empty otherwise.
+    /// As on the web, only warn if the stored choice cannot select a language. A regional tag such as zh-TW
+    /// keeps its own entry in the picker while using the zh-Hant catalog.
     /// </summary>
-    public string UnavailableNote => _setting.Stored is { } stored && !Offered(stored)
+    public string UnavailableNote => _setting.Stored is { } stored && !Offered(AppLanguage.MatchStored(stored))
         ? AppText.Get("granary.settings.accessibility.appLanguageUnavailable")
         : "";
 
@@ -128,7 +128,7 @@ public sealed partial class AccessibilitySettingsViewModel : ObservableObject, I
     private Task RetryAsync() => LoadAsync();
 
     // A stored tag counts as offered only as written, as the web's picker compares it.
-    private static bool Offered(string tag) => AppLanguage.Enabled.Contains(tag, StringComparer.Ordinal);
+    private static bool Offered(string? tag) => tag is not null && AppLanguage.Enabled.Contains(tag, StringComparer.Ordinal);
 
     // A stored tag Granary does not offer stays listed under its name, so saving here never clears another app's choice.
     private static IReadOnlyList<SettingChoice> ChoicesFor(string? stored)

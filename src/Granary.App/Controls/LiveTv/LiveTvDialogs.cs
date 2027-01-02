@@ -77,7 +77,7 @@ internal static class LiveTvDialogs
     {
         try
         {
-            await dialog.ShowAsync();
+            await dialog.ShowLocalizedAsync();
         }
         catch (Exception ex) when (ex is InvalidOperationException or COMException)
         {

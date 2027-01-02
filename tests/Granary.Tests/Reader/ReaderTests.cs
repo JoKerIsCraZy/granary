@@ -153,6 +153,25 @@ public sealed partial class ReaderTests
         }
     }
 
+    [Theory]
+    [InlineData("1", true)]
+    [InlineData("2", false)]
+    public async Task PageTurnsFollowTheReadingDirectionAndVerticalWritingOnlyAffectsText(string fileId, bool verticalTurnsLeft)
+    {
+        _server.Map(Root + "files/2/read",
+            _ => new HttpResponseMessage(HttpStatusCode.OK) { Content = new ByteArrayContent("%PDF-1.7"u8.ToArray()) });
+        var vm = await OpenAsync(fileId);
+        Assert.False(vm.TurnsRightToLeft);
+
+        Assert.PropertyChanged(vm, nameof(vm.TurnsRightToLeft), () => vm.ChangeSettings(vm.Settings with { Rtl = true }));
+        Assert.True(vm.TurnsRightToLeft);
+        vm.ChangeSettings(vm.Settings with { Rtl = false, WritingMode = "vertical-rl" });
+        Assert.Equal(verticalTurnsLeft, vm.TurnsRightToLeft);
+        vm.ChangeSettings(vm.Settings with { WritingMode = "horizontal-tb" });
+        Assert.False(vm.TurnsRightToLeft);
+        await vm.CloseAsync();
+    }
+
     [Fact]
     public async Task MerelyOpeningAndClosingNeverOverwritesAStoredPosition()
     {

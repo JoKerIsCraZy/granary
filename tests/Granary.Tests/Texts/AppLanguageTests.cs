@@ -11,7 +11,13 @@ namespace Granary.Tests.Texts;
 /// </summary>
 public sealed class AppLanguageTests
 {
-    private static readonly string[] AllEnabled = ["en", "es", "de", "fr", "pt-BR", "ja", "zh-Hans", "ar"];
+    private static readonly string[] AllEnabled =
+    [
+        "en", "es", "de", "fr", "pt-BR", "pt-PT", "nl", "it", "pl", "tr",
+        "sv", "da", "nb", "fi", "cs", "hr", "hu", "ro", "sk", "sl",
+        "ca", "lt", "lv", "et", "id", "ms", "vi", "el", "bg", "ru",
+        "uk", "hi", "th", "ja", "ko", "zh-Hans", "zh-Hant", "ar", "he",
+    ];
 
     [Theory]
     [InlineData("en", "en")]
@@ -19,14 +25,51 @@ public sealed class AppLanguageTests
     [InlineData("en-GB", "en")]
     [InlineData("EN-us", "en")]
     [InlineData("en_US", "en")]
+    [InlineData("eng-GB", "en")]
+    [InlineData("ger-CH", "de")]
+    [InlineData("heb-IL", "he")]
+    [InlineData("arb-EG", "ar")]
+    [InlineData("may-MY", "ms")]
+    [InlineData("nob-NO", "nb")]
+    [InlineData("nor", "nb")]
+    [InlineData("mo-MD", "ro")]
     [InlineData("es-MX", "es")]
     [InlineData("es-419", "es")]
     [InlineData("de-AT", "de")]
     [InlineData("fr-CA", "fr")]
     [InlineData("pt", "pt-BR")]
-    [InlineData("pt-PT", "pt-BR")]
+    [InlineData("pt-PT", "pt-PT")]
     [InlineData("pt-BR", "pt-BR")]
     [InlineData("pt_br", "pt-BR")]
+    [InlineData("pt-AO", "pt-BR")]
+    [InlineData("pt_Latn_PT", "pt-PT")]
+    [InlineData("pt-620", "pt-PT")]
+    [InlineData("por-PT", "pt-PT")]
+    [InlineData("zh-TW", "zh-Hant")]
+    [InlineData("zh-158", "zh-Hant")]
+    [InlineData("cmn-Hant", "zh-Hant")]
+    [InlineData("chi-HK", "zh-Hant")]
+    [InlineData("zho-Hans-TW", "zh-Hans")]
+    [InlineData("zh-HK", "zh-Hant")]
+    [InlineData("zh-MO", "zh-Hant")]
+    [InlineData("zh-Hant", "zh-Hant")]
+    [InlineData("zh-Hant-CN", "zh-Hant")]
+    [InlineData("zh-US", "zh-Hant")]
+    [InlineData("ms-Latn-CC", "ms")]
+    [InlineData("pt-pt", "pt-PT")]
+    [InlineData("it", "it")]
+    [InlineData("ko-KR", "ko")]
+    [InlineData("nb-NO", "nb")]
+    [InlineData("no", "nb")]
+    [InlineData("no-NO", "nb")]
+    [InlineData("iw-IL", "he")]
+    [InlineData("in-ID", "id")]
+    [InlineData("he-IL", "he")]
+    [InlineData("hi-IN", "hi")]
+    [InlineData("uk-UA", "uk")]
+    [InlineData("el-GR", "el")]
+    [InlineData("ru-RU", "ru")]
+    [InlineData("th-TH", "th")]
     [InlineData("ja-JP", "ja")]
     [InlineData("ar-EG", "ar")]
     [InlineData("zh", "zh-Hans")]
@@ -48,16 +91,17 @@ public sealed class AppLanguageTests
     }
 
     [Theory]
-    [InlineData("zh-TW")]
-    [InlineData("zh-HK")]
-    [InlineData("zh-MO")]
-    [InlineData("zh-Hant")]
-    [InlineData("zh-Hant-CN")]
-    [InlineData("zh-US")]
+    [InlineData("nn-NO")]
+    [InlineData("ko-Latn")]
+    [InlineData("pl-Cyrl")]
+    [InlineData("ms-cc")]
+    [InlineData("ms-166")]
+    [InlineData("ara-Latn")]
+    [InlineData("cmn-Latn")]
+    [InlineData("nno-NO")]
+    [InlineData("he-Latn")]
     [InlineData("ja-Latn")]
     [InlineData("ar-Latn")]
-    [InlineData("it")]
-    [InlineData("ko-KR")]
     [InlineData("zh-CHS")]
     [InlineData("x-foo")]
     [InlineData("")]
@@ -106,13 +150,13 @@ public sealed class AppLanguageTests
     [Fact]
     public void WithoutOne_TheFirstWindowsLanguageThatMatches_Wins()
     {
-        Assert.Equal("de", AppLanguage.Resolve(null, ["ko-KR", "de-DE", "fr-FR"], AllEnabled));
+        Assert.Equal("de", AppLanguage.Resolve(null, ["is-IS", "de-DE", "fr-FR"], AllEnabled));
     }
 
     [Fact]
     public void AnUnmatchedProfileLanguage_FollowsWindows()
     {
-        Assert.Equal("ja", AppLanguage.Resolve("zh-TW", ["ja-JP"], AllEnabled));
+        Assert.Equal("ja", AppLanguage.Resolve("nn-NO", ["ja-JP"], AllEnabled));
     }
 
     [Fact]
@@ -133,25 +177,27 @@ public sealed class AppLanguageTests
     [Fact]
     public void NothingThatMatches_IsEnglish()
     {
-        Assert.Equal("en", AppLanguage.Resolve(null, ["ko-KR", "zh-TW"], AllEnabled));
+        Assert.Equal("en", AppLanguage.Resolve(null, ["is-IS", "nn-NO"], AllEnabled));
         Assert.Equal("en", AppLanguage.Resolve(null, [], []));
     }
 
     [Fact]
-    public void EveryLanguageWhoseCatalogsShip_IsEnabled_ButArabic_UntilGranaryLaysOutRightToLeft()
+    public void EveryShippedLanguage_IsEnabled_AndRoundTripsThroughThePicker()
     {
-        // The web offers a language once its catalog has shipped (appLocale.ts, hasCatalog); Granary has every one, and
-        // holds back Arabic, which the web shows right to left.
-        Assert.Equal(["en", "es", "de", "fr", "pt-BR", "ja", "zh-Hans"], AppLanguage.Enabled);
-        Assert.Equal("de", AppLanguage.Resolve("de", ["fr-FR"], AppLanguage.Enabled));
-        Assert.Equal("ja", AppLanguage.Resolve(null, ["ja-JP", "fr-FR"], AppLanguage.Enabled));
+        Assert.Equal(AllEnabled, AppLanguage.Enabled);
+        foreach (string language in AllEnabled)
+        {
+            Assert.Equal(language, AppLanguage.Match(language));
+            Assert.Equal(language, AppLanguage.Resolve(language, ["en-US"], AppLanguage.Enabled));
+            Assert.Equal(language, AppLanguage.Resolve(null, [language, "en-US"], AppLanguage.Enabled));
+            Assert.False(string.IsNullOrWhiteSpace(AppLanguage.Endonym(language)));
+        }
     }
 
     [Fact]
-    public void Arabic_ChosenOrFromWindows_FollowsTheNextLanguage()
+    public void ATraditionalChineseChoice_SelectsTheTraditionalCatalog()
     {
-        Assert.Equal("fr", AppLanguage.Resolve("ar", ["ar-EG", "fr-FR"], AppLanguage.Enabled));
-        Assert.Equal("en", AppLanguage.Resolve(null, ["ar-SA"], AppLanguage.Enabled));
+        Assert.Equal("zh-Hant", AppLanguage.Resolve("Chinese (Traditional)", ["zh-CN"], AppLanguage.Enabled));
     }
 
     [Fact]
@@ -166,6 +212,12 @@ public sealed class AppLanguageTests
     [InlineData("de", "Deutsch")]
     [InlineData("fr", "Français")]
     [InlineData("pt-BR", "Português (Brasil)")]
+    [InlineData("pt-PT", "Português (Portugal)")]
+    [InlineData("nb", "Norsk bokmål")]
+    [InlineData("zh-Hant", "繁體中文")]
+    [InlineData("he", "עברית")]
+    [InlineData("ko", "한국어")]
+    [InlineData("hi", "हिन्दी")]
     [InlineData("ja", "日本語")]
     [InlineData("zh-Hans", "简体中文")]
     [InlineData("ar", "العربية")]
@@ -179,7 +231,7 @@ public sealed class AppLanguageTests
     [Theory]
     [InlineData("es-MX")]
     [InlineData("pt")]
-    [InlineData("it")]
+    [InlineData("nn")]
     [InlineData("")]
     public void ATagThatIsNoShippedLanguage_HasNoEndonym(string tag)
     {
@@ -190,8 +242,10 @@ public sealed class AppLanguageTests
     [InlineData("ar", true)]
     [InlineData("ar-SA", true)]
     [InlineData("en", false)]
-    [InlineData("he", false)]
-    public void OnlyArabic_IsWrittenRightToLeft(string tag, bool expected)
+    [InlineData("he", true)]
+    [InlineData("he-IL", true)]
+    [InlineData("fa", false)]
+    public void ArabicAndHebrew_AreWrittenRightToLeft(string tag, bool expected)
     {
         // Among the shipped languages; the web's interfaceDirection.
         Assert.Equal(expected, AppLanguage.IsRightToLeft(tag));
@@ -208,6 +262,12 @@ public sealed class AppLanguageTests
     [InlineData("de", "de", "en-US", "de")]
     [InlineData("en", "en-GB", "de-DE", "en-GB")]
     [InlineData("pt-BR", "pt", "en-US", "pt")]
+    [InlineData("pt-PT", "pt-PT", "pt-BR", "pt-PT")]
+    [InlineData("pt-PT", "por-620", "pt-BR", "pt-PT")]
+    [InlineData("zh-Hant", "zh-TW", "zh-CN", "zh-TW")]
+    [InlineData("zh-Hant", "cmn-TW", "zh-CN", "zh-TW")]
+    [InlineData("zh-Hant", "zh-344", "zh-CN", "zh-HK")]
+    [InlineData("de", "ger-CH", "en-US", "de-CH")]
     // A stored tag that did not pick the language (not enabled) leaves Windows' format.
     [InlineData("en", "fr", "de-DE", "de-DE")]
     public void DatesAndNumbers_FollowWindowsFormat_UnlessALanguageOfAnotherWasChosen(

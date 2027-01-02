@@ -261,7 +261,7 @@ public sealed partial class AdminRequestsView : UserControl
         _dialog = dialog;
         try
         {
-            return await dialog.ShowAsync();
+            return await dialog.ShowLocalizedAsync();
         }
         finally
         {

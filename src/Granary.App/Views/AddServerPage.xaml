@@ -42,7 +42,7 @@
             </StackPanel>
 
             <StackPanel Spacing="16">
-                <TextBox x:Name="AddressBox" Header="{x:Bind t:AppText.Get('granary.addServer.address')}"
+                <TextBox x:Name="AddressBox" FlowDirection="LeftToRight" Header="{x:Bind t:AppText.Get('granary.addServer.address')}"
                          PlaceholderText="{x:Bind t:AppText.Get('granary.addServer.addressPlaceholder')}"
                          Style="{StaticResource SiloAuthTextBoxStyle}" InputScope="Url" KeyDown="OnAddressKeyDown"
                          Text="{x:Bind ViewModel.Address, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
@@ -88,7 +88,7 @@
                                                     </StackPanel>
                                                     <ProgressRing Grid.Column="2" Width="16" Height="16" IsActive="{x:Bind IsConnecting}"
                                                                   Visibility="{x:Bind IsConnecting}" />
-                                                    <FontIcon Grid.Column="2" Glyph="&#xE76C;" FontSize="12" Foreground="{StaticResource SiloMutedBrush}"
+                                                    <FontIcon Grid.Column="2" Glyph="&#xE76C;" MirroredWhenRightToLeft="True" FontSize="12" Foreground="{StaticResource SiloMutedBrush}"
                                                               Visibility="{x:Bind views:AddServerPage.Unless(IsConnecting)}" />
                                                 </Grid>
                                             </Button>

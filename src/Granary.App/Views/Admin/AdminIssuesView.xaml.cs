@@ -128,7 +128,7 @@ public sealed partial class AdminIssuesView : UserControl
                 warning.Visibility = tooLong ? Visibility.Visible : Visibility.Collapsed;
                 dialog.IsPrimaryButtonEnabled = !tooLong;
             };
-            if (await dialog.ShowAsync() == ContentDialogResult.Primary && ReferenceEquals(thread, ViewModel.Thread))
+            if (await dialog.ShowLocalizedAsync() == ContentDialogResult.Primary && ReferenceEquals(thread, ViewModel.Thread))
             {
                 await ViewModel.ChangeStatusAsync(status, note.Text);
             }

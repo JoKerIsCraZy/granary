@@ -64,7 +64,7 @@ $TagPattern = '\A[a-z]{2,3}(?:-[A-Za-z0-9]{2,8}){0,2}\z'
 $KeyPattern = '\A[a-z][A-Za-z0-9_]*(?:\.[a-z0-9][A-Za-z0-9_]*)*\z'
 # What -Commit may name for git: no option, no space, nothing git reads as a path or a revision range.
 $RevisionPattern = '\A[A-Za-z0-9][A-Za-z0-9._/-]{0,199}\z'
-# Today the largest file, Arabic, is 4.4 MB.
+# Allow space for the untrimmed catalogs to grow.
 $MaxFileBytes = 32MB
 
 $Utf8NoBom = New-Object System.Text.UTF8Encoding $false
@@ -137,7 +137,7 @@ namespace GranaryWebTexts
         }
 
         // The members of catalog whose names are in keys, in ordinal order, as a file's text.
-        public static string Trim(JsonObjectValue catalog, string[] keys)
+        public static string Trim(JsonObjectValue catalog, string[] keys, List<string> missing)
         {
             Dictionary<string, object> byName = new Dictionary<string, object>(StringComparer.Ordinal);
             foreach (KeyValuePair<string, object> member in catalog.Members) byName[member.Key] = member.Value;
@@ -148,6 +148,7 @@ namespace GranaryWebTexts
             {
                 object value;
                 if (byName.TryGetValue(key, out value)) trimmed.Add(key, value);
+                else missing.Add(key);
             }
             return Write(trimmed);
         }
@@ -603,9 +604,9 @@ function Invoke-Git {
     param([Parameter(Mandatory)][string]$Folder, [Parameter(Mandatory)][string]$Arguments, [Parameter(Mandatory)][string]$What)
     # git.exe itself: a git.cmd would run through cmd.exe, which takes the ^ of ^{commit} for its own.
     $git = Get-Command git -CommandType Application -ErrorAction SilentlyContinue |
-        Where-Object { $_.Extension -eq '.exe' } | Select-Object -First 1
+        Where-Object { [IO.Path]::DirectorySeparatorChar -eq '/' -or $_.Extension -eq '.exe' } | Select-Object -First 1
     if (-not $git) {
-        throw '-SourceDir reads the files with git, and there is no git.exe on the PATH.'
+        throw '-SourceDir reads the files with git, and there is no git executable on the PATH.'
     }
     $info = New-Object System.Diagnostics.ProcessStartInfo
     $info.FileName = $git.Path
@@ -718,7 +719,8 @@ elseif ($source) {
 # Every file is fetched, checked and read before anything is written.
 $client = $null
 $hashes = [ordered]@{}
-$catalogs = @{}
+# Keep only the trimmed output across languages. Each complete web catalog is much larger.
+$outputs = [ordered]@{}
 try {
     foreach ($tag in $tags) {
         $relative = "$($lock.Path)/$tag.json"
@@ -737,10 +739,20 @@ try {
         }
         $hashes[$tag] = $sha
         try {
-            $catalogs[$tag] = [GranaryWebTexts.CatalogJson]::ParseObject($Utf8Strict.GetString($bytes))
+            $catalog = [GranaryWebTexts.CatalogJson]::ParseObject($Utf8Strict.GetString($bytes))
         }
         catch {
             throw "$relative at $commitSha is not a JSON catalog: $($_.Exception.Message)"
+        }
+        # Find absent keys in the same indexed pass as trimming, without scanning the web catalog for every key.
+        $absent = New-Object 'System.Collections.Generic.List[string]'
+        $outputs[(Join-Path $OutDir "$tag.json")] = [GranaryWebTexts.CatalogJson]::Trim($catalog, $keys, $absent)
+        $catalog = $null
+        if ($absent.Count -gt 0) {
+            if ($tag -ceq 'en') {
+                throw "English (en.json at $commitSha) has no message for $($absent.Count) listed key(s), and English is every language's fallback:`n  $($absent -join "`n  ")"
+            }
+            Write-Host "$tag.json lacks $($absent.Count) listed key(s), which show in English: $($absent -join ', ')"
         }
     }
 }
@@ -750,21 +762,6 @@ finally {
     }
 }
 
-$english = $catalogs['en']
-$missing = @($keys | Where-Object { -not $english.Has($_) })
-if ($missing.Count -gt 0) {
-    throw "English (en.json at $commitSha) has no message for $($missing.Count) listed key(s), and English is every language's fallback:`n  $($missing -join "`n  ")"
-}
-
-$outputs = [ordered]@{}
-foreach ($tag in $tags) {
-    $catalog = $catalogs[$tag]
-    $absent = @($keys | Where-Object { -not $catalog.Has($_) })
-    if ($absent.Count -gt 0) {
-        Write-Host "$tag.json lacks $($absent.Count) listed key(s), which show in English: $($absent -join ', ')"
-    }
-    $outputs[(Join-Path $OutDir "$tag.json")] = [GranaryWebTexts.CatalogJson]::Trim($catalog, $keys)
-}
 if ($repin) {
     $outputs[$LockPath] = New-LockText -Lock $lock -Commit $commitSha -Hashes $hashes
 }

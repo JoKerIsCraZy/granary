@@ -28,8 +28,7 @@ internal sealed class MessageFormatter
         _marksMissingValues = marksMissingValues;
         _digits = digits;
         _numbers = Numbers(tag, digits is not null);
-        // CLDR's minimumGroupingDigits 2: Spanish writes 1234 but 12.345, as Intl.NumberFormat does; .NET always groups.
-        _groupsFromFiveDigits = AppLanguage.Match(tag) == "es";
+        _groupsFromFiveDigits = FormatLocale.NeedsFiveDigits(tag.Replace('-', '_'));
     }
 
     /// <summary>

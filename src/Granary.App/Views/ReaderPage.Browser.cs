@@ -4,6 +4,7 @@ using System.Text.Json.Nodes;
 using Granary.Core;
 using Granary.Core.Reader;
 using Granary.Core.Texts;
+using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.Web.WebView2.Core;
 using Windows.Storage.Streams;
@@ -32,7 +33,7 @@ public sealed partial class ReaderPage
 
     private async Task StartTextAsync(ReaderBook book, CancellationToken ct)
     {
-        var web = new WebView2 { Opacity = 0, AllowDrop = false };
+        var web = new WebView2 { FlowDirection = FlowDirection.LeftToRight, Opacity = 0, AllowDrop = false };
         _web = web;
         TextHost.Children.Add(web);
         var options = new CoreWebView2EnvironmentOptions();

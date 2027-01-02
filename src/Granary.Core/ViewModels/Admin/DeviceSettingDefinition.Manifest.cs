@@ -57,6 +57,4 @@ public sealed partial record DeviceSettingDefinition
     internal static readonly string[] MediaLanguages = ["ar", "bn", "bg", "zh", "zh-Hans", "zh-Hant", "hr", "cs", "da", "nl", "en", "en-US", "en-GB", "fi", "fr", "fr-CA", "de", "el", "he", "hi", "hu", "id", "it", "ja", "ko", "ms", "no", "fa", "pl", "pt", "pt-BR", "pt-PT", "ro", "ru", "sk", "sl", "es", "es-419", "es-ES", "sv", "ta", "te", "th", "tr", "uk", "vi"];
 
     internal static readonly string[] SubtitleLanguages = ["ar", "bn", "bg", "zh", "zh-Hans", "zh-Hant", "hr", "cs", "da", "nl", "en", "en-US", "en-GB", "fi", "fr", "fr-CA", "de", "el", "he", "hi", "hu", "id", "it", "ja", "ko", "ms", "no", "fa", "pl", "pt", "pt-BR", "pt-PT", "ro", "ru", "sk", "sl", "es", "es-419", "es-ES", "sv", "ta", "te", "th", "tr", "uk", "vi"];
-
-    internal static readonly string[] AppLanguages = ["en", "es", "de", "fr", "pt-BR", "ja", "zh-Hans", "ar"];
 }

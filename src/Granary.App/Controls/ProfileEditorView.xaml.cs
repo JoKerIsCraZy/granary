@@ -94,7 +94,7 @@ public sealed partial class ProfileEditorView : UserControl
             {
                 return null;
             }
-            await dialog.ShowAsync();
+            await dialog.ShowLocalizedAsync();
             open.Cancel();
         }
         catch (Exception ex) when (ex is InvalidOperationException or COMException)

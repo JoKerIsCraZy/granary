@@ -126,7 +126,7 @@ public sealed partial class PlaybackSettingsView : UserControl, IDisposable
         remote.PropertyChanged += OnPanelChanged;
         try
         {
-            await dialog.ShowAsync();
+            await dialog.ShowLocalizedAsync();
         }
         catch (Exception ex) when (ex is InvalidOperationException or System.Runtime.InteropServices.COMException)
         {
@@ -229,7 +229,7 @@ public sealed partial class PlaybackSettingsView : UserControl, IDisposable
         dialog.Opened += (_, _) => name.Focus(FocusState.Keyboard);
         await RunAsync(async () =>
         {
-            if (await dialog.ShowAsync() == ContentDialogResult.Primary)
+            if (await dialog.ShowLocalizedAsync() == ContentDialogResult.Primary)
             {
                 await Mpv.SavePresetAsync(name.Text);
             }
@@ -404,7 +404,7 @@ public sealed partial class InterfaceSettingsView : UserControl, IDisposable
             CloseButtonText = AppText.Get("common.cancel"),
             DefaultButton = ContentDialogButton.Close,
         };
-        if (await dialog.ShowAsync() == ContentDialogResult.Primary)
+        if (await dialog.ShowLocalizedAsync() == ContentDialogResult.Primary)
         {
             await ViewModel.ResetCommand.ExecuteAsync(null);
         }
@@ -700,7 +700,7 @@ internal static class ServerDialogs
             CloseButtonText = AppText.Get("common.cancel"),
             DefaultButton = ContentDialogButton.Close,
         };
-        return await dialog.ShowAsync() == ContentDialogResult.Primary;
+        return await dialog.ShowLocalizedAsync() == ContentDialogResult.Primary;
     }
 
     // "2 downloads (3.0 GB) on this PC are deleted with it.", and how many titles' progress is not on the server yet; null for

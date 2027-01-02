@@ -49,8 +49,7 @@ public static class WheelScrollsPage
             return;
         }
         e.Handled = true;
-        // A tilt to the right is positive; a turn away from the user is too, and goes back along the row.
-        double step = tilted ? wheel.MouseWheelDelta : -wheel.MouseWheelDelta;
+        double step = DirectionalInput.WheelDelta(wheel.MouseWheelDelta, tilted, row.FlowDirection == FlowDirection.RightToLeft);
         // Never past the row's ends, where it would show an empty gap and spring back.
         row.ScrollTo(Math.Clamp(row.HorizontalOffset + step, 0, row.ScrollableWidth), 0);
     }

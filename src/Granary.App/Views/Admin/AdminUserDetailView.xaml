@@ -36,7 +36,7 @@
         <StackPanel Orientation="Horizontal" Spacing="6" AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.users.detail.header.breadcrumb')}">
             <HyperlinkButton Padding="0" Click="OnUsersClick" Foreground="{StaticResource SiloMutedBrush}"
                              Content="{x:Bind t:AppText.Get('web.admin.users.detail.header.breadcrumbUsers')}" />
-            <FontIcon Glyph="&#xE76C;" FontSize="10" Foreground="{StaticResource SiloMutedBrush}" />
+            <FontIcon Glyph="&#xE76C;" MirroredWhenRightToLeft="True" FontSize="10" Foreground="{StaticResource SiloMutedBrush}" />
             <TextBlock Text="{x:Bind local:AdminUserDetailView.NameOf(ViewModel.Header), Mode=OneWay}" FontFamily="{StaticResource SiloFontMedium}" FontSize="13"
                        VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
         </StackPanel>
@@ -314,7 +314,7 @@
                                     <StackPanel Spacing="2">
                                         <TextBlock Text="{x:Bind Name}" Style="{StaticResource AdminCellStyle}" FontFamily="{StaticResource SiloFontMedium}" />
                                         <TextBlock Text="{x:Bind StatusLine}" Style="{StaticResource AdminHintTextStyle}" />
-                                        <TextBlock Text="{x:Bind IpAddress}" Style="{StaticResource AdminHintTextStyle}" IsTextSelectionEnabled="True" />
+                                        <TextBlock Text="{x:Bind IpAddress}" FlowDirection="LeftToRight" Style="{StaticResource AdminHintTextStyle}" IsTextSelectionEnabled="True" />
                                     </StackPanel>
                                     <Button Grid.Column="1" Style="{StaticResource SiloSettingsOutlineButtonStyle}" VerticalAlignment="Center" Click="OnSignOutSessionClick"
                                             Tag="{x:Bind Id}" Content="{x:Bind t:AppText.Get('common.signOut')}" AutomationProperties.Name="{x:Bind SignOutName}" />

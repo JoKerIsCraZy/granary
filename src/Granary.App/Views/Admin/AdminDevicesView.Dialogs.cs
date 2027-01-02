@@ -59,7 +59,7 @@ public sealed partial class AdminDevicesView
         _dialog = dialog;
         try
         {
-            var result = await dialog.ShowAsync();
+            var result = await dialog.ShowLocalizedAsync();
             return _active && ViewModel.Ready && result == ContentDialogResult.Primary;
         }
         catch (Exception ex) when (ex is InvalidOperationException or System.Runtime.InteropServices.COMException)
@@ -113,6 +113,7 @@ public sealed partial class AdminDevicesView
             var editor = new TextBox
             {
                 Text = row.Raw,
+                FlowDirection = FlowDirection.LeftToRight,
                 AcceptsReturn = json,
                 TextWrapping = TextWrapping.Wrap,
                 MinHeight = json ? 180 : 36,

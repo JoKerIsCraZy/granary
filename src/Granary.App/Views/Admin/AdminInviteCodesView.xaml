@@ -107,7 +107,7 @@
                                     <!-- The code in a muted chip (font-mono text-xs), Copy beside it. -->
                                     <StackPanel Orientation="Horizontal" Spacing="6" Margin="12,8" VerticalAlignment="Center">
                                         <Border Background="{StaticResource SiloSurfaceRaisedBrush}" CornerRadius="4" Padding="6,2" VerticalAlignment="Center">
-                                            <TextBlock Text="{x:Bind Code}" FontFamily="Consolas" FontSize="12" IsTextSelectionEnabled="False" />
+                                            <TextBlock Text="{x:Bind Code}" FlowDirection="LeftToRight" FontFamily="Consolas" FontSize="12" IsTextSelectionEnabled="False" />
                                         </Border>
                                         <Button Style="{StaticResource AdminRowIconButtonStyle}" Width="24" Height="24" Click="OnCopyClick" Tag="{x:Bind Id}"
                                                 AutomationProperties.Name="{x:Bind t:AppText.Get('web.settings.watchProviders.auth.copyCode')}"
@@ -179,7 +179,7 @@
                            Visibility="{x:Bind local:AdminUsersView.Shown(ViewModel.FormError), Mode=OneWay}" />
                 <StackPanel Spacing="8">
                     <TextBlock Text="{x:Bind t:AppText.Get('web.admin.settings.inviteCodes.form.code')}" Style="{StaticResource AdminFieldLabelStyle}" />
-                    <TextBox Style="{StaticResource AdminTextBoxStyle}" Text="{x:Bind ViewModel.NewCode, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                    <TextBox Style="{StaticResource AdminTextBoxStyle}" Text="{x:Bind ViewModel.NewCode, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" FlowDirection="LeftToRight"
                              CharacterCasing="Upper" MaxLength="128" PlaceholderText="{x:Bind t:AppText.Get('web.admin.settings.inviteCodes.form.codePlaceholder')}"
                              AutomationProperties.Name="{x:Bind t:AppText.Get('web.admin.settings.inviteCodes.form.code')}" />
                 </StackPanel>

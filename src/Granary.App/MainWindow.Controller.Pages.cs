@@ -330,7 +330,9 @@ public sealed partial class MainWindow
         {
             return;
         }
-        double? across = scroller.ScrollableWidth > 0 && right != 0 ? scroller.HorizontalOffset + right : null;
+        double? across = scroller.ScrollableWidth > 0 && right != 0
+            ? scroller.HorizontalOffset + DirectionalInput.ScrollDelta(right, scroller.FlowDirection == FlowDirection.RightToLeft)
+            : null;
         scroller.ChangeView(across, scroller.VerticalOffset - up, null, disableAnimation: true);
     }
 

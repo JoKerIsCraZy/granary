@@ -67,7 +67,7 @@ public sealed partial class TrailerOverlay : UserControl
         SetFullScreen(false);
         TearDown();
         _returnFocus ??= XamlRoot is { } root ? FocusManager.GetFocusedElement(root) as FrameworkElement : null;
-        var web = new WebView2 { DefaultBackgroundColor = Colors.Black, Opacity = 0 };
+        var web = new WebView2 { FlowDirection = FlowDirection.LeftToRight, DefaultBackgroundColor = Colors.Black, Opacity = 0 };
         AutomationProperties.SetName(web, AppText.Get("web.detail.trailers.playerDescription"));
         _web = web;
         WebHost.Child = web;

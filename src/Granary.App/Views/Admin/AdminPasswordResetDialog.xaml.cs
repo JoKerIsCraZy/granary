@@ -32,7 +32,7 @@ public sealed partial class AdminPasswordResetDialog : ContentDialog
         XamlRoot = root;
         try
         {
-            await ShowAsync();
+            await this.ShowLocalizedAsync();
         }
         finally
         {

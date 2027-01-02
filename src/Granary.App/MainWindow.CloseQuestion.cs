@@ -40,7 +40,7 @@ public sealed partial class MainWindow
             };
             // As the keyboard's focus, so its ring shows for a remote and a controller.
             dialog.Opened += (sender, _) => FindNamed<Button>(sender, DialogCloseButtonName)?.Focus(FocusState.Keyboard);
-            if (await dialog.ShowAsync() == ContentDialogResult.Primary)
+            if (await dialog.ShowLocalizedAsync() == ContentDialogResult.Primary)
             {
                 CloseAsWindowsDoes();
             }

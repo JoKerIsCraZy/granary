@@ -119,7 +119,7 @@ internal sealed class DownloadOptionsDialog(IServiceProvider services, ILogger<D
             };
             dialog.PrimaryButtonClick += OnDownloadClick;
             dialog.Closing += HoldWhileStarting;
-            await dialog.ShowAsync();
+            await dialog.ShowLocalizedAsync();
         }
         catch (Exception ex) when (ex is InvalidOperationException or COMException)
         {

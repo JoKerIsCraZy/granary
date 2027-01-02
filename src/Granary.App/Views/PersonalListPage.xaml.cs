@@ -96,7 +96,7 @@ public sealed partial class PersonalListPage : Page
         };
         try
         {
-            if (await dialog.ShowAsync() == ContentDialogResult.Primary)
+            if (await dialog.ShowLocalizedAsync() == ContentDialogResult.Primary)
             {
                 await ViewModel.RemoveSelectedCommand.ExecuteAsync(null);
             }

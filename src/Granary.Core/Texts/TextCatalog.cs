@@ -44,12 +44,12 @@ internal sealed class TextCatalog
 
     public bool TryGet(string key, [MaybeNullWhen(false)] out IReadOnlyList<MessageNode> message) => _messages.TryGetValue(key, out message);
 
-    /// <summary>Whether Granary carries both catalogs of a language tag, the web's and its own.</summary>
-    public static bool Ships(string tag)
+    /// <summary>Languages with both catalogs, in the supplied order. Read the resource list once for the whole picker.</summary>
+    public static IReadOnlyList<string> AvailableLanguages(IEnumerable<string> tags)
     {
-        var names = typeof(TextCatalog).Assembly.GetManifestResourceNames();
-        return names.Contains($"Granary.Core.Texts.Catalogs.web.{tag}.json", StringComparer.Ordinal)
-            && names.Contains($"Granary.Core.Texts.Catalogs.granary.{tag}.json", StringComparer.Ordinal);
+        var names = typeof(TextCatalog).Assembly.GetManifestResourceNames().ToHashSet(StringComparer.Ordinal);
+        return [.. tags.Where(tag => names.Contains($"Granary.Core.Texts.Catalogs.web.{tag}.json")
+            && names.Contains($"Granary.Core.Texts.Catalogs.granary.{tag}.json"))];
     }
 
     /// <summary>The catalog embedded for a language tag, read once; empty when Granary has no files for it.</summary>

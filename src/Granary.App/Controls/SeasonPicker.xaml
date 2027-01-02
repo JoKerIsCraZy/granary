@@ -35,8 +35,8 @@
 
         <!-- For the mouse: the keyboard moves from pill to pill, and the strip follows it. -->
         <Button x:Name="PreviousButton" Style="{StaticResource SiloGhostIconButtonStyle}" Visibility="Collapsed" IsTabStop="False" Click="OnPreviousClick"
-                AutomationProperties.Name="{x:Bind t:AppText.Get('web.detail.carousel.scrollLeft')}">
-            <FontIcon Glyph="&#xE76B;" FontSize="12" />
+                AutomationProperties.Name="{x:Bind t:AppText.InReadingOrder('web.detail.carousel.scrollLeft', 'web.detail.carousel.scrollRight')}">
+            <FontIcon Glyph="&#xE76B;" MirroredWhenRightToLeft="True" FontSize="12" />
         </Button>
         <ScrollView x:Name="Scroller" Grid.Column="1" ContentOrientation="Horizontal" HorizontalScrollMode="Enabled" HorizontalScrollBarVisibility="Hidden"
                     VerticalScrollMode="Disabled" VerticalScrollBarVisibility="Hidden" IsTabStop="False" controls:WheelScrollsPage.IsEnabled="True"
@@ -44,8 +44,8 @@
             <StackPanel x:Name="Strip" Orientation="Horizontal" Spacing="6" Padding="0,4" XYFocusKeyboardNavigation="Enabled" />
         </ScrollView>
         <Button x:Name="NextButton" Grid.Column="2" Style="{StaticResource SiloGhostIconButtonStyle}" Visibility="Collapsed" IsTabStop="False" Click="OnNextClick"
-                AutomationProperties.Name="{x:Bind t:AppText.Get('web.detail.carousel.scrollRight')}">
-            <FontIcon Glyph="&#xE76C;" FontSize="12" />
+                AutomationProperties.Name="{x:Bind t:AppText.InReadingOrder('web.detail.carousel.scrollRight', 'web.detail.carousel.scrollLeft')}">
+            <FontIcon Glyph="&#xE76C;" MirroredWhenRightToLeft="True" FontSize="12" />
         </Button>
     </Grid>
 </UserControl>

@@ -30,6 +30,7 @@
     <Compile Include="..\..\src\Granary.App\Interop\CursorShield.cs" Link="Interop\CursorShield.cs" />
     <Compile Include="..\..\src\Granary.App\Interop\CollectionHost.cs" Link="Interop\CollectionHost.cs" />
     <Compile Include="..\..\src\Granary.App\Controls\PlayerTime.cs" Link="Controls\PlayerTime.cs" />
+    <Compile Include="..\..\src\Granary.App\Controls\DirectionalInput.cs" Link="Controls\DirectionalInput.cs" />
     <Compile Include="..\..\src\Granary.App\Views\SettingsSearchPress.cs" Link="Settings\SettingsSearchPress.cs" />
     <Compile Include="..\..\src\Granary.App\Interop\HardLinks.cs" Link="Interop\HardLinks.cs" />
     <Compile Include="..\..\src\Granary.App\Services\WindowsHardLinks.cs" Link="Interop\WindowsHardLinks.cs" />

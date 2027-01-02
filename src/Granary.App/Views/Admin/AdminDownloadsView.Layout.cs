@@ -342,7 +342,7 @@ public sealed partial class AdminDownloadsView
         _dialog = dialog;
         try
         {
-            var response = await dialog.ShowAsync();
+            var response = await dialog.ShowLocalizedAsync();
             return _active && ViewModel.Ready && response == ContentDialogResult.Primary;
         }
         catch (Exception ex) when (ex is InvalidOperationException or System.Runtime.InteropServices.COMException)

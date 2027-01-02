@@ -366,7 +366,7 @@ public sealed partial class ReaderPage
         };
         try
         {
-            if (await dialog.ShowAsync() == ContentDialogResult.Primary && visit == _visit && _vm.CanAnnotate)
+            if (await dialog.ShowLocalizedAsync() == ContentDialogResult.Primary && visit == _visit && _vm.CanAnnotate)
             {
                 if (note is null)
                 {

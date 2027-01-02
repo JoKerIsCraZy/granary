@@ -114,6 +114,7 @@ public sealed partial class AdminLogsView
                 if (column.Key is "time" or "path" or "session" or "playback" or "request" or "client")
                 {
                     cell.Foreground = ColorFor("SiloMutedBrush");
+                    cell.FlowDirection = FlowDirection.LeftToRight;
                     cell.FontFamily = new FontFamily("Consolas");
                     cell.FontSize = 12;
                 }
@@ -215,6 +216,7 @@ public sealed partial class AdminLogsView
             body.Add(new TextBlock { Text = AppText.Get($"web.admin.logs.detail.{key}"), FontSize = 14 });
             body.Add(new Border
             {
+                FlowDirection = FlowDirection.LeftToRight,
                 Child = Value(text, mono: true),
                 Background = ColorFor("SiloSurfaceRaisedBrush"),
                 Padding = new Thickness(12),
