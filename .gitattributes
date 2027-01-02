@@ -20,6 +20,7 @@
 *.jpg binary
 *.ico binary
 *.ttf binary
+*.woff2 binary
 *.dll binary
 *.mkv binary
 *.mp4 binary

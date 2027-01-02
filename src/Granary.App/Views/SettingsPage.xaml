@@ -31,7 +31,7 @@
         <Border Background="#FF111113" BorderBrush="{StaticResource SiloSettingsHairlineBrush}" BorderThickness="0,0,1,0">
             <!--
                 As the web's: the head stays, and the groups below it scroll in a window too short for them all, so the last
-                pages (Downloads, About) stay reachable by the mouse, the keyboard and a controller.
+                pages (Servers, Downloads) stay reachable by the mouse, the keyboard and a controller.
             -->
             <Grid Padding="0,20,0,0" RowSpacing="4">
                 <Grid.RowDefinitions>
@@ -163,7 +163,7 @@
                                 </StackPanel>
                             </ListViewItem>
                         </ListView>
-                        <!-- The app's own: its servers, its downloads on this PC, and what it is. One page is open across all the lists. -->
+                        <!-- The app's own: its servers and its downloads on this PC. One page is open across all the lists. -->
                         <TextBlock x:Name="AppGroup" Style="{StaticResource SiloSideNavHeadingStyle}" />
                         <ListView x:Name="AppPages" ItemContainerStyle="{StaticResource SiloSideNavItemStyle}" SelectionMode="Single" SelectionChanged="OnPageSelected" IsItemClickEnabled="False">
                             <ListViewItem Tag="servers" AutomationProperties.Name="{x:Bind t:AppText.Get('granary.servers.title')}"
@@ -178,13 +178,6 @@
                                 <StackPanel Orientation="Horizontal" Spacing="10">
                                     <FontIcon Glyph="&#xE896;" Style="{StaticResource SiloSideNavIconStyle}" />
                                     <TextBlock Text="{x:Bind t:AppText.Get('granary.settings.nav.downloads')}" />
-                                </StackPanel>
-                            </ListViewItem>
-                            <ListViewItem Tag="about" AutomationProperties.Name="{x:Bind t:AppText.Get('granary.settings.nav.about')}"
-                                          controls:SearchKeywords.Terms="version, updates, license, logs">
-                                <StackPanel Orientation="Horizontal" Spacing="10">
-                                    <FontIcon Glyph="&#xE946;" Style="{StaticResource SiloSideNavIconStyle}" />
-                                    <TextBlock Text="{x:Bind t:AppText.Get('granary.settings.nav.about')}" />
                                 </StackPanel>
                             </ListViewItem>
                         </ListView>

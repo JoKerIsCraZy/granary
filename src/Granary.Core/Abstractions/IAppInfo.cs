@@ -1,6 +1,6 @@
 namespace Granary.Core.Abstractions;
 
-/// <summary>What this build of Granary is, for Settings → About: its version, changelog, licences and folders.</summary>
+/// <summary>What this build of Granary is, for About Granary: its version, changelog, licences and folders.</summary>
 public interface IAppInfo
 {
     /// <summary>"0.2.0".</summary>

@@ -8,7 +8,7 @@ report a problem, how to propose and make a change, and the rules that come with
 - Search the [open issues](https://github.com/JoKeRIsCraZy/granary/issues) first. If one covers your problem, add what is new there.
 - Open an issue with the [**Bug report** form](https://github.com/JoKeRIsCraZy/granary/issues/new/choose). It asks for:
   - what you saw, the exact steps, and what you expected
-  - Granary's version (Settings → About)
+  - Granary's version (About Granary, below your profile in the sidebar)
   - how you installed Granary
   - your Windows version (run `winver`)
   - your Silo server's version

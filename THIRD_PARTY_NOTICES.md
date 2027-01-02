@@ -128,6 +128,7 @@ THE SOFTWARE.
 | Version | 2.7.1, static TTF files: Regular, Italic, Medium, SemiBold, Bold, ExtraBold |
 | Origin | Release archive `PlusJakartaSans-2.7.1.zip` of <https://github.com/tokotype/PlusJakartaSans>, SHA-256 `4bfc5cdf97d750423bb3d1d40ed8e529bc92288924d9c65e18ff486acefac66c` |
 | License | SIL Open Font License 1.1; the license ships next to the fonts (`src/Granary.App/Assets/Fonts/OFL.txt`). The OFL allows bundling the fonts with software under any license. |
+| Website | `site/fonts/plus-jakarta-sans.woff2`, the variable font's Latin subset from the npm package `@fontsource-variable/plus-jakarta-sans` 6.0.2, with its license next to it |
 
 ## ThumbHash decoder
 

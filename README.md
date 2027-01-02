@@ -14,7 +14,7 @@ A unofficial native Windows client for [Silo Server](https://siloserver.org), th
 [![.NET 10](https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet&logoColor=white)](https://dotnet.microsoft.com)
 [![WinUI 3](https://img.shields.io/badge/WinUI-3-0078D4)](https://learn.microsoft.com/windows/apps/winui/winui3/)
 
-[Download](https://github.com/JoKeRIsCraZy/granary/releases/latest) · [Build from source](#building-from-source) · [Docs](#documentation) ·
+[Website](https://jokeriscrazy.github.io/granary/) · [Download](https://github.com/JoKeRIsCraZy/granary/releases/latest) · [Build from source](#building-from-source) · [Docs](#documentation) ·
 [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md)
 
 <sub>Granary is an independent project. It is not made, endorsed or supported by Silo Media L.L.C. "Silo" is a
@@ -31,15 +31,15 @@ Silo's Android and Apple apps.
 
 ## Screenshots
 
-![Home: the hero with the title's logo and picture, then Continue Watching and Trending This Week](docs/screenshots/home.jpg)
+![Home: a featured title with its logo and picture, then Continue Watching and Trending This Week](docs/screenshots/home.jpg)
 
 | | |
 |---|---|
-| ![A movie's title page with Play, Mark Watched, Info, Favorite and More](docs/screenshots/title.jpg) | ![For You: personalized rows under a hero, with the taste profile](docs/screenshots/foryou.jpg) |
+| ![A movie's title page with Play, Mark Watched, Info, Favorite, a star rating, the audio and subtitle menus, and trailers](docs/screenshots/title.jpg) | ![A series' page with its season pills and the first season's episodes](docs/screenshots/series.jpg) |
+| ![A movie library's poster grid, sorted by IMDb rating](docs/screenshots/library.jpg) | ![For You: personalized rows under a hero, with the taste profile](docs/screenshots/foryou.jpg) |
+| ![The calendar's week with the episodes and movies of each day](docs/screenshots/calendar.jpg) | ![The player with the seek bar, skip buttons, volume, sleep timer and the player's menus](docs/screenshots/player.jpg) |
 
-![The player, paused, with the seek bar, skip buttons, volume and the player's menus](docs/screenshots/player.jpg)
-
-<sub>The player shows the [Sintel](https://durian.blender.org) trailer, © Blender Foundation, under
+<sub>The player shows [Sintel](https://durian.blender.org), © Blender Foundation, under
 [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Posters and pictures come from the server the
 screenshots were taken on.</sub>
 
@@ -71,7 +71,8 @@ screenshots were taken on.</sub>
   and a bar the player minimizes to. An administrator's pause, stop and messages reach the player.
 - **Settings:** customize Home and library rows per profile, transfer a layout, choose Next Up and hide watched items.
   Settings also include playback, language and subtitles, card badges and the sidebar's entries per profile, the app's
-  language, servers, and About with Check for updates. Granary takes the server's accent colour.
+  language, servers and downloads. Granary takes the server's accent colour.
+- **About Granary** is just below your profile in the main sidebar. Check for updates, see what's new or open the logs.
 - **Library administration** lets administrators manage server folders, run scans and correct catalog matches.
 - **Languages** match all 39 choices in Silo Web. Granary follows Windows or your profile language after a restart.
   Arabic and Hebrew use a right-to-left layout.
@@ -97,7 +98,7 @@ Profiles hide libraries the same way they do on the web. The full description of
 
 Granary ships as a per-user setup (no administrator rights) and as a portable zip. Both update
 themselves in the background with [Velopack](https://velopack.io), unless automatic updates are turned off in
-Settings → About. The packages are on the
+About Granary. The packages are on the
 [releases page](https://github.com/JoKeRIsCraZy/granary/releases/latest).
 [docs/release.md](docs/release.md) describes what a release contains and how updates work.
 

@@ -366,6 +366,11 @@
                         </MenuFlyout>
                     </FlyoutBase.AttachedFlyout>
                 </NavigationViewItem>
+                <NavigationViewItem Content="{x:Bind t:AppText.Get('granary.settings.nav.about')}" Tag="About">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE946;" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
             </NavigationView.FooterMenuItems>
 
             <!-- The arrows move focus across every page, as a TV remote's do (MainWindow.Remote.cs). -->

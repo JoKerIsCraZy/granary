@@ -1,7 +1,5 @@
 using System.ComponentModel;
-using System.Diagnostics;
 using Granary.App.Controls;
-using Granary.Core;
 using Granary.Core.Downloads;
 using Granary.Core.Texts;
 using Granary.Core.ViewModels;
@@ -49,7 +47,8 @@ public sealed partial class PlaybackSettingsView : UserControl, IDisposable
     private async void OnFirstLoaded(object sender, RoutedEventArgs e)
     {
         Loaded -= OnFirstLoaded;
-        await SettingsViewLoad.RunAsync(_ => Task.WhenAll(ViewModel.LoadAsync(), Mpv.LoadPresetsAsync(), AudioDelay.LoadAsync(), LiveTv.LoadAsync()));
+        await SettingsViewLoad.RunAsync(_ => Task.WhenAll(ViewModel.LoadAsync(), ViewModel.LoadSoundDevicesAsync(), Mpv.LoadPresetsAsync(), AudioDelay.LoadAsync(),
+            LiveTv.LoadAsync()));
     }
 
     public PlaybackSettingsViewModel ViewModel { get; }
@@ -662,74 +661,6 @@ public sealed partial class DevicesSettingsView : UserControl, IDisposable
         catch (Exception ex)
         {
             App.Services.GetRequiredService<ILogger<DevicesSettingsView>>().LogWarning("A device action failed: {Error}", ex.GetType().Name);
-        }
-    }
-}
-
-/// <summary>Settings → About; the page detaches it as it leaves, so the app's updates let go of it.</summary>
-public sealed partial class AboutSettingsView : UserControl, IDisposable
-{
-    public AboutSettingsView()
-    {
-        ViewModel = ActivatorUtilities.CreateInstance<AboutViewModel>(App.Services);
-        InitializeComponent();
-    }
-
-    public AboutViewModel ViewModel { get; }
-
-    public void Dispose() => ViewModel.Detach();
-
-    private void OnViewLicenseClick(object sender, RoutedEventArgs e) => OpenText(ViewModel.LicensePath);
-
-    private void OnViewExceptionClick(object sender, RoutedEventArgs e) => OpenText(ViewModel.ExceptionPath);
-
-    private void OnViewNoticesClick(object sender, RoutedEventArgs e) => OpenText(ViewModel.NoticesPath);
-
-    private void OnOpenDataClick(object sender, RoutedEventArgs e) => OpenFolder(ViewModel.DataDirectory);
-
-    // The logs folder is made with the first log line; before that, its parent.
-    private void OnOpenLogsClick(object sender, RoutedEventArgs e) =>
-        OpenFolder(Directory.Exists(ViewModel.LogsDirectory) ? ViewModel.LogsDirectory : ViewModel.DataDirectory);
-
-    // Notepad: the licence has no extension, and Windows knows no app for .md by default. A missing file is not offered to
-    // be made, nor a missing folder swapped for Documents.
-    private static void OpenText(string path)
-    {
-        if (File.Exists(path))
-        {
-            Start(WindowsPrograms.Notepad, path);
-        }
-        else
-        {
-            Logger().LogWarning("{File} is missing next to Granary", Path.GetFileName(path));
-        }
-    }
-
-    private static void OpenFolder(string path)
-    {
-        if (Directory.Exists(path))
-        {
-            Start(WindowsPrograms.Explorer, path);
-        }
-        else
-        {
-            Logger().LogWarning("Granary's folder {Folder} does not exist yet", path);
-        }
-    }
-
-    private static ILogger Logger() => App.Services.GetRequiredService<ILoggerFactory>().CreateLogger<AboutSettingsView>();
-
-    private static void Start(string program, string path)
-    {
-        try
-        {
-            var start = new ProcessStartInfo(program) { UseShellExecute = false };
-            start.ArgumentList.Add(path);
-            using var process = Process.Start(start);
-        }
-        catch (Exception ex) when (ex is Win32Exception or InvalidOperationException)
-        {
-            Logger().LogWarning(ex, "Could not open {Program}", program);
         }
     }
 }

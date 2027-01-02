@@ -58,6 +58,18 @@ public sealed class PlaybackInfoTests
         Assert.Equal(shown, Rows(sections, "Playback Stream Info")["Video codec"]);
     }
 
+    [Theory]
+    [InlineData("eac3", "Passthrough (EAC3)")]
+    [InlineData("dtshd", "Passthrough (DTS-HD)")]
+    public void SoundThatGoesOutUndecoded_IsNamedByItsFormat(string codec, string shown)
+    {
+        var stats = new PlaybackStats(1920, 1080, 0, 0, "d3d11va") { PassthroughCodec = codec };
+
+        Assert.Equal(shown, Rows(PlaybackInfo.Sections(null, stats, 2560, 1440), "Player")["Sound output"]);
+        Assert.Contains($"Sound output · {shown}", PlaybackInfo.Summary(null, stats), StringComparison.Ordinal);
+        Assert.DoesNotContain("Sound output", PlaybackInfo.Summary(null, stats with { PassthroughCodec = null }), StringComparison.Ordinal);
+    }
+
     [Fact]
     public void ATranscode_SaysWhatTheServerMade_AndTheFileItCameFrom()
     {

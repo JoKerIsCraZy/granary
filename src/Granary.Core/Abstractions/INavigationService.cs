@@ -101,6 +101,9 @@ public enum AppRoute
 
     /// <summary>An ebook file or manga series. The parameter is the catalog content id.</summary>
     Reader,
+
+    /// <summary>Granary's version, updates, release notes, licences and folders.</summary>
+    About,
 }
 
 /// <summary>A movie box set, by its TMDB collection id in one library; the title names the page while it loads.</summary>

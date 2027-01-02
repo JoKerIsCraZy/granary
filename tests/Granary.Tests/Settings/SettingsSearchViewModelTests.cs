@@ -19,7 +19,7 @@ public sealed class SettingsSearchViewModelTests
             new("playback", "web.settings.playback.title", ["bandwidth"]),
             new("subtitles", "web.settings.subtitleAppearance.title", []),
         ]),
-        new("AppPages", "granary.settings.nav.group.app", [new("about", "granary.settings.nav.about", [])]),
+        new("AppPages", "granary.settings.nav.group.app", [new("servers", "granary.servers.title", [])]),
     ];
 
     private static readonly Dictionary<string, SettingsMarkupPage> Markup = new(StringComparer.Ordinal)
