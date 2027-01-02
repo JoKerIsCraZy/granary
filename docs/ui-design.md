@@ -1090,8 +1090,9 @@ View models build `MediaCard`s with the texts already worded; the controls only 
   - Granary's own buttons one size up: the Play pill in the accent ("Play", an episode's "Play Episode", or "Resume at
     1:02:33" for a movie or episode in the web's words: the saved point, which is also where playback starts unless
     Settings → Playback → This PC → Rewind on resume sets a lead-in), Play from Beginning (a round button),
-    "Mark Watched", "Info", the heart, the stars and ⋮ (Watchlist, Add to Collection, Download and Delete download, Not
-    Interested, then Start a Watch Party below a line, then Media Info and Report an issue below another). Pills 50 high with 17 px labels, round buttons 50, 12 apart; what
+    "Mark Watched", "Info", the heart, the stars and ⋮ (Mark Unwatched; below a line Watchlist, Add to Collection,
+    Download and Delete download and Not Interested, then Start a Watch Party below another, and last Media Info and Report
+    an issue). Pills 50 high with 17 px labels, round buttons 50, 12 apart; what
     has no room goes on a second line, as the web's `flex-wrap`. An episode has ⋮ with
     Download and Start a Watch Party, a season with Download season and Start a Watch Party, a series with Watchlist, Add
     to Collection, Download series and Start a Watch Party; ⋮ shows while any of its items does. Under a single file's
@@ -1110,6 +1111,9 @@ View models build `MediaCard`s with the texts already worded; the controls only 
     ("4 of 8 episodes"), all from one reading for each title shown: if any of its reads fails, the page keeps all it shows and the next change reads
     again. A change that comes while the page's own Mark Watched is on its way is read once that is done. A page left
     meanwhile reads it all when it opens again.
+  - Mark Unwatched is in ⋮ on a movie or an episode stopped part way, one watched before included (the web's
+    `useDetailWatchedActions.ts`): the button then says Mark Watched, which records a play, and the entry drops the saved
+    point and the watched mark.
   - Not Interested (the web's `ActionBar.tsx`, its thumbs-down) is in ⋮ on a movie or a series: the title leaves the
     profile's recommendations at once, a green bar under the buttons says "We won't recommend this", and the entry, its
     thumb filled, turns into Show in Recommendations. A refusal puts it back and says "Failed to update Not interested" in

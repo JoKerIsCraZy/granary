@@ -59,7 +59,9 @@ public sealed partial class ItemDetailViewModel
 
     /// <summary>Marks the item watched or unwatched; a series or season covers its episodes, and both clear the resume point.</summary>
     [RelayCommand(AllowConcurrentExecutions = true)]
-    private async Task ToggleWatchedAsync()
+    private Task ToggleWatchedAsync() => SetWatchedAsync(!IsWatched);
+
+    private async Task SetWatchedAsync(bool watched)
     {
         if (_item is not { } item || _serverBase is not { } server || !ShowsWatchedAction || _isChangingWatched)
         {
@@ -69,7 +71,6 @@ public sealed partial class ItemDetailViewModel
         _watchEdits++;
         DropRefreshOnItsWay();
         int generation = _generation;
-        bool watched = !IsWatched;
         var before = (Watch: _watch, IsWatched, Seasons: SeasonList, Episodes: _episodes);
         ClearActionMessages();
         _watch = Marked(_watch, watched, item.Type is CatalogItemTypes.Movie or CatalogItemTypes.Episode);

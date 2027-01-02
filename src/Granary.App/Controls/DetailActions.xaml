@@ -115,7 +115,8 @@
             <controls:StarRating x:Name="RatingStars" Height="50" FontSize="20" Visibility="{x:Bind ViewModel.CanRate, Mode=OneWay}"
                                  Value="{x:Bind ViewModel.UserRating, Mode=OneWay}" RateCommand="{x:Bind ViewModel.RateCommand, Mode=OneWay}" />
             <!--
-                Shuffle comes first on a series or season, as in the web's ActionBar. Movies and series have
+                As in the web's ActionBar: the playback group first, Shuffle on a series or season and Mark Unwatched on a
+                movie or an episode stopped part way, then a line and the library's group. Movies and series have
                 the watchlist and collections. Download, the Watch Party, Media Info and reporting follow when available.
             -->
             <Button x:Name="MoreButton" Style="{StaticResource HeroIconButtonStyle}"
@@ -135,6 +136,14 @@
                                 <FontIcon Glyph="&#xE8B1;" />
                             </MenuFlyoutItem.Icon>
                         </MenuFlyoutItem>
+                        <!-- Beside Mark Watched, which a title stopped part way keeps as its button. -->
+                        <MenuFlyoutItem Text="{x:Bind t:AppText.Get('web.detail.actions.markUnwatched')}" Command="{x:Bind ViewModel.MarkUnwatchedCommand, Mode=OneWay}"
+                                        Visibility="{x:Bind ViewModel.CanMarkUnwatched, Mode=OneWay}">
+                            <MenuFlyoutItem.Icon>
+                                <FontIcon Glyph="&#xE890;" />
+                            </MenuFlyoutItem.Icon>
+                        </MenuFlyoutItem>
+                        <MenuFlyoutSeparator Visibility="{x:Bind controls:DetailActions.LineAfterPlayback(ViewModel.Shuffle.IsAvailable, ViewModel.CanMarkUnwatched, ViewModel.CanFavorite, ViewModel.ShowsDownload), Mode=OneWay}" />
                         <MenuFlyoutItem Text="{x:Bind ViewModel.WatchlistLabel, Mode=OneWay}" Command="{x:Bind ViewModel.ToggleWatchlistCommand, Mode=OneWay}"
                                         Visibility="{x:Bind ViewModel.CanFavorite, Mode=OneWay}">
                             <MenuFlyoutItem.Icon>

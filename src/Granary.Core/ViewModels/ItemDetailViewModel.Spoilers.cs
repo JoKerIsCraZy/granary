@@ -291,7 +291,7 @@ public sealed partial class ItemDetailViewModel
             _item = _item with { UserData = fresh.UserData, PlayContentId = fresh.PlayContentId, PlaySeasonNumber = fresh.PlaySeasonNumber };
             bool isAnotherCount = _watch != fresh.UserData;
             _watch = fresh.UserData;
-            IsWatched = fresh.UserData?.Played ?? fresh.UserState?.Played ?? false;
+            IsWatched = DetailFacts.IsWatched(fresh);
             if (isAnotherCount)
             {
                 // Its corner counts the episodes left.

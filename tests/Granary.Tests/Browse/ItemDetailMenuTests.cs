@@ -12,6 +12,46 @@ public sealed class ItemDetailMenuTests
 
     private static string NotInterested(string id) => "api/v2/not-interested/" + id;
 
+    private static string Watched(string id) => "api/v2/watched/" + id;
+
+    [Theory]
+    [InlineData("false")]
+    [InlineData("true")]
+    public async Task ATitleStoppedPartWay_CanBeMarkedWatchedOrUnwatched(string playedBefore)
+    {
+        string movie = Movie.Replace("\"played\": false", $"\"played\": {playedBefore}", StringComparison.Ordinal);
+        _fixture.Get(ItemPath(MovieId), Ok(movie)).Get(SimilarPath(MovieId), Ok(MovieSimilar))
+            .Silo.On(HttpMethod.Delete, Watched(MovieId), ScriptedSilo.NoContent());
+        var detail = await _fixture.LoadAsync(MovieId);
+        Assert.Equal("Mark Watched", detail.WatchedLabel);
+        Assert.True(detail.CanMarkUnwatched);
+
+        await detail.MarkUnwatchedCommand.ExecuteAsync(null);
+
+        Assert.Single(_fixture.Silo.SentTo(HttpMethod.Delete, Watched(MovieId)));
+        Assert.Equal(("Mark Watched", "Play", false), (detail.WatchedLabel, detail.PlayLabel, detail.CanMarkUnwatched));
+    }
+
+    [Fact]
+    public async Task MarkUnwatched_Refused_KeepsTheSavedPoint()
+    {
+        _fixture.Movie().Silo.On(HttpMethod.Delete, Watched(MovieId), ScriptedSilo.Problem(500, "internal"));
+        var detail = await _fixture.LoadAsync(MovieId);
+
+        await detail.MarkUnwatchedCommand.ExecuteAsync(null);
+
+        Assert.Equal(("Resume", true), (detail.PlayLabel, detail.CanMarkUnwatched));
+        Assert.Equal("Could not mark this as unwatched (error 500). Try again.", detail.ActionError);
+    }
+
+    [Fact]
+    public async Task ASeriesOnItsWay_HasNoMarkUnwatchedOfItsOwn()
+    {
+        _fixture.Series();
+
+        Assert.False((await _fixture.LoadAsync(SeriesId)).CanMarkUnwatched);
+    }
+
     [Fact]
     public async Task NotInterested_TakesTheTitleOut_AndPutsItBack()
     {

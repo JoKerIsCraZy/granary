@@ -98,6 +98,10 @@ public sealed partial class DetailActions : UserControl
     public static Visibility ShowsMore(bool page, bool party, bool mediaInfo, bool report) =>
         page || party || mediaInfo || report ? Visibility.Visible : Visibility.Collapsed;
 
+    // The line between the playback group and the library's, when both have an entry.
+    public static Visibility LineAfterPlayback(bool shuffle, bool markUnwatched, bool library, bool download) =>
+        (shuffle || markUnwatched) && (library || download) ? Visibility.Visible : Visibility.Collapsed;
+
     public static Visibility LineBeforeInfo(bool page, bool party, bool mediaInfo, bool report) =>
         (page || party) && (mediaInfo || report) ? Visibility.Visible : Visibility.Collapsed;
 

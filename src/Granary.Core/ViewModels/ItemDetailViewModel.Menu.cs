@@ -21,6 +21,11 @@ public sealed partial class ItemDetailViewModel
 
     public bool HasActionNotice => ActionNotice.Length > 0;
 
+    /// <summary>"Mark Unwatched" shows: a movie or an episode stopped part way, whose button says Mark Watched.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ShowsMoreMenu))]
+    public partial bool CanMarkUnwatched { get; private set; }
+
     /// <summary>"Not Interested" shows: a movie or a series whose state for this profile the server sent.</summary>
     [ObservableProperty]
     public partial bool CanMarkNotInterested { get; private set; }
@@ -41,6 +46,10 @@ public sealed partial class ItemDetailViewModel
     /// <summary>What Media Info shows now, the file picked under the buttons open; null for a page without files.</summary>
     public MediaInfoSheet? MediaInfo() =>
         HasMediaInfo && _prePlayItem is { } item ? DetailMediaInfo.Sheet(item, Pickers.Version?.FileId) : null;
+
+    /// <summary>Forgets where a title stopped part way was left, and that it was watched before.</summary>
+    [RelayCommand(AllowConcurrentExecutions = true)]
+    private Task MarkUnwatchedAsync() => CanMarkUnwatched ? SetWatchedAsync(watched: false) : Task.CompletedTask;
 
     /// <summary>The message after an entry was closed.</summary>
     public void DismissActionNotice() => ActionNotice = "";
