@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    The seasons of a series to request, as the web's RequestSeasonsDialog.tsx: a switch per season. Seasons in the library or
+    already asked for are shown but cannot be picked. The dialogs of a title outside the library and of a library series show it.
+-->
+<UserControl
+    x:Class="Granary.App.Controls.RequestSeasonsPanel"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:t="using:Granary.Core.Texts"
+    xmlns:vm="using:Granary.Core.ViewModels">
+
+    <StackPanel Spacing="12">
+        <TextBlock Text="{x:Bind Picker.Description, Mode=OneWay}" Style="{StaticResource SiloBodyTextStyle}" Foreground="{StaticResource SiloMutedBrush}"
+                   TextWrapping="Wrap" />
+        <TextBlock Text="{x:Bind Picker.NoSeasonsText, Mode=OneWay}" Style="{StaticResource SiloBodyTextStyle}" Foreground="{StaticResource SiloMutedBrush}"
+                   TextWrapping="Wrap" Visibility="{x:Bind Show(Picker.HasNoSeasonsText), Mode=OneWay}" />
+        <TextBlock Text="{x:Bind Picker.Hint, Mode=OneWay}" Style="{StaticResource SiloCaptionTextStyle}" TextWrapping="Wrap"
+                   Visibility="{x:Bind Show(Picker.HasHint), Mode=OneWay}" />
+        <StackPanel Orientation="Horizontal" Spacing="8">
+            <Button Content="{x:Bind t:AppText.Get('web.requests.seasons.latest')}" Style="{StaticResource SiloSecondaryButtonStyle}" Command="{x:Bind Picker.PickLatestCommand, Mode=OneWay}"
+                    Visibility="{x:Bind Show(Picker.CanPickLatest), Mode=OneWay}" />
+            <Button Content="{x:Bind t:AppText.Get('web.requests.seasons.upcoming')}" Style="{StaticResource SiloSecondaryButtonStyle}" Command="{x:Bind Picker.PickUpcomingCommand, Mode=OneWay}"
+                    Visibility="{x:Bind Show(Picker.CanPickUpcoming), Mode=OneWay}" />
+        </StackPanel>
+        <Border BorderBrush="{StaticResource SiloBorderBrush}" BorderThickness="1" CornerRadius="8" Visibility="{x:Bind Show(Picker.HasSeasons), Mode=OneWay}">
+            <ScrollViewer MaxHeight="420">
+                <StackPanel>
+                    <Grid Padding="12,8" Background="#0AFFFFFF" Visibility="{x:Bind Show(Picker.ShowsAll), Mode=OneWay}">
+                        <ToggleSwitch MinWidth="0" OnContent="{x:Bind t:AppText.Get('web.requests.seasons.all')}" OffContent="{x:Bind t:AppText.Get('web.requests.seasons.all')}"
+                                      IsOn="{x:Bind Picker.AllPicked, Mode=TwoWay}" AutomationProperties.Name="{x:Bind t:AppText.Get('web.requests.seasons.all')}" />
+                    </Grid>
+                    <ItemsRepeater ItemsSource="{x:Bind Picker.Seasons, Mode=OneWay}">
+                        <ItemsRepeater.ItemTemplate>
+                            <DataTemplate x:DataType="vm:RequestSeasonChoice">
+                                <Grid Padding="12,8" ColumnSpacing="12" BorderBrush="{StaticResource SiloBorderBrush}" BorderThickness="0,1,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <ToggleSwitch MinWidth="0" OnContent="" OffContent="" IsOn="{x:Bind IsPicked, Mode=TwoWay}" IsEnabled="{x:Bind IsChoosable}"
+                                                  AutomationProperties.Name="{x:Bind AccessibleName}" VerticalAlignment="Center" />
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                        <TextBlock Text="{x:Bind Name}" Style="{StaticResource SiloBodyTextStyle}" TextTrimming="CharacterEllipsis" />
+                                        <TextBlock Text="{x:Bind Meta}" Style="{StaticResource SiloCaptionTextStyle}" />
+                                    </StackPanel>
+                                    <TextBlock Grid.Column="2" Text="{x:Bind Status}" Style="{StaticResource SiloCaptionTextStyle}" VerticalAlignment="Center" />
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsRepeater.ItemTemplate>
+                    </ItemsRepeater>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+    </StackPanel>
+</UserControl>

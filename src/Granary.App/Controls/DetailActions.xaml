@@ -172,6 +172,13 @@
                                 <FontIcon Glyph="&#xE74D;" />
                             </MenuFlyoutItem.Icon>
                         </MenuFlyoutItem>
+                        <!-- A series whose missing seasons the server can fetch one by one. -->
+                        <MenuFlyoutItem Text="{x:Bind t:AppText.Get('web.detail.actions.requestSeasons')}" Click="OnRequestSeasonsClick"
+                                        Visibility="{x:Bind Seasons.IsOffered, Mode=OneWay}">
+                            <MenuFlyoutItem.Icon>
+                                <FontIcon Glyph="&#xE724;" />
+                            </MenuFlyoutItem.Icon>
+                        </MenuFlyoutItem>
                         <!-- The web's thumbs-down, filled once the title is marked. -->
                         <MenuFlyoutItem Text="{x:Bind ViewModel.NotInterestedLabel, Mode=OneWay}" Command="{x:Bind ViewModel.ToggleNotInterestedCommand, Mode=OneWay}"
                                         Visibility="{x:Bind ViewModel.CanMarkNotInterested, Mode=OneWay}">

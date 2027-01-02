@@ -10,6 +10,15 @@ public sealed record RequestFeatureStatus
     /// <summary>The Requests entry and pages show only while this holds.</summary>
     public bool RequestsEnabled { get; init; }
 
+    /// <summary>The server takes requests from this profile.</summary>
+    public bool Allowed { get; init; }
+
+    /// <summary>
+    /// A series in the library can be requested for the seasons it is missing. Off while a download server that takes series
+    /// uses a plugin that cannot fetch single seasons.
+    /// </summary>
+    public bool MissingSeasonsRequestable { get; init; }
+
     public bool DownloadProgressSupported { get; init; }
 
     public bool FollowSupported { get; init; }
@@ -340,6 +349,25 @@ public sealed record RequestMediaSeason
 /// <summary>The body of <c>POST /api/v2/requests</c>. Without <see cref="Seasons"/> the server picks a series' seasons itself.</summary>
 public sealed record MediaRequestCreate
 {
+    /// <summary>The request for the title <paramref name="detail"/> tells of; no <paramref name="seasons"/> leaves a series' to the server.</summary>
+    public static MediaRequestCreate For(RequestMediaDetail detail, IReadOnlyList<int>? seasons)
+    {
+        ArgumentNullException.ThrowIfNull(detail);
+        return new MediaRequestCreate
+        {
+            MediaType = detail.MediaType,
+            TmdbId = detail.TmdbId,
+            Title = detail.Title,
+            Year = detail.Year is > 0 ? detail.Year : null,
+            Overview = Blank(detail.Overview),
+            PosterPath = Blank(detail.PosterPath),
+            BackdropPath = Blank(detail.BackdropPath),
+            Seasons = seasons,
+        };
+
+        static string? Blank(string? text) => string.IsNullOrWhiteSpace(text) ? null : text;
+    }
+
     public string MediaType { get; init => field = value ?? ""; } = "";
 
     public long TmdbId { get; init; }

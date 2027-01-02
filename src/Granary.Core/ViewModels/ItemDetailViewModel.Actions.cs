@@ -169,8 +169,12 @@ public sealed partial class ItemDetailViewModel
         }
     }
 
-    /// <summary>Says over the page why another episode did not open.</summary>
-    internal void ShowError(string message) => ActionError = message;
+    /// <summary>Says under the buttons what failed elsewhere on the page: another episode that did not open, a request.</summary>
+    internal void ShowError(string message)
+    {
+        ClearActionMessages();
+        ActionError = message;
+    }
 
     private void Open(string? id)
     {

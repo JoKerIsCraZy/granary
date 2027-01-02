@@ -1,3 +1,4 @@
+using System.Globalization;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Granary.Core.Api;
@@ -50,6 +51,18 @@ public sealed partial class ItemDetailViewModel
     /// <summary>Forgets where a title stopped part way was left, and that it was watched before.</summary>
     [RelayCommand(AllowConcurrentExecutions = true)]
     private Task MarkUnwatchedAsync() => CanMarkUnwatched ? SetWatchedAsync(watched: false) : Task.CompletedTask;
+
+    /// <summary>The series whose missing seasons can be asked for, by its TMDB id; null for any other page or while it loads.</summary>
+    internal long? RequestableSeriesId =>
+        State == ItemDetailState.Ready && _item is { Type: CatalogItemTypes.Series } series
+        && long.TryParse(series.TmdbId, NumberStyles.None, CultureInfo.InvariantCulture, out long id) && id > 0 ? id : null;
+
+    /// <summary>Says under the buttons what a dialog of the page did.</summary>
+    internal void ShowNotice(string message)
+    {
+        ClearActionMessages();
+        ActionNotice = message;
+    }
 
     /// <summary>The message after an entry was closed.</summary>
     public void DismissActionNotice() => ActionNotice = "";

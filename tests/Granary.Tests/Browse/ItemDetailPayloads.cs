@@ -100,6 +100,7 @@ internal static class ItemDetailPayloads
           "content_id": "series-tmdb-96677",
           "type": "series",
           "title": "Lupin",
+          "tmdb_id": "96677",
           "status": "matched",
           "show_status": "Returning Series",
           "genres": ["Crime", "Drama", "Mystery"],

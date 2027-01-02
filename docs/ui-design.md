@@ -1092,11 +1092,11 @@ View models build `MediaCard`s with the texts already worded; the controls only 
     1:02:33" for a movie or episode in the web's words: the saved point, which is also where playback starts unless
     Settings → Playback → This PC → Rewind on resume sets a lead-in), Play from Beginning (a round button),
     "Mark Watched", "Info", the heart, the stars and ⋮ (Mark Unwatched; below a line Watchlist, Add to Collection,
-    Download and Delete download and Not Interested, then Start a Watch Party below another, and last Media Info and Report
-    an issue). Pills 50 high with 17 px labels, round buttons 50, 12 apart; what
-    has no room goes on a second line, as the web's `flex-wrap`. An episode has ⋮ with
-    Download and Start a Watch Party, a season with Download season and Start a Watch Party, a series with Watchlist, Add
-    to Collection, Download series and Start a Watch Party; ⋮ shows while any of its items does. Under a single file's
+    Download and Delete download, Request Seasons and Not Interested, then Start a Watch Party below another, and last Media
+    Info and Report an issue). Pills 50 high with 17 px labels, round buttons 50, 12 apart; what
+    has no room goes on a second line, as the web's `flex-wrap`. An episode has no
+    Watchlist, Add to Collection or Not Interested, a season neither, and Media Info is a movie's or an episode's; ⋮ shows
+    while any of its items does. Under a single file's
     buttons "Available version: 1080P · H264 · EAC3 · 6.6 GB" in 14 at 45 % white: a line of Granary's own (the web has
     none), kept beside the quality badges for the video codec and the size they do not say.
   - While the page shows, it follows the viewer's state, as Silo's apps read their page again once the player is gone.
@@ -1115,9 +1115,14 @@ View models build `MediaCard`s with the texts already worded; the controls only 
   - Mark Unwatched is in ⋮ on a movie or an episode stopped part way, one watched before included (the web's
     `useDetailWatchedActions.ts`): the button then says Mark Watched, which records a play, and the entry drops the saved
     point and the watched mark.
+  - Request Seasons (the web's `SeriesContent.tsx`) is in ⋮ on a library series while the server can fetch its missing seasons
+    one by one. Its dialog is the one of a title outside the library (`RequestSeasonsPanel`), which reads the seasons as it
+    opens: "Loading seasons…", or "Could not load the seasons of this series." It closes once the server took the request,
+    and the green bar says "Request submitted"; a request that failed stays in it, with "Failed to submit request" below the
+    seasons. The chips of missing episodes are read again after it.
   - Not Interested (the web's `ActionBar.tsx`, its thumbs-down) is in ⋮ on a movie or a series: the title leaves the
     profile's recommendations at once, a green bar under the buttons says "We won't recommend this", and the entry, its
-    thumb filled, turns into Show in Recommendations. A refusal puts it back and says "Failed to update Not interested" in
+    thumb filled (Windows 10 has only the outline), turns into Show in Recommendations. A refusal puts it back and says "Failed to update Not interested" in
     the bar of the other buttons' failures.
   - Media Info (the web's `MediaInfoDialog.tsx`) is in ⋮ on a movie or an episode with a file: a dialog 672 wide with the
     title's name under its own. One file shows its facts at once; several fold under their quality, the best first and the

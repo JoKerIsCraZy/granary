@@ -1485,8 +1485,12 @@ tracks ([8.8.1](#881-initial-track-selection-before-start)) → `POST /api/v2/pl
 
 ### 7.15 Requests
 
-- `GET /api/v2/requests/status` → `{ "requests_enabled", "download_progress_supported", "follow_supported",
-  "season_requests_supported", "watchlist_requests", … }`; the web shows Requests only while `requests_enabled`.
+- `GET /api/v2/requests/status` → `{ "requests_enabled", "allowed", "download_progress_supported", "follow_supported",
+  "season_requests_supported", "missing_seasons_requestable", "watchlist_requests", … }`; the web shows Requests only while
+  `requests_enabled`. `missing_seasons_requestable`: a series in the library can be requested for the seasons it is missing. It is
+  false while a download server that takes series uses a request plugin that cannot fetch single seasons, and the page of a
+  library series offers Request Seasons only while it, `allowed` and `requests_enabled` are all true and the series has a
+  `tmdb_id` (the web's `useMissingSeasonsRequestable`).
 - `GET /api/v2/requests/mine?limit=1..50[&cursor=]` → `{ "items": MediaRequest[], "page" }`, newest first; the web walks
   pages up to 100. `MediaRequest`: `id`, `media_type` (`movie`, `series`), `tmdb_id`, `title`, `year`, `poster_path` (a
   TMDB path: `https://image.tmdb.org/t/p/{w154|w342}{path}`), `status`, `outcome`, `state` (the derived one the pages

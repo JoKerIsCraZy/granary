@@ -3,6 +3,7 @@ using Granary.App.Services;
 using Granary.Core.Texts;
 using Granary.Core.ViewModels;
 using Granary.Core.ViewModels.Collections;
+using Granary.Core.ViewModels.Detail;
 using Granary.Core.ViewModels.Issues;
 using Granary.Core.ViewModels.WatchParty;
 using Microsoft.Extensions.DependencyInjection;
@@ -29,6 +30,7 @@ public sealed partial class DetailActions : UserControl
         Party = App.Services.GetRequiredService<StartPartyViewModel>();
         Party.CopyText = SecretClipboard.Copy;
         Report = App.Services.GetRequiredService<ReportProblemViewModel>();
+        Seasons = App.Services.GetRequiredService<RequestMissingSeasonsViewModel>();
         InitializeComponent();
         // The menu's Watch Party entry follows the page, the server's rooms and this profile's room while the buttons show.
         // Loaded and Unloaded can come out of order (an Unloaded after the next Loaded), so they are counted: only the
@@ -41,6 +43,7 @@ public sealed partial class DetailActions : UserControl
             {
                 Party.Attach(page);
                 Report.Attach(page);
+                Seasons.Attach(page);
             }
         };
         Unloaded += (_, _) =>
@@ -50,6 +53,7 @@ public sealed partial class DetailActions : UserControl
             {
                 Party.Detach();
                 Report.Detach();
+                Seasons.Detach();
             }
         };
     }
@@ -67,11 +71,13 @@ public sealed partial class DetailActions : UserControl
         {
             actions.Party.Attach(page);
             actions.Report.Attach(page);
+            actions.Seasons.Attach(page);
         }
         else
         {
             actions.Party.Detach();
             actions.Report.Detach();
+            actions.Seasons.Detach();
         }
     }
 
@@ -80,6 +86,9 @@ public sealed partial class DetailActions : UserControl
 
     /// <summary>"Report an issue" in the More menu, and the dialog it opens.</summary>
     public ReportProblemViewModel Report { get; }
+
+    /// <summary>"Request Seasons" in the More menu of a series, and the dialog it opens.</summary>
+    public RequestMissingSeasonsViewModel Seasons { get; }
 
     /// <summary>Play, where keyboard focus starts.</summary>
     public Control Play => PlayButton;
@@ -105,8 +114,9 @@ public sealed partial class DetailActions : UserControl
     public static Visibility LineBeforeInfo(bool page, bool party, bool mediaInfo, bool report) =>
         (page || party) && (mediaInfo || report) ? Visibility.Visible : Visibility.Collapsed;
 
-    // Segoe Fluent Icons: Dislike, DislikeSolid.
-    public static string InterestGlyph(bool isNotInterested) => isNotInterested ? "\uF3C0" : "\uE8E0";
+    // The thumbs-down, filled once the title is marked; the icon font of Windows 10 has only its outline.
+    public static string InterestGlyph(bool isNotInterested) =>
+        isNotInterested && OperatingSystem.IsWindowsVersionAtLeast(10, 0, 22000) ? "\uF3C0" : "\uE8E0";
 
     // Everything the hero leaves out: the full overview, ratings, cast and crew by job, and each file's facts.
     private async void OnInfoClick(object sender, RoutedEventArgs e)
@@ -204,6 +214,19 @@ public sealed partial class DetailActions : UserControl
         if (XamlRoot is { } root && ViewModel?.MediaInfo() is { } sheet)
         {
             await MediaInfoPanel.ShowAsync(root, sheet);
+            if (IsLoaded)
+            {
+                MoreButton.Focus(FocusState.Programmatic);
+            }
+        }
+    }
+
+    // Focus goes back to the More button, where the menu was.
+    private async void OnRequestSeasonsClick(object sender, RoutedEventArgs e)
+    {
+        if (XamlRoot is { } root)
+        {
+            await RequestMissingSeasonsPanel.ShowAsync(root, Seasons);
             if (IsLoaded)
             {
                 MoreButton.Focus(FocusState.Programmatic);
