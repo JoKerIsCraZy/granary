@@ -17,7 +17,7 @@
   "granary.addServer.onThisNetwork": "ในเครือข่ายนี้ · {address}",
   "granary.addServer.opening": "กำลังเปิด {name}…",
   "granary.addServer.saveFailed": "Granary บันทึกเซิร์ฟเวอร์ไม่ได้ โปรดลองอีกครั้ง",
-  "granary.addServer.title": "เชื่อมต่อกับ เซิร์ฟเวอร์",
+  "granary.addServer.title": "เชื่อมต่อกับเซิร์ฟเวอร์",
   "granary.addServer.trying": "กำลังลองใช้ {address}…",
   "granary.addServer.updateRequired": "เซิร์ฟเวอร์นี้ใช้ Silo รุ่นเก่าที่แอปนี้ไม่รองรับแล้ว โปรดอัปเดตเซิร์ฟเวอร์ แล้วลองอีกครั้ง",
   "granary.admin.activity.address": "ที่อยู่",

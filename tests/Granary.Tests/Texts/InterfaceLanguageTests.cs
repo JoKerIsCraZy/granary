@@ -40,6 +40,22 @@ public sealed class InterfaceLanguageTests
     }
 
     [Theory]
+    [InlineData(1, "פרק אחד")]
+    [InlineData(2, "שני פרקים")]
+    [InlineData(12, "12 פרקים")]
+    public void HebrewEpisodeCounts_AgreeAcrossDownloadsAndIsolateTheSeriesTitle(int count, string expected)
+    {
+        var language = TextLanguage.Load("he");
+        string number = language.Number(count);
+
+        Assert.Equal(expected, language.Get("granary.downloads.episodeCount", [("count", count), ("count_text", number)]));
+        Assert.Equal(expected, language.Get("granary.downloadOptions.episodes", [("count", count)]));
+        string ready = language.Get("granary.downloads.notice.episodesReady",
+            [("count", count), ("count_text", number), ("series", "Pilot 3")]);
+        Assert.StartsWith(expected + " מהסדרה ”\u2068Pilot 3\u2069”", ready, StringComparison.Ordinal);
+    }
+
+    [Theory]
     [InlineData("pt-PT", "1234")]
     [InlineData("pt-BR", "1.234")]
     [InlineData("pl", "1234")]
